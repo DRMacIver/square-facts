@@ -105,6 +105,11 @@ def lowMiddleCover (c s b d : ℝ) : Set Point :=
     ∪ RegionBetween.descendingRightCapRegion c s b
     ∪ verticalBoundarySegment b 0 ((c + s) / 2)
 
+def topCover (c s b d : ℝ) : Set Point :=
+  (closedAxesQuadrantSquare c s ∩ clipRectangle b d)
+    ∪ swappedTopCapRegion c s d
+    ∪ horizontalBoundarySegment d 0 (1 / (2 * c))
+
 lemma clipRectangle_subset_Icc_prod_Icc (b d : ℝ) :
     clipRectangle b d ⊆ Icc (0 : ℝ) b ×ˢ Icc (0 : ℝ) d := by
   intro p hp
@@ -1668,6 +1673,238 @@ lemma quadrantScore_ge_quarter_middle_above_top
     lowMiddleCover_measureReal_le_score_terms
       hs0 hsc hcircle hb0 hspos hb_left hb_right hd_right
   have hhorizontal : 0 ≤ volume.real (horizontalSlice c s b d) / 2 := by
+    positivity
+  have hcorner : 0 ≤ cornerIndicator c s b d / 4 := by
+    unfold cornerIndicator
+    split <;> positivity
+  unfold quadrantScore
+  nlinarith
+
+lemma topBoundaryWidth_le_of_right_bound
+    {c s b d : ℝ}
+    (hc : 0 < c) (hs0 : 0 ≤ s) (hd0 : 0 ≤ d)
+    (hb_right : 1 / (2 * c) ≤ b) :
+    (((1 : ℝ) / 2 - s * d) / c) ≤ b := by
+  have hmul := mul_le_mul_of_nonneg_right hb_right hc.le
+  have hcalc : (1 / (2 * c)) * c = (1 : ℝ) / 2 := by
+    field_simp [hc.ne']
+  have hsd : 0 ≤ s * d := mul_nonneg hs0 hd0
+  field_simp [hc.ne']
+  nlinarith [hmul, hcalc, hsd]
+
+lemma leftPeakRegion_subset_topCover
+    {c s b d : ℝ}
+    (hc : 0 < c) (hs0 : 0 ≤ s) (hspos : 0 < s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb_right : 1 / (2 * c) ≤ b) :
+    RegionBetween.leftVerticalClipRegion c s ((c - s) / 2)
+      ⊆ topCover c s b d := by
+  intro p hp
+  have hsq : p ∈ closedAxesQuadrantSquare c s :=
+    leftVerticalClipRegion_subset_closedAxesQuadrantSquare
+      hc hs0 hcircle (le_refl _) hp
+  have hpeak_clip :
+      p ∈ clipRectangle ((c - s) / 2) ((c + s) / 2) :=
+    leftPeakRegion_subset_clipRectangle hc hspos hcircle hp
+  rcases hp with ⟨hxp, hy⟩
+  have hleft_right : (c - s) / 2 ≤ 1 / (2 * c) := by
+    field_simp [hc.ne']
+    nlinarith [mul_nonneg hc.le hs0, sq_nonneg s]
+  by_cases hydlt : p.2 < d
+  · have hclip : p ∈ clipRectangle b d :=
+      ⟨⟨hpeak_clip.1.1,
+          lt_of_lt_of_le hpeak_clip.1.2 (le_trans hleft_right hb_right)⟩,
+        ⟨hpeak_clip.2.1, hydlt⟩⟩
+    rw [topCover]
+    exact Or.inl (Or.inl ⟨hsq, hclip⟩)
+  · have hydle : d ≤ p.2 := le_of_not_gt hydlt
+    by_cases hyeq : p.2 = d
+    · have hhline : p ∈ horizontalBoundarySegment d 0 (1 / (2 * c)) :=
+        ⟨⟨le_of_lt hpeak_clip.1.1,
+          le_trans (le_of_lt hpeak_clip.1.2) hleft_right⟩, hyeq⟩
+      rw [topCover]
+      exact Or.inr hhline
+    · have hydgt : d < p.2 := lt_of_le_of_ne hydle (fun h => hyeq h.symm)
+      have hleft_lt : (p.2 * c - (1 : ℝ) / 2) / s < p.1 := by
+        have hyc :
+            p.2 * c < ((1 / (2 * c)) + (s / c) * p.1) * c :=
+          mul_lt_mul_of_pos_right hy.2 hc
+        have hcalc :
+            ((1 / (2 * c)) + (s / c) * p.1) * c
+              = (1 : ℝ) / 2 + s * p.1 := by
+          field_simp [hc.ne']
+        field_simp [hspos.ne']
+        nlinarith
+      have hright_lt : p.1 < ((1 : ℝ) / 2 - s * p.2) / c := by
+        field_simp [hc.ne']
+        nlinarith [hsq.2.2.1]
+      have htopcap : p ∈ swappedTopCapRegion c s d :=
+        ⟨⟨hydgt, hpeak_clip.2.2⟩, ⟨hleft_lt, hright_lt⟩⟩
+      rw [topCover]
+      exact Or.inl (Or.inr htopcap)
+
+lemma rightPeakRegion_subset_topCover
+    {c s b d : ℝ}
+    (hc : 0 < c) (hsc : s ≤ c) (hspos : 0 < s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb_right : 1 / (2 * c) ≤ b) :
+    RegionBetween.descendingRightCapRegion c s ((c - s) / 2)
+      ⊆ topCover c s b d := by
+  intro p hp
+  have hpeak0 : 0 ≤ (c - s) / 2 := by nlinarith [hsc]
+  have hsq : p ∈ closedAxesQuadrantSquare c s :=
+    descendingRightCapRegion_subset_closedAxesQuadrantSquare
+      hc hspos hcircle hpeak0 (le_refl _) hp
+  have hpeak_clip :
+      p ∈ clipRectangle (1 / (2 * c)) ((c + s) / 2) :=
+    rightPeakRegion_subset_clipRectangle hc hsc hspos hcircle hp
+  rcases hp with ⟨hxp, hy⟩
+  by_cases hydlt : p.2 < d
+  · have hclip : p ∈ clipRectangle b d :=
+      ⟨⟨hpeak_clip.1.1, lt_of_lt_of_le hpeak_clip.1.2 hb_right⟩,
+        ⟨hpeak_clip.2.1, hydlt⟩⟩
+    rw [topCover]
+    exact Or.inl (Or.inl ⟨hsq, hclip⟩)
+  · have hydle : d ≤ p.2 := le_of_not_gt hydlt
+    by_cases hyeq : p.2 = d
+    · have hhline : p ∈ horizontalBoundarySegment d 0 (1 / (2 * c)) :=
+        ⟨⟨le_of_lt hpeak_clip.1.1, le_of_lt hpeak_clip.1.2⟩, hyeq⟩
+      rw [topCover]
+      exact Or.inr hhline
+    · have hydgt : d < p.2 := lt_of_le_of_ne hydle (fun h => hyeq h.symm)
+      have hleft_lt : (p.2 * c - (1 : ℝ) / 2) / s < p.1 := by
+        field_simp [hspos.ne']
+        nlinarith [hsq.2.2.2]
+      have hright_lt : p.1 < ((1 : ℝ) / 2 - s * p.2) / c := by
+        have hys :
+            p.2 * s < (((1 : ℝ) / 2 - c * p.1) / s) * s :=
+          mul_lt_mul_of_pos_right hy.2 hspos
+        have hcalc : (((1 : ℝ) / 2 - c * p.1) / s) * s
+            = (1 : ℝ) / 2 - c * p.1 := by
+          field_simp [hspos.ne']
+        field_simp [hc.ne']
+        nlinarith
+      have htopcap : p ∈ swappedTopCapRegion c s d :=
+        ⟨⟨hydgt, hpeak_clip.2.2⟩, ⟨hleft_lt, hright_lt⟩⟩
+      rw [topCover]
+      exact Or.inl (Or.inr htopcap)
+
+lemma topCover_measureReal_le_score_terms_high
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hd0 : 0 ≤ d) (hspos : 0 < s)
+    (hb_right : 1 / (2 * c) ≤ b)
+    (hd_low : 1 / (2 * c) ≤ d) (hd_top : d ≤ (c + s) / 2) :
+    (volume.prod volume).real (topCover c s b d)
+      ≤
+    (volume.prod volume).real
+        (closedAxesQuadrantSquare c s ∩ clipRectangle b d)
+      + volume.real (horizontalSlice c s b d) / 2 := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  let μ : Measure Point := volume.prod volume
+  let A : Set Point := closedAxesQuadrantSquare c s ∩ clipRectangle b d
+  let C : Set Point := swappedTopCapRegion c s d
+  let E : Set Point := horizontalBoundarySegment d 0 (1 / (2 * c))
+  have hC :
+      μ.real C ≤ volume.real (horizontalSlice c s b d) / 2 := by
+    dsimp [μ, C]
+    rw [topCapRegion_swap_measureReal]
+    exact topCapRegion_le_half_horizontalSlice
+      hs0 hsc hcircle hd0 hspos hd_low hd_top
+      (topBoundaryWidth_le_of_right_bound hc hs0 hd0 hb_right)
+  have hE : μ.real E = 0 := by
+    dsimp [μ, E]
+    exact horizontalBoundarySegment_measureReal_zero d 0 (1 / (2 * c))
+  have h₁ : μ.real ((A ∪ C) ∪ E) ≤ μ.real (A ∪ C) + μ.real E :=
+    measureReal_union_le _ _
+  have h₂ : μ.real (A ∪ C) ≤ μ.real A + μ.real C :=
+    measureReal_union_le _ _
+  unfold topCover
+  change μ.real ((A ∪ C) ∪ E)
+      ≤ μ.real A + volume.real (horizontalSlice c s b d) / 2
+  nlinarith
+
+lemma topCover_subset_boundingBox_high
+    {c s b d : ℝ}
+    (hc : 0 < c) (hs0 : 0 ≤ s) (hspos : 0 < s)
+    (hb_right : 1 / (2 * c) ≤ b)
+    (hd0 : 0 ≤ d) (hd_low : 1 / (2 * c) ≤ d)
+    (hd_top : d ≤ (c + s) / 2) :
+    topCover c s b d
+      ⊆ Icc (0 : ℝ) b ×ˢ Icc (0 : ℝ) ((c + s) / 2) := by
+  intro p hp
+  rw [topCover] at hp
+  rcases hp with ((hA | hC) | hE)
+  · exact ⟨⟨hA.1.1, le_of_lt hA.2.1.2⟩,
+      ⟨hA.1.2.1, le_trans (le_of_lt hA.2.2.2) hd_top⟩⟩
+  · have hCsq : p ∈ closedAxesQuadrantSquare c s :=
+      swappedTopCapRegion_subset_closedAxesQuadrantSquare hc hspos hd_low hC
+    rcases hC with ⟨hyd, hx⟩
+    have hxright : p.1 < 1 / (2 * c) := by
+      have hxc :
+          p.1 * c < (((1 : ℝ) / 2 - s * p.2) / c) * c :=
+        mul_lt_mul_of_pos_right hx.2 hc
+      have hcalc : (((1 : ℝ) / 2 - s * p.2) / c) * c
+          = (1 : ℝ) / 2 - s * p.2 := by
+        field_simp [hc.ne']
+      have hnonneg : 0 ≤ s * p.2 := mul_nonneg hs0 hCsq.2.1
+      field_simp [hc.ne']
+      nlinarith
+    exact ⟨⟨hCsq.1, le_trans (le_of_lt hxright) hb_right⟩,
+      ⟨hCsq.2.1, le_of_lt hyd.2⟩⟩
+  · have hpy : p.2 = d := by
+      simpa [horizontalBoundarySegment] using hE.2
+    exact ⟨⟨hE.1.1, le_trans hE.1.2 hb_right⟩,
+      ⟨by rw [hpy]; exact hd0, by rw [hpy]; exact hd_top⟩⟩
+
+lemma topCover_measure_ne_top_high
+    {c s b d : ℝ}
+    (hc : 0 < c) (hs0 : 0 ≤ s) (hspos : 0 < s)
+    (hb_right : 1 / (2 * c) ≤ b)
+    (hd0 : 0 ≤ d) (hd_low : 1 / (2 * c) ≤ d)
+    (hd_top : d ≤ (c + s) / 2) :
+    volume.prod volume (topCover c s b d) ≠ ∞ :=
+  measure_ne_top_of_subset
+    (topCover_subset_boundingBox_high
+      hc hs0 hspos hb_right hd0 hd_low hd_top)
+    (by
+      rw [← Measure.volume_eq_prod ℝ ℝ]
+      exact (isCompact_Icc.prod isCompact_Icc).measure_ne_top)
+
+lemma quadrantScore_ge_quarter_right_high
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hd0 : 0 ≤ d) (hspos : 0 < s)
+    (hb_right : 1 / (2 * c) ≤ b)
+    (hd_low : 1 / (2 * c) ≤ d) (hd_top : d ≤ (c + s) / 2) :
+    (1 : ℝ) / 4 ≤ quadrantScore c s b d := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  let L : Set Point := RegionBetween.leftVerticalClipRegion c s ((c - s) / 2)
+  let R : Set Point := RegionBetween.descendingRightCapRegion c s ((c - s) / 2)
+  have hpeak_subset : L ∪ R ⊆ topCover c s b d := by
+    exact union_subset
+      (leftPeakRegion_subset_topCover hc hs0 hspos hcircle hb_right)
+      (rightPeakRegion_subset_topCover hc hsc hspos hcircle hb_right)
+  have hcover_finite :
+      volume.prod volume (topCover c s b d) ≠ ∞ :=
+    topCover_measure_ne_top_high
+      hc hs0 hspos hb_right hd0 hd_low hd_top
+  have hpeak_le_cover :
+      (1 : ℝ) / 4 ≤
+        (volume.prod volume).real (topCover c s b d) := by
+    rw [← peakUnion_measureReal_eq_quarter hs0 hsc hcircle hspos]
+    exact measureReal_mono hpeak_subset hcover_finite
+  have hcover_le_score :
+      (volume.prod volume).real (topCover c s b d)
+        ≤
+      (volume.prod volume).real
+          (closedAxesQuadrantSquare c s ∩ clipRectangle b d)
+        + volume.real (horizontalSlice c s b d) / 2 :=
+    topCover_measureReal_le_score_terms_high
+      hs0 hsc hcircle hd0 hspos hb_right hd_low hd_top
+  have hvertical : 0 ≤ volume.real (verticalSlice c s b d) / 2 := by
     positivity
   have hcorner : 0 ≤ cornerIndicator c s b d / 4 := by
     unfold cornerIndicator
