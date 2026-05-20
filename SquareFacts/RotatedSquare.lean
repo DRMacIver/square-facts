@@ -8,6 +8,34 @@ namespace RotatedSquare
 
 abbrev Point := RectangleScore.Point
 
+def leftDistance (p : Point) : ℝ := p.1
+
+def rightDistance (a : ℝ) (p : Point) : ℝ := a - p.1
+
+def bottomDistance (p : Point) : ℝ := p.2
+
+def topDistance (b : ℝ) (p : Point) : ℝ := b - p.2
+
+def centeredRectangle (a b : ℝ) (p : Point) : Set Point :=
+  Icc (-leftDistance p) (rightDistance a p)
+    ×ˢ Icc (-bottomDistance p) (topDistance b p)
+
+def translateFromCenter (p : Point) (q : Point) : Point :=
+  (q.1 - p.1, q.2 - p.2)
+
+def translateToCenter (p : Point) (q : Point) : Point :=
+  (q.1 + p.1, q.2 + p.2)
+
+lemma translateToCenter_translateFromCenter (p q : Point) :
+    translateToCenter p (translateFromCenter p q) = q := by
+  unfold translateToCenter translateFromCenter
+  ext <;> simp
+
+lemma translateFromCenter_translateToCenter (p q : Point) :
+    translateFromCenter p (translateToCenter p q) = q := by
+  unfold translateToCenter translateFromCenter
+  ext <;> simp
+
 /--
 The open interior of the unit square centered at `p` whose local coordinate
 axes are `(c, s)` and `(-s, c)`.
@@ -36,6 +64,56 @@ lemma isOpen_openUnitSquare (p : Point) (c s : ℝ) :
 lemma measurableSet_openUnitSquare (p : Point) (c s : ℝ) :
     MeasurableSet (openUnitSquare p c s) :=
   (isOpen_openUnitSquare p c s).measurableSet
+
+lemma center_distances_nonneg
+    {a b : ℝ} {p : Point} (hp : p ∈ RectangleScore.rectangle a b) :
+    0 ≤ leftDistance p ∧ 0 ≤ rightDistance a p ∧
+      0 ≤ bottomDistance p ∧ 0 ≤ topDistance b p := by
+  rcases hp with ⟨hx, hy⟩
+  unfold leftDistance rightDistance bottomDistance topDistance
+  exact ⟨hx.1, sub_nonneg.mpr hx.2, hy.1, sub_nonneg.mpr hy.2⟩
+
+lemma translateFromCenter_mem_centeredRectangle_iff
+    {a b : ℝ} {p q : Point} :
+    translateFromCenter p q ∈ centeredRectangle a b p
+      ↔ q ∈ RectangleScore.rectangle a b := by
+  unfold translateFromCenter centeredRectangle RectangleScore.rectangle
+    leftDistance rightDistance bottomDistance topDistance
+  constructor
+  · intro h
+    exact ⟨⟨by linarith [h.1.1], by linarith [h.1.2]⟩,
+      ⟨by linarith [h.2.1], by linarith [h.2.2]⟩⟩
+  · intro h
+    exact ⟨⟨by linarith [h.1.1], by linarith [h.1.2]⟩,
+      ⟨by linarith [h.2.1], by linarith [h.2.2]⟩⟩
+
+lemma translateToCenter_mem_rectangle_iff
+    {a b : ℝ} {p q : Point} :
+    translateToCenter p q ∈ RectangleScore.rectangle a b
+      ↔ q ∈ centeredRectangle a b p := by
+  unfold translateToCenter centeredRectangle RectangleScore.rectangle
+    leftDistance rightDistance bottomDistance topDistance
+  constructor
+  · intro h
+    exact ⟨⟨by linarith [h.1.1], by linarith [h.1.2]⟩,
+      ⟨by linarith [h.2.1], by linarith [h.2.2]⟩⟩
+  · intro h
+    exact ⟨⟨by linarith [h.1.1], by linarith [h.1.2]⟩,
+      ⟨by linarith [h.2.1], by linarith [h.2.2]⟩⟩
+
+lemma openUnitSquare_preimage_centered
+    (p : Point) (c s : ℝ) :
+    openUnitSquare p c s =
+      translateFromCenter p ⁻¹' openUnitSquare (0, 0) c s := by
+  ext q
+  unfold openUnitSquare translateFromCenter
+  constructor
+  · intro h
+    exact ⟨by simpa using h.1, by simpa [sub_eq_add_neg, add_comm, add_left_comm,
+      add_assoc, mul_comm, mul_left_comm, mul_assoc] using h.2⟩
+  · intro h
+    exact ⟨by simpa using h.1, by simpa [sub_eq_add_neg, add_comm, add_left_comm,
+      add_assoc, mul_comm, mul_left_comm, mul_assoc] using h.2⟩
 
 lemma center_mem_openUnitSquare
     (p : Point) (c s : ℝ) :
