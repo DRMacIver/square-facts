@@ -1,6 +1,7 @@
 import SquareFacts.RectangleScore
+import Mathlib.MeasureTheory.Group.Measure
 
-open Set
+open Set MeasureTheory
 
 namespace SquareFacts
 
@@ -35,6 +36,14 @@ lemma translateFromCenter_translateToCenter (p q : Point) :
     translateFromCenter p (translateToCenter p q) = q := by
   unfold translateToCenter translateFromCenter
   ext <;> simp
+
+lemma measurePreserving_translateFromCenter (p : Point) :
+    MeasurePreserving (translateFromCenter p) volume volume := by
+  convert (measurePreserving_add_right (volume : Measure Point) (-p)) using 1
+
+lemma measurePreserving_translateToCenter (p : Point) :
+    MeasurePreserving (translateToCenter p) volume volume := by
+  convert (measurePreserving_add_right (volume : Measure Point) p) using 1
 
 /--
 The open interior of the unit square centered at `p` whose local coordinate
