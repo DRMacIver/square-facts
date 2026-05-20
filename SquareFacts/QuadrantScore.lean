@@ -69,6 +69,9 @@ it back into the usual `(x,y)` coordinates used by `quadrantScore`.
 def swappedLowHorizontalClipRegion (c s d : ℝ) : Set Point :=
   {p | (p.2, p.1) ∈ RegionBetween.lowHorizontalClipRegion c s d}
 
+def swappedTopCapRegion (c s d : ℝ) : Set Point :=
+  {p | (p.2, p.1) ∈ RegionBetween.topCapRegion c s d}
+
 def cornerIndicator (c s b d : ℝ) : ℝ := by
   classical
   exact if (b, d) ∈ closedAxesQuadrantSquare c s then (1 : ℝ) else 0
@@ -126,6 +129,11 @@ lemma measurableSet_lowHorizontalClipRegion (c s d : ℝ) :
   exact measurableSet_regionBetween measurable_const
     (by fun_prop) measurableSet_Ioo
 
+lemma measurableSet_topCapRegion (c s d : ℝ) :
+    MeasurableSet (RegionBetween.topCapRegion c s d) := by
+  unfold RegionBetween.topCapRegion
+  exact measurableSet_regionBetween (by fun_prop) (by fun_prop) measurableSet_Ioo
+
 lemma lowHorizontalClipRegion_swap_measureReal (c s d : ℝ) :
     (volume.prod volume).real (swappedLowHorizontalClipRegion c s d)
       =
@@ -134,6 +142,15 @@ lemma lowHorizontalClipRegion_swap_measureReal (c s d : ℝ) :
   simpa [Prod.swap] using
     ((Measure.measurePreserving_swap (μ := volume) (ν := volume)).measureReal_preimage
       (measurableSet_lowHorizontalClipRegion c s d).nullMeasurableSet)
+
+lemma topCapRegion_swap_measureReal (c s d : ℝ) :
+    (volume.prod volume).real (swappedTopCapRegion c s d)
+      =
+    (volume.prod volume).real (RegionBetween.topCapRegion c s d) := by
+  unfold swappedTopCapRegion
+  simpa [Prod.swap] using
+    ((Measure.measurePreserving_swap (μ := volume) (ν := volume)).measureReal_preimage
+      (measurableSet_topCapRegion c s d).nullMeasurableSet)
 
 lemma quadrantScore_nonneg (c s b d : ℝ) :
     0 ≤ quadrantScore c s b d := by
@@ -814,6 +831,42 @@ lemma topCapBoundarySlice_subset_horizontalSlice
       mul_lt_mul_of_pos_right hx.1 hspos
     have hcalc : ((d * c - (1 : ℝ) / 2) / s) * s
         = d * c - (1 : ℝ) / 2 := by
+      field_simp [hspos.ne']
+    nlinarith
+
+lemma swappedTopCapRegion_subset_closedAxesQuadrantSquare
+    {c s d : ℝ}
+    (hc : 0 < c) (hspos : 0 < s)
+    (hd_low : 1 / (2 * c) ≤ d) :
+    swappedTopCapRegion c s d
+      ⊆ closedAxesQuadrantSquare c s := by
+  intro p hp
+  rcases hp with ⟨hyd, hx⟩
+  dsimp [closedAxesQuadrantSquare]
+  have hleft_nonneg : 0 ≤ (p.2 * c - (1 : ℝ) / 2) / s := by
+    have hyd_le : d ≤ p.2 := le_of_lt hyd.1
+    have hmul₁ := mul_le_mul_of_nonneg_right hd_low hc.le
+    have hmul₂ := mul_le_mul_of_nonneg_right hyd_le hc.le
+    have hcalc : (1 / (2 * c)) * c = (1 : ℝ) / 2 := by
+      field_simp [hc.ne']
+    have hnum : 0 ≤ p.2 * c - (1 : ℝ) / 2 := by
+      nlinarith [hmul₁, hmul₂, hcalc]
+    exact div_nonneg hnum hspos.le
+  refine ⟨le_of_lt (lt_of_le_of_lt hleft_nonneg hx.1), ?_, ?_, ?_⟩
+  · have hd0 : 0 ≤ d := le_trans (by positivity) hd_low
+    exact le_trans hd0 (le_of_lt hyd.1)
+  · have hxc :
+        p.1 * c < (((1 : ℝ) / 2 - s * p.2) / c) * c :=
+      mul_lt_mul_of_pos_right hx.2 hc
+    have hcalc : (((1 : ℝ) / 2 - s * p.2) / c) * c
+        = (1 : ℝ) / 2 - s * p.2 := by
+      field_simp [hc.ne']
+    nlinarith
+  · have hxs :
+        ((p.2 * c - (1 : ℝ) / 2) / s) * s < p.1 * s :=
+      mul_lt_mul_of_pos_right hx.1 hspos
+    have hcalc : ((p.2 * c - (1 : ℝ) / 2) / s) * s
+        = p.2 * c - (1 : ℝ) / 2 := by
       field_simp [hspos.ne']
     nlinarith
 
