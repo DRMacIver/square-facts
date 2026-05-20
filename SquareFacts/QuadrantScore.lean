@@ -307,6 +307,49 @@ lemma lowHorizontalBoundarySlice_subset_horizontalSlice
         nlinarith
       simpa using hdc_lt
 
+lemma lowHorizontalBoundarySlice_subset_horizontalSlice_of_width
+    {c s b d : ℝ} (hc : 0 < c) (hs0 : 0 ≤ s)
+    (hd0 : 0 ≤ d)
+    (hb : (1 / (2 * c)) - (s / c) * d ≤ b)
+    (hd : d ≤ 1 / (2 * c))
+    (hd_strict_or_tilt : d < 1 / (2 * c) ∨ 0 < s) :
+    RegionBetween.lowHorizontalBoundarySlice c s d
+      ⊆ horizontalSlice c s b d := by
+  intro x hx
+  dsimp [RegionBetween.lowHorizontalBoundarySlice] at hx
+  dsimp [horizontalSlice, closedAxesQuadrantSquare]
+  refine ⟨⟨hx.1, lt_of_lt_of_le hx.2 hb⟩,
+    le_of_lt hx.1, hd0, ?_, ?_⟩
+  · have hxc :
+        x * c < ((1 / (2 * c)) - (s / c) * d) * c :=
+      mul_lt_mul_of_pos_right hx.2 hc
+    have hcalc :
+        ((1 / (2 * c)) - (s / c) * d) * c
+          = (1 : ℝ) / 2 - s * d := by
+      field_simp [hc.ne']
+    nlinarith
+  · have hdc_le : d * c ≤ (1 : ℝ) / 2 := by
+      have hmul := mul_le_mul_of_nonneg_right hd hc.le
+      have hcalc : (1 / (2 * c)) * c = (1 : ℝ) / 2 := by
+        field_simp [hc.ne']
+      nlinarith
+    by_cases hspos : 0 < s
+    · have hneg : -x * s < 0 := by
+        nlinarith [mul_pos hx.1 hspos]
+      nlinarith
+    · have hs_zero : s = 0 := le_antisymm (le_of_not_gt hspos) hs0
+      subst s
+      have hdstrict : d < 1 / (2 * c) := by
+        rcases hd_strict_or_tilt with hdstrict | hspos'
+        · exact hdstrict
+        · norm_num at hspos'
+      have hdc_lt : d * c < (1 : ℝ) / 2 := by
+        have hmul := mul_lt_mul_of_pos_right hdstrict hc
+        have hcalc : (1 / (2 * c)) * c = (1 : ℝ) / 2 := by
+          field_simp [hc.ne']
+        nlinarith
+      simpa using hdc_lt
+
 lemma leftVerticalClipRegion_subset_clipRectangle
     {c s b d : ℝ} (hc : 0 < c) (hs0 : 0 ≤ s)
     (hd : (1 / (2 * c)) + (s / c) * b ≤ d) :
