@@ -2,6 +2,7 @@ import SquareFacts.RectangleScore
 import SquareFacts.QuadrantScore
 import Mathlib.MeasureTheory.Group.Measure
 
+open scoped ENNReal
 open Set MeasureTheory
 
 namespace SquareFacts
@@ -41,6 +42,168 @@ noncomputable def lowerRightScoreMeasure (r d : ℝ) : Measure Point :=
 noncomputable def upperRightScoreMeasure (r d : ℝ) : Measure Point :=
   (RectangleScore.positiveIntervalScoreMeasure r).prod
     (RectangleScore.positiveIntervalScoreMeasure d)
+
+noncomputable def upperRightInteriorMeasure (r d : ℝ) : Measure Point :=
+  (volume.restrict (Ioc (0 : ℝ) r)).prod (volume.restrict (Ioc (0 : ℝ) d))
+
+noncomputable def upperRightVerticalMeasure (r d : ℝ) : Measure Point :=
+  ((1 : ℝ≥0∞) / 2) • ((volume.restrict (Ioc (0 : ℝ) d)).map fun y : ℝ => (r, y))
+
+noncomputable def upperRightHorizontalMeasure (r d : ℝ) : Measure Point :=
+  ((1 : ℝ≥0∞) / 2) • ((volume.restrict (Ioc (0 : ℝ) r)).map fun x : ℝ => (x, d))
+
+noncomputable def upperRightCornerMeasure (r d : ℝ) : Measure Point :=
+  ((1 : ℝ≥0∞) / 4) • Measure.dirac (r, d)
+
+lemma upperRightScoreMeasure_eq_scorePieces (r d : ℝ) :
+    upperRightScoreMeasure r d
+      =
+    upperRightInteriorMeasure r d
+      + upperRightHorizontalMeasure r d
+      + upperRightVerticalMeasure r d
+      + upperRightCornerMeasure r d := by
+  unfold upperRightScoreMeasure upperRightInteriorMeasure upperRightHorizontalMeasure
+    upperRightVerticalMeasure upperRightCornerMeasure
+    RectangleScore.positiveIntervalScoreMeasure
+  simp only [Measure.add_prod, Measure.prod_add, Measure.prod_smul_right,
+    Measure.prod_smul_left, Measure.prod_dirac, Measure.dirac_prod]
+  repeat rw [Measure.map_add _ _ (by fun_prop)]
+  repeat rw [Measure.map_smul]
+  repeat rw [Measure.map_dirac]
+  rw [smul_add, smul_smul]
+  have hcoeff : ((1 : ℝ≥0∞) / 2) * ((1 : ℝ≥0∞) / 2) = (1 : ℝ≥0∞) / 4 := by
+    apply (ENNReal.toReal_eq_toReal_iff'
+      (by
+        exact ENNReal.mul_ne_top (a := (1 : ℝ≥0∞) / 2) (b := (1 : ℝ≥0∞) / 2)
+          (by norm_num) (by norm_num))
+      (by simp)).mp
+    norm_num
+  rw [hcoeff]
+  abel
+
+def upperRightVerticalSide (r d : ℝ) (s : Set Point) : Set ℝ :=
+  {y | y ∈ Ioc (0 : ℝ) d ∧ (r, y) ∈ s}
+
+def upperRightHorizontalSide (r d : ℝ) (s : Set Point) : Set ℝ :=
+  {x | x ∈ Ioc (0 : ℝ) r ∧ (x, d) ∈ s}
+
+noncomputable def upperRightCornerIndicator (r d : ℝ) (s : Set Point) : ℝ := by
+  classical
+  exact if (r, d) ∈ s then (1 : ℝ) else 0
+
+lemma upperRightInteriorMeasure_real {r d : ℝ} {s : Set Point}
+    (hs : MeasurableSet s) :
+    (upperRightInteriorMeasure r d).real s
+      = (volume.prod volume).real (s ∩ (Ioc (0 : ℝ) r ×ˢ Ioc (0 : ℝ) d)) := by
+  unfold upperRightInteriorMeasure
+  rw [Measure.prod_restrict]
+  rw [← Measure.volume_eq_prod ℝ ℝ]
+  rw [measureReal_restrict_apply hs]
+
+lemma upperRightVerticalMeasure_real {r d : ℝ} {s : Set Point}
+    (hs : MeasurableSet s) :
+    (upperRightVerticalMeasure r d).real s
+      = volume.real (upperRightVerticalSide r d s) / 2 := by
+  unfold upperRightVerticalMeasure upperRightVerticalSide
+  rw [measureReal_ennreal_smul_apply]
+  rw [map_measureReal_apply (by fun_prop) hs]
+  rw [measureReal_restrict_apply (hs.preimage (by fun_prop))]
+  have hset :
+      ((fun y : ℝ => (r, y)) ⁻¹' s) ∩ Ioc (0 : ℝ) d
+        = {y | y ∈ Ioc (0 : ℝ) d ∧ (r, y) ∈ s} := by
+    ext y
+    simp [and_comm, and_assoc]
+  rw [hset]
+  have hhalf : (((1 : ℝ≥0∞) / 2).toReal : ℝ) = (1 : ℝ) / 2 := by
+    norm_num
+  rw [hhalf]
+  ring
+
+lemma upperRightHorizontalMeasure_real {r d : ℝ} {s : Set Point}
+    (hs : MeasurableSet s) :
+    (upperRightHorizontalMeasure r d).real s
+      = volume.real (upperRightHorizontalSide r d s) / 2 := by
+  unfold upperRightHorizontalMeasure upperRightHorizontalSide
+  rw [measureReal_ennreal_smul_apply]
+  rw [map_measureReal_apply (by fun_prop) hs]
+  rw [measureReal_restrict_apply (hs.preimage (by fun_prop))]
+  have hset :
+      ((fun x : ℝ => (x, d)) ⁻¹' s) ∩ Ioc (0 : ℝ) r
+        = {x | x ∈ Ioc (0 : ℝ) r ∧ (x, d) ∈ s} := by
+    ext x
+    simp [and_comm, and_assoc]
+  rw [hset]
+  have hhalf : (((1 : ℝ≥0∞) / 2).toReal : ℝ) = (1 : ℝ) / 2 := by
+    norm_num
+  rw [hhalf]
+  ring
+
+lemma upperRightCornerMeasure_real (r d : ℝ) (s : Set Point) :
+    (upperRightCornerMeasure r d).real s
+      = upperRightCornerIndicator r d s / 4 := by
+  unfold upperRightCornerMeasure upperRightCornerIndicator
+  rw [measureReal_ennreal_smul_apply]
+  have hquarter : (((1 : ℝ≥0∞) / 4).toReal : ℝ) = (1 : ℝ) / 4 := by
+    norm_num
+  rw [hquarter]
+  by_cases hp : (r, d) ∈ s <;> simp [Measure.real, hp]
+
+lemma upperRightScoreMeasure_real {r d : ℝ} {s : Set Point}
+    (hs : MeasurableSet s) :
+    (upperRightScoreMeasure r d).real s
+      =
+    (volume.prod volume).real (s ∩ (Ioc (0 : ℝ) r ×ˢ Ioc (0 : ℝ) d))
+      + volume.real (upperRightHorizontalSide r d s) / 2
+      + volume.real (upperRightVerticalSide r d s) / 2
+      + upperRightCornerIndicator r d s / 4 := by
+  rw [upperRightScoreMeasure_eq_scorePieces]
+  let I : Measure Point := upperRightInteriorMeasure r d
+  let H : Measure Point := upperRightHorizontalMeasure r d
+  let V : Measure Point := upperRightVerticalMeasure r d
+  let C : Measure Point := upperRightCornerMeasure r d
+  have hI : I s ≠ ⊤ := by
+    dsimp [I, upperRightInteriorMeasure]
+    exact ne_of_lt (measure_lt_top _ s)
+  have hH : H s ≠ ⊤ := by
+    dsimp [H, upperRightHorizontalMeasure]
+    have hbase : (Measure.map (fun x : ℝ => (x, d))
+        (volume.restrict (Ioc (0 : ℝ) r))) s ≠ ⊤ := by
+      have huniv : (Measure.map (fun x : ℝ => (x, d))
+          (volume.restrict (Ioc (0 : ℝ) r))) Set.univ ≠ ⊤ := by
+        rw [Measure.map_apply (by fun_prop) MeasurableSet.univ]
+        exact ne_of_lt (measure_lt_top (volume.restrict (Ioc (0 : ℝ) r)) Set.univ)
+      exact measure_ne_top_of_subset (subset_univ s) huniv
+    exact ENNReal.mul_ne_top (by norm_num) hbase
+  have hV : V s ≠ ⊤ := by
+    dsimp [V, upperRightVerticalMeasure]
+    have hbase : (Measure.map (fun y : ℝ => (r, y))
+        (volume.restrict (Ioc (0 : ℝ) d))) s ≠ ⊤ := by
+      have huniv : (Measure.map (fun y : ℝ => (r, y))
+          (volume.restrict (Ioc (0 : ℝ) d))) Set.univ ≠ ⊤ := by
+        rw [Measure.map_apply (by fun_prop) MeasurableSet.univ]
+        exact ne_of_lt (measure_lt_top (volume.restrict (Ioc (0 : ℝ) d)) Set.univ)
+      exact measure_ne_top_of_subset (subset_univ s) huniv
+    exact ENNReal.mul_ne_top (by norm_num) hbase
+  have hC : C s ≠ ⊤ := by
+    dsimp [C, upperRightCornerMeasure]
+    by_cases hp : (r, d) ∈ s <;> simp [Measure.dirac_apply, hp]
+  have hIH : (I + H) s ≠ ⊤ := by
+    rw [Measure.add_apply]
+    exact ENNReal.add_ne_top.2 ⟨hI, hH⟩
+  have hIHV : (I + H + V) s ≠ ⊤ := by
+    rw [Measure.add_apply]
+    exact ENNReal.add_ne_top.2 ⟨hIH, hV⟩
+  change (I + H + V + C).real s =
+    (volume.prod volume).real (s ∩ (Ioc (0 : ℝ) r ×ˢ Ioc (0 : ℝ) d))
+      + volume.real (upperRightHorizontalSide r d s) / 2
+      + volume.real (upperRightVerticalSide r d s) / 2
+      + upperRightCornerIndicator r d s / 4
+  rw [measureReal_add_apply (μ₁ := I + H + V) (μ₂ := C) hIHV hC]
+  rw [measureReal_add_apply (μ₁ := I + H) (μ₂ := V) hIH hV]
+  rw [measureReal_add_apply (μ₁ := I) (μ₂ := H) hI hH]
+  dsimp [I, H, V, C]
+  rw [upperRightInteriorMeasure_real hs, upperRightHorizontalMeasure_real hs,
+    upperRightVerticalMeasure_real hs, upperRightCornerMeasure_real]
 
 lemma centeredRectangleScoreMeasure_eq_quadrantMeasures
     {a b : ℝ} {p : Point}
@@ -448,6 +611,86 @@ lemma openUnitSquare_inter_nonnegativeQuadrant
   · intro hq
     exact ⟨closedAxesQuadrantSquare_subset_openUnitSquare hs0 hsc hq,
       ⟨hq.1, hq.2.1⟩⟩
+
+lemma quadrantScore_le_upperRightScoreMeasure_real
+    {c s r d : ℝ} (hs0 : 0 ≤ s) (hsc : s ≤ c) :
+    QuadrantScore.quadrantScore c s r d
+      ≤ (upperRightScoreMeasure r d).real (openUnitSquare (0, 0) c s) := by
+  have hclip_finite :
+      (volume.prod volume) (Ioc (0 : ℝ) r ×ˢ Ioc (0 : ℝ) d) ≠ ⊤ := by
+    rw [← Measure.volume_eq_prod ℝ ℝ]
+    exact measure_ne_top_of_subset
+      (by
+        intro p hp
+        exact ⟨Ioc_subset_Icc_self hp.1, Ioc_subset_Icc_self hp.2⟩)
+      (isCompact_Icc.prod isCompact_Icc).measure_ne_top
+  have harea :
+      (volume.prod volume).real
+          (QuadrantScore.closedAxesQuadrantSquare c s ∩ QuadrantScore.clipRectangle r d)
+        ≤
+      (volume.prod volume).real
+          (openUnitSquare (0, 0) c s ∩ (Ioc (0 : ℝ) r ×ˢ Ioc (0 : ℝ) d)) := by
+    exact measureReal_mono
+      (by
+        intro p hp
+        exact ⟨closedAxesQuadrantSquare_subset_openUnitSquare hs0 hsc hp.1,
+          ⟨⟨hp.2.1.1, le_of_lt hp.2.1.2⟩,
+            ⟨hp.2.2.1, le_of_lt hp.2.2.2⟩⟩⟩)
+      (h₂ := measure_ne_top_of_subset inter_subset_right hclip_finite)
+  have hvertical_finite :
+      volume (upperRightVerticalSide r d (openUnitSquare (0, 0) c s)) ≠ ⊤ :=
+    measure_ne_top_of_subset
+      (by
+        intro y hy
+        exact Ioc_subset_Icc_self hy.1)
+      (isCompact_Icc.measure_ne_top)
+  have hvertical :
+      volume.real (QuadrantScore.verticalSlice c s r d)
+        ≤ volume.real (upperRightVerticalSide r d (openUnitSquare (0, 0) c s)) := by
+    exact measureReal_mono
+      (by
+        intro y hy
+        exact ⟨⟨hy.1.1, le_of_lt hy.1.2⟩,
+          closedAxesQuadrantSquare_subset_openUnitSquare hs0 hsc hy.2⟩)
+      (h₂ := hvertical_finite)
+  have hhorizontal_finite :
+      volume (upperRightHorizontalSide r d (openUnitSquare (0, 0) c s)) ≠ ⊤ :=
+    measure_ne_top_of_subset
+      (by
+        intro x hx
+        exact Ioc_subset_Icc_self hx.1)
+      (isCompact_Icc.measure_ne_top)
+  have hhorizontal :
+      volume.real (QuadrantScore.horizontalSlice c s r d)
+        ≤ volume.real (upperRightHorizontalSide r d (openUnitSquare (0, 0) c s)) := by
+    exact measureReal_mono
+      (by
+        intro x hx
+        exact ⟨⟨hx.1.1, le_of_lt hx.1.2⟩,
+          closedAxesQuadrantSquare_subset_openUnitSquare hs0 hsc hx.2⟩)
+      (h₂ := hhorizontal_finite)
+  have hcorner :
+      QuadrantScore.cornerIndicator c s r d
+        ≤ upperRightCornerIndicator r d (openUnitSquare (0, 0) c s) := by
+    unfold QuadrantScore.cornerIndicator upperRightCornerIndicator
+    by_cases hrd : (r, d) ∈ QuadrantScore.closedAxesQuadrantSquare c s
+    · have hopen : (r, d) ∈ openUnitSquare (0, 0) c s :=
+        closedAxesQuadrantSquare_subset_openUnitSquare hs0 hsc hrd
+      simp [hrd, hopen]
+    · by_cases hopen : (r, d) ∈ openUnitSquare (0, 0) c s <;> simp [hrd, hopen]
+  rw [upperRightScoreMeasure_real (measurableSet_openUnitSquare (0, 0) c s)]
+  unfold QuadrantScore.quadrantScore
+  nlinarith
+
+lemma upperRightScoreMeasure_real_openUnitSquare_ge_quarter
+    {c s r d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hr0 : 0 ≤ r) (hd0 : 0 ≤ d) :
+    (1 : ℝ) / 4
+      ≤ (upperRightScoreMeasure r d).real (openUnitSquare (0, 0) c s) := by
+  exact le_trans
+    (QuadrantScore.quadrantScore_ge_quarter hs0 hsc hcircle hr0 hd0)
+    (quadrantScore_le_upperRightScoreMeasure_real hs0 hsc)
 
 lemma rectangleScore_openUnitSquare_firstQuadrant_ge_quarter
     {c s b d : ℝ}
