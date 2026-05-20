@@ -46,6 +46,12 @@ def descendingRightBoundarySlice (c s b : ℝ) : Set ℝ :=
 def topCapBoundarySlice (c s d : ℝ) : Set ℝ :=
   Ioo ((d * c - (1 : ℝ) / 2) / s) (((1 : ℝ) / 2 - s * d) / c)
 
+def topCapRegion (c s d : ℝ) : Set (ℝ × ℝ) :=
+  regionBetween
+    (fun y : ℝ => (y * c - (1 : ℝ) / 2) / s)
+    (fun y : ℝ => ((1 : ℝ) / 2 - s * y) / c)
+    (Ioo d ((c + s) / 2))
+
 def quadrantMeasureCertificate (c s b d : ℝ) : ℝ :=
   if b ≤ (c - s) / 2 then
     if d ≤ (1 / (2 * c)) + (s / c) * b then
@@ -418,6 +424,161 @@ lemma topCapBoundarySlice_volume
       (d * c - (1 : ℝ) / 2) / s ≤ ((1 : ℝ) / 2 - s * d) / c :=
     sub_nonneg.mp hwidth
   rw [Real.volume_real_Ioo_of_le hle]
+
+lemma topCapRegion_volume
+    {c s d : ℝ} (hc : 0 < c) (hs : 0 < s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hd : d ≤ (c + s) / 2) :
+    (volume.prod volume).real (topCapRegion c s d)
+      =
+    (((c + s) / 2 - d)
+      * (((1 : ℝ) / 2 - s * d) / c - (d * c - (1 : ℝ) / 2) / s)) / 2 := by
+  unfold topCapRegion
+  let top : ℝ := (c + s) / 2
+  let width : ℝ :=
+    ((1 : ℝ) / 2 - s * d) / c - (d * c - (1 : ℝ) / 2) / s
+  have hdtop : d ≤ top := by simpa [top] using hd
+  have hden_pos : 0 < c * s := mul_pos hc hs
+  have hwidth_eq : width = (top - d) / (c * s) := by
+    dsimp [width, top]
+    field_simp [hc.ne', hs.ne']
+    ring_nf at hcircle ⊢
+    nlinarith
+  have htop_nonneg : 0 ≤ top - d := sub_nonneg.mpr hdtop
+  have hwidth_nonneg : 0 ≤ width := by
+    rw [hwidth_eq]
+    exact div_nonneg htop_nonneg hden_pos.le
+  have hle :
+      ∀ y ∈ Ioo d top,
+        (y * c - (1 : ℝ) / 2) / s ≤ ((1 : ℝ) / 2 - s * y) / c := by
+    intro y hy
+    have hytop : y ≤ top := le_of_lt hy.2
+    have hwidth_y :
+        ((1 : ℝ) / 2 - s * y) / c - (y * c - (1 : ℝ) / 2) / s
+          = (top - y) / (c * s) := by
+      dsimp [top]
+      field_simp [hc.ne', hs.ne']
+      ring_nf at hcircle ⊢
+      nlinarith
+    exact sub_nonneg.mp (by
+      rw [hwidth_y]
+      exact div_nonneg (sub_nonneg.mpr hytop) hden_pos.le)
+  have hvol :
+      volume.prod volume
+          (regionBetween
+            (fun y : ℝ => (y * c - (1 : ℝ) / 2) / s)
+            (fun y : ℝ => ((1 : ℝ) / 2 - s * y) / c)
+            (Ioo d top))
+        =
+      ENNReal.ofReal
+        (∫ y in Ioo d top,
+          (((1 : ℝ) / 2 - s * y) / c
+            - (y * c - (1 : ℝ) / 2) / s) ∂volume) := by
+    have h := volume_regionBetween_eq_integral
+      (μ := volume)
+      (f := fun y : ℝ => (y * c - (1 : ℝ) / 2) / s)
+      (g := fun y : ℝ => ((1 : ℝ) / 2 - s * y) / c)
+      (s := Ioo d top)
+      ?_ ?_ measurableSet_Ioo hle
+    · simpa [Pi.sub_apply] using h
+    · have hf_interval :
+          IntervalIntegrable
+            (fun y : ℝ => (y * c - (1 : ℝ) / 2) / s) volume d top := by
+        exact (by fun_prop :
+          Continuous fun y : ℝ => (y * c - (1 : ℝ) / 2) / s).intervalIntegrable d top
+      exact (intervalIntegrable_iff_integrableOn_Ioo_of_le
+        (μ := volume)
+        (f := fun y : ℝ => (y * c - (1 : ℝ) / 2) / s)
+        hdtop).mp hf_interval
+    · have hg_interval :
+          IntervalIntegrable
+            (fun y : ℝ => ((1 : ℝ) / 2 - s * y) / c) volume d top := by
+        exact (by fun_prop :
+          Continuous fun y : ℝ => ((1 : ℝ) / 2 - s * y) / c).intervalIntegrable d top
+      exact (intervalIntegrable_iff_integrableOn_Ioo_of_le
+        (μ := volume)
+        (f := fun y : ℝ => ((1 : ℝ) / 2 - s * y) / c)
+        hdtop).mp hg_interval
+  rw [Measure.real, hvol]
+  have hdiff :
+      (fun y : ℝ =>
+          ((1 : ℝ) / 2 - s * y) / c
+            - (y * c - (1 : ℝ) / 2) / s)
+        =
+      fun y : ℝ => top / (c * s) - (1 / (c * s)) * y := by
+    have hsum : s / c + c / s = 1 / (c * s) := by
+      field_simp [hc.ne', hs.ne', hden_pos.ne']
+      nlinarith [hcircle]
+    have htopfrac : ((c + s) / 2) / (c * s) = 1 / (2 * c) + 1 / (2 * s) := by
+      field_simp [hc.ne', hs.ne', hden_pos.ne']
+      ring
+    funext y
+    dsimp [top]
+    calc
+      ((1 : ℝ) / 2 - s * y) / c - (y * c - (1 : ℝ) / 2) / s
+          = 1 / (2 * c) + 1 / (2 * s) - (s / c + c / s) * y := by
+        ring
+      _ = 1 / (2 * c) + 1 / (2 * s) - (1 / (c * s)) * y := by
+        rw [hsum]
+      _ = ((c + s) / 2) / (c * s) - (1 / (c * s)) * y := by
+        rw [htopfrac]
+  rw [hdiff]
+  have hintegral :
+      (∫ y in Ioo d top, top / (c * s) - (1 / (c * s)) * y ∂volume)
+        =
+      top / (c * s) * (top - d)
+        - (1 / (c * s)) * (top ^ 2 - d ^ 2) / 2 := by
+    simpa using integral_Ioo_linear_sub_interval
+      (r := top / (c * s)) (m := 1 / (c * s))
+      (lo := d) (hi := top) hdtop
+  rw [hintegral]
+  have hlinear_nonneg :
+      0 ≤ top / (c * s) * (top - d)
+        - (1 / (c * s)) * (top ^ 2 - d ^ 2) / 2 := by
+    have hidentity :
+        top / (c * s) * (top - d)
+            - (1 / (c * s)) * (top ^ 2 - d ^ 2) / 2
+          = ((top - d) * width) / 2 := by
+      rw [hwidth_eq]
+      field_simp [hden_pos.ne']
+      ring
+    rw [hidentity]
+    nlinarith [mul_nonneg htop_nonneg hwidth_nonneg]
+  rw [ENNReal.toReal_ofReal hlinear_nonneg]
+  change
+    top / (c * s) * (top - d)
+        - (1 / (c * s)) * (top ^ 2 - d ^ 2) / 2
+      = ((top - d) * width) / 2
+  rw [hwidth_eq]
+  field_simp [hden_pos.ne']
+  ring
+
+lemma topCapRegion_le_half_boundarySlice
+    {c s d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hd0 : 0 ≤ d) (hs : 0 < s) (hd : d ≤ (c + s) / 2) :
+    (volume.prod volume).real (topCapRegion c s d)
+      ≤ volume.real (topCapBoundarySlice c s d) / 2 := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  rw [topCapRegion_volume hc hs hcircle hd,
+    topCapBoundarySlice_volume hc hs hcircle hd]
+  have hwidth :
+      0 ≤ ((1 : ℝ) / 2 - s * d) / c - (d * c - (1 : ℝ) / 2) / s := by
+    have hidentity :
+        ((1 : ℝ) / 2 - s * d) / c - (d * c - (1 : ℝ) / 2) / s
+          = ((c + s) / 2 - d) / (c * s) := by
+      field_simp [hc.ne', hs.ne']
+      ring_nf at hcircle ⊢
+      nlinarith
+    rw [hidentity]
+    exact div_nonneg (sub_nonneg.mpr hd) (mul_pos hc hs).le
+  have hdist : (c + s) / 2 - d ≤ (1 : ℝ) :=
+    OneSquareScore.top_distance_le_one hs0 hsc hcircle hd0
+  nlinarith [OneSquareScore.top_triangle_cap_covered
+    (c := c) (s := s) (d := d)
+    (w := ((1 : ℝ) / 2 - s * d) / c - (d * c - (1 : ℝ) / 2) / s)
+    hwidth hdist]
 
 lemma lowHorizontalMeasureScore_ge_quarter
     {c s d : ℝ}

@@ -817,6 +817,32 @@ lemma topCapBoundarySlice_subset_horizontalSlice
       field_simp [hspos.ne']
     nlinarith
 
+lemma topCapRegion_le_half_horizontalSlice
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hd0 : 0 ≤ d) (hspos : 0 < s)
+    (hd_low : 1 / (2 * c) ≤ d) (hd_top : d ≤ (c + s) / 2)
+    (hb : (((1 : ℝ) / 2 - s * d) / c) ≤ b) :
+    (volume.prod volume).real (RegionBetween.topCapRegion c s d)
+      ≤ volume.real (horizontalSlice c s b d) / 2 := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  have hcap :
+      (volume.prod volume).real (RegionBetween.topCapRegion c s d)
+        ≤ volume.real (RegionBetween.topCapBoundarySlice c s d) / 2 :=
+    RegionBetween.topCapRegion_le_half_boundarySlice
+      hs0 hsc hcircle hd0 hspos hd_top
+  have hboundary_subset :
+      RegionBetween.topCapBoundarySlice c s d
+        ⊆ horizontalSlice c s b d :=
+    topCapBoundarySlice_subset_horizontalSlice hc hspos hd_low hb
+  have hboundary :
+      volume.real (RegionBetween.topCapBoundarySlice c s d)
+        ≤ volume.real (horizontalSlice c s b d) :=
+    measureReal_mono hboundary_subset
+      (h₂ := horizontalSlice_measure_ne_top c s b d)
+  nlinarith
+
 lemma quadrantScore_ge_quarter_lowHorizontal_closed
     {c s b d : ℝ}
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
