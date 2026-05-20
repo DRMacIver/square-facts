@@ -647,6 +647,46 @@ lemma quadrantScore_ge_quarter_of_b_le_left
   · exact quadrantScore_ge_quarter_leftVertical_closed
       hs0 hsc hcircle hb0 hb (le_of_not_gt hd_below)
 
+lemma rightCorner_mem_closedAxesQuadrantSquare
+    {c s b d : ℝ}
+    (hc : 0 < c) (hspos : 0 < s) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hd0 : 0 ≤ d)
+    (hb_left : (c - s) / 2 ≤ b)
+    (hd : d < ((1 : ℝ) / 2 - c * b) / s) :
+    (b, d) ∈ closedAxesQuadrantSquare c s := by
+  refine ⟨hb0, hd0, ?_, ?_⟩
+  · have hds :
+        d * s < (((1 : ℝ) / 2 - c * b) / s) * s :=
+      mul_lt_mul_of_pos_right hd hspos
+    have hcalc : (((1 : ℝ) / 2 - c * b) / s) * s
+        = (1 : ℝ) / 2 - c * b := by
+      field_simp [hspos.ne']
+    nlinarith
+  · have hdc :
+        d * c < (((1 : ℝ) / 2 - c * b) / s) * c :=
+      mul_lt_mul_of_pos_right hd hc
+    have hbound :
+        -b * s + (((1 : ℝ) / 2 - c * b) / s) * c
+          ≤ (1 : ℝ) / 2 := by
+      field_simp [hspos.ne']
+      ring_nf at hcircle ⊢
+      nlinarith
+    nlinarith
+
+lemma quadrantScore_ge_quarter_of_descending_corner
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hd0 : 0 ≤ d)
+    (hb_left : (c - s) / 2 ≤ b)
+    (hd : d < ((1 : ℝ) / 2 - c * b) / s)
+    (hspos : 0 < s) :
+    (1 : ℝ) / 4 ≤ quadrantScore c s b d := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  exact quadrantScore_ge_quarter_of_corner
+    (rightCorner_mem_closedAxesQuadrantSquare
+      hc hspos hcircle hb0 hd0 hb_left hd)
+
 lemma quadrantScore_ge_quarter_lowHorizontal_closed
     {c s b d : ℝ}
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
