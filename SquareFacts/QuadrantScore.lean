@@ -55,6 +55,12 @@ def closedAxesQuadrantSquare (c s : ℝ) : Set Point :=
 def clipRectangle (b d : ℝ) : Set Point :=
   Ioo (0 : ℝ) b ×ˢ Ioo (0 : ℝ) d
 
+def verticalBoundarySegment (b lo hi : ℝ) : Set Point :=
+  ({b} : Set ℝ) ×ˢ Icc lo hi
+
+def horizontalBoundarySegment (d lo hi : ℝ) : Set Point :=
+  Icc lo hi ×ˢ ({d} : Set ℝ)
+
 def verticalSlice (c s b d : ℝ) : Set ℝ :=
   {y | y ∈ Ioo (0 : ℝ) d ∧ (b, y) ∈ closedAxesQuadrantSquare c s}
 
@@ -102,6 +108,18 @@ lemma clipRectangle_measure_ne_top (b d : ℝ) :
 lemma quadrantClip_measure_ne_top (c s b d : ℝ) :
     volume.prod volume (closedAxesQuadrantSquare c s ∩ clipRectangle b d) ≠ ∞ :=
   measure_ne_top_of_subset inter_subset_right (clipRectangle_measure_ne_top b d)
+
+lemma verticalBoundarySegment_measureReal_zero (b lo hi : ℝ) :
+    (volume.prod volume).real (verticalBoundarySegment b lo hi) = 0 := by
+  unfold verticalBoundarySegment
+  rw [MeasureTheory.measureReal_prod_prod]
+  simp [Measure.real]
+
+lemma horizontalBoundarySegment_measureReal_zero (d lo hi : ℝ) :
+    (volume.prod volume).real (horizontalBoundarySegment d lo hi) = 0 := by
+  unfold horizontalBoundarySegment
+  rw [MeasureTheory.measureReal_prod_prod]
+  simp [Measure.real]
 
 lemma verticalSlice_subset_Ioo (c s b d : ℝ) :
     verticalSlice c s b d ⊆ Ioo (0 : ℝ) d := by
