@@ -387,6 +387,11 @@ lemma rectangleScoreMeasure_real {s : Set Point} (hs : MeasurableSet s) :
     cornerScoreMeasure_real a b s]
   ring
 
+lemma productRectangleScoreMeasure_real {s : Set Point} (hs : MeasurableSet s) :
+    (productRectangleScoreMeasure a b).real s = score a b s := by
+  rw [productRectangleScoreMeasure_eq_rectangleScoreMeasure]
+  exact rectangleScoreMeasure_real (a := a) (b := b) hs
+
 lemma pairwiseDisjoint_inter_rectangle
     {ι : Type*} {sets : ι → Set Point}
     (hdisj : Pairwise (fun i j => Disjoint (sets i) (sets j))) :
