@@ -1,4 +1,5 @@
 import SquareFacts.OneSquareScore
+import Mathlib.MeasureTheory.Group.Measure
 
 open scoped BigOperators ENNReal
 open Set MeasureTheory
@@ -57,8 +58,46 @@ def intervalScoreMeasure (lo hi : ℝ) : Measure ℝ :=
     + ((1 : ℝ≥0∞) / 2) • Measure.dirac lo
     + ((1 : ℝ≥0∞) / 2) • Measure.dirac hi
 
+instance intervalScoreMeasure.instSFinite (lo hi : ℝ) :
+    SFinite (intervalScoreMeasure lo hi) := by
+  unfold intervalScoreMeasure
+  infer_instance
+
 def productRectangleScoreMeasure (a b : ℝ) : Measure Point :=
   (intervalScoreMeasure 0 a).prod (intervalScoreMeasure 0 b)
+
+lemma volume_restrict_Icc_map_sub (a x : ℝ) :
+    (volume.restrict (Icc (0 : ℝ) a)).map (fun t : ℝ => t - x)
+      = volume.restrict (Icc (-x) (a - x)) := by
+  let f : ℝ → ℝ := fun t => t - x
+  have hf : Measurable f := by fun_prop
+  have hpre : f ⁻¹' Icc (-x) (a - x) = Icc (0 : ℝ) a := by
+    ext t
+    dsimp [f]
+    constructor <;> intro h
+    · exact ⟨by linarith [h.1], by linarith [h.2]⟩
+    · exact ⟨by linarith [h.1], by linarith [h.2]⟩
+  have hrestrict :
+      (volume.map f).restrict (Icc (-x) (a - x))
+        =
+      (volume.restrict (Icc (0 : ℝ) a)).map f := by
+    rw [Measure.restrict_map hf measurableSet_Icc, hpre]
+  have hmap : volume.map f = volume := by
+    dsimp [f]
+    simpa [sub_eq_add_neg] using
+      (measurePreserving_add_right (volume : Measure ℝ) (-x)).map_eq
+  rw [← hrestrict, hmap]
+
+lemma intervalScoreMeasure_map_sub (a x : ℝ) :
+    (intervalScoreMeasure 0 a).map (fun t : ℝ => t - x)
+      = intervalScoreMeasure (-x) (a - x) := by
+  unfold intervalScoreMeasure
+  rw [Measure.map_add _ _ (by fun_prop)]
+  rw [Measure.map_add _ _ (by fun_prop)]
+  rw [volume_restrict_Icc_map_sub a x]
+  rw [Measure.map_smul, Measure.map_smul]
+  rw [Measure.map_dirac, Measure.map_dirac]
+  simp
 
 def interiorScoreMeasure (a b : ℝ) : Measure Point :=
   volume.restrict (rectangle a b)

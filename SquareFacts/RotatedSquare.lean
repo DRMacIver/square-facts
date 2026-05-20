@@ -49,6 +49,19 @@ lemma measurePreserving_translateToCenter (p : Point) :
     MeasurePreserving (translateToCenter p) volume volume := by
   convert (measurePreserving_add_right (volume : Measure Point) p) using 1
 
+lemma productRectangleScoreMeasure_map_translateFromCenter (a b : ℝ) (p : Point) :
+    (RectangleScore.productRectangleScoreMeasure a b).map (translateFromCenter p)
+      = centeredRectangleScoreMeasure a b p := by
+  unfold RectangleScore.productRectangleScoreMeasure centeredRectangleScoreMeasure
+  unfold translateFromCenter leftDistance rightDistance bottomDistance topDistance
+  change Measure.map (Prod.map (fun x : ℝ => x - p.1) (fun y : ℝ => y - p.2))
+      ((RectangleScore.intervalScoreMeasure 0 a).prod (RectangleScore.intervalScoreMeasure 0 b)) =
+    (RectangleScore.intervalScoreMeasure (-p.1) (a - p.1)).prod
+      (RectangleScore.intervalScoreMeasure (-p.2) (b - p.2))
+  rw [← Measure.map_prod_map _ _ (by fun_prop) (by fun_prop)]
+  rw [RectangleScore.intervalScoreMeasure_map_sub a p.1]
+  rw [RectangleScore.intervalScoreMeasure_map_sub b p.2]
+
 /--
 The open interior of the unit square centered at `p` whose local coordinate
 axes are `(c, s)` and `(-s, c)`.
