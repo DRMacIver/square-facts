@@ -1186,6 +1186,109 @@ lemma middleCover_measureReal_le_score_terms_high
         + volume.real (horizontalSlice c s b d) / 2
   nlinarith
 
+lemma middleCover_subset_boundingBox_high
+    {c s b d : ℝ}
+    (hc : 0 < c) (hs0 : 0 ≤ s) (hspos : 0 < s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hb_left : (c - s) / 2 ≤ b)
+    (hb_right : b ≤ 1 / (2 * c))
+    (hd0 : 0 ≤ d) (hd_low : 1 / (2 * c) ≤ d) (hd_top : d ≤ (c + s) / 2) :
+    middleCover c s b d
+      ⊆ Icc (0 : ℝ) (1 / (2 * c)) ×ˢ Icc (0 : ℝ) ((c + s) / 2) := by
+  intro p hp
+  rw [middleCover] at hp
+  rcases hp with ((((hA | hB) | hC) | hD) | hE)
+  · exact ⟨⟨hA.1.1, le_trans (le_of_lt hA.2.1.2) hb_right⟩,
+      ⟨hA.1.2.1, le_trans (le_of_lt hA.2.2.2) hd_top⟩⟩
+  · rcases hB with ⟨hxb, hy⟩
+    have hytop : p.2 < (c + s) / 2 := by
+      have hright_top :
+          (((1 : ℝ) / 2 - c * p.1) / s) < (c + s) / 2 := by
+        field_simp [hspos.ne']
+        ring_nf at hcircle ⊢
+        nlinarith [hxb.1, hb_left, hcircle]
+      exact lt_trans hy.2 hright_top
+    exact ⟨⟨le_of_lt (lt_of_le_of_lt hb0 hxb.1), le_of_lt hxb.2⟩,
+      ⟨le_of_lt hy.1, le_of_lt hytop⟩⟩
+  · have hCsq : p ∈ closedAxesQuadrantSquare c s :=
+      swappedTopCapRegion_subset_closedAxesQuadrantSquare hc hspos hd_low hC
+    rcases hC with ⟨hyd, hx⟩
+    have hxright : p.1 < 1 / (2 * c) := by
+      have hxc :
+          p.1 * c < (((1 : ℝ) / 2 - s * p.2) / c) * c :=
+        mul_lt_mul_of_pos_right hx.2 hc
+      have hcalc : (((1 : ℝ) / 2 - s * p.2) / c) * c
+          = (1 : ℝ) / 2 - s * p.2 := by
+        field_simp [hc.ne']
+      have hnonneg : 0 ≤ s * p.2 := mul_nonneg hs0 hCsq.2.1
+      field_simp [hc.ne']
+      nlinarith
+    exact ⟨⟨hCsq.1, le_of_lt hxright⟩,
+      ⟨hCsq.2.1, le_of_lt hyd.2⟩⟩
+  · have hpx : p.1 = b := by
+      simpa [verticalBoundarySegment] using hD.1
+    exact ⟨⟨by rw [hpx]; exact hb0, by rw [hpx]; exact hb_right⟩, hD.2⟩
+  · have hpy : p.2 = d := by
+      simpa [horizontalBoundarySegment] using hE.2
+    exact ⟨hE.1, ⟨by rw [hpy]; exact hd0, by rw [hpy]; exact hd_top⟩⟩
+
+lemma middleCover_measure_ne_top_high
+    {c s b d : ℝ}
+    (hc : 0 < c) (hs0 : 0 ≤ s) (hspos : 0 < s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hb_left : (c - s) / 2 ≤ b)
+    (hb_right : b ≤ 1 / (2 * c))
+    (hd0 : 0 ≤ d) (hd_low : 1 / (2 * c) ≤ d) (hd_top : d ≤ (c + s) / 2) :
+    volume.prod volume (middleCover c s b d) ≠ ∞ :=
+  measure_ne_top_of_subset
+    (middleCover_subset_boundingBox_high
+      hc hs0 hspos hcircle hb0 hb_left hb_right hd0 hd_low hd_top)
+    (by
+      rw [← Measure.volume_eq_prod ℝ ℝ]
+      exact (isCompact_Icc.prod isCompact_Icc).measure_ne_top)
+
+lemma quadrantScore_ge_quarter_middle_high
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hd0 : 0 ≤ d) (hspos : 0 < s)
+    (hb_left : (c - s) / 2 ≤ b) (hb_right : b ≤ 1 / (2 * c))
+    (hd_right : (((1 : ℝ) / 2 - c * b) / s) ≤ d)
+    (hd_low : 1 / (2 * c) ≤ d) (hd_top : d ≤ (c + s) / 2)
+    (hb_top : (((1 : ℝ) / 2 - s * d) / c) ≤ b) :
+    (1 : ℝ) / 4 ≤ quadrantScore c s b d := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  let L : Set Point := RegionBetween.leftVerticalClipRegion c s ((c - s) / 2)
+  let R : Set Point := RegionBetween.descendingRightCapRegion c s ((c - s) / 2)
+  have hpeak_subset : L ∪ R ⊆ middleCover c s b d := by
+    exact union_subset
+      (leftPeakRegion_subset_middleCover hc hs0 hspos hcircle hb_left)
+      (rightPeakRegion_subset_middleCover hc hs0 hsc hspos hcircle)
+  have hmiddle_finite :
+      volume.prod volume (middleCover c s b d) ≠ ∞ :=
+    middleCover_measure_ne_top_high
+      hc hs0 hspos hcircle hb0 hb_left hb_right hd0 hd_low hd_top
+  have hpeak_le_middle :
+      (1 : ℝ) / 4 ≤
+        (volume.prod volume).real (middleCover c s b d) := by
+    rw [← peakUnion_measureReal_eq_quarter hs0 hsc hcircle hspos]
+    exact measureReal_mono hpeak_subset hmiddle_finite
+  have hmiddle_le_score :
+      (volume.prod volume).real (middleCover c s b d)
+        ≤
+      (volume.prod volume).real
+          (closedAxesQuadrantSquare c s ∩ clipRectangle b d)
+        + volume.real (verticalSlice c s b d) / 2
+        + volume.real (horizontalSlice c s b d) / 2 :=
+    middleCover_measureReal_le_score_terms_high
+      hs0 hsc hcircle hb0 hd0 hspos hb_left hb_right
+      hd_right hd_low hd_top hb_top
+  have hcorner : 0 ≤ cornerIndicator c s b d / 4 := by
+    unfold cornerIndicator
+    split <;> positivity
+  unfold quadrantScore
+  nlinarith
+
 lemma quadrantScore_ge_quarter_lowHorizontal_closed
     {c s b d : ℝ}
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
