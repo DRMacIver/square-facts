@@ -92,6 +92,75 @@ lemma measurableSet_openUnitSquare (p : Point) (c s : ℝ) :
     MeasurableSet (openUnitSquare p c s) :=
   (isOpen_openUnitSquare p c s).measurableSet
 
+lemma openUnitSquare_neg_neg (p : Point) (c s : ℝ) :
+    openUnitSquare p (-c) (-s) = openUnitSquare p c s := by
+  ext q
+  unfold openUnitSquare
+  have h₁ :
+      (q.1 - p.1) * (-c) + (q.2 - p.2) * (-s)
+        = -((q.1 - p.1) * c + (q.2 - p.2) * s) := by
+    ring
+  have h₂ :
+      -(q.1 - p.1) * (-s) + (q.2 - p.2) * (-c)
+        = -(-(q.1 - p.1) * s + (q.2 - p.2) * c) := by
+    ring
+  constructor
+  · intro h
+    exact
+      ⟨by
+        rw [← abs_neg ((q.1 - p.1) * c + (q.2 - p.2) * s)]
+        convert h.1 using 2
+        ring,
+      by
+        rw [← abs_neg (-(q.1 - p.1) * s + (q.2 - p.2) * c)]
+        convert h.2 using 2
+        ring⟩
+  · intro h
+    exact
+      ⟨by
+        rw [h₁, abs_neg]
+        exact h.1,
+      by
+        rw [h₂, abs_neg]
+        exact h.2⟩
+
+lemma openUnitSquare_quarterTurn (p : Point) (c s : ℝ) :
+    openUnitSquare p (-s) c = openUnitSquare p c s := by
+  ext q
+  unfold openUnitSquare
+  have h₁ :
+      (q.1 - p.1) * (-s) + (q.2 - p.2) * c
+        = -(q.1 - p.1) * s + (q.2 - p.2) * c := by
+    ring
+  have h₂ :
+      -(q.1 - p.1) * c + (q.2 - p.2) * (-s)
+        = -((q.1 - p.1) * c + (q.2 - p.2) * s) := by
+    ring
+  constructor
+  · intro h
+    exact
+      ⟨by
+        rw [← abs_neg ((q.1 - p.1) * c + (q.2 - p.2) * s)]
+        convert h.2 using 2
+        ring,
+      by
+        convert h.1 using 2
+        ring⟩
+  · intro h
+    exact
+      ⟨by
+        convert h.2 using 2,
+      by
+        rw [h₂, abs_neg]
+        exact h.1⟩
+
+lemma openUnitSquare_quarterTurn' (p : Point) (c s : ℝ) :
+    openUnitSquare p s (-c) = openUnitSquare p c s := by
+  calc
+    openUnitSquare p s (-c) = openUnitSquare p (-c) (-s) := by
+      simpa using openUnitSquare_quarterTurn p (-c) (-s)
+    _ = openUnitSquare p c s := openUnitSquare_neg_neg p c s
+
 lemma center_distances_nonneg
     {a b : ℝ} {p : Point} (hp : p ∈ RectangleScore.rectangle a b) :
     0 ≤ leftDistance p ∧ 0 ≤ rightDistance a p ∧
