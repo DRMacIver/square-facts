@@ -436,6 +436,132 @@ lemma quadrantScore_ge_quarter_lowHorizontal
       hc hs0 hd0 hb hd hd_strict_or_tilt
   exact le_trans hmeasure hle
 
+lemma cos_eq_one_of_sin_eq_zero
+    {c s : ℝ} (hc : 0 < c) (hs : s = 0)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    c = 1 := by
+  subst s
+  have hsq : c ^ 2 = 1 := by nlinarith
+  have hmul : (c - 1) * (c + 1) = 0 := by
+    nlinarith
+  have hcplus : c + 1 ≠ 0 := by
+    nlinarith
+  have hminus : c - 1 = 0 := by
+    exact (mul_eq_zero.mp hmul).resolve_right hcplus
+  nlinarith
+
+lemma axisAlignedLargeSquare_subset_quadrantClip
+    {b d : ℝ} (hb : (1 : ℝ) / 2 ≤ b) (hd : (1 : ℝ) / 2 ≤ d) :
+    Ioo (0 : ℝ) ((1 : ℝ) / 2) ×ˢ Ioo (0 : ℝ) ((1 : ℝ) / 2)
+      ⊆ closedAxesQuadrantSquare 1 0 ∩ clipRectangle b d := by
+  intro p hp
+  rcases hp with ⟨hx, hy⟩
+  refine ⟨?_, ?_⟩
+  · dsimp [closedAxesQuadrantSquare]
+    refine ⟨le_of_lt hx.1, le_of_lt hy.1, ?_, ?_⟩
+    · nlinarith [hx.2]
+    · nlinarith [hy.2]
+  · dsimp [clipRectangle]
+    exact ⟨⟨hx.1, lt_of_lt_of_le hx.2 hb⟩,
+      ⟨hy.1, lt_of_lt_of_le hy.2 hd⟩⟩
+
+lemma axisAlignedLargeSquare_measureReal :
+    (volume.prod volume).real
+        (Ioo (0 : ℝ) ((1 : ℝ) / 2) ×ˢ Ioo (0 : ℝ) ((1 : ℝ) / 2))
+      = (1 : ℝ) / 4 := by
+  rw [MeasureTheory.measureReal_prod_prod]
+  rw [Real.volume_real_Ioo_of_le] <;> norm_num
+
+lemma quadrantScore_ge_quarter_axisAlignedLarge
+    {b d : ℝ} (hb : (1 : ℝ) / 2 ≤ b) (hd : (1 : ℝ) / 2 ≤ d) :
+    (1 : ℝ) / 4 ≤ quadrantScore 1 0 b d := by
+  have harea_mono :
+      (volume.prod volume).real
+          (Ioo (0 : ℝ) ((1 : ℝ) / 2) ×ˢ Ioo (0 : ℝ) ((1 : ℝ) / 2))
+        ≤
+      (volume.prod volume).real
+          (closedAxesQuadrantSquare 1 0 ∩ clipRectangle b d) :=
+    measureReal_mono
+      (axisAlignedLargeSquare_subset_quadrantClip hb hd)
+      (h₂ := quadrantClip_measure_ne_top 1 0 b d)
+  have harea :
+      (1 : ℝ) / 4 ≤
+        (volume.prod volume).real
+          (closedAxesQuadrantSquare 1 0 ∩ clipRectangle b d) := by
+    rw [← axisAlignedLargeSquare_measureReal]
+    exact harea_mono
+  have hv : 0 ≤ volume.real (verticalSlice 1 0 b d) / 2 := by
+    positivity
+  have hh : 0 ≤ volume.real (horizontalSlice 1 0 b d) / 2 := by
+    positivity
+  have hcorner : 0 ≤ cornerIndicator 1 0 b d / 4 := by
+    unfold cornerIndicator
+    split <;> positivity
+  unfold quadrantScore
+  nlinarith
+
+lemma quadrantScore_ge_quarter_leftVertical_closed
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hb : b ≤ (c - s) / 2)
+    (hd : (1 / (2 * c)) + (s / c) * b ≤ d) :
+    (1 : ℝ) / 4 ≤ quadrantScore c s b d := by
+  by_cases hstrict : b < (c - s) / 2 ∨ 0 < s
+  · exact quadrantScore_ge_quarter_leftVertical
+      hs0 hsc hcircle hb0 hb hstrict hd
+  · have hc : 0 < c :=
+      OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+    have hnot_b : ¬ b < (c - s) / 2 := by
+      intro h
+      exact hstrict (Or.inl h)
+    have hnot_s : ¬ 0 < s := by
+      intro h
+      exact hstrict (Or.inr h)
+    have hs_eq : s = 0 := le_antisymm (le_of_not_gt hnot_s) hs0
+    have hc_eq : c = 1 := cos_eq_one_of_sin_eq_zero hc hs_eq hcircle
+    have hb_large : (1 : ℝ) / 2 ≤ b := by
+      subst s
+      subst c
+      simpa using le_of_not_gt hnot_b
+    have hd_large : (1 : ℝ) / 2 ≤ d := by
+      subst s
+      subst c
+      simpa using hd
+    subst s
+    subst c
+    exact quadrantScore_ge_quarter_axisAlignedLarge hb_large hd_large
+
+lemma quadrantScore_ge_quarter_lowHorizontal_closed
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hd0 : 0 ≤ d) (hb : 1 / (2 * c) ≤ b)
+    (hd : d ≤ 1 / (2 * c)) :
+    (1 : ℝ) / 4 ≤ quadrantScore c s b d := by
+  by_cases hstrict : d < 1 / (2 * c) ∨ 0 < s
+  · exact quadrantScore_ge_quarter_lowHorizontal
+      hs0 hsc hcircle hd0 hb hd hstrict
+  · have hc : 0 < c :=
+      OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+    have hnot_d : ¬ d < 1 / (2 * c) := by
+      intro h
+      exact hstrict (Or.inl h)
+    have hnot_s : ¬ 0 < s := by
+      intro h
+      exact hstrict (Or.inr h)
+    have hs_eq : s = 0 := le_antisymm (le_of_not_gt hnot_s) hs0
+    have hc_eq : c = 1 := cos_eq_one_of_sin_eq_zero hc hs_eq hcircle
+    have hb_large : (1 : ℝ) / 2 ≤ b := by
+      subst s
+      subst c
+      simpa using hb
+    have hd_large : (1 : ℝ) / 2 ≤ d := by
+      subst s
+      subst c
+      simpa using le_of_not_gt hnot_d
+    subst s
+    subst c
+    exact quadrantScore_ge_quarter_axisAlignedLarge hb_large hd_large
+
 end
 
 end QuadrantScore
