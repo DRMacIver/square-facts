@@ -1396,6 +1396,146 @@ lemma swappedLowHorizontalClipRegion_subset_lowMiddleCover
       rw [lowMiddleCover]
       exact Or.inl (Or.inr hrightcap)
 
+lemma lowMiddleCover_measureReal_le_score_terms
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hspos : 0 < s)
+    (hb_left : (c - s) / 2 ≤ b) (hb_right : b ≤ 1 / (2 * c))
+    (hd_right : (((1 : ℝ) / 2 - c * b) / s) ≤ d) :
+    (volume.prod volume).real (lowMiddleCover c s b d)
+      ≤
+    (volume.prod volume).real
+        (closedAxesQuadrantSquare c s ∩ clipRectangle b d)
+      + volume.real (verticalSlice c s b d) / 2 := by
+  let μ : Measure Point := volume.prod volume
+  let A : Set Point := closedAxesQuadrantSquare c s ∩ clipRectangle b d
+  let B : Set Point := RegionBetween.descendingRightCapRegion c s b
+  let D : Set Point := verticalBoundarySegment b 0 ((c + s) / 2)
+  have hB :
+      μ.real B ≤ volume.real (verticalSlice c s b d) / 2 := by
+    dsimp [μ, B]
+    exact descendingRightCapRegion_le_half_verticalSlice
+      hs0 hsc hcircle hb0 hspos hb_left hb_right hd_right
+  have hD : μ.real D = 0 := by
+    dsimp [μ, D]
+    exact verticalBoundarySegment_measureReal_zero b 0 ((c + s) / 2)
+  have h₁ : μ.real ((A ∪ B) ∪ D) ≤ μ.real (A ∪ B) + μ.real D :=
+    measureReal_union_le _ _
+  have h₂ : μ.real (A ∪ B) ≤ μ.real A + μ.real B :=
+    measureReal_union_le _ _
+  unfold lowMiddleCover
+  change μ.real ((A ∪ B) ∪ D)
+      ≤ μ.real A + volume.real (verticalSlice c s b d) / 2
+  nlinarith
+
+lemma lowMiddleCover_subset_boundingBox
+    {c s b d : ℝ}
+    (hc : 0 < c) (hs0 : 0 ≤ s) (hsc : s ≤ c) (hspos : 0 < s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hb_left : (c - s) / 2 ≤ b)
+    (hb_right : b ≤ 1 / (2 * c)) (hd : d ≤ 1 / (2 * c)) :
+    lowMiddleCover c s b d
+      ⊆ Icc (0 : ℝ) (1 / (2 * c)) ×ˢ Icc (0 : ℝ) ((c + s) / 2) := by
+  intro p hp
+  rw [lowMiddleCover] at hp
+  rcases hp with ((hA | hB) | hD)
+  · have hr_top : 1 / (2 * c) ≤ (c + s) / 2 :=
+      quadrant_axis_intercept_le_top hc hs0 hsc hcircle
+    exact ⟨⟨hA.1.1, le_trans (le_of_lt hA.2.1.2) hb_right⟩,
+      ⟨hA.1.2.1, le_trans (le_trans (le_of_lt hA.2.2.2) hd) hr_top⟩⟩
+  · rcases hB with ⟨hxb, hy⟩
+    have hytop : p.2 < (c + s) / 2 := by
+      have hright_top :
+          (((1 : ℝ) / 2 - c * p.1) / s) < (c + s) / 2 := by
+        field_simp [hspos.ne']
+        ring_nf at hcircle ⊢
+        nlinarith [hxb.1, hb_left, hcircle]
+      exact lt_trans hy.2 hright_top
+    exact ⟨⟨le_of_lt (lt_of_le_of_lt hb0 hxb.1), le_of_lt hxb.2⟩,
+      ⟨le_of_lt hy.1, le_of_lt hytop⟩⟩
+  · have hpx : p.1 = b := by
+      simpa [verticalBoundarySegment] using hD.1
+    exact ⟨⟨by rw [hpx]; exact hb0, by rw [hpx]; exact hb_right⟩, hD.2⟩
+
+lemma lowMiddleCover_measure_ne_top
+    {c s b d : ℝ}
+    (hc : 0 < c) (hs0 : 0 ≤ s) (hsc : s ≤ c) (hspos : 0 < s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hb_left : (c - s) / 2 ≤ b)
+    (hb_right : b ≤ 1 / (2 * c)) (hd : d ≤ 1 / (2 * c)) :
+    volume.prod volume (lowMiddleCover c s b d) ≠ ∞ :=
+  measure_ne_top_of_subset
+    (lowMiddleCover_subset_boundingBox
+      hc hs0 hsc hspos hcircle hb0 hb_left hb_right hd)
+    (by
+      rw [← Measure.volume_eq_prod ℝ ℝ]
+      exact (isCompact_Icc.prod isCompact_Icc).measure_ne_top)
+
+lemma width_le_of_rightHeight_le
+    {c s b d : ℝ}
+    (hc : 0 < c) (hspos : 0 < s)
+    (hd_right : (((1 : ℝ) / 2 - c * b) / s) ≤ d) :
+    (1 / (2 * c)) - (s / c) * d ≤ b := by
+  have hmul := mul_le_mul_of_nonneg_right hd_right hspos.le
+  have hcalc : (((1 : ℝ) / 2 - c * b) / s) * s
+      = (1 : ℝ) / 2 - c * b := by
+    field_simp [hspos.ne']
+  have hdc : (1 : ℝ) / 2 - c * b ≤ d * s := by
+    nlinarith [hmul, hcalc]
+  field_simp [hc.ne']
+  nlinarith
+
+lemma quadrantScore_ge_quarter_middle_low
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hd0 : 0 ≤ d) (hspos : 0 < s)
+    (hb_left : (c - s) / 2 ≤ b) (hb_right : b ≤ 1 / (2 * c))
+    (hd_right : (((1 : ℝ) / 2 - c * b) / s) ≤ d)
+    (hd : d ≤ 1 / (2 * c)) :
+    (1 : ℝ) / 4 ≤ quadrantScore c s b d := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  have hwidth :
+      (1 / (2 * c)) - (s / c) * d ≤ b :=
+    width_le_of_rightHeight_le hc hspos hd_right
+  have hlow_ge :
+      (1 : ℝ) / 4 ≤ RegionBetween.lowHorizontalMeasureScore c s d :=
+    RegionBetween.lowHorizontalMeasureScore_ge_quarter
+      hs0 hsc hcircle hd0 hd
+  have harea :
+      (volume.prod volume).real (RegionBetween.lowHorizontalClipRegion c s d)
+        ≤ (volume.prod volume).real (lowMiddleCover c s b d) := by
+    rw [← lowHorizontalClipRegion_swap_measureReal c s d]
+    exact measureReal_mono
+      (swappedLowHorizontalClipRegion_subset_lowMiddleCover
+        hc hs0 hsc hspos hcircle hd)
+      (lowMiddleCover_measure_ne_top
+        hc hs0 hsc hspos hcircle hb0 hb_left hb_right hd)
+  have hcover :
+      (volume.prod volume).real (lowMiddleCover c s b d)
+        ≤
+      (volume.prod volume).real
+          (closedAxesQuadrantSquare c s ∩ clipRectangle b d)
+        + volume.real (verticalSlice c s b d) / 2 :=
+    lowMiddleCover_measureReal_le_score_terms
+      hs0 hsc hcircle hb0 hspos hb_left hb_right hd_right
+  have hboundary_subset :
+      RegionBetween.lowHorizontalBoundarySlice c s d
+        ⊆ horizontalSlice c s b d :=
+    lowHorizontalBoundarySlice_subset_horizontalSlice_of_width
+      hc hs0 hd0 hwidth hd (Or.inr hspos)
+  have hboundary :
+      volume.real (RegionBetween.lowHorizontalBoundarySlice c s d)
+        ≤ volume.real (horizontalSlice c s b d) :=
+    measureReal_mono hboundary_subset
+      (h₂ := horizontalSlice_measure_ne_top c s b d)
+  have hcorner : 0 ≤ cornerIndicator c s b d / 4 := by
+    unfold cornerIndicator
+    split <;> positivity
+  unfold RegionBetween.lowHorizontalMeasureScore at hlow_ge
+  unfold quadrantScore
+  nlinarith
+
 lemma quadrantScore_ge_quarter_lowHorizontal_closed
     {c s b d : ℝ}
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
