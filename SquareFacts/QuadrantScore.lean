@@ -1912,6 +1912,104 @@ lemma quadrantScore_ge_quarter_right_high
   unfold quadrantScore
   nlinarith
 
+lemma peakUnion_subset_quadrantClip_of_right_top
+    {c s b d : ℝ}
+    (hc : 0 < c) (hs0 : 0 ≤ s) (hsc : s ≤ c) (hspos : 0 < s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb_right : 1 / (2 * c) ≤ b)
+    (hd_top : (c + s) / 2 ≤ d) :
+    RegionBetween.leftVerticalClipRegion c s ((c - s) / 2)
+      ∪ RegionBetween.descendingRightCapRegion c s ((c - s) / 2)
+      ⊆ closedAxesQuadrantSquare c s ∩ clipRectangle b d := by
+  intro p hp
+  have hleft_right : (c - s) / 2 ≤ 1 / (2 * c) := by
+    field_simp [hc.ne']
+    nlinarith [mul_nonneg hc.le hs0, sq_nonneg s]
+  rcases hp with hL | hR
+  · have hsq : p ∈ closedAxesQuadrantSquare c s :=
+      leftVerticalClipRegion_subset_closedAxesQuadrantSquare
+        hc hs0 hcircle (le_refl _) hL
+    have hpeak_clip :
+        p ∈ clipRectangle ((c - s) / 2) ((c + s) / 2) :=
+      leftPeakRegion_subset_clipRectangle hc hspos hcircle hL
+    have hclip : p ∈ clipRectangle b d :=
+      ⟨⟨hpeak_clip.1.1,
+          lt_of_lt_of_le hpeak_clip.1.2 (le_trans hleft_right hb_right)⟩,
+        ⟨hpeak_clip.2.1, lt_of_lt_of_le hpeak_clip.2.2 hd_top⟩⟩
+    exact ⟨hsq, hclip⟩
+  · have hpeak0 : 0 ≤ (c - s) / 2 := by nlinarith [hsc]
+    have hsq : p ∈ closedAxesQuadrantSquare c s :=
+      descendingRightCapRegion_subset_closedAxesQuadrantSquare
+        hc hspos hcircle hpeak0 (le_refl _) hR
+    have hpeak_clip :
+        p ∈ clipRectangle (1 / (2 * c)) ((c + s) / 2) :=
+      rightPeakRegion_subset_clipRectangle hc hsc hspos hcircle hR
+    have hclip : p ∈ clipRectangle b d :=
+      ⟨⟨hpeak_clip.1.1, lt_of_lt_of_le hpeak_clip.1.2 hb_right⟩,
+        ⟨hpeak_clip.2.1, lt_of_lt_of_le hpeak_clip.2.2 hd_top⟩⟩
+    exact ⟨hsq, hclip⟩
+
+lemma quadrantScore_ge_quarter_right_above_top
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hspos : 0 < s)
+    (hb_right : 1 / (2 * c) ≤ b)
+    (hd_top : (c + s) / 2 ≤ d) :
+    (1 : ℝ) / 4 ≤ quadrantScore c s b d := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  have hpeak_subset :
+      RegionBetween.leftVerticalClipRegion c s ((c - s) / 2)
+        ∪ RegionBetween.descendingRightCapRegion c s ((c - s) / 2)
+        ⊆ closedAxesQuadrantSquare c s ∩ clipRectangle b d :=
+    peakUnion_subset_quadrantClip_of_right_top
+      hc hs0 hsc hspos hcircle hb_right hd_top
+  have hpeak_le_area :
+      (1 : ℝ) / 4 ≤
+        (volume.prod volume).real
+          (closedAxesQuadrantSquare c s ∩ clipRectangle b d) := by
+    rw [← peakUnion_measureReal_eq_quarter hs0 hsc hcircle hspos]
+    exact measureReal_mono hpeak_subset
+      (quadrantClip_measure_ne_top c s b d)
+  have hvertical : 0 ≤ volume.real (verticalSlice c s b d) / 2 := by
+    positivity
+  have hhorizontal : 0 ≤ volume.real (horizontalSlice c s b d) / 2 := by
+    positivity
+  have hcorner : 0 ≤ cornerIndicator c s b d / 4 := by
+    unfold cornerIndicator
+    split <;> positivity
+  unfold quadrantScore
+  nlinarith
+
+lemma quadrantScore_ge_quarter_of_b_ge_right
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hd0 : 0 ≤ d) (hb_right : 1 / (2 * c) ≤ b) :
+    (1 : ℝ) / 4 ≤ quadrantScore c s b d := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  by_cases hspos : 0 < s
+  · by_cases hd_low_case : d ≤ 1 / (2 * c)
+    · exact quadrantScore_ge_quarter_lowHorizontal
+        hs0 hsc hcircle hd0 hb_right hd_low_case (Or.inr hspos)
+    · have hd_low : 1 / (2 * c) ≤ d :=
+        le_of_lt (lt_of_not_ge hd_low_case)
+      by_cases hd_top_case : d ≤ (c + s) / 2
+      · exact quadrantScore_ge_quarter_right_high
+          hs0 hsc hcircle hd0 hspos hb_right hd_low hd_top_case
+      · exact quadrantScore_ge_quarter_right_above_top
+          hs0 hsc hcircle hspos hb_right
+          (le_of_lt (lt_of_not_ge hd_top_case))
+  · have hs_eq : s = 0 := le_antisymm (le_of_not_gt hspos) hs0
+    have hc_eq : c = 1 := cos_eq_one_of_sin_eq_zero hc hs_eq hcircle
+    have hb_axis : (1 : ℝ) / 2 ≤ b := by
+      subst s
+      subst c
+      simpa using hb_right
+    subst s
+    subst c
+    exact quadrantScore_ge_quarter_axisAlignedRight hb_axis hd0
+
 lemma quadrantScore_ge_quarter_lowHorizontal_closed
     {c s b d : ℝ}
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
