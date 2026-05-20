@@ -58,6 +58,14 @@ def intervalScoreMeasure (lo hi : ℝ) : Measure ℝ :=
     + ((1 : ℝ≥0∞) / 2) • Measure.dirac lo
     + ((1 : ℝ≥0∞) / 2) • Measure.dirac hi
 
+def negativeIntervalScoreMeasure (l : ℝ) : Measure ℝ :=
+  volume.restrict (Ioc (-l) 0)
+    + ((1 : ℝ≥0∞) / 2) • Measure.dirac (-l)
+
+def positiveIntervalScoreMeasure (r : ℝ) : Measure ℝ :=
+  volume.restrict (Ioc 0 r)
+    + ((1 : ℝ≥0∞) / 2) • Measure.dirac r
+
 instance intervalScoreMeasure.instSFinite (lo hi : ℝ) :
     SFinite (intervalScoreMeasure lo hi) := by
   unfold intervalScoreMeasure
@@ -68,6 +76,26 @@ instance intervalScoreMeasure.instIsFiniteMeasure (lo hi : ℝ) :
   measure_univ_lt_top := by
     unfold intervalScoreMeasure
     simp [Measure.add_apply, Measure.smul_apply, ENNReal.add_lt_top]
+
+lemma volume_restrict_Icc_eq_negative_add_positive
+    {l r : ℝ} (hl : 0 ≤ l) (hr : 0 ≤ r) :
+    volume.restrict (Icc (-l) r)
+      = volume.restrict (Ioc (-l) 0) + volume.restrict (Ioc 0 r) := by
+  rw [← restrict_Ioc_eq_restrict_Icc (μ := volume) (a := -l) (b := r)]
+  have hdisj : Disjoint (Ioc (-l) 0) (Ioc (0 : ℝ) r) := by
+    rw [disjoint_left]
+    intro x hx hy
+    linarith [hx.2, hy.1]
+  rw [← Measure.restrict_union hdisj measurableSet_Ioc]
+  rw [Ioc_union_Ioc_eq_Ioc (by linarith) hr]
+
+lemma intervalScoreMeasure_eq_negative_add_positive
+    {l r : ℝ} (hl : 0 ≤ l) (hr : 0 ≤ r) :
+    intervalScoreMeasure (-l) r
+      = negativeIntervalScoreMeasure l + positiveIntervalScoreMeasure r := by
+  unfold intervalScoreMeasure negativeIntervalScoreMeasure positiveIntervalScoreMeasure
+  rw [volume_restrict_Icc_eq_negative_add_positive hl hr]
+  abel
 
 def productRectangleScoreMeasure (a b : ℝ) : Measure Point :=
   (intervalScoreMeasure 0 a).prod (intervalScoreMeasure 0 b)
