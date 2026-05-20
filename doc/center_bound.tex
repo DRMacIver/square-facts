@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\length}{length}
+
+\title{A First Center Bound for Unit Square Packings}
+\author{Square Facts}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Statement}
+
+Throughout, a unit square means a closed Euclidean square of side length
+\(1\), in an arbitrary orientation.  A family of unit squares is
+\emph{interior-disjoint} if no two of their interiors intersect.
+
+\begin{theorem}[Rectangle center bound]\label{thm:center-bound}
+Let \(R\) be an axis-parallel rectangle of side lengths \(a,b\geq 0\).
+Suppose \(N\) interior-disjoint unit squares have their centers in \(R\).
+Then
+\[
+  N \leq (a+1)(b+1).
+\]
+If \(a\) and \(b\) are nonnegative integers, the bound is attained.
+\end{theorem}
+
+The rotations matter: the proof below does not replace the squares by
+axis-parallel squares with the same centers.  Instead it uses a scoring
+argument on the rectangle.
+
+\section{The rectangle score}
+
+For a unit square \(Q\) and a rectangle \(R\), define
+\[
+  \sigma_R(Q)
+  =
+  \area(Q\cap R)
+  +\frac12\,\length(Q\cap \partial R)
+  +\frac14\,\#\{v : v \text{ is a vertex of } R
+      \text{ and } v\in\operatorname{int} Q\}.
+\]
+Here \(Q\cap \partial R\) is measured by one-dimensional length along the
+four sides of \(R\).
+
+\begin{lemma}[One-square score]\label{lem:one-square-score}
+If \(Q\) is a unit square whose center lies in \(R\), then
+\[
+  \sigma_R(Q)\geq 1.
+\]
+\end{lemma}
+
+\begin{proof}
+Translate the picture so that the center of \(Q\) is the origin, and let
+\[
+  R=[-\alpha,\beta]\times[-\gamma,\delta],
+  \qquad
+  \alpha,\beta,\gamma,\delta\geq 0.
+\]
+The score can be written as the product-measure mass of \(Q\), where on an
+interval \([u,v]\) we use ordinary length in the interior and put an atom of
+mass \(1/2\) at each endpoint.  Thus
+\[
+  \sigma_R(Q)
+  =
+  (\lambda_{[-\alpha,\beta]}+\tfrac12\delta_{-\alpha}
+      +\tfrac12\delta_{\beta})
+  \otimes
+  (\lambda_{[-\gamma,\delta]}+\tfrac12\delta_{-\gamma}
+      +\tfrac12\delta_{\delta})(Q).
+\]
+
+The remaining check is local and elementary.  By the symmetries of the square
+and of the coordinate axes, it is enough to check that each of the four
+quadrants based at the center contributes at least \(1/4\).  Write
+\[
+  Q_\theta=\{(x,y): |x\cos\theta+y\sin\theta|\leq 1/2,\;
+  |-x\sin\theta+y\cos\theta|\leq 1/2\},
+  \qquad 0\leq\theta\leq\pi/4.
+\]
+Put \(c=\cos\theta\) and \(s=\sin\theta\).  The part of \(Q_\theta\) in the
+positive quadrant is the quadrilateral with vertices
+\[
+  O=(0,0),\quad
+  A=\left(\frac1{2c},0\right),\quad
+  B=\left(\frac{c-s}{2},\frac{c+s}{2}\right),\quad
+  C=\left(0,\frac1{2c}\right).
+\]
+Its area is \(1/4\).  Clip it by a rectangle \([0,u]\times[0,v]\), giving the
+same area/half-boundary/quarter-corner score but only in this quadrant.
+
+If \((u,v)\) lies inside the quadrilateral, the corner term alone contributes
+\(1/4\).  If \(u\) is to the left of \(B\) and \((u,v)\) is above the
+quadrilateral, the quadrant score is
+\[
+  \frac{u}{2c}+\frac{s u^2}{2c}
+  +\frac12\left(\frac1{2c}+\frac{s}{c}u\right),
+\]
+which is minimized at \(u=0\) and is then \(1/(4c)\geq 1/4\).
+
+If \(u\) is between the \(x\)-coordinates of \(B\) and \(A\), the missed
+right-hand part is triangular and is covered by half of the vertical boundary
+slice, because the remaining horizontal distance is at most \(1\).  Any
+additional top cap is also triangular and is covered by half of the horizontal
+boundary slice, because the remaining vertical distance is at most \(1\).  If
+\(u\) is beyond \(A\), the same argument becomes a one-dimensional horizontal
+clipping estimate; below \(C\) the relevant quadratic lies above the chord
+joining its endpoint values, and above \(C\) the top cap is triangular.  In all
+cases the quadrant contribution is at least \(1/4\).
+
+Applying the same argument in the four quadrants and summing gives
+\(\sigma_R(Q)\geq 4\cdot(1/4)=1\).
+\end{proof}
+
+\begin{remark}
+The final assembly from this lemma to Theorem~\ref{thm:center-bound} is checked
+in \texttt{SquareFacts.CenterBound.card\_le\_of\_rotated\_square\_scores}.
+The finite summation and rectangle-measure bookkeeping used by that theorem are
+isolated and checked in Lean in
+\texttt{SquareFacts.Basic.card\_le\_of\_scores} and
+\texttt{SquareFacts.RectangleScore.card\_le\_of\_score\_ge\_one}.  The
+algebraic first-quadrant clipping inequalities used in
+Lemma~\ref{lem:one-square-score} are checked in
+\texttt{SquareFacts.OneSquareScore.quadrantScoreCertificate\_ge\_quarter}.
+The remaining formal bridge is to identify those algebraic quadrant scores
+with the measure-theoretic area, boundary, and corner contributions of an
+actual clipped rotated square.  The corresponding open rotated-square set and
+its measurability are defined in \texttt{SquareFacts.RotatedSquare}; the
+measure calculations for the two explicit clipping formulas are checked in
+\texttt{SquareFacts.RegionBetween}, and their containment in the normalized
+first-quadrant square is checked in \texttt{SquareFacts.QuadrantGeometry}.
+The local first-quadrant score and the checked bridge from the explicit
+left-edge and low-horizontal clipping formulas into that score are in
+\texttt{SquareFacts.QuadrantScore}.
+\end{remark}
+
+\section{Proof of the bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:center-bound}]
+Let the packed squares be \(Q_1,\dots,Q_N\).  By
+Lemma~\ref{lem:one-square-score},
+\[
+  N \leq \sum_{i=1}^N \sigma_R(Q_i).
+\]
+We now bound the three parts of the total score.
+
+First, since the interiors of the squares are disjoint,
+\[
+  \sum_{i=1}^N \area(Q_i\cap R)\leq \area(R)=ab.
+\]
+Second, on each side of \(R\), the relative interiors of the line segments
+\(Q_i\cap \partial R\) are disjoint.  Therefore
+\[
+  \sum_{i=1}^N \length(Q_i\cap\partial R)
+  \leq \length(\partial R)=2a+2b.
+\]
+Third, a vertex of \(R\) can lie in the interior of at most one of the packed
+squares; otherwise two square interiors would meet.  Hence the total corner
+count is at most \(4\).  Combining these estimates gives
+\[
+\begin{aligned}
+  N
+  &\leq
+  ab+\frac12(2a+2b)+\frac14\cdot4 \\
+  &=ab+a+b+1\\
+  &=(a+1)(b+1).
+\end{aligned}
+\]
+\end{proof}
+
+\section{Sharpness for integer side lengths}
+
+If \(a,b\in\mathbb N\), place one axis-parallel unit square centered at each
+lattice point
+\[
+  (i,j), \qquad 0\leq i\leq a,\quad 0\leq j\leq b.
+\]
+There are \((a+1)(b+1)\) such centers.  Adjacent squares may share boundary
+segments, but their interiors are disjoint.  Thus the upper bound is tight.
+The center containment, pairwise disjointness of the open interiors, and
+cardinality count for this construction are checked in
+\texttt{SquareFacts.Sharpness}.
+
+\end{document}
