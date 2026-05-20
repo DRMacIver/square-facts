@@ -155,6 +155,21 @@ lemma openUnitSquare_preimage_centered
     exact ⟨by simpa using h.1, by simpa [sub_eq_add_neg, add_comm, add_left_comm,
       add_assoc, mul_comm, mul_left_comm, mul_assoc] using h.2⟩
 
+lemma score_openUnitSquare_eq_centeredScore
+    (a b : ℝ) (p : Point) (c s : ℝ) :
+    RectangleScore.score a b (openUnitSquare p c s)
+      =
+    (centeredRectangleScoreMeasure a b p).real (openUnitSquare (0, 0) c s) := by
+  rw [← RectangleScore.productRectangleScoreMeasure_real
+    (a := a) (b := b) (s := openUnitSquare p c s) (measurableSet_openUnitSquare p c s)]
+  rw [openUnitSquare_preimage_centered p c s]
+  rw [← map_measureReal_apply
+    (μ := RectangleScore.productRectangleScoreMeasure a b)
+    (f := translateFromCenter p)
+    (by unfold translateFromCenter; fun_prop)
+    (measurableSet_openUnitSquare (0, 0) c s)]
+  rw [productRectangleScoreMeasure_map_translateFromCenter]
+
 lemma center_mem_openUnitSquare
     (p : Point) (c s : ℝ) :
     p ∈ openUnitSquare p c s := by
