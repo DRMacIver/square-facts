@@ -100,6 +100,11 @@ def middleCover (c s b d : ℝ) : Set Point :=
     ∪ verticalBoundarySegment b 0 ((c + s) / 2)
     ∪ horizontalBoundarySegment d 0 (1 / (2 * c))
 
+def lowMiddleCover (c s b d : ℝ) : Set Point :=
+  (closedAxesQuadrantSquare c s ∩ clipRectangle b d)
+    ∪ RegionBetween.descendingRightCapRegion c s b
+    ∪ verticalBoundarySegment b 0 ((c + s) / 2)
+
 lemma clipRectangle_subset_Icc_prod_Icc (b d : ℝ) :
     clipRectangle b d ⊆ Icc (0 : ℝ) b ×ˢ Icc (0 : ℝ) d := by
   intro p hp
@@ -1331,6 +1336,65 @@ lemma quadrantScore_ge_quarter_middle_high
     split <;> positivity
   unfold quadrantScore
   nlinarith
+
+lemma quadrant_axis_intercept_le_top
+    {c s : ℝ} (hc : 0 < c) (hs0 : 0 ≤ s) (hsc : s ≤ c)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    1 / (2 * c) ≤ (c + s) / 2 := by
+  field_simp [hc.ne']
+  have hs2_le_cs : s ^ 2 ≤ c * s := by
+    simpa [pow_two, mul_comm, mul_left_comm, mul_assoc] using
+      mul_le_mul_of_nonneg_right hsc hs0
+  nlinarith
+
+lemma swappedLowHorizontalClipRegion_subset_lowMiddleCover
+    {c s b d : ℝ}
+    (hc : 0 < c) (hs0 : 0 ≤ s) (hsc : s ≤ c) (hspos : 0 < s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hd : d ≤ 1 / (2 * c)) :
+    swappedLowHorizontalClipRegion c s d
+      ⊆ lowMiddleCover c s b d := by
+  intro p hp
+  have hsq : p ∈ closedAxesQuadrantSquare c s :=
+    swappedLowHorizontalClipRegion_subset_closedAxesQuadrantSquare
+      hc hs0 hd hp
+  rcases hp with ⟨hyd, hx⟩
+  by_cases hxlt : p.1 < b
+  · have hclip : p ∈ clipRectangle b d :=
+      ⟨⟨hx.1, hxlt⟩, hyd⟩
+    rw [lowMiddleCover]
+    exact Or.inl (Or.inl ⟨hsq, hclip⟩)
+  · have hxle : b ≤ p.1 := le_of_not_gt hxlt
+    by_cases hxeq : p.1 = b
+    · have htop : p.2 ≤ (c + s) / 2 := by
+        have hr_top : 1 / (2 * c) ≤ (c + s) / 2 :=
+          quadrant_axis_intercept_le_top hc hs0 hsc hcircle
+        exact le_trans (le_trans (le_of_lt hyd.2) hd) hr_top
+      have hvline : p ∈ verticalBoundarySegment b 0 ((c + s) / 2) :=
+        ⟨hxeq, ⟨le_of_lt hyd.1, htop⟩⟩
+      rw [lowMiddleCover]
+      exact Or.inr hvline
+    · have hxgt : b < p.1 := lt_of_le_of_ne hxle (fun h => hxeq h.symm)
+      have hxright : p.1 < 1 / (2 * c) := by
+        have hsdiv_nonneg : 0 ≤ s / c := div_nonneg hs0 hc.le
+        have hy0 : 0 ≤ p.2 := le_of_lt hyd.1
+        have hwidth_le : (1 / (2 * c)) - (s / c) * p.2 ≤ 1 / (2 * c) := by
+          nlinarith [mul_nonneg hsdiv_nonneg hy0]
+        exact lt_of_lt_of_le hx.2 hwidth_le
+      have hheight : p.2 < ((1 : ℝ) / 2 - c * p.1) / s := by
+        have hxc :
+            p.1 * c < ((1 / (2 * c)) - (s / c) * p.2) * c :=
+          mul_lt_mul_of_pos_right hx.2 hc
+        have hcalc :
+            ((1 / (2 * c)) - (s / c) * p.2) * c
+              = (1 : ℝ) / 2 - s * p.2 := by
+          field_simp [hc.ne']
+        field_simp [hspos.ne']
+        nlinarith
+      have hrightcap : p ∈ RegionBetween.descendingRightCapRegion c s b :=
+        ⟨⟨hxgt, hxright⟩, ⟨hyd.1, hheight⟩⟩
+      rw [lowMiddleCover]
+      exact Or.inl (Or.inr hrightcap)
 
 lemma quadrantScore_ge_quarter_lowHorizontal_closed
     {c s b d : ℝ}
