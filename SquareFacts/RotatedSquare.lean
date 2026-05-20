@@ -21,6 +21,10 @@ def centeredRectangle (a b : ℝ) (p : Point) : Set Point :=
   Icc (-leftDistance p) (rightDistance a p)
     ×ˢ Icc (-bottomDistance p) (topDistance b p)
 
+noncomputable def centeredRectangleScoreMeasure (a b : ℝ) (p : Point) : Measure Point :=
+  (RectangleScore.intervalScoreMeasure (-leftDistance p) (rightDistance a p)).prod
+    (RectangleScore.intervalScoreMeasure (-bottomDistance p) (topDistance b p))
+
 def translateFromCenter (p : Point) (q : Point) : Point :=
   (q.1 - p.1, q.2 - p.2)
 
@@ -81,6 +85,20 @@ lemma center_distances_nonneg
   rcases hp with ⟨hx, hy⟩
   unfold leftDistance rightDistance bottomDistance topDistance
   exact ⟨hx.1, sub_nonneg.mpr hx.2, hy.1, sub_nonneg.mpr hy.2⟩
+
+lemma centeredRectangle_left_le_right
+    {a b : ℝ} {p : Point} (hp : p ∈ RectangleScore.rectangle a b) :
+    -leftDistance p ≤ rightDistance a p := by
+  have h := center_distances_nonneg (a := a) (b := b) hp
+  unfold leftDistance rightDistance at h ⊢
+  linarith
+
+lemma centeredRectangle_bottom_le_top
+    {a b : ℝ} {p : Point} (hp : p ∈ RectangleScore.rectangle a b) :
+    -bottomDistance p ≤ topDistance b p := by
+  have h := center_distances_nonneg (a := a) (b := b) hp
+  unfold bottomDistance topDistance at h ⊢
+  linarith
 
 lemma translateFromCenter_mem_centeredRectangle_iff
     {a b : ℝ} {p q : Point} :
