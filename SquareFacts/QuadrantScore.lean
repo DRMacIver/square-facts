@@ -93,6 +93,13 @@ def quadrantScore (c s b d : ℝ) : ℝ :=
     + volume.real (horizontalSlice c s b d) / 2
     + cornerIndicator c s b d / 4
 
+def middleCover (c s b d : ℝ) : Set Point :=
+  (closedAxesQuadrantSquare c s ∩ clipRectangle b d)
+    ∪ RegionBetween.descendingRightCapRegion c s b
+    ∪ swappedTopCapRegion c s d
+    ∪ verticalBoundarySegment b 0 ((c + s) / 2)
+    ∪ horizontalBoundarySegment d 0 (1 / (2 * c))
+
 lemma clipRectangle_subset_Icc_prod_Icc (b d : ℝ) :
     clipRectangle b d ⊆ Icc (0 : ℝ) b ×ˢ Icc (0 : ℝ) d := by
   intro p hp
@@ -913,6 +920,60 @@ lemma topCapRegion_le_half_horizontalSlice
     measureReal_mono hboundary_subset
       (h₂ := horizontalSlice_measure_ne_top c s b d)
   nlinarith
+
+lemma leftPeakRegion_subset_middleCover
+    {c s b d : ℝ}
+    (hc : 0 < c) (hs0 : 0 ≤ s) (hspos : 0 < s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb_left : (c - s) / 2 ≤ b) :
+    RegionBetween.leftVerticalClipRegion c s ((c - s) / 2)
+      ⊆ middleCover c s b d := by
+  intro p hp
+  have hsq : p ∈ closedAxesQuadrantSquare c s :=
+    leftVerticalClipRegion_subset_closedAxesQuadrantSquare
+      hc hs0 hcircle (le_refl _) hp
+  rcases hp with ⟨hxp, hy⟩
+  have hpeak_right : (c - s) / 2 ≤ 1 / (2 * c) := by
+    field_simp [hc.ne']
+    nlinarith [mul_nonneg hc.le hs0, sq_nonneg s]
+  by_cases hydlt : p.2 < d
+  · have hclip : p ∈ clipRectangle b d :=
+      ⟨⟨hxp.1, lt_of_lt_of_le hxp.2 hb_left⟩, ⟨hy.1, hydlt⟩⟩
+    rw [middleCover]
+    exact Or.inl (Or.inl (Or.inl (Or.inl ⟨hsq, hclip⟩)))
+  · have hydle : d ≤ p.2 := le_of_not_gt hydlt
+    by_cases hyeq : p.2 = d
+    · have hhline : p ∈ horizontalBoundarySegment d 0 (1 / (2 * c)) := by
+        exact ⟨⟨le_of_lt hxp.1, le_trans (le_of_lt hxp.2) hpeak_right⟩, hyeq⟩
+      rw [middleCover]
+      exact Or.inr hhline
+    · have hydgt : d < p.2 := lt_of_le_of_ne hydle (fun h => hyeq h.symm)
+      have hsdiv_pos : 0 < s / c := div_pos hspos hc
+      have hmul := mul_lt_mul_of_pos_left hxp.2 hsdiv_pos
+      have hpeak_height :
+          (1 / (2 * c)) + (s / c) * ((c - s) / 2) = (c + s) / 2 := by
+        field_simp [hc.ne']
+        ring_nf at hcircle ⊢
+        nlinarith
+      have hytop : p.2 < (c + s) / 2 := by
+        nlinarith [hy.2, hmul, hpeak_height]
+      have hleft_lt : (p.2 * c - (1 : ℝ) / 2) / s < p.1 := by
+        have hyc :
+            p.2 * c < ((1 / (2 * c)) + (s / c) * p.1) * c :=
+          mul_lt_mul_of_pos_right hy.2 hc
+        have hcalc :
+            ((1 / (2 * c)) + (s / c) * p.1) * c
+              = (1 : ℝ) / 2 + s * p.1 := by
+          field_simp [hc.ne']
+        field_simp [hspos.ne']
+        nlinarith
+      have hright_lt : p.1 < ((1 : ℝ) / 2 - s * p.2) / c := by
+        field_simp [hc.ne']
+        nlinarith [hsq.2.2.1]
+      have htopcap : p ∈ swappedTopCapRegion c s d :=
+        ⟨⟨hydgt, hytop⟩, ⟨hleft_lt, hright_lt⟩⟩
+      rw [middleCover]
+      exact Or.inl (Or.inl (Or.inr htopcap))
 
 lemma quadrantScore_ge_quarter_lowHorizontal_closed
     {c s b d : ℝ}
