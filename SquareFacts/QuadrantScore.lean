@@ -699,6 +699,90 @@ lemma quadrantScore_ge_quarter_of_descending_corner
     (rightCorner_mem_closedAxesQuadrantSquare
       hc hspos hcircle hb0 hd0 hb_left hd)
 
+lemma descendingRightCapRegion_subset_closedAxesQuadrantSquare
+    {c s b : ℝ}
+    (hc : 0 < c) (hspos : 0 < s) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hb_left : (c - s) / 2 ≤ b) :
+    RegionBetween.descendingRightCapRegion c s b
+      ⊆ closedAxesQuadrantSquare c s := by
+  intro p hp
+  rcases hp with ⟨hxb, hy⟩
+  refine ⟨le_trans hb0 (le_of_lt hxb.1), le_of_lt hy.1, ?_, ?_⟩
+  · have hys :
+        p.2 * s < (((1 : ℝ) / 2 - c * p.1) / s) * s :=
+      mul_lt_mul_of_pos_right hy.2 hspos
+    have hcalc : (((1 : ℝ) / 2 - c * p.1) / s) * s
+        = (1 : ℝ) / 2 - c * p.1 := by
+      field_simp [hspos.ne']
+    nlinarith
+  · have hxc :
+        p.2 * c < (((1 : ℝ) / 2 - c * p.1) / s) * c :=
+      mul_lt_mul_of_pos_right hy.2 hc
+    have hleft : (c - s) / 2 ≤ p.1 := le_trans hb_left (le_of_lt hxb.1)
+    have hbound :
+        -p.1 * s + (((1 : ℝ) / 2 - c * p.1) / s) * c
+          ≤ (1 : ℝ) / 2 := by
+      field_simp [hspos.ne']
+      ring_nf at hcircle ⊢
+      nlinarith
+    nlinarith
+
+lemma descendingRightBoundarySlice_subset_verticalSlice
+    {c s b d : ℝ}
+    (hc : 0 < c) (hspos : 0 < s) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hb_left : (c - s) / 2 ≤ b)
+    (hd : (((1 : ℝ) / 2 - c * b) / s) ≤ d) :
+    RegionBetween.descendingRightBoundarySlice c s b
+      ⊆ verticalSlice c s b d := by
+  intro y hy
+  dsimp [RegionBetween.descendingRightBoundarySlice] at hy
+  dsimp [verticalSlice, closedAxesQuadrantSquare]
+  refine ⟨⟨hy.1, lt_of_lt_of_le hy.2 hd⟩, hb0, le_of_lt hy.1, ?_, ?_⟩
+  · have hys :
+        y * s < (((1 : ℝ) / 2 - c * b) / s) * s :=
+      mul_lt_mul_of_pos_right hy.2 hspos
+    have hcalc : (((1 : ℝ) / 2 - c * b) / s) * s
+        = (1 : ℝ) / 2 - c * b := by
+      field_simp [hspos.ne']
+    nlinarith
+  · have hyc :
+        y * c < (((1 : ℝ) / 2 - c * b) / s) * c :=
+      mul_lt_mul_of_pos_right hy.2 hc
+    have hbound :
+        -b * s + (((1 : ℝ) / 2 - c * b) / s) * c
+          ≤ (1 : ℝ) / 2 := by
+      field_simp [hspos.ne']
+      ring_nf at hcircle ⊢
+      nlinarith
+    nlinarith
+
+lemma descendingRightCapRegion_le_half_verticalSlice
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hspos : 0 < s)
+    (hb_left : (c - s) / 2 ≤ b) (hb_right : b ≤ 1 / (2 * c))
+    (hd : (((1 : ℝ) / 2 - c * b) / s) ≤ d) :
+    (volume.prod volume).real (RegionBetween.descendingRightCapRegion c s b)
+      ≤ volume.real (verticalSlice c s b d) / 2 := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  have hcap :
+      (volume.prod volume).real (RegionBetween.descendingRightCapRegion c s b)
+        ≤ volume.real (RegionBetween.descendingRightBoundarySlice c s b) / 2 :=
+    RegionBetween.descendingRightCapRegion_le_half_boundarySlice
+      hs0 hsc hcircle hb0 hspos hb_right
+  have hboundary_subset :
+      RegionBetween.descendingRightBoundarySlice c s b
+        ⊆ verticalSlice c s b d :=
+    descendingRightBoundarySlice_subset_verticalSlice
+      hc hspos hcircle hb0 hb_left hd
+  have hboundary :
+      volume.real (RegionBetween.descendingRightBoundarySlice c s b)
+        ≤ volume.real (verticalSlice c s b d) :=
+    measureReal_mono hboundary_subset
+      (h₂ := verticalSlice_measure_ne_top c s b d)
+  nlinarith
+
 lemma quadrantScore_ge_quarter_lowHorizontal_closed
     {c s b d : ℝ}
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
