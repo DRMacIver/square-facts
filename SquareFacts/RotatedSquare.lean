@@ -1,4 +1,5 @@
 import SquareFacts.RectangleScore
+import SquareFacts.QuadrantScore
 import Mathlib.MeasureTheory.Group.Measure
 
 open Set MeasureTheory
@@ -169,6 +170,70 @@ lemma score_openUnitSquare_eq_centeredScore
     (by unfold translateFromCenter; fun_prop)
     (measurableSet_openUnitSquare (0, 0) c s)]
   rw [productRectangleScoreMeasure_map_translateFromCenter]
+
+lemma quadrantScore_le_rectangleScore_closedAxes
+    (c s b d : ℝ) :
+    QuadrantScore.quadrantScore c s b d
+      ≤ RectangleScore.score b d (QuadrantScore.closedAxesQuadrantSquare c s) := by
+  let Q : Set Point := QuadrantScore.closedAxesQuadrantSquare c s
+  have harea :
+      (volume.prod volume).real (Q ∩ QuadrantScore.clipRectangle b d)
+        ≤ volume.real (Q ∩ RectangleScore.rectangle b d) := by
+    rw [← Measure.volume_eq_prod ℝ ℝ]
+    exact measureReal_mono
+      (by
+        intro p hp
+        exact ⟨hp.1, QuadrantScore.clipRectangle_subset_Icc_prod_Icc b d hp.2⟩)
+      (h₂ := measure_ne_top_of_subset inter_subset_right
+        (RectangleScore.rectangle_measure_ne_top b d))
+  have hvertical :
+      volume.real (QuadrantScore.verticalSlice c s b d)
+        ≤ volume.real (RectangleScore.rightSide b d Q) := by
+    exact measureReal_mono
+      (by
+        intro y hy
+        exact ⟨Ioo_subset_Icc_self hy.1, hy.2⟩)
+      (h₂ := measure_ne_top_of_subset
+        (RectangleScore.rightSide_subset_Icc b d Q)
+        (RectangleScore.interval_measure_ne_top (0 : ℝ) d))
+  have hhorizontal :
+      volume.real (QuadrantScore.horizontalSlice c s b d)
+        ≤ volume.real (RectangleScore.topSide b d Q) := by
+    exact measureReal_mono
+      (by
+        intro x hx
+        exact ⟨Ioo_subset_Icc_self hx.1, hx.2⟩)
+      (h₂ := measure_ne_top_of_subset
+        (RectangleScore.topSide_subset_Icc b d Q)
+        (RectangleScore.interval_measure_ne_top (0 : ℝ) b))
+  have hbottom_nonneg : 0 ≤ volume.real (RectangleScore.bottomSide b Q) := by
+    positivity
+  have hleft_nonneg : 0 ≤ volume.real (RectangleScore.leftSide d Q) := by
+    positivity
+  have hcorner :
+      QuadrantScore.cornerIndicator c s b d
+        ≤ RectangleScore.cornerContribution b d Q := by
+    unfold QuadrantScore.cornerIndicator RectangleScore.cornerContribution
+      RectangleScore.cornerIndicator RectangleScore.corners
+    rw [Fin.sum_univ_four]
+    by_cases h00 : (0, 0) ∈ Q <;>
+      by_cases hb0 : (b, 0) ∈ Q <;>
+      by_cases h0d : (0, d) ∈ Q <;>
+      by_cases hbd : (b, d) ∈ Q <;>
+      norm_num [Q, h00, hb0, h0d, hbd]
+  unfold QuadrantScore.quadrantScore RectangleScore.score RectangleScore.areaContribution
+    RectangleScore.boundaryContribution
+  change (volume.prod volume).real (Q ∩ QuadrantScore.clipRectangle b d)
+      + volume.real (QuadrantScore.verticalSlice c s b d) / 2
+      + volume.real (QuadrantScore.horizontalSlice c s b d) / 2
+      + QuadrantScore.cornerIndicator c s b d / 4
+    ≤ volume.real (Q ∩ RectangleScore.rectangle b d)
+      + (volume.real (RectangleScore.bottomSide b Q)
+        + volume.real (RectangleScore.topSide b d Q)
+        + volume.real (RectangleScore.leftSide d Q)
+        + volume.real (RectangleScore.rightSide b d Q)) / 2
+      + RectangleScore.cornerContribution b d Q / 4
+  nlinarith
 
 lemma center_mem_openUnitSquare
     (p : Point) (c s : ℝ) :
