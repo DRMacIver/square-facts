@@ -52,6 +52,14 @@ def score (a b : ℝ) (s : Set Point) : ℝ :=
   areaContribution a b s + boundaryContribution a b s / 2
     + cornerContribution a b s / 4
 
+def intervalScoreMeasure (lo hi : ℝ) : Measure ℝ :=
+  volume.restrict (Icc lo hi)
+    + ((1 : ℝ≥0∞) / 2) • Measure.dirac lo
+    + ((1 : ℝ≥0∞) / 2) • Measure.dirac hi
+
+def productRectangleScoreMeasure (a b : ℝ) : Measure Point :=
+  (intervalScoreMeasure 0 a).prod (intervalScoreMeasure 0 b)
+
 def interiorScoreMeasure (a b : ℝ) : Measure Point :=
   volume.restrict (rectangle a b)
 
