@@ -154,6 +154,18 @@ lemma measurableSet_lowHorizontalClipRegion (c s d : ℝ) :
   exact measurableSet_regionBetween measurable_const
     (by fun_prop) measurableSet_Ioo
 
+lemma measurableSet_leftVerticalClipRegion (c s b : ℝ) :
+    MeasurableSet (RegionBetween.leftVerticalClipRegion c s b) := by
+  unfold RegionBetween.leftVerticalClipRegion
+  exact measurableSet_regionBetween measurable_const
+    (by fun_prop) measurableSet_Ioo
+
+lemma measurableSet_descendingRightCapRegion (c s b : ℝ) :
+    MeasurableSet (RegionBetween.descendingRightCapRegion c s b) := by
+  unfold RegionBetween.descendingRightCapRegion
+  exact measurableSet_regionBetween measurable_const
+    (by fun_prop) measurableSet_Ioo
+
 lemma measurableSet_topCapRegion (c s d : ℝ) :
     MeasurableSet (RegionBetween.topCapRegion c s d) := by
   unfold RegionBetween.topCapRegion
@@ -1039,6 +1051,85 @@ lemma rightPeakRegion_subset_middleCover
         ⟨⟨hxgt, hxp.2⟩, hy⟩
       rw [middleCover]
       exact Or.inl (Or.inl (Or.inl (Or.inr hrightcap)))
+
+lemma leftPeak_disjoint_rightPeak (c s : ℝ) :
+    Disjoint
+      (RegionBetween.leftVerticalClipRegion c s ((c - s) / 2))
+      (RegionBetween.descendingRightCapRegion c s ((c - s) / 2)) := by
+  rw [disjoint_left]
+  intro p hleft hright
+  exact (not_lt_of_ge (le_of_lt hright.1.1)) hleft.1.2
+
+lemma leftPeakRegion_subset_clipRectangle
+    {c s : ℝ}
+    (hc : 0 < c) (hspos : 0 < s) (hcircle : c ^ 2 + s ^ 2 = 1) :
+    RegionBetween.leftVerticalClipRegion c s ((c - s) / 2)
+      ⊆ clipRectangle ((c - s) / 2) ((c + s) / 2) := by
+  intro p hp
+  rcases hp with ⟨hxp, hy⟩
+  refine ⟨hxp, hy.1, ?_⟩
+  have hsdiv_pos : 0 < s / c := div_pos hspos hc
+  have hmul := mul_lt_mul_of_pos_left hxp.2 hsdiv_pos
+  have hpeak_height :
+      (1 / (2 * c)) + (s / c) * ((c - s) / 2) = (c + s) / 2 := by
+    field_simp [hc.ne']
+    ring_nf at hcircle ⊢
+    nlinarith
+  nlinarith [hy.2, hmul, hpeak_height]
+
+lemma rightPeakRegion_subset_clipRectangle
+    {c s : ℝ}
+    (hc : 0 < c) (hsc : s ≤ c) (hspos : 0 < s)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    RegionBetween.descendingRightCapRegion c s ((c - s) / 2)
+      ⊆ clipRectangle (1 / (2 * c)) ((c + s) / 2) := by
+  intro p hp
+  rcases hp with ⟨hxp, hy⟩
+  have hpeak0 : 0 ≤ (c - s) / 2 := by nlinarith [hsc]
+  refine ⟨⟨lt_of_le_of_lt hpeak0 hxp.1, hxp.2⟩, hy.1, ?_⟩
+  have hright_top :
+      (((1 : ℝ) / 2 - c * p.1) / s) < (c + s) / 2 := by
+    field_simp [hspos.ne']
+    ring_nf at hcircle ⊢
+    nlinarith [hxp.1, hcircle]
+  exact lt_trans hy.2 hright_top
+
+lemma leftPeakRegion_measure_ne_top
+    {c s : ℝ}
+    (hc : 0 < c) (hspos : 0 < s) (hcircle : c ^ 2 + s ^ 2 = 1) :
+    volume.prod volume
+        (RegionBetween.leftVerticalClipRegion c s ((c - s) / 2)) ≠ ∞ :=
+  measure_ne_top_of_subset
+    (leftPeakRegion_subset_clipRectangle hc hspos hcircle)
+    (clipRectangle_measure_ne_top ((c - s) / 2) ((c + s) / 2))
+
+lemma rightPeakRegion_measure_ne_top
+    {c s : ℝ}
+    (hc : 0 < c) (hsc : s ≤ c) (hspos : 0 < s)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    volume.prod volume
+        (RegionBetween.descendingRightCapRegion c s ((c - s) / 2)) ≠ ∞ :=
+  measure_ne_top_of_subset
+    (rightPeakRegion_subset_clipRectangle hc hsc hspos hcircle)
+    (clipRectangle_measure_ne_top (1 / (2 * c)) ((c + s) / 2))
+
+lemma peakUnion_measureReal_eq_quarter
+    {c s : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hspos : 0 < s) :
+    (volume.prod volume).real
+        (RegionBetween.leftVerticalClipRegion c s ((c - s) / 2)
+          ∪ RegionBetween.descendingRightCapRegion c s ((c - s) / 2))
+      =
+    (1 : ℝ) / 4 := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  rw [measureReal_union
+    (leftPeak_disjoint_rightPeak c s)
+    (measurableSet_descendingRightCapRegion c s ((c - s) / 2))
+    (h₁ := leftPeakRegion_measure_ne_top hc hspos hcircle)
+    (h₂ := rightPeakRegion_measure_ne_top hc hsc hspos hcircle)]
+  exact RegionBetween.peakLeftArea_add_peakRightCapArea hs0 hsc hcircle hspos
 
 lemma middleCover_measureReal_le_score_terms_high
     {c s b d : ℝ}
