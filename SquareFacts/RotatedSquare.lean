@@ -245,6 +245,34 @@ lemma rectangleScore_closedAxesQuadrantSquare_ge_quarter
     (QuadrantScore.quadrantScore_ge_quarter hs0 hsc hcircle hb0 hd0)
     (quadrantScore_le_rectangleScore_closedAxes c s b d)
 
+lemma closedAxesQuadrantSquare_subset_openUnitSquare
+    {c s : ℝ} (hs0 : 0 ≤ s) (hsc : s ≤ c) :
+    QuadrantScore.closedAxesQuadrantSquare c s
+      ⊆ openUnitSquare (0, 0) c s := by
+  intro p hp
+  rcases hp with ⟨hx0, hy0, hdiag, hanti_upper⟩
+  have hc0 : 0 ≤ c := le_trans hs0 hsc
+  unfold openUnitSquare
+  simp only [sub_zero]
+  constructor
+  · have hnonneg : 0 ≤ p.1 * c + p.2 * s := by positivity
+    rw [abs_of_nonneg hnonneg]
+    exact hdiag
+  · rw [abs_lt]
+    constructor
+    · have hx_mul : p.1 * s ≤ p.1 * c :=
+        mul_le_mul_of_nonneg_left hsc hx0
+      have hy_mul : -p.2 * c ≤ p.2 * s := by
+        have hnonneg : 0 ≤ p.2 * (c + s) :=
+          mul_nonneg hy0 (add_nonneg hc0 hs0)
+        nlinarith
+      have hle : p.1 * s - p.2 * c ≤ p.1 * c + p.2 * s := by
+        nlinarith
+      have hlt : p.1 * s - p.2 * c < (1 : ℝ) / 2 :=
+        lt_of_le_of_lt hle hdiag
+      nlinarith
+    · exact hanti_upper
+
 lemma center_mem_openUnitSquare
     (p : Point) (c s : ℝ) :
     p ∈ openUnitSquare p c s := by
