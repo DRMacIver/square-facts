@@ -52,6 +52,53 @@ def score (a b : ℝ) (s : Set Point) : ℝ :=
   areaContribution a b s + boundaryContribution a b s / 2
     + cornerContribution a b s / 4
 
+def interiorScoreMeasure (a b : ℝ) : Measure Point :=
+  volume.restrict (rectangle a b)
+
+def bottomScoreMeasure (a : ℝ) : Measure Point :=
+  ((1 : ℝ≥0∞) / 2) •
+    ((volume.restrict (Icc (0 : ℝ) a)).map fun x : ℝ => (x, 0))
+
+def topScoreMeasure (a b : ℝ) : Measure Point :=
+  ((1 : ℝ≥0∞) / 2) •
+    ((volume.restrict (Icc (0 : ℝ) a)).map fun x : ℝ => (x, b))
+
+def leftScoreMeasure (b : ℝ) : Measure Point :=
+  ((1 : ℝ≥0∞) / 2) •
+    ((volume.restrict (Icc (0 : ℝ) b)).map fun y : ℝ => (0, y))
+
+def rightScoreMeasure (a b : ℝ) : Measure Point :=
+  ((1 : ℝ≥0∞) / 2) •
+    ((volume.restrict (Icc (0 : ℝ) b)).map fun y : ℝ => (a, y))
+
+def cornerScoreMeasure (a b : ℝ) : Measure Point :=
+  ((1 : ℝ≥0∞) / 4) • Measure.dirac (0, 0)
+    + ((1 : ℝ≥0∞) / 4) • Measure.dirac (a, 0)
+    + ((1 : ℝ≥0∞) / 4) • Measure.dirac (0, b)
+    + ((1 : ℝ≥0∞) / 4) • Measure.dirac (a, b)
+
+/--
+The measure whose mass on a square is the rectangle score.  This is the
+expanded form of the product measure with Lebesgue mass on the rectangle
+interior and atoms of mass `1 / 2` on each endpoint of each coordinate
+interval.
+-/
+def rectangleScoreMeasure (a b : ℝ) : Measure Point :=
+  interiorScoreMeasure a b
+    + bottomScoreMeasure a
+    + topScoreMeasure a b
+    + leftScoreMeasure b
+    + rightScoreMeasure a b
+    + cornerScoreMeasure a b
+
+private lemma ennreal_toReal_half :
+    (((1 : ℝ≥0∞) / 2).toReal : ℝ) = (1 : ℝ) / 2 := by
+  norm_num
+
+private lemma ennreal_toReal_quarter :
+    (((1 : ℝ≥0∞) / 4).toReal : ℝ) = (1 : ℝ) / 4 := by
+  norm_num
+
 lemma measurableSet_rectangle : MeasurableSet (rectangle a b) :=
   measurableSet_Icc.prod measurableSet_Icc
 
@@ -78,6 +125,238 @@ lemma measurableSet_rightSide {s : Set Point} (hs : MeasurableSet s) :
   unfold rightSide
   refine measurableSet_Icc.inter ?_
   exact hs.preimage (by fun_prop)
+
+lemma interiorScoreMeasure_real {s : Set Point} (hs : MeasurableSet s) :
+    (interiorScoreMeasure a b).real s = areaContribution a b s := by
+  unfold interiorScoreMeasure areaContribution
+  rw [measureReal_restrict_apply hs]
+
+lemma bottomScoreMeasure_real {s : Set Point} (hs : MeasurableSet s) :
+    (bottomScoreMeasure a).real s = volume.real (bottomSide a s) / 2 := by
+  unfold bottomScoreMeasure
+  rw [measureReal_ennreal_smul_apply]
+  rw [map_measureReal_apply (by fun_prop) hs]
+  rw [measureReal_restrict_apply (hs.preimage (by fun_prop))]
+  have hset :
+      ((fun x : ℝ => (x, 0)) ⁻¹' s) ∩ Icc (0 : ℝ) a = bottomSide a s := by
+    ext x
+    simp [bottomSide, and_comm, and_assoc]
+  rw [hset]
+  rw [ennreal_toReal_half]
+  ring
+
+lemma topScoreMeasure_real {s : Set Point} (hs : MeasurableSet s) :
+    (topScoreMeasure a b).real s = volume.real (topSide a b s) / 2 := by
+  unfold topScoreMeasure
+  rw [measureReal_ennreal_smul_apply]
+  rw [map_measureReal_apply (by fun_prop) hs]
+  rw [measureReal_restrict_apply (hs.preimage (by fun_prop))]
+  have hset :
+      ((fun x : ℝ => (x, b)) ⁻¹' s) ∩ Icc (0 : ℝ) a = topSide a b s := by
+    ext x
+    simp [topSide, and_comm, and_assoc]
+  rw [hset]
+  rw [ennreal_toReal_half]
+  ring
+
+lemma leftScoreMeasure_real {s : Set Point} (hs : MeasurableSet s) :
+    (leftScoreMeasure b).real s = volume.real (leftSide b s) / 2 := by
+  unfold leftScoreMeasure
+  rw [measureReal_ennreal_smul_apply]
+  rw [map_measureReal_apply (by fun_prop) hs]
+  rw [measureReal_restrict_apply (hs.preimage (by fun_prop))]
+  have hset :
+      ((fun y : ℝ => (0, y)) ⁻¹' s) ∩ Icc (0 : ℝ) b = leftSide b s := by
+    ext y
+    simp [leftSide, and_comm, and_assoc]
+  rw [hset]
+  rw [ennreal_toReal_half]
+  ring
+
+lemma rightScoreMeasure_real {s : Set Point} (hs : MeasurableSet s) :
+    (rightScoreMeasure a b).real s = volume.real (rightSide a b s) / 2 := by
+  unfold rightScoreMeasure
+  rw [measureReal_ennreal_smul_apply]
+  rw [map_measureReal_apply (by fun_prop) hs]
+  rw [measureReal_restrict_apply (hs.preimage (by fun_prop))]
+  have hset :
+      ((fun y : ℝ => (a, y)) ⁻¹' s) ∩ Icc (0 : ℝ) b = rightSide a b s := by
+    ext y
+    simp [rightSide, and_comm, and_assoc]
+  rw [hset]
+  rw [ennreal_toReal_half]
+  ring
+
+lemma cornerScoreMeasure_real (a b : ℝ) (s : Set Point) :
+    (cornerScoreMeasure a b).real s = cornerContribution a b s / 4 := by
+  classical
+  let A : Measure Point := ((1 : ℝ≥0∞) / 4) • Measure.dirac (0, 0)
+  let B : Measure Point := ((1 : ℝ≥0∞) / 4) • Measure.dirac (a, 0)
+  let C : Measure Point := ((1 : ℝ≥0∞) / 4) • Measure.dirac (0, b)
+  let D : Measure Point := ((1 : ℝ≥0∞) / 4) • Measure.dirac (a, b)
+  unfold cornerScoreMeasure
+  change (A + B + C + D).real s = cornerContribution a b s / 4
+  have hA : A s ≠ ∞ := by
+    dsimp [A]
+    by_cases hp : (0, 0) ∈ s <;> simp [Measure.dirac_apply, hp]
+  have hB : B s ≠ ∞ := by
+    dsimp [B]
+    by_cases hp : (a, 0) ∈ s <;> simp [Measure.dirac_apply, hp]
+  have hC : C s ≠ ∞ := by
+    dsimp [C]
+    by_cases hp : (0, b) ∈ s <;> simp [Measure.dirac_apply, hp]
+  have hD : D s ≠ ∞ := by
+    dsimp [D]
+    by_cases hp : (a, b) ∈ s <;> simp [Measure.dirac_apply, hp]
+  have hAB : (A + B) s ≠ ∞ := by
+    simpa [Measure.add_apply] using ENNReal.add_ne_top.2 ⟨hA, hB⟩
+  have hABC : (A + B + C) s ≠ ∞ := by
+    simpa [Measure.add_apply, add_assoc] using ENNReal.add_ne_top.2 ⟨hAB, hC⟩
+  rw [measureReal_add_apply (μ₁ := A + B + C) (μ₂ := D) hABC hD]
+  rw [measureReal_add_apply (μ₁ := A + B) (μ₂ := C) hAB hC]
+  rw [measureReal_add_apply (μ₁ := A) (μ₂ := B) hA hB]
+  have hdirac (p : Point) : (Measure.dirac p).real s = if p ∈ s then 1 else 0 := by
+    by_cases hp : p ∈ s <;> simp [Measure.real, hp]
+  dsimp [A, B, C, D]
+  rw [measureReal_ennreal_smul_apply, measureReal_ennreal_smul_apply,
+    measureReal_ennreal_smul_apply, measureReal_ennreal_smul_apply]
+  rw [ennreal_toReal_quarter]
+  rw [hdirac (0, 0), hdirac (a, 0), hdirac (0, b), hdirac (a, b)]
+  unfold cornerContribution cornerIndicator corners
+  rw [Fin.sum_univ_four]
+  simp [div_eq_mul_inv]
+  split_ifs <;> ring
+
+private lemma intervalMapHalfMeasure_apply_ne_top
+    (l r : ℝ) (f : ℝ → Point) (hf : Measurable f) (s : Set Point) :
+    (((1 : ℝ≥0∞) / 2) • ((volume.restrict (Icc l r)).map f)) s ≠ ∞ := by
+  have hbase_univ : ((volume.restrict (Icc l r)).map f) Set.univ ≠ ∞ := by
+    rw [Measure.map_apply hf MeasurableSet.univ]
+    have hrestrict_univ : (volume.restrict (Icc l r)) Set.univ ≠ ∞ := by
+      rw [Measure.restrict_apply MeasurableSet.univ]
+      simp
+    simp
+  have hbase : ((volume.restrict (Icc l r)).map f) s ≠ ∞ :=
+    measure_ne_top_of_subset (subset_univ s) hbase_univ
+  rw [Measure.smul_apply]
+  exact ENNReal.mul_ne_top (by norm_num) hbase
+
+lemma interiorScoreMeasure_apply_ne_top (a b : ℝ) {s : Set Point}
+    (hs : MeasurableSet s) :
+    interiorScoreMeasure a b s ≠ ∞ := by
+  unfold interiorScoreMeasure
+  rw [Measure.restrict_apply hs]
+  have hrect : volume (rectangle a b) ≠ ∞ := by
+    unfold rectangle
+    exact (isCompact_Icc.prod isCompact_Icc).measure_ne_top
+  exact measure_ne_top_of_subset inter_subset_right hrect
+
+lemma bottomScoreMeasure_apply_ne_top (a : ℝ) (s : Set Point) :
+    bottomScoreMeasure a s ≠ ∞ := by
+  unfold bottomScoreMeasure
+  exact intervalMapHalfMeasure_apply_ne_top 0 a (fun x : ℝ => (x, 0)) (by fun_prop) s
+
+lemma topScoreMeasure_apply_ne_top (a b : ℝ) (s : Set Point) :
+    topScoreMeasure a b s ≠ ∞ := by
+  unfold topScoreMeasure
+  exact intervalMapHalfMeasure_apply_ne_top 0 a (fun x : ℝ => (x, b)) (by fun_prop) s
+
+lemma leftScoreMeasure_apply_ne_top (b : ℝ) (s : Set Point) :
+    leftScoreMeasure b s ≠ ∞ := by
+  unfold leftScoreMeasure
+  exact intervalMapHalfMeasure_apply_ne_top 0 b (fun y : ℝ => (0, y)) (by fun_prop) s
+
+lemma rightScoreMeasure_apply_ne_top (a b : ℝ) (s : Set Point) :
+    rightScoreMeasure a b s ≠ ∞ := by
+  unfold rightScoreMeasure
+  exact intervalMapHalfMeasure_apply_ne_top 0 b (fun y : ℝ => (a, y)) (by fun_prop) s
+
+private lemma quarterDirac_apply_ne_top (p : Point) (s : Set Point) :
+    (((1 : ℝ≥0∞) / 4) • Measure.dirac p) s ≠ ∞ := by
+  rw [Measure.smul_apply]
+  refine ENNReal.mul_ne_top (by norm_num) ?_
+  by_cases hp : p ∈ s <;> simp [Measure.dirac_apply, hp]
+
+lemma cornerScoreMeasure_apply_ne_top (a b : ℝ) (s : Set Point) :
+    cornerScoreMeasure a b s ≠ ∞ := by
+  let A : Measure Point := ((1 : ℝ≥0∞) / 4) • Measure.dirac (0, 0)
+  let B : Measure Point := ((1 : ℝ≥0∞) / 4) • Measure.dirac (a, 0)
+  let C : Measure Point := ((1 : ℝ≥0∞) / 4) • Measure.dirac (0, b)
+  let D : Measure Point := ((1 : ℝ≥0∞) / 4) • Measure.dirac (a, b)
+  have hA : A s ≠ ∞ := by
+    dsimp [A]
+    exact quarterDirac_apply_ne_top (0, 0) s
+  have hB : B s ≠ ∞ := by
+    dsimp [B]
+    exact quarterDirac_apply_ne_top (a, 0) s
+  have hC : C s ≠ ∞ := by
+    dsimp [C]
+    exact quarterDirac_apply_ne_top (0, b) s
+  have hD : D s ≠ ∞ := by
+    dsimp [D]
+    exact quarterDirac_apply_ne_top (a, b) s
+  unfold cornerScoreMeasure
+  change (A + B + C + D) s ≠ ∞
+  have hAB : (A + B) s ≠ ∞ := by
+    simpa [Measure.add_apply] using ENNReal.add_ne_top.2 ⟨hA, hB⟩
+  have hABC : (A + B + C) s ≠ ∞ := by
+    simpa [Measure.add_apply, add_assoc] using ENNReal.add_ne_top.2 ⟨hAB, hC⟩
+  simpa [Measure.add_apply, add_assoc] using ENNReal.add_ne_top.2 ⟨hABC, hD⟩
+
+lemma rectangleScoreMeasure_real {s : Set Point} (hs : MeasurableSet s) :
+    (rectangleScoreMeasure a b).real s = score a b s := by
+  let I : Measure Point := interiorScoreMeasure a b
+  let BM : Measure Point := bottomScoreMeasure a
+  let T : Measure Point := topScoreMeasure a b
+  let L : Measure Point := leftScoreMeasure b
+  let R : Measure Point := rightScoreMeasure a b
+  let C : Measure Point := cornerScoreMeasure a b
+  have hI : I s ≠ ∞ := by
+    dsimp [I]
+    exact interiorScoreMeasure_apply_ne_top a b hs
+  have hBM : BM s ≠ ∞ := by
+    dsimp [BM]
+    exact bottomScoreMeasure_apply_ne_top a s
+  have hT : T s ≠ ∞ := by
+    dsimp [T]
+    exact topScoreMeasure_apply_ne_top a b s
+  have hL : L s ≠ ∞ := by
+    dsimp [L]
+    exact leftScoreMeasure_apply_ne_top b s
+  have hR : R s ≠ ∞ := by
+    dsimp [R]
+    exact rightScoreMeasure_apply_ne_top a b s
+  have hC : C s ≠ ∞ := by
+    dsimp [C]
+    exact cornerScoreMeasure_apply_ne_top a b s
+  have hIBM : (I + BM) s ≠ ∞ := by
+    simpa [Measure.add_apply] using ENNReal.add_ne_top.2 ⟨hI, hBM⟩
+  have hIBMT : (I + BM + T) s ≠ ∞ := by
+    simpa [Measure.add_apply, add_assoc] using ENNReal.add_ne_top.2 ⟨hIBM, hT⟩
+  have hIBMTL : (I + BM + T + L) s ≠ ∞ := by
+    simpa [Measure.add_apply, add_assoc] using ENNReal.add_ne_top.2 ⟨hIBMT, hL⟩
+  have hIBMTLR : (I + BM + T + L + R) s ≠ ∞ := by
+    simpa [Measure.add_apply, add_assoc] using ENNReal.add_ne_top.2 ⟨hIBMTL, hR⟩
+  unfold rectangleScoreMeasure score boundaryContribution
+  change (I + BM + T + L + R + C).real s =
+    areaContribution a b s +
+      (volume.real (bottomSide a s) + volume.real (topSide a b s) +
+          volume.real (leftSide b s) + volume.real (rightSide a b s)) /
+        2 +
+    cornerContribution a b s / 4
+  rw [measureReal_add_apply (μ₁ := I + BM + T + L + R) (μ₂ := C) hIBMTLR hC]
+  rw [measureReal_add_apply (μ₁ := I + BM + T + L) (μ₂ := R) hIBMTL hR]
+  rw [measureReal_add_apply (μ₁ := I + BM + T) (μ₂ := L) hIBMT hL]
+  rw [measureReal_add_apply (μ₁ := I + BM) (μ₂ := T) hIBM hT]
+  rw [measureReal_add_apply (μ₁ := I) (μ₂ := BM) hI hBM]
+  dsimp [I, BM, T, L, R, C]
+  rw [interiorScoreMeasure_real (a := a) (b := b) hs,
+    bottomScoreMeasure_real (a := a) hs,
+    topScoreMeasure_real (a := a) (b := b) hs,
+    leftScoreMeasure_real (b := b) hs,
+    rightScoreMeasure_real (a := a) (b := b) hs,
+    cornerScoreMeasure_real a b s]
+  ring
 
 lemma pairwiseDisjoint_inter_rectangle
     {ι : Type*} {sets : ι → Set Point}
