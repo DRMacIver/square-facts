@@ -132,16 +132,12 @@ isolated and checked in Lean in
 algebraic first-quadrant clipping inequalities used in
 Lemma~\ref{lem:one-square-score} are checked in
 \texttt{SquareFacts.OneSquareScore.quadrantScoreCertificate\_ge\_quarter}.
-The remaining formal bridge is to identify those algebraic quadrant scores
-with the measure-theoretic area, boundary, and corner contributions of an
-actual clipped rotated square.  The corresponding open rotated-square set and
-its measurability are defined in \texttt{SquareFacts.RotatedSquare}; the
-measure calculations for the two explicit clipping formulas are checked in
-\texttt{SquareFacts.RegionBetween}, and their containment in the normalized
-first-quadrant square is checked in \texttt{SquareFacts.QuadrantGeometry}.
-The local first-quadrant score and the checked bridge from the explicit
-left-edge, low-horizontal, descending right-cap, and top-cap formulas into that
-score are in \texttt{SquareFacts.QuadrantScore}.
+The corresponding normalized measure-theoretic first-quadrant score and its
+case split proof are checked in
+\texttt{SquareFacts.QuadrantScore.quadrantScore\_ge\_quarter}.  The open
+rotated-square set and its measurability are defined in
+\texttt{SquareFacts.RotatedSquare}; the remaining formal bridge is to decompose
+an arbitrary clipped rotated square into the four normalized quadrant scores.
 \end{remark}
 
 \section{Proof of the bound}
