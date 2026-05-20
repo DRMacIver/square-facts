@@ -975,6 +975,71 @@ lemma leftPeakRegion_subset_middleCover
       rw [middleCover]
       exact Or.inl (Or.inl (Or.inr htopcap))
 
+lemma rightPeakRegion_subset_middleCover
+    {c s b d : ℝ}
+    (hc : 0 < c) (hs0 : 0 ≤ s) (hsc : s ≤ c) (hspos : 0 < s)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    RegionBetween.descendingRightCapRegion c s ((c - s) / 2)
+      ⊆ middleCover c s b d := by
+  intro p hp
+  have hpeak0 : 0 ≤ (c - s) / 2 := by nlinarith [hsc]
+  have hsq : p ∈ closedAxesQuadrantSquare c s :=
+    descendingRightCapRegion_subset_closedAxesQuadrantSquare
+      hc hspos hcircle hpeak0 (le_refl _) hp
+  rcases hp with ⟨hxp, hy⟩
+  have hpeak_right : (c - s) / 2 ≤ 1 / (2 * c) := by
+    field_simp [hc.ne']
+    nlinarith [mul_nonneg hc.le hs0, sq_nonneg s]
+  have hx_nonneg : 0 ≤ p.1 := le_trans hpeak0 (le_of_lt hxp.1)
+  have hx_right : p.1 ≤ 1 / (2 * c) := le_of_lt hxp.2
+  have hytop : p.2 < (c + s) / 2 := by
+    have hright_top :
+        (((1 : ℝ) / 2 - c * p.1) / s) < (c + s) / 2 := by
+      field_simp [hspos.ne']
+      ring_nf at hcircle ⊢
+      nlinarith [hxp.1, hcircle]
+    exact lt_trans hy.2 hright_top
+  by_cases hxlt : p.1 < b
+  · by_cases hydlt : p.2 < d
+    · have hclip : p ∈ clipRectangle b d :=
+        ⟨⟨lt_of_le_of_lt hpeak0 hxp.1, hxlt⟩, ⟨hy.1, hydlt⟩⟩
+      rw [middleCover]
+      exact Or.inl (Or.inl (Or.inl (Or.inl ⟨hsq, hclip⟩)))
+    · have hydle : d ≤ p.2 := le_of_not_gt hydlt
+      by_cases hyeq : p.2 = d
+      · have hhline : p ∈ horizontalBoundarySegment d 0 (1 / (2 * c)) := by
+          exact ⟨⟨hx_nonneg, hx_right⟩, hyeq⟩
+        rw [middleCover]
+        exact Or.inr hhline
+      · have hydgt : d < p.2 := lt_of_le_of_ne hydle (fun h => hyeq h.symm)
+        have hleft_lt : (p.2 * c - (1 : ℝ) / 2) / s < p.1 := by
+          field_simp [hspos.ne']
+          nlinarith [hsq.2.2.2]
+        have hright_lt : p.1 < ((1 : ℝ) / 2 - s * p.2) / c := by
+          have hys :
+              p.2 * s < (((1 : ℝ) / 2 - c * p.1) / s) * s :=
+            mul_lt_mul_of_pos_right hy.2 hspos
+          have hcalc : (((1 : ℝ) / 2 - c * p.1) / s) * s
+              = (1 : ℝ) / 2 - c * p.1 := by
+            field_simp [hspos.ne']
+          field_simp [hc.ne']
+          nlinarith
+        have htopcap : p ∈ swappedTopCapRegion c s d :=
+          ⟨⟨hydgt, hytop⟩, ⟨hleft_lt, hright_lt⟩⟩
+        rw [middleCover]
+        exact Or.inl (Or.inl (Or.inr htopcap))
+  · have hxle : b ≤ p.1 := le_of_not_gt hxlt
+    by_cases hxeq : p.1 = b
+    · have hvline : p ∈ verticalBoundarySegment b 0 ((c + s) / 2) := by
+        exact ⟨hxeq, ⟨le_of_lt hy.1, le_of_lt hytop⟩⟩
+      rw [middleCover]
+      exact Or.inl (Or.inr hvline)
+    · have hxgt : b < p.1 := lt_of_le_of_ne hxle (fun h => hxeq h.symm)
+      have hrightcap : p ∈ RegionBetween.descendingRightCapRegion c s b :=
+        ⟨⟨hxgt, hxp.2⟩, hy⟩
+      rw [middleCover]
+      exact Or.inl (Or.inl (Or.inl (Or.inr hrightcap)))
+
 lemma quadrantScore_ge_quarter_lowHorizontal_closed
     {c s b d : ℝ}
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
