@@ -66,6 +66,30 @@ def positiveIntervalScoreMeasure (r : ℝ) : Measure ℝ :=
   volume.restrict (Ioc 0 r)
     + ((1 : ℝ≥0∞) / 2) • Measure.dirac r
 
+lemma volume_restrict_Ioc_map_neg (r : ℝ) :
+    (volume.restrict (Ioc (0 : ℝ) r)).map Neg.neg
+      = volume.restrict (Ioc (-r) 0) := by
+  rw [← restrict_Ico_eq_restrict_Ioc (μ := volume) (a := -r) (b := 0)]
+  conv_rhs =>
+    rw [← Measure.map_neg_eq_self (volume : Measure ℝ)]
+    rw [measurableEmbedding_neg.restrict_map]
+  have hpre : Neg.neg ⁻¹' Ico (-r) 0 = Ioc (0 : ℝ) r := by
+    ext x
+    constructor
+    · intro hx
+      exact ⟨by linarith [hx.2], by linarith [hx.1]⟩
+    · intro hx
+      exact ⟨by linarith [hx.2], by linarith [hx.1]⟩
+  rw [hpre]
+
+lemma positiveIntervalScoreMeasure_map_neg (r : ℝ) :
+    (positiveIntervalScoreMeasure r).map Neg.neg
+      = negativeIntervalScoreMeasure r := by
+  unfold positiveIntervalScoreMeasure negativeIntervalScoreMeasure
+  rw [Measure.map_add _ _ (by fun_prop)]
+  rw [volume_restrict_Ioc_map_neg r]
+  rw [Measure.map_smul, Measure.map_dirac]
+
 instance negativeIntervalScoreMeasure.instSFinite (l : ℝ) :
     SFinite (negativeIntervalScoreMeasure l) := by
   unfold negativeIntervalScoreMeasure

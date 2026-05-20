@@ -43,6 +43,15 @@ noncomputable def upperRightScoreMeasure (r d : ℝ) : Measure Point :=
   (RectangleScore.positiveIntervalScoreMeasure r).prod
     (RectangleScore.positiveIntervalScoreMeasure d)
 
+def reflectOrigin (p : Point) : Point :=
+  (-p.1, -p.2)
+
+def rotateClockwise (p : Point) : Point :=
+  (p.2, -p.1)
+
+def rotateCounterclockwise (p : Point) : Point :=
+  (-p.2, p.1)
+
 noncomputable def upperRightInteriorMeasure (r d : ℝ) : Measure Point :=
   (volume.restrict (Ioc (0 : ℝ) r)).prod (volume.restrict (Ioc (0 : ℝ) d))
 
@@ -204,6 +213,52 @@ lemma upperRightScoreMeasure_real {r d : ℝ} {s : Set Point}
   dsimp [I, H, V, C]
   rw [upperRightInteriorMeasure_real hs, upperRightHorizontalMeasure_real hs,
     upperRightVerticalMeasure_real hs, upperRightCornerMeasure_real]
+
+lemma upperRightScoreMeasure_map_reflectOrigin (l d : ℝ) :
+    (upperRightScoreMeasure l d).map reflectOrigin
+      = lowerLeftScoreMeasure l d := by
+  unfold upperRightScoreMeasure lowerLeftScoreMeasure reflectOrigin
+  change Measure.map (Prod.map Neg.neg Neg.neg)
+      ((RectangleScore.positiveIntervalScoreMeasure l).prod
+        (RectangleScore.positiveIntervalScoreMeasure d))
+    =
+      (RectangleScore.negativeIntervalScoreMeasure l).prod
+        (RectangleScore.negativeIntervalScoreMeasure d)
+  rw [← Measure.map_prod_map _ _ (by fun_prop) (by fun_prop)]
+  rw [RectangleScore.positiveIntervalScoreMeasure_map_neg,
+    RectangleScore.positiveIntervalScoreMeasure_map_neg]
+
+lemma upperRightScoreMeasure_map_rotateClockwise (r d : ℝ) :
+    (upperRightScoreMeasure d r).map rotateClockwise
+      = lowerRightScoreMeasure r d := by
+  unfold upperRightScoreMeasure lowerRightScoreMeasure rotateClockwise
+  change Measure.map ((Prod.map id Neg.neg) ∘ Prod.swap)
+      ((RectangleScore.positiveIntervalScoreMeasure d).prod
+        (RectangleScore.positiveIntervalScoreMeasure r))
+    =
+      (RectangleScore.positiveIntervalScoreMeasure r).prod
+        (RectangleScore.negativeIntervalScoreMeasure d)
+  rw [← Measure.map_map (by fun_prop) measurable_swap]
+  rw [Measure.prod_swap]
+  rw [← Measure.map_prod_map _ _ (by fun_prop) (by fun_prop)]
+  rw [RectangleScore.positiveIntervalScoreMeasure_map_neg]
+  simp
+
+lemma upperRightScoreMeasure_map_rotateCounterclockwise (l d : ℝ) :
+    (upperRightScoreMeasure d l).map rotateCounterclockwise
+      = upperLeftScoreMeasure l d := by
+  unfold upperRightScoreMeasure upperLeftScoreMeasure rotateCounterclockwise
+  change Measure.map ((Prod.map Neg.neg id) ∘ Prod.swap)
+      ((RectangleScore.positiveIntervalScoreMeasure d).prod
+        (RectangleScore.positiveIntervalScoreMeasure l))
+    =
+      (RectangleScore.negativeIntervalScoreMeasure l).prod
+        (RectangleScore.positiveIntervalScoreMeasure d)
+  rw [← Measure.map_map (by fun_prop) measurable_swap]
+  rw [Measure.prod_swap]
+  rw [← Measure.map_prod_map _ _ (by fun_prop) (by fun_prop)]
+  rw [RectangleScore.positiveIntervalScoreMeasure_map_neg]
+  simp
 
 lemma centeredRectangleScoreMeasure_eq_quadrantMeasures
     {a b : ℝ} {p : Point}
@@ -394,6 +449,101 @@ lemma openUnitSquare_quarterTurn' (p : Point) (c s : ℝ) :
     openUnitSquare p s (-c) = openUnitSquare p (-c) (-s) := by
       simpa using openUnitSquare_quarterTurn p (-c) (-s)
     _ = openUnitSquare p c s := openUnitSquare_neg_neg p c s
+
+lemma reflectOrigin_preimage_openUnitSquare_origin (c s : ℝ) :
+    reflectOrigin ⁻¹' openUnitSquare (0, 0) c s
+      = openUnitSquare (0, 0) c s := by
+  ext q
+  constructor
+  · intro h
+    dsimp [reflectOrigin, openUnitSquare] at h ⊢
+    simp only [sub_zero] at h ⊢
+    exact
+      ⟨by
+        rw [← abs_neg (q.1 * c + q.2 * s)]
+        convert h.1 using 2
+        ring,
+      by
+        rw [← abs_neg (-q.1 * s + q.2 * c)]
+        convert h.2 using 2
+        ring⟩
+  · intro h
+    dsimp [reflectOrigin, openUnitSquare] at h ⊢
+    simp only [sub_zero] at h ⊢
+    exact
+      ⟨by
+        rw [show -q.1 * c + -q.2 * s = -(q.1 * c + q.2 * s) by ring, abs_neg]
+        exact h.1,
+      by
+        rw [show - -q.1 * s + -q.2 * c = -(-q.1 * s + q.2 * c) by ring,
+          abs_neg]
+        exact h.2⟩
+
+lemma rotateClockwise_preimage_openUnitSquare_origin (c s : ℝ) :
+    rotateClockwise ⁻¹' openUnitSquare (0, 0) c s
+      = openUnitSquare (0, 0) c s := by
+  have hpre :
+      rotateClockwise ⁻¹' openUnitSquare (0, 0) c s
+        = openUnitSquare (0, 0) (-s) c := by
+    ext q
+    constructor
+    · intro h
+      dsimp [rotateClockwise, openUnitSquare] at h ⊢
+      simp only [sub_zero] at h ⊢
+      exact
+        ⟨by
+          convert h.1 using 2
+          ring,
+        by
+          convert h.2 using 2
+          ring⟩
+    · intro h
+      dsimp [rotateClockwise, openUnitSquare] at h ⊢
+      simp only [sub_zero] at h ⊢
+      exact
+        ⟨by
+          convert h.1 using 2
+          ring,
+        by
+          convert h.2 using 2
+          ring⟩
+  calc
+    rotateClockwise ⁻¹' openUnitSquare (0, 0) c s
+        = openUnitSquare (0, 0) (-s) c := hpre
+    _ = openUnitSquare (0, 0) c s := openUnitSquare_quarterTurn (0, 0) c s
+
+lemma rotateCounterclockwise_preimage_openUnitSquare_origin (c s : ℝ) :
+    rotateCounterclockwise ⁻¹' openUnitSquare (0, 0) c s
+      = openUnitSquare (0, 0) c s := by
+  have hpre :
+      rotateCounterclockwise ⁻¹' openUnitSquare (0, 0) c s
+        = openUnitSquare (0, 0) s (-c) := by
+    ext q
+    constructor
+    · intro h
+      dsimp [rotateCounterclockwise, openUnitSquare] at h ⊢
+      simp only [sub_zero] at h ⊢
+      exact
+        ⟨by
+          convert h.1 using 2
+          ring,
+        by
+          convert h.2 using 2
+          ring⟩
+    · intro h
+      dsimp [rotateCounterclockwise, openUnitSquare] at h ⊢
+      simp only [sub_zero] at h ⊢
+      exact
+        ⟨by
+          convert h.1 using 2
+          ring,
+        by
+          convert h.2 using 2
+          ring⟩
+  calc
+    rotateCounterclockwise ⁻¹' openUnitSquare (0, 0) c s
+        = openUnitSquare (0, 0) s (-c) := hpre
+    _ = openUnitSquare (0, 0) c s := openUnitSquare_quarterTurn' (0, 0) c s
 
 lemma center_distances_nonneg
     {a b : ℝ} {p : Point} (hp : p ∈ RectangleScore.rectangle a b) :
@@ -691,6 +841,102 @@ lemma upperRightScoreMeasure_real_openUnitSquare_ge_quarter
   exact le_trans
     (QuadrantScore.quadrantScore_ge_quarter hs0 hsc hcircle hr0 hd0)
     (quadrantScore_le_upperRightScoreMeasure_real hs0 hsc)
+
+lemma lowerLeftScoreMeasure_real_openUnitSquare_eq_upperRight
+    (c s l d : ℝ) :
+    (lowerLeftScoreMeasure l d).real (openUnitSquare (0, 0) c s)
+      =
+    (upperRightScoreMeasure l d).real (openUnitSquare (0, 0) c s) := by
+  rw [← upperRightScoreMeasure_map_reflectOrigin l d]
+  rw [map_measureReal_apply (by unfold reflectOrigin; fun_prop)
+    (measurableSet_openUnitSquare (0, 0) c s)]
+  rw [reflectOrigin_preimage_openUnitSquare_origin c s]
+
+lemma lowerRightScoreMeasure_real_openUnitSquare_eq_upperRight
+    (c s r d : ℝ) :
+    (lowerRightScoreMeasure r d).real (openUnitSquare (0, 0) c s)
+      =
+    (upperRightScoreMeasure d r).real (openUnitSquare (0, 0) c s) := by
+  rw [← upperRightScoreMeasure_map_rotateClockwise r d]
+  rw [map_measureReal_apply (by unfold rotateClockwise; fun_prop)
+    (measurableSet_openUnitSquare (0, 0) c s)]
+  rw [rotateClockwise_preimage_openUnitSquare_origin c s]
+
+lemma upperLeftScoreMeasure_real_openUnitSquare_eq_upperRight
+    (c s l d : ℝ) :
+    (upperLeftScoreMeasure l d).real (openUnitSquare (0, 0) c s)
+      =
+    (upperRightScoreMeasure d l).real (openUnitSquare (0, 0) c s) := by
+  rw [← upperRightScoreMeasure_map_rotateCounterclockwise l d]
+  rw [map_measureReal_apply (by unfold rotateCounterclockwise; fun_prop)
+    (measurableSet_openUnitSquare (0, 0) c s)]
+  rw [rotateCounterclockwise_preimage_openUnitSquare_origin c s]
+
+lemma lowerLeftScoreMeasure_real_openUnitSquare_ge_quarter
+    {c s l d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hl0 : 0 ≤ l) (hd0 : 0 ≤ d) :
+    (1 : ℝ) / 4
+      ≤ (lowerLeftScoreMeasure l d).real (openUnitSquare (0, 0) c s) := by
+  rw [lowerLeftScoreMeasure_real_openUnitSquare_eq_upperRight c s l d]
+  exact upperRightScoreMeasure_real_openUnitSquare_ge_quarter
+    hs0 hsc hcircle hl0 hd0
+
+lemma lowerRightScoreMeasure_real_openUnitSquare_ge_quarter
+    {c s r d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hr0 : 0 ≤ r) (hd0 : 0 ≤ d) :
+    (1 : ℝ) / 4
+      ≤ (lowerRightScoreMeasure r d).real (openUnitSquare (0, 0) c s) := by
+  rw [lowerRightScoreMeasure_real_openUnitSquare_eq_upperRight c s r d]
+  exact upperRightScoreMeasure_real_openUnitSquare_ge_quarter
+    hs0 hsc hcircle hd0 hr0
+
+lemma upperLeftScoreMeasure_real_openUnitSquare_ge_quarter
+    {c s l d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hl0 : 0 ≤ l) (hd0 : 0 ≤ d) :
+    (1 : ℝ) / 4
+      ≤ (upperLeftScoreMeasure l d).real (openUnitSquare (0, 0) c s) := by
+  rw [upperLeftScoreMeasure_real_openUnitSquare_eq_upperRight c s l d]
+  exact upperRightScoreMeasure_real_openUnitSquare_ge_quarter
+    hs0 hsc hcircle hd0 hl0
+
+lemma centeredRectangleScoreMeasure_real_openUnitSquare_ge_one_of_normalized
+    {a b : ℝ} {p : Point} {c s : ℝ}
+    (hp : p ∈ RectangleScore.rectangle a b)
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (1 : ℝ)
+      ≤ (centeredRectangleScoreMeasure a b p).real
+        (openUnitSquare (0, 0) c s) := by
+  rcases center_distances_nonneg hp with ⟨hleft, hright, hbottom, htop⟩
+  rw [centeredRectangleScoreMeasure_real_eq_quadrantMeasures_real
+    (openUnitSquare (0, 0) c s) hleft hright hbottom htop]
+  have hLL :
+      (1 : ℝ) / 4
+        ≤ (lowerLeftScoreMeasure (leftDistance p) (bottomDistance p)).real
+          (openUnitSquare (0, 0) c s) :=
+    lowerLeftScoreMeasure_real_openUnitSquare_ge_quarter
+      hs0 hsc hcircle hleft hbottom
+  have hUL :
+      (1 : ℝ) / 4
+        ≤ (upperLeftScoreMeasure (leftDistance p) (topDistance b p)).real
+          (openUnitSquare (0, 0) c s) :=
+    upperLeftScoreMeasure_real_openUnitSquare_ge_quarter
+      hs0 hsc hcircle hleft htop
+  have hLR :
+      (1 : ℝ) / 4
+        ≤ (lowerRightScoreMeasure (rightDistance a p) (bottomDistance p)).real
+          (openUnitSquare (0, 0) c s) :=
+    lowerRightScoreMeasure_real_openUnitSquare_ge_quarter
+      hs0 hsc hcircle hright hbottom
+  have hUR :
+      (1 : ℝ) / 4
+        ≤ (upperRightScoreMeasure (rightDistance a p) (topDistance b p)).real
+          (openUnitSquare (0, 0) c s) :=
+    upperRightScoreMeasure_real_openUnitSquare_ge_quarter
+      hs0 hsc hcircle hright htop
+  nlinarith
 
 lemma rectangleScore_openUnitSquare_firstQuadrant_ge_quarter
     {c s b d : ℝ}
