@@ -235,6 +235,16 @@ lemma quadrantScore_le_rectangleScore_closedAxes
       + RectangleScore.cornerContribution b d Q / 4
   nlinarith
 
+lemma rectangleScore_closedAxesQuadrantSquare_ge_quarter
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hd0 : 0 ≤ d) :
+    (1 : ℝ) / 4
+      ≤ RectangleScore.score b d (QuadrantScore.closedAxesQuadrantSquare c s) := by
+  exact le_trans
+    (QuadrantScore.quadrantScore_ge_quarter hs0 hsc hcircle hb0 hd0)
+    (quadrantScore_le_rectangleScore_closedAxes c s b d)
+
 lemma center_mem_openUnitSquare
     (p : Point) (c s : ℝ) :
     p ∈ openUnitSquare p c s := by
