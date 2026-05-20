@@ -418,6 +418,37 @@ lemma closedAxesQuadrantSquare_subset_openUnitSquare
       nlinarith
     · exact hanti_upper
 
+lemma mem_openUnitSquare_origin_iff_mem_closedAxesQuadrantSquare
+    {c s : ℝ} (hs0 : 0 ≤ s) (hsc : s ≤ c)
+    {q : Point} (hx0 : 0 ≤ q.1) (hy0 : 0 ≤ q.2) :
+    q ∈ openUnitSquare (0, 0) c s
+      ↔ q ∈ QuadrantScore.closedAxesQuadrantSquare c s := by
+  constructor
+  · intro hq
+    have hc0 : 0 ≤ c := le_trans hs0 hsc
+    unfold openUnitSquare at hq
+    unfold QuadrantScore.closedAxesQuadrantSquare
+    simp only [sub_zero] at hq
+    refine ⟨hx0, hy0, ?_, ?_⟩
+    · have hnonneg : 0 ≤ q.1 * c + q.2 * s := by positivity
+      simpa [abs_of_nonneg hnonneg] using hq.1
+    · exact (abs_lt.mp hq.2).2
+  · exact fun hq =>
+      closedAxesQuadrantSquare_subset_openUnitSquare hs0 hsc hq
+
+lemma openUnitSquare_inter_nonnegativeQuadrant
+    {c s : ℝ} (hs0 : 0 ≤ s) (hsc : s ≤ c) :
+    openUnitSquare (0, 0) c s ∩ (Ici (0 : ℝ) ×ˢ Ici (0 : ℝ))
+      = QuadrantScore.closedAxesQuadrantSquare c s := by
+  ext q
+  constructor
+  · intro hq
+    exact (mem_openUnitSquare_origin_iff_mem_closedAxesQuadrantSquare
+      hs0 hsc hq.2.1 hq.2.2).mp hq.1
+  · intro hq
+    exact ⟨closedAxesQuadrantSquare_subset_openUnitSquare hs0 hsc hq,
+      ⟨hq.1, hq.2.1⟩⟩
+
 lemma rectangleScore_openUnitSquare_firstQuadrant_ge_quarter
     {c s b d : ℝ}
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
