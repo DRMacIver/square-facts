@@ -1057,6 +1057,74 @@ lemma centeredDistanceScoreMeasure_real_openUnitSquare_neg_ge_one_of_normalized
   exact centeredDistanceScoreMeasure_real_openUnitSquare_ge_one_of_normalized
     hl hr ht hb hs0 hsc hcircle
 
+lemma centeredDistanceScoreMeasure_real_openUnitSquare_ge_one_of_nonneg_first_abs_second_le
+    {l r b t c s : ℝ}
+    (hl : 0 ≤ l) (hr : 0 ≤ r) (hb : 0 ≤ b) (ht : 0 ≤ t)
+    (habs : |s| ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (1 : ℝ)
+      ≤ (centeredDistanceScoreMeasure l r b t).real
+        (openUnitSquare (0, 0) c s) := by
+  by_cases hs0 : 0 ≤ s
+  · have hsc : s ≤ c := by
+      simpa [abs_of_nonneg hs0] using habs
+    exact centeredDistanceScoreMeasure_real_openUnitSquare_ge_one_of_normalized
+      hl hr hb ht hs0 hsc hcircle
+  · have hs_nonpos : s ≤ 0 := le_of_not_ge hs0
+    have hneg0 : 0 ≤ -s := by linarith
+    have hneg_le : -s ≤ c := by
+      simpa [abs_of_nonpos hs_nonpos] using habs
+    have hcircle' : c ^ 2 + (-s) ^ 2 = 1 := by
+      nlinarith [hcircle]
+    simpa using
+      (centeredDistanceScoreMeasure_real_openUnitSquare_neg_ge_one_of_normalized
+        (l := l) (r := r) (b := b) (t := t) (c := c) (s := -s)
+        hl hr hb ht hneg0 hneg_le hcircle')
+
+lemma centeredDistanceScoreMeasure_real_openUnitSquare_ge_one
+    {l r b t c s : ℝ}
+    (hl : 0 ≤ l) (hr : 0 ≤ r) (hb : 0 ≤ b) (ht : 0 ≤ t)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (1 : ℝ)
+      ≤ (centeredDistanceScoreMeasure l r b t).real
+        (openUnitSquare (0, 0) c s) := by
+  by_cases hle : |s| ≤ |c|
+  · by_cases hc0 : 0 ≤ c
+    · have habs : |s| ≤ c := by
+        simpa [abs_of_nonneg hc0] using hle
+      exact
+        centeredDistanceScoreMeasure_real_openUnitSquare_ge_one_of_nonneg_first_abs_second_le
+          hl hr hb ht habs hcircle
+    · have hc_nonpos : c ≤ 0 := le_of_not_ge hc0
+      rw [← openUnitSquare_neg_neg (0, 0) c s]
+      have habs : |-s| ≤ -c := by
+        simpa [abs_neg, abs_of_nonpos hc_nonpos] using hle
+      have hcircle' : (-c) ^ 2 + (-s) ^ 2 = 1 := by
+        nlinarith [hcircle]
+      exact
+        centeredDistanceScoreMeasure_real_openUnitSquare_ge_one_of_nonneg_first_abs_second_le
+          (c := -c) (s := -s) hl hr hb ht habs hcircle'
+  · have hgt : |c| < |s| := lt_of_not_ge hle
+    by_cases hs0 : 0 ≤ s
+    · rw [← openUnitSquare_quarterTurn' (0, 0) c s]
+      have habs : |-c| ≤ s := by
+        have hc_abs_le_s : |c| ≤ s := by
+          simpa [abs_of_nonneg hs0] using le_of_lt hgt
+        simpa [abs_neg] using hc_abs_le_s
+      have hcircle' : s ^ 2 + (-c) ^ 2 = 1 := by
+        nlinarith [hcircle]
+      exact
+        centeredDistanceScoreMeasure_real_openUnitSquare_ge_one_of_nonneg_first_abs_second_le
+          (c := s) (s := -c) hl hr hb ht habs hcircle'
+    · have hs_nonpos : s ≤ 0 := le_of_not_ge hs0
+      rw [← openUnitSquare_quarterTurn (0, 0) c s]
+      have habs : |c| ≤ -s := by
+        simpa [abs_of_nonpos hs_nonpos] using le_of_lt hgt
+      have hcircle' : (-s) ^ 2 + c ^ 2 = 1 := by
+        nlinarith [hcircle]
+      exact
+        centeredDistanceScoreMeasure_real_openUnitSquare_ge_one_of_nonneg_first_abs_second_le
+          (c := -s) (s := c) hl hr hb ht habs hcircle'
+
 lemma centeredRectangleScoreMeasure_real_openUnitSquare_ge_one_of_normalized
     {a b : ℝ} {p : Point} {c s : ℝ}
     (hp : p ∈ RectangleScore.rectangle a b)
@@ -1068,6 +1136,18 @@ lemma centeredRectangleScoreMeasure_real_openUnitSquare_ge_one_of_normalized
   rw [centeredRectangleScoreMeasure_eq_centeredDistanceScoreMeasure]
   exact centeredDistanceScoreMeasure_real_openUnitSquare_ge_one_of_normalized
     hleft hright hbottom htop hs0 hsc hcircle
+
+lemma centeredRectangleScoreMeasure_real_openUnitSquare_ge_one
+    {a b : ℝ} {p : Point} {c s : ℝ}
+    (hp : p ∈ RectangleScore.rectangle a b)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (1 : ℝ)
+      ≤ (centeredRectangleScoreMeasure a b p).real
+        (openUnitSquare (0, 0) c s) := by
+  rcases center_distances_nonneg hp with ⟨hleft, hright, hbottom, htop⟩
+  rw [centeredRectangleScoreMeasure_eq_centeredDistanceScoreMeasure]
+  exact centeredDistanceScoreMeasure_real_openUnitSquare_ge_one
+    hleft hright hbottom htop hcircle
 
 lemma rectangleScore_openUnitSquare_firstQuadrant_ge_quarter
     {c s b d : ℝ}
