@@ -647,6 +647,18 @@ lemma quadrantScore_ge_quarter_of_b_le_left
   · exact quadrantScore_ge_quarter_leftVertical_closed
       hs0 hsc hcircle hb0 hb (le_of_not_gt hd_below)
 
+lemma quadrantScore_ge_quarter_axisAligned
+    {b d : ℝ} (hb0 : 0 ≤ b) (hd0 : 0 ≤ d) :
+    (1 : ℝ) / 4 ≤ quadrantScore 1 0 b d := by
+  by_cases hb : b ≤ (1 : ℝ) / 2
+  · have hs0 : (0 : ℝ) ≤ 0 := by norm_num
+    have hsc : (0 : ℝ) ≤ 1 := by norm_num
+    have hcircle : (1 : ℝ) ^ 2 + (0 : ℝ) ^ 2 = 1 := by norm_num
+    have hb_left : b ≤ ((1 : ℝ) - 0) / 2 := by simpa using hb
+    exact quadrantScore_ge_quarter_of_b_le_left
+      hs0 hsc hcircle hb0 hd0 hb_left
+  · exact quadrantScore_ge_quarter_axisAlignedRight (le_of_lt (lt_of_not_ge hb)) hd0
+
 lemma rightCorner_mem_closedAxesQuadrantSquare
     {c s b d : ℝ}
     (hc : 0 < c) (hspos : 0 < s) (hcircle : c ^ 2 + s ^ 2 = 1)
