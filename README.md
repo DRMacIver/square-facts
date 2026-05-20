@@ -18,15 +18,15 @@ See `TODO.md` for the current formalization handoff and open Lean tasks.
   and the clipping inequalities used in its proof.
 - `SquareFacts/RegionBetween.lean` begins the checked measure-theoretic bridge
   for the one-square lemma, using mathlib's `regionBetween` API to identify
-  the two explicit clipping formulas with actual Lebesgue area plus boundary
-  slice length.
+  the explicit clipping and cap formulas with actual Lebesgue area plus
+  boundary slice length.
 - `SquareFacts/QuadrantGeometry.lean` proves that those explicit measured
   clipping regions lie inside the normalized first-quadrant rotated square in
   the corresponding cases.
 - `SquareFacts/QuadrantScore.lean` defines the actual local first-quadrant
-  score and checks the bridge from the two explicit measured clipping formulas
-  into that score, including the coordinate swap needed for the horizontal
-  clipping formula.
+  score and checks the bridge from the explicit measured clipping and cap
+  formulas into that score, including the coordinate swaps needed for
+  horizontal/top formulas.
 - `SquareFacts/RectangleScore.lean` contains the checked measure-theoretic
   bookkeeping for the rectangle score: pairwise-disjoint measurable sets whose
   individual scores are at least `1` have cardinality at most
@@ -77,11 +77,11 @@ The main missing input is the per-square score theorem:
 The finite summation, rectangle measure, side measure, corner bookkeeping, and
 integer-grid sharpness construction are checked.  The open rotated square is
 defined and measurable.  The normalized first-quadrant algebraic inequalities
-are checked.  The measure calculations for the two explicit clipping formulas
-are checked.  `SquareFacts/QuadrantScore.lean` defines the actual local
-first-quadrant score and proves that the left-vertical and low-horizontal
-measured certificates are bounded above by that local score in their strict
-edge regimes.
+are checked.  The measure calculations for the explicit clipping and cap
+formulas are checked.  `SquareFacts/QuadrantScore.lean` defines the actual
+local first-quadrant score and proves that the left-vertical, low-horizontal,
+descending right-cap, and top-cap measured certificates are bounded by the
+corresponding local score terms in their checked regimes.
 
 ## Continuation notes
 

@@ -32,7 +32,7 @@ least `1`.
        (1 : ℝ) / 4 ≤ QuadrantScore.quadrantScore c s b d
    ```
 
-2. Finish the middle-regime cap-covering cases for the quadrant theorem.
+2. Finish the middle-regime cap-covering assembly for the quadrant theorem.
 
    Existing algebraic helpers:
 
@@ -41,8 +41,11 @@ least `1`.
    - `OneSquareScore.right_distance_le_one`
    - `OneSquareScore.top_distance_le_one`
 
-   These still need to be connected to actual measured area and boundary-slice
-   subsets in `QuadrantScore`.
+   The measured descending right cap, measured top cap, and their boundary-slice
+   coverage lemmas are now checked in `RegionBetween` and connected to the
+   actual `verticalSlice`/`horizontalSlice` terms in `QuadrantScore`.  The
+   remaining task is to assemble these cap estimates with the clipped area
+   decomposition to prove the full middle-regime quadrant inequality.
 
 3. Handle boundary equality cases carefully.
 
@@ -90,12 +93,14 @@ least `1`.
 - `SquareFacts.OneSquareScore.quadrantScoreCertificate_ge_quarter`: algebraic
   first-quadrant certificate lower bound.
 - `SquareFacts.RegionBetween`: measure calculations for the explicit
-  left-vertical and low-horizontal clipping formulas.
+  left-vertical and low-horizontal clipping formulas, plus the descending
+  right cap, top cap, and peak-area decomposition used by the middle-regime
+  argument.
 - `SquareFacts.QuadrantGeometry`: containment of the explicit clipping regions
   in the normalized first-quadrant square.
 - `SquareFacts.QuadrantScore`: actual local quadrant score and checked bridges
-  from the explicit left-vertical and low-horizontal measure certificates into
-  that score.
+  from the explicit left-vertical, low-horizontal, descending-right-cap, and
+  top-cap measure certificates into that score.
 - `SquareFacts.Sharpness`: integer-grid sharpness construction.
 
 ## Verification commands
