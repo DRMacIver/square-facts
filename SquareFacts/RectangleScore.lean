@@ -90,6 +90,32 @@ lemma positiveIntervalScoreMeasure_map_neg (r : ℝ) :
   rw [volume_restrict_Ioc_map_neg r]
   rw [Measure.map_smul, Measure.map_dirac]
 
+lemma volume_restrict_Icc_map_neg (l r : ℝ) :
+    (volume.restrict (Icc (-l) r)).map Neg.neg
+      = volume.restrict (Icc (-r) l) := by
+  conv_rhs =>
+    rw [← Measure.map_neg_eq_self (volume : Measure ℝ)]
+    rw [measurableEmbedding_neg.restrict_map]
+  have hpre : Neg.neg ⁻¹' Icc (-r) l = Icc (-l) r := by
+    ext x
+    constructor
+    · intro hx
+      exact ⟨by linarith [hx.2], by linarith [hx.1]⟩
+    · intro hx
+      exact ⟨by linarith [hx.2], by linarith [hx.1]⟩
+  rw [hpre]
+
+lemma intervalScoreMeasure_map_neg (l r : ℝ) :
+    (intervalScoreMeasure (-l) r).map Neg.neg
+      = intervalScoreMeasure (-r) l := by
+  unfold intervalScoreMeasure
+  rw [Measure.map_add _ _ (by fun_prop)]
+  rw [Measure.map_add _ _ (by fun_prop)]
+  rw [volume_restrict_Icc_map_neg l r]
+  rw [Measure.map_smul, Measure.map_smul]
+  rw [Measure.map_dirac, Measure.map_dirac]
+  abel_nf
+
 instance negativeIntervalScoreMeasure.instSFinite (l : ℝ) :
     SFinite (negativeIntervalScoreMeasure l) := by
   unfold negativeIntervalScoreMeasure

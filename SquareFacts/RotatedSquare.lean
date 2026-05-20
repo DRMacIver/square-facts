@@ -27,6 +27,10 @@ noncomputable def centeredRectangleScoreMeasure (a b : ℝ) (p : Point) : Measur
   (RectangleScore.intervalScoreMeasure (-leftDistance p) (rightDistance a p)).prod
     (RectangleScore.intervalScoreMeasure (-bottomDistance p) (topDistance b p))
 
+noncomputable def centeredDistanceScoreMeasure (l r b t : ℝ) : Measure Point :=
+  (RectangleScore.intervalScoreMeasure (-l) r).prod
+    (RectangleScore.intervalScoreMeasure (-b) t)
+
 noncomputable def lowerLeftScoreMeasure (l d : ℝ) : Measure Point :=
   (RectangleScore.negativeIntervalScoreMeasure l).prod
     (RectangleScore.negativeIntervalScoreMeasure d)
@@ -45,6 +49,9 @@ noncomputable def upperRightScoreMeasure (r d : ℝ) : Measure Point :=
 
 def reflectOrigin (p : Point) : Point :=
   (-p.1, -p.2)
+
+def reflectX (p : Point) : Point :=
+  (p.1, -p.2)
 
 def rotateClockwise (p : Point) : Point :=
   (p.2, -p.1)
@@ -260,6 +267,44 @@ lemma upperRightScoreMeasure_map_rotateCounterclockwise (l d : ℝ) :
   rw [RectangleScore.positiveIntervalScoreMeasure_map_neg]
   simp
 
+lemma centeredDistanceScoreMeasure_map_reflectX (l r b t : ℝ) :
+    (centeredDistanceScoreMeasure l r t b).map reflectX
+      = centeredDistanceScoreMeasure l r b t := by
+  unfold centeredDistanceScoreMeasure reflectX
+  change Measure.map (Prod.map id Neg.neg)
+      ((RectangleScore.intervalScoreMeasure (-l) r).prod
+        (RectangleScore.intervalScoreMeasure (-t) b))
+    =
+      (RectangleScore.intervalScoreMeasure (-l) r).prod
+        (RectangleScore.intervalScoreMeasure (-b) t)
+  rw [← Measure.map_prod_map _ _ (by fun_prop) (by fun_prop)]
+  rw [RectangleScore.intervalScoreMeasure_map_neg]
+  simp
+
+lemma centeredDistanceScoreMeasure_eq_quadrantMeasures
+    {l r b t : ℝ}
+    (hl : 0 ≤ l) (hr : 0 ≤ r) (hb : 0 ≤ b) (ht : 0 ≤ t) :
+    centeredDistanceScoreMeasure l r b t
+      =
+    lowerLeftScoreMeasure l b
+      + upperLeftScoreMeasure l t
+      + lowerRightScoreMeasure r b
+      + upperRightScoreMeasure r t := by
+  unfold centeredDistanceScoreMeasure lowerLeftScoreMeasure upperLeftScoreMeasure
+    lowerRightScoreMeasure upperRightScoreMeasure
+  rw [RectangleScore.intervalScoreMeasure_eq_negative_add_positive hl hr]
+  rw [RectangleScore.intervalScoreMeasure_eq_negative_add_positive hb ht]
+  simp only [Measure.add_prod, Measure.prod_add]
+  abel
+
+lemma centeredRectangleScoreMeasure_eq_centeredDistanceScoreMeasure
+    (a b : ℝ) (p : Point) :
+    centeredRectangleScoreMeasure a b p
+      =
+    centeredDistanceScoreMeasure (leftDistance p) (rightDistance a p)
+      (bottomDistance p) (topDistance b p) := by
+  rfl
+
 lemma centeredRectangleScoreMeasure_eq_quadrantMeasures
     {a b : ℝ} {p : Point}
     (hleft : 0 ≤ leftDistance p) (hright : 0 ≤ rightDistance a p)
@@ -292,6 +337,43 @@ lemma centeredRectangleScoreMeasure_real_eq_quadrantMeasures_real
   let UL : Measure Point := upperLeftScoreMeasure (leftDistance p) (topDistance b p)
   let LR : Measure Point := lowerRightScoreMeasure (rightDistance a p) (bottomDistance p)
   let UR : Measure Point := upperRightScoreMeasure (rightDistance a p) (topDistance b p)
+  have hLL : LL s ≠ ⊤ := by
+    dsimp [LL, lowerLeftScoreMeasure]
+    exact ne_of_lt (measure_lt_top _ s)
+  have hUL : UL s ≠ ⊤ := by
+    dsimp [UL, upperLeftScoreMeasure]
+    exact ne_of_lt (measure_lt_top _ s)
+  have hLR : LR s ≠ ⊤ := by
+    dsimp [LR, lowerRightScoreMeasure]
+    exact ne_of_lt (measure_lt_top _ s)
+  have hUR : UR s ≠ ⊤ := by
+    dsimp [UR, upperRightScoreMeasure]
+    exact ne_of_lt (measure_lt_top _ s)
+  have hLLUL : (LL + UL) s ≠ ⊤ := by
+    rw [Measure.add_apply]
+    exact ENNReal.add_ne_top.2 ⟨hLL, hUL⟩
+  have hLLULLR : (LL + UL + LR) s ≠ ⊤ := by
+    rw [Measure.add_apply]
+    exact ENNReal.add_ne_top.2 ⟨hLLUL, hLR⟩
+  change (LL + UL + LR + UR).real s = LL.real s + UL.real s + LR.real s + UR.real s
+  rw [measureReal_add_apply (μ₁ := LL + UL + LR) (μ₂ := UR) hLLULLR hUR]
+  rw [measureReal_add_apply (μ₁ := LL + UL) (μ₂ := LR) hLLUL hLR]
+  rw [measureReal_add_apply (μ₁ := LL) (μ₂ := UL) hLL hUL]
+
+lemma centeredDistanceScoreMeasure_real_eq_quadrantMeasures_real
+    {l r b t : ℝ} (s : Set Point)
+    (hl : 0 ≤ l) (hr : 0 ≤ r) (hb : 0 ≤ b) (ht : 0 ≤ t) :
+    (centeredDistanceScoreMeasure l r b t).real s
+      =
+    (lowerLeftScoreMeasure l b).real s
+      + (upperLeftScoreMeasure l t).real s
+      + (lowerRightScoreMeasure r b).real s
+      + (upperRightScoreMeasure r t).real s := by
+  rw [centeredDistanceScoreMeasure_eq_quadrantMeasures hl hr hb ht]
+  let LL : Measure Point := lowerLeftScoreMeasure l b
+  let UL : Measure Point := upperLeftScoreMeasure l t
+  let LR : Measure Point := lowerRightScoreMeasure r b
+  let UR : Measure Point := upperRightScoreMeasure r t
   have hLL : LL s ≠ ⊤ := by
     dsimp [LL, lowerLeftScoreMeasure]
     exact ne_of_lt (measure_lt_top _ s)
@@ -476,6 +558,34 @@ lemma reflectOrigin_preimage_openUnitSquare_origin (c s : ℝ) :
         exact h.1,
       by
         rw [show - -q.1 * s + -q.2 * c = -(-q.1 * s + q.2 * c) by ring,
+          abs_neg]
+        exact h.2⟩
+
+lemma reflectX_preimage_openUnitSquare_origin_neg (c s : ℝ) :
+    reflectX ⁻¹' openUnitSquare (0, 0) c (-s)
+      = openUnitSquare (0, 0) c s := by
+  ext q
+  constructor
+  · intro h
+    dsimp [reflectX, openUnitSquare] at h ⊢
+    simp only [sub_zero] at h ⊢
+    exact
+      ⟨by
+        convert h.1 using 2
+        ring,
+      by
+        rw [← abs_neg (-q.1 * s + q.2 * c)]
+        convert h.2 using 2
+        ring⟩
+  · intro h
+    dsimp [reflectX, openUnitSquare] at h ⊢
+    simp only [sub_zero] at h ⊢
+    exact
+      ⟨by
+        convert h.1 using 2
+        ring,
+      by
+        rw [show -q.1 * -s + -q.2 * c = -(-q.1 * s + q.2 * c) by ring,
           abs_neg]
         exact h.2⟩
 
@@ -902,6 +1012,51 @@ lemma upperLeftScoreMeasure_real_openUnitSquare_ge_quarter
   exact upperRightScoreMeasure_real_openUnitSquare_ge_quarter
     hs0 hsc hcircle hd0 hl0
 
+lemma centeredDistanceScoreMeasure_real_openUnitSquare_ge_one_of_normalized
+    {l r b t c s : ℝ}
+    (hl : 0 ≤ l) (hr : 0 ≤ r) (hb : 0 ≤ b) (ht : 0 ≤ t)
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (1 : ℝ)
+      ≤ (centeredDistanceScoreMeasure l r b t).real
+        (openUnitSquare (0, 0) c s) := by
+  rw [centeredDistanceScoreMeasure_real_eq_quadrantMeasures_real
+    (openUnitSquare (0, 0) c s) hl hr hb ht]
+  have hLL :
+      (1 : ℝ) / 4
+        ≤ (lowerLeftScoreMeasure l b).real (openUnitSquare (0, 0) c s) :=
+    lowerLeftScoreMeasure_real_openUnitSquare_ge_quarter
+      hs0 hsc hcircle hl hb
+  have hUL :
+      (1 : ℝ) / 4
+        ≤ (upperLeftScoreMeasure l t).real (openUnitSquare (0, 0) c s) :=
+    upperLeftScoreMeasure_real_openUnitSquare_ge_quarter
+      hs0 hsc hcircle hl ht
+  have hLR :
+      (1 : ℝ) / 4
+        ≤ (lowerRightScoreMeasure r b).real (openUnitSquare (0, 0) c s) :=
+    lowerRightScoreMeasure_real_openUnitSquare_ge_quarter
+      hs0 hsc hcircle hr hb
+  have hUR :
+      (1 : ℝ) / 4
+        ≤ (upperRightScoreMeasure r t).real (openUnitSquare (0, 0) c s) :=
+    upperRightScoreMeasure_real_openUnitSquare_ge_quarter
+      hs0 hsc hcircle hr ht
+  nlinarith
+
+lemma centeredDistanceScoreMeasure_real_openUnitSquare_neg_ge_one_of_normalized
+    {l r b t c s : ℝ}
+    (hl : 0 ≤ l) (hr : 0 ≤ r) (hb : 0 ≤ b) (ht : 0 ≤ t)
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (1 : ℝ)
+      ≤ (centeredDistanceScoreMeasure l r b t).real
+        (openUnitSquare (0, 0) c (-s)) := by
+  rw [← centeredDistanceScoreMeasure_map_reflectX l r b t]
+  rw [map_measureReal_apply (by unfold reflectX; fun_prop)
+    (measurableSet_openUnitSquare (0, 0) c (-s))]
+  rw [reflectX_preimage_openUnitSquare_origin_neg c s]
+  exact centeredDistanceScoreMeasure_real_openUnitSquare_ge_one_of_normalized
+    hl hr ht hb hs0 hsc hcircle
+
 lemma centeredRectangleScoreMeasure_real_openUnitSquare_ge_one_of_normalized
     {a b : ℝ} {p : Point} {c s : ℝ}
     (hp : p ∈ RectangleScore.rectangle a b)
@@ -910,33 +1065,9 @@ lemma centeredRectangleScoreMeasure_real_openUnitSquare_ge_one_of_normalized
       ≤ (centeredRectangleScoreMeasure a b p).real
         (openUnitSquare (0, 0) c s) := by
   rcases center_distances_nonneg hp with ⟨hleft, hright, hbottom, htop⟩
-  rw [centeredRectangleScoreMeasure_real_eq_quadrantMeasures_real
-    (openUnitSquare (0, 0) c s) hleft hright hbottom htop]
-  have hLL :
-      (1 : ℝ) / 4
-        ≤ (lowerLeftScoreMeasure (leftDistance p) (bottomDistance p)).real
-          (openUnitSquare (0, 0) c s) :=
-    lowerLeftScoreMeasure_real_openUnitSquare_ge_quarter
-      hs0 hsc hcircle hleft hbottom
-  have hUL :
-      (1 : ℝ) / 4
-        ≤ (upperLeftScoreMeasure (leftDistance p) (topDistance b p)).real
-          (openUnitSquare (0, 0) c s) :=
-    upperLeftScoreMeasure_real_openUnitSquare_ge_quarter
-      hs0 hsc hcircle hleft htop
-  have hLR :
-      (1 : ℝ) / 4
-        ≤ (lowerRightScoreMeasure (rightDistance a p) (bottomDistance p)).real
-          (openUnitSquare (0, 0) c s) :=
-    lowerRightScoreMeasure_real_openUnitSquare_ge_quarter
-      hs0 hsc hcircle hright hbottom
-  have hUR :
-      (1 : ℝ) / 4
-        ≤ (upperRightScoreMeasure (rightDistance a p) (topDistance b p)).real
-          (openUnitSquare (0, 0) c s) :=
-    upperRightScoreMeasure_real_openUnitSquare_ge_quarter
-      hs0 hsc hcircle hright htop
-  nlinarith
+  rw [centeredRectangleScoreMeasure_eq_centeredDistanceScoreMeasure]
+  exact centeredDistanceScoreMeasure_real_openUnitSquare_ge_one_of_normalized
+    hleft hright hbottom htop hs0 hsc hcircle
 
 lemma rectangleScore_openUnitSquare_firstQuadrant_ge_quarter
     {c s b d : ℝ}
