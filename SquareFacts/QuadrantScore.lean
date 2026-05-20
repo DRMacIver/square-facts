@@ -197,7 +197,7 @@ lemma swappedLowHorizontalClipRegion_subset_closedAxesQuadrantSquare
 
 lemma swappedLowHorizontalClipRegion_subset_clipRectangle
     {c s b d : ℝ} (hc : 0 < c) (hs0 : 0 ≤ s)
-    (hb : 1 / (2 * c) < b) :
+    (hb : 1 / (2 * c) ≤ b) :
     swappedLowHorizontalClipRegion c s d ⊆ clipRectangle b d := by
   intro p hp
   rcases hp with ⟨hyd, hx⟩
@@ -206,11 +206,11 @@ lemma swappedLowHorizontalClipRegion_subset_clipRectangle
   have hy0 : 0 ≤ p.2 := le_of_lt hyd.1
   have hwidth_le : (1 / (2 * c)) - (s / c) * p.2 ≤ 1 / (2 * c) := by
     nlinarith [mul_nonneg hsdiv hy0]
-  exact lt_trans hx.2 (lt_of_le_of_lt hwidth_le hb)
+  exact lt_of_lt_of_le (lt_of_lt_of_le hx.2 hwidth_le) hb
 
 lemma lowHorizontalBoundarySlice_subset_horizontalSlice
     {c s b d : ℝ} (hc : 0 < c) (hs0 : 0 ≤ s)
-    (hd0 : 0 ≤ d) (hb : 1 / (2 * c) < b)
+    (hd0 : 0 ≤ d) (hb : 1 / (2 * c) ≤ b)
     (hd : d ≤ 1 / (2 * c))
     (hd_strict_or_tilt : d < 1 / (2 * c) ∨ 0 < s) :
     RegionBetween.lowHorizontalBoundarySlice c s d
@@ -221,7 +221,7 @@ lemma lowHorizontalBoundarySlice_subset_horizontalSlice
   have hsdiv : 0 ≤ s / c := div_nonneg hs0 hc.le
   have hwidth_le : (1 / (2 * c)) - (s / c) * d ≤ 1 / (2 * c) := by
     nlinarith [mul_nonneg hsdiv hd0]
-  refine ⟨⟨hx.1, lt_trans hx.2 (lt_of_le_of_lt hwidth_le hb)⟩,
+  refine ⟨⟨hx.1, lt_of_lt_of_le (lt_of_lt_of_le hx.2 hwidth_le) hb⟩,
     le_of_lt hx.1, hd0, ?_, ?_⟩
   · have hxc :
         x * c < ((1 / (2 * c)) - (s / c) * d) * c :=
@@ -255,7 +255,7 @@ lemma lowHorizontalBoundarySlice_subset_horizontalSlice
 
 lemma leftVerticalClipRegion_subset_clipRectangle
     {c s b d : ℝ} (hc : 0 < c) (hs0 : 0 ≤ s)
-    (hd : (1 / (2 * c)) + (s / c) * b < d) :
+    (hd : (1 / (2 * c)) + (s / c) * b ≤ d) :
     RegionBetween.leftVerticalClipRegion c s b ⊆ clipRectangle b d := by
   intro p hp
   rcases hp with ⟨hxb, hy⟩
@@ -266,20 +266,20 @@ lemma leftVerticalClipRegion_subset_clipRectangle
       (1 / (2 * c)) + (s / c) * p.1
         ≤ (1 / (2 * c)) + (s / c) * b := by
     nlinarith [mul_le_mul_of_nonneg_left hxb_le hsdiv]
-  exact lt_trans (lt_of_lt_of_le hy.2 hheight_mono) hd
+  exact lt_of_lt_of_le (lt_of_lt_of_le hy.2 hheight_mono) hd
 
 lemma leftVerticalBoundarySlice_subset_verticalSlice
     {c s b d : ℝ} (hc : 0 < c) (hs0 : 0 ≤ s)
     (hcircle : c ^ 2 + s ^ 2 = 1)
     (hb0 : 0 ≤ b) (hb : b ≤ (c - s) / 2)
     (hb_strict_or_tilt : b < (c - s) / 2 ∨ 0 < s)
-    (hd : (1 / (2 * c)) + (s / c) * b < d) :
+    (hd : (1 / (2 * c)) + (s / c) * b ≤ d) :
     RegionBetween.leftVerticalBoundarySlice c s b
       ⊆ verticalSlice c s b d := by
   intro y hy
   dsimp [RegionBetween.leftVerticalBoundarySlice] at hy
   dsimp [verticalSlice, closedAxesQuadrantSquare]
-  refine ⟨⟨hy.1, lt_trans hy.2 hd⟩, hb0, le_of_lt hy.1, ?_, ?_⟩
+  refine ⟨⟨hy.1, lt_of_lt_of_le hy.2 hd⟩, hb0, le_of_lt hy.1, ?_, ?_⟩
   · by_cases hspos : 0 < s
     · have hys :
           y * s <
@@ -318,7 +318,7 @@ lemma leftVerticalMeasureScore_le_quadrantScore
     (hcircle : c ^ 2 + s ^ 2 = 1)
     (hb0 : 0 ≤ b) (hb : b ≤ (c - s) / 2)
     (hb_strict_or_tilt : b < (c - s) / 2 ∨ 0 < s)
-    (hd : (1 / (2 * c)) + (s / c) * b < d) :
+    (hd : (1 / (2 * c)) + (s / c) * b ≤ d) :
     RegionBetween.leftVerticalMeasureScore c s b
       ≤ quadrantScore c s b d := by
   have harea_subset :
@@ -357,7 +357,7 @@ lemma quadrantScore_ge_quarter_leftVertical
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
     (hb0 : 0 ≤ b) (hb : b ≤ (c - s) / 2)
     (hb_strict_or_tilt : b < (c - s) / 2 ∨ 0 < s)
-    (hd : (1 / (2 * c)) + (s / c) * b < d) :
+    (hd : (1 / (2 * c)) + (s / c) * b ≤ d) :
     (1 : ℝ) / 4 ≤ quadrantScore c s b d := by
   have hc : 0 < c :=
     OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
@@ -374,7 +374,7 @@ lemma quadrantScore_ge_quarter_leftVertical
 lemma lowHorizontalMeasureScore_le_quadrantScore
     {c s b d : ℝ}
     (hc : 0 < c) (hs0 : 0 ≤ s)
-    (hd0 : 0 ≤ d) (hb : 1 / (2 * c) < b)
+    (hd0 : 0 ≤ d) (hb : 1 / (2 * c) ≤ b)
     (hd : d ≤ 1 / (2 * c))
     (hd_strict_or_tilt : d < 1 / (2 * c) ∨ 0 < s) :
     RegionBetween.lowHorizontalMeasureScore c s d
@@ -419,7 +419,7 @@ lemma lowHorizontalMeasureScore_le_quadrantScore
 lemma quadrantScore_ge_quarter_lowHorizontal
     {c s b d : ℝ}
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
-    (hd0 : 0 ≤ d) (hb : 1 / (2 * c) < b)
+    (hd0 : 0 ≤ d) (hb : 1 / (2 * c) ≤ b)
     (hd : d ≤ 1 / (2 * c))
     (hd_strict_or_tilt : d < 1 / (2 * c) ∨ 0 < s) :
     (1 : ℝ) / 4 ≤ quadrantScore c s b d := by
