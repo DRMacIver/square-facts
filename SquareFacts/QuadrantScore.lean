@@ -2010,6 +2010,74 @@ lemma quadrantScore_ge_quarter_of_b_ge_right
     subst c
     exact quadrantScore_ge_quarter_axisAlignedRight hb_axis hd0
 
+lemma topBoundaryWidth_le_of_rightHeight_le
+    {c s b d : ℝ}
+    (hc : 0 < c) (hspos : 0 < s)
+    (hd_right : (((1 : ℝ) / 2 - c * b) / s) ≤ d) :
+    (((1 : ℝ) / 2 - s * d) / c) ≤ b := by
+  have hwidth :
+      (1 / (2 * c)) - (s / c) * d ≤ b :=
+    width_le_of_rightHeight_le hc hspos hd_right
+  have hrewrite :
+      (((1 : ℝ) / 2 - s * d) / c)
+        = (1 / (2 * c)) - (s / c) * d := by
+    field_simp [hc.ne']
+  rw [hrewrite]
+  exact hwidth
+
+lemma quadrantScore_ge_quarter_middle
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hd0 : 0 ≤ d) (hspos : 0 < s)
+    (hb_left : (c - s) / 2 ≤ b) (hb_right : b ≤ 1 / (2 * c)) :
+    (1 : ℝ) / 4 ≤ quadrantScore c s b d := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  by_cases hd_corner : d < ((1 : ℝ) / 2 - c * b) / s
+  · exact quadrantScore_ge_quarter_of_descending_corner
+      hs0 hsc hcircle hb0 hd0 hb_left hd_corner hspos
+  · have hd_right : (((1 : ℝ) / 2 - c * b) / s) ≤ d :=
+      le_of_not_gt hd_corner
+    by_cases hd_low_case : d ≤ 1 / (2 * c)
+    · exact quadrantScore_ge_quarter_middle_low
+        hs0 hsc hcircle hb0 hd0 hspos hb_left hb_right
+        hd_right hd_low_case
+    · have hd_low : 1 / (2 * c) ≤ d :=
+        le_of_lt (lt_of_not_ge hd_low_case)
+      by_cases hd_top_case : d ≤ (c + s) / 2
+      · have hb_top : (((1 : ℝ) / 2 - s * d) / c) ≤ b :=
+          topBoundaryWidth_le_of_rightHeight_le hc hspos hd_right
+        exact quadrantScore_ge_quarter_middle_high
+          hs0 hsc hcircle hb0 hd0 hspos hb_left hb_right
+          hd_right hd_low hd_top_case hb_top
+      · exact quadrantScore_ge_quarter_middle_above_top
+          hs0 hsc hcircle hb0 hspos hb_left hb_right
+          hd_right (le_of_lt (lt_of_not_ge hd_top_case))
+
+theorem quadrantScore_ge_quarter
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hd0 : 0 ≤ d) :
+    (1 : ℝ) / 4 ≤ quadrantScore c s b d := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  by_cases hspos : 0 < s
+  · by_cases hb_left_case : b ≤ (c - s) / 2
+    · exact quadrantScore_ge_quarter_of_b_le_left
+        hs0 hsc hcircle hb0 hd0 hb_left_case
+    · have hb_left : (c - s) / 2 ≤ b :=
+        le_of_lt (lt_of_not_ge hb_left_case)
+      by_cases hb_mid : b ≤ 1 / (2 * c)
+      · exact quadrantScore_ge_quarter_middle
+          hs0 hsc hcircle hb0 hd0 hspos hb_left hb_mid
+      · exact quadrantScore_ge_quarter_of_b_ge_right
+          hs0 hsc hcircle hd0 (le_of_lt (lt_of_not_ge hb_mid))
+  · have hs_eq : s = 0 := le_antisymm (le_of_not_gt hspos) hs0
+    have hc_eq : c = 1 := cos_eq_one_of_sin_eq_zero hc hs_eq hcircle
+    subst s
+    subst c
+    exact quadrantScore_ge_quarter_axisAligned hb0 hd0
+
 lemma quadrantScore_ge_quarter_lowHorizontal_closed
     {c s b d : ℝ}
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
