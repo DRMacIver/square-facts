@@ -99,6 +99,27 @@ def rectangleScoreMeasure (a b : ℝ) : Measure Point :=
     + rightScoreMeasure a b
     + cornerScoreMeasure a b
 
+lemma productRectangleScoreMeasure_eq_rectangleScoreMeasure (a b : ℝ) :
+    productRectangleScoreMeasure a b = rectangleScoreMeasure a b := by
+  unfold productRectangleScoreMeasure intervalScoreMeasure rectangleScoreMeasure
+    interiorScoreMeasure bottomScoreMeasure topScoreMeasure leftScoreMeasure
+    rightScoreMeasure cornerScoreMeasure rectangle
+  simp only [Measure.add_prod, Measure.prod_add, Measure.prod_restrict,
+    Measure.prod_smul_right, Measure.prod_smul_left, Measure.prod_dirac,
+    Measure.dirac_prod]
+  repeat rw [Measure.map_add _ _ (by fun_prop)]
+  repeat rw [Measure.map_smul]
+  repeat rw [Measure.map_dirac]
+  ext s hs
+  rw [← Measure.volume_eq_prod ℝ ℝ]
+  simp [Measure.add_apply, Measure.smul_apply]
+  ring_nf
+  have hcoeff : (2⁻¹ : ℝ≥0∞) ^ 2 = 4⁻¹ := by
+    apply (ENNReal.toReal_eq_toReal_iff' (by simp) (by simp)).mp
+    norm_num [ENNReal.toReal_pow]
+  rw [hcoeff]
+  simp [mul_comm]
+
 private lemma ennreal_toReal_half :
     (((1 : ℝ≥0∞) / 2).toReal : ℝ) = (1 : ℝ) / 2 := by
   norm_num
