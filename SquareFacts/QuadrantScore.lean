@@ -1040,6 +1040,61 @@ lemma rightPeakRegion_subset_middleCover
       rw [middleCover]
       exact Or.inl (Or.inl (Or.inl (Or.inr hrightcap)))
 
+lemma middleCover_measureReal_le_score_terms_high
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hd0 : 0 ≤ d) (hspos : 0 < s)
+    (hb_left : (c - s) / 2 ≤ b) (hb_right : b ≤ 1 / (2 * c))
+    (hd_right : (((1 : ℝ) / 2 - c * b) / s) ≤ d)
+    (hd_low : 1 / (2 * c) ≤ d) (hd_top : d ≤ (c + s) / 2)
+    (hb_top : (((1 : ℝ) / 2 - s * d) / c) ≤ b) :
+    (volume.prod volume).real (middleCover c s b d)
+      ≤
+    (volume.prod volume).real
+        (closedAxesQuadrantSquare c s ∩ clipRectangle b d)
+      + volume.real (verticalSlice c s b d) / 2
+      + volume.real (horizontalSlice c s b d) / 2 := by
+  let μ : Measure Point := volume.prod volume
+  let A : Set Point := closedAxesQuadrantSquare c s ∩ clipRectangle b d
+  let B : Set Point := RegionBetween.descendingRightCapRegion c s b
+  let C : Set Point := swappedTopCapRegion c s d
+  let D : Set Point := verticalBoundarySegment b 0 ((c + s) / 2)
+  let E : Set Point := horizontalBoundarySegment d 0 (1 / (2 * c))
+  have hB :
+      μ.real B ≤ volume.real (verticalSlice c s b d) / 2 := by
+    dsimp [μ, B]
+    exact descendingRightCapRegion_le_half_verticalSlice
+      hs0 hsc hcircle hb0 hspos hb_left hb_right hd_right
+  have hC :
+      μ.real C ≤ volume.real (horizontalSlice c s b d) / 2 := by
+    dsimp [μ, C]
+    rw [topCapRegion_swap_measureReal]
+    exact topCapRegion_le_half_horizontalSlice
+      hs0 hsc hcircle hd0 hspos hd_low hd_top hb_top
+  have hD : μ.real D = 0 := by
+    dsimp [μ, D]
+    exact verticalBoundarySegment_measureReal_zero b 0 ((c + s) / 2)
+  have hE : μ.real E = 0 := by
+    dsimp [μ, E]
+    exact horizontalBoundarySegment_measureReal_zero d 0 (1 / (2 * c))
+  have h₁ : μ.real ((((A ∪ B) ∪ C) ∪ D) ∪ E)
+      ≤ μ.real (((A ∪ B) ∪ C) ∪ D) + μ.real E :=
+    measureReal_union_le _ _
+  have h₂ : μ.real (((A ∪ B) ∪ C) ∪ D)
+      ≤ μ.real ((A ∪ B) ∪ C) + μ.real D :=
+    measureReal_union_le _ _
+  have h₃ : μ.real ((A ∪ B) ∪ C)
+      ≤ μ.real (A ∪ B) + μ.real C :=
+    measureReal_union_le _ _
+  have h₄ : μ.real (A ∪ B)
+      ≤ μ.real A + μ.real B :=
+    measureReal_union_le _ _
+  unfold middleCover
+  change μ.real ((((A ∪ B) ∪ C) ∪ D) ∪ E)
+      ≤ μ.real A + volume.real (verticalSlice c s b d) / 2
+        + volume.real (horizontalSlice c s b d) / 2
+  nlinarith
+
 lemma quadrantScore_ge_quarter_lowHorizontal_closed
     {c s b d : ℝ}
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
