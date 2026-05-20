@@ -137,9 +137,12 @@ Lemma~\ref{lem:one-square-score} are checked in
 The corresponding normalized measure-theoretic first-quadrant score and its
 case split proof are checked in
 \texttt{SquareFacts.QuadrantScore.quadrantScore\_ge\_quarter}.  The open
-rotated-square set and its measurability are defined in
-\texttt{SquareFacts.RotatedSquare}; the remaining formal bridge is to decompose
-an arbitrary clipped rotated square into the four normalized quadrant scores.
+rotated-square set, its measurability, the translation to centered score
+measure, and the lift of the normalized first-quadrant bound to the open-square
+rectangle score are checked in \texttt{SquareFacts.RotatedSquare}.  The
+remaining formal bridge is to decompose the centered clipped rotated square into
+the four normalized quadrant contributions and apply the corresponding
+symmetries.
 \end{remark}
 
 \section{Proof of the bound}
