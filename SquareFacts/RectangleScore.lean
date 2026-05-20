@@ -63,8 +63,19 @@ instance intervalScoreMeasure.instSFinite (lo hi : ℝ) :
   unfold intervalScoreMeasure
   infer_instance
 
+instance intervalScoreMeasure.instIsFiniteMeasure (lo hi : ℝ) :
+    IsFiniteMeasure (intervalScoreMeasure lo hi) where
+  measure_univ_lt_top := by
+    unfold intervalScoreMeasure
+    simp [Measure.add_apply, Measure.smul_apply, ENNReal.add_lt_top]
+
 def productRectangleScoreMeasure (a b : ℝ) : Measure Point :=
   (intervalScoreMeasure 0 a).prod (intervalScoreMeasure 0 b)
+
+instance productRectangleScoreMeasure.instIsFiniteMeasure (a b : ℝ) :
+    IsFiniteMeasure (productRectangleScoreMeasure a b) := by
+  unfold productRectangleScoreMeasure
+  infer_instance
 
 lemma volume_restrict_Icc_map_sub (a x : ℝ) :
     (volume.restrict (Icc (0 : ℝ) a)).map (fun t : ℝ => t - x)
@@ -430,6 +441,18 @@ lemma productRectangleScoreMeasure_real {s : Set Point} (hs : MeasurableSet s) :
     (productRectangleScoreMeasure a b).real s = score a b s := by
   rw [productRectangleScoreMeasure_eq_rectangleScoreMeasure]
   exact rectangleScoreMeasure_real (a := a) (b := b) hs
+
+lemma productRectangleScoreMeasure_apply_ne_top (a b : ℝ) (s : Set Point) :
+    productRectangleScoreMeasure a b s ≠ ∞ :=
+  ne_of_lt (measure_lt_top (productRectangleScoreMeasure a b) s)
+
+lemma score_mono {s t : Set Point}
+    (hs : MeasurableSet s) (ht : MeasurableSet t) (hst : s ⊆ t) :
+    score a b s ≤ score a b t := by
+  rw [← productRectangleScoreMeasure_real (a := a) (b := b) hs]
+  rw [← productRectangleScoreMeasure_real (a := a) (b := b) ht]
+  exact measureReal_mono hst
+    (h₂ := productRectangleScoreMeasure_apply_ne_top a b t)
 
 lemma pairwiseDisjoint_inter_rectangle
     {ι : Type*} {sets : ι → Set Point}

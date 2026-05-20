@@ -245,6 +245,11 @@ lemma rectangleScore_closedAxesQuadrantSquare_ge_quarter
     (QuadrantScore.quadrantScore_ge_quarter hs0 hsc hcircle hb0 hd0)
     (quadrantScore_le_rectangleScore_closedAxes c s b d)
 
+lemma measurableSet_closedAxesQuadrantSquare (c s : ℝ) :
+    MeasurableSet (QuadrantScore.closedAxesQuadrantSquare c s) := by
+  unfold QuadrantScore.closedAxesQuadrantSquare
+  measurability
+
 lemma closedAxesQuadrantSquare_subset_openUnitSquare
     {c s : ℝ} (hs0 : 0 ≤ s) (hsc : s ≤ c) :
     QuadrantScore.closedAxesQuadrantSquare c s
@@ -272,6 +277,19 @@ lemma closedAxesQuadrantSquare_subset_openUnitSquare
         lt_of_le_of_lt hle hdiag
       nlinarith
     · exact hanti_upper
+
+lemma rectangleScore_openUnitSquare_firstQuadrant_ge_quarter
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hd0 : 0 ≤ d) :
+    (1 : ℝ) / 4 ≤ RectangleScore.score b d (openUnitSquare (0, 0) c s) := by
+  exact le_trans
+    (rectangleScore_closedAxesQuadrantSquare_ge_quarter hs0 hsc hcircle hb0 hd0)
+    (RectangleScore.score_mono
+      (a := b) (b := d)
+      (measurableSet_closedAxesQuadrantSquare c s)
+      (measurableSet_openUnitSquare (0, 0) c s)
+      (closedAxesQuadrantSquare_subset_openUnitSquare hs0 hsc))
 
 lemma center_mem_openUnitSquare
     (p : Point) (c s : ℝ) :
