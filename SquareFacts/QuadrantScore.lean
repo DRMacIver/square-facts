@@ -500,6 +500,91 @@ lemma quadrantScore_ge_quarter_axisAlignedLarge
   unfold quadrantScore
   nlinarith
 
+lemma axisAlignedHalfInterval_subset_horizontalSlice
+    {b d : ℝ} (hb : (1 : ℝ) / 2 ≤ b) (hd0 : 0 ≤ d)
+    (hd : d < (1 : ℝ) / 2) :
+    Ioo (0 : ℝ) ((1 : ℝ) / 2) ⊆ horizontalSlice 1 0 b d := by
+  intro x hx
+  dsimp [horizontalSlice, closedAxesQuadrantSquare]
+  exact ⟨⟨hx.1, lt_of_lt_of_le hx.2 hb⟩,
+    le_of_lt hx.1, hd0, by nlinarith [hx.2], by nlinarith [hd]⟩
+
+lemma axisAlignedHalfInterval_measureReal :
+    volume.real (Ioo (0 : ℝ) ((1 : ℝ) / 2)) = (1 : ℝ) / 2 := by
+  rw [Real.volume_real_Ioo_of_le] <;> norm_num
+
+lemma quadrantScore_ge_quarter_axisAlignedRight
+    {b d : ℝ} (hb : (1 : ℝ) / 2 ≤ b) (hd0 : 0 ≤ d) :
+    (1 : ℝ) / 4 ≤ quadrantScore 1 0 b d := by
+  by_cases hd_large : (1 : ℝ) / 2 ≤ d
+  · exact quadrantScore_ge_quarter_axisAlignedLarge hb hd_large
+  · have hd_lt : d < (1 : ℝ) / 2 := lt_of_not_ge hd_large
+    have hslice_mono :
+        volume.real (Ioo (0 : ℝ) ((1 : ℝ) / 2))
+          ≤ volume.real (horizontalSlice 1 0 b d) :=
+      measureReal_mono
+        (axisAlignedHalfInterval_subset_horizontalSlice hb hd0 hd_lt)
+        (h₂ := horizontalSlice_measure_ne_top 1 0 b d)
+    have hslice : (1 : ℝ) / 2 ≤ volume.real (horizontalSlice 1 0 b d) := by
+      rw [← axisAlignedHalfInterval_measureReal]
+      exact hslice_mono
+    have harea :
+        0 ≤ (volume.prod volume).real
+          (closedAxesQuadrantSquare 1 0 ∩ clipRectangle b d) := by
+      positivity
+    have hv : 0 ≤ volume.real (verticalSlice 1 0 b d) / 2 := by
+      positivity
+    have hcorner : 0 ≤ cornerIndicator 1 0 b d / 4 := by
+      unfold cornerIndicator
+      split <;> positivity
+    unfold quadrantScore
+    nlinarith
+
+lemma leftCorner_mem_closedAxesQuadrantSquare
+    {c s b d : ℝ}
+    (hc : 0 < c) (hs0 : 0 ≤ s) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hd0 : 0 ≤ d)
+    (hb : b ≤ (c - s) / 2)
+    (hstrict : b < (c - s) / 2 ∨ 0 < s)
+    (hd : d < (1 / (2 * c)) + (s / c) * b) :
+    (b, d) ∈ closedAxesQuadrantSquare c s := by
+  refine ⟨hb0, hd0, ?_, ?_⟩
+  · rcases hstrict with hb_lt | hspos
+    · have hds_le :
+          d * s ≤ ((1 / (2 * c)) + (s / c) * b) * s :=
+        mul_le_mul_of_nonneg_right hd.le hs0
+      have hcalc :
+          b * c + ((1 / (2 * c)) + (s / c) * b) * s
+            = b / c + s / (2 * c) := by
+        field_simp [hc.ne']
+        ring_nf at hcircle ⊢
+        nlinarith
+      have hbound : b / c + s / (2 * c) < (1 : ℝ) / 2 := by
+        field_simp [hc.ne']
+        nlinarith
+      nlinarith
+    · have hds_lt :
+          d * s < ((1 / (2 * c)) + (s / c) * b) * s :=
+        mul_lt_mul_of_pos_right hd hspos
+      have hcalc :
+          b * c + ((1 / (2 * c)) + (s / c) * b) * s
+            = b / c + s / (2 * c) := by
+        field_simp [hc.ne']
+        ring_nf at hcircle ⊢
+        nlinarith
+      have hbound : b / c + s / (2 * c) ≤ (1 : ℝ) / 2 := by
+        field_simp [hc.ne']
+        nlinarith
+      nlinarith
+  · have hdc :
+        d * c < ((1 / (2 * c)) + (s / c) * b) * c :=
+      mul_lt_mul_of_pos_right hd hc
+    have hcalc :
+        ((1 / (2 * c)) + (s / c) * b) * c
+          = (1 : ℝ) / 2 + s * b := by
+      field_simp [hc.ne']
+    nlinarith
+
 lemma quadrantScore_ge_quarter_leftVertical_closed
     {c s b d : ℝ}
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
@@ -530,6 +615,37 @@ lemma quadrantScore_ge_quarter_leftVertical_closed
     subst s
     subst c
     exact quadrantScore_ge_quarter_axisAlignedLarge hb_large hd_large
+
+lemma quadrantScore_ge_quarter_of_b_le_left
+    {c s b d : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hb0 : 0 ≤ b) (hd0 : 0 ≤ d)
+    (hb : b ≤ (c - s) / 2) :
+    (1 : ℝ) / 4 ≤ quadrantScore c s b d := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  by_cases hd_below : d < (1 / (2 * c)) + (s / c) * b
+  · by_cases hstrict : b < (c - s) / 2 ∨ 0 < s
+    · exact quadrantScore_ge_quarter_of_corner
+        (leftCorner_mem_closedAxesQuadrantSquare
+          hc hs0 hcircle hb0 hd0 hb hstrict hd_below)
+    · have hnot_b : ¬ b < (c - s) / 2 := by
+        intro h
+        exact hstrict (Or.inl h)
+      have hnot_s : ¬ 0 < s := by
+        intro h
+        exact hstrict (Or.inr h)
+      have hs_eq : s = 0 := le_antisymm (le_of_not_gt hnot_s) hs0
+      have hc_eq : c = 1 := cos_eq_one_of_sin_eq_zero hc hs_eq hcircle
+      have hb_large : (1 : ℝ) / 2 ≤ b := by
+        subst s
+        subst c
+        simpa using le_of_not_gt hnot_b
+      subst s
+      subst c
+      exact quadrantScore_ge_quarter_axisAlignedRight hb_large hd0
+  · exact quadrantScore_ge_quarter_leftVertical_closed
+      hs0 hsc hcircle hb0 hb (le_of_not_gt hd_below)
 
 lemma quadrantScore_ge_quarter_lowHorizontal_closed
     {c s b d : ℝ}
