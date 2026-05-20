@@ -401,6 +401,37 @@ lemma descendingRightCapRegion_le_half_boundarySlice
       (c := c) (b := b) (h := (((1 : ℝ) / 2 - c * b) / s))
       hheight hdist]
 
+lemma peakLeftArea_add_peakRightCapArea
+    {c s : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hspos : 0 < s) :
+    (volume.prod volume).real
+        (leftVerticalClipRegion c s ((c - s) / 2))
+      +
+      (volume.prod volume).real
+        (descendingRightCapRegion c s ((c - s) / 2))
+      =
+    (1 : ℝ) / 4 := by
+  have hc : 0 < c :=
+    OneSquareScore.cos_pos_of_sin_nonneg_le_cos_sq_add_sq hs0 hsc hcircle
+  have hb0 : 0 ≤ (c - s) / 2 := by nlinarith
+  have hbright : (c - s) / 2 ≤ 1 / (2 * c) := by
+    field_simp [hc.ne']
+    nlinarith [mul_nonneg hc.le hs0, sq_nonneg s]
+  rw [leftVerticalClipRegion_volume hc hs0 hb0,
+    descendingRightCapRegion_volume hc hspos hbright]
+  field_simp [hc.ne', hspos.ne']
+  have hcircle_sq : (c ^ 2 + s ^ 2) ^ 2 = (1 : ℝ) := by
+    rw [hcircle]
+    ring
+  have hcircle_cs : c * s * (c ^ 2 + s ^ 2) = c * s := by
+    rw [hcircle]
+    ring
+  ring_nf at hcircle ⊢
+  ring_nf at hcircle_sq
+  ring_nf at hcircle_cs
+  nlinarith [hcircle, hcircle_sq, hcircle_cs]
+
 lemma topCapBoundarySlice_volume
     {c s d : ℝ} (hc : 0 < c) (hs : 0 < s)
     (hcircle : c ^ 2 + s ^ 2 = 1)
