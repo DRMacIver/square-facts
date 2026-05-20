@@ -783,6 +783,40 @@ lemma descendingRightCapRegion_le_half_verticalSlice
       (h₂ := verticalSlice_measure_ne_top c s b d)
   nlinarith
 
+lemma topCapBoundarySlice_subset_horizontalSlice
+    {c s b d : ℝ}
+    (hc : 0 < c) (hspos : 0 < s)
+    (hd_low : 1 / (2 * c) ≤ d)
+    (hb : (((1 : ℝ) / 2 - s * d) / c) ≤ b) :
+    RegionBetween.topCapBoundarySlice c s d
+      ⊆ horizontalSlice c s b d := by
+  intro x hx
+  dsimp [RegionBetween.topCapBoundarySlice] at hx
+  dsimp [horizontalSlice, closedAxesQuadrantSquare]
+  have hleft_nonneg : 0 ≤ (d * c - (1 : ℝ) / 2) / s := by
+    have hmul := mul_le_mul_of_nonneg_right hd_low hc.le
+    have hcalc : (1 / (2 * c)) * c = (1 : ℝ) / 2 := by
+      field_simp [hc.ne']
+    have hnum : 0 ≤ d * c - (1 : ℝ) / 2 := by nlinarith [hmul, hcalc]
+    exact div_nonneg hnum hspos.le
+  have hd0 : 0 ≤ d := le_trans (by positivity) hd_low
+  refine ⟨⟨lt_of_le_of_lt hleft_nonneg hx.1, lt_of_lt_of_le hx.2 hb⟩,
+    le_of_lt (lt_of_le_of_lt hleft_nonneg hx.1), hd0, ?_, ?_⟩
+  · have hxc :
+        x * c < (((1 : ℝ) / 2 - s * d) / c) * c :=
+      mul_lt_mul_of_pos_right hx.2 hc
+    have hcalc : (((1 : ℝ) / 2 - s * d) / c) * c
+        = (1 : ℝ) / 2 - s * d := by
+      field_simp [hc.ne']
+    nlinarith
+  · have hxs :
+        ((d * c - (1 : ℝ) / 2) / s) * s < x * s :=
+      mul_lt_mul_of_pos_right hx.1 hspos
+    have hcalc : ((d * c - (1 : ℝ) / 2) / s) * s
+        = d * c - (1 : ℝ) / 2 := by
+      field_simp [hspos.ne']
+    nlinarith
+
 lemma quadrantScore_ge_quarter_lowHorizontal_closed
     {c s b d : ℝ}
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)

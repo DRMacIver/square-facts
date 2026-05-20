@@ -43,6 +43,9 @@ def descendingRightCapRegion (c s b : ℝ) : Set (ℝ × ℝ) :=
 def descendingRightBoundarySlice (c s b : ℝ) : Set ℝ :=
   Ioo (0 : ℝ) (((1 : ℝ) / 2 - c * b) / s)
 
+def topCapBoundarySlice (c s d : ℝ) : Set ℝ :=
+  Ioo ((d * c - (1 : ℝ) / 2) / s) (((1 : ℝ) / 2 - s * d) / c)
+
 def quadrantMeasureCertificate (c s b d : ℝ) : ℝ :=
   if b ≤ (c - s) / 2 then
     if d ≤ (1 / (2 * c)) + (s / c) * b then
@@ -391,6 +394,30 @@ lemma descendingRightCapRegion_le_half_boundarySlice
     nlinarith [OneSquareScore.descending_right_cap_covered
       (c := c) (b := b) (h := (((1 : ℝ) / 2 - c * b) / s))
       hheight hdist]
+
+lemma topCapBoundarySlice_volume
+    {c s d : ℝ} (hc : 0 < c) (hs : 0 < s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hd : d ≤ (c + s) / 2) :
+    volume.real (topCapBoundarySlice c s d)
+      =
+    (((1 : ℝ) / 2 - s * d) / c - (d * c - (1 : ℝ) / 2) / s) := by
+  unfold topCapBoundarySlice
+  have hwidth :
+      0 ≤ ((1 : ℝ) / 2 - s * d) / c - (d * c - (1 : ℝ) / 2) / s := by
+    have hidentity :
+        ((1 : ℝ) / 2 - s * d) / c - (d * c - (1 : ℝ) / 2) / s
+          = ((c + s) / 2 - d) / (c * s) := by
+      field_simp [hc.ne', hs.ne']
+      ring_nf at hcircle ⊢
+      nlinarith
+    rw [hidentity]
+    have htop : 0 ≤ (c + s) / 2 - d := by nlinarith
+    exact div_nonneg htop (mul_pos hc hs).le
+  have hle :
+      (d * c - (1 : ℝ) / 2) / s ≤ ((1 : ℝ) / 2 - s * d) / c :=
+    sub_nonneg.mp hwidth
+  rw [Real.volume_real_Ioo_of_le hle]
 
 lemma lowHorizontalMeasureScore_ge_quarter
     {c s d : ℝ}
