@@ -65,13 +65,12 @@ theorem card_le_of_centered_rotated_square_scores
       exact hscore i)
 
 /--
-The final rectangle-center bound, reduced to the formal one-square score lemma.
+The final rectangle-center bound.
 
 This is the theorem surface corresponding to the geometric statement in
 `doc/center_bound.tex`: the hypotheses say that the square centers lie in the
 rectangle, the local direction vector is unit length, and the open square
-interiors are pairwise disjoint.  The only remaining input is the per-square
-score theorem `hone_square_score`.
+interiors are pairwise disjoint.
 -/
 theorem card_le_of_rotated_unit_square_centers
     {ι : Type*} [Fintype ι] {a b : ℝ}
@@ -83,27 +82,21 @@ theorem card_le_of_rotated_unit_square_centers
         (fun i j =>
           Disjoint (openUnitSquare (center i) (cos i) (sin i))
             (openUnitSquare (center j) (cos j) (sin j))))
-    (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (hone_square_score :
-      ∀ i,
-        center i ∈ rectangle a b →
-        (cos i) ^ 2 + (sin i) ^ 2 = 1 →
-        (1 : ℝ) ≤
-          score a b (openUnitSquare (center i) (cos i) (sin i))) :
+    (ha : 0 ≤ a) (hb : 0 ≤ b) :
     (Fintype.card ι : ℝ) ≤ (a + 1) * (b + 1) := by
   exact card_le_of_rotated_square_scores
     (center := center) (cos := cos) (sin := sin)
     hdisj ha hb
-    (fun i => hone_square_score i (hcenter i) (hunit i))
+    (fun i => by
+      rw [score_openUnitSquare_eq_centeredScore]
+      exact centeredRectangleScoreMeasure_real_openUnitSquare_ge_one
+        (hcenter i) (hunit i))
 
 /--
-The final rectangle-center bound, reduced to the centered-coordinate
-one-square score lemma.
+The final rectangle-center bound through the centered-coordinate score measure.
 
-Compared with `card_le_of_rotated_unit_square_centers`, this theorem has already
-discharged the translation from the ambient rectangle score to the centered
-product score measure.  The remaining input is the four-quadrant centered score
-lower bound.
+Compared with `card_le_of_rotated_unit_square_centers`, this theorem exposes the
+centered product score measure directly.
 -/
 theorem card_le_of_rotated_unit_square_centers_centered
     {ι : Type*} [Fintype ι] {a b : ℝ}
@@ -115,19 +108,13 @@ theorem card_le_of_rotated_unit_square_centers_centered
         (fun i j =>
           Disjoint (openUnitSquare (center i) (cos i) (sin i))
             (openUnitSquare (center j) (cos j) (sin j))))
-    (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (hone_centered_score :
-      ∀ i,
-        center i ∈ rectangle a b →
-        (cos i) ^ 2 + (sin i) ^ 2 = 1 →
-        (1 : ℝ) ≤
-          (centeredRectangleScoreMeasure a b (center i)).real
-            (openUnitSquare (0, 0) (cos i) (sin i))) :
+    (ha : 0 ≤ a) (hb : 0 ≤ b) :
     (Fintype.card ι : ℝ) ≤ (a + 1) * (b + 1) := by
   exact card_le_of_centered_rotated_square_scores
     (center := center) (cos := cos) (sin := sin)
     hdisj ha hb
-    (fun i => hone_centered_score i (hcenter i) (hunit i))
+    (fun i => centeredRectangleScoreMeasure_real_openUnitSquare_ge_one
+      (hcenter i) (hunit i))
 
 end CenterBound
 
