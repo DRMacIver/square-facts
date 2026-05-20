@@ -66,6 +66,28 @@ def positiveIntervalScoreMeasure (r : ℝ) : Measure ℝ :=
   volume.restrict (Ioc 0 r)
     + ((1 : ℝ≥0∞) / 2) • Measure.dirac r
 
+instance negativeIntervalScoreMeasure.instSFinite (l : ℝ) :
+    SFinite (negativeIntervalScoreMeasure l) := by
+  unfold negativeIntervalScoreMeasure
+  infer_instance
+
+instance positiveIntervalScoreMeasure.instSFinite (r : ℝ) :
+    SFinite (positiveIntervalScoreMeasure r) := by
+  unfold positiveIntervalScoreMeasure
+  infer_instance
+
+instance negativeIntervalScoreMeasure.instIsFiniteMeasure (l : ℝ) :
+    IsFiniteMeasure (negativeIntervalScoreMeasure l) where
+  measure_univ_lt_top := by
+    unfold negativeIntervalScoreMeasure
+    simp [Measure.add_apply, Measure.smul_apply, ENNReal.add_lt_top]
+
+instance positiveIntervalScoreMeasure.instIsFiniteMeasure (r : ℝ) :
+    IsFiniteMeasure (positiveIntervalScoreMeasure r) where
+  measure_univ_lt_top := by
+    unfold positiveIntervalScoreMeasure
+    simp [Measure.add_apply, Measure.smul_apply, ENNReal.add_lt_top]
+
 instance intervalScoreMeasure.instSFinite (lo hi : ℝ) :
     SFinite (intervalScoreMeasure lo hi) := by
   unfold intervalScoreMeasure

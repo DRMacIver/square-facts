@@ -26,6 +26,77 @@ noncomputable def centeredRectangleScoreMeasure (a b : ℝ) (p : Point) : Measur
   (RectangleScore.intervalScoreMeasure (-leftDistance p) (rightDistance a p)).prod
     (RectangleScore.intervalScoreMeasure (-bottomDistance p) (topDistance b p))
 
+noncomputable def lowerLeftScoreMeasure (l d : ℝ) : Measure Point :=
+  (RectangleScore.negativeIntervalScoreMeasure l).prod
+    (RectangleScore.negativeIntervalScoreMeasure d)
+
+noncomputable def upperLeftScoreMeasure (l d : ℝ) : Measure Point :=
+  (RectangleScore.negativeIntervalScoreMeasure l).prod
+    (RectangleScore.positiveIntervalScoreMeasure d)
+
+noncomputable def lowerRightScoreMeasure (r d : ℝ) : Measure Point :=
+  (RectangleScore.positiveIntervalScoreMeasure r).prod
+    (RectangleScore.negativeIntervalScoreMeasure d)
+
+noncomputable def upperRightScoreMeasure (r d : ℝ) : Measure Point :=
+  (RectangleScore.positiveIntervalScoreMeasure r).prod
+    (RectangleScore.positiveIntervalScoreMeasure d)
+
+lemma centeredRectangleScoreMeasure_eq_quadrantMeasures
+    {a b : ℝ} {p : Point}
+    (hleft : 0 ≤ leftDistance p) (hright : 0 ≤ rightDistance a p)
+    (hbottom : 0 ≤ bottomDistance p) (htop : 0 ≤ topDistance b p) :
+    centeredRectangleScoreMeasure a b p
+      =
+    lowerLeftScoreMeasure (leftDistance p) (bottomDistance p)
+      + upperLeftScoreMeasure (leftDistance p) (topDistance b p)
+      + lowerRightScoreMeasure (rightDistance a p) (bottomDistance p)
+      + upperRightScoreMeasure (rightDistance a p) (topDistance b p) := by
+  unfold centeredRectangleScoreMeasure lowerLeftScoreMeasure upperLeftScoreMeasure
+    lowerRightScoreMeasure upperRightScoreMeasure
+  rw [RectangleScore.intervalScoreMeasure_eq_negative_add_positive hleft hright]
+  rw [RectangleScore.intervalScoreMeasure_eq_negative_add_positive hbottom htop]
+  simp only [Measure.add_prod, Measure.prod_add]
+  abel
+
+lemma centeredRectangleScoreMeasure_real_eq_quadrantMeasures_real
+    {a b : ℝ} {p : Point} (s : Set Point)
+    (hleft : 0 ≤ leftDistance p) (hright : 0 ≤ rightDistance a p)
+    (hbottom : 0 ≤ bottomDistance p) (htop : 0 ≤ topDistance b p) :
+    (centeredRectangleScoreMeasure a b p).real s
+      =
+    (lowerLeftScoreMeasure (leftDistance p) (bottomDistance p)).real s
+      + (upperLeftScoreMeasure (leftDistance p) (topDistance b p)).real s
+      + (lowerRightScoreMeasure (rightDistance a p) (bottomDistance p)).real s
+      + (upperRightScoreMeasure (rightDistance a p) (topDistance b p)).real s := by
+  rw [centeredRectangleScoreMeasure_eq_quadrantMeasures hleft hright hbottom htop]
+  let LL : Measure Point := lowerLeftScoreMeasure (leftDistance p) (bottomDistance p)
+  let UL : Measure Point := upperLeftScoreMeasure (leftDistance p) (topDistance b p)
+  let LR : Measure Point := lowerRightScoreMeasure (rightDistance a p) (bottomDistance p)
+  let UR : Measure Point := upperRightScoreMeasure (rightDistance a p) (topDistance b p)
+  have hLL : LL s ≠ ⊤ := by
+    dsimp [LL, lowerLeftScoreMeasure]
+    exact ne_of_lt (measure_lt_top _ s)
+  have hUL : UL s ≠ ⊤ := by
+    dsimp [UL, upperLeftScoreMeasure]
+    exact ne_of_lt (measure_lt_top _ s)
+  have hLR : LR s ≠ ⊤ := by
+    dsimp [LR, lowerRightScoreMeasure]
+    exact ne_of_lt (measure_lt_top _ s)
+  have hUR : UR s ≠ ⊤ := by
+    dsimp [UR, upperRightScoreMeasure]
+    exact ne_of_lt (measure_lt_top _ s)
+  have hLLUL : (LL + UL) s ≠ ⊤ := by
+    rw [Measure.add_apply]
+    exact ENNReal.add_ne_top.2 ⟨hLL, hUL⟩
+  have hLLULLR : (LL + UL + LR) s ≠ ⊤ := by
+    rw [Measure.add_apply]
+    exact ENNReal.add_ne_top.2 ⟨hLLUL, hLR⟩
+  change (LL + UL + LR + UR).real s = LL.real s + UL.real s + LR.real s + UR.real s
+  rw [measureReal_add_apply (μ₁ := LL + UL + LR) (μ₂ := UR) hLLULLR hUR]
+  rw [measureReal_add_apply (μ₁ := LL + UL) (μ₂ := LR) hLLUL hLR]
+  rw [measureReal_add_apply (μ₁ := LL) (μ₂ := UL) hLL hUL]
+
 def translateFromCenter (p : Point) (q : Point) : Point :=
   (q.1 - p.1, q.2 - p.2)
 
