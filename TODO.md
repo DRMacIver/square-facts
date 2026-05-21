@@ -63,8 +63,9 @@ complete map on the `0.01` grid as the first concrete target.
    families that cover regions rather than isolated points.
 3. Improve lower bounds with the Rust `packing-search` tool, starting from
    unresolved regimes identified by the atlas.
-4. Add a certification step for numerical construction candidates before
-   promoting them into rigorous lower bounds in `atlas/bounds.csv`.
+4. Keep numerical construction candidates in `witnesses/candidates/`, certify
+   them with `make certify-packing`, and only promote lower bounds through
+   committed certificates in `witnesses/certificates/`.
 5. Promote any discovered general theorem into `doc/square_packing_book.tex`
    once the informal proof is stable.
 6. Defer Lean formalization until the informal theorem statements and proof

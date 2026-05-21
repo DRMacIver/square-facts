@@ -4,6 +4,7 @@ TEX_JOB := $(basename $(notdir $(TEX_MAIN)))
 PDF := $(BUILD_DIR)/$(TEX_JOB).pdf
 ATLAS_DIR := $(BUILD_DIR)/atlas
 ATLAS_FILE := atlas/bounds.csv
+CERT_DIR := witnesses/certificates
 
 export PATH := /Library/TeX/texbin:$(PATH)
 
@@ -14,10 +15,13 @@ PYTHON ?= python3
 CARGO ?= cargo
 D_MAX ?= 500
 EXACT_D_MAX ?= 100
-SEARCH_ARGS ?= --a 3.95 --b 4.86 --n 22 --seconds 5 --out $(BUILD_DIR)/search/candidate.json
+WITNESS ?= witnesses/candidates/3.95x4.86-n22.json
+CERTIFICATE ?= witnesses/certificates/3.95x4.86-n22.cert.json
+SEARCH_ARGS ?= --a 3.95 --b 4.86 --n 22 --seconds 5 --out $(WITNESS)
+CERTIFY_ARGS ?= $(WITNESS) --cert-out $(CERTIFICATE)
 export PDFLATEX
 
-.PHONY: all pdf doc atlas rust packing-search lean check clean
+.PHONY: all pdf doc atlas rust packing-search certify-packing witness lean check clean
 
 all: lean pdf rust
 
@@ -27,10 +31,16 @@ doc: pdf
 
 atlas:
 	$(PYTHON) scripts/bounds_atlas.py --atlas-path $(ATLAS_FILE) \
-		--report-dir $(ATLAS_DIR) --d-max $(D_MAX) --exact-d-max $(EXACT_D_MAX)
+		--report-dir $(ATLAS_DIR) --cert-dir $(CERT_DIR) \
+		--d-max $(D_MAX) --exact-d-max $(EXACT_D_MAX)
 
 packing-search:
 	$(CARGO) run --release --package square-packing-tools --bin packing-search -- $(SEARCH_ARGS)
+
+certify-packing:
+	$(CARGO) run --release --package square-packing-tools --bin certify-packing -- $(CERTIFY_ARGS)
+
+witness: packing-search certify-packing atlas
 
 rust:
 	$(CARGO) build --release --package square-packing-tools

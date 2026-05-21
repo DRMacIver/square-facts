@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 from collections import Counter
 from dataclasses import dataclass
 from math import isqrt
@@ -30,6 +31,7 @@ class AtlasConfig:
     exact_d_max: int
     atlas_path: Path
     report_dir: Path
+    cert_dir: Path
 
 
 @dataclass
@@ -219,6 +221,31 @@ def read_existing_atlas(path: Path) -> dict[tuple[int, int], AtlasRow]:
     return rows
 
 
+def read_certified_lowers(config: AtlasConfig) -> dict[tuple[int, int], tuple[int, str]]:
+    certified: dict[tuple[int, int], tuple[int, str]] = {}
+    if not config.cert_dir.exists():
+        return certified
+
+    for path in sorted(config.cert_dir.glob("*.json")):
+        with path.open() as file:
+            certificate = json.load(file)
+        if not certificate.get("valid"):
+            continue
+        if int(certificate["scale"]) != config.scale:
+            continue
+
+        a_index = int(certificate["a_index"])
+        b_index = int(certificate["b_index"])
+        n = int(certificate["n"])
+        source = f"certified_witness:{path.name}"
+        for key in {(a_index, b_index), (b_index, a_index)}:
+            previous = certified.get(key)
+            if previous is None or n > previous[0]:
+                certified[key] = (n, source)
+
+    return certified
+
+
 def merge_row(existing: AtlasRow | None, candidate: AtlasRow) -> tuple[AtlasRow, bool, bool]:
     if existing is None:
         return candidate, True, True
@@ -281,6 +308,7 @@ def write_atlas(config: AtlasConfig) -> None:
     reps = sum_of_two_squares(config.d_max)
     lower, lower_source = build_lower_tables(config, reps)
     existing_rows = read_existing_atlas(config.atlas_path)
+    certified_lowers = read_certified_lowers(config)
 
     unresolved_path = config.report_dir / "unresolved.csv"
     summary_path = config.report_dir / "summary.txt"
@@ -301,12 +329,17 @@ def write_atlas(config: AtlasConfig) -> None:
     for i in range(config.max_index + 1):
         for j in range(config.max_index + 1):
             hi, hi_source = upper_bound(i, j, config.scale)
+            lo = lower[i][j]
+            lo_source = lower_source[i][j]
+            certified = certified_lowers.get((i, j))
+            if certified is not None and certified[0] > lo:
+                lo, lo_source = certified
             candidate = AtlasRow(
                 a_index=i,
                 b_index=j,
-                lower=lower[i][j],
+                lower=lo,
                 upper=hi,
-                lower_source=lower_source[i][j],
+                lower_source=lo_source,
                 upper_source=hi_source,
             )
             row, lower_updated, upper_updated = merge_row(
@@ -362,9 +395,11 @@ def write_atlas(config: AtlasConfig) -> None:
         summary_file.write(f"scale: {config.scale} points per unit\n")
         summary_file.write(f"points: {total}\n")
         summary_file.write(f"atlas file: {config.atlas_path}\n")
+        summary_file.write(f"certificate directory: {config.cert_dir}\n")
         summary_file.write(f"sum-of-two-squares D cutoff: {config.d_max}\n")
         summary_file.write(f"exact sampled-lattice D cutoff: {config.exact_d_max}\n")
-        summary_file.write(f"lattice D values used: {len(reps)}\n\n")
+        summary_file.write(f"lattice D values used: {len(reps)}\n")
+        summary_file.write(f"certified witness bounds loaded: {len(certified_lowers)}\n\n")
 
         summary_file.write(f"lower-bound updates this run: {lower_updates}\n")
         summary_file.write(f"upper-bound updates this run: {upper_updates}\n")
@@ -428,6 +463,7 @@ def parse_args() -> AtlasConfig:
     parser = argparse.ArgumentParser()
     parser.add_argument("--atlas-path", type=Path, default=Path("atlas/bounds.csv"))
     parser.add_argument("--report-dir", type=Path, default=Path("build/atlas"))
+    parser.add_argument("--cert-dir", type=Path, default=Path("witnesses/certificates"))
     parser.add_argument(
         "--out-dir",
         type=Path,
@@ -456,6 +492,7 @@ def parse_args() -> AtlasConfig:
         exact_d_max=args.exact_d_max,
         atlas_path=args.atlas_path,
         report_dir=report_dir,
+        cert_dir=args.cert_dir,
     )
 
 

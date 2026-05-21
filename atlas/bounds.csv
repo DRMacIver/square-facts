@@ -198380,7 +198380,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.95,4.83,395,483,21,28,7,"lattice_average:D=2,w=(1,1)",center_bound
 3.95,4.84,395,484,21,28,7,"lattice_average:D=2,w=(1,1)",center_bound
 3.95,4.85,395,485,21,28,7,"lattice_average:D=2,w=(1,1)",center_bound
-3.95,4.86,395,486,21,29,8,"lattice_average:D=2,w=(1,1)",center_bound
+3.95,4.86,395,486,22,29,7,certified_witness:3.95x4.86-n22.cert.json,center_bound
 3.95,4.87,395,487,21,29,8,"lattice_average:D=2,w=(1,1)",center_bound
 3.95,4.88,395,488,21,29,8,"lattice_average:D=2,w=(1,1)",center_bound
 3.95,4.89,395,489,21,29,8,"lattice_average:D=2,w=(1,1)",center_bound
@@ -243880,7 +243880,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.86,3.92,486,392,21,28,7,"lattice_average:D=2,w=(1,1)",center_bound
 4.86,3.93,486,393,21,28,7,"lattice_average:D=2,w=(1,1)",center_bound
 4.86,3.94,486,394,21,28,7,"lattice_average:D=2,w=(1,1)",center_bound
-4.86,3.95,486,395,21,29,8,"lattice_average:D=2,w=(1,1)",center_bound
+4.86,3.95,486,395,22,29,7,certified_witness:3.95x4.86-n22.cert.json,center_bound
 4.86,3.96,486,396,21,29,8,"lattice_average:D=2,w=(1,1)",center_bound
 4.86,3.97,486,397,21,29,8,"lattice_average:D=2,w=(1,1)",center_bound
 4.86,3.98,486,398,21,29,8,"lattice_average:D=2,w=(1,1)",center_bound

@@ -1,0 +1,12 @@
+# Packing Witnesses
+
+This directory stores persistent numerical witnesses found by search.
+
+- `candidates/` contains square-center placements emitted by the Rust
+  `packing-search` tool.
+- `certificates/` contains interval-arithmetic certificates emitted by
+  `certify-packing`.
+
+Only certified witnesses should be promoted into the persistent atlas
+`atlas/bounds.csv`.  The atlas updater reads valid certificates from
+`witnesses/certificates/` and merges their lower bounds.

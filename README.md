@@ -53,6 +53,8 @@ make all    # checks Lean and builds the PDF and Rust tools
 make check  # also scans Lean files for sorry/admit/axiom placeholders
 make atlas  # updates atlas/bounds.csv and writes reports under build/atlas/
 make packing-search  # searches for an explicit construction candidate
+make certify-packing  # interval-certifies the default saved candidate
+make witness  # search, certify, and merge the default candidate into the atlas
 ```
 
 The PDF build uses `latexmk` when it is available and otherwise falls back to
@@ -76,6 +78,11 @@ path:
 ```bash
 make packing-search SEARCH_ARGS="--a 3.95 --b 4.86 --n 22 --seconds 30 --out build/search/3.95x4.86-n22.json"
 ```
+
+Search witnesses that matter should be written under `witnesses/candidates/`
+and committed.  Certified witnesses live under `witnesses/certificates/`; the
+certifier uses interval arithmetic to prove the saved centers are in the target
+rectangle and the corresponding unit-square interiors are pairwise disjoint.
 
 ```bash
 ~/.elan/bin/lake build
