@@ -125,9 +125,12 @@ make sat-impossible SAT_ARGS="--a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box
 
 A reported `unsat` result is an obstruction relative to the trusted atlas
 bounds and the SAT solver result; this first tool does not emit an independent
-proof log.  A reported `sat` result writes the surviving occupied cells, which
-should be treated as a concrete geometric follow-up question rather than a
-packing witness.
+proof log.  To make an upper bound persistent, write the `unsat` JSON output to
+`sat/certificates/` and commit it.  The atlas updater reads those committed SAT
+certificates as trusted upper-bound inputs; it does not run SAT itself.  A
+reported `sat` result writes the surviving occupied cells, which should be
+treated as a concrete geometric follow-up question rather than a packing
+witness.
 
 ```bash
 ~/.elan/bin/lake build

@@ -37,6 +37,7 @@ class AtlasConfig:
     atlas_path: Path
     report_dir: Path
     cert_dir: Path
+    sat_cert_dir: Path
 
 
 @dataclass
@@ -614,6 +615,64 @@ def read_certified_lowers(config: AtlasConfig) -> dict[tuple[int, int], tuple[in
     return certified
 
 
+def add_sat_upper(
+    sat_uppers: dict[tuple[int, int], tuple[int, str]],
+    key: tuple[int, int],
+    value: int,
+    source: str,
+) -> None:
+    previous = sat_uppers.get(key)
+    if previous is None or value < previous[0]:
+        sat_uppers[key] = (value, source)
+
+
+def exact_scaled_index(value: object, scale: int, path: Path, field: str) -> int:
+    scaled = decimal_value(value) * scale
+    integral = scaled.to_integral_value()
+    if scaled != integral:
+        raise SystemExit(
+            f"{path}: SAT certificate field {field}={value!r} is not on "
+            f"the 1/{scale} atlas grid"
+        )
+    return int(integral)
+
+
+def read_sat_upper_certificates(
+    config: AtlasConfig,
+) -> dict[tuple[int, int], tuple[int, str]]:
+    sat_uppers: dict[tuple[int, int], tuple[int, str]] = {}
+    if not config.sat_cert_dir.exists():
+        return sat_uppers
+
+    for path in sorted(config.sat_cert_dir.glob("*.json")):
+        with path.open() as file:
+            certificate = json.load(file, parse_float=Decimal)
+
+        if certificate.get("status") != "unsat":
+            raise SystemExit(f"{path}: SAT certificate status is not unsat")
+        if certificate.get("reason") == "atlas_full_rectangle":
+            raise SystemExit(
+                f"{path}: refusing circular SAT certificate from full-atlas upper bound"
+            )
+
+        a_index = exact_scaled_index(certificate["a"], config.scale, path, "a")
+        b_index = exact_scaled_index(certificate["b"], config.scale, path, "b")
+        if a_index > config.max_index or b_index > config.max_index:
+            continue
+
+        target_n = int(certificate["n"])
+        if target_n <= 0:
+            raise SystemExit(f"{path}: target n must be positive")
+        upper = target_n - 1
+        recorded_upper = certificate.get("target_upper_bound")
+        if recorded_upper is not None and int(recorded_upper) != upper:
+            raise SystemExit(f"{path}: target_upper_bound does not equal n - 1")
+        source = f"sat_certificate:{path.name}"
+        add_sat_upper(sat_uppers, (a_index, b_index), upper, source)
+
+    return sat_uppers
+
+
 def merge_row(existing: AtlasRow | None, candidate: AtlasRow) -> tuple[AtlasRow, bool, bool]:
     if existing is None:
         return candidate, True, True
@@ -837,6 +896,7 @@ def write_atlas(config: AtlasConfig) -> None:
     base_lower, base_lower_source = build_lower_tables(config, reps)
     existing_rows = read_existing_atlas(config.atlas_path)
     certified_lowers = read_certified_lowers(config)
+    sat_uppers = read_sat_upper_certificates(config)
     size = config.max_index + 1
     lower = [[0] * size for _ in range(size)]
     upper = [[0] * size for _ in range(size)]
@@ -865,6 +925,9 @@ def write_atlas(config: AtlasConfig) -> None:
             certified = certified_lowers.get((i, j))
             if certified is not None and certified[0] > lo:
                 lo, lo_source = certified
+            sat_upper = sat_uppers.get((i, j))
+            if sat_upper is not None and sat_upper[0] < hi:
+                hi, hi_source = sat_upper
             candidate = AtlasRow(
                 a_index=i,
                 b_index=j,
@@ -948,10 +1011,12 @@ def write_atlas(config: AtlasConfig) -> None:
         summary_file.write(f"points: {total}\n")
         summary_file.write(f"atlas file: {config.atlas_path}\n")
         summary_file.write(f"certificate directory: {config.cert_dir}\n")
+        summary_file.write(f"SAT certificate directory: {config.sat_cert_dir}\n")
         summary_file.write(f"sum-of-two-squares D cutoff: {config.d_max}\n")
         summary_file.write(f"exact sampled-lattice D cutoff: {config.exact_d_max}\n")
         summary_file.write(f"lattice D values used: {len(reps)}\n")
-        summary_file.write(f"certified witness bounds loaded: {len(certified_lowers)}\n\n")
+        summary_file.write(f"certified witness bounds loaded: {len(certified_lowers)}\n")
+        summary_file.write(f"SAT upper bounds loaded: {len(sat_uppers)}\n\n")
 
         summary_file.write(f"lower-bound updates this run: {lower_updates}\n")
         summary_file.write(f"upper-bound updates this run: {upper_updates}\n")
@@ -1032,6 +1097,7 @@ def parse_args() -> AtlasConfig:
     parser.add_argument("--atlas-path", type=Path, default=Path("atlas/bounds.csv"))
     parser.add_argument("--report-dir", type=Path, default=Path("build/atlas"))
     parser.add_argument("--cert-dir", type=Path, default=Path("witnesses/certificates"))
+    parser.add_argument("--sat-cert-dir", type=Path, default=Path("sat/certificates"))
     parser.add_argument(
         "--out-dir",
         type=Path,
@@ -1061,6 +1127,7 @@ def parse_args() -> AtlasConfig:
         atlas_path=args.atlas_path,
         report_dir=report_dir,
         cert_dir=args.cert_dir,
+        sat_cert_dir=args.sat_cert_dir,
     )
 
 

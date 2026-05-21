@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import time
@@ -174,6 +175,14 @@ def read_atlas(path: Path) -> Atlas:
             max_b_index = max(max_b_index, b_index)
             upper[(a_index, b_index)] = int(row["upper"])
     return Atlas(upper=upper, max_a_index=max_a_index, max_b_index=max_b_index)
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def build_cells(a_units: int, b_units: int, grid_units: int) -> tuple[list[Cell], int, int]:
@@ -952,6 +961,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     variable_count = len(cells)
     variables = list(range(1, variable_count + 1))
     atlas = read_atlas(args.atlas_path)
+    atlas_sha256 = file_sha256(args.atlas_path)
 
     full_width_index = atlas_index(a_units, denominator)
     full_height_index = atlas_index(b_units, denominator)
@@ -968,10 +978,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "rows": rows,
             "variables": variable_count,
             "cut_mode": args.cut_mode,
+            "max_iterations": args.max_iterations,
+            "max_pair_clauses": args.max_pair_clauses,
             "triple_area_cuts": args.triple_area_cuts,
             "distance_squeeze_cuts": args.distance_squeeze_cuts,
             "interval_center_cuts": args.interval_center_cuts,
             "center_search": args.center_search,
+            "atlas_path": str(args.atlas_path),
+            "atlas_sha256": atlas_sha256,
             "atlas_indices": [full_width_index, full_height_index],
             "atlas_upper": full_upper,
             "elapsed_seconds": time.monotonic() - started,
@@ -1103,7 +1117,11 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "rows": rows,
             "variables": variable_count,
             "solver": args.solver,
+            "atlas_path": str(args.atlas_path),
+            "atlas_sha256": atlas_sha256,
             "cut_mode": args.cut_mode,
+            "max_iterations": args.max_iterations,
+            "max_pair_clauses": args.max_pair_clauses,
             "triple_area_cuts": args.triple_area_cuts,
             "distance_squeeze_cuts": args.distance_squeeze_cuts,
             "interval_center_cuts": args.interval_center_cuts,
@@ -1126,6 +1144,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "elapsed_seconds": time.monotonic() - started,
             "solver_stats": solver.accum_stats(),
         }
+        if status == "unsat":
+            result["certificate_kind"] = "sat_unsat_run_v1"
+            result["target_upper_bound"] = args.n - 1
         if last_center_interval_check is not None:
             result["last_center_interval_check"] = center_interval_check_payload(
                 last_center_interval_check

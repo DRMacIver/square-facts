@@ -1,0 +1,100 @@
+{
+  "a": "1.99",
+  "atlas_path": "atlas/bounds.csv",
+  "atlas_sha256": "45760b7987274158d7a676eb7f1da574976bc73ecf65428ec42efa51212583df",
+  "b": "1.09",
+  "cegar_iterations": 23,
+  "center_search": true,
+  "center_search_result": {
+    "centers": [
+      {
+        "x": 0.9935830960729549,
+        "y": 2.9437751304519777e-18
+      },
+      {
+        "x": 0.0,
+        "y": 0.09020998669678729
+      },
+      {
+        "x": 1.99,
+        "y": 0.05011619764565306
+      },
+      {
+        "x": 0.9935830874508613,
+        "y": 0.9996742632483185
+      },
+      {
+        "x": 1.99,
+        "y": 1.05
+      },
+      {
+        "x": 3.2420244835638474e-18,
+        "y": 1.09
+      }
+    ],
+    "message": "Optimization terminated successfully",
+    "min_margin": -0.004654789498246714,
+    "starts": 4,
+    "status": "not_found"
+  },
+  "center_search_starts": 4,
+  "center_search_tolerance": 1e-09,
+  "certificate_kind": "sat_unsat_run_v1",
+  "columns": 40,
+  "cut_mode": "box",
+  "distance_squeeze_cuts": true,
+  "edge_constraints": [
+    "left: U(194,109)=5 < 6",
+    "right: U(195,109)=5 < 6"
+  ],
+  "edge_strips": true,
+  "elapsed_seconds": 26.703318082960322,
+  "exactly_clauses": 20976,
+  "grid": "0.05",
+  "interval_center_cuts": true,
+  "interval_center_max_nodes": 50000,
+  "interval_center_resolution_depth": 8,
+  "last_center_interval_check": {
+    "max_nodes": 50000,
+    "nodes": 189,
+    "resolution_depth": 8,
+    "status": "infeasible"
+  },
+  "last_violations": [
+    {
+      "height_index": 100,
+      "overage": 1,
+      "subset": [
+        41,
+        80,
+        780,
+        801,
+        840
+      ],
+      "upper": 4,
+      "width_index": 199
+    }
+  ],
+  "lazy_atlas_cuts": 16035,
+  "lazy_cuts": 16055,
+  "lazy_distance_squeeze_cuts": 13,
+  "lazy_geometric_cuts": 20,
+  "lazy_interval_center_cuts": 7,
+  "lazy_triple_area_cuts": 0,
+  "max_iterations": 1000,
+  "max_pair_clauses": 5000000,
+  "n": 6,
+  "pairwise_clauses": 243098,
+  "rows": 22,
+  "solver": "glucose3",
+  "solver_stats": {
+    "conflicts": 220369,
+    "decisions": 843496,
+    "propagations": 174935585,
+    "restarts": 1204
+  },
+  "status": "unsat",
+  "target_upper_bound": 5,
+  "triple_area_cuts": true,
+  "variables": 880
+}
