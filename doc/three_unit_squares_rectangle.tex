@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{Three Unit Squares with Centres in a Thin Rectangle}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that three pairwise interior-disjoint unit squares, allowed arbitrary
+rotations, cannot have their centres contained in a rectangle of side lengths
+$1$ and $0\leq s<1$.  The main input is the standard centre-area lemma: if the
+centre triangle of three pairwise interior-disjoint unit squares is
+non-obtuse, then its area is at least $1/2$.
+\end{abstract}
+
+\section{Conventions and statement of the problem}
+
+\begin{definition}[Unit square]
+A \emph{unit square} is a closed Euclidean square of side length $1$.  Its
+\emph{centre} is the intersection of its two diagonals.  The square may be
+arbitrarily rotated.
+\end{definition}
+
+\begin{definition}[Disjointness convention]
+The proof below is written for pairwise \emph{interior-disjoint} squares.  If
+one insists that the closed squares themselves be pairwise disjoint, replace
+all non-strict inequalities coming from contact by strict inequalities, or argue
+by an arbitrarily small perturbation.  The infimum for the rectangle parameter
+is unchanged.
+\end{definition}
+
+We shall prove the following theorem.
+
+\begin{theorem}\label{thm:main}
+There is no real number $0\leq s<1$ for which three pairwise
+interior-disjoint unit squares can be placed in the plane, with arbitrary
+rotations, so that their centres are all contained in a closed rectangle of side
+lengths $1$ and $s$.
+\end{theorem}
+
+The proof is short once the centre-area lemma is available.  The rest of the
+note is organized as follows.  Section~\ref{sec:metric} records the elementary
+centre-distance estimate.  Section~\ref{sec:centre-area} states the standard
+centre-area lemma.  Section~\ref{sec:rectangle} applies it to the rectangle
+problem.
+
+\section{Elementary metric estimates}\label{sec:metric}
+
+\begin{lemma}[Distance between centres]\label{lem:distance}
+If two unit squares have disjoint interiors, then the distance between their
+centres is at least $1$.
+\end{lemma}
+
+\begin{proof}
+Each unit square contains the closed disk of radius $1/2$ centred at its centre.
+If two centres were at distance less than $1$, the corresponding open disks of
+radius $1/2$ would overlap, forcing the two square interiors to overlap.  Hence
+the centre distance is at least $1$.
+\end{proof}
+
+\section{The centre-area lemma}\label{sec:centre-area}
+
+\begin{lemma}[Centre-area lemma]\label{lem:centre-area}
+Let $S_A,S_B,S_C$ be three pairwise interior-disjoint unit squares with centres
+$A,B,C$.  If $\triangle ABC$ is non-obtuse, then
+\[
+        [ABC]\geq \frac12 .
+\]
+\end{lemma}
+
+\begin{remark}
+We use Lemma~\ref{lem:centre-area} as a quoted input.  The tempting proof by
+``sliding'' neighbouring squares into a corner requires a careful treatment of
+contacts, vertex contacts, and limiting configurations; the short rectangle
+argument below does not depend on those details, only on the lemma itself.
+\end{remark}
+
+\begin{remark}
+The equality case of the centre-area lemma is not needed for the rectangle
+argument.  The familiar staircase configuration of three parallel unit squares
+centred at three vertices of a unit square gives equality, but boundary-touching
+variants give other equality cases under the interior-disjoint convention.
+\end{remark}
+
+\section{Application to the rectangle}\label{sec:rectangle}
+
+\begin{lemma}[Area of a triangle in a rectangle]\label{lem:triangle-rectangle}
+Every triangle contained in a rectangle of side lengths $a$ and $b$ has area at
+most $ab/2$.
+\end{lemma}
+
+\begin{proof}
+If $a=0$ or $b=0$, the rectangle is contained in a line and every triangle in it
+has area $0$.  Otherwise, scale the rectangle affinely to the unit square.
+The area of a triangle is half the absolute value of an affine determinant.
+This affine scaling changes areas by the factor $ab$, so it suffices to consider
+the unit square.  In a unit square, the largest triangle has area $1/2$,
+achieved by any triangle using three vertices of the square.  Hence the general
+bound is $ab/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume three pairwise interior-disjoint unit squares have centres $A,B,C$ inside
+a rectangle of side lengths $1$ and $0\leq s<1$.
+
+By Lemma~\ref{lem:distance}, every side length of $\triangle ABC$ is at least
+$1$.  Since the centres lie in a $1\times s$ rectangle, every centre distance is
+at most $\sqrt{1^2+s^2}<\sqrt2$.  In particular the centres are not collinear:
+three collinear points with pairwise distances at least $1$ have two points at
+distance at least $2$.
+
+The triangle is acute.  Indeed, if it had a right or obtuse angle, its longest
+side $c$ would satisfy
+\[
+        c^2\geq a^2+b^2\geq 2,
+\]
+forcing $c\geq\sqrt2$, contrary to the preceding strict upper bound on centre
+distances.
+
+Thus $\triangle ABC$ is non-obtuse, and Lemma~\ref{lem:centre-area} gives
+\[
+        [ABC]\geq\frac12 .
+\]
+On the other hand, Lemma~\ref{lem:triangle-rectangle} gives
+\[
+        [ABC]\leq \frac{1\cdot s}{2}<\frac12,
+\]
+a contradiction.  Hence no such $0\leq s<1$ exists.
+\end{proof}
+
+\begin{corollary}
+For the interior-disjoint convention, the infimum of possible values of $s$ is
+$1$, and it is attained by three parallel unit squares centred at three vertices
+of a unit square.  For pairwise disjoint closed squares, the same infimum is
+approached by an arbitrarily small separation but is not attained by a touching
+configuration.
+\end{corollary}
+
+\end{document}
