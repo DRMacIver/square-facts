@@ -19,6 +19,9 @@ struct Args {
 
     #[arg(long, default_value_t = 64)]
     max_depth: usize,
+
+    #[arg(long, default_value_t = 3)]
+    axis_assignment_limit: usize,
 }
 
 #[derive(Debug, Deserialize)]
@@ -53,6 +56,20 @@ enum BoxStatus {
     Feasible,
     Infeasible,
     Unknown,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum SearchStatus {
+    Feasible,
+    Infeasible,
+    UnknownMaxNodes,
+    UnknownDepth,
+}
+
+#[derive(Clone, Copy, Debug)]
+struct MarginBounds {
+    lower: f64,
+    upper: f64,
 }
 
 fn parse_bound(text: &str) -> Result<f64> {
@@ -145,17 +162,36 @@ fn axis_margin(
     Ok(projected_distance - left_radius - right_radius)
 }
 
-fn pair_axis_margins(left: SquareBox, right: SquareBox) -> Result<[Interval; 4]> {
+fn axis_margin_bounds(
+    delta: (Interval, Interval),
+    left_axes: [(Interval, Interval); 2],
+    right_axes: [(Interval, Interval); 2],
+    axis: (Interval, Interval),
+) -> Result<MarginBounds> {
+    let margin = axis_margin(delta, left_axes, right_axes, axis)?;
+    let projected_distance = dot(delta, axis).abs();
+    // Since this axis is one of the side axes of one square, that square has
+    // projection radius exactly 1/2 on it.  Every unit square has projection
+    // radius at least 1/2 on every direction, so the two radii sum to at
+    // least 1.  This dependency-free upper bound is often much sharper than
+    // the raw interval expression for broad angle boxes.
+    Ok(MarginBounds {
+        lower: margin.inf(),
+        upper: margin.sup().min(projected_distance.sup() - 1.0),
+    })
+}
+
+fn pair_axis_margin_bounds(left: SquareBox, right: SquareBox) -> Result<[MarginBounds; 4]> {
     let (left_x, left_y, left_theta) = square_intervals(left)?;
     let (right_x, right_y, right_theta) = square_intervals(right)?;
     let left_axes = axes(left_theta);
     let right_axes = axes(right_theta);
     let delta = (right_x - left_x, right_y - left_y);
     Ok([
-        axis_margin(delta, left_axes, right_axes, left_axes[0])?,
-        axis_margin(delta, left_axes, right_axes, left_axes[1])?,
-        axis_margin(delta, left_axes, right_axes, right_axes[0])?,
-        axis_margin(delta, left_axes, right_axes, right_axes[1])?,
+        axis_margin_bounds(delta, left_axes, right_axes, left_axes[0])?,
+        axis_margin_bounds(delta, left_axes, right_axes, left_axes[1])?,
+        axis_margin_bounds(delta, left_axes, right_axes, right_axes[0])?,
+        axis_margin_bounds(delta, left_axes, right_axes, right_axes[1])?,
     ])
 }
 
@@ -163,16 +199,39 @@ fn classify(search_box: &SearchBox) -> Result<BoxStatus> {
     let mut all_pairs_forced_disjoint = true;
     for i in 0..search_box.squares.len() {
         for j in (i + 1)..search_box.squares.len() {
-            let margins = pair_axis_margins(search_box.squares[i], search_box.squares[j])?;
-            if margins.iter().all(|margin| margin.sup() < 0.0) {
+            let margins = pair_axis_margin_bounds(search_box.squares[i], search_box.squares[j])?;
+            if margins.iter().all(|margin| margin.upper < 0.0) {
                 return Ok(BoxStatus::Infeasible);
             }
-            if !margins.iter().any(|margin| margin.inf() >= 0.0) {
+            if !margins.iter().any(|margin| margin.lower >= 0.0) {
                 all_pairs_forced_disjoint = false;
             }
         }
     }
     if all_pairs_forced_disjoint {
+        Ok(BoxStatus::Feasible)
+    } else {
+        Ok(BoxStatus::Unknown)
+    }
+}
+
+fn classify_axis_assignment(
+    search_box: &SearchBox,
+    pairs: &[(usize, usize)],
+    assignment: &[usize],
+) -> Result<BoxStatus> {
+    let mut forced = true;
+    for (pair_index, &(i, j)) in pairs.iter().enumerate() {
+        let margins = pair_axis_margin_bounds(search_box.squares[i], search_box.squares[j])?;
+        let margin = margins[assignment[pair_index]];
+        if margin.upper < 0.0 {
+            return Ok(BoxStatus::Infeasible);
+        }
+        if margin.lower < 0.0 {
+            forced = false;
+        }
+    }
+    if forced {
         Ok(BoxStatus::Feasible)
     } else {
         Ok(BoxStatus::Unknown)
@@ -264,12 +323,11 @@ fn read_input(path: &Path) -> Result<Vec<SquareBox>> {
     Ok(boxes)
 }
 
-fn run() -> Result<()> {
-    let args = Args::parse();
-    let initial = SearchBox {
-        squares: read_input(&args.input)?,
-        depth: 0,
-    };
+fn search_implicit(
+    initial: SearchBox,
+    max_nodes: usize,
+    max_depth: usize,
+) -> Result<(SearchStatus, usize, usize, usize)> {
     let mut stack = vec![initial];
     let mut nodes = 0usize;
     let mut unknown_leaves = 0usize;
@@ -277,24 +335,23 @@ fn run() -> Result<()> {
 
     while let Some(search_box) = stack.pop() {
         nodes += 1;
-        if nodes > args.max_nodes {
-            println!(
-                "unknown: nodes={nodes}, unknown_leaves={unknown_leaves}, feasible_leaves={feasible_leaves}, reason=max_nodes"
-            );
-            return Ok(());
+        if nodes > max_nodes {
+            return Ok((
+                SearchStatus::UnknownMaxNodes,
+                nodes,
+                unknown_leaves,
+                feasible_leaves,
+            ));
         }
 
         match classify(&search_box)? {
             BoxStatus::Infeasible => continue,
             BoxStatus::Feasible => {
                 feasible_leaves += 1;
-                println!(
-                    "feasible: nodes={nodes}, unknown_leaves={unknown_leaves}, feasible_leaves={feasible_leaves}"
-                );
-                return Ok(());
+                return Ok((SearchStatus::Feasible, nodes, unknown_leaves, feasible_leaves));
             }
             BoxStatus::Unknown => {
-                if search_box.depth >= args.max_depth {
+                if search_box.depth >= max_depth {
                     unknown_leaves += 1;
                     continue;
                 }
@@ -313,11 +370,195 @@ fn run() -> Result<()> {
     }
 
     if unknown_leaves == 0 {
-        println!("infeasible: nodes={nodes}, unknown_leaves=0, feasible_leaves={feasible_leaves}");
+        Ok((SearchStatus::Infeasible, nodes, unknown_leaves, feasible_leaves))
     } else {
-        println!(
-            "unknown: nodes={nodes}, unknown_leaves={unknown_leaves}, feasible_leaves={feasible_leaves}, reason=depth"
-        );
+        Ok((SearchStatus::UnknownDepth, nodes, unknown_leaves, feasible_leaves))
+    }
+}
+
+fn search_axis_assignment(
+    initial: &SearchBox,
+    pairs: &[(usize, usize)],
+    assignment: &[usize],
+    max_nodes: usize,
+    max_depth: usize,
+    nodes: &mut usize,
+) -> Result<(SearchStatus, usize, usize)> {
+    let mut stack = vec![initial.clone()];
+    let mut unknown_leaves = 0usize;
+    let mut feasible_leaves = 0usize;
+
+    while let Some(search_box) = stack.pop() {
+        *nodes += 1;
+        if *nodes > max_nodes {
+            return Ok((
+                SearchStatus::UnknownMaxNodes,
+                unknown_leaves,
+                feasible_leaves,
+            ));
+        }
+
+        match classify_axis_assignment(&search_box, pairs, assignment)? {
+            BoxStatus::Infeasible => continue,
+            BoxStatus::Feasible => {
+                feasible_leaves += 1;
+                return Ok((SearchStatus::Feasible, unknown_leaves, feasible_leaves));
+            }
+            BoxStatus::Unknown => {
+                if search_box.depth >= max_depth {
+                    unknown_leaves += 1;
+                    continue;
+                }
+                let Some((index, axis)) = choose_branch(&search_box) else {
+                    unknown_leaves += 1;
+                    continue;
+                };
+                let Some((left, right)) = split(&search_box, index, axis) else {
+                    unknown_leaves += 1;
+                    continue;
+                };
+                stack.push(left);
+                stack.push(right);
+            }
+        }
+    }
+
+    if unknown_leaves == 0 {
+        Ok((SearchStatus::Infeasible, unknown_leaves, feasible_leaves))
+    } else {
+        Ok((SearchStatus::UnknownDepth, unknown_leaves, feasible_leaves))
+    }
+}
+
+fn search_axis_assignments(
+    initial: SearchBox,
+    max_nodes: usize,
+    max_depth: usize,
+) -> Result<(SearchStatus, usize, usize, usize, usize, usize)> {
+    let square_count = initial.squares.len();
+    let pairs: Vec<_> = (0..square_count)
+        .flat_map(|i| ((i + 1)..square_count).map(move |j| (i, j)))
+        .collect();
+    let assignment_count = 4usize.pow(pairs.len() as u32);
+    let mut nodes = 0usize;
+    let mut unknown_leaves = 0usize;
+    let mut feasible_leaves = 0usize;
+    let mut unknown_assignments = 0usize;
+
+    for encoded in 0..assignment_count {
+        let mut value = encoded;
+        let mut assignment = vec![0usize; pairs.len()];
+        for axis in &mut assignment {
+            *axis = value % 4;
+            value /= 4;
+        }
+        match search_axis_assignment(
+            &initial,
+            &pairs,
+            &assignment,
+            max_nodes,
+            max_depth,
+            &mut nodes,
+        )? {
+            (SearchStatus::Feasible, assignment_unknown, assignment_feasible) => {
+                unknown_leaves += assignment_unknown;
+                feasible_leaves += assignment_feasible;
+                return Ok((
+                    SearchStatus::Feasible,
+                    nodes,
+                    unknown_leaves,
+                    feasible_leaves,
+                    encoded + 1,
+                    unknown_assignments,
+                ));
+            }
+            (SearchStatus::Infeasible, assignment_unknown, assignment_feasible) => {
+                unknown_leaves += assignment_unknown;
+                feasible_leaves += assignment_feasible;
+            }
+            (SearchStatus::UnknownMaxNodes, assignment_unknown, assignment_feasible) => {
+                unknown_leaves += assignment_unknown;
+                feasible_leaves += assignment_feasible;
+                unknown_assignments += 1;
+                return Ok((
+                    SearchStatus::UnknownMaxNodes,
+                    nodes,
+                    unknown_leaves,
+                    feasible_leaves,
+                    encoded + 1,
+                    unknown_assignments,
+                ));
+            }
+            (SearchStatus::UnknownDepth, assignment_unknown, assignment_feasible) => {
+                unknown_leaves += assignment_unknown;
+                feasible_leaves += assignment_feasible;
+                unknown_assignments += 1;
+            }
+        }
+    }
+
+    if unknown_assignments == 0 {
+        Ok((
+            SearchStatus::Infeasible,
+            nodes,
+            unknown_leaves,
+            feasible_leaves,
+            assignment_count,
+            unknown_assignments,
+        ))
+    } else {
+        Ok((
+            SearchStatus::UnknownDepth,
+            nodes,
+            unknown_leaves,
+            feasible_leaves,
+            assignment_count,
+            unknown_assignments,
+        ))
+    }
+}
+
+fn run() -> Result<()> {
+    let args = Args::parse();
+    let initial = SearchBox {
+        squares: read_input(&args.input)?,
+        depth: 0,
+    };
+    let use_axis_assignments = initial.squares.len() <= args.axis_assignment_limit;
+    if use_axis_assignments {
+        let (status, nodes, unknown_leaves, feasible_leaves, assignments, unknown_assignments) =
+            search_axis_assignments(initial, args.max_nodes, args.max_depth)?;
+        match status {
+            SearchStatus::Feasible => println!(
+                "feasible: nodes={nodes}, unknown_leaves={unknown_leaves}, feasible_leaves={feasible_leaves}, assignments={assignments}, unknown_assignments={unknown_assignments}, mode=axis_assignments"
+            ),
+            SearchStatus::Infeasible => println!(
+                "infeasible: nodes={nodes}, unknown_leaves={unknown_leaves}, feasible_leaves={feasible_leaves}, assignments={assignments}, unknown_assignments={unknown_assignments}, mode=axis_assignments"
+            ),
+            SearchStatus::UnknownMaxNodes => println!(
+                "unknown: nodes={nodes}, unknown_leaves={unknown_leaves}, feasible_leaves={feasible_leaves}, assignments={assignments}, unknown_assignments={unknown_assignments}, reason=max_nodes, mode=axis_assignments"
+            ),
+            SearchStatus::UnknownDepth => println!(
+                "unknown: nodes={nodes}, unknown_leaves={unknown_leaves}, feasible_leaves={feasible_leaves}, assignments={assignments}, unknown_assignments={unknown_assignments}, reason=depth, mode=axis_assignments"
+            ),
+        }
+    } else {
+        let (status, nodes, unknown_leaves, feasible_leaves) =
+            search_implicit(initial, args.max_nodes, args.max_depth)?;
+        match status {
+            SearchStatus::Feasible => println!(
+                "feasible: nodes={nodes}, unknown_leaves={unknown_leaves}, feasible_leaves={feasible_leaves}, mode=implicit"
+            ),
+            SearchStatus::Infeasible => println!(
+                "infeasible: nodes={nodes}, unknown_leaves={unknown_leaves}, feasible_leaves={feasible_leaves}, mode=implicit"
+            ),
+            SearchStatus::UnknownMaxNodes => println!(
+                "unknown: nodes={nodes}, unknown_leaves={unknown_leaves}, feasible_leaves={feasible_leaves}, reason=max_nodes, mode=implicit"
+            ),
+            SearchStatus::UnknownDepth => println!(
+                "unknown: nodes={nodes}, unknown_leaves={unknown_leaves}, feasible_leaves={feasible_leaves}, reason=depth, mode=implicit"
+            ),
+        }
     }
     Ok(())
 }
