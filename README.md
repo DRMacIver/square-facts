@@ -107,9 +107,10 @@ partitions the center rectangle into a grid, uses one Boolean variable per
 cell, forces exactly `N` occupied cells, adds all pairwise cell incompatibility
 clauses whose farthest possible center distance is still less than `1`, and
 then lazily adds cuts from atlas upper bounds on bounding boxes of selected
-cells.  It also lazily cuts any selected triple of cells for which all possible
-pair distances are less than `sqrt(2)` and the maximum possible center-triangle
-area is less than `1/2`, using the three-square center-area obstruction.
+cells.  It also lazily cuts selected triples using two geometric obstructions:
+the three-square center-area obstruction, and a distance-squeeze check that
+derives necessary coordinate bounds from two distance requirements and cuts the
+triple when those bounds are incompatible.
 Override `SAT_ARGS` to choose the instance:
 
 ```bash

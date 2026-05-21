@@ -13,6 +13,8 @@ for one rectangle and one target cardinality:
 * lazy cuts from atlas upper bounds on bounding boxes of selected cells.
 * lazy cuts from the three-square center-area obstruction applied to triples of
   selected cells.
+* lazy distance-squeeze cuts when two distance-from-one-cell requirements force
+  incompatible coordinate bounds on a selected triple.
 
 UNSAT is a rigorous obstruction relative to the trusted atlas bounds and the
 solver result, but this first tool does not emit an independently checkable SAT
@@ -71,6 +73,24 @@ class TripleAreaViolation:
     max_area_numerator: int
     max_area_denominator: int
     max_pair_distance_squared: tuple[Fraction, Fraction, Fraction]
+
+
+@dataclass(frozen=True)
+class SqrtBound:
+    source: int
+    axis: str
+    sense: str
+    anchor: int
+    root_square: int
+
+
+@dataclass(frozen=True)
+class DistanceSqueezeViolation:
+    subset: tuple[int, int, int]
+    pivot: int
+    axis: str
+    lower: SqrtBound
+    upper: SqrtBound
 
 
 @dataclass(frozen=True)
@@ -191,6 +211,18 @@ def max_triangle_double_area_units(first: Cell, second: Cell, third: Cell) -> in
                 double_area = abs((bx - ax) * (cy - ay) - (by - ay) * (cx - ax))
                 best = max(best, double_area)
     return best
+
+
+def sum_sqrt_gt(left_square: int, right_square: int, limit: int) -> bool:
+    """Return whether sqrt(left_square) + sqrt(right_square) > limit exactly."""
+    if limit < 0:
+        return True
+    limit_square = limit * limit
+    base = left_square + right_square
+    if base > limit_square:
+        return True
+    gap = limit_square - base
+    return 4 * left_square * right_square > gap * gap
 
 
 def add_exactly_n(solver: Solver, vpool: IDPool, variables: list[int], n: int) -> int:
@@ -416,6 +448,134 @@ def add_triple_area_cuts(
     return len(violations)
 
 
+def squeeze_bounds_from_pair(
+    pivot_var: int,
+    other_var: int,
+    cells: list[Cell],
+    denominator: int,
+) -> list[SqrtBound]:
+    pivot = cell_for_var(pivot_var, cells)
+    other = cell_for_var(other_var, cells)
+    bounds: list[SqrtBound] = []
+    unit_square = denominator * denominator
+
+    max_dy = interval_max_distance(pivot.bottom, pivot.top, other.bottom, other.top)
+    if max_dy < denominator:
+        root_square = unit_square - max_dy * max_dy
+        if other.left >= pivot.right:
+            bounds.append(
+                SqrtBound(
+                    source=other_var,
+                    axis="x",
+                    sense="upper",
+                    anchor=other.right,
+                    root_square=root_square,
+                )
+            )
+        elif other.right <= pivot.left:
+            bounds.append(
+                SqrtBound(
+                    source=other_var,
+                    axis="x",
+                    sense="lower",
+                    anchor=other.left,
+                    root_square=root_square,
+                )
+            )
+
+    max_dx = interval_max_distance(pivot.left, pivot.right, other.left, other.right)
+    if max_dx < denominator:
+        root_square = unit_square - max_dx * max_dx
+        if other.bottom >= pivot.top:
+            bounds.append(
+                SqrtBound(
+                    source=other_var,
+                    axis="y",
+                    sense="upper",
+                    anchor=other.top,
+                    root_square=root_square,
+                )
+            )
+        elif other.top <= pivot.bottom:
+            bounds.append(
+                SqrtBound(
+                    source=other_var,
+                    axis="y",
+                    sense="lower",
+                    anchor=other.bottom,
+                    root_square=root_square,
+                )
+            )
+
+    return bounds
+
+
+def find_distance_squeeze_violations(
+    selected: list[int],
+    cells: list[Cell],
+    denominator: int,
+) -> list[DistanceSqueezeViolation]:
+    violations: list[DistanceSqueezeViolation] = []
+    seen_subsets: set[tuple[int, int, int]] = set()
+    for pivot_var in selected:
+        bounds_by_axis: dict[str, dict[str, list[SqrtBound]]] = {
+            "x": {"lower": [], "upper": []},
+            "y": {"lower": [], "upper": []},
+        }
+        for other_var in selected:
+            if other_var == pivot_var:
+                continue
+            for bound in squeeze_bounds_from_pair(pivot_var, other_var, cells, denominator):
+                bounds_by_axis[bound.axis][bound.sense].append(bound)
+
+        for axis, axis_bounds in bounds_by_axis.items():
+            for lower in axis_bounds["lower"]:
+                for upper in axis_bounds["upper"]:
+                    if lower.source == upper.source:
+                        continue
+                    limit = upper.anchor - lower.anchor
+                    if not sum_sqrt_gt(lower.root_square, upper.root_square, limit):
+                        continue
+                    subset = tuple(sorted((pivot_var, lower.source, upper.source)))
+                    if subset in seen_subsets:
+                        continue
+                    seen_subsets.add(subset)
+                    violations.append(
+                        DistanceSqueezeViolation(
+                            subset=subset,
+                            pivot=pivot_var,
+                            axis=axis,
+                            lower=lower,
+                            upper=upper,
+                        )
+                    )
+    return violations
+
+
+def add_distance_squeeze_cuts(
+    solver: Solver,
+    violations: list[DistanceSqueezeViolation],
+) -> int:
+    for violation in violations:
+        solver.add_clause([-literal for literal in violation.subset])
+    return len(violations)
+
+
+def sqrt_bound_payload(bound: SqrtBound, denominator: int) -> dict[str, object]:
+    relation = ">=" if bound.sense == "lower" else "<="
+    sign = "+" if bound.sense == "lower" else "-"
+    anchor = Fraction(bound.anchor, denominator)
+    root_square = Fraction(bound.root_square, denominator * denominator)
+    return {
+        "source": bound.source,
+        "axis": bound.axis,
+        "sense": bound.sense,
+        "anchor": str(anchor),
+        "root_square": str(root_square),
+        "description": f"{bound.axis} {relation} {anchor} {sign} sqrt({root_square})",
+    }
+
+
 def model_payload(
     selected: list[int],
     cells: list[Cell],
@@ -477,6 +637,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "variables": variable_count,
             "cut_mode": args.cut_mode,
             "triple_area_cuts": args.triple_area_cuts,
+            "distance_squeeze_cuts": args.distance_squeeze_cuts,
             "atlas_indices": [full_width_index, full_height_index],
             "atlas_upper": full_upper,
             "elapsed_seconds": time.monotonic() - started,
@@ -509,10 +670,12 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
 
         cegar_iterations = 0
         lazy_atlas_cuts = 0
-        lazy_geometric_cuts = 0
+        lazy_triple_area_cuts = 0
+        lazy_distance_squeeze_cuts = 0
         last_model: list[int] | None = None
         last_violations: list[Violation] = []
         last_triple_area_violations: list[TripleAreaViolation] = []
+        last_distance_squeeze_violations: list[DistanceSqueezeViolation] = []
         status = "unknown"
         while cegar_iterations < args.max_iterations:
             cegar_iterations += 1
@@ -534,7 +697,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 else []
             )
             last_triple_area_violations = triple_area_violations
-            if not violations and not triple_area_violations:
+            distance_squeeze_violations = (
+                find_distance_squeeze_violations(selected, cells, denominator)
+                if args.distance_squeeze_cuts
+                else []
+            )
+            last_distance_squeeze_violations = distance_squeeze_violations
+            if not violations and not triple_area_violations and not distance_squeeze_violations:
                 status = "sat"
                 break
             lazy_atlas_cuts += add_violation_cuts(
@@ -545,13 +714,18 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 columns,
                 args.cut_mode,
             )
-            lazy_geometric_cuts += add_triple_area_cuts(
+            lazy_triple_area_cuts += add_triple_area_cuts(
                 solver,
                 triple_area_violations,
+            )
+            lazy_distance_squeeze_cuts += add_distance_squeeze_cuts(
+                solver,
+                distance_squeeze_violations,
             )
         else:
             status = "iteration_limit"
 
+        lazy_geometric_cuts = lazy_triple_area_cuts + lazy_distance_squeeze_cuts
         result: dict[str, object] = {
             "status": status,
             "a": args.a,
@@ -564,11 +738,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "solver": args.solver,
             "cut_mode": args.cut_mode,
             "triple_area_cuts": args.triple_area_cuts,
+            "distance_squeeze_cuts": args.distance_squeeze_cuts,
             "edge_strips": args.edge_strips,
             "edge_constraints": edge_constraints,
             "exactly_clauses": exactly_clauses,
             "pairwise_clauses": pairwise_clauses,
             "lazy_atlas_cuts": lazy_atlas_cuts,
+            "lazy_triple_area_cuts": lazy_triple_area_cuts,
+            "lazy_distance_squeeze_cuts": lazy_distance_squeeze_cuts,
             "lazy_geometric_cuts": lazy_geometric_cuts,
             "lazy_cuts": lazy_atlas_cuts + lazy_geometric_cuts,
             "cegar_iterations": cegar_iterations,
@@ -604,6 +781,17 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     ],
                 }
                 for violation in last_triple_area_violations[: args.report_violations]
+            ]
+        if last_distance_squeeze_violations:
+            result["last_distance_squeeze_violations"] = [
+                {
+                    "subset": list(violation.subset),
+                    "pivot": violation.pivot,
+                    "axis": violation.axis,
+                    "lower": sqrt_bound_payload(violation.lower, denominator),
+                    "upper": sqrt_bound_payload(violation.upper, denominator),
+                }
+                for violation in last_distance_squeeze_violations[: args.report_violations]
             ]
         return result
 
@@ -647,6 +835,12 @@ def main() -> None:
         default=True,
         help="lazily cut triples ruled out by the center-area lemma",
     )
+    parser.add_argument(
+        "--distance-squeeze-cuts",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="lazily cut triples whose distance requirements force incompatible coordinate bounds",
+    )
     parser.add_argument("--report-violations", type=int, default=20)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
@@ -655,7 +849,7 @@ def main() -> None:
     print(
         "{status}: grid={columns}x{rows}, vars={variables}, "
         "pairwise={pairwise}, iterations={iterations}, lazy_cuts={cuts} "
-        "(atlas={atlas_cuts}, geom={geometric_cuts}), "
+        "(atlas={atlas_cuts}, area={area_cuts}, squeeze={squeeze_cuts}), "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
             columns=result.get("columns", "-"),
@@ -665,7 +859,8 @@ def main() -> None:
             iterations=result.get("cegar_iterations", 0),
             cuts=result.get("lazy_cuts", 0),
             atlas_cuts=result.get("lazy_atlas_cuts", 0),
-            geometric_cuts=result.get("lazy_geometric_cuts", 0),
+            area_cuts=result.get("lazy_triple_area_cuts", 0),
+            squeeze_cuts=result.get("lazy_distance_squeeze_cuts", 0),
             elapsed=float(result["elapsed_seconds"]),
         )
     )
