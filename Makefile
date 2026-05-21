@@ -6,6 +6,9 @@ ATLAS_DIR := $(BUILD_DIR)/atlas
 ATLAS_FILE := atlas/bounds.csv
 CERT_DIR := witnesses/certificates
 UV_CACHE_DIR := $(BUILD_DIR)/uv-cache
+FIGURE_DIR := $(BUILD_DIR)/figures
+FIGURE_STAMP := $(FIGURE_DIR)/.stamp
+WITNESS_SOURCES := $(wildcard witnesses/candidates/*.json witnesses/certificates/*.json)
 
 export PATH := /Library/TeX/texbin:$(PATH)
 
@@ -23,7 +26,7 @@ SEARCH_ARGS ?= --a 3.95 --b 4.86 --n 22 --seconds 5 --out $(WITNESS)
 CERTIFY_ARGS ?= $(WITNESS) --cert-out $(CERTIFICATE)
 export PDFLATEX
 
-.PHONY: all pdf doc python-env atlas rust packing-search certify-packing witness lean check clean
+.PHONY: all pdf doc python-env figures atlas rust packing-search certify-packing witness lean check clean
 
 all: lean pdf rust
 
@@ -33,6 +36,19 @@ doc: pdf
 
 python-env:
 	UV_CACHE_DIR=$(UV_CACHE_DIR) $(UV) sync
+
+figures: $(FIGURE_STAMP)
+
+$(FIGURE_STAMP): scripts/generate_book_figures.py atlas/bounds.csv $(WITNESS_SOURCES)
+	@if [ ! -x "$(PYTHON)" ]; then \
+		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
+		exit 1; \
+	fi
+	$(PYTHON) scripts/generate_book_figures.py \
+		--atlas-path $(ATLAS_FILE) \
+		--witness-dir witnesses \
+		--out-dir $(FIGURE_DIR)
+	@touch $(FIGURE_STAMP)
 
 atlas:
 	@if [ ! -x "$(PYTHON)" ]; then \
@@ -55,7 +71,7 @@ witness: packing-search certify-packing atlas
 rust:
 	$(CARGO) build --release --package square-packing-tools
 
-$(PDF): $(TEX_MAIN) scripts/build-pdf.sh
+$(PDF): $(TEX_MAIN) scripts/build-pdf.sh $(FIGURE_STAMP)
 	@mkdir -p $(BUILD_DIR)
 	@if command -v $(LATEXMK) >/dev/null 2>&1; then \
 		$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -file-line-error \

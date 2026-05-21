@@ -47,6 +47,7 @@ The repository has a small `make`-based build system:
 
 ```bash
 make pdf    # writes build/square_packing_book.pdf
+make figures  # regenerates book heatmaps and witness-gallery inputs
 make lean   # checks the Lean proofs
 make rust   # builds the Rust search tools
 make python-env  # creates .venv from pyproject.toml/uv.lock with uv
@@ -58,9 +59,10 @@ make certify-packing  # interval-certifies the default saved candidate
 make witness  # search, certify, and merge the default candidate into the atlas
 ```
 
-The PDF build uses `latexmk` when it is available and otherwise falls back to
-rerunning `pdflatex` until references settle.  The generated files live under
-`build/`, which is ignored by git.
+The PDF build first regenerates the atlas heatmaps and witness-gallery inputs
+from `atlas/bounds.csv` and `witnesses/`, then uses `latexmk` when it is
+available and otherwise falls back to rerunning `pdflatex` until references
+settle.  The generated files live under `build/`, which is ignored by git.
 
 The atlas target updates the persistent `0.01`-grid file
 `atlas/bounds.csv`, preserving stronger bounds already present.  Its

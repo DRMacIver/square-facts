@@ -2,6 +2,9 @@
 
 \usepackage[a4paper,margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 
@@ -78,6 +81,9 @@ Chapter~\ref{ch:center-bound}.  This book records three related facts about
   \]
 \item Chapter~\ref{ch:lattice-construction} gives constructive lower bounds
   for \(\Nmax(a,b)\) from rotated square lattices.
+\item Chapter~\ref{ch:computational-atlas} describes the persistent
+  computational atlas used to combine these results with certified numerical
+  witnesses on the \(0.01\)-grid in \(0\leq a,b\leq5\).
 \end{itemize}
 
 \chapter{The First Center Bound}
@@ -646,5 +652,141 @@ construction has the additional restriction that all squares use the same
 rotation, whereas the definition of \(\Nmax(a,b)\) allows different squares to
 have different rotations.
 \end{remark}
+
+\chapter{The Computational Atlas}
+\label{ch:computational-atlas}
+
+\section{Purpose of the atlas}
+
+The preceding chapters give reusable mathematical ingredients: general upper
+bounds, small-width obstructions, and structured lattice lower bounds.  To map
+out \(\Nmax(a,b)\) experimentally on a fine grid, the project maintains a
+persistent \emph{atlas} at mesh \(0.01\) for
+\[
+  0\leq a,b\leq5.
+\]
+For each grid point it stores two integers
+\[
+  L(a,b)\leq \Nmax(a,b)\leq U(a,b),
+\]
+together with a short source tag for each bound.  The atlas is deliberately a
+working object: a row with \(L=U\) is a solved grid point, while a positive gap
+marks a target for either more mathematics or a better construction search.
+
+The current atlas file is \texttt{atlas/bounds.csv}.  It is not regenerated
+from scratch in the sense of forgetting past information.  Instead, each update
+recomputes the implemented bound families, reads certified witnesses, merges
+them with the existing CSV, and only replaces a bound when the new value is
+strictly stronger.
+
+\section{Bounds entered directly}
+
+The initial upper bounds are integer versions of the theorems above.  The
+center-bound theorem gives
+\[
+  U(a,b)\leq \floor{(a+1)(b+1)}.
+\]
+The distance-between-centers lemma gives the diameter obstruction
+\[
+  a^2+b^2<1 \quad\Longrightarrow\quad \Nmax(a,b)=1,
+\]
+because two disjoint unit squares have centers at distance at least \(1\).
+The thin-rectangle theorem gives, after symmetry and monotonicity,
+\[
+  \min(a,b)<1,\quad \max(a,b)\leq1
+  \quad\Longrightarrow\quad
+  \Nmax(a,b)\leq2.
+\]
+
+The initial lower bounds include the axis-parallel integer grid, the average
+rotated-lattice lower bound of Theorem~\ref{thm:lattice-lower-bound}, and the
+exact sampled-coset variant.  In the implementation these lattice searches are
+finite: the script ranges over integer vectors \(w=(p,q)\) with
+\(D=p^2+q^2\) below configured cutoffs.  This produces rigorous lower bounds,
+but only from the vectors actually searched.
+
+\section{Certified witnesses and subset boxes}
+
+The atlas also reads saved numerical witnesses.  A witness is a list
+\[
+  (x_i,y_i,\theta_i)_{i=1}^n
+\]
+representing centers and rotations of \(n\) unit squares.  The Rust search tool
+tries to find such arrangements, and the certifier promotes a candidate only
+after interval arithmetic verifies two facts:
+
+\begin{itemize}
+\item every center lies in the claimed rectangle \(\rect{a}{b}\);
+\item every pair of rotated unit squares has a nonnegative separating-axis
+  margin, so their interiors are disjoint.
+\end{itemize}
+
+A certified witness for \(\rect{a}{b}\) immediately gives
+\[
+  \Nmax(a,b)\geq n.
+\]
+It gives more than that.  If \(S\) is any subset of the witness centers, let
+\[
+  w(S)=\max_{i\in S} x_i-\min_{i\in S}x_i,\qquad
+  h(S)=\max_{i\in S} y_i-\min_{i\in S}y_i .
+\]
+Translating the subset places those same squares with centers in
+\(\rect{w(S)}{h(S)}\).  Therefore
+\[
+  \Nmax(w(S),h(S))\geq |S|.
+\]
+On the \(0.01\)-grid the script rounds \(w(S)\) and \(h(S)\) upward before
+updating the lower bound, which preserves the implication.  It is enough to
+consider subset boxes whose sides pass through witness center coordinates,
+since every axis-parallel bounding box of a finite subset has that form.
+
+\section{Consistency propagation}
+
+After direct bounds and witnesses have been merged, the atlas is closed under
+several elementary consistency rules.  Symmetry gives
+\[
+  \Nmax(a,b)=\Nmax(b,a).
+\]
+Monotonicity gives, for \(a'\leq a\) and \(b'\leq b\),
+\[
+  \Nmax(a',b')\leq \Nmax(a,b).
+\]
+Thus lower bounds propagate upward in both coordinates, while upper bounds
+propagate downward from larger rectangles to smaller ones.
+
+The main upper-bound propagation rule is subadditivity.  Cutting an
+\(a\times(b+c)\) center rectangle by a horizontal line gives
+\[
+  \Nmax(a,b+c)\leq \Nmax(a,b)+\Nmax(a,c),
+\]
+and the same rule applies in the other coordinate.  There is also a useful
+induced lower-bound rule: if
+\[
+  L(a,b+c)\leq \Nmax(a,b+c)
+  \quad\text{and}\quad
+  \Nmax(a,b)\leq U(a,b),
+\]
+then
+\[
+  \Nmax(a,c)\geq L(a,b+c)-U(a,b).
+\]
+The implementation applies these rules with NumPy array operations until no
+entry changes, then writes the merged atlas back to disk.
+
+\section{Generated figures}
+
+The figures in this section are generated during the PDF build by the book
+figure script.  The atlas heatmaps are read from \texttt{atlas/bounds.csv}; the
+witness gallery is read from the saved witness JSON files and their interval
+certificates.  Thus the diagrams below are part of the build output rather than
+hand-maintained illustrations.
+
+\input{build/figures/atlas_figures.tex}
+
+In the witness gallery, the rectangle outline is the center rectangle
+\(\rect{a}{b}\).  The unit squares themselves may extend outside this
+rectangle; only their centers are constrained.
+
+\input{build/figures/witness_gallery.tex}
 
 \end{document}
