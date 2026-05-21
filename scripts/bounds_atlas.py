@@ -61,6 +61,7 @@ class PropagationStats:
     monotone_lower: int = 0
     monotone_upper: int = 0
     subadditive_upper: int = 0
+    top_strip_upper: int = 0
     subadditive_lower: int = 0
     passes: int = 0
 
@@ -68,7 +69,12 @@ class PropagationStats:
         return self.symmetry_lower + self.monotone_lower + self.subadditive_lower
 
     def total_upper(self) -> int:
-        return self.symmetry_upper + self.monotone_upper + self.subadditive_upper
+        return (
+            self.symmetry_upper
+            + self.monotone_upper
+            + self.subadditive_upper
+            + self.top_strip_upper
+        )
 
 
 def ceil_div(numerator: int, denominator: int) -> int:
@@ -497,6 +503,7 @@ def propagate_consistency(
     lower_source: list[list[str]],
     upper: list[list[int]],
     upper_source: list[list[str]],
+    scale: int,
 ) -> PropagationStats:
     stats = PropagationStats()
     lower_array = np.array(lower, dtype=np.int16)
@@ -571,6 +578,23 @@ def propagate_consistency(
                     f"subadditive_x:{split}+*",
                     row_offset=split,
                 )
+
+        # If a width-<1 rectangle gains a point in its top grid strip, all
+        # other centers must lie at least sqrt(1-width^2) below it.
+        for narrow in range(1, min(size, scale)):
+            drop = isqrt(scale * scale - narrow * narrow)
+            if drop <= 0:
+                continue
+            for height in range(1, size):
+                lower_height = max(0, height - drop)
+                candidate = max(
+                    int(upper_array[narrow, height - 1]),
+                    1 + int(upper_array[narrow, lower_height]),
+                )
+                if candidate < upper_array[narrow, height]:
+                    upper_array[narrow, height] = candidate
+                    stats.top_strip_upper += 1
+                    upper_source[narrow][height] = f"top_strip_y:{drop}"
 
         for split in range(size):
             candidate = lower_array[:, split:] - upper_array[:, [split]]
@@ -667,7 +691,7 @@ def write_atlas(config: AtlasConfig) -> None:
             upper_source[i][j] = row.upper_source
 
     propagation_stats = propagate_consistency(
-        lower, lower_source, upper, upper_source
+        lower, lower_source, upper, upper_source, config.scale
     )
 
     lower_updates = 0
@@ -753,7 +777,8 @@ def write_atlas(config: AtlasConfig) -> None:
             f"{propagation_stats.total_upper()} "
             f"(symmetry {propagation_stats.symmetry_upper}, "
             f"monotone {propagation_stats.monotone_upper}, "
-            f"subadditive {propagation_stats.subadditive_upper})\n"
+            f"subadditive {propagation_stats.subadditive_upper}, "
+            f"top-strip {propagation_stats.top_strip_upper})\n"
         )
         summary_file.write(f"resolved points: {resolved}\n")
         summary_file.write(f"unresolved points: {total - resolved}\n")

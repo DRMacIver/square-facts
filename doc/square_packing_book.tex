@@ -448,6 +448,36 @@ so \(n\leq h/d+1\), and hence
 \]
 \end{proof}
 
+\begin{theorem}[Top-strip recursion]\label{thm:top-strip-recursion}
+Let \(0\leq w<1\), let \(d=\sqrt{1-w^2}\), and let
+\(0<\delta\leq d\).  Then, for \(h\geq\delta\),
+\[
+  \Nmax(w,h)
+  \leq
+  \max\{\Nmax(w,h-\delta),\,1+\Nmax(w,\max(0,h-d))\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Consider an interior-disjoint family of unit squares whose centers lie in
+\(\rect{w}{h}\).  If every center has \(y\)-coordinate at most \(h-\delta\),
+then the family is counted by \(\Nmax(w,h-\delta)\).
+
+Otherwise choose a center \(P\) with \(y(P)>h-\delta\).  Let \(Q\) be any other
+center.  Since the horizontal separation of \(P\) and \(Q\) is at most \(w\),
+Lemma~\ref{lem:center-distance} implies
+\[
+  |y(P)-y(Q)|\geq d.
+\]
+There is no center above \(P\), because any such center would have vertical
+separation less than \(\delta\leq d\).  Every other center therefore lies below
+\[
+  y(P)-d\leq h-d.
+\]
+After removing \(P\), the remaining centers lie in a rectangle of height
+\(\max(0,h-d)\).  This gives the second term in the maximum.
+\end{proof}
+
 \begin{corollary}
 For the interior-disjoint convention, the infimum of possible values of \(s\)
 for which \(\Nmax(1,s)\geq 3\) is \(1\), and it is attained by three parallel
@@ -940,6 +970,11 @@ also gives
     \frac{\max(a,b)}{\sqrt{1-\min(a,b)^2}}
   \right\rfloor+1.
 \]
+The atlas also applies the grid-step version of
+Theorem~\ref{thm:top-strip-recursion}: for a side \(w<1\), increasing the
+other side by one grid step either changes nothing, or leaves at most one
+center in the new top strip and pushes all other centers down by
+\(\sqrt{1-w^2}\).
 
 The initial lower bounds include the axis-parallel integer grid, the diagonal
 chain construction, the three-square sheared-L construction, the five-square
