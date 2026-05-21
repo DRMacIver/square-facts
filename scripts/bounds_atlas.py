@@ -211,6 +211,12 @@ def small_cell_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None
         (8, 6),
         (6, 7),
         (7, 6),
+        (4, 10),
+        (10, 4),
+        (6, 10),
+        (10, 6),
+        (7, 8),
+        (8, 7),
     )
     best: tuple[int, int, int] | None = None
     for columns, rows in partitions:
