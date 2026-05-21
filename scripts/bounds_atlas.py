@@ -815,7 +815,7 @@ def parse_args() -> AtlasConfig:
     parser.add_argument("--scale", type=int, default=100)
     parser.add_argument("--max-index", type=int, default=500)
     parser.add_argument("--d-max", type=int, default=500)
-    parser.add_argument("--exact-d-max", type=int, default=100)
+    parser.add_argument("--exact-d-max", type=int, default=500)
     args = parser.parse_args()
     report_dir = args.out_dir if args.out_dir is not None else args.report_dir
 
