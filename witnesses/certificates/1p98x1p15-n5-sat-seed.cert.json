@@ -1,0 +1,15 @@
+{
+  "witness": "build/search/1p98x1p15-n5-from-sat.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "scale": 100,
+  "a": "1.98",
+  "b": "1.15",
+  "a_index": 198,
+  "b_index": 115,
+  "n": 5,
+  "source": "anneal:trial=0,iterations=108880",
+  "square_count": 5,
+  "pair_count": 10,
+  "min_margin_lower": 0.00038579642120617486
+}

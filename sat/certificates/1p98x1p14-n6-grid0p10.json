@@ -1,0 +1,86 @@
+{
+  "a": "1.98",
+  "atlas_path": "atlas/bounds.csv",
+  "atlas_sha256": "45760b7987274158d7a676eb7f1da574976bc73ecf65428ec42efa51212583df",
+  "b": "1.14",
+  "cegar_iterations": 48,
+  "center_search": true,
+  "center_search_result": {
+    "centers": [
+      {
+        "x": 2.4965546004267523e-17,
+        "y": 0.0
+      },
+      {
+        "x": 0.9950251140071211,
+        "y": 0.0
+      },
+      {
+        "x": 1.98,
+        "y": 0.140706118143079
+      },
+      {
+        "x": 2.944244807498618e-19,
+        "y": 1.0
+      },
+      {
+        "x": 0.9949750613368509,
+        "y": 1.0
+      },
+      {
+        "x": 1.98,
+        "y": 1.14
+      }
+    ],
+    "message": "Optimization terminated successfully",
+    "min_margin": -0.010125870211659338,
+    "starts": 4,
+    "status": "not_found"
+  },
+  "center_search_starts": 4,
+  "center_search_tolerance": 1e-09,
+  "certificate_kind": "sat_unsat_run_v1",
+  "columns": 20,
+  "cut_mode": "box",
+  "distance_squeeze_cuts": true,
+  "edge_constraints": [
+    "left: U(188,114)=5 < 6",
+    "right: U(190,114)=5 < 6",
+    "bottom: U(198,104)=5 < 6"
+  ],
+  "edge_strips": true,
+  "elapsed_seconds": 3.1093889591284096,
+  "exactly_clauses": 5616,
+  "grid": "0.10",
+  "interval_center_cuts": true,
+  "interval_center_max_nodes": 50000,
+  "interval_center_resolution_depth": 8,
+  "last_center_interval_check": {
+    "max_nodes": 50000,
+    "nodes": 951,
+    "resolution_depth": 8,
+    "status": "infeasible"
+  },
+  "lazy_atlas_cuts": 5674,
+  "lazy_cuts": 5723,
+  "lazy_distance_squeeze_cuts": 14,
+  "lazy_geometric_cuts": 49,
+  "lazy_interval_center_cuts": 33,
+  "lazy_triple_area_cuts": 2,
+  "max_iterations": 1000,
+  "max_pair_clauses": 5000000,
+  "n": 6,
+  "pairwise_clauses": 15844,
+  "rows": 12,
+  "solver": "glucose3",
+  "solver_stats": {
+    "conflicts": 13283,
+    "decisions": 35821,
+    "propagations": 4425816,
+    "restarts": 125
+  },
+  "status": "unsat",
+  "target_upper_bound": 5,
+  "triple_area_cuts": true,
+  "variables": 240
+}

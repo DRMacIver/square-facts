@@ -1,0 +1,71 @@
+{
+  "a": "1.90",
+  "atlas_path": "atlas/bounds.csv",
+  "atlas_sha256": "45760b7987274158d7a676eb7f1da574976bc73ecf65428ec42efa51212583df",
+  "b": "1.80",
+  "cegar_iterations": 88,
+  "center_search": true,
+  "center_search_starts": 4,
+  "center_search_tolerance": 1e-09,
+  "certificate_kind": "sat_unsat_run_v1",
+  "columns": 19,
+  "cut_mode": "box",
+  "distance_squeeze_cuts": true,
+  "edge_constraints": [],
+  "edge_strips": true,
+  "elapsed_seconds": 6.573064000112936,
+  "exactly_clauses": 9380,
+  "grid": "0.10",
+  "interval_center_cuts": true,
+  "interval_center_max_nodes": 50000,
+  "interval_center_resolution_depth": 8,
+  "last_distance_squeeze_violations": [
+    {
+      "axis": "y",
+      "lower": {
+        "anchor": "0",
+        "axis": "y",
+        "description": "y >= 0 + sqrt(51/100)",
+        "root_square": "51/100",
+        "sense": "lower",
+        "source": 13
+      },
+      "pivot": 152,
+      "subset": [
+        13,
+        152,
+        323
+      ],
+      "upper": {
+        "anchor": "17/10",
+        "axis": "y",
+        "description": "y <= 17/10 - sqrt(99/100)",
+        "root_square": "99/100",
+        "sense": "upper",
+        "source": 323
+      }
+    }
+  ],
+  "lazy_atlas_cuts": 35873,
+  "lazy_cuts": 36153,
+  "lazy_distance_squeeze_cuts": 161,
+  "lazy_geometric_cuts": 280,
+  "lazy_interval_center_cuts": 12,
+  "lazy_triple_area_cuts": 107,
+  "max_iterations": 1000,
+  "max_pair_clauses": 5000000,
+  "n": 7,
+  "pairwise_clauses": 25338,
+  "rows": 18,
+  "solver": "glucose3",
+  "solver_stats": {
+    "conflicts": 77438,
+    "decisions": 223172,
+    "propagations": 36808686,
+    "restarts": 540
+  },
+  "status": "unsat",
+  "target_upper_bound": 6,
+  "triple_area_cuts": true,
+  "variables": 342
+}
