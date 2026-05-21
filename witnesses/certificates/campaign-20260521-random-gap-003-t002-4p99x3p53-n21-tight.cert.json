@@ -1,0 +1,15 @@
+{
+  "witness": "witnesses/candidates/campaign-20260521-random-gap-003-t002-4p99x3p53-n21-tight.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "scale": 100,
+  "a": "4.98",
+  "b": "3.38",
+  "a_index": 498,
+  "b_index": 338,
+  "n": 21,
+  "source": "lattice_exact:D=101,w=(1,10);tighten_input=witnesses/candidates/campaign-20260521-random-gap-003-t002-4p99x3p53-n21-raw.json;tighten:seconds=1.000,iterations=120171,grid=(4.980000,3.380000)",
+  "square_count": 21,
+  "pair_count": 210,
+  "min_margin_lower": 6.7480534955421945e-6
+}

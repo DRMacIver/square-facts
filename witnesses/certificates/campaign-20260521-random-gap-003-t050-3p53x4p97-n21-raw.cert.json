@@ -1,0 +1,15 @@
+{
+  "witness": "witnesses/candidates/campaign-20260521-random-gap-003-t050-3p53x4p97-n21-raw.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "scale": 100,
+  "a": "3.53",
+  "b": "4.97",
+  "a_index": 353,
+  "b_index": 497,
+  "n": 21,
+  "source": "anneal:trial=0,iterations=970622",
+  "square_count": 21,
+  "pair_count": 210,
+  "min_margin_lower": 0.0031412911337332927
+}
