@@ -1,0 +1,650 @@
+\documentclass[11pt,oneside]{book}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Nmax}{N_{\max}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\rect}[2]{R_{#1,#2}}
+
+\title{Square Packings with Centers in Rectangles}
+\author{Square Facts}
+\date{}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\frontmatter
+\maketitle
+\tableofcontents
+
+\clearpage
+\hypersetup{pageanchor=true}
+\mainmatter
+
+\chapter{Introduction}
+
+\section{The center-constrained packing problem}
+
+Throughout this document, a \emph{unit square} means a closed Euclidean square
+of side length \(1\), in an arbitrary orientation.  A family of unit squares is
+\emph{interior-disjoint} if no two of their interiors intersect.  Boundary
+contact is allowed.
+
+For \(a,b\geq 0\), write
+\[
+  \rect{a}{b}=[0,a]\times[0,b]\subset \R^2
+\]
+for the closed axis-parallel center rectangle.  The squares themselves are not
+required to lie in \(\rect{a}{b}\); only their centers are constrained to lie
+there.
+
+\begin{definition}[The extremal function]
+Let \(\Nmax(a,b)\) be the maximum cardinality of a finite interior-disjoint
+family of arbitrarily rotated unit squares whose centers lie in \(\rect{a}{b}\).
+\end{definition}
+
+The finiteness of \(\Nmax(a,b)\) follows from the center-bound theorem in
+Chapter~\ref{ch:center-bound}.  This book records three related facts about
+\(\Nmax(a,b)\):
+
+\begin{itemize}
+\item Chapter~\ref{ch:center-bound} proves the general upper bound
+  \[
+    \Nmax(a,b)\leq (a+1)(b+1),
+  \]
+  and shows that it is sharp when \(a\) and \(b\) are nonnegative integers.
+\item Chapter~\ref{ch:three-squares} proves a small-width obstruction:
+  \[
+    0\leq s<1 \quad\Longrightarrow\quad \Nmax(1,s)\leq 2.
+  \]
+\item Chapter~\ref{ch:lattice-construction} gives constructive lower bounds
+  for \(\Nmax(a,b)\) from rotated square lattices.
+\end{itemize}
+
+\chapter{The First Center Bound}
+\label{ch:center-bound}
+
+\section{Statement}
+
+\begin{theorem}[Rectangle center bound]\label{thm:center-bound}
+For all \(a,b\geq 0\),
+\[
+  \Nmax(a,b)\leq (a+1)(b+1).
+\]
+If \(a\) and \(b\) are nonnegative integers, then equality holds.
+\end{theorem}
+
+The rotations matter: the proof does not replace the squares by axis-parallel
+squares with the same centers.  Instead it uses a scoring argument on the
+rectangle.
+
+\section{The rectangle score}
+
+For a unit square \(Q\) and a rectangle \(R\), define
+\[
+  \sigma_R(Q)
+  =
+  \area(Q\cap R)
+  +\frac12\,\length(Q\cap \partial R)
+  +\frac14\,\#\{v : v \text{ is a vertex of } R
+      \text{ and } v\in\operatorname{int} Q\}.
+\]
+Here \(Q\cap\partial R\) is measured by one-dimensional length along the four
+sides of \(R\).
+
+\begin{lemma}[One-square score]\label{lem:one-square-score}
+If \(Q\) is a unit square whose center lies in \(R\), then
+\[
+  \sigma_R(Q)\geq 1.
+\]
+\end{lemma}
+
+\begin{proof}
+Translate the picture so that the center of \(Q\) is the origin, and let
+\[
+  R=[-\alpha,\beta]\times[-\gamma,\delta],
+  \qquad
+  \alpha,\beta,\gamma,\delta\geq 0.
+\]
+The score can be written as the product-measure mass of \(Q\), where on an
+interval \([u,v]\) we use ordinary length in the interior and put an atom of
+mass \(1/2\) at each endpoint.  Thus
+\[
+  \sigma_R(Q)
+  =
+  (\lambda_{[-\alpha,\beta]}+\tfrac12\delta_{-\alpha}
+      +\tfrac12\delta_{\beta})
+  \otimes
+  (\lambda_{[-\gamma,\delta]}+\tfrac12\delta_{-\gamma}
+      +\tfrac12\delta_{\delta})(Q).
+\]
+
+The remaining check is local and elementary.  By the symmetries of the square
+and of the coordinate axes, it is enough to check that each of the four
+quadrants based at the center contributes at least \(1/4\).  Write
+\[
+  Q_\theta=\{(x,y): |x\cos\theta+y\sin\theta|\leq 1/2,\;
+  |-x\sin\theta+y\cos\theta|\leq 1/2\},
+  \qquad 0\leq\theta\leq\pi/4.
+\]
+Put \(c=\cos\theta\) and \(s=\sin\theta\).  The part of \(Q_\theta\) in the
+positive quadrant is the quadrilateral with vertices
+\[
+  O=(0,0),\quad
+  A=\left(\frac1{2c},0\right),\quad
+  B=\left(\frac{c-s}{2},\frac{c+s}{2}\right),\quad
+  C=\left(0,\frac1{2c}\right).
+\]
+Its area is \(1/4\).  Clip it by a rectangle \([0,u]\times[0,v]\), giving the
+same area/half-boundary/quarter-corner score but only in this quadrant.
+
+If \((u,v)\) lies inside the quadrilateral, the corner term alone contributes
+\(1/4\).  If \(u\) is to the left of \(B\) and \((u,v)\) is above the
+quadrilateral, the quadrant score is
+\[
+  \frac{u}{2c}+\frac{s u^2}{2c}
+  +\frac12\left(\frac1{2c}+\frac{s}{c}u\right),
+\]
+which is minimized at \(u=0\) and is then \(1/(4c)\geq 1/4\).
+
+If \(u\) is between the \(x\)-coordinates of \(B\) and \(A\), the missed
+right-hand part is triangular and is covered by half of the vertical boundary
+slice, because the remaining horizontal distance is at most \(1\).  Any
+additional top cap is also triangular and is covered by half of the horizontal
+boundary slice, because the remaining vertical distance is at most \(1\).  If
+\(u\) is beyond \(A\), the same argument becomes a one-dimensional horizontal
+clipping estimate; below \(C\) the relevant quadratic lies above the chord
+joining its endpoint values, and above \(C\) the top cap is triangular.  In all
+cases the quadrant contribution is at least \(1/4\).
+
+Applying the same argument in the four quadrants and summing gives
+\(\sigma_R(Q)\geq 4\cdot(1/4)=1\).
+\end{proof}
+
+\begin{remark}[Formalization status]
+The final assembly, including the one-square score theorem, is checked in
+\texttt{SquareFacts.CenterBound.card\_le\_of\_rotated\_unit\_square\_centers}.
+The algebraic first-quadrant clipping inequalities are checked in
+\texttt{SquareFacts.OneSquareScore}; the measure-theoretic quadrant score and
+its case split are checked in \texttt{SquareFacts.QuadrantScore}; and the
+four-quadrant centered score decomposition and orientation normalization are
+checked in \texttt{SquareFacts.RotatedSquare}.
+\end{remark}
+
+\section{Proof of the bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:center-bound}]
+Let the packed squares be \(Q_1,\dots,Q_N\), with centers in an \(a\) by \(b\)
+rectangle \(R\).  By Lemma~\ref{lem:one-square-score},
+\[
+  N \leq \sum_{i=1}^N \sigma_R(Q_i).
+\]
+We now bound the three parts of the total score.
+
+First, since the interiors of the squares are disjoint,
+\[
+  \sum_{i=1}^N \area(Q_i\cap R)\leq \area(R)=ab.
+\]
+Second, on each side of \(R\), the relative interiors of the line segments
+\(Q_i\cap \partial R\) are disjoint.  Therefore
+\[
+  \sum_{i=1}^N \length(Q_i\cap\partial R)
+  \leq \length(\partial R)=2a+2b.
+\]
+Third, a vertex of \(R\) can lie in the interior of at most one of the packed
+squares; otherwise two square interiors would meet.  Hence the total corner
+count is at most \(4\).  Combining these estimates gives
+\[
+\begin{aligned}
+  N
+  &\leq
+  ab+\frac12(2a+2b)+\frac14\cdot4 \\
+  &=ab+a+b+1\\
+  &=(a+1)(b+1).
+\end{aligned}
+\]
+Since every admissible finite family has at most this many squares, the same
+bound holds for \(\Nmax(a,b)\).
+
+If \(a,b\in\mathbb N\), place one axis-parallel unit square centered at each
+lattice point
+\[
+  (i,j), \qquad 0\leq i\leq a,\quad 0\leq j\leq b.
+\]
+There are \((a+1)(b+1)\) such centers.  Adjacent squares may share boundary
+segments, but their interiors are disjoint.  This proves equality for integer
+side lengths.
+\end{proof}
+
+\chapter{Three Unit Squares in a Thin Rectangle}
+\label{ch:three-squares}
+
+\section{Statement}
+
+\begin{theorem}[Three centers need width one]\label{thm:three-square-thin}
+For every \(0\leq s<1\),
+\[
+  \Nmax(1,s)\leq 2.
+\]
+Equivalently, three interior-disjoint unit squares, allowed arbitrary rotations,
+cannot have all their centers in a closed rectangle of side lengths \(1\) and
+\(s<1\).
+\end{theorem}
+
+The proof uses the following standard geometric input.
+
+\begin{lemma}[Center-area lemma]\label{lem:center-area}
+Let \(S_A,S_B,S_C\) be three pairwise interior-disjoint unit squares with
+centers \(A,B,C\).  If \(\triangle ABC\) is non-obtuse, then
+\[
+  [ABC]\geq \frac12 .
+\]
+\end{lemma}
+
+\begin{remark}
+We use Lemma~\ref{lem:center-area} as a quoted input.  The tempting proof by
+``sliding'' neighboring squares into a corner requires a careful treatment of
+contacts, vertex contacts, and limiting configurations; the short rectangle
+argument below does not depend on those details, only on the lemma itself.
+\end{remark}
+
+\section{Elementary estimates}
+
+\begin{lemma}[Distance between centers]\label{lem:center-distance}
+If two unit squares have disjoint interiors, then the distance between their
+centers is at least \(1\).
+\end{lemma}
+
+\begin{proof}
+Each unit square contains the closed disk of radius \(1/2\) centered at its
+center.  If two centers were at distance less than \(1\), the corresponding
+open disks of radius \(1/2\) would overlap, forcing the two square interiors to
+overlap.  Hence the center distance is at least \(1\).
+\end{proof}
+
+\begin{lemma}[Triangle area in a rectangle]\label{lem:triangle-rectangle}
+Every triangle contained in a rectangle of side lengths \(a\) and \(b\) has area
+at most \(ab/2\).
+\end{lemma}
+
+\begin{proof}
+If \(a=0\) or \(b=0\), the rectangle is contained in a line and every triangle
+in it has area \(0\).  Otherwise, scale the rectangle affinely to the unit
+square.  The area of a triangle is half the absolute value of an affine
+determinant.  This affine scaling changes areas by the factor \(ab\), so it
+suffices to consider the unit square.  In a unit square, the largest triangle
+has area \(1/2\), achieved by any triangle using three vertices of the square.
+Hence the general bound is \(ab/2\).
+\end{proof}
+
+\section{Proof of the thin-rectangle theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:three-square-thin}]
+It is enough to rule out three such squares, since any larger family contains a
+three-square subfamily.  Assume three interior-disjoint unit squares have
+centers \(A,B,C\) inside a rectangle of side lengths \(1\) and \(0\leq s<1\).
+
+By Lemma~\ref{lem:center-distance}, every side length of \(\triangle ABC\) is
+at least \(1\).  Since the centers lie in a \(1\times s\) rectangle, every
+center distance is at most
+\[
+  \sqrt{1^2+s^2}<\sqrt2.
+\]
+In particular the centers are not collinear: three collinear points with
+pairwise distances at least \(1\) have two points at distance at least \(2\).
+
+The triangle is acute.  Indeed, if it had a right or obtuse angle, its longest
+side \(c\) would satisfy
+\[
+  c^2\geq a^2+b^2\geq 2,
+\]
+forcing \(c\geq\sqrt2\), contrary to the strict upper bound on center
+distances.
+
+Thus \(\triangle ABC\) is non-obtuse, and Lemma~\ref{lem:center-area} gives
+\[
+  [ABC]\geq\frac12 .
+\]
+On the other hand, Lemma~\ref{lem:triangle-rectangle} gives
+\[
+  [ABC]\leq \frac{1\cdot s}{2}<\frac12,
+\]
+a contradiction.
+\end{proof}
+
+\begin{corollary}
+For the interior-disjoint convention, the infimum of possible values of \(s\)
+for which \(\Nmax(1,s)\geq 3\) is \(1\), and it is attained by three parallel
+unit squares centered at three vertices of a unit square.  For pairwise
+disjoint closed squares, the same infimum is approached by an arbitrarily small
+separation but is not attained by a touching configuration.
+\end{corollary}
+
+\chapter{Rotated Lattice Lower Bounds}
+\label{ch:lattice-construction}
+
+\section{A basic lattice lemma}
+
+The elementary axis-parallel construction places centers at the integer grid
+points in \(\rect{a}{b}\), giving
+\[
+  \Nmax(a,b)\ge (\floor{a}+1)(\floor{b}+1).
+\]
+This chapter records a systematic rotated-lattice improvement of this lower
+bound.
+
+For orthonormal vectors \(u,v\in\R^2\), let
+\[
+  Q(c;u,v)=\left\{c+s u+t v:
+    -\frac12\leq s\leq \frac12,\ -\frac12\leq t\leq \frac12\right\}
+\]
+be the closed unit square centered at \(c\) with side directions \(u\) and
+\(v\).
+
+\begin{lemma}[Unit-square lattice]\label{lem:lattice-disjoint}
+Let \(u,v\in\R^2\) be orthonormal vectors, and let
+\[
+  \Lambda=\Z u+\Z v.
+\]
+If \(C\) is any subset of a translate \(t+\Lambda\), then the family of unit
+squares
+\[
+  \{Q(c;u,v):c\in C\}
+\]
+has pairwise disjoint interiors.
+\end{lemma}
+
+\begin{proof}
+Use the orthonormal coordinate system whose coordinate axes are \(u\) and
+\(v\).  In these coordinates, the translate \(t+\Lambda\) becomes a translate
+of the integer lattice \(\Z^2\), and the squares \(Q(c;u,v)\) become
+axis-parallel unit squares centered at points of that translated integer
+lattice.  Two distinct such centers differ by a nonzero vector
+\((m,n)\in\Z^2\).  If the two corresponding open unit squares had nonempty
+intersection, then one would need simultaneously \(|m|<1\) and \(|n|<1\),
+which is impossible unless \((m,n)=(0,0)\).  Hence distinct squares have
+disjoint interiors.
+\end{proof}
+
+\section{The integer-vector construction}
+
+Fix a nonzero integer vector
+\[
+  w=(p,q)\in\Z^2\setminus\{(0,0)\},
+\]
+and set
+\[
+  D=p^2+q^2.
+\]
+Define two orthonormal vectors
+\[
+  u_w=\frac{(p,q)}{\sqrt D},
+  \qquad
+  v_w=\frac{(-q,p)}{\sqrt D}.
+\]
+Associated to \(w\) is the integer sublattice
+\[
+  L_w=\Z(p,q)+\Z(-q,p)\subseteq\Z^2.
+\]
+
+\begin{lemma}[Index computation]\label{lem:lattice-index}
+The lattice \(L_w\) has index \(D\) in \(\Z^2\).
+\end{lemma}
+
+\begin{proof}
+The columns \((p,q)\) and \((-q,p)\) form the integer matrix
+\[
+  \begin{pmatrix}
+    p & -q\\
+    q & p
+  \end{pmatrix},
+\]
+whose determinant is \(p^2+q^2=D\).  Therefore the fundamental parallelogram of
+\(L_w\) has area \(D\), and so \([\Z^2:L_w]=D\).
+\end{proof}
+
+\begin{theorem}[Rotated lattice lower bound]\label{thm:lattice-lower-bound}
+Let \(a,b>0\), and let \(w=(p,q)\in\Z^2\setminus\{(0,0)\}\).  Put
+\(D=p^2+q^2\).  Then
+\[
+  \Nmax(a,b)\ge
+  \ceil{
+  \frac{(\floor{a\sqrt D}+1)(\floor{b\sqrt D}+1)}{D}
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  m=\floor{a\sqrt D},
+  \qquad
+  n=\floor{b\sqrt D},
+\]
+and consider the integer grid rectangle
+\[
+  G=\{0,1,\ldots,m\}\times\{0,1,\ldots,n\}\subset\Z^2.
+\]
+It has \(|G|=(m+1)(n+1)\) elements.
+
+By Lemma~\ref{lem:lattice-index}, the lattice \(L_w\) has exactly \(D\) cosets
+in \(\Z^2\).  The set \(G\) is therefore partitioned among these \(D\) cosets.
+By the pigeonhole principle, some coset \(x_0+L_w\) contains at least
+\[
+  \ceil{\frac{(m+1)(n+1)}{D}}
+\]
+points of \(G\).
+
+Let
+\[
+  C=G\cap(x_0+L_w),
+  \qquad
+  S=\left\{\frac{x}{\sqrt D}:x\in C\right\}\subset\R^2.
+\]
+For \(x=(i,j)\in G\), we have
+\[
+  0\leq \frac{i}{\sqrt D}\leq \frac{m}{\sqrt D}\leq a,
+  \qquad
+  0\leq \frac{j}{\sqrt D}\leq \frac{n}{\sqrt D}\leq b.
+\]
+Thus every point of \(S\) lies in \(\rect{a}{b}\).
+
+Moreover,
+\[
+  \frac{1}{\sqrt D}L_w
+  =\Z\frac{(p,q)}{\sqrt D}+\Z\frac{(-q,p)}{\sqrt D}
+  =\Z u_w+\Z v_w.
+\]
+Therefore \(S\) is contained in a translate of the unit square lattice
+\(\Z u_w+\Z v_w\).  By Lemma~\ref{lem:lattice-disjoint}, the unit squares with
+centers in \(S\) and side directions \(u_w,v_w\) have pairwise disjoint
+interiors.  The number of such squares is
+\[
+  |S|=|C|\geq \ceil{\frac{(m+1)(n+1)}{D}},
+\]
+which proves the claimed lower bound.
+\end{proof}
+
+\begin{corollary}[A family of explicit lower bounds]\label{cor:lattice-family}
+For every \(a,b>0\),
+\[
+  \Nmax(a,b)\ge
+  \max_{(p,q)\in\Z^2\setminus\{(0,0)\}}
+  \ceil{
+  \frac{(\floor{a\sqrt{p^2+q^2}}+1)(\floor{b\sqrt{p^2+q^2}}+1)}
+    {p^2+q^2}
+  }.
+\]
+In particular, taking any one nonzero integer vector \((p,q)\) gives a valid
+constructive lower bound.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:lattice-lower-bound} to each nonzero integer vector
+\((p,q)\) and take the best bound obtained.
+\end{proof}
+
+\begin{remark}[Existence of the maximum]
+The displayed maximum is well-defined.  Indeed, for \(D=p^2+q^2\geq1\),
+\[
+  \frac{(\floor{a\sqrt D}+1)(\floor{b\sqrt D}+1)}{D}
+  \leq
+  ab+\frac{a+b}{\sqrt D}+\frac1D
+  \leq
+  ab+a+b+1.
+\]
+Thus the displayed integer values are bounded above, so the set of possible
+values has a largest element.
+\end{remark}
+
+\section{Important special cases}
+
+Taking \(w=(1,0)\) gives \(D=1\) and hence
+\[
+  \Nmax(a,b)\geq(\floor{a}+1)(\floor{b}+1),
+\]
+the usual construction using centers at the integer grid points in
+\(\rect{a}{b}\).
+
+Taking \(w=(1,1)\) gives \(D=2\) and hence
+\[
+  \Nmax(a,b)\geq
+  \ceil{
+  \frac{(\floor{a\sqrt2}+1)(\floor{b\sqrt2}+1)}{2}
+  }.
+\]
+Equivalently, place a grid of mesh \(1/\sqrt2\) in \(\rect{a}{b}\) and take
+the larger of the two checkerboard parity classes.  For \(w=(1,1)\), the
+lattice \(L_w\) is generated by \((1,1)\) and \((-1,1)\), and
+\[
+  L_w=\{(i,j)\in\Z^2:i+j\equiv0\pmod2\}.
+\]
+After scaling by \(1/\sqrt2\), either parity class is a translate of the square
+lattice generated by
+\[
+  \frac{(1,1)}{\sqrt2},
+  \qquad
+  \frac{(-1,1)}{\sqrt2}.
+\]
+Thus the corresponding unit squares are all rotated by \(45^\circ\) and have
+disjoint interiors.
+
+Combining the two most basic cases gives the convenient explicit bound
+\[
+  \Nmax(a,b)\geq
+  \max\left\{
+    (\floor a+1)(\floor b+1),
+    \ceil{\frac{(\floor{a\sqrt2}+1)(\floor{b\sqrt2}+1)}{2}}
+  \right\}.
+\]
+
+\begin{example}
+Let \(a=b=3/2\).  The axis-parallel construction gives
+\[
+  (\floor{3/2}+1)^2=4.
+\]
+The \(45^\circ\) checkerboard construction gives
+\[
+  \ceil{\frac{(\floor{(3/2)\sqrt2}+1)^2}{2}}
+  =\ceil{\frac{3^2}{2}}=5.
+\]
+Thus five unit squares can be placed with pairwise disjoint interiors and with
+all centers in the \(3/2\times3/2\) rectangle.
+\end{example}
+
+\begin{example}
+Let \(a=1.99\) and \(b=10.99\).  The axis-parallel construction gives
+\[
+  (\floor{1.99}+1)(\floor{10.99}+1)=2\cdot11=22.
+\]
+The \(45^\circ\) construction gives \(24\).  Taking \(w=(2,1)\) gives \(D=5\)
+and hence
+\[
+  \Nmax(1.99,10.99)\geq
+  \ceil{\frac{(\floor{1.99\sqrt5}+1)(\floor{10.99\sqrt5}+1)}{5}}
+  =\ceil{\frac{5\cdot25}{5}}=25.
+\]
+\end{example}
+
+\section{A sharper sampled-lattice variant}
+
+The proof of Theorem~\ref{thm:lattice-lower-bound} uses only the average size
+of the cosets of \(L_w\) inside the sampled grid rectangle.  Sometimes one can
+gain a little by counting the largest coset exactly.
+
+\begin{definition}[Exact sampled coset count]
+For \(a,b>0\) and \(w=(p,q)\ne(0,0)\), let \(D=p^2+q^2\) and define
+\[
+  m=\floor{a\sqrt D},
+  \qquad
+  n=\floor{b\sqrt D},
+  \qquad
+  G=\{0,1,\ldots,m\}\times\{0,1,\ldots,n\}.
+\]
+Set
+\[
+  B_w^{\mathrm{exact}}(a,b)
+  =
+  \max_{\gamma\in\Z^2/L_w}|G\cap\gamma|.
+\]
+\end{definition}
+
+\begin{proposition}[Exact coset-count lower bound]
+Let \(a,b>0\), and let \(w=(p,q)\in\Z^2\setminus\{(0,0)\}\).  Then
+\[
+  \Nmax(a,b)\geq B_w^{\mathrm{exact}}(a,b).
+\]
+Moreover,
+\[
+  B_w^{\mathrm{exact}}(a,b)
+  \geq
+  \ceil{
+  \frac{(\floor{a\sqrt{p^2+q^2}}+1)(\floor{b\sqrt{p^2+q^2}}+1)}
+    {p^2+q^2}
+  }.
+\]
+\end{proposition}
+
+\begin{proof}
+The first statement follows from the same construction as in
+Theorem~\ref{thm:lattice-lower-bound}, but choosing a coset of largest actual
+intersection with \(G\).  The second statement is the pigeonhole principle.
+\end{proof}
+
+\begin{remark}[Primitive versus nonprimitive vectors]
+The direction of the squares depends only on the normalized vector
+\((p,q)/\sqrt{p^2+q^2}\).  Thus integer multiples of a primitive vector give the
+same orientation.  Including nonprimitive vectors in
+Corollary~\ref{cor:lattice-family} is nevertheless harmless and can be useful:
+multiples correspond to sampling more possible translations of the same rotated
+unit-square lattice.
+\end{remark}
+
+\begin{remark}[Scope of the construction]
+The results above are constructive lower bounds.  They do not assert that the
+displayed formula is the exact value of \(\Nmax(a,b)\) in general.  The
+construction has the additional restriction that all squares use the same
+rotation, whereas the definition of \(\Nmax(a,b)\) allows different squares to
+have different rotations.
+\end{remark}
+
+\end{document}
