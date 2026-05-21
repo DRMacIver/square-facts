@@ -2,21 +2,27 @@ BUILD_DIR := build
 TEX_MAIN := doc/square_packing_book.tex
 TEX_JOB := $(basename $(notdir $(TEX_MAIN)))
 PDF := $(BUILD_DIR)/$(TEX_JOB).pdf
+ATLAS_DIR := $(BUILD_DIR)/atlas
 
 export PATH := /Library/TeX/texbin:$(PATH)
 
 LAKE ?= $(shell command -v lake 2>/dev/null || printf '%s' "$$HOME/.elan/bin/lake")
 LATEXMK ?= latexmk
 PDFLATEX ?= pdflatex
+PYTHON ?= python3
+D_MAX ?= 500
 export PDFLATEX
 
-.PHONY: all pdf doc lean check clean
+.PHONY: all pdf doc atlas lean check clean
 
 all: lean pdf
 
 pdf: $(PDF)
 
 doc: pdf
+
+atlas:
+	$(PYTHON) scripts/bounds_atlas.py --out-dir $(ATLAS_DIR) --d-max $(D_MAX)
 
 $(PDF): $(TEX_MAIN) scripts/build-pdf.sh
 	@mkdir -p $(BUILD_DIR)

@@ -50,11 +50,20 @@ make pdf    # writes build/square_packing_book.pdf
 make lean   # checks the Lean proofs
 make all    # checks Lean and builds the PDF
 make check  # also scans Lean files for sorry/admit/axiom placeholders
+make atlas  # writes the current 0.01-grid bounds atlas under build/atlas/
 ```
 
 The PDF build uses `latexmk` when it is available and otherwise falls back to
 rerunning `pdflatex` until references settle.  The generated files live under
 `build/`, which is ignored by git.
+
+The atlas target records rigorous upper and lower bounds currently known to the
+project.  Its lattice-construction lower bounds use a finite sum-of-two-squares
+search cutoff, configurable with `D_MAX`, for example:
+
+```bash
+make atlas D_MAX=2500
+```
 
 ```bash
 ~/.elan/bin/lake build
