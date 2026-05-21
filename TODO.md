@@ -91,7 +91,13 @@ complete map on the `0.01` grid as the first concrete target.
 11. Sharpen strip obstructions beyond consecutive-center spacing.  The current
     ordered-strip rule proves
     `N_max(w,h) <= floor(h / sqrt(1 - w^2)) + 1` for `w < 1`; stronger
-    arguments need to use more than adjacent vertical gaps.
+    arguments need to use more than adjacent vertical gaps.  A promising
+    three-square target is to prove that, for `0 <= w <= 1`, the existing
+    straight-chain, side-midpoint, and sheared-L constructions give the exact
+    threshold for `N_max(w,h) >= 3`, namely the lower envelope of
+    `sqrt(4 - w^2)`, `2(sqrt(2) - w)`, and `1 / w` on their natural ranges.
+    If true, this would close the remaining `2..3` strip gaps in the
+    `a,b <= 2` atlas.
 12. Improve diameter-cover upper bounds.  The current atlas only tries small
     rectangular grids of diameter-`< 1` cells; triangular, staggered, or
     adaptive covers may close additional small-rectangle cells.
