@@ -766,6 +766,57 @@ and hence
 \]
 \end{example}
 
+\section{A four-square sheared-grid construction}
+
+The next construction is the two-by-two version of the sheared grids used
+later.  It is useful near the top edge of the \(a,b\leq2\) atlas, where four
+unit squares fit just below the axis-parallel \(1\times2\) threshold.
+
+\begin{proposition}[Four-square sheared grid]
+\label{prop:four-square-sheared-grid}
+Let \(0<h\leq1\).  If
+\[
+  a\geq \frac1h+\sqrt{1-h^2},
+\]
+then
+\[
+  \Nmax(a,h)\geq4.
+\]
+The same conclusion holds with the two sides interchanged.
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+  s=h,\qquad c=\sqrt{1-s^2},
+\]
+so \(c^2+s^2=1\).  Let
+\[
+  u=(c,s),\qquad v=(-s,c),\qquad H=(1/s,0).
+\]
+Use \(u\) and \(v\) as the common side directions of the four unit squares,
+and place their centres at
+\[
+  ku+mH,\qquad k,m\in\{0,1\}.
+\]
+These centres lie in a rectangle of height \(s=h\) and width
+\[
+  1/s+c=\frac1h+\sqrt{1-h^2}\leq a.
+\]
+
+The difference between two centres is
+\[
+  ku+mH
+\]
+with \(k,m\in\{-1,0,1\}\), and not both zero.  If \(m=0\), then
+\(|(ku)\cdot u|=|k|=1\).  If \(m\ne0\), then
+\[
+  |(ku+mH)\cdot v|=|mH\cdot v|=1,
+\]
+because \(u\cdot v=0\) and \(H\cdot v=-1\).  Thus every pair is separated on a
+common square axis, so the interiors are disjoint.
+\end{proof}
+
 \section{A five-square corner-centre construction}
 
 The lattice constructions above are useful but not exhaustive.  The following
@@ -1028,7 +1079,8 @@ center in the new top strip and pushes all other centers down by
 \(\sqrt{1-w^2}\).
 
 The initial lower bounds include the axis-parallel integer grid, the diagonal
-chain construction, the three-square sheared-L construction, the five-square
+chain construction, the three-square sheared-L construction, the four-square
+sheared grid of Proposition~\ref{prop:four-square-sheared-grid}, the five-square
 corner-centre construction of
 Proposition~\ref{prop:five-square-corner-center}, the six-square sheared grid
 of Proposition~\ref{prop:six-square-sheared-grid}, the average rotated-lattice
