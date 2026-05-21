@@ -1,0 +1,15 @@
+{
+  "witness": "witnesses/candidates/small-0p92x1p09-n3-tight-b.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "scale": 100,
+  "a": "0.92",
+  "b": "1.09",
+  "a_index": 92,
+  "b_index": 109,
+  "n": 3,
+  "source": "lattice_exact:D=10,w=(1,3);tighten_input=build/small-region/0p97x1p28-n3.json;tighten:seconds=30.000,iterations=47668736,grid=(0.920000,1.090000)",
+  "square_count": 3,
+  "pair_count": 3,
+  "min_margin_lower": 0.00005189844802100385
+}
