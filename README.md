@@ -43,6 +43,19 @@ See `TODO.md` for current follow-up tasks and verification commands.
 
 ## Verification
 
+The repository has a small `make`-based build system:
+
+```bash
+make pdf    # writes build/square_packing_book.pdf
+make lean   # checks the Lean proofs
+make all    # checks Lean and builds the PDF
+make check  # also scans Lean files for sorry/admit/axiom placeholders
+```
+
+The PDF build uses `latexmk` when it is available and otherwise falls back to
+rerunning `pdflatex` until references settle.  The generated files live under
+`build/`, which is ignored by git.
+
 ```bash
 ~/.elan/bin/lake build
 ```

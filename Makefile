@@ -1,0 +1,47 @@
+BUILD_DIR := build
+TEX_MAIN := doc/square_packing_book.tex
+TEX_JOB := $(basename $(notdir $(TEX_MAIN)))
+PDF := $(BUILD_DIR)/$(TEX_JOB).pdf
+
+export PATH := /Library/TeX/texbin:$(PATH)
+
+LAKE ?= $(shell command -v lake 2>/dev/null || printf '%s' "$$HOME/.elan/bin/lake")
+LATEXMK ?= latexmk
+PDFLATEX ?= pdflatex
+export PDFLATEX
+
+.PHONY: all pdf doc lean check clean
+
+all: lean pdf
+
+pdf: $(PDF)
+
+doc: pdf
+
+$(PDF): $(TEX_MAIN) scripts/build-pdf.sh
+	@mkdir -p $(BUILD_DIR)
+	@if command -v $(LATEXMK) >/dev/null 2>&1; then \
+		$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
+			-outdir=$(BUILD_DIR) $(TEX_MAIN); \
+	else \
+		scripts/build-pdf.sh $(TEX_MAIN) $(BUILD_DIR); \
+	fi
+
+lean:
+	@if [ -x "$(LAKE)" ] || command -v "$(LAKE)" >/dev/null 2>&1; then \
+		"$(LAKE)" build; \
+	else \
+		echo "lake not found. Install elan, or run with LAKE=/path/to/lake."; \
+		exit 127; \
+	fi
+
+check: lean pdf
+	@if rg -n "sorry|admit|axiom" SquareFacts; then \
+		echo "Lean placeholder scan found matches."; \
+		exit 1; \
+	else \
+		echo "No Lean placeholders found."; \
+	fi
+
+clean:
+	rm -rf $(BUILD_DIR)
