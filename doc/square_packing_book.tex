@@ -465,8 +465,42 @@ points in \(\rect{a}{b}\), giving
 \[
   \Nmax(a,b)\ge (\floor{a}+1)(\floor{b}+1).
 \]
-This chapter records a systematic rotated-lattice improvement of this lower
-bound.
+There is also a useful one-dimensional rotated construction.  Let
+\(d=\sqrt{a^2+b^2}\).  If \(d>0\), orient the squares so that one side
+direction is \(u=(a,b)/d\), and place centers at
+\[
+  0,u,2u,\ldots,\floor d\,u.
+\]
+All these centers lie on the diagonal segment of \(\rect{a}{b}\), and
+consecutive centers differ by one side vector.  Thus the corresponding squares
+touch side-to-side and have disjoint interiors.  Hence
+\[
+  \Nmax(a,b)\ge \floor{\sqrt{a^2+b^2}}+1.
+\]
+
+For three squares there is a second small construction that is useful in
+rectangles which are moderately narrow but not extremely narrow.  Let
+\(1/\sqrt2\leq s\leq1\), set \(c=\sqrt{1-s^2}\), and take
+\[
+  u=(c,s),\qquad v=(-s,c).
+\]
+Since \(c\leq s\), the three points
+\[
+  0,\qquad
+  u-\left(1-\frac cs\right)v,\qquad
+  u+\frac cs v
+\]
+all lie in \(\rect{s}{1/s}\).  In the \(u,v\)-coordinate system their pairwise
+differences have either \(u\)-coordinate or \(v\)-coordinate of absolute value
+at least \(1\), so Lemma~\ref{lem:lattice-disjoint} shows that the three
+corresponding unit squares have disjoint interiors.  Consequently,
+\[
+  \frac1{\sqrt2}\leq s\leq1,\quad h\geq\frac1s
+  \quad\Longrightarrow\quad
+  \Nmax(s,h)\geq3.
+\]
+This chapter records systematic rotated-lattice improvements of these lower
+bounds.
 
 For orthonormal vectors \(u,v\in\R^2\), let
 \[
@@ -842,12 +876,13 @@ also gives
   \right\rfloor+1.
 \]
 
-The initial lower bounds include the axis-parallel integer grid, the average
+The initial lower bounds include the axis-parallel integer grid, the diagonal
+chain construction, the three-square sheared-L construction, the average
 rotated-lattice lower bound of Theorem~\ref{thm:lattice-lower-bound}, and the
 exact sampled-coset variant.  In the implementation these lattice searches are
-finite: the script ranges over integer vectors \(w=(p,q)\) with
-\(D=p^2+q^2\) below configured cutoffs.  This produces rigorous lower bounds,
-but only from the vectors actually searched.
+finite: the script ranges over integer vectors \(w=(p,q)\) with \(D=p^2+q^2\)
+below configured cutoffs.  This produces rigorous lower bounds, but only from
+the vectors actually searched.
 
 \section{Certified witnesses and subset boxes}
 

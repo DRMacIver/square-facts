@@ -183,6 +183,22 @@ def initial_lower_bound(i: int, j: int, scale: int) -> tuple[int, str]:
         lower = 2
         source = "two_corners"
 
+    diagonal_chain = isqrt(i * i + j * j) // scale + 1
+    if diagonal_chain > lower:
+        lower = diagonal_chain
+        source = "diagonal_chain"
+
+    short = min(i, j)
+    long = max(i, j)
+    if (
+        0 < short <= scale
+        and 2 * short * short >= scale * scale
+        and long * short >= scale * scale
+        and lower < 3
+    ):
+        lower = 3
+        source = "three_square_sheared_l"
+
     return lower, source
 
 
