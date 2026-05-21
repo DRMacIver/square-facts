@@ -15,6 +15,8 @@ for one rectangle and one target cardinality:
   selected cells.
 * lazy distance-squeeze cuts when two distance-from-one-cell requirements force
   incompatible coordinate bounds on a selected triple.
+* optional interval branch-and-bound cuts when a full selected SAT model cannot
+  contain any mutually unit-separated center choices.
 
 UNSAT is a rigorous obstruction relative to the trusted atlas bounds and the
 solver result, but this first tool does not emit an independently checkable SAT
@@ -32,7 +34,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, Sequence
 
 try:
     from pysat.card import CardEnc, EncType
@@ -56,6 +58,14 @@ class Cell:
     right: int
     bottom: int
     top: int
+
+
+@dataclass(frozen=True)
+class ScaledBox:
+    x_low: int
+    x_high: int
+    y_low: int
+    y_high: int
 
 
 @dataclass(frozen=True)
@@ -91,6 +101,23 @@ class DistanceSqueezeViolation:
     axis: str
     lower: SqrtBound
     upper: SqrtBound
+
+
+@dataclass(frozen=True)
+class CenterIntervalCheck:
+    status: str
+    nodes: int
+    resolution_depth: int
+    max_nodes: int
+
+
+@dataclass(frozen=True)
+class CenterSearchResult:
+    status: str
+    starts: int
+    min_margin: float | None
+    message: str
+    centers: tuple[tuple[float, float], ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -179,6 +206,16 @@ def interval_max_distance(
     return max(abs(right_b - left_a), abs(right_a - left_b))
 
 
+def interval_min_distance(
+    left_a: int, right_a: int, left_b: int, right_b: int
+) -> int:
+    if right_a < left_b:
+        return left_b - right_a
+    if right_b < left_a:
+        return left_a - right_b
+    return 0
+
+
 def cell_pair_incompatible(first: Cell, second: Cell, denominator: int) -> bool:
     dx = interval_max_distance(first.left, first.right, second.left, second.right)
     dy = interval_max_distance(first.bottom, first.top, second.bottom, second.top)
@@ -197,6 +234,18 @@ def cell_corners(cell: Cell) -> tuple[tuple[int, int], ...]:
 def max_pair_distance_squared_units(first: Cell, second: Cell) -> int:
     dx = interval_max_distance(first.left, first.right, second.left, second.right)
     dy = interval_max_distance(first.bottom, first.top, second.bottom, second.top)
+    return dx * dx + dy * dy
+
+
+def box_max_pair_distance_squared(first: ScaledBox, second: ScaledBox) -> int:
+    dx = interval_max_distance(first.x_low, first.x_high, second.x_low, second.x_high)
+    dy = interval_max_distance(first.y_low, first.y_high, second.y_low, second.y_high)
+    return dx * dx + dy * dy
+
+
+def box_min_pair_distance_squared(first: ScaledBox, second: ScaledBox) -> int:
+    dx = interval_min_distance(first.x_low, first.x_high, second.x_low, second.x_high)
+    dy = interval_min_distance(first.y_low, first.y_high, second.y_low, second.y_high)
     return dx * dx + dy * dy
 
 
@@ -561,6 +610,289 @@ def add_distance_squeeze_cuts(
     return len(violations)
 
 
+def scaled_boxes_for_selected(
+    selected: list[int],
+    cells: list[Cell],
+    scale_factor: int,
+) -> tuple[ScaledBox, ...]:
+    boxes = []
+    for variable in selected:
+        cell = cell_for_var(variable, cells)
+        boxes.append(
+            ScaledBox(
+                x_low=cell.left * scale_factor,
+                x_high=cell.right * scale_factor,
+                y_low=cell.bottom * scale_factor,
+                y_high=cell.top * scale_factor,
+            )
+        )
+    return tuple(boxes)
+
+
+def classify_center_boxes(
+    boxes: tuple[ScaledBox, ...],
+    threshold_squared: int,
+) -> str:
+    all_pairs_forced_apart = True
+    for first, second in combinations(boxes, 2):
+        if box_max_pair_distance_squared(first, second) < threshold_squared:
+            return "infeasible"
+        if box_min_pair_distance_squared(first, second) < threshold_squared:
+            all_pairs_forced_apart = False
+    if all_pairs_forced_apart:
+        return "feasible"
+    return "unknown"
+
+
+def choose_center_branch(
+    boxes: tuple[ScaledBox, ...],
+    threshold_squared: int,
+) -> tuple[int, str] | None:
+    best: tuple[int, int, str] | None = None
+    for first_index, second_index in combinations(range(len(boxes)), 2):
+        first = boxes[first_index]
+        second = boxes[second_index]
+        if box_min_pair_distance_squared(first, second) >= threshold_squared:
+            continue
+        for index, box in ((first_index, first), (second_index, second)):
+            x_width = box.x_high - box.x_low
+            y_width = box.y_high - box.y_low
+            if x_width > 1 and (best is None or x_width > best[0]):
+                best = (x_width, index, "x")
+            if y_width > 1 and (best is None or y_width > best[0]):
+                best = (y_width, index, "y")
+    if best is None:
+        return None
+    _, index, axis = best
+    return index, axis
+
+
+def split_center_boxes(
+    boxes: tuple[ScaledBox, ...],
+    index: int,
+    axis: str,
+) -> tuple[tuple[ScaledBox, ...], tuple[ScaledBox, ...]] | None:
+    box = boxes[index]
+    if axis == "x":
+        if box.x_high - box.x_low <= 1:
+            return None
+        midpoint = (box.x_low + box.x_high) // 2
+        low_box = ScaledBox(box.x_low, midpoint, box.y_low, box.y_high)
+        high_box = ScaledBox(midpoint, box.x_high, box.y_low, box.y_high)
+    else:
+        if box.y_high - box.y_low <= 1:
+            return None
+        midpoint = (box.y_low + box.y_high) // 2
+        low_box = ScaledBox(box.x_low, box.x_high, box.y_low, midpoint)
+        high_box = ScaledBox(box.x_low, box.x_high, midpoint, box.y_high)
+
+    first = list(boxes)
+    second = list(boxes)
+    first[index] = low_box
+    second[index] = high_box
+    return tuple(first), tuple(second)
+
+
+def check_center_interval_feasibility(
+    selected: list[int],
+    cells: list[Cell],
+    denominator: int,
+    resolution_depth: int,
+    max_nodes: int,
+) -> CenterIntervalCheck:
+    if resolution_depth < 0:
+        raise SystemExit("--interval-center-resolution-depth must be nonnegative")
+    if max_nodes <= 0:
+        raise SystemExit("--interval-center-max-nodes must be positive")
+
+    scale_factor = 1 << resolution_depth
+    scaled_denominator = denominator * scale_factor
+    threshold_squared = scaled_denominator * scaled_denominator
+    initial = scaled_boxes_for_selected(selected, cells, scale_factor)
+    stack = [initial]
+    nodes = 0
+    while stack:
+        boxes = stack.pop()
+        nodes += 1
+        if nodes > max_nodes:
+            return CenterIntervalCheck(
+                status="unknown",
+                nodes=nodes,
+                resolution_depth=resolution_depth,
+                max_nodes=max_nodes,
+            )
+
+        status = classify_center_boxes(boxes, threshold_squared)
+        if status == "infeasible":
+            continue
+        if status == "feasible":
+            return CenterIntervalCheck(
+                status="feasible",
+                nodes=nodes,
+                resolution_depth=resolution_depth,
+                max_nodes=max_nodes,
+            )
+
+        branch = choose_center_branch(boxes, threshold_squared)
+        if branch is None:
+            return CenterIntervalCheck(
+                status="unknown",
+                nodes=nodes,
+                resolution_depth=resolution_depth,
+                max_nodes=max_nodes,
+            )
+        split = split_center_boxes(boxes, branch[0], branch[1])
+        if split is None:
+            return CenterIntervalCheck(
+                status="unknown",
+                nodes=nodes,
+                resolution_depth=resolution_depth,
+                max_nodes=max_nodes,
+            )
+        stack.extend(split)
+
+    return CenterIntervalCheck(
+        status="infeasible",
+        nodes=nodes,
+        resolution_depth=resolution_depth,
+        max_nodes=max_nodes,
+    )
+
+
+def add_center_interval_cut(solver: Solver, selected: list[int]) -> int:
+    solver.add_clause([-literal for literal in selected])
+    return 1
+
+
+def center_interval_check_payload(check: CenterIntervalCheck) -> dict[str, object]:
+    return {
+        "status": check.status,
+        "nodes": check.nodes,
+        "resolution_depth": check.resolution_depth,
+        "max_nodes": check.max_nodes,
+    }
+
+
+def center_search_start(
+    bounds: Sequence[tuple[float, float]],
+    start_index: int,
+) -> list[float]:
+    if start_index == 0:
+        return [(low + high) / 2 for low, high in bounds]
+    values: list[float] = []
+    pattern = start_index - 1
+    for coordinate, (low, high) in enumerate(bounds):
+        if (pattern >> (coordinate % 8)) & 1:
+            values.append(high)
+        else:
+            values.append(low)
+    return values
+
+
+def search_center_feasible_model(
+    selected: list[int],
+    cells: list[Cell],
+    denominator: int,
+    starts: int,
+    tolerance: float,
+) -> CenterSearchResult:
+    if starts <= 0:
+        raise SystemExit("--center-search-starts must be positive")
+
+    try:
+        import numpy as np
+        from scipy.optimize import minimize
+    except ImportError as error:  # pragma: no cover - exercised only before setup.
+        return CenterSearchResult(
+            status="unavailable",
+            starts=starts,
+            min_margin=None,
+            message=str(error),
+        )
+
+    intervals: list[tuple[float, float]] = []
+    for variable in selected:
+        cell = cell_for_var(variable, cells)
+        intervals.append((cell.left / denominator, cell.right / denominator))
+        intervals.append((cell.bottom / denominator, cell.top / denominator))
+
+    pairs = [(i, j) for i in range(len(selected)) for j in range(i + 1, len(selected))]
+
+    def margins(point: np.ndarray) -> np.ndarray:
+        return np.array(
+            [
+                (point[2 * i] - point[2 * j]) ** 2
+                + (point[2 * i + 1] - point[2 * j + 1]) ** 2
+                - 1.0
+                for i, j in pairs
+            ]
+        )
+
+    def objective(point: np.ndarray) -> float:
+        deficits = np.maximum(0.0, -margins(point))
+        return float(np.dot(deficits, deficits))
+
+    best_point: np.ndarray | None = None
+    best_margin: float | None = None
+    best_message = "no optimization run"
+    bounded_starts = max(1, starts)
+    for start_index in range(bounded_starts):
+        initial = np.array(center_search_start(intervals, start_index), dtype=float)
+        result = minimize(
+            objective,
+            initial,
+            bounds=intervals,
+            method="SLSQP",
+            options={"maxiter": 1000, "ftol": 1e-12, "disp": False},
+        )
+        margin = float(margins(result.x).min())
+        if best_margin is None or margin > best_margin:
+            best_point = result.x
+            best_margin = margin
+            best_message = str(result.message)
+        if margin >= -tolerance:
+            centers = tuple(
+                (float(result.x[2 * index]), float(result.x[2 * index + 1]))
+                for index in range(len(selected))
+            )
+            return CenterSearchResult(
+                status="feasible",
+                starts=start_index + 1,
+                min_margin=margin,
+                message=str(result.message),
+                centers=centers,
+            )
+
+    centers = None
+    if best_point is not None:
+        centers = tuple(
+            (float(best_point[2 * index]), float(best_point[2 * index + 1]))
+            for index in range(len(selected))
+        )
+    return CenterSearchResult(
+        status="not_found",
+        starts=bounded_starts,
+        min_margin=best_margin,
+        message=best_message,
+        centers=centers,
+    )
+
+
+def center_search_payload(result: CenterSearchResult) -> dict[str, object]:
+    payload: dict[str, object] = {
+        "status": result.status,
+        "starts": result.starts,
+        "min_margin": result.min_margin,
+        "message": result.message,
+    }
+    if result.centers is not None:
+        payload["centers"] = [
+            {"x": x, "y": y}
+            for x, y in result.centers
+        ]
+    return payload
+
+
 def sqrt_bound_payload(bound: SqrtBound, denominator: int) -> dict[str, object]:
     relation = ">=" if bound.sense == "lower" else "<="
     sign = "+" if bound.sense == "lower" else "-"
@@ -638,6 +970,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "cut_mode": args.cut_mode,
             "triple_area_cuts": args.triple_area_cuts,
             "distance_squeeze_cuts": args.distance_squeeze_cuts,
+            "interval_center_cuts": args.interval_center_cuts,
+            "center_search": args.center_search,
             "atlas_indices": [full_width_index, full_height_index],
             "atlas_upper": full_upper,
             "elapsed_seconds": time.monotonic() - started,
@@ -672,10 +1006,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         lazy_atlas_cuts = 0
         lazy_triple_area_cuts = 0
         lazy_distance_squeeze_cuts = 0
+        lazy_interval_center_cuts = 0
         last_model: list[int] | None = None
         last_violations: list[Violation] = []
         last_triple_area_violations: list[TripleAreaViolation] = []
         last_distance_squeeze_violations: list[DistanceSqueezeViolation] = []
+        last_center_interval_check: CenterIntervalCheck | None = None
+        last_center_search_result: CenterSearchResult | None = None
         status = "unknown"
         while cegar_iterations < args.max_iterations:
             cegar_iterations += 1
@@ -704,6 +1041,32 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             )
             last_distance_squeeze_violations = distance_squeeze_violations
             if not violations and not triple_area_violations and not distance_squeeze_violations:
+                if args.center_search:
+                    center_search_result = search_center_feasible_model(
+                        selected,
+                        cells,
+                        denominator,
+                        args.center_search_starts,
+                        args.center_search_tolerance,
+                    )
+                    last_center_search_result = center_search_result
+                    if center_search_result.status == "feasible":
+                        status = "sat"
+                        break
+                if args.interval_center_cuts:
+                    center_check = check_center_interval_feasibility(
+                        selected,
+                        cells,
+                        denominator,
+                        args.interval_center_resolution_depth,
+                        args.interval_center_max_nodes,
+                    )
+                    last_center_interval_check = center_check
+                    if center_check.status == "infeasible":
+                        lazy_interval_center_cuts += add_center_interval_cut(
+                            solver, selected
+                        )
+                        continue
                 status = "sat"
                 break
             lazy_atlas_cuts += add_violation_cuts(
@@ -725,7 +1088,11 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         else:
             status = "iteration_limit"
 
-        lazy_geometric_cuts = lazy_triple_area_cuts + lazy_distance_squeeze_cuts
+        lazy_geometric_cuts = (
+            lazy_triple_area_cuts
+            + lazy_distance_squeeze_cuts
+            + lazy_interval_center_cuts
+        )
         result: dict[str, object] = {
             "status": status,
             "a": args.a,
@@ -739,6 +1106,12 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "cut_mode": args.cut_mode,
             "triple_area_cuts": args.triple_area_cuts,
             "distance_squeeze_cuts": args.distance_squeeze_cuts,
+            "interval_center_cuts": args.interval_center_cuts,
+            "interval_center_resolution_depth": args.interval_center_resolution_depth,
+            "interval_center_max_nodes": args.interval_center_max_nodes,
+            "center_search": args.center_search,
+            "center_search_starts": args.center_search_starts,
+            "center_search_tolerance": args.center_search_tolerance,
             "edge_strips": args.edge_strips,
             "edge_constraints": edge_constraints,
             "exactly_clauses": exactly_clauses,
@@ -746,12 +1119,19 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "lazy_atlas_cuts": lazy_atlas_cuts,
             "lazy_triple_area_cuts": lazy_triple_area_cuts,
             "lazy_distance_squeeze_cuts": lazy_distance_squeeze_cuts,
+            "lazy_interval_center_cuts": lazy_interval_center_cuts,
             "lazy_geometric_cuts": lazy_geometric_cuts,
             "lazy_cuts": lazy_atlas_cuts + lazy_geometric_cuts,
             "cegar_iterations": cegar_iterations,
             "elapsed_seconds": time.monotonic() - started,
             "solver_stats": solver.accum_stats(),
         }
+        if last_center_interval_check is not None:
+            result["last_center_interval_check"] = center_interval_check_payload(
+                last_center_interval_check
+            )
+        if last_center_search_result is not None:
+            result["center_search_result"] = center_search_payload(last_center_search_result)
         if status in {"sat", "iteration_limit"} and last_model is not None:
             result["selected_cells"] = model_payload(last_model, cells, denominator)
         if last_violations:
@@ -841,6 +1221,42 @@ def main() -> None:
         default=True,
         help="lazily cut triples whose distance requirements force incompatible coordinate bounds",
     )
+    parser.add_argument(
+        "--interval-center-cuts",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="try exact interval branch-and-bound cuts on otherwise surviving center models",
+    )
+    parser.add_argument(
+        "--interval-center-resolution-depth",
+        type=int,
+        default=8,
+        help="binary refinement depth for interval center cuts",
+    )
+    parser.add_argument(
+        "--interval-center-max-nodes",
+        type=int,
+        default=50_000,
+        help="node budget for each interval center cut attempt",
+    )
+    parser.add_argument(
+        "--center-search",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="run a numerical center-feasibility search for surviving SAT models",
+    )
+    parser.add_argument(
+        "--center-search-starts",
+        type=int,
+        default=4,
+        help="number of deterministic starts for the numerical center search",
+    )
+    parser.add_argument(
+        "--center-search-tolerance",
+        type=float,
+        default=1e-9,
+        help="negative distance-squared margin tolerated by the diagnostic center search",
+    )
     parser.add_argument("--report-violations", type=int, default=20)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
@@ -849,7 +1265,8 @@ def main() -> None:
     print(
         "{status}: grid={columns}x{rows}, vars={variables}, "
         "pairwise={pairwise}, iterations={iterations}, lazy_cuts={cuts} "
-        "(atlas={atlas_cuts}, area={area_cuts}, squeeze={squeeze_cuts}), "
+        "(atlas={atlas_cuts}, area={area_cuts}, squeeze={squeeze_cuts}, "
+        "interval={interval_cuts}), "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
             columns=result.get("columns", "-"),
@@ -861,6 +1278,7 @@ def main() -> None:
             atlas_cuts=result.get("lazy_atlas_cuts", 0),
             area_cuts=result.get("lazy_triple_area_cuts", 0),
             squeeze_cuts=result.get("lazy_distance_squeeze_cuts", 0),
+            interval_cuts=result.get("lazy_interval_center_cuts", 0),
             elapsed=float(result["elapsed_seconds"]),
         )
     )

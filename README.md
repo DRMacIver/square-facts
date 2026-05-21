@@ -110,7 +110,13 @@ then lazily adds cuts from atlas upper bounds on bounding boxes of selected
 cells.  It also lazily cuts selected triples using two geometric obstructions:
 the three-square center-area obstruction, and a distance-squeeze check that
 derives necessary coordinate bounds from two distance requirements and cuts the
-triple when those bounds are incompatible.
+triple when those bounds are incompatible.  When a model survives those cheaper
+cuts, it can also run an exact interval branch-and-bound check over the selected
+cells and cut the whole model if the center-distance constraints are
+inconsistent.  For surviving `sat` models, the tool also runs a numerical
+center-feasibility search as a diagnostic; this is not used as a proof, but it
+helps distinguish genuinely center-feasible abstractions from likely spurious
+cell choices.
 Override `SAT_ARGS` to choose the instance:
 
 ```bash
