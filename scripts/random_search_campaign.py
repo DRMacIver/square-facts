@@ -40,6 +40,13 @@ class CommandResult:
     stderr: str
 
 
+@dataclass(frozen=True)
+class SearchOutcome:
+    best_n: int | None
+    best_witness: Path | None
+    attempts: tuple[str, ...]
+
+
 REPORT_FIELDS = [
     "run_id",
     "trial",
@@ -50,6 +57,7 @@ REPORT_FIELDS = [
     "selected_upper",
     "selected_gap",
     "target_n",
+    "search_attempts",
     "search_valid",
     "raw_certified",
     "raw_a",
@@ -236,6 +244,92 @@ def campaign_paths(
     return raw_witness, raw_cert, tight_witness, tight_cert
 
 
+def attempt_search(
+    args: argparse.Namespace,
+    row: AtlasRow,
+    trial: int,
+    seed: int,
+    n: int,
+) -> tuple[bool, Path, str]:
+    temp_witness = (
+        args.temp_dir
+        / f"campaign-{args.run_id}-t{trial:03d}-{slug_decimal(row.a)}x{slug_decimal(row.b)}-n{n}.json"
+    )
+    if temp_witness.exists():
+        temp_witness.unlink()
+    result = run_command(
+        [
+            str(args.search_bin),
+            "--a",
+            row.a,
+            "--b",
+            row.b,
+            "--n",
+            str(n),
+            "--seconds",
+            str(args.search_seconds),
+            "--seed",
+            str(seed + n),
+            "--out",
+            str(temp_witness),
+        ],
+        timeout=args.search_seconds + args.command_slack,
+    )
+    candidate = load_candidate(temp_witness)
+    valid = bool(result.returncode == 0 and candidate and candidate.get("valid"))
+    if valid:
+        return True, temp_witness, f"{n}:found"
+    note = "nonzero" if result.returncode != 0 else "miss"
+    return False, temp_witness, f"{n}:{note}"
+
+
+def search_gap(
+    args: argparse.Namespace,
+    row: AtlasRow,
+    trial: int,
+    seed: int,
+) -> SearchOutcome:
+    low = row.lower + args.target_step
+    high = row.upper
+    if args.max_target_n is not None:
+        high = min(high, args.max_target_n)
+    if low > high:
+        return SearchOutcome(None, None, ())
+
+    attempts: list[str] = []
+    best_n: int | None = None
+    best_witness: Path | None = None
+    tried: set[int] = set()
+
+    def try_n(n: int) -> bool:
+        nonlocal best_n, best_witness
+        tried.add(n)
+        valid, witness, note = attempt_search(args, row, trial, seed, n)
+        attempts.append(note)
+        if valid and (best_n is None or n > best_n):
+            best_n = n
+            best_witness = witness
+        return valid
+
+    if args.target_strategy == "lower-plus-one":
+        try_n(low)
+        return SearchOutcome(best_n, best_witness, tuple(attempts))
+
+    left = low
+    right = high
+    while left <= right:
+        mid = (left + right + 1) // 2
+        if try_n(mid):
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    if best_n is None and low not in tried:
+        try_n(low)
+
+    return SearchOutcome(best_n, best_witness, tuple(attempts))
+
+
 def run_trial(args: argparse.Namespace, rng: random.Random, trial: int) -> dict[str, object]:
     rows_before = read_atlas(args.atlas_path)
     metrics_before = atlas_metrics(rows_before)
@@ -247,17 +341,9 @@ def run_trial(args: argparse.Namespace, rng: random.Random, trial: int) -> dict[
         args.target_step,
         args.max_target_n,
     )
-    target_n = row.lower + args.target_step
-    if target_n > row.upper:
-        target_n = row.upper
     seed = args.seed + trial
-    raw_witness, raw_cert, tight_witness, tight_cert = campaign_paths(
-        args, trial, row, target_n
-    )
-    raw_witness.parent.mkdir(parents=True, exist_ok=True)
     args.cert_dir.mkdir(parents=True, exist_ok=True)
     args.temp_dir.mkdir(parents=True, exist_ok=True)
-    temp_witness = args.temp_dir / f"{raw_witness.stem}.json"
 
     notes: list[str] = []
     report: dict[str, object] = {
@@ -269,32 +355,17 @@ def run_trial(args: argparse.Namespace, rng: random.Random, trial: int) -> dict[
         "selected_lower": row.lower,
         "selected_upper": row.upper,
         "selected_gap": row.gap,
-        "target_n": target_n,
     }
 
-    search = run_command(
-        [
-            str(args.search_bin),
-            "--a",
-            row.a,
-            "--b",
-            row.b,
-            "--n",
-            str(target_n),
-            "--seconds",
-            str(args.search_seconds),
-            "--seed",
-            str(seed),
-            "--out",
-            str(temp_witness),
-        ],
-        timeout=args.search_seconds + args.command_slack,
+    search = search_gap(args, row, trial, seed)
+    target_n = search.best_n if search.best_n is not None else min(
+        row.lower + args.target_step,
+        row.upper if args.max_target_n is None else min(row.upper, args.max_target_n),
     )
-    candidate = load_candidate(temp_witness)
-    search_valid = bool(candidate and candidate.get("valid"))
+    report["target_n"] = target_n
+    report["search_attempts"] = " ".join(search.attempts)
+    search_valid = search.best_witness is not None
     report["search_valid"] = search_valid
-    if search.returncode != 0:
-        notes.append("search_nonzero")
     if not search_valid:
         notes.append("search_no_valid_candidate")
         final_metrics = atlas_metrics(read_atlas(args.atlas_path))
@@ -312,7 +383,11 @@ def run_trial(args: argparse.Namespace, rng: random.Random, trial: int) -> dict[
         )
         return report
 
-    shutil.copyfile(temp_witness, raw_witness)
+    raw_witness, raw_cert, tight_witness, tight_cert = campaign_paths(
+        args, trial, row, target_n
+    )
+    raw_witness.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(search.best_witness, raw_witness)
     raw = load_candidate(raw_witness)
     report["raw_witness"] = raw_witness
     report["raw_a"] = raw.get("a", "") if raw else ""
@@ -417,6 +492,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--min-gap", type=int, default=5)
     parser.add_argument("--target-step", type=int, default=1)
     parser.add_argument("--max-target-n", type=int)
+    parser.add_argument(
+        "--target-strategy",
+        choices=["binary", "lower-plus-one"],
+        default="binary",
+    )
     parser.add_argument("--atlas-path", type=Path, default=Path("atlas/bounds.csv"))
     parser.add_argument("--report-dir", type=Path, default=Path("build/atlas"))
     parser.add_argument("--witness-dir", type=Path, default=Path("witnesses"))
