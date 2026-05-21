@@ -107,7 +107,10 @@ partitions the center rectangle into a grid, uses one Boolean variable per
 cell, forces exactly `N` occupied cells, adds all pairwise cell incompatibility
 clauses whose farthest possible center distance is still less than `1`, and
 then lazily adds cuts from atlas upper bounds on bounding boxes of selected
-cells.  Override `SAT_ARGS` to choose the instance:
+cells.  It also lazily cuts any selected triple of cells for which all possible
+pair distances are less than `sqrt(2)` and the maximum possible center-triangle
+area is less than `1/2`, using the three-square center-area obstruction.
+Override `SAT_ARGS` to choose the instance:
 
 ```bash
 make sat-impossible SAT_ARGS="--a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box --out build/sat/1p96x2p00-n7.json"

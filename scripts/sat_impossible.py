@@ -11,6 +11,8 @@ for one rectangle and one target cardinality:
 * optional edge-strip constraints when the atlas proves a smaller rectangle
   cannot already contain N centers;
 * lazy cuts from atlas upper bounds on bounding boxes of selected cells.
+* lazy cuts from the three-square center-area obstruction applied to triples of
+  selected cells.
 
 UNSAT is a rigorous obstruction relative to the trusted atlas bounds and the
 solver result, but this first tool does not emit an independently checkable SAT
@@ -61,6 +63,14 @@ class Violation:
     height_index: int
     upper: int
     overage: int
+
+
+@dataclass(frozen=True)
+class TripleAreaViolation:
+    subset: tuple[int, int, int]
+    max_area_numerator: int
+    max_area_denominator: int
+    max_pair_distance_squared: tuple[Fraction, Fraction, Fraction]
 
 
 @dataclass(frozen=True)
@@ -153,6 +163,34 @@ def cell_pair_incompatible(first: Cell, second: Cell, denominator: int) -> bool:
     dx = interval_max_distance(first.left, first.right, second.left, second.right)
     dy = interval_max_distance(first.bottom, first.top, second.bottom, second.top)
     return dx * dx + dy * dy < denominator * denominator
+
+
+def cell_corners(cell: Cell) -> tuple[tuple[int, int], ...]:
+    return (
+        (cell.left, cell.bottom),
+        (cell.left, cell.top),
+        (cell.right, cell.bottom),
+        (cell.right, cell.top),
+    )
+
+
+def max_pair_distance_squared_units(first: Cell, second: Cell) -> int:
+    dx = interval_max_distance(first.left, first.right, second.left, second.right)
+    dy = interval_max_distance(first.bottom, first.top, second.bottom, second.top)
+    return dx * dx + dy * dy
+
+
+def max_triangle_double_area_units(first: Cell, second: Cell, third: Cell) -> int:
+    # The doubled triangle area is multilinear in the three points.  Maximizing
+    # its absolute value over a product of rectangles is therefore attained at
+    # rectangle corners, by fixing all but one point at a time.
+    best = 0
+    for ax, ay in cell_corners(first):
+        for bx, by in cell_corners(second):
+            for cx, cy in cell_corners(third):
+                double_area = abs((bx - ax) * (cy - ay) - (by - ay) * (cx - ax))
+                best = max(best, double_area)
+    return best
 
 
 def add_exactly_n(solver: Solver, vpool: IDPool, variables: list[int], n: int) -> int:
@@ -333,6 +371,51 @@ def add_violation_cuts(
     return added
 
 
+def find_triple_area_violations(
+    selected: list[int],
+    cells: list[Cell],
+    denominator: int,
+) -> list[TripleAreaViolation]:
+    violations: list[TripleAreaViolation] = []
+    sqrt_two_squared = 2 * denominator * denominator
+    half_area_double_threshold = denominator * denominator
+    for subset in combinations(selected, 3):
+        first, second, third = (cell_for_var(index, cells) for index in subset)
+        pair_distances = (
+            max_pair_distance_squared_units(first, second),
+            max_pair_distance_squared_units(first, third),
+            max_pair_distance_squared_units(second, third),
+        )
+        if any(distance >= sqrt_two_squared for distance in pair_distances):
+            continue
+
+        max_double_area = max_triangle_double_area_units(first, second, third)
+        if max_double_area >= half_area_double_threshold:
+            continue
+
+        violations.append(
+            TripleAreaViolation(
+                subset=(subset[0], subset[1], subset[2]),
+                max_area_numerator=max_double_area,
+                max_area_denominator=2 * denominator * denominator,
+                max_pair_distance_squared=tuple(
+                    Fraction(distance, denominator * denominator)
+                    for distance in pair_distances
+                ),
+            )
+        )
+    return violations
+
+
+def add_triple_area_cuts(
+    solver: Solver,
+    violations: list[TripleAreaViolation],
+) -> int:
+    for violation in violations:
+        solver.add_clause([-literal for literal in violation.subset])
+    return len(violations)
+
+
 def model_payload(
     selected: list[int],
     cells: list[Cell],
@@ -392,6 +475,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "columns": columns,
             "rows": rows,
             "variables": variable_count,
+            "cut_mode": args.cut_mode,
+            "triple_area_cuts": args.triple_area_cuts,
             "atlas_indices": [full_width_index, full_height_index],
             "atlas_upper": full_upper,
             "elapsed_seconds": time.monotonic() - started,
@@ -423,9 +508,11 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             )
 
         cegar_iterations = 0
-        lazy_cuts = 0
+        lazy_atlas_cuts = 0
+        lazy_geometric_cuts = 0
         last_model: list[int] | None = None
         last_violations: list[Violation] = []
+        last_triple_area_violations: list[TripleAreaViolation] = []
         status = "unknown"
         while cegar_iterations < args.max_iterations:
             cegar_iterations += 1
@@ -441,16 +528,26 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             last_model = selected
             violations = find_violations(selected, cells, atlas, denominator)
             last_violations = violations
-            if not violations:
+            triple_area_violations = (
+                find_triple_area_violations(selected, cells, denominator)
+                if args.triple_area_cuts
+                else []
+            )
+            last_triple_area_violations = triple_area_violations
+            if not violations and not triple_area_violations:
                 status = "sat"
                 break
-            lazy_cuts += add_violation_cuts(
+            lazy_atlas_cuts += add_violation_cuts(
                 solver,
                 vpool,
                 violations,
                 cells,
                 columns,
                 args.cut_mode,
+            )
+            lazy_geometric_cuts += add_triple_area_cuts(
+                solver,
+                triple_area_violations,
             )
         else:
             status = "iteration_limit"
@@ -466,11 +563,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "variables": variable_count,
             "solver": args.solver,
             "cut_mode": args.cut_mode,
+            "triple_area_cuts": args.triple_area_cuts,
             "edge_strips": args.edge_strips,
             "edge_constraints": edge_constraints,
             "exactly_clauses": exactly_clauses,
             "pairwise_clauses": pairwise_clauses,
-            "lazy_cuts": lazy_cuts,
+            "lazy_atlas_cuts": lazy_atlas_cuts,
+            "lazy_geometric_cuts": lazy_geometric_cuts,
+            "lazy_cuts": lazy_atlas_cuts + lazy_geometric_cuts,
             "cegar_iterations": cegar_iterations,
             "elapsed_seconds": time.monotonic() - started,
             "solver_stats": solver.accum_stats(),
@@ -487,6 +587,23 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     "overage": violation.overage,
                 }
                 for violation in last_violations[: args.report_violations]
+            ]
+        if last_triple_area_violations:
+            result["last_triple_area_violations"] = [
+                {
+                    "subset": list(violation.subset),
+                    "max_area": str(
+                        Fraction(
+                            violation.max_area_numerator,
+                            violation.max_area_denominator,
+                        )
+                    ),
+                    "max_pair_distance_squared": [
+                        str(distance)
+                        for distance in violation.max_pair_distance_squared
+                    ],
+                }
+                for violation in last_triple_area_violations[: args.report_violations]
             ]
         return result
 
@@ -524,6 +641,12 @@ def main() -> None:
         default=True,
         help="require occupied edge strips when atlas upper bounds justify minimality",
     )
+    parser.add_argument(
+        "--triple-area-cuts",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="lazily cut triples ruled out by the center-area lemma",
+    )
     parser.add_argument("--report-violations", type=int, default=20)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
@@ -531,7 +654,8 @@ def main() -> None:
     result = solve(args)
     print(
         "{status}: grid={columns}x{rows}, vars={variables}, "
-        "pairwise={pairwise}, iterations={iterations}, lazy_cuts={cuts}, "
+        "pairwise={pairwise}, iterations={iterations}, lazy_cuts={cuts} "
+        "(atlas={atlas_cuts}, geom={geometric_cuts}), "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
             columns=result.get("columns", "-"),
@@ -540,6 +664,8 @@ def main() -> None:
             pairwise=result.get("pairwise_clauses", 0),
             iterations=result.get("cegar_iterations", 0),
             cuts=result.get("lazy_cuts", 0),
+            atlas_cuts=result.get("lazy_atlas_cuts", 0),
+            geometric_cuts=result.get("lazy_geometric_cuts", 0),
             elapsed=float(result["elapsed_seconds"]),
         )
     )
