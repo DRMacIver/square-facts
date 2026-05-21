@@ -64857,7 +64857,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.29,2.26,129,226,6,6,0,axis_grid,subadditive_y:76+*
 1.29,2.27,129,227,6,6,0,axis_grid,subadditive_y:76+*
 1.29,2.28,129,228,6,6,0,axis_grid,subadditive_y:152+*
-1.29,2.29,129,229,6,7,1,axis_grid,center_bound
+1.29,2.29,129,229,6,6,0,axis_grid,diameter_cover:2x3
 1.29,2.30,129,230,6,7,1,axis_grid,center_bound
 1.29,2.31,129,231,6,7,1,axis_grid,center_bound
 1.29,2.32,129,232,6,7,1,axis_grid,center_bound
@@ -64933,7 +64933,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.29,3.02,129,302,8,8,0,axis_grid,subadditive_y:150+*
 1.29,3.03,129,303,8,8,0,axis_grid,subadditive_y:151+*
 1.29,3.04,129,304,8,8,0,axis_grid,subadditive_y:152+*
-1.29,3.05,129,305,8,9,1,axis_grid,center_bound
+1.29,3.05,129,305,8,8,0,axis_grid,diameter_cover:2x4
 1.29,3.06,129,306,8,9,1,axis_grid,center_bound
 1.29,3.07,129,307,8,9,1,axis_grid,center_bound
 1.29,3.08,129,308,8,9,1,axis_grid,center_bound
@@ -65009,8 +65009,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.29,3.78,129,378,8,10,2,axis_grid,center_bound
 1.29,3.79,129,379,8,10,2,axis_grid,center_bound
 1.29,3.80,129,380,8,10,2,axis_grid,center_bound
-1.29,3.81,129,381,8,11,3,axis_grid,center_bound
-1.29,3.82,129,382,8,11,3,axis_grid,center_bound
+1.29,3.81,129,381,8,10,2,axis_grid,diameter_cover:2x5
+1.29,3.82,129,382,8,10,2,axis_grid,diameter_cover:2x5
 1.29,3.83,129,383,8,11,3,axis_grid,center_bound
 1.29,3.84,129,384,8,11,3,axis_grid,center_bound
 1.29,3.85,129,385,8,11,3,axis_grid,center_bound
@@ -65781,7 +65781,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.31,1.48,131,148,4,4,0,axis_grid,"subadditive_x:64+67,148"
 1.31,1.49,131,149,4,4,0,axis_grid,"subadditive_x:65+66,149"
 1.31,1.50,131,150,4,4,0,axis_grid,"subadditive_x:65+66,150"
-1.31,1.51,131,151,4,5,1,axis_grid,center_bound
+1.31,1.51,131,151,4,4,0,axis_grid,diameter_cover:2x2
 1.31,1.52,131,152,4,5,1,axis_grid,center_bound
 1.31,1.53,131,153,4,5,1,axis_grid,center_bound
 1.31,1.54,131,154,4,5,1,axis_grid,center_bound
@@ -65856,7 +65856,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.31,2.23,131,223,6,6,0,axis_grid,"subadditive_x:65+66,223"
 1.31,2.24,131,224,6,6,0,axis_grid,"subadditive_x:65+66,224"
 1.31,2.25,131,225,6,6,0,axis_grid,"subadditive_x:65+66,225"
-1.31,2.26,131,226,6,7,1,axis_grid,center_bound
+1.31,2.26,131,226,6,6,0,axis_grid,diameter_cover:2x3
 1.31,2.27,131,227,6,7,1,axis_grid,center_bound
 1.31,2.28,131,228,6,7,1,axis_grid,center_bound
 1.31,2.29,131,229,6,7,1,axis_grid,center_bound
@@ -65931,8 +65931,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.31,2.98,131,298,7,8,1,monotone_lower,"subadditive_x:65+66,298"
 1.31,2.99,131,299,7,8,1,monotone_lower,"subadditive_x:65+66,299"
 1.31,3.00,131,300,8,8,0,axis_grid,"subadditive_x:65+66,300"
-1.31,3.01,131,301,8,9,1,axis_grid,center_bound
-1.31,3.02,131,302,8,9,1,axis_grid,center_bound
+1.31,3.01,131,301,8,8,0,axis_grid,diameter_cover:2x4
+1.31,3.02,131,302,8,8,0,axis_grid,diameter_cover:2x4
 1.31,3.03,131,303,8,9,1,axis_grid,center_bound
 1.31,3.04,131,304,8,9,1,axis_grid,center_bound
 1.31,3.05,131,305,8,9,1,axis_grid,center_bound
@@ -66007,7 +66007,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.31,3.74,131,374,8,10,2,axis_grid,center_bound
 1.31,3.75,131,375,8,10,2,axis_grid,center_bound
 1.31,3.76,131,376,8,10,2,axis_grid,center_bound
-1.31,3.77,131,377,8,11,3,axis_grid,center_bound
+1.31,3.77,131,377,8,10,2,axis_grid,diameter_cover:2x5
 1.31,3.78,131,378,8,11,3,axis_grid,center_bound
 1.31,3.79,131,379,8,11,3,axis_grid,center_bound
 1.31,3.80,131,380,8,11,3,axis_grid,center_bound
@@ -66781,7 +66781,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.33,1.46,133,146,4,4,0,axis_grid,"subadditive_x:65+68,146"
 1.33,1.47,133,147,4,4,0,axis_grid,"subadditive_x:66+67,147"
 1.33,1.48,133,148,4,4,0,axis_grid,"subadditive_x:66+67,148"
-1.33,1.49,133,149,4,5,1,axis_grid,center_bound
+1.33,1.49,133,149,4,4,0,axis_grid,diameter_cover:2x2
 1.33,1.50,133,150,4,5,1,axis_grid,center_bound
 1.33,1.51,133,151,4,5,1,axis_grid,center_bound
 1.33,1.52,133,152,4,5,1,axis_grid,center_bound
@@ -66855,8 +66855,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.33,2.20,133,220,6,6,0,axis_grid,"subadditive_x:66+67,220"
 1.33,2.21,133,221,6,6,0,axis_grid,"subadditive_x:66+67,221"
 1.33,2.22,133,222,6,6,0,axis_grid,"subadditive_x:66+67,222"
-1.33,2.23,133,223,6,7,1,axis_grid,center_bound
-1.33,2.24,133,224,6,7,1,axis_grid,center_bound
+1.33,2.23,133,223,6,6,0,axis_grid,diameter_cover:2x3
+1.33,2.24,133,224,6,6,0,axis_grid,diameter_cover:2x3
 1.33,2.25,133,225,6,7,1,axis_grid,center_bound
 1.33,2.26,133,226,6,7,1,axis_grid,center_bound
 1.33,2.27,133,227,6,7,1,axis_grid,center_bound
@@ -66929,8 +66929,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.33,2.94,133,294,7,8,1,monotone_lower,"subadditive_x:66+67,294"
 1.33,2.95,133,295,7,8,1,monotone_lower,"subadditive_x:66+67,295"
 1.33,2.96,133,296,7,8,1,monotone_lower,"subadditive_x:66+67,296"
-1.33,2.97,133,297,7,9,2,monotone_lower,center_bound
-1.33,2.98,133,298,7,9,2,monotone_lower,center_bound
+1.33,2.97,133,297,7,8,1,monotone_lower,diameter_cover:2x4
+1.33,2.98,133,298,7,8,1,monotone_lower,diameter_cover:2x4
 1.33,2.99,133,299,7,9,2,"lattice_exact:D=82,w=(1,9)",center_bound
 1.33,3.00,133,300,8,9,1,axis_grid,center_bound
 1.33,3.01,133,301,8,9,1,axis_grid,center_bound
@@ -67005,7 +67005,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.33,3.70,133,370,8,10,2,axis_grid,center_bound
 1.33,3.71,133,371,8,10,2,axis_grid,center_bound
 1.33,3.72,133,372,8,10,2,axis_grid,center_bound
-1.33,3.73,133,373,8,11,3,axis_grid,center_bound
+1.33,3.73,133,373,8,10,2,axis_grid,diameter_cover:2x5
 1.33,3.74,133,374,8,11,3,axis_grid,center_bound
 1.33,3.75,133,375,8,11,3,axis_grid,center_bound
 1.33,3.76,133,376,8,11,3,axis_grid,center_bound
@@ -67781,7 +67781,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.35,1.44,135,144,4,4,0,axis_grid,"subadditive_x:66+69,144"
 1.35,1.45,135,145,4,4,0,axis_grid,"subadditive_x:67+68,145"
 1.35,1.46,135,146,4,4,0,axis_grid,"subadditive_x:67+68,146"
-1.35,1.47,135,147,4,5,1,axis_grid,center_bound
+1.35,1.47,135,147,4,4,0,axis_grid,diameter_cover:2x2
 1.35,1.48,135,148,4,5,1,axis_grid,center_bound
 1.35,1.49,135,149,4,5,1,axis_grid,center_bound
 1.35,1.50,135,150,4,5,1,axis_grid,center_bound
@@ -67854,8 +67854,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.35,2.17,135,217,6,6,0,axis_grid,"subadditive_x:67+68,217"
 1.35,2.18,135,218,6,6,0,axis_grid,"subadditive_x:67+68,218"
 1.35,2.19,135,219,6,6,0,axis_grid,"subadditive_x:67+68,219"
-1.35,2.20,135,220,6,7,1,axis_grid,center_bound
-1.35,2.21,135,221,6,7,1,axis_grid,center_bound
+1.35,2.20,135,220,6,6,0,axis_grid,diameter_cover:2x3
+1.35,2.21,135,221,6,6,0,axis_grid,diameter_cover:2x3
 1.35,2.22,135,222,6,7,1,axis_grid,center_bound
 1.35,2.23,135,223,6,7,1,axis_grid,center_bound
 1.35,2.24,135,224,6,7,1,axis_grid,center_bound
@@ -67928,8 +67928,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.35,2.91,135,291,7,8,1,monotone_lower,"subadditive_x:67+68,291"
 1.35,2.92,135,292,7,8,1,monotone_lower,"subadditive_x:67+68,292"
 1.35,2.93,135,293,7,8,1,monotone_lower,subadditive_x:67+*
-1.35,2.94,135,294,7,9,2,monotone_lower,center_bound
-1.35,2.95,135,295,7,9,2,monotone_lower,center_bound
+1.35,2.94,135,294,7,8,1,monotone_lower,diameter_cover:2x4
+1.35,2.95,135,295,7,8,1,monotone_lower,diameter_cover:2x4
 1.35,2.96,135,296,7,9,2,monotone_lower,center_bound
 1.35,2.97,135,297,7,9,2,monotone_lower,center_bound
 1.35,2.98,135,298,7,9,2,monotone_lower,center_bound
@@ -68781,7 +68781,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.37,1.42,137,142,4,4,0,axis_grid,"subadditive_x:67+70,142"
 1.37,1.43,137,143,4,4,0,axis_grid,"subadditive_x:68+69,143"
 1.37,1.44,137,144,4,4,0,axis_grid,"subadditive_x:68+69,144"
-1.37,1.45,137,145,4,5,1,axis_grid,center_bound
+1.37,1.45,137,145,4,4,0,axis_grid,diameter_cover:2x2
 1.37,1.46,137,146,4,5,1,axis_grid,center_bound
 1.37,1.47,137,147,4,5,1,axis_grid,center_bound
 1.37,1.48,137,148,4,5,1,axis_grid,center_bound
@@ -68854,7 +68854,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.37,2.15,137,215,6,6,0,axis_grid,"subadditive_x:68+69,215"
 1.37,2.16,137,216,6,6,0,axis_grid,"subadditive_x:68+69,216"
 1.37,2.17,137,217,6,6,0,axis_grid,subadditive_x:68+*
-1.37,2.18,137,218,6,7,1,axis_grid,center_bound
+1.37,2.18,137,218,6,6,0,axis_grid,diameter_cover:2x3
 1.37,2.19,137,219,6,7,1,axis_grid,center_bound
 1.37,2.20,137,220,6,7,1,axis_grid,center_bound
 1.37,2.21,137,221,6,7,1,axis_grid,center_bound
@@ -68926,8 +68926,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.37,2.87,137,287,7,8,1,monotone_lower,"subadditive_x:68+69,287"
 1.37,2.88,137,288,7,8,1,monotone_lower,"subadditive_x:68+69,288"
 1.37,2.89,137,289,7,8,1,monotone_lower,subadditive_x:68+*
-1.37,2.90,137,290,7,9,2,monotone_lower,center_bound
-1.37,2.91,137,291,7,9,2,monotone_lower,center_bound
+1.37,2.90,137,290,7,8,1,monotone_lower,diameter_cover:2x4
+1.37,2.91,137,291,7,8,1,monotone_lower,diameter_cover:2x4
 1.37,2.92,137,292,7,9,2,monotone_lower,center_bound
 1.37,2.93,137,293,7,9,2,monotone_lower,center_bound
 1.37,2.94,137,294,7,9,2,monotone_lower,center_bound
@@ -69781,7 +69781,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.39,1.40,139,140,4,4,0,axis_grid,"subadditive_x:68+71,140"
 1.39,1.41,139,141,4,4,0,axis_grid,"subadditive_x:69+70,141"
 1.39,1.42,139,142,4,4,0,axis_grid,"subadditive_x:69+70,142"
-1.39,1.43,139,143,4,5,1,axis_grid,center_bound
+1.39,1.43,139,143,4,4,0,axis_grid,diameter_cover:2x2
 1.39,1.44,139,144,4,5,1,axis_grid,center_bound
 1.39,1.45,139,145,4,5,1,axis_grid,center_bound
 1.39,1.46,139,146,4,5,1,axis_grid,center_bound
@@ -69853,7 +69853,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.39,2.12,139,212,6,6,0,axis_grid,"subadditive_x:69+70,212"
 1.39,2.13,139,213,6,6,0,axis_grid,"subadditive_x:69+70,213"
 1.39,2.14,139,214,6,6,0,axis_grid,subadditive_x:69+*
-1.39,2.15,139,215,6,7,1,axis_grid,center_bound
+1.39,2.15,139,215,6,6,0,axis_grid,diameter_cover:2x3
 1.39,2.16,139,216,6,7,1,axis_grid,center_bound
 1.39,2.17,139,217,6,7,1,axis_grid,center_bound
 1.39,2.18,139,218,6,7,1,axis_grid,center_bound
@@ -69924,8 +69924,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.39,2.83,139,283,7,8,1,monotone_lower,"subadditive_x:69+70,283"
 1.39,2.84,139,284,7,8,1,monotone_lower,"subadditive_x:69+70,284"
 1.39,2.85,139,285,7,8,1,monotone_lower,subadditive_x:69+*
-1.39,2.86,139,286,7,9,2,monotone_lower,center_bound
-1.39,2.87,139,287,7,9,2,monotone_lower,center_bound
+1.39,2.86,139,286,7,8,1,monotone_lower,diameter_cover:2x4
+1.39,2.87,139,287,7,8,1,monotone_lower,diameter_cover:2x4
 1.39,2.88,139,288,7,9,2,monotone_lower,center_bound
 1.39,2.89,139,289,7,9,2,monotone_lower,center_bound
 1.39,2.90,139,290,7,9,2,monotone_lower,center_bound
@@ -70781,7 +70781,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.41,1.38,141,138,4,4,0,axis_grid,"subadditive_x:69+72,138"
 1.41,1.39,141,139,4,4,0,axis_grid,"subadditive_x:70+71,139"
 1.41,1.40,141,140,4,4,0,axis_grid,"subadditive_x:70+71,140"
-1.41,1.41,141,141,4,5,1,axis_grid,center_bound
+1.41,1.41,141,141,4,4,0,axis_grid,diameter_cover:2x2
 1.41,1.42,141,142,4,5,1,axis_grid,center_bound
 1.41,1.43,141,143,4,5,1,axis_grid,center_bound
 1.41,1.44,141,144,4,5,1,axis_grid,center_bound
@@ -70852,7 +70852,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.41,2.09,141,209,6,6,0,axis_grid,"subadditive_x:70+71,209"
 1.41,2.10,141,210,6,6,0,axis_grid,"subadditive_x:70+71,210"
 1.41,2.11,141,211,6,6,0,axis_grid,subadditive_x:70+*
-1.41,2.12,141,212,6,7,1,axis_grid,center_bound
+1.41,2.12,141,212,6,6,0,axis_grid,diameter_cover:2x3
 1.41,2.13,141,213,6,7,1,axis_grid,center_bound
 1.41,2.14,141,214,6,7,1,axis_grid,center_bound
 1.41,2.15,141,215,6,7,1,axis_grid,center_bound
@@ -70922,8 +70922,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.41,2.79,141,279,6,8,2,axis_grid,"subadditive_x:70+71,279"
 1.41,2.80,141,280,7,8,1,monotone_lower,"subadditive_x:70+71,280"
 1.41,2.81,141,281,7,8,1,monotone_lower,subadditive_x:70+*
-1.41,2.82,141,282,7,9,2,monotone_lower,center_bound
-1.41,2.83,141,283,7,9,2,monotone_lower,center_bound
+1.41,2.82,141,282,7,8,1,monotone_lower,diameter_cover:2x4
+1.41,2.83,141,283,7,8,1,monotone_lower,diameter_cover:2x4
 1.41,2.84,141,284,7,9,2,monotone_lower,center_bound
 1.41,2.85,141,285,7,9,2,monotone_lower,center_bound
 1.41,2.86,141,286,7,9,2,monotone_lower,center_bound
@@ -71781,7 +71781,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.43,1.36,143,136,4,4,0,axis_grid,"subadditive_x:70+73,136"
 1.43,1.37,143,137,4,4,0,axis_grid,"subadditive_x:71+72,137"
 1.43,1.38,143,138,4,4,0,axis_grid,"subadditive_x:71+72,138"
-1.43,1.39,143,139,4,5,1,axis_grid,center_bound
+1.43,1.39,143,139,4,4,0,axis_grid,diameter_cover:2x2
 1.43,1.40,143,140,4,5,1,axis_grid,center_bound
 1.43,1.41,143,141,4,5,1,axis_grid,center_bound
 1.43,1.42,143,142,5,5,0,"lattice_average:D=2,w=(1,1)",center_bound
@@ -71851,7 +71851,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.43,2.06,143,206,6,6,0,axis_grid,"subadditive_x:71+72,206"
 1.43,2.07,143,207,6,6,0,axis_grid,"subadditive_x:71+72,207"
 1.43,2.08,143,208,6,6,0,axis_grid,subadditive_x:71+*
-1.43,2.09,143,209,6,7,1,axis_grid,center_bound
+1.43,2.09,143,209,6,6,0,axis_grid,diameter_cover:2x3
 1.43,2.10,143,210,6,7,1,axis_grid,center_bound
 1.43,2.11,143,211,6,7,1,axis_grid,center_bound
 1.43,2.12,143,212,6,7,1,axis_grid,center_bound
@@ -71920,8 +71920,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.43,2.75,143,275,6,8,2,axis_grid,"subadditive_x:71+72,275"
 1.43,2.76,143,276,6,8,2,axis_grid,"subadditive_x:71+72,276"
 1.43,2.77,143,277,6,8,2,axis_grid,subadditive_x:71+*
-1.43,2.78,143,278,6,9,3,axis_grid,center_bound
-1.43,2.79,143,279,6,9,3,axis_grid,center_bound
+1.43,2.78,143,278,6,8,2,axis_grid,diameter_cover:2x4
+1.43,2.79,143,279,6,8,2,axis_grid,diameter_cover:2x4
 1.43,2.80,143,280,7,9,2,monotone_lower,center_bound
 1.43,2.81,143,281,7,9,2,monotone_lower,center_bound
 1.43,2.82,143,282,7,9,2,monotone_lower,center_bound
@@ -72781,7 +72781,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.45,1.34,145,134,4,4,0,axis_grid,"subadditive_x:71+74,134"
 1.45,1.35,145,135,4,4,0,axis_grid,"subadditive_x:72+73,135"
 1.45,1.36,145,136,4,4,0,axis_grid,"subadditive_x:72+73,136"
-1.45,1.37,145,137,4,5,1,axis_grid,center_bound
+1.45,1.37,145,137,4,4,0,axis_grid,diameter_cover:2x2
 1.45,1.38,145,138,4,5,1,axis_grid,center_bound
 1.45,1.39,145,139,4,5,1,axis_grid,center_bound
 1.45,1.40,145,140,4,5,1,axis_grid,center_bound
@@ -72850,7 +72850,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.45,2.03,145,203,6,6,0,axis_grid,"subadditive_x:72+73,203"
 1.45,2.04,145,204,6,6,0,axis_grid,"subadditive_x:72+73,204"
 1.45,2.05,145,205,6,6,0,axis_grid,subadditive_x:72+*
-1.45,2.06,145,206,6,7,1,axis_grid,center_bound
+1.45,2.06,145,206,6,6,0,axis_grid,diameter_cover:2x3
 1.45,2.07,145,207,6,7,1,axis_grid,center_bound
 1.45,2.08,145,208,6,7,1,axis_grid,center_bound
 1.45,2.09,145,209,6,7,1,axis_grid,center_bound
@@ -72918,8 +72918,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.45,2.71,145,271,6,8,2,axis_grid,"subadditive_x:72+73,271"
 1.45,2.72,145,272,6,8,2,axis_grid,"subadditive_x:72+73,272"
 1.45,2.73,145,273,6,8,2,axis_grid,subadditive_x:72+*
-1.45,2.74,145,274,6,9,3,axis_grid,center_bound
-1.45,2.75,145,275,6,9,3,axis_grid,center_bound
+1.45,2.74,145,274,6,8,2,axis_grid,diameter_cover:2x4
+1.45,2.75,145,275,6,8,2,axis_grid,diameter_cover:2x4
 1.45,2.76,145,276,6,9,3,axis_grid,center_bound
 1.45,2.77,145,277,6,9,3,axis_grid,center_bound
 1.45,2.78,145,278,6,9,3,axis_grid,center_bound
@@ -73781,7 +73781,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.47,1.32,147,132,4,4,0,axis_grid,"subadditive_x:72+75,132"
 1.47,1.33,147,133,4,4,0,axis_grid,"subadditive_x:73+74,133"
 1.47,1.34,147,134,4,4,0,axis_grid,"subadditive_x:73+74,134"
-1.47,1.35,147,135,4,5,1,axis_grid,center_bound
+1.47,1.35,147,135,4,4,0,axis_grid,diameter_cover:2x2
 1.47,1.36,147,136,4,5,1,axis_grid,center_bound
 1.47,1.37,147,137,4,5,1,axis_grid,center_bound
 1.47,1.38,147,138,4,5,1,axis_grid,center_bound
@@ -73848,8 +73848,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.47,1.99,147,199,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:73+74,199"
 1.47,2.00,147,200,6,6,0,axis_grid,"subadditive_x:73+74,200"
 1.47,2.01,147,201,6,6,0,axis_grid,"subadditive_x:73+74,201"
-1.47,2.02,147,202,6,7,1,axis_grid,center_bound
-1.47,2.03,147,203,6,7,1,axis_grid,center_bound
+1.47,2.02,147,202,6,6,0,axis_grid,diameter_cover:2x3
+1.47,2.03,147,203,6,6,0,axis_grid,diameter_cover:2x3
 1.47,2.04,147,204,6,7,1,axis_grid,center_bound
 1.47,2.05,147,205,6,7,1,axis_grid,center_bound
 1.47,2.06,147,206,6,7,1,axis_grid,center_bound
@@ -73916,8 +73916,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.47,2.67,147,267,6,8,2,axis_grid,"subadditive_x:73+74,267"
 1.47,2.68,147,268,6,8,2,axis_grid,"subadditive_x:73+74,268"
 1.47,2.69,147,269,6,8,2,axis_grid,subadditive_x:73+*
-1.47,2.70,147,270,6,9,3,axis_grid,center_bound
-1.47,2.71,147,271,6,9,3,axis_grid,center_bound
+1.47,2.70,147,270,6,8,2,axis_grid,diameter_cover:2x4
+1.47,2.71,147,271,6,8,2,axis_grid,diameter_cover:2x4
 1.47,2.72,147,272,6,9,3,axis_grid,center_bound
 1.47,2.73,147,273,6,9,3,axis_grid,center_bound
 1.47,2.74,147,274,6,9,3,axis_grid,center_bound
@@ -74781,7 +74781,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.49,1.30,149,130,4,4,0,axis_grid,"subadditive_x:74+75,130"
 1.49,1.31,149,131,4,4,0,axis_grid,"subadditive_x:74+75,131"
 1.49,1.32,149,132,4,4,0,axis_grid,"subadditive_x:74+75,132"
-1.49,1.33,149,133,4,5,1,axis_grid,center_bound
+1.49,1.33,149,133,4,4,0,axis_grid,diameter_cover:2x2
 1.49,1.34,149,134,4,5,1,axis_grid,center_bound
 1.49,1.35,149,135,4,5,1,axis_grid,center_bound
 1.49,1.36,149,136,4,5,1,axis_grid,center_bound
@@ -74847,8 +74847,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.49,1.96,149,196,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:74+75,196"
 1.49,1.97,149,197,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:74+75,197"
 1.49,1.98,149,198,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:74+75,198"
-1.49,1.99,149,199,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
-1.49,2.00,149,200,6,7,1,axis_grid,center_bound
+1.49,1.99,149,199,5,6,1,"lattice_average:D=2,w=(1,1)",diameter_cover:2x3
+1.49,2.00,149,200,6,6,0,axis_grid,diameter_cover:2x3
 1.49,2.01,149,201,6,7,1,axis_grid,center_bound
 1.49,2.02,149,202,6,7,1,axis_grid,center_bound
 1.49,2.03,149,203,6,7,1,axis_grid,center_bound
@@ -74913,8 +74913,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.49,2.62,149,262,6,8,2,axis_grid,"subadditive_x:74+75,262"
 1.49,2.63,149,263,6,8,2,axis_grid,"subadditive_x:74+75,263"
 1.49,2.64,149,264,6,8,2,axis_grid,"subadditive_x:74+75,264"
-1.49,2.65,149,265,6,9,3,axis_grid,center_bound
-1.49,2.66,149,266,6,9,3,axis_grid,center_bound
+1.49,2.65,149,265,6,8,2,axis_grid,diameter_cover:2x4
+1.49,2.66,149,266,6,8,2,axis_grid,diameter_cover:2x4
 1.49,2.67,149,267,6,9,3,axis_grid,center_bound
 1.49,2.68,149,268,6,9,3,axis_grid,center_bound
 1.49,2.69,149,269,6,9,3,axis_grid,center_bound
@@ -75781,7 +75781,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.51,1.28,151,128,4,4,0,axis_grid,"subadditive_x:75+76,128"
 1.51,1.29,151,129,4,4,0,axis_grid,subadditive_y:64+*
 1.51,1.30,151,130,4,4,0,axis_grid,subadditive_y:65+*
-1.51,1.31,151,131,4,5,1,axis_grid,center_bound
+1.51,1.31,151,131,4,4,0,axis_grid,diameter_cover:2x2
 1.51,1.32,151,132,4,5,1,axis_grid,center_bound
 1.51,1.33,151,133,4,5,1,axis_grid,center_bound
 1.51,1.34,151,134,4,5,1,axis_grid,center_bound
@@ -75846,7 +75846,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.51,1.93,151,193,5,6,1,"lattice_average:D=2,w=(1,1)",subadditive_y:65+*
 1.51,1.94,151,194,5,6,1,"lattice_average:D=2,w=(1,1)",subadditive_y:65+*
 1.51,1.95,151,195,5,6,1,"lattice_average:D=2,w=(1,1)",subadditive_y:130+*
-1.51,1.96,151,196,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
+1.51,1.96,151,196,5,6,1,"lattice_average:D=2,w=(1,1)",diameter_cover:2x3
 1.51,1.97,151,197,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
 1.51,1.98,151,198,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
 1.51,1.99,151,199,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
@@ -75911,8 +75911,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.51,2.58,151,258,6,8,2,axis_grid,center_bound
 1.51,2.59,151,259,6,8,2,axis_grid,subadditive_y:129+*
 1.51,2.60,151,260,6,8,2,axis_grid,subadditive_y:130+*
-1.51,2.61,151,261,6,9,3,axis_grid,center_bound
-1.51,2.62,151,262,6,9,3,axis_grid,center_bound
+1.51,2.61,151,261,6,8,2,axis_grid,diameter_cover:2x4
+1.51,2.62,151,262,6,8,2,axis_grid,diameter_cover:2x4
 1.51,2.63,151,263,6,9,3,axis_grid,center_bound
 1.51,2.64,151,264,6,9,3,axis_grid,center_bound
 1.51,2.65,151,265,6,9,3,axis_grid,center_bound
@@ -76845,7 +76845,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.53,1.90,153,190,5,6,1,"lattice_average:D=2,w=(1,1)",subadditive_y:64+*
 1.53,1.91,153,191,5,6,1,"lattice_average:D=2,w=(1,1)",subadditive_y:64+*
 1.53,1.92,153,192,5,6,1,"lattice_average:D=2,w=(1,1)",subadditive_y:128+*
-1.53,1.93,153,193,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
+1.53,1.93,153,193,5,6,1,"lattice_average:D=2,w=(1,1)",diameter_cover:2x3
 1.53,1.94,153,194,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
 1.53,1.95,153,195,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
 1.53,1.96,153,196,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
@@ -76909,7 +76909,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.53,2.54,153,254,6,8,2,axis_grid,center_bound
 1.53,2.55,153,255,6,8,2,axis_grid,center_bound
 1.53,2.56,153,256,6,8,2,axis_grid,subadditive_y:128+*
-1.53,2.57,153,257,6,9,3,axis_grid,center_bound
+1.53,2.57,153,257,6,8,2,axis_grid,diameter_cover:2x4
 1.53,2.58,153,258,6,9,3,axis_grid,center_bound
 1.53,2.59,153,259,6,9,3,axis_grid,center_bound
 1.53,2.60,153,260,6,9,3,axis_grid,center_bound
@@ -96845,7 +96845,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.93,1.50,193,150,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:61+132,150"
 1.93,1.51,193,151,5,6,1,"lattice_average:D=2,w=(1,1)",subadditive_x:64+*
 1.93,1.52,193,152,5,6,1,"lattice_average:D=2,w=(1,1)",subadditive_x:64+*
-1.93,1.53,193,153,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
+1.93,1.53,193,153,5,6,1,"lattice_average:D=2,w=(1,1)",diameter_cover:3x2
 1.93,1.54,193,154,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
 1.93,1.55,193,155,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
 1.93,1.56,193,156,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
@@ -98346,7 +98346,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.96,1.48,196,148,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:62+134,148"
 1.96,1.49,196,149,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:64+132,149"
 1.96,1.50,196,150,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:64+132,150"
-1.96,1.51,196,151,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
+1.96,1.51,196,151,5,6,1,"lattice_average:D=2,w=(1,1)",diameter_cover:3x2
 1.96,1.52,196,152,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
 1.96,1.53,196,153,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
 1.96,1.54,196,154,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
@@ -99847,7 +99847,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.99,1.46,199,146,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:63+136,146"
 1.99,1.47,199,147,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:65+134,147"
 1.99,1.48,199,148,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:65+134,148"
-1.99,1.49,199,149,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
+1.99,1.49,199,149,5,6,1,"lattice_average:D=2,w=(1,1)",diameter_cover:3x2
 1.99,1.50,199,150,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
 1.99,1.51,199,151,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
 1.99,1.52,199,152,5,7,2,"lattice_average:D=2,w=(1,1)",center_bound
@@ -100348,7 +100348,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.00,1.46,200,146,6,6,0,axis_grid,"subadditive_x:64+136,146"
 2.00,1.47,200,147,6,6,0,axis_grid,"subadditive_x:66+134,147"
 2.00,1.48,200,148,6,6,0,axis_grid,"subadditive_x:66+134,148"
-2.00,1.49,200,149,6,7,1,axis_grid,center_bound
+2.00,1.49,200,149,6,6,0,axis_grid,diameter_cover:3x2
 2.00,1.50,200,150,6,7,1,axis_grid,center_bound
 2.00,1.51,200,151,6,7,1,axis_grid,center_bound
 2.00,1.52,200,152,6,7,1,axis_grid,center_bound
@@ -101348,7 +101348,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.02,1.44,202,144,6,6,0,axis_grid,"subadditive_x:64+138,144"
 2.02,1.45,202,145,6,6,0,axis_grid,"subadditive_x:66+136,145"
 2.02,1.46,202,146,6,6,0,axis_grid,"subadditive_x:66+136,146"
-2.02,1.47,202,147,6,7,1,axis_grid,center_bound
+2.02,1.47,202,147,6,6,0,axis_grid,diameter_cover:3x2
 2.02,1.48,202,148,6,7,1,axis_grid,center_bound
 2.02,1.49,202,149,6,7,1,axis_grid,center_bound
 2.02,1.50,202,150,6,7,1,axis_grid,center_bound
@@ -101849,7 +101849,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.03,1.44,203,144,6,6,0,axis_grid,"subadditive_x:65+138,144"
 2.03,1.45,203,145,6,6,0,axis_grid,"subadditive_x:67+136,145"
 2.03,1.46,203,146,6,6,0,axis_grid,"subadditive_x:67+136,146"
-2.03,1.47,203,147,6,7,1,axis_grid,center_bound
+2.03,1.47,203,147,6,6,0,axis_grid,diameter_cover:3x2
 2.03,1.48,203,148,6,7,1,axis_grid,center_bound
 2.03,1.49,203,149,6,7,1,axis_grid,center_bound
 2.03,1.50,203,150,6,7,1,axis_grid,center_bound
@@ -103350,7 +103350,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.06,1.42,206,142,6,6,0,axis_grid,"subadditive_x:66+140,142"
 2.06,1.43,206,143,6,6,0,axis_grid,"subadditive_x:68+138,143"
 2.06,1.44,206,144,6,6,0,axis_grid,"subadditive_x:68+138,144"
-2.06,1.45,206,145,6,7,1,axis_grid,center_bound
+2.06,1.45,206,145,6,6,0,axis_grid,diameter_cover:3x2
 2.06,1.46,206,146,6,7,1,axis_grid,center_bound
 2.06,1.47,206,147,6,7,1,axis_grid,center_bound
 2.06,1.48,206,148,6,7,1,axis_grid,center_bound
@@ -104851,7 +104851,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.09,1.40,209,140,6,6,0,axis_grid,"subadditive_x:67+142,140"
 2.09,1.41,209,141,6,6,0,axis_grid,"subadditive_x:69+140,141"
 2.09,1.42,209,142,6,6,0,axis_grid,"subadditive_x:69+140,142"
-2.09,1.43,209,143,6,7,1,axis_grid,center_bound
+2.09,1.43,209,143,6,6,0,axis_grid,diameter_cover:3x2
 2.09,1.44,209,144,6,7,1,axis_grid,center_bound
 2.09,1.45,209,145,6,7,1,axis_grid,center_bound
 2.09,1.46,209,146,6,7,1,axis_grid,center_bound
@@ -106352,7 +106352,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.12,1.38,212,138,6,6,0,axis_grid,"subadditive_x:68+144,138"
 2.12,1.39,212,139,6,6,0,axis_grid,"subadditive_x:70+142,139"
 2.12,1.40,212,140,6,6,0,axis_grid,"subadditive_x:70+142,140"
-2.12,1.41,212,141,6,7,1,axis_grid,center_bound
+2.12,1.41,212,141,6,6,0,axis_grid,diameter_cover:3x2
 2.12,1.42,212,142,6,7,1,axis_grid,center_bound
 2.12,1.43,212,143,6,7,1,axis_grid,center_bound
 2.12,1.44,212,144,6,7,1,axis_grid,center_bound
@@ -107853,7 +107853,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.15,1.36,215,136,6,6,0,axis_grid,"subadditive_x:69+146,136"
 2.15,1.37,215,137,6,6,0,axis_grid,"subadditive_x:71+144,137"
 2.15,1.38,215,138,6,6,0,axis_grid,"subadditive_x:71+144,138"
-2.15,1.39,215,139,6,7,1,axis_grid,center_bound
+2.15,1.39,215,139,6,6,0,axis_grid,diameter_cover:3x2
 2.15,1.40,215,140,6,7,1,axis_grid,center_bound
 2.15,1.41,215,141,6,7,1,axis_grid,center_bound
 2.15,1.42,215,142,6,7,1,axis_grid,center_bound
@@ -109354,7 +109354,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.18,1.34,218,134,6,6,0,axis_grid,"subadditive_x:70+148,134"
 2.18,1.35,218,135,6,6,0,axis_grid,"subadditive_x:72+146,135"
 2.18,1.36,218,136,6,6,0,axis_grid,"subadditive_x:72+146,136"
-2.18,1.37,218,137,6,7,1,axis_grid,center_bound
+2.18,1.37,218,137,6,6,0,axis_grid,diameter_cover:3x2
 2.18,1.38,218,138,6,7,1,axis_grid,center_bound
 2.18,1.39,218,139,6,7,1,axis_grid,center_bound
 2.18,1.40,218,140,6,7,1,axis_grid,center_bound
@@ -110354,7 +110354,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.20,1.32,220,132,6,6,0,axis_grid,"subadditive_x:70+150,132"
 2.20,1.33,220,133,6,6,0,axis_grid,"subadditive_x:72+148,133"
 2.20,1.34,220,134,6,6,0,axis_grid,"subadditive_x:72+148,134"
-2.20,1.35,220,135,6,7,1,axis_grid,center_bound
+2.20,1.35,220,135,6,6,0,axis_grid,diameter_cover:3x2
 2.20,1.36,220,136,6,7,1,axis_grid,center_bound
 2.20,1.37,220,137,6,7,1,axis_grid,center_bound
 2.20,1.38,220,138,6,7,1,axis_grid,center_bound
@@ -110855,7 +110855,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.21,1.32,221,132,6,6,0,axis_grid,"subadditive_x:71+150,132"
 2.21,1.33,221,133,6,6,0,axis_grid,"subadditive_x:73+148,133"
 2.21,1.34,221,134,6,6,0,axis_grid,"subadditive_x:73+148,134"
-2.21,1.35,221,135,6,7,1,axis_grid,center_bound
+2.21,1.35,221,135,6,6,0,axis_grid,diameter_cover:3x2
 2.21,1.36,221,136,6,7,1,axis_grid,center_bound
 2.21,1.37,221,137,6,7,1,axis_grid,center_bound
 2.21,1.38,221,138,6,7,1,axis_grid,center_bound
@@ -111855,7 +111855,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.23,1.30,223,130,6,6,0,axis_grid,"subadditive_x:73+150,130"
 2.23,1.31,223,131,6,6,0,axis_grid,"subadditive_x:73+150,131"
 2.23,1.32,223,132,6,6,0,axis_grid,"subadditive_x:73+150,132"
-2.23,1.33,223,133,6,7,1,axis_grid,center_bound
+2.23,1.33,223,133,6,6,0,axis_grid,diameter_cover:3x2
 2.23,1.34,223,134,6,7,1,axis_grid,center_bound
 2.23,1.35,223,135,6,7,1,axis_grid,center_bound
 2.23,1.36,223,136,6,7,1,axis_grid,center_bound
@@ -112356,7 +112356,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.24,1.30,224,130,6,6,0,axis_grid,"subadditive_x:74+150,130"
 2.24,1.31,224,131,6,6,0,axis_grid,"subadditive_x:74+150,131"
 2.24,1.32,224,132,6,6,0,axis_grid,"subadditive_x:74+150,132"
-2.24,1.33,224,133,6,7,1,axis_grid,center_bound
+2.24,1.33,224,133,6,6,0,axis_grid,diameter_cover:3x2
 2.24,1.34,224,134,6,7,1,axis_grid,center_bound
 2.24,1.35,224,135,6,7,1,axis_grid,center_bound
 2.24,1.36,224,136,6,7,1,axis_grid,center_bound
@@ -113356,7 +113356,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.26,1.28,226,128,6,6,0,axis_grid,"subadditive_x:74+152,128"
 2.26,1.29,226,129,6,6,0,axis_grid,subadditive_x:75+*
 2.26,1.30,226,130,6,6,0,axis_grid,subadditive_x:75+*
-2.26,1.31,226,131,6,7,1,axis_grid,center_bound
+2.26,1.31,226,131,6,6,0,axis_grid,diameter_cover:3x2
 2.26,1.32,226,132,6,7,1,axis_grid,center_bound
 2.26,1.33,226,133,6,7,1,axis_grid,center_bound
 2.26,1.34,226,134,6,7,1,axis_grid,center_bound
@@ -114857,7 +114857,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.29,1.26,229,126,6,6,0,axis_grid,"subadditive_x:75+154,126"
 2.29,1.27,229,127,6,6,0,axis_grid,subadditive_x:76+*
 2.29,1.28,229,128,6,6,0,axis_grid,subadditive_x:76+*
-2.29,1.29,229,129,6,7,1,axis_grid,center_bound
+2.29,1.29,229,129,6,6,0,axis_grid,diameter_cover:3x2
 2.29,1.30,229,130,6,7,1,axis_grid,center_bound
 2.29,1.31,229,131,6,7,1,axis_grid,center_bound
 2.29,1.32,229,132,6,7,1,axis_grid,center_bound
@@ -128909,7 +128909,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.57,1.50,257,150,6,8,2,axis_grid,center_bound
 2.57,1.51,257,151,6,8,2,axis_grid,center_bound
 2.57,1.52,257,152,6,8,2,axis_grid,center_bound
-2.57,1.53,257,153,6,9,3,axis_grid,center_bound
+2.57,1.53,257,153,6,8,2,axis_grid,diameter_cover:4x2
 2.57,1.54,257,154,6,9,3,axis_grid,center_bound
 2.57,1.55,257,155,6,9,3,axis_grid,center_bound
 2.57,1.56,257,156,6,9,3,axis_grid,center_bound
@@ -130911,7 +130911,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.61,1.48,261,148,6,8,2,axis_grid,center_bound
 2.61,1.49,261,149,6,8,2,axis_grid,center_bound
 2.61,1.50,261,150,6,8,2,axis_grid,"subadditive_x:63+198,150"
-2.61,1.51,261,151,6,9,3,axis_grid,center_bound
+2.61,1.51,261,151,6,8,2,axis_grid,diameter_cover:4x2
 2.61,1.52,261,152,6,9,3,axis_grid,center_bound
 2.61,1.53,261,153,6,9,3,axis_grid,center_bound
 2.61,1.54,261,154,6,9,3,axis_grid,center_bound
@@ -131412,7 +131412,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.62,1.48,262,148,6,8,2,axis_grid,center_bound
 2.62,1.49,262,149,6,8,2,axis_grid,"subadditive_x:64+198,149"
 2.62,1.50,262,150,6,8,2,axis_grid,"subadditive_x:64+198,150"
-2.62,1.51,262,151,6,9,3,axis_grid,center_bound
+2.62,1.51,262,151,6,8,2,axis_grid,diameter_cover:4x2
 2.62,1.52,262,152,6,9,3,axis_grid,center_bound
 2.62,1.53,262,153,6,9,3,axis_grid,center_bound
 2.62,1.54,262,154,6,9,3,axis_grid,center_bound
@@ -132913,7 +132913,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.65,1.46,265,146,6,8,2,axis_grid,center_bound
 2.65,1.47,265,147,6,8,2,axis_grid,"subadditive_x:64+201,147"
 2.65,1.48,265,148,6,8,2,axis_grid,"subadditive_x:64+201,148"
-2.65,1.49,265,149,6,9,3,axis_grid,center_bound
+2.65,1.49,265,149,6,8,2,axis_grid,diameter_cover:4x2
 2.65,1.50,265,150,6,9,3,axis_grid,center_bound
 2.65,1.51,265,151,6,9,3,axis_grid,center_bound
 2.65,1.52,265,152,6,9,3,axis_grid,center_bound
@@ -133414,7 +133414,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.66,1.46,266,146,6,8,2,axis_grid,"subadditive_x:62+204,146"
 2.66,1.47,266,147,6,8,2,axis_grid,"subadditive_x:65+201,147"
 2.66,1.48,266,148,6,8,2,axis_grid,"subadditive_x:65+201,148"
-2.66,1.49,266,149,6,9,3,axis_grid,center_bound
+2.66,1.49,266,149,6,8,2,axis_grid,diameter_cover:4x2
 2.66,1.50,266,150,6,9,3,axis_grid,center_bound
 2.66,1.51,266,151,6,9,3,axis_grid,center_bound
 2.66,1.52,266,152,6,9,3,axis_grid,center_bound
@@ -135416,7 +135416,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.70,1.44,270,144,6,8,2,axis_grid,"subadditive_x:63+207,144"
 2.70,1.45,270,145,6,8,2,axis_grid,"subadditive_x:66+204,145"
 2.70,1.46,270,146,6,8,2,axis_grid,"subadditive_x:66+204,146"
-2.70,1.47,270,147,6,9,3,axis_grid,center_bound
+2.70,1.47,270,147,6,8,2,axis_grid,diameter_cover:4x2
 2.70,1.48,270,148,6,9,3,axis_grid,center_bound
 2.70,1.49,270,149,6,9,3,axis_grid,center_bound
 2.70,1.50,270,150,6,9,3,axis_grid,center_bound
@@ -135917,7 +135917,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.71,1.44,271,144,6,8,2,axis_grid,"subadditive_x:64+207,144"
 2.71,1.45,271,145,6,8,2,axis_grid,"subadditive_x:67+204,145"
 2.71,1.46,271,146,6,8,2,axis_grid,"subadditive_x:67+204,146"
-2.71,1.47,271,147,6,9,3,axis_grid,center_bound
+2.71,1.47,271,147,6,8,2,axis_grid,diameter_cover:4x2
 2.71,1.48,271,148,6,9,3,axis_grid,center_bound
 2.71,1.49,271,149,6,9,3,axis_grid,center_bound
 2.71,1.50,271,150,6,9,3,axis_grid,center_bound
@@ -137418,7 +137418,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.74,1.42,274,142,6,8,2,axis_grid,"subadditive_x:64+210,142"
 2.74,1.43,274,143,6,8,2,axis_grid,"subadditive_x:67+207,143"
 2.74,1.44,274,144,6,8,2,axis_grid,"subadditive_x:67+207,144"
-2.74,1.45,274,145,6,9,3,axis_grid,center_bound
+2.74,1.45,274,145,6,8,2,axis_grid,diameter_cover:4x2
 2.74,1.46,274,146,6,9,3,axis_grid,center_bound
 2.74,1.47,274,147,6,9,3,axis_grid,center_bound
 2.74,1.48,274,148,6,9,3,axis_grid,center_bound
@@ -137919,7 +137919,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.75,1.42,275,142,6,8,2,axis_grid,"subadditive_x:65+210,142"
 2.75,1.43,275,143,6,8,2,axis_grid,"subadditive_x:68+207,143"
 2.75,1.44,275,144,6,8,2,axis_grid,"subadditive_x:68+207,144"
-2.75,1.45,275,145,6,9,3,axis_grid,center_bound
+2.75,1.45,275,145,6,8,2,axis_grid,diameter_cover:4x2
 2.75,1.46,275,146,6,9,3,axis_grid,center_bound
 2.75,1.47,275,147,6,9,3,axis_grid,center_bound
 2.75,1.48,275,148,6,9,3,axis_grid,center_bound
@@ -139420,7 +139420,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.78,1.40,278,140,6,8,2,axis_grid,"subadditive_x:65+213,140"
 2.78,1.41,278,141,6,8,2,axis_grid,"subadditive_x:68+210,141"
 2.78,1.42,278,142,6,8,2,axis_grid,"subadditive_x:68+210,142"
-2.78,1.43,278,143,6,9,3,axis_grid,center_bound
+2.78,1.43,278,143,6,8,2,axis_grid,diameter_cover:4x2
 2.78,1.44,278,144,6,9,3,axis_grid,center_bound
 2.78,1.45,278,145,6,9,3,axis_grid,center_bound
 2.78,1.46,278,146,6,9,3,axis_grid,center_bound
@@ -139921,7 +139921,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.79,1.40,279,140,6,8,2,axis_grid,"subadditive_x:66+213,140"
 2.79,1.41,279,141,6,8,2,axis_grid,"subadditive_x:69+210,141"
 2.79,1.42,279,142,6,8,2,axis_grid,"subadditive_x:69+210,142"
-2.79,1.43,279,143,6,9,3,axis_grid,center_bound
+2.79,1.43,279,143,6,8,2,axis_grid,diameter_cover:4x2
 2.79,1.44,279,144,6,9,3,axis_grid,center_bound
 2.79,1.45,279,145,6,9,3,axis_grid,center_bound
 2.79,1.46,279,146,6,9,3,axis_grid,center_bound
@@ -141422,7 +141422,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.82,1.38,282,138,7,8,1,monotone_lower,"subadditive_x:66+216,138"
 2.82,1.39,282,139,7,8,1,monotone_lower,"subadditive_x:69+213,139"
 2.82,1.40,282,140,7,8,1,monotone_lower,"subadditive_x:69+213,140"
-2.82,1.41,282,141,7,9,2,monotone_lower,center_bound
+2.82,1.41,282,141,7,8,1,monotone_lower,diameter_cover:4x2
 2.82,1.42,282,142,7,9,2,monotone_lower,center_bound
 2.82,1.43,282,143,7,9,2,monotone_lower,center_bound
 2.82,1.44,282,144,7,9,2,monotone_lower,center_bound
@@ -141923,7 +141923,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.83,1.38,283,138,7,8,1,monotone_lower,"subadditive_x:67+216,138"
 2.83,1.39,283,139,7,8,1,monotone_lower,"subadditive_x:70+213,139"
 2.83,1.40,283,140,7,8,1,monotone_lower,"subadditive_x:70+213,140"
-2.83,1.41,283,141,7,9,2,monotone_lower,center_bound
+2.83,1.41,283,141,7,8,1,monotone_lower,diameter_cover:4x2
 2.83,1.42,283,142,8,9,1,"lattice_average:D=2,w=(1,1)",center_bound
 2.83,1.43,283,143,8,9,1,"lattice_average:D=2,w=(1,1)",center_bound
 2.83,1.44,283,144,8,9,1,"lattice_average:D=2,w=(1,1)",center_bound
@@ -143424,7 +143424,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.86,1.36,286,136,7,8,1,monotone_lower,"subadditive_x:67+219,136"
 2.86,1.37,286,137,7,8,1,monotone_lower,"subadditive_x:70+216,137"
 2.86,1.38,286,138,7,8,1,monotone_lower,"subadditive_x:70+216,138"
-2.86,1.39,286,139,7,9,2,monotone_lower,center_bound
+2.86,1.39,286,139,7,8,1,monotone_lower,diameter_cover:4x2
 2.86,1.40,286,140,7,9,2,monotone_lower,center_bound
 2.86,1.41,286,141,7,9,2,monotone_lower,center_bound
 2.86,1.42,286,142,8,9,1,"lattice_average:D=2,w=(1,1)",center_bound
@@ -143925,7 +143925,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.87,1.36,287,136,7,8,1,monotone_lower,"subadditive_x:68+219,136"
 2.87,1.37,287,137,7,8,1,monotone_lower,"subadditive_x:71+216,137"
 2.87,1.38,287,138,7,8,1,monotone_lower,"subadditive_x:71+216,138"
-2.87,1.39,287,139,7,9,2,monotone_lower,center_bound
+2.87,1.39,287,139,7,8,1,monotone_lower,diameter_cover:4x2
 2.87,1.40,287,140,7,9,2,monotone_lower,center_bound
 2.87,1.41,287,141,7,9,2,monotone_lower,center_bound
 2.87,1.42,287,142,8,9,1,"lattice_average:D=2,w=(1,1)",center_bound
@@ -145426,7 +145426,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.90,1.34,290,134,7,8,1,monotone_lower,"subadditive_x:68+222,134"
 2.90,1.35,290,135,7,8,1,monotone_lower,"subadditive_x:71+219,135"
 2.90,1.36,290,136,7,8,1,monotone_lower,"subadditive_x:71+219,136"
-2.90,1.37,290,137,7,9,2,monotone_lower,center_bound
+2.90,1.37,290,137,7,8,1,monotone_lower,diameter_cover:4x2
 2.90,1.38,290,138,7,9,2,monotone_lower,center_bound
 2.90,1.39,290,139,7,9,2,monotone_lower,center_bound
 2.90,1.40,290,140,7,9,2,monotone_lower,center_bound
@@ -145927,7 +145927,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.91,1.34,291,134,7,8,1,monotone_lower,"subadditive_x:69+222,134"
 2.91,1.35,291,135,7,8,1,monotone_lower,"subadditive_x:72+219,135"
 2.91,1.36,291,136,7,8,1,monotone_lower,"subadditive_x:72+219,136"
-2.91,1.37,291,137,7,9,2,monotone_lower,center_bound
+2.91,1.37,291,137,7,8,1,monotone_lower,diameter_cover:4x2
 2.91,1.38,291,138,7,9,2,monotone_lower,center_bound
 2.91,1.39,291,139,7,9,2,monotone_lower,center_bound
 2.91,1.40,291,140,7,9,2,monotone_lower,center_bound
@@ -147428,7 +147428,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.94,1.32,294,132,7,8,1,monotone_lower,"subadditive_x:69+225,132"
 2.94,1.33,294,133,7,8,1,monotone_lower,"subadditive_x:72+222,133"
 2.94,1.34,294,134,7,8,1,monotone_lower,"subadditive_x:72+222,134"
-2.94,1.35,294,135,7,9,2,monotone_lower,center_bound
+2.94,1.35,294,135,7,8,1,monotone_lower,diameter_cover:4x2
 2.94,1.36,294,136,7,9,2,monotone_lower,center_bound
 2.94,1.37,294,137,7,9,2,monotone_lower,center_bound
 2.94,1.38,294,138,7,9,2,monotone_lower,center_bound
@@ -147929,7 +147929,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.95,1.32,295,132,7,8,1,monotone_lower,"subadditive_x:70+225,132"
 2.95,1.33,295,133,7,8,1,monotone_lower,"subadditive_x:73+222,133"
 2.95,1.34,295,134,7,8,1,monotone_lower,"subadditive_x:73+222,134"
-2.95,1.35,295,135,7,9,2,monotone_lower,center_bound
+2.95,1.35,295,135,7,8,1,monotone_lower,diameter_cover:4x2
 2.95,1.36,295,136,7,9,2,monotone_lower,center_bound
 2.95,1.37,295,137,7,9,2,monotone_lower,center_bound
 2.95,1.38,295,138,7,9,2,monotone_lower,center_bound
@@ -148929,7 +148929,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.97,1.30,297,130,7,8,1,monotone_lower,"subadditive_x:72+225,130"
 2.97,1.31,297,131,7,8,1,monotone_lower,"subadditive_x:72+225,131"
 2.97,1.32,297,132,7,8,1,monotone_lower,"subadditive_x:72+225,132"
-2.97,1.33,297,133,7,9,2,monotone_lower,center_bound
+2.97,1.33,297,133,7,8,1,monotone_lower,diameter_cover:4x2
 2.97,1.34,297,134,7,9,2,monotone_lower,center_bound
 2.97,1.35,297,135,7,9,2,monotone_lower,center_bound
 2.97,1.36,297,136,7,9,2,monotone_lower,center_bound
@@ -149430,7 +149430,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.98,1.30,298,130,7,8,1,monotone_lower,"subadditive_x:73+225,130"
 2.98,1.31,298,131,7,8,1,monotone_lower,"subadditive_x:73+225,131"
 2.98,1.32,298,132,7,8,1,monotone_lower,"subadditive_x:73+225,132"
-2.98,1.33,298,133,7,9,2,monotone_lower,center_bound
+2.98,1.33,298,133,7,8,1,monotone_lower,diameter_cover:4x2
 2.98,1.34,298,134,7,9,2,monotone_lower,center_bound
 2.98,1.35,298,135,7,9,2,monotone_lower,center_bound
 2.98,1.36,298,136,7,9,2,monotone_lower,center_bound
@@ -150931,7 +150931,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.01,1.28,301,128,8,8,0,axis_grid,"subadditive_x:73+228,128"
 3.01,1.29,301,129,8,8,0,axis_grid,subadditive_x:76+*
 3.01,1.30,301,130,8,8,0,axis_grid,subadditive_x:150+*
-3.01,1.31,301,131,8,9,1,axis_grid,center_bound
+3.01,1.31,301,131,8,8,0,axis_grid,diameter_cover:4x2
 3.01,1.32,301,132,8,9,1,axis_grid,center_bound
 3.01,1.33,301,133,8,9,1,axis_grid,center_bound
 3.01,1.34,301,134,8,9,1,axis_grid,center_bound
@@ -151432,7 +151432,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.02,1.28,302,128,8,8,0,axis_grid,"subadditive_x:74+228,128"
 3.02,1.29,302,129,8,8,0,axis_grid,subadditive_x:76+*
 3.02,1.30,302,130,8,8,0,axis_grid,subadditive_x:151+*
-3.02,1.31,302,131,8,9,1,axis_grid,center_bound
+3.02,1.31,302,131,8,8,0,axis_grid,diameter_cover:4x2
 3.02,1.32,302,132,8,9,1,axis_grid,center_bound
 3.02,1.33,302,133,8,9,1,axis_grid,center_bound
 3.02,1.34,302,134,8,9,1,axis_grid,center_bound
@@ -152933,7 +152933,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.05,1.26,305,126,8,8,0,axis_grid,"subadditive_x:74+231,126"
 3.05,1.27,305,127,8,8,0,axis_grid,subadditive_x:77+*
 3.05,1.28,305,128,8,8,0,axis_grid,subadditive_x:152+*
-3.05,1.29,305,129,8,9,1,axis_grid,center_bound
+3.05,1.29,305,129,8,8,0,axis_grid,diameter_cover:4x2
 3.05,1.30,305,130,8,9,1,axis_grid,center_bound
 3.05,1.31,305,131,8,9,1,axis_grid,center_bound
 3.05,1.32,305,132,8,9,1,axis_grid,center_bound
@@ -187005,7 +187005,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.73,1.30,373,130,8,10,2,axis_grid,center_bound
 3.73,1.31,373,131,8,10,2,axis_grid,center_bound
 3.73,1.32,373,132,8,10,2,axis_grid,center_bound
-3.73,1.33,373,133,8,11,3,axis_grid,center_bound
+3.73,1.33,373,133,8,10,2,axis_grid,diameter_cover:5x2
 3.73,1.34,373,134,8,11,3,axis_grid,center_bound
 3.73,1.35,373,135,8,11,3,axis_grid,center_bound
 3.73,1.36,373,136,8,11,3,axis_grid,center_bound
@@ -189007,7 +189007,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.77,1.28,377,128,8,10,2,axis_grid,center_bound
 3.77,1.29,377,129,8,10,2,axis_grid,center_bound
 3.77,1.30,377,130,8,10,2,axis_grid,center_bound
-3.77,1.31,377,131,8,11,3,axis_grid,center_bound
+3.77,1.31,377,131,8,10,2,axis_grid,diameter_cover:5x2
 3.77,1.32,377,132,8,11,3,axis_grid,center_bound
 3.77,1.33,377,133,8,11,3,axis_grid,center_bound
 3.77,1.34,377,134,8,11,3,axis_grid,center_bound
@@ -191009,7 +191009,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.81,1.26,381,126,8,10,2,axis_grid,center_bound
 3.81,1.27,381,127,8,10,2,axis_grid,center_bound
 3.81,1.28,381,128,8,10,2,axis_grid,center_bound
-3.81,1.29,381,129,8,11,3,axis_grid,center_bound
+3.81,1.29,381,129,8,10,2,axis_grid,diameter_cover:5x2
 3.81,1.30,381,130,8,11,3,axis_grid,center_bound
 3.81,1.31,381,131,8,11,3,axis_grid,center_bound
 3.81,1.32,381,132,8,11,3,axis_grid,center_bound
@@ -191510,7 +191510,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.82,1.26,382,126,8,10,2,axis_grid,center_bound
 3.82,1.27,382,127,8,10,2,axis_grid,center_bound
 3.82,1.28,382,128,8,10,2,axis_grid,center_bound
-3.82,1.29,382,129,8,11,3,axis_grid,center_bound
+3.82,1.29,382,129,8,10,2,axis_grid,diameter_cover:5x2
 3.82,1.30,382,130,9,11,2,witness_subset:3.95x4.86-n22-tight.cert.json,center_bound
 3.82,1.31,382,131,9,11,2,monotone_lower,center_bound
 3.82,1.32,382,132,9,11,2,monotone_lower,center_bound

@@ -95,6 +95,9 @@ complete map on the `0.01` grid as the first concrete target.
     ordered-strip rule proves
     `N_max(w,h) <= floor(h / sqrt(1 - w^2)) + 1` for `w < 1`; stronger
     arguments need to use more than adjacent vertical gaps.
+12. Improve diameter-cover upper bounds.  The current atlas only tries small
+    rectangular grids of diameter-`< 1` cells; triangular, staggered, or
+    adaptive covers may close additional small-rectangle cells.
 
 ## Verification Commands
 

@@ -796,6 +796,15 @@ center-bound theorem gives
 \[
   U(a,b)\leq \floor{(a+1)(b+1)}.
 \]
+The atlas also uses a diameter-cover bound.  If \(\rect{a}{b}\) is covered by
+\(m n\) subrectangles of side lengths \(a/m\) and \(b/n\), and each such
+subrectangle has diameter less than \(1\), then each subrectangle contains at
+most one center.  Thus
+\[
+  \left(\frac{a}{m}\right)^2+\left(\frac{b}{n}\right)^2<1
+  \quad\Longrightarrow\quad
+  \Nmax(a,b)\leq mn.
+\]
 The distance-between-centers lemma gives the diameter obstruction
 \[
   a^2+b^2<1 \quad\Longrightarrow\quad \Nmax(a,b)=1,

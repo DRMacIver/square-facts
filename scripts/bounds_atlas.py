@@ -5,11 +5,12 @@ The atlas is a snapshot of rigorous bounds, not a claim of optimality.  This
 script computes the currently implemented bound families and merges them into a
 persistent CSV, preserving any stronger lower or upper bounds already present.
 
-Upper bounds come from the center-bound theorem, the diameter obstruction for
-two centers, three-square thin-rectangle and area-diameter obstructions, and
-subadditivity propagation.  Lower bounds come from explicit constructions: the
-integer grid, two opposite-corner centers, rotated lattice average bounds with
-D <= d_max, and exact sampled-lattice coset counts with D <= exact_d_max.
+Upper bounds come from the center-bound theorem, diameter-cover obstructions,
+three-square thin-rectangle and area-diameter obstructions, ordered-strip
+bounds, and subadditivity propagation.  Lower bounds come from explicit
+constructions: the integer grid, two opposite-corner centers, rotated lattice
+average bounds with D <= d_max, and exact sampled-lattice coset counts with
+D <= exact_d_max.
 """
 
 from __future__ import annotations
@@ -110,9 +111,28 @@ def floor_div_sqrt(numerator: int, denominator: int) -> int:
     return value
 
 
+def diameter_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None:
+    best: tuple[int, int, int] | None = None
+    for m in range(1, 10):
+        for n in range(1, 10):
+            pieces = m * n
+            if best is not None and pieces >= best[0]:
+                continue
+            if i * i * n * n + j * j * m * m < scale * scale * m * m * n * n:
+                best = (pieces, m, n)
+    if best is None:
+        return None
+    pieces, m, n = best
+    return pieces, f"diameter_cover:{m}x{n}"
+
+
 def upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
     upper = center_bound_upper(i, j, scale)
     source = "center_bound"
+
+    cover = diameter_cover_bound(i, j, scale)
+    if cover is not None and cover[0] < upper:
+        upper, source = cover
 
     if i * i + j * j < scale * scale and upper > 1:
         upper = 1
