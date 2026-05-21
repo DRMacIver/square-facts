@@ -1,0 +1,333 @@
+{
+  "a": "2.00",
+  "atlas_path": "atlas/bounds.csv",
+  "atlas_sha256": "45760b7987274158d7a676eb7f1da574976bc73ecf65428ec42efa51212583df",
+  "b": "1.89",
+  "cegar_iterations": 16,
+  "center_search": true,
+  "center_search_starts": 4,
+  "center_search_tolerance": 1e-09,
+  "certificate_kind": "sat_unsat_run_v1",
+  "columns": 20,
+  "cut_mode": "box",
+  "distance_squeeze_cuts": true,
+  "edge_constraints": [],
+  "edge_strips": true,
+  "elapsed_seconds": 6.611230166861787,
+  "exactly_clauses": 11904,
+  "grid": "0.10",
+  "interval_center_cuts": true,
+  "interval_center_max_nodes": 50000,
+  "interval_center_resolution_depth": 8,
+  "last_distance_squeeze_violations": [
+    {
+      "axis": "x",
+      "lower": {
+        "anchor": "0",
+        "axis": "x",
+        "description": "x >= 0 + sqrt(19/100)",
+        "root_square": "19/100",
+        "sense": "lower",
+        "source": 161
+      },
+      "pivot": 5,
+      "subset": [
+        5,
+        112,
+        161
+      ],
+      "upper": {
+        "anchor": "6/5",
+        "axis": "x",
+        "description": "x <= 6/5 - sqrt(16/25)",
+        "root_square": "16/25",
+        "sense": "upper",
+        "source": 112
+      }
+    },
+    {
+      "axis": "x",
+      "lower": {
+        "anchor": "2/5",
+        "axis": "x",
+        "description": "x >= 2/5 + sqrt(16/25)",
+        "root_square": "16/25",
+        "sense": "lower",
+        "source": 5
+      },
+      "pivot": 112,
+      "subset": [
+        5,
+        19,
+        112
+      ],
+      "upper": {
+        "anchor": "19/10",
+        "axis": "x",
+        "description": "x <= 19/10 - sqrt(16/25)",
+        "root_square": "16/25",
+        "sense": "upper",
+        "source": 19
+      }
+    },
+    {
+      "axis": "x",
+      "lower": {
+        "anchor": "2/5",
+        "axis": "x",
+        "description": "x >= 2/5 + sqrt(16/25)",
+        "root_square": "16/25",
+        "sense": "lower",
+        "source": 5
+      },
+      "pivot": 112,
+      "subset": [
+        5,
+        112,
+        200
+      ],
+      "upper": {
+        "anchor": "2",
+        "axis": "x",
+        "description": "x <= 2 - sqrt(3/4)",
+        "root_square": "3/4",
+        "sense": "upper",
+        "source": 200
+      }
+    },
+    {
+      "axis": "y",
+      "lower": {
+        "anchor": "0",
+        "axis": "y",
+        "description": "y >= 0 + sqrt(9/25)",
+        "root_square": "9/25",
+        "sense": "lower",
+        "source": 5
+      },
+      "pivot": 112,
+      "subset": [
+        5,
+        112,
+        289
+      ],
+      "upper": {
+        "anchor": "3/2",
+        "axis": "y",
+        "description": "y <= 3/2 - sqrt(21/25)",
+        "root_square": "21/25",
+        "sense": "upper",
+        "source": 289
+      }
+    },
+    {
+      "axis": "y",
+      "lower": {
+        "anchor": "0",
+        "axis": "y",
+        "description": "y >= 0 + sqrt(9/25)",
+        "root_square": "9/25",
+        "sense": "lower",
+        "source": 19
+      },
+      "pivot": 112,
+      "subset": [
+        19,
+        112,
+        200
+      ],
+      "upper": {
+        "anchor": "1",
+        "axis": "y",
+        "description": "y <= 1 - sqrt(19/100)",
+        "root_square": "19/100",
+        "sense": "upper",
+        "source": 200
+      }
+    },
+    {
+      "axis": "y",
+      "lower": {
+        "anchor": "0",
+        "axis": "y",
+        "description": "y >= 0 + sqrt(9/25)",
+        "root_square": "9/25",
+        "sense": "lower",
+        "source": 19
+      },
+      "pivot": 112,
+      "subset": [
+        19,
+        112,
+        289
+      ],
+      "upper": {
+        "anchor": "3/2",
+        "axis": "y",
+        "description": "y <= 3/2 - sqrt(21/25)",
+        "root_square": "21/25",
+        "sense": "upper",
+        "source": 289
+      }
+    },
+    {
+      "axis": "y",
+      "lower": {
+        "anchor": "0",
+        "axis": "y",
+        "description": "y >= 0 + sqrt(24/25)",
+        "root_square": "24/25",
+        "sense": "lower",
+        "source": 19
+      },
+      "pivot": 200,
+      "subset": [
+        19,
+        200,
+        377
+      ],
+      "upper": {
+        "anchor": "189/100",
+        "axis": "y",
+        "description": "y <= 189/100 - sqrt(21/25)",
+        "root_square": "21/25",
+        "sense": "upper",
+        "source": 377
+      }
+    },
+    {
+      "axis": "x",
+      "lower": {
+        "anchor": "0",
+        "axis": "x",
+        "description": "x >= 0 + sqrt(7599/10000)",
+        "root_square": "7599/10000",
+        "sense": "lower",
+        "source": 361
+      },
+      "pivot": 289,
+      "subset": [
+        289,
+        361,
+        377
+      ],
+      "upper": {
+        "anchor": "17/10",
+        "axis": "x",
+        "description": "x <= 17/10 - sqrt(7599/10000)",
+        "root_square": "7599/10000",
+        "sense": "upper",
+        "source": 377
+      }
+    }
+  ],
+  "last_triple_area_violations": [
+    {
+      "max_area": "12/25",
+      "max_pair_distance_squared": [
+        "1",
+        "53/50",
+        "8/5"
+      ],
+      "subset": [
+        5,
+        112,
+        161
+      ]
+    },
+    {
+      "max_area": "43/100",
+      "max_pair_distance_squared": [
+        "1",
+        "26/25",
+        "53/50"
+      ],
+      "subset": [
+        19,
+        112,
+        200
+      ]
+    },
+    {
+      "max_area": "981/2000",
+      "max_pair_distance_squared": [
+        "13/10",
+        "11981/10000",
+        "10501/10000"
+      ],
+      "subset": [
+        161,
+        289,
+        361
+      ]
+    }
+  ],
+  "last_violations": [
+    {
+      "height_index": 60,
+      "overage": 1,
+      "subset": [
+        5,
+        19,
+        112
+      ],
+      "upper": 2,
+      "width_index": 150
+    },
+    {
+      "height_index": 100,
+      "overage": 1,
+      "subset": [
+        19,
+        112,
+        200
+      ],
+      "upper": 2,
+      "width_index": 90
+    },
+    {
+      "height_index": 109,
+      "overage": 1,
+      "subset": [
+        161,
+        289,
+        361
+      ],
+      "upper": 2,
+      "width_index": 90
+    },
+    {
+      "height_index": 49,
+      "overage": 1,
+      "subset": [
+        289,
+        361,
+        377
+      ],
+      "upper": 2,
+      "width_index": 170
+    }
+  ],
+  "lazy_atlas_cuts": 15424,
+  "lazy_cuts": 15565,
+  "lazy_distance_squeeze_cuts": 93,
+  "lazy_geometric_cuts": 141,
+  "lazy_interval_center_cuts": 0,
+  "lazy_triple_area_cuts": 48,
+  "max_iterations": 1000,
+  "max_pair_clauses": 5000000,
+  "n": 8,
+  "pairwise_clauses": 28974,
+  "rows": 19,
+  "solver": "glucose3",
+  "solver_stats": {
+    "conflicts": 93612,
+    "decisions": 263904,
+    "propagations": 34222827,
+    "restarts": 610
+  },
+  "status": "unsat",
+  "target_upper_bound": 7,
+  "triple_area_cuts": true,
+  "variables": 380
+}
