@@ -1,0 +1,26 @@
+n,side,svg,proved,source_note
+1,1.00000000000000,square-1.svg,false,Trivial pictured record
+2,2.00000000000000,square-3.svg,true,Represented by removing one square from the proved 3-square picture
+3,2.00000000000000,square-3.svg,true,Proved by Frits Goebel in early 1979
+4,2.00000000000000,square-4.svg,false,Trivial pictured record
+5,2.70710678118655,square-5.svg,true,Proved by Frits Goebel in early 1979
+6,3.00000000000000,square-6.svg,true,Proved by Michael Kearney and Peter Shiu in June 2001
+7,3.00000000000000,square-8.svg,true,Represented by removing one square from the proved 8-square picture
+8,3.00000000000000,square-8.svg,true,Proved by Erich Friedman in 1999
+9,3.00000000000000,square-9.svg,false,Trivial pictured record
+10,3.70710678118655,square-10.svg,true,Proved by Walter Stromquist in 2003
+11,3.87708359002281,square-11.svg,false,Found by Walter Trump in 1979
+12,4.00000000000000,,false,Implicit trivial axis-aligned grid packing
+13,4.00000000000000,square-13.svg,true,Proved by Wolfram Bentz in August 2009
+14,4.00000000000000,square-15.svg,true,Represented by removing one square from the proved 15-square picture
+15,4.00000000000000,square-15.svg,true,Proved by Erich Friedman in 1999
+16,4.00000000000000,,false,Implicit trivial axis-aligned grid packing
+17,4.67553009360455,square-17.svg,false,Found by John Bidwell in 1998
+18,4.82287565553230,square-18b.svg,false,Alternative packing found by Mats Gustafsson in 1981
+19,4.88561808316413,square-19.svg,false,Found first by Robert Wainwright in late 1979
+20,5.00000000000000,,false,Implicit trivial axis-aligned grid packing
+21,5.00000000000000,,false,Implicit trivial axis-aligned grid packing
+22,5.00000000000000,square-22.svg,true,Proved by Wolfram Bentz in October 2018
+23,5.00000000000000,square-23.svg,true,Proved by Hiroshi Nagamochi in 2005
+24,5.00000000000000,square-24.svg,true,Proved by Erich Friedman in 1999
+25,5.00000000000000,,false,Implicit trivial axis-aligned grid packing
