@@ -530,6 +530,30 @@ corresponding unit squares have disjoint interiors.  Consequently,
   \quad\Longrightarrow\quad
   \Nmax(s,h)\geq3.
 \]
+
+There is also a simple three-square construction for thinner but taller
+rectangles.  Suppose \(h\geq\sqrt2\) and \(r+h/2\geq\sqrt2\).  Use common side
+directions
+\[
+  u=\frac{(1,1)}{\sqrt2},\qquad v=\frac{(-1,1)}{\sqrt2},
+\]
+and place centers at
+\[
+  (0,h/2),\qquad (r,0),\qquad (r,h).
+\]
+The vertical pair has projection \(h/\sqrt2\geq1\) on both \(u\) and \(v\).
+The two slanted differences have projection
+\[
+  \frac{r+h/2}{\sqrt2}\geq1
+\]
+on \(u\) or \(v\), respectively.  Hence these three unit squares have
+disjoint interiors, so
+\[
+  h\geq\sqrt2,\quad r+\frac h2\geq\sqrt2
+  \quad\Longrightarrow\quad
+  \Nmax(r,h)\geq3.
+\]
+
 This chapter records systematic rotated-lattice improvements of these lower
 bounds.
 
@@ -1079,9 +1103,9 @@ center in the new top strip and pushes all other centers down by
 \(\sqrt{1-w^2}\).
 
 The initial lower bounds include the axis-parallel integer grid, the diagonal
-chain construction, the three-square sheared-L construction, the four-square
-sheared grid of Proposition~\ref{prop:four-square-sheared-grid}, the five-square
-corner-centre construction of
+chain construction, the three-square sheared-L and side-midpoint constructions,
+the four-square sheared grid of Proposition~\ref{prop:four-square-sheared-grid},
+the five-square corner-centre construction of
 Proposition~\ref{prop:five-square-corner-center}, the six-square sheared grid
 of Proposition~\ref{prop:six-square-sheared-grid}, the average rotated-lattice
 lower bound of Theorem~\ref{thm:lattice-lower-bound}, and the exact
