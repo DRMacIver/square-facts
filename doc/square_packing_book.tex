@@ -1443,10 +1443,10 @@ then writes both merged atlases back to disk.
 
 The figures in this section are generated during the PDF build by the book
 figure script.  The heatmaps are read from \texttt{atlas/bounds.csv} and
-\texttt{atlas/s\_bounds.csv}; the witness gallery is read from the saved
-\(\Nmax\) witness JSON files and their interval certificates.  Thus the
-diagrams below are part of the build output rather than hand-maintained
-illustrations.
+\texttt{atlas/s\_bounds.csv}; the witness gallery is read from the certified
+tightened \(\Nmax\) witness JSON files and their interval certificates, omitting
+raw search outputs and untightened candidates.  Thus the diagrams below are
+part of the build output rather than hand-maintained illustrations.
 
 \input{build/figures/atlas_figures.tex}
 

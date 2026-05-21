@@ -335,39 +335,27 @@ def tikz_point(point: tuple[float, float]) -> str:
     return f"({point[0]:.6f},{point[1]:.6f})"
 
 
-def witness_caption(witness: WitnessInfo) -> str:
-    valid_certs = [certificate for certificate in witness.certificates if certificate.valid]
-    status = "certified" if valid_certs else "saved"
-    caption = (
-        f"{status.capitalize()} witness {tex_escape(witness.path.name)} for "
-        + rf"\(\Nmax({fmt_float(witness.a)},{fmt_float(witness.b)})\geq {witness.n}\)."
-    )
-    if valid_certs:
-        cert = valid_certs[0]
-        caption += (
-            r"  The interval certificate is \texttt{"
-            + tex_escape(cert.path.name)
-            + r"}"
-        )
-        if cert.min_margin_lower is not None:
-            caption += (
-                " with minimum separating-axis margin at least "
-                + rf"\({cert.min_margin_lower:.3g}\)."
-            )
-        else:
-            caption += "."
-    else:
-        caption += "  No valid interval certificate is currently recorded for this candidate."
-    return caption
+def valid_certificates(witness: WitnessInfo) -> tuple[CertificateInfo, ...]:
+    return tuple(certificate for certificate in witness.certificates if certificate.valid)
 
 
-def witness_figure(witness: WitnessInfo, index: int) -> str:
+def is_tightened_witness(witness: WitnessInfo) -> bool:
+    stem = witness.path.stem
+    return "-tight" in stem and "-raw" not in stem
+
+
+def gallery_witnesses(witnesses: list[WitnessInfo]) -> list[WitnessInfo]:
+    return [
+        witness
+        for witness in witnesses
+        if is_tightened_witness(witness) and valid_certificates(witness)
+    ]
+
+
+def witness_tikzpicture(witness: WitnessInfo) -> str:
     x_grid = math.ceil(witness.a)
     y_grid = math.ceil(witness.b)
     lines = [
-        r"\begin{figure}[p]",
-        r"\centering",
-        r"\resizebox{0.82\textwidth}{!}{%",
         r"\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]",
         rf"\fill[black!3] (0,0) rectangle ({witness.a:.6f},{witness.b:.6f});",
         r"\begin{scope}",
@@ -390,9 +378,57 @@ def witness_figure(witness: WitnessInfo, index: int) -> str:
     lines.extend(
         [
             r"\end{tikzpicture}%",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def witness_panel(witness: WitnessInfo) -> str:
+    cert = valid_certificates(witness)[0]
+    label = (
+        rf"\(\Nmax({fmt_float(witness.a)},{fmt_float(witness.b)})\geq {witness.n}\)"
+    )
+    if cert.min_margin_lower is not None:
+        label += rf"\par margin \(\geq {cert.min_margin_lower:.3g}\)"
+    return "\n".join(
+        [
+            r"\begin{minipage}[t]{0.31\textwidth}",
+            r"\centering",
+            r"\makebox[\linewidth][c]{%",
+            r"\resizebox{!}{0.115\textheight}{%",
+            witness_tikzpicture(witness),
+            r"}%",
             r"}",
-            r"\caption{" + witness_caption(witness) + r"}",
-            rf"\label{{fig:witness-{index}}}",
+            r"\par\scriptsize " + label,
+            r"\end{minipage}",
+        ]
+    )
+
+
+def witness_gallery_page(
+    witnesses: list[WitnessInfo], page_index: int, page_count: int
+) -> str:
+    columns = 3
+    lines = [
+        r"\begin{figure}[p]",
+        r"\centering",
+    ]
+    for index, witness in enumerate(witnesses):
+        if index > 0 and index % columns == 0:
+            lines.append(r"\par\vspace{0.8em}")
+        elif index % columns != 0:
+            lines.append(r"\hfill")
+        lines.append(witness_panel(witness))
+    lines.extend(
+        [
+            r"\caption{Certified tightened witness placements, group "
+            + f"{page_index}"
+            + r" of "
+            + f"{page_count}"
+            + r".  Each panel shows the center rectangle and one certified"
+            + r" unit-square placement; the panel label gives the resulting"
+            + r" lower bound and certified minimum separating-axis margin.}",
+            rf"\label{{fig:witness-gallery-{page_index}}}",
             r"\end{figure}",
             "",
         ]
@@ -401,21 +437,26 @@ def witness_figure(witness: WitnessInfo, index: int) -> str:
 
 
 def generate_witness_gallery(witness_dir: Path, out_dir: Path) -> None:
-    witnesses = read_witnesses(witness_dir)
+    witnesses = gallery_witnesses(read_witnesses(witness_dir))
     tex = out_dir / "witness_gallery.tex"
     if not witnesses:
         tex.write_text(
-            r"\begin{remark}No saved witness candidates were found under "
+            r"\begin{remark}No certified tightened witness candidates were found under "
             + r"\texttt{"
             + tex_escape(witness_dir / "candidates")
             + r"}.\end{remark}"
             + "\n"
         )
         return
+    witnesses_per_page = 9
+    pages = [
+        witnesses[index : index + witnesses_per_page]
+        for index in range(0, len(witnesses), witnesses_per_page)
+    ]
     tex.write_text(
         "\n".join(
-            witness_figure(witness, index + 1)
-            for index, witness in enumerate(witnesses)
+            witness_gallery_page(page, index + 1, len(pages))
+            for index, page in enumerate(pages)
         )
     )
 
