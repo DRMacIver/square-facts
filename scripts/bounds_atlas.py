@@ -33,6 +33,10 @@ from pathlib import Path
 import numpy as np
 
 
+MAX_SHEARED_GRID_ROWS = 12
+MAX_SHEARED_GRID_COLUMNS = 12
+
+
 @dataclass(frozen=True)
 class AtlasConfig:
     scale: int
@@ -445,22 +449,31 @@ def initial_lower_bound(i: int, j: int, scale: int) -> tuple[int, str]:
         lower = 3
         source = "three_square_side_midpoint"
 
-    def four_square_sheared_grid(width: int, height: int) -> bool:
-        if height <= 0 or height > scale:
+    def sheared_grid(width: int, height: int, rows: int, columns: int) -> bool:
+        if rows < 2 or columns < 2 or height <= 0:
             return False
-        remainder = width * height - scale * scale
+        row_span = (rows - 1) * scale
+        column_span = (columns - 1) * scale
+        if height >= row_span:
+            return width >= column_span
+        required_numerator = (rows - 1) * (columns - 1) * scale * scale
+        remainder = width * height - required_numerator
         return (
             remainder >= 0
             and remainder * remainder
-            >= height * height * (scale * scale - height * height)
+            >= height * height * (row_span * row_span - height * height)
         )
 
-    if (
-        (four_square_sheared_grid(i, j) or four_square_sheared_grid(j, i))
-        and lower < 4
-    ):
-        lower = 4
-        source = "four_square_sheared_grid"
+    for rows in range(2, MAX_SHEARED_GRID_ROWS + 1):
+        for columns in range(2, MAX_SHEARED_GRID_COLUMNS + 1):
+            candidate = rows * columns
+            if candidate <= lower:
+                continue
+            if sheared_grid(i, j, rows, columns) or sheared_grid(
+                j, i, rows, columns
+            ):
+                lower = candidate
+                source = f"sheared_grid:{rows}x{columns}"
 
     if (
         i > 0
@@ -470,23 +483,6 @@ def initial_lower_bound(i: int, j: int, scale: int) -> tuple[int, str]:
     ):
         lower = 5
         source = "five_square_corner_center"
-
-    def six_square_sheared_grid(width: int, height: int) -> bool:
-        if height <= 0 or height > 2 * scale:
-            return False
-        remainder = width * height - 2 * scale * scale
-        return (
-            remainder >= 0
-            and remainder * remainder
-            >= height * height * (4 * scale * scale - height * height)
-        )
-
-    if (
-        (six_square_sheared_grid(i, j) or six_square_sheared_grid(j, i))
-        and lower < 6
-    ):
-        lower = 6
-        source = "six_square_sheared_grid"
 
     return lower, source
 

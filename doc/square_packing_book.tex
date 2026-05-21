@@ -964,55 +964,100 @@ and hence
 \]
 \end{example}
 
-\section{A four-square sheared-grid construction}
+\section{Rectangular sheared-grid constructions}
 
-The next construction is the two-by-two version of the sheared grids used
-later.  It is useful near the top edge of the \(a,b\leq2\) atlas, where four
-unit squares fit just below the axis-parallel \(1\times2\) threshold.
+The next construction is a flexible family of explicit lower bounds.  The
+previous four-square and six-square sheared grids are just the smallest special
+cases.  It is especially useful in narrow rectangles, where an axis-parallel
+grid leaves too much unused horizontal room.
 
-\begin{proposition}[Four-square sheared grid]
+\begin{proposition}[Rectangular sheared grid]
+\label{prop:rectangular-sheared-grid}
+Let \(r,q\geq2\) be integers and let \(0<s\leq1\).  Put
+\[
+  \gamma=\sqrt{1-s^2}.
+\]
+Then
+\[
+  \Nmax\left(\frac{q-1}{s}+(r-1)\gamma,\,(r-1)s\right)\geq rq.
+\]
+The same conclusion holds with the two sides interchanged.
+
+Equivalently, if \(0<h\leq r-1\) and
+\[
+  a\geq \frac{(q-1)(r-1)}{h}+\sqrt{(r-1)^2-h^2},
+\]
+then
+\[
+  \Nmax(a,h)\geq rq,
+\]
+again with the two sides interchangeable.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  u=(\gamma,s),\qquad v=(-s,\gamma),\qquad H=(1/s,0).
+\]
+The vectors \(u\) and \(v\) are orthonormal.  Use them as the common side
+directions of all \(rq\) unit squares, and place the centres at
+\[
+  ku+mH,\qquad 0\leq k<r,\quad 0\leq m<q.
+\]
+Their vertical coordinates are \(ks\), so their vertical span is
+\((r-1)s\).  Their horizontal coordinates are \(k\gamma+m/s\), so their
+horizontal span is
+\[
+  (r-1)\gamma+\frac{q-1}{s}.
+\]
+Thus the centres lie in the claimed rectangle.
+
+It remains to check disjointness.  The difference between two distinct centres
+has the form
+\[
+  Ku+MH,
+\]
+where \(K\) and \(M\) are integers, not both zero, with
+\[
+  -(r-1)\leq K\leq r-1,\qquad -(q-1)\leq M\leq q-1.
+\]
+If \(M=0\), then \(K\neq0\), and the projection of the difference onto \(u\)
+has absolute value
+\[
+  |(Ku)\cdot u|=|K|\geq1.
+\]
+If \(M\neq0\), then, using \(u\cdot v=0\) and \(H\cdot v=-1\), the projection
+onto \(v\) has absolute value
+\[
+  |(Ku+MH)\cdot v|=|M|\,|H\cdot v|=|M|\geq1.
+\]
+In either case the two centres are separated by at least one unit on one of
+the common side axes.  Their open unit-square interiors are therefore disjoint.
+
+For the equivalent form, take \(s=h/(r-1)\).  Then
+\[
+  (r-1)s=h
+\]
+and
+\[
+  \frac{q-1}{s}+(r-1)\sqrt{1-s^2}
+  =
+  \frac{(q-1)(r-1)}{h}+\sqrt{(r-1)^2-h^2}.
+\]
+\end{proof}
+
+\begin{corollary}[Four-square sheared grid]
 \label{prop:four-square-sheared-grid}
 Let \(0<h\leq1\).  If
 \[
   a\geq \frac1h+\sqrt{1-h^2},
 \]
-then
-\[
-  \Nmax(a,h)\geq4.
-\]
-The same conclusion holds with the two sides interchanged.
-\end{proposition}
+then \(\Nmax(a,h)\geq4\), with the same conclusion after interchanging the
+two sides.
+\end{corollary}
 
 \begin{proof}
-Put
-\[
-  s=h,\qquad c=\sqrt{1-s^2},
-\]
-so \(c^2+s^2=1\).  Let
-\[
-  u=(c,s),\qquad v=(-s,c),\qquad H=(1/s,0).
-\]
-Use \(u\) and \(v\) as the common side directions of the four unit squares,
-and place their centres at
-\[
-  ku+mH,\qquad k,m\in\{0,1\}.
-\]
-These centres lie in a rectangle of height \(s=h\) and width
-\[
-  1/s+c=\frac1h+\sqrt{1-h^2}\leq a.
-\]
-
-The difference between two centres is
-\[
-  ku+mH
-\]
-with \(k,m\in\{-1,0,1\}\), and not both zero.  If \(m=0\), then
-\(|(ku)\cdot u|=|k|=1\).  If \(m\ne0\), then
-\[
-  |(ku+mH)\cdot v|=|mH\cdot v|=1,
-\]
-because \(u\cdot v=0\) and \(H\cdot v=-1\).  Thus every pair is separated on a
-common square axis, so the interiors are disjoint.
+Apply Proposition~\ref{prop:rectangular-sheared-grid} with \(r=q=2\).
 \end{proof}
 
 \section{A five-square corner-centre construction}
@@ -1079,13 +1124,7 @@ common axes, so the five squares have disjoint interiors and their centres lie
 in \(\rect{a}{b}\).
 \end{proof}
 
-\section{A six-square sheared-grid construction}
-
-The next construction explains the tall, narrow six-square witnesses found by
-search.  It is a two-column, three-row grid, but the rows are sheared so that
-the height can be slightly less than \(2\).
-
-\begin{proposition}[Six-square sheared grid]
+\begin{corollary}[Six-square sheared grid]
 \label{prop:six-square-sheared-grid}
 Let \(0<h\leq2\).  If
 \[
@@ -1096,38 +1135,10 @@ then
   \Nmax(a,h)\geq6.
 \]
 The same conclusion holds with the two sides interchanged.
-\end{proposition}
+\end{corollary}
 
 \begin{proof}
-Put
-\[
-  s=\frac h2,\qquad c=\sqrt{1-s^2},
-\]
-so \(c^2+s^2=1\).  Let
-\[
-  u=(c,s),\qquad v=(-s,c),\qquad H=(1/s,0).
-\]
-Use \(u\) and \(v\) as the common side directions of the six unit squares, and
-place their centres at
-\[
-  ku+mH,\qquad k\in\{0,1,2\},\quad m\in\{0,1\}.
-\]
-These centres lie in a rectangle of height \(2s=h\) and width
-\[
-  1/s+2c=\frac2h+\sqrt{4-h^2}\leq a.
-\]
-
-It remains to check disjointness.  The difference between two centres is
-\[
-  ku+mH
-\]
-with \(k\in\{-2,-1,0,1,2\}\), \(m\in\{-1,0,1\}\), and not both zero.  If
-\(m=0\), then \(|(ku)\cdot u|=|k|\geq1\).  If \(m\ne0\), then
-\[
-  |(ku+mH)\cdot v|=|mH\cdot v|=1,
-\]
-because \(u\cdot v=0\) and \(H\cdot v=-1\).  Thus every pair is separated on a
-common square axis, so the interiors are disjoint.
+Apply Proposition~\ref{prop:rectangular-sheared-grid} with \(r=3\) and \(q=2\).
 \end{proof}
 
 \section{A sharper sampled-lattice variant}
@@ -1328,15 +1339,18 @@ center in the new top strip and pushes all other centers down by
 
 The initial lower bounds include the axis-parallel integer grid, the diagonal
 chain construction, the three-square sheared-L and side-midpoint constructions,
-the four-square sheared grid of Proposition~\ref{prop:four-square-sheared-grid},
+the rectangular sheared-grid construction of
+Proposition~\ref{prop:rectangular-sheared-grid},
 the five-square corner-centre construction of
-Proposition~\ref{prop:five-square-corner-center}, the six-square sheared grid
-of Proposition~\ref{prop:six-square-sheared-grid}, the average rotated-lattice
+Proposition~\ref{prop:five-square-corner-center}, the average rotated-lattice
 lower bound of Theorem~\ref{thm:lattice-lower-bound}, and the exact
 sampled-coset variant.  In the implementation these lattice searches are
 finite: the script ranges over integer vectors \(w=(p,q)\) with \(D=p^2+q^2\)
 below configured cutoffs.  This produces rigorous lower bounds, but only from
-the vectors actually searched.
+the vectors actually searched.  Similarly, the rectangular sheared-grid
+construction is applied only over the finite range \(2\leq r,q\leq12\), which
+is already more than enough to cover all improvements currently found on the
+\(0\leq a,b\leq5\) atlas.
 
 \section{Certified witnesses and subset boxes}
 
