@@ -107,6 +107,22 @@ def atlas_metrics(rows: list[AtlasRow]) -> AtlasMetrics:
     )
 
 
+def pareto_maximal_by_gap(rows: list[AtlasRow]) -> list[AtlasRow]:
+    groups: dict[int, list[AtlasRow]] = {}
+    for row in rows:
+        groups.setdefault(row.gap, []).append(row)
+
+    maximal: list[AtlasRow] = []
+    for group in groups.values():
+        group.sort(key=lambda row: (-row.a_index, -row.b_index))
+        max_b_seen = -1
+        for row in group:
+            if row.b_index > max_b_seen:
+                maximal.append(row)
+                max_b_seen = row.b_index
+    return maximal
+
+
 def choose_target(
     rng: random.Random,
     rows: list[AtlasRow],
@@ -114,6 +130,7 @@ def choose_target(
     min_gap: int,
     target_step: int,
     max_target_n: int | None,
+    maximal_by_gap: bool,
 ) -> AtlasRow:
     def eligible(row: AtlasRow, gap_floor: int) -> bool:
         if row.gap < gap_floor or row.lower >= row.upper:
@@ -128,6 +145,8 @@ def choose_target(
         if max_target_n is None:
             raise SystemExit("atlas has no unresolved rows")
         raise SystemExit(f"atlas has no unresolved rows with target <= {max_target_n}")
+    if maximal_by_gap:
+        unresolved = pareto_maximal_by_gap(unresolved)
     unresolved.sort(key=lambda row: (row.gap, row.upper, row.lower), reverse=True)
     pool = unresolved[:candidate_pool]
     weights = [row.gap * row.gap for row in pool]
@@ -340,6 +359,7 @@ def run_trial(args: argparse.Namespace, rng: random.Random, trial: int) -> dict[
         args.min_gap,
         args.target_step,
         args.max_target_n,
+        args.maximal_by_gap,
     )
     seed = args.seed + trial
     args.cert_dir.mkdir(parents=True, exist_ok=True)
@@ -493,9 +513,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--target-step", type=int, default=1)
     parser.add_argument("--max-target-n", type=int)
     parser.add_argument(
+        "--allow-nonmaximal-targets",
+        action="store_false",
+        dest="maximal_by_gap",
+        help="sample all eligible rows instead of Pareto-maximal rows within each gap",
+    )
+    parser.set_defaults(maximal_by_gap=True)
+    parser.add_argument(
         "--target-strategy",
         choices=["binary", "lower-plus-one"],
-        default="binary",
+        default="lower-plus-one",
     )
     parser.add_argument("--atlas-path", type=Path, default=Path("atlas/bounds.csv"))
     parser.add_argument("--report-dir", type=Path, default=Path("build/atlas"))

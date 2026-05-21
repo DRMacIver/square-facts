@@ -93,10 +93,10 @@ certifier uses interval arithmetic to prove the saved centers are in the target
 rectangle and the corresponding unit-square interiors are pairwise disjoint.
 The `tighten-packing` target runs a post-search optimizer that keeps a valid
 placement but tries to shrink its center rectangle before certification.
-The `random-search-campaign` target repeatedly samples high-gap atlas entries,
-binary-searches the unknown integer gap for the largest witness found in the
-time budget, certifies raw and tightened placements separately when possible,
-and appends a progress CSV under `witnesses/campaigns/`.
+The `random-search-campaign` target repeatedly samples Pareto-maximal high-gap
+atlas entries, tries to find a `lower + 1` witness in the time budget, certifies
+raw and tightened placements separately when possible, and appends a progress
+CSV under `witnesses/campaigns/`.
 
 ```bash
 ~/.elan/bin/lake build
