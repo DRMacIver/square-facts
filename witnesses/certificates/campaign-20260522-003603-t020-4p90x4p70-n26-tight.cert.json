@@ -1,0 +1,15 @@
+{
+  "witness": "witnesses/candidates/campaign-20260522-003603-t020-4p90x4p70-n26-tight.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "scale": 100,
+  "a": "4.82",
+  "b": "4.47",
+  "a_index": 482,
+  "b_index": 447,
+  "n": 26,
+  "source": "anneal:trial=0,iterations=1478891;tighten_input=witnesses/candidates/campaign-20260522-003603-t020-4p90x4p70-n26-raw.json;tighten:seconds=3.000,iterations=750961,grid=(4.820000,4.470000)",
+  "square_count": 26,
+  "pair_count": 325,
+  "min_margin_lower": 0.00002562599217381667
+}

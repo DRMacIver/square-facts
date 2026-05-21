@@ -1,0 +1,15 @@
+{
+  "witness": "witnesses/candidates/campaign-20260522-003603-t020-4p90x4p70-n26-raw.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "scale": 100,
+  "a": "4.9",
+  "b": "4.7",
+  "a_index": 490,
+  "b_index": 470,
+  "n": 26,
+  "source": "anneal:trial=0,iterations=1478891",
+  "square_count": 26,
+  "pair_count": 325,
+  "min_margin_lower": 0.0005594797668201368
+}
