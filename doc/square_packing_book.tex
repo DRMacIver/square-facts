@@ -23,6 +23,7 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Nmax}{N_{\max}}
+\newcommand{\Smax}{S_{\max}}
 \newcommand{\area}{\operatorname{area}}
 \newcommand{\length}{\operatorname{length}}
 \newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
@@ -65,6 +66,54 @@ Let \(\Nmax(a,b)\) be the maximum cardinality of a finite interior-disjoint
 family of arbitrarily rotated unit squares whose centers lie in \(\rect{a}{b}\).
 \end{definition}
 
+We will also use the contained-packing variant.
+
+\begin{definition}[Contained-square extremal function]
+Let \(\Smax(a,b)\) be the maximum cardinality of a finite interior-disjoint
+family of arbitrarily rotated unit squares that lie wholly inside
+\(\rect{a}{b}\).
+\end{definition}
+
+This is the more direct packing number for a rectangle.  It is tightly related
+to \(\Nmax\), because containing a unit square imposes a margin condition on
+its center.  Both functions are symmetric and monotone in the side lengths:
+\[
+  \Nmax(a,b)=\Nmax(b,a),\qquad
+  \Smax(a,b)=\Smax(b,a).
+\]
+Also \(\Smax(a,b)=0\) whenever at least one side length is \(<1\); in
+particular this holds when \(\max(a,b)<1\).  Unlike \(\Nmax\), the contained
+function is superadditive:
+\[
+  \Smax(a,b+c)\geq \Smax(a,b)+\Smax(a,c),
+\]
+and similarly in the first coordinate.
+
+The two functions obey the elementary comparison inequalities
+\[
+  \Smax(a,b)\leq \Nmax(a-1,b-1)
+\]
+when \(a,b\geq1\), since the center of a contained unit square is at least
+\(1/2\) from every edge.  Conversely,
+\[
+  \Smax(a,b)\geq \Nmax(a-\sqrt2,b-\sqrt2)
+\]
+when the right-hand side is interpreted only for nonnegative side lengths:
+a center at distance \(1/\sqrt2\) from each side leaves room for every possible
+orientation of a unit square.  Trivially \(\Nmax(a,b)\geq\Smax(a,b)\).
+
+There is also a useful construction in the other direction.  Place
+axis-parallel unit squares with centers on the boundary of \(\rect{a}{b}\),
+with unit spacing around the boundary.  For \(a,b\geq1\) this gives
+\[
+  k(a,b)=2\floor{a}+2\floor{b}
+\]
+boundary squares whose interiors meet the inner rectangle only on its
+boundary.  Therefore
+\[
+  \Nmax(a,b)\geq k(a,b)+\Smax(a-1,b-1).
+\]
+
 The finiteness of \(\Nmax(a,b)\) follows from the center-bound theorem in
 Chapter~\ref{ch:center-bound}.  This book records several related facts about
 \(\Nmax(a,b)\):
@@ -83,8 +132,9 @@ Chapter~\ref{ch:center-bound}.  This book records several related facts about
   for \(\Nmax(a,b)\) from rotated square lattices and from a small
   corner-centre construction.
 \item Chapter~\ref{ch:computational-atlas} describes the persistent
-  computational atlas used to combine these results with certified numerical
-  witnesses on the \(0.01\)-grid in \(0\leq a,b\leq5\).
+  computational atlases for \(\Nmax\) and \(\Smax\), used to combine these
+  results with certified numerical witnesses and imported square-in-square
+  records on the \(0.01\)-grid in \(0\leq a,b\leq5\).
 \end{itemize}
 
 \chapter{The First Center Bound}
@@ -1041,8 +1091,8 @@ have different rotations.
 
 The preceding chapters give reusable mathematical ingredients: general upper
 bounds, small-width obstructions, and structured lattice lower bounds.  To map
-out \(\Nmax(a,b)\) experimentally on a fine grid, the project maintains a
-persistent \emph{atlas} at mesh \(0.01\) for
+out \(\Nmax(a,b)\) and \(\Smax(a,b)\) experimentally on a fine grid, the
+project maintains persistent \emph{atlases} at mesh \(0.01\) for
 \[
   0\leq a,b\leq5.
 \]
@@ -1050,15 +1100,46 @@ For each grid point it stores two integers
 \[
   L(a,b)\leq \Nmax(a,b)\leq U(a,b),
 \]
-together with a short source tag for each bound.  The atlas is deliberately a
-working object: a row with \(L=U\) is a solved grid point, while a positive gap
-marks a target for either more mathematics or a better construction search.
+together with a short source tag for each bound; the \(\Smax\) atlas stores the
+same data for \(\Smax\).  The atlases are deliberately working objects: a row
+with \(L=U\) is a solved grid point, while a positive gap marks a target for
+either more mathematics or a better construction search.
 
-The current atlas file is \texttt{atlas/bounds.csv}.  It is not regenerated
-from scratch in the sense of forgetting past information.  Instead, each update
-recomputes the implemented bound families, reads certified witnesses, merges
-them with the existing CSV, and only replaces a bound when the new value is
-strictly stronger.
+The current files are \texttt{atlas/bounds.csv} for \(\Nmax\) and
+\texttt{atlas/s\_bounds.csv} for \(\Smax\).  They are not regenerated from
+scratch in the sense of forgetting past information.  Instead, each update
+recomputes the implemented bound families, reads certified or imported
+witnesses, merges them with the existing CSVs, and only replaces a bound when
+the new value is strictly stronger.
+
+\section{The contained-square atlas}
+
+The \(\Smax\) atlas starts with two direct bounds.  The lower bound
+\[
+  \Smax(a,b)\geq \floor{a}\floor{b}
+\]
+comes from the axis-parallel grid of contained unit squares.  The area bound
+\[
+  \Smax(a,b)\leq \floor{ab}
+\]
+is immediate because each square has area \(1\), and the implementation also
+records the stronger elementary fact \(\Smax(a,b)=0\) if one side is \(<1\).
+
+The atlas imports the square-in-square records from
+\[
+  \texttt{https://kingbird.myphotos.cc/packing/squares\_in\_squares.html}
+\]
+for all entries with side length at most \(5\).  The imported manifest and
+corresponding SVG witness files are committed under \texttt{s\_witnesses/}.
+Each row gives a lower bound \(\Smax(s,s)\geq n\), rounded upward to the
+\(0.01\)-grid when the side length \(s\) is not itself a grid point.  If the
+source marks the entry as proved, the atlas also records the threshold upper
+bound
+\[
+  t<s \quad\Longrightarrow\quad \Smax(t,t)\leq n-1
+\]
+at the largest grid value \(t\) below \(s\).  Monotonicity then propagates that
+upper bound to all smaller rectangles.
 
 \section{Bounds entered directly}
 
@@ -1186,14 +1267,18 @@ since every axis-parallel bounding box of a finite subset has that form.
 
 \section{Consistency propagation}
 
-After direct bounds and witnesses have been merged, the atlas is closed under
+After direct bounds and witnesses have been merged, the atlases are closed under
 several elementary consistency rules.  Symmetry gives
 \[
-  \Nmax(a,b)=\Nmax(b,a).
+  \Nmax(a,b)=\Nmax(b,a),
+  \qquad
+  \Smax(a,b)=\Smax(b,a).
 \]
 Monotonicity gives, for \(a'\leq a\) and \(b'\leq b\),
 \[
-  \Nmax(a',b')\leq \Nmax(a,b).
+  \Nmax(a',b')\leq \Nmax(a,b),
+  \qquad
+  \Smax(a',b')\leq \Smax(a,b).
 \]
 Thus lower bounds propagate upward in both coordinates, while upper bounds
 propagate downward from larger rectangles to smaller ones.
@@ -1215,15 +1300,45 @@ then
   \Nmax(a,c)\geq L(a,b+c)-U(a,b).
 \]
 The implementation applies these rules with NumPy array operations until no
-entry changes, then writes the merged atlas back to disk.
+entry changes.
+
+For \(\Smax\), the analogous direct rule is superadditivity:
+\[
+  \Smax(a,b+c)\geq \Smax(a,b)+\Smax(a,c),
+\]
+again with the same rule in the other coordinate.  The implementation uses this
+both to push lower bounds upward and, dually, to improve upper bounds for a
+piece when an upper bound for the whole rectangle and a lower bound for the
+other piece are known.
+
+Finally, the generator propagates the comparison rules between the two
+atlases:
+\[
+  \Nmax(a,b)\geq \Smax(a,b),
+  \qquad
+  \Smax(a,b)\leq \Nmax(a-1,b-1),
+\]
+and
+\[
+  \Smax(a,b)\geq \Nmax(a-\sqrt2,b-\sqrt2).
+\]
+On the grid the \(\sqrt2\)-margin is rounded upward, which makes the
+propagated lower bound conservative.  The boundary-margin construction gives
+one further cross lower bound for \(a,b\geq1\):
+\[
+  \Nmax(a,b)\geq 2\floor{a}+2\floor{b}+\Smax(a-1,b-1).
+\]
+The update script iterates the one-atlas and cross-atlas rules to a fixed point,
+then writes both merged atlases back to disk.
 
 \section{Generated figures}
 
 The figures in this section are generated during the PDF build by the book
-figure script.  The atlas heatmaps are read from \texttt{atlas/bounds.csv}; the
-witness gallery is read from the saved witness JSON files and their interval
-certificates.  Thus the diagrams below are part of the build output rather than
-hand-maintained illustrations.
+figure script.  The heatmaps are read from \texttt{atlas/bounds.csv} and
+\texttt{atlas/s\_bounds.csv}; the witness gallery is read from the saved
+\(\Nmax\) witness JSON files and their interval certificates.  Thus the
+diagrams below are part of the build output rather than hand-maintained
+illustrations.
 
 \input{build/figures/atlas_figures.tex}
 

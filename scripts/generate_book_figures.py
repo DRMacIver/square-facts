@@ -153,7 +153,13 @@ def image_orientation(values: np.ndarray) -> np.ndarray:
     return np.flipud(values.T)
 
 
-def generate_atlas_figures(atlas_path: Path, out_dir: Path) -> None:
+def write_atlas_heatmap_set(
+    atlas_path: Path,
+    out_dir: Path,
+    prefix: str,
+    caption_name: str,
+    label: str,
+) -> str:
     lower, upper = read_atlas(atlas_path)
     gap = upper - lower
     points = int(lower.size)
@@ -183,57 +189,77 @@ def generate_atlas_figures(atlas_path: Path, out_dir: Path) -> None:
     ]
 
     write_png_rgb(
-        out_dir / "atlas_lower.png",
+        out_dir / f"{prefix}_lower.png",
         heatmap_pixels(image_orientation(lower), int(lower.min()), max_lower, lower_stops),
     )
     write_png_rgb(
-        out_dir / "atlas_upper.png",
+        out_dir / f"{prefix}_upper.png",
         heatmap_pixels(image_orientation(upper), int(upper.min()), max_upper, upper_stops),
     )
     write_png_rgb(
-        out_dir / "atlas_gap.png",
+        out_dir / f"{prefix}_gap.png",
         heatmap_pixels(image_orientation(gap), 0, max_gap, gap_stops),
     )
 
+    return "\n".join(
+        [
+            r"\begin{figure}[p]",
+            r"\centering",
+            r"\begin{minipage}{0.31\textwidth}",
+            r"\centering",
+            rf"\includegraphics[width=\linewidth]{{build/figures/{prefix}_lower.png}}",
+            r"\par\small Lower bound",
+            r"\end{minipage}\hfill",
+            r"\begin{minipage}{0.31\textwidth}",
+            r"\centering",
+            rf"\includegraphics[width=\linewidth]{{build/figures/{prefix}_upper.png}}",
+            r"\par\small Upper bound",
+            r"\end{minipage}\hfill",
+            r"\begin{minipage}{0.31\textwidth}",
+            r"\centering",
+            rf"\includegraphics[width=\linewidth]{{build/figures/{prefix}_gap.png}}",
+            r"\par\small Gap",
+            r"\end{minipage}",
+            r"\caption{Generated "
+            + caption_name
+            + r" heatmaps from \texttt{"
+            + tex_escape(atlas_path)
+            + r"}.  The horizontal axis is \(a\), the vertical axis is \(b\),"
+            + r" and both run from \(0\) to \(5\).  The current atlas has "
+            + f"{points:,}"
+            + r" grid points, "
+            + f"{resolved:,}"
+            + r" resolved points, and maximum gap "
+            + f"{max_gap}"
+            + r".  The largest displayed lower and upper bounds are "
+            + f"{max_lower}"
+            + r" and "
+            + f"{max_upper}"
+            + r", respectively.}",
+            rf"\label{{{label}}}",
+            r"\end{figure}",
+            "",
+        ]
+    )
+
+
+def generate_atlas_figures(atlas_path: Path, s_atlas_path: Path, out_dir: Path) -> None:
     tex = out_dir / "atlas_figures.tex"
     tex.write_text(
-        "\n".join(
-            [
-                r"\begin{figure}[p]",
-                r"\centering",
-                r"\begin{minipage}{0.31\textwidth}",
-                r"\centering",
-                r"\includegraphics[width=\linewidth]{build/figures/atlas_lower.png}",
-                r"\par\small Lower bound",
-                r"\end{minipage}\hfill",
-                r"\begin{minipage}{0.31\textwidth}",
-                r"\centering",
-                r"\includegraphics[width=\linewidth]{build/figures/atlas_upper.png}",
-                r"\par\small Upper bound",
-                r"\end{minipage}\hfill",
-                r"\begin{minipage}{0.31\textwidth}",
-                r"\centering",
-                r"\includegraphics[width=\linewidth]{build/figures/atlas_gap.png}",
-                r"\par\small Gap",
-                r"\end{minipage}",
-                r"\caption{Generated atlas heatmaps from \texttt{"
-                + tex_escape(atlas_path)
-                + r"}.  The horizontal axis is \(a\), the vertical axis is \(b\),"
-                + r" and both run from \(0\) to \(5\).  The current atlas has "
-                + f"{points:,}"
-                + r" grid points, "
-                + f"{resolved:,}"
-                + r" resolved points, and maximum gap "
-                + f"{max_gap}"
-                + r".  The largest displayed lower and upper bounds are "
-                + f"{max_lower}"
-                + r" and "
-                + f"{max_upper}"
-                + r", respectively.}",
-                r"\label{fig:atlas-heatmaps}",
-                r"\end{figure}",
-                "",
-            ]
+        write_atlas_heatmap_set(
+            atlas_path,
+            out_dir,
+            "atlas",
+            r"\(\Nmax\) atlas",
+            "fig:atlas-heatmaps",
+        )
+        + "\n"
+        + write_atlas_heatmap_set(
+            s_atlas_path,
+            out_dir,
+            "s_atlas",
+            r"\(\Smax\) atlas",
+            "fig:s-atlas-heatmaps",
         )
     )
 
@@ -397,6 +423,7 @@ def generate_witness_gallery(witness_dir: Path, out_dir: Path) -> None:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--atlas-path", type=Path, default=Path("atlas/bounds.csv"))
+    parser.add_argument("--s-atlas-path", type=Path, default=Path("atlas/s_bounds.csv"))
     parser.add_argument("--witness-dir", type=Path, default=Path("witnesses"))
     parser.add_argument("--out-dir", type=Path, default=Path("build/figures"))
     return parser.parse_args()
@@ -405,7 +432,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    generate_atlas_figures(args.atlas_path, args.out_dir)
+    generate_atlas_figures(args.atlas_path, args.s_atlas_path, args.out_dir)
     generate_witness_gallery(args.witness_dir, args.out_dir)
     print(f"Wrote generated book figures under {args.out_dir}")
 

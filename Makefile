@@ -3,12 +3,15 @@ TEX_MAIN := doc/square_packing_book.tex
 TEX_JOB := $(basename $(notdir $(TEX_MAIN)))
 PDF := $(BUILD_DIR)/$(TEX_JOB).pdf
 ATLAS_DIR := $(BUILD_DIR)/atlas
+S_ATLAS_DIR := $(BUILD_DIR)/s_atlas
 ATLAS_FILE := atlas/bounds.csv
+S_ATLAS_FILE := atlas/s_bounds.csv
 CERT_DIR := witnesses/certificates
 UV_CACHE_DIR := $(BUILD_DIR)/uv-cache
 FIGURE_DIR := $(BUILD_DIR)/figures
 FIGURE_STAMP := $(FIGURE_DIR)/.stamp
 WITNESS_SOURCES := $(wildcard witnesses/candidates/*.json witnesses/certificates/*.json)
+S_WITNESS_SOURCES := $(wildcard s_witnesses/kingbird/manifest.csv s_witnesses/kingbird/svg/*.svg)
 
 export PATH := /Library/TeX/texbin:$(PATH)
 
@@ -32,7 +35,7 @@ SEARCH_CAMPAIGN_ARGS ?= --trials 100 --search-seconds 2 --tighten-seconds 1
 SAT_ARGS ?= --a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box --out $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 export PDFLATEX
 
-.PHONY: all pdf doc python-env figures atlas sat-impossible rust packing-search tighten-packing certify-packing certify-tightened-packing random-search-campaign witness lean check clean
+.PHONY: all pdf doc python-env figures atlas atlas-enrich sat-impossible rust packing-search tighten-packing certify-packing certify-tightened-packing random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -45,13 +48,14 @@ python-env:
 
 figures: $(FIGURE_STAMP)
 
-$(FIGURE_STAMP): scripts/generate_book_figures.py atlas/bounds.csv $(WITNESS_SOURCES)
+$(FIGURE_STAMP): scripts/generate_book_figures.py atlas/bounds.csv $(S_ATLAS_FILE) $(WITNESS_SOURCES) $(S_WITNESS_SOURCES)
 	@if [ ! -x "$(PYTHON)" ]; then \
 		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
 		exit 1; \
 	fi
 	$(PYTHON) scripts/generate_book_figures.py \
 		--atlas-path $(ATLAS_FILE) \
+		--s-atlas-path $(S_ATLAS_FILE) \
 		--witness-dir witnesses \
 		--out-dir $(FIGURE_DIR)
 	@touch $(FIGURE_STAMP)
@@ -62,9 +66,21 @@ atlas:
 		exit 1; \
 	fi
 	$(PYTHON) scripts/bounds_atlas.py \
-		--atlas-path $(ATLAS_FILE) \
+		--atlas-path $(ATLAS_FILE) --s-atlas-path $(S_ATLAS_FILE) \
 		--report-dir $(ATLAS_DIR) --cert-dir $(CERT_DIR) \
-		--d-max $(D_MAX) --exact-d-max $(EXACT_D_MAX)
+		--s-report-dir $(S_ATLAS_DIR)
+
+atlas-enrich:
+	@if [ ! -x "$(PYTHON)" ]; then \
+		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
+		exit 1; \
+	fi
+	$(PYTHON) scripts/bounds_atlas.py \
+		--atlas-path $(ATLAS_FILE) --s-atlas-path $(S_ATLAS_FILE) \
+		--report-dir $(ATLAS_DIR) --cert-dir $(CERT_DIR) \
+		--s-report-dir $(S_ATLAS_DIR) \
+		--d-max $(D_MAX) --exact-d-max $(EXACT_D_MAX) \
+		--recompute-bound-families
 
 sat-impossible:
 	@if [ ! -x "$(PYTHON)" ]; then \

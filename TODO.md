@@ -53,12 +53,16 @@ SquareFacts.RotatedSquare.centeredRectangleScoreMeasure_real_openUnitSquare_ge_o
 
 ## Computational Atlas Tasks
 
-The new informal goal is to determine `N_max(a,b)` for `0 <= a,b <= 5`, with a
-complete map on the `0.01` grid as the first concrete target.
+The new informal goal is to determine `N_max(a,b)` and the contained-packing
+variant `S_max(a,b)` for `0 <= a,b <= 5`, with complete maps on the `0.01`
+grid as the first concrete target.
 
 1. Maintain `make atlas` as the reproducible current-bounds updater.  The
-   persistent working file is `atlas/bounds.csv`; derived summaries live under
-   gitignored `build/atlas/`.
+   persistent working files are `atlas/bounds.csv` for `N_max` and
+   `atlas/s_bounds.csv` for `S_max`; derived summaries live under gitignored
+   `build/atlas/` and `build/s_atlas/`.  Keep this target to committed-input
+   consistency closure; use explicit one-off tools or `make atlas-enrich` for
+   expensive direct bound generation.
 2. Improve upper bounds for unresolved grid points, preferably by analytic
    families that cover regions rather than isolated points.
 3. Improve lower bounds with the Rust `packing-search` tool, starting from
@@ -101,6 +105,9 @@ complete map on the `0.01` grid as the first concrete target.
 12. Improve diameter-cover upper bounds.  The current atlas only tries small
     rectangular grids of diameter-`< 1` cells; triangular, staggered, or
     adaptive covers may close additional small-rectangle cells.
+13. Use the `S_max` atlas to look for contained-packing threshold problems that
+    feed back into `N_max`, especially through the unit-margin and boundary
+    cross-rules.
 
 ## Verification Commands
 
@@ -109,5 +116,5 @@ make check
 make atlas
 ```
 
-The atlas reports are written to `build/atlas/`; the persistent atlas itself is
-`atlas/bounds.csv`.
+The atlas reports are written to `build/atlas/` and `build/s_atlas/`; the
+persistent atlases are `atlas/bounds.csv` and `atlas/s_bounds.csv`.

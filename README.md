@@ -53,7 +53,8 @@ make rust   # builds the Rust search tools
 make python-env  # creates .venv from pyproject.toml/uv.lock with uv
 make all    # checks Lean and builds the PDF and Rust tools
 make check  # also scans Lean files for sorry/admit/axiom placeholders
-make atlas  # updates atlas/bounds.csv and writes reports under build/atlas/
+make atlas  # updates atlas/bounds.csv and atlas/s_bounds.csv
+make atlas-enrich  # opt-in expensive recomputation of direct bound families
 make sat-impossible  # targeted SAT abstraction for one hard upper-bound cell
 make packing-search  # searches for an explicit construction candidate
 make tighten-packing  # shrinks the saved candidate's center rectangle
@@ -63,22 +64,29 @@ make witness  # search, tighten, certify, and merge the default candidate
 ```
 
 The PDF build first regenerates the atlas heatmaps and witness-gallery inputs
-from `atlas/bounds.csv` and `witnesses/`, then uses `latexmk` when it is
-available and otherwise falls back to rerunning `pdflatex` until references
-settle.  The generated files live under `build/`, which is ignored by git.
+from `atlas/bounds.csv`, `atlas/s_bounds.csv`, and `witnesses/`, then uses
+`latexmk` when it is available and otherwise falls back to rerunning `pdflatex`
+until references settle.  The generated files live under `build/`, which is
+ignored by git.
 
-The atlas target updates the persistent `0.01`-grid file
-`atlas/bounds.csv`, preserving stronger bounds already present.  Its
-lattice-construction lower bounds use finite sum-of-two-squares search cutoffs
-and its Python dependencies are managed by `uv` through `pyproject.toml` and
-`uv.lock`.  Run `make python-env` once after checkout or dependency changes;
-`make atlas` then uses `.venv/bin/python` for repeatable local runs.  The
-default atlas run searches both lattice cutoffs through `D <= 500`; configure
-`D_MAX` for average coset bounds and `EXACT_D_MAX` for exact sampled-coset
-counts if you want to override that, for example:
+The atlas target updates persistent `0.01`-grid files for both center packings
+(`atlas/bounds.csv`, for `N_max`) and contained packings
+(`atlas/s_bounds.csv`, for `S_max`), preserving stronger bounds already
+present.  The normal `make atlas` path reads committed certificates/imported
+witnesses and propagates consistency rules within and between `N_max` and
+`S_max`; it does not rerun expensive lattice or cover searches.  Python
+dependencies are managed by `uv` through `pyproject.toml` and `uv.lock`.  Run
+`make python-env` once after checkout or dependency changes; `make atlas` then
+uses `.venv/bin/python` for repeatable local runs.
+
+The opt-in `make atlas-enrich` target reruns the older direct bound families,
+including finite sum-of-two-squares lattice lower-bound scans and cover upper
+bounds.  It uses `D <= 500` by default; configure `D_MAX` for average coset
+bounds and `EXACT_D_MAX` for exact sampled-coset counts if you want to override
+that, for example:
 
 ```bash
-make atlas D_MAX=2500 EXACT_D_MAX=2500
+make atlas-enrich D_MAX=2500 EXACT_D_MAX=2500
 ```
 
 The exploratory construction search is a Rust binary.  Override
