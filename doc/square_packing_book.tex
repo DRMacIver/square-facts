@@ -830,6 +830,57 @@ common axes, so the five squares have disjoint interiors and their centres lie
 in \(\rect{a}{b}\).
 \end{proof}
 
+\section{A six-square sheared-grid construction}
+
+The next construction explains the tall, narrow six-square witnesses found by
+search.  It is a two-column, three-row grid, but the rows are sheared so that
+the height can be slightly less than \(2\).
+
+\begin{proposition}[Six-square sheared grid]
+\label{prop:six-square-sheared-grid}
+Let \(0<h\leq2\).  If
+\[
+  a\geq \frac2h+\sqrt{4-h^2},
+\]
+then
+\[
+  \Nmax(a,h)\geq6.
+\]
+The same conclusion holds with the two sides interchanged.
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+  s=\frac h2,\qquad c=\sqrt{1-s^2},
+\]
+so \(c^2+s^2=1\).  Let
+\[
+  u=(c,s),\qquad v=(-s,c),\qquad H=(1/s,0).
+\]
+Use \(u\) and \(v\) as the common side directions of the six unit squares, and
+place their centres at
+\[
+  ku+mH,\qquad k\in\{0,1,2\},\quad m\in\{0,1\}.
+\]
+These centres lie in a rectangle of height \(2s=h\) and width
+\[
+  1/s+2c=\frac2h+\sqrt{4-h^2}\leq a.
+\]
+
+It remains to check disjointness.  The difference between two centres is
+\[
+  ku+mH
+\]
+with \(k\in\{-2,-1,0,1,2\}\), \(m\in\{-1,0,1\}\), and not both zero.  If
+\(m=0\), then \(|(ku)\cdot u|=|k|\geq1\).  If \(m\ne0\), then
+\[
+  |(ku+mH)\cdot v|=|mH\cdot v|=1,
+\]
+because \(u\cdot v=0\) and \(H\cdot v=-1\).  Thus every pair is separated on a
+common square axis, so the interiors are disjoint.
+\end{proof}
+
 \section{A sharper sampled-lattice variant}
 
 The proof of Theorem~\ref{thm:lattice-lower-bound} uses only the average size
@@ -979,7 +1030,8 @@ center in the new top strip and pushes all other centers down by
 The initial lower bounds include the axis-parallel integer grid, the diagonal
 chain construction, the three-square sheared-L construction, the five-square
 corner-centre construction of
-Proposition~\ref{prop:five-square-corner-center}, the average rotated-lattice
+Proposition~\ref{prop:five-square-corner-center}, the six-square sheared grid
+of Proposition~\ref{prop:six-square-sheared-grid}, the average rotated-lattice
 lower bound of Theorem~\ref{thm:lattice-lower-bound}, and the exact
 sampled-coset variant.  In the implementation these lattice searches are
 finite: the script ranges over integer vectors \(w=(p,q)\) with \(D=p^2+q^2\)

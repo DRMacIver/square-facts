@@ -214,6 +214,23 @@ def initial_lower_bound(i: int, j: int, scale: int) -> tuple[int, str]:
         lower = 5
         source = "five_square_corner_center"
 
+    def six_square_sheared_grid(width: int, height: int) -> bool:
+        if height <= 0 or height > 2 * scale:
+            return False
+        remainder = width * height - 2 * scale * scale
+        return (
+            remainder >= 0
+            and remainder * remainder
+            >= height * height * (4 * scale * scale - height * height)
+        )
+
+    if (
+        (six_square_sheared_grid(i, j) or six_square_sheared_grid(j, i))
+        and lower < 6
+    ):
+        lower = 6
+        source = "six_square_sheared_grid"
+
     return lower, source
 
 
