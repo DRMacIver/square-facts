@@ -8,7 +8,7 @@ use anyhow::{bail, Context, Result};
 use clap::Parser;
 use rand::{Rng, SeedableRng};
 use rand_xoshiro::Xoshiro256PlusPlus;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 #[derive(Parser, Debug)]
 #[command(
@@ -39,6 +39,9 @@ struct Args {
 
     #[arg(long)]
     out: Option<PathBuf>,
+
+    #[arg(long)]
+    sat_seed: Option<PathBuf>,
 
     #[arg(long)]
     require_valid: bool,
@@ -84,6 +87,28 @@ struct LatticeCandidate {
     d: i32,
     p: i32,
     q: i32,
+}
+
+#[derive(Clone, Copy, Debug)]
+struct CenterSeed {
+    x: f64,
+    y: f64,
+}
+
+#[derive(Debug, Deserialize)]
+struct SatSeedFile {
+    center_search_result: Option<SatCenterSearchResult>,
+}
+
+#[derive(Debug, Deserialize)]
+struct SatCenterSearchResult {
+    centers: Option<Vec<CenterSeedText>>,
+}
+
+#[derive(Debug, Deserialize)]
+struct CenterSeedText {
+    x: f64,
+    y: f64,
 }
 
 #[derive(Debug, Serialize)]
@@ -173,6 +198,50 @@ fn random_square(args: &Args, rng: &mut impl Rng) -> Square {
     }
 }
 
+fn load_sat_seed(args: &Args) -> Result<Option<Vec<CenterSeed>>> {
+    let Some(path) = &args.sat_seed else {
+        return Ok(None);
+    };
+
+    let text = fs::read_to_string(path)
+        .with_context(|| format!("failed to read SAT seed {}", path.display()))?;
+    let seed_file: SatSeedFile = serde_json::from_str(&text)
+        .with_context(|| format!("failed to parse SAT seed {}", path.display()))?;
+    let search_result = seed_file
+        .center_search_result
+        .with_context(|| format!("SAT seed {} has no center_search_result", path.display()))?;
+    let centers = search_result
+        .centers
+        .with_context(|| format!("SAT seed {} has no centers", path.display()))?;
+    if centers.len() < args.n {
+        bail!(
+            "SAT seed {} has only {} centers, but --n is {}",
+            path.display(),
+            centers.len(),
+            args.n
+        );
+    }
+
+    let mut seed = Vec::with_capacity(args.n);
+    for (index, center) in centers.into_iter().take(args.n).enumerate() {
+        if !(0.0..=args.a).contains(&center.x) || !(0.0..=args.b).contains(&center.y) {
+            bail!(
+                "SAT seed center {index} = ({:.12}, {:.12}) is outside [0,{:.12}] x [0,{:.12}]",
+                center.x,
+                center.y,
+                args.a,
+                args.b
+            );
+        }
+        seed.push(CenterSeed {
+            x: center.x,
+            y: center.y,
+        });
+    }
+
+    Ok(Some(seed))
+}
+
 fn lattice_key(p: i32, q: i32, d: i32, x: i32, y: i32) -> (i32, i32) {
     (
         (p * x + q * y).rem_euclid(d),
@@ -260,15 +329,44 @@ fn initial_arrangement(args: &Args, rng: &mut impl Rng, lattice: &LatticeCandida
     }
 }
 
-fn anneal(args: &Args, lattice: &LatticeCandidate) -> Arrangement {
+fn sat_seed_arrangement(args: &Args, rng: &mut impl Rng, seed: &[CenterSeed]) -> Arrangement {
+    let squares = seed
+        .iter()
+        .take(args.n)
+        .map(|center| Square {
+            x: center.x,
+            y: center.y,
+            theta: rng.gen_range(0.0..FRAC_PI_2),
+        })
+        .collect();
+
+    Arrangement {
+        squares,
+        source: format!(
+            "sat_seed:{}",
+            args.sat_seed
+                .as_ref()
+                .map(|path| path.display().to_string())
+                .unwrap_or_else(|| "<none>".to_string())
+        ),
+    }
+}
+
+fn anneal(args: &Args, lattice: &LatticeCandidate, sat_seed: Option<&[CenterSeed]>) -> Arrangement {
     let deadline = Instant::now() + Duration::from_secs_f64(args.seconds);
     let mut rng = Xoshiro256PlusPlus::seed_from_u64(args.seed);
-    let mut global_best = initial_arrangement(args, &mut rng, lattice);
+    let mut global_best = if let Some(seed) = sat_seed {
+        sat_seed_arrangement(args, &mut rng, seed)
+    } else {
+        initial_arrangement(args, &mut rng, lattice)
+    };
     let mut global_score = score(&global_best.squares);
     let mut trial = 0_usize;
 
     while trial < args.trials && Instant::now() < deadline {
         let mut current = if trial == 0 {
+            global_best.clone()
+        } else if trial == 1 && sat_seed.is_some() {
             initial_arrangement(args, &mut rng, lattice)
         } else {
             Arrangement {
@@ -359,6 +457,7 @@ fn write_candidate(args: &Args, arrangement: &Arrangement, arrangement_score: Sc
 fn run() -> Result<()> {
     let args = Args::parse();
     validate_args(&args)?;
+    let sat_seed = load_sat_seed(&args)?;
 
     let lattice = best_lattice_candidate(&args);
     println!(
@@ -375,7 +474,7 @@ fn run() -> Result<()> {
             ),
         }
     } else {
-        anneal(&args, &lattice)
+        anneal(&args, &lattice, sat_seed.as_deref())
     };
 
     let arrangement_score = score(&arrangement.squares);

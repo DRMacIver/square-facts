@@ -89,6 +89,12 @@ path:
 make packing-search SEARCH_ARGS="--a 3.95 --b 4.86 --n 22 --seconds 30 --out build/search/3.95x4.86-n22.json"
 ```
 
+The search can also start from the numerical centers saved in a SAT survivor:
+
+```bash
+make packing-search SEARCH_ARGS="--a 1.99 --b 1.20 --n 6 --seconds 30 --sat-seed sat/survivors/1p99x1p20-n6-grid0p05.json --out build/search/1.99x1.20-n6-from-sat.json"
+```
+
 Search witnesses that matter should be written under `witnesses/candidates/`
 and committed.  Certified witnesses live under `witnesses/certificates/`; the
 certifier uses interval arithmetic to prove the saved centers are in the target
