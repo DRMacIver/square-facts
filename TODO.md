@@ -70,6 +70,22 @@ complete map on the `0.01` grid as the first concrete target.
    once the informal proof is stable.
 6. Defer Lean formalization until the informal theorem statements and proof
    strategy have settled.
+7. Add a witness-tightening pass after successful search: once an arrangement
+   is valid, try to shrink the enclosing rectangle side lengths `a` and `b`
+   while preserving disjointness, then save the tightened witness so its lower
+   bound propagates farther down the atlas.
+8. Investigate the small-width strip recursion.  For small `s` and grid step
+   `epsilon` with `sqrt(s^2 + epsilon^2) < 1/2`, either
+   `N_max(s,t+epsilon) = N_max(s,t)` or a new square has center coordinate in
+   `[t,t+epsilon]`; its inscribed circle covers a downward interval, giving a
+   candidate recursion of the form
+   `N_max(s,t+epsilon) <= max(N_max(s,t), N_max(s,t') + 1)` for the first grid
+   level `t' < t` not fully covered by that circle.  Make this precise and
+   turn it into atlas upper-bound propagation if sound.
+9. Do focused work on small rectangles `(a,b)`: these look like the easiest
+   source of impossibility results, they feed subadditivity and strip
+   recursion, and they will provide pruning information for any future
+   exhaustive search.
 
 ## Verification Commands
 
