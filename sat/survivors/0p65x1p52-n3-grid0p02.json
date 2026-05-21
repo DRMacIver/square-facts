@@ -1,0 +1,127 @@
+{
+  "a": "0.65",
+  "atlas_path": "atlas/bounds.csv",
+  "atlas_sha256": "54f35b52992e27684ccc49d5ad57305b17a334f4c2bf282f769cc24f747642f8",
+  "b": "1.52",
+  "cegar_iterations": 5,
+  "center_search": true,
+  "center_search_result": {
+    "centers": [
+      {
+        "x": 0.65,
+        "y": 0.0
+      },
+      {
+        "x": 1.9081958235744878e-17,
+        "y": 0.76
+      },
+      {
+        "x": 0.65,
+        "y": 1.52
+      }
+    ],
+    "message": "Optimization terminated successfully",
+    "min_margin": 9.999999999998899e-05,
+    "starts": 1,
+    "status": "feasible"
+  },
+  "center_search_starts": 4,
+  "center_search_tolerance": 1e-09,
+  "columns": 33,
+  "cut_mode": "box",
+  "distance_squeeze_cuts": true,
+  "edge_constraints": [
+    "left: U(63,152)=2 < 3",
+    "right: U(64,152)=2 < 3",
+    "bottom: U(65,150)=2 < 3",
+    "top: U(65,150)=2 < 3"
+  ],
+  "edge_strips": true,
+  "elapsed_seconds": 110.85233295802027,
+  "exactly_clauses": 30060,
+  "grid": "0.02",
+  "interval_center_cuts": true,
+  "interval_center_max_nodes": 50000,
+  "interval_center_resolution_depth": 8,
+  "last_center_interval_check": {
+    "max_nodes": 50000,
+    "nodes": 187,
+    "resolution_depth": 8,
+    "status": "unknown"
+  },
+  "last_orientation_cell_check": {
+    "checker": "target/release/check-cell-packing",
+    "max_depth": 80,
+    "max_nodes": 2000000,
+    "nodes": 2000001,
+    "output": "unknown: nodes=2000001, unknown_leaves=0, feasible_leaves=0, assignments=2, unknown_assignments=1, reason=max_nodes, mode=axis_assignments",
+    "status": "unknown"
+  },
+  "lazy_atlas_cuts": 0,
+  "lazy_cuts": 4,
+  "lazy_distance_squeeze_cuts": 4,
+  "lazy_geometric_cuts": 4,
+  "lazy_interval_center_cuts": 0,
+  "lazy_orientation_cell_cuts": 0,
+  "lazy_triple_area_cuts": 0,
+  "max_iterations": 1000,
+  "max_pair_clauses": 5000000,
+  "n": 3,
+  "orientation_cell_cuts": true,
+  "orientation_cell_max_depth": 80,
+  "orientation_cell_max_nodes": 2000000,
+  "orientation_checker": "target/release/check-cell-packing",
+  "pairwise_clauses": 2674340,
+  "rows": 76,
+  "selected_cells": [
+    {
+      "ix": 32,
+      "iy": 0,
+      "var": 33,
+      "x_interval": [
+        "16/25",
+        "13/20"
+      ],
+      "y_interval": [
+        "0",
+        "1/50"
+      ]
+    },
+    {
+      "ix": 0,
+      "iy": 38,
+      "var": 1255,
+      "x_interval": [
+        "0",
+        "1/50"
+      ],
+      "y_interval": [
+        "19/25",
+        "39/50"
+      ]
+    },
+    {
+      "ix": 32,
+      "iy": 75,
+      "var": 2508,
+      "x_interval": [
+        "16/25",
+        "13/20"
+      ],
+      "y_interval": [
+        "3/2",
+        "38/25"
+      ]
+    }
+  ],
+  "solver": "glucose3",
+  "solver_stats": {
+    "conflicts": 387,
+    "decisions": 8466,
+    "propagations": 712809,
+    "restarts": 8
+  },
+  "status": "sat",
+  "triple_area_cuts": true,
+  "variables": 2508
+}
