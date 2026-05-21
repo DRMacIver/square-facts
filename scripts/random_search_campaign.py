@@ -104,12 +104,22 @@ def choose_target(
     rows: list[AtlasRow],
     candidate_pool: int,
     min_gap: int,
+    target_step: int,
+    max_target_n: int | None,
 ) -> AtlasRow:
-    unresolved = [row for row in rows if row.gap >= min_gap and row.lower < row.upper]
+    def eligible(row: AtlasRow, gap_floor: int) -> bool:
+        if row.gap < gap_floor or row.lower >= row.upper:
+            return False
+        target_n = min(row.lower + target_step, row.upper)
+        return max_target_n is None or target_n <= max_target_n
+
+    unresolved = [row for row in rows if eligible(row, min_gap)]
     if not unresolved:
-        unresolved = [row for row in rows if row.gap > 0 and row.lower < row.upper]
+        unresolved = [row for row in rows if eligible(row, 1)]
     if not unresolved:
-        raise SystemExit("atlas has no unresolved rows")
+        if max_target_n is None:
+            raise SystemExit("atlas has no unresolved rows")
+        raise SystemExit(f"atlas has no unresolved rows with target <= {max_target_n}")
     unresolved.sort(key=lambda row: (row.gap, row.upper, row.lower), reverse=True)
     pool = unresolved[:candidate_pool]
     weights = [row.gap * row.gap for row in pool]
@@ -229,7 +239,14 @@ def campaign_paths(
 def run_trial(args: argparse.Namespace, rng: random.Random, trial: int) -> dict[str, object]:
     rows_before = read_atlas(args.atlas_path)
     metrics_before = atlas_metrics(rows_before)
-    row = choose_target(rng, rows_before, args.candidate_pool, args.min_gap)
+    row = choose_target(
+        rng,
+        rows_before,
+        args.candidate_pool,
+        args.min_gap,
+        args.target_step,
+        args.max_target_n,
+    )
     target_n = row.lower + args.target_step
     if target_n > row.upper:
         target_n = row.upper
@@ -399,6 +416,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--candidate-pool", type=int, default=2000)
     parser.add_argument("--min-gap", type=int, default=5)
     parser.add_argument("--target-step", type=int, default=1)
+    parser.add_argument("--max-target-n", type=int)
     parser.add_argument("--atlas-path", type=Path, default=Path("atlas/bounds.csv"))
     parser.add_argument("--report-dir", type=Path, default=Path("build/atlas"))
     parser.add_argument("--witness-dir", type=Path, default=Path("witnesses"))
