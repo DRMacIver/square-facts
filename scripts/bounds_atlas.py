@@ -21,6 +21,7 @@ import json
 from collections import Counter
 from dataclasses import dataclass
 from decimal import Decimal, ROUND_CEILING
+from functools import cache
 from math import isqrt
 from pathlib import Path
 
@@ -132,6 +133,96 @@ def diameter_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None:
     return pieces, f"diameter_cover:{m}x{n}"
 
 
+@cache
+def independence_number(adjacency: tuple[int, ...]) -> int:
+    """Return the exact independence number of a small bitset graph."""
+
+    memo = {0: 0}
+
+    def solve(candidates: int) -> int:
+        cached = memo.get(candidates)
+        if cached is not None:
+            return cached
+
+        remaining = candidates
+        pivot = 0
+        pivot_degree = -1
+        while remaining:
+            bit = remaining & -remaining
+            vertex = bit.bit_length() - 1
+            remaining ^= bit
+            degree = (adjacency[vertex] & candidates).bit_count()
+            if degree > pivot_degree:
+                pivot = vertex
+                pivot_degree = degree
+
+        pivot_bit = 1 << pivot
+        value = max(
+            solve(candidates & ~pivot_bit),
+            1 + solve(candidates & ~(pivot_bit | adjacency[pivot])),
+        )
+        memo[candidates] = value
+        return value
+
+    return solve((1 << len(adjacency)) - 1)
+
+
+@cache
+def cell_cover_bound(
+    i: int, j: int, scale: int, columns: int, rows: int
+) -> int | None:
+    """Upper bound from a uniform cell cover and center-distance incompatibility."""
+
+    if i * i * rows * rows + j * j * columns * columns >= (
+        scale * scale * columns * columns * rows * rows
+    ):
+        return None
+
+    vertex_count = columns * rows
+    adjacency = [0] * vertex_count
+    threshold = scale * scale * columns * columns * rows * rows
+    for x1 in range(columns):
+        for y1 in range(rows):
+            left = x1 * rows + y1
+            for x2 in range(columns):
+                for y2 in range(rows):
+                    right = x2 * rows + y2
+                    if right <= left:
+                        continue
+                    dx = (abs(x1 - x2) + 1) * i * rows
+                    dy = (abs(y1 - y2) + 1) * j * columns
+                    if dx * dx + dy * dy < threshold:
+                        adjacency[left] |= 1 << right
+                        adjacency[right] |= 1 << left
+
+    return independence_number(tuple(adjacency))
+
+
+def small_cell_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None:
+    if i > 2 * scale or j > 2 * scale:
+        return None
+
+    partitions = (
+        (4, 8),
+        (8, 4),
+        (5, 8),
+        (8, 5),
+        (6, 8),
+        (8, 6),
+        (6, 7),
+        (7, 6),
+    )
+    best: tuple[int, int, int] | None = None
+    for columns, rows in partitions:
+        bound = cell_cover_bound(i, j, scale, columns, rows)
+        if bound is not None and (best is None or bound < best[0]):
+            best = (bound, columns, rows)
+    if best is None:
+        return None
+    bound, columns, rows = best
+    return bound, f"cell_cover:{columns}x{rows}"
+
+
 def upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
     upper = center_bound_upper(i, j, scale)
     source = "center_bound"
@@ -183,6 +274,11 @@ def upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
         if strip_upper < upper:
             upper = strip_upper
             source = "ordered_center_strip"
+
+    if upper > 5:
+        cell_cover = small_cell_cover_bound(i, j, scale)
+        if cell_cover is not None and cell_cover[0] < upper:
+            upper, source = cell_cover
 
     return upper, source
 

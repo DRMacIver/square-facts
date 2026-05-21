@@ -1076,6 +1076,19 @@ most one center.  Thus
   \quad\Longrightarrow\quad
   \Nmax(a,b)\leq mn.
 \]
+The small-rectangle atlas also uses a finite refinement of this idea.  Partition
+\(\rect{a}{b}\) into an \(m\times n\) grid of subrectangles of side lengths
+\(a/m\) and \(b/n\), each of diameter less than \(1\).  Make a graph whose
+vertices are the subrectangles, with an edge between two distinct subrectangles
+when every pair of points, one in each subrectangle, has distance less than
+\(1\).  Since centers of two disjoint unit squares must be at distance at least
+\(1\), occupied subrectangles form an independent set in this graph.  Therefore
+\[
+  \Nmax(a,b)\leq \alpha(G),
+\]
+where \(\alpha(G)\) is the graph independence number.  The implementation uses
+this only for selected small \(m,n\) where the exact independence computation
+improves the atlas.
 The distance-between-centers lemma gives the diameter obstruction
 \[
   a^2+b^2<1 \quad\Longrightarrow\quad \Nmax(a,b)=1,
