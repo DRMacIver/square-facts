@@ -728,6 +728,68 @@ disjoint interiors, so
   \Nmax(r,h)\geq3.
 \]
 
+The same idea gives a longer alternating two-column chain.  The version below
+is deliberately not optimized over the orientation: the fixed \(45^\circ\)
+orientation is enough to close a broad family of thin-strip lower-bound gaps.
+
+\begin{proposition}[Alternating \(45^\circ\) chain]
+\label{prop:alternating-45-chain}
+Let \(w,h\geq0\), and put
+\[
+  \tau(w)=\max\left\{\frac1{\sqrt2},\,\sqrt2-w\right\}.
+\]
+For every integer \(n\geq1\), if
+\[
+  h\geq (n-1)\tau(w),
+\]
+then
+\[
+  \Nmax(w,h)\geq n.
+\]
+The same conclusion holds with the two sides interchanged.
+\end{proposition}
+
+\begin{proof}
+The case \(n=1\) is immediate, so assume \(n\geq2\).  Use the common side
+directions
+\[
+  u=\frac{(1,1)}{\sqrt2},
+  \qquad
+  v=\frac{(-1,1)}{\sqrt2}.
+\]
+Place centers
+\[
+  P_k=
+  \begin{cases}
+    (0,k\tau(w)), & k \text{ even},\\
+    (w,k\tau(w)), & k \text{ odd},
+  \end{cases}
+  \qquad 0\leq k<n.
+\]
+These centers have horizontal span \(w\) and vertical span
+\((n-1)\tau(w)\), so they lie in \(\rect{w}{h}\).
+
+It remains to check disjointness.  Take \(i<j\) and put \(m=j-i\).  If \(m\)
+is even, then \(P_j-P_i=(0,m\tau(w))\).  Since \(m\geq2\) and
+\(\tau(w)\geq1/\sqrt2\),
+\[
+  |(P_j-P_i)\cdot u|
+  =\frac{m\tau(w)}{\sqrt2}\geq1.
+\]
+If \(m\) is odd, then \(P_j-P_i\) is either \((w,m\tau(w))\) or
+\((-w,m\tau(w))\).  In the first case,
+\[
+  (P_j-P_i)\cdot u=\frac{w+m\tau(w)}{\sqrt2}
+  \geq\frac{w+\tau(w)}{\sqrt2}\geq1,
+\]
+and in the second case the same estimate holds for the projection onto \(v\):
+\[
+  (P_j-P_i)\cdot v=\frac{w+m\tau(w)}{\sqrt2}\geq1.
+\]
+Thus every pair of centers is separated by at least one unit on one of the
+common square axes.  Their open unit-square interiors are therefore disjoint.
+\end{proof}
+
 This chapter records systematic rotated-lattice improvements of these lower
 bounds.
 
@@ -1407,6 +1469,8 @@ center in the new top strip and pushes all other centers down by
 
 The initial lower bounds include the axis-parallel integer grid, the diagonal
 chain construction, the three-square sheared-L and side-midpoint constructions,
+the alternating \(45^\circ\) chain of
+Proposition~\ref{prop:alternating-45-chain},
 the rectangular sheared-grid construction of
 Proposition~\ref{prop:rectangular-sheared-grid},
 the two-column odd chain of Proposition~\ref{prop:two-column-odd-chain},

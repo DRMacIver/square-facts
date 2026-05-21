@@ -43,6 +43,8 @@ class AtlasConfig:
     max_index: int
     d_max: int
     exact_d_max: int
+    recompute_direct_lowers: bool
+    recompute_direct_bounds: bool
     recompute_bound_families: bool
     atlas_path: Path
     s_atlas_path: Path
@@ -448,6 +450,17 @@ def initial_lower_bound(i: int, j: int, scale: int) -> tuple[int, str]:
     ):
         lower = 3
         source = "three_square_side_midpoint"
+
+    max_chain_gaps = isqrt(2 * long * long) // scale + 2
+    for gaps in range(1, max_chain_gaps + 1):
+        if (
+            gaps * gaps * scale * scale <= 2 * long * long
+            and 2 * gaps * gaps * scale * scale <= (long + gaps * short) ** 2
+        ):
+            candidate = gaps + 1
+            if candidate > lower:
+                lower = candidate
+                source = "alternating_45_chain"
 
     if 0 < short <= scale:
         chain_rows = (short * long) // (scale * scale)
@@ -1328,10 +1341,16 @@ def write_atlas(config: AtlasConfig) -> None:
     config.s_report_dir.mkdir(parents=True, exist_ok=True)
     existing_rows = read_existing_atlas(config.atlas_path)
     existing_s_rows = read_existing_atlas(config.s_atlas_path)
-    if not existing_rows and not config.recompute_bound_families:
+    if (
+        not existing_rows
+        and not config.recompute_direct_lowers
+        and not config.recompute_direct_bounds
+        and not config.recompute_bound_families
+    ):
         raise SystemExit(
             f"{config.atlas_path} is missing or empty; run with "
-            "--recompute-bound-families to seed the N_max atlas"
+            "--recompute-direct-bounds or --recompute-bound-families to seed "
+            "the N_max atlas"
         )
     reps: dict[int, tuple[int, int]] = {}
     base_lower: list[list[int]] | None = None
@@ -1389,6 +1408,15 @@ def write_atlas(config: AtlasConfig) -> None:
                 hi, hi_source = upper_bound(i, j, config.scale)
                 lo = base_lower[i][j]
                 lo_source = base_lower_source[i][j]
+            elif config.recompute_direct_bounds:
+                lo, lo_source = initial_lower_bound(i, j, config.scale)
+                hi, hi_source = upper_bound(i, j, config.scale)
+            elif config.recompute_direct_lowers:
+                lo, lo_source = initial_lower_bound(i, j, config.scale)
+                if existing is not None:
+                    hi, hi_source = existing.upper, existing.upper_source
+                else:
+                    hi, hi_source = center_bound_upper(i, j, config.scale), "center_bound_seed"
             elif existing is not None:
                 lo, hi = existing.lower, existing.upper
                 lo_source, hi_source = existing.lower_source, existing.upper_source
@@ -1588,6 +1616,12 @@ def write_atlas(config: AtlasConfig) -> None:
         summary_file.write(f"certificate directory: {config.cert_dir}\n")
         summary_file.write(f"SAT certificate directory: {config.sat_cert_dir}\n")
         summary_file.write(
+            f"direct lower-bound recomputation: {config.recompute_direct_lowers}\n"
+        )
+        summary_file.write(
+            f"direct bound recomputation: {config.recompute_direct_bounds}\n"
+        )
+        summary_file.write(
             f"direct bound-family recomputation: {config.recompute_bound_families}\n"
         )
         if config.recompute_bound_families:
@@ -1785,6 +1819,22 @@ def parse_args() -> AtlasConfig:
     parser.add_argument("--d-max", type=int, default=500)
     parser.add_argument("--exact-d-max", type=int, default=500)
     parser.add_argument(
+        "--recompute-direct-lowers",
+        action="store_true",
+        help=(
+            "recompute direct theorem/formula lower bounds without rebuilding "
+            "expensive upper-bound covers or lattice tables"
+        ),
+    )
+    parser.add_argument(
+        "--recompute-direct-bounds",
+        action="store_true",
+        help=(
+            "recompute direct theorem/formula bounds without rebuilding the "
+            "expensive lattice lower tables"
+        ),
+    )
+    parser.add_argument(
         "--recompute-bound-families",
         action="store_true",
         help=(
@@ -1809,6 +1859,14 @@ def parse_args() -> AtlasConfig:
         max_index=args.max_index,
         d_max=args.d_max,
         exact_d_max=args.exact_d_max,
+        recompute_direct_lowers=(
+            args.recompute_direct_lowers
+            or args.recompute_direct_bounds
+            or args.recompute_bound_families
+        ),
+        recompute_direct_bounds=(
+            args.recompute_direct_bounds or args.recompute_bound_families
+        ),
         recompute_bound_families=args.recompute_bound_families,
         atlas_path=args.atlas_path,
         s_atlas_path=args.s_atlas_path,

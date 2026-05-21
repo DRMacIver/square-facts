@@ -80,6 +80,12 @@ dependencies are managed by `uv` through `pyproject.toml` and `uv.lock`.  Run
 `make python-env` once after checkout or dependency changes; `make atlas` then
 uses `.venv/bin/python` for repeatable local runs.
 
+When a new theorem/formula lower bound is added to the atlas code, use
+`make atlas-lowers` to recompute those direct lower bounds without rebuilding
+the more expensive upper-cover or lattice tables.  `make atlas-direct`
+recomputes both direct lower and upper bounds, still without rebuilding the
+lattice tables.
+
 The opt-in `make atlas-enrich` target reruns the older direct bound families,
 including finite sum-of-two-squares lattice lower-bound scans and cover upper
 bounds.  It uses `D <= 500` by default; configure `D_MAX` for average coset
