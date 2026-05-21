@@ -6,10 +6,10 @@ script computes the currently implemented bound families and merges them into a
 persistent CSV, preserving any stronger lower or upper bounds already present.
 
 Upper bounds come from the center-bound theorem, the diameter obstruction for
-two centers, and the thin-rectangle theorem.  Lower bounds come from explicit
-constructions: the integer grid, two opposite-corner centers, rotated lattice
-average bounds with D <= d_max, and exact sampled-lattice coset counts with
-D <= exact_d_max.
+two centers, three-square thin-rectangle and area-diameter obstructions, and
+subadditivity propagation.  Lower bounds come from explicit constructions: the
+integer grid, two opposite-corner centers, rotated lattice average bounds with
+D <= d_max, and exact sampled-lattice coset counts with D <= exact_d_max.
 """
 
 from __future__ import annotations
@@ -112,6 +112,10 @@ def upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
     if min(i, j) < scale and max(i, j) <= scale and upper > 2:
         upper = 2
         source = "thin_rectangle"
+
+    if i * j < scale * scale and i * i + j * j < 2 * scale * scale and upper > 2:
+        upper = 2
+        source = "area_diameter_three"
 
     return upper, source
 

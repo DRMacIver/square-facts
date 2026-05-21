@@ -337,6 +337,30 @@ On the other hand, Lemma~\ref{lem:triangle-rectangle} gives
 a contradiction.
 \end{proof}
 
+\begin{theorem}[Area-diameter three-square obstruction]
+\label{thm:area-diameter-three-square}
+If \(a,b\geq0\), \(ab<1\), and \(a^2+b^2<2\), then
+\[
+  \Nmax(a,b)\leq2.
+\]
+\end{theorem}
+
+\begin{proof}
+Again it is enough to rule out three squares.  Suppose three
+interior-disjoint unit squares have centers \(A,B,C\) in an \(a\times b\)
+rectangle.  By Lemma~\ref{lem:center-distance}, every side of
+\(\triangle ABC\) has length at least \(1\).  Since the rectangle has diagonal
+length less than \(\sqrt2\), every center distance is also less than
+\(\sqrt2\).
+
+If \(\triangle ABC\) had a right or obtuse angle, its longest side \(c\) would
+satisfy \(c^2\geq x^2+y^2\geq2\), where \(x,y\) are the other two side lengths.
+This contradicts \(c<\sqrt2\).  Hence the triangle is non-obtuse, so
+Lemma~\ref{lem:center-area} gives \([ABC]\geq1/2\).  But
+Lemma~\ref{lem:triangle-rectangle} gives \([ABC]\leq ab/2<1/2\), a
+contradiction.
+\end{proof}
+
 \begin{corollary}
 For the interior-disjoint convention, the infimum of possible values of \(s\)
 for which \(\Nmax(1,s)\geq 3\) is \(1\), and it is attained by three parallel
@@ -694,6 +718,13 @@ because two disjoint unit squares have centers at distance at least \(1\).
 The thin-rectangle theorem gives, after symmetry and monotonicity,
 \[
   \min(a,b)<1,\quad \max(a,b)\leq1
+  \quad\Longrightarrow\quad
+  \Nmax(a,b)\leq2.
+\]
+The area-diameter obstruction of
+Theorem~\ref{thm:area-diameter-three-square} gives the further direct rule
+\[
+  ab<1,\quad a^2+b^2<2
   \quad\Longrightarrow\quad
   \Nmax(a,b)\leq2.
 \]

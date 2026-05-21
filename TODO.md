@@ -86,6 +86,10 @@ complete map on the `0.01` grid as the first concrete target.
    source of impossibility results, they feed subadditivity and strip
    recursion, and they will provide pruning information for any future
    exhaustive search.
+10. Generalize the new area-diameter obstruction for three squares.  The
+    current rule proves `N_max(a,b) <= 2` from `ab < 1` and
+    `a^2 + b^2 < 2`; look for analogous area, diameter, and angle arguments
+    for four or more squares in small rectangles.
 
 ## Verification Commands
 
