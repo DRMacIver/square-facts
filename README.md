@@ -49,6 +49,7 @@ The repository has a small `make`-based build system:
 make pdf    # writes build/square_packing_book.pdf
 make lean   # checks the Lean proofs
 make rust   # builds the Rust search tools
+make python-env  # creates .venv from pyproject.toml/uv.lock with uv
 make all    # checks Lean and builds the PDF and Rust tools
 make check  # also scans Lean files for sorry/admit/axiom placeholders
 make atlas  # updates atlas/bounds.csv and writes reports under build/atlas/
@@ -63,9 +64,12 @@ rerunning `pdflatex` until references settle.  The generated files live under
 
 The atlas target updates the persistent `0.01`-grid file
 `atlas/bounds.csv`, preserving stronger bounds already present.  Its
-lattice-construction lower bounds use finite sum-of-two-squares search cutoffs,
-configurable with `D_MAX` for average coset bounds and `EXACT_D_MAX` for exact
-sampled-coset counts, for example:
+lattice-construction lower bounds use finite sum-of-two-squares search cutoffs
+and its Python dependencies are managed by `uv` through `pyproject.toml` and
+`uv.lock`.  Run `make python-env` once after checkout or dependency changes;
+`make atlas` then uses `.venv/bin/python` for repeatable local runs.  Configure
+`D_MAX` for average coset bounds and `EXACT_D_MAX` for exact sampled-coset
+counts, for example:
 
 ```bash
 make atlas D_MAX=2500 EXACT_D_MAX=500

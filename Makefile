@@ -5,13 +5,15 @@ PDF := $(BUILD_DIR)/$(TEX_JOB).pdf
 ATLAS_DIR := $(BUILD_DIR)/atlas
 ATLAS_FILE := atlas/bounds.csv
 CERT_DIR := witnesses/certificates
+UV_CACHE_DIR := $(BUILD_DIR)/uv-cache
 
 export PATH := /Library/TeX/texbin:$(PATH)
 
 LAKE ?= $(shell command -v lake 2>/dev/null || printf '%s' "$$HOME/.elan/bin/lake")
 LATEXMK ?= latexmk
 PDFLATEX ?= pdflatex
-PYTHON ?= python3
+UV ?= uv
+PYTHON ?= .venv/bin/python
 CARGO ?= cargo
 D_MAX ?= 500
 EXACT_D_MAX ?= 100
@@ -21,7 +23,7 @@ SEARCH_ARGS ?= --a 3.95 --b 4.86 --n 22 --seconds 5 --out $(WITNESS)
 CERTIFY_ARGS ?= $(WITNESS) --cert-out $(CERTIFICATE)
 export PDFLATEX
 
-.PHONY: all pdf doc atlas rust packing-search certify-packing witness lean check clean
+.PHONY: all pdf doc python-env atlas rust packing-search certify-packing witness lean check clean
 
 all: lean pdf rust
 
@@ -29,8 +31,16 @@ pdf: $(PDF)
 
 doc: pdf
 
+python-env:
+	UV_CACHE_DIR=$(UV_CACHE_DIR) $(UV) sync
+
 atlas:
-	$(PYTHON) scripts/bounds_atlas.py --atlas-path $(ATLAS_FILE) \
+	@if [ ! -x "$(PYTHON)" ]; then \
+		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
+		exit 1; \
+	fi
+	$(PYTHON) scripts/bounds_atlas.py \
+		--atlas-path $(ATLAS_FILE) \
 		--report-dir $(ATLAS_DIR) --cert-dir $(CERT_DIR) \
 		--d-max $(D_MAX) --exact-d-max $(EXACT_D_MAX)
 

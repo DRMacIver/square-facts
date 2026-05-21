@@ -19,8 +19,11 @@ import csv
 import json
 from collections import Counter
 from dataclasses import dataclass
+from decimal import Decimal, ROUND_CEILING
 from math import isqrt
 from pathlib import Path
+
+import numpy as np
 
 
 @dataclass(frozen=True)
@@ -48,6 +51,23 @@ class AtlasRow:
 
     def gap(self) -> int:
         return self.upper - self.lower
+
+
+@dataclass
+class PropagationStats:
+    symmetry_lower: int = 0
+    symmetry_upper: int = 0
+    monotone_lower: int = 0
+    monotone_upper: int = 0
+    subadditive_upper: int = 0
+    subadditive_lower: int = 0
+    passes: int = 0
+
+    def total_lower(self) -> int:
+        return self.symmetry_lower + self.monotone_lower + self.subadditive_lower
+
+    def total_upper(self) -> int:
+        return self.symmetry_upper + self.monotone_upper + self.subadditive_upper
 
 
 def ceil_div(numerator: int, denominator: int) -> int:
@@ -221,6 +241,74 @@ def read_existing_atlas(path: Path) -> dict[tuple[int, int], AtlasRow]:
     return rows
 
 
+def add_certified_lower(
+    certified: dict[tuple[int, int], tuple[int, str]],
+    key: tuple[int, int],
+    value: int,
+    source: str,
+) -> None:
+    previous = certified.get(key)
+    if previous is None or value > previous[0]:
+        certified[key] = (value, source)
+
+
+def decimal_value(value: object) -> Decimal:
+    if isinstance(value, Decimal):
+        return value
+    return Decimal(str(value))
+
+
+def ceil_scaled(value: Decimal, scale: int) -> int:
+    return int((value * scale).to_integral_value(rounding=ROUND_CEILING))
+
+
+def add_witness_subset_lowers(
+    certified: dict[tuple[int, int], tuple[int, str]],
+    certificate_path: Path,
+    certificate: dict[str, object],
+    config: AtlasConfig,
+) -> None:
+    witness_path = Path(str(certificate["witness"]))
+    if not witness_path.exists():
+        raise SystemExit(f"certified witness is missing: {witness_path}")
+
+    with witness_path.open() as file:
+        witness = json.load(file, parse_float=Decimal)
+
+    points = [
+        (decimal_value(square["x"]), decimal_value(square["y"]))
+        for square in witness["squares"]
+    ]
+    xs = sorted({x for x, _ in points})
+    ys = sorted({y for _, y in points})
+    source = f"witness_subset:{certificate_path.name}"
+
+    for left in xs:
+        for right in xs:
+            if right < left:
+                continue
+            width_index = ceil_scaled(right - left, config.scale)
+            if width_index > config.max_index:
+                continue
+            x_filtered = [(x, y) for x, y in points if left <= x <= right]
+            for bottom in ys:
+                for top in ys:
+                    if top < bottom:
+                        continue
+                    height_index = ceil_scaled(top - bottom, config.scale)
+                    if height_index > config.max_index:
+                        continue
+                    count = sum(1 for _, y in x_filtered if bottom <= y <= top)
+                    if count == 0:
+                        continue
+                    add_certified_lower(
+                        certified,
+                        (width_index, height_index),
+                        count,
+                        source,
+                    )
+
+
 def read_certified_lowers(config: AtlasConfig) -> dict[tuple[int, int], tuple[int, str]]:
     certified: dict[tuple[int, int], tuple[int, str]] = {}
     if not config.cert_dir.exists():
@@ -239,9 +327,8 @@ def read_certified_lowers(config: AtlasConfig) -> dict[tuple[int, int], tuple[in
         n = int(certificate["n"])
         source = f"certified_witness:{path.name}"
         for key in {(a_index, b_index), (b_index, a_index)}:
-            previous = certified.get(key)
-            if previous is None or n > previous[0]:
-                certified[key] = (n, source)
+            add_certified_lower(certified, key, n, source)
+        add_witness_subset_lowers(certified, path, certificate, config)
 
     return certified
 
@@ -303,20 +390,165 @@ def write_rows(path: Path, rows: list[AtlasRow], scale: int) -> None:
     tmp_path.replace(path)
 
 
+def set_source_mask(
+    source: list[list[str]],
+    mask: np.ndarray,
+    label: str,
+    row_offset: int = 0,
+    col_offset: int = 0,
+) -> None:
+    for row, col in np.argwhere(mask):
+        source[int(row) + row_offset][int(col) + col_offset] = label
+
+
+def set_symmetry_source_mask(
+    source: list[list[str]], mask: np.ndarray, label: str
+) -> None:
+    for row, col in np.argwhere(mask):
+        source[int(row)][int(col)] = f"{label}:{int(col)},{int(row)}"
+
+
+def propagate_consistency(
+    lower: list[list[int]],
+    lower_source: list[list[str]],
+    upper: list[list[int]],
+    upper_source: list[list[str]],
+) -> PropagationStats:
+    stats = PropagationStats()
+    lower_array = np.array(lower, dtype=np.int16)
+    upper_array = np.array(upper, dtype=np.int16)
+    size = lower_array.shape[0]
+    max_passes = 20
+
+    for _ in range(max_passes):
+        stats.passes += 1
+        before = (stats.total_lower(), stats.total_upper())
+
+        transposed_lower = lower_array.T
+        mask = transposed_lower > lower_array
+        if mask.any():
+            lower_array[mask] = transposed_lower[mask]
+            stats.symmetry_lower += int(mask.sum())
+            set_symmetry_source_mask(lower_source, mask, "symmetry")
+
+        transposed_upper = upper_array.T
+        mask = transposed_upper < upper_array
+        if mask.any():
+            upper_array[mask] = transposed_upper[mask]
+            stats.symmetry_upper += int(mask.sum())
+            set_symmetry_source_mask(upper_source, mask, "symmetry")
+
+        prefix_lower = np.maximum.accumulate(
+            np.maximum.accumulate(lower_array, axis=0), axis=1
+        )
+        mask = prefix_lower > lower_array
+        if mask.any():
+            lower_array[mask] = prefix_lower[mask]
+            stats.monotone_lower += int(mask.sum())
+            set_source_mask(lower_source, mask, "monotone_lower")
+
+        suffix_upper = np.flip(
+            np.minimum.accumulate(
+                np.minimum.accumulate(np.flip(upper_array, axis=(0, 1)), axis=0),
+                axis=1,
+            ),
+            axis=(0, 1),
+        )
+        mask = suffix_upper < upper_array
+        if mask.any():
+            upper_array[mask] = suffix_upper[mask]
+            stats.monotone_upper += int(mask.sum())
+            set_source_mask(upper_source, mask, "monotone_upper")
+
+        for split in range(1, size):
+            candidate = upper_array[:, [split]] + upper_array[:, : size - split]
+            target = upper_array[:, split:]
+            mask = candidate < target
+            if mask.any():
+                target[mask] = candidate[mask]
+                stats.subadditive_upper += int(mask.sum())
+                set_source_mask(
+                    upper_source,
+                    mask,
+                    f"subadditive_y:{split}+*",
+                    col_offset=split,
+                )
+
+        for split in range(1, size):
+            candidate = upper_array[[split], :] + upper_array[: size - split, :]
+            target = upper_array[split:, :]
+            mask = candidate < target
+            if mask.any():
+                target[mask] = candidate[mask]
+                stats.subadditive_upper += int(mask.sum())
+                set_source_mask(
+                    upper_source,
+                    mask,
+                    f"subadditive_x:{split}+*",
+                    row_offset=split,
+                )
+
+        for split in range(size):
+            candidate = lower_array[:, split:] - upper_array[:, [split]]
+            target = lower_array[:, : size - split]
+            mask = candidate > target
+            if mask.any():
+                target[mask] = candidate[mask]
+                stats.subadditive_lower += int(mask.sum())
+                set_source_mask(lower_source, mask, f"subadditive_y_lower:*-{split}")
+
+        for split in range(size):
+            candidate = lower_array[split:, :] - upper_array[[split], :]
+            target = lower_array[: size - split, :]
+            mask = candidate > target
+            if mask.any():
+                target[mask] = candidate[mask]
+                stats.subadditive_lower += int(mask.sum())
+                set_source_mask(lower_source, mask, f"subadditive_x_lower:*-{split}")
+
+        transposed_lower = lower_array.T
+        mask = transposed_lower > lower_array
+        if mask.any():
+            lower_array[mask] = transposed_lower[mask]
+            stats.symmetry_lower += int(mask.sum())
+            set_symmetry_source_mask(lower_source, mask, "symmetry")
+
+        transposed_upper = upper_array.T
+        mask = transposed_upper < upper_array
+        if mask.any():
+            upper_array[mask] = transposed_upper[mask]
+            stats.symmetry_upper += int(mask.sum())
+            set_symmetry_source_mask(upper_source, mask, "symmetry")
+
+        if before == (stats.total_lower(), stats.total_upper()):
+            break
+    else:
+        raise SystemExit("consistency propagation did not converge")
+
+    for index in range(size):
+        lower[index][:] = [int(value) for value in lower_array[index]]
+        upper[index][:] = [int(value) for value in upper_array[index]]
+
+    return stats
+
+
 def write_atlas(config: AtlasConfig) -> None:
     config.report_dir.mkdir(parents=True, exist_ok=True)
     reps = sum_of_two_squares(config.d_max)
-    lower, lower_source = build_lower_tables(config, reps)
+    base_lower, base_lower_source = build_lower_tables(config, reps)
     existing_rows = read_existing_atlas(config.atlas_path)
     certified_lowers = read_certified_lowers(config)
+    size = config.max_index + 1
+    lower = [[0] * size for _ in range(size)]
+    upper = [[0] * size for _ in range(size)]
+    lower_source = [[""] * size for _ in range(size)]
+    upper_source = [[""] * size for _ in range(size)]
 
     unresolved_path = config.report_dir / "unresolved.csv"
     summary_path = config.report_dir / "summary.txt"
 
     total = 0
     resolved = 0
-    lower_updates = 0
-    upper_updates = 0
     contradictions: list[tuple[int, int, int, int]] = []
     gap_counter: Counter[int] = Counter()
     upper_counter: Counter[int] = Counter()
@@ -329,8 +561,8 @@ def write_atlas(config: AtlasConfig) -> None:
     for i in range(config.max_index + 1):
         for j in range(config.max_index + 1):
             hi, hi_source = upper_bound(i, j, config.scale)
-            lo = lower[i][j]
-            lo_source = lower_source[i][j]
+            lo = base_lower[i][j]
+            lo_source = base_lower_source[i][j]
             certified = certified_lowers.get((i, j))
             if certified is not None and certified[0] > lo:
                 lo, lo_source = certified
@@ -342,14 +574,35 @@ def write_atlas(config: AtlasConfig) -> None:
                 lower_source=lo_source,
                 upper_source=hi_source,
             )
-            row, lower_updated, upper_updated = merge_row(
+            row, _, _ = merge_row(
                 existing_rows.get(candidate.key()), candidate
             )
-            if lower_updated:
-                lower_updates += 1
-            if upper_updated:
-                upper_updates += 1
+            lower[i][j] = row.lower
+            upper[i][j] = row.upper
+            lower_source[i][j] = row.lower_source
+            upper_source[i][j] = row.upper_source
 
+    propagation_stats = propagate_consistency(
+        lower, lower_source, upper, upper_source
+    )
+
+    lower_updates = 0
+    upper_updates = 0
+    for i in range(config.max_index + 1):
+        for j in range(config.max_index + 1):
+            existing = existing_rows.get((i, j))
+            if existing is None or lower[i][j] > existing.lower:
+                lower_updates += 1
+            if existing is None or upper[i][j] < existing.upper:
+                upper_updates += 1
+            row = AtlasRow(
+                a_index=i,
+                b_index=j,
+                lower=lower[i][j],
+                upper=upper[i][j],
+                lower_source=lower_source[i][j],
+                upper_source=upper_source[i][j],
+            )
             gap = row.gap()
             if gap < 0:
                 contradictions.append((i, j, row.lower, row.upper))
@@ -403,6 +656,21 @@ def write_atlas(config: AtlasConfig) -> None:
 
         summary_file.write(f"lower-bound updates this run: {lower_updates}\n")
         summary_file.write(f"upper-bound updates this run: {upper_updates}\n")
+        summary_file.write(f"consistency propagation passes: {propagation_stats.passes}\n")
+        summary_file.write(
+            "propagation lower updates: "
+            f"{propagation_stats.total_lower()} "
+            f"(symmetry {propagation_stats.symmetry_lower}, "
+            f"monotone {propagation_stats.monotone_lower}, "
+            f"subadditive {propagation_stats.subadditive_lower})\n"
+        )
+        summary_file.write(
+            "propagation upper updates: "
+            f"{propagation_stats.total_upper()} "
+            f"(symmetry {propagation_stats.symmetry_upper}, "
+            f"monotone {propagation_stats.monotone_upper}, "
+            f"subadditive {propagation_stats.subadditive_upper})\n"
+        )
         summary_file.write(f"resolved points: {resolved}\n")
         summary_file.write(f"unresolved points: {total - resolved}\n")
         summary_file.write(f"max gap: {max_gap}\n")
