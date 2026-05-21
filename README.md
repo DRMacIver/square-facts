@@ -54,6 +54,7 @@ make python-env  # creates .venv from pyproject.toml/uv.lock with uv
 make all    # checks Lean and builds the PDF and Rust tools
 make check  # also scans Lean files for sorry/admit/axiom placeholders
 make atlas  # updates atlas/bounds.csv and writes reports under build/atlas/
+make sat-impossible  # targeted SAT abstraction for one hard upper-bound cell
 make packing-search  # searches for an explicit construction candidate
 make tighten-packing  # shrinks the saved candidate's center rectangle
 make certify-packing  # interval-certifies the default saved candidate
@@ -98,6 +99,25 @@ The `random-search-campaign` target repeatedly samples Pareto-maximal high-gap
 atlas entries, tries to find a `lower + 1` witness in the time budget, certifies
 raw and tightened placements separately when possible, and appends a progress
 CSV under `witnesses/campaigns/`.
+
+The `sat-impossible` target runs a deliberately targeted SAT abstraction for
+one rectangle and one target cardinality.  It is meant as an impossibility
+workbench for selected hard cells, not as part of the routine atlas update.  It
+partitions the center rectangle into a grid, uses one Boolean variable per
+cell, forces exactly `N` occupied cells, adds all pairwise cell incompatibility
+clauses whose farthest possible center distance is still less than `1`, and
+then lazily adds cuts from atlas upper bounds on bounding boxes of selected
+cells.  Override `SAT_ARGS` to choose the instance:
+
+```bash
+make sat-impossible SAT_ARGS="--a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box --out build/sat/1p96x2p00-n7.json"
+```
+
+A reported `unsat` result is an obstruction relative to the trusted atlas
+bounds and the SAT solver result; this first tool does not emit an independent
+proof log.  A reported `sat` result writes the surviving occupied cells, which
+should be treated as a concrete geometric follow-up question rather than a
+packing witness.
 
 ```bash
 ~/.elan/bin/lake build
