@@ -1,0 +1,15 @@
+{
+  "witness": "witnesses/candidates/small-1p31x1p98-n6-tight.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "scale": 100,
+  "a": "1.31",
+  "b": "1.98",
+  "a_index": 131,
+  "b_index": 198,
+  "n": 6,
+  "source": "anneal:trial=0,iterations=233126;tighten_input=build/small-region/1p41x1p98-n6.json;tighten:seconds=60.000,iterations=96674457,grid=(1.310000,1.980000);tighten_input=build/small-region/1p41x1p98-n6-tight.json;tighten:seconds=60.000,iterations=96190548,grid=(1.310000,1.980000)",
+  "square_count": 6,
+  "pair_count": 15,
+  "min_margin_lower": 0.000014084372281231161
+}
