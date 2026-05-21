@@ -361,6 +361,40 @@ Lemma~\ref{lem:triangle-rectangle} gives \([ABC]\leq ab/2<1/2\), a
 contradiction.
 \end{proof}
 
+\begin{theorem}[Ordered strip obstruction]
+\label{thm:ordered-strip}
+Let \(0\leq w<1\), and put \(d=\sqrt{1-w^2}\).  Then
+\[
+  \Nmax(w,h)\leq \left\lfloor\frac{h}{d}\right\rfloor+1.
+\]
+In particular, if \(h<2\sqrt{1-w^2}\), then \(\Nmax(w,h)\leq2\).
+\end{theorem}
+
+\begin{proof}
+Suppose \(n\) interior-disjoint unit squares have centers
+\[
+  P_1,\dots,P_n
+\]
+in a \(w\times h\) rectangle, ordered by their \(y\)-coordinates:
+\[
+  y_1\leq y_2\leq\cdots\leq y_n.
+\]
+Every pair of centers is at distance at least \(1\).  The horizontal
+separation between any two centers is at most \(w\), so each consecutive pair
+satisfies
+\[
+  y_{i+1}-y_i\geq\sqrt{1-w^2}=d.
+\]
+Therefore
+\[
+  h\geq y_n-y_1\geq(n-1)d,
+\]
+so \(n\leq h/d+1\), and hence
+\[
+  n\leq \left\lfloor\frac{h}{d}\right\rfloor+1.
+\]
+\end{proof}
+
 \begin{corollary}
 For the interior-disjoint convention, the infimum of possible values of \(s\)
 for which \(\Nmax(1,s)\geq 3\) is \(1\), and it is attained by three parallel
@@ -727,6 +761,16 @@ Theorem~\ref{thm:area-diameter-three-square} gives the further direct rule
   ab<1,\quad a^2+b^2<2
   \quad\Longrightarrow\quad
   \Nmax(a,b)\leq2.
+\]
+The ordered strip obstruction of Theorem~\ref{thm:ordered-strip}
+also gives
+\[
+  \min(a,b)<1
+  \quad\Longrightarrow\quad
+  \Nmax(a,b)\leq
+  \left\lfloor
+    \frac{\max(a,b)}{\sqrt{1-\min(a,b)^2}}
+  \right\rfloor+1.
 \]
 
 The initial lower bounds include the axis-parallel integer grid, the average

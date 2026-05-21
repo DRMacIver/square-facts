@@ -90,6 +90,10 @@ complete map on the `0.01` grid as the first concrete target.
     current rule proves `N_max(a,b) <= 2` from `ab < 1` and
     `a^2 + b^2 < 2`; look for analogous area, diameter, and angle arguments
     for four or more squares in small rectangles.
+11. Sharpen strip obstructions beyond consecutive-center spacing.  The current
+    ordered-strip rule proves
+    `N_max(w,h) <= floor(h / sqrt(1 - w^2)) + 1` for `w < 1`; stronger
+    arguments need to use more than adjacent vertical gaps.
 
 ## Verification Commands
 

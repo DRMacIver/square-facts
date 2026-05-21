@@ -101,6 +101,15 @@ def center_bound_upper(i: int, j: int, scale: int) -> int:
     return ((i + scale) * (j + scale)) // (scale * scale)
 
 
+def floor_div_sqrt(numerator: int, denominator: int) -> int:
+    value = isqrt((numerator * numerator) // denominator)
+    while (value + 1) * (value + 1) * denominator <= numerator * numerator:
+        value += 1
+    while value * value * denominator > numerator * numerator:
+        value -= 1
+    return value
+
+
 def upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
     upper = center_bound_upper(i, j, scale)
     source = "center_bound"
@@ -116,6 +125,22 @@ def upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
     if i * j < scale * scale and i * i + j * j < 2 * scale * scale and upper > 2:
         upper = 2
         source = "area_diameter_three"
+
+    short = min(i, j)
+    long = max(i, j)
+    if (
+        short < scale
+        and long * long < 4 * (scale * scale - short * short)
+        and upper > 2
+    ):
+        upper = 2
+        source = "three_center_strip"
+
+    if short < scale:
+        strip_upper = floor_div_sqrt(long, scale * scale - short * short) + 1
+        if strip_upper < upper:
+            upper = strip_upper
+            source = "ordered_center_strip"
 
     return upper, source
 
