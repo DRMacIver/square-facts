@@ -449,6 +449,13 @@ def initial_lower_bound(i: int, j: int, scale: int) -> tuple[int, str]:
         lower = 3
         source = "three_square_side_midpoint"
 
+    if 0 < short <= scale:
+        chain_rows = (short * long) // (scale * scale)
+        odd_chain = 2 * chain_rows + 1
+        if odd_chain > lower:
+            lower = odd_chain
+            source = "two_column_odd_chain"
+
     def sheared_grid(width: int, height: int, rows: int, columns: int) -> bool:
         if rows < 2 or columns < 2 or height <= 0:
             return False

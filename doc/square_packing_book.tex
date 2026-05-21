@@ -1060,6 +1060,74 @@ two sides.
 Apply Proposition~\ref{prop:rectangular-sheared-grid} with \(r=q=2\).
 \end{proof}
 
+\section{A two-column odd chain}
+
+The rectangular sheared grid gives many even-cardinality thin-strip
+constructions.  The following complementary construction gives odd
+cardinalities in a strip of width at most \(1\).
+
+\begin{proposition}[Two-column odd chain]\label{prop:two-column-odd-chain}
+Let \(0<w\leq1\), and let \(r\geq1\) be an integer.  If
+\[
+  h\geq\frac r w,
+\]
+then
+\[
+  \Nmax(w,h)\geq 2r+1.
+\]
+The same conclusion holds with the two sides interchanged.
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+  s=\sqrt{1-w^2},\qquad u=(w,s),\qquad v=(-s,w).
+\]
+Then \(u\) and \(v\) are orthonormal.  Use \(u\) and \(v\) as the common side
+directions of all squares.  Place centres in two columns:
+\[
+  L_k=\left(0,\frac{k}{w}\right)\quad(0\leq k\leq r),
+  \qquad
+  R_k=\left(w,s+\frac{k}{w}\right)\quad(0\leq k<r).
+\]
+There are \(r+1\) centres in the left column and \(r\) in the right column,
+for a total of \(2r+1\).  Their horizontal span is \(w\).  Their vertical
+coordinates lie between \(0\) and \(r/w\): the left column reaches \(r/w\), and
+the right column reaches
+\[
+  s+\frac{r-1}{w}\leq \frac r w,
+\]
+because \(sw\leq1\).  Thus all centres lie in \(\rect{w}{h}\).
+
+It remains to check disjointness.  Two centres in the same column differ by
+\[
+  \left(0,\frac{m}{w}\right)
+\]
+for some nonzero integer \(m\).  The projection of this difference onto \(v\)
+has absolute value \(|m|\), so it is at least \(1\).
+
+Now consider one centre from each column.  Its difference is
+\[
+  R_\ell-L_k=\left(w,s+\frac{m}{w}\right),
+  \qquad m=\ell-k\in\Z.
+\]
+If \(m=0\), then
+\[
+  (R_\ell-L_k)\cdot u=w^2+s^2=1.
+\]
+If \(m>0\), then
+\[
+  (R_\ell-L_k)\cdot u=1+\frac{ms}{w}\geq1.
+\]
+If \(m<0\), then
+\[
+  (R_\ell-L_k)\cdot v=m,
+\]
+so the projection onto \(v\) has absolute value at least \(1\).  Thus every
+pair of centres is separated by at least one unit on one of the common side
+axes, and the corresponding open unit-square interiors are disjoint.
+\end{proof}
+
 \section{A five-square corner-centre construction}
 
 The lattice constructions above are useful but not exhaustive.  The following
@@ -1341,6 +1409,7 @@ The initial lower bounds include the axis-parallel integer grid, the diagonal
 chain construction, the three-square sheared-L and side-midpoint constructions,
 the rectangular sheared-grid construction of
 Proposition~\ref{prop:rectangular-sheared-grid},
+the two-column odd chain of Proposition~\ref{prop:two-column-odd-chain},
 the five-square corner-centre construction of
 Proposition~\ref{prop:five-square-corner-center}, the average rotated-lattice
 lower bound of Theorem~\ref{thm:lattice-lower-bound}, and the exact
