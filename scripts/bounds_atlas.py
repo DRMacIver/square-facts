@@ -148,6 +148,14 @@ def upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
         upper = 2
         source = "thin_rectangle"
 
+    short = min(i, j)
+    long = max(i, j)
+    if short <= scale:
+        slab_upper = 2 * (long // scale + 1)
+        if slab_upper < upper:
+            upper = slab_upper
+            source = "unit_width_slab"
+
     if i * j < scale * scale and i * i + j * j < 2 * scale * scale and upper > 2:
         upper = 2
         source = "area_diameter_three"
@@ -162,8 +170,6 @@ def upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
         upper = 2
         source = "three_square_area_diagonal"
 
-    short = min(i, j)
-    long = max(i, j)
     if (
         short < scale
         and long * long < 4 * (scale * scale - short * short)

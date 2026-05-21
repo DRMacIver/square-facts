@@ -338,6 +338,22 @@ On the other hand, Lemma~\ref{lem:triangle-rectangle} gives
 a contradiction.
 \end{proof}
 
+\begin{corollary}[Unit-width slab bound]\label{cor:unit-width-slab}
+For every \(0\leq w\leq1\) and every \(h\geq0\),
+\[
+  \Nmax(w,h)\leq 2(\floor h+1).
+\]
+\end{corollary}
+
+\begin{proof}
+By monotonicity it is enough to consider \(w=1\).  Put
+\(m=\floor h+1\).  Split the height interval into \(m\) slabs of height
+\(h/m<1\), assigning centers on slab boundaries to either adjacent slab.  Each
+slab is contained in a \(1\times(h/m)\) rectangle with second side \(<1\), so
+Theorem~\ref{thm:three-square-thin} puts at most two centers in each slab.
+Summing over the \(m\) slabs gives the claim.
+\end{proof}
+
 \begin{theorem}[Area-diameter three-square obstruction]
 \label{thm:area-diameter-three-square}
 If \(a,b\geq0\), \(ab<1\), and \(a^2+b^2<2\), then
@@ -1070,6 +1086,12 @@ The thin-rectangle theorem gives, after symmetry and monotonicity,
   \min(a,b)<1,\quad \max(a,b)\leq1
   \quad\Longrightarrow\quad
   \Nmax(a,b)\leq2.
+\]
+The unit-width slab bound, Corollary~\ref{cor:unit-width-slab}, also gives
+\[
+  \min(a,b)\leq1
+  \quad\Longrightarrow\quad
+  \Nmax(a,b)\leq2(\floor{\max(a,b)}+1).
 \]
 The area-diameter obstruction of
 Theorem~\ref{thm:area-diameter-three-square} gives the further direct rule
