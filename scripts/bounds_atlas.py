@@ -126,6 +126,16 @@ def upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
         upper = 2
         source = "area_diameter_three"
 
+    diagonal_squared = i * i + j * j
+    if (
+        diagonal_squared < 4 * scale * scale
+        and 4 * i * i * j * j
+        < diagonal_squared * (4 * scale * scale - diagonal_squared)
+        and upper > 2
+    ):
+        upper = 2
+        source = "three_square_area_diagonal"
+
     short = min(i, j)
     long = max(i, j)
     if (

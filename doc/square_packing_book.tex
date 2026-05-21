@@ -361,6 +361,58 @@ Lemma~\ref{lem:triangle-rectangle} gives \([ABC]\leq ab/2<1/2\), a
 contradiction.
 \end{proof}
 
+\begin{theorem}[Diagonal-sensitive three-square area obstruction]
+\label{thm:three-square-area-diagonal}
+Let \(D=\sqrt{a^2+b^2}<2\).  If
+\[
+  2ab < D\sqrt{4-D^2},
+\]
+then \(\Nmax(a,b)\leq2\).
+\end{theorem}
+
+\begin{proof}
+Suppose three interior-disjoint unit squares have centers \(A,B,C\) in an
+\(a\times b\) rectangle.  The rectangle bounds every center distance by \(D\),
+and Lemma~\ref{lem:triangle-rectangle} bounds the center-triangle area by
+\[
+  [ABC]\leq\frac{ab}{2}.
+\]
+
+We claim that any such center triangle has area at least
+\[
+  \frac{D\sqrt{4-D^2}}{4}.
+\]
+If the triangle is non-obtuse, this follows from
+Lemma~\ref{lem:center-area}, since \(D\sqrt{4-D^2}/4\leq1/2\) for
+\(0\leq D<2\).
+
+It remains to consider the obtuse case.  Let \(c\) be the longest side.  The
+other two sides have length at least \(1\), and \(c\leq D<2\).  Taking the
+longest side as a base, the third vertex is at distance at least \(1\) from
+both endpoints of a segment of length \(c\).  Since \(c<2\), its height over
+that base is at least
+\[
+  \sqrt{1-\frac{c^2}{4}},
+\]
+with the minimum attained above the midpoint of the base.  Thus
+\[
+  [ABC]\geq \frac{c}{2}\sqrt{1-\frac{c^2}{4}}
+  = \frac{c\sqrt{4-c^2}}{4}.
+\]
+In an obtuse triangle with the other two sides at least \(1\), one has
+\(c\geq\sqrt2\).  The function \(x\sqrt{4-x^2}\) is decreasing on
+\([\sqrt2,2]\), so \(c\leq D\) gives
+\[
+  [ABC]\geq\frac{D\sqrt{4-D^2}}{4}.
+\]
+
+Combining the upper and lower area estimates gives
+\[
+  \frac{ab}{2}\geq\frac{D\sqrt{4-D^2}}{4},
+\]
+contrary to the hypothesis.
+\end{proof}
+
 \begin{theorem}[Ordered strip obstruction]
 \label{thm:ordered-strip}
 Let \(0\leq w<1\), and put \(d=\sqrt{1-w^2}\).  Then
@@ -759,6 +811,14 @@ The area-diameter obstruction of
 Theorem~\ref{thm:area-diameter-three-square} gives the further direct rule
 \[
   ab<1,\quad a^2+b^2<2
+  \quad\Longrightarrow\quad
+  \Nmax(a,b)\leq2.
+\]
+The diagonal-sensitive version, Theorem~\ref{thm:three-square-area-diagonal},
+also gives
+\[
+  D=\sqrt{a^2+b^2}<2,\quad
+  2ab<D\sqrt{4-D^2}
   \quad\Longrightarrow\quad
   \Nmax(a,b)\leq2.
 \]

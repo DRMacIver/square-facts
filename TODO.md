@@ -87,9 +87,10 @@ complete map on the `0.01` grid as the first concrete target.
    recursion, and they will provide pruning information for any future
    exhaustive search.
 10. Generalize the new area-diameter obstruction for three squares.  The
-    current rule proves `N_max(a,b) <= 2` from `ab < 1` and
-    `a^2 + b^2 < 2`; look for analogous area, diameter, and angle arguments
-    for four or more squares in small rectangles.
+    current rules prove `N_max(a,b) <= 2` from `ab < 1` plus
+    `a^2 + b^2 < 2`, and from the sharper diagonal-sensitive area condition;
+    look for analogous area, diameter, and angle arguments for four or more
+    squares in small rectangles.
 11. Sharpen strip obstructions beyond consecutive-center spacing.  The current
     ordered-strip rule proves
     `N_max(w,h) <= floor(h / sqrt(1 - w^2)) + 1` for `w < 1`; stronger
