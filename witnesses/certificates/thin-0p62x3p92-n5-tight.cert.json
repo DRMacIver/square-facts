@@ -1,0 +1,15 @@
+{
+  "witness": "witnesses/candidates/thin-0p62x3p92-n5-tight.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "scale": 100,
+  "a": "0.45",
+  "b": "3.87",
+  "a_index": 45,
+  "b_index": 387,
+  "n": 5,
+  "source": "anneal:trial=0,iterations=7176;tighten_input=witnesses/candidates/thin-0p62x3p92-n5-raw.json;tighten:seconds=20.000,iterations=32818712,grid=(0.450000,3.870000)",
+  "square_count": 5,
+  "pair_count": 10,
+  "min_margin_lower": 0.00005293414304452515
+}
