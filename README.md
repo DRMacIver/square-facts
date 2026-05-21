@@ -48,22 +48,33 @@ The repository has a small `make`-based build system:
 ```bash
 make pdf    # writes build/square_packing_book.pdf
 make lean   # checks the Lean proofs
-make all    # checks Lean and builds the PDF
+make rust   # builds the Rust search tools
+make all    # checks Lean and builds the PDF and Rust tools
 make check  # also scans Lean files for sorry/admit/axiom placeholders
-make atlas  # writes the current 0.01-grid bounds atlas under build/atlas/
+make atlas  # updates atlas/bounds.csv and writes reports under build/atlas/
+make packing-search  # searches for an explicit construction candidate
 ```
 
 The PDF build uses `latexmk` when it is available and otherwise falls back to
 rerunning `pdflatex` until references settle.  The generated files live under
 `build/`, which is ignored by git.
 
-The atlas target records rigorous upper and lower bounds currently known to the
-project.  Its lattice-construction lower bounds use finite sum-of-two-squares
-search cutoffs, configurable with `D_MAX` for average coset bounds and
-`EXACT_D_MAX` for exact sampled-coset counts, for example:
+The atlas target updates the persistent `0.01`-grid file
+`atlas/bounds.csv`, preserving stronger bounds already present.  Its
+lattice-construction lower bounds use finite sum-of-two-squares search cutoffs,
+configurable with `D_MAX` for average coset bounds and `EXACT_D_MAX` for exact
+sampled-coset counts, for example:
 
 ```bash
 make atlas D_MAX=2500 EXACT_D_MAX=500
+```
+
+The exploratory construction search is a Rust binary.  Override
+`SEARCH_ARGS` to choose the rectangle, target number of squares, and output
+path:
+
+```bash
+make packing-search SEARCH_ARGS="--a 3.95 --b 4.86 --n 22 --seconds 30 --out build/search/3.95x4.86-n22.json"
 ```
 
 ```bash

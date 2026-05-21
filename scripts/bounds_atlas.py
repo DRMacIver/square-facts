@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Generate a grid of currently known bounds for N_max(a,b).
+"""Update the persistent grid of currently known bounds for N_max(a,b).
 
-The generated atlas is a snapshot of rigorous bounds, not a claim of
-optimality.  Upper bounds come from the center-bound theorem, the diameter
-obstruction for two centers, and the thin-rectangle theorem.  Lower bounds come
-from explicit constructions: the integer grid, two opposite-corner centers,
-rotated lattice average bounds with D <= d_max, and exact sampled-lattice coset
-counts with D <= exact_d_max.
+The atlas is a snapshot of rigorous bounds, not a claim of optimality.  This
+script computes the currently implemented bound families and merges them into a
+persistent CSV, preserving any stronger lower or upper bounds already present.
+
+Upper bounds come from the center-bound theorem, the diameter obstruction for
+two centers, and the thin-rectangle theorem.  Lower bounds come from explicit
+constructions: the integer grid, two opposite-corner centers, rotated lattice
+average bounds with D <= d_max, and exact sampled-lattice coset counts with
+D <= exact_d_max.
 """
 
 from __future__ import annotations
@@ -25,7 +28,24 @@ class AtlasConfig:
     max_index: int
     d_max: int
     exact_d_max: int
-    out_dir: Path
+    atlas_path: Path
+    report_dir: Path
+
+
+@dataclass
+class AtlasRow:
+    a_index: int
+    b_index: int
+    lower: int
+    upper: int
+    lower_source: str
+    upper_source: str
+
+    def key(self) -> tuple[int, int]:
+        return (self.a_index, self.b_index)
+
+    def gap(self) -> int:
+        return self.upper - self.lower
 
 
 def ceil_div(numerator: int, denominator: int) -> int:
@@ -166,98 +186,173 @@ def build_lower_tables(
     return lower, lower_source
 
 
+FIELDNAMES = [
+    "a",
+    "b",
+    "a_index",
+    "b_index",
+    "lower",
+    "upper",
+    "gap",
+    "lower_source",
+    "upper_source",
+]
+
+
+def read_existing_atlas(path: Path) -> dict[tuple[int, int], AtlasRow]:
+    if not path.exists():
+        return {}
+
+    rows: dict[tuple[int, int], AtlasRow] = {}
+    with path.open(newline="") as file:
+        reader = csv.DictReader(file)
+        for raw in reader:
+            row = AtlasRow(
+                a_index=int(raw["a_index"]),
+                b_index=int(raw["b_index"]),
+                lower=int(raw["lower"]),
+                upper=int(raw["upper"]),
+                lower_source=raw["lower_source"],
+                upper_source=raw["upper_source"],
+            )
+            rows[row.key()] = row
+    return rows
+
+
+def merge_row(existing: AtlasRow | None, candidate: AtlasRow) -> tuple[AtlasRow, bool, bool]:
+    if existing is None:
+        return candidate, True, True
+
+    row = AtlasRow(
+        a_index=candidate.a_index,
+        b_index=candidate.b_index,
+        lower=existing.lower,
+        upper=existing.upper,
+        lower_source=existing.lower_source,
+        upper_source=existing.upper_source,
+    )
+    lower_updated = False
+    upper_updated = False
+
+    if candidate.lower > row.lower:
+        row.lower = candidate.lower
+        row.lower_source = candidate.lower_source
+        lower_updated = True
+    elif candidate.lower == row.lower and not row.lower_source:
+        row.lower_source = candidate.lower_source
+
+    if candidate.upper < row.upper:
+        row.upper = candidate.upper
+        row.upper_source = candidate.upper_source
+        upper_updated = True
+    elif candidate.upper == row.upper and not row.upper_source:
+        row.upper_source = candidate.upper_source
+
+    return row, lower_updated, upper_updated
+
+
+def row_dict(row: AtlasRow, scale: int) -> dict[str, str | int]:
+    return {
+        "a": decimal(row.a_index, scale),
+        "b": decimal(row.b_index, scale),
+        "a_index": row.a_index,
+        "b_index": row.b_index,
+        "lower": row.lower,
+        "upper": row.upper,
+        "gap": row.gap(),
+        "lower_source": row.lower_source,
+        "upper_source": row.upper_source,
+    }
+
+
+def write_rows(path: Path, rows: list[AtlasRow], scale: int) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_suffix(path.suffix + ".tmp")
+    with tmp_path.open("w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=FIELDNAMES, lineterminator="\n")
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row_dict(row, scale))
+    tmp_path.replace(path)
+
+
 def write_atlas(config: AtlasConfig) -> None:
-    config.out_dir.mkdir(parents=True, exist_ok=True)
+    config.report_dir.mkdir(parents=True, exist_ok=True)
     reps = sum_of_two_squares(config.d_max)
     lower, lower_source = build_lower_tables(config, reps)
+    existing_rows = read_existing_atlas(config.atlas_path)
 
-    grid_path = config.out_dir / "grid_bounds.csv"
-    unresolved_path = config.out_dir / "unresolved.csv"
-    summary_path = config.out_dir / "summary.txt"
+    unresolved_path = config.report_dir / "unresolved.csv"
+    summary_path = config.report_dir / "summary.txt"
 
     total = 0
     resolved = 0
+    lower_updates = 0
+    upper_updates = 0
     contradictions: list[tuple[int, int, int, int]] = []
     gap_counter: Counter[int] = Counter()
     upper_counter: Counter[int] = Counter()
     lower_counter: Counter[int] = Counter()
     lower_source_counter: Counter[str] = Counter()
     upper_source_counter: Counter[str] = Counter()
-    unresolved_rows: list[dict[str, str | int]] = []
+    unresolved_rows: list[AtlasRow] = []
+    merged_rows: list[AtlasRow] = []
 
-    with grid_path.open("w", newline="") as grid_file:
-        fieldnames = [
-            "a",
-            "b",
-            "a_index",
-            "b_index",
-            "lower",
-            "upper",
-            "gap",
-            "lower_source",
-            "upper_source",
-        ]
-        writer = csv.DictWriter(grid_file, fieldnames=fieldnames)
-        writer.writeheader()
+    for i in range(config.max_index + 1):
+        for j in range(config.max_index + 1):
+            hi, hi_source = upper_bound(i, j, config.scale)
+            candidate = AtlasRow(
+                a_index=i,
+                b_index=j,
+                lower=lower[i][j],
+                upper=hi,
+                lower_source=lower_source[i][j],
+                upper_source=hi_source,
+            )
+            row, lower_updated, upper_updated = merge_row(
+                existing_rows.get(candidate.key()), candidate
+            )
+            if lower_updated:
+                lower_updates += 1
+            if upper_updated:
+                upper_updates += 1
 
-        for i in range(config.max_index + 1):
-            for j in range(config.max_index + 1):
-                lo = lower[i][j]
-                lo_source = lower_source[i][j]
-                hi, hi_source = upper_bound(i, j, config.scale)
-                gap = hi - lo
-                if gap < 0:
-                    contradictions.append((i, j, lo, hi))
+            gap = row.gap()
+            if gap < 0:
+                contradictions.append((i, j, row.lower, row.upper))
 
-                row: dict[str, str | int] = {
-                    "a": decimal(i, config.scale),
-                    "b": decimal(j, config.scale),
-                    "a_index": i,
-                    "b_index": j,
-                    "lower": lo,
-                    "upper": hi,
-                    "gap": gap,
-                    "lower_source": lo_source,
-                    "upper_source": hi_source,
-                }
-                writer.writerow(row)
+            total += 1
+            if gap == 0:
+                resolved += 1
+            else:
+                unresolved_rows.append(row)
+            gap_counter[gap] += 1
+            upper_counter[row.upper] += 1
+            lower_counter[row.lower] += 1
+            lower_source_counter[row.lower_source] += 1
+            upper_source_counter[row.upper_source] += 1
+            merged_rows.append(row)
 
-                total += 1
-                if gap == 0:
-                    resolved += 1
-                else:
-                    unresolved_rows.append(row)
-                gap_counter[gap] += 1
-                upper_counter[hi] += 1
-                lower_counter[lo] += 1
-                lower_source_counter[lo_source] += 1
-                upper_source_counter[hi_source] += 1
+    merged_rows.sort(key=lambda row: row.key())
+    write_rows(config.atlas_path, merged_rows, config.scale)
 
     unresolved_rows.sort(
         key=lambda row: (
-            -int(row["gap"]),
-            int(row["upper"]),
-            int(row["a_index"]) + int(row["b_index"]),
-            int(row["a_index"]),
-            int(row["b_index"]),
+            -row.gap(),
+            row.upper,
+            row.a_index + row.b_index,
+            row.a_index,
+            row.b_index,
         )
     )
 
     with unresolved_path.open("w", newline="") as unresolved_file:
-        fieldnames = [
-            "a",
-            "b",
-            "a_index",
-            "b_index",
-            "lower",
-            "upper",
-            "gap",
-            "lower_source",
-            "upper_source",
-        ]
-        writer = csv.DictWriter(unresolved_file, fieldnames=fieldnames)
+        writer = csv.DictWriter(
+            unresolved_file, fieldnames=FIELDNAMES, lineterminator="\n"
+        )
         writer.writeheader()
-        writer.writerows(unresolved_rows)
+        for row in unresolved_rows:
+            writer.writerow(row_dict(row, config.scale))
 
     max_gap = max(gap_counter) if gap_counter else 0
     with summary_path.open("w") as summary_file:
@@ -266,10 +361,13 @@ def write_atlas(config: AtlasConfig) -> None:
         summary_file.write(f"grid: 0 <= a,b <= {decimal(config.max_index, config.scale)}\n")
         summary_file.write(f"scale: {config.scale} points per unit\n")
         summary_file.write(f"points: {total}\n")
+        summary_file.write(f"atlas file: {config.atlas_path}\n")
         summary_file.write(f"sum-of-two-squares D cutoff: {config.d_max}\n")
         summary_file.write(f"exact sampled-lattice D cutoff: {config.exact_d_max}\n")
         summary_file.write(f"lattice D values used: {len(reps)}\n\n")
 
+        summary_file.write(f"lower-bound updates this run: {lower_updates}\n")
+        summary_file.write(f"upper-bound updates this run: {upper_updates}\n")
         summary_file.write(f"resolved points: {resolved}\n")
         summary_file.write(f"unresolved points: {total - resolved}\n")
         summary_file.write(f"max gap: {max_gap}\n")
@@ -299,10 +397,11 @@ def write_atlas(config: AtlasConfig) -> None:
         for row in unresolved_rows[:25]:
             summary_file.write(
                 "  "
-                f"a={row['a']}, b={row['b']}: "
-                f"{row['lower']} <= N_max <= {row['upper']} "
-                f"(gap {row['gap']}; lower {row['lower_source']}; "
-                f"upper {row['upper_source']})\n"
+                f"a={decimal(row.a_index, config.scale)}, "
+                f"b={decimal(row.b_index, config.scale)}: "
+                f"{row.lower} <= N_max <= {row.upper} "
+                f"(gap {row.gap()}; lower {row.lower_source}; "
+                f"upper {row.upper_source})\n"
             )
 
         if contradictions:
@@ -319,7 +418,7 @@ def write_atlas(config: AtlasConfig) -> None:
             f"see {summary_path}"
         )
 
-    print(f"Wrote {grid_path}")
+    print(f"Updated {config.atlas_path}")
     print(f"Wrote {unresolved_path}")
     print(f"Wrote {summary_path}")
     print(f"Resolved {resolved}/{total} grid points; max gap {max_gap}.")
@@ -327,12 +426,19 @@ def write_atlas(config: AtlasConfig) -> None:
 
 def parse_args() -> AtlasConfig:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out-dir", type=Path, default=Path("build/atlas"))
+    parser.add_argument("--atlas-path", type=Path, default=Path("atlas/bounds.csv"))
+    parser.add_argument("--report-dir", type=Path, default=Path("build/atlas"))
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        help="deprecated alias for --report-dir",
+    )
     parser.add_argument("--scale", type=int, default=100)
     parser.add_argument("--max-index", type=int, default=500)
     parser.add_argument("--d-max", type=int, default=500)
     parser.add_argument("--exact-d-max", type=int, default=100)
     args = parser.parse_args()
+    report_dir = args.out_dir if args.out_dir is not None else args.report_dir
 
     if args.scale <= 0:
         raise SystemExit("--scale must be positive")
@@ -348,7 +454,8 @@ def parse_args() -> AtlasConfig:
         max_index=args.max_index,
         d_max=args.d_max,
         exact_d_max=args.exact_d_max,
-        out_dir=args.out_dir,
+        atlas_path=args.atlas_path,
+        report_dir=report_dir,
     )
 
 

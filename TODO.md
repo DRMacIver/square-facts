@@ -56,24 +56,26 @@ SquareFacts.RotatedSquare.centeredRectangleScoreMeasure_real_openUnitSquare_ge_o
 The new informal goal is to determine `N_max(a,b)` for `0 <= a,b <= 5`, with a
 complete map on the `0.01` grid as the first concrete target.
 
-1. Maintain `make atlas` as the reproducible current-bounds generator.  Its
-   generated CSV and summaries live under gitignored `build/atlas/`.
+1. Maintain `make atlas` as the reproducible current-bounds updater.  The
+   persistent working file is `atlas/bounds.csv`; derived summaries live under
+   gitignored `build/atlas/`.
 2. Improve upper bounds for unresolved grid points, preferably by analytic
    families that cover regions rather than isolated points.
-3. Improve lower bounds by adding explicit construction search, likely in Rust
-   once the first Python atlas identifies the important unresolved regimes.
-4. Promote any discovered general theorem into `doc/square_packing_book.tex`
+3. Improve lower bounds with the Rust `packing-search` tool, starting from
+   unresolved regimes identified by the atlas.
+4. Add a certification step for numerical construction candidates before
+   promoting them into rigorous lower bounds in `atlas/bounds.csv`.
+5. Promote any discovered general theorem into `doc/square_packing_book.tex`
    once the informal proof is stable.
-5. Defer Lean formalization until the informal theorem statements and proof
+6. Defer Lean formalization until the informal theorem statements and proof
    strategy have settled.
 
 ## Verification Commands
 
 ```bash
-~/.elan/bin/lake build
-rg -n "sorry|admit|axiom" SquareFacts
-pdflatex -halt-on-error -interaction=nonstopmode -output-directory=/private/tmp center_bound.tex
+make check
+make atlas
 ```
 
-Run the TeX command from `doc/`.  The generated PDF is written to
-`/private/tmp/center_bound.pdf`.
+The atlas reports are written to `build/atlas/`; the persistent atlas itself is
+`atlas/bounds.csv`.

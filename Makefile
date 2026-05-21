@@ -3,6 +3,7 @@ TEX_MAIN := doc/square_packing_book.tex
 TEX_JOB := $(basename $(notdir $(TEX_MAIN)))
 PDF := $(BUILD_DIR)/$(TEX_JOB).pdf
 ATLAS_DIR := $(BUILD_DIR)/atlas
+ATLAS_FILE := atlas/bounds.csv
 
 export PATH := /Library/TeX/texbin:$(PATH)
 
@@ -10,21 +11,29 @@ LAKE ?= $(shell command -v lake 2>/dev/null || printf '%s' "$$HOME/.elan/bin/lak
 LATEXMK ?= latexmk
 PDFLATEX ?= pdflatex
 PYTHON ?= python3
+CARGO ?= cargo
 D_MAX ?= 500
 EXACT_D_MAX ?= 100
+SEARCH_ARGS ?= --a 3.95 --b 4.86 --n 22 --seconds 5 --out $(BUILD_DIR)/search/candidate.json
 export PDFLATEX
 
-.PHONY: all pdf doc atlas lean check clean
+.PHONY: all pdf doc atlas rust packing-search lean check clean
 
-all: lean pdf
+all: lean pdf rust
 
 pdf: $(PDF)
 
 doc: pdf
 
 atlas:
-	$(PYTHON) scripts/bounds_atlas.py --out-dir $(ATLAS_DIR) --d-max $(D_MAX) \
-		--exact-d-max $(EXACT_D_MAX)
+	$(PYTHON) scripts/bounds_atlas.py --atlas-path $(ATLAS_FILE) \
+		--report-dir $(ATLAS_DIR) --d-max $(D_MAX) --exact-d-max $(EXACT_D_MAX)
+
+packing-search:
+	$(CARGO) run --release --package square-packing-tools --bin packing-search -- $(SEARCH_ARGS)
+
+rust:
+	$(CARGO) build --release --package square-packing-tools
 
 $(PDF): $(TEX_MAIN) scripts/build-pdf.sh
 	@mkdir -p $(BUILD_DIR)
@@ -43,7 +52,7 @@ lean:
 		exit 127; \
 	fi
 
-check: lean pdf
+check: lean pdf rust
 	@if rg -n "sorry|admit|axiom" SquareFacts; then \
 		echo "Lean placeholder scan found matches."; \
 		exit 1; \
