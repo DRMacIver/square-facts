@@ -115,6 +115,11 @@ grid as the first concrete target.
     next steps are stronger branching heuristics, reusable orientation
     certificates for families of cells, and box-style cuts analogous to the
     atlas upper-bound cuts.
+15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
+    proof-mining prompt before moving on.  In particular, inspect the selected
+    cells and failed geometric alternatives to see whether the obstruction has
+    a short hand proof or a parameterized generalization that would be more
+    valuable than the isolated certificate.
 
 ## Verification Commands
 
