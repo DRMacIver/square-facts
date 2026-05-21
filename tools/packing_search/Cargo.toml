@@ -19,3 +19,7 @@ path = "src/main.rs"
 [[bin]]
 name = "tighten-packing"
 path = "src/bin/tighten-packing.rs"
+
+[[bin]]
+name = "check-cell-packing"
+path = "src/bin/check-cell-packing.rs"

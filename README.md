@@ -56,6 +56,7 @@ make check  # also scans Lean files for sorry/admit/axiom placeholders
 make atlas  # updates atlas/bounds.csv and atlas/s_bounds.csv
 make atlas-enrich  # opt-in expensive recomputation of direct bound families
 make sat-impossible  # targeted SAT abstraction for one hard upper-bound cell
+make check-cell-packing  # interval-check a saved SAT cell model with rotations
 make packing-search  # searches for an explicit construction candidate
 make tighten-packing  # shrinks the saved candidate's center rectangle
 make certify-packing  # interval-certifies the default saved candidate
@@ -131,6 +132,15 @@ inconsistent.  For surviving `sat` models, the tool also runs a numerical
 center-feasibility search as a diagnostic; this is not used as a proof, but it
 helps distinguish genuinely center-feasible abstractions from likely spurious
 cell choices.
+
+For thin-strip cases where centers are feasible but the actual square
+orientations appear impossible, add `--orientation-cell-cuts`.  This calls the
+Rust `check-cell-packing` interval checker on surviving SAT cell models.  The
+checker branches over the center coordinates inside the selected cells and over
+the square rotation angles, cutting a cell model only when interval arithmetic
+proves that no assignment of rotated unit squares can realize it.  This option
+is substantially slower and should only be used for targeted certificate
+generation.
 Override `SAT_ARGS` to choose the instance:
 
 ```bash

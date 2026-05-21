@@ -1,0 +1,81 @@
+{
+  "a": "0.10",
+  "atlas_path": "atlas/bounds.csv",
+  "atlas_sha256": "9297f988f90d708ab07efc4ede54d043dfeca214a0138111ce12af9a2ab0afea",
+  "b": "1.99",
+  "cegar_iterations": 55,
+  "center_search": true,
+  "center_search_starts": 4,
+  "center_search_tolerance": 1e-09,
+  "certificate_kind": "sat_unsat_run_v1",
+  "columns": 10,
+  "cut_mode": "box",
+  "distance_squeeze_cuts": true,
+  "edge_constraints": [
+    "left: U(9,199)=2 < 3",
+    "right: U(9,199)=2 < 3",
+    "bottom: U(10,198)=2 < 3",
+    "top: U(10,198)=2 < 3"
+  ],
+  "edge_strips": true,
+  "elapsed_seconds": 84.86039812490344,
+  "exactly_clauses": 23844,
+  "grid": "0.01",
+  "interval_center_cuts": true,
+  "interval_center_max_nodes": 50000,
+  "interval_center_resolution_depth": 8,
+  "last_distance_squeeze_violations": [
+    {
+      "axis": "y",
+      "lower": {
+        "anchor": "0",
+        "axis": "y",
+        "description": "y >= 0 + sqrt(9919/10000)",
+        "root_square": "9919/10000",
+        "sense": "lower",
+        "source": 10
+      },
+      "pivot": 992,
+      "subset": [
+        10,
+        992,
+        1981
+      ],
+      "upper": {
+        "anchor": "199/100",
+        "axis": "y",
+        "description": "y <= 199/100 - sqrt(2499/2500)",
+        "root_square": "2499/2500",
+        "sense": "upper",
+        "source": 1981
+      }
+    }
+  ],
+  "lazy_atlas_cuts": 0,
+  "lazy_cuts": 54,
+  "lazy_distance_squeeze_cuts": 52,
+  "lazy_geometric_cuts": 54,
+  "lazy_interval_center_cuts": 0,
+  "lazy_orientation_cell_cuts": 2,
+  "lazy_triple_area_cuts": 0,
+  "max_iterations": 1000,
+  "max_pair_clauses": 5000000,
+  "n": 3,
+  "orientation_cell_cuts": true,
+  "orientation_cell_max_depth": 80,
+  "orientation_cell_max_nodes": 500000,
+  "orientation_checker": "target/release/check-cell-packing",
+  "pairwise_clauses": 1474055,
+  "rows": 199,
+  "solver": "glucose3",
+  "solver_stats": {
+    "conflicts": 265,
+    "decisions": 16948,
+    "propagations": 945307,
+    "restarts": 54
+  },
+  "status": "unsat",
+  "target_upper_bound": 2,
+  "triple_area_cuts": true,
+  "variables": 1990
+}

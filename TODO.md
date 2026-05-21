@@ -108,6 +108,13 @@ grid as the first concrete target.
 13. Use the `S_max` atlas to look for contained-packing threshold problems that
     feed back into `N_max`, especially through the unit-margin and boundary
     cross-rules.
+14. Improve the orientation-aware SAT cuts.  The optional
+    `--orientation-cell-cuts` path can now certify that a center-feasible SAT
+    cell model cannot be realized by actual rotated unit squares, but it is
+    still expensive and currently cuts only exact selected cell sets.  Useful
+    next steps are stronger branching heuristics, reusable orientation
+    certificates for families of cells, and box-style cuts analogous to the
+    atlas upper-bound cuts.
 
 ## Verification Commands
 

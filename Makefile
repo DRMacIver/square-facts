@@ -33,9 +33,10 @@ TIGHTEN_ARGS ?= $(WITNESS) --seconds 5 --out $(TIGHTENED_WITNESS)
 CERTIFY_TIGHTENED_ARGS ?= $(TIGHTENED_WITNESS) --cert-out $(TIGHTENED_CERTIFICATE)
 SEARCH_CAMPAIGN_ARGS ?= --trials 100 --search-seconds 2 --tighten-seconds 1
 SAT_ARGS ?= --a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box --out $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
+CELL_CHECK_ARGS ?= $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 export PDFLATEX
 
-.PHONY: all pdf doc python-env figures atlas atlas-enrich sat-impossible rust packing-search tighten-packing certify-packing certify-tightened-packing random-search-campaign witness lean check clean
+.PHONY: all pdf doc python-env figures atlas atlas-enrich sat-impossible check-cell-packing rust packing-search tighten-packing certify-packing certify-tightened-packing random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -88,6 +89,9 @@ sat-impossible:
 		exit 1; \
 	fi
 	$(PYTHON) scripts/sat_impossible.py $(SAT_ARGS)
+
+check-cell-packing:
+	$(CARGO) run --release --package square-packing-tools --bin check-cell-packing -- $(CELL_CHECK_ARGS)
 
 packing-search:
 	$(CARGO) run --release --package square-packing-tools --bin packing-search -- $(SEARCH_ARGS)
