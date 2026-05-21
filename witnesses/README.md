@@ -6,6 +6,7 @@ This directory stores persistent numerical witnesses found by search.
   `packing-search` and `tighten-packing` tools.
 - `certificates/` contains interval-arithmetic certificates emitted by
   `certify-packing`.
+- `campaigns/` contains CSV logs from repeated random-search campaigns.
 
 Only certified witnesses should be promoted into the persistent atlas
 `atlas/bounds.csv`.  The atlas updater reads valid certificates from

@@ -57,6 +57,7 @@ make atlas  # updates atlas/bounds.csv and writes reports under build/atlas/
 make packing-search  # searches for an explicit construction candidate
 make tighten-packing  # shrinks the saved candidate's center rectangle
 make certify-packing  # interval-certifies the default saved candidate
+make random-search-campaign  # repeatedly samples high-gap atlas cells
 make witness  # search, tighten, certify, and merge the default candidate
 ```
 
@@ -92,6 +93,10 @@ certifier uses interval arithmetic to prove the saved centers are in the target
 rectangle and the corresponding unit-square interiors are pairwise disjoint.
 The `tighten-packing` target runs a post-search optimizer that keeps a valid
 placement but tries to shrink its center rectangle before certification.
+The `random-search-campaign` target repeatedly samples high-gap atlas entries,
+searches for `lower + 1` witnesses, certifies raw and tightened placements
+separately when possible, and appends a progress CSV under
+`witnesses/campaigns/`.
 
 ```bash
 ~/.elan/bin/lake build

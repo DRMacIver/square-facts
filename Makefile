@@ -28,9 +28,10 @@ SEARCH_ARGS ?= --a 3.95 --b 4.86 --n 22 --seconds 5 --out $(WITNESS)
 CERTIFY_ARGS ?= $(WITNESS) --cert-out $(CERTIFICATE)
 TIGHTEN_ARGS ?= $(WITNESS) --seconds 5 --out $(TIGHTENED_WITNESS)
 CERTIFY_TIGHTENED_ARGS ?= $(TIGHTENED_WITNESS) --cert-out $(TIGHTENED_CERTIFICATE)
+SEARCH_CAMPAIGN_ARGS ?= --trials 100 --search-seconds 2 --tighten-seconds 1
 export PDFLATEX
 
-.PHONY: all pdf doc python-env figures atlas rust packing-search tighten-packing certify-packing certify-tightened-packing witness lean check clean
+.PHONY: all pdf doc python-env figures atlas rust packing-search tighten-packing certify-packing certify-tightened-packing random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -75,6 +76,13 @@ certify-packing:
 
 certify-tightened-packing:
 	$(CARGO) run --release --package square-packing-tools --bin certify-packing -- $(CERTIFY_TIGHTENED_ARGS)
+
+random-search-campaign: rust
+	@if [ ! -x "$(PYTHON)" ]; then \
+		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
+		exit 1; \
+	fi
+	$(PYTHON) scripts/random_search_campaign.py $(SEARCH_CAMPAIGN_ARGS)
 
 witness: packing-search tighten-packing certify-tightened-packing atlas
 
