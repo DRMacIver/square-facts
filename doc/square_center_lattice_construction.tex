@@ -1,0 +1,411 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\rect}{R_{a,b}}
+
+\title{A Lattice Construction for Unit Squares with Centers in a Rectangle}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe a simple family of constructive lower bounds for the following
+problem: how many interior-disjoint unit squares can be placed in the plane,
+with arbitrary rotations allowed, if the centers of the squares are required to
+lie in a prescribed $a\times b$ rectangle?  The construction uses rotated square
+lattices.  It contains the usual axis-parallel construction as a special case
+and also gives, for example, a $45^\circ$ checkerboard construction.
+\end{abstract}
+
+\section{Problem and notation}
+
+Throughout the note, a unit square means a square of side length $1$.  The
+square itself is not required to lie in the rectangle; only its center is
+required to lie in the rectangle.
+
+\begin{definition}[Center rectangle]
+For $a,b>0$, let
+\[
+  R_{a,b}=[0,a]\times[0,b]\subset \R^2.
+\]
+We use a closed rectangle.  Thus centers on the boundary are allowed.
+\end{definition}
+
+\begin{definition}[Oriented unit square]
+Let $u,v\in\R^2$ be orthonormal vectors.  The closed unit square centered at
+$c\in\R^2$ with side directions $u$ and $v$ is
+\[
+  Q(c;u,v)=\left\{c+s u+t v:
+    -\frac12\le s\le \frac12,\ -\frac12\le t\le \frac12\right\}.
+\]
+Its interior is obtained by replacing the two weak inequalities by strict
+inequalities.
+\end{definition}
+
+\begin{definition}[Admissible configuration]
+An admissible configuration in $R_{a,b}$ is a finite collection of unit squares
+\[
+  Q(c_1;u_1,v_1),\ldots,Q(c_N;u_N,v_N)
+\]
+such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item each center $c_i$ lies in $R_{a,b}$, and
+  \item the interiors of the squares are pairwise disjoint.
+\end{enumerate}
+Let $N(a,b)$ denote the maximum possible cardinality of such a configuration.
+\end{definition}
+
+\begin{remark}
+The companion center-bound theorem in \texttt{doc/center\_bound.tex} shows that
+this maximum is finite.  For the lower bounds in this note, one could
+equivalently read $N(a,b)$ as the supremum of achievable finite cardinalities.
+\end{remark}
+
+The elementary axis-parallel construction places centers at the integer grid
+points in $R_{a,b}$, giving
+\[
+  N(a,b)\ge (\floor{a}+1)(\floor{b}+1).
+\]
+The purpose of this note is to record a systematic rotated-lattice improvement
+of this lower bound.
+
+\section{A basic lattice lemma}
+
+The following observation is the geometric reason the construction works.
+
+\begin{lemma}[Unit-square lattice]
+\label{lem:lattice-disjoint}
+Let $u,v\in\R^2$ be orthonormal vectors, and let
+\[
+  \Lambda=\Z u+\Z v.
+\]
+If $C$ is any subset of a translate $t+\Lambda$, then the family of unit squares
+\[
+  \{Q(c;u,v):c\in C\}
+\]
+has pairwise disjoint interiors.
+\end{lemma}
+
+\begin{proof}
+Use the orthonormal coordinate system whose coordinate axes are $u$ and $v$.
+In these coordinates, the translate $t+\Lambda$ becomes a translate of the
+integer lattice $\Z^2$, and the squares $Q(c;u,v)$ become axis-parallel unit
+squares centered at points of that translated integer lattice.  Two distinct
+such centers differ by a nonzero vector $(m,n)\in\Z^2$.  If the two
+corresponding open unit squares had nonempty intersection, then one would need
+simultaneously $|m|<1$ and $|n|<1$, which is impossible unless $(m,n)=(0,0)$.
+Hence distinct squares have disjoint interiors.
+\end{proof}
+
+\section{The integer-vector construction}
+
+Fix a nonzero integer vector
+\[
+  w=(p,q)\in\Z^2\setminus\{(0,0)\},
+\]
+and set
+\[
+  D=p^2+q^2.
+\]
+Define two orthonormal vectors
+\[
+  u_w=\frac{(p,q)}{\sqrt D},
+  \qquad
+  v_w=\frac{(-q,p)}{\sqrt D}.
+\]
+These will be the side directions of all squares in the construction.
+
+Associated to $w$ is the integer sublattice
+\[
+  L_w=\Z(p,q)+\Z(-q,p)\subseteq\Z^2.
+\]
+
+\begin{lemma}[Index computation]
+\label{lem:index}
+The lattice $L_w$ has index $D$ in $\Z^2$.
+\end{lemma}
+
+\begin{proof}
+The columns $(p,q)$ and $(-q,p)$ form the integer matrix
+\[
+  \begin{pmatrix}
+    p & -q\\
+    q & p
+  \end{pmatrix},
+\]
+whose determinant is $p^2+q^2=D$.  Therefore the fundamental parallelogram of
+$L_w$ has area $D$, and so $[\Z^2:L_w]=D$.
+\end{proof}
+
+\begin{theorem}[Rotated lattice lower bound]
+\label{thm:main-bound}
+Let $a,b>0$, and let $w=(p,q)\in\Z^2\setminus\{(0,0)\}$.  Put
+$D=p^2+q^2$.  Then
+\[
+  N(a,b)\ge
+  \ceil{
+  \frac{(\floor{a\sqrt D}+1)(\floor{b\sqrt D}+1)}{D}
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  m=\floor{a\sqrt D},
+  \qquad
+  n=\floor{b\sqrt D},
+\]
+and consider the integer grid rectangle
+\[
+  G=\{0,1,\ldots,m\}\times\{0,1,\ldots,n\}\subset\Z^2.
+\]
+It has
+\[
+  |G|=(m+1)(n+1)
+\]
+elements.
+
+By Lemma~\ref{lem:index}, the lattice $L_w$ has exactly $D$ cosets in $\Z^2$.
+The set $G$ is therefore partitioned among these $D$ cosets.  By the pigeonhole
+principle, some coset $x_0+L_w$ contains at least
+\[
+  \ceil{\frac{(m+1)(n+1)}{D}}
+\]
+points of $G$.
+
+Let
+\[
+  C=G\cap(x_0+L_w),
+  \qquad
+  S=\left\{\frac{x}{\sqrt D}:x\in C\right\}\subset\R^2.
+\]
+For $x=(i,j)\in G$, we have
+\[
+  0\le \frac{i}{\sqrt D}\le \frac{m}{\sqrt D}\le a,
+  \qquad
+  0\le \frac{j}{\sqrt D}\le \frac{n}{\sqrt D}\le b.
+\]
+Thus every point of $S$ lies in $R_{a,b}$.
+
+Moreover,
+\[
+  \frac{1}{\sqrt D}L_w
+  =\Z\frac{(p,q)}{\sqrt D}+\Z\frac{(-q,p)}{\sqrt D}
+  =\Z u_w+\Z v_w.
+\]
+Therefore $S$ is contained in a translate of the unit square lattice
+$\Z u_w+\Z v_w$.  By Lemma~\ref{lem:lattice-disjoint}, the unit squares with
+centers in $S$ and side directions $u_w,v_w$ have pairwise disjoint interiors.
+The number of such squares is
+\[
+  |S|=|C|\ge \ceil{\frac{(m+1)(n+1)}{D}},
+\]
+which proves the claimed bound.
+\end{proof}
+
+\begin{corollary}[A family of explicit lower bounds]
+\label{cor:family}
+For every $a,b>0$,
+\[
+  N(a,b)\ge
+  \max_{(p,q)\in\Z^2\setminus\{(0,0)\}}
+  \ceil{
+  \frac{(\floor{a\sqrt{p^2+q^2}}+1)(\floor{b\sqrt{p^2+q^2}}+1)}{p^2+q^2}
+  }.
+\]
+In particular, taking any one nonzero integer vector $(p,q)$ gives a valid
+constructive lower bound.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:main-bound} to each nonzero integer vector $(p,q)$ and
+take the best bound obtained.
+\end{proof}
+
+\begin{remark}[Existence of the maximum in Corollary~\ref{cor:family}]
+The displayed maximum is well-defined.  Indeed, for $D=p^2+q^2\ge1$,
+\[
+  \frac{(\floor{a\sqrt D}+1)(\floor{b\sqrt D}+1)}{D}
+  \le
+  ab+\frac{a+b}{\sqrt D}+\frac1D
+  \le
+  ab+a+b+1.
+\]
+Thus the displayed integer values are bounded above, so the set of possible
+values has a largest element.
+\end{remark}
+
+\section{Important special cases}
+
+\begin{corollary}[Axis-parallel construction]
+Taking $w=(1,0)$ gives $D=1$ and hence
+\[
+  N(a,b)\ge (\floor{a}+1)(\floor{b}+1).
+\]
+This is the usual construction using centers at the integer grid points in
+$R_{a,b}$.
+\end{corollary}
+
+\begin{corollary}[$45^\circ$ checkerboard construction]
+Taking $w=(1,1)$ gives $D=2$ and hence
+\[
+  N(a,b)\ge
+  \ceil{
+  \frac{(\floor{a\sqrt2}+1)(\floor{b\sqrt2}+1)}{2}
+  }.
+\]
+Equivalently, place a grid of mesh $1/\sqrt2$ in $R_{a,b}$ and take the larger
+of the two checkerboard parity classes.
+\end{corollary}
+
+\begin{proof}
+For $w=(1,1)$, the lattice $L_w$ is generated by $(1,1)$ and $(-1,1)$.  Its two
+cosets are the two parity classes of the integer grid, since
+\[
+  L_w=\{(i,j)\in\Z^2:i+j\equiv0\pmod2\}.
+\]
+After scaling by $1/\sqrt2$, either parity class is a translate of the square
+lattice generated by
+\[
+  \frac{(1,1)}{\sqrt2},
+  \qquad
+  \frac{(-1,1)}{\sqrt2}.
+\]
+Thus the corresponding unit squares are all rotated by $45^\circ$ and have
+disjoint interiors.  The larger parity class has size
+\[
+  \ceil{
+  \frac{(\floor{a\sqrt2}+1)(\floor{b\sqrt2}+1)}{2}
+  }.
+\]
+\end{proof}
+
+Combining the two most basic cases gives the convenient explicit bound
+\[
+  N(a,b)\ge
+  \max\left\{
+    (\floor a+1)(\floor b+1),
+    \ceil{\frac{(\floor{a\sqrt2}+1)(\floor{b\sqrt2}+1)}{2}}
+  \right\}.
+\]
+
+\section{Examples}
+
+\begin{example}
+Let $a=b=3/2$.  The axis-parallel construction gives
+\[
+  (\floor{3/2}+1)^2=4.
+\]
+The $45^\circ$ checkerboard construction gives
+\[
+  \ceil{\frac{(\floor{(3/2)\sqrt2}+1)^2}{2}}
+  =\ceil{\frac{3^2}{2}}=5.
+\]
+Thus five unit squares can be placed with pairwise disjoint interiors and with
+all centers in the $3/2\times3/2$ rectangle.
+\end{example}
+
+\begin{example}
+Let $a=1.99$ and $b=10.99$.  The axis-parallel construction gives
+\[
+  (\floor{1.99}+1)(\floor{10.99}+1)=2\cdot11=22.
+\]
+The $45^\circ$ construction gives $24$.  Taking $w=(2,1)$ gives $D=5$ and hence
+\[
+  N(1.99,10.99)\ge
+  \ceil{\frac{(\floor{1.99\sqrt5}+1)(\floor{10.99\sqrt5}+1)}{5}}
+  =\ceil{\frac{5\cdot25}{5}}=25.
+\]
+\end{example}
+
+\section{A sharper sampled-lattice variant}
+
+The proof of Theorem~\ref{thm:main-bound} uses only the average size of the
+cosets of $L_w$ inside the sampled grid rectangle.  Sometimes one can gain a
+little by counting the largest coset exactly.
+
+\begin{definition}[Exact sampled coset count]
+For $a,b>0$ and $w=(p,q)\ne(0,0)$, let $D=p^2+q^2$ and define
+\[
+  m=\floor{a\sqrt D},
+  \qquad
+  n=\floor{b\sqrt D},
+  \qquad
+  G=\{0,1,\ldots,m\}\times\{0,1,\ldots,n\}.
+\]
+Set
+\[
+  B_w^{\mathrm{exact}}(a,b)
+  =
+  \max_{\gamma\in\Z^2/L_w}|G\cap\gamma|.
+\]
+\end{definition}
+
+\begin{proposition}[Exact coset-count lower bound]
+Let $a,b>0$, and let $w=(p,q)\in\Z^2\setminus\{(0,0)\}$.  Then
+\[
+  N(a,b)\ge B_w^{\mathrm{exact}}(a,b).
+\]
+Moreover,
+\[
+  B_w^{\mathrm{exact}}(a,b)
+  \ge
+  \ceil{
+  \frac{(\floor{a\sqrt{p^2+q^2}}+1)(\floor{b\sqrt{p^2+q^2}}+1)}{p^2+q^2}
+  }.
+\]
+\end{proposition}
+
+\begin{proof}
+The first statement follows from the same construction as in
+Theorem~\ref{thm:main-bound}, but choosing a coset of largest actual
+intersection with $G$.  The second statement is the pigeonhole principle.
+\end{proof}
+
+\begin{remark}[Primitive versus nonprimitive vectors]
+The direction of the squares depends only on the normalized vector
+$(p,q)/\sqrt{p^2+q^2}$.  Thus integer multiples of a primitive vector give the
+same orientation.  Including nonprimitive vectors in
+Corollary~\ref{cor:family} is nevertheless harmless and can be useful:
+multiples correspond to sampling more possible translations of the same rotated
+unit-square lattice.
+\end{remark}
+
+\begin{remark}[Scope of the construction]
+The results above are constructive lower bounds.  They do not assert that the
+displayed formula is the exact value of $N(a,b)$ in general.  The construction
+has the additional restriction that all squares use the same rotation, whereas
+the definition of $N(a,b)$ allows different squares to have different rotations.
+\end{remark}
+
+\end{document}
