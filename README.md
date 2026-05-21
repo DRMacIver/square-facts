@@ -71,12 +71,13 @@ The atlas target updates the persistent `0.01`-grid file
 lattice-construction lower bounds use finite sum-of-two-squares search cutoffs
 and its Python dependencies are managed by `uv` through `pyproject.toml` and
 `uv.lock`.  Run `make python-env` once after checkout or dependency changes;
-`make atlas` then uses `.venv/bin/python` for repeatable local runs.  Configure
+`make atlas` then uses `.venv/bin/python` for repeatable local runs.  The
+default atlas run searches both lattice cutoffs through `D <= 500`; configure
 `D_MAX` for average coset bounds and `EXACT_D_MAX` for exact sampled-coset
-counts, for example:
+counts if you want to override that, for example:
 
 ```bash
-make atlas D_MAX=2500 EXACT_D_MAX=500
+make atlas D_MAX=2500 EXACT_D_MAX=2500
 ```
 
 The exploratory construction search is a Rust binary.  Override
