@@ -58,11 +58,12 @@ rerunning `pdflatex` until references settle.  The generated files live under
 `build/`, which is ignored by git.
 
 The atlas target records rigorous upper and lower bounds currently known to the
-project.  Its lattice-construction lower bounds use a finite sum-of-two-squares
-search cutoff, configurable with `D_MAX`, for example:
+project.  Its lattice-construction lower bounds use finite sum-of-two-squares
+search cutoffs, configurable with `D_MAX` for average coset bounds and
+`EXACT_D_MAX` for exact sampled-coset counts, for example:
 
 ```bash
-make atlas D_MAX=2500
+make atlas D_MAX=2500 EXACT_D_MAX=500
 ```
 
 ```bash

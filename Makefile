@@ -11,6 +11,7 @@ LATEXMK ?= latexmk
 PDFLATEX ?= pdflatex
 PYTHON ?= python3
 D_MAX ?= 500
+EXACT_D_MAX ?= 100
 export PDFLATEX
 
 .PHONY: all pdf doc atlas lean check clean
@@ -22,7 +23,8 @@ pdf: $(PDF)
 doc: pdf
 
 atlas:
-	$(PYTHON) scripts/bounds_atlas.py --out-dir $(ATLAS_DIR) --d-max $(D_MAX)
+	$(PYTHON) scripts/bounds_atlas.py --out-dir $(ATLAS_DIR) --d-max $(D_MAX) \
+		--exact-d-max $(EXACT_D_MAX)
 
 $(PDF): $(TEX_MAIN) scripts/build-pdf.sh
 	@mkdir -p $(BUILD_DIR)
