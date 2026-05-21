@@ -70,10 +70,10 @@ complete map on the `0.01` grid as the first concrete target.
    once the informal proof is stable.
 6. Defer Lean formalization until the informal theorem statements and proof
    strategy have settled.
-7. Add a witness-tightening pass after successful search: once an arrangement
-   is valid, try to shrink the enclosing rectangle side lengths `a` and `b`
-   while preserving disjointness, then save the tightened witness so its lower
-   bound propagates farther down the atlas.
+7. Continue improving the witness-tightening pass.  The current Rust tool can
+   shrink a valid arrangement's enclosing center rectangle before
+   certification; future work should tune its objective, try longer runs, and
+   run it systematically over important saved witnesses.
 8. Investigate the small-width strip recursion.  For small `s` and grid step
    `epsilon` with `sqrt(s^2 + epsilon^2) < 1/2`, either
    `N_max(s,t+epsilon) = N_max(s,t)` or a new square has center coordinate in

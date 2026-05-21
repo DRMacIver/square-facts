@@ -22,11 +22,15 @@ D_MAX ?= 500
 EXACT_D_MAX ?= 100
 WITNESS ?= witnesses/candidates/3.95x4.86-n22.json
 CERTIFICATE ?= witnesses/certificates/3.95x4.86-n22.cert.json
+TIGHTENED_WITNESS ?= witnesses/candidates/3.95x4.86-n22-tight.json
+TIGHTENED_CERTIFICATE ?= witnesses/certificates/3.95x4.86-n22-tight.cert.json
 SEARCH_ARGS ?= --a 3.95 --b 4.86 --n 22 --seconds 5 --out $(WITNESS)
 CERTIFY_ARGS ?= $(WITNESS) --cert-out $(CERTIFICATE)
+TIGHTEN_ARGS ?= $(WITNESS) --seconds 5 --out $(TIGHTENED_WITNESS)
+CERTIFY_TIGHTENED_ARGS ?= $(TIGHTENED_WITNESS) --cert-out $(TIGHTENED_CERTIFICATE)
 export PDFLATEX
 
-.PHONY: all pdf doc python-env figures atlas rust packing-search certify-packing witness lean check clean
+.PHONY: all pdf doc python-env figures atlas rust packing-search tighten-packing certify-packing certify-tightened-packing witness lean check clean
 
 all: lean pdf rust
 
@@ -63,10 +67,16 @@ atlas:
 packing-search:
 	$(CARGO) run --release --package square-packing-tools --bin packing-search -- $(SEARCH_ARGS)
 
+tighten-packing:
+	$(CARGO) run --release --package square-packing-tools --bin tighten-packing -- $(TIGHTEN_ARGS)
+
 certify-packing:
 	$(CARGO) run --release --package square-packing-tools --bin certify-packing -- $(CERTIFY_ARGS)
 
-witness: packing-search certify-packing atlas
+certify-tightened-packing:
+	$(CARGO) run --release --package square-packing-tools --bin certify-packing -- $(CERTIFY_TIGHTENED_ARGS)
+
+witness: packing-search tighten-packing certify-tightened-packing atlas
 
 rust:
 	$(CARGO) build --release --package square-packing-tools

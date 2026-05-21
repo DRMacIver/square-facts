@@ -3,7 +3,7 @@
 This directory stores persistent numerical witnesses found by search.
 
 - `candidates/` contains square-center placements emitted by the Rust
-  `packing-search` tool.
+  `packing-search` and `tighten-packing` tools.
 - `certificates/` contains interval-arithmetic certificates emitted by
   `certify-packing`.
 
