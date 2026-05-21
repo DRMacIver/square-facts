@@ -66,7 +66,7 @@ family of arbitrarily rotated unit squares whose centers lie in \(\rect{a}{b}\).
 \end{definition}
 
 The finiteness of \(\Nmax(a,b)\) follows from the center-bound theorem in
-Chapter~\ref{ch:center-bound}.  This book records three related facts about
+Chapter~\ref{ch:center-bound}.  This book records several related facts about
 \(\Nmax(a,b)\):
 
 \begin{itemize}
@@ -80,7 +80,8 @@ Chapter~\ref{ch:center-bound}.  This book records three related facts about
     0\leq s<1 \quad\Longrightarrow\quad \Nmax(1,s)\leq 2.
   \]
 \item Chapter~\ref{ch:lattice-construction} gives constructive lower bounds
-  for \(\Nmax(a,b)\) from rotated square lattices.
+  for \(\Nmax(a,b)\) from rotated square lattices and from a small
+  corner-centre construction.
 \item Chapter~\ref{ch:computational-atlas} describes the persistent
   computational atlas used to combine these results with certified numerical
   witnesses on the \(0.01\)-grid in \(0\leq a,b\leq5\).
@@ -735,6 +736,70 @@ and hence
 \]
 \end{example}
 
+\section{A five-square corner-centre construction}
+
+The lattice constructions above are useful but not exhaustive.  The following
+small explicit construction is especially useful for asymmetric rectangles near
+the \(a,b\leq2\) part of the atlas.
+
+\begin{proposition}[Corner-centre five-square construction]
+\label{prop:five-square-corner-center}
+Let \(a,b>0\).  If
+\[
+  \frac1{a^2}+\frac1{b^2}\leq1,
+\]
+then
+\[
+  \Nmax(a,b)\geq5.
+\]
+\end{proposition}
+
+\begin{proof}
+The displayed inequality implies \(a,b\geq1\).  Put
+\[
+  c=\frac1a,\qquad s=\sqrt{1-\frac1{a^2}},
+\]
+so \(c^2+s^2=1\), and the hypothesis gives \(s\geq1/b\).
+Let
+\[
+  u=(c,s),\qquad v=(-s,c).
+\]
+Place five unit squares with common side directions \(u\) and \(v\), and with
+centres
+\[
+  (0,0),\quad (a,0),\quad (0,b),\quad (a,b),\quad (a/2,b/2).
+\]
+It remains to check that the interiors are disjoint.
+
+For two unit squares with these same side directions, it is enough to find one
+of the axes \(u,v\) on which the projected centre separation is at least \(1\):
+the two projected intervals then have disjoint interiors.
+
+Up to sign, every difference between two corner centres or between the middle
+centre and a corner is one of
+\[
+  (a,0),\quad (0,b),\quad (a,b),\quad (a,-b),
+  \quad (a/2,b/2),\quad (a/2,-b/2).
+\]
+For these vectors,
+\[
+  (a,0)\cdot u=1,\qquad
+  (0,b)\cdot u=bs\geq1,
+\]
+\[
+  (a,b)\cdot u=1+bs\geq2,
+\]
+and
+\[
+  |(a,-b)\cdot v|=as+bc=as+\frac ba
+  \geq \frac ab+\frac ba\geq2.
+\]
+The last two inequalities also handle the half-diagonal differences after
+division by \(2\).  Hence every pair of squares is separated on one of the
+common axes, so the five squares have disjoint interiors and their centres lie
+in \(\rect{a}{b}\).
+\end{proof}
+
 \section{A sharper sampled-lattice variant}
 
 The proof of Theorem~\ref{thm:lattice-lower-bound} uses only the average size
@@ -877,9 +942,11 @@ also gives
 \]
 
 The initial lower bounds include the axis-parallel integer grid, the diagonal
-chain construction, the three-square sheared-L construction, the average
-rotated-lattice lower bound of Theorem~\ref{thm:lattice-lower-bound}, and the
-exact sampled-coset variant.  In the implementation these lattice searches are
+chain construction, the three-square sheared-L construction, the five-square
+corner-centre construction of
+Proposition~\ref{prop:five-square-corner-center}, the average rotated-lattice
+lower bound of Theorem~\ref{thm:lattice-lower-bound}, and the exact
+sampled-coset variant.  In the implementation these lattice searches are
 finite: the script ranges over integer vectors \(w=(p,q)\) with \(D=p^2+q^2\)
 below configured cutoffs.  This produces rigorous lower bounds, but only from
 the vectors actually searched.

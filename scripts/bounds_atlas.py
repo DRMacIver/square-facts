@@ -199,6 +199,15 @@ def initial_lower_bound(i: int, j: int, scale: int) -> tuple[int, str]:
         lower = 3
         source = "three_square_sheared_l"
 
+    if (
+        i > 0
+        and j > 0
+        and i * i * j * j >= scale * scale * (i * i + j * j)
+        and lower < 5
+    ):
+        lower = 5
+        source = "five_square_corner_center"
+
     return lower, source
 
 
