@@ -1040,6 +1040,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     f"internal error: exactly-N encoding selected {len(selected)} cells"
                 )
             last_model = selected
+            last_center_interval_check = None
+            last_center_search_result = None
             violations = find_violations(selected, cells, atlas, denominator)
             last_violations = violations
             triple_area_violations = (
