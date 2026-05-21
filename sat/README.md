@@ -9,3 +9,7 @@ This directory stores persistent outputs from targeted SAT experiments.
   artifacts only.  They record selected grid cells, and often numerical center
   placements, for later geometric inspection.  They do not certify lower bounds
   or upper bounds.
+
+The SAT runner's `--save-classified` option writes results to these directories
+according to status.  It refuses circular `atlas_full_rectangle` UNSAT results
+because those are only restatements of the current atlas.

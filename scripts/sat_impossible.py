@@ -808,6 +808,29 @@ def search_center_feasible_model(
     if starts <= 0:
         raise SystemExit("--center-search-starts must be positive")
 
+    intervals: list[tuple[float, float]] = []
+    for variable in selected:
+        cell = cell_for_var(variable, cells)
+        intervals.append((cell.left / denominator, cell.right / denominator))
+        intervals.append((cell.bottom / denominator, cell.top / denominator))
+
+    pairs = [(i, j) for i in range(len(selected)) for j in range(i + 1, len(selected))]
+    if not pairs:
+        centers = tuple(
+            (
+                (intervals[2 * index][0] + intervals[2 * index][1]) / 2,
+                (intervals[2 * index + 1][0] + intervals[2 * index + 1][1]) / 2,
+            )
+            for index in range(len(selected))
+        )
+        return CenterSearchResult(
+            status="feasible",
+            starts=0,
+            min_margin=None,
+            message="no pair constraints",
+            centers=centers,
+        )
+
     try:
         import numpy as np
         from scipy.optimize import minimize
@@ -818,14 +841,6 @@ def search_center_feasible_model(
             min_margin=None,
             message=str(error),
         )
-
-    intervals: list[tuple[float, float]] = []
-    for variable in selected:
-        cell = cell_for_var(variable, cells)
-        intervals.append((cell.left / denominator, cell.right / denominator))
-        intervals.append((cell.bottom / denominator, cell.top / denominator))
-
-    pairs = [(i, j) for i in range(len(selected)) for j in range(i + 1, len(selected))]
 
     def margins(point: np.ndarray) -> np.ndarray:
         return np.array(
@@ -1208,6 +1223,47 @@ def write_result(path: Path, result: dict[str, object]) -> None:
     tmp_path.replace(path)
 
 
+def slug_value(value: object) -> str:
+    replacements = {
+        ".": "p",
+        "/": "over",
+        "-": "m",
+        "+": "",
+    }
+    parts: list[str] = []
+    for char in str(value).strip():
+        if char.isalnum():
+            parts.append(char)
+        else:
+            parts.append(replacements.get(char, "_"))
+    return "".join(parts).strip("_")
+
+
+def classified_result_path(
+    result: dict[str, object],
+    certificate_dir: Path,
+    survivor_dir: Path,
+) -> Path:
+    filename = (
+        f"{slug_value(result['a'])}x{slug_value(result['b'])}"
+        f"-n{int(result['n'])}-grid{slug_value(result['grid'])}.json"
+    )
+    status = result.get("status")
+    if status == "sat":
+        return survivor_dir / filename
+    if status == "unsat":
+        if result.get("reason") == "atlas_full_rectangle":
+            raise SystemExit(
+                "refusing to save a circular atlas_full_rectangle result as a "
+                "SAT certificate"
+            )
+        return certificate_dir / filename
+    raise SystemExit(
+        "--save-classified only supports sat or unsat results; "
+        f"got status {status!r}"
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Try to refute an N-square packing via a targeted SAT abstraction."
@@ -1282,6 +1338,26 @@ def main() -> None:
     )
     parser.add_argument("--report-violations", type=int, default=20)
     parser.add_argument("--out", type=Path)
+    parser.add_argument(
+        "--save-classified",
+        action="store_true",
+        help=(
+            "also save sat results under the survivor directory and non-circular "
+            "unsat results under the certificate directory"
+        ),
+    )
+    parser.add_argument(
+        "--certificate-dir",
+        type=Path,
+        default=Path("sat/certificates"),
+        help="directory used by --save-classified for unsat results",
+    )
+    parser.add_argument(
+        "--survivor-dir",
+        type=Path,
+        default=Path("sat/survivors"),
+        help="directory used by --save-classified for sat results",
+    )
     args = parser.parse_args()
 
     result = solve(args)
@@ -1308,6 +1384,14 @@ def main() -> None:
     if args.out is not None:
         write_result(args.out, result)
         print(f"wrote {args.out}")
+    if args.save_classified:
+        classified_path = classified_result_path(
+            result,
+            args.certificate_dir,
+            args.survivor_dir,
+        )
+        write_result(classified_path, result)
+        print(f"saved {result['status']} result to {classified_path}")
 
 
 if __name__ == "__main__":

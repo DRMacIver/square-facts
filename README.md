@@ -136,7 +136,13 @@ proof log.  To make an upper bound persistent, write the `unsat` JSON output to
 certificates as trusted upper-bound inputs; it does not run SAT itself.  A
 reported `sat` result writes the surviving occupied cells, which should be
 treated as a concrete geometric follow-up question rather than a packing
-witness.
+witness.  Add `--save-classified` to save non-circular `unsat` runs directly
+under `sat/certificates/` and surviving `sat` placements under
+`sat/survivors/`:
+
+```bash
+make sat-impossible SAT_ARGS="--a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box --out build/sat/1p96x2p00-n7.json --save-classified"
+```
 
 ```bash
 ~/.elan/bin/lake build

@@ -1,0 +1,15 @@
+{
+  "witness": "witnesses/candidates/1p97x1p16-n5-sat-scipy.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "scale": 100,
+  "a": "1.96999999999999997",
+  "b": "1.15999999999999992",
+  "a_index": 197,
+  "b_index": 116,
+  "n": 5,
+  "source": "scipy_polish:build/search/1p97x1p16-n5.json",
+  "square_count": 5,
+  "pair_count": 10,
+  "min_margin_lower": 0.000012753529322950818
+}
