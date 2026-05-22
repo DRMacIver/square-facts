@@ -146,6 +146,21 @@ grid as the first concrete target.
       `ceil(100 (sqrt(2)-1)/2) = 21`, it improves 5,958 `N_max` lower bounds
       on the current atlas, mostly by reducing larger gaps in tall/wide
       rectangles; it does not yet resolve any cells by itself.
+    - After the stacked boundary update, rerunning `make atlas-n-separated`,
+      `make atlas-sources`, and `make atlas-rotated-witnesses` produced no
+      further updates.  Several natural follow-up constructions were also
+      dominated on the current atlas: two-sided row/column frames, corner
+      blocks, interior row separators, rotated-lattice boundary gadgets, and
+      committed-witness boundary gadgets.
+    - Rotated-slab upper bounds from slicing a rectangle in primitive
+      directions with small integer components also gave no updates in a
+      vectorized probe.  The idea is sound but appears dominated by current
+      subadditivity and strip bounds at this grid resolution.
+    - Uniform cell-cover upper bounds may still be worth revisiting, but the
+      current recursive exact-independence helper is too slow for broad scans
+      with larger partitions.  It needs a row-DP or other grid-specific
+      optimizer before it can be used as a productive atlas-wide analytic
+      source.
     - A `1/sqrt(2)` boundary-collar upper bound, with the inner centers
       bounded by `S_max(a,b)` and the collar bounded by thin `N_max` strips,
       gives no current upper-bound improvement.
