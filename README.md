@@ -203,7 +203,15 @@ orientations are primitive integer directions with bounded components, and
 the projected side lengths are rounded upward before the atlas lookup.  This
 is a center-only lazy cut: it can rule out a selected cell pattern using a
 better-fitting rotated rectangle, but it does not run during atlas
-propagation.
+propagation.  To sample current gaps and compare these cuts against the
+axis-aligned-only version, run:
+
+```bash
+make sat-rotated-box-probe SAT_ROTATED_PROBE_ARGS="--trials 8 --grid 0.05 --max-iterations 100 --timeout-seconds 30"
+```
+
+The probe writes paired JSON results under `build/sat/rotated-box-probe/`; it
+does not create atlas inputs or certificates.
 
 For thin-strip cases where centers are feasible but the actual square
 orientations appear impossible, add `--orientation-cell-cuts`.  This calls the

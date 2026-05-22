@@ -174,6 +174,14 @@ grid as the first concrete target.
     SAT, showing that this finite abstraction was too weak for the target.
     Future work should mine similar SAT survivors for hand arguments before
     investing in much finer corner grids.
+    A random rotated-box probe is available as
+    `make sat-rotated-box-probe`.  With seed `20260523`, grid `0.05`, eight
+    bounded gapped cells, and only atlas-box CEGAR cuts enabled, rotated
+    projected boxes fired in 4/8 trials.  They added thousands of additional
+    cardinality clauses in examples such as `4.94 x 0.36, n=6`, but did not
+    turn any of those sampled runs from SAT into UNSAT.  So the idea is real,
+    but the first small sample suggests it is a strengthening/diagnostic
+    feature rather than an immediate certificate generator.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT
