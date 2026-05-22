@@ -1,0 +1,16 @@
+{
+  "witness": "witnesses/candidates/campaign-20260522-002319-t005-4p91x4p92-n28-target-frontier-s157.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "contained": false,
+  "scale": 100,
+  "a": "4.68",
+  "b": "4.71",
+  "a_index": 468,
+  "b_index": 471,
+  "n": 28,
+  "source": "anneal:trial=0,iterations=17284;tighten_input=witnesses/candidates/campaign-20260522-002319-t005-4p91x4p92-n28-raw.json;tighten:seconds=2.000,iterations=438765,grid=(4.770000,4.750000);tighten_input=witnesses/candidates/campaign-20260522-002319-t005-4p91x4p92-n28-tight.json;tighten:seconds=60.000,iterations=13277408,grid=(4.750000,4.740000);tighten_input=witnesses/candidates/campaign-20260522-002319-t005-4p91x4p92-n28-tight2.json;tighten:mode=Centers,objective=Width,limits=(4.750000,5.000000),seconds=240.000,iterations=46270874,grid=(4.530000,4.990000);tighten_input=witnesses/candidates/campaign-20260522-002319-t005-4p91x4p92-n28-width-cap5-s131.json;tighten:mode=Centers,objective=MaxSide,limits=(4.680000,4.910000),seconds=180.000,iterations=36951735,grid=(4.680000,4.710000)",
+  "square_count": 28,
+  "pair_count": 378,
+  "min_margin_lower": 0.00032923113768901224
+}
