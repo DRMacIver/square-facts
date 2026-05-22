@@ -5,6 +5,10 @@ Hard boundary: this command is only the atlas closure pass.  It must not grow
 explicit bound sources, certificate/witness imports, SAT/search/certification
 work, literature processing, or expensive direct-bound scans.
 
+The boundary is semantic rather than performance-based.  A fast direct bound,
+cheap source import, or convenient certificate scan is still not consistency
+propagation and belongs in an explicit one-off update tool instead.
+
 The atlas is a snapshot of rigorous bounds, not a claim of optimality.  The
 default update loads the persistent CSV rows, closes them under consistency
 rules, and preserves any stronger lower or upper bounds already present.

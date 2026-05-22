@@ -57,16 +57,19 @@ The new informal goal is to determine `N_max(a,b)` and the contained-packing
 variant `S_max(a,b)` for `0 <= a,b <= 5`, with complete maps on the `0.01`
 grid as the first concrete target.
 
-1. Maintain `make atlas` as pure consistency closure, and do not weaken this
-   rule.  The
+1. Maintain `make atlas` as pure consistency closure, and do not weaken or
+   reinterpret this rule.  The
    persistent working files are `atlas/bounds.csv` for `N_max` and
    `atlas/s_bounds.csv` for `S_max`; derived summaries live under gitignored
    `build/atlas/` and `build/s_atlas/`.  Keep this target to pure consistency
-   closure from the persisted CSV rows only.  Do not put source imports,
-   direct theorem/formula bounds, SAT/search/certification, literature imports,
-   lattice scans, or expensive bound-family calculations in `make atlas` or
-   `scripts/bounds_atlas.py`.  Any explicit source import or bound generation
-   belongs in `scripts/update_atlas_bounds.py`, its
+   closure from the persisted CSV rows only.  During this target, the only
+   valid updates are those forced by already stored bounds through symmetry,
+   monotonicity, subadditivity/superadditivity, and the documented `N_max` /
+   `S_max` comparison rules.  Do not put source imports, direct theorem/formula
+   bounds, SAT/search/certification, literature imports, lattice scans, or
+   bound-family calculations in `make atlas` or `scripts/bounds_atlas.py`,
+   regardless of whether they seem cheap.  Any explicit source import or bound
+   generation belongs in `scripts/update_atlas_bounds.py`, its
    `scripts/atlas_bound_sources.py` helper, or another separate one-off
    program; `make atlas-sources`, `make atlas-lowers`,
    `make atlas-direct`, and `make atlas-enrich` are just wrappers around that
@@ -242,6 +245,22 @@ grid as the first concrete target.
       lemma: a square in a very tight vertical contact and a very tight diagonal
       contact has incompatible orientation requirements when the strip width is
       only `0.21`.
+    - The orientation checker also has a conservative axis-alignment pruning
+      pass: for very close center pairs, each square must have some axis near
+      the center-to-center direction.  This trims the fine saved survivor from
+      `5217` nodes to `4453`, but it does not by itself resolve the harder
+      survivor above, and re-running the `0.01` CEGAR still stops at the same
+      survivor after cutting `58` orientation-infeasible models.  Position-first
+      weights `20`, `50`, and `100` also leave that survivor unknown at a
+      300k-node standalone budget.
+    - The center-feasible representative for the hard survivor is essentially
+      `(0.015,0.005)`, `(0.005,1.005)`, `(0.205,1.985)`,
+      `(0.195,2.985)`.  Optimizing only the four orientations for these fixed
+      centers gives a best common angle near `1.47584` radians and still leaves
+      maximum overlap about `0.00545`, with the three consecutive contacts all
+      equally deficient.  This strongly suggests that the right hand proof is a
+      four-square orientation-compatibility lemma, not a better center-only
+      obstruction.
 
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected

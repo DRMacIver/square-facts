@@ -80,10 +80,15 @@ rows under consistency.  This is a hard boundary: the normal `make atlas` path
 must remain pure consistency propagation within and between `N_max` and
 `S_max`.  It must not import new certificates or witnesses, recompute direct
 formula bounds, run SAT/search/certification tools, scan literature inputs, or
-perform expensive bound-family calculations.  Python dependencies are managed
-by `uv` through `pyproject.toml` and `uv.lock`.  Run `make python-env` once
-after checkout or dependency changes; `make atlas` then uses `.venv/bin/python`
-for repeatable local runs.
+perform expensive bound-family calculations.  The test is semantic rather than
+performance-based: even a cheap operation that discovers, imports, or
+recomputes a bound belongs outside `make atlas`.  During `make atlas`, bounds
+may change only because the already persisted CSV rows force stronger values by
+the documented closure rules: symmetry, monotonicity,
+subadditivity/superadditivity, and the `N_max`/`S_max` comparison rules.
+Python dependencies are managed by `uv` through `pyproject.toml` and `uv.lock`.
+Run `make python-env` once after checkout or dependency changes; `make atlas`
+then uses `.venv/bin/python` for repeatable local runs.
 
 When new certificates, witnesses, or imported literature thresholds are added,
 use `make atlas-sources` to merge those source bounds into the persistent CSVs
@@ -197,7 +202,9 @@ checker branches over the center coordinates inside the selected cells and over
 the square rotation angles, cutting a cell model only when interval arithmetic
 proves that no assignment of rotated unit squares can realize it.  This option
 is substantially slower and should only be used for targeted certificate
-generation.
+generation.  The checker and SAT workbench both expose a position-branch weight
+for proof-mining these cases; smaller values prioritize angle refinement, while
+larger values prioritize splitting center-coordinate intervals.
 The cheaper `--corner-sat-cuts` option adds a finite privileged-corner SAT
 check before the interval orientation checker.  For each selected center cell it
 chooses exactly one grid cell for a distinguished square corner, adds pairwise

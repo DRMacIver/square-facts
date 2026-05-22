@@ -1,3 +1,4 @@
+use std::f64::consts::{FRAC_PI_2, PI};
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -226,7 +227,144 @@ fn pair_forced_disk_overlap(left: SquareBox, right: SquareBox) -> Result<bool> {
     )
 }
 
+fn axis_angle(mut angle: f64) -> f64 {
+    angle %= PI;
+    if angle < 0.0 {
+        angle += PI;
+    }
+    if angle >= FRAC_PI_2 {
+        angle -= FRAC_PI_2;
+    }
+    angle
+}
+
+fn angle_alignment_tolerance(distance_upper: f64) -> f64 {
+    if distance_upper <= 1.0 {
+        return 0.0;
+    }
+    let beta = (1.0 / distance_upper).clamp(-1.0, 1.0).acos();
+    let support_limit = 2.0 * distance_upper - 1.0;
+    let alpha = if support_limit >= 2.0_f64.sqrt() {
+        FRAC_PI_2 / 2.0
+    } else {
+        let ratio = (support_limit / 2.0_f64.sqrt()).clamp(-1.0, 1.0);
+        (FRAC_PI_2 / 2.0 - ratio.acos()).max(0.0)
+    };
+    beta + alpha
+}
+
+fn direction_axis_arc(dx_low: f64, dx_high: f64, dy_low: f64, dy_high: f64) -> Option<(f64, f64)> {
+    if dx_low <= 0.0 && dx_high >= 0.0 && dy_low <= 0.0 && dy_high >= 0.0 {
+        return None;
+    }
+    let mut points = [
+        axis_angle(dy_low.atan2(dx_low)),
+        axis_angle(dy_low.atan2(dx_high)),
+        axis_angle(dy_high.atan2(dx_low)),
+        axis_angle(dy_high.atan2(dx_high)),
+    ];
+    points.sort_by(|left, right| left.total_cmp(right));
+
+    let mut largest_gap = -1.0;
+    let mut gap_index = 0usize;
+    for index in 0..points.len() {
+        let next = (index + 1) % points.len();
+        let gap = if next == 0 {
+            points[0] + FRAC_PI_2 - points[index]
+        } else {
+            points[next] - points[index]
+        };
+        if gap > largest_gap {
+            largest_gap = gap;
+            gap_index = index;
+        }
+    }
+
+    let start_index = (gap_index + 1) % points.len();
+    let start = points[start_index];
+    let length = FRAC_PI_2 - largest_gap;
+    Some((start, length.max(0.0)))
+}
+
+fn add_allowed_arc(allowed: &mut Vec<(f64, f64)>, start: f64, length: f64, tolerance: f64) {
+    let expanded_length = length + 2.0 * tolerance + 1e-12;
+    if expanded_length >= FRAC_PI_2 {
+        allowed.push((0.0, FRAC_PI_2));
+        return;
+    }
+    let mut expanded_start = start - tolerance - 1e-12;
+    while expanded_start < 0.0 {
+        expanded_start += FRAC_PI_2;
+    }
+    while expanded_start >= FRAC_PI_2 {
+        expanded_start -= FRAC_PI_2;
+    }
+    let expanded_end = expanded_start + expanded_length;
+    if expanded_end <= FRAC_PI_2 {
+        allowed.push((expanded_start, expanded_end));
+    } else {
+        allowed.push((expanded_start, FRAC_PI_2));
+        allowed.push((0.0, expanded_end - FRAC_PI_2));
+    }
+}
+
+fn intersect_allowed(current: &[(f64, f64)], allowed: &[(f64, f64)]) -> Vec<(f64, f64)> {
+    let mut intersection = Vec::new();
+    for &(left_low, left_high) in current {
+        for &(right_low, right_high) in allowed {
+            let low = left_low.max(right_low);
+            let high = left_high.min(right_high);
+            if low <= high {
+                intersection.push((low, high));
+            }
+        }
+    }
+    intersection
+}
+
+fn pair_axis_alignment_constraint(square: SquareBox, other: SquareBox) -> Option<(f64, f64, f64)> {
+    let dx_low = other.x_low - square.x_high;
+    let dx_high = other.x_high - square.x_low;
+    let dy_low = other.y_low - square.y_high;
+    let dy_high = other.y_high - square.y_low;
+    let distance_upper = dx_low
+        .abs()
+        .max(dx_high.abs())
+        .hypot(dy_low.abs().max(dy_high.abs()));
+    let tolerance = angle_alignment_tolerance(distance_upper);
+    if tolerance >= FRAC_PI_2 / 2.0 {
+        return None;
+    }
+    let (start, length) = direction_axis_arc(dx_low, dx_high, dy_low, dy_high)?;
+    Some((start, length, tolerance))
+}
+
+fn forced_axis_alignment_infeasible(search_box: &SearchBox) -> bool {
+    for (index, square) in search_box.squares.iter().copied().enumerate() {
+        let mut possible = vec![(square.theta_low, square.theta_high)];
+        for (other_index, other) in search_box.squares.iter().copied().enumerate() {
+            if index == other_index {
+                continue;
+            }
+            let Some((start, length, tolerance)) = pair_axis_alignment_constraint(square, other)
+            else {
+                continue;
+            };
+            let mut allowed = Vec::new();
+            add_allowed_arc(&mut allowed, start, length, tolerance);
+            possible = intersect_allowed(&possible, &allowed);
+            if possible.is_empty() {
+                return true;
+            }
+        }
+    }
+    false
+}
+
 fn classify(search_box: &SearchBox) -> Result<BoxStatus> {
+    if forced_axis_alignment_infeasible(search_box) {
+        return Ok(BoxStatus::Infeasible);
+    }
     let mut all_pairs_forced_disjoint = true;
     for i in 0..search_box.squares.len() {
         for j in (i + 1)..search_box.squares.len() {
@@ -254,6 +392,9 @@ fn classify_axis_assignment(
     pairs: &[(usize, usize)],
     assignment: &[usize],
 ) -> Result<BoxStatus> {
+    if forced_axis_alignment_infeasible(search_box) {
+        return Ok(BoxStatus::Infeasible);
+    }
     let mut forced = true;
     for (pair_index, &(i, j)) in pairs.iter().enumerate() {
         if pair_forced_disk_overlap(search_box.squares[i], search_box.squares[j])? {
