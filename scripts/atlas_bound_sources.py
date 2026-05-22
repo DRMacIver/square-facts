@@ -888,6 +888,20 @@ def threshold_below_index(side: Decimal, scale: int) -> int:
     return below_index
 
 
+def threshold_below_sqrt2_shift_index(
+    side: Decimal, scale: int, max_index: int
+) -> int:
+    """Return largest grid index i with i/scale + sqrt(2) < side."""
+
+    decimal_scale = Decimal(scale)
+    two = Decimal(2)
+    for index in range(min(max_index, floor_scaled(side, scale)), -1, -1):
+        remainder = side - Decimal(index) / decimal_scale
+        if remainder > 0 and remainder * remainder > two:
+            return index
+    return -1
+
+
 def read_s_literature_thresholds(
     config: BoundSourceConfig,
 ) -> tuple[dict[tuple[int, int], tuple[int, str]], int]:
@@ -917,6 +931,61 @@ def read_s_literature_thresholds(
                     f"s_literature_threshold:{source_name}:{n}",
                 )
                 threshold_count += 1
+
+    return uppers, threshold_count
+
+
+def read_shifted_s_square_threshold_n_uppers(
+    config: BoundSourceConfig,
+) -> tuple[dict[tuple[int, int], tuple[int, str]], int]:
+    """Read S-square thresholds as shifted N_max upper bounds.
+
+    If S_max(t,t) <= n-1 for every square side below a threshold T, then
+    N_max(a,b) <= n-1 whenever a+sqrt(2) < T and b+sqrt(2) < T.
+    """
+
+    uppers: dict[tuple[int, int], tuple[int, str]] = {}
+    threshold_count = 0
+
+    if config.s_witness_manifest.exists():
+        with config.s_witness_manifest.open(newline="") as file:
+            for raw in csv.DictReader(file):
+                if raw.get("proved", "").strip().lower() != "true":
+                    continue
+                n = int(raw["n"])
+                side = decimal_value(raw["side"])
+                below_index = threshold_below_sqrt2_shift_index(
+                    side, config.scale, config.max_index
+                )
+                if below_index >= 0:
+                    add_sat_upper(
+                        uppers,
+                        (below_index, below_index),
+                        n - 1,
+                        f"n_shifted_s_square_threshold:"
+                        f"{config.s_witness_manifest.parent.name}:{n}",
+                    )
+                    threshold_count += 1
+
+    if config.s_thresholds_path.exists():
+        with config.s_thresholds_path.open(newline="") as file:
+            for raw in csv.DictReader(file):
+                n = int(raw["n"])
+                side = decimal_value(raw["side"])
+                below_index = threshold_below_sqrt2_shift_index(
+                    side, config.scale, config.max_index
+                )
+                if below_index >= 0:
+                    source_name = (
+                        raw.get("source", "").strip() or config.s_thresholds_path.stem
+                    )
+                    add_sat_upper(
+                        uppers,
+                        (below_index, below_index),
+                        n - 1,
+                        f"n_shifted_s_literature_threshold:{source_name}:{n}",
+                    )
+                    threshold_count += 1
 
     return uppers, threshold_count
 

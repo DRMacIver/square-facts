@@ -24,6 +24,7 @@ from atlas_bound_sources import (
     contained_upper_bound,
     initial_lower_bound,
     read_certified_lowers,
+    read_shifted_s_square_threshold_n_uppers,
     read_s_certified_lowers,
     read_s_literature_thresholds,
     read_s_unavoidable_uppers,
@@ -170,6 +171,7 @@ def main() -> None:
 
     certified_lowers = {}
     sat_uppers = {}
+    shifted_s_threshold_n_uppers = {}
     s_witness_lowers = {}
     s_witness_uppers = {}
     s_literature_uppers = {}
@@ -178,6 +180,9 @@ def main() -> None:
     if args.source_bounds:
         certified_lowers = read_certified_lowers(config)
         sat_uppers = read_sat_upper_certificates(config)
+        shifted_s_threshold_n_uppers, _ = read_shifted_s_square_threshold_n_uppers(
+            config
+        )
         s_witness_lowers, s_witness_uppers, _, _ = read_s_witness_bounds(config)
         s_literature_uppers, _ = read_s_literature_thresholds(config)
         s_certified_lowers = read_s_certified_lowers(config)
@@ -231,8 +236,10 @@ def main() -> None:
                 )
                 row, lower_updated, _ = merge_row(row, candidate)
                 n_lower_updates += int(lower_updated)
-            sat_upper = sat_uppers.get(key)
-            if sat_upper is not None:
+            for source_upper in (sat_uppers, shifted_s_threshold_n_uppers):
+                sat_upper = source_upper.get(key)
+                if sat_upper is None:
+                    continue
                 candidate = AtlasRow(
                     i, j, row.lower, sat_upper[0], row.lower_source, sat_upper[1]
                 )

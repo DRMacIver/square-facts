@@ -80,7 +80,13 @@ upper bound to all smaller rectangles.  Standalone literature lower bounds for
 thresholds, currently including Stromquist's
 \(s(11)\geq 2+4/\sqrt5\), are stored separately under
 \texttt{s\_witnesses/literature\_thresholds.csv} and enter the atlas in the
-same upper-bound-only way.
+same upper-bound-only way.  The same proved square thresholds also give direct
+\(\Nmax\) source bounds before any \(\sqrt2\)-margin grid rounding:
+\[
+  a+\sqrt2<s,\quad b+\sqrt2<s
+  \quad\Longrightarrow\quad
+  \Nmax(a,b)\leq n-1.
+\]
 
 The source-bound importer can also read committed unavoidable-set certificates
 for \(\Smax\).  Such a certificate proves that every unit square wholly contained
