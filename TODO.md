@@ -198,6 +198,35 @@ grid as the first concrete target.
     endpoint distance `3` and middle foot coordinates essentially at `1` and
     `2`.  Turning this reduced optimization into a hand lemma for small `w`
     would likely close `0.21 x 2.99` and a family of nearby strip gaps.
+    Additional probes on this cell:
+    - `sat_impossible.py --grid 0.02 --orientation-cell-cuts --no-center-search`
+      still returns `sat` after two CEGAR iterations.  The final survivor is a
+      broad four-cell zigzag; `check-cell-packing` on that survivor reached the
+      500k-node orientation budget with status `unknown`, so this abstraction
+      is not currently a quick certificate path.
+    - Directly interval-checking the whole ordered-center band forced by
+      consecutive center distances (`y_i` in the four bands determined by
+      `sqrt(1 - 0.21^2)`) also reached a 100k-node budget with status
+      `unknown`.  The interval checker is useful on fine survivors, but it is
+      not yet strong enough to certify the whole ordered strip box.
+    - Combining the already-proved three-square endpoint obstruction on the
+      triples `(0,1,2)` and `(1,2,3)` is too weak: optimizing those necessary
+      inequalities gives only about `2.96665`, below even the middle-line chord
+      bound `2 + sqrt(1 - 0.21^2)`.
+    - The vertical middle-line chord proof is also locally sharp in the wrong
+      way.  The worst one-sided endpoint chord at offset `0.105` is exactly the
+      inscribed-disk value `sqrt(1/4 - 0.105^2)`, so improving the bound needs
+      orientation compatibility across several squares, not a better
+      single-square chord estimate.
+    - A 20s Rust search with seed `20260522` again found only a near miss, with
+      maximum overlap about `0.00109`.  The apparent limiting configuration is
+      a two-column zigzag with a shared nearly vertical side direction.  The
+      exact shared-orientation calculation gives the candidate threshold
+      `sqrt(9 - w^2)`: for horizontal steps `+w,-w,+w`, minimizing
+      `(3 - p w)/sqrt(1-p^2)` over the common side direction
+      `(p,sqrt(1-p^2))` gives `p=w/3` and height `sqrt(9-w^2)`.  A proof has to
+      justify why arbitrary orientations cannot beat this shared-orientation
+      zigzag.
 
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected
