@@ -36,7 +36,7 @@ import tempfile
 import time
 from dataclasses import dataclass
 from fractions import Fraction
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 from typing import Iterable, Sequence
 
@@ -105,6 +105,14 @@ class DistanceSqueezeViolation:
     axis: str
     lower: SqrtBound
     upper: SqrtBound
+
+
+@dataclass(frozen=True)
+class OrderedChainViolation:
+    subset: tuple[int, ...]
+    required_span: float
+    available_span: float
+    excess: float
 
 
 @dataclass(frozen=True)
@@ -662,6 +670,191 @@ def add_distance_squeeze_cuts(
     for violation in violations:
         solver.add_clause([-literal for literal in violation.subset])
     return len(violations)
+
+
+def vertical_gap_lower_bound(first: Cell, second: Cell, denominator: int) -> float:
+    dx = interval_max_distance(first.left, first.right, second.left, second.right)
+    if dx >= denominator:
+        return 0.0
+    ratio = dx / denominator
+    return math.sqrt(max(0.0, 1.0 - ratio * ratio))
+
+
+def find_ordered_chain_violations(
+    selected: list[int],
+    cells: list[Cell],
+    denominator: int,
+    tolerance: float,
+    max_violations: int,
+) -> list[OrderedChainViolation]:
+    violations: list[OrderedChainViolation] = []
+    if len(selected) < 2:
+        return violations
+
+    selected_sorted = sorted(selected, key=lambda variable: cell_for_var(variable, cells).bottom)
+    for start_position, start_var in enumerate(selected_sorted):
+        start_cell = cell_for_var(start_var, cells)
+        best_required: dict[int, float] = {start_var: 0.0}
+        predecessor: dict[int, int] = {}
+        for current_var in selected_sorted[start_position:]:
+            if current_var not in best_required:
+                continue
+            current_cell = cell_for_var(current_var, cells)
+            required = best_required[current_var]
+            available = (current_cell.top - start_cell.bottom) / denominator
+            excess = required - available
+            if excess > tolerance:
+                chain = [current_var]
+                while chain[-1] != start_var:
+                    chain.append(predecessor[chain[-1]])
+                chain.reverse()
+                violations.append(
+                    OrderedChainViolation(
+                        subset=tuple(chain),
+                        required_span=required,
+                        available_span=available,
+                        excess=excess,
+                    )
+                )
+                if len(violations) >= max_violations:
+                    break
+
+            for next_var in selected_sorted:
+                if next_var == current_var:
+                    continue
+                next_cell = cell_for_var(next_var, cells)
+                if current_cell.top > next_cell.bottom:
+                    continue
+                edge = vertical_gap_lower_bound(current_cell, next_cell, denominator)
+                candidate = required + edge
+                if candidate > best_required.get(next_var, -1.0):
+                    best_required[next_var] = candidate
+                    predecessor[next_var] = current_var
+        if len(violations) >= max_violations:
+            break
+
+    # Keep inclusion-minimal chains.  A smaller impossible chain gives a
+    # stronger clause than any larger chain containing it.
+    unique: dict[tuple[int, ...], OrderedChainViolation] = {}
+    for violation in violations:
+        current = unique.get(violation.subset)
+        if current is None or violation.excess > current.excess:
+            unique[violation.subset] = violation
+    ordered = sorted(
+        unique.values(),
+        key=lambda violation: (len(violation.subset), -violation.excess),
+    )
+    minimal: list[OrderedChainViolation] = []
+    for violation in ordered:
+        subset = set(violation.subset)
+        if any(set(other.subset) < subset for other in minimal):
+            continue
+        minimal.append(violation)
+        if len(minimal) >= max_violations:
+            break
+    return minimal
+
+
+def ordered_chain_violation_for_chain(
+    chain: Sequence[int],
+    cells: list[Cell],
+    denominator: int,
+    tolerance: float,
+) -> OrderedChainViolation | None:
+    if len(chain) < 2:
+        return None
+    chain_cells = [cell_for_var(variable, cells) for variable in chain]
+    for first, second in zip(chain_cells, chain_cells[1:]):
+        if first.top > second.bottom:
+            return None
+    required = sum(
+        vertical_gap_lower_bound(first, second, denominator)
+        for first, second in zip(chain_cells, chain_cells[1:])
+    )
+    available = (chain_cells[-1].top - chain_cells[0].bottom) / denominator
+    excess = required - available
+    if excess <= tolerance:
+        return None
+    return OrderedChainViolation(
+        subset=tuple(chain),
+        required_span=required,
+        available_span=available,
+        excess=excess,
+    )
+
+
+def ordered_chain_batch_ranges(
+    chain: tuple[int, ...],
+    cells: list[Cell],
+    columns: int,
+    max_combinations: int,
+    radius: int,
+) -> list[range] | None:
+    chain_cells = [cell_for_var(variable, cells) for variable in chain]
+    if radius < 0:
+        ranges = [range(columns) for _ in chain_cells]
+    else:
+        ranges = [
+            range(max(0, cell.ix - radius), min(columns, cell.ix + radius + 1))
+            for cell in chain_cells
+        ]
+    product_size = 1
+    for values in ranges:
+        product_size *= len(values)
+        if product_size > max_combinations:
+            return None
+    return ranges
+
+
+def add_ordered_chain_cuts(
+    solver: Solver,
+    violations: list[OrderedChainViolation],
+    cells: list[Cell],
+    columns: int,
+    denominator: int,
+    tolerance: float,
+    batch_cuts: bool,
+    batch_max_clauses: int,
+    batch_radius: int,
+) -> int:
+    seen: set[tuple[int, ...]] = set()
+    added = 0
+    for violation in violations:
+        if violation.subset not in seen:
+            solver.add_clause([-literal for literal in violation.subset])
+            seen.add(violation.subset)
+            added += 1
+        if not batch_cuts:
+            continue
+        chain_cells = [cell_for_var(variable, cells) for variable in violation.subset]
+        y_rows = [cell.iy for cell in chain_cells]
+        ranges = ordered_chain_batch_ranges(
+            violation.subset,
+            cells,
+            columns,
+            max(0, batch_max_clauses - added),
+            batch_radius,
+        )
+        if ranges is None:
+            continue
+        for x_indices in product(*ranges):
+            chain = tuple(
+                var_for(ix, iy, columns)
+                for ix, iy in zip(x_indices, y_rows)
+            )
+            if chain in seen:
+                continue
+            expanded = ordered_chain_violation_for_chain(
+                chain, cells, denominator, tolerance
+            )
+            if expanded is None:
+                continue
+            solver.add_clause([-literal for literal in chain])
+            seen.add(chain)
+            added += 1
+            if added >= batch_max_clauses:
+                return added
+    return added
 
 
 def scaled_boxes_for_selected(
@@ -1733,6 +1926,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "max_pair_clauses": args.max_pair_clauses,
             "triple_area_cuts": args.triple_area_cuts,
             "distance_squeeze_cuts": args.distance_squeeze_cuts,
+            "ordered_chain_cuts": args.ordered_chain_cuts,
             "interval_center_cuts": args.interval_center_cuts,
             "corner_sat_cuts": args.corner_sat_cuts,
             "corner_grid": args.corner_grid,
@@ -1778,6 +1972,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         lazy_atlas_cuts = 0
         lazy_triple_area_cuts = 0
         lazy_distance_squeeze_cuts = 0
+        lazy_ordered_chain_cuts = 0
         lazy_interval_center_cuts = 0
         lazy_corner_sat_cuts = 0
         lazy_orientation_cell_cuts = 0
@@ -1785,6 +1980,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         last_violations: list[Violation] = []
         last_triple_area_violations: list[TripleAreaViolation] = []
         last_distance_squeeze_violations: list[DistanceSqueezeViolation] = []
+        last_ordered_chain_violations: list[OrderedChainViolation] = []
         last_center_interval_check: CenterIntervalCheck | None = None
         last_corner_sat_check: CornerSatCheck | None = None
         last_orientation_cell_check: OrientationCellCheck | None = None
@@ -1820,7 +2016,24 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 else []
             )
             last_distance_squeeze_violations = distance_squeeze_violations
-            if not violations and not triple_area_violations and not distance_squeeze_violations:
+            ordered_chain_violations = (
+                find_ordered_chain_violations(
+                    selected,
+                    cells,
+                    denominator,
+                    args.ordered_chain_tolerance,
+                    args.ordered_chain_max_violations,
+                )
+                if args.ordered_chain_cuts
+                else []
+            )
+            last_ordered_chain_violations = ordered_chain_violations
+            if (
+                not violations
+                and not triple_area_violations
+                and not distance_squeeze_violations
+                and not ordered_chain_violations
+            ):
                 if args.center_search:
                     center_search_result = search_center_feasible_model(
                         selected,
@@ -1900,12 +2113,24 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 solver,
                 distance_squeeze_violations,
             )
+            lazy_ordered_chain_cuts += add_ordered_chain_cuts(
+                solver,
+                ordered_chain_violations,
+                cells,
+                columns,
+                denominator,
+                args.ordered_chain_tolerance,
+                args.ordered_chain_batch_cuts,
+                args.ordered_chain_batch_max_clauses,
+                args.ordered_chain_batch_radius,
+            )
         else:
             status = "iteration_limit"
 
         lazy_geometric_cuts = (
             lazy_triple_area_cuts
             + lazy_distance_squeeze_cuts
+            + lazy_ordered_chain_cuts
             + lazy_interval_center_cuts
             + lazy_corner_sat_cuts
             + lazy_orientation_cell_cuts
@@ -1927,6 +2152,12 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "max_pair_clauses": args.max_pair_clauses,
             "triple_area_cuts": args.triple_area_cuts,
             "distance_squeeze_cuts": args.distance_squeeze_cuts,
+            "ordered_chain_cuts": args.ordered_chain_cuts,
+            "ordered_chain_tolerance": args.ordered_chain_tolerance,
+            "ordered_chain_max_violations": args.ordered_chain_max_violations,
+            "ordered_chain_batch_cuts": args.ordered_chain_batch_cuts,
+            "ordered_chain_batch_max_clauses": args.ordered_chain_batch_max_clauses,
+            "ordered_chain_batch_radius": args.ordered_chain_batch_radius,
             "interval_center_cuts": args.interval_center_cuts,
             "interval_center_resolution_depth": args.interval_center_resolution_depth,
             "interval_center_max_nodes": args.interval_center_max_nodes,
@@ -1952,6 +2183,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "lazy_atlas_cuts": lazy_atlas_cuts,
             "lazy_triple_area_cuts": lazy_triple_area_cuts,
             "lazy_distance_squeeze_cuts": lazy_distance_squeeze_cuts,
+            "lazy_ordered_chain_cuts": lazy_ordered_chain_cuts,
             "lazy_interval_center_cuts": lazy_interval_center_cuts,
             "lazy_corner_sat_cuts": lazy_corner_sat_cuts,
             "lazy_orientation_cell_cuts": lazy_orientation_cell_cuts,
@@ -2018,6 +2250,16 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     "upper": sqrt_bound_payload(violation.upper, denominator),
                 }
                 for violation in last_distance_squeeze_violations[: args.report_violations]
+            ]
+        if last_ordered_chain_violations:
+            result["last_ordered_chain_violations"] = [
+                {
+                    "subset": list(violation.subset),
+                    "required_span": violation.required_span,
+                    "available_span": violation.available_span,
+                    "excess": violation.excess,
+                }
+                for violation in last_ordered_chain_violations[: args.report_violations]
             ]
         return result
 
@@ -2107,6 +2349,51 @@ def main() -> None:
         action=argparse.BooleanOptionalAction,
         default=True,
         help="lazily cut triples whose distance requirements force incompatible coordinate bounds",
+    )
+    parser.add_argument(
+        "--ordered-chain-cuts",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help=(
+            "lazily cut vertically ordered cell chains whose pairwise distance "
+            "requirements force more vertical span than the cells allow"
+        ),
+    )
+    parser.add_argument(
+        "--ordered-chain-tolerance",
+        type=float,
+        default=1e-12,
+        help="floating tolerance for ordered-chain cuts",
+    )
+    parser.add_argument(
+        "--ordered-chain-max-violations",
+        type=int,
+        default=32,
+        help="maximum ordered-chain violations extracted from one SAT model",
+    )
+    parser.add_argument(
+        "--ordered-chain-batch-cuts",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help=(
+            "when an ordered chain is impossible, also cut other chains using "
+            "the same y rows and nearby x columns"
+        ),
+    )
+    parser.add_argument(
+        "--ordered-chain-batch-max-clauses",
+        type=int,
+        default=200_000,
+        help="maximum ordered-chain clauses added from one SAT model",
+    )
+    parser.add_argument(
+        "--ordered-chain-batch-radius",
+        type=int,
+        default=-1,
+        help=(
+            "x-cell radius for batched ordered-chain cuts; negative means all "
+            "columns if the clause budget allows it"
+        ),
     )
     parser.add_argument(
         "--interval-center-cuts",
@@ -2252,12 +2539,16 @@ def main() -> None:
     args.corner_grid_value = float(corner_grid)
     if args.corner_grid_floor <= 0.0:
         raise SystemExit("--corner-grid-floor must be positive")
+    if args.ordered_chain_max_violations <= 0:
+        raise SystemExit("--ordered-chain-max-violations must be positive")
+    if args.ordered_chain_batch_max_clauses <= 0:
+        raise SystemExit("--ordered-chain-batch-max-clauses must be positive")
 
     result = solve(args)
     print(
         "{status}: grid={columns}x{rows}, vars={variables}, "
         "pairwise={pairwise}, iterations={iterations}, lazy_cuts={cuts} "
-        "(atlas={atlas_cuts}, area={area_cuts}, squeeze={squeeze_cuts}, "
+        "(atlas={atlas_cuts}, area={area_cuts}, squeeze={squeeze_cuts}, chain={chain_cuts}, "
         "interval={interval_cuts}, corner={corner_cuts}, orientation={orientation_cuts}), "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
@@ -2270,6 +2561,7 @@ def main() -> None:
             atlas_cuts=result.get("lazy_atlas_cuts", 0),
             area_cuts=result.get("lazy_triple_area_cuts", 0),
             squeeze_cuts=result.get("lazy_distance_squeeze_cuts", 0),
+            chain_cuts=result.get("lazy_ordered_chain_cuts", 0),
             interval_cuts=result.get("lazy_interval_center_cuts", 0),
             corner_cuts=result.get("lazy_corner_sat_cuts", 0),
             orientation_cuts=result.get("lazy_orientation_cell_cuts", 0),

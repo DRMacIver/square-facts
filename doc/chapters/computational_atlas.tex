@@ -228,6 +228,51 @@ right, bottom, and top strips.  These edge-strip clauses are therefore just
 instances of Proposition~\ref{prop:sat-cell-obstruction} plus monotonicity and
 translation.
 
+Another useful lazy cut is a finite, model-specific version of the ordered
+strip obstruction.
+
+\begin{lemma}[Ordered chain cell obstruction]
+\label{lem:ordered-chain-cell-obstruction}
+Let \(C_1,\ldots,C_k\) be axis-parallel cells whose vertical intervals are
+weakly ordered, so every point of \(C_i\) has \(y\)-coordinate at most every
+point of \(C_{i+1}\).  For \(1\leq i<k\), set
+\[
+  \Delta_i=\sup\{|x-x'|:(x,y)\in C_i,\ (x',y')\in C_{i+1}\}.
+\]
+Assume \(\Delta_i<1\) for every \(i\).  If
+\[
+  \sum_{i=1}^{k-1}\sqrt{1-\Delta_i^2}
+  >
+  \sup\{y:(x,y)\in C_k\}-\inf\{y:(x,y)\in C_1\},
+\]
+then no admissible center packing can occupy all of
+\(C_1,\ldots,C_k\).
+\end{lemma}
+
+\begin{proof}
+Suppose that centers \(p_i=(x_i,y_i)\in C_i\) occupy all the cells.  The
+vertical ordering gives \(y_{i+1}\geq y_i\).  Since centers of disjoint unit
+squares are at distance at least \(1\),
+\[
+  (y_{i+1}-y_i)^2
+  \geq
+  1-(x_{i+1}-x_i)^2
+  \geq
+  1-\Delta_i^2.
+\]
+Thus \(y_{i+1}-y_i\geq\sqrt{1-\Delta_i^2}\).  Summing over the chain gives a
+total vertical rise larger than the available rise from \(C_1\) to \(C_k\),
+which is impossible.
+\end{proof}
+
+The implementation finds such chains in a surviving SAT model by dynamic
+programming over the selected cells.  The resulting clause simply forbids all
+cells in the chain from being occupied simultaneously.  In thin strips a single
+forbidden chain often has many horizontally shifted variants, so the tool can
+also add a batch of clauses with the same row pattern and different columns;
+each batched clause is still an instance of
+Lemma~\ref{lem:ordered-chain-cell-obstruction}.
+
 There is also an experimental orientation-aware refinement.  For a surviving
 center-cell assignment, choose one distinguished corner of each rotated square,
 continuously over angles modulo \(\pi/2\).  A second finite SAT instance then

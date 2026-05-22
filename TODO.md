@@ -130,11 +130,22 @@ grid as the first concrete target.
     distinguished square corner and adds pairwise corner-placement
     incompatibility clauses when interval projection bounds prove forced
     overlap.  If this inner SAT is UNSAT, the selected centers are greedily
-    minimized and cut in the outer loop.  The first test on the
-    lexicographically smallest N-atlas gap,
-    `sat/survivors/0p07x4p99-n6-grid0p01.json`, did not prove impossibility:
-    the corner SAT remained SAT, while both the corner-seeded local search and
-    the interval orientation checker failed to validate the survivor.
+    minimized and cut in the outer loop.
+
+    The SAT tool now also has a center-only ordered-chain cut.  If selected
+    cells form a vertically ordered chain whose mandatory adjacent vertical
+    gaps exceed the available height, the chain can be cut; the implementation
+    can batch many horizontally shifted variants of the same row pattern.  This
+    removed the first lexicographically smallest-gap survivor for
+    `N_max(0.07,4.99) >= 6`, whose chain needed height `4.9966468488 > 4.99`.
+    The current saved survivor,
+    `sat/survivors/0p07x4p99-n6-grid0p01.json`, is center-feasible after these
+    cuts, but the corner SAT remains SAT and the corner-seeded local search
+    still leaves about `0.002` overlap.  A likely next hand-proof target is an
+    orientation/contact-chain obstruction: a center-only zig-zag chain can fit
+    by alternating sides, but near-unit contacts force adjacent squares to
+    share side-normal directions, and a middle square may be unable to realize
+    two differently sloped tight contacts.
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected
     cells and failed geometric alternatives to see whether the obstruction has

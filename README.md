@@ -169,9 +169,13 @@ cells.  It also lazily cuts selected triples using two geometric obstructions:
 the three-square center-area obstruction, and a distance-squeeze check that
 derives necessary coordinate bounds from two distance requirements and cuts the
 triple when those bounds are incompatible.  When a model survives those cheaper
-cuts, it can also run an exact interval branch-and-bound check over the selected
-cells and cut the whole model if the center-distance constraints are
-inconsistent.  For surviving `sat` models, the tool also runs a numerical
+cuts, the ordered-chain pass looks for vertically ordered chains whose
+necessary center-to-center rises already exceed the available height.  It can
+also add many horizontally shifted chain clauses in one batch, which is useful
+for thin-strip models that otherwise move from one near-identical chain to the
+next.  The tool can also run an exact interval branch-and-bound check over the
+selected cells and cut the whole model if the center-distance constraints are
+inconsistent.  For surviving `sat` models, it runs a numerical
 center-feasibility search as a diagnostic; this is not used as a proof, but it
 helps distinguish genuinely center-feasible abstractions from likely spurious
 cell choices.

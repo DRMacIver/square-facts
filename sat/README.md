@@ -18,3 +18,7 @@ Some survivors include `last_corner_sat_check`.  This is the optional finite
 privileged-corner SAT layer: UNSAT results from that inner SAT are used only as
 lazy cuts inside the outer run, while SAT results record a corner assignment
 and a diagnostic local-search attempt.
+
+Some runs also report `lazy_ordered_chain_cuts`.  These are center-only cuts:
+the selected cells contain a vertically ordered chain whose mandatory adjacent
+center gaps already require more height than the cell chain has available.
