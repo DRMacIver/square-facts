@@ -61,9 +61,11 @@ grid as the first concrete target.
    persistent working files are `atlas/bounds.csv` for `N_max` and
    `atlas/s_bounds.csv` for `S_max`; derived summaries live under gitignored
    `build/atlas/` and `build/s_atlas/`.  Keep this target to pure consistency
-   closure from the persisted CSV rows.  Use `make atlas-sources`,
-   `make atlas-lowers`, `make atlas-direct`, or `make atlas-enrich` for any
-   explicit source import or bound generation.
+   closure from the persisted CSV rows.  Any explicit source import or bound
+   generation belongs in `scripts/update_atlas_bounds.py` or another separate
+   one-off program; `make atlas-sources`, `make atlas-lowers`,
+   `make atlas-direct`, and `make atlas-enrich` are just wrappers around that
+   separate update step followed by propagation.
 2. Improve upper bounds for unresolved grid points, preferably by analytic
    families that cover regions rather than isolated points.
 3. Improve lower bounds with the Rust `packing-search` tool, starting from
@@ -100,10 +102,9 @@ grid as the first concrete target.
     three-square target is to prove that, for `0 <= w <= 1`, three squares
     require at least one of `h^2 + w^2 >= 4`, `h + 2w >= 2sqrt(2)`, or
     `wh >= 1`, matching the existing straight-chain, side-midpoint, and
-    sheared-L constructions on their natural ranges.  A first proof sketch was
-    too compressed to trust as an atlas rule, so do not implement this as a
-    direct upper bound until the finite separating-axis case analysis is fully
-    written down.
+    sheared-L constructions on their natural ranges.  The small-area chord
+    obstruction proves the very small-area part of this picture and resolves
+    the old `0.15 x 1.99` gap, but the full dichotomy is still open.
 12. Improve diameter-cover upper bounds.  The current atlas only tries small
     rectangular grids of diameter-`< 1` cells; triangular, staggered, or
     adaptive covers may close additional small-rectangle cells.
@@ -148,17 +149,15 @@ grid as the first concrete target.
     SAT, showing that this finite abstraction was too weak for the target.
     Future work should mine similar SAT survivors for hand arguments before
     investing in much finer corner grids.
-    The current lexicographically first `N_max` gap is `0.15 x 1.99`, with
+    The old lexicographically first `N_max` gap, `0.15 x 1.99`, had
     `2 <= N_max <= 3`.  A fine `0.01` SAT run with orientation-cell cuts
-    removed 30 infeasible survivors but still leaves
+    removed 30 infeasible survivors but still left
     `sat/survivors/0p15x1p99-n3-grid0p01.json`; checking that survivor
     directly with `check-cell-packing --max-nodes 2000000 --max-depth 120`
-    proves it infeasible in about 1.02M nodes.  This looks like the same
-    orientation-theoretic strip obstruction rather than a real construction.
-    The promising hand-proof target is the three-square strip dichotomy from
-    item 11: for a three-square packing in a `w x h` rectangle, prove that at
-    least one of `h^2 + w^2 >= 4`, `h + 2w >= 2sqrt(2)`, or `wh >= 1` must
-    hold.  For `(w,h)=(0.15,1.99)` all three fail.
+    proved it infeasible in about 1.02M nodes.  The small-area chord
+    obstruction now gives the hand proof for that case.  The next
+    lexicographically first gap after this update is `0.15 x 2.99`, with
+    `3 <= N_max <= 4`.
 
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected

@@ -211,12 +211,6 @@ def run_atlas(args: argparse.Namespace) -> CommandResult:
             str(args.atlas_path),
             "--report-dir",
             str(args.report_dir),
-            "--cert-dir",
-            str(args.cert_dir),
-            "--d-max",
-            str(args.d_max),
-            "--exact-d-max",
-            str(args.exact_d_max),
         ],
         timeout=args.atlas_timeout,
     )
@@ -544,8 +538,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--search-bin", type=Path, default=Path("target/release/packing-search"))
     parser.add_argument("--tighten-bin", type=Path, default=Path("target/release/tighten-packing"))
     parser.add_argument("--certifier-bin", type=Path, default=Path("target/release/certify-packing"))
-    parser.add_argument("--d-max", type=int, default=500)
-    parser.add_argument("--exact-d-max", type=int, default=100)
     parser.add_argument("--atlas-timeout", type=float, default=120.0)
     parser.add_argument("--cert-timeout", type=float, default=60.0)
     parser.add_argument("--command-slack", type=float, default=20.0)

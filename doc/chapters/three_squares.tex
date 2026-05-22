@@ -186,6 +186,114 @@ Combining the upper and lower area estimates gives
 contrary to the hypothesis.
 \end{proof}
 
+\begin{lemma}[Short-offset square chord]\label{lem:short-offset-square-chord}
+Let
+\[
+  \tau=\frac{\sqrt2-1}{2}.
+\]
+If a line is at distance at most \(\tau\) from the center of a unit square,
+then its intersection with the square is a line segment of length at least
+\(1\).
+\end{lemma}
+
+\begin{proof}
+Rotate the picture so that the line is vertical.  Write the square in
+coordinates along its sides, rotated by an angle \(\theta\), with
+\(0\leq\theta\leq\pi/4\) after possibly interchanging the two side directions.
+Put \(c=\cos\theta\) and \(s=\sin\theta\), and let \(x\) be the horizontal
+offset of the line from the square center.
+
+A vertical line through the square has chord length at least \(1/c\) in the
+central region \(|x|\leq(c-s)/2\).  Outside that central region, but before
+the right or left edge of the square, and with \(s>0\), the chord length is
+\[
+  \frac{(c+s)/2-|x|}{sc}.
+\]
+Since \(|x|\leq\tau\), and
+\[
+  \frac{c+s}{2}-sc\geq \frac{\sqrt2-1}{2}=\tau
+\]
+for \(0\leq\theta\leq\pi/4\), this second expression is also at least \(1\).
+Thus every such chord has length at least \(1\).
+\end{proof}
+
+\begin{theorem}[Small-area chord obstruction]\label{thm:small-area-chord-three}
+Let
+\[
+  \kappa=\frac12\sqrt{4\sqrt2-5}.
+\]
+If \(a,b\geq0\), \(a^2+b^2<4\), and \(ab<\kappa\), then
+\[
+  \Nmax(a,b)\leq2.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose, towards a contradiction, that three interior-disjoint unit squares
+have centers \(A,B,C\) in an \(a\times b\) rectangle.  Put \(P=ab\), and let
+\(\Delta\) be the area of the center triangle.  Since the triangle lies in the
+rectangle,
+\[
+  \Delta\leq \frac{P}{2}.
+\]
+The constant \(\kappa\) is less than \(1\), so \(P<1\).  If the center
+triangle were non-obtuse, Lemma~\ref{lem:center-area} would give
+\(\Delta\geq1/2\), contradicting \(\Delta\leq P/2<1/2\).  Hence the center
+triangle is obtuse.
+
+Let \(A C\) be the longest side, let \(c=|A C|\), and let \(d\) be the distance
+from \(B\) to the line \(A C\).  The rectangle diagonal gives \(c<2\).  The
+other two sides of the triangle have length at least \(1\), so the usual
+height estimate over the longest side gives
+\[
+  \Delta\geq \frac{c\sqrt{4-c^2}}{4}.
+\]
+Also \(c>\sqrt2\), because the angle at \(B\) is obtuse and the two sides
+meeting there both have length at least \(1\).
+
+Let \(\tau=(\sqrt2-1)/2\).  We claim that \(c\geq P/\tau\).  If
+\(P/\tau\leq\sqrt2\), this follows from \(c>\sqrt2\).  Otherwise set
+\(q=P/\tau\).  The hypothesis \(P<\kappa=2\tau\sqrt{1-\tau^2}\) gives
+\(q<2\sqrt{1-\tau^2}<2\).  On \([\sqrt2,2]\), the function
+\[
+  x\mapsto \frac{x\sqrt{4-x^2}}{4}
+\]
+is decreasing.  If \(c<q\), then
+\[
+  \Delta>
+  \frac{q\sqrt{4-q^2}}{4}
+  =
+  \frac{P}{4\tau}\sqrt{4-\frac{P^2}{\tau^2}}
+  >
+  \frac{P}{2},
+\]
+again contradicting \(\Delta\leq P/2\).  Therefore \(c\geq P/\tau\).  It
+follows that
+\[
+  d=\frac{2\Delta}{c}\leq \frac{P}{c}\leq \tau.
+\]
+
+Now intersect the three squares with the line \(A C\).  The line passes
+through the centers of the two outer squares, so in each of those two squares
+it cuts a chord through the center; each such chord contains a half-segment of
+length at least \(1/2\) pointing toward the other outer center.  The foot of
+the perpendicular from \(B\) to \(A C\) lies between \(A\) and \(C\), since the
+other two angles of an obtuse triangle are acute.  By the bound \(d\leq\tau\)
+and Lemma~\ref{lem:short-offset-square-chord}, the middle square cuts a
+segment of length at least \(1\) on the same line.  Moreover, \(\tau<1/2\),
+so the inscribed radius-\(1/2\) disk around \(B\) shows that this middle chord
+contains the perpendicular foot.
+
+The three square interiors are disjoint, so these three line intervals have
+disjoint interiors.  The middle interval is connected and contains a point of
+the segment \(A C\).  Disjointness from the two inward half-chords therefore
+places it between their inner endpoints.  Along the segment from \(A\) to
+\(C\) there must be room for a half-chord of length \(1/2\), then the middle
+chord of length at least \(1\), then another half-chord of length \(1/2\).
+Thus \(c\geq2\), contradicting \(c<2\).  This proves that no such three-square
+packing exists.
+\end{proof}
+
 \begin{theorem}[Ordered strip obstruction]
 \label{thm:ordered-strip}
 Let \(0\leq w<1\), and put \(d=\sqrt{1-w^2}\).  Then

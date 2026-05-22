@@ -101,12 +101,6 @@ def make_config(args: argparse.Namespace) -> AtlasConfig:
         max_index=args.max_index,
         d_max=args.d_max,
         exact_d_max=args.exact_d_max,
-        recompute_direct_lowers=args.direct_lowers
-        or args.direct_bounds
-        or args.bound_families,
-        recompute_direct_bounds=args.direct_bounds or args.bound_families,
-        recompute_bound_families=args.bound_families,
-        import_source_bounds=args.source_bounds,
         atlas_path=args.atlas_path,
         s_atlas_path=args.s_atlas_path,
         report_dir=Path("build/atlas"),

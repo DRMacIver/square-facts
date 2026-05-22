@@ -1,23 +1,18 @@
 #!/usr/bin/env python3
-"""Update persistent grids of currently known bounds for N_max(a,b) and S_max(a,b).
+"""Propagate persistent grids of known bounds for N_max(a,b) and S_max(a,b).
 
 The atlas is a snapshot of rigorous bounds, not a claim of optimality.  The
 default update loads the persistent CSV rows, closes them under consistency
 rules, and preserves any stronger lower or upper bounds already present.
-Importing certificates, witnesses, theorem/formula bounds, and expensive direct
-bound families is handled by separate one-off update tools.
+It does not import certificates, recompute theorem/formula bounds, or run
+expensive direct bound families.  Those are handled by separate one-off update
+tools, after which this script can be run to close the atlases under the
+consistency rules.
 
-For N_max, upper bounds come from the center-bound theorem, diameter-cover
-obstructions, three-square thin-rectangle and area-diameter obstructions,
-ordered-strip bounds, SAT certificates, and subadditivity propagation.  Lower
-bounds come from explicit center constructions.
-
-For S_max, lower bounds come from contained axis-aligned grids and imported
-square-in-square witnesses.  Upper bounds come from area, Nagamochi's
-rectangle bound, proved square-side thresholds, standalone literature
-thresholds, unavoidable-set certificates, and the relationship with N_max.
-The two atlases are propagated together using the elementary inequalities
-relating N_max and S_max.
+The rows may have been seeded from center bounds, explicit witnesses,
+literature facts, SAT certificates, or analytic theorems.  This script treats
+those rows as the trusted input and only applies same-atlas and cross-atlas
+consistency propagation.
 """
 
 from __future__ import annotations
@@ -45,10 +40,6 @@ class AtlasConfig:
     max_index: int
     d_max: int
     exact_d_max: int
-    recompute_direct_lowers: bool
-    recompute_direct_bounds: bool
-    recompute_bound_families: bool
-    import_source_bounds: bool
     atlas_path: Path
     s_atlas_path: Path
     report_dir: Path
@@ -218,6 +209,15 @@ def ceil_sqrt(value: int) -> int:
     if root * root == value:
         return root
     return root + 1
+
+
+def below_small_area_chord_threshold(product: int, scale: int) -> bool:
+    """Return whether (product / scale^2) < sqrt(4*sqrt(2)-5)/2."""
+
+    scale_fourth = scale**4
+    # Square the equivalent inequality
+    #   4 product^2 < (4 sqrt(2) - 5) scale^4.
+    return (4 * product * product + 5 * scale_fourth) ** 2 < 32 * scale_fourth**2
 
 
 def diameter_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None:
@@ -411,6 +411,14 @@ def upper_bound(
     ):
         upper = 2
         source = "three_square_area_diagonal"
+
+    if (
+        diagonal_squared < 4 * scale * scale
+        and below_small_area_chord_threshold(i * j, scale)
+        and upper > 2
+    ):
+        upper = 2
+        source = "small_area_chord_three"
 
     if (
         short < scale
@@ -1520,66 +1528,22 @@ def write_atlas(config: AtlasConfig) -> None:
     existing_rows = read_existing_atlas(config.atlas_path)
     existing_s_rows = read_existing_atlas(config.s_atlas_path)
     expected_rows = (config.max_index + 1) * (config.max_index + 1)
-    if (
-        not existing_rows
-        and not config.recompute_direct_lowers
-        and not config.recompute_direct_bounds
-        and not config.recompute_bound_families
-        and not config.import_source_bounds
-    ):
+    if not existing_rows:
         raise SystemExit(
             f"{config.atlas_path} is missing or empty; run with "
             "scripts/update_atlas_bounds.py --direct-bounds to seed "
             "the N_max atlas"
         )
-    if (
-        len(existing_rows) != expected_rows
-        and not config.recompute_direct_lowers
-        and not config.recompute_direct_bounds
-        and not config.recompute_bound_families
-    ):
+    if len(existing_rows) != expected_rows:
         raise SystemExit(
             f"{config.atlas_path} has {len(existing_rows)} rows; expected "
             f"{expected_rows}. Seed missing rows before pure propagation."
         )
-    if (
-        len(existing_s_rows) != expected_rows
-        and not config.recompute_direct_bounds
-        and not config.recompute_bound_families
-    ):
+    if len(existing_s_rows) != expected_rows:
         raise SystemExit(
             f"{config.s_atlas_path} has {len(existing_s_rows)} rows; expected "
             f"{expected_rows}. Seed missing rows before pure propagation."
         )
-    reps: dict[int, tuple[int, int]] = {}
-    base_lower: list[list[int]] | None = None
-    base_lower_source: list[list[str]] | None = None
-    if config.recompute_bound_families:
-        reps = sum_of_two_squares(config.d_max)
-        base_lower, base_lower_source = build_lower_tables(config, reps)
-    if config.import_source_bounds:
-        certified_lowers = read_certified_lowers(config)
-        sat_uppers = read_sat_upper_certificates(config)
-        s_witness_lowers, s_witness_uppers, s_witness_count, s_proved_count = (
-            read_s_witness_bounds(config)
-        )
-        s_literature_uppers, s_literature_threshold_count = (
-            read_s_literature_thresholds(config)
-        )
-        s_certified_lowers = read_s_certified_lowers(config)
-        s_unavoidable_uppers, s_unavoidable_count = read_s_unavoidable_uppers(config)
-    else:
-        certified_lowers = {}
-        sat_uppers = {}
-        s_witness_lowers = {}
-        s_witness_uppers = {}
-        s_witness_count = 0
-        s_proved_count = 0
-        s_literature_uppers = {}
-        s_literature_threshold_count = 0
-        s_certified_lowers = {}
-        s_unavoidable_uppers = {}
-        s_unavoidable_count = 0
     size = config.max_index + 1
     lower = [[0] * size for _ in range(size)]
     upper = [[0] * size for _ in range(size)]
@@ -1618,99 +1582,13 @@ def write_atlas(config: AtlasConfig) -> None:
 
     for i in range(config.max_index + 1):
         for j in range(config.max_index + 1):
-            existing = existing_rows.get((i, j))
-            if config.recompute_bound_families:
-                assert base_lower is not None
-                assert base_lower_source is not None
-                hi, hi_source = upper_bound(
-                    i, j, config.scale, include_cell_cover=True
-                )
-                lo = base_lower[i][j]
-                lo_source = base_lower_source[i][j]
-            elif config.recompute_direct_bounds:
-                lo, lo_source = initial_lower_bound(i, j, config.scale)
-                hi, hi_source = upper_bound(i, j, config.scale)
-            elif config.recompute_direct_lowers:
-                lo, lo_source = initial_lower_bound(i, j, config.scale)
-                if existing is not None:
-                    hi, hi_source = existing.upper, existing.upper_source
-                else:
-                    hi, hi_source = center_bound_upper(i, j, config.scale), "center_bound_seed"
-            elif existing is not None:
-                lo, hi = existing.lower, existing.upper
-                lo_source, hi_source = existing.lower_source, existing.upper_source
-            else:
-                lo, hi = 0, center_bound_upper(i, j, config.scale)
-                lo_source, hi_source = "unseeded", "center_bound_seed"
-            certified = certified_lowers.get((i, j))
-            if certified is not None and certified[0] > lo:
-                lo, lo_source = certified
-            sat_upper = sat_uppers.get((i, j))
-            if sat_upper is not None and sat_upper[0] < hi:
-                hi, hi_source = sat_upper
-            candidate = AtlasRow(
-                a_index=i,
-                b_index=j,
-                lower=lo,
-                upper=hi,
-                lower_source=lo_source,
-                upper_source=hi_source,
-            )
-            row, _, _ = merge_row(
-                existing_rows.get(candidate.key()),
-                candidate,
-            )
+            row = existing_rows[(i, j)]
             lower[i][j] = row.lower
             upper[i][j] = row.upper
             lower_source[i][j] = row.lower_source
             upper_source[i][j] = row.upper_source
 
-            existing_s = existing_s_rows.get((i, j))
-            if existing_s is not None:
-                s_lo, s_hi = existing_s.lower, existing_s.upper
-                s_lo_source = existing_s.lower_source
-                s_hi_source = existing_s.upper_source
-            else:
-                s_lo, s_lo_source = contained_grid_lower(i, j, config.scale)
-                s_hi, s_hi_source = contained_upper_bound(i, j, config.scale)
-            if config.recompute_bound_families or config.recompute_direct_lowers:
-                direct_s_lo, direct_s_lo_source = contained_grid_lower(
-                    i, j, config.scale
-                )
-                if direct_s_lo > s_lo:
-                    s_lo, s_lo_source = direct_s_lo, direct_s_lo_source
-            if config.recompute_bound_families or config.recompute_direct_bounds:
-                direct_s_hi, direct_s_hi_source = contained_upper_bound(
-                    i, j, config.scale
-                )
-                if direct_s_hi < s_hi:
-                    s_hi, s_hi_source = direct_s_hi, direct_s_hi_source
-            s_witness = s_witness_lowers.get((i, j))
-            if s_witness is not None and s_witness[0] > s_lo:
-                s_lo, s_lo_source = s_witness
-            s_certified = s_certified_lowers.get((i, j))
-            if s_certified is not None and s_certified[0] > s_lo:
-                s_lo, s_lo_source = s_certified
-            s_threshold = s_witness_uppers.get((i, j))
-            if s_threshold is not None and s_threshold[0] < s_hi:
-                s_hi, s_hi_source = s_threshold
-            s_literature_threshold = s_literature_uppers.get((i, j))
-            if s_literature_threshold is not None and s_literature_threshold[0] < s_hi:
-                s_hi, s_hi_source = s_literature_threshold
-            s_unavoidable = s_unavoidable_uppers.get((i, j))
-            if s_unavoidable is not None and s_unavoidable[0] < s_hi:
-                s_hi, s_hi_source = s_unavoidable
-            s_candidate = AtlasRow(
-                a_index=i,
-                b_index=j,
-                lower=s_lo,
-                upper=s_hi,
-                lower_source=s_lo_source,
-                upper_source=s_hi_source,
-            )
-            s_row, _, _ = merge_row(
-                existing_s_rows.get(s_candidate.key()), s_candidate
-            )
+            s_row = existing_s_rows[(i, j)]
             s_lower[i][j] = s_row.lower
             s_upper[i][j] = s_row.upper
             s_lower_source[i][j] = s_row.lower_source
@@ -1842,25 +1720,7 @@ def write_atlas(config: AtlasConfig) -> None:
         summary_file.write(f"scale: {config.scale} points per unit\n")
         summary_file.write(f"points: {total}\n")
         summary_file.write(f"atlas file: {config.atlas_path}\n")
-        summary_file.write(f"certificate directory: {config.cert_dir}\n")
-        summary_file.write(f"SAT certificate directory: {config.sat_cert_dir}\n")
-        summary_file.write(
-            f"direct lower-bound recomputation: {config.recompute_direct_lowers}\n"
-        )
-        summary_file.write(
-            f"direct bound recomputation: {config.recompute_direct_bounds}\n"
-        )
-        summary_file.write(
-            f"direct bound-family recomputation: {config.recompute_bound_families}\n"
-        )
-        if config.recompute_bound_families:
-            summary_file.write(f"sum-of-two-squares D cutoff: {config.d_max}\n")
-            summary_file.write(
-                f"exact sampled-lattice D cutoff: {config.exact_d_max}\n"
-            )
-            summary_file.write(f"lattice D values used: {len(reps)}\n")
-        summary_file.write(f"certified witness bounds loaded: {len(certified_lowers)}\n")
-        summary_file.write(f"SAT upper bounds loaded: {len(sat_uppers)}\n\n")
+        summary_file.write("mode: pure consistency propagation\n\n")
 
         summary_file.write(f"lower-bound updates this run: {lower_updates}\n")
         summary_file.write(f"upper-bound updates this run: {upper_updates}\n")
@@ -1937,21 +1797,7 @@ def write_atlas(config: AtlasConfig) -> None:
         summary_file.write(f"points: {s_total}\n")
         summary_file.write(f"S atlas file: {config.s_atlas_path}\n")
         summary_file.write(f"N atlas file: {config.atlas_path}\n")
-        summary_file.write(f"S witness manifest: {config.s_witness_manifest}\n")
-        summary_file.write(f"S literature thresholds: {config.s_thresholds_path}\n")
-        summary_file.write(f"S certificate directory: {config.s_cert_dir}\n")
-        summary_file.write(
-            f"S unavoidable certificate directory: {config.s_unavoidable_cert_dir}\n"
-        )
-        summary_file.write(f"imported S witnesses loaded: {s_witness_count}\n")
-        summary_file.write(f"proved S square thresholds loaded: {s_proved_count}\n")
-        summary_file.write(
-            f"literature S thresholds loaded: {s_literature_threshold_count}\n"
-        )
-        summary_file.write(f"certified S witness bounds loaded: {len(s_certified_lowers)}\n")
-        summary_file.write(
-            f"S unavoidable certificates loaded: {s_unavoidable_count}\n\n"
-        )
+        summary_file.write("mode: pure consistency propagation\n\n")
 
         summary_file.write(f"lower-bound updates this run: {s_lower_updates}\n")
         summary_file.write(f"upper-bound updates this run: {s_upper_updates}\n")
@@ -2043,28 +1889,6 @@ def parse_args() -> AtlasConfig:
     parser.add_argument("--s-atlas-path", type=Path, default=Path("atlas/s_bounds.csv"))
     parser.add_argument("--report-dir", type=Path, default=Path("build/atlas"))
     parser.add_argument("--s-report-dir", type=Path, default=Path("build/s_atlas"))
-    parser.add_argument("--cert-dir", type=Path, default=Path("witnesses/certificates"))
-    parser.add_argument("--sat-cert-dir", type=Path, default=Path("sat/certificates"))
-    parser.add_argument(
-        "--s-witness-manifest",
-        type=Path,
-        default=Path("s_witnesses/kingbird/manifest.csv"),
-    )
-    parser.add_argument(
-        "--s-thresholds-path",
-        type=Path,
-        default=Path("s_witnesses/literature_thresholds.csv"),
-    )
-    parser.add_argument(
-        "--s-cert-dir",
-        type=Path,
-        default=Path("s_witnesses/certificates"),
-    )
-    parser.add_argument(
-        "--s-unavoidable-cert-dir",
-        type=Path,
-        default=Path("s_witnesses/unavoidable"),
-    )
     parser.add_argument(
         "--out-dir",
         type=Path,
@@ -2072,8 +1896,6 @@ def parse_args() -> AtlasConfig:
     )
     parser.add_argument("--scale", type=int, default=100)
     parser.add_argument("--max-index", type=int, default=500)
-    parser.add_argument("--d-max", type=int, default=500)
-    parser.add_argument("--exact-d-max", type=int, default=500)
     args = parser.parse_args()
     report_dir = args.out_dir if args.out_dir is not None else args.report_dir
 
@@ -2081,30 +1903,22 @@ def parse_args() -> AtlasConfig:
         raise SystemExit("--scale must be positive")
     if args.max_index < 0:
         raise SystemExit("--max-index must be nonnegative")
-    if args.d_max < 1:
-        raise SystemExit("--d-max must be positive")
-    if args.exact_d_max < 0:
-        raise SystemExit("--exact-d-max must be nonnegative")
 
     return AtlasConfig(
         scale=args.scale,
         max_index=args.max_index,
-        d_max=args.d_max,
-        exact_d_max=args.exact_d_max,
-        recompute_direct_lowers=False,
-        recompute_direct_bounds=False,
-        recompute_bound_families=False,
-        import_source_bounds=False,
+        d_max=500,
+        exact_d_max=500,
         atlas_path=args.atlas_path,
         s_atlas_path=args.s_atlas_path,
         report_dir=report_dir,
         s_report_dir=args.s_report_dir,
-        cert_dir=args.cert_dir,
-        sat_cert_dir=args.sat_cert_dir,
-        s_witness_manifest=args.s_witness_manifest,
-        s_thresholds_path=args.s_thresholds_path,
-        s_cert_dir=args.s_cert_dir,
-        s_unavoidable_cert_dir=args.s_unavoidable_cert_dir,
+        cert_dir=Path("witnesses/certificates"),
+        sat_cert_dir=Path("sat/certificates"),
+        s_witness_manifest=Path("s_witnesses/kingbird/manifest.csv"),
+        s_thresholds_path=Path("s_witnesses/literature_thresholds.csv"),
+        s_cert_dir=Path("s_witnesses/certificates"),
+        s_unavoidable_cert_dir=Path("s_witnesses/unavoidable"),
     )
 
 

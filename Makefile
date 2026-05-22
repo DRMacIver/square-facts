@@ -78,8 +78,7 @@ atlas:
 	fi
 	$(PYTHON) scripts/bounds_atlas.py \
 		--atlas-path $(ATLAS_FILE) --s-atlas-path $(S_ATLAS_FILE) \
-		--report-dir $(ATLAS_DIR) --cert-dir $(CERT_DIR) \
-		--s-report-dir $(S_ATLAS_DIR) --s-cert-dir $(S_CERT_DIR)
+		--report-dir $(ATLAS_DIR) --s-report-dir $(S_ATLAS_DIR)
 
 atlas-sources:
 	@if [ ! -x "$(PYTHON)" ]; then \
