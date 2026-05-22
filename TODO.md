@@ -171,6 +171,28 @@ grid as the first concrete target.
     the alternating-chain value `sqrt(9 - 0.21^2) = 2.992640...`; a proof would
     need to capture the orientation conflict between consecutive near-unit
     separations, not just the endpoint-line chord lengths.
+    A longer `180s` Rust search with seed `4242` also failed, with maximum
+    overlap about `0.00118`.  A finer center SAT run,
+    `scripts/sat_impossible.py --a 0.21 --b 2.99 --n 4 --grid 0.01
+    --max-pair-clauses 50000000`, is still SAT but gives a sharper survivor at
+    `sat/survivors/0p21x2p99-n4-grid0p01-corner.json`.  The selected center
+    cells are near
+    `(0.135,0.005)`, `(0.005,1.005)`, `(0.205,1.985)`, and
+    `(0.115,2.985)`.  The corner abstraction with `--corner-grid 0.01` remains
+    SAT, while local search from that corner assignment reports maximum
+    overlap about `0.00486`.  Direct interval orientation checks on this fine
+    survivor, including `--axis-assignment-limit 4`, did not return within
+    roughly a minute and were stopped.
+
+    One promising proof-mining reduction: order four centers by height and use
+    the line through the bottom and top centers.  For the two middle centers,
+    combine three necessary conditions: center distances at least `1`, disjoint
+    chord intervals on the endpoint line, and the rectangle width constraint in
+    endpoint-line coordinates.  A numerical constrained optimization over just
+    these necessary conditions gives minimum height `sqrt(9 - 0.21^2)`, with
+    endpoint distance `3` and middle foot coordinates essentially at `1` and
+    `2`.  Turning this reduced optimization into a hand lemma for small `w`
+    would likely close `0.21 x 2.99` and a family of nearby strip gaps.
 
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected
