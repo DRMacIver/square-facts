@@ -52,10 +52,9 @@ Congruent Squares in a Square'', \emph{Discrete \& Computational Geometry}
 \end{description}
 
 The source-fetch helper described in \texttt{doc/literature\_sources.md}
-caches these pages and PDFs under \texttt{build/literature\_sources/}.  The
-Gensane--Ryckelynck PDF is not currently fetched by that script; the review
-uses it only for bibliographic context and for the existence of their
-inflation-search method, not as a proof input.
+caches the open pages and PDFs under \texttt{build/literature\_sources/}.
+The Gensane--Ryckelynck PDF is cached there from a separately supplied copy,
+not downloaded by the helper.
 
 \section{Elementary Threshold Bounds}
 
@@ -325,6 +324,90 @@ Monotonicity gives \(s(m^2-1)\geq s(m^2-2)\) and
 the matching upper bound \(s(m^2)\leq m\), so all three values are equal to
 \(m\).
 \end{proof}
+
+\section{Inflation Search and Contact Graphs}
+
+Gensane and Ryckelynck give the most directly relevant computational viewpoint
+for finding contained square packings.  They work in the bounding square
+\([-L,L]^2\), and represent a small square by its center \((a,b)\), angle
+\(\theta\), and half-diagonal \(c\).  Thus its side length is \(c\sqrt2\).
+For a configuration \(C\), two quantities matter.
+
+\begin{itemize}
+\item \(\psi(C)\) is the first half-diagonal at which some pair of squares
+  would meet under simultaneous inflation about their centers.
+\item \(\phi(C)\) is the first half-diagonal at which some square would hit
+  the boundary of \([-L,L]^2\).
+\end{itemize}
+
+They define the maximal inflation
+\[
+  \omega(C)=\min\{\psi(C),\phi(C)\}.
+\]
+Inflating every square in \(C\) from its current half-diagonal to
+\(\omega(C)\) preserves admissibility and makes at least one contact active.
+Conversely, if \(C\) globally maximizes \(\omega\), then
+\[
+  \omega(C)=\frac{\sqrt2\,L}{s(n)}.
+\]
+For \(L=1\), this is just the rescaling statement that a packing of unit
+squares in a square of side \(s(n)\) is the same as a packing of squares of
+side \(2/s(n)\), hence half-diagonal \(\sqrt2/s(n)\), in \([-1,1]^2\).
+
+The paper also attaches a contact graph to a configuration.  One part of the
+bipartition consists of square centers; the other consists of active contact
+points, either square--square contacts or square--boundary contacts.  Edges
+join a center to the contact points on its square.  This graph is not a full
+homotopy invariant, but it is a useful diagnostic: isolated squares and
+disconnected contact graphs identify degrees of freedom that a search can
+exploit, while highly constrained graphs suggest a locally jammed candidate.
+
+Their search algorithm is a billiard-style stochastic walk on configurations.
+It repeatedly proposes random translations and rotations of individual
+squares, accepts moves that remain admissible at the current scale, and
+inflates when the current configuration allows it.  The step size is adapted:
+successful inflation increases the move scale, while failure decreases it.
+A second pass deliberately perturbs a jammed configuration and reruns the
+inflation walk, keeping the perturbation only if it improves \(\omega\).
+
+This is close in spirit to the search tools used in this project, with one
+important difference in emphasis.  Gensane--Ryckelynck use the method to
+produce and study dense numerical packings; the atlas here treats numerical
+search as a witness generator and then asks for a persistent interval
+certificate before updating a lower bound.
+
+\section{Computational Upper Bounds from Gensane--Ryckelynck}
+
+The paper reports several numerical improvements or confirmations.
+\[
+\begin{array}{c|c|l}
+  n & \text{reported upper bound for }s(n) & \text{comment}\\
+  \hline
+  11 & 3.87708359\ldots & \text{Trump-type packing, slightly sharpened}\\
+  17 & 4.6755300960455\ldots & \text{correction of an earlier rounded value}\\
+  18 & (7+\sqrt7)/2 & \text{alternative packing with the same known value}\\
+  29 & 5.934342 & \text{six different square angles in one reported packing}\\
+  37 & 6.603236 & \text{improved over the older bound available to them}
+\end{array}
+\]
+The \(n=37\) entry is historically useful but is not the best bound recorded
+in the later Friedman survey, which lists a smaller Cantrell packing.  The
+\(n=29\) construction is more relevant to current data: Friedman's later table
+still records the Gensane--Ryckelynck packing as the best known source there.
+
+For \(n=11\), the authors describe an algebraic model for the five central
+tilted squares.  The cosine of the common tilt angle is a root of an
+irreducible degree-eight polynomial over \(\mathbb{Q}(\sqrt2)\), obtained by
+eliminating the coordinates and contact equations.  For \(n=17\), a similar
+contact model gives a four-equation polynomial system in the sines and cosines
+of two distinct tilted angles.  For \(n=29\) and \(n=37\), they explicitly say
+the contact models are too complex for the same exact treatment and rely on
+sufficient numerical verification.
+
+None of these reported packings has yet been imported into the local atlas as
+a certificate.  To use one as an atlas lower bound, we would need either
+coordinates or a reconstruction accurate enough for the Rust interval
+certifier to prove containment and pairwise interior-disjointness.
 
 \section{Implications for the Atlas}
 

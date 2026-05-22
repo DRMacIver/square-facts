@@ -1,5 +1,6 @@
 BUILD_DIR := build
 TEX_MAIN := doc/square_packing_book.tex
+TEX_SOURCES := $(TEX_MAIN) $(wildcard doc/chapters/*.tex)
 TEX_JOB := $(basename $(notdir $(TEX_MAIN)))
 PDF := $(BUILD_DIR)/$(TEX_JOB).pdf
 LITERATURE_SOURCE_DIR := $(BUILD_DIR)/literature_sources
@@ -147,7 +148,7 @@ witness: packing-search tighten-packing certify-tightened-packing atlas
 rust:
 	$(CARGO) build --release --package square-packing-tools
 
-$(PDF): $(TEX_MAIN) scripts/build-pdf.sh $(FIGURE_STAMP)
+$(PDF): $(TEX_SOURCES) scripts/build-pdf.sh $(FIGURE_STAMP)
 	@mkdir -p $(BUILD_DIR)
 	@if command -v $(LATEXMK) >/dev/null 2>&1; then \
 		$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -file-line-error \

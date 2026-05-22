@@ -33,9 +33,12 @@ Current source list:
   `https://www.combinatorics.org/ojs/index.php/eljc/article/download/v12i1r37/pdf`
 - Thierry Gensane and Philippe Ryckelynck, "Improved Dense Packings of
   Congruent Squares in a Square", Discrete & Computational Geometry 34 (2005),
-  97-109, metadata:
+  97-109:
   `https://link.springer.com/article/10.1007/s00454-004-1129-z`
   and `https://dblp.org/rec/journals/dcg/GensaneR05.html`.
 
-The Gensane-Ryckelynck entry is currently cached as metadata only; no open PDF
-has been found from the source-fetch script.
+The Gensane-Ryckelynck PDF is not fetched by `make literature-sources`; it was
+supplied separately as `s00454-004-1129-z.pdf` and moved to
+`build/literature_sources/gensane_ryckelynck_2005_improved_dense_packings.pdf`.
+When `pdftotext` is available, the extracted text is stored next to it as
+`gensane_ryckelynck_2005_improved_dense_packings.txt`.
