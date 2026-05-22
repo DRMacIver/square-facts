@@ -139,7 +139,10 @@ For contained-packing upper bounds from unavoidable point sets, use
 `make certify-unavoidable` or run the `certify-unavoidable` Rust binary
 directly.  Inputs live under `s_witnesses/unavoidable_inputs/`; checked
 certificates live under `s_witnesses/unavoidable/` and are imported by
-`make atlas`.
+`make atlas`.  Passing `--failure-out path` to the Rust binary records the
+first unresolved interval box when the check exhausts its node or depth budget;
+this is useful for CEGAR-style proof mining, but it is not a counterexample
+certificate.
 The `greedy-unavoidable` target runs a randomized workbench for finding
 candidate unavoidable point sets.  Its outputs go under
 `build/greedy_unavoidable/`; treat them as proof-mining candidates until they
@@ -149,6 +152,11 @@ modes build a set by repeatedly sampling an uncovered square and adding a point
 to it.  The `delete` mode starts with a dense random set, optionally augmented
 by a small deterministic anchor grid, and greedily deletes points while a fixed
 large sample of contained unit squares is still hit.
+The `cegar-unavoidable` target runs a more structured workbench.  It samples a
+finite family of contained unit squares, generates candidate points from
+centers, vertices, random interior points, and pairwise edge intersections,
+solves the resulting hitting-set problem with PySAT, then validates by fresh
+sampling and optionally by `certify-unavoidable`.
 
 The `sat-impossible` target runs a deliberately targeted SAT abstraction for
 one rectangle and one target cardinality.  It is meant as an impossibility

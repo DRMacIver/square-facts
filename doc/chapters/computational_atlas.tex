@@ -89,6 +89,13 @@ in a given \(A\times B\) rectangle hits at least one point of a finite set
 The first tool for these certificates is deliberately modest: it supports the
 Friedman corner lemma as a named local check and has an interval-subdivision
 fallback for strict, numerically separated candidates.
+For proof discovery rather than final checking, the repository also contains a
+CEGAR-style workbench.  It samples a finite family of contained unit squares,
+generates candidate unavoidable points from centers, vertices, random interior
+points, and pairwise edge intersections, solves the finite hitting-set problem,
+and then feeds surviving candidates back to the interval checker.  The sampled
+finite problem is only a guide; the atlas imports a result only after the
+separate certificate checker succeeds.
 
 \section{Bounds entered directly}
 

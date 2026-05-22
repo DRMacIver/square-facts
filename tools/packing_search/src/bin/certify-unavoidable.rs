@@ -18,6 +18,9 @@ struct Args {
     #[arg(long)]
     cert_out: Option<PathBuf>,
 
+    #[arg(long)]
+    failure_out: Option<PathBuf>,
+
     #[arg(long, default_value_t = 100)]
     scale: i64,
 
@@ -93,6 +96,44 @@ struct Certificate {
     covered_boxes: usize,
     infeasible_boxes: usize,
     max_depth_seen: usize,
+}
+
+#[derive(Debug, Serialize)]
+struct FailureBox {
+    x_low: f64,
+    x_high: f64,
+    y_low: f64,
+    y_high: f64,
+    theta_low: f64,
+    theta_high: f64,
+    depth: usize,
+}
+
+#[derive(Debug, Serialize)]
+struct MidpointSquare {
+    x: f64,
+    y: f64,
+    theta: f64,
+    feasible: bool,
+    covered_by_any_point: bool,
+}
+
+#[derive(Debug, Serialize)]
+struct FailureArtifact {
+    artifact_kind: String,
+    input: String,
+    reason: String,
+    scale: i64,
+    a: String,
+    b: String,
+    point_count: usize,
+    source: String,
+    nodes: usize,
+    covered_boxes: usize,
+    infeasible_boxes: usize,
+    max_depth_seen: usize,
+    search_box: FailureBox,
+    midpoint_square: MidpointSquare,
 }
 
 fn interval_from_decimal(text: &str) -> Result<Interval> {
@@ -261,6 +302,97 @@ fn point_covers_box(
     Ok(along.inf() >= -0.5 && along.sup() <= 0.5 && across.inf() >= -0.5 && across.sup() <= 0.5)
 }
 
+fn point_in_square_f64(point: &PointText, x: f64, y: f64, theta: f64) -> Result<bool> {
+    let px = point.x.as_f64()?;
+    let py = point.y.as_f64()?;
+    let c = theta.cos();
+    let s = theta.sin();
+    let dx = px - x;
+    let dy = py - y;
+    let along = dx * c + dy * s;
+    let across = -dx * s + dy * c;
+    Ok(along.abs() <= 0.5 + 1.0e-12 && across.abs() <= 0.5 + 1.0e-12)
+}
+
+fn midpoint_square(search_box: SearchBox, input: &Input) -> Result<MidpointSquare> {
+    let a = input.a.as_f64()?;
+    let b = input.b.as_f64()?;
+    let theta = 0.5 * (search_box.theta_low + search_box.theta_high);
+    let radius = 0.5 * (theta.sin() + theta.cos());
+    let x_min = radius;
+    let x_max = a - radius;
+    let y_min = radius;
+    let y_max = b - radius;
+    let feasible = x_min <= x_max && y_min <= y_max;
+    let mut x = 0.5 * (search_box.x_low + search_box.x_high);
+    let mut y = 0.5 * (search_box.y_low + search_box.y_high);
+    if feasible {
+        x = x.clamp(x_min, x_max);
+        y = y.clamp(y_min, y_max);
+    }
+    let mut covered_by_any_point = false;
+    if feasible {
+        for point in &input.points {
+            if point_in_square_f64(point, x, y, theta)? {
+                covered_by_any_point = true;
+                break;
+            }
+        }
+    }
+    Ok(MidpointSquare {
+        x,
+        y,
+        theta,
+        feasible,
+        covered_by_any_point,
+    })
+}
+
+fn write_failure_artifact(
+    args: &Args,
+    input: &Input,
+    reason: &str,
+    search_box: SearchBox,
+    nodes: usize,
+    covered_boxes: usize,
+    infeasible_boxes: usize,
+    max_depth_seen: usize,
+) -> Result<()> {
+    let Some(path) = &args.failure_out else {
+        return Ok(());
+    };
+    let artifact = FailureArtifact {
+        artifact_kind: "unavoidable_failure_box_v1".to_string(),
+        input: args.input.display().to_string(),
+        reason: reason.to_string(),
+        scale: args.scale,
+        a: input.a.0.clone(),
+        b: input.b.0.clone(),
+        point_count: input.points.len(),
+        source: input.source.clone(),
+        nodes,
+        covered_boxes,
+        infeasible_boxes,
+        max_depth_seen,
+        search_box: FailureBox {
+            x_low: search_box.x_low,
+            x_high: search_box.x_high,
+            y_low: search_box.y_low,
+            y_high: search_box.y_high,
+            theta_low: search_box.theta_low,
+            theta_high: search_box.theta_high,
+            depth: search_box.depth,
+        },
+        midpoint_square: midpoint_square(search_box, input)?,
+    };
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)
+            .with_context(|| format!("failed to create {}", parent.display()))?;
+    }
+    let json = serde_json::to_string_pretty(&artifact)?;
+    fs::write(path, json).with_context(|| format!("failed to write {}", path.display()))
+}
+
 fn classify(
     search_box: SearchBox,
     a: Interval,
@@ -358,6 +490,16 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
     while let Some(search_box) = stack.pop() {
         nodes += 1;
         if nodes > args.max_nodes {
+            write_failure_artifact(
+                args,
+                input,
+                "max_nodes",
+                search_box,
+                nodes,
+                covered_boxes,
+                infeasible_boxes,
+                max_depth_seen,
+            )?;
             bail!(
                 "unavoidable check exceeded max node budget {}",
                 args.max_nodes
@@ -369,6 +511,16 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
             BoxStatus::Infeasible => infeasible_boxes += 1,
             BoxStatus::Unknown => {
                 if search_box.depth >= args.max_depth {
+                    write_failure_artifact(
+                        args,
+                        input,
+                        "max_depth",
+                        search_box,
+                        nodes,
+                        covered_boxes,
+                        infeasible_boxes,
+                        max_depth_seen,
+                    )?;
                     bail!("unavoidable check reached max depth {}", args.max_depth);
                 }
                 let children = split(search_box);

@@ -149,10 +149,15 @@ grid as the first concrete target.
     also has a deletion-greedy mode that starts from a dense random hitting set
     and removes sampled-redundant points; early tests suggest that this is
     useful for recovering thin rectangular obstructions but weak for square-like
-    targets unless good anchor points are supplied.  Next useful steps are to
-    run that search more systematically over unresolved cells, encode
-    Friedman's triangle and side-strip local tests, and certify the published
-    `s(5)` and `s(8)` point sets from the literature review.
+    targets unless good anchor points are supplied.  The newer
+    `cegar-unavoidable` workbench searches finite hitting-set certificates
+    from sampled danger squares and point candidates generated from square
+    overlap geometry; early tests certify the known `2x2` singleton and recover
+    the existing two-point thin-rectangle certificates much more reliably than
+    the deletion-only search.  Next useful steps are to run that CEGAR search
+    more systematically over unresolved cells, encode Friedman's triangle and
+    side-strip local tests as a separate proof-template checker, and certify
+    the published `s(5)` and `s(8)` point sets from the literature review.
 
 ## Verification Commands
 
