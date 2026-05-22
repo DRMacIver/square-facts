@@ -138,17 +138,15 @@ grid as the first concrete target.
     can batch many horizontally shifted variants of the same row pattern.  This
     removed the first lexicographically smallest-gap survivor for
     `N_max(0.07,4.99) >= 6`, whose chain needed height `4.9966468488 > 4.99`.
-    The current saved survivor,
-    `sat/survivors/0p07x4p99-n6-grid0p01.json`, is center-feasible after these
-    cuts.  The corner SAT now supports joint center-subcell/corner-cell
-    variables through `--corner-center-subdivisions`; with a `2 x 2`
-    refinement and `0.005` corner grid it still remains SAT, while the
-    corner-seeded local search leaves visible overlap.  A likely next
-    hand-proof target is an orientation/contact-chain obstruction: a
-    center-only zig-zag chain can fit by alternating sides, but near-unit
-    contacts force adjacent squares to share side-normal directions, and a
-    middle square may be unable to realize two differently sloped tight
-    contacts.
+    The old saved survivor,
+    `sat/survivors/0p07x4p99-n6-grid0p01.json`, is now explained by the
+    middle-line chord strip obstruction rather than by SAT refinement:
+    `N_max(0.07,4.99)=5`.  The corner SAT still supports joint
+    center-subcell/corner-cell variables through `--corner-center-subdivisions`;
+    with a `2 x 2` refinement and `0.005` corner grid this survivor remained
+    SAT, showing that this finite abstraction was too weak for the target.
+    Future work should mine similar SAT survivors for hand arguments before
+    investing in much finer corner grids.
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected
     cells and failed geometric alternatives to see whether the obstruction has

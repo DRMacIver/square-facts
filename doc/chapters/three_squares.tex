@@ -220,6 +220,77 @@ so \(n\leq h/d+1\), and hence
 \]
 \end{proof}
 
+\begin{theorem}[Middle-line chord strip obstruction]
+\label{thm:middle-line-chord-strip}
+Let \(0\leq w\leq\sqrt2-1\), and put \(d=\sqrt{1-w^2}\).  If
+\(n\geq2\) interior-disjoint unit squares have centers in a \(w\times h\)
+rectangle, then
+\[
+  h\geq n-2+d.
+\]
+Consequently
+\[
+  \Nmax(w,h)
+  \leq
+  \left\lfloor h-d\right\rfloor+2.
+\]
+\end{theorem}
+
+\begin{proof}
+Place the rectangle as \(0\leq x\leq w\), \(0\leq y\leq h\), and consider the
+vertical line
+\[
+  L:\quad x=w/2.
+\]
+For a square with center \(P=(x_P,y_P)\), the horizontal distance from \(P\) to
+\(L\) is at most \(w/2\).  We need two elementary facts about the intersection
+of \(L\) with a unit square.
+
+First, this intersection is a vertical interval of length at least \(1\).
+Indeed, write the square in coordinates along its sides, rotated by an angle
+\(\theta\), with \(0\leq\theta\leq\pi/4\) after possibly interchanging the two
+side directions.  Put \(c=\cos\theta\) and \(s=\sin\theta\).  A vertical line
+through the square has chord length at least \(1/c\) in the central region
+\(|x|\leq(c-s)/2\).  Outside that central region, but before the right or left
+edge of the square, and with \(s>0\), the chord length is
+\[
+  \frac{(c+s)/2-|x|}{sc}.
+\]
+Since \(|x|\leq w/2\leq(\sqrt2-1)/2\), and
+\[
+  \frac{c+s}{2}-sc\geq \frac{\sqrt2-1}{2}
+\]
+for \(0\leq\theta\leq\pi/4\), this second expression is also at least \(1\).
+Thus every such chord has length at least \(1\).
+
+Second, because each square contains the closed disk of radius \(1/2\) centered
+at its center, the chord of \(L\) through the square reaches at least
+\[
+  \frac12\sqrt{1-w^2}
+\]
+above and below \(y_P\).  This is just the half-chord of that inscribed disk at
+horizontal distance at most \(w/2\) from its center.
+
+Now suppose \(S_1,\ldots,S_n\) are interior-disjoint unit squares with centers
+in the rectangle.  Intersect them with \(L\).  The resulting vertical intervals
+have disjoint interiors.  Order these intervals from bottom to top.  Let
+\(I_-\) be the bottom interval and \(I_+\) the top interval, with corresponding
+center heights \(y_-\) and \(y_+\).  Between the top of \(I_-\) and the bottom
+of \(I_+\) lie the other \(n-2\) intervals, each of length at least \(1\).
+Therefore the bottom of \(I_+\) is at least \(n-2\) above the top of \(I_-\).
+
+By the inscribed-disk half-chord estimate, the top of \(I_-\) is at least
+\(d/2\) above \(y_-\), while the bottom of \(I_+\) is at most \(d/2\) below
+\(y_+\).  Hence
+\[
+  y_+-y_-\geq n-2+d.
+\]
+Since both centers lie in the original rectangle, \(0\leq y_-\leq y_+\leq h\),
+so \(h\geq n-2+d\).
+
+The displayed upper bound is the same inequality solved for the integer \(n\).
+\end{proof}
+
 \begin{theorem}[Top-strip recursion]\label{thm:top-strip-recursion}
 Let \(0\leq w<1\), let \(d=\sqrt{1-w^2}\), and let
 \(0<\delta\leq d\).  Then, for \(h\geq\delta\),

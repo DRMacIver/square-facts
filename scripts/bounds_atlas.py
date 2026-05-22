@@ -212,6 +212,13 @@ def floor_div_sqrt(numerator: int, denominator: int) -> int:
     return value
 
 
+def ceil_sqrt(value: int) -> int:
+    root = isqrt(value)
+    if root * root == value:
+        return root
+    return root + 1
+
+
 def diameter_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None:
     best: tuple[int, int, int] | None = None
     for m in range(1, 10):
@@ -415,6 +422,16 @@ def upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
         if strip_upper < upper:
             upper = strip_upper
             source = "ordered_center_strip"
+
+    if (
+        short <= scale
+        and (short + scale) * (short + scale) <= 2 * scale * scale
+    ):
+        disk_chord = ceil_sqrt(scale * scale - short * short)
+        chord_upper = max(1, ((long - disk_chord) // scale) + 2)
+        if chord_upper < upper:
+            upper = chord_upper
+            source = "middle_line_chord_strip"
 
     if upper > 5:
         cell_cover = small_cell_cover_bound(i, j, scale)
