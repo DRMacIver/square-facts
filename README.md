@@ -54,8 +54,10 @@ make rust   # builds the Rust search tools
 make python-env  # creates .venv from pyproject.toml/uv.lock with uv
 make all    # checks Lean and builds the PDF and Rust tools
 make check  # also scans Lean files for sorry/admit/axiom placeholders
-make atlas  # updates atlas/bounds.csv and atlas/s_bounds.csv
-make atlas-enrich  # opt-in expensive recomputation of direct bound families
+make atlas  # pure consistency propagation for atlas/bounds.csv and atlas/s_bounds.csv
+make atlas-sources  # import committed certificates/witnesses, then propagate
+make atlas-direct  # one-off cheap direct theorem/formula bounds, then propagate
+make atlas-enrich  # one-off expensive direct bound families, then propagate
 make sat-impossible  # targeted SAT abstraction for one hard upper-bound cell
 make check-cell-packing  # interval-check a saved SAT cell model with rotations
 make packing-search  # searches for an explicit construction candidate
@@ -74,18 +76,20 @@ ignored by git.
 The atlas target updates persistent `0.01`-grid files for both center packings
 (`atlas/bounds.csv`, for `N_max`) and contained packings
 (`atlas/s_bounds.csv`, for `S_max`), preserving stronger bounds already
-present.  The normal `make atlas` path reads committed certificates/imported
-witnesses and propagates consistency rules within and between `N_max` and
-`S_max`; it does not rerun expensive lattice or cover searches.  Python
+present.  The normal `make atlas` path is intentionally pure consistency
+propagation within and between `N_max` and `S_max`; it does not import new
+certificates/witnesses and does not recompute direct formula bounds.  Python
 dependencies are managed by `uv` through `pyproject.toml` and `uv.lock`.  Run
 `make python-env` once after checkout or dependency changes; `make atlas` then
 uses `.venv/bin/python` for repeatable local runs.
 
-When a new theorem/formula lower bound is added to the atlas code, use
-`make atlas-lowers` to recompute those direct lower bounds without rebuilding
-the more expensive upper-cover or lattice tables.  `make atlas-direct`
-recomputes both direct lower and upper bounds, still without rebuilding the
-lattice tables.
+When new certificates, witnesses, or imported literature thresholds are added,
+use `make atlas-sources` to merge those source bounds into the persistent CSVs
+and then propagate.  When a new theorem/formula lower bound is added to the
+atlas code, use `make atlas-lowers`; `make atlas-direct` recomputes both cheap
+direct lower and upper bounds.  These targets run
+`scripts/update_atlas_bounds.py` first and then call the pure `make atlas`
+closure.
 
 The opt-in `make atlas-enrich` target reruns the older direct bound families,
 including finite sum-of-two-squares lattice lower-bound scans and cover upper
@@ -117,9 +121,10 @@ certifier uses interval arithmetic to prove the saved centers are in the target
 rectangle and the corresponding unit-square interiors are pairwise disjoint.
 For contained-packing witnesses, use the same certifier with `--contained`:
 these candidates live under `s_witnesses/candidates/`, their certificates live
-under `s_witnesses/certificates/`, and `make atlas` imports them as lower
-bounds for `S_max`.  The contained check additionally proves that each whole
-rotated unit square lies inside the claimed rectangle.  The
+under `s_witnesses/certificates/`, and `make atlas-sources` imports them as
+lower bounds for `S_max` before running consistency propagation.  The contained
+check additionally proves that each whole rotated unit square lies inside the
+claimed rectangle.  The
 `certify-contained-packing` make target is a convenience wrapper around this
 mode.
 The `tighten-packing` target runs a post-search optimizer that keeps a valid
@@ -139,10 +144,10 @@ For contained-packing upper bounds from unavoidable point sets, use
 `make certify-unavoidable` or run the `certify-unavoidable` Rust binary
 directly.  Inputs live under `s_witnesses/unavoidable_inputs/`; checked
 certificates live under `s_witnesses/unavoidable/` and are imported by
-`make atlas`.  Passing `--failure-out path` to the Rust binary records the
-first unresolved interval box when the check exhausts its node or depth budget;
-this is useful for CEGAR-style proof mining, but it is not a counterexample
-certificate.
+`make atlas-sources`.  Passing `--failure-out path` to the Rust binary records
+the first unresolved interval box when the check exhausts its node or depth
+budget; this is useful for CEGAR-style proof mining, but it is not a
+counterexample certificate.
 The `greedy-unavoidable` target runs a randomized workbench for finding
 candidate unavoidable point sets.  Its outputs go under
 `build/greedy_unavoidable/`; treat them as proof-mining candidates until they

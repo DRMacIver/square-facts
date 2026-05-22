@@ -60,9 +60,10 @@ grid as the first concrete target.
 1. Maintain `make atlas` as the reproducible current-bounds updater.  The
    persistent working files are `atlas/bounds.csv` for `N_max` and
    `atlas/s_bounds.csv` for `S_max`; derived summaries live under gitignored
-   `build/atlas/` and `build/s_atlas/`.  Keep this target to committed-input
-   consistency closure; use explicit one-off tools or `make atlas-enrich` for
-   expensive direct bound generation.
+   `build/atlas/` and `build/s_atlas/`.  Keep this target to pure consistency
+   closure from the persisted CSV rows.  Use `make atlas-sources`,
+   `make atlas-lowers`, `make atlas-direct`, or `make atlas-enrich` for any
+   explicit source import or bound generation.
 2. Improve upper bounds for unresolved grid points, preferably by analytic
    families that cover regions rather than isolated points.
 3. Improve lower bounds with the Rust `packing-search` tool, starting from

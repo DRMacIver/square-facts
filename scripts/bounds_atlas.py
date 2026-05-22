@@ -2,10 +2,10 @@
 """Update persistent grids of currently known bounds for N_max(a,b) and S_max(a,b).
 
 The atlas is a snapshot of rigorous bounds, not a claim of optimality.  The
-default update loads persistent CSV rows plus committed certificates/imported
-witnesses, closes them under consistency rules, and preserves any stronger
-lower or upper bounds already present.  Expensive direct bound-family
-recomputation is an explicit opt-in mode for one-off enrichment runs.
+default update loads the persistent CSV rows, closes them under consistency
+rules, and preserves any stronger lower or upper bounds already present.
+Importing certificates, witnesses, theorem/formula bounds, and expensive direct
+bound families is handled by separate one-off update tools.
 
 For N_max, upper bounds come from the center-bound theorem, diameter-cover
 obstructions, three-square thin-rectangle and area-diameter obstructions,
@@ -48,6 +48,7 @@ class AtlasConfig:
     recompute_direct_lowers: bool
     recompute_direct_bounds: bool
     recompute_bound_families: bool
+    import_source_bounds: bool
     atlas_path: Path
     s_atlas_path: Path
     report_dir: Path
@@ -371,7 +372,9 @@ def small_cell_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None
     return bound, f"cell_cover:{columns}x{rows}"
 
 
-def upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
+def upper_bound(
+    i: int, j: int, scale: int, *, include_cell_cover: bool = False
+) -> tuple[int, str]:
     upper = center_bound_upper(i, j, scale)
     source = "center_bound"
 
@@ -433,7 +436,7 @@ def upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
             upper = chord_upper
             source = "middle_line_chord_strip"
 
-    if upper > 5:
+    if include_cell_cover and upper > 5:
         cell_cover = small_cell_cover_bound(i, j, scale)
         if cell_cover is not None and cell_cover[0] < upper:
             upper, source = cell_cover
@@ -1516,16 +1519,37 @@ def write_atlas(config: AtlasConfig) -> None:
     config.s_report_dir.mkdir(parents=True, exist_ok=True)
     existing_rows = read_existing_atlas(config.atlas_path)
     existing_s_rows = read_existing_atlas(config.s_atlas_path)
+    expected_rows = (config.max_index + 1) * (config.max_index + 1)
     if (
         not existing_rows
         and not config.recompute_direct_lowers
         and not config.recompute_direct_bounds
         and not config.recompute_bound_families
+        and not config.import_source_bounds
     ):
         raise SystemExit(
             f"{config.atlas_path} is missing or empty; run with "
-            "--recompute-direct-bounds or --recompute-bound-families to seed "
+            "scripts/update_atlas_bounds.py --direct-bounds to seed "
             "the N_max atlas"
+        )
+    if (
+        len(existing_rows) != expected_rows
+        and not config.recompute_direct_lowers
+        and not config.recompute_direct_bounds
+        and not config.recompute_bound_families
+    ):
+        raise SystemExit(
+            f"{config.atlas_path} has {len(existing_rows)} rows; expected "
+            f"{expected_rows}. Seed missing rows before pure propagation."
+        )
+    if (
+        len(existing_s_rows) != expected_rows
+        and not config.recompute_direct_bounds
+        and not config.recompute_bound_families
+    ):
+        raise SystemExit(
+            f"{config.s_atlas_path} has {len(existing_s_rows)} rows; expected "
+            f"{expected_rows}. Seed missing rows before pure propagation."
         )
     reps: dict[int, tuple[int, int]] = {}
     base_lower: list[list[int]] | None = None
@@ -1533,16 +1557,29 @@ def write_atlas(config: AtlasConfig) -> None:
     if config.recompute_bound_families:
         reps = sum_of_two_squares(config.d_max)
         base_lower, base_lower_source = build_lower_tables(config, reps)
-    certified_lowers = read_certified_lowers(config)
-    sat_uppers = read_sat_upper_certificates(config)
-    s_witness_lowers, s_witness_uppers, s_witness_count, s_proved_count = (
-        read_s_witness_bounds(config)
-    )
-    s_literature_uppers, s_literature_threshold_count = read_s_literature_thresholds(
-        config
-    )
-    s_certified_lowers = read_s_certified_lowers(config)
-    s_unavoidable_uppers, s_unavoidable_count = read_s_unavoidable_uppers(config)
+    if config.import_source_bounds:
+        certified_lowers = read_certified_lowers(config)
+        sat_uppers = read_sat_upper_certificates(config)
+        s_witness_lowers, s_witness_uppers, s_witness_count, s_proved_count = (
+            read_s_witness_bounds(config)
+        )
+        s_literature_uppers, s_literature_threshold_count = (
+            read_s_literature_thresholds(config)
+        )
+        s_certified_lowers = read_s_certified_lowers(config)
+        s_unavoidable_uppers, s_unavoidable_count = read_s_unavoidable_uppers(config)
+    else:
+        certified_lowers = {}
+        sat_uppers = {}
+        s_witness_lowers = {}
+        s_witness_uppers = {}
+        s_witness_count = 0
+        s_proved_count = 0
+        s_literature_uppers = {}
+        s_literature_threshold_count = 0
+        s_certified_lowers = {}
+        s_unavoidable_uppers = {}
+        s_unavoidable_count = 0
     size = config.max_index + 1
     lower = [[0] * size for _ in range(size)]
     upper = [[0] * size for _ in range(size)]
@@ -1585,7 +1622,9 @@ def write_atlas(config: AtlasConfig) -> None:
             if config.recompute_bound_families:
                 assert base_lower is not None
                 assert base_lower_source is not None
-                hi, hi_source = upper_bound(i, j, config.scale)
+                hi, hi_source = upper_bound(
+                    i, j, config.scale, include_cell_cover=True
+                )
                 lo = base_lower[i][j]
                 lo_source = base_lower_source[i][j]
             elif config.recompute_direct_bounds:
@@ -1634,17 +1673,18 @@ def write_atlas(config: AtlasConfig) -> None:
             else:
                 s_lo, s_lo_source = contained_grid_lower(i, j, config.scale)
                 s_hi, s_hi_source = contained_upper_bound(i, j, config.scale)
-            if config.recompute_bound_families:
+            if config.recompute_bound_families or config.recompute_direct_lowers:
                 direct_s_lo, direct_s_lo_source = contained_grid_lower(
                     i, j, config.scale
                 )
                 if direct_s_lo > s_lo:
                     s_lo, s_lo_source = direct_s_lo, direct_s_lo_source
-            direct_s_hi, direct_s_hi_source = contained_upper_bound(
-                i, j, config.scale
-            )
-            if direct_s_hi < s_hi:
-                s_hi, s_hi_source = direct_s_hi, direct_s_hi_source
+            if config.recompute_bound_families or config.recompute_direct_bounds:
+                direct_s_hi, direct_s_hi_source = contained_upper_bound(
+                    i, j, config.scale
+                )
+                if direct_s_hi < s_hi:
+                    s_hi, s_hi_source = direct_s_hi, direct_s_hi_source
             s_witness = s_witness_lowers.get((i, j))
             if s_witness is not None and s_witness[0] > s_lo:
                 s_lo, s_lo_source = s_witness
@@ -2034,30 +2074,6 @@ def parse_args() -> AtlasConfig:
     parser.add_argument("--max-index", type=int, default=500)
     parser.add_argument("--d-max", type=int, default=500)
     parser.add_argument("--exact-d-max", type=int, default=500)
-    parser.add_argument(
-        "--recompute-direct-lowers",
-        action="store_true",
-        help=(
-            "recompute direct theorem/formula lower bounds without rebuilding "
-            "expensive upper-bound covers or lattice tables"
-        ),
-    )
-    parser.add_argument(
-        "--recompute-direct-bounds",
-        action="store_true",
-        help=(
-            "recompute direct theorem/formula bounds without rebuilding the "
-            "expensive lattice lower tables"
-        ),
-    )
-    parser.add_argument(
-        "--recompute-bound-families",
-        action="store_true",
-        help=(
-            "opt in to expensive one-off recomputation of direct N_max bound "
-            "families such as lattice lower tables and cover upper bounds"
-        ),
-    )
     args = parser.parse_args()
     report_dir = args.out_dir if args.out_dir is not None else args.report_dir
 
@@ -2075,15 +2091,10 @@ def parse_args() -> AtlasConfig:
         max_index=args.max_index,
         d_max=args.d_max,
         exact_d_max=args.exact_d_max,
-        recompute_direct_lowers=(
-            args.recompute_direct_lowers
-            or args.recompute_direct_bounds
-            or args.recompute_bound_families
-        ),
-        recompute_direct_bounds=(
-            args.recompute_direct_bounds or args.recompute_bound_families
-        ),
-        recompute_bound_families=args.recompute_bound_families,
+        recompute_direct_lowers=False,
+        recompute_direct_bounds=False,
+        recompute_bound_families=False,
+        import_source_bounds=False,
         atlas_path=args.atlas_path,
         s_atlas_path=args.s_atlas_path,
         report_dir=report_dir,

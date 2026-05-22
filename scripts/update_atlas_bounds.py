@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""One-off bound import/recomputation for the persistent atlases.
+
+This script deliberately does not run consistency propagation.  It only updates
+the persisted CSV rows with explicitly requested direct bounds or committed
+source bounds.  Run ``make atlas`` afterwards to close the atlases under the
+consistency rules.
+"""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from bounds_atlas import (
+    AtlasConfig,
+    AtlasRow,
+    build_lower_tables,
+    center_bound_upper,
+    contained_grid_lower,
+    contained_upper_bound,
+    initial_lower_bound,
+    merge_row,
+    read_certified_lowers,
+    read_existing_atlas,
+    read_s_certified_lowers,
+    read_s_literature_thresholds,
+    read_s_unavoidable_uppers,
+    read_s_witness_bounds,
+    read_sat_upper_certificates,
+    sum_of_two_squares,
+    upper_bound,
+    write_rows,
+)
+
+
+def parser() -> argparse.ArgumentParser:
+    argument_parser = argparse.ArgumentParser(
+        description="Update atlas CSVs with explicit non-propagation bounds."
+    )
+    argument_parser.add_argument(
+        "--atlas-path", type=Path, default=Path("atlas/bounds.csv")
+    )
+    argument_parser.add_argument(
+        "--s-atlas-path", type=Path, default=Path("atlas/s_bounds.csv")
+    )
+    argument_parser.add_argument("--scale", type=int, default=100)
+    argument_parser.add_argument("--max-index", type=int, default=500)
+    argument_parser.add_argument("--d-max", type=int, default=500)
+    argument_parser.add_argument("--exact-d-max", type=int, default=500)
+    argument_parser.add_argument(
+        "--cert-dir", type=Path, default=Path("witnesses/certificates")
+    )
+    argument_parser.add_argument(
+        "--sat-cert-dir", type=Path, default=Path("sat/certificates")
+    )
+    argument_parser.add_argument(
+        "--s-witness-manifest",
+        type=Path,
+        default=Path("s_witnesses/kingbird/manifest.csv"),
+    )
+    argument_parser.add_argument(
+        "--s-thresholds-path",
+        type=Path,
+        default=Path("s_witnesses/literature_thresholds.csv"),
+    )
+    argument_parser.add_argument(
+        "--s-cert-dir", type=Path, default=Path("s_witnesses/certificates")
+    )
+    argument_parser.add_argument(
+        "--s-unavoidable-cert-dir",
+        type=Path,
+        default=Path("s_witnesses/unavoidable"),
+    )
+    argument_parser.add_argument(
+        "--direct-lowers",
+        action="store_true",
+        help="recompute cheap direct lower bounds for N_max and S_max",
+    )
+    argument_parser.add_argument(
+        "--direct-bounds",
+        action="store_true",
+        help="recompute cheap direct lower and upper bounds for N_max and S_max",
+    )
+    argument_parser.add_argument(
+        "--source-bounds",
+        action="store_true",
+        help="import committed witness, certificate, SAT, and literature bounds",
+    )
+    argument_parser.add_argument(
+        "--bound-families",
+        action="store_true",
+        help="recompute expensive lattice lower tables and cell-cover upper bounds",
+    )
+    return argument_parser
+
+
+def make_config(args: argparse.Namespace) -> AtlasConfig:
+    return AtlasConfig(
+        scale=args.scale,
+        max_index=args.max_index,
+        d_max=args.d_max,
+        exact_d_max=args.exact_d_max,
+        recompute_direct_lowers=args.direct_lowers
+        or args.direct_bounds
+        or args.bound_families,
+        recompute_direct_bounds=args.direct_bounds or args.bound_families,
+        recompute_bound_families=args.bound_families,
+        import_source_bounds=args.source_bounds,
+        atlas_path=args.atlas_path,
+        s_atlas_path=args.s_atlas_path,
+        report_dir=Path("build/atlas"),
+        s_report_dir=Path("build/s_atlas"),
+        cert_dir=args.cert_dir,
+        sat_cert_dir=args.sat_cert_dir,
+        s_witness_manifest=args.s_witness_manifest,
+        s_thresholds_path=args.s_thresholds_path,
+        s_cert_dir=args.s_cert_dir,
+        s_unavoidable_cert_dir=args.s_unavoidable_cert_dir,
+    )
+
+
+def seeded_n_row(existing: AtlasRow | None, i: int, j: int, scale: int) -> AtlasRow:
+    if existing is not None:
+        return existing
+    return AtlasRow(
+        a_index=i,
+        b_index=j,
+        lower=0,
+        upper=center_bound_upper(i, j, scale),
+        lower_source="unseeded",
+        upper_source="center_bound_seed",
+    )
+
+
+def seeded_s_row(existing: AtlasRow | None, i: int, j: int, scale: int) -> AtlasRow:
+    if existing is not None:
+        return existing
+    lower, lower_source = contained_grid_lower(i, j, scale)
+    upper, upper_source = contained_upper_bound(i, j, scale)
+    return AtlasRow(
+        a_index=i,
+        b_index=j,
+        lower=lower,
+        upper=upper,
+        lower_source=lower_source,
+        upper_source=upper_source,
+    )
+
+
+def main() -> None:
+    args = parser().parse_args()
+    if not (
+        args.direct_lowers
+        or args.direct_bounds
+        or args.source_bounds
+        or args.bound_families
+    ):
+        raise SystemExit(
+            "choose at least one of --direct-lowers, --direct-bounds, "
+            "--source-bounds, or --bound-families"
+        )
+    config = make_config(args)
+    n_existing = read_existing_atlas(config.atlas_path)
+    s_existing = read_existing_atlas(config.s_atlas_path)
+
+    lower_family = None
+    lower_family_source = None
+    if args.bound_families:
+        reps = sum_of_two_squares(config.d_max)
+        lower_family, lower_family_source = build_lower_tables(config, reps)
+
+    certified_lowers = {}
+    sat_uppers = {}
+    s_witness_lowers = {}
+    s_witness_uppers = {}
+    s_literature_uppers = {}
+    s_certified_lowers = {}
+    s_unavoidable_uppers = {}
+    if args.source_bounds:
+        certified_lowers = read_certified_lowers(config)
+        sat_uppers = read_sat_upper_certificates(config)
+        s_witness_lowers, s_witness_uppers, _, _ = read_s_witness_bounds(config)
+        s_literature_uppers, _ = read_s_literature_thresholds(config)
+        s_certified_lowers = read_s_certified_lowers(config)
+        s_unavoidable_uppers, _ = read_s_unavoidable_uppers(config)
+
+    n_rows: list[AtlasRow] = []
+    s_rows: list[AtlasRow] = []
+    n_lower_updates = n_upper_updates = 0
+    s_lower_updates = s_upper_updates = 0
+
+    for i in range(config.max_index + 1):
+        for j in range(config.max_index + 1):
+            key = (i, j)
+            row = seeded_n_row(n_existing.get(key), i, j, config.scale)
+            if args.bound_families:
+                assert lower_family is not None
+                assert lower_family_source is not None
+                upper, upper_source = upper_bound(
+                    i, j, config.scale, include_cell_cover=True
+                )
+                candidate = AtlasRow(
+                    a_index=i,
+                    b_index=j,
+                    lower=lower_family[i][j],
+                    upper=upper,
+                    lower_source=lower_family_source[i][j],
+                    upper_source=upper_source,
+                )
+                row, lower_updated, upper_updated = merge_row(row, candidate)
+                n_lower_updates += int(lower_updated)
+                n_upper_updates += int(upper_updated)
+            elif args.direct_bounds:
+                lower, lower_source = initial_lower_bound(i, j, config.scale)
+                upper, upper_source = upper_bound(i, j, config.scale)
+                candidate = AtlasRow(i, j, lower, upper, lower_source, upper_source)
+                row, lower_updated, upper_updated = merge_row(row, candidate)
+                n_lower_updates += int(lower_updated)
+                n_upper_updates += int(upper_updated)
+            elif args.direct_lowers:
+                lower, lower_source = initial_lower_bound(i, j, config.scale)
+                candidate = AtlasRow(
+                    i, j, lower, row.upper, lower_source, row.upper_source
+                )
+                row, lower_updated, _ = merge_row(row, candidate)
+                n_lower_updates += int(lower_updated)
+
+            certified = certified_lowers.get(key)
+            if certified is not None:
+                candidate = AtlasRow(
+                    i, j, certified[0], row.upper, certified[1], row.upper_source
+                )
+                row, lower_updated, _ = merge_row(row, candidate)
+                n_lower_updates += int(lower_updated)
+            sat_upper = sat_uppers.get(key)
+            if sat_upper is not None:
+                candidate = AtlasRow(
+                    i, j, row.lower, sat_upper[0], row.lower_source, sat_upper[1]
+                )
+                row, _, upper_updated = merge_row(row, candidate)
+                n_upper_updates += int(upper_updated)
+            n_rows.append(row)
+
+            s_row = seeded_s_row(s_existing.get(key), i, j, config.scale)
+            if args.direct_bounds or args.bound_families:
+                lower, lower_source = contained_grid_lower(i, j, config.scale)
+                upper, upper_source = contained_upper_bound(i, j, config.scale)
+                candidate = AtlasRow(i, j, lower, upper, lower_source, upper_source)
+                s_row, lower_updated, upper_updated = merge_row(s_row, candidate)
+                s_lower_updates += int(lower_updated)
+                s_upper_updates += int(upper_updated)
+            elif args.direct_lowers:
+                lower, lower_source = contained_grid_lower(i, j, config.scale)
+                candidate = AtlasRow(
+                    i, j, lower, s_row.upper, lower_source, s_row.upper_source
+                )
+                s_row, lower_updated, _ = merge_row(s_row, candidate)
+                s_lower_updates += int(lower_updated)
+
+            for source_bounds in (
+                s_witness_lowers,
+                s_certified_lowers,
+            ):
+                source_lower = source_bounds.get(key)
+                if source_lower is not None:
+                    candidate = AtlasRow(
+                        i,
+                        j,
+                        source_lower[0],
+                        s_row.upper,
+                        source_lower[1],
+                        s_row.upper_source,
+                    )
+                    s_row, lower_updated, _ = merge_row(s_row, candidate)
+                    s_lower_updates += int(lower_updated)
+
+            for source_bounds in (
+                s_witness_uppers,
+                s_literature_uppers,
+                s_unavoidable_uppers,
+            ):
+                source_upper = source_bounds.get(key)
+                if source_upper is not None:
+                    candidate = AtlasRow(
+                        i,
+                        j,
+                        s_row.lower,
+                        source_upper[0],
+                        s_row.lower_source,
+                        source_upper[1],
+                    )
+                    s_row, _, upper_updated = merge_row(s_row, candidate)
+                    s_upper_updates += int(upper_updated)
+            s_rows.append(s_row)
+
+    n_rows.sort(key=lambda row: row.key())
+    s_rows.sort(key=lambda row: row.key())
+    write_rows(config.atlas_path, n_rows, config.scale)
+    write_rows(config.s_atlas_path, s_rows, config.scale)
+    print(
+        "Updated explicit bounds: "
+        f"N lower {n_lower_updates}, N upper {n_upper_updates}, "
+        f"S lower {s_lower_updates}, S upper {s_upper_updates}."
+    )
+
+
+if __name__ == "__main__":
+    main()
