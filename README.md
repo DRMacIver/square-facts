@@ -86,10 +86,10 @@ uses `.venv/bin/python` for repeatable local runs.
 When new certificates, witnesses, or imported literature thresholds are added,
 use `make atlas-sources` to merge those source bounds into the persistent CSVs
 and then propagate.  When a new theorem/formula lower bound is added to the
-atlas code, use `make atlas-lowers`; `make atlas-direct` recomputes both cheap
-direct lower and upper bounds.  These targets run
-`scripts/update_atlas_bounds.py` first and then call the pure `make atlas`
-closure.
+bound-source code, use `make atlas-lowers`; `make atlas-direct` recomputes both
+cheap direct lower and upper bounds.  These targets run
+`scripts/update_atlas_bounds.py`, which delegates explicit bound calculations to
+`scripts/atlas_bound_sources.py`, and then call the pure `make atlas` closure.
 
 The opt-in `make atlas-enrich` target reruns the older direct bound families,
 including finite sum-of-two-squares lattice lower-bound scans and cover upper

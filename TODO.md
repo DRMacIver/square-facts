@@ -62,8 +62,9 @@ grid as the first concrete target.
    `atlas/s_bounds.csv` for `S_max`; derived summaries live under gitignored
    `build/atlas/` and `build/s_atlas/`.  Keep this target to pure consistency
    closure from the persisted CSV rows.  Any explicit source import or bound
-   generation belongs in `scripts/update_atlas_bounds.py` or another separate
-   one-off program; `make atlas-sources`, `make atlas-lowers`,
+   generation belongs in `scripts/update_atlas_bounds.py`, its
+   `scripts/atlas_bound_sources.py` helper, or another separate one-off
+   program; `make atlas-sources`, `make atlas-lowers`,
    `make atlas-direct`, and `make atlas-enrich` are just wrappers around that
    separate update step followed by propagation.
 2. Improve upper bounds for unresolved grid points, preferably by analytic

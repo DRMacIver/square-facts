@@ -1,0 +1,981 @@
+#!/usr/bin/env python3
+"""Explicit one-off bound sources for the persistent square-packing atlases.
+
+This module contains direct formulas, certificate readers, literature imports,
+and expensive bound-family computations.  It is deliberately separate from
+``scripts/bounds_atlas.py``, whose command-line entry point is pure consistency
+propagation over already persisted rows.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+from dataclasses import dataclass
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
+from functools import cache
+from math import isqrt
+from pathlib import Path
+
+from bounds_atlas import AtlasRow
+
+
+MAX_SHEARED_GRID_ROWS = 12
+MAX_SHEARED_GRID_COLUMNS = 12
+
+
+@dataclass(frozen=True)
+class BoundSourceConfig:
+    scale: int
+    max_index: int
+    d_max: int
+    exact_d_max: int
+    atlas_path: Path
+    s_atlas_path: Path
+    cert_dir: Path
+    sat_cert_dir: Path
+    s_witness_manifest: Path
+    s_thresholds_path: Path
+    s_cert_dir: Path
+    s_unavoidable_cert_dir: Path
+
+
+def ceil_div(numerator: int, denominator: int) -> int:
+    return -(-numerator // denominator)
+
+
+def sum_of_two_squares(max_d: int) -> dict[int, tuple[int, int]]:
+    reps: dict[int, tuple[int, int]] = {}
+    limit = isqrt(max_d)
+    for p in range(limit + 1):
+        for q in range(limit + 1):
+            if p == 0 and q == 0:
+                continue
+            d = p * p + q * q
+            if d <= max_d and d not in reps:
+                reps[d] = (p, q)
+    return dict(sorted(reps.items()))
+
+
+def floor_scaled_sqrt(index: int, d: int, scale: int) -> int:
+    return isqrt(index * index * d) // scale
+
+
+def center_bound_upper(i: int, j: int, scale: int) -> int:
+    return ((i + scale) * (j + scale)) // (scale * scale)
+
+
+def floor_div_sqrt(numerator: int, denominator: int) -> int:
+    value = isqrt((numerator * numerator) // denominator)
+    while (value + 1) * (value + 1) * denominator <= numerator * numerator:
+        value += 1
+    while value * value * denominator > numerator * numerator:
+        value -= 1
+    return value
+
+
+def ceil_sqrt(value: int) -> int:
+    root = isqrt(value)
+    if root * root == value:
+        return root
+    return root + 1
+
+
+def below_small_area_chord_threshold(product: int, scale: int) -> bool:
+    """Return whether (product / scale^2) < sqrt(4*sqrt(2)-5)/2."""
+
+    scale_fourth = scale**4
+    # Square the equivalent inequality
+    #   4 product^2 < (4 sqrt(2) - 5) scale^4.
+    return (4 * product * product + 5 * scale_fourth) ** 2 < 32 * scale_fourth**2
+
+
+def ratio_at_least_short_offset_threshold(
+    numerator: int, denominator_squared: int, scale: int
+) -> bool:
+    """Return whether numerator/(scale*sqrt(denominator_squared)) >= tau."""
+
+    left = 2 * numerator
+    base = scale * scale * denominator_squared
+    left_squared = left * left
+    if left_squared >= base:
+        return True
+    return 4 * left_squared * base >= (base - left_squared) ** 2
+
+
+def below_three_square_offset_chord_threshold(i: int, j: int, scale: int) -> bool:
+    """Return whether the variable-offset three-square chord rule applies."""
+
+    diagonal_squared = i * i + j * j
+    if diagonal_squared >= 4 * scale * scale:
+        return False
+    short = min(i, j)
+    long = max(i, j)
+    product = short * long
+    d_squared_scaled = scale * scale - short * short
+    if not ratio_at_least_short_offset_threshold(
+        product, diagonal_squared, scale
+    ):
+        return False
+    # The proof uses that c -> c + 2P/c is increasing on the possible endpoint
+    # distance interval c >= 2*sqrt(1-w^2), and that P/c <= 1/2 there.
+    if 2 * d_squared_scaled < product:
+        return False
+    if product * product > scale * scale * d_squared_scaled:
+        return False
+    # With D=sqrt(i^2+j^2)/scale and P=ij/scale^2, the final contradiction is
+    # D + 2P/D < 1 + sqrt(2), equivalently
+    #   (i+j)^2 / (scale*sqrt(i^2+j^2)) < 1 + sqrt(2).
+    left = (i + j) * (i + j)
+    base = scale * scale * diagonal_squared
+    left_squared = left * left
+    if left_squared <= base:
+        return True
+    return (left_squared - base) ** 2 < 4 * left_squared * base
+
+
+def below_chord_strip_threshold(
+    short: int, long: int, scale: int, endpoint_gaps: int
+) -> bool:
+    """Return whether wh <= endpoint_gaps*((sqrt(2)-1)/2)*sqrt(1-w^2)."""
+
+    q = scale * scale - short * short
+    if q <= 0:
+        return False
+    # With w=short/scale, h=long/scale, and tau=(sqrt(2)-1)/2, the
+    # inequality wh <= m*tau*sqrt(1-w^2) is equivalent to
+    #   2*short*long <= m*scale*(sqrt(2)-1)*sqrt(scale^2-short^2).
+    # Write L=2*short*long, M=m*scale.  For t=L/(M*sqrt(q)), this is
+    # t <= sqrt(2)-1.  Since t>=0, that is equivalent to t^2+2t <= 1;
+    # the final comparison below is the squared integer form.
+    l_value = 2 * short * long
+    m_value = endpoint_gaps * scale
+    rhs_base = m_value * m_value * q - l_value * l_value
+    return (
+        rhs_base >= 0
+        and 4 * l_value * l_value * m_value * m_value * q <= rhs_base * rhs_base
+    )
+
+
+def below_offset_chord_strip_threshold(
+    short: int, long: int, scale: int, endpoint_gaps: int
+) -> bool:
+    """Return whether the variable-offset chord strip rule applies."""
+
+    diagonal_squared = short * short + long * long
+    d_squared_scaled = scale * scale - short * short
+    if short >= scale or d_squared_scaled <= 0:
+        return False
+    if diagonal_squared >= endpoint_gaps * endpoint_gaps * scale * scale:
+        return False
+    product = short * long
+    middle_count = endpoint_gaps - 1
+    if not ratio_at_least_short_offset_threshold(
+        product, diagonal_squared, scale
+    ):
+        return False
+    # The proof needs P/(m*d) <= 1/2 and monotonicity of
+    # c + 2(m-1)P/c on c >= m*d.
+    if 4 * product * product > (
+        endpoint_gaps * endpoint_gaps * scale * scale * d_squared_scaled
+    ):
+        return False
+    if (
+        endpoint_gaps * endpoint_gaps * d_squared_scaled
+        < 2 * middle_count * product
+    ):
+        return False
+    # With D=sqrt(A)/scale, P=product/scale^2, and r=m-1, the contradiction is
+    # D + 2rP/D < 1 + r*sqrt(2), i.e.
+    #   (A + 2r*product) / (scale*sqrt(A)) < 1 + r*sqrt(2).
+    left = diagonal_squared + 2 * middle_count * product
+    base = scale * scale * diagonal_squared
+    comparison = left * left + base * (1 - 2 * middle_count * middle_count)
+    return comparison <= 0 or comparison * comparison < 4 * left * left * base
+
+
+def diameter_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None:
+    best: tuple[int, int, int] | None = None
+    for m in range(1, 10):
+        for n in range(1, 10):
+            pieces = m * n
+            if best is not None and pieces >= best[0]:
+                continue
+            if i * i * n * n + j * j * m * m < scale * scale * m * m * n * n:
+                best = (pieces, m, n)
+    if best is None:
+        return None
+    pieces, m, n = best
+    return pieces, f"diameter_cover:{m}x{n}"
+
+
+@cache
+def independence_number(adjacency: tuple[int, ...]) -> int:
+    """Return the exact independence number of a small bitset graph."""
+
+    memo = {0: 0}
+
+    def solve(candidates: int) -> int:
+        cached = memo.get(candidates)
+        if cached is not None:
+            return cached
+
+        remaining = candidates
+        pivot = 0
+        pivot_degree = -1
+        while remaining:
+            bit = remaining & -remaining
+            vertex = bit.bit_length() - 1
+            remaining ^= bit
+            degree = (adjacency[vertex] & candidates).bit_count()
+            if degree > pivot_degree:
+                pivot = vertex
+                pivot_degree = degree
+
+        pivot_bit = 1 << pivot
+        value = max(
+            solve(candidates & ~pivot_bit),
+            1 + solve(candidates & ~(pivot_bit | adjacency[pivot])),
+        )
+        memo[candidates] = value
+        return value
+
+    return solve((1 << len(adjacency)) - 1)
+
+
+@cache
+def cell_cover_bound(
+    i: int, j: int, scale: int, columns: int, rows: int
+) -> int | None:
+    """Upper bound from a uniform cell cover and center-distance incompatibility."""
+
+    if i * i * rows * rows + j * j * columns * columns >= (
+        scale * scale * columns * columns * rows * rows
+    ):
+        return None
+
+    vertex_count = columns * rows
+    adjacency = [0] * vertex_count
+    threshold = scale * scale * columns * columns * rows * rows
+    for x1 in range(columns):
+        for y1 in range(rows):
+            left = x1 * rows + y1
+            for x2 in range(columns):
+                for y2 in range(rows):
+                    right = x2 * rows + y2
+                    if right <= left:
+                        continue
+                    dx = (abs(x1 - x2) + 1) * i * rows
+                    dy = (abs(y1 - y2) + 1) * j * columns
+                    if dx * dx + dy * dy < threshold:
+                        adjacency[left] |= 1 << right
+                        adjacency[right] |= 1 << left
+
+    return independence_number(tuple(adjacency))
+
+
+def small_cell_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None:
+    if i > 2 * scale or j > 2 * scale:
+        return None
+
+    partitions = (
+        (4, 8),
+        (8, 4),
+        (5, 8),
+        (8, 5),
+        (6, 8),
+        (8, 6),
+        (6, 7),
+        (7, 6),
+        (4, 10),
+        (10, 4),
+        (6, 10),
+        (10, 6),
+        (7, 8),
+        (8, 7),
+        (4, 12),
+        (12, 4),
+        (5, 12),
+        (12, 5),
+        (6, 11),
+        (11, 6),
+        (6, 12),
+        (12, 6),
+        (7, 10),
+        (10, 7),
+        (8, 8),
+        (8, 9),
+        (9, 8),
+        (5, 14),
+        (14, 5),
+        (6, 14),
+        (14, 6),
+        (6, 15),
+        (15, 6),
+        (6, 16),
+        (16, 6),
+        (7, 12),
+        (12, 7),
+        (8, 10),
+        (10, 8),
+        (5, 18),
+        (18, 5),
+        (6, 18),
+        (18, 6),
+        (7, 14),
+        (14, 7),
+        (8, 12),
+        (12, 8),
+        (8, 14),
+        (14, 8),
+        (9, 9),
+        (9, 11),
+        (11, 9),
+        (9, 12),
+        (12, 9),
+        (10, 10),
+    )
+    best: tuple[int, int, int] | None = None
+    for columns, rows in partitions:
+        bound = cell_cover_bound(i, j, scale, columns, rows)
+        if bound is not None and (best is None or bound < best[0]):
+            best = (bound, columns, rows)
+    if best is None:
+        return None
+    bound, columns, rows = best
+    return bound, f"cell_cover:{columns}x{rows}"
+
+
+def upper_bound(
+    i: int, j: int, scale: int, *, include_cell_cover: bool = False
+) -> tuple[int, str]:
+    upper = center_bound_upper(i, j, scale)
+    source = "center_bound"
+
+    cover = diameter_cover_bound(i, j, scale)
+    if cover is not None and cover[0] < upper:
+        upper, source = cover
+
+    if i * i + j * j < scale * scale and upper > 1:
+        upper = 1
+        source = "diameter_lt_one"
+
+    if min(i, j) < scale and max(i, j) <= scale and upper > 2:
+        upper = 2
+        source = "thin_rectangle"
+
+    short = min(i, j)
+    long = max(i, j)
+    if short <= scale:
+        slab_upper = 2 * (long // scale + 1)
+        if slab_upper < upper:
+            upper = slab_upper
+            source = "unit_width_slab"
+
+    if i * j < scale * scale and i * i + j * j < 2 * scale * scale and upper > 2:
+        upper = 2
+        source = "area_diameter_three"
+
+    diagonal_squared = i * i + j * j
+    if (
+        diagonal_squared < 4 * scale * scale
+        and 4 * i * i * j * j
+        < diagonal_squared * (4 * scale * scale - diagonal_squared)
+        and upper > 2
+    ):
+        upper = 2
+        source = "three_square_area_diagonal"
+
+    if (
+        diagonal_squared < 4 * scale * scale
+        and below_small_area_chord_threshold(i * j, scale)
+        and upper > 2
+    ):
+        upper = 2
+        source = "small_area_chord_three"
+
+    if below_three_square_offset_chord_threshold(i, j, scale) and upper > 2:
+        upper = 2
+        source = "three_square_offset_chord"
+
+    if (
+        short < scale
+        and long * long < 4 * (scale * scale - short * short)
+        and upper > 2
+    ):
+        upper = 2
+        source = "three_center_strip"
+
+    if short < scale:
+        for endpoint_gaps in range(2, upper):
+            if (
+                diagonal_squared < endpoint_gaps * endpoint_gaps * scale * scale
+                and (
+                    below_offset_chord_strip_threshold(
+                        short, long, scale, endpoint_gaps
+                    )
+                    or below_chord_strip_threshold(
+                        short, long, scale, endpoint_gaps
+                    )
+                )
+            ):
+                upper = endpoint_gaps
+                source = "offset_chord_strip"
+                break
+
+    if short < scale:
+        strip_upper = floor_div_sqrt(long, scale * scale - short * short) + 1
+        if strip_upper < upper:
+            upper = strip_upper
+            source = "ordered_center_strip"
+
+    if (
+        short <= scale
+        and (short + scale) * (short + scale) <= 2 * scale * scale
+    ):
+        disk_chord = ceil_sqrt(scale * scale - short * short)
+        chord_upper = max(1, ((long - disk_chord) // scale) + 2)
+        if chord_upper < upper:
+            upper = chord_upper
+            source = "middle_line_chord_strip"
+
+    if include_cell_cover and upper > 5:
+        cell_cover = small_cell_cover_bound(i, j, scale)
+        if cell_cover is not None and cell_cover[0] < upper:
+            upper, source = cell_cover
+
+    return upper, source
+
+
+def initial_lower_bound(i: int, j: int, scale: int) -> tuple[int, str]:
+    lower = (i // scale + 1) * (j // scale + 1)
+    source = "axis_grid"
+
+    if i * i + j * j >= scale * scale and lower < 2:
+        lower = 2
+        source = "two_corners"
+
+    diagonal_chain = isqrt(i * i + j * j) // scale + 1
+    if diagonal_chain > lower:
+        lower = diagonal_chain
+        source = "diagonal_chain"
+
+    short = min(i, j)
+    long = max(i, j)
+    if (
+        0 < short <= scale
+        and 2 * short * short >= scale * scale
+        and long * short >= scale * scale
+        and lower < 3
+    ):
+        lower = 3
+        source = "three_square_sheared_l"
+
+    if (
+        long * long >= 2 * scale * scale
+        and (2 * short + long) * (2 * short + long) >= 8 * scale * scale
+        and lower < 3
+    ):
+        lower = 3
+        source = "three_square_side_midpoint"
+
+    max_chain_gaps = isqrt(2 * long * long) // scale + 2
+    for gaps in range(1, max_chain_gaps + 1):
+        if (
+            gaps * gaps * scale * scale <= 2 * long * long
+            and 2 * gaps * gaps * scale * scale <= (long + gaps * short) ** 2
+        ):
+            candidate = gaps + 1
+            if candidate > lower:
+                lower = candidate
+                source = "alternating_45_chain"
+
+    if 0 < short <= scale:
+        chain_rows = (short * long) // (scale * scale)
+        odd_chain = 2 * chain_rows + 1
+        if odd_chain > lower:
+            lower = odd_chain
+            source = "two_column_odd_chain"
+
+    def sheared_grid(width: int, height: int, rows: int, columns: int) -> bool:
+        if rows < 2 or columns < 2 or height <= 0:
+            return False
+        row_span = (rows - 1) * scale
+        column_span = (columns - 1) * scale
+        if height >= row_span:
+            return width >= column_span
+        required_numerator = (rows - 1) * (columns - 1) * scale * scale
+        remainder = width * height - required_numerator
+        return (
+            remainder >= 0
+            and remainder * remainder
+            >= height * height * (row_span * row_span - height * height)
+        )
+
+    for rows in range(2, MAX_SHEARED_GRID_ROWS + 1):
+        for columns in range(2, MAX_SHEARED_GRID_COLUMNS + 1):
+            candidate = rows * columns
+            if candidate <= lower:
+                continue
+            if sheared_grid(i, j, rows, columns) or sheared_grid(
+                j, i, rows, columns
+            ):
+                lower = candidate
+                source = f"sheared_grid:{rows}x{columns}"
+
+    if (
+        i > 0
+        and j > 0
+        and i * i * j * j >= scale * scale * (i * i + j * j)
+        and lower < 5
+    ):
+        lower = 5
+        source = "five_square_corner_center"
+
+    return lower, source
+
+
+def lattice_source(kind: str, d: int, p: int, q: int) -> str:
+    return f"lattice_{kind}:D={d},w=({p},{q})"
+
+
+def exact_coset_table(
+    p: int, q: int, d: int, m_max: int, n_max: int
+) -> list[list[int]]:
+    """Return max exact coset counts for all grid rectangles.
+
+    The color key is the pair
+
+        (p*x + q*y, -q*x + p*y) mod d,
+
+    whose kernel is the integer lattice generated by (p,q) and (-q,p).
+    Therefore the largest color class in [0,m] x [0,n] is exactly the largest
+    sampled coset count for this orientation and sample grid.
+    """
+
+    colors_by_y = [
+        [((p * x + q * y) % d) * d + ((-q * x + p * y) % d) for x in range(m_max + 1)]
+        for y in range(n_max + 1)
+    ]
+    table = [[0] * (n_max + 1) for _ in range(m_max + 1)]
+
+    for m in range(m_max + 1):
+        counts: dict[int, int] = {}
+        max_count = 0
+        for n in range(n_max + 1):
+            for x in range(m + 1):
+                color = colors_by_y[n][x]
+                count = counts.get(color, 0) + 1
+                counts[color] = count
+                if count > max_count:
+                    max_count = count
+            table[m][n] = max_count
+
+    return table
+
+
+def build_lower_tables(
+    config: BoundSourceConfig, reps: dict[int, tuple[int, int]]
+) -> tuple[list[list[int]], list[list[str]]]:
+    size = config.max_index + 1
+    lower = [[0] * size for _ in range(size)]
+    lower_source = [[""] * size for _ in range(size)]
+
+    for i in range(size):
+        for j in range(i, size):
+            value, source = initial_lower_bound(i, j, config.scale)
+            lower[i][j] = lower[j][i] = value
+            lower_source[i][j] = lower_source[j][i] = source
+
+    for d, (p, q) in reps.items():
+        values = [
+            floor_scaled_sqrt(index, d, config.scale) + 1
+            for index in range(size)
+        ]
+        source = lattice_source("average", d, p, q)
+        for i in range(size):
+            vi = values[i]
+            for j in range(i, size):
+                candidate = ceil_div(vi * values[j], d)
+                if candidate > lower[i][j]:
+                    lower[i][j] = lower[j][i] = candidate
+                    lower_source[i][j] = lower_source[j][i] = source
+
+        if d <= config.exact_d_max:
+            exact_source = lattice_source("exact", d, p, q)
+            m_values = [value - 1 for value in values]
+            table = exact_coset_table(p, q, d, max(m_values), max(m_values))
+            for i in range(size):
+                mi = m_values[i]
+                for j in range(i, size):
+                    candidate = table[mi][m_values[j]]
+                    if candidate > lower[i][j]:
+                        lower[i][j] = lower[j][i] = candidate
+                        lower_source[i][j] = lower_source[j][i] = exact_source
+
+    return lower, lower_source
+
+
+def add_certified_lower(
+    certified: dict[tuple[int, int], tuple[int, str]],
+    key: tuple[int, int],
+    value: int,
+    source: str,
+) -> None:
+    previous = certified.get(key)
+    if previous is None or value > previous[0]:
+        certified[key] = (value, source)
+
+
+def decimal_value(value: object) -> Decimal:
+    if isinstance(value, Decimal):
+        return value
+    return Decimal(str(value))
+
+
+def ceil_scaled(value: Decimal, scale: int) -> int:
+    return int((value * scale).to_integral_value(rounding=ROUND_CEILING))
+
+
+def add_witness_subset_lowers(
+    certified: dict[tuple[int, int], tuple[int, str]],
+    certificate_path: Path,
+    certificate: dict[str, object],
+    config: BoundSourceConfig,
+) -> None:
+    witness_path = Path(str(certificate["witness"]))
+    if not witness_path.exists():
+        raise SystemExit(f"certified witness is missing: {witness_path}")
+
+    with witness_path.open() as file:
+        witness = json.load(file, parse_float=Decimal)
+
+    points = [
+        (decimal_value(square["x"]), decimal_value(square["y"]))
+        for square in witness["squares"]
+    ]
+    xs = sorted({x for x, _ in points})
+    ys = sorted({y for _, y in points})
+    source = f"witness_subset:{certificate_path.name}"
+
+    for left in xs:
+        for right in xs:
+            if right < left:
+                continue
+            width_index = ceil_scaled(right - left, config.scale)
+            if width_index > config.max_index:
+                continue
+            x_filtered = [(x, y) for x, y in points if left <= x <= right]
+            for bottom in ys:
+                for top in ys:
+                    if top < bottom:
+                        continue
+                    height_index = ceil_scaled(top - bottom, config.scale)
+                    if height_index > config.max_index:
+                        continue
+                    count = sum(1 for _, y in x_filtered if bottom <= y <= top)
+                    if count == 0:
+                        continue
+                    add_certified_lower(
+                        certified,
+                        (width_index, height_index),
+                        count,
+                        source,
+                    )
+
+
+def read_certified_lowers(config: BoundSourceConfig) -> dict[tuple[int, int], tuple[int, str]]:
+    certified: dict[tuple[int, int], tuple[int, str]] = {}
+    if not config.cert_dir.exists():
+        return certified
+
+    for path in sorted(config.cert_dir.glob("*.json")):
+        with path.open() as file:
+            certificate = json.load(file)
+        if not certificate.get("valid"):
+            continue
+        if int(certificate["scale"]) != config.scale:
+            continue
+
+        a_index = int(certificate["a_index"])
+        b_index = int(certificate["b_index"])
+        n = int(certificate["n"])
+        source = f"certified_witness:{path.name}"
+        for key in {(a_index, b_index), (b_index, a_index)}:
+            add_certified_lower(certified, key, n, source)
+        add_witness_subset_lowers(certified, path, certificate, config)
+
+    return certified
+
+
+def add_sat_upper(
+    sat_uppers: dict[tuple[int, int], tuple[int, str]],
+    key: tuple[int, int],
+    value: int,
+    source: str,
+) -> None:
+    previous = sat_uppers.get(key)
+    if previous is None or value < previous[0]:
+        sat_uppers[key] = (value, source)
+
+
+def exact_scaled_index(value: object, scale: int, path: Path, field: str) -> int:
+    scaled = decimal_value(value) * scale
+    integral = scaled.to_integral_value()
+    if scaled != integral:
+        raise SystemExit(
+            f"{path}: SAT certificate field {field}={value!r} is not on "
+            f"the 1/{scale} atlas grid"
+        )
+    return int(integral)
+
+
+def read_sat_upper_certificates(
+    config: BoundSourceConfig,
+) -> dict[tuple[int, int], tuple[int, str]]:
+    sat_uppers: dict[tuple[int, int], tuple[int, str]] = {}
+    if not config.sat_cert_dir.exists():
+        return sat_uppers
+
+    for path in sorted(config.sat_cert_dir.glob("*.json")):
+        with path.open() as file:
+            certificate = json.load(file, parse_float=Decimal)
+
+        if certificate.get("status") != "unsat":
+            raise SystemExit(f"{path}: SAT certificate status is not unsat")
+        if certificate.get("reason") == "atlas_full_rectangle":
+            raise SystemExit(
+                f"{path}: refusing circular SAT certificate from full-atlas upper bound"
+            )
+
+        a_index = exact_scaled_index(certificate["a"], config.scale, path, "a")
+        b_index = exact_scaled_index(certificate["b"], config.scale, path, "b")
+        if a_index > config.max_index or b_index > config.max_index:
+            continue
+
+        target_n = int(certificate["n"])
+        if target_n <= 0:
+            raise SystemExit(f"{path}: target n must be positive")
+        upper = target_n - 1
+        recorded_upper = certificate.get("target_upper_bound")
+        if recorded_upper is not None and int(recorded_upper) != upper:
+            raise SystemExit(f"{path}: target_upper_bound does not equal n - 1")
+        source = f"sat_certificate:{path.name}"
+        add_sat_upper(sat_uppers, (a_index, b_index), upper, source)
+
+    return sat_uppers
+
+
+def floor_scaled(value: Decimal, scale: int) -> int:
+    return int((value * scale).to_integral_value(rounding=ROUND_FLOOR))
+
+
+def contained_grid_lower(i: int, j: int, scale: int) -> tuple[int, str]:
+    return (i // scale) * (j // scale), "contained_axis_grid"
+
+
+def contained_area_upper(i: int, j: int, scale: int) -> tuple[int, str]:
+    if min(i, j) < scale:
+        return 0, "side_lt_one"
+    return (i * j) // (scale * scale), "area"
+
+
+def nagamochi_parameter(index: int, scale: int) -> tuple[int, int, bool]:
+    """Return the one-sided parameter data for Nagamochi's rectangle theorem.
+
+    Nagamochi's theorem applies to rectangles with side lengths strictly less
+    than theorem parameters a,b >= 2.  For an atlas side A=index/scale, the
+    best parameter is therefore:
+
+    * a=2, attained, when A<2;
+    * a -> A from above, when A>=2.
+
+    The second component is the value of ceil(a) on that limiting side.  At an
+    integer A>=2 this is floor(A)+1, because the parameter must be strictly
+    larger than A.
+    """
+
+    two = 2 * scale
+    if index < two:
+        return two, 2, True
+    if index % scale == 0:
+        return index, index // scale + 1, False
+    return index, ceil_div(index, scale), False
+
+
+def contained_nagamochi_upper(i: int, j: int, scale: int) -> tuple[int, str]:
+    p, ceil_a, attained_a = nagamochi_parameter(i, scale)
+    q, ceil_b, attained_b = nagamochi_parameter(j, scale)
+    scale_squared = scale * scale
+
+    # F = ab - (a + 1 - ceil(a)) - (b + 1 - ceil(b)), represented with
+    # denominator scale^2 at the limiting theorem parameters.
+    numerator = (
+        p * q
+        - scale * (p + scale - ceil_a * scale)
+        - scale * (q + scale - ceil_b * scale)
+    )
+    if attained_a and attained_b:
+        # Here both atlas sides are strictly below 2, so the theorem parameters
+        # a=b=2 are actually available and give S_max < F.
+        upper = ceil_div(numerator, scale_squared) - 1
+    else:
+        # Otherwise the displayed F is only an infimum over admissible
+        # parameters approached from above.  An integer bounded by F+epsilon
+        # for every epsilon>0 is at most floor(F).
+        upper = numerator // scale_squared
+    return upper, "nagamochi_rectangle"
+
+
+def contained_upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
+    upper, source = contained_area_upper(i, j, scale)
+    nagamochi_upper, nagamochi_source = contained_nagamochi_upper(i, j, scale)
+    if nagamochi_upper < upper:
+        return nagamochi_upper, nagamochi_source
+    return upper, source
+
+
+def read_s_witness_bounds(
+    config: BoundSourceConfig,
+) -> tuple[
+    dict[tuple[int, int], tuple[int, str]],
+    dict[tuple[int, int], tuple[int, str]],
+    int,
+    int,
+]:
+    """Read imported S_max witnesses and proved square-side thresholds."""
+
+    lowers: dict[tuple[int, int], tuple[int, str]] = {}
+    uppers: dict[tuple[int, int], tuple[int, str]] = {}
+    witness_count = 0
+    proved_count = 0
+    if not config.s_witness_manifest.exists():
+        return lowers, uppers, witness_count, proved_count
+
+    with config.s_witness_manifest.open(newline="") as file:
+        for raw in csv.DictReader(file):
+            n = int(raw["n"])
+            side = decimal_value(raw["side"])
+            side_index = ceil_scaled(side, config.scale)
+            source = f"s_witness:{config.s_witness_manifest.parent.name}:{n}"
+            if side_index <= config.max_index:
+                add_certified_lower(lowers, (side_index, side_index), n, source)
+                witness_count += 1
+
+            if raw.get("proved", "").strip().lower() == "true":
+                proved_count += 1
+                below_index = threshold_below_index(side, config.scale)
+                if 0 <= below_index <= config.max_index:
+                    upper = n - 1
+                    upper_source = (
+                        f"s_square_threshold:{config.s_witness_manifest.parent.name}:{n}"
+                    )
+                    add_sat_upper(
+                        uppers,
+                        (below_index, below_index),
+                        upper,
+                        upper_source,
+                    )
+
+    return lowers, uppers, witness_count, proved_count
+
+
+def threshold_below_index(side: Decimal, scale: int) -> int:
+    below_index = floor_scaled(side, scale)
+    if Decimal(below_index) / Decimal(scale) >= side:
+        below_index -= 1
+    return below_index
+
+
+def read_s_literature_thresholds(
+    config: BoundSourceConfig,
+) -> tuple[dict[tuple[int, int], tuple[int, str]], int]:
+    """Read standalone lower bounds for square-in-square thresholds.
+
+    A row with n and side means s(n) >= side, hence every smaller square has
+    S_max <= n - 1.  These are upper-bound inputs only; witnesses live in the
+    Kingbird manifest or in certified contained-packing JSON files.
+    """
+
+    uppers: dict[tuple[int, int], tuple[int, str]] = {}
+    threshold_count = 0
+    if not config.s_thresholds_path.exists():
+        return uppers, threshold_count
+
+    with config.s_thresholds_path.open(newline="") as file:
+        for raw in csv.DictReader(file):
+            n = int(raw["n"])
+            side = decimal_value(raw["side"])
+            below_index = threshold_below_index(side, config.scale)
+            if 0 <= below_index <= config.max_index:
+                source_name = raw.get("source", "").strip() or config.s_thresholds_path.stem
+                add_sat_upper(
+                    uppers,
+                    (below_index, below_index),
+                    n - 1,
+                    f"s_literature_threshold:{source_name}:{n}",
+                )
+                threshold_count += 1
+
+    return uppers, threshold_count
+
+
+def read_s_certified_lowers(
+    config: BoundSourceConfig,
+) -> dict[tuple[int, int], tuple[int, str]]:
+    certified: dict[tuple[int, int], tuple[int, str]] = {}
+    if not config.s_cert_dir.exists():
+        return certified
+
+    for path in sorted(config.s_cert_dir.glob("*.json")):
+        with path.open() as file:
+            certificate = json.load(file)
+        if not certificate.get("valid"):
+            continue
+        if not certificate.get("contained"):
+            raise SystemExit(f"{path}: S certificate is not marked contained")
+        if int(certificate["scale"]) != config.scale:
+            continue
+
+        a_index = int(certificate["a_index"])
+        b_index = int(certificate["b_index"])
+        if a_index > config.max_index or b_index > config.max_index:
+            continue
+        n = int(certificate["n"])
+        source = f"s_certified_witness:{path.name}"
+        for key in {(a_index, b_index), (b_index, a_index)}:
+            add_certified_lower(certified, key, n, source)
+
+    return certified
+
+
+def read_s_unavoidable_uppers(
+    config: BoundSourceConfig,
+) -> tuple[dict[tuple[int, int], tuple[int, str]], int]:
+    uppers: dict[tuple[int, int], tuple[int, str]] = {}
+    certificate_count = 0
+    if not config.s_unavoidable_cert_dir.exists():
+        return uppers, certificate_count
+
+    for path in sorted(config.s_unavoidable_cert_dir.glob("*.json")):
+        with path.open() as file:
+            certificate = json.load(file, parse_float=Decimal)
+        if not certificate.get("valid"):
+            continue
+        if certificate.get("certificate_kind") != "unavoidable_set_v1":
+            raise SystemExit(f"{path}: unexpected S unavoidable certificate kind")
+        if int(certificate["scale"]) != config.scale:
+            continue
+
+        a_index = int(certificate["strict_below_a_index"])
+        b_index = int(certificate["strict_below_b_index"])
+        if a_index > config.max_index or b_index > config.max_index:
+            continue
+        upper = int(certificate["upper_bound"])
+        source = f"s_unavoidable:{path.name}"
+        for key in {(a_index, b_index), (b_index, a_index)}:
+            add_sat_upper(uppers, key, upper, source)
+        certificate_count += 1
+
+    return uppers, certificate_count
+

@@ -3,7 +3,8 @@
 
 This script deliberately does not run consistency propagation.  It only updates
 the persisted CSV rows with explicitly requested direct bounds or committed
-source bounds.  Run ``make atlas`` afterwards to close the atlases under the
+source bounds, using ``atlas_bound_sources`` for the actual bound calculations
+and imports.  Run ``make atlas`` afterwards to close the atlases under the
 consistency rules.
 """
 
@@ -12,17 +13,14 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from bounds_atlas import (
-    AtlasConfig,
-    AtlasRow,
+from atlas_bound_sources import (
+    BoundSourceConfig,
     build_lower_tables,
     center_bound_upper,
     contained_grid_lower,
     contained_upper_bound,
     initial_lower_bound,
-    merge_row,
     read_certified_lowers,
-    read_existing_atlas,
     read_s_certified_lowers,
     read_s_literature_thresholds,
     read_s_unavoidable_uppers,
@@ -30,6 +28,11 @@ from bounds_atlas import (
     read_sat_upper_certificates,
     sum_of_two_squares,
     upper_bound,
+)
+from bounds_atlas import (
+    AtlasRow,
+    merge_row,
+    read_existing_atlas,
     write_rows,
 )
 
@@ -95,16 +98,14 @@ def parser() -> argparse.ArgumentParser:
     return argument_parser
 
 
-def make_config(args: argparse.Namespace) -> AtlasConfig:
-    return AtlasConfig(
+def make_config(args: argparse.Namespace) -> BoundSourceConfig:
+    return BoundSourceConfig(
         scale=args.scale,
         max_index=args.max_index,
         d_max=args.d_max,
         exact_d_max=args.exact_d_max,
         atlas_path=args.atlas_path,
         s_atlas_path=args.s_atlas_path,
-        report_dir=Path("build/atlas"),
-        s_report_dir=Path("build/s_atlas"),
         cert_dir=args.cert_dir,
         sat_cert_dir=args.sat_cert_dir,
         s_witness_manifest=args.s_witness_manifest,
