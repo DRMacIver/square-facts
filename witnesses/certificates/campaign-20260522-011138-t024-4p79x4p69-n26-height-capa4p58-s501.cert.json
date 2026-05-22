@@ -1,0 +1,16 @@
+{
+  "witness": "witnesses/candidates/campaign-20260522-011138-t024-4p79x4p69-n26-height-capa4p58-s501.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "contained": false,
+  "scale": 100,
+  "a": "4.57",
+  "b": "4.47",
+  "a_index": 457,
+  "b_index": 447,
+  "n": 26,
+  "source": "anneal:trial=0,iterations=2108405;tighten_input=witnesses/candidates/campaign-20260522-011138-t024-4p79x4p69-n26-raw.json;tighten:objective=Width,seconds=90.000,iterations=21188642,grid=(4.410000,4.680000);tighten_input=witnesses/candidates/campaign-20260522-011138-t024-4p79x4p69-n26-width-s7.json;tighten:mode=Centers,objective=Height,limits=(4.580000,4.680000),seconds=180.000,iterations=40863906,grid=(4.570000,4.470000)",
+  "square_count": 26,
+  "pair_count": 325,
+  "min_margin_lower": 3.13875567181654e-6
+}
