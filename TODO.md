@@ -315,6 +315,17 @@ grid as the first concrete target.
       a `300k` node budget, and the related broadened survivor
       `0,100,198,298` needed about `552k` nodes to certify.  It should be used
       selectively or with caching, not blindly in long CEGAR runs.
+    - The center-only SAT loop now has an optional `--rotated-box-cuts` pass.
+      It tries primitive integer directions, computes a conservative rotated
+      bounding rectangle for each selected subset, rounds projected side
+      lengths up to atlas grid indices, and cuts the subset if the atlas upper
+      bound is too small.  A small `0.10`-grid survey of gap cells showed that
+      these cuts do fire, but only modestly so far:
+      `1.63 x 1.61, n=6` changed from baseline UNSAT in `28` CEGAR iterations
+      to UNSAT in `26`; `2.18 x 2.32, n=10` stayed UNSAT in `10`;
+      `1.95 x 1.40, n=6` stayed SAT and needed more iterations; and
+      `1.52 x 2.26, n=7` still hit the `40`-iteration limit.  Keep this as an
+      opt-in proof-mining cut unless a stronger family-level version emerges.
 
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected

@@ -25,6 +25,11 @@ Some runs also report `lazy_ordered_chain_cuts`.  These are center-only cuts:
 the selected cells contain a vertically ordered chain whose mandatory adjacent
 center gaps already require more height than the cell chain has available.
 
+Runs with `--rotated-box-cuts` also report `lazy_rotated_box_cuts`.  These are
+atlas-bound cuts for selected cell subsets whose conservative rotated bounding
+rectangle already has upper bound below the subset size.  They are optional
+CEGAR workbench cuts and are not part of routine atlas propagation.
+
 Runs with `--orientation-cell-cuts` may also use
 `--orientation-cell-translate-cuts`.  In that mode, when the interval
 orientation checker proves one selected cell pattern infeasible, the SAT loop

@@ -194,6 +194,13 @@ inconsistent.  For surviving `sat` models, it runs a numerical
 center-feasibility search as a diagnostic; this is not used as a proof, but it
 helps distinguish genuinely center-feasible abstractions from likely spurious
 cell choices.
+Pass `--rotated-box-cuts` to also query atlas upper bounds for conservative
+rotated bounding rectangles around selected cell subsets.  The candidate
+orientations are primitive integer directions with bounded components, and
+the projected side lengths are rounded upward before the atlas lookup.  This
+is a center-only lazy cut: it can rule out a selected cell pattern using a
+better-fitting rotated rectangle, but it does not run during atlas
+propagation.
 
 For thin-strip cases where centers are feasible but the actual square
 orientations appear impossible, add `--orientation-cell-cuts`.  This calls the

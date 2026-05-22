@@ -11,6 +11,8 @@ for one rectangle and one target cardinality:
 * optional edge-strip constraints when the atlas proves a smaller rectangle
   cannot already contain N centers;
 * lazy cuts from atlas upper bounds on bounding boxes of selected cells.
+* optional lazy cuts from atlas upper bounds on rotated bounding boxes of
+  selected cells, using primitive integer directions and conservative rounding.
 * lazy cuts from the three-square center-area obstruction applied to triples of
   selected cells.
 * lazy distance-squeeze cuts when two distance-from-one-cell requirements force
@@ -75,6 +77,20 @@ class ScaledBox:
 @dataclass(frozen=True)
 class Violation:
     subset: tuple[int, ...]
+    width_index: int
+    height_index: int
+    upper: int
+    overage: int
+
+
+@dataclass(frozen=True)
+class RotatedBoxViolation:
+    subset: tuple[int, ...]
+    direction: tuple[int, int]
+    axis_min: int
+    axis_max: int
+    perp_min: int
+    perp_max: int
     width_index: int
     height_index: int
     upper: int
@@ -440,6 +456,117 @@ def subset_box(indices: tuple[int, ...], cells: list[Cell]) -> tuple[int, int, i
     return min_ix, max_ix, min_iy, max_iy, right - left, top - bottom
 
 
+def primitive_rotated_directions(max_component: int) -> list[tuple[int, int]]:
+    directions: list[tuple[int, int]] = []
+    for u in range(1, max_component + 1):
+        for v in range(-u, u + 1):
+            if v != 0 and math.gcd(u, abs(v)) == 1:
+                directions.append((u, v))
+    return directions
+
+
+def projection_range(cell: Cell, u: int, v: int) -> tuple[int, int]:
+    values = [u * x + v * y for x, y in cell_corners(cell)]
+    return min(values), max(values)
+
+
+def subset_projection_box(
+    subset: tuple[int, ...],
+    cells: list[Cell],
+    direction: tuple[int, int],
+) -> tuple[int, int, int, int]:
+    u, v = direction
+    axis_min = math.inf
+    axis_max = -math.inf
+    perp_min = math.inf
+    perp_max = -math.inf
+    for variable in subset:
+        cell = cell_for_var(variable, cells)
+        low, high = projection_range(cell, u, v)
+        perp_low, perp_high = projection_range(cell, -v, u)
+        axis_min = min(axis_min, low)
+        axis_max = max(axis_max, high)
+        perp_min = min(perp_min, perp_low)
+        perp_max = max(perp_max, perp_high)
+    return int(axis_min), int(axis_max), int(perp_min), int(perp_max)
+
+
+def projection_atlas_index(numerator: int, norm_square: int, denominator: int) -> int:
+    if numerator <= 0:
+        return 0
+    target = (ATLAS_SCALE * numerator) ** 2
+    base = denominator * denominator * norm_square
+    value = math.isqrt(target // base)
+    while value * value * base < target:
+        value += 1
+    while value > 0 and (value - 1) * (value - 1) * base >= target:
+        value -= 1
+    return value
+
+
+def find_rotated_box_violations(
+    selected: list[int],
+    cells: list[Cell],
+    atlas: Atlas,
+    denominator: int,
+    direction_max: int,
+) -> list[RotatedBoxViolation]:
+    if direction_max <= 0:
+        return []
+    directions = primitive_rotated_directions(direction_max)
+    violations: list[RotatedBoxViolation] = []
+    for size in range(2, len(selected) + 1):
+        for subset in combinations(selected, size):
+            best: RotatedBoxViolation | None = None
+            for direction in directions:
+                u, v = direction
+                axis_min, axis_max, perp_min, perp_max = subset_projection_box(
+                    subset, cells, direction
+                )
+                norm_square = u * u + v * v
+                width_index = projection_atlas_index(
+                    axis_max - axis_min, norm_square, denominator
+                )
+                height_index = projection_atlas_index(
+                    perp_max - perp_min, norm_square, denominator
+                )
+                upper = atlas.upper_bound(width_index, height_index)
+                if upper is None or size <= upper:
+                    continue
+                violation = RotatedBoxViolation(
+                    subset=subset,
+                    direction=direction,
+                    axis_min=axis_min,
+                    axis_max=axis_max,
+                    perp_min=perp_min,
+                    perp_max=perp_max,
+                    width_index=width_index,
+                    height_index=height_index,
+                    upper=upper,
+                    overage=size - upper,
+                )
+                if best is None or (
+                    violation.upper,
+                    violation.width_index * violation.height_index,
+                    violation.width_index + violation.height_index,
+                ) < (
+                    best.upper,
+                    best.width_index * best.height_index,
+                    best.width_index + best.height_index,
+                ):
+                    best = violation
+            if best is not None:
+                violations.append(best)
+
+    minimal: list[RotatedBoxViolation] = []
+    violation_sets = [(set(violation.subset), violation) for violation in violations]
+    for subset_set, violation in violation_sets:
+        if any(other_set < subset_set for other_set, _ in violation_sets):
+            continue
+        minimal.append(violation)
+    return minimal
+
+
 def find_violations(
     selected: list[int],
     cells: list[Cell],
@@ -504,6 +631,63 @@ def add_violation_cuts(
             var_for(ix, iy, columns)
             for iy in range(min_iy, max_iy + 1)
             for ix in range(min_ix, max_ix + 1)
+        ]
+        cnf = CardEnc.atmost(
+            lits=box_variables,
+            bound=violation.upper,
+            encoding=EncType.seqcounter,
+            vpool=vpool,
+        )
+        for clause in cnf.clauses:
+            solver.add_clause(clause)
+        added += len(cnf.clauses)
+    return added
+
+
+def cell_inside_rotated_box(cell: Cell, violation: RotatedBoxViolation) -> bool:
+    u, v = violation.direction
+    low, high = projection_range(cell, u, v)
+    perp_low, perp_high = projection_range(cell, -v, u)
+    return (
+        violation.axis_min <= low
+        and high <= violation.axis_max
+        and violation.perp_min <= perp_low
+        and perp_high <= violation.perp_max
+    )
+
+
+def add_rotated_box_cuts(
+    solver: Solver,
+    vpool: IDPool,
+    violations: list[RotatedBoxViolation],
+    cells: list[Cell],
+    cut_mode: str,
+) -> int:
+    added = 0
+    seen_boxes: set[tuple[int, int, int, int, int, int, int, int]] = set()
+    for violation in violations:
+        if cut_mode == "exact":
+            solver.add_clause([-literal for literal in violation.subset])
+            added += 1
+            continue
+
+        key = (
+            violation.direction[0],
+            violation.direction[1],
+            violation.axis_min,
+            violation.axis_max,
+            violation.perp_min,
+            violation.perp_max,
+            violation.upper,
+            len(violation.subset),
+        )
+        if key in seen_boxes:
+            continue
+        seen_boxes.add(key)
+        box_variables = [
+            index
+            for index, cell in enumerate(cells, start=1)
+            if cell_inside_rotated_box(cell, violation)
         ]
         cnf = CardEnc.atmost(
             lits=box_variables,
@@ -2253,6 +2437,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
 
         cegar_iterations = 0
         lazy_atlas_cuts = 0
+        lazy_rotated_box_cuts = 0
         lazy_triple_area_cuts = 0
         lazy_distance_squeeze_cuts = 0
         lazy_ordered_chain_cuts = 0
@@ -2262,6 +2447,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         lazy_orientation_box_cuts = 0
         last_model: list[int] | None = None
         last_violations: list[Violation] = []
+        last_rotated_box_violations: list[RotatedBoxViolation] = []
         last_triple_area_violations: list[TripleAreaViolation] = []
         last_distance_squeeze_violations: list[DistanceSqueezeViolation] = []
         last_ordered_chain_violations: list[OrderedChainViolation] = []
@@ -2290,6 +2476,18 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             last_center_search_result = None
             violations = find_violations(selected, cells, atlas, denominator)
             last_violations = violations
+            rotated_box_violations = (
+                find_rotated_box_violations(
+                    selected,
+                    cells,
+                    atlas,
+                    denominator,
+                    args.rotated_box_direction_max,
+                )
+                if args.rotated_box_cuts
+                else []
+            )
+            last_rotated_box_violations = rotated_box_violations
             triple_area_violations = (
                 find_triple_area_violations(selected, cells, denominator)
                 if args.triple_area_cuts
@@ -2316,6 +2514,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             last_ordered_chain_violations = ordered_chain_violations
             if (
                 not violations
+                and not rotated_box_violations
                 and not triple_area_violations
                 and not distance_squeeze_violations
                 and not ordered_chain_violations
@@ -2419,6 +2618,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 columns,
                 args.cut_mode,
             )
+            lazy_rotated_box_cuts += add_rotated_box_cuts(
+                solver,
+                vpool,
+                rotated_box_violations,
+                cells,
+                args.cut_mode,
+            )
             lazy_triple_area_cuts += add_triple_area_cuts(
                 solver,
                 triple_area_violations,
@@ -2502,6 +2708,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "exactly_clauses": exactly_clauses,
             "pairwise_clauses": pairwise_clauses,
             "lazy_atlas_cuts": lazy_atlas_cuts,
+            "rotated_box_cuts": args.rotated_box_cuts,
+            "rotated_box_direction_max": args.rotated_box_direction_max,
+            "lazy_rotated_box_cuts": lazy_rotated_box_cuts,
             "lazy_triple_area_cuts": lazy_triple_area_cuts,
             "lazy_distance_squeeze_cuts": lazy_distance_squeeze_cuts,
             "lazy_ordered_chain_cuts": lazy_ordered_chain_cuts,
@@ -2510,7 +2719,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "lazy_orientation_cell_cuts": lazy_orientation_cell_cuts,
             "lazy_orientation_box_cuts": lazy_orientation_box_cuts,
             "lazy_geometric_cuts": lazy_geometric_cuts,
-            "lazy_cuts": lazy_atlas_cuts + lazy_geometric_cuts,
+            "lazy_cuts": lazy_atlas_cuts + lazy_rotated_box_cuts + lazy_geometric_cuts,
             "cegar_iterations": cegar_iterations,
             "elapsed_seconds": time.monotonic() - started,
             "solver_stats": solver.accum_stats(),
@@ -2548,6 +2757,20 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     "overage": violation.overage,
                 }
                 for violation in last_violations[: args.report_violations]
+            ]
+        if last_rotated_box_violations:
+            result["last_rotated_box_violations"] = [
+                {
+                    "subset": list(violation.subset),
+                    "direction": list(violation.direction),
+                    "axis_interval": [violation.axis_min, violation.axis_max],
+                    "perp_interval": [violation.perp_min, violation.perp_max],
+                    "width_index": violation.width_index,
+                    "height_index": violation.height_index,
+                    "upper": violation.upper,
+                    "overage": violation.overage,
+                }
+                for violation in last_rotated_box_violations[: args.report_violations]
             ]
         if last_triple_area_violations:
             result["last_triple_area_violations"] = [
@@ -2657,6 +2880,24 @@ def main() -> None:
         choices=["exact", "box"],
         default="exact",
         help="lazy cut type: exact blocks the selected subset; box adds an at-most atlas cut",
+    )
+    parser.add_argument(
+        "--rotated-box-cuts",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "also query atlas upper bounds for rotated bounding boxes of "
+            "selected subsets"
+        ),
+    )
+    parser.add_argument(
+        "--rotated-box-direction-max",
+        type=int,
+        default=6,
+        help=(
+            "largest integer component used for primitive rotated-box "
+            "directions when --rotated-box-cuts is enabled"
+        ),
     )
     parser.add_argument(
         "--edge-strips",
@@ -2919,12 +3160,15 @@ def main() -> None:
         raise SystemExit("--ordered-chain-max-violations must be positive")
     if args.ordered_chain_batch_max_clauses <= 0:
         raise SystemExit("--ordered-chain-batch-max-clauses must be positive")
+    if args.rotated_box_direction_max < 0:
+        raise SystemExit("--rotated-box-direction-max must be nonnegative")
 
     result = solve(args)
     print(
         "{status}: grid={columns}x{rows}, vars={variables}, "
         "pairwise={pairwise}, iterations={iterations}, lazy_cuts={cuts} "
-        "(atlas={atlas_cuts}, area={area_cuts}, squeeze={squeeze_cuts}, chain={chain_cuts}, "
+        "(atlas={atlas_cuts}, rotated={rotated_cuts}, "
+        "area={area_cuts}, squeeze={squeeze_cuts}, chain={chain_cuts}, "
         "interval={interval_cuts}, corner={corner_cuts}, "
         "orientation={orientation_cuts}, orientation_box={orientation_box_cuts}), "
         "elapsed={elapsed:.3f}s".format(
@@ -2936,6 +3180,7 @@ def main() -> None:
             iterations=result.get("cegar_iterations", 0),
             cuts=result.get("lazy_cuts", 0),
             atlas_cuts=result.get("lazy_atlas_cuts", 0),
+            rotated_cuts=result.get("lazy_rotated_box_cuts", 0),
             area_cuts=result.get("lazy_triple_area_cuts", 0),
             squeeze_cuts=result.get("lazy_distance_squeeze_cuts", 0),
             chain_cuts=result.get("lazy_ordered_chain_cuts", 0),
