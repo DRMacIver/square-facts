@@ -14,8 +14,10 @@ make atlas
 ```
 
 The update command preserves stronger bounds already present in the CSV files,
-loads committed certificates and imported witnesses, propagates the elementary
-consistency rules within and between the two atlases, and writes derived
-reports under the gitignored `build/atlas/` and `build/s_atlas/` directories.
+loads committed certificates and imported witnesses, applies cheap direct
+formula bounds including Nagamochi's rectangle upper bound for `S_max`,
+propagates the elementary consistency rules within and between the two atlases,
+and writes derived reports under the gitignored `build/atlas/` and
+`build/s_atlas/` directories.
 It does not rerun expensive lattice or cover searches; use `make atlas-enrich`
 for that one-off enrichment step.

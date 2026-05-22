@@ -38,6 +38,24 @@ comes from the axis-parallel grid of contained unit squares.  The area bound
 \]
 is immediate because each square has area \(1\), and the implementation also
 records the stronger elementary fact \(\Smax(a,b)=0\) if one side is \(<1\).
+It also uses Nagamochi's rectangle theorem.  In the atlas convention, for a
+grid rectangle with side lengths \(A,B\), choose theorem parameters
+\(\alpha>A\), \(\beta>B\), with \(\alpha,\beta\geq2\), and apply
+\[
+  \Smax(A,B)
+  \leq
+  \left\lfloor
+    \alpha\beta-(\alpha+1-\ceil\alpha)-(\beta+1-\ceil\beta)
+  \right\rfloor
+\]
+in the limit as \(\alpha\downarrow A\), \(\beta\downarrow B\).  At integer
+side lengths this is a one-sided limit: for example \(A=3\) uses
+\(\ceil\alpha=4\), because the theorem applies to rectangles of side strictly
+less than the parameter, not to the parameter itself.  If \(A<2\), the
+parameter \(\alpha=2\) is already admissible, and similarly for \(B<2\).  When
+both limiting parameters are actually attained, the theorem's strict inequality
+is used as an integer bound: \(\Smax(A,B)<F\) gives
+\(\Smax(A,B)\leq \ceil F-1\).
 
 The atlas imports the square-in-square records from
 \[

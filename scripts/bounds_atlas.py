@@ -13,9 +13,10 @@ ordered-strip bounds, SAT certificates, and subadditivity propagation.  Lower
 bounds come from explicit center constructions.
 
 For S_max, lower bounds come from contained axis-aligned grids and imported
-square-in-square witnesses.  Upper bounds come from area, proved square-side
-thresholds, and the relationship with N_max.  The two atlases are propagated
-together using the elementary inequalities relating N_max and S_max.
+square-in-square witnesses.  Upper bounds come from area, Nagamochi's
+rectangle bound, proved square-side thresholds, and the relationship with
+N_max.  The two atlases are propagated together using the elementary
+inequalities relating N_max and S_max.
 """
 
 from __future__ import annotations
@@ -794,6 +795,61 @@ def contained_area_upper(i: int, j: int, scale: int) -> tuple[int, str]:
     return (i * j) // (scale * scale), "area"
 
 
+def nagamochi_parameter(index: int, scale: int) -> tuple[int, int, bool]:
+    """Return the one-sided parameter data for Nagamochi's rectangle theorem.
+
+    Nagamochi's theorem applies to rectangles with side lengths strictly less
+    than theorem parameters a,b >= 2.  For an atlas side A=index/scale, the
+    best parameter is therefore:
+
+    * a=2, attained, when A<2;
+    * a -> A from above, when A>=2.
+
+    The second component is the value of ceil(a) on that limiting side.  At an
+    integer A>=2 this is floor(A)+1, because the parameter must be strictly
+    larger than A.
+    """
+
+    two = 2 * scale
+    if index < two:
+        return two, 2, True
+    if index % scale == 0:
+        return index, index // scale + 1, False
+    return index, ceil_div(index, scale), False
+
+
+def contained_nagamochi_upper(i: int, j: int, scale: int) -> tuple[int, str]:
+    p, ceil_a, attained_a = nagamochi_parameter(i, scale)
+    q, ceil_b, attained_b = nagamochi_parameter(j, scale)
+    scale_squared = scale * scale
+
+    # F = ab - (a + 1 - ceil(a)) - (b + 1 - ceil(b)), represented with
+    # denominator scale^2 at the limiting theorem parameters.
+    numerator = (
+        p * q
+        - scale * (p + scale - ceil_a * scale)
+        - scale * (q + scale - ceil_b * scale)
+    )
+    if attained_a and attained_b:
+        # Here both atlas sides are strictly below 2, so the theorem parameters
+        # a=b=2 are actually available and give S_max < F.
+        upper = ceil_div(numerator, scale_squared) - 1
+    else:
+        # Otherwise the displayed F is only an infimum over admissible
+        # parameters approached from above.  An integer bounded by F+epsilon
+        # for every epsilon>0 is at most floor(F).
+        upper = numerator // scale_squared
+    return upper, "nagamochi_rectangle"
+
+
+def contained_upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
+    upper, source = contained_area_upper(i, j, scale)
+    nagamochi_upper, nagamochi_source = contained_nagamochi_upper(i, j, scale)
+    if nagamochi_upper < upper:
+        return nagamochi_upper, nagamochi_source
+    return upper, source
+
+
 def read_s_witness_bounds(
     config: AtlasConfig,
 ) -> tuple[
@@ -1484,18 +1540,18 @@ def write_atlas(config: AtlasConfig) -> None:
                 s_hi_source = existing_s.upper_source
             else:
                 s_lo, s_lo_source = contained_grid_lower(i, j, config.scale)
-                s_hi, s_hi_source = contained_area_upper(i, j, config.scale)
+                s_hi, s_hi_source = contained_upper_bound(i, j, config.scale)
             if config.recompute_bound_families:
                 direct_s_lo, direct_s_lo_source = contained_grid_lower(
                     i, j, config.scale
                 )
-                direct_s_hi, direct_s_hi_source = contained_area_upper(
-                    i, j, config.scale
-                )
                 if direct_s_lo > s_lo:
                     s_lo, s_lo_source = direct_s_lo, direct_s_lo_source
-                if direct_s_hi < s_hi:
-                    s_hi, s_hi_source = direct_s_hi, direct_s_hi_source
+            direct_s_hi, direct_s_hi_source = contained_upper_bound(
+                i, j, config.scale
+            )
+            if direct_s_hi < s_hi:
+                s_hi, s_hi_source = direct_s_hi, direct_s_hi_source
             s_witness = s_witness_lowers.get((i, j))
             if s_witness is not None and s_witness[0] > s_lo:
                 s_lo, s_lo_source = s_witness
