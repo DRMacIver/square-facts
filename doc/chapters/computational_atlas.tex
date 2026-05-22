@@ -374,6 +374,12 @@ outside the routine closure because it is a construction source: it imports new
 lower bounds from the current persisted \(\Nmax\) lower bounds before the
 ordinary consistency pass propagates them.
 
+Another opt-in updater applies the separated-sum construction,
+Proposition~\ref{prop:n-separated-sum}.  On the \(0.01\)-grid the separating
+gap is rounded upward to \(\lceil100\sqrt2\rceil=142\).  The script performs a
+small max-plus convolution along rows and columns of the current \(\Nmax\)
+lower table, iterating until this construction adds no further lower bounds.
+
 \section{Certified witnesses and subset boxes}
 
 The atlas also reads saved numerical witnesses.  A witness is a list

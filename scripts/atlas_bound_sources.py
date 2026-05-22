@@ -18,6 +18,8 @@ from functools import cache
 from math import isqrt
 from pathlib import Path
 
+import numpy as np
+
 from bounds_atlas import AtlasRow
 
 
@@ -99,6 +101,17 @@ def ceil_sqrt(value: int) -> int:
     return root + 1
 
 
+def sqrt2_margin_units(scale: int) -> int:
+    """Return ceil(scale * sqrt(2))."""
+
+    value = scale
+    while value * value < 2 * scale * scale:
+        value += 1
+    while value > 0 and (value - 1) * (value - 1) >= 2 * scale * scale:
+        value -= 1
+    return value
+
+
 def one_sided_boundary_margin_units(scale: int) -> int:
     """Return ceil(scale * (1 + sqrt(2)) / 2)."""
 
@@ -157,6 +170,72 @@ def read_n_one_sided_boundary_lowers(
         for j in range(size):
             if lower[i][j] > original[i][j]:
                 updates[(i, j)] = (lower[i][j], source[i][j])
+    return updates
+
+
+def read_n_separated_sum_lowers(
+    config: BoundSourceConfig,
+    existing: dict[tuple[int, int], AtlasRow],
+) -> dict[tuple[int, int], tuple[int, str]]:
+    """Build lower bounds by joining N packings with a sqrt(2) gap."""
+
+    size = config.max_index + 1
+    margin = sqrt2_margin_units(config.scale)
+    lower = np.zeros((size, size), dtype=np.int16)
+    original = np.zeros((size, size), dtype=np.int16)
+    source = [[""] * size for _ in range(size)]
+
+    for i in range(size):
+        for j in range(size):
+            row = existing.get((i, j))
+            if row is not None:
+                lower[i, j] = original[i, j] = row.lower
+
+    for _ in range(size):
+        pass_updates = 0
+        for height in range(size):
+            values = lower[:, height]
+            for split in range(size - margin):
+                limit = size - margin - split
+                candidate = values[split] + values[:limit]
+                target = lower[split + margin : split + margin + limit, height]
+                mask = candidate > target
+                if not mask.any():
+                    continue
+                offsets = np.nonzero(mask)[0]
+                target[mask] = candidate[mask]
+                pass_updates += int(mask.sum())
+                for offset in offsets:
+                    source[split + margin + int(offset)][
+                        height
+                    ] = f"n_separated_sum_x:margin={margin},split={split}"
+
+        for width in range(size):
+            values = lower[width, :]
+            for split in range(size - margin):
+                limit = size - margin - split
+                candidate = values[split] + values[:limit]
+                target = lower[width, split + margin : split + margin + limit]
+                mask = candidate > target
+                if not mask.any():
+                    continue
+                offsets = np.nonzero(mask)[0]
+                target[mask] = candidate[mask]
+                pass_updates += int(mask.sum())
+                for offset in offsets:
+                    source[width][
+                        split + margin + int(offset)
+                    ] = f"n_separated_sum_y:margin={margin},split={split}"
+
+        if pass_updates == 0:
+            break
+    else:
+        raise SystemExit("separated N lower construction did not converge")
+
+    updates: dict[tuple[int, int], tuple[int, str]] = {}
+    changed = np.argwhere(lower > original)
+    for i, j in changed:
+        updates[(int(i), int(j))] = (int(lower[i, j]), source[int(i)][int(j)])
     return updates
 
 

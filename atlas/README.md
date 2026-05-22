@@ -21,8 +21,8 @@ It does not import certificates or witnesses, recompute formula bounds, scan
 literature inputs, run SAT/search/certification tools, or rerun lattice or
 cover searches.  Use the explicit opt-in targets such as `make atlas-sources`,
 `make atlas-direct`, `make atlas-rotated-witnesses`, `make atlas-n-boundary`,
-or `make atlas-enrich` to merge those non-closure bounds before running the
-closure pass.
+`make atlas-n-separated`, or `make atlas-enrich` to merge those non-closure
+bounds before running the closure pass.
 
 The closure rules are symmetry, monotonicity, center subadditivity, contained
 superadditivity, and the documented `N_max`/`S_max` comparison rules.  In

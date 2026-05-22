@@ -58,6 +58,7 @@ make atlas  # pure consistency propagation for atlas/bounds.csv and atlas/s_boun
 make atlas-sources  # import committed certificates/witnesses, then propagate
 make atlas-rotated-witnesses  # import rotated projection boxes from N witnesses, then propagate
 make atlas-n-boundary  # import one-sided boundary-row N lower bounds, then propagate
+make atlas-n-separated  # import sqrt(2)-separated N sum lower bounds, then propagate
 make atlas-direct  # one-off cheap direct theorem/formula bounds, then propagate
 make atlas-enrich  # one-off expensive direct bound families, then propagate
 make sat-impossible  # targeted SAT abstraction for one hard upper-bound cell

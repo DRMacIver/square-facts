@@ -149,6 +149,32 @@ in \(\rect{a}{b}\), and the translated packing remains internally
 interior-disjoint.  This gives the claimed lower bound.
 \end{proof}
 
+\begin{proposition}[\(\sqrt2\)-separated sum]\label{prop:n-separated-sum}
+For all \(a,b,c\geq0\),
+\[
+  \Nmax(a+c+\sqrt2,b)\geq \Nmax(a,b)+\Nmax(c,b).
+\]
+The same conclusion holds with the two coordinates interchanged.
+\end{proposition}
+
+\begin{proof}
+Take packings counted by \(\Nmax(a,b)\) and \(\Nmax(c,b)\).  Translate the
+second packing horizontally by \(a+\sqrt2\).  The two center rectangles are
+then contained in
+\[
+  [0,a]\times[0,b],
+  \qquad
+  [a+\sqrt2,a+\sqrt2+c]\times[0,b].
+\]
+Every rotated unit square has horizontal half-width at most \(\sqrt2/2\),
+because it is contained in its circumdisk of radius \(\sqrt2/2\).  Thus every
+square from the left packing lies, horizontally, no farther right than
+\(a+\sqrt2/2\), while every square from the translated right packing lies no
+farther left than the same vertical line.  Their interiors are therefore
+disjoint from each other.  Internal disjointness inside the two original
+packings is unchanged by translation.
+\end{proof}
+
 \begin{figure}[htbp]
 \centering
 \begin{minipage}{0.58\textwidth}
