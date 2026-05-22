@@ -127,6 +127,17 @@ def one_sided_boundary_margin_units(scale: int) -> int:
     return value
 
 
+def boundary_stack_clearance_units(scale: int) -> int:
+    """Return ceil(scale * (sqrt(2) - 1) / 2)."""
+
+    value = 0
+    while (2 * value + scale) ** 2 < 2 * scale * scale:
+        value += 1
+    while value > 0 and (2 * (value - 1) + scale) ** 2 >= 2 * scale * scale:
+        value -= 1
+    return value
+
+
 def read_n_one_sided_boundary_lowers(
     config: BoundSourceConfig,
     existing: dict[tuple[int, int], AtlasRow],
@@ -164,6 +175,61 @@ def read_n_one_sided_boundary_lowers(
                 if candidate > lower[i][j]:
                     lower[i][j] = candidate
                     source[i][j] = f"one_sided_boundary_x:margin={margin}"
+
+    updates: dict[tuple[int, int], tuple[int, str]] = {}
+    for i in range(size):
+        for j in range(size):
+            if lower[i][j] > original[i][j]:
+                updates[(i, j)] = (lower[i][j], source[i][j])
+    return updates
+
+
+def read_n_boundary_stack_lowers(
+    config: BoundSourceConfig,
+    existing: dict[tuple[int, int], AtlasRow],
+) -> dict[tuple[int, int], tuple[int, str]]:
+    """Build lower bounds from several boundary rows plus a shifted N packing.
+
+    A stack of r axis-aligned unit-square rows centered at heights
+    0, ..., r-1 occupies the half-plane y <= r - 1/2.  Any arbitrary unit
+    square shifted above r + (sqrt(2)-1)/2 has its circumdisk above that line,
+    so only one clearance term is needed no matter how many boundary rows are
+    used.
+    """
+
+    size = config.max_index + 1
+    clearance = boundary_stack_clearance_units(config.scale)
+    lower = [[0] * size for _ in range(size)]
+    original = [[0] * size for _ in range(size)]
+    source = [[""] * size for _ in range(size)]
+
+    for i in range(size):
+        for j in range(size):
+            row = existing.get((i, j))
+            if row is not None:
+                lower[i][j] = original[i][j] = row.lower
+
+    max_rows = config.max_index // config.scale
+    for i in range(size):
+        horizontal_count = i // config.scale + 1
+        for j in range(size):
+            vertical_count = j // config.scale + 1
+            for rows in range(1, max_rows + 1):
+                margin = rows * config.scale + clearance
+                if j >= margin:
+                    candidate = rows * horizontal_count + lower[i][j - margin]
+                    if candidate > lower[i][j]:
+                        lower[i][j] = candidate
+                        source[i][j] = (
+                            f"n_boundary_stack_y:rows={rows},clearance={clearance}"
+                        )
+                if i >= margin:
+                    candidate = rows * vertical_count + lower[i - margin][j]
+                    if candidate > lower[i][j]:
+                        lower[i][j] = candidate
+                        source[i][j] = (
+                            f"n_boundary_stack_x:rows={rows},clearance={clearance}"
+                        )
 
     updates: dict[tuple[int, int], tuple[int, str]] = {}
     for i in range(size):

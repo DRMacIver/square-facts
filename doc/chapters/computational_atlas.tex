@@ -374,6 +374,17 @@ outside the routine closure because it is a construction source: it imports new
 lower bounds from the current persisted \(\Nmax\) lower bounds before the
 ordinary consistency pass propagates them.
 
+The stacked variant, Proposition~\ref{prop:stacked-boundary-lift}, is handled
+by a separate opt-in updater.  On the \(0.01\)-grid the extra clearance above a
+stack of boundary rows is rounded upward to
+\[
+  \left\lceil 100\cdot\frac{\sqrt2-1}{2}\right\rceil=21.
+\]
+Thus \(r\) rows consume \(100r+21\) grid units before the shifted residual
+\(\Nmax\) packing starts.  This is stronger than applying the one-sided lift
+\(r\) times, because only the final arbitrary packing needs the circumradius
+clearance.
+
 Another opt-in updater applies the separated-sum construction,
 Proposition~\ref{prop:n-separated-sum}.  On the \(0.01\)-grid the separating
 gap is rounded upward to \(\lceil100\sqrt2\rceil=142\).  The script performs a

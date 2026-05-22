@@ -140,6 +140,12 @@ grid as the first concrete target.
     - One-sided boundary-strip constructions of the form "axis-aligned
       boundary rows plus a contained packing in the remaining shifted strip"
       are also dominated by the existing lower-bound sources.
+    - A stacked boundary-row construction using an arbitrary shifted
+      `N_max` packing is now implemented separately as
+      `make atlas-n-boundary-stack`.  With clearance
+      `ceil(100 (sqrt(2)-1)/2) = 21`, it improves 5,958 `N_max` lower bounds
+      on the current atlas, mostly by reducing larger gaps in tall/wide
+      rectangles; it does not yet resolve any cells by itself.
     - A `1/sqrt(2)` boundary-collar upper bound, with the inner centers
       bounded by `S_max(a,b)` and the collar bounded by thin `N_max` strips,
       gives no current upper-bound improvement.

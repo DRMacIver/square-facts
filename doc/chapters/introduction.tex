@@ -149,6 +149,41 @@ in \(\rect{a}{b}\), and the translated packing remains internally
 interior-disjoint.  This gives the claimed lower bound.
 \end{proof}
 
+\begin{proposition}[Stacked boundary lift]\label{prop:stacked-boundary-lift}
+Let
+\[
+  \eta=\frac{\sqrt2-1}{2}.
+\]
+If \(r\) is a positive integer and \(b\geq r+\eta\), then
+\[
+  \Nmax(a,b)
+  \geq
+  r(\floor a+1)+\Nmax(a,b-r-\eta).
+\]
+The same conclusion holds with the two coordinates interchanged.
+\end{proposition}
+
+\begin{proof}
+Place \(r\) rows of axis-parallel unit squares with centers
+\[
+  (k,\ell),
+  \qquad
+  0\leq k\leq\floor a,\quad 0\leq\ell<r.
+\]
+These \(r(\floor a+1)\) boundary-row squares have disjoint interiors and lie
+at height at most \(r-1/2\).
+
+Now take any packing counted by \(\Nmax(a,b-r-\eta)\), and translate all its
+centers upward by \(r+\eta\).  Since every unit square lies inside its
+circumdisk of radius \(\sqrt2/2\), every translated square lies at height at
+least
+\[
+  r+\eta-\frac{\sqrt2}{2}=r-\frac12.
+\]
+Thus the translated packing is interior-disjoint from the boundary-row stack.
+The centers still lie in \(\rect{a}{b}\), giving the stated lower bound.
+\end{proof}
+
 \begin{proposition}[\(\sqrt2\)-separated sum]\label{prop:n-separated-sum}
 For all \(a,b,c\geq0\),
 \[

@@ -23,6 +23,7 @@ from atlas_bound_sources import (
     contained_grid_lower,
     contained_upper_bound,
     initial_lower_bound,
+    read_n_boundary_stack_lowers,
     read_n_one_sided_boundary_lowers,
     read_n_separated_sum_lowers,
     read_certified_lowers,
@@ -108,6 +109,11 @@ def parser() -> argparse.ArgumentParser:
         help="derive N_max lower bounds from one-sided boundary rows and shifted N packings",
     )
     argument_parser.add_argument(
+        "--n-boundary-stack-lowers",
+        action="store_true",
+        help="derive N_max lower bounds from stacked boundary rows and shifted N packings",
+    )
+    argument_parser.add_argument(
         "--n-separated-sum-lowers",
         action="store_true",
         help="derive N_max lower bounds by joining N packings with a sqrt(2) gap",
@@ -173,13 +179,15 @@ def main() -> None:
         or args.source_bounds
         or args.rotated_witness_lowers
         or args.n_boundary_lowers
+        or args.n_boundary_stack_lowers
         or args.n_separated_sum_lowers
         or args.bound_families
     ):
         raise SystemExit(
             "choose at least one of --direct-lowers, --direct-bounds, "
             "--source-bounds, --rotated-witness-lowers, --n-boundary-lowers, "
-            "--n-separated-sum-lowers, or --bound-families"
+            "--n-boundary-stack-lowers, --n-separated-sum-lowers, or "
+            "--bound-families"
         )
     config = make_config(args)
     n_existing = read_existing_atlas(config.atlas_path)
@@ -194,6 +202,7 @@ def main() -> None:
     certified_lowers = {}
     rotated_witness_lowers = {}
     n_boundary_lowers = {}
+    n_boundary_stack_lowers = {}
     n_separated_sum_lowers = {}
     sat_uppers = {}
     shifted_s_threshold_n_uppers = {}
@@ -216,6 +225,8 @@ def main() -> None:
         rotated_witness_lowers = read_rotated_witness_subset_lowers(config)
     if args.n_boundary_lowers:
         n_boundary_lowers = read_n_one_sided_boundary_lowers(config, n_existing)
+    if args.n_boundary_stack_lowers:
+        n_boundary_stack_lowers = read_n_boundary_stack_lowers(config, n_existing)
     if args.n_separated_sum_lowers:
         n_separated_sum_lowers = read_n_separated_sum_lowers(config, n_existing)
 
@@ -264,6 +275,7 @@ def main() -> None:
                 certified_lowers,
                 rotated_witness_lowers,
                 n_boundary_lowers,
+                n_boundary_stack_lowers,
                 n_separated_sum_lowers,
             ):
                 certified = source_lower.get(key)
