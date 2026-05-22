@@ -227,6 +227,21 @@ grid as the first concrete target.
       `(p,sqrt(1-p^2))` gives `p=w/3` and height `sqrt(9-w^2)`.  A proof has to
       justify why arbitrary orientations cannot beat this shared-orientation
       zigzag.
+    - The Rust orientation checker now has `--position-branch-weight`, which is
+      useful for these narrow-cell survivors.  With weight `1`, the fine saved
+      survivor `build/sat/0p21x2p99-n4-grid0p01.json` certifies infeasible in
+      `5217` nodes instead of `27499`.
+    - Passing that branch weight through `sat_impossible.py` lets the `0.01`
+      CEGAR workbench cut many orientation-infeasible survivors quickly:
+      `--orientation-cell-cuts --orientation-cell-position-branch-weight 1
+      --no-center-search --max-iterations 200` cut `58` survivors in about
+      `80s`.  It then stopped at a harder survivor with cells approximately
+      `(0.015,0.005)`, `(0.005,1.005)`, `(0.205,1.985)`,
+      `(0.195,2.985)`.  A larger standalone interval check on this survivor
+      did not return quickly.  This survivor isolates the likely missing local
+      lemma: a square in a very tight vertical contact and a very tight diagonal
+      contact has incompatible orientation requirements when the strip width is
+      only `0.21`.
 
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected

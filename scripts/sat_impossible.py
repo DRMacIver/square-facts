@@ -1040,6 +1040,7 @@ def check_orientation_cell_feasibility(
     checker: str,
     max_nodes: int,
     max_depth: int,
+    position_branch_weight: float,
 ) -> OrientationCellCheck:
     if max_nodes <= 0:
         raise SystemExit("--orientation-cell-max-nodes must be positive")
@@ -1063,6 +1064,8 @@ def check_orientation_cell_feasibility(
                 str(max_nodes),
                 "--max-depth",
                 str(max_depth),
+                "--position-branch-weight",
+                str(position_branch_weight),
             ],
             check=False,
             text=True,
@@ -2044,6 +2047,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "orientation_checker": args.orientation_checker,
             "orientation_cell_max_nodes": args.orientation_cell_max_nodes,
             "orientation_cell_max_depth": args.orientation_cell_max_depth,
+            "orientation_cell_position_branch_weight": args.orientation_cell_position_branch_weight,
             "center_search": args.center_search,
             "atlas_path": str(args.atlas_path),
             "atlas_sha256": atlas_sha256,
@@ -2180,6 +2184,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         args.orientation_checker,
                         args.orientation_cell_max_nodes,
                         args.orientation_cell_max_depth,
+                        args.orientation_cell_position_branch_weight,
                     )
                     last_orientation_cell_check = orientation_check
                     if orientation_check.status == "infeasible":
@@ -2283,6 +2288,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "orientation_checker": args.orientation_checker,
             "orientation_cell_max_nodes": args.orientation_cell_max_nodes,
             "orientation_cell_max_depth": args.orientation_cell_max_depth,
+            "orientation_cell_position_branch_weight": args.orientation_cell_position_branch_weight,
             "center_search": args.center_search,
             "center_search_starts": args.center_search_starts,
             "center_search_tolerance": args.center_search_tolerance,
@@ -2610,6 +2616,15 @@ def main() -> None:
         type=int,
         default=80,
         help="branch depth limit for each orientation cell check",
+    )
+    parser.add_argument(
+        "--orientation-cell-position-branch-weight",
+        type=float,
+        default=10.0,
+        help=(
+            "position interval weight passed to check-cell-packing when "
+            "--orientation-cell-cuts is enabled"
+        ),
     )
     parser.add_argument(
         "--center-search",

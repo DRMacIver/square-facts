@@ -22,6 +22,9 @@ struct Args {
 
     #[arg(long, default_value_t = 3)]
     axis_assignment_limit: usize,
+
+    #[arg(long, default_value_t = 10.0)]
+    position_branch_weight: f64,
 }
 
 #[derive(Debug, Deserialize)]
@@ -281,12 +284,16 @@ fn width(square: SquareBox, axis: usize) -> f64 {
     }
 }
 
-fn choose_branch(search_box: &SearchBox) -> Option<(usize, usize)> {
+fn choose_branch(search_box: &SearchBox, position_branch_weight: f64) -> Option<(usize, usize)> {
     let mut best: Option<(f64, usize, usize)> = None;
     for (index, square) in search_box.squares.iter().copied().enumerate() {
         for axis in 0..3 {
             let width = width(square, axis);
-            let normalized = if axis == 2 { width } else { 10.0 * width };
+            let normalized = if axis == 2 {
+                width
+            } else {
+                position_branch_weight * width
+            };
             if normalized <= 0.0 {
                 continue;
             }
@@ -361,6 +368,7 @@ fn search_implicit(
     initial: SearchBox,
     max_nodes: usize,
     max_depth: usize,
+    position_branch_weight: f64,
 ) -> Result<(SearchStatus, usize, usize, usize)> {
     let mut stack = vec![initial];
     let mut nodes = 0usize;
@@ -382,14 +390,19 @@ fn search_implicit(
             BoxStatus::Infeasible => continue,
             BoxStatus::Feasible => {
                 feasible_leaves += 1;
-                return Ok((SearchStatus::Feasible, nodes, unknown_leaves, feasible_leaves));
+                return Ok((
+                    SearchStatus::Feasible,
+                    nodes,
+                    unknown_leaves,
+                    feasible_leaves,
+                ));
             }
             BoxStatus::Unknown => {
                 if search_box.depth >= max_depth {
                     unknown_leaves += 1;
                     continue;
                 }
-                let Some((index, axis)) = choose_branch(&search_box) else {
+                let Some((index, axis)) = choose_branch(&search_box, position_branch_weight) else {
                     unknown_leaves += 1;
                     continue;
                 };
@@ -404,9 +417,19 @@ fn search_implicit(
     }
 
     if unknown_leaves == 0 {
-        Ok((SearchStatus::Infeasible, nodes, unknown_leaves, feasible_leaves))
+        Ok((
+            SearchStatus::Infeasible,
+            nodes,
+            unknown_leaves,
+            feasible_leaves,
+        ))
     } else {
-        Ok((SearchStatus::UnknownDepth, nodes, unknown_leaves, feasible_leaves))
+        Ok((
+            SearchStatus::UnknownDepth,
+            nodes,
+            unknown_leaves,
+            feasible_leaves,
+        ))
     }
 }
 
@@ -416,6 +439,7 @@ fn search_axis_assignment(
     assignment: &[usize],
     max_nodes: usize,
     max_depth: usize,
+    position_branch_weight: f64,
     nodes: &mut usize,
 ) -> Result<(SearchStatus, usize, usize)> {
     let mut stack = vec![initial.clone()];
@@ -443,7 +467,7 @@ fn search_axis_assignment(
                     unknown_leaves += 1;
                     continue;
                 }
-                let Some((index, axis)) = choose_branch(&search_box) else {
+                let Some((index, axis)) = choose_branch(&search_box, position_branch_weight) else {
                     unknown_leaves += 1;
                     continue;
                 };
@@ -468,6 +492,7 @@ fn search_axis_assignments(
     initial: SearchBox,
     max_nodes: usize,
     max_depth: usize,
+    position_branch_weight: f64,
 ) -> Result<(SearchStatus, usize, usize, usize, usize, usize)> {
     let square_count = initial.squares.len();
     let pairs: Vec<_> = (0..square_count)
@@ -492,6 +517,7 @@ fn search_axis_assignments(
             &assignment,
             max_nodes,
             max_depth,
+            position_branch_weight,
             &mut nodes,
         )? {
             (SearchStatus::Feasible, assignment_unknown, assignment_feasible) => {
@@ -554,6 +580,9 @@ fn search_axis_assignments(
 
 fn run() -> Result<()> {
     let args = Args::parse();
+    if !args.position_branch_weight.is_finite() || args.position_branch_weight <= 0.0 {
+        bail!("--position-branch-weight must be positive and finite");
+    }
     let initial = SearchBox {
         squares: read_input(&args.input)?,
         depth: 0,
@@ -561,7 +590,12 @@ fn run() -> Result<()> {
     let use_axis_assignments = initial.squares.len() <= args.axis_assignment_limit;
     if use_axis_assignments {
         let (status, nodes, unknown_leaves, feasible_leaves, assignments, unknown_assignments) =
-            search_axis_assignments(initial, args.max_nodes, args.max_depth)?;
+            search_axis_assignments(
+                initial,
+                args.max_nodes,
+                args.max_depth,
+                args.position_branch_weight,
+            )?;
         match status {
             SearchStatus::Feasible => println!(
                 "feasible: nodes={nodes}, unknown_leaves={unknown_leaves}, feasible_leaves={feasible_leaves}, assignments={assignments}, unknown_assignments={unknown_assignments}, mode=axis_assignments"
@@ -577,8 +611,12 @@ fn run() -> Result<()> {
             ),
         }
     } else {
-        let (status, nodes, unknown_leaves, feasible_leaves) =
-            search_implicit(initial, args.max_nodes, args.max_depth)?;
+        let (status, nodes, unknown_leaves, feasible_leaves) = search_implicit(
+            initial,
+            args.max_nodes,
+            args.max_depth,
+            args.position_branch_weight,
+        )?;
         match status {
             SearchStatus::Feasible => println!(
                 "feasible: nodes={nodes}, unknown_leaves={unknown_leaves}, feasible_leaves={feasible_leaves}, mode=implicit"
