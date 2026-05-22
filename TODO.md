@@ -141,23 +141,46 @@ grid as the first concrete target.
       four side-midpoint cells; use it to investigate whether the remaining
       obstruction is genuinely orientation-theoretic or whether an actual
       eight-square packing exists nearby.
-16. Develop the unavoidable-set certificate workflow for `S_max` upper bounds.
-    The `certify-unavoidable` tool imports the Friedman corner lemma and has an
-    interval-subdivision fallback for strict candidates.  The
-    `greedy-unavoidable` workbench has already found the first certified
-    two-point rectangular certificates near the `S_max <= 2` frontier.  It now
-    also has a deletion-greedy mode that starts from a dense random hitting set
-    and removes sampled-redundant points; early tests suggest that this is
-    useful for recovering thin rectangular obstructions but weak for square-like
-    targets unless good anchor points are supplied.  The newer
-    `cegar-unavoidable` workbench searches finite hitting-set certificates
-    from sampled danger squares and point candidates generated from square
-    overlap geometry; early tests certify the known `2x2` singleton and recover
-    the existing two-point thin-rectangle certificates much more reliably than
-    the deletion-only search.  Next useful steps are to run that CEGAR search
-    more systematically over unresolved cells, encode Friedman's triangle and
-    side-strip local tests as a separate proof-template checker, and certify
-    the published `s(5)` and `s(8)` point sets from the literature review.
+16. Park unavoidable-set search for now, but keep the workflow available for
+    later proof mining.  Current state:
+
+    - `certify-unavoidable` imports the Friedman corner lemma and has an
+      interval-subdivision fallback for strict candidates.  It also accepts
+      `--failure-out`, which records the first unresolved interval box when the
+      checker exhausts its node or depth budget.  These failure artifacts are
+      diagnostic only, not counterexamples.
+    - `greedy-unavoidable` has constructive `center`, `random`, and `cover`
+      modes, plus a deletion-greedy mode that starts from a dense random hitting
+      set and removes sampled-redundant points.  This recovers some thin
+      rectangular obstructions but is weak for square-like targets unless good
+      anchor points are supplied.
+    - `cegar-unavoidable` searches finite hitting-set certificates from sampled
+      danger squares and point candidates generated from square centers,
+      vertices, random interior points, and pairwise edge intersections.  It
+      reliably certifies the known `2x2` singleton and recovers the existing
+      two-point thin-rectangle certificates near the `S_max <= 2` frontier.
+    - None of these naive or semi-naive searches has yet produced a new
+      atlas-improving unavoidable certificate.  In particular, a targeted `2x3`
+      run found sampled three- and four-point candidates, but the interval
+      certifier did not accept them; the recorded failures looked like
+      sharp-boundary/dependency problems rather than clean uncovered midpoint
+      squares.
+
+    Better future directions:
+
+    - Implement a Friedman-style proof-template checker using the corner,
+      short-triangle, and side-strip lemmas from the literature review.  This is
+      more likely to produce generalizable human proofs than more random point
+      search.
+    - Make the interval certifier stronger near sharp boundaries, e.g. by
+      splitting in coordinates adapted to square edges, adding boundary-aware
+      margin tests, or producing a genuinely uncovered feasible square when a
+      box is unresolved.
+    - Treat promising CEGAR outputs as proof-mining prompts: inspect the
+      point-set geometry, then try to cover the center-configuration domain by
+      certified triangles, strips, and corner regions.
+    - Certify the published `s(5)` and `s(8)` unavoidable sets from the
+      literature review before investing much more in automated discovery.
 
 ## Verification Commands
 
