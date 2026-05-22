@@ -43,7 +43,7 @@ SAT_ARGS ?= --a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box --out $(BUILD_DIR
 CELL_CHECK_ARGS ?= $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 export PDFLATEX
 
-.PHONY: all pdf doc literature-sources python-env figures atlas atlas-sources atlas-lowers atlas-direct atlas-enrich sat-impossible check-cell-packing rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable cegar-unavoidable random-search-campaign witness lean check clean
+.PHONY: all pdf doc literature-sources python-env figures atlas atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses sat-impossible check-cell-packing rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable cegar-unavoidable random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -93,6 +93,17 @@ atlas-sources:
 		--atlas-path $(ATLAS_FILE) --s-atlas-path $(S_ATLAS_FILE) \
 		--cert-dir $(CERT_DIR) --s-cert-dir $(S_CERT_DIR) \
 		--source-bounds
+	$(MAKE) atlas
+
+atlas-rotated-witnesses:
+	@if [ ! -x "$(PYTHON)" ]; then \
+		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
+		exit 1; \
+	fi
+	$(PYTHON) scripts/update_atlas_bounds.py \
+		--atlas-path $(ATLAS_FILE) --s-atlas-path $(S_ATLAS_FILE) \
+		--cert-dir $(CERT_DIR) \
+		--rotated-witness-lowers
 	$(MAKE) atlas
 
 atlas-lowers:

@@ -23,6 +23,23 @@ from bounds_atlas import AtlasRow
 
 MAX_SHEARED_GRID_ROWS = 12
 MAX_SHEARED_GRID_COLUMNS = 12
+ROTATED_WITNESS_DIRECTIONS = (
+    (1, 20),
+    (1, 10),
+    (1, 5),
+    (1, 4),
+    (1, 3),
+    (1, 2),
+    (2, 3),
+    (1, 1),
+    (3, 2),
+    (2, 1),
+    (3, 1),
+    (4, 1),
+    (5, 1),
+    (10, 1),
+    (20, 1),
+)
 
 
 @dataclass(frozen=True)
@@ -638,6 +655,29 @@ def ceil_scaled(value: Decimal, scale: int) -> int:
     return int((value * scale).to_integral_value(rounding=ROUND_CEILING))
 
 
+def ceil_scaled_projection_span(span: Decimal, norm_square: int, scale: int) -> int:
+    """Return ceil(scale * span / sqrt(norm_square)) for a nonnegative span."""
+
+    if span < 0:
+        raise ValueError("projection span must be nonnegative")
+    if span == 0:
+        return 0
+
+    scaled = span * Decimal(scale)
+    estimate = int(
+        (scaled / Decimal(norm_square).sqrt()).to_integral_value(
+            rounding=ROUND_CEILING
+        )
+    )
+    while Decimal(estimate * estimate * norm_square) < scaled * scaled:
+        estimate += 1
+    while estimate > 0 and Decimal((estimate - 1) * (estimate - 1) * norm_square) >= (
+        scaled * scaled
+    ):
+        estimate -= 1
+    return estimate
+
+
 def add_witness_subset_lowers(
     certified: dict[tuple[int, int], tuple[int, str]],
     certificate_path: Path,
@@ -685,6 +725,61 @@ def add_witness_subset_lowers(
                     )
 
 
+def add_rotated_witness_subset_lowers(
+    certified: dict[tuple[int, int], tuple[int, str]],
+    certificate_path: Path,
+    certificate: dict[str, object],
+    config: BoundSourceConfig,
+) -> None:
+    witness_path = Path(str(certificate["witness"]))
+    if not witness_path.exists():
+        raise SystemExit(f"certified witness is missing: {witness_path}")
+
+    with witness_path.open() as file:
+        witness = json.load(file, parse_float=Decimal)
+
+    points = [
+        (decimal_value(square["x"]), decimal_value(square["y"]))
+        for square in witness["squares"]
+    ]
+    if len(points) < 2:
+        return
+
+    for p, q in ROTATED_WITNESS_DIRECTIONS:
+        norm_square = p * p + q * q
+        projected = [(p * x + q * y, -q * x + p * y) for x, y in points]
+        xs = sorted({x for x, _ in projected})
+        source = f"rotated_witness_subset:{certificate_path.name}:dir={p},{q}"
+
+        for left in xs:
+            for right in xs:
+                if right < left:
+                    continue
+                width_index = ceil_scaled_projection_span(
+                    right - left, norm_square, config.scale
+                )
+                if width_index > config.max_index:
+                    continue
+                y_values = sorted(y for x, y in projected if left <= x <= right)
+                for bottom_index, bottom in enumerate(y_values):
+                    for top_index, top in enumerate(
+                        y_values[bottom_index:], start=bottom_index
+                    ):
+                        height_index = ceil_scaled_projection_span(
+                            top - bottom, norm_square, config.scale
+                        )
+                        if height_index > config.max_index:
+                            continue
+                        count = top_index - bottom_index + 1
+                        if count == 0:
+                            continue
+                        for key in {
+                            (width_index, height_index),
+                            (height_index, width_index),
+                        }:
+                            add_certified_lower(certified, key, count, source)
+
+
 def read_certified_lowers(config: BoundSourceConfig) -> dict[tuple[int, int], tuple[int, str]]:
     certified: dict[tuple[int, int], tuple[int, str]] = {}
     if not config.cert_dir.exists():
@@ -705,6 +800,25 @@ def read_certified_lowers(config: BoundSourceConfig) -> dict[tuple[int, int], tu
         for key in {(a_index, b_index), (b_index, a_index)}:
             add_certified_lower(certified, key, n, source)
         add_witness_subset_lowers(certified, path, certificate, config)
+
+    return certified
+
+
+def read_rotated_witness_subset_lowers(
+    config: BoundSourceConfig,
+) -> dict[tuple[int, int], tuple[int, str]]:
+    certified: dict[tuple[int, int], tuple[int, str]] = {}
+    if not config.cert_dir.exists():
+        return certified
+
+    for path in sorted(config.cert_dir.glob("*.json")):
+        with path.open() as file:
+            certificate = json.load(file)
+        if not certificate.get("valid"):
+            continue
+        if int(certificate["scale"]) != config.scale:
+            continue
+        add_rotated_witness_subset_lowers(certified, path, certificate, config)
 
     return certified
 

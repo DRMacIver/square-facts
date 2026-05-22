@@ -1,0 +1,613 @@
+{
+  "a": "2.47",
+  "atlas_path": "atlas/bounds.csv",
+  "atlas_sha256": "296608b097b295176925e76e5e566fbe959a1f1d02a900b79be944aafe3deba8",
+  "b": "1.98",
+  "cegar_iterations": 5,
+  "center_search": true,
+  "center_search_starts": 4,
+  "center_search_tolerance": 1e-09,
+  "certificate_kind": "sat_unsat_run_v1",
+  "columns": 25,
+  "corner_center_subdivisions": 1,
+  "corner_grid": "0",
+  "corner_grid_floor": 0.05,
+  "corner_local_search_starts": 2,
+  "corner_local_search_tolerance": 1e-09,
+  "corner_sat_cuts": false,
+  "corner_sat_max_corner_cells_per_center": 5000,
+  "corner_sat_max_pair_checks": 5000000,
+  "corner_sat_minimize": true,
+  "cut_mode": "box",
+  "distance_squeeze_cuts": true,
+  "edge_constraints": [
+    "bottom: U(247,188)=9 < 10",
+    "top: U(247,190)=9 < 10"
+  ],
+  "edge_strips": true,
+  "elapsed_seconds": 7.4493134170770645,
+  "exactly_clauses": 19600,
+  "grid": "0.10",
+  "interval_center_cuts": true,
+  "interval_center_max_nodes": 50000,
+  "interval_center_resolution_depth": 8,
+  "last_distance_squeeze_violations": [
+    {
+      "axis": "x",
+      "lower": {
+        "anchor": "0",
+        "axis": "x",
+        "description": "x >= 0 + sqrt(24/25)",
+        "root_square": "24/25",
+        "sense": "lower",
+        "source": 1
+      },
+      "pivot": 35,
+      "subset": [
+        1,
+        35,
+        167
+      ],
+      "upper": {
+        "anchor": "17/10",
+        "axis": "x",
+        "description": "x <= 17/10 - sqrt(16/25)",
+        "root_square": "16/25",
+        "sense": "upper",
+        "source": 167
+      }
+    },
+    {
+      "axis": "x",
+      "lower": {
+        "anchor": "9/10",
+        "axis": "x",
+        "description": "x >= 9/10 + sqrt(16/25)",
+        "root_square": "16/25",
+        "sense": "lower",
+        "source": 35
+      },
+      "pivot": 167,
+      "subset": [
+        24,
+        35,
+        167
+      ],
+      "upper": {
+        "anchor": "12/5",
+        "axis": "x",
+        "description": "x <= 12/5 - sqrt(51/100)",
+        "root_square": "51/100",
+        "sense": "upper",
+        "source": 24
+      }
+    },
+    {
+      "axis": "x",
+      "lower": {
+        "anchor": "9/10",
+        "axis": "x",
+        "description": "x >= 9/10 + sqrt(16/25)",
+        "root_square": "16/25",
+        "sense": "lower",
+        "source": 35
+      },
+      "pivot": 167,
+      "subset": [
+        35,
+        167,
+        275
+      ],
+      "upper": {
+        "anchor": "247/100",
+        "axis": "x",
+        "description": "x <= 247/100 - sqrt(3/4)",
+        "root_square": "3/4",
+        "sense": "upper",
+        "source": 275
+      }
+    },
+    {
+      "axis": "x",
+      "lower": {
+        "anchor": "9/10",
+        "axis": "x",
+        "description": "x >= 9/10 + sqrt(16/25)",
+        "root_square": "16/25",
+        "sense": "lower",
+        "source": 285
+      },
+      "pivot": 167,
+      "subset": [
+        24,
+        167,
+        285
+      ],
+      "upper": {
+        "anchor": "12/5",
+        "axis": "x",
+        "description": "x <= 12/5 - sqrt(51/100)",
+        "root_square": "51/100",
+        "sense": "upper",
+        "source": 24
+      }
+    },
+    {
+      "axis": "x",
+      "lower": {
+        "anchor": "9/10",
+        "axis": "x",
+        "description": "x >= 9/10 + sqrt(16/25)",
+        "root_square": "16/25",
+        "sense": "lower",
+        "source": 285
+      },
+      "pivot": 167,
+      "subset": [
+        167,
+        275,
+        285
+      ],
+      "upper": {
+        "anchor": "247/100",
+        "axis": "x",
+        "description": "x <= 247/100 - sqrt(3/4)",
+        "root_square": "3/4",
+        "sense": "upper",
+        "source": 275
+      }
+    },
+    {
+      "axis": "y",
+      "lower": {
+        "anchor": "1/10",
+        "axis": "y",
+        "description": "y >= 1/10 + sqrt(9/25)",
+        "root_square": "9/25",
+        "sense": "lower",
+        "source": 35
+      },
+      "pivot": 167,
+      "subset": [
+        35,
+        167,
+        285
+      ],
+      "upper": {
+        "anchor": "6/5",
+        "axis": "y",
+        "description": "y <= 6/5 - sqrt(9/25)",
+        "root_square": "9/25",
+        "sense": "upper",
+        "source": 285
+      }
+    },
+    {
+      "axis": "y",
+      "lower": {
+        "anchor": "3/5",
+        "axis": "y",
+        "description": "y >= 3/5 + sqrt(2431/10000)",
+        "root_square": "2431/10000",
+        "sense": "lower",
+        "source": 167
+      },
+      "pivot": 275,
+      "subset": [
+        167,
+        275,
+        498
+      ],
+      "upper": {
+        "anchor": "99/50",
+        "axis": "y",
+        "description": "y <= 99/50 - sqrt(9271/10000)",
+        "root_square": "9271/10000",
+        "sense": "upper",
+        "source": 498
+      }
+    },
+    {
+      "axis": "x",
+      "lower": {
+        "anchor": "0",
+        "axis": "x",
+        "description": "x >= 0 + sqrt(91/100)",
+        "root_square": "91/100",
+        "sense": "lower",
+        "source": 226
+      },
+      "pivot": 285,
+      "subset": [
+        167,
+        226,
+        285
+      ],
+      "upper": {
+        "anchor": "17/10",
+        "axis": "x",
+        "description": "x <= 17/10 - sqrt(16/25)",
+        "root_square": "16/25",
+        "sense": "upper",
+        "source": 167
+      }
+    },
+    {
+      "axis": "x",
+      "lower": {
+        "anchor": "0",
+        "axis": "x",
+        "description": "x >= 0 + sqrt(91/100)",
+        "root_square": "91/100",
+        "sense": "lower",
+        "source": 226
+      },
+      "pivot": 285,
+      "subset": [
+        226,
+        285,
+        489
+      ],
+      "upper": {
+        "anchor": "7/5",
+        "axis": "x",
+        "description": "x <= 7/5 - sqrt(141/625)",
+        "root_square": "141/625",
+        "sense": "upper",
+        "source": 489
+      }
+    },
+    {
+      "axis": "y",
+      "lower": {
+        "anchor": "3/5",
+        "axis": "y",
+        "description": "y >= 3/5 + sqrt(9/25)",
+        "root_square": "9/25",
+        "sense": "lower",
+        "source": 167
+      },
+      "pivot": 285,
+      "subset": [
+        167,
+        285,
+        489
+      ],
+      "upper": {
+        "anchor": "99/50",
+        "axis": "y",
+        "description": "y <= 99/50 - sqrt(3/4)",
+        "root_square": "3/4",
+        "sense": "upper",
+        "source": 489
+      }
+    },
+    {
+      "axis": "x",
+      "lower": {
+        "anchor": "9/10",
+        "axis": "x",
+        "description": "x >= 9/10 + sqrt(141/625)",
+        "root_square": "141/625",
+        "sense": "lower",
+        "source": 285
+      },
+      "pivot": 489,
+      "subset": [
+        285,
+        489,
+        498
+      ],
+      "upper": {
+        "anchor": "23/10",
+        "axis": "x",
+        "description": "x <= 23/10 - sqrt(621/625)",
+        "root_square": "621/625",
+        "sense": "upper",
+        "source": 498
+      }
+    },
+    {
+      "axis": "x",
+      "lower": {
+        "anchor": "13/10",
+        "axis": "x",
+        "description": "x >= 13/10 + sqrt(621/625)",
+        "root_square": "621/625",
+        "sense": "lower",
+        "source": 489
+      },
+      "pivot": 498,
+      "subset": [
+        275,
+        489,
+        498
+      ],
+      "upper": {
+        "anchor": "247/100",
+        "axis": "x",
+        "description": "x <= 247/100 - sqrt(99/2500)",
+        "root_square": "99/2500",
+        "sense": "upper",
+        "source": 275
+      }
+    }
+  ],
+  "last_ordered_chain_violations": [
+    {
+      "available_span": 1.1,
+      "excess": 0.09999999999999964,
+      "required_span": 1.1999999999999997,
+      "subset": [
+        35,
+        167,
+        285
+      ]
+    },
+    {
+      "available_span": 1.0,
+      "excess": 0.09305172142484186,
+      "required_span": 1.0930517214248419,
+      "subset": [
+        35,
+        167,
+        275
+      ]
+    },
+    {
+      "available_span": 1.38,
+      "excess": 0.08602540378443857,
+      "required_span": 1.4660254037844385,
+      "subset": [
+        167,
+        285,
+        489
+      ]
+    },
+    {
+      "available_span": 1.38,
+      "excess": 0.07591204359000425,
+      "required_span": 1.4559120435900041,
+      "subset": [
+        167,
+        275,
+        498
+      ]
+    }
+  ],
+  "last_rotated_box_violations": [
+    {
+      "axis_interval": [
+        0,
+        580
+      ],
+      "direction": [
+        3,
+        1
+      ],
+      "height_index": 38,
+      "overage": 1,
+      "perp_interval": [
+        -70,
+        50
+      ],
+      "subset": [
+        1,
+        35,
+        167
+      ],
+      "upper": 2,
+      "width_index": 184
+    },
+    {
+      "axis_interval": [
+        380,
+        604
+      ],
+      "direction": [
+        2,
+        1
+      ],
+      "height_index": 99,
+      "overage": 1,
+      "perp_interval": [
+        -240,
+        -20
+      ],
+      "subset": [
+        24,
+        167,
+        275
+      ],
+      "upper": 2,
+      "width_index": 101
+    },
+    {
+      "axis_interval": [
+        -30,
+        1200
+      ],
+      "direction": [
+        5,
+        -4
+      ],
+      "height_index": 19,
+      "overage": 1,
+      "perp_interval": [
+        910,
+        1030
+      ],
+      "subset": [
+        24,
+        167,
+        285
+      ],
+      "upper": 2,
+      "width_index": 193
+    },
+    {
+      "axis_interval": [
+        480,
+        1565
+      ],
+      "direction": [
+        5,
+        3
+      ],
+      "height_index": 21,
+      "overage": 1,
+      "perp_interval": [
+        -250,
+        -130
+      ],
+      "subset": [
+        35,
+        167,
+        275
+      ],
+      "upper": 2,
+      "width_index": 187
+    },
+    {
+      "axis_interval": [
+        0,
+        500
+      ],
+      "direction": [
+        4,
+        -3
+      ],
+      "height_index": 96,
+      "overage": 1,
+      "perp_interval": [
+        310,
+        790
+      ],
+      "subset": [
+        35,
+        167,
+        285
+      ],
+      "upper": 2,
+      "width_index": 100
+    }
+  ],
+  "last_triple_area_violations": [
+    {
+      "max_area": "929/2000",
+      "max_pair_distance_squared": [
+        "113/100",
+        "12389/10000",
+        "10069/10000"
+      ],
+      "subset": [
+        24,
+        167,
+        275
+      ]
+    },
+    {
+      "max_area": "11/25",
+      "max_pair_distance_squared": [
+        "1",
+        "61/50",
+        "1"
+      ],
+      "subset": [
+        35,
+        167,
+        285
+      ]
+    }
+  ],
+  "last_violations": [
+    {
+      "height_index": 198,
+      "overage": 1,
+      "subset": [
+        1,
+        226,
+        477
+      ],
+      "upper": 2,
+      "width_index": 20
+    },
+    {
+      "height_index": 110,
+      "overage": 1,
+      "subset": [
+        24,
+        167,
+        275
+      ],
+      "upper": 2,
+      "width_index": 87
+    },
+    {
+      "height_index": 110,
+      "overage": 1,
+      "subset": [
+        35,
+        167,
+        285
+      ],
+      "upper": 2,
+      "width_index": 80
+    },
+    {
+      "height_index": 60,
+      "overage": 1,
+      "subset": [
+        167,
+        275,
+        285
+      ],
+      "upper": 2,
+      "width_index": 157
+    }
+  ],
+  "lazy_atlas_cuts": 11282,
+  "lazy_corner_sat_cuts": 0,
+  "lazy_cuts": 81486,
+  "lazy_distance_squeeze_cuts": 45,
+  "lazy_geometric_cuts": 63323,
+  "lazy_interval_center_cuts": 0,
+  "lazy_ordered_chain_cuts": 63259,
+  "lazy_orientation_box_cuts": 0,
+  "lazy_orientation_cell_cuts": 0,
+  "lazy_rotated_box_cuts": 6881,
+  "lazy_triple_area_cuts": 19,
+  "max_iterations": 60,
+  "max_pair_clauses": 5000000,
+  "n": 10,
+  "ordered_chain_batch_cuts": true,
+  "ordered_chain_batch_max_clauses": 200000,
+  "ordered_chain_batch_radius": -1,
+  "ordered_chain_cuts": true,
+  "ordered_chain_max_violations": 32,
+  "ordered_chain_tolerance": 1e-12,
+  "orientation_box_cuts": false,
+  "orientation_box_max_depth": 150,
+  "orientation_box_max_nodes": 300000,
+  "orientation_cell_cuts": false,
+  "orientation_cell_max_depth": 80,
+  "orientation_cell_max_nodes": 500000,
+  "orientation_cell_position_branch_weight": 10.0,
+  "orientation_cell_translate_cuts": false,
+  "orientation_checker": "target/release/check-cell-packing",
+  "pairwise_clauses": 40491,
+  "rotated_box_cuts": true,
+  "rotated_box_direction_max": 6,
+  "rows": 20,
+  "solver": "glucose3",
+  "solver_stats": {
+    "conflicts": 196270,
+    "decisions": 569917,
+    "propagations": 94819225,
+    "restarts": 978
+  },
+  "status": "unsat",
+  "target_upper_bound": 9,
+  "triple_area_cuts": true,
+  "variables": 500
+}

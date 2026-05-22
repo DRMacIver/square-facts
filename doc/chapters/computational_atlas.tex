@@ -277,6 +277,15 @@ right, bottom, and top strips.  These edge-strip clauses are therefore just
 instances of Proposition~\ref{prop:sat-cell-obstruction} plus monotonicity and
 translation.
 
+The atlas-box clauses need not be axis-parallel in the original coordinates.
+If selected cells are contained in a rectangle after a common rigid rotation of
+the coordinate system, then rotating any realized packing by the same angle
+would give a packing in an axis-parallel rectangle with the corresponding
+projection spans.  Thus an upper bound for that projected rectangle also gives
+a sound lazy cardinality cut.  The implementation tests a finite list of
+primitive integer directions and rounds the projection spans upward before
+querying the atlas.
+
 Another useful lazy cut is a finite, model-specific version of the ordered
 strip obstruction.
 
@@ -389,6 +398,20 @@ On the \(0.01\)-grid the script rounds \(w(S)\) and \(h(S)\) upward before
 updating the lower bound, which preserves the implication.  It is enough to
 consider subset boxes whose sides pass through witness center coordinates,
 since every axis-parallel bounding box of a finite subset has that form.
+
+There is a slightly richer one-off variant.  A certified packing remains
+certified after applying a common rigid rotation to every center and every
+square.  Thus, for any unit vector \(u\) and its perpendicular \(v\), the
+projection spans
+\[
+  \max_{i\in S} p_i\cdot u-\min_{i\in S}p_i\cdot u,
+  \qquad
+  \max_{i\in S} p_i\cdot v-\min_{i\in S}p_i\cdot v
+\]
+also define a valid center rectangle for the subset \(S\).  The
+\texttt{atlas-rotated-witnesses} update uses a small fixed list of rational
+directions for \(u\), rounds the two projection spans upward, and records any
+new lower bounds before the ordinary consistency closure.
 
 The same certificate format is also used for contained-square witnesses for
 \(\Smax\), with one extra interval check.  In contained mode the certifier

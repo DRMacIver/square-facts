@@ -56,6 +56,7 @@ make all    # checks Lean and builds the PDF and Rust tools
 make check  # also scans Lean files for sorry/admit/axiom placeholders
 make atlas  # pure consistency propagation for atlas/bounds.csv and atlas/s_bounds.csv
 make atlas-sources  # import committed certificates/witnesses, then propagate
+make atlas-rotated-witnesses  # import rotated projection boxes from N witnesses, then propagate
 make atlas-direct  # one-off cheap direct theorem/formula bounds, then propagate
 make atlas-enrich  # one-off expensive direct bound families, then propagate
 make sat-impossible  # targeted SAT abstraction for one hard upper-bound cell
