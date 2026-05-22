@@ -1,0 +1,193 @@
+{
+  "a": "1.99",
+  "atlas_path": "atlas/bounds.csv",
+  "atlas_sha256": "7490ea44e5d6252265d563f34c3818e11eaeac5affb81f20c5e40e62df45020f",
+  "b": "1.99",
+  "cegar_iterations": 41,
+  "center_search": true,
+  "center_search_result": {
+    "centers": [
+      {
+        "x": 0.004427861174997154,
+        "y": 1.7254334346829425e-19
+      },
+      {
+        "x": 1.99,
+        "y": 0.0
+      },
+      {
+        "x": 1.0,
+        "y": 0.15
+      },
+      {
+        "x": 0.3343554103877386,
+        "y": 0.9999074194891462
+      },
+      {
+        "x": 1.6507026561634235,
+        "y": 1.0002820912175374
+      },
+      {
+        "x": 0.9974868919779859,
+        "y": 1.85
+      },
+      {
+        "x": 0.001335642480464802,
+        "y": 1.989882222929353
+      },
+      {
+        "x": 1.99,
+        "y": 1.9898806200766703
+      }
+    ],
+    "message": "Optimization terminated successfully",
+    "min_margin": 0.0025999999999999357,
+    "starts": 1,
+    "status": "feasible"
+  },
+  "center_search_starts": 4,
+  "center_search_tolerance": 1e-09,
+  "columns": 40,
+  "cut_mode": "box",
+  "distance_squeeze_cuts": true,
+  "edge_constraints": [],
+  "edge_strips": true,
+  "elapsed_seconds": 27.14306995901279,
+  "exactly_clauses": 50944,
+  "grid": "0.05",
+  "interval_center_cuts": true,
+  "interval_center_max_nodes": 50000,
+  "interval_center_resolution_depth": 8,
+  "lazy_atlas_cuts": 122333,
+  "lazy_cuts": 122501,
+  "lazy_distance_squeeze_cuts": 69,
+  "lazy_geometric_cuts": 168,
+  "lazy_interval_center_cuts": 0,
+  "lazy_orientation_cell_cuts": 0,
+  "lazy_triple_area_cuts": 99,
+  "max_iterations": 1000,
+  "max_pair_clauses": 5000000,
+  "n": 8,
+  "orientation_cell_cuts": false,
+  "orientation_cell_max_depth": 80,
+  "orientation_cell_max_nodes": 500000,
+  "orientation_checker": "target/release/check-cell-packing",
+  "pairwise_clauses": 558602,
+  "rows": 40,
+  "selected_cells": [
+    {
+      "ix": 0,
+      "iy": 0,
+      "var": 1,
+      "x_interval": [
+        "0",
+        "1/20"
+      ],
+      "y_interval": [
+        "0",
+        "1/20"
+      ]
+    },
+    {
+      "ix": 39,
+      "iy": 0,
+      "var": 40,
+      "x_interval": [
+        "39/20",
+        "199/100"
+      ],
+      "y_interval": [
+        "0",
+        "1/20"
+      ]
+    },
+    {
+      "ix": 20,
+      "iy": 2,
+      "var": 101,
+      "x_interval": [
+        "1",
+        "21/20"
+      ],
+      "y_interval": [
+        "1/10",
+        "3/20"
+      ]
+    },
+    {
+      "ix": 6,
+      "iy": 19,
+      "var": 767,
+      "x_interval": [
+        "3/10",
+        "7/20"
+      ],
+      "y_interval": [
+        "19/20",
+        "1"
+      ]
+    },
+    {
+      "ix": 33,
+      "iy": 20,
+      "var": 834,
+      "x_interval": [
+        "33/20",
+        "17/10"
+      ],
+      "y_interval": [
+        "1",
+        "21/20"
+      ]
+    },
+    {
+      "ix": 19,
+      "iy": 37,
+      "var": 1500,
+      "x_interval": [
+        "19/20",
+        "1"
+      ],
+      "y_interval": [
+        "37/20",
+        "19/10"
+      ]
+    },
+    {
+      "ix": 0,
+      "iy": 39,
+      "var": 1561,
+      "x_interval": [
+        "0",
+        "1/20"
+      ],
+      "y_interval": [
+        "39/20",
+        "199/100"
+      ]
+    },
+    {
+      "ix": 39,
+      "iy": 39,
+      "var": 1600,
+      "x_interval": [
+        "39/20",
+        "199/100"
+      ],
+      "y_interval": [
+        "39/20",
+        "199/100"
+      ]
+    }
+  ],
+  "solver": "glucose3",
+  "solver_stats": {
+    "conflicts": 366925,
+    "decisions": 2248811,
+    "propagations": 428622091,
+    "restarts": 2054
+  },
+  "status": "sat",
+  "triple_area_cuts": true,
+  "variables": 1600
+}

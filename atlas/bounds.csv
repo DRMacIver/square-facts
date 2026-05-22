@@ -95386,7 +95386,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.90,1.94,190,194,6,7,1,monotone_lower,monotone_upper
 1.90,1.95,190,195,6,7,1,monotone_lower,monotone_upper
 1.90,1.96,190,196,6,7,1,monotone_lower,monotone_upper
-1.90,1.97,190,197,6,8,2,monotone_lower,center_bound
+1.90,1.97,190,197,6,7,1,monotone_lower,sat_certificate:1p90x1p97-n8-grid0p05.json
 1.90,1.98,190,198,6,8,2,monotone_lower,center_bound
 1.90,1.99,190,199,6,8,2,monotone_lower,center_bound
 1.90,2.00,190,200,6,8,2,axis_grid,center_bound
@@ -98886,7 +98886,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.97,1.87,197,187,6,7,1,witness_subset:3.95x4.86-n22-tight.cert.json,monotone_upper
 1.97,1.88,197,188,6,7,1,monotone_lower,monotone_upper
 1.97,1.89,197,189,6,7,1,monotone_lower,monotone_upper
-1.97,1.90,197,190,6,8,2,monotone_lower,center_bound
+1.97,1.90,197,190,6,7,1,monotone_lower,"symmetry:190,197"
 1.97,1.91,197,191,6,8,2,monotone_lower,center_bound
 1.97,1.92,197,192,6,8,2,witness_subset:3.95x4.86-n22-tight.cert.json,center_bound
 1.97,1.93,197,193,6,8,2,monotone_lower,center_bound

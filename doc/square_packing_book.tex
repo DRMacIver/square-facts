@@ -1467,6 +1467,60 @@ other side by one grid step either changes nothing, or leaves at most one
 center in the new top strip and pushes all other centers down by
 \(\sqrt{1-w^2}\).
 
+\section{Targeted SAT obstructions}
+
+For selected hard cells the project also uses a finite SAT abstraction.  This
+is not part of the routine atlas closure: an UNSAT run is saved as a certificate
+input and then read by the atlas as a trusted upper-bound source.  The
+mathematical rule behind such a certificate is as follows.
+
+\begin{proposition}[Soundness of the SAT cell obstruction]
+\label{prop:sat-cell-obstruction}
+Let \(\rect{a}{b}\) be partitioned into finitely many closed axis-parallel
+cells, each of diameter \(<1\).  Form a SAT instance with one variable \(X_C\)
+for each cell \(C\), with the following sound clauses:
+\begin{enumerate}
+\item exactly \(n\) cell variables are true;
+\item if every point of \(C\) is within distance \(<1\) of every point of
+  \(D\), add \(\neg X_C\vee\neg X_D\);
+\item if an atlas upper bound gives \(\Nmax(u,v)\leq m\), and a collection of
+  cells is contained in some \(u\times v\) rectangle, require at most \(m\) of
+  those cell variables to be true;
+\item any additional clause which excludes only cell selections already ruled
+  out by a proved geometric obstruction.
+\end{enumerate}
+If this SAT instance is unsatisfiable, then \(\Nmax(a,b)<n\).
+\end{proposition}
+
+\begin{proof}
+Suppose, towards a contradiction, that there is an admissible packing of \(n\)
+unit squares with centers in \(\rect{a}{b}\).  Assign to each center one cell
+which contains it.  Since every cell has diameter \(<1\), no two centers can be
+assigned to the same cell: two centers in one cell would be at distance \(<1\),
+contradicting Lemma~\ref{lem:center-distance}.  Thus the packing determines
+exactly \(n\) true cell variables.
+
+The pairwise clauses are satisfied because two centers lying in a forbidden
+pair of cells would again be at distance \(<1\).  The atlas-box clauses are
+satisfied because any centers in the specified cell collection lie in the
+corresponding \(u\times v\) rectangle, which contains at most \(m\) centers by
+the cited upper bound.  The final class of clauses is sound by its defining
+geometric obstruction.  Therefore every real packing would give a satisfying
+assignment.  If the SAT instance is UNSAT, no such packing exists.
+\end{proof}
+
+The SAT workbench also has a minimality shortcut, used only when justified by
+the current atlas.  For example, if
+\[
+  \Nmax(a-\varepsilon,b)<n,
+\]
+then an \(n\)-center packing in \(\rect{a}{b}\) must have a center in the left
+vertical strip of width \(\varepsilon\).  Otherwise all centers would lie in a
+translate of \(\rect{a-\varepsilon}{b}\).  The same argument applies to the
+right, bottom, and top strips.  These edge-strip clauses are therefore just
+instances of Proposition~\ref{prop:sat-cell-obstruction} plus monotonicity and
+translation.
+
 The initial lower bounds include the axis-parallel integer grid, the diagonal
 chain construction, the three-square sheared-L and side-midpoint constructions,
 the alternating \(45^\circ\) chain of

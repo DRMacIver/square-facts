@@ -131,6 +131,16 @@ grid as the first concrete target.
     cells and failed geometric alternatives to see whether the obstruction has
     a short hand proof or a parameterized generalization that would be more
     valuable than the isolated certificate.
+    Current concrete targets:
+    - `sat/certificates/1p90x1p97-n8-grid0p05.json` proves the SAT abstraction
+      for `N_max(1.90,1.97) <= 7`; mine its atlas, area, and distance-squeeze
+      cuts for a possible hand proof of the low end of the `6..8` strip near
+      `(2,2)`.
+    - `sat/survivors/1p99x1p99-n8-grid0p05.json` is the corresponding
+      center-feasible survivor near `1.99 x 1.99`, with four corner cells and
+      four side-midpoint cells; use it to investigate whether the remaining
+      obstruction is genuinely orientation-theoretic or whether an actual
+      eight-square packing exists nearby.
 
 ## Verification Commands
 
