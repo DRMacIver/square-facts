@@ -158,7 +158,19 @@ grid as the first concrete target.
     certificates.  The next lexicographically first gap after this update is
     `0.21 x 2.99`, with `3 <= N_max <= 4`.  This is extremely close to the
     offset chord-strip inequality, so it is a good next target for either a
-    sharper chord estimate or a real construction.
+    sharper chord estimate or a real construction.  Initial probes did not
+    find a construction: `packing-search --a 0.21 --b 2.99 --n 4 --seconds 30`
+    reached only a near miss with maximum overlap about `0.00116`, and a
+    custom SLSQP refinement reached about `0.000878`.  The persisted SAT/corner
+    survivor is `sat/survivors/0p21x2p99-n4-grid0p03-corner.json`; its center
+    model is feasible, but the corner local search still reports
+    `status=not_found`.  A direct orientation interval check with
+    `check-cell-packing --max-nodes 1000000 --max-depth 100` was still running
+    after about a minute and was stopped.  The near misses all have a common
+    orientation close to `asin(0.21 / 3)`, suggesting the true threshold may be
+    the alternating-chain value `sqrt(9 - 0.21^2) = 2.992640...`; a proof would
+    need to capture the orientation conflict between consecutive near-unit
+    separations, not just the endpoint-line chord lengths.
 
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected
