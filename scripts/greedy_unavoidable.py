@@ -5,6 +5,15 @@ This is an exploratory workbench.  It does not certify the generated point
 sets; it only tries to find random contained unit squares avoiding the current
 point set.  A run that stops is a candidate for the separate
 `certify-unavoidable` tool or for hand proof mining.
+
+There are two families of heuristic here:
+
+* ``center``, ``random``, and ``cover`` construct a set by repeatedly finding a
+  sampled square not hit by the current points, then adding a point in it.
+* ``delete`` samples many points up front, checks that they hit a large fixed
+  pool of sampled squares, then greedily deletes redundant points from a random
+  order.  This is a sampled proxy for deletion using an exact unavoidability
+  oracle.
 """
 
 from __future__ import annotations
@@ -44,6 +53,10 @@ class TrialResult:
     atlas_upper: int | None
     strict_a_index: int
     strict_b_index: int
+    initial_points: int = 0
+    initial_attempts: int = 0
+    removal_checks: int = 0
+    removed_points: int = 0
 
 
 def strict_below_index(value: float, scale: int) -> int:
@@ -117,6 +130,27 @@ def contains_any_point(squares: np.ndarray, points: np.ndarray) -> np.ndarray:
     across = -dx * s + dy * c
     inside = (np.abs(along) <= 0.5) & (np.abs(across) <= 0.5)
     return np.any(inside, axis=1)
+
+
+def count_uncovered_samples(
+    a: float,
+    b: float,
+    points: np.ndarray,
+    rng: np.random.Generator,
+    sample_size: int,
+    batches: int,
+    stop_on_first: bool = False,
+) -> int:
+    total = 0
+    for _ in range(batches):
+        squares = sample_squares(a, b, sample_size, rng)
+        if squares.size == 0:
+            continue
+        uncovered = int((~contains_any_point(squares, points)).sum())
+        total += uncovered
+        if stop_on_first and uncovered:
+            break
+    return total
 
 
 def point_in_squares(squares: np.ndarray, point: np.ndarray) -> np.ndarray:
@@ -254,6 +288,156 @@ def run_trial(
     )
 
 
+def random_points(
+    a: float, b: float, count: int, rng: np.random.Generator
+) -> np.ndarray:
+    return np.column_stack([rng.random(count) * a, rng.random(count) * b])
+
+
+def anchor_points(a: float, b: float, grid_size: int) -> np.ndarray:
+    if grid_size <= 0:
+        return np.empty((0, 2), dtype=np.float64)
+    xs = np.linspace(a / (grid_size + 1), a * grid_size / (grid_size + 1), grid_size)
+    ys = np.linspace(b / (grid_size + 1), b * grid_size / (grid_size + 1), grid_size)
+    return np.array([(x, y) for x in xs for y in ys], dtype=np.float64)
+
+
+def point_coverage_matrix(squares: np.ndarray, points: np.ndarray) -> np.ndarray:
+    if squares.size == 0:
+        return np.ones((points.shape[0], 0), dtype=bool)
+    return np.vstack([point_in_squares(squares, point) for point in points])
+
+
+def delete_initial_point_count(
+    a: float, b: float, args: argparse.Namespace
+) -> int:
+    if args.delete_initial_points > 0:
+        return args.delete_initial_points
+    return max(1, math.ceil(args.delete_density * a * b))
+
+
+def run_delete_trial(
+    a: float,
+    b: float,
+    trial: int,
+    seed: int,
+    atlas_bounds: tuple[int, int] | None,
+    strict_indices: tuple[int, int],
+    args: argparse.Namespace,
+) -> TrialResult:
+    rng = np.random.default_rng(seed)
+    initial_count = delete_initial_point_count(a, b, args)
+    attempts = 0
+    best_points = np.empty((0, 2), dtype=np.float64)
+    best_uncovered = math.inf
+    hit_pool = np.empty((0, 3), dtype=np.float64)
+    anchors = anchor_points(a, b, args.delete_anchor_grid)
+    anchor_count = anchors.shape[0]
+
+    for attempts in range(1, args.delete_initial_attempts + 1):
+        hit_pool = sample_squares(a, b, args.delete_square_samples, rng)
+        random = random_points(a, b, initial_count, rng)
+        points = np.vstack([anchors, random]) if anchors.size else random
+        coverage = point_coverage_matrix(hit_pool, points)
+        uncovered = int((coverage.sum(axis=0) == 0).sum())
+        if uncovered < best_uncovered:
+            best_uncovered = uncovered
+            best_points = points
+        if uncovered == 0:
+            break
+        if attempts % args.delete_growth_attempts == 0:
+            initial_count = min(
+                args.delete_max_initial_points,
+                max(initial_count + 1, math.ceil(initial_count * args.delete_growth)),
+            )
+    else:
+        final_uncovered = count_uncovered_samples(
+            a,
+            b,
+            best_points,
+            rng,
+            args.final_probe,
+            args.final_probe_batches,
+        )
+        atlas_lower, atlas_upper = (
+            atlas_bounds if atlas_bounds is not None else (None, None)
+        )
+        return TrialResult(
+            a=a,
+            b=b,
+            mode="delete",
+            trial=trial,
+            seed=seed,
+            stopped=False,
+            points=best_points,
+            steps=best_points.shape[0],
+            final_uncovered=final_uncovered,
+            atlas_lower=atlas_lower,
+            atlas_upper=atlas_upper,
+            strict_a_index=strict_indices[0],
+            strict_b_index=strict_indices[1],
+            initial_points=best_points.shape[0],
+            initial_attempts=attempts,
+        )
+
+    points = points.copy()
+    coverage = coverage.astype(bool, copy=False)
+    cover_counts = coverage.sum(axis=0).astype(np.int32, copy=False)
+    keep = np.ones(points.shape[0], dtype=bool)
+    removal_checks = 0
+    removed_points = 0
+
+    if args.delete_anchor_last and anchor_count:
+        random_indices = np.arange(anchor_count, points.shape[0])
+        anchor_indices = np.arange(anchor_count)
+        order = np.concatenate(
+            [rng.permutation(random_indices), rng.permutation(anchor_indices)]
+        )
+    else:
+        order = rng.permutation(points.shape[0])
+
+    for index in order:
+        if not keep[index]:
+            continue
+        covered_by_point = coverage[index]
+        removal_checks += 1
+        if np.all(cover_counts[covered_by_point] >= 2):
+            keep[index] = False
+            cover_counts[covered_by_point] -= 1
+            removed_points += 1
+
+    points = points[keep]
+    final_uncovered = count_uncovered_samples(
+        a,
+        b,
+        points,
+        rng,
+        args.final_probe,
+        args.final_probe_batches,
+    )
+    stopped = final_uncovered == 0
+    atlas_lower, atlas_upper = atlas_bounds if atlas_bounds is not None else (None, None)
+    return TrialResult(
+        a=a,
+        b=b,
+        mode="delete",
+        trial=trial,
+        seed=seed,
+        stopped=stopped,
+        points=points,
+        steps=points.shape[0],
+        final_uncovered=final_uncovered,
+        atlas_lower=atlas_lower,
+        atlas_upper=atlas_upper,
+        strict_a_index=strict_indices[0],
+        strict_b_index=strict_indices[1],
+        initial_points=points.shape[0] + removed_points,
+        initial_attempts=attempts,
+        removal_checks=removal_checks,
+        removed_points=removed_points,
+    )
+
+
 def parse_rect(text: str) -> tuple[float, float]:
     if "x" in text:
         left, right = text.split("x", 1)
@@ -282,6 +466,10 @@ def result_row(result: TrialResult) -> dict[str, object]:
         "atlas_lower": "" if result.atlas_lower is None else result.atlas_lower,
         "atlas_upper": "" if result.atlas_upper is None else result.atlas_upper,
         "upper_improvement_if_certified": improvement,
+        "initial_points": result.initial_points,
+        "initial_attempts": result.initial_attempts,
+        "removal_checks": result.removal_checks,
+        "removed_points": result.removed_points,
     }
 
 
@@ -332,9 +520,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--mode",
-        choices=["center", "random", "cover", "all"],
+        choices=["center", "random", "cover", "delete", "all", "construct"],
         default="cover",
-        help="where to place the new unavoidable point inside a found square",
+        help=(
+            "heuristic to run: center/random/cover construct points; delete "
+            "starts dense and removes redundant points; all runs every mode"
+        ),
     )
     parser.add_argument("--trials", type=int, default=20)
     parser.add_argument("--max-points", type=int, default=40)
@@ -343,6 +534,30 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--final-probe", type=int, default=100_000)
     parser.add_argument("--final-probe-batches", type=int, default=1)
     parser.add_argument("--point-candidates", type=int, default=200)
+    parser.add_argument(
+        "--delete-initial-points",
+        type=int,
+        default=0,
+        help="initial random point count for delete mode; 0 uses delete-density",
+    )
+    parser.add_argument("--delete-density", type=float, default=12.0)
+    parser.add_argument(
+        "--delete-anchor-grid",
+        type=int,
+        default=1,
+        help="include this interior grid of deterministic anchor points in delete mode; 1 adds the center",
+    )
+    parser.add_argument(
+        "--delete-anchor-last",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="try deleting random points before deterministic anchors",
+    )
+    parser.add_argument("--delete-square-samples", type=int, default=100_000)
+    parser.add_argument("--delete-initial-attempts", type=int, default=12)
+    parser.add_argument("--delete-growth", type=float, default=1.4)
+    parser.add_argument("--delete-growth-attempts", type=int, default=3)
+    parser.add_argument("--delete-max-initial-points", type=int, default=1_000)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--scale", type=int, default=100)
     parser.add_argument("--s-atlas-path", type=Path, default=Path("atlas/s_bounds.csv"))
@@ -358,7 +573,12 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     rects = args.rect if args.rect else list(DEFAULT_RECTS)
-    modes = ["center", "random", "cover"] if args.mode == "all" else [args.mode]
+    if args.mode == "all":
+        modes = ["center", "random", "cover", "delete"]
+    elif args.mode == "construct":
+        modes = ["center", "random", "cover"]
+    else:
+        modes = [args.mode]
     s_atlas = read_s_atlas(args.s_atlas_path)
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -372,9 +592,14 @@ def main() -> None:
         for mode in modes:
             for trial in range(args.trials):
                 seed = args.seed + 1_000_003 * trial + 10_007 * len(results)
-                result = run_trial(
-                    a, b, mode, trial, seed, atlas_bounds, strict_indices, args
-                )
+                if mode == "delete":
+                    result = run_delete_trial(
+                        a, b, trial, seed, atlas_bounds, strict_indices, args
+                    )
+                else:
+                    result = run_trial(
+                        a, b, mode, trial, seed, atlas_bounds, strict_indices, args
+                    )
                 results.append(result)
 
     summary_path = args.out_dir / "summary.csv"

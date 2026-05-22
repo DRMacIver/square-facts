@@ -145,10 +145,14 @@ grid as the first concrete target.
     The `certify-unavoidable` tool imports the Friedman corner lemma and has an
     interval-subdivision fallback for strict candidates.  The
     `greedy-unavoidable` workbench has already found the first certified
-    two-point rectangular certificates near the `S_max <= 2` frontier.  Next
-    useful steps are to run that search more systematically over unresolved
-    cells, encode Friedman's triangle and side-strip local tests, and certify
-    the published `s(5)` and `s(8)` point sets from the literature review.
+    two-point rectangular certificates near the `S_max <= 2` frontier.  It now
+    also has a deletion-greedy mode that starts from a dense random hitting set
+    and removes sampled-redundant points; early tests suggest that this is
+    useful for recovering thin rectangular obstructions but weak for square-like
+    targets unless good anchor points are supplied.  Next useful steps are to
+    run that search more systematically over unresolved cells, encode
+    Friedman's triangle and side-strip local tests, and certify the published
+    `s(5)` and `s(8)` point sets from the literature review.
 
 ## Verification Commands
 

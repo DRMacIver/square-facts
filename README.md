@@ -144,6 +144,11 @@ The `greedy-unavoidable` target runs a randomized workbench for finding
 candidate unavoidable point sets.  Its outputs go under
 `build/greedy_unavoidable/`; treat them as proof-mining candidates until they
 are separately checked by `certify-unavoidable`.
+The workbench has two search families.  The `center`, `random`, and `cover`
+modes build a set by repeatedly sampling an uncovered square and adding a point
+to it.  The `delete` mode starts with a dense random set, optionally augmented
+by a small deterministic anchor grid, and greedily deletes points while a fixed
+large sample of contained unit squares is still hit.
 
 The `sat-impossible` target runs a deliberately targeted SAT abstraction for
 one rectangle and one target cardinality.  It is meant as an impossibility
