@@ -113,6 +113,12 @@ grid as the first concrete target.
     only certified numerical witnesses; a useful next step is to extract a
     clean parameterized construction or proof explaining the feasible
     width-height tradeoff.
+    The Kingbird 11-square packing is now certified as an open contained
+    witness at `3.88 x 3.88`, with first rectangular variants at
+    `3.87 x 3.91` and `3.91 x 3.85`.  These improve the `S_max` atlas but do
+    not yet affect `N_max`: the current gap-7 boundary route would need an
+    11-square contained witness closer to the `3.6 x 3.9` or `3.7 x 3.8`
+    range.
 14. Improve the orientation-aware SAT cuts.  The optional
     `--orientation-cell-cuts` path can now certify that a center-feasible SAT
     cell model cannot be realized by actual rotated unit squares, but it is

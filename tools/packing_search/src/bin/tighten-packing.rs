@@ -13,7 +13,7 @@ const OVERLAP_TOLERANCE: f64 = 1.0e-9;
 #[derive(Parser, Debug)]
 #[command(
     version,
-    about = "Tighten a saved square-packing witness by shrinking its center rectangle"
+    about = "Tighten a saved square-packing witness by shrinking its enclosing rectangle"
 )]
 struct Args {
     witness: PathBuf,
@@ -35,6 +35,15 @@ struct Args {
 
     #[arg(long, value_enum, default_value_t = TightenObjective::Area)]
     objective: TightenObjective,
+
+    #[arg(long)]
+    contained: bool,
+
+    #[arg(long)]
+    max_a: Option<f64>,
+
+    #[arg(long)]
+    max_b: Option<f64>,
 }
 
 #[derive(Clone, Copy, Debug, ValueEnum)]
@@ -88,6 +97,12 @@ struct Arrangement {
 }
 
 #[derive(Clone, Copy, Debug)]
+enum DimensionMode {
+    Centers,
+    ContainedSquares,
+}
+
+#[derive(Clone, Copy, Debug)]
 struct Dimensions {
     raw_width: f64,
     raw_height: f64,
@@ -110,6 +125,12 @@ fn validate_args(args: &Args) -> Result<()> {
     }
     if args.scale <= 0 {
         bail!("--scale must be positive");
+    }
+    if args.max_a.is_some_and(|value| value < 0.0) {
+        bail!("--max-a must be nonnegative");
+    }
+    if args.max_b.is_some_and(|value| value < 0.0) {
+        bail!("--max-b must be nonnegative");
     }
     Ok(())
 }
@@ -199,11 +220,69 @@ fn bounding_box(squares: &[Square]) -> (f64, f64, f64, f64) {
     (min_x, max_x, min_y, max_y)
 }
 
-fn normalize_to_origin(squares: &mut [Square]) {
-    let (min_x, _, min_y, _) = bounding_box(squares);
+fn square_bounding_box(square: Square) -> (f64, f64, f64, f64) {
+    let axes = square.axes();
+    let mut min_x = f64::INFINITY;
+    let mut max_x = f64::NEG_INFINITY;
+    let mut min_y = f64::INFINITY;
+    let mut max_y = f64::NEG_INFINITY;
+    for sx in [-0.5, 0.5] {
+        for sy in [-0.5, 0.5] {
+            let x = square.x + sx * axes[0].0 + sy * axes[1].0;
+            let y = square.y + sx * axes[0].1 + sy * axes[1].1;
+            min_x = min_x.min(x);
+            max_x = max_x.max(x);
+            min_y = min_y.min(y);
+            max_y = max_y.max(y);
+        }
+    }
+    (min_x, max_x, min_y, max_y)
+}
+
+fn item_bounding_box(square: Square, mode: DimensionMode) -> (f64, f64, f64, f64) {
+    match mode {
+        DimensionMode::Centers => (square.x, square.x, square.y, square.y),
+        DimensionMode::ContainedSquares => square_bounding_box(square),
+    }
+}
+
+fn arrangement_bounding_box(squares: &[Square], mode: DimensionMode) -> (f64, f64, f64, f64) {
+    match mode {
+        DimensionMode::Centers => bounding_box(squares),
+        DimensionMode::ContainedSquares => {
+            let mut min_x = f64::INFINITY;
+            let mut max_x = f64::NEG_INFINITY;
+            let mut min_y = f64::INFINITY;
+            let mut max_y = f64::NEG_INFINITY;
+            for square in squares {
+                let (square_min_x, square_max_x, square_min_y, square_max_y) =
+                    square_bounding_box(*square);
+                min_x = min_x.min(square_min_x);
+                max_x = max_x.max(square_max_x);
+                min_y = min_y.min(square_min_y);
+                max_y = max_y.max(square_max_y);
+            }
+            (min_x, max_x, min_y, max_y)
+        }
+    }
+}
+
+fn normalize_to_origin(squares: &mut [Square], mode: DimensionMode) {
+    let (min_x, _, min_y, _) = arrangement_bounding_box(squares, mode);
     for square in squares {
         square.x -= min_x;
         square.y -= min_y;
+    }
+}
+
+fn pad_contained_to_grid(squares: &mut [Square], scale: i64) {
+    let dims = dimensions(squares, scale, DimensionMode::ContainedSquares);
+    let (min_x, _, min_y, _) = arrangement_bounding_box(squares, DimensionMode::ContainedSquares);
+    let shift_x = 0.5 * (dims.grid_a - dims.raw_width).max(0.0) - min_x;
+    let shift_y = 0.5 * (dims.grid_b - dims.raw_height).max(0.0) - min_y;
+    for square in squares {
+        square.x += shift_x;
+        square.y += shift_y;
     }
 }
 
@@ -215,8 +294,25 @@ fn grid_value(index: i64, scale: i64) -> f64 {
     (index as f64) / (scale as f64)
 }
 
-fn dimensions(squares: &[Square], scale: i64) -> Dimensions {
-    let (min_x, max_x, min_y, max_y) = bounding_box(squares);
+fn dimension_limits(args: &Args, initial: Dimensions) -> Dimensions {
+    let a_index = args
+        .max_a
+        .map_or(initial.a_index, |value| grid_index(value, args.scale));
+    let b_index = args
+        .max_b
+        .map_or(initial.b_index, |value| grid_index(value, args.scale));
+    Dimensions {
+        raw_width: grid_value(a_index, args.scale),
+        raw_height: grid_value(b_index, args.scale),
+        grid_a: grid_value(a_index, args.scale),
+        grid_b: grid_value(b_index, args.scale),
+        a_index,
+        b_index,
+    }
+}
+
+fn dimensions(squares: &[Square], scale: i64, mode: DimensionMode) -> Dimensions {
+    let (min_x, max_x, min_y, max_y) = arrangement_bounding_box(squares, mode);
     let raw_width = (max_x - min_x).max(0.0);
     let raw_height = (max_y - min_y).max(0.0);
     let a_index = grid_index(raw_width, scale);
@@ -238,10 +334,11 @@ fn valid(score: Score) -> bool {
 fn tightening_energy(
     squares: &[Square],
     scale: i64,
-    initial: Dimensions,
+    limits: Dimensions,
     objective: TightenObjective,
+    mode: DimensionMode,
 ) -> f64 {
-    let dims = dimensions(squares, scale);
+    let dims = dimensions(squares, scale, mode);
     let score = score(squares);
     let area = dims.grid_a * dims.grid_b;
     let perimeter = dims.grid_a + dims.grid_b;
@@ -260,9 +357,10 @@ fn tightening_energy(
         }
     };
     energy += 200.0 * score.max_overlap + 500.0 * score.sum_overlap_squared;
-    if dims.a_index > initial.a_index || dims.b_index > initial.b_index {
-        let excess_a = (dims.a_index - initial.a_index).max(0) as f64;
-        let excess_b = (dims.b_index - initial.b_index).max(0) as f64;
+    energy -= 0.01 * score.min_pair_margin.clamp(-0.01, 0.01);
+    if dims.a_index > limits.a_index || dims.b_index > limits.b_index {
+        let excess_a = (dims.a_index - limits.a_index).max(0) as f64;
+        let excess_b = (dims.b_index - limits.b_index).max(0) as f64;
         energy += 10.0 * (excess_a + excess_b);
     }
     energy
@@ -273,18 +371,20 @@ fn better_valid_candidate(
     candidate_score: Score,
     best: &[Square],
     scale: i64,
-    initial: Dimensions,
+    limits: Dimensions,
     objective: TightenObjective,
+    mode: DimensionMode,
 ) -> bool {
     if !valid(candidate_score) {
         return false;
     }
-    let candidate_dims = dimensions(candidate, scale);
-    if candidate_dims.a_index > initial.a_index || candidate_dims.b_index > initial.b_index {
+    let candidate_dims = dimensions(candidate, scale, mode);
+    if candidate_dims.a_index > limits.a_index || candidate_dims.b_index > limits.b_index {
         return false;
     }
-    let best_dims = dimensions(best, scale);
-    let key = |dims: Dimensions| {
+    let best_dims = dimensions(best, scale, mode);
+    let best_score = score(best);
+    let key = |dims: Dimensions, score: Score| {
         let primary = match objective {
             TightenObjective::Area => dims.a_index * dims.b_index,
             TightenObjective::Width => dims.a_index,
@@ -295,12 +395,13 @@ fn better_valid_candidate(
             primary,
             dims.a_index * dims.b_index,
             dims.a_index + dims.b_index,
+            (1_000_000_000.0 * -score.min_pair_margin.clamp(-1.0, 1.0)).round() as i64,
             (1_000_000.0 * dims.raw_width * dims.raw_height).round() as i64,
             (1_000_000.0 * (dims.raw_width + dims.raw_height)).round() as i64,
         )
     };
-    let candidate_key = key(candidate_dims);
-    let best_key = key(best_dims);
+    let candidate_key = key(candidate_dims, candidate_score);
+    let best_key = key(best_dims, best_score);
     candidate_key < best_key
 }
 
@@ -312,10 +413,10 @@ fn mutate_local(squares: &mut [Square], rng: &mut impl Rng, xy_step: f64, theta_
         wrap_theta(squares[index].theta + rng.gen_range(-theta_step..=theta_step));
 }
 
-fn mutate_scale(squares: &mut [Square], rng: &mut impl Rng, scale_step: f64) {
-    let (_, max_x, _, max_y) = bounding_box(squares);
-    let center_x = 0.5 * max_x;
-    let center_y = 0.5 * max_y;
+fn mutate_scale(squares: &mut [Square], rng: &mut impl Rng, scale_step: f64, mode: DimensionMode) {
+    let (min_x, max_x, min_y, max_y) = arrangement_bounding_box(squares, mode);
+    let center_x = 0.5 * (min_x + max_x);
+    let center_y = 0.5 * (min_y + max_y);
     let sx = 1.0 + rng.gen_range(-scale_step..=0.25 * scale_step);
     let sy = 1.0 + rng.gen_range(-scale_step..=0.25 * scale_step);
     for square in squares {
@@ -324,24 +425,31 @@ fn mutate_scale(squares: &mut [Square], rng: &mut impl Rng, scale_step: f64) {
     }
 }
 
-fn mutate_boundary(squares: &mut [Square], rng: &mut impl Rng, xy_step: f64) {
-    let (min_x, max_x, min_y, max_y) = bounding_box(squares);
+fn mutate_boundary(squares: &mut [Square], rng: &mut impl Rng, xy_step: f64, mode: DimensionMode) {
+    let (min_x, max_x, min_y, max_y) = arrangement_bounding_box(squares, mode);
     let side = rng.gen_range(0..4);
     let tolerance = 0.15_f64.max(2.0 * xy_step);
     let delta = rng.gen_range(0.0..=xy_step);
     for square in squares {
+        let (square_min_x, square_max_x, square_min_y, square_max_y) =
+            item_bounding_box(*square, mode);
         match side {
-            0 if square.x <= min_x + tolerance => square.x += delta,
-            1 if square.x >= max_x - tolerance => square.x -= delta,
-            2 if square.y <= min_y + tolerance => square.y += delta,
-            3 if square.y >= max_y - tolerance => square.y -= delta,
+            0 if square_min_x <= min_x + tolerance => square.x += delta,
+            1 if square_max_x >= max_x - tolerance => square.x -= delta,
+            2 if square_min_y <= min_y + tolerance => square.y += delta,
+            3 if square_max_y >= max_y - tolerance => square.y -= delta,
             _ => {}
         }
     }
 }
 
 fn tighten(args: &Args, mut arrangement: Arrangement) -> Result<Arrangement> {
-    normalize_to_origin(&mut arrangement.squares);
+    let mode = if args.contained {
+        DimensionMode::ContainedSquares
+    } else {
+        DimensionMode::Centers
+    };
+    normalize_to_origin(&mut arrangement.squares, mode);
     let initial_score = score(&arrangement.squares);
     if !valid(initial_score) {
         bail!(
@@ -350,11 +458,12 @@ fn tighten(args: &Args, mut arrangement: Arrangement) -> Result<Arrangement> {
         );
     }
 
-    let initial_dims = dimensions(&arrangement.squares, args.scale);
+    let initial_dims = dimensions(&arrangement.squares, args.scale, mode);
+    let limits = dimension_limits(args, initial_dims);
     let deadline = Instant::now() + Duration::from_secs_f64(args.seconds);
     let mut rng = Xoshiro256PlusPlus::seed_from_u64(args.seed);
     let mut current = arrangement.squares.clone();
-    let mut current_energy = tightening_energy(&current, args.scale, initial_dims, args.objective);
+    let mut current_energy = tightening_energy(&current, args.scale, limits, args.objective, mode);
     let mut best = current.clone();
     let mut iterations = 0_usize;
     let start = Instant::now();
@@ -364,7 +473,7 @@ fn tighten(args: &Args, mut arrangement: Arrangement) -> Result<Arrangement> {
         let elapsed = start.elapsed().as_secs_f64();
         let progress = (elapsed / args.seconds).clamp(0.0, 1.0);
         let cooling = (1.0 - progress).max(0.03);
-        let dims = dimensions(&current, args.scale);
+        let dims = dimensions(&current, args.scale, mode);
         let xy_step = 0.04 * dims.raw_width.max(dims.raw_height).max(1.0) * cooling + 0.0002;
         let theta_step = 0.12 * cooling + 0.0002;
         let scale_step = 0.025 * cooling + 0.00002;
@@ -372,13 +481,13 @@ fn tighten(args: &Args, mut arrangement: Arrangement) -> Result<Arrangement> {
 
         let old = current.clone();
         match rng.gen_range(0..10) {
-            0 | 1 => mutate_scale(&mut current, &mut rng, scale_step),
-            2 => mutate_boundary(&mut current, &mut rng, xy_step),
+            0 | 1 => mutate_scale(&mut current, &mut rng, scale_step, mode),
+            2 => mutate_boundary(&mut current, &mut rng, xy_step, mode),
             _ => mutate_local(&mut current, &mut rng, xy_step, theta_step),
         }
-        normalize_to_origin(&mut current);
+        normalize_to_origin(&mut current, mode);
 
-        let new_energy = tightening_energy(&current, args.scale, initial_dims, args.objective);
+        let new_energy = tightening_energy(&current, args.scale, limits, args.objective, mode);
         let accept = new_energy <= current_energy
             || rng.gen::<f64>() < ((current_energy - new_energy) / temperature).exp();
         if accept {
@@ -389,8 +498,9 @@ fn tighten(args: &Args, mut arrangement: Arrangement) -> Result<Arrangement> {
                 current_score,
                 &best,
                 args.scale,
-                initial_dims,
+                limits,
                 args.objective,
+                mode,
             ) {
                 best = current.clone();
             }
@@ -399,12 +509,18 @@ fn tighten(args: &Args, mut arrangement: Arrangement) -> Result<Arrangement> {
         }
     }
 
-    let best_dims = dimensions(&best, args.scale);
+    let best_dims = dimensions(&best, args.scale, mode);
     arrangement.squares = best;
+    if matches!(mode, DimensionMode::ContainedSquares) {
+        pad_contained_to_grid(&mut arrangement.squares, args.scale);
+    }
     arrangement.source = format!(
-        "{};tighten:objective={:?},seconds={:.3},iterations={},grid=({:.6},{:.6})",
+        "{};tighten:mode={:?},objective={:?},limits=({:.6},{:.6}),seconds={:.3},iterations={},grid=({:.6},{:.6})",
         arrangement.source,
+        mode,
         args.objective,
+        limits.grid_a,
+        limits.grid_b,
         args.seconds,
         iterations,
         best_dims.grid_a,
@@ -421,7 +537,12 @@ fn write_candidate(args: &Args, arrangement: &Arrangement, arrangement_score: Sc
         fs::create_dir_all(parent)
             .with_context(|| format!("failed to create {}", parent.display()))?;
     }
-    let dims = dimensions(&arrangement.squares, args.scale);
+    let mode = if args.contained {
+        DimensionMode::ContainedSquares
+    } else {
+        DimensionMode::Centers
+    };
+    let dims = dimensions(&arrangement.squares, args.scale, mode);
     let output = CandidateOutput {
         a: dims.grid_a,
         b: dims.grid_b,
@@ -444,10 +565,15 @@ fn run() -> Result<()> {
     validate_args(&args)?;
 
     let input = read_candidate(&args.witness)?;
-    let initial_dims = dimensions(&input.squares, args.scale);
+    let mode = if args.contained {
+        DimensionMode::ContainedSquares
+    } else {
+        DimensionMode::Centers
+    };
+    let initial_dims = dimensions(&input.squares, args.scale, mode);
     let tightened = tighten(&args, input)?;
     let tightened_score = score(&tightened.squares);
-    let tightened_dims = dimensions(&tightened.squares, args.scale);
+    let tightened_dims = dimensions(&tightened.squares, args.scale, mode);
     println!(
         "tightened: {} squares, grid ({:.6},{:.6}) -> ({:.6},{:.6}), raw ({:.9},{:.9}), min_pair_margin={:.12}, max_overlap={:.12}",
         tightened.squares.len(),

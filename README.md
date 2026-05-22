@@ -122,7 +122,13 @@ rotated unit square lies inside the claimed rectangle.  The
 `certify-contained-packing` make target is a convenience wrapper around this
 mode.
 The `tighten-packing` target runs a post-search optimizer that keeps a valid
-placement but tries to shrink its center rectangle before certification.
+placement but tries to shrink its enclosing rectangle before certification.
+By default this means the rectangle enclosing the centers.  Pass
+`--contained` to tighten the rectangle enclosing the whole rotated squares
+instead, for `S_max` witnesses.  The `--objective width`, `--objective height`,
+and `--objective max-side` options bias the optimizer toward one-sided or
+balanced improvements; `--max-a` and `--max-b` allow a one-sided run to trade
+growth in the other side against the chosen objective.
 The `random-search-campaign` target repeatedly samples Pareto-maximal high-gap
 atlas entries, tries to find a `lower + 1` witness in the time budget, certifies
 raw and tightened placements separately when possible, and appends a progress
