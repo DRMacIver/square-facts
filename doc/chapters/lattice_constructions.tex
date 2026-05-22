@@ -497,6 +497,36 @@ irregular row offsets that can later be mined into explicit instances of this
 proposition.
 \end{remark}
 
+\begin{corollary}[Seven-square layered rows]
+\label{cor:seven-square-layered-rows}
+\[
+  \Nmax\left(\frac4{\sqrt5},\sqrt5\right)\geq7.
+\]
+The same bound holds with the two side lengths interchanged.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:layered-square-axis-rows} with
+\[
+  u=\frac{(2,1)}{\sqrt5},\qquad
+  v=\frac{(-1,2)}{\sqrt5},
+\]
+and with three rows of lengths \(2,3,2\), centered in their \(u\)-coordinates.
+Explicitly, take
+\[
+  (\alpha_0,\alpha_1,\alpha_2)=\left(-\frac12,-1,-\frac12\right),
+  \qquad
+  (q_0,q_1,q_2)=(2,3,2).
+\]
+The seven centres are \((\alpha_j+k)u+jv\), where \(0\leq j<3\) and
+\(0\leq k<q_j\).  Their \(x\)-coordinates range from \(-3/\sqrt5\) to
+\(1/\sqrt5\), and their \(y\)-coordinates range from \(-1/(2\sqrt5)\) to
+\(9/(2\sqrt5)\).  Thus the centre bounding box has side lengths
+\(4/\sqrt5\) and \(\sqrt5\), and
+Proposition~\ref{prop:layered-square-axis-rows} supplies the disjoint unit
+squares.
+\end{proof}
+
 \begin{corollary}[Four-square sheared grid]
 \label{prop:four-square-sheared-grid}
 Let \(0<h\leq1\).  If

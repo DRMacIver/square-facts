@@ -94,6 +94,22 @@ def floor_div_sqrt(numerator: int, denominator: int) -> int:
     return value
 
 
+def ceil_div_sqrt_units(numerator: int, denominator: int) -> int:
+    """Return ceil(numerator / sqrt(denominator)) for positive integers."""
+
+    if numerator <= 0:
+        return 0
+    value = isqrt((numerator * numerator) // denominator)
+    while value * value * denominator < numerator * numerator:
+        value += 1
+    while (
+        value > 0
+        and (value - 1) * (value - 1) * denominator >= numerator * numerator
+    ):
+        value -= 1
+    return value
+
+
 def ceil_sqrt(value: int) -> int:
     root = isqrt(value)
     if root * root == value:
@@ -713,6 +729,18 @@ def initial_lower_bound(i: int, j: int, scale: int) -> tuple[int, str]:
             if candidate > lower:
                 lower = candidate
                 source = "alternating_45_chain"
+
+    layered_width = ceil_div_sqrt_units(4 * scale, 5)
+    layered_height = ceil_sqrt(5 * scale * scale)
+    if (
+        (
+            (i >= layered_width and j >= layered_height)
+            or (i >= layered_height and j >= layered_width)
+        )
+        and lower < 7
+    ):
+        lower = 7
+        source = "seven_square_layered_rows"
 
     if 0 < short <= scale:
         chain_rows = (short * long) // (scale * scale)
