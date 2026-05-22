@@ -184,6 +184,13 @@ the square rotation angles, cutting a cell model only when interval arithmetic
 proves that no assignment of rotated unit squares can realize it.  This option
 is substantially slower and should only be used for targeted certificate
 generation.
+The cheaper `--corner-sat-cuts` option adds a finite privileged-corner SAT
+check before the interval orientation checker.  For each selected center cell it
+chooses exactly one grid cell for a distinguished square corner, adds pairwise
+corner-placement incompatibility clauses when interval projection bounds prove
+the corresponding two squares must overlap, and cuts the outer SAT model if the
+corner SAT is UNSAT.  A SAT corner assignment is not a packing certificate, but
+it is recorded with a corner-seeded local-search attempt for later inspection.
 Override `SAT_ARGS` to choose the instance:
 
 ```bash

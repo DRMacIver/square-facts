@@ -125,7 +125,16 @@ grid as the first concrete target.
     still expensive and currently cuts only exact selected cell sets.  Useful
     next steps are stronger branching heuristics, reusable orientation
     certificates for families of cells, and box-style cuts analogous to the
-    atlas upper-bound cuts.
+    atlas upper-bound cuts.  There is also a finite `--corner-sat-cuts` layer:
+    for each selected center cell it chooses exactly one grid cell for a
+    distinguished square corner and adds pairwise corner-placement
+    incompatibility clauses when interval projection bounds prove forced
+    overlap.  If this inner SAT is UNSAT, the selected centers are greedily
+    minimized and cut in the outer loop.  The first test on the
+    lexicographically smallest N-atlas gap,
+    `sat/survivors/0p07x4p99-n6-grid0p01.json`, did not prove impossibility:
+    the corner SAT remained SAT, while both the corner-seeded local search and
+    the interval orientation checker failed to validate the survivor.
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected
     cells and failed geometric alternatives to see whether the obstruction has

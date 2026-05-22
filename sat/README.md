@@ -13,3 +13,8 @@ This directory stores persistent outputs from targeted SAT experiments.
 The SAT runner's `--save-classified` option writes results to these directories
 according to status.  It refuses circular `atlas_full_rectangle` UNSAT results
 because those are only restatements of the current atlas.
+
+Some survivors include `last_corner_sat_check`.  This is the optional finite
+privileged-corner SAT layer: UNSAT results from that inner SAT are used only as
+lazy cuts inside the outer run, while SAT results record a corner assignment
+and a diagnostic local-search attempt.

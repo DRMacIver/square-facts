@@ -228,6 +228,16 @@ right, bottom, and top strips.  These edge-strip clauses are therefore just
 instances of Proposition~\ref{prop:sat-cell-obstruction} plus monotonicity and
 translation.
 
+There is also an experimental orientation-aware refinement.  For a surviving
+center-cell assignment, choose one distinguished corner of each rotated square,
+continuously over angles modulo \(\pi/2\).  A second finite SAT instance then
+chooses a grid cell for each distinguished corner.  Pairwise clauses are added
+only when interval projection bounds prove that every pair of squares
+consistent with the two center cells and two corner cells must overlap.  If
+this corner SAT instance is UNSAT, the center cells used in it form another
+sound lazy cut for the outer SAT problem.  If it is SAT, the corner assignment
+is kept only as a diagnostic seed for numerical search.
+
 The initial lower bounds include the axis-parallel integer grid, the diagonal
 chain construction, the three-square sheared-L and side-midpoint constructions,
 the alternating \(45^\circ\) chain of

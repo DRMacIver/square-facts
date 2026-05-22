@@ -135,6 +135,38 @@ class OrientationCellCheck:
 
 
 @dataclass(frozen=True)
+class CornerCell:
+    ix: int
+    iy: int
+    x_low: float
+    x_high: float
+    y_low: float
+    y_high: float
+
+
+@dataclass(frozen=True)
+class CornerAssignment:
+    center_var: int
+    corner_cell: CornerCell
+
+
+@dataclass(frozen=True)
+class CornerSatCheck:
+    status: str
+    center_subset: tuple[int, ...]
+    minimized_subset: tuple[int, ...]
+    corner_grid: float
+    variables: int
+    exactly_clauses: int
+    incompatibility_clauses: int
+    pair_checks: int
+    elapsed_seconds: float
+    assignment: tuple[CornerAssignment, ...] = ()
+    local_search: dict[str, object] | None = None
+    message: str = ""
+
+
+@dataclass(frozen=True)
 class Atlas:
     upper: dict[tuple[int, int], int]
     max_a_index: int
@@ -791,6 +823,11 @@ def add_orientation_cell_cut(solver: Solver, selected: list[int]) -> int:
     return 1
 
 
+def add_corner_sat_cut(solver: Solver, subset: tuple[int, ...]) -> int:
+    solver.add_clause([-literal for literal in subset])
+    return 1
+
+
 def center_interval_check_payload(check: CenterIntervalCheck) -> dict[str, object]:
     return {
         "status": check.status,
@@ -1014,6 +1051,608 @@ def center_search_payload(result: CenterSearchResult) -> dict[str, object]:
     return payload
 
 
+def interval_mul(left: tuple[float, float], right: tuple[float, float]) -> tuple[float, float]:
+    values = (
+        left[0] * right[0],
+        left[0] * right[1],
+        left[1] * right[0],
+        left[1] * right[1],
+    )
+    return min(values), max(values)
+
+
+def interval_add(left: tuple[float, float], right: tuple[float, float]) -> tuple[float, float]:
+    return left[0] + right[0], left[1] + right[1]
+
+
+def interval_sub(left: tuple[float, float], right: tuple[float, float]) -> tuple[float, float]:
+    return left[0] - right[1], left[1] - right[0]
+
+
+def interval_neg(value: tuple[float, float]) -> tuple[float, float]:
+    return -value[1], -value[0]
+
+
+def interval_square(value: tuple[float, float]) -> tuple[float, float]:
+    low, high = value
+    if low <= 0.0 <= high:
+        return 0.0, max(low * low, high * high)
+    return min(low * low, high * high), max(low * low, high * high)
+
+
+def interval_abs_sup(value: tuple[float, float]) -> float:
+    return max(abs(value[0]), abs(value[1]))
+
+
+def center_interval_f64(cell: Cell, denominator: int) -> tuple[tuple[float, float], tuple[float, float]]:
+    return (
+        (cell.left / denominator, cell.right / denominator),
+        (cell.bottom / denominator, cell.top / denominator),
+    )
+
+
+def corner_cell_from_indices(ix: int, iy: int, corner_grid: float) -> CornerCell:
+    return CornerCell(
+        ix=ix,
+        iy=iy,
+        x_low=ix * corner_grid,
+        x_high=(ix + 1) * corner_grid,
+        y_low=iy * corner_grid,
+        y_high=(iy + 1) * corner_grid,
+    )
+
+
+def corner_vector_intervals(
+    center: Cell,
+    corner: CornerCell,
+    denominator: int,
+) -> tuple[tuple[float, float], tuple[float, float]]:
+    center_x, center_y = center_interval_f64(center, denominator)
+    qx = interval_sub((corner.x_low, corner.x_high), center_x)
+    qy = interval_sub((corner.y_low, corner.y_high), center_y)
+    return qx, qy
+
+
+def center_corner_possible(center: Cell, corner: CornerCell, denominator: int) -> bool:
+    qx, qy = corner_vector_intervals(center, corner, denominator)
+    root_half = math.sqrt(0.5)
+    if qx[1] < -root_half - 1.0e-12 or qx[0] > -0.5 + 1.0e-12:
+        return False
+    if qy[1] < -0.5 - 1.0e-12 or qy[0] > 0.5 + 1.0e-12:
+        return False
+
+    # For the privileged corner q = -u/2 + v/2, with
+    # u=(cos(theta),sin(theta)) and v=(-sin(theta),cos(theta)).
+    # Hence cos(theta)=qy-qx and sin(theta)=-(qx+qy).  These interval checks
+    # are only necessary conditions, so accepted cells over-approximate the
+    # real corner locus.
+    c = interval_sub(qy, qx)
+    s = interval_neg(interval_add(qx, qy))
+    if c[1] < -1.0e-12 or c[0] > 1.0 + 1.0e-12:
+        return False
+    if s[1] < -1.0e-12 or s[0] > 1.0 + 1.0e-12:
+        return False
+    c2 = interval_square(c)
+    s2 = interval_square(s)
+    norm = interval_add(c2, s2)
+    return norm[0] <= 1.0 + 1.0e-12 and norm[1] >= 1.0 - 1.0e-12
+
+
+def corner_axes_intervals(
+    center: Cell,
+    corner: CornerCell,
+    denominator: int,
+) -> tuple[tuple[float, float], tuple[float, float]]:
+    qx, qy = corner_vector_intervals(center, corner, denominator)
+    c = interval_sub(qy, qx)
+    s = interval_neg(interval_add(qx, qy))
+    return c, s
+
+
+def allowed_corner_cells(
+    center: Cell,
+    denominator: int,
+    corner_grid: float,
+    max_corner_cells: int,
+) -> list[CornerCell]:
+    center_x, center_y = center_interval_f64(center, denominator)
+    root_half = math.sqrt(0.5)
+    x_low = center_x[0] - root_half
+    x_high = center_x[1] - 0.5
+    y_low = center_y[0] - 0.5
+    y_high = center_y[1] + 0.5
+    ix_low = math.floor(x_low / corner_grid)
+    ix_high = math.ceil(x_high / corner_grid) - 1
+    iy_low = math.floor(y_low / corner_grid)
+    iy_high = math.ceil(y_high / corner_grid) - 1
+    cells = []
+    for ix in range(ix_low, ix_high + 1):
+        for iy in range(iy_low, iy_high + 1):
+            corner = corner_cell_from_indices(ix, iy, corner_grid)
+            if center_corner_possible(center, corner, denominator):
+                cells.append(corner)
+                if len(cells) > max_corner_cells:
+                    raise RuntimeError(
+                        f"corner SAT cell budget exceeded for center cell {center.ix},{center.iy}"
+                    )
+    return cells
+
+
+def dot_interval(
+    delta: tuple[tuple[float, float], tuple[float, float]],
+    axis: tuple[tuple[float, float], tuple[float, float]],
+) -> tuple[float, float]:
+    return interval_add(interval_mul(delta[0], axis[0]), interval_mul(delta[1], axis[1]))
+
+
+def forced_overlap_for_corner_cells(
+    first_center: Cell,
+    first_corner: CornerCell,
+    second_center: Cell,
+    second_corner: CornerCell,
+    denominator: int,
+) -> bool:
+    first_x, first_y = center_interval_f64(first_center, denominator)
+    second_x, second_y = center_interval_f64(second_center, denominator)
+    delta = (interval_sub(second_x, first_x), interval_sub(second_y, first_y))
+    first_c, first_s = corner_axes_intervals(first_center, first_corner, denominator)
+    second_c, second_s = corner_axes_intervals(second_center, second_corner, denominator)
+    axes = (
+        (first_c, first_s),
+        (interval_neg(first_s), first_c),
+        (second_c, second_s),
+        (interval_neg(second_s), second_c),
+    )
+    # If every side axis has projected center separation strictly less than 1,
+    # then no separating axis can exist.  This uses the fact that a unit square
+    # has projection radius 1/2 on its own side axis, and any unit square has
+    # projection radius at least 1/2 on every axis direction.
+    return all(interval_abs_sup(dot_interval(delta, axis)) < 1.0 - 1.0e-12 for axis in axes)
+
+
+def corner_cell_payload(cell: CornerCell) -> dict[str, object]:
+    return {
+        "ix": cell.ix,
+        "iy": cell.iy,
+        "x_interval": [cell.x_low, cell.x_high],
+        "y_interval": [cell.y_low, cell.y_high],
+    }
+
+
+def corner_assignment_to_square(
+    assignment: CornerAssignment,
+    cells: list[Cell],
+    denominator: int,
+) -> dict[str, float]:
+    center = cell_for_var(assignment.center_var, cells)
+    center_x, center_y = center_interval_f64(center, denominator)
+    x = 0.5 * (center_x[0] + center_x[1])
+    y = 0.5 * (center_y[0] + center_y[1])
+    corner = assignment.corner_cell
+    corner_x = 0.5 * (corner.x_low + corner.x_high)
+    corner_y = 0.5 * (corner.y_low + corner.y_high)
+    qx = corner_x - x
+    qy = corner_y - y
+    c = qy - qx
+    s = -(qx + qy)
+    norm = math.hypot(c, s)
+    if norm <= 1.0e-12:
+        theta = 0.0
+    else:
+        theta = math.atan2(max(0.0, s / norm), max(0.0, c / norm))
+    theta = min(max(theta, 0.0), math.pi / 2)
+    return {"x": x, "y": y, "theta": theta}
+
+
+def square_pair_margin(left: Sequence[float], right: Sequence[float]) -> float:
+    left_theta = left[2]
+    right_theta = right[2]
+    left_axes = (
+        (math.cos(left_theta), math.sin(left_theta)),
+        (-math.sin(left_theta), math.cos(left_theta)),
+    )
+    right_axes = (
+        (math.cos(right_theta), math.sin(right_theta)),
+        (-math.sin(right_theta), math.cos(right_theta)),
+    )
+    delta = (right[0] - left[0], right[1] - left[1])
+    best = -math.inf
+    for axis in (left_axes[0], left_axes[1], right_axes[0], right_axes[1]):
+        projected_distance = abs(delta[0] * axis[0] + delta[1] * axis[1])
+        left_radius = 0.5 * (
+            abs(left_axes[0][0] * axis[0] + left_axes[0][1] * axis[1])
+            + abs(left_axes[1][0] * axis[0] + left_axes[1][1] * axis[1])
+        )
+        right_radius = 0.5 * (
+            abs(right_axes[0][0] * axis[0] + right_axes[0][1] * axis[1])
+            + abs(right_axes[1][0] * axis[0] + right_axes[1][1] * axis[1])
+        )
+        best = max(best, projected_distance - left_radius - right_radius)
+    return best
+
+
+def square_overlap_score(squares: Sequence[Sequence[float]]) -> tuple[float, float]:
+    max_overlap = 0.0
+    sum_overlap_squared = 0.0
+    for first, second in combinations(squares, 2):
+        margin = square_pair_margin(first, second)
+        if margin < 0.0:
+            overlap = -margin
+            max_overlap = max(max_overlap, overlap)
+            sum_overlap_squared += overlap * overlap
+    return max_overlap, sum_overlap_squared
+
+
+def corner_local_search(
+    selected: list[int],
+    cells: list[Cell],
+    denominator: int,
+    assignments: tuple[CornerAssignment, ...],
+    starts: int,
+    tolerance: float,
+) -> dict[str, object]:
+    initial_squares = [
+        corner_assignment_to_square(assignment, cells, denominator)
+        for assignment in assignments
+    ]
+    initial_array = [
+        (square["x"], square["y"], square["theta"])
+        for square in initial_squares
+    ]
+    initial_overlap, initial_sum = square_overlap_score(initial_array)
+    payload: dict[str, object] = {
+        "initial_max_overlap": initial_overlap,
+        "initial_sum_overlap_squared": initial_sum,
+        "initial_squares": initial_squares,
+    }
+
+    if starts <= 0:
+        payload["status"] = "skipped"
+        return payload
+    try:
+        import numpy as np
+        from scipy.optimize import minimize
+    except ImportError as error:  # pragma: no cover - exercised only before setup.
+        payload.update({"status": "unavailable", "message": str(error)})
+        return payload
+
+    bounds = []
+    initial = []
+    for index, variable in enumerate(selected):
+        cell = cell_for_var(variable, cells)
+        center_x, center_y = center_interval_f64(cell, denominator)
+        bounds.extend([center_x, center_y, (0.0, math.pi / 2)])
+        initial.extend(
+            [
+                initial_array[index][0],
+                initial_array[index][1],
+                initial_array[index][2],
+            ]
+        )
+
+    def unpack(point: np.ndarray) -> list[tuple[float, float, float]]:
+        return [
+            (float(point[3 * index]), float(point[3 * index + 1]), float(point[3 * index + 2]))
+            for index in range(len(selected))
+        ]
+
+    def objective(point: np.ndarray) -> float:
+        _, sum_overlap = square_overlap_score(unpack(point))
+        return sum_overlap
+
+    best_point = np.array(initial, dtype=float)
+    best_overlap = initial_overlap
+    best_sum = initial_sum
+    best_message = "initial"
+    for start_index in range(max(1, starts)):
+        if start_index == 0:
+            point0 = np.array(initial, dtype=float)
+        else:
+            point0 = np.array(
+                [
+                    low + (high - low) * ((start_index * 1103515245 + i * 12345) % 997) / 996
+                    for i, (low, high) in enumerate(bounds)
+                ],
+                dtype=float,
+            )
+        result = minimize(
+            objective,
+            point0,
+            bounds=bounds,
+            method="SLSQP",
+            options={"maxiter": 1000, "ftol": 1e-12, "disp": False},
+        )
+        overlap, sum_overlap = square_overlap_score(unpack(result.x))
+        if sum_overlap < best_sum:
+            best_point = result.x
+            best_overlap = overlap
+            best_sum = sum_overlap
+            best_message = str(result.message)
+        if overlap <= tolerance:
+            payload.update(
+                {
+                    "status": "feasible",
+                    "starts": start_index + 1,
+                    "max_overlap": overlap,
+                    "sum_overlap_squared": sum_overlap,
+                    "message": str(result.message),
+                    "squares": [
+                        {"x": x, "y": y, "theta": theta}
+                        for x, y, theta in unpack(result.x)
+                    ],
+                }
+            )
+            return payload
+
+    payload.update(
+        {
+            "status": "not_found",
+            "starts": starts,
+            "max_overlap": best_overlap,
+            "sum_overlap_squared": best_sum,
+            "message": best_message,
+            "squares": [
+                {"x": x, "y": y, "theta": theta}
+                for x, y, theta in unpack(best_point)
+            ],
+        }
+    )
+    return payload
+
+
+def solve_corner_sat_once(
+    selected: list[int],
+    cells: list[Cell],
+    denominator: int,
+    args: argparse.Namespace,
+    run_local_search: bool,
+) -> CornerSatCheck:
+    started = time.monotonic()
+    center_subset = tuple(selected)
+    center_cells = [cell_for_var(variable, cells) for variable in selected]
+    center_grid = denominator and max(
+        (cell.right - cell.left) / denominator for cell in center_cells
+    )
+    corner_grid = args.corner_grid_value
+    if corner_grid <= 0.0:
+        corner_grid = max(float(center_grid), args.corner_grid_floor)
+
+    assignments_by_center: list[list[CornerCell]] = []
+    try:
+        for center in center_cells:
+            assignments_by_center.append(
+                allowed_corner_cells(
+                    center,
+                    denominator,
+                    corner_grid,
+                    args.corner_sat_max_corner_cells_per_center,
+                )
+            )
+    except RuntimeError as error:
+        return CornerSatCheck(
+            status="budget",
+            center_subset=center_subset,
+            minimized_subset=center_subset,
+            corner_grid=corner_grid,
+            variables=0,
+            exactly_clauses=0,
+            incompatibility_clauses=0,
+            pair_checks=0,
+            elapsed_seconds=time.monotonic() - started,
+            message=str(error),
+        )
+
+    if any(not options for options in assignments_by_center):
+        return CornerSatCheck(
+            status="unsat",
+            center_subset=center_subset,
+            minimized_subset=center_subset,
+            corner_grid=corner_grid,
+            variables=sum(len(options) for options in assignments_by_center),
+            exactly_clauses=0,
+            incompatibility_clauses=0,
+            pair_checks=0,
+            elapsed_seconds=time.monotonic() - started,
+            message="a selected center cell has no possible privileged corner cell",
+        )
+
+    with Solver(name=args.solver) as solver:
+        variable_for: dict[tuple[int, int], int] = {}
+        variable_to_assignment: dict[int, tuple[int, CornerCell]] = {}
+        next_var = 1
+        exactly_clauses = 0
+        for center_index, options in enumerate(assignments_by_center):
+            lits = []
+            for option_index, corner in enumerate(options):
+                literal = next_var
+                next_var += 1
+                variable_for[(center_index, option_index)] = literal
+                variable_to_assignment[literal] = (center_index, corner)
+                lits.append(literal)
+            cnf = CardEnc.equals(lits=lits, bound=1, encoding=EncType.seqcounter, top_id=next_var)
+            next_var = max(next_var, cnf.nv + 1)
+            exactly_clauses += len(cnf.clauses)
+            for clause in cnf.clauses:
+                solver.add_clause(clause)
+
+        incompatibility_clauses = 0
+        pair_checks = 0
+        min_sqrt2_squared = 2.0
+        for first_index, second_index in combinations(range(len(selected)), 2):
+            first_center = center_cells[first_index]
+            second_center = center_cells[second_index]
+            first_x, first_y = center_interval_f64(first_center, denominator)
+            second_x, second_y = center_interval_f64(second_center, denominator)
+            min_dx = interval_min_distance(
+                first_center.left,
+                first_center.right,
+                second_center.left,
+                second_center.right,
+            ) / denominator
+            min_dy = interval_min_distance(
+                first_center.bottom,
+                first_center.top,
+                second_center.bottom,
+                second_center.top,
+            ) / denominator
+            if min_dx * min_dx + min_dy * min_dy >= min_sqrt2_squared:
+                continue
+            for first_option_index, first_corner in enumerate(assignments_by_center[first_index]):
+                first_literal = variable_for[(first_index, first_option_index)]
+                for second_option_index, second_corner in enumerate(assignments_by_center[second_index]):
+                    pair_checks += 1
+                    if pair_checks > args.corner_sat_max_pair_checks:
+                        return CornerSatCheck(
+                            status="budget",
+                            center_subset=center_subset,
+                            minimized_subset=center_subset,
+                            corner_grid=corner_grid,
+                            variables=next_var - 1,
+                            exactly_clauses=exactly_clauses,
+                            incompatibility_clauses=incompatibility_clauses,
+                            pair_checks=pair_checks,
+                            elapsed_seconds=time.monotonic() - started,
+                            message=(
+                                "corner SAT pair-check budget exceeded "
+                                f"({args.corner_sat_max_pair_checks})"
+                            ),
+                        )
+                    if forced_overlap_for_corner_cells(
+                        first_center,
+                        first_corner,
+                        second_center,
+                        second_corner,
+                        denominator,
+                    ):
+                        second_literal = variable_for[(second_index, second_option_index)]
+                        solver.add_clause([-first_literal, -second_literal])
+                        incompatibility_clauses += 1
+
+        if not solver.solve():
+            return CornerSatCheck(
+                status="unsat",
+                center_subset=center_subset,
+                minimized_subset=center_subset,
+                corner_grid=corner_grid,
+                variables=next_var - 1,
+                exactly_clauses=exactly_clauses,
+                incompatibility_clauses=incompatibility_clauses,
+                pair_checks=pair_checks,
+                elapsed_seconds=time.monotonic() - started,
+            )
+
+        model = set(solver.get_model())
+        chosen: list[CornerAssignment] = []
+        for literal in sorted(variable_to_assignment):
+            if literal in model:
+                center_index, corner = variable_to_assignment[literal]
+                chosen.append(CornerAssignment(selected[center_index], corner))
+        local_search = (
+            corner_local_search(
+                selected,
+                cells,
+                denominator,
+                tuple(chosen),
+                args.corner_local_search_starts,
+                args.corner_local_search_tolerance,
+            )
+            if run_local_search
+            else None
+        )
+        return CornerSatCheck(
+            status="sat",
+            center_subset=center_subset,
+            minimized_subset=center_subset,
+            corner_grid=corner_grid,
+            variables=next_var - 1,
+            exactly_clauses=exactly_clauses,
+            incompatibility_clauses=incompatibility_clauses,
+            pair_checks=pair_checks,
+            elapsed_seconds=time.monotonic() - started,
+            assignment=tuple(chosen),
+            local_search=local_search,
+        )
+
+
+def check_corner_sat_feasibility(
+    selected: list[int],
+    cells: list[Cell],
+    denominator: int,
+    args: argparse.Namespace,
+) -> CornerSatCheck:
+    check = solve_corner_sat_once(
+        selected,
+        cells,
+        denominator,
+        args,
+        run_local_search=True,
+    )
+    if check.status != "unsat" or not args.corner_sat_minimize:
+        return check
+
+    subset = list(selected)
+    changed = True
+    while changed and len(subset) > 1:
+        changed = False
+        for variable in list(subset):
+            trial = [candidate for candidate in subset if candidate != variable]
+            if len(trial) <= 1:
+                continue
+            trial_check = solve_corner_sat_once(
+                trial,
+                cells,
+                denominator,
+                args,
+                run_local_search=False,
+            )
+            if trial_check.status == "unsat":
+                subset = trial
+                changed = True
+                break
+
+    return CornerSatCheck(
+        status=check.status,
+        center_subset=check.center_subset,
+        minimized_subset=tuple(subset),
+        corner_grid=check.corner_grid,
+        variables=check.variables,
+        exactly_clauses=check.exactly_clauses,
+        incompatibility_clauses=check.incompatibility_clauses,
+        pair_checks=check.pair_checks,
+        elapsed_seconds=check.elapsed_seconds,
+        assignment=check.assignment,
+        local_search=check.local_search,
+        message=check.message,
+    )
+
+
+def corner_sat_check_payload(check: CornerSatCheck) -> dict[str, object]:
+    payload: dict[str, object] = {
+        "status": check.status,
+        "center_subset": list(check.center_subset),
+        "minimized_subset": list(check.minimized_subset),
+        "corner_grid": check.corner_grid,
+        "variables": check.variables,
+        "exactly_clauses": check.exactly_clauses,
+        "incompatibility_clauses": check.incompatibility_clauses,
+        "pair_checks": check.pair_checks,
+        "elapsed_seconds": check.elapsed_seconds,
+    }
+    if check.message:
+        payload["message"] = check.message
+    if check.assignment:
+        payload["assignment"] = [
+            {
+                "center_var": assignment.center_var,
+                "corner_cell": corner_cell_payload(assignment.corner_cell),
+            }
+            for assignment in check.assignment
+        ]
+    if check.local_search is not None:
+        payload["local_search"] = check.local_search
+    return payload
+
+
 def sqrt_bound_payload(bound: SqrtBound, denominator: int) -> dict[str, object]:
     relation = ">=" if bound.sense == "lower" else "<="
     sign = "+" if bound.sense == "lower" else "-"
@@ -1095,6 +1734,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "triple_area_cuts": args.triple_area_cuts,
             "distance_squeeze_cuts": args.distance_squeeze_cuts,
             "interval_center_cuts": args.interval_center_cuts,
+            "corner_sat_cuts": args.corner_sat_cuts,
+            "corner_grid": args.corner_grid,
+            "corner_grid_floor": args.corner_grid_floor,
             "orientation_cell_cuts": args.orientation_cell_cuts,
             "orientation_checker": args.orientation_checker,
             "orientation_cell_max_nodes": args.orientation_cell_max_nodes,
@@ -1137,12 +1779,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         lazy_triple_area_cuts = 0
         lazy_distance_squeeze_cuts = 0
         lazy_interval_center_cuts = 0
+        lazy_corner_sat_cuts = 0
         lazy_orientation_cell_cuts = 0
         last_model: list[int] | None = None
         last_violations: list[Violation] = []
         last_triple_area_violations: list[TripleAreaViolation] = []
         last_distance_squeeze_violations: list[DistanceSqueezeViolation] = []
         last_center_interval_check: CenterIntervalCheck | None = None
+        last_corner_sat_check: CornerSatCheck | None = None
         last_orientation_cell_check: OrientationCellCheck | None = None
         last_center_search_result: CenterSearchResult | None = None
         status = "unknown"
@@ -1159,6 +1803,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 )
             last_model = selected
             last_center_interval_check = None
+            last_corner_sat_check = None
             last_orientation_cell_check = None
             last_center_search_result = None
             violations = find_violations(selected, cells, atlas, denominator)
@@ -1187,10 +1832,24 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     last_center_search_result = center_search_result
                     if (
                         center_search_result.status == "feasible"
+                        and not args.corner_sat_cuts
                         and not args.orientation_cell_cuts
                     ):
                         status = "sat"
                         break
+                if args.corner_sat_cuts:
+                    corner_sat_check = check_corner_sat_feasibility(
+                        selected,
+                        cells,
+                        denominator,
+                        args,
+                    )
+                    last_corner_sat_check = corner_sat_check
+                    if corner_sat_check.status == "unsat":
+                        lazy_corner_sat_cuts += add_corner_sat_cut(
+                            solver, corner_sat_check.minimized_subset
+                        )
+                        continue
                 if args.orientation_cell_cuts:
                     orientation_check = check_orientation_cell_feasibility(
                         selected,
@@ -1248,6 +1907,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             lazy_triple_area_cuts
             + lazy_distance_squeeze_cuts
             + lazy_interval_center_cuts
+            + lazy_corner_sat_cuts
             + lazy_orientation_cell_cuts
         )
         result: dict[str, object] = {
@@ -1270,6 +1930,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "interval_center_cuts": args.interval_center_cuts,
             "interval_center_resolution_depth": args.interval_center_resolution_depth,
             "interval_center_max_nodes": args.interval_center_max_nodes,
+            "corner_sat_cuts": args.corner_sat_cuts,
+            "corner_grid": args.corner_grid,
+            "corner_grid_floor": args.corner_grid_floor,
+            "corner_sat_max_corner_cells_per_center": args.corner_sat_max_corner_cells_per_center,
+            "corner_sat_max_pair_checks": args.corner_sat_max_pair_checks,
+            "corner_sat_minimize": args.corner_sat_minimize,
+            "corner_local_search_starts": args.corner_local_search_starts,
+            "corner_local_search_tolerance": args.corner_local_search_tolerance,
             "orientation_cell_cuts": args.orientation_cell_cuts,
             "orientation_checker": args.orientation_checker,
             "orientation_cell_max_nodes": args.orientation_cell_max_nodes,
@@ -1285,6 +1953,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "lazy_triple_area_cuts": lazy_triple_area_cuts,
             "lazy_distance_squeeze_cuts": lazy_distance_squeeze_cuts,
             "lazy_interval_center_cuts": lazy_interval_center_cuts,
+            "lazy_corner_sat_cuts": lazy_corner_sat_cuts,
             "lazy_orientation_cell_cuts": lazy_orientation_cell_cuts,
             "lazy_geometric_cuts": lazy_geometric_cuts,
             "lazy_cuts": lazy_atlas_cuts + lazy_geometric_cuts,
@@ -1298,6 +1967,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         if last_center_interval_check is not None:
             result["last_center_interval_check"] = center_interval_check_payload(
                 last_center_interval_check
+            )
+        if last_corner_sat_check is not None:
+            result["last_corner_sat_check"] = corner_sat_check_payload(
+                last_corner_sat_check
             )
         if last_orientation_cell_check is not None:
             result["last_orientation_cell_check"] = orientation_cell_check_payload(
@@ -1454,6 +2127,59 @@ def main() -> None:
         help="node budget for each interval center cut attempt",
     )
     parser.add_argument(
+        "--corner-sat-cuts",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "lazily run a finite privileged-corner SAT check on otherwise "
+            "surviving center-cell models, cutting models whose corner SAT is UNSAT"
+        ),
+    )
+    parser.add_argument(
+        "--corner-grid",
+        default="0",
+        help=(
+            "corner-cell side length for --corner-sat-cuts; 0 uses "
+            "max(center grid, --corner-grid-floor)"
+        ),
+    )
+    parser.add_argument(
+        "--corner-grid-floor",
+        type=float,
+        default=0.05,
+        help="minimum auto corner-cell side length when --corner-grid=0",
+    )
+    parser.add_argument(
+        "--corner-sat-max-corner-cells-per-center",
+        type=int,
+        default=5_000,
+        help="budget for privileged-corner cells generated for one selected center",
+    )
+    parser.add_argument(
+        "--corner-sat-max-pair-checks",
+        type=int,
+        default=5_000_000,
+        help="budget for pairwise corner-cell incompatibility checks per model",
+    )
+    parser.add_argument(
+        "--corner-sat-minimize",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="greedily minimize a corner-SAT-UNSAT selected-center subset before cutting",
+    )
+    parser.add_argument(
+        "--corner-local-search-starts",
+        type=int,
+        default=2,
+        help="SLSQP starts from a corner-SAT survivor; 0 records only the corner seed",
+    )
+    parser.add_argument(
+        "--corner-local-search-tolerance",
+        type=float,
+        default=1e-9,
+        help="overlap tolerance for the diagnostic local search from a corner-SAT survivor",
+    )
+    parser.add_argument(
         "--orientation-cell-cuts",
         action=argparse.BooleanOptionalAction,
         default=False,
@@ -1520,13 +2246,19 @@ def main() -> None:
         help="directory used by --save-classified for sat results",
     )
     args = parser.parse_args()
+    corner_grid = parse_fraction(args.corner_grid, "--corner-grid")
+    if corner_grid < 0:
+        raise SystemExit("--corner-grid must be nonnegative")
+    args.corner_grid_value = float(corner_grid)
+    if args.corner_grid_floor <= 0.0:
+        raise SystemExit("--corner-grid-floor must be positive")
 
     result = solve(args)
     print(
         "{status}: grid={columns}x{rows}, vars={variables}, "
         "pairwise={pairwise}, iterations={iterations}, lazy_cuts={cuts} "
         "(atlas={atlas_cuts}, area={area_cuts}, squeeze={squeeze_cuts}, "
-        "interval={interval_cuts}, orientation={orientation_cuts}), "
+        "interval={interval_cuts}, corner={corner_cuts}, orientation={orientation_cuts}), "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
             columns=result.get("columns", "-"),
@@ -1539,6 +2271,7 @@ def main() -> None:
             area_cuts=result.get("lazy_triple_area_cuts", 0),
             squeeze_cuts=result.get("lazy_distance_squeeze_cuts", 0),
             interval_cuts=result.get("lazy_interval_center_cuts", 0),
+            corner_cuts=result.get("lazy_corner_sat_cuts", 0),
             orientation_cuts=result.get("lazy_orientation_cell_cuts", 0),
             elapsed=float(result["elapsed_seconds"]),
         )
