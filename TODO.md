@@ -132,6 +132,20 @@ grid as the first concrete target.
     not yet affect `N_max`: the current gap-7 boundary route would need an
     11-square contained witness closer to the `3.6 x 3.9` or `3.7 x 3.8`
     range.
+    Recent no-search cross-atlas probes that did not improve the current
+    atlas:
+    - The shifted unit-margin lower route
+      `S_max(a+1,b+1) <= N_max(a,b)` is already dominated by existing
+      `N_max` lower bounds on the current grid.
+    - One-sided boundary-strip constructions of the form "axis-aligned
+      boundary rows plus a contained packing in the remaining shifted strip"
+      are also dominated by the existing lower-bound sources.
+    - A `1/sqrt(2)` boundary-collar upper bound, with the inner centers
+      bounded by `S_max(a,b)` and the collar bounded by thin `N_max` strips,
+      gives no current upper-bound improvement.
+    - Shifting the existing rectangular unavoidable-set certificates by the
+      `sqrt(2)` safety margin gives no current `N_max` upper-bound
+      improvement; the certified rectangles are too small after the margin.
 14. Improve the orientation-aware SAT cuts.  The optional
     `--orientation-cell-cuts` path can now certify that a center-feasible SAT
     cell model cannot be realized by actual rotated unit squares, but it is
