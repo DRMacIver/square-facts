@@ -57,12 +57,16 @@ The new informal goal is to determine `N_max(a,b)` and the contained-packing
 variant `S_max(a,b)` for `0 <= a,b <= 5`, with complete maps on the `0.01`
 grid as the first concrete target.
 
-1. Maintain `make atlas` as the reproducible current-bounds updater.  The
+1. Maintain `make atlas` as pure consistency closure, and do not weaken this
+   rule.  The
    persistent working files are `atlas/bounds.csv` for `N_max` and
    `atlas/s_bounds.csv` for `S_max`; derived summaries live under gitignored
    `build/atlas/` and `build/s_atlas/`.  Keep this target to pure consistency
-   closure from the persisted CSV rows.  Any explicit source import or bound
-   generation belongs in `scripts/update_atlas_bounds.py`, its
+   closure from the persisted CSV rows only.  Do not put source imports,
+   direct theorem/formula bounds, SAT/search/certification, literature imports,
+   lattice scans, or expensive bound-family calculations in `make atlas` or
+   `scripts/bounds_atlas.py`.  Any explicit source import or bound generation
+   belongs in `scripts/update_atlas_bounds.py`, its
    `scripts/atlas_bound_sources.py` helper, or another separate one-off
    program; `make atlas-sources`, `make atlas-lowers`,
    `make atlas-direct`, and `make atlas-enrich` are just wrappers around that

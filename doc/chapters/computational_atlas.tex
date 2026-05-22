@@ -25,10 +25,11 @@ scratch in the sense of forgetting past information.  The primary
 \texttt{make atlas} target is intentionally only a closure operation: it reads
 the persisted CSV rows, applies consistency propagation, and writes the
 resulting fixed point.  It does not search for witnesses, import certificates,
+run SAT searches, certify packings, process literature inputs, scan lattices,
 or recompute analytic bound families.  Separate one-off commands merge such
 external or direct information into the CSVs, always replacing a bound only
 when the new value is strictly stronger; after that, \texttt{make atlas}
-performs the consistency closure.
+performs only the consistency closure.
 
 \section{The contained-square atlas}
 

@@ -73,15 +73,17 @@ from `atlas/bounds.csv`, `atlas/s_bounds.csv`, and `witnesses/`, then uses
 until references settle.  The generated files live under `build/`, which is
 ignored by git.
 
-The atlas target updates persistent `0.01`-grid files for both center packings
-(`atlas/bounds.csv`, for `N_max`) and contained packings
-(`atlas/s_bounds.csv`, for `S_max`), preserving stronger bounds already
-present.  The normal `make atlas` path is intentionally pure consistency
-propagation within and between `N_max` and `S_max`; it does not import new
-certificates/witnesses and does not recompute direct formula bounds.  Python
-dependencies are managed by `uv` through `pyproject.toml` and `uv.lock`.  Run
-`make python-env` once after checkout or dependency changes; `make atlas` then
-uses `.venv/bin/python` for repeatable local runs.
+The atlas target rewrites the persistent `0.01`-grid files for both center
+packings (`atlas/bounds.csv`, for `N_max`) and contained packings
+(`atlas/s_bounds.csv`, for `S_max`) only after closing the already persisted
+rows under consistency.  This is a hard boundary: the normal `make atlas` path
+must remain pure consistency propagation within and between `N_max` and
+`S_max`.  It must not import new certificates or witnesses, recompute direct
+formula bounds, run SAT/search/certification tools, scan literature inputs, or
+perform expensive bound-family calculations.  Python dependencies are managed
+by `uv` through `pyproject.toml` and `uv.lock`.  Run `make python-env` once
+after checkout or dependency changes; `make atlas` then uses `.venv/bin/python`
+for repeatable local runs.
 
 When new certificates, witnesses, or imported literature thresholds are added,
 use `make atlas-sources` to merge those source bounds into the persistent CSVs
@@ -90,6 +92,9 @@ bound-source code, use `make atlas-lowers`; `make atlas-direct` recomputes both
 cheap direct lower and upper bounds.  These targets run
 `scripts/update_atlas_bounds.py`, which delegates explicit bound calculations to
 `scripts/atlas_bound_sources.py`, and then call the pure `make atlas` closure.
+If a new atlas-related operation is not consistency propagation, add it to one
+of these opt-in paths or to another explicitly named one-off command, not to
+`make atlas` or `scripts/bounds_atlas.py`.
 
 The opt-in `make atlas-enrich` target reruns the older direct bound families,
 including finite sum-of-two-squares lattice lower-bound scans and cover upper

@@ -4,7 +4,8 @@
 This module contains direct formulas, certificate readers, literature imports,
 and expensive bound-family computations.  It is deliberately separate from
 ``scripts/bounds_atlas.py``, whose command-line entry point is pure consistency
-propagation over already persisted rows.
+propagation over already persisted rows.  Keep explicit bound logic here (or
+in another opt-in tool), not in the routine atlas closure path.
 """
 
 from __future__ import annotations
@@ -978,4 +979,3 @@ def read_s_unavoidable_uppers(
         certificate_count += 1
 
     return uppers, certificate_count
-

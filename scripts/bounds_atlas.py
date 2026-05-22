@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Propagate persistent grids of known bounds for N_max(a,b) and S_max(a,b).
 
+Hard boundary: this command is only the atlas closure pass.  It must not grow
+explicit bound sources, certificate/witness imports, SAT/search/certification
+work, literature processing, or expensive direct-bound scans.
+
 The atlas is a snapshot of rigorous bounds, not a claim of optimality.  The
 default update loads the persistent CSV rows, closes them under consistency
 rules, and preserves any stronger lower or upper bounds already present.

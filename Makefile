@@ -71,6 +71,10 @@ $(FIGURE_STAMP): scripts/generate_book_figures.py atlas/bounds.csv $(S_ATLAS_FIL
 		--out-dir $(FIGURE_DIR)
 	@touch $(FIGURE_STAMP)
 
+# Hard boundary: this target must only run consistency propagation over the
+# persisted atlas CSVs. Put imports, searches, certificates, and direct formula
+# recomputation behind atlas-sources, atlas-lowers, atlas-direct, atlas-enrich,
+# or another explicitly named one-off target.
 atlas:
 	@if [ ! -x "$(PYTHON)" ]; then \
 		echo "Python environment missing. Run 'make python-env' to create it with uv."; \

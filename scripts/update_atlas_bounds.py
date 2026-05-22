@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """One-off bound import/recomputation for the persistent atlases.
 
+This is the opt-in place for explicit atlas bound updates.  Do not move this
+work into ``scripts/bounds_atlas.py`` or the routine ``make atlas`` target.
+
 This script deliberately does not run consistency propagation.  It only updates
 the persisted CSV rows with explicitly requested direct bounds or committed
 source bounds, using ``atlas_bound_sources`` for the actual bound calculations
