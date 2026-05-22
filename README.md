@@ -211,6 +211,9 @@ vertical chord intervals on the middle line, and interval bounds on those
 chords can rule out a whole angle/position box.
 Pass `--orientation-cell-translate-cuts` to the SAT workbench to cut every
 uniform grid translation of an orientation-infeasible selected-cell pattern.
+Pass `--orientation-box-cuts` to try a broader follow-up check that widens
+non-edge cells across their row and adds a cardinality cut when that whole
+row/edge box family is interval-certified infeasible.
 The cheaper `--corner-sat-cuts` option adds a finite privileged-corner SAT
 check before the interval orientation checker.  For each selected center cell it
 chooses exactly one grid cell for a distinguished square corner, adds pairwise

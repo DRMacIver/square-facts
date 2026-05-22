@@ -1064,6 +1064,131 @@ def add_orientation_cell_cut(
     return 1
 
 
+def orientation_box_groups(
+    selected: list[int],
+    cells: list[Cell],
+    columns: int,
+    denominator: int,
+) -> tuple[list[list[int]], list[dict[str, object]]] | None:
+    groups: list[list[int]] = []
+    payload: list[dict[str, object]] = []
+    for literal in selected:
+        cell = cell_for_var(literal, cells)
+        if cell.ix == 0 or cell.ix == columns - 1:
+            min_ix = max_ix = cell.ix
+        else:
+            min_ix = 0
+            max_ix = columns - 1
+        group = [var_for(ix, cell.iy, columns) for ix in range(min_ix, max_ix + 1)]
+        for first, second in combinations(group, 2):
+            if not cell_pair_incompatible(
+                cell_for_var(first, cells), cell_for_var(second, cells), denominator
+            ):
+                return None
+        groups.append(group)
+        left = cell_for_var(group[0], cells).left
+        right = cell_for_var(group[-1], cells).right
+        payload.append(
+            {
+                "x_interval": [
+                    str(Fraction(left, denominator)),
+                    str(Fraction(right, denominator)),
+                ],
+                "y_interval": [
+                    str(Fraction(cell.bottom, denominator)),
+                    str(Fraction(cell.top, denominator)),
+                ],
+            }
+        )
+
+    seen: set[int] = set()
+    for group in groups:
+        if any(literal in seen for literal in group):
+            return None
+        seen.update(group)
+    return groups, payload
+
+
+def check_orientation_payload_feasibility(
+    payload: list[dict[str, object]],
+    checker: str,
+    max_nodes: int,
+    max_depth: int,
+    position_branch_weight: float,
+) -> OrientationCellCheck:
+    with tempfile.NamedTemporaryFile(
+        "w", suffix=".json", prefix="orientation-boxes-", delete=False
+    ) as file:
+        json.dump({"selected_cells": payload}, file)
+        file.write("\n")
+        temp_path = Path(file.name)
+
+    try:
+        result = subprocess.run(
+            [
+                checker,
+                str(temp_path),
+                "--max-nodes",
+                str(max_nodes),
+                "--max-depth",
+                str(max_depth),
+                "--position-branch-weight",
+                str(position_branch_weight),
+            ],
+            check=False,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        )
+    finally:
+        try:
+            temp_path.unlink()
+        except FileNotFoundError:
+            pass
+
+    output = result.stdout.strip()
+    if result.returncode != 0:
+        return OrientationCellCheck(
+            status="error",
+            nodes=None,
+            max_nodes=max_nodes,
+            max_depth=max_depth,
+            checker=checker,
+            output=output,
+        )
+    first_line = output.splitlines()[-1] if output else ""
+    status = first_line.split(":", 1)[0] if ":" in first_line else "unknown"
+    if status not in {"infeasible", "feasible", "unknown"}:
+        status = "unknown"
+    match = re.search(r"nodes=(\d+)", first_line)
+    nodes = int(match.group(1)) if match else None
+    return OrientationCellCheck(
+        status=status,
+        nodes=nodes,
+        max_nodes=max_nodes,
+        max_depth=max_depth,
+        checker=checker,
+        output=output,
+    )
+
+
+def add_orientation_box_cut(
+    solver: Solver,
+    vpool: IDPool,
+    groups: list[list[int]],
+) -> int:
+    union = sorted({literal for group in groups for literal in group})
+    cnf = CardEnc.atmost(
+        lits=union,
+        bound=len(groups) - 1,
+        encoding=EncType.seqcounter,
+        vpool=vpool,
+    )
+    for clause in cnf.clauses:
+        solver.add_clause(clause)
+    return len(cnf.clauses)
+
+
 def add_corner_sat_cut(solver: Solver, subset: tuple[int, ...]) -> int:
     solver.add_clause([-literal for literal in subset])
     return 1
@@ -2134,6 +2259,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         lazy_interval_center_cuts = 0
         lazy_corner_sat_cuts = 0
         lazy_orientation_cell_cuts = 0
+        lazy_orientation_box_cuts = 0
         last_model: list[int] | None = None
         last_violations: list[Violation] = []
         last_triple_area_violations: list[TripleAreaViolation] = []
@@ -2142,6 +2268,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         last_center_interval_check: CenterIntervalCheck | None = None
         last_corner_sat_check: CornerSatCheck | None = None
         last_orientation_cell_check: OrientationCellCheck | None = None
+        last_orientation_box_check: OrientationCellCheck | None = None
         last_center_search_result: CenterSearchResult | None = None
         status = "unknown"
         while cegar_iterations < args.max_iterations:
@@ -2159,6 +2286,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             last_center_interval_check = None
             last_corner_sat_check = None
             last_orientation_cell_check = None
+            last_orientation_box_check = None
             last_center_search_result = None
             violations = find_violations(selected, cells, atlas, denominator)
             last_violations = violations
@@ -2233,6 +2361,28 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     )
                     last_orientation_cell_check = orientation_check
                     if orientation_check.status == "infeasible":
+                        if args.orientation_box_cuts:
+                            box_data = orientation_box_groups(
+                                selected, cells, columns, denominator
+                            )
+                            if box_data is not None:
+                                box_groups, box_payload = box_data
+                                box_check = check_orientation_payload_feasibility(
+                                    box_payload,
+                                    args.orientation_checker,
+                                    args.orientation_box_max_nodes,
+                                    args.orientation_box_max_depth,
+                                    args.orientation_cell_position_branch_weight,
+                                )
+                                last_orientation_box_check = box_check
+                                if box_check.status == "infeasible":
+                                    lazy_orientation_box_cuts += add_orientation_box_cut(
+                                        solver, vpool, box_groups
+                                    )
+                                    continue
+                                if box_check.status == "error":
+                                    status = "orientation_checker_error"
+                                    break
                         lazy_orientation_cell_cuts += add_orientation_cell_cut(
                             solver,
                             selected,
@@ -2298,6 +2448,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             + lazy_interval_center_cuts
             + lazy_corner_sat_cuts
             + lazy_orientation_cell_cuts
+            + lazy_orientation_box_cuts
         )
         result: dict[str, object] = {
             "status": status,
@@ -2340,6 +2491,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "orientation_cell_max_depth": args.orientation_cell_max_depth,
             "orientation_cell_position_branch_weight": args.orientation_cell_position_branch_weight,
             "orientation_cell_translate_cuts": args.orientation_cell_translate_cuts,
+            "orientation_box_cuts": args.orientation_box_cuts,
+            "orientation_box_max_nodes": args.orientation_box_max_nodes,
+            "orientation_box_max_depth": args.orientation_box_max_depth,
             "center_search": args.center_search,
             "center_search_starts": args.center_search_starts,
             "center_search_tolerance": args.center_search_tolerance,
@@ -2354,6 +2508,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "lazy_interval_center_cuts": lazy_interval_center_cuts,
             "lazy_corner_sat_cuts": lazy_corner_sat_cuts,
             "lazy_orientation_cell_cuts": lazy_orientation_cell_cuts,
+            "lazy_orientation_box_cuts": lazy_orientation_box_cuts,
             "lazy_geometric_cuts": lazy_geometric_cuts,
             "lazy_cuts": lazy_atlas_cuts + lazy_geometric_cuts,
             "cegar_iterations": cegar_iterations,
@@ -2374,6 +2529,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         if last_orientation_cell_check is not None:
             result["last_orientation_cell_check"] = orientation_cell_check_payload(
                 last_orientation_cell_check
+            )
+        if last_orientation_box_check is not None:
+            result["last_orientation_box_check"] = orientation_cell_check_payload(
+                last_orientation_box_check
             )
         if last_center_search_result is not None:
             result["center_search_result"] = center_search_payload(last_center_search_result)
@@ -2687,6 +2846,27 @@ def main() -> None:
         ),
     )
     parser.add_argument(
+        "--orientation-box-cuts",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "after an exact orientation-cell cut, try a broader row/edge box "
+            "orientation check and add a cardinality cut if it is infeasible"
+        ),
+    )
+    parser.add_argument(
+        "--orientation-box-max-nodes",
+        type=int,
+        default=300_000,
+        help="node budget for each broadened orientation box check",
+    )
+    parser.add_argument(
+        "--orientation-box-max-depth",
+        type=int,
+        default=150,
+        help="branch depth limit for each broadened orientation box check",
+    )
+    parser.add_argument(
         "--center-search",
         action=argparse.BooleanOptionalAction,
         default=True,
@@ -2745,7 +2925,8 @@ def main() -> None:
         "{status}: grid={columns}x{rows}, vars={variables}, "
         "pairwise={pairwise}, iterations={iterations}, lazy_cuts={cuts} "
         "(atlas={atlas_cuts}, area={area_cuts}, squeeze={squeeze_cuts}, chain={chain_cuts}, "
-        "interval={interval_cuts}, corner={corner_cuts}, orientation={orientation_cuts}), "
+        "interval={interval_cuts}, corner={corner_cuts}, "
+        "orientation={orientation_cuts}, orientation_box={orientation_box_cuts}), "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
             columns=result.get("columns", "-"),
@@ -2761,6 +2942,7 @@ def main() -> None:
             interval_cuts=result.get("lazy_interval_center_cuts", 0),
             corner_cuts=result.get("lazy_corner_sat_cuts", 0),
             orientation_cuts=result.get("lazy_orientation_cell_cuts", 0),
+            orientation_box_cuts=result.get("lazy_orientation_box_cuts", 0),
             elapsed=float(result["elapsed_seconds"]),
         )
     )

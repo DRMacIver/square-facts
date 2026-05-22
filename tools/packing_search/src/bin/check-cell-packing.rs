@@ -265,6 +265,8 @@ fn vertical_chord_bounds(square: SquareBox, line_x: f64) -> Result<Option<ChordB
     if max_offset > 0.5 {
         return Ok(None);
     }
+    let disk_half_chord = next_down((0.25 - max_offset * max_offset).max(0.0).sqrt());
+    let offset_chord = next_down(1.0_f64.min(2.0_f64.sqrt() - 2.0 * max_offset).max(0.0));
 
     let (x, _, theta) = square_intervals(square)?;
     let offset = interval(line_x, line_x)? - x;
@@ -280,14 +282,14 @@ fn vertical_chord_bounds(square: SquareBox, line_x: f64) -> Result<Option<ChordB
 
     if !lower_sup.is_finite() || !upper_inf.is_finite() {
         return Ok(Some(ChordBounds {
-            below: 0.0,
-            above: 0.0,
-            length: 0.0,
+            below: disk_half_chord,
+            above: disk_half_chord,
+            length: offset_chord,
         }));
     }
-    let below = next_down((-lower_sup).max(0.0));
-    let above = next_down(upper_inf.max(0.0));
-    let length = next_down((upper_inf - lower_sup).max(0.0));
+    let below = next_down((-lower_sup).max(disk_half_chord).max(0.0));
+    let above = next_down(upper_inf.max(disk_half_chord).max(0.0));
+    let length = next_down((upper_inf - lower_sup).max(offset_chord).max(0.0));
     Ok(Some(ChordBounds {
         below,
         above,

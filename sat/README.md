@@ -31,3 +31,9 @@ orientation checker proves one selected cell pattern infeasible, the SAT loop
 also cuts every uniform grid translation of that same pattern that stays inside
 the rectangle and uses congruent grid cells.  This is still a diagnostic
 workbench cut, not an independent proof log.
+
+The `--orientation-box-cuts` option is another diagnostic layer.  After an
+exact selected-cell model is interval-certified infeasible, it tries to widen
+non-edge cells across their row, verifies that broader row/edge box family, and
+adds a cardinality cut over the corresponding cell groups if the broader check
+is also infeasible.  This can be expensive and should be used selectively.

@@ -299,6 +299,22 @@ grid as the first concrete target.
       rows `0,100,199,298` was still `unknown` at a `1M` node budget, so this
       needs either a stronger line-chord theorem or more structure than simply
       widening each selected cell across the whole strip.
+    - The vertical chord checker now also folds in two analytic lower bounds
+      before angle splitting: the inscribed-disk half-chord gives lower/upper
+      extent at least `sqrt(1/4-r^2)`, and the offset-square chord lemma gives
+      chord length at least `min(1, sqrt(2)-2r)`.  This makes
+      `build/sat/0p21x2p99-n4-grid0p01.json` fail at the root.  A CEGAR run
+      with this stronger root pruning still returned SAT after `432` exact
+      orientation cuts, with survivor cells `(0,0)`, `(0,100)`, `(20,198)`,
+      `(20,298)`.
+    - An experimental `--orientation-box-cuts` SAT option now tries to widen
+      non-edge selected cells across their whole row, verify that broader
+      row/edge box family with `check-cell-packing`, and add a cardinality cut
+      over the corresponding cell groups.  This is sound but currently too
+      expensive as a routine per-iteration step: the first broad box check hit
+      a `300k` node budget, and the related broadened survivor
+      `0,100,198,298` needed about `552k` nodes to certify.  It should be used
+      selectively or with caching, not blindly in long CEGAR runs.
 
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected
