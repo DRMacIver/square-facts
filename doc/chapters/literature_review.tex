@@ -100,33 +100,47 @@ hit at least one of them.  The small shrink in the proof below is what turns a
 closed-boundary statement into an interior-disjoint packing obstruction.
 
 \begin{definition}[Unavoidable point set]
-Let \(Q=[0,k]^2\).  A finite set \(P\subseteq Q\) is \emph{unavoidable} in
-\(Q\) if every unit square wholly contained in \(Q\) contains at least one
-point of \(P\).
+Let \(A,B>0\).  A finite set \(P\subseteq\rect{A}{B}\) is
+\emph{unavoidable} in \(\rect{A}{B}\) if every unit square wholly contained in
+\(\rect{A}{B}\) contains at least one point of \(P\).
 \end{definition}
 
-\begin{lemma}[Unavoidable-set lower bound]\label{lem:unavoidable}
-If \([0,k]^2\) has an unavoidable set \(P\) with \(|P|=n-1\), then
+\begin{lemma}[Rectangular unavoidable-set bound]\label{lem:rectangular-unavoidable}
+If \(\rect{A}{B}\) has an unavoidable set \(P\), then for all
+\(0\leq a<A\) and \(0\leq b<B\),
 \[
-  s(n)\geq k.
+  \Smax(a,b)\leq |P|.
 \]
 \end{lemma}
 
 \begin{proof}
-Fix \(\epsilon>0\) and scale the whole picture by
-\(\lambda=(k-\epsilon)/k\).  The scaled set \(P'=\lambda P\) lies in
-\([0,k-\epsilon]^2\).  If a unit square lies in \([0,k-\epsilon]^2\), then
-scaling it back by \(1/\lambda>1\) gives a square of side \(>1\) inside
-\([0,k]^2\); it contains a unit square with the same center.  By
-unavoidability, that unit square contains some point of \(P\), and after
-scaling back down the original square contains the corresponding point of
-\(P'\) in its interior.
+If \(a=0\) or \(b=0\) the claim is immediate, so suppose \(a,b>0\).  Put
+\[
+  \lambda=\max\{a/A,b/B\}<1 .
+\]
+Then \(\rect{a}{b}\subseteq \lambda\rect{A}{B}\).  If a unit square \(Q\) is
+wholly contained in \(\rect{a}{b}\), scaling by \(1/\lambda\) gives a square
+of side \(1/\lambda>1\) wholly contained in \(\rect{A}{B}\).  Its central unit
+subsquare is therefore hit by some point of \(P\).  Scaling back, \(Q\)
+contains the corresponding point of \(\lambda P\) in its interior.
 
-Now suppose \(n\) interior-disjoint unit squares were packed in
-\([0,k-\epsilon]^2\).  Each contains at least one point of \(P'\) in its
-interior.  No point can be in the interiors of two different packed squares,
-so the squares inject into \(P'\), contradicting \(|P'|=n-1\).  Hence
-\(s(n)>k-\epsilon\) for every \(\epsilon>0\), and therefore \(s(n)\geq k\).
+Thus every square in any contained packing in \(\rect{a}{b}\) contains at
+least one point of the finite set \(\lambda P\) in its interior.  Since the
+packed square interiors are disjoint, distinct packed squares require distinct
+points of \(\lambda P\).  Hence the packing has at most \(|P|\) squares.
+\end{proof}
+
+\begin{corollary}[Unavoidable-set threshold bound]\label{lem:unavoidable}
+If \([0,k]^2\) has an unavoidable set \(P\) with \(|P|=n-1\), then
+\[
+  s(n)\geq k.
+\]
+\end{corollary}
+
+\begin{proof}
+For every \(t<k\), Lemma~\ref{lem:rectangular-unavoidable} gives
+\(\Smax(t,t)\leq n-1\).  Hence no square of side \(<k\) can contain \(n\)
+interior-disjoint unit squares, so \(s(n)\geq k\).
 \end{proof}
 
 The following local tests are the reusable ingredients behind Friedman's
