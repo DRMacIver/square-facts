@@ -1,0 +1,16 @@
+{
+  "witness": "witnesses/candidates/lattice-4p48x4p92-n27-height-capa4p69-s613.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "contained": false,
+  "scale": 100,
+  "a": "4.69",
+  "b": "4.51",
+  "a_index": 469,
+  "b_index": 451,
+  "n": 27,
+  "source": "lattice_exact:D=5,w=(1,2);tighten_input=witnesses/candidates/lattice-4p48x4p92-n27-s601.json;tighten:mode=Centers,objective=MaxSide,limits=(4.580000,4.910000),seconds=240.000,iterations=50571861,grid=(4.580000,4.700000);tighten_input=witnesses/candidates/lattice-4p48x4p92-n27-target-maincluster-s607.json;tighten:mode=Centers,objective=Height,limits=(4.690000,4.700000),seconds=240.000,iterations=51989422,grid=(4.690000,4.510000)",
+  "square_count": 27,
+  "pair_count": 351,
+  "min_margin_lower": 0.0004439672820234497
+}

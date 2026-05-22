@@ -1,0 +1,16 @@
+{
+  "witness": "witnesses/candidates/lattice-4p48x4p92-n27-target-maincluster-s607.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "contained": false,
+  "scale": 100,
+  "a": "4.58",
+  "b": "4.7",
+  "a_index": 458,
+  "b_index": 470,
+  "n": 27,
+  "source": "lattice_exact:D=5,w=(1,2);tighten_input=witnesses/candidates/lattice-4p48x4p92-n27-s601.json;tighten:mode=Centers,objective=MaxSide,limits=(4.580000,4.910000),seconds=240.000,iterations=50571861,grid=(4.580000,4.700000)",
+  "square_count": 27,
+  "pair_count": 351,
+  "min_margin_lower": 0.00037327414609633625
+}

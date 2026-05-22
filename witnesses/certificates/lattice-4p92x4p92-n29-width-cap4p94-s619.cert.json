@@ -1,0 +1,16 @@
+{
+  "witness": "witnesses/candidates/lattice-4p92x4p92-n29-width-cap4p94-s619.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "contained": false,
+  "scale": 100,
+  "a": "4.79",
+  "b": "4.93",
+  "a_index": 479,
+  "b_index": 493,
+  "n": 29,
+  "source": "lattice_exact:D=5,w=(1,2);tighten_input=witnesses/candidates/lattice-4p92x4p92-n29-s421.json;tighten:mode=Centers,objective=Width,limits=(4.920000,4.950000),seconds=240.000,iterations=44854987,grid=(4.790000,4.950000);tighten_input=witnesses/candidates/lattice-4p92x4p92-n29-width-cap4p95-s423.json;tighten:mode=Centers,objective=Width,limits=(4.790000,4.950000),seconds=240.000,iterations=48412532,grid=(4.790000,4.940000);tighten_input=witnesses/candidates/lattice-4p92x4p92-n29-width-cap4p95-s431.json;tighten:mode=Centers,objective=Width,limits=(4.790000,4.940000),seconds=240.000,iterations=48065853,grid=(4.790000,4.930000)",
+  "square_count": 29,
+  "pair_count": 406,
+  "min_margin_lower": 0.00004339736502012581
+}
