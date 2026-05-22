@@ -148,6 +148,18 @@ grid as the first concrete target.
     SAT, showing that this finite abstraction was too weak for the target.
     Future work should mine similar SAT survivors for hand arguments before
     investing in much finer corner grids.
+    The current lexicographically first `N_max` gap is `0.15 x 1.99`, with
+    `2 <= N_max <= 3`.  A fine `0.01` SAT run with orientation-cell cuts
+    removed 30 infeasible survivors but still leaves
+    `sat/survivors/0p15x1p99-n3-grid0p01.json`; checking that survivor
+    directly with `check-cell-packing --max-nodes 2000000 --max-depth 120`
+    proves it infeasible in about 1.02M nodes.  This looks like the same
+    orientation-theoretic strip obstruction rather than a real construction.
+    The promising hand-proof target is the three-square strip dichotomy from
+    item 11: for a three-square packing in a `w x h` rectangle, prove that at
+    least one of `h^2 + w^2 >= 4`, `h + 2w >= 2sqrt(2)`, or `wh >= 1` must
+    hold.  For `(w,h)=(0.15,1.99)` all three fail.
+
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected
     cells and failed geometric alternatives to see whether the obstruction has
