@@ -261,6 +261,19 @@ grid as the first concrete target.
       equally deficient.  This strongly suggests that the right hand proof is a
       four-square orientation-compatibility lemma, not a better center-only
       obstruction.
+    - The checker now treats pairs whose center boxes are more than `sqrt(2)`
+      apart as automatically disjoint, since the circumscribed disks of the two
+      unit squares are then disjoint in every orientation.  This is mostly a
+      proof-search improvement: on the hard `0.21 x 2.99` survivor it reduces
+      the explicit four-square axis-assignment layer from `4096` assignments to
+      `64`, but the first remaining assignment still hits a `500k` node budget.
+    - Refined corner SAT also remains too weak on this cell.  The committed
+      diagnostic survivors
+      `sat/survivors/0p21x2p99-n4-grid0p01-corner-sub2-g0p01.json` and
+      `sat/survivors/0p21x2p99-n4-grid0p01-corner-sub4-g0p02.json` are both
+      SAT; their corner-seeded local searches still stop at positive overlap
+      (`0.00821` and `0.01004`, respectively).  These are useful examples for
+      proof mining, but they are not certificates.
 
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected

@@ -1,0 +1,315 @@
+{
+  "a": "0.21",
+  "atlas_path": "atlas/bounds.csv",
+  "atlas_sha256": "f3de1d58a1898905d22b2b44435efe8721970f9c9d3e0e1521907cdcf5d78ad4",
+  "b": "2.99",
+  "cegar_iterations": 1,
+  "center_search": false,
+  "center_search_starts": 4,
+  "center_search_tolerance": 1e-09,
+  "columns": 21,
+  "corner_center_subdivisions": 4,
+  "corner_grid": "0.02",
+  "corner_grid_floor": 0.05,
+  "corner_local_search_starts": 2,
+  "corner_local_search_tolerance": 1e-09,
+  "corner_sat_cuts": true,
+  "corner_sat_max_corner_cells_per_center": 100000,
+  "corner_sat_max_pair_checks": 50000000,
+  "corner_sat_minimize": true,
+  "cut_mode": "box",
+  "distance_squeeze_cuts": true,
+  "edge_constraints": [
+    "left: U(20,299)=3 < 4",
+    "right: U(20,299)=3 < 4",
+    "bottom: U(21,298)=3 < 4",
+    "top: U(21,298)=3 < 4"
+  ],
+  "edge_strips": true,
+  "elapsed_seconds": 38.06271708407439,
+  "exactly_clauses": 100400,
+  "grid": "0.01",
+  "interval_center_cuts": true,
+  "interval_center_max_nodes": 50000,
+  "interval_center_resolution_depth": 8,
+  "last_center_interval_check": {
+    "max_nodes": 50000,
+    "nodes": 31,
+    "resolution_depth": 8,
+    "status": "feasible"
+  },
+  "last_corner_sat_check": {
+    "assignment": [
+      {
+        "center_cell": {
+          "ix": 55,
+          "iy": 3,
+          "x_interval": [
+            "11/80",
+            "7/50"
+          ],
+          "y_interval": [
+            "3/400",
+            "1/100"
+          ]
+        },
+        "center_var": 14,
+        "corner_cell": {
+          "ix": -19,
+          "iy": 25,
+          "x_interval": [
+            -0.38,
+            -0.36
+          ],
+          "y_interval": [
+            0.5,
+            0.52
+          ]
+        }
+      },
+      {
+        "center_cell": {
+          "ix": 3,
+          "iy": 403,
+          "x_interval": [
+            "3/400",
+            "1/100"
+          ],
+          "y_interval": [
+            "403/400",
+            "101/100"
+          ]
+        },
+        "center_var": 2101,
+        "corner_cell": {
+          "ix": -25,
+          "iy": 75,
+          "x_interval": [
+            -0.5,
+            -0.48
+          ],
+          "y_interval": [
+            1.5,
+            1.52
+          ]
+        }
+      },
+      {
+        "center_cell": {
+          "ix": 83,
+          "iy": 795,
+          "x_interval": [
+            "83/400",
+            "21/100"
+          ],
+          "y_interval": [
+            "159/80",
+            "199/100"
+          ]
+        },
+        "center_var": 4179,
+        "corner_cell": {
+          "ix": -15,
+          "iy": 124,
+          "x_interval": [
+            -0.3,
+            -0.28
+          ],
+          "y_interval": [
+            2.48,
+            2.5
+          ]
+        }
+      },
+      {
+        "center_cell": {
+          "ix": 47,
+          "iy": 1195,
+          "x_interval": [
+            "47/400",
+            "3/25"
+          ],
+          "y_interval": [
+            "239/80",
+            "299/100"
+          ]
+        },
+        "center_var": 6270,
+        "corner_cell": {
+          "ix": -20,
+          "iy": 174,
+          "x_interval": [
+            -0.4,
+            -0.38
+          ],
+          "y_interval": [
+            3.48,
+            3.5
+          ]
+        }
+      }
+    ],
+    "center_subdivisions": 4,
+    "center_subset": [
+      14,
+      2101,
+      4179,
+      6270
+    ],
+    "corner_grid": 0.02,
+    "elapsed_seconds": 32.07158099999651,
+    "exactly_clauses": 20754,
+    "incompatibility_clauses": 4369072,
+    "local_search": {
+      "initial_max_overlap": 0.020000000000000018,
+      "initial_squares": [
+        {
+          "theta": 0.0074256060895335025,
+          "x": 0.13875,
+          "y": 0.00875
+        },
+        {
+          "theta": 0.0,
+          "x": 0.00875,
+          "y": 1.00875
+        },
+        {
+          "theta": 0.0,
+          "x": 0.20875,
+          "y": 1.98875
+        },
+        {
+          "theta": 0.0074256060895332805,
+          "x": 0.11875,
+          "y": 2.98875
+        }
+      ],
+      "initial_sum_overlap_squared": 0.0004169773382128147,
+      "max_overlap": 0.010042638490767863,
+      "message": "Optimization terminated successfully",
+      "squares": [
+        {
+          "theta": 1.5299018622359422,
+          "x": 0.1375,
+          "y": 0.0075
+        },
+        {
+          "theta": 1.5299018605526322,
+          "x": 0.0075,
+          "y": 1.0075
+        },
+        {
+          "theta": 1.5299019182705977,
+          "x": 0.21,
+          "y": 1.99
+        },
+        {
+          "theta": 1.5299029830847413,
+          "x": 0.12,
+          "y": 2.99
+        }
+      ],
+      "starts": 2,
+      "status": "not_found",
+      "sum_overlap_squared": 0.00015908125593230399
+    },
+    "minimized_subset": [
+      14,
+      2101,
+      4179,
+      6270
+    ],
+    "pair_checks": 9061257,
+    "status": "sat",
+    "variables": 13844
+  },
+  "lazy_atlas_cuts": 0,
+  "lazy_corner_sat_cuts": 0,
+  "lazy_cuts": 0,
+  "lazy_distance_squeeze_cuts": 0,
+  "lazy_geometric_cuts": 0,
+  "lazy_interval_center_cuts": 0,
+  "lazy_ordered_chain_cuts": 0,
+  "lazy_orientation_cell_cuts": 0,
+  "lazy_triple_area_cuts": 0,
+  "max_iterations": 80,
+  "max_pair_clauses": 50000000,
+  "n": 4,
+  "ordered_chain_batch_cuts": true,
+  "ordered_chain_batch_max_clauses": 200000,
+  "ordered_chain_batch_radius": -1,
+  "ordered_chain_cuts": true,
+  "ordered_chain_max_violations": 32,
+  "ordered_chain_tolerance": 1e-12,
+  "orientation_cell_cuts": false,
+  "orientation_cell_max_depth": 80,
+  "orientation_cell_max_nodes": 500000,
+  "orientation_cell_position_branch_weight": 10.0,
+  "orientation_checker": "target/release/check-cell-packing",
+  "pairwise_clauses": 10833213,
+  "rows": 299,
+  "selected_cells": [
+    {
+      "ix": 13,
+      "iy": 0,
+      "var": 14,
+      "x_interval": [
+        "13/100",
+        "7/50"
+      ],
+      "y_interval": [
+        "0",
+        "1/100"
+      ]
+    },
+    {
+      "ix": 0,
+      "iy": 100,
+      "var": 2101,
+      "x_interval": [
+        "0",
+        "1/100"
+      ],
+      "y_interval": [
+        "1",
+        "101/100"
+      ]
+    },
+    {
+      "ix": 20,
+      "iy": 198,
+      "var": 4179,
+      "x_interval": [
+        "1/5",
+        "21/100"
+      ],
+      "y_interval": [
+        "99/50",
+        "199/100"
+      ]
+    },
+    {
+      "ix": 11,
+      "iy": 298,
+      "var": 6270,
+      "x_interval": [
+        "11/100",
+        "3/25"
+      ],
+      "y_interval": [
+        "149/50",
+        "299/100"
+      ]
+    }
+  ],
+  "solver": "glucose3",
+  "solver_stats": {
+    "conflicts": 28,
+    "decisions": 6049,
+    "propagations": 203871,
+    "restarts": 1
+  },
+  "status": "sat",
+  "triple_area_cuts": true,
+  "variables": 6279
+}

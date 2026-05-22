@@ -199,6 +199,22 @@ fn pair_axis_margin_bounds(left: SquareBox, right: SquareBox) -> Result<[MarginB
     ])
 }
 
+fn interval_gap(left_low: f64, left_high: f64, right_low: f64, right_high: f64) -> f64 {
+    if left_high < right_low {
+        next_down(right_low - left_high).max(0.0)
+    } else if right_high < left_low {
+        next_down(left_low - right_high).max(0.0)
+    } else {
+        0.0
+    }
+}
+
+fn pair_forced_circumdisk_disjoint(left: SquareBox, right: SquareBox) -> bool {
+    let dx = interval_gap(left.x_low, left.x_high, right.x_low, right.x_high);
+    let dy = interval_gap(left.y_low, left.y_high, right.y_low, right.y_high);
+    next_down(dx * dx + dy * dy) > 2.0
+}
+
 fn interval_abs_sup(value: Interval) -> f64 {
     value.inf().abs().max(value.sup().abs())
 }
@@ -368,6 +384,9 @@ fn classify(search_box: &SearchBox) -> Result<BoxStatus> {
     let mut all_pairs_forced_disjoint = true;
     for i in 0..search_box.squares.len() {
         for j in (i + 1)..search_box.squares.len() {
+            if pair_forced_circumdisk_disjoint(search_box.squares[i], search_box.squares[j]) {
+                continue;
+            }
             if pair_forced_disk_overlap(search_box.squares[i], search_box.squares[j])? {
                 return Ok(BoxStatus::Infeasible);
             }
@@ -397,6 +416,9 @@ fn classify_axis_assignment(
     }
     let mut forced = true;
     for (pair_index, &(i, j)) in pairs.iter().enumerate() {
+        if pair_forced_circumdisk_disjoint(search_box.squares[i], search_box.squares[j]) {
+            continue;
+        }
         if pair_forced_disk_overlap(search_box.squares[i], search_box.squares[j])? {
             return Ok(BoxStatus::Infeasible);
         }
@@ -636,9 +658,24 @@ fn search_axis_assignments(
     position_branch_weight: f64,
 ) -> Result<(SearchStatus, usize, usize, usize, usize, usize)> {
     let square_count = initial.squares.len();
-    let pairs: Vec<_> = (0..square_count)
-        .flat_map(|i| ((i + 1)..square_count).map(move |j| (i, j)))
-        .collect();
+    let mut pairs = Vec::new();
+    for i in 0..square_count {
+        for j in (i + 1)..square_count {
+            if pair_forced_circumdisk_disjoint(initial.squares[i], initial.squares[j]) {
+                continue;
+            }
+            if pair_forced_disk_overlap(initial.squares[i], initial.squares[j])? {
+                return Ok((SearchStatus::Infeasible, 1, 0, 0, 0, 0));
+            }
+            let margins = pair_axis_margin_bounds(initial.squares[i], initial.squares[j])?;
+            if margins.iter().all(|margin| margin.upper < 0.0) {
+                return Ok((SearchStatus::Infeasible, 1, 0, 0, 0, 0));
+            }
+            if !margins.iter().any(|margin| margin.lower >= 0.0) {
+                pairs.push((i, j));
+            }
+        }
+    }
     let assignment_count = 4usize.pow(pairs.len() as u32);
     let mut nodes = 0usize;
     let mut unknown_leaves = 0usize;
