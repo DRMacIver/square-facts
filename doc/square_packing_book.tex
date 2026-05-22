@@ -1108,6 +1108,57 @@ and
 \]
 \end{proof}
 
+\begin{proposition}[Layered square-axis rows]
+\label{prop:layered-square-axis-rows}
+Let \(r\geq1\), let \(q_0,\ldots,q_{r-1}\) be positive integers, and let
+\(\alpha_0,\ldots,\alpha_{r-1}\in\R\).  Let \(u,v\) be an orthonormal pair in
+\(\R^2\).  For \(0\leq j<r\) and \(0\leq k<q_j\), put
+\[
+  p_{j,k}=(\alpha_j+k)u+jv.
+\]
+Let
+\[
+  W=\max_{j,k} x(p_{j,k})-\min_{j,k} x(p_{j,k}),
+  \qquad
+  H=\max_{j,k} y(p_{j,k})-\min_{j,k} y(p_{j,k}).
+\]
+Then
+\[
+  \Nmax(W,H)\geq \sum_{j=0}^{r-1} q_j .
+\]
+\end{proposition}
+
+\begin{proof}
+Translate the set of centres so that its bounding box is
+\(\rect{W}{H}\).  Use \(u\) and \(v\) as the common side directions for all
+unit squares.
+
+Consider two distinct centres \(p_{j,k}\) and \(p_{j',k'}\).  If \(j=j'\),
+then \(k\ne k'\), and
+\[
+  (p_{j,k}-p_{j,k'})\cdot u=k-k'
+\]
+has absolute value at least \(1\).  If \(j\ne j'\), then
+\[
+  (p_{j,k}-p_{j',k'})\cdot v=j-j'
+\]
+has absolute value at least \(1\).  In either case the two centres are
+separated by at least one unit along one of the common side axes of the
+squares.  Therefore the corresponding open unit-square interiors are disjoint.
+All centres lie in \(\rect{W}{H}\), so the construction gives the claimed
+lower bound.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:layered-square-axis-rows} is deliberately stated in a
+coordinate-free form.  It lets each row have its own offset \(\alpha_j\), while
+keeping consecutive rows one unit apart in the \(v\)-coordinate.  The
+rectangular sheared grid above is the special case in which the row offsets
+come from a single horizontal step; numerical witnesses often suggest more
+irregular row offsets that can later be mined into explicit instances of this
+proposition.
+\end{remark}
+
 \begin{corollary}[Four-square sheared grid]
 \label{prop:four-square-sheared-grid}
 Let \(0<h\leq1\).  If
