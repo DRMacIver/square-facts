@@ -37,11 +37,12 @@ TIGHTEN_ARGS ?= $(WITNESS) --seconds 5 --out $(TIGHTENED_WITNESS)
 CERTIFY_TIGHTENED_ARGS ?= $(TIGHTENED_WITNESS) --cert-out $(TIGHTENED_CERTIFICATE)
 CERTIFY_UNAVOIDABLE_ARGS ?= s_witnesses/unavoidable_inputs/2x2-one-point.json --cert-out $(UNAVOIDABLE_CERTIFICATE)
 SEARCH_CAMPAIGN_ARGS ?= --trials 100 --search-seconds 2 --tighten-seconds 1
+GREEDY_UNAVOIDABLE_ARGS ?= --mode all --trials 10 --write-candidates
 SAT_ARGS ?= --a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box --out $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 CELL_CHECK_ARGS ?= $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 export PDFLATEX
 
-.PHONY: all pdf doc literature-sources python-env figures atlas atlas-lowers atlas-direct atlas-enrich sat-impossible check-cell-packing rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable random-search-campaign witness lean check clean
+.PHONY: all pdf doc literature-sources python-env figures atlas atlas-lowers atlas-direct atlas-enrich sat-impossible check-cell-packing rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -140,6 +141,13 @@ certify-contained-packing:
 
 certify-unavoidable:
 	$(CARGO) run --release --package square-packing-tools --bin certify-unavoidable -- $(CERTIFY_UNAVOIDABLE_ARGS)
+
+greedy-unavoidable:
+	@if [ ! -x "$(PYTHON)" ]; then \
+		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
+		exit 1; \
+	fi
+	$(PYTHON) scripts/greedy_unavoidable.py $(GREEDY_UNAVOIDABLE_ARGS)
 
 random-search-campaign: rust
 	@if [ ! -x "$(PYTHON)" ]; then \

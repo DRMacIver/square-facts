@@ -1,0 +1,18 @@
+{
+  "certificate_kind": "unavoidable_set_v1",
+  "method": "interval_unavoidable_inari",
+  "valid": true,
+  "input": "s_witnesses/unavoidable_inputs/greedy-1p67x2p74-n2-center.json",
+  "scale": 100,
+  "a": "1.67",
+  "b": "2.74",
+  "strict_below_a_index": 166,
+  "strict_below_b_index": 273,
+  "upper_bound": 2,
+  "point_count": 2,
+  "source": "greedy unavoidable search; mode=center; seed=16538570; trial=11",
+  "nodes": 2889,
+  "covered_boxes": 1285,
+  "infeasible_boxes": 160,
+  "max_depth_seen": 22
+}

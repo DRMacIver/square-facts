@@ -140,6 +140,10 @@ For contained-packing upper bounds from unavoidable point sets, use
 directly.  Inputs live under `s_witnesses/unavoidable_inputs/`; checked
 certificates live under `s_witnesses/unavoidable/` and are imported by
 `make atlas`.
+The `greedy-unavoidable` target runs a randomized workbench for finding
+candidate unavoidable point sets.  Its outputs go under
+`build/greedy_unavoidable/`; treat them as proof-mining candidates until they
+are separately checked by `certify-unavoidable`.
 
 The `sat-impossible` target runs a deliberately targeted SAT abstraction for
 one rectangle and one target cardinality.  It is meant as an impossibility
