@@ -14,9 +14,10 @@ bounds come from explicit center constructions.
 
 For S_max, lower bounds come from contained axis-aligned grids and imported
 square-in-square witnesses.  Upper bounds come from area, Nagamochi's
-rectangle bound, proved square-side thresholds, and the relationship with
-N_max.  The two atlases are propagated together using the elementary
-inequalities relating N_max and S_max.
+rectangle bound, proved square-side thresholds, standalone literature
+thresholds, unavoidable-set certificates, and the relationship with N_max.
+The two atlases are propagated together using the elementary inequalities
+relating N_max and S_max.
 """
 
 from __future__ import annotations
@@ -54,7 +55,9 @@ class AtlasConfig:
     cert_dir: Path
     sat_cert_dir: Path
     s_witness_manifest: Path
+    s_thresholds_path: Path
     s_cert_dir: Path
+    s_unavoidable_cert_dir: Path
 
 
 @dataclass
@@ -879,9 +882,7 @@ def read_s_witness_bounds(
 
             if raw.get("proved", "").strip().lower() == "true":
                 proved_count += 1
-                below_index = floor_scaled(side, config.scale)
-                if Decimal(below_index) / Decimal(config.scale) >= side:
-                    below_index -= 1
+                below_index = threshold_below_index(side, config.scale)
                 if 0 <= below_index <= config.max_index:
                     upper = n - 1
                     upper_source = (
@@ -895,6 +896,46 @@ def read_s_witness_bounds(
                     )
 
     return lowers, uppers, witness_count, proved_count
+
+
+def threshold_below_index(side: Decimal, scale: int) -> int:
+    below_index = floor_scaled(side, scale)
+    if Decimal(below_index) / Decimal(scale) >= side:
+        below_index -= 1
+    return below_index
+
+
+def read_s_literature_thresholds(
+    config: AtlasConfig,
+) -> tuple[dict[tuple[int, int], tuple[int, str]], int]:
+    """Read standalone lower bounds for square-in-square thresholds.
+
+    A row with n and side means s(n) >= side, hence every smaller square has
+    S_max <= n - 1.  These are upper-bound inputs only; witnesses live in the
+    Kingbird manifest or in certified contained-packing JSON files.
+    """
+
+    uppers: dict[tuple[int, int], tuple[int, str]] = {}
+    threshold_count = 0
+    if not config.s_thresholds_path.exists():
+        return uppers, threshold_count
+
+    with config.s_thresholds_path.open(newline="") as file:
+        for raw in csv.DictReader(file):
+            n = int(raw["n"])
+            side = decimal_value(raw["side"])
+            below_index = threshold_below_index(side, config.scale)
+            if 0 <= below_index <= config.max_index:
+                source_name = raw.get("source", "").strip() or config.s_thresholds_path.stem
+                add_sat_upper(
+                    uppers,
+                    (below_index, below_index),
+                    n - 1,
+                    f"s_literature_threshold:{source_name}:{n}",
+                )
+                threshold_count += 1
+
+    return uppers, threshold_count
 
 
 def read_s_certified_lowers(
@@ -924,6 +965,37 @@ def read_s_certified_lowers(
             add_certified_lower(certified, key, n, source)
 
     return certified
+
+
+def read_s_unavoidable_uppers(
+    config: AtlasConfig,
+) -> tuple[dict[tuple[int, int], tuple[int, str]], int]:
+    uppers: dict[tuple[int, int], tuple[int, str]] = {}
+    certificate_count = 0
+    if not config.s_unavoidable_cert_dir.exists():
+        return uppers, certificate_count
+
+    for path in sorted(config.s_unavoidable_cert_dir.glob("*.json")):
+        with path.open() as file:
+            certificate = json.load(file, parse_float=Decimal)
+        if not certificate.get("valid"):
+            continue
+        if certificate.get("certificate_kind") != "unavoidable_set_v1":
+            raise SystemExit(f"{path}: unexpected S unavoidable certificate kind")
+        if int(certificate["scale"]) != config.scale:
+            continue
+
+        a_index = int(certificate["strict_below_a_index"])
+        b_index = int(certificate["strict_below_b_index"])
+        if a_index > config.max_index or b_index > config.max_index:
+            continue
+        upper = int(certificate["upper_bound"])
+        source = f"s_unavoidable:{path.name}"
+        for key in {(a_index, b_index), (b_index, a_index)}:
+            add_sat_upper(uppers, key, upper, source)
+        certificate_count += 1
+
+    return uppers, certificate_count
 
 
 def merge_row(existing: AtlasRow | None, candidate: AtlasRow) -> tuple[AtlasRow, bool, bool]:
@@ -1449,7 +1521,11 @@ def write_atlas(config: AtlasConfig) -> None:
     s_witness_lowers, s_witness_uppers, s_witness_count, s_proved_count = (
         read_s_witness_bounds(config)
     )
+    s_literature_uppers, s_literature_threshold_count = read_s_literature_thresholds(
+        config
+    )
     s_certified_lowers = read_s_certified_lowers(config)
+    s_unavoidable_uppers, s_unavoidable_count = read_s_unavoidable_uppers(config)
     size = config.max_index + 1
     lower = [[0] * size for _ in range(size)]
     upper = [[0] * size for _ in range(size)]
@@ -1561,6 +1637,12 @@ def write_atlas(config: AtlasConfig) -> None:
             s_threshold = s_witness_uppers.get((i, j))
             if s_threshold is not None and s_threshold[0] < s_hi:
                 s_hi, s_hi_source = s_threshold
+            s_literature_threshold = s_literature_uppers.get((i, j))
+            if s_literature_threshold is not None and s_literature_threshold[0] < s_hi:
+                s_hi, s_hi_source = s_literature_threshold
+            s_unavoidable = s_unavoidable_uppers.get((i, j))
+            if s_unavoidable is not None and s_unavoidable[0] < s_hi:
+                s_hi, s_hi_source = s_unavoidable
             s_candidate = AtlasRow(
                 a_index=i,
                 b_index=j,
@@ -1799,10 +1881,20 @@ def write_atlas(config: AtlasConfig) -> None:
         summary_file.write(f"S atlas file: {config.s_atlas_path}\n")
         summary_file.write(f"N atlas file: {config.atlas_path}\n")
         summary_file.write(f"S witness manifest: {config.s_witness_manifest}\n")
+        summary_file.write(f"S literature thresholds: {config.s_thresholds_path}\n")
         summary_file.write(f"S certificate directory: {config.s_cert_dir}\n")
+        summary_file.write(
+            f"S unavoidable certificate directory: {config.s_unavoidable_cert_dir}\n"
+        )
         summary_file.write(f"imported S witnesses loaded: {s_witness_count}\n")
-        summary_file.write(f"proved S square thresholds loaded: {s_proved_count}\n\n")
-        summary_file.write(f"certified S witness bounds loaded: {len(s_certified_lowers)}\n\n")
+        summary_file.write(f"proved S square thresholds loaded: {s_proved_count}\n")
+        summary_file.write(
+            f"literature S thresholds loaded: {s_literature_threshold_count}\n"
+        )
+        summary_file.write(f"certified S witness bounds loaded: {len(s_certified_lowers)}\n")
+        summary_file.write(
+            f"S unavoidable certificates loaded: {s_unavoidable_count}\n\n"
+        )
 
         summary_file.write(f"lower-bound updates this run: {s_lower_updates}\n")
         summary_file.write(f"upper-bound updates this run: {s_upper_updates}\n")
@@ -1902,9 +1994,19 @@ def parse_args() -> AtlasConfig:
         default=Path("s_witnesses/kingbird/manifest.csv"),
     )
     parser.add_argument(
+        "--s-thresholds-path",
+        type=Path,
+        default=Path("s_witnesses/literature_thresholds.csv"),
+    )
+    parser.add_argument(
         "--s-cert-dir",
         type=Path,
         default=Path("s_witnesses/certificates"),
+    )
+    parser.add_argument(
+        "--s-unavoidable-cert-dir",
+        type=Path,
+        default=Path("s_witnesses/unavoidable"),
     )
     parser.add_argument(
         "--out-dir",
@@ -1972,7 +2074,9 @@ def parse_args() -> AtlasConfig:
         cert_dir=args.cert_dir,
         sat_cert_dir=args.sat_cert_dir,
         s_witness_manifest=args.s_witness_manifest,
+        s_thresholds_path=args.s_thresholds_path,
         s_cert_dir=args.s_cert_dir,
+        s_unavoidable_cert_dir=args.s_unavoidable_cert_dir,
     )
 
 

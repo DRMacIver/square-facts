@@ -71,7 +71,24 @@ bound
   t<s \quad\Longrightarrow\quad \Smax(t,t)\leq n-1
 \]
 at the largest grid value \(t\) below \(s\).  Monotonicity then propagates that
-upper bound to all smaller rectangles.
+upper bound to all smaller rectangles.  Standalone literature lower bounds for
+thresholds, currently including Stromquist's
+\(s(11)\geq 2+4/\sqrt5\), are stored separately under
+\texttt{s\_witnesses/literature\_thresholds.csv} and enter the atlas in the
+same upper-bound-only way.
+
+The atlas can also read committed unavoidable-set certificates for
+\(\Smax\).  Such a certificate proves that every unit square wholly contained
+in a given \(A\times B\) rectangle hits at least one point of a finite set
+\(P\).  By the shrink argument of Lemma~\ref{lem:unavoidable}, this gives
+\[
+  a<A,\quad b<B
+  \quad\Longrightarrow\quad
+  \Smax(a,b)\leq |P|.
+\]
+The first tool for these certificates is deliberately modest: it supports the
+Friedman corner lemma as a named local check and has an interval-subdivision
+fallback for strict, numerically separated candidates.
 
 \section{Bounds entered directly}
 

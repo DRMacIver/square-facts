@@ -141,6 +141,13 @@ grid as the first concrete target.
       four side-midpoint cells; use it to investigate whether the remaining
       obstruction is genuinely orientation-theoretic or whether an actual
       eight-square packing exists nearby.
+16. Develop the unavoidable-set certificate workflow for `S_max` upper bounds.
+    The first `certify-unavoidable` tool imports the Friedman corner lemma and
+    has an interval-subdivision fallback for strict candidates.  Next useful
+    steps are to encode Friedman's triangle and side-strip local tests, certify
+    the published `s(5)` and `s(8)` point sets from the literature review, and
+    then search for rectangular unavoidable sets that improve unresolved
+    `S_max` cells.
 
 ## Verification Commands
 

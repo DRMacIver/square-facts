@@ -1,0 +1,18 @@
+{
+  "certificate_kind": "unavoidable_set_v1",
+  "method": "friedman_corner_lemma",
+  "valid": true,
+  "input": "s_witnesses/unavoidable_inputs/2x2-one-point.json",
+  "scale": 100,
+  "a": "2.0",
+  "b": "2.0",
+  "strict_below_a_index": 199,
+  "strict_below_b_index": 199,
+  "upper_bound": 1,
+  "point_count": 1,
+  "source": "Friedman corner unavoidable set for s(2) and s(3)",
+  "nodes": 0,
+  "covered_boxes": 0,
+  "infeasible_boxes": 0,
+  "max_depth_seen": 0
+}

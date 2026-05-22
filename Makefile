@@ -30,16 +30,18 @@ WITNESS ?= witnesses/candidates/3.95x4.86-n22.json
 CERTIFICATE ?= witnesses/certificates/3.95x4.86-n22.cert.json
 TIGHTENED_WITNESS ?= witnesses/candidates/3.95x4.86-n22-tight.json
 TIGHTENED_CERTIFICATE ?= witnesses/certificates/3.95x4.86-n22-tight.cert.json
+UNAVOIDABLE_CERTIFICATE ?= s_witnesses/unavoidable/2x2-one-point.cert.json
 SEARCH_ARGS ?= --a 3.95 --b 4.86 --n 22 --seconds 5 --out $(WITNESS)
 CERTIFY_ARGS ?= $(WITNESS) --cert-out $(CERTIFICATE)
 TIGHTEN_ARGS ?= $(WITNESS) --seconds 5 --out $(TIGHTENED_WITNESS)
 CERTIFY_TIGHTENED_ARGS ?= $(TIGHTENED_WITNESS) --cert-out $(TIGHTENED_CERTIFICATE)
+CERTIFY_UNAVOIDABLE_ARGS ?= s_witnesses/unavoidable_inputs/2x2-one-point.json --cert-out $(UNAVOIDABLE_CERTIFICATE)
 SEARCH_CAMPAIGN_ARGS ?= --trials 100 --search-seconds 2 --tighten-seconds 1
 SAT_ARGS ?= --a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box --out $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 CELL_CHECK_ARGS ?= $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 export PDFLATEX
 
-.PHONY: all pdf doc literature-sources python-env figures atlas atlas-lowers atlas-direct atlas-enrich sat-impossible check-cell-packing rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing random-search-campaign witness lean check clean
+.PHONY: all pdf doc literature-sources python-env figures atlas atlas-lowers atlas-direct atlas-enrich sat-impossible check-cell-packing rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -135,6 +137,9 @@ certify-tightened-packing:
 
 certify-contained-packing:
 	$(CARGO) run --release --package square-packing-tools --bin certify-packing -- --contained $(CERTIFY_ARGS)
+
+certify-unavoidable:
+	$(CARGO) run --release --package square-packing-tools --bin certify-unavoidable -- $(CERTIFY_UNAVOIDABLE_ARGS)
 
 random-search-campaign: rust
 	@if [ ! -x "$(PYTHON)" ]; then \

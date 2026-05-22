@@ -135,6 +135,12 @@ atlas entries, tries to find a `lower + 1` witness in the time budget, certifies
 raw and tightened placements separately when possible, and appends a progress
 CSV under `witnesses/campaigns/`.
 
+For contained-packing upper bounds from unavoidable point sets, use
+`make certify-unavoidable` or run the `certify-unavoidable` Rust binary
+directly.  Inputs live under `s_witnesses/unavoidable_inputs/`; checked
+certificates live under `s_witnesses/unavoidable/` and are imported by
+`make atlas`.
+
 The `sat-impossible` target runs a deliberately targeted SAT abstraction for
 one rectangle and one target cardinality.  It is meant as an impossibility
 workbench for selected hard cells, not as part of the routine atlas update.  It
