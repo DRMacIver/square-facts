@@ -109,6 +109,10 @@ grid as the first concrete target.
 13. Use the `S_max` atlas to look for contained-packing threshold problems that
     feed back into `N_max`, especially through the unit-margin and boundary
     cross-rules.
+    The current rectangular variants of the Stromquist 10-square packing are
+    only certified numerical witnesses; a useful next step is to extract a
+    clean parameterized construction or proof explaining the feasible
+    width-height tradeoff.
 14. Improve the orientation-aware SAT cuts.  The optional
     `--orientation-cell-cuts` path can now certify that a center-feasible SAT
     cell model cannot be realized by actual rotated unit squares, but it is

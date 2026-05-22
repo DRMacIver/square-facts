@@ -7,6 +7,7 @@ S_ATLAS_DIR := $(BUILD_DIR)/s_atlas
 ATLAS_FILE := atlas/bounds.csv
 S_ATLAS_FILE := atlas/s_bounds.csv
 CERT_DIR := witnesses/certificates
+S_CERT_DIR := s_witnesses/certificates
 UV_CACHE_DIR := $(BUILD_DIR)/uv-cache
 FIGURE_DIR := $(BUILD_DIR)/figures
 FIGURE_STAMP := $(FIGURE_DIR)/.stamp
@@ -36,7 +37,7 @@ SAT_ARGS ?= --a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box --out $(BUILD_DIR
 CELL_CHECK_ARGS ?= $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 export PDFLATEX
 
-.PHONY: all pdf doc python-env figures atlas atlas-lowers atlas-direct atlas-enrich sat-impossible check-cell-packing rust packing-search tighten-packing certify-packing certify-tightened-packing random-search-campaign witness lean check clean
+.PHONY: all pdf doc python-env figures atlas atlas-lowers atlas-direct atlas-enrich sat-impossible check-cell-packing rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -69,7 +70,7 @@ atlas:
 	$(PYTHON) scripts/bounds_atlas.py \
 		--atlas-path $(ATLAS_FILE) --s-atlas-path $(S_ATLAS_FILE) \
 		--report-dir $(ATLAS_DIR) --cert-dir $(CERT_DIR) \
-		--s-report-dir $(S_ATLAS_DIR)
+		--s-report-dir $(S_ATLAS_DIR) --s-cert-dir $(S_CERT_DIR)
 
 atlas-lowers:
 	@if [ ! -x "$(PYTHON)" ]; then \
@@ -79,7 +80,7 @@ atlas-lowers:
 	$(PYTHON) scripts/bounds_atlas.py \
 		--atlas-path $(ATLAS_FILE) --s-atlas-path $(S_ATLAS_FILE) \
 		--report-dir $(ATLAS_DIR) --cert-dir $(CERT_DIR) \
-		--s-report-dir $(S_ATLAS_DIR) \
+		--s-report-dir $(S_ATLAS_DIR) --s-cert-dir $(S_CERT_DIR) \
 		--recompute-direct-lowers
 
 atlas-direct:
@@ -90,7 +91,7 @@ atlas-direct:
 	$(PYTHON) scripts/bounds_atlas.py \
 		--atlas-path $(ATLAS_FILE) --s-atlas-path $(S_ATLAS_FILE) \
 		--report-dir $(ATLAS_DIR) --cert-dir $(CERT_DIR) \
-		--s-report-dir $(S_ATLAS_DIR) \
+		--s-report-dir $(S_ATLAS_DIR) --s-cert-dir $(S_CERT_DIR) \
 		--recompute-direct-bounds
 
 atlas-enrich:
@@ -101,7 +102,7 @@ atlas-enrich:
 	$(PYTHON) scripts/bounds_atlas.py \
 		--atlas-path $(ATLAS_FILE) --s-atlas-path $(S_ATLAS_FILE) \
 		--report-dir $(ATLAS_DIR) --cert-dir $(CERT_DIR) \
-		--s-report-dir $(S_ATLAS_DIR) \
+		--s-report-dir $(S_ATLAS_DIR) --s-cert-dir $(S_CERT_DIR) \
 		--d-max $(D_MAX) --exact-d-max $(EXACT_D_MAX) \
 		--recompute-bound-families
 
@@ -126,6 +127,9 @@ certify-packing:
 
 certify-tightened-packing:
 	$(CARGO) run --release --package square-packing-tools --bin certify-packing -- $(CERTIFY_TIGHTENED_ARGS)
+
+certify-contained-packing:
+	$(CARGO) run --release --package square-packing-tools --bin certify-packing -- --contained $(CERTIFY_ARGS)
 
 random-search-campaign: rust
 	@if [ ! -x "$(PYTHON)" ]; then \

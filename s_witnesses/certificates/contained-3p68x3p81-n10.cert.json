@@ -1,0 +1,17 @@
+{
+  "witness": "s_witnesses/candidates/contained-3p68x3p81-n10.json",
+  "method": "contained_interval_sat_inari",
+  "valid": true,
+  "contained": true,
+  "scale": 100,
+  "a": "3.68",
+  "b": "3.81",
+  "a_index": 368,
+  "b_index": 381,
+  "n": 10,
+  "source": "optimized rectangular variant of the Kingbird/Stromquist 10-square packing",
+  "square_count": 10,
+  "pair_count": 45,
+  "min_margin_lower": 0.0024240577205369984,
+  "min_containment_margin_lower": 0.002424057720460726
+}

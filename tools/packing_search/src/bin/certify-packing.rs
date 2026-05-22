@@ -21,6 +21,9 @@ struct Args {
 
     #[arg(long, default_value_t = 100)]
     scale: i64,
+
+    #[arg(long)]
+    contained: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -74,6 +77,7 @@ struct Certificate {
     witness: String,
     method: String,
     valid: bool,
+    contained: bool,
     scale: i64,
     a: String,
     b: String,
@@ -84,6 +88,8 @@ struct Certificate {
     square_count: usize,
     pair_count: usize,
     min_margin_lower: f64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    min_containment_margin_lower: Option<f64>,
 }
 
 fn interval_from_decimal(text: &str) -> Result<Interval> {
@@ -216,6 +222,20 @@ fn pair_margin(left: IntervalSquare, right: IntervalSquare) -> Interval {
     best.expect("there is at least one separating-axis candidate")
 }
 
+fn containment_margins(square: IntervalSquare, a: Interval, b: Interval) -> [Interval; 4] {
+    let half = interval_from_decimal("0.5").expect("0.5 is a valid interval");
+    let axes = square.axes();
+    let x_extent = half * (axes[0].0.abs() + axes[1].0.abs());
+    let y_extent = half * (axes[0].1.abs() + axes[1].1.abs());
+
+    [
+        square.x - x_extent,
+        a - square.x - x_extent,
+        square.y - y_extent,
+        b - square.y - y_extent,
+    ]
+}
+
 fn certify(args: &Args, witness: WitnessText) -> Result<Certificate> {
     if witness.n != witness.squares.len() {
         bail!(
@@ -226,6 +246,9 @@ fn certify(args: &Args, witness: WitnessText) -> Result<Certificate> {
     }
 
     let zero_text = NumberText("0".to_string());
+    let a_interval = witness.a.interval()?;
+    let b_interval = witness.b.interval()?;
+    let mut min_containment_margin_lower = if args.contained { f64::INFINITY } else { 0.0 };
     let mut squares = Vec::with_capacity(witness.squares.len());
 
     for (index, square) in witness.squares.iter().enumerate() {
@@ -239,6 +262,17 @@ fn certify(args: &Args, witness: WitnessText) -> Result<Certificate> {
         }
         if !decimal_le(&zero_text, &square.y)? || !decimal_le(&square.y, &witness.b)? {
             bail!("square {index} has y-coordinate outside [0,b]");
+        }
+        if args.contained {
+            for margin in containment_margins(certified_square, a_interval, b_interval) {
+                min_containment_margin_lower = min_containment_margin_lower.min(margin.inf());
+                if margin.inf() <= 0.0 {
+                    bail!(
+                        "square {index} is not certified contained; containment margin interval is {}",
+                        margin
+                    );
+                }
+            }
         }
         squares.push(certified_square);
     }
@@ -261,8 +295,14 @@ fn certify(args: &Args, witness: WitnessText) -> Result<Certificate> {
 
     Ok(Certificate {
         witness: args.witness.display().to_string(),
-        method: "interval_sat_inari".to_string(),
+        method: if args.contained {
+            "contained_interval_sat_inari"
+        } else {
+            "interval_sat_inari"
+        }
+        .to_string(),
         valid: true,
+        contained: args.contained,
         scale: args.scale,
         a: witness.a.0.clone(),
         b: witness.b.0.clone(),
@@ -273,6 +313,7 @@ fn certify(args: &Args, witness: WitnessText) -> Result<Certificate> {
         square_count: squares.len(),
         pair_count,
         min_margin_lower,
+        min_containment_margin_lower: args.contained.then_some(min_containment_margin_lower),
     })
 }
 
@@ -296,6 +337,9 @@ fn run() -> Result<()> {
         args.witness.display(),
         certificate.min_margin_lower
     );
+    if let Some(margin) = certificate.min_containment_margin_lower {
+        println!("min interval containment margin lower bound {margin:.12}");
+    }
 
     if let Some(path) = &args.cert_out {
         write_certificate(path, &certificate)?;

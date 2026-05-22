@@ -1520,6 +1520,30 @@ updating the lower bound, which preserves the implication.  It is enough to
 consider subset boxes whose sides pass through witness center coordinates,
 since every axis-parallel bounding box of a finite subset has that form.
 
+The same certificate format is also used for contained-square witnesses for
+\(\Smax\), with one extra interval check.  In contained mode the certifier
+verifies that, for each square, the interval lower bounds for the four
+quantities
+\[
+  x_i-r_i,\quad a-x_i-r_i,\quad y_i-r_i,\quad b-y_i-r_i
+\]
+are positive, where
+\[
+  r_i=\frac{|\cos\theta_i|+|\sin\theta_i|}{2}
+\]
+is the horizontal and vertical half-extent of the \(i\)-th rotated unit square.
+Together with the same separating-axis checks for pairwise disjoint interiors,
+this proves
+\[
+  \Smax(a,b)\geq n.
+\]
+The current atlas uses this for several rectangular variants of the
+Stromquist ten-square packing.  These do not introduce a new upper-bound
+theorem, but they improve \(\Nmax\) through
+Proposition~\ref{prop:boundary-margin}: a certified contained packing in
+\(\rect{a-1}{b-1}\) can be surrounded by the boundary construction to give a
+larger center-packing witness in \(\rect{a}{b}\).
+
 \section{Consistency propagation}
 
 After direct bounds and witnesses have been merged, the atlases are closed under

@@ -114,6 +114,13 @@ Search witnesses that matter should be written under `witnesses/candidates/`
 and committed.  Certified witnesses live under `witnesses/certificates/`; the
 certifier uses interval arithmetic to prove the saved centers are in the target
 rectangle and the corresponding unit-square interiors are pairwise disjoint.
+For contained-packing witnesses, use the same certifier with `--contained`:
+these candidates live under `s_witnesses/candidates/`, their certificates live
+under `s_witnesses/certificates/`, and `make atlas` imports them as lower
+bounds for `S_max`.  The contained check additionally proves that each whole
+rotated unit square lies inside the claimed rectangle.  The
+`certify-contained-packing` make target is a convenience wrapper around this
+mode.
 The `tighten-packing` target runs a post-search optimizer that keeps a valid
 placement but tries to shrink its center rectangle before certification.
 The `random-search-campaign` target repeatedly samples Pareto-maximal high-gap

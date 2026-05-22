@@ -53,6 +53,7 @@ class AtlasConfig:
     cert_dir: Path
     sat_cert_dir: Path
     s_witness_manifest: Path
+    s_cert_dir: Path
 
 
 @dataclass
@@ -840,6 +841,35 @@ def read_s_witness_bounds(
     return lowers, uppers, witness_count, proved_count
 
 
+def read_s_certified_lowers(
+    config: AtlasConfig,
+) -> dict[tuple[int, int], tuple[int, str]]:
+    certified: dict[tuple[int, int], tuple[int, str]] = {}
+    if not config.s_cert_dir.exists():
+        return certified
+
+    for path in sorted(config.s_cert_dir.glob("*.json")):
+        with path.open() as file:
+            certificate = json.load(file)
+        if not certificate.get("valid"):
+            continue
+        if not certificate.get("contained"):
+            raise SystemExit(f"{path}: S certificate is not marked contained")
+        if int(certificate["scale"]) != config.scale:
+            continue
+
+        a_index = int(certificate["a_index"])
+        b_index = int(certificate["b_index"])
+        if a_index > config.max_index or b_index > config.max_index:
+            continue
+        n = int(certificate["n"])
+        source = f"s_certified_witness:{path.name}"
+        for key in {(a_index, b_index), (b_index, a_index)}:
+            add_certified_lower(certified, key, n, source)
+
+    return certified
+
+
 def merge_row(existing: AtlasRow | None, candidate: AtlasRow) -> tuple[AtlasRow, bool, bool]:
     if existing is None:
         return candidate, True, True
@@ -1363,6 +1393,7 @@ def write_atlas(config: AtlasConfig) -> None:
     s_witness_lowers, s_witness_uppers, s_witness_count, s_proved_count = (
         read_s_witness_bounds(config)
     )
+    s_certified_lowers = read_s_certified_lowers(config)
     size = config.max_index + 1
     lower = [[0] * size for _ in range(size)]
     upper = [[0] * size for _ in range(size)]
@@ -1468,6 +1499,9 @@ def write_atlas(config: AtlasConfig) -> None:
             s_witness = s_witness_lowers.get((i, j))
             if s_witness is not None and s_witness[0] > s_lo:
                 s_lo, s_lo_source = s_witness
+            s_certified = s_certified_lowers.get((i, j))
+            if s_certified is not None and s_certified[0] > s_lo:
+                s_lo, s_lo_source = s_certified
             s_threshold = s_witness_uppers.get((i, j))
             if s_threshold is not None and s_threshold[0] < s_hi:
                 s_hi, s_hi_source = s_threshold
@@ -1709,8 +1743,10 @@ def write_atlas(config: AtlasConfig) -> None:
         summary_file.write(f"S atlas file: {config.s_atlas_path}\n")
         summary_file.write(f"N atlas file: {config.atlas_path}\n")
         summary_file.write(f"S witness manifest: {config.s_witness_manifest}\n")
+        summary_file.write(f"S certificate directory: {config.s_cert_dir}\n")
         summary_file.write(f"imported S witnesses loaded: {s_witness_count}\n")
         summary_file.write(f"proved S square thresholds loaded: {s_proved_count}\n\n")
+        summary_file.write(f"certified S witness bounds loaded: {len(s_certified_lowers)}\n\n")
 
         summary_file.write(f"lower-bound updates this run: {s_lower_updates}\n")
         summary_file.write(f"upper-bound updates this run: {s_upper_updates}\n")
@@ -1810,6 +1846,11 @@ def parse_args() -> AtlasConfig:
         default=Path("s_witnesses/kingbird/manifest.csv"),
     )
     parser.add_argument(
+        "--s-cert-dir",
+        type=Path,
+        default=Path("s_witnesses/certificates"),
+    )
+    parser.add_argument(
         "--out-dir",
         type=Path,
         help="deprecated alias for --report-dir",
@@ -1875,6 +1916,7 @@ def parse_args() -> AtlasConfig:
         cert_dir=args.cert_dir,
         sat_cert_dir=args.sat_cert_dir,
         s_witness_manifest=args.s_witness_manifest,
+        s_cert_dir=args.s_cert_dir,
     )
 
 
