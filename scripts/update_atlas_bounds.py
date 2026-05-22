@@ -23,6 +23,7 @@ from atlas_bound_sources import (
     contained_grid_lower,
     contained_upper_bound,
     initial_lower_bound,
+    read_n_one_sided_boundary_lowers,
     read_certified_lowers,
     read_rotated_witness_subset_lowers,
     read_shifted_s_square_threshold_n_uppers,
@@ -101,6 +102,11 @@ def parser() -> argparse.ArgumentParser:
         help="import lower bounds from rotated projection boxes of committed N witnesses",
     )
     argument_parser.add_argument(
+        "--n-boundary-lowers",
+        action="store_true",
+        help="derive N_max lower bounds from one-sided boundary rows and shifted N packings",
+    )
+    argument_parser.add_argument(
         "--bound-families",
         action="store_true",
         help="recompute expensive lattice lower tables and cell-cover upper bounds",
@@ -160,11 +166,13 @@ def main() -> None:
         or args.direct_bounds
         or args.source_bounds
         or args.rotated_witness_lowers
+        or args.n_boundary_lowers
         or args.bound_families
     ):
         raise SystemExit(
             "choose at least one of --direct-lowers, --direct-bounds, "
-            "--source-bounds, --rotated-witness-lowers, or --bound-families"
+            "--source-bounds, --rotated-witness-lowers, --n-boundary-lowers, "
+            "or --bound-families"
         )
     config = make_config(args)
     n_existing = read_existing_atlas(config.atlas_path)
@@ -178,6 +186,7 @@ def main() -> None:
 
     certified_lowers = {}
     rotated_witness_lowers = {}
+    n_boundary_lowers = {}
     sat_uppers = {}
     shifted_s_threshold_n_uppers = {}
     s_witness_lowers = {}
@@ -197,6 +206,8 @@ def main() -> None:
         s_unavoidable_uppers, _ = read_s_unavoidable_uppers(config)
     if args.rotated_witness_lowers:
         rotated_witness_lowers = read_rotated_witness_subset_lowers(config)
+    if args.n_boundary_lowers:
+        n_boundary_lowers = read_n_one_sided_boundary_lowers(config, n_existing)
 
     n_rows: list[AtlasRow] = []
     s_rows: list[AtlasRow] = []
@@ -239,7 +250,11 @@ def main() -> None:
                 row, lower_updated, _ = merge_row(row, candidate)
                 n_lower_updates += int(lower_updated)
 
-            for source_lower in (certified_lowers, rotated_witness_lowers):
+            for source_lower in (
+                certified_lowers,
+                rotated_witness_lowers,
+                n_boundary_lowers,
+            ):
                 certified = source_lower.get(key)
                 if certified is None:
                     continue

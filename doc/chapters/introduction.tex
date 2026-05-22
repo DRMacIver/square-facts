@@ -117,6 +117,38 @@ the translated contained packing.  The union gives an admissible
 \(2\floor{a}+2\floor{b}+\Smax(a-1,b-1)\) squares.
 \end{proof}
 
+\begin{proposition}[One-sided boundary lift]\label{prop:one-sided-boundary-lift}
+Let
+\[
+  \rho=\frac{1+\sqrt2}{2}.
+\]
+If \(b\geq\rho\), then
+\[
+  \Nmax(a,b)\geq \floor a+1+\Nmax(a,b-\rho).
+\]
+The same conclusion holds with the two coordinates interchanged.
+\end{proposition}
+
+\begin{proof}
+Place \(\floor a+1\) axis-parallel unit squares with centers
+\[
+  (0,0),(1,0),\ldots,(\floor a,0).
+\]
+These boundary squares have disjoint interiors, and their parts inside the
+rectangle lie at height at most \(1/2\).
+
+Now take any packing counted by \(\Nmax(a,b-\rho)\), and translate all its
+centers upward by \(\rho\).  Every unit square, regardless of rotation, lies
+inside the disk of radius \(\sqrt2/2\) around its center.  Therefore every
+translated square lies at height at least
+\[
+  \rho-\frac{\sqrt2}{2}=\frac12,
+\]
+so its interior is disjoint from the boundary row.  The translated centers lie
+in \(\rect{a}{b}\), and the translated packing remains internally
+interior-disjoint.  This gives the claimed lower bound.
+\end{proof}
+
 \begin{figure}[htbp]
 \centering
 \begin{minipage}{0.58\textwidth}

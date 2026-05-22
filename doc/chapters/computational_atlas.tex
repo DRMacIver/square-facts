@@ -364,6 +364,16 @@ construction is applied only over the finite range \(2\leq r,q\leq12\), which
 is already more than enough to cover all improvements currently found on the
 \(0\leq a,b\leq5\) atlas.
 
+There is also an opt-in lower-bound updater for
+Proposition~\ref{prop:one-sided-boundary-lift}.  It uses the rounded-up margin
+\[
+  \left\lceil 100\cdot\frac{1+\sqrt2}{2}\right\rceil=121
+\]
+on the atlas grid, so each application is conservative.  The update is kept
+outside the routine closure because it is a construction source: it imports new
+lower bounds from the current persisted \(\Nmax\) lower bounds before the
+ordinary consistency pass propagates them.
+
 \section{Certified witnesses and subset boxes}
 
 The atlas also reads saved numerical witnesses.  A witness is a list

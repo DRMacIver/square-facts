@@ -99,6 +99,67 @@ def ceil_sqrt(value: int) -> int:
     return root + 1
 
 
+def one_sided_boundary_margin_units(scale: int) -> int:
+    """Return ceil(scale * (1 + sqrt(2)) / 2)."""
+
+    value = scale
+    while (2 * value - scale) ** 2 < 2 * scale * scale:
+        value += 1
+    while (
+        value > 0
+        and 2 * (value - 1) >= scale
+        and (2 * (value - 1) - scale) ** 2 >= 2 * scale * scale
+    ):
+        value -= 1
+    return value
+
+
+def read_n_one_sided_boundary_lowers(
+    config: BoundSourceConfig,
+    existing: dict[tuple[int, int], AtlasRow],
+) -> dict[tuple[int, int], tuple[int, str]]:
+    """Build lower bounds from one boundary row plus a shifted N packing.
+
+    A row of axis-aligned unit squares centered on one side of the rectangle
+    occupies only the half-unit collar next to that side.  Any other unit
+    square is contained in its circumdisk of radius sqrt(2)/2, so an arbitrary
+    N_max packing shifted past a margin (1+sqrt(2))/2 is disjoint from the
+    boundary row.
+    """
+
+    size = config.max_index + 1
+    margin = one_sided_boundary_margin_units(config.scale)
+    lower = [[0] * size for _ in range(size)]
+    original = [[0] * size for _ in range(size)]
+    source = [[""] * size for _ in range(size)]
+
+    for i in range(size):
+        for j in range(size):
+            row = existing.get((i, j))
+            if row is not None:
+                lower[i][j] = original[i][j] = row.lower
+
+    for i in range(size):
+        for j in range(size):
+            if j >= margin:
+                candidate = i // config.scale + 1 + lower[i][j - margin]
+                if candidate > lower[i][j]:
+                    lower[i][j] = candidate
+                    source[i][j] = f"one_sided_boundary_y:margin={margin}"
+            if i >= margin:
+                candidate = j // config.scale + 1 + lower[i - margin][j]
+                if candidate > lower[i][j]:
+                    lower[i][j] = candidate
+                    source[i][j] = f"one_sided_boundary_x:margin={margin}"
+
+    updates: dict[tuple[int, int], tuple[int, str]] = {}
+    for i in range(size):
+        for j in range(size):
+            if lower[i][j] > original[i][j]:
+                updates[(i, j)] = (lower[i][j], source[i][j])
+    return updates
+
+
 def below_small_area_chord_threshold(product: int, scale: int) -> bool:
     """Return whether (product / scale^2) < sqrt(4*sqrt(2)-5)/2."""
 
