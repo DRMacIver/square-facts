@@ -195,10 +195,41 @@ fn pair_axis_margin_bounds(left: SquareBox, right: SquareBox) -> Result<[MarginB
     ])
 }
 
+fn interval_abs_sup(value: Interval) -> f64 {
+    value.inf().abs().max(value.sup().abs())
+}
+
+fn forced_center_in_square_neighborhood(
+    center_delta: (Interval, Interval),
+    square_axes: [(Interval, Interval); 2],
+) -> bool {
+    let along_first = dot(center_delta, square_axes[0]);
+    let along_second = dot(center_delta, square_axes[1]);
+    let excess_first = (interval_abs_sup(along_first) - 0.5).max(0.0);
+    let excess_second = (interval_abs_sup(along_second) - 0.5).max(0.0);
+    excess_first * excess_first + excess_second * excess_second < 0.25
+}
+
+fn pair_forced_disk_overlap(left: SquareBox, right: SquareBox) -> Result<bool> {
+    let (left_x, left_y, left_theta) = square_intervals(left)?;
+    let (right_x, right_y, right_theta) = square_intervals(right)?;
+    let left_axes = axes(left_theta);
+    let right_axes = axes(right_theta);
+    let left_to_right = (right_x - left_x, right_y - left_y);
+    let right_to_left = (left_x - right_x, left_y - right_y);
+    Ok(
+        forced_center_in_square_neighborhood(left_to_right, left_axes)
+            || forced_center_in_square_neighborhood(right_to_left, right_axes),
+    )
+}
+
 fn classify(search_box: &SearchBox) -> Result<BoxStatus> {
     let mut all_pairs_forced_disjoint = true;
     for i in 0..search_box.squares.len() {
         for j in (i + 1)..search_box.squares.len() {
+            if pair_forced_disk_overlap(search_box.squares[i], search_box.squares[j])? {
+                return Ok(BoxStatus::Infeasible);
+            }
             let margins = pair_axis_margin_bounds(search_box.squares[i], search_box.squares[j])?;
             if margins.iter().all(|margin| margin.upper < 0.0) {
                 return Ok(BoxStatus::Infeasible);
@@ -222,6 +253,9 @@ fn classify_axis_assignment(
 ) -> Result<BoxStatus> {
     let mut forced = true;
     for (pair_index, &(i, j)) in pairs.iter().enumerate() {
+        if pair_forced_disk_overlap(search_box.squares[i], search_box.squares[j])? {
+            return Ok(BoxStatus::Infeasible);
+        }
         let margins = pair_axis_margin_bounds(search_box.squares[i], search_box.squares[j])?;
         let margin = margins[assignment[pair_index]];
         if margin.upper < 0.0 {
