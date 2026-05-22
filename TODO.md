@@ -274,6 +274,31 @@ grid as the first concrete target.
       SAT; their corner-seeded local searches still stop at positive overlap
       (`0.00821` and `0.01004`, respectively).  These are useful examples for
       proof mining, but they are not certificates.
+    - A vertical line-intersection pruning pass is now implemented in the
+      orientation checker.  For selected cell boxes of total width at most
+      `1`, it intersects every candidate square with the middle vertical line,
+      interval-bounds the possible lower and upper chord extents for each
+      angle box, and rejects a branch if no ordering of those line intervals
+      can fit inside the selected `y` boxes.  This cuts the earlier fine
+      survivor `build/sat/0p21x2p99-n4-grid0p01.json` in `329` nodes and the
+      harder survivor
+      `build/sat/0p21x2p99-n4-grid0p01-orient-align-center-200.json` in
+      `18537` nodes.  With this pruning, a `0.01` CEGAR run with orientation
+      cuts eliminated `432` survivors before finding a model that needed a
+      higher checker budget; at `200k` nodes per orientation check it reached
+      the iteration limit after `1492` orientation cuts rather than UNSAT.
+    - The SAT workbench also has `--orientation-cell-translate-cuts`, which
+      turns one orientation-infeasible selected-cell pattern into exact cuts
+      for all uniform grid translations of the same pattern.  On this specific
+      `0.21 x 2.99` edge-spanning strip problem it did not improve the CEGAR
+      count, because the surviving patterns already span essentially the full
+      width and height.  It may still be useful on less edge-forced cells.
+    - A natural next implementation step is a broader orientation cut that
+      proves infeasibility for row-band or small box families and adds a
+      cardinality cut over those bands.  A direct full-width row-band check for
+      rows `0,100,199,298` was still `unknown` at a `1M` node budget, so this
+      needs either a stronger line-chord theorem or more structure than simply
+      widening each selected cell across the whole strip.
 
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected

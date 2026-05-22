@@ -204,7 +204,13 @@ proves that no assignment of rotated unit squares can realize it.  This option
 is substantially slower and should only be used for targeted certificate
 generation.  The checker and SAT workbench both expose a position-branch weight
 for proof-mining these cases; smaller values prioritize angle refinement, while
-larger values prioritize splitting center-coordinate intervals.
+larger values prioritize splitting center-coordinate intervals.  The checker
+also uses a vertical line-intersection pruning pass: when all selected center
+boxes lie in a strip of width at most `1`, any actual packing gives disjoint
+vertical chord intervals on the middle line, and interval bounds on those
+chords can rule out a whole angle/position box.
+Pass `--orientation-cell-translate-cuts` to the SAT workbench to cut every
+uniform grid translation of an orientation-infeasible selected-cell pattern.
 The cheaper `--corner-sat-cuts` option adds a finite privileged-corner SAT
 check before the interval orientation checker.  For each selected center cell it
 chooses exactly one grid cell for a distinguished square corner, adds pairwise

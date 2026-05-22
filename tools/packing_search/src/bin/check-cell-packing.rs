@@ -76,6 +76,13 @@ struct MarginBounds {
     upper: f64,
 }
 
+#[derive(Clone, Copy, Debug)]
+struct ChordBounds {
+    below: f64,
+    above: f64,
+    length: f64,
+}
+
 fn parse_bound(text: &str) -> Result<f64> {
     if let Some((numerator, denominator)) = text.split_once('/') {
         let numerator: f64 = numerator
@@ -213,6 +220,163 @@ fn pair_forced_circumdisk_disjoint(left: SquareBox, right: SquareBox) -> bool {
     let dx = interval_gap(left.x_low, left.x_high, right.x_low, right.x_high);
     let dy = interval_gap(left.y_low, left.y_high, right.y_low, right.y_high);
     next_down(dx * dx + dy * dy) > 2.0
+}
+
+fn vertical_line_x(search_box: &SearchBox) -> Option<f64> {
+    let x_low = search_box
+        .squares
+        .iter()
+        .map(|square| square.x_low)
+        .fold(f64::INFINITY, f64::min);
+    let x_high = search_box
+        .squares
+        .iter()
+        .map(|square| square.x_high)
+        .fold(f64::NEG_INFINITY, f64::max);
+    if !x_low.is_finite() || !x_high.is_finite() || x_high - x_low > 1.0 {
+        None
+    } else {
+        Some((x_low + x_high) / 2.0)
+    }
+}
+
+fn update_vertical_constraint(
+    lower_sup: &mut f64,
+    upper_inf: &mut f64,
+    offset: Interval,
+    coefficient: Interval,
+    denominator: Interval,
+) -> Result<()> {
+    if denominator.inf() <= 0.0 {
+        return Ok(());
+    }
+    let half = interval(0.5, 0.5)?;
+    let lower = (-half - offset * coefficient) / denominator;
+    let upper = (half - offset * coefficient) / denominator;
+    *lower_sup = lower_sup.max(lower.sup());
+    *upper_inf = upper_inf.min(upper.inf());
+    Ok(())
+}
+
+fn vertical_chord_bounds(square: SquareBox, line_x: f64) -> Result<Option<ChordBounds>> {
+    let max_offset = (line_x - square.x_low)
+        .abs()
+        .max((line_x - square.x_high).abs());
+    if max_offset > 0.5 {
+        return Ok(None);
+    }
+
+    let (x, _, theta) = square_intervals(square)?;
+    let offset = interval(line_x, line_x)? - x;
+    let c = theta.cos();
+    let s = theta.sin();
+    let mut lower_sup = f64::NEG_INFINITY;
+    let mut upper_inf = f64::INFINITY;
+
+    // |offset*c + y*s| <= 1/2
+    update_vertical_constraint(&mut lower_sup, &mut upper_inf, offset, c, s)?;
+    // |-offset*s + y*c| <= 1/2
+    update_vertical_constraint(&mut lower_sup, &mut upper_inf, -offset, s, c)?;
+
+    if !lower_sup.is_finite() || !upper_inf.is_finite() {
+        return Ok(Some(ChordBounds {
+            below: 0.0,
+            above: 0.0,
+            length: 0.0,
+        }));
+    }
+    let below = next_down((-lower_sup).max(0.0));
+    let above = next_down(upper_inf.max(0.0));
+    let length = next_down((upper_inf - lower_sup).max(0.0));
+    Ok(Some(ChordBounds {
+        below,
+        above,
+        length,
+    }))
+}
+
+fn vertical_chord_order_possible(
+    search_box: &SearchBox,
+    chords: &[ChordBounds],
+    order: &[usize],
+) -> bool {
+    if order.is_empty() {
+        return true;
+    }
+    if order.len() == 1 {
+        return true;
+    }
+    for pair in order.windows(2) {
+        let lower = pair[0];
+        let upper = pair[1];
+        let required_gap = next_down(chords[lower].above + chords[upper].below);
+        let possible_gap =
+            next_up(search_box.squares[upper].y_high - search_box.squares[lower].y_low);
+        if possible_gap < required_gap {
+            return false;
+        }
+    }
+
+    let first = order[0];
+    let last = *order.last().expect("nonempty order");
+    let mut required_span = chords[first].above + chords[last].below;
+    for &middle in &order[1..order.len() - 1] {
+        required_span += chords[middle].length;
+    }
+    let possible_span = next_up(search_box.squares[last].y_high - search_box.squares[first].y_low);
+    possible_span >= next_down(required_span)
+}
+
+fn any_vertical_chord_order_possible(
+    search_box: &SearchBox,
+    chords: &[ChordBounds],
+    order: &mut Vec<usize>,
+    remaining: &mut Vec<usize>,
+) -> bool {
+    if remaining.is_empty() {
+        return vertical_chord_order_possible(search_box, chords, order);
+    }
+
+    for index in (0..remaining.len()).rev() {
+        let value = remaining.remove(index);
+        order.push(value);
+        let prefix_possible =
+            order.len() < 2 || vertical_chord_order_possible(search_box, chords, order);
+        if prefix_possible
+            && any_vertical_chord_order_possible(search_box, chords, order, remaining)
+        {
+            return true;
+        }
+        order.pop();
+        remaining.insert(index, value);
+    }
+    false
+}
+
+fn vertical_chord_infeasible(search_box: &SearchBox) -> Result<bool> {
+    if search_box.squares.len() > 7 {
+        return Ok(false);
+    }
+    let Some(line_x) = vertical_line_x(search_box) else {
+        return Ok(false);
+    };
+
+    let mut chords = Vec::with_capacity(search_box.squares.len());
+    for square in search_box.squares.iter().copied() {
+        let Some(chord) = vertical_chord_bounds(square, line_x)? else {
+            return Ok(false);
+        };
+        chords.push(chord);
+    }
+
+    let mut order = Vec::with_capacity(search_box.squares.len());
+    let mut remaining: Vec<_> = (0..search_box.squares.len()).collect();
+    Ok(!any_vertical_chord_order_possible(
+        search_box,
+        &chords,
+        &mut order,
+        &mut remaining,
+    ))
 }
 
 fn interval_abs_sup(value: Interval) -> f64 {
@@ -378,6 +542,9 @@ fn forced_axis_alignment_infeasible(search_box: &SearchBox) -> bool {
 }
 
 fn classify(search_box: &SearchBox) -> Result<BoxStatus> {
+    if vertical_chord_infeasible(search_box)? {
+        return Ok(BoxStatus::Infeasible);
+    }
     if forced_axis_alignment_infeasible(search_box) {
         return Ok(BoxStatus::Infeasible);
     }
@@ -411,6 +578,9 @@ fn classify_axis_assignment(
     pairs: &[(usize, usize)],
     assignment: &[usize],
 ) -> Result<BoxStatus> {
+    if vertical_chord_infeasible(search_box)? {
+        return Ok(BoxStatus::Infeasible);
+    }
     if forced_axis_alignment_infeasible(search_box) {
         return Ok(BoxStatus::Infeasible);
     }

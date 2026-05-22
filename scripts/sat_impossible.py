@@ -1014,7 +1014,52 @@ def add_center_interval_cut(solver: Solver, selected: list[int]) -> int:
     return 1
 
 
-def add_orientation_cell_cut(solver: Solver, selected: list[int]) -> int:
+def same_cell_shape(first: Cell, second: Cell) -> bool:
+    return (
+        first.right - first.left == second.right - second.left
+        and first.top - first.bottom == second.top - second.bottom
+    )
+
+
+def add_translated_subset_cuts(
+    solver: Solver,
+    selected: list[int],
+    cells: list[Cell],
+    columns: int,
+    rows: int,
+) -> int:
+    selected_cells = [cell_for_var(literal, cells) for literal in selected]
+    min_ix = min(cell.ix for cell in selected_cells)
+    max_ix = max(cell.ix for cell in selected_cells)
+    min_iy = min(cell.iy for cell in selected_cells)
+    max_iy = max(cell.iy for cell in selected_cells)
+    added = 0
+    for dx in range(-min_ix, columns - max_ix):
+        for dy in range(-min_iy, rows - max_iy):
+            translated: list[int] = []
+            valid = True
+            for original in selected_cells:
+                shifted = cells[var_for(original.ix + dx, original.iy + dy, columns) - 1]
+                if not same_cell_shape(original, shifted):
+                    valid = False
+                    break
+                translated.append(var_for(shifted.ix, shifted.iy, columns))
+            if valid:
+                solver.add_clause([-literal for literal in translated])
+                added += 1
+    return added
+
+
+def add_orientation_cell_cut(
+    solver: Solver,
+    selected: list[int],
+    cells: list[Cell],
+    columns: int,
+    rows: int,
+    translate_cuts: bool,
+) -> int:
+    if translate_cuts:
+        return add_translated_subset_cuts(solver, selected, cells, columns, rows)
     solver.add_clause([-literal for literal in selected])
     return 1
 
@@ -2189,7 +2234,12 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     last_orientation_cell_check = orientation_check
                     if orientation_check.status == "infeasible":
                         lazy_orientation_cell_cuts += add_orientation_cell_cut(
-                            solver, selected
+                            solver,
+                            selected,
+                            cells,
+                            columns,
+                            rows,
+                            args.orientation_cell_translate_cuts,
                         )
                         continue
                     if orientation_check.status == "error":
@@ -2289,6 +2339,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "orientation_cell_max_nodes": args.orientation_cell_max_nodes,
             "orientation_cell_max_depth": args.orientation_cell_max_depth,
             "orientation_cell_position_branch_weight": args.orientation_cell_position_branch_weight,
+            "orientation_cell_translate_cuts": args.orientation_cell_translate_cuts,
             "center_search": args.center_search,
             "center_search_starts": args.center_search_starts,
             "center_search_tolerance": args.center_search_tolerance,
@@ -2624,6 +2675,15 @@ def main() -> None:
         help=(
             "position interval weight passed to check-cell-packing when "
             "--orientation-cell-cuts is enabled"
+        ),
+    )
+    parser.add_argument(
+        "--orientation-cell-translate-cuts",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "when an orientation cell model is infeasible, also cut all uniform "
+            "grid translations of that selected cell pattern"
         ),
     )
     parser.add_argument(

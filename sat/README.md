@@ -24,3 +24,10 @@ and a corner cell.
 Some runs also report `lazy_ordered_chain_cuts`.  These are center-only cuts:
 the selected cells contain a vertically ordered chain whose mandatory adjacent
 center gaps already require more height than the cell chain has available.
+
+Runs with `--orientation-cell-cuts` may also use
+`--orientation-cell-translate-cuts`.  In that mode, when the interval
+orientation checker proves one selected cell pattern infeasible, the SAT loop
+also cuts every uniform grid translation of that same pattern that stays inside
+the rectangle and uses congruent grid cells.  This is still a diagnostic
+workbench cut, not an independent proof log.
