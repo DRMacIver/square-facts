@@ -6,10 +6,10 @@ See `TODO.md` for current follow-up tasks and verification commands.
 
 ## Current contents
 
-- `doc/center_bound.tex` gives the first exposition note: if the centers of
-  `N` interior-disjoint arbitrarily rotated unit squares lie in an `a` by `b`
-  axis-parallel rectangle, then `N <= (a + 1)(b + 1)`, with equality for
-  integer `a` and `b`.
+- `doc/square_packing_book.tex` is the main exposition.  It is split into
+  chapter files under `doc/chapters/` and includes the center-bound theorem,
+  small-rectangle obstructions, lattice constructions, the computational atlas,
+  and a literature review.
 - `SquareFacts/Basic.lean` contains the checked Lean formalization of the
   finite score bookkeeping lemma used by the note, plus the integer grid
   cardinality for the sharpness construction.
@@ -48,6 +48,7 @@ The repository has a small `make`-based build system:
 ```bash
 make pdf    # writes build/square_packing_book.pdf
 make figures  # regenerates book heatmaps and witness-gallery inputs
+make literature-sources  # downloads cached literature PDFs/pages under build/
 make lean   # checks the Lean proofs
 make rust   # builds the Rust search tools
 make python-env  # creates .venv from pyproject.toml/uv.lock with uv
@@ -193,8 +194,9 @@ rg -n "sorry|admit|axiom" SquareFacts
 
 ## Formalization status
 
-The center-bound theorem from `doc/center_bound.tex` is fully formalized.  The
-main checked endpoint is:
+The center-bound theorem from Chapter 3 of `doc/square_packing_book.tex`
+(`doc/chapters/center_bound.tex`) is fully formalized.  The main checked
+endpoint is:
 
 ```lean
 SquareFacts.CenterBound.card_le_of_rotated_unit_square_centers
@@ -218,8 +220,8 @@ checked.
 The first center-bound theorem is complete.  Useful follow-up work is now
 maintenance-oriented:
 
-1. Keep `doc/center_bound.tex` aligned with theorem names and proof structure as
-   Lean files are reorganized.
+1. Keep `doc/chapters/center_bound.tex` aligned with theorem names and proof
+   structure as Lean files are reorganized.
 2. Optionally shorten or refactor the long measure-decomposition proofs in
    `SquareFacts/RotatedSquare.lean`.
 3. Add new square-packing results on top of the checked center-bound theorem.

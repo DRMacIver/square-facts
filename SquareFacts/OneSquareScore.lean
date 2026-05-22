@@ -5,8 +5,8 @@ namespace SquareFacts
 namespace OneSquareScore
 
 /-!
-This file records the algebraic core of the one-square score lemma used in
-`doc/center_bound.tex`.
+This file records the algebraic core of the one-square score lemma used in the
+center-bound chapter of `doc/square_packing_book.tex`.
 
 After translating the square center to the origin and reflecting/rotating by
 right angles, the part of a rotated unit square in the first quadrant is the

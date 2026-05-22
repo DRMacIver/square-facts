@@ -42,8 +42,8 @@ SquareFacts.RotatedSquare.centeredRectangleScoreMeasure_real_openUnitSquare_ge_o
 
 ## Follow-Up Tasks
 
-1. Keep `doc/center_bound.tex`, `README.md`, and this file synchronized with
-   theorem names after future refactors.
+1. Keep `doc/chapters/center_bound.tex`, `README.md`, and this file
+   synchronized with theorem names after future refactors.
 2. Consider refactoring long proof blocks in `SquareFacts/RotatedSquare.lean`
    into smaller reusable measure/symmetry lemmas.
 3. Consider adding a short public API section or examples showing how to apply

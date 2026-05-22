@@ -1,0 +1,723 @@
+\chapter{Rotated Lattice Lower Bounds}
+\label{ch:lattice-construction}
+
+\section{A basic lattice lemma}
+
+The elementary axis-parallel construction places centers at the integer grid
+points in \(\rect{a}{b}\), giving
+\[
+  \Nmax(a,b)\ge (\floor{a}+1)(\floor{b}+1).
+\]
+There is also a useful one-dimensional rotated construction.  Let
+\(d=\sqrt{a^2+b^2}\).  If \(d>0\), orient the squares so that one side
+direction is \(u=(a,b)/d\), and place centers at
+\[
+  0,u,2u,\ldots,\floor d\,u.
+\]
+All these centers lie on the diagonal segment of \(\rect{a}{b}\), and
+consecutive centers differ by one side vector.  Thus the corresponding squares
+touch side-to-side and have disjoint interiors.  Hence
+\[
+  \Nmax(a,b)\ge \floor{\sqrt{a^2+b^2}}+1.
+\]
+
+For three squares there is a second small construction that is useful in
+rectangles which are moderately narrow but not extremely narrow.  Let
+\(1/\sqrt2\leq s\leq1\), set \(c=\sqrt{1-s^2}\), and take
+\[
+  u=(c,s),\qquad v=(-s,c).
+\]
+Since \(c\leq s\), the three points
+\[
+  0,\qquad
+  u-\left(1-\frac cs\right)v,\qquad
+  u+\frac cs v
+\]
+all lie in \(\rect{s}{1/s}\).  In the \(u,v\)-coordinate system their pairwise
+differences have either \(u\)-coordinate or \(v\)-coordinate of absolute value
+at least \(1\), so Lemma~\ref{lem:lattice-disjoint} shows that the three
+corresponding unit squares have disjoint interiors.  Consequently,
+\[
+  \frac1{\sqrt2}\leq s\leq1,\quad h\geq\frac1s
+  \quad\Longrightarrow\quad
+  \Nmax(s,h)\geq3.
+\]
+
+There is also a simple three-square construction for thinner but taller
+rectangles.  Suppose \(h\geq\sqrt2\) and \(r+h/2\geq\sqrt2\).  Use common side
+directions
+\[
+  u=\frac{(1,1)}{\sqrt2},\qquad v=\frac{(-1,1)}{\sqrt2},
+\]
+and place centers at
+\[
+  (0,h/2),\qquad (r,0),\qquad (r,h).
+\]
+The vertical pair has projection \(h/\sqrt2\geq1\) on both \(u\) and \(v\).
+The two slanted differences have projection
+\[
+  \frac{r+h/2}{\sqrt2}\geq1
+\]
+on \(u\) or \(v\), respectively.  Hence these three unit squares have
+disjoint interiors, so
+\[
+  h\geq\sqrt2,\quad r+\frac h2\geq\sqrt2
+  \quad\Longrightarrow\quad
+  \Nmax(r,h)\geq3.
+\]
+
+The same idea gives a longer alternating two-column chain.  The version below
+is deliberately not optimized over the orientation: the fixed \(45^\circ\)
+orientation is enough to close a broad family of thin-strip lower-bound gaps.
+
+\begin{proposition}[Alternating \(45^\circ\) chain]
+\label{prop:alternating-45-chain}
+Let \(w,h\geq0\), and put
+\[
+  \tau(w)=\max\left\{\frac1{\sqrt2},\,\sqrt2-w\right\}.
+\]
+For every integer \(n\geq1\), if
+\[
+  h\geq (n-1)\tau(w),
+\]
+then
+\[
+  \Nmax(w,h)\geq n.
+\]
+The same conclusion holds with the two sides interchanged.
+\end{proposition}
+
+\begin{proof}
+The case \(n=1\) is immediate, so assume \(n\geq2\).  Use the common side
+directions
+\[
+  u=\frac{(1,1)}{\sqrt2},
+  \qquad
+  v=\frac{(-1,1)}{\sqrt2}.
+\]
+Place centers
+\[
+  P_k=
+  \begin{cases}
+    (0,k\tau(w)), & k \text{ even},\\
+    (w,k\tau(w)), & k \text{ odd},
+  \end{cases}
+  \qquad 0\leq k<n.
+\]
+These centers have horizontal span \(w\) and vertical span
+\((n-1)\tau(w)\), so they lie in \(\rect{w}{h}\).
+
+It remains to check disjointness.  Take \(i<j\) and put \(m=j-i\).  If \(m\)
+is even, then \(P_j-P_i=(0,m\tau(w))\).  Since \(m\geq2\) and
+\(\tau(w)\geq1/\sqrt2\),
+\[
+  |(P_j-P_i)\cdot u|
+  =\frac{m\tau(w)}{\sqrt2}\geq1.
+\]
+If \(m\) is odd, then \(P_j-P_i\) is either \((w,m\tau(w))\) or
+\((-w,m\tau(w))\).  In the first case,
+\[
+  (P_j-P_i)\cdot u=\frac{w+m\tau(w)}{\sqrt2}
+  \geq\frac{w+\tau(w)}{\sqrt2}\geq1,
+\]
+and in the second case the same estimate holds for the projection onto \(v\):
+\[
+  (P_j-P_i)\cdot v=\frac{w+m\tau(w)}{\sqrt2}\geq1.
+\]
+Thus every pair of centers is separated by at least one unit on one of the
+common square axes.  Their open unit-square interiors are therefore disjoint.
+\end{proof}
+
+This chapter records systematic rotated-lattice improvements of these lower
+bounds.
+
+For orthonormal vectors \(u,v\in\R^2\), let
+\[
+  Q(c;u,v)=\left\{c+s u+t v:
+    -\frac12\leq s\leq \frac12,\ -\frac12\leq t\leq \frac12\right\}
+\]
+be the closed unit square centered at \(c\) with side directions \(u\) and
+\(v\).
+
+\begin{lemma}[Unit-square lattice]\label{lem:lattice-disjoint}
+Let \(u,v\in\R^2\) be orthonormal vectors, and let
+\[
+  \Lambda=\Z u+\Z v.
+\]
+If \(C\) is any subset of a translate \(t+\Lambda\), then the family of unit
+squares
+\[
+  \{Q(c;u,v):c\in C\}
+\]
+has pairwise disjoint interiors.
+\end{lemma}
+
+\begin{proof}
+Use the orthonormal coordinate system whose coordinate axes are \(u\) and
+\(v\).  In these coordinates, the translate \(t+\Lambda\) becomes a translate
+of the integer lattice \(\Z^2\), and the squares \(Q(c;u,v)\) become
+axis-parallel unit squares centered at points of that translated integer
+lattice.  Two distinct such centers differ by a nonzero vector
+\((m,n)\in\Z^2\).  If the two corresponding open unit squares had nonempty
+intersection, then one would need simultaneously \(|m|<1\) and \(|n|<1\),
+which is impossible unless \((m,n)=(0,0)\).  Hence distinct squares have
+disjoint interiors.
+\end{proof}
+
+\section{The integer-vector construction}
+
+Fix a nonzero integer vector
+\[
+  w=(p,q)\in\Z^2\setminus\{(0,0)\},
+\]
+and set
+\[
+  D=p^2+q^2.
+\]
+Define two orthonormal vectors
+\[
+  u_w=\frac{(p,q)}{\sqrt D},
+  \qquad
+  v_w=\frac{(-q,p)}{\sqrt D}.
+\]
+Associated to \(w\) is the integer sublattice
+\[
+  L_w=\Z(p,q)+\Z(-q,p)\subseteq\Z^2.
+\]
+
+\begin{lemma}[Index computation]\label{lem:lattice-index}
+The lattice \(L_w\) has index \(D\) in \(\Z^2\).
+\end{lemma}
+
+\begin{proof}
+The columns \((p,q)\) and \((-q,p)\) form the integer matrix
+\[
+  \begin{pmatrix}
+    p & -q\\
+    q & p
+  \end{pmatrix},
+\]
+whose determinant is \(p^2+q^2=D\).  Therefore the fundamental parallelogram of
+\(L_w\) has area \(D\), and so \([\Z^2:L_w]=D\).
+\end{proof}
+
+\begin{theorem}[Rotated lattice lower bound]\label{thm:lattice-lower-bound}
+Let \(a,b>0\), and let \(w=(p,q)\in\Z^2\setminus\{(0,0)\}\).  Put
+\(D=p^2+q^2\).  Then
+\[
+  \Nmax(a,b)\ge
+  \ceil{
+  \frac{(\floor{a\sqrt D}+1)(\floor{b\sqrt D}+1)}{D}
+  }.
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  m=\floor{a\sqrt D},
+  \qquad
+  n=\floor{b\sqrt D},
+\]
+and consider the integer grid rectangle
+\[
+  G=\{0,1,\ldots,m\}\times\{0,1,\ldots,n\}\subset\Z^2.
+\]
+It has \(|G|=(m+1)(n+1)\) elements.
+
+By Lemma~\ref{lem:lattice-index}, the lattice \(L_w\) has exactly \(D\) cosets
+in \(\Z^2\).  The set \(G\) is therefore partitioned among these \(D\) cosets.
+By the pigeonhole principle, some coset \(x_0+L_w\) contains at least
+\[
+  \ceil{\frac{(m+1)(n+1)}{D}}
+\]
+points of \(G\).
+
+Let
+\[
+  C=G\cap(x_0+L_w),
+  \qquad
+  S=\left\{\frac{x}{\sqrt D}:x\in C\right\}\subset\R^2.
+\]
+For \(x=(i,j)\in G\), we have
+\[
+  0\leq \frac{i}{\sqrt D}\leq \frac{m}{\sqrt D}\leq a,
+  \qquad
+  0\leq \frac{j}{\sqrt D}\leq \frac{n}{\sqrt D}\leq b.
+\]
+Thus every point of \(S\) lies in \(\rect{a}{b}\).
+
+Moreover,
+\[
+  \frac{1}{\sqrt D}L_w
+  =\Z\frac{(p,q)}{\sqrt D}+\Z\frac{(-q,p)}{\sqrt D}
+  =\Z u_w+\Z v_w.
+\]
+Therefore \(S\) is contained in a translate of the unit square lattice
+\(\Z u_w+\Z v_w\).  By Lemma~\ref{lem:lattice-disjoint}, the unit squares with
+centers in \(S\) and side directions \(u_w,v_w\) have pairwise disjoint
+interiors.  The number of such squares is
+\[
+  |S|=|C|\geq \ceil{\frac{(m+1)(n+1)}{D}},
+\]
+which proves the claimed lower bound.
+\end{proof}
+
+\begin{corollary}[A family of explicit lower bounds]\label{cor:lattice-family}
+For every \(a,b>0\),
+\[
+  \Nmax(a,b)\ge
+  \max_{(p,q)\in\Z^2\setminus\{(0,0)\}}
+  \ceil{
+  \frac{(\floor{a\sqrt{p^2+q^2}}+1)(\floor{b\sqrt{p^2+q^2}}+1)}
+    {p^2+q^2}
+  }.
+\]
+In particular, taking any one nonzero integer vector \((p,q)\) gives a valid
+constructive lower bound.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:lattice-lower-bound} to each nonzero integer vector
+\((p,q)\) and take the best bound obtained.
+\end{proof}
+
+\begin{remark}[Existence of the maximum]
+The displayed maximum is well-defined.  Indeed, for \(D=p^2+q^2\geq1\),
+\[
+  \frac{(\floor{a\sqrt D}+1)(\floor{b\sqrt D}+1)}{D}
+  \leq
+  ab+\frac{a+b}{\sqrt D}+\frac1D
+  \leq
+  ab+a+b+1.
+\]
+Thus the displayed integer values are bounded above, so the set of possible
+values has a largest element.
+\end{remark}
+
+\section{Important special cases}
+
+Taking \(w=(1,0)\) gives \(D=1\) and hence
+\[
+  \Nmax(a,b)\geq(\floor{a}+1)(\floor{b}+1),
+\]
+the usual construction using centers at the integer grid points in
+\(\rect{a}{b}\).
+
+Taking \(w=(1,1)\) gives \(D=2\) and hence
+\[
+  \Nmax(a,b)\geq
+  \ceil{
+  \frac{(\floor{a\sqrt2}+1)(\floor{b\sqrt2}+1)}{2}
+  }.
+\]
+Equivalently, place a grid of mesh \(1/\sqrt2\) in \(\rect{a}{b}\) and take
+the larger of the two checkerboard parity classes.  For \(w=(1,1)\), the
+lattice \(L_w\) is generated by \((1,1)\) and \((-1,1)\), and
+\[
+  L_w=\{(i,j)\in\Z^2:i+j\equiv0\pmod2\}.
+\]
+After scaling by \(1/\sqrt2\), either parity class is a translate of the square
+lattice generated by
+\[
+  \frac{(1,1)}{\sqrt2},
+  \qquad
+  \frac{(-1,1)}{\sqrt2}.
+\]
+Thus the corresponding unit squares are all rotated by \(45^\circ\) and have
+disjoint interiors.
+
+Combining the two most basic cases gives the convenient explicit bound
+\[
+  \Nmax(a,b)\geq
+  \max\left\{
+    (\floor a+1)(\floor b+1),
+    \ceil{\frac{(\floor{a\sqrt2}+1)(\floor{b\sqrt2}+1)}{2}}
+  \right\}.
+\]
+
+\begin{example}
+Let \(a=b=3/2\).  The axis-parallel construction gives
+\[
+  (\floor{3/2}+1)^2=4.
+\]
+The \(45^\circ\) checkerboard construction gives
+\[
+  \ceil{\frac{(\floor{(3/2)\sqrt2}+1)^2}{2}}
+  =\ceil{\frac{3^2}{2}}=5.
+\]
+Thus five unit squares can be placed with pairwise disjoint interiors and with
+all centers in the \(3/2\times3/2\) rectangle.
+\end{example}
+
+\begin{example}
+Let \(a=1.99\) and \(b=10.99\).  The axis-parallel construction gives
+\[
+  (\floor{1.99}+1)(\floor{10.99}+1)=2\cdot11=22.
+\]
+The \(45^\circ\) construction gives \(24\).  Taking \(w=(2,1)\) gives \(D=5\)
+and hence
+\[
+  \Nmax(1.99,10.99)\geq
+  \ceil{\frac{(\floor{1.99\sqrt5}+1)(\floor{10.99\sqrt5}+1)}{5}}
+  =\ceil{\frac{5\cdot25}{5}}=25.
+\]
+\end{example}
+
+\section{Rectangular sheared-grid constructions}
+
+The next construction is a flexible family of explicit lower bounds.  The
+previous four-square and six-square sheared grids are just the smallest special
+cases.  It is especially useful in narrow rectangles, where an axis-parallel
+grid leaves too much unused horizontal room.
+
+\begin{proposition}[Rectangular sheared grid]
+\label{prop:rectangular-sheared-grid}
+Let \(r,q\geq2\) be integers and let \(0<s\leq1\).  Put
+\[
+  \gamma=\sqrt{1-s^2}.
+\]
+Then
+\[
+  \Nmax\left(\frac{q-1}{s}+(r-1)\gamma,\,(r-1)s\right)\geq rq.
+\]
+The same conclusion holds with the two sides interchanged.
+
+Equivalently, if \(0<h\leq r-1\) and
+\[
+  a\geq \frac{(q-1)(r-1)}{h}+\sqrt{(r-1)^2-h^2},
+\]
+then
+\[
+  \Nmax(a,h)\geq rq,
+\]
+again with the two sides interchangeable.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  u=(\gamma,s),\qquad v=(-s,\gamma),\qquad H=(1/s,0).
+\]
+The vectors \(u\) and \(v\) are orthonormal.  Use them as the common side
+directions of all \(rq\) unit squares, and place the centres at
+\[
+  ku+mH,\qquad 0\leq k<r,\quad 0\leq m<q.
+\]
+Their vertical coordinates are \(ks\), so their vertical span is
+\((r-1)s\).  Their horizontal coordinates are \(k\gamma+m/s\), so their
+horizontal span is
+\[
+  (r-1)\gamma+\frac{q-1}{s}.
+\]
+Thus the centres lie in the claimed rectangle.
+
+It remains to check disjointness.  The difference between two distinct centres
+has the form
+\[
+  Ku+MH,
+\]
+where \(K\) and \(M\) are integers, not both zero, with
+\[
+  -(r-1)\leq K\leq r-1,\qquad -(q-1)\leq M\leq q-1.
+\]
+If \(M=0\), then \(K\neq0\), and the projection of the difference onto \(u\)
+has absolute value
+\[
+  |(Ku)\cdot u|=|K|\geq1.
+\]
+If \(M\neq0\), then, using \(u\cdot v=0\) and \(H\cdot v=-1\), the projection
+onto \(v\) has absolute value
+\[
+  |(Ku+MH)\cdot v|=|M|\,|H\cdot v|=|M|\geq1.
+\]
+In either case the two centres are separated by at least one unit on one of
+the common side axes.  Their open unit-square interiors are therefore disjoint.
+
+For the equivalent form, take \(s=h/(r-1)\).  Then
+\[
+  (r-1)s=h
+\]
+and
+\[
+  \frac{q-1}{s}+(r-1)\sqrt{1-s^2}
+  =
+  \frac{(q-1)(r-1)}{h}+\sqrt{(r-1)^2-h^2}.
+\]
+\end{proof}
+
+\begin{proposition}[Layered square-axis rows]
+\label{prop:layered-square-axis-rows}
+Let \(r\geq1\), let \(q_0,\ldots,q_{r-1}\) be positive integers, and let
+\(\alpha_0,\ldots,\alpha_{r-1}\in\R\).  Let \(u,v\) be an orthonormal pair in
+\(\R^2\).  For \(0\leq j<r\) and \(0\leq k<q_j\), put
+\[
+  p_{j,k}=(\alpha_j+k)u+jv.
+\]
+Let
+\[
+  W=\max_{j,k} x(p_{j,k})-\min_{j,k} x(p_{j,k}),
+  \qquad
+  H=\max_{j,k} y(p_{j,k})-\min_{j,k} y(p_{j,k}).
+\]
+Then
+\[
+  \Nmax(W,H)\geq \sum_{j=0}^{r-1} q_j .
+\]
+\end{proposition}
+
+\begin{proof}
+Translate the set of centres so that its bounding box is
+\(\rect{W}{H}\).  Use \(u\) and \(v\) as the common side directions for all
+unit squares.
+
+Consider two distinct centres \(p_{j,k}\) and \(p_{j',k'}\).  If \(j=j'\),
+then \(k\ne k'\), and
+\[
+  (p_{j,k}-p_{j,k'})\cdot u=k-k'
+\]
+has absolute value at least \(1\).  If \(j\ne j'\), then
+\[
+  (p_{j,k}-p_{j',k'})\cdot v=j-j'
+\]
+has absolute value at least \(1\).  In either case the two centres are
+separated by at least one unit along one of the common side axes of the
+squares.  Therefore the corresponding open unit-square interiors are disjoint.
+All centres lie in \(\rect{W}{H}\), so the construction gives the claimed
+lower bound.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:layered-square-axis-rows} is deliberately stated in a
+coordinate-free form.  It lets each row have its own offset \(\alpha_j\), while
+keeping consecutive rows one unit apart in the \(v\)-coordinate.  The
+rectangular sheared grid above is the special case in which the row offsets
+come from a single horizontal step; numerical witnesses often suggest more
+irregular row offsets that can later be mined into explicit instances of this
+proposition.
+\end{remark}
+
+\begin{corollary}[Four-square sheared grid]
+\label{prop:four-square-sheared-grid}
+Let \(0<h\leq1\).  If
+\[
+  a\geq \frac1h+\sqrt{1-h^2},
+\]
+then \(\Nmax(a,h)\geq4\), with the same conclusion after interchanging the
+two sides.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:rectangular-sheared-grid} with \(r=q=2\).
+\end{proof}
+
+\section{A two-column odd chain}
+
+The rectangular sheared grid gives many even-cardinality thin-strip
+constructions.  The following complementary construction gives odd
+cardinalities in a strip of width at most \(1\).
+
+\begin{proposition}[Two-column odd chain]\label{prop:two-column-odd-chain}
+Let \(0<w\leq1\), and let \(r\geq1\) be an integer.  If
+\[
+  h\geq\frac r w,
+\]
+then
+\[
+  \Nmax(w,h)\geq 2r+1.
+\]
+The same conclusion holds with the two sides interchanged.
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+  s=\sqrt{1-w^2},\qquad u=(w,s),\qquad v=(-s,w).
+\]
+Then \(u\) and \(v\) are orthonormal.  Use \(u\) and \(v\) as the common side
+directions of all squares.  Place centres in two columns:
+\[
+  L_k=\left(0,\frac{k}{w}\right)\quad(0\leq k\leq r),
+  \qquad
+  R_k=\left(w,s+\frac{k}{w}\right)\quad(0\leq k<r).
+\]
+There are \(r+1\) centres in the left column and \(r\) in the right column,
+for a total of \(2r+1\).  Their horizontal span is \(w\).  Their vertical
+coordinates lie between \(0\) and \(r/w\): the left column reaches \(r/w\), and
+the right column reaches
+\[
+  s+\frac{r-1}{w}\leq \frac r w,
+\]
+because \(sw\leq1\).  Thus all centres lie in \(\rect{w}{h}\).
+
+It remains to check disjointness.  Two centres in the same column differ by
+\[
+  \left(0,\frac{m}{w}\right)
+\]
+for some nonzero integer \(m\).  The projection of this difference onto \(v\)
+has absolute value \(|m|\), so it is at least \(1\).
+
+Now consider one centre from each column.  Its difference is
+\[
+  R_\ell-L_k=\left(w,s+\frac{m}{w}\right),
+  \qquad m=\ell-k\in\Z.
+\]
+If \(m=0\), then
+\[
+  (R_\ell-L_k)\cdot u=w^2+s^2=1.
+\]
+If \(m>0\), then
+\[
+  (R_\ell-L_k)\cdot u=1+\frac{ms}{w}\geq1.
+\]
+If \(m<0\), then
+\[
+  (R_\ell-L_k)\cdot v=m,
+\]
+so the projection onto \(v\) has absolute value at least \(1\).  Thus every
+pair of centres is separated by at least one unit on one of the common side
+axes, and the corresponding open unit-square interiors are disjoint.
+\end{proof}
+
+\section{A five-square corner-centre construction}
+
+The lattice constructions above are useful but not exhaustive.  The following
+small explicit construction is especially useful for asymmetric rectangles near
+the \(a,b\leq2\) part of the atlas.
+
+\begin{proposition}[Corner-centre five-square construction]
+\label{prop:five-square-corner-center}
+Let \(a,b>0\).  If
+\[
+  \frac1{a^2}+\frac1{b^2}\leq1,
+\]
+then
+\[
+  \Nmax(a,b)\geq5.
+\]
+\end{proposition}
+
+\begin{proof}
+The displayed inequality implies \(a,b\geq1\).  Put
+\[
+  c=\frac1a,\qquad s=\sqrt{1-\frac1{a^2}},
+\]
+so \(c^2+s^2=1\), and the hypothesis gives \(s\geq1/b\).
+Let
+\[
+  u=(c,s),\qquad v=(-s,c).
+\]
+Place five unit squares with common side directions \(u\) and \(v\), and with
+centres
+\[
+  (0,0),\quad (a,0),\quad (0,b),\quad (a,b),\quad (a/2,b/2).
+\]
+It remains to check that the interiors are disjoint.
+
+For two unit squares with these same side directions, it is enough to find one
+of the axes \(u,v\) on which the projected centre separation is at least \(1\):
+the two projected intervals then have disjoint interiors.
+
+Up to sign, every difference between two corner centres or between the middle
+centre and a corner is one of
+\[
+  (a,0),\quad (0,b),\quad (a,b),\quad (a,-b),
+  \quad (a/2,b/2),\quad (a/2,-b/2).
+\]
+For these vectors,
+\[
+  (a,0)\cdot u=1,\qquad
+  (0,b)\cdot u=bs\geq1,
+\]
+\[
+  (a,b)\cdot u=1+bs\geq2,
+\]
+and
+\[
+  |(a,-b)\cdot v|=as+bc=as+\frac ba
+  \geq \frac ab+\frac ba\geq2.
+\]
+The last two inequalities also handle the half-diagonal differences after
+division by \(2\).  Hence every pair of squares is separated on one of the
+common axes, so the five squares have disjoint interiors and their centres lie
+in \(\rect{a}{b}\).
+\end{proof}
+
+\begin{corollary}[Six-square sheared grid]
+\label{prop:six-square-sheared-grid}
+Let \(0<h\leq2\).  If
+\[
+  a\geq \frac2h+\sqrt{4-h^2},
+\]
+then
+\[
+  \Nmax(a,h)\geq6.
+\]
+The same conclusion holds with the two sides interchanged.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:rectangular-sheared-grid} with \(r=3\) and \(q=2\).
+\end{proof}
+
+\section{A sharper sampled-lattice variant}
+
+The proof of Theorem~\ref{thm:lattice-lower-bound} uses only the average size
+of the cosets of \(L_w\) inside the sampled grid rectangle.  Sometimes one can
+gain a little by counting the largest coset exactly.
+
+\begin{definition}[Exact sampled coset count]
+For \(a,b>0\) and \(w=(p,q)\ne(0,0)\), let \(D=p^2+q^2\) and define
+\[
+  m=\floor{a\sqrt D},
+  \qquad
+  n=\floor{b\sqrt D},
+  \qquad
+  G=\{0,1,\ldots,m\}\times\{0,1,\ldots,n\}.
+\]
+Set
+\[
+  B_w^{\mathrm{exact}}(a,b)
+  =
+  \max_{\gamma\in\Z^2/L_w}|G\cap\gamma|.
+\]
+\end{definition}
+
+\begin{proposition}[Exact coset-count lower bound]
+Let \(a,b>0\), and let \(w=(p,q)\in\Z^2\setminus\{(0,0)\}\).  Then
+\[
+  \Nmax(a,b)\geq B_w^{\mathrm{exact}}(a,b).
+\]
+Moreover,
+\[
+  B_w^{\mathrm{exact}}(a,b)
+  \geq
+  \ceil{
+  \frac{(\floor{a\sqrt{p^2+q^2}}+1)(\floor{b\sqrt{p^2+q^2}}+1)}
+    {p^2+q^2}
+  }.
+\]
+\end{proposition}
+
+\begin{proof}
+The first statement follows from the same construction as in
+Theorem~\ref{thm:lattice-lower-bound}, but choosing a coset of largest actual
+intersection with \(G\).  The second statement is the pigeonhole principle.
+\end{proof}
+
+\begin{remark}[Primitive versus nonprimitive vectors]
+The direction of the squares depends only on the normalized vector
+\((p,q)/\sqrt{p^2+q^2}\).  Thus integer multiples of a primitive vector give the
+same orientation.  Including nonprimitive vectors in
+Corollary~\ref{cor:lattice-family} is nevertheless harmless and can be useful:
+multiples correspond to sampling more possible translations of the same rotated
+unit-square lattice.
+\end{remark}
+
+\begin{remark}[Scope of the construction]
+The results above are constructive lower bounds.  They do not assert that the
+displayed formula is the exact value of \(\Nmax(a,b)\) in general.  The
+construction has the additional restriction that all squares use the same
+rotation, whereas the definition of \(\Nmax(a,b)\) allows different squares to
+have different rotations.
+\end{remark}

@@ -1,0 +1,355 @@
+\chapter{Literature Review}
+\label{ch:literature-review}
+
+\section{The square-in-square threshold}
+
+The classical square-in-square literature usually writes \(s(n)\) for the
+side length of the smallest square containing \(n\) interior-disjoint unit
+squares.  In the notation of this book,
+\[
+  s(n)=\inf\{t\geq0:\Smax(t,t)\geq n\}.
+\]
+Equivalently, for every \(t\),
+\[
+  \Smax(t,t)=\max\{n:s(n)\leq t\}.
+\]
+Thus exact values of \(s(n)\) are exactly threshold statements for the diagonal
+of the contained-square atlas.  They also feed \(\Nmax\) through the
+center-margin comparisons in Chapter~\ref{ch:computational-atlas}.
+
+The main survey source is Friedman's dynamic survey on packing unit squares in
+squares.  It records the history of the problem, upper and lower bounds for
+\(n\leq100\), and a collection of unavoidable-set lower-bound certificates.
+The most relevant cited papers for the present atlas are Kearney--Shiu's
+duality proof of \(s(6)=s(7)=3\), Stromquist's proof that
+\(s(10)=3+1/\sqrt2\), Nagamochi's systematic rectangle lower bound, and
+Gensane--Ryckelynck's inflation algorithm for finding dense numerical
+packings.
+
+\section{Sources Used}
+
+\begin{description}
+\item[Friedman 2009]
+Erich Friedman, ``Packing Unit Squares in Squares: A Survey and New
+Results'', \emph{Electronic Journal of Combinatorics}, Dynamic Survey DS7
+(2009), \url{https://erich-friedman.github.io/papers/squares/squares.html}.
+\item[Kearney--Shiu 2002]
+Michael J. Kearney and Peter Shiu, ``Efficient Packing of Unit Squares in a
+Square'', \emph{Electronic Journal of Combinatorics} 9 (2002), R14,
+\url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v9i1r14/pdf/}.
+\item[Stromquist 2003]
+Walter Stromquist, ``Packing 10 or 11 Unit Squares in a Square'',
+\emph{Electronic Journal of Combinatorics} 10 (2003), R8,
+\url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v10i1r8/pdf/}.
+\item[Nagamochi 2005]
+Hiroshi Nagamochi, ``Packing Unit Squares in a Rectangle'',
+\emph{Electronic Journal of Combinatorics} 12 (2005), R37,
+\url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v12i1r37/pdf}.
+\item[Gensane--Ryckelynck 2005]
+Thierry Gensane and Philippe Ryckelynck, ``Improved Dense Packings of
+Congruent Squares in a Square'', \emph{Discrete \& Computational Geometry}
+34 (2005), 97--109, \url{https://doi.org/10.1007/s00454-004-1129-z}.
+\end{description}
+
+The source-fetch helper described in \texttt{doc/literature\_sources.md}
+caches these pages and PDFs under \texttt{build/literature\_sources/}.  The
+Gensane--Ryckelynck PDF is not currently fetched by that script; the review
+uses it only for bibliographic context and for the existence of their
+inflation-search method, not as a proof input.
+
+\section{Elementary Threshold Bounds}
+
+\begin{proposition}[Area and grid bounds]\label{prop:literature-area-grid}
+For every \(n\geq1\),
+\[
+  \sqrt n\leq s(n)\leq \ceil{\sqrt n}.
+\]
+In particular \(s(m^2)=m\) for every positive integer \(m\).
+\end{proposition}
+
+\begin{proof}
+If \(n\) unit squares lie in a square of side \(t\), then their interiors are
+disjoint and each has area \(1\), so \(n\leq t^2\).  This proves
+\(s(n)\geq\sqrt n\).  For the upper bound, put
+\(m=\ceil{\sqrt n}\).  An axis-parallel \(m\times m\) grid contains \(m^2\)
+unit squares, so it contains any chosen \(n\) of them inside a square of side
+\(m\).  When \(n=m^2\), both inequalities give \(s(m^2)=m\).
+\end{proof}
+
+\begin{proposition}[The L-extension construction]\label{prop:l-extension}
+If \(s(n)\leq t\), then
+\[
+  s\bigl(n+2\floor t+1\bigr)\leq t+1.
+\]
+\end{proposition}
+
+\begin{proof}
+Place a packing of \(n\) unit squares in the translate
+\([1,t+1]\times[1,t+1]\).  In the remaining unit-width L-shaped region inside
+\([0,t+1]^2\), place \(\floor t+1\) axis-parallel unit squares in the left
+column and \(\floor t\) more along the bottom row, omitting the already used
+corner.  These new squares are mutually interior-disjoint and do not meet the
+translated packing in their interiors.  The resulting square has side \(t+1\)
+and contains \(n+2\floor t+1\) unit squares.
+\end{proof}
+
+\section{Unavoidable Sets}
+
+Friedman, Kearney--Shiu, and Stromquist all use the same core lower-bound
+device: find a finite set of points such that every possible unit square must
+hit at least one of them.  The small shrink in the proof below is what turns a
+closed-boundary statement into an interior-disjoint packing obstruction.
+
+\begin{definition}[Unavoidable point set]
+Let \(Q=[0,k]^2\).  A finite set \(P\subseteq Q\) is \emph{unavoidable} in
+\(Q\) if every unit square wholly contained in \(Q\) contains at least one
+point of \(P\).
+\end{definition}
+
+\begin{lemma}[Unavoidable-set lower bound]\label{lem:unavoidable}
+If \([0,k]^2\) has an unavoidable set \(P\) with \(|P|=n-1\), then
+\[
+  s(n)\geq k.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix \(\epsilon>0\) and scale the whole picture by
+\(\lambda=(k-\epsilon)/k\).  The scaled set \(P'=\lambda P\) lies in
+\([0,k-\epsilon]^2\).  If a unit square lies in \([0,k-\epsilon]^2\), then
+scaling it back by \(1/\lambda>1\) gives a square of side \(>1\) inside
+\([0,k]^2\); it contains a unit square with the same center.  By
+unavoidability, that unit square contains some point of \(P\), and after
+scaling back down the original square contains the corresponding point of
+\(P'\) in its interior.
+
+Now suppose \(n\) interior-disjoint unit squares were packed in
+\([0,k-\epsilon]^2\).  Each contains at least one point of \(P'\) in its
+interior.  No point can be in the interiors of two different packed squares,
+so the squares inject into \(P'\), contradicting \(|P'|=n-1\).  Hence
+\(s(n)>k-\epsilon\) for every \(\epsilon>0\), and therefore \(s(n)\geq k\).
+\end{proof}
+
+The following local tests are the reusable ingredients behind Friedman's
+finite certificates.  They are stated in a form suited to checking a
+partition of the possible center positions.
+
+\begin{lemma}[Corner test]\label{lem:friedman-corner}
+Any unit square in the first quadrant whose center lies in \([0,1]^2\)
+contains \((1,1)\).
+\end{lemma}
+
+\begin{proof}
+Move the square left and down until it touches both coordinate axes; this can
+only move its upper-right boundary leftward or downward relative to
+\((1,1)\), so it is enough to check the extremal case.  If the square has
+tilt angle \(\theta\in(0,\pi/2)\), the two axis contacts can be written as
+\((\sin\theta,0)\) and \((0,\cos\theta)\).  The opposite side through the two
+remaining vertices has equation
+\[
+  y-\sin\theta=-\cot\theta\,(x-\sin\theta-\cos\theta).
+\]
+At \(x=1\) the right-hand side gives
+\[
+  y=\frac{(1-\sin\theta)(1-\cos\theta)+\sin\theta}{\sin\theta}\geq1.
+\]
+Thus the vertical line through \(x=1\) enters the square at or below
+\((1,1)\), and \((1,1)\) is contained.  The axis-parallel limiting cases are
+immediate.
+\end{proof}
+
+\begin{lemma}[Short triangle test]\label{lem:friedman-triangle}
+Let \(T\) be a triangle all of whose side lengths are at most \(1\).  If the
+center of a unit square lies in \(T\), then the square contains at least one
+vertex of \(T\).
+\end{lemma}
+
+\begin{proof}
+The two diagonals of the unit square divide the plane into four closed
+quadrants around the square center.  Since the center lies in the triangle,
+the triangle's vertices cannot all lie strictly on one side of either
+diagonal.  Hence two vertices of \(T\) lie in opposite diagonal quadrants.
+Those two vertices are closest to opposite sides of the unit square.  If
+neither vertex were contained in the square, their distance would have to
+exceed the separation \(1\) between those opposite sides, contradicting the
+assumption that every side of \(T\) has length at most \(1\).
+\end{proof}
+
+\begin{lemma}[Side-strip test]\label{lem:friedman-strip}
+Let \(0<x\leq1\), \(0<y\leq1\), and \(x+2y<2\sqrt2\).  Any unit square in
+the first quadrant whose center lies in \([1,1+x]\times[0,y]\) contains
+\((1,y)\) or \((1+x,y)\).
+\end{lemma}
+
+\begin{proof}
+It is enough to rule out a square that avoids both listed points and the
+\(x\)-axis, since otherwise the first quadrant constraint is already violated.
+In the extremal position the two listed points lie on the boundary.  If the
+tilt angle is \(\theta\), the lowest vertex has \(y\)-coordinate
+\[
+  y-\cos\theta-\sin\theta+x\sin\theta\cos\theta.
+\]
+The function
+\[
+  f(\theta)=\cos\theta+\sin\theta-x\sin\theta\cos\theta
+\]
+has its minimum on \([0,\pi/2]\) at \(\theta=\pi/4\), where
+\[
+  f(\pi/4)=\sqrt2-\frac{x}{2}.
+\]
+The hypothesis \(x+2y<2\sqrt2\) is exactly \(y<\sqrt2-x/2\).  Therefore the
+lowest vertex would lie below the \(x\)-axis, contradicting containment in
+the first quadrant.
+\end{proof}
+
+\begin{proposition}[Friedman's finite certificates]\label{prop:friedman-certificates}
+The following lower bounds hold:
+\[
+\begin{array}{c|c|c}
+  n & s(n)\geq & \text{certificate source} \\
+  \hline
+  2,3 & 2 & \text{Friedman 2009, Theorem 1}\\
+  5 & 2+1/\sqrt2 & \text{Friedman 2009, Theorem 2}\\
+  8 & 3 & \text{Friedman 2009, Theorem 3}\\
+  15 & 4 & \text{Friedman 2009, Theorem 4}\\
+  24 & 5 & \text{Friedman 2009, Theorem 5}\\
+  35 & 6 & \text{Friedman 2009, Theorem 6}
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+For \(s(2)\) and \(s(3)\), the singleton \(\{(1,1)\}\) is unavoidable in
+\([0,2]^2\) by Lemma~\ref{lem:friedman-corner} applied in each of the four
+quadrants.  Lemma~\ref{lem:unavoidable} gives \(s(2)\geq2\), and the same
+lower bound applies to \(s(3)\); the upper bound \(s(3)\leq2\) is the
+\(2\times2\) grid packing.
+
+For the remaining rows, Friedman gives explicit point sets and a finite
+partition of the center square into regions checked by
+Lemmas~\ref{lem:friedman-corner}, \ref{lem:friedman-triangle}, and
+\ref{lem:friedman-strip}.  The point sets are:
+\[
+\begin{aligned}
+P_5={}&\{(1,1),(1,1+1/\sqrt2),(1+1/\sqrt2,1),
+        (1+1/\sqrt2,1+1/\sqrt2)\},\\
+P_8={}&\{(0.9,1),(1.5,1),(2.1,1),(1.5,1.5),
+        (0.9,2),(1.5,2),(2.1,2)\}.
+\end{aligned}
+\]
+For \(s(15),s(24)\), and \(s(35)\), the certificates are larger but of the
+same type: respectively 14, 23, and 34 unavoidable points.  In each case,
+the cited Friedman theorem supplies exactly an unavoidable set with
+\(n-1\) points in a square of the stated side length.  Applying
+Lemma~\ref{lem:unavoidable} gives the lower bound.  The matching upper bounds
+come from the obvious \(m\times m\) grid when the stated side is an integer,
+and from Goebel's diagonal-strip packing for \(n=5\), as recorded in
+Friedman's survey.
+\end{proof}
+
+\section{Published Exact Values and General Lower Bounds}
+
+\begin{theorem}[Kearney--Shiu]\label{thm:kearney-shiu}
+\[
+  s(6)=s(7)=3.
+\]
+\end{theorem}
+
+\begin{proof}
+The upper bounds are grid packings in \([0,3]^2\).  For \(s(7)\), Kearney and
+Shiu use Friedman's seven-point unavoidable set for \(s(8)\), rotate a copy
+of it by \(90^\circ\), and classify the thirteen points in the union into a
+central point, four near-central points, and eight outer points.  Any packed
+unit square must hit one point from each copy of the unavoidable set.  Their
+circle-arc lemma shows that a square covering the shared central point must
+also cover one of the near-central points.  Thus seven squares cannot all be
+assigned distinct hits in a square of side \(<3\), giving \(s(7)\geq3\).
+
+The proof for \(s(6)\) uses the same dual unavoidable sets, but requires two
+additional elementary coordinate lemmas to eliminate the only two possible
+incidence configurations.  Kearney--Shiu carry out this finite case analysis
+in their Section 3.  It is a complete obstruction certificate for six
+squares in side \(<3\), so \(s(6)\geq3\).
+\end{proof}
+
+\begin{theorem}[Stromquist]\label{thm:stromquist}
+\[
+  s(10)=3+1/\sqrt2,
+  \qquad
+  s(11)\geq 2+4/\sqrt5.
+\]
+\end{theorem}
+
+\begin{proof}
+The upper bound for \(s(10)\) is Goebel's ten-square diagonal-strip packing,
+also displayed in Friedman's survey.  Stromquist proves the matching lower
+bound by replacing closed unit squares with open boxes of side \(>1\) and
+then applying six nonavoidance lemmas to a finite partition of the possible
+center positions.  The same paper gives the stronger lower bound for eleven
+squares, again by a finite nonavoidance certificate.  These certificates are
+used here only through the stated consequences.
+\end{proof}
+
+\begin{theorem}[Nagamochi rectangle bound]\label{thm:nagamochi}
+For real \(a,b\geq2\), let \(\nu(a,b)\) be the maximum number of unit squares
+that can be packed in any \(a'\times b'\) rectangle with \(a'<a\) and
+\(b'<b\).  Then
+\[
+  \nu(a,b)
+  <ab-(a+1-\ceil a)-(b+1-\ceil b).
+\]
+Consequently, for every integer \(m\geq2\),
+\[
+  s(m^2-2)=s(m^2-1)=s(m^2)=m.
+\]
+\end{theorem}
+
+\begin{proof}
+Nagamochi proves the rectangle inequality by constructing a systematic
+unavoidable set made from a central rectangle, four line segments, eight
+corner points, and a boundary grid of points.  Each packed unit square is
+assigned score from these objects, and the local lemmas in the paper show
+that every unit square receives score at least \(1\), while the total score
+available is strictly less than the displayed bound.
+
+Taking \(a=b=m\), with \(m\) an integer, gives
+\[
+  \nu(m,m)<m^2-2.
+\]
+Thus no square of side \(<m\) can contain \(m^2-2\) unit squares, and hence
+\[
+  s(m^2-2)\geq m.
+\]
+Monotonicity gives \(s(m^2-1)\geq s(m^2-2)\) and
+\(s(m^2)\geq s(m^2-1)\).  Proposition~\ref{prop:literature-area-grid} gives
+the matching upper bound \(s(m^2)\leq m\), so all three values are equal to
+\(m\).
+\end{proof}
+
+\section{Implications for the Atlas}
+
+For the contained-square atlas, each exact value \(s(n)=t\) gives a diagonal
+threshold:
+\[
+  \Smax(t,t)\geq n,\qquad
+  \Smax(t-\epsilon,t-\epsilon)\leq n-1\quad(\epsilon>0).
+\]
+On the \(0.01\)-grid this is recorded conservatively by applying the lower
+bound at grid points with side at least \(t\), and the upper bound at grid
+points strictly below \(t\).
+
+For \(\Nmax\), these imported facts are indirect.  The upper comparison
+\[
+  \Smax(a,b)\leq \Nmax(a-1,b-1)
+\]
+turns some center-packing upper bounds into contained-packing upper bounds,
+while the inner-margin construction
+\[
+  \Smax(a,b)\geq \Nmax(a-\sqrt2,b-\sqrt2)
+\]
+turns center-packing witnesses into contained-packing witnesses after a
+larger safety margin.  Conversely, contained-packing witnesses feed
+\(\Nmax\) through the boundary-margin construction of
+Proposition~\ref{prop:boundary-margin}.  This is why the square-in-square
+literature is useful even though the main atlas also tracks center-only
+packings.

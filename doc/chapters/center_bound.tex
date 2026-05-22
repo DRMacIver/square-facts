@@ -1,43 +1,19 @@
-\documentclass[11pt]{article}
-
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{mathtools}
-\usepackage[hidelinks]{hyperref}
-
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}
-\newtheorem{remark}{Remark}
-
-\DeclareMathOperator{\area}{area}
-\DeclareMathOperator{\length}{length}
-
-\title{A First Center Bound for Unit Square Packings}
-\author{Square Facts}
-\date{}
-
-\begin{document}
-\maketitle
+\chapter{The First Center Bound}
+\label{ch:center-bound}
 
 \section{Statement}
 
-Throughout, a unit square means a closed Euclidean square of side length
-\(1\), in an arbitrary orientation.  A family of unit squares is
-\emph{interior-disjoint} if no two of their interiors intersect.
-
 \begin{theorem}[Rectangle center bound]\label{thm:center-bound}
-Let \(R\) be an axis-parallel rectangle of side lengths \(a,b\geq 0\).
-Suppose \(N\) interior-disjoint unit squares have their centers in \(R\).
-Then
+For all \(a,b\geq 0\),
 \[
-  N \leq (a+1)(b+1).
+  \Nmax(a,b)\leq (a+1)(b+1).
 \]
-If \(a\) and \(b\) are nonnegative integers, the bound is attained.
+If \(a\) and \(b\) are nonnegative integers, then equality holds.
 \end{theorem}
 
-The rotations matter: the proof below does not replace the squares by
-axis-parallel squares with the same centers.  Instead it uses a scoring
-argument on the rectangle.
+The rotations matter: the proof does not replace the squares by axis-parallel
+squares with the same centers.  Instead it uses a scoring argument on the
+rectangle.
 
 \section{The rectangle score}
 
@@ -50,8 +26,8 @@ For a unit square \(Q\) and a rectangle \(R\), define
   +\frac14\,\#\{v : v \text{ is a vertex of } R
       \text{ and } v\in\operatorname{int} Q\}.
 \]
-Here \(Q\cap \partial R\) is measured by one-dimensional length along the
-four sides of \(R\).
+Here \(Q\cap\partial R\) is measured by one-dimensional length along the four
+sides of \(R\).
 
 \begin{lemma}[One-square score]\label{lem:one-square-score}
 If \(Q\) is a unit square whose center lies in \(R\), then
@@ -122,30 +98,21 @@ Applying the same argument in the four quadrants and summing gives
 \(\sigma_R(Q)\geq 4\cdot(1/4)=1\).
 \end{proof}
 
-\begin{remark}
-The final assembly from this lemma to Theorem~\ref{thm:center-bound}, including
-the formal one-square score theorem, is checked in
+\begin{remark}[Formalization status]
+The final assembly, including the one-square score theorem, is checked in
 \texttt{SquareFacts.CenterBound.card\_le\_of\_rotated\_unit\_square\_centers}.
-The finite summation and rectangle-measure bookkeeping used by that theorem are
-isolated and checked in Lean in
-\texttt{SquareFacts.Basic.card\_le\_of\_scores} and
-\texttt{SquareFacts.RectangleScore.card\_le\_of\_score\_ge\_one}.  The
-algebraic first-quadrant clipping inequalities used in
-Lemma~\ref{lem:one-square-score} are checked in
-\texttt{SquareFacts.OneSquareScore.quadrantScoreCertificate\_ge\_quarter}.
-The corresponding normalized measure-theoretic first-quadrant score and its
-case split proof are checked in
-\texttt{SquareFacts.QuadrantScore.quadrantScore\_ge\_quarter}.  The open
-rotated-square set, its measurability, the translation to centered score
-measure, the four-quadrant centered score decomposition, and the orientation
-normalization symmetries are checked in \texttt{SquareFacts.RotatedSquare}.
+The algebraic first-quadrant clipping inequalities are checked in
+\texttt{SquareFacts.OneSquareScore}; the measure-theoretic quadrant score and
+its case split are checked in \texttt{SquareFacts.QuadrantScore}; and the
+four-quadrant centered score decomposition and orientation normalization are
+checked in \texttt{SquareFacts.RotatedSquare}.
 \end{remark}
 
 \section{Proof of the bound}
 
 \begin{proof}[Proof of Theorem~\ref{thm:center-bound}]
-Let the packed squares be \(Q_1,\dots,Q_N\).  By
-Lemma~\ref{lem:one-square-score},
+Let the packed squares be \(Q_1,\dots,Q_N\), with centers in an \(a\) by \(b\)
+rectangle \(R\).  By Lemma~\ref{lem:one-square-score},
 \[
   N \leq \sum_{i=1}^N \sigma_R(Q_i).
 \]
@@ -173,9 +140,8 @@ count is at most \(4\).  Combining these estimates gives
   &=(a+1)(b+1).
 \end{aligned}
 \]
-\end{proof}
-
-\section{Sharpness for integer side lengths}
+Since every admissible finite family has at most this many squares, the same
+bound holds for \(\Nmax(a,b)\).
 
 If \(a,b\in\mathbb N\), place one axis-parallel unit square centered at each
 lattice point
@@ -183,9 +149,6 @@ lattice point
   (i,j), \qquad 0\leq i\leq a,\quad 0\leq j\leq b.
 \]
 There are \((a+1)(b+1)\) such centers.  Adjacent squares may share boundary
-segments, but their interiors are disjoint.  Thus the upper bound is tight.
-The center containment, pairwise disjointness of the open interiors, and
-cardinality count for this construction are checked in
-\texttt{SquareFacts.Sharpness}.
-
-\end{document}
+segments, but their interiors are disjoint.  This proves equality for integer
+side lengths.
+\end{proof}

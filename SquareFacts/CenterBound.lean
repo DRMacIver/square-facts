@@ -68,9 +68,9 @@ theorem card_le_of_centered_rotated_square_scores
 The final rectangle-center bound.
 
 This is the theorem surface corresponding to the geometric statement in
-`doc/center_bound.tex`: the hypotheses say that the square centers lie in the
-rectangle, the local direction vector is unit length, and the open square
-interiors are pairwise disjoint.
+the center-bound chapter of `doc/square_packing_book.tex`: the hypotheses say
+that the square centers lie in the rectangle, the local direction vector is
+unit length, and the open square interiors are pairwise disjoint.
 -/
 theorem card_le_of_rotated_unit_square_centers
     {ι : Type*} [Fintype ι] {a b : ℝ}

@@ -2,6 +2,7 @@ BUILD_DIR := build
 TEX_MAIN := doc/square_packing_book.tex
 TEX_JOB := $(basename $(notdir $(TEX_MAIN)))
 PDF := $(BUILD_DIR)/$(TEX_JOB).pdf
+LITERATURE_SOURCE_DIR := $(BUILD_DIR)/literature_sources
 ATLAS_DIR := $(BUILD_DIR)/atlas
 S_ATLAS_DIR := $(BUILD_DIR)/s_atlas
 ATLAS_FILE := atlas/bounds.csv
@@ -37,13 +38,16 @@ SAT_ARGS ?= --a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box --out $(BUILD_DIR
 CELL_CHECK_ARGS ?= $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 export PDFLATEX
 
-.PHONY: all pdf doc python-env figures atlas atlas-lowers atlas-direct atlas-enrich sat-impossible check-cell-packing rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing random-search-campaign witness lean check clean
+.PHONY: all pdf doc literature-sources python-env figures atlas atlas-lowers atlas-direct atlas-enrich sat-impossible check-cell-packing rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
 pdf: $(PDF)
 
 doc: pdf
+
+literature-sources:
+	scripts/fetch_literature_sources.sh $(LITERATURE_SOURCE_DIR)
 
 python-env:
 	UV_CACHE_DIR=$(UV_CACHE_DIR) $(UV) sync
