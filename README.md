@@ -195,6 +195,10 @@ corner-placement incompatibility clauses when interval projection bounds prove
 the corresponding two squares must overlap, and cuts the outer SAT model if the
 corner SAT is UNSAT.  A SAT corner assignment is not a packing certificate, but
 it is recorded with a corner-seeded local-search attempt for later inspection.
+Use `--corner-center-subdivisions k` to refine each selected center cell into a
+`k x k` grid inside this inner SAT layer, so each inner variable represents a
+joint center-subcell and corner-cell choice.  This can make the corner
+abstraction much sharper, but the pairwise option checks grow quickly.
 Override `SAT_ARGS` to choose the instance:
 
 ```bash

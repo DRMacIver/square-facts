@@ -140,12 +140,15 @@ grid as the first concrete target.
     `N_max(0.07,4.99) >= 6`, whose chain needed height `4.9966468488 > 4.99`.
     The current saved survivor,
     `sat/survivors/0p07x4p99-n6-grid0p01.json`, is center-feasible after these
-    cuts, but the corner SAT remains SAT and the corner-seeded local search
-    still leaves about `0.002` overlap.  A likely next hand-proof target is an
-    orientation/contact-chain obstruction: a center-only zig-zag chain can fit
-    by alternating sides, but near-unit contacts force adjacent squares to
-    share side-normal directions, and a middle square may be unable to realize
-    two differently sloped tight contacts.
+    cuts.  The corner SAT now supports joint center-subcell/corner-cell
+    variables through `--corner-center-subdivisions`; with a `2 x 2`
+    refinement and `0.005` corner grid it still remains SAT, while the
+    corner-seeded local search leaves visible overlap.  A likely next
+    hand-proof target is an orientation/contact-chain obstruction: a
+    center-only zig-zag chain can fit by alternating sides, but near-unit
+    contacts force adjacent squares to share side-normal directions, and a
+    middle square may be unable to realize two differently sloped tight
+    contacts.
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected
     cells and failed geometric alternatives to see whether the obstruction has

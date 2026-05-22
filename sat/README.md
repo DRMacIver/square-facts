@@ -17,7 +17,9 @@ because those are only restatements of the current atlas.
 Some survivors include `last_corner_sat_check`.  This is the optional finite
 privileged-corner SAT layer: UNSAT results from that inner SAT are used only as
 lazy cuts inside the outer run, while SAT results record a corner assignment
-and a diagnostic local-search attempt.
+and a diagnostic local-search attempt.  If `center_subdivisions` is larger than
+`1`, each inner variable represents a joint choice of a refined center subcell
+and a corner cell.
 
 Some runs also report `lazy_ordered_chain_cuts`.  These are center-only cuts:
 the selected cells contain a vertically ordered chain whose mandatory adjacent

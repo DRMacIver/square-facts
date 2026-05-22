@@ -281,7 +281,12 @@ only when interval projection bounds prove that every pair of squares
 consistent with the two center cells and two corner cells must overlap.  If
 this corner SAT instance is UNSAT, the center cells used in it form another
 sound lazy cut for the outer SAT problem.  If it is SAT, the corner assignment
-is kept only as a diagnostic seed for numerical search.
+is kept only as a diagnostic seed for numerical search.  The implementation can
+also refine each selected center cell inside this second SAT instance; then an
+inner Boolean variable represents a joint choice of center subcell and
+privileged-corner cell.  This remains a sound over-approximation of actual
+square placements, but reduces the interval slack in the pairwise overlap
+tests at the cost of many more option pairs.
 
 The initial lower bounds include the axis-parallel integer grid, the diagonal
 chain construction, the three-square sheared-L and side-midpoint constructions,
