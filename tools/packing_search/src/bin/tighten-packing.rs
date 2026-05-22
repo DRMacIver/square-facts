@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use anyhow::{bail, Context, Result};
-use clap::Parser;
+use clap::{Parser, ValueEnum};
 use rand::{Rng, SeedableRng};
 use rand_xoshiro::Xoshiro256PlusPlus;
 use serde::{Deserialize, Serialize};
@@ -32,6 +32,17 @@ struct Args {
 
     #[arg(long)]
     require_improvement: bool,
+
+    #[arg(long, value_enum, default_value_t = TightenObjective::Area)]
+    objective: TightenObjective,
+}
+
+#[derive(Clone, Copy, Debug, ValueEnum)]
+enum TightenObjective {
+    Area,
+    Width,
+    Height,
+    MaxSide,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize)]
@@ -224,13 +235,30 @@ fn valid(score: Score) -> bool {
     score.max_overlap <= OVERLAP_TOLERANCE
 }
 
-fn tightening_energy(squares: &[Square], scale: i64, initial: Dimensions) -> f64 {
+fn tightening_energy(
+    squares: &[Square],
+    scale: i64,
+    initial: Dimensions,
+    objective: TightenObjective,
+) -> f64 {
     let dims = dimensions(squares, scale);
     let score = score(squares);
     let area = dims.grid_a * dims.grid_b;
     let perimeter = dims.grid_a + dims.grid_b;
+    let max_side = dims.grid_a.max(dims.grid_b);
     let raw_area = dims.raw_width * dims.raw_height;
-    let mut energy = area + 0.02 * perimeter + 0.0001 * raw_area;
+    let mut energy = match objective {
+        TightenObjective::Area => area + 0.02 * perimeter + 0.0001 * raw_area,
+        TightenObjective::Width => {
+            dims.grid_a + 0.02 * area + 0.0002 * perimeter + 0.0001 * raw_area
+        }
+        TightenObjective::Height => {
+            dims.grid_b + 0.02 * area + 0.0002 * perimeter + 0.0001 * raw_area
+        }
+        TightenObjective::MaxSide => {
+            max_side + 0.02 * area + 0.0002 * perimeter + 0.0001 * raw_area
+        }
+    };
     energy += 200.0 * score.max_overlap + 500.0 * score.sum_overlap_squared;
     if dims.a_index > initial.a_index || dims.b_index > initial.b_index {
         let excess_a = (dims.a_index - initial.a_index).max(0) as f64;
@@ -246,6 +274,7 @@ fn better_valid_candidate(
     best: &[Square],
     scale: i64,
     initial: Dimensions,
+    objective: TightenObjective,
 ) -> bool {
     if !valid(candidate_score) {
         return false;
@@ -255,18 +284,23 @@ fn better_valid_candidate(
         return false;
     }
     let best_dims = dimensions(best, scale);
-    let candidate_key = (
-        candidate_dims.a_index * candidate_dims.b_index,
-        candidate_dims.a_index + candidate_dims.b_index,
-        (1_000_000.0 * candidate_dims.raw_width * candidate_dims.raw_height).round() as i64,
-        (1_000_000.0 * (candidate_dims.raw_width + candidate_dims.raw_height)).round() as i64,
-    );
-    let best_key = (
-        best_dims.a_index * best_dims.b_index,
-        best_dims.a_index + best_dims.b_index,
-        (1_000_000.0 * best_dims.raw_width * best_dims.raw_height).round() as i64,
-        (1_000_000.0 * (best_dims.raw_width + best_dims.raw_height)).round() as i64,
-    );
+    let key = |dims: Dimensions| {
+        let primary = match objective {
+            TightenObjective::Area => dims.a_index * dims.b_index,
+            TightenObjective::Width => dims.a_index,
+            TightenObjective::Height => dims.b_index,
+            TightenObjective::MaxSide => dims.a_index.max(dims.b_index),
+        };
+        (
+            primary,
+            dims.a_index * dims.b_index,
+            dims.a_index + dims.b_index,
+            (1_000_000.0 * dims.raw_width * dims.raw_height).round() as i64,
+            (1_000_000.0 * (dims.raw_width + dims.raw_height)).round() as i64,
+        )
+    };
+    let candidate_key = key(candidate_dims);
+    let best_key = key(best_dims);
     candidate_key < best_key
 }
 
@@ -320,7 +354,7 @@ fn tighten(args: &Args, mut arrangement: Arrangement) -> Result<Arrangement> {
     let deadline = Instant::now() + Duration::from_secs_f64(args.seconds);
     let mut rng = Xoshiro256PlusPlus::seed_from_u64(args.seed);
     let mut current = arrangement.squares.clone();
-    let mut current_energy = tightening_energy(&current, args.scale, initial_dims);
+    let mut current_energy = tightening_energy(&current, args.scale, initial_dims, args.objective);
     let mut best = current.clone();
     let mut iterations = 0_usize;
     let start = Instant::now();
@@ -344,13 +378,20 @@ fn tighten(args: &Args, mut arrangement: Arrangement) -> Result<Arrangement> {
         }
         normalize_to_origin(&mut current);
 
-        let new_energy = tightening_energy(&current, args.scale, initial_dims);
+        let new_energy = tightening_energy(&current, args.scale, initial_dims, args.objective);
         let accept = new_energy <= current_energy
             || rng.gen::<f64>() < ((current_energy - new_energy) / temperature).exp();
         if accept {
             current_energy = new_energy;
             let current_score = score(&current);
-            if better_valid_candidate(&current, current_score, &best, args.scale, initial_dims) {
+            if better_valid_candidate(
+                &current,
+                current_score,
+                &best,
+                args.scale,
+                initial_dims,
+                args.objective,
+            ) {
                 best = current.clone();
             }
         } else {
@@ -361,8 +402,13 @@ fn tighten(args: &Args, mut arrangement: Arrangement) -> Result<Arrangement> {
     let best_dims = dimensions(&best, args.scale);
     arrangement.squares = best;
     arrangement.source = format!(
-        "{};tighten:seconds={:.3},iterations={},grid=({:.6},{:.6})",
-        arrangement.source, args.seconds, iterations, best_dims.grid_a, best_dims.grid_b
+        "{};tighten:objective={:?},seconds={:.3},iterations={},grid=({:.6},{:.6})",
+        arrangement.source,
+        args.objective,
+        args.seconds,
+        iterations,
+        best_dims.grid_a,
+        best_dims.grid_b
     );
     Ok(arrangement)
 }
