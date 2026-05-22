@@ -466,9 +466,15 @@ and
 \[
   \Smax(a,b)\geq \Nmax(a-\sqrt2,b-\sqrt2).
 \]
-On the grid the \(\sqrt2\)-margin is rounded upward, which makes the
-propagated lower bound conservative.  Proposition~\ref{prop:boundary-margin}
-gives one further cross lower bound for \(a,b\geq1\):
+The last inequality is used in both directions: lower bounds for \(\Nmax\)
+propagate to larger \(\Smax\) rectangles, and upper bounds for \(\Smax\)
+propagate back to smaller \(\Nmax\) rectangles through
+\[
+  \Nmax(a,b)\leq \Smax(a+\sqrt2,b+\sqrt2).
+\]
+On the grid the \(\sqrt2\)-margin is rounded upward, which makes both shifted
+propagations conservative.  Proposition~\ref{prop:boundary-margin} gives one
+further cross lower bound for \(a,b\geq1\):
 \[
   \Nmax(a,b)\geq 2\floor{a}+2\floor{b}+\Smax(a-1,b-1).
 \]

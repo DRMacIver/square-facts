@@ -14,11 +14,18 @@ make atlas
 ```
 
 The update command preserves stronger bounds already present in the CSV files,
-loads committed certificates and imported witnesses, applies cheap direct
-formula bounds including Nagamochi's rectangle upper bound for `S_max`, imports
-standalone `S_max` threshold bounds and unavoidable-set certificates, propagates
-the elementary consistency rules within and between the two atlases, and writes
-derived reports under the gitignored `build/atlas/` and `build/s_atlas/`
-directories.
-It does not rerun expensive lattice or cover searches; use `make atlas-enrich`
-for that one-off enrichment step.
+propagates the elementary consistency rules within and between the two atlases,
+and writes derived reports under the gitignored `build/atlas/` and
+`build/s_atlas/` directories.
+It does not import certificates or witnesses, recompute formula bounds, scan
+literature inputs, run SAT/search/certification tools, or rerun lattice or
+cover searches.  Use the explicit opt-in targets such as `make atlas-sources`,
+`make atlas-direct`, or `make atlas-enrich` to merge those non-closure bounds
+before running the closure pass.
+
+The closure rules are symmetry, monotonicity, center subadditivity, contained
+superadditivity, and the documented `N_max`/`S_max` comparison rules.  In
+particular, the `sqrt(2)` margin comparison is used both as
+`S_max(a,b) >= N_max(a-sqrt(2),b-sqrt(2))` and, equivalently, as the shifted
+upper-bound rule `N_max(a,b) <= S_max(a+sqrt(2),b+sqrt(2))`, with the margin
+rounded upward on the grid.

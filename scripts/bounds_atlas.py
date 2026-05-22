@@ -124,6 +124,7 @@ class SPropagationStats:
 class CrossPropagationStats:
     n_from_s_lower: int = 0
     n_boundary_from_s_lower: int = 0
+    n_from_s_sqrt2_upper: int = 0
     s_from_n_lower: int = 0
     s_from_n_upper: int = 0
     s_from_same_n_upper: int = 0
@@ -136,7 +137,11 @@ class CrossPropagationStats:
         )
 
     def total_upper(self) -> int:
-        return self.s_from_n_upper + self.s_from_same_n_upper
+        return (
+            self.n_from_s_sqrt2_upper
+            + self.s_from_n_upper
+            + self.s_from_same_n_upper
+        )
 
     def total(self) -> int:
         return self.total_lower() + self.total_upper()
@@ -144,6 +149,7 @@ class CrossPropagationStats:
     def add(self, other: "CrossPropagationStats") -> None:
         self.n_from_s_lower += other.n_from_s_lower
         self.n_boundary_from_s_lower += other.n_boundary_from_s_lower
+        self.n_from_s_sqrt2_upper += other.n_from_s_sqrt2_upper
         self.s_from_n_lower += other.s_from_n_lower
         self.s_from_n_upper += other.s_from_n_upper
         self.s_from_same_n_upper += other.s_from_same_n_upper
@@ -557,6 +563,7 @@ def propagate_cross_consistency(
     n_lower: list[list[int]],
     n_lower_source: list[list[str]],
     n_upper: list[list[int]],
+    n_upper_source: list[list[str]],
     s_lower: list[list[int]],
     s_lower_source: list[list[str]],
     s_upper: list[list[int]],
@@ -576,13 +583,26 @@ def propagate_cross_consistency(
         stats.n_from_s_lower += int(mask.sum())
         set_source_mask(n_lower_source, mask, "from_s_lower")
 
+    margin = sqrt2_margin_units(scale)
+    if margin < size:
+        candidate = s_upper_array[margin:, margin:]
+        target = n_upper_array[: size - margin, : size - margin]
+        mask = candidate < target
+        if mask.any():
+            target[mask] = candidate[mask]
+            stats.n_from_s_sqrt2_upper += int(mask.sum())
+            set_source_mask(
+                n_upper_source,
+                mask,
+                f"from_s_sqrt2_margin:{margin}",
+            )
+
     mask = n_upper_array < s_upper_array
     if mask.any():
         s_upper_array[mask] = n_upper_array[mask]
         stats.s_from_same_n_upper += int(mask.sum())
         set_source_mask(s_upper_source, mask, "from_n_same_upper")
 
-    margin = sqrt2_margin_units(scale)
     if margin < size:
         candidate = n_lower_array[: size - margin, : size - margin]
         target = s_lower_array[margin:, margin:]
@@ -635,6 +655,7 @@ def propagate_cross_consistency(
 
     for index in range(size):
         n_lower[index][:] = [int(value) for value in n_lower_array[index]]
+        n_upper[index][:] = [int(value) for value in n_upper_array[index]]
         s_lower[index][:] = [int(value) for value in s_lower_array[index]]
         s_upper[index][:] = [int(value) for value in s_upper_array[index]]
 
@@ -685,6 +706,7 @@ def propagate_joint_consistency(
                 n_lower,
                 n_lower_source,
                 n_upper,
+                n_upper_source,
                 s_lower,
                 s_lower_source,
                 s_upper,
@@ -921,7 +943,9 @@ def write_atlas(config: AtlasConfig) -> None:
         summary_file.write(
             "cross propagation updates affecting N: "
             f"lower {propagation_stats.cross.n_from_s_lower}, "
-            f"boundary lower {propagation_stats.cross.n_boundary_from_s_lower}\n"
+            f"boundary lower {propagation_stats.cross.n_boundary_from_s_lower}, "
+            f"upper from sqrt2 S margin "
+            f"{propagation_stats.cross.n_from_s_sqrt2_upper}\n"
         )
         summary_file.write(f"resolved points: {resolved}\n")
         summary_file.write(f"unresolved points: {total - resolved}\n")
