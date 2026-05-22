@@ -1,0 +1,11 @@
+run_id,trial,seed,selected_a,selected_b,selected_lower,selected_upper,selected_gap,target_n,tighten_objective,search_attempts,search_valid,raw_certified,raw_a,raw_b,raw_margin,raw_resolved_delta,raw_total_gap_delta,tight_certified,tight_a,tight_b,tight_margin,total_resolved_delta,total_gap_delta,final_resolved,final_total_gap,final_max_gap,raw_witness,raw_certificate,tight_witness,tight_certificate,notes
+20260522-obj-smoke,1,2,4.91,4.73,26,33,7,27,max-side,27:miss,False,False,,,,,,False,,,,0,0,103602,383251,7,,,,,search_no_valid_candidate
+20260522-obj-smoke,2,3,4.73,4.91,26,33,7,27,max-side,27:miss,False,False,,,,,,False,,,,0,0,103602,383251,7,,,,,search_no_valid_candidate
+20260522-obj-smoke,3,4,4.73,4.91,26,33,7,27,max-side,27:miss,False,False,,,,,,False,,,,0,0,103602,383251,7,,,,,search_no_valid_candidate
+20260522-obj-smoke,4,5,4.91,4.73,26,33,7,27,max-side,27:miss,False,False,,,,,,False,,,,0,0,103602,383251,7,,,,,search_no_valid_candidate
+20260522-obj-smoke,5,6,4.91,4.73,26,33,7,27,max-side,27:miss,False,False,,,,,,False,,,,0,0,103602,383251,7,,,,,search_no_valid_candidate
+20260522-obj-smoke,6,7,4.91,4.73,26,33,7,27,max-side,27:miss,False,False,,,,,,False,,,,0,0,103602,383251,7,,,,,search_no_valid_candidate
+20260522-obj-smoke,7,8,4.73,4.91,26,33,7,27,max-side,27:miss,False,False,,,,,,False,,,,0,0,103602,383251,7,,,,,search_no_valid_candidate
+20260522-obj-smoke,8,9,4.73,4.91,26,33,7,27,max-side,27:miss,False,False,,,,,,False,,,,0,0,103602,383251,7,,,,,search_no_valid_candidate
+20260522-obj-smoke,9,10,4.91,4.73,26,33,7,27,max-side,27:miss,False,False,,,,,,False,,,,0,0,103602,383251,7,,,,,search_no_valid_candidate
+20260522-obj-smoke,10,11,4.91,4.73,26,33,7,27,max-side,27:miss,False,False,,,,,,False,,,,0,0,103602,383251,7,,,,,search_no_valid_candidate

@@ -57,6 +57,7 @@ REPORT_FIELDS = [
     "selected_upper",
     "selected_gap",
     "target_n",
+    "tighten_objective",
     "search_attempts",
     "search_valid",
     "raw_certified",
@@ -383,6 +384,7 @@ def run_trial(args: argparse.Namespace, rng: random.Random, trial: int) -> dict[
         row.upper if args.max_target_n is None else min(row.upper, args.max_target_n),
     )
     report["target_n"] = target_n
+    report["tighten_objective"] = args.tighten_objective
     report["search_attempts"] = " ".join(search.attempts)
     search_valid = search.best_witness is not None
     report["search_valid"] = search_valid
@@ -443,6 +445,8 @@ def run_trial(args: argparse.Namespace, rng: random.Random, trial: int) -> dict[
             str(args.tighten_seconds),
             "--seed",
             str(seed),
+            "--objective",
+            args.tighten_objective,
             "--out",
             str(tight_witness),
         ],
@@ -506,6 +510,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--trials", type=int, default=100)
     parser.add_argument("--search-seconds", type=float, default=2.0)
     parser.add_argument("--tighten-seconds", type=float, default=1.0)
+    parser.add_argument(
+        "--tighten-objective",
+        choices=["area", "width", "height", "max-side"],
+        default="area",
+    )
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--run-id", default=default_run_id())
     parser.add_argument("--candidate-pool", type=int, default=2000)
