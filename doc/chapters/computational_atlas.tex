@@ -171,6 +171,11 @@ Theorem~\ref{thm:small-area-chord-three}, gives the complementary direct rule
   \quad\Longrightarrow\quad
   \Nmax(a,b)\leq2.
 \]
+The offset chord refinement, Theorem~\ref{thm:offset-chord-three}, improves
+this near the boundary by using the actual chord length at the middle square's
+offset from the endpoint line.  In the direct updater it is applied with
+\(w=\min(a,b)\), \(h=\max(a,b)\), \(D=\sqrt{a^2+b^2}\), \(P=ab\), and
+\(d=\sqrt{1-w^2}\).
 The ordered strip obstruction of Theorem~\ref{thm:ordered-strip}
 also gives
 \[
@@ -189,6 +194,22 @@ Theorem~\ref{thm:middle-line-chord-strip}.  If
   \Nmax(w,h)\leq
   \left\lfloor h-\sqrt{1-w^2}\right\rfloor+2.
 \]
+The chord strip obstruction, Theorem~\ref{thm:chord-strip}, gives one more
+thin-strip rule.  With \(D=\sqrt{w^2+h^2}\), \(P=wh\),
+\(d=\sqrt{1-w^2}\), and an integer \(m\geq2\),
+\[
+  D<m,\quad \frac{P}{D}\geq\frac{\sqrt2-1}{2},\quad
+  P\leq\frac{md}{2},\quad m^2d^2\geq2(m-1)P,
+\]
+and
+\[
+  D+\frac{2(m-1)P}{D}<1+(m-1)\sqrt2
+  \quad\Longrightarrow\quad
+  \Nmax(w,h)\leq m.
+\]
+It also uses the short-offset corollary,
+Corollary~\ref{cor:short-offset-chord-strip}, which replaces the variable
+offset inequality by the simpler condition \(P\leq m((\sqrt2-1)/2)d\).
 The direct-bound updater also applies the grid-step version of
 Theorem~\ref{thm:top-strip-recursion}: for a side \(w<1\), increasing the
 other side by one grid step either changes nothing, or leaves at most one

@@ -217,6 +217,44 @@ for \(0\leq\theta\leq\pi/4\), this second expression is also at least \(1\).
 Thus every such chord has length at least \(1\).
 \end{proof}
 
+\begin{lemma}[Offset square chord]\label{lem:offset-square-chord}
+If a line is at distance \(r\leq1/2\) from the center of a unit square, then
+its intersection with the square has length at least
+\[
+  \min\{1,\sqrt2-2r\}.
+\]
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:short-offset-square-chord}, rotate the
+picture so that the line is vertical, write the square's side directions using
+\(c=\cos\theta\), \(s=\sin\theta\), with \(0\leq\theta\leq\pi/4\), and let
+\(r\) be the horizontal offset from the square center.
+
+In the central region \(r\leq(c-s)/2\), the chord length is at least
+\(1/c\geq1\).  Outside that region, the chord length is
+\[
+  \frac{(c+s)/2-r}{sc}.
+\]
+For \(0\leq\theta\leq\pi/4\), we have \(sc\leq1/2\) and
+\[
+  \frac{c+s}{2}-\sqrt2\,sc
+  =
+  \frac{\sqrt2}{2}
+  \left(\cos\left(\frac\pi4-\theta\right)
+        -\cos\left(\frac\pi2-2\theta\right)\right)
+  \geq0,
+\]
+because \(0\leq\pi/4-\theta\leq\pi/2-2\theta\leq\pi/2\).
+Hence
+\[
+  \frac{(c+s)/2-r}{sc}
+  \geq
+  \sqrt2-2r.
+\]
+Combining the two cases gives the stated lower bound.
+\end{proof}
+
 \begin{theorem}[Small-area chord obstruction]\label{thm:small-area-chord-three}
 Let
 \[
@@ -292,6 +330,79 @@ places it between their inner endpoints.  Along the segment from \(A\) to
 chord of length at least \(1\), then another half-chord of length \(1/2\).
 Thus \(c\geq2\), contradicting \(c<2\).  This proves that no such three-square
 packing exists.
+\end{proof}
+
+\begin{theorem}[Offset chord three-square obstruction]
+\label{thm:offset-chord-three}
+Let \(0\leq w<1\), \(d=\sqrt{1-w^2}\), \(D=\sqrt{w^2+h^2}\), and
+\(P=wh\).  Suppose
+\[
+  D<2,\qquad \frac{P}{D}\geq\frac{\sqrt2-1}{2},\qquad
+  P\leq d,\qquad 2d^2\geq P,
+\]
+and
+\[
+  D+\frac{2P}{D}<1+\sqrt2.
+\]
+Then
+\[
+  \Nmax(w,h)\leq2.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose three interior-disjoint unit squares have centers \(P_0,P_1,P_2\) in
+a \(w\times h\) rectangle.  Place the rectangle as \(0\leq x\leq w\),
+\(0\leq y\leq h\), and order the centers by height.  Consecutive center
+heights differ by at least \(d\), so, for the endpoint distance
+\[
+  c=|P_2-P_0|,
+\]
+we have
+\[
+  2d\leq c\leq D.
+\]
+Let \(\ell\) be the line through \(P_0\) and \(P_2\), and let \(r\) be the
+distance from \(P_1\) to \(\ell\).  The triangle \(P_0P_1P_2\) lies in the
+rectangle, so
+\[
+  r=\frac{2[P_0P_1P_2]}{c}\leq\frac{P}{c}\leq\frac{P}{2d}\leq\frac12.
+\]
+The perpendicular foot from \(P_1\) to \(\ell\) lies between \(P_0\) and
+\(P_2\): if \(Y=y_2-y_0\), then \(Y\geq2d\), and
+\[
+  (P_1-P_0)\cdot(P_2-P_0)
+  \geq dY-w^2
+  \geq2d^2-w^2
+  =2-3w^2>0,
+\]
+where the last inequality follows from \(P\leq d\) and \(h\geq2d\), which
+imply \(w\leq1/2\).  The same estimate applied to \(P_2-P_1\) gives the other
+side.
+
+Intersect the three squares with \(\ell\).  The two endpoint squares
+contribute inward half-chords of length at least \(1/2\).  By
+Lemma~\ref{lem:offset-square-chord}, the middle square contributes a chord of
+length at least \(\sqrt2-2P/c\): indeed \(P/c\geq P/D\geq(\sqrt2-1)/2\) and
+the actual offset \(r\) is at most \(P/c\).  This chord contains the
+perpendicular foot, because \(r\leq1/2\).  The three intervals on \(\ell\) have
+disjoint interiors, so the endpoint segment must have length at least
+\[
+  c\geq 1+\sqrt2-2r
+  \geq 1+\sqrt2-\frac{2P}{c}.
+\]
+Thus
+\[
+  c+\frac{2P}{c}\geq1+\sqrt2.
+\]
+On the interval \(c\geq2d\), the function \(x\mapsto x+2P/x\) is increasing,
+because \(2d^2\geq P\).  Therefore
+\[
+  1+\sqrt2
+  \leq c+\frac{2P}{c}
+  \leq D+\frac{2P}{D},
+\]
+contrary to the hypothesis.
 \end{proof}
 
 \begin{theorem}[Ordered strip obstruction]
@@ -397,6 +508,131 @@ Since both centers lie in the original rectangle, \(0\leq y_-\leq y_+\leq h\),
 so \(h\geq n-2+d\).
 
 The displayed upper bound is the same inequality solved for the integer \(n\).
+\end{proof}
+
+\begin{theorem}[Chord strip obstruction]
+\label{thm:chord-strip}
+Let \(0\leq w<1\), put \(d=\sqrt{1-w^2}\), let
+\[
+  D=\sqrt{h^2+w^2},\qquad P=wh,
+\]
+and let \(m\geq2\) be an integer.  If
+\[
+  D<m,\qquad \frac{P}{D}\geq\frac{\sqrt2-1}{2},\qquad
+  P\leq\frac{md}{2},\qquad m^2d^2\geq2(m-1)P,
+\]
+and
+\[
+  D+\frac{2(m-1)P}{D}<1+(m-1)\sqrt2,
+\]
+then
+\[
+  \Nmax(w,h)\leq m.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose, towards a contradiction, that \(m+1\) interior-disjoint unit squares
+have centers \(P_0,\ldots,P_m\) in a \(w\times h\) rectangle.  Place the
+rectangle as \(0\leq x\leq w\), \(0\leq y\leq h\), and order the centers by
+height:
+\[
+  y_0\leq y_1\leq\cdots\leq y_m.
+\]
+By Lemma~\ref{lem:center-distance}, each consecutive pair has vertical
+separation at least \(d\).  Hence
+\[
+  Y:=y_m-y_0\geq md.
+\]
+Let \(c=|P_m-P_0|\) and let \(\ell\) be the line through \(P_0\) and \(P_m\).
+The rectangle diagonal gives
+\[
+  c\leq D<m,
+\]
+while \(c\geq Y\geq md\).
+
+We first show that the middle centers are close to \(\ell\).  For
+\(1\leq k\leq m-1\), the triangle \(P_0P_kP_m\) lies in the
+\(w\times h\) rectangle, so
+its area is at most \(wh/2\).  If \(r_k\) is the distance from \(P_k\) to
+\(\ell\), then
+\[
+  r_k=\frac{2[P_0P_kP_m]}{c}\leq\frac{wh}{c}
+  \leq\frac{P}{md}\leq\frac12.
+\]
+Also, if such a packing existed, then \(h\geq Y\geq md\), and the
+hypothesis \(P\leq md/2\) would imply \(w\leq1/2\).  This ensures that the
+perpendicular foot from \(P_k\) to \(\ell\) lies between \(P_0\) and \(P_m\):
+writing \(X=x_m-x_0\), we have
+\[
+  (P_k-P_0)\cdot(P_m-P_0)
+  \geq dY-w^2
+  \geq md^2-w^2
+  =m-(m+1)w^2>0,
+\]
+because \(m\geq2\) and \(w\leq1/2\).  The same estimate applied to \(P_m-P_k\)
+gives
+\[
+  (P_m-P_k)\cdot(P_m-P_0)>0.
+\]
+
+Now intersect the \(m+1\) squares with \(\ell\).  The line passes through the
+centers of the two endpoint squares, so each endpoint square contributes an
+inward half-chord of length at least \(1/2\).  For each middle center
+\(P_1,\ldots,P_{m-1}\), Lemma~\ref{lem:offset-square-chord} gives a chord of
+length at least \(\sqrt2-2P/c\): as before, \(P/c\geq P/D\geq(\sqrt2-1)/2\)
+and \(r_k\leq P/c\).  Since \(r_k\leq1/2\), the perpendicular foot is inside
+the inscribed radius-\(1/2\) disk of the corresponding middle square, and
+hence lies on that middle chord.
+
+The \(m+1\) line intervals have disjoint interiors.  Removing the two endpoint
+half-chords leaves a central segment of length \(c-1\).  Each middle chord is
+connected, contains a point in this central segment, and cannot cross either
+endpoint half-chord without overlapping the corresponding endpoint square on
+\(\ell\).  The \(m-1\) middle chords also have disjoint interiors from each
+other.  Therefore
+\[
+  c-1\geq(m-1)\left(\sqrt2-\frac{2P}{c}\right)
+  \geq (m-1)\sqrt2-\frac{2(m-1)P}{c}.
+\]
+Thus
+\[
+  c+\frac{2(m-1)P}{c}\geq1+(m-1)\sqrt2.
+\]
+On the interval \(c\geq md\), the function
+\[
+  x\mapsto x+\frac{2(m-1)P}{x}
+\]
+is increasing, because \(m^2d^2\geq2(m-1)P\).  Since \(c\leq D\), this gives
+\[
+  1+(m-1)\sqrt2
+  \leq c+\frac{2(m-1)P}{c}
+  \leq D+\frac{2(m-1)P}{D},
+\]
+contrary to the hypothesis.
+\end{proof}
+
+\begin{corollary}[Short-offset chord strip obstruction]
+\label{cor:short-offset-chord-strip}
+Let \(0\leq w<1\), put \(d=\sqrt{1-w^2}\), let
+\(\tau=(\sqrt2-1)/2\), and let \(m\geq2\) be an integer.  If
+\[
+  h^2+w^2<m^2
+  \quad\text{and}\quad
+  wh\leq m\tau d,
+\]
+then
+\[
+  \Nmax(w,h)\leq m.
+\]
+\end{corollary}
+
+\begin{proof}
+Repeat the proof of Theorem~\ref{thm:chord-strip}, but use
+Lemma~\ref{lem:short-offset-square-chord} for each middle square.  The
+hypothesis \(wh\leq m\tau d\) gives \(r_k\leq\tau\), so every middle chord has
+length at least \(1\).  The endpoint line segment must therefore have length
+at least \(1+(m-1)=m\), contradicting the diagonal bound.
 \end{proof}
 
 \begin{theorem}[Top-strip recursion]\label{thm:top-strip-recursion}

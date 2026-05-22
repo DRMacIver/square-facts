@@ -220,6 +220,110 @@ def below_small_area_chord_threshold(product: int, scale: int) -> bool:
     return (4 * product * product + 5 * scale_fourth) ** 2 < 32 * scale_fourth**2
 
 
+def ratio_at_least_short_offset_threshold(
+    numerator: int, denominator_squared: int, scale: int
+) -> bool:
+    """Return whether numerator/(scale*sqrt(denominator_squared)) >= tau."""
+
+    left = 2 * numerator
+    base = scale * scale * denominator_squared
+    left_squared = left * left
+    if left_squared >= base:
+        return True
+    return 4 * left_squared * base >= (base - left_squared) ** 2
+
+
+def below_three_square_offset_chord_threshold(i: int, j: int, scale: int) -> bool:
+    """Return whether the variable-offset three-square chord rule applies."""
+
+    diagonal_squared = i * i + j * j
+    if diagonal_squared >= 4 * scale * scale:
+        return False
+    short = min(i, j)
+    long = max(i, j)
+    product = short * long
+    d_squared_scaled = scale * scale - short * short
+    if not ratio_at_least_short_offset_threshold(
+        product, diagonal_squared, scale
+    ):
+        return False
+    # The proof uses that c -> c + 2P/c is increasing on the possible endpoint
+    # distance interval c >= 2*sqrt(1-w^2), and that P/c <= 1/2 there.
+    if 2 * d_squared_scaled < product:
+        return False
+    if product * product > scale * scale * d_squared_scaled:
+        return False
+    # With D=sqrt(i^2+j^2)/scale and P=ij/scale^2, the final contradiction is
+    # D + 2P/D < 1 + sqrt(2), equivalently
+    #   (i+j)^2 / (scale*sqrt(i^2+j^2)) < 1 + sqrt(2).
+    left = (i + j) * (i + j)
+    base = scale * scale * diagonal_squared
+    left_squared = left * left
+    if left_squared <= base:
+        return True
+    return (left_squared - base) ** 2 < 4 * left_squared * base
+
+
+def below_chord_strip_threshold(
+    short: int, long: int, scale: int, endpoint_gaps: int
+) -> bool:
+    """Return whether wh <= endpoint_gaps*((sqrt(2)-1)/2)*sqrt(1-w^2)."""
+
+    q = scale * scale - short * short
+    if q <= 0:
+        return False
+    # With w=short/scale, h=long/scale, and tau=(sqrt(2)-1)/2, the
+    # inequality wh <= m*tau*sqrt(1-w^2) is equivalent to
+    #   2*short*long <= m*scale*(sqrt(2)-1)*sqrt(scale^2-short^2).
+    # Write L=2*short*long, M=m*scale.  For t=L/(M*sqrt(q)), this is
+    # t <= sqrt(2)-1.  Since t>=0, that is equivalent to t^2+2t <= 1;
+    # the final comparison below is the squared integer form.
+    l_value = 2 * short * long
+    m_value = endpoint_gaps * scale
+    rhs_base = m_value * m_value * q - l_value * l_value
+    return (
+        rhs_base >= 0
+        and 4 * l_value * l_value * m_value * m_value * q <= rhs_base * rhs_base
+    )
+
+
+def below_offset_chord_strip_threshold(
+    short: int, long: int, scale: int, endpoint_gaps: int
+) -> bool:
+    """Return whether the variable-offset chord strip rule applies."""
+
+    diagonal_squared = short * short + long * long
+    d_squared_scaled = scale * scale - short * short
+    if short >= scale or d_squared_scaled <= 0:
+        return False
+    if diagonal_squared >= endpoint_gaps * endpoint_gaps * scale * scale:
+        return False
+    product = short * long
+    middle_count = endpoint_gaps - 1
+    if not ratio_at_least_short_offset_threshold(
+        product, diagonal_squared, scale
+    ):
+        return False
+    # The proof needs P/(m*d) <= 1/2 and monotonicity of
+    # c + 2(m-1)P/c on c >= m*d.
+    if 4 * product * product > (
+        endpoint_gaps * endpoint_gaps * scale * scale * d_squared_scaled
+    ):
+        return False
+    if (
+        endpoint_gaps * endpoint_gaps * d_squared_scaled
+        < 2 * middle_count * product
+    ):
+        return False
+    # With D=sqrt(A)/scale, P=product/scale^2, and r=m-1, the contradiction is
+    # D + 2rP/D < 1 + r*sqrt(2), i.e.
+    #   (A + 2r*product) / (scale*sqrt(A)) < 1 + r*sqrt(2).
+    left = diagonal_squared + 2 * middle_count * product
+    base = scale * scale * diagonal_squared
+    comparison = left * left + base * (1 - 2 * middle_count * middle_count)
+    return comparison <= 0 or comparison * comparison < 4 * left * left * base
+
+
 def diameter_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None:
     best: tuple[int, int, int] | None = None
     for m in range(1, 10):
@@ -420,6 +524,10 @@ def upper_bound(
         upper = 2
         source = "small_area_chord_three"
 
+    if below_three_square_offset_chord_threshold(i, j, scale) and upper > 2:
+        upper = 2
+        source = "three_square_offset_chord"
+
     if (
         short < scale
         and long * long < 4 * (scale * scale - short * short)
@@ -427,6 +535,23 @@ def upper_bound(
     ):
         upper = 2
         source = "three_center_strip"
+
+    if short < scale:
+        for endpoint_gaps in range(2, upper):
+            if (
+                diagonal_squared < endpoint_gaps * endpoint_gaps * scale * scale
+                and (
+                    below_offset_chord_strip_threshold(
+                        short, long, scale, endpoint_gaps
+                    )
+                    or below_chord_strip_threshold(
+                        short, long, scale, endpoint_gaps
+                    )
+                )
+            ):
+                upper = endpoint_gaps
+                source = "offset_chord_strip"
+                break
 
     if short < scale:
         strip_upper = floor_div_sqrt(long, scale * scale - short * short) + 1

@@ -102,9 +102,12 @@ grid as the first concrete target.
     three-square target is to prove that, for `0 <= w <= 1`, three squares
     require at least one of `h^2 + w^2 >= 4`, `h + 2w >= 2sqrt(2)`, or
     `wh >= 1`, matching the existing straight-chain, side-midpoint, and
-    sheared-L constructions on their natural ranges.  The small-area chord
-    obstruction proves the very small-area part of this picture and resolves
-    the old `0.15 x 1.99` gap, but the full dichotomy is still open.
+    sheared-L constructions on their natural ranges.  The small-area and
+    offset chord obstructions prove the very small-area part of this picture
+    and resolve the old `0.15 x 1.99` and `0.21 x 1.98` gaps, but the full
+    dichotomy is still open.  The same endpoint-line chord method now also
+    gives a reusable multi-square strip obstruction for very thin longer
+    chains.
 12. Improve diameter-cover upper bounds.  The current atlas only tries small
     rectangular grids of diameter-`< 1` cells; triangular, staggered, or
     adaptive covers may close additional small-rectangle cells.
@@ -149,15 +152,13 @@ grid as the first concrete target.
     SAT, showing that this finite abstraction was too weak for the target.
     Future work should mine similar SAT survivors for hand arguments before
     investing in much finer corner grids.
-    The old lexicographically first `N_max` gap, `0.15 x 1.99`, had
-    `2 <= N_max <= 3`.  A fine `0.01` SAT run with orientation-cell cuts
-    removed 30 infeasible survivors but still left
-    `sat/survivors/0p15x1p99-n3-grid0p01.json`; checking that survivor
-    directly with `check-cell-packing --max-nodes 2000000 --max-depth 120`
-    proved it infeasible in about 1.02M nodes.  The small-area chord
-    obstruction now gives the hand proof for that case.  The next
-    lexicographically first gap after this update is `0.15 x 2.99`, with
-    `3 <= N_max <= 4`.
+    The old lexicographically first `N_max` gaps `0.15 x 1.99`,
+    `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
+    explained by endpoint-line chord obstructions rather than by isolated SAT
+    certificates.  The next lexicographically first gap after this update is
+    `0.21 x 2.99`, with `3 <= N_max <= 4`.  This is extremely close to the
+    offset chord-strip inequality, so it is a good next target for either a
+    sharper chord estimate or a real construction.
 
 15. Treat every nontrivial SAT or orientation-checker `unsat` result as a
     proof-mining prompt before moving on.  In particular, inspect the selected

@@ -7813,7 +7813,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.15,2.96,15,296,3,3,0,axis_grid,ordered_center_strip
 0.15,2.97,15,297,3,3,0,axis_grid,middle_line_chord_strip
 0.15,2.98,15,298,3,3,0,axis_grid,middle_line_chord_strip
-0.15,2.99,15,299,3,4,1,axis_grid,center_bound
+0.15,2.99,15,299,3,3,0,axis_grid,offset_chord_strip
 0.15,3.00,15,300,4,4,0,axis_grid,center_bound
 0.15,3.01,15,301,4,4,0,axis_grid,center_bound
 0.15,3.02,15,302,4,4,0,axis_grid,center_bound
@@ -7913,7 +7913,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.15,3.96,15,396,4,4,0,axis_grid,middle_line_chord_strip
 0.15,3.97,15,397,4,4,0,axis_grid,middle_line_chord_strip
 0.15,3.98,15,398,4,4,0,axis_grid,middle_line_chord_strip
-0.15,3.99,15,399,4,5,1,axis_grid,center_bound
+0.15,3.99,15,399,4,4,0,axis_grid,chord_strip
 0.15,4.00,15,400,5,5,0,axis_grid,center_bound
 0.15,4.01,15,401,5,5,0,axis_grid,center_bound
 0.15,4.02,15,402,5,5,0,axis_grid,center_bound
@@ -8013,7 +8013,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.15,4.96,15,496,5,5,0,axis_grid,middle_line_chord_strip
 0.15,4.97,15,497,5,5,0,axis_grid,middle_line_chord_strip
 0.15,4.98,15,498,5,5,0,axis_grid,middle_line_chord_strip
-0.15,4.99,15,499,5,6,1,axis_grid,center_bound
+0.15,4.99,15,499,5,5,0,axis_grid,chord_strip
 0.15,5.00,15,500,6,6,0,axis_grid,center_bound
 0.16,0.00,16,0,1,1,0,axis_grid,center_bound
 0.16,0.01,16,1,1,1,0,axis_grid,center_bound
@@ -8314,7 +8314,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.16,2.96,16,296,3,3,0,axis_grid,ordered_center_strip
 0.16,2.97,16,297,3,3,0,axis_grid,middle_line_chord_strip
 0.16,2.98,16,298,3,3,0,axis_grid,middle_line_chord_strip
-0.16,2.99,16,299,3,4,1,axis_grid,center_bound
+0.16,2.99,16,299,3,3,0,axis_grid,offset_chord_strip
 0.16,3.00,16,300,4,4,0,axis_grid,center_bound
 0.16,3.01,16,301,4,4,0,axis_grid,center_bound
 0.16,3.02,16,302,4,4,0,axis_grid,center_bound
@@ -8414,7 +8414,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.16,3.96,16,396,4,4,0,axis_grid,middle_line_chord_strip
 0.16,3.97,16,397,4,4,0,axis_grid,middle_line_chord_strip
 0.16,3.98,16,398,4,4,0,axis_grid,middle_line_chord_strip
-0.16,3.99,16,399,4,5,1,axis_grid,center_bound
+0.16,3.99,16,399,4,4,0,axis_grid,chord_strip
 0.16,4.00,16,400,5,5,0,axis_grid,center_bound
 0.16,4.01,16,401,5,5,0,axis_grid,center_bound
 0.16,4.02,16,402,5,5,0,axis_grid,center_bound
@@ -8514,7 +8514,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.16,4.96,16,496,5,5,0,axis_grid,middle_line_chord_strip
 0.16,4.97,16,497,5,5,0,axis_grid,middle_line_chord_strip
 0.16,4.98,16,498,5,5,0,axis_grid,middle_line_chord_strip
-0.16,4.99,16,499,5,6,1,axis_grid,center_bound
+0.16,4.99,16,499,5,5,0,axis_grid,chord_strip
 0.16,5.00,16,500,6,6,0,axis_grid,center_bound
 0.17,0.00,17,0,1,1,0,axis_grid,center_bound
 0.17,0.01,17,1,1,1,0,axis_grid,center_bound
@@ -8815,7 +8815,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.17,2.96,17,296,3,3,0,axis_grid,middle_line_chord_strip
 0.17,2.97,17,297,3,3,0,axis_grid,middle_line_chord_strip
 0.17,2.98,17,298,3,3,0,axis_grid,middle_line_chord_strip
-0.17,2.99,17,299,3,4,1,axis_grid,center_bound
+0.17,2.99,17,299,3,3,0,axis_grid,offset_chord_strip
 0.17,3.00,17,300,4,4,0,axis_grid,center_bound
 0.17,3.01,17,301,4,4,0,axis_grid,center_bound
 0.17,3.02,17,302,4,4,0,axis_grid,center_bound
@@ -8915,7 +8915,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.17,3.96,17,396,4,4,0,axis_grid,middle_line_chord_strip
 0.17,3.97,17,397,4,4,0,axis_grid,middle_line_chord_strip
 0.17,3.98,17,398,4,4,0,axis_grid,middle_line_chord_strip
-0.17,3.99,17,399,4,5,1,axis_grid,center_bound
+0.17,3.99,17,399,4,4,0,axis_grid,chord_strip
 0.17,4.00,17,400,5,5,0,axis_grid,center_bound
 0.17,4.01,17,401,5,5,0,axis_grid,center_bound
 0.17,4.02,17,402,5,5,0,axis_grid,center_bound
@@ -9015,7 +9015,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.17,4.96,17,496,5,5,0,axis_grid,middle_line_chord_strip
 0.17,4.97,17,497,5,5,0,axis_grid,middle_line_chord_strip
 0.17,4.98,17,498,5,5,0,axis_grid,middle_line_chord_strip
-0.17,4.99,17,499,5,6,1,axis_grid,"subadditive_y:17,9+490"
+0.17,4.99,17,499,5,5,0,axis_grid,chord_strip
 0.17,5.00,17,500,6,6,0,axis_grid,"subadditive_y:17,10+490"
 0.18,0.00,18,0,1,1,0,axis_grid,center_bound
 0.18,0.01,18,1,1,1,0,axis_grid,center_bound
@@ -9316,7 +9316,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.18,2.96,18,296,3,3,0,axis_grid,middle_line_chord_strip
 0.18,2.97,18,297,3,3,0,axis_grid,middle_line_chord_strip
 0.18,2.98,18,298,3,3,0,axis_grid,middle_line_chord_strip
-0.18,2.99,18,299,3,4,1,axis_grid,center_bound
+0.18,2.99,18,299,3,3,0,axis_grid,offset_chord_strip
 0.18,3.00,18,300,4,4,0,axis_grid,center_bound
 0.18,3.01,18,301,4,4,0,axis_grid,center_bound
 0.18,3.02,18,302,4,4,0,axis_grid,center_bound
@@ -9416,7 +9416,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.18,3.96,18,396,4,4,0,axis_grid,middle_line_chord_strip
 0.18,3.97,18,397,4,4,0,axis_grid,middle_line_chord_strip
 0.18,3.98,18,398,4,4,0,axis_grid,middle_line_chord_strip
-0.18,3.99,18,399,4,5,1,axis_grid,center_bound
+0.18,3.99,18,399,4,4,0,axis_grid,chord_strip
 0.18,4.00,18,400,5,5,0,axis_grid,center_bound
 0.18,4.01,18,401,5,5,0,axis_grid,center_bound
 0.18,4.02,18,402,5,5,0,axis_grid,center_bound
@@ -9516,7 +9516,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.18,4.96,18,496,5,5,0,axis_grid,middle_line_chord_strip
 0.18,4.97,18,497,5,5,0,axis_grid,middle_line_chord_strip
 0.18,4.98,18,498,5,5,0,axis_grid,middle_line_chord_strip
-0.18,4.99,18,499,5,6,1,axis_grid,"subadditive_y:18,9+490"
+0.18,4.99,18,499,5,5,0,axis_grid,chord_strip
 0.18,5.00,18,500,6,6,0,axis_grid,"subadditive_y:18,10+490"
 0.19,0.00,19,0,1,1,0,axis_grid,center_bound
 0.19,0.01,19,1,1,1,0,axis_grid,center_bound
@@ -9817,7 +9817,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.19,2.96,19,296,3,3,0,axis_grid,middle_line_chord_strip
 0.19,2.97,19,297,3,3,0,axis_grid,middle_line_chord_strip
 0.19,2.98,19,298,3,3,0,axis_grid,middle_line_chord_strip
-0.19,2.99,19,299,3,4,1,axis_grid,center_bound
+0.19,2.99,19,299,3,3,0,axis_grid,offset_chord_strip
 0.19,3.00,19,300,4,4,0,axis_grid,center_bound
 0.19,3.01,19,301,4,4,0,axis_grid,center_bound
 0.19,3.02,19,302,4,4,0,axis_grid,center_bound
@@ -9917,7 +9917,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.19,3.96,19,396,4,4,0,axis_grid,middle_line_chord_strip
 0.19,3.97,19,397,4,4,0,axis_grid,middle_line_chord_strip
 0.19,3.98,19,398,4,4,0,axis_grid,middle_line_chord_strip
-0.19,3.99,19,399,4,5,1,axis_grid,center_bound
+0.19,3.99,19,399,4,4,0,axis_grid,chord_strip
 0.19,4.00,19,400,5,5,0,axis_grid,center_bound
 0.19,4.01,19,401,5,5,0,axis_grid,center_bound
 0.19,4.02,19,402,5,5,0,axis_grid,center_bound
@@ -10017,7 +10017,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.19,4.96,19,496,5,5,0,axis_grid,middle_line_chord_strip
 0.19,4.97,19,497,5,5,0,axis_grid,middle_line_chord_strip
 0.19,4.98,19,498,5,5,0,axis_grid,middle_line_chord_strip
-0.19,4.99,19,499,5,6,1,axis_grid,"subadditive_y:19,9+490"
+0.19,4.99,19,499,5,5,0,axis_grid,chord_strip
 0.19,5.00,19,500,6,6,0,axis_grid,"subadditive_y:19,10+490"
 0.20,0.00,20,0,1,1,0,axis_grid,center_bound
 0.20,0.01,20,1,1,1,0,axis_grid,center_bound
@@ -10317,8 +10317,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.20,2.95,20,295,3,3,0,axis_grid,middle_line_chord_strip
 0.20,2.96,20,296,3,3,0,axis_grid,middle_line_chord_strip
 0.20,2.97,20,297,3,3,0,axis_grid,middle_line_chord_strip
-0.20,2.98,20,298,3,4,1,axis_grid,center_bound
-0.20,2.99,20,299,3,4,1,axis_grid,center_bound
+0.20,2.98,20,298,3,3,0,axis_grid,offset_chord_strip
+0.20,2.99,20,299,3,3,0,axis_grid,offset_chord_strip
 0.20,3.00,20,300,4,4,0,axis_grid,center_bound
 0.20,3.01,20,301,4,4,0,axis_grid,center_bound
 0.20,3.02,20,302,4,4,0,axis_grid,center_bound
@@ -10417,8 +10417,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.20,3.95,20,395,4,4,0,axis_grid,middle_line_chord_strip
 0.20,3.96,20,396,4,4,0,axis_grid,middle_line_chord_strip
 0.20,3.97,20,397,4,4,0,axis_grid,middle_line_chord_strip
-0.20,3.98,20,398,4,5,1,axis_grid,center_bound
-0.20,3.99,20,399,4,5,1,axis_grid,center_bound
+0.20,3.98,20,398,4,4,0,axis_grid,chord_strip
+0.20,3.99,20,399,4,4,0,axis_grid,chord_strip
 0.20,4.00,20,400,5,5,0,axis_grid,"subadditive_y:20,12+388"
 0.20,4.01,20,401,5,5,0,axis_grid,"subadditive_y:20,13+388"
 0.20,4.02,20,402,5,5,0,axis_grid,"subadditive_y:20,14+388"
@@ -10517,8 +10517,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.20,4.95,20,495,5,5,0,axis_grid,middle_line_chord_strip
 0.20,4.96,20,496,5,5,0,axis_grid,middle_line_chord_strip
 0.20,4.97,20,497,5,5,0,axis_grid,middle_line_chord_strip
-0.20,4.98,20,498,5,6,1,axis_grid,"subadditive_y:20,13+485"
-0.20,4.99,20,499,5,6,1,axis_grid,"subadditive_y:20,14+485"
+0.20,4.98,20,498,5,5,0,axis_grid,chord_strip
+0.20,4.99,20,499,5,5,0,axis_grid,chord_strip
 0.20,5.00,20,500,6,6,0,axis_grid,"subadditive_y:20,15+485"
 0.21,0.00,21,0,1,1,0,axis_grid,center_bound
 0.21,0.01,21,1,1,1,0,axis_grid,center_bound
@@ -10718,7 +10718,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.21,1.95,21,195,2,2,0,axis_grid,three_center_strip
 0.21,1.96,21,196,2,2,0,axis_grid,middle_line_chord_strip
 0.21,1.97,21,197,2,2,0,axis_grid,middle_line_chord_strip
-0.21,1.98,21,198,2,3,1,axis_grid,center_bound
+0.21,1.98,21,198,2,2,0,axis_grid,three_square_offset_chord
 0.21,1.99,21,199,3,3,0,"lattice_exact:D=365,w=(2,19)",center_bound
 0.21,2.00,21,200,3,3,0,axis_grid,center_bound
 0.21,2.01,21,201,3,3,0,axis_grid,center_bound
@@ -10818,7 +10818,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.21,2.95,21,295,3,3,0,axis_grid,middle_line_chord_strip
 0.21,2.96,21,296,3,3,0,axis_grid,middle_line_chord_strip
 0.21,2.97,21,297,3,3,0,axis_grid,middle_line_chord_strip
-0.21,2.98,21,298,3,4,1,axis_grid,center_bound
+0.21,2.98,21,298,3,3,0,axis_grid,offset_chord_strip
 0.21,2.99,21,299,3,4,1,axis_grid,center_bound
 0.21,3.00,21,300,4,4,0,axis_grid,center_bound
 0.21,3.01,21,301,4,4,0,axis_grid,center_bound
@@ -99218,7 +99218,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.98,0.18,198,18,2,2,0,axis_grid,middle_line_chord_strip
 1.98,0.19,198,19,2,2,0,axis_grid,middle_line_chord_strip
 1.98,0.20,198,20,2,2,0,axis_grid,small_area_chord_three
-1.98,0.21,198,21,2,3,1,axis_grid,center_bound
+1.98,0.21,198,21,2,2,0,axis_grid,three_square_offset_chord
 1.98,0.22,198,22,2,3,1,axis_grid,center_bound
 1.98,0.23,198,23,2,3,1,axis_grid,center_bound
 1.98,0.24,198,24,2,3,1,axis_grid,center_bound
@@ -99508,7 +99508,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.98,3.08,198,308,9,12,3,monotone_lower,center_bound
 1.98,3.09,198,309,9,12,3,monotone_lower,center_bound
 1.98,3.10,198,310,9,12,3,monotone_lower,center_bound
-1.98,3.11,198,311,9,12,3,monotone_lower,center_bound
+1.98,3.11,198,311,10,12,2,subadditive_y_lower:*-21,center_bound
 1.98,3.12,198,312,10,12,2,subadditive_y_lower:*-20,center_bound
 1.98,3.13,198,313,10,12,2,monotone_lower,center_bound
 1.98,3.14,198,314,10,12,2,monotone_lower,center_bound
@@ -99609,7 +99609,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.98,4.09,198,409,12,15,3,sheared_grid:3x4,center_bound
 1.98,4.10,198,410,12,15,3,sheared_grid:3x4,center_bound
 1.98,4.11,198,411,12,15,3,sheared_grid:3x4,center_bound
-1.98,4.12,198,412,12,15,3,sheared_grid:3x4,center_bound
+1.98,4.12,198,412,13,15,2,subadditive_y_lower:*-21,center_bound
 1.98,4.13,198,413,13,15,2,subadditive_y_lower:*-20,center_bound
 1.98,4.14,198,414,13,15,2,subadditive_y_lower:*-19,center_bound
 1.98,4.15,198,415,13,15,2,subadditive_y_lower:*-18,center_bound
@@ -149317,8 +149317,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.98,0.17,298,17,3,3,0,axis_grid,middle_line_chord_strip
 2.98,0.18,298,18,3,3,0,axis_grid,middle_line_chord_strip
 2.98,0.19,298,19,3,3,0,axis_grid,middle_line_chord_strip
-2.98,0.20,298,20,3,4,1,axis_grid,center_bound
-2.98,0.21,298,21,3,4,1,axis_grid,center_bound
+2.98,0.20,298,20,3,3,0,axis_grid,offset_chord_strip
+2.98,0.21,298,21,3,3,0,axis_grid,offset_chord_strip
 2.98,0.22,298,22,3,4,1,axis_grid,center_bound
 2.98,0.23,298,23,3,4,1,axis_grid,center_bound
 2.98,0.24,298,24,3,4,1,axis_grid,center_bound
@@ -149714,8 +149714,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.98,4.14,298,414,16,20,4,sheared_grid:4x4,center_bound
 2.98,4.15,298,415,16,20,4,sheared_grid:4x4,center_bound
 2.98,4.16,298,416,16,20,4,sheared_grid:4x4,center_bound
-2.98,4.17,298,417,16,20,4,sheared_grid:4x4,center_bound
-2.98,4.18,298,418,16,20,4,sheared_grid:4x4,center_bound
+2.98,4.17,298,417,17,20,3,subadditive_y_lower:*-21,center_bound
+2.98,4.18,298,418,17,20,3,subadditive_y_lower:*-20,center_bound
 2.98,4.19,298,419,17,20,3,subadditive_y_lower:*-19,center_bound
 2.98,4.20,298,420,17,20,3,subadditive_y_lower:*-18,center_bound
 2.98,4.21,298,421,17,20,3,subadditive_y_lower:*-17,center_bound
@@ -149813,12 +149813,12 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.99,0.12,299,12,3,3,0,axis_grid,middle_line_chord_strip
 2.99,0.13,299,13,3,3,0,axis_grid,middle_line_chord_strip
 2.99,0.14,299,14,3,3,0,axis_grid,middle_line_chord_strip
-2.99,0.15,299,15,3,4,1,axis_grid,center_bound
-2.99,0.16,299,16,3,4,1,axis_grid,center_bound
-2.99,0.17,299,17,3,4,1,axis_grid,center_bound
-2.99,0.18,299,18,3,4,1,axis_grid,center_bound
-2.99,0.19,299,19,3,4,1,axis_grid,center_bound
-2.99,0.20,299,20,3,4,1,axis_grid,center_bound
+2.99,0.15,299,15,3,3,0,axis_grid,offset_chord_strip
+2.99,0.16,299,16,3,3,0,axis_grid,offset_chord_strip
+2.99,0.17,299,17,3,3,0,axis_grid,offset_chord_strip
+2.99,0.18,299,18,3,3,0,axis_grid,offset_chord_strip
+2.99,0.19,299,19,3,3,0,axis_grid,offset_chord_strip
+2.99,0.20,299,20,3,3,0,axis_grid,offset_chord_strip
 2.99,0.21,299,21,3,4,1,axis_grid,center_bound
 2.99,0.22,299,22,3,4,1,axis_grid,center_bound
 2.99,0.23,299,23,3,4,1,axis_grid,center_bound
@@ -150204,12 +150204,12 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.99,4.03,299,403,16,20,4,sheared_grid:4x4,center_bound
 2.99,4.04,299,404,16,20,4,sheared_grid:4x4,center_bound
 2.99,4.05,299,405,16,20,4,sheared_grid:4x4,center_bound
-2.99,4.06,299,406,16,20,4,sheared_grid:4x4,center_bound
-2.99,4.07,299,407,16,20,4,sheared_grid:4x4,center_bound
-2.99,4.08,299,408,16,20,4,sheared_grid:4x4,center_bound
-2.99,4.09,299,409,16,20,4,sheared_grid:4x4,center_bound
-2.99,4.10,299,410,16,20,4,sheared_grid:4x4,center_bound
-2.99,4.11,299,411,16,20,4,sheared_grid:4x4,center_bound
+2.99,4.06,299,406,17,20,3,subadditive_y_lower:*-20,center_bound
+2.99,4.07,299,407,17,20,3,subadditive_y_lower:*-19,center_bound
+2.99,4.08,299,408,17,20,3,subadditive_y_lower:*-18,center_bound
+2.99,4.09,299,409,17,20,3,subadditive_y_lower:*-17,center_bound
+2.99,4.10,299,410,17,20,3,subadditive_y_lower:*-16,center_bound
+2.99,4.11,299,411,17,20,3,subadditive_y_lower:*-15,center_bound
 2.99,4.12,299,412,17,20,3,subadditive_y_lower:*-14,center_bound
 2.99,4.13,299,413,17,20,3,subadditive_y_lower:*-13,center_bound
 2.99,4.14,299,414,17,20,3,subadditive_y_lower:*-12,center_bound
@@ -156008,7 +156008,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.11,1.95,311,195,9,12,3,monotone_lower,center_bound
 3.11,1.96,311,196,9,12,3,monotone_lower,center_bound
 3.11,1.97,311,197,9,12,3,"symmetry:197,311",center_bound
-3.11,1.98,311,198,9,12,3,monotone_lower,center_bound
+3.11,1.98,311,198,10,12,2,subadditive_x_lower:*-21,center_bound
 3.11,1.99,311,199,10,12,2,subadditive_x_lower:*-11,center_bound
 3.11,2.00,311,200,12,12,0,axis_grid,center_bound
 3.11,2.01,311,201,12,12,0,axis_grid,center_bound
@@ -199417,7 +199417,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.98,0.17,398,17,4,4,0,axis_grid,middle_line_chord_strip
 3.98,0.18,398,18,4,4,0,axis_grid,middle_line_chord_strip
 3.98,0.19,398,19,4,4,0,axis_grid,middle_line_chord_strip
-3.98,0.20,398,20,4,5,1,axis_grid,center_bound
+3.98,0.20,398,20,4,4,0,axis_grid,chord_strip
 3.98,0.21,398,21,4,5,1,axis_grid,"subadditive_x:10+388,21"
 3.98,0.22,398,22,4,5,1,axis_grid,"subadditive_x:10+388,22"
 3.98,0.23,398,23,4,5,1,axis_grid,"subadditive_x:10+388,23"
@@ -199913,12 +199913,12 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.99,0.12,399,12,4,4,0,axis_grid,middle_line_chord_strip
 3.99,0.13,399,13,4,4,0,axis_grid,middle_line_chord_strip
 3.99,0.14,399,14,4,4,0,axis_grid,middle_line_chord_strip
-3.99,0.15,399,15,4,5,1,axis_grid,center_bound
-3.99,0.16,399,16,4,5,1,axis_grid,center_bound
-3.99,0.17,399,17,4,5,1,axis_grid,center_bound
-3.99,0.18,399,18,4,5,1,axis_grid,center_bound
-3.99,0.19,399,19,4,5,1,axis_grid,center_bound
-3.99,0.20,399,20,4,5,1,axis_grid,center_bound
+3.99,0.15,399,15,4,4,0,axis_grid,chord_strip
+3.99,0.16,399,16,4,4,0,axis_grid,chord_strip
+3.99,0.17,399,17,4,4,0,axis_grid,chord_strip
+3.99,0.18,399,18,4,4,0,axis_grid,chord_strip
+3.99,0.19,399,19,4,4,0,axis_grid,chord_strip
+3.99,0.20,399,20,4,4,0,axis_grid,chord_strip
 3.99,0.21,399,21,4,5,1,axis_grid,"subadditive_x:11+388,21"
 3.99,0.22,399,22,4,5,1,axis_grid,"subadditive_x:11+388,22"
 3.99,0.23,399,23,4,5,1,axis_grid,"subadditive_x:11+388,23"
@@ -200308,7 +200308,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.99,4.07,399,407,20,25,5,axis_grid,center_bound
 3.99,4.08,399,408,20,25,5,axis_grid,center_bound
 3.99,4.09,399,409,20,25,5,axis_grid,center_bound
-3.99,4.10,399,410,20,25,5,axis_grid,center_bound
+3.99,4.10,399,410,21,25,4,subadditive_y_lower:*-20,center_bound
 3.99,4.11,399,411,21,25,4,monotone_lower,center_bound
 3.99,4.12,399,412,21,25,4,monotone_lower,center_bound
 3.99,4.13,399,413,21,25,4,monotone_lower,center_bound
@@ -203704,7 +203704,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.06,2.96,406,296,16,20,4,sheared_grid:4x4,center_bound
 4.06,2.97,406,297,16,20,4,sheared_grid:4x4,center_bound
 4.06,2.98,406,298,16,20,4,sheared_grid:4x4,center_bound
-4.06,2.99,406,299,16,20,4,sheared_grid:4x4,center_bound
+4.06,2.99,406,299,17,20,3,subadditive_x_lower:*-20,center_bound
 4.06,3.00,406,300,20,20,0,axis_grid,center_bound
 4.06,3.01,406,301,20,20,0,axis_grid,center_bound
 4.06,3.02,406,302,20,20,0,axis_grid,center_bound
@@ -204205,7 +204205,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.07,2.96,407,296,16,20,4,sheared_grid:4x4,center_bound
 4.07,2.97,407,297,16,20,4,sheared_grid:4x4,center_bound
 4.07,2.98,407,298,16,20,4,sheared_grid:4x4,center_bound
-4.07,2.99,407,299,16,20,4,sheared_grid:4x4,center_bound
+4.07,2.99,407,299,17,20,3,subadditive_x_lower:*-19,center_bound
 4.07,3.00,407,300,20,20,0,axis_grid,center_bound
 4.07,3.01,407,301,20,20,0,axis_grid,center_bound
 4.07,3.02,407,302,20,20,0,axis_grid,center_bound
@@ -204706,7 +204706,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.08,2.96,408,296,16,20,4,sheared_grid:4x4,center_bound
 4.08,2.97,408,297,16,20,4,sheared_grid:4x4,center_bound
 4.08,2.98,408,298,16,20,4,sheared_grid:4x4,center_bound
-4.08,2.99,408,299,16,20,4,sheared_grid:4x4,center_bound
+4.08,2.99,408,299,17,20,3,subadditive_x_lower:*-18,center_bound
 4.08,3.00,408,300,20,20,0,axis_grid,center_bound
 4.08,3.01,408,301,20,20,0,axis_grid,center_bound
 4.08,3.02,408,302,20,20,0,axis_grid,center_bound
@@ -205207,7 +205207,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.09,2.96,409,296,16,20,4,sheared_grid:4x4,center_bound
 4.09,2.97,409,297,16,20,4,sheared_grid:4x4,center_bound
 4.09,2.98,409,298,16,20,4,sheared_grid:4x4,center_bound
-4.09,2.99,409,299,16,20,4,sheared_grid:4x4,center_bound
+4.09,2.99,409,299,17,20,3,subadditive_x_lower:*-17,center_bound
 4.09,3.00,409,300,20,20,0,axis_grid,center_bound
 4.09,3.01,409,301,20,20,0,axis_grid,center_bound
 4.09,3.02,409,302,20,20,0,axis_grid,center_bound
@@ -205708,7 +205708,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.10,2.96,410,296,16,20,4,sheared_grid:4x4,center_bound
 4.10,2.97,410,297,16,20,4,sheared_grid:4x4,center_bound
 4.10,2.98,410,298,16,20,4,sheared_grid:4x4,center_bound
-4.10,2.99,410,299,16,20,4,sheared_grid:4x4,center_bound
+4.10,2.99,410,299,17,20,3,subadditive_x_lower:*-16,center_bound
 4.10,3.00,410,300,20,20,0,axis_grid,center_bound
 4.10,3.01,410,301,20,20,0,axis_grid,center_bound
 4.10,3.02,410,302,20,20,0,axis_grid,center_bound
@@ -205808,7 +205808,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.10,3.96,410,396,20,25,5,axis_grid,center_bound
 4.10,3.97,410,397,20,25,5,axis_grid,center_bound
 4.10,3.98,410,398,20,25,5,axis_grid,center_bound
-4.10,3.99,410,399,20,25,5,axis_grid,center_bound
+4.10,3.99,410,399,21,25,4,subadditive_x_lower:*-20,center_bound
 4.10,4.00,410,400,25,25,0,axis_grid,center_bound
 4.10,4.01,410,401,25,25,0,axis_grid,center_bound
 4.10,4.02,410,402,25,25,0,axis_grid,center_bound
@@ -206209,7 +206209,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.11,2.96,411,296,16,20,4,sheared_grid:4x4,center_bound
 4.11,2.97,411,297,16,20,4,sheared_grid:4x4,center_bound
 4.11,2.98,411,298,16,20,4,sheared_grid:4x4,center_bound
-4.11,2.99,411,299,16,20,4,sheared_grid:4x4,center_bound
+4.11,2.99,411,299,17,20,3,subadditive_x_lower:*-15,center_bound
 4.11,3.00,411,300,20,20,0,axis_grid,center_bound
 4.11,3.01,411,301,20,20,0,axis_grid,center_bound
 4.11,3.02,411,302,20,20,0,axis_grid,center_bound
@@ -206609,7 +206609,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.12,1.95,412,195,12,15,3,sheared_grid:3x4,center_bound
 4.12,1.96,412,196,12,15,3,sheared_grid:3x4,center_bound
 4.12,1.97,412,197,12,15,3,sheared_grid:3x4,center_bound
-4.12,1.98,412,198,12,15,3,sheared_grid:3x4,center_bound
+4.12,1.98,412,198,13,15,2,subadditive_x_lower:*-21,center_bound
 4.12,1.99,412,199,13,15,2,subadditive_x_lower:*-10,center_bound
 4.12,2.00,412,200,15,15,0,axis_grid,center_bound
 4.12,2.01,412,201,15,15,0,axis_grid,center_bound
@@ -209214,7 +209214,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.17,2.95,417,295,16,20,4,sheared_grid:4x4,center_bound
 4.17,2.96,417,296,16,20,4,sheared_grid:4x4,center_bound
 4.17,2.97,417,297,16,20,4,sheared_grid:4x4,center_bound
-4.17,2.98,417,298,16,20,4,sheared_grid:4x4,center_bound
+4.17,2.98,417,298,17,20,3,subadditive_x_lower:*-21,center_bound
 4.17,2.99,417,299,17,20,3,subadditive_x_lower:*-9,center_bound
 4.17,3.00,417,300,20,20,0,axis_grid,center_bound
 4.17,3.01,417,301,20,20,0,axis_grid,center_bound
@@ -209715,7 +209715,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.18,2.95,418,295,16,20,4,sheared_grid:4x4,center_bound
 4.18,2.96,418,296,16,20,4,sheared_grid:4x4,center_bound
 4.18,2.97,418,297,16,20,4,sheared_grid:4x4,center_bound
-4.18,2.98,418,298,16,20,4,sheared_grid:4x4,center_bound
+4.18,2.98,418,298,17,20,3,subadditive_x_lower:*-20,center_bound
 4.18,2.99,418,299,17,20,3,subadditive_x_lower:*-8,center_bound
 4.18,3.00,418,300,20,20,0,axis_grid,center_bound
 4.18,3.01,418,301,20,20,0,axis_grid,center_bound
@@ -249517,7 +249517,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.98,0.17,498,17,5,5,0,axis_grid,middle_line_chord_strip
 4.98,0.18,498,18,5,5,0,axis_grid,middle_line_chord_strip
 4.98,0.19,498,19,5,5,0,axis_grid,middle_line_chord_strip
-4.98,0.20,498,20,5,6,1,axis_grid,"subadditive_x:13+485,20"
+4.98,0.20,498,20,5,5,0,axis_grid,chord_strip
 4.98,0.21,498,21,5,6,1,axis_grid,"subadditive_x:13+485,21"
 4.98,0.22,498,22,5,6,1,axis_grid,"subadditive_x:13+485,22"
 4.98,0.23,498,23,5,6,1,axis_grid,"subadditive_x:13+485,23"
@@ -250013,12 +250013,12 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.99,0.12,499,12,5,5,0,axis_grid,middle_line_chord_strip
 4.99,0.13,499,13,5,5,0,axis_grid,middle_line_chord_strip
 4.99,0.14,499,14,5,5,0,axis_grid,middle_line_chord_strip
-4.99,0.15,499,15,5,6,1,axis_grid,center_bound
-4.99,0.16,499,16,5,6,1,axis_grid,center_bound
-4.99,0.17,499,17,5,6,1,axis_grid,"subadditive_x:9+490,17"
-4.99,0.18,499,18,5,6,1,axis_grid,"subadditive_x:9+490,18"
-4.99,0.19,499,19,5,6,1,axis_grid,"subadditive_x:9+490,19"
-4.99,0.20,499,20,5,6,1,axis_grid,"subadditive_x:14+485,20"
+4.99,0.15,499,15,5,5,0,axis_grid,chord_strip
+4.99,0.16,499,16,5,5,0,axis_grid,chord_strip
+4.99,0.17,499,17,5,5,0,axis_grid,chord_strip
+4.99,0.18,499,18,5,5,0,axis_grid,chord_strip
+4.99,0.19,499,19,5,5,0,axis_grid,chord_strip
+4.99,0.20,499,20,5,5,0,axis_grid,chord_strip
 4.99,0.21,499,21,5,6,1,axis_grid,"subadditive_x:14+485,21"
 4.99,0.22,499,22,5,6,1,axis_grid,"subadditive_x:14+485,22"
 4.99,0.23,499,23,5,6,1,axis_grid,"subadditive_x:14+485,23"
