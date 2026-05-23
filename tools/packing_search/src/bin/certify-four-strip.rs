@@ -40,6 +40,15 @@ struct Args {
 
     #[arg(long)]
     json: bool,
+
+    #[arg(long)]
+    only_branches: Option<String>,
+
+    #[arg(long)]
+    only_vertex: Option<String>,
+
+    #[arg(long, default_value_t = 0)]
+    progress_every: usize,
 }
 
 #[derive(Clone, Debug)]
@@ -349,6 +358,57 @@ fn all_vertices(count: usize) -> Vec<Vec<usize>> {
     vertices
 }
 
+fn parse_branch(text: &str) -> Result<Branch> {
+    match text {
+        "LeftAxis" | "left-axis" | "LA" => Ok(Branch::LeftAxis),
+        "LeftPerp" | "left-perp" | "LP" => Ok(Branch::LeftPerp),
+        "RightAxis" | "right-axis" | "RA" => Ok(Branch::RightAxis),
+        "RightPerp" | "right-perp" | "RP" => Ok(Branch::RightPerp),
+        _ => bail!("unknown branch {text:?}"),
+    }
+}
+
+fn parse_branch_filter(text: &str, count: usize) -> Result<Vec<Branch>> {
+    let branches = text
+        .split(',')
+        .map(|part| parse_branch(part.trim()))
+        .collect::<Result<Vec<_>>>()?;
+    if branches.len() + 1 != count {
+        bail!(
+            "--only-branches must specify {} branches for count {}",
+            count - 1,
+            count
+        );
+    }
+    Ok(branches)
+}
+
+fn parse_vertex_filter(text: &str, count: usize) -> Result<Vec<usize>> {
+    let vertex = if text.contains(',') {
+        text.split(',')
+            .map(|part| {
+                let value = part.trim().parse::<usize>()?;
+                if value > 1 {
+                    bail!("vertex entries must be 0 or 1");
+                }
+                Ok(value)
+            })
+            .collect::<Result<Vec<_>>>()?
+    } else {
+        text.chars()
+            .map(|value| match value {
+                '0' => Ok(0),
+                '1' => Ok(1),
+                _ => bail!("vertex entries must be 0 or 1"),
+            })
+            .collect::<Result<Vec<_>>>()?
+    };
+    if vertex.len() != count {
+        bail!("--only-vertex must specify {count} entries");
+    }
+    Ok(vertex)
+}
+
 fn run() -> Result<()> {
     let args = Args::parse();
     if !(0.0..1.0).contains(&args.width) {
@@ -361,8 +421,16 @@ fn run() -> Result<()> {
         bail!("--height must be positive");
     }
 
-    let branches = all_branches(args.count);
-    let vertices = all_vertices(args.count);
+    let branches = if let Some(text) = args.only_branches.as_deref() {
+        vec![parse_branch_filter(text, args.count)?]
+    } else {
+        all_branches(args.count)
+    };
+    let vertices = if let Some(text) = args.only_vertex.as_deref() {
+        vec![parse_vertex_filter(text, args.count)?]
+    } else {
+        all_vertices(args.count)
+    };
     let total_cases = branches.len() * vertices.len();
     let mut cases = Vec::new();
     let mut status = CaseStatus::Certified;
@@ -373,6 +441,12 @@ fn run() -> Result<()> {
     for vertex in vertices {
         for branches in &branches {
             attempted_cases += 1;
+            if args.progress_every > 0 && attempted_cases % args.progress_every == 0 {
+                eprintln!(
+                    "case {attempted_cases}/{total_cases}: vertex={:?} branches={:?}",
+                    vertex, branches
+                );
+            }
             let case = certify_case(
                 args.width,
                 args.height,

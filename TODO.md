@@ -592,9 +592,18 @@ grid as the first concrete target.
     single-row sweeps.  A 12-iteration paired-edge run reached the iteration
     cap with `1130` row-sweep clauses in about 262 seconds, so this mode is a
     stronger diagnostic but is not yet a faster certificate path by itself.
-    The next proof-mining target is therefore to use those knobs to make
-    row-family cuts stronger or cheaper, or turn the observed five-center strip
-    pattern into a hand theorem.
+    The ordered-strip interval certifier is the more promising next route:
+    `certify-four-strip --count 5 --width 0.43 --height 3.91` proves continuous
+    separating-axis branches for five ordered centers.  With a 5k node cap it
+    reached case `288/8192`; with a 50k cap it reached `1394/8192`; with a 200k
+    cap it reached `2629/8192`.  The new `--only-vertex`, `--only-branches`,
+    and `--progress-every` options make those hard cases reproducible.  Two
+    isolated hard branches certified at `147335` and `917219` nodes, so the
+    count-5 strip proof looks viable but needs either a large full run or a
+    stronger interval lower bound before it can become an atlas source.  The
+    next proof-mining target is therefore to finish this count-5 strip
+    certificate or turn its hardest branch families into a sharper hand
+    theorem.
 
     The diagnostic script `scripts/analyze_four_zigzag_threshold.py` is still
     useful for understanding the likely closed-form threshold.  For strip

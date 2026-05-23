@@ -283,7 +283,9 @@ and interval-checking the orientation variables.  The current direct atlas
 source records certified rows from `0.24 x 2.99` through `0.52 x 2.67` as
 `four_strip_interval:*` bounds.  The binary also has an experimental `--count`
 option for larger ordered chains, but those larger-count checks are not yet an
-atlas source.
+atlas source.  Use `--progress-every` for long larger-count runs, and use
+`--only-vertex` plus `--only-branches` to isolate a hard case reported in the
+JSON summary.
 
 ```bash
 cargo build --release --bin certify-four-strip
