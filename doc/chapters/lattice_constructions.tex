@@ -499,8 +499,11 @@ proposition.
 
 \begin{proposition}[Alternating-axis zigzag chains]
 \label{prop:alternating-axis-zigzag}
-Let \(u=(p,q)/r\) and \(v=(-q,p)/r\), where \(p,q,r\) are positive integers
-with \(p^2+q^2=r^2\).  Let \(w\geq0\), and put
+Let \(p,q\) be positive integers, let \(r=\sqrt{p^2+q^2}\), and put
+\[
+  u=(p,q)/r,\qquad v=(-q,p)/r.
+\]
+Let \(w\geq0\), and put
 \[
   A=\frac{r-pw}{q},
   \qquad
@@ -541,6 +544,14 @@ The definitions of \(A\) and \(B\) explain the construction: a rightward step
 consecutive contacts alone do not automatically separate centers two or more
 steps apart.
 \end{proof}
+
+The first atlas implementation of Proposition~\ref{prop:alternating-axis-zigzag}
+used only Pythagorean triples, so that \(r\) was an integer and all coordinates
+were rational.  The construction itself does not require this.  The current
+non-Pythagorean importer represents each projected separation exactly in the
+quadratic field \(\mathbb Q(\sqrt{p^2+q^2})\), uses the displayed pairwise
+condition as the certificate check, and rounds the resulting height upward to
+the \(0.01\)-grid only after that exact check.
 
 \begin{corollary}[Seven-square layered rows]
 \label{cor:seven-square-layered-rows}

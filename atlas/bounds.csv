@@ -32450,7 +32450,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.64,3.84,64,384,5,5,0,monotone_lower,ordered_center_strip
 0.64,3.85,64,385,5,6,1,monotone_lower,"subadditive_y:64,5+380"
 0.64,3.86,64,386,5,6,1,monotone_lower,"subadditive_y:64,6+380"
-0.64,3.87,64,387,5,6,1,monotone_lower,"subadditive_y:64,7+380"
+0.64,3.87,64,387,6,6,0,"axis_zigzag_quadratic:gaps=5,w=(29,30),D=1741","subadditive_y:64,7+380"
 0.64,3.88,64,388,6,6,0,alternating_45_chain,"subadditive_y:64,8+380"
 0.64,3.89,64,389,6,6,0,alternating_45_chain,"subadditive_y:64,9+380"
 0.64,3.90,64,390,6,6,0,sheared_grid:2x3,"subadditive_y:64,10+380"
@@ -193950,7 +193950,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.87,0.61,387,61,5,5,0,monotone_lower,"subadditive_x:71+316,61"
 3.87,0.62,387,62,5,5,0,monotone_lower,"subadditive_x:75+312,62"
 3.87,0.63,387,63,5,5,0,monotone_lower,subadditive_x:155+*
-3.87,0.64,387,64,5,6,1,monotone_lower,"subadditive_x:7+380,64"
+3.87,0.64,387,64,6,6,0,"axis_zigzag_quadratic:gaps=5,w=(29,30),D=1741","subadditive_x:7+380,64"
 3.87,0.65,387,65,6,6,0,sheared_grid:2x3,"subadditive_x:12+375,65"
 3.87,0.66,387,66,6,6,0,sheared_grid:2x3,"subadditive_x:12+375,66"
 3.87,0.67,387,67,6,6,0,sheared_grid:2x3,"subadditive_x:17+370,67"

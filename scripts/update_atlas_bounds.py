@@ -27,6 +27,7 @@ from atlas_bound_sources import (
     read_n_boundary_stack_lowers,
     read_n_layered_row_lowers,
     read_n_one_sided_boundary_lowers,
+    read_n_quadratic_axis_zigzag_lowers,
     read_n_separated_sum_lowers,
     read_certified_lowers,
     read_rotated_witness_subset_lowers,
@@ -131,6 +132,14 @@ def parser() -> argparse.ArgumentParser:
         help="import same-orientation alternating-axis zigzag N_max lower bounds",
     )
     argument_parser.add_argument(
+        "--n-quadratic-axis-zigzag-lowers",
+        action="store_true",
+        help=(
+            "import non-Pythagorean alternating-axis zigzag N_max lower bounds "
+            "checked exactly in quadratic fields"
+        ),
+    )
+    argument_parser.add_argument(
         "--bound-families",
         action="store_true",
         help="recompute expensive lattice lower tables and cell-cover upper bounds",
@@ -195,14 +204,15 @@ def main() -> None:
         or args.n_separated_sum_lowers
         or args.n_layered_row_lowers
         or args.n_axis_zigzag_lowers
+        or args.n_quadratic_axis_zigzag_lowers
         or args.bound_families
     ):
         raise SystemExit(
             "choose at least one of --direct-lowers, --direct-bounds, "
             "--source-bounds, --rotated-witness-lowers, --n-boundary-lowers, "
             "--n-boundary-stack-lowers, --n-separated-sum-lowers, "
-            "--n-layered-row-lowers, --n-axis-zigzag-lowers, or "
-            "--bound-families"
+            "--n-layered-row-lowers, --n-axis-zigzag-lowers, "
+            "--n-quadratic-axis-zigzag-lowers, or --bound-families"
         )
     config = make_config(args)
     n_existing = read_existing_atlas(config.atlas_path)
@@ -221,6 +231,7 @@ def main() -> None:
     n_separated_sum_lowers = {}
     n_layered_row_lowers = {}
     n_axis_zigzag_lowers = {}
+    n_quadratic_axis_zigzag_lowers = {}
     sat_uppers = {}
     shifted_s_threshold_n_uppers = {}
     s_witness_lowers = {}
@@ -250,6 +261,10 @@ def main() -> None:
         n_layered_row_lowers = read_n_layered_row_lowers(config, n_existing)
     if args.n_axis_zigzag_lowers:
         n_axis_zigzag_lowers = read_n_axis_zigzag_lowers(config, n_existing)
+    if args.n_quadratic_axis_zigzag_lowers:
+        n_quadratic_axis_zigzag_lowers = read_n_quadratic_axis_zigzag_lowers(
+            config, n_existing
+        )
 
     n_rows: list[AtlasRow] = []
     s_rows: list[AtlasRow] = []
@@ -300,6 +315,7 @@ def main() -> None:
                 n_separated_sum_lowers,
                 n_layered_row_lowers,
                 n_axis_zigzag_lowers,
+                n_quadratic_axis_zigzag_lowers,
             ):
                 certified = source_lower.get(key)
                 if certified is None:

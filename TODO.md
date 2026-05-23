@@ -201,6 +201,12 @@ grid as the first concrete target.
       import.  This is a useful construction family for narrow rectangles just
       below integer heights.  Raising the Pythagorean direction cap from
       `100` to `300` after that import found no further updates.
+    - The companion `make atlas-n-quadratic-axis-zigzag` source removes the
+      Pythagorean restriction for the same alternating-axis construction.  It
+      uses floating-point arithmetic only as a candidate filter, then checks
+      every imported candidate exactly in \(\mathbb Q(\sqrt{p^2+q^2})\).  The
+      first import closes the narrow cell `0.64 x 3.87`, proving
+      `N_max(0.64,3.87)=6`.
     - Optimizing the axis-aligned boundary-margin construction by choosing, at
       each corner, which incident side may use the unit collar gives no current
       improvement over the existing staggered count `2 floor(a) + 2 floor(b)`.

@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from functools import cache
 from fractions import Fraction
-from math import gcd, isqrt
+from math import ceil, gcd, isqrt
 from pathlib import Path
 
 import numpy as np
@@ -160,6 +160,8 @@ SHEARED_LAYERED_ROW_SHEAR_MIN = -8
 SHEARED_LAYERED_ROW_SHEAR_MAX = -1
 AXIS_ZIGZAG_DIRECTION_MAX = 100
 AXIS_ZIGZAG_GAPS_MAX = 7
+QUADRATIC_AXIS_ZIGZAG_DIRECTION_MAX = 100
+QUADRATIC_AXIS_ZIGZAG_GAPS_MAX = 8
 ROTATED_WITNESS_DIRECTIONS = (
     (1, 20),
     (1, 10),
@@ -426,6 +428,133 @@ def axis_zigzag_is_separated(
     return True
 
 
+def qsqrt_sign(rational: Fraction, coefficient: Fraction, radicand: int) -> int:
+    """Return the sign of rational + coefficient * sqrt(radicand)."""
+
+    if coefficient == 0:
+        return (rational > 0) - (rational < 0)
+    if rational == 0:
+        return (coefficient > 0) - (coefficient < 0)
+    if rational > 0 and coefficient > 0:
+        return 1
+    if rational < 0 and coefficient < 0:
+        return -1
+
+    rational_square = rational * rational
+    irrational_square = coefficient * coefficient * radicand
+    if rational > 0:
+        return 1 if rational_square >= irrational_square else -1
+    return 1 if irrational_square >= rational_square else -1
+
+
+def qsqrt_abs_ge_sqrt(
+    rational: Fraction, coefficient: Fraction, radicand: int
+) -> bool:
+    """Return whether |rational + coefficient * sqrt(radicand)| >= sqrt(radicand)."""
+
+    return (
+        qsqrt_sign(rational, coefficient - 1, radicand) >= 0
+        or qsqrt_sign(rational, coefficient + 1, radicand) <= 0
+    )
+
+
+def qsqrt_ceil(rational: Fraction, coefficient: Fraction, radicand: int) -> int:
+    """Return ceil(rational + coefficient * sqrt(radicand)) exactly."""
+
+    approximate = float(rational) + float(coefficient) * (radicand**0.5)
+    value = int(approximate)
+    while qsqrt_sign(rational - (value + 1), coefficient, radicand) >= 0:
+        value += 1
+    while qsqrt_sign(rational - value, coefficient, radicand) < 0:
+        value -= 1
+    if qsqrt_sign(rational - value, coefficient, radicand) == 0:
+        return value
+    return value + 1
+
+
+def qsqrt_floor_scaled_sqrt(numerator: int, radicand: int, denominator: int) -> int:
+    """Return floor(numerator * sqrt(radicand) / denominator)."""
+
+    value = isqrt((numerator * numerator * radicand) // (denominator * denominator))
+    while (value + 1) * (value + 1) * denominator * denominator <= (
+        numerator * numerator * radicand
+    ):
+        value += 1
+    while value * value * denominator * denominator > numerator * numerator * radicand:
+        value -= 1
+    return value
+
+
+def qsqrt_value_less(
+    first: tuple[Fraction, Fraction],
+    second: tuple[Fraction, Fraction],
+    radicand: int,
+) -> bool:
+    return qsqrt_sign(first[0] - second[0], first[1] - second[1], radicand) < 0
+
+
+def quadratic_axis_zigzag_height(
+    width: int, scale: int, gaps: int, p: int, q: int
+) -> int | None:
+    """Return an exact height index for a non-Pythagorean zigzag, if valid."""
+
+    radicand = p * p + q * q
+    x = Fraction(0)
+    y = (Fraction(0), Fraction(0))
+    points: list[tuple[Fraction, tuple[Fraction, Fraction]]] = [(x, y)]
+    strip_width = Fraction(width, scale)
+    for step in range(gaps):
+        if step % 2 == 0:
+            x += strip_width
+            y = (
+                y[0] - Fraction(p * width, scale * q),
+                y[1] + Fraction(1, q),
+            )
+        else:
+            x -= strip_width
+            y = (
+                y[0] - Fraction(q * width, scale * p),
+                y[1] + Fraction(1, p),
+            )
+        points.append((x, y))
+
+    for first in range(len(points)):
+        x0, y0 = points[first]
+        for second in range(first + 1, len(points)):
+            x1, y1 = points[second]
+            dx = x1 - x0
+            dy_rational = y1[0] - y0[0]
+            dy_coefficient = y1[1] - y0[1]
+            along_first = (
+                p * dx + q * dy_rational,
+                q * dy_coefficient,
+            )
+            along_second = (
+                -q * dx + p * dy_rational,
+                p * dy_coefficient,
+            )
+            if qsqrt_abs_ge_sqrt(*along_first, radicand) or qsqrt_abs_ge_sqrt(
+                *along_second, radicand
+            ):
+                continue
+            return None
+
+    y_values = [point[1] for point in points]
+    minimum = y_values[0]
+    maximum = y_values[0]
+    for value in y_values[1:]:
+        if qsqrt_value_less(value, minimum, radicand):
+            minimum = value
+        if qsqrt_value_less(maximum, value, radicand):
+            maximum = value
+
+    return qsqrt_ceil(
+        scale * (maximum[0] - minimum[0]),
+        scale * (maximum[1] - minimum[1]),
+        radicand,
+    )
+
+
 def read_n_axis_zigzag_lowers(
     config: BoundSourceConfig,
     existing: dict[tuple[int, int], AtlasRow],
@@ -480,6 +609,116 @@ def read_n_axis_zigzag_lowers(
                     previous = updates.get(key)
                     if previous is None or count > previous[0]:
                         updates[key] = (count, source)
+    return updates
+
+
+def read_n_quadratic_axis_zigzag_lowers(
+    config: BoundSourceConfig,
+    existing: dict[tuple[int, int], AtlasRow],
+) -> dict[tuple[int, int], tuple[int, str]]:
+    """Import non-Pythagorean alternating-axis zigzag lower bounds.
+
+    A floating-point pass only proposes candidates; every imported candidate is
+    then checked exactly in Q(sqrt(p^2+q^2)).
+    """
+
+    updates: dict[tuple[int, int], tuple[int, str]] = {}
+    scale = config.scale
+    max_index = config.max_index
+    for gaps in range(2, QUADRATIC_AXIS_ZIGZAG_GAPS_MAX + 1):
+        count = gaps + 1
+        for p in range(1, QUADRATIC_AXIS_ZIGZAG_DIRECTION_MAX + 1):
+            for q in range(1, QUADRATIC_AXIS_ZIGZAG_DIRECTION_MAX + 1):
+                if gcd(p, q) != 1:
+                    continue
+                radicand = p * p + q * q
+                root = isqrt(radicand)
+                if root * root == radicand:
+                    continue
+                width_limit = min(
+                    max_index,
+                    qsqrt_floor_scaled_sqrt(scale, radicand, max(p, q)),
+                )
+                root_float = radicand**0.5
+                for width in range(width_limit + 1):
+                    strip_width = width / scale
+                    x = 0.0
+                    y = 0.0
+                    points: list[tuple[float, float]] = [(x, y)]
+                    for step in range(gaps):
+                        if step % 2 == 0:
+                            x += strip_width
+                            y += (root_float - p * strip_width) / q
+                        else:
+                            x -= strip_width
+                            y += (root_float - q * strip_width) / p
+                        points.append((x, y))
+                    height_estimate = int(
+                        ceil(
+                            (
+                                max(point[1] for point in points)
+                                - min(point[1] for point in points)
+                            )
+                            * scale
+                            - 1e-10
+                        )
+                    )
+                    if height_estimate > max_index:
+                        continue
+
+                    separated = True
+                    for first in range(len(points)):
+                        x0, y0 = points[first]
+                        for second in range(first + 1, len(points)):
+                            x1, y1 = points[second]
+                            dx = x1 - x0
+                            dy = y1 - y0
+                            if (
+                                abs(p * dx + q * dy) >= root_float - 1e-10
+                                or abs(-q * dx + p * dy) >= root_float - 1e-10
+                            ):
+                                continue
+                            separated = False
+                            break
+                        if not separated:
+                            break
+                    if not separated:
+                        continue
+
+                    possible_update = False
+                    for nearby_height in range(
+                        max(0, height_estimate - 1),
+                        min(max_index, height_estimate + 1) + 1,
+                    ):
+                        for key in {
+                            (width, nearby_height),
+                            (nearby_height, width),
+                        }:
+                            row = existing.get(key)
+                            current = row.lower if row is not None else 0
+                            proposed = updates.get(key)
+                            if count > current and (
+                                proposed is None or count > proposed[0]
+                            ):
+                                possible_update = True
+                    if not possible_update:
+                        continue
+
+                    height = quadratic_axis_zigzag_height(width, scale, gaps, p, q)
+                    if height is None or height > max_index:
+                        continue
+                    source = (
+                        "axis_zigzag_quadratic:"
+                        f"gaps={gaps},w=({p},{q}),D={radicand}"
+                    )
+                    for key in {(width, height), (height, width)}:
+                        row = existing.get(key)
+                        current = row.lower if row is not None else 0
+                        if current >= count:
+                            continue
+                        previous = updates.get(key)
+                        if previous is None or count > previous[0]:
+                            updates[key] = (count, source)
     return updates
 
 

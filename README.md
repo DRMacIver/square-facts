@@ -107,6 +107,12 @@ If a new atlas-related operation is not consistency propagation, add it to one
 of these opt-in paths or to another explicitly named one-off command, not to
 `make atlas` or `scripts/bounds_atlas.py`.
 
+There are also named opt-in importers for specialized `N_max` constructions:
+`make atlas-n-axis-zigzag` uses Pythagorean alternating-axis zigzags, while
+`make atlas-n-quadratic-axis-zigzag` extends the same construction to
+non-Pythagorean integer directions and checks candidates exactly in
+quadratic fields before writing any CSV row.
+
 The opt-in `make atlas-enrich` target reruns the older direct bound families,
 including finite sum-of-two-squares lattice lower-bound scans and cover upper
 bounds.  It uses `D <= 500` by default; configure `D_MAX` for average coset
