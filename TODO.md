@@ -726,6 +726,58 @@ grid as the first concrete target.
       for `N_max(1.90,1.97) <= 7`; mine its atlas, area, and distance-squeeze
       cuts for a possible hand proof of the low end of the `6..8` strip near
       `(2,2)`.
+    - A follow-up batch of center-SAT upper certificates now imports
+      `1p90x1p98`, `1p91x1p98`, `1p92x1p98`, `1p92x1p99`,
+      `1p93x1p99`, `1p94x1p99`, `1p95x1p99`, `1p96x1p99`, and
+      `1p97x1p99`, each proving the corresponding
+      `N_max(a,b) <= 7` bound.  The orientation-cell follow-up
+      `sat/certificates/1p98x1p99-n8-grid0p05-orientation.json` then proves
+      `N_max(1.98,1.99) <= 7` and propagates to `1.98 x 1.98`.  After source
+      import and atlas closure, a later edge batch also proves
+      `N_max(a,2.00) <= 7` for `a=1.90,1.91,1.92,1.93,1.94`, using the
+      center-SAT abstraction at `0.05` grid.  The `a,b <= 2` region still has
+      3,498 unresolved grid rows, or 1,766 up to symmetry, but the gap-2 rows
+      have fallen from 61 to 3.  The remaining gap-2 rows up to symmetry are
+      the edge cell `1.95 x 2.00` and the corner cell `1.99 x 1.99`.
+      Center SAT becomes feasible at
+      `1.98 x 1.99`; the survivor is saved as
+      `sat/survivors/1p98x1p99-n8-grid0p05.json`, but the orientation checker
+      cuts it.  A progress-logged `1.99 x 1.99` orientation-cell attempt ran
+      for about 21 minutes, reached 24 orientation cuts, and was stopped during
+      the next checker call without producing a certificate; the visible
+      progress output made clear that this is a harder frontier rather than a
+      silent hang.  On the edge frontier, `1.95 x 2.00` is center-SAT feasible:
+      the survivor is saved as `sat/survivors/1p95x2p00-n8-grid0p05.json`.
+      The orientation-cell follow-up ran about 21 minutes, cut five
+      orientation-infeasible survivors, and was stopped during the sixth checker
+      call without producing a certificate.  This suggests the edge row is also
+      an orientation/lower-bound frontier, not a cheap center-only obstruction.
+      Enabling translated orientation-cell cuts at `1.95 x 2.00` did not
+      broaden the cuts in practice: each infeasible survivor still yielded only
+      one clause before the run was stopped.  Short eight-square packing
+      searches seeded from the `2.00 x 1.96`, `1.98 x 1.99`, and
+      `1.95 x 2.00` survivors still remained overlapping, with best overlaps
+      about `0.0201`, `0.0104`, and `0.0254`; a fresh `60s` search from the
+      current `1.95 x 2.00` SAT survivor again stopped at overlap
+      `0.025346047430`.  A longer `2.00 x 1.99` search reached only about
+      `0.00519`.  Gap-1 lower probes at `1.38 x 1.45, n=5` and
+      `1.20 x 1.99, n=6` also remained just overlapping, with the
+      `1.38 x 1.45` orientation checks hitting `unknown` before final SAT.
+      The useful new orientation-checker setting for `1.95 x 2.00` is
+      `--orientation-cell-position-branch-weight 1`: on the current survivor it
+      proves infeasibility in `68,099` nodes, while weights `10` and `200` hit
+      a `100,000` node cap.  A long SAT run with this weight plus rotated-box
+      and corner-SAT cuts reached iteration `627` and cut `67`
+      orientation-infeasible survivors without any `unknown`, but was stopped
+      before a certificate.  Exact cuts are therefore viable but too numerous;
+      the next upper-bound attempt should turn these edge survivors into a
+      broader side/edge-family cut rather than only one-clause exact cuts.  A
+      naive half-row grouped cut and a radius-1 same-row neighborhood grouped
+      cut were both too broad for the current interval checker on the first
+      survivor, so they were not kept.
+      The next useful work is to mine these survivor patterns, try stronger
+      orientation-specific upper cuts at `1.99 x 1.99` or `1.95 x 2.00`, or
+      find a real eight-square construction near the `b=2.00` edge.
     - `sat/survivors/1p99x1p99-n8-grid0p05.json` is the corresponding
       center-feasible survivor near `1.99 x 1.99`, with four corner cells and
       four side-midpoint cells; use it to investigate whether the remaining

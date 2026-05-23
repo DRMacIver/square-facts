@@ -205,7 +205,10 @@ selected cells and cut the whole model if the center-distance constraints are
 inconsistent.  For surviving `sat` models, it runs a numerical
 center-feasibility search as a diagnostic; this is not used as a proof, but it
 helps distinguish genuinely center-feasible abstractions from likely spurious
-cell choices.
+cell choices.  Long runs, including blocking orientation-checker subprocesses,
+report progress to stderr every 15 seconds by default; pass
+`--progress-interval 0` to silence this or another positive number to change
+the cadence.
 Pass `--rotated-box-cuts` to also query atlas upper bounds for conservative
 rotated bounding rectangles around selected cell subsets.  The candidate
 orientations are primitive integer directions with bounded components, and

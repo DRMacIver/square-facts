@@ -36,13 +36,14 @@ import math
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations, product
 from pathlib import Path
-from typing import Iterable, Sequence
+from typing import Callable, Iterable, Sequence
 
 try:
     from pysat.card import CardEnc, EncType
@@ -56,6 +57,39 @@ except ImportError as error:  # pragma: no cover - exercised only before setup.
 
 
 ATLAS_SCALE = 100
+
+
+def run_with_progress(
+    command: list[str],
+    *,
+    progress: Callable[[], None] | None = None,
+) -> subprocess.CompletedProcess[str]:
+    if progress is None:
+        return subprocess.run(
+            command,
+            check=False,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        )
+
+    process = subprocess.Popen(
+        command,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+    )
+    while True:
+        try:
+            output, _ = process.communicate(timeout=0.5)
+            return subprocess.CompletedProcess(
+                command,
+                process.returncode,
+                output,
+                None,
+            )
+        except subprocess.TimeoutExpired:
+            progress()
 
 
 @dataclass(frozen=True)
@@ -1596,6 +1630,7 @@ def check_orientation_payload_feasibility(
     max_nodes: int,
     max_depth: int,
     position_branch_weight: float,
+    progress: Callable[[], None] | None = None,
 ) -> OrientationCellCheck:
     with tempfile.NamedTemporaryFile(
         "w", suffix=".json", prefix="orientation-boxes-", delete=False
@@ -1605,7 +1640,7 @@ def check_orientation_payload_feasibility(
         temp_path = Path(file.name)
 
     try:
-        result = subprocess.run(
+        result = run_with_progress(
             [
                 checker,
                 str(temp_path),
@@ -1616,10 +1651,7 @@ def check_orientation_payload_feasibility(
                 "--position-branch-weight",
                 str(position_branch_weight),
             ],
-            check=False,
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
+            progress=progress,
         )
     finally:
         try:
@@ -1692,6 +1724,7 @@ def check_orientation_cell_feasibility(
     max_nodes: int,
     max_depth: int,
     position_branch_weight: float,
+    progress: Callable[[], None] | None = None,
 ) -> OrientationCellCheck:
     if max_nodes <= 0:
         raise SystemExit("--orientation-cell-max-nodes must be positive")
@@ -1707,7 +1740,7 @@ def check_orientation_cell_feasibility(
         temp_path = Path(file.name)
 
     try:
-        result = subprocess.run(
+        result = run_with_progress(
             [
                 checker,
                 str(temp_path),
@@ -1718,10 +1751,7 @@ def check_orientation_cell_feasibility(
                 "--position-branch-weight",
                 str(position_branch_weight),
             ],
-            check=False,
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
+            progress=progress,
         )
     finally:
         try:
@@ -2798,10 +2828,59 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         last_orientation_box_check: OrientationCellCheck | None = None
         last_center_search_result: CenterSearchResult | None = None
         status = "unknown"
+        last_progress_report = started
+
+        def report_progress(phase: str, *, force: bool = False) -> None:
+            nonlocal last_progress_report
+            if args.progress_interval <= 0:
+                return
+            now = time.monotonic()
+            if not force and now - last_progress_report < args.progress_interval:
+                return
+            lazy_geometric_cuts = (
+                lazy_triple_area_cuts
+                + lazy_distance_squeeze_cuts
+                + lazy_ordered_chain_cuts
+            )
+            total_lazy_cuts = (
+                lazy_atlas_cuts
+                + lazy_rotated_box_cuts
+                + lazy_geometric_cuts
+                + lazy_interval_center_cuts
+                + lazy_corner_sat_cuts
+                + lazy_orientation_cell_cuts
+                + lazy_orientation_box_cuts
+                + lazy_orientation_side_zigzag_cuts
+            )
+            print(
+                "[sat-impossible] "
+                f"{phase}: elapsed={now - started:.1f}s "
+                f"iter={cegar_iterations}/{args.max_iterations} "
+                f"cuts={total_lazy_cuts} "
+                f"(atlas={lazy_atlas_cuts}, rotated={lazy_rotated_box_cuts}, "
+                f"area={lazy_triple_area_cuts}, "
+                f"squeeze={lazy_distance_squeeze_cuts}, "
+                f"chain={lazy_ordered_chain_cuts}, "
+                f"interval={lazy_interval_center_cuts}, "
+                f"corner={lazy_corner_sat_cuts}, "
+                f"orientation={lazy_orientation_cell_cuts}, "
+                f"orientation_box={lazy_orientation_box_cuts}, "
+                f"orientation_side={lazy_orientation_side_zigzag_cuts})",
+                file=sys.stderr,
+                flush=True,
+            )
+            last_progress_report = now
+
+        report_progress(
+            f"initialized grid={columns}x{rows} vars={variable_count} "
+            f"pairwise={pairwise_clauses}",
+            force=True,
+        )
         while cegar_iterations < args.max_iterations:
             cegar_iterations += 1
             if recorder is not None:
                 recorder.start_iteration(cegar_iterations)
+            report_progress("solving")
             if not solver.solve():
                 status = "unsat"
                 break
@@ -2918,6 +2997,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                             )
                         continue
                 if args.orientation_cell_cuts:
+                    report_progress("orientation-check-start", force=True)
                     orientation_check = check_orientation_cell_feasibility(
                         selected,
                         cells,
@@ -2926,8 +3006,19 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         args.orientation_cell_max_nodes,
                         args.orientation_cell_max_depth,
                         args.orientation_cell_position_branch_weight,
+                        lambda: report_progress("orientation-check-running"),
                     )
                     last_orientation_cell_check = orientation_check
+                    report_progress(
+                        "orientation-check-"
+                        f"{orientation_check.status}"
+                        + (
+                            f" nodes={orientation_check.nodes}"
+                            if orientation_check.nodes is not None
+                            else ""
+                        ),
+                        force=True,
+                    )
                     if recorder is not None:
                         recorder.event(
                             "orientation_cell_check",
@@ -2951,6 +3042,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                                     args.orientation_box_max_nodes,
                                     args.orientation_box_max_depth,
                                     args.orientation_cell_position_branch_weight,
+                                    lambda: report_progress(
+                                        "orientation-box-check-running"
+                                    ),
                                 )
                                 last_orientation_box_check = box_check
                                 if box_check.status == "infeasible":
@@ -2990,6 +3084,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                                     args.orientation_box_max_nodes,
                                     args.orientation_box_max_depth,
                                     args.orientation_cell_position_branch_weight,
+                                    lambda: report_progress(
+                                        "orientation-side-check-running"
+                                    ),
                                 )
                                 last_orientation_box_check = side_check
                                 if side_check.status == "infeasible":
@@ -3030,6 +3127,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                                 rows,
                                 args.orientation_cell_translate_cuts,
                             )
+                        report_progress("orientation-cut-added", force=True)
                         continue
                     if orientation_check.status == "error":
                         status = "orientation_checker_error"
@@ -3200,6 +3298,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     args.ordered_chain_batch_max_clauses,
                     args.ordered_chain_batch_radius,
                 )
+            report_progress("cuts-added")
         else:
             status = "iteration_limit"
 
@@ -3775,6 +3874,14 @@ def main() -> None:
         help="negative distance-squared margin tolerated by the diagnostic center search",
     )
     parser.add_argument("--report-violations", type=int, default=20)
+    parser.add_argument(
+        "--progress-interval",
+        type=float,
+        default=15.0,
+        help=(
+            "seconds between progress reports on stderr; set to 0 to disable"
+        ),
+    )
     parser.add_argument("--out", type=Path)
     parser.add_argument(
         "--proof-dir",
@@ -3844,6 +3951,8 @@ def main() -> None:
         raise SystemExit("--orientation-side-zigzag-x-pad must be nonnegative")
     if args.orientation_side_zigzag_y_pad < 0:
         raise SystemExit("--orientation-side-zigzag-y-pad must be nonnegative")
+    if args.progress_interval < 0:
+        raise SystemExit("--progress-interval must be nonnegative")
     if (args.pysat_proof or args.cadical_proof) and args.proof_dir is None:
         raise SystemExit("--pysat-proof and --cadical-proof require --proof-dir")
 

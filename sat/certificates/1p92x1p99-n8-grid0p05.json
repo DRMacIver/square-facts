@@ -1,0 +1,208 @@
+{
+  "a": "1.92",
+  "atlas_path": "atlas/bounds.csv",
+  "atlas_sha256": "25780d0b586eede49baa73371ae0cad49a8b1741fa5859c129785bbde05e7c23",
+  "b": "1.99",
+  "cegar_iterations": 8,
+  "center_search": true,
+  "center_search_starts": 4,
+  "center_search_tolerance": 1e-09,
+  "certificate_kind": "sat_unsat_run_v1",
+  "columns": 39,
+  "corner_center_subdivisions": 1,
+  "corner_grid": "0",
+  "corner_grid_floor": 0.05,
+  "corner_local_search_starts": 2,
+  "corner_local_search_tolerance": 1e-09,
+  "corner_sat_cuts": false,
+  "corner_sat_max_corner_cells_per_center": 5000,
+  "corner_sat_max_pair_checks": 5000000,
+  "corner_sat_minimize": true,
+  "cut_mode": "box",
+  "distance_squeeze_cuts": true,
+  "edge_constraints": [
+    "left: U(187,199)=7 < 8",
+    "bottom: U(192,194)=7 < 8",
+    "top: U(192,195)=7 < 8"
+  ],
+  "edge_strips": true,
+  "elapsed_seconds": 93.06215083296411,
+  "exactly_clauses": 49664,
+  "grid": "0.05",
+  "ignore_full_atlas_upper": false,
+  "interval_center_cuts": true,
+  "interval_center_max_nodes": 50000,
+  "interval_center_resolution_depth": 8,
+  "last_triple_area_violations": [
+    {
+      "max_area": "369/800",
+      "max_pair_distance_squared": [
+        "53/50",
+        "89/80",
+        "433/400"
+      ],
+      "subset": [
+        1,
+        369,
+        782
+      ]
+    },
+    {
+      "max_area": "39/80",
+      "max_pair_distance_squared": [
+        "53/50",
+        "26/25",
+        "281/200"
+      ],
+      "subset": [
+        35,
+        369,
+        779
+      ]
+    },
+    {
+      "max_area": "393/800",
+      "max_pair_distance_squared": [
+        "433/400",
+        "457/400",
+        "5/4"
+      ],
+      "subset": [
+        369,
+        782,
+        1152
+      ]
+    },
+    {
+      "max_area": "947/2000",
+      "max_pair_distance_squared": [
+        "89/80",
+        "2173/2000",
+        "569/500"
+      ],
+      "subset": [
+        779,
+        1152,
+        1560
+      ]
+    },
+    {
+      "max_area": "369/800",
+      "max_pair_distance_squared": [
+        "5/4",
+        "10201/10000",
+        "10141/10000"
+      ],
+      "subset": [
+        782,
+        1152,
+        1526
+      ]
+    }
+  ],
+  "last_violations": [
+    {
+      "height_index": 50,
+      "overage": 1,
+      "subset": [
+        1,
+        35,
+        369
+      ],
+      "upper": 2,
+      "width_index": 175
+    },
+    {
+      "height_index": 105,
+      "overage": 1,
+      "subset": [
+        1,
+        369,
+        782
+      ],
+      "upper": 2,
+      "width_index": 90
+    },
+    {
+      "height_index": 104,
+      "overage": 1,
+      "subset": [
+        779,
+        1152,
+        1560
+      ],
+      "upper": 2,
+      "width_index": 92
+    },
+    {
+      "height_index": 99,
+      "overage": 1,
+      "subset": [
+        782,
+        1152,
+        1526
+      ],
+      "upper": 2,
+      "width_index": 100
+    },
+    {
+      "height_index": 54,
+      "overage": 1,
+      "subset": [
+        1152,
+        1526,
+        1560
+      ],
+      "upper": 2,
+      "width_index": 172
+    }
+  ],
+  "lazy_atlas_cuts": 67377,
+  "lazy_corner_sat_cuts": 0,
+  "lazy_cuts": 296504,
+  "lazy_distance_squeeze_cuts": 20,
+  "lazy_geometric_cuts": 229127,
+  "lazy_interval_center_cuts": 0,
+  "lazy_ordered_chain_cuts": 229077,
+  "lazy_orientation_box_cuts": 0,
+  "lazy_orientation_cell_cuts": 0,
+  "lazy_orientation_side_zigzag_cuts": 0,
+  "lazy_rotated_box_cuts": 0,
+  "lazy_triple_area_cuts": 30,
+  "max_iterations": 1000,
+  "max_pair_clauses": 5000000,
+  "n": 8,
+  "ordered_chain_batch_cuts": true,
+  "ordered_chain_batch_max_clauses": 200000,
+  "ordered_chain_batch_radius": -1,
+  "ordered_chain_cuts": true,
+  "ordered_chain_max_violations": 32,
+  "ordered_chain_tolerance": 1e-12,
+  "orientation_box_cuts": false,
+  "orientation_box_max_depth": 150,
+  "orientation_box_max_nodes": 300000,
+  "orientation_cell_cuts": false,
+  "orientation_cell_max_depth": 80,
+  "orientation_cell_max_nodes": 500000,
+  "orientation_cell_position_branch_weight": 10.0,
+  "orientation_cell_translate_cuts": false,
+  "orientation_checker": "target/release/check-cell-packing",
+  "orientation_side_zigzag_cuts": false,
+  "orientation_side_zigzag_x_pad": 1,
+  "orientation_side_zigzag_y_pad": 0,
+  "pairwise_clauses": 541446,
+  "rotated_box_cuts": false,
+  "rotated_box_direction_max": 6,
+  "rows": 40,
+  "solver": "glucose3",
+  "solver_stats": {
+    "conflicts": 1106831,
+    "decisions": 5421552,
+    "propagations": 1042687487,
+    "restarts": 5089
+  },
+  "status": "unsat",
+  "target_upper_bound": 7,
+  "triple_area_cuts": true,
+  "variables": 1560
+}

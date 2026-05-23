@@ -1,0 +1,176 @@
+{
+  "a": "1.90",
+  "atlas_path": "atlas/bounds.csv",
+  "atlas_sha256": "a2f89ab5d84f61845ad1c73f37830644499ee5f047233e477c9337aa6229bdac",
+  "b": "2.00",
+  "cegar_iterations": 196,
+  "center_search": true,
+  "center_search_starts": 4,
+  "center_search_tolerance": 1e-09,
+  "certificate_kind": "sat_unsat_run_v1",
+  "columns": 38,
+  "corner_center_subdivisions": 1,
+  "corner_grid": "0",
+  "corner_grid_floor": 0.05,
+  "corner_local_search_starts": 2,
+  "corner_local_search_tolerance": 1e-09,
+  "corner_sat_cuts": false,
+  "corner_sat_max_corner_cells_per_center": 5000,
+  "corner_sat_max_pair_checks": 5000000,
+  "corner_sat_minimize": true,
+  "cut_mode": "exact",
+  "distance_squeeze_cuts": true,
+  "edge_constraints": [
+    "left: U(185,200)=7 < 8",
+    "right: U(185,200)=7 < 8",
+    "bottom: U(190,195)=7 < 8",
+    "top: U(190,195)=7 < 8"
+  ],
+  "edge_strips": true,
+  "elapsed_seconds": 106.59011537535116,
+  "exactly_clauses": 48384,
+  "grid": "0.05",
+  "ignore_full_atlas_upper": false,
+  "interval_center_cuts": true,
+  "interval_center_max_nodes": 50000,
+  "interval_center_resolution_depth": 8,
+  "last_triple_area_violations": [
+    {
+      "max_area": "399/800",
+      "max_pair_distance_squared": [
+        "241/200",
+        "221/200",
+        "241/200"
+      ],
+      "subset": [
+        1,
+        399,
+        761
+      ]
+    },
+    {
+      "max_area": "391/800",
+      "max_pair_distance_squared": [
+        "241/200",
+        "101/100",
+        "5/4"
+      ],
+      "subset": [
+        399,
+        761,
+        1122
+      ]
+    },
+    {
+      "max_area": "39/80",
+      "max_pair_distance_squared": [
+        "521/400",
+        "101/100",
+        "461/400"
+      ],
+      "subset": [
+        399,
+        798,
+        1122
+      ]
+    },
+    {
+      "max_area": "191/400",
+      "max_pair_distance_squared": [
+        "5/4",
+        "409/400",
+        "89/80"
+      ],
+      "subset": [
+        761,
+        1122,
+        1485
+      ]
+    },
+    {
+      "max_area": "371/800",
+      "max_pair_distance_squared": [
+        "461/400",
+        "101/100",
+        "89/80"
+      ],
+      "subset": [
+        798,
+        1122,
+        1519
+      ]
+    }
+  ],
+  "last_violations": [
+    {
+      "height_index": 105,
+      "overage": 1,
+      "subset": [
+        1,
+        399,
+        761
+      ],
+      "upper": 2,
+      "width_index": 95
+    },
+    {
+      "height_index": 100,
+      "overage": 1,
+      "subset": [
+        798,
+        1122,
+        1519
+      ],
+      "upper": 2,
+      "width_index": 95
+    }
+  ],
+  "lazy_atlas_cuts": 797,
+  "lazy_corner_sat_cuts": 0,
+  "lazy_cuts": 877574,
+  "lazy_distance_squeeze_cuts": 178,
+  "lazy_geometric_cuts": 876777,
+  "lazy_interval_center_cuts": 0,
+  "lazy_ordered_chain_cuts": 875882,
+  "lazy_orientation_box_cuts": 0,
+  "lazy_orientation_cell_cuts": 0,
+  "lazy_orientation_side_zigzag_cuts": 0,
+  "lazy_rotated_box_cuts": 0,
+  "lazy_triple_area_cuts": 717,
+  "max_iterations": 1000,
+  "max_pair_clauses": 5000000,
+  "n": 8,
+  "ordered_chain_batch_cuts": true,
+  "ordered_chain_batch_max_clauses": 200000,
+  "ordered_chain_batch_radius": -1,
+  "ordered_chain_cuts": true,
+  "ordered_chain_max_violations": 32,
+  "ordered_chain_tolerance": 1e-12,
+  "orientation_box_cuts": false,
+  "orientation_box_max_depth": 150,
+  "orientation_box_max_nodes": 300000,
+  "orientation_cell_cuts": false,
+  "orientation_cell_max_depth": 80,
+  "orientation_cell_max_nodes": 500000,
+  "orientation_cell_position_branch_weight": 10.0,
+  "orientation_cell_translate_cuts": false,
+  "orientation_checker": "target/release/check-cell-packing",
+  "orientation_side_zigzag_cuts": false,
+  "orientation_side_zigzag_x_pad": 1,
+  "orientation_side_zigzag_y_pad": 0,
+  "pairwise_clauses": 522976,
+  "rotated_box_cuts": false,
+  "rotated_box_direction_max": 6,
+  "rows": 40,
+  "solver": "glucose3",
+  "solver_stats": {
+    "conflicts": 1228269,
+    "decisions": 5832589,
+    "propagations": 858044033,
+    "restarts": 6550
+  },
+  "status": "unsat",
+  "target_upper_bound": 7,
+  "triple_area_cuts": true,
+  "variables": 1520
+}
