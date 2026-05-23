@@ -217,6 +217,15 @@ grid as the first concrete target.
       If larger exact cosets are revisited, use a targeted/vectorized tool
       rather than the broad `make atlas-enrich` path, which rebuilds too many
       families for interactive exploration.
+    - A targeted deterministic LP probe for common-orientation layered rows
+      found one useful exact pattern near the smaller max-gap island:
+      row lengths `(2,4,5,4,2)`, square-axis direction `(1,1)`, denominator
+      `16`, and offsets `(0,-17,-17,-15,1)`.  This proves
+      `N_max(3.50,3.63) >= 17`, propagates to 14 more lower-bound updates, and
+      reduces the two symmetric `3.53 x 3.64` max-gap cells from gap `5` to
+      gap `4`.  Broader LP sweeps over many profiles were too slow; keep future
+      layered-row LP mining targeted at specific gap islands and then
+      exactify the resulting offsets.
     - Optimizing the axis-aligned boundary-margin construction by choosing, at
       each corner, which incident side may use the unit collar gives no current
       improvement over the existing staggered count `2 floor(a) + 2 floor(b)`.

@@ -148,6 +148,13 @@ LAYERED_ROW_CONSTRUCTIONS = (
         5,
         (0, -8, -6, -4),
     ),
+    LayeredRowConstruction(
+        "layered_rows:2-4-5-4-2:D2",
+        (2, 4, 5, 4, 2),
+        (1, 1),
+        16,
+        (0, -17, -17, -15, 1),
+    ),
 )
 LAYERED_ROW_FAMILY_INTERIOR_MIN = 2
 LAYERED_ROW_FAMILY_INTERIOR_MAX = 8
