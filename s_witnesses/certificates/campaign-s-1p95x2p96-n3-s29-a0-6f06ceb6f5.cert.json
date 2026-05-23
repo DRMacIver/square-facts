@@ -1,0 +1,17 @@
+{
+  "witness": "s_witnesses/candidates/campaign-s-1p95x2p96-n3-s29-a0-6f06ceb6f5.json",
+  "method": "contained_interval_sat_inari",
+  "valid": true,
+  "contained": true,
+  "scale": 100,
+  "a": "1.98",
+  "b": "2.88",
+  "a_index": 198,
+  "b_index": 288,
+  "n": 3,
+  "source": "s_packing_campaign:source_only:campaign-s-1p98x2p86-n3-s29-a0-bc79f7d187:angle=0.000000;tighten_input=build/s_campaign/tmp/campaign-s-1p95x2p96-n3-s29-a0-6f06ceb6f5.raw.json;tighten:mode=ContainedSquares,objective=Area,limits=(1.950000,2.960000),seconds=0.050,iterations=210429,grid=(1.980000,2.880000)",
+  "square_count": 3,
+  "pair_count": 3,
+  "min_margin_lower": 0.0009102908042333269,
+  "min_containment_margin_lower": 0.0007671269281135373
+}

@@ -1,0 +1,37 @@
+{
+  "a": 2.89,
+  "b": 2.66,
+  "n": 5,
+  "source": "explore_s_packings subset mine; kind=s; source=Kingbird SVG import square-19.svg; side=4.88561808316412673173558496561;tighten_input=build/s_explore/svg-subsets/explore-s-subset-square-19-2p89x2p68-n5-0afff1dab7.json;tighten:mode=ContainedSquares,objective=Area,limits=(2.890000,2.680000),seconds=1.000,iterations=2639170,grid=(2.890000,2.660000)",
+  "max_overlap": 0.0,
+  "min_pair_margin": 0.002299259083753613,
+  "sum_overlap_squared": 0.0,
+  "valid": true,
+  "squares": [
+    {
+      "x": 2.388199128849409,
+      "y": 2.159495264768377,
+      "theta": 0.0006067760477834732
+    },
+    {
+      "x": 0.5006408827683733,
+      "y": 2.158342323500789,
+      "theta": 0.0008471094500457355
+    },
+    {
+      "x": 1.4453164738657636,
+      "y": 1.3909100833657695,
+      "theta": 0.7916624127132988
+    },
+    {
+      "x": 0.7071719827141554,
+      "y": 0.7082961857257253,
+      "theta": 0.7935965547477767
+    },
+    {
+      "x": 2.1828104881372044,
+      "y": 0.7073019861354242,
+      "theta": 0.7895973717377157
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "a": 1.93,
+  "b": 2.98,
+  "n": 3,
+  "source": "explore_s_packings subset mine; kind=s; source=s_packing_campaign:source_only:campaign-s-2p57x2p93-n5-s29-a5-1b12926476:angle=0.000000;tighten_input=build/s_campaign/tmp/campaign-s-2p57x2p98-n5-s29-a42-0759ae7416.raw.json;tighten:mode=ContainedSquares,objective=Area,limits=(2.570000,2.980000),seconds=0.050,iterations=146787,grid=(2.570000,2.980000); subset_source=campaign-s-2p57x2p98-n5-s29-a42-0759ae7416.cert.json",
+  "squares": [
+    {
+      "x": 1.428912825370848,
+      "y": 2.4788240074830985,
+      "theta": 1.5701406923974213
+    },
+    {
+      "x": 1.4268084559191063,
+      "y": 0.5011541058419171,
+      "theta": 0.0006118332804598836
+    },
+    {
+      "x": 0.707526015594089,
+      "y": 1.4839728007970283,
+      "theta": 0.7543756814596044
+    }
+  ]
+}
