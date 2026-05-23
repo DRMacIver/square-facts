@@ -50,8 +50,8 @@ See `TODO.md` for current follow-up tasks and verification commands.
 - `SquareFacts/LatticeConstructions.lean` contains checked lower-bound
   constructions from the lattice-construction chapter, starting with the
   diagonal chain, side-midpoint three-center seed, alternating 45-degree chain,
-  alternating-axis zigzag certificate, rectangular sheared grid, and full
-  two-column odd-chain family.
+  alternating-axis zigzag certificate, layered square-axis row certificate,
+  rectangular sheared grid, and full two-column odd-chain family.
 - `SquareFacts/Sharpness.lean` contains the checked integer-grid sharpness
   construction: the centers lie in the rectangle, the open interiors of the
   axis-parallel unit squares are pairwise disjoint, and the cardinality is
@@ -418,6 +418,7 @@ SquareFacts.LatticeConstructions.diagonalChain_openUnitSquares_construction
 SquareFacts.LatticeConstructions.sideMidpointThree_openUnitSquares_construction
 SquareFacts.LatticeConstructions.alternating45Chain_openUnitSquares_construction
 SquareFacts.LatticeConstructions.alternatingAxisZigzag_openUnitSquares_construction
+SquareFacts.LatticeConstructions.layeredSquareAxisRows_openUnitSquares_construction
 SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction
 SquareFacts.LatticeConstructions.twoColumnOddChain_openUnitSquares_construction
 ```
@@ -442,6 +443,7 @@ reuse.
    first two chord lemmas are checked.  The construction chapter now has checked
    versions of the diagonal chain, side-midpoint three-center seed,
    alternating 45-degree chain, alternating-axis zigzag certificate,
-   rectangular sheared grid, and general two-column odd-chain construction.
-   The full chord-geometry statements, layered-row constructions, and the
-   quoted center-area lemma remain TeX-only.
+   layered square-axis row certificate, rectangular sheared grid, and general
+   two-column odd-chain construction.  The full chord-geometry statements, the
+   specific layered-row span corollaries, and the quoted center-area lemma
+   remain TeX-only.

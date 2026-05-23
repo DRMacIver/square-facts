@@ -37,8 +37,8 @@ two-column construction used for the construction half of that theorem is
 checked as an explicit three-square configuration.  In
 `doc/chapters/lattice_constructions.tex`, the diagonal chain, side-midpoint
 three-center seed, alternating `45`-degree chain, alternating-axis zigzag
-certificate, rectangular sheared grid, and full two-column odd-chain
-construction are also checked.
+certificate, layered square-axis row certificate, rectangular sheared grid, and
+full two-column odd-chain construction are also checked.
 
 ## Checked Ingredients
 
@@ -125,6 +125,11 @@ construction are also checked.
   integer square-axis direction is unit, the rightward and leftward step
   projections are `1`, and the displayed pairwise separation condition gives
   disjoint open unit-square interiors.
+- `SquareFacts.LatticeConstructions.layeredSquareAxisRows_openUnitSquares_construction`:
+  checked Proposition `prop:layered-square-axis-rows` in coordinate certificate
+  form, with centers indexed by `Sigma j, Fin (q j)`, explicit bounding-box
+  translation parameters, row/column separation, pairwise disjointness, and
+  cardinality `sum q_j`.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
@@ -153,9 +158,10 @@ construction are also checked.
    checked.  The next chord target is to encode line sections of a rotated
    square and connect them to the checked scalar chord inequalities.  The
    diagonal chain, side-midpoint three-center seed, alternating `45`-degree
-   chain, alternating-axis zigzag certificate, rectangular sheared grid, and
-   general two-column odd-chain construction are now checked.  The layered
-   square-axis row construction remains a natural next construction target.
+   chain, alternating-axis zigzag certificate, layered square-axis row
+   certificate, rectangular sheared grid, and general two-column odd-chain
+   construction are now checked.  The specific layered-row span corollaries
+   remain natural next construction targets.
 
 ## Computational Atlas Tasks
 

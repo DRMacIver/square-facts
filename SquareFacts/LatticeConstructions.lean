@@ -4,6 +4,8 @@ namespace SquareFacts
 
 namespace LatticeConstructions
 
+open scoped BigOperators
+
 open RotatedSquare
 
 abbrev Point := RectangleScore.Point
@@ -85,6 +87,29 @@ def alternatingAxisZigzagPairwiseSeparated (p q : ℕ) (w : ℝ) (g : ℕ) : Pro
             (alternatingAxisZigzagCenter w A B i.val).1) * s
           + ((alternatingAxisZigzagCenter w A B j.val).2 -
             (alternatingAxisZigzagCenter w A B i.val).2) * c|
+
+/--
+Centers for Proposition `prop:layered-square-axis-rows`, in the coordinate
+form with square axes `u = (c, s)` and `v = (-s, c)`.
+-/
+noncomputable def layeredSquareAxisRowCenter {r : ℕ} (q : Fin r → ℕ)
+    (alpha : Fin r → ℝ) (c s : ℝ) :
+    (Σ j : Fin r, Fin (q j)) → Point
+  | ⟨j, k⟩ =>
+      let t : ℝ := alpha j + (k.val : ℝ)
+      let row : ℝ := j.val
+      (t * c - row * s, t * s + row * c)
+
+/--
+The translated centers for Proposition `prop:layered-square-axis-rows`.  The
+parameters `x0` and `y0` are the lower-left corner of the finite bounding box.
+-/
+noncomputable def layeredSquareAxisRowShiftedCenter {r : ℕ} (q : Fin r → ℕ)
+    (alpha : Fin r → ℝ) (c s x0 y0 : ℝ) :
+    (Σ j : Fin r, Fin (q j)) → Point :=
+  fun i =>
+    let p := layeredSquareAxisRowCenter q alpha c s i
+    (p.1 - x0, p.2 - y0)
 
 private lemma one_le_abs_natCast_sub_natCast_of_ne
     {m n : ℕ} (hmn : m ≠ n) :
@@ -422,6 +447,81 @@ theorem alternatingAxisZigzag_openUnitSquares_construction
     alternatingAxisZigzag_left_step_secondProjection hp w,
     alternatingAxisZigzag_pairwiseDisjoint hsep,
     alternatingAxisZigzag_card g⟩
+
+theorem layeredSquareAxisRows_card {r : ℕ} (q : Fin r → ℕ) :
+    Fintype.card (Σ j : Fin r, Fin (q j)) = ∑ j : Fin r, q j := by
+  simp
+
+theorem layeredSquareAxisRows_pairwiseDisjoint
+    {r : ℕ} (q : Fin r → ℕ) (alpha : Fin r → ℝ)
+    {c s x0 y0 : ℝ} (hcircle : c ^ 2 + s ^ 2 = 1) :
+    Pairwise
+      (fun i j : Σ row : Fin r, Fin (q row) =>
+        Disjoint
+          (openUnitSquare (layeredSquareAxisRowShiftedCenter q alpha c s x0 y0 i) c s)
+          (openUnitSquare (layeredSquareAxisRowShiftedCenter q alpha c s x0 y0 j) c s)) := by
+  rintro ⟨row_i, k_i⟩ ⟨row_j, k_j⟩ hij
+  by_cases hrow : row_i = row_j
+  · subst row_j
+    have hk_ne : k_i ≠ k_j := by
+      intro hk
+      exact hij (by subst hk; rfl)
+    have hvals : k_j.val ≠ k_i.val := by
+      intro h
+      exact hk_ne (Fin.ext h.symm)
+    apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hcalc :
+        ((layeredSquareAxisRowShiftedCenter q alpha c s x0 y0 ⟨row_i, k_j⟩).1 -
+              (layeredSquareAxisRowShiftedCenter q alpha c s x0 y0 ⟨row_i, k_i⟩).1) * c
+          + ((layeredSquareAxisRowShiftedCenter q alpha c s x0 y0 ⟨row_i, k_j⟩).2 -
+              (layeredSquareAxisRowShiftedCenter q alpha c s x0 y0 ⟨row_i, k_i⟩).2) * s
+          = (k_j.val : ℝ) - (k_i.val : ℝ) := by
+      dsimp [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter]
+      ring_nf
+      nlinarith [hcircle]
+    rw [hcalc]
+    exact one_le_abs_natCast_sub_natCast_of_ne hvals
+  · have hvals : row_j.val ≠ row_i.val := by
+      intro h
+      exact hrow (Fin.ext h.symm)
+    apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+    have hcalc :
+        -((layeredSquareAxisRowShiftedCenter q alpha c s x0 y0 ⟨row_j, k_j⟩).1 -
+              (layeredSquareAxisRowShiftedCenter q alpha c s x0 y0 ⟨row_i, k_i⟩).1) * s
+          + ((layeredSquareAxisRowShiftedCenter q alpha c s x0 y0 ⟨row_j, k_j⟩).2 -
+              (layeredSquareAxisRowShiftedCenter q alpha c s x0 y0 ⟨row_i, k_i⟩).2) * c
+          = (row_j.val : ℝ) - (row_i.val : ℝ) := by
+      dsimp [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter]
+      ring_nf
+      nlinarith [hcircle]
+    rw [hcalc]
+    exact one_le_abs_natCast_sub_natCast_of_ne hvals
+
+/--
+Coordinate-form certificate for Proposition `prop:layered-square-axis-rows`.
+
+The TeX proof translates the finite center set to its bounding box.  Here that
+translation is represented explicitly by `x0` and `y0`, and the bounding-box
+claim is the membership hypothesis `hmem`.
+-/
+theorem layeredSquareAxisRows_openUnitSquares_construction
+    {r : ℕ} (q : Fin r → ℕ) (alpha : Fin r → ℝ)
+    {c s x0 y0 W H : ℝ} (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hmem : ∀ i : Σ row : Fin r, Fin (q row),
+      layeredSquareAxisRowShiftedCenter q alpha c s x0 y0 i ∈
+        RectangleScore.rectangle W H) :
+    (∀ i : Σ row : Fin r, Fin (q row),
+      layeredSquareAxisRowShiftedCenter q alpha c s x0 y0 i ∈
+        RectangleScore.rectangle W H) ∧
+    c ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin r, Fin (q row) =>
+        Disjoint
+          (openUnitSquare (layeredSquareAxisRowShiftedCenter q alpha c s x0 y0 i) c s)
+          (openUnitSquare (layeredSquareAxisRowShiftedCenter q alpha c s x0 y0 j) c s)) ∧
+    Fintype.card (Σ j : Fin r, Fin (q j)) = ∑ j : Fin r, q j := by
+  exact ⟨hmem, hcircle, layeredSquareAxisRows_pairwiseDisjoint q alpha hcircle,
+    layeredSquareAxisRows_card q⟩
 
 theorem alternating45Chain_card (n : ℕ) :
     Fintype.card (Fin n) = n := by

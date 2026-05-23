@@ -742,6 +742,9 @@ separated by at least one unit along one of the common side axes of the
 squares.  Therefore the corresponding open unit-square interiors are disjoint.
 All centres lie in \(\rect{W}{H}\), so the construction gives the claimed
 lower bound.
+The checked Lean version records this as a coordinate certificate with
+\(u=(c,s)\) and \(v=(-s,c)\): after an explicit bounding-box translation, the
+row/column separation calculation gives pairwise disjoint open unit squares.
 \end{proof}
 
 \begin{remark}
