@@ -26,7 +26,8 @@ explicit determinant-area form.  The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the quoted center-area
 input, with that input represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
-`thm:area-diameter-three-square`.
+`thm:area-diameter-three-square` and Theorem
+`thm:three-square-area-diagonal`.
 
 ## Checked Ingredients
 
@@ -63,6 +64,9 @@ as an axiom.  The same is true for Theorem
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diameter_of_centerArea`:
   checked reduction of Theorem `thm:area-diameter-three-square` to the quoted
   center-area input.
+- `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea`:
+  checked squared-coordinate reduction of Theorem
+  `thm:three-square-area-diagonal` to the quoted center-area input.
 - `SquareFacts.Sharpness`: integer-grid sharpness construction.
 
 ## Follow-Up Tasks
@@ -77,7 +81,8 @@ as an axiom.  The same is true for Theorem
    `doc/chapters/nmax_two_obstructions.tex`, the next natural dependency is a
    proof or cited theorem replacement for the quoted center-area Lemma
    `lem:center-area`; the first three-center obstruction and the area-diameter
-   obstruction are already checked conditionally on that input.
+   and diagonal-sensitive obstructions are already checked conditionally on
+   that input.
 
 ## Computational Atlas Tasks
 

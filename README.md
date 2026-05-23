@@ -43,7 +43,8 @@ See `TODO.md` for current follow-up tasks and verification commands.
   including the squared center-distance lemma, the rectangle diagonal
   squared-distance bound, the determinant-area bound for triangles in
   rectangles, the coordinate non-obtuse criterion, and the checked reduction of
-  the `1 x s` obstruction to the quoted center-area lemma.
+  the `1 x s`, area-diameter, and diagonal-sensitive obstructions to the
+  quoted center-area lemma.
 - `SquareFacts/Sharpness.lean` contains the checked integer-grid sharpness
   construction: the centers lie in the rectangle, the open interiors of the
   axis-parallel unit squares are pairwise disjoint, and the cardinality is
@@ -389,6 +390,7 @@ SquareFacts.ElementaryObstructions.sqDistance_le_rectangle_diagonal
 SquareFacts.ElementaryObstructions.triangleArea_le_rectangle
 SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea
 SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diameter_of_centerArea
+SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea
 ```
 
 ## Continuation notes
@@ -404,5 +406,5 @@ reuse.
    `SquareFacts/RotatedSquare.lean`.
 3. Continue formalizing `doc/chapters/nmax_two_obstructions.tex`; the
    elementary coordinate estimates and the reduction of the `1 x s` obstruction
-   and area-diameter obstruction to the center-area input are checked, while the
-   quoted center-area lemma remains TeX-only.
+   and the area-diameter and diagonal-sensitive obstructions to the center-area
+   input are checked, while the quoted center-area lemma remains TeX-only.

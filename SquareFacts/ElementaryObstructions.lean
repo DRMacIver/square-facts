@@ -8,9 +8,13 @@ open RotatedSquare
 
 abbrev Point := RectangleScore.Point
 
+/-- Oriented twice-area determinant of the triangle with vertices `p`, `q`, `r`. -/
+def signedTwiceTriangleArea (p q r : Point) : ℝ :=
+  (q.1 - p.1) * (r.2 - p.2) - (q.2 - p.2) * (r.1 - p.1)
+
 /-- Twice the usual Euclidean area of the triangle with vertices `p`, `q`, `r`. -/
 def twiceTriangleArea (p q r : Point) : ℝ :=
-  |(q.1 - p.1) * (r.2 - p.2) - (q.2 - p.2) * (r.1 - p.1)|
+  |signedTwiceTriangleArea p q r|
 
 /-- The usual Euclidean area of the triangle with vertices `p`, `q`, `r`. -/
 noncomputable def triangleArea (p q r : Point) : ℝ :=
@@ -36,6 +40,91 @@ lemma two_mul_dotAt_eq_sqDistances (p q r : Point) :
     2 * dotAt p q r = sqDistance p q + sqDistance p r - sqDistance q r := by
   unfold dotAt sqDistance
   ring
+
+lemma signedTwiceTriangleArea_sq_eq (p q r : Point) :
+    signedTwiceTriangleArea p q r ^ 2 =
+      sqDistance p q * sqDistance p r - dotAt p q r ^ 2 := by
+  unfold signedTwiceTriangleArea sqDistance dotAt
+  ring
+
+lemma triangleArea_sq_eq (p q r : Point) :
+    triangleArea p q r ^ 2 = signedTwiceTriangleArea p q r ^ 2 / 4 := by
+  unfold triangleArea twiceTriangleArea
+  have hsq : |signedTwiceTriangleArea p q r| ^ 2 = signedTwiceTriangleArea p q r ^ 2 :=
+    sq_abs _
+  nlinarith
+
+lemma triangleArea_nonneg (p q r : Point) : 0 ≤ triangleArea p q r := by
+  unfold triangleArea twiceTriangleArea
+  positivity
+
+lemma sqDistance_eq_sum_sub_two_dot (p q r : Point) :
+    sqDistance q r = sqDistance p q + sqDistance p r - 2 * dotAt p q r := by
+  unfold sqDistance dotAt
+  ring
+
+private lemma mul_sub_sq_ge_diagonal_term_of_nonpos_dot
+    {u v d w : ℝ}
+    (hu : 1 ≤ u) (hv : 1 ≤ v) (hd : d ≤ 0)
+    (hw : w = u + v - 2 * d) :
+    w * (4 - w) / 4 ≤ u * v - d ^ 2 := by
+  have hA : 0 ≤ u - 1 := by linarith
+  have hB : 0 ≤ v - 1 := by linarith
+  have ht : 0 ≤ -d := by linarith
+  have hAB : 0 ≤ (u - 1) * (v - 1) := mul_nonneg hA hB
+  have hsum : 0 ≤ (u - 1) + (v - 1) := add_nonneg hA hB
+  have hsumt : 0 ≤ ((u - 1) + (v - 1)) * (-d) := mul_nonneg hsum ht
+  have hsq : 0 ≤ ((u - 1) + (v - 1)) ^ 2 := sq_nonneg _
+  have hid :
+      u * v - d ^ 2 - w * (4 - w) / 4 =
+        (u - 1) + (v - 1) + (u - 1) * (v - 1)
+          + ((u - 1) + (v - 1)) ^ 2 / 4
+          + ((u - 1) + (v - 1)) * (-d) := by
+    rw [hw]
+    ring
+  nlinarith
+
+private lemma diagonal_term_antitone_on_two_four
+    {w R : ℝ}
+    (hw2 : 2 ≤ w) (hwR : w ≤ R) (_hR4 : R < 4) :
+    R * (4 - R) ≤ w * (4 - w) := by
+  have hRw : 0 ≤ R - w := by linarith
+  have hsum : 0 ≤ R + w - 4 := by linarith
+  have hdiff :
+      w * (4 - w) - R * (4 - R) = (R - w) * (R + w - 4) := by
+    ring
+  have hnonneg : 0 ≤ (R - w) * (R + w - 4) := mul_nonneg hRw hsum
+  nlinarith
+
+theorem triangleArea_sq_ge_diagonal_term_of_obtuse_at
+    {p q r : Point} {R : ℝ}
+    (hpq : 1 ≤ sqDistance p q)
+    (hpr : 1 ≤ sqDistance p r)
+    (hdot : dotAt p q r ≤ 0)
+    (hqr_le : sqDistance q r ≤ R)
+    (hR4 : R < 4) :
+    R * (4 - R) / 16 ≤ triangleArea p q r ^ 2 := by
+  set u : ℝ := sqDistance p q
+  set v : ℝ := sqDistance p r
+  set d : ℝ := dotAt p q r
+  set w : ℝ := sqDistance q r
+  have hu : 1 ≤ u := by simpa [u] using hpq
+  have hv : 1 ≤ v := by simpa [v] using hpr
+  have hd : d ≤ 0 := by simpa [d] using hdot
+  have hw_eq : w = u + v - 2 * d := by
+    simpa [u, v, d, w] using sqDistance_eq_sum_sub_two_dot p q r
+  have hw2 : 2 ≤ w := by nlinarith
+  have hwR : w ≤ R := by simpa [w] using hqr_le
+  have halg :
+      w * (4 - w) / 4 ≤ u * v - d ^ 2 :=
+    mul_sub_sq_ge_diagonal_term_of_nonpos_dot hu hv hd hw_eq
+  have hmono : R * (4 - R) ≤ w * (4 - w) :=
+    diagonal_term_antitone_on_two_four hw2 hwR hR4
+  have harea_eq : triangleArea p q r ^ 2 = (u * v - d ^ 2) / 4 := by
+    rw [triangleArea_sq_eq, signedTwiceTriangleArea_sq_eq]
+  calc
+    R * (4 - R) / 16 ≤ (u * v - d ^ 2) / 4 := by nlinarith
+    _ = triangleArea p q r ^ 2 := harea_eq.symm
 
 private lemma dotAt_nonneg_of_sqDistance_bounds
     {p q r : Point}
@@ -113,7 +202,7 @@ theorem sqDistance_lt_two_of_mem_one_by_s
 
 private lemma twiceTriangleArea_swap_left (p q r : Point) :
     twiceTriangleArea q p r = twiceTriangleArea p q r := by
-  unfold twiceTriangleArea
+  unfold twiceTriangleArea signedTwiceTriangleArea
   have h :
       (p.1 - q.1) * (r.2 - q.2) - (p.2 - q.2) * (r.1 - q.1)
         = -((q.1 - p.1) * (r.2 - p.2)
@@ -123,7 +212,7 @@ private lemma twiceTriangleArea_swap_left (p q r : Point) :
 
 private lemma twiceTriangleArea_swap_right (p q r : Point) :
     twiceTriangleArea p r q = twiceTriangleArea p q r := by
-  unfold twiceTriangleArea
+  unfold twiceTriangleArea signedTwiceTriangleArea
   have h :
       (r.1 - p.1) * (q.2 - p.2) - (r.2 - p.2) * (q.1 - p.1)
         = -((q.1 - p.1) * (r.2 - p.2)
@@ -133,9 +222,25 @@ private lemma twiceTriangleArea_swap_right (p q r : Point) :
 
 private lemma twiceTriangleArea_cycle (p q r : Point) :
     twiceTriangleArea q r p = twiceTriangleArea p q r := by
-  unfold twiceTriangleArea
+  unfold twiceTriangleArea signedTwiceTriangleArea
   congr 1
   ring
+
+lemma triangleArea_swap_left (p q r : Point) :
+    triangleArea q p r = triangleArea p q r := by
+  unfold triangleArea
+  rw [twiceTriangleArea_swap_left]
+
+lemma triangleArea_cycle (p q r : Point) :
+    triangleArea q r p = triangleArea p q r := by
+  unfold triangleArea
+  rw [twiceTriangleArea_cycle]
+
+lemma triangleArea_rotate_two (p q r : Point) :
+    triangleArea r p q = triangleArea p q r := by
+  calc
+    triangleArea r p q = triangleArea q r p := triangleArea_cycle q r p
+    _ = triangleArea p q r := triangleArea_cycle p q r
 
 private lemma twiceTriangleArea_le_of_x_sorted
     {a b : ℝ} {p q r : Point}
@@ -177,7 +282,7 @@ private lemma twiceTriangleArea_le_of_x_sorted
   calc
     twiceTriangleArea p q r
         = |(q.1 - p.1) * (r.2 - q.2) + (r.1 - q.1) * (p.2 - q.2)| := by
-          rw [twiceTriangleArea, hdet]
+          rw [twiceTriangleArea, signedTwiceTriangleArea, hdet]
     _ ≤ |(q.1 - p.1) * (r.2 - q.2)|
         + |(r.1 - q.1) * (p.2 - q.2)| := abs_add_le _ _
     _ = (q.1 - p.1) * |r.2 - q.2| + (r.1 - q.1) * |p.2 - q.2| := by
@@ -440,6 +545,104 @@ theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diameter_of_centerA
   have harea_lt : triangleArea A B C < (1 : ℝ) / 2 := by
     nlinarith
   exact not_lt_of_ge harea_low harea_lt
+
+/--
+Squared-coordinate formal version of Theorem
+`thm:three-square-area-diagonal` from
+`doc/chapters/nmax_two_obstructions.tex`, conditional on the quoted
+center-area lemma.
+
+The TeX statement writes `D = sqrt (a ^ 2 + b ^ 2)` and assumes
+`2 * a * b < D * sqrt (4 - D ^ 2)`.  For nonnegative `a` and `b`, the
+polynomial hypothesis below is its squared form.
+-/
+theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea
+    (hcenterArea : CenterAreaLemma)
+    {a b : ℝ} (ha0 : 0 ≤ a) (hb0 : 0 ≤ b)
+    (hdiag : a ^ 2 + b ^ 2 < 4)
+    (harea_diag : 4 * (a * b) ^ 2 < (a ^ 2 + b ^ 2) * (4 - (a ^ 2 + b ^ 2)))
+    {A B C : Point} {cA sA cB sB cC sC : ℝ}
+    (hA : A ∈ RectangleScore.rectangle a b)
+    (hB : B ∈ RectangleScore.rectangle a b)
+    (hC : C ∈ RectangleScore.rectangle a b)
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    False := by
+  let R : ℝ := a ^ 2 + b ^ 2
+  have hR4 : R < 4 := by simpa [R] using hdiag
+  have hABge : 1 ≤ sqDistance A B := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleA hcircleB hAB
+  have hACge : 1 ≤ sqDistance A C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleA hcircleC hAC
+  have hBCge : 1 ≤ sqDistance B C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleB hcircleC hBC
+  have hABle : sqDistance A B ≤ R := by
+    simpa [R] using sqDistance_le_rectangle_diagonal ha0 hb0 hA hB
+  have hACle : sqDistance A C ≤ R := by
+    simpa [R] using sqDistance_le_rectangle_diagonal ha0 hb0 hA hC
+  have hBCle : sqDistance B C ≤ R := by
+    simpa [R] using sqDistance_le_rectangle_diagonal ha0 hb0 hB hC
+  have harea_sq_low :
+      R * (4 - R) / 16 ≤ triangleArea A B C ^ 2 := by
+    by_cases hnonobtuse : NonobtuseTriangle A B C
+    · have harea_low : (1 : ℝ) / 2 ≤ triangleArea A B C :=
+        hcenterArea hcircleA hcircleB hcircleC hAB hAC hBC hnonobtuse
+      have harea_sq :
+          ((1 : ℝ) / 2) ^ 2 ≤ triangleArea A B C ^ 2 := by
+        exact (sq_le_sq₀ (by norm_num) (triangleArea_nonneg A B C)).2 harea_low
+      have hRterm : R * (4 - R) ≤ 4 := by
+        have hsq : 0 ≤ (R - 2) ^ 2 := sq_nonneg _
+        nlinarith
+      nlinarith
+    · by_cases hAdot : 0 ≤ dotAt A B C
+      · by_cases hBdot : 0 ≤ dotAt B A C
+        · by_cases hCdot : 0 ≤ dotAt C A B
+          · exact False.elim (hnonobtuse ⟨hAdot, hBdot, hCdot⟩)
+          · have hCdot_le : dotAt C A B ≤ 0 := by
+              have hlt : dotAt C A B < 0 := lt_of_not_ge hCdot
+              linarith
+            have hCAge : 1 ≤ sqDistance C A := by
+              simpa [sqDistance_comm] using hACge
+            have hCBge : 1 ≤ sqDistance C B := by
+              simpa [sqDistance_comm] using hBCge
+            have hsq :=
+              triangleArea_sq_ge_diagonal_term_of_obtuse_at
+                (p := C) (q := A) (r := B) (R := R)
+                hCAge hCBge hCdot_le hABle hR4
+            simpa [triangleArea_rotate_two] using hsq
+        · have hBdot_le : dotAt B A C ≤ 0 := by
+            have hlt : dotAt B A C < 0 := lt_of_not_ge hBdot
+            linarith
+          have hBAge : 1 ≤ sqDistance B A := by
+            simpa [sqDistance_comm] using hABge
+          have hsq :=
+            triangleArea_sq_ge_diagonal_term_of_obtuse_at
+              (p := B) (q := A) (r := C) (R := R)
+              hBAge hBCge hBdot_le hACle hR4
+          simpa [triangleArea_swap_left] using hsq
+      · have hAdot_le : dotAt A B C ≤ 0 := by
+          have hlt : dotAt A B C < 0 := lt_of_not_ge hAdot
+          linarith
+        exact
+          triangleArea_sq_ge_diagonal_term_of_obtuse_at
+            (p := A) (q := B) (r := C) (R := R)
+            hABge hACge hAdot_le hBCle hR4
+  have harea_high : triangleArea A B C ≤ a * b / 2 :=
+    triangleArea_le_rectangle (a := a) (b := b) (p := A) (q := B) (r := C)
+      ha0 hb0 hA hB hC
+  have hab_half_nonneg : 0 ≤ a * b / 2 := by
+    have hab : 0 ≤ a * b := mul_nonneg ha0 hb0
+    nlinarith
+  have harea_sq_high : triangleArea A B C ^ 2 ≤ (a * b / 2) ^ 2 := by
+    exact (sq_le_sq₀ (triangleArea_nonneg A B C) hab_half_nonneg).2 harea_high
+  nlinarith
 
 end ElementaryObstructions
 
