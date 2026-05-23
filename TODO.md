@@ -303,7 +303,10 @@ grid as the first concrete target.
     cells, adding rotated-box clauses for `0.53 x 3.45`, `0.49 x 1.82`,
     `0.39 x 3.98`, `1.11 x 1.91`, and `1.87 x 1.09`; every run still ended
     SAT, so the cut is useful as a tightening/diagnostic pass but has not yet
-    produced a new certificate on random small samples.
+    produced a new certificate on random small samples.  A further
+    current-atlas seed `202605235` sample fired in 3/5 trials, adding rotated
+    clauses for `4.98 x 0.38`, `0.36 x 4.96`, and `1.79 x 0.82`; these again
+    changed the CEGAR path without changing any final SAT status.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT
