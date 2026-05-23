@@ -270,37 +270,51 @@ def generated_layered_row_constructions() -> Iterable[LayeredRowConstruction]:
     for interior_length in range(
         LAYERED_ROW_FAMILY_INTERIOR_MIN, LAYERED_ROW_FAMILY_INTERIOR_MAX + 1
     ):
-        for end_length in range(1, interior_length + 1):
-            offset_shift = interior_length - end_length
-            for rows in range(
-                LAYERED_ROW_FAMILY_ROWS_MIN, LAYERED_ROW_FAMILY_ROWS_MAX + 1
-            ):
-                lengths = (end_length,) + (interior_length,) * (rows - 2) + (
-                    end_length,
+        for first_length in range(1, interior_length + 1):
+            offset_shift = interior_length - first_length
+            for last_length in range(1, interior_length + 1):
+                yield from generated_layered_row_constructions_for_lengths(
+                    interior_length,
+                    first_length,
+                    last_length,
+                    offset_shift,
                 )
-                if sum(lengths) > LAYERED_ROW_FAMILY_MAX_COUNT:
+
+
+def generated_layered_row_constructions_for_lengths(
+    interior_length: int,
+    first_length: int,
+    last_length: int,
+    offset_shift: int,
+) -> Iterable[LayeredRowConstruction]:
+    for rows in range(LAYERED_ROW_FAMILY_ROWS_MIN, LAYERED_ROW_FAMILY_ROWS_MAX + 1):
+        lengths = (first_length,) + (interior_length,) * (rows - 2) + (
+            last_length,
+        )
+        if sum(lengths) > LAYERED_ROW_FAMILY_MAX_COUNT:
+            continue
+        for p in range(1, LAYERED_ROW_FAMILY_DIRECTION_MAX + 1):
+            for q in range(p + 1):
+                if q == 0 and p != 1:
                     continue
-                for p in range(1, LAYERED_ROW_FAMILY_DIRECTION_MAX + 1):
-                    for q in range(p + 1):
-                        if q == 0 and p != 1:
-                            continue
-                        if gcd(p, q) != 1:
-                            continue
-                        offsets = (0,) + tuple(
-                            row * q - offset_shift * p for row in range(1, rows)
-                        )
-                        norm_square = p * p + q * q
-                        yield LayeredRowConstruction(
-                            (
-                                "layered_end:"
-                                f"m={interior_length},e={end_length},"
-                                f"rows={rows},D={norm_square},w=({p},{q})"
-                            ),
-                            lengths,
-                            (p, q),
-                            p,
-                            offsets,
-                        )
+                if gcd(p, q) != 1:
+                    continue
+                offsets = (0,) + tuple(
+                    row * q - offset_shift * p for row in range(1, rows)
+                )
+                norm_square = p * p + q * q
+                yield LayeredRowConstruction(
+                    (
+                        "layered_ends:"
+                        f"m={interior_length},e0={first_length},"
+                        f"e1={last_length},rows={rows},D={norm_square},"
+                        f"w=({p},{q})"
+                    ),
+                    lengths,
+                    (p, q),
+                    p,
+                    offsets,
+                )
 
 
 def read_n_layered_row_lowers(

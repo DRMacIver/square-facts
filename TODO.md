@@ -172,12 +172,14 @@ grid as the first concrete target.
       committed lower-bound sources.  A small set of non-centered rational
       offsets did help: `make atlas-n-layered-rows` imports the profiles
       recorded in Corollary `rational-offset-layered-rows`.  The initial
-      end-length-2 version improved 8,482 lower bounds; the arbitrary-end-row
-      extension then improved 8,137 more `N_max` lower bounds, resolved 8
-      cells, and propagated 8 small `S_max` lower improvements through the
-      `sqrt(2)` margin rule.  Broader profile
-      mining should stay targeted; unbounded LP/profile sweeps get expensive
-      quickly and need careful exactification before atlas import.
+      end-length-2 version improved 8,482 lower bounds; the equal-end
+      extension improved 8,137 more `N_max` lower bounds and resolved 8 cells;
+      the current unequal-end extension improved a further 8,263 `N_max` lower
+      bounds, resolved 76 more cells, reduced the maximum `N_max` gap from 6 to
+      5, and propagated 28 small `S_max` lower improvements through the
+      `sqrt(2)` margin rule.  Broader profile mining should stay targeted;
+      unbounded LP/profile sweeps get expensive quickly and need careful
+      exactification before atlas import.
     - Optimizing the axis-aligned boundary-margin construction by choosing, at
       each corner, which incident side may use the unit collar gives no current
       improvement over the existing staggered count `2 floor(a) + 2 floor(b)`.

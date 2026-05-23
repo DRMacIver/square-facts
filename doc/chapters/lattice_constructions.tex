@@ -558,8 +558,8 @@ squares.
 
 \begin{corollary}[Rational-offset layered rows]
 \label{cor:rational-offset-layered-rows}
-Let \(m\geq2\), \(1\leq e\leq m\), \(r\geq3\), and let \(p,q\) be coprime
-integers with
+Let \(m\geq2\), \(1\leq e_0,e_1\leq m\), \(r\geq3\), and let \(p,q\) be
+coprime integers with
 \(p\geq1\) and \(0\leq q\leq p\).  Put
 \[
   u=\frac{(p,q)}{\sqrt{p^2+q^2}},
@@ -568,17 +568,17 @@ integers with
 \]
 Take row lengths
 \[
-  (q_0,\ldots,q_{r-1})=(e,\underbrace{m,\ldots,m}_{r-2\text{ rows}},e),
+  (q_0,\ldots,q_{r-1})=(e_0,\underbrace{m,\ldots,m}_{r-2\text{ rows}},e_1),
 \]
 and offsets
 \[
   \alpha_0=0,\qquad
-  \alpha_j=\frac{jq}{p}-(m-e)\quad(1\leq j<r).
+  \alpha_j=\frac{jq}{p}-(m-e_0)\quad(1\leq j<r).
 \]
 Let \(W,H\) be the coordinate spans of the resulting centers
 \((\alpha_j+k)u+jv\).  Then
 \[
-  \Nmax(W,H)\geq (r-2)m+2e,
+  \Nmax(W,H)\geq (r-2)m+e_0+e_1,
 \]
 with the same bound after interchanging \(W\) and \(H\).
 
@@ -628,9 +628,9 @@ In particular, the following low-threshold examples hold:
 The general statement is exactly
 Proposition~\ref{prop:layered-square-axis-rows} with these row lengths,
 offsets, and square-axis directions.  The number of centers is
-\((r-2)m+2e\).  The displayed examples are obtained by substituting the listed
-values of \(p,q,m,e,r\) and directly evaluating the endpoint coordinates
-\((\alpha_j+k)u+jv\).
+\((r-2)m+e_0+e_1\).  The displayed examples are obtained by substituting the
+listed values of \(p,q,m,e_0,e_1,r\) and directly evaluating the endpoint
+coordinates \((\alpha_j+k)u+jv\).
 \end{proof}
 
 \begin{corollary}[Four-square sheared grid]
