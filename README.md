@@ -400,6 +400,8 @@ SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle
 SquareFacts.ElementaryObstructions.wideStrip_inv_le_width_add_sqrt
 SquareFacts.ElementaryObstructions.wideStrip_inv_le_one_add_sqrt
 SquareFacts.ElementaryObstructions.wideStrip_sameVerticalSide_scalar_contradiction
+SquareFacts.ElementaryObstructions.wideStrip_sqrt_sum_lower_of_add_le
+SquareFacts.ElementaryObstructions.wideStrip_oppositeHorizontalSide_scalar
 ```
 
 ## Continuation notes
@@ -418,6 +420,6 @@ reuse.
    and the area-diameter and diagonal-sensitive obstructions to the center-area
    input are checked.  The scalar inequalities used by the first two chord
    lemmas are checked, and the first coordinate/scalar ingredients for the
-   wide-strip obtuse-triple lemma are checked.  The full chord-geometry
-   statements, the full wide-strip point lemma, and the quoted center-area
-   lemma remain TeX-only.
+   wide-strip obtuse-triple lemma are checked, including the opposite-horizontal
+   scalar branch.  The full chord-geometry statements, the full wide-strip
+   point lemma, and the quoted center-area lemma remain TeX-only.

@@ -395,6 +395,116 @@ lemma wideStrip_sameVerticalSide_scalar_contradiction
     nlinarith
   nlinarith
 
+private lemma sqrt_one_sub_add_sq_le_sqrt_mul_add_mul
+    {a b : ℝ}
+    (ha0 : 0 ≤ a) (hb0 : 0 ≤ b) (hab1 : a + b ≤ 1) :
+    Real.sqrt (1 - (a + b) ^ 2) ≤
+      Real.sqrt ((1 - a ^ 2) * (1 - b ^ 2)) + a * b := by
+  have hab0 : 0 ≤ a + b := by linarith
+  have ha1 : a ≤ 1 := by linarith
+  have hb1 : b ≤ 1 := by linarith
+  have ha_rad : 0 ≤ 1 - a ^ 2 := by
+    have hsq : a ^ 2 ≤ (1 : ℝ) ^ 2 := (sq_le_sq₀ ha0 (by norm_num)).2 ha1
+    nlinarith
+  have hb_rad : 0 ≤ 1 - b ^ 2 := by
+    have hsq : b ^ 2 ≤ (1 : ℝ) ^ 2 := (sq_le_sq₀ hb0 (by norm_num)).2 hb1
+    nlinarith
+  have hab_rad : 0 ≤ 1 - (a + b) ^ 2 := by
+    have hsq : (a + b) ^ 2 ≤ (1 : ℝ) ^ 2 :=
+      (sq_le_sq₀ hab0 (by norm_num)).2 hab1
+    nlinarith
+  have hprod_rad : 0 ≤ (1 - a ^ 2) * (1 - b ^ 2) :=
+    mul_nonneg ha_rad hb_rad
+  have hright_nonneg :
+      0 ≤ Real.sqrt ((1 - a ^ 2) * (1 - b ^ 2)) + a * b := by
+    exact add_nonneg (Real.sqrt_nonneg _) (mul_nonneg ha0 hb0)
+  have hsq :
+      (Real.sqrt (1 - (a + b) ^ 2)) ^ 2 ≤
+        (Real.sqrt ((1 - a ^ 2) * (1 - b ^ 2)) + a * b) ^ 2 := by
+    rw [Real.sq_sqrt hab_rad]
+    nlinarith [Real.sq_sqrt hprod_rad, mul_nonneg ha0 hb0,
+      Real.sqrt_nonneg ((1 - a ^ 2) * (1 - b ^ 2))]
+  exact (sq_le_sq₀ (Real.sqrt_nonneg _) hright_nonneg).1 hsq
+
+/--
+Endpoint-minimum scalar inequality used in the opposite-horizontal-side case of
+Lemma `lem:wide-strip-obtuse-triple`.
+-/
+lemma wideStrip_sqrt_sum_lower_of_add_le
+    {a b w : ℝ}
+    (ha0 : 0 ≤ a) (hb0 : 0 ≤ b) (habw : a + b ≤ w) (hw1 : w < 1) :
+    1 + Real.sqrt (1 - w ^ 2) ≤
+      Real.sqrt (1 - a ^ 2) + Real.sqrt (1 - b ^ 2) := by
+  have hw0 : 0 ≤ w := by linarith
+  have hab0 : 0 ≤ a + b := by linarith
+  have hab1 : a + b ≤ 1 := by linarith
+  have ha_lt_one : a < 1 := by linarith
+  have hb_lt_one : b < 1 := by linarith
+  have ha_rad : 0 ≤ 1 - a ^ 2 := one_sub_sq_nonneg_of_width_lt_one ha0 ha_lt_one
+  have hb_rad : 0 ≤ 1 - b ^ 2 := one_sub_sq_nonneg_of_width_lt_one hb0 hb_lt_one
+  have hw_rad : 0 ≤ 1 - w ^ 2 := one_sub_sq_nonneg_of_width_lt_one hw0 hw1
+  have hw_le_sum_rad : 1 - w ^ 2 ≤ 1 - (a + b) ^ 2 := by
+    have hsq : (a + b) ^ 2 ≤ w ^ 2 :=
+      (sq_le_sq₀ hab0 hw0).2 habw
+    nlinarith
+  have hsqrt_w_le_sum :
+      Real.sqrt (1 - w ^ 2) ≤ Real.sqrt (1 - (a + b) ^ 2) :=
+    Real.sqrt_le_sqrt hw_le_sum_rad
+  have hcos :
+      Real.sqrt (1 - w ^ 2) ≤
+        Real.sqrt ((1 - a ^ 2) * (1 - b ^ 2)) + a * b :=
+    le_trans hsqrt_w_le_sum
+      (sqrt_one_sub_add_sq_le_sqrt_mul_add_mul ha0 hb0 hab1)
+  have hsum_square : a ^ 2 + b ^ 2 + 2 * a * b ≤ w ^ 2 := by
+    have hsq : (a + b) ^ 2 ≤ w ^ 2 :=
+      (sq_le_sq₀ hab0 hw0).2 habw
+    nlinarith
+  have hprod_sqrt :
+      Real.sqrt ((1 - a ^ 2) * (1 - b ^ 2)) =
+        Real.sqrt (1 - a ^ 2) * Real.sqrt (1 - b ^ 2) := by
+    rw [Real.sqrt_mul ha_rad]
+  rw [hprod_sqrt] at hcos
+  have htarget_nonneg : 0 ≤ 1 + Real.sqrt (1 - w ^ 2) := by positivity
+  have hsum_nonneg :
+      0 ≤ Real.sqrt (1 - a ^ 2) + Real.sqrt (1 - b ^ 2) := by positivity
+  have hsq :
+      (1 + Real.sqrt (1 - w ^ 2)) ^ 2 ≤
+        (Real.sqrt (1 - a ^ 2) + Real.sqrt (1 - b ^ 2)) ^ 2 := by
+    rw [add_sq, add_sq, Real.sq_sqrt hw_rad, Real.sq_sqrt ha_rad, Real.sq_sqrt hb_rad]
+    nlinarith
+  exact (sq_le_sq₀ htarget_nonneg hsum_nonneg).1 hsq
+
+private lemma sqrt_one_sub_sq_le_of_sq_add_ge_one
+    {a P : ℝ}
+    (hP0 : 0 ≤ P) (hdist : 1 ≤ a ^ 2 + P ^ 2) :
+    Real.sqrt (1 - a ^ 2) ≤ P := by
+  rw [Real.sqrt_le_left hP0]
+  nlinarith
+
+/--
+Scalar branch of Lemma `lem:wide-strip-obtuse-triple` where the two horizontal
+offsets from the obtuse vertex have opposite signs.
+-/
+lemma wideStrip_oppositeHorizontalSide_scalar
+    {a b P Q w : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (ha0 : 0 ≤ a) (hb0 : 0 ≤ b) (hP0 : 0 ≤ P) (hQ0 : 0 ≤ Q)
+    (habw : a + b ≤ w)
+    (hPdist : 1 ≤ a ^ 2 + P ^ 2)
+    (hQdist : 1 ≤ b ^ 2 + Q ^ 2) :
+    1 / w ≤ P + Q := by
+  have hP_lower : Real.sqrt (1 - a ^ 2) ≤ P :=
+    sqrt_one_sub_sq_le_of_sq_add_ge_one hP0 hPdist
+  have hQ_lower : Real.sqrt (1 - b ^ 2) ≤ Q :=
+    sqrt_one_sub_sq_le_of_sq_add_ge_one hQ0 hQdist
+  have hsqrt_sum :
+      1 + Real.sqrt (1 - w ^ 2) ≤
+        Real.sqrt (1 - a ^ 2) + Real.sqrt (1 - b ^ 2) :=
+    wideStrip_sqrt_sum_lower_of_add_le ha0 hb0 habw hw1
+  have hinv : 1 / w ≤ 1 + Real.sqrt (1 - w ^ 2) :=
+    wideStrip_inv_le_one_add_sqrt hw hw1
+  linarith
+
 private lemma dotAt_nonneg_of_sqDistance_bounds
     {p q r : Point}
     (hpq : 1 ≤ sqDistance p q)

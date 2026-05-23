@@ -31,7 +31,8 @@ as an axiom.  The same is true for Theorem
 short-offset and offset square chord lemmas are checked; the chord-geometry
 statements themselves are not yet formalized.  Lean also has coordinate span
 helpers and the first scalar ingredients for Lemma
-`lem:wide-strip-obtuse-triple`.
+`lem:wide-strip-obtuse-triple`, including the scalar branch where the two
+horizontal offsets from the obtuse vertex have opposite signs.
 
 ## Checked Ingredients
 
@@ -83,6 +84,10 @@ helpers and the first scalar ingredients for Lemma
   `SquareFacts.ElementaryObstructions.wideStrip_inv_le_one_add_sqrt`, and
   `SquareFacts.ElementaryObstructions.wideStrip_sameVerticalSide_scalar_contradiction`:
   checked scalar ingredients for Lemma `lem:wide-strip-obtuse-triple`.
+- `SquareFacts.ElementaryObstructions.wideStrip_sqrt_sum_lower_of_add_le` and
+  `SquareFacts.ElementaryObstructions.wideStrip_oppositeHorizontalSide_scalar`:
+  checked endpoint-minimum inequality and the opposite-horizontal-side scalar
+  branch in the proof of Lemma `lem:wide-strip-obtuse-triple`.
 - `SquareFacts.Sharpness`: integer-grid sharpness construction.
 
 ## Follow-Up Tasks
@@ -101,7 +106,8 @@ helpers and the first scalar ingredients for Lemma
    that input.  The next chord target is to encode line sections of a rotated
    square and connect them to the checked scalar chord inequalities.  The next
    wide-strip target is to lift the checked scalar cases to a coordinate
-   statement about three points with bounded horizontal and vertical span.
+   statement about three points with bounded horizontal and vertical span, and
+   to add the remaining same-sign horizontal-offset scalar branches.
 
 ## Computational Atlas Tasks
 
