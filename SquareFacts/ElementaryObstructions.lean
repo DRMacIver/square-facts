@@ -126,6 +126,77 @@ theorem triangleArea_sq_ge_diagonal_term_of_obtuse_at
     R * (4 - R) / 16 ≤ (u * v - d ^ 2) / 4 := by nlinarith
     _ = triangleArea p q r ^ 2 := harea_eq.symm
 
+private lemma sinCos_mul_le_half_of_ordered_circle
+    {c s : ℝ}
+    (_hs0 : 0 ≤ s) (_hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1) :
+    s * c ≤ (1 : ℝ) / 2 := by
+  have hsq : 0 ≤ (c - s) ^ 2 := sq_nonneg _
+  nlinarith
+
+/--
+Algebraic inequality used by Lemma `lem:short-offset-square-chord` in
+`doc/chapters/nmax_two_obstructions.tex`.
+-/
+lemma shortOffsetSquareChord_algebra
+    {c s : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (Real.sqrt 2 - 1) / 2 ≤ (c + s) / 2 - s * c := by
+  have hc0 : 0 ≤ c := le_trans hs0 hsc
+  have hsc_nonneg : 0 ≤ s * c := mul_nonneg hs0 hc0
+  set u : ℝ := c + s
+  have hu_nonneg : 0 ≤ u := by
+    simp [u]
+    linarith
+  have hsqrt2_nonneg : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+  have hsqrt2_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) :=
+    Real.sq_sqrt (by norm_num)
+  have hu_sq_ge_one : (1 : ℝ) ^ 2 ≤ u ^ 2 := by
+    rw [show u = c + s by rfl]
+    nlinarith
+  have hu_ge_one : 1 ≤ u :=
+    (sq_le_sq₀ (by norm_num) hu_nonneg).1 hu_sq_ge_one
+  have hu_sq_le_two : u ^ 2 ≤ (Real.sqrt 2) ^ 2 := by
+    rw [show u = c + s by rfl, hsqrt2_sq]
+    have hsq : 0 ≤ (c - s) ^ 2 := sq_nonneg _
+    nlinarith
+  have hu_le_sqrt2 : u ≤ Real.sqrt 2 :=
+    (sq_le_sq₀ hu_nonneg hsqrt2_nonneg).1 hu_sq_le_two
+  have hfactor :
+      2 + u - u ^ 2 - Real.sqrt 2 =
+        (Real.sqrt 2 - u) * (u + Real.sqrt 2 - 1) := by
+    nlinarith
+  have hprod_nonneg :
+      0 ≤ (Real.sqrt 2 - u) * (u + Real.sqrt 2 - 1) := by
+    exact mul_nonneg (by linarith) (by nlinarith)
+  have hsqrt_le : Real.sqrt 2 ≤ 2 + u - u ^ 2 := by
+    nlinarith
+  rw [show u = c + s by rfl] at hsqrt_le
+  nlinarith
+
+/--
+Algebraic inequality used by Lemma `lem:offset-square-chord` in
+`doc/chapters/nmax_two_obstructions.tex`.
+-/
+lemma offsetSquareChord_algebra
+    {c s : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1) :
+    Real.sqrt 2 * (s * c) ≤ (c + s) / 2 := by
+  have hc0 : 0 ≤ c := le_trans hs0 hsc
+  have hsc_nonneg : 0 ≤ s * c := mul_nonneg hs0 hc0
+  have hsc_half : s * c ≤ (1 : ℝ) / 2 :=
+    sinCos_mul_le_half_of_ordered_circle hs0 hsc hcircle
+  have hleft_nonneg : 0 ≤ Real.sqrt 2 * (s * c) :=
+    mul_nonneg (Real.sqrt_nonneg 2) hsc_nonneg
+  have hright_nonneg : 0 ≤ (c + s) / 2 := by nlinarith
+  have hsqrt2_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) :=
+    Real.sq_sqrt (by norm_num)
+  have hsquares :
+      (Real.sqrt 2 * (s * c)) ^ 2 ≤ ((c + s) / 2) ^ 2 := by
+    have hfactor_nonneg : 0 ≤ (1 - 2 * (s * c)) * (4 * (s * c) + 1) := by
+      exact mul_nonneg (by nlinarith) (by nlinarith)
+    nlinarith
+  exact (sq_le_sq₀ hleft_nonneg hright_nonneg).1 hsquares
+
 private lemma dotAt_nonneg_of_sqDistance_bounds
     {p q r : Point}
     (hpq : 1 ≤ sqDistance p q)

@@ -27,7 +27,9 @@ explicit determinant-area form.  The proof of Theorem
 input, with that input represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
 `thm:area-diameter-three-square` and Theorem
-`thm:three-square-area-diagonal`.
+`thm:three-square-area-diagonal`.  The scalar inequalities used inside the
+short-offset and offset square chord lemmas are checked; the chord-geometry
+statements themselves are not yet formalized.
 
 ## Checked Ingredients
 
@@ -67,6 +69,10 @@ as an axiom.  The same is true for Theorem
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea`:
   checked squared-coordinate reduction of Theorem
   `thm:three-square-area-diagonal` to the quoted center-area input.
+- `SquareFacts.ElementaryObstructions.shortOffsetSquareChord_algebra` and
+  `SquareFacts.ElementaryObstructions.offsetSquareChord_algebra`: checked
+  scalar inequalities used in Lemmas `lem:short-offset-square-chord` and
+  `lem:offset-square-chord`.
 - `SquareFacts.Sharpness`: integer-grid sharpness construction.
 
 ## Follow-Up Tasks
@@ -82,7 +88,8 @@ as an axiom.  The same is true for Theorem
    proof or cited theorem replacement for the quoted center-area Lemma
    `lem:center-area`; the first three-center obstruction and the area-diameter
    and diagonal-sensitive obstructions are already checked conditionally on
-   that input.
+   that input.  The next chord target is to encode line sections of a rotated
+   square and connect them to the checked scalar chord inequalities.
 
 ## Computational Atlas Tasks
 

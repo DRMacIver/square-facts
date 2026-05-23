@@ -44,7 +44,8 @@ See `TODO.md` for current follow-up tasks and verification commands.
   squared-distance bound, the determinant-area bound for triangles in
   rectangles, the coordinate non-obtuse criterion, and the checked reduction of
   the `1 x s`, area-diameter, and diagonal-sensitive obstructions to the
-  quoted center-area lemma.
+  quoted center-area lemma.  It also contains checked scalar inequalities used
+  by the short-offset and offset square chord lemmas.
 - `SquareFacts/Sharpness.lean` contains the checked integer-grid sharpness
   construction: the centers lie in the rectangle, the open interiors of the
   axis-parallel unit squares are pairwise disjoint, and the cardinality is
@@ -391,6 +392,8 @@ SquareFacts.ElementaryObstructions.triangleArea_le_rectangle
 SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea
 SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diameter_of_centerArea
 SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea
+SquareFacts.ElementaryObstructions.shortOffsetSquareChord_algebra
+SquareFacts.ElementaryObstructions.offsetSquareChord_algebra
 ```
 
 ## Continuation notes
@@ -407,4 +410,6 @@ reuse.
 3. Continue formalizing `doc/chapters/nmax_two_obstructions.tex`; the
    elementary coordinate estimates and the reduction of the `1 x s` obstruction
    and the area-diameter and diagonal-sensitive obstructions to the center-area
-   input are checked, while the quoted center-area lemma remains TeX-only.
+   input are checked.  The scalar inequalities used by the first two chord
+   lemmas are checked, while the full chord-geometry statements and the quoted
+   center-area lemma remain TeX-only.
