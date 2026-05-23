@@ -394,6 +394,53 @@ theorem no_three_openUnitSquare_centers_in_one_by_s_of_centerArea
     nlinarith
   exact not_lt_of_ge harea_low harea_lt
 
+/--
+The formal reduction behind Theorem `thm:area-diameter-three-square`: assuming
+the quoted center-area lemma, no three pairwise-disjoint rotated unit-square
+interiors can have centers in an `a × b` rectangle when `a * b < 1` and
+`a ^ 2 + b ^ 2 < 2`.
+-/
+theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diameter_of_centerArea
+    (hcenterArea : CenterAreaLemma)
+    {a b : ℝ} (ha0 : 0 ≤ a) (hb0 : 0 ≤ b)
+    (harea : a * b < 1) (hdiag : a ^ 2 + b ^ 2 < 2)
+    {A B C : Point} {cA sA cB sB cC sC : ℝ}
+    (hA : A ∈ RectangleScore.rectangle a b)
+    (hB : B ∈ RectangleScore.rectangle a b)
+    (hC : C ∈ RectangleScore.rectangle a b)
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    False := by
+  have hABge : 1 ≤ sqDistance A B := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleA hcircleB hAB
+  have hACge : 1 ≤ sqDistance A C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleA hcircleC hAC
+  have hBCge : 1 ≤ sqDistance B C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleB hcircleC hBC
+  have hABle := sqDistance_le_rectangle_diagonal ha0 hb0 hA hB
+  have hACle := sqDistance_le_rectangle_diagonal ha0 hb0 hA hC
+  have hBCle := sqDistance_le_rectangle_diagonal ha0 hb0 hB hC
+  have hABlt : sqDistance A B < 2 := lt_of_le_of_lt hABle hdiag
+  have hAClt : sqDistance A C < 2 := lt_of_le_of_lt hACle hdiag
+  have hBClt : sqDistance B C < 2 := lt_of_le_of_lt hBCle hdiag
+  have hnonobtuse : NonobtuseTriangle A B C :=
+    nonobtuse_of_sqDistance_ge_one_lt_two hABge hACge hBCge hABlt hAClt hBClt
+  have harea_low : (1 : ℝ) / 2 ≤ triangleArea A B C :=
+    hcenterArea hcircleA hcircleB hcircleC hAB hAC hBC hnonobtuse
+  have harea_high : triangleArea A B C ≤ a * b / 2 :=
+    triangleArea_le_rectangle (a := a) (b := b) (p := A) (q := B) (r := C)
+      ha0 hb0 hA hB hC
+  have harea_lt : triangleArea A B C < (1 : ℝ) / 2 := by
+    nlinarith
+  exact not_lt_of_ge harea_low harea_lt
+
 end ElementaryObstructions
 
 end SquareFacts

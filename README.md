@@ -388,6 +388,7 @@ SquareFacts.ElementaryObstructions.center_sq_distance_ge_one_of_disjoint_openUni
 SquareFacts.ElementaryObstructions.sqDistance_le_rectangle_diagonal
 SquareFacts.ElementaryObstructions.triangleArea_le_rectangle
 SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea
+SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diameter_of_centerArea
 ```
 
 ## Continuation notes
@@ -403,5 +404,5 @@ reuse.
    `SquareFacts/RotatedSquare.lean`.
 3. Continue formalizing `doc/chapters/nmax_two_obstructions.tex`; the
    elementary coordinate estimates and the reduction of the `1 x s` obstruction
-   to the center-area input are checked, while the quoted center-area lemma
-   remains TeX-only.
+   and area-diameter obstruction to the center-area input are checked, while the
+   quoted center-area lemma remains TeX-only.
