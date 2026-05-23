@@ -380,6 +380,42 @@ grid as the first concrete target.
     - Shifting the existing rectangular unavoidable-set certificates by the
       `sqrt(2)` safety margin gives no current `N_max` upper-bound
       improvement; the certified rectangles are too small after the margin.
+    - Current `S_max(a,a)` diagonal audit after importing all current
+      Friedman-survey Table 2 threshold rows below side 5 that are not already
+      covered by proved Kingbird entries (`s(11)`, `s(12)`, `s(13)`,
+      `s(17)`, `s(18)`, `s(19)`, `s(20)`, `s(21)`, and `s(22)`): the
+      `0.01` diagonal has 76 unresolved grid points, down from 96.  The new
+      Green threshold `s(17) >= (40 sqrt(2)+19)/17` closes
+      `4.25 <= a <= 4.44` at value `16`.  The remaining open diagonal bands
+      are `3.79..3.99` and `4.45..4.99`; they are upper-bound problems for
+      the square thresholds around `s(11)`, `s(12)`, `s(17)`, `s(18)`,
+      `s(19)`, `s(20)`, and `s(21)`, except where a stronger contained
+      witness would raise the lower side.
+      The current unresolved diagonal runs are:
+      `3.79..3.87` with bounds `10..12`, `3.88..3.99` with bounds `11..12`,
+      `4.45..4.49` with bounds `16..17`, `4.50..4.63` with bounds `16..18`,
+      `4.64..4.67` with bounds `16..19`, `4.68..4.71` with bounds `17..19`,
+      `4.72..4.79` with bounds `17..20`, `4.80..4.82` with bounds `17..21`,
+      `4.83..4.88` with bounds `18..21`, and `4.89..4.99` with bounds
+      `19..21`.
+      A targeted `S_max(3.80,3.80) <= 10` SAT/orientation probe on the
+      shrunken `2.80 x 2.80` center rectangle, grid `0.10`, did not certify
+      the upper bound.  It found a center-cell survivor at
+      `sat/survivors/19over5x19over5-n11-center2p80x2p80-grid0p10.json`.
+      A direct interval check of that survivor was still running after about
+      90 seconds and was stopped; a contained packing search from the survivor
+      also failed to find a valid 11-square witness at side `3.80` in 30
+      seconds, with best overlap about `0.067`.  This is a useful branch for
+      tighter SAT refinement or longer constructive search, but not atlas
+      evidence yet.
+      The analogous `S_max(3.79,3.79) <= 10` SAT/orientation probe found a
+      survivor at
+      `sat/survivors/379over100x379over100-n11-center2p79x2p79-grid0p10.json`;
+      a direct `check-cell-packing` retry with `100000` nodes, depth `80`, and
+      position branch weight `1` also stopped as `unknown`.
+      A dry-run subset mining pass over the current certified contained
+      witnesses plus the Kingbird `11`, `17`, `18b`, and `19` SVG packings
+      found no improving subset candidates.
 14. Improve the orientation-aware SAT cuts.  The optional
     `--orientation-cell-cuts` path can now certify that a center-feasible SAT
     cell model cannot be realized by actual rotated unit squares, but it is
