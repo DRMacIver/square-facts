@@ -123,6 +123,47 @@ noncomputable def sevenSquareLayeredRowsOffsets : Fin 3 → ℝ
   | 1 => -1
   | 2 => -(1 / 2)
 
+/-- Center each finite row in its square-axis coordinate. -/
+noncomputable def centeredLayeredRowsOffsets {r : ℕ} (q : Fin r → ℕ) :
+    Fin r → ℝ :=
+  fun j => -(((q j : ℝ) - 1) / 2)
+
+/-- Row lengths for the `6`-square entry of Corollary
+`cor:small-45-layered-squares`. -/
+def small45LayeredRowsSixLengths : Fin 3 → ℕ
+  | 0 => 1
+  | 1 => 3
+  | 2 => 2
+
+/-- Row lengths for the `10`-square entry of Corollary
+`cor:small-45-layered-squares`. -/
+def small45LayeredRowsTenLengths : Fin 4 → ℕ
+  | 0 => 1
+  | 1 => 3
+  | 2 => 4
+  | 3 => 2
+
+/-- Row lengths for the `21`-square entry of Corollary
+`cor:small-45-layered-squares`. -/
+def small45LayeredRowsTwentyOneLengths : Fin 6 → ℕ
+  | 0 => 1
+  | 1 => 3
+  | 2 => 5
+  | 3 => 6
+  | 4 => 4
+  | 5 => 2
+
+/-- Row lengths for the `28`-square entry of Corollary
+`cor:small-45-layered-squares`. -/
+def small45LayeredRowsTwentyEightLengths : Fin 7 → ℕ
+  | 0 => 1
+  | 1 => 3
+  | 2 => 5
+  | 3 => 7
+  | 4 => 6
+  | 5 => 4
+  | 6 => 2
+
 private lemma one_le_abs_natCast_sub_natCast_of_ne
     {m n : ℕ} (hmn : m ≠ n) :
     (1 : ℝ) ≤ |(m : ℝ) - (n : ℝ)| := by
@@ -678,6 +719,289 @@ theorem sevenSquareLayeredRows_swapped_openUnitSquares_construction :
   rw [hcard_sum]
   rw [Fin.sum_univ_three]
   norm_num [sevenSquareLayeredRowsLengths]
+
+theorem small45LayeredRowsSixCenter_mem_square :
+    ∀ i : Σ row : Fin 3, Fin (small45LayeredRowsSixLengths row),
+      layeredSquareAxisRowShiftedCenter small45LayeredRowsSixLengths
+          (centeredLayeredRowsOffsets small45LayeredRowsSixLengths)
+          (1 / Real.sqrt 2) (1 / Real.sqrt 2)
+          (-(5 / (2 * Real.sqrt 2))) 0 i ∈
+        RectangleScore.rectangle (5 / (2 * Real.sqrt 2)) (5 / (2 * Real.sqrt 2)) := by
+  intro i
+  have hsqrt_pos : 0 < Real.sqrt 2 := by positivity
+  have hsqrt_ne : Real.sqrt 2 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  rcases i with ⟨j, k⟩
+  fin_cases j <;> fin_cases k
+  all_goals
+    change _ ∈
+      RectangleScore.rectangle (5 / (2 * Real.sqrt 2)) (5 / (2 * Real.sqrt 2))
+    simp only [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter,
+      centeredLayeredRowsOffsets, small45LayeredRowsSixLengths,
+      RectangleScore.rectangle, Set.mem_prod, Set.mem_Icc, one_div]
+    norm_num
+    repeat' constructor
+    all_goals
+      try positivity
+      try
+        field_simp [hsqrt_ne]
+        nlinarith [hsqrt_sq, hsqrt_pos]
+
+theorem small45LayeredRowsSix_openUnitSquares_construction :
+    let c : ℝ := 1 / Real.sqrt 2
+    let side : ℝ := 5 / (2 * Real.sqrt 2)
+    (∀ i : Σ row : Fin 3, Fin (small45LayeredRowsSixLengths row),
+      layeredSquareAxisRowShiftedCenter small45LayeredRowsSixLengths
+          (centeredLayeredRowsOffsets small45LayeredRowsSixLengths)
+          c c (-side) 0 i ∈
+        RectangleScore.rectangle side side) ∧
+    c ^ 2 + c ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin 3, Fin (small45LayeredRowsSixLengths row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter small45LayeredRowsSixLengths
+              (centeredLayeredRowsOffsets small45LayeredRowsSixLengths)
+              c c (-side) 0 i) c c)
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter small45LayeredRowsSixLengths
+              (centeredLayeredRowsOffsets small45LayeredRowsSixLengths)
+              c c (-side) 0 j) c c)) ∧
+    Fintype.card (Σ row : Fin 3, Fin (small45LayeredRowsSixLengths row)) = 6 := by
+  intro c side
+  have hsqrt_pos : 0 < Real.sqrt 2 := by positivity
+  have hsqrt_ne : Real.sqrt 2 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  have hcircle : c ^ 2 + c ^ 2 = 1 := by
+    dsimp [c]
+    field_simp [hsqrt_ne]
+    nlinarith [hsqrt_sq]
+  have hbase :=
+    layeredSquareAxisRows_openUnitSquares_construction
+      small45LayeredRowsSixLengths
+      (centeredLayeredRowsOffsets small45LayeredRowsSixLengths)
+      (c := c) (s := c) (x0 := -side) (y0 := 0)
+      (W := side) (H := side) hcircle
+      small45LayeredRowsSixCenter_mem_square
+  rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
+  refine ⟨hmem, hunit, hdisj, ?_⟩
+  rw [hcard_sum, Fin.sum_univ_three]
+  norm_num [small45LayeredRowsSixLengths]
+
+theorem small45LayeredRowsTenCenter_mem_square :
+    ∀ i : Σ row : Fin 4, Fin (small45LayeredRowsTenLengths row),
+      layeredSquareAxisRowShiftedCenter small45LayeredRowsTenLengths
+          (centeredLayeredRowsOffsets small45LayeredRowsTenLengths)
+          (1 / Real.sqrt 2) (1 / Real.sqrt 2)
+          (-(7 / (2 * Real.sqrt 2))) 0 i ∈
+        RectangleScore.rectangle (7 / (2 * Real.sqrt 2)) (7 / (2 * Real.sqrt 2)) := by
+  intro i
+  have hsqrt_pos : 0 < Real.sqrt 2 := by positivity
+  have hsqrt_ne : Real.sqrt 2 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  rcases i with ⟨j, k⟩
+  fin_cases j <;> fin_cases k
+  all_goals
+    change _ ∈
+      RectangleScore.rectangle (7 / (2 * Real.sqrt 2)) (7 / (2 * Real.sqrt 2))
+    simp only [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter,
+      centeredLayeredRowsOffsets, small45LayeredRowsTenLengths,
+      RectangleScore.rectangle, Set.mem_prod, Set.mem_Icc, one_div]
+    norm_num
+    repeat' constructor
+    all_goals
+      try positivity
+      try
+        field_simp [hsqrt_ne]
+        nlinarith [hsqrt_sq, hsqrt_pos]
+
+theorem small45LayeredRowsTen_openUnitSquares_construction :
+    let c : ℝ := 1 / Real.sqrt 2
+    let side : ℝ := 7 / (2 * Real.sqrt 2)
+    (∀ i : Σ row : Fin 4, Fin (small45LayeredRowsTenLengths row),
+      layeredSquareAxisRowShiftedCenter small45LayeredRowsTenLengths
+          (centeredLayeredRowsOffsets small45LayeredRowsTenLengths)
+          c c (-side) 0 i ∈
+        RectangleScore.rectangle side side) ∧
+    c ^ 2 + c ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin 4, Fin (small45LayeredRowsTenLengths row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter small45LayeredRowsTenLengths
+              (centeredLayeredRowsOffsets small45LayeredRowsTenLengths)
+              c c (-side) 0 i) c c)
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter small45LayeredRowsTenLengths
+              (centeredLayeredRowsOffsets small45LayeredRowsTenLengths)
+              c c (-side) 0 j) c c)) ∧
+    Fintype.card (Σ row : Fin 4, Fin (small45LayeredRowsTenLengths row)) = 10 := by
+  intro c side
+  have hsqrt_pos : 0 < Real.sqrt 2 := by positivity
+  have hsqrt_ne : Real.sqrt 2 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  have hcircle : c ^ 2 + c ^ 2 = 1 := by
+    dsimp [c]
+    field_simp [hsqrt_ne]
+    nlinarith [hsqrt_sq]
+  have hbase :=
+    layeredSquareAxisRows_openUnitSquares_construction
+      small45LayeredRowsTenLengths
+      (centeredLayeredRowsOffsets small45LayeredRowsTenLengths)
+      (c := c) (s := c) (x0 := -side) (y0 := 0)
+      (W := side) (H := side) hcircle
+      small45LayeredRowsTenCenter_mem_square
+  rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
+  refine ⟨hmem, hunit, hdisj, ?_⟩
+  rw [hcard_sum, Fin.sum_univ_four]
+  norm_num [small45LayeredRowsTenLengths]
+
+theorem small45LayeredRowsTwentyOneCenter_mem_square :
+    ∀ i : Σ row : Fin 6, Fin (small45LayeredRowsTwentyOneLengths row),
+      layeredSquareAxisRowShiftedCenter small45LayeredRowsTwentyOneLengths
+          (centeredLayeredRowsOffsets small45LayeredRowsTwentyOneLengths)
+          (1 / Real.sqrt 2) (1 / Real.sqrt 2)
+          (-(11 / (2 * Real.sqrt 2))) 0 i ∈
+        RectangleScore.rectangle (11 / (2 * Real.sqrt 2)) (11 / (2 * Real.sqrt 2)) := by
+  intro i
+  have hsqrt_pos : 0 < Real.sqrt 2 := by positivity
+  have hsqrt_ne : Real.sqrt 2 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  rcases i with ⟨j, k⟩
+  fin_cases j <;> fin_cases k
+  all_goals
+    change _ ∈
+      RectangleScore.rectangle (11 / (2 * Real.sqrt 2)) (11 / (2 * Real.sqrt 2))
+    simp only [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter,
+      centeredLayeredRowsOffsets, small45LayeredRowsTwentyOneLengths,
+      RectangleScore.rectangle, Set.mem_prod, Set.mem_Icc, one_div]
+    norm_num
+    repeat' constructor
+    all_goals
+      try positivity
+      try
+        field_simp [hsqrt_ne]
+        nlinarith [hsqrt_sq, hsqrt_pos]
+
+theorem small45LayeredRowsTwentyOne_openUnitSquares_construction :
+    let c : ℝ := 1 / Real.sqrt 2
+    let side : ℝ := 11 / (2 * Real.sqrt 2)
+    (∀ i : Σ row : Fin 6, Fin (small45LayeredRowsTwentyOneLengths row),
+      layeredSquareAxisRowShiftedCenter small45LayeredRowsTwentyOneLengths
+          (centeredLayeredRowsOffsets small45LayeredRowsTwentyOneLengths)
+          c c (-side) 0 i ∈
+        RectangleScore.rectangle side side) ∧
+    c ^ 2 + c ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin 6, Fin (small45LayeredRowsTwentyOneLengths row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter small45LayeredRowsTwentyOneLengths
+              (centeredLayeredRowsOffsets small45LayeredRowsTwentyOneLengths)
+              c c (-side) 0 i) c c)
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter small45LayeredRowsTwentyOneLengths
+              (centeredLayeredRowsOffsets small45LayeredRowsTwentyOneLengths)
+              c c (-side) 0 j) c c)) ∧
+    Fintype.card (Σ row : Fin 6, Fin (small45LayeredRowsTwentyOneLengths row)) = 21 := by
+  intro c side
+  have hsqrt_pos : 0 < Real.sqrt 2 := by positivity
+  have hsqrt_ne : Real.sqrt 2 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  have hcircle : c ^ 2 + c ^ 2 = 1 := by
+    dsimp [c]
+    field_simp [hsqrt_ne]
+    nlinarith [hsqrt_sq]
+  have hbase :=
+    layeredSquareAxisRows_openUnitSquares_construction
+      small45LayeredRowsTwentyOneLengths
+      (centeredLayeredRowsOffsets small45LayeredRowsTwentyOneLengths)
+      (c := c) (s := c) (x0 := -side) (y0 := 0)
+      (W := side) (H := side) hcircle
+      small45LayeredRowsTwentyOneCenter_mem_square
+  rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
+  refine ⟨hmem, hunit, hdisj, ?_⟩
+  rw [hcard_sum]
+  simp [Fin.sum_univ_succ, small45LayeredRowsTwentyOneLengths]
+
+set_option maxHeartbeats 800000 in
+-- The largest `45`-degree table row has 28 finite cases, so the direct
+-- coordinate check needs a local heartbeat bump.
+theorem small45LayeredRowsTwentyEightCenter_mem_square :
+    ∀ i : Σ row : Fin 7, Fin (small45LayeredRowsTwentyEightLengths row),
+      layeredSquareAxisRowShiftedCenter small45LayeredRowsTwentyEightLengths
+          (centeredLayeredRowsOffsets small45LayeredRowsTwentyEightLengths)
+          (1 / Real.sqrt 2) (1 / Real.sqrt 2)
+          (-(13 / (2 * Real.sqrt 2))) 0 i ∈
+        RectangleScore.rectangle (13 / (2 * Real.sqrt 2)) (13 / (2 * Real.sqrt 2)) := by
+  intro i
+  have hsqrt_pos : 0 < Real.sqrt 2 := by positivity
+  have hsqrt_ne : Real.sqrt 2 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  rcases i with ⟨j, k⟩
+  fin_cases j <;> fin_cases k
+  all_goals
+    change _ ∈
+      RectangleScore.rectangle (13 / (2 * Real.sqrt 2)) (13 / (2 * Real.sqrt 2))
+    simp only [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter,
+      centeredLayeredRowsOffsets, small45LayeredRowsTwentyEightLengths,
+      RectangleScore.rectangle, Set.mem_prod, Set.mem_Icc, one_div]
+    norm_num
+    repeat' constructor
+    all_goals
+      try positivity
+      try
+        field_simp [hsqrt_ne]
+        nlinarith [hsqrt_sq, hsqrt_pos]
+
+theorem small45LayeredRowsTwentyEight_openUnitSquares_construction :
+    let c : ℝ := 1 / Real.sqrt 2
+    let side : ℝ := 13 / (2 * Real.sqrt 2)
+    (∀ i : Σ row : Fin 7, Fin (small45LayeredRowsTwentyEightLengths row),
+      layeredSquareAxisRowShiftedCenter small45LayeredRowsTwentyEightLengths
+          (centeredLayeredRowsOffsets small45LayeredRowsTwentyEightLengths)
+          c c (-side) 0 i ∈
+        RectangleScore.rectangle side side) ∧
+    c ^ 2 + c ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin 7, Fin (small45LayeredRowsTwentyEightLengths row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter small45LayeredRowsTwentyEightLengths
+              (centeredLayeredRowsOffsets small45LayeredRowsTwentyEightLengths)
+              c c (-side) 0 i) c c)
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter small45LayeredRowsTwentyEightLengths
+              (centeredLayeredRowsOffsets small45LayeredRowsTwentyEightLengths)
+              c c (-side) 0 j) c c)) ∧
+    Fintype.card (Σ row : Fin 7, Fin (small45LayeredRowsTwentyEightLengths row)) = 28 := by
+  intro c side
+  have hsqrt_pos : 0 < Real.sqrt 2 := by positivity
+  have hsqrt_ne : Real.sqrt 2 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  have hcircle : c ^ 2 + c ^ 2 = 1 := by
+    dsimp [c]
+    field_simp [hsqrt_ne]
+    nlinarith [hsqrt_sq]
+  have hbase :=
+    layeredSquareAxisRows_openUnitSquares_construction
+      small45LayeredRowsTwentyEightLengths
+      (centeredLayeredRowsOffsets small45LayeredRowsTwentyEightLengths)
+      (c := c) (s := c) (x0 := -side) (y0 := 0)
+      (W := side) (H := side) hcircle
+      small45LayeredRowsTwentyEightCenter_mem_square
+  rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
+  refine ⟨hmem, hunit, hdisj, ?_⟩
+  rw [hcard_sum]
+  simp [Fin.sum_univ_succ, small45LayeredRowsTwentyEightLengths]
 
 theorem alternating45Chain_card (n : ℕ) :
     Fintype.card (Fin n) = n := by

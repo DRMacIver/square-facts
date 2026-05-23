@@ -38,8 +38,8 @@ checked as an explicit three-square configuration.  In
 `doc/chapters/lattice_constructions.tex`, the diagonal chain, side-midpoint
 three-center seed, alternating `45`-degree chain, alternating-axis zigzag
 certificate, layered square-axis row certificate, the seven-square layered-row
-corollary, rectangular sheared grid, and full two-column odd-chain construction
-are also checked.
+corollary, small `45`-degree layered-square table, rectangular sheared grid,
+and full two-column odd-chain construction are also checked.
 
 ## Checked Ingredients
 
@@ -138,6 +138,15 @@ are also checked.
   the row profile `(2, 3, 2)`, offsets `(-1/2, -1, -1/2)`, explicit translated
   bounding rectangles `4/sqrt(5) x sqrt(5)` and `sqrt(5) x 4/sqrt(5)`, and
   cardinality `7`.
+- `SquareFacts.LatticeConstructions.small45LayeredRowsSix_openUnitSquares_construction`,
+  `SquareFacts.LatticeConstructions.small45LayeredRowsTen_openUnitSquares_construction`,
+  `SquareFacts.LatticeConstructions.small45LayeredRowsTwentyOne_openUnitSquares_construction`,
+  and
+  `SquareFacts.LatticeConstructions.small45LayeredRowsTwentyEight_openUnitSquares_construction`:
+  checked Corollary `cor:small-45-layered-squares`, with centered row profiles
+  `(1, 3, 2)`, `(1, 3, 4, 2)`, `(1, 3, 5, 6, 4, 2)`, and
+  `(1, 3, 5, 7, 6, 4, 2)` in square bounding boxes of side
+  `5/(2*sqrt(2))`, `7/(2*sqrt(2))`, `11/(2*sqrt(2))`, and `13/(2*sqrt(2))`.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
@@ -167,10 +176,10 @@ are also checked.
    square and connect them to the checked scalar chord inequalities.  The
    diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
-   certificate, the seven-square layered-row corollary, rectangular sheared
-   grid, and general two-column odd-chain construction are now checked.  The
-   small `45`-degree layered-square table remains a natural next construction
-   target.
+   certificate, the seven-square layered-row corollary, small `45`-degree
+   layered-square table, rectangular sheared grid, and general two-column
+   odd-chain construction are now checked.  The rational-offset layered-row
+   examples remain natural next construction targets.
 
 ## Computational Atlas Tasks
 

@@ -421,6 +421,10 @@ SquareFacts.LatticeConstructions.alternatingAxisZigzag_openUnitSquares_construct
 SquareFacts.LatticeConstructions.layeredSquareAxisRows_openUnitSquares_construction
 SquareFacts.LatticeConstructions.sevenSquareLayeredRows_openUnitSquares_construction
 SquareFacts.LatticeConstructions.sevenSquareLayeredRows_swapped_openUnitSquares_construction
+SquareFacts.LatticeConstructions.small45LayeredRowsSix_openUnitSquares_construction
+SquareFacts.LatticeConstructions.small45LayeredRowsTen_openUnitSquares_construction
+SquareFacts.LatticeConstructions.small45LayeredRowsTwentyOne_openUnitSquares_construction
+SquareFacts.LatticeConstructions.small45LayeredRowsTwentyEight_openUnitSquares_construction
 SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction
 SquareFacts.LatticeConstructions.twoColumnOddChain_openUnitSquares_construction
 ```
@@ -446,7 +450,7 @@ reuse.
    versions of the diagonal chain, side-midpoint three-center seed,
    alternating 45-degree chain, alternating-axis zigzag certificate,
    layered square-axis row certificate, the seven-square layered-row corollary
-   in both side orders, rectangular sheared grid, and general two-column
-   odd-chain construction.  The full chord-geometry statements, the remaining
-   specific layered-row span corollaries, and the quoted center-area lemma
-   remain TeX-only.
+   in both side orders, the small 45-degree layered-square table, rectangular
+   sheared grid, and general two-column odd-chain construction.  The full
+   chord-geometry statements, the remaining rational-offset layered-row
+   examples, and the quoted center-area lemma remain TeX-only.
