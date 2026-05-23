@@ -49,8 +49,8 @@ See `TODO.md` for current follow-up tasks and verification commands.
   scalar ingredients for the wide-strip obtuse-triple obstruction.
 - `SquareFacts/LatticeConstructions.lean` contains checked lower-bound
   constructions from the lattice-construction chapter, starting with the
-  diagonal chain, rectangular sheared grid, and full two-column odd-chain
-  family.
+  diagonal chain, side-midpoint three-center seed, rectangular sheared grid,
+  and full two-column odd-chain family.
 - `SquareFacts/Sharpness.lean` contains the checked integer-grid sharpness
   construction: the centers lie in the rectangle, the open interiors of the
   axis-parallel unit squares are pairwise disjoint, and the cardinality is
@@ -414,6 +414,7 @@ SquareFacts.ElementaryObstructions.wideStrip_obtuse_triangle_verticalSpan
 SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.ElementaryObstructions.wideStrip_three_openUnitSquares_construction
 SquareFacts.LatticeConstructions.diagonalChain_openUnitSquares_construction
+SquareFacts.LatticeConstructions.sideMidpointThree_openUnitSquares_construction
 SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction
 SquareFacts.LatticeConstructions.twoColumnOddChain_openUnitSquares_construction
 ```
@@ -436,7 +437,7 @@ reuse.
    two-column construction used for the construction half of the wide-strip
    sheared threshold is also checked.  The scalar inequalities used by the
    first two chord lemmas are checked.  The construction chapter now has checked
-   versions of the diagonal chain, rectangular sheared grid, and general
-   two-column odd-chain construction.  The full chord-geometry statements,
-   alternating-chain constructions, and the quoted center-area lemma remain
-   TeX-only.
+   versions of the diagonal chain, side-midpoint three-center seed, rectangular
+   sheared grid, and general two-column odd-chain construction.  The full
+   chord-geometry statements, alternating-chain constructions, and the quoted
+   center-area lemma remain TeX-only.

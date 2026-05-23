@@ -35,9 +35,9 @@ in Theorem `thm:wide-three-square-sheared-threshold`, again with
 `lem:center-area` represented as an explicit hypothesis.  The `r = 1`
 two-column construction used for the construction half of that theorem is
 checked as an explicit three-square configuration.  In
-`doc/chapters/lattice_constructions.tex`, the diagonal chain, rectangular
-sheared grid, and full two-column odd-chain construction are also checked as
-finite indexed families.
+`doc/chapters/lattice_constructions.tex`, the diagonal chain, side-midpoint
+three-center seed, rectangular sheared grid, and full two-column odd-chain
+construction are also checked.
 
 ## Checked Ingredients
 
@@ -112,6 +112,9 @@ finite indexed families.
   checked the diagonal-chain construction from the start of
   `doc/chapters/lattice_constructions.tex`, in the finite form that gives
   `n + 1` centers whenever `n` is at most the diagonal length.
+- `SquareFacts.LatticeConstructions.sideMidpointThree_openUnitSquares_construction`:
+  checked the side-midpoint three-center seed construction from
+  `doc/chapters/lattice_constructions.tex`.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
@@ -139,9 +142,9 @@ finite indexed families.
    input.  The `r = 1` construction half of the wide-strip threshold is also
    checked.  The next chord target is to encode line sections of a rotated
    square and connect them to the checked scalar chord inequalities.  The
-   diagonal chain, rectangular sheared grid, and general two-column odd-chain
-   construction are now checked.  The alternating `45`-degree chain remains a
-   natural next construction target.
+   diagonal chain, side-midpoint three-center seed, rectangular sheared grid,
+   and general two-column odd-chain construction are now checked.  The
+   alternating `45`-degree chain remains a natural next construction target.
 
 ## Computational Atlas Tasks
 

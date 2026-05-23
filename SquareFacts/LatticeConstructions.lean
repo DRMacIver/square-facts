@@ -258,6 +258,101 @@ theorem diagonalChain_openUnitSquares_construction
     diagonalChain_card n⟩
 
 /--
+The side-midpoint three-center construction from the beginning of
+`doc/chapters/lattice_constructions.tex`.
+
+The centers are `(0, h / 2)`, `(r, 0)`, and `(r, h)`, all using a common
+45-degree side direction.
+-/
+theorem sideMidpointThree_openUnitSquares_construction
+    {r h : ℝ} (hr0 : 0 ≤ r)
+    (hh : Real.sqrt 2 ≤ h) (hsum : Real.sqrt 2 ≤ r + h / 2) :
+    let d : ℝ := Real.sqrt 2 / 2
+    (((0, h / 2) : Point) ∈ RectangleScore.rectangle r h) ∧
+    (((r, 0) : Point) ∈ RectangleScore.rectangle r h) ∧
+    (((r, h) : Point) ∈ RectangleScore.rectangle r h) ∧
+    d ^ 2 + d ^ 2 = 1 ∧
+    Disjoint (openUnitSquare ((0, h / 2) : Point) d d)
+      (openUnitSquare ((r, 0) : Point) d d) ∧
+    Disjoint (openUnitSquare ((0, h / 2) : Point) d d)
+      (openUnitSquare ((r, h) : Point) d d) ∧
+    Disjoint (openUnitSquare ((r, 0) : Point) d d)
+      (openUnitSquare ((r, h) : Point) d d) := by
+  intro d
+  have hsqrt_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  have hh0 : 0 ≤ h := le_trans (by positivity) hh
+  have hd_nonneg : 0 ≤ d := by
+    dsimp [d]
+    positivity
+  have hd_unit : d ^ 2 + d ^ 2 = 1 := by
+    dsimp [d]
+    nlinarith
+  have hsqrtd : Real.sqrt 2 * d = 1 := by
+    dsimp [d]
+    nlinarith
+  have hhalf_nonneg : 0 ≤ h / 2 := by positivity
+  have hhalf_le : h / 2 ≤ h := by nlinarith [hh0]
+  have hA : ((0, h / 2) : Point) ∈ RectangleScore.rectangle r h := by
+    change (0 : ℝ) ∈ Set.Icc (0 : ℝ) r ∧ (h / 2 : ℝ) ∈ Set.Icc (0 : ℝ) h
+    exact ⟨⟨by norm_num, hr0⟩, ⟨hhalf_nonneg, hhalf_le⟩⟩
+  have hB : ((r, 0) : Point) ∈ RectangleScore.rectangle r h := by
+    change r ∈ Set.Icc (0 : ℝ) r ∧ (0 : ℝ) ∈ Set.Icc (0 : ℝ) h
+    exact ⟨⟨hr0, le_rfl⟩, ⟨by norm_num, hh0⟩⟩
+  have hC : ((r, h) : Point) ∈ RectangleScore.rectangle r h := by
+    change r ∈ Set.Icc (0 : ℝ) r ∧ h ∈ Set.Icc (0 : ℝ) h
+    exact ⟨⟨hr0, le_rfl⟩, ⟨hh0, le_rfl⟩⟩
+  have hsep_AB :
+      1 ≤ |-(((r, 0) : Point).1 - ((0, h / 2) : Point).1) * d
+          + (((r, 0) : Point).2 - ((0, h / 2) : Point).2) * d| := by
+    have hproj :
+        -(((r, 0) : Point).1 - ((0, h / 2) : Point).1) * d
+            + (((r, 0) : Point).2 - ((0, h / 2) : Point).2) * d =
+          -((r + h / 2) * d) := by
+      ring
+    rw [hproj, abs_neg]
+    calc
+      1 = Real.sqrt 2 * d := hsqrtd.symm
+      _ ≤ (r + h / 2) * d := mul_le_mul_of_nonneg_right hsum hd_nonneg
+      _ ≤ |(r + h / 2) * d| := le_abs_self _
+  have hsep_AC :
+      1 ≤ |(((r, h) : Point).1 - ((0, h / 2) : Point).1) * d
+          + (((r, h) : Point).2 - ((0, h / 2) : Point).2) * d| := by
+    have hproj :
+        (((r, h) : Point).1 - ((0, h / 2) : Point).1) * d
+            + (((r, h) : Point).2 - ((0, h / 2) : Point).2) * d =
+          (r + h / 2) * d := by
+      ring
+    rw [hproj]
+    calc
+      1 = Real.sqrt 2 * d := hsqrtd.symm
+      _ ≤ (r + h / 2) * d := mul_le_mul_of_nonneg_right hsum hd_nonneg
+      _ ≤ |(r + h / 2) * d| := le_abs_self _
+  have hsep_BC :
+      1 ≤ |(((r, h) : Point).1 - ((r, 0) : Point).1) * d
+          + (((r, h) : Point).2 - ((r, 0) : Point).2) * d| := by
+    have hproj :
+        (((r, h) : Point).1 - ((r, 0) : Point).1) * d
+            + (((r, h) : Point).2 - ((r, 0) : Point).2) * d =
+          h * d := by
+      ring
+    rw [hproj]
+    calc
+      1 = Real.sqrt 2 * d := hsqrtd.symm
+      _ ≤ h * d := mul_le_mul_of_nonneg_right hh hd_nonneg
+      _ ≤ |h * d| := le_abs_self _
+  exact ⟨hA, hB, hC, hd_unit,
+    disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+      (p := ((0, h / 2) : Point)) (q := ((r, 0) : Point))
+      (c := d) (s := d) hsep_AB,
+    disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+      (p := ((0, h / 2) : Point)) (q := ((r, h) : Point))
+      (c := d) (s := d) hsep_AC,
+    disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+      (p := ((r, 0) : Point)) (q := ((r, h) : Point))
+      (c := d) (s := d) hsep_BC⟩
+
+/--
 Centers for Proposition `prop:rectangular-sheared-grid`, with `R + 1` rows and
 `Q + 1` columns.  This is the TeX construction with `r = R + 1` and
 `q = Q + 1`.
