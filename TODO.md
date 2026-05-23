@@ -226,6 +226,14 @@ grid as the first concrete target.
       gap `4`.  Broader LP sweeps over many profiles were too slow; keep future
       layered-row LP mining targeted at specific gap islands and then
       exactify the resulting offsets.
+    - Further targeted common-orientation layered-row LP probes did not find
+      new exact candidates in three max-gap islands: five- and six-row
+      21-center profiles for `3.32 x 4.79` through direction cap `p<=80`/`60`;
+      five- and six-row 26-center profiles for `4.20 x 4.77` through
+      `p<=80`; and six- and seven-row 31-center profiles for `4.92 x 4.92`
+      through `p<=60`.  These checks only rule out the tested layered-row
+      profile classes, not arbitrary constructions, but they suggest the next
+      useful lower-bound work should use a different pattern family.
     - Optimizing the axis-aligned boundary-margin construction by choosing, at
       each corner, which incident side may use the unit collar gives no current
       improvement over the existing staggered count `2 floor(a) + 2 floor(b)`.
