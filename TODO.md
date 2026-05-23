@@ -422,6 +422,24 @@ grid as the first concrete target.
     current-atlas seed `202605235` sample fired in 3/5 trials, adding rotated
     clauses for `4.98 x 0.38`, `0.36 x 4.96`, and `1.79 x 0.82`; these again
     changed the CEGAR path without changing any final SAT status.
+    The smallest-height `a < 1` frontier after the wide sheared strip update is
+    a sequence of four-square gaps just below the alternating-axis zigzag lower
+    thresholds.  A `0.05`-grid SAT/CEGAR run with orientation-cell cuts and
+    `--orientation-cell-position-branch-weight 1` proves `N_max <= 3` for
+    `0.66 x 2.26`, `0.65 x 2.29`, `0.64 x 2.32`, `0.63 x 2.35`,
+    `0.60 x 2.43`, `0.59 x 2.46`, `0.58 x 2.49`, `0.57 x 2.52`,
+    `0.56 x 2.54`, and `0.56 x 2.55`; the corresponding certificates are
+    committed under `sat/certificates/`.  These runs all have the same broad
+    shape: center-only CEGAR leaves alternating edge-to-edge four-cell zigzags,
+    ordered-chain cuts remove the vertically too-short variants, and a small
+    number of orientation-cell cuts removes the remaining nearly tight zigzags.
+    This is probably not ten isolated facts.  The likely missing theorem is a
+    four-square orientation-compatibility sharpening of the middle-line chord
+    strip obstruction, strong enough to cover the small interval between the
+    current upper bound
+    `sqrt(1-w^2)+2(sqrt(2)-w)` and the best alternating-axis lower threshold.
+    After importing these certificates, the next smallest-height unresolved
+    `a < 1` row is `0.55 x 2.57`.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT
