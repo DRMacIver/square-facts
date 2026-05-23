@@ -1,0 +1,43 @@
+{
+  "a": 3.88,
+  "b": 2.67,
+  "n": 7,
+  "source": "explore_s_packings subset mine; kind=s; source=Kingbird square-11 SVG imported as contained witness; side=3.877083590022814;tighten_input=s_witnesses/candidates/contained-3p88x3p88-n11-kingbird.json;tighten:mode=ContainedSquares,objective=Area,seconds=120.000,iterations=128992002,grid=(3.880000,3.880000); subset_source=contained-3p88x3p88-n11-kingbird-open-s79.cert.json",
+  "squares": [
+    {
+      "x": 0.5003989610860851,
+      "y": 2.1676820049117502,
+      "theta": 0.0
+    },
+    {
+      "x": 2.3788647072298574,
+      "y": 2.1676820049117502,
+      "theta": 0.0
+    },
+    {
+      "x": 3.379601038913915,
+      "y": 2.1676820049117502,
+      "theta": 0.0
+    },
+    {
+      "x": 3.379601038913915,
+      "y": 1.1668989122668265,
+      "theta": 0.0
+    },
+    {
+      "x": 1.4536585338141406,
+      "y": 1.394823362521744,
+      "theta": 0.701307105546142
+    },
+    {
+      "x": 0.7051577904261312,
+      "y": 0.7300822181902578,
+      "theta": 0.701307105546142
+    },
+    {
+      "x": 2.1901671651573302,
+      "y": 0.7069261649500087,
+      "theta": 0.701307105546142
+    }
+  ]
+}

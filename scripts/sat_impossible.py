@@ -480,6 +480,17 @@ def parse_fraction(text: str, name: str) -> Fraction:
     return value
 
 
+def parse_fraction_pair(text: str, name: str) -> tuple[Fraction, Fraction]:
+    separator = "," if "," in text else "x"
+    parts = text.split(separator)
+    if len(parts) != 2:
+        raise SystemExit(f"{name} must be formatted as a,b or axb")
+    return (
+        parse_fraction(parts[0].strip(), name),
+        parse_fraction(parts[1].strip(), name),
+    )
+
+
 def ceil_div(numerator: int, denominator: int) -> int:
     return -(-numerator // denominator)
 
@@ -1626,16 +1637,20 @@ def orientation_side_zigzag_groups(
 
 def check_orientation_payload_feasibility(
     payload: list[dict[str, object]],
+    container: dict[str, object] | None,
     checker: str,
     max_nodes: int,
     max_depth: int,
     position_branch_weight: float,
     progress: Callable[[], None] | None = None,
 ) -> OrientationCellCheck:
+    checker_payload: dict[str, object] = {"selected_cells": payload}
+    if container is not None:
+        checker_payload["container"] = container
     with tempfile.NamedTemporaryFile(
         "w", suffix=".json", prefix="orientation-boxes-", delete=False
     ) as file:
-        json.dump({"selected_cells": payload}, file)
+        json.dump(checker_payload, file)
         file.write("\n")
         temp_path = Path(file.name)
 
@@ -1720,6 +1735,7 @@ def check_orientation_cell_feasibility(
     selected: list[int],
     cells: list[Cell],
     denominator: int,
+    container: dict[str, object] | None,
     checker: str,
     max_nodes: int,
     max_depth: int,
@@ -1731,7 +1747,11 @@ def check_orientation_cell_feasibility(
     if max_depth < 0:
         raise SystemExit("--orientation-cell-max-depth must be nonnegative")
 
-    payload = {"selected_cells": model_payload(selected, cells, denominator)}
+    payload: dict[str, object] = {
+        "selected_cells": model_payload(selected, cells, denominator)
+    }
+    if container is not None:
+        payload["container"] = container
     with tempfile.NamedTemporaryFile(
         "w", suffix=".json", prefix="orientation-cells-", delete=False
     ) as file:
@@ -2688,6 +2708,22 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         raise SystemExit("--n must be positive")
     if grid * grid * 2 >= 1:
         raise SystemExit("--grid must be less than sqrt(1/2), so one cell cannot hold two centers")
+    orientation_container: dict[str, object] | None = None
+    if args.orientation_container is not None:
+        container_a, container_b = parse_fraction_pair(
+            args.orientation_container, "--orientation-container"
+        )
+        offset_x, offset_y = parse_fraction_pair(
+            args.orientation_container_offset, "--orientation-container-offset"
+        )
+        if container_a <= 0 or container_b <= 0:
+            raise SystemExit("--orientation-container sides must be positive")
+        orientation_container = {
+            "a": str(container_a),
+            "b": str(container_b),
+            "x_offset": str(offset_x),
+            "y_offset": str(offset_y),
+        }
 
     denominator = lcm([a.denominator, b.denominator, grid.denominator])
     a_units = fraction_to_units(a, denominator)
@@ -2741,6 +2777,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "orientation_cell_max_nodes": args.orientation_cell_max_nodes,
             "orientation_cell_max_depth": args.orientation_cell_max_depth,
             "orientation_cell_position_branch_weight": args.orientation_cell_position_branch_weight,
+            "orientation_container": orientation_container,
             "orientation_side_zigzag_cuts": args.orientation_side_zigzag_cuts,
             "orientation_side_zigzag_x_pad": args.orientation_side_zigzag_x_pad,
             "orientation_side_zigzag_y_pad": args.orientation_side_zigzag_y_pad,
@@ -3002,6 +3039,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         selected,
                         cells,
                         denominator,
+                        orientation_container,
                         args.orientation_checker,
                         args.orientation_cell_max_nodes,
                         args.orientation_cell_max_depth,
@@ -3038,6 +3076,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                                 box_groups, box_payload = box_data
                                 box_check = check_orientation_payload_feasibility(
                                     box_payload,
+                                    orientation_container,
                                     args.orientation_checker,
                                     args.orientation_box_max_nodes,
                                     args.orientation_box_max_depth,
@@ -3080,6 +3119,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                                 side_groups, side_payload = side_data
                                 side_check = check_orientation_payload_feasibility(
                                     side_payload,
+                                    orientation_container,
                                     args.orientation_checker,
                                     args.orientation_box_max_nodes,
                                     args.orientation_box_max_depth,
@@ -3354,6 +3394,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "orientation_cell_max_depth": args.orientation_cell_max_depth,
             "orientation_cell_position_branch_weight": args.orientation_cell_position_branch_weight,
             "orientation_cell_translate_cuts": args.orientation_cell_translate_cuts,
+            "orientation_container": orientation_container,
             "orientation_box_cuts": args.orientation_box_cuts,
             "orientation_box_max_nodes": args.orientation_box_max_nodes,
             "orientation_box_max_depth": args.orientation_box_max_depth,
@@ -3558,13 +3599,25 @@ def slug_value(value: object) -> str:
 def classified_result_path(
     result: dict[str, object],
     certificate_dir: Path,
+    s_certificate_dir: Path,
     survivor_dir: Path,
 ) -> Path:
-    filename = (
-        f"{slug_value(result['a'])}x{slug_value(result['b'])}"
-        f"-n{int(result['n'])}-grid{slug_value(result['grid'])}.json"
-    )
     status = result.get("status")
+    orientation_container = result.get("orientation_container")
+    if isinstance(orientation_container, dict):
+        container_a = orientation_container.get("a")
+        container_b = orientation_container.get("b")
+        filename = (
+            f"{slug_value(container_a)}x{slug_value(container_b)}"
+            f"-n{int(result['n'])}-center"
+            f"{slug_value(result['a'])}x{slug_value(result['b'])}"
+            f"-grid{slug_value(result['grid'])}.json"
+        )
+    else:
+        filename = (
+            f"{slug_value(result['a'])}x{slug_value(result['b'])}"
+            f"-n{int(result['n'])}-grid{slug_value(result['grid'])}.json"
+        )
     if status == "sat":
         return survivor_dir / filename
     if status == "unsat":
@@ -3573,6 +3626,8 @@ def classified_result_path(
                 "refusing to save a circular atlas_full_rectangle result as a "
                 "SAT certificate"
             )
+        if isinstance(orientation_container, dict):
+            return s_certificate_dir / filename
         return certificate_dir / filename
     raise SystemExit(
         "--save-classified only supports sat or unsat results; "
@@ -3804,6 +3859,21 @@ def main() -> None:
         ),
     )
     parser.add_argument(
+        "--orientation-container",
+        help=(
+            "optional containing rectangle A,B for orientation checks; selected "
+            "cell centers are interpreted after adding --orientation-container-offset"
+        ),
+    )
+    parser.add_argument(
+        "--orientation-container-offset",
+        default="0,0",
+        help=(
+            "x,y offset added to selected center-cell coordinates before "
+            "checking containment in --orientation-container"
+        ),
+    )
+    parser.add_argument(
         "--orientation-cell-translate-cuts",
         action=argparse.BooleanOptionalAction,
         default=False,
@@ -3924,7 +3994,16 @@ def main() -> None:
         "--certificate-dir",
         type=Path,
         default=Path("sat/certificates"),
-        help="directory used by --save-classified for unsat results",
+        help="directory used by --save-classified for N_max unsat results",
+    )
+    parser.add_argument(
+        "--s-certificate-dir",
+        type=Path,
+        default=Path("s_witnesses/sat_certificates"),
+        help=(
+            "directory used by --save-classified for unsat results with "
+            "--orientation-container"
+        ),
     )
     parser.add_argument(
         "--survivor-dir",
@@ -3993,6 +4072,7 @@ def main() -> None:
         classified_path = classified_result_path(
             result,
             args.certificate_dir,
+            args.s_certificate_dir,
             args.survivor_dir,
         )
         write_result(classified_path, result)

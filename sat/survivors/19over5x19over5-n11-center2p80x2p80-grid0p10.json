@@ -1,0 +1,295 @@
+{
+  "a": "2.80",
+  "atlas_path": "atlas/bounds.csv",
+  "atlas_sha256": "477d3411bd3f7e105ba5759cdc88400b8b8df4c1660dda1788aa91d50c07647a",
+  "b": "2.80",
+  "cegar_iterations": 8,
+  "center_search": true,
+  "center_search_result": {
+    "centers": [
+      {
+        "x": 1.3122599210034367,
+        "y": 5.370618668019293e-19
+      },
+      {
+        "x": 3.7760451038826815e-18,
+        "y": 0.1
+      },
+      {
+        "x": 2.8,
+        "y": 0.5
+      },
+      {
+        "x": 0.7133641929385565,
+        "y": 0.8
+      },
+      {
+        "x": 1.8589984009242713,
+        "y": 0.8364371842707258
+      },
+      {
+        "x": 2.7000000046777837,
+        "y": 1.498510529648571
+      },
+      {
+        "x": 1.5947540284983217,
+        "y": 1.8
+      },
+      {
+        "x": 0.6,
+        "y": 1.9000356053538807
+      },
+      {
+        "x": 2.5,
+        "y": 2.5
+      },
+      {
+        "x": 0.0,
+        "y": 2.7
+      },
+      {
+        "x": 1.2000585912863375,
+        "y": 2.789149454074533
+      }
+    ],
+    "message": "Optimization terminated successfully",
+    "min_margin": -0.0017216117850886725,
+    "starts": 4,
+    "status": "not_found"
+  },
+  "center_search_starts": 4,
+  "center_search_tolerance": 1e-09,
+  "columns": 28,
+  "corner_center_subdivisions": 1,
+  "corner_grid": "0",
+  "corner_grid_floor": 0.05,
+  "corner_local_search_starts": 2,
+  "corner_local_search_tolerance": 1e-09,
+  "corner_sat_cuts": false,
+  "corner_sat_max_corner_cells_per_center": 5000,
+  "corner_sat_max_pair_checks": 5000000,
+  "corner_sat_minimize": true,
+  "cut_mode": "box",
+  "distance_squeeze_cuts": true,
+  "edge_constraints": [],
+  "edge_strips": true,
+  "elapsed_seconds": 47.20975983282551,
+  "exactly_clauses": 34012,
+  "grid": "0.10",
+  "ignore_full_atlas_upper": false,
+  "interval_center_cuts": true,
+  "interval_center_max_nodes": 50000,
+  "interval_center_resolution_depth": 8,
+  "last_center_interval_check": {
+    "max_nodes": 50000,
+    "nodes": 50001,
+    "resolution_depth": 8,
+    "status": "unknown"
+  },
+  "last_orientation_cell_check": {
+    "checker": "target/release/check-cell-packing",
+    "max_depth": 50,
+    "max_nodes": 20000,
+    "nodes": 20001,
+    "output": "unknown: nodes=20001, unknown_leaves=0, feasible_leaves=0, reason=max_nodes, mode=implicit",
+    "status": "unknown"
+  },
+  "lazy_atlas_cuts": 3369,
+  "lazy_corner_sat_cuts": 0,
+  "lazy_cuts": 16778,
+  "lazy_distance_squeeze_cuts": 10,
+  "lazy_geometric_cuts": 13409,
+  "lazy_interval_center_cuts": 2,
+  "lazy_ordered_chain_cuts": 13388,
+  "lazy_orientation_box_cuts": 0,
+  "lazy_orientation_cell_cuts": 0,
+  "lazy_orientation_side_zigzag_cuts": 0,
+  "lazy_rotated_box_cuts": 0,
+  "lazy_triple_area_cuts": 9,
+  "max_iterations": 30,
+  "max_pair_clauses": 5000000,
+  "n": 11,
+  "ordered_chain_batch_cuts": true,
+  "ordered_chain_batch_max_clauses": 200000,
+  "ordered_chain_batch_radius": -1,
+  "ordered_chain_cuts": true,
+  "ordered_chain_max_violations": 32,
+  "ordered_chain_tolerance": 1e-12,
+  "orientation_box_cuts": false,
+  "orientation_box_max_depth": 150,
+  "orientation_box_max_nodes": 300000,
+  "orientation_cell_cuts": true,
+  "orientation_cell_max_depth": 50,
+  "orientation_cell_max_nodes": 20000,
+  "orientation_cell_position_branch_weight": 10.0,
+  "orientation_cell_translate_cuts": false,
+  "orientation_checker": "target/release/check-cell-packing",
+  "orientation_container": {
+    "a": "19/5",
+    "b": "19/5",
+    "x_offset": "1/2",
+    "y_offset": "1/2"
+  },
+  "orientation_side_zigzag_cuts": false,
+  "orientation_side_zigzag_x_pad": 1,
+  "orientation_side_zigzag_y_pad": 0,
+  "pairwise_clauses": 68554,
+  "rotated_box_cuts": false,
+  "rotated_box_direction_max": 6,
+  "rows": 28,
+  "selected_cells": [
+    {
+      "ix": 13,
+      "iy": 0,
+      "var": 14,
+      "x_interval": [
+        "13/10",
+        "7/5"
+      ],
+      "y_interval": [
+        "0",
+        "1/10"
+      ]
+    },
+    {
+      "ix": 0,
+      "iy": 1,
+      "var": 29,
+      "x_interval": [
+        "0",
+        "1/10"
+      ],
+      "y_interval": [
+        "1/10",
+        "1/5"
+      ]
+    },
+    {
+      "ix": 27,
+      "iy": 5,
+      "var": 168,
+      "x_interval": [
+        "27/10",
+        "14/5"
+      ],
+      "y_interval": [
+        "1/2",
+        "3/5"
+      ]
+    },
+    {
+      "ix": 7,
+      "iy": 7,
+      "var": 204,
+      "x_interval": [
+        "7/10",
+        "4/5"
+      ],
+      "y_interval": [
+        "7/10",
+        "4/5"
+      ]
+    },
+    {
+      "ix": 18,
+      "iy": 8,
+      "var": 243,
+      "x_interval": [
+        "9/5",
+        "19/10"
+      ],
+      "y_interval": [
+        "4/5",
+        "9/10"
+      ]
+    },
+    {
+      "ix": 27,
+      "iy": 14,
+      "var": 420,
+      "x_interval": [
+        "27/10",
+        "14/5"
+      ],
+      "y_interval": [
+        "7/5",
+        "3/2"
+      ]
+    },
+    {
+      "ix": 15,
+      "iy": 17,
+      "var": 492,
+      "x_interval": [
+        "3/2",
+        "8/5"
+      ],
+      "y_interval": [
+        "17/10",
+        "9/5"
+      ]
+    },
+    {
+      "ix": 6,
+      "iy": 19,
+      "var": 539,
+      "x_interval": [
+        "3/5",
+        "7/10"
+      ],
+      "y_interval": [
+        "19/10",
+        "2"
+      ]
+    },
+    {
+      "ix": 24,
+      "iy": 25,
+      "var": 725,
+      "x_interval": [
+        "12/5",
+        "5/2"
+      ],
+      "y_interval": [
+        "5/2",
+        "13/5"
+      ]
+    },
+    {
+      "ix": 0,
+      "iy": 26,
+      "var": 729,
+      "x_interval": [
+        "0",
+        "1/10"
+      ],
+      "y_interval": [
+        "13/5",
+        "27/10"
+      ]
+    },
+    {
+      "ix": 12,
+      "iy": 27,
+      "var": 769,
+      "x_interval": [
+        "6/5",
+        "13/10"
+      ],
+      "y_interval": [
+        "27/10",
+        "14/5"
+      ]
+    }
+  ],
+  "solver": "glucose3",
+  "solver_stats": {
+    "conflicts": 904,
+    "decisions": 7074,
+    "propagations": 768882,
+    "restarts": 9
+  },
+  "status": "sat",
+  "triple_area_cuts": true,
+  "variables": 784
+}

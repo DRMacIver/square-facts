@@ -54,7 +54,9 @@ make rust   # builds the Rust search tools
 make python-env  # creates .venv from pyproject.toml/uv.lock with uv
 make all    # checks Lean and builds the PDF and Rust tools
 make check  # also scans Lean files for sorry/admit/axiom placeholders
+make configure-atlas-merge-driver  # configure Git's atlas CSV merge driver
 make atlas  # pure consistency propagation for atlas/bounds.csv and atlas/s_bounds.csv
+make s-area-floor-targets  # report S_max cells where the area floor is still open
 make atlas-sources  # import committed certificates/witnesses, then propagate
 make atlas-rotated-witnesses  # import rotated projection boxes from N witnesses, then propagate
 make atlas-n-boundary  # import one-sided boundary-row N lower bounds, then propagate
@@ -96,6 +98,13 @@ Python dependencies are managed by `uv` through `pyproject.toml` and `uv.lock`.
 Run `make python-env` once after checkout or dependency changes; `make atlas`
 then uses `.venv/bin/python` for repeatable local runs.
 
+Run `make configure-atlas-merge-driver` once per checkout to install the local
+Git merge driver declared in `.gitattributes` for `atlas/bounds.csv` and
+`atlas/s_bounds.csv`.  The driver runs `scripts/merge_atlas_csv.py`, which
+merges atlas rows by keeping the strongest lower and upper bounds already
+present in the three merge inputs and preserving source strings that support
+those chosen values.  It does not recompute bounds or run atlas propagation.
+
 When new certificates, witnesses, or imported literature thresholds are added,
 use `make atlas-sources` to merge those source bounds into the persistent CSVs
 and then propagate.  When a new theorem/formula lower bound is added to the
@@ -130,6 +139,11 @@ path:
 ```bash
 make packing-search SEARCH_ARGS="--a 3.95 --b 4.86 --n 22 --seconds 30 --out build/search/3.95x4.86-n22.json"
 ```
+
+Pass `--contained` when searching for `S_max` witnesses.  In this mode the
+search includes containment margins in its objective and reports a candidate as
+valid only when the squares are both pairwise interior-disjoint and wholly
+inside the requested rectangle.
 
 The search can also start from the numerical centers saved in a SAT survivor:
 
@@ -239,6 +253,18 @@ also uses a vertical line-intersection pruning pass: when all selected center
 boxes lie in a strip of width at most `1`, any actual packing gives disjoint
 vertical chord intervals on the middle line, and interval bounds on those
 chords can rule out a whole angle/position box.
+For contained-packing proof mining, run the same SAT workbench on the shrunken
+center rectangle and pass `--orientation-container A,B
+--orientation-container-offset 0.5,0.5` together with
+`--orientation-cell-cuts`; this makes the orientation checker also enforce that
+the realized unit squares fit inside the original `A x B` rectangle.
+The `make s-area-floor-targets` report includes the corresponding shrunken
+center rectangle columns and `sat_target_n` for each open `S_max` area-floor
+cell.
+When `--save-classified` is used with `--orientation-container`, non-circular
+`unsat` results are saved under `s_witnesses/sat_certificates/` and imported as
+`S_max` upper bounds by `make atlas-sources`; center-only `N_max` certificates
+remain under `sat/certificates/`.
 There is also a targeted three-square diagnostic for the proposed two-corner
 reduction:
 

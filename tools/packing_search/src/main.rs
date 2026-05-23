@@ -45,6 +45,9 @@ struct Args {
 
     #[arg(long)]
     require_valid: bool,
+
+    #[arg(long)]
+    contained: bool,
 }
 
 #[derive(Clone, Copy, Debug, Serialize)]
@@ -70,13 +73,19 @@ struct Arrangement {
 #[derive(Clone, Copy, Debug, Serialize)]
 struct Score {
     min_pair_margin: f64,
+    min_containment_margin: Option<f64>,
     max_overlap: f64,
+    max_containment_violation: f64,
     sum_overlap_squared: f64,
+    sum_containment_violation_squared: f64,
 }
 
 impl Score {
     fn energy(self) -> f64 {
-        1000.0 * self.max_overlap + self.sum_overlap_squared
+        let max_violation = self.max_overlap.max(self.max_containment_violation);
+        1000.0 * max_violation
+            + self.sum_overlap_squared
+            + self.sum_containment_violation_squared
     }
 }
 
@@ -119,7 +128,11 @@ struct CandidateOutput<'a> {
     source: &'a str,
     max_overlap: f64,
     min_pair_margin: f64,
+    min_containment_margin: Option<f64>,
+    max_containment_violation: f64,
     sum_overlap_squared: f64,
+    sum_containment_violation_squared: f64,
+    contained: bool,
     valid: bool,
     squares: &'a [Square],
 }
@@ -164,10 +177,22 @@ fn pair_margin(left: Square, right: Square) -> f64 {
     best
 }
 
-fn score(squares: &[Square]) -> Score {
+fn containment_margin(square: Square, args: &Args) -> f64 {
+    let (s, c) = square.theta.sin_cos();
+    let radius = 0.5 * (s + c);
+    (square.x - radius)
+        .min(args.a - radius - square.x)
+        .min(square.y - radius)
+        .min(args.b - radius - square.y)
+}
+
+fn score(args: &Args, squares: &[Square]) -> Score {
     let mut min_pair_margin = f64::INFINITY;
+    let mut min_containment_margin = f64::INFINITY;
     let mut max_overlap = 0.0_f64;
+    let mut max_containment_violation = 0.0_f64;
     let mut sum_overlap_squared = 0.0_f64;
+    let mut sum_containment_violation_squared = 0.0_f64;
     for i in 0..squares.len() {
         for j in (i + 1)..squares.len() {
             let margin = pair_margin(squares[i], squares[j]);
@@ -179,10 +204,24 @@ fn score(squares: &[Square]) -> Score {
             }
         }
     }
+    if args.contained {
+        for &square in squares {
+            let margin = containment_margin(square, args);
+            min_containment_margin = min_containment_margin.min(margin);
+            if margin < 0.0 {
+                let violation = -margin;
+                max_containment_violation = max_containment_violation.max(violation);
+                sum_containment_violation_squared += violation * violation;
+            }
+        }
+    }
     Score {
         min_pair_margin,
+        min_containment_margin: args.contained.then_some(min_containment_margin),
         max_overlap,
+        max_containment_violation,
         sum_overlap_squared,
+        sum_containment_violation_squared,
     }
 }
 
@@ -190,11 +229,50 @@ fn wrap_theta(theta: f64) -> f64 {
     theta.rem_euclid(FRAC_PI_2)
 }
 
+fn random_feasible_theta(args: &Args, rng: &mut impl Rng) -> f64 {
+    let min_side = args.a.min(args.b);
+    if !args.contained || min_side >= 2.0_f64.sqrt() {
+        return rng.gen_range(0.0..FRAC_PI_2);
+    }
+    let alpha = FRAC_PI_2 / 2.0 - (min_side / 2.0_f64.sqrt()).clamp(-1.0, 1.0).acos();
+    if alpha <= 1.0e-15 {
+        return 0.0;
+    }
+    if rng.gen::<bool>() {
+        rng.gen_range(0.0..=alpha)
+    } else {
+        rng.gen_range((FRAC_PI_2 - alpha)..FRAC_PI_2)
+    }
+}
+
+fn clamp_contained(square: &mut Square, args: &Args) {
+    if !args.contained {
+        square.x = square.x.clamp(0.0, args.a);
+        square.y = square.y.clamp(0.0, args.b);
+        return;
+    }
+    let (s, c) = square.theta.sin_cos();
+    let radius = 0.5 * (s + c);
+    if 2.0 * radius <= args.a {
+        square.x = square.x.clamp(radius, args.a - radius);
+    } else {
+        square.x = 0.5 * args.a;
+    }
+    if 2.0 * radius <= args.b {
+        square.y = square.y.clamp(radius, args.b - radius);
+    } else {
+        square.y = 0.5 * args.b;
+    }
+}
+
 fn random_square(args: &Args, rng: &mut impl Rng) -> Square {
+    let theta = random_feasible_theta(args, rng);
+    let (s, c) = theta.sin_cos();
+    let radius = if args.contained { 0.5 * (s + c) } else { 0.0 };
     Square {
-        x: rng.gen_range(0.0..=args.a),
-        y: rng.gen_range(0.0..=args.b),
-        theta: rng.gen_range(0.0..FRAC_PI_2),
+        x: rng.gen_range(radius..=(args.a - radius).max(radius)),
+        y: rng.gen_range(radius..=(args.b - radius).max(radius)),
+        theta,
     }
 }
 
@@ -283,19 +361,22 @@ fn best_lattice_candidate(args: &Args) -> LatticeCandidate {
             }
 
             if let Some(points) = cosets.values().max_by_key(|points| points.len()) {
-                if points.len() > best.count {
-                    let theta = (q as f64).atan2(p as f64);
-                    let squares = points
-                        .iter()
-                        .map(|&(x, y)| Square {
-                            x: (x as f64) / root,
-                            y: (y as f64) / root,
-                            theta,
-                        })
-                        .collect();
+                let theta = (q as f64).atan2(p as f64);
+                let mut squares: Vec<_> = points
+                    .iter()
+                    .map(|&(x, y)| Square {
+                        x: (x as f64) / root,
+                        y: (y as f64) / root,
+                        theta,
+                    })
+                    .collect();
+                if args.contained {
+                    squares.retain(|square| containment_margin(*square, args) >= -1.0e-12);
+                }
+                if squares.len() > best.count {
                     best = LatticeCandidate {
+                        count: squares.len(),
                         squares,
-                        count: points.len(),
                         d,
                         p,
                         q,
@@ -310,7 +391,26 @@ fn best_lattice_candidate(args: &Args) -> LatticeCandidate {
 
 fn initial_arrangement(args: &Args, rng: &mut impl Rng, lattice: &LatticeCandidate) -> Arrangement {
     let mut squares = Vec::with_capacity(args.n);
+    if args.contained {
+        let columns = args.a.floor().max(0.0) as usize;
+        let rows = args.b.floor().max(0.0) as usize;
+        for y in 0..rows {
+            for x in 0..columns {
+                if squares.len() >= args.n {
+                    break;
+                }
+                squares.push(Square {
+                    x: x as f64 + 0.5,
+                    y: y as f64 + 0.5,
+                    theta: 0.0,
+                });
+            }
+        }
+    }
     for square in lattice.squares.iter().take(args.n) {
+        if squares.len() >= args.n {
+            break;
+        }
         squares.push(*square);
     }
     while squares.len() < args.n {
@@ -333,10 +433,14 @@ fn sat_seed_arrangement(args: &Args, rng: &mut impl Rng, seed: &[CenterSeed]) ->
     let squares = seed
         .iter()
         .take(args.n)
-        .map(|center| Square {
-            x: center.x,
-            y: center.y,
-            theta: rng.gen_range(0.0..FRAC_PI_2),
+        .map(|center| {
+            let mut square = Square {
+                x: center.x,
+                y: center.y,
+                theta: random_feasible_theta(args, rng),
+            };
+            clamp_contained(&mut square, args);
+            square
         })
         .collect();
 
@@ -360,7 +464,7 @@ fn anneal(args: &Args, lattice: &LatticeCandidate, sat_seed: Option<&[CenterSeed
     } else {
         initial_arrangement(args, &mut rng, lattice)
     };
-    let mut global_score = score(&global_best.squares);
+    let mut global_score = score(args, &global_best.squares);
     let mut trial = 0_usize;
 
     while trial < args.trials && Instant::now() < deadline {
@@ -374,7 +478,7 @@ fn anneal(args: &Args, lattice: &LatticeCandidate, sat_seed: Option<&[CenterSeed
                 source: format!("random_seed:trial={trial}"),
             }
         };
-        let mut current_score = score(&current.squares);
+        let mut current_score = score(args, &current.squares);
         let mut local_best = current.clone();
         let mut local_best_score = current_score;
         let mut iter = 0_usize;
@@ -390,13 +494,14 @@ fn anneal(args: &Args, lattice: &LatticeCandidate, sat_seed: Option<&[CenterSeed
             let index = rng.gen_range(0..args.n);
             let old_square = current.squares[index];
             let mut new_square = old_square;
-            new_square.x = (new_square.x + rng.gen_range(-xy_step..=xy_step)).clamp(0.0, args.a);
-            new_square.y = (new_square.y + rng.gen_range(-xy_step..=xy_step)).clamp(0.0, args.b);
+            new_square.x += rng.gen_range(-xy_step..=xy_step);
+            new_square.y += rng.gen_range(-xy_step..=xy_step);
             new_square.theta =
                 wrap_theta(new_square.theta + rng.gen_range(-theta_step..=theta_step));
+            clamp_contained(&mut new_square, args);
             current.squares[index] = new_square;
 
-            let new_score = score(&current.squares);
+            let new_score = score(args, &current.squares);
             let old_energy = current_score.energy();
             let new_energy = new_score.energy();
             let accept = new_energy <= old_energy
@@ -412,7 +517,9 @@ fn anneal(args: &Args, lattice: &LatticeCandidate, sat_seed: Option<&[CenterSeed
                 current.squares[index] = old_square;
             }
 
-            if local_best_score.max_overlap <= 1.0e-9 {
+            if local_best_score.max_overlap <= 1.0e-9
+                && local_best_score.max_containment_violation <= 1.0e-9
+            {
                 local_best.source = format!("anneal:trial={trial},iterations={iter}");
                 return local_best;
             }
@@ -444,8 +551,13 @@ fn write_candidate(args: &Args, arrangement: &Arrangement, arrangement_score: Sc
         source: &arrangement.source,
         max_overlap: arrangement_score.max_overlap,
         min_pair_margin: arrangement_score.min_pair_margin,
+        min_containment_margin: arrangement_score.min_containment_margin,
+        max_containment_violation: arrangement_score.max_containment_violation,
         sum_overlap_squared: arrangement_score.sum_overlap_squared,
-        valid: arrangement_score.max_overlap <= 1.0e-9,
+        sum_containment_violation_squared: arrangement_score.sum_containment_violation_squared,
+        contained: args.contained,
+        valid: arrangement_score.max_overlap <= 1.0e-9
+            && arrangement_score.max_containment_violation <= 1.0e-9,
         squares: &arrangement.squares,
     };
     let json = serde_json::to_string_pretty(&output)?;
@@ -477,18 +589,26 @@ fn run() -> Result<()> {
         anneal(&args, &lattice, sat_seed.as_deref())
     };
 
-    let arrangement_score = score(&arrangement.squares);
+    let arrangement_score = score(&args, &arrangement.squares);
     println!(
-        "candidate: {} squares, min_pair_margin={:.12}, max_overlap={:.12}, sum_overlap_squared={:.12}, source={}",
+        "candidate: {} squares, min_pair_margin={:.12}, min_containment_margin={}, max_overlap={:.12}, max_containment_violation={:.12}, sum_overlap_squared={:.12}, source={}",
         arrangement.squares.len(),
         arrangement_score.min_pair_margin,
+        arrangement_score
+            .min_containment_margin
+            .map(|value| format!("{value:.12}"))
+            .unwrap_or_else(|| "n/a".to_string()),
         arrangement_score.max_overlap,
+        arrangement_score.max_containment_violation,
         arrangement_score.sum_overlap_squared,
         arrangement.source
     );
     write_candidate(&args, &arrangement, arrangement_score)?;
 
-    if args.require_valid && arrangement_score.max_overlap > 1.0e-9 {
+    if args.require_valid
+        && (arrangement_score.max_overlap > 1.0e-9
+            || arrangement_score.max_containment_violation > 1.0e-9)
+    {
         bail!("no valid construction found within the search budget")
     }
 

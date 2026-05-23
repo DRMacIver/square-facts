@@ -1,0 +1,17 @@
+{
+  "witness": "s_witnesses/candidates/explore-s-subset-contained-3p70x3p78-n10-3p70x2p99-n7-ef90816a37.json",
+  "method": "contained_interval_sat_inari",
+  "valid": true,
+  "contained": true,
+  "scale": 100,
+  "a": "3.7",
+  "b": "2.99",
+  "a_index": 370,
+  "b_index": 299,
+  "n": 7,
+  "source": "explore_s_packings subset mine; kind=s; source=optimized rectangular variant of the Kingbird/Stromquist 10-square packing; subset_source=contained-3p70x3p78-n10.cert.json",
+  "square_count": 7,
+  "pair_count": 21,
+  "min_margin_lower": 0.0018955620381692073,
+  "min_containment_margin_lower": 0.0018829672441846856
+}

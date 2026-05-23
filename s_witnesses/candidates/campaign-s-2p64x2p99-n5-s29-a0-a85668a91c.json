@@ -1,0 +1,37 @@
+{
+  "a": 2.56,
+  "b": 2.99,
+  "n": 5,
+  "source": "s_packing_campaign:source_only:campaign-s-2p60x2p92-n5-s29-a0-4d83ebde4f:angle=0.000000;tighten_input=build/s_campaign/tmp/campaign-s-2p64x2p99-n5-s29-a0-a85668a91c.raw.json;tighten:mode=ContainedSquares,objective=Area,limits=(2.640000,2.990000),seconds=0.050,iterations=126266,grid=(2.560000,2.990000)",
+  "max_overlap": 0.0,
+  "min_pair_margin": 0.0003549306721248868,
+  "sum_overlap_squared": 0.0,
+  "valid": true,
+  "squares": [
+    {
+      "x": 0.5002602388564262,
+      "y": 2.4822284495502944,
+      "theta": 0.0002556132056206195
+    },
+    {
+      "x": 0.505847666881051,
+      "y": 0.5016562444602133,
+      "theta": 0.0007015595998320131
+    },
+    {
+      "x": 1.2242328164007545,
+      "y": 1.4936185111699616,
+      "theta": 0.7795140001521118
+    },
+    {
+      "x": 1.852000529095577,
+      "y": 0.7071692112414829,
+      "theta": 0.7787766295949017
+    },
+    {
+      "x": 1.8527624179805762,
+      "y": 2.2828169351259704,
+      "theta": 0.7832393300460205
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "witness": "s_witnesses/candidates/explore-s-subset-square-18b-4p83x3p97-n14-fee0319424-tight-area-s211.json",
+  "method": "contained_interval_sat_inari",
+  "valid": true,
+  "contained": true,
+  "scale": 100,
+  "a": "4.79",
+  "b": "3.97",
+  "a_index": 479,
+  "b_index": 397,
+  "n": 14,
+  "source": "explore_s_packings subset mine; kind=s; source=Kingbird SVG import square-18b.svg; side=4.82287565553229529525080787682;tighten_input=build/s_explore/svg-subsets/explore-s-subset-square-18b-4p83x3p97-n14-fee0319424.json;tighten:mode=ContainedSquares,objective=Area,limits=(4.830000,3.970000),seconds=1.000,iterations=645834,grid=(4.790000,3.970000)",
+  "square_count": 14,
+  "pair_count": 91,
+  "min_margin_lower": 0.0002020938827012042,
+  "min_containment_margin_lower": 0.000014835258853151956
+}

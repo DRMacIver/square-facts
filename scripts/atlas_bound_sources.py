@@ -219,6 +219,7 @@ class BoundSourceConfig:
     s_atlas_path: Path
     cert_dir: Path
     sat_cert_dir: Path
+    s_sat_cert_dir: Path
     s_witness_manifest: Path
     s_thresholds_path: Path
     s_cert_dir: Path
@@ -584,6 +585,12 @@ def qsqrt_ceil(rational: Fraction, coefficient: Fraction, radicand: int) -> int:
     if qsqrt_sign(rational - value, coefficient, radicand) == 0:
         return value
     return value + 1
+
+
+def qsqrt_floor(rational: Fraction, coefficient: Fraction, radicand: int) -> int:
+    """Return floor(rational + coefficient * sqrt(radicand)) exactly."""
+
+    return -qsqrt_ceil(-rational, -coefficient, radicand)
 
 
 def qsqrt_floor_scaled_sqrt(numerator: int, radicand: int, denominator: int) -> int:
@@ -1794,6 +1801,14 @@ def decimal_value(value: object) -> Decimal:
     return Decimal(str(value))
 
 
+def fraction_value(value: object) -> Fraction:
+    if isinstance(value, Fraction):
+        return value
+    if isinstance(value, Decimal):
+        return Fraction(value)
+    return Fraction(str(value))
+
+
 def ceil_scaled(value: Decimal, scale: int) -> int:
     return int((value * scale).to_integral_value(rounding=ROUND_CEILING))
 
@@ -1978,14 +1993,13 @@ def add_sat_upper(
 
 
 def exact_scaled_index(value: object, scale: int, path: Path, field: str) -> int:
-    scaled = decimal_value(value) * scale
-    integral = scaled.to_integral_value()
-    if scaled != integral:
+    scaled = fraction_value(value) * scale
+    if scaled.denominator != 1:
         raise SystemExit(
             f"{path}: SAT certificate field {field}={value!r} is not on "
             f"the 1/{scale} atlas grid"
         )
-    return int(integral)
+    return scaled.numerator
 
 
 def read_sat_upper_certificates(
@@ -2024,6 +2038,61 @@ def read_sat_upper_certificates(
     return sat_uppers
 
 
+def read_s_sat_upper_certificates(
+    config: BoundSourceConfig,
+) -> dict[tuple[int, int], tuple[int, str]]:
+    uppers: dict[tuple[int, int], tuple[int, str]] = {}
+    if not config.s_sat_cert_dir.exists():
+        return uppers
+
+    for path in sorted(config.s_sat_cert_dir.glob("*.json")):
+        with path.open() as file:
+            certificate = json.load(file, parse_float=Decimal)
+
+        if certificate.get("status") != "unsat":
+            raise SystemExit(f"{path}: S SAT certificate status is not unsat")
+        if certificate.get("reason") == "atlas_full_rectangle":
+            raise SystemExit(
+                f"{path}: refusing circular S SAT certificate from full-atlas upper bound"
+            )
+        container = certificate.get("orientation_container")
+        if not isinstance(container, dict):
+            raise SystemExit(
+                f"{path}: S SAT certificates must record orientation_container"
+            )
+        if fraction_value(container.get("x_offset", "0")) != Fraction(1, 2):
+            raise SystemExit(f"{path}: expected x_offset=1/2 for S SAT certificate")
+        if fraction_value(container.get("y_offset", "0")) != Fraction(1, 2):
+            raise SystemExit(f"{path}: expected y_offset=1/2 for S SAT certificate")
+
+        container_a = fraction_value(container["a"])
+        container_b = fraction_value(container["b"])
+        center_a = fraction_value(certificate["a"])
+        center_b = fraction_value(certificate["b"])
+        if center_a + 1 != container_a or center_b + 1 != container_b:
+            raise SystemExit(
+                f"{path}: center rectangle plus 1 must equal orientation_container"
+            )
+
+        a_index = exact_scaled_index(container["a"], config.scale, path, "container.a")
+        b_index = exact_scaled_index(container["b"], config.scale, path, "container.b")
+        if a_index > config.max_index or b_index > config.max_index:
+            continue
+
+        target_n = int(certificate["n"])
+        if target_n <= 0:
+            raise SystemExit(f"{path}: target n must be positive")
+        upper = target_n - 1
+        recorded_upper = certificate.get("target_upper_bound")
+        if recorded_upper is not None and int(recorded_upper) != upper:
+            raise SystemExit(f"{path}: target_upper_bound does not equal n - 1")
+        source = f"s_sat_certificate:{path.name}"
+        for key in {(a_index, b_index), (b_index, a_index)}:
+            add_sat_upper(uppers, key, upper, source)
+
+    return uppers
+
+
 def floor_scaled(value: Decimal, scale: int) -> int:
     return int((value * scale).to_integral_value(rounding=ROUND_FLOOR))
 
@@ -2036,6 +2105,105 @@ def contained_area_upper(i: int, j: int, scale: int) -> tuple[int, str]:
     if min(i, j) < scale:
         return 0, "side_lt_one"
     return (i * j) // (scale * scale), "area"
+
+
+def contained_multiline_strip_upper(i: int, j: int, scale: int) -> tuple[int, str] | None:
+    short = min(i, j)
+    long = max(i, j)
+    for line_count in range(1, 16):
+        # short/scale <= sqrt(2) + line_count * (sqrt(2) - 1)
+        # is equivalent, after moving the rational term to the left and
+        # squaring positive sides, to this integer inequality.
+        left = short + line_count * scale
+        right_square = 2 * (line_count + 1) * (line_count + 1) * scale * scale
+        if left * left <= right_square:
+            return line_count * (long // scale), f"contained_multiline_strip:{line_count}"
+    return None
+
+
+def contained_two_thirds_strip_upper(i: int, j: int, scale: int) -> tuple[int, str] | None:
+    short = min(i, j)
+    long = max(i, j)
+    if 2 * short <= 5 * scale:
+        return (2 * long) // scale, "contained_two_thirds_strip"
+    return None
+
+
+def contained_two_thirds_chord_upper(i: int, j: int, scale: int) -> tuple[int, str] | None:
+    short = min(i, j)
+    long = max(i, j)
+    if short >= 3 * scale:
+        return None
+
+    # For w = short/scale <= 3, two vertical lines at w/3 and 2w/3 collect
+    # total chord length at least min(1, 2 sqrt(2) - 2w/3) from every contained
+    # unit square.  The first branch is the range where this lower bound is 1.
+    if (2 * short + 3 * scale) * (2 * short + 3 * scale) <= 72 * scale * scale:
+        return (2 * long) // scale, "contained_two_thirds_chord"
+
+    denominator = 18 * scale * scale - short * short
+    rational = Fraction(3 * long * short, denominator)
+    coefficient = Fraction(9 * long * scale, denominator)
+    return qsqrt_floor(rational, coefficient, 2), "contained_two_thirds_chord"
+
+
+def contained_equal_spaced_chord_one_way(
+    span: int, line_length: int, scale: int, line_count: int
+) -> int | None:
+    gap_count = line_count + 1
+    if span >= gap_count * scale:
+        return None
+
+    # With line_count equally spaced parallel lines, the spacing is
+    # D = span / (gap_count * scale).  Every contained square contributes total
+    # chord length at least min(1, 2 sqrt(2) - 2D) to these lines.
+    if (2 * span + gap_count * scale) * (
+        2 * span + gap_count * scale
+    ) <= 8 * gap_count * gap_count * scale * scale:
+        return (line_count * line_length) // scale
+
+    denominator = 2 * (2 * gap_count * gap_count * scale * scale - span * span)
+    rational = Fraction(line_count * gap_count * line_length * span, denominator)
+    coefficient = Fraction(
+        line_count * gap_count * gap_count * line_length * scale, denominator
+    )
+    return qsqrt_floor(rational, coefficient, 2)
+
+
+def contained_equal_spaced_chord_upper(i: int, j: int, scale: int) -> tuple[int, str] | None:
+    best: tuple[int, str] | None = None
+    for span, line_length, axis in ((i, j, "x"), (j, i, "y")):
+        for line_count in range(1, 9):
+            upper = contained_equal_spaced_chord_one_way(
+                span, line_length, scale, line_count
+            )
+            if upper is None:
+                continue
+            if best is None or upper < best[0]:
+                best = (upper, f"contained_equal_spaced_chord:{axis}:{line_count}")
+    return best
+
+
+def contained_combined_chord_upper(i: int, j: int, scale: int) -> tuple[int, str] | None:
+    best: tuple[int, str] | None = None
+    for tight_span, tight_length, loose_span, loose_length, axis in (
+        (i, j, j, i, "x"),
+        (j, i, i, j, "y"),
+    ):
+        for tight_count in range(1, 9):
+            if 100 * tight_span > 81 * (tight_count + 1) * scale:
+                continue
+            for loose_count in range(1, 9):
+                if 100 * loose_span > 99 * (loose_count + 1) * scale:
+                    continue
+                capacity_units = tight_count * tight_length + loose_count * loose_length
+                upper = (20 * capacity_units) // (39 * scale)
+                if best is None or upper < best[0]:
+                    best = (
+                        upper,
+                        f"contained_combined_chord:{axis}:{tight_count},{loose_count}",
+                    )
+    return best
 
 
 def nagamochi_parameter(index: int, scale: int) -> tuple[int, int, bool]:
@@ -2087,6 +2255,21 @@ def contained_nagamochi_upper(i: int, j: int, scale: int) -> tuple[int, str]:
 
 def contained_upper_bound(i: int, j: int, scale: int) -> tuple[int, str]:
     upper, source = contained_area_upper(i, j, scale)
+    strip = contained_multiline_strip_upper(i, j, scale)
+    if strip is not None and strip[0] < upper:
+        upper, source = strip
+    two_thirds_strip = contained_two_thirds_strip_upper(i, j, scale)
+    if two_thirds_strip is not None and two_thirds_strip[0] < upper:
+        upper, source = two_thirds_strip
+    two_thirds_chord = contained_two_thirds_chord_upper(i, j, scale)
+    if two_thirds_chord is not None and two_thirds_chord[0] < upper:
+        upper, source = two_thirds_chord
+    equal_spaced_chord = contained_equal_spaced_chord_upper(i, j, scale)
+    if equal_spaced_chord is not None and equal_spaced_chord[0] < upper:
+        upper, source = equal_spaced_chord
+    combined_chord = contained_combined_chord_upper(i, j, scale)
+    if combined_chord is not None and combined_chord[0] < upper:
+        upper, source = combined_chord
     nagamochi_upper, nagamochi_source = contained_nagamochi_upper(i, j, scale)
     if nagamochi_upper < upper:
         return nagamochi_upper, nagamochi_source
