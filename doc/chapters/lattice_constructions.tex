@@ -527,6 +527,35 @@ Proposition~\ref{prop:layered-square-axis-rows} supplies the disjoint unit
 squares.
 \end{proof}
 
+\begin{corollary}[Small \(45^\circ\) layered squares]
+\label{cor:small-45-layered-squares}
+The following lower bounds hold:
+\[
+\begin{array}{c|c|c}
+\text{row lengths} & s & \text{lower bound}\\
+\hline
+(1,3,2) & 5/(2\sqrt2) & \Nmax(s,s)\geq 6\\
+(1,3,4,2) & 7/(2\sqrt2) & \Nmax(s,s)\geq 10\\
+(1,3,5,6,4,2) & 11/(2\sqrt2) & \Nmax(s,s)\geq 21\\
+(1,3,5,7,6,4,2) & 13/(2\sqrt2) & \Nmax(s,s)\geq 28 .
+\end{array}
+\]
+\end{corollary}
+
+\begin{proof}
+Use Proposition~\ref{prop:layered-square-axis-rows} with
+\[
+  u=\frac{(1,1)}{\sqrt2},\qquad
+  v=\frac{(-1,1)}{\sqrt2}.
+\]
+For each listed row profile \(q_0,\ldots,q_{r-1}\), center the row in its
+\(u\)-coordinate by taking \(\alpha_j=-(q_j-1)/2\).  The centres are then
+\((\alpha_j+k)u+jv\), with \(0\leq k<q_j\).  Directly evaluating the finite
+list of projected coordinates gives the displayed square side length in each
+case; Proposition~\ref{prop:layered-square-axis-rows} gives the disjoint unit
+squares.
+\end{proof}
+
 \begin{corollary}[Four-square sheared grid]
 \label{prop:four-square-sheared-grid}
 Let \(0<h\leq1\).  If

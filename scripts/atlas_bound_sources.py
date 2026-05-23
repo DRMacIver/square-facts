@@ -25,6 +25,12 @@ from bounds_atlas import AtlasRow
 
 MAX_SHEARED_GRID_ROWS = 12
 MAX_SHEARED_GRID_COLUMNS = 12
+LAYERED_45_ROW_BOUNDS = (
+    ("layered_45_rows:1-3-2", 6, 5, 5),
+    ("layered_45_rows:1-3-4-2", 10, 7, 7),
+    ("layered_45_rows:1-3-5-6-4-2", 21, 11, 11),
+    ("layered_45_rows:1-3-5-7-6-4-2", 28, 13, 13),
+)
 ROTATED_WITNESS_DIRECTIONS = (
     (1, 20),
     (1, 10),
@@ -741,6 +747,24 @@ def initial_lower_bound(i: int, j: int, scale: int) -> tuple[int, str]:
     ):
         lower = 7
         source = "seven_square_layered_rows"
+
+    for (
+        layered_source,
+        count,
+        width_numerator,
+        height_numerator,
+    ) in LAYERED_45_ROW_BOUNDS:
+        width = ceil_div_sqrt_units(width_numerator * scale, 8)
+        height = ceil_div_sqrt_units(height_numerator * scale, 8)
+        if (
+            (
+                (i >= width and j >= height)
+                or (i >= height and j >= width)
+            )
+            and lower < count
+        ):
+            lower = count
+            source = layered_source
 
     if 0 < short <= scale:
         chain_rows = (short * long) // (scale * scale)
