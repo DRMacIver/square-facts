@@ -1734,21 +1734,25 @@ def orientation_row_sweep_group_candidates(
                 break
         if not valid:
             continue
-        candidates.append(
-            (
-                groups,
-                payload,
+        info: dict[str, object] = {
+            "sweep_kind": sweep_kind,
+            "swept_vars": [selected[index] for index in sweep_indices],
+            "swept_ixs": [selected_cells[index].ix for index in sweep_indices],
+            "swept_iys": [selected_cells[index].iy for index in sweep_indices],
+            "swept_row_sizes": [len(groups[index]) for index in sweep_indices],
+        }
+        if len(sweep_indices) == 1:
+            sweep_index = sweep_indices[0]
+            swept_cell = selected_cells[sweep_index]
+            info.update(
                 {
-                    "sweep_kind": sweep_kind,
-                    "swept_vars": [selected[index] for index in sweep_indices],
-                    "swept_ixs": [selected_cells[index].ix for index in sweep_indices],
-                    "swept_iys": [selected_cells[index].iy for index in sweep_indices],
-                    "swept_row_sizes": [
-                        len(groups[index]) for index in sweep_indices
-                    ],
-                },
+                    "swept_var": selected[sweep_index],
+                    "swept_ix": swept_cell.ix,
+                    "swept_iy": swept_cell.iy,
+                    "swept_row_size": len(groups[sweep_index]),
+                }
             )
-        )
+        candidates.append((groups, payload, info))
     return candidates
 
 
