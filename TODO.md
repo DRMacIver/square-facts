@@ -444,18 +444,55 @@ grid as the first concrete target.
     `0.55 x 2.57`, `0.55 x 2.58`, `0.54 x 2.60`, `0.54 x 2.61`,
     `0.53 x 2.62`, `0.53 x 2.63`, `0.53 x 2.64`, `0.52 x 2.65`,
     `0.52 x 2.66`, and `0.51 x 2.67`.  The next target,
-    `0.52 x 2.67`, is different: the same `0.05`-grid CEGAR run still returns
-    SAT after 32 iterations, 23 orientation-cell cuts, 20836 ordered-chain
-    cuts, and 16352 atlas cuts.  The saved survivor
-    `sat/survivors/0p52x2p67-n4-grid0p05.json` is the alternating edge pattern
-    with selected cells near `(0,0)`, `(0.5,0.85)`, `(0,1.8)`, and
-    `(0.5,2.65)`.  A larger standalone interval check did not return quickly
-    and was stopped; a generic 30-second construction search without a
-    center-search SAT seed found only a poor overlap candidate.  The existing
-    quadratic alternating-axis zigzag importer adds no new row here, though
-    nearby `0.52 x 2.68` is already outside the current frontier.  This makes
-    `0.52 x 2.67` the next concrete place to mine a sharper orientation
-    compatibility lemma or produce a tighter search seed.
+    `0.52 x 2.67`, was different: the same `0.05`-grid CEGAR run still
+    returned SAT after orientation-cell, ordered-chain, and atlas cuts.  With
+    center search enabled, the saved survivor
+    `sat/survivors/0p52x2p67-n4-grid0p05.json` is a genuinely center-feasible
+    alternating edge pattern with representative centers near
+    `(0,0)`, `(0.52,0.90)`, `(0,1.80)`, and `(0.52,2.67)`.  Local numerical
+    search from this seed found only a near miss, with maximum overlap about
+    `0.00059`.
+
+    A finer `0.025`-grid CEGAR run now certifies
+    `N_max(0.52,2.67) <= 3`; the certificate is
+    `sat/certificates/0p52x2p67-n4-grid0p025.json`.  The structured proof
+    trace is a good proof-mining example.  Edge-strip constraints first force
+    any four-cell model to touch each side of the center rectangle.  Then only
+    12 atlas cuts fire, all on three-cell subsets with upper bound `2` in
+    narrow rectangles such as `0.52 x 1.75`, `0.52 x 1.77`,
+    `0.50 x 1.80`, and `0.48 x 1.83`; these are mostly
+    `narrow_three_square` consequences, with one
+    `middle_line_offset_chord_strip` consequence.  The remaining models are
+    the expected alternating edge-to-edge four-cell zigzags, and 74
+    orientation-cell interval checks remove them.  A simple middle-line chord
+    span already explains 34 of those 74 orientation cuts, but the remaining
+    40 include the symmetric pattern
+    `(0,0)`, `(0.52,0.85)`, `(0,1.775)`, `(0.52,2.65)`, where the chord-span
+    lower bound is only about `2.64259 < 2.67`.  The interval checker still
+    proves these cases infeasible after angle splitting, so the missing hand
+    proof is not a stronger one-square chord estimate; it must use
+    compatibility between the orientations forced by the consecutive tight
+    contacts.
+
+    The natural candidate general theorem is a four-square alternating-axis
+    threshold for the wider narrow-strip regime.  For strip width `w`, write
+    `c=cos(theta)`, `s=sin(theta)`,
+    `A=(1-wc)/s`, and `B=(1-ws)/c`; the same-orientation alternating-axis
+    construction has four-center heights `2A+B` and `A+2B`.  Numerically, the
+    threshold
+    `T_4(w)=min_theta min(2A+B,A+2B)` gives
+    `T_4(0.52)=2.671664...`, just above the certified impossible
+    `0.52 x 2.67` cell and just below the existing construction at
+    `0.52 x 2.68`.  If one can prove that arbitrary rotations cannot beat
+    this threshold once the edge-strip and three-square cuts have forced the
+    alternating-edge regime, it would close 46 further current
+    symmetry-representative `3 <= N_max <= 4` rows with
+    `0.42 <= w <= 0.51`, in addition to explaining this certificate.  This
+    is the next proof target before treating the adjacent SAT certificates as
+    routine isolated grid-cell facts.  Translation cuts did not improve this
+    cell, and blind `--orientation-box-cuts` was too expensive in the first
+    broad run, so the best next implementation aid would be a targeted proof
+    miner for this alternating-axis threshold rather than more cell sweeping.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT

@@ -26318,7 +26318,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.52,2.64,52,264,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.52,2.65,52,265,3,3,0,axis_grid,sat_certificate:0p52x2p65-n4-grid0p05.json
 0.52,2.66,52,266,3,3,0,axis_grid,sat_certificate:0p52x2p66-n4-grid0p05.json
-0.52,2.67,52,267,3,4,1,axis_grid,"subadditive_y:52,12+255"
+0.52,2.67,52,267,3,3,0,axis_grid,sat_certificate:0p52x2p67-n4-grid0p025.json
 0.52,2.68,52,268,4,4,0,"axis_zigzag:gaps=3,w=(20,21,29)","subadditive_y:52,13+255"
 0.52,2.69,52,269,4,4,0,alternating_45_chain,"subadditive_y:52,14+255"
 0.52,2.70,52,270,4,4,0,alternating_45_chain,"subadditive_y:52,15+255"
@@ -26496,7 +26496,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.52,4.42,52,442,5,5,0,axis_grid,middle_line_offset_chord_strip
 0.52,4.43,52,443,5,5,0,axis_grid,middle_line_offset_chord_strip
 0.52,4.44,52,444,5,5,0,axis_grid,subadditive_y:178+*
-0.52,4.45,52,445,5,6,1,axis_grid,"subadditive_y:52,20+425"
+0.52,4.45,52,445,5,5,0,axis_grid,subadditive_y:178+*
 0.52,4.46,52,446,5,6,1,axis_grid,"subadditive_y:52,21+425"
 0.52,4.47,52,447,6,6,0,"axis_zigzag:gaps=5,w=(20,21,29)","subadditive_y:52,22+425"
 0.52,4.48,52,448,6,6,0,alternating_45_chain,"subadditive_y:52,23+425"
@@ -133818,7 +133818,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.67,0.49,267,49,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.67,0.50,267,50,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.67,0.51,267,51,3,3,0,axis_grid,"symmetry:51,267"
-2.67,0.52,267,52,3,4,1,axis_grid,"subadditive_x:12+255,52"
+2.67,0.52,267,52,3,3,0,axis_grid,"symmetry:52,267"
 2.67,0.53,267,53,4,4,0,alternating_45_chain,"subadditive_x:15+252,53"
 2.67,0.54,267,54,4,4,0,alternating_45_chain,"subadditive_x:15+252,54"
 2.67,0.55,267,55,4,4,0,four_square_sheared_grid,"subadditive_x:18+249,55"
@@ -222996,7 +222996,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.45,0.49,445,49,5,5,0,axis_grid,middle_line_offset_chord_strip
 4.45,0.50,445,50,5,5,0,axis_grid,middle_line_offset_chord_strip
 4.45,0.51,445,51,5,5,0,axis_grid,middle_line_offset_chord_strip
-4.45,0.52,445,52,5,6,1,axis_grid,"subadditive_x:20+425,52"
+4.45,0.52,445,52,5,5,0,axis_grid,subadditive_x:178+*
 4.45,0.53,445,53,6,6,0,alternating_45_chain,"subadditive_x:25+420,53"
 4.45,0.54,445,54,6,6,0,alternating_45_chain,"subadditive_x:25+420,54"
 4.45,0.55,445,55,6,6,0,alternating_45_chain,"subadditive_x:30+415,55"

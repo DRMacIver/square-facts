@@ -1,11 +1,35 @@
 {
   "a": "0.52",
   "atlas_path": "atlas/bounds.csv",
-  "atlas_sha256": "4ce269985a17497d1025ea5a72a0cbd0f25a947aca29309a457178b0d0824433",
+  "atlas_sha256": "1a3a7496a58ca5c25891ec3dd024f254ef16f5297142af91c8a3d0a12b643f83",
   "b": "2.67",
-  "cegar_iterations": 32,
-  "center_search": false,
-  "center_search_starts": 4,
+  "cegar_iterations": 29,
+  "center_search": true,
+  "center_search_result": {
+    "centers": [
+      {
+        "x": 2.2898349882893854e-16,
+        "y": 0.0
+      },
+      {
+        "x": 0.52,
+        "y": 0.9
+      },
+      {
+        "x": 0.0,
+        "y": 1.8
+      },
+      {
+        "x": 0.52,
+        "y": 2.67
+      }
+    ],
+    "message": "Optimization terminated successfully",
+    "min_margin": 0.02729999999999988,
+    "starts": 1,
+    "status": "feasible"
+  },
+  "center_search_starts": 20,
   "center_search_tolerance": 1e-09,
   "columns": 11,
   "corner_center_subdivisions": 1,
@@ -22,10 +46,11 @@
   "edge_constraints": [
     "left: U(47,267)=3 < 4",
     "right: U(50,267)=3 < 4",
-    "bottom: U(52,262)=3 < 4"
+    "bottom: U(52,262)=3 < 4",
+    "top: U(52,265)=3 < 4"
   ],
   "edge_strips": true,
-  "elapsed_seconds": 95.9953856668435,
+  "elapsed_seconds": 103.54920395789668,
   "exactly_clauses": 9440,
   "grid": "0.05",
   "ignore_full_atlas_upper": false,
@@ -46,18 +71,18 @@
     "output": "unknown: nodes=500001, unknown_leaves=0, feasible_leaves=0, reason=max_nodes, mode=implicit",
     "status": "unknown"
   },
-  "lazy_atlas_cuts": 16352,
+  "lazy_atlas_cuts": 11183,
   "lazy_corner_sat_cuts": 0,
-  "lazy_cuts": 37216,
-  "lazy_distance_squeeze_cuts": 5,
-  "lazy_geometric_cuts": 20864,
+  "lazy_cuts": 14994,
+  "lazy_distance_squeeze_cuts": 3,
+  "lazy_geometric_cuts": 3811,
   "lazy_interval_center_cuts": 0,
-  "lazy_ordered_chain_cuts": 20836,
+  "lazy_ordered_chain_cuts": 3787,
   "lazy_orientation_box_cuts": 0,
-  "lazy_orientation_cell_cuts": 23,
+  "lazy_orientation_cell_cuts": 21,
   "lazy_rotated_box_cuts": 0,
   "lazy_triple_area_cuts": 0,
-  "max_iterations": 500,
+  "max_iterations": 80,
   "max_pair_clauses": 5000000,
   "n": 4,
   "ordered_chain_batch_cuts": true,
@@ -135,10 +160,10 @@
   ],
   "solver": "glucose3",
   "solver_stats": {
-    "conflicts": 3562,
-    "decisions": 19150,
-    "propagations": 2034183,
-    "restarts": 50
+    "conflicts": 1265,
+    "decisions": 9249,
+    "propagations": 1279890,
+    "restarts": 36
   },
   "status": "sat",
   "triple_area_cuts": true,
