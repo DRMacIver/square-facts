@@ -44,26 +44,7 @@ def pair_gap(dx: float, alpha: float, beta: float) -> float:
     separating axis among the two side axes of either square.
     """
 
-    candidates: list[float] = []
-    for phi, other in (
-        (alpha, beta),
-        (alpha + math.pi / 2, beta),
-        (beta, alpha),
-        (beta + math.pi / 2, alpha),
-    ):
-        radius = 0.5 + 0.5 * (
-            abs(math.cos(phi - other)) + abs(math.sin(phi - other))
-        )
-        vertical = math.sin(phi)
-        horizontal = dx * math.cos(phi)
-        if abs(vertical) < 1e-12:
-            if abs(horizontal) >= radius:
-                candidates.append(0.0)
-            continue
-        for y in ((radius - horizontal) / vertical, (-radius - horizontal) / vertical):
-            if y >= -1e-12 and abs(horizontal + y * vertical) >= radius - 1e-9:
-                candidates.append(max(0.0, y))
-    return min(candidates) if candidates else math.inf
+    return active_pair_gap(dx, alpha, beta).value
 
 
 def four_angle_value(width: float, angles: Iterable[float]) -> float:
@@ -107,6 +88,45 @@ class ScalarMinimum:
     value: float
     theta: float
     branch: str
+
+
+@dataclass(frozen=True)
+class GapCandidate:
+    value: float
+    branch: str
+
+
+def pair_gap_candidates(dx: float, alpha: float, beta: float) -> list[GapCandidate]:
+    """All positive separating-axis gap candidates for one adjacent pair."""
+
+    candidates: list[GapCandidate] = []
+    for branch, phi, other in (
+        ("left_axis", alpha, beta),
+        ("left_perp", alpha + math.pi / 2, beta),
+        ("right_axis", beta, alpha),
+        ("right_perp", beta + math.pi / 2, alpha),
+    ):
+        radius = 0.5 + 0.5 * (
+            abs(math.cos(phi - other)) + abs(math.sin(phi - other))
+        )
+        vertical = math.sin(phi)
+        horizontal = dx * math.cos(phi)
+        if abs(vertical) < 1e-12:
+            if abs(horizontal) >= radius:
+                candidates.append(GapCandidate(0.0, branch))
+            continue
+        # In the atlas strip regime |dx| < 1, while the projection-radius sum
+        # is at least 1.  Hence the negative absolute-value branch cannot give
+        # a nonnegative y.  The positive branch is the only relevant one.
+        y = (radius - horizontal) / vertical
+        if y >= -1e-12:
+            candidates.append(GapCandidate(max(0.0, y), branch))
+    return sorted(candidates, key=lambda candidate: candidate.value)
+
+
+def active_pair_gap(dx: float, alpha: float, beta: float) -> GapCandidate:
+    candidates = pair_gap_candidates(dx, alpha, beta)
+    return candidates[0] if candidates else GapCandidate(math.inf, "none")
 
 
 def minimize_same_orientation(width: float, samples: int) -> ScalarMinimum:
@@ -158,6 +178,12 @@ def minimize_left_endpoint(width: float, beta: float) -> tuple[float, float]:
     if same <= result.fun:
         return same, beta
     return float(result.fun), float(result.x)
+
+
+def endpoint_branch(width: float, beta: float) -> tuple[float, float, str]:
+    value, alpha = minimize_left_endpoint(width, beta)
+    branch = active_pair_gap(width, alpha, beta).branch
+    return value, alpha, branch
 
 
 def endpoint_reduced_value(width: float, angles: Iterable[float]) -> float:
@@ -256,6 +282,11 @@ def main() -> None:
         action="store_true",
         help="also run the exact endpoint-reduced two-angle check",
     )
+    parser.add_argument(
+        "--endpoint-branch-scan",
+        action="store_true",
+        help="print active L_+(beta) branch ranges from a coarse beta scan",
+    )
     parser.add_argument("--maxiter", type=int, default=250)
     parser.add_argument("--popsize", type=int, default=18)
     args = parser.parse_args()
@@ -284,6 +315,28 @@ def main() -> None:
                 f"  endpoint-reduced={reduced.value:.12f} "
                 f"delta={reduced.value - same.value:.3g} "
                 f"middle=({angles}) endpoints=({endpoints})"
+            )
+        if args.endpoint_branch_scan:
+            last_key: tuple[str, bool] | None = None
+            start = 0
+            for index in range(args.samples + 1):
+                beta = (math.pi / 2) * index / args.samples
+                _, alpha, branch = endpoint_branch(width, beta)
+                key = (branch, abs(alpha - beta) <= 1e-5)
+                if last_key is None:
+                    last_key = key
+                    start = index
+                elif key != last_key:
+                    print(
+                        f"  endpoint beta-index {start}..{index - 1}: "
+                        f"branch={last_key[0]} same={last_key[1]}"
+                    )
+                    start = index
+                    last_key = key
+            assert last_key is not None
+            print(
+                f"  endpoint beta-index {start}..{args.samples}: "
+                f"branch={last_key[0]} same={last_key[1]}"
             )
 
 

@@ -537,7 +537,13 @@ grid as the first concrete target.
     endpoint-reduced problem again minimize at `a1=a2` on the test widths
     `0.21`, the branch crossover, `0.42`, `0.51`, and `0.52`.  Proving this
     two-angle common-orientation inequality is now the precise continuous
-    proof target behind the side-zigzag CEGAR cut.
+    proof target behind the side-zigzag CEGAR cut.  The diagnostic now labels
+    the active separating-axis branches and can run `--endpoint-branch-scan`;
+    the endpoint envelope is not globally the same-orientation formula, but it
+    has only a few visible branch regimes (`left_axis` and `left_perp`, with
+    endpoint orientation sometimes equal to the middle one).  Thus the
+    remaining hand proof should be a small branch analysis of this two-angle
+    envelope, not a four-angle variational problem.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT
