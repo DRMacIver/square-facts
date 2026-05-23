@@ -568,8 +568,16 @@ grid as the first concrete target.
     cuts look too granular for this band.  Enabling translated exact cuts plus
     `--orientation-side-zigzag-cuts` spent about 75 seconds on the first broad
     side-band check without adding a side-zigzag cut, then fell back to exact
-    cuts.  The next proof-mining target is therefore a sharper five-center
-    strip-family cut or hand theorem, not the current broad side-box check.
+    cuts.  A narrower `--orientation-row-sweep-cuts` mode is now available:
+    it broadens one selected cell to its whole horizontal grid row after an
+    exact orientation infeasibility and adds a cardinality cut when that
+    row-family is interval-certified infeasible.  On the same `0.43 x 3.91`
+    target, a 10-iteration smoke run used no singleton orientation cuts and
+    accumulated `308` row-sweep clauses; a longer exploratory run reached
+    iteration 47 with `2387` row-sweep clauses before being stopped.  This is
+    a better CEGAR shape but still not a certificate.  The next proof-mining
+    target is therefore to make these row-family cuts stronger or cheaper, or
+    turn the observed five-center strip pattern into a hand theorem.
 
     The diagnostic script `scripts/analyze_four_zigzag_threshold.py` is still
     useful for understanding the likely closed-form threshold.  For strip
