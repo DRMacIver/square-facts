@@ -153,6 +153,142 @@ lemma disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
       _ = 1 := by norm_num
   exact not_lt_of_ge hsep hlt
 
+/--
+Centers for Proposition `prop:rectangular-sheared-grid`, with `R + 1` rows and
+`Q + 1` columns.  This is the TeX construction with `r = R + 1` and
+`q = Q + 1`.
+-/
+noncomputable def rectangularShearedGridCenter (R Q : ℕ) (gamma s : ℝ) :
+    Fin (R + 1) × Fin (Q + 1) → Point :=
+  fun p => ((p.1.val : ℝ) * gamma + (p.2.val : ℝ) / s,
+    (p.1.val : ℝ) * s)
+
+theorem rectangularShearedGrid_card (R Q : ℕ) :
+    Fintype.card (Fin (R + 1) × Fin (Q + 1)) = (R + 1) * (Q + 1) := by
+  simp
+
+theorem rectangularShearedGridCenter_mem_rectangle
+    {gamma s : ℝ} {R Q : ℕ}
+    (hgamma_nonneg : 0 ≤ gamma) (hs0 : 0 < s) :
+    ∀ i : Fin (R + 1) × Fin (Q + 1),
+      rectangularShearedGridCenter R Q gamma s i ∈
+        RectangleScore.rectangle ((Q : ℝ) / s + (R : ℝ) * gamma) ((R : ℝ) * s) := by
+  intro i
+  have hs_nonneg : 0 ≤ s := le_of_lt hs0
+  have hk_le_R_nat : i.1.val ≤ R := Nat.lt_succ_iff.mp i.1.isLt
+  have hm_le_Q_nat : i.2.val ≤ Q := Nat.lt_succ_iff.mp i.2.isLt
+  have hk_le_R : (i.1.val : ℝ) ≤ (R : ℝ) := by
+    exact_mod_cast hk_le_R_nat
+  have hm_le_Q : (i.2.val : ℝ) ≤ (Q : ℝ) := by
+    exact_mod_cast hm_le_Q_nat
+  have hk_gamma_le : (i.1.val : ℝ) * gamma ≤ (R : ℝ) * gamma :=
+    mul_le_mul_of_nonneg_right hk_le_R hgamma_nonneg
+  have hm_div_le : (i.2.val : ℝ) / s ≤ (Q : ℝ) / s :=
+    div_le_div_of_nonneg_right hm_le_Q hs_nonneg
+  have hk_s_le : (i.1.val : ℝ) * s ≤ (R : ℝ) * s :=
+    mul_le_mul_of_nonneg_right hk_le_R hs_nonneg
+  have hx_nonneg :
+      0 ≤ (i.1.val : ℝ) * gamma + (i.2.val : ℝ) / s :=
+    add_nonneg (mul_nonneg (by positivity) hgamma_nonneg)
+      (div_nonneg (by positivity) hs_nonneg)
+  have hy_nonneg : 0 ≤ (i.1.val : ℝ) * s :=
+    mul_nonneg (by positivity) hs_nonneg
+  change ((i.1.val : ℝ) * gamma + (i.2.val : ℝ) / s) ∈
+      Set.Icc (0 : ℝ) ((Q : ℝ) / s + (R : ℝ) * gamma) ∧
+    ((i.1.val : ℝ) * s) ∈ Set.Icc (0 : ℝ) ((R : ℝ) * s)
+  exact ⟨⟨hx_nonneg, by linarith⟩, ⟨hy_nonneg, hk_s_le⟩⟩
+
+theorem rectangularShearedGrid_pairwiseDisjoint
+    {gamma s : ℝ} {R Q : ℕ}
+    (hs0 : 0 < s) (hcircle : gamma ^ 2 + s ^ 2 = 1) :
+    Pairwise
+      (fun i j : Fin (R + 1) × Fin (Q + 1) =>
+        Disjoint
+          (openUnitSquare (rectangularShearedGridCenter R Q gamma s i) gamma s)
+          (openUnitSquare (rectangularShearedGridCenter R Q gamma s j) gamma s)) := by
+  intro i j hij
+  have hne : s ≠ 0 := ne_of_gt hs0
+  by_cases hcol : i.2.val = j.2.val
+  · have hrow : j.1.val ≠ i.1.val := by
+      intro h
+      apply hij
+      exact Prod.ext (Fin.ext h.symm) (Fin.ext hcol)
+    apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hcolR : (j.2.val : ℝ) = (i.2.val : ℝ) := by
+      exact_mod_cast hcol.symm
+    have hcalc :
+        ((rectangularShearedGridCenter R Q gamma s j).1 -
+              (rectangularShearedGridCenter R Q gamma s i).1) * gamma
+          + ((rectangularShearedGridCenter R Q gamma s j).2 -
+              (rectangularShearedGridCenter R Q gamma s i).2) * s
+          = (j.1.val : ℝ) - (i.1.val : ℝ) := by
+      calc
+        ((rectangularShearedGridCenter R Q gamma s j).1 -
+              (rectangularShearedGridCenter R Q gamma s i).1) * gamma
+          + ((rectangularShearedGridCenter R Q gamma s j).2 -
+              (rectangularShearedGridCenter R Q gamma s i).2) * s
+            = ((j.1.val : ℝ) - (i.1.val : ℝ)) * (gamma ^ 2 + s ^ 2) := by
+              dsimp [rectangularShearedGridCenter]
+              rw [hcolR]
+              ring
+        _ = (j.1.val : ℝ) - (i.1.val : ℝ) := by rw [hcircle, mul_one]
+    rw [hcalc]
+    exact one_le_abs_natCast_sub_natCast_of_ne hrow
+  · have hcol_ne : i.2.val ≠ j.2.val := hcol
+    apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+    have hcalc :
+        -((rectangularShearedGridCenter R Q gamma s j).1 -
+              (rectangularShearedGridCenter R Q gamma s i).1) * s
+          + ((rectangularShearedGridCenter R Q gamma s j).2 -
+              (rectangularShearedGridCenter R Q gamma s i).2) * gamma
+          = (i.2.val : ℝ) - (j.2.val : ℝ) := by
+      dsimp [rectangularShearedGridCenter]
+      field_simp [hne]
+      ring
+    rw [hcalc]
+    exact one_le_abs_natCast_sub_natCast_of_ne hcol_ne
+
+/--
+Formal version of Proposition `prop:rectangular-sheared-grid`, stated with
+`R + 1` rows and `Q + 1` columns.
+
+For `0 < s ≤ 1`, the centers lie in a rectangle of width
+`Q / s + R * sqrt (1 - s ^ 2)` and height `R * s`, all use the common side
+direction `(sqrt (1 - s ^ 2), s)`, and the corresponding open unit-square
+interiors are pairwise disjoint.
+-/
+theorem rectangularShearedGrid_openUnitSquares_construction
+    (R Q : ℕ) {s : ℝ} (hs0 : 0 < s) (hs1 : s ≤ 1) :
+    let gamma : ℝ := Real.sqrt (1 - s ^ 2)
+    (∀ i : Fin (R + 1) × Fin (Q + 1),
+      rectangularShearedGridCenter R Q gamma s i ∈
+        RectangleScore.rectangle ((Q : ℝ) / s + (R : ℝ) * gamma) ((R : ℝ) * s)) ∧
+    gamma ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Fin (R + 1) × Fin (Q + 1) =>
+        Disjoint
+          (openUnitSquare (rectangularShearedGridCenter R Q gamma s i) gamma s)
+          (openUnitSquare (rectangularShearedGridCenter R Q gamma s j) gamma s)) ∧
+    Fintype.card (Fin (R + 1) × Fin (Q + 1)) = (R + 1) * (Q + 1) := by
+  intro gamma
+  have hs_nonneg : 0 ≤ s := le_of_lt hs0
+  have hrad : 0 ≤ 1 - s ^ 2 := by
+    have hsq : s ^ 2 ≤ (1 : ℝ) ^ 2 :=
+      (sq_le_sq₀ hs_nonneg (by norm_num)).2 hs1
+    nlinarith
+  have hgamma_def : gamma = Real.sqrt (1 - s ^ 2) := rfl
+  have hgamma_nonneg : 0 ≤ gamma := by
+    rw [hgamma_def]
+    positivity
+  have hcircle : gamma ^ 2 + s ^ 2 = 1 := by
+    rw [hgamma_def, Real.sq_sqrt hrad]
+    ring
+  exact ⟨
+    rectangularShearedGridCenter_mem_rectangle hgamma_nonneg hs0,
+    hcircle,
+    rectangularShearedGrid_pairwiseDisjoint hs0 hcircle,
+    rectangularShearedGrid_card R Q⟩
+
 private lemma twoColumnOddChain_left_left_disjoint
     {w s : ℝ} {r : ℕ} (hw0 : 0 < w)
     {k l : Fin (r + 1)} (hkl : k ≠ l) :
