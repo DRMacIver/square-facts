@@ -487,6 +487,14 @@ grid as the first concrete target.
     boxes are much harder for the interval checker, taking about `120k`
     implicit nodes, so the remaining proof-mining task is to expose the
     low-dimensional orientation split behind those box certificates.
+    This proof family is now wired back into the SAT workbench as the opt-in
+    `--orientation-side-zigzag-cuts` mode.  On the two resolved frontier
+    examples it reproves UNSAT without exact orientation-cell clauses:
+    `0.51 x 2.68` at `0.05` grid finishes in 9 CEGAR iterations with
+    `92` side-zigzag clauses, and `0.52 x 2.67` at `0.025` grid finishes in
+    20 CEGAR iterations with `470` side-zigzag clauses.  These are still
+    interval-certified broad cuts rather than a closed-form theorem, but they
+    make the mined LRLR/RLRL obstruction reusable in the CEGAR loop.
 
     The natural candidate general theorem is a four-square alternating-axis
     threshold for the wider narrow-strip regime.  For strip width `w`, write

@@ -46,3 +46,12 @@ exact selected-cell model is interval-certified infeasible, it tries to widen
 non-edge cells across their row, verifies that broader row/edge box family, and
 adds a cardinality cut over the corresponding cell groups if the broader check
 is also infeasible.  This can be expensive and should be used selectively.
+
+The `--orientation-side-zigzag-cuts` option is a narrower version for the
+four-square thin-strip pattern mined from the `0.52 x 2.67` and `0.51 x 2.68`
+certificates.  When the selected cells alternate between the left and right
+sides in vertical order, it widens each cell only to a side band near the same
+edge, checks that side-band zigzag with `check-cell-packing`, and adds a
+cardinality cut if the broad side-band pattern is infeasible.  This keeps the
+cut tied to the LRLR/RLRL orientation family instead of widening every middle
+row across the full rectangle.

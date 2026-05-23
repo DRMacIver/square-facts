@@ -1526,6 +1526,70 @@ def orientation_box_groups(
     return groups, payload
 
 
+def orientation_side_zigzag_groups(
+    selected: list[int],
+    cells: list[Cell],
+    columns: int,
+    rows: int,
+    denominator: int,
+    x_pad: int,
+    y_pad: int,
+) -> tuple[list[list[int]], list[dict[str, object]]] | None:
+    if x_pad < 0 or y_pad < 0:
+        return None
+    selected_cells = [cell_for_var(literal, cells) for literal in selected]
+    ordered = sorted(selected_cells, key=lambda cell: (cell.iy, cell.ix))
+    sides = [0 if cell.ix * 2 < columns else 1 for cell in ordered]
+    if any(left == right for left, right in zip(sides, sides[1:])):
+        return None
+
+    groups: list[list[int]] = []
+    payload: list[dict[str, object]] = []
+    for side, cell in zip(sides, ordered):
+        y_min = max(0, cell.iy - y_pad)
+        y_max = min(rows - 1, cell.iy + y_pad)
+        if side == 0:
+            x_min = 0
+            x_max = min(columns - 1, cell.ix + x_pad)
+        else:
+            x_min = max(0, cell.ix - x_pad)
+            x_max = columns - 1
+        group = [
+            var_for(ix, iy, columns)
+            for iy in range(y_min, y_max + 1)
+            for ix in range(x_min, x_max + 1)
+        ]
+        for first, second in combinations(group, 2):
+            if not cell_pair_incompatible(
+                cell_for_var(first, cells), cell_for_var(second, cells), denominator
+            ):
+                return None
+        groups.append(group)
+        left = cell_for_var(group[0], cells).left
+        right = cell_for_var(group[-1], cells).right
+        bottom = min(cell_for_var(literal, cells).bottom for literal in group)
+        top = max(cell_for_var(literal, cells).top for literal in group)
+        payload.append(
+            {
+                "x_interval": [
+                    str(Fraction(left, denominator)),
+                    str(Fraction(right, denominator)),
+                ],
+                "y_interval": [
+                    str(Fraction(bottom, denominator)),
+                    str(Fraction(top, denominator)),
+                ],
+            }
+        )
+
+    seen: set[int] = set()
+    for group in groups:
+        if any(literal in seen for literal in group):
+            return None
+        seen.update(group)
+    return groups, payload
+
+
 def check_orientation_payload_feasibility(
     payload: list[dict[str, object]],
     checker: str,
@@ -2647,6 +2711,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "orientation_cell_max_nodes": args.orientation_cell_max_nodes,
             "orientation_cell_max_depth": args.orientation_cell_max_depth,
             "orientation_cell_position_branch_weight": args.orientation_cell_position_branch_weight,
+            "orientation_side_zigzag_cuts": args.orientation_side_zigzag_cuts,
+            "orientation_side_zigzag_x_pad": args.orientation_side_zigzag_x_pad,
+            "orientation_side_zigzag_y_pad": args.orientation_side_zigzag_y_pad,
             "center_search": args.center_search,
             "atlas_path": str(args.atlas_path),
             "atlas_sha256": atlas_sha256,
@@ -2718,6 +2785,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         lazy_corner_sat_cuts = 0
         lazy_orientation_cell_cuts = 0
         lazy_orientation_box_cuts = 0
+        lazy_orientation_side_zigzag_cuts = 0
         last_model: list[int] | None = None
         last_violations: list[Violation] = []
         last_rotated_box_violations: list[RotatedBoxViolation] = []
@@ -2902,6 +2970,45 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                                         )
                                     continue
                                 if box_check.status == "error":
+                                    status = "orientation_checker_error"
+                                    break
+                        if args.orientation_side_zigzag_cuts:
+                            side_data = orientation_side_zigzag_groups(
+                                selected,
+                                cells,
+                                columns,
+                                rows,
+                                denominator,
+                                args.orientation_side_zigzag_x_pad,
+                                args.orientation_side_zigzag_y_pad,
+                            )
+                            if side_data is not None:
+                                side_groups, side_payload = side_data
+                                side_check = check_orientation_payload_feasibility(
+                                    side_payload,
+                                    args.orientation_checker,
+                                    args.orientation_box_max_nodes,
+                                    args.orientation_box_max_depth,
+                                    args.orientation_cell_position_branch_weight,
+                                )
+                                last_orientation_box_check = side_check
+                                if side_check.status == "infeasible":
+                                    with clause_group(
+                                        solver,
+                                        "lazy_orientation_side_zigzag_cut",
+                                        {
+                                            "selected": selected,
+                                            "groups": side_groups,
+                                            "violation_details": orientation_cell_check_payload(
+                                                side_check
+                                            ),
+                                        },
+                                    ):
+                                        lazy_orientation_side_zigzag_cuts += add_orientation_box_cut(
+                                            solver, vpool, side_groups
+                                        )
+                                    continue
+                                if side_check.status == "error":
                                     status = "orientation_checker_error"
                                     break
                         with clause_group(
@@ -3104,6 +3211,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             + lazy_corner_sat_cuts
             + lazy_orientation_cell_cuts
             + lazy_orientation_box_cuts
+            + lazy_orientation_side_zigzag_cuts
         )
         result: dict[str, object] = {
             "status": status,
@@ -3150,6 +3258,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "orientation_box_cuts": args.orientation_box_cuts,
             "orientation_box_max_nodes": args.orientation_box_max_nodes,
             "orientation_box_max_depth": args.orientation_box_max_depth,
+            "orientation_side_zigzag_cuts": args.orientation_side_zigzag_cuts,
+            "orientation_side_zigzag_x_pad": args.orientation_side_zigzag_x_pad,
+            "orientation_side_zigzag_y_pad": args.orientation_side_zigzag_y_pad,
             "center_search": args.center_search,
             "center_search_starts": args.center_search_starts,
             "center_search_tolerance": args.center_search_tolerance,
@@ -3168,6 +3279,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "lazy_corner_sat_cuts": lazy_corner_sat_cuts,
             "lazy_orientation_cell_cuts": lazy_orientation_cell_cuts,
             "lazy_orientation_box_cuts": lazy_orientation_box_cuts,
+            "lazy_orientation_side_zigzag_cuts": lazy_orientation_side_zigzag_cuts,
             "lazy_geometric_cuts": lazy_geometric_cuts,
             "lazy_cuts": lazy_atlas_cuts + lazy_rotated_box_cuts + lazy_geometric_cuts,
             "cegar_iterations": cegar_iterations,
@@ -3623,6 +3735,28 @@ def main() -> None:
         help="branch depth limit for each broadened orientation box check",
     )
     parser.add_argument(
+        "--orientation-side-zigzag-cuts",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "after an exact orientation-cell cut on an alternating side pattern, "
+            "try a side-band/row-band orientation check and add a cardinality "
+            "cut if it is infeasible"
+        ),
+    )
+    parser.add_argument(
+        "--orientation-side-zigzag-x-pad",
+        type=int,
+        default=1,
+        help="number of extra grid columns to include inward from each selected side cell",
+    )
+    parser.add_argument(
+        "--orientation-side-zigzag-y-pad",
+        type=int,
+        default=0,
+        help="number of extra grid rows to include around each selected side cell",
+    )
+    parser.add_argument(
         "--center-search",
         action=argparse.BooleanOptionalAction,
         default=True,
@@ -3706,6 +3840,10 @@ def main() -> None:
         raise SystemExit("--ordered-chain-batch-max-clauses must be positive")
     if args.rotated_box_direction_max < 0:
         raise SystemExit("--rotated-box-direction-max must be nonnegative")
+    if args.orientation_side_zigzag_x_pad < 0:
+        raise SystemExit("--orientation-side-zigzag-x-pad must be nonnegative")
+    if args.orientation_side_zigzag_y_pad < 0:
+        raise SystemExit("--orientation-side-zigzag-y-pad must be nonnegative")
     if (args.pysat_proof or args.cadical_proof) and args.proof_dir is None:
         raise SystemExit("--pysat-proof and --cadical-proof require --proof-dir")
 
@@ -3716,7 +3854,8 @@ def main() -> None:
         "(atlas={atlas_cuts}, rotated={rotated_cuts}, "
         "area={area_cuts}, squeeze={squeeze_cuts}, chain={chain_cuts}, "
         "interval={interval_cuts}, corner={corner_cuts}, "
-        "orientation={orientation_cuts}, orientation_box={orientation_box_cuts}), "
+        "orientation={orientation_cuts}, orientation_box={orientation_box_cuts}, "
+        "orientation_side={orientation_side_cuts}), "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
             columns=result.get("columns", "-"),
@@ -3734,6 +3873,7 @@ def main() -> None:
             corner_cuts=result.get("lazy_corner_sat_cuts", 0),
             orientation_cuts=result.get("lazy_orientation_cell_cuts", 0),
             orientation_box_cuts=result.get("lazy_orientation_box_cuts", 0),
+            orientation_side_cuts=result.get("lazy_orientation_side_zigzag_cuts", 0),
             elapsed=float(result["elapsed_seconds"]),
         )
     )
