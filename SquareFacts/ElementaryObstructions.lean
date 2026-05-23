@@ -16,6 +16,43 @@ def twiceTriangleArea (p q r : Point) : ℝ :=
 noncomputable def triangleArea (p q r : Point) : ℝ :=
   twiceTriangleArea p q r / 2
 
+/-- Squared Euclidean distance between two points in coordinates. -/
+def sqDistance (p q : Point) : ℝ :=
+  (q.1 - p.1) ^ 2 + (q.2 - p.2) ^ 2
+
+/--
+If two points lie in an `a × b` rectangle, then their squared distance is at
+most the squared diagonal length `a ^ 2 + b ^ 2`.
+-/
+theorem sqDistance_le_rectangle_diagonal
+    {a b : ℝ} {p q : Point}
+    (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hp : p ∈ RectangleScore.rectangle a b)
+    (hq : q ∈ RectangleScore.rectangle a b) :
+    sqDistance p q ≤ a ^ 2 + b ^ 2 := by
+  rcases (by simpa [RectangleScore.rectangle] using hp) with ⟨hpx, hpy⟩
+  rcases (by simpa [RectangleScore.rectangle] using hq) with ⟨hqx, hqy⟩
+  have hp0x : 0 ≤ p.1 := hpx.1
+  have hp0y : 0 ≤ p.2 := hpx.2
+  have hpxa : p.1 ≤ a := hpy.1
+  have hpyb : p.2 ≤ b := hpy.2
+  have hq0x : 0 ≤ q.1 := hqx.1
+  have hq0y : 0 ≤ q.2 := hqx.2
+  have hqxa : q.1 ≤ a := hqy.1
+  have hqyb : q.2 ≤ b := hqy.2
+  have hxdiff : |q.1 - p.1| ≤ a := by
+    rw [abs_le]
+    constructor <;> linarith
+  have hydiff : |q.2 - p.2| ≤ b := by
+    rw [abs_le]
+    constructor <;> linarith
+  have hx_sq : (q.1 - p.1) ^ 2 ≤ a ^ 2 := by
+    simpa [sq_abs] using (sq_le_sq₀ (abs_nonneg (q.1 - p.1)) ha).2 hxdiff
+  have hy_sq : (q.2 - p.2) ^ 2 ≤ b ^ 2 := by
+    simpa [sq_abs] using (sq_le_sq₀ (abs_nonneg (q.2 - p.2)) hb).2 hydiff
+  unfold sqDistance
+  linarith
+
 private lemma twiceTriangleArea_swap_left (p q r : Point) :
     twiceTriangleArea q p r = twiceTriangleArea p q r := by
   unfold twiceTriangleArea

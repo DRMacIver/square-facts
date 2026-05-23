@@ -20,7 +20,8 @@ SquareFacts.RotatedSquare.centeredRectangleScoreMeasure_real_openUnitSquare_ge_o
 
 Lean formalization has also started on the later TeX obstruction chapters.  In
 `doc/chapters/nmax_two_obstructions.tex`, the center-distance lemma is checked
-in squared-coordinate form and the triangle-in-rectangle estimate is checked in
+in squared-coordinate form, the rectangle diagonal distance estimate is checked
+without square roots, and the triangle-in-rectangle estimate is checked in
 explicit determinant-area form.
 
 ## Checked Ingredients
@@ -46,6 +47,9 @@ explicit determinant-area form.
 - `SquareFacts.ElementaryObstructions.center_sq_distance_ge_one_of_disjoint_openUnitSquare`:
   formal version of Lemma `lem:center-distance` from
   `doc/chapters/nmax_two_obstructions.tex`.
+- `SquareFacts.ElementaryObstructions.sqDistance_le_rectangle_diagonal`:
+  squared-coordinate version of the diagonal upper bound for two points in a
+  rectangle, used in the proof of Theorem `thm:three-square-thin`.
 - `SquareFacts.ElementaryObstructions.triangleArea_le_rectangle`: formal
   determinant-area version of Lemma `lem:triangle-rectangle` from
   `doc/chapters/nmax_two_obstructions.tex`.
