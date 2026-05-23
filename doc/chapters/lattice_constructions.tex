@@ -845,6 +845,73 @@ common axes, so the five squares have disjoint interiors and their centres lie
 in \(\rect{a}{b}\).
 \end{proof}
 
+\begin{proposition}[Tiled corner-centre construction]
+\label{prop:tiled-corner-center}
+Let \(m,n\geq1\) be integers, and let \(a,b>0\).  If
+\[
+  \frac{m^2}{a^2}+\frac{n^2}{b^2}\leq1,
+\]
+then
+\[
+  \Nmax(a,b)\geq (m+1)(n+1)+mn.
+\]
+\end{proposition}
+
+\begin{proof}
+Put \(A=a/m\) and \(B=b/n\).  The hypothesis says
+\[
+  \frac1{A^2}+\frac1{B^2}\leq1.
+\]
+Choose the same side directions \(u=(c,s)\) and \(v=(-s,c)\) as in
+Proposition~\ref{prop:five-square-corner-center}, with
+\[
+  c=\frac1A,\qquad s=\sqrt{1-\frac1{A^2}},
+\]
+so that \(s\geq1/B\).
+
+Place centers at every grid vertex
+\[
+  (rA,tB),\qquad 0\leq r\leq m,\quad 0\leq t\leq n,
+\]
+and at every cell center
+\[
+  \left((r+\tfrac12)A,(t+\tfrac12)B\right),
+  \qquad 0\leq r<m,\quad 0\leq t<n.
+\]
+There are \((m+1)(n+1)+mn\) centers, all in \(\rect{a}{b}\).
+
+It remains to check separation in the common \(u,v\) coordinates.  A
+difference between two grid vertices, or between two cell centers, has the
+form \((pA,qB)\) with \(p,q\in\mathbb Z\), not both zero.  If \(p\) and \(q\)
+have the same sign, or if one of them is zero, then its \(u\)-projection has
+absolute value at least \(1\), because \(Ac=1\) and \(Bs\geq1\).  If they are
+nonzero and have opposite signs, then its \(v\)-projection has absolute value
+at least
+\[
+  A s+B c\geq \frac AB+\frac BA\geq2
+\]
+in the smallest nonzero case, and is only larger for larger \(|p|\) or
+\(|q|\).
+
+A difference between a grid vertex and a cell center has the form
+\(((p+\tfrac12)A,(q+\tfrac12)B)\) with \(p,q\in\mathbb Z\).  If the two
+coordinates have the same sign, the \(u\)-projection has absolute value at
+least
+\[
+  \frac12 Ac+\frac12 Bs\geq1.
+\]
+If the two coordinates have opposite signs, the \(v\)-projection has absolute
+value at least
+\[
+  \frac12 As+\frac12 Bc
+  \geq
+  \frac12\left(\frac AB+\frac BA\right)
+  \geq1.
+\]
+Thus every pair of centers is separated by at least one unit on one of the
+common side axes.  The corresponding open unit-square interiors are disjoint.
+\end{proof}
+
 \begin{corollary}[Six-square sheared grid]
 \label{prop:six-square-sheared-grid}
 Let \(0<h\leq2\).  If

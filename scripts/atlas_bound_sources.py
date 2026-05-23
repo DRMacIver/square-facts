@@ -1541,6 +1541,22 @@ def initial_lower_bound(i: int, j: int, scale: int) -> tuple[int, str]:
         lower = 5
         source = "five_square_corner_center"
 
+    for x_cells in range(1, i // scale + 1):
+        for y_cells in range(1, j // scale + 1):
+            # Tile the rectangle into x_cells*y_cells subrectangles and use the
+            # corner-centre construction in every tile with a common
+            # orientation.  For cell dimensions u=i/(x_cells*scale) and
+            # v=j/(y_cells*scale), the condition is 1/u^2 + 1/v^2 <= 1.
+            if (
+                x_cells * x_cells * scale * scale * j * j
+                + y_cells * y_cells * scale * scale * i * i
+                <= i * i * j * j
+            ):
+                candidate = (x_cells + 1) * (y_cells + 1) + x_cells * y_cells
+                if candidate > lower:
+                    lower = candidate
+                    source = f"tiled_corner_center:{x_cells}x{y_cells}"
+
     return lower, source
 
 
