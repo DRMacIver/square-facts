@@ -199,7 +199,8 @@ grid as the first concrete target.
       and exact rational pair checks for chains that alternate between the two
       sides of a strip, resolving 108 more `N_max` grid cells on the first
       import.  This is a useful construction family for narrow rectangles just
-      below integer heights.
+      below integer heights.  Raising the Pythagorean direction cap from
+      `100` to `300` after that import found no further updates.
     - Optimizing the axis-aligned boundary-margin construction by choosing, at
       each corner, which incident side may use the unit collar gives no current
       improvement over the existing staggered count `2 floor(a) + 2 floor(b)`.
