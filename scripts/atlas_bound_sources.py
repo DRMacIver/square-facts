@@ -23,6 +23,15 @@ import numpy as np
 from bounds_atlas import AtlasRow
 
 
+@dataclass(frozen=True)
+class LayeredRowConstruction:
+    source: str
+    lengths: tuple[int, ...]
+    direction: tuple[int, int]
+    denominator: int
+    offsets: tuple[int, ...]
+
+
 MAX_SHEARED_GRID_ROWS = 12
 MAX_SHEARED_GRID_COLUMNS = 12
 LAYERED_45_ROW_BOUNDS = (
@@ -30,6 +39,113 @@ LAYERED_45_ROW_BOUNDS = (
     ("layered_45_rows:1-3-4-2", 10, 7, 7),
     ("layered_45_rows:1-3-5-6-4-2", 21, 11, 11),
     ("layered_45_rows:1-3-5-7-6-4-2", 28, 13, 13),
+)
+LAYERED_ROW_CONSTRUCTIONS = (
+    LayeredRowConstruction(
+        "layered_rows:2-3-2:D10",
+        (2, 3, 2),
+        (3, 1),
+        3,
+        (0, -2, -1),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:2-3-2:D29",
+        (2, 3, 2),
+        (5, 2),
+        5,
+        (0, -3, -1),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:2-3-2:D13",
+        (2, 3, 2),
+        (3, 2),
+        3,
+        (0, -1, 1),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:2-3-2:D34",
+        (2, 3, 2),
+        (5, 3),
+        5,
+        (0, -2, 1),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:3-3-2:D26",
+        (3, 3, 2),
+        (5, 1),
+        5,
+        (0, 1, 2),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:3-3-2:D17",
+        (3, 3, 2),
+        (4, 1),
+        4,
+        (0, 1, 2),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:2-3-3-2:D10",
+        (2, 3, 3, 2),
+        (3, 1),
+        3,
+        (0, -2, -1, 0),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:2-3-3-2:D29",
+        (2, 3, 3, 2),
+        (5, 2),
+        5,
+        (0, -3, -1, 1),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:2-3-3-2:D5",
+        (2, 3, 3, 2),
+        (2, 1),
+        2,
+        (0, -1, 0, 1),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:2-3-3-2:D34",
+        (2, 3, 3, 2),
+        (5, 3),
+        5,
+        (0, -2, 1, 4),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:2-3-3-2:D13",
+        (2, 3, 3, 2),
+        (3, 2),
+        3,
+        (0, -1, 1, 3),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:2-3-3-2:D41",
+        (2, 3, 3, 2),
+        (5, 4),
+        5,
+        (0, -1, 3, 7),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:2-3-3-2:D25",
+        (2, 3, 3, 2),
+        (4, 3),
+        4,
+        (0, -1, 2, 5),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:2-4-4-2:D5",
+        (2, 4, 4, 2),
+        (2, 1),
+        2,
+        (0, -3, -2, -1),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:2-4-4-2:D29",
+        (2, 4, 4, 2),
+        (5, 2),
+        5,
+        (0, -8, -6, -4),
+    ),
 )
 ROTATED_WITNESS_DIRECTIONS = (
     (1, 20),
@@ -114,6 +230,52 @@ def ceil_div_sqrt_units(numerator: int, denominator: int) -> int:
     ):
         value -= 1
     return value
+
+
+def layered_row_threshold(
+    construction: LayeredRowConstruction, scale: int
+) -> tuple[int, int, int]:
+    """Return count and atlas grid side indices for a layered-row construction."""
+
+    p, q = construction.direction
+    denominator = construction.denominator
+    norm_square = p * p + q * q
+    x_values: list[int] = []
+    y_values: list[int] = []
+    for row, length in enumerate(construction.lengths):
+        offset = construction.offsets[row]
+        for endpoint in (0, length - 1):
+            t_numerator = offset + endpoint * denominator
+            x_values.append(p * t_numerator - q * row * denominator)
+            y_values.append(q * t_numerator + p * row * denominator)
+
+    width_numerator = max(x_values) - min(x_values)
+    height_numerator = max(y_values) - min(y_values)
+    denominator_square = denominator * denominator * norm_square
+    width = ceil_div_sqrt_units(scale * width_numerator, denominator_square)
+    height = ceil_div_sqrt_units(scale * height_numerator, denominator_square)
+    return sum(construction.lengths), width, height
+
+
+def read_n_layered_row_lowers(
+    config: BoundSourceConfig,
+    existing: dict[tuple[int, int], AtlasRow],
+) -> dict[tuple[int, int], tuple[int, str]]:
+    """Import explicit rational-offset layered-row lower bounds."""
+
+    updates: dict[tuple[int, int], tuple[int, str]] = {}
+    for construction in LAYERED_ROW_CONSTRUCTIONS:
+        count, width, height = layered_row_threshold(construction, config.scale)
+        if width > config.max_index or height > config.max_index:
+            continue
+        for key in {(width, height), (height, width)}:
+            row = existing.get(key)
+            if row is not None and row.lower >= count:
+                continue
+            previous = updates.get(key)
+            if previous is None or count > previous[0]:
+                updates[key] = (count, construction.source)
+    return updates
 
 
 def ceil_sqrt(value: int) -> int:

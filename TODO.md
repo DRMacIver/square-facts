@@ -169,9 +169,12 @@ grid as the first concrete target.
       likewise gave no improvements anywhere on the current atlas.
     - Centered, left/right-aligned, and simple stair-offset layered-row
       profiles with small primitive directions are currently dominated by the
-      committed lower-bound sources.  The only recent useful exact layered-row
-      additions were the small `45^\circ` square thresholds now recorded in
-      Corollary `small-45-layered-squares`.
+      committed lower-bound sources.  A small set of non-centered rational
+      offsets did help: `make atlas-n-layered-rows` imports the profiles
+      recorded in Corollary `rational-offset-layered-rows`, improving 814
+      lower bounds after monotone propagation.  Broader profile
+      mining should stay targeted; unbounded LP/profile sweeps get expensive
+      quickly and need careful exactification before atlas import.
     - Optimizing the axis-aligned boundary-margin construction by choosing, at
       each corner, which incident side may use the unit collar gives no current
       improvement over the existing staggered count `2 floor(a) + 2 floor(b)`.

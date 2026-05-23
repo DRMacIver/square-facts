@@ -24,6 +24,7 @@ from atlas_bound_sources import (
     contained_upper_bound,
     initial_lower_bound,
     read_n_boundary_stack_lowers,
+    read_n_layered_row_lowers,
     read_n_one_sided_boundary_lowers,
     read_n_separated_sum_lowers,
     read_certified_lowers,
@@ -119,6 +120,11 @@ def parser() -> argparse.ArgumentParser:
         help="derive N_max lower bounds by joining N packings with a sqrt(2) gap",
     )
     argument_parser.add_argument(
+        "--n-layered-row-lowers",
+        action="store_true",
+        help="import explicit rational-offset layered-row N_max lower bounds",
+    )
+    argument_parser.add_argument(
         "--bound-families",
         action="store_true",
         help="recompute expensive lattice lower tables and cell-cover upper bounds",
@@ -181,13 +187,14 @@ def main() -> None:
         or args.n_boundary_lowers
         or args.n_boundary_stack_lowers
         or args.n_separated_sum_lowers
+        or args.n_layered_row_lowers
         or args.bound_families
     ):
         raise SystemExit(
             "choose at least one of --direct-lowers, --direct-bounds, "
             "--source-bounds, --rotated-witness-lowers, --n-boundary-lowers, "
-            "--n-boundary-stack-lowers, --n-separated-sum-lowers, or "
-            "--bound-families"
+            "--n-boundary-stack-lowers, --n-separated-sum-lowers, "
+            "--n-layered-row-lowers, or --bound-families"
         )
     config = make_config(args)
     n_existing = read_existing_atlas(config.atlas_path)
@@ -204,6 +211,7 @@ def main() -> None:
     n_boundary_lowers = {}
     n_boundary_stack_lowers = {}
     n_separated_sum_lowers = {}
+    n_layered_row_lowers = {}
     sat_uppers = {}
     shifted_s_threshold_n_uppers = {}
     s_witness_lowers = {}
@@ -229,6 +237,8 @@ def main() -> None:
         n_boundary_stack_lowers = read_n_boundary_stack_lowers(config, n_existing)
     if args.n_separated_sum_lowers:
         n_separated_sum_lowers = read_n_separated_sum_lowers(config, n_existing)
+    if args.n_layered_row_lowers:
+        n_layered_row_lowers = read_n_layered_row_lowers(config, n_existing)
 
     n_rows: list[AtlasRow] = []
     s_rows: list[AtlasRow] = []
@@ -277,6 +287,7 @@ def main() -> None:
                 n_boundary_lowers,
                 n_boundary_stack_lowers,
                 n_separated_sum_lowers,
+                n_layered_row_lowers,
             ):
                 certified = source_lower.get(key)
                 if certified is None:
