@@ -98,6 +98,70 @@ grid as the first concrete target.
    source of impossibility results, they feed subadditivity and strip
    recursion, and they will provide pruning information for any future
    exhaustive search.
+   Current `a < 1` audit: in the present `atlas/bounds.csv`, after applying
+   the narrow three-square parity-strip direct rule and the
+   `0.93 x 1.44` SAT certificate, the `min(a,b) < 1` region
+   has 1,060 unresolved rows, or 530 up to symmetry, and
+   every one of these rows has gap `1`.  The unresolved lower values range from
+   `3` through `9`.  The low-width near-integer bands, such as
+   `0.21 x 2.99`, are upper-bound problems: existing construction searches and
+   the current analytic lower sources do not reach the next value.  The
+   tentative diagonal-threshold upper pattern
+   `N_max(w,h) <= floor(sqrt(w^2+h^2)) + 1` matches every unresolved row with
+   `w <= 0.41`, but it is already false for the atlas once `w=0.42`, where
+   committed same-orientation zigzag lower bounds give more centers than that
+   formula allows.  Thus the `a < 1` resolution likely splits into a genuinely
+   narrow diagonal/endpoint-line obstruction and a wider-strip threshold problem
+   where the existing lattice, sheared-grid, and zigzag lower constructions are
+   close to sharp but still need matching upper bounds or stronger analytic
+   constructions.
+   More detailed current classification, up to symmetry: 391 unresolved rows
+   still have lower source `axis_grid`, 75 have lower source `monotone_lower`,
+   59 have the `45`-degree lattice-average lower source, and the remaining 5 are
+   isolated stronger sources.  By lower value, the unresolved rows split as
+   `148` with lower `3`, `100` with lower `4`, `184` with lower `5`, `21` with
+   lower `6`, `37` with lower `7`, `26` with lower `8`, and `14` with lower
+   `9`.  This makes the narrow diagonal band the most coherent analytic target:
+   it covers every current unresolved row with `w <= 0.41`, but not the wider
+   rows where zigzag/lattice lower bounds already beat the diagonal-chain count.
+   A first completed subcase is now Theorem
+   `thm:exact-very-narrow-strip`: for
+   `w <= (sqrt(2)-1)/2`, the exact value is the diagonal-chain count
+   `floor(sqrt(w^2+h^2))+1`.  On the `0.01` atlas this covers widths through
+   `0.20`, so it explains why the first remaining diagonal-band difficulty
+   appears at width `0.21`.  The first diagonal threshold is also exact:
+   Corollary `cor:exact-first-diagonal-threshold` proves the diagonal-chain
+   value whenever `w <= (4 sqrt(2) - 2 sqrt(3))/5` and
+   `sqrt(w^2+h^2) < 2`.  This repackages the narrow three-square obstruction
+   for the `N_max <= 2` threshold; it does not touch the four-square
+   orientation-compatibility gap at `0.21 x 2.99`.  Corollary
+   `cor:narrow-three-parity-strip` records the useful salvage of the
+   consecutive-triples recursion: if `w <= 1/sqrt(2)` and
+   `H(w)=min(sqrt(4-w^2), 2sqrt(2)-2w)`, then
+   `N_max(w,h) <= 2(floor(h/H(w))+1)`.  The direct atlas updater source
+   `narrow_three_parity_strip` closes 31 symmetry-unique gap-1 rows, but the
+   remaining low-width near-integer rows still need compatibility information
+   beyond independent three-center spans.  Corollary
+   `cor:chord-certified-diagonal-band` now records the exact diagonal bands
+   that are already certified by the variable-offset and short-offset
+   chord-strip obstructions, so the remaining diagonal-band work can focus on
+   cases not covered by those endpoint-line inequalities.  A complementary
+   completed wider-strip subcase is Corollary
+   `cor:exact-alternating-chain-band`: for
+   `sqrt(2)-1 <= w <= 1/sqrt(2)`, the alternating `45`-degree chain is exact on
+   each interval
+   `(n-1)(sqrt(2)-w) <= h < sqrt(1-w^2) + (n-1)(sqrt(2)-w)`.
+   The elementary axis-chain counterpart is also recorded as
+   `cor:exact-axis-chain-band`, giving exact values on
+   `n-1 <= h < n sqrt(1-w^2)`.
+   In the smaller `a < 1`, `b <= 2` range, a targeted SAT certificate now proves
+   `N_max(0.93,1.44)=3`: `sat/certificates/0p93x1p44-n4-grid0p03.json` rules
+   out four centers on a `0.03` center grid using atlas, rotated-box,
+   triple-area, and orientation-cell cuts.  After symmetry, the still-unresolved
+   cells in this range are
+   `0.76 x 1.96`, `0.77 x 1.93`, `0.81 x 1.82`, `0.82 x 1.79`,
+   `0.83 x 1.76`, `0.85 x 1.70`, `0.87 x 1.64`, `0.88 x 1.61`, and
+   `0.91 x 1.51`, all with `3 <= N_max <= 4`.
 10. Generalize the new area-diameter obstruction for three squares.  The
     current rules prove `N_max(a,b) <= 2` from `ab < 1` plus
     `a^2 + b^2 < 2`, and from the sharper diagonal-sensitive area condition;
@@ -493,6 +557,24 @@ grid as the first concrete target.
       rows `0,100,199,298` was still `unknown` at a `1M` node budget, so this
       needs either a stronger line-chord theorem or more structure than simply
       widening each selected cell across the whole strip.
+    - Current analytic reduction for the narrow diagonal band: order
+      `m+1` centers by height, take the line through the bottom and top
+      centers, and write the intermediate centers as `(s_i,t_i)` in endpoint
+      line coordinates, with endpoints `(0,0)` and `(c,0)`.  A resolved
+      diagonal-band theorem would follow from proving that, for
+      `0 <= w <= sqrt(2)-1`, the following necessary conditions force
+      `c >= m`.  Consecutive center-distance constraints give
+      `(s_{i+1}-s_i)^2+(t_{i+1}-t_i)^2 >= 1`, with `t_0=t_m=0`;
+      the endpoint-line chord intervals give
+      `c >= 1 + sum_i min(1, sqrt(2)-2|t_i|)` for the `m-1` middle squares;
+      and the original width-`w` rectangle gives a projection constraint:
+      for some endpoint-line horizontal direction cosine `u`, with
+      `0 <= u <= w/c`, the numbers
+      `u s_i - sqrt(1-u^2) t_i` for all centers have range at most `w`.
+      Proving this finite-dimensional inequality would give
+      `N_max(w,h) <= floor(sqrt(w^2+h^2))+1` throughout that narrow band,
+      matching the diagonal-chain construction there and closing the present
+      low-width near-integer gaps.
     - The vertical chord checker now also folds in two analytic lower bounds
       before angle splitting: the inscribed-disk half-chord gives lower/upper
       extent at least `sqrt(1/4-r^2)`, and the offset-square chord lemma gives

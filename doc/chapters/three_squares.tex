@@ -555,6 +555,88 @@ are opposite corners.  Lemma~\ref{lem:opposite-corner-three-square-obstruction}
 gives the same contradiction.
 \end{proof}
 
+\begin{corollary}[Narrow three-square parity strip]
+\label{cor:narrow-three-parity-strip}
+Let \(0\leq w\leq1/\sqrt2\), and put
+\[
+  H(w)=\min\{\sqrt{4-w^2},\,2\sqrt2-2w\}.
+\]
+Then, for every \(h\geq0\),
+\[
+  \Nmax(w,h)\leq2\left(\floor{\frac{h}{H(w)}}+1\right).
+\]
+\end{corollary}
+
+\begin{proof}
+Order the centers by height, writing them as
+\[
+  P_1,\ldots,P_n,\qquad y_1\leq\cdots\leq y_n .
+\]
+For each \(i\leq n-2\), the three centers \(P_i,P_{i+1},P_{i+2}\) have
+horizontal span at most \(w\) and vertical span \(s=y_{i+2}-y_i\).  If
+\(s<H(w)\), then
+\[
+  s^2+w^2<4,\qquad s+2w<2\sqrt2.
+\]
+Their own bounding rectangle has width \(w'\leq w\) and height \(s\), so the
+same strict inequalities hold with \(w'\) in place of \(w\).
+Theorem~\ref{thm:narrow-three-square-obstruction} would put at most two centers
+in that smaller rectangle, a contradiction.  Hence
+\[
+  y_{i+2}-y_i\geq H(w)
+\]
+for every \(i\leq n-2\).
+
+Apply this to the odd-indexed and even-indexed subsequences separately.  Each
+subsequence lies in an interval of height at most \(h\), and consecutive terms
+in it are separated by at least \(H(w)\).  Therefore each subsequence has at
+most \(\floor{h/H(w)}+1\) centers, and summing the two parities gives the
+claim.
+\end{proof}
+
+\begin{corollary}[Exact first diagonal threshold]
+\label{cor:exact-first-diagonal-threshold}
+Let
+\[
+  \omega=\frac{4\sqrt2-2\sqrt3}{5}.
+\]
+If \(0\leq w\leq\omega\), \(h\geq0\), and
+\[
+  \sqrt{w^2+h^2}<2,
+\]
+then
+\[
+  \Nmax(w,h)=\floor{\sqrt{w^2+h^2}}+1.
+\]
+\end{corollary}
+
+\begin{proof}
+Put \(D=\sqrt{w^2+h^2}\).  The lower bound is the diagonal-chain construction:
+for \(D>0\), orient the squares with one side direction parallel to \((w,h)\)
+and place centers at unit spacing along the diagonal segment; the case \(D=0\)
+is immediate.
+If \(D<1\), then Lemma~\ref{lem:center-distance} gives \(\Nmax(w,h)\leq1\).
+
+It remains to consider \(1\leq D<2\).  The number \(\omega\) is the smaller
+positive root of
+\[
+  \sqrt{4-w^2}+2w=2\sqrt2.
+\]
+The left-hand side is increasing for \(0\leq w\leq\omega\), so \(w\leq\omega\)
+gives
+\[
+  \sqrt{4-w^2}+2w\leq2\sqrt2.
+\]
+Since \(D<2\), we have \(h<\sqrt{4-w^2}\), and therefore
+\[
+  h+2w<2\sqrt2.
+\]
+Also \(\omega<1/\sqrt2\).  The narrow three-square obstruction,
+Theorem~\ref{thm:narrow-three-square-obstruction}, gives
+\(\Nmax(w,h)\leq2\).  Since \(\floor D+1=2\) in this case, the upper bound
+matches the diagonal-chain lower bound.
+\end{proof}
+
 \begin{theorem}[Small-area chord obstruction]\label{thm:small-area-chord-three}
 Let
 \[
@@ -737,6 +819,31 @@ so \(n\leq h/d+1\), and hence
 \[
   n\leq \left\lfloor\frac{h}{d}\right\rfloor+1.
 \]
+\end{proof}
+
+\begin{corollary}[Exact axis-chain bands]
+\label{cor:exact-axis-chain-band}
+Let \(0\leq w<1\), put \(d=\sqrt{1-w^2}\), and let \(n\geq1\) be an integer.
+If
+\[
+  n-1\leq h<nd,
+\]
+then
+\[
+  \Nmax(w,h)=n.
+\]
+\end{corollary}
+
+\begin{proof}
+The lower bound is the vertical axis-chain construction: place \(n\)
+axis-parallel unit squares with centers \((0,0),(0,1),\ldots,(0,n-1)\).  Their
+interiors are disjoint and their centers lie in \(\rect{w}{h}\).
+
+If \(n+1\) squares existed, Theorem~\ref{thm:ordered-strip} would give
+\[
+  n+1\leq\left\lfloor\frac{h}{d}\right\rfloor+1,
+\]
+and hence \(h\geq nd\), contrary to the hypothesis.
 \end{proof}
 
 \begin{theorem}[Middle-line chord strip obstruction]
@@ -930,6 +1037,121 @@ Lemma~\ref{lem:short-offset-square-chord} for each middle square.  The
 hypothesis \(wh\leq m\tau d\) gives \(r_k\leq\tau\), so every middle chord has
 length at least \(1\).  The endpoint line segment must therefore have length
 at least \(1+(m-1)=m\), contradicting the diagonal bound.
+\end{proof}
+
+\begin{corollary}[Chord-certified diagonal bands]
+\label{cor:chord-certified-diagonal-band}
+Let \(0\leq w<1\), put
+\[
+  d=\sqrt{1-w^2},\qquad D=\sqrt{w^2+h^2},\qquad P=wh,
+\]
+and let \(m\geq2\) be an integer with
+\[
+  m-1\leq D<m .
+\]
+If
+\[
+  \frac{P}{D}\geq\frac{\sqrt2-1}{2},\qquad
+  P\leq\frac{md}{2},\qquad
+  m^2d^2\geq2(m-1)P,
+\]
+and
+\[
+  D+\frac{2(m-1)P}{D}<1+(m-1)\sqrt2,
+\]
+then
+\[
+  \Nmax(w,h)=m.
+\]
+The same conclusion holds under the simpler short-offset hypothesis
+\[
+  P\leq m\frac{\sqrt2-1}{2}d .
+\]
+\end{corollary}
+
+\begin{proof}
+The diagonal-chain construction gives
+\[
+  \Nmax(w,h)\geq\floor D+1=m.
+\]
+The first set of hypotheses gives \(\Nmax(w,h)\leq m\) by
+Theorem~\ref{thm:chord-strip}.  Under the short-offset hypothesis, the same
+upper bound is Corollary~\ref{cor:short-offset-chord-strip}.
+\end{proof}
+
+\begin{theorem}[Exact very-narrow strip formula]
+\label{thm:exact-very-narrow-strip}
+Let
+\[
+  \tau=\frac{\sqrt2-1}{2}.
+\]
+If \(0\leq w\leq\tau\) and \(h\geq0\), then
+\[
+  \Nmax(w,h)=\floor{\sqrt{w^2+h^2}}+1.
+\]
+\end{theorem}
+
+\begin{proof}
+The lower bound is the diagonal-chain construction: if
+\(D=\sqrt{w^2+h^2}>0\), orient all squares with one side direction parallel to
+\((w,h)\), and place centers at unit spacing along the diagonal segment of
+\(\rect{w}{h}\).  This gives \(\floor D+1\) interior-disjoint unit squares.  If
+\(D=0\), the one-square lower bound is immediate.
+
+It remains to prove the upper bound.  Suppose \(n\) interior-disjoint unit
+squares have centers \(P_0,\ldots,P_{n-1}\) in a \(w\times h\) rectangle,
+ordered by height.  The cases \(n\leq1\) are trivial, so assume \(n\geq2\).  Put
+\[
+  P_0=(x_0,y_0),\qquad P_{n-1}=(x_1,y_1),
+\]
+and let
+\[
+  c=|P_{n-1}-P_0|,\qquad Y=y_1-y_0 .
+\]
+The center-distance lemma gives
+\[
+  y_{i+1}-y_i\geq d:=\sqrt{1-w^2}
+\]
+for each consecutive pair, because their horizontal separation is at most
+\(w<1\).  Hence, for every middle center \(P_i\), the perpendicular foot from
+\(P_i\) to the endpoint line \(P_0P_{n-1}\) lies on the endpoint segment.  Indeed
+\[
+  (P_i-P_0)\cdot(P_{n-1}-P_0)
+  \geq (y_i-y_0)Y-w^2
+  \geq 2d^2-w^2
+  =2-3w^2>0,
+\]
+and the same estimate applied from the other endpoint gives
+\[
+  (P_{n-1}-P_i)\cdot(P_{n-1}-P_0)>0.
+\]
+
+Let \(r_i\) be the distance from a middle center \(P_i\) to the endpoint line.
+The triangle with vertices \(P_0,P_i,P_{n-1}\) lies in a rectangle of width
+\(w\) and height \(Y\), so its area is at most \(wY/2\).  Therefore
+\[
+  r_i=\frac{2[P_0P_iP_{n-1}]}{c}\leq\frac{wY}{c}\leq w\leq\tau .
+\]
+
+Intersect all \(n\) squares with the endpoint line.  The two endpoint squares
+contribute inward half-chords of length at least \(1/2\).  For each middle
+square, Lemma~\ref{lem:short-offset-square-chord} gives a chord of length at
+least \(1\), since its center is at distance at most \(\tau\) from the line.
+Because \(r_i<1/2\), the inscribed disk also shows that this middle chord
+contains the perpendicular foot, hence a point of the endpoint segment.
+
+The line intervals have disjoint interiors.  A middle interval is connected,
+contains a point of the endpoint segment, and is disjoint from the two endpoint
+half-chords, so it must lie between their inner endpoints.  Thus the endpoint
+segment must contain the two half-chords and the \(n-2\) middle chords, giving
+\[
+  c\geq 1+(n-2)=n-1.
+\]
+Since the endpoint distance is at most the rectangle diagonal,
+\[
+  n-1\leq c\leq\sqrt{w^2+h^2}.
+\]
+Therefore \(n\leq\floor{\sqrt{w^2+h^2}}+1\), as required.
 \end{proof}
 
 \begin{theorem}[Top-strip recursion]\label{thm:top-strip-recursion}

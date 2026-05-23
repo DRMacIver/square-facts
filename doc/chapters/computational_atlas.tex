@@ -195,6 +195,21 @@ Theorem~\ref{thm:narrow-three-square-obstruction}, adds the direct rule
   \quad\Longrightarrow\quad
   \Nmax(a,b)\leq2.
 \]
+The parity-strip consequence,
+Corollary~\ref{cor:narrow-three-parity-strip}, uses the same three-square
+obstruction on every consecutive triple in height order.  For
+\(w=\min(a,b)\leq1/\sqrt2\), \(h=\max(a,b)\), and
+\[
+  H(w)=\min\{\sqrt{4-w^2},\,2\sqrt2-2w\},
+\]
+it gives the direct upper bound
+\[
+  \Nmax(w,h)\leq2\left(\floor{\frac{h}{H(w)}}+1\right).
+\]
+Corollary~\ref{cor:exact-first-diagonal-threshold} packages the first
+diagonal-threshold consequence: for
+\(\min(a,b)\leq(4\sqrt2-2\sqrt3)/5\) and \(a^2+b^2<4\), the diagonal-chain
+lower bound is already exact.
 The ordered strip obstruction of Theorem~\ref{thm:ordered-strip}
 also gives
 \[
@@ -205,6 +220,8 @@ also gives
     \frac{\max(a,b)}{\sqrt{1-\min(a,b)^2}}
   \right\rfloor+1.
 \]
+When this upper bound meets the vertical axis-chain lower construction, it gives
+the exact bands recorded in Corollary~\ref{cor:exact-axis-chain-band}.
 For strips of width at most \(1\), the direct-bound updater can also use the
 middle-line chord obstruction, Theorem~\ref{thm:middle-line-chord-strip}.  If
 \(w=\min(a,b)\leq1\), \(h=\max(a,b)\), \(d=\sqrt{1-w^2}\), and
@@ -213,6 +230,9 @@ middle-line chord obstruction, Theorem~\ref{thm:middle-line-chord-strip}.  If
   \Nmax(w,h)\leq
   \max\left\{1,\left\lfloor\frac{h-d}{\lambda(w)}\right\rfloor+2\right\}.
 \]
+Together with the alternating \(45^\circ\) chain lower bound, this gives the
+exact moderate-width bands of
+Corollary~\ref{cor:exact-alternating-chain-band}.
 The chord strip obstruction, Theorem~\ref{thm:chord-strip}, gives one more
 thin-strip rule.  With \(D=\sqrt{w^2+h^2}\), \(P=wh\),
 \(d=\sqrt{1-w^2}\), and an integer \(m\geq2\),
@@ -229,6 +249,16 @@ and
 It also uses the short-offset corollary,
 Corollary~\ref{cor:short-offset-chord-strip}, which replaces the variable
 offset inequality by the simpler condition \(P\leq m((\sqrt2-1)/2)d\).
+When the diagonal length satisfies \(m-1\leq\sqrt{w^2+h^2}<m\), these same
+upper bounds certify exact diagonal-chain values by
+Corollary~\ref{cor:chord-certified-diagonal-band}.
+The exact very-narrow strip formula,
+Theorem~\ref{thm:exact-very-narrow-strip}, gives the direct value
+\[
+  w\leq\frac{\sqrt2-1}{2}
+  \quad\Longrightarrow\quad
+  \Nmax(w,h)=\floor{\sqrt{w^2+h^2}}+1.
+\]
 The direct-bound updater also applies the grid-step version of
 Theorem~\ref{thm:top-strip-recursion}: for a side \(w<1\), increasing the
 other side by one grid step either changes nothing, or leaves at most one

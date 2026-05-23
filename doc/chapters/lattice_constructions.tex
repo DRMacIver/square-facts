@@ -128,6 +128,46 @@ Thus every pair of centers is separated by at least one unit on one of the
 common square axes.  Their open unit-square interiors are therefore disjoint.
 \end{proof}
 
+\begin{corollary}[Exact alternating-chain bands]
+\label{cor:exact-alternating-chain-band}
+Let
+\[
+  \sqrt2-1\leq w\leq\frac1{\sqrt2},
+  \qquad
+  d=\sqrt{1-w^2},
+  \qquad
+  \lambda=\sqrt2-w .
+\]
+For any integer \(n\geq1\), if
+\[
+  (n-1)\lambda\leq h<d+(n-1)\lambda,
+\]
+then
+\[
+  \Nmax(w,h)=n.
+\]
+\end{corollary}
+
+\begin{proof}
+In the stated range for \(w\),
+\[
+  \max\left\{\frac1{\sqrt2},\,\sqrt2-w\right\}
+  =
+  \min\{1,\,\sqrt2-w\}
+  =\lambda .
+\]
+The alternating \(45^\circ\) chain,
+Proposition~\ref{prop:alternating-45-chain}, gives
+\(\Nmax(w,h)\geq n\).
+
+If \(n+1\) squares existed, Theorem~\ref{thm:middle-line-chord-strip} would
+force
+\[
+  h\geq d+(n-1)\lambda,
+\]
+contrary to the hypothesis.  Hence \(\Nmax(w,h)\leq n\).
+\end{proof}
+
 This chapter records systematic rotated-lattice improvements of these lower
 bounds.
 

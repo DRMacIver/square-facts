@@ -238,6 +238,31 @@ def floor_div_sqrt(numerator: int, denominator: int) -> int:
     return value
 
 
+def below_narrow_three_linear_gap(
+    gaps: int, short: int, long: int, scale: int
+) -> bool:
+    """Return whether gaps * (2 sqrt(2) scale - 2 short) <= long."""
+
+    return 8 * gaps * gaps * scale * scale <= (long + 2 * gaps * short) ** 2
+
+
+def floor_div_narrow_three_linear_gap(short: int, long: int, scale: int) -> int:
+    """Return floor(long / (2 sqrt(2) scale - 2 short)), exactly."""
+
+    low = 0
+    high = 1
+    while below_narrow_three_linear_gap(high, short, long, scale):
+        low = high
+        high *= 2
+    while high - low > 1:
+        middle = (low + high) // 2
+        if below_narrow_three_linear_gap(middle, short, long, scale):
+            low = middle
+        else:
+            high = middle
+    return low
+
+
 def less_than_sum_of_square_roots(value: int, first: int, second: int) -> bool:
     """Return whether value < sqrt(first) + sqrt(second), exactly."""
 
@@ -1365,6 +1390,14 @@ def upper_bound(
         upper = 2
         source = "narrow_three_square"
 
+    if 2 * short * short <= scale * scale:
+        diagonal_gap_count = floor_div_sqrt(long, 4 * scale * scale - short * short)
+        linear_gap_count = floor_div_narrow_three_linear_gap(short, long, scale)
+        parity_upper = 2 * (max(diagonal_gap_count, linear_gap_count) + 1)
+        if parity_upper < upper:
+            upper = parity_upper
+            source = "narrow_three_parity_strip"
+
     if (
         short < scale
         and long * long < 4 * (scale * scale - short * short)
@@ -1395,6 +1428,12 @@ def upper_bound(
         if strip_upper < upper:
             upper = strip_upper
             source = "ordered_center_strip"
+
+    if (scale + 2 * short) * (scale + 2 * short) <= 2 * scale * scale:
+        very_narrow_upper = isqrt(diagonal_squared) // scale + 1
+        if very_narrow_upper < upper:
+            upper = very_narrow_upper
+            source = "exact_very_narrow_strip"
 
     if (
         short <= scale
