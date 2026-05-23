@@ -189,9 +189,11 @@ grid as the first concrete target.
       sheared subfamily to \(p\leq120\) added 82 more direct `N_max` lower
       updates, resolved 4 more cells after propagation, and reduced the
       number of max-gap cells by 8; this was a much smaller payoff for a
-      noticeable runtime increase.  Broader profile mining should stay
-      targeted; unbounded LP/profile sweeps get expensive quickly and need
-      careful exactification before atlas import.
+      noticeable runtime increase.  A wider-shear diagnostic over
+      \(p\leq40\) and \(-24\leq s\leq24\), excluding the already imported
+      shears and the unsheared case, found no direct lower-bound improvements.
+      Broader profile mining should stay targeted; unbounded LP/profile sweeps
+      get expensive quickly and need careful exactification before atlas import.
     - Optimizing the axis-aligned boundary-margin construction by choosing, at
       each corner, which incident side may use the unit collar gives no current
       improvement over the existing staggered count `2 floor(a) + 2 floor(b)`.
