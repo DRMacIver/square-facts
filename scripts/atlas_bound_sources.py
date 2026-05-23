@@ -440,21 +440,6 @@ def below_offset_chord_strip_threshold(
     return comparison <= 0 or comparison * comparison < 4 * left * left * base
 
 
-def diameter_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None:
-    best: tuple[int, int, int] | None = None
-    for m in range(1, 10):
-        for n in range(1, 10):
-            pieces = m * n
-            if best is not None and pieces >= best[0]:
-                continue
-            if i * i * n * n + j * j * m * m < scale * scale * m * m * n * n:
-                best = (pieces, m, n)
-    if best is None:
-        return None
-    pieces, m, n = best
-    return pieces, f"diameter_cover:{m}x{n}"
-
-
 @cache
 def independence_number(adjacency: tuple[int, ...]) -> int:
     """Return the exact independence number of a small bitset graph."""
@@ -489,17 +474,9 @@ def independence_number(adjacency: tuple[int, ...]) -> int:
     return solve((1 << len(adjacency)) - 1)
 
 
-@cache
-def cell_cover_bound(
+def cell_cover_graph_bound(
     i: int, j: int, scale: int, columns: int, rows: int
-) -> int | None:
-    """Upper bound from a uniform cell cover and center-distance incompatibility."""
-
-    if i * i * rows * rows + j * j * columns * columns >= (
-        scale * scale * columns * columns * rows * rows
-    ):
-        return None
-
+) -> int:
     vertex_count = columns * rows
     adjacency = [0] * vertex_count
     threshold = scale * scale * columns * columns * rows * rows
@@ -518,6 +495,110 @@ def cell_cover_bound(
                         adjacency[right] |= 1 << left
 
     return independence_number(tuple(adjacency))
+
+
+def diameter_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None:
+    best: tuple[int, int, int] | None = None
+    for m in range(1, 10):
+        for n in range(1, 10):
+            pieces = m * n
+            if best is not None and pieces >= best[0]:
+                continue
+            if i * i * n * n + j * j * m * m < scale * scale * m * m * n * n:
+                best = (pieces, m, n)
+    if best is None:
+        return None
+    pieces, m, n = best
+    return pieces, f"diameter_cover:{m}x{n}"
+
+
+@cache
+def cell_cover_bound(
+    i: int, j: int, scale: int, columns: int, rows: int
+) -> int | None:
+    """Upper bound from a uniform cell cover and center-distance incompatibility."""
+
+    if rows > columns:
+        return cell_cover_bound(j, i, scale, rows, columns)
+
+    threshold = scale * scale * columns * columns * rows * rows
+
+    def cells_conflict(column_gap: int, row_gap: int) -> bool:
+        dx = (column_gap + 1) * i * rows
+        dy = (row_gap + 1) * j * columns
+        return dx * dx + dy * dy < threshold
+
+    if not cells_conflict(0, 0):
+        return None
+
+    if rows > 5 or columns > 12:
+        return cell_cover_graph_bound(i, j, scale, columns, rows)
+
+    same_column_conflicts = [0] * rows
+    for row in range(rows):
+        for other in range(rows):
+            if row != other and cells_conflict(0, abs(row - other)):
+                same_column_conflicts[row] |= 1 << other
+
+    valid_masks: list[int] = []
+    for mask in range(1 << rows):
+        remaining = mask
+        valid = True
+        while remaining and valid:
+            bit = remaining & -remaining
+            row = bit.bit_length() - 1
+            remaining ^= bit
+            if remaining & same_column_conflicts[row]:
+                valid = False
+        if valid:
+            valid_masks.append(mask)
+
+    max_column_gap = 0
+    for column_gap in range(1, columns):
+        if any(cells_conflict(column_gap, row_gap) for row_gap in range(rows)):
+            max_column_gap = column_gap
+
+    forbidden: dict[tuple[int, int], int] = {}
+    for column_gap in range(1, max_column_gap + 1):
+        row_forbidden = [0] * rows
+        for row in range(rows):
+            for other in range(rows):
+                if cells_conflict(column_gap, abs(row - other)):
+                    row_forbidden[row] |= 1 << other
+
+        for mask in valid_masks:
+            blocked = 0
+            remaining = mask
+            while remaining:
+                bit = remaining & -remaining
+                row = bit.bit_length() - 1
+                remaining ^= bit
+                blocked |= row_forbidden[row]
+            forbidden[(column_gap, mask)] = blocked
+
+    weights = {mask: mask.bit_count() for mask in valid_masks}
+    states: dict[tuple[int, ...], int] = {(): 0}
+    for _ in range(columns):
+        next_states: dict[tuple[int, ...], int] = {}
+        for state, value in states.items():
+            for mask in valid_masks:
+                if any(
+                    mask & forbidden[(column_gap, previous)]
+                    for column_gap, previous in enumerate(state, start=1)
+                ):
+                    continue
+                if max_column_gap == 0:
+                    next_state = ()
+                else:
+                    next_state = (mask,) + state[: max_column_gap - 1]
+                next_value = value + weights[mask]
+                if next_value > next_states.get(next_state, -1):
+                    next_states[next_state] = next_value
+        states = next_states
+        if len(states) > 50_000:
+            return cell_cover_graph_bound(i, j, scale, columns, rows)
+
+    return max(states.values())
 
 
 def small_cell_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None:

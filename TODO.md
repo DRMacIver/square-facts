@@ -156,11 +156,12 @@ grid as the first concrete target.
       directions with small integer components also gave no updates in a
       vectorized probe.  The idea is sound but appears dominated by current
       subadditivity and strip bounds at this grid resolution.
-    - Uniform cell-cover upper bounds may still be worth revisiting, but the
-      current recursive exact-independence helper is too slow for broad scans
-      with larger partitions.  It needs a row-DP or other grid-specific
-      optimizer before it can be used as a productive atlas-wide analytic
-      source.
+    - Uniform cell-cover upper bounds may still be worth revisiting.  The
+      exact-independence helper now has a row-mask transfer DP for small
+      rectangular grid conflict graphs, falling back to the bitset graph solver
+      when the transfer state space is too large.  Broad scans over many cells
+      and partitions still need a better partition-selection strategy before
+      they become a productive atlas-wide analytic source.
     - Higher exact sampled-lattice cosets do not appear to be the next small
       rectangle breakthrough.  A bounded check of primitive sum-of-two-squares
       directions with `501 <= D <= 1200` found no lower-bound improvements on

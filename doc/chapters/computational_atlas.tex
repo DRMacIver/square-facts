@@ -137,7 +137,11 @@ when every pair of points, one in each subrectangle, has distance less than
 \]
 where \(\alpha(G)\) is the graph independence number.  The implementation uses
 this only for selected small \(m,n\) where the exact independence computation
-improves the atlas.
+improves the atlas.  Since these graphs come from rectangular grids and their
+edges have bounded horizontal range, the checker can compute \(\alpha(G)\) by
+a column-by-column transfer dynamic program over valid row masks; it falls
+back to the general bitset graph solver when that transfer state space is not
+small.
 The distance-between-centers lemma gives the diameter obstruction
 \[
   a^2+b^2<1 \quad\Longrightarrow\quad \Nmax(a,b)=1,
