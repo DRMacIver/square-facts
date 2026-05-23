@@ -161,6 +161,16 @@ grid as the first concrete target.
       with larger partitions.  It needs a row-DP or other grid-specific
       optimizer before it can be used as a productive atlas-wide analytic
       source.
+    - Higher exact sampled-lattice cosets do not appear to be the next small
+      rectangle breakthrough.  A bounded check of primitive sum-of-two-squares
+      directions with `501 <= D <= 1200` found no lower-bound improvements on
+      unresolved cells with `a,b <= 2`.  Average coset bounds up to `D=10000`
+      likewise gave no improvements anywhere on the current atlas.
+    - Centered, left/right-aligned, and simple stair-offset layered-row
+      profiles with small primitive directions are currently dominated by the
+      committed lower-bound sources.  The only recent useful exact layered-row
+      additions were the small `45^\circ` square thresholds now recorded in
+      Corollary `small-45-layered-squares`.
     - A `1/sqrt(2)` boundary-collar upper bound, with the inner centers
       bounded by `S_max(a,b)` and the collar bounded by thin `N_max` strips,
       gives no current upper-bound improvement.
