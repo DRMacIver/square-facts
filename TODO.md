@@ -177,6 +177,10 @@ grid as the first concrete target.
       the current unequal-end extension improved a further 8,263 `N_max` lower
       bounds, resolved 76 more cells, reduced the maximum `N_max` gap from 6 to
       5, and propagated 28 small `S_max` lower improvements through the
+      `sqrt(2)` margin rule.  Raising the same exact family from
+      \(p\leq18\) to \(p\leq160\) later improved 1,524 more `N_max` lower
+      bounds, resolved 8 more cells, reduced the number of max-gap cells by
+      114, and propagated 10 more `S_max` lower improvements through the
       `sqrt(2)` margin rule.  Broader profile mining should stay targeted;
       unbounded LP/profile sweeps get expensive quickly and need careful
       exactification before atlas import.
