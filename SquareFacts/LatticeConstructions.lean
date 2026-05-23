@@ -16,6 +16,18 @@ noncomputable def diagonalChainCenter (n : ℕ) (a b d : ℝ) :
     Fin (n + 1) → Point :=
   fun k => ((k.val : ℝ) * a / d, (k.val : ℝ) * b / d)
 
+/-- The spacing used in Proposition `prop:alternating-45-chain`. -/
+noncomputable def alternating45Tau (w : ℝ) : ℝ :=
+  max (Real.sqrt 2 / 2) (Real.sqrt 2 - w)
+
+/--
+Centers for Proposition `prop:alternating-45-chain`: even-indexed centers lie
+on the left side of the strip and odd-indexed centers lie on the right side.
+-/
+noncomputable def alternating45ChainCenter (n : ℕ) (w tau : ℝ) :
+    Fin n → Point :=
+  fun k => (if k.val % 2 = 0 then 0 else w, (k.val : ℝ) * tau)
+
 private lemma one_le_abs_natCast_sub_natCast_of_ne
     {m n : ℕ} (hmn : m ≠ n) :
     (1 : ℝ) ≤ |(m : ℝ) - (n : ℝ)| := by
@@ -160,6 +172,198 @@ lemma disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
       _ < (1 : ℝ) / 2 + (1 : ℝ) / 2 := add_lt_add hy_p' hy_q'
       _ = 1 := by norm_num
   exact not_lt_of_ge hsep hlt
+
+private lemma two_le_natCast_sub_of_lt_of_mod_two_eq
+    {m n : ℕ} (hlt : m < n) (hmod : m % 2 = n % 2) :
+    (2 : ℝ) ≤ (n : ℝ) - (m : ℝ) := by
+  have hgap : m + 2 ≤ n := by omega
+  have hgapR : (m : ℝ) + 2 ≤ (n : ℝ) := by
+    exact_mod_cast hgap
+  linarith
+
+theorem alternating45Chain_card (n : ℕ) :
+    Fintype.card (Fin n) = n := by
+  simp
+
+theorem alternating45ChainCenter_mem_rectangle
+    {w h tau : ℝ} {n : ℕ}
+    (hw0 : 0 ≤ w) (hh : ((n - 1 : ℕ) : ℝ) * tau ≤ h) (htau_nonneg : 0 ≤ tau) :
+    ∀ i : Fin n,
+      alternating45ChainCenter n w tau i ∈ RectangleScore.rectangle w h := by
+  intro i
+  have hheight_nonneg : 0 ≤ h := by
+    have hleft_nonneg : 0 ≤ ((n - 1 : ℕ) : ℝ) * tau :=
+      mul_nonneg (by positivity) htau_nonneg
+    linarith
+  have hi_le_pred_nat : i.val ≤ n - 1 := Nat.le_pred_of_lt i.isLt
+  have hi_le_pred : (i.val : ℝ) ≤ ((n - 1 : ℕ) : ℝ) := by
+    exact_mod_cast hi_le_pred_nat
+  have hy_nonneg : 0 ≤ (i.val : ℝ) * tau :=
+    mul_nonneg (by positivity) htau_nonneg
+  have hy_le : (i.val : ℝ) * tau ≤ h := by
+    have hstep : (i.val : ℝ) * tau ≤ ((n - 1 : ℕ) : ℝ) * tau :=
+      mul_le_mul_of_nonneg_right hi_le_pred htau_nonneg
+    exact le_trans hstep hh
+  dsimp [alternating45ChainCenter]
+  by_cases hi : i.val % 2 = 0
+  · simp [hi, RectangleScore.rectangle, hw0, hy_nonneg, hy_le]
+  · simp [hi, RectangleScore.rectangle, hw0, hy_nonneg, hy_le]
+
+private theorem alternating45Chain_ordered_disjoint
+    {w tau d : ℝ} {n : ℕ}
+    (hd_nonneg : 0 ≤ d) (htau_nonneg : 0 ≤ tau) (htau_ge_d : d ≤ tau)
+    (hdd : 2 * d * d = 1) (hsqrtd : Real.sqrt 2 * d = 1)
+    (hwtau : Real.sqrt 2 ≤ w + tau)
+    {i j : Fin n} (hij : i.val < j.val) :
+    Disjoint
+      (openUnitSquare (alternating45ChainCenter n w tau i) d d)
+      (openUnitSquare (alternating45ChainCenter n w tau j) d d) := by
+  have hdelta_one : (1 : ℝ) ≤ (j.val : ℝ) - (i.val : ℝ) := by
+    have hsucc : i.val + 1 ≤ j.val := Nat.succ_le_iff.mpr hij
+    have hsuccR : (i.val : ℝ) + 1 ≤ (j.val : ℝ) := by
+      exact_mod_cast hsucc
+    linarith
+  have hdelta_nonneg : 0 ≤ (j.val : ℝ) - (i.val : ℝ) := by linarith
+  by_cases hsame : i.val % 2 = j.val % 2
+  · have hdelta_two : (2 : ℝ) ≤ (j.val : ℝ) - (i.val : ℝ) :=
+      two_le_natCast_sub_of_lt_of_mod_two_eq hij hsame
+    apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hproj :
+        ((alternating45ChainCenter n w tau j).1 -
+              (alternating45ChainCenter n w tau i).1) * d
+          + ((alternating45ChainCenter n w tau j).2 -
+              (alternating45ChainCenter n w tau i).2) * d
+          = ((j.val : ℝ) - (i.val : ℝ)) * tau * d := by
+      by_cases hi : i.val % 2 = 0
+      · have hj : j.val % 2 = 0 := by rwa [← hsame]
+        dsimp [alternating45ChainCenter]
+        rw [if_pos hj, if_pos hi]
+        ring_nf
+      · have hj : j.val % 2 ≠ 0 := by
+          intro hj0
+          exact hi (by rwa [hsame])
+        dsimp [alternating45ChainCenter]
+        rw [if_neg hj, if_neg hi]
+        ring_nf
+    rw [hproj]
+    have hnonneg : 0 ≤ ((j.val : ℝ) - (i.val : ℝ)) * tau * d :=
+      mul_nonneg (mul_nonneg hdelta_nonneg htau_nonneg) hd_nonneg
+    rw [abs_of_nonneg hnonneg]
+    have htwo_d_le : 2 * d ≤ ((j.val : ℝ) - (i.val : ℝ)) * tau :=
+      mul_le_mul hdelta_two htau_ge_d hd_nonneg hdelta_nonneg
+    have hprod : 2 * d * d ≤ ((j.val : ℝ) - (i.val : ℝ)) * tau * d :=
+      mul_le_mul_of_nonneg_right htwo_d_le hd_nonneg
+    linarith
+  · by_cases hi : i.val % 2 = 0
+    · have hj : j.val % 2 ≠ 0 := by
+        intro hj0
+        exact hsame (by rw [hi, hj0])
+      apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+      have hproj :
+          ((alternating45ChainCenter n w tau j).1 -
+                (alternating45ChainCenter n w tau i).1) * d
+            + ((alternating45ChainCenter n w tau j).2 -
+                (alternating45ChainCenter n w tau i).2) * d
+            = (w + ((j.val : ℝ) - (i.val : ℝ)) * tau) * d := by
+        dsimp [alternating45ChainCenter]
+        rw [if_neg hj, if_pos hi]
+        ring
+      rw [hproj]
+      have hdelta_tau : tau ≤ ((j.val : ℝ) - (i.val : ℝ)) * tau := by
+        nlinarith
+      have hbase : Real.sqrt 2 ≤ w + ((j.val : ℝ) - (i.val : ℝ)) * tau := by
+        linarith
+      have hsep : 1 ≤ (w + ((j.val : ℝ) - (i.val : ℝ)) * tau) * d := by
+        calc
+          1 = Real.sqrt 2 * d := hsqrtd.symm
+          _ ≤ (w + ((j.val : ℝ) - (i.val : ℝ)) * tau) * d :=
+            mul_le_mul_of_nonneg_right hbase hd_nonneg
+      exact le_trans hsep (le_abs_self _)
+    · have hj : j.val % 2 = 0 := by omega
+      apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+      have hproj :
+          -((alternating45ChainCenter n w tau j).1 -
+                (alternating45ChainCenter n w tau i).1) * d
+            + ((alternating45ChainCenter n w tau j).2 -
+                (alternating45ChainCenter n w tau i).2) * d
+            = (w + ((j.val : ℝ) - (i.val : ℝ)) * tau) * d := by
+        dsimp [alternating45ChainCenter]
+        rw [if_pos hj, if_neg hi]
+        ring
+      rw [hproj]
+      have hdelta_tau : tau ≤ ((j.val : ℝ) - (i.val : ℝ)) * tau := by
+        nlinarith
+      have hbase : Real.sqrt 2 ≤ w + ((j.val : ℝ) - (i.val : ℝ)) * tau := by
+        linarith
+      have hsep : 1 ≤ (w + ((j.val : ℝ) - (i.val : ℝ)) * tau) * d := by
+        calc
+          1 = Real.sqrt 2 * d := hsqrtd.symm
+          _ ≤ (w + ((j.val : ℝ) - (i.val : ℝ)) * tau) * d :=
+            mul_le_mul_of_nonneg_right hbase hd_nonneg
+      exact le_trans hsep (le_abs_self _)
+
+theorem alternating45Chain_pairwiseDisjoint
+    {w tau d : ℝ} {n : ℕ}
+    (hd_nonneg : 0 ≤ d) (htau_nonneg : 0 ≤ tau) (htau_ge_d : d ≤ tau)
+    (hdd : 2 * d * d = 1) (hsqrtd : Real.sqrt 2 * d = 1)
+    (hwtau : Real.sqrt 2 ≤ w + tau) :
+    Pairwise
+      (fun i j : Fin n =>
+        Disjoint
+          (openUnitSquare (alternating45ChainCenter n w tau i) d d)
+          (openUnitSquare (alternating45ChainCenter n w tau j) d d)) := by
+  intro i j hij
+  by_cases hlt : i.val < j.val
+  · exact alternating45Chain_ordered_disjoint
+      hd_nonneg htau_nonneg htau_ge_d hdd hsqrtd hwtau hlt
+  · have hgt : j.val < i.val := by
+      have hle : j.val ≤ i.val := Nat.le_of_not_gt hlt
+      exact lt_of_le_of_ne hle (by intro h; exact hij (Fin.ext h.symm))
+    exact (alternating45Chain_ordered_disjoint
+      hd_nonneg htau_nonneg htau_ge_d hdd hsqrtd hwtau hgt).symm
+
+theorem alternating45Chain_openUnitSquares_construction
+    {w h : ℝ} (n : ℕ) (hw0 : 0 ≤ w)
+    (hh : ((n - 1 : ℕ) : ℝ) * alternating45Tau w ≤ h) :
+    let tau : ℝ := alternating45Tau w
+    let d : ℝ := Real.sqrt 2 / 2
+    (∀ i : Fin n,
+      alternating45ChainCenter n w tau i ∈ RectangleScore.rectangle w h) ∧
+    d ^ 2 + d ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Fin n =>
+        Disjoint
+          (openUnitSquare (alternating45ChainCenter n w tau i) d d)
+          (openUnitSquare (alternating45ChainCenter n w tau j) d d)) ∧
+    Fintype.card (Fin n) = n := by
+  intro tau d
+  have hsqrt_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  have hd_nonneg : 0 ≤ d := by
+    dsimp [d]
+    positivity
+  have hd_unit : d ^ 2 + d ^ 2 = 1 := by
+    dsimp [d]
+    nlinarith
+  have hdd : 2 * d * d = 1 := by nlinarith
+  have hsqrtd : Real.sqrt 2 * d = 1 := by
+    dsimp [d]
+    nlinarith
+  have htau_def : tau = alternating45Tau w := rfl
+  have htau_ge_d : d ≤ tau := by
+    rw [htau_def]
+    exact le_max_left _ _
+  have htau_ge_sub : Real.sqrt 2 - w ≤ tau := by
+    rw [htau_def]
+    exact le_max_right _ _
+  have htau_nonneg : 0 ≤ tau := le_trans hd_nonneg htau_ge_d
+  have hwtau : Real.sqrt 2 ≤ w + tau := by linarith
+  exact ⟨
+    alternating45ChainCenter_mem_rectangle hw0 hh htau_nonneg,
+    hd_unit,
+    alternating45Chain_pairwiseDisjoint
+      hd_nonneg htau_nonneg htau_ge_d hdd hsqrtd hwtau,
+    alternating45Chain_card n⟩
 
 theorem diagonalChain_card (n : ℕ) :
     Fintype.card (Fin (n + 1)) = n + 1 := by
