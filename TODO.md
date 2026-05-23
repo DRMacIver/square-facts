@@ -557,8 +557,19 @@ grid as the first concrete target.
     these as `four_strip_interval:*` rows.  Across the two direct-update
     passes this reduced the current `min(a,b)<1` unresolved set from 724
     entries, or 362 up to symmetry, to 400 entries, or 200 up to symmetry.
-    The first remaining unresolved rows by height are now six-square gaps,
-    starting with `0.67 x 3.72`, `0.66 x 3.77`, and `0.65 x 3.82`.
+    The first three six-square frontier rows by height,
+    `0.67 x 3.72`, `0.66 x 3.77`, and `0.65 x 3.82`, are now closed by
+    committed `0.05`-grid SAT/orientation certificates in `sat/certificates/`.
+    The current `min(a,b)<1` unresolved set is 394 entries, or 197 up to
+    symmetry, and the first remaining row by height is the five-center gap
+    `0.43 x 3.91`.  A direct `0.05`-grid orientation-cell CEGAR run on
+    `0.43 x 3.91, n=5` kept making exact cuts, but after about 214 seconds it
+    had only reached iteration 112 with 87 orientation cuts, so exact singleton
+    cuts look too granular for this band.  Enabling translated exact cuts plus
+    `--orientation-side-zigzag-cuts` spent about 75 seconds on the first broad
+    side-band check without adding a side-zigzag cut, then fell back to exact
+    cuts.  The next proof-mining target is therefore a sharper five-center
+    strip-family cut or hand theorem, not the current broad side-box check.
 
     The diagnostic script `scripts/analyze_four_zigzag_threshold.py` is still
     useful for understanding the likely closed-form threshold.  For strip
