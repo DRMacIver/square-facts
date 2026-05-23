@@ -171,6 +171,18 @@ grid as the first concrete target.
       committed lower-bound sources.  The only recent useful exact layered-row
       additions were the small `45^\circ` square thresholds now recorded in
       Corollary `small-45-layered-squares`.
+    - Optimizing the axis-aligned boundary-margin construction by choosing, at
+      each corner, which incident side may use the unit collar gives no current
+      improvement over the existing staggered count `2 floor(a) + 2 floor(b)`.
+      The loss at the neighboring sides cancels the extra endpoint one can put
+      on a side.
+    - The middle-line strip proof appears tight at the endpoint reach level:
+      the minimum one-sided reach of a vertical chord at offset `w/2` is just
+      the inscribed-disk value `sqrt(1 - w^2) / 2`.  A hoped-for replacement
+      by a uniform `1/2` reach is false for intermediate rotations.
+    - The default `make atlas-enrich` pass with `D_MAX=500` and
+      `EXACT_D_MAX=500` is currently a fixed point after the small layered-row
+      updates: it reports zero N/S lower or upper updates.
     - A `1/sqrt(2)` boundary-collar upper bound, with the inner centers
       bounded by `S_max(a,b)` and the collar bounded by thin `N_max` strips,
       gives no current upper-bound improvement.
