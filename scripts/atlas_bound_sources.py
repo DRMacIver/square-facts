@@ -154,6 +154,9 @@ LAYERED_ROW_FAMILY_ROWS_MIN = 3
 LAYERED_ROW_FAMILY_ROWS_MAX = 9
 LAYERED_ROW_FAMILY_DIRECTION_MAX = 160
 LAYERED_ROW_FAMILY_MAX_COUNT = 36
+SHEARED_LAYERED_ROW_DIRECTION_MAX = 80
+SHEARED_LAYERED_ROW_SHEAR_MIN = -8
+SHEARED_LAYERED_ROW_SHEAR_MAX = -1
 ROTATED_WITNESS_DIRECTIONS = (
     (1, 20),
     (1, 10),
@@ -279,6 +282,12 @@ def generated_layered_row_constructions() -> Iterable[LayeredRowConstruction]:
                     last_length,
                     offset_shift,
                 )
+                yield from generated_sheared_layered_row_constructions_for_lengths(
+                    interior_length,
+                    first_length,
+                    last_length,
+                    offset_shift,
+                )
 
 
 def generated_layered_row_constructions_for_lengths(
@@ -315,6 +324,47 @@ def generated_layered_row_constructions_for_lengths(
                     p,
                     offsets,
                 )
+
+
+def generated_sheared_layered_row_constructions_for_lengths(
+    interior_length: int,
+    first_length: int,
+    last_length: int,
+    offset_shift: int,
+) -> Iterable[LayeredRowConstruction]:
+    for rows in range(LAYERED_ROW_FAMILY_ROWS_MIN, LAYERED_ROW_FAMILY_ROWS_MAX + 1):
+        lengths = (first_length,) + (interior_length,) * (rows - 2) + (
+            last_length,
+        )
+        if sum(lengths) > LAYERED_ROW_FAMILY_MAX_COUNT:
+            continue
+        for p in range(1, SHEARED_LAYERED_ROW_DIRECTION_MAX + 1):
+            for q in range(p + 1):
+                if q == 0 and p != 1:
+                    continue
+                if gcd(p, q) != 1:
+                    continue
+                norm_square = p * p + q * q
+                for shear in range(
+                    SHEARED_LAYERED_ROW_SHEAR_MIN,
+                    SHEARED_LAYERED_ROW_SHEAR_MAX + 1,
+                ):
+                    offsets = (0,) + tuple(
+                        row * q - offset_shift * p + row * shear
+                        for row in range(1, rows)
+                    )
+                    yield LayeredRowConstruction(
+                        (
+                            "layered_sheared_ends:"
+                            f"m={interior_length},e0={first_length},"
+                            f"e1={last_length},rows={rows},D={norm_square},"
+                            f"w=({p},{q}),s={shear}"
+                        ),
+                        lengths,
+                        (p, q),
+                        p,
+                        offsets,
+                    )
 
 
 def read_n_layered_row_lowers(
