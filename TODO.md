@@ -292,7 +292,12 @@ grid as the first concrete target.
     trials and added `51846` rotated-box clauses in total, again with no SAT to
     UNSAT status changes.  Another seed `202605232` sample on five gapped cells
     fired in 3/5 trials (`4.65 x 0.45`, `1.26 x 1.59`, and `0.40 x 4.94`),
-    again changing clause counts and iteration paths without proving UNSAT.
+    again changing clause counts and iteration paths without proving UNSAT.  A
+    current-atlas seed `202605234` sample fired in 5/5 low-cardinality gap
+    cells, adding rotated-box clauses for `0.53 x 3.45`, `0.49 x 1.82`,
+    `0.39 x 3.98`, `1.11 x 1.91`, and `1.87 x 1.09`; every run still ended
+    SAT, so the cut is useful as a tightening/diagnostic pass but has not yet
+    produced a new certificate on random small samples.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT
