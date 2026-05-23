@@ -194,6 +194,12 @@ grid as the first concrete target.
       shears and the unsheared case, found no direct lower-bound improvements.
       Broader profile mining should stay targeted; unbounded LP/profile sweeps
       get expensive quickly and need careful exactification before atlas import.
+    - A new same-orientation alternating-axis zigzag source is available as
+      `make atlas-n-axis-zigzag`.  It uses Pythagorean square-axis directions
+      and exact rational pair checks for chains that alternate between the two
+      sides of a strip, resolving 108 more `N_max` grid cells on the first
+      import.  This is a useful construction family for narrow rectangles just
+      below integer heights.
     - Optimizing the axis-aligned boundary-margin construction by choosing, at
       each corner, which incident side may use the unit collar gives no current
       improvement over the existing staggered count `2 floor(a) + 2 floor(b)`.

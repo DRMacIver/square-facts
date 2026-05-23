@@ -44,7 +44,7 @@ SAT_ROTATED_PROBE_ARGS ?= --trials 8 --grid 0.05 --max-iterations 100 --timeout-
 CELL_CHECK_ARGS ?= $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 export PDFLATEX
 
-.PHONY: all pdf doc literature-sources python-env figures atlas atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows sat-impossible sat-rotated-box-probe check-cell-packing rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable cegar-unavoidable random-search-campaign witness lean check clean
+.PHONY: all pdf doc literature-sources python-env figures atlas atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag sat-impossible sat-rotated-box-probe check-cell-packing rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable cegar-unavoidable random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -145,6 +145,16 @@ atlas-n-layered-rows:
 	$(PYTHON) scripts/update_atlas_bounds.py \
 		--atlas-path $(ATLAS_FILE) --s-atlas-path $(S_ATLAS_FILE) \
 		--n-layered-row-lowers
+	$(MAKE) atlas
+
+atlas-n-axis-zigzag:
+	@if [ ! -x "$(PYTHON)" ]; then \
+		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
+		exit 1; \
+	fi
+	$(PYTHON) scripts/update_atlas_bounds.py \
+		--atlas-path $(ATLAS_FILE) --s-atlas-path $(S_ATLAS_FILE) \
+		--n-axis-zigzag-lowers
 	$(MAKE) atlas
 
 atlas-lowers:

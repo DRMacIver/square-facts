@@ -99595,7 +99595,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.98,3.95,198,395,3,5,2,contained_axis_grid,nagamochi_rectangle
 1.98,3.96,198,396,3,5,2,contained_axis_grid,nagamochi_rectangle
 1.98,3.97,198,397,3,5,2,contained_axis_grid,nagamochi_rectangle
-1.98,3.98,198,398,3,5,2,contained_axis_grid,nagamochi_rectangle
+1.98,3.98,198,398,4,5,1,from_n_sqrt2_margin:142,nagamochi_rectangle
 1.98,3.99,198,399,4,5,1,from_n_sqrt2_margin:142,nagamochi_rectangle
 1.98,4.00,198,400,4,6,2,contained_axis_grid,from_n_unit_margin:100
 1.98,4.01,198,401,4,6,2,contained_axis_grid,from_n_unit_margin:100
@@ -100093,7 +100093,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.99,3.92,199,392,3,5,2,contained_axis_grid,nagamochi_rectangle
 1.99,3.93,199,393,3,5,2,contained_axis_grid,nagamochi_rectangle
 1.99,3.94,199,394,3,5,2,contained_axis_grid,nagamochi_rectangle
-1.99,3.95,199,395,3,5,2,contained_axis_grid,nagamochi_rectangle
+1.99,3.95,199,395,4,5,1,from_n_sqrt2_margin:142,nagamochi_rectangle
 1.99,3.96,199,396,4,5,1,from_n_sqrt2_margin:142,nagamochi_rectangle
 1.99,3.97,199,397,4,5,1,from_n_sqrt2_margin:142,nagamochi_rectangle
 1.99,3.98,199,398,4,5,1,from_n_sqrt2_margin:142,nagamochi_rectangle
@@ -198093,7 +198093,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.95,1.96,395,196,3,5,2,contained_axis_grid,nagamochi_rectangle
 3.95,1.97,395,197,3,5,2,contained_axis_grid,nagamochi_rectangle
 3.95,1.98,395,198,3,5,2,contained_axis_grid,nagamochi_rectangle
-3.95,1.99,395,199,3,5,2,contained_axis_grid,nagamochi_rectangle
+3.95,1.99,395,199,4,5,1,from_n_sqrt2_margin:142,nagamochi_rectangle
 3.95,2.00,395,200,6,6,0,contained_axis_grid,from_n_unit_margin:100
 3.95,2.01,395,201,6,6,0,contained_axis_grid,from_n_unit_margin:100
 3.95,2.02,395,202,6,7,1,contained_axis_grid,area
@@ -199595,7 +199595,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.98,1.95,398,195,3,5,2,contained_axis_grid,nagamochi_rectangle
 3.98,1.96,398,196,3,5,2,contained_axis_grid,nagamochi_rectangle
 3.98,1.97,398,197,3,5,2,contained_axis_grid,nagamochi_rectangle
-3.98,1.98,398,198,3,5,2,contained_axis_grid,nagamochi_rectangle
+3.98,1.98,398,198,4,5,1,from_n_sqrt2_margin:142,nagamochi_rectangle
 3.98,1.99,398,199,4,5,1,from_n_sqrt2_margin:142,nagamochi_rectangle
 3.98,2.00,398,200,6,6,0,contained_axis_grid,from_n_unit_margin:100
 3.98,2.01,398,201,6,7,1,contained_axis_grid,area

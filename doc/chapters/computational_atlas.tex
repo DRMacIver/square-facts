@@ -410,6 +410,14 @@ arithmetic in the appropriate quadratic field and rounds each bounding side
 upward to the atlas grid before the ordinary closure pass spreads the
 resulting witnesses by symmetry and monotonicity.
 
+The target `make atlas-n-axis-zigzag` imports the alternating-axis chain
+construction of Proposition~\ref{prop:alternating-axis-zigzag}.  It enumerates
+Pythagorean directions with \(p,q\leq100\) and at most seven consecutive gaps.
+For each width on the atlas grid it computes the rational step heights
+\((r-pw)/q\) and \((r-qw)/p\), checks every pair of centers exactly in the two
+square-axis coordinates, and rounds the resulting coordinate spans upward
+before the ordinary closure pass propagates the witnesses.
+
 \section{Certified witnesses and subset boxes}
 
 The atlas also reads saved numerical witnesses.  A witness is a list

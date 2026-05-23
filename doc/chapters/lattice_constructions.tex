@@ -497,6 +497,51 @@ irregular row offsets that can later be mined into explicit instances of this
 proposition.
 \end{remark}
 
+\begin{proposition}[Alternating-axis zigzag chains]
+\label{prop:alternating-axis-zigzag}
+Let \(u=(p,q)/r\) and \(v=(-q,p)/r\), where \(p,q,r\) are positive integers
+with \(p^2+q^2=r^2\).  Let \(w\geq0\), and put
+\[
+  A=\frac{r-pw}{q},
+  \qquad
+  B=\frac{r-qw}{p}.
+\]
+Assume \(A,B\geq0\).  Define \(P_0=(0,0)\), and, for
+\(0\leq i<g\), define
+\[
+  P_{i+1}-P_i=
+  \begin{cases}
+    (w,A), & i\text{ even},\\
+    (-w,B), & i\text{ odd}.
+  \end{cases}
+\]
+Let \(W,H\) be the coordinate spans of the points \(P_0,\ldots,P_g\).  If,
+for every \(0\leq i<j\leq g\),
+\[
+  \left|(P_j-P_i)\cdot u\right|\geq1
+  \quad\text{or}\quad
+  \left|(P_j-P_i)\cdot v\right|\geq1,
+\]
+then
+\[
+  \Nmax(W,H)\geq g+1.
+\]
+\end{proposition}
+
+\begin{proof}
+Translate the points so that their bounding box is \(\rect{W}{H}\), and give
+all \(g+1\) unit squares the common side directions \(u\) and \(v\).  The
+displayed hypothesis says exactly that every pair of centers is separated by
+at least one unit along one of these two side directions.  The corresponding
+open unit-square interiors are therefore disjoint.
+
+The definitions of \(A\) and \(B\) explain the construction: a rightward step
+\((w,A)\) has \(u\)-projection \(1\), while a leftward step \((-w,B)\) has
+\(v\)-projection \(1\).  The extra pairwise condition is needed because
+consecutive contacts alone do not automatically separate centers two or more
+steps apart.
+\end{proof}
+
 \begin{corollary}[Seven-square layered rows]
 \label{cor:seven-square-layered-rows}
 \[

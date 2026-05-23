@@ -16,6 +16,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from functools import cache
+from fractions import Fraction
 from math import gcd, isqrt
 from pathlib import Path
 
@@ -157,6 +158,8 @@ LAYERED_ROW_FAMILY_MAX_COUNT = 36
 SHEARED_LAYERED_ROW_DIRECTION_MAX = 120
 SHEARED_LAYERED_ROW_SHEAR_MIN = -8
 SHEARED_LAYERED_ROW_SHEAR_MAX = -1
+AXIS_ZIGZAG_DIRECTION_MAX = 100
+AXIS_ZIGZAG_GAPS_MAX = 7
 ROTATED_WITNESS_DIRECTIONS = (
     (1, 20),
     (1, 10),
@@ -389,6 +392,94 @@ def read_n_layered_row_lowers(
             previous = updates.get(key)
             if previous is None or count > previous[0]:
                 updates[key] = (count, construction.source)
+    return updates
+
+
+def pythagorean_directions(max_component: int) -> Iterable[tuple[int, int, int]]:
+    for p in range(1, max_component + 1):
+        for q in range(1, max_component + 1):
+            if gcd(p, q) != 1:
+                continue
+            norm_square = p * p + q * q
+            norm = isqrt(norm_square)
+            if norm * norm == norm_square:
+                yield p, q, norm
+
+
+def ceil_fraction(value: Fraction) -> int:
+    return ceil_div(value.numerator, value.denominator)
+
+
+def axis_zigzag_is_separated(
+    points: list[tuple[Fraction, Fraction]], p: int, q: int, norm: int
+) -> bool:
+    for first in range(len(points)):
+        x0, y0 = points[first]
+        for second in range(first + 1, len(points)):
+            x1, y1 = points[second]
+            dx = x1 - x0
+            dy = y1 - y0
+            along_first = p * dx + q * dy
+            along_second = -q * dx + p * dy
+            if abs(along_first) < norm and abs(along_second) < norm:
+                return False
+    return True
+
+
+def read_n_axis_zigzag_lowers(
+    config: BoundSourceConfig,
+    existing: dict[tuple[int, int], AtlasRow],
+) -> dict[tuple[int, int], tuple[int, str]]:
+    """Import same-orientation alternating-axis zigzag lower bounds.
+
+    Consecutive centers alternate between the two sides of a strip.  A rightward
+    step is separated by one unit along the first square axis, and a leftward
+    step is separated by one unit along the second square axis.  Pythagorean
+    directions keep all coordinates rational, and every pair is checked exactly
+    in the two square-axis coordinates before the bound is imported.
+    """
+
+    updates: dict[tuple[int, int], tuple[int, str]] = {}
+    scale = config.scale
+    directions = tuple(pythagorean_directions(AXIS_ZIGZAG_DIRECTION_MAX))
+    for gaps in range(2, AXIS_ZIGZAG_GAPS_MAX + 1):
+        count = gaps + 1
+        for p, q, norm in directions:
+            source = f"axis_zigzag:gaps={gaps},w=({p},{q},{norm})"
+            for width in range(config.max_index + 1):
+                plus_numerator = scale * norm - p * width
+                minus_numerator = scale * norm - q * width
+                if plus_numerator < 0 or minus_numerator < 0:
+                    continue
+                plus_gap = Fraction(plus_numerator, scale * q)
+                minus_gap = Fraction(minus_numerator, scale * p)
+                x = Fraction(0)
+                y = Fraction(0)
+                points = [(x, y)]
+                strip_width = Fraction(width, scale)
+                for step in range(gaps):
+                    if step % 2 == 0:
+                        x += strip_width
+                        y += plus_gap
+                    else:
+                        x -= strip_width
+                        y += minus_gap
+                    points.append((x, y))
+                if not axis_zigzag_is_separated(points, p, q, norm):
+                    continue
+                y_values = [point[1] for point in points]
+                height = ceil_fraction(
+                    scale * (max(y_values) - min(y_values))
+                )
+                if height > config.max_index:
+                    continue
+                for key in {(width, height), (height, width)}:
+                    row = existing.get(key)
+                    if row is not None and row.lower >= count:
+                        continue
+                    previous = updates.get(key)
+                    if previous is None or count > previous[0]:
+                        updates[key] = (count, source)
     return updates
 
 
