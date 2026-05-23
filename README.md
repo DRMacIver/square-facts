@@ -8,9 +8,10 @@ See `TODO.md` for current follow-up tasks and verification commands.
 
 - `doc/square_packing_book.tex` is the main exposition.  It is split into
   chapter files under `doc/chapters/` and includes the basic framework,
-  center-bound theorem, three-square obstructions, construction families,
-  exact small-value chapters for \(\Nmax=2,3,4\), the computational atlas, and
-  a literature review.
+  center-bound theorem, construction families, exact small-value chapters for
+  \(\Nmax=2,3,4\), the computational atlas, and a literature review.  The
+  three-center obstructions and thin-strip arguments are included inside the
+  \(\Nmax=2\) and \(\Nmax=3\) chapters rather than as a standalone chapter.
 - `SquareFacts/Basic.lean` contains the checked Lean formalization of the
   finite score bookkeeping lemma used by the note, plus the integer grid
   cardinality for the sharpness construction.

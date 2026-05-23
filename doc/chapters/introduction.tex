@@ -13,14 +13,13 @@ packings give useful lower bounds for \(\Nmax\) after adding boundary rows.
 The definitions and elementary comparison rules are collected in
 Chapter~\ref{ch:basic-framework}.
 
-The mathematical part of the book is organized by role.  First come general
-upper bounds, then three-square obstructions and thin-strip arguments, then
-constructive lower-bound families.  After those ingredients are in place,
-Chapters~\ref{ch:two-square-region}, \ref{ch:three-square-region}, and
-\ref{ch:four-square-region} gather the exact small-value consequences for the
-regions where the current theorem set gives a clean value of
-\(\Nmax(a,b)=2,3,4\).  These chapters are meant to be read as maps of the
-proved exact regions rather than as a replacement for the source theorems.
+The mathematical part of the book is now organized around the small exact
+values.  After the general framework, global upper bound, and constructive
+families, Chapter~\ref{ch:two-square-region} develops the three-center
+obstructions that prove \(\Nmax\leq2\), while
+Chapter~\ref{ch:three-square-region} develops the strip-counting arguments that
+control the next threshold.  Chapter~\ref{ch:four-square-region} then records
+the current exact four-square bands and the near-square corner construction.
 
 The computational atlas is deliberately separated from the theorem chapters.
 Chapter~\ref{ch:computational-atlas} explains how the persistent grid atlases
@@ -35,12 +34,13 @@ The current chapter order is therefore:
   and boundary constructions.
 \item Chapter~\ref{ch:center-bound}: the global score bound
   \(\Nmax(a,b)\leq(a+1)(b+1)\).
-\item Chapter~\ref{ch:three-squares}: three-square obstructions and strip
-  upper bounds.
 \item Chapter~\ref{ch:lattice-construction}: lattice, sheared-grid, zigzag,
   and small explicit lower-bound constructions.
-\item Chapters~\ref{ch:two-square-region}--\ref{ch:four-square-region}: exact
-  small values assembled from the preceding upper and lower bounds.
+\item Chapter~\ref{ch:two-square-region}: three-center obstructions and exact
+  \(\Nmax=2\) bands.
+\item Chapter~\ref{ch:three-square-region}: strip-counting obstructions and
+  exact \(\Nmax=3\) bands.
+\item Chapter~\ref{ch:four-square-region}: exact \(\Nmax=4\) bands.
 \item Chapter~\ref{ch:computational-atlas}: persisted atlas data, certified
   witnesses, SAT obstructions, and generated reports.
 \end{itemize}

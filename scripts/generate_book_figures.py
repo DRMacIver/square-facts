@@ -169,8 +169,8 @@ def exact_level_region_pixels(
     return categorical_grid_pixels(
         oriented,
         {
-            0: (246, 246, 246),
-            1: (226, 232, 234),
+            0: (250, 250, 250),
+            1: (250, 250, 250),
             2: (255, 220, 146),
             3: (34, 110, 142),
         },
@@ -336,32 +336,55 @@ def exact_region_figure_tex(
     exact_count: int,
     possible_count: int,
 ) -> str:
+    legend = [
+        r"\begin{tikzpicture}[baseline=-0.5ex]",
+        r"\fill[draw=black!40,fill=blue!70!black] (0,0) rectangle (0.18,0.18);",
+        r"\end{tikzpicture}"
+        + rf" exact \(\Nmax={value}\)",
+    ]
+    if possible_count:
+        legend.extend(
+            [
+                r"\quad",
+                r"\begin{tikzpicture}[baseline=-0.5ex]",
+                r"\fill[draw=black!40,fill=orange!35] (0,0) rectangle (0.18,0.18);",
+                r"\end{tikzpicture}"
+                + rf" unresolved cells with \(L\leq {value}\leq U\)",
+            ]
+        )
+        unresolved_sentence = (
+            f"{possible_count:,}"
+            + r" unresolved grid points still have this value inside their stored"
+            + r" interval out of "
+            + f"{points:,}"
+            + r" total grid points."
+        )
+    else:
+        legend.append(
+            rf"\quad No unresolved grid cell currently has \(L\leq {value}\leq U\)."
+        )
+        unresolved_sentence = (
+            r"no unresolved grid point still has this value inside its stored"
+            + r" interval."
+        )
+
     return "\n".join(
         [
             r"\begin{figure}[htbp]",
             r"\centering",
             rf"\includegraphics[width=0.58\textwidth]{{build/figures/exact_nmax_{value}_region.png}}",
             r"\par\small",
-            r"\begin{tikzpicture}[baseline=-0.5ex]",
-            r"\fill[draw=black!40,fill=blue!70!black] (0,0) rectangle (0.18,0.18);",
-            r"\end{tikzpicture}"
-            + rf" exact \(\Nmax={value}\)\quad",
-            r"\begin{tikzpicture}[baseline=-0.5ex]",
-            r"\fill[draw=black!40,fill=orange!35] (0,0) rectangle (0.18,0.18);",
-            r"\end{tikzpicture}"
-            + rf" unresolved cells with \(L\leq {value}\leq U\)",
+            *legend,
             r"\caption{Generated \(0.01\)-grid atlas map for "
             + rf"\(\Nmax={value}\), read from \texttt{{"
             + tex_escape(atlas_path)
             + r"}.  The horizontal axis is \(a\), the vertical axis is \(b\),"
             + r" and both run from \(0\) to \(5\).  The atlas currently has "
             + f"{exact_count:,}"
-            + rf" grid points certified with exact value \({value}\).  A further "
-            + f"{possible_count:,}"
-            + r" unresolved grid points still have this value inside their stored"
-            + r" interval out of "
-            + f"{points:,}"
-            + r" total grid points.}",
+            + rf" grid points certified with exact value \({value}\), and "
+            + unresolved_sentence
+            + r" Unshaded cells are resolved to another value or have intervals"
+            + r" that do not contain this value.}",
             rf"\label{{fig:exact-nmax-{value}-region}}",
             r"\end{figure}",
             "",

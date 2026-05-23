@@ -1,0 +1,406 @@
+\section{Strip counting obstructions}
+
+\begin{theorem}[Ordered strip obstruction]
+\label{thm:ordered-strip}
+Let \(0\leq w<1\), and put \(d=\sqrt{1-w^2}\).  Then
+\[
+  \Nmax(w,h)\leq \left\lfloor\frac{h}{d}\right\rfloor+1.
+\]
+In particular, if \(h<2\sqrt{1-w^2}\), then \(\Nmax(w,h)\leq2\).
+\end{theorem}
+
+\begin{proof}
+Suppose \(n\) interior-disjoint unit squares have centers
+\[
+  P_1,\dots,P_n
+\]
+in a \(w\times h\) rectangle, ordered by their \(y\)-coordinates:
+\[
+  y_1\leq y_2\leq\cdots\leq y_n.
+\]
+Every pair of centers is at distance at least \(1\).  The horizontal
+separation between any two centers is at most \(w\), so each consecutive pair
+satisfies
+\[
+  y_{i+1}-y_i\geq\sqrt{1-w^2}=d.
+\]
+Therefore
+\[
+  h\geq y_n-y_1\geq(n-1)d,
+\]
+so \(n\leq h/d+1\), and hence
+\[
+  n\leq \left\lfloor\frac{h}{d}\right\rfloor+1.
+\]
+\end{proof}
+
+\begin{corollary}[Exact axis-chain bands]
+\label{cor:exact-axis-chain-band}
+Let \(0\leq w<1\), put \(d=\sqrt{1-w^2}\), and let \(n\geq1\) be an integer.
+If
+\[
+  n-1\leq h<nd,
+\]
+then
+\[
+  \Nmax(w,h)=n.
+\]
+\end{corollary}
+
+\begin{proof}
+The lower bound is the vertical axis-chain construction: place \(n\)
+axis-parallel unit squares with centers \((0,0),(0,1),\ldots,(0,n-1)\).  Their
+interiors are disjoint and their centers lie in \(\rect{w}{h}\).
+
+If \(n+1\) squares existed, Theorem~\ref{thm:ordered-strip} would give
+\[
+  n+1\leq\left\lfloor\frac{h}{d}\right\rfloor+1,
+\]
+and hence \(h\geq nd\), contrary to the hypothesis.
+\end{proof}
+
+\begin{theorem}[Middle-line chord strip obstruction]
+\label{thm:middle-line-chord-strip}
+Let \(0\leq w\leq1\), put \(d=\sqrt{1-w^2}\), and put
+\[
+  \lambda(w)=\min\{1,\sqrt2-w\}.
+\]
+If \(n\geq2\) interior-disjoint unit squares have centers in a \(w\times h\)
+rectangle, then
+\[
+  h\geq d+(n-2)\lambda(w).
+\]
+Consequently
+\[
+  \Nmax(w,h)
+  \leq
+  \max\left\{1,\left\lfloor\frac{h-d}{\lambda(w)}\right\rfloor+2\right\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Place the rectangle as \(0\leq x\leq w\), \(0\leq y\leq h\), and consider the
+vertical line
+\[
+  L:\quad x=w/2.
+\]
+For a square with center \(P=(x_P,y_P)\), the horizontal distance from \(P\) to
+\(L\) is at most \(w/2\).  We need two elementary facts about the intersection
+of \(L\) with a unit square.
+
+First, this intersection is a vertical interval of length at least
+\(\lambda(w)\).  This follows directly from
+Lemma~\ref{lem:offset-square-chord}, since the line is at distance at most
+\(w/2\) from the square center and
+\[
+  \min\{1,\sqrt2-2(w/2)\}=\lambda(w).
+\]
+For \(w\leq\sqrt2-1\), this recovers the length-\(1\) estimate used in the
+first atlas implementation of this rule.
+
+Second, because each square contains the closed disk of radius \(1/2\) centered
+at its center, the chord of \(L\) through the square reaches at least
+\[
+  \frac12\sqrt{1-w^2}
+\]
+above and below \(y_P\).  This is just the half-chord of that inscribed disk at
+horizontal distance at most \(w/2\) from its center.
+
+Now suppose \(S_1,\ldots,S_n\) are interior-disjoint unit squares with centers
+in the rectangle.  Intersect them with \(L\).  The resulting vertical intervals
+have disjoint interiors.  Order these intervals from bottom to top.  Let
+\(I_-\) be the bottom interval and \(I_+\) the top interval, with corresponding
+center heights \(y_-\) and \(y_+\).  Between the top of \(I_-\) and the bottom
+of \(I_+\) lie the other \(n-2\) intervals, each of length at least
+\(\lambda(w)\).  Therefore the bottom of \(I_+\) is at least
+\((n-2)\lambda(w)\) above the top of \(I_-\).
+
+By the inscribed-disk half-chord estimate, the top of \(I_-\) is at least
+\(d/2\) above \(y_-\), while the bottom of \(I_+\) is at most \(d/2\) below
+\(y_+\).  Hence
+\[
+  y_+-y_-\geq d+(n-2)\lambda(w).
+\]
+Since both centers lie in the original rectangle, \(0\leq y_-\leq y_+\leq h\),
+so \(h\geq d+(n-2)\lambda(w)\).
+
+The displayed upper bound is the same inequality solved for the integer \(n\).
+\end{proof}
+
+\begin{theorem}[Chord strip obstruction]
+\label{thm:chord-strip}
+Let \(0\leq w<1\), put \(d=\sqrt{1-w^2}\), let
+\[
+  D=\sqrt{h^2+w^2},\qquad P=wh,
+\]
+and let \(m\geq2\) be an integer.  If
+\[
+  D<m,\qquad \frac{P}{D}\geq\frac{\sqrt2-1}{2},\qquad
+  P\leq\frac{md}{2},\qquad m^2d^2\geq2(m-1)P,
+\]
+and
+\[
+  D+\frac{2(m-1)P}{D}<1+(m-1)\sqrt2,
+\]
+then
+\[
+  \Nmax(w,h)\leq m.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose, towards a contradiction, that \(m+1\) interior-disjoint unit squares
+have centers \(P_0,\ldots,P_m\) in a \(w\times h\) rectangle.  Place the
+rectangle as \(0\leq x\leq w\), \(0\leq y\leq h\), and order the centers by
+height:
+\[
+  y_0\leq y_1\leq\cdots\leq y_m.
+\]
+By Lemma~\ref{lem:center-distance}, each consecutive pair has vertical
+separation at least \(d\).  Hence
+\[
+  Y:=y_m-y_0\geq md.
+\]
+Let \(c=|P_m-P_0|\) and let \(\ell\) be the line through \(P_0\) and \(P_m\).
+The rectangle diagonal gives
+\[
+  c\leq D<m,
+\]
+while \(c\geq Y\geq md\).
+
+We first show that the middle centers are close to \(\ell\).  For
+\(1\leq k\leq m-1\), the triangle \(P_0P_kP_m\) lies in the
+\(w\times h\) rectangle, so
+its area is at most \(wh/2\).  If \(r_k\) is the distance from \(P_k\) to
+\(\ell\), then
+\[
+  r_k=\frac{2[P_0P_kP_m]}{c}\leq\frac{wh}{c}
+  \leq\frac{P}{md}\leq\frac12.
+\]
+Also, if such a packing existed, then \(h\geq Y\geq md\), and the
+hypothesis \(P\leq md/2\) would imply \(w\leq1/2\).  This ensures that the
+perpendicular foot from \(P_k\) to \(\ell\) lies between \(P_0\) and \(P_m\):
+writing \(X=x_m-x_0\), we have
+\[
+  (P_k-P_0)\cdot(P_m-P_0)
+  \geq dY-w^2
+  \geq md^2-w^2
+  =m-(m+1)w^2>0,
+\]
+because \(m\geq2\) and \(w\leq1/2\).  The same estimate applied to \(P_m-P_k\)
+gives
+\[
+  (P_m-P_k)\cdot(P_m-P_0)>0.
+\]
+
+Now intersect the \(m+1\) squares with \(\ell\).  The line passes through the
+centers of the two endpoint squares, so each endpoint square contributes an
+inward half-chord of length at least \(1/2\).  For each middle center
+\(P_1,\ldots,P_{m-1}\), Lemma~\ref{lem:offset-square-chord} gives a chord of
+length at least \(\sqrt2-2P/c\): as before, \(P/c\geq P/D\geq(\sqrt2-1)/2\)
+and \(r_k\leq P/c\).  Since \(r_k\leq1/2\), the perpendicular foot is inside
+the inscribed radius-\(1/2\) disk of the corresponding middle square, and
+hence lies on that middle chord.
+
+The \(m+1\) line intervals have disjoint interiors.  Removing the two endpoint
+half-chords leaves a central segment of length \(c-1\).  Each middle chord is
+connected, contains a point in this central segment, and cannot cross either
+endpoint half-chord without overlapping the corresponding endpoint square on
+\(\ell\).  The \(m-1\) middle chords also have disjoint interiors from each
+other.  Therefore
+\[
+  c-1\geq(m-1)\left(\sqrt2-\frac{2P}{c}\right)
+  \geq (m-1)\sqrt2-\frac{2(m-1)P}{c}.
+\]
+Thus
+\[
+  c+\frac{2(m-1)P}{c}\geq1+(m-1)\sqrt2.
+\]
+On the interval \(c\geq md\), the function
+\[
+  x\mapsto x+\frac{2(m-1)P}{x}
+\]
+is increasing, because \(m^2d^2\geq2(m-1)P\).  Since \(c\leq D\), this gives
+\[
+  1+(m-1)\sqrt2
+  \leq c+\frac{2(m-1)P}{c}
+  \leq D+\frac{2(m-1)P}{D},
+\]
+contrary to the hypothesis.
+\end{proof}
+
+\begin{corollary}[Short-offset chord strip obstruction]
+\label{cor:short-offset-chord-strip}
+Let \(0\leq w<1\), put \(d=\sqrt{1-w^2}\), let
+\(\tau=(\sqrt2-1)/2\), and let \(m\geq2\) be an integer.  If
+\[
+  h^2+w^2<m^2
+  \quad\text{and}\quad
+  wh\leq m\tau d,
+\]
+then
+\[
+  \Nmax(w,h)\leq m.
+\]
+\end{corollary}
+
+\begin{proof}
+Repeat the proof of Theorem~\ref{thm:chord-strip}, but use
+Lemma~\ref{lem:short-offset-square-chord} for each middle square.  The
+hypothesis \(wh\leq m\tau d\) gives \(r_k\leq\tau\), so every middle chord has
+length at least \(1\).  The endpoint line segment must therefore have length
+at least \(1+(m-1)=m\), contradicting the diagonal bound.
+\end{proof}
+
+\begin{corollary}[Chord-certified diagonal bands]
+\label{cor:chord-certified-diagonal-band}
+Let \(0\leq w<1\), put
+\[
+  d=\sqrt{1-w^2},\qquad D=\sqrt{w^2+h^2},\qquad P=wh,
+\]
+and let \(m\geq2\) be an integer with
+\[
+  m-1\leq D<m .
+\]
+If
+\[
+  \frac{P}{D}\geq\frac{\sqrt2-1}{2},\qquad
+  P\leq\frac{md}{2},\qquad
+  m^2d^2\geq2(m-1)P,
+\]
+and
+\[
+  D+\frac{2(m-1)P}{D}<1+(m-1)\sqrt2,
+\]
+then
+\[
+  \Nmax(w,h)=m.
+\]
+The same conclusion holds under the simpler short-offset hypothesis
+\[
+  P\leq m\frac{\sqrt2-1}{2}d .
+\]
+\end{corollary}
+
+\begin{proof}
+The diagonal-chain construction gives
+\[
+  \Nmax(w,h)\geq\floor D+1=m.
+\]
+The first set of hypotheses gives \(\Nmax(w,h)\leq m\) by
+Theorem~\ref{thm:chord-strip}.  Under the short-offset hypothesis, the same
+upper bound is Corollary~\ref{cor:short-offset-chord-strip}.
+\end{proof}
+
+\begin{theorem}[Exact very-narrow strip formula]
+\label{thm:exact-very-narrow-strip}
+Let
+\[
+  \tau=\frac{\sqrt2-1}{2}.
+\]
+If \(0\leq w\leq\tau\) and \(h\geq0\), then
+\[
+  \Nmax(w,h)=\floor{\sqrt{w^2+h^2}}+1.
+\]
+\end{theorem}
+
+\begin{proof}
+The lower bound is the diagonal-chain construction: if
+\(D=\sqrt{w^2+h^2}>0\), orient all squares with one side direction parallel to
+\((w,h)\), and place centers at unit spacing along the diagonal segment of
+\(\rect{w}{h}\).  This gives \(\floor D+1\) interior-disjoint unit squares.  If
+\(D=0\), the one-square lower bound is immediate.
+
+It remains to prove the upper bound.  Suppose \(n\) interior-disjoint unit
+squares have centers \(P_0,\ldots,P_{n-1}\) in a \(w\times h\) rectangle,
+ordered by height.  The cases \(n\leq1\) are trivial, so assume \(n\geq2\).  Put
+\[
+  P_0=(x_0,y_0),\qquad P_{n-1}=(x_1,y_1),
+\]
+and let
+\[
+  c=|P_{n-1}-P_0|,\qquad Y=y_1-y_0 .
+\]
+The center-distance lemma gives
+\[
+  y_{i+1}-y_i\geq d:=\sqrt{1-w^2}
+\]
+for each consecutive pair, because their horizontal separation is at most
+\(w<1\).  Hence, for every middle center \(P_i\), the perpendicular foot from
+\(P_i\) to the endpoint line \(P_0P_{n-1}\) lies on the endpoint segment.  Indeed
+\[
+  (P_i-P_0)\cdot(P_{n-1}-P_0)
+  \geq (y_i-y_0)Y-w^2
+  \geq 2d^2-w^2
+  =2-3w^2>0,
+\]
+and the same estimate applied from the other endpoint gives
+\[
+  (P_{n-1}-P_i)\cdot(P_{n-1}-P_0)>0.
+\]
+
+Let \(r_i\) be the distance from a middle center \(P_i\) to the endpoint line.
+The triangle with vertices \(P_0,P_i,P_{n-1}\) lies in a rectangle of width
+\(w\) and height \(Y\), so its area is at most \(wY/2\).  Therefore
+\[
+  r_i=\frac{2[P_0P_iP_{n-1}]}{c}\leq\frac{wY}{c}\leq w\leq\tau .
+\]
+
+Intersect all \(n\) squares with the endpoint line.  The two endpoint squares
+contribute inward half-chords of length at least \(1/2\).  For each middle
+square, Lemma~\ref{lem:short-offset-square-chord} gives a chord of length at
+least \(1\), since its center is at distance at most \(\tau\) from the line.
+Because \(r_i<1/2\), the inscribed disk also shows that this middle chord
+contains the perpendicular foot, hence a point of the endpoint segment.
+
+The line intervals have disjoint interiors.  A middle interval is connected,
+contains a point of the endpoint segment, and is disjoint from the two endpoint
+half-chords, so it must lie between their inner endpoints.  Thus the endpoint
+segment must contain the two half-chords and the \(n-2\) middle chords, giving
+\[
+  c\geq 1+(n-2)=n-1.
+\]
+Since the endpoint distance is at most the rectangle diagonal,
+\[
+  n-1\leq c\leq\sqrt{w^2+h^2}.
+\]
+Therefore \(n\leq\floor{\sqrt{w^2+h^2}}+1\), as required.
+\end{proof}
+
+\begin{theorem}[Top-strip recursion]\label{thm:top-strip-recursion}
+Let \(0\leq w<1\), let \(d=\sqrt{1-w^2}\), and let
+\(0<\delta\leq d\).  Then, for \(h\geq\delta\),
+\[
+  \Nmax(w,h)
+  \leq
+  \max\{\Nmax(w,h-\delta),\,1+\Nmax(w,\max(0,h-d))\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Consider an interior-disjoint family of unit squares whose centers lie in
+\(\rect{w}{h}\).  If every center has \(y\)-coordinate at most \(h-\delta\),
+then the family is counted by \(\Nmax(w,h-\delta)\).
+
+Otherwise choose a center \(P\) with \(y(P)>h-\delta\).  Let \(Q\) be any other
+center.  Since the horizontal separation of \(P\) and \(Q\) is at most \(w\),
+Lemma~\ref{lem:center-distance} implies
+\[
+  |y(P)-y(Q)|\geq d.
+\]
+There is no center above \(P\), because any such center would have vertical
+separation less than \(\delta\leq d\).  Every other center therefore lies below
+\[
+  y(P)-d\leq h-d.
+\]
+After removing \(P\), the remaining centers lie in a rectangle of height
+\(\max(0,h-d)\).  This gives the second term in the maximum.
+\end{proof}
+
+\begin{corollary}
+For the interior-disjoint convention, the infimum of possible values of \(s\)
+for which \(\Nmax(1,s)\geq 3\) is \(1\), and it is attained by three parallel
+unit squares centered at three vertices of a unit square.  For pairwise
+disjoint closed squares, the same infimum is approached by an arbitrarily small
+separation but is not attained by a touching configuration.
+\end{corollary}

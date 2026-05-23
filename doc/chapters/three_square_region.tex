@@ -14,6 +14,8 @@ construction chapter.  They are deliberately stated in terms of proved bands,
 because outside these bands the atlas may be ahead of the current clean
 theorem statements.
 
+\input{doc/chapters/nmax_three_strips}
+
 \section{Exact three-square bands}
 
 Let
@@ -95,7 +97,8 @@ where consecutive centers switch sides of the strip.}
 \section{Atlas view}
 
 The generated atlas map marks grid rectangles whose current stored lower and
-upper bounds both equal \(3\), together with unresolved grid cells where \(3\)
-is still within the stored interval.
+upper bounds both equal \(3\).  If any orange cells are present, those are
+unresolved grid rectangles where \(3\) is still within the stored interval; the
+caption gives the count.
 
 \input{build/figures/exact_nmax_3_region.tex}
