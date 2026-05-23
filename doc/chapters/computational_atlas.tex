@@ -33,7 +33,8 @@ performs only the consistency closure.
 
 \section{The contained-square atlas}
 
-One-off \(\Smax\) updates can enter two direct bounds.  The lower bound
+The basic one-off \(\Smax\) updates enter the two elementary area bounds.  The
+lower bound
 \[
   \Smax(a,b)\geq \floor{a}\floor{b}
 \]
@@ -43,6 +44,189 @@ comes from the axis-parallel grid of contained unit squares.  The area bound
 \]
 is immediate because each square has area \(1\), and the implementation also
 records the stronger elementary fact \(\Smax(a,b)=0\) if one side is \(<1\).
+
+\begin{proposition}[Area-floor equality from the grid]
+\label{prop:s-area-floor-grid-equality}
+For all \(a,b\geq0\), if
+\[
+  \floor{ab}=\floor a\floor b,
+\]
+then
+\[
+  \Smax(a,b)=\floor{ab}.
+\]
+\end{proposition}
+
+\begin{proof}
+The area bound gives \(\Smax(a,b)\leq\floor{ab}\).  For the reverse
+inequality, put \(m=\floor a\) and \(n=\floor b\).  The \(m n\)
+axis-parallel unit squares
+\[
+  [i,i+1]\times[j,j+1],
+  \qquad
+  0\leq i<m,\quad 0\leq j<n,
+\]
+are contained in \(\rect{a}{b}\) and have disjoint interiors.  Hence
+\(\Smax(a,b)\geq mn=\floor{ab}\).
+\end{proof}
+
+The converse would say that the area bound is sharp only in these grid
+equality cases.  This is true for the present atlas, but the following two
+general obstructions are the reusable theorem-level parts currently available.
+
+\begin{proposition}[Nagamochi area-floor obstruction]
+\label{prop:nagamochi-area-floor-obstruction}
+Let \(a,b\geq2\), put \(x=a-\floor a\) and \(y=b-\floor b\), and put
+\[
+  z=ab-\floor{ab}.
+\]
+If \(x+y>z\), then
+\[
+  \Smax(a,b)\leq\floor{ab}-1.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose \(\alpha>a\) and \(\beta>b\).  Nagamochi's rectangle theorem applies to
+the \(a\times b\) rectangle as one of the rectangles strictly below
+\(\alpha\times\beta\), and gives
+\[
+  \Smax(a,b)
+  <
+  \alpha\beta-(\alpha+1-\ceil\alpha)-(\beta+1-\ceil\beta).
+\]
+Letting \(\alpha\downarrow a\) and \(\beta\downarrow b\), the two subtracted
+terms tend to \(x\) and \(y\), respectively, even when \(a\) or \(b\) is an
+integer.  Hence the right-hand side tends to
+\[
+  ab-x-y=\floor{ab}+z-x-y.
+\]
+The hypothesis \(x+y>z\) makes this limit strictly smaller than
+\(\floor{ab}\).  Since \(\Smax(a,b)\) is an integer, the claimed upper bound
+follows.
+\end{proof}
+
+The atlas also records a multi-line strip bound.  Let \(r\geq1\) be an
+integer.  If
+\[
+  w\leq \sqrt2+r(\sqrt2-1),
+\]
+then
+\[
+  \Smax(w,h)\leq r\floor h .
+\]
+Indeed, put \(\delta=(\sqrt2-1)/2\) and choose \(r\) vertical lines whose
+\(\delta\)-neighbourhoods cover the interval
+\([\sqrt2/2,w-\sqrt2/2]\).  This is possible because the interval has length
+at most \(2r\delta\).  A contained unit square whose sides make angle
+\(\theta\in[0,\pi/4]\) with the horizontal has horizontal projection
+\(p=\cos\theta+\sin\theta\).  If \(d(\theta)\) is the largest horizontal offset
+from the center at which the vertical chord still has length at least \(1\),
+then
+\[
+  d(\theta)=\frac{\cos\theta+\sin\theta-2\sin\theta\cos\theta}{2}.
+\]
+One checks
+\[
+  d(\theta)-\delta\geq \frac{\sqrt2-p}{2};
+\]
+the left and right extensions of the possible center interval beyond
+\([\sqrt2/2,w-\sqrt2/2]\) are exactly \((\sqrt2-p)/2\).  Hence every contained
+unit square hits at least one of the chosen vertical lines in a chord of length
+at least \(1\), after reflecting the square if necessary to reduce to
+\(\theta\in[0,\pi/4]\).  Assign each packed square to such a line.  On each
+line the assigned chords have disjoint interiors and length at least \(1\), so
+there are at most \(\floor h\) assigned squares per line.
+
+\begin{corollary}[Area-floor rigidity in one-line strips]
+\label{cor:s-area-floor-one-line-strip}
+If \(0\leq w\leq\sqrt2\) and \(h\geq0\), then
+\[
+  \Smax(w,h)=\floor{wh}
+  \quad\Longleftrightarrow\quad
+  \floor{wh}=\floor w\floor h.
+\]
+\end{corollary}
+
+\begin{proof}
+The forward implication is the only point.  Assume
+\(\Smax(w,h)=\floor{wh}\).  If \(w<1\), then \(\Smax(w,h)=0\), so
+\(\floor{wh}=0=\floor w\floor h\).  If \(1\leq w\leq\sqrt2\), the strip bound
+with \(r=1\) gives
+\(\Smax(w,h)\leq\floor h=\floor w\floor h\).  Thus equality with the area
+floor can occur only when \(\floor{wh}=\floor w\floor h\).  The reverse
+implication is Proposition~\ref{prop:s-area-floor-grid-equality}.
+\end{proof}
+
+For equally spaced lines the atlas also uses a sharper total-chord placement.
+Let \(r\geq1\), suppose \(D=w/(r+1)<1\), put
+\[
+  \lambda_r(w)=\min\{1,2\sqrt2-2D\},
+\]
+and place \(r\) vertical lines at \(D,2D,\ldots,rD\).  Then
+\[
+  \Smax(w,h)\leq \left\lfloor\frac{rh}{\lambda_r(w)}\right\rfloor .
+\]
+In particular, if \(D\leq\sqrt2-1/2\), then \(\lambda_r(w)=1\) and
+\[
+  \Smax(w,h)\leq \floor{rh}.
+\]
+To prove the bound, take a contained square with angle
+\(\theta\in[0,\pi/4]\), and write \(c=\cos\theta\), \(s=\sin\theta\),
+\(p=c+s\), and \(m=cs\).  The vertical chord length at horizontal
+offset \(t\geq0\) from the center is
+\[
+  \ell(t)=
+  \begin{cases}
+    1/c, & 0\leq t\leq (c-s)/2,\\
+    (p/2-t)/m, & (c-s)/2\leq t\leq p/2,\\
+    0, & t\geq p/2.
+  \end{cases}
+\]
+It is enough, by symmetry, to consider centers between the left edge and the
+midline.  If the center lies to the left of the first chosen line, then its
+offset from that line is at most \(D-p/2\).  Since \(D\leq1\leq p\), the line
+still meets the square.  If this offset is not in the first case of the display,
+the chord length is at least \((p-D)/m\).  If the center lies between the two
+neighbouring chosen lines, the two offsets sum to \(D\), so either one chord has length at
+least \(1\), or the sum of the two chord lengths is at least \((p-D)/m\).
+Finally \(m=(p^2-1)/2\), and for \(1\leq p\leq\sqrt2\) the function
+\[
+  \frac{p-D}{m}=\frac{2(p-D)}{p^2-1}
+\]
+is decreasing when \(D\leq1\).  Hence it is at least
+\(2(\sqrt2-D)\).  Every contained square therefore contributes total chord
+length at least \(\lambda_r(w)\) to the \(r\) lines.  To avoid boundary-only
+coincidences, perturb the whole line pattern by an arbitrarily small common
+amount; since \(D<1\), the same estimate holds with \(\lambda_r(w)-\epsilon\)
+for any fixed \(\epsilon>0\), and the chord interiors on each line are then
+disjoint.  Summing over all packed squares, each line has total chord length at
+most \(h\), so the number of squares is at most
+\(rh/(\lambda_r(w)-\epsilon)\).  Letting \(\epsilon\downarrow0\) gives the
+claimed integer bound.  The same argument is used after swapping the two
+rectangle coordinates, so either side may serve as the spacing direction.
+The implementation also uses a small combined-line corollary.  Use one equally
+spaced line family with spacing \(D_1\leq0.81\) and the perpendicular family
+with spacing \(D_2\leq0.99\).  A unit square contributes at least \(39/20\)
+total chord length to the two families.  Indeed, for
+\(\theta\in[0,\pi/4]\), put \(c=\cos\theta\), \(s=\sin\theta\), \(p=c+s\), and
+\(m=cs\).  A family with spacing \(D\) receives at least
+\[
+  \min\left\{\frac1c,\frac{p-D}{m}\right\}
+\]
+from the square.  If \(c<0.81\), the two-family total is at least
+\((2p-1.80)/m>39/20\), using \(p>1.39\) and \(m\leq1/2\).  If
+\(c\geq0.99\), it is at least \(2/c\geq2\).  In the remaining interval
+\(0.81\leq c\leq0.99\), it is enough to check
+\[
+  \frac1c+\frac{p-0.99}{m}\geq\frac{39}{20}.
+\]
+After moving terms and squaring the positive sides this becomes the quartic
+\[
+  (1-c^2)\left(2-\frac{39}{20}c\right)^2
+  -\left(\frac{99}{100}-c\right)^2\geq0,
+\]
+which is decreasing on this interval and is still positive at \(c=0.99\).
 They can also enter Nagamochi's rectangle theorem.  In the atlas convention,
 for a grid rectangle with side lengths \(A,B\), choose theorem parameters
 \(\alpha>A\), \(\beta>B\), with \(\alpha,\beta\geq2\), and apply

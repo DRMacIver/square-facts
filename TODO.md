@@ -76,6 +76,13 @@ grid as the first concrete target.
    separate update step followed by propagation.
 2. Improve upper bounds for unresolved grid points, preferably by analytic
    families that cover regions rather than isolated points.
+   For the contained atlas, the observed `S_max(a,b) = floor(ab)` cases are
+   exactly the axis-grid equality cases `floor(ab) = floor(a)floor(b)`.
+   Proposition `prop:s-area-floor-grid-equality` proves the reachable
+   direction generally, and Proposition
+   `prop:nagamochi-area-floor-obstruction` plus the one-line strip corollary
+   prove reusable parts of the converse.  The full area-floor rigidity
+   statement remains a theorem target rather than an atlas rule.
 3. Improve lower bounds with the Rust `packing-search` tool, starting from
    unresolved regimes identified by the atlas.
 4. Keep numerical construction candidates in `witnesses/candidates/`, certify

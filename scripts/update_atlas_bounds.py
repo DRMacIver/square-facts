@@ -34,6 +34,7 @@ from atlas_bound_sources import (
     read_shifted_s_square_threshold_n_uppers,
     read_s_certified_lowers,
     read_s_literature_thresholds,
+    read_s_sat_upper_certificates,
     read_s_unavoidable_uppers,
     read_s_witness_bounds,
     read_sat_upper_certificates,
@@ -67,6 +68,9 @@ def parser() -> argparse.ArgumentParser:
     )
     argument_parser.add_argument(
         "--sat-cert-dir", type=Path, default=Path("sat/certificates")
+    )
+    argument_parser.add_argument(
+        "--s-sat-cert-dir", type=Path, default=Path("s_witnesses/sat_certificates")
     )
     argument_parser.add_argument(
         "--s-witness-manifest",
@@ -157,6 +161,7 @@ def make_config(args: argparse.Namespace) -> BoundSourceConfig:
         s_atlas_path=args.s_atlas_path,
         cert_dir=args.cert_dir,
         sat_cert_dir=args.sat_cert_dir,
+        s_sat_cert_dir=args.s_sat_cert_dir,
         s_witness_manifest=args.s_witness_manifest,
         s_thresholds_path=args.s_thresholds_path,
         s_cert_dir=args.s_cert_dir,
@@ -237,6 +242,7 @@ def main() -> None:
     s_witness_lowers = {}
     s_witness_uppers = {}
     s_literature_uppers = {}
+    s_sat_uppers = {}
     s_certified_lowers = {}
     s_unavoidable_uppers = {}
     if args.source_bounds:
@@ -247,6 +253,7 @@ def main() -> None:
         )
         s_witness_lowers, s_witness_uppers, _, _ = read_s_witness_bounds(config)
         s_literature_uppers, _ = read_s_literature_thresholds(config)
+        s_sat_uppers = read_s_sat_upper_certificates(config)
         s_certified_lowers = read_s_certified_lowers(config)
         s_unavoidable_uppers, _ = read_s_unavoidable_uppers(config)
     if args.rotated_witness_lowers:
@@ -372,6 +379,7 @@ def main() -> None:
             for source_bounds in (
                 s_witness_uppers,
                 s_literature_uppers,
+                s_sat_uppers,
                 s_unavoidable_uppers,
             ):
                 source_upper = source_bounds.get(key)

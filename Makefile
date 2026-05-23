@@ -45,7 +45,7 @@ CELL_CHECK_ARGS ?= $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 CORNER_THREE_ARGS ?= --a 0.22 --b 1.98 --max-nodes 250000 --max-depth 65
 export PDFLATEX
 
-.PHONY: all pdf doc literature-sources python-env figures atlas atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag sat-impossible sat-rotated-box-probe check-cell-packing corner-three-search rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable cegar-unavoidable random-search-campaign witness lean check clean
+.PHONY: all pdf doc literature-sources python-env figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag sat-impossible sat-rotated-box-probe check-cell-packing corner-three-search rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable cegar-unavoidable random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -85,6 +85,15 @@ atlas:
 	$(PYTHON) scripts/bounds_atlas.py \
 		--atlas-path $(ATLAS_FILE) --s-atlas-path $(S_ATLAS_FILE) \
 		--report-dir $(ATLAS_DIR) --s-report-dir $(S_ATLAS_DIR)
+
+s-area-floor-targets:
+	@if [ ! -x "$(PYTHON)" ]; then \
+		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
+		exit 1; \
+	fi
+	$(PYTHON) scripts/s_area_floor_targets.py \
+		--s-atlas-path $(S_ATLAS_FILE) \
+		--out-dir $(BUILD_DIR)/s_area_floor
 
 atlas-sources:
 	@if [ ! -x "$(PYTHON)" ]; then \

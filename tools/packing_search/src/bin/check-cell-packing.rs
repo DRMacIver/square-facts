@@ -31,12 +31,31 @@ struct Args {
 #[derive(Debug, Deserialize)]
 struct SatResult {
     selected_cells: Vec<SelectedCell>,
+    container: Option<ContainerText>,
 }
 
 #[derive(Clone, Debug, Deserialize)]
 struct SelectedCell {
     x_interval: [String; 2],
     y_interval: [String; 2],
+}
+
+#[derive(Clone, Debug, Deserialize)]
+struct ContainerText {
+    a: String,
+    b: String,
+    #[serde(default)]
+    x_offset: Option<String>,
+    #[serde(default)]
+    y_offset: Option<String>,
+}
+
+#[derive(Clone, Copy, Debug)]
+struct Container {
+    a: f64,
+    b: f64,
+    x_offset: f64,
+    y_offset: f64,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -52,6 +71,7 @@ struct SquareBox {
 #[derive(Clone, Debug)]
 struct SearchBox {
     squares: Vec<SquareBox>,
+    container: Option<Container>,
     depth: usize,
 }
 
@@ -59,6 +79,13 @@ struct SearchBox {
 enum BoxStatus {
     Feasible,
     Infeasible,
+    Unknown,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum ContainmentStatus {
+    Forced,
+    Impossible,
     Unknown,
 }
 
@@ -409,6 +436,54 @@ fn pair_forced_disk_overlap(left: SquareBox, right: SquareBox) -> Result<bool> {
     )
 }
 
+fn square_containment_status(square: SquareBox, container: Container) -> Result<ContainmentStatus> {
+    let (raw_x, raw_y, theta) = square_intervals(square)?;
+    let x = raw_x + interval(container.x_offset, container.x_offset)?;
+    let y = raw_y + interval(container.y_offset, container.y_offset)?;
+    let half = interval(0.5, 0.5)?;
+    let radius = half * (theta.sin() + theta.cos());
+
+    if radius.inf() > 0.5 * container.a
+        || radius.inf() > 0.5 * container.b
+        || x.sup() < radius.inf()
+        || x.inf() > container.a - radius.inf()
+        || y.sup() < radius.inf()
+        || y.inf() > container.b - radius.inf()
+    {
+        return Ok(ContainmentStatus::Impossible);
+    }
+
+    if x.inf() >= radius.sup()
+        && x.sup() <= container.a - radius.sup()
+        && y.inf() >= radius.sup()
+        && y.sup() <= container.b - radius.sup()
+    {
+        Ok(ContainmentStatus::Forced)
+    } else {
+        Ok(ContainmentStatus::Unknown)
+    }
+}
+
+fn containment_status(search_box: &SearchBox) -> Result<ContainmentStatus> {
+    let Some(container) = search_box.container else {
+        return Ok(ContainmentStatus::Forced);
+    };
+
+    let mut forced = true;
+    for square in search_box.squares.iter().copied() {
+        match square_containment_status(square, container)? {
+            ContainmentStatus::Impossible => return Ok(ContainmentStatus::Impossible),
+            ContainmentStatus::Unknown => forced = false,
+            ContainmentStatus::Forced => {}
+        }
+    }
+    if forced {
+        Ok(ContainmentStatus::Forced)
+    } else {
+        Ok(ContainmentStatus::Unknown)
+    }
+}
+
 fn axis_angle(mut angle: f64) -> f64 {
     angle %= PI;
     if angle < 0.0 {
@@ -544,6 +619,11 @@ fn forced_axis_alignment_infeasible(search_box: &SearchBox) -> bool {
 }
 
 fn classify(search_box: &SearchBox) -> Result<BoxStatus> {
+    let all_squares_forced_contained = match containment_status(search_box)? {
+        ContainmentStatus::Impossible => return Ok(BoxStatus::Infeasible),
+        ContainmentStatus::Forced => true,
+        ContainmentStatus::Unknown => false,
+    };
     if vertical_chord_infeasible(search_box)? {
         return Ok(BoxStatus::Infeasible);
     }
@@ -568,7 +648,7 @@ fn classify(search_box: &SearchBox) -> Result<BoxStatus> {
             }
         }
     }
-    if all_pairs_forced_disjoint {
+    if all_squares_forced_contained && all_pairs_forced_disjoint {
         Ok(BoxStatus::Feasible)
     } else {
         Ok(BoxStatus::Unknown)
@@ -580,6 +660,11 @@ fn classify_axis_assignment(
     pairs: &[(usize, usize)],
     assignment: &[usize],
 ) -> Result<BoxStatus> {
+    let all_squares_forced_contained = match containment_status(search_box)? {
+        ContainmentStatus::Impossible => return Ok(BoxStatus::Infeasible),
+        ContainmentStatus::Forced => true,
+        ContainmentStatus::Unknown => false,
+    };
     if vertical_chord_infeasible(search_box)? {
         return Ok(BoxStatus::Infeasible);
     }
@@ -603,7 +688,7 @@ fn classify_axis_assignment(
             forced = false;
         }
     }
-    if forced {
+    if all_squares_forced_contained && forced {
         Ok(BoxStatus::Feasible)
     } else {
         Ok(BoxStatus::Unknown)
@@ -676,7 +761,7 @@ fn split(search_box: &SearchBox, index: usize, axis: usize) -> Option<(SearchBox
     Some((left, right))
 }
 
-fn read_input(path: &Path) -> Result<Vec<SquareBox>> {
+fn read_input(path: &Path) -> Result<SearchBox> {
     let text =
         fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?;
     let result: SatResult = serde_json::from_str(&text)
@@ -696,7 +781,32 @@ fn read_input(path: &Path) -> Result<Vec<SquareBox>> {
             theta_high: std::f64::consts::FRAC_PI_2,
         });
     }
-    Ok(boxes)
+    let container = result
+        .container
+        .map(|raw| -> Result<Container> {
+            Ok(Container {
+                a: parse_bound(&raw.a)?,
+                b: parse_bound(&raw.b)?,
+                x_offset: raw
+                    .x_offset
+                    .as_deref()
+                    .map(parse_bound)
+                    .transpose()?
+                    .unwrap_or(0.0),
+                y_offset: raw
+                    .y_offset
+                    .as_deref()
+                    .map(parse_bound)
+                    .transpose()?
+                    .unwrap_or(0.0),
+            })
+        })
+        .transpose()?;
+    Ok(SearchBox {
+        squares: boxes,
+        container,
+        depth: 0,
+    })
 }
 
 fn search_implicit(
@@ -933,10 +1043,7 @@ fn run() -> Result<()> {
     if !args.position_branch_weight.is_finite() || args.position_branch_weight <= 0.0 {
         bail!("--position-branch-weight must be positive and finite");
     }
-    let initial = SearchBox {
-        squares: read_input(&args.input)?,
-        depth: 0,
-    };
+    let initial = read_input(&args.input)?;
     let use_axis_assignments = initial.squares.len() <= args.axis_assignment_limit;
     if use_axis_assignments {
         let (status, nodes, unknown_leaves, feasible_leaves, assignments, unknown_assignments) =

@@ -1,5 +1,5 @@
 {
-  "witness": "build/search/1p98x1p15-n5-from-sat.json",
+  "witness": "witnesses/candidates/1p98x1p15-n5-sat-seed.json",
   "method": "interval_sat_inari",
   "valid": true,
   "scale": 100,
