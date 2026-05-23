@@ -22,7 +22,10 @@ Lean formalization has also started on the later TeX obstruction chapters.  In
 `doc/chapters/nmax_two_obstructions.tex`, the center-distance lemma is checked
 in squared-coordinate form, the rectangle diagonal distance estimate is checked
 without square roots, and the triangle-in-rectangle estimate is checked in
-explicit determinant-area form.
+explicit determinant-area form.  The proof of Theorem
+`thm:three-square-thin` has also been formalized up to the quoted center-area
+input, with that input represented as an explicit Lean hypothesis rather than
+as an axiom.
 
 ## Checked Ingredients
 
@@ -53,6 +56,9 @@ explicit determinant-area form.
 - `SquareFacts.ElementaryObstructions.triangleArea_le_rectangle`: formal
   determinant-area version of Lemma `lem:triangle-rectangle` from
   `doc/chapters/nmax_two_obstructions.tex`.
+- `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea`:
+  checked reduction of Theorem `thm:three-square-thin` to the quoted
+  center-area input.
 - `SquareFacts.Sharpness`: integer-grid sharpness construction.
 
 ## Follow-Up Tasks
@@ -65,9 +71,9 @@ explicit determinant-area form.
    `CenterBound.card_le_of_rotated_unit_square_centers`.
 4. Continue formalizing named results in the TeX chapters.  For
    `doc/chapters/nmax_two_obstructions.tex`, the next natural dependency is a
-   precise replacement or cited assumption strategy for the quoted center-area
-   Lemma `lem:center-area`, followed by the first three-center obstruction
-   theorem that uses it.
+   proof or cited theorem replacement for the quoted center-area Lemma
+   `lem:center-area`; the rest of the first three-center obstruction is already
+   checked conditionally on that input.
 
 ## Computational Atlas Tasks
 

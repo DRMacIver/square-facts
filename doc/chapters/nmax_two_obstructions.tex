@@ -84,6 +84,8 @@ side \(c\) would satisfy
 \]
 forcing \(c\geq\sqrt2\), contrary to the strict upper bound on center
 distances.
+In Lean this step is encoded as a coordinate non-obtuse criterion from the
+three lower distance bounds and the three strict diagonal upper bounds.
 
 Thus \(\triangle ABC\) is non-obtuse, and Lemma~\ref{lem:center-area} gives
 \[
@@ -94,6 +96,8 @@ On the other hand, Lemma~\ref{lem:triangle-rectangle} gives
   [ABC]\leq \frac{1\cdot s}{2}<\frac12,
 \]
 a contradiction.
+The corresponding Lean theorem checks this contradiction with
+Lemma~\ref{lem:center-area} left as an explicit hypothesis.
 \end{proof}
 
 \begin{corollary}[Unit-width slab bound]\label{cor:unit-width-slab}

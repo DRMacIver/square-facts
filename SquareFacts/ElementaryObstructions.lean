@@ -20,6 +20,54 @@ noncomputable def triangleArea (p q r : Point) : ℝ :=
 def sqDistance (p q : Point) : ℝ :=
   (q.1 - p.1) ^ 2 + (q.2 - p.2) ^ 2
 
+/-- Coordinate dot product of the two sides from `p` to `q` and from `p` to `r`. -/
+def dotAt (p q r : Point) : ℝ :=
+  (q.1 - p.1) * (r.1 - p.1) + (q.2 - p.2) * (r.2 - p.2)
+
+/-- The triangle has no obtuse angle, expressed by nonnegative side dot products. -/
+def NonobtuseTriangle (p q r : Point) : Prop :=
+  0 ≤ dotAt p q r ∧ 0 ≤ dotAt q p r ∧ 0 ≤ dotAt r p q
+
+lemma sqDistance_comm (p q : Point) : sqDistance p q = sqDistance q p := by
+  unfold sqDistance
+  ring
+
+lemma two_mul_dotAt_eq_sqDistances (p q r : Point) :
+    2 * dotAt p q r = sqDistance p q + sqDistance p r - sqDistance q r := by
+  unfold dotAt sqDistance
+  ring
+
+private lemma dotAt_nonneg_of_sqDistance_bounds
+    {p q r : Point}
+    (hpq : 1 ≤ sqDistance p q)
+    (hpr : 1 ≤ sqDistance p r)
+    (hqr : sqDistance q r < 2) :
+    0 ≤ dotAt p q r := by
+  have hdot := two_mul_dotAt_eq_sqDistances p q r
+  nlinarith
+
+/--
+If all three side lengths are at least `1` and all three squared side lengths
+are less than `2`, then the coordinate triangle is non-obtuse.
+-/
+theorem nonobtuse_of_sqDistance_ge_one_lt_two
+    {p q r : Point}
+    (hpq_ge : 1 ≤ sqDistance p q)
+    (hpr_ge : 1 ≤ sqDistance p r)
+    (hqr_ge : 1 ≤ sqDistance q r)
+    (hpq_lt : sqDistance p q < 2)
+    (hpr_lt : sqDistance p r < 2)
+    (hqr_lt : sqDistance q r < 2) :
+    NonobtuseTriangle p q r := by
+  constructor
+  · exact dotAt_nonneg_of_sqDistance_bounds hpq_ge hpr_ge hqr_lt
+  constructor
+  · have hqp_ge : 1 ≤ sqDistance q p := by simpa [sqDistance_comm] using hpq_ge
+    exact dotAt_nonneg_of_sqDistance_bounds hqp_ge hqr_ge hpr_lt
+  · have hrp_ge : 1 ≤ sqDistance r p := by simpa [sqDistance_comm] using hpr_ge
+    have hrq_ge : 1 ≤ sqDistance r q := by simpa [sqDistance_comm] using hqr_ge
+    exact dotAt_nonneg_of_sqDistance_bounds hrp_ge hrq_ge hpq_lt
+
 /--
 If two points lie in an `a × b` rectangle, then their squared distance is at
 most the squared diagonal length `a ^ 2 + b ^ 2`.
@@ -52,6 +100,16 @@ theorem sqDistance_le_rectangle_diagonal
     simpa [sq_abs] using (sq_le_sq₀ (abs_nonneg (q.2 - p.2)) hb).2 hydiff
   unfold sqDistance
   linarith
+
+theorem sqDistance_lt_two_of_mem_one_by_s
+    {s : ℝ} {p q : Point}
+    (hs0 : 0 ≤ s) (hs1 : s < 1)
+    (hp : p ∈ RectangleScore.rectangle 1 s)
+    (hq : q ∈ RectangleScore.rectangle 1 s) :
+    sqDistance p q < 2 := by
+  have hdiag := sqDistance_le_rectangle_diagonal
+    (a := 1) (b := s) (p := p) (q := q) (by norm_num) hs0 hp hq
+  nlinarith
 
 private lemma twiceTriangleArea_swap_left (p q r : Point) :
     twiceTriangleArea q p r = twiceTriangleArea p q r := by
@@ -275,6 +333,66 @@ theorem center_sq_distance_ge_one_of_disjoint_openUnitSquare
   have hm₂ : m ∈ openUnitSquare q c₂ s₂ :=
     midpoint_mem_openUnitSquare_right (p := p) (q := q) hcircle₂ hsmall
   exact (Set.disjoint_left.mp hdisj hm₁ hm₂)
+
+/--
+The quoted center-area input from `doc/chapters/nmax_two_obstructions.tex`,
+expressed against the coordinate notions in this file.
+-/
+def CenterAreaLemma : Prop :=
+  ∀ {A B C : Point} {cA sA cB sB cC sC : ℝ},
+    cA ^ 2 + sA ^ 2 = 1 →
+    cB ^ 2 + sB ^ 2 = 1 →
+    cC ^ 2 + sC ^ 2 = 1 →
+    Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB) →
+    Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC) →
+    Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC) →
+    NonobtuseTriangle A B C →
+    (1 : ℝ) / 2 ≤ triangleArea A B C
+
+/--
+The formal reduction behind Theorem `thm:three-square-thin`: assuming the
+quoted center-area lemma, three pairwise-disjoint rotated unit-square interiors
+cannot have centers in a `1 × s` rectangle when `s < 1`.
+-/
+theorem no_three_openUnitSquare_centers_in_one_by_s_of_centerArea
+    (hcenterArea : CenterAreaLemma)
+    {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s < 1)
+    {A B C : Point} {cA sA cB sB cC sC : ℝ}
+    (hA : A ∈ RectangleScore.rectangle 1 s)
+    (hB : B ∈ RectangleScore.rectangle 1 s)
+    (hC : C ∈ RectangleScore.rectangle 1 s)
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    False := by
+  have hABge : 1 ≤ sqDistance A B := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleA hcircleB hAB
+  have hACge : 1 ≤ sqDistance A C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleA hcircleC hAC
+  have hBCge : 1 ≤ sqDistance B C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleB hcircleC hBC
+  have hABlt : sqDistance A B < 2 :=
+    sqDistance_lt_two_of_mem_one_by_s hs0 hs1 hA hB
+  have hAClt : sqDistance A C < 2 :=
+    sqDistance_lt_two_of_mem_one_by_s hs0 hs1 hA hC
+  have hBClt : sqDistance B C < 2 :=
+    sqDistance_lt_two_of_mem_one_by_s hs0 hs1 hB hC
+  have hnonobtuse : NonobtuseTriangle A B C :=
+    nonobtuse_of_sqDistance_ge_one_lt_two hABge hACge hBCge hABlt hAClt hBClt
+  have harea_low : (1 : ℝ) / 2 ≤ triangleArea A B C :=
+    hcenterArea hcircleA hcircleB hcircleC hAB hAC hBC hnonobtuse
+  have harea_high : triangleArea A B C ≤ (1 : ℝ) * s / 2 :=
+    triangleArea_le_rectangle (a := 1) (b := s) (p := A) (q := B) (r := C)
+      (by norm_num) hs0 hA hB hC
+  have harea_lt : triangleArea A B C < (1 : ℝ) / 2 := by
+    nlinarith
+  exact not_lt_of_ge harea_low harea_lt
 
 end ElementaryObstructions
 

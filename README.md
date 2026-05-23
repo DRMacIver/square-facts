@@ -41,8 +41,9 @@ See `TODO.md` for current follow-up tasks and verification commands.
 - `SquareFacts/ElementaryObstructions.lean` contains checked elementary
   geometric estimates used by the first three-center obstruction chapter,
   including the squared center-distance lemma, the rectangle diagonal
-  squared-distance bound, and the determinant-area bound for triangles in
-  rectangles.
+  squared-distance bound, the determinant-area bound for triangles in
+  rectangles, the coordinate non-obtuse criterion, and the checked reduction of
+  the `1 x s` obstruction to the quoted center-area lemma.
 - `SquareFacts/Sharpness.lean` contains the checked integer-grid sharpness
   construction: the centers lie in the rectangle, the open interiors of the
   axis-parallel unit squares are pairwise disjoint, and the cardinality is
@@ -386,6 +387,7 @@ partly checked in coordinate form:
 SquareFacts.ElementaryObstructions.center_sq_distance_ge_one_of_disjoint_openUnitSquare
 SquareFacts.ElementaryObstructions.sqDistance_le_rectangle_diagonal
 SquareFacts.ElementaryObstructions.triangleArea_le_rectangle
+SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea
 ```
 
 ## Continuation notes
@@ -400,5 +402,6 @@ reuse.
 2. Optionally shorten or refactor the long measure-decomposition proofs in
    `SquareFacts/RotatedSquare.lean`.
 3. Continue formalizing `doc/chapters/nmax_two_obstructions.tex`; the
-   center-distance and triangle-in-rectangle lemmas are checked, while the
-   quoted center-area lemma remains TeX-only.
+   elementary coordinate estimates and the reduction of the `1 x s` obstruction
+   to the center-area input are checked, while the quoted center-area lemma
+   remains TeX-only.
