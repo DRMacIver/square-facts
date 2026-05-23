@@ -589,9 +589,12 @@ grid as the first concrete target.
     survivors that move both strip ends at once.  On the first six-iteration
     smoke run for `0.43 x 3.91`, paired-edge mode added `226` row-sweep clauses
     in about 78 seconds, versus `154` clauses in about 50 seconds for two
-    single-row sweeps.  The next proof-mining target is therefore to use those
-    knobs to make row-family cuts stronger or cheaper, or turn the observed
-    five-center strip pattern into a hand theorem.
+    single-row sweeps.  A 12-iteration paired-edge run reached the iteration
+    cap with `1130` row-sweep clauses in about 262 seconds, so this mode is a
+    stronger diagnostic but is not yet a faster certificate path by itself.
+    The next proof-mining target is therefore to use those knobs to make
+    row-family cuts stronger or cheaper, or turn the observed five-center strip
+    pattern into a hand theorem.
 
     The diagnostic script `scripts/analyze_four_zigzag_threshold.py` is still
     useful for understanding the likely closed-form threshold.  For strip
