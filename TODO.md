@@ -241,7 +241,10 @@ grid as the first concrete target.
     cardinality clauses in examples such as `4.94 x 0.36, n=6`, but did not
     turn any of those sampled runs from SAT into UNSAT.  So the idea is real,
     but the first small sample suggests it is a strengthening/diagnostic
-    feature rather than an immediate certificate generator.
+    feature rather than an immediate certificate generator.  A fresh seed
+    `202605231` rerun on eight more `0.05`-grid gapped cells fired in 6/8
+    trials and added `51846` rotated-box clauses in total, again with no SAT to
+    UNSAT status changes.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT
