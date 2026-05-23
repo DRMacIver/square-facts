@@ -168,9 +168,10 @@ grid as the first concrete target.
       unresolved cells with `a,b <= 2`.  Average coset bounds up to `D=10000`
       likewise gave no improvements anywhere on the current atlas.
     - Centered, left/right-aligned, and simple stair-offset layered-row
-      profiles with small primitive directions are currently dominated by the
-      committed lower-bound sources.  A small set of non-centered rational
-      offsets did help: `make atlas-n-layered-rows` imports the profiles
+      profiles are currently dominated by the committed lower-bound sources;
+      a follow-up left/center anchor probe through \(p\leq160\) found no direct
+      improvements.  A small set of non-centered rational offsets did help:
+      `make atlas-n-layered-rows` imports the profiles
       recorded in Corollary `rational-offset-layered-rows`.  The initial
       end-length-2 version improved 8,482 lower bounds; the equal-end
       extension improved 8,137 more `N_max` lower bounds and resolved 8 cells;
