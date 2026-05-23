@@ -1,0 +1,173 @@
+{
+  "kind": "structured_sat_proof_summary_v1",
+  "base_certificate": "sat/certificates/0p51x2p68-n4-grid0p05.json",
+  "statement": {
+    "a": "0.51",
+    "b": "2.68",
+    "n": 4,
+    "conclusion": "N_max(0.51, 2.68) <= 3"
+  },
+  "cegar_summary": {
+    "grid": "0.05",
+    "columns": 11,
+    "rows": 54,
+    "initial_pairwise_distance_clauses": 98580,
+    "initial_edge_strip_clauses": 4,
+    "edge_constraints": [
+      "left: U(46,268)=3 < 4",
+      "right: U(50,268)=3 < 4",
+      "bottom: U(51,263)=3 < 4",
+      "top: U(51,265)=3 < 4"
+    ],
+    "lazy_atlas_cut_groups": 4,
+    "lazy_atlas_clauses": 9215,
+    "lazy_ordered_chain_clauses": 3779,
+    "lazy_orientation_cell_cuts": 10
+  },
+  "atlas_reduction": {
+    "description": "The edge-strip, atlas, squeeze, and ordered-chain cuts reduce the remaining SAT models to alternating edge-to-edge four-cell zigzags.",
+    "example_three_cell_upper_bounds": [
+      {
+        "width": "0.51",
+        "height": "1.80",
+        "upper": 2
+      },
+      {
+        "width": "0.50",
+        "height": "1.78",
+        "upper": 2
+      },
+      {
+        "width": "0.45",
+        "height": "1.85",
+        "upper": 2
+      },
+      {
+        "width": "0.46",
+        "height": "1.85",
+        "upper": 2
+      }
+    ],
+    "sources": [
+      "narrow_three_square",
+      "middle_line_offset_chord_strip"
+    ]
+  },
+  "broad_orientation_cuts": [
+    {
+      "name": "LRLR",
+      "description": "Bottom and third centers near the left edge; second and top centers near the right edge.",
+      "selected_cells": [
+        {
+          "x_interval": [
+            "0",
+            "0.10"
+          ],
+          "y_interval": [
+            "0",
+            "0.05"
+          ]
+        },
+        {
+          "x_interval": [
+            "0.45",
+            "0.51"
+          ],
+          "y_interval": [
+            "0.85",
+            "0.90"
+          ]
+        },
+        {
+          "x_interval": [
+            "0",
+            "0.05"
+          ],
+          "y_interval": [
+            "1.80",
+            "1.85"
+          ]
+        },
+        {
+          "x_interval": [
+            "0.45",
+            "0.51"
+          ],
+          "y_interval": [
+            "2.65",
+            "2.68"
+          ]
+        }
+      ],
+      "checker": {
+        "command": "target/release/check-cell-packing --max-nodes 1000000 --max-depth 120 --axis-assignment-limit 3 --position-branch-weight 1",
+        "status": "infeasible",
+        "nodes": 120113,
+        "mode": "implicit"
+      },
+      "covered_exact_orientation_cuts": 6
+    },
+    {
+      "name": "RLRL",
+      "description": "Bottom and third centers near the right edge; second and top centers near the left edge.",
+      "selected_cells": [
+        {
+          "x_interval": [
+            "0.40",
+            "0.51"
+          ],
+          "y_interval": [
+            "0",
+            "0.05"
+          ]
+        },
+        {
+          "x_interval": [
+            "0",
+            "0.05"
+          ],
+          "y_interval": [
+            "0.85",
+            "0.90"
+          ]
+        },
+        {
+          "x_interval": [
+            "0.45",
+            "0.51"
+          ],
+          "y_interval": [
+            "1.80",
+            "1.85"
+          ]
+        },
+        {
+          "x_interval": [
+            "0",
+            "0.05"
+          ],
+          "y_interval": [
+            "2.65",
+            "2.68"
+          ]
+        }
+      ],
+      "checker": {
+        "command": "target/release/check-cell-packing --max-nodes 1000000 --max-depth 120 --axis-assignment-limit 3 --position-branch-weight 1",
+        "status": "infeasible",
+        "nodes": 118941,
+        "mode": "implicit"
+      },
+      "covered_exact_orientation_cuts": 4
+    }
+  ],
+  "coverage": {
+    "exact_orientation_cuts_covered": 10,
+    "exact_orientation_cuts_total": 10,
+    "reason": "Each exact orientation-cell cut selects one cell from one of the two broad alternating-side boxes. Since each broad box is interval-certified infeasible, the corresponding broad cardinality cut implies every exact selected-cell clause it covers."
+  },
+  "generalisation_status": {
+    "open_conjecture": "This is a second instance of the same alternating-edge orientation family recorded for 0.52 x 2.67. The broader target remains the four-center threshold min(sqrt(9-w^2), T_4(w)).",
+    "current_evidence": "The broad boxes are wider than the exact selected cells and cover all 10 orientation cuts, but the interval certificates are much larger than the 0.52 x 2.67 boxes, suggesting that a parameterized proof should expose the checker split responsible for the implicit 118k-120k node proof."
+  }
+}

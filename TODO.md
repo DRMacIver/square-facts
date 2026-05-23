@@ -479,6 +479,14 @@ grid as the first concrete target.
     implicit checker nodes.  Thus the isolated SAT proof is no longer a list of
     74 unrelated local exclusions; it is edge/three-square reduction followed
     by two broad orientation-family exclusions.
+    The adjacent frontier cell `0.51 x 2.68` is a second instance of the same
+    family.  Its `0.05`-grid certificate is
+    `sat/certificates/0p51x2p68-n4-grid0p05.json`, and the structured summary
+    `sat/proof_summaries/0p51x2p68-n4-grid0p05-structured.json` covers all 10
+    exact orientation-cell cuts by the analogous LRLR/RLRL broad boxes.  The
+    boxes are much harder for the interval checker, taking about `120k`
+    implicit nodes, so the remaining proof-mining task is to expose the
+    low-dimensional orientation split behind those box certificates.
 
     The natural candidate general theorem is a four-square alternating-axis
     threshold for the wider narrow-strip regime.  For strip width `w`, write
