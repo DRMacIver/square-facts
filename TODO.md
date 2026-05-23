@@ -29,11 +29,10 @@ as an axiom.  The same is true for Theorem
 `thm:area-diameter-three-square` and Theorem
 `thm:three-square-area-diagonal`.  The scalar inequalities used inside the
 short-offset and offset square chord lemmas are checked; the chord-geometry
-statements themselves are not yet formalized.  Lean also has coordinate span
-helpers and the first scalar ingredients for Lemma
-`lem:wide-strip-obtuse-triple`, including the scalar branch where the two
-horizontal offsets from the obtuse vertex have opposite signs and the combined
-same-horizontal-side scalar branch.
+statements themselves are not yet formalized.  Lean also checks Lemma
+`lem:wide-strip-obtuse-triple` in coordinate form and the upper-bound reduction
+in Theorem `thm:wide-three-square-sheared-threshold`, again with
+`lem:center-area` represented as an explicit hypothesis.
 
 ## Checked Ingredients
 
@@ -94,6 +93,12 @@ same-horizontal-side scalar branch.
   and `SquareFacts.ElementaryObstructions.wideStrip_sameHorizontalSide_scalar`:
   checked the two subcases and combined scalar statement for the
   same-horizontal-side branch in Lemma `lem:wide-strip-obtuse-triple`.
+- `SquareFacts.ElementaryObstructions.wideStrip_relative_obtuse_verticalSpan`
+  and `SquareFacts.ElementaryObstructions.wideStrip_obtuse_triangle_verticalSpan`:
+  checked coordinate forms of Lemma `lem:wide-strip-obtuse-triple`.
+- `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_wide_strip_of_centerArea`:
+  checked upper-bound reduction of Theorem
+  `thm:wide-three-square-sheared-threshold` to the quoted center-area input.
 - `SquareFacts.Sharpness`: integer-grid sharpness construction.
 
 ## Follow-Up Tasks
@@ -108,11 +113,11 @@ same-horizontal-side scalar branch.
    `doc/chapters/nmax_two_obstructions.tex`, the next natural dependency is a
    proof or cited theorem replacement for the quoted center-area Lemma
    `lem:center-area`; the first three-center obstruction and the area-diameter
-   and diagonal-sensitive obstructions are already checked conditionally on
-   that input.  The next chord target is to encode line sections of a rotated
-   square and connect them to the checked scalar chord inequalities.  The next
-   wide-strip target is to lift the checked scalar branches to a coordinate
-   statement about three points with bounded horizontal and vertical span.
+   and diagonal-sensitive obstructions, plus the upper-bound half of the
+   wide-strip sheared threshold, are already checked conditionally on that
+   input.  The next chord target is to encode line sections of a rotated square
+   and connect them to the checked scalar chord inequalities.  The construction
+   half of `thm:wide-three-square-sheared-threshold` is still TeX-only.
 
 ## Computational Atlas Tasks
 

@@ -58,6 +58,18 @@ lemma span3_nonneg (x y z : ℝ) : 0 ≤ span3 x y z := by
     le_trans (min_le_left _ _) (le_max_left _ _)
   linarith
 
+lemma span3_swap_left (x y z : ℝ) : span3 y x z = span3 x y z := by
+  simp [span3, max_left_comm, min_left_comm]
+
+lemma span3_swap_right (x y z : ℝ) : span3 x z y = span3 x y z := by
+  simp [span3, max_comm, min_comm]
+
+lemma span3_sub_right (x y z t : ℝ) :
+    span3 (x - t) (y - t) (z - t) = span3 x y z := by
+  unfold span3
+  rw [max_sub_sub_right, max_sub_sub_right, min_sub_sub_right, min_sub_sub_right]
+  ring
+
 lemma abs_sub_left_mid_le_span3 (x y z : ℝ) : |x - y| ≤ span3 x y z := by
   unfold span3
   exact abs_sub_le_of_mem_span
@@ -81,6 +93,37 @@ lemma abs_sub_mid_right_le_span3 (x y z : ℝ) : |y - z| ≤ span3 x y z := by
     (le_trans (le_max_left _ _) (le_max_right _ _))
     (le_trans (min_le_right _ _) (min_le_right _ _))
     (le_trans (le_max_right _ _) (le_max_right _ _))
+
+private lemma abs_add_eq_abs_sub_of_mul_nonpos
+    {x y : ℝ} (hxy : x * y ≤ 0) :
+    |x| + |y| = |x - y| := by
+  by_cases hx : 0 ≤ x
+  · by_cases hy : 0 ≤ y
+    · have hprod_nonneg : 0 ≤ x * y := mul_nonneg hx hy
+      have hprod_eq : x * y = 0 := le_antisymm hxy hprod_nonneg
+      rcases mul_eq_zero.mp hprod_eq with rfl | rfl
+      · simp
+      · simp [abs_of_nonneg hx]
+    · have hylt : y < 0 := lt_of_not_ge hy
+      have hy_nonpos : y ≤ 0 := le_of_lt hylt
+      have hdiff_nonneg : 0 ≤ x - y := by linarith
+      rw [abs_of_nonneg hx, abs_of_nonpos hy_nonpos, abs_of_nonneg hdiff_nonneg]
+      ring
+  · have hxlt : x < 0 := lt_of_not_ge hx
+    by_cases hy : 0 ≤ y
+    · have hx_nonpos : x ≤ 0 := le_of_lt hxlt
+      have hdiff_nonpos : x - y ≤ 0 := by linarith
+      rw [abs_of_nonpos hx_nonpos, abs_of_nonneg hy, abs_of_nonpos hdiff_nonpos]
+      ring
+    · have hylt : y < 0 := lt_of_not_ge hy
+      have hprod_pos : 0 < x * y := mul_pos_of_neg_of_neg hxlt hylt
+      exact False.elim ((not_lt_of_ge hxy) hprod_pos)
+
+lemma abs_add_le_span3_zero_of_mul_nonpos
+    {x y : ℝ} (hxy : x * y ≤ 0) :
+    |x| + |y| ≤ span3 0 x y := by
+  rw [abs_add_eq_abs_sub_of_mul_nonpos hxy]
+  exact abs_sub_mid_right_le_span3 0 x y
 
 private lemma span3_le_of_bounds
     {x y z lo hi : ℝ}
@@ -662,6 +705,168 @@ lemma wideStrip_sameHorizontalSide_scalar
     exact wideStrip_sameHorizontalSide_large_sq_scalar
       hw hw1 ha0 hb0 hP0 hQ0 haw hbw hsum_ge hPdist hQdist hPQ
 
+/--
+Relative-coordinate form of Lemma `lem:wide-strip-obtuse-triple` at a chosen
+right or obtuse vertex.  The obtuse vertex is translated to `(0, 0)`, and the
+other two points are `(alpha, p)` and `(beta, q)`.
+-/
+theorem wideStrip_relative_obtuse_verticalSpan
+    {alpha beta p q w : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hspan : span3 0 alpha beta ≤ w)
+    (hfirst : 1 ≤ alpha ^ 2 + p ^ 2)
+    (hsecond : 1 ≤ beta ^ 2 + q ^ 2)
+    (hdot : alpha * beta + p * q ≤ 0) :
+    1 / w ≤ span3 0 p q := by
+  set a : ℝ := |alpha| with ha_def
+  set b : ℝ := |beta| with hb_def
+  set P : ℝ := |p| with hP_def
+  set Q : ℝ := |q| with hQ_def
+  have ha0 : 0 ≤ a := by positivity
+  have hb0 : 0 ≤ b := by positivity
+  have hP0 : 0 ≤ P := by positivity
+  have hQ0 : 0 ≤ Q := by positivity
+  have ha_sq : a ^ 2 = alpha ^ 2 := by simp [ha_def, sq_abs]
+  have hb_sq : b ^ 2 = beta ^ 2 := by simp [hb_def, sq_abs]
+  have hP_sq : P ^ 2 = p ^ 2 := by simp [hP_def, sq_abs]
+  have hQ_sq : Q ^ 2 = q ^ 2 := by simp [hQ_def, sq_abs]
+  have hPdist : 1 ≤ a ^ 2 + P ^ 2 := by nlinarith
+  have hQdist : 1 ≤ b ^ 2 + Q ^ 2 := by nlinarith
+  have ha_span : a ≤ span3 0 alpha beta := by
+    simpa [ha_def, abs_neg] using abs_sub_left_mid_le_span3 0 alpha beta
+  have hb_span : b ≤ span3 0 alpha beta := by
+    simpa [hb_def, abs_neg] using abs_sub_left_right_le_span3 0 alpha beta
+  have haw : a ≤ w := by linarith
+  have hbw : b ≤ w := by linarith
+  by_cases hpq_nonneg : 0 ≤ p * q
+  · have hab_nonpos : alpha * beta ≤ 0 := by nlinarith
+    have habw : a + b ≤ w := by
+      have hsum := abs_add_le_span3_zero_of_mul_nonpos hab_nonpos
+      simpa [ha_def, hb_def] using le_trans hsum hspan
+    have hPQ : P * Q ≤ a * b := by
+      have hPQ_eq : P * Q = p * q := by
+        rw [hP_def, hQ_def, ← abs_mul, abs_of_nonneg hpq_nonneg]
+      have hab_eq : a * b = -(alpha * beta) := by
+        rw [ha_def, hb_def, ← abs_mul, abs_of_nonpos hab_nonpos]
+      nlinarith
+    exact False.elim
+      (wideStrip_sameVerticalSide_scalar_contradiction
+        ha0 hb0 hP0 hQ0 habw hw1 hPdist hQdist hPQ)
+  · have hpq_neg : p * q < 0 := lt_of_not_ge hpq_nonneg
+    have hPQ_span : P + Q ≤ span3 0 p q := by
+      have hsum := abs_add_le_span3_zero_of_mul_nonpos (le_of_lt hpq_neg)
+      simpa [hP_def, hQ_def] using hsum
+    by_cases hab_nonpos : alpha * beta ≤ 0
+    · have habw : a + b ≤ w := by
+        have hsum := abs_add_le_span3_zero_of_mul_nonpos hab_nonpos
+        simpa [ha_def, hb_def] using le_trans hsum hspan
+      have hscalar : 1 / w ≤ P + Q :=
+        wideStrip_oppositeHorizontalSide_scalar
+          hw hw1 ha0 hb0 hP0 hQ0 habw hPdist hQdist
+      linarith
+    · have hab_nonneg : 0 ≤ alpha * beta := by linarith
+      have hPQ : a * b ≤ P * Q := by
+        have hab_eq : a * b = alpha * beta := by
+          rw [ha_def, hb_def, ← abs_mul, abs_of_nonneg hab_nonneg]
+        have hPQ_eq : P * Q = -(p * q) := by
+          rw [hP_def, hQ_def, ← abs_mul, abs_of_nonpos (le_of_lt hpq_neg)]
+        nlinarith
+      have hscalar : 1 / w ≤ P + Q :=
+        wideStrip_sameHorizontalSide_scalar
+          hw hw1 ha0 hb0 hP0 hQ0 haw hbw hPdist hQdist hPQ
+      linarith
+
+/--
+Point-coordinate version of Lemma `lem:wide-strip-obtuse-triple` for a chosen
+right or obtuse angle at `B`.
+-/
+theorem wideStrip_obtuse_at_verticalSpan
+    {A B C : Point} {w : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hspan : horizontalSpan3 A B C ≤ w)
+    (hBA : 1 ≤ sqDistance B A)
+    (hBC : 1 ≤ sqDistance B C)
+    (hdot : dotAt B A C ≤ 0) :
+    1 / w ≤ verticalSpan3 A B C := by
+  have hspan_rel :
+      span3 0 (A.1 - B.1) (C.1 - B.1) ≤ w := by
+    have htranslate :
+        span3 0 (A.1 - B.1) (C.1 - B.1) = horizontalSpan3 A B C := by
+      calc
+        span3 0 (A.1 - B.1) (C.1 - B.1)
+            = span3 (B.1 - B.1) (A.1 - B.1) (C.1 - B.1) := by
+                rw [show B.1 - B.1 = (0 : ℝ) by ring]
+        _ = span3 B.1 A.1 C.1 := span3_sub_right B.1 A.1 C.1 B.1
+        _ = horizontalSpan3 A B C := by
+              rw [span3_swap_left]
+              rfl
+    linarith
+  have hfirst : 1 ≤ (A.1 - B.1) ^ 2 + (A.2 - B.2) ^ 2 := by
+    simpa [sqDistance] using hBA
+  have hsecond : 1 ≤ (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 := by
+    simpa [sqDistance] using hBC
+  have hdot_rel :
+      (A.1 - B.1) * (C.1 - B.1) + (A.2 - B.2) * (C.2 - B.2) ≤ 0 := by
+    simpa [dotAt] using hdot
+  have hrel :
+      1 / w ≤ span3 0 (A.2 - B.2) (C.2 - B.2) :=
+    wideStrip_relative_obtuse_verticalSpan
+      hw hw1 hspan_rel hfirst hsecond hdot_rel
+  have hvertical :
+      span3 0 (A.2 - B.2) (C.2 - B.2) = verticalSpan3 A B C := by
+    calc
+      span3 0 (A.2 - B.2) (C.2 - B.2)
+          = span3 (B.2 - B.2) (A.2 - B.2) (C.2 - B.2) := by
+              rw [show B.2 - B.2 = (0 : ℝ) by ring]
+      _ = span3 B.2 A.2 C.2 := span3_sub_right B.2 A.2 C.2 B.2
+      _ = verticalSpan3 A B C := by
+            rw [span3_swap_left]
+            rfl
+  simpa [hvertical] using hrel
+
+/--
+Point-coordinate form of Lemma `lem:wide-strip-obtuse-triple`: if a triangle
+with pairwise squared distances at least `1` has a right or obtuse angle and
+horizontal span at most `w`, its vertical span is at least `1 / w`.
+-/
+theorem wideStrip_obtuse_triangle_verticalSpan
+    {A B C : Point} {w : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hspan : horizontalSpan3 A B C ≤ w)
+    (hAB : 1 ≤ sqDistance A B)
+    (hAC : 1 ≤ sqDistance A C)
+    (hBC : 1 ≤ sqDistance B C)
+    (hnot : ¬ NonobtuseTriangle A B C) :
+    1 / w ≤ verticalSpan3 A B C := by
+  by_cases hAdot : 0 ≤ dotAt A B C
+  · by_cases hBdot : 0 ≤ dotAt B A C
+    · by_cases hCdot : 0 ≤ dotAt C A B
+      · exact False.elim (hnot ⟨hAdot, hBdot, hCdot⟩)
+      · have hCdot_le : dotAt C A B ≤ 0 := by
+          have hlt : dotAt C A B < 0 := lt_of_not_ge hCdot
+          linarith
+        have hCA : 1 ≤ sqDistance C A := by simpa [sqDistance_comm] using hAC
+        have hCB : 1 ≤ sqDistance C B := by simpa [sqDistance_comm] using hBC
+        have hspan' : horizontalSpan3 A C B ≤ w := by
+          simpa [horizontalSpan3, span3_swap_right] using hspan
+        have h := wideStrip_obtuse_at_verticalSpan
+          (A := A) (B := C) (C := B) hw hw1 hspan' hCA hCB hCdot_le
+        simpa [verticalSpan3, span3_swap_right] using h
+    · have hBdot_le : dotAt B A C ≤ 0 := by
+        have hlt : dotAt B A C < 0 := lt_of_not_ge hBdot
+        linarith
+      have hBA : 1 ≤ sqDistance B A := by simpa [sqDistance_comm] using hAB
+      exact wideStrip_obtuse_at_verticalSpan
+        (A := A) (B := B) (C := C) hw hw1 hspan hBA hBC hBdot_le
+  · have hAdot_le : dotAt A B C ≤ 0 := by
+      have hlt : dotAt A B C < 0 := lt_of_not_ge hAdot
+      linarith
+    have hspan' : horizontalSpan3 B A C ≤ w := by
+      simpa [horizontalSpan3, span3_swap_left] using hspan
+    have h := wideStrip_obtuse_at_verticalSpan
+      (A := B) (B := A) (C := C) hw hw1 hspan' hAB hAC hAdot_le
+    simpa [verticalSpan3, span3_swap_left] using h
+
 private lemma dotAt_nonneg_of_sqDistance_bounds
     {p q r : Point}
     (hpq : 1 ≤ sqDistance p q)
@@ -1179,6 +1384,62 @@ theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerA
   have harea_sq_high : triangleArea A B C ^ 2 ≤ (a * b / 2) ^ 2 := by
     exact (sq_le_sq₀ (triangleArea_nonneg A B C) hab_half_nonneg).2 harea_high
   nlinarith
+
+/--
+Formal upper-bound reduction behind Theorem
+`thm:wide-three-square-sheared-threshold`, conditional on the quoted
+center-area lemma: for `1 / sqrt 2 <= w < 1`, three pairwise-disjoint rotated
+unit-square interiors cannot have centers in a `w × h` rectangle when
+`h < 1 / w`.
+-/
+theorem no_three_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (hcenterArea : CenterAreaLemma)
+    {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1) (hh0 : 0 ≤ h)
+    (hh : h < 1 / w)
+    {A B C : Point} {cA sA cB sB cC sC : ℝ}
+    (hA : A ∈ RectangleScore.rectangle w h)
+    (hB : B ∈ RectangleScore.rectangle w h)
+    (hC : C ∈ RectangleScore.rectangle w h)
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    False := by
+  have hw0 : 0 ≤ w := le_of_lt (wideStrip_width_pos hw)
+  have hwpos : 0 < w := wideStrip_width_pos hw
+  have hwh : w * h < 1 := by
+    have hmul : w * h < w * (1 / w) := mul_lt_mul_of_pos_left hh hwpos
+    have hwinv : w * (1 / w) = 1 := by
+      field_simp [ne_of_gt hwpos]
+    nlinarith
+  have hABge : 1 ≤ sqDistance A B := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleA hcircleB hAB
+  have hACge : 1 ≤ sqDistance A C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleA hcircleC hAC
+  have hBCge : 1 ≤ sqDistance B C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleB hcircleC hBC
+  by_cases hnonobtuse : NonobtuseTriangle A B C
+  · have harea_low : (1 : ℝ) / 2 ≤ triangleArea A B C :=
+      hcenterArea hcircleA hcircleB hcircleC hAB hAC hBC hnonobtuse
+    have harea_high : triangleArea A B C ≤ w * h / 2 :=
+      triangleArea_le_rectangle (a := w) (b := h) (p := A) (q := B) (r := C)
+        hw0 hh0 hA hB hC
+    have harea_lt : triangleArea A B C < (1 : ℝ) / 2 := by
+      nlinarith
+    exact not_lt_of_ge harea_low harea_lt
+  · have hhorizontal : horizontalSpan3 A B C ≤ w :=
+      horizontalSpan3_le_rectangle hA hB hC
+    have hvertical_low : 1 / w ≤ verticalSpan3 A B C :=
+      wideStrip_obtuse_triangle_verticalSpan
+        hw hw1 hhorizontal hABge hACge hBCge hnonobtuse
+    have hvertical_high : verticalSpan3 A B C ≤ h :=
+      verticalSpan3_le_rectangle hA hB hC
+    linarith
 
 end ElementaryObstructions
 

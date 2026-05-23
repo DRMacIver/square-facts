@@ -405,6 +405,9 @@ SquareFacts.ElementaryObstructions.wideStrip_oppositeHorizontalSide_scalar
 SquareFacts.ElementaryObstructions.wideStrip_sameHorizontalSide_small_sq_scalar
 SquareFacts.ElementaryObstructions.wideStrip_sameHorizontalSide_large_sq_scalar
 SquareFacts.ElementaryObstructions.wideStrip_sameHorizontalSide_scalar
+SquareFacts.ElementaryObstructions.wideStrip_relative_obtuse_verticalSpan
+SquareFacts.ElementaryObstructions.wideStrip_obtuse_triangle_verticalSpan
+SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_wide_strip_of_centerArea
 ```
 
 ## Continuation notes
@@ -420,10 +423,8 @@ reuse.
    `SquareFacts/RotatedSquare.lean`.
 3. Continue formalizing `doc/chapters/nmax_two_obstructions.tex`; the
    elementary coordinate estimates and the reduction of the `1 x s` obstruction
-   and the area-diameter and diagonal-sensitive obstructions to the center-area
-   input are checked.  The scalar inequalities used by the first two chord
-   lemmas are checked, and the first coordinate/scalar ingredients for the
-   wide-strip obtuse-triple lemma are checked, including the opposite-horizontal
-   and same-horizontal scalar branches.  The full chord-geometry statements,
-   the full wide-strip point lemma, and the quoted center-area lemma remain
-   TeX-only.
+   and the area-diameter, diagonal-sensitive, and wide-strip sheared-threshold
+   upper obstructions to the center-area input are checked.  The scalar
+   inequalities used by the first two chord lemmas are checked.  The full
+   chord-geometry statements, the construction half of the wide-strip sheared
+   threshold, and the quoted center-area lemma remain TeX-only.
