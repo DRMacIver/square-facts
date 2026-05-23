@@ -9,6 +9,10 @@ This directory stores persistent outputs from targeted SAT experiments.
   artifacts only.  They record selected grid cells, and often numerical center
   placements, for later geometric inspection.  They do not certify lower bounds
   or upper bounds.
+- `proof_summaries/` contains small hand-inspected summaries of selected
+  certificates.  These are proof-mining artifacts: they record which broad
+  geometric alternatives replace many low-level CEGAR clauses, and what
+  general theorem the certificate appears to be pointing at.
 
 The SAT runner's `--save-classified` option writes results to these directories
 according to status.  It refuses circular `atlas_full_rectangle` UNSAT results

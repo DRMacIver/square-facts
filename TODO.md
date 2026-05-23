@@ -472,7 +472,13 @@ grid as the first concrete target.
     proves these cases infeasible after angle splitting, so the missing hand
     proof is not a stronger one-square chord estimate; it must use
     compatibility between the orientations forced by the consecutive tight
-    contacts.
+    contacts.  The proof has now been compressed into a structured summary at
+    `sat/proof_summaries/0p52x2p67-n4-grid0p025-structured.json`: all 74 exact
+    orientation-cell cuts are covered by two broad alternating-side boxes
+    (LRLR and RLRL), and each broad box is interval-certified infeasible in 7
+    implicit checker nodes.  Thus the isolated SAT proof is no longer a list of
+    74 unrelated local exclusions; it is edge/three-square reduction followed
+    by two broad orientation-family exclusions.
 
     The natural candidate general theorem is a four-square alternating-axis
     threshold for the wider narrow-strip regime.  For strip width `w`, write
@@ -489,10 +495,14 @@ grid as the first concrete target.
     symmetry-representative `3 <= N_max <= 4` rows with
     `0.42 <= w <= 0.51`, in addition to explaining this certificate.  This
     is the next proof target before treating the adjacent SAT certificates as
-    routine isolated grid-cell facts.  Translation cuts did not improve this
-    cell, and blind `--orientation-box-cuts` was too expensive in the first
-    broad run, so the best next implementation aid would be a targeted proof
-    miner for this alternating-axis threshold rather than more cell sweeping.
+    routine isolated grid-cell facts.  Direct nonlinear searches suggest that
+    the full four-center adjacent-contact threshold is actually
+    `min(sqrt(9-w^2), T_4(w))`: the diagonal branch wins around `w=0.21`,
+    while the alternating-axis branch wins for the current wider frontier
+    around `0.42 <= w <= 0.52`.  Translation cuts did not improve this cell,
+    and blind `--orientation-box-cuts` was too expensive in the first broad
+    run, so the best next implementation aid would be a targeted proof miner
+    for this alternating/diagonal threshold rather than more cell sweeping.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT
