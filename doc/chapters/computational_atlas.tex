@@ -294,7 +294,13 @@ and then feeds surviving candidates back to the interval checker.  The sampled
 finite problem is only a guide; the atlas imports a result only after the
 separate certificate checker succeeds.
 
-\section{Bounds entered by one-off tools}
+\section{Theorem sources entered by one-off tools}
+
+This section is an implementation ledger.  The reusable mathematical statements
+are proved in the preceding chapters; the point here is to record which of
+those statements are converted into explicit atlas sources by opt-in commands.
+None of these conversions happen during the routine \texttt{make atlas}
+closure.
 
 The direct-bound updater can enter integer versions of the theorems above.  The
 center-bound theorem gives

@@ -1,0 +1,121 @@
+\chapter{The \texorpdfstring{\(\Nmax=2\)}{Nmax=2} Region}
+\label{ch:two-square-region}
+
+\section{Normal form}
+
+By symmetry we usually write
+\[
+  w=\min(a,b),\qquad h=\max(a,b),
+\]
+so \(0\leq w\leq h\).  The one-square region has a complete elementary
+description:
+\[
+  \Nmax(w,h)=1
+  \quad\Longleftrightarrow\quad
+  \sqrt{w^2+h^2}<1.
+\]
+The upper bound is Lemma~\ref{lem:center-distance}; the lower bound for two
+squares when the diagonal has length at least \(1\) is the diagonal-chain
+construction from Chapter~\ref{ch:lattice-construction}.
+
+The next step is to exclude three centers.  A full all-real characterization of
+the \(\Nmax=2\) region is exactly the same as a full threshold theorem for
+three centers.  The theorem-level exact regions currently proved in this book
+are the bands below; the generated atlas view at the end of the chapter shows
+the corresponding resolved grid picture.
+
+\section{Exact two-square bands}
+
+Let
+\[
+  \tau=\frac{\sqrt2-1}{2},\qquad
+  d(w)=\sqrt{1-w^2},\qquad
+  \lambda(w)=\sqrt2-w.
+\]
+
+\begin{proposition}[Two-square exact bands]\label{prop:two-square-exact-bands}
+Let \(0\leq w\leq h\).  In each of the following cases,
+\[
+  \Nmax(w,h)=2.
+\]
+\begin{enumerate}
+\item \(w\leq\tau\) and \(1\leq\sqrt{w^2+h^2}<2\).
+\item \(0\leq w<1\) and \(1\leq h<2d(w)\).
+\item \(\sqrt2-1\leq w\leq1/\sqrt2\) and
+  \(d(w)\leq h<d(w)+\lambda(w)\).
+\item \(1/\sqrt2\leq w<1\) and \(d(w)\leq h<1/w\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In the first case, Theorem~\ref{thm:exact-very-narrow-strip} gives
+\(\Nmax(w,h)=\floor{\sqrt{w^2+h^2}}+1=2\).
+
+In the second case, Corollary~\ref{cor:exact-axis-chain-band} with \(n=2\)
+gives the exact value.
+
+For the third case, the diagonal-chain construction gives two centers once
+\(h\geq d(w)\).  The middle-line chord obstruction,
+Theorem~\ref{thm:middle-line-chord-strip}, gives
+\[
+  \Nmax(w,h)
+  \leq
+  \left\lfloor\frac{h-d(w)}{\lambda(w)}\right\rfloor+2
+  \leq2
+\]
+when \(h<d(w)+\lambda(w)\).
+
+The final case is Corollary~\ref{cor:exact-wide-sheared-strip-bands} in the
+band \(\tau_2\leq h<\tau_3\), where
+\(\tau_2=d(w)\) and \(\tau_3=1/w\).
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.43\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.05, every node/.style={font=\scriptsize}]
+  \def\w{1.25}
+  \def\h{1.65}
+  \fill[black!3] (0,0) rectangle (\w,\h);
+  \draw[black!65, thick] (0,0) rectangle (\w,\h);
+  \draw[blue!70!black, rotate around={52:(0,0)}] (-0.5,-0.5) rectangle (0.5,0.5);
+  \draw[blue!70!black, rotate around={52:(\w,\h)}] ({\w-0.5},{\h-0.5}) rectangle ({\w+0.5},{\h+0.5});
+  \fill[blue!70!black] (0,0) circle (1.6pt);
+  \fill[blue!70!black] (\w,\h) circle (1.6pt);
+  \draw[blue!70!black, thick] (0,0) -- (\w,\h);
+  \node[anchor=south east] at (\w,\h) {diagonal chain};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.05, every node/.style={font=\scriptsize}]
+  \def\w{1.0}
+  \def\h{0.78}
+  \fill[black!3] (0,0) rectangle (\w,\h);
+  \draw[black!65, thick] (0,0) rectangle (\w,\h);
+  \coordinate (A) at (0.05,0.08);
+  \coordinate (B) at (0.95,0.15);
+  \coordinate (C) at (0.52,0.72);
+  \fill[red!70!black] (A) circle (1.8pt) node[anchor=north east] {\(A\)};
+  \fill[red!70!black] (B) circle (1.8pt) node[anchor=north west] {\(B\)};
+  \fill[red!70!black] (C) circle (1.8pt) node[anchor=south] {\(C\)};
+  \draw[red!60!black, thick] (A) -- (B) -- (C) -- cycle;
+  \node[align=center] at (0.5,-0.27) {area obstruction\\for a third center};
+\end{tikzpicture}
+\end{minipage}
+\caption{The two-square region is bounded below by diagonal-chain
+constructions and above by three-center obstructions.  The right-hand sketch is
+the mechanism behind the basic area argument: three centers with pairwise
+distance at least \(1\) force a triangle too large for a thin rectangle.}
+\label{fig:two-square-patterns}
+\end{figure}
+
+\section{Atlas view}
+
+The next generated figure is not an additional theorem: it is a reading guide
+to the persistent \(0.01\)-grid atlas.  Dark cells are grid rectangles where
+the stored lower and upper bounds agree at \(2\); pale cells are unresolved
+cells whose current interval still contains \(2\).
+
+\input{build/figures/exact_nmax_2_region.tex}

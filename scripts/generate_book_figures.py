@@ -129,6 +129,55 @@ def heatmap_pixels(
     return pixels
 
 
+def categorical_grid_pixels(
+    cells: np.ndarray,
+    palette: dict[int, tuple[int, int, int]],
+    upscale: int = 3,
+) -> np.ndarray:
+    if upscale < 1 or upscale % 2 == 0:
+        raise ValueError("upscale must be a positive odd integer")
+    pixels = np.zeros((*cells.shape, 3), dtype=np.uint8)
+    for value, color in palette.items():
+        pixels[cells == value] = color
+    pixels = pixels.repeat(upscale, axis=0).repeat(upscale, axis=1)
+    offset = upscale // 2
+    if offset:
+        pixels = pixels[offset:-offset, offset:-offset, :]
+
+    grid_step = 100 * upscale
+    grid_color = np.array([55, 55, 55], dtype=np.uint8)
+    pixels[::grid_step, :, :] = grid_color
+    pixels[:, ::grid_step, :] = grid_color
+    pixels[-1, :, :] = grid_color
+    pixels[:, -1, :] = grid_color
+    return pixels
+
+
+def exact_level_region_pixels(
+    lower: np.ndarray,
+    upper: np.ndarray,
+    value: int,
+    upscale: int = 3,
+) -> np.ndarray:
+    classes = np.zeros(lower.shape, dtype=np.int8)
+    exact = (lower == value) & (upper == value)
+    possible = (lower < upper) & (lower <= value) & (value <= upper)
+    classes[lower == upper] = 1
+    classes[possible] = 2
+    classes[exact] = 3
+    oriented = image_orientation(classes)
+    return categorical_grid_pixels(
+        oriented,
+        {
+            0: (246, 246, 246),
+            1: (226, 232, 234),
+            2: (255, 220, 146),
+            3: (34, 110, 142),
+        },
+        upscale=upscale,
+    )
+
+
 def read_atlas(path: Path) -> tuple[np.ndarray, np.ndarray]:
     entries: list[tuple[int, int, int, int]] = []
     max_i = 0
@@ -278,6 +327,67 @@ def generate_atlas_figures(atlas_path: Path, s_atlas_path: Path, out_dir: Path) 
             "fig:s-atlas-heatmaps",
         )
     )
+
+
+def exact_region_figure_tex(
+    atlas_path: Path,
+    value: int,
+    points: int,
+    exact_count: int,
+    possible_count: int,
+) -> str:
+    return "\n".join(
+        [
+            r"\begin{figure}[htbp]",
+            r"\centering",
+            rf"\includegraphics[width=0.58\textwidth]{{build/figures/exact_nmax_{value}_region.png}}",
+            r"\par\small",
+            r"\begin{tikzpicture}[baseline=-0.5ex]",
+            r"\fill[draw=black!40,fill=blue!70!black] (0,0) rectangle (0.18,0.18);",
+            r"\end{tikzpicture}"
+            + rf" exact \(\Nmax={value}\)\quad",
+            r"\begin{tikzpicture}[baseline=-0.5ex]",
+            r"\fill[draw=black!40,fill=orange!35] (0,0) rectangle (0.18,0.18);",
+            r"\end{tikzpicture}"
+            + rf" unresolved cells with \(L\leq {value}\leq U\)",
+            r"\caption{Generated \(0.01\)-grid atlas map for "
+            + rf"\(\Nmax={value}\), read from \texttt{{"
+            + tex_escape(atlas_path)
+            + r"}.  The horizontal axis is \(a\), the vertical axis is \(b\),"
+            + r" and both run from \(0\) to \(5\).  The atlas currently has "
+            + f"{exact_count:,}"
+            + rf" grid points certified with exact value \({value}\).  A further "
+            + f"{possible_count:,}"
+            + r" unresolved grid points still have this value inside their stored"
+            + r" interval out of "
+            + f"{points:,}"
+            + r" total grid points.}",
+            rf"\label{{fig:exact-nmax-{value}-region}}",
+            r"\end{figure}",
+            "",
+        ]
+    )
+
+
+def generate_exact_region_figures(atlas_path: Path, out_dir: Path) -> None:
+    lower, upper = read_atlas(atlas_path)
+    points = int(lower.size)
+    for value in (2, 3, 4):
+        exact = (lower == value) & (upper == value)
+        possible = (lower < upper) & (lower <= value) & (value <= upper)
+        write_png_rgb(
+            out_dir / f"exact_nmax_{value}_region.png",
+            exact_level_region_pixels(lower, upper, value),
+        )
+        (out_dir / f"exact_nmax_{value}_region.tex").write_text(
+            exact_region_figure_tex(
+                atlas_path,
+                value,
+                points,
+                int(exact.sum()),
+                int(possible.sum()),
+            )
+        )
 
 
 def certificate_map(cert_dir: Path) -> dict[Path, list[CertificateInfo]]:
@@ -490,6 +600,7 @@ def main() -> None:
     args = parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     generate_atlas_figures(args.atlas_path, args.s_atlas_path, args.out_dir)
+    generate_exact_region_figures(args.atlas_path, args.out_dir)
     generate_witness_gallery(args.witness_dir, args.out_dir)
     print(f"Wrote generated book figures under {args.out_dir}")
 

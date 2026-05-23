@@ -1,0 +1,101 @@
+\chapter{The \texorpdfstring{\(\Nmax=3\)}{Nmax=3} Region}
+\label{ch:three-square-region}
+
+\section{How three centers appear}
+
+For \(w=\min(a,b)<1\), the first three-center constructions are strip
+constructions.  In very narrow rectangles the diagonal chain is optimal for a
+long initial range.  In wider strips, three centers appear either as an
+alternating \(45^\circ\) chain or as the two-column sheared construction from
+Proposition~\ref{prop:two-column-odd-chain}.
+
+The exact statements below are assembled from the obstruction chapter and the
+construction chapter.  They are deliberately stated in terms of proved bands,
+because outside these bands the atlas may be ahead of the current clean
+theorem statements.
+
+\section{Exact three-square bands}
+
+Let
+\[
+  \tau=\frac{\sqrt2-1}{2},\qquad
+  d(w)=\sqrt{1-w^2},\qquad
+  \lambda(w)=\sqrt2-w.
+\]
+
+\begin{proposition}[Three-square exact bands]\label{prop:three-square-exact-bands}
+Let \(0\leq w\leq h\).  In each of the following cases,
+\[
+  \Nmax(w,h)=3.
+\]
+\begin{enumerate}
+\item \(w\leq\tau\) and \(2\leq\sqrt{w^2+h^2}<3\).
+\item \(0\leq w<1\) and \(2\leq h<3d(w)\).
+\item \(\sqrt2-1\leq w\leq1/\sqrt2\) and
+  \(2\lambda(w)\leq h<d(w)+2\lambda(w)\).
+\item \(1/\sqrt2\leq w<1\) and
+  \(1/w\leq h<1/w+d(w)\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The first case is Theorem~\ref{thm:exact-very-narrow-strip}.  The second is
+Corollary~\ref{cor:exact-axis-chain-band} with \(n=3\).  The third is
+Corollary~\ref{cor:exact-alternating-chain-band} with \(n=3\).  The fourth is
+Corollary~\ref{cor:exact-wide-sheared-strip-bands} in the band
+\(\tau_3\leq h<\tau_4\), where
+\(\tau_3=1/w\) and \(\tau_4=1/w+d(w)\).
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.44\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.2, every node/.style={font=\scriptsize}]
+  \def\w{0.78}
+  \def\s{0.63}
+  \def\h{1.28}
+  \fill[black!3] (0,0) rectangle (\w,\h);
+  \draw[black!65, thick] (0,0) rectangle (\w,\h);
+  \draw[blue!65!black, rotate around={39:(0,0)}] (-0.5,-0.5) rectangle (0.5,0.5);
+  \draw[blue!65!black, rotate around={39:(\w,\s)}] ({\w-0.5},{\s-0.5}) rectangle ({\w+0.5},{\s+0.5});
+  \draw[blue!65!black, rotate around={39:(0,\h)}] (-0.5,{\h-0.5}) rectangle (0.5,{\h+0.5});
+  \foreach \p in {(0,0),(\w,\s),(0,\h)} {
+    \fill[blue!70!black] \p circle (1.6pt);
+  }
+  \draw[blue!70!black, thick] (0,0) -- (\w,\s) -- (0,\h);
+  \node[anchor=north west] at (0,\h) {two-column chain};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.15, every node/.style={font=\scriptsize}]
+  \def\w{0.58}
+  \def\gap{0.84}
+  \def\h{1.68}
+  \fill[black!3] (0,0) rectangle (\w,\h);
+  \draw[black!65, thick] (0,0) rectangle (\w,\h);
+  \foreach \x/\y in {0/0,\w/\gap,0/\h} {
+    \draw[cyan!65!black, rotate around={45:(\x,\y)}] ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
+    \fill[cyan!70!black] (\x,\y) circle (1.6pt);
+  }
+  \draw[cyan!70!black, thick] (0,0) -- (\w,\gap) -- (0,\h);
+  \draw[<->] ({\w+0.18},0) -- ({\w+0.18},\gap)
+    node[midway, right] {\(\lambda(w)\)};
+  \draw[<->] ({\w+0.18},\gap) -- ({\w+0.18},\h)
+    node[midway, right] {\(\lambda(w)\)};
+\end{tikzpicture}
+\end{minipage}
+\caption{Two standard ways three centers first enter a strip.  Left: the
+wide-strip two-column construction.  Right: the alternating \(45^\circ\) chain,
+where consecutive centers switch sides of the strip.}
+\label{fig:three-square-patterns}
+\end{figure}
+
+\section{Atlas view}
+
+The generated atlas map marks grid rectangles whose current stored lower and
+upper bounds both equal \(3\), together with unresolved grid cells where \(3\)
+is still within the stored interval.
+
+\input{build/figures/exact_nmax_3_region.tex}

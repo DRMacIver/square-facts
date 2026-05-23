@@ -7,9 +7,10 @@ See `TODO.md` for current follow-up tasks and verification commands.
 ## Current contents
 
 - `doc/square_packing_book.tex` is the main exposition.  It is split into
-  chapter files under `doc/chapters/` and includes the center-bound theorem,
-  small-rectangle obstructions, lattice constructions, the computational atlas,
-  and a literature review.
+  chapter files under `doc/chapters/` and includes the basic framework,
+  center-bound theorem, three-square obstructions, construction families,
+  exact small-value chapters for \(\Nmax=2,3,4\), the computational atlas, and
+  a literature review.
 - `SquareFacts/Basic.lean` contains the checked Lean formalization of the
   finite score bookkeeping lemma used by the note, plus the integer grid
   cardinality for the sharpness construction.
@@ -75,11 +76,11 @@ make random-search-campaign  # repeatedly samples high-gap atlas cells
 make witness  # search, tighten, certify, and merge the default candidate
 ```
 
-The PDF build first regenerates the atlas heatmaps and witness-gallery inputs
-from `atlas/bounds.csv`, `atlas/s_bounds.csv`, and `witnesses/`, then uses
-`latexmk` when it is available and otherwise falls back to rerunning `pdflatex`
-until references settle.  The generated files live under `build/`, which is
-ignored by git.
+The PDF build first regenerates the atlas heatmaps, exact small-value atlas
+maps, and witness-gallery inputs from `atlas/bounds.csv`, `atlas/s_bounds.csv`,
+and `witnesses/`, then uses `latexmk` when it is available and otherwise falls
+back to rerunning `pdflatex` until references settle.  The generated files live
+under `build/`, which is ignored by git.
 
 The atlas target rewrites the persistent `0.01`-grid files for both center
 packings (`atlas/bounds.csv`, for `N_max`) and contained packings
