@@ -257,7 +257,9 @@ grid as the first concrete target.
     feature rather than an immediate certificate generator.  A fresh seed
     `202605231` rerun on eight more `0.05`-grid gapped cells fired in 6/8
     trials and added `51846` rotated-box clauses in total, again with no SAT to
-    UNSAT status changes.
+    UNSAT status changes.  Another seed `202605232` sample on five gapped cells
+    fired in 3/5 trials (`4.65 x 0.45`, `1.26 x 1.59`, and `0.40 x 4.94`),
+    again changing clause counts and iteration paths without proving UNSAT.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT
