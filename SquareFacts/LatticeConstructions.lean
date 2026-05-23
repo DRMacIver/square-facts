@@ -28,6 +28,64 @@ noncomputable def alternating45ChainCenter (n : ℕ) (w tau : ℝ) :
     Fin n → Point :=
   fun k => (if k.val % 2 = 0 then 0 else w, (k.val : ℝ) * tau)
 
+/-- The Euclidean norm of the integer direction in Proposition
+`prop:alternating-axis-zigzag`. -/
+noncomputable def alternatingAxisZigzagNorm (p q : ℕ) : ℝ :=
+  Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2)
+
+/-- The first square-axis coordinate for Proposition
+`prop:alternating-axis-zigzag`. -/
+noncomputable def alternatingAxisZigzagCos (p q : ℕ) : ℝ :=
+  (p : ℝ) / alternatingAxisZigzagNorm p q
+
+/-- The second square-axis coordinate for Proposition
+`prop:alternating-axis-zigzag`. -/
+noncomputable def alternatingAxisZigzagSin (p q : ℕ) : ℝ :=
+  (q : ℝ) / alternatingAxisZigzagNorm p q
+
+/-- The upward component of a rightward zigzag step. -/
+noncomputable def alternatingAxisZigzagA (p q : ℕ) (w : ℝ) : ℝ :=
+  (alternatingAxisZigzagNorm p q - (p : ℝ) * w) / (q : ℝ)
+
+/-- The upward component of a leftward zigzag step. -/
+noncomputable def alternatingAxisZigzagB (p q : ℕ) (w : ℝ) : ℝ :=
+  (alternatingAxisZigzagNorm p q - (q : ℝ) * w) / (p : ℝ)
+
+/-- The horizontal span of the alternating-axis zigzag centers. -/
+noncomputable def alternatingAxisZigzagWidth (g : ℕ) (w : ℝ) : ℝ :=
+  if g = 0 then 0 else w
+
+/-- The vertical span of the alternating-axis zigzag centers, assuming
+nonnegative step heights. -/
+noncomputable def alternatingAxisZigzagHeight (g : ℕ) (A B : ℝ) : ℝ :=
+  (((g + 1) / 2 : ℕ) : ℝ) * A + ((g / 2 : ℕ) : ℝ) * B
+
+/--
+Closed form for the centers in Proposition `prop:alternating-axis-zigzag`.
+After `k` steps, the point is on the left side for even `k` and on the right
+side for odd `k`.
+-/
+noncomputable def alternatingAxisZigzagCenter (w A B : ℝ) (k : ℕ) : Point :=
+  (if k % 2 = 0 then 0 else w,
+    (((k + 1) / 2 : ℕ) : ℝ) * A + ((k / 2 : ℕ) : ℝ) * B)
+
+/-- The pairwise projected separation hypothesis in
+Proposition `prop:alternating-axis-zigzag`. -/
+def alternatingAxisZigzagPairwiseSeparated (p q : ℕ) (w : ℝ) (g : ℕ) : Prop :=
+  ∀ i j : Fin (g + 1), i ≠ j →
+    let A : ℝ := alternatingAxisZigzagA p q w
+    let B : ℝ := alternatingAxisZigzagB p q w
+    let c : ℝ := alternatingAxisZigzagCos p q
+    let s : ℝ := alternatingAxisZigzagSin p q
+    1 ≤ |((alternatingAxisZigzagCenter w A B j.val).1 -
+            (alternatingAxisZigzagCenter w A B i.val).1) * c
+          + ((alternatingAxisZigzagCenter w A B j.val).2 -
+            (alternatingAxisZigzagCenter w A B i.val).2) * s| ∨
+      1 ≤ |-((alternatingAxisZigzagCenter w A B j.val).1 -
+            (alternatingAxisZigzagCenter w A B i.val).1) * s
+          + ((alternatingAxisZigzagCenter w A B j.val).2 -
+            (alternatingAxisZigzagCenter w A B i.val).2) * c|
+
 private lemma one_le_abs_natCast_sub_natCast_of_ne
     {m n : ℕ} (hmn : m ≠ n) :
     (1 : ℝ) ≤ |(m : ℝ) - (n : ℝ)| := by
@@ -180,6 +238,190 @@ private lemma two_le_natCast_sub_of_lt_of_mod_two_eq
   have hgapR : (m : ℝ) + 2 ≤ (n : ℝ) := by
     exact_mod_cast hgap
   linarith
+
+private lemma alternatingAxisZigzagNorm_pos
+    {p q : ℕ} (hp : 0 < p) :
+    0 < alternatingAxisZigzagNorm p q := by
+  dsimp [alternatingAxisZigzagNorm]
+  apply Real.sqrt_pos.mpr
+  have hpR : 0 < (p : ℝ) := by exact_mod_cast hp
+  have hp_sq : 0 < (p : ℝ) ^ 2 := sq_pos_of_ne_zero (ne_of_gt hpR)
+  nlinarith [sq_nonneg (q : ℝ)]
+
+theorem alternatingAxisZigzag_direction_unit
+    {p q : ℕ} (hp : 0 < p) :
+    alternatingAxisZigzagCos p q ^ 2 + alternatingAxisZigzagSin p q ^ 2 = 1 := by
+  have hnorm_pos : 0 < alternatingAxisZigzagNorm p q :=
+    alternatingAxisZigzagNorm_pos hp
+  have hnorm_ne : alternatingAxisZigzagNorm p q ≠ 0 := ne_of_gt hnorm_pos
+  have hrad_nonneg : 0 ≤ (p : ℝ) ^ 2 + (q : ℝ) ^ 2 := by positivity
+  have hnorm_sq :
+      alternatingAxisZigzagNorm p q ^ 2 = (p : ℝ) ^ 2 + (q : ℝ) ^ 2 := by
+    dsimp [alternatingAxisZigzagNorm]
+    rw [Real.sq_sqrt hrad_nonneg]
+  dsimp [alternatingAxisZigzagCos, alternatingAxisZigzagSin]
+  field_simp [hnorm_ne]
+  nlinarith [hnorm_sq]
+
+theorem alternatingAxisZigzag_right_step_firstProjection
+    {p q : ℕ} (hp : 0 < p) (hq : 0 < q) (w : ℝ) :
+    w * alternatingAxisZigzagCos p q
+      + alternatingAxisZigzagA p q w * alternatingAxisZigzagSin p q = 1 := by
+  have hnorm_pos : 0 < alternatingAxisZigzagNorm p q :=
+    alternatingAxisZigzagNorm_pos hp
+  have hnorm_ne : alternatingAxisZigzagNorm p q ≠ 0 := ne_of_gt hnorm_pos
+  have hq_ne : (q : ℝ) ≠ 0 := by exact_mod_cast ne_of_gt hq
+  dsimp [alternatingAxisZigzagCos, alternatingAxisZigzagSin, alternatingAxisZigzagA]
+  field_simp [hnorm_ne, hq_ne]
+  ring
+
+theorem alternatingAxisZigzag_left_step_secondProjection
+    {p q : ℕ} (hp : 0 < p) (w : ℝ) :
+    -(-w) * alternatingAxisZigzagSin p q
+      + alternatingAxisZigzagB p q w * alternatingAxisZigzagCos p q = 1 := by
+  have hnorm_pos : 0 < alternatingAxisZigzagNorm p q :=
+    alternatingAxisZigzagNorm_pos hp
+  have hnorm_ne : alternatingAxisZigzagNorm p q ≠ 0 := ne_of_gt hnorm_pos
+  have hp_ne : (p : ℝ) ≠ 0 := by exact_mod_cast ne_of_gt hp
+  dsimp [alternatingAxisZigzagCos, alternatingAxisZigzagSin, alternatingAxisZigzagB]
+  field_simp [hnorm_ne, hp_ne]
+  ring
+
+theorem alternatingAxisZigzag_card (g : ℕ) :
+    Fintype.card (Fin (g + 1)) = g + 1 := by
+  simp
+
+theorem alternatingAxisZigzagCenter_step (w A B : ℝ) (k : ℕ) :
+    (alternatingAxisZigzagCenter w A B (k + 1)).1 -
+        (alternatingAxisZigzagCenter w A B k).1 =
+      (if k % 2 = 0 then w else -w) ∧
+    (alternatingAxisZigzagCenter w A B (k + 1)).2 -
+        (alternatingAxisZigzagCenter w A B k).2 =
+      (if k % 2 = 0 then A else B) := by
+  by_cases hk : k % 2 = 0
+  · have hk_succ : (k + 1) % 2 ≠ 0 := by omega
+    have hAstep : (k + 2) / 2 = (k + 1) / 2 + 1 := by omega
+    have hBsame : (k + 1) / 2 = k / 2 := by omega
+    constructor
+    · dsimp [alternatingAxisZigzagCenter]
+      rw [if_neg hk_succ, if_pos hk]
+      simp [hk]
+    · dsimp [alternatingAxisZigzagCenter]
+      rw [hAstep, hBsame]
+      simp [hk]
+      ring
+  · have hk_succ : (k + 1) % 2 = 0 := by omega
+    have hAsame : (k + 2) / 2 = (k + 1) / 2 := by omega
+    have hBstep : (k + 1) / 2 = k / 2 + 1 := by omega
+    constructor
+    · dsimp [alternatingAxisZigzagCenter]
+      rw [if_pos hk_succ, if_neg hk]
+      simp [hk]
+    · dsimp [alternatingAxisZigzagCenter]
+      rw [hAsame, hBstep]
+      simp [hk]
+      ring
+
+theorem alternatingAxisZigzagCenter_mem_rectangle
+    {w A B : ℝ} {g : ℕ}
+    (hw0 : 0 ≤ w) (hA0 : 0 ≤ A) (hB0 : 0 ≤ B) :
+    ∀ i : Fin (g + 1),
+      alternatingAxisZigzagCenter w A B i.val ∈
+        RectangleScore.rectangle (alternatingAxisZigzagWidth g w)
+          (alternatingAxisZigzagHeight g A B) := by
+  intro i
+  have hi_le_g_nat : i.val ≤ g := Nat.lt_succ_iff.mp i.isLt
+  have hAcount_nat : (i.val + 1) / 2 ≤ (g + 1) / 2 := by omega
+  have hBcount_nat : i.val / 2 ≤ g / 2 := by omega
+  have hAcount :
+      (((i.val + 1) / 2 : ℕ) : ℝ) ≤ (((g + 1) / 2 : ℕ) : ℝ) := by
+    exact_mod_cast hAcount_nat
+  have hBcount :
+      ((i.val / 2 : ℕ) : ℝ) ≤ ((g / 2 : ℕ) : ℝ) := by
+    exact_mod_cast hBcount_nat
+  have hy_nonneg :
+      0 ≤ (((i.val + 1) / 2 : ℕ) : ℝ) * A
+          + ((i.val / 2 : ℕ) : ℝ) * B := by
+    exact add_nonneg (mul_nonneg (by positivity) hA0)
+      (mul_nonneg (by positivity) hB0)
+  have hyA_le :
+      (((i.val + 1) / 2 : ℕ) : ℝ) * A
+        ≤ (((g + 1) / 2 : ℕ) : ℝ) * A :=
+    mul_le_mul_of_nonneg_right hAcount hA0
+  have hyB_le :
+      ((i.val / 2 : ℕ) : ℝ) * B
+        ≤ ((g / 2 : ℕ) : ℝ) * B :=
+    mul_le_mul_of_nonneg_right hBcount hB0
+  have hy_le :
+      (((i.val + 1) / 2 : ℕ) : ℝ) * A
+          + ((i.val / 2 : ℕ) : ℝ) * B
+        ≤ alternatingAxisZigzagHeight g A B := by
+    dsimp [alternatingAxisZigzagHeight]
+    linarith
+  have hx_mem :
+      (if i.val % 2 = 0 then 0 else w) ∈
+        Set.Icc (0 : ℝ) (alternatingAxisZigzagWidth g w) := by
+    by_cases hg0 : g = 0
+    · have hi0 : i.val = 0 := by omega
+      simp [alternatingAxisZigzagWidth, hg0, hi0]
+    · by_cases hi_even : i.val % 2 = 0
+      · simp [alternatingAxisZigzagWidth, hg0, hi_even, hw0]
+      · simp [alternatingAxisZigzagWidth, hg0, hi_even, hw0]
+  change (if i.val % 2 = 0 then 0 else w) ∈
+      Set.Icc (0 : ℝ) (alternatingAxisZigzagWidth g w) ∧
+    ((((i.val + 1) / 2 : ℕ) : ℝ) * A + ((i.val / 2 : ℕ) : ℝ) * B) ∈
+      Set.Icc (0 : ℝ) (alternatingAxisZigzagHeight g A B)
+  exact ⟨hx_mem, ⟨hy_nonneg, hy_le⟩⟩
+
+theorem alternatingAxisZigzag_pairwiseDisjoint
+    {p q : ℕ} {w : ℝ} {g : ℕ}
+    (hsep : alternatingAxisZigzagPairwiseSeparated p q w g) :
+    let A : ℝ := alternatingAxisZigzagA p q w
+    let B : ℝ := alternatingAxisZigzagB p q w
+    let c : ℝ := alternatingAxisZigzagCos p q
+    let s : ℝ := alternatingAxisZigzagSin p q
+    Pairwise
+      (fun i j : Fin (g + 1) =>
+        Disjoint
+          (openUnitSquare (alternatingAxisZigzagCenter w A B i.val) c s)
+          (openUnitSquare (alternatingAxisZigzagCenter w A B j.val) c s)) := by
+  intro A B c s i j hij
+  dsimp [alternatingAxisZigzagPairwiseSeparated] at hsep
+  rcases hsep i j hij with hfirst | hsecond
+  · exact disjoint_openUnitSquare_same_orientation_of_firstCoord_sep hfirst
+  · exact disjoint_openUnitSquare_same_orientation_of_secondCoord_sep hsecond
+
+theorem alternatingAxisZigzag_openUnitSquares_construction
+    {p q : ℕ} (hp : 0 < p) (hq : 0 < q) {w : ℝ} (g : ℕ)
+    (hw0 : 0 ≤ w)
+    (hA0 : 0 ≤ alternatingAxisZigzagA p q w)
+    (hB0 : 0 ≤ alternatingAxisZigzagB p q w)
+    (hsep : alternatingAxisZigzagPairwiseSeparated p q w g) :
+    let A : ℝ := alternatingAxisZigzagA p q w
+    let B : ℝ := alternatingAxisZigzagB p q w
+    let c : ℝ := alternatingAxisZigzagCos p q
+    let s : ℝ := alternatingAxisZigzagSin p q
+    (∀ i : Fin (g + 1),
+      alternatingAxisZigzagCenter w A B i.val ∈
+        RectangleScore.rectangle (alternatingAxisZigzagWidth g w)
+          (alternatingAxisZigzagHeight g A B)) ∧
+    c ^ 2 + s ^ 2 = 1 ∧
+    w * c + A * s = 1 ∧
+    -(-w) * s + B * c = 1 ∧
+    Pairwise
+      (fun i j : Fin (g + 1) =>
+        Disjoint
+          (openUnitSquare (alternatingAxisZigzagCenter w A B i.val) c s)
+          (openUnitSquare (alternatingAxisZigzagCenter w A B j.val) c s)) ∧
+    Fintype.card (Fin (g + 1)) = g + 1 := by
+  intro A B c s
+  exact ⟨
+    alternatingAxisZigzagCenter_mem_rectangle hw0 hA0 hB0,
+    alternatingAxisZigzag_direction_unit hp,
+    alternatingAxisZigzag_right_step_firstProjection hp hq w,
+    alternatingAxisZigzag_left_step_secondProjection hp w,
+    alternatingAxisZigzag_pairwiseDisjoint hsep,
+    alternatingAxisZigzag_card g⟩
 
 theorem alternating45Chain_card (n : ℕ) :
     Fintype.card (Fin n) = n := by

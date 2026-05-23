@@ -36,8 +36,9 @@ in Theorem `thm:wide-three-square-sheared-threshold`, again with
 two-column construction used for the construction half of that theorem is
 checked as an explicit three-square configuration.  In
 `doc/chapters/lattice_constructions.tex`, the diagonal chain, side-midpoint
-three-center seed, alternating `45`-degree chain, rectangular sheared grid, and
-full two-column odd-chain construction are also checked.
+three-center seed, alternating `45`-degree chain, alternating-axis zigzag
+certificate, rectangular sheared grid, and full two-column odd-chain
+construction are also checked.
 
 ## Checked Ingredients
 
@@ -118,6 +119,12 @@ full two-column odd-chain construction are also checked.
 - `SquareFacts.LatticeConstructions.alternating45Chain_openUnitSquares_construction`:
   checked Proposition `prop:alternating-45-chain` in finite construction form,
   with `1/sqrt(2)` represented as `sqrt(2)/2`.
+- `SquareFacts.LatticeConstructions.alternatingAxisZigzag_openUnitSquares_construction`:
+  checked Proposition `prop:alternating-axis-zigzag` as a finite certificate:
+  the closed-form centers lie in the computed bounding rectangle, the
+  integer square-axis direction is unit, the rightward and leftward step
+  projections are `1`, and the displayed pairwise separation condition gives
+  disjoint open unit-square interiors.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
@@ -146,9 +153,9 @@ full two-column odd-chain construction are also checked.
    checked.  The next chord target is to encode line sections of a rotated
    square and connect them to the checked scalar chord inequalities.  The
    diagonal chain, side-midpoint three-center seed, alternating `45`-degree
-   chain, rectangular sheared grid, and general two-column odd-chain
-   construction are now checked.  The alternating-axis zigzag construction
-   remains a natural next construction target.
+   chain, alternating-axis zigzag certificate, rectangular sheared grid, and
+   general two-column odd-chain construction are now checked.  The layered
+   square-axis row construction remains a natural next construction target.
 
 ## Computational Atlas Tasks
 
