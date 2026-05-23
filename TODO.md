@@ -504,15 +504,18 @@ grid as the first concrete target.
     three branch choices are fixed, the forced vertical-span lower bound is
     affine in the four `x`-coordinates, so it is enough to check the `16`
     side vertices; the remaining four orientation variables are certified by
-    interval branch-and-bound.  This resolves the maximal grid rows
-    `(0.42,2.96)`, `(0.43,2.93)`, `(0.44,2.90)`, `(0.45,2.87)`,
+    interval branch-and-bound.  A second pass showed that the same proof
+    also covers the narrow diagonal four-square frontier.  The compact maximal
+    grid rows now recorded are `(0.24,2.99)`, `(0.34,2.98)`, `(0.41,2.97)`,
+    then `(0.42,2.96)`, `(0.43,2.93)`, `(0.44,2.90)`, `(0.45,2.87)`,
     `(0.46,2.84)`, `(0.47,2.81)`, `(0.48,2.78)`, `(0.49,2.75)`,
     `(0.50,2.72)`, `(0.51,2.70)`, and `(0.52,2.67)`, with monotonicity
     covering all smaller rectangles.  The opt-in direct atlas source records
-    these as `four_strip_interval:*` rows; rerunning `make atlas-direct`
-    applied 166 direct `N` upper-bound updates and reduced the current
-    `min(a,b)<1` unresolved set from 724 entries, or 362 up to symmetry, to
-    486 entries, or 243 up to symmetry.
+    these as `four_strip_interval:*` rows.  Across the two direct-update
+    passes this reduced the current `min(a,b)<1` unresolved set from 724
+    entries, or 362 up to symmetry, to 400 entries, or 200 up to symmetry.
+    The first remaining unresolved rows by height are now six-square gaps,
+    starting with `0.67 x 3.72`, `0.66 x 3.77`, and `0.65 x 3.82`.
 
     The diagnostic script `scripts/analyze_four_zigzag_threshold.py` is still
     useful for understanding the likely closed-form threshold.  For strip
@@ -531,10 +534,10 @@ grid as the first concrete target.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT
-    certificates.  The next lexicographically first gap after this update is
-    `0.21 x 2.99`, with `3 <= N_max <= 4`.  This is extremely close to the
-    offset chord-strip inequality, so it is a good next target for either a
-    sharper chord estimate or a real construction.  Initial probes did not
+    certificates.  The next former gap, `0.21 x 2.99` with
+    `3 <= N_max <= 4`, is now explained by the four-strip interval certificate
+    `four_strip_interval:24x299`.  The historical probes below remain useful
+    evidence for the narrow diagonal proof shape.  Initial probes did not
     find a construction: `packing-search --a 0.21 --b 2.99 --n 4 --seconds 30`
     reached only a near miss with maximum overlap about `0.00116`, and a
     custom SLSQP refinement reached about `0.000878`.  The persisted SAT/corner

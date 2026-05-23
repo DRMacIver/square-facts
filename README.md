@@ -248,15 +248,17 @@ second center is fixed at one of the other rectangle corners, while the third
 center and all three rotations vary.  An infeasible result is currently only a
 diagnostic for the proposed reduction; it is not imported into the atlas.
 For four-square strip upper bounds, the `certify-four-strip` binary proves
-`N_max(w,h) <= 3` by ordering four centers by height, enumerating separating
-axes for consecutive pairs, reducing the x-coordinate minimization to the 16
-side vertices, and interval-checking the four orientation variables.  The
-current direct atlas source records the certified rows from `0.42 x 2.96`
-through `0.52 x 2.67` as `four_strip_interval:*` bounds:
+`N_max(w,h) <= 3` by ordering centers by height, enumerating separating axes
+for consecutive pairs, reducing the x-coordinate minimization to side vertices,
+and interval-checking the orientation variables.  The current direct atlas
+source records certified rows from `0.24 x 2.99` through `0.52 x 2.67` as
+`four_strip_interval:*` bounds.  The binary also has an experimental `--count`
+option for larger ordered chains, but those larger-count checks are not yet an
+atlas source.
 
 ```bash
 cargo build --release --bin certify-four-strip
-target/release/certify-four-strip --width 0.42 --height 2.96 --max-nodes-per-case 1000000 --max-depth 90
+target/release/certify-four-strip --width 0.24 --height 2.99 --max-nodes-per-case 1000000 --max-depth 90
 ```
 
 Pass `--orientation-cell-translate-cuts` to the SAT workbench to cut every

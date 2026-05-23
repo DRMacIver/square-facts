@@ -1,12 +1,12 @@
-//! Certify four-square upper bounds in a width-w strip.
+//! Certify small-count upper bounds in a width-w strip.
 //!
-//! If four centers are ordered by height, each consecutive pair must be
-//! separated on one of the four side axes of the two corresponding squares.
-//! For fixed separating-axis choices, the lower bound on the total vertical
-//! span is affine in the four x-coordinates, so checking the 16 side vertices
-//! covers all x-positions in the strip.  The remaining search is over the four
-//! square orientations; this binary proves every branch/vertex case by
-//! interval branch-and-bound.
+//! If centers are ordered by height, each consecutive pair must be separated
+//! on one of the four side axes of the two corresponding squares.  For fixed
+//! separating-axis choices, the lower bound on the total vertical span is
+//! affine in the x-coordinates, so checking the side vertices covers all
+//! x-positions in the strip.  The remaining search is over the square
+//! orientations; this binary proves every branch/vertex case by interval
+//! branch-and-bound.
 
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
@@ -23,6 +23,9 @@ use serde::Serialize;
     about = "Interval-certify four-square upper bounds in a width-w strip"
 )]
 struct Args {
+    #[arg(long, default_value_t = 4)]
+    count: usize,
+
     #[arg(long)]
     width: f64,
 
@@ -39,10 +42,10 @@ struct Args {
     json: bool,
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 struct AngleBox {
-    low: [f64; 4],
-    high: [f64; 4],
+    low: Vec<f64>,
+    high: Vec<f64>,
     depth: usize,
 }
 
@@ -54,7 +57,7 @@ enum Branch {
     RightPerp,
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 struct QueueItem {
     lower: f64,
     angle_box: AngleBox,
@@ -67,10 +70,10 @@ enum CaseStatus {
     UnknownDepth,
 }
 
-#[derive(Clone, Copy, Debug, Serialize)]
+#[derive(Clone, Debug, Serialize)]
 struct CaseSummary {
-    branches: [Branch; 3],
-    vertex: [usize; 4],
+    branches: Vec<Branch>,
+    vertex: Vec<usize>,
     status: CaseStatus,
     nodes: usize,
     remaining_lower: Option<f64>,
@@ -79,6 +82,7 @@ struct CaseSummary {
 
 #[derive(Debug, Serialize)]
 struct CertificateSummary {
+    count: usize,
     width: f64,
     height: f64,
     status: CaseStatus,
@@ -161,7 +165,7 @@ fn branch_lower(
     width: f64,
     dx_multiplier: isize,
     branch: Branch,
-    angle_box: AngleBox,
+    angle_box: &AngleBox,
     pair: usize,
 ) -> Result<f64> {
     let left = interval(angle_box.low[pair], angle_box.high[pair])?;
@@ -209,12 +213,12 @@ fn branch_lower(
 
 fn lower_bound(
     width: f64,
-    branches: [Branch; 3],
-    vertex: [usize; 4],
-    angle_box: AngleBox,
+    branches: &[Branch],
+    vertex: &[usize],
+    angle_box: &AngleBox,
 ) -> Result<f64> {
     let mut total = 0.0;
-    for pair in 0..3 {
+    for pair in 0..branches.len() {
         let dx_multiplier = vertex[pair + 1] as isize - vertex[pair] as isize;
         total += branch_lower(width, dx_multiplier, branches[pair], angle_box, pair)?;
     }
@@ -224,7 +228,7 @@ fn lower_bound(
 fn split(angle_box: AngleBox) -> (AngleBox, AngleBox) {
     let mut split_index = 0;
     let mut split_width = angle_box.high[0] - angle_box.low[0];
-    for index in 1..4 {
+    for index in 1..angle_box.low.len() {
         let width = angle_box.high[index] - angle_box.low[index];
         if width > split_width {
             split_width = width;
@@ -233,7 +237,7 @@ fn split(angle_box: AngleBox) -> (AngleBox, AngleBox) {
     }
 
     let midpoint = 0.5 * (angle_box.low[split_index] + angle_box.high[split_index]);
-    let mut left = angle_box;
+    let mut left = angle_box.clone();
     let mut right = angle_box;
     left.depth += 1;
     right.depth += 1;
@@ -245,19 +249,19 @@ fn split(angle_box: AngleBox) -> (AngleBox, AngleBox) {
 fn certify_case(
     width: f64,
     height: f64,
-    branches: [Branch; 3],
-    vertex: [usize; 4],
+    branches: Vec<Branch>,
+    vertex: Vec<usize>,
     max_nodes: usize,
     max_depth: usize,
 ) -> Result<CaseSummary> {
     let root = AngleBox {
-        low: [0.0; 4],
-        high: [FRAC_PI_2; 4],
+        low: vec![0.0; vertex.len()],
+        high: vec![FRAC_PI_2; vertex.len()],
         depth: 0,
     };
     let mut heap = BinaryHeap::new();
     heap.push(QueueItem {
-        lower: lower_bound(width, branches, vertex, root)?,
+        lower: lower_bound(width, &branches, &vertex, &root)?,
         angle_box: root,
     });
 
@@ -291,11 +295,11 @@ fn certify_case(
         }
         let (left, right) = split(item.angle_box);
         heap.push(QueueItem {
-            lower: lower_bound(width, branches, vertex, left)?,
+            lower: lower_bound(width, &branches, &vertex, &left)?,
             angle_box: left,
         });
         heap.push(QueueItem {
-            lower: lower_bound(width, branches, vertex, right)?,
+            lower: lower_bound(width, &branches, &vertex, &right)?,
             angle_box: right,
         });
     }
@@ -310,33 +314,37 @@ fn certify_case(
     })
 }
 
-fn all_branches() -> Vec<[Branch; 3]> {
+fn all_branches(count: usize) -> Vec<Vec<Branch>> {
     let choices = [
         Branch::LeftAxis,
         Branch::LeftPerp,
         Branch::RightAxis,
         Branch::RightPerp,
     ];
-    let mut branches = Vec::with_capacity(64);
-    for &first in &choices {
-        for &second in &choices {
-            for &third in &choices {
-                branches.push([first, second, third]);
-            }
+    let gap_count = count - 1;
+    let branch_count = 4usize.pow(gap_count as u32);
+    let mut branches = Vec::with_capacity(branch_count);
+    for encoded in 0..branch_count {
+        let mut value = encoded;
+        let mut branch = Vec::with_capacity(gap_count);
+        for _ in 0..gap_count {
+            branch.push(choices[value % 4]);
+            value /= 4;
         }
+        branches.push(branch);
     }
     branches
 }
 
-fn all_vertices() -> Vec<[usize; 4]> {
-    let mut vertices = Vec::with_capacity(16);
-    for encoded in 0..16 {
-        vertices.push([
-            encoded & 1,
-            (encoded >> 1) & 1,
-            (encoded >> 2) & 1,
-            (encoded >> 3) & 1,
-        ]);
+fn all_vertices(count: usize) -> Vec<Vec<usize>> {
+    let vertex_count = 1usize << count;
+    let mut vertices = Vec::with_capacity(vertex_count);
+    for encoded in 0..vertex_count {
+        let mut vertex = Vec::with_capacity(count);
+        for index in 0..count {
+            vertex.push((encoded >> index) & 1);
+        }
+        vertices.push(vertex);
     }
     vertices
 }
@@ -346,22 +354,30 @@ fn run() -> Result<()> {
     if !(0.0..1.0).contains(&args.width) {
         bail!("--width must be in [0, 1)");
     }
+    if !(2..=8).contains(&args.count) {
+        bail!("--count must be between 2 and 8");
+    }
     if args.height <= 0.0 {
         bail!("--height must be positive");
     }
 
+    let branches = all_branches(args.count);
+    let vertices = all_vertices(args.count);
+    let total_cases = branches.len() * vertices.len();
     let mut cases = Vec::new();
     let mut status = CaseStatus::Certified;
     let mut total_nodes = 0usize;
     let mut max_case_nodes = 0usize;
     let mut max_depth_seen = 0usize;
-    for vertex in all_vertices() {
-        for branches in all_branches() {
+    let mut attempted_cases = 0usize;
+    for vertex in vertices {
+        for branches in &branches {
+            attempted_cases += 1;
             let case = certify_case(
                 args.width,
                 args.height,
-                branches,
-                vertex,
+                branches.clone(),
+                vertex.clone(),
                 args.max_nodes_per_case,
                 args.max_depth,
             )?;
@@ -383,13 +399,14 @@ fn run() -> Result<()> {
     cases.sort_by(|left, right| right.nodes.cmp(&left.nodes));
     cases.truncate(12);
     let summary = CertificateSummary {
+        count: args.count,
         width: args.width,
         height: args.height,
         status,
         cases: if status == CaseStatus::Certified {
-            16 * 64
+            total_cases
         } else {
-            cases.len()
+            attempted_cases
         },
         total_nodes,
         max_case_nodes,
@@ -401,8 +418,9 @@ fn run() -> Result<()> {
         println!("{}", serde_json::to_string_pretty(&summary)?);
     } else {
         println!(
-            "{:?}: width={}, height={}, cases={}, total_nodes={}, max_case_nodes={}, max_depth={}",
+            "{:?}: count={}, width={}, height={}, cases={}, total_nodes={}, max_case_nodes={}, max_depth={}",
             summary.status,
+            summary.count,
             summary.width,
             summary.height,
             summary.cases,
