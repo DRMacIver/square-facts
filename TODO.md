@@ -252,6 +252,14 @@ grid as the first concrete target.
     - The default `make atlas-enrich` pass with `D_MAX=500` and
       `EXACT_D_MAX=500` is currently a fixed point after the small layered-row
       updates: it reports zero N/S lower or upper updates.
+    - After adding the tiled corner-centre lower construction, rerunning the
+      opt-in `make atlas-n-boundary-stack` pass found `2855` more explicit
+      `N_max` lower updates.  This did not close any additional cells, but it
+      shifted the gap distribution from
+      `1:31884, 2:60154, 3:35597, 4:12376, 5:1928` to
+      `1:32064, 2:60472, 3:36805, 4:11141, 5:1457`, so it substantially
+      reduced the worst-gap island.  A follow-up `make atlas-n-separated`
+      pass was still a fixed point.
     - A `1/sqrt(2)` boundary-collar upper bound, with the inner centers
       bounded by `S_max(a,b)` and the collar bounded by thin `N_max` strips,
       gives no current upper-bound improvement.
