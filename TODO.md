@@ -29,7 +29,9 @@ as an axiom.  The same is true for Theorem
 `thm:area-diameter-three-square` and Theorem
 `thm:three-square-area-diagonal`.  The scalar inequalities used inside the
 short-offset and offset square chord lemmas are checked; the chord-geometry
-statements themselves are not yet formalized.
+statements themselves are not yet formalized.  Lean also has coordinate span
+helpers and the first scalar ingredients for Lemma
+`lem:wide-strip-obtuse-triple`.
 
 ## Checked Ingredients
 
@@ -73,6 +75,14 @@ statements themselves are not yet formalized.
   `SquareFacts.ElementaryObstructions.offsetSquareChord_algebra`: checked
   scalar inequalities used in Lemmas `lem:short-offset-square-chord` and
   `lem:offset-square-chord`.
+- `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
+  `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
+  coordinate-span bridge from three points in a rectangle to horizontal and
+  vertical span bounds.
+- `SquareFacts.ElementaryObstructions.wideStrip_inv_le_width_add_sqrt`,
+  `SquareFacts.ElementaryObstructions.wideStrip_inv_le_one_add_sqrt`, and
+  `SquareFacts.ElementaryObstructions.wideStrip_sameVerticalSide_scalar_contradiction`:
+  checked scalar ingredients for Lemma `lem:wide-strip-obtuse-triple`.
 - `SquareFacts.Sharpness`: integer-grid sharpness construction.
 
 ## Follow-Up Tasks
@@ -89,7 +99,9 @@ statements themselves are not yet formalized.
    `lem:center-area`; the first three-center obstruction and the area-diameter
    and diagonal-sensitive obstructions are already checked conditionally on
    that input.  The next chord target is to encode line sections of a rotated
-   square and connect them to the checked scalar chord inequalities.
+   square and connect them to the checked scalar chord inequalities.  The next
+   wide-strip target is to lift the checked scalar cases to a coordinate
+   statement about three points with bounded horizontal and vertical span.
 
 ## Computational Atlas Tasks
 

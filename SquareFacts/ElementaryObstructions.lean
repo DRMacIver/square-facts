@@ -32,6 +32,95 @@ def dotAt (p q r : Point) : ℝ :=
 def NonobtuseTriangle (p q r : Point) : Prop :=
   0 ≤ dotAt p q r ∧ 0 ≤ dotAt q p r ∧ 0 ≤ dotAt r p q
 
+/-- Span of three real coordinates. -/
+def span3 (x y z : ℝ) : ℝ :=
+  max x (max y z) - min x (min y z)
+
+/-- Horizontal span of three coordinate points. -/
+def horizontalSpan3 (p q r : Point) : ℝ :=
+  span3 p.1 q.1 r.1
+
+/-- Vertical span of three coordinate points. -/
+def verticalSpan3 (p q r : Point) : ℝ :=
+  span3 p.2 q.2 r.2
+
+private lemma abs_sub_le_of_mem_span
+    {x y lo hi : ℝ}
+    (hlox : lo ≤ x) (hxhi : x ≤ hi)
+    (hloy : lo ≤ y) (hyhi : y ≤ hi) :
+    |x - y| ≤ hi - lo := by
+  rw [abs_le]
+  constructor <;> linarith
+
+lemma span3_nonneg (x y z : ℝ) : 0 ≤ span3 x y z := by
+  unfold span3
+  have hlohi : min x (min y z) ≤ max x (max y z) :=
+    le_trans (min_le_left _ _) (le_max_left _ _)
+  linarith
+
+lemma abs_sub_left_mid_le_span3 (x y z : ℝ) : |x - y| ≤ span3 x y z := by
+  unfold span3
+  exact abs_sub_le_of_mem_span
+    (min_le_left _ _)
+    (le_max_left _ _)
+    (le_trans (min_le_right x (min y z)) (min_le_left y z))
+    (le_trans (le_max_left _ _) (le_max_right _ _))
+
+lemma abs_sub_left_right_le_span3 (x y z : ℝ) : |x - z| ≤ span3 x y z := by
+  unfold span3
+  exact abs_sub_le_of_mem_span
+    (min_le_left _ _)
+    (le_max_left _ _)
+    (le_trans (min_le_right _ _) (min_le_right _ _))
+    (le_trans (le_max_right _ _) (le_max_right _ _))
+
+lemma abs_sub_mid_right_le_span3 (x y z : ℝ) : |y - z| ≤ span3 x y z := by
+  unfold span3
+  exact abs_sub_le_of_mem_span
+    (le_trans (min_le_right x (min y z)) (min_le_left y z))
+    (le_trans (le_max_left _ _) (le_max_right _ _))
+    (le_trans (min_le_right _ _) (min_le_right _ _))
+    (le_trans (le_max_right _ _) (le_max_right _ _))
+
+private lemma span3_le_of_bounds
+    {x y z lo hi : ℝ}
+    (hlox : lo ≤ x) (hxhi : x ≤ hi)
+    (hloy : lo ≤ y) (hyhi : y ≤ hi)
+    (hloz : lo ≤ z) (hzhi : z ≤ hi) :
+    span3 x y z ≤ hi - lo := by
+  unfold span3
+  have hmax : max x (max y z) ≤ hi := max_le hxhi (max_le hyhi hzhi)
+  have hmin : lo ≤ min x (min y z) := le_min hlox (le_min hloy hloz)
+  linarith
+
+lemma horizontalSpan3_le_rectangle
+    {a b : ℝ} {p q r : Point}
+    (hp : p ∈ RectangleScore.rectangle a b)
+    (hq : q ∈ RectangleScore.rectangle a b)
+    (hr : r ∈ RectangleScore.rectangle a b) :
+    horizontalSpan3 p q r ≤ a := by
+  rcases (by simpa [RectangleScore.rectangle] using hp) with ⟨hpx, hpy⟩
+  rcases (by simpa [RectangleScore.rectangle] using hq) with ⟨hqx, hqy⟩
+  rcases (by simpa [RectangleScore.rectangle] using hr) with ⟨hrx, hry⟩
+  simpa [horizontalSpan3] using
+    span3_le_of_bounds
+      (x := p.1) (y := q.1) (z := r.1) (lo := 0) (hi := a)
+      hpx.1 hpy.1 hqx.1 hqy.1 hrx.1 hry.1
+
+lemma verticalSpan3_le_rectangle
+    {a b : ℝ} {p q r : Point}
+    (hp : p ∈ RectangleScore.rectangle a b)
+    (hq : q ∈ RectangleScore.rectangle a b)
+    (hr : r ∈ RectangleScore.rectangle a b) :
+    verticalSpan3 p q r ≤ b := by
+  rcases (by simpa [RectangleScore.rectangle] using hp) with ⟨hpx, hpy⟩
+  rcases (by simpa [RectangleScore.rectangle] using hq) with ⟨hqx, hqy⟩
+  rcases (by simpa [RectangleScore.rectangle] using hr) with ⟨hrx, hry⟩
+  simpa [verticalSpan3] using
+    span3_le_of_bounds
+      (x := p.2) (y := q.2) (z := r.2) (lo := 0) (hi := b)
+      hpx.2 hpy.2 hqx.2 hqy.2 hrx.2 hry.2
+
 lemma sqDistance_comm (p q : Point) : sqDistance p q = sqDistance q p := by
   unfold sqDistance
   ring
@@ -196,6 +285,115 @@ lemma offsetSquareChord_algebra
       exact mul_nonneg (by nlinarith) (by nlinarith)
     nlinarith
   exact (sq_le_sq₀ hleft_nonneg hright_nonneg).1 hsquares
+
+private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
+  rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+
+private lemma wideStrip_width_pos
+    {w : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) :
+    0 < w := by
+  have hsqrt_pos : 0 < Real.sqrt 2 := Real.sqrt_pos.2 (by norm_num)
+  have hinv_pos : 0 < (1 : ℝ) / Real.sqrt 2 := one_div_pos.mpr hsqrt_pos
+  linarith
+
+private lemma half_le_sq_of_inv_sqrt_two_le
+    {w : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) :
+    (1 : ℝ) / 2 ≤ w ^ 2 := by
+  have hinv_nonneg : 0 ≤ (1 : ℝ) / Real.sqrt 2 := by
+    positivity
+  have hw_nonneg : 0 ≤ w := le_of_lt (wideStrip_width_pos hw)
+  have hsq := (sq_le_sq₀ hinv_nonneg hw_nonneg).2 hw
+  simpa [inv_sqrt_two_sq] using hsq
+
+private lemma one_sub_sq_nonneg_of_width_lt_one
+    {w : ℝ}
+    (hw0 : 0 ≤ w) (hw1 : w < 1) :
+    0 ≤ 1 - w ^ 2 := by
+  have hwle : w ≤ 1 := le_of_lt hw1
+  have hsq : w ^ 2 ≤ (1 : ℝ) ^ 2 :=
+    (sq_le_sq₀ hw0 (by norm_num)).2 hwle
+  nlinarith
+
+/--
+Scalar inequality used in Lemma `lem:wide-strip-obtuse-triple` from
+`doc/chapters/nmax_two_obstructions.tex`.
+-/
+lemma wideStrip_one_sub_sq_le_mul_sqrt
+    {w : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1) :
+    1 - w ^ 2 ≤ w * Real.sqrt (1 - w ^ 2) := by
+  have hw0 : 0 ≤ w := le_of_lt (wideStrip_width_pos hw)
+  have hhalf : (1 : ℝ) / 2 ≤ w ^ 2 := half_le_sq_of_inv_sqrt_two_le hw
+  have hz : 0 ≤ 1 - w ^ 2 := one_sub_sq_nonneg_of_width_lt_one hw0 hw1
+  have hright_nonneg : 0 ≤ w * Real.sqrt (1 - w ^ 2) :=
+    mul_nonneg hw0 (Real.sqrt_nonneg _)
+  have hsquares :
+      (1 - w ^ 2) ^ 2 ≤ (w * Real.sqrt (1 - w ^ 2)) ^ 2 := by
+    have hsqrt_sq : (Real.sqrt (1 - w ^ 2)) ^ 2 = 1 - w ^ 2 :=
+      Real.sq_sqrt hz
+    nlinarith
+  exact (sq_le_sq₀ hz hright_nonneg).1 hsquares
+
+/--
+Scalar inequality used in the same-sign case of Lemma
+`lem:wide-strip-obtuse-triple`.
+-/
+lemma wideStrip_inv_le_width_add_sqrt
+    {w : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1) :
+    1 / w ≤ w + Real.sqrt (1 - w ^ 2) := by
+  have hwpos : 0 < w := wideStrip_width_pos hw
+  have hkey : 1 - w ^ 2 ≤ w * Real.sqrt (1 - w ^ 2) :=
+    wideStrip_one_sub_sq_le_mul_sqrt hw hw1
+  rw [div_le_iff₀ hwpos]
+  nlinarith
+
+/--
+Endpoint inequality used in the opposite-horizontal-side case of Lemma
+`lem:wide-strip-obtuse-triple`.
+-/
+lemma wideStrip_inv_le_one_add_sqrt
+    {w : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1) :
+    1 / w ≤ 1 + Real.sqrt (1 - w ^ 2) := by
+  have hmain : 1 / w ≤ w + Real.sqrt (1 - w ^ 2) :=
+    wideStrip_inv_le_width_add_sqrt hw hw1
+  nlinarith
+
+/--
+Scalar contradiction used in the same-vertical-side case of Lemma
+`lem:wide-strip-obtuse-triple`.
+-/
+lemma wideStrip_sameVerticalSide_scalar_contradiction
+    {a b P Q w : ℝ}
+    (ha0 : 0 ≤ a) (hb0 : 0 ≤ b) (hP0 : 0 ≤ P) (hQ0 : 0 ≤ Q)
+    (habw : a + b ≤ w) (hw1 : w < 1)
+    (hPdist : 1 ≤ a ^ 2 + P ^ 2)
+    (hQdist : 1 ≤ b ^ 2 + Q ^ 2)
+    (hPQ : P * Q ≤ a * b) :
+    False := by
+  have hab_nonneg : 0 ≤ a + b := by linarith
+  have hab_lt_one : a + b < 1 := by linarith
+  have hsum_sq_lt : (a + b) ^ 2 < (1 : ℝ) ^ 2 :=
+    (sq_lt_sq₀ hab_nonneg (by norm_num)).2 hab_lt_one
+  have hsumsq_lt : a ^ 2 + b ^ 2 < 1 := by
+    have hab_prod_nonneg : 0 ≤ 2 * a * b := by positivity
+    nlinarith
+  have hPa : 1 - a ^ 2 ≤ P ^ 2 := by nlinarith
+  have hQb : 1 - b ^ 2 ≤ Q ^ 2 := by nlinarith
+  have hPa_nonneg : 0 ≤ 1 - a ^ 2 := by nlinarith
+  have hQb_nonneg : 0 ≤ 1 - b ^ 2 := by nlinarith
+  have hprod_lower : (1 - a ^ 2) * (1 - b ^ 2) ≤ P ^ 2 * Q ^ 2 :=
+    mul_le_mul hPa hQb hQb_nonneg (sq_nonneg P)
+  have hPQ_nonneg : 0 ≤ P * Q := mul_nonneg hP0 hQ0
+  have hab_nonneg' : 0 ≤ a * b := mul_nonneg ha0 hb0
+  have hprod_upper : P ^ 2 * Q ^ 2 ≤ a ^ 2 * b ^ 2 := by
+    have hsq : (P * Q) ^ 2 ≤ (a * b) ^ 2 :=
+      (sq_le_sq₀ hPQ_nonneg hab_nonneg').2 hPQ
+    nlinarith
+  nlinarith
 
 private lemma dotAt_nonneg_of_sqDistance_bounds
     {p q r : Point}

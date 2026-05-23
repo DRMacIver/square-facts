@@ -45,7 +45,8 @@ See `TODO.md` for current follow-up tasks and verification commands.
   rectangles, the coordinate non-obtuse criterion, and the checked reduction of
   the `1 x s`, area-diameter, and diagonal-sensitive obstructions to the
   quoted center-area lemma.  It also contains checked scalar inequalities used
-  by the short-offset and offset square chord lemmas.
+  by the short-offset and offset square chord lemmas, plus coordinate span and
+  scalar ingredients for the wide-strip obtuse-triple obstruction.
 - `SquareFacts/Sharpness.lean` contains the checked integer-grid sharpness
   construction: the centers lie in the rectangle, the open interiors of the
   axis-parallel unit squares are pairwise disjoint, and the cardinality is
@@ -394,6 +395,11 @@ SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_
 SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea
 SquareFacts.ElementaryObstructions.shortOffsetSquareChord_algebra
 SquareFacts.ElementaryObstructions.offsetSquareChord_algebra
+SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle
+SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle
+SquareFacts.ElementaryObstructions.wideStrip_inv_le_width_add_sqrt
+SquareFacts.ElementaryObstructions.wideStrip_inv_le_one_add_sqrt
+SquareFacts.ElementaryObstructions.wideStrip_sameVerticalSide_scalar_contradiction
 ```
 
 ## Continuation notes
@@ -411,5 +417,7 @@ reuse.
    elementary coordinate estimates and the reduction of the `1 x s` obstruction
    and the area-diameter and diagonal-sensitive obstructions to the center-area
    input are checked.  The scalar inequalities used by the first two chord
-   lemmas are checked, while the full chord-geometry statements and the quoted
-   center-area lemma remain TeX-only.
+   lemmas are checked, and the first coordinate/scalar ingredients for the
+   wide-strip obtuse-triple lemma are checked.  The full chord-geometry
+   statements, the full wide-strip point lemma, and the quoted center-area
+   lemma remain TeX-only.
