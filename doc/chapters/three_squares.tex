@@ -255,6 +255,118 @@ Hence
 Combining the two cases gives the stated lower bound.
 \end{proof}
 
+\begin{lemma}[Rounded exclusion neighbourhood]
+\label{lem:rounded-exclusion-neighbourhood}
+Let \(Q\) be a unit square centered at \(O\), and let
+\[
+  K=Q+B(0,1/2)
+\]
+be the Minkowski sum of \(Q\) with the closed disk of radius \(1/2\).  If
+another unit square \(Q'\), with arbitrary orientation, is interior-disjoint
+from \(Q\), then the center of \(Q'\) does not lie in the interior of \(K\).
+\end{lemma}
+
+\begin{proof}
+Write \(h_Q(u)\) for the support radius of \(Q\) in the unit direction \(u\).
+The support radius of \(K\) is \(h_Q(u)+1/2\).  If the center \(P\) of \(Q'\)
+lay in the interior of \(K\), then, for every unit direction \(u\),
+\[
+  |(P-O)\cdot u| < h_Q(u)+1/2.
+\]
+Every unit square has support radius at least \(1/2\) in every direction, so
+\[
+  |(P-O)\cdot u| < h_Q(u)+h_{Q'}(u)
+\]
+for every \(u\).  Thus no line can strictly separate \(Q\) and \(Q'\),
+contradicting interior-disjointness.
+\end{proof}
+
+\begin{lemma}[Vertical chord of a rounded square]
+\label{lem:rounded-square-vertical-chord}
+Let \(Q\) be any unit square centered at the origin, and put
+\[
+  K=Q+B(0,1/2).
+\]
+For \(0\leq x\leq1/\sqrt2\), the vertical line \(X=x\) cuts \(K\) in an
+interval of length at least
+\[
+  \nu(x)=\min\{2,\,2\sqrt2-2x\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Rotate the square so that its side directions make angles
+\(\theta\) and \(\theta+\pi/2\) with the horizontal, where
+\(0\leq\theta\leq\pi/4\).  Put \(c=\cos\theta\) and \(s=\sin\theta\).
+The boundary of \(K\) consists of the four sides of \(Q\), shifted outward by
+distance \(1/2\), together with four circular arcs of radius \(1/2\) around
+the vertices of \(Q\).  Hence the two endpoints of the vertical section are
+obtained from one of three elementary active-boundary cases: two shifted
+sides, a shifted side and a rounded vertex, or two rounded vertices.
+
+Substituting the four side equations
+\[
+  |\alpha|\leq1/2,\qquad |\beta|\leq1/2,\qquad
+  (X,Y)=\alpha(c,s)+\beta(-s,c)
+\]
+and the four radius-\(1/2\) vertex circles gives the following lower bounds
+for the section length in the three cases:
+\[
+  2,\qquad
+  2\sqrt2-2x,\qquad
+  2\sqrt2-2x.
+\]
+The side-side case is the active minimum for \(0\leq x\leq\sqrt2-1\), while
+the rounded-vertex cases are the active minimum for
+\(\sqrt2-1\leq x\leq1/\sqrt2\).  Equality occurs for an axis-parallel square
+in the first range and for a square rotated by \(45^\circ\) in the second
+range.  This gives the asserted lower bound.
+\end{proof}
+
+\begin{proposition}[Same-side three-square obstruction]
+\label{prop:same-side-three-square-obstruction}
+Let \(0\leq w\leq1/\sqrt2\).  Suppose three interior-disjoint unit squares
+have centers in a \(w\times h\) rectangle, and suppose that, after replacing
+the rectangle by the axis-aligned bounding box of the three centers, two
+centers lie at the two ends of one side of length \(h\), while the third center
+lies on the opposite side.  Then
+\[
+  h\geq \min\{2,\,2\sqrt2-2w\}.
+\]
+In particular, if \(h<2\) and \(h+2w<2\sqrt2\), this same-side edge
+configuration cannot occur.
+\end{proposition}
+
+\begin{proof}
+Place the two same-side centers at \(A=(0,0)\) and \(C=(0,h)\), and place the
+third center at \(B=(x,y)\), where \(0\leq x\leq w\) and \(0\leq y\leq h\).
+Let \(Q_B\) be the square centered at \(B\), and let
+\[
+  K_B=Q_B+B(0,1/2).
+\]
+By Lemma~\ref{lem:rounded-exclusion-neighbourhood}, neither \(A\) nor \(C\)
+can lie in the interior of \(K_B\).
+
+Intersect \(K_B\) with the vertical line through \(A\) and \(C\).  In
+coordinates centered at \(B\), this is a vertical line at horizontal distance
+\(x\).  By Lemma~\ref{lem:rounded-square-vertical-chord}, the intersection is
+an interval of length at least
+\[
+  \nu(x)=\min\{2,\,2\sqrt2-2x\}.
+\]
+This interval contains the point \((0,y)\).  Indeed, in coordinates centered
+at \(B\), the horizontal support radius of \(Q_B\) is at least \(1/2\), while
+\(x\leq w\leq1/\sqrt2\), so the horizontal distance from \((-x,0)\) to
+\(Q_B\) is at most \(1/\sqrt2-1/2<1/2\).  Hence \((0,y)\in K_B\).
+Since \(A\) and \(C\) lie on opposite sides of this point and are not in the
+interior of \(K_B\), their vertical separation must be at least \(\nu(x)\).
+Therefore
+\[
+  h\geq\nu(x)\geq\nu(w)=\min\{2,\,2\sqrt2-2w\},
+\]
+because \(\nu\) is nonincreasing.
+\end{proof}
+
 \begin{theorem}[Small-area chord obstruction]\label{thm:small-area-chord-three}
 Let
 \[
