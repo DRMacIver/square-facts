@@ -21,8 +21,9 @@ for one rectangle and one target cardinality:
   contain any mutually unit-separated center choices.
 
 UNSAT is a rigorous obstruction relative to the trusted atlas bounds and the
-solver result, but this first tool does not emit an independently checkable SAT
-proof log.
+solver result.  With ``--proof-dir`` it can also emit the final CNF together
+with a JSONL clause-provenance trace, and ``--cadical-proof`` can run a
+standalone CaDiCaL proof pass on that final CNF.
 """
 
 from __future__ import annotations
@@ -33,6 +34,7 @@ import hashlib
 import json
 import math
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -191,6 +193,237 @@ class CornerSatCheck:
     assignment: tuple[CornerAssignment, ...] = ()
     local_search: dict[str, object] | None = None
     message: str = ""
+
+
+class NullClauseGroup:
+    def __enter__(self) -> None:
+        return None
+
+    def __exit__(self, exc_type: object, exc: object, traceback: object) -> None:
+        return None
+
+
+class ClauseGroup:
+    def __init__(
+        self,
+        recorder: "ProofRecorder",
+        kind: str,
+        payload: dict[str, object] | None,
+    ) -> None:
+        self.recorder = recorder
+        self.kind = kind
+        self.payload = payload
+
+    def __enter__(self) -> int:
+        return self.recorder.begin_group(self.kind, self.payload)
+
+    def __exit__(self, exc_type: object, exc: object, traceback: object) -> None:
+        self.recorder.end_group()
+        return None
+
+
+class ProofRecorder:
+    def __init__(self, proof_dir: Path) -> None:
+        self.proof_dir = proof_dir
+        self.proof_dir.mkdir(parents=True, exist_ok=True)
+        self.body_path = self.proof_dir / "final.cnf.body"
+        self.cnf_path = self.proof_dir / "final.cnf"
+        self.clause_trace_path = self.proof_dir / "clauses.jsonl"
+        self.events_path = self.proof_dir / "events.jsonl"
+        self.cells_path = self.proof_dir / "cells.json"
+        self.summary_path = self.proof_dir / "summary.json"
+        self.body_file = self.body_path.open("w")
+        self.clause_trace_file = self.clause_trace_path.open("w")
+        self.events_file = self.events_path.open("w")
+        self.clause_count = 0
+        self.max_var = 0
+        self.group_count = 0
+        self.group_stack: list[dict[str, object]] = []
+        self.iteration = 0
+        self.finalized = False
+
+    def write_jsonl(self, file: object, payload: dict[str, object]) -> None:
+        json.dump(payload, file, sort_keys=True)
+        file.write("\n")
+
+    def event(self, kind: str, payload: dict[str, object] | None = None) -> None:
+        self.write_jsonl(
+            self.events_file,
+            {
+                "event": kind,
+                "iteration": self.iteration,
+                "payload": payload or {},
+            },
+        )
+
+    def write_problem(
+        self,
+        *,
+        a: str,
+        b: str,
+        n: int,
+        grid: str,
+        denominator: int,
+        cells: list[Cell],
+        columns: int,
+        rows: int,
+    ) -> None:
+        with self.cells_path.open("w") as file:
+            json.dump(
+                {
+                    "a": a,
+                    "b": b,
+                    "n": n,
+                    "grid": grid,
+                    "denominator": denominator,
+                    "columns": columns,
+                    "rows": rows,
+                    "cells": [
+                        {
+                            "var": index,
+                            "ix": cell.ix,
+                            "iy": cell.iy,
+                            "x_interval": [
+                                str(Fraction(cell.left, denominator)),
+                                str(Fraction(cell.right, denominator)),
+                            ],
+                            "y_interval": [
+                                str(Fraction(cell.bottom, denominator)),
+                                str(Fraction(cell.top, denominator)),
+                            ],
+                        }
+                        for index, cell in enumerate(cells, start=1)
+                    ],
+                },
+                file,
+                indent=2,
+                sort_keys=True,
+            )
+            file.write("\n")
+
+    def begin_group(
+        self, kind: str, payload: dict[str, object] | None = None
+    ) -> int:
+        self.group_count += 1
+        group = {
+            "id": self.group_count,
+            "kind": kind,
+            "iteration": self.iteration,
+            "start_clause_count": self.clause_count,
+        }
+        self.group_stack.append(group)
+        self.event(
+            "clause_group",
+            {
+                "id": self.group_count,
+                "kind": kind,
+                **(payload or {}),
+            },
+        )
+        return self.group_count
+
+    def end_group(self) -> None:
+        group = self.group_stack.pop()
+        start_clause_count = int(group["start_clause_count"])
+        self.event(
+            "clause_group_end",
+            {
+                "id": group["id"],
+                "kind": group["kind"],
+                "clauses": self.clause_count - start_clause_count,
+                "first_clause_id": (
+                    start_clause_count + 1
+                    if self.clause_count > start_clause_count
+                    else None
+                ),
+                "last_clause_id": (
+                    self.clause_count
+                    if self.clause_count > start_clause_count
+                    else None
+                ),
+            },
+        )
+
+    def add_clause(self, clause: Sequence[int]) -> None:
+        self.clause_count += 1
+        if clause:
+            self.max_var = max(self.max_var, max(abs(literal) for literal in clause))
+        self.body_file.write(" ".join(str(literal) for literal in clause))
+        self.body_file.write(" 0\n")
+        group = self.group_stack[-1] if self.group_stack else None
+        self.write_jsonl(
+            self.clause_trace_file,
+            {
+                "id": self.clause_count,
+                "iteration": self.iteration,
+                "group": group["id"] if group is not None else None,
+                "kind": group["kind"] if group is not None else "unclassified",
+                "literals": list(clause),
+            },
+        )
+
+    def start_iteration(self, iteration: int) -> None:
+        self.iteration = iteration
+        self.event("iteration_start", {"iteration": iteration})
+
+    def finalize(self, result: dict[str, object]) -> dict[str, object]:
+        summary = {
+            "proof_kind": "sat_cegar_proof_trace_v1",
+            "proof_dir": str(self.proof_dir),
+            "cnf": str(self.cnf_path),
+            "clauses_jsonl": str(self.clause_trace_path),
+            "events_jsonl": str(self.events_path),
+            "cells_json": str(self.cells_path),
+            "summary_json": str(self.summary_path),
+            "clause_count": self.clause_count,
+            "max_var": self.max_var,
+            "group_count": self.group_count,
+            "result_status": result.get("status"),
+            "target_upper_bound": result.get("target_upper_bound"),
+        }
+        if self.finalized:
+            return summary
+
+        self.body_file.close()
+        self.clause_trace_file.close()
+        self.events_file.close()
+        with self.cnf_path.open("w") as cnf_file:
+            cnf_file.write(f"p cnf {self.max_var} {self.clause_count}\n")
+            with self.body_path.open() as body_file:
+                shutil.copyfileobj(body_file, cnf_file)
+        with self.summary_path.open("w") as file:
+            json.dump(summary, file, indent=2, sort_keys=True)
+            file.write("\n")
+        self.finalized = True
+        return summary
+
+
+class RecordingSolver:
+    def __init__(self, solver: Solver, recorder: ProofRecorder) -> None:
+        self.solver = solver
+        self.recorder = recorder
+
+    def add_clause(self, clause: Sequence[int]) -> object:
+        result = self.solver.add_clause(clause)
+        self.recorder.add_clause(clause)
+        return result
+
+    def clause_group(
+        self, kind: str, payload: dict[str, object] | None = None
+    ) -> ClauseGroup:
+        return ClauseGroup(self.recorder, kind, payload)
+
+    def __getattr__(self, name: str) -> object:
+        return getattr(self.solver, name)
+
+
+def clause_group(
+    solver: object, kind: str, payload: dict[str, object] | None = None
+) -> object:
+    method = getattr(solver, "clause_group", None)
+    if method is None:
+        return NullClauseGroup()
+    return method(kind, payload)
 
 
 @dataclass(frozen=True)
@@ -2371,12 +2604,24 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     variables = list(range(1, variable_count + 1))
     atlas = read_atlas(args.atlas_path)
     atlas_sha256 = file_sha256(args.atlas_path)
+    recorder = ProofRecorder(args.proof_dir) if args.proof_dir is not None else None
+    if recorder is not None:
+        recorder.write_problem(
+            a=args.a,
+            b=args.b,
+            n=args.n,
+            grid=args.grid,
+            denominator=denominator,
+            cells=cells,
+            columns=columns,
+            rows=rows,
+        )
 
     full_width_index = atlas_index(a_units, denominator)
     full_height_index = atlas_index(b_units, denominator)
     full_upper = atlas.upper_bound(full_width_index, full_height_index)
-    if full_upper is not None and full_upper < args.n:
-        return {
+    if full_upper is not None and full_upper < args.n and not args.ignore_full_atlas_upper:
+        result = {
             "status": "unsat",
             "reason": "atlas_full_rectangle",
             "a": args.a,
@@ -2405,35 +2650,63 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "center_search": args.center_search,
             "atlas_path": str(args.atlas_path),
             "atlas_sha256": atlas_sha256,
+            "ignore_full_atlas_upper": args.ignore_full_atlas_upper,
             "atlas_indices": [full_width_index, full_height_index],
             "atlas_upper": full_upper,
             "elapsed_seconds": time.monotonic() - started,
         }
+        if recorder is not None:
+            result["structured_proof"] = recorder.finalize(result)
+        return result
+    if args.ignore_full_atlas_upper:
+        atlas.upper.pop((full_width_index, full_height_index), None)
+        atlas.upper.pop((full_height_index, full_width_index), None)
 
     vpool = IDPool(start_from=variable_count + 1)
-    with Solver(name=args.solver) as solver:
-        exactly_clauses = add_exactly_n(solver, vpool, variables, args.n)
-        pairwise_clauses = add_pairwise_clauses(
+    with Solver(name=args.solver, with_proof=args.pysat_proof) as raw_solver:
+        solver = RecordingSolver(raw_solver, recorder) if recorder is not None else raw_solver
+        with clause_group(
             solver,
-            cells,
-            columns,
-            rows,
-            denominator,
-            args.max_pair_clauses,
-        )
-        edge_constraints: list[str] = []
-        if args.edge_strips:
-            edge_constraints = add_edge_strip_constraints(
+            "initial_exactly_n",
+            {
+                "n": args.n,
+                "encoding": "seqcounter",
+                "variables": variable_count,
+            },
+        ):
+            exactly_clauses = add_exactly_n(solver, vpool, variables, args.n)
+        with clause_group(
+            solver,
+            "initial_pairwise_distance",
+            {
+                "max_pair_clauses": args.max_pair_clauses,
+                "threshold_squared": str(Fraction(1, 1)),
+            },
+        ):
+            pairwise_clauses = add_pairwise_clauses(
                 solver,
-                atlas,
-                args.n,
-                a_units,
-                b_units,
-                grid_units,
-                denominator,
+                cells,
                 columns,
                 rows,
+                denominator,
+                args.max_pair_clauses,
             )
+        edge_constraints: list[str] = []
+        if args.edge_strips:
+            with clause_group(solver, "initial_edge_strip", {"n": args.n}):
+                edge_constraints = add_edge_strip_constraints(
+                    solver,
+                    atlas,
+                    args.n,
+                    a_units,
+                    b_units,
+                    grid_units,
+                    denominator,
+                    columns,
+                    rows,
+                )
+            if recorder is not None:
+                recorder.event("edge_constraints", {"constraints": edge_constraints})
 
         cegar_iterations = 0
         lazy_atlas_cuts = 0
@@ -2459,6 +2732,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         status = "unknown"
         while cegar_iterations < args.max_iterations:
             cegar_iterations += 1
+            if recorder is not None:
+                recorder.start_iteration(cegar_iterations)
             if not solver.solve():
                 status = "unsat"
                 break
@@ -2469,6 +2744,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     f"internal error: exactly-N encoding selected {len(selected)} cells"
                 )
             last_model = selected
+            if recorder is not None:
+                recorder.event(
+                    "sat_model",
+                    {
+                        "selected": selected,
+                        "selected_cells": model_payload(selected, cells, denominator),
+                    },
+                )
             last_center_interval_check = None
             last_corner_sat_check = None
             last_orientation_cell_check = None
@@ -2528,6 +2811,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         args.center_search_tolerance,
                     )
                     last_center_search_result = center_search_result
+                    if recorder is not None:
+                        recorder.event(
+                            "center_search",
+                            {
+                                "selected": selected,
+                                "result": center_search_payload(center_search_result),
+                            },
+                        )
                     if (
                         center_search_result.status == "feasible"
                         and not args.corner_sat_cuts
@@ -2544,9 +2835,19 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     )
                     last_corner_sat_check = corner_sat_check
                     if corner_sat_check.status == "unsat":
-                        lazy_corner_sat_cuts += add_corner_sat_cut(
-                            solver, corner_sat_check.minimized_subset
-                        )
+                        with clause_group(
+                            solver,
+                            "lazy_corner_sat_cut",
+                            {
+                                "selected": selected,
+                                "minimized_subset": list(
+                                    corner_sat_check.minimized_subset
+                                ),
+                            },
+                        ):
+                            lazy_corner_sat_cuts += add_corner_sat_cut(
+                                solver, corner_sat_check.minimized_subset
+                            )
                         continue
                 if args.orientation_cell_cuts:
                     orientation_check = check_orientation_cell_feasibility(
@@ -2559,6 +2860,16 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         args.orientation_cell_position_branch_weight,
                     )
                     last_orientation_cell_check = orientation_check
+                    if recorder is not None:
+                        recorder.event(
+                            "orientation_cell_check",
+                            {
+                                "selected": selected,
+                                "result": orientation_cell_check_payload(
+                                    orientation_check
+                                ),
+                            },
+                        )
                     if orientation_check.status == "infeasible":
                         if args.orientation_box_cuts:
                             box_data = orientation_box_groups(
@@ -2575,21 +2886,43 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                                 )
                                 last_orientation_box_check = box_check
                                 if box_check.status == "infeasible":
-                                    lazy_orientation_box_cuts += add_orientation_box_cut(
-                                        solver, vpool, box_groups
-                                    )
+                                    with clause_group(
+                                        solver,
+                                        "lazy_orientation_box_cut",
+                                        {
+                                            "selected": selected,
+                                            "groups": box_groups,
+                                            "violation_details": orientation_cell_check_payload(
+                                                box_check
+                                            ),
+                                        },
+                                    ):
+                                        lazy_orientation_box_cuts += add_orientation_box_cut(
+                                            solver, vpool, box_groups
+                                        )
                                     continue
                                 if box_check.status == "error":
                                     status = "orientation_checker_error"
                                     break
-                        lazy_orientation_cell_cuts += add_orientation_cell_cut(
+                        with clause_group(
                             solver,
-                            selected,
-                            cells,
-                            columns,
-                            rows,
-                            args.orientation_cell_translate_cuts,
-                        )
+                            "lazy_orientation_cell_cut",
+                            {
+                                "selected": selected,
+                                "translate_cuts": args.orientation_cell_translate_cuts,
+                                "violation_details": orientation_cell_check_payload(
+                                    orientation_check
+                                ),
+                            },
+                        ):
+                            lazy_orientation_cell_cuts += add_orientation_cell_cut(
+                                solver,
+                                selected,
+                                cells,
+                                columns,
+                                rows,
+                                args.orientation_cell_translate_cuts,
+                            )
                         continue
                     if orientation_check.status == "error":
                         status = "orientation_checker_error"
@@ -2604,46 +2937,162 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     )
                     last_center_interval_check = center_check
                     if center_check.status == "infeasible":
-                        lazy_interval_center_cuts += add_center_interval_cut(
-                            solver, selected
-                        )
+                        with clause_group(
+                            solver,
+                            "lazy_interval_center_cut",
+                            {"selected": selected},
+                        ):
+                            lazy_interval_center_cuts += add_center_interval_cut(
+                                solver, selected
+                            )
                         continue
                 status = "sat"
                 break
-            lazy_atlas_cuts += add_violation_cuts(
+            with clause_group(
                 solver,
-                vpool,
-                violations,
-                cells,
-                columns,
-                args.cut_mode,
-            )
-            lazy_rotated_box_cuts += add_rotated_box_cuts(
+                "lazy_atlas_cut",
+                {
+                    "selected": selected,
+                    "cut_mode": args.cut_mode,
+                    "violations": len(violations),
+                    "violation_details": [
+                        {
+                            "subset": list(violation.subset),
+                            "width_index": violation.width_index,
+                            "height_index": violation.height_index,
+                            "upper": violation.upper,
+                            "overage": violation.overage,
+                        }
+                        for violation in violations
+                    ],
+                },
+            ):
+                lazy_atlas_cuts += add_violation_cuts(
+                    solver,
+                    vpool,
+                    violations,
+                    cells,
+                    columns,
+                    args.cut_mode,
+                )
+            with clause_group(
                 solver,
-                vpool,
-                rotated_box_violations,
-                cells,
-                args.cut_mode,
-            )
-            lazy_triple_area_cuts += add_triple_area_cuts(
+                "lazy_rotated_box_cut",
+                {
+                    "selected": selected,
+                    "cut_mode": args.cut_mode,
+                    "violations": len(rotated_box_violations),
+                    "violation_details": [
+                        {
+                            "subset": list(violation.subset),
+                            "direction": list(violation.direction),
+                            "axis_interval": [
+                                violation.axis_min,
+                                violation.axis_max,
+                            ],
+                            "perp_interval": [
+                                violation.perp_min,
+                                violation.perp_max,
+                            ],
+                            "width_index": violation.width_index,
+                            "height_index": violation.height_index,
+                            "upper": violation.upper,
+                            "overage": violation.overage,
+                        }
+                        for violation in rotated_box_violations
+                    ],
+                },
+            ):
+                lazy_rotated_box_cuts += add_rotated_box_cuts(
+                    solver,
+                    vpool,
+                    rotated_box_violations,
+                    cells,
+                    args.cut_mode,
+                )
+            with clause_group(
                 solver,
-                triple_area_violations,
-            )
-            lazy_distance_squeeze_cuts += add_distance_squeeze_cuts(
+                "lazy_triple_area_cut",
+                {
+                    "selected": selected,
+                    "violations": len(triple_area_violations),
+                    "violation_details": [
+                        {
+                            "subset": list(violation.subset),
+                            "max_area": str(
+                                Fraction(
+                                    violation.max_area_numerator,
+                                    violation.max_area_denominator,
+                                )
+                            ),
+                            "max_pair_distance_squared": [
+                                str(distance)
+                                for distance in violation.max_pair_distance_squared
+                            ],
+                        }
+                        for violation in triple_area_violations
+                    ],
+                },
+            ):
+                lazy_triple_area_cuts += add_triple_area_cuts(
+                    solver,
+                    triple_area_violations,
+                )
+            with clause_group(
                 solver,
-                distance_squeeze_violations,
-            )
-            lazy_ordered_chain_cuts += add_ordered_chain_cuts(
+                "lazy_distance_squeeze_cut",
+                {
+                    "selected": selected,
+                    "violations": len(distance_squeeze_violations),
+                    "violation_details": [
+                        {
+                            "subset": list(violation.subset),
+                            "pivot": violation.pivot,
+                            "axis": violation.axis,
+                            "lower": sqrt_bound_payload(
+                                violation.lower, denominator
+                            ),
+                            "upper": sqrt_bound_payload(
+                                violation.upper, denominator
+                            ),
+                        }
+                        for violation in distance_squeeze_violations
+                    ],
+                },
+            ):
+                lazy_distance_squeeze_cuts += add_distance_squeeze_cuts(
+                    solver,
+                    distance_squeeze_violations,
+                )
+            with clause_group(
                 solver,
-                ordered_chain_violations,
-                cells,
-                columns,
-                denominator,
-                args.ordered_chain_tolerance,
-                args.ordered_chain_batch_cuts,
-                args.ordered_chain_batch_max_clauses,
-                args.ordered_chain_batch_radius,
-            )
+                "lazy_ordered_chain_cut",
+                {
+                    "selected": selected,
+                    "violations": len(ordered_chain_violations),
+                    "batch_cuts": args.ordered_chain_batch_cuts,
+                    "violation_details": [
+                        {
+                            "subset": list(violation.subset),
+                            "required_span": violation.required_span,
+                            "available_span": violation.available_span,
+                            "excess": violation.excess,
+                        }
+                        for violation in ordered_chain_violations
+                    ],
+                },
+            ):
+                lazy_ordered_chain_cuts += add_ordered_chain_cuts(
+                    solver,
+                    ordered_chain_violations,
+                    cells,
+                    columns,
+                    denominator,
+                    args.ordered_chain_tolerance,
+                    args.ordered_chain_batch_cuts,
+                    args.ordered_chain_batch_max_clauses,
+                    args.ordered_chain_batch_radius,
+                )
         else:
             status = "iteration_limit"
 
@@ -2668,6 +3117,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "solver": args.solver,
             "atlas_path": str(args.atlas_path),
             "atlas_sha256": atlas_sha256,
+            "ignore_full_atlas_upper": args.ignore_full_atlas_upper,
             "cut_mode": args.cut_mode,
             "max_iterations": args.max_iterations,
             "max_pair_clauses": args.max_pair_clauses,
@@ -2810,6 +3260,27 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 }
                 for violation in last_ordered_chain_violations[: args.report_violations]
             ]
+        if recorder is not None:
+            proof_summary = recorder.finalize(result)
+            result["structured_proof"] = proof_summary
+            if args.pysat_proof and status == "unsat":
+                proof = raw_solver.get_proof() or []
+                pysat_proof_path = recorder.proof_dir / "pysat.drup"
+                with pysat_proof_path.open("w") as file:
+                    for line in proof:
+                        file.write(line)
+                        file.write("\n")
+                result["pysat_proof"] = {
+                    "path": str(pysat_proof_path),
+                    "lines": len(proof),
+                    "solver": args.solver,
+                }
+            if args.cadical_proof and status == "unsat":
+                result["cadical_proof"] = run_cadical_proof(
+                    args.cadical_path,
+                    recorder.cnf_path,
+                    recorder.proof_dir / "cadical.drat",
+                )
         return result
 
 
@@ -2820,6 +3291,41 @@ def write_result(path: Path, result: dict[str, object]) -> None:
         json.dump(result, file, indent=2, sort_keys=True)
         file.write("\n")
     tmp_path.replace(path)
+
+
+def run_cadical_proof(
+    cadical_path: str, cnf_path: Path, proof_path: Path
+) -> dict[str, object]:
+    proof_path.parent.mkdir(parents=True, exist_ok=True)
+    started = time.monotonic()
+    result = subprocess.run(
+        [
+            cadical_path,
+            "--binary=false",
+            "-q",
+            str(cnf_path),
+            str(proof_path),
+        ],
+        check=False,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+    )
+    output = result.stdout.strip()
+    if result.returncode != 20:
+        raise SystemExit(
+            "CaDiCaL proof pass did not return UNSAT status 20; "
+            f"return code {result.returncode}, output:\n{output}"
+        )
+    return {
+        "path": str(proof_path),
+        "format": "text_drat",
+        "cadical_path": cadical_path,
+        "returncode": result.returncode,
+        "bytes": proof_path.stat().st_size,
+        "elapsed_seconds": time.monotonic() - started,
+        "output": output,
+    }
 
 
 def slug_value(value: object) -> str:
@@ -2872,6 +3378,15 @@ def main() -> None:
     parser.add_argument("--n", required=True, type=int, help="target number of centers")
     parser.add_argument("--grid", default="0.05", help="cell side length; must be < sqrt(1/2)")
     parser.add_argument("--atlas-path", type=Path, default=Path("atlas/bounds.csv"))
+    parser.add_argument(
+        "--ignore-full-atlas-upper",
+        action="store_true",
+        help=(
+            "do not short-circuit from the current atlas upper bound for the "
+            "full target rectangle; useful when regenerating the proof that "
+            "created that atlas row"
+        ),
+    )
     parser.add_argument("--solver", default="glucose3")
     parser.add_argument("--max-iterations", type=int, default=1000)
     parser.add_argument("--max-pair-clauses", type=int, default=5_000_000)
@@ -3128,6 +3643,35 @@ def main() -> None:
     parser.add_argument("--report-violations", type=int, default=20)
     parser.add_argument("--out", type=Path)
     parser.add_argument(
+        "--proof-dir",
+        type=Path,
+        help=(
+            "write a structured proof workbench directory containing the final "
+            "CNF, clause provenance JSONL, events JSONL, and cell map"
+        ),
+    )
+    parser.add_argument(
+        "--pysat-proof",
+        action="store_true",
+        help=(
+            "ask the PySAT solver for a DRUP proof and write it under "
+            "--proof-dir when the final status is UNSAT"
+        ),
+    )
+    parser.add_argument(
+        "--cadical-proof",
+        action="store_true",
+        help=(
+            "after an UNSAT run with --proof-dir, run standalone CaDiCaL on the "
+            "final CNF and write a text DRAT proof"
+        ),
+    )
+    parser.add_argument(
+        "--cadical-path",
+        default="cadical",
+        help="standalone CaDiCaL binary used by --cadical-proof",
+    )
+    parser.add_argument(
         "--save-classified",
         action="store_true",
         help=(
@@ -3162,6 +3706,8 @@ def main() -> None:
         raise SystemExit("--ordered-chain-batch-max-clauses must be positive")
     if args.rotated_box_direction_max < 0:
         raise SystemExit("--rotated-box-direction-max must be nonnegative")
+    if (args.pysat_proof or args.cadical_proof) and args.proof_dir is None:
+        raise SystemExit("--pysat-proof and --cadical-proof require --proof-dir")
 
     result = solve(args)
     print(
