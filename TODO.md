@@ -243,6 +243,12 @@ grid as the first concrete target.
       the minimum one-sided reach of a vertical chord at offset `w/2` is just
       the inscribed-disk value `sqrt(1 - w^2) / 2`.  A hoped-for replacement
       by a uniform `1/2` reach is false for intermediate rotations.
+      However, the middle intervals can use the existing offset-square chord
+      lemma: every square in a width-`w <= 1` strip meets the middle line in a
+      chord of length at least `min(1, sqrt(2) - w)`.  The direct atlas rule
+      now uses the resulting obstruction
+      `h >= sqrt(1 - w^2) + (n - 2) min(1, sqrt(2) - w)`, which added `1994`
+      direct N upper bounds and resolved `2034` N grid cells after closure.
     - The default `make atlas-enrich` pass with `D_MAX=500` and
       `EXACT_D_MAX=500` is currently a fixed point after the small layered-row
       updates: it reports zero N/S lower or upper updates.

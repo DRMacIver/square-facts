@@ -238,6 +238,24 @@ def floor_div_sqrt(numerator: int, denominator: int) -> int:
     return value
 
 
+def less_than_sum_of_square_roots(value: int, first: int, second: int) -> bool:
+    """Return whether value < sqrt(first) + sqrt(second), exactly."""
+
+    if value < 0:
+        return True
+    if first < 0 or second < 0:
+        raise ValueError("square-root radicands must be nonnegative")
+    if first == 0:
+        return value * value < second
+    if second == 0:
+        return value * value < first
+
+    remainder = value * value - first - second
+    if remainder < 0:
+        return True
+    return remainder * remainder < 4 * first * second
+
+
 def ceil_div_sqrt_units(numerator: int, denominator: int) -> int:
     """Return ceil(numerator / sqrt(denominator)) for positive integers."""
 
@@ -1378,6 +1396,27 @@ def upper_bound(
         if chord_upper < upper:
             upper = chord_upper
             source = "middle_line_chord_strip"
+
+    if (
+        0 < short <= scale
+        and (short + scale) * (short + scale) > 2 * scale * scale
+    ):
+        # The middle-line proof still works when the middle chord length is
+        # bounded below by sqrt(2)-w rather than by 1.  To rule out n centers
+        # we check
+        #   h < sqrt(1-w^2) + (n-2)(sqrt(2)-w)
+        # exactly after multiplying by scale.
+        disk_radicand = scale * scale - short * short
+        for forbidden_count in range(2, upper + 1):
+            middle_count = forbidden_count - 2
+            if less_than_sum_of_square_roots(
+                long + middle_count * short,
+                disk_radicand,
+                2 * middle_count * middle_count * scale * scale,
+            ):
+                upper = forbidden_count - 1
+                source = "middle_line_offset_chord_strip"
+                break
 
     if include_cell_cover and upper > 5:
         cell_cover = small_cell_cover_bound(i, j, scale)

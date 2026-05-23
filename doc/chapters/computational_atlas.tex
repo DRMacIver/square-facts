@@ -197,13 +197,13 @@ also gives
     \frac{\max(a,b)}{\sqrt{1-\min(a,b)^2}}
   \right\rfloor+1.
 \]
-For very thin strips the direct-bound updater can also use the middle-line
-chord obstruction,
-Theorem~\ref{thm:middle-line-chord-strip}.  If
-\(w=\min(a,b)\leq\sqrt2-1\) and \(h=\max(a,b)\), then
+For strips of width at most \(1\), the direct-bound updater can also use the
+middle-line chord obstruction, Theorem~\ref{thm:middle-line-chord-strip}.  If
+\(w=\min(a,b)\leq1\), \(h=\max(a,b)\), \(d=\sqrt{1-w^2}\), and
+\(\lambda(w)=\min\{1,\sqrt2-w\}\), then
 \[
   \Nmax(w,h)\leq
-  \left\lfloor h-\sqrt{1-w^2}\right\rfloor+2.
+  \max\left\{1,\left\lfloor\frac{h-d}{\lambda(w)}\right\rfloor+2\right\}.
 \]
 The chord strip obstruction, Theorem~\ref{thm:chord-strip}, gives one more
 thin-strip rule.  With \(D=\sqrt{w^2+h^2}\), \(P=wh\),
