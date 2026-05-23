@@ -581,9 +581,12 @@ grid as the first concrete target.
     node cap), so broadened family checks now have a separate
     `--orientation-family-position-branch-weight` knob.  Row sweep can also
     add more than one row-family cut from the same exact survivor via
-    `--orientation-row-sweep-max-cuts-per-model`.  The next proof-mining target
-    is therefore to use those knobs to make row-family cuts stronger or
-    cheaper, or turn the observed five-center strip pattern into a hand theorem.
+    `--orientation-row-sweep-max-cuts-per-model`; its candidate order now tries
+    the top and bottom edge rows before interior rows, since the current
+    frontier survivors repeatedly expose edge-row alternatives.  The next
+    proof-mining target is therefore to use those knobs to make row-family cuts
+    stronger or cheaper, or turn the observed five-center strip pattern into a
+    hand theorem.
 
     The diagnostic script `scripts/analyze_four_zigzag_threshold.py` is still
     useful for understanding the likely closed-form threshold.  For strip

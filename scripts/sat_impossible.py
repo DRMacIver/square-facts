@@ -1649,11 +1649,13 @@ def orientation_row_sweep_group_candidates(
 
     # Edge rows tend to be the repeating SAT survivors in narrow strips.  Try
     # the top row first because the solver often enumerates the top-cell
-    # alternatives while keeping the lower chain fixed.
+    # alternatives while keeping the lower chain fixed, then try the bottom
+    # edge before spending checker budget on interior rows.
     order = sorted(
         range(len(selected_cells)),
         key=lambda index: (
-            rows - 1 - selected_cells[index].iy,
+            min(selected_cells[index].iy, rows - 1 - selected_cells[index].iy),
+            0 if selected_cells[index].iy == rows - 1 else 1,
             selected_cells[index].iy,
             selected_cells[index].ix,
         ),
