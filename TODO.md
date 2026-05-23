@@ -575,9 +575,15 @@ grid as the first concrete target.
     target, a 10-iteration smoke run used no singleton orientation cuts and
     accumulated `308` row-sweep clauses; a longer exploratory run reached
     iteration 47 with `2387` row-sweep clauses before being stopped.  This is
-    a better CEGAR shape but still not a certificate.  The next proof-mining
-    target is therefore to make these row-family cuts stronger or cheaper, or
-    turn the observed five-center strip pattern into a hand theorem.
+    a better CEGAR shape but still not a certificate.  The first broad top-row
+    family check is cheaper with position branch weight `0.5` than with `1.0`
+    (`208011` nodes versus `268201`, while weights `2` and `5` hit a 500k
+    node cap), so broadened family checks now have a separate
+    `--orientation-family-position-branch-weight` knob.  Row sweep can also
+    add more than one row-family cut from the same exact survivor via
+    `--orientation-row-sweep-max-cuts-per-model`.  The next proof-mining target
+    is therefore to use those knobs to make row-family cuts stronger or
+    cheaper, or turn the observed five-center strip pattern into a hand theorem.
 
     The diagnostic script `scripts/analyze_four_zigzag_threshold.py` is still
     useful for understanding the likely closed-form threshold.  For strip

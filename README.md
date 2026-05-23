@@ -296,7 +296,10 @@ Pass `--orientation-row-sweep-cuts` to try a narrower family cut: after an
 exact orientation-cell infeasibility, it broadens one selected cell to the
 whole horizontal grid row while keeping the other selected cells fixed, then
 adds a cardinality cut if that row-sweep family is interval-certified
-infeasible.
+infeasible.  Use `--orientation-family-position-branch-weight` to tune the
+broadened family checks separately from exact cell checks, and
+`--orientation-row-sweep-max-cuts-per-model` to allow more than one row-family
+cut from the same exact survivor.
 Pass `--orientation-box-cuts` to try a broader follow-up check that widens
 non-edge cells across their row and adds a cardinality cut when that whole
 row/edge box family is interval-certified infeasible.
