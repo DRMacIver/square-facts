@@ -666,25 +666,6 @@ def read_n_quadratic_axis_zigzag_lowers(
                     if height_estimate > max_index:
                         continue
 
-                    separated = True
-                    for first in range(len(points)):
-                        x0, y0 = points[first]
-                        for second in range(first + 1, len(points)):
-                            x1, y1 = points[second]
-                            dx = x1 - x0
-                            dy = y1 - y0
-                            if (
-                                abs(p * dx + q * dy) >= root_float - 1e-10
-                                or abs(-q * dx + p * dy) >= root_float - 1e-10
-                            ):
-                                continue
-                            separated = False
-                            break
-                        if not separated:
-                            break
-                    if not separated:
-                        continue
-
                     possible_update = False
                     for nearby_height in range(
                         max(0, height_estimate - 1),
@@ -702,6 +683,25 @@ def read_n_quadratic_axis_zigzag_lowers(
                             ):
                                 possible_update = True
                     if not possible_update:
+                        continue
+
+                    separated = True
+                    for first in range(len(points)):
+                        x0, y0 = points[first]
+                        for second in range(first + 1, len(points)):
+                            x1, y1 = points[second]
+                            dx = x1 - x0
+                            dy = y1 - y0
+                            if (
+                                abs(p * dx + q * dy) >= root_float - 1e-10
+                                or abs(-q * dx + p * dy) >= root_float - 1e-10
+                            ):
+                                continue
+                            separated = False
+                            break
+                        if not separated:
+                            break
+                    if not separated:
                         continue
 
                     height = quadratic_axis_zigzag_height(width, scale, gaps, p, q)

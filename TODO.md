@@ -207,6 +207,16 @@ grid as the first concrete target.
       every imported candidate exactly in \(\mathbb Q(\sqrt{p^2+q^2})\).  The
       first import closes the narrow cell `0.64 x 3.87`, proving
       `N_max(0.64,3.87)=6`.
+      Follow-up deterministic probes found no further immediate payoff from
+      raising the integer-direction cap to `125` or from allowing up to `12`
+      zigzag gaps at the current cap.
+    - Isolated lattice probes suggest the remaining lower-bound gaps are not
+      due to a cheap missed average-coset lattice bound: extending the average
+      formula through `D <= 10000` gave no direct lower updates, and a
+      vectorized exact-coset check for `500 < D <= 1000` also gave no updates.
+      If larger exact cosets are revisited, use a targeted/vectorized tool
+      rather than the broad `make atlas-enrich` path, which rebuilds too many
+      families for interactive exploration.
     - Optimizing the axis-aligned boundary-margin construction by choosing, at
       each corner, which incident side may use the unit collar gives no current
       improvement over the existing staggered count `2 floor(a) + 2 floor(b)`.
