@@ -1357,6 +1357,15 @@ def upper_bound(
         source = "three_square_offset_chord"
 
     if (
+        2 * short * short <= scale * scale
+        and diagonal_squared < 4 * scale * scale
+        and (long + 2 * short) * (long + 2 * short) < 8 * scale * scale
+        and upper > 2
+    ):
+        upper = 2
+        source = "narrow_three_square"
+
+    if (
         short < scale
         and long * long < 4 * (scale * scale - short * short)
         and upper > 2

@@ -132,12 +132,11 @@ grid as the first concrete target.
     `(0,y)`, `(x,0)`, `(w,h)` with `0<x<w` and `0<y<h`.  All other edge
     patterns either already put two centers at corners of the shrunken box or
     have two centers on the same side and the third on the opposite side.  The
-    latter same-side case now has a rounded-square proof in
-    `doc/chapters/three_squares.tex`: for `w <= 1/sqrt(2)`, it forces
-    `h >= min(2, 2sqrt(2)-2w)`.  A useful next
-    target is therefore to prove that every feasible staircase packing forces
-    one of the three monotone conditions above; the corresponding canonical
-    construction then gives a two-corner packing in any larger rectangle.
+    latter same-side case and the staircase/opposite-corner cases now have
+    rounded-square proofs in `doc/chapters/three_squares.tex`.  The resulting
+    narrow obstruction proves that, for `w <= 1/sqrt(2)`, `w^2+h^2 < 4` and
+    `h + 2w < 2sqrt(2)` imply `N_max(w,h) <= 2`.  This is the exact missing
+    upper-bound side for the current `2 <= N_max <= 3` atlas band.
     An opt-in Rust diagnostic, `corner-three-search`, now checks the full
     two-corner search space with interval arithmetic.  On the 132 current
     `2 <= N_max <= 3` representatives up to symmetry, a capped run with

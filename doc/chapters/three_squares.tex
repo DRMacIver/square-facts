@@ -367,6 +367,194 @@ Therefore
 because \(\nu\) is nonincreasing.
 \end{proof}
 
+\begin{lemma}[Staircase three-square obstruction]
+\label{lem:staircase-three-square-obstruction}
+Let \(0\leq w\leq1/\sqrt2\), let \(h\geq0\), and suppose
+\[
+  w^2+h^2<4.
+\]
+Suppose three interior-disjoint unit squares have centers
+\[
+  A=(0,y),\qquad B=(x,0),\qquad C=(w,h),
+\]
+where \(0\leq x\leq w\) and \(0\leq y\leq h\).  Then
+\[
+  h+2w\geq2\sqrt2.
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(t=h-y\), \(u=w-x\), \(d=\sqrt{1-w^2}\), and
+\[
+  c=|BC|=\sqrt{h^2+u^2}.
+\]
+Since \(A\) and \(C\) are centers of disjoint unit squares,
+\[
+  w^2+t^2\geq1,
+\]
+so \(t\geq d\).  Let \(\ell\) be the line through \(B\) and \(C\), and let
+\(r\) be the distance from \(A\) to \(\ell\).  The doubled area of
+\(\triangle ABC\) is
+\[
+  x(h-y)+wy=wh-ut,
+\]
+so
+\[
+  r=\frac{wh-ut}{c}\leq \frac{wh-ud}{c}.
+\]
+In particular \(r\leq wh/c\leq w\leq1/\sqrt2\).
+
+We next compare \(c+2r\) with the rectangle sides.  Define, for
+\(0\leq u\leq w\),
+\[
+  F(u)=(h+2w)\sqrt{h^2+u^2}-(h^2+u^2)-2wh+2ud .
+\]
+Then \(F(0)=0\), and
+\[
+  F'(u)=\frac{(h+2w)u}{\sqrt{h^2+u^2}}-2u+2d
+  \geq 2(d-u)\geq0,
+\]
+because \(u\leq w\leq d\).  Hence \(F(u)\geq0\), which is exactly
+\[
+  c+2\frac{wh-ud}{c}\leq h+2w.
+\]
+Thus
+\[
+  c+2r\leq h+2w. \tag{1}
+\]
+
+The perpendicular foot from \(A\) to \(\ell\) lies on the segment \(BC\).  The
+inequality at \(C\) is immediate:
+\[
+  (A-C)\cdot(B-C)=wt+hu>0.
+\]
+For the inequality at \(B\), use \(x^2+y^2\geq1\), \(x\leq w\leq1/\sqrt2\),
+and \(u\leq w\):
+\[
+  (A-B)\cdot(C-B)=hy-xu
+  \geq y^2-xu
+  \geq 1-x^2-xu
+  \geq 1-w^2\geq0.
+\]
+
+Now apply Lemma~\ref{lem:rounded-exclusion-neighbourhood} to the square
+centered at \(A\).  The centers \(B\) and \(C\) do not lie in the interior of
+the corresponding rounded neighbourhood.  Intersect that rounded
+neighbourhood with \(\ell\).  By
+Lemma~\ref{lem:rounded-square-vertical-chord}, after rotating coordinates so
+that \(\ell\) is vertical, this section has length at least
+\[
+  \nu(r)=\min\{2,\,2\sqrt2-2r\}.
+\]
+It is centered at the perpendicular foot from \(A\) to \(\ell\), and that foot
+lies between \(B\) and \(C\).  Since \(B\) and \(C\) lie outside the interior
+of the section, \(c\geq\nu(r)\).  The hypothesis \(w^2+h^2<4\) gives
+\(c<2\), so the alternative \(\nu(r)=2\) is impossible.  Therefore
+\[
+  c+2r\geq2\sqrt2. \tag{2}
+\]
+Combining (1) and (2) gives the claim.
+\end{proof}
+
+\begin{lemma}[Opposite-corner three-square obstruction]
+\label{lem:opposite-corner-three-square-obstruction}
+Let \(0\leq w\leq1/\sqrt2\), let \(h\geq0\), and suppose
+\[
+  w^2+h^2<4.
+\]
+Suppose three interior-disjoint unit squares have two centers at opposite
+corners of a \(w\times h\) rectangle and the third center inside the rectangle.
+Then
+\[
+  h+2w\geq2\sqrt2.
+\]
+\end{lemma}
+
+\begin{proof}
+Place the opposite-corner centers at \(O=(0,0)\) and \(C=(w,h)\), and let the
+third center be \(P=(x,y)\).  Put \(D=\sqrt{w^2+h^2}\).  Let \(r\) be the
+distance from \(P\) to the diagonal line \(OC\).
+
+Assume first that \(hx\geq wy\), so
+\[
+  r=\frac{hx-wy}{D}.
+\]
+Since \(O\) and \(P\) are centers of disjoint unit squares and \(x\leq w\), we
+have \(y\geq\sqrt{1-x^2}\).  The function
+\[
+  x\mapsto hx-w\sqrt{1-x^2}
+\]
+is increasing on \(0\leq x\leq w\), so
+\[
+  r\leq\frac{hw-wd}{D},
+  \qquad d=\sqrt{1-w^2}.
+\]
+Taking \(u=w\) in the calculation of
+Lemma~\ref{lem:staircase-three-square-obstruction} gives
+\[
+  D+2r\leq h+2w.
+\]
+The case \(hx<wy\) is the same after measuring from the opposite corner
+\(C\): writing \(u=w-x\) and \(t=h-y\), one uses
+\[
+  u^2+t^2\geq1,\qquad
+  r=\frac{hu-wt}{D}.
+\]
+
+The rest is identical to the final paragraph of the staircase proof.  The
+rounded neighbourhood of the square centered at \(P\) has a diagonal-line
+section of length at least \(\nu(r)\), and the two opposite-corner centers are
+outside its interior.  The center \(P\) is inside the rectangle, so the
+perpendicular foot lies on the diagonal segment \(OC\).  Since \(D<2\), this
+forces
+\[
+  D+2r\geq2\sqrt2.
+\]
+Together with \(D+2r\leq h+2w\), this gives \(h+2w\geq2\sqrt2\).
+\end{proof}
+
+\begin{theorem}[Narrow three-square obstruction]
+\label{thm:narrow-three-square-obstruction}
+Let \(0\leq w\leq1/\sqrt2\).  If
+\[
+  w^2+h^2<4
+  \qquad\text{and}\qquad
+  h+2w<2\sqrt2,
+\]
+then
+\[
+  \Nmax(w,h)\leq2.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose, towards a contradiction, that three such squares exist.  Replace the
+ambient rectangle by the axis-aligned bounding box of their centers, with side
+lengths \(w'\leq w\) and \(h'\leq h\).  It is enough to prove the contradiction
+for this smaller rectangle, since
+\[
+  (w')^2+(h')^2<4,\qquad h'+2w'<2\sqrt2,\qquad w'\leq1/\sqrt2 .
+\]
+Thus assume every side of the rectangle contains at least one center.
+
+Because \(w'<1\), the top side contains at most one center and the bottom side
+contains at most one center: two centers on the same horizontal side would be
+less than one unit apart.  If one vertical side contains centers at both of
+its endpoints, Proposition~\ref{prop:same-side-three-square-obstruction}
+contradicts \(h'+2w'<2\sqrt2\).
+
+Otherwise, if all three centers lie on the boundary, then up to reflecting the
+rectangle one of them is the upper-right corner, while the other two occupy
+the left and bottom sides.  This is exactly the staircase configuration of
+Lemma~\ref{lem:staircase-three-square-obstruction}, again contradicting
+\(h'+2w'<2\sqrt2\).
+
+The remaining possibility is that one center is in the interior.  Then the
+other two centers alone must touch all four sides of the bounding box, so they
+are opposite corners.  Lemma~\ref{lem:opposite-corner-three-square-obstruction}
+gives the same contradiction.
+\end{proof}
+
 \begin{theorem}[Small-area chord obstruction]\label{thm:small-area-chord-three}
 Let
 \[
