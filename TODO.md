@@ -116,6 +116,33 @@ grid as the first concrete target.
     dichotomy is still open.  The same endpoint-line chord method now also
     gives a reusable multi-square strip obstruction for very thin longer
     chains.
+    A possible route is a three-square corner-reduction lemma: if three
+    arbitrarily rotated unit squares have centers in an `a x b` rectangle,
+    then some three-square packing in the same rectangle has two centers at
+    rectangle corners.  The naive "move extreme centers outward" proof is not
+    sound for fixed rotations: for example two squares with angles
+    `1.516708023777145` and `0.4377268954397679`, center difference
+    `(0.14007950175301476,-1.1862573042076587)`, and moving the left center
+    outward by `0.05800619233290541` changes the separating-axis margin from
+    about `+0.0000976` to about `-0.00304`.  Thus any proof must either
+    reorient/reconstruct the packing or use a stronger multi-square invariant.
+    After shrinking to the axis-aligned center bounding box, the combinatorial
+    edge analysis reduces the nontrivial part to the one-corner staircase
+    pattern, up to symmetry:
+    `(0,y)`, `(x,0)`, `(w,h)` with `0<x<w` and `0<y<h`.  All other edge
+    patterns already put two centers at corners of the shrunken box.  A useful
+    next target is therefore to prove that every feasible staircase packing
+    forces one of the three monotone conditions above; the corresponding
+    canonical construction then gives a two-corner packing in any larger
+    rectangle.
+    An opt-in Rust diagnostic, `corner-three-search`, now checks the full
+    two-corner search space with interval arithmetic.  On the 132 current
+    `2 <= N_max <= 3` representatives up to symmetry, a capped run with
+    `--max-nodes 250000 --max-depth 65` found no witnesses, proved
+    corner-infeasibility for 96 cells, returned unknown for 31, and hit a
+    per-cell timeout for 5.  This is evidence that the corner reduction would
+    be powerful, but the checker output is not an atlas upper-bound rule until
+    the reduction lemma is proved.
 12. Improve diameter-cover upper bounds.  The current atlas only tries small
     rectangular grids of diameter-`< 1` cells; triangular, staggered, or
     adaptive covers may close additional small-rectangle cells.

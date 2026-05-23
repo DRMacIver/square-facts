@@ -236,6 +236,17 @@ also uses a vertical line-intersection pruning pass: when all selected center
 boxes lie in a strip of width at most `1`, any actual packing gives disjoint
 vertical chord intervals on the middle line, and interval bounds on those
 chords can rule out a whole angle/position box.
+There is also a targeted three-square diagnostic for the proposed two-corner
+reduction:
+
+```bash
+make corner-three-search CORNER_THREE_ARGS="--a 0.22 --b 1.98 --max-nodes 250000 --max-depth 65"
+```
+
+This exhaustively checks the cases where one center is fixed at `(0,0)` and a
+second center is fixed at one of the other rectangle corners, while the third
+center and all three rotations vary.  An infeasible result is currently only a
+diagnostic for the proposed reduction; it is not imported into the atlas.
 Pass `--orientation-cell-translate-cuts` to the SAT workbench to cut every
 uniform grid translation of an orientation-infeasible selected-cell pattern.
 Pass `--orientation-box-cuts` to try a broader follow-up check that widens
