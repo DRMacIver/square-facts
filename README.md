@@ -419,6 +419,8 @@ SquareFacts.LatticeConstructions.sideMidpointThree_openUnitSquares_construction
 SquareFacts.LatticeConstructions.alternating45Chain_openUnitSquares_construction
 SquareFacts.LatticeConstructions.alternatingAxisZigzag_openUnitSquares_construction
 SquareFacts.LatticeConstructions.layeredSquareAxisRows_openUnitSquares_construction
+SquareFacts.LatticeConstructions.sevenSquareLayeredRows_openUnitSquares_construction
+SquareFacts.LatticeConstructions.sevenSquareLayeredRows_swapped_openUnitSquares_construction
 SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction
 SquareFacts.LatticeConstructions.twoColumnOddChain_openUnitSquares_construction
 ```
@@ -443,7 +445,8 @@ reuse.
    first two chord lemmas are checked.  The construction chapter now has checked
    versions of the diagonal chain, side-midpoint three-center seed,
    alternating 45-degree chain, alternating-axis zigzag certificate,
-   layered square-axis row certificate, rectangular sheared grid, and general
-   two-column odd-chain construction.  The full chord-geometry statements, the
+   layered square-axis row certificate, the seven-square layered-row corollary
+   in both side orders, rectangular sheared grid, and general two-column
+   odd-chain construction.  The full chord-geometry statements, the remaining
    specific layered-row span corollaries, and the quoted center-area lemma
    remain TeX-only.

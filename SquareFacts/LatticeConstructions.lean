@@ -111,6 +111,18 @@ noncomputable def layeredSquareAxisRowShiftedCenter {r : ℕ} (q : Fin r → ℕ
     let p := layeredSquareAxisRowCenter q alpha c s i
     (p.1 - x0, p.2 - y0)
 
+/-- Row lengths for Corollary `cor:seven-square-layered-rows`. -/
+def sevenSquareLayeredRowsLengths : Fin 3 → ℕ
+  | 0 => 2
+  | 1 => 3
+  | 2 => 2
+
+/-- Row offsets for Corollary `cor:seven-square-layered-rows`. -/
+noncomputable def sevenSquareLayeredRowsOffsets : Fin 3 → ℝ
+  | 0 => -(1 / 2)
+  | 1 => -1
+  | 2 => -(1 / 2)
+
 private lemma one_le_abs_natCast_sub_natCast_of_ne
     {m n : ℕ} (hmn : m ≠ n) :
     (1 : ℝ) ≤ |(m : ℝ) - (n : ℝ)| := by
@@ -522,6 +534,150 @@ theorem layeredSquareAxisRows_openUnitSquares_construction
     Fintype.card (Σ j : Fin r, Fin (q j)) = ∑ j : Fin r, q j := by
   exact ⟨hmem, hcircle, layeredSquareAxisRows_pairwiseDisjoint q alpha hcircle,
     layeredSquareAxisRows_card q⟩
+
+theorem sevenSquareLayeredRowsCenter_mem_rectangle :
+    ∀ i : Σ row : Fin 3, Fin (sevenSquareLayeredRowsLengths row),
+      layeredSquareAxisRowShiftedCenter sevenSquareLayeredRowsLengths
+          sevenSquareLayeredRowsOffsets (2 / Real.sqrt 5) (1 / Real.sqrt 5)
+          (-3 / Real.sqrt 5) (-(1 / (2 * Real.sqrt 5))) i ∈
+        RectangleScore.rectangle (4 / Real.sqrt 5) (Real.sqrt 5) := by
+  intro i
+  have hsqrt_pos : 0 < Real.sqrt 5 := by positivity
+  have hsqrt_ne : Real.sqrt 5 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 5) ^ 2 = (5 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+  rcases i with ⟨j, k⟩
+  fin_cases j <;> fin_cases k
+  all_goals
+    change _ ∈ RectangleScore.rectangle (4 / Real.sqrt 5) (Real.sqrt 5)
+    simp only [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter,
+      sevenSquareLayeredRowsOffsets, RectangleScore.rectangle, Set.mem_prod,
+      Set.mem_Icc, one_div, mul_inv_rev]
+    norm_num
+    constructor <;> constructor
+    all_goals
+      try positivity
+      try
+        field_simp [hsqrt_ne]
+        nlinarith [hsqrt_sq, hsqrt_pos]
+
+/--
+Coordinate-form certificate for Corollary `cor:seven-square-layered-rows`.
+
+The centers are the row profile `(2, 3, 2)` with offsets
+`(-1/2, -1, -1/2)`, translated by the lower-left corner of their bounding box.
+-/
+theorem sevenSquareLayeredRows_openUnitSquares_construction :
+    let c : ℝ := 2 / Real.sqrt 5
+    let s : ℝ := 1 / Real.sqrt 5
+    let x0 : ℝ := -3 / Real.sqrt 5
+    let y0 : ℝ := -(1 / (2 * Real.sqrt 5))
+    (∀ i : Σ row : Fin 3, Fin (sevenSquareLayeredRowsLengths row),
+      layeredSquareAxisRowShiftedCenter sevenSquareLayeredRowsLengths
+          sevenSquareLayeredRowsOffsets c s x0 y0 i ∈
+        RectangleScore.rectangle (4 / Real.sqrt 5) (Real.sqrt 5)) ∧
+    c ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin 3, Fin (sevenSquareLayeredRowsLengths row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter sevenSquareLayeredRowsLengths
+              sevenSquareLayeredRowsOffsets c s x0 y0 i) c s)
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter sevenSquareLayeredRowsLengths
+              sevenSquareLayeredRowsOffsets c s x0 y0 j) c s)) ∧
+    Fintype.card (Σ j : Fin 3, Fin (sevenSquareLayeredRowsLengths j)) = 7 := by
+  intro c s x0 y0
+  have hsqrt_pos : 0 < Real.sqrt 5 := by positivity
+  have hsqrt_ne : Real.sqrt 5 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 5) ^ 2 = (5 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+  have hcircle : c ^ 2 + s ^ 2 = 1 := by
+    dsimp [c, s]
+    field_simp [hsqrt_ne]
+    nlinarith [hsqrt_sq]
+  have hbase :=
+    layeredSquareAxisRows_openUnitSquares_construction
+      sevenSquareLayeredRowsLengths sevenSquareLayeredRowsOffsets
+      (c := c) (s := s) (x0 := x0) (y0 := y0)
+      (W := 4 / Real.sqrt 5) (H := Real.sqrt 5) hcircle
+      sevenSquareLayeredRowsCenter_mem_rectangle
+  rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
+  refine ⟨hmem, hunit, hdisj, ?_⟩
+  rw [hcard_sum]
+  rw [Fin.sum_univ_three]
+  norm_num [sevenSquareLayeredRowsLengths]
+
+theorem sevenSquareLayeredRowsSwappedCenter_mem_rectangle :
+    ∀ i : Σ row : Fin 3, Fin (sevenSquareLayeredRowsLengths row),
+      layeredSquareAxisRowShiftedCenter sevenSquareLayeredRowsLengths
+          sevenSquareLayeredRowsOffsets (1 / Real.sqrt 5) (2 / Real.sqrt 5)
+          (-(9 / (2 * Real.sqrt 5))) (-1 / Real.sqrt 5) i ∈
+        RectangleScore.rectangle (Real.sqrt 5) (4 / Real.sqrt 5) := by
+  intro i
+  have hsqrt_pos : 0 < Real.sqrt 5 := by positivity
+  have hsqrt_ne : Real.sqrt 5 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 5) ^ 2 = (5 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+  rcases i with ⟨j, k⟩
+  fin_cases j <;> fin_cases k
+  all_goals
+    change _ ∈ RectangleScore.rectangle (Real.sqrt 5) (4 / Real.sqrt 5)
+    simp only [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter,
+      sevenSquareLayeredRowsOffsets, RectangleScore.rectangle, Set.mem_prod,
+      Set.mem_Icc, one_div]
+    norm_num
+    constructor <;> constructor
+    all_goals
+      try positivity
+      try
+        field_simp [hsqrt_ne]
+        nlinarith [hsqrt_sq, hsqrt_pos]
+
+/--
+The side-length-interchanged companion to
+`sevenSquareLayeredRows_openUnitSquares_construction`.
+-/
+theorem sevenSquareLayeredRows_swapped_openUnitSquares_construction :
+    let c : ℝ := 1 / Real.sqrt 5
+    let s : ℝ := 2 / Real.sqrt 5
+    let x0 : ℝ := -(9 / (2 * Real.sqrt 5))
+    let y0 : ℝ := -1 / Real.sqrt 5
+    (∀ i : Σ row : Fin 3, Fin (sevenSquareLayeredRowsLengths row),
+      layeredSquareAxisRowShiftedCenter sevenSquareLayeredRowsLengths
+          sevenSquareLayeredRowsOffsets c s x0 y0 i ∈
+        RectangleScore.rectangle (Real.sqrt 5) (4 / Real.sqrt 5)) ∧
+    c ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin 3, Fin (sevenSquareLayeredRowsLengths row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter sevenSquareLayeredRowsLengths
+              sevenSquareLayeredRowsOffsets c s x0 y0 i) c s)
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter sevenSquareLayeredRowsLengths
+              sevenSquareLayeredRowsOffsets c s x0 y0 j) c s)) ∧
+    Fintype.card (Σ j : Fin 3, Fin (sevenSquareLayeredRowsLengths j)) = 7 := by
+  intro c s x0 y0
+  have hsqrt_pos : 0 < Real.sqrt 5 := by positivity
+  have hsqrt_ne : Real.sqrt 5 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 5) ^ 2 = (5 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+  have hcircle : c ^ 2 + s ^ 2 = 1 := by
+    dsimp [c, s]
+    field_simp [hsqrt_ne]
+    nlinarith [hsqrt_sq]
+  have hbase :=
+    layeredSquareAxisRows_openUnitSquares_construction
+      sevenSquareLayeredRowsLengths sevenSquareLayeredRowsOffsets
+      (c := c) (s := s) (x0 := x0) (y0 := y0)
+      (W := Real.sqrt 5) (H := 4 / Real.sqrt 5) hcircle
+      sevenSquareLayeredRowsSwappedCenter_mem_rectangle
+  rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
+  refine ⟨hmem, hunit, hdisj, ?_⟩
+  rw [hcard_sum]
+  rw [Fin.sum_univ_three]
+  norm_num [sevenSquareLayeredRowsLengths]
 
 theorem alternating45Chain_card (n : ℕ) :
     Fintype.card (Fin n) = n := by
