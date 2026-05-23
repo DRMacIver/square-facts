@@ -263,6 +263,15 @@ def floor_div_narrow_three_linear_gap(short: int, long: int, scale: int) -> int:
     return low
 
 
+def below_reciprocal_plus_disk_threshold(short: int, long: int, scale: int) -> bool:
+    """Return whether long/scale < scale/short + sqrt(scale^2-short^2)/scale."""
+
+    offset = long * short - scale * scale
+    if offset < 0:
+        return True
+    return offset * offset < short * short * (scale * scale - short * short)
+
+
 def less_than_sum_of_square_roots(value: int, first: int, second: int) -> bool:
     """Return whether value < sqrt(first) + sqrt(second), exactly."""
 
@@ -1428,6 +1437,17 @@ def upper_bound(
         if strip_upper < upper:
             upper = strip_upper
             source = "ordered_center_strip"
+
+    if short < scale and 2 * short * short >= scale * scale:
+        if long * short < scale * scale and 2 < upper:
+            upper = 2
+            source = "wide_three_sheared_threshold"
+        if (
+            below_reciprocal_plus_disk_threshold(short, long, scale)
+            and 3 < upper
+        ):
+            upper = 3
+            source = "wide_four_sheared_threshold"
 
     if (scale + 2 * short) * (scale + 2 * short) <= 2 * scale * scale:
         very_narrow_upper = isqrt(diagonal_squared) // scale + 1

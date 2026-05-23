@@ -753,6 +753,48 @@ two sides.
 Apply Proposition~\ref{prop:rectangular-sheared-grid} with \(r=q=2\).
 \end{proof}
 
+\begin{corollary}[Exact four-square sheared threshold]
+\label{cor:exact-four-square-sheared-threshold}
+Let \(1/\sqrt2\leq w<1\), and put \(d=\sqrt{1-w^2}\).  If
+\[
+  h<\frac1w+d,
+\]
+then
+\[
+  \Nmax(w,h)\leq3.
+\]
+Moreover,
+\[
+  \frac1w\leq h<\frac1w+d
+  \quad\Longrightarrow\quad
+  \Nmax(w,h)=3,
+\]
+while \(h\geq1/w+d\) is enough to fit four squares.
+\end{corollary}
+
+\begin{proof}
+Suppose four interior-disjoint unit squares have centers
+\[
+  P_0,P_1,P_2,P_3
+\]
+ordered by height.  By Theorem~\ref{thm:wide-three-square-sheared-threshold},
+the first three centers have vertical span at least \(1/w\).  Also
+Lemma~\ref{lem:center-distance} gives
+\[
+  y(P_3)-y(P_2)\geq d,
+\]
+because the horizontal distance between \(P_2\) and \(P_3\) is at most \(w\).
+Therefore the total vertical span is at least \(1/w+d\), proving the upper
+bound.
+
+The exact three-square band follows from the upper bound above and the
+three-square lower construction in
+Proposition~\ref{prop:two-column-odd-chain} with \(r=1\).  The four-square
+lower bound for \(h\geq1/w+d\) is
+Corollary~\ref{prop:four-square-sheared-grid}, with the two sides
+interchanged.
+\end{proof}
+
 \section{A two-column odd chain}
 
 The rectangular sheared grid gives many even-cardinality thin-strip

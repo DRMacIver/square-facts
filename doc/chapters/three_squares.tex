@@ -637,6 +637,102 @@ Theorem~\ref{thm:narrow-three-square-obstruction}, gives
 matches the diagonal-chain lower bound.
 \end{proof}
 
+\begin{lemma}[Obtuse triples in a wide thin strip]
+\label{lem:wide-strip-obtuse-triple}
+Let \(1/\sqrt2\leq w<1\).  Suppose three points with pairwise distances at
+least \(1\) lie in a rectangle of width \(w\), and suppose their triangle is
+right or obtuse.  Then their vertical span is at least \(1/w\).
+\end{lemma}
+
+\begin{proof}
+Let the right or obtuse angle occur at \(B\), and write the other two points
+relative to \(B\) as
+\[
+  u=(\alpha,p),\qquad v=(\beta,q),
+\]
+so that \(u\cdot v\leq0\), \(|u|\geq1\), and \(|v|\geq1\).
+
+First \(p\) and \(q\) cannot have the same sign.  If they did, then
+\(\alpha\) and \(\beta\) would have opposite signs.  Put
+\(a=|\alpha|\), \(b=|\beta|\).  Since the horizontal span is at most \(w\),
+we have \(a+b\leq w<1\).  But \(|u|,|v|\geq1\) and \(u\cdot v\leq0\) give
+\[
+  \sqrt{1-a^2}\sqrt{1-b^2}\leq |p|\,|q|\leq ab,
+\]
+and hence \(a^2+b^2\geq1\), contradicting \(a+b<1\).
+
+Thus the two points lie on opposite vertical sides of \(B\).  Put
+\[
+  a=|\alpha|,\qquad b=|\beta|,\qquad P=|p|,\qquad Q=|q|.
+\]
+The vertical span is at least \(P+Q\).
+
+If \(\alpha\) and \(\beta\) have opposite signs, then \(a+b\leq w\), and
+\[
+  P+Q\geq \sqrt{1-a^2}+\sqrt{1-b^2}
+       \geq 1+\sqrt{1-w^2}
+       \geq \frac1w.
+\]
+The middle inequality is the endpoint minimum of a concave function on
+\(a+b\leq w\), and the last inequality follows from \(w\geq1/\sqrt2\).
+
+It remains to consider the case where \(\alpha\) and \(\beta\) have the same
+sign.  Then \(u\cdot v\leq0\) gives \(PQ\geq ab\), while
+\[
+  P^2+a^2\geq1,\qquad Q^2+b^2\geq1.
+\]
+If \(a^2+b^2\leq1\), then
+\[
+  P+Q\geq\sqrt{1-a^2}+\sqrt{1-b^2}.
+\]
+The right-hand side is minimized on
+\(0\leq a,b\leq w\), \(a^2+b^2\leq1\), by taking one of \(a,b\) equal to
+\(w\) and the other equal to \(d=\sqrt{1-w^2}\).  Hence
+\[
+  P+Q\geq w+d.
+\]
+If \(a^2+b^2\geq1\), then
+\[
+  (P+Q)^2\geq 2-a^2-b^2+2ab=2-(a-b)^2.
+\]
+Since \(a,b\leq w\) and \(a^2+b^2\geq1\), the smaller of \(a,b\) is at least
+\(d\), so \(|a-b|\leq w-d\).  Thus again
+\[
+  P+Q\geq \sqrt{2-(w-d)^2}=w+d.
+\]
+Finally \(w+d\geq1/w\) for \(w\geq1/\sqrt2\), so this case also gives the
+required bound.
+Thus every case gives vertical span at least \(1/w\).
+\end{proof}
+
+\begin{theorem}[Wide three-square sheared threshold]
+\label{thm:wide-three-square-sheared-threshold}
+Let \(1/\sqrt2\leq w<1\).  If \(h<1/w\), then
+\[
+  \Nmax(w,h)\leq2.
+\]
+Consequently, for \(1/w\leq h\), three squares are possible.
+\end{theorem}
+
+\begin{proof}
+Suppose, towards a contradiction, that three interior-disjoint unit squares
+have centers in a \(w\times h\) rectangle with \(h<1/w\).  Their pairwise
+center distances are at least \(1\).  If their center triangle were right or
+obtuse, Lemma~\ref{lem:wide-strip-obtuse-triple} would force its vertical span
+to be at least \(1/w\), contrary to \(h<1/w\).  Hence the center triangle is
+non-obtuse.
+
+Lemma~\ref{lem:center-area} now gives center-triangle area at least \(1/2\).
+On the other hand, Lemma~\ref{lem:triangle-rectangle} bounds the same area by
+\[
+  \frac{wh}{2}<\frac12,
+\]
+a contradiction.  This proves the upper bound.
+
+For the final assertion, Proposition~\ref{prop:two-column-odd-chain} with
+\(r=1\) gives three squares whenever \(h\geq1/w\).
+\end{proof}
+
 \begin{theorem}[Small-area chord obstruction]\label{thm:small-area-chord-three}
 Let
 \[

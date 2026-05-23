@@ -154,14 +154,18 @@ grid as the first concrete target.
    The elementary axis-chain counterpart is also recorded as
    `cor:exact-axis-chain-band`, giving exact values on
    `n-1 <= h < n sqrt(1-w^2)`.
-   In the smaller `a < 1`, `b <= 2` range, a targeted SAT certificate now proves
-   `N_max(0.93,1.44)=3`: `sat/certificates/0p93x1p44-n4-grid0p03.json` rules
-   out four centers on a `0.03` center grid using atlas, rotated-box,
-   triple-area, and orientation-cell cuts.  After symmetry, the still-unresolved
-   cells in this range are
+   The `0.93 x 1.44` SAT certificate mined the missing wider-strip pattern:
+   Theorem `thm:wide-three-square-sheared-threshold` proves that, for
+   `1/sqrt(2) <= w < 1`, three squares already need height at least `1/w`.
+   Combining this with one more ordered center gap gives Corollary
+   `cor:exact-four-square-sheared-threshold`: four squares need height at least
+   `1/w + sqrt(1-w^2)`, exactly matching the four-square sheared-grid
+   construction.  The direct atlas sources `wide_three_sheared_threshold` and
+   `wide_four_sheared_threshold` should close the remaining
+   `a < 1`, `b <= 2` rows that were previously represented by
    `0.76 x 1.96`, `0.77 x 1.93`, `0.81 x 1.82`, `0.82 x 1.79`,
    `0.83 x 1.76`, `0.85 x 1.70`, `0.87 x 1.64`, `0.88 x 1.61`, and
-   `0.91 x 1.51`, all with `3 <= N_max <= 4`.
+   `0.91 x 1.51`.
 10. Generalize the new area-diameter obstruction for three squares.  The
     current rules prove `N_max(a,b) <= 2` from `ab < 1` plus
     `a^2 + b^2 < 2`, and from the sharper diagonal-sensitive area condition;
@@ -174,12 +178,14 @@ grid as the first concrete target.
     three-square target is to prove that, for `0 <= w <= 1`, three squares
     require at least one of `h^2 + w^2 >= 4`, `h + 2w >= 2sqrt(2)`, or
     `wh >= 1`, matching the existing straight-chain, side-midpoint, and
-    sheared-L constructions on their natural ranges.  The small-area and
-    offset chord obstructions prove the very small-area part of this picture
-    and resolve the old `0.15 x 1.99` and `0.21 x 1.98` gaps, but the full
-    dichotomy is still open.  The same endpoint-line chord method now also
-    gives a reusable multi-square strip obstruction for very thin longer
-    chains.
+    sheared-L constructions on their natural ranges.  The wide sheared-L side
+    is now proved by Theorem `thm:wide-three-square-sheared-threshold` for
+    `w >= 1/sqrt(2)`, while the small-area and offset chord obstructions prove
+    the very small-area part and resolve the old `0.15 x 1.99` and
+    `0.21 x 1.98` gaps.  The remaining open part of this broad dichotomy is
+    the transition between those regimes.  The same endpoint-line chord method
+    now also gives a reusable multi-square strip obstruction for very thin
+    longer chains.
     A possible route is a three-square corner-reduction lemma: if three
     arbitrarily rotated unit squares have centers in an `a x b` rectangle,
     then some three-square packing in the same rectangle has two centers at
