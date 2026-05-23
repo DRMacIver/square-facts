@@ -440,6 +440,22 @@ grid as the first concrete target.
     `sqrt(1-w^2)+2(sqrt(2)-w)` and the best alternating-axis lower threshold.
     After importing these certificates, the next smallest-height unresolved
     `a < 1` row is `0.55 x 2.57`.
+    Continuing the same sweep resolves ten more four-square frontier rows:
+    `0.55 x 2.57`, `0.55 x 2.58`, `0.54 x 2.60`, `0.54 x 2.61`,
+    `0.53 x 2.62`, `0.53 x 2.63`, `0.53 x 2.64`, `0.52 x 2.65`,
+    `0.52 x 2.66`, and `0.51 x 2.67`.  The next target,
+    `0.52 x 2.67`, is different: the same `0.05`-grid CEGAR run still returns
+    SAT after 32 iterations, 23 orientation-cell cuts, 20836 ordered-chain
+    cuts, and 16352 atlas cuts.  The saved survivor
+    `sat/survivors/0p52x2p67-n4-grid0p05.json` is the alternating edge pattern
+    with selected cells near `(0,0)`, `(0.5,0.85)`, `(0,1.8)`, and
+    `(0.5,2.65)`.  A larger standalone interval check did not return quickly
+    and was stopped; a generic 30-second construction search without a
+    center-search SAT seed found only a poor overlap candidate.  The existing
+    quadratic alternating-axis zigzag importer adds no new row here, though
+    nearby `0.52 x 2.68` is already outside the current frontier.  This makes
+    `0.52 x 2.67` the next concrete place to mine a sharper orientation
+    compatibility lemma or produce a tighter search seed.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT
