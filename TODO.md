@@ -32,7 +32,9 @@ short-offset and offset square chord lemmas are checked; the chord-geometry
 statements themselves are not yet formalized.  Lean also checks Lemma
 `lem:wide-strip-obtuse-triple` in coordinate form and the upper-bound reduction
 in Theorem `thm:wide-three-square-sheared-threshold`, again with
-`lem:center-area` represented as an explicit hypothesis.
+`lem:center-area` represented as an explicit hypothesis.  The `r = 1`
+two-column construction used for the construction half of that theorem is
+checked as an explicit three-square configuration.
 
 ## Checked Ingredients
 
@@ -99,6 +101,10 @@ in Theorem `thm:wide-three-square-sheared-threshold`, again with
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_wide_strip_of_centerArea`:
   checked upper-bound reduction of Theorem
   `thm:wide-three-square-sheared-threshold` to the quoted center-area input.
+- `SquareFacts.ElementaryObstructions.wideStrip_three_openUnitSquares_construction`:
+  checked the explicit `r = 1` case of Proposition
+  `prop:two-column-odd-chain`, giving the construction half of Theorem
+  `thm:wide-three-square-sheared-threshold`.
 - `SquareFacts.Sharpness`: integer-grid sharpness construction.
 
 ## Follow-Up Tasks
@@ -115,9 +121,10 @@ in Theorem `thm:wide-three-square-sheared-threshold`, again with
    `lem:center-area`; the first three-center obstruction and the area-diameter
    and diagonal-sensitive obstructions, plus the upper-bound half of the
    wide-strip sheared threshold, are already checked conditionally on that
-   input.  The next chord target is to encode line sections of a rotated square
-   and connect them to the checked scalar chord inequalities.  The construction
-   half of `thm:wide-three-square-sheared-threshold` is still TeX-only.
+   input.  The `r = 1` construction half of the wide-strip threshold is also
+   checked.  The next chord target is to encode line sections of a rotated
+   square and connect them to the checked scalar chord inequalities.  The
+   general two-column odd-chain construction remains TeX-only.
 
 ## Computational Atlas Tasks
 

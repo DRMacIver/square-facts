@@ -408,6 +408,7 @@ SquareFacts.ElementaryObstructions.wideStrip_sameHorizontalSide_scalar
 SquareFacts.ElementaryObstructions.wideStrip_relative_obtuse_verticalSpan
 SquareFacts.ElementaryObstructions.wideStrip_obtuse_triangle_verticalSpan
 SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_wide_strip_of_centerArea
+SquareFacts.ElementaryObstructions.wideStrip_three_openUnitSquares_construction
 ```
 
 ## Continuation notes
@@ -424,7 +425,9 @@ reuse.
 3. Continue formalizing `doc/chapters/nmax_two_obstructions.tex`; the
    elementary coordinate estimates and the reduction of the `1 x s` obstruction
    and the area-diameter, diagonal-sensitive, and wide-strip sheared-threshold
-   upper obstructions to the center-area input are checked.  The scalar
-   inequalities used by the first two chord lemmas are checked.  The full
-   chord-geometry statements, the construction half of the wide-strip sheared
-   threshold, and the quoted center-area lemma remain TeX-only.
+   upper obstructions to the center-area input are checked.  The `r = 1`
+   two-column construction used for the construction half of the wide-strip
+   sheared threshold is also checked.  The scalar inequalities used by the
+   first two chord lemmas are checked.  The full chord-geometry statements, the
+   general two-column odd-chain construction, and the quoted center-area lemma
+   remain TeX-only.

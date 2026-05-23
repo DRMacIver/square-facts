@@ -1441,6 +1441,171 @@ theorem no_three_openUnitSquare_centers_in_wide_strip_of_centerArea
       verticalSpan3_le_rectangle hA hB hC
     linarith
 
+private lemma disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    {p q : Point} {c s : ℝ}
+    (hsep : 1 ≤ |(q.1 - p.1) * c + (q.2 - p.2) * s|) :
+    Disjoint (openUnitSquare p c s) (openUnitSquare q c s) := by
+  rw [Set.disjoint_left]
+  intro z hz_p hz_q
+  rcases (by simpa [openUnitSquare] using hz_p) with ⟨hx_p, _hy_p⟩
+  rcases (by simpa [openUnitSquare] using hz_q) with ⟨hx_q, _hy_q⟩
+  set xp : ℝ := (z.1 - p.1) * c + (z.2 - p.2) * s with hxp_def
+  set xq : ℝ := (z.1 - q.1) * c + (z.2 - q.2) * s with hxq_def
+  have hx_p' : |xp| < (1 : ℝ) / 2 := by
+    simpa [hxp_def] using hx_p
+  have hx_q' : |xq| < (1 : ℝ) / 2 := by
+    simpa [hxq_def] using hx_q
+  have hcoord :
+      (q.1 - p.1) * c + (q.2 - p.2) * s = xp - xq := by
+    rw [hxp_def, hxq_def]
+    ring
+  have htri : |xp - xq| ≤ |xp| + |xq| := by
+    simpa [sub_eq_add_neg, abs_neg] using abs_add_le xp (-xq)
+  have hlt : |(q.1 - p.1) * c + (q.2 - p.2) * s| < 1 := by
+    calc
+      |(q.1 - p.1) * c + (q.2 - p.2) * s|
+          = |xp - xq| := by rw [hcoord]
+      _ ≤ |xp| + |xq| := htri
+      _ < (1 : ℝ) / 2 + (1 : ℝ) / 2 := add_lt_add hx_p' hx_q'
+      _ = 1 := by norm_num
+  exact not_lt_of_ge hsep hlt
+
+private lemma disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+    {p q : Point} {c s : ℝ}
+    (hsep : 1 ≤ |-(q.1 - p.1) * s + (q.2 - p.2) * c|) :
+    Disjoint (openUnitSquare p c s) (openUnitSquare q c s) := by
+  rw [Set.disjoint_left]
+  intro z hz_p hz_q
+  rcases (by simpa [openUnitSquare] using hz_p) with ⟨_hx_p, hy_p⟩
+  rcases (by simpa [openUnitSquare] using hz_q) with ⟨_hx_q, hy_q⟩
+  set yp : ℝ := -(z.1 - p.1) * s + (z.2 - p.2) * c with hyp_def
+  set yq : ℝ := -(z.1 - q.1) * s + (z.2 - q.2) * c with hyq_def
+  have hy_p' : |yp| < (1 : ℝ) / 2 := by
+    rw [hyp_def]
+    have harg :
+        -(z.1 - p.1) * s + (z.2 - p.2) * c =
+          (p.1 - z.1) * s + (z.2 - p.2) * c := by
+      ring
+    rw [harg]
+    simpa [one_div] using hy_p
+  have hy_q' : |yq| < (1 : ℝ) / 2 := by
+    rw [hyq_def]
+    have harg :
+        -(z.1 - q.1) * s + (z.2 - q.2) * c =
+          (q.1 - z.1) * s + (z.2 - q.2) * c := by
+      ring
+    rw [harg]
+    simpa [one_div] using hy_q
+  have hcoord :
+      -(q.1 - p.1) * s + (q.2 - p.2) * c = yp - yq := by
+    rw [hyp_def, hyq_def]
+    ring
+  have htri : |yp - yq| ≤ |yp| + |yq| := by
+    simpa [sub_eq_add_neg, abs_neg] using abs_add_le yp (-yq)
+  have hlt : |-(q.1 - p.1) * s + (q.2 - p.2) * c| < 1 := by
+    calc
+      |-(q.1 - p.1) * s + (q.2 - p.2) * c|
+          = |yp - yq| := by rw [hcoord]
+      _ ≤ |yp| + |yq| := htri
+      _ < (1 : ℝ) / 2 + (1 : ℝ) / 2 := add_lt_add hy_p' hy_q'
+      _ = 1 := by norm_num
+  exact not_lt_of_ge hsep hlt
+
+/--
+The `r = 1` case of Proposition `prop:two-column-odd-chain`, used for the
+construction half of Theorem `thm:wide-three-square-sheared-threshold`.
+
+The three centers are `(0, 0)`, `(0, 1 / w)`, and
+`(w, sqrt (1 - w ^ 2))`; all three squares use the common side direction
+`(w, sqrt (1 - w ^ 2))`.
+-/
+theorem wideStrip_three_openUnitSquares_construction
+    {w h : ℝ} (hw0 : 0 < w) (hw1 : w ≤ 1) (hh : 1 / w ≤ h) :
+    let s : ℝ := Real.sqrt (1 - w ^ 2)
+    (((0, 0) : Point) ∈ RectangleScore.rectangle w h) ∧
+    (((0, 1 / w) : Point) ∈ RectangleScore.rectangle w h) ∧
+    (((w, s) : Point) ∈ RectangleScore.rectangle w h) ∧
+    w ^ 2 + s ^ 2 = 1 ∧
+    Disjoint (openUnitSquare ((0, 0) : Point) w s)
+      (openUnitSquare ((0, 1 / w) : Point) w s) ∧
+    Disjoint (openUnitSquare ((0, 0) : Point) w s)
+      (openUnitSquare ((w, s) : Point) w s) ∧
+    Disjoint (openUnitSquare ((0, 1 / w) : Point) w s)
+      (openUnitSquare ((w, s) : Point) w s) := by
+  intro s
+  have hne : w ≠ 0 := ne_of_gt hw0
+  have hw_nonneg : 0 ≤ w := le_of_lt hw0
+  have hh_nonneg : 0 ≤ h := by
+    have hinv_pos : 0 < 1 / w := one_div_pos.mpr hw0
+    linarith
+  have hrad : 0 ≤ 1 - w ^ 2 := by
+    have hsq : w ^ 2 ≤ (1 : ℝ) ^ 2 :=
+      (sq_le_sq₀ hw_nonneg (by norm_num)).2 hw1
+    nlinarith
+  have hs_def : s = Real.sqrt (1 - w ^ 2) := rfl
+  have hs_nonneg : 0 ≤ s := by
+    rw [hs_def]
+    positivity
+  have hcircle : w ^ 2 + s ^ 2 = 1 := by
+    rw [hs_def, Real.sq_sqrt hrad]
+    ring
+  have hinv_ge_one : 1 ≤ 1 / w := by
+    rw [le_div_iff₀ hw0]
+    nlinarith
+  have hs_le_one : s ≤ 1 := by
+    rw [hs_def, Real.sqrt_le_left (by norm_num : (0 : ℝ) ≤ 1)]
+    nlinarith [sq_nonneg w]
+  have hs_le_h : s ≤ h := by
+    linarith
+  have hL0 : ((0, 0) : Point) ∈ RectangleScore.rectangle w h := by
+    change (0 : ℝ) ∈ Set.Icc (0 : ℝ) w ∧ (0 : ℝ) ∈ Set.Icc (0 : ℝ) h
+    exact ⟨⟨by norm_num, hw_nonneg⟩, ⟨by norm_num, hh_nonneg⟩⟩
+  have hL1 : ((0, 1 / w) : Point) ∈ RectangleScore.rectangle w h := by
+    change (0 : ℝ) ∈ Set.Icc (0 : ℝ) w ∧ (1 / w : ℝ) ∈ Set.Icc (0 : ℝ) h
+    exact ⟨⟨by norm_num, hw_nonneg⟩, ⟨le_of_lt (one_div_pos.mpr hw0), hh⟩⟩
+  have hR0 : ((w, s) : Point) ∈ RectangleScore.rectangle w h := by
+    change w ∈ Set.Icc (0 : ℝ) w ∧ s ∈ Set.Icc (0 : ℝ) h
+    exact ⟨⟨hw_nonneg, le_rfl⟩, ⟨hs_nonneg, hs_le_h⟩⟩
+  have hsep_L0_L1 :
+      1 ≤ |-(((0, 1 / w) : Point).1 - ((0, 0) : Point).1) * s
+          + (((0, 1 / w) : Point).2 - ((0, 0) : Point).2) * w| := by
+    have hcalc :
+        -(((0, 1 / w) : Point).1 - ((0, 0) : Point).1) * s
+            + (((0, 1 / w) : Point).2 - ((0, 0) : Point).2) * w = 1 := by
+      dsimp
+      field_simp [hne]
+      ring
+    rw [hcalc, abs_one]
+  have hsep_L0_R0 :
+      1 ≤ |(((w, s) : Point).1 - ((0, 0) : Point).1) * w
+          + (((w, s) : Point).2 - ((0, 0) : Point).2) * s| := by
+    have hcalc :
+        (((w, s) : Point).1 - ((0, 0) : Point).1) * w
+            + (((w, s) : Point).2 - ((0, 0) : Point).2) * s = 1 := by
+      dsimp
+      nlinarith
+    rw [hcalc, abs_one]
+  have hsep_L1_R0 :
+      1 ≤ |-(((w, s) : Point).1 - ((0, 1 / w) : Point).1) * s
+          + (((w, s) : Point).2 - ((0, 1 / w) : Point).2) * w| := by
+    have hcalc :
+        -(((w, s) : Point).1 - ((0, 1 / w) : Point).1) * s
+            + (((w, s) : Point).2 - ((0, 1 / w) : Point).2) * w = -1 := by
+      dsimp
+      field_simp [hne]
+      ring
+    rw [hcalc, abs_neg, abs_one]
+  exact ⟨hL0, hL1, hR0, hcircle,
+    disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+      (p := ((0, 0) : Point)) (q := ((0, 1 / w) : Point))
+      (c := w) (s := s) hsep_L0_L1,
+    disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+      (p := ((0, 0) : Point)) (q := ((w, s) : Point))
+      (c := w) (s := s) hsep_L0_R0,
+    disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+      (p := ((0, 1 / w) : Point)) (q := ((w, s) : Point))
+      (c := w) (s := s) hsep_L1_R0⟩
+
 end ElementaryObstructions
 
 end SquareFacts
