@@ -171,7 +171,7 @@ grid as the first concrete target.
       profiles with small primitive directions are currently dominated by the
       committed lower-bound sources.  A small set of non-centered rational
       offsets did help: `make atlas-n-layered-rows` imports the profiles
-      recorded in Corollary `rational-offset-layered-rows`, improving 814
+      recorded in Corollary `rational-offset-layered-rows`, improving 8,482
       lower bounds after monotone propagation.  Broader profile
       mining should stay targeted; unbounded LP/profile sweeps get expensive
       quickly and need careful exactification before atlas import.

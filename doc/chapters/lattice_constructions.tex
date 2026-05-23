@@ -558,8 +558,30 @@ squares.
 
 \begin{corollary}[Rational-offset layered rows]
 \label{cor:rational-offset-layered-rows}
-The following lower bounds hold, together with the bounds obtained by
-interchanging the two side lengths:
+Let \(m\geq3\), \(r\geq3\), and let \(p,q\) be coprime integers with
+\(p\geq1\) and \(0\leq q\leq p\).  Put
+\[
+  u=\frac{(p,q)}{\sqrt{p^2+q^2}},
+  \qquad
+  v=\frac{(-q,p)}{\sqrt{p^2+q^2}}.
+\]
+Take row lengths
+\[
+  (q_0,\ldots,q_{r-1})=(2,\underbrace{m,\ldots,m}_{r-2\text{ rows}},2),
+\]
+and offsets
+\[
+  \alpha_0=0,\qquad
+  \alpha_j=\frac{jq}{p}-(m-2)\quad(1\leq j<r).
+\]
+Let \(W,H\) be the coordinate spans of the resulting centers
+\((\alpha_j+k)u+jv\).  Then
+\[
+  \Nmax(W,H)\geq (r-2)m+4,
+\]
+with the same bound after interchanging \(W\) and \(H\).
+
+In particular, the following low-threshold examples hold:
 \begingroup
 \scriptsize
 \[
@@ -602,17 +624,12 @@ interchanging the two side lengths:
 \end{corollary}
 
 \begin{proof}
-In each row of the table, put
-\[
-  u=\frac{(p,q)}{\sqrt D},\qquad v=\frac{(-q,p)}{\sqrt D},
-  \qquad D=p^2+q^2,
-\]
-where \((p,q)\) is the displayed vector \(u\sqrt D\).  Use
-Proposition~\ref{prop:layered-square-axis-rows} with the listed row lengths
-and offsets.  The number of centers is the sum of the row lengths, and direct
-evaluation of the endpoint coordinates \((\alpha_j+k)u+jv\) gives the
-displayed bounding side lengths \(W,H\).  The proposition then gives the
-claimed lower bound.
+The general statement is exactly
+Proposition~\ref{prop:layered-square-axis-rows} with these row lengths,
+offsets, and square-axis directions.  The number of centers is
+\((r-2)m+4\).  The displayed examples are obtained by substituting the listed
+values of \(p,q,m,r\) and directly evaluating the endpoint coordinates
+\((\alpha_j+k)u+jv\).
 \end{proof}
 
 \begin{corollary}[Four-square sheared grid]

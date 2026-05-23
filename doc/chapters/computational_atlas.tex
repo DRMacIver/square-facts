@@ -399,12 +399,14 @@ gap is rounded upward to \(\lceil100\sqrt2\rceil=142\).  The script performs a
 small max-plus convolution along rows and columns of the current \(\Nmax\)
 lower table, iterating until this construction adds no further lower bounds.
 
-The target `make atlas-n-layered-rows` imports the explicit rational-offset
-instances listed in Corollary~\ref{cor:rational-offset-layered-rows}.  The
-script evaluates the finite endpoint coordinates using integer arithmetic in
-the appropriate quadratic field and rounds each bounding side upward to the
-atlas grid before the ordinary closure pass spreads the resulting witnesses by
-symmetry and monotonicity.
+The target `make atlas-n-layered-rows` imports rational-offset instances of
+the end-capped family in Corollary~\ref{cor:rational-offset-layered-rows}.  The
+current updater enumerates \(3\leq m\leq7\), \(3\leq r\leq8\), and primitive
+directions \(0\leq q\leq p\leq12\), ignoring profiles with more than \(36\)
+centers.  It evaluates the finite endpoint coordinates using integer
+arithmetic in the appropriate quadratic field and rounds each bounding side
+upward to the atlas grid before the ordinary closure pass spreads the
+resulting witnesses by symmetry and monotonicity.
 
 \section{Certified witnesses and subset boxes}
 

@@ -12,10 +12,11 @@ from __future__ import annotations
 
 import csv
 import json
+from collections.abc import Iterable
 from dataclasses import dataclass
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from functools import cache
-from math import isqrt
+from math import gcd, isqrt
 from pathlib import Path
 
 import numpy as np
@@ -147,6 +148,12 @@ LAYERED_ROW_CONSTRUCTIONS = (
         (0, -8, -6, -4),
     ),
 )
+LAYERED_ROW_FAMILY_INTERIOR_MIN = 3
+LAYERED_ROW_FAMILY_INTERIOR_MAX = 7
+LAYERED_ROW_FAMILY_ROWS_MIN = 3
+LAYERED_ROW_FAMILY_ROWS_MAX = 8
+LAYERED_ROW_FAMILY_DIRECTION_MAX = 12
+LAYERED_ROW_FAMILY_MAX_COUNT = 36
 ROTATED_WITNESS_DIRECTIONS = (
     (1, 20),
     (1, 10),
@@ -257,6 +264,40 @@ def layered_row_threshold(
     return sum(construction.lengths), width, height
 
 
+def generated_layered_row_constructions() -> Iterable[LayeredRowConstruction]:
+    """Generate exact end-capped layered-row profiles with rational offsets."""
+
+    for interior_length in range(
+        LAYERED_ROW_FAMILY_INTERIOR_MIN, LAYERED_ROW_FAMILY_INTERIOR_MAX + 1
+    ):
+        offset_shift = interior_length - 2
+        for rows in range(LAYERED_ROW_FAMILY_ROWS_MIN, LAYERED_ROW_FAMILY_ROWS_MAX + 1):
+            lengths = (2,) + (interior_length,) * (rows - 2) + (2,)
+            if sum(lengths) > LAYERED_ROW_FAMILY_MAX_COUNT:
+                continue
+            for p in range(1, LAYERED_ROW_FAMILY_DIRECTION_MAX + 1):
+                for q in range(p + 1):
+                    if q == 0 and p != 1:
+                        continue
+                    if gcd(p, q) != 1:
+                        continue
+                    offsets = (0,) + tuple(
+                        row * q - offset_shift * p for row in range(1, rows)
+                    )
+                    norm_square = p * p + q * q
+                    yield LayeredRowConstruction(
+                        (
+                            "layered_end2:"
+                            f"m={interior_length},rows={rows},D={norm_square},"
+                            f"w=({p},{q})"
+                        ),
+                        lengths,
+                        (p, q),
+                        p,
+                        offsets,
+                    )
+
+
 def read_n_layered_row_lowers(
     config: BoundSourceConfig,
     existing: dict[tuple[int, int], AtlasRow],
@@ -264,7 +305,11 @@ def read_n_layered_row_lowers(
     """Import explicit rational-offset layered-row lower bounds."""
 
     updates: dict[tuple[int, int], tuple[int, str]] = {}
-    for construction in LAYERED_ROW_CONSTRUCTIONS:
+    constructions = (
+        *LAYERED_ROW_CONSTRUCTIONS,
+        *tuple(generated_layered_row_constructions()),
+    )
+    for construction in constructions:
         count, width, height = layered_row_threshold(construction, config.scale)
         if width > config.max_index or height > config.max_index:
             continue
