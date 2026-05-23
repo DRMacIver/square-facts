@@ -244,6 +244,26 @@ Thus \(h<\tau_m\) gives the direct upper bound
 \[
   \Nmax(w,h)\leq m-1.
 \]
+The four-square strip certifier gives a complementary interval-certified direct
+source in the transition range just below the alternating-axis zigzag lower
+construction.  The proof orders four centers by height.  For each adjacent
+pair, the separating-axis theorem gives one of four possible side-axis
+inequalities; after the three branch choices are fixed, the resulting lower
+bound for the total vertical span is affine in the four \(x\)-coordinates, so
+it is enough to check the \(16\) side vertices.  The remaining four orientation
+variables are checked by interval branch-and-bound.  The binary
+\texttt{certify-four-strip} certifies the following maximal grid rows:
+\[
+\begin{array}{c|ccccccccccc}
+w & .42&.43&.44&.45&.46&.47&.48&.49&.50&.51&.52\\
+\hline
+h & 2.96&2.93&2.90&2.87&2.84&2.81&2.78&2.75&2.72&2.70&2.67 .
+\end{array}
+\]
+Thus every grid rectangle with width at most one of the displayed \(w\)'s and
+height at most the corresponding \(h\) has \(\Nmax\leq3\).  The direct updater
+records these as \texttt{four\_strip\_interval} sources and then lets ordinary
+atlas monotonicity propagate them.
 The chord strip obstruction, Theorem~\ref{thm:chord-strip}, gives one more
 thin-strip rule.  With \(D=\sqrt{w^2+h^2}\), \(P=wh\),
 \(d=\sqrt{1-w^2}\), and an integer \(m\geq2\),

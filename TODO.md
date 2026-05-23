@@ -496,54 +496,38 @@ grid as the first concrete target.
     interval-certified broad cuts rather than a closed-form theorem, but they
     make the mined LRLR/RLRL obstruction reusable in the CEGAR loop.
 
-    The natural candidate general theorem is a four-square alternating-axis
-    threshold for the wider narrow-strip regime.  For strip width `w`, write
-    `c=cos(theta)`, `s=sin(theta)`,
+    The four-square frontier proof has now been generalized beyond the two SAT
+    cells.  The new Rust binary `certify-four-strip` proves `N_max(w,h) <= 3`
+    directly for four centers in a width-`w` strip, without assuming the
+    SAT-mined alternating side pattern.  Order the four centers by height.  For
+    each adjacent pair, enumerate the four separating side axes.  Once the
+    three branch choices are fixed, the forced vertical-span lower bound is
+    affine in the four `x`-coordinates, so it is enough to check the `16`
+    side vertices; the remaining four orientation variables are certified by
+    interval branch-and-bound.  This resolves the maximal grid rows
+    `(0.42,2.96)`, `(0.43,2.93)`, `(0.44,2.90)`, `(0.45,2.87)`,
+    `(0.46,2.84)`, `(0.47,2.81)`, `(0.48,2.78)`, `(0.49,2.75)`,
+    `(0.50,2.72)`, `(0.51,2.70)`, and `(0.52,2.67)`, with monotonicity
+    covering all smaller rectangles.  The opt-in direct atlas source records
+    these as `four_strip_interval:*` rows; rerunning `make atlas-direct`
+    applied 166 direct `N` upper-bound updates and reduced the current
+    `min(a,b)<1` unresolved set from 724 entries, or 362 up to symmetry, to
+    486 entries, or 243 up to symmetry.
+
+    The diagnostic script `scripts/analyze_four_zigzag_threshold.py` is still
+    useful for understanding the likely closed-form threshold.  For strip
+    width `w`, write `c=cos(theta)`, `s=sin(theta)`,
     `A=(1-wc)/s`, and `B=(1-ws)/c`; the same-orientation alternating-axis
-    construction has four-center heights `2A+B` and `A+2B`.  Numerically, the
-    threshold
-    `T_4(w)=min_theta min(2A+B,A+2B)` gives
-    `T_4(0.52)=2.671664...`, just above the certified impossible
-    `0.52 x 2.67` cell and just below the existing construction at
-    `0.52 x 2.68`.  If one can prove that arbitrary rotations cannot beat
-    this threshold once the edge-strip and three-square cuts have forced the
-    alternating-edge regime, it would close 46 further current
-    symmetry-representative `3 <= N_max <= 4` rows with
-    `0.42 <= w <= 0.51`, in addition to explaining this certificate.  This
-    is the next proof target before treating the adjacent SAT certificates as
-    routine isolated grid-cell facts.  Direct nonlinear searches suggest that
-    the full four-center adjacent-contact threshold is actually
-    `min(sqrt(9-w^2), T_4(w))`: the diagonal branch wins around `w=0.21`,
-    while the alternating-axis branch wins for the current wider frontier
-    around `0.42 <= w <= 0.52`.  Translation cuts did not improve this cell,
-    and blind `--orientation-box-cuts` was too expensive in the first broad
-    run, so the best next implementation aid would be a targeted proof miner
-    for this alternating/diagonal threshold rather than more cell sweeping.
-    The diagnostic script `scripts/analyze_four_zigzag_threshold.py` records a
-    cleaner finite-dimensional reduction: for fixed adjacent orientations
-    \(\alpha,\beta\), let `pair_gap(dx, alpha, beta)` be the exact minimum
-    vertical displacement forced by the separating-axis theorem for two unit
-    squares with horizontal displacement `dx`.  The conjectural hand lemma is
-    that the four-angle minimum
-    `pair_gap(w,a0,a1)+pair_gap(-w,a1,a2)+pair_gap(w,a2,a3)` is attained when
-    `a0=a1=a2=a3`.  In the common-orientation case the problem reduces to the
-    explicit branches `PPR`, `PPS`, `QQR`, and `QQS`; the observed transition
-    is from the diagonal branch `PPR` to the alternating-axis branch `PPS`.
-    The same script also records an exact endpoint reduction: since `a0` and
-    `a3` occur in only one adjacent pair each, the four-angle minimization is
-    equivalent to the two-angle inequality
-    `L_+(a1)+pair_gap(-w,a1,a2)+L_+(a2)`, where
-    `L_+(beta)=min_alpha pair_gap(w,alpha,beta)`.  Numerical checks of this
-    endpoint-reduced problem again minimize at `a1=a2` on the test widths
-    `0.21`, the branch crossover, `0.42`, `0.51`, and `0.52`.  Proving this
-    two-angle common-orientation inequality is now the precise continuous
-    proof target behind the side-zigzag CEGAR cut.  The diagnostic now labels
-    the active separating-axis branches and can run `--endpoint-branch-scan`;
-    the endpoint envelope is not globally the same-orientation formula, but it
-    has only a few visible branch regimes (`left_axis` and `left_perp`, with
-    endpoint orientation sometimes equal to the middle one).  Thus the
-    remaining hand proof should be a small branch analysis of this two-angle
-    envelope, not a four-angle variational problem.
+    construction has four-center heights `2A+B` and `A+2B`.  The numerical
+    threshold `T_4(w)=min_theta min(2A+B,A+2B)` tracks the certified rows
+    closely, with the diagonal branch winning around `w=0.21` and the
+    alternating-axis branch winning around `0.42 <= w <= 0.52`.  The endpoint
+    envelope in the diagnostic is now computed by finite stationary candidates
+    rather than a black-box scalar optimizer; this exposed small nonsmooth
+    misses in the old optimizer while preserving the common-orientation
+    minimum on the tested widths.  A clean symbolic proof of the closed-form
+    threshold remains desirable, but it is no longer blocking these atlas
+    cells.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT

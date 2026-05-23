@@ -247,6 +247,18 @@ This exhaustively checks the cases where one center is fixed at `(0,0)` and a
 second center is fixed at one of the other rectangle corners, while the third
 center and all three rotations vary.  An infeasible result is currently only a
 diagnostic for the proposed reduction; it is not imported into the atlas.
+For four-square strip upper bounds, the `certify-four-strip` binary proves
+`N_max(w,h) <= 3` by ordering four centers by height, enumerating separating
+axes for consecutive pairs, reducing the x-coordinate minimization to the 16
+side vertices, and interval-checking the four orientation variables.  The
+current direct atlas source records the certified rows from `0.42 x 2.96`
+through `0.52 x 2.67` as `four_strip_interval:*` bounds:
+
+```bash
+cargo build --release --bin certify-four-strip
+target/release/certify-four-strip --width 0.42 --height 2.96 --max-nodes-per-case 1000000 --max-depth 90
+```
+
 Pass `--orientation-cell-translate-cuts` to the SAT workbench to cut every
 uniform grid translation of an orientation-infeasible selected-cell pattern.
 Pass `--orientation-box-cuts` to try a broader follow-up check that widens

@@ -162,7 +162,7 @@ class FourAngleMinimum:
     angles: tuple[float, float, float, float]
 
 
-def minimize_left_endpoint(width: float, beta: float) -> tuple[float, float]:
+def minimize_left_endpoint_numerically(width: float, beta: float) -> tuple[float, float]:
     try:
         from scipy.optimize import minimize_scalar
     except ImportError as exc:
@@ -180,10 +180,92 @@ def minimize_left_endpoint(width: float, beta: float) -> tuple[float, float]:
     return float(result.fun), float(result.x)
 
 
-def endpoint_branch(width: float, beta: float) -> tuple[float, float, str]:
-    value, alpha = minimize_left_endpoint(width, beta)
-    branch = active_pair_gap(width, alpha, beta).branch
-    return value, alpha, branch
+def minimize_left_endpoint(width: float, beta: float) -> tuple[float, float]:
+    candidate = endpoint_formula_minimum(width, beta)
+    return candidate.value, candidate.alpha
+
+
+def endpoint_branch(width: float, beta: float) -> EndpointCandidate:
+    return endpoint_formula_minimum(width, beta)
+
+
+@dataclass(frozen=True)
+class EndpointCandidate:
+    value: float
+    alpha: float
+    branch: str
+    source: str
+
+
+def endpoint_formula_candidates(width: float, beta: float) -> list[EndpointCandidate]:
+    """Finite endpoint candidates from the branch stationary equations.
+
+    The derivative equations simplify to elementary trig constraints.  For
+    left_axis with alpha >= beta:
+
+        cos(alpha) = 2w - cos(beta) + sin(beta).
+
+    For left_axis with alpha <= beta:
+
+        cos(alpha) = 2w - cos(beta) - sin(beta).
+
+    For left_perp with alpha <= beta:
+
+        sin(alpha) = cos(beta) - sin(beta) - 2w.
+
+    The left_perp alpha >= beta stationary equation has no solution in the
+    nonnegative strip regime.  Boundaries and the common-orientation candidate
+    complete the finite candidate set.
+    """
+
+    raw: list[tuple[float, str]] = [
+        (0.0, "boundary_0"),
+        (math.pi / 2, "boundary_pi_over_2"),
+        (beta, "same_orientation"),
+    ]
+    cos_beta = math.cos(beta)
+    sin_beta = math.sin(beta)
+    for value, source, lower, upper in (
+        (
+            2.0 * width - cos_beta + sin_beta,
+            "left_axis_alpha_ge_beta",
+            beta,
+            math.pi / 2,
+        ),
+        (
+            2.0 * width - cos_beta - sin_beta,
+            "left_axis_alpha_le_beta",
+            0.0,
+            beta,
+        ),
+    ):
+        if -1.0 <= value <= 1.0:
+            alpha = math.acos(value)
+            if lower - 1e-10 <= alpha <= upper + 1e-10:
+                raw.append((alpha, source))
+    value = cos_beta - sin_beta - 2.0 * width
+    if 0.0 <= value <= 1.0:
+        alpha = math.asin(value)
+        if alpha <= beta + 1e-10:
+            raw.append((alpha, "left_perp_alpha_le_beta"))
+
+    candidates: list[EndpointCandidate] = []
+    seen: set[tuple[int, str]] = set()
+    for alpha, source in raw:
+        alpha = min(math.pi / 2, max(0.0, alpha))
+        key = (round(alpha / 1e-12), source)
+        if key in seen:
+            continue
+        seen.add(key)
+        active = active_pair_gap(width, alpha, beta)
+        candidates.append(
+            EndpointCandidate(active.value, alpha, active.branch, source)
+        )
+    return sorted(candidates, key=lambda candidate: candidate.value)
+
+
+def endpoint_formula_minimum(width: float, beta: float) -> EndpointCandidate:
+    return endpoint_formula_candidates(width, beta)[0]
 
 
 def endpoint_reduced_value(width: float, angles: Iterable[float]) -> float:
@@ -287,6 +369,14 @@ def main() -> None:
         action="store_true",
         help="print active L_+(beta) branch ranges from a coarse beta scan",
     )
+    parser.add_argument(
+        "--endpoint-formula-check",
+        action="store_true",
+        help=(
+            "compare finite endpoint formulas against the direct scalar "
+            "optimizer; nonzero discrepancies identify nonsmooth optimizer misses"
+        ),
+    )
     parser.add_argument("--maxiter", type=int, default=250)
     parser.add_argument("--popsize", type=int, default=18)
     args = parser.parse_args()
@@ -317,26 +407,48 @@ def main() -> None:
                 f"middle=({angles}) endpoints=({endpoints})"
             )
         if args.endpoint_branch_scan:
-            last_key: tuple[str, bool] | None = None
+            last_key: tuple[str, str, bool] | None = None
             start = 0
             for index in range(args.samples + 1):
                 beta = (math.pi / 2) * index / args.samples
-                _, alpha, branch = endpoint_branch(width, beta)
-                key = (branch, abs(alpha - beta) <= 1e-5)
+                candidate = endpoint_branch(width, beta)
+                key = (
+                    candidate.branch,
+                    candidate.source,
+                    abs(candidate.alpha - beta) <= 1e-5,
+                )
                 if last_key is None:
                     last_key = key
                     start = index
                 elif key != last_key:
                     print(
                         f"  endpoint beta-index {start}..{index - 1}: "
-                        f"branch={last_key[0]} same={last_key[1]}"
+                        f"branch={last_key[0]} source={last_key[1]} "
+                        f"same={last_key[2]}"
                     )
                     start = index
                     last_key = key
             assert last_key is not None
             print(
                 f"  endpoint beta-index {start}..{args.samples}: "
-                f"branch={last_key[0]} same={last_key[1]}"
+                f"branch={last_key[0]} source={last_key[1]} same={last_key[2]}"
+            )
+        if args.endpoint_formula_check:
+            worst_error = 0.0
+            worst_beta = 0.0
+            worst_source = ""
+            for index in range(args.samples + 1):
+                beta = (math.pi / 2) * index / args.samples
+                numeric, _ = minimize_left_endpoint_numerically(width, beta)
+                formula = endpoint_formula_minimum(width, beta)
+                error = abs(numeric - formula.value)
+                if error > worst_error:
+                    worst_error = error
+                    worst_beta = beta
+                    worst_source = formula.source
+            print(
+                f"  endpoint formula max-error={worst_error:.3g} "
+                f"at beta={worst_beta:.12f} source={worst_source}"
             )
 
 
