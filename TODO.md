@@ -32,7 +32,8 @@ short-offset and offset square chord lemmas are checked; the chord-geometry
 statements themselves are not yet formalized.  Lean also has coordinate span
 helpers and the first scalar ingredients for Lemma
 `lem:wide-strip-obtuse-triple`, including the scalar branch where the two
-horizontal offsets from the obtuse vertex have opposite signs.
+horizontal offsets from the obtuse vertex have opposite signs and the combined
+same-horizontal-side scalar branch.
 
 ## Checked Ingredients
 
@@ -88,6 +89,11 @@ horizontal offsets from the obtuse vertex have opposite signs.
   `SquareFacts.ElementaryObstructions.wideStrip_oppositeHorizontalSide_scalar`:
   checked endpoint-minimum inequality and the opposite-horizontal-side scalar
   branch in the proof of Lemma `lem:wide-strip-obtuse-triple`.
+- `SquareFacts.ElementaryObstructions.wideStrip_sameHorizontalSide_small_sq_scalar`,
+  `SquareFacts.ElementaryObstructions.wideStrip_sameHorizontalSide_large_sq_scalar`,
+  and `SquareFacts.ElementaryObstructions.wideStrip_sameHorizontalSide_scalar`:
+  checked the two subcases and combined scalar statement for the
+  same-horizontal-side branch in Lemma `lem:wide-strip-obtuse-triple`.
 - `SquareFacts.Sharpness`: integer-grid sharpness construction.
 
 ## Follow-Up Tasks
@@ -105,9 +111,8 @@ horizontal offsets from the obtuse vertex have opposite signs.
    and diagonal-sensitive obstructions are already checked conditionally on
    that input.  The next chord target is to encode line sections of a rotated
    square and connect them to the checked scalar chord inequalities.  The next
-   wide-strip target is to lift the checked scalar cases to a coordinate
-   statement about three points with bounded horizontal and vertical span, and
-   to add the remaining same-sign horizontal-offset scalar branches.
+   wide-strip target is to lift the checked scalar branches to a coordinate
+   statement about three points with bounded horizontal and vertical span.
 
 ## Computational Atlas Tasks
 
