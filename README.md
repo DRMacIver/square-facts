@@ -47,6 +47,9 @@ See `TODO.md` for current follow-up tasks and verification commands.
   quoted center-area lemma.  It also contains checked scalar inequalities used
   by the short-offset and offset square chord lemmas, plus coordinate span and
   scalar ingredients for the wide-strip obtuse-triple obstruction.
+- `SquareFacts/LatticeConstructions.lean` contains checked lower-bound
+  constructions from the lattice-construction chapter, starting with the full
+  two-column odd-chain family.
 - `SquareFacts/Sharpness.lean` contains the checked integer-grid sharpness
   construction: the centers lie in the rectangle, the open interiors of the
   axis-parallel unit squares are pairwise disjoint, and the cardinality is

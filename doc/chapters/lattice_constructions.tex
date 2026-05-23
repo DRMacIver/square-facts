@@ -1172,6 +1172,11 @@ If \(m<0\), then
 so the projection onto \(v\) has absolute value at least \(1\).  Thus every
 pair of centres is separated by at least one unit on one of the common side
 axes, and the corresponding open unit-square interiors are disjoint.
+
+The checked Lean version represents the centres by the finite index type
+\(\operatorname{Fin}(r+1)\sqcup\operatorname{Fin}(r)\), and verifies the
+rectangle containment, the common-orientation disjointness, and the cardinality
+\(2r+1\).
 \end{proof}
 
 \begin{figure}[htbp]

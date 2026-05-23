@@ -1,0 +1,327 @@
+import SquareFacts.RotatedSquare
+
+namespace SquareFacts
+
+namespace LatticeConstructions
+
+open RotatedSquare
+
+abbrev Point := RectangleScore.Point
+
+private lemma one_le_abs_natCast_sub_natCast_of_ne
+    {m n : ℕ} (hmn : m ≠ n) :
+    (1 : ℝ) ≤ |(m : ℝ) - (n : ℝ)| := by
+  rcases lt_or_gt_of_ne hmn with hlt | hgt
+  · have hsucc : m + 1 ≤ n := Nat.succ_le_iff.mpr hlt
+    have hsuccR : (m : ℝ) + 1 ≤ (n : ℝ) := by
+      exact_mod_cast hsucc
+    have hnonpos : (m : ℝ) - (n : ℝ) ≤ 0 := by linarith
+    rw [abs_of_nonpos hnonpos]
+    linarith
+  · have hsucc : n + 1 ≤ m := Nat.succ_le_iff.mpr hgt
+    have hsuccR : (n : ℝ) + 1 ≤ (m : ℝ) := by
+      exact_mod_cast hsucc
+    have hnonneg : 0 ≤ (m : ℝ) - (n : ℝ) := by linarith
+    rw [abs_of_nonneg hnonneg]
+    linarith
+
+/--
+Centers for the two-column odd-chain construction in
+Proposition `prop:two-column-odd-chain`.
+
+The left column has `r + 1` centers `(0, k / w)`, indexed by `Sum.inl`.
+The right column has `r` centers `(w, s + k / w)`, indexed by `Sum.inr`.
+-/
+noncomputable def twoColumnOddChainCenter (r : ℕ) (w s : ℝ) :
+    Fin (r + 1) ⊕ Fin r → Point
+  | Sum.inl k => (0, (k.val : ℝ) / w)
+  | Sum.inr k => (w, s + (k.val : ℝ) / w)
+
+theorem twoColumnOddChain_card (r : ℕ) :
+    Fintype.card (Fin (r + 1) ⊕ Fin r) = 2 * r + 1 := by
+  simp
+  omega
+
+theorem twoColumnOddChainCenter_mem_rectangle
+    {w h s : ℝ} {r : ℕ}
+    (hw0 : 0 < w) (hh : (r : ℝ) / w ≤ h)
+    (hs_nonneg : 0 ≤ s) (hs_le_inv : s ≤ 1 / w) :
+    ∀ i : Fin (r + 1) ⊕ Fin r,
+      twoColumnOddChainCenter r w s i ∈ RectangleScore.rectangle w h := by
+  intro i
+  have hw_nonneg : 0 ≤ w := le_of_lt hw0
+  have hne : w ≠ 0 := ne_of_gt hw0
+  have hh_nonneg : 0 ≤ h := by
+    have hdiv_nonneg : 0 ≤ (r : ℝ) / w := div_nonneg (by positivity) hw_nonneg
+    linarith
+  cases i with
+  | inl k =>
+      have hk_le_r_nat : k.val ≤ r := Nat.lt_succ_iff.mp k.isLt
+      have hk_le_r : (k.val : ℝ) ≤ (r : ℝ) := by
+        exact_mod_cast hk_le_r_nat
+      have hk_div_le : (k.val : ℝ) / w ≤ (r : ℝ) / w := by
+        exact div_le_div_of_nonneg_right hk_le_r (le_of_lt hw0)
+      have hk_div_nonneg : 0 ≤ (k.val : ℝ) / w :=
+        div_nonneg (by positivity) hw_nonneg
+      change (0 : ℝ) ∈ Set.Icc (0 : ℝ) w ∧
+        ((k.val : ℝ) / w) ∈ Set.Icc (0 : ℝ) h
+      exact ⟨⟨by norm_num, hw_nonneg⟩, ⟨hk_div_nonneg, le_trans hk_div_le hh⟩⟩
+  | inr k =>
+      have hk_succ_nat : k.val + 1 ≤ r := Nat.succ_le_iff.mpr k.isLt
+      have hk_succ : (k.val : ℝ) + 1 ≤ (r : ℝ) := by
+        exact_mod_cast hk_succ_nat
+      have hk_step_le : ((k.val : ℝ) + 1) / w ≤ (r : ℝ) / w := by
+        exact div_le_div_of_nonneg_right hk_succ (le_of_lt hw0)
+      have hheight_step : s + (k.val : ℝ) / w ≤ ((k.val : ℝ) + 1) / w := by
+        calc
+          s + (k.val : ℝ) / w ≤ 1 / w + (k.val : ℝ) / w := by linarith
+          _ = ((k.val : ℝ) + 1) / w := by ring
+      have hheight_nonneg : 0 ≤ s + (k.val : ℝ) / w := by
+        exact add_nonneg hs_nonneg (div_nonneg (by positivity) hw_nonneg)
+      change w ∈ Set.Icc (0 : ℝ) w ∧
+        (s + (k.val : ℝ) / w) ∈ Set.Icc (0 : ℝ) h
+      exact ⟨⟨hw_nonneg, le_rfl⟩,
+        ⟨hheight_nonneg, le_trans hheight_step (le_trans hk_step_le hh)⟩⟩
+
+lemma disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    {p q : Point} {c s : ℝ}
+    (hsep : 1 ≤ |(q.1 - p.1) * c + (q.2 - p.2) * s|) :
+    Disjoint (openUnitSquare p c s) (openUnitSquare q c s) := by
+  rw [Set.disjoint_left]
+  intro z hz_p hz_q
+  rcases (by simpa [openUnitSquare] using hz_p) with ⟨hx_p, _hy_p⟩
+  rcases (by simpa [openUnitSquare] using hz_q) with ⟨hx_q, _hy_q⟩
+  set xp : ℝ := (z.1 - p.1) * c + (z.2 - p.2) * s with hxp_def
+  set xq : ℝ := (z.1 - q.1) * c + (z.2 - q.2) * s with hxq_def
+  have hx_p' : |xp| < (1 : ℝ) / 2 := by
+    simpa [hxp_def] using hx_p
+  have hx_q' : |xq| < (1 : ℝ) / 2 := by
+    simpa [hxq_def] using hx_q
+  have hcoord :
+      (q.1 - p.1) * c + (q.2 - p.2) * s = xp - xq := by
+    rw [hxp_def, hxq_def]
+    ring
+  have htri : |xp - xq| ≤ |xp| + |xq| := by
+    simpa [sub_eq_add_neg, abs_neg] using abs_add_le xp (-xq)
+  have hlt : |(q.1 - p.1) * c + (q.2 - p.2) * s| < 1 := by
+    calc
+      |(q.1 - p.1) * c + (q.2 - p.2) * s|
+          = |xp - xq| := by rw [hcoord]
+      _ ≤ |xp| + |xq| := htri
+      _ < (1 : ℝ) / 2 + (1 : ℝ) / 2 := add_lt_add hx_p' hx_q'
+      _ = 1 := by norm_num
+  exact not_lt_of_ge hsep hlt
+
+lemma disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+    {p q : Point} {c s : ℝ}
+    (hsep : 1 ≤ |-(q.1 - p.1) * s + (q.2 - p.2) * c|) :
+    Disjoint (openUnitSquare p c s) (openUnitSquare q c s) := by
+  rw [Set.disjoint_left]
+  intro z hz_p hz_q
+  rcases (by simpa [openUnitSquare] using hz_p) with ⟨_hx_p, hy_p⟩
+  rcases (by simpa [openUnitSquare] using hz_q) with ⟨_hx_q, hy_q⟩
+  set yp : ℝ := -(z.1 - p.1) * s + (z.2 - p.2) * c with hyp_def
+  set yq : ℝ := -(z.1 - q.1) * s + (z.2 - q.2) * c with hyq_def
+  have hy_p' : |yp| < (1 : ℝ) / 2 := by
+    rw [hyp_def]
+    have harg :
+        -(z.1 - p.1) * s + (z.2 - p.2) * c =
+          (p.1 - z.1) * s + (z.2 - p.2) * c := by
+      ring
+    rw [harg]
+    simpa [one_div] using hy_p
+  have hy_q' : |yq| < (1 : ℝ) / 2 := by
+    rw [hyq_def]
+    have harg :
+        -(z.1 - q.1) * s + (z.2 - q.2) * c =
+          (q.1 - z.1) * s + (z.2 - q.2) * c := by
+      ring
+    rw [harg]
+    simpa [one_div] using hy_q
+  have hcoord :
+      -(q.1 - p.1) * s + (q.2 - p.2) * c = yp - yq := by
+    rw [hyp_def, hyq_def]
+    ring
+  have htri : |yp - yq| ≤ |yp| + |yq| := by
+    simpa [sub_eq_add_neg, abs_neg] using abs_add_le yp (-yq)
+  have hlt : |-(q.1 - p.1) * s + (q.2 - p.2) * c| < 1 := by
+    calc
+      |-(q.1 - p.1) * s + (q.2 - p.2) * c|
+          = |yp - yq| := by rw [hcoord]
+      _ ≤ |yp| + |yq| := htri
+      _ < (1 : ℝ) / 2 + (1 : ℝ) / 2 := add_lt_add hy_p' hy_q'
+      _ = 1 := by norm_num
+  exact not_lt_of_ge hsep hlt
+
+private lemma twoColumnOddChain_left_left_disjoint
+    {w s : ℝ} {r : ℕ} (hw0 : 0 < w)
+    {k l : Fin (r + 1)} (hkl : k ≠ l) :
+    Disjoint
+      (openUnitSquare (twoColumnOddChainCenter r w s (Sum.inl k)) w s)
+      (openUnitSquare (twoColumnOddChainCenter r w s (Sum.inl l)) w s) := by
+  have hne : w ≠ 0 := ne_of_gt hw0
+  have hvals : l.val ≠ k.val := by
+    intro h
+    exact hkl (Fin.ext h.symm)
+  apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+  have hcalc :
+      -((twoColumnOddChainCenter r w s (Sum.inl l)).1 -
+            (twoColumnOddChainCenter r w s (Sum.inl k)).1) * s
+        + ((twoColumnOddChainCenter r w s (Sum.inl l)).2 -
+            (twoColumnOddChainCenter r w s (Sum.inl k)).2) * w
+        = (l.val : ℝ) - (k.val : ℝ) := by
+    dsimp [twoColumnOddChainCenter]
+    field_simp [hne]
+    ring
+  rw [hcalc]
+  exact one_le_abs_natCast_sub_natCast_of_ne hvals
+
+private lemma twoColumnOddChain_right_right_disjoint
+    {w s : ℝ} {r : ℕ} (hw0 : 0 < w)
+    {k l : Fin r} (hkl : k ≠ l) :
+    Disjoint
+      (openUnitSquare (twoColumnOddChainCenter r w s (Sum.inr k)) w s)
+      (openUnitSquare (twoColumnOddChainCenter r w s (Sum.inr l)) w s) := by
+  have hne : w ≠ 0 := ne_of_gt hw0
+  have hvals : l.val ≠ k.val := by
+    intro h
+    exact hkl (Fin.ext h.symm)
+  apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+  have hcalc :
+      -((twoColumnOddChainCenter r w s (Sum.inr l)).1 -
+            (twoColumnOddChainCenter r w s (Sum.inr k)).1) * s
+        + ((twoColumnOddChainCenter r w s (Sum.inr l)).2 -
+            (twoColumnOddChainCenter r w s (Sum.inr k)).2) * w
+        = (l.val : ℝ) - (k.val : ℝ) := by
+    dsimp [twoColumnOddChainCenter]
+    field_simp [hne]
+    ring
+  rw [hcalc]
+  exact one_le_abs_natCast_sub_natCast_of_ne hvals
+
+private lemma twoColumnOddChain_left_right_disjoint
+    {w s : ℝ} {r : ℕ}
+    (hw0 : 0 < w) (hs_nonneg : 0 ≤ s) (hcircle : w ^ 2 + s ^ 2 = 1)
+    (k : Fin (r + 1)) (l : Fin r) :
+    Disjoint
+      (openUnitSquare (twoColumnOddChainCenter r w s (Sum.inl k)) w s)
+      (openUnitSquare (twoColumnOddChainCenter r w s (Sum.inr l)) w s) := by
+  have hne : w ≠ 0 := ne_of_gt hw0
+  by_cases hle : k.val ≤ l.val
+  · have hdiff_nonneg : 0 ≤ (l.val : ℝ) - (k.val : ℝ) := by
+      exact sub_nonneg.mpr (by exact_mod_cast hle)
+    have hterm_nonneg :
+        0 ≤ ((l.val : ℝ) - (k.val : ℝ)) * s / w := by
+      exact div_nonneg (mul_nonneg hdiff_nonneg hs_nonneg) (le_of_lt hw0)
+    apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hcalc :
+        ((twoColumnOddChainCenter r w s (Sum.inr l)).1 -
+              (twoColumnOddChainCenter r w s (Sum.inl k)).1) * w
+          + ((twoColumnOddChainCenter r w s (Sum.inr l)).2 -
+              (twoColumnOddChainCenter r w s (Sum.inl k)).2) * s
+          = 1 + ((l.val : ℝ) - (k.val : ℝ)) * s / w := by
+      calc
+        ((twoColumnOddChainCenter r w s (Sum.inr l)).1 -
+              (twoColumnOddChainCenter r w s (Sum.inl k)).1) * w
+          + ((twoColumnOddChainCenter r w s (Sum.inr l)).2 -
+              (twoColumnOddChainCenter r w s (Sum.inl k)).2) * s
+            = w ^ 2 + s ^ 2 + ((l.val : ℝ) - (k.val : ℝ)) * s / w := by
+              dsimp [twoColumnOddChainCenter]
+              field_simp [hne]
+              ring
+        _ = 1 + ((l.val : ℝ) - (k.val : ℝ)) * s / w := by rw [hcircle]
+    rw [hcalc]
+    exact le_trans (by linarith : (1 : ℝ) ≤
+      1 + ((l.val : ℝ) - (k.val : ℝ)) * s / w)
+      (le_abs_self _)
+  · have hlt : l.val < k.val := Nat.lt_of_not_ge hle
+    have hvals : l.val ≠ k.val := ne_of_lt hlt
+    apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+    have hcalc :
+        -((twoColumnOddChainCenter r w s (Sum.inr l)).1 -
+              (twoColumnOddChainCenter r w s (Sum.inl k)).1) * s
+          + ((twoColumnOddChainCenter r w s (Sum.inr l)).2 -
+              (twoColumnOddChainCenter r w s (Sum.inl k)).2) * w
+          = (l.val : ℝ) - (k.val : ℝ) := by
+      dsimp [twoColumnOddChainCenter]
+      field_simp [hne]
+      ring
+    rw [hcalc]
+    exact one_le_abs_natCast_sub_natCast_of_ne hvals
+
+theorem twoColumnOddChain_pairwiseDisjoint
+    {w s : ℝ} {r : ℕ}
+    (hw0 : 0 < w) (hs_nonneg : 0 ≤ s) (hcircle : w ^ 2 + s ^ 2 = 1) :
+    Pairwise
+      (fun i j : Fin (r + 1) ⊕ Fin r =>
+        Disjoint
+          (openUnitSquare (twoColumnOddChainCenter r w s i) w s)
+          (openUnitSquare (twoColumnOddChainCenter r w s j) w s)) := by
+  intro i j hij
+  cases i with
+  | inl k =>
+      cases j with
+      | inl l =>
+          exact twoColumnOddChain_left_left_disjoint hw0
+            (by intro hkl; exact hij (by simp [hkl]))
+      | inr l =>
+          exact twoColumnOddChain_left_right_disjoint hw0 hs_nonneg hcircle k l
+  | inr k =>
+      cases j with
+      | inl l =>
+          exact (twoColumnOddChain_left_right_disjoint hw0 hs_nonneg hcircle l k).symm
+      | inr l =>
+          exact twoColumnOddChain_right_right_disjoint hw0
+            (by intro hkl; exact hij (by simp [hkl]))
+
+/--
+Formal version of Proposition `prop:two-column-odd-chain`.
+
+For `0 < w ≤ 1` and `h ≥ r / w`, these `2r + 1` centers lie in the
+`w × h` center rectangle, all use the common side direction
+`(w, sqrt (1 - w ^ 2))`, and the corresponding open unit-square interiors are
+pairwise disjoint.
+-/
+theorem twoColumnOddChain_openUnitSquares_construction
+    {w h : ℝ} (r : ℕ) (hw0 : 0 < w) (hw1 : w ≤ 1)
+    (hh : (r : ℝ) / w ≤ h) :
+    let s : ℝ := Real.sqrt (1 - w ^ 2)
+    (∀ i : Fin (r + 1) ⊕ Fin r,
+      twoColumnOddChainCenter r w s i ∈ RectangleScore.rectangle w h) ∧
+    w ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Fin (r + 1) ⊕ Fin r =>
+        Disjoint
+          (openUnitSquare (twoColumnOddChainCenter r w s i) w s)
+          (openUnitSquare (twoColumnOddChainCenter r w s j) w s)) ∧
+    Fintype.card (Fin (r + 1) ⊕ Fin r) = 2 * r + 1 := by
+  intro s
+  have hw_nonneg : 0 ≤ w := le_of_lt hw0
+  have hrad : 0 ≤ 1 - w ^ 2 := by
+    have hsq : w ^ 2 ≤ (1 : ℝ) ^ 2 :=
+      (sq_le_sq₀ hw_nonneg (by norm_num)).2 hw1
+    nlinarith
+  have hs_def : s = Real.sqrt (1 - w ^ 2) := rfl
+  have hs_nonneg : 0 ≤ s := by
+    rw [hs_def]
+    positivity
+  have hcircle : w ^ 2 + s ^ 2 = 1 := by
+    rw [hs_def, Real.sq_sqrt hrad]
+    ring
+  have hs_le_one : s ≤ 1 := by
+    rw [hs_def, Real.sqrt_le_left (by norm_num : (0 : ℝ) ≤ 1)]
+    nlinarith [sq_nonneg w]
+  have hs_le_inv : s ≤ 1 / w := by
+    have hmul : s * w ≤ (1 : ℝ) * 1 :=
+      mul_le_mul hs_le_one hw1 hw_nonneg (by norm_num)
+    rw [le_div_iff₀ hw0]
+    nlinarith
+  exact ⟨
+    twoColumnOddChainCenter_mem_rectangle hw0 hh hs_nonneg hs_le_inv,
+    hcircle,
+    twoColumnOddChain_pairwiseDisjoint hw0 hs_nonneg hcircle,
+    twoColumnOddChain_card r⟩
+
+end LatticeConstructions
+
+end SquareFacts

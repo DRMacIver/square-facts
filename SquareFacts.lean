@@ -1,6 +1,7 @@
 import SquareFacts.Basic
 import SquareFacts.CenterBound
 import SquareFacts.ElementaryObstructions
+import SquareFacts.LatticeConstructions
 import SquareFacts.OneSquareScore
 import SquareFacts.QuadrantGeometry
 import SquareFacts.QuadrantScore

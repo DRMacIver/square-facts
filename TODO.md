@@ -34,7 +34,9 @@ statements themselves are not yet formalized.  Lean also checks Lemma
 in Theorem `thm:wide-three-square-sheared-threshold`, again with
 `lem:center-area` represented as an explicit hypothesis.  The `r = 1`
 two-column construction used for the construction half of that theorem is
-checked as an explicit three-square configuration.
+checked as an explicit three-square configuration.  In
+`doc/chapters/lattice_constructions.tex`, the full two-column odd-chain
+construction is also checked as a finite indexed family.
 
 ## Checked Ingredients
 
@@ -105,6 +107,10 @@ checked as an explicit three-square configuration.
   checked the explicit `r = 1` case of Proposition
   `prop:two-column-odd-chain`, giving the construction half of Theorem
   `thm:wide-three-square-sheared-threshold`.
+- `SquareFacts.LatticeConstructions.twoColumnOddChain_openUnitSquares_construction`:
+  checked Proposition `prop:two-column-odd-chain`, with centers indexed by
+  the sum type `Fin (r + 1)` / `Fin r`, membership in the `w x h` center
+  rectangle, pairwise disjointness, and cardinality `2 * r + 1`.
 - `SquareFacts.Sharpness`: integer-grid sharpness construction.
 
 ## Follow-Up Tasks
@@ -124,7 +130,7 @@ checked as an explicit three-square configuration.
    input.  The `r = 1` construction half of the wide-strip threshold is also
    checked.  The next chord target is to encode line sections of a rotated
    square and connect them to the checked scalar chord inequalities.  The
-   general two-column odd-chain construction remains TeX-only.
+   general two-column odd-chain construction is now checked.
 
 ## Computational Atlas Tasks
 
