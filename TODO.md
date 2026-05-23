@@ -18,9 +18,10 @@ The supporting one-square score lower bound is also checked:
 SquareFacts.RotatedSquare.centeredRectangleScoreMeasure_real_openUnitSquare_ge_one
 ```
 
-Lean formalization has also started on the later TeX obstruction chapters.  The
-center-distance lemma from `doc/chapters/nmax_two_obstructions.tex` is checked
-in squared-coordinate form.
+Lean formalization has also started on the later TeX obstruction chapters.  In
+`doc/chapters/nmax_two_obstructions.tex`, the center-distance lemma is checked
+in squared-coordinate form and the triangle-in-rectangle estimate is checked in
+explicit determinant-area form.
 
 ## Checked Ingredients
 
@@ -45,6 +46,9 @@ in squared-coordinate form.
 - `SquareFacts.ElementaryObstructions.center_sq_distance_ge_one_of_disjoint_openUnitSquare`:
   formal version of Lemma `lem:center-distance` from
   `doc/chapters/nmax_two_obstructions.tex`.
+- `SquareFacts.ElementaryObstructions.triangleArea_le_rectangle`: formal
+  determinant-area version of Lemma `lem:triangle-rectangle` from
+  `doc/chapters/nmax_two_obstructions.tex`.
 - `SquareFacts.Sharpness`: integer-grid sharpness construction.
 
 ## Follow-Up Tasks
@@ -56,9 +60,10 @@ in squared-coordinate form.
 3. Consider adding a short public API section or examples showing how to apply
    `CenterBound.card_le_of_rotated_unit_square_centers`.
 4. Continue formalizing named results in the TeX chapters.  For
-   `doc/chapters/nmax_two_obstructions.tex`, the next natural dependencies are
-   Lemma `lem:triangle-rectangle` and a precise replacement or cited assumption
-   strategy for the quoted center-area Lemma `lem:center-area`.
+   `doc/chapters/nmax_two_obstructions.tex`, the next natural dependency is a
+   precise replacement or cited assumption strategy for the quoted center-area
+   Lemma `lem:center-area`, followed by the first three-center obstruction
+   theorem that uses it.
 
 ## Computational Atlas Tasks
 

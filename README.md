@@ -38,8 +38,10 @@ See `TODO.md` for current follow-up tasks and verification commands.
   needed for arbitrary unit direction vectors.
 - `SquareFacts/CenterBound.lean` contains the checked final assembly theorem
   for finite families of rotated-square interiors.
-- `SquareFacts/ElementaryObstructions.lean` contains the checked squared
-  center-distance lemma used by the first three-center obstruction chapter.
+- `SquareFacts/ElementaryObstructions.lean` contains checked elementary
+  geometric estimates used by the first three-center obstruction chapter,
+  including the squared center-distance lemma and the determinant-area bound
+  for triangles in rectangles.
 - `SquareFacts/Sharpness.lean` contains the checked integer-grid sharpness
   construction: the centers lie in the rectangle, the open interiors of the
   axis-parallel unit squares are pairwise disjoint, and the cardinality is
@@ -378,10 +380,12 @@ checked.
 
 The elementary center-distance lemma from
 `doc/chapters/nmax_two_obstructions.tex` is also checked in squared-coordinate
+form, and the triangle-in-rectangle area estimate is checked in determinant
 form:
 
 ```lean
 SquareFacts.ElementaryObstructions.center_sq_distance_ge_one_of_disjoint_openUnitSquare
+SquareFacts.ElementaryObstructions.triangleArea_le_rectangle
 ```
 
 ## Continuation notes
@@ -396,5 +400,5 @@ reuse.
 2. Optionally shorten or refactor the long measure-decomposition proofs in
    `SquareFacts/RotatedSquare.lean`.
 3. Continue formalizing `doc/chapters/nmax_two_obstructions.tex`; the
-   center-distance lemma is checked, while the center-area lemma and
-   triangle-in-rectangle estimate remain TeX-only.
+   center-distance and triangle-in-rectangle lemmas are checked, while the
+   quoted center-area lemma remains TeX-only.

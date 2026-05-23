@@ -8,6 +8,155 @@ open RotatedSquare
 
 abbrev Point := RectangleScore.Point
 
+/-- Twice the usual Euclidean area of the triangle with vertices `p`, `q`, `r`. -/
+def twiceTriangleArea (p q r : Point) : ℝ :=
+  |(q.1 - p.1) * (r.2 - p.2) - (q.2 - p.2) * (r.1 - p.1)|
+
+/-- The usual Euclidean area of the triangle with vertices `p`, `q`, `r`. -/
+noncomputable def triangleArea (p q r : Point) : ℝ :=
+  twiceTriangleArea p q r / 2
+
+private lemma twiceTriangleArea_swap_left (p q r : Point) :
+    twiceTriangleArea q p r = twiceTriangleArea p q r := by
+  unfold twiceTriangleArea
+  have h :
+      (p.1 - q.1) * (r.2 - q.2) - (p.2 - q.2) * (r.1 - q.1)
+        = -((q.1 - p.1) * (r.2 - p.2)
+            - (q.2 - p.2) * (r.1 - p.1)) := by
+    ring
+  rw [h, abs_neg]
+
+private lemma twiceTriangleArea_swap_right (p q r : Point) :
+    twiceTriangleArea p r q = twiceTriangleArea p q r := by
+  unfold twiceTriangleArea
+  have h :
+      (r.1 - p.1) * (q.2 - p.2) - (r.2 - p.2) * (q.1 - p.1)
+        = -((q.1 - p.1) * (r.2 - p.2)
+            - (q.2 - p.2) * (r.1 - p.1)) := by
+    ring
+  rw [h, abs_neg]
+
+private lemma twiceTriangleArea_cycle (p q r : Point) :
+    twiceTriangleArea q r p = twiceTriangleArea p q r := by
+  unfold twiceTriangleArea
+  congr 1
+  ring
+
+private lemma twiceTriangleArea_le_of_x_sorted
+    {a b : ℝ} {p q r : Point}
+    (hb : 0 ≤ b)
+    (hp : p ∈ RectangleScore.rectangle a b)
+    (hq : q ∈ RectangleScore.rectangle a b)
+    (hr : r ∈ RectangleScore.rectangle a b)
+    (hpq : p.1 ≤ q.1) (hqr : q.1 ≤ r.1) :
+    twiceTriangleArea p q r ≤ a * b := by
+  rcases (by simpa [RectangleScore.rectangle] using hp) with ⟨hpx, hpy⟩
+  rcases (by simpa [RectangleScore.rectangle] using hq) with ⟨hqx, hqy⟩
+  rcases (by simpa [RectangleScore.rectangle] using hr) with ⟨hrx, hry⟩
+  have hp0x : 0 ≤ p.1 := hpx.1
+  have hp0y : 0 ≤ p.2 := hpx.2
+  have hpxa : p.1 ≤ a := hpy.1
+  have hpyb : p.2 ≤ b := hpy.2
+  have hq0x : 0 ≤ q.1 := hqx.1
+  have hq0y : 0 ≤ q.2 := hqx.2
+  have hqxa : q.1 ≤ a := hqy.1
+  have hqyb : q.2 ≤ b := hqy.2
+  have hr0x : 0 ≤ r.1 := hrx.1
+  have hr0y : 0 ≤ r.2 := hrx.2
+  have hrxa : r.1 ≤ a := hry.1
+  have hryb : r.2 ≤ b := hry.2
+  have hA : 0 ≤ q.1 - p.1 := by linarith
+  have hB : 0 ≤ r.1 - q.1 := by linarith
+  have hyrq : |r.2 - q.2| ≤ b := by
+    rw [abs_le]
+    constructor <;> linarith
+  have hypq : |p.2 - q.2| ≤ b := by
+    rw [abs_le]
+    constructor <;> linarith
+  have hwidth : r.1 - p.1 ≤ a := by
+    linarith
+  have hdet :
+      (q.1 - p.1) * (r.2 - p.2) - (q.2 - p.2) * (r.1 - p.1)
+        = (q.1 - p.1) * (r.2 - q.2) + (r.1 - q.1) * (p.2 - q.2) := by
+    ring
+  calc
+    twiceTriangleArea p q r
+        = |(q.1 - p.1) * (r.2 - q.2) + (r.1 - q.1) * (p.2 - q.2)| := by
+          rw [twiceTriangleArea, hdet]
+    _ ≤ |(q.1 - p.1) * (r.2 - q.2)|
+        + |(r.1 - q.1) * (p.2 - q.2)| := abs_add_le _ _
+    _ = (q.1 - p.1) * |r.2 - q.2| + (r.1 - q.1) * |p.2 - q.2| := by
+          rw [abs_mul, abs_mul, abs_of_nonneg hA, abs_of_nonneg hB]
+    _ ≤ (q.1 - p.1) * b + (r.1 - q.1) * b := by
+          exact add_le_add
+            (mul_le_mul_of_nonneg_left hyrq hA)
+            (mul_le_mul_of_nonneg_left hypq hB)
+    _ = (r.1 - p.1) * b := by ring
+    _ ≤ a * b := mul_le_mul_of_nonneg_right hwidth hb
+
+private lemma twiceTriangleArea_le_rectangle
+    {a b : ℝ} {p q r : Point}
+    (hb : 0 ≤ b)
+    (hp : p ∈ RectangleScore.rectangle a b)
+    (hq : q ∈ RectangleScore.rectangle a b)
+    (hr : r ∈ RectangleScore.rectangle a b) :
+    twiceTriangleArea p q r ≤ a * b := by
+  by_cases hpq : p.1 ≤ q.1
+  · by_cases hqr : q.1 ≤ r.1
+    · exact twiceTriangleArea_le_of_x_sorted hb hp hq hr hpq hqr
+    · have hrq : r.1 ≤ q.1 := le_of_not_ge hqr
+      by_cases hpr : p.1 ≤ r.1
+      · have h := twiceTriangleArea_le_of_x_sorted
+          (a := a) (b := b) (p := p) (q := r) (r := q)
+          hb hp hr hq hpr hrq
+        simpa [twiceTriangleArea_swap_right] using h
+      · have hrp : r.1 ≤ p.1 := le_of_not_ge hpr
+        have h := twiceTriangleArea_le_of_x_sorted
+          (a := a) (b := b) (p := r) (q := p) (r := q)
+          hb hr hp hq hrp hpq
+        simpa [← twiceTriangleArea_cycle] using h
+  · have hqp : q.1 ≤ p.1 := le_of_not_ge hpq
+    by_cases hpr : p.1 ≤ r.1
+    · have h := twiceTriangleArea_le_of_x_sorted
+        (a := a) (b := b) (p := q) (q := p) (r := r)
+        hb hq hp hr hqp hpr
+      simpa [twiceTriangleArea_swap_left] using h
+    · have hrp : r.1 ≤ p.1 := le_of_not_ge hpr
+      by_cases hqr : q.1 ≤ r.1
+      · have h := twiceTriangleArea_le_of_x_sorted
+          (a := a) (b := b) (p := q) (q := r) (r := p)
+          hb hq hr hp hqr hrp
+        simpa [twiceTriangleArea_cycle] using h
+      · have hrq : r.1 ≤ q.1 := le_of_not_ge hqr
+        have h := twiceTriangleArea_le_of_x_sorted
+          (a := a) (b := b) (p := r) (q := q) (r := p)
+          hb hr hq hp hrq hqp
+        have hperm : twiceTriangleArea r q p = twiceTriangleArea p q r := by
+          calc
+            twiceTriangleArea r q p = twiceTriangleArea q r p :=
+              (twiceTriangleArea_swap_left r q p).symm
+            _ = twiceTriangleArea p q r := twiceTriangleArea_cycle p q r
+        simpa [hperm] using h
+
+/--
+Formal version of Lemma `lem:triangle-rectangle` from
+`doc/chapters/nmax_two_obstructions.tex`.
+
+If the three triangle vertices lie in the `a × b` rectangle, then the explicit
+determinant area is at most `a * b / 2`.
+-/
+theorem triangleArea_le_rectangle
+    {a b : ℝ} {p q r : Point}
+    (_ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hp : p ∈ RectangleScore.rectangle a b)
+    (hq : q ∈ RectangleScore.rectangle a b)
+    (hr : r ∈ RectangleScore.rectangle a b) :
+    triangleArea p q r ≤ a * b / 2 := by
+  unfold triangleArea
+  have htwice : twiceTriangleArea p q r ≤ a * b :=
+    twiceTriangleArea_le_rectangle hb hp hq hr
+  nlinarith
+
 private lemma midpoint_mem_openUnitSquare_left
     {p q : Point} {c s : ℝ}
     (hcircle : c ^ 2 + s ^ 2 = 1)

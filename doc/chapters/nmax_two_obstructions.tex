@@ -55,6 +55,8 @@ determinant.  This affine scaling changes areas by the factor \(ab\), so it
 suffices to consider the unit square.  In a unit square, the largest triangle
 has area \(1/2\), achieved by any triangle using three vertices of the square.
 Hence the general bound is \(ab/2\).
+The checked Lean version uses the explicit determinant formula for triangle
+area and proves this bound after sorting the three horizontal coordinates.
 \end{proof}
 
 \section{Proof of the thin-rectangle theorem}
