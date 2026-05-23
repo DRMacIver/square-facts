@@ -114,37 +114,37 @@ disjoint interiors, so
 \begin{minipage}{0.46\textwidth}
 \centering
 \begin{tikzpicture}[scale=1.18, every node/.style={font=\scriptsize}]
-  \def\s{0.86}
-  \def\h{1.16}
+  \def\s{0.97}
+  \def\h{1.30}
   \fill[black!3] (0,0) rectangle (\s,\h);
   \draw[black!65, thick] (0,0) rectangle (\s,\h);
-  \coordinate (A) at (0,0);
-  \coordinate (B) at (0.84,0.57);
-  \coordinate (C) at (0.32,1.16);
-  \draw[cyan!60!black, rotate around={53:(0,0)}] (-0.5,-0.5) rectangle (0.5,0.5);
-  \draw[cyan!60!black, rotate around={53:(0.84,0.57)}] (0.34,0.07) rectangle (1.34,1.07);
-  \draw[cyan!60!black, rotate around={53:(0.32,1.16)}] (-0.18,0.66) rectangle (0.82,1.66);
+  \coordinate (A) at (0.05,0);
+  \coordinate (B) at (0.964,0.743);
+  \coordinate (C) at (0.011,1.293);
+  \draw[cyan!60!black, rotate around={60:(0.05,0)}] (-0.45,-0.5) rectangle (0.55,0.5);
+  \draw[cyan!60!black, rotate around={60:(0.964,0.743)}] (0.464,0.243) rectangle (1.464,1.243);
+  \draw[cyan!60!black, rotate around={60:(0.011,1.293)}] (-0.489,0.793) rectangle (0.511,1.793);
   \foreach \p in {A,B,C} {
     \fill[cyan!70!black] (\p) circle (1.6pt);
   }
-  \draw[cyan!70!black, thick] (A) -- (B) -- (C);
-  \node[align=center] at ({\s/2},-0.34) {sheared three-center\\construction};
+  \draw[cyan!45!black, densely dashed, thin] (A) -- (B) -- (C);
+  \node[align=center] at ({\s/2},-0.95) {sheared three-center\\construction};
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}{0.46\textwidth}
 \centering
 \begin{tikzpicture}[scale=1.08, every node/.style={font=\scriptsize}]
-  \def\r{0.52}
-  \def\h{1.62}
+  \def\r{0.72}
+  \def\h{1.60}
   \fill[black!3] (0,0) rectangle (\r,\h);
   \draw[black!65, thick] (0,0) rectangle (\r,\h);
-  \foreach \x/\y in {0/0.81,\r/0,\r/\h} {
+  \foreach \x/\y in {0/0.80,\r/0,\r/\h} {
     \draw[blue!60!black, rotate around={45:(\x,\y)}]
       ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
     \fill[blue!70!black] (\x,\y) circle (1.6pt);
   }
-  \draw[blue!70!black, thick] (0,0.81) -- (\r,0) -- (\r,\h) -- cycle;
-  \node[align=center] at ({\r/2},-0.34) {side-midpoint\\three-center pattern};
+  \draw[blue!45!black, densely dashed, thin] (0,0.80) -- (\r,0) -- (\r,\h) -- cycle;
+  \node[align=center] at ({\r/2},-1.00) {side-midpoint\\three-center pattern};
 \end{tikzpicture}
 \end{minipage}
 \caption{The two small three-square constructions used before the systematic
