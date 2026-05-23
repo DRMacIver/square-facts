@@ -17,6 +17,15 @@ The experiments so far suggest that this four-angle minimum is always attained
 with a0=a1=a2=a3, where it reduces to the minimum of a small number of
 closed-form same-orientation branches.  Proving that common-orientation
 reduction is the current hand-proof target.
+
+The endpoint orientations a0 and a3 each occur in only one adjacent pair.  They
+can therefore be minimized out exactly, reducing the proof target to a
+two-angle inequality
+
+    L_+(a1) + g_-(a1,a2) + L_+(a2),
+
+where L_+(beta) = min_alpha g_+(alpha,beta).  This script can run both the
+original four-angle diagnostic and this endpoint-reduced diagnostic.
 """
 
 from __future__ import annotations
@@ -133,6 +142,70 @@ class FourAngleMinimum:
     angles: tuple[float, float, float, float]
 
 
+def minimize_left_endpoint(width: float, beta: float) -> tuple[float, float]:
+    try:
+        from scipy.optimize import minimize_scalar
+    except ImportError as exc:
+        raise SystemExit("scipy is required for endpoint reduction") from exc
+
+    result = minimize_scalar(
+        lambda alpha: pair_gap(width, alpha, beta),
+        bounds=(0.0, math.pi / 2),
+        method="bounded",
+        options={"xatol": 1e-13},
+    )
+    same = pair_gap(width, beta, beta)
+    if same <= result.fun:
+        return same, beta
+    return float(result.fun), float(result.x)
+
+
+def endpoint_reduced_value(width: float, angles: Iterable[float]) -> float:
+    beta, gamma = angles
+    left, _ = minimize_left_endpoint(width, beta)
+    right, _ = minimize_left_endpoint(width, gamma)
+    return left + pair_gap(-width, beta, gamma) + right
+
+
+@dataclass(frozen=True)
+class EndpointReducedMinimum:
+    value: float
+    angles: tuple[float, float]
+    endpoints: tuple[float, float]
+
+
+def minimize_endpoint_reduction(
+    width: float, maxiter: int, popsize: int, incumbent: ScalarMinimum
+) -> EndpointReducedMinimum:
+    try:
+        from scipy.optimize import differential_evolution
+    except ImportError as exc:
+        raise SystemExit("scipy is required for --endpoint-reduction-check") from exc
+
+    result = differential_evolution(
+        lambda angles: endpoint_reduced_value(width, angles),
+        [(0.0, math.pi / 2)] * 2,
+        seed=20260524,
+        maxiter=maxiter,
+        popsize=popsize,
+        tol=1e-10,
+        polish=True,
+        workers=1,
+    )
+    beta, gamma = (float(result.x[0]), float(result.x[1]))
+    left_alpha = minimize_left_endpoint(width, beta)[1]
+    right_alpha = minimize_left_endpoint(width, gamma)[1]
+    best = EndpointReducedMinimum(
+        float(result.fun), (beta, gamma), (left_alpha, right_alpha)
+    )
+    common = EndpointReducedMinimum(
+        incumbent.value,
+        (incumbent.theta, incumbent.theta),
+        (incumbent.theta, incumbent.theta),
+    )
+    return min((best, common), key=lambda item: item.value)
+
+
 def minimize_four_angles(
     width: float, maxiter: int, popsize: int, incumbent: ScalarMinimum
 ) -> FourAngleMinimum:
@@ -178,6 +251,11 @@ def main() -> None:
         action="store_true",
         help="also run a four-angle differential-evolution check",
     )
+    parser.add_argument(
+        "--endpoint-reduction-check",
+        action="store_true",
+        help="also run the exact endpoint-reduced two-angle check",
+    )
     parser.add_argument("--maxiter", type=int, default=250)
     parser.add_argument("--popsize", type=int, default=18)
     args = parser.parse_args()
@@ -195,6 +273,17 @@ def main() -> None:
             print(
                 f"  four-angle={global_min.value:.12f} "
                 f"delta={global_min.value - same.value:.3g} angles=({angles})"
+            )
+        if args.endpoint_reduction_check:
+            reduced = minimize_endpoint_reduction(
+                width, args.maxiter, args.popsize, same
+            )
+            angles = ", ".join(f"{angle:.12f}" for angle in reduced.angles)
+            endpoints = ", ".join(f"{angle:.12f}" for angle in reduced.endpoints)
+            print(
+                f"  endpoint-reduced={reduced.value:.12f} "
+                f"delta={reduced.value - same.value:.3g} "
+                f"middle=({angles}) endpoints=({endpoints})"
             )
 
 

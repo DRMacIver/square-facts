@@ -529,8 +529,15 @@ grid as the first concrete target.
     `a0=a1=a2=a3`.  In the common-orientation case the problem reduces to the
     explicit branches `PPR`, `PPS`, `QQR`, and `QQS`; the observed transition
     is from the diagonal branch `PPR` to the alternating-axis branch `PPS`.
-    This is now the precise continuous proof target behind the side-zigzag
-    CEGAR cut.
+    The same script also records an exact endpoint reduction: since `a0` and
+    `a3` occur in only one adjacent pair each, the four-angle minimization is
+    equivalent to the two-angle inequality
+    `L_+(a1)+pair_gap(-w,a1,a2)+L_+(a2)`, where
+    `L_+(beta)=min_alpha pair_gap(w,alpha,beta)`.  Numerical checks of this
+    endpoint-reduced problem again minimize at `a1=a2` on the test widths
+    `0.21`, the branch crossover, `0.42`, `0.51`, and `0.52`.  Proving this
+    two-angle common-orientation inequality is now the precise continuous
+    proof target behind the side-zigzag CEGAR cut.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT
