@@ -260,6 +260,16 @@ grid as the first concrete target.
       `1:32064, 2:60472, 3:36805, 4:11141, 5:1457`, so it substantially
       reduced the worst-gap island.  A follow-up `make atlas-n-separated`
       pass was still a fixed point.
+    - Subsequent fixed-point checks after that boundary-stack update:
+      `make atlas-n-boundary-stack`, `make atlas-n-layered-rows`,
+      `make atlas-n-axis-zigzag`, `make atlas-n-quadratic-axis-zigzag`, and
+      `make atlas-rotated-witnesses` all reported zero new `N_max` lower
+      updates.  A temporary import of subset bounding boxes from certified
+      contained `S_max` witnesses would add `40` direct `S_max` lower updates
+      and raise the temporary resolved `S_max` count from `165311` to
+      `165479`, but it produces no `N_max` row changes after cross-propagation,
+      so it is not worth prioritising for the current `N_max` gap-reduction
+      goal.
     - A `1/sqrt(2)` boundary-collar upper bound, with the inner centers
       bounded by `S_max(a,b)` and the collar bounded by thin `N_max` strips,
       gives no current upper-bound improvement.
