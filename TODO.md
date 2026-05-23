@@ -18,6 +18,10 @@ The supporting one-square score lower bound is also checked:
 SquareFacts.RotatedSquare.centeredRectangleScoreMeasure_real_openUnitSquare_ge_one
 ```
 
+Lean formalization has also started on the later TeX obstruction chapters.  The
+center-distance lemma from `doc/chapters/nmax_two_obstructions.tex` is checked
+in squared-coordinate form.
+
 ## Checked Ingredients
 
 - `SquareFacts.Basic.card_le_of_scores`: finite score bookkeeping.
@@ -38,6 +42,9 @@ SquareFacts.RotatedSquare.centeredRectangleScoreMeasure_real_openUnitSquare_ge_o
 - `SquareFacts.CenterBound.card_le_of_rotated_unit_square_centers`: final
   cardinality bound for finite families of pairwise-disjoint rotated-square
   interiors.
+- `SquareFacts.ElementaryObstructions.center_sq_distance_ge_one_of_disjoint_openUnitSquare`:
+  formal version of Lemma `lem:center-distance` from
+  `doc/chapters/nmax_two_obstructions.tex`.
 - `SquareFacts.Sharpness`: integer-grid sharpness construction.
 
 ## Follow-Up Tasks
@@ -48,8 +55,10 @@ SquareFacts.RotatedSquare.centeredRectangleScoreMeasure_real_openUnitSquare_ge_o
    into smaller reusable measure/symmetry lemmas.
 3. Consider adding a short public API section or examples showing how to apply
    `CenterBound.card_le_of_rotated_unit_square_centers`.
-4. Use the completed center-bound theorem as a base for the next square-packing
-   result.
+4. Continue formalizing named results in the TeX chapters.  For
+   `doc/chapters/nmax_two_obstructions.tex`, the next natural dependencies are
+   Lemma `lem:triangle-rectangle` and a precise replacement or cited assumption
+   strategy for the quoted center-area Lemma `lem:center-area`.
 
 ## Computational Atlas Tasks
 
