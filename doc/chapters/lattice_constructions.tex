@@ -20,6 +20,13 @@ touch side-to-side and have disjoint interiors.  Hence
 \[
   \Nmax(a,b)\ge \floor{\sqrt{a^2+b^2}}+1.
 \]
+The checked Lean version records the finite construction directly: if
+\(n\leq d=\sqrt{a^2+b^2}\), then the \(n+1\) centers
+\[
+  0,u,2u,\ldots,nu
+\]
+lie in the center rectangle and the corresponding open unit-square interiors
+are pairwise disjoint.
 
 \begin{figure}[htbp]
 \centering

@@ -35,9 +35,9 @@ in Theorem `thm:wide-three-square-sheared-threshold`, again with
 `lem:center-area` represented as an explicit hypothesis.  The `r = 1`
 two-column construction used for the construction half of that theorem is
 checked as an explicit three-square configuration.  In
-`doc/chapters/lattice_constructions.tex`, the rectangular sheared grid and the
-full two-column odd-chain construction are also checked as finite indexed
-families.
+`doc/chapters/lattice_constructions.tex`, the diagonal chain, rectangular
+sheared grid, and full two-column odd-chain construction are also checked as
+finite indexed families.
 
 ## Checked Ingredients
 
@@ -108,6 +108,10 @@ families.
   checked the explicit `r = 1` case of Proposition
   `prop:two-column-odd-chain`, giving the construction half of Theorem
   `thm:wide-three-square-sheared-threshold`.
+- `SquareFacts.LatticeConstructions.diagonalChain_openUnitSquares_construction`:
+  checked the diagonal-chain construction from the start of
+  `doc/chapters/lattice_constructions.tex`, in the finite form that gives
+  `n + 1` centers whenever `n` is at most the diagonal length.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
@@ -135,8 +139,9 @@ families.
    input.  The `r = 1` construction half of the wide-strip threshold is also
    checked.  The next chord target is to encode line sections of a rotated
    square and connect them to the checked scalar chord inequalities.  The
-   rectangular sheared grid and general two-column odd-chain construction are
-   now checked.
+   diagonal chain, rectangular sheared grid, and general two-column odd-chain
+   construction are now checked.  The alternating `45`-degree chain remains a
+   natural next construction target.
 
 ## Computational Atlas Tasks
 

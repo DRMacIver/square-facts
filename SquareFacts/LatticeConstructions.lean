@@ -8,6 +8,14 @@ open RotatedSquare
 
 abbrev Point := RectangleScore.Point
 
+/--
+Centers for the diagonal-chain construction from the start of the construction
+chapter.  The centers are `k` steps along the rectangle diagonal direction.
+-/
+noncomputable def diagonalChainCenter (n : ℕ) (a b d : ℝ) :
+    Fin (n + 1) → Point :=
+  fun k => ((k.val : ℝ) * a / d, (k.val : ℝ) * b / d)
+
 private lemma one_le_abs_natCast_sub_natCast_of_ne
     {m n : ℕ} (hmn : m ≠ n) :
     (1 : ℝ) ≤ |(m : ℝ) - (n : ℝ)| := by
@@ -152,6 +160,102 @@ lemma disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
       _ < (1 : ℝ) / 2 + (1 : ℝ) / 2 := add_lt_add hy_p' hy_q'
       _ = 1 := by norm_num
   exact not_lt_of_ge hsep hlt
+
+theorem diagonalChain_card (n : ℕ) :
+    Fintype.card (Fin (n + 1)) = n + 1 := by
+  simp
+
+theorem diagonalChainCenter_mem_rectangle
+    {a b d : ℝ} {n : ℕ}
+    (ha0 : 0 ≤ a) (hb0 : 0 ≤ b) (hd0 : 0 < d) (hn : (n : ℝ) ≤ d) :
+    ∀ i : Fin (n + 1),
+      diagonalChainCenter n a b d i ∈ RectangleScore.rectangle a b := by
+  intro i
+  have hd_nonneg : 0 ≤ d := le_of_lt hd0
+  have hi_le_n_nat : i.val ≤ n := Nat.lt_succ_iff.mp i.isLt
+  have hi_le_n : (i.val : ℝ) ≤ (n : ℝ) := by
+    exact_mod_cast hi_le_n_nat
+  have hi_le_d : (i.val : ℝ) ≤ d := le_trans hi_le_n hn
+  have hi_div_le_one : (i.val : ℝ) / d ≤ 1 := by
+    rw [div_le_one hd0]
+    exact hi_le_d
+  have hi_div_nonneg : 0 ≤ (i.val : ℝ) / d :=
+    div_nonneg (by positivity) hd_nonneg
+  have hx_nonneg : 0 ≤ (i.val : ℝ) * a / d :=
+    div_nonneg (mul_nonneg (by positivity) ha0) hd_nonneg
+  have hy_nonneg : 0 ≤ (i.val : ℝ) * b / d :=
+    div_nonneg (mul_nonneg (by positivity) hb0) hd_nonneg
+  have hx_le : (i.val : ℝ) * a / d ≤ a := by
+    calc
+      (i.val : ℝ) * a / d = ((i.val : ℝ) / d) * a := by ring
+      _ ≤ 1 * a := mul_le_mul_of_nonneg_right hi_div_le_one ha0
+      _ = a := one_mul a
+  have hy_le : (i.val : ℝ) * b / d ≤ b := by
+    calc
+      (i.val : ℝ) * b / d = ((i.val : ℝ) / d) * b := by ring
+      _ ≤ 1 * b := mul_le_mul_of_nonneg_right hi_div_le_one hb0
+      _ = b := one_mul b
+  change ((i.val : ℝ) * a / d) ∈ Set.Icc (0 : ℝ) a ∧
+    ((i.val : ℝ) * b / d) ∈ Set.Icc (0 : ℝ) b
+  exact ⟨⟨hx_nonneg, hx_le⟩, ⟨hy_nonneg, hy_le⟩⟩
+
+theorem diagonalChain_pairwiseDisjoint
+    {a b d : ℝ} {n : ℕ}
+    (hd0 : 0 < d) (hcircle : a ^ 2 + b ^ 2 = d ^ 2) :
+    Pairwise
+      (fun i j : Fin (n + 1) =>
+        Disjoint
+          (openUnitSquare (diagonalChainCenter n a b d i) (a / d) (b / d))
+          (openUnitSquare (diagonalChainCenter n a b d j) (a / d) (b / d))) := by
+  intro i j hij
+  have hd_ne : d ≠ 0 := ne_of_gt hd0
+  have hvals : j.val ≠ i.val := by
+    intro h
+    exact hij (Fin.ext h.symm)
+  apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+  have hcalc :
+      ((diagonalChainCenter n a b d j).1 -
+            (diagonalChainCenter n a b d i).1) * (a / d)
+        + ((diagonalChainCenter n a b d j).2 -
+            (diagonalChainCenter n a b d i).2) * (b / d)
+        = (j.val : ℝ) - (i.val : ℝ) := by
+    dsimp [diagonalChainCenter]
+    field_simp [hd_ne]
+    ring_nf
+    nlinarith [hcircle]
+  rw [hcalc]
+  exact one_le_abs_natCast_sub_natCast_of_ne hvals
+
+/--
+Formal version of the diagonal-chain construction at the start of
+`doc/chapters/lattice_constructions.tex`.
+
+If the diagonal length is `d` and `n ≤ d`, then `n + 1` centers lie on the
+diagonal segment of the `a × b` rectangle.  With side direction `(a / d, b / d)`,
+the corresponding open unit-square interiors are pairwise disjoint.
+-/
+theorem diagonalChain_openUnitSquares_construction
+    {a b d : ℝ} (n : ℕ)
+    (ha0 : 0 ≤ a) (hb0 : 0 ≤ b) (hd0 : 0 < d)
+    (hcircle : a ^ 2 + b ^ 2 = d ^ 2) (hn : (n : ℝ) ≤ d) :
+    (∀ i : Fin (n + 1),
+      diagonalChainCenter n a b d i ∈ RectangleScore.rectangle a b) ∧
+    (a / d) ^ 2 + (b / d) ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Fin (n + 1) =>
+        Disjoint
+          (openUnitSquare (diagonalChainCenter n a b d i) (a / d) (b / d))
+          (openUnitSquare (diagonalChainCenter n a b d j) (a / d) (b / d))) ∧
+    Fintype.card (Fin (n + 1)) = n + 1 := by
+  have hd_ne : d ≠ 0 := ne_of_gt hd0
+  have hunit : (a / d) ^ 2 + (b / d) ^ 2 = 1 := by
+    field_simp [hd_ne]
+    nlinarith [hcircle]
+  exact ⟨
+    diagonalChainCenter_mem_rectangle ha0 hb0 hd0 hn,
+    hunit,
+    diagonalChain_pairwiseDisjoint hd0 hcircle,
+    diagonalChain_card n⟩
 
 /--
 Centers for Proposition `prop:rectangular-sheared-grid`, with `R + 1` rows and
