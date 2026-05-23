@@ -154,18 +154,16 @@ grid as the first concrete target.
    The elementary axis-chain counterpart is also recorded as
    `cor:exact-axis-chain-band`, giving exact values on
    `n-1 <= h < n sqrt(1-w^2)`.
-   The `0.93 x 1.44` SAT certificate mined the missing wider-strip pattern:
+   The `0.93 x 1.44` SAT certificate mined the missing wider-strip pattern.
    Theorem `thm:wide-three-square-sheared-threshold` proves that, for
    `1/sqrt(2) <= w < 1`, three squares already need height at least `1/w`.
-   Combining this with one more ordered center gap gives Corollary
-   `cor:exact-four-square-sheared-threshold`: four squares need height at least
-   `1/w + sqrt(1-w^2)`, exactly matching the four-square sheared-grid
-   construction.  The direct atlas sources `wide_three_sheared_threshold` and
-   `wide_four_sheared_threshold` should close the remaining
-   `a < 1`, `b <= 2` rows that were previously represented by
-   `0.76 x 1.96`, `0.77 x 1.93`, `0.81 x 1.82`, `0.82 x 1.79`,
-   `0.83 x 1.76`, `0.85 x 1.70`, `0.87 x 1.64`, `0.88 x 1.61`, and
-   `0.91 x 1.51`.
+   Combining this with ordered center gaps gives the all-count exact bands of
+   Corollary `cor:exact-wide-sheared-strip-bands`: with
+   `d=sqrt(1-w^2)`, the thresholds are `tau_(2r+1)=r/w` and
+   `tau_(2r+2)=r/w+d`.  The direct atlas source
+   `wide_sheared_parity_strip` applies the corresponding larger-count upper
+   bounds; the three- and four-square tests remain as special-case direct
+   sources.
 10. Generalize the new area-diameter obstruction for three squares.  The
     current rules prove `N_max(a,b) <= 2` from `ab < 1` plus
     `a^2 + b^2 < 2`, and from the sharper diagonal-sensitive area condition;

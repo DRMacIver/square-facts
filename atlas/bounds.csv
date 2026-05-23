@@ -36557,7 +36557,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.72,4.83,72,483,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_y:72,69+414"
 0.72,4.84,72,484,7,7,0,"lattice_average:D=2,w=(1,1)",ordered_center_strip
 0.72,4.85,72,485,7,7,0,"lattice_average:D=2,w=(1,1)",ordered_center_strip
-0.72,4.86,72,486,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_y:72,3+483"
+0.72,4.86,72,486,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.72,4.87,72,487,8,8,0,sheared_grid:2x4,"subadditive_y:72,4+483"
 0.72,4.88,72,488,8,8,0,sheared_grid:2x4,"subadditive_y:72,5+483"
 0.72,4.89,72,489,8,8,0,sheared_grid:2x4,"subadditive_y:72,6+483"
@@ -37051,7 +37051,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.73,4.76,73,476,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_y:73,68+408"
 0.73,4.77,73,477,7,7,0,"lattice_average:D=2,w=(1,1)",ordered_center_strip
 0.73,4.78,73,478,7,7,0,"lattice_average:D=2,w=(1,1)",ordered_center_strip
-0.73,4.79,73,479,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_y:73,3+476"
+0.73,4.79,73,479,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.73,4.80,73,480,8,8,0,sheared_grid:2x4,"subadditive_y:73,4+476"
 0.73,4.81,73,481,8,8,0,sheared_grid:2x4,"subadditive_y:73,5+476"
 0.73,4.82,73,482,8,8,0,sheared_grid:2x4,"subadditive_y:73,6+476"
@@ -38040,7 +38040,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.75,4.63,75,463,7,7,0,"lattice_average:D=2,w=(1,1)",ordered_center_strip
 0.75,4.64,75,464,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:133+*
 0.75,4.65,75,465,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:199+*
-0.75,4.66,75,466,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_y:75,4+462"
+0.75,4.66,75,466,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.75,4.67,75,467,8,8,0,sheared_grid:2x4,"subadditive_y:75,5+462"
 0.75,4.68,75,468,8,8,0,sheared_grid:2x4,"subadditive_y:75,6+462"
 0.75,4.69,75,469,8,8,0,sheared_grid:2x4,"subadditive_y:75,7+462"
@@ -38338,7 +38338,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.76,2.60,76,260,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:130+*
 0.76,2.61,76,261,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:130+*
 0.76,2.62,76,262,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:131+*
-0.76,2.63,76,263,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_y:76,7+256"
+0.76,2.63,76,263,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.76,2.64,76,264,5,5,0,two_column_odd_chain,"subadditive_y:76,8+256"
 0.76,2.65,76,265,5,5,0,subadditive_y_lower:*-64,"subadditive_y:76,9+256"
 0.76,2.66,76,266,5,5,0,subadditive_y_lower:*-63,"subadditive_y:76,10+256"
@@ -38403,7 +38403,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.76,3.25,76,325,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_y:130+*
 0.76,3.26,76,326,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_y:131+*
 0.76,3.27,76,327,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_y:131+*
-0.76,3.28,76,328,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_y:76,8+320"
+0.76,3.28,76,328,5,5,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.76,3.29,76,329,6,6,0,sheared_grid:2x3,"subadditive_y:76,9+320"
 0.76,3.30,76,330,6,6,0,sheared_grid:2x3,"subadditive_y:76,10+320"
 0.76,3.31,76,331,6,6,0,sheared_grid:2x3,"subadditive_y:76,11+320"
@@ -38469,7 +38469,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.76,3.91,76,391,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:131+*
 0.76,3.92,76,392,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:131+*
 0.76,3.93,76,393,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:262+*
-0.76,3.94,76,394,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_y:76,10+384"
+0.76,3.94,76,394,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.76,3.95,76,395,7,7,0,two_column_odd_chain,"subadditive_y:76,11+384"
 0.76,3.96,76,396,7,7,0,subadditive_y_lower:*-64,"subadditive_y:76,12+384"
 0.76,3.97,76,397,7,7,0,subadditive_y_lower:*-63,"subadditive_y:76,13+384"
@@ -38534,7 +38534,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.76,4.56,76,456,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:131+*
 0.76,4.57,76,457,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:195+*
 0.76,4.58,76,458,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:196+*
-0.76,4.59,76,459,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_y:76,11+448"
+0.76,4.59,76,459,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.76,4.60,76,460,8,8,0,sheared_grid:2x4,"subadditive_y:76,12+448"
 0.76,4.61,76,461,8,8,0,sheared_grid:2x4,"subadditive_y:76,13+448"
 0.76,4.62,76,462,8,8,0,sheared_grid:2x4,"subadditive_y:76,14+448"
@@ -38835,7 +38835,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.77,2.56,77,256,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:128+*
 0.77,2.57,77,257,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:128+*
 0.77,2.58,77,258,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:129+*
-0.77,2.59,77,259,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_y:77,7+252"
+0.77,2.59,77,259,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.77,2.60,77,260,5,5,0,two_column_odd_chain,"subadditive_y:77,8+252"
 0.77,2.61,77,261,5,5,0,subadditive_y_lower:*-63,"subadditive_y:77,9+252"
 0.77,2.62,77,262,5,5,0,subadditive_y_lower:*-62,"subadditive_y:77,10+252"
@@ -38899,7 +38899,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.77,3.20,77,320,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_y:128+*
 0.77,3.21,77,321,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_y:129+*
 0.77,3.22,77,322,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_y:129+*
-0.77,3.23,77,323,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_y:77,8+315"
+0.77,3.23,77,323,5,5,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.77,3.24,77,324,6,6,0,sheared_grid:2x3,"subadditive_y:77,9+315"
 0.77,3.25,77,325,6,6,0,sheared_grid:2x3,"subadditive_y:77,10+315"
 0.77,3.26,77,326,6,6,0,sheared_grid:2x3,"subadditive_y:77,11+315"
@@ -38964,8 +38964,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.77,3.85,77,385,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:129+*
 0.77,3.86,77,386,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:129+*
 0.77,3.87,77,387,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:258+*
-0.77,3.88,77,388,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_y:77,10+378"
-0.77,3.89,77,389,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_y:77,11+378"
+0.77,3.88,77,388,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
+0.77,3.89,77,389,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.77,3.90,77,390,7,7,0,two_column_odd_chain,"subadditive_y:77,12+378"
 0.77,3.91,77,391,7,7,0,subadditive_y_lower:*-63,"subadditive_y:77,13+378"
 0.77,3.92,77,392,7,7,0,subadditive_y_lower:*-62,"subadditive_y:77,14+378"
@@ -39028,8 +39028,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.77,4.49,77,449,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:129+*
 0.77,4.50,77,450,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:192+*
 0.77,4.51,77,451,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:193+*
-0.77,4.52,77,452,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_y:77,11+441"
-0.77,4.53,77,453,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_y:77,12+441"
+0.77,4.52,77,452,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
+0.77,4.53,77,453,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.77,4.54,77,454,8,8,0,sheared_grid:2x4,"subadditive_y:77,13+441"
 0.77,4.55,77,455,8,8,0,sheared_grid:2x4,"subadditive_y:77,14+441"
 0.77,4.56,77,456,8,8,0,sheared_grid:2x4,"subadditive_y:77,15+441"
@@ -39524,7 +39524,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.78,4.44,78,444,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:128+*
 0.78,4.45,78,445,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:128+*
 0.78,4.46,78,446,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:190+*
-0.78,4.47,78,447,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_y:78,13+434"
+0.78,4.47,78,447,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.78,4.48,78,448,8,8,0,sheared_grid:2x4,"subadditive_y:78,14+434"
 0.78,4.49,78,449,8,8,0,sheared_grid:2x4,"subadditive_y:78,15+434"
 0.78,4.50,78,450,8,8,0,sheared_grid:2x4,"subadditive_y:78,16+434"
@@ -39831,7 +39831,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.79,2.50,79,250,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:125+*
 0.79,2.51,79,251,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:125+*
 0.79,2.52,79,252,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:126+*
-0.79,2.53,79,253,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_y:79,9+244"
+0.79,2.53,79,253,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.79,2.54,79,254,5,5,0,subadditive_y_lower:*-61,"subadditive_y:79,10+244"
 0.79,2.55,79,255,5,5,0,subadditive_y_lower:*-60,"subadditive_y:79,11+244"
 0.79,2.56,79,256,5,5,0,subadditive_y_lower:*-59,"subadditive_y:79,12+244"
@@ -39892,7 +39892,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.79,3.11,79,311,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_y:125+*
 0.79,3.12,79,312,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_y:125+*
 0.79,3.13,79,313,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_y:126+*
-0.79,3.14,79,314,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_y:79,9+305"
+0.79,3.14,79,314,5,5,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.79,3.15,79,315,6,6,0,sheared_grid:2x3,"subadditive_y:79,10+305"
 0.79,3.16,79,316,6,6,0,sheared_grid:2x3,"subadditive_y:79,11+305"
 0.79,3.17,79,317,6,6,0,sheared_grid:2x3,"subadditive_y:79,12+305"
@@ -39957,7 +39957,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.79,3.76,79,376,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:126+*
 0.79,3.77,79,377,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:126+*
 0.79,3.78,79,378,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:252+*
-0.79,3.79,79,379,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_y:79,13+366"
+0.79,3.79,79,379,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.79,3.80,79,380,7,7,0,two_column_odd_chain,"subadditive_y:79,14+366"
 0.79,3.81,79,381,7,7,0,subadditive_y_lower:*-61,"subadditive_y:79,15+366"
 0.79,3.82,79,382,7,7,0,subadditive_y_lower:*-60,"subadditive_y:79,16+366"
@@ -40018,8 +40018,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.79,4.37,79,437,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:126+*
 0.79,4.38,79,438,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:126+*
 0.79,4.39,79,439,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:187+*
-0.79,4.40,79,440,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_y:79,13+427"
-0.79,4.41,79,441,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_y:79,14+427"
+0.79,4.40,79,440,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
+0.79,4.41,79,441,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.79,4.42,79,442,8,8,0,sheared_grid:2x4,"subadditive_y:79,15+427"
 0.79,4.43,79,443,8,8,0,sheared_grid:2x4,"subadditive_y:79,16+427"
 0.79,4.44,79,444,8,8,0,sheared_grid:2x4,"subadditive_y:79,17+427"
@@ -40328,7 +40328,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.80,2.46,80,246,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:122+*
 0.80,2.47,80,247,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:123+*
 0.80,2.48,80,248,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:124+*
-0.80,2.49,80,249,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_y:80,13+236"
+0.80,2.49,80,249,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.80,2.50,80,250,5,5,0,two_column_odd_chain,"subadditive_y:80,14+236"
 0.80,2.51,80,251,5,5,0,subadditive_y_lower:*-59,"subadditive_y:80,15+236"
 0.80,2.52,80,252,5,5,0,subadditive_y_lower:*-58,"subadditive_y:80,16+236"
@@ -40388,7 +40388,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.80,3.06,80,306,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_y:123+*
 0.80,3.07,80,307,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_y:124+*
 0.80,3.08,80,308,5,5,0,"lattice_average:D=2,w=(1,1)",top_strip_y:60
-0.80,3.09,80,309,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_y:80,14+295"
+0.80,3.09,80,309,5,5,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.80,3.10,80,310,6,6,0,sheared_grid:2x3,"subadditive_y:80,15+295"
 0.80,3.11,80,311,6,6,0,sheared_grid:2x3,"subadditive_y:80,16+295"
 0.80,3.12,80,312,6,6,0,sheared_grid:2x3,"subadditive_y:80,17+295"
@@ -40452,8 +40452,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.80,3.70,80,370,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:124+*
 0.80,3.71,80,371,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:124+*
 0.80,3.72,80,372,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:248+*
-0.80,3.73,80,373,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_y:80,19+354"
-0.80,3.74,80,374,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_y:80,20+354"
+0.80,3.73,80,373,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
+0.80,3.74,80,374,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.80,3.75,80,375,7,7,0,two_column_odd_chain,"subadditive_y:80,21+354"
 0.80,3.76,80,376,7,7,0,subadditive_y_lower:*-59,"subadditive_y:80,22+354"
 0.80,3.77,80,377,7,7,0,subadditive_y_lower:*-58,"subadditive_y:80,23+354"
@@ -40512,8 +40512,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.80,4.30,80,430,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:124+*
 0.80,4.31,80,431,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:183+*
 0.80,4.32,80,432,7,7,0,"lattice_average:D=2,w=(1,1)",top_strip_y:60
-0.80,4.33,80,433,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_y:80,20+413"
-0.80,4.34,80,434,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_y:80,21+413"
+0.80,4.33,80,433,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
+0.80,4.34,80,434,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.80,4.35,80,435,8,8,0,sheared_grid:2x4,"subadditive_y:80,22+413"
 0.80,4.36,80,436,8,8,0,sheared_grid:2x4,"subadditive_y:80,23+413"
 0.80,4.37,80,437,8,8,0,sheared_grid:2x4,"subadditive_y:80,24+413"
@@ -40576,9 +40576,9 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.80,4.94,80,494,8,8,0,sheared_grid:2x4,subadditive_y:246+*
 0.80,4.95,80,495,8,8,0,"lattice_average:D=2,w=(1,1)",subadditive_y:247+*
 0.80,4.96,80,496,8,8,0,"lattice_average:D=2,w=(1,1)",subadditive_y:248+*
-0.80,4.97,80,497,8,9,1,"lattice_average:D=2,w=(1,1)","subadditive_y:80,25+472"
-0.80,4.98,80,498,8,9,1,"lattice_average:D=2,w=(1,1)","subadditive_y:80,26+472"
-0.80,4.99,80,499,8,9,1,"lattice_average:D=2,w=(1,1)","subadditive_y:80,27+472"
+0.80,4.97,80,497,8,8,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
+0.80,4.98,80,498,8,8,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
+0.80,4.99,80,499,8,8,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.80,5.00,80,500,9,9,0,two_column_odd_chain,"subadditive_y:80,28+472"
 0.81,0.00,81,0,1,1,0,axis_grid,center_bound
 0.81,0.01,81,1,1,1,0,axis_grid,center_bound
@@ -40950,7 +40950,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.81,3.67,81,367,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:123+*
 0.81,3.68,81,368,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:123+*
 0.81,3.69,81,369,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:246+*
-0.81,3.70,81,370,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_y:81,22+348"
+0.81,3.70,81,370,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.81,3.71,81,371,7,7,0,two_column_odd_chain,"subadditive_y:81,23+348"
 0.81,3.72,81,372,7,7,0,subadditive_y_lower:*-58,"subadditive_y:81,24+348"
 0.81,3.73,81,373,7,7,0,subadditive_y_lower:*-57,"subadditive_y:81,25+348"
@@ -41009,7 +41009,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.81,4.26,81,426,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:123+*
 0.81,4.27,81,427,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:181+*
 0.81,4.28,81,428,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_y:182+*
-0.81,4.29,81,429,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_y:81,23+406"
+0.81,4.29,81,429,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.81,4.30,81,430,8,8,0,sheared_grid:2x4,"subadditive_y:81,24+406"
 0.81,4.31,81,431,8,8,0,sheared_grid:2x4,"subadditive_y:81,25+406"
 0.81,4.32,81,432,8,8,0,sheared_grid:2x4,"subadditive_y:81,26+406"
@@ -41073,7 +41073,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.81,4.90,81,490,8,8,0,sheared_grid:2x4,subadditive_y:244+*
 0.81,4.91,81,491,8,8,0,sheared_grid:2x4,subadditive_y:245+*
 0.81,4.92,81,492,8,8,0,sheared_grid:2x4,subadditive_y:246+*
-0.81,4.93,81,493,8,9,1,sheared_grid:2x4,"subadditive_y:81,29+464"
+0.81,4.93,81,493,8,8,0,sheared_grid:2x4,wide_sheared_parity_strip
 0.81,4.94,81,494,9,9,0,two_column_odd_chain,"subadditive_y:81,30+464"
 0.81,4.95,81,495,9,9,0,two_column_odd_chain,"subadditive_y:81,31+464"
 0.81,4.96,81,496,9,9,0,two_column_odd_chain,"subadditive_y:81,32+464"
@@ -41324,7 +41324,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.82,2.40,82,240,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:119+*
 0.82,2.41,82,241,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:120+*
 0.82,2.42,82,242,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:121+*
-0.82,2.43,82,243,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_y:82,15+228"
+0.82,2.43,82,243,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.82,2.44,82,244,5,5,0,two_column_odd_chain,"subadditive_y:82,16+228"
 0.82,2.45,82,245,5,5,0,witness_subset:thin-0p82x4p94-n9-tight.cert.json,"subadditive_y:82,17+228"
 0.82,2.46,82,246,5,5,0,monotone_lower,"subadditive_y:82,18+228"
@@ -41382,7 +41382,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.82,2.98,82,298,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_y:120+*
 0.82,2.99,82,299,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_y:121+*
 0.82,3.00,82,300,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_y:121+*
-0.82,3.01,82,301,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_y:82,16+285"
+0.82,3.01,82,301,5,5,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.82,3.02,82,302,6,6,0,witness_subset:thin-0p82x4p94-n9-tight.cert.json,"subadditive_y:82,17+285"
 0.82,3.03,82,303,6,6,0,witness_subset:thin-0p82x4p94-n9-tight.cert.json,"subadditive_y:82,18+285"
 0.82,3.04,82,304,6,6,0,monotone_lower,"subadditive_y:82,19+285"
@@ -41445,8 +41445,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.82,3.61,82,361,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:121+*
 0.82,3.62,82,362,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:121+*
 0.82,3.63,82,363,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:242+*
-0.82,3.64,82,364,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_y:82,22+342"
-0.82,3.65,82,365,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_y:82,23+342"
+0.82,3.64,82,364,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
+0.82,3.65,82,365,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.82,3.66,82,366,7,7,0,two_column_odd_chain,"subadditive_y:82,24+342"
 0.82,3.67,82,367,7,7,0,witness_subset:thin-0p82x4p94-n9-tight.cert.json,"subadditive_y:82,25+342"
 0.82,3.68,82,368,7,7,0,witness_subset:thin-0p82x4p94-n9-tight.cert.json,"subadditive_y:82,26+342"
@@ -41503,8 +41503,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.82,4.19,82,419,7,7,0,monotone_lower,subadditive_y:121+*
 0.82,4.20,82,420,7,7,0,monotone_lower,subadditive_y:178+*
 0.82,4.21,82,421,7,7,0,monotone_lower,subadditive_y:179+*
-0.82,4.22,82,422,7,8,1,monotone_lower,"subadditive_y:82,23+399"
-0.82,4.23,82,423,7,8,1,witness_subset:campaign-20260521-random-gap-003-t015-3p82x4p91-n22-tight.cert.json,"subadditive_y:82,24+399"
+0.82,4.22,82,422,7,7,0,monotone_lower,wide_sheared_parity_strip
+0.82,4.23,82,423,7,7,0,witness_subset:campaign-20260521-random-gap-003-t015-3p82x4p91-n22-tight.cert.json,wide_sheared_parity_strip
 0.82,4.24,82,424,8,8,0,sheared_grid:2x4,"subadditive_y:82,25+399"
 0.82,4.25,82,425,8,8,0,witness_subset:thin-0p82x4p94-n9-tight.cert.json,"subadditive_y:82,26+399"
 0.82,4.26,82,426,8,8,0,monotone_lower,"subadditive_y:82,27+399"
@@ -41566,9 +41566,9 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.82,4.82,82,482,8,8,0,monotone_lower,subadditive_y:240+*
 0.82,4.83,82,483,8,8,0,monotone_lower,subadditive_y:241+*
 0.82,4.84,82,484,8,8,0,monotone_lower,subadditive_y:242+*
-0.82,4.85,82,485,8,9,1,monotone_lower,"subadditive_y:82,29+456"
-0.82,4.86,82,486,8,9,1,monotone_lower,"subadditive_y:82,30+456"
-0.82,4.87,82,487,8,9,1,monotone_lower,"subadditive_y:82,31+456"
+0.82,4.85,82,485,8,8,0,monotone_lower,wide_sheared_parity_strip
+0.82,4.86,82,486,8,8,0,monotone_lower,wide_sheared_parity_strip
+0.82,4.87,82,487,8,8,0,monotone_lower,wide_sheared_parity_strip
 0.82,4.88,82,488,9,9,0,two_column_odd_chain,"subadditive_y:82,32+456"
 0.82,4.89,82,489,9,9,0,two_column_odd_chain,"subadditive_y:82,33+456"
 0.82,4.90,82,490,9,9,0,certified_witness:thin-0p82x4p94-n9-tight.cert.json,"subadditive_y:82,34+456"
@@ -41943,7 +41943,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.83,3.58,83,358,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:120+*
 0.83,3.59,83,359,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:120+*
 0.83,3.60,83,360,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_y:240+*
-0.83,3.61,83,361,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_y:83,31+330"
+0.83,3.61,83,361,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.83,3.62,83,362,7,7,0,two_column_odd_chain,"subadditive_y:83,32+330"
 0.83,3.63,83,363,7,7,0,subadditive_y_lower:*-55,"subadditive_y:83,33+330"
 0.83,3.64,83,364,7,7,0,witness_subset:thin-0p84x4p76-n8-tight.cert.json,"subadditive_y:83,34+330"
@@ -41999,7 +41999,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.83,4.14,83,414,7,7,0,monotone_lower,subadditive_y:120+*
 0.83,4.15,83,415,7,7,0,monotone_lower,subadditive_y:175+*
 0.83,4.16,83,416,7,7,0,monotone_lower,subadditive_y:176+*
-0.83,4.17,83,417,7,8,1,monotone_lower,"subadditive_y:83,32+385"
+0.83,4.17,83,417,7,7,0,monotone_lower,wide_sheared_parity_strip
 0.83,4.18,83,418,8,8,0,sheared_grid:2x4,"subadditive_y:83,33+385"
 0.83,4.19,83,419,8,8,0,sheared_grid:2x4,"subadditive_y:83,34+385"
 0.83,4.20,83,420,8,8,0,sheared_grid:2x4,"subadditive_y:83,35+385"
@@ -42063,7 +42063,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.83,4.78,83,478,8,8,0,monotone_lower,subadditive_y:238+*
 0.83,4.79,83,479,8,8,0,monotone_lower,subadditive_y:239+*
 0.83,4.80,83,480,8,8,0,monotone_lower,subadditive_y:240+*
-0.83,4.81,83,481,8,9,1,monotone_lower,"subadditive_y:83,41+440"
+0.83,4.81,83,481,8,8,0,monotone_lower,wide_sheared_parity_strip
 0.83,4.82,83,482,9,9,0,two_column_odd_chain,"subadditive_y:83,42+440"
 0.83,4.83,83,483,9,9,0,two_column_odd_chain,"subadditive_y:83,43+440"
 0.83,4.84,83,484,9,9,0,two_column_odd_chain,"subadditive_y:83,44+440"
@@ -42819,7 +42819,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.85,2.32,85,232,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:115+*
 0.85,2.33,85,233,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:116+*
 0.85,2.34,85,234,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:117+*
-0.85,2.35,85,235,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_y:85,27+208"
+0.85,2.35,85,235,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.85,2.36,85,236,5,5,0,subadditive_y_lower:*-52,"subadditive_y:85,28+208"
 0.85,2.37,85,237,5,5,0,subadditive_y_lower:*-51,"subadditive_y:85,29+208"
 0.85,2.38,85,238,5,5,0,subadditive_y_lower:*-50,"subadditive_y:85,30+208"
@@ -42936,7 +42936,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.85,3.49,85,349,6,6,0,monotone_lower,subadditive_y:117+*
 0.85,3.50,85,350,6,6,0,monotone_lower,subadditive_y:117+*
 0.85,3.51,85,351,6,6,0,witness_subset:3.95x4.86-n22-tight.cert.json,subadditive_y:234+*
-0.85,3.52,85,352,6,7,1,monotone_lower,"subadditive_y:85,40+312"
+0.85,3.52,85,352,6,6,0,monotone_lower,wide_sheared_parity_strip
 0.85,3.53,85,353,7,7,0,two_column_odd_chain,"subadditive_y:85,41+312"
 0.85,3.54,85,354,7,7,0,subadditive_y_lower:*-52,"subadditive_y:85,42+312"
 0.85,3.55,85,355,7,7,0,subadditive_y_lower:*-51,"subadditive_y:85,43+312"
@@ -42989,7 +42989,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.85,4.02,85,402,7,7,0,monotone_lower,subadditive_y:117+*
 0.85,4.03,85,403,7,7,0,monotone_lower,subadditive_y:169+*
 0.85,4.04,85,404,7,7,0,monotone_lower,subadditive_y:170+*
-0.85,4.05,85,405,7,8,1,monotone_lower,"subadditive_y:85,41+364"
+0.85,4.05,85,405,7,7,0,monotone_lower,wide_sheared_parity_strip
 0.85,4.06,85,406,8,8,0,sheared_grid:2x4,"subadditive_y:85,42+364"
 0.85,4.07,85,407,8,8,0,sheared_grid:2x4,"subadditive_y:85,43+364"
 0.85,4.08,85,408,8,8,0,sheared_grid:2x4,"subadditive_y:85,44+364"
@@ -43053,8 +43053,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.85,4.66,85,466,8,8,0,monotone_lower,subadditive_y:232+*
 0.85,4.67,85,467,8,8,0,monotone_lower,subadditive_y:233+*
 0.85,4.68,85,468,8,8,0,monotone_lower,subadditive_y:234+*
-0.85,4.69,85,469,8,9,1,monotone_lower,subadditive_y:102+*
-0.85,4.70,85,470,8,9,1,monotone_lower,subadditive_y:103+*
+0.85,4.69,85,469,8,8,0,monotone_lower,wide_sheared_parity_strip
+0.85,4.70,85,470,8,8,0,monotone_lower,wide_sheared_parity_strip
 0.85,4.71,85,471,9,9,0,two_column_odd_chain,subadditive_y:103+*
 0.85,4.72,85,472,9,9,0,two_column_odd_chain,subadditive_y:104+*
 0.85,4.73,85,473,9,9,0,two_column_odd_chain,subadditive_y:104+*
@@ -43550,7 +43550,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.86,4.62,86,462,8,8,0,monotone_lower,subadditive_y:230+*
 0.86,4.63,86,463,8,8,0,monotone_lower,subadditive_y:231+*
 0.86,4.64,86,464,8,8,0,monotone_lower,subadditive_y:232+*
-0.86,4.65,86,465,8,9,1,monotone_lower,subadditive_y:102+*
+0.86,4.65,86,465,8,8,0,monotone_lower,wide_sheared_parity_strip
 0.86,4.66,86,466,9,9,0,two_column_odd_chain,subadditive_y:102+*
 0.86,4.67,86,467,9,9,0,two_column_odd_chain,subadditive_y:103+*
 0.86,4.68,86,468,9,9,0,two_column_odd_chain,subadditive_y:103+*
@@ -43815,7 +43815,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.87,2.26,87,226,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:112+*
 0.87,2.27,87,227,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:113+*
 0.87,2.28,87,228,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:114+*
-0.87,2.29,87,229,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_y:87,29+200"
+0.87,2.29,87,229,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.87,2.30,87,230,5,5,0,two_column_odd_chain,"subadditive_y:87,30+200"
 0.87,2.31,87,231,5,5,0,subadditive_y_lower:*-49,"subadditive_y:87,31+200"
 0.87,2.32,87,232,5,5,0,subadditive_y_lower:*-48,"subadditive_y:87,32+200"
@@ -43865,7 +43865,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.87,2.76,87,276,5,5,0,monotone_lower,subadditive_y:113+*
 0.87,2.77,87,277,5,5,0,monotone_lower,subadditive_y:114+*
 0.87,2.78,87,278,5,5,0,monotone_lower,subadditive_y:114+*
-0.87,2.79,87,279,5,6,1,monotone_lower,"subadditive_y:87,30+249"
+0.87,2.79,87,279,5,5,0,monotone_lower,wide_sheared_parity_strip
 0.87,2.80,87,280,6,6,0,sheared_grid:2x3,"subadditive_y:87,31+249"
 0.87,2.81,87,281,6,6,0,sheared_grid:2x3,"subadditive_y:87,32+249"
 0.87,2.82,87,282,6,6,0,sheared_grid:2x3,"subadditive_y:87,33+249"
@@ -43929,8 +43929,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.87,3.40,87,340,6,6,0,monotone_lower,subadditive_y:114+*
 0.87,3.41,87,341,6,6,0,monotone_lower,subadditive_y:114+*
 0.87,3.42,87,342,6,6,0,monotone_lower,subadditive_y:228+*
-0.87,3.43,87,343,6,7,1,monotone_lower,"subadditive_y:87,43+300"
-0.87,3.44,87,344,6,7,1,monotone_lower,"subadditive_y:87,44+300"
+0.87,3.43,87,343,6,6,0,monotone_lower,wide_sheared_parity_strip
+0.87,3.44,87,344,6,6,0,monotone_lower,wide_sheared_parity_strip
 0.87,3.45,87,345,7,7,0,two_column_odd_chain,"subadditive_y:87,45+300"
 0.87,3.46,87,346,7,7,0,subadditive_y_lower:*-49,"subadditive_y:87,46+300"
 0.87,3.47,87,347,7,7,0,subadditive_y_lower:*-48,"subadditive_y:87,47+300"
@@ -43979,8 +43979,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.87,3.90,87,390,7,7,0,monotone_lower,subadditive_y:114+*
 0.87,3.91,87,391,7,7,0,monotone_lower,subadditive_y:163+*
 0.87,3.92,87,392,7,7,0,monotone_lower,subadditive_y:164+*
-0.87,3.93,87,393,7,8,1,monotone_lower,"subadditive_y:87,44+349"
-0.87,3.94,87,394,7,8,1,monotone_lower,"subadditive_y:87,45+349"
+0.87,3.93,87,393,7,7,0,monotone_lower,wide_sheared_parity_strip
+0.87,3.94,87,394,7,7,0,monotone_lower,wide_sheared_parity_strip
 0.87,3.95,87,395,8,8,0,sheared_grid:2x4,"subadditive_y:87,46+349"
 0.87,3.96,87,396,8,8,0,sheared_grid:2x4,"subadditive_y:87,47+349"
 0.87,3.97,87,397,8,8,0,sheared_grid:2x4,"subadditive_y:87,48+349"
@@ -44043,9 +44043,9 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.87,4.54,87,454,8,8,0,monotone_lower,subadditive_y:226+*
 0.87,4.55,87,455,8,8,0,monotone_lower,subadditive_y:227+*
 0.87,4.56,87,456,8,8,0,monotone_lower,subadditive_y:228+*
-0.87,4.57,87,457,8,9,1,monotone_lower,subadditive_y:100+*
-0.87,4.58,87,458,8,9,1,monotone_lower,subadditive_y:101+*
-0.87,4.59,87,459,8,9,1,monotone_lower,subadditive_y:101+*
+0.87,4.57,87,457,8,8,0,monotone_lower,wide_sheared_parity_strip
+0.87,4.58,87,458,8,8,0,monotone_lower,wide_sheared_parity_strip
+0.87,4.59,87,459,8,8,0,monotone_lower,wide_sheared_parity_strip
 0.87,4.60,87,460,9,9,0,two_column_odd_chain,subadditive_y:101+*
 0.87,4.61,87,461,9,9,0,two_column_odd_chain,subadditive_y:102+*
 0.87,4.62,87,462,9,9,0,two_column_odd_chain,subadditive_y:102+*
@@ -44314,7 +44314,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.88,2.24,88,224,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:111+*
 0.88,2.25,88,225,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:112+*
 0.88,2.26,88,226,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:113+*
-0.88,2.27,88,227,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_y:88,27+200"
+0.88,2.27,88,227,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.88,2.28,88,228,5,5,0,subadditive_y_lower:*-47,"subadditive_y:88,28+200"
 0.88,2.29,88,229,5,5,0,subadditive_y_lower:*-46,"subadditive_y:88,29+200"
 0.88,2.30,88,230,5,5,0,subadditive_y_lower:*-45,"subadditive_y:88,30+200"
@@ -44427,7 +44427,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.88,3.37,88,337,6,6,0,monotone_lower,subadditive_y:113+*
 0.88,3.38,88,338,6,6,0,monotone_lower,subadditive_y:113+*
 0.88,3.39,88,339,6,6,0,monotone_lower,subadditive_y:226+*
-0.88,3.40,88,340,6,7,1,monotone_lower,"subadditive_y:88,40+300"
+0.88,3.40,88,340,6,6,0,monotone_lower,wide_sheared_parity_strip
 0.88,3.41,88,341,7,7,0,two_column_odd_chain,"subadditive_y:88,41+300"
 0.88,3.42,88,342,7,7,0,subadditive_y_lower:*-47,"subadditive_y:88,42+300"
 0.88,3.43,88,343,7,7,0,subadditive_y_lower:*-46,"subadditive_y:88,43+300"
@@ -44475,7 +44475,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.88,3.85,88,385,7,7,0,monotone_lower,subadditive_y:113+*
 0.88,3.86,88,386,7,7,0,monotone_lower,subadditive_y:160+*
 0.88,3.87,88,387,7,7,0,monotone_lower,subadditive_y:161+*
-0.88,3.88,88,388,7,8,1,monotone_lower,"subadditive_y:88,41+347"
+0.88,3.88,88,388,7,7,0,monotone_lower,wide_sheared_parity_strip
 0.88,3.89,88,389,8,8,0,sheared_grid:2x4,"subadditive_y:88,42+347"
 0.88,3.90,88,390,8,8,0,sheared_grid:2x4,"subadditive_y:88,43+347"
 0.88,3.91,88,391,8,8,0,sheared_grid:2x4,"subadditive_y:88,44+347"
@@ -44540,8 +44540,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.88,4.50,88,450,8,8,0,monotone_lower,subadditive_y:224+*
 0.88,4.51,88,451,8,8,0,monotone_lower,subadditive_y:225+*
 0.88,4.52,88,452,8,8,0,monotone_lower,subadditive_y:226+*
-0.88,4.53,88,453,8,9,1,monotone_lower,subadditive_y:100+*
-0.88,4.54,88,454,8,9,1,monotone_lower,subadditive_y:100+*
+0.88,4.53,88,453,8,8,0,monotone_lower,wide_sheared_parity_strip
+0.88,4.54,88,454,8,8,0,monotone_lower,wide_sheared_parity_strip
 0.88,4.55,88,455,9,9,0,two_column_odd_chain,subadditive_y:101+*
 0.88,4.56,88,456,9,9,0,two_column_odd_chain,subadditive_y:101+*
 0.88,4.57,88,457,9,9,0,two_column_odd_chain,subadditive_y:101+*
@@ -44858,7 +44858,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.89,2.67,89,267,5,5,0,monotone_lower,subadditive_y:110+*
 0.89,2.68,89,268,5,5,0,monotone_lower,subadditive_y:111+*
 0.89,2.69,89,269,5,5,0,monotone_lower,subadditive_y:112+*
-0.89,2.70,89,270,5,6,1,monotone_lower,center_bound
+0.89,2.70,89,270,5,5,0,monotone_lower,wide_sheared_parity_strip
 0.89,2.71,89,271,6,6,0,sheared_grid:2x3,"subadditive_y:89,26+245"
 0.89,2.72,89,272,6,6,0,sheared_grid:2x3,"subadditive_y:89,27+245"
 0.89,2.73,89,273,6,6,0,sheared_grid:2x3,"subadditive_y:89,28+245"
@@ -44925,7 +44925,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.89,3.34,89,334,6,6,0,monotone_lower,subadditive_y:112+*
 0.89,3.35,89,335,6,6,0,monotone_lower,subadditive_y:112+*
 0.89,3.36,89,336,6,6,0,monotone_lower,subadditive_y:224+*
-0.89,3.37,89,337,6,7,1,monotone_lower,"subadditive_y:89,37+300"
+0.89,3.37,89,337,6,6,0,monotone_lower,wide_sheared_parity_strip
 0.89,3.38,89,338,7,7,0,subadditive_y_lower:*-45,"subadditive_y:89,38+300"
 0.89,3.39,89,339,7,7,0,subadditive_y_lower:*-44,"subadditive_y:89,39+300"
 0.89,3.40,89,340,7,7,0,subadditive_y_lower:*-43,"subadditive_y:89,40+300"
@@ -44970,7 +44970,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.89,3.79,89,379,7,7,0,monotone_lower,subadditive_y:112+*
 0.89,3.80,89,380,7,7,0,monotone_lower,subadditive_y:112+*
 0.89,3.81,89,381,7,7,0,monotone_lower,subadditive_y:157+*
-0.89,3.82,89,382,7,8,1,monotone_lower,"subadditive_y:89,37+345"
+0.89,3.82,89,382,7,7,0,monotone_lower,wide_sheared_parity_strip
 0.89,3.83,89,383,8,8,0,sheared_grid:2x4,"subadditive_y:89,38+345"
 0.89,3.84,89,384,8,8,0,sheared_grid:2x4,"subadditive_y:89,39+345"
 0.89,3.85,89,385,8,8,0,sheared_grid:2x4,"subadditive_y:89,40+345"
@@ -45037,7 +45037,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.89,4.46,89,446,8,8,0,monotone_lower,subadditive_y:222+*
 0.89,4.47,89,447,8,8,0,monotone_lower,subadditive_y:223+*
 0.89,4.48,89,448,8,8,0,monotone_lower,subadditive_y:224+*
-0.89,4.49,89,449,8,9,1,monotone_lower,subadditive_y:100+*
+0.89,4.49,89,449,8,8,0,monotone_lower,wide_sheared_parity_strip
 0.89,4.50,89,450,9,9,0,two_column_odd_chain,subadditive_y:100+*
 0.89,4.51,89,451,9,9,0,subadditive_y_lower:*-45,subadditive_y:100+*
 0.89,4.52,89,452,9,9,0,subadditive_y_lower:*-44,subadditive_y:101+*
@@ -45082,8 +45082,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.89,4.91,89,491,9,9,0,monotone_lower,subadditive_y:156+*
 0.89,4.92,89,492,9,9,0,monotone_lower,subadditive_y:157+*
 0.89,4.93,89,493,9,9,0,monotone_lower,subadditive_y:224+*
-0.89,4.94,89,494,9,10,1,monotone_lower,"subadditive_y:89,94+400"
-0.89,4.95,89,495,9,10,1,monotone_lower,"subadditive_y:89,95+400"
+0.89,4.94,89,494,9,9,0,monotone_lower,wide_sheared_parity_strip
+0.89,4.95,89,495,9,9,0,monotone_lower,wide_sheared_parity_strip
 0.89,4.96,89,496,10,10,0,sheared_grid:2x5,"subadditive_y:89,96+400"
 0.89,4.97,89,497,10,10,0,sheared_grid:2x5,"subadditive_y:89,97+400"
 0.89,4.98,89,498,10,10,0,sheared_grid:2x5,"subadditive_y:89,98+400"
@@ -45577,7 +45577,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.90,4.85,90,485,9,9,0,monotone_lower,subadditive_y:153+*
 0.90,4.86,90,486,9,9,0,monotone_lower,subadditive_y:154+*
 0.90,4.87,90,487,9,9,0,monotone_lower,subadditive_y:222+*
-0.90,4.88,90,488,9,10,1,monotone_lower,"subadditive_y:90,88+400"
+0.90,4.88,90,488,9,9,0,monotone_lower,wide_sheared_parity_strip
 0.90,4.89,90,489,10,10,0,sheared_grid:2x5,"subadditive_y:90,89+400"
 0.90,4.90,90,490,10,10,0,sheared_grid:2x5,"subadditive_y:90,90+400"
 0.90,4.91,90,491,10,10,0,sheared_grid:2x5,"subadditive_y:90,91+400"
@@ -45809,7 +45809,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.91,2.16,91,216,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:108+*
 0.91,2.17,91,217,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:108+*
 0.91,2.18,91,218,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:109+*
-0.91,2.19,91,219,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_y:91,19+200"
+0.91,2.19,91,219,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.91,2.20,91,220,5,5,0,two_column_odd_chain,"subadditive_y:91,20+200"
 0.91,2.21,91,221,5,5,0,subadditive_y_lower:*-41,"subadditive_y:91,21+200"
 0.91,2.22,91,222,5,5,0,subadditive_y_lower:*-40,"subadditive_y:91,22+200"
@@ -45851,7 +45851,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.91,2.58,91,258,5,5,0,monotone_lower,subadditive_y:108+*
 0.91,2.59,91,259,5,5,0,monotone_lower,subadditive_y:109+*
 0.91,2.60,91,260,5,5,0,monotone_lower,subadditive_y:109+*
-0.91,2.61,91,261,5,6,1,monotone_lower,center_bound
+0.91,2.61,91,261,5,5,0,monotone_lower,wide_sheared_parity_strip
 0.91,2.62,91,262,6,6,0,sheared_grid:2x3,center_bound
 0.91,2.63,91,263,6,6,0,sheared_grid:2x3,center_bound
 0.91,2.64,91,264,6,6,0,sheared_grid:2x3,center_bound
@@ -45918,8 +45918,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.91,3.25,91,325,6,6,0,monotone_lower,subadditive_y:109+*
 0.91,3.26,91,326,6,6,0,monotone_lower,subadditive_y:109+*
 0.91,3.27,91,327,6,6,0,monotone_lower,subadditive_y:218+*
-0.91,3.28,91,328,6,7,1,monotone_lower,"subadditive_y:91,28+300"
-0.91,3.29,91,329,6,7,1,monotone_lower,"subadditive_y:91,29+300"
+0.91,3.28,91,328,6,6,0,monotone_lower,wide_sheared_parity_strip
+0.91,3.29,91,329,6,6,0,monotone_lower,wide_sheared_parity_strip
 0.91,3.30,91,330,7,7,0,two_column_odd_chain,"subadditive_y:91,30+300"
 0.91,3.31,91,331,7,7,0,subadditive_y_lower:*-41,"subadditive_y:91,31+300"
 0.91,3.32,91,332,7,7,0,subadditive_y_lower:*-40,"subadditive_y:91,32+300"
@@ -45960,8 +45960,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.91,3.67,91,367,7,7,0,monotone_lower,subadditive_y:109+*
 0.91,3.68,91,368,7,7,0,monotone_lower,subadditive_y:150+*
 0.91,3.69,91,369,7,7,0,monotone_lower,subadditive_y:151+*
-0.91,3.70,91,370,7,8,1,monotone_lower,center_bound
-0.91,3.71,91,371,7,8,1,monotone_lower,center_bound
+0.91,3.70,91,370,7,7,0,monotone_lower,wide_sheared_parity_strip
+0.91,3.71,91,371,7,7,0,monotone_lower,wide_sheared_parity_strip
 0.91,3.72,91,372,8,8,0,sheared_grid:2x4,"subadditive_y:91,31+341"
 0.91,3.73,91,373,8,8,0,sheared_grid:2x4,"subadditive_y:91,32+341"
 0.91,3.74,91,374,8,8,0,sheared_grid:2x4,"subadditive_y:91,33+341"
@@ -46027,9 +46027,9 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.91,4.34,91,434,8,8,0,monotone_lower,subadditive_y:216+*
 0.91,4.35,91,435,8,8,0,monotone_lower,subadditive_y:217+*
 0.91,4.36,91,436,8,8,0,monotone_lower,subadditive_y:218+*
-0.91,4.37,91,437,8,9,1,monotone_lower,"subadditive_y:91,37+400"
-0.91,4.38,91,438,8,9,1,monotone_lower,"subadditive_y:91,38+400"
-0.91,4.39,91,439,8,9,1,monotone_lower,"subadditive_y:91,39+400"
+0.91,4.37,91,437,8,8,0,monotone_lower,wide_sheared_parity_strip
+0.91,4.38,91,438,8,8,0,monotone_lower,wide_sheared_parity_strip
+0.91,4.39,91,439,8,8,0,monotone_lower,wide_sheared_parity_strip
 0.91,4.40,91,440,9,9,0,two_column_odd_chain,"subadditive_y:91,40+400"
 0.91,4.41,91,441,9,9,0,subadditive_y_lower:*-41,"subadditive_y:91,41+400"
 0.91,4.42,91,442,9,9,0,subadditive_y_lower:*-40,subadditive_y:99+*
@@ -46069,9 +46069,9 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.91,4.76,91,476,9,9,0,monotone_lower,subadditive_y:150+*
 0.91,4.77,91,477,9,9,0,monotone_lower,subadditive_y:218+*
 0.91,4.78,91,478,9,9,0,monotone_lower,subadditive_y:151+*
-0.91,4.79,91,479,9,10,1,monotone_lower,"subadditive_y:91,38+441"
-0.91,4.80,91,480,9,10,1,monotone_lower,"subadditive_y:91,39+441"
-0.91,4.81,91,481,9,10,1,monotone_lower,"subadditive_y:91,40+441"
+0.91,4.79,91,479,9,9,0,monotone_lower,wide_sheared_parity_strip
+0.91,4.80,91,480,9,9,0,monotone_lower,wide_sheared_parity_strip
+0.91,4.81,91,481,9,9,0,monotone_lower,wide_sheared_parity_strip
 0.91,4.82,91,482,10,10,0,sheared_grid:2x5,"subadditive_y:91,41+441"
 0.91,4.83,91,483,10,10,0,sheared_grid:2x5,"subadditive_y:91,83+400"
 0.91,4.84,91,484,10,10,0,sheared_grid:2x5,"subadditive_y:91,84+400"
@@ -46308,7 +46308,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.92,2.14,92,214,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:107+*
 0.92,2.15,92,215,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:107+*
 0.92,2.16,92,216,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:108+*
-0.92,2.17,92,217,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_y:92,17+200"
+0.92,2.17,92,217,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.92,2.18,92,218,5,5,0,subadditive_y_lower:*-39,"subadditive_y:92,18+200"
 0.92,2.19,92,219,5,5,0,subadditive_y_lower:*-38,"subadditive_y:92,19+200"
 0.92,2.20,92,220,5,5,0,subadditive_y_lower:*-37,"subadditive_y:92,20+200"
@@ -46347,7 +46347,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.92,2.53,92,253,5,5,0,monotone_lower,subadditive_y:107+*
 0.92,2.54,92,254,5,5,0,monotone_lower,subadditive_y:107+*
 0.92,2.55,92,255,5,5,0,monotone_lower,subadditive_y:108+*
-0.92,2.56,92,256,5,6,1,monotone_lower,center_bound
+0.92,2.56,92,256,5,5,0,monotone_lower,wide_sheared_parity_strip
 0.92,2.57,92,257,6,6,0,sheared_grid:2x3,center_bound
 0.92,2.58,92,258,6,6,0,sheared_grid:2x3,center_bound
 0.92,2.59,92,259,6,6,0,sheared_grid:2x3,center_bound
@@ -46416,8 +46416,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.92,3.22,92,322,6,6,0,monotone_lower,subadditive_y:108+*
 0.92,3.23,92,323,6,6,0,monotone_lower,subadditive_y:108+*
 0.92,3.24,92,324,6,6,0,monotone_lower,subadditive_y:216+*
-0.92,3.25,92,325,6,7,1,monotone_lower,"subadditive_y:92,25+300"
-0.92,3.26,92,326,6,7,1,monotone_lower,"subadditive_y:92,26+300"
+0.92,3.25,92,325,6,6,0,monotone_lower,wide_sheared_parity_strip
+0.92,3.26,92,326,6,6,0,monotone_lower,wide_sheared_parity_strip
 0.92,3.27,92,327,7,7,0,subadditive_y_lower:*-39,"subadditive_y:92,27+300"
 0.92,3.28,92,328,7,7,0,subadditive_y_lower:*-38,"subadditive_y:92,28+300"
 0.92,3.29,92,329,7,7,0,subadditive_y_lower:*-37,"subadditive_y:92,29+300"
@@ -46455,8 +46455,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.92,3.61,92,361,7,7,0,monotone_lower,subadditive_y:108+*
 0.92,3.62,92,362,7,7,0,monotone_lower,subadditive_y:108+*
 0.92,3.63,92,363,7,7,0,monotone_lower,subadditive_y:147+*
-0.92,3.64,92,364,7,8,1,monotone_lower,center_bound
-0.92,3.65,92,365,7,8,1,monotone_lower,center_bound
+0.92,3.64,92,364,7,7,0,monotone_lower,wide_sheared_parity_strip
+0.92,3.65,92,365,7,7,0,monotone_lower,wide_sheared_parity_strip
 0.92,3.66,92,366,8,8,0,sheared_grid:2x4,center_bound
 0.92,3.67,92,367,8,8,0,sheared_grid:2x4,center_bound
 0.92,3.68,92,368,8,8,0,sheared_grid:2x4,center_bound
@@ -46524,8 +46524,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.92,4.30,92,430,8,8,0,monotone_lower,subadditive_y:214+*
 0.92,4.31,92,431,8,8,0,monotone_lower,subadditive_y:215+*
 0.92,4.32,92,432,8,8,0,monotone_lower,subadditive_y:216+*
-0.92,4.33,92,433,8,9,1,monotone_lower,"subadditive_y:92,33+400"
-0.92,4.34,92,434,8,9,1,monotone_lower,"subadditive_y:92,34+400"
+0.92,4.33,92,433,8,8,0,monotone_lower,wide_sheared_parity_strip
+0.92,4.34,92,434,8,8,0,monotone_lower,wide_sheared_parity_strip
 0.92,4.35,92,435,9,9,0,subadditive_y_lower:*-39,"subadditive_y:92,35+400"
 0.92,4.36,92,436,9,9,0,subadditive_y_lower:*-38,"subadditive_y:92,36+400"
 0.92,4.37,92,437,9,9,0,subadditive_y_lower:*-37,"subadditive_y:92,37+400"
@@ -46563,8 +46563,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.92,4.69,92,469,9,9,0,monotone_lower,subadditive_y:146+*
 0.92,4.70,92,470,9,9,0,monotone_lower,subadditive_y:147+*
 0.92,4.71,92,471,9,9,0,monotone_lower,subadditive_y:216+*
-0.92,4.72,92,472,9,10,1,monotone_lower,center_bound
-0.92,4.73,92,473,9,10,1,monotone_lower,"subadditive_y:92,34+439"
+0.92,4.72,92,472,9,9,0,monotone_lower,wide_sheared_parity_strip
+0.92,4.73,92,473,9,9,0,monotone_lower,wide_sheared_parity_strip
 0.92,4.74,92,474,10,10,0,sheared_grid:2x5,"subadditive_y:92,35+439"
 0.92,4.75,92,475,10,10,0,sheared_grid:2x5,"subadditive_y:92,36+439"
 0.92,4.76,92,476,10,10,0,sheared_grid:2x5,"subadditive_y:92,37+439"
@@ -46807,7 +46807,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.93,2.12,93,212,4,4,0,"lattice_exact:D=61,w=(5,6)",subadditive_y:106+*
 0.93,2.13,93,213,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:106+*
 0.93,2.14,93,214,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_y:107+*
-0.93,2.15,93,215,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_y:93,15+200"
+0.93,2.15,93,215,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 0.93,2.16,93,216,5,5,0,subadditive_y_lower:*-36,"subadditive_y:93,16+200"
 0.93,2.17,93,217,5,5,0,subadditive_y_lower:*-35,"subadditive_y:93,17+200"
 0.93,2.18,93,218,5,5,0,subadditive_y_lower:*-34,"subadditive_y:93,18+200"
@@ -46914,7 +46914,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.93,3.19,93,319,6,6,0,monotone_lower,subadditive_y:107+*
 0.93,3.20,93,320,6,6,0,monotone_lower,subadditive_y:107+*
 0.93,3.21,93,321,6,6,0,monotone_lower,subadditive_y:214+*
-0.93,3.22,93,322,6,7,1,monotone_lower,"subadditive_y:93,22+300"
+0.93,3.22,93,322,6,6,0,monotone_lower,wide_sheared_parity_strip
 0.93,3.23,93,323,7,7,0,two_column_odd_chain,"subadditive_y:93,23+300"
 0.93,3.24,93,324,7,7,0,subadditive_y_lower:*-36,"subadditive_y:93,24+300"
 0.93,3.25,93,325,7,7,0,subadditive_y_lower:*-35,"subadditive_y:93,25+300"
@@ -46951,7 +46951,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.93,3.56,93,356,7,7,0,monotone_lower,subadditive_y:107+*
 0.93,3.57,93,357,7,7,0,monotone_lower,subadditive_y:143+*
 0.93,3.58,93,358,7,7,0,monotone_lower,subadditive_y:144+*
-0.93,3.59,93,359,7,8,1,monotone_lower,center_bound
+0.93,3.59,93,359,7,7,0,monotone_lower,wide_sheared_parity_strip
 0.93,3.60,93,360,8,8,0,sheared_grid:2x4,center_bound
 0.93,3.61,93,361,8,8,0,sheared_grid:2x4,center_bound
 0.93,3.62,93,362,8,8,0,sheared_grid:2x4,center_bound
@@ -47021,8 +47021,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.93,4.26,93,426,8,8,0,monotone_lower,subadditive_y:212+*
 0.93,4.27,93,427,8,8,0,monotone_lower,subadditive_y:213+*
 0.93,4.28,93,428,8,8,0,monotone_lower,subadditive_y:214+*
-0.93,4.29,93,429,8,9,1,monotone_lower,"subadditive_y:93,29+400"
-0.93,4.30,93,430,8,9,1,monotone_lower,"subadditive_y:93,30+400"
+0.93,4.29,93,429,8,8,0,monotone_lower,wide_sheared_parity_strip
+0.93,4.30,93,430,8,8,0,monotone_lower,wide_sheared_parity_strip
 0.93,4.31,93,431,9,9,0,subadditive_y_lower:*-36,"subadditive_y:93,31+400"
 0.93,4.32,93,432,9,9,0,subadditive_y_lower:*-35,"subadditive_y:93,32+400"
 0.93,4.33,93,433,9,9,0,subadditive_y_lower:*-34,"subadditive_y:93,33+400"
@@ -47058,7 +47058,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.93,4.63,93,463,9,9,0,monotone_lower,subadditive_y:143+*
 0.93,4.64,93,464,9,9,0,monotone_lower,subadditive_y:214+*
 0.93,4.65,93,465,9,9,0,monotone_lower,subadditive_y:144+*
-0.93,4.66,93,466,9,10,1,monotone_lower,center_bound
+0.93,4.66,93,466,9,9,0,monotone_lower,wide_sheared_parity_strip
 0.93,4.67,93,467,10,10,0,sheared_grid:2x5,center_bound
 0.93,4.68,93,468,10,10,0,sheared_grid:2x5,center_bound
 0.93,4.69,93,469,10,10,0,sheared_grid:2x5,center_bound
@@ -47412,7 +47412,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.94,3.16,94,316,6,6,0,monotone_lower,subadditive_y:106+*
 0.94,3.17,94,317,6,6,0,monotone_lower,subadditive_y:106+*
 0.94,3.18,94,318,6,6,0,monotone_lower,subadditive_y:212+*
-0.94,3.19,94,319,6,7,1,monotone_lower,"subadditive_y:94,19+300"
+0.94,3.19,94,319,6,6,0,monotone_lower,wide_sheared_parity_strip
 0.94,3.20,94,320,7,7,0,subadditive_y_lower:*-34,"subadditive_y:94,20+300"
 0.94,3.21,94,321,7,7,0,subadditive_y_lower:*-33,"subadditive_y:94,21+300"
 0.94,3.22,94,322,7,7,0,subadditive_y_lower:*-32,"subadditive_y:94,22+300"
@@ -47446,7 +47446,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.94,3.50,94,350,7,7,0,monotone_lower,subadditive_y:106+*
 0.94,3.51,94,351,7,7,0,monotone_lower,subadditive_y:106+*
 0.94,3.52,94,352,7,7,0,monotone_lower,subadditive_y:140+*
-0.94,3.53,94,353,7,8,1,monotone_lower,center_bound
+0.94,3.53,94,353,7,7,0,monotone_lower,wide_sheared_parity_strip
 0.94,3.54,94,354,8,8,0,sheared_grid:2x4,center_bound
 0.94,3.55,94,355,8,8,0,sheared_grid:2x4,center_bound
 0.94,3.56,94,356,8,8,0,sheared_grid:2x4,center_bound
@@ -47518,7 +47518,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.94,4.22,94,422,8,8,0,monotone_lower,subadditive_y:210+*
 0.94,4.23,94,423,8,8,0,monotone_lower,subadditive_y:211+*
 0.94,4.24,94,424,8,8,0,monotone_lower,subadditive_y:212+*
-0.94,4.25,94,425,8,9,1,monotone_lower,"subadditive_y:94,25+400"
+0.94,4.25,94,425,8,8,0,monotone_lower,wide_sheared_parity_strip
 0.94,4.26,94,426,9,9,0,subadditive_y_lower:*-34,"subadditive_y:94,26+400"
 0.94,4.27,94,427,9,9,0,subadditive_y_lower:*-33,"subadditive_y:94,27+400"
 0.94,4.28,94,428,9,9,0,subadditive_y_lower:*-32,"subadditive_y:94,28+400"
@@ -47552,7 +47552,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.94,4.56,94,456,9,9,0,monotone_lower,subadditive_y:139+*
 0.94,4.57,94,457,9,9,0,monotone_lower,subadditive_y:140+*
 0.94,4.58,94,458,9,9,0,monotone_lower,subadditive_y:212+*
-0.94,4.59,94,459,9,10,1,monotone_lower,center_bound
+0.94,4.59,94,459,9,9,0,monotone_lower,wide_sheared_parity_strip
 0.94,4.60,94,460,10,10,0,sheared_grid:2x5,center_bound
 0.94,4.61,94,461,10,10,0,sheared_grid:2x5,center_bound
 0.94,4.62,94,462,10,10,0,sheared_grid:2x5,center_bound
@@ -47941,7 +47941,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.95,3.44,95,344,7,7,0,monotone_lower,subadditive_y:105+*
 0.95,3.45,95,345,7,7,0,monotone_lower,subadditive_y:105+*
 0.95,3.46,95,346,7,7,0,monotone_lower,subadditive_y:136+*
-0.95,3.47,95,347,7,8,1,monotone_lower,center_bound
+0.95,3.47,95,347,7,7,0,monotone_lower,wide_sheared_parity_strip
 0.95,3.48,95,348,8,8,0,sheared_grid:2x4,center_bound
 0.95,3.49,95,349,8,8,0,sheared_grid:2x4,center_bound
 0.95,3.50,95,350,8,8,0,sheared_grid:2x4,center_bound
@@ -48015,7 +48015,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.95,4.18,95,418,8,8,0,monotone_lower,subadditive_y:208+*
 0.95,4.19,95,419,8,8,0,monotone_lower,subadditive_y:209+*
 0.95,4.20,95,420,8,8,0,monotone_lower,subadditive_y:210+*
-0.95,4.21,95,421,8,9,1,monotone_lower,"subadditive_y:95,21+400"
+0.95,4.21,95,421,8,8,0,monotone_lower,wide_sheared_parity_strip
 0.95,4.22,95,422,9,9,0,subadditive_y_lower:*-31,"subadditive_y:95,22+400"
 0.95,4.23,95,423,9,9,0,subadditive_y_lower:*-30,"subadditive_y:95,23+400"
 0.95,4.24,95,424,9,9,0,subadditive_y_lower:*-29,"subadditive_y:95,24+400"
@@ -48046,7 +48046,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.95,4.49,95,449,9,9,0,monotone_lower,subadditive_y:135+*
 0.95,4.50,95,450,9,9,0,monotone_lower,subadditive_y:136+*
 0.95,4.51,95,451,9,9,0,monotone_lower,subadditive_y:210+*
-0.95,4.52,95,452,9,10,1,monotone_lower,center_bound
+0.95,4.52,95,452,9,9,0,monotone_lower,wide_sheared_parity_strip
 0.95,4.53,95,453,10,10,0,sheared_grid:2x5,center_bound
 0.95,4.54,95,454,10,10,0,sheared_grid:2x5,center_bound
 0.95,4.55,95,455,10,10,0,sheared_grid:2x5,center_bound
@@ -49423,7 +49423,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.98,3.23,98,323,7,7,0,subadditive_y_lower:*-4,subadditive_y:102+*
 0.98,3.24,98,324,7,7,0,subadditive_y_lower:*-3,subadditive_y:102+*
 0.98,3.25,98,325,7,7,0,subadditive_y_lower:*-2,subadditive_y:121+*
-0.98,3.26,98,326,7,8,1,subadditive_y_lower:*-1,center_bound
+0.98,3.26,98,326,7,7,0,subadditive_y_lower:*-1,wide_sheared_parity_strip
 0.98,3.27,98,327,8,8,0,sheared_grid:2x4,center_bound
 0.98,3.28,98,328,8,8,0,sheared_grid:2x4,center_bound
 0.98,3.29,98,329,8,8,0,sheared_grid:2x4,center_bound
@@ -49525,7 +49525,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.98,4.25,98,425,9,9,0,subadditive_y_lower:*-4,subadditive_y:120+*
 0.98,4.26,98,426,9,9,0,subadditive_y_lower:*-3,subadditive_y:121+*
 0.98,4.27,98,427,9,9,0,subadditive_y_lower:*-2,subadditive_y:204+*
-0.98,4.28,98,428,9,10,1,subadditive_y_lower:*-1,center_bound
+0.98,4.28,98,428,9,9,0,subadditive_y_lower:*-1,wide_sheared_parity_strip
 0.98,4.29,98,429,10,10,0,sheared_grid:2x5,center_bound
 0.98,4.30,98,430,10,10,0,sheared_grid:2x5,center_bound
 0.98,4.31,98,431,10,10,0,sheared_grid:2x5,center_bound
@@ -67887,7 +67887,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.35,2.50,135,250,6,7,1,axis_grid,subadditive_y:72+*
 1.35,2.51,135,251,6,7,1,axis_grid,subadditive_y:73+*
 1.35,2.52,135,252,6,7,1,axis_grid,subadditive_y:74+*
-1.35,2.53,135,253,6,8,2,axis_grid,center_bound
+1.35,2.53,135,253,6,7,1,axis_grid,subadditive_x:56+*
 1.35,2.54,135,254,6,8,2,axis_grid,center_bound
 1.35,2.55,135,255,6,8,2,axis_grid,center_bound
 1.35,2.56,135,256,6,8,2,axis_grid,center_bound
@@ -67962,7 +67962,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.35,3.25,135,325,8,9,1,axis_grid,center_bound
 1.35,3.26,135,326,8,9,1,axis_grid,subadditive_y:148+*
 1.35,3.27,135,327,8,9,1,axis_grid,subadditive_x:59+*
-1.35,3.28,135,328,8,10,2,axis_grid,center_bound
+1.35,3.28,135,328,8,9,1,axis_grid,subadditive_x:59+*
 1.35,3.29,135,329,8,10,2,axis_grid,center_bound
 1.35,3.30,135,330,8,10,2,axis_grid,center_bound
 1.35,3.31,135,331,8,10,2,axis_grid,center_bound
@@ -68959,7 +68959,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.37,3.20,137,320,8,9,1,axis_grid,center_bound
 1.37,3.21,137,321,8,9,1,axis_grid,center_bound
 1.37,3.22,137,322,8,9,1,axis_grid,subadditive_y:145+*
-1.37,3.23,137,323,8,10,2,axis_grid,center_bound
+1.37,3.23,137,323,8,9,1,axis_grid,subadditive_x:60+*
 1.37,3.24,137,324,8,10,2,axis_grid,center_bound
 1.37,3.25,137,325,8,10,2,axis_grid,center_bound
 1.37,3.26,137,326,8,10,2,axis_grid,center_bound
@@ -73881,7 +73881,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.47,2.32,147,232,6,7,1,axis_grid,subadditive_x:61+*
 1.47,2.33,147,233,6,7,1,axis_grid,subadditive_x:62+*
 1.47,2.34,147,234,6,7,1,axis_grid,subadditive_x:62+*
-1.47,2.35,147,235,6,8,2,axis_grid,center_bound
+1.47,2.35,147,235,6,7,1,axis_grid,subadditive_x:62+*
 1.47,2.36,147,236,6,8,2,axis_grid,center_bound
 1.47,2.37,147,237,6,8,2,axis_grid,center_bound
 1.47,2.38,147,238,6,8,2,axis_grid,center_bound
@@ -107807,7 +107807,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.15,0.90,215,90,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:106+*
 2.15,0.91,215,91,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:107+*
 2.15,0.92,215,92,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:107+*
-2.15,0.93,215,93,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_x:15+200,93"
+2.15,0.93,215,93,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 2.15,0.94,215,94,5,5,0,subadditive_x_lower:*-32,"subadditive_x:15+200,94"
 2.15,0.95,215,95,5,5,0,subadditive_x_lower:*-27,"subadditive_x:15+200,95"
 2.15,0.96,215,96,5,5,0,subadditive_x_lower:*-22,"subadditive_x:15+200,96"
@@ -108808,7 +108808,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.17,0.89,217,89,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:108+*
 2.17,0.90,217,90,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:108+*
 2.17,0.91,217,91,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:108+*
-2.17,0.92,217,92,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_x:17+200,92"
+2.17,0.92,217,92,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 2.17,0.93,217,93,5,5,0,subadditive_x_lower:*-35,"subadditive_x:17+200,93"
 2.17,0.94,217,94,5,5,0,subadditive_x_lower:*-30,"subadditive_x:17+200,94"
 2.17,0.95,217,95,5,5,0,subadditive_x_lower:*-25,"subadditive_x:17+200,95"
@@ -109809,7 +109809,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.19,0.88,219,88,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:109+*
 2.19,0.89,219,89,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:107+*
 2.19,0.90,219,90,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:108+*
-2.19,0.91,219,91,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_x:19+200,91"
+2.19,0.91,219,91,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 2.19,0.92,219,92,5,5,0,subadditive_x_lower:*-38,"subadditive_x:19+200,92"
 2.19,0.93,219,93,5,5,0,subadditive_x_lower:*-33,"subadditive_x:19+200,93"
 2.19,0.94,219,94,5,5,0,subadditive_x_lower:*-28,"subadditive_x:19+200,94"
@@ -113814,7 +113814,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.27,0.85,227,85,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:110+*
 2.27,0.86,227,86,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:111+*
 2.27,0.87,227,87,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:113+*
-2.27,0.88,227,88,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_x:27+200,88"
+2.27,0.88,227,88,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 2.27,0.89,227,89,5,5,0,subadditive_x_lower:*-44,"subadditive_x:27+200,89"
 2.27,0.90,227,90,5,5,0,monotone_lower,"subadditive_x:27+200,90"
 2.27,0.91,227,91,5,5,0,monotone_lower,"subadditive_x:27+200,91"
@@ -114815,7 +114815,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.29,0.84,229,84,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:111+*
 2.29,0.85,229,85,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:112+*
 2.29,0.86,229,86,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:113+*
-2.29,0.87,229,87,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_x:29+200,87"
+2.29,0.87,229,87,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 2.29,0.88,229,88,5,5,0,subadditive_x_lower:*-46,"subadditive_x:29+200,88"
 2.29,0.89,229,89,5,5,0,subadditive_x_lower:*-42,"subadditive_x:29+200,89"
 2.29,0.90,229,90,5,5,0,monotone_lower,"subadditive_x:29+200,90"
@@ -117819,7 +117819,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.35,0.82,235,82,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:114+*
 2.35,0.83,235,83,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:115+*
 2.35,0.84,235,84,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:117+*
-2.35,0.85,235,85,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_x:27+208,85"
+2.35,0.85,235,85,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 2.35,0.86,235,86,5,5,0,subadditive_x_lower:*-49,"subadditive_x:31+204,86"
 2.35,0.87,235,87,5,5,0,subadditive_x_lower:*-45,"subadditive_x:35+200,87"
 2.35,0.88,235,88,5,5,0,subadditive_x_lower:*-40,"subadditive_x:35+200,88"
@@ -117881,7 +117881,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.35,1.44,235,144,6,7,1,axis_grid,"symmetry:144,235"
 2.35,1.45,235,145,6,7,1,axis_grid,"symmetry:145,235"
 2.35,1.46,235,146,6,7,1,axis_grid,"symmetry:146,235"
-2.35,1.47,235,147,6,8,2,axis_grid,center_bound
+2.35,1.47,235,147,6,7,1,axis_grid,subadditive_y:62+*
 2.35,1.48,235,148,6,8,2,axis_grid,center_bound
 2.35,1.49,235,149,6,8,2,axis_grid,center_bound
 2.35,1.50,235,150,6,8,2,axis_grid,center_bound
@@ -121824,7 +121824,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.43,0.79,243,79,4,4,0,"lattice_average:D=2,w=(1,1)","subadditive_x:60+183,79"
 2.43,0.80,243,80,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:119+*
 2.43,0.81,243,81,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:120+*
-2.43,0.82,243,82,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_x:15+228,82"
+2.43,0.82,243,82,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 2.43,0.83,243,83,5,5,0,"symmetry:83,243","subadditive_x:23+220,83"
 2.43,0.84,243,84,5,5,0,monotone_lower,"subadditive_x:27+216,84"
 2.43,0.85,243,85,5,5,0,monotone_lower,"subadditive_x:35+208,85"
@@ -124828,7 +124828,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.49,0.77,249,77,4,4,0,"lattice_average:D=2,w=(1,1)","subadditive_x:60+189,77"
 2.49,0.78,249,78,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:124+*
 2.49,0.79,249,79,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:124+*
-2.49,0.80,249,80,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_x:13+236,80"
+2.49,0.80,249,80,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 2.49,0.81,249,81,5,5,0,subadditive_x_lower:*-57,"subadditive_x:17+232,81"
 2.49,0.82,249,82,5,5,0,monotone_lower,"subadditive_x:21+228,82"
 2.49,0.83,249,83,5,5,0,monotone_lower,"subadditive_x:29+220,83"
@@ -126831,7 +126831,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.53,0.76,253,76,4,4,0,"lattice_average:D=2,w=(1,1)","subadditive_x:61+192,76"
 2.53,0.77,253,77,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:126+*
 2.53,0.78,253,78,4,4,0,"lattice_average:D=2,w=(1,1)",subadditive_x:126+*
-2.53,0.79,253,79,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_x:9+244,79"
+2.53,0.79,253,79,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 2.53,0.80,253,80,5,5,0,subadditive_x_lower:*-57,"subadditive_x:17+236,80"
 2.53,0.81,253,81,5,5,0,subadditive_x_lower:*-53,"subadditive_x:21+232,81"
 2.53,0.82,253,82,5,5,0,monotone_lower,"subadditive_x:25+228,82"
@@ -126887,7 +126887,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.53,1.32,253,132,6,7,1,axis_grid,subadditive_x:74+*
 2.53,1.33,253,133,6,7,1,axis_grid,subadditive_x:74+*
 2.53,1.34,253,134,6,7,1,axis_grid,subadditive_x:73+*
-2.53,1.35,253,135,6,8,2,axis_grid,center_bound
+2.53,1.35,253,135,6,7,1,axis_grid,subadditive_y:56+*
 2.53,1.36,253,136,6,8,2,axis_grid,center_bound
 2.53,1.37,253,137,6,8,2,axis_grid,center_bound
 2.53,1.38,253,138,6,8,2,axis_grid,center_bound
@@ -128347,7 +128347,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.56,0.89,256,89,5,5,0,monotone_lower,subadditive_x:102+*
 2.56,0.90,256,90,5,5,0,monotone_lower,subadditive_x:104+*
 2.56,0.91,256,91,5,5,0,monotone_lower,subadditive_x:107+*
-2.56,0.92,256,92,5,6,1,monotone_lower,center_bound
+2.56,0.92,256,92,5,5,0,monotone_lower,wide_sheared_parity_strip
 2.56,0.93,256,93,6,6,0,sheared_grid:2x3,center_bound
 2.56,0.94,256,94,6,6,0,sheared_grid:2x3,center_bound
 2.56,0.95,256,95,6,6,0,sheared_grid:2x3,center_bound
@@ -129835,7 +129835,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.59,0.74,259,74,4,4,0,"lattice_average:D=2,w=(1,1)","subadditive_x:58+201,74"
 2.59,0.75,259,75,4,4,0,"lattice_average:D=2,w=(1,1)","subadditive_x:61+198,75"
 2.59,0.76,259,76,4,4,0,"lattice_average:D=2,w=(1,1)",ordered_center_strip
-2.59,0.77,259,77,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_x:7+252,77"
+2.59,0.77,259,77,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 2.59,0.78,259,78,5,5,0,subadditive_x_lower:*-60,"subadditive_x:11+248,78"
 2.59,0.79,259,79,5,5,0,subadditive_x_lower:*-56,"subadditive_x:15+244,79"
 2.59,0.80,259,80,5,5,0,subadditive_x_lower:*-51,"subadditive_x:23+236,80"
@@ -130851,7 +130851,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.61,0.88,261,88,5,5,0,monotone_lower,subadditive_x:104+*
 2.61,0.89,261,89,5,5,0,monotone_lower,subadditive_x:107+*
 2.61,0.90,261,90,5,5,0,monotone_lower,subadditive_x:109+*
-2.61,0.91,261,91,5,6,1,monotone_lower,center_bound
+2.61,0.91,261,91,5,5,0,monotone_lower,wide_sheared_parity_strip
 2.61,0.92,261,92,6,6,0,sheared_grid:2x3,center_bound
 2.61,0.93,261,93,6,6,0,sheared_grid:2x3,center_bound
 2.61,0.94,261,94,6,6,0,sheared_grid:2x3,"subadditive_x:27+234,94"
@@ -131838,7 +131838,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.63,0.73,263,73,4,4,0,"lattice_average:D=2,w=(1,1)","subadditive_x:59+204,73"
 2.63,0.74,263,74,4,4,0,"lattice_average:D=2,w=(1,1)","subadditive_x:62+201,74"
 2.63,0.75,263,75,4,4,0,"lattice_average:D=2,w=(1,1)","subadditive_x:65+198,75"
-2.63,0.76,263,76,4,5,1,"lattice_average:D=2,w=(1,1)","subadditive_x:7+256,76"
+2.63,0.76,263,76,4,4,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 2.63,0.77,263,77,5,5,0,subadditive_x_lower:*-61,"subadditive_x:11+252,77"
 2.63,0.78,263,78,5,5,0,subadditive_x_lower:*-56,"subadditive_x:15+248,78"
 2.63,0.79,263,79,5,5,0,subadditive_x_lower:*-52,"subadditive_x:19+244,79"
@@ -135358,7 +135358,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.70,0.86,270,86,5,5,0,monotone_lower,subadditive_x:107+*
 2.70,0.87,270,87,5,5,0,monotone_lower,subadditive_x:110+*
 2.70,0.88,270,88,5,5,0,monotone_lower,subadditive_x:110+*
-2.70,0.89,270,89,5,6,1,monotone_lower,center_bound
+2.70,0.89,270,89,5,5,0,monotone_lower,wide_sheared_parity_strip
 2.70,0.90,270,90,6,6,0,monotone_lower,"subadditive_x:27+243,90"
 2.70,0.91,270,91,6,6,0,monotone_lower,"subadditive_x:29+241,91"
 2.70,0.92,270,92,6,6,0,monotone_lower,"subadditive_x:31+239,92"
@@ -139865,7 +139865,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.79,0.84,279,84,5,5,0,monotone_lower,subadditive_x:112+*
 2.79,0.85,279,85,5,5,0,monotone_lower,subadditive_x:110+*
 2.79,0.86,279,86,5,5,0,monotone_lower,subadditive_x:112+*
-2.79,0.87,279,87,5,6,1,monotone_lower,"subadditive_x:30+249,87"
+2.79,0.87,279,87,5,5,0,monotone_lower,wide_sheared_parity_strip
 2.79,0.88,279,88,6,6,0,sheared_grid:2x3,"subadditive_x:32+247,88"
 2.79,0.89,279,89,6,6,0,sheared_grid:2x3,"subadditive_x:34+245,89"
 2.79,0.90,279,90,6,6,0,monotone_lower,"subadditive_x:36+243,90"
@@ -150882,7 +150882,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.01,0.79,301,79,5,5,0,"lattice_average:D=2,w=(1,1)","subadditive_x:57+244,79"
 3.01,0.80,301,80,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_x:118+*
 3.01,0.81,301,81,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_x:120+*
-3.01,0.82,301,82,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:16+285,82"
+3.01,0.82,301,82,5,5,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.01,0.83,301,83,6,6,0,monotone_lower,"subadditive_x:26+275,83"
 3.01,0.84,301,84,6,6,0,monotone_lower,"subadditive_x:31+270,84"
 3.01,0.85,301,85,6,6,0,monotone_lower,"subadditive_x:41+260,85"
@@ -154888,7 +154888,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.09,0.77,309,77,5,5,0,"lattice_average:D=2,w=(1,1)","subadditive_x:57+252,77"
 3.09,0.78,309,78,5,5,0,"lattice_average:D=2,w=(1,1)","subadditive_x:61+248,78"
 3.09,0.79,309,79,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_x:123+*
-3.09,0.80,309,80,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:14+295,80"
+3.09,0.80,309,80,5,5,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.09,0.81,309,81,6,6,0,sheared_grid:2x3,"subadditive_x:19+290,81"
 3.09,0.82,309,82,6,6,0,monotone_lower,"subadditive_x:24+285,82"
 3.09,0.83,309,83,6,6,0,monotone_lower,"subadditive_x:34+275,83"
@@ -157392,7 +157392,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.14,0.76,314,76,5,5,0,"lattice_average:D=2,w=(1,1)","subadditive_x:58+256,76"
 3.14,0.77,314,77,5,5,0,"lattice_average:D=2,w=(1,1)","subadditive_x:62+252,77"
 3.14,0.78,314,78,5,5,0,"lattice_average:D=2,w=(1,1)",subadditive_x:125+*
-3.14,0.79,314,79,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:9+305,79"
+3.14,0.79,314,79,5,5,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.14,0.80,314,80,6,6,0,sheared_grid:2x3,"subadditive_x:19+295,80"
 3.14,0.81,314,81,6,6,0,sheared_grid:2x3,"subadditive_x:24+290,81"
 3.14,0.82,314,82,6,6,0,monotone_lower,"subadditive_x:29+285,82"
@@ -159912,7 +159912,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.19,0.91,319,91,6,6,0,monotone_lower,subadditive_x:106+*
 3.19,0.92,319,92,6,6,0,monotone_lower,subadditive_x:107+*
 3.19,0.93,319,93,6,6,0,monotone_lower,subadditive_x:107+*
-3.19,0.94,319,94,6,7,1,monotone_lower,"subadditive_x:19+300,94"
+3.19,0.94,319,94,6,6,0,monotone_lower,wide_sheared_parity_strip
 3.19,0.95,319,95,7,7,0,subadditive_x_lower:*-29,"subadditive_x:19+300,95"
 3.19,0.96,319,96,7,7,0,subadditive_x_lower:*-22,"subadditive_x:19+300,96"
 3.19,0.97,319,97,7,7,0,subadditive_x_lower:*-15,"subadditive_x:19+300,97"
@@ -161414,7 +161414,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.22,0.90,322,90,6,6,0,monotone_lower,subadditive_x:107+*
 3.22,0.91,322,91,6,6,0,monotone_lower,subadditive_x:108+*
 3.22,0.92,322,92,6,6,0,monotone_lower,subadditive_x:108+*
-3.22,0.93,322,93,6,7,1,monotone_lower,"subadditive_x:22+300,93"
+3.22,0.93,322,93,6,6,0,monotone_lower,wide_sheared_parity_strip
 3.22,0.94,322,94,7,7,0,subadditive_x_lower:*-32,"subadditive_x:22+300,94"
 3.22,0.95,322,95,7,7,0,subadditive_x_lower:*-26,"subadditive_x:22+300,95"
 3.22,0.96,322,96,7,7,0,subadditive_x_lower:*-19,"subadditive_x:22+300,96"
@@ -161899,7 +161899,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.23,0.74,323,74,5,5,0,"lattice_average:D=2,w=(1,1)","subadditive_x:55+268,74"
 3.23,0.75,323,75,5,5,0,"lattice_average:D=2,w=(1,1)","subadditive_x:59+264,75"
 3.23,0.76,323,76,5,5,0,"lattice_average:D=2,w=(1,1)",ordered_center_strip
-3.23,0.77,323,77,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:8+315,77"
+3.23,0.77,323,77,5,5,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.23,0.78,323,78,6,6,0,sheared_grid:2x3,"subadditive_x:13+310,78"
 3.23,0.79,323,79,6,6,0,sheared_grid:2x3,"subadditive_x:18+305,79"
 3.23,0.80,323,80,6,6,0,sheared_grid:2x3,"subadditive_x:28+295,80"
@@ -161959,7 +161959,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.23,1.34,323,134,8,9,1,axis_grid,center_bound
 3.23,1.35,323,135,8,9,1,axis_grid,center_bound
 3.23,1.36,323,136,8,9,1,axis_grid,center_bound
-3.23,1.37,323,137,8,10,2,axis_grid,center_bound
+3.23,1.37,323,137,8,9,1,axis_grid,subadditive_y:60+*
 3.23,1.38,323,138,8,10,2,axis_grid,center_bound
 3.23,1.39,323,139,8,10,2,axis_grid,center_bound
 3.23,1.40,323,140,8,10,2,axis_grid,center_bound
@@ -162916,7 +162916,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.25,0.89,325,89,6,6,0,monotone_lower,subadditive_x:109+*
 3.25,0.90,325,90,6,6,0,monotone_lower,subadditive_x:109+*
 3.25,0.91,325,91,6,6,0,monotone_lower,subadditive_x:109+*
-3.25,0.92,325,92,6,7,1,monotone_lower,"subadditive_x:25+300,92"
+3.25,0.92,325,92,6,6,0,monotone_lower,wide_sheared_parity_strip
 3.25,0.93,325,93,7,7,0,subadditive_x_lower:*-35,"subadditive_x:25+300,93"
 3.25,0.94,325,94,7,7,0,subadditive_x_lower:*-29,"subadditive_x:25+300,94"
 3.25,0.95,325,95,7,7,0,subadditive_x_lower:*-23,"subadditive_x:25+300,95"
@@ -163417,13 +163417,13 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.26,0.89,326,89,6,6,0,monotone_lower,subadditive_x:109+*
 3.26,0.90,326,90,6,6,0,monotone_lower,subadditive_x:109+*
 3.26,0.91,326,91,6,6,0,monotone_lower,subadditive_x:109+*
-3.26,0.92,326,92,6,7,1,monotone_lower,"subadditive_x:26+300,92"
+3.26,0.92,326,92,6,6,0,monotone_lower,wide_sheared_parity_strip
 3.26,0.93,326,93,7,7,0,subadditive_x_lower:*-34,"subadditive_x:26+300,93"
 3.26,0.94,326,94,7,7,0,subadditive_x_lower:*-28,"subadditive_x:26+300,94"
 3.26,0.95,326,95,7,7,0,subadditive_x_lower:*-22,"subadditive_x:26+300,95"
 3.26,0.96,326,96,7,7,0,subadditive_x_lower:*-15,"subadditive_x:26+300,96"
 3.26,0.97,326,97,7,7,0,subadditive_x_lower:*-8,subadditive_x:101+*
-3.26,0.98,326,98,7,8,1,subadditive_x_lower:*-1,center_bound
+3.26,0.98,326,98,7,7,0,subadditive_x_lower:*-1,wide_sheared_parity_strip
 3.26,0.99,326,99,8,8,0,monotone_lower,center_bound
 3.26,1.00,326,100,8,8,0,axis_grid,center_bound
 3.26,1.01,326,101,8,8,0,axis_grid,center_bound
@@ -164403,7 +164403,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.28,0.73,328,73,5,5,0,"lattice_average:D=2,w=(1,1)","subadditive_x:56+272,73"
 3.28,0.74,328,74,5,5,0,"lattice_average:D=2,w=(1,1)","subadditive_x:60+268,74"
 3.28,0.75,328,75,5,5,0,"lattice_average:D=2,w=(1,1)","subadditive_x:64+264,75"
-3.28,0.76,328,76,5,6,1,"lattice_average:D=2,w=(1,1)","subadditive_x:8+320,76"
+3.28,0.76,328,76,5,5,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.28,0.77,328,77,6,6,0,sheared_grid:2x3,"subadditive_x:13+315,77"
 3.28,0.78,328,78,6,6,0,sheared_grid:2x3,"subadditive_x:18+310,78"
 3.28,0.79,328,79,6,6,0,sheared_grid:2x3,"subadditive_x:23+305,79"
@@ -164418,7 +164418,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.28,0.88,328,88,6,6,0,monotone_lower,subadditive_x:110+*
 3.28,0.89,328,89,6,6,0,monotone_lower,subadditive_x:109+*
 3.28,0.90,328,90,6,6,0,monotone_lower,subadditive_x:109+*
-3.28,0.91,328,91,6,7,1,monotone_lower,"subadditive_x:28+300,91"
+3.28,0.91,328,91,6,6,0,monotone_lower,wide_sheared_parity_strip
 3.28,0.92,328,92,7,7,0,subadditive_x_lower:*-38,"subadditive_x:28+300,92"
 3.28,0.93,328,93,7,7,0,subadditive_x_lower:*-32,"subadditive_x:28+300,93"
 3.28,0.94,328,94,7,7,0,subadditive_x_lower:*-26,"subadditive_x:28+300,94"
@@ -164462,7 +164462,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.28,1.32,328,132,8,9,1,axis_grid,center_bound
 3.28,1.33,328,133,8,9,1,axis_grid,center_bound
 3.28,1.34,328,134,8,9,1,axis_grid,subadditive_x:148+*
-3.28,1.35,328,135,8,10,2,axis_grid,center_bound
+3.28,1.35,328,135,8,9,1,axis_grid,subadditive_y:59+*
 3.28,1.36,328,136,8,10,2,axis_grid,center_bound
 3.28,1.37,328,137,8,10,2,axis_grid,center_bound
 3.28,1.38,328,138,8,10,2,axis_grid,center_bound
@@ -164919,7 +164919,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.29,0.88,329,88,6,6,0,monotone_lower,subadditive_x:110+*
 3.29,0.89,329,89,6,6,0,monotone_lower,subadditive_x:109+*
 3.29,0.90,329,90,6,6,0,monotone_lower,subadditive_x:110+*
-3.29,0.91,329,91,6,7,1,monotone_lower,"subadditive_x:29+300,91"
+3.29,0.91,329,91,6,6,0,monotone_lower,wide_sheared_parity_strip
 3.29,0.92,329,92,7,7,0,subadditive_x_lower:*-37,"subadditive_x:29+300,92"
 3.29,0.93,329,93,7,7,0,subadditive_x_lower:*-31,"subadditive_x:29+300,93"
 3.29,0.94,329,94,7,7,0,subadditive_x_lower:*-25,"subadditive_x:29+300,94"
@@ -168925,7 +168925,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.37,0.86,337,86,6,6,0,monotone_lower,subadditive_x:111+*
 3.37,0.87,337,87,6,6,0,monotone_lower,subadditive_x:112+*
 3.37,0.88,337,88,6,6,0,monotone_lower,subadditive_x:113+*
-3.37,0.89,337,89,6,7,1,monotone_lower,"subadditive_x:37+300,89"
+3.37,0.89,337,89,6,6,0,monotone_lower,wide_sheared_parity_strip
 3.37,0.90,337,90,7,7,0,monotone_lower,"subadditive_x:37+300,90"
 3.37,0.91,337,91,7,7,0,monotone_lower,"subadditive_x:37+300,91"
 3.37,0.92,337,92,7,7,0,monotone_lower,"subadditive_x:37+300,92"
@@ -170427,7 +170427,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.40,0.85,340,85,6,6,0,monotone_lower,subadditive_x:112+*
 3.40,0.86,340,86,6,6,0,monotone_lower,subadditive_x:113+*
 3.40,0.87,340,87,6,6,0,monotone_lower,subadditive_x:114+*
-3.40,0.88,340,88,6,7,1,monotone_lower,"subadditive_x:40+300,88"
+3.40,0.88,340,88,6,6,0,monotone_lower,wide_sheared_parity_strip
 3.40,0.89,340,89,7,7,0,subadditive_x_lower:*-43,"subadditive_x:40+300,89"
 3.40,0.90,340,90,7,7,0,monotone_lower,"subadditive_x:40+300,90"
 3.40,0.91,340,91,7,7,0,monotone_lower,"subadditive_x:40+300,91"
@@ -171929,7 +171929,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.43,0.84,343,84,6,6,0,monotone_lower,subadditive_x:113+*
 3.43,0.85,343,85,6,6,0,monotone_lower,subadditive_x:114+*
 3.43,0.86,343,86,6,6,0,monotone_lower,subadditive_x:114+*
-3.43,0.87,343,87,6,7,1,monotone_lower,"subadditive_x:43+300,87"
+3.43,0.87,343,87,6,6,0,monotone_lower,wide_sheared_parity_strip
 3.43,0.88,343,88,7,7,0,subadditive_x_lower:*-46,"subadditive_x:43+300,88"
 3.43,0.89,343,89,7,7,0,subadditive_x_lower:*-40,"subadditive_x:43+300,89"
 3.43,0.90,343,90,7,7,0,monotone_lower,"subadditive_x:43+300,90"
@@ -172430,7 +172430,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.44,0.84,344,84,6,6,0,monotone_lower,subadditive_x:114+*
 3.44,0.85,344,85,6,6,0,monotone_lower,subadditive_x:114+*
 3.44,0.86,344,86,6,6,0,monotone_lower,subadditive_x:115+*
-3.44,0.87,344,87,6,7,1,monotone_lower,"subadditive_x:44+300,87"
+3.44,0.87,344,87,6,6,0,monotone_lower,wide_sheared_parity_strip
 3.44,0.88,344,88,7,7,0,subadditive_x_lower:*-45,"subadditive_x:44+300,88"
 3.44,0.89,344,89,7,7,0,subadditive_x_lower:*-39,"subadditive_x:44+300,89"
 3.44,0.90,344,90,7,7,0,monotone_lower,subadditive_x:97+*
@@ -173941,7 +173941,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.47,0.92,347,92,7,7,0,monotone_lower,subadditive_x:101+*
 3.47,0.93,347,93,7,7,0,monotone_lower,subadditive_x:103+*
 3.47,0.94,347,94,7,7,0,monotone_lower,subadditive_x:105+*
-3.47,0.95,347,95,7,8,1,monotone_lower,center_bound
+3.47,0.95,347,95,7,7,0,monotone_lower,wide_sheared_parity_strip
 3.47,0.96,347,96,8,8,0,sheared_grid:2x4,center_bound
 3.47,0.97,347,97,8,8,0,sheared_grid:2x4,center_bound
 3.47,0.98,347,98,8,8,0,sheared_grid:2x4,center_bound
@@ -176436,7 +176436,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.52,0.82,352,82,6,6,0,monotone_lower,subadditive_x:116+*
 3.52,0.83,352,83,6,6,0,monotone_lower,subadditive_x:117+*
 3.52,0.84,352,84,6,6,0,monotone_lower,subadditive_x:118+*
-3.52,0.85,352,85,6,7,1,monotone_lower,"subadditive_x:40+312,85"
+3.52,0.85,352,85,6,6,0,monotone_lower,wide_sheared_parity_strip
 3.52,0.86,352,86,7,7,0,subadditive_x_lower:*-48,"subadditive_x:46+306,86"
 3.52,0.87,352,87,7,7,0,subadditive_x_lower:*-43,subadditive_x:97+*
 3.52,0.88,352,88,7,7,0,subadditive_x_lower:*-37,subadditive_x:98+*
@@ -176946,7 +176946,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.53,0.91,353,91,7,7,0,monotone_lower,subadditive_x:103+*
 3.53,0.92,353,92,7,7,0,monotone_lower,subadditive_x:104+*
 3.53,0.93,353,93,7,7,0,monotone_lower,subadditive_x:106+*
-3.53,0.94,353,94,7,8,1,monotone_lower,center_bound
+3.53,0.94,353,94,7,7,0,monotone_lower,wide_sheared_parity_strip
 3.53,0.95,353,95,8,8,0,sheared_grid:2x4,center_bound
 3.53,0.96,353,96,8,8,0,sheared_grid:2x4,center_bound
 3.53,0.97,353,97,8,8,0,sheared_grid:2x4,center_bound
@@ -179951,7 +179951,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.59,0.90,359,90,7,7,0,monotone_lower,subadditive_x:104+*
 3.59,0.91,359,91,7,7,0,monotone_lower,subadditive_x:106+*
 3.59,0.92,359,92,7,7,0,monotone_lower,subadditive_x:107+*
-3.59,0.93,359,93,7,8,1,monotone_lower,center_bound
+3.59,0.93,359,93,7,7,0,monotone_lower,wide_sheared_parity_strip
 3.59,0.94,359,94,8,8,0,sheared_grid:2x4,center_bound
 3.59,0.95,359,95,8,8,0,sheared_grid:2x4,center_bound
 3.59,0.96,359,96,8,8,0,sheared_grid:2x4,center_bound
@@ -180943,7 +180943,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.61,0.80,361,80,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:119+*
 3.61,0.81,361,81,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:120+*
 3.61,0.82,361,82,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:121+*
-3.61,0.83,361,83,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_x:31+330,83"
+3.61,0.83,361,83,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.61,0.84,361,84,7,7,0,subadditive_x_lower:*-51,"subadditive_x:37+324,84"
 3.61,0.85,361,85,7,7,0,subadditive_x_lower:*-45,"subadditive_x:49+312,85"
 3.61,0.86,361,86,7,7,0,subadditive_x_lower:*-39,subadditive_x:99+*
@@ -182445,7 +182445,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.64,0.79,364,79,6,6,0,"lattice_average:D=2,w=(1,1)","subadditive_x:59+305,79"
 3.64,0.80,364,80,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:121+*
 3.64,0.81,364,81,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:121+*
-3.64,0.82,364,82,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_x:22+342,82"
+3.64,0.82,364,82,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.64,0.83,364,83,7,7,0,"symmetry:83,364","subadditive_x:34+330,83"
 3.64,0.84,364,84,7,7,0,monotone_lower,"subadditive_x:40+324,84"
 3.64,0.85,364,85,7,7,0,monotone_lower,"subadditive_x:52+312,85"
@@ -182455,7 +182455,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.64,0.89,364,89,7,7,0,monotone_lower,subadditive_x:106+*
 3.64,0.90,364,90,7,7,0,monotone_lower,subadditive_x:107+*
 3.64,0.91,364,91,7,7,0,monotone_lower,subadditive_x:108+*
-3.64,0.92,364,92,7,8,1,monotone_lower,center_bound
+3.64,0.92,364,92,7,7,0,monotone_lower,wide_sheared_parity_strip
 3.64,0.93,364,93,8,8,0,sheared_grid:2x4,center_bound
 3.64,0.94,364,94,8,8,0,sheared_grid:2x4,"subadditive_x:30+334,94"
 3.64,0.95,364,95,8,8,0,sheared_grid:2x4,"subadditive_x:64+300,95"
@@ -182946,7 +182946,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.65,0.79,365,79,6,6,0,"lattice_average:D=2,w=(1,1)","subadditive_x:60+305,79"
 3.65,0.80,365,80,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:121+*
 3.65,0.81,365,81,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:122+*
-3.65,0.82,365,82,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_x:23+342,82"
+3.65,0.82,365,82,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.65,0.83,365,83,7,7,0,"symmetry:83,365","subadditive_x:35+330,83"
 3.65,0.84,365,84,7,7,0,monotone_lower,"subadditive_x:41+324,84"
 3.65,0.85,365,85,7,7,0,monotone_lower,subadditive_x:99+*
@@ -182956,7 +182956,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.65,0.89,365,89,7,7,0,monotone_lower,subadditive_x:106+*
 3.65,0.90,365,90,7,7,0,monotone_lower,subadditive_x:107+*
 3.65,0.91,365,91,7,7,0,monotone_lower,subadditive_x:149+*
-3.65,0.92,365,92,7,8,1,monotone_lower,center_bound
+3.65,0.92,365,92,7,7,0,monotone_lower,wide_sheared_parity_strip
 3.65,0.93,365,93,8,8,0,sheared_grid:2x4,center_bound
 3.65,0.94,365,94,8,8,0,sheared_grid:2x4,"subadditive_x:31+334,94"
 3.65,0.95,365,95,8,8,0,sheared_grid:2x4,"subadditive_x:65+300,95"
@@ -185450,7 +185450,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.70,0.78,370,78,6,6,0,"lattice_average:D=2,w=(1,1)","subadditive_x:60+310,78"
 3.70,0.79,370,79,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:123+*
 3.70,0.80,370,80,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:124+*
-3.70,0.81,370,81,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_x:22+348,81"
+3.70,0.81,370,81,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.70,0.82,370,82,7,7,0,monotone_lower,"subadditive_x:28+342,82"
 3.70,0.83,370,83,7,7,0,monotone_lower,"subadditive_x:40+330,83"
 3.70,0.84,370,84,7,7,0,monotone_lower,"subadditive_x:46+324,84"
@@ -185460,7 +185460,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.70,0.88,370,88,7,7,0,monotone_lower,subadditive_x:107+*
 3.70,0.89,370,89,7,7,0,monotone_lower,subadditive_x:109+*
 3.70,0.90,370,90,7,7,0,monotone_lower,subadditive_x:152+*
-3.70,0.91,370,91,7,8,1,monotone_lower,center_bound
+3.70,0.91,370,91,7,7,0,monotone_lower,wide_sheared_parity_strip
 3.70,0.92,370,92,8,8,0,sheared_grid:2x4,"subadditive_x:31+339,92"
 3.70,0.93,370,93,8,8,0,sheared_grid:2x4,"subadditive_x:34+336,93"
 3.70,0.94,370,94,8,8,0,sheared_grid:2x4,"subadditive_x:70+300,94"
@@ -185961,7 +185961,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.71,0.88,371,88,7,7,0,monotone_lower,subadditive_x:108+*
 3.71,0.89,371,89,7,7,0,monotone_lower,subadditive_x:109+*
 3.71,0.90,371,90,7,7,0,monotone_lower,subadditive_x:109+*
-3.71,0.91,371,91,7,8,1,monotone_lower,center_bound
+3.71,0.91,371,91,7,7,0,monotone_lower,wide_sheared_parity_strip
 3.71,0.92,371,92,8,8,0,sheared_grid:2x4,"subadditive_x:32+339,92"
 3.71,0.93,371,93,8,8,0,sheared_grid:2x4,"subadditive_x:35+336,93"
 3.71,0.94,371,94,8,8,0,sheared_grid:2x4,"subadditive_x:71+300,94"
@@ -186952,7 +186952,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.73,0.77,373,77,6,6,0,"lattice_average:D=2,w=(1,1)","subadditive_x:58+315,77"
 3.73,0.78,373,78,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:125+*
 3.73,0.79,373,79,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:125+*
-3.73,0.80,373,80,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_x:19+354,80"
+3.73,0.80,373,80,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.73,0.81,373,81,7,7,0,subadditive_x_lower:*-57,"subadditive_x:25+348,81"
 3.73,0.82,373,82,7,7,0,monotone_lower,"subadditive_x:31+342,82"
 3.73,0.83,373,83,7,7,0,monotone_lower,"subadditive_x:43+330,83"
@@ -187453,7 +187453,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.74,0.77,374,77,6,6,0,"lattice_average:D=2,w=(1,1)","subadditive_x:59+315,77"
 3.74,0.78,374,78,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:125+*
 3.74,0.79,374,79,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:125+*
-3.74,0.80,374,80,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_x:20+354,80"
+3.74,0.80,374,80,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.74,0.81,374,81,7,7,0,subadditive_x_lower:*-56,"subadditive_x:26+348,81"
 3.74,0.82,374,82,7,7,0,monotone_lower,"subadditive_x:32+342,82"
 3.74,0.83,374,83,7,7,0,monotone_lower,"subadditive_x:44+330,83"
@@ -189957,7 +189957,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.79,0.76,379,76,6,6,0,"lattice_average:D=2,w=(1,1)","subadditive_x:59+320,76"
 3.79,0.77,379,77,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:127+*
 3.79,0.78,379,78,6,6,0,"lattice_average:D=2,w=(1,1)",subadditive_x:127+*
-3.79,0.79,379,79,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_x:13+366,79"
+3.79,0.79,379,79,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.79,0.80,379,80,7,7,0,subadditive_x_lower:*-56,"subadditive_x:25+354,80"
 3.79,0.81,379,81,7,7,0,subadditive_x_lower:*-51,"subadditive_x:31+348,81"
 3.79,0.82,379,82,7,7,0,monotone_lower,"subadditive_x:37+342,82"
@@ -191470,7 +191470,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.82,0.86,382,86,7,7,0,monotone_lower,subadditive_x:110+*
 3.82,0.87,382,87,7,7,0,monotone_lower,subadditive_x:160+*
 3.82,0.88,382,88,7,7,0,monotone_lower,subadditive_x:112+*
-3.82,0.89,382,89,7,8,1,monotone_lower,"subadditive_x:37+345,89"
+3.82,0.89,382,89,7,7,0,monotone_lower,wide_sheared_parity_strip
 3.82,0.90,382,90,8,8,0,monotone_lower,"subadditive_x:39+343,90"
 3.82,0.91,382,91,8,8,0,monotone_lower,"subadditive_x:41+341,91"
 3.82,0.92,382,92,8,8,0,monotone_lower,"subadditive_x:82+300,92"
@@ -194464,7 +194464,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.88,0.74,388,74,6,6,0,"lattice_average:D=2,w=(1,1)","subadditive_x:53+335,74"
 3.88,0.75,388,75,6,6,0,"lattice_average:D=2,w=(1,1)","subadditive_x:58+330,75"
 3.88,0.76,388,76,6,6,0,"lattice_average:D=2,w=(1,1)",ordered_center_strip
-3.88,0.77,388,77,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_x:10+378,77"
+3.88,0.77,388,77,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.88,0.78,388,78,7,7,0,subadditive_x_lower:*-60,"subadditive_x:16+372,78"
 3.88,0.79,388,79,7,7,0,subadditive_x_lower:*-54,"subadditive_x:22+366,79"
 3.88,0.80,388,80,7,7,0,subadditive_x_lower:*-47,"subadditive_x:34+354,80"
@@ -194475,7 +194475,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.88,0.85,388,85,7,7,0,monotone_lower,subadditive_x:112+*
 3.88,0.86,388,86,7,7,0,monotone_lower,subadditive_x:111+*
 3.88,0.87,388,87,7,7,0,monotone_lower,subadditive_x:113+*
-3.88,0.88,388,88,7,8,1,monotone_lower,"subadditive_x:41+347,88"
+3.88,0.88,388,88,7,7,0,monotone_lower,wide_sheared_parity_strip
 3.88,0.89,388,89,8,8,0,sheared_grid:2x4,"subadditive_x:43+345,89"
 3.88,0.90,388,90,8,8,0,monotone_lower,"subadditive_x:88+300,90"
 3.88,0.91,388,91,8,8,0,monotone_lower,"subadditive_x:88+300,91"
@@ -194965,7 +194965,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.89,0.74,389,74,6,6,0,"lattice_average:D=2,w=(1,1)","subadditive_x:54+335,74"
 3.89,0.75,389,75,6,6,0,"lattice_average:D=2,w=(1,1)","subadditive_x:59+330,75"
 3.89,0.76,389,76,6,6,0,"lattice_average:D=2,w=(1,1)",ordered_center_strip
-3.89,0.77,389,77,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_x:11+378,77"
+3.89,0.77,389,77,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.89,0.78,389,78,7,7,0,subadditive_x_lower:*-59,"subadditive_x:17+372,78"
 3.89,0.79,389,79,7,7,0,subadditive_x_lower:*-53,"subadditive_x:23+366,79"
 3.89,0.80,389,80,7,7,0,subadditive_x_lower:*-46,"subadditive_x:35+354,80"
@@ -196979,7 +196979,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.93,0.84,393,84,7,7,0,monotone_lower,subadditive_x:167+*
 3.93,0.85,393,85,7,7,0,monotone_lower,subadditive_x:113+*
 3.93,0.86,393,86,7,7,0,monotone_lower,subadditive_x:114+*
-3.93,0.87,393,87,7,8,1,monotone_lower,"subadditive_x:44+349,87"
+3.93,0.87,393,87,7,7,0,monotone_lower,wide_sheared_parity_strip
 3.93,0.88,393,88,8,8,0,sheared_grid:2x4,"subadditive_x:46+347,88"
 3.93,0.89,393,89,8,8,0,sheared_grid:2x4,"subadditive_x:93+300,89"
 3.93,0.90,393,90,8,8,0,monotone_lower,"subadditive_x:93+300,90"
@@ -197469,7 +197469,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.94,0.73,394,73,6,6,0,"lattice_average:D=2,w=(1,1)","subadditive_x:54+340,73"
 3.94,0.74,394,74,6,6,0,"lattice_average:D=2,w=(1,1)","subadditive_x:59+335,74"
 3.94,0.75,394,75,6,6,0,"lattice_average:D=2,w=(1,1)","subadditive_x:64+330,75"
-3.94,0.76,394,76,6,7,1,"lattice_average:D=2,w=(1,1)","subadditive_x:10+384,76"
+3.94,0.76,394,76,6,6,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 3.94,0.77,394,77,7,7,0,subadditive_x_lower:*-60,"subadditive_x:16+378,77"
 3.94,0.78,394,78,7,7,0,subadditive_x_lower:*-54,"subadditive_x:22+372,78"
 3.94,0.79,394,79,7,7,0,subadditive_x_lower:*-48,"subadditive_x:28+366,79"
@@ -197480,7 +197480,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 3.94,0.84,394,84,7,7,0,monotone_lower,subadditive_x:112+*
 3.94,0.85,394,85,7,7,0,monotone_lower,subadditive_x:113+*
 3.94,0.86,394,86,7,7,0,monotone_lower,subadditive_x:114+*
-3.94,0.87,394,87,7,8,1,monotone_lower,"subadditive_x:45+349,87"
+3.94,0.87,394,87,7,7,0,monotone_lower,wide_sheared_parity_strip
 3.94,0.88,394,88,8,8,0,sheared_grid:2x4,"subadditive_x:47+347,88"
 3.94,0.89,394,89,8,8,0,sheared_grid:2x4,"subadditive_x:94+300,89"
 3.94,0.90,394,90,8,8,0,monotone_lower,"subadditive_x:94+300,90"
@@ -202989,7 +202989,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.05,0.82,405,82,7,7,0,monotone_lower,subadditive_x:114+*
 4.05,0.83,405,83,7,7,0,monotone_lower,subadditive_x:116+*
 4.05,0.84,405,84,7,7,0,monotone_lower,subadditive_x:117+*
-4.05,0.85,405,85,7,8,1,monotone_lower,"subadditive_x:41+364,85"
+4.05,0.85,405,85,7,7,0,monotone_lower,wide_sheared_parity_strip
 4.05,0.86,405,86,8,8,0,sheared_grid:2x4,"subadditive_x:48+357,86"
 4.05,0.87,405,87,8,8,0,sheared_grid:2x4,subadditive_x:99+*
 4.05,0.88,405,88,8,8,0,sheared_grid:2x4,subadditive_x:100+*
@@ -208999,7 +208999,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.17,0.80,417,80,7,7,0,subadditive_x_lower:*-18,ordered_center_strip
 4.17,0.81,417,81,7,7,0,subadditive_x_lower:*-13,subadditive_x:119+*
 4.17,0.82,417,82,7,7,0,monotone_lower,subadditive_x:120+*
-4.17,0.83,417,83,7,8,1,monotone_lower,"subadditive_x:32+385,83"
+4.17,0.83,417,83,7,7,0,monotone_lower,wide_sheared_parity_strip
 4.17,0.84,417,84,8,8,0,sheared_grid:2x4,"subadditive_x:39+378,84"
 4.17,0.85,417,85,8,8,0,sheared_grid:2x4,subadditive_x:101+*
 4.17,0.86,417,86,8,8,0,sheared_grid:2x4,subadditive_x:103+*
@@ -211015,7 +211015,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.21,0.92,421,92,8,8,0,monotone_lower,subadditive_x:106+*
 4.21,0.93,421,93,8,8,0,monotone_lower,subadditive_x:106+*
 4.21,0.94,421,94,8,8,0,monotone_lower,subadditive_x:106+*
-4.21,0.95,421,95,8,9,1,monotone_lower,"subadditive_x:21+400,95"
+4.21,0.95,421,95,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.21,0.96,421,96,9,9,0,subadditive_x_lower:*-24,"subadditive_x:21+400,96"
 4.21,0.97,421,97,9,9,0,subadditive_x_lower:*-16,"subadditive_x:21+400,97"
 4.21,0.98,421,98,9,9,0,subadditive_x_lower:*-8,subadditive_x:119+*
@@ -211503,7 +211503,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.22,0.79,422,79,7,7,0,subadditive_x_lower:*-20,"subadditive_x:56+366,79"
 4.22,0.80,422,80,7,7,0,subadditive_x_lower:*-13,subadditive_x:120+*
 4.22,0.81,422,81,7,7,0,subadditive_x_lower:*-8,subadditive_x:121+*
-4.22,0.82,422,82,7,8,1,monotone_lower,"subadditive_x:23+399,82"
+4.22,0.82,422,82,7,7,0,monotone_lower,wide_sheared_parity_strip
 4.22,0.83,422,83,8,8,0,sheared_grid:2x4,"subadditive_x:37+385,83"
 4.22,0.84,422,84,8,8,0,sheared_grid:2x4,"subadditive_x:44+378,84"
 4.22,0.85,422,85,8,8,0,sheared_grid:2x4,subadditive_x:104+*
@@ -212004,7 +212004,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.23,0.79,423,79,7,7,0,subadditive_x_lower:*-19,"subadditive_x:57+366,79"
 4.23,0.80,423,80,7,7,0,subadditive_x_lower:*-12,subadditive_x:121+*
 4.23,0.81,423,81,7,7,0,subadditive_x_lower:*-7,subadditive_x:122+*
-4.23,0.82,423,82,7,8,1,"symmetry:82,423","subadditive_x:24+399,82"
+4.23,0.82,423,82,7,7,0,"symmetry:82,423",wide_sheared_parity_strip
 4.23,0.83,423,83,8,8,0,sheared_grid:2x4,"subadditive_x:38+385,83"
 4.23,0.84,423,84,8,8,0,sheared_grid:2x4,"subadditive_x:45+378,84"
 4.23,0.85,423,85,8,8,0,sheared_grid:2x4,subadditive_x:104+*
@@ -213018,7 +213018,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.25,0.91,425,91,8,8,0,monotone_lower,subadditive_x:107+*
 4.25,0.92,425,92,8,8,0,monotone_lower,subadditive_x:107+*
 4.25,0.93,425,93,8,8,0,monotone_lower,subadditive_x:107+*
-4.25,0.94,425,94,8,9,1,monotone_lower,"subadditive_x:25+400,94"
+4.25,0.94,425,94,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.25,0.95,425,95,9,9,0,subadditive_x_lower:*-28,"subadditive_x:25+400,95"
 4.25,0.96,425,96,9,9,0,subadditive_x_lower:*-20,"subadditive_x:25+400,96"
 4.25,0.97,425,97,9,9,0,subadditive_x_lower:*-12,subadditive_x:101+*
@@ -214525,7 +214525,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.28,0.95,428,95,9,9,0,subadditive_x_lower:*-25,"subadditive_x:28+400,95"
 4.28,0.96,428,96,9,9,0,subadditive_x_lower:*-17,subadditive_x:101+*
 4.28,0.97,428,97,9,9,0,subadditive_x_lower:*-9,subadditive_x:102+*
-4.28,0.98,428,98,9,10,1,subadditive_x_lower:*-1,center_bound
+4.28,0.98,428,98,9,9,0,subadditive_x_lower:*-1,wide_sheared_parity_strip
 4.28,0.99,428,99,10,10,0,monotone_lower,center_bound
 4.28,1.00,428,100,10,10,0,axis_grid,center_bound
 4.28,1.01,428,101,10,10,0,axis_grid,center_bound
@@ -215009,7 +215009,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.29,0.78,429,78,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:57+372,78"
 4.29,0.79,429,79,7,7,0,"lattice_average:D=2,w=(1,1)",ordered_center_strip
 4.29,0.80,429,80,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_x:124+*
-4.29,0.81,429,81,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_x:23+406,81"
+4.29,0.81,429,81,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.29,0.82,429,82,8,8,0,monotone_lower,"subadditive_x:30+399,82"
 4.29,0.83,429,83,8,8,0,certified_witness:thin-0p84x4p76-n8-tight.cert.json,"subadditive_x:44+385,83"
 4.29,0.84,429,84,8,8,0,monotone_lower,"subadditive_x:51+378,84"
@@ -215021,7 +215021,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.29,0.90,429,90,8,8,0,monotone_lower,subadditive_x:108+*
 4.29,0.91,429,91,8,8,0,monotone_lower,subadditive_x:108+*
 4.29,0.92,429,92,8,8,0,monotone_lower,subadditive_x:108+*
-4.29,0.93,429,93,8,9,1,monotone_lower,"subadditive_x:29+400,93"
+4.29,0.93,429,93,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.29,0.94,429,94,9,9,0,subadditive_x_lower:*-31,"subadditive_x:29+400,94"
 4.29,0.95,429,95,9,9,0,subadditive_x_lower:*-24,"subadditive_x:29+400,95"
 4.29,0.96,429,96,9,9,0,subadditive_x_lower:*-16,subadditive_x:101+*
@@ -215522,7 +215522,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.30,0.90,430,90,8,8,0,monotone_lower,subadditive_x:108+*
 4.30,0.91,430,91,8,8,0,monotone_lower,subadditive_x:214+*
 4.30,0.92,430,92,8,8,0,monotone_lower,subadditive_x:214+*
-4.30,0.93,430,93,8,9,1,monotone_lower,"subadditive_x:30+400,93"
+4.30,0.93,430,93,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.30,0.94,430,94,9,9,0,subadditive_x_lower:*-30,"subadditive_x:30+400,94"
 4.30,0.95,430,95,9,9,0,subadditive_x_lower:*-23,"subadditive_x:30+400,95"
 4.30,0.96,430,96,9,9,0,subadditive_x_lower:*-15,subadditive_x:101+*
@@ -217012,7 +217012,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.33,0.77,433,77,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:55+378,77"
 4.33,0.78,433,78,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:61+372,78"
 4.33,0.79,433,79,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_x:124+*
-4.33,0.80,433,80,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_x:20+413,80"
+4.33,0.80,433,80,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.33,0.81,433,81,8,8,0,sheared_grid:2x4,"subadditive_x:27+406,81"
 4.33,0.82,433,82,8,8,0,monotone_lower,"subadditive_x:34+399,82"
 4.33,0.83,433,83,8,8,0,monotone_lower,"subadditive_x:48+385,83"
@@ -217024,7 +217024,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.33,0.89,433,89,8,8,0,monotone_lower,subadditive_x:109+*
 4.33,0.90,433,90,8,8,0,monotone_lower,subadditive_x:109+*
 4.33,0.91,433,91,8,8,0,monotone_lower,subadditive_x:109+*
-4.33,0.92,433,92,8,9,1,monotone_lower,"subadditive_x:33+400,92"
+4.33,0.92,433,92,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.33,0.93,433,93,9,9,0,subadditive_x_lower:*-34,"subadditive_x:33+400,93"
 4.33,0.94,433,94,9,9,0,subadditive_x_lower:*-27,"subadditive_x:33+400,94"
 4.33,0.95,433,95,9,9,0,subadditive_x_lower:*-20,subadditive_x:101+*
@@ -217513,7 +217513,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.34,0.77,434,77,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:56+378,77"
 4.34,0.78,434,78,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:62+372,78"
 4.34,0.79,434,79,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_x:125+*
-4.34,0.80,434,80,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_x:21+413,80"
+4.34,0.80,434,80,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.34,0.81,434,81,8,8,0,sheared_grid:2x4,"subadditive_x:28+406,81"
 4.34,0.82,434,82,8,8,0,monotone_lower,"subadditive_x:35+399,82"
 4.34,0.83,434,83,8,8,0,monotone_lower,"subadditive_x:49+385,83"
@@ -217525,7 +217525,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.34,0.89,434,89,8,8,0,monotone_lower,subadditive_x:216+*
 4.34,0.90,434,90,8,8,0,monotone_lower,subadditive_x:216+*
 4.34,0.91,434,91,8,8,0,monotone_lower,subadditive_x:216+*
-4.34,0.92,434,92,8,9,1,monotone_lower,"subadditive_x:34+400,92"
+4.34,0.92,434,92,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.34,0.93,434,93,9,9,0,subadditive_x_lower:*-33,"subadditive_x:34+400,93"
 4.34,0.94,434,94,9,9,0,subadditive_x_lower:*-26,"subadditive_x:34+400,94"
 4.34,0.95,434,95,9,9,0,subadditive_x_lower:*-19,subadditive_x:101+*
@@ -219027,7 +219027,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.37,0.88,437,88,8,8,0,monotone_lower,subadditive_x:110+*
 4.37,0.89,437,89,8,8,0,monotone_lower,subadditive_x:110+*
 4.37,0.90,437,90,8,8,0,monotone_lower,subadditive_x:110+*
-4.37,0.91,437,91,8,9,1,monotone_lower,"subadditive_x:37+400,91"
+4.37,0.91,437,91,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.37,0.92,437,92,9,9,0,subadditive_x_lower:*-37,"subadditive_x:37+400,92"
 4.37,0.93,437,93,9,9,0,subadditive_x_lower:*-30,subadditive_x:100+*
 4.37,0.94,437,94,9,9,0,subadditive_x_lower:*-23,subadditive_x:101+*
@@ -219528,7 +219528,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.38,0.88,438,88,8,8,0,monotone_lower,subadditive_x:218+*
 4.38,0.89,438,89,8,8,0,monotone_lower,subadditive_x:110+*
 4.38,0.90,438,90,8,8,0,monotone_lower,subadditive_x:110+*
-4.38,0.91,438,91,8,9,1,monotone_lower,"subadditive_x:38+400,91"
+4.38,0.91,438,91,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.38,0.92,438,92,9,9,0,subadditive_x_lower:*-36,"subadditive_x:38+400,92"
 4.38,0.93,438,93,9,9,0,subadditive_x_lower:*-29,subadditive_x:100+*
 4.38,0.94,438,94,9,9,0,subadditive_x_lower:*-22,subadditive_x:101+*
@@ -220029,7 +220029,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.39,0.88,439,88,8,8,0,monotone_lower,subadditive_x:219+*
 4.39,0.89,439,89,8,8,0,monotone_lower,subadditive_x:110+*
 4.39,0.90,439,90,8,8,0,monotone_lower,subadditive_x:111+*
-4.39,0.91,439,91,8,9,1,monotone_lower,"subadditive_x:39+400,91"
+4.39,0.91,439,91,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.39,0.92,439,92,9,9,0,subadditive_x_lower:*-35,"subadditive_x:39+400,92"
 4.39,0.93,439,93,9,9,0,subadditive_x_lower:*-28,subadditive_x:100+*
 4.39,0.94,439,94,9,9,0,subadditive_x_lower:*-21,subadditive_x:101+*
@@ -220518,7 +220518,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.40,0.76,440,76,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:56+384,76"
 4.40,0.77,440,77,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:62+378,77"
 4.40,0.78,440,78,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_x:126+*
-4.40,0.79,440,79,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_x:13+427,79"
+4.40,0.79,440,79,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.40,0.80,440,80,8,8,0,sheared_grid:2x4,"subadditive_x:27+413,80"
 4.40,0.81,440,81,8,8,0,sheared_grid:2x4,"subadditive_x:34+406,81"
 4.40,0.82,440,82,8,8,0,monotone_lower,"subadditive_x:41+399,82"
@@ -221019,7 +221019,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.41,0.76,441,76,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:57+384,76"
 4.41,0.77,441,77,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:63+378,77"
 4.41,0.78,441,78,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_x:127+*
-4.41,0.79,441,79,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_x:14+427,79"
+4.41,0.79,441,79,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.41,0.80,441,80,8,8,0,sheared_grid:2x4,"subadditive_x:28+413,80"
 4.41,0.81,441,81,8,8,0,sheared_grid:2x4,"subadditive_x:35+406,81"
 4.41,0.82,441,82,8,8,0,monotone_lower,"subadditive_x:42+399,82"
@@ -224024,7 +224024,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.47,0.75,447,75,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:51+396,75"
 4.47,0.76,447,76,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:63+384,76"
 4.47,0.77,447,77,7,7,0,"lattice_average:D=2,w=(1,1)",subadditive_x:128+*
-4.47,0.78,447,78,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_x:13+434,78"
+4.47,0.78,447,78,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.47,0.79,447,79,8,8,0,sheared_grid:2x4,"subadditive_x:20+427,79"
 4.47,0.80,447,80,8,8,0,sheared_grid:2x4,"subadditive_x:34+413,80"
 4.47,0.81,447,81,8,8,0,sheared_grid:2x4,"subadditive_x:41+406,81"
@@ -225037,7 +225037,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.49,0.86,449,86,8,8,0,monotone_lower,subadditive_x:112+*
 4.49,0.87,449,87,8,8,0,monotone_lower,subadditive_x:113+*
 4.49,0.88,449,88,8,8,0,monotone_lower,subadditive_x:113+*
-4.49,0.89,449,89,8,9,1,monotone_lower,subadditive_x:100+*
+4.49,0.89,449,89,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.49,0.90,449,90,9,9,0,monotone_lower,subadditive_x:100+*
 4.49,0.91,449,91,9,9,0,monotone_lower,subadditive_x:101+*
 4.49,0.92,449,92,9,9,0,monotone_lower,subadditive_x:102+*
@@ -226528,7 +226528,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.52,0.74,452,74,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:50+402,74"
 4.52,0.75,452,75,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:56+396,75"
 4.52,0.76,452,76,7,7,0,"lattice_average:D=2,w=(1,1)",ordered_center_strip
-4.52,0.77,452,77,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_x:11+441,77"
+4.52,0.77,452,77,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.52,0.78,452,78,8,8,0,sheared_grid:2x4,"subadditive_x:18+434,78"
 4.52,0.79,452,79,8,8,0,sheared_grid:2x4,"subadditive_x:25+427,79"
 4.52,0.80,452,80,8,8,0,sheared_grid:2x4,"subadditive_x:39+413,80"
@@ -226546,7 +226546,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.52,0.92,452,92,9,9,0,monotone_lower,subadditive_x:103+*
 4.52,0.93,452,93,9,9,0,monotone_lower,subadditive_x:105+*
 4.52,0.94,452,94,9,9,0,monotone_lower,subadditive_x:138+*
-4.52,0.95,452,95,9,10,1,monotone_lower,center_bound
+4.52,0.95,452,95,9,9,0,monotone_lower,wide_sheared_parity_strip
 4.52,0.96,452,96,10,10,0,sheared_grid:2x5,center_bound
 4.52,0.97,452,97,10,10,0,sheared_grid:2x5,center_bound
 4.52,0.98,452,98,10,10,0,sheared_grid:2x5,center_bound
@@ -227029,7 +227029,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.53,0.74,453,74,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:51+402,74"
 4.53,0.75,453,75,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:57+396,75"
 4.53,0.76,453,76,7,7,0,"lattice_average:D=2,w=(1,1)",ordered_center_strip
-4.53,0.77,453,77,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_x:12+441,77"
+4.53,0.77,453,77,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.53,0.78,453,78,8,8,0,sheared_grid:2x4,"subadditive_x:19+434,78"
 4.53,0.79,453,79,8,8,0,sheared_grid:2x4,"subadditive_x:26+427,79"
 4.53,0.80,453,80,8,8,0,sheared_grid:2x4,"subadditive_x:40+413,80"
@@ -227040,7 +227040,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.53,0.85,453,85,8,8,0,monotone_lower,subadditive_x:113+*
 4.53,0.86,453,86,8,8,0,monotone_lower,subadditive_x:114+*
 4.53,0.87,453,87,8,8,0,monotone_lower,subadditive_x:114+*
-4.53,0.88,453,88,8,9,1,monotone_lower,subadditive_x:100+*
+4.53,0.88,453,88,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.53,0.89,453,89,9,9,0,subadditive_x_lower:*-43,subadditive_x:101+*
 4.53,0.90,453,90,9,9,0,monotone_lower,subadditive_x:102+*
 4.53,0.91,453,91,9,9,0,monotone_lower,subadditive_x:103+*
@@ -227541,7 +227541,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.54,0.85,454,85,8,8,0,monotone_lower,subadditive_x:114+*
 4.54,0.86,454,86,8,8,0,monotone_lower,subadditive_x:114+*
 4.54,0.87,454,87,8,8,0,monotone_lower,subadditive_x:226+*
-4.54,0.88,454,88,8,9,1,monotone_lower,subadditive_x:100+*
+4.54,0.88,454,88,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.54,0.89,454,89,9,9,0,subadditive_x_lower:*-42,subadditive_x:101+*
 4.54,0.90,454,90,9,9,0,monotone_lower,subadditive_x:102+*
 4.54,0.91,454,91,9,9,0,monotone_lower,subadditive_x:103+*
@@ -229043,7 +229043,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.57,0.84,457,84,8,8,0,monotone_lower,subadditive_x:114+*
 4.57,0.85,457,85,8,8,0,monotone_lower,subadditive_x:115+*
 4.57,0.86,457,86,8,8,0,monotone_lower,subadditive_x:115+*
-4.57,0.87,457,87,8,9,1,monotone_lower,subadditive_x:100+*
+4.57,0.87,457,87,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.57,0.88,457,88,9,9,0,two_column_odd_chain,subadditive_x:101+*
 4.57,0.89,457,89,9,9,0,subadditive_x_lower:*-39,subadditive_x:102+*
 4.57,0.90,457,90,9,9,0,monotone_lower,subadditive_x:103+*
@@ -229544,7 +229544,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.58,0.84,458,84,8,8,0,monotone_lower,subadditive_x:115+*
 4.58,0.85,458,85,8,8,0,monotone_lower,subadditive_x:115+*
 4.58,0.86,458,86,8,8,0,monotone_lower,subadditive_x:115+*
-4.58,0.87,458,87,8,9,1,monotone_lower,subadditive_x:101+*
+4.58,0.87,458,87,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.58,0.88,458,88,9,9,0,two_column_odd_chain,subadditive_x:102+*
 4.58,0.89,458,89,9,9,0,subadditive_x_lower:*-38,subadditive_x:103+*
 4.58,0.90,458,90,9,9,0,monotone_lower,subadditive_x:103+*
@@ -230034,7 +230034,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.59,0.73,459,73,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:51+408,73"
 4.59,0.74,459,74,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:57+402,74"
 4.59,0.75,459,75,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:63+396,75"
-4.59,0.76,459,76,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_x:11+448,76"
+4.59,0.76,459,76,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.59,0.77,459,77,8,8,0,sheared_grid:2x4,"subadditive_x:18+441,77"
 4.59,0.78,459,78,8,8,0,sheared_grid:2x4,"subadditive_x:25+434,78"
 4.59,0.79,459,79,8,8,0,sheared_grid:2x4,"subadditive_x:32+427,79"
@@ -230045,14 +230045,14 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.59,0.84,459,84,8,8,0,monotone_lower,subadditive_x:115+*
 4.59,0.85,459,85,8,8,0,monotone_lower,subadditive_x:115+*
 4.59,0.86,459,86,8,8,0,monotone_lower,subadditive_x:116+*
-4.59,0.87,459,87,8,9,1,monotone_lower,subadditive_x:101+*
+4.59,0.87,459,87,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.59,0.88,459,88,9,9,0,two_column_odd_chain,subadditive_x:102+*
 4.59,0.89,459,89,9,9,0,subadditive_x_lower:*-37,subadditive_x:103+*
 4.59,0.90,459,90,9,9,0,monotone_lower,subadditive_x:104+*
 4.59,0.91,459,91,9,9,0,monotone_lower,subadditive_x:105+*
 4.59,0.92,459,92,9,9,0,monotone_lower,subadditive_x:106+*
 4.59,0.93,459,93,9,9,0,monotone_lower,subadditive_x:142+*
-4.59,0.94,459,94,9,10,1,monotone_lower,center_bound
+4.59,0.94,459,94,9,9,0,monotone_lower,wide_sheared_parity_strip
 4.59,0.95,459,95,10,10,0,sheared_grid:2x5,center_bound
 4.59,0.96,459,96,10,10,0,sheared_grid:2x5,center_bound
 4.59,0.97,459,97,10,10,0,sheared_grid:2x5,"subadditive_x:59+400,97"
@@ -233050,7 +233050,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.65,0.83,465,83,8,8,0,monotone_lower,subadditive_x:116+*
 4.65,0.84,465,84,8,8,0,monotone_lower,subadditive_x:117+*
 4.65,0.85,465,85,8,8,0,monotone_lower,subadditive_x:117+*
-4.65,0.86,465,86,8,9,1,monotone_lower,subadditive_x:102+*
+4.65,0.86,465,86,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.65,0.87,465,87,9,9,0,two_column_odd_chain,subadditive_x:103+*
 4.65,0.88,465,88,9,9,0,two_column_odd_chain,subadditive_x:104+*
 4.65,0.89,465,89,9,9,0,subadditive_x_lower:*-31,subadditive_x:105+*
@@ -233540,7 +233540,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.66,0.72,466,72,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:52+414,72"
 4.66,0.73,466,73,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:58+408,73"
 4.66,0.74,466,74,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:64+402,74"
-4.66,0.75,466,75,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_x:4+462,75"
+4.66,0.75,466,75,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.66,0.76,466,76,8,8,0,sheared_grid:2x4,"subadditive_x:18+448,76"
 4.66,0.77,466,77,8,8,0,sheared_grid:2x4,"subadditive_x:25+441,77"
 4.66,0.78,466,78,8,8,0,sheared_grid:2x4,"subadditive_x:32+434,78"
@@ -233558,7 +233558,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.66,0.90,466,90,9,9,0,monotone_lower,subadditive_x:106+*
 4.66,0.91,466,91,9,9,0,monotone_lower,subadditive_x:107+*
 4.66,0.92,466,92,9,9,0,monotone_lower,subadditive_x:146+*
-4.66,0.93,466,93,9,10,1,monotone_lower,center_bound
+4.66,0.93,466,93,9,9,0,monotone_lower,wide_sheared_parity_strip
 4.66,0.94,466,94,10,10,0,sheared_grid:2x5,center_bound
 4.66,0.95,466,95,10,10,0,sheared_grid:2x5,"subadditive_x:66+400,95"
 4.66,0.96,466,96,10,10,0,sheared_grid:2x5,"subadditive_x:66+400,96"
@@ -235053,7 +235053,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.69,0.82,469,82,8,8,0,monotone_lower,subadditive_x:117+*
 4.69,0.83,469,83,8,8,0,monotone_lower,subadditive_x:118+*
 4.69,0.84,469,84,8,8,0,monotone_lower,subadditive_x:118+*
-4.69,0.85,469,85,8,9,1,monotone_lower,subadditive_x:102+*
+4.69,0.85,469,85,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.69,0.86,469,86,9,9,0,two_column_odd_chain,subadditive_x:103+*
 4.69,0.87,469,87,9,9,0,two_column_odd_chain,subadditive_x:104+*
 4.69,0.88,469,88,9,9,0,two_column_odd_chain,subadditive_x:105+*
@@ -235554,7 +235554,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.70,0.82,470,82,8,8,0,monotone_lower,subadditive_x:118+*
 4.70,0.83,470,83,8,8,0,monotone_lower,subadditive_x:118+*
 4.70,0.84,470,84,8,8,0,monotone_lower,subadditive_x:234+*
-4.70,0.85,470,85,8,9,1,monotone_lower,subadditive_x:103+*
+4.70,0.85,470,85,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.70,0.86,470,86,9,9,0,two_column_odd_chain,subadditive_x:104+*
 4.70,0.87,470,87,9,9,0,two_column_odd_chain,subadditive_x:105+*
 4.70,0.88,470,88,9,9,0,two_column_odd_chain,subadditive_x:106+*
@@ -236563,7 +236563,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.72,0.89,472,89,9,9,0,subadditive_x_lower:*-24,subadditive_x:107+*
 4.72,0.90,472,90,9,9,0,monotone_lower,subadditive_x:108+*
 4.72,0.91,472,91,9,9,0,monotone_lower,subadditive_x:149+*
-4.72,0.92,472,92,9,10,1,monotone_lower,center_bound
+4.72,0.92,472,92,9,9,0,monotone_lower,wide_sheared_parity_strip
 4.72,0.93,472,93,10,10,0,sheared_grid:2x5,"subadditive_x:36+436,93"
 4.72,0.94,472,94,10,10,0,sheared_grid:2x5,"subadditive_x:72+400,94"
 4.72,0.95,472,95,10,10,0,sheared_grid:2x5,"subadditive_x:72+400,95"
@@ -237064,7 +237064,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.73,0.89,473,89,9,9,0,subadditive_x_lower:*-23,subadditive_x:108+*
 4.73,0.90,473,90,9,9,0,monotone_lower,subadditive_x:108+*
 4.73,0.91,473,91,9,9,0,monotone_lower,subadditive_x:216+*
-4.73,0.92,473,92,9,10,1,monotone_lower,"subadditive_x:34+439,92"
+4.73,0.92,473,92,9,9,0,monotone_lower,wide_sheared_parity_strip
 4.73,0.93,473,93,10,10,0,sheared_grid:2x5,"subadditive_x:73+400,93"
 4.73,0.94,473,94,10,10,0,sheared_grid:2x5,"subadditive_x:73+400,94"
 4.73,0.95,473,95,10,10,0,sheared_grid:2x5,"subadditive_x:73+400,95"
@@ -240051,7 +240051,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.79,0.70,479,70,7,7,0,subadditive_x_lower:*-21,"subadditive_x:53+426,70"
 4.79,0.71,479,71,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:59+420,71"
 4.79,0.72,479,72,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:65+414,72"
-4.79,0.73,479,73,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_x:3+476,73"
+4.79,0.73,479,73,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.79,0.74,479,74,8,8,0,sheared_grid:2x4,"subadditive_x:10+469,74"
 4.79,0.75,479,75,8,8,0,sheared_grid:2x4,"subadditive_x:17+462,75"
 4.79,0.76,479,76,8,8,0,sheared_grid:2x4,"subadditive_x:31+448,76"
@@ -240069,7 +240069,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.79,0.88,479,88,9,9,0,two_column_odd_chain,subadditive_x:109+*
 4.79,0.89,479,89,9,9,0,subadditive_x_lower:*-17,subadditive_x:153+*
 4.79,0.90,479,90,9,9,0,monotone_lower,subadditive_x:218+*
-4.79,0.91,479,91,9,10,1,monotone_lower,"subadditive_x:38+441,91"
+4.79,0.91,479,91,9,9,0,monotone_lower,wide_sheared_parity_strip
 4.79,0.92,479,92,10,10,0,sheared_grid:2x5,"subadditive_x:79+400,92"
 4.79,0.93,479,93,10,10,0,sheared_grid:2x5,"subadditive_x:79+400,93"
 4.79,0.94,479,94,10,10,0,sheared_grid:2x5,"subadditive_x:79+400,94"
@@ -240570,7 +240570,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.80,0.88,480,88,9,9,0,two_column_odd_chain,subadditive_x:109+*
 4.80,0.89,480,89,9,9,0,subadditive_x_lower:*-16,subadditive_x:154+*
 4.80,0.90,480,90,9,9,0,monotone_lower,subadditive_x:110+*
-4.80,0.91,480,91,9,10,1,monotone_lower,"subadditive_x:39+441,91"
+4.80,0.91,480,91,9,9,0,monotone_lower,wide_sheared_parity_strip
 4.80,0.92,480,92,10,10,0,sheared_grid:2x5,"subadditive_x:80+400,92"
 4.80,0.93,480,93,10,10,0,sheared_grid:2x5,"subadditive_x:80+400,93"
 4.80,0.94,480,94,10,10,0,sheared_grid:2x5,"subadditive_x:80+400,94"
@@ -241063,7 +241063,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.81,0.80,481,80,8,8,0,sheared_grid:2x4,subadditive_x:120+*
 4.81,0.81,481,81,8,8,0,sheared_grid:2x4,subadditive_x:121+*
 4.81,0.82,481,82,8,8,0,monotone_lower,subadditive_x:121+*
-4.81,0.83,481,83,8,9,1,monotone_lower,"subadditive_x:41+440,83"
+4.81,0.83,481,83,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.81,0.84,481,84,9,9,0,two_column_odd_chain,"subadditive_x:49+432,84"
 4.81,0.85,481,85,9,9,0,two_column_odd_chain,subadditive_x:107+*
 4.81,0.86,481,86,9,9,0,two_column_odd_chain,subadditive_x:107+*
@@ -241071,7 +241071,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.81,0.88,481,88,9,9,0,two_column_odd_chain,subadditive_x:109+*
 4.81,0.89,481,89,9,9,0,subadditive_x_lower:*-15,subadditive_x:218+*
 4.81,0.90,481,90,9,9,0,monotone_lower,subadditive_x:110+*
-4.81,0.91,481,91,9,10,1,monotone_lower,"subadditive_x:40+441,91"
+4.81,0.91,481,91,9,9,0,monotone_lower,wide_sheared_parity_strip
 4.81,0.92,481,92,10,10,0,sheared_grid:2x5,"subadditive_x:81+400,92"
 4.81,0.93,481,93,10,10,0,sheared_grid:2x5,"subadditive_x:81+400,93"
 4.81,0.94,481,94,10,10,0,sheared_grid:2x5,"subadditive_x:81+400,94"
@@ -243066,7 +243066,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.85,0.79,485,79,8,8,0,sheared_grid:2x4,"subadditive_x:58+427,79"
 4.85,0.80,485,80,8,8,0,sheared_grid:2x4,subadditive_x:122+*
 4.85,0.81,485,81,8,8,0,sheared_grid:2x4,subadditive_x:122+*
-4.85,0.82,485,82,8,9,1,monotone_lower,"subadditive_x:29+456,82"
+4.85,0.82,485,82,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.85,0.83,485,83,9,9,0,two_column_odd_chain,"subadditive_x:45+440,83"
 4.85,0.84,485,84,9,9,0,two_column_odd_chain,"subadditive_x:53+432,84"
 4.85,0.85,485,85,9,9,0,two_column_odd_chain,subadditive_x:108+*
@@ -243557,7 +243557,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.86,0.69,486,69,7,7,0,two_column_odd_chain,"subadditive_x:54+432,69"
 4.86,0.70,486,70,7,7,0,subadditive_x_lower:*-14,"subadditive_x:60+426,70"
 4.86,0.71,486,71,7,7,0,"lattice_average:D=2,w=(1,1)","subadditive_x:66+420,71"
-4.86,0.72,486,72,7,8,1,"lattice_average:D=2,w=(1,1)","subadditive_x:3+483,72"
+4.86,0.72,486,72,7,7,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.86,0.73,486,73,8,8,0,sheared_grid:2x4,"subadditive_x:10+476,73"
 4.86,0.74,486,74,8,8,0,sheared_grid:2x4,"subadditive_x:17+469,74"
 4.86,0.75,486,75,8,8,0,sheared_grid:2x4,"subadditive_x:24+462,75"
@@ -243567,7 +243567,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.86,0.79,486,79,8,8,0,sheared_grid:2x4,"subadditive_x:59+427,79"
 4.86,0.80,486,80,8,8,0,sheared_grid:2x4,subadditive_x:122+*
 4.86,0.81,486,81,8,8,0,sheared_grid:2x4,subadditive_x:122+*
-4.86,0.82,486,82,8,9,1,monotone_lower,"subadditive_x:30+456,82"
+4.86,0.82,486,82,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.86,0.83,486,83,9,9,0,two_column_odd_chain,"subadditive_x:46+440,83"
 4.86,0.84,486,84,9,9,0,two_column_odd_chain,"subadditive_x:54+432,84"
 4.86,0.85,486,85,9,9,0,two_column_odd_chain,subadditive_x:108+*
@@ -244068,7 +244068,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.87,0.79,487,79,8,8,0,sheared_grid:2x4,"subadditive_x:60+427,79"
 4.87,0.80,487,80,8,8,0,sheared_grid:2x4,subadditive_x:122+*
 4.87,0.81,487,81,8,8,0,sheared_grid:2x4,subadditive_x:123+*
-4.87,0.82,487,82,8,9,1,monotone_lower,"subadditive_x:31+456,82"
+4.87,0.82,487,82,8,8,0,monotone_lower,wide_sheared_parity_strip
 4.87,0.83,487,83,9,9,0,two_column_odd_chain,"subadditive_x:47+440,83"
 4.87,0.84,487,84,9,9,0,two_column_odd_chain,subadditive_x:108+*
 4.87,0.85,487,85,9,9,0,two_column_odd_chain,subadditive_x:109+*
@@ -244577,7 +244577,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.88,0.87,488,87,9,9,0,two_column_odd_chain,subadditive_x:111+*
 4.88,0.88,488,88,9,9,0,two_column_odd_chain,subadditive_x:111+*
 4.88,0.89,488,89,9,9,0,subadditive_x_lower:*-8,subadditive_x:112+*
-4.88,0.90,488,90,9,10,1,monotone_lower,"subadditive_x:88+400,90"
+4.88,0.90,488,90,9,9,0,monotone_lower,wide_sheared_parity_strip
 4.88,0.91,488,91,10,10,0,sheared_grid:2x5,"subadditive_x:88+400,91"
 4.88,0.92,488,92,10,10,0,sheared_grid:2x5,"subadditive_x:88+400,92"
 4.88,0.93,488,93,10,10,0,sheared_grid:2x5,"subadditive_x:88+400,93"
@@ -247073,7 +247073,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.93,0.78,493,78,8,8,0,sheared_grid:2x4,"subadditive_x:59+434,78"
 4.93,0.79,493,79,8,8,0,sheared_grid:2x4,subadditive_x:124+*
 4.93,0.80,493,80,8,8,0,sheared_grid:2x4,subadditive_x:124+*
-4.93,0.81,493,81,8,9,1,sheared_grid:2x4,"subadditive_x:29+464,81"
+4.93,0.81,493,81,8,8,0,sheared_grid:2x4,wide_sheared_parity_strip
 4.93,0.82,493,82,9,9,0,monotone_lower,"subadditive_x:37+456,82"
 4.93,0.83,493,83,9,9,0,monotone_lower,"subadditive_x:53+440,83"
 4.93,0.84,493,84,9,9,0,monotone_lower,subadditive_x:110+*
@@ -247582,7 +247582,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.94,0.86,494,86,9,9,0,monotone_lower,subadditive_x:112+*
 4.94,0.87,494,87,9,9,0,monotone_lower,subadditive_x:112+*
 4.94,0.88,494,88,9,9,0,monotone_lower,subadditive_x:113+*
-4.94,0.89,494,89,9,10,1,monotone_lower,"subadditive_x:94+400,89"
+4.94,0.89,494,89,9,9,0,monotone_lower,wide_sheared_parity_strip
 4.94,0.90,494,90,10,10,0,sheared_grid:2x5,"subadditive_x:94+400,90"
 4.94,0.91,494,91,10,10,0,sheared_grid:2x5,"subadditive_x:94+400,91"
 4.94,0.92,494,92,10,10,0,sheared_grid:2x5,"subadditive_x:94+400,92"
@@ -248083,7 +248083,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.95,0.86,495,86,9,9,0,monotone_lower,subadditive_x:112+*
 4.95,0.87,495,87,9,9,0,monotone_lower,subadditive_x:112+*
 4.95,0.88,495,88,9,9,0,monotone_lower,subadditive_x:113+*
-4.95,0.89,495,89,9,10,1,monotone_lower,"subadditive_x:95+400,89"
+4.95,0.89,495,89,9,9,0,monotone_lower,wide_sheared_parity_strip
 4.95,0.90,495,90,10,10,0,sheared_grid:2x5,"subadditive_x:95+400,90"
 4.95,0.91,495,91,10,10,0,sheared_grid:2x5,"subadditive_x:95+400,91"
 4.95,0.92,495,92,10,10,0,sheared_grid:2x5,"subadditive_x:95+400,92"
@@ -249076,7 +249076,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.97,0.77,497,77,8,8,0,"lattice_average:D=2,w=(1,1)","subadditive_x:56+441,77"
 4.97,0.78,497,78,8,8,0,"lattice_average:D=2,w=(1,1)",subadditive_x:125+*
 4.97,0.79,497,79,8,8,0,"lattice_average:D=2,w=(1,1)",subadditive_x:125+*
-4.97,0.80,497,80,8,9,1,"lattice_average:D=2,w=(1,1)","subadditive_x:25+472,80"
+4.97,0.80,497,80,8,8,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.97,0.81,497,81,9,9,0,two_column_odd_chain,"subadditive_x:33+464,81"
 4.97,0.82,497,82,9,9,0,monotone_lower,"subadditive_x:41+456,82"
 4.97,0.83,497,83,9,9,0,monotone_lower,subadditive_x:111+*
@@ -249577,7 +249577,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.98,0.77,498,77,8,8,0,"lattice_average:D=2,w=(1,1)","subadditive_x:57+441,77"
 4.98,0.78,498,78,8,8,0,"lattice_average:D=2,w=(1,1)",subadditive_x:186+*
 4.98,0.79,498,79,8,8,0,"lattice_average:D=2,w=(1,1)",subadditive_x:248+*
-4.98,0.80,498,80,8,9,1,"lattice_average:D=2,w=(1,1)","subadditive_x:26+472,80"
+4.98,0.80,498,80,8,8,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.98,0.81,498,81,9,9,0,two_column_odd_chain,"subadditive_x:34+464,81"
 4.98,0.82,498,82,9,9,0,monotone_lower,"subadditive_x:42+456,82"
 4.98,0.83,498,83,9,9,0,monotone_lower,subadditive_x:111+*
@@ -250078,7 +250078,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 4.99,0.77,499,77,8,8,0,"lattice_average:D=2,w=(1,1)","subadditive_x:58+441,77"
 4.99,0.78,499,78,8,8,0,"lattice_average:D=2,w=(1,1)",subadditive_x:187+*
 4.99,0.79,499,79,8,8,0,"lattice_average:D=2,w=(1,1)",subadditive_x:249+*
-4.99,0.80,499,80,8,9,1,"lattice_average:D=2,w=(1,1)","subadditive_x:27+472,80"
+4.99,0.80,499,80,8,8,0,"lattice_average:D=2,w=(1,1)",wide_sheared_parity_strip
 4.99,0.81,499,81,9,9,0,two_column_odd_chain,"subadditive_x:35+464,81"
 4.99,0.82,499,82,9,9,0,monotone_lower,"subadditive_x:43+456,82"
 4.99,0.83,499,83,9,9,0,monotone_lower,subadditive_x:111+*

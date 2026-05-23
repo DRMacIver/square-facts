@@ -863,6 +863,68 @@ pair of centres is separated by at least one unit on one of the common side
 axes, and the corresponding open unit-square interiors are disjoint.
 \end{proof}
 
+\begin{corollary}[Exact wide sheared strip bands]
+\label{cor:exact-wide-sheared-strip-bands}
+Let \(1/\sqrt2\leq w<1\), and put
+\[
+  d=\sqrt{1-w^2}.
+\]
+Define thresholds
+\[
+  \tau_{2r+1}=\frac r w\quad(r\geq0),\qquad
+  \tau_{2r+2}=\frac r w+d\quad(r\geq0).
+\]
+Then, for every \(n\geq1\),
+\[
+  \tau_n\leq h<\tau_{n+1}
+  \quad\Longrightarrow\quad
+  \Nmax(w,h)=n.
+\]
+\end{corollary}
+
+\begin{proof}
+We first prove the upper bounds.  Suppose \(m\) centers are arranged in a
+\(w\times h\) rectangle, and order them by height as
+\[
+  P_0,\ldots,P_{m-1}.
+\]
+Put \(g_i=y(P_{i+1})-y(P_i)\).  Since the horizontal separation of two centers
+is at most \(w\), Lemma~\ref{lem:center-distance} gives
+\[
+  g_i\geq d.
+\]
+Also, each consecutive triple lies in a \(w\times (g_i+g_{i+1})\) rectangle,
+so Theorem~\ref{thm:wide-three-square-sheared-threshold} gives
+\[
+  g_i+g_{i+1}\geq \frac1w.
+\]
+Write \(c=1/w-2d\).  Because \(w\geq1/\sqrt2\), we have \(c\geq0\).  Setting
+\(u_i=g_i-d\), the inequalities above say \(u_i\geq0\) and
+\[
+  u_i+u_{i+1}\geq c.
+\]
+Summing the disjoint inequalities
+\[
+  u_0+u_1\geq c,\quad u_2+u_3\geq c,\quad\ldots
+\]
+shows that, with \(m-1\) gaps,
+\[
+  \sum_i g_i\geq (m-1)d+\left\lfloor\frac{m-1}{2}\right\rfloor c.
+\]
+If \(m=2r+1\), this lower bound is \(r/w=\tau_m\).  If \(m=2r+2\), it is
+\(r/w+d=\tau_m\).  Hence \(h<\tau_m\) forbids \(m\) centers.
+
+It remains to match these thresholds from below.  The cases \(n=1\) and
+\(n=2\) are immediate: one center is trivial, and two centers fit at height
+\(d\) by placing them at opposite corners of the \(w\times d\) rectangle and
+using the line between them as a square axis.  For \(n=2r+1\geq3\),
+Proposition~\ref{prop:two-column-odd-chain} gives \(2r+1\) centers at height
+\(r/w=\tau_{2r+1}\).  For \(n=2r+2\geq4\), apply
+Proposition~\ref{prop:rectangular-sheared-grid} with two rows, \(r+1\)
+columns, and \(s=w\), then interchange the two sides; this gives \(2r+2\)
+centers at height \(r/w+d=\tau_{2r+2}\).
+\end{proof}
+
 \section{A five-square corner-centre construction}
 
 The lattice constructions above are useful but not exhaustive.  The following

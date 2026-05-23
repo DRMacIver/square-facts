@@ -272,6 +272,29 @@ def below_reciprocal_plus_disk_threshold(short: int, long: int, scale: int) -> b
     return offset * offset < short * short * (scale * scale - short * short)
 
 
+def below_wide_sheared_threshold(
+    short: int, long: int, scale: int, forbidden_count: int
+) -> bool:
+    """Return whether a wide strip is too short for ``forbidden_count`` centers.
+
+    This is the exact integer form of the threshold
+        T_{2k+1}=k/w,  T_{2k+2}=k/w+sqrt(1-w^2)
+    with w=short/scale and h=long/scale.
+    """
+
+    if forbidden_count < 3:
+        raise ValueError("wide sheared thresholds start at three centers")
+    gaps = forbidden_count - 1
+    k = gaps // 2
+    if forbidden_count % 2 == 1:
+        return long * short < k * scale * scale
+
+    offset = long * short - k * scale * scale
+    if offset < 0:
+        return True
+    return offset * offset < short * short * (scale * scale - short * short)
+
+
 def less_than_sum_of_square_roots(value: int, first: int, second: int) -> bool:
     """Return whether value < sqrt(first) + sqrt(second), exactly."""
 
@@ -1448,6 +1471,11 @@ def upper_bound(
         ):
             upper = 3
             source = "wide_four_sheared_threshold"
+        for forbidden_count in range(5, upper + 1):
+            if below_wide_sheared_threshold(short, long, scale, forbidden_count):
+                upper = forbidden_count - 1
+                source = "wide_sheared_parity_strip"
+                break
 
     if (scale + 2 * short) * (scale + 2 * short) <= 2 * scale * scale:
         very_narrow_upper = isqrt(diagonal_squared) // scale + 1
