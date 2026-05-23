@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""Numerically mine the four-square alternating-edge threshold.
+
+This is a diagnostic/proof-mining script, not an atlas source.  It studies the
+finite-dimensional relaxation suggested by the LRLR/RLRL SAT proof summaries:
+four centers with consecutive horizontal displacements +w,-w,+w, and arbitrary
+square orientations.
+
+For fixed orientations alpha,beta and horizontal displacement dx, pair_gap is
+the exact minimum vertical displacement y >= 0 for which the two unit squares
+can be separated by one of their four side axes.  Thus any four-square
+alternating-edge packing has vertical span at least
+
+    g_+(a0,a1) + g_-(a1,a2) + g_+(a2,a3).
+
+The experiments so far suggest that this four-angle minimum is always attained
+with a0=a1=a2=a3, where it reduces to the minimum of a small number of
+closed-form same-orientation branches.  Proving that common-orientation
+reduction is the current hand-proof target.
+"""
+
+from __future__ import annotations
+
+import argparse
+import math
+from collections.abc import Iterable
+from dataclasses import dataclass
+
+
+def pair_gap(dx: float, alpha: float, beta: float) -> float:
+    """Minimum vertical gap forced by one adjacent pair.
+
+    The two unit squares have orientations alpha and beta, and center
+    displacement (dx, y).  We minimize y >= 0 subject to existence of a
+    separating axis among the two side axes of either square.
+    """
+
+    candidates: list[float] = []
+    for phi, other in (
+        (alpha, beta),
+        (alpha + math.pi / 2, beta),
+        (beta, alpha),
+        (beta + math.pi / 2, alpha),
+    ):
+        radius = 0.5 + 0.5 * (
+            abs(math.cos(phi - other)) + abs(math.sin(phi - other))
+        )
+        vertical = math.sin(phi)
+        horizontal = dx * math.cos(phi)
+        if abs(vertical) < 1e-12:
+            if abs(horizontal) >= radius:
+                candidates.append(0.0)
+            continue
+        for y in ((radius - horizontal) / vertical, (-radius - horizontal) / vertical):
+            if y >= -1e-12 and abs(horizontal + y * vertical) >= radius - 1e-9:
+                candidates.append(max(0.0, y))
+    return min(candidates) if candidates else math.inf
+
+
+def four_angle_value(width: float, angles: Iterable[float]) -> float:
+    a0, a1, a2, a3 = angles
+    return (
+        pair_gap(width, a0, a1)
+        + pair_gap(-width, a1, a2)
+        + pair_gap(width, a2, a3)
+    )
+
+
+def same_orientation_branches(width: float, theta: float) -> dict[str, float]:
+    c = math.cos(theta)
+    s = math.sin(theta)
+    if abs(c) < 1e-12 or abs(s) < 1e-12:
+        return {
+            "PPR": math.inf,
+            "PPS": math.inf,
+            "QQR": math.inf,
+            "QQS": math.inf,
+        }
+    # For consecutive displacements +w,-w,+w and common orientation theta:
+    # P separates a +w step along the theta-axis.
+    # Q separates a +w step along the perpendicular axis.
+    # R separates a -w step along the theta-axis.
+    # S separates a -w step along the perpendicular axis.
+    p = (1.0 - width * c) / s
+    q = (1.0 + width * s) / c
+    r = (1.0 + width * c) / s
+    s_branch = (1.0 - width * s) / c
+    return {
+        "PPR": 2.0 * p + r,
+        "PPS": 2.0 * p + s_branch,
+        "QQR": 2.0 * q + r,
+        "QQS": 2.0 * q + s_branch,
+    }
+
+
+@dataclass(frozen=True)
+class ScalarMinimum:
+    value: float
+    theta: float
+    branch: str
+
+
+def minimize_same_orientation(width: float, samples: int) -> ScalarMinimum:
+    best = ScalarMinimum(math.inf, math.nan, "")
+    for index in range(1, samples):
+        theta = (math.pi / 2) * index / samples
+        for branch, value in same_orientation_branches(width, theta).items():
+            if value < best.value:
+                best = ScalarMinimum(value, theta, branch)
+
+    try:
+        from scipy.optimize import minimize_scalar
+    except ImportError:
+        return best
+
+    for branch in ("PPR", "PPS", "QQR", "QQS"):
+        result = minimize_scalar(
+            lambda theta, branch=branch: same_orientation_branches(width, theta)[
+                branch
+            ],
+            bounds=(1e-9, math.pi / 2 - 1e-9),
+            method="bounded",
+            options={"xatol": 1e-14},
+        )
+        if result.fun < best.value:
+            best = ScalarMinimum(float(result.fun), float(result.x), branch)
+    return best
+
+
+@dataclass(frozen=True)
+class FourAngleMinimum:
+    value: float
+    angles: tuple[float, float, float, float]
+
+
+def minimize_four_angles(
+    width: float, maxiter: int, popsize: int, incumbent: ScalarMinimum
+) -> FourAngleMinimum:
+    try:
+        from scipy.optimize import differential_evolution
+    except ImportError as exc:
+        raise SystemExit("scipy is required for --global-check") from exc
+
+    result = differential_evolution(
+        lambda angles: four_angle_value(width, angles),
+        [(0.0, math.pi / 2)] * 4,
+        seed=20260523,
+        maxiter=maxiter,
+        popsize=popsize,
+        tol=1e-10,
+        polish=True,
+        workers=1,
+    )
+    best = FourAngleMinimum(float(result.fun), tuple(float(x) for x in result.x))
+    common = FourAngleMinimum(incumbent.value, (incumbent.theta,) * 4)
+    return min((best, common), key=lambda item: item.value)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Analyze the four-square alternating-edge threshold"
+    )
+    parser.add_argument(
+        "--width",
+        type=float,
+        action="append",
+        default=[],
+        help="strip width to analyze; may be passed more than once",
+    )
+    parser.add_argument(
+        "--samples",
+        type=int,
+        default=20_000,
+        help="grid samples for the same-orientation fallback scan",
+    )
+    parser.add_argument(
+        "--global-check",
+        action="store_true",
+        help="also run a four-angle differential-evolution check",
+    )
+    parser.add_argument("--maxiter", type=int, default=250)
+    parser.add_argument("--popsize", type=int, default=18)
+    args = parser.parse_args()
+
+    widths = args.width or [0.21, 0.4164567566674945, 0.42, 0.51, 0.52]
+    for width in widths:
+        same = minimize_same_orientation(width, args.samples)
+        print(
+            f"w={width:.12g} same={same.value:.12f} "
+            f"theta={same.theta:.12f} branch={same.branch}"
+        )
+        if args.global_check:
+            global_min = minimize_four_angles(width, args.maxiter, args.popsize, same)
+            angles = ", ".join(f"{angle:.12f}" for angle in global_min.angles)
+            print(
+                f"  four-angle={global_min.value:.12f} "
+                f"delta={global_min.value - same.value:.3g} angles=({angles})"
+            )
+
+
+if __name__ == "__main__":
+    main()

@@ -519,6 +519,18 @@ grid as the first concrete target.
     and blind `--orientation-box-cuts` was too expensive in the first broad
     run, so the best next implementation aid would be a targeted proof miner
     for this alternating/diagonal threshold rather than more cell sweeping.
+    The diagnostic script `scripts/analyze_four_zigzag_threshold.py` records a
+    cleaner finite-dimensional reduction: for fixed adjacent orientations
+    \(\alpha,\beta\), let `pair_gap(dx, alpha, beta)` be the exact minimum
+    vertical displacement forced by the separating-axis theorem for two unit
+    squares with horizontal displacement `dx`.  The conjectural hand lemma is
+    that the four-angle minimum
+    `pair_gap(w,a0,a1)+pair_gap(-w,a1,a2)+pair_gap(w,a2,a3)` is attained when
+    `a0=a1=a2=a3`.  In the common-orientation case the problem reduces to the
+    explicit branches `PPR`, `PPS`, `QQR`, and `QQS`; the observed transition
+    is from the diagonal branch `PPR` to the alternating-axis branch `PPS`.
+    This is now the precise continuous proof target behind the side-zigzag
+    CEGAR cut.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT
