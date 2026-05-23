@@ -1642,6 +1642,7 @@ def orientation_row_sweep_group_candidates(
     columns: int,
     rows: int,
     denominator: int,
+    edge_pair_cuts: bool,
 ) -> list[tuple[list[list[int]], list[dict[str, object]], dict[str, object]]]:
     selected_cells = [cell_for_var(literal, cells) for literal in selected]
     row_counts = Counter(cell.iy for cell in selected_cells)
@@ -1660,16 +1661,33 @@ def orientation_row_sweep_group_candidates(
             selected_cells[index].ix,
         ),
     )
+
+    sweep_specs: list[tuple[tuple[int, ...], str]] = []
+    if edge_pair_cuts:
+        edge_indices = [
+            index
+            for index, cell in enumerate(selected_cells)
+            if cell.iy in {0, rows - 1} and row_counts[cell.iy] == 1
+        ]
+        if len(edge_indices) == 2:
+            sweep_specs.append((tuple(edge_indices), "edge_pair"))
     for sweep_index in order:
-        swept_cell = selected_cells[sweep_index]
-        if row_counts[swept_cell.iy] != 1:
+        sweep_specs.append(((sweep_index,), "single"))
+
+    seen_sweep_specs: set[tuple[int, ...]] = set()
+    for sweep_indices, sweep_kind in sweep_specs:
+        sweep_indices = tuple(sorted(sweep_indices))
+        if sweep_indices in seen_sweep_specs:
+            continue
+        seen_sweep_specs.add(sweep_indices)
+        if any(row_counts[selected_cells[index].iy] != 1 for index in sweep_indices):
             continue
 
         groups: list[list[int]] = []
         payload: list[dict[str, object]] = []
         valid = True
         for index, cell in enumerate(selected_cells):
-            if index == sweep_index:
+            if index in sweep_indices:
                 group = [var_for(ix, cell.iy, columns) for ix in range(columns)]
             else:
                 group = [selected[index]]
@@ -1721,10 +1739,13 @@ def orientation_row_sweep_group_candidates(
                 groups,
                 payload,
                 {
-                    "swept_var": selected[sweep_index],
-                    "swept_ix": swept_cell.ix,
-                    "swept_iy": swept_cell.iy,
-                    "swept_row_size": len(groups[sweep_index]),
+                    "sweep_kind": sweep_kind,
+                    "swept_vars": [selected[index] for index in sweep_indices],
+                    "swept_ixs": [selected_cells[index].ix for index in sweep_indices],
+                    "swept_iys": [selected_cells[index].iy for index in sweep_indices],
+                    "swept_row_sizes": [
+                        len(groups[index]) for index in sweep_indices
+                    ],
                 },
             )
         )
@@ -2876,6 +2897,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "orientation_family_position_branch_weight": args.orientation_family_position_branch_weight,
             "orientation_container": orientation_container,
             "orientation_row_sweep_cuts": args.orientation_row_sweep_cuts,
+            "orientation_row_sweep_edge_pair_cuts": args.orientation_row_sweep_edge_pair_cuts,
             "orientation_row_sweep_max_cuts_per_model": args.orientation_row_sweep_max_cuts_per_model,
             "orientation_side_zigzag_cuts": args.orientation_side_zigzag_cuts,
             "orientation_side_zigzag_x_pad": args.orientation_side_zigzag_x_pad,
@@ -3221,6 +3243,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                                     columns,
                                     rows,
                                     denominator,
+                                    args.orientation_row_sweep_edge_pair_cuts,
                                 )
                             ):
                                 row_check = check_orientation_payload_feasibility(
@@ -3560,6 +3583,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "orientation_box_max_nodes": args.orientation_box_max_nodes,
             "orientation_box_max_depth": args.orientation_box_max_depth,
             "orientation_row_sweep_cuts": args.orientation_row_sweep_cuts,
+            "orientation_row_sweep_edge_pair_cuts": args.orientation_row_sweep_edge_pair_cuts,
             "orientation_row_sweep_max_cuts_per_model": args.orientation_row_sweep_max_cuts_per_model,
             "orientation_side_zigzag_cuts": args.orientation_side_zigzag_cuts,
             "orientation_side_zigzag_x_pad": args.orientation_side_zigzag_x_pad,
@@ -4091,6 +4115,15 @@ def main() -> None:
         type=int,
         default=1,
         help="maximum row-sweep family cuts to add from one exact orientation-infeasible model",
+    )
+    parser.add_argument(
+        "--orientation-row-sweep-edge-pair-cuts",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "when row-sweep cuts are enabled, first try broadening both selected "
+            "edge-row cells together before trying single-row sweep families"
+        ),
     )
     parser.add_argument(
         "--orientation-side-zigzag-cuts",

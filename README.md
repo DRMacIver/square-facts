@@ -299,7 +299,9 @@ adds a cardinality cut if that row-sweep family is interval-certified
 infeasible.  Use `--orientation-family-position-branch-weight` to tune the
 broadened family checks separately from exact cell checks, and
 `--orientation-row-sweep-max-cuts-per-model` to allow more than one row-family
-cut from the same exact survivor.
+cut from the same exact survivor.  Add
+`--orientation-row-sweep-edge-pair-cuts` to try the paired top/bottom edge-row
+family before the single-row sweep families.
 Pass `--orientation-box-cuts` to try a broader follow-up check that widens
 non-edge cells across their row and adds a cardinality cut when that whole
 row/edge box family is interval-certified infeasible.

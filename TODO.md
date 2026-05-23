@@ -583,10 +583,15 @@ grid as the first concrete target.
     add more than one row-family cut from the same exact survivor via
     `--orientation-row-sweep-max-cuts-per-model`; its candidate order now tries
     the top and bottom edge rows before interior rows, since the current
-    frontier survivors repeatedly expose edge-row alternatives.  The next
-    proof-mining target is therefore to use those knobs to make row-family cuts
-    stronger or cheaper, or turn the observed five-center strip pattern into a
-    hand theorem.
+    frontier survivors repeatedly expose edge-row alternatives.  The opt-in
+    `--orientation-row-sweep-edge-pair-cuts` mode now tries the paired
+    top/bottom edge-row family before the single-row families, targeting
+    survivors that move both strip ends at once.  On the first six-iteration
+    smoke run for `0.43 x 3.91`, paired-edge mode added `226` row-sweep clauses
+    in about 78 seconds, versus `154` clauses in about 50 seconds for two
+    single-row sweeps.  The next proof-mining target is therefore to use those
+    knobs to make row-family cuts stronger or cheaper, or turn the observed
+    five-center strip pattern into a hand theorem.
 
     The diagnostic script `scripts/analyze_four_zigzag_threshold.py` is still
     useful for understanding the likely closed-form threshold.  For strip
