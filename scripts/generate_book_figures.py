@@ -101,6 +101,8 @@ def heatmap_pixels(
     stops: list[tuple[float, tuple[int, int, int]]],
     upscale: int = 3,
 ) -> np.ndarray:
+    if upscale < 1 or upscale % 2 == 0:
+        raise ValueError("upscale must be a positive odd integer")
     if maximum <= minimum:
         normalized = np.zeros_like(values, dtype=np.float64)
     else:
@@ -113,6 +115,10 @@ def heatmap_pixels(
     indices = np.clip(np.rint(255.0 * normalized), 0, 255).astype(np.uint8)
     pixels = palette[indices]
     pixels = pixels.repeat(upscale, axis=0).repeat(upscale, axis=1)
+    offset = upscale // 2
+    if offset:
+        # Center repeated endpoint samples on their grid coordinates.
+        pixels = pixels[offset:-offset, offset:-offset, :]
 
     grid_step = 100 * upscale
     grid_color = np.array([55, 55, 55], dtype=np.uint8)
@@ -190,11 +196,21 @@ def write_atlas_heatmap_set(
 
     write_png_rgb(
         out_dir / f"{prefix}_lower.png",
-        heatmap_pixels(image_orientation(lower), int(lower.min()), max_lower, lower_stops),
+        heatmap_pixels(
+            image_orientation(lower),
+            int(lower.min()),
+            max_lower,
+            lower_stops,
+        ),
     )
     write_png_rgb(
         out_dir / f"{prefix}_upper.png",
-        heatmap_pixels(image_orientation(upper), int(upper.min()), max_upper, upper_stops),
+        heatmap_pixels(
+            image_orientation(upper),
+            int(upper.min()),
+            max_upper,
+            upper_stops,
+        ),
     )
     write_png_rgb(
         out_dir / f"{prefix}_gap.png",
