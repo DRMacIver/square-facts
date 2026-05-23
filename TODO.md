@@ -185,9 +185,13 @@ grid as the first concrete target.
       `sqrt(2)` margin rule.  Adding a bounded row-sheared subfamily
       \(-8\leq s\leq-1\), \(p\leq80\), from the same layered-row proposition
       improved 854 more `N_max` lower bounds, resolved 156 more cells, and
-      reduced the number of max-gap cells by another 49.  Broader profile
-      mining should stay targeted; unbounded LP/profile sweeps get expensive
-      quickly and need careful exactification before atlas import.
+      reduced the number of max-gap cells by another 49.  Extending that
+      sheared subfamily to \(p\leq120\) added 82 more direct `N_max` lower
+      updates, resolved 4 more cells after propagation, and reduced the
+      number of max-gap cells by 8; this was a much smaller payoff for a
+      noticeable runtime increase.  Broader profile mining should stay
+      targeted; unbounded LP/profile sweeps get expensive quickly and need
+      careful exactification before atlas import.
     - Optimizing the axis-aligned boundary-margin construction by choosing, at
       each corner, which incident side may use the unit collar gives no current
       improvement over the existing staggered count `2 floor(a) + 2 floor(b)`.
