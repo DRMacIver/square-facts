@@ -96,16 +96,17 @@ half-width, because the upper support condition supplies the required center
 height.  By transposing coordinates, Lean also checks the companion subcase
 where the separating axis belongs to the upper square and the upper square's
 displayed vertical half-width is no larger than the right square's displayed
-horizontal half-width.  In the positive first-, positive second-, and negative
-second-local-coordinate branches, Lean checks sharper statements: if the
-separation along the chosen square's displayed axis reaches that same square's
-support threshold, the area bound follows without any comparison between the
-two displayed half-widths.  The positive first- and negative second-coordinate
-branches use the absolute-determinant form, as in the corresponding
-same-orientation calculations.  Thus the remaining adjacent-contact proof can
-be narrowed to the negative first-local-coordinate case where the available
-separating axis belongs to the square with the larger relevant displayed
-half-width, rather than the whole arbitrary right/upper branch.
+horizontal half-width.  In all four signed local-coordinate branches, Lean
+checks sharper statements: if the separation along the chosen square's displayed
+axis reaches that same square's support threshold, the area bound follows
+without any comparison between the two displayed half-widths.  The positive
+first-, negative second-, and negative first-coordinate branches use the
+absolute-determinant form, as in the corresponding same-orientation
+calculations.  Thus no signed branch remains under the support-threshold
+hypotheses; the remaining adjacent-contact proof must justify that arbitrary
+rotated contacts reduce to one of these checked support-threshold or
+half-width-ordered configurations, or replace that reduction by a direct
+rotated-contact estimate.
 This coordinate gap is a sufficient endpoint for the checked determinant
 calculation, not a direct consequence of rotated disjointness.  For example,
 let \(r=\sqrt2/2\), \(a=1/2+r\), \(t=1/4\), take centers

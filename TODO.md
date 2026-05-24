@@ -73,15 +73,14 @@ the subcases where separation occurs along one outside square's displayed axes
 and that square has the smaller relevant displayed half-width: right-square
 axes under the right-horizontal/upper-vertical half-width ordering, and the
 coordinate-transposed upper-square-axis companion under the opposite ordering.
-For the positive first-, positive second-, and negative second-local-coordinate
-branches, Lean now checks the stronger statement where the separation reaches
-the chosen square's own support threshold, without any half-width ordering.
-The remaining work is therefore the sliding/replacement argument reducing
-arbitrary rotated adjacent-side contacts to checked extremal configurations,
-the complementary negative first-local-coordinate axis/half-width choices, a
-reduction from arbitrary compact contacts to the checked
-axis-aligned/common-orientation branches, or a direct rotated-contact estimate
-replacing that argument.  The proof of Theorem
+For all four signed local-coordinate branches, Lean now checks the stronger
+statement where the separation reaches the chosen square's own support
+threshold, without any half-width ordering.  The remaining work is therefore the
+sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
+to checked support-threshold or half-width-ordered configurations, a reduction
+from arbitrary compact contacts to the checked axis-aligned/common-orientation
+branches, or a direct rotated-contact estimate replacing that argument.  The
+proof of Theorem
 `thm:three-square-thin` has also been formalized up to the compact center-area
 branch, with that branch represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
@@ -313,17 +312,18 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_sq_ge_one_of_rightOrientation_strongNegSecondLocalSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongNegSecondLocalSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_sq_ge_one_of_rightOrientation_negFirstLocalSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negFirstLocalSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_sq_ge_one_of_rightOrientation_strongNegFirstLocalSep`,
   and
-  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negFirstLocalSep`:
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongNegFirstLocalSep`:
   extend the four right/upper local-separation branches from the
   same-orientation case to arbitrary outside orientations, provided the
   separating axes are those of the right square and the upper center is high
   enough for the right square's displayed half-width.
-  The `strongLocalSep`, `strongFirstLocalSep`, and `strongNegSecondLocalSep`
-  variants cover the positive second-, positive first-, and negative
-  second-local-coordinate branches under the right square's own
-  support-threshold separation and do not require a comparison with the upper
-  square's displayed half-width.
+  The `strongLocalSep`, `strongFirstLocalSep`, `strongNegSecondLocalSep`, and
+  `strongNegFirstLocalSep` variants cover all four signed local-coordinate
+  branches under the right square's own support-threshold separation and do not
+  require a comparison with the upper square's displayed half-width.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le`:
   packages the preceding arbitrary-orientation right-square-axis branches for
   the case where the right square's displayed half-width is at most the upper
@@ -345,6 +345,10 @@ used for the even wide-strip lower thresholds.
   no half-width ordering assumption.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongNegSecondLocalSep`:
   proves the coordinate-transposed strengthened negative second-local-coordinate
+  branch, again with the chosen square's own support-threshold separation and
+  no half-width ordering assumption.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongNegFirstLocalSep`:
+  proves the coordinate-transposed strengthened negative first-local-coordinate
   branch, again with the chosen square's own support-threshold separation and
   no half-width ordering assumption.
 - `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_sameOrientation`,

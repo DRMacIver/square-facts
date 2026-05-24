@@ -458,11 +458,13 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_ri
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negSecondLocalSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongNegSecondLocalSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negFirstLocalSep
+SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongNegFirstLocalSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_sep_of_halfWidth_le
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongLocalSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongFirstLocalSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongNegSecondLocalSep
+SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongNegFirstLocalSep
 SquareFacts.ElementaryObstructions.axisAlignedCentral_sideSupport_counterexample
 SquareFacts.ElementaryObstructions.adjacentRightAbove_coordinate_gap_counterexample
 SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half_of_disjoint_axisAligned
@@ -720,7 +722,6 @@ reuse.
    the right square's displayed half-width is no larger than the upper square's
    displayed vertical half-width, plus the coordinate-transposed companion
    where separation occurs along one of the upper square's displayed axes under
-   the opposite half-width ordering.  The positive second-, positive first-,
-   and negative second-local-coordinate branches are strengthened further: if
-   the separation reaches the chosen square's own support threshold, no
-   half-width ordering is needed.
+   the opposite half-width ordering.  All four signed local-coordinate branches
+   are strengthened further: if the separation reaches the chosen square's own
+   support threshold, no half-width ordering is needed.
