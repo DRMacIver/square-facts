@@ -537,6 +537,34 @@ lemma linearFunctional_halfWidth_sum_pos_of_unitDirection
       (a := a) (b := b) (c := c₂) (s := s₂) hunit hcircle₂
   positivity
 
+/--
+The projected half-width of a square in its negative displayed second-axis
+direction is `1 / 2`.
+-/
+lemma linearFunctional_halfWidth_negSecondAxis_self
+    {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (|s * c + (-c) * s| + |-(s * s) + (-c) * c|) / 2 = (1 : ℝ) / 2 := by
+  have hfirst : s * c + (-c) * s = 0 := by ring
+  have hsecond : -(s * s) + (-c) * c = -(1 : ℝ) := by
+    nlinarith [hcircle]
+  rw [hfirst, hsecond]
+  norm_num
+
+/--
+Projected half-width of a second square in the negative displayed second-axis
+direction of the first, rewritten in the relative-orientation form used by the
+finite-axis separation statements.
+-/
+lemma linearFunctional_halfWidth_negSecondAxis_other
+    {c s c' s' : ℝ} :
+    (|s * c' + (-c) * s'| + |-(s * s') + (-c) * c'|) / 2 =
+      (|c' * c + s' * s| + |-(c' * s) + s' * c|) / 2 := by
+  have hfirst : s * c' + (-c) * s' = - (-(c' * s) + s' * c) := by ring
+  have hsecond : -(s * s') + (-c) * c' = -(c' * c + s' * s) := by ring
+  rw [hfirst, hsecond, abs_neg, abs_neg]
+  ring
+
 /-- Span of three real coordinates. -/
 def span3 (x y z : ℝ) : ℝ :=
   max x (max y z) - min x (min y z)
@@ -7262,6 +7290,161 @@ theorem exists_unitSeparator_not_southeast_of_adjacentRightAbove_det_lt_one
   exact ⟨a, b, hunit, hsep,
     adjacentRightAbove_unitSeparator_not_southeast_of_det_lt_one
       hcircleB hcircleC hB_right hC_above hBsmall hCsmall hdot hdet hunit hsep⟩
+
+/--
+In the compact right/upper branch, a natural separating-axis inequality along
+the right square's southeast-pointing displayed normal already forces the
+signed determinant to be at least `1`.
+
+If the determinant were below `1`, the preceding separator-direction lemma
+would forbid this southeast unit normal.
+-/
+lemma adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hsep :
+      ((1 : ℝ) + |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|) / 2 ≤
+        (C.1 - B.1) * sB - (C.2 - B.2) * cB) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  by_contra hnot
+  have hdet : B.1 * C.2 - B.2 * C.1 < 1 := lt_of_not_ge hnot
+  have hunit : sB ^ 2 + (-cB) ^ 2 = 1 := by nlinarith [hcircleB]
+  have hsupport :
+      (|sB * cB + (-cB) * sB| + |-(sB * sB) + (-cB) * cB|) / 2
+          + (|sB * cC + (-cB) * sC| + |-(sB * sC) + (-cB) * cC|) / 2
+        ≤ sB * (C.1 - B.1) + (-cB) * (C.2 - B.2) := by
+    have hleft :
+        (|sB * cB + (-cB) * sB| + |-(sB * sB) + (-cB) * cB|) / 2
+            + (|sB * cC + (-cB) * sC| + |-(sB * sC) + (-cB) * cC|) / 2 =
+          ((1 : ℝ) + |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|) / 2 := by
+      rw [linearFunctional_halfWidth_negSecondAxis_self hcircleB,
+        linearFunctional_halfWidth_negSecondAxis_other (c := cB) (s := sB)
+          (c' := cC) (s' := sC)]
+      ring
+    have hrhs :
+        sB * (C.1 - B.1) + (-cB) * (C.2 - B.2) =
+          (C.1 - B.1) * sB - (C.2 - B.2) * cB := by ring
+    rwa [hleft, hrhs]
+  have hnot_southeast :=
+    adjacentRightAbove_unitSeparator_not_southeast_of_det_lt_one
+      hcircleB hcircleC hB_right hC_above hBsmall hCsmall hdot hdet hunit hsupport
+  exact hnot_southeast ⟨hsB0, by linarith⟩
+
+/--
+Triangle-area form of
+`adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep`.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hsep :
+      ((1 : ℝ) + |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|) / 2 ≤
+        (C.1 - B.1) * sB - (C.2 - B.2) * cB) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hdet :
+      1 ≤ B.1 * C.2 - B.2 * C.1 :=
+    adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep
+      hcB0 hsB0 hcircleB hcircleC hB_right hC_above hBsmall hCsmall hdot hsep
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  have hdet_nonneg : 0 ≤ B.1 * C.2 - B.2 * C.1 := by linarith
+  norm_num
+  rw [abs_of_nonneg hdet_nonneg]
+  linarith
+
+/--
+Upper-square analogue of
+`adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep`.
+
+The separating direction is again the southeast-oriented displayed second
+normal, now for the upper square.
+-/
+lemma adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hsep :
+      ((1 : ℝ) + |cB * cC + sB * sC| + |-(cB * sC) + sB * cC|) / 2 ≤
+        -((B.1 - C.1) * sC) + (B.2 - C.2) * cC) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  by_contra hnot
+  have hdet : B.1 * C.2 - B.2 * C.1 < 1 := lt_of_not_ge hnot
+  have hunit : sC ^ 2 + (-cC) ^ 2 = 1 := by nlinarith [hcircleC]
+  have hsupport :
+      (|sC * cB + (-cC) * sB| + |-(sC * sB) + (-cC) * cB|) / 2
+          + (|sC * cC + (-cC) * sC| + |-(sC * sC) + (-cC) * cC|) / 2
+        ≤ sC * (C.1 - B.1) + (-cC) * (C.2 - B.2) := by
+    have hleft :
+        (|sC * cB + (-cC) * sB| + |-(sC * sB) + (-cC) * cB|) / 2
+            + (|sC * cC + (-cC) * sC| + |-(sC * sC) + (-cC) * cC|) / 2 =
+          ((1 : ℝ) + |cB * cC + sB * sC| + |-(cB * sC) + sB * cC|) / 2 := by
+      rw [linearFunctional_halfWidth_negSecondAxis_other (c := cC) (s := sC)
+          (c' := cB) (s' := sB),
+        linearFunctional_halfWidth_negSecondAxis_self hcircleC]
+      ring
+    have hrhs :
+        sC * (C.1 - B.1) + (-cC) * (C.2 - B.2) =
+          -((B.1 - C.1) * sC) + (B.2 - C.2) * cC := by ring
+    rwa [hleft, hrhs]
+  have hnot_southeast :=
+    adjacentRightAbove_unitSeparator_not_southeast_of_det_lt_one
+      hcircleB hcircleC hB_right hC_above hBsmall hCsmall hdot hdet hunit hsupport
+  exact hnot_southeast ⟨hsC0, by linarith⟩
+
+/--
+Triangle-area form of
+`adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep`.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_relativeNegSecondSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hsep :
+      ((1 : ℝ) + |cB * cC + sB * sC| + |-(cB * sC) + sB * cC|) / 2 ≤
+        -((B.1 - C.1) * sC) + (B.2 - C.2) * cC) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hdet :
+      1 ≤ B.1 * C.2 - B.2 * C.1 :=
+    adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep
+      hcC0 hsC0 hcircleB hcircleC hB_right hC_above hBsmall hCsmall hdot hsep
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  have hdet_nonneg : 0 ≤ B.1 * C.2 - B.2 * C.1 := by linarith
+  norm_num
+  rw [abs_of_nonneg hdet_nonneg]
+  linarith
 
 /--
 Point-level right/upper sign step for the positive local-coordinate adjacent

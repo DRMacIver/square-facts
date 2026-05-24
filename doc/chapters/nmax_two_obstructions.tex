@@ -122,11 +122,15 @@ linear functional into ordinary scalar coefficients \((a,b)\), not both zero,
 and then normalizing them to a unit direction.  In the compact right/upper
 determinant-failure branch, Lean further combines the up-left displacement sign
 with strict positivity of projected half-widths to rule out a southeast-pointing
-unit separator.  What remains is not the existence of some separator, but the
-finite-axis/contact specialization needed by the corner proof: the remaining
-adjacent-contact proof must justify the converse sliding/replacement or
-separating-axis direction, reducing arbitrary rotated contacts to one of these
-checked relative-projection,
+unit separator.  It also applies this observation to the natural finite-axis
+relative-separation threshold: if either outside square's southeast-oriented
+displayed second normal supplies the separating axis, then the determinant is
+already at least \(1\), so that signed subcase of the corner estimate is
+checked.  What remains is not the existence of some separator, but the
+remaining finite-axis/contact specialization needed by the corner proof: the
+remaining adjacent-contact proof must justify the converse sliding/replacement
+or separating-axis direction, reducing arbitrary rotated contacts to one of
+these checked relative-projection,
 support-threshold, or half-width-ordered configurations, or replace that
 reduction by a direct
 rotated-contact estimate.

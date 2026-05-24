@@ -97,6 +97,11 @@ right/upper determinant-failure branch, Lean further combines the up-left
 displacement sign with strict positivity of projected half-widths to show that
 any unit separator obtained from disjointness cannot lie in the closed
 southeast quadrant (`0 <= a` and `b <= 0`).
+Lean now also applies this to the natural finite-axis relative-separation
+threshold: if either outside square's southeast-oriented displayed second
+normal separates the two outside squares in the compact right/upper branch,
+then the determinant is already at least `1`, so the center-area bound follows
+for that signed subcase.
 The remaining work is therefore the finite-axis/contact specialization replacing
 that arbitrary scalar separator by one of the square axes, or another
 sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
@@ -457,6 +462,12 @@ used for the even wide-strip lower thresholds.
   check that the projected half-width of one rotated unit square, and hence the
   sum of two such projected half-widths, is strictly positive in any unit
   direction.
+- `SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_negSecondAxis_self`
+  and
+  `SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_negSecondAxis_other`:
+  rewrite the projected half-widths for a square's southeast-oriented displayed
+  second normal into the relative-orientation threshold used by the finite-axis
+  separation statements.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_not_southeast_of_det_lt_one`
   and
   `SquareFacts.ElementaryObstructions.exists_unitSeparator_not_southeast_of_adjacentRightAbove_det_lt_one`:
@@ -465,6 +476,15 @@ used for the even wide-strip lower thresholds.
   from the right center to the upper center to point up-left while the projected
   half-width sum is strictly positive, a unit separator supplied by disjointness
   cannot lie in the closed southeast quadrant.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep`,
+  and
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_relativeNegSecondSep`:
+  use the not-southeast separator fact to discharge the natural relative
+  finite-axis subcase where the separating normal is the southeast-oriented
+  displayed second normal of either outside square.  Under determinant failure
+  this normal would be forbidden, so the determinant must be at least `1`.
 - `SquareFacts.ElementaryObstructions.openUnitSquare_disjoint_of_relative_coordinate_sep`:
   proves the sufficient half of the arbitrary-orientation separating-axis
   criterion: if two square centers are separated along one square's displayed
