@@ -542,6 +542,29 @@ theorem rationalOffsetLayeredRowsLengths_sum
   simp
   omega
 
+theorem rationalOffsetLayeredRowsLengths_le_m
+    (middleRows m e₀ e₁ : ℕ) (he₀ : e₀ ≤ m) (he₁ : e₁ ≤ m)
+    (row : Fin (middleRows + 2)) :
+    rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row ≤ m := by
+  unfold rationalOffsetLayeredRowsLengths
+  cases row using Fin.lastCases with
+  | last =>
+      simpa using he₁
+  | cast row =>
+      cases row using Fin.cases with
+      | zero =>
+          simpa using he₀
+      | succ row =>
+          rw [Fin.snoc_castSucc, Fin.cons_succ]
+
+theorem rationalOffsetLayeredRowsColumn_lt_m
+    (middleRows m e₀ e₁ : ℕ) (he₀ : e₀ ≤ m) (he₁ : e₁ ≤ m)
+    (i : Σ row : Fin (middleRows + 2),
+      Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row)) :
+    i.2.val < m :=
+  lt_of_lt_of_le i.2.isLt
+    (rationalOffsetLayeredRowsLengths_le_m middleRows m e₀ e₁ he₀ he₁ i.1)
+
 /--
 Endpoint-coordinate simplification for the rational-offset family, first
 coordinate, in the unsheared case.

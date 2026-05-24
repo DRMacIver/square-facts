@@ -249,6 +249,10 @@ used for the even wide-strip lower thresholds.
   checked the unsheared endpoint-coordinate simplification for the general
   rational-offset profile after multiplying by the common square-root
   denominator.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsLengths_le_m` and
+  `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsColumn_lt_m`:
+  checked row-length and column-index bounds for the capped rational-offset
+  profile, needed by the remaining bounding-box span calculation.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
