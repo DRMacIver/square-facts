@@ -28,12 +28,17 @@ checked the purely metric branch: if one center distance is at least
 calculation in the remaining all-distances-\(<\sqrt2\) branch, including the
 step from disjoint axis-aligned outside squares to the needed coordinate gap,
 and the support-radius fact that an arbitrarily rotated square beyond a
-right or upper supporting side has center coordinate at least \(1\) in that
-side direction.  These pieces are also packaged as a point-level theorem for
-the normalized side-separated axis-aligned corner branch.  The same-side branch
-of the restored proof has also been checked in coordinates: if both outside
-centers lie beyond the same supporting side and the endpoint angles are
-non-obtuse, the center-triangle area is already at least \(1/2\).
+supporting side of the normalized central square has the corresponding
+center-coordinate bound.  The opposite-side normalized branch is now checked:
+actual rotated outside squares beyond opposite horizontal or vertical
+supporting sides have squared center distance at least \(4\), and so cannot
+occur in the all-distances-\(<2\) branch.  These pieces are also packaged as a
+point-level theorem for the normalized side-separated axis-aligned corner
+branch.  The same-side branch of the restored proof has also been checked for
+actual rotated outside squares
+beyond the same right supporting side of the normalized central square; the
+formal proof derives the center-coordinate bounds from the support condition
+and the mutual center-distance bound from disjointness.
 What remains unproved is the reduction from arbitrary rotated square contacts
 to that axis-aligned extremal corner configuration.  In particular, the
 tempting proof by ``sliding'' neighboring squares into a corner requires a

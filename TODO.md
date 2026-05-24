@@ -34,11 +34,16 @@ bound.  For actual axis-aligned outside squares, Lean also checks that their
 disjointness gives the required coordinate gap.  For arbitrarily rotated squares
 already known to lie beyond the right/upper side of an axis-aligned central
 square, Lean checks the corresponding center-coordinate lower bounds.  The
-same-supporting-side coordinate branch is also checked: if two outside centers
-are both beyond the same side, have mutual squared distance at least `1`, and
-the endpoint angles are non-obtuse, then the center-triangle area is at least
-`1 / 2`.  The remaining work is the reduction from arbitrary rotated square
-contacts to these checked side/corner configurations.  The proof of Theorem
+opposite-side normalized branch is also checked: actual rotated outside squares
+beyond opposite horizontal or vertical supporting sides have squared center
+distance at least `4`, so they cannot occur in the all-distances-`< 2` branch.
+The same-supporting-side coordinate branch is also checked: if two outside
+centers are both beyond the same side, have mutual squared distance at least
+`1`, and the endpoint angles are non-obtuse, then the center-triangle area is
+at least `1 / 2`.  This is also packaged for actual rotated outside squares
+beyond the same right supporting side of a normalized central square.  The
+remaining work is the reduction from arbitrary rotated square contacts to these
+checked side/corner configurations.  The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the quoted center-area
 input, with that input represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
@@ -127,15 +132,29 @@ used for the even wide-strip lower thresholds.
   squared side lengths are `< 2`.
 - `SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned`
   and
-  `SquareFacts.ElementaryObstructions.center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned`:
+  `SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned`,
+  together with
+  `SquareFacts.ElementaryObstructions.center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned`
+  and
+  `SquareFacts.ElementaryObstructions.center_secondCoord_le_neg_one_of_openUnitSquare_below_of_axisAligned`:
   check the support-radius facts that a rotated unit square lying wholly beyond
-  the right or upper supporting side of the central axis-aligned unit square has
-  the expected center-coordinate lower bound.
+  a supporting side of the central axis-aligned unit square has the expected
+  center-coordinate bound.
+- `SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides`
+  and
+  `SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides`:
+  check the normalized opposite-side branch of the restored center-area proof:
+  actual rotated outside squares beyond opposite supporting sides have squared
+  center distance at least `4`.
 - `SquareFacts.ElementaryObstructions.sameSideRight_triangleArea_ge_half`:
   checks the same-supporting-side branch of the restored center-area proof in
   coordinates: if two centers both lie beyond the same right supporting side,
   their mutual distance is at least `1`, and the two endpoint angles are
   non-obtuse, then the center-triangle area is at least `1 / 2`.
+- `SquareFacts.ElementaryObstructions.sameSideRight_triangleArea_ge_half_of_openUnitSquare_right`:
+  packages the same-supporting-side branch for actual rotated outside squares
+  lying beyond the same right supporting side of the normalized central
+  axis-aligned square.
 - `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_horizontal_gap`
   and `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_vertical_gap`:
   checked the final coordinate calculation in the restored corner proof for

@@ -4512,6 +4512,45 @@ lemma center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
   nlinarith
 
 /--
+If a rotated unit square is entirely beyond the left supporting line
+`x = -1 / 2` of the axis-aligned unit square centered at the origin, then its
+center has horizontal coordinate at most `-1`.
+-/
+lemma center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hleft : ∀ {z : Point}, z ∈ openUnitSquare q c s → z.1 ≤ -(1 : ℝ) / 2) :
+    q.1 ≤ -1 := by
+  have hq_half : q.1 ≤ -(1 : ℝ) / 2 :=
+    hleft (center_mem_openUnitSquare q c s)
+  by_contra hnot
+  have hq_gt : -1 < q.1 := lt_of_not_ge hnot
+  let u : Point := ((1, 0) : Point)
+  let z : Point := ((q.1 / 2, q.2) : Point)
+  have hu : u.1 ^ 2 + u.2 ^ 2 = 1 := by
+    dsimp [u]
+    norm_num
+  have ht : |-q.1 / 2| < (1 : ℝ) / 2 := by
+    rw [abs_of_nonneg (by nlinarith : 0 ≤ -q.1 / 2)]
+    nlinarith
+  have hz_mem : z ∈ openUnitSquare q c s := by
+    have hmem := centerLine_mem_openUnitSquare
+      (p := q) (u := u) (t := -q.1 / 2) (c := c) (s := s)
+      hcircle hu ht
+    have hz_eq :
+        z = ((q.1 + (-q.1 / 2) * u.1, q.2 + (-q.1 / 2) * u.2) : Point) := by
+      ext
+      · dsimp [z, u]
+        ring_nf
+      · dsimp [z, u]
+        ring_nf
+    rw [hz_eq]
+    exact hmem
+  have hz_left : z.1 ≤ -(1 : ℝ) / 2 := hleft hz_mem
+  dsimp [z] at hz_left
+  nlinarith
+
+/--
 If a rotated unit square is entirely beyond the upper supporting line
 `y = 1 / 2` of the axis-aligned unit square centered at the origin, then its
 center has vertical coordinate at least `1`.
@@ -4549,6 +4588,109 @@ lemma center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
   have hz_above : (1 : ℝ) / 2 ≤ z.2 := habove hz_mem
   dsimp [z] at hz_above
   nlinarith
+
+/--
+If a rotated unit square is entirely beyond the lower supporting line
+`y = -1 / 2` of the axis-aligned unit square centered at the origin, then its
+center has vertical coordinate at most `-1`.
+-/
+lemma center_secondCoord_le_neg_one_of_openUnitSquare_below_of_axisAligned
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hbelow : ∀ {z : Point}, z ∈ openUnitSquare q c s → z.2 ≤ -(1 : ℝ) / 2) :
+    q.2 ≤ -1 := by
+  have hq_half : q.2 ≤ -(1 : ℝ) / 2 :=
+    hbelow (center_mem_openUnitSquare q c s)
+  by_contra hnot
+  have hq_gt : -1 < q.2 := lt_of_not_ge hnot
+  let u : Point := ((0, 1) : Point)
+  let z : Point := ((q.1, q.2 / 2) : Point)
+  have hu : u.1 ^ 2 + u.2 ^ 2 = 1 := by
+    dsimp [u]
+    norm_num
+  have ht : |-q.2 / 2| < (1 : ℝ) / 2 := by
+    rw [abs_of_nonneg (by nlinarith : 0 ≤ -q.2 / 2)]
+    nlinarith
+  have hz_mem : z ∈ openUnitSquare q c s := by
+    have hmem := centerLine_mem_openUnitSquare
+      (p := q) (u := u) (t := -q.2 / 2) (c := c) (s := s)
+      hcircle hu ht
+    have hz_eq :
+        z = ((q.1 + (-q.2 / 2) * u.1, q.2 + (-q.2 / 2) * u.2) : Point) := by
+      ext
+      · dsimp [z, u]
+        ring_nf
+      · dsimp [z, u]
+        ring_nf
+    rw [hz_eq]
+    exact hmem
+  have hz_below : z.2 ≤ -(1 : ℝ) / 2 := hbelow hz_mem
+  dsimp [z] at hz_below
+  nlinarith
+
+lemma sqDistance_ge_four_of_firstCoord_opposite
+    {B C : Point}
+    (hB : 1 ≤ B.1) (hC : C.1 ≤ -1) :
+    4 ≤ sqDistance B C := by
+  have hdx : C.1 - B.1 ≤ -2 := by linarith
+  have hx_sq : 4 ≤ (C.1 - B.1) ^ 2 := by
+    nlinarith [sq_nonneg ((C.1 - B.1) + 2)]
+  have hy_sq : 0 ≤ (C.2 - B.2) ^ 2 := sq_nonneg _
+  unfold sqDistance
+  nlinarith
+
+lemma sqDistance_ge_four_of_secondCoord_opposite
+    {B C : Point}
+    (hB : 1 ≤ B.2) (hC : C.2 ≤ -1) :
+    4 ≤ sqDistance B C := by
+  have hdy : C.2 - B.2 ≤ -2 := by linarith
+  have hy_sq : 4 ≤ (C.2 - B.2) ^ 2 := by
+    nlinarith [sq_nonneg ((C.2 - B.2) + 2)]
+  have hx_sq : 0 ≤ (C.1 - B.1) ^ 2 := sq_nonneg _
+  unfold sqDistance
+  nlinarith
+
+/--
+Opposite horizontal side branch of the restored center-area proof, normalized
+around an axis-aligned central square at the origin.
+-/
+lemma oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_left :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.1 ≤ -(1 : ℝ) / 2) :
+    4 ≤ sqDistance B C := by
+  have hB : 1 ≤ B.1 :=
+    center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hC : C.1 ≤ -1 :=
+    center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_left
+  exact sqDistance_ge_four_of_firstCoord_opposite hB hC
+
+/--
+Opposite vertical side branch of the restored center-area proof, normalized
+around an axis-aligned central square at the origin.
+-/
+lemma oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_above :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.2)
+    (hC_below :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.2 ≤ -(1 : ℝ) / 2) :
+    4 ≤ sqDistance B C := by
+  have hB : 1 ≤ B.2 :=
+    center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
+      (q := B) (c := cB) (s := sB) hcircleB hB_above
+  have hC : C.2 ≤ -1 :=
+    center_secondCoord_le_neg_one_of_openUnitSquare_below_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_below
+  exact sqDistance_ge_four_of_secondCoord_opposite hB hC
 
 private lemma sameSide_right_det_sq_ge_one
     {x y u v : ℝ}
@@ -4657,6 +4799,34 @@ lemma sameSideRight_triangleArea_ge_half
   simp only [sub_zero]
   norm_num
   linarith
+
+/--
+Same-side branch for actual rotated outside squares, normalized so the central
+axis-aligned square is centered at the origin and both outside squares lie
+beyond its right supporting side.
+-/
+lemma sameSideRight_triangleArea_ge_half_of_openUnitSquare_right
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_right :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.1)
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC))
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hBx : 1 ≤ B.1 :=
+    center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hCx : 1 ≤ C.1 :=
+    center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_right
+  have hBCge : 1 ≤ sqDistance B C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleB hcircleC hBC
+  exact sameSideRight_triangleArea_ge_half hBx hCx hBCge
+    hnonobtuse.2.1 hnonobtuse.2.2
 
 /--
 Axis-aligned extremal corner calculation used by the restored center-area
