@@ -147,6 +147,15 @@ class OrderedChainViolation:
 
 
 @dataclass(frozen=True)
+class OrderStripRule:
+    left: int
+    right: int
+    width_index: int
+    height_index: int
+    upper: int
+
+
+@dataclass(frozen=True)
 class CenterSearchResult:
     status: str
     starts: int
@@ -513,6 +522,96 @@ def add_order_bound_constraints(
                     }
                 )
     return clauses, constraints
+
+
+def order_strip_rules(
+    line_vars: LineVars,
+    *,
+    x_lines: Sequence[int],
+    b_units: int,
+    denominator: int,
+    atlas: Atlas,
+) -> list[OrderStripRule]:
+    rules: list[OrderStripRule] = []
+    full_height_index = atlas_index(b_units, denominator)
+    for left in range(len(x_lines)):
+        for right in range(left + 1, len(x_lines)):
+            width_index = atlas_index(x_lines[right] - x_lines[left], denominator)
+            upper = atlas.upper_bound(width_index, full_height_index)
+            if upper is None or upper >= line_vars.n:
+                continue
+            rules.append(
+                OrderStripRule(
+                    left=left,
+                    right=right,
+                    width_index=width_index,
+                    height_index=full_height_index,
+                    upper=upper,
+                )
+            )
+    return sorted(
+        rules,
+        key=lambda rule: (
+            rule.upper,
+            rule.width_index,
+            rule.right - rule.left,
+            rule.left,
+            rule.right,
+        ),
+    )
+
+
+def add_order_strip_clause(
+    solver: Solver,
+    unit_values: dict[int, bool],
+    literals: Sequence[int],
+) -> int:
+    clause: list[int] = []
+    for literal in literals:
+        unit_value = unit_values.get(abs(literal))
+        literal_value = literal > 0
+        if unit_value is None:
+            clause.append(literal)
+        elif unit_value == literal_value:
+            return 0
+    if len(clause) == 1:
+        return add_unit_clause(solver, unit_values, clause[0])
+    return add_clause(solver, tuple(sorted(set(clause))))
+
+
+def add_order_strip_constraints(
+    solver: Solver,
+    line_vars: LineVars,
+    unit_values: dict[int, bool],
+    rules: Sequence[OrderStripRule],
+    *,
+    max_clauses: int,
+) -> tuple[int, int, bool]:
+    clauses = 0
+    used_rules = 0
+    truncated = False
+    seen_clauses: set[tuple[int, ...]] = set()
+    for rule in rules:
+        rule_clauses = 0
+        for first_square in range(line_vars.n - rule.upper):
+            last_square = first_square + rule.upper
+            clause = (
+                -line_vars.x(first_square, rule.left),
+                line_vars.x(last_square, rule.right),
+            )
+            clause_key = tuple(sorted(set(clause)))
+            if clause_key in seen_clauses:
+                continue
+            if max_clauses >= 0 and clauses >= max_clauses:
+                truncated = True
+                return clauses, used_rules, truncated
+            seen_clauses.add(clause_key)
+            added = add_order_strip_clause(solver, unit_values, clause_key)
+            clauses += added
+            rule_clauses += added
+        if rule_clauses > 0:
+            used_rules += 1
+    return clauses, used_rules, truncated
 
 
 def abstract_cells(x_count: int, y_count: int) -> list[AbstractCell]:
@@ -2276,6 +2375,35 @@ def exact_rectangle_square_clause(
     return literals
 
 
+def ordered_rectangle_subset_clause(
+    line_vars: LineVars,
+    unit_values: dict[int, bool],
+    violation: RectangleViolation,
+    subset: Sequence[int],
+) -> list[int] | None:
+    if not subset:
+        return []
+    conditions = [
+        line_vars.x(subset[0], violation.left),
+        -line_vars.x(subset[-1], violation.right),
+    ]
+    for square in subset:
+        conditions.append(line_vars.y(square, violation.bottom))
+        conditions.append(-line_vars.y(square, violation.top))
+
+    clause: list[int] = []
+    for literal in conditions:
+        unit_value = unit_values.get(abs(literal))
+        literal_value = literal > 0
+        if unit_value is None:
+            clause.append(-literal)
+        elif unit_value == literal_value:
+            continue
+        else:
+            return None
+    return clause
+
+
 def balanced_indices(count: int) -> Iterator[int]:
     seen: set[int] = set()
 
@@ -2369,6 +2497,52 @@ def add_rectangle_exact_cuts(
             for square in subset
             for literal in square_clauses[square]
         ]
+        clause_key = tuple(sorted(set(clause)))
+        if clause_key in clause_keys:
+            cut_keys.add(key)
+            continue
+        clause_keys.add(clause_key)
+        cut_keys.add(key)
+        clauses += add_clause(solver, clause_key)
+    return clauses, truncated
+
+
+def add_rectangle_ordered_exact_cuts(
+    solver: Solver,
+    line_vars: LineVars,
+    unit_values: dict[int, bool],
+    violation: RectangleViolation,
+    cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]],
+    clause_keys: set[tuple[int, ...]],
+    *,
+    max_clauses: int,
+    subset_order: str,
+) -> tuple[int, bool]:
+    clauses = 0
+    subset_size = violation.upper + 1
+    truncated = False
+    candidates = tuple(sorted(violation.inside))
+    for subset in exact_rectangle_subsets(
+        candidates=candidates,
+        inside=violation.inside,
+        subset_size=subset_size,
+        subset_order=subset_order,
+    ):
+        if max_clauses >= 0 and clauses >= max_clauses:
+            truncated = True
+            break
+        key = rectangle_exact_key(violation, subset)
+        if key in cut_keys:
+            continue
+        clause = ordered_rectangle_subset_clause(
+            line_vars,
+            unit_values,
+            violation,
+            subset,
+        )
+        if clause is None:
+            cut_keys.add(key)
+            continue
         clause_key = tuple(sorted(set(clause)))
         if clause_key in clause_keys:
             cut_keys.add(key)
@@ -3073,6 +3247,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     upfront_axis_strip_rules = 0
     upfront_axis_strip_clauses = 0
     upfront_axis_strip_truncated = False
+    upfront_order_strip_candidate_rules = 0
+    upfront_order_strip_rules = 0
+    upfront_order_strip_clauses = 0
+    upfront_order_strip_truncated = False
     lazy_rectangle_rules = 0
     lazy_rectangle_cuts = 0
     lazy_rectangle_clauses = 0
@@ -3152,6 +3330,27 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             atlas=atlas,
         )
         initial_clauses += order_bound_clauses
+        if args.upfront_order_strip_clauses:
+            order_rules = order_strip_rules(
+                line_vars,
+                x_lines=x_lines,
+                b_units=b_units,
+                denominator=denominator,
+                atlas=atlas,
+            )
+            upfront_order_strip_candidate_rules = len(order_rules)
+            (
+                upfront_order_strip_clauses,
+                upfront_order_strip_rules,
+                upfront_order_strip_truncated,
+            ) = add_order_strip_constraints(
+                solver,
+                line_vars,
+                unit_values,
+                order_rules,
+                max_clauses=args.max_upfront_order_strip_clauses,
+            )
+            initial_clauses += upfront_order_strip_clauses
         if args.upfront_axis_strip_cardinality:
             axis_rules = axis_strip_cardinality_rules(
                 line_vars,
@@ -3195,6 +3394,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 f"cells={(len(x_lines) - 1) * (len(y_lines) - 1)}, "
                 f"initial_clauses={initial_clauses}, "
                 f"pairwise_mode={args.pairwise_mode}, "
+                f"upfront_order_strip_rules={upfront_order_strip_rules}, "
                 f"upfront_axis_strip_rules={upfront_axis_strip_rules}"
             )
         if args.pairwise_mode == "upfront":
@@ -3549,7 +3749,12 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         added_rectangle_rules += 1
                     continue
 
-                exact_clauses, was_truncated = add_rectangle_exact_cuts(
+                exact_cut = (
+                    add_rectangle_ordered_exact_cuts
+                    if args.rectangle_cut_mode == "ordered-exact"
+                    else add_rectangle_exact_cuts
+                )
+                exact_clauses, was_truncated = exact_cut(
                     solver,
                     line_vars,
                     unit_values,
@@ -3752,6 +3957,16 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "upfront_axis_strip_selection": args.upfront_axis_strip_selection,
             "max_upfront_axis_strip_cardinality_rules": (
                 args.max_upfront_axis_strip_cardinality_rules
+            ),
+            "upfront_order_strip_clauses": args.upfront_order_strip_clauses,
+            "upfront_order_strip_candidate_rules": (
+                upfront_order_strip_candidate_rules
+            ),
+            "upfront_order_strip_rules": upfront_order_strip_rules,
+            "upfront_order_strip_clause_count": upfront_order_strip_clauses,
+            "upfront_order_strip_truncated": upfront_order_strip_truncated,
+            "max_upfront_order_strip_clauses": (
+                args.max_upfront_order_strip_clauses
             ),
             "order_bound_clauses": order_bound_clauses,
             "order_bounds": order_bounds[: args.report_order_bounds],
@@ -3994,6 +4209,23 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--upfront-order-strip-clauses",
+        action="store_true",
+        help=(
+            "add no-auxiliary binary clauses from full-height atlas strip "
+            "bounds and the global x ordering"
+        ),
+    )
+    parser.add_argument(
+        "--max-upfront-order-strip-clauses",
+        type=int,
+        default=250_000,
+        help=(
+            "maximum number of upfront x-order strip clauses to add; "
+            "negative means no limit"
+        ),
+    )
+    parser.add_argument(
         "--upfront-axis-strip-cardinality",
         action="store_true",
         help=(
@@ -4211,6 +4443,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--rectangle-cut-mode",
         choices=[
             "exact",
+            "ordered-exact",
             "current",
             "promoted-cardinality",
             "strip-cardinality",
@@ -4219,9 +4452,11 @@ def build_parser() -> argparse.ArgumentParser:
         default="exact",
         help=(
             "exact adds no-auxiliary no-good clauses for violated "
-            "upper+1-square subsets; current adds one no-good for the whole "
-            "currently overloaded square set; promoted-cardinality adds "
-            "budgeted cardinality cuts for violated rectangles; "
+            "upper+1-square subsets; ordered-exact strengthens those subset "
+            "no-goods using the global x ordering; current adds one no-good "
+            "for the whole currently overloaded square set; "
+            "promoted-cardinality adds budgeted cardinality cuts for violated "
+            "rectangles; "
             "strip-cardinality uses full at-most constraints only for "
             "full-width/full-height strips; cardinality adds full at-most "
             "rectangle constraints with auxiliary variables"
