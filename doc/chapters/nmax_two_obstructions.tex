@@ -838,12 +838,15 @@ contains the perpendicular foot.
 The Lean support lemmas now check this inscribed-disk fact for the
 \texttt{openUnitSquare} model, including the center-line half-chord
 consequence used for the two outer squares, and bundle it with the normalized
-short-offset chord package.  Lean also checks the abstract one-dimensional
+short-offset chord package.  Lean also checks the coordinate transport from
+normalized vertical coordinates to arbitrary line coordinates under an ordered
+local orientation, as well as the abstract one-dimensional
 interval-separation argument, the endpoint half-chord parameter intervals, and
 the set-theoretic bridge from disjoint squares to disjoint line-parameter
 intervals, composed into the endpoint-distance lower-bound framework.  The
-remaining formal step is to extract and transport the middle-square chord
-interval by coordinate normalization.
+remaining formal step is to complete the orientation normalization and extract
+the middle-square endpoint-parameter interval containing the perpendicular
+foot.
 
 The three square interiors are disjoint, so these three line intervals have
 disjoint interiors.  The middle interval is connected and contains a point of
@@ -910,12 +913,15 @@ length at least \(\sqrt2-2P/c\): indeed \(P/c\geq P/D\geq(\sqrt2-1)/2\) and
 the actual offset \(r\) is at most \(P/c\).  This chord contains the
 perpendicular foot, because \(r\leq1/2\).  In the open-square Lean model this
 middle-foot step is checked in the strict-offset form and bundled with the
-normalized offset chord package.  Lean also checks the abstract
-one-dimensional interval-separation argument, the endpoint half-chord parameter
-intervals, and the set-theoretic bridge from disjoint squares to disjoint
-line-parameter intervals, composed into the endpoint-distance lower-bound
-framework.  The remaining formal step is to extract and transport the
-middle-square chord interval by coordinate normalization.  Informally, the
+normalized offset chord package.  Lean also checks the coordinate transport
+from normalized vertical coordinates to arbitrary line coordinates under an
+ordered local orientation, as well as the abstract one-dimensional
+interval-separation argument, the endpoint half-chord parameter intervals, and
+the set-theoretic bridge from disjoint squares to disjoint line-parameter
+intervals, composed into the endpoint-distance lower-bound framework.  The
+remaining formal step is to complete the orientation normalization and extract
+the middle-square endpoint-parameter interval containing the perpendicular
+foot.  Informally, the
 three intervals on \(\ell\) have disjoint interiors, so the endpoint segment
 must have length at least
 \[

@@ -143,6 +143,12 @@ used for the even wide-strip lower thresholds.
   checked the strict open-square inscribed-disk foot fact and bundled it with
   the short-offset and offset vertical chord packages for the middle-square
   step in the three-square chord obstructions.
+- `SquareFacts.ElementaryObstructions.lineLocal_orientation_sq`,
+  `SquareFacts.ElementaryObstructions.lineLocalCoord_mem_openUnitSquare`,
+  `SquareFacts.ElementaryObstructions.shortOffsetLineChord_withFoot_openUnitSquare`,
+  and `SquareFacts.ElementaryObstructions.offsetLineChord_withFoot_openUnitSquare`:
+  checked the coordinate transport from normalized vertical chord packages to
+  arbitrary line coordinates under the ordered local-orientation hypotheses.
 - `SquareFacts.ElementaryObstructions.lineInterval_length_le_endpoint_distance_of_disjoint_half_chords`:
   checked the abstract one-dimensional interval-separation step used at the end
   of the small-area and offset chord three-square obstructions.
@@ -451,11 +457,13 @@ used for the even wide-strip lower thresholds.
    checked.  The central and both off-central vertical chord line sections are
    now checked, and the normalized vertical open-square forms of
    Lemmas `lem:short-offset-square-chord` and `lem:offset-square-chord` are
-   packaged, including the strict middle-foot open-square fact and the abstract
-   real-line interval-separation step.  The endpoint half-chord parameter
-   intervals, parameter-disjointness bridge, and composed endpoint-distance
-   framework are also checked; the next chord target is extracting and
-   transporting the middle-square chord interval by coordinate normalization.
+   packaged, including the strict middle-foot open-square fact and transport
+   from normalized vertical coordinates to arbitrary line coordinates under an
+   ordered local orientation.  The endpoint half-chord parameter intervals,
+   parameter-disjointness bridge, abstract real-line interval-separation step,
+   and composed endpoint-distance framework are also checked; the next chord
+   target is the remaining orientation normalization and extraction of the
+   middle-square endpoint-parameter interval containing the perpendicular foot.
    The diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree

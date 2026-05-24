@@ -1035,6 +1035,123 @@ lemma offsetVerticalChord_withFoot_openUnitSquare
   exact ⟨verticalFoot_mem_openUnitSquare_of_abs_lt_half hcircle hxhalf,
     offsetVerticalChord_exists_openUnitSquare hs0 hsc hcircle hxhalf⟩
 
+lemma lineLocal_orientation_sq
+    {u : Point} {c s : ℝ}
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (u.2 * c - u.1 * s) ^ 2 + (u.1 * c + u.2 * s) ^ 2 = 1 := by
+  have hfactor :
+      (u.2 * c - u.1 * s) ^ 2 + (u.1 * c + u.2 * s) ^ 2 =
+        (u.1 ^ 2 + u.2 ^ 2) * (c ^ 2 + s ^ 2) := by
+    ring
+  rw [hfactor, hu, hcircle]
+  ring
+
+/--
+Coordinate transport for line chords.
+
+If local coordinates use the line direction `u` as the vertical axis and
+`(u.2, -u.1)` as the perpendicular horizontal axis, then membership in the
+normalized square with local orientation
+`(u.2 * c - u.1 * s, u.1 * c + u.2 * s)` transfers to membership in the
+original square centered at `m` with global orientation `(c,s)`.
+-/
+lemma lineLocalCoord_mem_openUnitSquare
+    {m u : Point} {x y c s : ℝ}
+    (hlocal :
+      ((x, y) : Point) ∈
+        openUnitSquare (0, 0) (u.2 * c - u.1 * s) (u.1 * c + u.2 * s)) :
+    ((m.1 + x * u.2 + y * u.1, m.2 - x * u.1 + y * u.2) : Point) ∈
+      openUnitSquare m c s := by
+  have hfirst :
+      (((m.1 + x * u.2 + y * u.1) - m.1) * c +
+          ((m.2 - x * u.1 + y * u.2) - m.2) * s) =
+        x * (u.2 * c - u.1 * s) + y * (u.1 * c + u.2 * s) := by
+    ring
+  have hsecond :
+      -(((m.1 + x * u.2 + y * u.1) - m.1)) * s +
+          ((m.2 - x * u.1 + y * u.2) - m.2) * c =
+        -(x * (u.1 * c + u.2 * s)) + y * (u.2 * c - u.1 * s) := by
+    ring
+  unfold openUnitSquare at hlocal ⊢
+  rcases hlocal with ⟨hlocal₁, hlocal₂⟩
+  constructor
+  · rw [hfirst]
+    simpa [add_comm, add_left_comm, add_assoc, mul_comm, mul_left_comm,
+      mul_assoc] using hlocal₁
+  · rw [hsecond]
+    simpa [add_comm, add_left_comm, add_assoc, mul_comm, mul_left_comm,
+      mul_assoc] using hlocal₂
+
+/--
+Transported short-offset line chord package.
+
+This is the coordinate-normalized form of Lemma
+`lem:short-offset-square-chord` for an arbitrary line direction `u`: in the
+ordered local orientation, a line at signed perpendicular offset `x` contains
+an open unit segment in the original square, and the perpendicular foot is
+also in the original square.
+-/
+lemma shortOffsetLineChord_withFoot_openUnitSquare
+    {m u : Point} {c s x : ℝ}
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hs0 : 0 ≤ u.1 * c + u.2 * s)
+    (hsc : u.1 * c + u.2 * s ≤ u.2 * c - u.1 * s)
+    (hxshort : |x| < (Real.sqrt 2 - 1) / 2) :
+    ((m.1 + x * u.2, m.2 - x * u.1) : Point) ∈ openUnitSquare m c s ∧
+      ∃ y : ℝ, ∀ {t : ℝ}, |t| < (1 : ℝ) / 2 →
+        ((m.1 + x * u.2 + (y + t) * u.1,
+          m.2 - x * u.1 + (y + t) * u.2) : Point) ∈ openUnitSquare m c s := by
+  have hlocal_circle :
+      (u.2 * c - u.1 * s) ^ 2 + (u.1 * c + u.2 * s) ^ 2 = 1 :=
+    lineLocal_orientation_sq hu hcircle
+  obtain ⟨hfoot, y, hy⟩ :=
+    shortOffsetVerticalUnitChord_withFoot_openUnitSquare
+      hs0 hsc hlocal_circle hxshort
+  constructor
+  · simpa using
+      lineLocalCoord_mem_openUnitSquare
+        (m := m) (u := u) (x := x) (y := 0) (c := c) (s := s) hfoot
+  · refine ⟨y, ?_⟩
+    intro t ht
+    exact lineLocalCoord_mem_openUnitSquare
+      (m := m) (u := u) (x := x) (y := y + t) (c := c) (s := s) (hy ht)
+
+/--
+Transported offset line chord package.
+
+This is the coordinate-normalized form of Lemma `lem:offset-square-chord` for
+an arbitrary line direction `u`, still under the ordered local-orientation
+hypotheses used by the normalized vertical package.
+-/
+lemma offsetLineChord_withFoot_openUnitSquare
+    {m u : Point} {c s x : ℝ}
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hs0 : 0 ≤ u.1 * c + u.2 * s)
+    (hsc : u.1 * c + u.2 * s ≤ u.2 * c - u.1 * s)
+    (hxhalf : |x| < (1 : ℝ) / 2) :
+    ((m.1 + x * u.2, m.2 - x * u.1) : Point) ∈ openUnitSquare m c s ∧
+      ∃ y : ℝ, ∀ {t : ℝ},
+        |t| < (min (1 : ℝ) (Real.sqrt 2 - 2 * |x|)) / 2 →
+        ((m.1 + x * u.2 + (y + t) * u.1,
+          m.2 - x * u.1 + (y + t) * u.2) : Point) ∈ openUnitSquare m c s := by
+  have hlocal_circle :
+      (u.2 * c - u.1 * s) ^ 2 + (u.1 * c + u.2 * s) ^ 2 = 1 :=
+    lineLocal_orientation_sq hu hcircle
+  obtain ⟨hfoot, y, hy⟩ :=
+    offsetVerticalChord_withFoot_openUnitSquare
+      hs0 hsc hlocal_circle hxhalf
+  constructor
+  · simpa using
+      lineLocalCoord_mem_openUnitSquare
+        (m := m) (u := u) (x := x) (y := 0) (c := c) (s := s) hfoot
+  · refine ⟨y, ?_⟩
+    intro t ht
+    exact lineLocalCoord_mem_openUnitSquare
+      (m := m) (u := u) (x := x) (y := y + t) (c := c) (s := s) (hy ht)
+
 /--
 Transfer disjointness of two open squares to disjointness of parameter intervals
 on a common line parametrization.
