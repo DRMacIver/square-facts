@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import shlex
 import time
 from fractions import Fraction
 from pathlib import Path
@@ -895,6 +896,7 @@ def run_case(
     max_violations_per_iteration: int,
     max_exact_rectangle_clauses_per_rule: int,
     refinement_suggestions: int,
+    line_sat_extra_args: tuple[str, ...],
     extra_x_lines: tuple[str, ...],
     extra_y_lines: tuple[str, ...],
     solver: str,
@@ -925,6 +927,7 @@ def run_case(
         "--refinement-suggestions",
         str(refinement_suggestions),
         *VARIANTS[variant],
+        *line_sat_extra_args,
     ]
     if ignore_full_atlas_upper:
         argv.append("--ignore-full-atlas-upper")
@@ -946,6 +949,7 @@ def run_case(
         error = str(exc)
     result["case"] = {"a": a, "b": b, "n": n}
     result["variant"] = variant
+    result["line_sat_extra_args"] = list(line_sat_extra_args)
     result["extra_x_lines"] = list(extra_x_lines)
     result["extra_y_lines"] = list(extra_y_lines)
     if error:
@@ -1373,9 +1377,18 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "cardinality_encoding": result.get("cardinality_encoding", ""),
         "extra_x_lines": ",".join(str(line) for line in result.get("extra_x_lines", [])),
         "extra_y_lines": ",".join(str(line) for line in result.get("extra_y_lines", [])),
+        "line_sat_extra_args": " ".join(
+            shlex.quote(str(arg)) for arg in result.get("line_sat_extra_args", [])
+        ),
         "refinement_lines_added": result.get("refinement_lines_added", ""),
         "refinement_x_lines_added": result.get("refinement_x_lines_added", ""),
         "refinement_y_lines_added": result.get("refinement_y_lines_added", ""),
+        "refinement_x_lines_selected": ",".join(
+            str(line) for line in result.get("refinement_x_lines_selected", [])
+        ),
+        "refinement_y_lines_selected": ",".join(
+            str(line) for line in result.get("refinement_y_lines_selected", [])
+        ),
         "refinement_suggestion_count": (
             len(suggestions) if isinstance(suggestions, list) else ""
         ),
@@ -1508,6 +1521,16 @@ def build_parser() -> argparse.ArgumentParser:
             "Defaults to glucose3."
         ),
     )
+    parser.add_argument(
+        "--line-sat-extra",
+        action="append",
+        default=[],
+        help=(
+            "extra arguments passed through to line_sat_impossible.py; repeat "
+            "or quote a shlex-split string, for example "
+            "--line-sat-extra='--square-search --square-search-starts 1'"
+        ),
+    )
     parser.add_argument("--max-iterations", type=int, default=10)
     parser.add_argument("--max-pair-clauses", type=int, default=5_000_000)
     parser.add_argument("--max-rectangle-checks", type=int, default=2_000_000)
@@ -1589,6 +1612,12 @@ def main() -> None:
             )
     if args.balanced_refinement_suggestion_pool_multiplier < 1:
         parser.error("--balanced-refinement-suggestion-pool-multiplier must be positive")
+    line_sat_extra_args: list[str] = []
+    for extra in args.line_sat_extra:
+        try:
+            line_sat_extra_args.extend(shlex.split(extra))
+        except ValueError as error:
+            parser.error(f"invalid --line-sat-extra value {extra!r}: {error}")
     cases = list(args.case)
     cases.extend(
         atlas_gap_cases(
@@ -1655,6 +1684,7 @@ def main() -> None:
                             args.max_exact_rectangle_clauses_per_rule
                         ),
                         refinement_suggestions=suggestion_count,
+                        line_sat_extra_args=tuple(line_sat_extra_args),
                         extra_x_lines=tuple(extra_x),
                         extra_y_lines=tuple(extra_y),
                         solver=solver,
@@ -1690,6 +1720,8 @@ def main() -> None:
                         result["refinement_lines_added"] = 0
                         result["refinement_x_lines_added"] = 0
                         result["refinement_y_lines_added"] = 0
+                        result["refinement_x_lines_selected"] = []
+                        result["refinement_y_lines_selected"] = []
                         break
                     if refinement_pass >= args.line_refinement_passes:
                         break
@@ -1703,6 +1735,8 @@ def main() -> None:
                     result["refinement_lines_added"] = len(added_x) + len(added_y)
                     result["refinement_x_lines_added"] = len(added_x)
                     result["refinement_y_lines_added"] = len(added_y)
+                    result["refinement_x_lines_selected"] = added_x
+                    result["refinement_y_lines_selected"] = added_y
                     if not added_x and not added_y:
                         print("  no new refinement lines suggested", flush=True)
                         break
