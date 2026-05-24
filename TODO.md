@@ -105,6 +105,10 @@ used for the even wide-strip lower thresholds.
   Lemma `lem:short-offset-square-chord`: if `|x| < (c - s)/2`, the open
   segment of length `1/c`, centered at height `x*s/c`, lies in the rotated
   square.
+- `SquareFacts.ElementaryObstructions.rightOffCentralVerticalChord_mem_openUnitSquare`:
+  checked the right-hand off-central vertical line-section parameterization:
+  if `(c - s)/2 <= x < (c + s)/2`, the open vertical segment of length
+  `((c+s)/2 - x)/(s*c)` lies in the rotated square.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -396,9 +400,10 @@ used for the even wide-strip lower thresholds.
    and diagonal-sensitive obstructions, plus the upper-bound half of the
    wide-strip sheared threshold, are already checked conditionally on that
    input.  The `r = 1` construction half of the wide-strip threshold is also
-   checked.  The central vertical chord line section is now checked; the next
-   chord target is the off-central line section and its connection to the
-   checked scalar chord inequalities.  The
+   checked.  The central and right-hand off-central vertical chord line
+   sections are now checked; the next chord target is the left-side symmetry
+   and packaging those sections into the chord-length statements connected to
+   the checked scalar chord inequalities.  The
    diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree

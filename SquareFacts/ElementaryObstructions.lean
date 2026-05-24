@@ -477,6 +477,92 @@ lemma centralVerticalChord_mem_openUnitSquare
   · simpa [hproj₁] using hfirst_abs
   · simpa [hproj₂] using hsecond_abs
 
+/--
+Right-hand off-central vertical chord section for Lemmas
+`lem:short-offset-square-chord` and `lem:offset-square-chord`.
+
+When `(c - s) / 2 ≤ x < (c + s) / 2`, the vertical line at horizontal offset
+`x` contains the open segment of length `((c + s) / 2 - x) / (s * c)` whose
+lower endpoint is controlled by the lower side-axis constraint.
+-/
+lemma rightOffCentralVerticalChord_mem_openUnitSquare
+    {c s x t : ℝ}
+    (hs0 : 0 < s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxcentral : (c - s) / 2 ≤ x)
+    (_hxedge : x < (c + s) / 2)
+    (ht0 : 0 < t)
+    (ht : t < ((c + s) / 2 - x) / (s * c)) :
+    ((x, (x * s - 1 / 2) / c + t) : Point) ∈ openUnitSquare (0, 0) c s := by
+  have hs_nonneg : 0 ≤ s := le_of_lt hs0
+  have hc_pos : 0 < c := orderedCircle_firstCoord_pos hs_nonneg hsc hcircle
+  have hc_ne : c ≠ 0 := ne_of_gt hc_pos
+  have hs_ne : s ≠ 0 := ne_of_gt hs0
+  have hsc_pos : 0 < s * c := mul_pos hs0 hc_pos
+  have hcircle_div : c + s ^ 2 / c = 1 / c := by
+    field_simp [hc_ne]
+    nlinarith [hcircle]
+  have hproj₁ :
+      x * c + ((x * s - 1 / 2) / c + t) * s =
+        x / c - s / (2 * c) + t * s := by
+    calc
+      x * c + ((x * s - 1 / 2) / c + t) * s =
+          x * (c + s ^ 2 / c) - s / (2 * c) + t * s := by
+        ring
+      _ = x * (1 / c) - s / (2 * c) + t * s := by rw [hcircle_div]
+      _ = x / c - s / (2 * c) + t * s := by ring
+  have hproj₂ :
+      -(x * s) + ((x * s - 1 / 2) / c + t) * c = -1 / 2 + t * c := by
+    field_simp [hc_ne]
+    ring
+  have hLs_eq :
+      (((c + s) / 2 - x) / (s * c)) * s = ((c + s) / 2 - x) / c := by
+    field_simp [hc_ne, hs_ne]
+  have htc_eq :
+      (((c + s) / 2 - x) / (s * c)) * c = ((c + s) / 2 - x) / s := by
+    field_simp [hc_ne, hs_ne]
+  have ht_s_lt : t * s < ((c + s) / 2 - x) / c := by
+    have hmul := mul_lt_mul_of_pos_right ht hs0
+    rwa [hLs_eq] at hmul
+  have hfirst_upper : x / c - s / (2 * c) + t * s < 1 / 2 := by
+    have htarget :
+        x / c - s / (2 * c) + ((c + s) / 2 - x) / c = 1 / 2 := by
+      field_simp [hc_ne]
+      ring
+    nlinarith
+  have hbase_lower : -(1 : ℝ) / 2 ≤ x / c - s / (2 * c) := by
+    have heq : x / c - s / (2 * c) = (x - s / 2) / c := by ring
+    rw [heq, le_div_iff₀ hc_pos]
+    nlinarith
+  have ht_s_pos : 0 < t * s := mul_pos ht0 hs0
+  have hfirst_lower : -(1 : ℝ) / 2 < x / c - s / (2 * c) + t * s := by
+    nlinarith
+  have ht_c_pos : 0 < t * c := mul_pos ht0 hc_pos
+  have ht_c_lt : t * c < ((c + s) / 2 - x) / s := by
+    have hmul := mul_lt_mul_of_pos_right ht hc_pos
+    rwa [htc_eq] at hmul
+  have htop_le_one : ((c + s) / 2 - x) / s ≤ 1 := by
+    rw [div_le_iff₀ hs0]
+    nlinarith
+  have hsecond_upper : -1 / 2 + t * c < (1 : ℝ) / 2 := by
+    nlinarith
+  have hsecond_lower : -(1 : ℝ) / 2 < -1 / 2 + t * c := by
+    nlinarith
+  have hfirst_abs :
+      |x * c + ((x * s - 1 / 2) / c + t) * s| < 1 / 2 := by
+    rw [hproj₁, abs_lt]
+    constructor
+    · nlinarith
+    · exact hfirst_upper
+  have hsecond_abs :
+      |-(x * s) + ((x * s - 1 / 2) / c + t) * c| < 1 / 2 := by
+    rw [hproj₂, abs_lt]
+    constructor
+    · nlinarith
+    · exact hsecond_upper
+  unfold openUnitSquare
+  simp only [sub_zero, one_div, neg_mul, Set.mem_setOf_eq]
+  exact ⟨by simpa using hfirst_abs, by simpa using hsecond_abs⟩
+
 private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
   rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
