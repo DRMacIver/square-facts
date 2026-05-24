@@ -913,6 +913,17 @@ used for the even wide-strip lower thresholds.
   checked the closed-endpoint short-offset middle-angle and ordered-rectangle
   wrappers.  The ordered-rectangle form supplies the endpoint dot products from
   height order and rectangle width `w <= 1/2`.
+- `SquareFacts.ElementaryObstructions.triangleArea_le_width_mul_endpoint_vertical_gap_of_ordered_rectangle`,
+  `SquareFacts.ElementaryObstructions.endpoint_vertical_gap_le_endpointDistance`,
+  and
+  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau`:
+  checked the width-`tau` height-ordered triple endpoint-distance core used in
+  Theorem `thm:exact-very-narrow-strip`.  This proves the determinant area
+  estimate with the endpoint vertical gap, compares that gap with endpoint
+  distance, and feeds the resulting closed short-offset bound into the
+  ordered-rectangle wrapper.  The remaining Lean work for the theorem is the
+  finite interval-packing and floor-cardinality assembly, not this local
+  three-center obstruction.
 - `SquareFacts.ElementaryObstructions.horizontal_gap_le_rectangle_width`,
   `SquareFacts.ElementaryObstructions.vertical_gap_le_rectangle_height`,
   `SquareFacts.ElementaryObstructions.width_le_half_of_area_le_gap`,

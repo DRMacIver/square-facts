@@ -643,7 +643,10 @@ SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fro
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndMiddleDot
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndMiddleDot_le
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndMiddleDot
+SquareFacts.ElementaryObstructions.triangleArea_le_width_mul_endpoint_vertical_gap_of_ordered_rectangle
+SquareFacts.ElementaryObstructions.endpoint_vertical_gap_le_endpointDistance
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndTriangleArea_le
+SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau
 SquareFacts.ElementaryObstructions.horizontal_gap_le_rectangle_width
 SquareFacts.ElementaryObstructions.vertical_gap_le_rectangle_height
 SquareFacts.ElementaryObstructions.width_le_half_of_area_le_gap
@@ -788,8 +791,11 @@ reuse.
    short-offset package now includes the closed endpoint hypothesis
    `|x| <= (sqrt 2 - 1) / 2` for the transported foot-containing unit interval
    and its arbitrary-orientation endpoint-distance consequences, including the
-   endpoint-dot, middle-angle, ordered-rectangle, and area wrappers; the offset
-   chord package remains strict where the open-square model requires it.  The
+   endpoint-dot, middle-angle, ordered-rectangle, and area wrappers.  It also
+   checks the width-`tau` ordered-triple endpoint-distance core used in the
+   exact very-narrow strip proof; the remaining theorem-level work there is the
+   finite interval-packing and floor-cardinality assembly.  The offset chord
+   package remains strict where the open-square model requires it.  The
    construction chapter now has checked
    versions of the diagonal chain, side-midpoint three-center seed,
    alternating 45-degree chain, alternating-axis zigzag certificate,

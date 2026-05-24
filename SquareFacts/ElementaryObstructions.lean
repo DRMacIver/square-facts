@@ -4999,6 +4999,65 @@ lemma endpoint_dots_nonneg_of_ordered_rectangle_disjoint_of_area_le_gap
     hcircleP hcircleM hcircleQ hPM hMQ
 
 /--
+Area bound for a height-ordered triple in a width-`w` rectangle, using the
+endpoint vertical gap rather than the full rectangle height.
+-/
+lemma triangleArea_le_width_mul_endpoint_vertical_gap_of_ordered_rectangle
+    {w h : ℝ}
+    {p m q : Point}
+    (hp : p ∈ RectangleScore.rectangle w h)
+    (hm : m ∈ RectangleScore.rectangle w h)
+    (hq : q ∈ RectangleScore.rectangle w h)
+    (hpm_order : p.2 ≤ m.2)
+    (hmq_order : m.2 ≤ q.2) :
+    triangleArea p q m ≤ w * (q.2 - p.2) / 2 := by
+  have hpm_x : |m.1 - p.1| ≤ w :=
+    horizontal_gap_le_rectangle_width hp hm
+  have hmq_x : |q.1 - m.1| ≤ w :=
+    horizontal_gap_le_rectangle_width hm hq
+  have hA : 0 ≤ m.2 - p.2 := by linarith
+  have hB : 0 ≤ q.2 - m.2 := by linarith
+  have hdet :
+      signedTwiceTriangleArea p q m =
+        (m.2 - p.2) * (q.1 - m.1) -
+          (q.2 - m.2) * (m.1 - p.1) := by
+    unfold signedTwiceTriangleArea
+    ring
+  have htwice : twiceTriangleArea p q m ≤ w * (q.2 - p.2) := by
+    calc
+      twiceTriangleArea p q m =
+          |(m.2 - p.2) * (q.1 - m.1) -
+            (q.2 - m.2) * (m.1 - p.1)| := by
+            rw [twiceTriangleArea, hdet]
+      _ ≤ |(m.2 - p.2) * (q.1 - m.1)| +
+          |(q.2 - m.2) * (m.1 - p.1)| := by
+            simpa [sub_eq_add_neg, abs_neg] using
+              abs_add_le ((m.2 - p.2) * (q.1 - m.1))
+                (-((q.2 - m.2) * (m.1 - p.1)))
+      _ = (m.2 - p.2) * |q.1 - m.1| +
+          (q.2 - m.2) * |m.1 - p.1| := by
+            rw [abs_mul, abs_mul, abs_of_nonneg hA, abs_of_nonneg hB]
+      _ ≤ (m.2 - p.2) * w + (q.2 - m.2) * w := by
+            exact add_le_add
+              (mul_le_mul_of_nonneg_left hmq_x hA)
+              (mul_le_mul_of_nonneg_left hpm_x hB)
+      _ = w * (q.2 - p.2) := by ring
+  unfold triangleArea
+  nlinarith
+
+lemma endpoint_vertical_gap_le_endpointDistance
+    {p q : Point} {ell : ℝ}
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hpq_order : p.2 ≤ q.2) :
+    q.2 - p.2 ≤ ell := by
+  have hdy_nonneg : 0 ≤ q.2 - p.2 := by linarith
+  have hdy_sq : (q.2 - p.2) ^ 2 ≤ ell ^ 2 := by
+    unfold sqDistance at hdist
+    nlinarith [sq_nonneg (q.1 - p.1)]
+  exact (sq_le_sq₀ hdy_nonneg (le_of_lt hell)).1 hdy_sq
+
+/--
 Closed short-offset endpoint obstruction with endpoint dot products supplied by
 an ordered rectangle.
 -/
@@ -5030,6 +5089,53 @@ lemma endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndTria
   exact endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndTriangleArea_le
     (p := p) (q := q) (m := m) (ell := ell)
     hell hdist hcircleP hcircleQ hcircleM hPM hMQ hdots.1 hdots.2 harea
+
+/--
+Very-narrow ordered-rectangle endpoint obstruction.
+
+If the rectangle width is at most `(sqrt 2 - 1) / 2`, the height-ordered
+triangle area estimate supplies the closed short-offset hypothesis directly.
+-/
+lemma endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau
+    {w h : ℝ} {p q m : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hw0 : 0 ≤ w)
+    (hwtau : w ≤ (Real.sqrt 2 - 1) / 2)
+    (hp : p ∈ RectangleScore.rectangle w h)
+    (hm : m ∈ RectangleScore.rectangle w h)
+    (hq : q ∈ RectangleScore.rectangle w h)
+    (hpm_order : p.2 ≤ m.2)
+    (hmq_order : m.2 ≤ q.2)
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ)) :
+    2 ≤ ell := by
+  have hw_half : w ≤ (1 : ℝ) / 2 :=
+    le_of_lt (lt_of_le_of_lt hwtau shortOffset_tau_lt_half)
+  have hY_nonneg : 0 ≤ q.2 - p.2 := by linarith
+  have htau_nonneg : 0 ≤ (Real.sqrt 2 - 1) / 2 := le_trans hw0 hwtau
+  have hY_le_ell : q.2 - p.2 ≤ ell :=
+    endpoint_vertical_gap_le_endpointDistance
+      (p := p) (q := q) (ell := ell) hell hdist (le_trans hpm_order hmq_order)
+  have harea_width :
+      triangleArea p q m ≤ w * (q.2 - p.2) / 2 :=
+    triangleArea_le_width_mul_endpoint_vertical_gap_of_ordered_rectangle
+      (w := w) (h := h) (p := p) (m := m) (q := q)
+      hp hm hq hpm_order hmq_order
+  have hmul : w * (q.2 - p.2) ≤ ((Real.sqrt 2 - 1) / 2) * ell :=
+    mul_le_mul hwtau hY_le_ell hY_nonneg htau_nonneg
+  have harea :
+      triangleArea p q m ≤ ell * ((Real.sqrt 2 - 1) / 4) := by
+    nlinarith
+  exact endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndTriangleArea_le
+    (w := w) (h := h) (p := p) (q := q) (m := m) (ell := ell)
+    (cP := cP) (sP := sP) (cQ := cQ) (sQ := sQ)
+    (cM := cM) (sM := sM)
+    hw0 hw_half hp hm hq hpm_order hmq_order hell hdist
+    hcircleP hcircleQ hcircleM hPM hMQ harea
 
 /--
 Offset endpoint obstruction with endpoint dot products supplied by the ordered

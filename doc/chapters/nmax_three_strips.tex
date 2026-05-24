@@ -345,6 +345,12 @@ The triangle with vertices \(P_0,P_i,P_{n-1}\) lies in a rectangle of width
 \[
   r_i=\frac{2[P_0P_iP_{n-1}]}{c}\leq\frac{wY}{c}\leq w\leq\tau .
 \]
+Lean checks this local ordered-triple step: the determinant area is bounded by
+\(w(y_{n-1}-y_0)/2\), the endpoint vertical gap is bounded by the endpoint
+distance, and the resulting closed short-offset hypothesis gives endpoint
+distance at least \(2\) for the three-center obstruction.  The remaining
+theorem-level formalisation work is the finite interval-packing and
+floor-cardinality assembly used below.
 
 Intersect all \(n\) squares with the endpoint line.  The two endpoint squares
 contribute inward half-chords of length at least \(1/2\).  For each middle
