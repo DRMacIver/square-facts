@@ -1034,7 +1034,11 @@ offsets, and square-axis directions.  The number of centers is
 certificate from Proposition~\ref{prop:layered-square-axis-rows}, with the
 listed row lengths, offsets, and direction.
 The checked Lean version verifies all displayed finite examples directly,
-including their translated bounding boxes and cardinalities.
+including their translated bounding boxes and cardinalities.  It also packages
+the general rational-offset profile, including the optional integer shear, with
+an explicit bounding-box containment hypothesis; the remaining unformalized
+part of this corollary is the endpoint-coordinate span calculation that turns
+that hypothesis into the displayed \(W,H\).
 \end{proof}
 
 \begin{figure}[htbp]

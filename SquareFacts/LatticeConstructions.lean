@@ -160,6 +160,36 @@ noncomputable def centeredLayeredRowsOffsets {r : ℕ} (q : Fin r → ℕ) :
     Fin r → ℝ :=
   fun j => -(((q j : ℝ) - 1) / 2)
 
+/--
+Parameterized row lengths for Corollary `cor:rational-offset-layered-rows`,
+written with `middleRows` interior rows.  This is the TeX profile
+`(e₀, m, ..., m, e₁)`.
+-/
+def rationalOffsetLayeredRowsLengths (middleRows m e₀ e₁ : ℕ) :
+    Fin (middleRows + 2) → ℕ :=
+  Fin.snoc (Fin.cons e₀ (fun _ : Fin middleRows => m)) e₁
+
+/-- Rational-offset square-axis cosine for the integer direction `(p,q)`. -/
+noncomputable def rationalOffsetLayeredRowsCos (p q : ℕ) : ℝ :=
+  (p : ℝ) / Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2)
+
+/-- Rational-offset square-axis sine for the integer direction `(p,q)`. -/
+noncomputable def rationalOffsetLayeredRowsSin (p q : ℕ) : ℝ :=
+  (q : ℝ) / Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2)
+
+/--
+Parameterized offsets from Corollary `cor:rational-offset-layered-rows`, with
+an optional integer shear in the numerator.  The case `shear = 0` is the
+displayed family before the sheared variant.
+-/
+noncomputable def rationalOffsetLayeredRowsOffsets
+    (middleRows m e₀ p q : ℕ) (shear : ℤ) :
+    Fin (middleRows + 2) → ℝ :=
+  fun j =>
+    if j = 0 then 0
+    else (j.val : ℝ) * (((q : ℤ) + shear : ℤ) : ℝ) / (p : ℝ) -
+      ((m : ℝ) - (e₀ : ℝ))
+
 /-- Row lengths for the `6`-square entry of Corollary
 `cor:small-45-layered-squares`. -/
 def small45LayeredRowsSixLengths : Fin 3 → ℕ
@@ -496,6 +526,22 @@ theorem alternatingAxisZigzag_direction_unit
   field_simp [hnorm_ne]
   nlinarith [hnorm_sq]
 
+theorem rationalOffsetLayeredRows_direction_unit
+    {p q : ℕ} (hp : 0 < p) :
+    rationalOffsetLayeredRowsCos p q ^ 2 + rationalOffsetLayeredRowsSin p q ^ 2 = 1 := by
+  simpa [rationalOffsetLayeredRowsCos, rationalOffsetLayeredRowsSin,
+    alternatingAxisZigzagCos, alternatingAxisZigzagSin, alternatingAxisZigzagNorm]
+    using alternatingAxisZigzag_direction_unit (p := p) (q := q) hp
+
+theorem rationalOffsetLayeredRowsLengths_sum
+    (middleRows m e₀ e₁ : ℕ) :
+    (∑ j : Fin (middleRows + 2), rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ j)
+      = middleRows * m + e₀ + e₁ := by
+  unfold rationalOffsetLayeredRowsLengths
+  rw [Fin.sum_snoc, Fin.sum_univ_succ]
+  simp
+  omega
+
 theorem alternatingAxisZigzag_right_step_firstProjection
     {p q : ℕ} (hp : 0 < p) (hq : 0 < q) (w : ℝ) :
     w * alternatingAxisZigzagCos p q
@@ -730,6 +776,68 @@ theorem layeredSquareAxisRows_openUnitSquares_construction
     Fintype.card (Σ j : Fin r, Fin (q j)) = ∑ j : Fin r, q j := by
   exact ⟨hmem, hcircle, layeredSquareAxisRows_pairwiseDisjoint q alpha hcircle,
     layeredSquareAxisRows_card q⟩
+
+/--
+Parameterized coordinate-form certificate for the rational-offset family in
+Corollary `cor:rational-offset-layered-rows`.
+
+The TeX statement describes `W` and `H` as the coordinate spans of these
+centers.  As in `layeredSquareAxisRows_openUnitSquares_construction`, the Lean
+API keeps that bounding-box calculation explicit as the hypothesis `hmem`;
+this theorem packages the rational row profile, the rational-offset square
+axis direction, pairwise disjointness, and the center count.
+-/
+theorem rationalOffsetLayeredRows_openUnitSquares_construction
+    (middleRows m e₀ e₁ p q : ℕ) (shear : ℤ) (hp : 0 < p)
+    {x0 y0 W H : ℝ}
+    (hmem : ∀ i : Σ row : Fin (middleRows + 2),
+      Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row),
+      layeredSquareAxisRowShiftedCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q shear)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          x0 y0 i ∈ RectangleScore.rectangle W H) :
+    (∀ i : Σ row : Fin (middleRows + 2),
+      Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row),
+      layeredSquareAxisRowShiftedCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q shear)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          x0 y0 i ∈ RectangleScore.rectangle W H) ∧
+    rationalOffsetLayeredRowsCos p q ^ 2 + rationalOffsetLayeredRowsSin p q ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin (middleRows + 2),
+        Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter
+              (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+              (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q shear)
+              (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+              x0 y0 i)
+            (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q))
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter
+              (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+              (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q shear)
+              (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+              x0 y0 j)
+            (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q))) ∧
+    Fintype.card
+      (Σ row : Fin (middleRows + 2),
+        Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row))
+      = middleRows * m + e₀ + e₁ := by
+  have hunit := rationalOffsetLayeredRows_direction_unit (p := p) (q := q) hp
+  have hbase :=
+    layeredSquareAxisRows_openUnitSquares_construction
+      (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+      (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q shear)
+      (c := rationalOffsetLayeredRowsCos p q)
+      (s := rationalOffsetLayeredRowsSin p q)
+      (x0 := x0) (y0 := y0) (W := W) (H := H) hunit hmem
+  rcases hbase with ⟨hmem', hunit', hdisj, hcard_sum⟩
+  refine ⟨hmem', hunit', hdisj, ?_⟩
+  rw [hcard_sum, rationalOffsetLayeredRowsLengths_sum]
 
 theorem sevenSquareLayeredRowsCenter_mem_rectangle :
     ∀ i : Σ row : Fin 3, Fin (sevenSquareLayeredRowsLengths row),

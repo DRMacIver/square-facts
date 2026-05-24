@@ -475,7 +475,8 @@ reuse.
    sheared grid, its side-interchanged wide-strip specialization, four- and
    six-square sheared-grid corollaries, general two-column odd-chain
    construction, five-square corner-centre construction, and tiled
-   corner-centre construction.  The full chord-geometry statements, the exact
-   four-square and wide sheared-strip band upper/counting corollaries, the
-   general parameterized rational-offset count/span statement, and the quoted
-   center-area lemma remain TeX-only.
+   corner-centre construction.  The rational-offset layered-row family is
+   checked up to an explicit bounding-box containment hypothesis and exact
+   center count.  The full chord-geometry statements, the exact four-square and
+   wide sheared-strip band upper/counting corollaries, the rational-offset
+   endpoint span calculation, and the quoted center-area lemma remain TeX-only.

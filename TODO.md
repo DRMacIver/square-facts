@@ -232,6 +232,12 @@ used for the even wide-strip lower thresholds.
   direction `(1, 1) / sqrt(2)`, offsets
   `(0, -17/16, -17/16, -15/16, 1/16)`, translated bounding rectangle
   `79/(16*sqrt(2)) x 41/(8*sqrt(2))`, and cardinality `17`.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRows_openUnitSquares_construction`:
+  checked the parameterized rational-offset layered-row family, including the
+  capped row profile `(e0, m, ..., m, e1)`, optional integer shear in the
+  offsets, rational direction `(p,q)/sqrt(p^2+q^2)`, pairwise disjointness, and
+  cardinality `middleRows*m + e0 + e1`, conditional on an explicit bounding-box
+  containment hypothesis.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
@@ -289,12 +295,13 @@ used for the even wide-strip lower thresholds.
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree
    layered-square table, displayed rational-offset layered-row finite examples,
-   rectangular sheared grid, four- and six-square sheared-grid lower
-   corollaries, general two-column odd-chain construction, the side-interchanged
-   even wide-strip construction, five-square corner-centre construction, and
-   tiled corner-centre construction are now checked.  The exact sheared-strip
-   band upper/counting corollaries and general parameterized rational-offset
-   count/span statement remain natural next construction targets.
+   the parameterized rational-offset count/disjointness certificate, rectangular
+   sheared grid, four- and six-square sheared-grid lower corollaries, general
+   two-column odd-chain construction, the side-interchanged even wide-strip
+   construction, five-square corner-centre construction, and tiled
+   corner-centre construction are now checked.  The exact sheared-strip band
+   upper/counting corollaries and the rational-offset endpoint span calculation
+   remain natural next construction targets.
 
 ## Computational Atlas Tasks
 
