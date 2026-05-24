@@ -7372,6 +7372,47 @@ lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongNegFirst
       hcB0 hsB0 hcircleB hcircleC hB_right hC_above hBCsmall hnonobtuse halpha_neg)
 
 /--
+Right/upper adjacent branch for arbitrary outside orientations when one of the
+right square's displayed-axis separations reaches the right square's own support
+threshold.
+
+This packages the four strengthened signed branches into the endpoint needed by
+the remaining adjacent-contact sliding/replacement argument.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hsep :
+      ((1 : ℝ) + cB + sB) / 2 ≤
+          -(C.1 - B.1) * sB + (C.2 - B.2) * cB ∨
+      ((1 : ℝ) + cB + sB) / 2 ≤
+          (C.1 - B.1) * cB + (C.2 - B.2) * sB ∨
+      ((1 : ℝ) + cB + sB) / 2 ≤
+          (C.1 - B.1) * sB - (C.2 - B.2) * cB ∨
+      ((1 : ℝ) + cB + sB) / 2 ≤
+          -((C.1 - B.1) * cB + (C.2 - B.2) * sB)) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  rcases hsep with hbeta | hsep
+  · exact adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongLocalSep
+      hcB0 hsB0 hcircleB hcircleC hB_right hC_above hBCsmall hnonobtuse hbeta
+  rcases hsep with halpha | hsep
+  · exact adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongFirstLocalSep
+      hcB0 hsB0 hcircleB hcircleC hB_right hC_above hBCsmall hnonobtuse halpha
+  rcases hsep with hbeta_neg | halpha_neg
+  · exact adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongNegSecondLocalSep
+      hcB0 hsB0 hcircleB hcircleC hB_right hC_above hnonobtuse hbeta_neg
+  · exact adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongNegFirstLocalSep
+      hcB0 hsB0 hcircleB hcircleC hB_right hC_above hBCsmall hnonobtuse halpha_neg
+
+/--
 Arbitrary-orientation right/upper branch with negative first local-coordinate
 separation in the right square's displayed axes.
 -/
@@ -7816,6 +7857,46 @@ lemma adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongNegFirst
       hsC0 hcC0 hcircleB' hcircleC' hB'_right hC'_above hBCsmall'
       hnonobtuse' hsep'
   simpa [B', C', triangleArea_swapCoords_swap B C] using harea'
+
+/--
+Coordinate-transposed support-threshold package for the upper square's displayed
+axes.
+
+This is the upper-square-axis counterpart of
+`adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongSep`.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hsep :
+      ((1 : ℝ) + cC + sC) / 2 ≤
+          (B.1 - C.1) * sC - (B.2 - C.2) * cC ∨
+      ((1 : ℝ) + cC + sC) / 2 ≤
+          (B.1 - C.1) * cC + (B.2 - C.2) * sC ∨
+      ((1 : ℝ) + cC + sC) / 2 ≤
+          -((B.1 - C.1) * sC) + (B.2 - C.2) * cC ∨
+      ((1 : ℝ) + cC + sC) / 2 ≤
+          -((B.1 - C.1) * cC + (B.2 - C.2) * sC)) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  rcases hsep with hsep | hsep
+  · exact adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongLocalSep
+      hcC0 hsC0 hcircleB hcircleC hB_right hC_above hBCsmall hnonobtuse hsep
+  rcases hsep with hsep | hsep
+  · exact adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongFirstLocalSep
+      hcC0 hsC0 hcircleB hcircleC hB_right hC_above hBCsmall hnonobtuse hsep
+  rcases hsep with hsep | hsep
+  · exact adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongNegSecondLocalSep
+      hcC0 hsC0 hcircleB hcircleC hB_right hC_above hnonobtuse hsep
+  · exact adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongNegFirstLocalSep
+      hcC0 hsC0 hcircleB hcircleC hB_right hC_above hBCsmall hnonobtuse hsep
 
 /--
 Axis-aligned extremal corner calculation used by the restored center-area
