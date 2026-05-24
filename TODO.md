@@ -41,7 +41,9 @@ certificate, layered square-axis row certificate, the seven-square layered-row
 corollary, small `45`-degree layered-square table, rectangular sheared grid,
 four- and six-square sheared-grid corollaries, and full two-column odd-chain
 construction are also checked.  The five-square corner-centre construction is
-checked as a finite common-orientation certificate.
+checked as a finite common-orientation certificate, as are the tiled
+corner-centre construction and the side-interchanged sheared-grid construction
+used for the even wide-strip lower thresholds.
 
 ## Checked Ingredients
 
@@ -234,6 +236,14 @@ checked as a finite common-orientation certificate.
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
   pairwise disjointness, and cardinality `(R + 1) * (Q + 1)`.
+- `SquareFacts.LatticeConstructions.swappedRectangularShearedGrid_openUnitSquares_construction`:
+  checked the side-interchanged rectangular sheared grid, including rectangle
+  containment in `R*s x (Q/s + R*sqrt(1 - s^2))`, pairwise disjointness, and
+  cardinality `(R + 1) * (Q + 1)`.
+- `SquareFacts.LatticeConstructions.wideStripEven_openUnitSquares_construction`:
+  checked the even construction half of
+  Corollary `cor:exact-wide-sheared-strip-bands`: for width `w` and height at
+  least `r/w + sqrt(1 - w^2)`, it gives `2*r + 2` centers.
 - `SquareFacts.LatticeConstructions.fourSquareShearedGrid_openUnitSquares_construction`:
   checked Corollary `prop:four-square-sheared-grid` as the `2 x 2`
   rectangular sheared-grid specialization, including enlargement to any
@@ -280,11 +290,11 @@ checked as a finite common-orientation certificate.
    certificate, the seven-square layered-row corollary, small `45`-degree
    layered-square table, displayed rational-offset layered-row finite examples,
    rectangular sheared grid, four- and six-square sheared-grid lower
-   corollaries, general two-column odd-chain construction, five-square
-   corner-centre construction, and tiled corner-centre construction are now
-   checked.  The exact sheared-strip band corollaries and general
-   parameterized rational-offset count/span statement remain natural next
-   construction targets.
+   corollaries, general two-column odd-chain construction, the side-interchanged
+   even wide-strip construction, five-square corner-centre construction, and
+   tiled corner-centre construction are now checked.  The exact sheared-strip
+   band upper/counting corollaries and general parameterized rational-offset
+   count/span statement remain natural next construction targets.
 
 ## Computational Atlas Tasks
 

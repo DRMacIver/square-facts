@@ -472,9 +472,10 @@ reuse.
    alternating 45-degree chain, alternating-axis zigzag certificate,
    layered square-axis row certificate, the seven-square layered-row corollary
    in both side orders, the small 45-degree layered-square table, rectangular
-   sheared grid, four- and six-square sheared-grid corollaries, and general
-   two-column odd-chain construction, and the five-square corner-centre
-   construction, and the tiled corner-centre construction.  The full
-   chord-geometry statements, the exact four-square and wide sheared-strip band
-   corollaries, the general parameterized rational-offset count/span statement,
-   and the quoted center-area lemma remain TeX-only.
+   sheared grid, its side-interchanged wide-strip specialization, four- and
+   six-square sheared-grid corollaries, general two-column odd-chain
+   construction, five-square corner-centre construction, and tiled
+   corner-centre construction.  The full chord-geometry statements, the exact
+   four-square and wide sheared-strip band upper/counting corollaries, the
+   general parameterized rational-offset count/span statement, and the quoted
+   center-area lemma remain TeX-only.

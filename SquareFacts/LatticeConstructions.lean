@@ -2832,6 +2832,136 @@ theorem rectangularShearedGrid_openUnitSquares_construction
     rectangularShearedGrid_pairwiseDisjoint hs0 hcircle,
     rectangularShearedGrid_card R Q⟩
 
+/--
+The side-interchanged version of `rectangularShearedGridCenter`, used for the
+wide-strip exact-band lower constructions.
+-/
+noncomputable def swappedRectangularShearedGridCenter (R Q : ℕ) (gamma s : ℝ) :
+    Fin (R + 1) × Fin (Q + 1) → Point :=
+  fun p => ((p.1.val : ℝ) * s,
+    (p.1.val : ℝ) * gamma + (p.2.val : ℝ) / s)
+
+theorem swappedRectangularShearedGridCenter_mem_rectangle
+    {gamma s : ℝ} {R Q : ℕ}
+    (hgamma_nonneg : 0 ≤ gamma) (hs0 : 0 < s) :
+    ∀ i : Fin (R + 1) × Fin (Q + 1),
+      swappedRectangularShearedGridCenter R Q gamma s i ∈
+        RectangleScore.rectangle ((R : ℝ) * s) ((Q : ℝ) / s + (R : ℝ) * gamma) := by
+  intro i
+  have hs_nonneg : 0 ≤ s := le_of_lt hs0
+  have hk_le_R_nat : i.1.val ≤ R := Nat.lt_succ_iff.mp i.1.isLt
+  have hm_le_Q_nat : i.2.val ≤ Q := Nat.lt_succ_iff.mp i.2.isLt
+  have hk_le_R : (i.1.val : ℝ) ≤ (R : ℝ) := by
+    exact_mod_cast hk_le_R_nat
+  have hm_le_Q : (i.2.val : ℝ) ≤ (Q : ℝ) := by
+    exact_mod_cast hm_le_Q_nat
+  have hk_s_le : (i.1.val : ℝ) * s ≤ (R : ℝ) * s :=
+    mul_le_mul_of_nonneg_right hk_le_R hs_nonneg
+  have hk_gamma_le : (i.1.val : ℝ) * gamma ≤ (R : ℝ) * gamma :=
+    mul_le_mul_of_nonneg_right hk_le_R hgamma_nonneg
+  have hm_div_le : (i.2.val : ℝ) / s ≤ (Q : ℝ) / s :=
+    div_le_div_of_nonneg_right hm_le_Q hs_nonneg
+  have hx_nonneg : 0 ≤ (i.1.val : ℝ) * s :=
+    mul_nonneg (by positivity) hs_nonneg
+  have hy_nonneg :
+      0 ≤ (i.1.val : ℝ) * gamma + (i.2.val : ℝ) / s :=
+    add_nonneg (mul_nonneg (by positivity) hgamma_nonneg)
+      (div_nonneg (by positivity) hs_nonneg)
+  change ((i.1.val : ℝ) * s) ∈ Set.Icc (0 : ℝ) ((R : ℝ) * s) ∧
+    ((i.1.val : ℝ) * gamma + (i.2.val : ℝ) / s) ∈
+      Set.Icc (0 : ℝ) ((Q : ℝ) / s + (R : ℝ) * gamma)
+  exact ⟨⟨hx_nonneg, hk_s_le⟩, ⟨hy_nonneg, by linarith⟩⟩
+
+theorem swappedRectangularShearedGrid_pairwiseDisjoint
+    {gamma s : ℝ} {R Q : ℕ}
+    (hs0 : 0 < s) (hcircle : gamma ^ 2 + s ^ 2 = 1) :
+    Pairwise
+      (fun i j : Fin (R + 1) × Fin (Q + 1) =>
+        Disjoint
+          (openUnitSquare (swappedRectangularShearedGridCenter R Q gamma s i) s gamma)
+          (openUnitSquare (swappedRectangularShearedGridCenter R Q gamma s j) s gamma)) := by
+  intro i j hij
+  have hne : s ≠ 0 := ne_of_gt hs0
+  by_cases hcol : i.2.val = j.2.val
+  · have hrow : j.1.val ≠ i.1.val := by
+      intro h
+      apply hij
+      exact Prod.ext (Fin.ext h.symm) (Fin.ext hcol)
+    apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hcolR : (j.2.val : ℝ) = (i.2.val : ℝ) := by
+      exact_mod_cast hcol.symm
+    have hcalc :
+        ((swappedRectangularShearedGridCenter R Q gamma s j).1 -
+              (swappedRectangularShearedGridCenter R Q gamma s i).1) * s
+          + ((swappedRectangularShearedGridCenter R Q gamma s j).2 -
+              (swappedRectangularShearedGridCenter R Q gamma s i).2) * gamma
+          = (j.1.val : ℝ) - (i.1.val : ℝ) := by
+      calc
+        ((swappedRectangularShearedGridCenter R Q gamma s j).1 -
+              (swappedRectangularShearedGridCenter R Q gamma s i).1) * s
+          + ((swappedRectangularShearedGridCenter R Q gamma s j).2 -
+              (swappedRectangularShearedGridCenter R Q gamma s i).2) * gamma
+            = ((j.1.val : ℝ) - (i.1.val : ℝ)) * (gamma ^ 2 + s ^ 2) := by
+              dsimp [swappedRectangularShearedGridCenter]
+              rw [hcolR]
+              ring
+        _ = (j.1.val : ℝ) - (i.1.val : ℝ) := by rw [hcircle, mul_one]
+    rw [hcalc]
+    exact one_le_abs_natCast_sub_natCast_of_ne hrow
+  · have hcol_ne : i.2.val ≠ j.2.val := hcol
+    apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+    have hcalc :
+        -((swappedRectangularShearedGridCenter R Q gamma s j).1 -
+              (swappedRectangularShearedGridCenter R Q gamma s i).1) * gamma
+          + ((swappedRectangularShearedGridCenter R Q gamma s j).2 -
+              (swappedRectangularShearedGridCenter R Q gamma s i).2) * s
+          = (j.2.val : ℝ) - (i.2.val : ℝ) := by
+      dsimp [swappedRectangularShearedGridCenter]
+      field_simp [hne]
+      ring
+    rw [hcalc]
+    exact one_le_abs_natCast_sub_natCast_of_ne (by intro h; exact hcol_ne h.symm)
+
+/--
+Formal side-interchanged version of Proposition `prop:rectangular-sheared-grid`.
+
+For `0 < s ≤ 1`, the centers lie in a rectangle of width `R * s` and height
+`Q / s + R * sqrt (1 - s ^ 2)`, all using the common side direction
+`(s, sqrt (1 - s ^ 2))`.
+-/
+theorem swappedRectangularShearedGrid_openUnitSquares_construction
+    (R Q : ℕ) {s : ℝ} (hs0 : 0 < s) (hs1 : s ≤ 1) :
+    let gamma : ℝ := Real.sqrt (1 - s ^ 2)
+    (∀ i : Fin (R + 1) × Fin (Q + 1),
+      swappedRectangularShearedGridCenter R Q gamma s i ∈
+        RectangleScore.rectangle ((R : ℝ) * s) ((Q : ℝ) / s + (R : ℝ) * gamma)) ∧
+    s ^ 2 + gamma ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Fin (R + 1) × Fin (Q + 1) =>
+        Disjoint
+          (openUnitSquare (swappedRectangularShearedGridCenter R Q gamma s i) s gamma)
+          (openUnitSquare (swappedRectangularShearedGridCenter R Q gamma s j) s gamma)) ∧
+    Fintype.card (Fin (R + 1) × Fin (Q + 1)) = (R + 1) * (Q + 1) := by
+  intro gamma
+  have hs_nonneg : 0 ≤ s := le_of_lt hs0
+  have hrad : 0 ≤ 1 - s ^ 2 := by
+    have hsq : s ^ 2 ≤ (1 : ℝ) ^ 2 :=
+      (sq_le_sq₀ hs_nonneg (by norm_num)).2 hs1
+    nlinarith
+  have hgamma_def : gamma = Real.sqrt (1 - s ^ 2) := rfl
+  have hgamma_nonneg : 0 ≤ gamma := by
+    rw [hgamma_def]
+    positivity
+  have hcircle_gamma : gamma ^ 2 + s ^ 2 = 1 := by
+    rw [hgamma_def, Real.sq_sqrt hrad]
+    ring
+  have hcircle : s ^ 2 + gamma ^ 2 = 1 := by nlinarith
+  exact ⟨
+    swappedRectangularShearedGridCenter_mem_rectangle hgamma_nonneg hs0,
+    hcircle,
+    swappedRectangularShearedGrid_pairwiseDisjoint hs0 hcircle_gamma,
+    rectangularShearedGrid_card R Q⟩
+
 private theorem rectangle_mem_of_le
     {W H a b : ℝ} {p : Point} (hW : W ≤ a) (hH : H ≤ b)
     (hp : p ∈ RectangleScore.rectangle W H) :
@@ -2839,6 +2969,33 @@ private theorem rectangle_mem_of_le
   rcases (by simpa [RectangleScore.rectangle] using hp) with ⟨hlo, hhi⟩
   simpa [RectangleScore.rectangle] using
     ⟨hlo, ⟨le_trans hhi.1 hW, le_trans hhi.2 hH⟩⟩
+
+theorem wideStripEven_openUnitSquares_construction
+    (r : ℕ) {w h : ℝ} (hw0 : 0 < w) (hw1 : w ≤ 1)
+    (hh : (r : ℝ) / w + Real.sqrt (1 - w ^ 2) ≤ h) :
+    let d : ℝ := Real.sqrt (1 - w ^ 2)
+    (∀ i : Fin 2 × Fin (r + 1),
+      swappedRectangularShearedGridCenter 1 r d w i ∈ RectangleScore.rectangle w h) ∧
+    w ^ 2 + d ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Fin 2 × Fin (r + 1) =>
+        Disjoint
+          (openUnitSquare (swappedRectangularShearedGridCenter 1 r d w i) w d)
+          (openUnitSquare (swappedRectangularShearedGridCenter 1 r d w j) w d)) ∧
+    Fintype.card (Fin 2 × Fin (r + 1)) = 2 * r + 2 := by
+  intro d
+  subst d
+  have hbase := swappedRectangularShearedGrid_openUnitSquares_construction
+    1 r (s := w) hw0 hw1
+  rcases hbase with ⟨hmem, hunit, hdisj, _hcard⟩
+  refine ⟨?_, hunit, hdisj, ?_⟩
+  · intro i
+    have hW : ((1 : ℕ) : ℝ) * w ≤ w := by norm_num
+    have hH : (r : ℝ) / w + ((1 : ℕ) : ℝ) * Real.sqrt (1 - w ^ 2) ≤ h := by
+      simpa using hh
+    exact rectangle_mem_of_le hW hH (by simpa using hmem i)
+  · simp
+    omega
 
 /--
 Formal version of Corollary `prop:four-square-sheared-grid`.
