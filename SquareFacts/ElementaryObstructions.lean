@@ -4830,6 +4830,86 @@ lemma center_secondCoord_ge_half_add_half_abs_sum_of_openUnitSquare_above
       (q := q) (c := c') (s := s') hcircle' habove'
   nlinarith
 
+/--
+Orientation-invariant left-support bound.
+-/
+lemma center_firstCoord_le_neg_half_add_half_abs_sum_of_openUnitSquare_left
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hleft : ∀ {z : Point}, z ∈ openUnitSquare q c s → z.1 ≤ -(1 : ℝ) / 2) :
+    q.1 ≤ -(((1 : ℝ) + |c| + |s|) / 2) := by
+  let q' : Point := (-q.1, q.2)
+  have hcircle' : c ^ 2 + (-s) ^ 2 = 1 := by
+    nlinarith [hcircle]
+  have hright :
+      ∀ {z : Point}, z ∈ openUnitSquare q' c (-s) → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    let w : Point := (-z.1, z.2)
+    have hw_mem : w ∈ openUnitSquare q c s := by
+      dsimp [w, q', openUnitSquare] at hz ⊢
+      constructor
+      · have hcoord :
+            ((-z.1) - q.1) * c + (z.2 - q.2) * s =
+              -((z.1 - -q.1) * c + (z.2 - q.2) * -s) := by
+          ring
+        rw [hcoord, abs_neg]
+        exact hz.1
+      · have hcoord :
+            -((-z.1) - q.1) * s + (z.2 - q.2) * c =
+              -(z.1 - -q.1) * (-s) + (z.2 - q.2) * c := by
+          ring
+        rw [hcoord]
+        exact hz.2
+    have hw_left : w.1 ≤ -(1 : ℝ) / 2 := hleft hw_mem
+    dsimp [w] at hw_left
+    linarith
+  have hbound :=
+    center_firstCoord_ge_half_add_half_abs_sum_of_openUnitSquare_right
+      (q := q') (c := c) (s := -s) hcircle' hright
+  dsimp [q'] at hbound
+  rw [abs_neg] at hbound
+  linarith
+
+/--
+Orientation-invariant lower-support bound.
+-/
+lemma center_secondCoord_le_neg_half_add_half_abs_sum_of_openUnitSquare_below
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hbelow : ∀ {z : Point}, z ∈ openUnitSquare q c s → z.2 ≤ -(1 : ℝ) / 2) :
+    q.2 ≤ -(((1 : ℝ) + |c| + |s|) / 2) := by
+  let q' : Point := (q.1, -q.2)
+  have hcircle' : c ^ 2 + (-s) ^ 2 = 1 := by
+    nlinarith [hcircle]
+  have habove :
+      ∀ {z : Point}, z ∈ openUnitSquare q' c (-s) → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    let w : Point := (z.1, -z.2)
+    have hw_mem : w ∈ openUnitSquare q c s := by
+      dsimp [w, q', openUnitSquare] at hz ⊢
+      constructor
+      · have hcoord :
+            (z.1 - q.1) * c + ((-z.2) - q.2) * s =
+              (z.1 - q.1) * c + (z.2 - -q.2) * (-s) := by
+          ring
+        rw [hcoord]
+        exact hz.1
+      · have hcoord :
+            -(z.1 - q.1) * s + ((-z.2) - q.2) * c =
+              - (-(z.1 - q.1) * (-s) + (z.2 - -q.2) * c) := by
+          ring
+        rw [hcoord, abs_neg]
+        exact hz.2
+    have hw_below : w.2 ≤ -(1 : ℝ) / 2 := hbelow hw_mem
+    dsimp [w] at hw_below
+    linarith
+  have hbound :=
+    center_secondCoord_ge_half_add_half_abs_sum_of_openUnitSquare_above
+      (q := q') (c := c) (s := -s) hcircle' habove
+  dsimp [q'] at hbound
+  rw [abs_neg] at hbound
+  linarith
+
 lemma sqDistance_ge_four_of_firstCoord_opposite
     {B C : Point}
     (hB : 1 ≤ B.1) (hC : C.1 ≤ -1) :
