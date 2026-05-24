@@ -4249,7 +4249,7 @@ unit-square interiors cannot all have centers in a `w × h` rectangle.
 theorem no_three_openUnitSquare_centers_in_rectangle_of_offset_chord
     {w h D : ℝ}
     (hw0 : 0 ≤ w) (hw1 : w < 1)
-    (hD : 0 < D) (_hDlt : D < 2)
+    (hD : 0 < D)
     (hDsq : D ^ 2 = w ^ 2 + h ^ 2)
     (hPratioD : (Real.sqrt 2 - 1) / 2 ≤ (w * h) / D)
     (harea_le_gap : w * h ≤ Real.sqrt (1 - w ^ 2))
