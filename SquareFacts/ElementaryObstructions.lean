@@ -9282,6 +9282,220 @@ theorem sameOrientation_openUnitSquare_disjoint_iff_coordinate_sep
     · exact disjoint_openUnitSquare_same_orientation_of_secondCoord_sep hsep
 
 /--
+Projection of a point of one rotated square onto another displayed first axis.
+
+If `z` lies in the open square centered at `q` with displayed direction
+`(c₂,s₂)`, then its displacement from `q`, projected onto the displayed first
+axis `(c₁,s₁)`, is bounded by the projected half-width of the second square.
+-/
+private lemma firstCoord_abs_le_relative_halfWidth_of_mem_openUnitSquare
+    {q z : Point} {c₁ s₁ c₂ s₂ : ℝ}
+    (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+    (hz : z ∈ openUnitSquare q c₂ s₂) :
+    |(z.1 - q.1) * c₁ + (z.2 - q.2) * s₁| ≤
+      (|c₂ * c₁ + s₂ * s₁| + |-(c₂ * s₁) + s₂ * c₁|) / 2 := by
+  rcases (by simpa [openUnitSquare] using hz) with ⟨ha_raw, hb_raw⟩
+  let a : ℝ := (z.1 - q.1) * c₂ + (z.2 - q.2) * s₂
+  let b : ℝ := -(z.1 - q.1) * s₂ + (z.2 - q.2) * c₂
+  let A : ℝ := c₂ * c₁ + s₂ * s₁
+  let B : ℝ := c₂ * s₁ - s₂ * c₁
+  have ha : |a| ≤ (1 : ℝ) / 2 := by
+    exact le_of_lt (by simpa [a] using ha_raw)
+  have hb : |b| ≤ (1 : ℝ) / 2 := by
+    have hb' : |b| < (1 : ℝ) / 2 := by
+      have hrewrite :
+          (q.1 - z.1) * s₂ + (z.2 - q.2) * c₂ =
+            -(z.1 - q.1) * s₂ + (z.2 - q.2) * c₂ := by ring
+      simpa [b, hrewrite] using hb_raw
+    exact le_of_lt hb'
+  have hcoord :
+      (z.1 - q.1) * c₁ + (z.2 - q.2) * s₁ = a * A + b * B := by
+    dsimp [a, b, A, B]
+    calc
+      (z.1 - q.1) * c₁ + (z.2 - q.2) * s₁
+          = (c₂ ^ 2 + s₂ ^ 2) *
+              ((z.1 - q.1) * c₁ + (z.2 - q.2) * s₁) := by
+            rw [hcircle₂]
+            ring
+      _ =
+          ((z.1 - q.1) * c₂ + (z.2 - q.2) * s₂) *
+              (c₂ * c₁ + s₂ * s₁) +
+            (-(z.1 - q.1) * s₂ + (z.2 - q.2) * c₂) *
+              (c₂ * s₁ - s₂ * c₁) := by ring
+  have htri : |a * A + b * B| ≤ |a * A| + |b * B| :=
+    abs_add_le _ _
+  have haA : |a * A| ≤ ((1 : ℝ) / 2) * |A| := by
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_right ha (abs_nonneg A)
+  have hbB : |b * B| ≤ ((1 : ℝ) / 2) * |B| := by
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_right hb (abs_nonneg B)
+  have hsum : |a * A| + |b * B| ≤ ((1 : ℝ) / 2) * |A| + ((1 : ℝ) / 2) * |B| :=
+    add_le_add haA hbB
+  calc
+    |(z.1 - q.1) * c₁ + (z.2 - q.2) * s₁|
+        = |a * A + b * B| := by rw [hcoord]
+    _ ≤ |a * A| + |b * B| := htri
+    _ ≤ ((1 : ℝ) / 2) * |A| + ((1 : ℝ) / 2) * |B| := hsum
+    _ = (|c₂ * c₁ + s₂ * s₁| + |-(c₂ * s₁) + s₂ * c₁|) / 2 := by
+      dsimp [A, B]
+      have hBabs : |c₂ * s₁ - s₂ * c₁| = |-(c₂ * s₁) + s₂ * c₁| := by
+        have hneg : c₂ * s₁ - s₂ * c₁ = - (-(c₂ * s₁) + s₂ * c₁) := by ring
+        rw [hneg, abs_neg]
+      rw [hBabs]
+      ring
+
+/--
+Projection of a point of one rotated square onto another displayed second axis.
+-/
+private lemma secondCoord_abs_le_relative_halfWidth_of_mem_openUnitSquare
+    {q z : Point} {c₁ s₁ c₂ s₂ : ℝ}
+    (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+    (hz : z ∈ openUnitSquare q c₂ s₂) :
+    |-(z.1 - q.1) * s₁ + (z.2 - q.2) * c₁| ≤
+      (|c₂ * c₁ + s₂ * s₁| + |-(c₂ * s₁) + s₂ * c₁|) / 2 := by
+  rcases (by simpa [openUnitSquare] using hz) with ⟨ha_raw, hb_raw⟩
+  let a : ℝ := (z.1 - q.1) * c₂ + (z.2 - q.2) * s₂
+  let b : ℝ := -(z.1 - q.1) * s₂ + (z.2 - q.2) * c₂
+  let A : ℝ := -(c₂ * s₁) + s₂ * c₁
+  let B : ℝ := c₂ * c₁ + s₂ * s₁
+  have ha : |a| ≤ (1 : ℝ) / 2 := by
+    exact le_of_lt (by simpa [a] using ha_raw)
+  have hb : |b| ≤ (1 : ℝ) / 2 := by
+    have hb' : |b| < (1 : ℝ) / 2 := by
+      have hrewrite :
+          (q.1 - z.1) * s₂ + (z.2 - q.2) * c₂ =
+            -(z.1 - q.1) * s₂ + (z.2 - q.2) * c₂ := by ring
+      simpa [b, hrewrite] using hb_raw
+    exact le_of_lt hb'
+  have hcoord :
+      -(z.1 - q.1) * s₁ + (z.2 - q.2) * c₁ = a * A + b * B := by
+    dsimp [a, b, A, B]
+    calc
+      -(z.1 - q.1) * s₁ + (z.2 - q.2) * c₁
+          = (c₂ ^ 2 + s₂ ^ 2) *
+              (-(z.1 - q.1) * s₁ + (z.2 - q.2) * c₁) := by
+            rw [hcircle₂]
+            ring
+      _ =
+          ((z.1 - q.1) * c₂ + (z.2 - q.2) * s₂) *
+              (-(c₂ * s₁) + s₂ * c₁) +
+            (-(z.1 - q.1) * s₂ + (z.2 - q.2) * c₂) *
+              (c₂ * c₁ + s₂ * s₁) := by ring
+  have htri : |a * A + b * B| ≤ |a * A| + |b * B| :=
+    abs_add_le _ _
+  have haA : |a * A| ≤ ((1 : ℝ) / 2) * |A| := by
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_right ha (abs_nonneg A)
+  have hbB : |b * B| ≤ ((1 : ℝ) / 2) * |B| := by
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_right hb (abs_nonneg B)
+  have hsum : |a * A| + |b * B| ≤ ((1 : ℝ) / 2) * |A| + ((1 : ℝ) / 2) * |B| :=
+    add_le_add haA hbB
+  calc
+    |-(z.1 - q.1) * s₁ + (z.2 - q.2) * c₁|
+        = |a * A + b * B| := by rw [hcoord]
+    _ ≤ |a * A| + |b * B| := htri
+    _ ≤ ((1 : ℝ) / 2) * |A| + ((1 : ℝ) / 2) * |B| := hsum
+    _ = (|c₂ * c₁ + s₂ * s₁| + |-(c₂ * s₁) + s₂ * c₁|) / 2 := by
+      dsimp [A, B]
+      ring
+
+private lemma disjoint_openUnitSquare_of_firstCoord_relativeSep
+    {p q : Point} {c₁ s₁ c₂ s₂ : ℝ}
+    (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+    (hsep :
+      ((1 : ℝ) + |c₂ * c₁ + s₂ * s₁| + |-(c₂ * s₁) + s₂ * c₁|) / 2 ≤
+        |(q.1 - p.1) * c₁ + (q.2 - p.2) * s₁|) :
+    Disjoint (openUnitSquare p c₁ s₁) (openUnitSquare q c₂ s₂) := by
+  rw [Set.disjoint_left]
+  intro z hz_p hz_q
+  rcases (by simpa [openUnitSquare] using hz_p) with ⟨hx_p, _hy_p⟩
+  let xp : ℝ := (z.1 - p.1) * c₁ + (z.2 - p.2) * s₁
+  let xq : ℝ := (z.1 - q.1) * c₁ + (z.2 - q.2) * s₁
+  let R : ℝ := |c₂ * c₁ + s₂ * s₁| + |-(c₂ * s₁) + s₂ * c₁|
+  have hxp : |xp| < (1 : ℝ) / 2 := by
+    simpa [xp] using hx_p
+  have hxq : |xq| ≤ R / 2 := by
+    simpa [xq, R] using
+      firstCoord_abs_le_relative_halfWidth_of_mem_openUnitSquare
+        (q := q) (z := z) (c₁ := c₁) (s₁ := s₁) hcircle₂ hz_q
+  have hcoord :
+      (q.1 - p.1) * c₁ + (q.2 - p.2) * s₁ = xp - xq := by
+    dsimp [xp, xq]
+    ring
+  have htri : |xp - xq| ≤ |xp| + |xq| := by
+    simpa [sub_eq_add_neg, abs_neg] using abs_add_le xp (-xq)
+  have hlt :
+      |(q.1 - p.1) * c₁ + (q.2 - p.2) * s₁| < ((1 : ℝ) + R) / 2 := by
+    calc
+      |(q.1 - p.1) * c₁ + (q.2 - p.2) * s₁|
+          = |xp - xq| := by rw [hcoord]
+      _ ≤ |xp| + |xq| := htri
+      _ < (1 : ℝ) / 2 + R / 2 := add_lt_add_of_lt_of_le hxp hxq
+      _ = ((1 : ℝ) + R) / 2 := by ring
+  exact not_lt_of_ge (by simpa [R, add_assoc] using hsep) hlt
+
+private lemma disjoint_openUnitSquare_of_secondCoord_relativeSep
+    {p q : Point} {c₁ s₁ c₂ s₂ : ℝ}
+    (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+    (hsep :
+      ((1 : ℝ) + |c₂ * c₁ + s₂ * s₁| + |-(c₂ * s₁) + s₂ * c₁|) / 2 ≤
+        |-(q.1 - p.1) * s₁ + (q.2 - p.2) * c₁|) :
+    Disjoint (openUnitSquare p c₁ s₁) (openUnitSquare q c₂ s₂) := by
+  rw [Set.disjoint_left]
+  intro z hz_p hz_q
+  rcases (by simpa [openUnitSquare] using hz_p) with ⟨_hx_p, hy_p⟩
+  let yp : ℝ := -(z.1 - p.1) * s₁ + (z.2 - p.2) * c₁
+  let yq : ℝ := -(z.1 - q.1) * s₁ + (z.2 - q.2) * c₁
+  let R : ℝ := |c₂ * c₁ + s₂ * s₁| + |-(c₂ * s₁) + s₂ * c₁|
+  have hyp : |yp| < (1 : ℝ) / 2 := by
+    have hrewrite :
+        (p.1 - z.1) * s₁ + (z.2 - p.2) * c₁ =
+          -(z.1 - p.1) * s₁ + (z.2 - p.2) * c₁ := by ring
+    simpa [yp, hrewrite] using hy_p
+  have hyq : |yq| ≤ R / 2 := by
+    simpa [yq, R] using
+      secondCoord_abs_le_relative_halfWidth_of_mem_openUnitSquare
+        (q := q) (z := z) (c₁ := c₁) (s₁ := s₁) hcircle₂ hz_q
+  have hcoord :
+      -(q.1 - p.1) * s₁ + (q.2 - p.2) * c₁ = yp - yq := by
+    dsimp [yp, yq]
+    ring
+  have htri : |yp - yq| ≤ |yp| + |yq| := by
+    simpa [sub_eq_add_neg, abs_neg] using abs_add_le yp (-yq)
+  have hlt :
+      |-(q.1 - p.1) * s₁ + (q.2 - p.2) * c₁| < ((1 : ℝ) + R) / 2 := by
+    calc
+      |-(q.1 - p.1) * s₁ + (q.2 - p.2) * c₁|
+          = |yp - yq| := by rw [hcoord]
+      _ ≤ |yp| + |yq| := htri
+      _ < (1 : ℝ) / 2 + R / 2 := add_lt_add_of_lt_of_le hyp hyq
+      _ = ((1 : ℝ) + R) / 2 := by ring
+  exact not_lt_of_ge (by simpa [R, add_assoc] using hsep) hlt
+
+/--
+Sufficient relative separating-axis criterion for arbitrary orientations.
+
+If the center displacement is separated by the sum of projected half-widths
+along one of the first square's displayed axes, then the two open squares are
+disjoint.  The converse is the harder separating-axis theorem still needed by
+the center-area contact reduction.
+-/
+theorem openUnitSquare_disjoint_of_relative_coordinate_sep
+    {p q : Point} {c₁ s₁ c₂ s₂ : ℝ}
+    (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+    (hsep :
+      ((1 : ℝ) + |c₂ * c₁ + s₂ * s₁| + |-(c₂ * s₁) + s₂ * c₁|) / 2 ≤
+          |(q.1 - p.1) * c₁ + (q.2 - p.2) * s₁| ∨
+      ((1 : ℝ) + |c₂ * c₁ + s₂ * s₁| + |-(c₂ * s₁) + s₂ * c₁|) / 2 ≤
+          |-(q.1 - p.1) * s₁ + (q.2 - p.2) * c₁|) :
+    Disjoint (openUnitSquare p c₁ s₁) (openUnitSquare q c₂ s₂) := by
+  rcases hsep with hsep | hsep
+  · exact disjoint_openUnitSquare_of_firstCoord_relativeSep hcircle₂ hsep
+  · exact disjoint_openUnitSquare_of_secondCoord_relativeSep hcircle₂ hsep
+
+/--
 Common-orientation right/upper adjacent branch after choosing a displayed
 orientation with nonnegative direction coordinates.
 

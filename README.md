@@ -445,6 +445,7 @@ SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_vertical_gap
 SquareFacts.ElementaryObstructions.axisAligned_openUnitSquare_disjoint_coordinate_sep
 SquareFacts.ElementaryObstructions.sameOrientation_openUnitSquare_disjoint_coordinate_sep
 SquareFacts.ElementaryObstructions.sameOrientation_openUnitSquare_disjoint_iff_coordinate_sep
+SquareFacts.ElementaryObstructions.openUnitSquare_disjoint_of_relative_coordinate_sep
 SquareFacts.ElementaryObstructions.axisAlignedCorner_gap_of_disjoint_outside
 SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_coordinate_gap
@@ -729,6 +730,8 @@ reuse.
    the opposite half-width ordering.  All four signed local-coordinate branches
    are strengthened further and packaged by chosen square: if the separation
    reaches the chosen square's own support threshold, no half-width ordering is
-   needed.  It also bridges the natural relative-orientation projection threshold
-   to these packages when that projected half-width dominates the chosen square's
-   central support half-width.
+   needed.  It also checks that the natural relative-orientation projected
+   half-width threshold is sufficient for disjointness, and bridges that
+   threshold to these packages when the projected half-width dominates the chosen
+   square's central support half-width.  The missing direction is the converse
+   separating-axis/contact argument for arbitrary rotated adjacent-side contacts.
