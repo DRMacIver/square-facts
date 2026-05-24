@@ -449,6 +449,8 @@ SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsLengths_le_m
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsColumn_lt_m
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsCenter_firstCoord_scaled_noShear
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsCenter_secondCoord_scaled_noShear
+SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_firstCoord_scaled_noShear
+SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_firstCoord_mem_Icc_noShear
 SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction
 SquareFacts.LatticeConstructions.fourSquareShearedGrid_openUnitSquares_construction
 SquareFacts.LatticeConstructions.sixSquareShearedGrid_openUnitSquares_construction
@@ -486,7 +488,7 @@ reuse.
    in the exact four-square sheared upper bound are also checked.  The
    rational-offset layered-row family is checked up to an explicit bounding-box
    containment hypothesis, exact center count, and unsheared endpoint-coordinate
-   simplification.  The full chord-geometry statements, the exact four-square
-   and wide sheared-strip band geometric/counting corollaries, the
-   rational-offset bounding-box span calculation, and the quoted center-area
-   lemma remain TeX-only.
+   simplification, including the width-side interval bound.  The full
+   chord-geometry statements, the exact four-square and wide sheared-strip band
+   geometric/counting corollaries, the rational-offset height/full bounding-box
+   span calculation, and the quoted center-area lemma remain TeX-only.

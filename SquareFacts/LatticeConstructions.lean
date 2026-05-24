@@ -603,6 +603,145 @@ theorem rationalOffsetLayeredRowsCenter_firstCoord_scaled_noShear
     ring
 
 /--
+Translated first-coordinate form of
+`rationalOffsetLayeredRowsCenter_firstCoord_scaled_noShear`.
+
+The translation by `-p*(m-e₀)/sqrt(p^2+q^2)` makes every non-first-row
+coordinate equal to its column numerator `p*k`; first-row coordinates are
+shifted by the missing left cap.
+-/
+theorem rationalOffsetLayeredRowsShiftedCenter_firstCoord_scaled_noShear
+    (middleRows m e₀ e₁ p q : ℕ) (hp : 0 < p)
+    (i : Σ row : Fin (middleRows + 2),
+      Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row)) :
+    Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) *
+        (layeredSquareAxisRowShiftedCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          (-((p : ℝ) * ((m : ℝ) - (e₀ : ℝ))) /
+            Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+          0 i).1 =
+      if i.1 = 0 then (p : ℝ) * ((i.2.val : ℝ) + ((m : ℝ) - (e₀ : ℝ)))
+      else (p : ℝ) * (i.2.val : ℝ) := by
+  have hsqrt_pos :
+      0 < Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) := by
+    simpa [alternatingAxisZigzagNorm] using
+      alternatingAxisZigzagNorm_pos (p := p) (q := q) hp
+  have hsqrt_ne : Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) ≠ 0 :=
+    ne_of_gt hsqrt_pos
+  have hbase :=
+    rationalOffsetLayeredRowsCenter_firstCoord_scaled_noShear
+      middleRows m e₀ e₁ p q hp i
+  have hshift :
+      Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) *
+          (layeredSquareAxisRowShiftedCenter
+            (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+            (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+            (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+            (-((p : ℝ) * ((m : ℝ) - (e₀ : ℝ))) /
+              Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+            0 i).1 =
+        Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) *
+            (layeredSquareAxisRowCenter
+              (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+              (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+              (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+              i).1 +
+          (p : ℝ) * ((m : ℝ) - (e₀ : ℝ)) := by
+    simp [layeredSquareAxisRowShiftedCenter]
+    field_simp [hsqrt_ne]
+    ring
+  rw [hshift, hbase]
+  by_cases hrow : i.1 = 0
+  · simp [hrow]
+    ring
+  · simp [hrow]
+    ring
+
+/--
+Width side of the unsheared rational-offset endpoint span calculation.
+
+After the natural left-edge translation, every center has first coordinate in
+`[0, p*(m-1)/sqrt(p^2+q^2)]`.
+-/
+theorem rationalOffsetLayeredRowsShiftedCenter_firstCoord_mem_Icc_noShear
+    (middleRows m e₀ e₁ p q : ℕ) (hp : 0 < p)
+    (he₀ : e₀ ≤ m) (he₁ : e₁ ≤ m)
+    (i : Σ row : Fin (middleRows + 2),
+      Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row)) :
+    (layeredSquareAxisRowShiftedCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          (-((p : ℝ) * ((m : ℝ) - (e₀ : ℝ))) /
+            Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+          0 i).1 ∈
+      Set.Icc 0
+        ((p : ℝ) * ((m : ℝ) - 1) /
+          Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2)) := by
+  have hsqrt_pos :
+      0 < Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) := by
+    simpa [alternatingAxisZigzagNorm] using
+      alternatingAxisZigzagNorm_pos (p := p) (q := q) hp
+  have hsqrt_ne : Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) ≠ 0 :=
+    ne_of_gt hsqrt_pos
+  have hp_nonneg : 0 ≤ (p : ℝ) := by exact_mod_cast le_of_lt hp
+  have he₀_real : (e₀ : ℝ) ≤ (m : ℝ) := by exact_mod_cast he₀
+  set x : ℝ :=
+    (layeredSquareAxisRowShiftedCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          (-((p : ℝ) * ((m : ℝ) - (e₀ : ℝ))) /
+            Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+          0 i).1 with hx_def
+  set B : ℝ :=
+    if i.1 = 0 then (p : ℝ) * ((i.2.val : ℝ) + ((m : ℝ) - (e₀ : ℝ)))
+    else (p : ℝ) * (i.2.val : ℝ) with hB_def
+  have hscaled :
+      Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) * x = B := by
+    simpa [hx_def, hB_def] using
+      rationalOffsetLayeredRowsShiftedCenter_firstCoord_scaled_noShear
+        middleRows m e₀ e₁ p q hp i
+  have hx_eq :
+      x = B / Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) := by
+    rw [← hscaled]
+    field_simp [hsqrt_ne]
+  have hB_nonneg : 0 ≤ B := by
+    by_cases hrow : i.1 = 0
+    · have hmissing_nonneg : 0 ≤ (m : ℝ) - (e₀ : ℝ) := by linarith
+      have hterm_nonneg : 0 ≤ (i.2.val : ℝ) + ((m : ℝ) - (e₀ : ℝ)) :=
+        add_nonneg (by positivity) hmissing_nonneg
+      rw [hB_def, if_pos hrow]
+      exact mul_nonneg hp_nonneg hterm_nonneg
+    · rw [hB_def, if_neg hrow]
+      exact mul_nonneg hp_nonneg (by positivity)
+  have hB_le : B ≤ (p : ℝ) * ((m : ℝ) - 1) := by
+    by_cases hrow : i.1 = 0
+    · have hk_lt_e₀ : i.2.val < e₀ := by
+        simpa [rationalOffsetLayeredRowsLengths, hrow] using i.2.isLt
+      have hk_succ_le : i.2.val + 1 ≤ e₀ := Nat.succ_le_of_lt hk_lt_e₀
+      have hk_real : (i.2.val : ℝ) + 1 ≤ (e₀ : ℝ) := by
+        exact_mod_cast hk_succ_le
+      have hsum_le :
+          (i.2.val : ℝ) + ((m : ℝ) - (e₀ : ℝ)) ≤ (m : ℝ) - 1 := by
+        linarith
+      simpa [hB_def, hrow] using mul_le_mul_of_nonneg_left hsum_le hp_nonneg
+    · have hk_lt_m :=
+        rationalOffsetLayeredRowsColumn_lt_m middleRows m e₀ e₁ he₀ he₁ i
+      have hk_succ_le : i.2.val + 1 ≤ m := Nat.succ_le_of_lt hk_lt_m
+      have hk_real : (i.2.val : ℝ) + 1 ≤ (m : ℝ) := by
+        exact_mod_cast hk_succ_le
+      have hk_le : (i.2.val : ℝ) ≤ (m : ℝ) - 1 := by linarith
+      simpa [hB_def, hrow] using mul_le_mul_of_nonneg_left hk_le hp_nonneg
+  constructor
+  · rw [hx_eq]
+    exact div_nonneg hB_nonneg (le_of_lt hsqrt_pos)
+  · rw [hx_eq]
+    exact div_le_div_of_nonneg_right hB_le (le_of_lt hsqrt_pos)
+
+/--
 Endpoint-coordinate simplification for the rational-offset family, second
 coordinate, in the unsheared case.
 

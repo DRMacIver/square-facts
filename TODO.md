@@ -253,6 +253,11 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsColumn_lt_m`:
   checked row-length and column-index bounds for the capped rational-offset
   profile, needed by the remaining bounding-box span calculation.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_firstCoord_scaled_noShear`
+  and
+  `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_firstCoord_mem_Icc_noShear`:
+  checked the translated first-coordinate formula and width-side interval bound
+  for the unsheared rational-offset profile.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
@@ -322,10 +327,11 @@ used for the even wide-strip lower thresholds.
    construction, the exact four-square ordered-span upper calculation,
    the exact wide-strip paired-gap upper summation,
    the unsheared rational-offset endpoint-coordinate simplification,
+   the unsheared rational-offset width-side interval bound,
    five-square corner-centre construction, and tiled
    corner-centre construction are now checked.  The exact sheared-strip band
-   geometric/counting corollaries and the rational-offset bounding-box span
-   calculation remain natural next construction targets.
+   geometric/counting corollaries and the rational-offset height/full
+   bounding-box span calculation remain natural next construction targets.
 
 ## Computational Atlas Tasks
 
