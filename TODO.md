@@ -225,6 +225,15 @@ used for the even wide-strip lower thresholds.
   packages the full common-orientation disjointness criterion by combining the
   midpoint separation direction with the checked coordinate-separation
   disjointness directions.
+- `SquareFacts.ElementaryObstructions.sameOrientation_local_sqDistance`,
+  `SquareFacts.ElementaryObstructions.sameOrientation_local_det_origin`,
+  `SquareFacts.ElementaryObstructions.sameOrientation_local_origin_dot`,
+  `SquareFacts.ElementaryObstructions.sameOrientation_local_dotAt_left`, and
+  `SquareFacts.ElementaryObstructions.sameOrientation_local_dotAt_right`:
+  record the local-coordinate formulas for squared distance, the origin
+  determinant, and the three non-obtuse dot products in the common-orientation
+  adjacent branch.  These are the scalar coordinates in which the remaining
+  same-orientation adjacent-contact inequality should be proved.
 - `SquareFacts.ElementaryObstructions.axisAligned_openUnitSquare_disjoint_coordinate_sep`,
   `SquareFacts.ElementaryObstructions.axisAlignedCorner_gap_of_disjoint_outside`,
   and

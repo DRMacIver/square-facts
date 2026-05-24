@@ -6285,6 +6285,110 @@ theorem no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
   linarith
 
 /--
+Squared center distance in local coordinates for a common displayed
+orientation.
+-/
+lemma sameOrientation_local_sqDistance
+    {B C : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    ((C.1 - B.1) * c + (C.2 - B.2) * s) ^ 2
+      + (-(C.1 - B.1) * s + (C.2 - B.2) * c) ^ 2 =
+        sqDistance B C := by
+  unfold sqDistance
+  nlinarith [hcircle]
+
+/--
+Twice-area determinant from the origin in local coordinates for a common
+displayed orientation.
+-/
+lemma sameOrientation_local_det_origin
+    {B C : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (B.1 * c + B.2 * s)
+        * (-(C.1 - B.1) * s + (C.2 - B.2) * c)
+      - (-(B.1) * s + B.2 * c)
+        * ((C.1 - B.1) * c + (C.2 - B.2) * s)
+        = B.1 * C.2 - B.2 * C.1 := by
+  calc
+    (B.1 * c + B.2 * s)
+          * (-(C.1 - B.1) * s + (C.2 - B.2) * c)
+        - (-(B.1) * s + B.2 * c)
+          * ((C.1 - B.1) * c + (C.2 - B.2) * s)
+        = (c ^ 2 + s ^ 2) * (B.1 * C.2 - B.2 * C.1) := by ring
+    _ = B.1 * C.2 - B.2 * C.1 := by rw [hcircle]; ring
+
+/--
+Origin dot product in local coordinates for a common displayed orientation.
+-/
+lemma sameOrientation_local_origin_dot
+    {B C : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (B.1 * c + B.2 * s)
+        * (C.1 * c + C.2 * s)
+      + (-(B.1) * s + B.2 * c)
+        * (-(C.1) * s + C.2 * c)
+        = B.1 * C.1 + B.2 * C.2 := by
+  calc
+    (B.1 * c + B.2 * s)
+          * (C.1 * c + C.2 * s)
+        + (-(B.1) * s + B.2 * c)
+          * (-(C.1) * s + C.2 * c)
+        = (c ^ 2 + s ^ 2) * (B.1 * C.1 + B.2 * C.2) := by ring
+    _ = B.1 * C.1 + B.2 * C.2 := by rw [hcircle]; ring
+
+/--
+The endpoint dot product at `B`, expressed in local coordinates of a common
+displayed orientation and the local center difference from `B` to `C`.
+-/
+lemma sameOrientation_local_dotAt_left
+    {B C : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (B.1 * c + B.2 * s)
+        * ((C.1 - B.1) * c + (C.2 - B.2) * s)
+      + (-(B.1) * s + B.2 * c)
+        * (-(C.1 - B.1) * s + (C.2 - B.2) * c)
+        = -dotAt B ((0, 0) : Point) C := by
+  unfold dotAt
+  calc
+    (B.1 * c + B.2 * s)
+          * ((C.1 - B.1) * c + (C.2 - B.2) * s)
+        + (-(B.1) * s + B.2 * c)
+          * (-(C.1 - B.1) * s + (C.2 - B.2) * c)
+        = (c ^ 2 + s ^ 2)
+          * (B.1 * (C.1 - B.1) + B.2 * (C.2 - B.2)) := by ring
+    _ = -(0 - B.1) * (C.1 - B.1) - (0 - B.2) * (C.2 - B.2) := by
+      rw [hcircle]
+      ring
+    _ = -(((0, 0).1 - B.1) * (C.1 - B.1)
+          + ((0, 0).2 - B.2) * (C.2 - B.2)) := by
+      norm_num
+      ring
+
+/--
+The endpoint dot product at `C`, expressed in local coordinates of a common
+displayed orientation and the local center difference from `B` to `C`.
+-/
+lemma sameOrientation_local_dotAt_right
+    {B C : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (C.1 * c + C.2 * s)
+        * ((C.1 - B.1) * c + (C.2 - B.2) * s)
+      + (-(C.1) * s + C.2 * c)
+        * (-(C.1 - B.1) * s + (C.2 - B.2) * c)
+        = dotAt C ((0, 0) : Point) B := by
+  unfold dotAt
+  calc
+    (C.1 * c + C.2 * s)
+          * ((C.1 - B.1) * c + (C.2 - B.2) * s)
+        + (-(C.1) * s + C.2 * c)
+          * (-(C.1 - B.1) * s + (C.2 - B.2) * c)
+        = (c ^ 2 + s ^ 2)
+          * (C.1 * (C.1 - B.1) + C.2 * (C.2 - B.2)) := by ring
+    _ = (0 - C.1) * (B.1 - C.1) + (0 - C.2) * (B.2 - C.2) := by
+      rw [hcircle]
+      ring
+
+/--
 For two open unit squares with the same orientation, disjointness is equivalent
 to separation by at least one unit in one of their common local coordinates.
 
