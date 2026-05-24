@@ -51,12 +51,29 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--exact-rectangle-subset-order",
         "window",
     ),
+    "expanded-pairwise-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded",
+    ),
+    "symmetry-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--break-vertical-reflection",
+    ),
     "exact-upfront": (),
     "current-lazy": (
         "--pairwise-mode",
         "lazy",
         "--rectangle-cut-mode",
         "current",
+    ),
+    "strip-cardinality-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "strip-cardinality",
     ),
     "cardinality-lazy": (
         "--pairwise-mode",
@@ -191,6 +208,8 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "status": result.get("status", ""),
         "elapsed_seconds": f"{float(result.get('elapsed_seconds', 0.0)):.6f}",
         "iterations": result.get("cegar_iterations", ""),
+        "break_vertical_reflection": result.get("break_vertical_reflection", ""),
+        "lazy_pairwise_cut_mode": result.get("lazy_pairwise_cut_mode", ""),
         "rectangle_cut_mode": result.get("rectangle_cut_mode", ""),
         "exact_cap": result.get("max_exact_rectangle_clauses_per_rule", ""),
         "exact_subset_order": result.get("exact_rectangle_subset_order", ""),

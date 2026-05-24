@@ -473,6 +473,140 @@ def box_cell(box: CenterBox) -> AbstractCell:
     )
 
 
+def cell_area(cell: AbstractCell) -> int:
+    return (cell.x_high - cell.x_low) * (cell.y_high - cell.y_low)
+
+
+def expand_pairwise_cells(
+    first: AbstractCell,
+    second: AbstractCell,
+    *,
+    x_count: int,
+    y_count: int,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+) -> tuple[AbstractCell, AbstractCell]:
+    """Greedily enlarge an incompatible cell pair while preserving soundness."""
+
+    first_cell = first
+    second_cell = second
+    while True:
+        candidates: list[tuple[int, int, AbstractCell, AbstractCell]] = []
+        current_coverage = cell_area(first_cell) * cell_area(second_cell)
+
+        def consider(
+            order: int,
+            new_first: AbstractCell,
+            new_second: AbstractCell,
+        ) -> None:
+            if not cells_incompatible(
+                new_first,
+                new_second,
+                x_lines=x_lines,
+                y_lines=y_lines,
+                denominator=denominator,
+            ):
+                return
+            coverage = cell_area(new_first) * cell_area(new_second)
+            if coverage <= current_coverage:
+                return
+            candidates.append((coverage - current_coverage, -order, new_first, new_second))
+
+        if first_cell.x_low > 0:
+            consider(
+                0,
+                AbstractCell(
+                    first_cell.x_low - 1,
+                    first_cell.x_high,
+                    first_cell.y_low,
+                    first_cell.y_high,
+                ),
+                second_cell,
+            )
+        if first_cell.x_high < x_count - 1:
+            consider(
+                1,
+                AbstractCell(
+                    first_cell.x_low,
+                    first_cell.x_high + 1,
+                    first_cell.y_low,
+                    first_cell.y_high,
+                ),
+                second_cell,
+            )
+        if first_cell.y_low > 0:
+            consider(
+                2,
+                AbstractCell(
+                    first_cell.x_low,
+                    first_cell.x_high,
+                    first_cell.y_low - 1,
+                    first_cell.y_high,
+                ),
+                second_cell,
+            )
+        if first_cell.y_high < y_count - 1:
+            consider(
+                3,
+                AbstractCell(
+                    first_cell.x_low,
+                    first_cell.x_high,
+                    first_cell.y_low,
+                    first_cell.y_high + 1,
+                ),
+                second_cell,
+            )
+        if second_cell.x_low > 0:
+            consider(
+                4,
+                first_cell,
+                AbstractCell(
+                    second_cell.x_low - 1,
+                    second_cell.x_high,
+                    second_cell.y_low,
+                    second_cell.y_high,
+                ),
+            )
+        if second_cell.x_high < x_count - 1:
+            consider(
+                5,
+                first_cell,
+                AbstractCell(
+                    second_cell.x_low,
+                    second_cell.x_high + 1,
+                    second_cell.y_low,
+                    second_cell.y_high,
+                ),
+            )
+        if second_cell.y_low > 0:
+            consider(
+                6,
+                first_cell,
+                AbstractCell(
+                    second_cell.x_low,
+                    second_cell.x_high,
+                    second_cell.y_low - 1,
+                    second_cell.y_high,
+                ),
+            )
+        if second_cell.y_high < y_count - 1:
+            consider(
+                7,
+                first_cell,
+                AbstractCell(
+                    second_cell.x_low,
+                    second_cell.x_high,
+                    second_cell.y_low,
+                    second_cell.y_high + 1,
+                ),
+            )
+
+        if not candidates:
+            return first_cell, second_cell
+        _, _, first_cell, second_cell = max(candidates)
+
+
 def find_pairwise_violations(
     boxes: Sequence[CenterBox],
     *,
@@ -480,6 +614,7 @@ def find_pairwise_violations(
     y_lines: Sequence[int],
     denominator: int,
     max_violations: int,
+    cut_mode: str,
 ) -> list[PairwiseViolation]:
     violations: list[PairwiseViolation] = []
     for first, second in itertools.combinations(boxes, 2):
@@ -492,6 +627,16 @@ def find_pairwise_violations(
             y_lines=y_lines,
             denominator=denominator,
         ):
+            if cut_mode == "expanded":
+                first_cell, second_cell = expand_pairwise_cells(
+                    first_cell,
+                    second_cell,
+                    x_count=len(x_lines),
+                    y_count=len(y_lines),
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                )
             violations.append(
                 PairwiseViolation(
                     first=first.square,
@@ -519,11 +664,23 @@ def pairwise_cut_key(
 def add_pairwise_violation_cut(
     solver: Solver,
     line_vars: LineVars,
+    unit_values: dict[int, bool],
     violation: PairwiseViolation,
 ) -> int:
-    literals = line_vars.cell_literals(violation.first, violation.first_cell)
-    literals.extend(line_vars.cell_literals(violation.second, violation.second_cell))
-    return add_clause(solver, [-literal for literal in literals])
+    clause: list[int] = []
+    for literal in (
+        line_vars.cell_literals(violation.first, violation.first_cell)
+        + line_vars.cell_literals(violation.second, violation.second_cell)
+    ):
+        unit_value = unit_values.get(abs(literal))
+        literal_value = literal > 0
+        if unit_value is None:
+            clause.append(-literal)
+        elif unit_value == literal_value:
+            continue
+        else:
+            return 0
+    return add_clause(solver, tuple(sorted(set(clause))))
 
 
 def transition_interval(model: set[int], variables: Sequence[int]) -> tuple[int, int]:
@@ -700,6 +857,13 @@ def rectangle_cardinality_key(
         violation.bottom,
         violation.top,
         violation.upper,
+    )
+
+
+def rectangle_spans_axis(violation: RectangleViolation, line_vars: LineVars) -> bool:
+    return (
+        (violation.left == 0 and violation.right == line_vars.x_count - 1)
+        or (violation.bottom == 0 and violation.top == line_vars.y_count - 1)
     )
 
 
@@ -1149,6 +1313,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         raise SystemExit("--n must be positive")
     extra_x = parse_extra_lines(args.extra_x_line, "--extra-x-line")
     extra_y = parse_extra_lines(args.extra_y_line, "--extra-y-line")
+    if args.break_vertical_reflection:
+        extra_y.append(b / 2)
     denominator = lcm(
         [a.denominator, b.denominator, ATLAS_SCALE]
         + [value.denominator for value in extra_x]
@@ -1195,6 +1361,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     unit_values: dict[int, bool] = {}
     cegar_iterations = 0
     initial_clauses = 0
+    symmetry_clauses = 0
     lazy_rectangle_rules = 0
     lazy_rectangle_cuts = 0
     lazy_rectangle_clauses = 0
@@ -1215,6 +1382,15 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     with Solver(name=args.solver) as solver:
         line_clauses = add_basic_line_constraints(solver, line_vars, unit_values)
         initial_clauses += line_clauses
+        if args.break_vertical_reflection:
+            half_height = fraction_to_line_units(b / 2, denominator)
+            half_height_index = y_lines.index(half_height)
+            symmetry_clauses += add_unit_clause(
+                solver,
+                unit_values,
+                -line_vars.y(0, half_height_index),
+            )
+        initial_clauses += symmetry_clauses
         order_bound_clauses, order_bounds = add_order_bound_constraints(
             solver,
             line_vars,
@@ -1275,6 +1451,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     y_lines=y_lines,
                     denominator=denominator,
                     max_violations=args.max_pairwise_violations_per_iteration,
+                    cut_mode=args.lazy_pairwise_cut_mode,
                 )
             )
             last_pairwise_violations = pairwise_violations
@@ -1327,12 +1504,15 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 if key in pairwise_cut_keys:
                     continue
                 pairwise_cut_keys.add(key)
-                added_pairwise += add_pairwise_violation_cut(
+                pairwise_clause = add_pairwise_violation_cut(
                     solver,
                     line_vars,
+                    unit_values,
                     violation,
                 )
-                lazy_pairwise_cuts += 1
+                if pairwise_clause > 0:
+                    added_pairwise += pairwise_clause
+                    lazy_pairwise_cuts += 1
             if added_pairwise > 0:
                 if args.verbose:
                     print(
@@ -1344,7 +1524,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             added_rectangle_rules = 0
             exact_truncated = 0
             for violation in violations:
-                if args.rectangle_cut_mode == "cardinality":
+                use_cardinality = (
+                    args.rectangle_cut_mode == "cardinality"
+                    or (
+                        args.rectangle_cut_mode == "strip-cardinality"
+                        and rectangle_spans_axis(violation, line_vars)
+                    )
+                )
+                if use_cardinality:
                     key = rectangle_cardinality_key(violation)
                     if key in rectangle_cardinality_cut_keys:
                         continue
@@ -1434,6 +1621,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "variables": vpool.top,
             "initial_clauses": initial_clauses,
             "line_clauses": line_clauses,
+            "symmetry_clauses": symmetry_clauses,
+            "break_vertical_reflection": args.break_vertical_reflection,
             "order_bound_clauses": order_bound_clauses,
             "order_bounds": order_bounds[: args.report_order_bounds],
             "order_bound_count": len(order_bounds),
@@ -1448,6 +1637,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "cegar_iterations": cegar_iterations,
             "max_iterations": args.max_iterations,
             "pairwise_mode": args.pairwise_mode,
+            "lazy_pairwise_cut_mode": args.lazy_pairwise_cut_mode,
             "max_pair_clauses": args.max_pair_clauses,
             "max_pairwise_violations_per_iteration": (
                 args.max_pairwise_violations_per_iteration
@@ -1529,6 +1719,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--solver", default="glucose3")
     parser.add_argument("--max-iterations", type=int, default=100)
     parser.add_argument(
+        "--break-vertical-reflection",
+        action="store_true",
+        help=(
+            "add the b/2 horizontal line and require the first x-ordered "
+            "square center to be on or below it"
+        ),
+    )
+    parser.add_argument(
         "--pairwise-mode",
         choices=["upfront", "lazy", "none"],
         default="upfront",
@@ -1540,17 +1738,29 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--max-pair-clauses", type=int, default=5_000_000)
     parser.add_argument("--max-pairwise-violations-per-iteration", type=int, default=256)
+    parser.add_argument(
+        "--lazy-pairwise-cut-mode",
+        choices=["cell", "expanded"],
+        default="cell",
+        help=(
+            "cell cuts only the exact pair of current abstract cells; expanded "
+            "greedily enlarges that pair while every placement inside the "
+            "enlarged boxes is still too close"
+        ),
+    )
     parser.add_argument("--max-rectangle-checks", type=int, default=2_000_000)
     parser.add_argument("--max-violations-per-iteration", type=int, default=8)
     parser.add_argument(
         "--rectangle-cut-mode",
-        choices=["exact", "current", "cardinality"],
+        choices=["exact", "current", "strip-cardinality", "cardinality"],
         default="exact",
         help=(
             "exact adds no-auxiliary no-good clauses for violated "
             "upper+1-square subsets; current adds one no-good for the whole "
-            "currently overloaded square set; cardinality adds full at-most "
-            "rectangle constraints with auxiliary variables"
+            "currently overloaded square set; strip-cardinality uses full "
+            "at-most constraints only for full-width/full-height strips; "
+            "cardinality adds full at-most rectangle constraints with "
+            "auxiliary variables"
         ),
     )
     parser.add_argument(
