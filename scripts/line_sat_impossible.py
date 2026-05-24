@@ -154,6 +154,16 @@ class CenterSearchResult:
 
 
 @dataclass(frozen=True)
+class SquareSearchResult:
+    status: str
+    starts: int
+    max_overlap: float | None
+    sum_overlap_squared: float | None
+    message: str
+    squares: tuple[tuple[float, float, float], ...] | None = None
+
+
+@dataclass(frozen=True)
 class CenterIntervalCheck:
     status: str
     nodes: int
@@ -1515,6 +1525,190 @@ def center_search_payload(result: CenterSearchResult) -> dict[str, object]:
     return payload
 
 
+def square_pair_margin(left: Sequence[float], right: Sequence[float]) -> float:
+    left_theta = left[2]
+    right_theta = right[2]
+    left_axes = (
+        (math.cos(left_theta), math.sin(left_theta)),
+        (-math.sin(left_theta), math.cos(left_theta)),
+    )
+    right_axes = (
+        (math.cos(right_theta), math.sin(right_theta)),
+        (-math.sin(right_theta), math.cos(right_theta)),
+    )
+    delta = (right[0] - left[0], right[1] - left[1])
+    best = -math.inf
+    for axis in (left_axes[0], left_axes[1], right_axes[0], right_axes[1]):
+        projected_distance = abs(delta[0] * axis[0] + delta[1] * axis[1])
+        left_radius = 0.5 * (
+            abs(left_axes[0][0] * axis[0] + left_axes[0][1] * axis[1])
+            + abs(left_axes[1][0] * axis[0] + left_axes[1][1] * axis[1])
+        )
+        right_radius = 0.5 * (
+            abs(right_axes[0][0] * axis[0] + right_axes[0][1] * axis[1])
+            + abs(right_axes[1][0] * axis[0] + right_axes[1][1] * axis[1])
+        )
+        best = max(best, projected_distance - left_radius - right_radius)
+    return best
+
+
+def square_overlap_score(
+    squares: Sequence[Sequence[float]],
+) -> tuple[float, float]:
+    max_overlap = 0.0
+    sum_overlap_squared = 0.0
+    for first, second in itertools.combinations(squares, 2):
+        margin = square_pair_margin(first, second)
+        if margin < 0.0:
+            overlap = -margin
+            max_overlap = max(max_overlap, overlap)
+            sum_overlap_squared += overlap * overlap
+    return max_overlap, sum_overlap_squared
+
+
+def square_search_start(
+    bounds: Sequence[tuple[float, float]],
+    start_index: int,
+) -> list[float]:
+    if start_index == 0:
+        values: list[float] = []
+        for coordinate, (low, high) in enumerate(bounds):
+            if coordinate % 3 == 2:
+                values.append(math.pi / 4)
+            else:
+                values.append((low + high) / 2)
+        return values
+
+    values = []
+    pattern = start_index - 1
+    for coordinate, (low, high) in enumerate(bounds):
+        if coordinate % 3 == 2:
+            values.append((math.pi / 2) * (((pattern + coordinate) % 997) / 996))
+        else:
+            values.append(high if (pattern >> (coordinate % 8)) & 1 else low)
+    return values
+
+
+def search_square_feasible_model(
+    boxes: Sequence[CenterBox],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    starts: int,
+    tolerance: float,
+) -> SquareSearchResult:
+    bounds: list[tuple[float, float]] = []
+    for box in boxes:
+        bounds.append(
+            (x_lines[box.x_low] / denominator, x_lines[box.x_high] / denominator)
+        )
+        bounds.append(
+            (y_lines[box.y_low] / denominator, y_lines[box.y_high] / denominator)
+        )
+        bounds.append((0.0, math.pi / 2))
+
+    if len(boxes) <= 1:
+        squares = tuple(
+            (
+                (bounds[3 * index][0] + bounds[3 * index][1]) / 2,
+                (bounds[3 * index + 1][0] + bounds[3 * index + 1][1]) / 2,
+                math.pi / 4,
+            )
+            for index in range(len(boxes))
+        )
+        return SquareSearchResult(
+            status="feasible",
+            starts=0,
+            max_overlap=0.0,
+            sum_overlap_squared=0.0,
+            message="no pair constraints",
+            squares=squares,
+        )
+
+    try:
+        import numpy as np
+        from scipy.optimize import minimize
+    except ImportError as error:  # pragma: no cover - exercised only before setup.
+        return SquareSearchResult(
+            status="unavailable",
+            starts=starts,
+            max_overlap=None,
+            sum_overlap_squared=None,
+            message=str(error),
+        )
+
+    def unpack(point: np.ndarray) -> list[tuple[float, float, float]]:
+        return [
+            (
+                float(point[3 * index]),
+                float(point[3 * index + 1]),
+                float(point[3 * index + 2]),
+            )
+            for index in range(len(boxes))
+        ]
+
+    def objective(point: np.ndarray) -> float:
+        _, sum_overlap = square_overlap_score(unpack(point))
+        return sum_overlap
+
+    best_point: np.ndarray | None = None
+    best_overlap: float | None = None
+    best_sum: float | None = None
+    best_message = "no optimization run"
+    bounded_starts = max(1, starts)
+    for start_index in range(bounded_starts):
+        initial = np.array(square_search_start(bounds, start_index), dtype=float)
+        result = minimize(
+            objective,
+            initial,
+            bounds=bounds,
+            method="SLSQP",
+            options={"maxiter": 1000, "ftol": 1e-12, "disp": False},
+        )
+        overlap, sum_overlap = square_overlap_score(unpack(result.x))
+        if best_sum is None or sum_overlap < best_sum:
+            best_point = result.x
+            best_overlap = overlap
+            best_sum = sum_overlap
+            best_message = str(result.message)
+        if overlap <= tolerance:
+            return SquareSearchResult(
+                status="feasible",
+                starts=start_index + 1,
+                max_overlap=overlap,
+                sum_overlap_squared=sum_overlap,
+                message=str(result.message),
+                squares=tuple(unpack(result.x)),
+            )
+
+    squares = tuple(unpack(best_point)) if best_point is not None else None
+    return SquareSearchResult(
+        status="not_found",
+        starts=bounded_starts,
+        max_overlap=best_overlap,
+        sum_overlap_squared=best_sum,
+        message=best_message,
+        squares=squares,
+    )
+
+
+def square_search_payload(result: SquareSearchResult) -> dict[str, object]:
+    payload: dict[str, object] = {
+        "status": result.status,
+        "starts": result.starts,
+        "max_overlap": result.max_overlap,
+        "sum_overlap_squared": result.sum_overlap_squared,
+        "message": result.message,
+    }
+    if result.squares is not None:
+        payload["squares"] = [
+            {"x": x, "y": y, "theta": theta}
+            for x, y, theta in result.squares
+        ]
+    return payload
+
+
 def scaled_boxes_for_center_boxes(
     boxes: Sequence[CenterBox],
     *,
@@ -2663,6 +2857,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         raise SystemExit("--center-search-starts must be positive")
     if args.center_search_tolerance < 0 or not math.isfinite(args.center_search_tolerance):
         raise SystemExit("--center-search-tolerance must be a nonnegative finite value")
+    if args.square_search and args.square_search_starts <= 0:
+        raise SystemExit("--square-search-starts must be positive")
+    if args.square_search_tolerance < 0 or not math.isfinite(args.square_search_tolerance):
+        raise SystemExit("--square-search-tolerance must be a nonnegative finite value")
     if args.center_interval_cuts and args.center_interval_resolution_depth < 0:
         raise SystemExit("--center-interval-resolution-depth must be nonnegative")
     if args.center_interval_max_nodes <= 0:
@@ -2750,6 +2948,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     last_ordered_chain_violations: list[OrderedChainViolation] = []
     last_violations: list[RectangleViolation] = []
     last_center_search_result: CenterSearchResult | None = None
+    last_square_search_result: SquareSearchResult | None = None
     last_center_interval_check: CenterIntervalCheck | None = None
     refinement_candidate_history: dict[tuple[str, Fraction], RefinementCandidate] = {}
     last_rectangle_checks = 0
@@ -2775,6 +2974,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     cegar_ordered_chain_cut_seconds = 0.0
     cegar_rectangle_cut_seconds = 0.0
     center_search_seconds = 0.0
+    square_search_seconds = 0.0
     center_interval_check_seconds = 0.0
     rectangle_cardinality_cut_keys: set[tuple[int, int, int, int, int]] = set()
     rectangle_exact_cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]] = set()
@@ -3353,6 +3553,24 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         f"starts={last_center_search_result.starts}, "
                         f"min_margin={last_center_search_result.min_margin}"
                     )
+            if args.square_search:
+                square_search_started = time.monotonic()
+                last_square_search_result = search_square_feasible_model(
+                    last_boxes,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                    starts=args.square_search_starts,
+                    tolerance=args.square_search_tolerance,
+                )
+                square_search_seconds += time.monotonic() - square_search_started
+                if args.verbose:
+                    print(
+                        "square search: "
+                        f"{last_square_search_result.status}, "
+                        f"starts={last_square_search_result.starts}, "
+                        f"max_overlap={last_square_search_result.max_overlap}"
+                    )
             status = "sat"
             break
         else:
@@ -3488,6 +3706,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "center_search_starts": args.center_search_starts,
             "center_search_tolerance": args.center_search_tolerance,
             "center_search_seconds": center_search_seconds,
+            "square_search": args.square_search,
+            "square_search_starts": args.square_search_starts,
+            "square_search_tolerance": args.square_search_tolerance,
+            "square_search_seconds": square_search_seconds,
             "center_interval_check_seconds": center_interval_check_seconds,
             "elapsed_seconds": time.monotonic() - started,
             "solver_stats": solver.accum_stats(),
@@ -3505,6 +3727,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         if last_center_search_result is not None:
             result["center_search_result"] = center_search_payload(
                 last_center_search_result
+            )
+        if last_square_search_result is not None:
+            result["square_search_result"] = square_search_payload(
+                last_square_search_result
             )
         if last_center_interval_check is not None:
             result["last_center_interval_check"] = center_interval_check_payload(
@@ -3751,6 +3977,27 @@ def build_parser() -> argparse.ArgumentParser:
         help="negative distance-squared margin tolerated by --center-search",
     )
     parser.add_argument(
+        "--square-search",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "run a diagnostic local search for rotated unit-square orientations "
+            "inside a surviving SAT model's line boxes"
+        ),
+    )
+    parser.add_argument(
+        "--square-search-starts",
+        type=int,
+        default=8,
+        help="number of deterministic starts for --square-search",
+    )
+    parser.add_argument(
+        "--square-search-tolerance",
+        type=float,
+        default=1e-8,
+        help="maximum separating-axis overlap tolerated by --square-search",
+    )
+    parser.add_argument(
         "--center-interval-cuts",
         action="store_true",
         help=(
@@ -3960,6 +4207,15 @@ def main() -> None:
                 status=center_search_result.get("status"),
                 starts=center_search_result.get("starts"),
                 margin=center_search_result.get("min_margin"),
+            )
+        )
+    square_search_result = result.get("square_search_result")
+    if isinstance(square_search_result, dict):
+        print(
+            "square search: {status}, starts={starts}, max_overlap={overlap}".format(
+                status=square_search_result.get("status"),
+                starts=square_search_result.get("starts"),
+                overlap=square_search_result.get("max_overlap"),
             )
         )
     center_interval_check = result.get("last_center_interval_check")

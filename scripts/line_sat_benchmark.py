@@ -126,6 +126,17 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "250",
         "--center-search",
     ),
+    "promoted-kmtotalizer-rect250-square-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--square-search",
+    ),
     "promoted-kmtotalizer-rect250-center-interval-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -608,6 +619,9 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
     center_search = result.get("center_search_result") or {}
     if not isinstance(center_search, dict):
         center_search = {}
+    square_search = result.get("square_search_result") or {}
+    if not isinstance(square_search, dict):
+        square_search = {}
     center_interval = result.get("last_center_interval_check") or {}
     if not isinstance(center_interval, dict):
         center_interval = {}
@@ -652,6 +666,9 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         ),
         "center_search_seconds": (
             f"{float(result.get('center_search_seconds', 0.0)):.6f}"
+        ),
+        "square_search_seconds": (
+            f"{float(result.get('square_search_seconds', 0.0)):.6f}"
         ),
         "center_interval_check_seconds": (
             f"{float(result.get('center_interval_check_seconds', 0.0)):.6f}"
@@ -721,6 +738,14 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "center_search_status": center_search.get("status", ""),
         "center_search_starts": center_search.get("starts", ""),
         "center_search_min_margin": center_search.get("min_margin", ""),
+        "square_search": result.get("square_search", ""),
+        "square_search_status": square_search.get("status", ""),
+        "square_search_starts": square_search.get("starts", ""),
+        "square_search_max_overlap": square_search.get("max_overlap", ""),
+        "square_search_sum_overlap_squared": square_search.get(
+            "sum_overlap_squared",
+            "",
+        ),
         "center_interval_cuts": result.get("center_interval_cuts", ""),
         "center_interval_status": center_interval.get("status", ""),
         "center_interval_nodes": center_interval.get("nodes", ""),
