@@ -86,6 +86,7 @@ class RectangleCutStats:
     added: int
     effective_candidates: int
     frontier_candidates: int
+    filtered_candidates: int
 
 
 @dataclass
@@ -458,6 +459,7 @@ def add_rectangle_cardinality_cuts(
     denominator: int,
     max_regions: int,
     cut_mode: str,
+    upper_equals: int | None,
 ) -> RectangleCutStats:
     region_count = rectangle_region_count(columns, rows)
     if max_regions and region_count > max_regions:
@@ -469,10 +471,15 @@ def add_rectangle_cardinality_cuts(
         )
 
     candidates = rectangle_cut_candidates(atlas, cells, columns, rows, denominator)
+    filtered_candidates = (
+        candidates
+        if upper_equals is None
+        else [candidate for candidate in candidates if candidate.upper == upper_equals]
+    )
     selected_candidates = (
-        pareto_rectangle_candidates(candidates, columns, rows)
+        pareto_rectangle_candidates(filtered_candidates, columns, rows)
         if cut_mode == "frontier"
-        else candidates
+        else filtered_candidates
     )
 
     added = 0
@@ -494,6 +501,7 @@ def add_rectangle_cardinality_cuts(
     return RectangleCutStats(
         added=added,
         effective_candidates=len(candidates),
+        filtered_candidates=len(filtered_candidates),
         frontier_candidates=len(selected_candidates),
     )
 
@@ -900,6 +908,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         added=0,
         effective_candidates=0,
         frontier_candidates=0,
+        filtered_candidates=0,
     )
     if args.rectangle_cardinality_cuts:
         rectangle_cut_stats = add_rectangle_cardinality_cuts(
@@ -913,6 +922,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             denominator,
             args.max_rectangle_regions,
             args.rectangle_cut_mode,
+            args.rectangle_upper_equals,
         )
 
     initial_axis_cuts = 0
@@ -1147,7 +1157,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         "initial_rectangle_cuts": rectangle_cut_stats.added,
         "rectangle_cardinality_cuts": args.rectangle_cardinality_cuts,
         "rectangle_cut_mode": args.rectangle_cut_mode,
+        "rectangle_upper_equals": args.rectangle_upper_equals,
         "effective_rectangle_cut_candidates": rectangle_cut_stats.effective_candidates,
+        "filtered_rectangle_cut_candidates": rectangle_cut_stats.filtered_candidates,
         "frontier_rectangle_cut_candidates": rectangle_cut_stats.frontier_candidates,
         "max_rectangle_regions": args.max_rectangle_regions,
         "rectangle_regions": rectangle_region_count(columns, rows),
@@ -1259,6 +1271,14 @@ def main() -> None:
         ),
     )
     parser.add_argument(
+        "--rectangle-upper-equals",
+        type=int,
+        help=(
+            "only add initial rectangle cuts with this atlas upper bound; "
+            "for example, 2 keeps the N_max <= 2 rectangles that block three centers"
+        ),
+    )
+    parser.add_argument(
         "--max-rectangle-regions",
         type=int,
         default=1_000_000,
@@ -1334,6 +1354,8 @@ def main() -> None:
         raise SystemExit("--max-pair-constraints must be positive")
     if args.max_rectangle_regions < 0:
         raise SystemExit("--max-rectangle-regions must be nonnegative")
+    if args.rectangle_upper_equals is not None and args.rectangle_upper_equals < 0:
+        raise SystemExit("--rectangle-upper-equals must be nonnegative")
     if args.atlas_cut_max_subset_size < 0:
         raise SystemExit("--atlas-cut-max-subset-size must be nonnegative")
     if args.rotated_box_direction_max < 0:

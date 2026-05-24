@@ -258,7 +258,9 @@ but are not imported into the atlas by any routine target.  Fine grids can
 generate many candidate rectangles, so use `--max-rectangle-regions` or
 `--no-rectangle-cardinality-cuts` when exploring larger instances; pass
 `--rectangle-cut-mode all` only when comparing against the unreduced rectangle
-set.
+set.  To keep only the three-center obstruction rectangles, pass
+`--rectangle-upper-equals 2`; this filters the initial rectangle cuts to atlas
+rows with `N_max <= 2` before applying the frontier reduction.
 
 For thin-strip cases where centers are feasible but the actual square
 orientations appear impossible, add `--orientation-cell-cuts`.  This calls the
