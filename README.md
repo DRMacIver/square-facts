@@ -51,7 +51,8 @@ See `TODO.md` for current follow-up tasks and verification commands.
   constructions from the lattice-construction chapter, starting with the
   diagonal chain, side-midpoint three-center seed, alternating 45-degree chain,
   alternating-axis zigzag certificate, layered square-axis row certificate,
-  rectangular sheared grid, and full two-column odd-chain family.
+  rectangular sheared grid, four-square sheared-grid corollary, and full
+  two-column odd-chain family.
 - `SquareFacts/Sharpness.lean` contains the checked integer-grid sharpness
   construction: the centers lie in the rectangle, the open interiors of the
   axis-parallel unit squares are pairwise disjoint, and the cardinality is
@@ -442,6 +443,7 @@ SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsTwoOneTwelve_openUnitS
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFiveTwoTwelve_openUnitSquares_construction
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsOneOneSeventeen_openUnitSquares_construction
 SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction
+SquareFacts.LatticeConstructions.fourSquareShearedGrid_openUnitSquares_construction
 SquareFacts.LatticeConstructions.twoColumnOddChain_openUnitSquares_construction
 ```
 
@@ -467,6 +469,8 @@ reuse.
    alternating 45-degree chain, alternating-axis zigzag certificate,
    layered square-axis row certificate, the seven-square layered-row corollary
    in both side orders, the small 45-degree layered-square table, rectangular
-   sheared grid, and general two-column odd-chain construction.  The full
-   chord-geometry statements, the general parameterized rational-offset
-   count/span statement, and the quoted center-area lemma remain TeX-only.
+   sheared grid, four-square sheared-grid corollary, and general two-column
+   odd-chain construction.  The full chord-geometry statements, the exact
+   four-square and wide sheared-strip band corollaries, the general
+   parameterized rational-offset count/span statement, and the quoted
+   center-area lemma remain TeX-only.

@@ -39,7 +39,8 @@ checked as an explicit three-square configuration.  In
 three-center seed, alternating `45`-degree chain, alternating-axis zigzag
 certificate, layered square-axis row certificate, the seven-square layered-row
 corollary, small `45`-degree layered-square table, rectangular sheared grid,
-and full two-column odd-chain construction are also checked.
+four-square sheared-grid corollary, and full two-column odd-chain construction
+are also checked.
 
 ## Checked Ingredients
 
@@ -232,6 +233,10 @@ and full two-column odd-chain construction are also checked.
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
   pairwise disjointness, and cardinality `(R + 1) * (Q + 1)`.
+- `SquareFacts.LatticeConstructions.fourSquareShearedGrid_openUnitSquares_construction`:
+  checked Corollary `prop:four-square-sheared-grid` as the `2 x 2`
+  rectangular sheared-grid specialization, including enlargement to any
+  rectangle whose other side is at least `1/h + sqrt(1 - h^2)`.
 - `SquareFacts.LatticeConstructions.twoColumnOddChain_openUnitSquares_construction`:
   checked Proposition `prop:two-column-odd-chain`, with centers indexed by
   the sum type `Fin (r + 1)` / `Fin r`, membership in the `w x h` center
@@ -258,11 +263,11 @@ and full two-column odd-chain construction are also checked.
    diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree
-   layered-square table, rectangular sheared grid, and general two-column
-   odd-chain construction are now checked.  The displayed rational-offset
-   layered-row finite examples are now checked; the general parameterized
-   rational-offset count/span statement remains a natural next construction
-   target.
+   layered-square table, displayed rational-offset layered-row finite examples,
+   rectangular sheared grid, four-square sheared-grid lower corollary, and
+   general two-column odd-chain construction are now checked.  The exact
+   sheared-strip band corollaries and the general parameterized rational-offset
+   count/span statement remain natural next construction targets.
 
 ## Computational Atlas Tasks
 

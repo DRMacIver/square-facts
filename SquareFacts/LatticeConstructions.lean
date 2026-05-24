@@ -2832,6 +2832,45 @@ theorem rectangularShearedGrid_openUnitSquares_construction
     rectangularShearedGrid_pairwiseDisjoint hs0 hcircle,
     rectangularShearedGrid_card R Q⟩
 
+private theorem rectangle_mem_of_le
+    {W H a b : ℝ} {p : Point} (hW : W ≤ a) (hH : H ≤ b)
+    (hp : p ∈ RectangleScore.rectangle W H) :
+    p ∈ RectangleScore.rectangle a b := by
+  rcases (by simpa [RectangleScore.rectangle] using hp) with ⟨hlo, hhi⟩
+  simpa [RectangleScore.rectangle] using
+    ⟨hlo, ⟨le_trans hhi.1 hW, le_trans hhi.2 hH⟩⟩
+
+/--
+Formal version of Corollary `prop:four-square-sheared-grid`.
+
+For `0 < h ≤ 1`, the `2 × 2` rectangular sheared grid fits in any rectangle
+whose other side is at least `1 / h + sqrt (1 - h ^ 2)`.
+-/
+theorem fourSquareShearedGrid_openUnitSquares_construction
+    {a h : ℝ} (hh0 : 0 < h) (hh1 : h ≤ 1)
+    (ha : 1 / h + Real.sqrt (1 - h ^ 2) ≤ a) :
+    let gamma : ℝ := Real.sqrt (1 - h ^ 2)
+    (∀ i : Fin 2 × Fin 2,
+      rectangularShearedGridCenter 1 1 gamma h i ∈ RectangleScore.rectangle a h) ∧
+    gamma ^ 2 + h ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Fin 2 × Fin 2 =>
+        Disjoint
+          (openUnitSquare (rectangularShearedGridCenter 1 1 gamma h i) gamma h)
+          (openUnitSquare (rectangularShearedGridCenter 1 1 gamma h j) gamma h)) ∧
+    Fintype.card (Fin 2 × Fin 2) = 4 := by
+  intro gamma
+  subst gamma
+  have hbase := rectangularShearedGrid_openUnitSquares_construction 1 1 (s := h) hh0 hh1
+  rcases hbase with ⟨hmem, hunit, hdisj, _hcard⟩
+  refine ⟨?_, hunit, hdisj, ?_⟩
+  · intro i
+    have hW : ((1 : ℕ) : ℝ) / h + ((1 : ℕ) : ℝ) * Real.sqrt (1 - h ^ 2) ≤ a := by
+      simpa using ha
+    have hH : ((1 : ℕ) : ℝ) * h ≤ h := by norm_num
+    exact rectangle_mem_of_le hW hH (by simpa using hmem i)
+  · simp
+
 private lemma twoColumnOddChain_left_left_disjoint
     {w s : ℝ} {r : ℕ} (hw0 : 0 < w)
     {k l : Fin (r + 1)} (hkl : k ≠ l) :
