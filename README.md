@@ -404,6 +404,8 @@ SquareFacts.ElementaryObstructions.shortOffsetSquareChord_algebra
 SquareFacts.ElementaryObstructions.offsetSquareChord_algebra
 SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle
 SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle
+SquareFacts.ElementaryObstructions.vertical_gap_ge_sqrt_one_sub_sq_of_sqDistance_ge_one
+SquareFacts.ElementaryObstructions.fourSquareShearedUpperSpanLower
 SquareFacts.ElementaryObstructions.wideStrip_inv_le_width_add_sqrt
 SquareFacts.ElementaryObstructions.wideStrip_inv_le_one_add_sqrt
 SquareFacts.ElementaryObstructions.wideStrip_sameVerticalSide_scalar_contradiction
@@ -476,9 +478,10 @@ reuse.
    six-square sheared-grid corollaries, general two-column odd-chain
    construction, five-square corner-centre construction, and tiled
    corner-centre construction.  The paired-gap summation used in the exact
-   wide sheared-strip band upper bound is also checked.  The rational-offset
-   layered-row family is checked up to an explicit bounding-box containment
-   hypothesis and exact center count.  The full chord-geometry statements, the
-   exact four-square and wide sheared-strip band geometric/counting
-   corollaries, the rational-offset endpoint span calculation, and the quoted
-   center-area lemma remain TeX-only.
+   wide sheared-strip band upper bound and the ordered-span calculation used
+   in the exact four-square sheared upper bound are also checked.  The
+   rational-offset layered-row family is checked up to an explicit bounding-box
+   containment hypothesis and exact center count.  The full chord-geometry
+   statements, the exact four-square and wide sheared-strip band
+   geometric/counting corollaries, the rational-offset endpoint span
+   calculation, and the quoted center-area lemma remain TeX-only.

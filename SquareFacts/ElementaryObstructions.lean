@@ -64,6 +64,18 @@ lemma span3_swap_left (x y z : ℝ) : span3 y x z = span3 x y z := by
 lemma span3_swap_right (x y z : ℝ) : span3 x z y = span3 x y z := by
   simp [span3, max_comm, min_comm]
 
+lemma span3_eq_right_sub_left_of_le
+    {x y z : ℝ} (hxy : x ≤ y) (hyz : y ≤ z) :
+    span3 x y z = z - x := by
+  have hxz : x ≤ z := le_trans hxy hyz
+  simp [span3, hxy, hyz, hxz]
+
+lemma verticalSpan3_eq_right_sub_left_of_le
+    {p q r : Point} (hpq : p.2 ≤ q.2) (hqr : q.2 ≤ r.2) :
+    verticalSpan3 p q r = r.2 - p.2 := by
+  simpa [verticalSpan3] using
+    span3_eq_right_sub_left_of_le (x := p.2) (y := q.2) (z := r.2) hpq hqr
+
 lemma span3_sub_right (x y z t : ℝ) :
     span3 (x - t) (y - t) (z - t) = span3 x y z := by
   unfold span3
@@ -357,6 +369,14 @@ private lemma one_sub_sq_nonneg_of_width_lt_one
   have hwle : w ≤ 1 := le_of_lt hw1
   have hsq : w ^ 2 ≤ (1 : ℝ) ^ 2 :=
     (sq_le_sq₀ hw0 (by norm_num)).2 hwle
+  nlinarith
+
+private lemma one_sub_sq_nonneg_of_width_le_one
+    {w : ℝ}
+    (hw0 : 0 ≤ w) (hw1 : w ≤ 1) :
+    0 ≤ 1 - w ^ 2 := by
+  have hsq : w ^ 2 ≤ (1 : ℝ) ^ 2 :=
+    (sq_le_sq₀ hw0 (by norm_num)).2 hw1
   nlinarith
 
 /--
@@ -1179,6 +1199,54 @@ theorem center_sq_distance_ge_one_of_disjoint_openUnitSquare
   have hm₂ : m ∈ openUnitSquare q c₂ s₂ :=
     midpoint_mem_openUnitSquare_right (p := p) (q := q) hcircle₂ hsmall
   exact (Set.disjoint_left.mp hdisj hm₁ hm₂)
+
+/--
+If two centers are horizontally within a strip of width `w ≤ 1`, then squared
+distance at least `1` forces their ordered vertical gap to be at least
+`sqrt (1 - w ^ 2)`.
+-/
+theorem vertical_gap_ge_sqrt_one_sub_sq_of_sqDistance_ge_one
+    {p q : Point} {w : ℝ} (hw0 : 0 ≤ w) (hw1 : w ≤ 1)
+    (hhorizontal : |q.1 - p.1| ≤ w) (hvertical : p.2 ≤ q.2)
+    (hdist : 1 ≤ sqDistance p q) :
+    Real.sqrt (1 - w ^ 2) ≤ q.2 - p.2 := by
+  have hrad : 0 ≤ 1 - w ^ 2 :=
+    one_sub_sq_nonneg_of_width_le_one hw0 hw1
+  have hdy0 : 0 ≤ q.2 - p.2 := by linarith
+  have hx_sq : (q.1 - p.1) ^ 2 ≤ w ^ 2 := by
+    simpa [sq_abs] using
+      (sq_le_sq₀ (abs_nonneg (q.1 - p.1)) hw0).2 hhorizontal
+  have hdy_sq : 1 - w ^ 2 ≤ (q.2 - p.2) ^ 2 := by
+    unfold sqDistance at hdist
+    nlinarith
+  have hsqrt_sq :
+      (Real.sqrt (1 - w ^ 2)) ^ 2 ≤ (q.2 - p.2) ^ 2 := by
+    rwa [Real.sq_sqrt hrad]
+  exact (sq_le_sq₀ (Real.sqrt_nonneg _) hdy0).1 hsqrt_sq
+
+/--
+Algebraic upper-bound span step from Corollary
+`cor:exact-four-square-sheared-threshold`.
+
+The three-center obstruction supplies the first hypothesis, and the preceding
+last-gap estimate supplies the second one from center distance.
+-/
+theorem fourSquareShearedUpperSpanLower
+    {P₀ P₁ P₂ P₃ : Point} {w : ℝ}
+    (hw0 : 0 ≤ w) (hw1 : w ≤ 1)
+    (h01 : P₀.2 ≤ P₁.2) (h12 : P₁.2 ≤ P₂.2) (h23 : P₂.2 ≤ P₃.2)
+    (htriple : 1 / w ≤ verticalSpan3 P₀ P₁ P₂)
+    (hhorizontal : |P₃.1 - P₂.1| ≤ w)
+    (hdist : 1 ≤ sqDistance P₂ P₃) :
+    1 / w + Real.sqrt (1 - w ^ 2) ≤ P₃.2 - P₀.2 := by
+  have htriple_span : verticalSpan3 P₀ P₁ P₂ = P₂.2 - P₀.2 :=
+    verticalSpan3_eq_right_sub_left_of_le h01 h12
+  have htriple_gap : 1 / w ≤ P₂.2 - P₀.2 := by
+    simpa [htriple_span] using htriple
+  have hlast : Real.sqrt (1 - w ^ 2) ≤ P₃.2 - P₂.2 :=
+    vertical_gap_ge_sqrt_one_sub_sq_of_sqDistance_ge_one
+      hw0 hw1 hhorizontal h23 hdist
+  linarith
 
 /--
 The quoted center-area input from `doc/chapters/nmax_two_obstructions.tex`,

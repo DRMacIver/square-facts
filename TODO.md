@@ -91,6 +91,11 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
   vertical span bounds.
+- `SquareFacts.ElementaryObstructions.vertical_gap_ge_sqrt_one_sub_sq_of_sqDistance_ge_one`
+  and `SquareFacts.ElementaryObstructions.fourSquareShearedUpperSpanLower`:
+  checked the center-distance last-gap estimate and ordered-span calculation
+  used in the upper-bound half of
+  Corollary `cor:exact-four-square-sheared-threshold`.
 - `SquareFacts.ElementaryObstructions.wideStrip_inv_le_width_add_sqrt`,
   `SquareFacts.ElementaryObstructions.wideStrip_inv_le_one_add_sqrt`, and
   `SquareFacts.ElementaryObstructions.wideStrip_sameVerticalSide_scalar_contradiction`:
@@ -304,7 +309,8 @@ used for the even wide-strip lower thresholds.
    the parameterized rational-offset count/disjointness certificate, rectangular
    sheared grid, four- and six-square sheared-grid lower corollaries, general
    two-column odd-chain construction, the side-interchanged even wide-strip
-   construction, the exact wide-strip paired-gap upper summation,
+   construction, the exact four-square ordered-span upper calculation,
+   the exact wide-strip paired-gap upper summation,
    five-square corner-centre construction, and tiled
    corner-centre construction are now checked.  The exact sheared-strip band
    geometric/counting corollaries and the rational-offset endpoint span
