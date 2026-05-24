@@ -110,11 +110,15 @@ sufficient for the two open squares to be disjoint.  The positive first-,
 negative second-, and negative first-coordinate branches use the
 absolute-determinant form, as in the corresponding same-orientation
 calculations.  Thus no signed branch remains under the support-threshold
-hypotheses; the remaining adjacent-contact proof must justify the converse
-sliding/replacement or separating-axis direction, reducing arbitrary rotated
-contacts to one of these checked relative-projection, support-threshold, or
-half-width-ordered configurations, or replace that reduction by a direct
-rotated-contact estimate.
+hypotheses.  Lean also checks the generic separating-line step, using
+Hahn--Banach separation from mathlib: open rotated squares are convex, and two
+disjoint open rotated squares admit a strict separating continuous linear
+functional.  What remains is not the existence of some separator, but the
+finite-axis/contact specialization needed by the corner proof: the remaining
+adjacent-contact proof must justify the converse sliding/replacement or
+separating-axis direction, reducing arbitrary rotated contacts to one of these
+checked relative-projection, support-threshold, or half-width-ordered
+configurations, or replace that reduction by a direct rotated-contact estimate.
 This coordinate gap is a sufficient endpoint for the checked determinant
 calculation, not a direct consequence of rotated disjointness.  For example,
 let \(r=\sqrt2/2\), \(a=1/2+r\), \(t=1/4\), take centers

@@ -445,6 +445,8 @@ SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_vertical_gap
 SquareFacts.ElementaryObstructions.axisAligned_openUnitSquare_disjoint_coordinate_sep
 SquareFacts.ElementaryObstructions.sameOrientation_openUnitSquare_disjoint_coordinate_sep
 SquareFacts.ElementaryObstructions.sameOrientation_openUnitSquare_disjoint_iff_coordinate_sep
+SquareFacts.ElementaryObstructions.convex_openUnitSquare
+SquareFacts.ElementaryObstructions.exists_strictSeparatingFunctional_openUnitSquare_of_disjoint
 SquareFacts.ElementaryObstructions.openUnitSquare_disjoint_of_relative_coordinate_sep
 SquareFacts.ElementaryObstructions.axisAlignedCorner_gap_of_disjoint_outside
 SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half
@@ -733,5 +735,10 @@ reuse.
    needed.  It also checks that the natural relative-orientation projected
    half-width threshold is sufficient for disjointness, and bridges that
    threshold to these packages when the projected half-width dominates the chosen
-   square's central support half-width.  The missing direction is the converse
-   separating-axis/contact argument for arbitrary rotated adjacent-side contacts.
+   square's central support half-width.  Lean also checks the generic
+   separating-line step: open rotated squares are convex, so mathlib's
+   Hahn-Banach separation theorem gives a strict separating continuous linear
+   functional for any two disjoint open rotated squares.  The missing direction
+   is the finite-axis/contact specialization needed to reduce arbitrary rotated
+   adjacent-side contacts to the checked relative-projection, support-threshold,
+   or half-width-ordered configurations.

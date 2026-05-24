@@ -78,14 +78,17 @@ stronger statement where the separation reaches the chosen square's own support
 threshold, without any half-width ordering.  It also bridges the natural
 relative-orientation projection threshold to these support-threshold packages
 when the projected half-width dominates the chosen square's central support
-half-width.  Lean also checks the easy direction of the arbitrary-orientation
-separating-axis criterion: such a projected half-width separation is sufficient
-for disjointness.  The remaining work is therefore the converse
-sliding/replacement or separating-axis argument reducing arbitrary rotated
-adjacent-side contacts to the checked relative-projection, support-threshold, or
-half-width-ordered configurations, a reduction from arbitrary compact contacts to
-the checked axis-aligned/common-orientation branches, or a direct
-rotated-contact estimate replacing that argument.  The proof of Theorem
+half-width.  Lean also checks two separating-line facts for arbitrary rotated
+open squares: such a projected half-width separation is sufficient for
+disjointness, and, independently, convexity plus mathlib's Hahn-Banach
+separation theorem gives a strict separating continuous linear functional for
+any two disjoint open rotated squares.  The remaining work is therefore the
+finite-axis/contact specialization of that separator, or another
+sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
+to the checked relative-projection, support-threshold, or half-width-ordered
+configurations, a reduction from arbitrary compact contacts to the checked
+axis-aligned/common-orientation branches, or a direct rotated-contact estimate
+replacing that argument.  The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the compact center-area
 branch, with that branch represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
@@ -407,6 +410,13 @@ used for the even wide-strip lower thresholds.
   packages the full common-orientation disjointness criterion by combining the
   midpoint separation direction with the checked coordinate-separation
   disjointness directions.
+- `SquareFacts.ElementaryObstructions.convex_openUnitSquare` and
+  `SquareFacts.ElementaryObstructions.exists_strictSeparatingFunctional_openUnitSquare_of_disjoint`:
+  check the generic separating-line part of the old contact proof without
+  assuming it: open rotated squares are convex, and mathlib's Hahn-Banach
+  separation theorem gives a strict separating continuous linear functional for
+  two disjoint open rotated squares.  The finite-axis specialization of this
+  separator is still open.
 - `SquareFacts.ElementaryObstructions.openUnitSquare_disjoint_of_relative_coordinate_sep`:
   proves the sufficient half of the arbitrary-orientation separating-axis
   criterion: if two square centers are separated along one square's displayed

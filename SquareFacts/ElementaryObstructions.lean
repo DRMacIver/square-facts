@@ -1,4 +1,5 @@
 import SquareFacts.RotatedSquare
+import Mathlib.Analysis.LocallyConvex.Separation
 
 namespace SquareFacts
 
@@ -57,6 +58,109 @@ lemma NonobtuseTriangle.swap_right
     {p q r : Point} (h : NonobtuseTriangle p q r) :
     NonobtuseTriangle p r q := by
   exact h.rotate_two.swap_left
+
+private lemma abs_convex_combo_lt_half
+    {x y a b : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1)
+    (hx : |x| < (1 : ℝ) / 2) (hy : |y| < (1 : ℝ) / 2) :
+    |a * x + b * y| < (1 : ℝ) / 2 := by
+  have htri : |a * x + b * y| ≤ |a * x| + |b * y| := abs_add_le _ _
+  have hax : |a * x| = a * |x| := by
+    rw [abs_mul, abs_of_nonneg ha]
+  have hby : |b * y| = b * |y| := by
+    rw [abs_mul, abs_of_nonneg hb]
+  have hsum_lt :
+      a * |x| + b * |y| < a * ((1 : ℝ) / 2) + b * ((1 : ℝ) / 2) := by
+    by_cases ha0 : a = 0
+    · subst a
+      have hb1 : b = 1 := by linarith
+      subst b
+      norm_num
+      exact hy
+    · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
+      by_cases hb0 : b = 0
+      · subst b
+        have ha1 : a = 1 := by linarith
+        subst a
+        norm_num
+        exact hx
+      · have hb_pos : 0 < b := lt_of_le_of_ne hb (Ne.symm hb0)
+        exact add_lt_add
+          (mul_lt_mul_of_pos_left hx ha_pos)
+          (mul_lt_mul_of_pos_left hy hb_pos)
+  calc
+    |a * x + b * y| ≤ |a * x| + |b * y| := htri
+    _ = a * |x| + b * |y| := by rw [hax, hby]
+    _ < a * ((1 : ℝ) / 2) + b * ((1 : ℝ) / 2) := hsum_lt
+    _ = (1 : ℝ) / 2 := by nlinarith
+
+/-- Rotated open unit squares are convex. -/
+lemma convex_openUnitSquare (p : Point) (c s : ℝ) :
+    Convex ℝ (openUnitSquare p c s) := by
+  rw [convex_iff_add_mem]
+  intro x hx y hy a b ha hb hab
+  rcases (by simpa [openUnitSquare] using hx) with ⟨hxx, hxy⟩
+  rcases (by simpa [openUnitSquare] using hy) with ⟨hyx, hyy⟩
+  unfold openUnitSquare
+  constructor
+  · have hcoord :
+        (((a • x + b • y : Point).1 - p.1) * c
+            + ((a • x + b • y : Point).2 - p.2) * s)
+          =
+        a * ((x.1 - p.1) * c + (x.2 - p.2) * s)
+          + b * ((y.1 - p.1) * c + (y.2 - p.2) * s) := by
+      have hb_eq : b = 1 - a := by linarith
+      dsimp
+      rw [hb_eq]
+      ring
+    rw [hcoord]
+    exact abs_convex_combo_lt_half ha hb hab
+      (by simpa [one_div] using hxx)
+      (by simpa [one_div] using hyx)
+  · have hcoord :
+        (-((a • x + b • y : Point).1 - p.1) * s
+            + ((a • x + b • y : Point).2 - p.2) * c)
+          =
+        a * (-(x.1 - p.1) * s + (x.2 - p.2) * c)
+          + b * (-(y.1 - p.1) * s + (y.2 - p.2) * c) := by
+      have hb_eq : b = 1 - a := by linarith
+      dsimp
+      rw [hb_eq]
+      ring
+    rw [hcoord]
+    have hxy' :
+        |-(x.1 - p.1) * s + (x.2 - p.2) * c| < (1 : ℝ) / 2 := by
+      have hrewrite :
+          -(x.1 - p.1) * s + (x.2 - p.2) * c =
+            (p.1 - x.1) * s + (x.2 - p.2) * c := by ring
+      simpa [one_div, hrewrite] using hxy
+    have hyy' :
+        |-(y.1 - p.1) * s + (y.2 - p.2) * c| < (1 : ℝ) / 2 := by
+      have hrewrite :
+          -(y.1 - p.1) * s + (y.2 - p.2) * c =
+            (p.1 - y.1) * s + (y.2 - p.2) * c := by ring
+      simpa [one_div, hrewrite] using hyy
+    exact abs_convex_combo_lt_half ha hb hab hxy' hyy'
+
+/--
+Strict Hahn-Banach separation for two disjoint rotated open squares.
+
+This is a general convex-separation theorem from mathlib applied to the checked
+convexity and openness of `openUnitSquare`.  It is weaker than the finite
+separating-axis converse still needed by the center-area argument, but it
+formalizes the part of the informal proof that merely asserts the existence of
+a separating line for two disjoint square interiors.
+-/
+theorem exists_strictSeparatingFunctional_openUnitSquare_of_disjoint
+    {p q : Point} {c₁ s₁ c₂ s₂ : ℝ}
+    (hdisj : Disjoint (openUnitSquare p c₁ s₁) (openUnitSquare q c₂ s₂)) :
+    ∃ (f : StrongDual ℝ Point) (u : ℝ),
+      (∀ x ∈ openUnitSquare p c₁ s₁, f x < u) ∧
+        ∀ y ∈ openUnitSquare q c₂ s₂, u < f y := by
+  exact geometric_hahn_banach_open_open
+    (convex_openUnitSquare p c₁ s₁) (isOpen_openUnitSquare p c₁ s₁)
+    (convex_openUnitSquare q c₂ s₂) (isOpen_openUnitSquare q c₂ s₂)
+    hdisj
 
 /-- Span of three real coordinates. -/
 def span3 (x y z : ℝ) : ℝ :=
