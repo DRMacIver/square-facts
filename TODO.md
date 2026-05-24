@@ -85,13 +85,15 @@ separation theorem gives a strict separating continuous linear functional for
 any two disjoint open rotated squares.  Lean also checks the support-function
 consequence of a strict separating line: the projected center displacement in
 that line's normal direction is at least the sum of the two projected
-half-widths.  The remaining work is therefore the finite-axis/contact
-specialization replacing that arbitrary separator by one of the square axes, or
-another sliding/replacement argument reducing arbitrary rotated adjacent-side
-contacts to the checked relative-projection, support-threshold, or
-half-width-ordered configurations, a reduction from arbitrary compact contacts
-to the checked axis-aligned/common-orientation branches, or a direct
-rotated-contact estimate replacing that argument.  The proof of Theorem
+half-widths.  This has also been packaged directly from disjointness by
+expanding the abstract linear functional into scalar coordinate coefficients.
+The remaining work is therefore the finite-axis/contact specialization replacing
+that arbitrary scalar separator by one of the square axes, or another
+sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
+to the checked relative-projection, support-threshold, or half-width-ordered
+configurations, a reduction from arbitrary compact contacts to the checked
+axis-aligned/common-orientation branches, or a direct rotated-contact estimate
+replacing that argument.  The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the compact center-area
 branch, with that branch represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
@@ -428,6 +430,12 @@ used for the even wide-strip lower thresholds.
   line.  If a linear functional strictly separates two rotated open squares,
   then the center displacement in that functional's direction is at least the
   sum of the two projected half-widths.
+- `SquareFacts.ElementaryObstructions.exists_linearFunctional_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare`:
+  combines Hahn-Banach separation, coordinate expansion of a continuous linear
+  functional on `R x R`, and the support-function calculation into a direct
+  scalar theorem: any two disjoint rotated open squares have coefficients
+  `(a,b)` whose projected center displacement is at least the sum of the two
+  projected half-widths in direction `(a,b)`.
 - `SquareFacts.ElementaryObstructions.openUnitSquare_disjoint_of_relative_coordinate_sep`:
   proves the sufficient half of the arbitrary-orientation separating-axis
   criterion: if two square centers are separated along one square's displayed

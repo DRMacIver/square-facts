@@ -333,6 +333,56 @@ theorem linearFunctional_halfWidth_sum_le_center_projection_of_strictSeparates_o
       hcircle₂ hsep.2
   linarith
 
+private lemma strongDual_apply_eq_coord (f : StrongDual ℝ Point) (z : Point) :
+    f z = f ((1, 0) : Point) * z.1 + f ((0, 1) : Point) * z.2 := by
+  let e₁ : Point := (1, 0)
+  let e₂ : Point := (0, 1)
+  have hz : z = z.1 • e₁ + z.2 • e₂ := by
+    ext <;> simp [e₁, e₂]
+  calc
+    f z = f (z.1 • e₁ + z.2 • e₂) := congrArg f hz
+    _ = f (z.1 • e₁) + f (z.2 • e₂) := by rw [map_add]
+    _ = z.1 • f e₁ + z.2 • f e₂ := by rw [map_smul, map_smul]
+    _ = f ((1, 0) : Point) * z.1 + f ((0, 1) : Point) * z.2 := by
+      dsimp [e₁, e₂]
+      ring
+
+/--
+Scalar support-function consequence of disjointness for two rotated open
+squares.
+
+Combining Hahn-Banach separation, coordinate expansion of a linear functional
+on `ℝ × ℝ`, and the support-function calculation above, any two disjoint
+rotated open squares have some direction `(a,b)` in which the center
+projection is at least the sum of their projected half-widths.
+-/
+theorem exists_linearFunctional_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare
+    {p q : Point} {c₁ s₁ c₂ s₂ : ℝ}
+    (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+    (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+    (hdisj : Disjoint (openUnitSquare p c₁ s₁) (openUnitSquare q c₂ s₂)) :
+    ∃ a b : ℝ,
+      (|a * c₁ + b * s₁| + |-(a * s₁) + b * c₁|) / 2
+          + (|a * c₂ + b * s₂| + |-(a * s₂) + b * c₂|) / 2
+        ≤ a * (q.1 - p.1) + b * (q.2 - p.2) := by
+  obtain ⟨f, u, hleft, hright⟩ :=
+    exists_strictSeparatingFunctional_openUnitSquare_of_disjoint hdisj
+  let a : ℝ := f ((1, 0) : Point)
+  let b : ℝ := f ((0, 1) : Point)
+  have hsep :
+      (∀ {z : Point}, z ∈ openUnitSquare p c₁ s₁ → a * z.1 + b * z.2 < u) ∧
+        ∀ {z : Point}, z ∈ openUnitSquare q c₂ s₂ → u < a * z.1 + b * z.2 := by
+    constructor
+    · intro z hz
+      have hz_lt : f z < u := hleft z hz
+      simpa [a, b, strongDual_apply_eq_coord f z] using hz_lt
+    · intro z hz
+      have hz_gt : u < f z := hright z hz
+      simpa [a, b, strongDual_apply_eq_coord f z] using hz_gt
+  exact ⟨a, b,
+    linearFunctional_halfWidth_sum_le_center_projection_of_strictSeparates_openUnitSquare
+      hcircle₁ hcircle₂ hsep⟩
+
 /-- Span of three real coordinates. -/
 def span3 (x y z : ℝ) : ℝ :=
   max x (max y z) - min x (min y z)
