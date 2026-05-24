@@ -466,6 +466,7 @@ SquareFacts.ElementaryObstructions.one_le_x_add_y_sub_mul_of_weighted_unit_sum
 SquareFacts.ElementaryObstructions.weighted_unit_sum_cornerSupport_det_ge_one
 SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_nonpos
 SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_quadratic_threshold
+SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_disjunction
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_negSecondAxis_self
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_negSecondAxis_other
 SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_not_southeast_of_det_lt_one
@@ -475,6 +476,7 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_southwest_un
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_weighted_unit_sum
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_nonpos
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold
+SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_disjunction
 SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_northwest_of_det_lt_one
 SquareFacts.ElementaryObstructions.exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep
@@ -801,9 +803,10 @@ reuse.
    right/upper branch.  The threshold statement has no separate nonnegativity
    side condition: if the threshold expression is negative, determinant failure
    is already contradictory; this negative-threshold branch is now packaged
-   separately as well.  The remaining northwest support calculation is therefore
-   the disjunction between this negative branch and the squared quadratic
-   threshold.  The
+   separately as well.  Lean now also packages the point-level disjunctive
+   criterion, so the remaining northwest support calculation is exactly the
+   disjunction between this negative branch and the squared quadratic threshold.
+   The
    finite-axis results use this to discharge the natural subcase where either outside
    square's southeast-oriented displayed second normal supplies the separator: in
    that case the determinant is already at least `1`.  The missing direction

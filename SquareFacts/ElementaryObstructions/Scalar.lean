@@ -316,6 +316,31 @@ lemma cornerSupport_det_ge_one_of_weighted_quadratic_threshold
   · have hMS_lt : MS < 0 := lt_of_not_ge hMS_nonneg
     linarith
 
+/--
+Disjunctive threshold form of the compact corner calculation.
+
+This packages the two usable northwest endpoints: either the support value is
+already at least the weighted corner value, or it satisfies the sharp quadratic
+threshold for the determinant sublevel hyperbola.
+-/
+lemma cornerSupport_det_ge_one_of_weighted_threshold_disjunction
+    {α β H K S X Y : ℝ}
+    (hα0 : 0 ≤ α) (hβ0 : 0 ≤ β)
+    (hunit : α ^ 2 + β ^ 2 = 1)
+    (hH : 1 ≤ H) (hK : 1 ≤ K)
+    (hX : 0 ≤ X) (hY : 0 ≤ Y)
+    (hsep : S ≤ α * X + β * Y)
+    (hthreshold :
+      α * H + β * K - S ≤ 0 ∨
+        (α * H + β * K - S) ^ 2 ≤ 4 * α * β * (H * K - 1))
+    (hdisk : X ^ 2 + Y ^ 2 ≤ 2) :
+    1 ≤ K * X + H * Y - X * Y := by
+  rcases hthreshold with hthreshold_nonpos | hthreshold_sq
+  · exact cornerSupport_det_ge_one_of_weighted_threshold_nonpos
+      hα0 hβ0 hunit hH hK hX hY hsep hthreshold_nonpos hdisk
+  · exact cornerSupport_det_ge_one_of_weighted_quadratic_threshold
+      hα0 hβ0 hunit hH hK hX hY hsep hthreshold_sq hdisk
+
 end ElementaryObstructions
 
 end SquareFacts

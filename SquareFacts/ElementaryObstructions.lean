@@ -7907,6 +7907,49 @@ lemma adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold
   linarith
 
 /--
+Disjunctive northwest threshold criterion for the compact right/upper adjacent
+branch.
+
+This is the point-level package for the remaining northwest support
+calculation: determinant failure is impossible if the support value `S` is
+either already above the weighted corner value or satisfies the sharp quadratic
+threshold.
+-/
+lemma adjacentRightAbove_det_ge_one_of_northwest_threshold_disjunction
+    {B C : Point} {cB sB cC sC a b S : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (ha0 : a ≤ 0) (hb0 : 0 ≤ b)
+    (hsep : S ≤ a * (C.1 - B.1) + b * (C.2 - B.2))
+    (hthreshold :
+      (-a) * (((1 : ℝ) + cB + sB) / 2)
+          + b * (((1 : ℝ) + cC + sC) / 2) - S ≤ 0 ∨
+        ((-a) * (((1 : ℝ) + cB + sB) / 2)
+            + b * (((1 : ℝ) + cC + sC) / 2) - S) ^ 2
+          ≤
+            4 * (-a) * b *
+              ((((1 : ℝ) + cB + sB) / 2) * (((1 : ℝ) + cC + sC) / 2) - 1)) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  rcases hthreshold with hthreshold_nonpos | hthreshold_sq
+  · exact adjacentRightAbove_det_ge_one_of_northwest_threshold_nonpos
+      hcB0 hsB0 hcC0 hsC0 hcircleB hcircleC hB_right hC_above
+      hBsmall hCsmall hBCsmall hdot hunit ha0 hb0 hsep hthreshold_nonpos
+  · exact adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold
+      hcB0 hsB0 hcC0 hsC0 hcircleB hcircleC hB_right hC_above
+      hBsmall hCsmall hBCsmall hdot hunit ha0 hb0 hsep hthreshold_sq
+
+/--
 Under determinant failure in the sign-normalized compact right/upper branch, any
 separating unit normal supplied by disjointness must point northwest.
 

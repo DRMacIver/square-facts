@@ -498,10 +498,12 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.weighted_unit_sum_cornerSupport_det_ge_one`,
   `SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_nonpos`,
   `SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_quadratic_threshold`,
+  `SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_disjunction`,
   and
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_weighted_unit_sum`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_nonpos`,
-  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold`:
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_disjunction`:
   split out and apply a reusable northwest endpoint criterion.  In the compact
   right/upper branch, once a northwest unit direction sees the up-left
   displacement at least as far as it sees the corner vector `(-1, 1)`, the
@@ -515,7 +517,9 @@ used for the even wide-strip lower thresholds.
   contradictory, and that negative-threshold branch is now packaged separately.
   The remaining support calculation can therefore be stated as a disjunction:
   the actual northwest support sum either lies above the weighted corner value
-  or satisfies the squared quadratic threshold.
+  or satisfies the squared quadratic threshold.  This disjunctive endpoint is
+  now packaged both as a reusable scalar lemma and at point level for the
+  right/upper branch.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep`,
