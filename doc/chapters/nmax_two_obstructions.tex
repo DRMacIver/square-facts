@@ -914,14 +914,12 @@ perpendicular foot, because \(r\leq1/2\).  In the open-square Lean model this
 middle-foot step is checked in the strict-offset form and bundled with the
 normalized offset chord package.  Lean also checks the coordinate transport
 from normalized vertical coordinates to arbitrary line coordinates under an
-ordered local orientation, as well as the abstract one-dimensional
-interval-separation argument, the endpoint half-chord parameter intervals, and
-the set-theoretic bridge from disjoint squares to disjoint line-parameter
-intervals, composed into the endpoint-distance lower-bound framework.  It also
-checks the bridge from such a transported middle chord into that framework
-once its endpoint-parameter interval is known to contain the perpendicular
-foot.  The remaining formal step is to complete the orientation normalization
-and prove the offset analogue of the foot-containing parameter interval.
+ordered local orientation.  It also checks that the transported offset chord
+can be chosen with a foot-containing parameter interval, and hence checks the
+corresponding endpoint-distance conclusion under the remaining
+ordered-orientation and foot-parameter hypotheses.  The remaining formal step
+is to complete the orientation normalization and discharge those geometric
+parameter hypotheses from the ordered rectangle setup.
 Informally, the
 three intervals on \(\ell\) have disjoint interiors, so the endpoint segment
 must have length at least

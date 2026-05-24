@@ -146,14 +146,18 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare`:
   strengthened the short-offset vertical chord package by choosing the unit
   parameter interval so that it contains the perpendicular foot.
+- `SquareFacts.ElementaryObstructions.offsetVerticalChord_withFootParameter_openUnitSquare`:
+  strengthened the offset vertical chord package by choosing a chord interval
+  of length `min 1 (sqrt 2 - 2*|x|)` that contains the perpendicular foot.
 - `SquareFacts.ElementaryObstructions.lineLocal_orientation_sq`,
   `SquareFacts.ElementaryObstructions.lineLocalCoord_mem_openUnitSquare`,
   `SquareFacts.ElementaryObstructions.shortOffsetLineChord_withFoot_openUnitSquare`,
   `SquareFacts.ElementaryObstructions.shortOffsetLineChord_withFootParameter_openUnitSquare`,
-  and `SquareFacts.ElementaryObstructions.offsetLineChord_withFoot_openUnitSquare`:
+  `SquareFacts.ElementaryObstructions.offsetLineChord_withFoot_openUnitSquare`,
+  and `SquareFacts.ElementaryObstructions.offsetLineChord_withFootParameter_openUnitSquare`:
   checked the coordinate transport from normalized vertical chord packages to
   arbitrary line coordinates under the ordered local-orientation hypotheses,
-  including the short-offset foot-containing parameter interval.
+  including the short-offset and offset foot-containing parameter intervals.
 - `SquareFacts.ElementaryObstructions.lineInterval_length_le_endpoint_distance_of_disjoint_half_chords`:
   checked the abstract one-dimensional interval-separation step used at the end
   of the small-area and offset chord three-square obstructions.
@@ -176,6 +180,11 @@ used for the even wide-strip lower thresholds.
   checked the small-area short-offset endpoint-distance conclusion `2 ≤ ell`
   from the transported foot-containing short-offset chord package, under the
   remaining ordered-orientation and foot-parameter hypotheses.
+- `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord`:
+  checked the offset endpoint-distance conclusion
+  `1 + min 1 (sqrt 2 - 2*|x|) ≤ ell` from the transported foot-containing
+  offset chord package, under the remaining ordered-orientation and
+  foot-parameter hypotheses.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -474,14 +483,15 @@ used for the even wide-strip lower thresholds.
    from normalized vertical coordinates to arbitrary line coordinates under an
    ordered local orientation.  In the short-offset case, the transported unit
    chord is now also checked with a parameter interval containing the
-   perpendicular foot, giving the endpoint-distance conclusion under the
-   remaining ordered-orientation and foot-parameter hypotheses.  The endpoint
-   half-chord parameter intervals, parameter-disjointness bridge, abstract
-   real-line interval-separation step, composed endpoint-distance framework,
-   and generic endpoint-parameter bridge for a transported chord interval
-   containing the foot are also checked; the next chord target is the remaining
-   orientation normalization and the analogous foot-containing parameter
-   interval for the offset chord.
+   perpendicular foot; the offset case is checked with the corresponding
+   variable-length foot-containing parameter interval.  Both give the
+   endpoint-distance conclusion under the remaining ordered-orientation and
+   foot-parameter hypotheses.  The endpoint half-chord parameter intervals,
+   parameter-disjointness bridge, abstract real-line interval-separation step,
+   composed endpoint-distance framework, and generic endpoint-parameter bridge
+   for a transported chord interval containing the foot are also checked; the
+   next chord target is the remaining orientation normalization and
+   theorem-level triangle/rectangle assembly.
    The diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree
