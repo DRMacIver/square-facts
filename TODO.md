@@ -34,7 +34,11 @@ statements themselves are not yet formalized.  Lean also checks Lemma
 in Theorem `thm:wide-three-square-sheared-threshold`, again with
 `lem:center-area` represented as an explicit hypothesis.  The `r = 1`
 two-column construction used for the construction half of that theorem is
-checked as an explicit three-square configuration.  In
+checked as an explicit three-square configuration.  Lean also checks the
+conditional ordered-center no-four reduction in the upper-bound half of
+Corollary `cor:exact-four-square-sheared-threshold`, deriving the first-three
+vertical-span lower bound by translating those centers to their span rectangle.
+In
 `doc/chapters/lattice_constructions.tex`, the diagonal chain, side-midpoint
 three-center seed, alternating `45`-degree chain, alternating-axis zigzag
 certificate, layered square-axis row certificate, the seven-square layered-row
@@ -61,7 +65,8 @@ used for the even wide-strip lower thresholds.
   first-quadrant score lower bound.
 - `SquareFacts.RotatedSquare`: open rotated-square measurability, translation to
   centered score measure, four-quadrant decomposition, symmetry/reflection
-  transport, and arbitrary-orientation normalization.
+  transport, open-square translation invariance for disjointness, and
+  arbitrary-orientation normalization.
 - `SquareFacts.CenterBound.card_le_of_rotated_unit_square_centers`: final
   cardinality bound for finite families of pairwise-disjoint rotated-square
   interiors.
@@ -115,6 +120,15 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_wide_strip_of_centerArea`:
   checked upper-bound reduction of Theorem
   `thm:wide-three-square-sheared-threshold` to the quoted center-area input.
+- `SquareFacts.ElementaryObstructions.wideStrip_three_verticalSpan_lower_of_centerArea`:
+  checked the span form used in the four-square threshold proof: in the
+  wide-strip regime, three disjoint centers with horizontal span at most `w`
+  have vertical span at least `1 / w`, conditional on the quoted center-area
+  input.
+- `SquareFacts.ElementaryObstructions.no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`:
+  checked the ordered-center upper-bound reduction for
+  Corollary `cor:exact-four-square-sheared-threshold`, still conditional on the
+  quoted center-area input.
 - `SquareFacts.ElementaryObstructions.wideStrip_three_openUnitSquares_construction`:
   checked the explicit `r = 1` case of Proposition
   `prop:two-column-odd-chain`, giving the construction half of Theorem
@@ -352,6 +366,8 @@ used for the even wide-strip lower thresholds.
    sheared grid, four- and six-square sheared-grid lower corollaries, general
    two-column odd-chain construction, the side-interchanged even wide-strip
    construction, the exact four-square ordered-span upper calculation,
+   the conditional ordered no-four reduction below the exact four-square
+   threshold,
    the exact wide-strip paired-gap upper summation and parity simplification,
    the unsheared rational-offset endpoint-coordinate simplification,
    the unsheared rational-offset scalar height-numerator bounds, translated

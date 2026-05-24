@@ -417,6 +417,8 @@ SquareFacts.ElementaryObstructions.wideStrip_sameHorizontalSide_scalar
 SquareFacts.ElementaryObstructions.wideStrip_relative_obtuse_verticalSpan
 SquareFacts.ElementaryObstructions.wideStrip_obtuse_triangle_verticalSpan
 SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_wide_strip_of_centerArea
+SquareFacts.ElementaryObstructions.wideStrip_three_verticalSpan_lower_of_centerArea
+SquareFacts.ElementaryObstructions.no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.ElementaryObstructions.wideStrip_three_openUnitSquares_construction
 SquareFacts.LatticeConstructions.diagonalChain_openUnitSquares_construction
 SquareFacts.LatticeConstructions.sideMidpointThree_openUnitSquares_construction
@@ -498,8 +500,10 @@ reuse.
    six-square sheared-grid corollaries, general two-column odd-chain
    construction, five-square corner-centre construction, and tiled
    corner-centre construction.  The paired-gap summation used in the exact
-   wide sheared-strip band upper bound and the ordered-span calculation used
-   in the exact four-square sheared upper bound are also checked.  The
+   wide sheared-strip band upper bound, the ordered-span calculation used
+   in the exact four-square sheared upper bound, and the conditional
+   ordered-center no-four reduction below the four-square threshold are also
+   checked.  The
    rational-offset layered-row family is checked up to an explicit bounding-box
    containment hypothesis, exact center count, and unsheared endpoint-coordinate
    simplification, including scalar height-numerator bounds, translated

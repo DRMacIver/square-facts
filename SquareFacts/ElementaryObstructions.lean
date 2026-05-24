@@ -148,6 +148,69 @@ private lemma span3_le_of_bounds
   have hmin : lo ≤ min x (min y z) := le_min hlox (le_min hloy hloz)
   linarith
 
+private lemma left_sub_min_mem_Icc_span3 (x y z : ℝ) :
+    x - min x (min y z) ∈ Set.Icc 0 (span3 x y z) := by
+  unfold span3
+  exact ⟨sub_nonneg.mpr (min_le_left _ _), by linarith [le_max_left x (max y z)]⟩
+
+private lemma middle_sub_min_mem_Icc_span3 (x y z : ℝ) :
+    y - min x (min y z) ∈ Set.Icc 0 (span3 x y z) := by
+  unfold span3
+  have hmin : min x (min y z) ≤ y :=
+    le_trans (min_le_right _ _) (min_le_left _ _)
+  have hmax : y ≤ max x (max y z) :=
+    le_trans (le_max_left y z) (le_max_right x (max y z))
+  exact ⟨sub_nonneg.mpr hmin, by linarith⟩
+
+private lemma right_sub_min_mem_Icc_span3 (x y z : ℝ) :
+    z - min x (min y z) ∈ Set.Icc 0 (span3 x y z) := by
+  unfold span3
+  have hmin : min x (min y z) ≤ z :=
+    le_trans (min_le_right _ _) (min_le_right _ _)
+  have hmax : z ≤ max x (max y z) :=
+    le_trans (le_max_right y z) (le_max_right x (max y z))
+  exact ⟨sub_nonneg.mpr hmin, by linarith⟩
+
+private lemma firstPoint_translateFromLowerLeft_mem_span3Rectangle
+    (p q r : Point) :
+    translateFromCenter
+        ((min p.1 (min q.1 r.1), min p.2 (min q.2 r.2)) : Point) p ∈
+      RectangleScore.rectangle (horizontalSpan3 p q r) (verticalSpan3 p q r) := by
+  change p.1 - min p.1 (min q.1 r.1) ∈
+      Set.Icc 0 (horizontalSpan3 p q r) ∧
+    p.2 - min p.2 (min q.2 r.2) ∈ Set.Icc 0 (verticalSpan3 p q r)
+  exact ⟨by simpa [horizontalSpan3] using left_sub_min_mem_Icc_span3 p.1 q.1 r.1,
+    by simpa [verticalSpan3] using left_sub_min_mem_Icc_span3 p.2 q.2 r.2⟩
+
+private lemma secondPoint_translateFromLowerLeft_mem_span3Rectangle
+    (p q r : Point) :
+    translateFromCenter
+        ((min p.1 (min q.1 r.1), min p.2 (min q.2 r.2)) : Point) q ∈
+      RectangleScore.rectangle (horizontalSpan3 p q r) (verticalSpan3 p q r) := by
+  change q.1 - min p.1 (min q.1 r.1) ∈
+      Set.Icc 0 (horizontalSpan3 p q r) ∧
+    q.2 - min p.2 (min q.2 r.2) ∈ Set.Icc 0 (verticalSpan3 p q r)
+  exact ⟨by simpa [horizontalSpan3] using middle_sub_min_mem_Icc_span3 p.1 q.1 r.1,
+    by simpa [verticalSpan3] using middle_sub_min_mem_Icc_span3 p.2 q.2 r.2⟩
+
+private lemma thirdPoint_translateFromLowerLeft_mem_span3Rectangle
+    (p q r : Point) :
+    translateFromCenter
+        ((min p.1 (min q.1 r.1), min p.2 (min q.2 r.2)) : Point) r ∈
+      RectangleScore.rectangle (horizontalSpan3 p q r) (verticalSpan3 p q r) := by
+  change r.1 - min p.1 (min q.1 r.1) ∈
+      Set.Icc 0 (horizontalSpan3 p q r) ∧
+    r.2 - min p.2 (min q.2 r.2) ∈ Set.Icc 0 (verticalSpan3 p q r)
+  exact ⟨by simpa [horizontalSpan3] using right_sub_min_mem_Icc_span3 p.1 q.1 r.1,
+    by simpa [verticalSpan3] using right_sub_min_mem_Icc_span3 p.2 q.2 r.2⟩
+
+private lemma rectangle_mem_of_width_le
+    {W H w : ℝ} {p : Point} (hW : W ≤ w)
+    (hp : p ∈ RectangleScore.rectangle W H) :
+    p ∈ RectangleScore.rectangle w H := by
+  rcases (by simpa [RectangleScore.rectangle] using hp) with ⟨hlo, hhi⟩
+  simpa [RectangleScore.rectangle] using ⟨hlo, ⟨le_trans hhi.1 hW, hhi.2⟩⟩
+
 lemma horizontalSpan3_le_rectangle
     {a b : ℝ} {p q r : Point}
     (hp : p ∈ RectangleScore.rectangle a b)
@@ -1508,6 +1571,113 @@ theorem no_three_openUnitSquare_centers_in_wide_strip_of_centerArea
     have hvertical_high : verticalSpan3 A B C ≤ h :=
       verticalSpan3_le_rectangle hA hB hC
     linarith
+
+/--
+Conditional span form of Theorem `thm:wide-three-square-sheared-threshold`.
+
+Assuming the quoted center-area lemma, any three pairwise-disjoint rotated
+unit-square interiors whose centers have horizontal span at most `w` in the
+wide-strip regime must have vertical span at least `1 / w`.
+-/
+theorem wideStrip_three_verticalSpan_lower_of_centerArea
+    (hcenterArea : CenterAreaLemma)
+    {w : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    {A B C : Point} {cA sA cB sB cC sC : ℝ}
+    (hhorizontal : horizontalSpan3 A B C ≤ w)
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    1 / w ≤ verticalSpan3 A B C := by
+  by_contra hnot
+  have hspan_lt : verticalSpan3 A B C < 1 / w := lt_of_not_ge hnot
+  have hspan_nonneg : 0 ≤ verticalSpan3 A B C := by
+    simpa [verticalSpan3] using span3_nonneg A.2 B.2 C.2
+  let t : Point := (min A.1 (min B.1 C.1), min A.2 (min B.2 C.2))
+  let A' : Point := translateFromCenter t A
+  let B' : Point := translateFromCenter t B
+  let C' : Point := translateFromCenter t C
+  have hA_span :
+      A' ∈ RectangleScore.rectangle (horizontalSpan3 A B C) (verticalSpan3 A B C) := by
+    simpa [A', t] using firstPoint_translateFromLowerLeft_mem_span3Rectangle A B C
+  have hB_span :
+      B' ∈ RectangleScore.rectangle (horizontalSpan3 A B C) (verticalSpan3 A B C) := by
+    simpa [B', t] using secondPoint_translateFromLowerLeft_mem_span3Rectangle A B C
+  have hC_span :
+      C' ∈ RectangleScore.rectangle (horizontalSpan3 A B C) (verticalSpan3 A B C) := by
+    simpa [C', t] using thirdPoint_translateFromLowerLeft_mem_span3Rectangle A B C
+  have hA_rect : A' ∈ RectangleScore.rectangle w (verticalSpan3 A B C) :=
+    rectangle_mem_of_width_le hhorizontal hA_span
+  have hB_rect : B' ∈ RectangleScore.rectangle w (verticalSpan3 A B C) :=
+    rectangle_mem_of_width_le hhorizontal hB_span
+  have hC_rect : C' ∈ RectangleScore.rectangle w (verticalSpan3 A B C) :=
+    rectangle_mem_of_width_le hhorizontal hC_span
+  have hAB' : Disjoint (openUnitSquare A' cA sA) (openUnitSquare B' cB sB) := by
+    simpa [A', B'] using disjoint_openUnitSquare_translateFromCenter t hAB
+  have hAC' : Disjoint (openUnitSquare A' cA sA) (openUnitSquare C' cC sC) := by
+    simpa [A', C'] using disjoint_openUnitSquare_translateFromCenter t hAC
+  have hBC' : Disjoint (openUnitSquare B' cB sB) (openUnitSquare C' cC sC) := by
+    simpa [B', C'] using disjoint_openUnitSquare_translateFromCenter t hBC
+  exact no_three_openUnitSquare_centers_in_wide_strip_of_centerArea
+    hcenterArea hw hw1 hspan_nonneg hspan_lt
+    hA_rect hB_rect hC_rect
+    hcircleA hcircleB hcircleC hAB' hAC' hBC'
+
+/--
+Ordered-center upper-bound reduction for
+Corollary `cor:exact-four-square-sheared-threshold`.
+
+Assuming the quoted center-area lemma, four pairwise-disjoint rotated
+unit-square interiors cannot have centers in a `w × h` rectangle below the
+threshold `1 / w + sqrt (1 - w ^ 2)` once the centers are ordered by height.
+-/
+theorem no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (hcenterArea : CenterAreaLemma)
+    {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < 1 / w + Real.sqrt (1 - w ^ 2))
+    {P₀ P₁ P₂ P₃ : Point} {c₀ s₀ c₁ s₁ c₂ s₂ c₃ s₃ : ℝ}
+    (hP₀ : P₀ ∈ RectangleScore.rectangle w h)
+    (hP₁ : P₁ ∈ RectangleScore.rectangle w h)
+    (hP₂ : P₂ ∈ RectangleScore.rectangle w h)
+    (hP₃ : P₃ ∈ RectangleScore.rectangle w h)
+    (hcircle₀ : c₀ ^ 2 + s₀ ^ 2 = 1)
+    (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+    (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+    (hcircle₃ : c₃ ^ 2 + s₃ ^ 2 = 1)
+    (h01_order : P₀.2 ≤ P₁.2) (h12_order : P₁.2 ≤ P₂.2)
+    (h23_order : P₂.2 ≤ P₃.2)
+    (h01 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₁ c₁ s₁))
+    (h02 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₂ c₂ s₂))
+    (h12 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₂ c₂ s₂))
+    (h23 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₃ c₃ s₃)) :
+    False := by
+  have hw0 : 0 ≤ w := le_of_lt (wideStrip_width_pos hw)
+  have hwle : w ≤ 1 := le_of_lt hw1
+  have htriple : 1 / w ≤ verticalSpan3 P₀ P₁ P₂ :=
+    wideStrip_three_verticalSpan_lower_of_centerArea
+      hcenterArea hw hw1
+      (horizontalSpan3_le_rectangle hP₀ hP₁ hP₂)
+      hcircle₀ hcircle₁ hcircle₂ h01 h02 h12
+  have hhorizontal : |P₃.1 - P₂.1| ≤ w := by
+    rcases (by simpa [RectangleScore.rectangle] using hP₂) with ⟨hP₂lo, hP₂hi⟩
+    rcases (by simpa [RectangleScore.rectangle] using hP₃) with ⟨hP₃lo, hP₃hi⟩
+    simpa using abs_sub_le_of_mem_span hP₃lo.1 hP₃hi.1 hP₂lo.1 hP₂hi.1
+  have hdist : 1 ≤ sqDistance P₂ P₃ := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircle₂ hcircle₃ h23
+  have hthreshold :
+      1 / w + Real.sqrt (1 - w ^ 2) ≤ P₃.2 - P₀.2 :=
+    fourSquareShearedUpperSpanLower
+      hw0 hwle h01_order h12_order h23_order htriple hhorizontal hdist
+  have hspan_le : P₃.2 - P₀.2 ≤ h := by
+    rcases (by simpa [RectangleScore.rectangle] using hP₀) with ⟨hP₀lo, _hP₀hi⟩
+    rcases (by simpa [RectangleScore.rectangle] using hP₃) with ⟨_hP₃lo, hP₃hi⟩
+    have hP₀y_nonneg : 0 ≤ P₀.2 := by simpa using hP₀lo.2
+    have hP₃y_le : P₃.2 ≤ h := by simpa using hP₃hi.2
+    linarith
+  linarith
 
 private lemma disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
     {p q : Point} {c s : ℝ}

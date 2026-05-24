@@ -1143,6 +1143,11 @@ Lemma~\ref{lem:center-distance} gives
 because the horizontal distance between \(P_2\) and \(P_3\) is at most \(w\).
 Therefore the total vertical span is at least \(1/w+d\), proving the upper
 bound.
+The checked Lean version proves this ordered-center upper reduction
+conditionally on the quoted center-area input used in
+Theorem~\ref{thm:wide-three-square-sheared-threshold}; it derives the
+first-three vertical-span bound by translating the three centers to their own
+span rectangle, then combines it with the center-distance last-gap estimate.
 
 The exact three-square band follows from the upper bound above and the
 three-square lower construction in

@@ -719,6 +719,41 @@ lemma openUnitSquare_preimage_centered
     exact ⟨by simpa using h.1, by simpa [sub_eq_add_neg, add_comm, add_left_comm,
       add_assoc, mul_comm, mul_left_comm, mul_assoc] using h.2⟩
 
+lemma openUnitSquare_translateFromCenter_iff
+    (t p z : Point) (c s : ℝ) :
+    z ∈ openUnitSquare (translateFromCenter t p) c s ↔
+      translateToCenter t z ∈ openUnitSquare p c s := by
+  unfold openUnitSquare translateFromCenter translateToCenter
+  constructor
+  · intro h
+    exact
+      ⟨by
+        convert h.1 using 2
+        ring,
+      by
+        convert h.2 using 2
+        ring⟩
+  · intro h
+    exact
+      ⟨by
+        convert h.1 using 2
+        ring,
+      by
+        convert h.2 using 2
+        ring⟩
+
+lemma disjoint_openUnitSquare_translateFromCenter
+    (t : Point) {p q : Point} {c₁ s₁ c₂ s₂ : ℝ}
+    (hdisj : Disjoint (openUnitSquare p c₁ s₁) (openUnitSquare q c₂ s₂)) :
+    Disjoint
+      (openUnitSquare (translateFromCenter t p) c₁ s₁)
+      (openUnitSquare (translateFromCenter t q) c₂ s₂) := by
+  rw [Set.disjoint_left] at hdisj ⊢
+  intro z hz_p hz_q
+  exact hdisj
+    ((openUnitSquare_translateFromCenter_iff t p z c₁ s₁).mp hz_p)
+    ((openUnitSquare_translateFromCenter_iff t q z c₂ s₂).mp hz_q)
+
 lemma score_openUnitSquare_eq_centeredScore
     (a b : ℝ) (p : Point) (c s : ℝ) :
     RectangleScore.score a b (openUnitSquare p c s)
