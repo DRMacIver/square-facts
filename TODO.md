@@ -122,7 +122,15 @@ sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
 to the checked relative-projection, support-threshold, or half-width-ordered
 configurations, a reduction from arbitrary compact contacts to the checked
 axis-aligned/common-orientation branches, or a direct rotated-contact estimate
-replacing that argument.  The proof of Theorem
+replacing that argument.
+The most concrete scalar target exposed by this audit is the arbitrary-orientation
+northwest support-threshold calculation: with both outside orientations
+sign-normalized and a northwest unit separator supplied by disjointness, the
+actual projected half-width sum should satisfy the same disjunctive threshold
+already checked in the one-axis-aligned subcases.  Numerical testing did not
+find a counterexample, but a direct four-sign `nlinarith` split does not produce
+a certificate; this needs a real scalar proof rather than a new assumed input.
+The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the compact center-area
 branch, with that branch represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem

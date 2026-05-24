@@ -55,6 +55,10 @@ See `TODO.md` for current follow-up tasks and verification commands.
   scalar endpoint lemmas split out of the elementary-obstruction development.
   It currently packages the weighted northwest corner endpoint used to localize
   the remaining center-area adjacent-contact branch.
+- `three_unit_squares_rectangle.tex` is a recovered standalone proof sketch for
+  the three-square thin-rectangle result.  It is now marked as a sketch rather
+  than as a proof: the formalisation audit has exposed the same unresolved
+  center-area compact-branch gaps recorded in the book chapter.
 - `SquareFacts/LatticeConstructions.lean` contains checked lower-bound
   constructions from the lattice-construction chapter, starting with the
   diagonal chain, side-midpoint three-center seed, alternating 45-degree chain,
