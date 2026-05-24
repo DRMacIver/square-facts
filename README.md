@@ -641,7 +641,9 @@ SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChor
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndTriangleArea_le
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndTriangleArea
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndMiddleDot
+SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndMiddleDot_le
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndMiddleDot
+SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndTriangleArea_le
 SquareFacts.ElementaryObstructions.horizontal_gap_le_rectangle_width
 SquareFacts.ElementaryObstructions.vertical_gap_le_rectangle_height
 SquareFacts.ElementaryObstructions.width_le_half_of_area_le_gap
@@ -785,7 +787,8 @@ reuse.
    forms of the short-offset and offset chord lemmas are packaged.  The
    short-offset package now includes the closed endpoint hypothesis
    `|x| <= (sqrt 2 - 1) / 2` for the transported foot-containing unit interval
-   and its arbitrary-orientation endpoint-distance consequence; the offset
+   and its arbitrary-orientation endpoint-distance consequences, including the
+   endpoint-dot, middle-angle, ordered-rectangle, and area wrappers; the offset
    chord package remains strict where the open-square model requires it.  The
    construction chapter now has checked
    versions of the diagonal chain, side-midpoint three-center seed,

@@ -3644,6 +3644,29 @@ lemma endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndMidd
     hell hdist hcircleP hcircleQ hcircleM hPM hMQ hdots.1 hdots.2 harea
 
 /--
+Closed-short-offset endpoint obstruction when the middle angle is right or
+obtuse.
+-/
+lemma endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndMiddleDot_le
+    {p q m : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hmiddle : dotAt m p q ≤ 0)
+    (harea : triangleArea p q m ≤
+      ell * ((Real.sqrt 2 - 1) / 4)) :
+    2 ≤ ell := by
+  have hdots := endpoint_dots_nonneg_of_middleDot_nonpos
+    (p := p) (m := m) (q := q) hmiddle
+  exact endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndTriangleArea_le
+    (p := p) (q := q) (m := m) (ell := ell)
+    hell hdist hcircleP hcircleQ hcircleM hPM hMQ hdots.1 hdots.2 harea
+
+/--
 Offset endpoint obstruction when the middle angle is right or obtuse.
 -/
 lemma endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndMiddleDot
@@ -4974,6 +4997,39 @@ lemma endpoint_dots_nonneg_of_ordered_rectangle_disjoint_of_area_le_gap
     (cQ := cQ) (sQ := sQ)
     hw0 hw_half hp hm hq hpm_order hmq_order
     hcircleP hcircleM hcircleQ hPM hMQ
+
+/--
+Closed short-offset endpoint obstruction with endpoint dot products supplied by
+an ordered rectangle.
+-/
+lemma endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndTriangleArea_le
+    {w h : ℝ} {p q m : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hw0 : 0 ≤ w) (hw_half : w ≤ (1 : ℝ) / 2)
+    (hp : p ∈ RectangleScore.rectangle w h)
+    (hm : m ∈ RectangleScore.rectangle w h)
+    (hq : q ∈ RectangleScore.rectangle w h)
+    (hpm_order : p.2 ≤ m.2)
+    (hmq_order : m.2 ≤ q.2)
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (harea : triangleArea p q m ≤
+      ell * ((Real.sqrt 2 - 1) / 4)) :
+    2 ≤ ell := by
+  have hdots :=
+    endpoint_dots_nonneg_of_ordered_rectangle_disjoint
+      (w := w) (h := h) (p := p) (m := m) (q := q)
+      (cP := cP) (sP := sP) (cM := cM) (sM := sM)
+      (cQ := cQ) (sQ := sQ)
+      hw0 hw_half hp hm hq hpm_order hmq_order
+      hcircleP hcircleM hcircleQ hPM hMQ
+  exact endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndTriangleArea_le
+    (p := p) (q := q) (m := m) (ell := ell)
+    hell hdist hcircleP hcircleQ hcircleM hPM hMQ hdots.1 hdots.2 harea
 
 /--
 Offset endpoint obstruction with endpoint dot products supplied by the ordered

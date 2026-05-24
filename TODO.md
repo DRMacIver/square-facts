@@ -146,8 +146,9 @@ offset chord lemmas are now packaged.  The short-offset package now includes
 the closed endpoint hypothesis
 `|x| <= (sqrt 2 - 1) / 2` for the foot-containing open unit interval and its
 arbitrary-orientation endpoint-distance consequence, including the corresponding
-endpoint-dot and area wrappers.  The offset statement remains strict at
-`|x| < 1/2` to match the open-square model.  Lean also checks Lemma
+endpoint-dot, middle-angle, ordered-rectangle, and area wrappers.  The offset
+statement remains strict at `|x| < 1/2` to match the open-square model.  Lean
+also checks Lemma
 `lem:wide-strip-obtuse-triple` in coordinate form and the upper-bound reduction
 in Theorem `thm:wide-three-square-sheared-threshold`, again with
 the normalized central-square compact branch represented as the explicit
@@ -906,6 +907,12 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndMiddleDot`:
   replace the two endpoint dot-product hypotheses by a single nonpositive
   middle-angle dot product.
+- `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndMiddleDot_le`
+  and
+  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndTriangleArea_le`:
+  checked the closed-endpoint short-offset middle-angle and ordered-rectangle
+  wrappers.  The ordered-rectangle form supplies the endpoint dot products from
+  height order and rectangle width `w <= 1/2`.
 - `SquareFacts.ElementaryObstructions.horizontal_gap_le_rectangle_width`,
   `SquareFacts.ElementaryObstructions.vertical_gap_le_rectangle_height`,
   `SquareFacts.ElementaryObstructions.width_le_half_of_area_le_gap`,
