@@ -996,18 +996,18 @@ def refinement_line_additions(
             return []
         return [str(reason) for reason in reasons]
 
-    if selection == "overlap":
+    def suggestion_key(suggestion: object) -> tuple[str, str] | None:
+        if not isinstance(suggestion, dict):
+            return None
+        axis = suggestion.get("axis")
+        coordinate = suggestion.get("coordinate")
+        if axis not in {"x", "y"} or not isinstance(coordinate, str):
+            return None
+        return str(axis), coordinate
+
+    def overlap_prioritized_suggestions() -> list[object]:
         prioritized: list[object] = []
         seen_keys: set[tuple[str, str]] = set()
-
-        def suggestion_key(suggestion: object) -> tuple[str, str] | None:
-            if not isinstance(suggestion, dict):
-                return None
-            axis = suggestion.get("axis")
-            coordinate = suggestion.get("coordinate")
-            if axis not in {"x", "y"} or not isinstance(coordinate, str):
-                return None
-            return str(axis), coordinate
 
         def collect(reason: str) -> None:
             for suggestion in suggestions:
@@ -1028,10 +1028,46 @@ def refinement_line_additions(
                 continue
             prioritized.append(suggestion)
             seen_keys.add(key)
-        for suggestion in prioritized:
+        return prioritized
+
+    def add_axis_balanced(ordered_suggestions: Sequence[object]) -> None:
+        by_axis: dict[str, list[object]] = {"x": [], "y": []}
+        for suggestion in ordered_suggestions:
+            key = suggestion_key(suggestion)
+            if key is None:
+                continue
+            by_axis[key[0]].append(suggestion)
+        first_axis = "x"
+        for suggestion in ordered_suggestions:
+            key = suggestion_key(suggestion)
+            if key is not None:
+                first_axis = key[0]
+                break
+        axes = [first_axis, "y" if first_axis == "x" else "x"]
+        offsets = {"x": 0, "y": 0}
+        while len(extra_x) + len(extra_y) < limit:
+            changed = False
+            for axis in axes:
+                while offsets[axis] < len(by_axis[axis]):
+                    suggestion = by_axis[axis][offsets[axis]]
+                    offsets[axis] += 1
+                    if add_suggestion(suggestion):
+                        changed = True
+                        break
+                if len(extra_x) + len(extra_y) >= limit:
+                    break
+            if not changed:
+                break
+
+    if selection == "overlap":
+        for suggestion in overlap_prioritized_suggestions():
             add_suggestion(suggestion)
             if len(extra_x) + len(extra_y) >= limit:
                 break
+        return extra_x, extra_y
+
+    if selection == "overlap-balanced":
+        add_axis_balanced(overlap_prioritized_suggestions())
         return extra_x, extra_y
 
     if selection == "search":
@@ -1050,30 +1086,7 @@ def refinement_line_additions(
         return extra_x, extra_y
 
     if selection == "balanced":
-        by_axis: dict[str, list[object]] = {"x": [], "y": []}
-        for suggestion in suggestions:
-            if isinstance(suggestion, dict) and suggestion.get("axis") in by_axis:
-                by_axis[str(suggestion["axis"])].append(suggestion)
-        first_axis = "x"
-        for suggestion in suggestions:
-            if isinstance(suggestion, dict) and suggestion.get("axis") in by_axis:
-                first_axis = str(suggestion["axis"])
-                break
-        axes = [first_axis, "y" if first_axis == "x" else "x"]
-        offsets = {"x": 0, "y": 0}
-        while len(extra_x) + len(extra_y) < limit:
-            changed = False
-            for axis in axes:
-                while offsets[axis] < len(by_axis[axis]):
-                    suggestion = by_axis[axis][offsets[axis]]
-                    offsets[axis] += 1
-                    if add_suggestion(suggestion):
-                        changed = True
-                        break
-                if len(extra_x) + len(extra_y) >= limit:
-                    break
-            if not changed:
-                break
+        add_axis_balanced(suggestions)
         return extra_x, extra_y
 
     if selection == "diverse":
@@ -1596,15 +1609,23 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--refinement-line-selection",
         action="append",
-        choices=["score", "balanced", "diverse", "search", "overlap"],
+        choices=[
+            "score",
+            "balanced",
+            "diverse",
+            "search",
+            "overlap",
+            "overlap-balanced",
+        ],
         default=[],
         help=(
             "how to choose suggested x/y lines during refinement passes; "
             "score keeps the highest-scoring suggestions, balanced alternates "
             "between x and y suggestions, diverse round-robins by suggestion "
             "reason, search prioritizes square-search-derived suggestions, "
-            "and overlap prioritizes square-search overlap midpoints. Repeat "
-            "to compare policies in one output."
+            "overlap prioritizes square-search overlap midpoints, and "
+            "overlap-balanced alternates axes after overlap prioritization. "
+            "Repeat to compare policies in one output."
         ),
     )
     parser.add_argument(
@@ -1612,9 +1633,10 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=2,
         help=(
-            "when using balanced, diverse, search, or overlap line refinement, "
-            "ask the solver for this many times --refinement-lines-per-pass "
-            "suggestions so lower-ranked suggestions can still be selected"
+            "when using balanced, diverse, search, overlap, or "
+            "overlap-balanced line refinement, ask the solver for this many "
+            "times --refinement-lines-per-pass suggestions so lower-ranked "
+            "suggestions can still be selected"
         ),
     )
     parser.add_argument(
@@ -1686,7 +1708,13 @@ def main() -> None:
     solvers = args.solver or ["glucose3"]
     refinement_line_selections = args.refinement_line_selection or ["score"]
     results: list[dict[str, object]] = []
-    line_refinement_pool_modes = {"balanced", "diverse", "search", "overlap"}
+    line_refinement_pool_modes = {
+        "balanced",
+        "diverse",
+        "search",
+        "overlap",
+        "overlap-balanced",
+    }
     for case in cases:
         for variant in variants:
             for solver in solvers:
