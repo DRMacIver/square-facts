@@ -781,6 +781,33 @@ theorem rationalOffsetLayeredRowsCenter_secondCoord_scaled_noShear
     field_simp [hsqrt_ne, hp_ne]
     ring
 
+/--
+Translated second-coordinate form of
+`rationalOffsetLayeredRowsCenter_secondCoord_scaled_noShear`.
+
+The width-normalizing horizontal translation does not change second
+coordinates, and the vertical translation used here is zero.
+-/
+theorem rationalOffsetLayeredRowsShiftedCenter_secondCoord_scaled_noShear
+    (middleRows m e₀ e₁ p q : ℕ) (hp : 0 < p)
+    (i : Σ row : Fin (middleRows + 2),
+      Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row)) :
+    (p : ℝ) * Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) *
+        (layeredSquareAxisRowShiftedCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          (-((p : ℝ) * ((m : ℝ) - (e₀ : ℝ))) /
+            Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+          0 i).2 =
+      if i.1 = 0 then (p : ℝ) * (q : ℝ) * (i.2.val : ℝ)
+      else
+        (p : ℝ) * (q : ℝ) * ((i.2.val : ℝ) - ((m : ℝ) - (e₀ : ℝ))) +
+          (i.1.val : ℝ) * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) := by
+  simpa [layeredSquareAxisRowShiftedCenter] using
+    rationalOffsetLayeredRowsCenter_secondCoord_scaled_noShear
+      middleRows m e₀ e₁ p q hp i
+
 theorem alternatingAxisZigzag_right_step_firstProjection
     {p q : ℕ} (hp : 0 < p) (hq : 0 < q) (w : ℝ) :
     w * alternatingAxisZigzagCos p q

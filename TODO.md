@@ -258,6 +258,9 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_firstCoord_mem_Icc_noShear`:
   checked the translated first-coordinate formula and width-side interval bound
   for the unsheared rational-offset profile.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_secondCoord_scaled_noShear`:
+  checked the corresponding translated second-coordinate formula for the
+  unsheared rational-offset profile; the height interval bound remains open.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
@@ -329,7 +332,8 @@ used for the even wide-strip lower thresholds.
    construction, the exact four-square ordered-span upper calculation,
    the exact wide-strip paired-gap upper summation and parity simplification,
    the unsheared rational-offset endpoint-coordinate simplification,
-   the unsheared rational-offset width-side interval bound,
+   the unsheared rational-offset translated coordinate formulas and width-side
+   interval bound,
    five-square corner-centre construction, and tiled
    corner-centre construction are now checked.  The exact sheared-strip band
    geometric/counting corollaries and the rational-offset height/full
