@@ -92,7 +92,11 @@ consequence of a strict separating line: the projected center displacement in
 that line's nonzero normal direction is at least the sum of the two projected
 half-widths.  This has also been packaged directly from disjointness by
 expanding the abstract linear functional into nonzero scalar coordinate
-coefficients, and then normalized to a unit direction.
+coefficients, and then normalized to a unit direction.  In the compact
+right/upper determinant-failure branch, Lean further combines the up-left
+displacement sign with strict positivity of projected half-widths to show that
+any unit separator obtained from disjointness cannot lie in the closed
+southeast quadrant (`0 <= a` and `b <= 0`).
 The remaining work is therefore the finite-axis/contact specialization replacing
 that arbitrary scalar separator by one of the square axes, or another
 sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
@@ -447,6 +451,20 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.exists_unitDirection_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare`:
   normalizes that nonzero scalar direction, giving the same support inequality
   with `a ^ 2 + b ^ 2 = 1`.
+- `SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_pos_of_unitDirection`
+  and
+  `SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_sum_pos_of_unitDirection`:
+  check that the projected half-width of one rotated unit square, and hence the
+  sum of two such projected half-widths, is strictly positive in any unit
+  direction.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_not_southeast_of_det_lt_one`
+  and
+  `SquareFacts.ElementaryObstructions.exists_unitSeparator_not_southeast_of_adjacentRightAbove_det_lt_one`:
+  combine determinant failure in the compact right/upper branch with the
+  support-function separator.  Since determinant failure forces the displacement
+  from the right center to the upper center to point up-left while the projected
+  half-width sum is strictly positive, a unit separator supplied by disjointness
+  cannot lie in the closed southeast quadrant.
 - `SquareFacts.ElementaryObstructions.openUnitSquare_disjoint_of_relative_coordinate_sep`:
   proves the sufficient half of the arbitrary-orientation separating-axis
   criterion: if two square centers are separated along one square's displayed

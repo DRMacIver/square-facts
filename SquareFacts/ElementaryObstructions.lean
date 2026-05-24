@@ -488,6 +488,55 @@ theorem exists_unitDirection_halfWidth_sum_le_center_projection_of_disjoint_open
   rw [hleft, hright]
   exact hscaled
 
+/--
+The projected half-width of a rotated unit square is strictly positive in every
+unit direction.
+-/
+lemma linearFunctional_halfWidth_pos_of_unitDirection
+    {a b c s : ℝ}
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    0 < (|a * c + b * s| + |-(a * s) + b * c|) / 2 := by
+  let X : ℝ := a * c + b * s
+  let Y : ℝ := -(a * s) + b * c
+  have hsq : X ^ 2 + Y ^ 2 = 1 := by
+    dsimp [X, Y]
+    nlinarith [hunit, hcircle]
+  have hsum_pos : 0 < |X| + |Y| := by
+    by_contra hnot
+    have hle : |X| + |Y| ≤ 0 := le_of_not_gt hnot
+    have hXabs : |X| = 0 := by
+      have hXle : |X| ≤ 0 := by nlinarith [abs_nonneg X, abs_nonneg Y]
+      exact le_antisymm hXle (abs_nonneg X)
+    have hYabs : |Y| = 0 := by
+      have hYle : |Y| ≤ 0 := by nlinarith [abs_nonneg X, abs_nonneg Y]
+      exact le_antisymm hYle (abs_nonneg Y)
+    have hX0 : X = 0 := abs_eq_zero.mp hXabs
+    have hY0 : Y = 0 := abs_eq_zero.mp hYabs
+    nlinarith
+  dsimp [X, Y] at hsum_pos
+  nlinarith
+
+/--
+The sum of the two projected half-widths in a unit direction is strictly
+positive.
+-/
+lemma linearFunctional_halfWidth_sum_pos_of_unitDirection
+    {a b c₁ s₁ c₂ s₂ : ℝ}
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+    (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1) :
+    0 <
+      (|a * c₁ + b * s₁| + |-(a * s₁) + b * c₁|) / 2
+        + (|a * c₂ + b * s₂| + |-(a * s₂) + b * c₂|) / 2 := by
+  have h₁ :=
+    linearFunctional_halfWidth_pos_of_unitDirection
+      (a := a) (b := b) (c := c₁) (s := s₁) hunit hcircle₁
+  have h₂ :=
+    linearFunctional_halfWidth_pos_of_unitDirection
+      (a := a) (b := b) (c := c₂) (s := s₂) hunit hcircle₂
+  positivity
+
 /-- Span of three real coordinates. -/
 def span3 (x y z : ℝ) : ℝ :=
   max x (max y z) - min x (min y z)
@@ -7138,6 +7187,81 @@ lemma adjacentRightAbove_det_lt_one_forces_delta_signs
   exact rightUpper_det_lt_one_forces_delta_signs
     (x := B.1) (y := B.2) (u := C.1) (v := C.2)
     hx hv hBcoord hCcoord hdotcoord hdet
+
+/--
+In the compact right/upper branch, any unit separating direction satisfying the
+support-function inequality cannot point southeast if the determinant is below
+`1`.
+
+The reason is geometric: determinant failure forces the displacement from the
+right square's center to the upper square's center to point up-left, while the
+left side of the support inequality is strictly positive.
+-/
+lemma adjacentRightAbove_unitSeparator_not_southeast_of_det_lt_one
+    {B C : Point} {cB sB cC sC a b : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hdet : B.1 * C.2 - B.2 * C.1 < 1)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (hsep :
+      (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2
+        ≤ a * (C.1 - B.1) + b * (C.2 - B.2)) :
+    ¬ (0 ≤ a ∧ b ≤ 0) := by
+  intro hquad
+  have hsigns :=
+    adjacentRightAbove_det_lt_one_forces_delta_signs
+      hcircleB hcircleC hB_right hC_above hBsmall hCsmall hdot hdet
+  have hleft_pos :
+      0 <
+        (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2 :=
+    linearFunctional_halfWidth_sum_pos_of_unitDirection hunit hcircleB hcircleC
+  have hrhs_pos : 0 < a * (C.1 - B.1) + b * (C.2 - B.2) :=
+    lt_of_lt_of_le hleft_pos hsep
+  have hfirst_nonpos : a * (C.1 - B.1) ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos hquad.1 (le_of_lt hsigns.1)
+  have hsecond_nonpos : b * (C.2 - B.2) ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg hquad.2 (le_of_lt hsigns.2)
+  linarith
+
+/--
+Disjointness supplies a unit separating direction in the compact right/upper
+branch, and determinant failure forces every such supplied direction to avoid
+the southeast closed quadrant.
+-/
+theorem exists_unitSeparator_not_southeast_of_adjacentRightAbove_det_lt_one
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC))
+    (hdet : B.1 * C.2 - B.2 * C.1 < 1) :
+    ∃ a b : ℝ,
+      a ^ 2 + b ^ 2 = 1 ∧
+      (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2
+        ≤ a * (C.1 - B.1) + b * (C.2 - B.2) ∧
+      ¬ (0 ≤ a ∧ b ≤ 0) := by
+  obtain ⟨a, b, hunit, hsep⟩ :=
+    exists_unitDirection_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare
+      hcircleB hcircleC hBC
+  exact ⟨a, b, hunit, hsep,
+    adjacentRightAbove_unitSeparator_not_southeast_of_det_lt_one
+      hcircleB hcircleC hB_right hC_above hBsmall hCsmall hdot hdet hunit hsep⟩
 
 /--
 Point-level right/upper sign step for the positive local-coordinate adjacent
