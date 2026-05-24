@@ -1,3 +1,4 @@
+import SquareFacts.ElementaryObstructions.Scalar
 import SquareFacts.RotatedSquare
 import Mathlib.Analysis.LocallyConvex.Separation
 
@@ -7631,6 +7632,87 @@ lemma adjacentRightAbove_det_ge_one_of_southwest_unitSeparator
       mul_le_mul_of_nonneg_right hx hY
     have hvpart : ((1 + cC + sC) / 2) * X ≤ C.2 * X :=
       mul_le_mul_of_nonneg_right hv hX
+    have hdet_expr :
+        B.1 * C.2 - B.2 * C.1 = C.2 * X + B.1 * Y - X * Y := by
+      dsimp [X, Y]
+      ring
+    rw [hdet_expr]
+    nlinarith
+  linarith
+
+/--
+Northwest endpoint criterion for the compact right/upper adjacent branch.
+
+When determinant failure has forced the displacement from `B` to `C` to be
+up-left, a northwest unit direction `(a, b)` is enough to prove the determinant
+bound if its projected displacement reaches the direction's own value on the
+corner vector `(-1, 1)`.  The remaining northwest problem is therefore sharper:
+one must extract this weighted endpoint threshold, or a direct substitute for
+it, from the actual square-contact/separation information.
+-/
+lemma adjacentRightAbove_det_ge_one_of_northwest_weighted_unit_sum
+    {B C : Point} {cB sB cC sC a b : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (ha0 : a ≤ 0) (hb0 : 0 ≤ b)
+    (hweighted :
+      -a + b ≤ a * (C.1 - B.1) + b * (C.2 - B.2)) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  by_contra hnot
+  have hdet : B.1 * C.2 - B.2 * C.1 < 1 := lt_of_not_ge hnot
+  have hsigns :=
+    adjacentRightAbove_det_lt_one_forces_delta_signs
+      hcircleB hcircleC hB_right hC_above hBsmall hCsmall hdot hdet
+  set X : ℝ := B.1 - C.1
+  set Y : ℝ := C.2 - B.2
+  let H : ℝ := ((1 : ℝ) + cB + sB) / 2
+  let K : ℝ := ((1 : ℝ) + cC + sC) / 2
+  have hX : 0 ≤ X := by dsimp [X]; linarith
+  have hY : 0 ≤ Y := by dsimp [Y]; linarith
+  have hdXY : X ^ 2 + Y ^ 2 ≤ 2 := by
+    have hBCle : sqDistance B C ≤ 2 := le_of_lt hBCsmall
+    have hBCcoord : (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 ≤ 2 := by
+      simpa [sqDistance] using hBCle
+    have hsq_eq : (B.1 - C.1) ^ 2 = (C.1 - B.1) ^ 2 := by ring
+    dsimp [X, Y]
+    nlinarith
+  have hHge_one : 1 ≤ H := by
+    simpa [H] using half_add_half_sum_ge_one_of_nonneg_circle hcB0 hsB0 hcircleB
+  have hKge_one : 1 ≤ K := by
+    simpa [K] using half_add_half_sum_ge_one_of_nonneg_circle hcC0 hsC0 hcircleC
+  have hunit' : (-a) ^ 2 + b ^ 2 = 1 := by nlinarith
+  have hweightedXY : (-a) + b ≤ (-a) * X + b * Y := by
+    dsimp [X, Y]
+    convert hweighted using 1
+    ring
+  have hcorner :
+      1 ≤ K * X + H * Y - X * Y :=
+    weighted_unit_sum_cornerSupport_det_ge_one
+      (α := -a) (β := b) (H := H) (K := K) (X := X) (Y := Y)
+      (by linarith) hb0 hunit' hHge_one hKge_one hX hY hweightedXY hdXY
+  have hx : H ≤ B.1 := by
+    simpa [H] using
+      center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right
+        (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hv : K ≤ C.2 := by
+    simpa [K] using
+      center_secondCoord_ge_half_add_half_sum_of_openUnitSquare_above
+        (q := C) (c := cC) (s := sC) hcircleC hC_above
+  have hcorner_le_det :
+      K * X + H * Y - X * Y ≤ B.1 * C.2 - B.2 * C.1 := by
+    have hxpart : H * Y ≤ B.1 * Y := mul_le_mul_of_nonneg_right hx hY
+    have hvpart : K * X ≤ C.2 * X := mul_le_mul_of_nonneg_right hv hX
     have hdet_expr :
         B.1 * C.2 - B.2 * C.1 = C.2 * X + B.1 * Y - X * Y := by
       dsimp [X, Y]

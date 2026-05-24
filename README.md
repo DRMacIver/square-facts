@@ -51,6 +51,10 @@ See `TODO.md` for current follow-up tasks and verification commands.
   by the short-offset and offset square chord lemmas, the ordered-rectangle
   offset chord contradiction, and coordinate span and scalar ingredients for the
   wide-strip obtuse-triple obstruction.
+- `SquareFacts/ElementaryObstructions/Scalar.lean` contains small reusable
+  scalar endpoint lemmas split out of the elementary-obstruction development.
+  It currently packages the weighted northwest corner endpoint used to localize
+  the remaining center-area adjacent-contact branch.
 - `SquareFacts/LatticeConstructions.lean` contains checked lower-bound
   constructions from the lattice-construction chapter, starting with the
   diagonal chain, side-midpoint three-center seed, alternating 45-degree chain,
@@ -458,12 +462,15 @@ SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_pos_of_unitDirecti
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_sum_pos_of_unitDirection
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_ge_half_of_unitDirection
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_sum_ge_one_of_unitDirection
+SquareFacts.ElementaryObstructions.one_le_x_add_y_sub_mul_of_weighted_unit_sum
+SquareFacts.ElementaryObstructions.weighted_unit_sum_cornerSupport_det_ge_one
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_negSecondAxis_self
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_negSecondAxis_other
 SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_not_southeast_of_det_lt_one
 SquareFacts.ElementaryObstructions.exists_unitSeparator_not_southeast_of_adjacentRightAbove_det_lt_one
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northeast_unitSeparator
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_southwest_unitSeparator
+SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_weighted_unit_sum
 SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_northwest_of_det_lt_one
 SquareFacts.ElementaryObstructions.exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep
@@ -780,8 +787,11 @@ reuse.
    two projected unit-square half-widths.  Consequently, under determinant
    failure in the sign-normalized right/upper adjacent branch, any supplied unit
    separator must point northwest; this is also packaged directly from
-   disjointness as an existential northwest-separator theorem.  The finite-axis
-   results use this to discharge the natural subcase where either outside
+   disjointness as an existential northwest-separator theorem.  Lean also
+   isolates the corresponding northwest endpoint: if such a northwest unit
+   direction sees the up-left center displacement at least as far as it sees the
+   corner vector `(-1, 1)`, then the determinant is already at least `1`.  The
+   finite-axis results use this to discharge the natural subcase where either outside
    square's southeast-oriented displayed second normal supplies the separator: in
    that case the determinant is already at least `1`.  The missing direction
    is the remaining finite-axis/contact specialization needed to replace that
