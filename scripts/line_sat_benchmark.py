@@ -1292,6 +1292,18 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "lazy_pairwise_cut_literals": result.get("lazy_pairwise_cut_literals", ""),
         "lazy_ordered_pairwise_cuts": result.get("lazy_ordered_pairwise_cuts", ""),
         "lazy_cell_pairwise_cuts": result.get("lazy_cell_pairwise_cuts", ""),
+        "pairwise_expansion_cache_entries": result.get(
+            "pairwise_expansion_cache_entries",
+            "",
+        ),
+        "pairwise_expansion_cache_hits": result.get(
+            "pairwise_expansion_cache_hits",
+            "",
+        ),
+        "pairwise_expansion_cache_misses": result.get(
+            "pairwise_expansion_cache_misses",
+            "",
+        ),
         "lazy_pairwise_literals_per_cut": (
             f"{lazy_pairwise_cut_literals / lazy_pairwise_cuts:.6f}"
             if lazy_pairwise_cuts

@@ -817,6 +817,40 @@ def expand_pairwise_cells(
         _, _, first_cell, second_cell = max(candidates)
 
 
+PairwiseExpansionCache = dict[
+    tuple[AbstractCell, AbstractCell],
+    tuple[AbstractCell, AbstractCell],
+]
+
+
+def cached_expand_pairwise_cells(
+    first: AbstractCell,
+    second: AbstractCell,
+    *,
+    x_count: int,
+    y_count: int,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    cache: PairwiseExpansionCache,
+) -> tuple[tuple[AbstractCell, AbstractCell], bool]:
+    key = (first, second)
+    cached = cache.get(key)
+    if cached is not None:
+        return cached, True
+    expanded = expand_pairwise_cells(
+        first,
+        second,
+        x_count=x_count,
+        y_count=y_count,
+        x_lines=x_lines,
+        y_lines=y_lines,
+        denominator=denominator,
+    )
+    cache[key] = expanded
+    return expanded, False
+
+
 def find_pairwise_violations(
     boxes: Sequence[CenterBox],
     *,
@@ -825,8 +859,11 @@ def find_pairwise_violations(
     denominator: int,
     max_violations: int,
     cut_mode: str,
-) -> list[PairwiseViolation]:
+    expansion_cache: PairwiseExpansionCache,
+) -> tuple[list[PairwiseViolation], int, int]:
     violations: list[PairwiseViolation] = []
+    cache_hits = 0
+    cache_misses = 0
     for first, second in itertools.combinations(boxes, 2):
         first_cell = box_cell(first)
         second_cell = box_cell(second)
@@ -838,7 +875,7 @@ def find_pairwise_violations(
             denominator=denominator,
         ):
             if cut_mode in {"expanded", "expanded-ordered"}:
-                first_cell, second_cell = expand_pairwise_cells(
+                (first_cell, second_cell), cache_hit = cached_expand_pairwise_cells(
                     first_cell,
                     second_cell,
                     x_count=len(x_lines),
@@ -846,7 +883,12 @@ def find_pairwise_violations(
                     x_lines=x_lines,
                     y_lines=y_lines,
                     denominator=denominator,
+                    cache=expansion_cache,
                 )
+                if cache_hit:
+                    cache_hits += 1
+                else:
+                    cache_misses += 1
             violations.append(
                 PairwiseViolation(
                     first=first.square,
@@ -857,7 +899,7 @@ def find_pairwise_violations(
             )
             if len(violations) >= max_violations:
                 break
-    return violations
+    return violations, cache_hits, cache_misses
 
 
 def pairwise_cut_key(
@@ -3582,6 +3624,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     distance_squeeze_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     ordered_chain_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     center_interval_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
+    pairwise_expansion_cache: PairwiseExpansionCache = {}
+    pairwise_expansion_cache_hits = 0
+    pairwise_expansion_cache_misses = 0
     status = "unknown"
 
     with Solver(name=args.solver) as solver:
@@ -3755,18 +3800,26 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             last_boxes = model_boxes(solver.get_model(), line_vars)
             cegar_model_decode_seconds += time.monotonic() - model_started
             pairwise_scan_started = time.monotonic()
-            pairwise_violations = (
-                []
-                if args.pairwise_mode != "lazy"
-                else find_pairwise_violations(
+            if args.pairwise_mode != "lazy":
+                pairwise_violations = []
+                pairwise_cache_hits = 0
+                pairwise_cache_misses = 0
+            else:
+                (
+                    pairwise_violations,
+                    pairwise_cache_hits,
+                    pairwise_cache_misses,
+                ) = find_pairwise_violations(
                     last_boxes,
                     x_lines=x_lines,
                     y_lines=y_lines,
                     denominator=denominator,
                     max_violations=args.max_pairwise_violations_per_iteration,
                     cut_mode=args.lazy_pairwise_cut_mode,
+                    expansion_cache=pairwise_expansion_cache,
                 )
-            )
+                pairwise_expansion_cache_hits += pairwise_cache_hits
+                pairwise_expansion_cache_misses += pairwise_cache_misses
             cegar_pairwise_scan_seconds += time.monotonic() - pairwise_scan_started
             last_pairwise_violations = pairwise_violations
             total_pairwise_violations += len(pairwise_violations)
@@ -4329,6 +4382,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "lazy_pairwise_cut_literals": lazy_pairwise_cut_literals,
             "lazy_ordered_pairwise_cuts": lazy_ordered_pairwise_cuts,
             "lazy_cell_pairwise_cuts": lazy_cell_pairwise_cuts,
+            "pairwise_expansion_cache_entries": len(pairwise_expansion_cache),
+            "pairwise_expansion_cache_hits": pairwise_expansion_cache_hits,
+            "pairwise_expansion_cache_misses": pairwise_expansion_cache_misses,
             "triple_area_cuts": args.triple_area_cuts,
             "max_triple_area_violations_per_iteration": (
                 args.max_triple_area_violations_per_iteration
