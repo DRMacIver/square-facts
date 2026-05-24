@@ -66,6 +66,7 @@ make atlas-n-axis-zigzag  # import alternating-axis zigzag N lower bounds, then 
 make atlas-direct  # one-off cheap direct theorem/formula bounds, then propagate
 make atlas-enrich  # one-off expensive direct bound families, then propagate
 make sat-impossible  # targeted SAT abstraction for one hard upper-bound cell
+make minizinc-impossible  # experimental MiniZinc center-cell abstraction
 make check-cell-packing  # interval-check a saved SAT cell model with rotations
 make packing-search  # searches for an explicit construction candidate
 make tighten-packing  # shrinks the saved candidate's center rectangle
@@ -96,6 +97,8 @@ subadditivity/superadditivity, and the `N_max`/`S_max` comparison rules.
 Python dependencies are managed by `uv` through `pyproject.toml` and `uv.lock`.
 Run `make python-env` once after checkout or dependency changes; `make atlas`
 then uses `.venv/bin/python` for repeatable local runs.
+The experimental `make minizinc-impossible` target also requires a `minizinc`
+CLI on `PATH`; it is not installed by `uv`.
 
 When new certificates, witnesses, or imported literature thresholds are added,
 use `make atlas-sources` to merge those source bounds into the persistent CSVs
