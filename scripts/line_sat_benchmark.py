@@ -244,6 +244,7 @@ def run_case(
     case: tuple[str, str, int],
     variant: str,
     atlas_path: Path,
+    ignore_full_atlas_upper: bool,
     max_iterations: int,
     max_pair_clauses: int,
     max_rectangle_checks: int,
@@ -281,6 +282,8 @@ def run_case(
         str(refinement_suggestions),
         *VARIANTS[variant],
     ]
+    if ignore_full_atlas_upper:
+        argv.append("--ignore-full-atlas-upper")
     for line in extra_x_lines:
         argv.extend(("--extra-x-line", line))
     for line in extra_y_lines:
@@ -421,6 +424,7 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "rectangle_scan_us_per_check": rectangle_scan_us_per_check(),
         "iterations": result.get("cegar_iterations", ""),
         "break_vertical_reflection": result.get("break_vertical_reflection", ""),
+        "ignore_full_atlas_upper": result.get("ignore_full_atlas_upper", ""),
         "upfront_axis_strip_frontier": result.get(
             "upfront_axis_strip_frontier",
             "",
@@ -509,6 +513,14 @@ def build_parser() -> argparse.ArgumentParser:
         description="Run repeatable line-side SAT benchmark cases."
     )
     parser.add_argument("--atlas-path", type=Path, default=Path("atlas/bounds.csv"))
+    parser.add_argument(
+        "--ignore-full-atlas-upper",
+        action="store_true",
+        help=(
+            "pass through to line_sat_impossible so known full-rectangle atlas "
+            "uppers do not short-circuit proof-regeneration benchmarks"
+        ),
+    )
     parser.add_argument(
         "--case",
         action="append",
@@ -612,6 +624,7 @@ def main() -> None:
                         case=case,
                         variant=variant,
                         atlas_path=args.atlas_path,
+                        ignore_full_atlas_upper=args.ignore_full_atlas_upper,
                         max_iterations=args.max_iterations,
                         max_pair_clauses=args.max_pair_clauses,
                         max_rectangle_checks=args.max_rectangle_checks,
