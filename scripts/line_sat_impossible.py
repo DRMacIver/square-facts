@@ -2757,6 +2757,35 @@ def add_rectangle_current_cut(
     return add_clause(solver, clause_key)
 
 
+def add_rectangle_ordered_current_cut(
+    solver: Solver,
+    line_vars: LineVars,
+    unit_values: dict[int, bool],
+    violation: RectangleViolation,
+    cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]],
+    clause_keys: set[tuple[int, ...]],
+) -> int:
+    key = rectangle_current_key(violation)
+    if key in cut_keys:
+        return 0
+
+    clause = ordered_rectangle_subset_clause(
+        line_vars,
+        unit_values,
+        violation,
+        tuple(sorted(violation.inside)),
+    )
+    cut_keys.add(key)
+    if clause is None:
+        return 0
+
+    clause_key = tuple(sorted(set(clause)))
+    if clause_key in clause_keys:
+        return 0
+    clause_keys.add(clause_key)
+    return add_clause(solver, clause_key)
+
+
 def rectangle_condition_literals(
     line_vars: LineVars,
     unit_values: dict[int, bool],
@@ -3960,8 +3989,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         added_rectangle_rules += 1
                     continue
 
-                if args.rectangle_cut_mode == "current":
-                    current_clauses = add_rectangle_current_cut(
+                if args.rectangle_cut_mode in {"current", "ordered-current"}:
+                    current_cut = (
+                        add_rectangle_ordered_current_cut
+                        if args.rectangle_cut_mode == "ordered-current"
+                        else add_rectangle_current_cut
+                    )
+                    current_clauses = current_cut(
                         solver,
                         line_vars,
                         unit_values,
@@ -4717,6 +4751,7 @@ def build_parser() -> argparse.ArgumentParser:
             "ordered-exact",
             "window-exact",
             "current",
+            "ordered-current",
             "promoted-cardinality",
             "strip-cardinality",
             "cardinality",
@@ -4728,7 +4763,8 @@ def build_parser() -> argparse.ArgumentParser:
             "no-goods using the global x ordering; window-exact cuts only "
             "x-order-contiguous upper+1-square windows from the current "
             "overloaded set; current adds one no-good for the whole currently "
-            "overloaded square set; "
+            "overloaded square set; ordered-current uses the global x order "
+            "to shorten that current overloaded-set no-good; "
             "promoted-cardinality adds budgeted cardinality cuts for violated "
             "rectangles; "
             "strip-cardinality uses full at-most constraints only for "
