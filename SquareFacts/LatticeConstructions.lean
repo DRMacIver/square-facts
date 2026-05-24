@@ -169,6 +169,10 @@ def rationalOffsetLayeredRowsLengths (middleRows m e₀ e₁ : ℕ) :
     Fin (middleRows + 2) → ℕ :=
   Fin.snoc (Fin.cons e₀ (fun _ : Fin middleRows => m)) e₁
 
+/-- Nat-indexed version of the capped rational-offset row profile. -/
+def rationalOffsetLayeredRowsLengthAt (middleRows m e₀ e₁ row : ℕ) : ℕ :=
+  if row = 0 then e₀ else if row = middleRows + 1 then e₁ else m
+
 /-- Rational-offset square-axis cosine for the integer direction `(p,q)`. -/
 noncomputable def rationalOffsetLayeredRowsCos (p q : ℕ) : ℝ :=
   (p : ℝ) / Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2)
@@ -542,6 +546,23 @@ theorem rationalOffsetLayeredRowsLengths_sum
   simp
   omega
 
+theorem rationalOffsetLayeredRowsLengths_eq_lengthAt
+    (middleRows m e₀ e₁ : ℕ) (row : Fin (middleRows + 2)) :
+    rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row =
+      rationalOffsetLayeredRowsLengthAt middleRows m e₀ e₁ row.val := by
+  unfold rationalOffsetLayeredRowsLengths rationalOffsetLayeredRowsLengthAt
+  cases row using Fin.lastCases with
+  | last =>
+      simp
+  | cast row =>
+      cases row using Fin.cases with
+      | zero =>
+          simp
+      | succ row =>
+          rw [Fin.snoc_castSucc, Fin.cons_succ]
+          simp
+          omega
+
 theorem rationalOffsetLayeredRowsLengths_le_m
     (middleRows m e₀ e₁ : ℕ) (he₀ : e₀ ≤ m) (he₁ : e₁ ≤ m)
     (row : Fin (middleRows + 2)) :
@@ -564,6 +585,165 @@ theorem rationalOffsetLayeredRowsColumn_lt_m
     i.2.val < m :=
   lt_of_lt_of_le i.2.isLt
     (rationalOffsetLayeredRowsLengths_le_m middleRows m e₀ e₁ he₀ he₁ i.1)
+
+/--
+Scaled second-coordinate numerator for the unsheared rational-offset profile.
+This is the non-dependent scalar expression behind
+`rationalOffsetLayeredRowsShiftedCenter_secondCoord_scaled_noShear`.
+-/
+noncomputable def rationalOffsetLayeredRowsHeightNumerator
+    (_middleRows m e₀ p q row k : ℕ) : ℝ :=
+  if row = 0 then (p : ℝ) * (q : ℝ) * (k : ℝ)
+  else
+    (p : ℝ) * (q : ℝ) * ((k : ℝ) - ((m : ℝ) - (e₀ : ℝ))) +
+      (row : ℝ) * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2)
+
+/-- Candidate scaled height endpoint for the unsheared rational-offset profile. -/
+noncomputable def rationalOffsetLayeredRowsHeightEndpointNumerator
+    (middleRows m e₀ e₁ p q : ℕ) : ℝ :=
+  ((middleRows + 1 : ℕ) : ℝ) * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) +
+    (p : ℝ) * (q : ℝ) * ((e₀ : ℝ) + (e₁ : ℝ) - (m : ℝ) - 1)
+
+/--
+Pure scalar height bounds for the unsheared rational-offset profile in the
+endpoint-controlled regime.
+
+The two endpoint hypotheses are the lower-end and upper-end inequalities that
+make the first row nonnegative and make the last row control the top endpoint.
+-/
+theorem rationalOffsetLayeredRowsHeightNumerator_bounds_noShear
+    (middleRows m e₀ e₁ p q row k : ℕ)
+    (hrow : row < middleRows + 2)
+    (hk : k < rationalOffsetLayeredRowsLengthAt middleRows m e₀ e₁ row)
+    (hbottom :
+      (p : ℝ) * (q : ℝ) * ((m : ℝ) - (e₀ : ℝ)) ≤
+        (p : ℝ) ^ 2 + (q : ℝ) ^ 2)
+    (htop :
+      (p : ℝ) * (q : ℝ) * ((m : ℝ) - (e₁ : ℝ)) ≤
+        (p : ℝ) ^ 2 + (q : ℝ) ^ 2) :
+    0 ≤ rationalOffsetLayeredRowsHeightNumerator middleRows m e₀ p q row k ∧
+      rationalOffsetLayeredRowsHeightNumerator middleRows m e₀ p q row k ≤
+        rationalOffsetLayeredRowsHeightEndpointNumerator middleRows m e₀ e₁ p q := by
+  have hp_nonneg : 0 ≤ (p : ℝ) := by positivity
+  have hq_nonneg : 0 ≤ (q : ℝ) := by positivity
+  have hpq_nonneg : 0 ≤ (p : ℝ) * (q : ℝ) := mul_nonneg hp_nonneg hq_nonneg
+  have hD_nonneg : 0 ≤ (p : ℝ) ^ 2 + (q : ℝ) ^ 2 := by positivity
+  by_cases hrow0 : row = 0
+  · subst row
+    have hk_lt_e₀ : k < e₀ := by
+      simpa [rationalOffsetLayeredRowsLengthAt] using hk
+    have hk_succ_le : k + 1 ≤ e₀ := Nat.succ_le_of_lt hk_lt_e₀
+    have hk_real : (k : ℝ) + 1 ≤ (e₀ : ℝ) := by exact_mod_cast hk_succ_le
+    have hk_le : (k : ℝ) ≤ (e₀ : ℝ) - 1 := by linarith
+    have hk_scaled :
+        (p : ℝ) * (q : ℝ) * (k : ℝ) ≤
+          (p : ℝ) * (q : ℝ) * ((e₀ : ℝ) - 1) := by
+      simpa [mul_assoc] using mul_le_mul_of_nonneg_left hk_le hpq_nonneg
+    have hM1_ge_one : (1 : ℝ) ≤ ((middleRows + 1 : ℕ) : ℝ) := by
+      exact_mod_cast Nat.succ_le_succ (Nat.zero_le middleRows)
+    have hM1D_ge :
+        (p : ℝ) ^ 2 + (q : ℝ) ^ 2 ≤
+          ((middleRows + 1 : ℕ) : ℝ) * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) := by
+      simpa [one_mul] using mul_le_mul_of_nonneg_right hM1_ge_one hD_nonneg
+    have htop_extra :
+        0 ≤ ((middleRows + 1 : ℕ) : ℝ) * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) +
+          (p : ℝ) * (q : ℝ) * ((e₁ : ℝ) - (m : ℝ)) := by
+      nlinarith
+    have hfirst_to_top :
+        (p : ℝ) * (q : ℝ) * ((e₀ : ℝ) - 1) ≤
+          rationalOffsetLayeredRowsHeightEndpointNumerator middleRows m e₀ e₁ p q := by
+      dsimp [rationalOffsetLayeredRowsHeightEndpointNumerator]
+      nlinarith
+    constructor
+    · dsimp [rationalOffsetLayeredRowsHeightNumerator]
+      positivity
+    · calc
+        rationalOffsetLayeredRowsHeightNumerator middleRows m e₀ p q 0 k =
+            (p : ℝ) * (q : ℝ) * (k : ℝ) := by
+          simp [rationalOffsetLayeredRowsHeightNumerator]
+        _ ≤ (p : ℝ) * (q : ℝ) * ((e₀ : ℝ) - 1) := hk_scaled
+        _ ≤ rationalOffsetLayeredRowsHeightEndpointNumerator middleRows m e₀ e₁ p q :=
+          hfirst_to_top
+  · have hrow_ge_one_nat : 1 ≤ row := by omega
+    have hrow_ge_one : (1 : ℝ) ≤ (row : ℝ) := by exact_mod_cast hrow_ge_one_nat
+    have hrowD_ge :
+        (p : ℝ) ^ 2 + (q : ℝ) ^ 2 ≤
+          (row : ℝ) * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) := by
+      simpa [one_mul] using mul_le_mul_of_nonneg_right hrow_ge_one hD_nonneg
+    have hk_nonneg : 0 ≤ (p : ℝ) * (q : ℝ) * (k : ℝ) := by positivity
+    have hnum_nonneg :
+        0 ≤ rationalOffsetLayeredRowsHeightNumerator middleRows m e₀ p q row k := by
+      dsimp [rationalOffsetLayeredRowsHeightNumerator]
+      rw [if_neg hrow0]
+      nlinarith
+    by_cases hlast : row = middleRows + 1
+    · subst row
+      have hk_lt_e₁ : k < e₁ := by
+        simpa [rationalOffsetLayeredRowsLengthAt, hrow0] using hk
+      have hk_succ_le : k + 1 ≤ e₁ := Nat.succ_le_of_lt hk_lt_e₁
+      have hk_real : (k : ℝ) + 1 ≤ (e₁ : ℝ) := by exact_mod_cast hk_succ_le
+      have hk_shift_le :
+          (k : ℝ) - ((m : ℝ) - (e₀ : ℝ)) ≤
+            (e₀ : ℝ) + (e₁ : ℝ) - (m : ℝ) - 1 := by
+        linarith
+      have hshift_scaled :
+          (p : ℝ) * (q : ℝ) * ((k : ℝ) - ((m : ℝ) - (e₀ : ℝ))) ≤
+            (p : ℝ) * (q : ℝ) *
+              ((e₀ : ℝ) + (e₁ : ℝ) - (m : ℝ) - 1) := by
+        simpa [mul_assoc] using mul_le_mul_of_nonneg_left hk_shift_le hpq_nonneg
+      constructor
+      · exact hnum_nonneg
+      · calc
+          rationalOffsetLayeredRowsHeightNumerator middleRows m e₀ p q
+              (middleRows + 1) k =
+              (p : ℝ) * (q : ℝ) * ((k : ℝ) - ((m : ℝ) - (e₀ : ℝ))) +
+                ((middleRows + 1 : ℕ) : ℝ) * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) := by
+            simp [rationalOffsetLayeredRowsHeightNumerator]
+          _ ≤ rationalOffsetLayeredRowsHeightEndpointNumerator middleRows m e₀ e₁ p q := by
+            dsimp [rationalOffsetLayeredRowsHeightEndpointNumerator]
+            nlinarith
+    · have hrow_le_nat : row ≤ middleRows := by omega
+      have hrow_le : (row : ℝ) ≤ (middleRows : ℝ) := by exact_mod_cast hrow_le_nat
+      have hrowD_le :
+          (row : ℝ) * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) ≤
+            (middleRows : ℝ) * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) :=
+        mul_le_mul_of_nonneg_right hrow_le hD_nonneg
+      have hk_lt_m : k < m := by
+        simpa [rationalOffsetLayeredRowsLengthAt, hrow0, hlast] using hk
+      have hk_succ_le : k + 1 ≤ m := Nat.succ_le_of_lt hk_lt_m
+      have hk_real : (k : ℝ) + 1 ≤ (m : ℝ) := by exact_mod_cast hk_succ_le
+      have hk_shift_le :
+          (k : ℝ) - ((m : ℝ) - (e₀ : ℝ)) ≤ (e₀ : ℝ) - 1 := by
+        linarith
+      have hshift_scaled :
+          (p : ℝ) * (q : ℝ) * ((k : ℝ) - ((m : ℝ) - (e₀ : ℝ))) ≤
+            (p : ℝ) * (q : ℝ) * ((e₀ : ℝ) - 1) := by
+        simpa [mul_assoc] using mul_le_mul_of_nonneg_left hk_shift_le hpq_nonneg
+      have hM1_cast :
+          ((middleRows + 1 : ℕ) : ℝ) = (middleRows : ℝ) + 1 := by
+        norm_num
+      have htail_to_top :
+          (middleRows : ℝ) * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) +
+              (p : ℝ) * (q : ℝ) * ((e₀ : ℝ) - 1) ≤
+            rationalOffsetLayeredRowsHeightEndpointNumerator middleRows m e₀ e₁ p q := by
+        dsimp [rationalOffsetLayeredRowsHeightEndpointNumerator]
+        rw [hM1_cast]
+        nlinarith
+      constructor
+      · exact hnum_nonneg
+      · calc
+          rationalOffsetLayeredRowsHeightNumerator middleRows m e₀ p q row k =
+              (p : ℝ) * (q : ℝ) * ((k : ℝ) - ((m : ℝ) - (e₀ : ℝ))) +
+                (row : ℝ) * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) := by
+            simp [rationalOffsetLayeredRowsHeightNumerator, hrow0]
+          _ ≤ (p : ℝ) * (q : ℝ) * ((e₀ : ℝ) - 1) +
+                (middleRows : ℝ) * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) := by
+            exact add_le_add hshift_scaled hrowD_le
+          _ = (middleRows : ℝ) * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) +
+                (p : ℝ) * (q : ℝ) * ((e₀ : ℝ) - 1) := by
+            exact add_comm _ _
+          _ ≤ rationalOffsetLayeredRowsHeightEndpointNumerator middleRows m e₀ e₁ p q :=
+            htail_to_top
 
 /--
 Endpoint-coordinate simplification for the rational-offset family, first
@@ -807,6 +987,29 @@ theorem rationalOffsetLayeredRowsShiftedCenter_secondCoord_scaled_noShear
   simpa [layeredSquareAxisRowShiftedCenter] using
     rationalOffsetLayeredRowsCenter_secondCoord_scaled_noShear
       middleRows m e₀ e₁ p q hp i
+
+theorem rationalOffsetLayeredRowsShiftedCenter_secondCoord_scaled_eq_heightNumerator_noShear
+    (middleRows m e₀ e₁ p q : ℕ) (hp : 0 < p)
+    (i : Σ row : Fin (middleRows + 2),
+      Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row)) :
+    (p : ℝ) * Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) *
+        (layeredSquareAxisRowShiftedCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          (-((p : ℝ) * ((m : ℝ) - (e₀ : ℝ))) /
+            Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+          0 i).2 =
+      rationalOffsetLayeredRowsHeightNumerator middleRows m e₀ p q i.1.val i.2.val := by
+  rw [rationalOffsetLayeredRowsShiftedCenter_secondCoord_scaled_noShear
+    middleRows m e₀ e₁ p q hp i]
+  by_cases hrow : i.1 = 0
+  · have hval : i.1.val = 0 := by rw [hrow]; rfl
+    simp [rationalOffsetLayeredRowsHeightNumerator, hrow]
+  · have hval : i.1.val ≠ 0 := by
+      intro h
+      exact hrow (Fin.ext h)
+    simp [rationalOffsetLayeredRowsHeightNumerator, hrow, hval]
 
 theorem alternatingAxisZigzag_right_step_firstProjection
     {p q : ℕ} (hp : 0 < p) (hq : 0 < q) (w : ℝ) :

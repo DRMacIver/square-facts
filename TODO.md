@@ -253,6 +253,16 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsColumn_lt_m`:
   checked row-length and column-index bounds for the capped rational-offset
   profile, needed by the remaining bounding-box span calculation.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsLengthAt` and
+  `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsLengths_eq_lengthAt`:
+  checked a Nat-indexed form of the capped row profile and its agreement with
+  the dependent `Fin` profile.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsHeightNumerator`,
+  `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsHeightEndpointNumerator`,
+  and
+  `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsHeightNumerator_bounds_noShear`:
+  checked scalar lower and upper bounds for the unsheared height numerator in
+  the endpoint-controlled regime.
 - `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_firstCoord_scaled_noShear`
   and
   `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_firstCoord_mem_Icc_noShear`:
@@ -261,6 +271,9 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_secondCoord_scaled_noShear`:
   checked the corresponding translated second-coordinate formula for the
   unsheared rational-offset profile; the height interval bound remains open.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_secondCoord_scaled_eq_heightNumerator_noShear`:
+  connected the shifted second-coordinate formula to the scalar height
+  numerator.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
@@ -332,8 +345,8 @@ used for the even wide-strip lower thresholds.
    construction, the exact four-square ordered-span upper calculation,
    the exact wide-strip paired-gap upper summation and parity simplification,
    the unsheared rational-offset endpoint-coordinate simplification,
-   the unsheared rational-offset translated coordinate formulas and width-side
-   interval bound,
+   the unsheared rational-offset scalar height-numerator bounds, translated
+   coordinate formulas, and width-side interval bound,
    five-square corner-centre construction, and tiled
    corner-centre construction are now checked.  The exact sheared-strip band
    geometric/counting corollaries and the rational-offset height/full

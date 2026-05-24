@@ -445,13 +445,19 @@ SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFourThreeTen_openUnitS
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsTwoOneTwelve_openUnitSquares_construction
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFiveTwoTwelve_openUnitSquares_construction
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsOneOneSeventeen_openUnitSquares_construction
+SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsLengthAt
+SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsLengths_eq_lengthAt
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsLengths_le_m
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsColumn_lt_m
+SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsHeightNumerator
+SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsHeightEndpointNumerator
+SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsHeightNumerator_bounds_noShear
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsCenter_firstCoord_scaled_noShear
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsCenter_secondCoord_scaled_noShear
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_firstCoord_scaled_noShear
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_firstCoord_mem_Icc_noShear
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_secondCoord_scaled_noShear
+SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_secondCoord_scaled_eq_heightNumerator_noShear
 SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction
 SquareFacts.LatticeConstructions.fourSquareShearedGrid_openUnitSquares_construction
 SquareFacts.LatticeConstructions.sixSquareShearedGrid_openUnitSquares_construction
@@ -493,8 +499,8 @@ reuse.
    in the exact four-square sheared upper bound are also checked.  The
    rational-offset layered-row family is checked up to an explicit bounding-box
    containment hypothesis, exact center count, and unsheared endpoint-coordinate
-   simplification, including translated coordinate formulas and the width-side
-   interval bound.  The full chord-geometry statements, the exact four-square
-   and wide sheared-strip band geometric/counting corollaries, the
-   rational-offset height/full bounding-box span calculation, and the quoted
-   center-area lemma remain TeX-only.
+   simplification, including scalar height-numerator bounds, translated
+   coordinate formulas, and the width-side interval bound.  The full
+   chord-geometry statements, the exact four-square and wide sheared-strip band
+   geometric/counting corollaries, the rational-offset height/full bounding-box
+   span calculation, and the quoted center-area lemma remain TeX-only.
