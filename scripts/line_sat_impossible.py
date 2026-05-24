@@ -19,7 +19,7 @@ import time
 from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
-from typing import Sequence
+from typing import Iterator, Sequence
 
 try:
     from pysat.card import CardEnc, EncType
@@ -753,6 +753,54 @@ def exact_rectangle_square_clause(
     return literals
 
 
+def balanced_indices(count: int) -> Iterator[int]:
+    seen: set[int] = set()
+
+    def emit(index: int) -> Iterator[int]:
+        if 0 <= index < count and index not in seen:
+            seen.add(index)
+            yield index
+
+    yield from emit(0)
+    yield from emit(count - 1)
+
+    def recurse(low: int, high: int) -> Iterator[int]:
+        if low > high:
+            return
+        middle = (low + high) // 2
+        yield from emit(middle)
+        yield from recurse(low, middle - 1)
+        yield from recurse(middle + 1, high)
+
+    yield from recurse(1, count - 2)
+
+
+def exact_rectangle_subsets(
+    *,
+    candidates: Sequence[int],
+    inside: Sequence[int],
+    subset_size: int,
+    subset_order: str,
+) -> Iterator[tuple[int, ...]]:
+    yielded: set[tuple[int, ...]] = set()
+    if subset_order == "window":
+        candidate_set = set(candidates)
+        ordered_inside = [square for square in inside if square in candidate_set]
+        window_count = len(ordered_inside) - subset_size + 1
+        for start in balanced_indices(window_count):
+            subset = tuple(ordered_inside[start : start + subset_size])
+            if subset in yielded:
+                continue
+            yielded.add(subset)
+            yield subset
+
+    for subset in itertools.combinations(candidates, subset_size):
+        if subset in yielded:
+            continue
+        yielded.add(subset)
+        yield subset
+
+
 def add_rectangle_exact_cuts(
     solver: Solver,
     line_vars: LineVars,
@@ -762,6 +810,7 @@ def add_rectangle_exact_cuts(
     clause_keys: set[tuple[int, ...]],
     *,
     max_clauses: int,
+    subset_order: str,
 ) -> tuple[int, bool]:
     clauses = 0
     subset_size = violation.upper + 1
@@ -780,7 +829,12 @@ def add_rectangle_exact_cuts(
         square_clauses,
         key=lambda square: (len(square_clauses[square]), square),
     )
-    for subset in itertools.combinations(candidates, subset_size):
+    for subset in exact_rectangle_subsets(
+        candidates=candidates,
+        inside=violation.inside,
+        subset_size=subset_size,
+        subset_order=subset_order,
+    ):
         if max_clauses >= 0 and clauses >= max_clauses:
             truncated = True
             break
@@ -1326,6 +1380,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     rectangle_exact_cut_keys,
                     rectangle_clause_keys,
                     max_clauses=args.max_exact_rectangle_clauses_per_rule,
+                    subset_order=args.exact_rectangle_subset_order,
                 )
                 if exact_clauses > 0:
                     added_rectangle_clauses += exact_clauses
@@ -1401,6 +1456,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "max_exact_rectangle_clauses_per_rule": (
                 args.max_exact_rectangle_clauses_per_rule
             ),
+            "exact_rectangle_subset_order": args.exact_rectangle_subset_order,
             "last_rectangle_checks": last_rectangle_checks,
             "last_rectangle_checks_truncated": last_rectangle_checks_truncated,
             "elapsed_seconds": time.monotonic() - started,
@@ -1505,6 +1561,16 @@ def build_parser() -> argparse.ArgumentParser:
             "maximum exact no-good clauses generated from one violated "
             "rectangle rule in one CEGAR iteration; remaining combinations "
             "are deferred to later iterations. Negative means no per-rule limit"
+        ),
+    )
+    parser.add_argument(
+        "--exact-rectangle-subset-order",
+        choices=["lex", "window"],
+        default="lex",
+        help=(
+            "order used when exact rectangle no-good generation is capped; "
+            "window prioritizes x-order-contiguous subsets before lexicographic "
+            "combination order"
         ),
     )
     parser.add_argument(

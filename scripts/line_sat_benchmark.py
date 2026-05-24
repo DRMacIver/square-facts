@@ -45,6 +45,12 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--max-exact-rectangle-clauses-per-rule",
         "32",
     ),
+    "window-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--exact-rectangle-subset-order",
+        "window",
+    ),
     "exact-upfront": (),
     "current-lazy": (
         "--pairwise-mode",
@@ -187,6 +193,7 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "iterations": result.get("cegar_iterations", ""),
         "rectangle_cut_mode": result.get("rectangle_cut_mode", ""),
         "exact_cap": result.get("max_exact_rectangle_clauses_per_rule", ""),
+        "exact_subset_order": result.get("exact_rectangle_subset_order", ""),
         "x_lines": result.get("x_line_count", ""),
         "y_lines": result.get("y_line_count", ""),
         "variables": result.get("variables", ""),
