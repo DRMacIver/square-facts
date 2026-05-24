@@ -1408,7 +1408,8 @@ def midpoint(low: int, high: int, denominator: int) -> Fraction:
     return Fraction(low + high, 2 * denominator)
 
 
-def refinement_suggestions(
+def add_refinement_candidates(
+    candidates: dict[tuple[str, Fraction], RefinementCandidate],
     boxes: Sequence[CenterBox],
     pairwise_violations: Sequence[PairwiseViolation],
     rectangle_violations: Sequence[RectangleViolation],
@@ -1416,13 +1417,9 @@ def refinement_suggestions(
     x_lines: Sequence[int],
     y_lines: Sequence[int],
     denominator: int,
-    limit: int,
-) -> list[dict[str, object]]:
-    if limit <= 0:
-        return []
+) -> None:
     existing_x = line_fractions(x_lines, denominator)
     existing_y = line_fractions(y_lines, denominator)
-    candidates: dict[tuple[str, Fraction], RefinementCandidate] = {}
 
     for box in boxes:
         x_span = x_lines[box.x_high] - x_lines[box.x_low]
@@ -1516,6 +1513,14 @@ def refinement_suggestions(
                 existing_lines=existing_y,
             )
 
+
+def format_refinement_suggestions(
+    candidates: dict[tuple[str, Fraction], RefinementCandidate],
+    *,
+    limit: int,
+) -> list[dict[str, object]]:
+    if limit <= 0:
+        return []
     ordered = sorted(
         candidates.values(),
         key=lambda candidate: (
@@ -1534,6 +1539,29 @@ def refinement_suggestions(
         }
         for candidate in ordered[:limit]
     ]
+
+
+def refinement_suggestions(
+    boxes: Sequence[CenterBox],
+    pairwise_violations: Sequence[PairwiseViolation],
+    rectangle_violations: Sequence[RectangleViolation],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    limit: int,
+) -> list[dict[str, object]]:
+    candidates: dict[tuple[str, Fraction], RefinementCandidate] = {}
+    add_refinement_candidates(
+        candidates,
+        boxes,
+        pairwise_violations,
+        rectangle_violations,
+        x_lines=x_lines,
+        y_lines=y_lines,
+        denominator=denominator,
+    )
+    return format_refinement_suggestions(candidates, limit=limit)
 
 
 def solve(args: argparse.Namespace) -> dict[str, object]:
@@ -1619,6 +1647,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     last_boxes: list[CenterBox] = []
     last_pairwise_violations: list[PairwiseViolation] = []
     last_violations: list[RectangleViolation] = []
+    refinement_candidate_history: dict[tuple[str, Fraction], RefinementCandidate] = {}
     last_rectangle_checks = 0
     last_rectangle_check_limit = args.max_rectangle_checks
     max_rectangle_check_limit_used = 0
@@ -1784,6 +1813,16 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             last_rectangle_checks_truncated = truncated
             total_rectangle_violations += len(violations)
             total_rectangle_checks += checks
+            if args.refinement_suggestion_source == "history":
+                add_refinement_candidates(
+                    refinement_candidate_history,
+                    last_boxes,
+                    pairwise_violations,
+                    violations,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                )
             if args.verbose:
                 print(
                     "iteration "
@@ -2000,6 +2039,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "atlas_indices": [full_width_index, full_height_index],
             "atlas_upper": full_upper,
             "ignore_full_atlas_upper": args.ignore_full_atlas_upper,
+            "refinement_suggestion_source": args.refinement_suggestion_source,
             "denominator": denominator,
             "x_lines": line_payload(x_lines, denominator),
             "y_lines": line_payload(y_lines, denominator),
@@ -2111,15 +2151,21 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 )
                 for violation in last_violations[: args.report_violations]
             ]
-        suggestions = refinement_suggestions(
-            last_boxes,
-            last_pairwise_violations,
-            last_violations,
-            x_lines=x_lines,
-            y_lines=y_lines,
-            denominator=denominator,
-            limit=args.refinement_suggestions,
-        )
+        if args.refinement_suggestion_source == "history":
+            suggestions = format_refinement_suggestions(
+                refinement_candidate_history,
+                limit=args.refinement_suggestions,
+            )
+        else:
+            suggestions = refinement_suggestions(
+                last_boxes,
+                last_pairwise_violations,
+                last_violations,
+                x_lines=x_lines,
+                y_lines=y_lines,
+                denominator=denominator,
+                limit=args.refinement_suggestions,
+            )
         if suggestions:
             result["refinement_suggestions"] = suggestions
         return result
@@ -2334,6 +2380,15 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "number of diagnostic line-refinement suggestions to report in "
             "SAT/iteration-limit results; these are not added automatically"
+        ),
+    )
+    parser.add_argument(
+        "--refinement-suggestion-source",
+        choices=["last", "history"],
+        default="last",
+        help=(
+            "last reports suggestions from the final CEGAR model; history "
+            "aggregates suggestions across all CEGAR models seen in the run"
         ),
     )
     parser.add_argument("--report-boxes", action="store_true")

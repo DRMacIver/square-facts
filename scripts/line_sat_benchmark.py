@@ -102,6 +102,18 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--max-rectangle-checks",
         "250",
     ),
+    "promoted-kmtotalizer-rect250-history-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--refinement-suggestion-source",
+        "history",
+    ),
     "promoted-kmtotalizer-rect1000-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -441,6 +453,10 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "iterations": result.get("cegar_iterations", ""),
         "break_vertical_reflection": result.get("break_vertical_reflection", ""),
         "ignore_full_atlas_upper": result.get("ignore_full_atlas_upper", ""),
+        "refinement_suggestion_source": result.get(
+            "refinement_suggestion_source",
+            "",
+        ),
         "upfront_axis_strip_frontier": result.get(
             "upfront_axis_strip_frontier",
             "",
