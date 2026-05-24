@@ -477,6 +477,7 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_we
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_nonpos
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_disjunction
+SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_actualSupport_disjunction
 SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_northwest_of_det_lt_one
 SquareFacts.ElementaryObstructions.exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep
@@ -806,7 +807,9 @@ reuse.
    separately as well.  Lean now also packages the point-level disjunctive
    criterion, so the remaining northwest support calculation is exactly the
    disjunction between this negative branch and the squared quadratic threshold.
-   The
+   This is also specialized to the actual projected half-width sum of the two
+   outside squares, removing the abstract support parameter from the next
+   proof obligation.  The
    finite-axis results use this to discharge the natural subcase where either outside
    square's southeast-oriented displayed second normal supplies the separator: in
    that case the determinant is already at least `1`.  The missing direction

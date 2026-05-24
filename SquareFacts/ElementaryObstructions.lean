@@ -7950,6 +7950,55 @@ lemma adjacentRightAbove_det_ge_one_of_northwest_threshold_disjunction
       hBsmall hCsmall hBCsmall hdot hunit ha0 hb0 hsep hthreshold_sq
 
 /--
+Actual-support form of the disjunctive northwest threshold criterion.
+
+Here `S` has been specialized to the real projected half-width sum of the two
+outside squares in the northwest separating direction.  This is the form wanted
+by the remaining support calculation.
+-/
+lemma adjacentRightAbove_det_ge_one_of_northwest_actualSupport_disjunction
+    {B C : Point} {cB sB cC sC a b : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (ha0 : a ≤ 0) (hb0 : 0 ≤ b)
+    (hsep :
+      (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2
+        ≤ a * (C.1 - B.1) + b * (C.2 - B.2))
+    (hthreshold :
+      (-a) * (((1 : ℝ) + cB + sB) / 2)
+          + b * (((1 : ℝ) + cC + sC) / 2)
+          - ((|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+              + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2) ≤ 0 ∨
+        ((-a) * (((1 : ℝ) + cB + sB) / 2)
+            + b * (((1 : ℝ) + cC + sC) / 2)
+            - ((|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+                + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2)) ^ 2
+          ≤
+            4 * (-a) * b *
+              ((((1 : ℝ) + cB + sB) / 2) * (((1 : ℝ) + cC + sC) / 2) - 1)) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  exact adjacentRightAbove_det_ge_one_of_northwest_threshold_disjunction
+    (B := B) (C := C) (cB := cB) (sB := sB) (cC := cC) (sC := sC)
+    (a := a) (b := b)
+    (S :=
+      (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2)
+    hcB0 hsB0 hcC0 hsC0 hcircleB hcircleC hB_right hC_above
+    hBsmall hCsmall hBCsmall hdot hunit ha0 hb0 hsep hthreshold
+
+/--
 Under determinant failure in the sign-normalized compact right/upper branch, any
 separating unit normal supplied by disjointness must point northwest.
 
