@@ -8226,6 +8226,36 @@ lemma sameOrientationCompactBranch
   simpa [triangleArea_translateFromCenter] using harea_trans
 
 /--
+Full same-orientation special case of the center-area lemma.
+
+The metric branch handles any squared center distance at least `2`; otherwise
+the checked common-orientation compact branch applies after taking `A` as the
+central square.
+-/
+theorem centerAreaLemma_of_sameOrientation
+    {A B C : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A c s) (openUnitSquare B c s))
+    (hAC : Disjoint (openUnitSquare A c s) (openUnitSquare C c s))
+    (hBC : Disjoint (openUnitSquare B c s) (openUnitSquare C c s))
+    (hnonobtuse : NonobtuseTriangle A B C) :
+    (1 : ℝ) / 2 ≤ triangleArea A B C := by
+  by_cases hABlarge : 2 ≤ sqDistance A B
+  · exact centerArea_metricBranch_of_sqDistance_ge_two
+      hcircle hcircle hcircle hAB hAC hBC hnonobtuse
+      (Or.inl hABlarge)
+  by_cases hAClarge : 2 ≤ sqDistance A C
+  · exact centerArea_metricBranch_of_sqDistance_ge_two
+      hcircle hcircle hcircle hAB hAC hBC hnonobtuse
+      (Or.inr (Or.inl hAClarge))
+  by_cases hBClarge : 2 ≤ sqDistance B C
+  · exact centerArea_metricBranch_of_sqDistance_ge_two
+      hcircle hcircle hcircle hAB hAC hBC hnonobtuse
+      (Or.inr (Or.inr hBClarge))
+  exact sameOrientationCompactBranch hcircle hAB hAC hBC
+    (lt_of_not_ge hBClarge) hnonobtuse
+
+/--
 Concrete guardrail for the adjacent-side center-area reduction.
 
 The right/upper coordinate gap used by the checked extremal determinant branch
