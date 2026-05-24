@@ -1186,15 +1186,63 @@ def add_rectangle_current_cut(
     return add_clause(solver, clause_key)
 
 
+def rectangle_condition_literals(
+    line_vars: LineVars,
+    unit_values: dict[int, bool],
+    violation: RectangleViolation,
+    square: int,
+) -> list[int] | None:
+    literals: list[int] = []
+    for literal in line_vars.rectangle_literals(
+        square,
+        left=violation.left,
+        right=violation.right,
+        bottom=violation.bottom,
+        top=violation.top,
+    ):
+        unit_value = unit_values.get(abs(literal))
+        literal_value = literal > 0
+        if unit_value is None:
+            literals.append(literal)
+        elif unit_value == literal_value:
+            continue
+        else:
+            return None
+    return literals
+
+
 def add_rectangle_cardinality_cut(
     solver: Solver,
     vpool: IDPool,
     line_vars: LineVars,
+    unit_values: dict[int, bool],
     violation: RectangleViolation,
 ) -> int:
     clauses = 0
-    inside_literals: list[int] = []
+    forced_inside = 0
+    optional_conditions: list[tuple[int, list[int]]] = []
     for square in range(line_vars.n):
+        condition = rectangle_condition_literals(
+            line_vars,
+            unit_values,
+            violation,
+            square,
+        )
+        if condition is None:
+            continue
+        if not condition:
+            forced_inside += 1
+            continue
+        optional_conditions.append((square, condition))
+
+    optional_bound = violation.upper - forced_inside
+    if optional_bound < 0:
+        return add_clause(solver, [])
+    if optional_bound >= len(optional_conditions):
+        return 0
+
+    inside_literals: list[int] = []
+    for square, condition in optional_conditions:
         inside = vpool.id(
             (
                 "inside",
@@ -1207,19 +1255,12 @@ def add_rectangle_cardinality_cut(
             )
         )
         inside_literals.append(inside)
-        condition = line_vars.rectangle_literals(
-            square,
-            left=violation.left,
-            right=violation.right,
-            bottom=violation.bottom,
-            top=violation.top,
-        )
         clauses += add_clause(solver, [-literal for literal in condition] + [inside])
     clauses += add_cardinality_atmost(
         solver,
         vpool,
         inside_literals,
-        violation.upper,
+        optional_bound,
     )
     return clauses
 
@@ -1538,6 +1579,16 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 -line_vars.y(0, half_height_index),
             )
         initial_clauses += symmetry_clauses
+        order_bound_clauses, order_bounds = add_order_bound_constraints(
+            solver,
+            line_vars,
+            unit_values,
+            x_lines=x_lines,
+            b_units=b_units,
+            denominator=denominator,
+            atlas=atlas,
+        )
+        initial_clauses += order_bound_clauses
         if args.upfront_axis_strip_cardinality:
             axis_rules = axis_strip_cardinality_rules(
                 line_vars,
@@ -1562,24 +1613,17 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 if key in rectangle_cardinality_cut_keys:
                     continue
                 rectangle_cardinality_cut_keys.add(key)
-                upfront_axis_strip_clauses += add_rectangle_cardinality_cut(
+                cardinality_clauses = add_rectangle_cardinality_cut(
                     solver,
                     vpool,
                     line_vars,
+                    unit_values,
                     violation,
                 )
-                upfront_axis_strip_rules += 1
+                if cardinality_clauses > 0:
+                    upfront_axis_strip_clauses += cardinality_clauses
+                    upfront_axis_strip_rules += 1
             initial_clauses += upfront_axis_strip_clauses
-        order_bound_clauses, order_bounds = add_order_bound_constraints(
-            solver,
-            line_vars,
-            unit_values,
-            x_lines=x_lines,
-            b_units=b_units,
-            denominator=denominator,
-            atlas=atlas,
-        )
-        initial_clauses += order_bound_clauses
         if args.verbose:
             print(
                 "line-sat lines: "
@@ -1720,11 +1764,15 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         solver,
                         vpool,
                         line_vars,
+                        unit_values,
                         violation,
                     )
-                    added_rectangle_clauses += promotion_clauses
-                    added_rectangle_cardinality_promotion_clauses += promotion_clauses
-                    added_rectangle_cardinality_promotions += 1
+                    if promotion_clauses > 0:
+                        added_rectangle_clauses += promotion_clauses
+                        added_rectangle_cardinality_promotion_clauses += (
+                            promotion_clauses
+                        )
+                        added_rectangle_cardinality_promotions += 1
                     continue
 
                 use_cardinality = (
@@ -1739,13 +1787,16 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     if key in rectangle_cardinality_cut_keys:
                         continue
                     rectangle_cardinality_cut_keys.add(key)
-                    added_rectangle_clauses += add_rectangle_cardinality_cut(
+                    cardinality_clauses = add_rectangle_cardinality_cut(
                         solver,
                         vpool,
                         line_vars,
+                        unit_values,
                         violation,
                     )
-                    added_rectangle_rules += 1
+                    if cardinality_clauses > 0:
+                        added_rectangle_clauses += cardinality_clauses
+                        added_rectangle_rules += 1
                     continue
 
                 if args.rectangle_cut_mode == "current":
@@ -1795,13 +1846,15 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                             solver,
                             vpool,
                             line_vars,
+                            unit_values,
                             violation,
                         )
-                        added_rectangle_clauses += promotion_clauses
-                        added_rectangle_cardinality_promotion_clauses += (
-                            promotion_clauses
-                        )
-                        added_rectangle_cardinality_promotions += 1
+                        if promotion_clauses > 0:
+                            added_rectangle_clauses += promotion_clauses
+                            added_rectangle_cardinality_promotion_clauses += (
+                                promotion_clauses
+                            )
+                            added_rectangle_cardinality_promotions += 1
 
             lazy_rectangle_rules += added_rectangle_rules
             lazy_rectangle_cuts += added_rectangle_clauses
