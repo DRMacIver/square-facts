@@ -930,7 +930,7 @@ private lemma mul_sub_sq_ge_diagonal_term_of_nonpos_dot
 
 private lemma diagonal_term_antitone_on_two_four
     {w R : ℝ}
-    (hw2 : 2 ≤ w) (hwR : w ≤ R) (_hR4 : R < 4) :
+    (hw2 : 2 ≤ w) (hwR : w ≤ R) :
     R * (4 - R) ≤ w * (4 - w) := by
   have hRw : 0 ≤ R - w := by linarith
   have hsum : 0 ≤ R + w - 4 := by linarith
@@ -945,8 +945,7 @@ theorem triangleArea_sq_ge_diagonal_term_of_obtuse_at
     (hpq : 1 ≤ sqDistance p q)
     (hpr : 1 ≤ sqDistance p r)
     (hdot : dotAt p q r ≤ 0)
-    (hqr_le : sqDistance q r ≤ R)
-    (hR4 : R < 4) :
+    (hqr_le : sqDistance q r ≤ R) :
     R * (4 - R) / 16 ≤ triangleArea p q r ^ 2 := by
   set u : ℝ := sqDistance p q
   set v : ℝ := sqDistance p r
@@ -963,7 +962,7 @@ theorem triangleArea_sq_ge_diagonal_term_of_obtuse_at
       w * (4 - w) / 4 ≤ u * v - d ^ 2 :=
     mul_sub_sq_ge_diagonal_term_of_nonpos_dot hu hv hd hw_eq
   have hmono : R * (4 - R) ≤ w * (4 - w) :=
-    diagonal_term_antitone_on_two_four hw2 hwR hR4
+    diagonal_term_antitone_on_two_four hw2 hwR
   have harea_eq : triangleArea p q r ^ 2 = (u * v - d ^ 2) / 4 := by
     rw [triangleArea_sq_eq, signedTwiceTriangleArea_sq_eq]
   calc
@@ -10644,8 +10643,11 @@ center-area lemma.
 
 The TeX statement is written in the same squared-coordinate form.  This avoids
 carrying a separate `sqrt (a ^ 2 + b ^ 2) < 2` hypothesis: the polynomial
-hypothesis already forces `a ^ 2 + b ^ 2 < 4`.  The only center-area input is
-the compact branch; the metric branch reconstructs the full lemma when needed.
+hypothesis is used directly in the final contradiction.  The squared obtuse
+estimate below does not need a separate `a ^ 2 + b ^ 2 < 4` side condition; if
+the diagonal domain fails, its lower bound is simply nonpositive.  The only
+center-area input is the compact branch; the metric branch reconstructs the
+full lemma when needed.
 -/
 theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea
     (hcompact : CenterAreaCompactBranch)
@@ -10664,19 +10666,6 @@ theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerA
     False := by
   have hcenterArea : CenterAreaLemma := centerAreaLemma_of_compactBranch hcompact
   let R : ℝ := a ^ 2 + b ^ 2
-  have hR_nonneg : 0 ≤ R := by
-    dsimp [R]
-    positivity
-  have hR4 : R < 4 := by
-    have hleft_nonneg : 0 ≤ 4 * (a * b) ^ 2 := by positivity
-    have hprod_pos : 0 < R * (4 - R) :=
-      lt_of_le_of_lt hleft_nonneg (by simpa [R] using harea_diag)
-    by_contra hnot
-    have hRge : 4 ≤ R := le_of_not_gt hnot
-    have hfactor_nonpos : 4 - R ≤ 0 := by linarith
-    have hprod_nonpos : R * (4 - R) ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos hR_nonneg hfactor_nonpos
-    linarith
   have hABge : 1 ≤ sqDistance A B := by
     simpa [sqDistance] using
       center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleA hcircleB hAB
@@ -10718,7 +10707,7 @@ theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerA
             have hsq :=
               triangleArea_sq_ge_diagonal_term_of_obtuse_at
                 (p := C) (q := A) (r := B) (R := R)
-                hCAge hCBge hCdot_le hABle hR4
+                hCAge hCBge hCdot_le hABle
             simpa [triangleArea_rotate_two] using hsq
         · have hBdot_le : dotAt B A C ≤ 0 := by
             have hlt : dotAt B A C < 0 := lt_of_not_ge hBdot
@@ -10728,7 +10717,7 @@ theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerA
           have hsq :=
             triangleArea_sq_ge_diagonal_term_of_obtuse_at
               (p := B) (q := A) (r := C) (R := R)
-              hBAge hBCge hBdot_le hACle hR4
+              hBAge hBCge hBdot_le hACle
           simpa [triangleArea_swap_left] using hsq
       · have hAdot_le : dotAt A B C ≤ 0 := by
           have hlt : dotAt A B C < 0 := lt_of_not_ge hAdot
@@ -10736,7 +10725,7 @@ theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerA
         exact
           triangleArea_sq_ge_diagonal_term_of_obtuse_at
             (p := A) (q := B) (r := C) (R := R)
-            hABge hACge hAdot_le hBCle hR4
+            hABge hACge hAdot_le hBCle
   have harea_high : triangleArea A B C ≤ a * b / 2 :=
     triangleArea_le_rectangle (a := a) (b := b) (p := A) (q := B) (r := C)
       ha0 hb0 hA hB hC

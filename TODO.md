@@ -666,13 +666,12 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea`:
   checked squared-coordinate reduction of Theorem
   `thm:three-square-area-diagonal` to the compact center-area branch.  The
-  formal statement now derives the diagonal-domain bound `a ^ 2 + b ^ 2 < 4`
-  from the squared area hypothesis instead of carrying it as a separate
-  assumption.
+  formal statement does not carry a separate diagonal-domain hypothesis, and its
+  auxiliary squared obtuse estimate also no longer needs one.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_axisAlignedCentral`:
   checked squared-coordinate reduction of Theorem
   `thm:three-square-area-diagonal` to the normalized central-square compact
-  branch, with the same redundant diagonal-domain hypothesis removed.
+  branch, with the same redundant diagonal-domain hypothesis absent.
 - `SquareFacts.ElementaryObstructions.shortOffsetSquareChord_algebra` and
   `SquareFacts.ElementaryObstructions.offsetSquareChord_algebra`: checked
   scalar inequalities used in Lemmas `lem:short-offset-square-chord` and
