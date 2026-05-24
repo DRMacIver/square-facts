@@ -132,6 +132,23 @@ def rationalOffsetLayeredRowsTenLengths : Fin 4 → ℕ
   | 2 => 3
   | 3 => 2
 
+/-- Row lengths for the `12`-square entries in Corollary
+`cor:rational-offset-layered-rows`. -/
+def rationalOffsetLayeredRowsTwelveLengths : Fin 4 → ℕ
+  | 0 => 2
+  | 1 => 4
+  | 2 => 4
+  | 3 => 2
+
+/-- Row lengths for the final `17`-square entry in Corollary
+`cor:rational-offset-layered-rows`. -/
+def rationalOffsetLayeredRowsSeventeenLengths : Fin 5 → ℕ
+  | 0 => 2
+  | 1 => 4
+  | 2 => 5
+  | 3 => 4
+  | 4 => 2
+
 /-- Row offsets for Corollary `cor:seven-square-layered-rows`. -/
 noncomputable def sevenSquareLayeredRowsOffsets : Fin 3 → ℝ
   | 0 => -(1 / 2)
@@ -260,6 +277,47 @@ noncomputable def rationalOffsetLayeredRowsThreeTwoTenOffsets : Fin 4 → ℝ
   | 1 => -(1 / 3)
   | 2 => 1 / 3
   | 3 => 1
+
+/-- Row offsets for the twelfth displayed example in Corollary
+`cor:rational-offset-layered-rows`, with direction `(5, 4) / sqrt 41`. -/
+noncomputable def rationalOffsetLayeredRowsFiveFourTenOffsets : Fin 4 → ℝ
+  | 0 => 0
+  | 1 => -(1 / 5)
+  | 2 => 3 / 5
+  | 3 => 7 / 5
+
+/-- Row offsets for the thirteenth displayed example in Corollary
+`cor:rational-offset-layered-rows`, with direction `(4, 3) / 5`. -/
+noncomputable def rationalOffsetLayeredRowsFourThreeTenOffsets : Fin 4 → ℝ
+  | 0 => 0
+  | 1 => -(1 / 4)
+  | 2 => 1 / 2
+  | 3 => 5 / 4
+
+/-- Row offsets for the fourteenth displayed example in Corollary
+`cor:rational-offset-layered-rows`, with direction `(2, 1) / sqrt 5`. -/
+noncomputable def rationalOffsetLayeredRowsTwoOneTwelveOffsets : Fin 4 → ℝ
+  | 0 => 0
+  | 1 => -(3 / 2)
+  | 2 => -1
+  | 3 => -(1 / 2)
+
+/-- Row offsets for the fifteenth displayed example in Corollary
+`cor:rational-offset-layered-rows`, with direction `(5, 2) / sqrt 29`. -/
+noncomputable def rationalOffsetLayeredRowsFiveTwoTwelveOffsets : Fin 4 → ℝ
+  | 0 => 0
+  | 1 => -(8 / 5)
+  | 2 => -(6 / 5)
+  | 3 => -(4 / 5)
+
+/-- Row offsets for the final displayed example in Corollary
+`cor:rational-offset-layered-rows`, with direction `(1, 1) / sqrt 2`. -/
+noncomputable def rationalOffsetLayeredRowsOneOneSeventeenOffsets : Fin 5 → ℝ
+  | 0 => 0
+  | 1 => -(17 / 16)
+  | 2 => -(17 / 16)
+  | 3 => -(15 / 16)
+  | 4 => 1 / 16
 
 private lemma one_le_abs_natCast_sub_natCast_of_ne
     {m n : ℕ} (hmn : m ≠ n) :
@@ -1909,6 +1967,359 @@ theorem rationalOffsetLayeredRowsThreeTwoTen_openUnitSquares_construction :
   refine ⟨hmem, hunit, hdisj, ?_⟩
   rw [hcard_sum]
   simp [Fin.sum_univ_succ, rationalOffsetLayeredRowsTenLengths]
+
+theorem rationalOffsetLayeredRowsFiveFourTenCenter_mem_rectangle :
+    ∀ i : Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTenLengths row),
+      layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTenLengths
+          rationalOffsetLayeredRowsFiveFourTenOffsets
+          (5 / Real.sqrt 41) (4 / Real.sqrt 41)
+          (-5 / Real.sqrt 41) 0 i ∈
+        RectangleScore.rectangle (10 / Real.sqrt 41) (123 / (5 * Real.sqrt 41)) := by
+  intro i
+  have hsqrt_pos : 0 < Real.sqrt 41 := by positivity
+  have hsqrt_ne : Real.sqrt 41 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 41) ^ 2 = (41 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 41)]
+  rcases i with ⟨j, k⟩
+  fin_cases j <;> fin_cases k
+  all_goals
+    change _ ∈
+      RectangleScore.rectangle (10 / Real.sqrt 41) (123 / (5 * Real.sqrt 41))
+    simp only [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter,
+      rationalOffsetLayeredRowsFiveFourTenOffsets, RectangleScore.rectangle,
+      Set.mem_prod, Set.mem_Icc, one_div]
+    norm_num
+    repeat' constructor
+    all_goals
+      try positivity
+      try
+        field_simp [hsqrt_ne]
+        nlinarith [hsqrt_sq, hsqrt_pos]
+
+/--
+Twelfth displayed example in Corollary `cor:rational-offset-layered-rows`.
+
+This is the `(2, 3, 3, 2)` profile with direction `(5, 4) / sqrt 41`, offsets
+`(0, -1/5, 3/5, 7/5)`, and translated bounding box
+`10/sqrt 41` by `123/(5*sqrt 41)`.
+-/
+theorem rationalOffsetLayeredRowsFiveFourTen_openUnitSquares_construction :
+    let c : ℝ := 5 / Real.sqrt 41
+    let s : ℝ := 4 / Real.sqrt 41
+    let x0 : ℝ := -5 / Real.sqrt 41
+    (∀ i : Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTenLengths row),
+      layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTenLengths
+          rationalOffsetLayeredRowsFiveFourTenOffsets c s x0 0 i ∈
+        RectangleScore.rectangle (10 / Real.sqrt 41) (123 / (5 * Real.sqrt 41))) ∧
+    c ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTenLengths row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTenLengths
+              rationalOffsetLayeredRowsFiveFourTenOffsets c s x0 0 i) c s)
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTenLengths
+              rationalOffsetLayeredRowsFiveFourTenOffsets c s x0 0 j) c s)) ∧
+    Fintype.card (Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTenLengths row)) = 10 := by
+  intro c s x0
+  have hsqrt_pos : 0 < Real.sqrt 41 := by positivity
+  have hsqrt_ne : Real.sqrt 41 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 41) ^ 2 = (41 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 41)]
+  have hcircle : c ^ 2 + s ^ 2 = 1 := by
+    dsimp [c, s]
+    field_simp [hsqrt_ne]
+    nlinarith [hsqrt_sq]
+  have hbase :=
+    layeredSquareAxisRows_openUnitSquares_construction
+      rationalOffsetLayeredRowsTenLengths rationalOffsetLayeredRowsFiveFourTenOffsets
+      (c := c) (s := s) (x0 := x0) (y0 := 0)
+      (W := 10 / Real.sqrt 41) (H := 123 / (5 * Real.sqrt 41)) hcircle
+      rationalOffsetLayeredRowsFiveFourTenCenter_mem_rectangle
+  rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
+  refine ⟨hmem, hunit, hdisj, ?_⟩
+  rw [hcard_sum]
+  simp [Fin.sum_univ_succ, rationalOffsetLayeredRowsTenLengths]
+
+theorem rationalOffsetLayeredRowsFourThreeTenCenter_mem_rectangle :
+    ∀ i : Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTenLengths row),
+      layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTenLengths
+          rationalOffsetLayeredRowsFourThreeTenOffsets
+          (4 / 5) (3 / 5) (-(4 / 5)) 0 i ∈
+        RectangleScore.rectangle (8 / 5) (15 / 4) := by
+  intro i
+  rcases i with ⟨j, k⟩
+  fin_cases j <;> fin_cases k
+  all_goals
+    change _ ∈ RectangleScore.rectangle (8 / 5) (15 / 4)
+    simp only [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter,
+      rationalOffsetLayeredRowsFourThreeTenOffsets, RectangleScore.rectangle,
+      Set.mem_prod, Set.mem_Icc, one_div]
+    norm_num
+
+/--
+Thirteenth displayed example in Corollary `cor:rational-offset-layered-rows`.
+
+This is the `(2, 3, 3, 2)` profile with direction `(4, 3) / 5`, offsets
+`(0, -1/4, 1/2, 5/4)`, and translated bounding box `8/5` by `15/4`.
+-/
+theorem rationalOffsetLayeredRowsFourThreeTen_openUnitSquares_construction :
+    let c : ℝ := 4 / 5
+    let s : ℝ := 3 / 5
+    let x0 : ℝ := -(4 / 5)
+    (∀ i : Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTenLengths row),
+      layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTenLengths
+          rationalOffsetLayeredRowsFourThreeTenOffsets c s x0 0 i ∈
+        RectangleScore.rectangle (8 / 5) (15 / 4)) ∧
+    c ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTenLengths row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTenLengths
+              rationalOffsetLayeredRowsFourThreeTenOffsets c s x0 0 i) c s)
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTenLengths
+              rationalOffsetLayeredRowsFourThreeTenOffsets c s x0 0 j) c s)) ∧
+    Fintype.card (Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTenLengths row)) = 10 := by
+  intro c s x0
+  have hcircle : c ^ 2 + s ^ 2 = 1 := by
+    dsimp [c, s]
+    norm_num
+  have hbase :=
+    layeredSquareAxisRows_openUnitSquares_construction
+      rationalOffsetLayeredRowsTenLengths rationalOffsetLayeredRowsFourThreeTenOffsets
+      (c := c) (s := s) (x0 := x0) (y0 := 0)
+      (W := 8 / 5) (H := 15 / 4) hcircle
+      rationalOffsetLayeredRowsFourThreeTenCenter_mem_rectangle
+  rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
+  refine ⟨hmem, hunit, hdisj, ?_⟩
+  rw [hcard_sum]
+  simp [Fin.sum_univ_succ, rationalOffsetLayeredRowsTenLengths]
+
+theorem rationalOffsetLayeredRowsTwoOneTwelveCenter_mem_rectangle :
+    ∀ i : Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTwelveLengths row),
+      layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTwelveLengths
+          rationalOffsetLayeredRowsTwoOneTwelveOffsets
+          (2 / Real.sqrt 5) (1 / Real.sqrt 5)
+          (-4 / Real.sqrt 5) 0 i ∈
+        RectangleScore.rectangle (6 / Real.sqrt 5) (13 / (2 * Real.sqrt 5)) := by
+  intro i
+  have hsqrt_pos : 0 < Real.sqrt 5 := by positivity
+  have hsqrt_ne : Real.sqrt 5 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 5) ^ 2 = (5 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+  rcases i with ⟨j, k⟩
+  fin_cases j <;> fin_cases k
+  all_goals
+    change _ ∈ RectangleScore.rectangle (6 / Real.sqrt 5) (13 / (2 * Real.sqrt 5))
+    simp only [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter,
+      rationalOffsetLayeredRowsTwoOneTwelveOffsets, RectangleScore.rectangle, Set.mem_prod,
+      Set.mem_Icc, one_div]
+    norm_num
+    repeat' constructor
+    all_goals
+      try positivity
+      try
+        field_simp [hsqrt_ne]
+        nlinarith [hsqrt_sq, hsqrt_pos]
+
+/--
+Fourteenth displayed example in Corollary `cor:rational-offset-layered-rows`.
+
+This is the `(2, 4, 4, 2)` profile with direction `(2, 1) / sqrt 5`, offsets
+`(0, -3/2, -1, -1/2)`, and translated bounding box
+`6/sqrt 5` by `13/(2*sqrt 5)`.
+-/
+theorem rationalOffsetLayeredRowsTwoOneTwelve_openUnitSquares_construction :
+    let c : ℝ := 2 / Real.sqrt 5
+    let s : ℝ := 1 / Real.sqrt 5
+    let x0 : ℝ := -4 / Real.sqrt 5
+    (∀ i : Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTwelveLengths row),
+      layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTwelveLengths
+          rationalOffsetLayeredRowsTwoOneTwelveOffsets c s x0 0 i ∈
+        RectangleScore.rectangle (6 / Real.sqrt 5) (13 / (2 * Real.sqrt 5))) ∧
+    c ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTwelveLengths row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTwelveLengths
+              rationalOffsetLayeredRowsTwoOneTwelveOffsets c s x0 0 i) c s)
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTwelveLengths
+              rationalOffsetLayeredRowsTwoOneTwelveOffsets c s x0 0 j) c s)) ∧
+    Fintype.card (Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTwelveLengths row)) = 12 := by
+  intro c s x0
+  have hsqrt_pos : 0 < Real.sqrt 5 := by positivity
+  have hsqrt_ne : Real.sqrt 5 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 5) ^ 2 = (5 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+  have hcircle : c ^ 2 + s ^ 2 = 1 := by
+    dsimp [c, s]
+    field_simp [hsqrt_ne]
+    nlinarith [hsqrt_sq]
+  have hbase :=
+    layeredSquareAxisRows_openUnitSquares_construction
+      rationalOffsetLayeredRowsTwelveLengths rationalOffsetLayeredRowsTwoOneTwelveOffsets
+      (c := c) (s := s) (x0 := x0) (y0 := 0)
+      (W := 6 / Real.sqrt 5) (H := 13 / (2 * Real.sqrt 5)) hcircle
+      rationalOffsetLayeredRowsTwoOneTwelveCenter_mem_rectangle
+  rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
+  refine ⟨hmem, hunit, hdisj, ?_⟩
+  rw [hcard_sum]
+  simp [Fin.sum_univ_succ, rationalOffsetLayeredRowsTwelveLengths]
+
+theorem rationalOffsetLayeredRowsFiveTwoTwelveCenter_mem_rectangle :
+    ∀ i : Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTwelveLengths row),
+      layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTwelveLengths
+          rationalOffsetLayeredRowsFiveTwoTwelveOffsets
+          (5 / Real.sqrt 29) (2 / Real.sqrt 29)
+          (-10 / Real.sqrt 29) 0 i ∈
+        RectangleScore.rectangle (15 / Real.sqrt 29) (77 / (5 * Real.sqrt 29)) := by
+  intro i
+  have hsqrt_pos : 0 < Real.sqrt 29 := by positivity
+  have hsqrt_ne : Real.sqrt 29 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 29) ^ 2 = (29 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 29)]
+  rcases i with ⟨j, k⟩
+  fin_cases j <;> fin_cases k
+  all_goals
+    change _ ∈
+      RectangleScore.rectangle (15 / Real.sqrt 29) (77 / (5 * Real.sqrt 29))
+    simp only [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter,
+      rationalOffsetLayeredRowsFiveTwoTwelveOffsets, RectangleScore.rectangle, Set.mem_prod,
+      Set.mem_Icc]
+    norm_num
+    repeat' constructor
+    all_goals
+      try positivity
+      try
+        field_simp [hsqrt_ne]
+        nlinarith [hsqrt_sq, hsqrt_pos]
+
+/--
+Fifteenth displayed example in Corollary `cor:rational-offset-layered-rows`.
+
+This is the `(2, 4, 4, 2)` profile with direction `(5, 2) / sqrt 29`, offsets
+`(0, -8/5, -6/5, -4/5)`, and translated bounding box
+`15/sqrt 29` by `77/(5*sqrt 29)`.
+-/
+theorem rationalOffsetLayeredRowsFiveTwoTwelve_openUnitSquares_construction :
+    let c : ℝ := 5 / Real.sqrt 29
+    let s : ℝ := 2 / Real.sqrt 29
+    let x0 : ℝ := -10 / Real.sqrt 29
+    (∀ i : Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTwelveLengths row),
+      layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTwelveLengths
+          rationalOffsetLayeredRowsFiveTwoTwelveOffsets c s x0 0 i ∈
+        RectangleScore.rectangle (15 / Real.sqrt 29) (77 / (5 * Real.sqrt 29))) ∧
+    c ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTwelveLengths row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTwelveLengths
+              rationalOffsetLayeredRowsFiveTwoTwelveOffsets c s x0 0 i) c s)
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsTwelveLengths
+              rationalOffsetLayeredRowsFiveTwoTwelveOffsets c s x0 0 j) c s)) ∧
+    Fintype.card (Σ row : Fin 4, Fin (rationalOffsetLayeredRowsTwelveLengths row)) = 12 := by
+  intro c s x0
+  have hsqrt_pos : 0 < Real.sqrt 29 := by positivity
+  have hsqrt_ne : Real.sqrt 29 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 29) ^ 2 = (29 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 29)]
+  have hcircle : c ^ 2 + s ^ 2 = 1 := by
+    dsimp [c, s]
+    field_simp [hsqrt_ne]
+    nlinarith [hsqrt_sq]
+  have hbase :=
+    layeredSquareAxisRows_openUnitSquares_construction
+      rationalOffsetLayeredRowsTwelveLengths rationalOffsetLayeredRowsFiveTwoTwelveOffsets
+      (c := c) (s := s) (x0 := x0) (y0 := 0)
+      (W := 15 / Real.sqrt 29) (H := 77 / (5 * Real.sqrt 29)) hcircle
+      rationalOffsetLayeredRowsFiveTwoTwelveCenter_mem_rectangle
+  rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
+  refine ⟨hmem, hunit, hdisj, ?_⟩
+  rw [hcard_sum]
+  simp [Fin.sum_univ_succ, rationalOffsetLayeredRowsTwelveLengths]
+
+theorem rationalOffsetLayeredRowsOneOneSeventeenCenter_mem_rectangle :
+    ∀ i : Σ row : Fin 5, Fin (rationalOffsetLayeredRowsSeventeenLengths row),
+      layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsSeventeenLengths
+          rationalOffsetLayeredRowsOneOneSeventeenOffsets
+          (1 / Real.sqrt 2) (1 / Real.sqrt 2)
+          (-(63 / (16 * Real.sqrt 2))) (-(1 / (16 * Real.sqrt 2))) i ∈
+        RectangleScore.rectangle (79 / (16 * Real.sqrt 2)) (41 / (8 * Real.sqrt 2)) := by
+  intro i
+  have hsqrt_pos : 0 < Real.sqrt 2 := by positivity
+  have hsqrt_ne : Real.sqrt 2 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  rcases i with ⟨j, k⟩
+  fin_cases j <;> fin_cases k
+  all_goals
+    change _ ∈
+      RectangleScore.rectangle (79 / (16 * Real.sqrt 2)) (41 / (8 * Real.sqrt 2))
+    simp only [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter,
+      rationalOffsetLayeredRowsOneOneSeventeenOffsets, RectangleScore.rectangle,
+      Set.mem_prod, Set.mem_Icc, one_div]
+    norm_num
+    repeat' constructor
+    all_goals
+      try positivity
+      try
+        field_simp [hsqrt_ne]
+        nlinarith [hsqrt_sq, hsqrt_pos]
+
+/--
+Final displayed example in Corollary `cor:rational-offset-layered-rows`.
+
+This is the additional direct finite certificate with profile `(2, 4, 5, 4, 2)`,
+direction `(1, 1) / sqrt 2`, offsets
+`(0, -17/16, -17/16, -15/16, 1/16)`, and translated bounding box
+`79/(16*sqrt 2)` by `41/(8*sqrt 2)`.
+-/
+theorem rationalOffsetLayeredRowsOneOneSeventeen_openUnitSquares_construction :
+    let c : ℝ := 1 / Real.sqrt 2
+    let s : ℝ := 1 / Real.sqrt 2
+    let x0 : ℝ := -(63 / (16 * Real.sqrt 2))
+    let y0 : ℝ := -(1 / (16 * Real.sqrt 2))
+    (∀ i : Σ row : Fin 5, Fin (rationalOffsetLayeredRowsSeventeenLengths row),
+      layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsSeventeenLengths
+          rationalOffsetLayeredRowsOneOneSeventeenOffsets c s x0 y0 i ∈
+        RectangleScore.rectangle (79 / (16 * Real.sqrt 2)) (41 / (8 * Real.sqrt 2))) ∧
+    c ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin 5, Fin (rationalOffsetLayeredRowsSeventeenLengths row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsSeventeenLengths
+              rationalOffsetLayeredRowsOneOneSeventeenOffsets c s x0 y0 i) c s)
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsSeventeenLengths
+              rationalOffsetLayeredRowsOneOneSeventeenOffsets c s x0 y0 j) c s)) ∧
+    Fintype.card (Σ row : Fin 5, Fin (rationalOffsetLayeredRowsSeventeenLengths row)) = 17 := by
+  intro c s x0 y0
+  have hsqrt_pos : 0 < Real.sqrt 2 := by positivity
+  have hsqrt_ne : Real.sqrt 2 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  have hcircle : c ^ 2 + s ^ 2 = 1 := by
+    dsimp [c, s]
+    field_simp [hsqrt_ne]
+    nlinarith [hsqrt_sq]
+  have hbase :=
+    layeredSquareAxisRows_openUnitSquares_construction
+      rationalOffsetLayeredRowsSeventeenLengths rationalOffsetLayeredRowsOneOneSeventeenOffsets
+      (c := c) (s := s) (x0 := x0) (y0 := y0)
+      (W := 79 / (16 * Real.sqrt 2)) (H := 41 / (8 * Real.sqrt 2)) hcircle
+      rationalOffsetLayeredRowsOneOneSeventeenCenter_mem_rectangle
+  rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
+  refine ⟨hmem, hunit, hdisj, ?_⟩
+  rw [hcard_sum]
+  simp [Fin.sum_univ_succ, rationalOffsetLayeredRowsSeventeenLengths]
 
 theorem alternating45Chain_card (n : ℕ) :
     Fintype.card (Fin n) = n := by

@@ -436,6 +436,11 @@ SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFiveTwoTen_openUnitSqu
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsTwoOneTen_openUnitSquares_construction
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFiveThreeTen_openUnitSquares_construction
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsThreeTwoTen_openUnitSquares_construction
+SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFiveFourTen_openUnitSquares_construction
+SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFourThreeTen_openUnitSquares_construction
+SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsTwoOneTwelve_openUnitSquares_construction
+SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFiveTwoTwelve_openUnitSquares_construction
+SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsOneOneSeventeen_openUnitSquares_construction
 SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction
 SquareFacts.LatticeConstructions.twoColumnOddChain_openUnitSquares_construction
 ```
@@ -463,6 +468,5 @@ reuse.
    layered square-axis row certificate, the seven-square layered-row corollary
    in both side orders, the small 45-degree layered-square table, rectangular
    sheared grid, and general two-column odd-chain construction.  The full
-   chord-geometry statements, the remaining rational-offset layered-row
-   examples beyond the first eleven and the general parameterized span statement,
-   and the quoted center-area lemma remain TeX-only.
+   chord-geometry statements, the general parameterized rational-offset
+   count/span statement, and the quoted center-area lemma remain TeX-only.

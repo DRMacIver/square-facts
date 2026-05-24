@@ -202,6 +202,32 @@ and full two-column odd-chain construction are also checked.
   `cor:rational-offset-layered-rows`, with row profile `(2, 3, 3, 2)`,
   direction `(3, 2) / sqrt(13)`, offsets `(0, -1/3, 1/3, 1)`, translated
   bounding rectangle `6/sqrt(13) x sqrt(13)`, and cardinality `10`.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFiveFourTen_openUnitSquares_construction`:
+  checked the twelfth displayed example of Corollary
+  `cor:rational-offset-layered-rows`, with row profile `(2, 3, 3, 2)`,
+  direction `(5, 4) / sqrt(41)`, offsets `(0, -1/5, 3/5, 7/5)`, translated
+  bounding rectangle `10/sqrt(41) x 123/(5*sqrt(41))`, and cardinality `10`.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFourThreeTen_openUnitSquares_construction`:
+  checked the thirteenth displayed example of Corollary
+  `cor:rational-offset-layered-rows`, with row profile `(2, 3, 3, 2)`,
+  direction `(4, 3) / 5`, offsets `(0, -1/4, 1/2, 5/4)`, translated
+  bounding rectangle `8/5 x 15/4`, and cardinality `10`.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsTwoOneTwelve_openUnitSquares_construction`:
+  checked the fourteenth displayed example of Corollary
+  `cor:rational-offset-layered-rows`, with row profile `(2, 4, 4, 2)`,
+  direction `(2, 1) / sqrt(5)`, offsets `(0, -3/2, -1, -1/2)`, translated
+  bounding rectangle `6/sqrt(5) x 13/(2*sqrt(5))`, and cardinality `12`.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFiveTwoTwelve_openUnitSquares_construction`:
+  checked the fifteenth displayed example of Corollary
+  `cor:rational-offset-layered-rows`, with row profile `(2, 4, 4, 2)`,
+  direction `(5, 2) / sqrt(29)`, offsets `(0, -8/5, -6/5, -4/5)`, translated
+  bounding rectangle `15/sqrt(29) x 77/(5*sqrt(29))`, and cardinality `12`.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsOneOneSeventeen_openUnitSquares_construction`:
+  checked the final displayed example of Corollary
+  `cor:rational-offset-layered-rows`, with row profile `(2, 4, 5, 4, 2)`,
+  direction `(1, 1) / sqrt(2)`, offsets
+  `(0, -17/16, -17/16, -15/16, 1/16)`, translated bounding rectangle
+  `79/(16*sqrt(2)) x 41/(8*sqrt(2))`, and cardinality `17`.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
@@ -233,10 +259,10 @@ and full two-column odd-chain construction are also checked.
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree
    layered-square table, rectangular sheared grid, and general two-column
-   odd-chain construction are now checked.  The remaining rational-offset
-   layered-row examples beyond the first eleven and the general parameterized
-   rational-offset count/span statement remain natural next construction
-   targets.
+   odd-chain construction are now checked.  The displayed rational-offset
+   layered-row finite examples are now checked; the general parameterized
+   rational-offset count/span statement remains a natural next construction
+   target.
 
 ## Computational Atlas Tasks
 
