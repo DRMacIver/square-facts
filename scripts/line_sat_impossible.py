@@ -8,6 +8,8 @@ which side of a sparse set of vertical and horizontal lines it lies on.
 The initial line set is deliberately coarse: atlas threshold positions for the
 target rectangle and their reflected positions.  The CEGAR loop currently adds
 only sound pairwise distance cuts and exact atlas rectangle no-goods by default.
+Optional lazy cuts add triple-area, distance-squeeze, ordered-chain, and
+center-interval obstructions when explicitly requested.
 It does not add local-search no-goods or other survivor-pruning cuts.
 """
 
@@ -111,6 +113,25 @@ class TripleAreaViolation:
     max_area_numerator: int
     max_area_denominator: int
     max_pair_distance_squared: tuple[Fraction, Fraction, Fraction]
+
+
+@dataclass(frozen=True)
+class SqrtBound:
+    source: int
+    axis: str
+    sense: str
+    anchor: int
+    root_square: int
+
+
+@dataclass(frozen=True)
+class DistanceSqueezeViolation:
+    squares: tuple[int, int, int]
+    pivot: int
+    axis: str
+    lower: SqrtBound
+    upper: SqrtBound
+    cells: tuple[AbstractCell, AbstractCell, AbstractCell]
 
 
 @dataclass(frozen=True)
@@ -805,6 +826,18 @@ def max_triangle_double_area_units(
     return best
 
 
+def sum_sqrt_gt(left_square: int, right_square: int, limit: int) -> bool:
+    """Return whether sqrt(left_square) + sqrt(right_square) > limit exactly."""
+    if limit < 0:
+        return True
+    limit_square = limit * limit
+    base = left_square + right_square
+    if base > limit_square:
+        return True
+    gap = limit_square - base
+    return 4 * left_square * right_square > gap * gap
+
+
 def find_triple_area_violations(
     boxes: Sequence[CenterBox],
     *,
@@ -879,6 +912,167 @@ def add_triple_area_cut(
     line_vars: LineVars,
     unit_values: dict[int, bool],
     violation: TripleAreaViolation,
+) -> int:
+    clause: list[int] = []
+    for square, cell in zip(violation.squares, violation.cells):
+        for literal in line_vars.cell_literals(square, cell):
+            unit_value = unit_values.get(abs(literal))
+            literal_value = literal > 0
+            if unit_value is None:
+                clause.append(-literal)
+            elif unit_value == literal_value:
+                continue
+            else:
+                return 0
+    return add_clause(solver, tuple(sorted(set(clause))))
+
+
+def squeeze_bounds_from_pair(
+    pivot: AbstractCell,
+    other_square: int,
+    other: AbstractCell,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+) -> list[SqrtBound]:
+    bounds: list[SqrtBound] = []
+    unit_square = denominator * denominator
+
+    max_dy = interval_max_distance(
+        y_lines[pivot.y_low],
+        y_lines[pivot.y_high],
+        y_lines[other.y_low],
+        y_lines[other.y_high],
+    )
+    if max_dy < denominator:
+        root_square = unit_square - max_dy * max_dy
+        if x_lines[other.x_low] >= x_lines[pivot.x_high]:
+            bounds.append(
+                SqrtBound(
+                    source=other_square,
+                    axis="x",
+                    sense="upper",
+                    anchor=x_lines[other.x_high],
+                    root_square=root_square,
+                )
+            )
+        elif x_lines[other.x_high] <= x_lines[pivot.x_low]:
+            bounds.append(
+                SqrtBound(
+                    source=other_square,
+                    axis="x",
+                    sense="lower",
+                    anchor=x_lines[other.x_low],
+                    root_square=root_square,
+                )
+            )
+
+    max_dx = interval_max_distance(
+        x_lines[pivot.x_low],
+        x_lines[pivot.x_high],
+        x_lines[other.x_low],
+        x_lines[other.x_high],
+    )
+    if max_dx < denominator:
+        root_square = unit_square - max_dx * max_dx
+        if y_lines[other.y_low] >= y_lines[pivot.y_high]:
+            bounds.append(
+                SqrtBound(
+                    source=other_square,
+                    axis="y",
+                    sense="upper",
+                    anchor=y_lines[other.y_high],
+                    root_square=root_square,
+                )
+            )
+        elif y_lines[other.y_high] <= y_lines[pivot.y_low]:
+            bounds.append(
+                SqrtBound(
+                    source=other_square,
+                    axis="y",
+                    sense="lower",
+                    anchor=y_lines[other.y_low],
+                    root_square=root_square,
+                )
+            )
+
+    return bounds
+
+
+def find_distance_squeeze_violations(
+    boxes: Sequence[CenterBox],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    max_violations: int,
+) -> list[DistanceSqueezeViolation]:
+    if len(boxes) < 3 or max_violations <= 0:
+        return []
+
+    cells_by_square = {box.square: box_cell(box) for box in boxes}
+    violations: list[DistanceSqueezeViolation] = []
+    seen_subsets: set[tuple[int, int, int]] = set()
+    for pivot_box in boxes:
+        pivot_square = pivot_box.square
+        pivot_cell = cells_by_square[pivot_square]
+        bounds_by_axis: dict[str, dict[str, list[SqrtBound]]] = {
+            "x": {"lower": [], "upper": []},
+            "y": {"lower": [], "upper": []},
+        }
+        for other_box in boxes:
+            other_square = other_box.square
+            if other_square == pivot_square:
+                continue
+            for bound in squeeze_bounds_from_pair(
+                pivot_cell,
+                other_square,
+                cells_by_square[other_square],
+                x_lines=x_lines,
+                y_lines=y_lines,
+                denominator=denominator,
+            ):
+                bounds_by_axis[bound.axis][bound.sense].append(bound)
+
+        for axis, axis_bounds in bounds_by_axis.items():
+            for lower in axis_bounds["lower"]:
+                for upper in axis_bounds["upper"]:
+                    if lower.source == upper.source:
+                        continue
+                    limit = upper.anchor - lower.anchor
+                    if not sum_sqrt_gt(lower.root_square, upper.root_square, limit):
+                        continue
+                    subset = tuple(sorted((pivot_square, lower.source, upper.source)))
+                    if subset in seen_subsets:
+                        continue
+                    seen_subsets.add(subset)
+                    violations.append(
+                        DistanceSqueezeViolation(
+                            squares=subset,
+                            pivot=pivot_square,
+                            axis=axis,
+                            lower=lower,
+                            upper=upper,
+                            cells=tuple(cells_by_square[square] for square in subset),
+                        )
+                    )
+                    if len(violations) >= max_violations:
+                        return violations
+    return violations
+
+
+def distance_squeeze_cut_key(
+    violation: DistanceSqueezeViolation,
+) -> tuple[tuple[int, AbstractCell], ...]:
+    return tuple(zip(violation.squares, violation.cells))
+
+
+def add_distance_squeeze_cut(
+    solver: Solver,
+    line_vars: LineVars,
+    unit_values: dict[int, bool],
+    violation: DistanceSqueezeViolation,
 ) -> int:
     clause: list[int] = []
     for square, cell in zip(violation.squares, violation.cells):
@@ -2191,6 +2385,46 @@ def triple_area_violation_payload(
     }
 
 
+def sqrt_bound_payload(bound: SqrtBound, denominator: int) -> dict[str, object]:
+    relation = ">=" if bound.sense == "lower" else "<="
+    sign = "+" if bound.sense == "lower" else "-"
+    anchor = Fraction(bound.anchor, denominator)
+    root_square = Fraction(bound.root_square, denominator * denominator)
+    return {
+        "source": bound.source + 1,
+        "axis": bound.axis,
+        "sense": bound.sense,
+        "anchor": str(anchor),
+        "root_square": str(root_square),
+        "description": f"{bound.axis} {relation} {anchor} {sign} sqrt({root_square})",
+    }
+
+
+def distance_squeeze_violation_payload(
+    violation: DistanceSqueezeViolation,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+) -> dict[str, object]:
+    return {
+        "squares": [square + 1 for square in violation.squares],
+        "pivot": violation.pivot + 1,
+        "axis": violation.axis,
+        "lower": sqrt_bound_payload(violation.lower, denominator),
+        "upper": sqrt_bound_payload(violation.upper, denominator),
+        "cells": [
+            abstract_cell_payload(
+                cell,
+                x_lines=x_lines,
+                y_lines=y_lines,
+                denominator=denominator,
+            )
+            for cell in violation.cells
+        ],
+    }
+
+
 def ordered_chain_violation_payload(
     violation: OrderedChainViolation,
     *,
@@ -2418,6 +2652,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         raise SystemExit("--ordered-chain-tolerance must be a nonnegative finite value")
     if args.triple_area_cuts and args.max_triple_area_violations_per_iteration <= 0:
         raise SystemExit("--max-triple-area-violations-per-iteration must be positive")
+    if (
+        args.distance_squeeze_cuts
+        and args.max_distance_squeeze_violations_per_iteration <= 0
+    ):
+        raise SystemExit(
+            "--max-distance-squeeze-violations-per-iteration must be positive"
+        )
     if args.center_search and args.center_search_starts <= 0:
         raise SystemExit("--center-search-starts must be positive")
     if args.center_search_tolerance < 0 or not math.isfinite(args.center_search_tolerance):
@@ -2499,11 +2740,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     lazy_rectangle_cardinality_promotion_clauses = 0
     lazy_pairwise_cuts = 0
     lazy_triple_area_cuts = 0
+    lazy_distance_squeeze_cuts = 0
     lazy_ordered_chain_cuts = 0
     lazy_center_interval_cuts = 0
     last_boxes: list[CenterBox] = []
     last_pairwise_violations: list[PairwiseViolation] = []
     last_triple_area_violations: list[TripleAreaViolation] = []
+    last_distance_squeeze_violations: list[DistanceSqueezeViolation] = []
     last_ordered_chain_violations: list[OrderedChainViolation] = []
     last_violations: list[RectangleViolation] = []
     last_center_search_result: CenterSearchResult | None = None
@@ -2515,6 +2758,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     last_rectangle_checks_truncated = False
     total_pairwise_violations = 0
     total_triple_area_violations = 0
+    total_distance_squeeze_violations = 0
     total_ordered_chain_violations = 0
     total_rectangle_violations = 0
     total_rectangle_checks = 0
@@ -2522,10 +2766,12 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     cegar_model_decode_seconds = 0.0
     cegar_pairwise_scan_seconds = 0.0
     cegar_triple_area_scan_seconds = 0.0
+    cegar_distance_squeeze_scan_seconds = 0.0
     cegar_ordered_chain_scan_seconds = 0.0
     cegar_rectangle_scan_seconds = 0.0
     cegar_pairwise_cut_seconds = 0.0
     cegar_triple_area_cut_seconds = 0.0
+    cegar_distance_squeeze_cut_seconds = 0.0
     cegar_ordered_chain_cut_seconds = 0.0
     cegar_rectangle_cut_seconds = 0.0
     center_search_seconds = 0.0
@@ -2536,6 +2782,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     rectangle_clause_keys: set[tuple[int, ...]] = set()
     pairwise_cut_keys: set[tuple[int, int, AbstractCell, AbstractCell]] = set()
     triple_area_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
+    distance_squeeze_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     ordered_chain_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     center_interval_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     status = "unknown"
@@ -2676,6 +2923,25 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             )
             last_triple_area_violations = triple_area_violations
             total_triple_area_violations += len(triple_area_violations)
+            distance_squeeze_scan_started = time.monotonic()
+            distance_squeeze_violations = (
+                find_distance_squeeze_violations(
+                    last_boxes,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                    max_violations=(
+                        args.max_distance_squeeze_violations_per_iteration
+                    ),
+                )
+                if args.distance_squeeze_cuts
+                else []
+            )
+            cegar_distance_squeeze_scan_seconds += (
+                time.monotonic() - distance_squeeze_scan_started
+            )
+            last_distance_squeeze_violations = distance_squeeze_violations
+            total_distance_squeeze_violations += len(distance_squeeze_violations)
             rectangle_check_limit = rectangle_check_limit_for_iteration(
                 args,
                 cegar_iterations,
@@ -2739,6 +3005,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     f"{' (truncated)' if truncated else ''}, "
                     f"pairwise_violations={len(pairwise_violations)}, "
                     f"triple_area_violations={len(triple_area_violations)}, "
+                    f"distance_squeeze_violations={len(distance_squeeze_violations)}, "
                     f"ordered_chain_violations={len(ordered_chain_violations)}, "
                     f"rectangle_violations={len(violations)}"
                 )
@@ -2812,6 +3079,32 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     print(
                         f"iteration {cegar_iterations}: added "
                         f"{added_triple_area} triple-area clauses"
+                    )
+
+            added_distance_squeeze = 0
+            distance_squeeze_cut_started = time.monotonic()
+            for violation in distance_squeeze_violations:
+                key = distance_squeeze_cut_key(violation)
+                if key in distance_squeeze_cut_keys:
+                    continue
+                distance_squeeze_cut_keys.add(key)
+                distance_squeeze_clause = add_distance_squeeze_cut(
+                    solver,
+                    line_vars,
+                    unit_values,
+                    violation,
+                )
+                if distance_squeeze_clause > 0:
+                    added_distance_squeeze += distance_squeeze_clause
+                    lazy_distance_squeeze_cuts += 1
+            cegar_distance_squeeze_cut_seconds += (
+                time.monotonic() - distance_squeeze_cut_started
+            )
+            if added_distance_squeeze > 0:
+                if args.verbose:
+                    print(
+                        f"iteration {cegar_iterations}: added "
+                        f"{added_distance_squeeze} distance-squeeze clauses"
                     )
 
             added_ordered_chain = 0
@@ -2981,6 +3274,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             added_simple_clauses = (
                 added_pairwise
                 + added_triple_area
+                + added_distance_squeeze
                 + added_ordered_chain
                 + added_rectangle_clauses
             )
@@ -2988,6 +3282,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 args.center_interval_cuts
                 and not pairwise_violations
                 and not triple_area_violations
+                and not distance_squeeze_violations
                 and not ordered_chain_violations
                 and not violations
                 and not truncated
@@ -3026,6 +3321,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             if added_simple_clauses + added_center_interval > 0:
                 continue
             if triple_area_violations:
+                status = "unknown"
+                break
+            if distance_squeeze_violations:
                 status = "unknown"
                 break
             if ordered_chain_violations:
@@ -3123,6 +3421,11 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 args.max_triple_area_violations_per_iteration
             ),
             "lazy_triple_area_cuts": lazy_triple_area_cuts,
+            "distance_squeeze_cuts": args.distance_squeeze_cuts,
+            "max_distance_squeeze_violations_per_iteration": (
+                args.max_distance_squeeze_violations_per_iteration
+            ),
+            "lazy_distance_squeeze_cuts": lazy_distance_squeeze_cuts,
             "ordered_chain_cuts": args.ordered_chain_cuts,
             "ordered_chain_axis": args.ordered_chain_axis,
             "ordered_chain_tolerance": args.ordered_chain_tolerance,
@@ -3161,6 +3464,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "last_rectangle_checks_truncated": last_rectangle_checks_truncated,
             "total_pairwise_violations": total_pairwise_violations,
             "total_triple_area_violations": total_triple_area_violations,
+            "total_distance_squeeze_violations": total_distance_squeeze_violations,
             "total_ordered_chain_violations": total_ordered_chain_violations,
             "total_rectangle_violations": total_rectangle_violations,
             "total_rectangle_checks": total_rectangle_checks,
@@ -3168,10 +3472,16 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "cegar_model_decode_seconds": cegar_model_decode_seconds,
             "cegar_pairwise_scan_seconds": cegar_pairwise_scan_seconds,
             "cegar_triple_area_scan_seconds": cegar_triple_area_scan_seconds,
+            "cegar_distance_squeeze_scan_seconds": (
+                cegar_distance_squeeze_scan_seconds
+            ),
             "cegar_ordered_chain_scan_seconds": cegar_ordered_chain_scan_seconds,
             "cegar_rectangle_scan_seconds": cegar_rectangle_scan_seconds,
             "cegar_pairwise_cut_seconds": cegar_pairwise_cut_seconds,
             "cegar_triple_area_cut_seconds": cegar_triple_area_cut_seconds,
+            "cegar_distance_squeeze_cut_seconds": (
+                cegar_distance_squeeze_cut_seconds
+            ),
             "cegar_ordered_chain_cut_seconds": cegar_ordered_chain_cut_seconds,
             "cegar_rectangle_cut_seconds": cegar_rectangle_cut_seconds,
             "center_search": args.center_search,
@@ -3219,6 +3529,18 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     denominator=denominator,
                 )
                 for violation in last_triple_area_violations[: args.report_violations]
+            ]
+        if last_distance_squeeze_violations:
+            result["last_distance_squeeze_violations"] = [
+                distance_squeeze_violation_payload(
+                    violation,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                )
+                for violation in last_distance_squeeze_violations[
+                    : args.report_violations
+                ]
             ]
         if last_ordered_chain_violations:
             result["last_ordered_chain_violations"] = [
@@ -3363,6 +3685,20 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=32,
         help="maximum triple-area violations extracted from one SAT model",
+    )
+    parser.add_argument(
+        "--distance-squeeze-cuts",
+        action="store_true",
+        help=(
+            "lazily cut triples where two distance-from-pivot requirements "
+            "force incompatible x/y bounds on the pivot center"
+        ),
+    )
+    parser.add_argument(
+        "--max-distance-squeeze-violations-per-iteration",
+        type=int,
+        default=32,
+        help="maximum distance-squeeze violations extracted from one SAT model",
     )
     parser.add_argument(
         "--ordered-chain-cuts",
@@ -3581,7 +3917,8 @@ def main() -> None:
         "{status}: lines={x_lines}x{y_lines}, cells={cells}, vars={vars}, "
         "initial_clauses={initial}, pairwise={pairwise}, iterations={iterations}, "
         "pairwise_cuts={pairwise_cuts}, rectangle_rules={rules}, "
-        "triple_cuts={triple_cuts}, chain_cuts={chain_cuts}, "
+        "triple_cuts={triple_cuts}, squeeze_cuts={squeeze_cuts}, "
+        "chain_cuts={chain_cuts}, "
         "center_cuts={center_cuts}, rectangle_cuts={cuts}, "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
@@ -3594,6 +3931,7 @@ def main() -> None:
             iterations=result.get("cegar_iterations", 0),
             pairwise_cuts=result.get("lazy_pairwise_cuts", 0),
             triple_cuts=result.get("lazy_triple_area_cuts", 0),
+            squeeze_cuts=result.get("lazy_distance_squeeze_cuts", 0),
             chain_cuts=result.get("lazy_ordered_chain_cuts", 0),
             center_cuts=result.get("lazy_center_interval_cuts", 0),
             rules=result.get("lazy_rectangle_rules", 0),
