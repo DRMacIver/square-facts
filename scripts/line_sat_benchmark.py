@@ -655,6 +655,9 @@ def main() -> None:
                         ),
                         flush=True,
                     )
+                    if result.get("status") == "unsat":
+                        result["refinement_lines_added"] = 0
+                        break
                     if refinement_pass >= args.line_refinement_passes:
                         break
                     added_x, added_y = refinement_line_additions(
