@@ -4541,6 +4541,107 @@ lemma axisAlignedCorner_det_ge_one_of_vertical_gap
     have hyu_le : y * u ≤ v - 1 := by linarith
     nlinarith
 
+/-- Membership in an axis-aligned open unit square, expanded in coordinates. -/
+lemma mem_axisAligned_openUnitSquare_iff
+    {p q : Point} :
+    q ∈ openUnitSquare p 1 0 ↔
+      |q.1 - p.1| < (1 : ℝ) / 2 ∧ |q.2 - p.2| < (1 : ℝ) / 2 := by
+  unfold openUnitSquare
+  norm_num
+
+/--
+Disjoint axis-aligned open unit squares have centers separated by at least one
+unit in one coordinate.
+-/
+lemma axisAligned_openUnitSquare_disjoint_coordinate_sep
+    {p q : Point}
+    (hdisj : Disjoint (openUnitSquare p 1 0) (openUnitSquare q 1 0)) :
+    1 ≤ |q.1 - p.1| ∨ 1 ≤ |q.2 - p.2| := by
+  by_contra hnot
+  have hxlt : |q.1 - p.1| < 1 := by
+    exact lt_of_not_ge (fun hx => hnot (Or.inl hx))
+  have hylt : |q.2 - p.2| < 1 := by
+    exact lt_of_not_ge (fun hy => hnot (Or.inr hy))
+  let m : Point := ((p.1 + q.1) / 2, (p.2 + q.2) / 2)
+  have hm_p : m ∈ openUnitSquare p 1 0 := by
+    rw [mem_axisAligned_openUnitSquare_iff]
+    constructor
+    · have hcoord : m.1 - p.1 = (q.1 - p.1) / 2 := by
+        dsimp [m]
+        ring
+      rw [hcoord, abs_div]
+      norm_num
+      nlinarith
+    · have hcoord : m.2 - p.2 = (q.2 - p.2) / 2 := by
+        dsimp [m]
+        ring
+      rw [hcoord, abs_div]
+      norm_num
+      nlinarith
+  have hm_q : m ∈ openUnitSquare q 1 0 := by
+    rw [mem_axisAligned_openUnitSquare_iff]
+    constructor
+    · have hcoord : m.1 - q.1 = (p.1 - q.1) / 2 := by
+        dsimp [m]
+        ring
+      rw [hcoord, abs_div]
+      norm_num
+      have hxlt' : |p.1 - q.1| < 1 := by
+        simpa [abs_sub_comm] using hxlt
+      nlinarith
+    · have hcoord : m.2 - q.2 = (p.2 - q.2) / 2 := by
+        dsimp [m]
+        ring
+      rw [hcoord, abs_div]
+      norm_num
+      have hylt' : |p.2 - q.2| < 1 := by
+        simpa [abs_sub_comm] using hylt
+      nlinarith
+  exact (Set.disjoint_left.mp hdisj hm_p hm_q)
+
+/--
+In the normalized axis-aligned corner branch, disjointness of the two outside
+axis-aligned unit squares gives the oriented coordinate gap used by the corner
+determinant estimate.
+-/
+lemma axisAlignedCorner_gap_of_disjoint_outside
+    {x y u v : ℝ}
+    (hx : 1 ≤ x) (hv : 1 ≤ v)
+    (hB : x ^ 2 + y ^ 2 < 2)
+    (hC : u ^ 2 + v ^ 2 < 2)
+    (hBC :
+      Disjoint (openUnitSquare ((x, y) : Point) 1 0)
+        (openUnitSquare ((u, v) : Point) 1 0)) :
+    1 ≤ x - u ∨ 1 ≤ v - y := by
+  have hsep :
+      1 ≤ |u - x| ∨ 1 ≤ |v - y| := by
+    simpa using
+      axisAligned_openUnitSquare_disjoint_coordinate_sep
+        (p := ((x, y) : Point)) (q := ((u, v) : Point)) hBC
+  rcases hsep with hxsep | hysep
+  · by_cases hux : 0 ≤ u - x
+    · exfalso
+      have hu_ge : 1 ≤ u - x := by
+        simpa [abs_of_nonneg hux] using hxsep
+      have hu_two : 2 ≤ u := by linarith
+      nlinarith [sq_nonneg (u - 2), sq_nonneg (v - 1)]
+    · have hux_nonpos : u - x ≤ 0 := le_of_not_ge hux
+      have hxgap : 1 ≤ x - u := by
+        rw [abs_of_nonpos hux_nonpos] at hxsep
+        linarith
+      exact Or.inl hxgap
+  · by_cases hvy : 0 ≤ v - y
+    · have hygap : 1 ≤ v - y := by
+        simpa [abs_of_nonneg hvy] using hysep
+      exact Or.inr hygap
+    · exfalso
+      have hvy_nonpos : v - y ≤ 0 := le_of_not_ge hvy
+      have hy_ge : 1 ≤ y - v := by
+        rw [abs_of_nonpos hvy_nonpos] at hysep
+        linarith
+      have hy_two : 2 ≤ y := by linarith
+      nlinarith [sq_nonneg (y - 2), sq_nonneg (x - 1)]
+
 /--
 Axis-aligned extremal corner calculation, packaged as a triangle-area bound.
 
@@ -4570,6 +4671,23 @@ lemma axisAlignedCorner_triangleArea_ge_half
   rw [abs_of_nonneg hdet_nonneg]
   norm_num
   linarith
+
+/--
+Axis-aligned extremal corner branch for actual axis-aligned outside squares.
+-/
+lemma axisAlignedCorner_triangleArea_ge_half_of_disjoint_axisAligned
+    {x y u v : ℝ}
+    (hx : 1 ≤ x) (hv : 1 ≤ v)
+    (hB : x ^ 2 + y ^ 2 < 2)
+    (hC : u ^ 2 + v ^ 2 < 2)
+    (hdot : 0 ≤ x * u + y * v)
+    (hBC :
+      Disjoint (openUnitSquare ((x, y) : Point) 1 0)
+        (openUnitSquare ((u, v) : Point) 1 0)) :
+    (1 : ℝ) / 2 ≤
+      triangleArea ((0, 0) : Point) ((x, y) : Point) ((u, v) : Point) := by
+  exact axisAlignedCorner_triangleArea_ge_half hx hv hB hC hdot
+    (axisAlignedCorner_gap_of_disjoint_outside hx hv hB hC hBC)
 
 /--
 Algebraic upper-bound span step from Corollary
