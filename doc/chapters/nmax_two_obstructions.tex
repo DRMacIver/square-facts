@@ -84,6 +84,18 @@ non-obtuse, then \([ABC]\geq1/2\).  The proof splits the common local-coordinate
 separation into four signed cases.  Some of these only have the correct
 absolute-determinant conclusion: the signed determinant need not be positive,
 while \(\det(B,C)^2\geq1\) still gives the required area bound.
+Lean also checks the corresponding right-square-axis subcase for arbitrary
+outside orientations.  In the right/upper representative case, suppose the
+right square has sign-normalized displayed direction \((c_B,s_B)\), the upper
+center is at least \((1+c_B+s_B)/2\) above the origin, and the two outside
+squares are separated by one of the right square's two displayed axes.  Then
+the same four signed local-coordinate determinant estimates give
+\([ABC]\geq1/2\).  In particular this applies when the right square's displayed
+horizontal half-width is no larger than the upper square's displayed vertical
+half-width, because the upper support condition supplies the required center
+height.  Thus the remaining adjacent-contact proof can be narrowed to the
+complementary half-width/axis choices rather than the whole arbitrary
+right/upper branch.
 This coordinate gap is a sufficient endpoint for the checked determinant
 calculation, not a direct consequence of rotated disjointness.  For example,
 let \(r=\sqrt2/2\), \(a=1/2+r\), \(t=1/4\), take centers

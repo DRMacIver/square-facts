@@ -451,6 +451,11 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_co
 SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_coordinate_gap
 SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_coordinate_gap
 SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_coordinate_gap
+SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_localSep
+SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_firstLocalSep
+SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negSecondLocalSep
+SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negFirstLocalSep
+SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le
 SquareFacts.ElementaryObstructions.axisAlignedCentral_sideSupport_counterexample
 SquareFacts.ElementaryObstructions.adjacentRightAbove_coordinate_gap_counterexample
 SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half_of_disjoint_axisAligned
@@ -703,4 +708,7 @@ reuse.
    separation into its four signed cases, while the other adjacent positions
    are derived by coordinate reflections.  Some of those cases require the
    absolute-determinant form because the signed determinant need not be
-   positive.
+   positive.  It now also checks the arbitrary-orientation right/upper subcase
+   where separation occurs along one of the right square's displayed axes and
+   the right square's displayed half-width is no larger than the upper square's
+   displayed vertical half-width.

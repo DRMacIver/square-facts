@@ -67,12 +67,16 @@ The same-supporting-side coordinate branch is also checked: if two outside
 centers are both beyond the same side, have mutual squared distance at least
 `1`, and the endpoint angles are non-obtuse, then the center-triangle area is
 at least `1 / 2`.  This is also packaged for actual rotated outside squares
-beyond any one of the four supporting sides of a normalized central square.  The
-remaining work is therefore the sliding/replacement argument reducing arbitrary
-rotated adjacent-side contacts to a checked extremal configuration, a reduction
-from arbitrary compact contacts to the checked axis-aligned/common-orientation
-branches, or a direct rotated-contact estimate replacing that argument.  The
-proof of Theorem
+beyond any one of the four supporting sides of a normalized central square.
+For the arbitrary-orientation right/upper adjacent branch, Lean now also checks
+the subcase where separation occurs along one of the right square's displayed
+axes and the right square's displayed half-width is no larger than the upper
+square's displayed vertical half-width.  The remaining work is therefore the
+sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
+to checked extremal configurations, the complementary adjacent-axis and
+half-width choices, a reduction from arbitrary compact contacts to the checked
+axis-aligned/common-orientation branches, or a direct rotated-contact estimate
+replacing that argument.  The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the compact center-area
 branch, with that branch represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
@@ -291,6 +295,24 @@ used for the even wide-strip lower thresholds.
   four signed local-separation branches with the checked same-orientation
   disjointness criterion, completing the same-orientation right/upper adjacent
   subcase without a `c >= 0`, `s >= 0` display-orientation hypothesis.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_localSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_localSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_sq_ge_one_of_rightOrientation_firstLocalSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_firstLocalSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_sq_ge_one_of_rightOrientation_negSecondLocalSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negSecondLocalSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_sq_ge_one_of_rightOrientation_negFirstLocalSep`,
+  and
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negFirstLocalSep`:
+  extend the four right/upper local-separation branches from the
+  same-orientation case to arbitrary outside orientations, provided the
+  separating axes are those of the right square and the upper center is high
+  enough for the right square's displayed half-width.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le`:
+  packages the preceding arbitrary-orientation right-square-axis branches for
+  the case where the right square's displayed half-width is at most the upper
+  square's displayed vertical half-width.  This narrows the remaining
+  adjacent-contact work to the complementary axis and half-width choices.
 - `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_sameOrientation`,
   `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_sameOrientation`,
   and

@@ -6251,6 +6251,271 @@ lemma adjacentRightAbove_triangleArea_ge_half_of_sameOrientation_negFirstLocalSe
       hc0 hs0 hcircle hB_right hC_above hBCsmall hnonobtuse halpha_neg)
 
 /--
+Point-level determinant branch for arbitrary outside orientations when the
+right square supplies the separating displayed axis.
+
+The upper square need not share the right square's orientation.  Instead of
+assuming a common displayed orientation, the explicit height hypothesis says
+that the upper center is at least the right square's displayed half-width past
+the central square's upper supporting line.  This is the positive second local
+coordinate branch.
+-/
+lemma adjacentRightAbove_det_ge_one_of_rightOrientation_localSep
+    {B C : Point} {cB sB : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_height : ((1 : ℝ) + cB + sB) / 2 ≤ C.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hbeta : 1 ≤ -(C.1 - B.1) * sB + (C.2 - B.2) * cB) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  have hx : ((1 : ℝ) + cB + sB) / 2 ≤ B.1 :=
+    center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hBCcoord : (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 ≤ 2 := by
+    have hBCle : sqDistance B C ≤ 2 := le_of_lt hBCsmall
+    simpa [sqDistance] using hBCle
+  have hdotcoord : 0 ≤ B.1 * C.1 + B.2 * C.2 := by
+    simpa [dotAt] using hnonobtuse.1
+  have hleft : B.1 * (C.1 - B.1) + B.2 * (C.2 - B.2) ≤ 0 := by
+    have hBdot : 0 ≤ dotAt B ((0, 0) : Point) C := hnonobtuse.2.1
+    unfold dotAt at hBdot
+    norm_num at hBdot
+    linarith
+  have hright :
+      0 ≤ C.1 * (C.1 - B.1) + C.2 * (C.2 - B.2) := by
+    have hCdot : 0 ≤ dotAt C ((0, 0) : Point) B := hnonobtuse.2.2
+    unfold dotAt at hCdot
+    norm_num at hCdot
+    linarith
+  exact rightUpper_det_ge_one_of_localSep
+    (c := cB) (s := sB) (x := B.1) (y := B.2) (u := C.1) (v := C.2)
+    hcB0 hsB0 hcircleB hx hC_height hBCcoord hdotcoord hleft hright hbeta
+
+/-- Triangle-area form of
+`adjacentRightAbove_det_ge_one_of_rightOrientation_localSep`. -/
+lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_localSep
+    {B C : Point} {cB sB : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_height : ((1 : ℝ) + cB + sB) / 2 ≤ C.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hbeta : 1 ≤ -(C.1 - B.1) * sB + (C.2 - B.2) * cB) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hdet : 1 ≤ B.1 * C.2 - B.2 * C.1 :=
+    adjacentRightAbove_det_ge_one_of_rightOrientation_localSep
+      hcB0 hsB0 hcircleB hB_right hC_height hBCsmall hnonobtuse hbeta
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  have hdet_nonneg : 0 ≤ B.1 * C.2 - B.2 * C.1 := by linarith
+  norm_num
+  rw [abs_of_nonneg hdet_nonneg]
+  linarith
+
+/--
+Arbitrary-orientation right/upper branch with positive first local-coordinate
+separation in the right square's displayed axes.
+-/
+lemma adjacentRightAbove_det_sq_ge_one_of_rightOrientation_firstLocalSep
+    {B C : Point} {cB sB : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_height : ((1 : ℝ) + cB + sB) / 2 ≤ C.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (halpha : 1 ≤ (C.1 - B.1) * cB + (C.2 - B.2) * sB) :
+    1 ≤ (B.1 * C.2 - B.2 * C.1) ^ 2 := by
+  have hx : ((1 : ℝ) + cB + sB) / 2 ≤ B.1 :=
+    center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hBCcoord : (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 ≤ 2 := by
+    have hBCle : sqDistance B C ≤ 2 := le_of_lt hBCsmall
+    simpa [sqDistance] using hBCle
+  have hleft : B.1 * (C.1 - B.1) + B.2 * (C.2 - B.2) ≤ 0 := by
+    have hBdot : 0 ≤ dotAt B ((0, 0) : Point) C := hnonobtuse.2.1
+    unfold dotAt at hBdot
+    norm_num at hBdot
+    linarith
+  have hright :
+      0 ≤ C.1 * (C.1 - B.1) + C.2 * (C.2 - B.2) := by
+    have hCdot : 0 ≤ dotAt C ((0, 0) : Point) B := hnonobtuse.2.2
+    unfold dotAt at hCdot
+    norm_num at hCdot
+    linarith
+  exact rightUpper_det_sq_ge_one_of_firstLocalSep
+    (c := cB) (s := sB) (x := B.1) (y := B.2) (u := C.1) (v := C.2)
+    hcB0 hsB0 hcircleB hx hC_height hBCcoord hleft hright halpha
+
+/-- Triangle-area form of
+`adjacentRightAbove_det_sq_ge_one_of_rightOrientation_firstLocalSep`. -/
+lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_firstLocalSep
+    {B C : Point} {cB sB : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_height : ((1 : ℝ) + cB + sB) / 2 ≤ C.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (halpha : 1 ≤ (C.1 - B.1) * cB + (C.2 - B.2) * sB) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  exact triangleArea_origin_ge_half_of_det_sq_ge_one
+    (adjacentRightAbove_det_sq_ge_one_of_rightOrientation_firstLocalSep
+      hcB0 hsB0 hcircleB hB_right hC_height hBCsmall hnonobtuse halpha)
+
+/--
+Arbitrary-orientation right/upper branch with negative second local-coordinate
+separation in the right square's displayed axes.
+-/
+lemma adjacentRightAbove_det_sq_ge_one_of_rightOrientation_negSecondLocalSep
+    {B C : Point} {cB sB : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_height : ((1 : ℝ) + cB + sB) / 2 ≤ C.2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hbeta_neg : 1 ≤ (C.1 - B.1) * sB - (C.2 - B.2) * cB) :
+    1 ≤ (B.1 * C.2 - B.2 * C.1) ^ 2 := by
+  have hx : ((1 : ℝ) + cB + sB) / 2 ≤ B.1 :=
+    center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hleft : B.1 * (C.1 - B.1) + B.2 * (C.2 - B.2) ≤ 0 := by
+    have hBdot : 0 ≤ dotAt B ((0, 0) : Point) C := hnonobtuse.2.1
+    unfold dotAt at hBdot
+    norm_num at hBdot
+    linarith
+  have hright :
+      0 ≤ C.1 * (C.1 - B.1) + C.2 * (C.2 - B.2) := by
+    have hCdot : 0 ≤ dotAt C ((0, 0) : Point) B := hnonobtuse.2.2
+    unfold dotAt at hCdot
+    norm_num at hCdot
+    linarith
+  exact rightUpper_det_sq_ge_one_of_negSecondLocalSep
+    (c := cB) (s := sB) (x := B.1) (y := B.2) (u := C.1) (v := C.2)
+    hcB0 hsB0 hcircleB hx hC_height hleft hright hbeta_neg
+
+/-- Triangle-area form of
+`adjacentRightAbove_det_sq_ge_one_of_rightOrientation_negSecondLocalSep`. -/
+lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negSecondLocalSep
+    {B C : Point} {cB sB : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_height : ((1 : ℝ) + cB + sB) / 2 ≤ C.2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hbeta_neg : 1 ≤ (C.1 - B.1) * sB - (C.2 - B.2) * cB) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  exact triangleArea_origin_ge_half_of_det_sq_ge_one
+    (adjacentRightAbove_det_sq_ge_one_of_rightOrientation_negSecondLocalSep
+      hcB0 hsB0 hcircleB hB_right hC_height hnonobtuse hbeta_neg)
+
+/--
+Arbitrary-orientation right/upper branch with negative first local-coordinate
+separation in the right square's displayed axes.
+-/
+lemma adjacentRightAbove_det_sq_ge_one_of_rightOrientation_negFirstLocalSep
+    {B C : Point} {cB sB : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_height : ((1 : ℝ) + cB + sB) / 2 ≤ C.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (halpha_neg : 1 ≤ -((C.1 - B.1) * cB + (C.2 - B.2) * sB)) :
+    1 ≤ (B.1 * C.2 - B.2 * C.1) ^ 2 := by
+  have hx : ((1 : ℝ) + cB + sB) / 2 ≤ B.1 :=
+    center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hBCcoord : (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 ≤ 2 := by
+    have hBCle : sqDistance B C ≤ 2 := le_of_lt hBCsmall
+    simpa [sqDistance] using hBCle
+  have hleft : B.1 * (C.1 - B.1) + B.2 * (C.2 - B.2) ≤ 0 := by
+    have hBdot : 0 ≤ dotAt B ((0, 0) : Point) C := hnonobtuse.2.1
+    unfold dotAt at hBdot
+    norm_num at hBdot
+    linarith
+  have hright :
+      0 ≤ C.1 * (C.1 - B.1) + C.2 * (C.2 - B.2) := by
+    have hCdot : 0 ≤ dotAt C ((0, 0) : Point) B := hnonobtuse.2.2
+    unfold dotAt at hCdot
+    norm_num at hCdot
+    linarith
+  exact rightUpper_det_sq_ge_one_of_negFirstLocalSep
+    (c := cB) (s := sB) (x := B.1) (y := B.2) (u := C.1) (v := C.2)
+    hcB0 hsB0 hcircleB hx hC_height hBCcoord hleft hright halpha_neg
+
+/-- Triangle-area form of
+`adjacentRightAbove_det_sq_ge_one_of_rightOrientation_negFirstLocalSep`. -/
+lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negFirstLocalSep
+    {B C : Point} {cB sB : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_height : ((1 : ℝ) + cB + sB) / 2 ≤ C.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (halpha_neg : 1 ≤ -((C.1 - B.1) * cB + (C.2 - B.2) * sB)) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  exact triangleArea_origin_ge_half_of_det_sq_ge_one
+    (adjacentRightAbove_det_sq_ge_one_of_rightOrientation_negFirstLocalSep
+      hcB0 hsB0 hcircleB hB_right hC_height hBCsmall hnonobtuse halpha_neg)
+
+/--
+Right/upper adjacent branch for arbitrary outside orientations when the
+separating axis is one of the right square's displayed axes and that square's
+horizontal half-width is no larger than the upper square's vertical half-width.
+
+This is a checked subcase of the informal corner estimate: the remaining
+contact/sliding proof only has to handle the complementary axis and half-width
+choices.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hwidth : cB + sB ≤ |cC| + |sC|)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hsep :
+      1 ≤ -(C.1 - B.1) * sB + (C.2 - B.2) * cB ∨
+      1 ≤ (C.1 - B.1) * cB + (C.2 - B.2) * sB ∨
+      1 ≤ (C.1 - B.1) * sB - (C.2 - B.2) * cB ∨
+      1 ≤ -((C.1 - B.1) * cB + (C.2 - B.2) * sB)) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hC_abs_height :
+      ((1 : ℝ) + |cC| + |sC|) / 2 ≤ C.2 :=
+    center_secondCoord_ge_half_add_half_abs_sum_of_openUnitSquare_above
+      (q := C) (c := cC) (s := sC) hcircleC hC_above
+  have hC_height : ((1 : ℝ) + cB + sB) / 2 ≤ C.2 := by
+    nlinarith
+  rcases hsep with hbeta | hsep
+  · exact adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_localSep
+      hcB0 hsB0 hcircleB hB_right hC_height hBCsmall hnonobtuse hbeta
+  rcases hsep with halpha | hsep
+  · exact adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_firstLocalSep
+      hcB0 hsB0 hcircleB hB_right hC_height hBCsmall hnonobtuse halpha
+  rcases hsep with hbeta_neg | halpha_neg
+  · exact adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negSecondLocalSep
+      hcB0 hsB0 hcircleB hB_right hC_height hnonobtuse hbeta_neg
+  · exact adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negFirstLocalSep
+      hcB0 hsB0 hcircleB hB_right hC_height hBCsmall hnonobtuse halpha_neg
+
+/--
 Axis-aligned extremal corner calculation used by the restored center-area
 argument.
 
