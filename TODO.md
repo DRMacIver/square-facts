@@ -41,7 +41,7 @@ The same-supporting-side coordinate branch is also checked: if two outside
 centers are both beyond the same side, have mutual squared distance at least
 `1`, and the endpoint angles are non-obtuse, then the center-triangle area is
 at least `1 / 2`.  This is also packaged for actual rotated outside squares
-beyond the same right supporting side of a normalized central square.  The
+beyond any one of the four supporting sides of a normalized central square.  The
 remaining work is the reduction from arbitrary rotated square contacts to these
 checked side/corner configurations.  The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the quoted center-area
@@ -146,15 +146,23 @@ used for the even wide-strip lower thresholds.
   check the normalized opposite-side branch of the restored center-area proof:
   actual rotated outside squares beyond opposite supporting sides have squared
   center distance at least `4`.
-- `SquareFacts.ElementaryObstructions.sameSideRight_triangleArea_ge_half`:
+- `SquareFacts.ElementaryObstructions.sameSideRight_triangleArea_ge_half`,
+  `SquareFacts.ElementaryObstructions.sameSideLeft_triangleArea_ge_half`,
+  `SquareFacts.ElementaryObstructions.sameSideAbove_triangleArea_ge_half`,
+  and
+  `SquareFacts.ElementaryObstructions.sameSideBelow_triangleArea_ge_half`:
   checks the same-supporting-side branch of the restored center-area proof in
-  coordinates: if two centers both lie beyond the same right supporting side,
-  their mutual distance is at least `1`, and the two endpoint angles are
-  non-obtuse, then the center-triangle area is at least `1 / 2`.
-- `SquareFacts.ElementaryObstructions.sameSideRight_triangleArea_ge_half_of_openUnitSquare_right`:
+  coordinates: if two centers both lie beyond the same supporting side, their
+  mutual distance is at least `1`, and the two endpoint angles are non-obtuse,
+  then the center-triangle area is at least `1 / 2`.
+- `SquareFacts.ElementaryObstructions.sameSideRight_triangleArea_ge_half_of_openUnitSquare_right`,
+  `SquareFacts.ElementaryObstructions.sameSideLeft_triangleArea_ge_half_of_openUnitSquare_left`,
+  `SquareFacts.ElementaryObstructions.sameSideAbove_triangleArea_ge_half_of_openUnitSquare_above`,
+  and
+  `SquareFacts.ElementaryObstructions.sameSideBelow_triangleArea_ge_half_of_openUnitSquare_below`:
   packages the same-supporting-side branch for actual rotated outside squares
-  lying beyond the same right supporting side of the normalized central
-  axis-aligned square.
+  lying beyond the same supporting side of the normalized central axis-aligned
+  square.
 - `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_horizontal_gap`
   and `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_vertical_gap`:
   checked the final coordinate calculation in the restored corner proof for

@@ -4765,6 +4765,19 @@ private lemma sameSide_right_det_sq_ge_one
   rw [hD_eq] at hD_ge_L
   exact le_trans hL hD_ge_L
 
+private lemma triangleArea_origin_ge_half_of_det_sq_ge_one
+    {B C : Point}
+    (hdet_sq : 1 ≤ (B.1 * C.2 - B.2 * C.1) ^ 2) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hdet_abs : 1 ≤ |B.1 * C.2 - B.2 * C.1| := by
+    have hsq : (1 : ℝ) ^ 2 ≤ |B.1 * C.2 - B.2 * C.1| ^ 2 := by
+      simpa [sq_abs] using hdet_sq
+    exact (sq_le_sq₀ (by norm_num) (abs_nonneg _)).1 hsq
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  simp only [sub_zero]
+  norm_num
+  linarith
+
 /--
 Same-side branch of the restored center-area proof, in coordinates.
 
@@ -4791,14 +4804,112 @@ lemma sameSideRight_triangleArea_ge_half
       (by
         dsimp [dotAt] at hCdot ⊢
         nlinarith)
-  have hdet_abs : 1 ≤ |B.1 * C.2 - B.2 * C.1| := by
-    have hsq : (1 : ℝ) ^ 2 ≤ |B.1 * C.2 - B.2 * C.1| ^ 2 := by
-      simpa [sq_abs] using hdet_sq
-    exact (sq_le_sq₀ (by norm_num) (abs_nonneg _)).1 hsq
-  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
-  simp only [sub_zero]
-  norm_num
-  linarith
+  exact triangleArea_origin_ge_half_of_det_sq_ge_one hdet_sq
+
+/--
+Same-side coordinate branch for two centers beyond the left supporting side.
+-/
+lemma sameSideLeft_triangleArea_ge_half
+    {B C : Point}
+    (hBx : B.1 ≤ -1) (hCx : C.1 ≤ -1)
+    (hBC : 1 ≤ sqDistance B C)
+    (hBdot : 0 ≤ dotAt B ((0, 0) : Point) C)
+    (hCdot : 0 ≤ dotAt C ((0, 0) : Point) B) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hBCcoord : 1 ≤ (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 := by
+    simpa [sqDistance] using hBC
+  have hBCreflected : 1 ≤ ((-C.1) - (-B.1)) ^ 2 + (C.2 - B.2) ^ 2 := by
+    have hrewrite :
+        ((-C.1) - (-B.1)) ^ 2 + (C.2 - B.2) ^ 2 =
+          (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 := by ring
+    rwa [hrewrite]
+  have hdet_sq_reflected :
+      1 ≤ ((-B.1) * C.2 - B.2 * (-C.1)) ^ 2 :=
+    sameSide_right_det_sq_ge_one
+      (x := -B.1) (y := B.2) (u := -C.1) (v := C.2)
+      (by linarith) (by linarith)
+      hBCreflected
+      (by
+        dsimp [dotAt] at hBdot ⊢
+        nlinarith)
+      (by
+        dsimp [dotAt] at hCdot ⊢
+        nlinarith)
+  have hdet_sq : 1 ≤ (B.1 * C.2 - B.2 * C.1) ^ 2 := by
+    have hrewrite :
+        ((-B.1) * C.2 - B.2 * (-C.1)) ^ 2 =
+          (B.1 * C.2 - B.2 * C.1) ^ 2 := by ring
+    rwa [hrewrite] at hdet_sq_reflected
+  exact triangleArea_origin_ge_half_of_det_sq_ge_one hdet_sq
+
+/--
+Same-side coordinate branch for two centers beyond the upper supporting side.
+-/
+lemma sameSideAbove_triangleArea_ge_half
+    {B C : Point}
+    (hBy : 1 ≤ B.2) (hCy : 1 ≤ C.2)
+    (hBC : 1 ≤ sqDistance B C)
+    (hBdot : 0 ≤ dotAt B ((0, 0) : Point) C)
+    (hCdot : 0 ≤ dotAt C ((0, 0) : Point) B) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hBCcoord : 1 ≤ (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 := by
+    simpa [sqDistance] using hBC
+  have hBCswapped : 1 ≤ (C.2 - B.2) ^ 2 + (C.1 - B.1) ^ 2 := by
+    nlinarith
+  have hdet_sq_swapped :
+      1 ≤ (B.2 * C.1 - B.1 * C.2) ^ 2 :=
+    sameSide_right_det_sq_ge_one
+      (x := B.2) (y := B.1) (u := C.2) (v := C.1)
+      hBy hCy
+      hBCswapped
+      (by
+        dsimp [dotAt] at hBdot ⊢
+        nlinarith)
+      (by
+        dsimp [dotAt] at hCdot ⊢
+        nlinarith)
+  have hdet_sq : 1 ≤ (B.1 * C.2 - B.2 * C.1) ^ 2 := by
+    have hrewrite :
+        (B.2 * C.1 - B.1 * C.2) ^ 2 =
+          (B.1 * C.2 - B.2 * C.1) ^ 2 := by ring
+    rwa [hrewrite] at hdet_sq_swapped
+  exact triangleArea_origin_ge_half_of_det_sq_ge_one hdet_sq
+
+/--
+Same-side coordinate branch for two centers beyond the lower supporting side.
+-/
+lemma sameSideBelow_triangleArea_ge_half
+    {B C : Point}
+    (hBy : B.2 ≤ -1) (hCy : C.2 ≤ -1)
+    (hBC : 1 ≤ sqDistance B C)
+    (hBdot : 0 ≤ dotAt B ((0, 0) : Point) C)
+    (hCdot : 0 ≤ dotAt C ((0, 0) : Point) B) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hBCcoord : 1 ≤ (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 := by
+    simpa [sqDistance] using hBC
+  have hBCtransformed : 1 ≤ ((-C.2) - (-B.2)) ^ 2 + (C.1 - B.1) ^ 2 := by
+    have hrewrite :
+        ((-C.2) - (-B.2)) ^ 2 + (C.1 - B.1) ^ 2 =
+          (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 := by ring
+    rwa [hrewrite]
+  have hdet_sq_transformed :
+      1 ≤ ((-B.2) * C.1 - B.1 * (-C.2)) ^ 2 :=
+    sameSide_right_det_sq_ge_one
+      (x := -B.2) (y := B.1) (u := -C.2) (v := C.1)
+      (by linarith) (by linarith)
+      hBCtransformed
+      (by
+        dsimp [dotAt] at hBdot ⊢
+        nlinarith)
+      (by
+        dsimp [dotAt] at hCdot ⊢
+        nlinarith)
+  have hdet_sq : 1 ≤ (B.1 * C.2 - B.2 * C.1) ^ 2 := by
+    have hrewrite :
+        ((-B.2) * C.1 - B.1 * (-C.2)) ^ 2 =
+          (B.1 * C.2 - B.2 * C.1) ^ 2 := by ring
+    rwa [hrewrite] at hdet_sq_transformed
+  exact triangleArea_origin_ge_half_of_det_sq_ge_one hdet_sq
 
 /--
 Same-side branch for actual rotated outside squares, normalized so the central
@@ -4826,6 +4937,87 @@ lemma sameSideRight_triangleArea_ge_half_of_openUnitSquare_right
     simpa [sqDistance] using
       center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleB hcircleC hBC
   exact sameSideRight_triangleArea_ge_half hBx hCx hBCge
+    hnonobtuse.2.1 hnonobtuse.2.2
+
+/--
+Same-side branch for actual rotated outside squares beyond the left supporting
+side of the normalized central square.
+-/
+lemma sameSideLeft_triangleArea_ge_half_of_openUnitSquare_left
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_left :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → z.1 ≤ -(1 : ℝ) / 2)
+    (hC_left :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.1 ≤ -(1 : ℝ) / 2)
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC))
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hBx : B.1 ≤ -1 :=
+    center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
+      (q := B) (c := cB) (s := sB) hcircleB hB_left
+  have hCx : C.1 ≤ -1 :=
+    center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_left
+  have hBCge : 1 ≤ sqDistance B C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleB hcircleC hBC
+  exact sameSideLeft_triangleArea_ge_half hBx hCx hBCge
+    hnonobtuse.2.1 hnonobtuse.2.2
+
+/--
+Same-side branch for actual rotated outside squares beyond the upper
+supporting side of the normalized central square.
+-/
+lemma sameSideAbove_triangleArea_ge_half_of_openUnitSquare_above
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_above :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.2)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC))
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hBy : 1 ≤ B.2 :=
+    center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
+      (q := B) (c := cB) (s := sB) hcircleB hB_above
+  have hCy : 1 ≤ C.2 :=
+    center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_above
+  have hBCge : 1 ≤ sqDistance B C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleB hcircleC hBC
+  exact sameSideAbove_triangleArea_ge_half hBy hCy hBCge
+    hnonobtuse.2.1 hnonobtuse.2.2
+
+/--
+Same-side branch for actual rotated outside squares beyond the lower
+supporting side of the normalized central square.
+-/
+lemma sameSideBelow_triangleArea_ge_half_of_openUnitSquare_below
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_below :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → z.2 ≤ -(1 : ℝ) / 2)
+    (hC_below :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.2 ≤ -(1 : ℝ) / 2)
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC))
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hBy : B.2 ≤ -1 :=
+    center_secondCoord_le_neg_one_of_openUnitSquare_below_of_axisAligned
+      (q := B) (c := cB) (s := sB) hcircleB hB_below
+  have hCy : C.2 ≤ -1 :=
+    center_secondCoord_le_neg_one_of_openUnitSquare_below_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_below
+  have hBCge : 1 ≤ sqDistance B C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleB hcircleC hBC
+  exact sameSideBelow_triangleArea_ge_half hBy hCy hBCge
     hnonobtuse.2.1 hnonobtuse.2.2
 
 /--
