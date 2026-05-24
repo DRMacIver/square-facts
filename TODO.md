@@ -162,6 +162,12 @@ used for the even wide-strip lower thresholds.
   `(c + s) / 2` past the supporting line.  These are sharp after sign
   normalization and are intended for the remaining compact adjacent-contact
   branch.
+- `SquareFacts.ElementaryObstructions.center_firstCoord_ge_half_add_half_abs_sum_of_openUnitSquare_right`
+  and
+  `SquareFacts.ElementaryObstructions.center_secondCoord_ge_half_add_half_abs_sum_of_openUnitSquare_above`:
+  check the orientation-invariant form of the previous support bounds, with
+  horizontal or vertical half-width `(|c| + |s|) / 2`.  These remove the
+  displayed-sign artefact from the remaining adjacent-contact branch.
 - `SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides`
   and
   `SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides`:

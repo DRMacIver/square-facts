@@ -4756,6 +4756,80 @@ lemma center_secondCoord_ge_half_add_half_sum_of_openUnitSquare_above
   have hz_above : (1 : ℝ) / 2 ≤ z.2 := habove hz_mem
   linarith
 
+/--
+Choose an equivalent displayed orientation of the same open square whose two
+displayed direction coordinates are nonnegative.  This removes sign artefacts
+from support estimates while preserving the underlying square.
+-/
+private lemma exists_nonneg_orientation_openUnitSquare_eq
+    (p : Point) (c s : ℝ)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    ∃ c' s' : ℝ,
+      0 ≤ c' ∧ 0 ≤ s' ∧ c' ^ 2 + s' ^ 2 = 1 ∧
+        c' + s' = |c| + |s| ∧
+        openUnitSquare p c' s' = openUnitSquare p c s := by
+  by_cases hc0 : 0 ≤ c
+  · by_cases hs0 : 0 ≤ s
+    · refine ⟨c, s, hc0, hs0, hcircle, ?_, rfl⟩
+      rw [abs_of_nonneg hc0, abs_of_nonneg hs0]
+    · have hs_nonpos : s ≤ 0 := le_of_not_ge hs0
+      refine ⟨-s, c, by linarith, hc0, ?_, ?_, openUnitSquare_quarterTurn p c s⟩
+      · nlinarith [hcircle]
+      · rw [abs_of_nonneg hc0, abs_of_nonpos hs_nonpos]
+        ring
+  · have hc_nonpos : c ≤ 0 := le_of_not_ge hc0
+    by_cases hs0 : 0 ≤ s
+    · refine ⟨s, -c, hs0, by linarith, ?_, ?_, openUnitSquare_quarterTurn' p c s⟩
+      · nlinarith [hcircle]
+      · rw [abs_of_nonpos hc_nonpos, abs_of_nonneg hs0]
+        ring
+    · have hs_nonpos : s ≤ 0 := le_of_not_ge hs0
+      refine ⟨-c, -s, by linarith, by linarith, ?_, ?_, openUnitSquare_neg_neg p c s⟩
+      · nlinarith [hcircle]
+      · rw [abs_of_nonpos hc_nonpos, abs_of_nonpos hs_nonpos]
+
+/--
+Orientation-invariant right-support bound.
+
+If every point of a rotated open unit square lies to the right of `x = 1 / 2`,
+then the center is at least the horizontal half-width
+`(|c| + |s|) / 2` past that line.
+-/
+lemma center_firstCoord_ge_half_add_half_abs_sum_of_openUnitSquare_right
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hright : ∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.1) :
+    ((1 : ℝ) + |c| + |s|) / 2 ≤ q.1 := by
+  obtain ⟨c', s', _hc'0, _hs'0, hcircle', hsum, heq⟩ :=
+    exists_nonneg_orientation_openUnitSquare_eq q c s hcircle
+  have hright' :
+      ∀ {z : Point}, z ∈ openUnitSquare q c' s' → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    exact hright (by simpa [heq] using hz)
+  have hbound :=
+    center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right
+      (q := q) (c := c') (s := s') hcircle' hright'
+  nlinarith
+
+/--
+Orientation-invariant upper-support bound.
+-/
+lemma center_secondCoord_ge_half_add_half_abs_sum_of_openUnitSquare_above
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (habove : ∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.2) :
+    ((1 : ℝ) + |c| + |s|) / 2 ≤ q.2 := by
+  obtain ⟨c', s', _hc'0, _hs'0, hcircle', hsum, heq⟩ :=
+    exists_nonneg_orientation_openUnitSquare_eq q c s hcircle
+  have habove' :
+      ∀ {z : Point}, z ∈ openUnitSquare q c' s' → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    exact habove (by simpa [heq] using hz)
+  have hbound :=
+    center_secondCoord_ge_half_add_half_sum_of_openUnitSquare_above
+      (q := q) (c := c') (s := s') hcircle' habove'
+  nlinarith
+
 lemma sqDistance_ge_four_of_firstCoord_opposite
     {B C : Point}
     (hB : 1 ≤ B.1) (hC : C.1 ≤ -1) :
