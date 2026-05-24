@@ -82,6 +82,16 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--cardinality-encoding",
         "kmtotalizer",
     ),
+    "promoted-kmtotalizer-expanded-pairwise-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+    ),
     "promoted-cardnet-lazy": (
         "--pairwise-mode",
         "lazy",
