@@ -33,14 +33,17 @@ equivalent to the full quoted center-area lemma using the checked metric branch.
 The normalized axis-aligned compact branch is now checked: disjointness from the
 central axis-aligned square classifies each outside square by supporting side,
 and the same-side, opposite-side, and adjacent-side theorems cover every pair of
-side choices.  The final axis-aligned extremal corner determinant calculation
-for that branch is checked in horizontal- and vertical-gap forms and is packaged
-as a `triangleArea >= 1/2` bound.  For arbitrarily rotated outside squares
-already known to lie beyond adjacent sides of a normalized central square, Lean
-checks that these coordinate bounds plus the corresponding explicit corner
-coordinate gap imply the same area bound.  For actual axis-aligned outside
-squares, Lean also checks that their disjointness gives the right/upper
-coordinate gap.  Lean also checks a
+side choices.  The normalized common-orientation compact branch is also checked:
+shared local coordinates transport the three common-orientation squares to the
+axis-aligned branch while preserving disjointness, squared distances,
+non-obtuseness, and center-triangle area.  The final axis-aligned extremal
+corner determinant calculation for that branch is checked in horizontal- and
+vertical-gap forms and is packaged as a `triangleArea >= 1/2` bound.  For
+arbitrarily rotated outside squares already known to lie beyond adjacent sides
+of a normalized central square, Lean checks that these coordinate bounds plus
+the corresponding explicit corner coordinate gap imply the same area bound.
+For actual axis-aligned outside squares, Lean also checks that their
+disjointness gives the right/upper coordinate gap.  Lean also checks a
 concrete counterexample showing that this coordinate gap is not a direct
 consequence of rotated adjacent-side disjointness: a pair of \(45\)-degree
 outside squares with centers `(1/2 + sqrt 2 / 2, 1/4)` and
@@ -324,6 +327,10 @@ used for the even wide-strip lower thresholds.
   square into right/left/above/below supporting-side cases, then combine the
   checked same-side, opposite-side, and same-orientation adjacent branches to
   prove the normalized axis-aligned compact center-area branch.
+- `SquareFacts.ElementaryObstructions.sameOrientationCompactBranch_origin`:
+  uses the shared orientation coordinates to reduce the normalized
+  common-orientation compact center-area branch to the checked axis-aligned
+  compact branch.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea`:
   checked reduction of Theorem `thm:three-square-thin` to the compact
   center-area branch.

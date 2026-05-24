@@ -670,8 +670,10 @@ reuse.
    height/full bounding-box span calculation, and the arbitrary-orientation
    compact branch of the quoted center-area lemma remain TeX-only.  The
    normalized axis-aligned compact center-area branch is now checked by
-   classifying the two outside squares into supporting-side cases.  For the
-   center-area lemma, the
+   classifying the two outside squares into supporting-side cases, and the
+   normalized common-orientation compact branch is checked by transporting it to
+   that axis-aligned branch in shared local coordinates.  For the center-area
+   lemma, the
    adjacent-side coordinate gap currently used by the checked extremal branch
    is only a sufficient endpoint of the intended sliding/replacement argument;
    Lean now checks a concrete counterexample showing it is not a direct
