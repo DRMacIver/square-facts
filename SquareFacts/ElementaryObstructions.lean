@@ -7564,7 +7564,10 @@ lemma adjacentRightAbove_det_ge_one_of_northeast_unitSeparator
       dsimp [X, Y]
       ring
     rw [hdet_expr]
-    nlinarith
+    have hsum :
+        ((1 + cC + sC) / 2) * X + ((1 + cB + sB) / 2) * Y
+          ≤ C.2 * X + B.1 * Y := add_le_add hvpart hxpart
+    exact sub_le_sub_right hsum (X * Y)
   linarith
 
 /--
@@ -7637,7 +7640,10 @@ lemma adjacentRightAbove_det_ge_one_of_southwest_unitSeparator
       dsimp [X, Y]
       ring
     rw [hdet_expr]
-    nlinarith
+    have hsum :
+        ((1 + cC + sC) / 2) * X + ((1 + cB + sB) / 2) * Y
+          ≤ C.2 * X + B.1 * Y := add_le_add hvpart hxpart
+    exact sub_le_sub_right hsum (X * Y)
   linarith
 
 /--
@@ -7718,7 +7724,106 @@ lemma adjacentRightAbove_det_ge_one_of_northwest_weighted_unit_sum
       dsimp [X, Y]
       ring
     rw [hdet_expr]
+    have hsum : K * X + H * Y ≤ C.2 * X + B.1 * Y := add_le_add hvpart hxpart
+    exact sub_le_sub_right hsum (X * Y)
+  linarith
+
+/--
+Sharp northwest threshold criterion for the compact right/upper adjacent
+branch.
+
+This is the point-level form of
+`cornerSupport_det_ge_one_of_weighted_quadratic_threshold`.  The parameter `S`
+is the amount of projected support supplied in a northwest direction.  If `S`
+lies above the exact quadratic threshold determined by the corner coefficients
+and the actual center displacement projects at least `S`, then determinant
+failure is impossible.
+-/
+lemma adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold
+    {B C : Point} {cB sB cC sC a b S : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (ha0 : a ≤ 0) (hb0 : 0 ≤ b)
+    (hsep : S ≤ a * (C.1 - B.1) + b * (C.2 - B.2))
+    (hthreshold_nonneg :
+      0 ≤
+        (-a) * (((1 : ℝ) + cB + sB) / 2)
+          + b * (((1 : ℝ) + cC + sC) / 2) - S)
+    (hthreshold_sq :
+      ((-a) * (((1 : ℝ) + cB + sB) / 2)
+          + b * (((1 : ℝ) + cC + sC) / 2) - S) ^ 2
+        ≤
+          4 * (-a) * b *
+            ((((1 : ℝ) + cB + sB) / 2) * (((1 : ℝ) + cC + sC) / 2) - 1)) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  by_contra hnot
+  have hdet : B.1 * C.2 - B.2 * C.1 < 1 := lt_of_not_ge hnot
+  have hsigns :=
+    adjacentRightAbove_det_lt_one_forces_delta_signs
+      hcircleB hcircleC hB_right hC_above hBsmall hCsmall hdot hdet
+  set X : ℝ := B.1 - C.1
+  set Y : ℝ := C.2 - B.2
+  let H : ℝ := ((1 : ℝ) + cB + sB) / 2
+  let K : ℝ := ((1 : ℝ) + cC + sC) / 2
+  have hX : 0 ≤ X := by dsimp [X]; linarith
+  have hY : 0 ≤ Y := by dsimp [Y]; linarith
+  have hdXY : X ^ 2 + Y ^ 2 ≤ 2 := by
+    have hBCle : sqDistance B C ≤ 2 := le_of_lt hBCsmall
+    have hBCcoord : (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 ≤ 2 := by
+      simpa [sqDistance] using hBCle
+    have hsq_eq : (B.1 - C.1) ^ 2 = (C.1 - B.1) ^ 2 := by ring
+    dsimp [X, Y]
     nlinarith
+  have hHge_one : 1 ≤ H := by
+    simpa [H] using half_add_half_sum_ge_one_of_nonneg_circle hcB0 hsB0 hcircleB
+  have hKge_one : 1 ≤ K := by
+    simpa [K] using half_add_half_sum_ge_one_of_nonneg_circle hcC0 hsC0 hcircleC
+  have hunit' : (-a) ^ 2 + b ^ 2 = 1 := by nlinarith
+  have hsepXY : S ≤ (-a) * X + b * Y := by
+    dsimp [X, Y]
+    convert hsep using 1
+    ring
+  have hthreshold_nonneg' : 0 ≤ (-a) * H + b * K - S := by
+    simpa [H, K] using hthreshold_nonneg
+  have hthreshold_sq' :
+      ((-a) * H + b * K - S) ^ 2 ≤ 4 * (-a) * b * (H * K - 1) := by
+    simpa [H, K] using hthreshold_sq
+  have hcorner :
+      1 ≤ K * X + H * Y - X * Y :=
+    cornerSupport_det_ge_one_of_weighted_quadratic_threshold
+      (α := -a) (β := b) (H := H) (K := K) (S := S) (X := X) (Y := Y)
+      (by linarith) hb0 hunit' hHge_one hKge_one hX hY hsepXY
+      hthreshold_nonneg' hthreshold_sq' hdXY
+  have hx : H ≤ B.1 := by
+    simpa [H] using
+      center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right
+        (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hv : K ≤ C.2 := by
+    simpa [K] using
+      center_secondCoord_ge_half_add_half_sum_of_openUnitSquare_above
+        (q := C) (c := cC) (s := sC) hcircleC hC_above
+  have hcorner_le_det :
+      K * X + H * Y - X * Y ≤ B.1 * C.2 - B.2 * C.1 := by
+    have hxpart : H * Y ≤ B.1 * Y := mul_le_mul_of_nonneg_right hx hY
+    have hvpart : K * X ≤ C.2 * X := mul_le_mul_of_nonneg_right hv hX
+    have hdet_expr :
+        B.1 * C.2 - B.2 * C.1 = C.2 * X + B.1 * Y - X * Y := by
+      dsimp [X, Y]
+      ring
+    rw [hdet_expr]
+    have hsum : K * X + H * Y ≤ C.2 * X + B.1 * Y := add_le_add hvpart hxpart
+    exact sub_le_sub_right hsum (X * Y)
   linarith
 
 /--

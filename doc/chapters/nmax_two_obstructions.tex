@@ -133,6 +133,15 @@ determinant-failure separator supplied by disjointness must point northwest.
 Lean also isolates the corresponding northwest endpoint: if such a northwest
 unit direction sees the up-left center displacement at least as far as it sees
 the corner vector \((-1,1)\), then the determinant is already at least \(1\).
+It further sharpens this endpoint to the exact quadratic threshold obtained
+from the determinant sublevel hyperbola
+\[
+  (H-X)(K-Y)=HK-1,
+\]
+where \(H\) and \(K\) are the right and upper side-support coefficients and
+\((X,Y)\) is the up-left displacement.  Thus the remaining northwest task is
+now the square-support calculation showing that the actual projected support
+sum meets this quadratic threshold, or a direct substitute for that calculation.
 Lean also applies the earlier not-southeast observation to the natural finite-axis
 relative-separation threshold: if either outside square's southeast-oriented
 displayed second normal supplies the separating axis, then the determinant is

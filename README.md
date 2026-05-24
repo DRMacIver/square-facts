@@ -464,6 +464,7 @@ SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_ge_half_of_unitDir
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_sum_ge_one_of_unitDirection
 SquareFacts.ElementaryObstructions.one_le_x_add_y_sub_mul_of_weighted_unit_sum
 SquareFacts.ElementaryObstructions.weighted_unit_sum_cornerSupport_det_ge_one
+SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_quadratic_threshold
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_negSecondAxis_self
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_negSecondAxis_other
 SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_not_southeast_of_det_lt_one
@@ -471,6 +472,7 @@ SquareFacts.ElementaryObstructions.exists_unitSeparator_not_southeast_of_adjacen
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northeast_unitSeparator
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_southwest_unitSeparator
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_weighted_unit_sum
+SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold
 SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_northwest_of_det_lt_one
 SquareFacts.ElementaryObstructions.exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep
@@ -790,7 +792,11 @@ reuse.
    disjointness as an existential northwest-separator theorem.  Lean also
    isolates the corresponding northwest endpoint: if such a northwest unit
    direction sees the up-left center displacement at least as far as it sees the
-   corner vector `(-1, 1)`, then the determinant is already at least `1`.  The
+   corner vector `(-1, 1)`, then the determinant is already at least `1`.  This
+   has now been sharpened to the exact quadratic threshold obtained from the
+   determinant sublevel hyperbola
+   `(H - X) * (K - Y) = H * K - 1`, again packaged at point level for the
+   right/upper branch.  The
    finite-axis results use this to discharge the natural subcase where either outside
    square's southeast-oriented displayed second normal supplies the separator: in
    that case the determinant is already at least `1`.  The missing direction
