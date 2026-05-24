@@ -366,6 +366,21 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
     assert isinstance(case, dict)
     suggestions = result.get("refinement_suggestions") or []
     first_suggestion = suggestions[0] if isinstance(suggestions, list) and suggestions else {}
+    iterations = int(result.get("cegar_iterations", 0) or 0)
+    elapsed_seconds = float(result.get("elapsed_seconds", 0.0))
+    rectangle_scan_seconds = float(result.get("cegar_rectangle_scan_seconds", 0.0))
+    total_rectangle_checks = int(result.get("total_rectangle_checks", 0) or 0)
+    lazy_rectangle_cuts = int(result.get("lazy_rectangle_cuts", 0) or 0)
+    lazy_pairwise_cuts = int(result.get("lazy_pairwise_cuts", 0) or 0)
+
+    def per_iteration(value: int | float) -> str:
+        return f"{value / iterations:.6f}" if iterations else ""
+
+    def rectangle_scan_us_per_check() -> str:
+        if total_rectangle_checks <= 0:
+            return ""
+        return f"{1_000_000 * rectangle_scan_seconds / total_rectangle_checks:.6f}"
+
     return {
         "variant": result.get("variant", ""),
         "solver": result.get("solver", ""),
@@ -376,6 +391,7 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "refinement_line_selection": result.get("refinement_line_selection", ""),
         "status": result.get("status", ""),
         "elapsed_seconds": f"{float(result.get('elapsed_seconds', 0.0)):.6f}",
+        "elapsed_seconds_per_iteration": per_iteration(elapsed_seconds),
         "solve_seconds": f"{float(result.get('cegar_solve_seconds', 0.0)):.6f}",
         "model_decode_seconds": (
             f"{float(result.get('cegar_model_decode_seconds', 0.0)):.6f}"
@@ -392,6 +408,7 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "rectangle_cut_seconds": (
             f"{float(result.get('cegar_rectangle_cut_seconds', 0.0)):.6f}"
         ),
+        "rectangle_scan_us_per_check": rectangle_scan_us_per_check(),
         "iterations": result.get("cegar_iterations", ""),
         "break_vertical_reflection": result.get("break_vertical_reflection", ""),
         "upfront_axis_strip_frontier": result.get(
@@ -430,11 +447,16 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "initial_clauses": result.get("initial_clauses", ""),
         "pairwise_clauses": result.get("pairwise_clauses", ""),
         "lazy_pairwise_cuts": result.get("lazy_pairwise_cuts", ""),
+        "lazy_pairwise_cuts_per_iteration": per_iteration(lazy_pairwise_cuts),
         "total_pairwise_violations": result.get("total_pairwise_violations", ""),
         "rectangle_rules": result.get("lazy_rectangle_rules", ""),
         "total_rectangle_violations": result.get("total_rectangle_violations", ""),
         "total_rectangle_checks": result.get("total_rectangle_checks", ""),
+        "total_rectangle_checks_per_iteration": per_iteration(
+            total_rectangle_checks
+        ),
         "rectangle_cuts": result.get("lazy_rectangle_cuts", ""),
+        "rectangle_cuts_per_iteration": per_iteration(lazy_rectangle_cuts),
         "rectangle_truncated": result.get("lazy_rectangle_exact_truncated", ""),
         "cardinality_promotions": result.get(
             "lazy_rectangle_cardinality_promotions",
