@@ -88,6 +88,9 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.triangleArea_le_rectangle`: formal
   determinant-area version of Lemma `lem:triangle-rectangle` from
   `doc/chapters/nmax_two_obstructions.tex`.
+- `SquareFacts.ElementaryObstructions.twiceTriangleArea_eq_two_mul_triangleArea`:
+  checked the conversion between the determinant twice-area normalization and
+  the ordinary triangle area used in the prose proofs.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea`:
   checked reduction of Theorem `thm:three-square-thin` to the quoted
   center-area input.
@@ -176,6 +179,13 @@ used for the even wide-strip lower thresholds.
   offset of a middle center relative to an endpoint line, and proved that the
   foot parameter lies between the endpoints when the two endpoint dot products
   are nonnegative.
+- `SquareFacts.ElementaryObstructions.signedTwiceTriangleArea_eq_mul_signedLineOffset`,
+  `SquareFacts.ElementaryObstructions.twiceTriangleArea_eq_mul_abs_signedLineOffset`,
+  and
+  `SquareFacts.ElementaryObstructions.abs_signedLineOffset_lt_of_twiceTriangleArea_lt_mul`:
+  checked the determinant form of the TeX relation `r = 2*Delta/c`, converting
+  strict twice-area bounds into strict signed-offset bounds for the middle
+  square.
 - `SquareFacts.ElementaryObstructions.lineInterval_length_le_endpoint_distance_of_disjoint_half_chords`:
   checked the abstract one-dimensional interval-separation step used at the end
   of the small-area and offset chord three-square obstructions.
@@ -214,6 +224,13 @@ used for the even wide-strip lower thresholds.
   derive the line-coordinate foot identity and between-endpoints hypotheses
   from the explicit unit endpoint direction and the two nonnegative endpoint
   dot products, leaving only disjointness and the signed offset bound.
+- `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDotsAndArea`,
+  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDotsAndArea`,
+  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDotsAndTriangleArea`,
+  and
+  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDotsAndTriangleArea`:
+  feed the area-to-offset bridge into the endpoint-distance conclusions, in
+  both determinant twice-area and ordinary triangle-area forms.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -516,13 +533,15 @@ used for the even wide-strip lower thresholds.
    variable-length foot-containing parameter interval.  Square symmetries now
    remove the ordered local-orientation hypothesis in both endpoint-distance
    conclusions, and the explicit line-coordinate foot identity and
-   between-endpoints condition are derived from endpoint dot products.  The
-   endpoint half-chord parameter intervals,
+   between-endpoints condition are derived from endpoint dot products.  Strict
+   area bounds are also converted into the signed-offset hypotheses through
+   the determinant form of `r = 2*Delta/c`.  The endpoint half-chord parameter
+   intervals,
    parameter-disjointness bridge, abstract real-line interval-separation step,
    composed endpoint-distance framework, and generic endpoint-parameter bridge
    for a transported chord interval containing the foot are also checked; the
    next chord target is the theorem-level triangle/rectangle assembly that
-   supplies the signed offset bounds and endpoint dot-product hypotheses.
+   supplies the area and endpoint dot-product hypotheses.
    The diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree
