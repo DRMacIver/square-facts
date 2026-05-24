@@ -101,12 +101,15 @@ checks sharper statements: if the separation along the chosen square's displayed
 axis reaches that same square's support threshold, the area bound follows
 without any comparison between the two displayed half-widths; these four cases
 are also packaged as a single disjunctive support-threshold statement for either
-choice of separating square.  The positive first-, negative second-, and
-negative first-coordinate branches use the absolute-determinant form, as in the
-corresponding same-orientation calculations.  Thus no signed branch remains
-under the support-threshold hypotheses; the remaining adjacent-contact proof
-must justify that arbitrary rotated contacts reduce to one of these checked
-support-threshold packages or half-width-ordered configurations, or replace that
+choice of separating square.  Lean also checks the bridge from the natural
+relative-orientation projection threshold to these packages when that projected
+half-width dominates the chosen square's central support half-width.  The
+positive first-, negative second-, and negative first-coordinate branches use
+the absolute-determinant form, as in the corresponding same-orientation
+calculations.  Thus no signed branch remains under the support-threshold
+hypotheses; the remaining adjacent-contact proof must justify that arbitrary
+rotated contacts reduce to one of these checked relative-projection,
+support-threshold, or half-width-ordered configurations, or replace that
 reduction by a direct rotated-contact estimate.
 This coordinate gap is a sufficient endpoint for the checked determinant
 calculation, not a direct consequence of rotated disjointness.  For example,

@@ -7413,6 +7413,77 @@ lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongSep
       hcB0 hsB0 hcircleB hcircleC hB_right hC_above hBCsmall hnonobtuse halpha_neg
 
 /--
+Right-square-axis branch at the natural relative-orientation projection
+threshold.
+
+If a future separating-axis argument supplies separation along one of the right
+square's displayed axes by the sum of half-widths in that axis, then this lemma
+bridges it to the support-threshold package whenever that projected half-width
+dominates the right square's own central support half-width.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hwidth :
+      cB + sB ≤ |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|)
+    (hsep :
+      ((1 : ℝ) + |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|) / 2 ≤
+          |-(C.1 - B.1) * sB + (C.2 - B.2) * cB| ∨
+      ((1 : ℝ) + |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|) / 2 ≤
+          |(C.1 - B.1) * cB + (C.2 - B.2) * sB|) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let H : ℝ := ((1 : ℝ) + cB + sB) / 2
+  let Hrel : ℝ :=
+    ((1 : ℝ) + |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|) / 2
+  have hH_le_Hrel : H ≤ Hrel := by
+    dsimp [H, Hrel]
+    nlinarith
+  have hstrong :
+      H ≤ -(C.1 - B.1) * sB + (C.2 - B.2) * cB ∨
+      H ≤ (C.1 - B.1) * cB + (C.2 - B.2) * sB ∨
+      H ≤ (C.1 - B.1) * sB - (C.2 - B.2) * cB ∨
+      H ≤ -((C.1 - B.1) * cB + (C.2 - B.2) * sB) := by
+    rcases hsep with hbeta_abs | halpha_abs
+    · by_cases hbeta_nonneg :
+          0 ≤ -(C.1 - B.1) * sB + (C.2 - B.2) * cB
+      · exact Or.inl (by
+          rw [abs_of_nonneg hbeta_nonneg] at hbeta_abs
+          exact le_trans hH_le_Hrel hbeta_abs)
+      · have hbeta_neg :
+            -(C.1 - B.1) * sB + (C.2 - B.2) * cB < 0 :=
+          lt_of_not_ge hbeta_nonneg
+        exact Or.inr (Or.inr (Or.inl (by
+          rw [abs_of_neg hbeta_neg] at hbeta_abs
+          have hneg :
+              - (-(C.1 - B.1) * sB + (C.2 - B.2) * cB) =
+                (C.1 - B.1) * sB - (C.2 - B.2) * cB := by ring
+          rw [hneg] at hbeta_abs
+          exact le_trans hH_le_Hrel hbeta_abs)))
+    · by_cases halpha_nonneg :
+          0 ≤ (C.1 - B.1) * cB + (C.2 - B.2) * sB
+      · exact Or.inr (Or.inl (by
+          rw [abs_of_nonneg halpha_nonneg] at halpha_abs
+          exact le_trans hH_le_Hrel halpha_abs))
+      · have halpha_neg :
+            (C.1 - B.1) * cB + (C.2 - B.2) * sB < 0 :=
+          lt_of_not_ge halpha_nonneg
+        exact Or.inr (Or.inr (Or.inr (by
+          rw [abs_of_neg halpha_neg] at halpha_abs
+          exact le_trans hH_le_Hrel halpha_abs)))
+  exact adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongSep
+    (B := B) (C := C) (cB := cB) (sB := sB) (cC := cC) (sC := sC)
+    hcB0 hsB0 hcircleB hcircleC hB_right hC_above hBCsmall hnonobtuse
+    (by simpa [H] using hstrong)
+
+/--
 Arbitrary-orientation right/upper branch with negative first local-coordinate
 separation in the right square's displayed axes.
 -/
@@ -7897,6 +7968,75 @@ lemma adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongSep
       hcC0 hsC0 hcircleB hcircleC hB_right hC_above hnonobtuse hsep
   · exact adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongNegFirstLocalSep
       hcC0 hsC0 hcircleB hcircleC hB_right hC_above hBCsmall hnonobtuse hsep
+
+/--
+Upper-square-axis branch at the natural relative-orientation projection
+threshold.
+
+This is the coordinate-transposed analogue of
+`adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeSep`.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_relativeSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hwidth :
+      cC + sC ≤ |cB * cC + sB * sC| + |-(cB * sC) + sB * cC|)
+    (hsep :
+      ((1 : ℝ) + |cB * cC + sB * sC| + |-(cB * sC) + sB * cC|) / 2 ≤
+          |(B.1 - C.1) * sC - (B.2 - C.2) * cC| ∨
+      ((1 : ℝ) + |cB * cC + sB * sC| + |-(cB * sC) + sB * cC|) / 2 ≤
+          |(B.1 - C.1) * cC + (B.2 - C.2) * sC|) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let H : ℝ := ((1 : ℝ) + cC + sC) / 2
+  let Hrel : ℝ :=
+    ((1 : ℝ) + |cB * cC + sB * sC| + |-(cB * sC) + sB * cC|) / 2
+  have hH_le_Hrel : H ≤ Hrel := by
+    dsimp [H, Hrel]
+    nlinarith
+  have hstrong :
+      H ≤ (B.1 - C.1) * sC - (B.2 - C.2) * cC ∨
+      H ≤ (B.1 - C.1) * cC + (B.2 - C.2) * sC ∨
+      H ≤ -((B.1 - C.1) * sC) + (B.2 - C.2) * cC ∨
+      H ≤ -((B.1 - C.1) * cC + (B.2 - C.2) * sC) := by
+    rcases hsep with hbeta_abs | halpha_abs
+    · by_cases hbeta_nonneg :
+          0 ≤ (B.1 - C.1) * sC - (B.2 - C.2) * cC
+      · exact Or.inl (by
+          rw [abs_of_nonneg hbeta_nonneg] at hbeta_abs
+          exact le_trans hH_le_Hrel hbeta_abs)
+      · have hbeta_neg :
+            (B.1 - C.1) * sC - (B.2 - C.2) * cC < 0 :=
+          lt_of_not_ge hbeta_nonneg
+        exact Or.inr (Or.inr (Or.inl (by
+          rw [abs_of_neg hbeta_neg] at hbeta_abs
+          have hneg :
+              -((B.1 - C.1) * sC - (B.2 - C.2) * cC) =
+                -((B.1 - C.1) * sC) + (B.2 - C.2) * cC := by ring
+          rw [hneg] at hbeta_abs
+          exact le_trans hH_le_Hrel hbeta_abs)))
+    · by_cases halpha_nonneg :
+          0 ≤ (B.1 - C.1) * cC + (B.2 - C.2) * sC
+      · exact Or.inr (Or.inl (by
+          rw [abs_of_nonneg halpha_nonneg] at halpha_abs
+          exact le_trans hH_le_Hrel halpha_abs))
+      · have halpha_neg :
+            (B.1 - C.1) * cC + (B.2 - C.2) * sC < 0 :=
+          lt_of_not_ge halpha_nonneg
+        exact Or.inr (Or.inr (Or.inr (by
+          rw [abs_of_neg halpha_neg] at halpha_abs
+          exact le_trans hH_le_Hrel halpha_abs)))
+  exact adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongSep
+    (B := B) (C := C) (cB := cB) (sB := sB) (cC := cC) (sC := sC)
+    hcC0 hsC0 hcircleB hcircleC hB_right hC_above hBCsmall hnonobtuse
+    (by simpa [H] using hstrong)
 
 /--
 Axis-aligned extremal corner calculation used by the restored center-area

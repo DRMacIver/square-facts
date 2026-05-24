@@ -75,10 +75,13 @@ axes under the right-horizontal/upper-vertical half-width ordering, and the
 coordinate-transposed upper-square-axis companion under the opposite ordering.
 For all four signed local-coordinate branches, Lean now checks and packages the
 stronger statement where the separation reaches the chosen square's own support
-threshold, without any half-width ordering.  The remaining work is therefore the
-sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
-to the checked support-threshold packages or half-width-ordered configurations,
-a reduction from arbitrary compact contacts to the checked
+threshold, without any half-width ordering.  It also bridges the natural
+relative-orientation projection threshold to these support-threshold packages
+when the projected half-width dominates the chosen square's central support
+half-width.  The remaining work is therefore the sliding/replacement or
+separating-axis argument reducing arbitrary rotated adjacent-side contacts to
+the checked relative-projection, support-threshold, or half-width-ordered
+configurations, a reduction from arbitrary compact contacts to the checked
 axis-aligned/common-orientation branches, or a direct rotated-contact estimate
 replacing that argument.  The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the compact center-area
@@ -328,6 +331,11 @@ used for the even wide-strip lower thresholds.
   packages the four strengthened right-square-axis branches into the single
   disjunctive support-threshold endpoint needed by a future adjacent-contact
   sliding/replacement proof.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeSep`:
+  bridges the natural right-square-axis separating-axis threshold, using the
+  upper square's projected half-width in the right square's displayed axes, to
+  the support-threshold package when that projected half-width dominates the
+  right square's central support half-width.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le`:
   packages the preceding arbitrary-orientation right-square-axis branches for
   the case where the right square's displayed half-width is at most the upper
@@ -358,6 +366,9 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongSep`:
   packages the four strengthened upper-square-axis branches into the
   coordinate-transposed disjunctive support-threshold endpoint.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_relativeSep`:
+  proves the coordinate-transposed relative-projection bridge for separations
+  detected in the upper square's displayed axes.
 - `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_sameOrientation`,
   `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_sameOrientation`,
   and
