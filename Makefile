@@ -41,12 +41,13 @@ GREEDY_UNAVOIDABLE_ARGS ?= --mode all --trials 10 --write-candidates
 CEGAR_UNAVOIDABLE_ARGS ?= --rect 2,2 --trials 3 --write-candidates
 SAT_ARGS ?= --a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box --out $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 MINIZINC_ARGS ?= --a 1.96 --b 2.00 --n 7 --grid 0.20 --cut-mode box --max-iterations 3 --minizinc-time-limit-ms 10000 --out $(BUILD_DIR)/minizinc/1p96x2p00-n7-grid0p20.json
+SCIP_CENTER_ARGS ?= --a 1.96 --b 2.00 --grid 0.20 --cut-mode box --max-iterations 20 --scip-time-limit 10 --out $(BUILD_DIR)/scip/1p96x2p00-grid0p20.json
 SAT_ROTATED_PROBE_ARGS ?= --trials 8 --grid 0.05 --max-iterations 100 --timeout-seconds 30
 CELL_CHECK_ARGS ?= $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 CORNER_THREE_ARGS ?= --a 0.22 --b 1.98 --max-nodes 250000 --max-depth 65
 export PDFLATEX
 
-.PHONY: all pdf doc literature-sources python-env figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag sat-impossible minizinc-impossible sat-rotated-box-probe check-cell-packing corner-three-search rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable cegar-unavoidable random-search-campaign witness lean check clean
+.PHONY: all pdf doc literature-sources python-env figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag sat-impossible minizinc-impossible scip-center-opt sat-rotated-box-probe check-cell-packing corner-three-search rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable cegar-unavoidable random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -222,6 +223,13 @@ minizinc-impossible:
 		exit 1; \
 	fi
 	$(PYTHON) scripts/minizinc_impossible.py $(MINIZINC_ARGS)
+
+scip-center-opt:
+	@if [ ! -x "$(PYTHON)" ]; then \
+		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
+		exit 1; \
+	fi
+	$(PYTHON) scripts/scip_center_opt.py $(SCIP_CENTER_ARGS)
 
 sat-rotated-box-probe:
 	@if [ ! -x "$(PYTHON)" ]; then \

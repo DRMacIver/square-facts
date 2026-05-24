@@ -67,6 +67,7 @@ make atlas-direct  # one-off cheap direct theorem/formula bounds, then propagate
 make atlas-enrich  # one-off expensive direct bound families, then propagate
 make sat-impossible  # targeted SAT abstraction for one hard upper-bound cell
 make minizinc-impossible  # experimental MiniZinc center-cell abstraction
+make scip-center-opt  # optimize occupied center cells with PySCIPOpt
 make check-cell-packing  # interval-check a saved SAT cell model with rotations
 make packing-search  # searches for an explicit construction candidate
 make tighten-packing  # shrinks the saved candidate's center rectangle
@@ -99,6 +100,8 @@ Run `make python-env` once after checkout or dependency changes; `make atlas`
 then uses `.venv/bin/python` for repeatable local runs.
 The experimental `make minizinc-impossible` target also requires a `minizinc`
 CLI on `PATH`; it is not installed by `uv`.
+The experimental `make scip-center-opt` target uses PySCIPOpt from the Python
+environment managed by `uv`.
 
 When new certificates, witnesses, or imported literature thresholds are added,
 use `make atlas-sources` to merge those source bounds into the persistent CSVs
@@ -230,6 +233,32 @@ make sat-rotated-box-probe SAT_ROTATED_PROBE_ARGS="--trials 8 --grid 0.05 --max-
 
 The probe writes paired JSON results under `build/sat/rotated-box-probe/`; it
 does not create atlas inputs or certificates.
+
+The `scip-center-opt` target is an optimization version of the same center-cell
+abstraction.  Instead of choosing a target `N`, it creates one binary variable
+per grid cell and maximizes the number of occupied cells.  It adds the pairwise
+center-distance incompatibilities up front, and by default adds the Pareto
+frontier of contiguous grid-cell rectangle cardinality cuts whose upper bounds
+are already in the atlas.  A rectangle cut is omitted only when a strict
+containing rectangle has the same or a stronger upper bound, so the containing
+cut implies it.  The full target rectangle's current atlas row is ignored by
+default to avoid circular rediscovery.  Remaining geometric checks run in the
+same CEGAR style as the SAT workbench, adding linear cuts for newly found
+obstructions and resolving the optimization model.  Override the default
+instance with:
+
+```bash
+make scip-center-opt SCIP_CENTER_ARGS="--a 1.96 --b 2.00 --grid 0.20 --max-iterations 20 --scip-time-limit 10 --out build/scip/1p96x2p00-grid0p20.json"
+```
+
+The JSON result records both the incumbent and dual bound.  An `optimal` result
+is a proof relative to the trusted atlas bounds, SCIP, and the center-cell
+abstraction; non-optimal dual bounds are useful diagnostics for proof mining
+but are not imported into the atlas by any routine target.  Fine grids can
+generate many candidate rectangles, so use `--max-rectangle-regions` or
+`--no-rectangle-cardinality-cuts` when exploring larger instances; pass
+`--rectangle-cut-mode all` only when comparing against the unreduced rectangle
+set.
 
 For thin-strip cases where centers are feasible but the actual square
 orientations appear impossible, add `--orientation-cell-cuts`.  This calls the
