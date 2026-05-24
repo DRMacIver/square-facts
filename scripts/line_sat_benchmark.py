@@ -11,6 +11,7 @@ import argparse
 import csv
 import json
 import time
+from fractions import Fraction
 from pathlib import Path
 
 from line_sat_impossible import build_parser as build_line_sat_parser
@@ -285,11 +286,24 @@ def parse_case(text: str) -> tuple[str, str, int]:
     return parts[0], parts[1], n
 
 
+def parse_fraction(text: str) -> Fraction:
+    try:
+        return Fraction(text)
+    except (ValueError, ZeroDivisionError) as error:
+        raise argparse.ArgumentTypeError(f"invalid rational bound: {text}") from error
+
+
 def atlas_gap_cases(
     atlas_path: Path,
     *,
     limit: int,
     min_gap: int,
+    min_a: Fraction | None,
+    max_a: Fraction | None,
+    min_b: Fraction | None,
+    max_b: Fraction | None,
+    min_upper: int | None,
+    max_upper: int | None,
     repeat_uppers: bool,
 ) -> list[tuple[str, str, int]]:
     if limit <= 0:
@@ -303,9 +317,23 @@ def atlas_gap_cases(
             upper = int(row["upper"])
             if upper <= 0:
                 continue
+            if min_upper is not None and upper < min_upper:
+                continue
+            if max_upper is not None and upper > max_upper:
+                continue
             a_index = int(row["a_index"])
             b_index = int(row["b_index"])
             if a_index <= 0 or b_index <= 0 or a_index > b_index:
+                continue
+            a = Fraction(row["a"])
+            b = Fraction(row["b"])
+            if min_a is not None and a < min_a:
+                continue
+            if max_a is not None and a > max_a:
+                continue
+            if min_b is not None and b < min_b:
+                continue
+            if max_b is not None and b > max_b:
                 continue
             rows.append(
                 (
@@ -658,6 +686,42 @@ def build_parser() -> argparse.ArgumentParser:
         help="minimum atlas gap for --atlas-gap-cases",
     )
     parser.add_argument(
+        "--atlas-gap-min-a",
+        type=parse_fraction,
+        default=None,
+        help="minimum rectangle width included by --atlas-gap-cases",
+    )
+    parser.add_argument(
+        "--atlas-gap-max-a",
+        type=parse_fraction,
+        default=None,
+        help="maximum rectangle width included by --atlas-gap-cases",
+    )
+    parser.add_argument(
+        "--atlas-gap-min-b",
+        type=parse_fraction,
+        default=None,
+        help="minimum rectangle height included by --atlas-gap-cases",
+    )
+    parser.add_argument(
+        "--atlas-gap-max-b",
+        type=parse_fraction,
+        default=None,
+        help="maximum rectangle height included by --atlas-gap-cases",
+    )
+    parser.add_argument(
+        "--atlas-gap-min-upper",
+        type=int,
+        default=None,
+        help="minimum current atlas upper bound included by --atlas-gap-cases",
+    )
+    parser.add_argument(
+        "--atlas-gap-max-upper",
+        type=int,
+        default=None,
+        help="maximum current atlas upper bound included by --atlas-gap-cases",
+    )
+    parser.add_argument(
         "--atlas-gap-repeat-uppers",
         action="store_true",
         help=(
@@ -738,6 +802,27 @@ def main() -> None:
         parser.error("--atlas-gap-cases must be nonnegative")
     if args.atlas_gap_min_gap < 0:
         parser.error("--atlas-gap-min-gap must be nonnegative")
+    if args.atlas_gap_min_upper is not None and args.atlas_gap_min_upper < 1:
+        parser.error("--atlas-gap-min-upper must be positive")
+    if args.atlas_gap_max_upper is not None and args.atlas_gap_max_upper < 1:
+        parser.error("--atlas-gap-max-upper must be positive")
+    if (
+        args.atlas_gap_min_upper is not None
+        and args.atlas_gap_max_upper is not None
+        and args.atlas_gap_min_upper > args.atlas_gap_max_upper
+    ):
+        parser.error("--atlas-gap-min-upper cannot exceed --atlas-gap-max-upper")
+    for min_name, max_name in (("a", "a"), ("b", "b")):
+        minimum = getattr(args, f"atlas_gap_min_{min_name}")
+        maximum = getattr(args, f"atlas_gap_max_{max_name}")
+        if minimum is not None and minimum < 0:
+            parser.error(f"--atlas-gap-min-{min_name} must be nonnegative")
+        if maximum is not None and maximum < 0:
+            parser.error(f"--atlas-gap-max-{max_name} must be nonnegative")
+        if minimum is not None and maximum is not None and minimum > maximum:
+            parser.error(
+                f"--atlas-gap-min-{min_name} cannot exceed --atlas-gap-max-{max_name}"
+            )
     if args.balanced_refinement_suggestion_pool_multiplier < 1:
         parser.error("--balanced-refinement-suggestion-pool-multiplier must be positive")
     cases = list(args.case)
@@ -746,6 +831,12 @@ def main() -> None:
             args.atlas_path,
             limit=args.atlas_gap_cases,
             min_gap=args.atlas_gap_min_gap,
+            min_a=args.atlas_gap_min_a,
+            max_a=args.atlas_gap_max_a,
+            min_b=args.atlas_gap_min_b,
+            max_b=args.atlas_gap_max_b,
+            min_upper=args.atlas_gap_min_upper,
+            max_upper=args.atlas_gap_max_upper,
             repeat_uppers=args.atlas_gap_repeat_uppers,
         )
     )
