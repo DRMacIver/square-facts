@@ -890,6 +890,11 @@ used for the even wide-strip lower thresholds.
   then for arbitrary three named centers by case-splitting on height order.  The
   strict open-square area hypothesis is now derived from the ordered height span
   and final strict scalar hypothesis.
+- `SquareFacts.ElementaryObstructions.card_le_two_of_openUnitSquare_centers_in_rectangle_of_offset_chord`:
+  wraps the arbitrary three-center offset-chord contradiction into the finite
+  cardinality statement: under the same scalar hypotheses, any finite
+  pairwise-disjoint family of rotated unit-square interiors with centers in the
+  rectangle has at most two members.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -1222,9 +1227,9 @@ used for the even wide-strip lower thresholds.
    The endpoint half-chord parameter intervals,
    parameter-disjointness bridge, abstract real-line interval-separation step,
    composed endpoint-distance framework, and generic endpoint-parameter bridge
-   for a transported chord interval containing the foot are also checked; the
-   next chord target is adding the corresponding finite-cardinality/`N_max`
-   wrapper around the arbitrary three-center contradiction.
+   for a transported chord interval containing the foot are also checked.  The
+   corresponding finite-cardinality wrapper around the arbitrary three-center
+   contradiction is now checked as well.
    The diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree

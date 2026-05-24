@@ -1165,8 +1165,10 @@ pieces into an ordered-rectangle contradiction from the theorem-level scalar
 hypotheses.  In the ordered setup, Lean derives the strict area inequality
 required by the open-square chord package from the ordered height span and the
 final strict scalar hypothesis.  It then checks the height-order case split
-that packages this as an arbitrary three-center contradiction; the remaining
-formalization work is the finite-cardinality \(N_{\max}\) wrapper.
+that packages this as an arbitrary three-center contradiction, and also checks
+the finite-cardinality wrapper: under the same scalar hypotheses, any finite
+pairwise-disjoint family of rotated unit-square interiors with centers in the
+rectangle has at most two members.
 Informally, the
 three intervals on \(\ell\) have disjoint interiors, so the endpoint segment
 must have length at least

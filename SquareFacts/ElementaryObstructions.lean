@@ -4987,6 +4987,61 @@ theorem no_three_openUnitSquare_centers_in_rectangle_of_offset_chord
           hcircleC hcircleB hcircleA hBC.symm hAC.symm hAB.symm
 
 /--
+Finite bookkeeping wrapper for three-point obstructions.
+
+If every triple of distinct indices is impossible, then the finite family has
+cardinality at most two.
+-/
+private lemma card_le_two_of_no_three_distinct
+    {ι : Type*} [Fintype ι]
+    (hno : ∀ i j k : ι, i ≠ j → i ≠ k → j ≠ k → False) :
+    Fintype.card ι ≤ 2 := by
+  classical
+  by_contra hnot
+  have hthree : 3 ≤ Fintype.card ι := by omega
+  obtain ⟨t, _ht_subset, ht_card⟩ :=
+    Finset.exists_subset_card_eq (s := (Finset.univ : Finset ι)) hthree
+  obtain ⟨i, j, k, hij, hik, hjk, _ht_eq⟩ := Finset.card_eq_three.mp ht_card
+  exact hno i j k hij hik hjk
+
+/--
+Finite-cardinality form of Theorem `thm:offset-chord-three`.
+
+Under the scalar offset-chord hypotheses, a finite pairwise-disjoint family of
+rotated unit-square interiors with centers in the `w × h` rectangle has at most
+two members.
+-/
+theorem card_le_two_of_openUnitSquare_centers_in_rectangle_of_offset_chord
+    {ι : Type*} [Fintype ι] {w h D : ℝ}
+    (hw0 : 0 ≤ w) (hw1 : w < 1)
+    (hD : 0 < D)
+    (hDsq : D ^ 2 = w ^ 2 + h ^ 2)
+    (hPratioD : (Real.sqrt 2 - 1) / 2 ≤ (w * h) / D)
+    (harea_le_gap : w * h ≤ Real.sqrt (1 - w ^ 2))
+    (hPmono : w * h ≤ 2 * (Real.sqrt (1 - w ^ 2)) ^ 2)
+    (hfinal : D + 2 * ((w * h) / D) < 1 + Real.sqrt 2)
+    (center : ι → Point) (cos sin : ι → ℝ)
+    (hcenter : ∀ i, center i ∈ RectangleScore.rectangle w h)
+    (hcircle : ∀ i, (cos i) ^ 2 + (sin i) ^ 2 = 1)
+    (hdisj :
+      Pairwise
+        (fun i j =>
+          Disjoint (openUnitSquare (center i) (cos i) (sin i))
+            (openUnitSquare (center j) (cos j) (sin j)))) :
+    Fintype.card ι ≤ 2 := by
+  exact card_le_two_of_no_three_distinct (fun i j k hij hik hjk =>
+    no_three_openUnitSquare_centers_in_rectangle_of_offset_chord
+      (w := w) (h := h) (D := D)
+      (A := center i) (B := center j) (C := center k)
+      (cA := cos i) (sA := sin i)
+      (cB := cos j) (sB := sin j)
+      (cC := cos k) (sC := sin k)
+      hw0 hw1 hD hDsq hPratioD harea_le_gap hPmono hfinal
+      (hcenter i) (hcenter j) (hcenter k)
+      (hcircle i) (hcircle j) (hcircle k)
+      (hdisj hij) (hdisj hik) (hdisj hjk))
+
+/--
 Metric branch of the center-area lemma for actual disjoint unit squares.
 
 Pairwise disjointness gives all three squared center distances at least `1`.
