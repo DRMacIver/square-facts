@@ -2121,6 +2121,25 @@ def rectangle_interval_pairs(
             yield x_interval, y_interval
 
 
+def projection_strip_upper(
+    width: int,
+    height: int,
+    denominator: int,
+) -> int | None:
+    unit_square = denominator * denominator
+    upper: int | None = None
+    if width < denominator:
+        required_y_square = unit_square - width * width
+        y_steps = math.isqrt((height * height) // required_y_square)
+        upper = y_steps + 1
+    if height < denominator:
+        required_x_square = unit_square - height * height
+        x_steps = math.isqrt((width * width) // required_x_square)
+        horizontal_upper = x_steps + 1
+        upper = horizontal_upper if upper is None else min(upper, horizontal_upper)
+    return upper
+
+
 def find_rectangle_violations(
     boxes: Sequence[CenterBox],
     *,
@@ -2132,6 +2151,7 @@ def find_rectangle_violations(
     max_rectangle_checks: int,
     selection: str,
     check_order: str,
+    projection_strip_bounds: bool,
 ) -> tuple[list[RectangleViolation], int, bool]:
     x_lefts = sorted({box.x_low for box in boxes})
     x_rights = sorted({box.x_high for box in boxes})
@@ -2174,6 +2194,14 @@ def find_rectangle_violations(
         if len(inside) <= 1:
             continue
         upper = atlas.upper_bound(x_interval.atlas_index, y_interval.atlas_index)
+        if projection_strip_bounds:
+            projection_upper = projection_strip_upper(
+                x_interval.span,
+                y_interval.span,
+                denominator,
+            )
+            if projection_upper is not None:
+                upper = projection_upper if upper is None else min(upper, projection_upper)
         if upper is None or len(inside) <= upper:
             continue
         violation = RectangleViolation(
@@ -3645,6 +3673,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 max_rectangle_checks=rectangle_check_limit,
                 selection=args.rectangle_violation_selection,
                 check_order=args.rectangle_check_order,
+                projection_strip_bounds=args.projection_strip_rectangle_bounds,
             )
             cegar_rectangle_scan_seconds += time.monotonic() - rectangle_scan_started
             last_violations = violations
@@ -4185,6 +4214,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "max_rectangle_check_limit_used": max_rectangle_check_limit_used,
             "rectangle_violation_selection": args.rectangle_violation_selection,
             "rectangle_check_order": args.rectangle_check_order,
+            "projection_strip_rectangle_bounds": (
+                args.projection_strip_rectangle_bounds
+            ),
             "max_exact_rectangle_clauses_per_rule": (
                 args.max_exact_rectangle_clauses_per_rule
             ),
@@ -4601,6 +4633,14 @@ def build_parser() -> argparse.ArgumentParser:
             "order used for capped rectangle scans; lex preserves the nested "
             "boundary loop, balanced prioritizes x/y intervals containing "
             "many current boxes and interleaves their cross-product by rank"
+        ),
+    )
+    parser.add_argument(
+        "--projection-strip-rectangle-bounds",
+        action="store_true",
+        help=(
+            "also treat narrow rectangle projection bounds from mutual center "
+            "distance as rectangle upper bounds during CEGAR scans"
         ),
     )
     parser.add_argument(

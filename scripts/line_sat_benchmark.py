@@ -103,6 +103,17 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--max-rectangle-checks",
         "250",
     ),
+    "projection-promoted-kmtotalizer-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--projection-strip-rectangle-bounds",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+    ),
     "balanced-check-promoted-kmtotalizer-rect250-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -129,6 +140,15 @@ VARIANTS: dict[str, tuple[str, ...]] = {
     "current-rect250-lazy": (
         "--pairwise-mode",
         "lazy",
+        "--rectangle-cut-mode",
+        "current",
+        "--max-rectangle-checks",
+        "250",
+    ),
+    "projection-current-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--projection-strip-rectangle-bounds",
         "--rectangle-cut-mode",
         "current",
         "--max-rectangle-checks",
@@ -166,6 +186,17 @@ VARIANTS: dict[str, tuple[str, ...]] = {
     "exact8-rect250-lazy": (
         "--pairwise-mode",
         "lazy",
+        "--rectangle-cut-mode",
+        "exact",
+        "--max-exact-rectangle-clauses-per-rule",
+        "8",
+        "--max-rectangle-checks",
+        "250",
+    ),
+    "projection-exact8-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--projection-strip-rectangle-bounds",
         "--rectangle-cut-mode",
         "exact",
         "--max-exact-rectangle-clauses-per-rule",
@@ -1048,6 +1079,10 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
             "",
         ),
         "rectangle_check_order": result.get("rectangle_check_order", ""),
+        "projection_strip_rectangle_bounds": result.get(
+            "projection_strip_rectangle_bounds",
+            "",
+        ),
         "max_rectangle_checks": result.get("max_rectangle_checks", ""),
         "initial_rectangle_checks": result.get("initial_rectangle_checks", ""),
         "rectangle_check_growth_interval": result.get(
