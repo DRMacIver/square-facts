@@ -92,6 +92,16 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--rectangle-violation-selection",
         "first",
     ),
+    "promoted-kmtotalizer-rect1000-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "1000",
+    ),
     "promoted-kmtotalizer-expanded-pairwise-lazy": (
         "--pairwise-mode",
         "lazy",
