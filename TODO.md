@@ -142,8 +142,12 @@ as an axiom.  The same is true for Theorem
 half-chord support lemmas used in the chord arguments are checked, as are the
 scalar inequalities used inside the short-offset and offset square chord
 lemmas.  The normalized vertical open-square forms of the short-offset and
-offset chord lemmas are now packaged, with the offset statement strict at
-`|x| < 1/2` to match the open-square model.  Lean also checks Lemma
+offset chord lemmas are now packaged.  The short-offset package now includes
+the closed endpoint hypothesis
+`|x| <= (sqrt 2 - 1) / 2` for the foot-containing open unit interval and its
+arbitrary-orientation endpoint-distance consequence; the offset statement
+remains strict at `|x| < 1/2` to match the open-square model.  Lean also checks
+Lemma
 `lem:wide-strip-obtuse-triple` in coordinate form and the upper-bound reduction
 in Theorem `thm:wide-three-square-sheared-threshold`, again with
 the normalized central-square compact branch represented as the explicit
@@ -755,7 +759,14 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.rightOffCentralShortOffsetUnitChord_mem_openUnitSquare`
   and `SquareFacts.ElementaryObstructions.leftOffCentralShortOffsetUnitChord_mem_openUnitSquare`:
   checked the right/left off-central unit-segment consequences of the
-  short-offset scalar inequality.
+  strict short-offset scalar inequality.
+- `SquareFacts.ElementaryObstructions.rightOffCentralShortOffsetUnitChord_mem_openUnitSquare_of_abs_le`
+  and
+  `SquareFacts.ElementaryObstructions.leftOffCentralShortOffsetUnitChord_mem_openUnitSquare_of_abs_le`:
+  checked the same right/left off-central unit-segment consequences at the
+  closed endpoint `|x| <= (sqrt 2 - 1) / 2`.  The square is open, but the
+  parameter interval is open as well, so equality in the chord-length bound
+  still suffices.
 - `SquareFacts.ElementaryObstructions.shortOffsetVerticalUnitChord_exists_openUnitSquare`:
   packaged the central, right, and left branches, including the `s = 0`
   boundary, into the normalized vertical open-square form of
@@ -777,6 +788,9 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare`:
   strengthened the short-offset vertical chord package by choosing the unit
   parameter interval so that it contains the perpendicular foot.
+- `SquareFacts.ElementaryObstructions.shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare_of_abs_le`:
+  checked the same foot-containing short-offset package under the closed
+  endpoint hypothesis `|x| <= (sqrt 2 - 1) / 2`.
 - `SquareFacts.ElementaryObstructions.offsetVerticalChord_withFootParameter_openUnitSquare`:
   strengthened the offset vertical chord package by choosing a chord interval
   of length `min 1 (sqrt 2 - 2*|x|)` that contains the perpendicular foot.
@@ -785,6 +799,9 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.offsetVerticalChord_withFootParameter_openUnitSquare_of_abs_second_le`:
   extended the foot-containing vertical chord packages to the signed local
   orientation case `|s| <= c` by reflecting the local line coordinate.
+- `SquareFacts.ElementaryObstructions.shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare_of_abs_second_le_of_abs_le`:
+  checked the signed local-orientation short-offset package under the closed
+  endpoint hypothesis.
 - `SquareFacts.ElementaryObstructions.lineLocal_orientation_sq`,
   `SquareFacts.ElementaryObstructions.lineLocalCoord_mem_openUnitSquare`,
   `SquareFacts.ElementaryObstructions.shortOffsetLineChord_withFoot_openUnitSquare`,
@@ -798,6 +815,9 @@ used for the even wide-strip lower thresholds.
   arbitrary line coordinates, and then removed the ordered local-orientation
   hypothesis for the short-offset and offset foot-containing parameter
   intervals using square quarter-turn/sign symmetries.
+- `SquareFacts.ElementaryObstructions.shortOffsetLineChord_withFootParameter_anyOrientation_openUnitSquare_of_abs_le`:
+  checked the same arbitrary-orientation transported short-offset unit interval
+  under the closed endpoint hypothesis.
 - `SquareFacts.ElementaryObstructions.lineFootParameter_eq_offsetBase`,
   `SquareFacts.ElementaryObstructions.endpointDirection_sq`,
   `SquareFacts.ElementaryObstructions.endpointDirection_param`,
@@ -850,6 +870,9 @@ used for the even wide-strip lower thresholds.
   removed the ordered local-orientation hypotheses from the two endpoint
   conclusions; the remaining assumptions are the line-coordinate foot identity,
   the foot lying between the endpoints, disjointness, and the offset bound.
+- `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_anyOrientation_of_abs_le`:
+  checked the closed-endpoint version of the arbitrary-orientation
+  short-offset endpoint-distance conclusion.
 - `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDots`
   and
   `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDots`:

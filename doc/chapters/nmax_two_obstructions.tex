@@ -458,9 +458,11 @@ height \(xs/c\) lies in the open rotated square.  It also checks both
 off-central line sections: for \((c-s)/2\leq x < (c+s)/2\), the open vertical
 segment of length \(((c+s)/2-x)/(sc)\) lies in the open square, and the
 left-hand case follows by reflection through the square center.  These branches
-are now packaged together in Lean as the normalized vertical, strict-offset
-open-square form of this lemma: for \(|x|<\tau\), there is a vertical open unit
-segment on the line \(X=x\) contained in the open rotated square.
+are packaged in Lean as normalized vertical open-square forms.  The basic
+short-offset package is strict, but the foot-containing package needed by the
+endpoint-line arguments has now been checked under the closed hypothesis
+\(|x|\leq\tau\): at equality the available chord has length exactly \(1\), and
+the open parameter interval still fits inside the open square.
 \end{proof}
 
 \begin{lemma}[Offset square chord]\label{lem:offset-square-chord}
@@ -1073,9 +1075,11 @@ line-coordinate foot identity and between-endpoints condition.  In the
 right-or-obtuse middle-angle case it also derives the needed endpoint
 dot-product hypotheses automatically.  It also checks the determinant form of
 the relation \(r=2\Delta/c\), converting the strict area bound into the strict
-signed offset bound needed by the open-square model, and checks that the
-transported unit chord can be chosen with a parameter interval containing the
-perpendicular foot.  Hence it checks the endpoint-distance conclusion once the
+signed offset bound used in the small-area form; the lower-level transported
+unit chord and endpoint-distance package is now also available under the
+closed short-offset hypothesis \(r\leq\tau\).  In both cases the transported
+unit chord can be chosen with a parameter interval containing the perpendicular
+foot.  Hence it checks the endpoint-distance conclusion once the
 triangle setup supplies the endpoint-distance, area, and middle-angle
 hypotheses.
 

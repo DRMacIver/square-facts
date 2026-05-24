@@ -778,6 +778,10 @@ reuse.
    sheared threshold is also checked.  The scalar inequalities used by the
    first two chord lemmas are checked, and the normalized vertical open-square
    forms of the short-offset and offset chord lemmas are packaged.  The
+   short-offset package now includes the closed endpoint hypothesis
+   `|x| <= (sqrt 2 - 1) / 2` for the transported foot-containing unit interval
+   and its arbitrary-orientation endpoint-distance consequence; the offset
+   chord package remains strict where the open-square model requires it.  The
    construction chapter now has checked
    versions of the diagonal chain, side-midpoint three-center seed,
    alternating 45-degree chain, alternating-axis zigzag certificate,

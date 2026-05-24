@@ -1517,6 +1517,71 @@ private lemma orderedCircle_secondCoord_le_one
   have hs_sq_le_one : s ^ 2 ≤ 1 := by nlinarith [sq_nonneg c]
   nlinarith [hs_sq_le_one, sq_nonneg (s - 1)]
 
+/--
+Right-hand off-central unit segment under the closed short-offset hypothesis.
+
+The square is open, but the parameter interval is open as well.  Thus the
+endpoint case `|x| = (sqrt 2 - 1) / 2`, where the available vertical chord has
+exactly unit length, still contains a translated open unit parameter interval.
+-/
+lemma rightOffCentralShortOffsetUnitChord_mem_openUnitSquare_of_abs_le
+    {c s x t : ℝ}
+    (hs0 : 0 < s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxcentral : (c - s) / 2 ≤ x)
+    (hxshort : |x| ≤ (Real.sqrt 2 - 1) / 2)
+    (ht : |t| < (1 : ℝ) / 2) :
+    ((x, (x * s - 1 / 2) / c + (1 / 2 + t)) : Point) ∈
+      openUnitSquare (0, 0) c s := by
+  have hs_nonneg : 0 ≤ s := le_of_lt hs0
+  have hc_pos : 0 < c := orderedCircle_firstCoord_pos hs_nonneg hsc hcircle
+  have hsc_pos : 0 < s * c := mul_pos hs0 hc_pos
+  have hx_le_tau : x ≤ (Real.sqrt 2 - 1) / 2 :=
+    le_trans (le_abs_self x) hxshort
+  have halg := shortOffsetSquareChord_algebra hs_nonneg hsc hcircle
+  have hlength_num : s * c ≤ (c + s) / 2 - x := by
+    nlinarith
+  have hxedge : x < (c + s) / 2 := by nlinarith
+  have hlength_ge_one : (1 : ℝ) ≤ ((c + s) / 2 - x) / (s * c) := by
+    rw [le_div_iff₀ hsc_pos]
+    nlinarith
+  rw [abs_lt] at ht
+  have hT0 : 0 < (1 : ℝ) / 2 + t := by linarith
+  have hTlt : (1 : ℝ) / 2 + t < ((c + s) / 2 - x) / (s * c) := by
+    linarith
+  exact rightOffCentralVerticalChord_mem_openUnitSquare
+    hs0 hsc hcircle hxcentral hxedge hT0 hTlt
+
+/--
+Left-hand off-central unit segment under the closed short-offset hypothesis.
+-/
+lemma leftOffCentralShortOffsetUnitChord_mem_openUnitSquare_of_abs_le
+    {c s x t : ℝ}
+    (hs0 : 0 < s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxcentral : x ≤ -((c - s) / 2))
+    (hxshort : |x| ≤ (Real.sqrt 2 - 1) / 2)
+    (ht : |t| < (1 : ℝ) / 2) :
+    ((x, (x * s + 1 / 2) / c - (1 / 2 - t)) : Point) ∈
+      openUnitSquare (0, 0) c s := by
+  have hs_nonneg : 0 ≤ s := le_of_lt hs0
+  have hc_pos : 0 < c := orderedCircle_firstCoord_pos hs_nonneg hsc hcircle
+  have hsc_pos : 0 < s * c := mul_pos hs0 hc_pos
+  have hnegx_le_tau : -x ≤ (Real.sqrt 2 - 1) / 2 := by
+    have hle : -x ≤ |x| := neg_le_abs x
+    exact le_trans hle hxshort
+  have halg := shortOffsetSquareChord_algebra hs_nonneg hsc hcircle
+  have hlength_num : s * c ≤ (c + s) / 2 + x := by
+    nlinarith
+  have hxedge : -((c + s) / 2) < x := by nlinarith
+  have hlength_ge_one : (1 : ℝ) ≤ ((c + s) / 2 + x) / (s * c) := by
+    rw [le_div_iff₀ hsc_pos]
+    nlinarith
+  rw [abs_lt] at ht
+  have hT0 : 0 < (1 : ℝ) / 2 - t := by linarith
+  have hTlt : (1 : ℝ) / 2 - t < ((c + s) / 2 + x) / (s * c) := by
+    linarith
+  exact leftOffCentralVerticalChord_mem_openUnitSquare
+    hs0 hsc hcircle hxcentral hxedge hT0 hTlt
+
 private lemma offsetChordLength_pos
     {x : ℝ}
     (hxhalf : |x| < (1 : ℝ) / 2) :
@@ -1713,6 +1778,109 @@ lemma shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare
     · intro t ht
       have hmem :=
         leftOffCentralShortOffsetUnitChord_mem_openUnitSquare
+          hs_pos hsc hcircle hxcentral hxshort ht
+      convert hmem using 2
+      ring
+
+/--
+Closed-short-offset version of
+`shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare`.
+
+This is the boundary form needed when a later argument only proves
+`|x| <= (sqrt 2 - 1) / 2`.  The produced unit parameter interval is still open,
+so the endpoint chord length case is harmless.
+-/
+lemma shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare_of_abs_le
+    {c s x : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxshort : |x| ≤ (Real.sqrt 2 - 1) / 2) :
+    ∃ y : ℝ, |y| < (1 : ℝ) / 2 ∧
+      ∀ {t : ℝ}, |t| < (1 : ℝ) / 2 →
+        ((x, y + t) : Point) ∈ openUnitSquare (0, 0) c s := by
+  by_cases hcentral : |x| < (c - s) / 2
+  · have hc_pos : 0 < c := orderedCircle_firstCoord_pos hs0 hsc hcircle
+    have hratio_le : s / c ≤ 1 := by
+      rw [div_le_one hc_pos]
+      exact hsc
+    have hy_abs_le : |x * s / c| ≤ |x| := by
+      calc
+        |x * s / c| = |x| * (s / c) := by
+          rw [abs_div, abs_mul, abs_of_nonneg hs0, abs_of_pos hc_pos]
+          ring
+        _ ≤ |x| * 1 := mul_le_mul_of_nonneg_left hratio_le (abs_nonneg x)
+        _ = |x| := by ring
+    refine ⟨x * s / c, lt_of_le_of_lt (le_trans hy_abs_le hxshort)
+      shortOffset_tau_lt_half, ?_⟩
+    intro t ht
+    exact centralUnitChord_mem_openUnitSquare hs0 hsc hcircle hcentral ht
+  have hc_pos : 0 < c := orderedCircle_firstCoord_pos hs0 hsc hcircle
+  have hc_gt_half : (1 : ℝ) / 2 < c :=
+    orderedCircle_firstCoord_gt_half hs0 hsc hcircle
+  have hs_le_one : s ≤ 1 := orderedCircle_secondCoord_le_one hcircle
+  have hs_pos : 0 < s := by
+    by_contra hnot
+    have hs_eq : s = 0 := le_antisymm (le_of_not_gt hnot) hs0
+    have hc_sq : c ^ 2 = (1 : ℝ) ^ 2 := by
+      rw [one_pow]
+      nlinarith [hcircle, hs_eq]
+    have hc_eq : c = 1 :=
+      (sq_eq_sq₀ (le_of_lt hc_pos) (by norm_num : (0 : ℝ) ≤ 1)).1 hc_sq
+    have hx_half : |x| < (1 : ℝ) / 2 :=
+      lt_of_le_of_lt hxshort shortOffset_tau_lt_half
+    have hcentral' : |x| < (c - s) / 2 := by
+      simpa [hc_eq, hs_eq] using hx_half
+    exact hcentral hcentral'
+  have hxcentral_abs : (c - s) / 2 ≤ |x| := le_of_not_gt hcentral
+  by_cases hx_nonneg : 0 ≤ x
+  · have hxcentral : (c - s) / 2 ≤ x := by
+      simpa [abs_of_nonneg hx_nonneg] using hxcentral_abs
+    have hx_lt_half : x < (1 : ℝ) / 2 := by
+      have hx_le_tau : x ≤ (Real.sqrt 2 - 1) / 2 :=
+        le_trans (le_abs_self x) hxshort
+      exact lt_of_le_of_lt hx_le_tau shortOffset_tau_lt_half
+    have hxs_nonneg : 0 ≤ x * s := mul_nonneg hx_nonneg hs0
+    have hxs_le_x : x * s ≤ x := by
+      simpa using mul_le_mul_of_nonneg_left hs_le_one hx_nonneg
+    have hxs_lt_half : x * s < (1 : ℝ) / 2 := by linarith
+    refine ⟨(x * s - 1 / 2) / c + 1 / 2, ?_, ?_⟩
+    · have hdiv_lower : -(1 : ℝ) < (x * s - 1 / 2) / c := by
+        rw [lt_div_iff₀ hc_pos]
+        nlinarith
+      have hdiv_upper : (x * s - 1 / 2) / c < 0 := by
+        rw [div_lt_iff₀ hc_pos]
+        nlinarith
+      exact abs_lt.mpr ⟨by linarith, by linarith⟩
+    · intro t ht
+      have hmem :=
+        rightOffCentralShortOffsetUnitChord_mem_openUnitSquare_of_abs_le
+          hs_pos hsc hcircle hxcentral hxshort ht
+      convert hmem using 2
+      ring
+  · have hx_nonpos : x ≤ 0 := le_of_lt (lt_of_not_ge hx_nonneg)
+    have hxcentral_neg : (c - s) / 2 ≤ -x := by
+      simpa [abs_of_nonpos hx_nonpos] using hxcentral_abs
+    have hxcentral : x ≤ -((c - s) / 2) := by linarith
+    have hnegx_nonneg : 0 ≤ -x := by linarith
+    have hnegx_lt_half : -x < (1 : ℝ) / 2 := by
+      have hnegx_le_tau : -x ≤ (Real.sqrt 2 - 1) / 2 :=
+        le_trans (neg_le_abs x) hxshort
+      exact lt_of_le_of_lt hnegx_le_tau shortOffset_tau_lt_half
+    have hnegxs_le_negx : (-x) * s ≤ -x := by
+      simpa using mul_le_mul_of_nonneg_left hs_le_one hnegx_nonneg
+    have hnegxs_lt_half : (-x) * s < (1 : ℝ) / 2 := by linarith
+    have hxs_gt_neg_half : -(1 : ℝ) / 2 < x * s := by nlinarith
+    have hxs_nonpos : x * s ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hx_nonpos hs0
+    refine ⟨(x * s + 1 / 2) / c - 1 / 2, ?_, ?_⟩
+    · have hdiv_pos : 0 < (x * s + 1 / 2) / c := by
+        rw [div_pos_iff_of_pos_right hc_pos]
+        nlinarith
+      have hdiv_lt_one : (x * s + 1 / 2) / c < 1 := by
+        rw [div_lt_one hc_pos]
+        nlinarith
+      exact abs_lt.mpr ⟨by linarith, by linarith⟩
+    · intro t ht
+      have hmem :=
+        leftOffCentralShortOffsetUnitChord_mem_openUnitSquare_of_abs_le
           hs_pos hsc hcircle hxcentral hxshort ht
       convert hmem using 2
       ring
@@ -2113,6 +2281,41 @@ lemma shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare_of_abs_secon
     simpa [reflectX, add_comm, add_left_comm, add_assoc] using hmem'
 
 /--
+Signed closed-short-offset vertical chord with a foot-containing parameter
+interval.
+
+This is the non-strict-offset companion to
+`shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare_of_abs_second_le`.
+-/
+lemma shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare_of_abs_second_le_of_abs_le
+    {c s x : ℝ}
+    (habs : |s| ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxshort : |x| ≤ (Real.sqrt 2 - 1) / 2) :
+    ∃ y : ℝ, |y| < (1 : ℝ) / 2 ∧
+      ∀ {t : ℝ}, |t| < (1 : ℝ) / 2 →
+        ((x, y + t) : Point) ∈ openUnitSquare (0, 0) c s := by
+  by_cases hs0 : 0 ≤ s
+  · have hsc : s ≤ c := by
+      simpa [abs_of_nonneg hs0] using habs
+    exact shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare_of_abs_le
+      hs0 hsc hcircle hxshort
+  · have hs_nonpos : s ≤ 0 := le_of_not_ge hs0
+    have hneg0 : 0 ≤ -s := by linarith
+    have hneg_le : -s ≤ c := by
+      simpa [abs_of_nonpos hs_nonpos] using habs
+    have hcircle_neg : c ^ 2 + (-s) ^ 2 = 1 := by
+      nlinarith [hcircle]
+    obtain ⟨y, hy, hmem⟩ :=
+      shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare_of_abs_le
+        hneg0 hneg_le hcircle_neg hxshort
+    refine ⟨-y, by simpa [abs_neg] using hy, ?_⟩
+    intro t ht
+    have hmem' := hmem (t := -t) (by simpa [abs_neg] using ht)
+    rw [← reflectX_preimage_openUnitSquare_origin_neg c s]
+    change reflectX ((x, -y + t) : Point) ∈ openUnitSquare (0, 0) c (-s)
+    simpa [reflectX, add_comm, add_left_comm, add_assoc] using hmem'
+
+/--
 Signed offset vertical chord with a foot-containing parameter interval.
 
 This is the variable-length analogue of
@@ -2442,6 +2645,38 @@ lemma shortOffsetLineChord_withFootParameter_anyOrientation_openUnitSquare
     lineLocal_orientation_sq hu hcircle'
   obtain ⟨y, hy, hmem⟩ :=
     shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare_of_abs_second_le
+      (c := u.2 * c' - u.1 * s') (s := u.1 * c' + u.2 * s')
+      hlocal_abs hlocal_circle hxshort
+  refine ⟨y, hy, ?_⟩
+  intro t ht
+  have htransport :=
+    lineLocalCoord_mem_openUnitSquare
+      (m := m) (u := u) (x := x) (y := y + t) (c := c') (s := s') (hmem ht)
+  simpa [heq] using htransport
+
+/--
+Transported closed-short-offset line chord with arbitrary square orientation.
+
+This is the boundary version of
+`shortOffsetLineChord_withFootParameter_anyOrientation_openUnitSquare`.
+-/
+lemma shortOffsetLineChord_withFootParameter_anyOrientation_openUnitSquare_of_abs_le
+    {m u : Point} {c s x : ℝ}
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxshort : |x| ≤ (Real.sqrt 2 - 1) / 2) :
+    ∃ y : ℝ, |y| < (1 : ℝ) / 2 ∧
+      ∀ {t : ℝ}, |t| < (1 : ℝ) / 2 →
+        ((m.1 + x * u.2 + (y + t) * u.1,
+          m.2 - x * u.1 + (y + t) * u.2) : Point) ∈ openUnitSquare m c s := by
+  obtain ⟨c', s', hcircle', hlocal_abs, heq⟩ :=
+    lineLocal_exists_abs_second_le_orientation
+      (p := m) (u := u) (c := c) (s := s) hcircle
+  have hlocal_circle :
+      (u.2 * c' - u.1 * s') ^ 2 + (u.1 * c' + u.2 * s') ^ 2 = 1 :=
+    lineLocal_orientation_sq hu hcircle'
+  obtain ⟨y, hy, hmem⟩ :=
+    shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare_of_abs_second_le_of_abs_le
       (c := u.2 * c' - u.1 * s') (s := u.1 * c' + u.2 * s')
       hlocal_abs hlocal_circle hxshort
   refine ⟨y, hy, ?_⟩
@@ -2961,6 +3196,37 @@ lemma endpointDistance_lower_of_shortOffsetLineChord_anyOrientation
     2 ≤ ell := by
   obtain ⟨y, hy, hchord⟩ :=
     shortOffsetLineChord_withFootParameter_anyOrientation_openUnitSquare
+      (m := m) (u := u) (c := cM) (s := sM) (x := x)
+      hu hcircleM hxshort
+  have hlower :
+      1 + (1 : ℝ) ≤ ell :=
+    endpointDistance_lower_of_lineChord_withFootParameter
+      (p := p) (q := q) (m := m) (u := u) (ell := ell)
+      (f := f) (x := x) (y := y) (L := 1)
+      hq hu hcircleP hcircleQ hPM hMQ hfoot hchord hy hf0 hfell
+  linarith
+
+/--
+Closed-short-offset line-chord endpoint obstruction with arbitrary
+middle-square orientation.
+-/
+lemma endpointDistance_lower_of_shortOffsetLineChord_anyOrientation_of_abs_le
+    {p q m u : Point} {ell f x cP sP cQ sQ cM sM : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hfoot :
+      ((p.1 + f * u.1, p.2 + f * u.2) : Point) =
+        ((m.1 + x * u.2, m.2 - x * u.1) : Point))
+    (hxshort : |x| ≤ (Real.sqrt 2 - 1) / 2)
+    (hf0 : 0 ≤ f) (hfell : f ≤ ell) :
+    2 ≤ ell := by
+  obtain ⟨y, hy, hchord⟩ :=
+    shortOffsetLineChord_withFootParameter_anyOrientation_openUnitSquare_of_abs_le
       (m := m) (u := u) (c := cM) (s := sM) (x := x)
       hu hcircleM hxshort
   have hlower :
