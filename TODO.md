@@ -27,16 +27,20 @@ center-area proof is also checked: a non-obtuse triangle with all side lengths
 at least `1` and one squared side length at least `2` has area at least
 `1 / 2`.  This has also been wrapped for actual pairwise-disjoint
 `openUnitSquare` hypotheses, so the remaining center-area gap is exactly the
-all-squared-side-lengths-`< 2` square-contact branch; Lean now records this as
-the explicit `CenterAreaCompactBranch` and proves it equivalent to the full
-quoted center-area lemma using the checked metric branch.  The final
-axis-aligned extremal corner determinant calculation for that branch is checked
-in horizontal- and vertical-gap forms and is packaged as a `triangleArea >= 1/2`
-bound.  For arbitrarily rotated outside squares already known to lie beyond
-adjacent sides of a normalized central square, Lean checks that these coordinate
-bounds plus the corresponding explicit corner coordinate gap imply the same
-area bound.  For actual axis-aligned outside squares, Lean also checks that
-their disjointness gives the right/upper coordinate gap.  Lean also checks a
+all-squared-side-lengths-`< 2` arbitrary-orientation square-contact branch; Lean
+now records this as the explicit `CenterAreaCompactBranch` and proves it
+equivalent to the full quoted center-area lemma using the checked metric branch.
+The normalized axis-aligned compact branch is now checked: disjointness from the
+central axis-aligned square classifies each outside square by supporting side,
+and the same-side, opposite-side, and adjacent-side theorems cover every pair of
+side choices.  The final axis-aligned extremal corner determinant calculation
+for that branch is checked in horizontal- and vertical-gap forms and is packaged
+as a `triangleArea >= 1/2` bound.  For arbitrarily rotated outside squares
+already known to lie beyond adjacent sides of a normalized central square, Lean
+checks that these coordinate bounds plus the corresponding explicit corner
+coordinate gap imply the same area bound.  For actual axis-aligned outside
+squares, Lean also checks that their disjointness gives the right/upper
+coordinate gap.  Lean also checks a
 concrete counterexample showing that this coordinate gap is not a direct
 consequence of rotated adjacent-side disjointness: a pair of \(45\)-degree
 outside squares with centers `(1/2 + sqrt 2 / 2, 1/4)` and
@@ -51,8 +55,10 @@ centers are both beyond the same side, have mutual squared distance at least
 at least `1 / 2`.  This is also packaged for actual rotated outside squares
 beyond any one of the four supporting sides of a normalized central square.  The
 remaining work is therefore the sliding/replacement argument reducing arbitrary
-rotated adjacent-side contacts to a checked extremal configuration, or a direct
-rotated-contact estimate replacing that argument.  The proof of Theorem
+rotated adjacent-side contacts to a checked extremal configuration, a reduction
+from arbitrary compact contacts to the checked axis-aligned/common-orientation
+branches, or a direct rotated-contact estimate replacing that argument.  The
+proof of Theorem
 `thm:three-square-thin` has also been formalized up to the compact center-area
 branch, with that branch represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
@@ -312,6 +318,12 @@ used for the even wide-strip lower thresholds.
   axis-aligned outside squares with all relevant center distances `< sqrt 2`
   and a non-obtuse angle at the central square give center-triangle area at
   least `1 / 2`.
+- `SquareFacts.ElementaryObstructions.axisAligned_sideSupport_of_disjoint_origin`
+  and `SquareFacts.ElementaryObstructions.axisAlignedCompactBranch_origin`:
+  classify two axis-aligned outside squares disjoint from the normalized central
+  square into right/left/above/below supporting-side cases, then combine the
+  checked same-side, opposite-side, and same-orientation adjacent branches to
+  prove the normalized axis-aligned compact center-area branch.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea`:
   checked reduction of Theorem `thm:three-square-thin` to the compact
   center-area branch.
