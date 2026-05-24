@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import itertools
+import math
 import time
 from dataclasses import dataclass
 from fractions import Fraction
@@ -93,6 +94,16 @@ class PairwiseViolation:
     second: int
     first_cell: AbstractCell
     second_cell: AbstractCell
+
+
+@dataclass(frozen=True)
+class OrderedChainViolation:
+    axis: str
+    squares: tuple[int, ...]
+    cells: tuple[AbstractCell, ...]
+    required_span: float
+    available_span: float
+    excess: float
 
 
 @dataclass
@@ -691,6 +702,243 @@ def add_pairwise_violation_cut(
             continue
         else:
             return 0
+    return add_clause(solver, tuple(sorted(set(clause))))
+
+
+ORDERED_CHAIN_SQRT_SCALE = 1_000_000
+
+
+def axis_low(cell: AbstractCell, axis: str, lines: Sequence[int]) -> int:
+    return lines[cell.y_low] if axis == "y" else lines[cell.x_low]
+
+
+def axis_high(cell: AbstractCell, axis: str, lines: Sequence[int]) -> int:
+    return lines[cell.y_high] if axis == "y" else lines[cell.x_high]
+
+
+def perpendicular_max_distance(
+    first: AbstractCell,
+    second: AbstractCell,
+    *,
+    axis: str,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+) -> int:
+    if axis == "y":
+        return interval_max_distance(
+            x_lines[first.x_low],
+            x_lines[first.x_high],
+            x_lines[second.x_low],
+            x_lines[second.x_high],
+        )
+    return interval_max_distance(
+        y_lines[first.y_low],
+        y_lines[first.y_high],
+        y_lines[second.y_low],
+        y_lines[second.y_high],
+    )
+
+
+def axis_gap_lower_bound_scaled(
+    first: AbstractCell,
+    second: AbstractCell,
+    *,
+    axis: str,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+) -> int:
+    perpendicular = perpendicular_max_distance(
+        first,
+        second,
+        axis=axis,
+        x_lines=x_lines,
+        y_lines=y_lines,
+    )
+    if perpendicular >= denominator:
+        return 0
+    root_square = denominator * denominator - perpendicular * perpendicular
+    return math.isqrt(root_square * ORDERED_CHAIN_SQRT_SCALE * ORDERED_CHAIN_SQRT_SCALE)
+
+
+def ordered_chain_axes(axis: str) -> tuple[str, ...]:
+    return ("x", "y") if axis == "both" else (axis,)
+
+
+def find_axis_ordered_chain_violations(
+    boxes: Sequence[CenterBox],
+    *,
+    axis: str,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    tolerance: float,
+    max_violations: int,
+) -> list[OrderedChainViolation]:
+    axis_lines = y_lines if axis == "y" else x_lines
+    cells_by_square = {box.square: box_cell(box) for box in boxes}
+    sorted_squares = sorted(
+        cells_by_square,
+        key=lambda square: (
+            axis_low(cells_by_square[square], axis, axis_lines),
+            axis_high(cells_by_square[square], axis, axis_lines),
+            square,
+        ),
+    )
+    tolerance_scaled = math.ceil(tolerance * denominator * ORDERED_CHAIN_SQRT_SCALE)
+    threshold_extra = max(0, tolerance_scaled)
+    violations: list[OrderedChainViolation] = []
+    for start_position, start_square in enumerate(sorted_squares):
+        start_cell = cells_by_square[start_square]
+        best_required: dict[int, int] = {start_square: 0}
+        predecessor: dict[int, int] = {}
+        for current_square in sorted_squares[start_position:]:
+            if current_square not in best_required:
+                continue
+            current_cell = cells_by_square[current_square]
+            required_scaled = best_required[current_square]
+            available_units = (
+                axis_high(current_cell, axis, axis_lines)
+                - axis_low(start_cell, axis, axis_lines)
+            )
+            excess_scaled = (
+                required_scaled
+                - available_units * ORDERED_CHAIN_SQRT_SCALE
+                - threshold_extra
+            )
+            if excess_scaled > 0:
+                chain = [current_square]
+                while chain[-1] != start_square:
+                    chain.append(predecessor[chain[-1]])
+                chain.reverse()
+                if len(chain) >= 3:
+                    chain_cells = tuple(cells_by_square[square] for square in chain)
+                    required_span = required_scaled / (
+                        denominator * ORDERED_CHAIN_SQRT_SCALE
+                    )
+                    available_span = available_units / denominator
+                    violations.append(
+                        OrderedChainViolation(
+                            axis=axis,
+                            squares=tuple(chain),
+                            cells=chain_cells,
+                            required_span=required_span,
+                            available_span=available_span,
+                            excess=required_span - available_span,
+                        )
+                    )
+                    if len(violations) >= max_violations:
+                        break
+
+            for next_square in sorted_squares:
+                if next_square == current_square:
+                    continue
+                next_cell = cells_by_square[next_square]
+                if axis_high(current_cell, axis, axis_lines) > axis_low(
+                    next_cell,
+                    axis,
+                    axis_lines,
+                ):
+                    continue
+                edge = axis_gap_lower_bound_scaled(
+                    current_cell,
+                    next_cell,
+                    axis=axis,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                )
+                candidate = required_scaled + edge
+                if candidate > best_required.get(next_square, -1):
+                    best_required[next_square] = candidate
+                    predecessor[next_square] = current_square
+        if len(violations) >= max_violations:
+            break
+    return violations
+
+
+def minimize_ordered_chain_violations(
+    violations: Sequence[OrderedChainViolation],
+    *,
+    max_violations: int,
+) -> list[OrderedChainViolation]:
+    unique: dict[tuple[int, ...], OrderedChainViolation] = {}
+    for violation in violations:
+        key = tuple(sorted(violation.squares))
+        current = unique.get(key)
+        if current is None or violation.excess > current.excess:
+            unique[key] = violation
+    ordered = sorted(
+        unique.values(),
+        key=lambda violation: (len(violation.squares), -violation.excess),
+    )
+    minimal: list[OrderedChainViolation] = []
+    minimal_square_sets: list[set[int]] = []
+    for violation in ordered:
+        square_set = set(violation.squares)
+        if any(other < square_set for other in minimal_square_sets):
+            continue
+        minimal.append(violation)
+        minimal_square_sets.append(square_set)
+        if len(minimal) >= max_violations:
+            break
+    return minimal
+
+
+def find_ordered_chain_violations(
+    boxes: Sequence[CenterBox],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    axis: str,
+    tolerance: float,
+    max_violations: int,
+) -> list[OrderedChainViolation]:
+    if len(boxes) < 2 or max_violations <= 0:
+        return []
+    violations: list[OrderedChainViolation] = []
+    for current_axis in ordered_chain_axes(axis):
+        violations.extend(
+            find_axis_ordered_chain_violations(
+                boxes,
+                axis=current_axis,
+                x_lines=x_lines,
+                y_lines=y_lines,
+                denominator=denominator,
+                tolerance=tolerance,
+                max_violations=max_violations,
+            )
+        )
+    return minimize_ordered_chain_violations(
+        violations,
+        max_violations=max_violations,
+    )
+
+
+def ordered_chain_cut_key(
+    violation: OrderedChainViolation,
+) -> tuple[tuple[int, AbstractCell], ...]:
+    return tuple(sorted(zip(violation.squares, violation.cells)))
+
+
+def add_ordered_chain_cut(
+    solver: Solver,
+    line_vars: LineVars,
+    unit_values: dict[int, bool],
+    violation: OrderedChainViolation,
+) -> int:
+    clause: list[int] = []
+    for square, cell in zip(violation.squares, violation.cells):
+        for literal in line_vars.cell_literals(square, cell):
+            unit_value = unit_values.get(abs(literal))
+            literal_value = literal > 0
+            if unit_value is None:
+                clause.append(-literal)
+            elif unit_value == literal_value:
+                continue
+            else:
+                return 0
     return add_clause(solver, tuple(sorted(set(clause))))
 
 
@@ -1355,24 +1603,66 @@ def pairwise_violation_payload(
     y_lines: Sequence[int],
     denominator: int,
 ) -> dict[str, object]:
-    def cell_payload(cell: AbstractCell) -> dict[str, object]:
-        return {
-            "x_line_indices": [cell.x_low, cell.x_high],
-            "y_line_indices": [cell.y_low, cell.y_high],
-            "x_interval": [
-                str(Fraction(x_lines[cell.x_low], denominator)),
-                str(Fraction(x_lines[cell.x_high], denominator)),
-            ],
-            "y_interval": [
-                str(Fraction(y_lines[cell.y_low], denominator)),
-                str(Fraction(y_lines[cell.y_high], denominator)),
-            ],
-        }
-
     return {
         "squares": [violation.first + 1, violation.second + 1],
-        "first_cell": cell_payload(violation.first_cell),
-        "second_cell": cell_payload(violation.second_cell),
+        "first_cell": abstract_cell_payload(
+            violation.first_cell,
+            x_lines=x_lines,
+            y_lines=y_lines,
+            denominator=denominator,
+        ),
+        "second_cell": abstract_cell_payload(
+            violation.second_cell,
+            x_lines=x_lines,
+            y_lines=y_lines,
+            denominator=denominator,
+        ),
+    }
+
+
+def abstract_cell_payload(
+    cell: AbstractCell,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+) -> dict[str, object]:
+    return {
+        "x_line_indices": [cell.x_low, cell.x_high],
+        "y_line_indices": [cell.y_low, cell.y_high],
+        "x_interval": [
+            str(Fraction(x_lines[cell.x_low], denominator)),
+            str(Fraction(x_lines[cell.x_high], denominator)),
+        ],
+        "y_interval": [
+            str(Fraction(y_lines[cell.y_low], denominator)),
+            str(Fraction(y_lines[cell.y_high], denominator)),
+        ],
+    }
+
+
+def ordered_chain_violation_payload(
+    violation: OrderedChainViolation,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+) -> dict[str, object]:
+    return {
+        "axis": violation.axis,
+        "squares": [square + 1 for square in violation.squares],
+        "required_span": violation.required_span,
+        "available_span": violation.available_span,
+        "excess": violation.excess,
+        "cells": [
+            abstract_cell_payload(
+                cell,
+                x_lines=x_lines,
+                y_lines=y_lines,
+                denominator=denominator,
+            )
+            for cell in violation.cells
+        ],
     }
 
 
@@ -1572,6 +1862,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         raise SystemExit("--n must be positive")
     if args.max_rectangle_checks < 0:
         raise SystemExit("--max-rectangle-checks must be nonnegative")
+    if args.ordered_chain_cuts and args.max_ordered_chain_violations_per_iteration <= 0:
+        raise SystemExit("--max-ordered-chain-violations-per-iteration must be positive")
+    if not math.isfinite(args.ordered_chain_tolerance) or args.ordered_chain_tolerance < 0:
+        raise SystemExit("--ordered-chain-tolerance must be a nonnegative finite value")
     if args.initial_rectangle_checks < 0:
         raise SystemExit("--initial-rectangle-checks must be nonnegative")
     if args.rectangle_check_growth_interval < 0:
@@ -1644,8 +1938,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     lazy_rectangle_cardinality_promotions = 0
     lazy_rectangle_cardinality_promotion_clauses = 0
     lazy_pairwise_cuts = 0
+    lazy_ordered_chain_cuts = 0
     last_boxes: list[CenterBox] = []
     last_pairwise_violations: list[PairwiseViolation] = []
+    last_ordered_chain_violations: list[OrderedChainViolation] = []
     last_violations: list[RectangleViolation] = []
     refinement_candidate_history: dict[tuple[str, Fraction], RefinementCandidate] = {}
     last_rectangle_checks = 0
@@ -1653,19 +1949,23 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     max_rectangle_check_limit_used = 0
     last_rectangle_checks_truncated = False
     total_pairwise_violations = 0
+    total_ordered_chain_violations = 0
     total_rectangle_violations = 0
     total_rectangle_checks = 0
     cegar_solve_seconds = 0.0
     cegar_model_decode_seconds = 0.0
     cegar_pairwise_scan_seconds = 0.0
+    cegar_ordered_chain_scan_seconds = 0.0
     cegar_rectangle_scan_seconds = 0.0
     cegar_pairwise_cut_seconds = 0.0
+    cegar_ordered_chain_cut_seconds = 0.0
     cegar_rectangle_cut_seconds = 0.0
     rectangle_cardinality_cut_keys: set[tuple[int, int, int, int, int]] = set()
     rectangle_exact_cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]] = set()
     rectangle_current_cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]] = set()
     rectangle_clause_keys: set[tuple[int, ...]] = set()
     pairwise_cut_keys: set[tuple[int, int, AbstractCell, AbstractCell]] = set()
+    ordered_chain_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     status = "unknown"
 
     with Solver(name=args.solver) as solver:
@@ -1813,6 +2113,25 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             last_rectangle_checks_truncated = truncated
             total_rectangle_violations += len(violations)
             total_rectangle_checks += checks
+            ordered_chain_scan_started = time.monotonic()
+            ordered_chain_violations = (
+                find_ordered_chain_violations(
+                    last_boxes,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                    axis=args.ordered_chain_axis,
+                    tolerance=args.ordered_chain_tolerance,
+                    max_violations=args.max_ordered_chain_violations_per_iteration,
+                )
+                if args.ordered_chain_cuts
+                else []
+            )
+            cegar_ordered_chain_scan_seconds += (
+                time.monotonic() - ordered_chain_scan_started
+            )
+            last_ordered_chain_violations = ordered_chain_violations
+            total_ordered_chain_violations += len(ordered_chain_violations)
             if args.refinement_suggestion_source == "history":
                 add_refinement_candidates(
                     refinement_candidate_history,
@@ -1830,6 +2149,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     f"rectangle_checks={checks}/{rectangle_check_limit}"
                     f"{' (truncated)' if truncated else ''}, "
                     f"pairwise_violations={len(pairwise_violations)}, "
+                    f"ordered_chain_violations={len(ordered_chain_violations)}, "
                     f"rectangle_violations={len(violations)}"
                 )
                 if args.report_boxes:
@@ -1876,6 +2196,32 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     print(
                         f"iteration {cegar_iterations}: added "
                         f"{added_pairwise} lazy pairwise clauses"
+                    )
+
+            added_ordered_chain = 0
+            ordered_chain_cut_started = time.monotonic()
+            for violation in ordered_chain_violations:
+                key = ordered_chain_cut_key(violation)
+                if key in ordered_chain_cut_keys:
+                    continue
+                ordered_chain_cut_keys.add(key)
+                ordered_chain_clause = add_ordered_chain_cut(
+                    solver,
+                    line_vars,
+                    unit_values,
+                    violation,
+                )
+                if ordered_chain_clause > 0:
+                    added_ordered_chain += ordered_chain_clause
+                    lazy_ordered_chain_cuts += 1
+            cegar_ordered_chain_cut_seconds += (
+                time.monotonic() - ordered_chain_cut_started
+            )
+            if added_ordered_chain > 0:
+                if args.verbose:
+                    print(
+                        f"iteration {cegar_iterations}: added "
+                        f"{added_ordered_chain} ordered-chain clauses"
                     )
 
             added_rectangle_clauses = 0
@@ -2015,8 +2361,11 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         f", promotions={added_rectangle_cardinality_promotions}"
                         f"{' (truncated)' if exact_truncated else ''}"
                     )
-            if added_pairwise + added_rectangle_clauses > 0:
+            if added_pairwise + added_ordered_chain + added_rectangle_clauses > 0:
                 continue
+            if ordered_chain_violations:
+                status = "unknown"
+                break
             if violations:
                 status = "cut_limit" if exact_truncated else "unknown"
                 break
@@ -2086,6 +2435,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             ),
             "cardinality_encoding": args.cardinality_encoding,
             "lazy_pairwise_cuts": lazy_pairwise_cuts,
+            "ordered_chain_cuts": args.ordered_chain_cuts,
+            "ordered_chain_axis": args.ordered_chain_axis,
+            "ordered_chain_tolerance": args.ordered_chain_tolerance,
+            "max_ordered_chain_violations_per_iteration": (
+                args.max_ordered_chain_violations_per_iteration
+            ),
+            "lazy_ordered_chain_cuts": lazy_ordered_chain_cuts,
             "cegar_iterations": cegar_iterations,
             "max_iterations": args.max_iterations,
             "pairwise_mode": args.pairwise_mode,
@@ -2110,13 +2466,16 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "last_rectangle_check_limit": last_rectangle_check_limit,
             "last_rectangle_checks_truncated": last_rectangle_checks_truncated,
             "total_pairwise_violations": total_pairwise_violations,
+            "total_ordered_chain_violations": total_ordered_chain_violations,
             "total_rectangle_violations": total_rectangle_violations,
             "total_rectangle_checks": total_rectangle_checks,
             "cegar_solve_seconds": cegar_solve_seconds,
             "cegar_model_decode_seconds": cegar_model_decode_seconds,
             "cegar_pairwise_scan_seconds": cegar_pairwise_scan_seconds,
+            "cegar_ordered_chain_scan_seconds": cegar_ordered_chain_scan_seconds,
             "cegar_rectangle_scan_seconds": cegar_rectangle_scan_seconds,
             "cegar_pairwise_cut_seconds": cegar_pairwise_cut_seconds,
+            "cegar_ordered_chain_cut_seconds": cegar_ordered_chain_cut_seconds,
             "cegar_rectangle_cut_seconds": cegar_rectangle_cut_seconds,
             "elapsed_seconds": time.monotonic() - started,
             "solver_stats": solver.accum_stats(),
@@ -2140,6 +2499,18 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     denominator=denominator,
                 )
                 for violation in last_pairwise_violations[: args.report_violations]
+            ]
+        if last_ordered_chain_violations:
+            result["last_ordered_chain_violations"] = [
+                ordered_chain_violation_payload(
+                    violation,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                )
+                for violation in last_ordered_chain_violations[
+                    : args.report_violations
+                ]
             ]
         if last_violations:
             result["last_violations"] = [
@@ -2257,6 +2628,35 @@ def build_parser() -> argparse.ArgumentParser:
             "cell cuts only the exact pair of current abstract cells; expanded "
             "greedily enlarges that pair while every placement inside the "
             "enlarged boxes is still too close"
+        ),
+    )
+    parser.add_argument(
+        "--ordered-chain-cuts",
+        action="store_true",
+        help=(
+            "lazily cut chains of line-cells whose pairwise center-distance "
+            "requirements cannot fit in their forced x/y order"
+        ),
+    )
+    parser.add_argument(
+        "--ordered-chain-axis",
+        choices=["x", "y", "both"],
+        default="both",
+        help="axis directions checked by --ordered-chain-cuts",
+    )
+    parser.add_argument(
+        "--max-ordered-chain-violations-per-iteration",
+        type=int,
+        default=16,
+        help="maximum ordered-chain violations extracted from one SAT model",
+    )
+    parser.add_argument(
+        "--ordered-chain-tolerance",
+        type=float,
+        default=0.0,
+        help=(
+            "extra real-coordinate slack required before an ordered-chain "
+            "violation is cut"
         ),
     )
     parser.add_argument("--max-rectangle-checks", type=int, default=2_000_000)
@@ -2405,7 +2805,7 @@ def main() -> None:
         "{status}: lines={x_lines}x{y_lines}, cells={cells}, vars={vars}, "
         "initial_clauses={initial}, pairwise={pairwise}, iterations={iterations}, "
         "pairwise_cuts={pairwise_cuts}, rectangle_rules={rules}, "
-        "rectangle_cuts={cuts}, "
+        "chain_cuts={chain_cuts}, rectangle_cuts={cuts}, "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
             x_lines=result.get("x_line_count", "-"),
@@ -2416,6 +2816,7 @@ def main() -> None:
             pairwise=result.get("pairwise_clauses", 0),
             iterations=result.get("cegar_iterations", 0),
             pairwise_cuts=result.get("lazy_pairwise_cuts", 0),
+            chain_cuts=result.get("lazy_ordered_chain_cuts", 0),
             rules=result.get("lazy_rectangle_rules", 0),
             cuts=result.get("lazy_rectangle_cuts", 0),
             elapsed=float(result["elapsed_seconds"]),
