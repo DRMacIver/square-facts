@@ -253,6 +253,16 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndMiddleDot`:
   replace the two endpoint dot-product hypotheses by a single nonpositive
   middle-angle dot product.
+- `SquareFacts.ElementaryObstructions.horizontal_gap_le_rectangle_width`,
+  `SquareFacts.ElementaryObstructions.endpoint_dots_nonneg_of_width_half_and_vertical_gaps`,
+  `SquareFacts.ElementaryObstructions.endpoint_dots_nonneg_of_ordered_rectangle_disjoint`,
+  and
+  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromOrderedRectangleAndTriangleArea`:
+  checked the ordered-rectangle endpoint-dot estimate used in Theorem
+  `thm:offset-chord-three`: in a width-`w <= 1/2` rectangle, height-ordered
+  adjacent disjoint centers force the perpendicular foot from the middle
+  center to lie between the endpoint centers, and this feeds the offset
+  endpoint-distance conclusion.
 - `SquareFacts.ElementaryObstructions.offsetChord_endpointLower_to_areaRatio`
   and
   `SquareFacts.ElementaryObstructions.offsetChord_areaRatio_mono_on_endpoint_interval`:
@@ -567,14 +577,16 @@ used for the even wide-strip lower thresholds.
    in the right-or-obtuse middle-angle case the endpoint dot products are
    derived automatically.  Strict area bounds are converted into the
    signed-offset hypotheses through the determinant form of `r = 2*Delta/c`,
-   and the final offset scalar comparison with `D + 2*P/D` is checked.
+   the offset proof's ordered-rectangle endpoint dot-product estimate is
+   checked under the width-half and height-order hypotheses, and the final
+   offset scalar comparison with `D + 2*P/D` is checked.
    The endpoint half-chord parameter intervals,
    parameter-disjointness bridge, abstract real-line interval-separation step,
    composed endpoint-distance framework, and generic endpoint-parameter bridge
    for a transported chord interval containing the foot are also checked; the
    next chord target is the theorem-level triangle/rectangle assembly that
-   supplies the endpoint-distance, area, and middle-angle or endpoint
-   dot-product hypotheses.
+   supplies the endpoint-distance, area, width-half, and middle-angle or
+   ordered-rectangle hypotheses.
    The diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree

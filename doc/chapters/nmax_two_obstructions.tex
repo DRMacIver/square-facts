@@ -927,7 +927,11 @@ dot products.  It also checks the determinant form of the relation
 bounds, and checks that the transported offset chord can be chosen with a
 foot-containing parameter interval.  Hence it checks the corresponding
 endpoint-distance conclusion once the ordered rectangle setup supplies the
-endpoint-distance, area, and endpoint dot-product hypotheses.
+endpoint-distance and area hypotheses.  Lean also checks the ordered-rectangle
+endpoint-dot estimate used here: in a width-\(w\leq1/2\) rectangle, two
+height-ordered adjacent disjoint center pairs force the perpendicular foot from
+the middle center to lie between the endpoint centers, and this feeds the
+offset endpoint-distance conclusion.
 Lean also checks the scalar conversion from this endpoint-distance conclusion,
 the area ratio \(P/c\), and the offset bound \(r\leq P/c\) to
 \(1+\sqrt2\leq c+2P/c\), as well as the final monotonic comparison
