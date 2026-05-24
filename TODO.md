@@ -113,6 +113,9 @@ then the determinant is already at least `1`, so the center-area bound follows
 for that signed subcase.  The right/upper representative also has both signs
 of each outside square's displayed first-normal finite-axis threshold checked:
 each sign is just one of the northeast or southwest unit-separator cases.
+Coordinate reflections now carry these first-normal triangle-area conclusions
+to the left/upper, right/lower, and left/lower adjacent side positions, matching
+the already-reflected southeast-oriented second-normal forms.
 The remaining work is therefore the finite-axis/contact specialization replacing
 that arbitrary scalar separator by one of the square axes, or another
 sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
@@ -610,6 +613,22 @@ used for the even wide-strip lower thresholds.
   first-normal threshold now give the signed determinant bound, and hence the
   center-triangle area lower bound, without an additional half-width ordering
   hypothesis.
+- Lean also proves the reflected first-normal triangle-area forms
+  `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_rightOrientation_relativeFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_rightOrientation_relativeNegFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_rightOrientation_relativeFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_rightOrientation_relativeNegFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_rightOrientation_relativeFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_rightOrientation_relativeNegFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_upperOrientation_relativeFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_upperOrientation_relativeNegFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_lowerOrientation_relativeFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_lowerOrientation_relativeNegFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_lowerOrientation_relativeFirstSep`,
+  and
+  `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_lowerOrientation_relativeNegFirstSep`,
+  covering both signs of the chosen side square's displayed first normal in the
+  left/upper, right/lower, and left/lower adjacent side choices.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep`,

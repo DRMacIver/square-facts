@@ -504,6 +504,18 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrienta
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_relativeFirstSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegFirstSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_relativeNegFirstSep
+SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_rightOrientation_relativeFirstSep
+SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_rightOrientation_relativeNegFirstSep
+SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_rightOrientation_relativeFirstSep
+SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_rightOrientation_relativeNegFirstSep
+SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_rightOrientation_relativeFirstSep
+SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_rightOrientation_relativeNegFirstSep
+SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_upperOrientation_relativeFirstSep
+SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_upperOrientation_relativeNegFirstSep
+SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_lowerOrientation_relativeFirstSep
+SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_lowerOrientation_relativeNegFirstSep
+SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_lowerOrientation_relativeFirstSep
+SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_lowerOrientation_relativeNegFirstSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep
@@ -881,11 +893,12 @@ reuse.
    that case the determinant is already at least `1`.  In the right/upper
    representative, Lean also checks both signs of each outside square's displayed
    first-normal threshold, by specializing the northeast and southwest
-   unit-separator theorems.  Coordinate-reflected
-   adjacent positions are no longer part of this gap: Lean now proves the
-   corresponding triangle-area forms for the left/upper, right/lower, and
-   left/lower side choices, with the reflected sign convention on the chosen
-   displayed normal.  The remaining finite-axis gap
+   unit-separator theorems.  Coordinate-reflected adjacent positions are no
+   longer part of this particular finite-axis gap: Lean now proves the
+   corresponding first-normal and southeast-oriented second-normal triangle-area
+   forms for the left/upper, right/lower, and left/lower side choices, with the
+   reflected sign convention on the chosen displayed normal.  The remaining
+   finite-axis gap
    is the remaining finite-axis/contact specialization needed to replace that
    arbitrary separating direction by one of the checked
    relative-projection, support-threshold, or half-width-ordered configurations.
