@@ -537,6 +537,58 @@ lemma linearFunctional_halfWidth_sum_pos_of_unitDirection
       (a := a) (b := b) (c := c₂) (s := s₂) hunit hcircle₂
   positivity
 
+private lemma one_le_abs_add_abs_of_sq_sum_eq_one
+    {x y : ℝ} (h : x ^ 2 + y ^ 2 = 1) :
+    1 ≤ |x| + |y| := by
+  have hnonneg : 0 ≤ |x| + |y| := by positivity
+  have hsquares :
+      (1 : ℝ) ^ 2 ≤ (|x| + |y|) ^ 2 := by
+    calc
+      (1 : ℝ) ^ 2 = x ^ 2 + y ^ 2 := by rw [h]; ring
+      _ = |x| ^ 2 + |y| ^ 2 := by rw [sq_abs, sq_abs]
+      _ ≤ (|x| + |y|) ^ 2 := by
+        nlinarith [mul_nonneg (abs_nonneg x) (abs_nonneg y)]
+  exact (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) hnonneg).1 hsquares
+
+/--
+The projected half-width of a rotated unit square is at least `1 / 2` in every
+unit direction.
+-/
+lemma linearFunctional_halfWidth_ge_half_of_unitDirection
+    {a b c s : ℝ}
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (1 : ℝ) / 2 ≤ (|a * c + b * s| + |-(a * s) + b * c|) / 2 := by
+  let X : ℝ := a * c + b * s
+  let Y : ℝ := -(a * s) + b * c
+  have hsq : X ^ 2 + Y ^ 2 = 1 := by
+    dsimp [X, Y]
+    nlinarith [hunit, hcircle]
+  have hsum : 1 ≤ |X| + |Y| :=
+    one_le_abs_add_abs_of_sq_sum_eq_one hsq
+  dsimp [X, Y] at hsum
+  nlinarith
+
+/--
+Two rotated unit squares have total projected half-width at least `1` in every
+unit direction.
+-/
+lemma linearFunctional_halfWidth_sum_ge_one_of_unitDirection
+    {a b c₁ s₁ c₂ s₂ : ℝ}
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+    (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1) :
+    1 ≤
+      (|a * c₁ + b * s₁| + |-(a * s₁) + b * c₁|) / 2
+        + (|a * c₂ + b * s₂| + |-(a * s₂) + b * c₂|) / 2 := by
+  have h₁ :=
+    linearFunctional_halfWidth_ge_half_of_unitDirection
+      (a := a) (b := b) (c := c₁) (s := s₁) hunit hcircle₁
+  have h₂ :=
+    linearFunctional_halfWidth_ge_half_of_unitDirection
+      (a := a) (b := b) (c := c₂) (s := s₂) hunit hcircle₂
+  linarith
+
 /--
 The projected half-width of a square in its negative displayed second-axis
 direction is `1 / 2`.
@@ -6509,6 +6561,152 @@ lemma rightUpper_det_ge_one_of_strongLocalSep
     nlinarith
   linarith
 
+private lemma half_add_half_sum_ge_one_of_nonneg_circle
+    {c s : ℝ} (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    1 ≤ ((1 : ℝ) + c + s) / 2 := by
+  have hcs_nonneg : 0 ≤ c + s := by positivity
+  have hcs_sq_ge_one : 1 ≤ (c + s) ^ 2 := by
+    nlinarith [mul_nonneg hc0 hs0]
+  have hcs_ge_one : 1 ≤ c + s :=
+    (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) hcs_nonneg).1
+      (by simpa using hcs_sq_ge_one)
+  nlinarith
+
+/--
+Scalar determinant support estimate for a northeast-pointing separating normal.
+
+If determinant failure has already forced the displacement from the right square
+to the upper square to be `(-X, Y)` with `X, Y >= 0`, then any unit separator
+with nonnegative coordinates gives enough vertical separation by itself.  The
+only support input used is that two unit squares have total projected half-width
+at least `1` in every unit direction.
+-/
+private lemma rightUpper_support_det_ge_one_of_northeast_unitSeparator
+    {c s p q a b X Y : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hcircle' : p ^ 2 + q ^ 2 = 1)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (hX : 0 ≤ X) (hY : 0 ≤ Y)
+    (ha0 : 0 ≤ a) (hb0 : 0 ≤ b)
+    (hsep :
+      (|a * c + b * s| + |-(a * s) + b * c|) / 2
+          + (|a * p + b * q| + |-(a * q) + b * p|) / 2
+        ≤ -a * X + b * Y)
+    (hd : X ^ 2 + Y ^ 2 ≤ 2) :
+    1 ≤ ((1 + p + q) / 2) * X + ((1 + c + s) / 2) * Y - X * Y := by
+  let H : ℝ := ((1 : ℝ) + c + s) / 2
+  let K : ℝ := ((1 : ℝ) + p + q) / 2
+  have hHge_one : 1 ≤ H := by
+    simpa [H] using half_add_half_sum_ge_one_of_nonneg_circle hc0 hs0 hcircle
+  have hKge_one : 1 ≤ K := by
+    simpa [K] using half_add_half_sum_ge_one_of_nonneg_circle hp0 hq0 hcircle'
+  have hsupport_ge :
+      1 ≤
+        (|a * c + b * s| + |-(a * s) + b * c|) / 2
+          + (|a * p + b * q| + |-(a * q) + b * p|) / 2 :=
+    linearFunctional_halfWidth_sum_ge_one_of_unitDirection
+      (a := a) (b := b) (c₁ := c) (s₁ := s) (c₂ := p) (s₂ := q)
+      hunit hcircle hcircle'
+  have hlin : 1 ≤ -a * X + b * Y := le_trans hsupport_ge hsep
+  have hb_le_one : b ≤ 1 := by
+    have hb_sq_le : b ^ 2 ≤ 1 := by nlinarith [sq_nonneg a]
+    exact (sq_le_sq₀ hb0 (by norm_num : (0 : ℝ) ≤ 1)).1 (by simpa using hb_sq_le)
+  have hneg_part : -a * X ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr ha0) hX
+  have hY_ge_one : 1 ≤ Y := by
+    have hbY_ge_one : 1 ≤ b * Y := by nlinarith
+    have hbY_le_Y : b * Y ≤ Y := by
+      simpa [one_mul] using mul_le_mul_of_nonneg_right hb_le_one hY
+    exact le_trans hbY_ge_one hbY_le_Y
+  have hX_le_one : X ≤ 1 := by
+    have hYsq_ge_one : 1 ≤ Y ^ 2 := by
+      have hsq := (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) hY).2 hY_ge_one
+      simpa using hsq
+    have hXsq_le_one : X ^ 2 ≤ 1 := by nlinarith
+    exact (sq_le_sq₀ hX (by norm_num : (0 : ℝ) ≤ 1)).1 (by simpa using hXsq_le_one)
+  change 1 ≤ K * X + H * Y - X * Y
+  have hbase : 1 ≤ X + Y - X * Y := by
+    have hprod : 0 ≤ (1 - X) * (Y - 1) :=
+      mul_nonneg (by linarith) (by linarith)
+    nlinarith
+  have hKextra : 0 ≤ (K - 1) * X := mul_nonneg (by linarith) hX
+  have hHextra : 0 ≤ (H - 1) * Y := mul_nonneg (by linarith) hY
+  have hrewrite :
+      K * X + H * Y - X * Y =
+        (X + Y - X * Y) + (K - 1) * X + (H - 1) * Y := by
+    ring
+  rw [hrewrite]
+  nlinarith
+
+/--
+Scalar determinant support estimate for a southwest-pointing separating normal.
+
+This is the horizontal analogue of
+`rightUpper_support_det_ge_one_of_northeast_unitSeparator`.
+-/
+private lemma rightUpper_support_det_ge_one_of_southwest_unitSeparator
+    {c s p q a b X Y : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hcircle' : p ^ 2 + q ^ 2 = 1)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (hX : 0 ≤ X) (hY : 0 ≤ Y)
+    (ha0 : a ≤ 0) (hb0 : b ≤ 0)
+    (hsep :
+      (|a * c + b * s| + |-(a * s) + b * c|) / 2
+          + (|a * p + b * q| + |-(a * q) + b * p|) / 2
+        ≤ -a * X + b * Y)
+    (hd : X ^ 2 + Y ^ 2 ≤ 2) :
+    1 ≤ ((1 + p + q) / 2) * X + ((1 + c + s) / 2) * Y - X * Y := by
+  let H : ℝ := ((1 : ℝ) + c + s) / 2
+  let K : ℝ := ((1 : ℝ) + p + q) / 2
+  have hHge_one : 1 ≤ H := by
+    simpa [H] using half_add_half_sum_ge_one_of_nonneg_circle hc0 hs0 hcircle
+  have hKge_one : 1 ≤ K := by
+    simpa [K] using half_add_half_sum_ge_one_of_nonneg_circle hp0 hq0 hcircle'
+  have hsupport_ge :
+      1 ≤
+        (|a * c + b * s| + |-(a * s) + b * c|) / 2
+          + (|a * p + b * q| + |-(a * q) + b * p|) / 2 :=
+    linearFunctional_halfWidth_sum_ge_one_of_unitDirection
+      (a := a) (b := b) (c₁ := c) (s₁ := s) (c₂ := p) (s₂ := q)
+      hunit hcircle hcircle'
+  have hlin : 1 ≤ -a * X + b * Y := le_trans hsupport_ge hsep
+  have hnega_nonneg : 0 ≤ -a := by linarith
+  have hnega_le_one : -a ≤ 1 := by
+    have ha_sq_le : (-a) ^ 2 ≤ 1 := by nlinarith [sq_nonneg b]
+    exact (sq_le_sq₀ hnega_nonneg (by norm_num : (0 : ℝ) ≤ 1)).1
+      (by simpa using ha_sq_le)
+  have hb_part : b * Y ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hb0 hY
+  have hX_ge_one : 1 ≤ X := by
+    have haX_ge_one : 1 ≤ (-a) * X := by nlinarith
+    have haX_le_X : (-a) * X ≤ X := by
+      simpa [one_mul] using mul_le_mul_of_nonneg_right hnega_le_one hX
+    exact le_trans haX_ge_one haX_le_X
+  have hY_le_one : Y ≤ 1 := by
+    have hXsq_ge_one : 1 ≤ X ^ 2 := by
+      have hsq := (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) hX).2 hX_ge_one
+      simpa using hsq
+    have hYsq_le_one : Y ^ 2 ≤ 1 := by nlinarith
+    exact (sq_le_sq₀ hY (by norm_num : (0 : ℝ) ≤ 1)).1 (by simpa using hYsq_le_one)
+  change 1 ≤ K * X + H * Y - X * Y
+  have hbase : 1 ≤ X + Y - X * Y := by
+    have hprod : 0 ≤ (X - 1) * (1 - Y) :=
+      mul_nonneg (by linarith) (by linarith)
+    nlinarith
+  have hKextra : 0 ≤ (K - 1) * X := mul_nonneg (by linarith) hX
+  have hHextra : 0 ≤ (H - 1) * Y := mul_nonneg (by linarith) hY
+  have hrewrite :
+      K * X + H * Y - X * Y =
+        (X + Y - X * Y) + (K - 1) * X + (H - 1) * Y := by
+    ring
+  rw [hrewrite]
+  nlinarith
+
 /--
 Positive first-local-coordinate branch for the normalized right/upper adjacent
 geometry.
@@ -7290,6 +7488,210 @@ theorem exists_unitSeparator_not_southeast_of_adjacentRightAbove_det_lt_one
   exact ⟨a, b, hunit, hsep,
     adjacentRightAbove_unitSeparator_not_southeast_of_det_lt_one
       hcircleB hcircleC hB_right hC_above hBsmall hCsmall hdot hdet hunit hsep⟩
+
+/--
+If a separating normal in the compact right/upper adjacent branch points
+northeast, then it already forces the determinant bound.
+
+This uses only the universal `>= 1` lower bound for the total projected
+half-width of two unit squares.  Thus, under determinant failure, a supplied
+separator cannot point northeast.
+-/
+lemma adjacentRightAbove_det_ge_one_of_northeast_unitSeparator
+    {B C : Point} {cB sB cC sC a b : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (ha0 : 0 ≤ a) (hb0 : 0 ≤ b)
+    (hsep :
+      (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2
+        ≤ a * (C.1 - B.1) + b * (C.2 - B.2)) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  by_contra hnot
+  have hdet : B.1 * C.2 - B.2 * C.1 < 1 := lt_of_not_ge hnot
+  have hsigns :=
+    adjacentRightAbove_det_lt_one_forces_delta_signs
+      hcircleB hcircleC hB_right hC_above hBsmall hCsmall hdot hdet
+  set X : ℝ := B.1 - C.1
+  set Y : ℝ := C.2 - B.2
+  have hX : 0 ≤ X := by dsimp [X]; linarith
+  have hY : 0 ≤ Y := by dsimp [Y]; linarith
+  have hsepXY :
+      (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2
+        ≤ -a * X + b * Y := by
+    dsimp [X, Y]
+    convert hsep using 1
+    ring
+  have hdXY : X ^ 2 + Y ^ 2 ≤ 2 := by
+    have hBCle : sqDistance B C ≤ 2 := le_of_lt hBCsmall
+    have hBCcoord : (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 ≤ 2 := by
+      simpa [sqDistance] using hBCle
+    have hsq_eq : (B.1 - C.1) ^ 2 = (C.1 - B.1) ^ 2 := by ring
+    dsimp [X, Y]
+    nlinarith
+  have hcorner :
+      1 ≤ ((1 + cC + sC) / 2) * X + ((1 + cB + sB) / 2) * Y - X * Y :=
+    rightUpper_support_det_ge_one_of_northeast_unitSeparator
+      hcB0 hsB0 hcC0 hsC0 hcircleB hcircleC hunit hX hY ha0 hb0 hsepXY hdXY
+  have hx : ((1 : ℝ) + cB + sB) / 2 ≤ B.1 :=
+    center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hv : ((1 : ℝ) + cC + sC) / 2 ≤ C.2 :=
+    center_secondCoord_ge_half_add_half_sum_of_openUnitSquare_above
+      (q := C) (c := cC) (s := sC) hcircleC hC_above
+  have hcorner_le_det :
+      ((1 + cC + sC) / 2) * X + ((1 + cB + sB) / 2) * Y - X * Y
+        ≤ B.1 * C.2 - B.2 * C.1 := by
+    have hxpart : ((1 + cB + sB) / 2) * Y ≤ B.1 * Y :=
+      mul_le_mul_of_nonneg_right hx hY
+    have hvpart : ((1 + cC + sC) / 2) * X ≤ C.2 * X :=
+      mul_le_mul_of_nonneg_right hv hX
+    have hdet_expr :
+        B.1 * C.2 - B.2 * C.1 = C.2 * X + B.1 * Y - X * Y := by
+      dsimp [X, Y]
+      ring
+    rw [hdet_expr]
+    nlinarith
+  linarith
+
+/--
+If a separating normal in the compact right/upper adjacent branch points
+southwest, then it already forces the determinant bound.
+-/
+lemma adjacentRightAbove_det_ge_one_of_southwest_unitSeparator
+    {B C : Point} {cB sB cC sC a b : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (ha0 : a ≤ 0) (hb0 : b ≤ 0)
+    (hsep :
+      (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2
+        ≤ a * (C.1 - B.1) + b * (C.2 - B.2)) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  by_contra hnot
+  have hdet : B.1 * C.2 - B.2 * C.1 < 1 := lt_of_not_ge hnot
+  have hsigns :=
+    adjacentRightAbove_det_lt_one_forces_delta_signs
+      hcircleB hcircleC hB_right hC_above hBsmall hCsmall hdot hdet
+  set X : ℝ := B.1 - C.1
+  set Y : ℝ := C.2 - B.2
+  have hX : 0 ≤ X := by dsimp [X]; linarith
+  have hY : 0 ≤ Y := by dsimp [Y]; linarith
+  have hsepXY :
+      (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2
+        ≤ -a * X + b * Y := by
+    dsimp [X, Y]
+    convert hsep using 1
+    ring
+  have hdXY : X ^ 2 + Y ^ 2 ≤ 2 := by
+    have hBCle : sqDistance B C ≤ 2 := le_of_lt hBCsmall
+    have hBCcoord : (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 ≤ 2 := by
+      simpa [sqDistance] using hBCle
+    have hsq_eq : (B.1 - C.1) ^ 2 = (C.1 - B.1) ^ 2 := by ring
+    dsimp [X, Y]
+    nlinarith
+  have hcorner :
+      1 ≤ ((1 + cC + sC) / 2) * X + ((1 + cB + sB) / 2) * Y - X * Y :=
+    rightUpper_support_det_ge_one_of_southwest_unitSeparator
+      hcB0 hsB0 hcC0 hsC0 hcircleB hcircleC hunit hX hY ha0 hb0 hsepXY hdXY
+  have hx : ((1 : ℝ) + cB + sB) / 2 ≤ B.1 :=
+    center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hv : ((1 : ℝ) + cC + sC) / 2 ≤ C.2 :=
+    center_secondCoord_ge_half_add_half_sum_of_openUnitSquare_above
+      (q := C) (c := cC) (s := sC) hcircleC hC_above
+  have hcorner_le_det :
+      ((1 + cC + sC) / 2) * X + ((1 + cB + sB) / 2) * Y - X * Y
+        ≤ B.1 * C.2 - B.2 * C.1 := by
+    have hxpart : ((1 + cB + sB) / 2) * Y ≤ B.1 * Y :=
+      mul_le_mul_of_nonneg_right hx hY
+    have hvpart : ((1 + cC + sC) / 2) * X ≤ C.2 * X :=
+      mul_le_mul_of_nonneg_right hv hX
+    have hdet_expr :
+        B.1 * C.2 - B.2 * C.1 = C.2 * X + B.1 * Y - X * Y := by
+      dsimp [X, Y]
+      ring
+    rw [hdet_expr]
+    nlinarith
+  linarith
+
+/--
+Under determinant failure in the sign-normalized compact right/upper branch, any
+separating unit normal supplied by disjointness must point northwest.
+
+The earlier lemma ruled out the southeast quadrant.  The two determinant
+estimates above rule out the northeast and southwest quadrants, leaving
+`a < 0` and `0 < b`.
+-/
+lemma adjacentRightAbove_unitSeparator_northwest_of_det_lt_one
+    {B C : Point} {cB sB cC sC a b : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hdet : B.1 * C.2 - B.2 * C.1 < 1)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (hsep :
+      (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2
+        ≤ a * (C.1 - B.1) + b * (C.2 - B.2)) :
+    a < 0 ∧ 0 < b := by
+  have hnot_southeast :=
+    adjacentRightAbove_unitSeparator_not_southeast_of_det_lt_one
+      hcircleB hcircleC hB_right hC_above hBsmall hCsmall hdot hdet hunit hsep
+  constructor
+  · by_contra hnot_a
+    have ha0 : 0 ≤ a := le_of_not_gt hnot_a
+    by_cases hbpos : 0 < b
+    · have hdet_ge :=
+        adjacentRightAbove_det_ge_one_of_northeast_unitSeparator
+          hcB0 hsB0 hcC0 hsC0 hcircleB hcircleC hB_right hC_above
+          hBsmall hCsmall hBCsmall hdot hunit ha0 (le_of_lt hbpos) hsep
+      linarith
+    · have hb_nonpos : b ≤ 0 := le_of_not_gt hbpos
+      exact hnot_southeast ⟨ha0, hb_nonpos⟩
+  · by_contra hnot_b
+    have hb_nonpos : b ≤ 0 := le_of_not_gt hnot_b
+    by_cases ha_neg : a < 0
+    · have hdet_ge :=
+        adjacentRightAbove_det_ge_one_of_southwest_unitSeparator
+          hcB0 hsB0 hcC0 hsC0 hcircleB hcircleC hB_right hC_above
+          hBsmall hCsmall hBCsmall hdot hunit (le_of_lt ha_neg) hb_nonpos hsep
+      linarith
+    · have ha0 : 0 ≤ a := le_of_not_gt ha_neg
+      exact hnot_southeast ⟨ha0, hb_nonpos⟩
 
 /--
 In the compact right/upper branch, a natural separating-axis inequality along
