@@ -938,9 +938,12 @@ the area ratio \(P/c\), and the offset bound \(r\leq P/c\), itself derived
 from the rectangle area bound, to \(1+\sqrt2\leq c+2P/c\).  It also derives
 the endpoint-distance interval \(2d\leq c\leq D\), checks the final monotonic
 comparison \(c+2P/c\leq D+2P/D\) when \(P\leq2d^2\), and assembles these
-pieces into a contradiction from the theorem-level scalar hypotheses,
-conditional on the strict area inequality required by the open-square chord
-package.
+pieces into an ordered-rectangle contradiction from the theorem-level scalar
+hypotheses.  In the ordered setup, Lean derives the strict area inequality
+required by the open-square chord package from the ordered height span and the
+final strict scalar hypothesis; the remaining formalization work is to package
+this ordered-center contradiction as the arbitrary three-center and \(N_{\max}\)
+statement.
 Informally, the
 three intervals on \(\ell\) have disjoint interiors, so the endpoint segment
 must have length at least

@@ -45,8 +45,9 @@ See `TODO.md` for current follow-up tasks and verification commands.
   rectangles, the coordinate non-obtuse criterion, and the checked reduction of
   the `1 x s`, area-diameter, and diagonal-sensitive obstructions to the
   quoted center-area lemma.  It also contains checked scalar inequalities used
-  by the short-offset and offset square chord lemmas, plus coordinate span and
-  scalar ingredients for the wide-strip obtuse-triple obstruction.
+  by the short-offset and offset square chord lemmas, the ordered-rectangle
+  offset chord contradiction, and coordinate span and scalar ingredients for the
+  wide-strip obtuse-triple obstruction.
 - `SquareFacts/LatticeConstructions.lean` contains checked lower-bound
   constructions from the lattice-construction chapter, starting with the
   diagonal chain, side-midpoint three-center seed, alternating 45-degree chain,
@@ -471,14 +472,17 @@ SquareFacts.ElementaryObstructions.vertical_gap_le_rectangle_height
 SquareFacts.ElementaryObstructions.width_le_half_of_area_le_gap
 SquareFacts.ElementaryObstructions.endpoint_dots_nonneg_of_width_half_and_vertical_gaps
 SquareFacts.ElementaryObstructions.endpoint_dots_nonneg_of_ordered_rectangle_disjoint
+SquareFacts.ElementaryObstructions.offsetChord_height_span_of_ordered_rectangle_disjoint
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromOrderedRectangleAndTriangleArea
 SquareFacts.ElementaryObstructions.endpoint_dots_nonneg_of_ordered_rectangle_disjoint_of_area_le_gap
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromOrderedRectangleAreaGapAndTriangleArea
 SquareFacts.ElementaryObstructions.offsetChord_endpointLower_to_areaRatio
 SquareFacts.ElementaryObstructions.offsetChord_areaRatio_mono_on_endpoint_interval
 SquareFacts.ElementaryObstructions.offsetChord_scalar_contradiction_from_endpoint_bounds
+SquareFacts.ElementaryObstructions.offsetChord_area_gap_strict_of_height_span_and_final
 SquareFacts.ElementaryObstructions.offsetChord_endpointDistance_bounds_of_ordered_rectangle_disjoint
 SquareFacts.ElementaryObstructions.offsetChord_orderedRectangle_contradiction_of_strict_area
+SquareFacts.ElementaryObstructions.offsetChord_orderedRectangle_contradiction
 SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle
 SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle
 SquareFacts.ElementaryObstructions.vertical_gap_ge_sqrt_one_sub_sq_of_sqDistance_ge_one
@@ -605,8 +609,9 @@ reuse.
    endpoint-controlled rectangle containment, and the corresponding unsheared
    endpoint-controlled construction theorem.  Apart from the checked
    inscribed-disk/center-line chord support lemmas, normalized short/offset
-   vertical chord packages, and arbitrary-orientation endpoint chord bounds,
-   the remaining chord-geometry statements, the exact
+   vertical chord packages, arbitrary-orientation endpoint chord bounds, and the
+   ordered-rectangle offset chord contradiction, the remaining theorem-level
+   chord packaging, the exact
    four-square and wide sheared-strip band
    geometric/counting corollaries, the rational-offset unconditional/general
    height/full bounding-box span calculation, and the quoted center-area lemma

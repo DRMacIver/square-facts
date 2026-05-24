@@ -38,7 +38,8 @@ in Theorem `thm:wide-three-square-sheared-threshold`, again with
 `lem:center-area` represented as an explicit hypothesis.  The `r = 1`
 two-column construction used for the construction half of that theorem is
 checked as an explicit three-square configuration.  Lean also checks the
-conditional ordered-center no-four reduction in the upper-bound half of
+ordered-rectangle offset chord contradiction, the conditional ordered-center
+no-four reduction in the upper-bound half of
 Corollary `cor:exact-four-square-sheared-threshold`, deriving the first-three
 vertical-span lower bound by translating those centers to their span rectangle.
 Nat-indexed odd/even ordered-center bridge forms of Corollary
@@ -260,6 +261,7 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.width_le_half_of_area_le_gap`,
   `SquareFacts.ElementaryObstructions.endpoint_dots_nonneg_of_width_half_and_vertical_gaps`,
   `SquareFacts.ElementaryObstructions.endpoint_dots_nonneg_of_ordered_rectangle_disjoint`,
+  `SquareFacts.ElementaryObstructions.offsetChord_height_span_of_ordered_rectangle_disjoint`,
   `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromOrderedRectangleAndTriangleArea`,
   `SquareFacts.ElementaryObstructions.endpoint_dots_nonneg_of_ordered_rectangle_disjoint_of_area_le_gap`,
   and
@@ -278,13 +280,15 @@ used for the even wide-strip lower thresholds.
   comparing `c + 2*P/c` to `D + 2*P/D` on the ordered endpoint-distance
   interval.
 - `SquareFacts.ElementaryObstructions.offsetChord_scalar_contradiction_from_endpoint_bounds`,
+  `SquareFacts.ElementaryObstructions.offsetChord_area_gap_strict_of_height_span_and_final`,
   `SquareFacts.ElementaryObstructions.offsetChord_endpointDistance_bounds_of_ordered_rectangle_disjoint`,
+  `SquareFacts.ElementaryObstructions.offsetChord_orderedRectangle_contradiction_of_strict_area`,
   and
-  `SquareFacts.ElementaryObstructions.offsetChord_orderedRectangle_contradiction_of_strict_area`:
+  `SquareFacts.ElementaryObstructions.offsetChord_orderedRectangle_contradiction`:
   assembled the checked offset-chord proof pieces into a contradiction from
-  the theorem-level scalar hypotheses and ordered rectangle setup, conditional
-  only on the remaining strict open-square area hypothesis
-  `triangleArea p q m < c/4`.
+  the theorem-level scalar hypotheses and ordered rectangle setup.  The strict
+  open-square area hypothesis is now derived from the ordered height span and
+  final strict scalar hypothesis.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -595,15 +599,16 @@ used for the even wide-strip lower thresholds.
    non-strict rectangle-area bounds are converted into `r <= P/c`, the offset
    proof's ordered-rectangle endpoint dot-product estimate is checked under
    the height-order and area-gap hypotheses, including the derivation of the
-   width-half condition, and the endpoint-distance bounds plus final scalar
-   comparison with `D + 2*P/D` are assembled into a contradiction conditional
-   on the remaining strict area hypothesis.
+   width-half condition.  The ordered height span now also discharges the strict
+   open-square area hypothesis under the final strict scalar inequality, and
+   the endpoint-distance bounds plus final scalar comparison with `D + 2*P/D`
+   are assembled into an ordered-rectangle contradiction.
    The endpoint half-chord parameter intervals,
    parameter-disjointness bridge, abstract real-line interval-separation step,
    composed endpoint-distance framework, and generic endpoint-parameter bridge
    for a transported chord interval containing the foot are also checked; the
-   next chord target is to remove or justify the strict area hypothesis needed
-   by the open-square offset chord package.
+   next chord target is packaging the ordered-center contradiction into the
+   final arbitrary three-center statement and corresponding `N_max` wrapper.
    The diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree
