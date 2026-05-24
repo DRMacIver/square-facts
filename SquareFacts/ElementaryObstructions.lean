@@ -5262,6 +5262,167 @@ lemma adjacentRightAbove_triangleArea_ge_half_of_coordinate_gap
     (x := B.1) (y := B.2) (u := C.1) (v := C.2)
     hx hv hBcoord hCcoord hdotcoord hgap
 
+private lemma triangleArea_reflectFirstCoord_origin (B C : Point) :
+    triangleArea ((0, 0) : Point)
+        ((-B.1, B.2) : Point) ((-C.1, C.2) : Point) =
+      triangleArea ((0, 0) : Point) B C := by
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  simp only [sub_zero]
+  have hdet :
+      (-B.1) * C.2 - B.2 * (-C.1) =
+        -(B.1 * C.2 - B.2 * C.1) := by
+    ring
+  rw [hdet, abs_neg]
+
+private lemma triangleArea_reflectSecondCoord_origin (B C : Point) :
+    triangleArea ((0, 0) : Point)
+        ((B.1, -B.2) : Point) ((C.1, -C.2) : Point) =
+      triangleArea ((0, 0) : Point) B C := by
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  simp only [sub_zero]
+  have hdet :
+      B.1 * (-C.2) - (-B.2) * C.1 =
+        -(B.1 * C.2 - B.2 * C.1) := by
+    ring
+  rw [hdet, abs_neg]
+
+private lemma triangleArea_reflectBothCoords_origin (B C : Point) :
+    triangleArea ((0, 0) : Point)
+        ((-B.1, -B.2) : Point) ((-C.1, -C.2) : Point) =
+      triangleArea ((0, 0) : Point) B C := by
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  simp only [sub_zero]
+  have hdet :
+      (-B.1) * (-C.2) - (-B.2) * (-C.1) =
+        B.1 * C.2 - B.2 * C.1 := by
+    ring
+  rw [hdet]
+
+/--
+Adjacent left/upper branch with the remaining coordinate gap explicit.
+-/
+lemma adjacentLeftAbove_triangleArea_ge_half_of_coordinate_gap
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_left :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → z.1 ≤ -(1 : ℝ) / 2)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hgap : 1 ≤ C.1 - B.1 ∨ 1 ≤ C.2 - B.2) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hx : 1 ≤ -B.1 := by
+    have hB : B.1 ≤ -1 :=
+      center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
+        (q := B) (c := cB) (s := sB) hcircleB hB_left
+    linarith
+  have hv : 1 ≤ C.2 :=
+    center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_above
+  have hBcoord : (-B.1) ^ 2 + B.2 ^ 2 < 2 := by
+    simpa [sqDistance] using hBsmall
+  have hCcoord : (-C.1) ^ 2 + C.2 ^ 2 < 2 := by
+    simpa [sqDistance] using hCsmall
+  have hdotcoord : 0 ≤ (-B.1) * (-C.1) + B.2 * C.2 := by
+    dsimp [dotAt] at hdot ⊢
+    nlinarith
+  have hgap' : 1 ≤ -B.1 - -C.1 ∨ 1 ≤ C.2 - B.2 := by
+    rcases hgap with hgap | hgap
+    · exact Or.inl (by linarith)
+    · exact Or.inr hgap
+  have harea :=
+    axisAlignedCorner_triangleArea_ge_half
+      (x := -B.1) (y := B.2) (u := -C.1) (v := C.2)
+      hx hv hBcoord hCcoord hdotcoord hgap'
+  simpa [triangleArea_reflectFirstCoord_origin B C] using harea
+
+/--
+Adjacent right/lower branch with the remaining coordinate gap explicit.
+-/
+lemma adjacentRightBelow_triangleArea_ge_half_of_coordinate_gap
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_below :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.2 ≤ -(1 : ℝ) / 2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hgap : 1 ≤ B.1 - C.1 ∨ 1 ≤ B.2 - C.2) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hx : 1 ≤ B.1 :=
+    center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hv : 1 ≤ -C.2 := by
+    have hC : C.2 ≤ -1 :=
+      center_secondCoord_le_neg_one_of_openUnitSquare_below_of_axisAligned
+        (q := C) (c := cC) (s := sC) hcircleC hC_below
+    linarith
+  have hBcoord : B.1 ^ 2 + (-B.2) ^ 2 < 2 := by
+    simpa [sqDistance] using hBsmall
+  have hCcoord : C.1 ^ 2 + (-C.2) ^ 2 < 2 := by
+    simpa [sqDistance] using hCsmall
+  have hdotcoord : 0 ≤ B.1 * C.1 + (-B.2) * (-C.2) := by
+    dsimp [dotAt] at hdot ⊢
+    nlinarith
+  have hgap' : 1 ≤ B.1 - C.1 ∨ 1 ≤ -C.2 - -B.2 := by
+    rcases hgap with hgap | hgap
+    · exact Or.inl hgap
+    · exact Or.inr (by linarith)
+  have harea :=
+    axisAlignedCorner_triangleArea_ge_half
+      (x := B.1) (y := -B.2) (u := C.1) (v := -C.2)
+      hx hv hBcoord hCcoord hdotcoord hgap'
+  simpa [triangleArea_reflectSecondCoord_origin B C] using harea
+
+/--
+Adjacent left/lower branch with the remaining coordinate gap explicit.
+-/
+lemma adjacentLeftBelow_triangleArea_ge_half_of_coordinate_gap
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_left :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → z.1 ≤ -(1 : ℝ) / 2)
+    (hC_below :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.2 ≤ -(1 : ℝ) / 2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hgap : 1 ≤ C.1 - B.1 ∨ 1 ≤ B.2 - C.2) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hx : 1 ≤ -B.1 := by
+    have hB : B.1 ≤ -1 :=
+      center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
+        (q := B) (c := cB) (s := sB) hcircleB hB_left
+    linarith
+  have hv : 1 ≤ -C.2 := by
+    have hC : C.2 ≤ -1 :=
+      center_secondCoord_le_neg_one_of_openUnitSquare_below_of_axisAligned
+        (q := C) (c := cC) (s := sC) hcircleC hC_below
+    linarith
+  have hBcoord : (-B.1) ^ 2 + (-B.2) ^ 2 < 2 := by
+    simpa [sqDistance] using hBsmall
+  have hCcoord : (-C.1) ^ 2 + (-C.2) ^ 2 < 2 := by
+    simpa [sqDistance] using hCsmall
+  have hdotcoord : 0 ≤ (-B.1) * (-C.1) + (-B.2) * (-C.2) := by
+    dsimp [dotAt] at hdot ⊢
+    nlinarith
+  have hgap' : 1 ≤ -B.1 - -C.1 ∨ 1 ≤ -C.2 - -B.2 := by
+    rcases hgap with hgap | hgap
+    · exact Or.inl (by linarith)
+    · exact Or.inr (by linarith)
+  have harea :=
+    axisAlignedCorner_triangleArea_ge_half
+      (x := -B.1) (y := -B.2) (u := -C.1) (v := -C.2)
+      hx hv hBcoord hCcoord hdotcoord hgap'
+  simpa [triangleArea_reflectBothCoords_origin B C] using harea
+
 /--
 Axis-aligned extremal corner branch for actual axis-aligned outside squares.
 -/
