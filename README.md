@@ -795,8 +795,9 @@ reuse.
    sheared upper bound, the conditional ordered-center no-four reduction below
    the four-square threshold, Nat-indexed odd/even ordered-center bridges
    for the exact wide-strip upper summation, the unordered fixed five- and
-   six-center wrappers obtained by sorting named centers by height, and their
-   finite cardinality forms are also checked.  The
+   six-center wrappers obtained by sorting named centers by height, and the
+   general unordered finite odd/even threshold cardinality wrappers obtained by
+   sorting an arbitrary embedded finite subfamily are also checked.  The
    rational-offset layered-row family is checked up to an explicit bounding-box
    containment hypothesis, exact center count, and unsheared endpoint-coordinate
    simplification, including scalar height-numerator bounds, translated
@@ -804,10 +805,9 @@ reuse.
    endpoint-controlled rectangle containment, and the corresponding unsheared
    endpoint-controlled construction theorem.  The exact four-square upper
    finite-cardinality wrapper is now checked as well.  Apart from these checked
-   chord, offset-chord, four-square upper, and fixed five-/six-square wide-strip
-   pieces, the general unordered finite exact sheared-strip band corollary, the
-   rational-offset unconditional/general height/full bounding-box span
-   calculation, and the arbitrary-orientation compact branch of the quoted
+   chord, offset-chord, four-square upper, and exact wide-strip upper pieces,
+   the rational-offset unconditional/general height/full bounding-box span
+   calculation and the arbitrary-orientation compact branch of the quoted
    center-area lemma remain TeX-only.  Lean now
    reduces that compact branch to the normalized case with the chosen central
    square axis-aligned at the origin and the two outside squares still allowed

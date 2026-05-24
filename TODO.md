@@ -156,11 +156,12 @@ Corollary `cor:exact-four-square-sheared-threshold`, deriving the first-three
 vertical-span lower bound by translating those centers to their span rectangle.
 Nat-indexed odd/even ordered-center bridge forms of Corollary
 `cor:exact-wide-sheared-strip-bands` are also checked, combining the ordered
-triple-gap estimates with the paired-gap summation contradictions.  The fixed
-five- and six-center wrappers also remove the ordered-center input by sorting
-the named centers by height before applying the checked ordered bridge, and
-these are now wrapped as finite-cardinality `card <= 4` and `card <= 5`
-statements.
+triple-gap estimates with the paired-gap summation contradictions.  The general
+unordered finite odd/even threshold wrappers now remove the ordered-center
+input by sorting an arbitrary embedded finite subfamily by height before
+applying the checked ordered bridge.  The fixed five- and six-center wrappers
+remain as named special cases, with corresponding finite-cardinality
+`card <= 4` and `card <= 5` statements.
 In
 `doc/chapters/lattice_constructions.tex`, the diagonal chain, side-midpoint
 three-center seed, alternating `45`-degree chain, alternating-axis zigzag
@@ -994,6 +995,12 @@ used for the even wide-strip lower thresholds.
   checked fixed five- and six-center specializations of the same ordered
   bridge pattern, again with the normalized central-square compact branch as
   the remaining geometric input.
+- `SquareFacts.WideStrip.card_le_two_mul_of_openUnitSquare_centers_in_wide_strip_of_centerArea`
+  and
+  `SquareFacts.WideStrip.card_le_two_mul_add_one_of_openUnitSquare_centers_in_wide_strip_of_centerArea`:
+  checked the general finite-cardinality odd/even upper bounds for Corollary
+  `cor:exact-wide-sheared-strip-bands`, removing the ordered-center input by
+  sorting an embedded finite subfamily with `Tuple.sort`.
 - `SquareFacts.WideStrip.no_five_openUnitSquare_centers_in_wide_strip_of_centerArea`:
   removes the ordered-center input from the fixed five-center exact wide-strip
   bridge by sorting the named centers by height.
@@ -1286,18 +1293,18 @@ used for the even wide-strip lower thresholds.
    the exact wide-strip paired-gap upper summation and threshold-form parity
    simplification, including the contradiction form from a total span bound,
    the Nat-indexed odd/even ordered bridges into that exact wide-strip upper
-   summation, the unordered fixed five- and six-center wrappers, and their
-   finite cardinality forms,
+   summation, the general unordered finite odd/even threshold wrappers, the
+   unordered fixed five- and six-center wrappers, and their finite cardinality
+   forms,
    the unsheared rational-offset endpoint-coordinate simplification,
    the unsheared rational-offset scalar height-numerator bounds, translated
    coordinate formulas, width-side interval bound, endpoint-controlled
    rectangle containment, and the endpoint-controlled unsheared construction
    theorem,
    five-square corner-centre construction, and tiled
-   corner-centre construction are now checked.  The general unordered finite
-   exact sheared-strip band corollary and the rational-offset
-   unconditional/general height/full bounding-box span calculation remain natural
-   next construction targets.
+   corner-centre construction are now checked.  The rational-offset
+   unconditional/general height/full bounding-box span calculation remains a
+   natural next construction target.
 
 ## Computational Atlas Tasks
 

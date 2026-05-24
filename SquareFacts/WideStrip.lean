@@ -158,6 +158,261 @@ theorem no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
       (width_ne_zero_of_wideStrip hw) g hsum_le hlast hpair hh
 
 /--
+Finite bookkeeping wrapper for cardinality obstructions.
+
+If every embedding of `n + 1` distinct indices is impossible, then the finite
+family has cardinality at most `n`.
+-/
+private lemma card_le_of_no_succ_embedding
+    {ι : Type*} [Fintype ι] (n : ℕ)
+    (hno : ∀ _e : Fin (n + 1) ↪ ι, False) :
+    Fintype.card ι ≤ n := by
+  classical
+  by_contra hnot
+  have hsucc : n + 1 ≤ Fintype.card ι := by omega
+  have hcard : Fintype.card (Fin (n + 1)) ≤ Fintype.card ι := by
+    simpa using hsucc
+  exact hno (Classical.choice (Function.Embedding.nonempty_of_card_le hcard))
+
+/--
+Unordered finite odd-cardinality bridge for
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+The selected finite subfamily is sorted by center height using `Tuple.sort`,
+then fed to the Nat-indexed ordered odd-cardinality obstruction above.
+-/
+private theorem no_odd_embedded_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (haxis : ElementaryObstructions.AxisAlignedCentralCompactBranch)
+    (r : ℕ) {ι : Type*} {w h : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < (r : ℝ) / w)
+    (e : Fin (2 * r + 1) ↪ ι)
+    (center : ι → Point) (cos sin : ι → ℝ)
+    (hcenter : ∀ i, center i ∈ RectangleScore.rectangle w h)
+    (hcircle : ∀ i, (cos i) ^ 2 + (sin i) ^ 2 = 1)
+    (hdisj :
+      Pairwise
+        (fun i j =>
+          Disjoint (openUnitSquare (center i) (cos i) (sin i))
+            (openUnitSquare (center j) (cos j) (sin j)))) :
+    False := by
+  classical
+  let height : Fin (2 * r + 1) → ℝ := fun k => (center (e k)).2
+  let σ : Equiv.Perm (Fin (2 * r + 1)) := Tuple.sort height
+  let idx : ℕ → ι := fun i =>
+    if hi : i ≤ 2 * r then e (σ ⟨i, Nat.lt_succ_of_le hi⟩) else e (σ 0)
+  let P : ℕ → Point := fun i => center (idx i)
+  let c : ℕ → ℝ := fun i => cos (idx i)
+  let s : ℕ → ℝ := fun i => sin (idx i)
+  have hmono : Monotone (height ∘ σ) := Tuple.monotone_sort height
+  have index_ne {a b : ℕ} (ha : a ≤ 2 * r) (hb : b ≤ 2 * r) (hab : a ≠ b) :
+      idx a ≠ idx b := by
+    dsimp [idx]
+    rw [dif_pos ha, dif_pos hb]
+    intro heq
+    have hσ : σ ⟨a, Nat.lt_succ_of_le ha⟩ = σ ⟨b, Nat.lt_succ_of_le hb⟩ := e.injective heq
+    have hfin :
+        (⟨a, Nat.lt_succ_of_le ha⟩ : Fin (2 * r + 1)) =
+          ⟨b, Nat.lt_succ_of_le hb⟩ := Equiv.injective σ hσ
+    exact hab (congrArg Fin.val hfin)
+  have hP : ∀ i, i ≤ 2 * r → P i ∈ RectangleScore.rectangle w h := by
+    intro i hi
+    have hle : i ≤ 2 * r := by omega
+    simpa [P, idx, hle] using hcenter (e (σ ⟨i, Nat.lt_succ_of_le hle⟩))
+  have hcircle' : ∀ i, i ≤ 2 * r → c i ^ 2 + s i ^ 2 = 1 := by
+    intro i hi
+    have hle : i ≤ 2 * r := by omega
+    simpa [c, s, idx, hle] using hcircle (e (σ ⟨i, Nat.lt_succ_of_le hle⟩))
+  have horder : ∀ i, i < 2 * r → (P i).2 ≤ (P (i + 1)).2 := by
+    intro i hi
+    have hle : i ≤ 2 * r := by omega
+    have hsucc_le : i + 1 ≤ 2 * r := by omega
+    have hle_fin :
+        (⟨i, Nat.lt_succ_of_le hle⟩ : Fin (2 * r + 1)) ≤
+          ⟨i + 1, Nat.lt_succ_of_le hsucc_le⟩ := by
+      rw [Fin.le_def]
+      exact Nat.le_succ i
+    simpa [P, idx, height, hle, hsucc_le] using hmono hle_fin
+  have h01 : ∀ i, i < r →
+      Disjoint (openUnitSquare (P (2 * i)) (c (2 * i)) (s (2 * i)))
+        (openUnitSquare (P (2 * i + 1)) (c (2 * i + 1)) (s (2 * i + 1))) := by
+    intro i hi
+    have h0 : 2 * i ≤ 2 * r := by omega
+    have h1 : 2 * i + 1 ≤ 2 * r := by omega
+    have hneq : idx (2 * i) ≠ idx (2 * i + 1) := index_ne h0 h1 (by omega)
+    simpa [P, c, s] using hdisj hneq
+  have h02 : ∀ i, i < r →
+      Disjoint (openUnitSquare (P (2 * i)) (c (2 * i)) (s (2 * i)))
+        (openUnitSquare (P (2 * i + 2)) (c (2 * i + 2)) (s (2 * i + 2))) := by
+    intro i hi
+    have h0 : 2 * i ≤ 2 * r := by omega
+    have h2 : 2 * i + 2 ≤ 2 * r := by omega
+    have hneq : idx (2 * i) ≠ idx (2 * i + 2) := index_ne h0 h2 (by omega)
+    simpa [P, c, s] using hdisj hneq
+  have h12 : ∀ i, i < r →
+      Disjoint (openUnitSquare (P (2 * i + 1)) (c (2 * i + 1)) (s (2 * i + 1)))
+        (openUnitSquare (P (2 * i + 2)) (c (2 * i + 2)) (s (2 * i + 2))) := by
+    intro i hi
+    have h1 : 2 * i + 1 ≤ 2 * r := by omega
+    have h2 : 2 * i + 2 ≤ 2 * r := by omega
+    have hneq : idx (2 * i + 1) ≠ idx (2 * i + 2) := index_ne h1 h2 (by omega)
+    simpa [P, c, s] using hdisj hneq
+  exact
+    no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
+      haxis r hw hw1 hh hP hcircle' horder h01 h02 h12
+
+/--
+Unordered finite even-cardinality bridge for
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+The selected finite subfamily is sorted by center height using `Tuple.sort`,
+then fed to the Nat-indexed ordered even-cardinality obstruction above.
+-/
+private theorem no_even_embedded_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (haxis : ElementaryObstructions.AxisAlignedCentralCompactBranch)
+    (r : ℕ) {ι : Type*} {w h : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < (r : ℝ) / w + Real.sqrt (1 - w ^ 2))
+    (e : Fin (2 * r + 2) ↪ ι)
+    (center : ι → Point) (cos sin : ι → ℝ)
+    (hcenter : ∀ i, center i ∈ RectangleScore.rectangle w h)
+    (hcircle : ∀ i, (cos i) ^ 2 + (sin i) ^ 2 = 1)
+    (hdisj :
+      Pairwise
+        (fun i j =>
+          Disjoint (openUnitSquare (center i) (cos i) (sin i))
+            (openUnitSquare (center j) (cos j) (sin j)))) :
+    False := by
+  classical
+  let height : Fin (2 * r + 2) → ℝ := fun k => (center (e k)).2
+  let σ : Equiv.Perm (Fin (2 * r + 2)) := Tuple.sort height
+  let idx : ℕ → ι := fun i =>
+    if hi : i ≤ 2 * r + 1 then e (σ ⟨i, Nat.lt_succ_of_le hi⟩) else e (σ 0)
+  let P : ℕ → Point := fun i => center (idx i)
+  let c : ℕ → ℝ := fun i => cos (idx i)
+  let s : ℕ → ℝ := fun i => sin (idx i)
+  have hmono : Monotone (height ∘ σ) := Tuple.monotone_sort height
+  have index_ne {a b : ℕ} (ha : a ≤ 2 * r + 1) (hb : b ≤ 2 * r + 1) (hab : a ≠ b) :
+      idx a ≠ idx b := by
+    dsimp [idx]
+    rw [dif_pos ha, dif_pos hb]
+    intro heq
+    have hσ : σ ⟨a, Nat.lt_succ_of_le ha⟩ = σ ⟨b, Nat.lt_succ_of_le hb⟩ := e.injective heq
+    have hfin :
+        (⟨a, Nat.lt_succ_of_le ha⟩ : Fin (2 * r + 2)) =
+          ⟨b, Nat.lt_succ_of_le hb⟩ := Equiv.injective σ hσ
+    exact hab (congrArg Fin.val hfin)
+  have hP : ∀ i, i ≤ 2 * r + 1 → P i ∈ RectangleScore.rectangle w h := by
+    intro i hi
+    have hle : i ≤ 2 * r + 1 := by omega
+    simpa [P, idx, hle] using hcenter (e (σ ⟨i, Nat.lt_succ_of_le hle⟩))
+  have hcircle' : ∀ i, i ≤ 2 * r + 1 → c i ^ 2 + s i ^ 2 = 1 := by
+    intro i hi
+    have hle : i ≤ 2 * r + 1 := by omega
+    simpa [c, s, idx, hle] using hcircle (e (σ ⟨i, Nat.lt_succ_of_le hle⟩))
+  have horder : ∀ i, i < 2 * r + 1 → (P i).2 ≤ (P (i + 1)).2 := by
+    intro i hi
+    have hle : i ≤ 2 * r + 1 := by omega
+    have hsucc_le : i + 1 ≤ 2 * r + 1 := by omega
+    have hle_fin :
+        (⟨i, Nat.lt_succ_of_le hle⟩ : Fin (2 * r + 2)) ≤
+          ⟨i + 1, Nat.lt_succ_of_le hsucc_le⟩ := by
+      rw [Fin.le_def]
+      exact Nat.le_succ i
+    simpa [P, idx, height, hle, hsucc_le] using hmono hle_fin
+  have h01 : ∀ i, i < r →
+      Disjoint (openUnitSquare (P (2 * i)) (c (2 * i)) (s (2 * i)))
+        (openUnitSquare (P (2 * i + 1)) (c (2 * i + 1)) (s (2 * i + 1))) := by
+    intro i hi
+    have h0 : 2 * i ≤ 2 * r + 1 := by omega
+    have h1 : 2 * i + 1 ≤ 2 * r + 1 := by omega
+    have hneq : idx (2 * i) ≠ idx (2 * i + 1) := index_ne h0 h1 (by omega)
+    simpa [P, c, s] using hdisj hneq
+  have h02 : ∀ i, i < r →
+      Disjoint (openUnitSquare (P (2 * i)) (c (2 * i)) (s (2 * i)))
+        (openUnitSquare (P (2 * i + 2)) (c (2 * i + 2)) (s (2 * i + 2))) := by
+    intro i hi
+    have h0 : 2 * i ≤ 2 * r + 1 := by omega
+    have h2 : 2 * i + 2 ≤ 2 * r + 1 := by omega
+    have hneq : idx (2 * i) ≠ idx (2 * i + 2) := index_ne h0 h2 (by omega)
+    simpa [P, c, s] using hdisj hneq
+  have h12 : ∀ i, i < r →
+      Disjoint (openUnitSquare (P (2 * i + 1)) (c (2 * i + 1)) (s (2 * i + 1)))
+        (openUnitSquare (P (2 * i + 2)) (c (2 * i + 2)) (s (2 * i + 2))) := by
+    intro i hi
+    have h1 : 2 * i + 1 ≤ 2 * r + 1 := by omega
+    have h2 : 2 * i + 2 ≤ 2 * r + 1 := by omega
+    have hneq : idx (2 * i + 1) ≠ idx (2 * i + 2) := index_ne h1 h2 (by omega)
+    simpa [P, c, s] using hdisj hneq
+  have hlast_disj :
+      Disjoint (openUnitSquare (P (2 * r)) (c (2 * r)) (s (2 * r)))
+        (openUnitSquare (P (2 * r + 1)) (c (2 * r + 1)) (s (2 * r + 1))) := by
+    have h0 : 2 * r ≤ 2 * r + 1 := by omega
+    have h1 : 2 * r + 1 ≤ 2 * r + 1 := by omega
+    have hneq : idx (2 * r) ≠ idx (2 * r + 1) := index_ne h0 h1 (by omega)
+    simpa [P, c, s] using hdisj hneq
+  exact
+    no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
+      haxis r hw hw1 hh hP hcircle' horder h01 h02 h12 hlast_disj
+
+/--
+General finite-cardinality odd-threshold upper bound for
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+Under the exact odd-cardinality threshold and the normalized compact
+center-area input, a finite pairwise-disjoint family of rotated unit-square
+interiors with centers in the `w × h` rectangle has at most `2 * r` members.
+-/
+theorem card_le_two_mul_of_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (haxis : ElementaryObstructions.AxisAlignedCentralCompactBranch)
+    (r : ℕ) {ι : Type*} [Fintype ι] {w h : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < (r : ℝ) / w)
+    (center : ι → Point) (cos sin : ι → ℝ)
+    (hcenter : ∀ i, center i ∈ RectangleScore.rectangle w h)
+    (hcircle : ∀ i, (cos i) ^ 2 + (sin i) ^ 2 = 1)
+    (hdisj :
+      Pairwise
+        (fun i j =>
+          Disjoint (openUnitSquare (center i) (cos i) (sin i))
+            (openUnitSquare (center j) (cos j) (sin j)))) :
+    Fintype.card ι ≤ 2 * r := by
+  classical
+  refine card_le_of_no_succ_embedding (n := 2 * r) ?_
+  intro e
+  exact no_odd_embedded_openUnitSquare_centers_in_wide_strip_of_centerArea
+    haxis r hw hw1 hh e center cos sin hcenter hcircle hdisj
+
+/--
+General finite-cardinality even-threshold upper bound for
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+Under the exact even-cardinality threshold and the normalized compact
+center-area input, a finite pairwise-disjoint family of rotated unit-square
+interiors with centers in the `w × h` rectangle has at most `2 * r + 1`
+members.
+-/
+theorem card_le_two_mul_add_one_of_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (haxis : ElementaryObstructions.AxisAlignedCentralCompactBranch)
+    (r : ℕ) {ι : Type*} [Fintype ι] {w h : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < (r : ℝ) / w + Real.sqrt (1 - w ^ 2))
+    (center : ι → Point) (cos sin : ι → ℝ)
+    (hcenter : ∀ i, center i ∈ RectangleScore.rectangle w h)
+    (hcircle : ∀ i, (cos i) ^ 2 + (sin i) ^ 2 = 1)
+    (hdisj :
+      Pairwise
+        (fun i j =>
+          Disjoint (openUnitSquare (center i) (cos i) (sin i))
+            (openUnitSquare (center j) (cos j) (sin j)))) :
+    Fintype.card ι ≤ 2 * r + 1 := by
+  classical
+  refine card_le_of_no_succ_embedding (n := 2 * r + 1) ?_
+  intro e
+  exact no_even_embedded_openUnitSquare_centers_in_wide_strip_of_centerArea
+    haxis r hw hw1 hh e center cos sin hcenter hcircle hdisj
+
+/--
 Five-center ordered upper-bound bridge for
 Corollary `cor:exact-wide-sheared-strip-bands`.
 
@@ -419,23 +674,6 @@ theorem no_five_openUnitSquare_centers_in_wide_strip_of_centerArea
           hCB_order hBA_order
 
 /--
-Finite bookkeeping wrapper for five-point obstructions.
-
-If every embedding of five distinct indices is impossible, then the finite
-family has cardinality at most four.
--/
-private lemma card_le_four_of_no_five_embedding
-    {ι : Type*} [Fintype ι]
-    (hno : ∀ _e : Fin 5 ↪ ι, False) :
-    Fintype.card ι ≤ 4 := by
-  classical
-  by_contra hnot
-  have hfive : Fintype.card (Fin 5) ≤ Fintype.card ι := by
-    simp
-    omega
-  exact hno (Classical.choice (Function.Embedding.nonempty_of_card_le hfive))
-
-/--
 Finite-cardinality upper-bound reduction for the fixed five-center case of
 Corollary `cor:exact-wide-sheared-strip-bands`.
 
@@ -458,7 +696,7 @@ theorem card_le_four_of_openUnitSquare_centers_in_wide_strip_of_centerArea
             (openUnitSquare (center j) (cos j) (sin j)))) :
     Fintype.card ι ≤ 4 := by
   classical
-  refine card_le_four_of_no_five_embedding ?_
+  refine card_le_of_no_succ_embedding (n := 4) ?_
   intro e
   let i0 : ι := e 0
   let i1 : ι := e 1
@@ -866,23 +1104,6 @@ theorem no_six_openUnitSquare_centers_in_wide_strip_of_centerArea
           hCB_order hBA_order
 
 /--
-Finite bookkeeping wrapper for six-point obstructions.
-
-If every embedding of six distinct indices is impossible, then the finite
-family has cardinality at most five.
--/
-private lemma card_le_five_of_no_six_embedding
-    {ι : Type*} [Fintype ι]
-    (hno : ∀ _e : Fin 6 ↪ ι, False) :
-    Fintype.card ι ≤ 5 := by
-  classical
-  by_contra hnot
-  have hsix : Fintype.card (Fin 6) ≤ Fintype.card ι := by
-    simp
-    omega
-  exact hno (Classical.choice (Function.Embedding.nonempty_of_card_le hsix))
-
-/--
 Finite-cardinality upper-bound reduction for the fixed six-center case of
 Corollary `cor:exact-wide-sheared-strip-bands`.
 
@@ -905,7 +1126,7 @@ theorem card_le_five_of_openUnitSquare_centers_in_wide_strip_of_centerArea
             (openUnitSquare (center j) (cos j) (sin j)))) :
     Fintype.card ι ≤ 5 := by
   classical
-  refine card_le_five_of_no_six_embedding ?_
+  refine card_le_of_no_succ_embedding (n := 5) ?_
   intro e
   let i0 : ι := e 0
   let i1 : ι := e 1
