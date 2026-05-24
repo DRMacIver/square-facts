@@ -53,8 +53,8 @@ beyond any one of the four supporting sides of a normalized central square.  The
 remaining work is therefore the sliding/replacement argument reducing arbitrary
 rotated adjacent-side contacts to a checked extremal configuration, or a direct
 rotated-contact estimate replacing that argument.  The proof of Theorem
-`thm:three-square-thin` has also been formalized up to the quoted center-area
-input, with that input represented as an explicit Lean hypothesis rather than
+`thm:three-square-thin` has also been formalized up to the compact center-area
+branch, with that branch represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
 `thm:area-diameter-three-square` and Theorem
 `thm:three-square-area-diagonal`.  The inscribed-disk and center-line
@@ -215,14 +215,14 @@ used for the even wide-strip lower thresholds.
   and a non-obtuse angle at the central square give center-triangle area at
   least `1 / 2`.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea`:
-  checked reduction of Theorem `thm:three-square-thin` to the quoted
-  center-area input.
+  checked reduction of Theorem `thm:three-square-thin` to the compact
+  center-area branch.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diameter_of_centerArea`:
-  checked reduction of Theorem `thm:area-diameter-three-square` to the quoted
-  center-area input.
+  checked reduction of Theorem `thm:area-diameter-three-square` to the compact
+  center-area branch.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea`:
   checked squared-coordinate reduction of Theorem
-  `thm:three-square-area-diagonal` to the quoted center-area input.
+  `thm:three-square-area-diagonal` to the compact center-area branch.
 - `SquareFacts.ElementaryObstructions.shortOffsetSquareChord_algebra` and
   `SquareFacts.ElementaryObstructions.offsetSquareChord_algebra`: checked
   scalar inequalities used in Lemmas `lem:short-offset-square-chord` and
@@ -432,12 +432,12 @@ used for the even wide-strip lower thresholds.
   checked coordinate forms of Lemma `lem:wide-strip-obtuse-triple`.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_wide_strip_of_centerArea`:
   checked upper-bound reduction of Theorem
-  `thm:wide-three-square-sheared-threshold` to the quoted center-area input.
+  `thm:wide-three-square-sheared-threshold` to the compact center-area branch.
 - `SquareFacts.ElementaryObstructions.wideStrip_three_verticalSpan_lower_of_centerArea`:
   checked the span form used in the four-square threshold proof: in the
   wide-strip regime, three disjoint centers with horizontal span at most `w`
-  have vertical span at least `1 / w`, conditional on the quoted center-area
-  input.
+  have vertical span at least `1 / w`, conditional on the compact center-area
+  branch.
 - `SquareFacts.ElementaryObstructions.wideStrip_ordered_pair_gap_lower`:
   checked the adjacent-gap estimate in the exact wide-strip upper proof:
   ordered disjoint centers in a width-`w` strip are separated vertically by at
@@ -445,11 +445,11 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_centerArea`:
   checked the consecutive-triple estimate in the exact wide-strip upper proof:
   in the wide-strip regime, the sum of two adjacent ordered gaps is at least
-  `1 / w`, conditional on the quoted center-area input.
+  `1 / w`, conditional on the compact center-area branch.
 - `SquareFacts.ElementaryObstructions.no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`:
   checked the ordered-center upper-bound reduction for
-  Corollary `cor:exact-four-square-sheared-threshold`, still conditional on the
-  quoted center-area input.
+  Corollary `cor:exact-four-square-sheared-threshold`, conditional on the
+  compact center-area branch.
 - `SquareFacts.WideStrip.no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`
   and `SquareFacts.WideStrip.no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`:
   checked Nat-indexed odd/even ordered-center bridge cases for

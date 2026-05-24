@@ -5506,8 +5506,12 @@ theorem fourSquareShearedUpperSpanLower
   linarith
 
 /--
-The quoted center-area input from `doc/chapters/nmax_two_obstructions.tex`,
+The full center-area statement from `doc/chapters/nmax_two_obstructions.tex`,
 expressed against the coordinate notions in this file.
+
+Current conditional reductions below take `CenterAreaCompactBranch` instead;
+`centerAreaLemma_of_compactBranch` reconstructs this full statement using the
+already checked metric branch.
 -/
 def CenterAreaLemma : Prop :=
   ∀ {A B C : Point} {cA sA cB sB cC sC : ℝ},
@@ -5577,12 +5581,13 @@ theorem centerAreaCompactBranch_of_centerAreaLemma
   exact hcenterArea hcircleA hcircleB hcircleC hAB hAC hBC hnonobtuse
 
 /--
-The formal reduction behind Theorem `thm:three-square-thin`: assuming the
-quoted center-area lemma, three pairwise-disjoint rotated unit-square interiors
-cannot have centers in a `1 × s` rectangle when `s < 1`.
+The formal reduction behind Theorem `thm:three-square-thin`.
+
+The only geometric input is the compact branch of the center-area lemma; the
+large-distance branch is supplied by `centerAreaLemma_of_compactBranch`.
 -/
 theorem no_three_openUnitSquare_centers_in_one_by_s_of_centerArea
-    (hcenterArea : CenterAreaLemma)
+    (hcompact : CenterAreaCompactBranch)
     {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s < 1)
     {A B C : Point} {cA sA cB sB cC sC : ℝ}
     (hA : A ∈ RectangleScore.rectangle 1 s)
@@ -5595,6 +5600,7 @@ theorem no_three_openUnitSquare_centers_in_one_by_s_of_centerArea
     (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
     (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
     False := by
+  have hcenterArea : CenterAreaLemma := centerAreaLemma_of_compactBranch hcompact
   have hABge : 1 ≤ sqDistance A B := by
     simpa [sqDistance] using
       center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleA hcircleB hAB
@@ -5622,13 +5628,14 @@ theorem no_three_openUnitSquare_centers_in_one_by_s_of_centerArea
   exact not_lt_of_ge harea_low harea_lt
 
 /--
-The formal reduction behind Theorem `thm:area-diameter-three-square`: assuming
-the quoted center-area lemma, no three pairwise-disjoint rotated unit-square
-interiors can have centers in an `a × b` rectangle when `a * b < 1` and
-`a ^ 2 + b ^ 2 < 2`.
+The formal reduction behind Theorem `thm:area-diameter-three-square`.
+
+Assuming only the compact branch of the center-area lemma, no three
+pairwise-disjoint rotated unit-square interiors can have centers in an
+`a × b` rectangle when `a * b < 1` and `a ^ 2 + b ^ 2 < 2`.
 -/
 theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diameter_of_centerArea
-    (hcenterArea : CenterAreaLemma)
+    (hcompact : CenterAreaCompactBranch)
     {a b : ℝ} (ha0 : 0 ≤ a) (hb0 : 0 ≤ b)
     (harea : a * b < 1) (hdiag : a ^ 2 + b ^ 2 < 2)
     {A B C : Point} {cA sA cB sB cC sC : ℝ}
@@ -5642,6 +5649,7 @@ theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diameter_of_centerA
     (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
     (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
     False := by
+  have hcenterArea : CenterAreaLemma := centerAreaLemma_of_compactBranch hcompact
   have hABge : 1 ≤ sqDistance A B := by
     simpa [sqDistance] using
       center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleA hcircleB hAB
@@ -5676,10 +5684,11 @@ center-area lemma.
 
 The TeX statement writes `D = sqrt (a ^ 2 + b ^ 2)` and assumes
 `2 * a * b < D * sqrt (4 - D ^ 2)`.  For nonnegative `a` and `b`, the
-polynomial hypothesis below is its squared form.
+polynomial hypothesis below is its squared form.  The only center-area input is
+the compact branch; the metric branch reconstructs the full lemma when needed.
 -/
 theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea
-    (hcenterArea : CenterAreaLemma)
+    (hcompact : CenterAreaCompactBranch)
     {a b : ℝ} (ha0 : 0 ≤ a) (hb0 : 0 ≤ b)
     (hdiag : a ^ 2 + b ^ 2 < 4)
     (harea_diag : 4 * (a * b) ^ 2 < (a ^ 2 + b ^ 2) * (4 - (a ^ 2 + b ^ 2)))
@@ -5694,6 +5703,7 @@ theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerA
     (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
     (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
     False := by
+  have hcenterArea : CenterAreaLemma := centerAreaLemma_of_compactBranch hcompact
   let R : ℝ := a ^ 2 + b ^ 2
   have hR4 : R < 4 := by simpa [R] using hdiag
   have hABge : 1 ≤ sqDistance A B := by
@@ -5768,13 +5778,13 @@ theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerA
 
 /--
 Formal upper-bound reduction behind Theorem
-`thm:wide-three-square-sheared-threshold`, conditional on the quoted
-center-area lemma: for `1 / sqrt 2 <= w < 1`, three pairwise-disjoint rotated
-unit-square interiors cannot have centers in a `w × h` rectangle when
-`h < 1 / w`.
+`thm:wide-three-square-sheared-threshold`, conditional only on the compact
+branch of the center-area lemma: for `1 / sqrt 2 <= w < 1`, three
+pairwise-disjoint rotated unit-square interiors cannot have centers in a
+`w × h` rectangle when `h < 1 / w`.
 -/
 theorem no_three_openUnitSquare_centers_in_wide_strip_of_centerArea
-    (hcenterArea : CenterAreaLemma)
+    (hcompact : CenterAreaCompactBranch)
     {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1) (hh0 : 0 ≤ h)
     (hh : h < 1 / w)
     {A B C : Point} {cA sA cB sB cC sC : ℝ}
@@ -5788,6 +5798,7 @@ theorem no_three_openUnitSquare_centers_in_wide_strip_of_centerArea
     (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
     (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
     False := by
+  have hcenterArea : CenterAreaLemma := centerAreaLemma_of_compactBranch hcompact
   have hw0 : 0 ≤ w := le_of_lt (wideStrip_width_pos hw)
   have hwpos : 0 < w := wideStrip_width_pos hw
   have hwh : w * h < 1 := by
@@ -5825,12 +5836,13 @@ theorem no_three_openUnitSquare_centers_in_wide_strip_of_centerArea
 /--
 Conditional span form of Theorem `thm:wide-three-square-sheared-threshold`.
 
-Assuming the quoted center-area lemma, any three pairwise-disjoint rotated
-unit-square interiors whose centers have horizontal span at most `w` in the
-wide-strip regime must have vertical span at least `1 / w`.
+Assuming the compact branch of the center-area lemma, any three
+pairwise-disjoint rotated unit-square interiors whose centers have horizontal
+span at most `w` in the wide-strip regime must have vertical span at least
+`1 / w`.
 -/
 theorem wideStrip_three_verticalSpan_lower_of_centerArea
-    (hcenterArea : CenterAreaLemma)
+    (hcompact : CenterAreaCompactBranch)
     {w : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
     {A B C : Point} {cA sA cB sB cC sC : ℝ}
     (hhorizontal : horizontalSpan3 A B C ≤ w)
@@ -5871,7 +5883,7 @@ theorem wideStrip_three_verticalSpan_lower_of_centerArea
   have hBC' : Disjoint (openUnitSquare B' cB sB) (openUnitSquare C' cC sC) := by
     simpa [B', C'] using disjoint_openUnitSquare_translateFromCenter t hBC
   exact no_three_openUnitSquare_centers_in_wide_strip_of_centerArea
-    hcenterArea hw hw1 hspan_nonneg hspan_lt
+    hcompact hw hw1 hspan_nonneg hspan_lt
     hA_rect hB_rect hC_rect
     hcircleA hcircleB hcircleC hAB' hAC' hBC'
 
@@ -5908,12 +5920,12 @@ theorem wideStrip_ordered_pair_gap_lower
 The consecutive-triple gap estimate used in the upper-bound half of
 Corollary `cor:exact-wide-sheared-strip-bands`.
 
-Assuming the quoted center-area input, three ordered disjoint centers in a
-width-`w` strip have the sum of their two adjacent vertical gaps at least
-`1 / w`.
+Assuming the compact branch of the center-area lemma, three ordered disjoint
+centers in a width-`w` strip have the sum of their two adjacent vertical gaps at
+least `1 / w`.
 -/
 theorem wideStrip_ordered_triple_gap_sum_lower_of_centerArea
-    (hcenterArea : CenterAreaLemma)
+    (hcompact : CenterAreaCompactBranch)
     {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
     {P₀ P₁ P₂ : Point} {c₀ s₀ c₁ s₁ c₂ s₂ : ℝ}
     (hP₀ : P₀ ∈ RectangleScore.rectangle w h)
@@ -5929,7 +5941,7 @@ theorem wideStrip_ordered_triple_gap_sum_lower_of_centerArea
     1 / w ≤ (P₁.2 - P₀.2) + (P₂.2 - P₁.2) := by
   have hspan : 1 / w ≤ verticalSpan3 P₀ P₁ P₂ :=
     wideStrip_three_verticalSpan_lower_of_centerArea
-      hcenterArea hw hw1
+      hcompact hw hw1
       (horizontalSpan3_le_rectangle hP₀ hP₁ hP₂)
       hcircle₀ hcircle₁ hcircle₂ h01 h02 h12
   have hspan_eq : verticalSpan3 P₀ P₁ P₂ = P₂.2 - P₀.2 :=
@@ -5940,12 +5952,12 @@ theorem wideStrip_ordered_triple_gap_sum_lower_of_centerArea
 Ordered-center upper-bound reduction for
 Corollary `cor:exact-four-square-sheared-threshold`.
 
-Assuming the quoted center-area lemma, four pairwise-disjoint rotated
-unit-square interiors cannot have centers in a `w × h` rectangle below the
-threshold `1 / w + sqrt (1 - w ^ 2)` once the centers are ordered by height.
+Assuming the compact branch of the center-area lemma, four pairwise-disjoint
+rotated unit-square interiors cannot have centers in a `w × h` rectangle below
+the threshold `1 / w + sqrt (1 - w ^ 2)` once the centers are ordered by height.
 -/
 theorem no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
-    (hcenterArea : CenterAreaLemma)
+    (hcompact : CenterAreaCompactBranch)
     {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
     (hh : h < 1 / w + Real.sqrt (1 - w ^ 2))
     {P₀ P₁ P₂ P₃ : Point} {c₀ s₀ c₁ s₁ c₂ s₂ c₃ s₃ : ℝ}
@@ -5968,7 +5980,7 @@ theorem no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
   have hwle : w ≤ 1 := le_of_lt hw1
   have htriple : 1 / w ≤ verticalSpan3 P₀ P₁ P₂ :=
     wideStrip_three_verticalSpan_lower_of_centerArea
-      hcenterArea hw hw1
+      hcompact hw hw1
       (horizontalSpan3_le_rectangle hP₀ hP₁ hP₂)
       hcircle₀ hcircle₁ hcircle₂ h01 h02 h12
   have hhorizontal : |P₃.1 - P₂.1| ≤ w := by
