@@ -206,6 +206,13 @@ noncomputable def rationalOffsetLayeredRowsFiveOneOffsets : Fin 3 → ℝ
   | 1 => 1 / 5
   | 2 => 2 / 5
 
+/-- Row offsets for the sixth displayed example in Corollary
+`cor:rational-offset-layered-rows`, with direction `(4, 1) / sqrt 17`. -/
+noncomputable def rationalOffsetLayeredRowsFourOneOffsets : Fin 3 → ℝ
+  | 0 => 0
+  | 1 => 1 / 4
+  | 2 => 1 / 2
+
 private lemma one_le_abs_natCast_sub_natCast_of_ne
     {m n : ℕ} (hmn : m ≠ n) :
     (1 : ℝ) ≤ |(m : ℝ) - (n : ℝ)| := by
@@ -1409,6 +1416,79 @@ theorem rationalOffsetLayeredRowsFiveOne_openUnitSquares_construction :
       (c := c) (s := s) (x0 := 0) (y0 := 0)
       (W := 10 / Real.sqrt 26) (H := 57 / (5 * Real.sqrt 26)) hcircle
       rationalOffsetLayeredRowsFiveOneCenter_mem_rectangle
+  rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
+  refine ⟨hmem, hunit, hdisj, ?_⟩
+  rw [hcard_sum, Fin.sum_univ_three]
+  norm_num [rationalOffsetLayeredRowsEightLengths]
+
+theorem rationalOffsetLayeredRowsFourOneCenter_mem_rectangle :
+    ∀ i : Σ row : Fin 3, Fin (rationalOffsetLayeredRowsEightLengths row),
+      layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsEightLengths
+          rationalOffsetLayeredRowsFourOneOffsets
+          (4 / Real.sqrt 17) (1 / Real.sqrt 17)
+          0 0 i ∈
+        RectangleScore.rectangle (8 / Real.sqrt 17) (19 / (2 * Real.sqrt 17)) := by
+  intro i
+  have hsqrt_pos : 0 < Real.sqrt 17 := by positivity
+  have hsqrt_ne : Real.sqrt 17 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 17) ^ 2 = (17 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 17)]
+  rcases i with ⟨j, k⟩
+  fin_cases j <;> fin_cases k
+  all_goals
+    change _ ∈
+      RectangleScore.rectangle (8 / Real.sqrt 17) (19 / (2 * Real.sqrt 17))
+    simp only [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter,
+      rationalOffsetLayeredRowsFourOneOffsets, RectangleScore.rectangle, Set.mem_prod,
+      Set.mem_Icc, one_div]
+    norm_num
+    repeat' constructor
+    all_goals
+      try positivity
+      try
+        field_simp [hsqrt_ne]
+        nlinarith [hsqrt_sq, hsqrt_pos]
+
+/--
+Sixth displayed example in Corollary `cor:rational-offset-layered-rows`.
+
+This is the `(3, 3, 2)` profile with direction `(4, 1) / sqrt 17`, offsets
+`(0, 1/4, 1/2)`, and bounding box
+`8/sqrt 17` by `19/(2*sqrt 17)`.
+-/
+theorem rationalOffsetLayeredRowsFourOne_openUnitSquares_construction :
+    let c : ℝ := 4 / Real.sqrt 17
+    let s : ℝ := 1 / Real.sqrt 17
+    (∀ i : Σ row : Fin 3, Fin (rationalOffsetLayeredRowsEightLengths row),
+      layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsEightLengths
+          rationalOffsetLayeredRowsFourOneOffsets c s 0 0 i ∈
+        RectangleScore.rectangle (8 / Real.sqrt 17) (19 / (2 * Real.sqrt 17))) ∧
+    c ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin 3, Fin (rationalOffsetLayeredRowsEightLengths row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsEightLengths
+              rationalOffsetLayeredRowsFourOneOffsets c s 0 0 i) c s)
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter rationalOffsetLayeredRowsEightLengths
+              rationalOffsetLayeredRowsFourOneOffsets c s 0 0 j) c s)) ∧
+    Fintype.card (Σ row : Fin 3, Fin (rationalOffsetLayeredRowsEightLengths row)) = 8 := by
+  intro c s
+  have hsqrt_pos : 0 < Real.sqrt 17 := by positivity
+  have hsqrt_ne : Real.sqrt 17 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 17) ^ 2 = (17 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 17)]
+  have hcircle : c ^ 2 + s ^ 2 = 1 := by
+    dsimp [c, s]
+    field_simp [hsqrt_ne]
+    nlinarith [hsqrt_sq]
+  have hbase :=
+    layeredSquareAxisRows_openUnitSquares_construction
+      rationalOffsetLayeredRowsEightLengths rationalOffsetLayeredRowsFourOneOffsets
+      (c := c) (s := s) (x0 := 0) (y0 := 0)
+      (W := 8 / Real.sqrt 17) (H := 19 / (2 * Real.sqrt 17)) hcircle
+      rationalOffsetLayeredRowsFourOneCenter_mem_rectangle
   rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
   refine ⟨hmem, hunit, hdisj, ?_⟩
   rw [hcard_sum, Fin.sum_univ_three]
