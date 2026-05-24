@@ -68,7 +68,10 @@ compact branch where all three centre distances are $<\sqrt2$, with one square
 normalised to the axis-aligned unit square at the origin and the other two
 allowed arbitrary orientations.  Lean has also checked the full branch when all
 three squares have a common orientation, and several side-supported adjacent
-branches.  It has not yet checked the arbitrary-orientation compact branch.
+branches.  It also checks that one naive northwest-support shortcut is false:
+the arbitrary-orientation scalar step cannot be reduced to independent
+one-square positive-part bounds.  It has not yet checked the
+arbitrary-orientation compact branch.
 \end{remark}
 
 \section{Elementary metric estimates}\label{sec:metric}

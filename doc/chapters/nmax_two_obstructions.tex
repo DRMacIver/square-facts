@@ -164,7 +164,11 @@ quadratic threshold.  This disjunctive endpoint is now packaged directly in
 Lean, both in the scalar corner-support form and in the point-level
 right/upper adjacent branch.  The point-level version has also been specialized
 to the actual projected half-width sum, so the remaining support calculation no
-longer carries an auxiliary support parameter.  Lean now proves this
+longer carries an auxiliary support parameter.  Lean also rules out one tempting
+shortcut: the remaining arbitrary-orientation scalar proof cannot be reduced to
+independent one-square positive-part threshold bounds, since the axis-aligned
+orientation with northwest weight \((1,0)\) already violates that one-square
+bound.  Lean now proves this
 actual-support disjunction when either the right outside square or the upper
 outside square is axis-aligned, and packages the corresponding determinant
 theorems for the right/upper adjacent branch.  The non-axis-aligned square's

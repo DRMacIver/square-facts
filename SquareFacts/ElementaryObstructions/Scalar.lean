@@ -513,6 +513,28 @@ lemma axisUpper_actualSupport_threshold_disjunction
   simpa [abs_sub_comm, add_comm, add_left_comm, add_assoc, mul_comm,
     mul_left_comm, mul_assoc] using h
 
+/--
+Guardrail for the remaining northwest-support calculation.
+
+The arbitrary-orientation two-square support threshold cannot be proved by
+bounding each outside square's positive contribution independently.  Already
+for weights `(α, β) = (1, 0)` and an axis-aligned displayed orientation, the
+single-square positive contribution is strictly positive while the corresponding
+one-square threshold side is zero.
+-/
+theorem single_actualSupport_positive_part_bound_counterexample :
+    ∃ α β c s : ℝ,
+      0 ≤ α ∧ 0 ≤ β ∧ 0 ≤ c ∧ 0 ≤ s ∧ c ^ 2 + s ^ 2 = 1 ∧
+      0 <
+        α * ((1 + c + s) / 2)
+          - ((|β * s - α * c| + α * s + β * c) / 2) ∧
+      ¬
+        (α * ((1 + c + s) / 2)
+            - ((|β * s - α * c| + α * s + β * c) / 2)) ^ 2
+          ≤ 2 * α * β * (((1 + c + s) / 2) - 1) := by
+  refine ⟨1, 0, 1, 0, ?_⟩
+  norm_num
+
 end ElementaryObstructions
 
 end SquareFacts

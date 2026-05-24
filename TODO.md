@@ -130,6 +130,9 @@ actual projected half-width sum should satisfy the same disjunctive threshold
 already checked in the one-axis-aligned subcases.  Numerical testing did not
 find a counterexample, but a direct four-sign `nlinarith` split does not produce
 a certificate; this needs a real scalar proof rather than a new assumed input.
+Lean now also records that this cannot be reduced to independent one-square
+positive-part threshold bounds: the axis-aligned orientation with northwest
+weight `(1, 0)` is already a counterexample to that decomposition.
 The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the compact center-area
 branch, with that branch represented as an explicit Lean hypothesis rather than
@@ -553,6 +556,7 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_disjunction`,
   `SquareFacts.ElementaryObstructions.axisRight_actualSupport_threshold_disjunction`,
   `SquareFacts.ElementaryObstructions.axisUpper_actualSupport_threshold_disjunction`,
+  `SquareFacts.ElementaryObstructions.single_actualSupport_positive_part_bound_counterexample`,
   and
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_weighted_unit_sum`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_nonpos`,
@@ -592,6 +596,9 @@ used for the even wide-strip lower thresholds.
   is now proved in the subcases where either the right outside square or the
   upper outside square is axis-aligned, and these are packaged as point-level
   determinant theorems for the corresponding right/upper adjacent subcases.
+  The single-square positive-part counterexample records why the remaining
+  arbitrary-orientation scalar proof must use the two outside supports together
+  rather than bounding each contribution independently.
   Combining those support packages with the disjointness-supplied northwest
   separator theorem removes the explicit separator hypothesis in the
   one-axis-aligned subcases: mutual disjointness of the two outside squares now
