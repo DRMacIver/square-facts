@@ -115,6 +115,18 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--max-rectangle-checks",
         "250",
     ),
+    "promoted-kmtotalizer-expanded-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+    ),
     "promoted-kmtotalizer-expanded-ordered-pairwise-rect250-lazy": (
         "--pairwise-mode",
         "lazy",
