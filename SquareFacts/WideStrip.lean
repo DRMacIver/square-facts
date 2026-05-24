@@ -419,6 +419,81 @@ theorem no_five_openUnitSquare_centers_in_wide_strip_of_centerArea
           hCB_order hBA_order
 
 /--
+Finite bookkeeping wrapper for five-point obstructions.
+
+If every embedding of five distinct indices is impossible, then the finite
+family has cardinality at most four.
+-/
+private lemma card_le_four_of_no_five_embedding
+    {ι : Type*} [Fintype ι]
+    (hno : ∀ _e : Fin 5 ↪ ι, False) :
+    Fintype.card ι ≤ 4 := by
+  classical
+  by_contra hnot
+  have hfive : Fintype.card (Fin 5) ≤ Fintype.card ι := by
+    simp
+    omega
+  exact hno (Classical.choice (Function.Embedding.nonempty_of_card_le hfive))
+
+/--
+Finite-cardinality upper-bound reduction for the fixed five-center case of
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+Under the exact five-center wide-strip threshold and the normalized compact
+center-area input, a finite pairwise-disjoint family of rotated unit-square
+interiors with centers in the `w × h` rectangle has at most four members.
+-/
+theorem card_le_four_of_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (haxis : ElementaryObstructions.AxisAlignedCentralCompactBranch)
+    {ι : Type*} [Fintype ι] {w h : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < (2 : ℝ) / w)
+    (center : ι → Point) (cos sin : ι → ℝ)
+    (hcenter : ∀ i, center i ∈ RectangleScore.rectangle w h)
+    (hcircle : ∀ i, (cos i) ^ 2 + (sin i) ^ 2 = 1)
+    (hdisj :
+      Pairwise
+        (fun i j =>
+          Disjoint (openUnitSquare (center i) (cos i) (sin i))
+            (openUnitSquare (center j) (cos j) (sin j)))) :
+    Fintype.card ι ≤ 4 := by
+  classical
+  refine card_le_four_of_no_five_embedding ?_
+  intro e
+  let i0 : ι := e 0
+  let i1 : ι := e 1
+  let i2 : ι := e 2
+  let i3 : ι := e 3
+  let i4 : ι := e 4
+  have h01 : i0 ≠ i1 := by
+    exact e.injective.ne (by decide : (0 : Fin 5) ≠ 1)
+  have h02 : i0 ≠ i2 := by
+    exact e.injective.ne (by decide : (0 : Fin 5) ≠ 2)
+  have h03 : i0 ≠ i3 := by
+    exact e.injective.ne (by decide : (0 : Fin 5) ≠ 3)
+  have h04 : i0 ≠ i4 := by
+    exact e.injective.ne (by decide : (0 : Fin 5) ≠ 4)
+  have h12 : i1 ≠ i2 := by
+    exact e.injective.ne (by decide : (1 : Fin 5) ≠ 2)
+  have h13 : i1 ≠ i3 := by
+    exact e.injective.ne (by decide : (1 : Fin 5) ≠ 3)
+  have h14 : i1 ≠ i4 := by
+    exact e.injective.ne (by decide : (1 : Fin 5) ≠ 4)
+  have h23 : i2 ≠ i3 := by
+    exact e.injective.ne (by decide : (2 : Fin 5) ≠ 3)
+  have h24 : i2 ≠ i4 := by
+    exact e.injective.ne (by decide : (2 : Fin 5) ≠ 4)
+  have h34 : i3 ≠ i4 := by
+    exact e.injective.ne (by decide : (3 : Fin 5) ≠ 4)
+  exact no_five_openUnitSquare_centers_in_wide_strip_of_centerArea
+    haxis hw hw1 hh
+    (hcenter i0) (hcenter i1) (hcenter i2) (hcenter i3) (hcenter i4)
+    (hcircle i0) (hcircle i1) (hcircle i2) (hcircle i3) (hcircle i4)
+    (hdisj h01) (hdisj h02) (hdisj h03) (hdisj h04)
+    (hdisj h12) (hdisj h13) (hdisj h14)
+    (hdisj h23) (hdisj h24) (hdisj h34)
+
+/--
 Six-center ordered upper-bound bridge for
 Corollary `cor:exact-wide-sheared-strip-bands`.
 

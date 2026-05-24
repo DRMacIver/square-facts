@@ -155,7 +155,8 @@ Nat-indexed odd/even ordered-center bridge forms of Corollary
 `cor:exact-wide-sheared-strip-bands` are also checked, combining the ordered
 triple-gap estimates with the paired-gap summation contradictions.  The fixed
 five-center wrapper also removes the ordered-center input by sorting the named
-centers by height before applying the checked ordered bridge.
+centers by height before applying the checked ordered bridge, and this is now
+wrapped as a finite-cardinality `card <= 4` statement.
 In
 `doc/chapters/lattice_constructions.tex`, the diagonal chain, side-midpoint
 three-center seed, alternating `45`-degree chain, alternating-axis zigzag
@@ -988,6 +989,9 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.WideStrip.no_five_openUnitSquare_centers_in_wide_strip_of_centerArea`:
   removes the ordered-center input from the fixed five-center exact wide-strip
   bridge by sorting the named centers by height.
+- `SquareFacts.WideStrip.card_le_four_of_openUnitSquare_centers_in_wide_strip_of_centerArea`:
+  wraps the fixed five-center contradiction into the finite cardinality
+  statement for the five-center exact wide-strip threshold.
 - `SquareFacts.ElementaryObstructions.wideStrip_three_openUnitSquares_construction`:
   checked the explicit `r = 1` case of Proposition
   `prop:two-column-odd-chain`, giving the construction half of Theorem
@@ -1269,7 +1273,8 @@ used for the even wide-strip lower thresholds.
    the exact wide-strip paired-gap upper summation and threshold-form parity
    simplification, including the contradiction form from a total span bound,
    the Nat-indexed odd/even ordered bridges into that exact wide-strip upper
-   summation and the unordered fixed five-center wrapper,
+   summation, the unordered fixed five-center wrapper, and its finite
+   cardinality form,
    the unsheared rational-offset endpoint-coordinate simplification,
    the unsheared rational-offset scalar height-numerator bounds, translated
    coordinate formulas, width-side interval bound, endpoint-controlled
