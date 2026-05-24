@@ -60,7 +60,15 @@ consequence of rotated adjacent-side disjointness: a pair of \(45\)-degree
 outside squares with centers `(1/2 + sqrt 2 / 2, 1/4)` and
 `(1/4, 1/2 + sqrt 2 / 2)` is disjoint and lies beyond the right/upper
 supporting sides, but both coordinate gaps are `1/4 + sqrt 2 / 2 < 1`.  The
-opposite-side normalized branch is also checked: actual rotated outside squares
+recovered `three_unit_squares_rectangle.tex` proof sketch follows the intended
+minimal-counterexample and sliding-to-a-corner route, but it still contains
+exactly the steps Lean has not justified: the side-neighbour classification
+requires an additional contact or replacement argument, and the monotone
+sliding step still has to prove preservation of disjointness and non-increase
+of the determinant.  Do not count that recovered sketch as a proof of
+`lem:center-area` until those steps are either formalized or replaced by a
+cited theorem.  The opposite-side normalized branch is also checked: actual
+rotated outside squares
 beyond opposite horizontal or vertical supporting sides have squared center
 distance at least `4`, so they cannot occur in the all-distances-`< 2` branch.
 The same-supporting-side coordinate branch is also checked: if two outside

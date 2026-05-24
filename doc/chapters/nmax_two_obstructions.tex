@@ -39,6 +39,17 @@ right and upper supporting lines.  Thus any proof of the compact branch still
 needs a genuine contact/sliding argument or a direct replacement estimate; the
 axis-aligned side classification below is not available for arbitrary
 orientations.
+The recovered informal proof sketch of Lemma~\ref{lem:center-area} follows
+this same intended route: reduce to a compact minimal counterexample, argue
+that the outside squares can be treated as side-neighbours of the central
+square, and then slide adjacent side-neighbours toward their common corner.
+The formalisation audit does not yet justify these steps.  In particular, the
+side-neighbour classification is false without an additional contact or
+replacement argument, as the \(45^\circ\)-rotated example above shows, and the
+monotone sliding step still has to prove both preservation of disjointness and
+non-increase of the determinant.  We therefore do not treat that recovered
+sketch as a proof of the lemma until those steps are replaced by checked
+lemmas or by a cited theorem.
 It has also checked the full normalized axis-aligned compact branch: once the
 central square and the two outside squares are all axis-aligned, disjointness
 from the central square classifies the two outside squares by supporting side,

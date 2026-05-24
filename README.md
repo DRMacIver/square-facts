@@ -749,7 +749,11 @@ reuse.
    arbitrary orientations.  It also checks that arbitrary disjoint rotated
    outside squares do not automatically lie beyond one side-supporting line of
    the normalized central square, so the remaining compact branch still needs a
-   real contact/sliding or direct rotated-contact estimate.  The normalized
+   real contact/sliding or direct rotated-contact estimate.  The recovered
+   `three_unit_squares_rectangle.tex` proof sketch follows this intended
+   minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
+   classification and monotone-sliding determinant steps are not yet justified
+   by the formal proof.  The normalized
    fully axis-aligned compact center-area branch is checked by classifying the
    two outside squares into
    supporting-side cases, and the full common-orientation center-area special
