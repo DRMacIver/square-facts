@@ -43,6 +43,10 @@ DISPLAY_COLUMNS = (
     "lazy_pairwise_cuts",
     "rectangle_cuts",
     "center_interval_cuts_added",
+    "triple_area_cuts_added",
+    "distance_squeeze_cuts_added",
+    "rotated_projection_cuts_added",
+    "ordered_chain_cuts_added",
     "square_search_status",
     "square_search_max_overlap",
     "square_search_worst_pair",
@@ -62,6 +66,12 @@ SUMMARY_COLUMNS = (
     "avg_variables",
     "avg_x_lines",
     "avg_y_lines",
+    "avg_rectangle_cuts",
+    "avg_triple_area_cuts_added",
+    "avg_distance_squeeze_cuts_added",
+    "avg_rotated_projection_cuts_added",
+    "avg_ordered_chain_cuts_added",
+    "avg_center_interval_cuts_added",
     "avg_square_search_max_overlap",
 )
 
@@ -339,6 +349,24 @@ def policy_summary_rows(
                 "avg_variables": format_float(average(group_rows, "variables")),
                 "avg_x_lines": format_float(average(group_rows, "x_lines")),
                 "avg_y_lines": format_float(average(group_rows, "y_lines")),
+                "avg_rectangle_cuts": format_float(
+                    average(group_rows, "rectangle_cuts")
+                ),
+                "avg_triple_area_cuts_added": format_float(
+                    average(group_rows, "triple_area_cuts_added")
+                ),
+                "avg_distance_squeeze_cuts_added": format_float(
+                    average(group_rows, "distance_squeeze_cuts_added")
+                ),
+                "avg_rotated_projection_cuts_added": format_float(
+                    average(group_rows, "rotated_projection_cuts_added")
+                ),
+                "avg_ordered_chain_cuts_added": format_float(
+                    average(group_rows, "ordered_chain_cuts_added")
+                ),
+                "avg_center_interval_cuts_added": format_float(
+                    average(group_rows, "center_interval_cuts_added")
+                ),
                 "avg_square_search_max_overlap": format_float(
                     average(group_rows, "square_search_max_overlap")
                 ),

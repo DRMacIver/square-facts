@@ -167,6 +167,19 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "250",
         "--distance-squeeze-cuts",
     ),
+    "promoted-kmtotalizer-expanded-rect250-rotated-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--rotated-projection-cuts",
+    ),
     "promoted-kmtotalizer-expanded-rect250-triple-chain-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -195,6 +208,22 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--triple-area-cuts",
         "--distance-squeeze-cuts",
         "--ordered-chain-cuts",
+    ),
+    "promoted-kmtotalizer-expanded-rect250-triple-squeeze-chain-rotated-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--triple-area-cuts",
+        "--distance-squeeze-cuts",
+        "--ordered-chain-cuts",
+        "--rotated-projection-cuts",
     ),
     "promoted-kmtotalizer-expanded-ordered-pairwise-rect250-lazy": (
         "--pairwise-mode",
@@ -1233,6 +1262,9 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
     lazy_distance_squeeze_cuts = int(
         result.get("lazy_distance_squeeze_cuts", 0) or 0
     )
+    lazy_rotated_projection_cuts = int(
+        result.get("lazy_rotated_projection_cuts", 0) or 0
+    )
     lazy_ordered_chain_cuts = int(result.get("lazy_ordered_chain_cuts", 0) or 0)
 
     def per_iteration(value: int | float) -> str:
@@ -1279,6 +1311,9 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         ),
         "distance_squeeze_scan_seconds": (
             f"{float(result.get('cegar_distance_squeeze_scan_seconds', 0.0)):.6f}"
+        ),
+        "rotated_projection_scan_seconds": (
+            f"{float(result.get('cegar_rotated_projection_scan_seconds', 0.0)):.6f}"
         ),
         "ordered_chain_scan_seconds": (
             f"{float(result.get('cegar_ordered_chain_scan_seconds', 0.0)):.6f}"
@@ -1391,6 +1426,15 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
             "max_distance_squeeze_violations_per_iteration",
             "",
         ),
+        "rotated_projection_cuts": result.get("rotated_projection_cuts", ""),
+        "rotated_projection_direction_max": result.get(
+            "rotated_projection_direction_max",
+            "",
+        ),
+        "max_rotated_projection_violations_per_iteration": result.get(
+            "max_rotated_projection_violations_per_iteration",
+            "",
+        ),
         "ordered_chain_cuts": result.get("ordered_chain_cuts", ""),
         "ordered_chain_axis": result.get("ordered_chain_axis", ""),
         "ordered_chain_tolerance": result.get("ordered_chain_tolerance", ""),
@@ -1467,6 +1511,17 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         ),
         "total_distance_squeeze_violations": result.get(
             "total_distance_squeeze_violations",
+            "",
+        ),
+        "rotated_projection_cuts_added": result.get(
+            "lazy_rotated_projection_cuts",
+            "",
+        ),
+        "rotated_projection_cuts_per_iteration": per_iteration(
+            lazy_rotated_projection_cuts
+        ),
+        "total_rotated_projection_violations": result.get(
+            "total_rotated_projection_violations",
             "",
         ),
         "ordered_chain_cuts_added": result.get("lazy_ordered_chain_cuts", ""),
@@ -1851,7 +1906,7 @@ def main() -> None:
                         print(
                             "  {status}: iterations={iterations}, vars={vars}, "
                             "triple_cuts={triple_cuts}, squeeze_cuts={squeeze_cuts}, "
-                            "chain_cuts={chain_cuts}, "
+                            "rotated_cuts={rotated_cuts}, chain_cuts={chain_cuts}, "
                             "center_cuts={center_cuts}, rectangle_cuts={cuts}, "
                             "elapsed={elapsed:.3f}s".format(
                                 status=result.get("status"),
@@ -1860,6 +1915,10 @@ def main() -> None:
                                 triple_cuts=result.get("lazy_triple_area_cuts", 0),
                                 squeeze_cuts=result.get(
                                     "lazy_distance_squeeze_cuts",
+                                    0,
+                                ),
+                                rotated_cuts=result.get(
+                                    "lazy_rotated_projection_cuts",
                                     0,
                                 ),
                                 chain_cuts=result.get("lazy_ordered_chain_cuts", 0),

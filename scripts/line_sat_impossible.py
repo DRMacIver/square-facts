@@ -42,6 +42,8 @@ from sat_impossible import (
     fraction_to_units,
     lcm,
     parse_fraction,
+    primitive_rotated_directions,
+    projection_atlas_index,
     read_atlas,
     write_result,
 )
@@ -144,6 +146,24 @@ class OrderedChainViolation:
     required_span: float
     available_span: float
     excess: float
+
+
+@dataclass(frozen=True)
+class RotatedProjectionViolation:
+    squares: tuple[int, ...]
+    cells: tuple[AbstractCell, ...]
+    direction: tuple[int, int]
+    axis_min: int
+    axis_max: int
+    perp_min: int
+    perp_max: int
+    width_index: int
+    height_index: int
+    upper: int
+
+    @property
+    def overage(self) -> int:
+        return len(self.squares) - self.upper
 
 
 @dataclass(frozen=True)
@@ -1540,6 +1560,182 @@ def add_ordered_chain_cut(
     line_vars: LineVars,
     unit_values: dict[int, bool],
     violation: OrderedChainViolation,
+) -> int:
+    clause: list[int] = []
+    for square, cell in zip(violation.squares, violation.cells):
+        for literal in line_vars.cell_literals(square, cell):
+            unit_value = unit_values.get(abs(literal))
+            literal_value = literal > 0
+            if unit_value is None:
+                clause.append(-literal)
+            elif unit_value == literal_value:
+                continue
+            else:
+                return 0
+    return add_clause(solver, tuple(sorted(set(clause))))
+
+
+def projection_range(
+    cell: AbstractCell,
+    direction: tuple[int, int],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+) -> tuple[int, int]:
+    u, v = direction
+    values = [
+        u * x + v * y
+        for x, y in cell_corners(cell, x_lines=x_lines, y_lines=y_lines)
+    ]
+    return min(values), max(values)
+
+
+def subset_projection_box(
+    cells: Sequence[AbstractCell],
+    direction: tuple[int, int],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+) -> tuple[int, int, int, int]:
+    axis_min = math.inf
+    axis_max = -math.inf
+    perp_min = math.inf
+    perp_max = -math.inf
+    u, v = direction
+    for cell in cells:
+        low, high = projection_range(
+            cell,
+            direction,
+            x_lines=x_lines,
+            y_lines=y_lines,
+        )
+        perp_low, perp_high = projection_range(
+            cell,
+            (-v, u),
+            x_lines=x_lines,
+            y_lines=y_lines,
+        )
+        axis_min = min(axis_min, low)
+        axis_max = max(axis_max, high)
+        perp_min = min(perp_min, perp_low)
+        perp_max = max(perp_max, perp_high)
+    return int(axis_min), int(axis_max), int(perp_min), int(perp_max)
+
+
+def minimize_rotated_projection_violations(
+    violations: Sequence[RotatedProjectionViolation],
+    *,
+    max_violations: int,
+) -> list[RotatedProjectionViolation]:
+    minimal: list[RotatedProjectionViolation] = []
+    violation_sets = [
+        (frozenset(violation.squares), violation) for violation in violations
+    ]
+    for subset, violation in violation_sets:
+        if any(other_subset < subset for other_subset, _ in violation_sets):
+            continue
+        minimal.append(violation)
+    return sorted(
+        minimal,
+        key=lambda violation: (
+            -violation.overage,
+            violation.upper,
+            violation.width_index * violation.height_index,
+            violation.width_index + violation.height_index,
+            len(violation.squares),
+            violation.squares,
+        ),
+    )[:max_violations]
+
+
+def find_rotated_projection_violations(
+    boxes: Sequence[CenterBox],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    atlas: Atlas,
+    direction_max: int,
+    max_violations: int,
+) -> list[RotatedProjectionViolation]:
+    if direction_max <= 0 or max_violations <= 0:
+        return []
+    directions = primitive_rotated_directions(direction_max)
+    if not directions:
+        return []
+    violations: list[RotatedProjectionViolation] = []
+    for size in range(2, len(boxes) + 1):
+        for subset in itertools.combinations(boxes, size):
+            cells = tuple(
+                AbstractCell(box.x_low, box.x_high, box.y_low, box.y_high)
+                for box in subset
+            )
+            best: RotatedProjectionViolation | None = None
+            for direction in directions:
+                axis_min, axis_max, perp_min, perp_max = subset_projection_box(
+                    cells,
+                    direction,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                )
+                u, v = direction
+                norm_square = u * u + v * v
+                width_index = projection_atlas_index(
+                    axis_max - axis_min,
+                    norm_square,
+                    denominator,
+                )
+                height_index = projection_atlas_index(
+                    perp_max - perp_min,
+                    norm_square,
+                    denominator,
+                )
+                upper = atlas.upper_bound(width_index, height_index)
+                if upper is None or size <= upper:
+                    continue
+                violation = RotatedProjectionViolation(
+                    squares=tuple(box.square for box in subset),
+                    cells=cells,
+                    direction=direction,
+                    axis_min=axis_min,
+                    axis_max=axis_max,
+                    perp_min=perp_min,
+                    perp_max=perp_max,
+                    width_index=width_index,
+                    height_index=height_index,
+                    upper=upper,
+                )
+                if best is None or (
+                    violation.upper,
+                    violation.width_index * violation.height_index,
+                    violation.width_index + violation.height_index,
+                    violation.direction,
+                ) < (
+                    best.upper,
+                    best.width_index * best.height_index,
+                    best.width_index + best.height_index,
+                    best.direction,
+                ):
+                    best = violation
+            if best is not None:
+                violations.append(best)
+    return minimize_rotated_projection_violations(
+        violations,
+        max_violations=max_violations,
+    )
+
+
+def rotated_projection_cut_key(
+    violation: RotatedProjectionViolation,
+) -> tuple[tuple[int, AbstractCell], ...]:
+    return tuple(sorted(zip(violation.squares, violation.cells)))
+
+
+def add_rotated_projection_cut(
+    solver: Solver,
+    line_vars: LineVars,
+    unit_values: dict[int, bool],
+    violation: RotatedProjectionViolation,
 ) -> int:
     clause: list[int] = []
     for square, cell in zip(violation.squares, violation.cells):
@@ -3186,6 +3382,43 @@ def ordered_chain_violation_payload(
     }
 
 
+def rotated_projection_violation_payload(
+    violation: RotatedProjectionViolation,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+) -> dict[str, object]:
+    u, v = violation.direction
+    norm_square = u * u + v * v
+    return {
+        "squares": [square + 1 for square in violation.squares],
+        "direction": [u, v],
+        "axis_interval": [
+            str(Fraction(violation.axis_min, denominator)),
+            str(Fraction(violation.axis_max, denominator)),
+        ],
+        "perp_interval": [
+            str(Fraction(violation.perp_min, denominator)),
+            str(Fraction(violation.perp_max, denominator)),
+        ],
+        "norm_square": norm_square,
+        "width_index": violation.width_index,
+        "height_index": violation.height_index,
+        "upper": violation.upper,
+        "overage": violation.overage,
+        "cells": [
+            abstract_cell_payload(
+                cell,
+                x_lines=x_lines,
+                y_lines=y_lines,
+                denominator=denominator,
+            )
+            for cell in violation.cells
+        ],
+    }
+
+
 def add_refinement_candidate(
     candidates: dict[tuple[str, Fraction], RefinementCandidate],
     *,
@@ -3563,6 +3796,15 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         raise SystemExit(
             "--max-distance-squeeze-violations-per-iteration must be positive"
         )
+    if args.rotated_projection_cuts and args.rotated_projection_direction_max <= 0:
+        raise SystemExit("--rotated-projection-direction-max must be positive")
+    if (
+        args.rotated_projection_cuts
+        and args.max_rotated_projection_violations_per_iteration <= 0
+    ):
+        raise SystemExit(
+            "--max-rotated-projection-violations-per-iteration must be positive"
+        )
     if args.center_search and args.center_search_starts <= 0:
         raise SystemExit("--center-search-starts must be positive")
     if args.center_search and args.center_search_maxiter <= 0:
@@ -3660,6 +3902,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     lazy_triple_area_cuts = 0
     lazy_distance_squeeze_cuts = 0
     lazy_ordered_chain_cuts = 0
+    lazy_rotated_projection_cuts = 0
     lazy_center_interval_cuts = 0
     lazy_pairwise_cut_literals = 0
     lazy_ordered_pairwise_cuts = 0
@@ -3670,6 +3913,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     last_triple_area_violations: list[TripleAreaViolation] = []
     last_distance_squeeze_violations: list[DistanceSqueezeViolation] = []
     last_ordered_chain_violations: list[OrderedChainViolation] = []
+    last_rotated_projection_violations: list[RotatedProjectionViolation] = []
     last_violations: list[RectangleViolation] = []
     last_center_search_result: CenterSearchResult | None = None
     last_square_search_result: SquareSearchResult | None = None
@@ -3683,6 +3927,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     total_triple_area_violations = 0
     total_distance_squeeze_violations = 0
     total_ordered_chain_violations = 0
+    total_rotated_projection_violations = 0
     total_rectangle_violations = 0
     total_rectangle_checks = 0
     cegar_solve_seconds = 0.0
@@ -3691,11 +3936,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     cegar_triple_area_scan_seconds = 0.0
     cegar_distance_squeeze_scan_seconds = 0.0
     cegar_ordered_chain_scan_seconds = 0.0
+    cegar_rotated_projection_scan_seconds = 0.0
     cegar_rectangle_scan_seconds = 0.0
     cegar_pairwise_cut_seconds = 0.0
     cegar_triple_area_cut_seconds = 0.0
     cegar_distance_squeeze_cut_seconds = 0.0
     cegar_ordered_chain_cut_seconds = 0.0
+    cegar_rotated_projection_cut_seconds = 0.0
     cegar_rectangle_cut_seconds = 0.0
     center_search_seconds = 0.0
     square_search_seconds = 0.0
@@ -3708,6 +3955,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     triple_area_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     distance_squeeze_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     ordered_chain_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
+    rotated_projection_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     center_interval_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     pairwise_expansion_cache: PairwiseExpansionCache = {}
     pairwise_expansion_cache_hits = 0
@@ -3944,6 +4192,27 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             )
             last_distance_squeeze_violations = distance_squeeze_violations
             total_distance_squeeze_violations += len(distance_squeeze_violations)
+            rotated_projection_scan_started = time.monotonic()
+            rotated_projection_violations = (
+                find_rotated_projection_violations(
+                    last_boxes,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                    atlas=atlas,
+                    direction_max=args.rotated_projection_direction_max,
+                    max_violations=(
+                        args.max_rotated_projection_violations_per_iteration
+                    ),
+                )
+                if args.rotated_projection_cuts
+                else []
+            )
+            cegar_rotated_projection_scan_seconds += (
+                time.monotonic() - rotated_projection_scan_started
+            )
+            last_rotated_projection_violations = rotated_projection_violations
+            total_rotated_projection_violations += len(rotated_projection_violations)
             rectangle_check_limit = rectangle_check_limit_for_iteration(
                 args,
                 cegar_iterations,
@@ -4010,6 +4279,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     f"pairwise_violations={len(pairwise_violations)}, "
                     f"triple_area_violations={len(triple_area_violations)}, "
                     f"distance_squeeze_violations={len(distance_squeeze_violations)}, "
+                    f"rotated_projection_violations={len(rotated_projection_violations)}, "
                     f"ordered_chain_violations={len(ordered_chain_violations)}, "
                     f"rectangle_violations={len(violations)}"
                 )
@@ -4125,6 +4395,32 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     print(
                         f"iteration {cegar_iterations}: added "
                         f"{added_distance_squeeze} distance-squeeze clauses"
+                    )
+
+            added_rotated_projection = 0
+            rotated_projection_cut_started = time.monotonic()
+            for violation in rotated_projection_violations:
+                key = rotated_projection_cut_key(violation)
+                if key in rotated_projection_cut_keys:
+                    continue
+                rotated_projection_cut_keys.add(key)
+                rotated_projection_clause = add_rotated_projection_cut(
+                    solver,
+                    line_vars,
+                    unit_values,
+                    violation,
+                )
+                if rotated_projection_clause > 0:
+                    added_rotated_projection += rotated_projection_clause
+                    lazy_rotated_projection_cuts += 1
+            cegar_rotated_projection_cut_seconds += (
+                time.monotonic() - rotated_projection_cut_started
+            )
+            if added_rotated_projection > 0:
+                if args.verbose:
+                    print(
+                        f"iteration {cegar_iterations}: added "
+                        f"{added_rotated_projection} rotated-projection clauses"
                     )
 
             added_ordered_chain = 0
@@ -4316,6 +4612,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 added_pairwise
                 + added_triple_area
                 + added_distance_squeeze
+                + added_rotated_projection
                 + added_ordered_chain
                 + added_rectangle_clauses
             )
@@ -4323,6 +4620,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 not pairwise_violations
                 and not triple_area_violations
                 and not distance_squeeze_violations
+                and not rotated_projection_violations
                 and not ordered_chain_violations
                 and not violations
                 and not truncated
@@ -4377,6 +4675,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 status = "unknown"
                 break
             if distance_squeeze_violations:
+                status = "unknown"
+                break
+            if rotated_projection_violations:
                 status = "unknown"
                 break
             if ordered_chain_violations:
@@ -4480,6 +4781,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 args.max_distance_squeeze_violations_per_iteration
             ),
             "lazy_distance_squeeze_cuts": lazy_distance_squeeze_cuts,
+            "rotated_projection_cuts": args.rotated_projection_cuts,
+            "rotated_projection_direction_max": (
+                args.rotated_projection_direction_max
+            ),
+            "max_rotated_projection_violations_per_iteration": (
+                args.max_rotated_projection_violations_per_iteration
+            ),
+            "lazy_rotated_projection_cuts": lazy_rotated_projection_cuts,
             "ordered_chain_cuts": args.ordered_chain_cuts,
             "ordered_chain_axis": args.ordered_chain_axis,
             "ordered_chain_tolerance": args.ordered_chain_tolerance,
@@ -4525,6 +4834,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "total_pairwise_violations": total_pairwise_violations,
             "total_triple_area_violations": total_triple_area_violations,
             "total_distance_squeeze_violations": total_distance_squeeze_violations,
+            "total_rotated_projection_violations": (
+                total_rotated_projection_violations
+            ),
             "total_ordered_chain_violations": total_ordered_chain_violations,
             "total_rectangle_violations": total_rectangle_violations,
             "total_rectangle_checks": total_rectangle_checks,
@@ -4535,12 +4847,18 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "cegar_distance_squeeze_scan_seconds": (
                 cegar_distance_squeeze_scan_seconds
             ),
+            "cegar_rotated_projection_scan_seconds": (
+                cegar_rotated_projection_scan_seconds
+            ),
             "cegar_ordered_chain_scan_seconds": cegar_ordered_chain_scan_seconds,
             "cegar_rectangle_scan_seconds": cegar_rectangle_scan_seconds,
             "cegar_pairwise_cut_seconds": cegar_pairwise_cut_seconds,
             "cegar_triple_area_cut_seconds": cegar_triple_area_cut_seconds,
             "cegar_distance_squeeze_cut_seconds": (
                 cegar_distance_squeeze_cut_seconds
+            ),
+            "cegar_rotated_projection_cut_seconds": (
+                cegar_rotated_projection_cut_seconds
             ),
             "cegar_ordered_chain_cut_seconds": cegar_ordered_chain_cut_seconds,
             "cegar_rectangle_cut_seconds": cegar_rectangle_cut_seconds,
@@ -4610,6 +4928,18 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     denominator=denominator,
                 )
                 for violation in last_distance_squeeze_violations[
+                    : args.report_violations
+                ]
+            ]
+        if last_rotated_projection_violations:
+            result["last_rotated_projection_violations"] = [
+                rotated_projection_violation_payload(
+                    violation,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                )
+                for violation in last_rotated_projection_violations[
                     : args.report_violations
                 ]
             ]
@@ -4800,6 +5130,29 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=32,
         help="maximum distance-squeeze violations extracted from one SAT model",
+    )
+    parser.add_argument(
+        "--rotated-projection-cuts",
+        action="store_true",
+        help=(
+            "lazily cut current line-box subsets whose rotated projection "
+            "bounding rectangle has an atlas upper bound below the subset size"
+        ),
+    )
+    parser.add_argument(
+        "--rotated-projection-direction-max",
+        type=int,
+        default=6,
+        help=(
+            "largest integer component used for primitive rotated-projection "
+            "directions"
+        ),
+    )
+    parser.add_argument(
+        "--max-rotated-projection-violations-per-iteration",
+        type=int,
+        default=16,
+        help="maximum rotated-projection violations extracted from one SAT model",
     )
     parser.add_argument(
         "--ordered-chain-cuts",
@@ -5095,7 +5448,7 @@ def main() -> None:
         "initial_clauses={initial}, pairwise={pairwise}, iterations={iterations}, "
         "pairwise_cuts={pairwise_cuts}, rectangle_rules={rules}, "
         "triple_cuts={triple_cuts}, squeeze_cuts={squeeze_cuts}, "
-        "chain_cuts={chain_cuts}, "
+        "rotated_cuts={rotated_cuts}, chain_cuts={chain_cuts}, "
         "center_cuts={center_cuts}, rectangle_cuts={cuts}, "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
@@ -5109,6 +5462,7 @@ def main() -> None:
             pairwise_cuts=result.get("lazy_pairwise_cuts", 0),
             triple_cuts=result.get("lazy_triple_area_cuts", 0),
             squeeze_cuts=result.get("lazy_distance_squeeze_cuts", 0),
+            rotated_cuts=result.get("lazy_rotated_projection_cuts", 0),
             chain_cuts=result.get("lazy_ordered_chain_cuts", 0),
             center_cuts=result.get("lazy_center_interval_cuts", 0),
             rules=result.get("lazy_rectangle_rules", 0),
