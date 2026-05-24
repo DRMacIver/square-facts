@@ -837,7 +837,7 @@ def find_pairwise_violations(
             y_lines=y_lines,
             denominator=denominator,
         ):
-            if cut_mode == "expanded":
+            if cut_mode in {"expanded", "expanded-ordered"}:
                 first_cell, second_cell = expand_pairwise_cells(
                     first_cell,
                     second_cell,
@@ -881,8 +881,8 @@ def add_pairwise_violation_cut(
     y_lines: Sequence[int],
     denominator: int,
     cut_mode: str,
-) -> tuple[int, int]:
-    if cut_mode == "ordered":
+) -> tuple[int, int, str]:
+    if cut_mode in {"ordered", "expanded-ordered"}:
         ordered_clause = ordered_pairwise_violation_clause(
             line_vars,
             unit_values,
@@ -893,7 +893,7 @@ def add_pairwise_violation_cut(
         )
         if ordered_clause is not None:
             clause_key = tuple(sorted(set(ordered_clause)))
-            return add_clause(solver, clause_key), len(clause_key)
+            return add_clause(solver, clause_key), len(clause_key), "ordered"
 
     clause: list[int] = []
     for literal in (
@@ -907,9 +907,9 @@ def add_pairwise_violation_cut(
         elif unit_value == literal_value:
             continue
         else:
-            return 0, 0
+            return 0, 0, "none"
     clause_key = tuple(sorted(set(clause)))
-    return add_clause(solver, clause_key), len(clause_key)
+    return add_clause(solver, clause_key), len(clause_key), "cell"
 
 
 def ordered_pairwise_violation_clause(
@@ -3535,6 +3535,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     lazy_ordered_chain_cuts = 0
     lazy_center_interval_cuts = 0
     lazy_pairwise_cut_literals = 0
+    lazy_ordered_pairwise_cuts = 0
+    lazy_cell_pairwise_cuts = 0
     center_interval_checks = 0
     last_boxes: list[CenterBox] = []
     last_pairwise_violations: list[PairwiseViolation] = []
@@ -3903,7 +3905,11 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 if key in pairwise_cut_keys:
                     continue
                 pairwise_cut_keys.add(key)
-                pairwise_clause, pairwise_literals = add_pairwise_violation_cut(
+                (
+                    pairwise_clause,
+                    pairwise_literals,
+                    pairwise_cut_kind,
+                ) = add_pairwise_violation_cut(
                     solver,
                     line_vars,
                     unit_values,
@@ -3918,6 +3924,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     added_pairwise_literals += pairwise_literals
                     lazy_pairwise_cut_literals += pairwise_literals
                     lazy_pairwise_cuts += 1
+                    if pairwise_cut_kind == "ordered":
+                        lazy_ordered_pairwise_cuts += 1
+                    elif pairwise_cut_kind == "cell":
+                        lazy_cell_pairwise_cuts += 1
             cegar_pairwise_cut_seconds += time.monotonic() - pairwise_cut_started
             if added_pairwise > 0:
                 if args.verbose:
@@ -4317,6 +4327,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "cardinality_encoding": args.cardinality_encoding,
             "lazy_pairwise_cuts": lazy_pairwise_cuts,
             "lazy_pairwise_cut_literals": lazy_pairwise_cut_literals,
+            "lazy_ordered_pairwise_cuts": lazy_ordered_pairwise_cuts,
+            "lazy_cell_pairwise_cuts": lazy_cell_pairwise_cuts,
             "triple_area_cuts": args.triple_area_cuts,
             "max_triple_area_violations_per_iteration": (
                 args.max_triple_area_violations_per_iteration
@@ -4609,14 +4621,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-pairwise-violations-per-iteration", type=int, default=256)
     parser.add_argument(
         "--lazy-pairwise-cut-mode",
-        choices=["cell", "expanded", "ordered"],
+        choices=["cell", "expanded", "ordered", "expanded-ordered"],
         default="cell",
         help=(
             "cell cuts only the exact pair of current abstract cells; expanded "
             "greedily enlarges that pair while every placement inside the "
             "enlarged boxes is still too close; ordered uses the global x "
             "ordering to cut a wider x slab when the current y-cells still "
-            "cannot fit centers at distance 1"
+            "cannot fit centers at distance 1; expanded-ordered first expands "
+            "the pair cells and then tries the ordered x-slab cut"
         ),
     )
     parser.add_argument(

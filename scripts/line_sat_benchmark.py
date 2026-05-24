@@ -115,6 +115,18 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--max-rectangle-checks",
         "250",
     ),
+    "promoted-kmtotalizer-expanded-ordered-pairwise-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded-ordered",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+    ),
     "projection-promoted-kmtotalizer-rect250-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -232,6 +244,16 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--max-rectangle-checks",
         "250",
     ),
+    "current-expanded-ordered-pairwise-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded-ordered",
+        "--rectangle-cut-mode",
+        "current",
+        "--max-rectangle-checks",
+        "250",
+    ),
     "exact8-rect250-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -247,6 +269,18 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "lazy",
         "--lazy-pairwise-cut-mode",
         "ordered",
+        "--rectangle-cut-mode",
+        "exact",
+        "--max-exact-rectangle-clauses-per-rule",
+        "8",
+        "--max-rectangle-checks",
+        "250",
+    ),
+    "exact8-expanded-ordered-pairwise-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded-ordered",
         "--rectangle-cut-mode",
         "exact",
         "--max-exact-rectangle-clauses-per-rule",
@@ -1256,6 +1290,8 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "pairwise_clauses": result.get("pairwise_clauses", ""),
         "lazy_pairwise_cuts": result.get("lazy_pairwise_cuts", ""),
         "lazy_pairwise_cut_literals": result.get("lazy_pairwise_cut_literals", ""),
+        "lazy_ordered_pairwise_cuts": result.get("lazy_ordered_pairwise_cuts", ""),
+        "lazy_cell_pairwise_cuts": result.get("lazy_cell_pairwise_cuts", ""),
         "lazy_pairwise_literals_per_cut": (
             f"{lazy_pairwise_cut_literals / lazy_pairwise_cuts:.6f}"
             if lazy_pairwise_cuts
