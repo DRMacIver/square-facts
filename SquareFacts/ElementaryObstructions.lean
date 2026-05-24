@@ -6138,6 +6138,25 @@ private lemma disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
   exact not_lt_of_ge hsep hlt
 
 /--
+Common-orientation disjointness criterion for open unit squares.
+
+Two open unit squares with the same side directions are disjoint exactly when
+their centers are separated by at least one unit in one of the two corresponding
+local coordinates.
+-/
+theorem sameOrientation_openUnitSquare_disjoint_iff_coordinate_sep
+    {p q : Point} {c s : ℝ} :
+    Disjoint (openUnitSquare p c s) (openUnitSquare q c s) ↔
+      1 ≤ |(q.1 - p.1) * c + (q.2 - p.2) * s| ∨
+        1 ≤ |-(q.1 - p.1) * s + (q.2 - p.2) * c| := by
+  constructor
+  · exact sameOrientation_openUnitSquare_disjoint_coordinate_sep
+  · intro hsep
+    rcases hsep with hsep | hsep
+    · exact disjoint_openUnitSquare_same_orientation_of_firstCoord_sep hsep
+    · exact disjoint_openUnitSquare_same_orientation_of_secondCoord_sep hsep
+
+/--
 Concrete guardrail for the adjacent-side center-area reduction.
 
 The right/upper coordinate gap used by the checked extremal determinant branch

@@ -203,6 +203,10 @@ used for the even wide-strip lower thresholds.
   with the same side directions are separated by at least one unit in one of
   their shared local coordinates.  This is one reusable piece of the remaining
   compact contact analysis.
+- `SquareFacts.ElementaryObstructions.sameOrientation_openUnitSquare_disjoint_iff_coordinate_sep`:
+  packages the full common-orientation disjointness criterion by combining the
+  midpoint separation direction with the checked coordinate-separation
+  disjointness directions.
 - `SquareFacts.ElementaryObstructions.axisAligned_openUnitSquare_disjoint_coordinate_sep`,
   `SquareFacts.ElementaryObstructions.axisAlignedCorner_gap_of_disjoint_outside`,
   and
