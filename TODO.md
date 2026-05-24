@@ -256,6 +256,13 @@ used for the even wide-strip lower thresholds.
   four signed local-separation branches with the checked same-orientation
   disjointness criterion, completing the same-orientation right/upper adjacent
   subcase without a `c >= 0`, `s >= 0` display-orientation hypothesis.
+- `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_sameOrientation`,
+  `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_sameOrientation`,
+  and
+  `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_sameOrientation`:
+  reflect the checked right/upper theorem across the coordinate axes, so the
+  same-orientation adjacent-side subcase is checked in all four reflected
+  positions.
 - `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_horizontal_gap`
   and `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_vertical_gap`:
   checked the final coordinate calculation in the restored corner proof for

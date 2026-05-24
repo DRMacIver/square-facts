@@ -673,8 +673,10 @@ reuse.
    is only a sufficient endpoint of the intended sliding/replacement argument;
    Lean now checks a concrete counterexample showing it is not a direct
    consequence of arbitrary rotated adjacent-side disjointness.  It also now
-   checks the full same-orientation right/upper adjacent subcase for an
-   arbitrary common displayed orientation by sign-normalizing that orientation
-   and then splitting the common local-coordinate separation into its four
-   signed cases.  Some of those cases require the absolute-determinant form
-   because the signed determinant need not be positive.
+   checks the full same-orientation adjacent-side subcase in all four reflected
+   positions: the right/upper representative branch sign-normalizes an
+   arbitrary common displayed orientation and splits the common local-coordinate
+   separation into its four signed cases, while the other adjacent positions
+   are derived by coordinate reflections.  Some of those cases require the
+   absolute-determinant form because the signed determinant need not be
+   positive.

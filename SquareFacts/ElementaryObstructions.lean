@@ -7563,6 +7563,247 @@ lemma adjacentRightAbove_triangleArea_ge_half_of_sameOrientation
   exact adjacentRightAbove_triangleArea_ge_half_of_sameOrientation_nonneg
     hc'0 hs'0 hcircle' hB_right' hC_above' hBC' hBCsmall hnonobtuse
 
+private lemma reflectFirst_mem_openUnitSquare
+    {p z : Point} {c s : ℝ}
+    (hz : z ∈ openUnitSquare ((-p.1, p.2) : Point) c (-s)) :
+    ((-z.1, z.2) : Point) ∈ openUnitSquare p c s := by
+  dsimp [openUnitSquare] at hz ⊢
+  constructor
+  · have hcoord :
+        ((-z.1) - p.1) * c + (z.2 - p.2) * s =
+          -((z.1 - -p.1) * c + (z.2 - p.2) * (-s)) := by
+      ring
+    rw [hcoord, abs_neg]
+    exact hz.1
+  · have hcoord :
+        -((-z.1) - p.1) * s + (z.2 - p.2) * c =
+          -(z.1 - -p.1) * (-s) + (z.2 - p.2) * c := by
+      ring
+    rw [hcoord]
+    exact hz.2
+
+private lemma reflectSecond_mem_openUnitSquare
+    {p z : Point} {c s : ℝ}
+    (hz : z ∈ openUnitSquare ((p.1, -p.2) : Point) c (-s)) :
+    ((z.1, -z.2) : Point) ∈ openUnitSquare p c s := by
+  dsimp [openUnitSquare] at hz ⊢
+  constructor
+  · have hcoord :
+        (z.1 - p.1) * c + ((-z.2) - p.2) * s =
+          (z.1 - p.1) * c + (z.2 - -p.2) * (-s) := by
+      ring
+    rw [hcoord]
+    exact hz.1
+  · have hcoord :
+        -(z.1 - p.1) * s + ((-z.2) - p.2) * c =
+          - (-(z.1 - p.1) * (-s) + (z.2 - -p.2) * c) := by
+      ring
+    rw [hcoord, abs_neg]
+    exact hz.2
+
+private lemma reflectBoth_mem_openUnitSquare
+    {p z : Point} {c s : ℝ}
+    (hz : z ∈ openUnitSquare ((-p.1, -p.2) : Point) c s) :
+    ((-z.1, -z.2) : Point) ∈ openUnitSquare p c s := by
+  dsimp [openUnitSquare] at hz ⊢
+  constructor
+  · have hcoord :
+        ((-z.1) - p.1) * c + ((-z.2) - p.2) * s =
+          -((z.1 - -p.1) * c + (z.2 - -p.2) * s) := by
+      ring
+    rw [hcoord, abs_neg]
+    exact hz.1
+  · have hcoord :
+        -((-z.1) - p.1) * s + ((-z.2) - p.2) * c =
+          - (-(z.1 - -p.1) * s + (z.2 - -p.2) * c) := by
+      ring
+    rw [hcoord, abs_neg]
+    exact hz.2
+
+private lemma NonobtuseTriangle_reflectFirstCoord_origin
+    {B C : Point}
+    (h : NonobtuseTriangle ((0, 0) : Point) B C) :
+    NonobtuseTriangle ((0, 0) : Point)
+      ((-B.1, B.2) : Point) ((-C.1, C.2) : Point) := by
+  rcases h with ⟨hO, hB, hC⟩
+  refine ⟨?_, ?_, ?_⟩ <;> dsimp [dotAt] at hO hB hC ⊢ <;> nlinarith
+
+private lemma NonobtuseTriangle_reflectSecondCoord_origin
+    {B C : Point}
+    (h : NonobtuseTriangle ((0, 0) : Point) B C) :
+    NonobtuseTriangle ((0, 0) : Point)
+      ((B.1, -B.2) : Point) ((C.1, -C.2) : Point) := by
+  rcases h with ⟨hO, hB, hC⟩
+  refine ⟨?_, ?_, ?_⟩ <;> dsimp [dotAt] at hO hB hC ⊢ <;> nlinarith
+
+private lemma NonobtuseTriangle_reflectBothCoords_origin
+    {B C : Point}
+    (h : NonobtuseTriangle ((0, 0) : Point) B C) :
+    NonobtuseTriangle ((0, 0) : Point)
+      ((-B.1, -B.2) : Point) ((-C.1, -C.2) : Point) := by
+  rcases h with ⟨hO, hB, hC⟩
+  refine ⟨?_, ?_, ?_⟩ <;> dsimp [dotAt] at hO hB hC ⊢ <;> nlinarith
+
+/--
+Common-orientation left/upper adjacent branch, obtained from the right/upper
+branch by reflecting the first coordinate.
+-/
+lemma adjacentLeftAbove_triangleArea_ge_half_of_sameOrientation
+    {B C : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hB_left :
+      ∀ {z : Point}, z ∈ openUnitSquare B c s → z.1 ≤ -(1 : ℝ) / 2)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C c s → (1 : ℝ) / 2 ≤ z.2)
+    (hBC : Disjoint (openUnitSquare B c s) (openUnitSquare C c s))
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let B' : Point := (-B.1, B.2)
+  let C' : Point := (-C.1, C.2)
+  have hcircle' : c ^ 2 + (-s) ^ 2 = 1 := by nlinarith [hcircle]
+  have hB'_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B' c (-s) → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    have hw_mem : ((-z.1, z.2) : Point) ∈ openUnitSquare B c s := by
+      simpa [B'] using reflectFirst_mem_openUnitSquare (p := B) (z := z) hz
+    have hw_left := hB_left hw_mem
+    dsimp at hw_left
+    linarith
+  have hC'_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C' c (-s) → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    have hw_mem : ((-z.1, z.2) : Point) ∈ openUnitSquare C c s := by
+      simpa [C'] using reflectFirst_mem_openUnitSquare (p := C) (z := z) hz
+    exact hC_above (z := ((-z.1, z.2) : Point)) hw_mem
+  have hBC' : Disjoint (openUnitSquare B' c (-s)) (openUnitSquare C' c (-s)) := by
+    rw [Set.disjoint_left]
+    intro z hzB hzC
+    have hzB' : ((-z.1, z.2) : Point) ∈ openUnitSquare B c s := by
+      simpa [B'] using reflectFirst_mem_openUnitSquare (p := B) (z := z) hzB
+    have hzC' : ((-z.1, z.2) : Point) ∈ openUnitSquare C c s := by
+      simpa [C'] using reflectFirst_mem_openUnitSquare (p := C) (z := z) hzC
+    exact (Set.disjoint_left.mp hBC hzB' hzC')
+  have hBCsmall' : sqDistance B' C' < 2 := by
+    have hrewrite : sqDistance B' C' = sqDistance B C := by
+      dsimp [B', C', sqDistance]
+      ring
+    rwa [hrewrite]
+  have hnonobtuse' : NonobtuseTriangle ((0, 0) : Point) B' C' := by
+    simpa [B', C'] using NonobtuseTriangle_reflectFirstCoord_origin hnonobtuse
+  have harea' :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    adjacentRightAbove_triangleArea_ge_half_of_sameOrientation
+      hcircle' hB'_right hC'_above hBC' hBCsmall' hnonobtuse'
+  simpa [B', C', triangleArea_reflectFirstCoord_origin B C] using harea'
+
+/--
+Common-orientation right/lower adjacent branch, obtained from the right/upper
+branch by reflecting the second coordinate.
+-/
+lemma adjacentRightBelow_triangleArea_ge_half_of_sameOrientation
+    {B C : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B c s → (1 : ℝ) / 2 ≤ z.1)
+    (hC_below :
+      ∀ {z : Point}, z ∈ openUnitSquare C c s → z.2 ≤ -(1 : ℝ) / 2)
+    (hBC : Disjoint (openUnitSquare B c s) (openUnitSquare C c s))
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let B' : Point := (B.1, -B.2)
+  let C' : Point := (C.1, -C.2)
+  have hcircle' : c ^ 2 + (-s) ^ 2 = 1 := by nlinarith [hcircle]
+  have hB'_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B' c (-s) → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    have hw_mem : ((z.1, -z.2) : Point) ∈ openUnitSquare B c s := by
+      simpa [B'] using reflectSecond_mem_openUnitSquare (p := B) (z := z) hz
+    exact hB_right (z := ((z.1, -z.2) : Point)) hw_mem
+  have hC'_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C' c (-s) → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    have hw_mem : ((z.1, -z.2) : Point) ∈ openUnitSquare C c s := by
+      simpa [C'] using reflectSecond_mem_openUnitSquare (p := C) (z := z) hz
+    have hw_below := hC_below hw_mem
+    dsimp at hw_below
+    linarith
+  have hBC' : Disjoint (openUnitSquare B' c (-s)) (openUnitSquare C' c (-s)) := by
+    rw [Set.disjoint_left]
+    intro z hzB hzC
+    have hzB' : ((z.1, -z.2) : Point) ∈ openUnitSquare B c s := by
+      simpa [B'] using reflectSecond_mem_openUnitSquare (p := B) (z := z) hzB
+    have hzC' : ((z.1, -z.2) : Point) ∈ openUnitSquare C c s := by
+      simpa [C'] using reflectSecond_mem_openUnitSquare (p := C) (z := z) hzC
+    exact (Set.disjoint_left.mp hBC hzB' hzC')
+  have hBCsmall' : sqDistance B' C' < 2 := by
+    have hrewrite : sqDistance B' C' = sqDistance B C := by
+      dsimp [B', C', sqDistance]
+      ring
+    rwa [hrewrite]
+  have hnonobtuse' : NonobtuseTriangle ((0, 0) : Point) B' C' := by
+    simpa [B', C'] using NonobtuseTriangle_reflectSecondCoord_origin hnonobtuse
+  have harea' :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    adjacentRightAbove_triangleArea_ge_half_of_sameOrientation
+      hcircle' hB'_right hC'_above hBC' hBCsmall' hnonobtuse'
+  simpa [B', C', triangleArea_reflectSecondCoord_origin B C] using harea'
+
+/--
+Common-orientation left/lower adjacent branch, obtained from the right/upper
+branch by reflecting both coordinates.
+-/
+lemma adjacentLeftBelow_triangleArea_ge_half_of_sameOrientation
+    {B C : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hB_left :
+      ∀ {z : Point}, z ∈ openUnitSquare B c s → z.1 ≤ -(1 : ℝ) / 2)
+    (hC_below :
+      ∀ {z : Point}, z ∈ openUnitSquare C c s → z.2 ≤ -(1 : ℝ) / 2)
+    (hBC : Disjoint (openUnitSquare B c s) (openUnitSquare C c s))
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let B' : Point := (-B.1, -B.2)
+  let C' : Point := (-C.1, -C.2)
+  have hB'_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B' c s → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    have hw_mem : ((-z.1, -z.2) : Point) ∈ openUnitSquare B c s := by
+      simpa [B'] using reflectBoth_mem_openUnitSquare (p := B) (z := z) hz
+    have hw_left := hB_left hw_mem
+    dsimp at hw_left
+    linarith
+  have hC'_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C' c s → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    have hw_mem : ((-z.1, -z.2) : Point) ∈ openUnitSquare C c s := by
+      simpa [C'] using reflectBoth_mem_openUnitSquare (p := C) (z := z) hz
+    have hw_below := hC_below hw_mem
+    dsimp at hw_below
+    linarith
+  have hBC' : Disjoint (openUnitSquare B' c s) (openUnitSquare C' c s) := by
+    rw [Set.disjoint_left]
+    intro z hzB hzC
+    have hzB' : ((-z.1, -z.2) : Point) ∈ openUnitSquare B c s := by
+      simpa [B'] using reflectBoth_mem_openUnitSquare (p := B) (z := z) hzB
+    have hzC' : ((-z.1, -z.2) : Point) ∈ openUnitSquare C c s := by
+      simpa [C'] using reflectBoth_mem_openUnitSquare (p := C) (z := z) hzC
+    exact (Set.disjoint_left.mp hBC hzB' hzC')
+  have hBCsmall' : sqDistance B' C' < 2 := by
+    have hrewrite : sqDistance B' C' = sqDistance B C := by
+      dsimp [B', C', sqDistance]
+      ring
+    rwa [hrewrite]
+  have hnonobtuse' : NonobtuseTriangle ((0, 0) : Point) B' C' := by
+    simpa [B', C'] using NonobtuseTriangle_reflectBothCoords_origin hnonobtuse
+  have harea' :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    adjacentRightAbove_triangleArea_ge_half_of_sameOrientation
+      hcircle hB'_right hC'_above hBC' hBCsmall' hnonobtuse'
+  simpa [B', C', triangleArea_reflectBothCoords_origin B C] using harea'
+
 /--
 Concrete guardrail for the adjacent-side center-area reduction.
 

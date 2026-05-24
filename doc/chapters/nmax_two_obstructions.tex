@@ -55,14 +55,14 @@ outside-center displacement to point up and left: \(C_x-B_x<0\) and
 \(C_y-B_y>0\).  Thus the remaining adjacent-side proof cannot use only the
 origin angle or the capacity inequality; it must also exploit the endpoint
 non-obtuseness constraints.  Lean now checks the full same-orientation
-right/upper adjacent subcase: if the two outside squares have the same
-displayed orientation \((c,s)\), then the common displayed orientation may be
+adjacent-side subcase in all four reflected positions.  In the right/upper
+representative case, if the two outside squares have the same displayed
+orientation \((c,s)\), then the common displayed orientation may be
 sign-normalized without changing either square.  In that normalized orientation
-the right/upper support bounds are the sharp
-\((1+|c|+|s|)/2\) bounds, and if the outside centers are \(<\sqrt2\) apart and
-the center triangle is non-obtuse, then \([ABC]\geq1/2\).  The proof splits the
-common local-coordinate separation into four signed cases.  Some of these only
-have the correct
+the right/upper support bounds are the sharp \((1+|c|+|s|)/2\) bounds, and if
+the outside centers are \(<\sqrt2\) apart and the center triangle is
+non-obtuse, then \([ABC]\geq1/2\).  The proof splits the common local-coordinate
+separation into four signed cases.  Some of these only have the correct
 absolute-determinant conclusion: the signed determinant need not be positive,
 while \(\det(B,C)^2\geq1\) still gives the required area bound.
 This coordinate gap is a sufficient endpoint for the checked determinant
