@@ -703,30 +703,29 @@ def rectangle_exact_key(
     )
 
 
-def exact_rectangle_clause(
+def exact_rectangle_square_clause(
     line_vars: LineVars,
     unit_values: dict[int, bool],
     violation: RectangleViolation,
-    subset: tuple[int, ...],
+    square: int,
 ) -> list[int] | None:
-    clause: list[int] = []
-    for square in subset:
-        for literal in line_vars.rectangle_literals(
-            square,
-            left=violation.left,
-            right=violation.right,
-            bottom=violation.bottom,
-            top=violation.top,
-        ):
-            unit_value = unit_values.get(abs(literal))
-            literal_value = literal > 0
-            if unit_value is None:
-                clause.append(-literal)
-            elif unit_value == literal_value:
-                continue
-            else:
-                return None
-    return clause
+    literals: list[int] = []
+    for literal in line_vars.rectangle_literals(
+        square,
+        left=violation.left,
+        right=violation.right,
+        bottom=violation.bottom,
+        top=violation.top,
+    ):
+        unit_value = unit_values.get(abs(literal))
+        literal_value = literal > 0
+        if unit_value is None:
+            literals.append(-literal)
+        elif unit_value == literal_value:
+            continue
+        else:
+            return None
+    return literals
 
 
 def add_rectangle_exact_cuts(
@@ -742,16 +741,32 @@ def add_rectangle_exact_cuts(
     clauses = 0
     subset_size = violation.upper + 1
     truncated = False
-    for subset in itertools.combinations(violation.inside, subset_size):
+    square_clauses: dict[int, list[int]] = {}
+    for square in violation.inside:
+        clause = exact_rectangle_square_clause(
+            line_vars,
+            unit_values,
+            violation,
+            square,
+        )
+        if clause is not None:
+            square_clauses[square] = clause
+    candidates = sorted(
+        square_clauses,
+        key=lambda square: (len(square_clauses[square]), square),
+    )
+    for subset in itertools.combinations(candidates, subset_size):
         if max_clauses >= 0 and clauses >= max_clauses:
             truncated = True
             break
         key = rectangle_exact_key(violation, subset)
         if key in cut_keys:
             continue
-        clause = exact_rectangle_clause(line_vars, unit_values, violation, subset)
-        if clause is None:
-            continue
+        clause = [
+            literal
+            for square in subset
+            for literal in square_clauses[square]
+        ]
         clause_key = tuple(sorted(set(clause)))
         if clause_key in clause_keys:
             cut_keys.add(key)
@@ -1240,7 +1255,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--max-exact-rectangle-clauses-per-rule",
         type=int,
-        default=256,
+        default=128,
         help=(
             "maximum exact no-good clauses generated from one violated "
             "rectangle rule in one CEGAR iteration; remaining combinations "
