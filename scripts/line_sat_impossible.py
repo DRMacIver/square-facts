@@ -716,6 +716,18 @@ def rectangle_exact_key(
     )
 
 
+def rectangle_current_key(
+    violation: RectangleViolation,
+) -> tuple[int, int, int, int, tuple[int, ...]]:
+    return (
+        violation.left,
+        violation.right,
+        violation.bottom,
+        violation.top,
+        violation.inside,
+    )
+
+
 def exact_rectangle_square_clause(
     line_vars: LineVars,
     unit_values: dict[int, bool],
@@ -788,6 +800,39 @@ def add_rectangle_exact_cuts(
         cut_keys.add(key)
         clauses += add_clause(solver, clause_key)
     return clauses, truncated
+
+
+def add_rectangle_current_cut(
+    solver: Solver,
+    line_vars: LineVars,
+    unit_values: dict[int, bool],
+    violation: RectangleViolation,
+    cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]],
+    clause_keys: set[tuple[int, ...]],
+) -> int:
+    key = rectangle_current_key(violation)
+    if key in cut_keys:
+        return 0
+
+    clause: list[int] = []
+    for square in violation.inside:
+        square_clause = exact_rectangle_square_clause(
+            line_vars,
+            unit_values,
+            violation,
+            square,
+        )
+        if square_clause is None:
+            cut_keys.add(key)
+            return 0
+        clause.extend(square_clause)
+
+    clause_key = tuple(sorted(set(clause)))
+    cut_keys.add(key)
+    if clause_key in clause_keys:
+        return 0
+    clause_keys.add(clause_key)
+    return add_clause(solver, clause_key)
 
 
 def add_rectangle_cardinality_cut(
@@ -1108,7 +1153,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     last_rectangle_checks_truncated = False
     rectangle_cardinality_cut_keys: set[tuple[int, int, int, int, int]] = set()
     rectangle_exact_cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]] = set()
-    rectangle_exact_clause_keys: set[tuple[int, ...]] = set()
+    rectangle_current_cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]] = set()
+    rectangle_clause_keys: set[tuple[int, ...]] = set()
     pairwise_cut_keys: set[tuple[int, int, AbstractCell, AbstractCell]] = set()
     status = "unknown"
 
@@ -1258,13 +1304,27 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     added_rectangle_rules += 1
                     continue
 
+                if args.rectangle_cut_mode == "current":
+                    current_clauses = add_rectangle_current_cut(
+                        solver,
+                        line_vars,
+                        unit_values,
+                        violation,
+                        rectangle_current_cut_keys,
+                        rectangle_clause_keys,
+                    )
+                    if current_clauses > 0:
+                        added_rectangle_clauses += current_clauses
+                        added_rectangle_rules += 1
+                    continue
+
                 exact_clauses, was_truncated = add_rectangle_exact_cuts(
                     solver,
                     line_vars,
                     unit_values,
                     violation,
                     rectangle_exact_cut_keys,
-                    rectangle_exact_clause_keys,
+                    rectangle_clause_keys,
                     max_clauses=args.max_exact_rectangle_clauses_per_rule,
                 )
                 if exact_clauses > 0:
@@ -1428,12 +1488,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-violations-per-iteration", type=int, default=8)
     parser.add_argument(
         "--rectangle-cut-mode",
-        choices=["exact", "cardinality"],
+        choices=["exact", "current", "cardinality"],
         default="exact",
         help=(
             "exact adds no-auxiliary no-good clauses for violated "
-            "upper+1-square subsets; cardinality adds full at-most rectangle "
-            "constraints with auxiliary variables"
+            "upper+1-square subsets; current adds one no-good for the whole "
+            "currently overloaded square set; cardinality adds full at-most "
+            "rectangle constraints with auxiliary variables"
         ),
     )
     parser.add_argument(

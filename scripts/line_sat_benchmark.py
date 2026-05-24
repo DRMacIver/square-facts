@@ -27,7 +27,31 @@ DEFAULT_CASES = (
 
 VARIANTS: dict[str, tuple[str, ...]] = {
     "exact-lazy": ("--pairwise-mode", "lazy"),
+    "exact1-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--max-exact-rectangle-clauses-per-rule",
+        "1",
+    ),
+    "exact8-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--max-exact-rectangle-clauses-per-rule",
+        "8",
+    ),
+    "exact32-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--max-exact-rectangle-clauses-per-rule",
+        "32",
+    ),
     "exact-upfront": (),
+    "current-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "current",
+    ),
     "cardinality-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -161,6 +185,8 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "status": result.get("status", ""),
         "elapsed_seconds": f"{float(result.get('elapsed_seconds', 0.0)):.6f}",
         "iterations": result.get("cegar_iterations", ""),
+        "rectangle_cut_mode": result.get("rectangle_cut_mode", ""),
+        "exact_cap": result.get("max_exact_rectangle_clauses_per_rule", ""),
         "x_lines": result.get("x_line_count", ""),
         "y_lines": result.get("y_line_count", ""),
         "variables": result.get("variables", ""),
@@ -272,7 +298,8 @@ def main() -> None:
                 )
                 print(
                     f"running {variant} on {case[0]} x {case[1]}, "
-                    f"n={case[2]}{suffix}"
+                    f"n={case[2]}{suffix}",
+                    flush=True,
                 )
                 result = run_case(
                     case=case,
@@ -300,7 +327,8 @@ def main() -> None:
                         vars=result.get("variables", "-"),
                         cuts=result.get("lazy_rectangle_cuts", 0),
                         elapsed=float(result.get("elapsed_seconds", 0.0)),
-                    )
+                    ),
+                    flush=True,
                 )
                 if refinement_pass >= args.line_refinement_passes:
                     break
@@ -312,7 +340,7 @@ def main() -> None:
                 )
                 result["refinement_lines_added"] = len(added_x) + len(added_y)
                 if not added_x and not added_y:
-                    print("  no new refinement lines suggested")
+                    print("  no new refinement lines suggested", flush=True)
                     break
                 extra_x.extend(added_x)
                 extra_y.extend(added_y)
@@ -320,11 +348,12 @@ def main() -> None:
                     "  adding refinement lines: x={x_lines} y={y_lines}".format(
                         x_lines=",".join(added_x) or "-",
                         y_lines=",".join(added_y) or "-",
-                    )
+                    ),
+                    flush=True,
                 )
     json_path, csv_path = write_outputs(args.out_dir, results)
-    print(f"wrote {json_path}")
-    print(f"wrote {csv_path}")
+    print(f"wrote {json_path}", flush=True)
+    print(f"wrote {csv_path}", flush=True)
 
 
 if __name__ == "__main__":
