@@ -542,6 +542,83 @@ theorem rationalOffsetLayeredRowsLengths_sum
   simp
   omega
 
+/--
+Endpoint-coordinate simplification for the rational-offset family, first
+coordinate, in the unsheared case.
+
+Multiplying by the common denominator `sqrt (p^2 + q^2)` exposes the intended
+cancellation: outside the first row, the row-dependent `q`-offset cancels the
+horizontal contribution from the `v` direction.
+-/
+theorem rationalOffsetLayeredRowsCenter_firstCoord_scaled_noShear
+    (middleRows m e₀ e₁ p q : ℕ) (hp : 0 < p)
+    (i : Σ row : Fin (middleRows + 2),
+      Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row)) :
+    Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) *
+        (layeredSquareAxisRowCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          i).1 =
+      if i.1 = 0 then (p : ℝ) * (i.2.val : ℝ)
+      else (p : ℝ) * ((i.2.val : ℝ) - ((m : ℝ) - (e₀ : ℝ))) := by
+  have hsqrt_pos :
+      0 < Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) := by
+    simpa [alternatingAxisZigzagNorm] using
+      alternatingAxisZigzagNorm_pos (p := p) (q := q) hp
+  have hsqrt_ne : Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) ≠ 0 :=
+    ne_of_gt hsqrt_pos
+  rcases i with ⟨row, k⟩
+  by_cases hrow : row = 0
+  · subst row
+    simp [layeredSquareAxisRowCenter, rationalOffsetLayeredRowsOffsets,
+      rationalOffsetLayeredRowsCos, rationalOffsetLayeredRowsSin]
+    field_simp [hsqrt_ne]
+  · simp [layeredSquareAxisRowCenter, rationalOffsetLayeredRowsOffsets,
+      rationalOffsetLayeredRowsCos, rationalOffsetLayeredRowsSin, hrow]
+    field_simp [hsqrt_ne, (by exact_mod_cast ne_of_gt hp : (p : ℝ) ≠ 0)]
+    ring
+
+/--
+Endpoint-coordinate simplification for the rational-offset family, second
+coordinate, in the unsheared case.
+
+The first row has the obvious `p*q*k` numerator.  In every later row, the
+scaled height is the column contribution, the fixed offset correction, and one
+full `p^2+q^2` block per row.
+-/
+theorem rationalOffsetLayeredRowsCenter_secondCoord_scaled_noShear
+    (middleRows m e₀ e₁ p q : ℕ) (hp : 0 < p)
+    (i : Σ row : Fin (middleRows + 2),
+      Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row)) :
+    (p : ℝ) * Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) *
+        (layeredSquareAxisRowCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          i).2 =
+      if i.1 = 0 then (p : ℝ) * (q : ℝ) * (i.2.val : ℝ)
+      else
+        (p : ℝ) * (q : ℝ) * ((i.2.val : ℝ) - ((m : ℝ) - (e₀ : ℝ))) +
+          (i.1.val : ℝ) * ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) := by
+  have hsqrt_pos :
+      0 < Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) := by
+    simpa [alternatingAxisZigzagNorm] using
+      alternatingAxisZigzagNorm_pos (p := p) (q := q) hp
+  have hsqrt_ne : Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) ≠ 0 :=
+    ne_of_gt hsqrt_pos
+  have hp_ne : (p : ℝ) ≠ 0 := by exact_mod_cast ne_of_gt hp
+  rcases i with ⟨row, k⟩
+  by_cases hrow : row = 0
+  · subst row
+    simp [layeredSquareAxisRowCenter, rationalOffsetLayeredRowsOffsets,
+      rationalOffsetLayeredRowsCos, rationalOffsetLayeredRowsSin]
+    field_simp [hsqrt_ne]
+  · simp [layeredSquareAxisRowCenter, rationalOffsetLayeredRowsOffsets,
+      rationalOffsetLayeredRowsCos, rationalOffsetLayeredRowsSin, hrow]
+    field_simp [hsqrt_ne, hp_ne]
+    ring
+
 theorem alternatingAxisZigzag_right_step_firstProjection
     {p q : ℕ} (hp : 0 < p) (hq : 0 < q) (w : ℝ) :
     w * alternatingAxisZigzagCos p q

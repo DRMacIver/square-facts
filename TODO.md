@@ -243,6 +243,12 @@ used for the even wide-strip lower thresholds.
   offsets, rational direction `(p,q)/sqrt(p^2+q^2)`, pairwise disjointness, and
   cardinality `middleRows*m + e0 + e1`, conditional on an explicit bounding-box
   containment hypothesis.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsCenter_firstCoord_scaled_noShear`
+  and
+  `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsCenter_secondCoord_scaled_noShear`:
+  checked the unsheared endpoint-coordinate simplification for the general
+  rational-offset profile after multiplying by the common square-root
+  denominator.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
@@ -311,9 +317,10 @@ used for the even wide-strip lower thresholds.
    two-column odd-chain construction, the side-interchanged even wide-strip
    construction, the exact four-square ordered-span upper calculation,
    the exact wide-strip paired-gap upper summation,
+   the unsheared rational-offset endpoint-coordinate simplification,
    five-square corner-centre construction, and tiled
    corner-centre construction are now checked.  The exact sheared-strip band
-   geometric/counting corollaries and the rational-offset endpoint span
+   geometric/counting corollaries and the rational-offset bounding-box span
    calculation remain natural next construction targets.
 
 ## Computational Atlas Tasks
