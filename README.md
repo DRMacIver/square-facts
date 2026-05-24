@@ -434,6 +434,7 @@ SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFourOne_openUnitSquare
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsThreeOneTen_openUnitSquares_construction
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFiveTwoTen_openUnitSquares_construction
 SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsTwoOneTen_openUnitSquares_construction
+SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFiveThreeTen_openUnitSquares_construction
 SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction
 SquareFacts.LatticeConstructions.twoColumnOddChain_openUnitSquares_construction
 ```
@@ -462,5 +463,5 @@ reuse.
    in both side orders, the small 45-degree layered-square table, rectangular
    sheared grid, and general two-column odd-chain construction.  The full
    chord-geometry statements, the remaining rational-offset layered-row
-   examples beyond the first nine and the general parameterized span statement,
+   examples beyond the first ten and the general parameterized span statement,
    and the quoted center-area lemma remain TeX-only.
