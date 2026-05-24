@@ -186,17 +186,19 @@ Lean also applies the earlier not-southeast observation to the natural finite-ax
 relative-separation threshold: if either outside square's southeast-oriented
 displayed second normal supplies the separating axis, then the determinant is
 already at least \(1\), so that signed subcase of the corner estimate is
-checked.  The same triangle-area conclusion is now checked for the reflected
-left/upper, right/lower, and left/lower adjacent side positions, with the
-corresponding reflected sign convention for the displayed normal.  What remains
-is not the existence of some separator, but the
-remaining finite-axis/contact specialization needed by the corner proof: the
-remaining adjacent-contact proof must justify the converse sliding/replacement
-or separating-axis direction, reducing arbitrary rotated contacts to one of
-these checked relative-projection,
-support-threshold, or half-width-ordered configurations, or replace that
-reduction by a direct
-rotated-contact estimate.
+checked.  In the right/upper representative, Lean also checks both signs of the
+right square's displayed first normal: the positive sign is a northeast
+unit-separator case and the negative sign is a southwest unit-separator case, so
+neither requires an additional half-width ordering hypothesis.  The same
+triangle-area conclusion for the southeast-oriented second-normal subcase is now
+checked for the reflected left/upper, right/lower, and left/lower adjacent side
+positions, with the corresponding reflected sign convention for the displayed
+normal.  What remains is not the existence of some separator, but the remaining
+finite-axis/contact specialization needed by the corner proof: the remaining
+adjacent-contact proof must justify the converse sliding/replacement or
+separating-axis direction, reducing arbitrary rotated contacts to one of these
+checked relative-projection, support-threshold, or half-width-ordered
+configurations, or replace that reduction by a direct rotated-contact estimate.
 This coordinate gap is a sufficient endpoint for the checked determinant
 calculation, not a direct consequence of rotated disjointness.  For example,
 let \(r=\sqrt2/2\), \(a=1/2+r\), \(t=1/4\), take centers

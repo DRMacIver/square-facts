@@ -7646,6 +7646,166 @@ lemma adjacentRightAbove_det_ge_one_of_southwest_unitSeparator
   linarith
 
 /--
+In the compact right/upper branch, finite-axis separation along the right
+square's positive displayed first axis already forces the signed determinant
+bound.
+
+This is the northeast unit-separator case specialized to the natural
+relative-orientation threshold for the right square's first displayed axis.
+-/
+lemma adjacentRightAbove_det_ge_one_of_rightOrientation_relativeFirstSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hsep :
+      ((1 : ℝ) + |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|) / 2 ≤
+        (C.1 - B.1) * cB + (C.2 - B.2) * sB) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  have hunit : cB ^ 2 + sB ^ 2 = 1 := hcircleB
+  have hsupport :
+      (|cB * cB + sB * sB| + |-(cB * sB) + sB * cB|) / 2
+          + (|cB * cC + sB * sC| + |-(cB * sC) + sB * cC|) / 2
+        ≤ cB * (C.1 - B.1) + sB * (C.2 - B.2) := by
+    have hself₁ : cB * cB + sB * sB = 1 := by nlinarith [hcircleB]
+    have hself₂ : -(cB * sB) + sB * cB = 0 := by ring
+    have hother₁ : cB * cC + sB * sC = cC * cB + sC * sB := by ring
+    have hother₂ : -(cB * sC) + sB * cC = - (-(cC * sB) + sC * cB) := by ring
+    have hrhs :
+        cB * (C.1 - B.1) + sB * (C.2 - B.2) =
+          (C.1 - B.1) * cB + (C.2 - B.2) * sB := by ring
+    rw [hself₁, hself₂, hother₁, hother₂, abs_one, abs_zero, abs_neg, hrhs]
+    nlinarith [hsep]
+  exact adjacentRightAbove_det_ge_one_of_northeast_unitSeparator
+    (B := B) (C := C) (cB := cB) (sB := sB) (cC := cC) (sC := sC)
+    (a := cB) (b := sB)
+    hcB0 hsB0 hcC0 hsC0 hcircleB hcircleC hB_right hC_above
+    hBsmall hCsmall hBCsmall hdot hunit hcB0 hsB0 hsupport
+
+/--
+Triangle-area form of
+`adjacentRightAbove_det_ge_one_of_rightOrientation_relativeFirstSep`.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeFirstSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hsep :
+      ((1 : ℝ) + |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|) / 2 ≤
+        (C.1 - B.1) * cB + (C.2 - B.2) * sB) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hdet :
+      1 ≤ B.1 * C.2 - B.2 * C.1 :=
+    adjacentRightAbove_det_ge_one_of_rightOrientation_relativeFirstSep
+      hcB0 hsB0 hcC0 hsC0 hcircleB hcircleC hB_right hC_above
+      hBsmall hCsmall hBCsmall hdot hsep
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  have hdet_nonneg : 0 ≤ B.1 * C.2 - B.2 * C.1 := by linarith
+  norm_num
+  rw [abs_of_nonneg hdet_nonneg]
+  linarith
+
+/--
+In the compact right/upper branch, finite-axis separation along the right
+square's negative displayed first axis already forces the signed determinant
+bound.
+
+This is the southwest unit-separator case specialized to the natural
+relative-orientation threshold for the right square's first displayed axis.
+-/
+lemma adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegFirstSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hsep :
+      ((1 : ℝ) + |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|) / 2 ≤
+        -((C.1 - B.1) * cB + (C.2 - B.2) * sB)) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  have hunit : (-cB) ^ 2 + (-sB) ^ 2 = 1 := by nlinarith [hcircleB]
+  have hsupport :
+      (|(-cB) * cB + (-sB) * sB| + |-((-cB) * sB) + (-sB) * cB|) / 2
+          + (|(-cB) * cC + (-sB) * sC| + |-((-cB) * sC) + (-sB) * cC|) / 2
+        ≤ (-cB) * (C.1 - B.1) + (-sB) * (C.2 - B.2) := by
+    have hself₁ : (-cB) * cB + (-sB) * sB = -1 := by nlinarith [hcircleB]
+    have hself₂ : -((-cB) * sB) + (-sB) * cB = 0 := by ring
+    have hother₁ : (-cB) * cC + (-sB) * sC = - (cC * cB + sC * sB) := by ring
+    have hother₂ :
+        -((-cB) * sC) + (-sB) * cC = -(cC * sB) + sC * cB := by ring
+    have hrhs :
+        (-cB) * (C.1 - B.1) + (-sB) * (C.2 - B.2) =
+          -((C.1 - B.1) * cB + (C.2 - B.2) * sB) := by ring
+    rw [hself₁, hself₂, hother₁, hother₂, hrhs]
+    simp only [abs_neg, abs_zero, abs_one]
+    nlinarith [hsep]
+  exact adjacentRightAbove_det_ge_one_of_southwest_unitSeparator
+    (B := B) (C := C) (cB := cB) (sB := sB) (cC := cC) (sC := sC)
+    (a := -cB) (b := -sB)
+    hcB0 hsB0 hcC0 hsC0 hcircleB hcircleC hB_right hC_above
+    hBsmall hCsmall hBCsmall hdot hunit (by linarith) (by linarith) hsupport
+
+/--
+Triangle-area form of
+`adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegFirstSep`.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegFirstSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hsep :
+      ((1 : ℝ) + |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|) / 2 ≤
+        -((C.1 - B.1) * cB + (C.2 - B.2) * sB)) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hdet :
+      1 ≤ B.1 * C.2 - B.2 * C.1 :=
+    adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegFirstSep
+      hcB0 hsB0 hcC0 hsC0 hcircleB hcircleC hB_right hC_above
+      hBsmall hCsmall hBCsmall hdot hsep
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  have hdet_nonneg : 0 ≤ B.1 * C.2 - B.2 * C.1 := by linarith
+  norm_num
+  rw [abs_of_nonneg hdet_nonneg]
+  linarith
+
+/--
 Northwest endpoint criterion for the compact right/upper adjacent branch.
 
 When determinant failure has forced the displacement from `B` to `C` to be

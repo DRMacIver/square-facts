@@ -110,7 +110,10 @@ Lean now also applies this to the natural finite-axis relative-separation
 threshold: if either outside square's southeast-oriented displayed second
 normal separates the two outside squares in the compact right/upper branch,
 then the determinant is already at least `1`, so the center-area bound follows
-for that signed subcase.
+for that signed subcase.  The right/upper representative also has both signs
+of the right square's displayed first-normal finite-axis threshold checked: the
+positive sign is the northeast unit-separator case, and the negative sign is
+the southwest unit-separator case.
 The remaining work is therefore the finite-axis/contact specialization replacing
 that arbitrary scalar separator by one of the square axes, or another
 sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
@@ -593,6 +596,17 @@ used for the even wide-strip lower thresholds.
   outside square is supplied with an actual supporting side of the normalized
   central square, then the same-side, opposite-side, and adjacent-side case
   split gives the center-area lower bound without any further contact input.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegFirstSep`,
+  and
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegFirstSep`:
+  specialize the northeast and southwest unit-separator determinant theorems to
+  the natural finite-axis thresholds given by the right outside square's
+  displayed first normal in the compact right/upper branch.  Both signs of that
+  first-normal threshold now give the signed determinant bound, and hence the
+  center-triangle area lower bound, without an additional half-width ordering
+  hypothesis.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep`,

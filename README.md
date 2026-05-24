@@ -496,6 +496,10 @@ SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_axi
 SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_axisLower_disjoint
 SquareFacts.ElementaryObstructions.sideSupportedCompactBranch_origin_of_axisFirst
 SquareFacts.ElementaryObstructions.sideSupportedCompactBranch_origin_of_axisSecond
+SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeFirstSep
+SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeFirstSep
+SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegFirstSep
+SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegFirstSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep
@@ -870,7 +874,10 @@ reuse.
    The finite-axis results use this to discharge the natural subcase where
    either outside square's southeast-oriented displayed second normal supplies
    the separator: in
-   that case the determinant is already at least `1`.  Coordinate-reflected
+   that case the determinant is already at least `1`.  In the right/upper
+   representative, Lean also checks both signs of the right square's displayed
+   first-normal threshold, by specializing the northeast and southwest
+   unit-separator theorems.  Coordinate-reflected
    adjacent positions are no longer part of this gap: Lean now proves the
    corresponding triangle-area forms for the left/upper, right/lower, and
    left/lower side choices, with the reflected sign convention on the chosen
