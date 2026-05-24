@@ -194,6 +194,36 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--rotated-projection-cuts",
         "--corner-sat-cuts",
     ),
+    "promoted-kmtotalizer-expanded-rect250-rotated-orientation-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--rotated-projection-cuts",
+        "--orientation-cell-cuts",
+    ),
+    "promoted-kmtotalizer-expanded-rect250-rotated-expanded-orientation-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--rotated-projection-cuts",
+        "--orientation-cell-cuts",
+        "--orientation-cell-cut-mode",
+        "expanded",
+    ),
     "promoted-kmtotalizer-expanded-rect250-expanded-rotated-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -1281,6 +1311,9 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
     corner_sat = result.get("last_corner_sat_check") or {}
     if not isinstance(corner_sat, dict):
         corner_sat = {}
+    orientation_cell = result.get("last_orientation_cell_check") or {}
+    if not isinstance(orientation_cell, dict):
+        orientation_cell = {}
     iterations = int(result.get("cegar_iterations", 0) or 0)
     elapsed_seconds = float(result.get("elapsed_seconds", 0.0))
     rectangle_scan_seconds = float(result.get("cegar_rectangle_scan_seconds", 0.0))
@@ -1299,6 +1332,9 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
     )
     lazy_ordered_chain_cuts = int(result.get("lazy_ordered_chain_cuts", 0) or 0)
     lazy_corner_sat_cuts = int(result.get("lazy_corner_sat_cuts", 0) or 0)
+    lazy_orientation_cell_cuts = int(
+        result.get("lazy_orientation_cell_cuts", 0) or 0
+    )
 
     def per_iteration(value: int | float) -> str:
         return f"{value / iterations:.6f}" if iterations else ""
@@ -1414,6 +1450,12 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         ),
         "corner_sat_check_seconds": (
             f"{float(result.get('corner_sat_check_seconds', 0.0)):.6f}"
+        ),
+        "orientation_cell_check_seconds": (
+            f"{float(result.get('orientation_cell_check_seconds', 0.0)):.6f}"
+        ),
+        "orientation_cell_expansion_seconds": (
+            f"{float(result.get('orientation_cell_expansion_seconds', 0.0)):.6f}"
         ),
         "pairwise_scan_seconds": (
             f"{float(result.get('cegar_pairwise_scan_seconds', 0.0)):.6f}"
@@ -1594,6 +1636,42 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
             "corner_local_search_tolerance",
             "",
         ),
+        "orientation_cell_cuts": result.get("orientation_cell_cuts", ""),
+        "orientation_cell_cut_mode": result.get("orientation_cell_cut_mode", ""),
+        "orientation_cell_status": orientation_cell.get("status", ""),
+        "orientation_cell_nodes": orientation_cell.get("nodes", ""),
+        "orientation_cell_max_nodes": result.get(
+            "orientation_cell_max_nodes",
+            "",
+        ),
+        "orientation_cell_max_depth": result.get(
+            "orientation_cell_max_depth",
+            "",
+        ),
+        "orientation_cell_timeout_seconds": result.get(
+            "orientation_cell_timeout_seconds",
+            "",
+        ),
+        "orientation_cell_expansion_timeout_seconds": result.get(
+            "orientation_cell_expansion_timeout_seconds",
+            "",
+        ),
+        "orientation_cell_position_branch_weight": result.get(
+            "orientation_cell_position_branch_weight",
+            "",
+        ),
+        "orientation_cell_checks": result.get("orientation_cell_checks", ""),
+        "orientation_cell_expansion_checks": result.get(
+            "orientation_cell_expansion_checks",
+            "",
+        ),
+        "orientation_cell_max_expansion_checks": result.get(
+            "orientation_cell_max_expansion_checks",
+            "",
+        ),
+        "orientation_cell_seconds": (
+            f"{float(result.get('orientation_cell_check_seconds', 0.0)):.6f}"
+        ),
         "triple_area_cuts": result.get("triple_area_cuts", ""),
         "max_triple_area_violations_per_iteration": result.get(
             "max_triple_area_violations_per_iteration",
@@ -1719,6 +1797,13 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "center_interval_cuts_added": result.get("lazy_center_interval_cuts", ""),
         "corner_sat_cuts_added": result.get("lazy_corner_sat_cuts", ""),
         "corner_sat_cuts_per_iteration": per_iteration(lazy_corner_sat_cuts),
+        "orientation_cell_cuts_added": result.get(
+            "lazy_orientation_cell_cuts",
+            "",
+        ),
+        "orientation_cell_cuts_per_iteration": per_iteration(
+            lazy_orientation_cell_cuts
+        ),
         "rectangle_rules": result.get("lazy_rectangle_rules", ""),
         "total_rectangle_violations": result.get("total_rectangle_violations", ""),
         "total_rectangle_checks": result.get("total_rectangle_checks", ""),
@@ -2096,6 +2181,7 @@ def main() -> None:
                             "triple_cuts={triple_cuts}, squeeze_cuts={squeeze_cuts}, "
                             "rotated_cuts={rotated_cuts}, chain_cuts={chain_cuts}, "
                             "center_cuts={center_cuts}, corner_cuts={corner_cuts}, "
+                            "orientation_cuts={orientation_cuts}, "
                             "rectangle_cuts={cuts}, "
                             "elapsed={elapsed:.3f}s".format(
                                 status=result.get("status"),
@@ -2116,6 +2202,10 @@ def main() -> None:
                                     0,
                                 ),
                                 corner_cuts=result.get("lazy_corner_sat_cuts", 0),
+                                orientation_cuts=result.get(
+                                    "lazy_orientation_cell_cuts",
+                                    0,
+                                ),
                                 cuts=result.get("lazy_rectangle_cuts", 0),
                                 elapsed=float(result.get("elapsed_seconds", 0.0)),
                             ),

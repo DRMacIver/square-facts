@@ -48,6 +48,13 @@ DISPLAY_COLUMNS = (
     "corner_sat_variables",
     "corner_sat_pair_checks",
     "corner_sat_seconds",
+    "orientation_cell_cuts_added",
+    "orientation_cell_cut_mode",
+    "orientation_cell_status",
+    "orientation_cell_nodes",
+    "orientation_cell_seconds",
+    "orientation_cell_expansion_checks",
+    "orientation_cell_expansion_seconds",
     "triple_area_cuts_added",
     "distance_squeeze_cuts_added",
     "rotated_projection_cuts_added",
@@ -84,6 +91,7 @@ SUMMARY_COLUMNS = (
     "avg_ordered_chain_cuts_added",
     "avg_center_interval_cuts_added",
     "avg_corner_sat_cuts_added",
+    "avg_orientation_cell_cuts_added",
     "avg_square_search_max_overlap",
     "avg_square_search_worst_pair_total_box_area",
     "avg_square_search_worst_pair_hull_area",
@@ -243,7 +251,12 @@ def display_value(row: dict[str, str], column: str) -> str:
     if column == "source":
         return row.get("_source", "")
     value = row.get(column, "")
-    if column in {"elapsed_seconds", "corner_sat_seconds"} and value:
+    if column in {
+        "elapsed_seconds",
+        "corner_sat_seconds",
+        "orientation_cell_seconds",
+        "orientation_cell_expansion_seconds",
+    } and value:
         try:
             return f"{float(value):.3f}"
         except ValueError:
@@ -386,6 +399,9 @@ def policy_summary_rows(
                 ),
                 "avg_corner_sat_cuts_added": format_float(
                     average(group_rows, "corner_sat_cuts_added")
+                ),
+                "avg_orientation_cell_cuts_added": format_float(
+                    average(group_rows, "orientation_cell_cuts_added")
                 ),
                 "avg_square_search_max_overlap": format_float(
                     average(group_rows, "square_search_max_overlap")
