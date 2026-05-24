@@ -28,9 +28,30 @@ def sqDistance (p q : Point) : ℝ :=
 def dotAt (p q r : Point) : ℝ :=
   (q.1 - p.1) * (r.1 - p.1) + (q.2 - p.2) * (r.2 - p.2)
 
+/-- The dot product at a vertex is symmetric in the two other vertices. -/
+lemma dotAt_swap_right (p q r : Point) : dotAt p r q = dotAt p q r := by
+  unfold dotAt
+  ring
+
 /-- The triangle has no obtuse angle, expressed by nonnegative side dot products. -/
 def NonobtuseTriangle (p q r : Point) : Prop :=
   0 ≤ dotAt p q r ∧ 0 ≤ dotAt q p r ∧ 0 ≤ dotAt r p q
+
+lemma NonobtuseTriangle.swap_left
+    {p q r : Point} (h : NonobtuseTriangle p q r) :
+    NonobtuseTriangle q p r := by
+  rcases h with ⟨hp, hq, hr⟩
+  exact ⟨by simpa [dotAt_swap_right] using hq,
+    by simpa [dotAt_swap_right] using hp,
+    by simpa [dotAt_swap_right] using hr⟩
+
+lemma NonobtuseTriangle.rotate_two
+    {p q r : Point} (h : NonobtuseTriangle p q r) :
+    NonobtuseTriangle r p q := by
+  rcases h with ⟨hp, hq, hr⟩
+  exact ⟨by simpa [dotAt_swap_right] using hr,
+    by simpa [dotAt_swap_right] using hp,
+    by simpa [dotAt_swap_right] using hq⟩
 
 /-- Span of three real coordinates. -/
 def span3 (x y z : ℝ) : ℝ :=
@@ -4395,6 +4416,57 @@ theorem no_three_openUnitSquare_centers_in_rectangle_of_offset_chord
           hw0 hw1 hD hDsq hPratioD harea_le_gap hPmono hfinal
           hC hB hA hCB_y hBA_y
           hcircleC hcircleB hcircleA hBC.symm hAC.symm hAB.symm
+
+/--
+Metric branch of the center-area lemma for actual disjoint unit squares.
+
+Pairwise disjointness gives all three squared center distances at least `1`.
+If any squared side length is at least `2`, the purely metric non-obtuse
+triangle estimate already gives area at least `1 / 2`.  The remaining
+center-area work is therefore the compact branch where all squared side lengths
+are `< 2`.
+-/
+theorem centerArea_metricBranch_of_sqDistance_ge_two
+    {A B C : Point} {cA sA cB sB cC sC : ℝ}
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC))
+    (hnonobtuse : NonobtuseTriangle A B C)
+    (hlarge :
+      2 ≤ sqDistance A B ∨ 2 ≤ sqDistance A C ∨ 2 ≤ sqDistance B C) :
+    (1 : ℝ) / 2 ≤ triangleArea A B C := by
+  have hABge : 1 ≤ sqDistance A B := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleA hcircleB hAB
+  have hACge : 1 ≤ sqDistance A C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleA hcircleC hAC
+  have hBCge : 1 ≤ sqDistance B C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleB hcircleC hBC
+  rcases hlarge with hABlarge | hAClarge | hBClarge
+  · have hCAge : 1 ≤ sqDistance C A := by simpa [sqDistance_comm] using hACge
+    have hCBge : 1 ≤ sqDistance C B := by simpa [sqDistance_comm] using hBCge
+    have harea :=
+      triangleArea_ge_half_of_nonobtuse_sqDistance_ge_one_of_sqDistance_ge_two
+        (p := C) (q := A) (r := B)
+        hCAge hCBge (by simpa [sqDistance_comm] using hABlarge)
+        hnonobtuse.rotate_two
+    simpa [triangleArea_rotate_two] using harea
+  · have hBAge : 1 ≤ sqDistance B A := by simpa [sqDistance_comm] using hABge
+    have harea :=
+      triangleArea_ge_half_of_nonobtuse_sqDistance_ge_one_of_sqDistance_ge_two
+        (p := B) (q := A) (r := C)
+        hBAge hBCge (by simpa [sqDistance_comm] using hAClarge)
+        hnonobtuse.swap_left
+    simpa [triangleArea_swap_left] using harea
+  · exact
+      triangleArea_ge_half_of_nonobtuse_sqDistance_ge_one_of_sqDistance_ge_two
+        (p := A) (q := B) (r := C)
+        hABge hACge hBClarge hnonobtuse
 
 /--
 Algebraic upper-bound span step from Corollary

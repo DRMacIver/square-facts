@@ -25,7 +25,9 @@ without square roots, and the triangle-in-rectangle estimate is checked in
 explicit determinant-area form.  The metric branch of the restored
 center-area proof is also checked: a non-obtuse triangle with all side lengths
 at least `1` and one squared side length at least `2` has area at least
-`1 / 2`.  The proof of Theorem
+`1 / 2`.  This has also been wrapped for actual pairwise-disjoint
+`openUnitSquare` hypotheses, so the remaining center-area gap is exactly the
+all-squared-side-lengths-`< 2` square-contact branch.  The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the quoted center-area
 input, with that input represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
@@ -108,6 +110,10 @@ used for the even wide-strip lower thresholds.
   checked the metric branch of the restored center-area proof: once a
   non-obtuse center triangle has all sides at least `1` and one side at least
   `sqrt 2`, its area is at least `1 / 2`.
+- `SquareFacts.ElementaryObstructions.centerArea_metricBranch_of_sqDistance_ge_two`:
+  applies that metric branch to actual pairwise-disjoint rotated open unit
+  squares.  The only remaining center-area case is the one where all three
+  squared side lengths are `< 2`.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea`:
   checked reduction of Theorem `thm:three-square-thin` to the quoted
   center-area input.
