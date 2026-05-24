@@ -167,6 +167,15 @@ used for the even wide-strip lower thresholds.
   arbitrary line coordinates, and then removed the ordered local-orientation
   hypothesis for the short-offset and offset foot-containing parameter
   intervals using square quarter-turn/sign symmetries.
+- `SquareFacts.ElementaryObstructions.lineFootParameter_eq_offsetBase`,
+  `SquareFacts.ElementaryObstructions.dotAt_leftEndpoint_eq_mul_lineFootParameter`,
+  `SquareFacts.ElementaryObstructions.dotAt_rightEndpoint_eq_mul_lineFootParameter_complement`,
+  and
+  `SquareFacts.ElementaryObstructions.lineFootParameter_between_of_endpoint_dots`:
+  checked the coordinate algebra identifying the perpendicular foot and signed
+  offset of a middle center relative to an endpoint line, and proved that the
+  foot parameter lies between the endpoints when the two endpoint dot products
+  are nonnegative.
 - `SquareFacts.ElementaryObstructions.lineInterval_length_le_endpoint_distance_of_disjoint_half_chords`:
   checked the abstract one-dimensional interval-separation step used at the end
   of the small-area and offset chord three-square obstructions.
@@ -199,6 +208,12 @@ used for the even wide-strip lower thresholds.
   removed the ordered local-orientation hypotheses from the two endpoint
   conclusions; the remaining assumptions are the line-coordinate foot identity,
   the foot lying between the endpoints, disjointness, and the offset bound.
+- `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDots`
+  and
+  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDots`:
+  derive the line-coordinate foot identity and between-endpoints hypotheses
+  from the explicit unit endpoint direction and the two nonnegative endpoint
+  dot products, leaving only disjointness and the signed offset bound.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -500,12 +515,14 @@ used for the even wide-strip lower thresholds.
    perpendicular foot; the offset case is checked with the corresponding
    variable-length foot-containing parameter interval.  Square symmetries now
    remove the ordered local-orientation hypothesis in both endpoint-distance
-   conclusions.  The endpoint half-chord parameter intervals,
+   conclusions, and the explicit line-coordinate foot identity and
+   between-endpoints condition are derived from endpoint dot products.  The
+   endpoint half-chord parameter intervals,
    parameter-disjointness bridge, abstract real-line interval-separation step,
    composed endpoint-distance framework, and generic endpoint-parameter bridge
    for a transported chord interval containing the foot are also checked; the
    next chord target is the theorem-level triangle/rectangle assembly that
-   discharges the remaining foot-position and line-coordinate hypotheses.
+   supplies the signed offset bounds and endpoint dot-product hypotheses.
    The diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree

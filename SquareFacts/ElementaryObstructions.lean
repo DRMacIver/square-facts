@@ -1933,6 +1933,91 @@ lemma endpointDistance_lower_of_middleLineInterval
   exact lineInterval_length_le_endpoint_distance_of_disjoint_half_chords
     hf0 hfell haf hfb hL hleft hright
 
+/-- Parameter of the perpendicular foot of `m` on the oriented line `p + t u`. -/
+def lineFootParameter (p m u : Point) : ℝ :=
+  (m.1 - p.1) * u.1 + (m.2 - p.2) * u.2
+
+/--
+Signed perpendicular offset from `m` to the oriented line `p + t u`, in the
+local coordinate convention used by `lineLocalCoord_mem_openUnitSquare`.
+-/
+def signedLineOffset (p m u : Point) : ℝ :=
+  (p.1 - m.1) * u.2 + (m.2 - p.2) * u.1
+
+/--
+The coordinate foot identity for the line parametrization used by the chord
+packages.
+-/
+lemma lineFootParameter_eq_offsetBase
+    {p m u : Point}
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1) :
+    ((p.1 + lineFootParameter p m u * u.1,
+      p.2 + lineFootParameter p m u * u.2) : Point) =
+      ((m.1 + signedLineOffset p m u * u.2,
+        m.2 - signedLineOffset p m u * u.1) : Point) := by
+  ext
+  · dsimp [lineFootParameter, signedLineOffset]
+    calc
+      p.1 + ((m.1 - p.1) * u.1 + (m.2 - p.2) * u.2) * u.1 =
+          m.1 + ((p.1 - m.1) * u.2 + (m.2 - p.2) * u.1) * u.2 +
+            (p.1 - m.1) * (1 - (u.1 ^ 2 + u.2 ^ 2)) := by
+        ring
+      _ = m.1 + ((p.1 - m.1) * u.2 + (m.2 - p.2) * u.1) * u.2 := by
+        rw [hu]
+        ring
+  · dsimp [lineFootParameter, signedLineOffset]
+    calc
+      p.2 + ((m.1 - p.1) * u.1 + (m.2 - p.2) * u.2) * u.2 =
+          m.2 - ((p.1 - m.1) * u.2 + (m.2 - p.2) * u.1) * u.1 +
+            (p.2 - m.2) * (1 - (u.1 ^ 2 + u.2 ^ 2)) := by
+        ring
+      _ = m.2 - ((p.1 - m.1) * u.2 + (m.2 - p.2) * u.1) * u.1 := by
+        rw [hu]
+        ring
+
+lemma dotAt_leftEndpoint_eq_mul_lineFootParameter
+    {p q m u : Point} {ell : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point)) :
+    dotAt p m q = ell * lineFootParameter p m u := by
+  unfold dotAt lineFootParameter
+  rw [hq]
+  ring
+
+lemma dotAt_rightEndpoint_eq_mul_lineFootParameter_complement
+    {p q m u : Point} {ell : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1) :
+    dotAt q m p = ell * (ell - lineFootParameter p m u) := by
+  unfold dotAt lineFootParameter
+  rw [hq]
+  calc
+    ((m.1 - (p.1 + ell * u.1, p.2 + ell * u.2).1) *
+          (p.1 - (p.1 + ell * u.1, p.2 + ell * u.2).1) +
+        (m.2 - (p.1 + ell * u.1, p.2 + ell * u.2).2) *
+          (p.2 - (p.1 + ell * u.1, p.2 + ell * u.2).2)) =
+        ell * (ell - ((m.1 - p.1) * u.1 + (m.2 - p.2) * u.2)) +
+          ell ^ 2 * (u.1 ^ 2 + u.2 ^ 2 - 1) := by
+      ring
+    _ = ell * (ell - ((m.1 - p.1) * u.1 + (m.2 - p.2) * u.2)) := by
+      rw [hu]
+      ring
+
+lemma lineFootParameter_between_of_endpoint_dots
+    {p q m u : Point} {ell : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hell : 0 < ell)
+    (hleft : 0 ≤ dotAt p m q)
+    (hright : 0 ≤ dotAt q m p) :
+    0 ≤ lineFootParameter p m u ∧ lineFootParameter p m u ≤ ell := by
+  have hleft_eq := dotAt_leftEndpoint_eq_mul_lineFootParameter
+    (p := p) (q := q) (m := m) (u := u) (ell := ell) hq
+  have hright_eq := dotAt_rightEndpoint_eq_mul_lineFootParameter_complement
+    (p := p) (q := q) (m := m) (u := u) (ell := ell) hq hu
+  rw [hleft_eq] at hleft
+  rw [hright_eq] at hright
+  constructor <;> nlinarith
+
 /--
 Endpoint-distance framework fed by a line-coordinate chord segment.
 
@@ -2129,6 +2214,68 @@ lemma endpointDistance_lower_of_offsetLineChord_anyOrientation
     (f := f) (x := x) (y := y)
     (L := min (1 : ℝ) (Real.sqrt 2 - 2 * |x|))
     hq hu hcircleP hcircleQ hPM hMQ hfoot hchord hy hf0 hfell
+
+/--
+Short-offset endpoint obstruction from raw line-coordinate data.
+
+The nonnegative dot products say that the perpendicular foot of the middle
+center lies between the two endpoint centers.  The foot identity and parameter
+position hypotheses required by
+`endpointDistance_lower_of_shortOffsetLineChord_anyOrientation` are derived
+from the explicit line direction.
+-/
+lemma endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDots
+    {p q m u : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hell : 0 < ell)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hleft : 0 ≤ dotAt p m q)
+    (hright : 0 ≤ dotAt q m p)
+    (hxshort : |signedLineOffset p m u| < (Real.sqrt 2 - 1) / 2) :
+    2 ≤ ell := by
+  have hbetween :=
+    lineFootParameter_between_of_endpoint_dots
+      (p := p) (q := q) (m := m) (u := u) (ell := ell)
+      hq hu hell hleft hright
+  exact endpointDistance_lower_of_shortOffsetLineChord_anyOrientation
+    (p := p) (q := q) (m := m) (u := u) (ell := ell)
+    (f := lineFootParameter p m u) (x := signedLineOffset p m u)
+    hq hu hcircleP hcircleQ hcircleM hPM hMQ
+    (lineFootParameter_eq_offsetBase (p := p) (m := m) (u := u) hu)
+    hxshort hbetween.1 hbetween.2
+
+/--
+Offset endpoint obstruction from raw line-coordinate data.
+-/
+lemma endpointDistance_lower_of_offsetLineChord_fromEndpointDots
+    {p q m u : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hell : 0 < ell)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hleft : 0 ≤ dotAt p m q)
+    (hright : 0 ≤ dotAt q m p)
+    (hxhalf : |signedLineOffset p m u| < (1 : ℝ) / 2) :
+    1 + min (1 : ℝ) (Real.sqrt 2 - 2 * |signedLineOffset p m u|) ≤ ell := by
+  have hbetween :=
+    lineFootParameter_between_of_endpoint_dots
+      (p := p) (q := q) (m := m) (u := u) (ell := ell)
+      hq hu hell hleft hright
+  exact endpointDistance_lower_of_offsetLineChord_anyOrientation
+    (p := p) (q := q) (m := m) (u := u) (ell := ell)
+    (f := lineFootParameter p m u) (x := signedLineOffset p m u)
+    hq hu hcircleP hcircleQ hcircleM hPM hMQ
+    (lineFootParameter_eq_offsetBase (p := p) (m := m) (u := u) hu)
+    hxhalf hbetween.1 hbetween.2
 
 private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
   rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]

@@ -840,12 +840,12 @@ The Lean support lemmas now check this inscribed-disk fact for the
 consequence used for the two outer squares, and bundle it with the normalized
 short-offset chord package.  Lean also checks the coordinate transport from
 normalized vertical coordinates to arbitrary line coordinates, uses square
-symmetries to remove the ordered local-orientation normalization, and checks
-that the transported unit chord can be chosen with a parameter interval
-containing the perpendicular foot.  Hence it checks the endpoint-distance
-conclusion under the remaining foot-position and line-coordinate hypotheses.
-The remaining formal step is to discharge those geometric parameter
-hypotheses from the triangle setup.
+symmetries to remove the ordered local-orientation normalization, and derives
+the line-coordinate foot identity and between-endpoints condition from the
+endpoint dot products.  It also checks that the transported unit chord can be
+chosen with a parameter interval containing the perpendicular foot.  Hence it
+checks the endpoint-distance conclusion once the triangle setup supplies the
+signed offset bound and the endpoint dot-product hypotheses.
 
 The three square interiors are disjoint, so these three line intervals have
 disjoint interiors.  The middle interval is connected and contains a point of
@@ -914,12 +914,12 @@ perpendicular foot, because \(r\leq1/2\).  In the open-square Lean model this
 middle-foot step is checked in the strict-offset form and bundled with the
 normalized offset chord package.  Lean also checks the coordinate transport
 from normalized vertical coordinates to arbitrary line coordinates, uses square
-symmetries to remove the ordered local-orientation normalization, and checks
-that the transported offset chord can be chosen with a foot-containing
-parameter interval.  Hence it checks the corresponding endpoint-distance
-conclusion under the remaining foot-position and line-coordinate hypotheses.
-The remaining formal step is to discharge those geometric parameter
-hypotheses from the ordered rectangle setup.
+symmetries to remove the ordered local-orientation normalization, and derives
+the line-coordinate foot identity and between-endpoints condition from the
+endpoint dot products.  It also checks that the transported offset chord can be
+chosen with a foot-containing parameter interval.  Hence it checks the
+corresponding endpoint-distance conclusion once the ordered rectangle setup
+supplies the signed offset bound and the endpoint dot-product hypotheses.
 Informally, the
 three intervals on \(\ell\) have disjoint interiors, so the endpoint segment
 must have length at least
