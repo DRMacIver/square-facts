@@ -164,11 +164,14 @@ to the actual projected half-width sum, so the remaining support calculation no
 longer carries an auxiliary support parameter.  Lean now proves this
 actual-support disjunction when either the right outside square or the upper
 outside square is axis-aligned, and packages the corresponding determinant
-theorems for the right/upper adjacent branch.  Combining these with the
+theorems for the right/upper adjacent branch.  The non-axis-aligned square's
+displayed orientation is normalized internally, so no sign condition on that
+orientation is part of the statement.  Combining these with the
 disjointness-supplied northwest separator theorem removes the explicit
 separator hypothesis in those one-axis-aligned subcases: mutual disjointness
 of the two outside squares now gives the determinant bound, and hence
-\([ABC]\geq1/2\), directly.
+\([ABC]\geq1/2\), directly.  Coordinate reflections give the same
+one-axis-aligned conclusion for the other three adjacent side positions.
 Lean also applies the earlier not-southeast observation to the natural finite-axis
 relative-separation threshold: if either outside square's southeast-oriented
 displayed second normal supplies the separating axis, then the determinant is

@@ -520,7 +520,13 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_axisRight_disjoint`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_axisRight_disjoint`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_axisUpper_disjoint`,
-  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_axisUpper_disjoint`:
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_axisUpper_disjoint`,
+  `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_axisLeft_disjoint`,
+  `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_axisUpper_disjoint`,
+  `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_axisRight_disjoint`,
+  `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_axisLower_disjoint`,
+  `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_axisLeft_disjoint`,
+  `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_axisLower_disjoint`:
   split out and apply a reusable northwest endpoint criterion.  In the compact
   right/upper branch, once a northwest unit direction sees the up-left
   displacement at least as far as it sees the corner vector `(-1, 1)`, the
@@ -545,7 +551,13 @@ used for the even wide-strip lower thresholds.
   Combining those support packages with the disjointness-supplied northwest
   separator theorem removes the explicit separator hypothesis in the
   one-axis-aligned subcases: mutual disjointness of the two outside squares now
-  gives both the determinant and triangle-area lower bounds directly.
+  gives both the determinant and triangle-area lower bounds directly in the
+  right/upper representative case.  The right/upper theorem now chooses a
+  nonnegative equivalent orientation internally for the non-axis-aligned
+  square, so it no longer needs a sign-normalized displayed-orientation
+  hypothesis.  Coordinate reflections extend the resulting triangle-area lower
+  bound to the left/upper, right/lower, and left/lower adjacent side positions
+  whenever either outside square is axis-aligned.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep`,

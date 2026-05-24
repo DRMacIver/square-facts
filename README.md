@@ -488,6 +488,12 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_axisRight_di
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_axisRight_disjoint
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_axisUpper_disjoint
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_axisUpper_disjoint
+SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_axisLeft_disjoint
+SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_axisUpper_disjoint
+SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_axisRight_disjoint
+SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_axisLower_disjoint
+SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_axisLeft_disjoint
+SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_axisLower_disjoint
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep
@@ -823,11 +829,14 @@ reuse.
    outside squares, removing the abstract support parameter from the next
    proof obligation.  Lean now proves this actual-support disjunction in the
    subcases where either the right outside square or the upper outside square is
-   axis-aligned, and packages the corresponding point-level determinant
+   axis-aligned, without requiring the other square's displayed orientation to
+   be sign-normalized, and packages the corresponding point-level determinant
    theorems.  Combining this with the northwest-separator theorem, Lean now
    discharges the full compact right/upper adjacent subcase from mutual
    disjointness whenever either outside square is axis-aligned, including the
-   corresponding triangle-area lower-bound forms.  The
+   corresponding triangle-area lower-bound forms.  Coordinate reflections give
+   the same one-axis-aligned result for the other three adjacent side positions.
+   The
    finite-axis results use this to discharge the natural subcase where either outside
    square's southeast-oriented displayed second normal supplies the separator: in
    that case the determinant is already at least `1`.  The missing direction
