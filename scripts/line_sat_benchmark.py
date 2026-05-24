@@ -716,6 +716,14 @@ def refinement_line_additions(
             return True
         return False
 
+    def suggestion_reasons(suggestion: object) -> list[str]:
+        if not isinstance(suggestion, dict):
+            return []
+        reasons = suggestion.get("reasons")
+        if not isinstance(reasons, list):
+            return []
+        return [str(reason) for reason in reasons]
+
     if selection == "balanced":
         by_axis: dict[str, list[object]] = {"x": [], "y": []}
         for suggestion in suggestions:
@@ -734,6 +742,38 @@ def refinement_line_additions(
                 while offsets[axis] < len(by_axis[axis]):
                     suggestion = by_axis[axis][offsets[axis]]
                     offsets[axis] += 1
+                    if add_suggestion(suggestion):
+                        changed = True
+                        break
+                if len(extra_x) + len(extra_y) >= limit:
+                    break
+            if not changed:
+                break
+        return extra_x, extra_y
+
+    if selection == "diverse":
+        by_bucket: dict[tuple[str, str], list[object]] = {}
+        bucket_order: list[tuple[str, str]] = []
+        for suggestion in suggestions:
+            if not isinstance(suggestion, dict):
+                continue
+            axis = suggestion.get("axis")
+            if axis not in {"x", "y"}:
+                continue
+            reasons = suggestion_reasons(suggestion) or ["unknown"]
+            for reason in reasons:
+                bucket = (reason, str(axis))
+                if bucket not in by_bucket:
+                    by_bucket[bucket] = []
+                    bucket_order.append(bucket)
+                by_bucket[bucket].append(suggestion)
+        offsets = {bucket: 0 for bucket in bucket_order}
+        while len(extra_x) + len(extra_y) < limit:
+            changed = False
+            for bucket in bucket_order:
+                while offsets[bucket] < len(by_bucket[bucket]):
+                    suggestion = by_bucket[bucket][offsets[bucket]]
+                    offsets[bucket] += 1
                     if add_suggestion(suggestion):
                         changed = True
                         break
@@ -1018,6 +1058,8 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "extra_x_lines": ",".join(str(line) for line in result.get("extra_x_lines", [])),
         "extra_y_lines": ",".join(str(line) for line in result.get("extra_y_lines", [])),
         "refinement_lines_added": result.get("refinement_lines_added", ""),
+        "refinement_x_lines_added": result.get("refinement_x_lines_added", ""),
+        "refinement_y_lines_added": result.get("refinement_y_lines_added", ""),
         "refinement_suggestion_count": (
             len(suggestions) if isinstance(suggestions, list) else ""
         ),
@@ -1170,12 +1212,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--refinement-line-selection",
-        choices=["score", "balanced"],
+        choices=["score", "balanced", "diverse"],
         default="score",
         help=(
             "how to choose suggested x/y lines during refinement passes; "
             "score keeps the highest-scoring suggestions, balanced alternates "
-            "between x and y suggestions"
+            "between x and y suggestions, diverse round-robins by suggestion "
+            "reason"
         ),
     )
     parser.add_argument(
@@ -1183,9 +1226,9 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=2,
         help=(
-            "when using balanced line refinement, ask the solver for this "
-            "many times --refinement-lines-per-pass suggestions so lower-ranked "
-            "suggestions on the other axis can still be selected"
+            "when using balanced or diverse line refinement, ask the solver "
+            "for this many times --refinement-lines-per-pass suggestions so "
+            "lower-ranked suggestions can still be selected"
         ),
     )
     parser.add_argument(
@@ -1252,7 +1295,7 @@ def main() -> None:
     results: list[dict[str, object]] = []
     refinement_suggestion_multiplier = (
         args.balanced_refinement_suggestion_pool_multiplier
-        if args.refinement_line_selection == "balanced"
+        if args.refinement_line_selection in {"balanced", "diverse"}
         else 1
     )
     suggestion_count = (
@@ -1329,6 +1372,8 @@ def main() -> None:
                     )
                     if result.get("status") == "unsat":
                         result["refinement_lines_added"] = 0
+                        result["refinement_x_lines_added"] = 0
+                        result["refinement_y_lines_added"] = 0
                         break
                     if refinement_pass >= args.line_refinement_passes:
                         break
@@ -1340,6 +1385,8 @@ def main() -> None:
                         selection=args.refinement_line_selection,
                     )
                     result["refinement_lines_added"] = len(added_x) + len(added_y)
+                    result["refinement_x_lines_added"] = len(added_x)
+                    result["refinement_y_lines_added"] = len(added_y)
                     if not added_x and not added_y:
                         print("  no new refinement lines suggested", flush=True)
                         break
