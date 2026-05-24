@@ -285,6 +285,52 @@ def parse_case(text: str) -> tuple[str, str, int]:
     return parts[0], parts[1], n
 
 
+def atlas_gap_cases(
+    atlas_path: Path,
+    *,
+    limit: int,
+    min_gap: int,
+    repeat_uppers: bool,
+) -> list[tuple[str, str, int]]:
+    if limit <= 0:
+        return []
+    rows: list[tuple[int, int, int, int, int, str, str, int]] = []
+    with atlas_path.open(newline="") as file:
+        for row in csv.DictReader(file):
+            gap = int(row["gap"])
+            if gap < min_gap:
+                continue
+            upper = int(row["upper"])
+            if upper <= 0:
+                continue
+            a_index = int(row["a_index"])
+            b_index = int(row["b_index"])
+            if a_index <= 0 or b_index <= 0 or a_index > b_index:
+                continue
+            rows.append(
+                (
+                    -gap,
+                    -upper,
+                    -(a_index * b_index),
+                    -a_index,
+                    -b_index,
+                    row["a"],
+                    row["b"],
+                    upper,
+                )
+            )
+    cases: list[tuple[str, str, int]] = []
+    seen_uppers: set[int] = set()
+    for *_, a, b, upper in sorted(rows):
+        if not repeat_uppers and upper in seen_uppers:
+            continue
+        cases.append((a, b, upper))
+        seen_uppers.add(upper)
+        if len(cases) >= limit:
+            break
+    return cases
+
+
 def run_case(
     *,
     case: tuple[str, str, int],
@@ -593,6 +639,29 @@ def build_parser() -> argparse.ArgumentParser:
         help="case as a,b,n or axbxn; repeat to override the default case set",
     )
     parser.add_argument(
+        "--atlas-gap-cases",
+        type=int,
+        default=0,
+        help=(
+            "append this many current atlas gap rows as benchmark cases; "
+            "target n is the current atlas upper bound"
+        ),
+    )
+    parser.add_argument(
+        "--atlas-gap-min-gap",
+        type=int,
+        default=1,
+        help="minimum atlas gap for --atlas-gap-cases",
+    )
+    parser.add_argument(
+        "--atlas-gap-repeat-uppers",
+        action="store_true",
+        help=(
+            "allow --atlas-gap-cases to include multiple rows with the same "
+            "current atlas upper bound"
+        ),
+    )
+    parser.add_argument(
         "--variant",
         action="append",
         choices=sorted(VARIANTS),
@@ -651,7 +720,21 @@ def main() -> None:
         parser.error("--line-refinement-passes must be nonnegative")
     if args.refinement_lines_per_pass < 0:
         parser.error("--refinement-lines-per-pass must be nonnegative")
-    cases = args.case or list(DEFAULT_CASES)
+    if args.atlas_gap_cases < 0:
+        parser.error("--atlas-gap-cases must be nonnegative")
+    if args.atlas_gap_min_gap < 0:
+        parser.error("--atlas-gap-min-gap must be nonnegative")
+    cases = list(args.case)
+    cases.extend(
+        atlas_gap_cases(
+            args.atlas_path,
+            limit=args.atlas_gap_cases,
+            min_gap=args.atlas_gap_min_gap,
+            repeat_uppers=args.atlas_gap_repeat_uppers,
+        )
+    )
+    if not cases:
+        cases = list(DEFAULT_CASES)
     variants = args.variant or ["exact-lazy"]
     solvers = args.solver or ["glucose3"]
     results: list[dict[str, object]] = []
