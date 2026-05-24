@@ -7,8 +7,8 @@ which side of a sparse set of vertical and horizontal lines it lies on.
 
 The initial line set is deliberately coarse: atlas threshold positions for the
 target rectangle and their reflected positions.  The CEGAR loop currently adds
-only sound pairwise distance cuts and atlas rectangle-count cuts.  It does not
-add local-search no-goods or other survivor-pruning cuts.
+only sound pairwise distance cuts and exact atlas rectangle no-goods by default.
+It does not add local-search no-goods or other survivor-pruning cuts.
 """
 
 from __future__ import annotations
@@ -134,6 +134,22 @@ def line_payload(lines: Sequence[int], denominator: int) -> list[str]:
 def add_clause(solver: Solver, clause: Sequence[int]) -> int:
     solver.add_clause(list(clause))
     return 1
+
+
+def add_unit_clause(
+    solver: Solver,
+    unit_values: dict[int, bool],
+    literal: int,
+) -> int:
+    variable = abs(literal)
+    value = literal > 0
+    previous = unit_values.get(variable)
+    if previous is not None and previous != value:
+        # The SAT solver will report the contradiction from the two units.
+        pass
+    else:
+        unit_values[variable] = value
+    return add_clause(solver, [literal])
 
 
 def add_cardinality_atmost(
@@ -287,13 +303,22 @@ def cells_incompatible(
 def add_basic_line_constraints(
     solver: Solver,
     line_vars: LineVars,
+    unit_values: dict[int, bool],
 ) -> int:
     clauses = 0
     for square in range(line_vars.n):
-        clauses += add_clause(solver, [line_vars.x(square, 0)])
-        clauses += add_clause(solver, [-line_vars.x(square, line_vars.x_count - 1)])
-        clauses += add_clause(solver, [line_vars.y(square, 0)])
-        clauses += add_clause(solver, [-line_vars.y(square, line_vars.y_count - 1)])
+        clauses += add_unit_clause(solver, unit_values, line_vars.x(square, 0))
+        clauses += add_unit_clause(
+            solver,
+            unit_values,
+            -line_vars.x(square, line_vars.x_count - 1),
+        )
+        clauses += add_unit_clause(solver, unit_values, line_vars.y(square, 0))
+        clauses += add_unit_clause(
+            solver,
+            unit_values,
+            -line_vars.y(square, line_vars.y_count - 1),
+        )
 
         for line in range(line_vars.x_count - 1):
             clauses += add_clause(
@@ -318,6 +343,7 @@ def add_basic_line_constraints(
 def add_order_bound_constraints(
     solver: Solver,
     line_vars: LineVars,
+    unit_values: dict[int, bool],
     *,
     x_lines: Sequence[int],
     b_units: int,
@@ -335,7 +361,11 @@ def add_order_bound_constraints(
             left_width_index = atlas_index(line, denominator)
             left_upper = atlas.upper_bound(left_width_index, full_height_index)
             if left_upper is not None and left_upper < left_count:
-                clauses += add_clause(solver, [line_vars.x(square, line_index)])
+                clauses += add_unit_clause(
+                    solver,
+                    unit_values,
+                    line_vars.x(square, line_index),
+                )
                 constraints.append(
                     {
                         "square": square + 1,
@@ -351,7 +381,11 @@ def add_order_bound_constraints(
             right_width_index = atlas_index(full_width - line, denominator)
             right_upper = atlas.upper_bound(right_width_index, full_height_index)
             if right_upper is not None and right_upper < right_count:
-                clauses += add_clause(solver, [-line_vars.x(square, line_index)])
+                clauses += add_unit_clause(
+                    solver,
+                    unit_values,
+                    -line_vars.x(square, line_index),
+                )
                 constraints.append(
                     {
                         "square": square + 1,
@@ -615,10 +649,120 @@ def find_rectangle_violations(
             len(violation.inside),
         ),
     )
+    violations = maximal_rectangle_violations(violations)
     return violations[:max_violations], checks, truncated
 
 
-def add_rectangle_cut(
+def rectangle_contains(first: RectangleViolation, second: RectangleViolation) -> bool:
+    return (
+        first.left <= second.left
+        and second.right <= first.right
+        and first.bottom <= second.bottom
+        and second.top <= first.top
+    )
+
+
+def maximal_rectangle_violations(
+    violations: Sequence[RectangleViolation],
+) -> list[RectangleViolation]:
+    maximal: list[RectangleViolation] = []
+    for violation in violations:
+        if any(
+            other is not violation
+            and other.upper <= violation.upper
+            and rectangle_contains(other, violation)
+            for other in violations
+        ):
+            continue
+        maximal.append(violation)
+    return maximal
+
+
+def rectangle_cardinality_key(
+    violation: RectangleViolation,
+) -> tuple[int, int, int, int, int]:
+    return (
+        violation.left,
+        violation.right,
+        violation.bottom,
+        violation.top,
+        violation.upper,
+    )
+
+
+def rectangle_exact_key(
+    violation: RectangleViolation,
+    subset: tuple[int, ...],
+) -> tuple[int, int, int, int, tuple[int, ...]]:
+    return (
+        violation.left,
+        violation.right,
+        violation.bottom,
+        violation.top,
+        subset,
+    )
+
+
+def exact_rectangle_clause(
+    line_vars: LineVars,
+    unit_values: dict[int, bool],
+    violation: RectangleViolation,
+    subset: tuple[int, ...],
+) -> list[int] | None:
+    clause: list[int] = []
+    for square in subset:
+        for literal in line_vars.rectangle_literals(
+            square,
+            left=violation.left,
+            right=violation.right,
+            bottom=violation.bottom,
+            top=violation.top,
+        ):
+            unit_value = unit_values.get(abs(literal))
+            literal_value = literal > 0
+            if unit_value is None:
+                clause.append(-literal)
+            elif unit_value == literal_value:
+                continue
+            else:
+                return None
+    return clause
+
+
+def add_rectangle_exact_cuts(
+    solver: Solver,
+    line_vars: LineVars,
+    unit_values: dict[int, bool],
+    violation: RectangleViolation,
+    cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]],
+    clause_keys: set[tuple[int, ...]],
+    *,
+    max_clauses: int,
+) -> tuple[int, bool]:
+    clauses = 0
+    subset_size = violation.upper + 1
+    truncated = False
+    for subset in itertools.combinations(violation.inside, subset_size):
+        if max_clauses >= 0 and clauses >= max_clauses:
+            truncated = True
+            break
+        key = rectangle_exact_key(violation, subset)
+        if key in cut_keys:
+            continue
+        clause = exact_rectangle_clause(line_vars, unit_values, violation, subset)
+        if clause is None:
+            continue
+        clause_key = tuple(sorted(set(clause)))
+        if clause_key in clause_keys:
+            cut_keys.add(key)
+            continue
+        clause_keys.add(clause_key)
+        cut_keys.add(key)
+        clauses += add_clause(solver, clause_key)
+    return clauses, truncated
+
+
+def add_rectangle_cardinality_cut(
     solver: Solver,
     vpool: IDPool,
     line_vars: LineVars,
@@ -761,26 +905,32 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
 
     vpool = IDPool()
     line_vars = LineVars(args.n, len(x_lines), len(y_lines), vpool)
+    unit_values: dict[int, bool] = {}
     cegar_iterations = 0
     initial_clauses = 0
+    lazy_rectangle_rules = 0
     lazy_rectangle_cuts = 0
     lazy_rectangle_clauses = 0
+    lazy_rectangle_exact_truncated = 0
     lazy_pairwise_cuts = 0
     last_boxes: list[CenterBox] = []
     last_pairwise_violations: list[PairwiseViolation] = []
     last_violations: list[RectangleViolation] = []
     last_rectangle_checks = 0
     last_rectangle_checks_truncated = False
-    rectangle_cut_keys: set[tuple[int, int, int, int, int]] = set()
+    rectangle_cardinality_cut_keys: set[tuple[int, int, int, int, int]] = set()
+    rectangle_exact_cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]] = set()
+    rectangle_exact_clause_keys: set[tuple[int, ...]] = set()
     pairwise_cut_keys: set[tuple[int, int, AbstractCell, AbstractCell]] = set()
     status = "unknown"
 
     with Solver(name=args.solver) as solver:
-        line_clauses = add_basic_line_constraints(solver, line_vars)
+        line_clauses = add_basic_line_constraints(solver, line_vars, unit_values)
         initial_clauses += line_clauses
         order_bound_clauses, order_bounds = add_order_bound_constraints(
             solver,
             line_vars,
+            unit_values,
             x_lines=x_lines,
             b_units=b_units,
             denominator=denominator,
@@ -902,34 +1052,56 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         f"{added_pairwise} lazy pairwise clauses"
                     )
 
-            added_this_iteration = 0
+            added_rectangle_clauses = 0
+            added_rectangle_rules = 0
+            exact_truncated = 0
             for violation in violations:
-                key = (
-                    violation.left,
-                    violation.right,
-                    violation.bottom,
-                    violation.top,
-                    violation.upper,
-                )
-                if key in rectangle_cut_keys:
+                if args.rectangle_cut_mode == "cardinality":
+                    key = rectangle_cardinality_key(violation)
+                    if key in rectangle_cardinality_cut_keys:
+                        continue
+                    rectangle_cardinality_cut_keys.add(key)
+                    added_rectangle_clauses += add_rectangle_cardinality_cut(
+                        solver,
+                        vpool,
+                        line_vars,
+                        violation,
+                    )
+                    added_rectangle_rules += 1
                     continue
-                rectangle_cut_keys.add(key)
-                added_this_iteration += add_rectangle_cut(
+
+                exact_clauses, was_truncated = add_rectangle_exact_cuts(
                     solver,
-                    vpool,
                     line_vars,
+                    unit_values,
                     violation,
+                    rectangle_exact_cut_keys,
+                    rectangle_exact_clause_keys,
+                    max_clauses=args.max_exact_rectangle_clauses_per_rule,
                 )
-                lazy_rectangle_cuts += 1
-            lazy_rectangle_clauses += added_this_iteration
-            if added_this_iteration > 0:
+                if exact_clauses > 0:
+                    added_rectangle_clauses += exact_clauses
+                    added_rectangle_rules += 1
+                if was_truncated:
+                    exact_truncated += 1
+
+            lazy_rectangle_rules += added_rectangle_rules
+            lazy_rectangle_cuts += added_rectangle_clauses
+            lazy_rectangle_clauses += added_rectangle_clauses
+            lazy_rectangle_exact_truncated += exact_truncated
+            if added_rectangle_clauses > 0:
                 if args.verbose:
                     print(
                         f"iteration {cegar_iterations}: added "
-                        f"{added_this_iteration} rectangle-cut clauses"
+                        f"{added_rectangle_clauses} rectangle-cut clauses "
+                        f"from {added_rectangle_rules} rectangle rules"
+                        f"{' (truncated)' if exact_truncated else ''}"
                     )
-            if added_pairwise + added_this_iteration > 0:
+            if added_pairwise + added_rectangle_clauses > 0:
                 continue
+            if violations:
+                status = "cut_limit" if exact_truncated else "unknown"
+                break
             if truncated:
                 status = "unknown"
                 break
@@ -964,8 +1136,11 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "order_bound_count": len(order_bounds),
             "pairwise_clauses": pairwise_clauses,
             "incompatible_cell_pairs": incompatible_cell_pairs,
+            "rectangle_cut_mode": args.rectangle_cut_mode,
+            "lazy_rectangle_rules": lazy_rectangle_rules,
             "lazy_rectangle_cuts": lazy_rectangle_cuts,
             "lazy_rectangle_clauses": lazy_rectangle_clauses,
+            "lazy_rectangle_exact_truncated": lazy_rectangle_exact_truncated,
             "lazy_pairwise_cuts": lazy_pairwise_cuts,
             "cegar_iterations": cegar_iterations,
             "max_iterations": args.max_iterations,
@@ -975,6 +1150,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 args.max_pairwise_violations_per_iteration
             ),
             "max_rectangle_checks": args.max_rectangle_checks,
+            "max_exact_rectangle_clauses_per_rule": (
+                args.max_exact_rectangle_clauses_per_rule
+            ),
             "last_rectangle_checks": last_rectangle_checks,
             "last_rectangle_checks_truncated": last_rectangle_checks_truncated,
             "elapsed_seconds": time.monotonic() - started,
@@ -1050,6 +1228,26 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-rectangle-checks", type=int, default=2_000_000)
     parser.add_argument("--max-violations-per-iteration", type=int, default=8)
     parser.add_argument(
+        "--rectangle-cut-mode",
+        choices=["exact", "cardinality"],
+        default="exact",
+        help=(
+            "exact adds no-auxiliary no-good clauses for violated "
+            "upper+1-square subsets; cardinality adds full at-most rectangle "
+            "constraints with auxiliary variables"
+        ),
+    )
+    parser.add_argument(
+        "--max-exact-rectangle-clauses-per-rule",
+        type=int,
+        default=256,
+        help=(
+            "maximum exact no-good clauses generated from one violated "
+            "rectangle rule in one CEGAR iteration; remaining combinations "
+            "are deferred to later iterations. Negative means no per-rule limit"
+        ),
+    )
+    parser.add_argument(
         "--extra-x-line",
         action="append",
         default=[],
@@ -1076,7 +1274,8 @@ def main() -> None:
     print(
         "{status}: lines={x_lines}x{y_lines}, cells={cells}, vars={vars}, "
         "initial_clauses={initial}, pairwise={pairwise}, iterations={iterations}, "
-        "pairwise_cuts={pairwise_cuts}, rectangle_cuts={cuts}, "
+        "pairwise_cuts={pairwise_cuts}, rectangle_rules={rules}, "
+        "rectangle_cuts={cuts}, "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
             x_lines=result.get("x_line_count", "-"),
@@ -1087,6 +1286,7 @@ def main() -> None:
             pairwise=result.get("pairwise_clauses", 0),
             iterations=result.get("cegar_iterations", 0),
             pairwise_cuts=result.get("lazy_pairwise_cuts", 0),
+            rules=result.get("lazy_rectangle_rules", 0),
             cuts=result.get("lazy_rectangle_cuts", 0),
             elapsed=float(result["elapsed_seconds"]),
         )
