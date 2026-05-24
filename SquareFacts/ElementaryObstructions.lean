@@ -8135,6 +8135,96 @@ lemma sameOrientationCompactBranch_origin
     axisAlignedCompactBranch_origin hOB' hOC' hBC' hBCsmall' hnonobtuse'
   simpa [B', C', triangleArea_orientationLocalPoint_origin hcircle] using harea'
 
+private lemma translateFromCenter_self (A : Point) :
+    translateFromCenter A A = ((0, 0) : Point) := by
+  ext <;> simp [translateFromCenter]
+
+private lemma sqDistance_translateFromCenter
+    (t P Q : Point) :
+    sqDistance (translateFromCenter t P) (translateFromCenter t Q) =
+      sqDistance P Q := by
+  unfold sqDistance translateFromCenter
+  ring
+
+private lemma triangleArea_translateFromCenter
+    (t A B C : Point) :
+    triangleArea (translateFromCenter t A) (translateFromCenter t B)
+        (translateFromCenter t C) =
+      triangleArea A B C := by
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea translateFromCenter
+  congr 1
+  ring_nf
+
+private lemma dotAt_translateFromCenter
+    (t A B C : Point) :
+    dotAt (translateFromCenter t A) (translateFromCenter t B)
+        (translateFromCenter t C) =
+      dotAt A B C := by
+  unfold dotAt translateFromCenter
+  ring
+
+private lemma NonobtuseTriangle_translateFromCenter
+    {A B C t : Point}
+    (h : NonobtuseTriangle A B C) :
+    NonobtuseTriangle (translateFromCenter t A) (translateFromCenter t B)
+      (translateFromCenter t C) := by
+  rcases h with ⟨hA, hB, hC⟩
+  refine ⟨?_, ?_, ?_⟩
+  · simpa [dotAt_translateFromCenter] using hA
+  · simpa [dotAt_translateFromCenter] using hB
+  · simpa [dotAt_translateFromCenter] using hC
+
+/--
+Common-orientation compact center-area branch with arbitrary central center.
+
+Translating the central square to the origin reduces this to
+`sameOrientationCompactBranch_origin`.  The only compact distance hypothesis
+needed in this special branch is the distance between the two outside centers;
+the side classification comes from disjointness from the central square.
+-/
+lemma sameOrientationCompactBranch
+    {A B C : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A c s) (openUnitSquare B c s))
+    (hAC : Disjoint (openUnitSquare A c s) (openUnitSquare C c s))
+    (hBC : Disjoint (openUnitSquare B c s) (openUnitSquare C c s))
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle A B C) :
+    (1 : ℝ) / 2 ≤ triangleArea A B C := by
+  let B' : Point := translateFromCenter A B
+  let C' : Point := translateFromCenter A C
+  have hA0 : translateFromCenter A A = ((0, 0) : Point) :=
+    translateFromCenter_self A
+  have hAB' :
+      Disjoint (openUnitSquare ((0, 0) : Point) c s)
+        (openUnitSquare B' c s) := by
+    have h := disjoint_openUnitSquare_translateFromCenter A hAB
+    simpa [B', hA0] using h
+  have hAC' :
+      Disjoint (openUnitSquare ((0, 0) : Point) c s)
+        (openUnitSquare C' c s) := by
+    have h := disjoint_openUnitSquare_translateFromCenter A hAC
+    simpa [C', hA0] using h
+  have hBC' : Disjoint (openUnitSquare B' c s) (openUnitSquare C' c s) := by
+    have h := disjoint_openUnitSquare_translateFromCenter A hBC
+    simpa [B', C'] using h
+  have hBCsmall' : sqDistance B' C' < 2 := by
+    simpa [B', C', sqDistance_translateFromCenter A B C] using hBCsmall
+  have hnonobtuse' : NonobtuseTriangle ((0, 0) : Point) B' C' := by
+    have h :=
+      NonobtuseTriangle_translateFromCenter (t := A) hnonobtuse
+    simpa [B', C', hA0] using h
+  have harea' :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    sameOrientationCompactBranch_origin hcircle hAB' hAC' hBC' hBCsmall'
+      hnonobtuse'
+  have harea_trans :
+      (1 : ℝ) / 2 ≤
+        triangleArea (translateFromCenter A A) (translateFromCenter A B)
+          (translateFromCenter A C) := by
+    simpa [B', C', hA0] using harea'
+  simpa [triangleArea_translateFromCenter] using harea_trans
+
 /--
 Concrete guardrail for the adjacent-side center-area reduction.
 
