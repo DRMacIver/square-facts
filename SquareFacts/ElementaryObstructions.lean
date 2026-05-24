@@ -1035,6 +1035,69 @@ lemma offsetVerticalChord_withFoot_openUnitSquare
   exact ⟨verticalFoot_mem_openUnitSquare_of_abs_lt_half hcircle hxhalf,
     offsetVerticalChord_exists_openUnitSquare hs0 hsc hcircle hxhalf⟩
 
+private lemma interval_left_endpoint_ge_half_of_disjoint_left_half
+    {u v f : ℝ}
+    (huf : u < f) (hfv : f < v) (hf0 : 0 ≤ f)
+    (hdisj : Disjoint (Set.Ioo u v) (Set.Ioo (0 : ℝ) ((1 : ℝ) / 2))) :
+    (1 : ℝ) / 2 ≤ u := by
+  by_contra hnot
+  have hu_lt_half : u < (1 : ℝ) / 2 := lt_of_not_ge hnot
+  have hu_lt_v : u < v := lt_trans huf hfv
+  have hzero_lt_v : 0 < v := lt_of_le_of_lt hf0 hfv
+  have hmax_lt_min : max u 0 < min v ((1 : ℝ) / 2) := by
+    exact lt_min (max_lt hu_lt_v hzero_lt_v) (max_lt hu_lt_half (by norm_num))
+  obtain ⟨z, hzlo, hzhi⟩ := exists_between hmax_lt_min
+  have hz_mid : z ∈ Set.Ioo u v := by
+    exact ⟨lt_of_le_of_lt (le_max_left _ _) hzlo,
+      lt_of_lt_of_le hzhi (min_le_left _ _)⟩
+  have hz_left : z ∈ Set.Ioo (0 : ℝ) ((1 : ℝ) / 2) := by
+    exact ⟨lt_of_le_of_lt (le_max_right _ _) hzlo,
+      lt_of_lt_of_le hzhi (min_le_right _ _)⟩
+  exact (Set.disjoint_left.mp hdisj hz_mid hz_left)
+
+private lemma interval_right_endpoint_le_of_disjoint_right_half
+    {u v f c : ℝ}
+    (huf : u < f) (hfv : f < v) (hfc : f ≤ c)
+    (hdisj : Disjoint (Set.Ioo u v) (Set.Ioo (c - (1 : ℝ) / 2) c)) :
+    v ≤ c - (1 : ℝ) / 2 := by
+  by_contra hnot
+  have hright_lt_v : c - (1 : ℝ) / 2 < v := lt_of_not_ge hnot
+  have hu_lt_v : u < v := lt_trans huf hfv
+  have hu_lt_c : u < c := lt_of_lt_of_le huf hfc
+  have hright_lt_c : c - (1 : ℝ) / 2 < c := by norm_num
+  have hmax_lt_min : max u (c - (1 : ℝ) / 2) < min v c := by
+    exact lt_min (max_lt hu_lt_v hright_lt_v) (max_lt hu_lt_c hright_lt_c)
+  obtain ⟨z, hzlo, hzhi⟩ := exists_between hmax_lt_min
+  have hz_mid : z ∈ Set.Ioo u v := by
+    exact ⟨lt_of_le_of_lt (le_max_left _ _) hzlo,
+      lt_of_lt_of_le hzhi (min_le_left _ _)⟩
+  have hz_right : z ∈ Set.Ioo (c - (1 : ℝ) / 2) c := by
+    exact ⟨lt_of_le_of_lt (le_max_right _ _) hzlo,
+      lt_of_lt_of_le hzhi (min_le_right _ _)⟩
+  exact (Set.disjoint_left.mp hdisj hz_mid hz_right)
+
+/--
+One-dimensional interval-separation step for the chord obstruction arguments.
+
+If a middle open interval `(u, v)` contains a point `f` on the endpoint segment
+`[0, c]`, has length at least `L`, and is disjoint from the two inward open
+half-chords `(0, 1/2)` and `(c - 1/2, c)`, then the endpoint distance is at
+least `1 + L`.
+-/
+lemma lineInterval_length_le_endpoint_distance_of_disjoint_half_chords
+    {c u v f L : ℝ}
+    (hf0 : 0 ≤ f) (hfc : f ≤ c)
+    (huf : u < f) (hfv : f < v)
+    (hL : L ≤ v - u)
+    (hleft : Disjoint (Set.Ioo u v) (Set.Ioo (0 : ℝ) ((1 : ℝ) / 2)))
+    (hright : Disjoint (Set.Ioo u v) (Set.Ioo (c - (1 : ℝ) / 2) c)) :
+    1 + L ≤ c := by
+  have hu : (1 : ℝ) / 2 ≤ u :=
+    interval_left_endpoint_ge_half_of_disjoint_left_half huf hfv hf0 hleft
+  have hv : v ≤ c - (1 : ℝ) / 2 :=
+    interval_right_endpoint_le_of_disjoint_right_half huf hfv hfc hright
+  nlinarith
+
 private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
   rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 

@@ -143,6 +143,9 @@ used for the even wide-strip lower thresholds.
   checked the strict open-square inscribed-disk foot fact and bundled it with
   the short-offset and offset vertical chord packages for the middle-square
   step in the three-square chord obstructions.
+- `SquareFacts.ElementaryObstructions.lineInterval_length_le_endpoint_distance_of_disjoint_half_chords`:
+  checked the abstract one-dimensional interval-separation step used at the end
+  of the small-area and offset chord three-square obstructions.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -437,9 +440,10 @@ used for the even wide-strip lower thresholds.
    checked.  The central and both off-central vertical chord line sections are
    now checked, and the normalized vertical open-square forms of
    Lemmas `lem:short-offset-square-chord` and `lem:offset-square-chord` are
-   packaged, including the strict middle-foot open-square fact; the next chord
-   target is the one-dimensional interval-separation argument inside the
-   three-square chord obstructions.  The
+   packaged, including the strict middle-foot open-square fact and the abstract
+   real-line interval-separation step; the next chord target is extracting the
+   actual line-intersection interval data needed to apply that separation lemma
+   inside the three-square chord obstructions.  The
    diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree
