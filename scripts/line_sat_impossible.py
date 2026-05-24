@@ -3351,6 +3351,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         raise SystemExit("--center-interval-resolution-depth must be nonnegative")
     if args.center_interval_max_nodes <= 0:
         raise SystemExit("--center-interval-max-nodes must be positive")
+    if args.center_interval_period < 0:
+        raise SystemExit("--center-interval-period must be nonnegative")
     if args.initial_rectangle_checks < 0:
         raise SystemExit("--initial-rectangle-checks must be nonnegative")
     if args.rectangle_check_growth_interval < 0:
@@ -3431,6 +3433,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     lazy_distance_squeeze_cuts = 0
     lazy_ordered_chain_cuts = 0
     lazy_center_interval_cuts = 0
+    center_interval_checks = 0
     last_boxes: list[CenterBox] = []
     last_pairwise_violations: list[PairwiseViolation] = []
     last_triple_area_violations: list[TripleAreaViolation] = []
@@ -4008,46 +4011,58 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 + added_ordered_chain
                 + added_rectangle_clauses
             )
-            if (
-                args.center_interval_cuts
-                and not pairwise_violations
+            idle_center_interval = (
+                not pairwise_violations
                 and not triple_area_violations
                 and not distance_squeeze_violations
                 and not ordered_chain_violations
                 and not violations
                 and not truncated
                 and added_simple_clauses == 0
+            )
+            periodic_center_interval = (
+                args.center_interval_period > 0
+                and cegar_iterations % args.center_interval_period == 0
+            )
+            if args.center_interval_cuts and (
+                idle_center_interval or periodic_center_interval
             ):
+                center_interval_key = center_interval_cut_key(last_boxes)
                 center_interval_started = time.monotonic()
-                last_center_interval_check = check_center_interval_feasibility(
-                    last_boxes,
-                    x_lines=x_lines,
-                    y_lines=y_lines,
-                    denominator=denominator,
-                    resolution_depth=args.center_interval_resolution_depth,
-                    max_nodes=args.center_interval_max_nodes,
-                )
+                if center_interval_key in center_interval_cut_keys:
+                    last_center_interval_check = None
+                else:
+                    center_interval_checks += 1
+                    last_center_interval_check = check_center_interval_feasibility(
+                        last_boxes,
+                        x_lines=x_lines,
+                        y_lines=y_lines,
+                        denominator=denominator,
+                        resolution_depth=args.center_interval_resolution_depth,
+                        max_nodes=args.center_interval_max_nodes,
+                    )
                 center_interval_check_seconds += (
                     time.monotonic() - center_interval_started
                 )
-                if args.verbose:
+                if args.verbose and last_center_interval_check is not None:
                     print(
                         "center interval check: "
                         f"{last_center_interval_check.status}, "
                         f"nodes={last_center_interval_check.nodes}"
                     )
-                if last_center_interval_check.status == "infeasible":
-                    key = center_interval_cut_key(last_boxes)
-                    if key not in center_interval_cut_keys:
-                        center_interval_cut_keys.add(key)
-                        added_center_interval = add_center_interval_cut(
-                            solver,
-                            line_vars,
-                            unit_values,
-                            last_boxes,
-                        )
-                        if added_center_interval > 0:
-                            lazy_center_interval_cuts += 1
+                if (
+                    last_center_interval_check is not None
+                    and last_center_interval_check.status == "infeasible"
+                ):
+                    center_interval_cut_keys.add(center_interval_key)
+                    added_center_interval = add_center_interval_cut(
+                        solver,
+                        line_vars,
+                        unit_values,
+                        last_boxes,
+                    )
+                    if added_center_interval > 0:
+                        lazy_center_interval_cuts += 1
             if added_simple_clauses + added_center_interval > 0:
                 continue
             if triple_area_violations:
@@ -4196,6 +4211,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 args.center_interval_resolution_depth
             ),
             "center_interval_max_nodes": args.center_interval_max_nodes,
+            "center_interval_period": args.center_interval_period,
+            "center_interval_checks": center_interval_checks,
             "lazy_center_interval_cuts": lazy_center_interval_cuts,
             "cegar_iterations": cegar_iterations,
             "max_iterations": args.max_iterations,
@@ -4588,6 +4605,15 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=50_000,
         help="branch-and-bound node budget for --center-interval-cuts",
+    )
+    parser.add_argument(
+        "--center-interval-period",
+        type=int,
+        default=0,
+        help=(
+            "if positive, run --center-interval-cuts every N CEGAR iterations "
+            "even when cheaper cuts are also available"
+        ),
     )
     parser.add_argument("--max-rectangle-checks", type=int, default=2_000_000)
     parser.add_argument(
