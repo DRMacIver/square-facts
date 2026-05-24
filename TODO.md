@@ -85,6 +85,15 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.sqDistance_le_rectangle_diagonal`:
   squared-coordinate version of the diagonal upper bound for two points in a
   rectangle, used in the proof of Theorem `thm:three-square-thin`.
+- `SquareFacts.ElementaryObstructions.sqDistance_nonneg`,
+  `SquareFacts.ElementaryObstructions.dotAt_leftEndpoint_eq_sqDistance_sub_middleDot`,
+  `SquareFacts.ElementaryObstructions.dotAt_rightEndpoint_eq_sqDistance_sub_middleDot`,
+  and
+  `SquareFacts.ElementaryObstructions.endpoint_dots_nonneg_of_middleDot_nonpos`:
+  checked the elementary coordinate fact that a right-or-obtuse middle angle
+  makes both endpoint dot products nonnegative, matching the small-area chord
+  proof's "other two angles are acute" step at the non-strict level needed by
+  the endpoint framework.
 - `SquareFacts.ElementaryObstructions.triangleArea_le_rectangle`: formal
   determinant-area version of Lemma `lem:triangle-rectangle` from
   `doc/chapters/nmax_two_obstructions.tex`.
@@ -239,6 +248,11 @@ used for the even wide-strip lower thresholds.
   additionally construct the unit endpoint direction from the two endpoint
   centers and the endpoint distance `ell`, matching the TeX notation
   `c = |AC|`.
+- `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndMiddleDot`
+  and
+  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndMiddleDot`:
+  replace the two endpoint dot-product hypotheses by a single nonpositive
+  middle-angle dot product.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -543,14 +557,16 @@ used for the even wide-strip lower thresholds.
    conclusions, and the explicit line-coordinate foot identity and
    between-endpoints condition are derived from endpoint dot products.  The
    unit endpoint direction is now constructed from the endpoint distance, and
-   strict area bounds are converted into the signed-offset hypotheses through
-   the determinant form of `r = 2*Delta/c`.  The endpoint half-chord parameter
-   intervals,
+   in the right-or-obtuse middle-angle case the endpoint dot products are
+   derived automatically.  Strict area bounds are converted into the
+   signed-offset hypotheses through the determinant form of `r = 2*Delta/c`.
+   The endpoint half-chord parameter intervals,
    parameter-disjointness bridge, abstract real-line interval-separation step,
    composed endpoint-distance framework, and generic endpoint-parameter bridge
    for a transported chord interval containing the foot are also checked; the
    next chord target is the theorem-level triangle/rectangle assembly that
-   supplies the endpoint-distance, area, and endpoint dot-product hypotheses.
+   supplies the endpoint-distance, area, and middle-angle or endpoint
+   dot-product hypotheses.
    The diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree

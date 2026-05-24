@@ -842,13 +842,14 @@ short-offset chord package.  Lean also checks the coordinate transport from
 normalized vertical coordinates to arbitrary line coordinates, constructs the
 unit endpoint direction from the endpoint distance, uses square symmetries to
 remove the ordered local-orientation normalization, and derives the
-line-coordinate foot identity and between-endpoints condition from the endpoint
-dot products.  It also checks the determinant form of the relation
-\(r=2\Delta/c\), converting the strict area bound into the strict signed offset
-bound needed by the open-square model, and checks that the transported unit
-chord can be chosen with a parameter interval containing the perpendicular
-foot.  Hence it checks the endpoint-distance conclusion once the triangle
-setup supplies the endpoint-distance, area, and endpoint dot-product
+line-coordinate foot identity and between-endpoints condition.  In the
+right-or-obtuse middle-angle case it also derives the needed endpoint
+dot-product hypotheses automatically.  It also checks the determinant form of
+the relation \(r=2\Delta/c\), converting the strict area bound into the strict
+signed offset bound needed by the open-square model, and checks that the
+transported unit chord can be chosen with a parameter interval containing the
+perpendicular foot.  Hence it checks the endpoint-distance conclusion once the
+triangle setup supplies the endpoint-distance, area, and middle-angle
 hypotheses.
 
 The three square interiors are disjoint, so these three line intervals have

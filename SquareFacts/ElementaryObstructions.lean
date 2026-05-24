@@ -243,10 +243,36 @@ lemma sqDistance_comm (p q : Point) : sqDistance p q = sqDistance q p := by
   unfold sqDistance
   ring
 
+lemma sqDistance_nonneg (p q : Point) : 0 ≤ sqDistance p q := by
+  unfold sqDistance
+  nlinarith [sq_nonneg (q.1 - p.1), sq_nonneg (q.2 - p.2)]
+
 lemma two_mul_dotAt_eq_sqDistances (p q r : Point) :
     2 * dotAt p q r = sqDistance p q + sqDistance p r - sqDistance q r := by
   unfold dotAt sqDistance
   ring
+
+lemma dotAt_leftEndpoint_eq_sqDistance_sub_middleDot
+    (p m q : Point) :
+    dotAt p m q = sqDistance p m - dotAt m p q := by
+  unfold dotAt sqDistance
+  ring
+
+lemma dotAt_rightEndpoint_eq_sqDistance_sub_middleDot
+    (p m q : Point) :
+    dotAt q m p = sqDistance q m - dotAt m p q := by
+  unfold dotAt sqDistance
+  ring
+
+lemma endpoint_dots_nonneg_of_middleDot_nonpos
+    {p m q : Point}
+    (hmiddle : dotAt m p q ≤ 0) :
+    0 ≤ dotAt p m q ∧ 0 ≤ dotAt q m p := by
+  have hp_nonneg : 0 ≤ sqDistance p m := sqDistance_nonneg p m
+  have hq_nonneg : 0 ≤ sqDistance q m := sqDistance_nonneg q m
+  rw [dotAt_leftEndpoint_eq_sqDistance_sub_middleDot p m q,
+    dotAt_rightEndpoint_eq_sqDistance_sub_middleDot p m q]
+  constructor <;> nlinarith
 
 lemma signedTwiceTriangleArea_sq_eq (p q r : Point) :
     signedTwiceTriangleArea p q r ^ 2 =
@@ -2495,6 +2521,53 @@ lemma endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndTriangleA
     endpointDistance_lower_of_offsetLineChord_fromEndpointDotsAndTriangleArea
       (p := p) (q := q) (m := m) (u := u) (ell := ell)
       hq hu hell hcircleP hcircleQ hcircleM hPM hMQ hleft hright harea
+
+/--
+Short-offset endpoint obstruction when the middle angle is right or obtuse.
+
+The middle nonpositive dot product supplies the two endpoint dot-product
+hypotheses needed by the endpoint-distance framework.
+-/
+lemma endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndMiddleDot
+    {p q m : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hmiddle : dotAt m p q ≤ 0)
+    (harea : triangleArea p q m <
+      ell * ((Real.sqrt 2 - 1) / 4)) :
+    2 ≤ ell := by
+  have hdots := endpoint_dots_nonneg_of_middleDot_nonpos
+    (p := p) (m := m) (q := q) hmiddle
+  exact endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndTriangleArea
+    (p := p) (q := q) (m := m) (ell := ell)
+    hell hdist hcircleP hcircleQ hcircleM hPM hMQ hdots.1 hdots.2 harea
+
+/--
+Offset endpoint obstruction when the middle angle is right or obtuse.
+-/
+lemma endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndMiddleDot
+    {p q m : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hmiddle : dotAt m p q ≤ 0)
+    (harea : triangleArea p q m < ell * ((1 : ℝ) / 4)) :
+    1 + min (1 : ℝ)
+        (Real.sqrt 2 - 2 * |signedLineOffset p m (endpointDirection p q ell)|) ≤ ell := by
+  have hdots := endpoint_dots_nonneg_of_middleDot_nonpos
+    (p := p) (m := m) (q := q) hmiddle
+  exact endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndTriangleArea
+    (p := p) (q := q) (m := m) (ell := ell)
+    hell hdist hcircleP hcircleQ hcircleM hPM hMQ hdots.1 hdots.2 harea
 
 private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
   rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
