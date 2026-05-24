@@ -8072,6 +8072,79 @@ lemma adjacentRightAbove_det_ge_one_of_northwest_axisRight_actualSupport
     hthreshold
 
 /--
+Axis-aligned upper-square subcase of the northwest support calculation.
+
+When the upper outside square has displayed orientation `(1, 0)`, the actual
+projected half-width sum satisfies the northwest threshold disjunction, so any
+unit northwest separator supplied by disjointness already forces the determinant
+bound.
+-/
+lemma adjacentRightAbove_det_ge_one_of_northwest_axisUpper_actualSupport
+    {B C : Point} {cB sB a b : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C 1 0 → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (ha0 : a ≤ 0) (hb0 : 0 ≤ b)
+    (hsep :
+      (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a| + |b|) / 2
+        ≤ a * (C.1 - B.1) + b * (C.2 - B.2)) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  have hthreshold₀ :=
+    axisUpper_actualSupport_threshold_disjunction
+      (α := -a) (β := b) (c := cB) (s := sB)
+      (by linarith) hb0 hcB0 hsB0 hcircleB
+  have habsa : |a| = -a := abs_of_nonpos ha0
+  have habsb : |b| = b := abs_of_nonneg hb0
+  have habsB₂ : |-(a * sB) + b * cB| = -(a * sB) + b * cB := by
+    exact abs_of_nonneg (by
+      have hleft : 0 ≤ -(a * sB) := by
+        have hmul : a * sB ≤ 0 := mul_nonpos_of_nonpos_of_nonneg ha0 hsB0
+        linarith
+      have hright : 0 ≤ b * cB := mul_nonneg hb0 hcB0
+      linarith)
+  have habsB₂' : |cB * b + -(sB * a)| = cB * b + -(sB * a) := by
+    exact abs_of_nonneg (by
+      have hleft : 0 ≤ cB * b := mul_nonneg hcB0 hb0
+      have hright : 0 ≤ -(sB * a) := by
+        have hmul : sB * a ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hsB0 ha0
+        linarith
+      linarith)
+  have hthreshold :
+      (-a) * (((1 : ℝ) + cB + sB) / 2)
+          + b * (((1 : ℝ) + 1 + 0) / 2)
+          - ((|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+              + (|a * 1 + b * 0| + |-(a * 0) + b * 1|) / 2) ≤ 0 ∨
+        ((-a) * (((1 : ℝ) + cB + sB) / 2)
+            + b * (((1 : ℝ) + 1 + 0) / 2)
+            - ((|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+                + (|a * 1 + b * 0| + |-(a * 0) + b * 1|) / 2)) ^ 2
+          ≤
+            4 * (-a) * b *
+              ((((1 : ℝ) + cB + sB) / 2) * (((1 : ℝ) + 1 + 0) / 2) - 1) := by
+    simpa [habsa, habsb, habsB₂, habsB₂', sub_eq_add_neg, add_comm,
+      add_left_comm, add_assoc, mul_comm, mul_left_comm, mul_assoc] using hthreshold₀
+  have hsep' :
+      (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a * 1 + b * 0| + |-(a * 0) + b * 1|) / 2
+        ≤ a * (C.1 - B.1) + b * (C.2 - B.2) := by
+    simpa [habsa, habsb] using hsep
+  exact adjacentRightAbove_det_ge_one_of_northwest_actualSupport_disjunction
+    (B := B) (C := C) (cB := cB) (sB := sB) (cC := 1) (sC := 0)
+    (a := a) (b := b)
+    hcB0 hsB0 (by norm_num) (by norm_num) hcircleB (by norm_num)
+    hB_right hC_above hBsmall hCsmall hBCsmall hdot hunit ha0 hb0 hsep'
+    hthreshold
+
+/--
 Under determinant failure in the sign-normalized compact right/upper branch, any
 separating unit normal supplied by disjointness must point northwest.
 

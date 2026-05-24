@@ -486,6 +486,33 @@ lemma axisRight_actualSupport_threshold_disjunction
       exact axisRight_actualSupport_threshold_sq_of_ge
         hα0 hβ0 hp0 hq0 hcircle hcase' hMpos
 
+/--
+Actual-support northwest threshold when the upper square is axis-aligned.
+
+This is the coordinate-transposed companion to
+`axisRight_actualSupport_threshold_disjunction`: the right square has an
+arbitrary nonnegative displayed orientation `(c, s)`, while the upper square
+contributes axis support `(α + β) / 2`.
+-/
+lemma axisUpper_actualSupport_threshold_disjunction
+    {α β c s : ℝ}
+    (hα0 : 0 ≤ α) (hβ0 : 0 ≤ β)
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    α * ((1 + c + s) / 2) + β
+        - ((|β * s - α * c| + α * s + β * c) / 2
+            + (α + β) / 2) ≤ 0 ∨
+      (α * ((1 + c + s) / 2) + β
+          - ((|β * s - α * c| + α * s + β * c) / 2
+              + (α + β) / 2)) ^ 2
+        ≤ 4 * α * β * (((1 + c + s) / 2) - 1) := by
+  have h :=
+    axisRight_actualSupport_threshold_disjunction
+      (α := β) (β := α) (p := s) (q := c)
+      hβ0 hα0 hs0 hc0 (by nlinarith [hcircle])
+  simpa [abs_sub_comm, add_comm, add_left_comm, add_assoc, mul_comm,
+    mul_left_comm, mul_assoc] using h
+
 end ElementaryObstructions
 
 end SquareFacts

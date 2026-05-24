@@ -468,6 +468,7 @@ SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshol
 SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_quadratic_threshold
 SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_disjunction
 SquareFacts.ElementaryObstructions.axisRight_actualSupport_threshold_disjunction
+SquareFacts.ElementaryObstructions.axisUpper_actualSupport_threshold_disjunction
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_negSecondAxis_self
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_negSecondAxis_other
 SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_not_southeast_of_det_lt_one
@@ -480,6 +481,7 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_qu
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_disjunction
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_actualSupport_disjunction
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_axisRight_actualSupport
+SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_axisUpper_actualSupport
 SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_northwest_of_det_lt_one
 SquareFacts.ElementaryObstructions.exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep
@@ -812,8 +814,9 @@ reuse.
    This is also specialized to the actual projected half-width sum of the two
    outside squares, removing the abstract support parameter from the next
    proof obligation.  Lean now proves this actual-support disjunction in the
-   subcase where the right outside square is axis-aligned, and packages the
-   corresponding point-level determinant theorem.  The
+   subcases where either the right outside square or the upper outside square is
+   axis-aligned, and packages the corresponding point-level determinant
+   theorems.  The
    finite-axis results use this to discharge the natural subcase where either outside
    square's southeast-oriented displayed second normal supplies the separator: in
    that case the determinant is already at least `1`.  The missing direction
