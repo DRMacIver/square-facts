@@ -1152,6 +1152,48 @@ lemma lineInterval_length_le_endpoint_distance_of_disjoint_half_chords
     interval_right_endpoint_le_of_disjoint_right_half huf hfv hfc hright
   nlinarith
 
+/--
+Composed one-dimensional chord framework for the three-square obstruction
+arguments.
+
+If the endpoint squares contribute the two inward open half-chords on a unit
+line from `p` to `q`, and a middle square contributes an open interval
+`(a,b)` on the same line containing a point `f` between the endpoints, then
+pairwise square disjointness and the line-interval length lower bound force
+the endpoint parameter `ell` to be at least `1 + L`.
+-/
+lemma endpointDistance_lower_of_middleLineInterval
+    {p q m u : Point} {ell a b f L cP sP cQ sQ cM sM : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hmid : ∀ {t : ℝ}, t ∈ Set.Ioo a b →
+      ((p.1 + t * u.1, p.2 + t * u.2) : Point) ∈ openUnitSquare m cM sM)
+    (hf0 : 0 ≤ f) (hfell : f ≤ ell)
+    (haf : a < f) (hfb : f < b)
+    (hL : L ≤ b - a) :
+    1 + L ≤ ell := by
+  let γ : ℝ → Point := fun t => ((p.1 + t * u.1, p.2 + t * u.2) : Point)
+  have hleft :
+      Disjoint (Set.Ioo a b) (Set.Ioo (0 : ℝ) ((1 : ℝ) / 2)) := by
+    exact lineParameterIntervals_disjoint_of_disjoint_openUnitSquares
+      (γ := γ) (I := Set.Ioo a b) (J := Set.Ioo (0 : ℝ) ((1 : ℝ) / 2))
+      hPM.symm
+      (by intro t ht; exact hmid ht)
+      (by intro t ht; exact centerLine_leftHalfChord_mem_openUnitSquare hcircleP hu ht)
+  have hright :
+      Disjoint (Set.Ioo a b) (Set.Ioo (ell - (1 : ℝ) / 2) ell) := by
+    exact lineParameterIntervals_disjoint_of_disjoint_openUnitSquares
+      (γ := γ) (I := Set.Ioo a b) (J := Set.Ioo (ell - (1 : ℝ) / 2) ell)
+      hMQ
+      (by intro t ht; exact hmid ht)
+      (by intro t ht; exact centerLine_rightHalfChord_mem_openUnitSquare hq hcircleQ hu ht)
+  exact lineInterval_length_le_endpoint_distance_of_disjoint_half_chords
+    hf0 hfell haf hfb hL hleft hright
+
 private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
   rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 

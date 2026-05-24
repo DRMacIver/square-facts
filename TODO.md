@@ -152,6 +152,11 @@ used for the even wide-strip lower thresholds.
   checked the set-theoretic bridge from disjoint open squares to disjoint
   parameter intervals on a common line, plus the two endpoint half-chord
   parameter intervals.
+- `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_middleLineInterval`:
+  composed the endpoint half-chord parameter intervals, square-disjointness
+  bridge, and real-line interval-separation lemma into the endpoint-distance
+  lower bound used by the small-area and offset chord three-square
+  obstructions, assuming the middle line interval has already been extracted.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -448,10 +453,10 @@ used for the even wide-strip lower thresholds.
    Lemmas `lem:short-offset-square-chord` and `lem:offset-square-chord` are
    packaged, including the strict middle-foot open-square fact and the abstract
    real-line interval-separation step.  The endpoint half-chord parameter
-   intervals and parameter-disjointness bridge are also checked; the next chord
-   target is the coordinate-normalization/application step that feeds the
-   middle-square chord interval into this one-dimensional framework.  The
-   diagonal chain, side-midpoint three-center seed, alternating `45`-degree
+   intervals, parameter-disjointness bridge, and composed endpoint-distance
+   framework are also checked; the next chord target is extracting and
+   transporting the middle-square chord interval by coordinate normalization.
+   The diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree
    layered-square table, displayed rational-offset layered-row finite examples,
