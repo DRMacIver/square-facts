@@ -3106,6 +3106,74 @@ theorem wideStripEven_openUnitSquares_construction
     omega
 
 /--
+Algebraic summation step in the upper-bound half of
+Corollary `cor:exact-wide-sheared-strip-bands`, for an even number of gaps.
+
+If each disjoint adjacent pair of gaps has total at least `2 * d + c`, then
+the whole block of `2 * r` gaps has span at least `2 * r * d + r * c`.
+-/
+theorem wideStripOddGapSumLower
+    (r : ℕ) {d c : ℝ} (g : ℕ → ℝ)
+    (hpair : ∀ i < r, 2 * d + c ≤ g (2 * i) + g (2 * i + 1)) :
+    ((2 * r : ℕ) : ℝ) * d + (r : ℝ) * c ≤
+      Finset.sum (Finset.range (2 * r)) g := by
+  induction r with
+  | zero =>
+      simp
+  | succ r ih =>
+      have hpair_init :
+          ∀ i < r, 2 * d + c ≤ g (2 * i) + g (2 * i + 1) := by
+        intro i hi
+        exact hpair i (Nat.lt_trans hi (Nat.lt_succ_self r))
+      have hinit := ih hpair_init
+      have hlast : 2 * d + c ≤ g (2 * r) + g (2 * r + 1) := by
+        exact hpair r (Nat.lt_succ_self r)
+      have hsum :
+          Finset.sum (Finset.range (2 * (r + 1))) g =
+            Finset.sum (Finset.range (2 * r)) g + g (2 * r) + g (2 * r + 1) := by
+        have htwo : 2 * (r + 1) = 2 * r + 2 := by omega
+        rw [htwo, Finset.sum_range_succ, Finset.sum_range_succ]
+      calc
+        ((2 * (r + 1) : ℕ) : ℝ) * d + ((r + 1 : ℕ) : ℝ) * c =
+            (((2 * r : ℕ) : ℝ) * d + (r : ℝ) * c) + (2 * d + c) := by
+          norm_num
+          ring
+        _ ≤ Finset.sum (Finset.range (2 * r)) g +
+            (g (2 * r) + g (2 * r + 1)) := by
+          nlinarith
+        _ = Finset.sum (Finset.range (2 * (r + 1))) g := by
+          rw [hsum]
+          ring
+
+/--
+Algebraic summation step in the upper-bound half of
+Corollary `cor:exact-wide-sheared-strip-bands`, for an odd number of gaps.
+
+It applies the paired bound to the first `2 * r` gaps and uses one extra
+single-gap lower bound for the final gap.
+-/
+theorem wideStripEvenGapSumLower
+    (r : ℕ) {d c : ℝ} (g : ℕ → ℝ)
+    (hlast : d ≤ g (2 * r))
+    (hpair : ∀ i < r, 2 * d + c ≤ g (2 * i) + g (2 * i + 1)) :
+    ((2 * r + 1 : ℕ) : ℝ) * d + (r : ℝ) * c ≤
+      Finset.sum (Finset.range (2 * r + 1)) g := by
+  have hpaired := wideStripOddGapSumLower r g hpair
+  have hsum :
+      Finset.sum (Finset.range (2 * r + 1)) g =
+        Finset.sum (Finset.range (2 * r)) g + g (2 * r) := by
+    rw [Finset.sum_range_succ]
+  calc
+    ((2 * r + 1 : ℕ) : ℝ) * d + (r : ℝ) * c =
+        (((2 * r : ℕ) : ℝ) * d + (r : ℝ) * c) + d := by
+      norm_num
+      ring
+    _ ≤ Finset.sum (Finset.range (2 * r)) g + g (2 * r) := by
+      nlinarith
+    _ = Finset.sum (Finset.range (2 * r + 1)) g := by
+      rw [hsum]
+
+/--
 Formal version of Corollary `prop:four-square-sheared-grid`.
 
 For `0 < h ≤ 1`, the `2 × 2` rectangular sheared grid fits in any rectangle

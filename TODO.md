@@ -250,6 +250,12 @@ used for the even wide-strip lower thresholds.
   checked the even construction half of
   Corollary `cor:exact-wide-sheared-strip-bands`: for width `w` and height at
   least `r/w + sqrt(1 - w^2)`, it gives `2*r + 2` centers.
+- `SquareFacts.LatticeConstructions.wideStripOddGapSumLower` and
+  `SquareFacts.LatticeConstructions.wideStripEvenGapSumLower`: checked the
+  paired-gap summation in the upper-bound half of
+  Corollary `cor:exact-wide-sheared-strip-bands`, converting disjoint adjacent
+  pair lower bounds, plus the final single gap in the even-threshold case, into
+  the displayed threshold span.
 - `SquareFacts.LatticeConstructions.fourSquareShearedGrid_openUnitSquares_construction`:
   checked Corollary `prop:four-square-sheared-grid` as the `2 x 2`
   rectangular sheared-grid specialization, including enlargement to any
@@ -298,10 +304,11 @@ used for the even wide-strip lower thresholds.
    the parameterized rational-offset count/disjointness certificate, rectangular
    sheared grid, four- and six-square sheared-grid lower corollaries, general
    two-column odd-chain construction, the side-interchanged even wide-strip
-   construction, five-square corner-centre construction, and tiled
+   construction, the exact wide-strip paired-gap upper summation,
+   five-square corner-centre construction, and tiled
    corner-centre construction are now checked.  The exact sheared-strip band
-   upper/counting corollaries and the rational-offset endpoint span calculation
-   remain natural next construction targets.
+   geometric/counting corollaries and the rational-offset endpoint span
+   calculation remain natural next construction targets.
 
 ## Computational Atlas Tasks
 
