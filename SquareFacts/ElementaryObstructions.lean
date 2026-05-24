@@ -5391,6 +5391,68 @@ lemma rightUpper_det_lt_one_forces_capacity
   nlinarith
 
 /--
+Point-level right/upper determinant-failure positivity step.
+-/
+lemma adjacentRightAbove_det_lt_one_forces_positive_cross
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hdet : B.1 * C.2 - B.2 * C.1 < 1) :
+    0 < B.2 ∧ 0 < C.1 := by
+  have hx : 1 ≤ B.1 :=
+    center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hv : 1 ≤ C.2 :=
+    center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_above
+  have hdotcoord : 0 ≤ B.1 * C.1 + B.2 * C.2 := by
+    simpa [dotAt] using hdot
+  exact rightUpper_det_lt_one_forces_positive_cross
+    (x := B.1) (y := B.2) (u := C.1) (v := C.2)
+    hx hv hdotcoord hdet
+
+/--
+Point-level right/upper determinant-failure capacity step.
+
+In the actual adjacent-side hypotheses, determinant failure forces the same
+strict disk-capacity inequality for the right coordinate of `B` and the upper
+coordinate of `C`.
+-/
+lemma adjacentRightAbove_det_lt_one_forces_capacity
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hdet : B.1 * C.2 - B.2 * C.1 < 1) :
+    (B.1 * C.2 - 1) ^ 2 < (2 - B.1 ^ 2) * (2 - C.2 ^ 2) := by
+  have hx : 1 ≤ B.1 :=
+    center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hv : 1 ≤ C.2 :=
+    center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_above
+  have hBcoord : B.1 ^ 2 + B.2 ^ 2 < 2 := by
+    simpa [sqDistance] using hBsmall
+  have hCcoord : C.1 ^ 2 + C.2 ^ 2 < 2 := by
+    simpa [sqDistance] using hCsmall
+  have hdotcoord : 0 ≤ B.1 * C.1 + B.2 * C.2 := by
+    simpa [dotAt] using hdot
+  exact rightUpper_det_lt_one_forces_capacity
+    (x := B.1) (y := B.2) (u := C.1) (v := C.2)
+    hx hv hBcoord hCcoord hdotcoord hdet
+
+/--
 Axis-aligned extremal corner calculation used by the restored center-area
 argument.
 
