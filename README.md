@@ -394,6 +394,8 @@ The elementary estimates from `doc/chapters/nmax_two_obstructions.tex` are now
 partly checked in coordinate form:
 
 ```lean
+SquareFacts.RotatedSquare.mem_openUnitSquare_of_sqDistance_lt_quarter
+SquareFacts.RotatedSquare.centerLine_mem_openUnitSquare
 SquareFacts.ElementaryObstructions.center_sq_distance_ge_one_of_disjoint_openUnitSquare
 SquareFacts.ElementaryObstructions.sqDistance_le_rectangle_diagonal
 SquareFacts.ElementaryObstructions.triangleArea_le_rectangle
@@ -524,7 +526,8 @@ reuse.
    simplification, including scalar height-numerator bounds, translated
    coordinate formulas, the width-side interval bound, conditional
    endpoint-controlled rectangle containment, and the corresponding unsheared
-   endpoint-controlled construction theorem.  The full chord-geometry
+   endpoint-controlled construction theorem.  Apart from the checked
+   inscribed-disk/center-line chord support lemmas, the full chord-geometry
    statements, the exact four-square and wide sheared-strip band
    geometric/counting corollaries, the rational-offset unconditional/general
    height/full bounding-box span calculation, and the quoted center-area lemma

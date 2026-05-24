@@ -27,9 +27,11 @@ explicit determinant-area form.  The proof of Theorem
 input, with that input represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
 `thm:area-diameter-three-square` and Theorem
-`thm:three-square-area-diagonal`.  The scalar inequalities used inside the
-short-offset and offset square chord lemmas are checked; the chord-geometry
-statements themselves are not yet formalized.  Lean also checks Lemma
+`thm:three-square-area-diagonal`.  The inscribed-disk and center-line
+half-chord support lemmas used in the chord arguments are checked, as are the
+scalar inequalities used inside the short-offset and offset square chord
+lemmas; the offset line-section chord statements themselves are not yet
+formalized.  Lean also checks Lemma
 `lem:wide-strip-obtuse-triple` in coordinate form and the upper-bound reduction
 in Theorem `thm:wide-three-square-sheared-threshold`, again with
 `lem:center-area` represented as an explicit hypothesis.  The `r = 1`
@@ -68,8 +70,11 @@ used for the even wide-strip lower thresholds.
   first-quadrant score lower bound.
 - `SquareFacts.RotatedSquare`: open rotated-square measurability, translation to
   centered score measure, four-quadrant decomposition, symmetry/reflection
-  transport, open-square translation invariance for disjointness, and
-  arbitrary-orientation normalization.
+  transport, open-square translation invariance for disjointness,
+  arbitrary-orientation normalization, and the
+  `mem_openUnitSquare_of_sqDistance_lt_quarter` /
+  `centerLine_mem_openUnitSquare` inscribed-disk and center-line chord support
+  lemmas.
 - `SquareFacts.CenterBound.card_le_of_rotated_unit_square_centers`: final
   cardinality bound for finite families of pairwise-disjoint rotated-square
   interiors.
@@ -386,8 +391,8 @@ used for the even wide-strip lower thresholds.
    and diagonal-sensitive obstructions, plus the upper-bound half of the
    wide-strip sheared threshold, are already checked conditionally on that
    input.  The `r = 1` construction half of the wide-strip threshold is also
-   checked.  The next chord target is to encode line sections of a rotated
-   square and connect them to the checked scalar chord inequalities.  The
+   checked.  The next chord target is to encode offset line sections of a
+   rotated square and connect them to the checked scalar chord inequalities.  The
    diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree
