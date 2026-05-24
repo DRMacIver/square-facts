@@ -484,6 +484,10 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_ax
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_axisUpper_actualSupport
 SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_northwest_of_det_lt_one
 SquareFacts.ElementaryObstructions.exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
+SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_axisRight_disjoint
+SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_axisRight_disjoint
+SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_axisUpper_disjoint
+SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_axisUpper_disjoint
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep
@@ -820,7 +824,10 @@ reuse.
    proof obligation.  Lean now proves this actual-support disjunction in the
    subcases where either the right outside square or the upper outside square is
    axis-aligned, and packages the corresponding point-level determinant
-   theorems.  The
+   theorems.  Combining this with the northwest-separator theorem, Lean now
+   discharges the full compact right/upper adjacent subcase from mutual
+   disjointness whenever either outside square is axis-aligned, including the
+   corresponding triangle-area lower-bound forms.  The
    finite-axis results use this to discharge the natural subcase where either outside
    square's southeast-oriented displayed second normal supplies the separator: in
    that case the determinant is already at least `1`.  The missing direction

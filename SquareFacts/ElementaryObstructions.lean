@@ -8234,6 +8234,144 @@ theorem exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
       hBsmall hCsmall hBCsmall hdot hdet hunit hsep⟩
 
 /--
+Axis-aligned right-square adjacent branch from actual disjointness.
+
+The earlier axis-right northwest support theorem assumed a supplied northwest
+separator.  In the compact determinant-failure branch, disjointness supplies a
+unit separator and the preceding quadrant argument forces it to be northwest,
+so the explicit separator hypothesis can be discharged here.
+-/
+lemma adjacentRightAbove_det_ge_one_of_axisRight_disjoint
+    {B C : Point} {cC sC : ℝ}
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B 1 0 → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hBC : Disjoint (openUnitSquare B 1 0) (openUnitSquare C cC sC)) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  by_contra hnot
+  have hdet : B.1 * C.2 - B.2 * C.1 < 1 := lt_of_not_ge hnot
+  obtain ⟨a, b, hunit, hsep, ha_neg, hb_pos⟩ :=
+    exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
+      (B := B) (C := C) (cB := 1) (sB := 0) (cC := cC) (sC := sC)
+      (by norm_num) (by norm_num) hcC0 hsC0 (by norm_num) hcircleC
+      hB_right hC_above hBsmall hCsmall hBCsmall hdot hBC hdet
+  have hsep_axis :
+      (|a| + |b|) / 2
+          + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2
+        ≤ a * (C.1 - B.1) + b * (C.2 - B.2) := by
+    simpa using hsep
+  have hdet_ge :
+      1 ≤ B.1 * C.2 - B.2 * C.1 :=
+    adjacentRightAbove_det_ge_one_of_northwest_axisRight_actualSupport
+      hcC0 hsC0 hcircleC hB_right hC_above hBsmall hCsmall hBCsmall hdot
+      hunit (le_of_lt ha_neg) (le_of_lt hb_pos) hsep_axis
+  linarith
+
+/--
+Triangle-area form of
+`adjacentRightAbove_det_ge_one_of_axisRight_disjoint`.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_axisRight_disjoint
+    {B C : Point} {cC sC : ℝ}
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B 1 0 → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hBC : Disjoint (openUnitSquare B 1 0) (openUnitSquare C cC sC)) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hdet :
+      1 ≤ B.1 * C.2 - B.2 * C.1 :=
+    adjacentRightAbove_det_ge_one_of_axisRight_disjoint
+      hcC0 hsC0 hcircleC hB_right hC_above hBsmall hCsmall hBCsmall
+      hnonobtuse.1 hBC
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  have hdet_nonneg : 0 ≤ B.1 * C.2 - B.2 * C.1 := by linarith
+  norm_num
+  rw [abs_of_nonneg hdet_nonneg]
+  linarith
+
+/--
+Axis-aligned upper-square adjacent branch from actual disjointness.
+
+This is the upper-square analogue of
+`adjacentRightAbove_det_ge_one_of_axisRight_disjoint`.
+-/
+lemma adjacentRightAbove_det_ge_one_of_axisUpper_disjoint
+    {B C : Point} {cB sB : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C 1 0 → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C 1 0)) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  by_contra hnot
+  have hdet : B.1 * C.2 - B.2 * C.1 < 1 := lt_of_not_ge hnot
+  obtain ⟨a, b, hunit, hsep, ha_neg, hb_pos⟩ :=
+    exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
+      (B := B) (C := C) (cB := cB) (sB := sB) (cC := 1) (sC := 0)
+      hcB0 hsB0 (by norm_num) (by norm_num) hcircleB (by norm_num)
+      hB_right hC_above hBsmall hCsmall hBCsmall hdot hBC hdet
+  have hsep_axis :
+      (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a| + |b|) / 2
+        ≤ a * (C.1 - B.1) + b * (C.2 - B.2) := by
+    simpa [add_comm, add_left_comm, add_assoc] using hsep
+  have hdet_ge :
+      1 ≤ B.1 * C.2 - B.2 * C.1 :=
+    adjacentRightAbove_det_ge_one_of_northwest_axisUpper_actualSupport
+      hcB0 hsB0 hcircleB hB_right hC_above hBsmall hCsmall hBCsmall hdot
+      hunit (le_of_lt ha_neg) (le_of_lt hb_pos) hsep_axis
+  linarith
+
+/--
+Triangle-area form of
+`adjacentRightAbove_det_ge_one_of_axisUpper_disjoint`.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_axisUpper_disjoint
+    {B C : Point} {cB sB : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C 1 0 → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C 1 0)) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hdet :
+      1 ≤ B.1 * C.2 - B.2 * C.1 :=
+    adjacentRightAbove_det_ge_one_of_axisUpper_disjoint
+      hcB0 hsB0 hcircleB hB_right hC_above hBsmall hCsmall hBCsmall
+      hnonobtuse.1 hBC
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  have hdet_nonneg : 0 ≤ B.1 * C.2 - B.2 * C.1 := by linarith
+  norm_num
+  rw [abs_of_nonneg hdet_nonneg]
+  linarith
+
+/--
 In the compact right/upper branch, a natural separating-axis inequality along
 the right square's southeast-pointing displayed normal already forces the
 signed determinant to be at least `1`.

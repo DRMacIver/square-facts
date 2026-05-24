@@ -516,7 +516,11 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_disjunction`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_actualSupport_disjunction`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_axisRight_actualSupport`,
-  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_axisUpper_actualSupport`:
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_axisUpper_actualSupport`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_axisRight_disjoint`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_axisRight_disjoint`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_axisUpper_disjoint`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_axisUpper_disjoint`:
   split out and apply a reusable northwest endpoint criterion.  In the compact
   right/upper branch, once a northwest unit direction sees the up-left
   displacement at least as far as it sees the corner vector `(-1, 1)`, the
@@ -538,6 +542,10 @@ used for the even wide-strip lower thresholds.
   is now proved in the subcases where either the right outside square or the
   upper outside square is axis-aligned, and these are packaged as point-level
   determinant theorems for the corresponding right/upper adjacent subcases.
+  Combining those support packages with the disjointness-supplied northwest
+  separator theorem removes the explicit separator hypothesis in the
+  one-axis-aligned subcases: mutual disjointness of the two outside squares now
+  gives both the determinant and triangle-area lower bounds directly.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep`,
