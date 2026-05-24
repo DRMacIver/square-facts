@@ -341,6 +341,151 @@ lemma cornerSupport_det_ge_one_of_weighted_threshold_disjunction
   · exact cornerSupport_det_ge_one_of_weighted_quadratic_threshold
       hα0 hβ0 hunit hH hK hX hY hsep hthreshold_sq hdisk
 
+private lemma axisSupport_q_mul_one_add_sub_sq_le
+    {p q : ℝ} (_hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
+    (hcircle : p ^ 2 + q ^ 2 = 1) :
+    q * (1 + p - q) ^ 2 ≤ 8 * p * (p + q - 1) := by
+  nlinarith [sq_nonneg (p + q - 1), sq_nonneg (p - q), sq_nonneg (p - 1),
+    sq_nonneg (q - 1), hq0]
+
+private lemma axisSupport_q_mul_one_add_sub_le
+    {p q : ℝ} (_hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
+    (hcircle : p ^ 2 + q ^ 2 = 1) :
+    q * (1 + p - q) ≤ 4 * (p + q - 1) := by
+  nlinarith [sq_nonneg (p + q - 1), sq_nonneg (p - q), sq_nonneg (p - 1),
+    sq_nonneg (q - 1), hq0]
+
+private lemma axisRight_actualSupport_threshold_sq_of_le
+    {α β p q : ℝ}
+    (hα0 : 0 ≤ α) (hβ0 : 0 ≤ β)
+    (hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
+    (hcircle : p ^ 2 + q ^ 2 = 1)
+    (hcase : α * p ≤ β * q)
+    (hMpos :
+      0 <
+        α + β * ((1 + p + q) / 2)
+          - ((α + β) / 2
+              + (β * q - α * p + α * q + β * p) / 2)) :
+      (α + β * ((1 + p + q) / 2)
+          - ((α + β) / 2
+              + (β * q - α * p + α * q + β * p) / 2)) ^ 2
+        ≤ 4 * α * β * (((1 + p + q) / 2) - 1) := by
+  let L : ℝ := (1 + p - q) ^ 2
+  have hpure : q * L ≤ 8 * p * (p + q - 1) := by
+    simpa [L] using axisSupport_q_mul_one_add_sub_sq_le hp0 hq0 hcircle
+  by_cases hp_eq : p = 0
+  · subst p
+    have hq_one : q = 1 := by nlinarith [sq_nonneg (q - 1)]
+    subst q
+    nlinarith
+  · have hp_pos : 0 < p := lt_of_le_of_ne hp0 (Ne.symm hp_eq)
+    have hL_nonneg : 0 ≤ L := by dsimp [L]; positivity
+    have hα_L_nonneg : 0 ≤ α * L := mul_nonneg hα0 hL_nonneg
+    have hsign_mul : α * p * (α * L) ≤ β * q * (α * L) :=
+      mul_le_mul_of_nonneg_right hcase hα_L_nonneg
+    have hαβ_nonneg : 0 ≤ α * β := mul_nonneg hα0 hβ0
+    have hpure_mul : α * β * (q * L) ≤ α * β * (8 * p * (p + q - 1)) :=
+      mul_le_mul_of_nonneg_left hpure hαβ_nonneg
+    have hmul :
+        p * (α ^ 2 * L) ≤ p * (8 * α * β * (p + q - 1)) := by
+      nlinarith
+    have hmain : α ^ 2 * L ≤ 8 * α * β * (p + q - 1) :=
+      le_of_mul_le_mul_left hmul hp_pos
+    dsimp [L] at hmain
+    nlinarith
+
+private lemma axisRight_actualSupport_threshold_sq_of_ge
+    {α β p q : ℝ}
+    (hα0 : 0 ≤ α) (hβ0 : 0 ≤ β)
+    (hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
+    (hcircle : p ^ 2 + q ^ 2 = 1)
+    (hcase : β * q ≤ α * p)
+    (hMpos :
+      0 <
+        α + β * ((1 + p + q) / 2)
+          - ((α + β) / 2
+              + (α * p - β * q + α * q + β * p) / 2)) :
+      (α + β * ((1 + p + q) / 2)
+          - ((α + β) / 2
+              + (α * p - β * q + α * q + β * p) / 2)) ^ 2
+        ≤ 4 * α * β * (((1 + p + q) / 2) - 1) := by
+  have hP_nonneg : 0 ≤ p + q - 1 := by
+    nlinarith [sq_nonneg (p + q - 1), mul_nonneg hp0 hq0]
+  have hpure_linear :
+      q * (1 + p - q) ≤ 4 * (p + q - 1) :=
+    axisSupport_q_mul_one_add_sub_le hp0 hq0 hcircle
+  let L : ℝ := α * (1 - p - q) + 2 * β * q
+  have hLpos : 0 < L := by
+    dsimp [L]
+    nlinarith [hMpos]
+  have hL_nonneg : 0 ≤ L := le_of_lt hLpos
+  have hL_le_β : L ≤ 2 * β * q := by
+    dsimp [L]
+    nlinarith [mul_nonneg hα0 hP_nonneg]
+  have hL_le_α : L ≤ α * (1 + p - q) := by
+    dsimp [L]
+    nlinarith [hcase]
+  have hβupper_nonneg : 0 ≤ 2 * β * q := by positivity
+  have hL_sq_le :
+      L ^ 2 ≤ (2 * β * q) * (α * (1 + p - q)) := by
+    have hmul := mul_le_mul hL_le_β hL_le_α hL_nonneg hβupper_nonneg
+    nlinarith
+  have hlinear_mul :
+      2 * α * β * (q * (1 + p - q)) ≤
+        2 * α * β * (4 * (p + q - 1)) := by
+    have hcoef_nonneg : 0 ≤ 2 * α * β := by positivity
+    exact mul_le_mul_of_nonneg_left hpure_linear hcoef_nonneg
+  have hmain : L ^ 2 ≤ 8 * α * β * (p + q - 1) := by
+    nlinarith
+  dsimp [L] at hmain
+  nlinarith
+
+/--
+Actual-support northwest threshold when the right square is axis-aligned.
+
+This proves the remaining support disjunction in the subcase `H = 1`: the
+right square contributes axis support `(α + β) / 2`, while the upper square has
+an arbitrary nonnegative displayed orientation `(p, q)`.
+-/
+lemma axisRight_actualSupport_threshold_disjunction
+    {α β p q : ℝ}
+    (hα0 : 0 ≤ α) (hβ0 : 0 ≤ β)
+    (hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
+    (hcircle : p ^ 2 + q ^ 2 = 1) :
+    α + β * ((1 + p + q) / 2)
+        - ((α + β) / 2
+            + (|β * q - α * p| + α * q + β * p) / 2) ≤ 0 ∨
+      (α + β * ((1 + p + q) / 2)
+          - ((α + β) / 2
+              + (|β * q - α * p| + α * q + β * p) / 2)) ^ 2
+        ≤ 4 * α * β * (((1 + p + q) / 2) - 1) := by
+  by_cases hthreshold_nonpos :
+      α + β * ((1 + p + q) / 2)
+        - ((α + β) / 2
+            + (|β * q - α * p| + α * q + β * p) / 2) ≤ 0
+  · exact Or.inl hthreshold_nonpos
+  · have hMpos :
+        0 <
+          α + β * ((1 + p + q) / 2)
+            - ((α + β) / 2
+                + (|β * q - α * p| + α * q + β * p) / 2) :=
+      lt_of_not_ge hthreshold_nonpos
+    refine Or.inr ?_
+    by_cases hcase : α * p ≤ β * q
+    · have habs : |β * q - α * p| = β * q - α * p :=
+        abs_of_nonneg (by linarith)
+      rw [habs] at hMpos ⊢
+      exact axisRight_actualSupport_threshold_sq_of_le
+        hα0 hβ0 hp0 hq0 hcircle hcase hMpos
+    · have hcase' : β * q ≤ α * p := le_of_not_ge hcase
+      have habs : |β * q - α * p| = α * p - β * q :=
+        calc
+          |β * q - α * p| = -(β * q - α * p) := abs_of_nonpos (by nlinarith)
+          _ = α * p - β * q := by ring
+      rw [habs] at hMpos ⊢
+      exact axisRight_actualSupport_threshold_sq_of_ge
+        hα0 hβ0 hp0 hq0 hcircle hcase' hMpos
+
 end ElementaryObstructions
 
 end SquareFacts

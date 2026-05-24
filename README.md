@@ -467,6 +467,7 @@ SquareFacts.ElementaryObstructions.weighted_unit_sum_cornerSupport_det_ge_one
 SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_nonpos
 SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_quadratic_threshold
 SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_disjunction
+SquareFacts.ElementaryObstructions.axisRight_actualSupport_threshold_disjunction
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_negSecondAxis_self
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_negSecondAxis_other
 SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_not_southeast_of_det_lt_one
@@ -478,6 +479,7 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_th
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_disjunction
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_actualSupport_disjunction
+SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_axisRight_actualSupport
 SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_northwest_of_det_lt_one
 SquareFacts.ElementaryObstructions.exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep
@@ -809,7 +811,9 @@ reuse.
    disjunction between this negative branch and the squared quadratic threshold.
    This is also specialized to the actual projected half-width sum of the two
    outside squares, removing the abstract support parameter from the next
-   proof obligation.  The
+   proof obligation.  Lean now proves this actual-support disjunction in the
+   subcase where the right outside square is axis-aligned, and packages the
+   corresponding point-level determinant theorem.  The
    finite-axis results use this to discharge the natural subcase where either outside
    square's southeast-oriented displayed second normal supplies the separator: in
    that case the determinant is already at least `1`.  The missing direction

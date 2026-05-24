@@ -499,12 +499,14 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_nonpos`,
   `SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_quadratic_threshold`,
   `SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_disjunction`,
+  `SquareFacts.ElementaryObstructions.axisRight_actualSupport_threshold_disjunction`,
   and
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_weighted_unit_sum`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_nonpos`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_disjunction`,
-  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_actualSupport_disjunction`:
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_actualSupport_disjunction`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_axisRight_actualSupport`:
   split out and apply a reusable northwest endpoint criterion.  In the compact
   right/upper branch, once a northwest unit direction sees the up-left
   displacement at least as far as it sees the corner vector `(-1, 1)`, the
@@ -522,7 +524,10 @@ used for the even wide-strip lower thresholds.
   now packaged both as a reusable scalar lemma and at point level for the
   right/upper branch.  The point-level package has also been specialized to
   the actual projected half-width sum, so the remaining support calculation no
-  longer has an extra abstract `S` parameter.
+  longer has an extra abstract `S` parameter.  The actual-support disjunction
+  is now proved in the subcase where the right outside square is axis-aligned,
+  and this is packaged as a point-level determinant theorem for that
+  right/upper adjacent subcase.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep`,
