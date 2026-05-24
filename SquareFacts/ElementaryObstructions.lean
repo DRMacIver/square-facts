@@ -4469,6 +4469,79 @@ theorem centerArea_metricBranch_of_sqDistance_ge_two
         hABge hACge hBClarge hnonobtuse
 
 /--
+Axis-aligned extremal corner calculation used by the restored center-area
+argument.
+
+After reducing to the case where one outside square is on the right of the
+central square and the other is above it, this is the horizontal-separation
+case for the two outside axis-aligned unit squares.  The side bounds
+`x ^ 2 + y ^ 2 < 2` and `u ^ 2 + v ^ 2 < 2` are the reduced
+all-center-distances-`< sqrt 2` branch.
+-/
+lemma axisAlignedCorner_det_ge_one_of_horizontal_gap
+    {x y u v : ℝ}
+    (hx : 1 ≤ x) (hv : 1 ≤ v)
+    (hB : x ^ 2 + y ^ 2 < 2)
+    (_hC : u ^ 2 + v ^ 2 < 2)
+    (hdot : 0 ≤ x * u + y * v)
+    (hgap : 1 ≤ x - u) :
+    1 ≤ x * v - y * u := by
+  have hx0 : 0 ≤ x := by linarith
+  have hv0 : 0 ≤ v := by linarith
+  have hvpos : 0 < v := by linarith
+  have hxv_ge : x ≤ x * v := by
+    nlinarith [mul_le_mul_of_nonneg_left hv hx0]
+  by_cases hu_nonpos : u ≤ 0
+  · have hxu_nonpos : x * u ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hx0 hu_nonpos
+    have hyv_nonneg : 0 ≤ y * v := by nlinarith
+    have hy_nonneg : 0 ≤ y := by
+      exact nonneg_of_mul_nonneg_right (by simpa [mul_comm] using hyv_nonneg) hvpos
+    have hyu_nonpos : y * u ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hy_nonneg hu_nonpos
+    nlinarith
+  · have hu_nonneg : 0 ≤ u := le_of_lt (lt_of_not_ge hu_nonpos)
+    have hu_le : u ≤ x - 1 := by linarith
+    have hy_le_one : y ≤ 1 := by
+      have hysq_lt : y ^ 2 < 1 := by nlinarith
+      nlinarith [sq_nonneg (y - 1)]
+    have hyu_le_u : y * u ≤ u := by
+      nlinarith [mul_le_mul_of_nonneg_right hy_le_one hu_nonneg]
+    have hyu_le : y * u ≤ x - 1 := by linarith
+    nlinarith
+
+/--
+Axis-aligned extremal corner calculation, vertical-separation case.
+-/
+lemma axisAlignedCorner_det_ge_one_of_vertical_gap
+    {x y u v : ℝ}
+    (hx : 1 ≤ x) (hv : 1 ≤ v)
+    (_hB : x ^ 2 + y ^ 2 < 2)
+    (hC : u ^ 2 + v ^ 2 < 2)
+    (hdot : 0 ≤ x * u + y * v)
+    (hgap : 1 ≤ v - y) :
+    1 ≤ x * v - y * u := by
+  have hx0 : 0 ≤ x := by linarith
+  have hxpos : 0 < x := by linarith
+  have hv0 : 0 ≤ v := by linarith
+  have hxv_ge : v ≤ x * v := by
+    nlinarith [mul_le_mul_of_nonneg_right hx hv0]
+  by_cases hy_nonpos : y ≤ 0
+  · have hyv_nonpos : y * v ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hy_nonpos hv0
+    have hxu_nonneg : 0 ≤ x * u := by nlinarith
+    have hu_nonneg : 0 ≤ u := by
+      exact nonneg_of_mul_nonneg_left (by simpa [mul_comm] using hxu_nonneg) hxpos
+    have hyu_nonpos : y * u ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hy_nonpos hu_nonneg
+    nlinarith
+  · have hy_nonneg : 0 ≤ y := le_of_lt (lt_of_not_ge hy_nonpos)
+    have hy_le : y ≤ v - 1 := by linarith
+    have hu_le_one : u ≤ 1 := by
+      have husq_lt : u ^ 2 < 1 := by nlinarith
+      nlinarith [sq_nonneg (u - 1)]
+    have hyu_le_y : y * u ≤ y := by
+      nlinarith [mul_le_mul_of_nonneg_left hu_le_one hy_nonneg]
+    have hyu_le : y * u ≤ v - 1 := by linarith
+    nlinarith
+
+/--
 Algebraic upper-bound span step from Corollary
 `cor:exact-four-square-sheared-threshold`.
 

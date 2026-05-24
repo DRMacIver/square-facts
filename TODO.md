@@ -27,7 +27,11 @@ center-area proof is also checked: a non-obtuse triangle with all side lengths
 at least `1` and one squared side length at least `2` has area at least
 `1 / 2`.  This has also been wrapped for actual pairwise-disjoint
 `openUnitSquare` hypotheses, so the remaining center-area gap is exactly the
-all-squared-side-lengths-`< 2` square-contact branch.  The proof of Theorem
+all-squared-side-lengths-`< 2` square-contact branch.  The final
+axis-aligned extremal corner determinant calculation for that branch is checked
+in horizontal- and vertical-gap forms; the remaining work is the reduction from
+arbitrarily rotated square contacts to this extremal axis-aligned corner
+calculation.  The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the quoted center-area
 input, with that input represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
@@ -114,6 +118,11 @@ used for the even wide-strip lower thresholds.
   applies that metric branch to actual pairwise-disjoint rotated open unit
   squares.  The only remaining center-area case is the one where all three
   squared side lengths are `< 2`.
+- `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_horizontal_gap`
+  and `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_vertical_gap`:
+  checked the final coordinate calculation in the restored corner proof for
+  axis-aligned outside squares, in the two possible disjointness-coordinate
+  gap cases.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea`:
   checked reduction of Theorem `thm:three-square-thin` to the quoted
   center-area input.
