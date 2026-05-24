@@ -51,6 +51,11 @@ DISPLAY_COLUMNS = (
     "square_search_max_overlap",
     "square_search_worst_pair",
     "square_search_worst_margin",
+    "square_search_worst_pair_cells",
+    "square_search_worst_pair_total_box_area",
+    "square_search_worst_pair_hull_width",
+    "square_search_worst_pair_hull_height",
+    "square_search_worst_pair_hull_area",
     "top_refinement",
     "error",
 )
@@ -74,6 +79,8 @@ SUMMARY_COLUMNS = (
     "avg_ordered_chain_cuts_added",
     "avg_center_interval_cuts_added",
     "avg_square_search_max_overlap",
+    "avg_square_search_worst_pair_total_box_area",
+    "avg_square_search_worst_pair_hull_area",
 )
 
 
@@ -373,6 +380,12 @@ def policy_summary_rows(
                 ),
                 "avg_square_search_max_overlap": format_float(
                     average(group_rows, "square_search_max_overlap")
+                ),
+                "avg_square_search_worst_pair_total_box_area": format_float(
+                    average(group_rows, "square_search_worst_pair_total_box_area")
+                ),
+                "avg_square_search_worst_pair_hull_area": format_float(
+                    average(group_rows, "square_search_worst_pair_hull_area")
                 ),
             }
         )

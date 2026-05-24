@@ -1290,6 +1290,82 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
             return ""
         return f"{1_000_000 * rectangle_scan_seconds / total_rectangle_checks:.6f}"
 
+    def worst_pair_localization() -> dict[str, str]:
+        worst_pair = square_search.get("worst_pair")
+        center_boxes = result.get("center_boxes")
+        if not isinstance(worst_pair, list) or len(worst_pair) != 2:
+            return {}
+        if not isinstance(center_boxes, list):
+            return {}
+        boxes_by_square: dict[int, dict[str, object]] = {}
+        for box in center_boxes:
+            if not isinstance(box, dict):
+                continue
+            square = box.get("square")
+            if isinstance(square, int):
+                boxes_by_square[square] = box
+        pair_boxes = [boxes_by_square.get(index) for index in worst_pair]
+        if any(box is None for box in pair_boxes):
+            return {}
+
+        x_lows: list[Fraction] = []
+        x_highs: list[Fraction] = []
+        y_lows: list[Fraction] = []
+        y_highs: list[Fraction] = []
+        x_spans: list[Fraction] = []
+        y_spans: list[Fraction] = []
+        areas: list[Fraction] = []
+        cells: list[str] = []
+        for box in pair_boxes:
+            assert box is not None
+            x_interval = box.get("x_interval")
+            y_interval = box.get("y_interval")
+            x_indices = box.get("x_line_indices")
+            y_indices = box.get("y_line_indices")
+            if (
+                not isinstance(x_interval, list)
+                or not isinstance(y_interval, list)
+                or len(x_interval) != 2
+                or len(y_interval) != 2
+            ):
+                return {}
+            x_low, x_high = Fraction(str(x_interval[0])), Fraction(str(x_interval[1]))
+            y_low, y_high = Fraction(str(y_interval[0])), Fraction(str(y_interval[1]))
+            x_span = x_high - x_low
+            y_span = y_high - y_low
+            x_lows.append(x_low)
+            x_highs.append(x_high)
+            y_lows.append(y_low)
+            y_highs.append(y_high)
+            x_spans.append(x_span)
+            y_spans.append(y_span)
+            areas.append(x_span * y_span)
+            if (
+                isinstance(x_indices, list)
+                and isinstance(y_indices, list)
+                and len(x_indices) == 2
+                and len(y_indices) == 2
+            ):
+                cells.append(
+                    f"x{x_indices[0]}-{x_indices[1]}:y{y_indices[0]}-{y_indices[1]}"
+                )
+        hull_width = max(x_highs) - min(x_lows)
+        hull_height = max(y_highs) - min(y_lows)
+        hull_area = hull_width * hull_height
+        total_area = sum(areas, Fraction(0))
+        return {
+            "square_search_worst_pair_cells": ";".join(cells),
+            "square_search_worst_pair_x_spans": ",".join(str(span) for span in x_spans),
+            "square_search_worst_pair_y_spans": ",".join(str(span) for span in y_spans),
+            "square_search_worst_pair_box_areas": ",".join(str(area) for area in areas),
+            "square_search_worst_pair_total_box_area": f"{float(total_area):.6f}",
+            "square_search_worst_pair_hull_width": str(hull_width),
+            "square_search_worst_pair_hull_height": str(hull_height),
+            "square_search_worst_pair_hull_area": f"{float(hull_area):.6f}",
+        }
+
+    worst_pair_metrics = worst_pair_localization()
+
     return {
         "variant": result.get("variant", ""),
         "solver": result.get("solver", ""),
@@ -1423,6 +1499,38 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
             else ""
         ),
         "square_search_worst_margin": square_search.get("worst_margin", ""),
+        "square_search_worst_pair_cells": worst_pair_metrics.get(
+            "square_search_worst_pair_cells",
+            "",
+        ),
+        "square_search_worst_pair_x_spans": worst_pair_metrics.get(
+            "square_search_worst_pair_x_spans",
+            "",
+        ),
+        "square_search_worst_pair_y_spans": worst_pair_metrics.get(
+            "square_search_worst_pair_y_spans",
+            "",
+        ),
+        "square_search_worst_pair_box_areas": worst_pair_metrics.get(
+            "square_search_worst_pair_box_areas",
+            "",
+        ),
+        "square_search_worst_pair_total_box_area": worst_pair_metrics.get(
+            "square_search_worst_pair_total_box_area",
+            "",
+        ),
+        "square_search_worst_pair_hull_width": worst_pair_metrics.get(
+            "square_search_worst_pair_hull_width",
+            "",
+        ),
+        "square_search_worst_pair_hull_height": worst_pair_metrics.get(
+            "square_search_worst_pair_hull_height",
+            "",
+        ),
+        "square_search_worst_pair_hull_area": worst_pair_metrics.get(
+            "square_search_worst_pair_hull_area",
+            "",
+        ),
         "search_on_limit": result.get("search_on_limit", ""),
         "center_interval_cuts": result.get("center_interval_cuts", ""),
         "center_interval_status": center_interval.get("status", ""),
