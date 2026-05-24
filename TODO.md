@@ -30,8 +30,9 @@ as an axiom.  The same is true for Theorem
 `thm:three-square-area-diagonal`.  The inscribed-disk and center-line
 half-chord support lemmas used in the chord arguments are checked, as are the
 scalar inequalities used inside the short-offset and offset square chord
-lemmas; the offset line-section chord statements themselves are not yet
-formalized.  Lean also checks Lemma
+lemmas.  The normalized vertical open-square form of the short-offset chord
+lemma is now packaged; the offset chord statement is not yet fully formalized.
+Lean also checks Lemma
 `lem:wide-strip-obtuse-triple` in coordinate form and the upper-bound reduction
 in Theorem `thm:wide-three-square-sheared-threshold`, again with
 `lem:center-area` represented as an explicit hypothesis.  The `r = 1`
@@ -105,6 +106,9 @@ used for the even wide-strip lower thresholds.
   Lemma `lem:short-offset-square-chord`: if `|x| < (c - s)/2`, the open
   segment of length `1/c`, centered at height `x*s/c`, lies in the rotated
   square.
+- `SquareFacts.ElementaryObstructions.centralUnitChord_mem_openUnitSquare`:
+  checked that the central line section contains the centered open unit segment,
+  using `c <= 1` in the normalized square coordinates.
 - `SquareFacts.ElementaryObstructions.rightOffCentralVerticalChord_mem_openUnitSquare`:
   checked the right-hand off-central vertical line-section parameterization:
   if `(c - s)/2 <= x < (c + s)/2`, the open vertical segment of length
@@ -116,8 +120,11 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.rightOffCentralShortOffsetUnitChord_mem_openUnitSquare`
   and `SquareFacts.ElementaryObstructions.leftOffCentralShortOffsetUnitChord_mem_openUnitSquare`:
   checked the right/left off-central unit-segment consequences of the
-  short-offset scalar inequality, reducing those branches of
-  Lemma `lem:short-offset-square-chord` to the remaining all-cases packaging.
+  short-offset scalar inequality.
+- `SquareFacts.ElementaryObstructions.shortOffsetVerticalUnitChord_exists_openUnitSquare`:
+  packaged the central, right, and left branches, including the `s = 0`
+  boundary, into the normalized vertical open-square form of
+  Lemma `lem:short-offset-square-chord`.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -410,10 +417,9 @@ used for the even wide-strip lower thresholds.
    wide-strip sheared threshold, are already checked conditionally on that
    input.  The `r = 1` construction half of the wide-strip threshold is also
    checked.  The central and both off-central vertical chord line sections are
-   now checked, and the off-central branches are packaged under the short-offset
-   scalar inequality; the next chord target is the central short-offset unit
-   segment wrapper and all-cases packaging connected to the checked scalar chord
-   inequalities.  The
+   now checked, and the normalized vertical open-square form of
+   Lemma `lem:short-offset-square-chord` is packaged; the next chord target is
+   the corresponding packaging for Lemma `lem:offset-square-chord`.  The
    diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree
