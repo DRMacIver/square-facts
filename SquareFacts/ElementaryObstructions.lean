@@ -5452,6 +5452,167 @@ lemma rightUpper_det_lt_one_forces_delta_signs_of_beta
   exact ⟨hdx_neg, hdy_pos⟩
 
 /--
+Auxiliary one-sided form of the scalar support inequality for the signed
+right/upper adjacent branch.
+
+The proof uses the local-separation lower bound to minimize in the second
+coordinate once the first displacement coordinate is at most `1`.
+-/
+private lemma cornerSupport_lower_bound_of_first_le_one
+    {c s X Y : ℝ}
+    (hc0 : 0 < c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hX : 0 ≤ X) (hXle : X ≤ 1)
+    (hsep : 1 ≤ X * s + Y * c) :
+    1 ≤ ((1 + c + s) / 2) * (X + Y) - X * Y := by
+  have hs_le_one : s ≤ 1 := by nlinarith [sq_nonneg c, sq_nonneg (s - 1)]
+  have hHgeX : X ≤ (1 + c + s) / 2 := by nlinarith
+  have hYlower : (1 - X * s) / c ≤ Y := by
+    rw [div_le_iff₀ hc0]
+    nlinarith
+  have hfactor_nonneg : 0 ≤ (1 + c + s) / 2 - X := by linarith
+  have hmul := mul_le_mul_of_nonneg_left hYlower hfactor_nonneg
+  have hmin :
+      1 ≤ ((1 + c + s) / 2) * (X + (1 - X * s) / c)
+        - X * ((1 - X * s) / c) := by
+    have hdisc : ((c - s) * (1 + c + s) - 2) ^ 2 ≤
+        8 * s * (1 - c + s) := by
+      nlinarith [sq_nonneg (c + s - 1), sq_nonneg (c - 1),
+        sq_nonneg (s - 1), sq_nonneg (c - s)]
+    have hquad :
+        0 ≤ 2 * s * X ^ 2 + ((c - s) * (1 + c + s) - 2) * X
+          + (1 - c + s) := by
+      by_cases hs_eq : s = 0
+      · subst s
+        nlinarith [sq_nonneg (c - 1)]
+      · have hs_pos : 0 < s := lt_of_le_of_ne hs0 (Ne.symm hs_eq)
+        have hsq :
+            0 ≤ (2 * (2 * s) * X + ((c - s) * (1 + c + s) - 2)) ^ 2 :=
+          sq_nonneg _
+        have hcert :
+            0 ≤ 4 * (2 * s) *
+              (2 * s * X ^ 2 + ((c - s) * (1 + c + s) - 2) * X
+                + (1 - c + s)) := by
+          nlinarith
+        have hmulpos : 0 < 4 * (2 * s) := by positivity
+        have hcert' :
+            0 ≤ (2 * s * X ^ 2 + ((c - s) * (1 + c + s) - 2) * X
+                + (1 - c + s)) * (4 * (2 * s)) := by
+          simpa [mul_comm, mul_left_comm, mul_assoc] using hcert
+        exact nonneg_of_mul_nonneg_left hcert' hmulpos
+    field_simp [ne_of_gt hc0]
+    nlinarith
+  nlinarith
+
+/--
+Scalar support inequality for the signed right/upper adjacent branch.
+
+If the displacement from the right square to the upper square is `(-X, Y)`,
+has squared length at most `2`, and has local second-coordinate separation at
+least `1` in a displayed orientation with `0 <= c, s`, then the determinant of
+the two support-corner centers is already at least `1`.
+-/
+lemma rightUpper_cornerSupport_det_ge_one_of_localSep
+    {c s X Y : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hX : 0 ≤ X) (hY : 0 ≤ Y)
+    (hsep : 1 ≤ X * s + Y * c)
+    (hd : X ^ 2 + Y ^ 2 ≤ 2) :
+    1 ≤ ((1 + c + s) / 2) * (X + Y) - X * Y := by
+  by_cases hXle : X ≤ 1
+  · by_cases hc_eq : c = 0
+    · subst c
+      have hs_one : s = 1 := by nlinarith [sq_nonneg (s - 1)]
+      subst s
+      have hXge : 1 ≤ X := by simpa using hsep
+      have hXeq : X = 1 := le_antisymm hXle hXge
+      subst X
+      nlinarith
+    · have hc_pos : 0 < c := lt_of_le_of_ne hc0 (Ne.symm hc_eq)
+      exact cornerSupport_lower_bound_of_first_le_one
+        hc_pos hs0 hcircle hX hXle hsep
+  · have hXgt : 1 < X := lt_of_not_ge hXle
+    have hYle : Y ≤ 1 := by
+      by_contra hnot
+      have hYgt : 1 < Y := lt_of_not_ge hnot
+      nlinarith
+    by_cases hs_eq : s = 0
+    · subst s
+      have hc_one : c = 1 := by nlinarith [sq_nonneg (c - 1)]
+      subst c
+      have hYge : 1 ≤ Y := by simpa using hsep
+      have hYeq : Y = 1 := le_antisymm hYle hYge
+      subst Y
+      nlinarith
+    · have hs_pos : 0 < s := lt_of_le_of_ne hs0 (Ne.symm hs_eq)
+      have hswap := cornerSupport_lower_bound_of_first_le_one
+        (c := s) (s := c) (X := Y) (Y := X)
+        hs_pos hc0 (by nlinarith) hY hYle (by nlinarith [hsep])
+      nlinarith
+
+/--
+Positive local-separation determinant branch for the normalized right/upper
+adjacent geometry.
+
+The support hypotheses use the sharp displayed half-width `(c + s) / 2`.
+Together with the full non-obtuse endpoint constraints and the compact
+outside-center distance bound, a positive second local-coordinate separation
+already forces the origin determinant to be at least `1`.
+-/
+lemma rightUpper_det_ge_one_of_localSep
+    {c s x y u v : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hx : (1 + c + s) / 2 ≤ x)
+    (hv : (1 + c + s) / 2 ≤ v)
+    (hBC : (u - x) ^ 2 + (v - y) ^ 2 ≤ 2)
+    (hdot : 0 ≤ x * u + y * v)
+    (hleft : x * (u - x) + y * (v - y) ≤ 0)
+    (hright : 0 ≤ u * (u - x) + v * (v - y))
+    (hbeta : 1 ≤ -(u - x) * s + (v - y) * c) :
+    1 ≤ x * v - y * u := by
+  have hcs_nonneg : 0 ≤ c + s := by positivity
+  have hcs_sq_ge_one : 1 ≤ (c + s) ^ 2 := by
+    nlinarith [mul_nonneg hc0 hs0]
+  have hcs_ge_one : 1 ≤ c + s :=
+    (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) hcs_nonneg).1
+      (by simpa using hcs_sq_ge_one)
+  have hHge_one : 1 ≤ (1 + c + s) / 2 := by nlinarith
+  have hx_one : 1 ≤ x := le_trans hHge_one hx
+  have hv_one : 1 ≤ v := le_trans hHge_one hv
+  by_contra hnot
+  have hdet_lt : x * v - y * u < 1 := lt_of_not_ge hnot
+  have hsigns := rightUpper_det_lt_one_forces_delta_signs_of_beta
+    hc0 hs0 hx_one hv_one hdot hleft hright hbeta hdet_lt
+  set X : ℝ := x - u
+  set Y : ℝ := v - y
+  have hX_nonneg : 0 ≤ X := by dsimp [X]; linarith
+  have hY_nonneg : 0 ≤ Y := by dsimp [Y]; linarith
+  have hsepXY : 1 ≤ X * s + Y * c := by
+    dsimp [X, Y]
+    convert hbeta using 1
+    ring
+  have hdXY : X ^ 2 + Y ^ 2 ≤ 2 := by
+    dsimp [X, Y]
+    nlinarith
+  have hcorner : 1 ≤ ((1 + c + s) / 2) * (X + Y) - X * Y :=
+    rightUpper_cornerSupport_det_ge_one_of_localSep
+      hc0 hs0 hcircle hX_nonneg hY_nonneg hsepXY hdXY
+  have hcorner_le_det :
+      ((1 + c + s) / 2) * (X + Y) - X * Y ≤ x * v - y * u := by
+    have hxpart : ((1 + c + s) / 2) * Y ≤ x * Y :=
+      mul_le_mul_of_nonneg_right hx hY_nonneg
+    have hvpart : ((1 + c + s) / 2) * X ≤ v * X :=
+      mul_le_mul_of_nonneg_right hv hX_nonneg
+    have hdet_expr : x * v - y * u = x * Y + v * X - X * Y := by
+      dsimp [X, Y]
+      ring
+    rw [hdet_expr]
+    nlinarith
+  linarith
+
+/--
 Point-level right/upper determinant-failure positivity step.
 -/
 lemma adjacentRightAbove_det_lt_one_forces_positive_cross
@@ -5556,6 +5717,78 @@ lemma adjacentRightAbove_det_lt_one_forces_delta_signs_of_beta
   exact rightUpper_det_lt_one_forces_delta_signs_of_beta
     (c := c) (s := s) (x := B.1) (y := B.2) (u := C.1) (v := C.2)
     hc0 hs0 hx hv hdotcoord hleft hright hbeta hdet
+
+/--
+Point-level determinant branch for same-orientation right/upper adjacent
+outside squares with positive second local-coordinate separation.
+
+This is a direct rotated-contact estimate for one common-orientation subcase:
+the sharper support bounds, compact outside-center distance, and full
+non-obtuse endpoint constraints imply the determinant lower bound without
+using the false global coordinate gap.
+-/
+lemma adjacentRightAbove_det_ge_one_of_sameOrientation_localSep
+    {B C : Point} {c s : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B c s → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C c s → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hbeta : 1 ≤ -(C.1 - B.1) * s + (C.2 - B.2) * c) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  have hx : ((1 : ℝ) + c + s) / 2 ≤ B.1 :=
+    center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right
+      (q := B) (c := c) (s := s) hcircle hB_right
+  have hv : ((1 : ℝ) + c + s) / 2 ≤ C.2 :=
+    center_secondCoord_ge_half_add_half_sum_of_openUnitSquare_above
+      (q := C) (c := c) (s := s) hcircle hC_above
+  have hBCcoord : (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 ≤ 2 := by
+    have hBCle : sqDistance B C ≤ 2 := le_of_lt hBCsmall
+    simpa [sqDistance] using hBCle
+  have hdotcoord : 0 ≤ B.1 * C.1 + B.2 * C.2 := by
+    simpa [dotAt] using hnonobtuse.1
+  have hleft : B.1 * (C.1 - B.1) + B.2 * (C.2 - B.2) ≤ 0 := by
+    have hBdot : 0 ≤ dotAt B ((0, 0) : Point) C := hnonobtuse.2.1
+    unfold dotAt at hBdot
+    norm_num at hBdot
+    linarith
+  have hright :
+      0 ≤ C.1 * (C.1 - B.1) + C.2 * (C.2 - B.2) := by
+    have hCdot : 0 ≤ dotAt C ((0, 0) : Point) B := hnonobtuse.2.2
+    unfold dotAt at hCdot
+    norm_num at hCdot
+    linarith
+  exact rightUpper_det_ge_one_of_localSep
+    (c := c) (s := s) (x := B.1) (y := B.2) (u := C.1) (v := C.2)
+    hc0 hs0 hcircle hx hv hBCcoord hdotcoord hleft hright hbeta
+
+/--
+Triangle-area form of
+`adjacentRightAbove_det_ge_one_of_sameOrientation_localSep`.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_sameOrientation_localSep
+    {B C : Point} {c s : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B c s → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C c s → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hbeta : 1 ≤ -(C.1 - B.1) * s + (C.2 - B.2) * c) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hdet : 1 ≤ B.1 * C.2 - B.2 * C.1 :=
+    adjacentRightAbove_det_ge_one_of_sameOrientation_localSep
+      hc0 hs0 hcircle hB_right hC_above hBCsmall hnonobtuse hbeta
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  have hdet_nonneg : 0 ≤ B.1 * C.2 - B.2 * C.1 := by linarith
+  norm_num
+  rw [abs_of_nonneg hdet_nonneg]
+  linarith
 
 /--
 Axis-aligned extremal corner calculation used by the restored center-area

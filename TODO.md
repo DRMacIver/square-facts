@@ -209,6 +209,12 @@ used for the even wide-strip lower thresholds.
   case.  Under determinant failure, the center displacement from the right
   outside square to the upper outside square must have negative horizontal and
   positive vertical components.
+- `SquareFacts.ElementaryObstructions.rightUpper_cornerSupport_det_ge_one_of_localSep`
+  and `SquareFacts.ElementaryObstructions.rightUpper_det_ge_one_of_localSep`:
+  check the scalar support calculation for that signed positive
+  local-separation case.  With sharp `(1 + c + s) / 2` right/upper support
+  bounds and outside-center displacement length at most `sqrt 2`, the
+  determinant is at least `1`.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_positive_cross`
   and
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_capacity`:
@@ -217,6 +223,11 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_delta_signs_of_beta`:
   packages the preceding signed-displacement step at point level for actual
   right/upper side-separated rotated outside squares.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_sameOrientation_localSep`
+  and
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_sameOrientation_localSep`:
+  prove the positive second-local-coordinate branch of the common-orientation
+  right/upper adjacent case at point level.
 - `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_horizontal_gap`
   and `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_vertical_gap`:
   checked the final coordinate calculation in the restored corner proof for
