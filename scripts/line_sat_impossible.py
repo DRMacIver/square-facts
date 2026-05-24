@@ -44,6 +44,16 @@ from sat_impossible import (
 )
 
 
+CARDINALITY_ENCODINGS = {
+    "seqcounter": EncType.seqcounter,
+    "totalizer": EncType.totalizer,
+    "mtotalizer": EncType.mtotalizer,
+    "kmtotalizer": EncType.kmtotalizer,
+    "cardnetwrk": EncType.cardnetwrk,
+    "sortnetwrk": EncType.sortnetwrk,
+}
+
+
 @dataclass(frozen=True)
 class AbstractCell:
     x_low: int
@@ -170,11 +180,12 @@ def add_cardinality_atmost(
     vpool: IDPool,
     literals: Sequence[int],
     bound: int,
+    encoding: int,
 ) -> int:
     cnf = CardEnc.atmost(
         lits=list(literals),
         bound=bound,
-        encoding=EncType.seqcounter,
+        encoding=encoding,
         vpool=vpool,
     )
     for clause in cnf.clauses:
@@ -1217,6 +1228,7 @@ def add_rectangle_cardinality_cut(
     line_vars: LineVars,
     unit_values: dict[int, bool],
     violation: RectangleViolation,
+    cardinality_encoding: int,
 ) -> int:
     clauses = 0
     forced_inside = 0
@@ -1261,6 +1273,7 @@ def add_rectangle_cardinality_cut(
         vpool,
         inside_literals,
         optional_bound,
+        cardinality_encoding,
     )
     return clauses
 
@@ -1619,6 +1632,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     line_vars,
                     unit_values,
                     violation,
+                    CARDINALITY_ENCODINGS[args.cardinality_encoding],
                 )
                 if cardinality_clauses > 0:
                     upfront_axis_strip_clauses += cardinality_clauses
@@ -1766,6 +1780,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         line_vars,
                         unit_values,
                         violation,
+                        CARDINALITY_ENCODINGS[args.cardinality_encoding],
                     )
                     if promotion_clauses > 0:
                         added_rectangle_clauses += promotion_clauses
@@ -1793,6 +1808,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         line_vars,
                         unit_values,
                         violation,
+                        CARDINALITY_ENCODINGS[args.cardinality_encoding],
                     )
                     if cardinality_clauses > 0:
                         added_rectangle_clauses += cardinality_clauses
@@ -1848,6 +1864,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                             line_vars,
                             unit_values,
                             violation,
+                            CARDINALITY_ENCODINGS[args.cardinality_encoding],
                         )
                         if promotion_clauses > 0:
                             added_rectangle_clauses += promotion_clauses
@@ -1943,6 +1960,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "max_cardinality_promotions_per_iteration": (
                 args.max_cardinality_promotions_per_iteration
             ),
+            "cardinality_encoding": args.cardinality_encoding,
             "lazy_pairwise_cuts": lazy_pairwise_cuts,
             "cegar_iterations": cegar_iterations,
             "max_iterations": args.max_iterations,
@@ -2143,6 +2161,12 @@ def build_parser() -> argparse.ArgumentParser:
             "maximum truncated exact rectangle rules promoted to cardinality "
             "cuts per CEGAR iteration; negative means no limit"
         ),
+    )
+    parser.add_argument(
+        "--cardinality-encoding",
+        choices=sorted(CARDINALITY_ENCODINGS),
+        default="seqcounter",
+        help="PySAT cardinality encoding used for promoted/upfront/cardinality cuts",
     )
     parser.add_argument(
         "--exact-rectangle-subset-order",
