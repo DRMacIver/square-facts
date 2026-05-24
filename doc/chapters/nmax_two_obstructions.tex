@@ -30,6 +30,15 @@ distances are \(<\sqrt2\), and checks that this branch is equivalent to the
 full lemma.  It also reduces this compact branch to the normalized case where
 the chosen central square is the axis-aligned unit square centered at the
 origin, while the two outside squares retain arbitrary displayed orientations.
+Lean also checks that, for such arbitrary outside orientations, disjointness
+from the central axis-aligned square alone does not classify an outside square
+as lying beyond one of the four side-supporting lines: a \(45^\circ\)-rotated
+unit square centered at \((7/8,7/8)\) is already disjoint from the central
+open square and has center distance \(<\sqrt2\), but it crosses both the
+right and upper supporting lines.  Thus any proof of the compact branch still
+needs a genuine contact/sliding argument or a direct replacement estimate; the
+axis-aligned side classification below is not available for arbitrary
+orientations.
 It has also checked the full normalized axis-aligned compact branch: once the
 central square and the two outside squares are all axis-aligned, disjointness
 from the central square classifies the two outside squares by supporting side,

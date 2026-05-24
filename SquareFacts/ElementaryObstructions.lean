@@ -8619,6 +8619,136 @@ theorem no_four_ordered_openUnitSquare_centers_in_wide_strip_of_axisAlignedCentr
     h01_order h12_order h23_order h01 h02 h12 h23
 
 /--
+Concrete guardrail for the normalized central-square compact branch.
+
+For arbitrary rotated outside squares, disjointness from the normalized
+axis-aligned central square does not imply that the outside square lies beyond
+one of the four side-supporting lines.  A `45`-degree square centered at
+`(7 / 8, 7 / 8)` is disjoint from the central open unit square and has center
+distance `< sqrt 2`, but it crosses both the right and upper supporting lines
+while its center itself rules out the left and lower side-support alternatives.
+-/
+theorem axisAlignedCentral_sideSupport_counterexample :
+    ∃ (P : Point) (r : ℝ),
+      r ^ 2 + r ^ 2 = 1 ∧
+      Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+        (openUnitSquare P r r) ∧
+      sqDistance ((0, 0) : Point) P < 2 ∧
+      ¬ (∀ {z : Point}, z ∈ openUnitSquare P r r → (1 : ℝ) / 2 ≤ z.1) ∧
+      ¬ (∀ {z : Point}, z ∈ openUnitSquare P r r → z.1 ≤ -(1 : ℝ) / 2) ∧
+      ¬ (∀ {z : Point}, z ∈ openUnitSquare P r r → (1 : ℝ) / 2 ≤ z.2) ∧
+      ¬ (∀ {z : Point}, z ∈ openUnitSquare P r r → z.2 ≤ -(1 : ℝ) / 2) := by
+  let r : ℝ := Real.sqrt 2 / 2
+  let u : ℝ := (7 : ℝ) / 8
+  let P : Point := (u, u)
+  refine ⟨P, r, ?_⟩
+  have hr_nonneg : 0 ≤ r := by
+    dsimp [r]
+    positivity
+  have hr_pos : 0 < r := by
+    dsimp [r]
+    positivity
+  have hr_sq : r ^ 2 = (1 : ℝ) / 2 := by
+    dsimp [r]
+    rw [div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+    norm_num
+  have hcircle : r ^ 2 + r ^ 2 = 1 := by
+    nlinarith
+  have hr_lt_three_fourths : r < (3 : ℝ) / 4 := by
+    by_contra hnot
+    have hge : (3 : ℝ) / 4 ≤ r := le_of_not_gt hnot
+    have hsqge : ((3 : ℝ) / 4) ^ 2 ≤ r ^ 2 :=
+      (sq_le_sq₀ (by norm_num) hr_nonneg).2 hge
+    nlinarith
+  have hcentralP :
+      Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+        (openUnitSquare P r r) := by
+    rw [Set.disjoint_left]
+    intro z hz0 hzP
+    rcases (by simpa [openUnitSquare] using hz0) with ⟨hx0, hy0⟩
+    have hz0x : z.1 < (1 : ℝ) / 2 := by
+      simpa [one_div] using (abs_lt.mp hx0).2
+    have hz0y : z.2 < (1 : ℝ) / 2 := by
+      simpa [one_div] using (abs_lt.mp hy0).2
+    have hsum0 : z.1 + z.2 < 1 := by linarith
+    rcases (by simpa [P, openUnitSquare] using hzP) with ⟨hxP, _hyP⟩
+    let X : ℝ := (z.1 - u) * r + (z.2 - u) * r
+    have hX_lower : -((1 : ℝ) / 2) < X := by
+      have hxP' : |X| < (1 : ℝ) / 2 := by
+        simpa [X, P] using hxP
+      exact (abs_lt.mp hxP').1
+    have hmul : (-((1 : ℝ) / 2)) * r < X * r :=
+      mul_lt_mul_of_pos_right hX_lower hr_pos
+    have hrel : X * r = (z.1 + z.2 - 2 * u) / 2 := by
+      dsimp [X]
+      nlinarith
+    have hsumP : 1 < z.1 + z.2 := by
+      rw [hrel] at hmul
+      dsimp [u] at hmul
+      nlinarith
+    linarith
+  have hPsmall : sqDistance ((0, 0) : Point) P < 2 := by
+    dsimp [sqDistance, P, u]
+    norm_num
+  have hright_cross :
+      ((1 / 3, u) : Point) ∈ openUnitSquare P r r := by
+    dsimp [openUnitSquare, P, u]
+    constructor
+    · have hnonpos :
+          ((1 : ℝ) / 3 - 7 / 8) * r + (7 / 8 - 7 / 8) * r ≤ 0 := by
+        nlinarith [hr_nonneg]
+      rw [abs_of_nonpos hnonpos]
+      nlinarith
+    · have hnonneg :
+          -((1 : ℝ) / 3 - 7 / 8) * r + (7 / 8 - 7 / 8) * r ≥ 0 := by
+        nlinarith [hr_nonneg]
+      rw [abs_of_nonneg hnonneg]
+      nlinarith
+  have habove_cross :
+      ((u, 1 / 3) : Point) ∈ openUnitSquare P r r := by
+    dsimp [openUnitSquare, P, u]
+    constructor
+    · have hnonpos :
+          ((7 : ℝ) / 8 - 7 / 8) * r + (1 / 3 - 7 / 8) * r ≤ 0 := by
+        nlinarith [hr_nonneg]
+      rw [abs_of_nonpos hnonpos]
+      nlinarith
+    · have hnonpos :
+          -((7 : ℝ) / 8 - 7 / 8) * r + (1 / 3 - 7 / 8) * r ≤ 0 := by
+        nlinarith [hr_nonneg]
+      rw [abs_of_nonpos hnonpos]
+      nlinarith
+  have hcenter_mem : P ∈ openUnitSquare P r r := by
+    dsimp [openUnitSquare]
+    constructor <;> norm_num
+  have hnot_right :
+      ¬ (∀ {z : Point}, z ∈ openUnitSquare P r r → (1 : ℝ) / 2 ≤ z.1) := by
+    intro hright
+    have hle := hright (z := ((1 / 3, u) : Point)) hright_cross
+    dsimp at hle
+    norm_num at hle
+  have hnot_left :
+      ¬ (∀ {z : Point}, z ∈ openUnitSquare P r r → z.1 ≤ -(1 : ℝ) / 2) := by
+    intro hleft
+    have hle := hleft (z := P) hcenter_mem
+    dsimp [P, u] at hle
+    norm_num at hle
+  have hnot_above :
+      ¬ (∀ {z : Point}, z ∈ openUnitSquare P r r → (1 : ℝ) / 2 ≤ z.2) := by
+    intro habove
+    have hle := habove (z := ((u, 1 / 3) : Point)) habove_cross
+    dsimp at hle
+    norm_num at hle
+  have hnot_below :
+      ¬ (∀ {z : Point}, z ∈ openUnitSquare P r r → z.2 ≤ -(1 : ℝ) / 2) := by
+    intro hbelow
+    have hle := hbelow (z := P) hcenter_mem
+    dsimp [P, u] at hle
+    norm_num at hle
+  exact ⟨hcircle, hcentralP, hPsmall, hnot_right, hnot_left, hnot_above,
+    hnot_below⟩
+
+/--
 Concrete guardrail for the adjacent-side center-area reduction.
 
 The right/upper coordinate gap used by the checked extremal determinant branch

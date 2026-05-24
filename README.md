@@ -451,6 +451,7 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_co
 SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_coordinate_gap
 SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_coordinate_gap
 SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_coordinate_gap
+SquareFacts.ElementaryObstructions.axisAlignedCentral_sideSupport_counterexample
 SquareFacts.ElementaryObstructions.adjacentRightAbove_coordinate_gap_counterexample
 SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half_of_disjoint_axisAligned
 SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half_of_sideSeparated_axisAligned
@@ -681,8 +682,12 @@ reuse.
    compact branch of the quoted center-area lemma remain TeX-only.  Lean now
    reduces that compact branch to the normalized case with the chosen central
    square axis-aligned at the origin and the two outside squares still allowed
-   arbitrary orientations.  The normalized fully axis-aligned compact
-   center-area branch is checked by classifying the two outside squares into
+   arbitrary orientations.  It also checks that arbitrary disjoint rotated
+   outside squares do not automatically lie beyond one side-supporting line of
+   the normalized central square, so the remaining compact branch still needs a
+   real contact/sliding or direct rotated-contact estimate.  The normalized
+   fully axis-aligned compact center-area branch is checked by classifying the
+   two outside squares into
    supporting-side cases, and the full common-orientation center-area special
    case is checked: the metric branch handles large center distances, while the
    compact branch translates the central square to the origin and transports to

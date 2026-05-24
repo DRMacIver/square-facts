@@ -48,7 +48,13 @@ arbitrarily rotated outside squares already known to lie beyond adjacent sides
 of a normalized central square, Lean checks that these coordinate bounds plus
 the corresponding explicit corner coordinate gap imply the same area bound.
 For actual axis-aligned outside squares, Lean also checks that their
-disjointness gives the right/upper coordinate gap.  Lean also checks a
+disjointness gives the right/upper coordinate gap.  Lean now checks a concrete
+counterexample showing that arbitrary rotated outside squares disjoint from the
+normalized central square need not lie beyond any one of the four
+side-supporting lines: a \(45\)-degree square centered at `(7/8, 7/8)` is
+disjoint from the central open square, has squared center distance `< 2`, and
+crosses the right and upper supporting lines while its center rules out the
+left and lower alternatives.  Lean also checks a
 concrete counterexample showing that this coordinate gap is not a direct
 consequence of rotated adjacent-side disjointness: a pair of \(45\)-degree
 outside squares with centers `(1/2 + sqrt 2 / 2, 1/4)` and
@@ -168,6 +174,12 @@ used for the even wide-strip lower thresholds.
   square is the axis-aligned unit square at the origin, while the two outside
   squares still have arbitrary orientations, then recover the full quoted
   center-area lemma from that normalized branch.
+- `SquareFacts.ElementaryObstructions.axisAlignedCentral_sideSupport_counterexample`:
+  checks that arbitrary rotated outside squares disjoint from the normalized
+  central square do not automatically lie beyond one of the four
+  side-supporting lines.  This rules out replacing the remaining compact branch
+  by the axis-aligned side-classification argument without an additional
+  contact/sliding or direct rotated-contact estimate.
 - `SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned`
   and
   `SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned`,
