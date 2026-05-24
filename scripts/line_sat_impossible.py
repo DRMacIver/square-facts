@@ -932,6 +932,33 @@ def axis_strip_cardinality_rules(
     )
 
 
+def frontier_axis_strip_cardinality_rules(
+    rules: Sequence[RectangleViolation],
+) -> list[RectangleViolation]:
+    frontier: list[RectangleViolation] = []
+    for rule in rules:
+        if any(
+            other is not rule
+            and other.upper <= rule.upper
+            and rectangle_contains(other, rule)
+            for other in rules
+        ):
+            continue
+        frontier.append(rule)
+    return sorted(
+        frontier,
+        key=lambda rule: (
+            rule.upper,
+            rule.width_index * rule.height_index,
+            rule.width_index + rule.height_index,
+            rule.left,
+            rule.right,
+            rule.bottom,
+            rule.top,
+        ),
+    )
+
+
 def axis_strip_rule_axis(rule: RectangleViolation, line_vars: LineVars) -> str:
     if rule.left == 0 and rule.right == line_vars.x_count - 1:
         return "horizontal"
@@ -1468,6 +1495,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     cegar_iterations = 0
     initial_clauses = 0
     symmetry_clauses = 0
+    upfront_axis_strip_candidate_rules = 0
     upfront_axis_strip_rules = 0
     upfront_axis_strip_clauses = 0
     upfront_axis_strip_truncated = False
@@ -1508,6 +1536,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 denominator=denominator,
                 atlas=atlas,
             )
+            upfront_axis_strip_candidate_rules = len(axis_rules)
+            if args.upfront_axis_strip_frontier:
+                axis_rules = frontier_axis_strip_cardinality_rules(axis_rules)
             axis_rules, upfront_axis_strip_truncated = (
                 select_axis_strip_cardinality_rules(
                     axis_rules,
@@ -1763,6 +1794,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "symmetry_clauses": symmetry_clauses,
             "break_vertical_reflection": args.break_vertical_reflection,
             "upfront_axis_strip_cardinality": args.upfront_axis_strip_cardinality,
+            "upfront_axis_strip_frontier": args.upfront_axis_strip_frontier,
+            "upfront_axis_strip_candidate_rules": upfront_axis_strip_candidate_rules,
             "upfront_axis_strip_rules": upfront_axis_strip_rules,
             "upfront_axis_strip_clauses": upfront_axis_strip_clauses,
             "upfront_axis_strip_truncated": upfront_axis_strip_truncated,
@@ -1898,6 +1931,15 @@ def build_parser() -> argparse.ArgumentParser:
             "which axis-strip rules to keep when the upfront rule budget is "
             "hit; tight uses the strongest atlas bounds first, balanced "
             "alternates horizontal and vertical strips"
+        ),
+    )
+    parser.add_argument(
+        "--upfront-axis-strip-frontier",
+        action="store_true",
+        help=(
+            "discard upfront axis-strip constraints implied by a containing "
+            "strip with an equal or stronger upper bound before applying the "
+            "rule budget"
         ),
     )
     parser.add_argument(

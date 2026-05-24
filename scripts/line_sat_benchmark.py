@@ -96,6 +96,20 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--upfront-axis-strip-selection",
         "balanced",
     ),
+    "upfront-frontier-strips-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--upfront-axis-strip-cardinality",
+        "--upfront-axis-strip-frontier",
+    ),
+    "upfront128-frontier-strips-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--upfront-axis-strip-cardinality",
+        "--upfront-axis-strip-frontier",
+        "--max-upfront-axis-strip-cardinality-rules",
+        "128",
+    ),
     "cardinality-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -230,6 +244,14 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "elapsed_seconds": f"{float(result.get('elapsed_seconds', 0.0)):.6f}",
         "iterations": result.get("cegar_iterations", ""),
         "break_vertical_reflection": result.get("break_vertical_reflection", ""),
+        "upfront_axis_strip_frontier": result.get(
+            "upfront_axis_strip_frontier",
+            "",
+        ),
+        "upfront_axis_strip_candidate_rules": result.get(
+            "upfront_axis_strip_candidate_rules",
+            "",
+        ),
         "upfront_axis_strip_rules": result.get("upfront_axis_strip_rules", ""),
         "upfront_axis_strip_clauses": result.get("upfront_axis_strip_clauses", ""),
         "upfront_axis_strip_truncated": result.get(
