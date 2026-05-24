@@ -1,0 +1,1100 @@
+#!/usr/bin/env python3
+"""SAT workbench using adaptive line-side variables for center abstractions.
+
+This is an opt-in experiment, separate from routine atlas closure.  For a fixed
+target N it orders the centers by x-coordinate and represents each center by
+which side of a sparse set of vertical and horizontal lines it lies on.
+
+The initial line set is deliberately coarse: atlas threshold positions for the
+target rectangle and their reflected positions.  The CEGAR loop currently adds
+only sound pairwise distance cuts and atlas rectangle-count cuts.  It does not
+add local-search no-goods or other survivor-pruning cuts.
+"""
+
+from __future__ import annotations
+
+import argparse
+import itertools
+import time
+from dataclasses import dataclass
+from fractions import Fraction
+from pathlib import Path
+from typing import Sequence
+
+try:
+    from pysat.card import CardEnc, EncType
+    from pysat.formula import IDPool
+    from pysat.solvers import Solver
+except ImportError as error:  # pragma: no cover - exercised only before setup.
+    raise SystemExit(
+        "PySAT is not installed. Run 'make python-env' or install the project "
+        "dependencies with uv."
+    ) from error
+
+from sat_impossible import (
+    ATLAS_SCALE,
+    Atlas,
+    atlas_index,
+    file_sha256,
+    fraction_to_units,
+    lcm,
+    parse_fraction,
+    read_atlas,
+    write_result,
+)
+
+
+@dataclass(frozen=True)
+class AbstractCell:
+    x_low: int
+    x_high: int
+    y_low: int
+    y_high: int
+
+
+@dataclass(frozen=True)
+class CenterBox:
+    square: int
+    x_low: int
+    x_high: int
+    y_low: int
+    y_high: int
+
+
+@dataclass(frozen=True)
+class RectangleViolation:
+    left: int
+    right: int
+    bottom: int
+    top: int
+    width_index: int
+    height_index: int
+    upper: int
+    inside: tuple[int, ...]
+
+    @property
+    def overage(self) -> int:
+        return len(self.inside) - self.upper
+
+
+@dataclass(frozen=True)
+class PairwiseViolation:
+    first: int
+    second: int
+    first_cell: AbstractCell
+    second_cell: AbstractCell
+
+
+class LineVars:
+    def __init__(self, n: int, x_count: int, y_count: int, vpool: IDPool) -> None:
+        self.n = n
+        self.x_count = x_count
+        self.y_count = y_count
+        self.vpool = vpool
+
+    def x(self, square: int, line: int) -> int:
+        return self.vpool.id(("x", square, line))
+
+    def y(self, square: int, line: int) -> int:
+        return self.vpool.id(("y", square, line))
+
+    def cell_literals(self, square: int, cell: AbstractCell) -> list[int]:
+        return [
+            self.x(square, cell.x_low),
+            -self.x(square, cell.x_high),
+            self.y(square, cell.y_low),
+            -self.y(square, cell.y_high),
+        ]
+
+    def rectangle_literals(
+        self,
+        square: int,
+        *,
+        left: int,
+        right: int,
+        bottom: int,
+        top: int,
+    ) -> list[int]:
+        return [
+            self.x(square, left),
+            -self.x(square, right),
+            self.y(square, bottom),
+            -self.y(square, top),
+        ]
+
+
+def fraction_to_line_units(value: Fraction, denominator: int) -> int:
+    return fraction_to_units(value, denominator)
+
+
+def line_payload(lines: Sequence[int], denominator: int) -> list[str]:
+    return [str(Fraction(line, denominator)) for line in lines]
+
+
+def add_clause(solver: Solver, clause: Sequence[int]) -> int:
+    solver.add_clause(list(clause))
+    return 1
+
+
+def add_cardinality_atmost(
+    solver: Solver,
+    vpool: IDPool,
+    literals: Sequence[int],
+    bound: int,
+) -> int:
+    cnf = CardEnc.atmost(
+        lits=list(literals),
+        bound=bound,
+        encoding=EncType.seqcounter,
+        vpool=vpool,
+    )
+    for clause in cnf.clauses:
+        solver.add_clause(clause)
+    return len(cnf.clauses)
+
+
+def threshold_indices(
+    atlas: Atlas,
+    *,
+    varying_limit: int,
+    fixed_index: int,
+    horizontal: bool,
+) -> list[int]:
+    """Return atlas indices where the upper-bound step function changes."""
+
+    indices: list[int] = []
+    previous: int | None = None
+    for index in range(varying_limit + 1):
+        upper = (
+            atlas.upper_bound(fixed_index, index)
+            if horizontal
+            else atlas.upper_bound(index, fixed_index)
+        )
+        if upper is None:
+            continue
+        if previous is None or upper != previous:
+            indices.append(index)
+        previous = upper
+    return indices
+
+
+def add_threshold_lines(
+    lines: set[Fraction],
+    *,
+    extent: Fraction,
+    threshold_index: int,
+) -> None:
+    coordinate = Fraction(threshold_index, ATLAS_SCALE)
+    if 0 <= coordinate <= extent:
+        lines.add(coordinate)
+        lines.add(extent - coordinate)
+
+
+def parse_extra_lines(texts: Sequence[str], name: str) -> list[Fraction]:
+    values: list[Fraction] = []
+    for text in texts:
+        for part in text.split(","):
+            part = part.strip()
+            if part:
+                values.append(parse_fraction(part, name))
+    return values
+
+
+def build_lines(
+    *,
+    a: Fraction,
+    b: Fraction,
+    denominator: int,
+    atlas: Atlas,
+    extra_x: Sequence[Fraction],
+    extra_y: Sequence[Fraction],
+) -> tuple[list[int], list[int], dict[str, object]]:
+    a_units = fraction_to_line_units(a, denominator)
+    b_units = fraction_to_line_units(b, denominator)
+    a_index = atlas_index(a_units, denominator)
+    b_index = atlas_index(b_units, denominator)
+
+    x_fractions: set[Fraction] = {Fraction(0), a}
+    y_fractions: set[Fraction] = {Fraction(0), b}
+    x_thresholds = threshold_indices(
+        atlas,
+        varying_limit=a_index,
+        fixed_index=b_index,
+        horizontal=False,
+    )
+    y_thresholds = threshold_indices(
+        atlas,
+        varying_limit=b_index,
+        fixed_index=a_index,
+        horizontal=True,
+    )
+    for index in x_thresholds:
+        add_threshold_lines(x_fractions, extent=a, threshold_index=index)
+    for index in y_thresholds:
+        add_threshold_lines(y_fractions, extent=b, threshold_index=index)
+
+    for value in extra_x:
+        if value < 0 or value > a:
+            raise SystemExit(f"--extra-x-line {value} is outside [0,{a}]")
+        x_fractions.add(value)
+    for value in extra_y:
+        if value < 0 or value > b:
+            raise SystemExit(f"--extra-y-line {value} is outside [0,{b}]")
+        y_fractions.add(value)
+
+    x_lines = sorted(fraction_to_line_units(value, denominator) for value in x_fractions)
+    y_lines = sorted(fraction_to_line_units(value, denominator) for value in y_fractions)
+    metadata = {
+        "x_threshold_indices": x_thresholds,
+        "y_threshold_indices": y_thresholds,
+        "atlas_indices": [a_index, b_index],
+    }
+    return x_lines, y_lines, metadata
+
+
+def interval_max_distance(
+    left_a: int,
+    right_a: int,
+    left_b: int,
+    right_b: int,
+) -> int:
+    return max(abs(right_b - left_a), abs(right_a - left_b))
+
+
+def cells_incompatible(
+    first: AbstractCell,
+    second: AbstractCell,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+) -> bool:
+    dx = interval_max_distance(
+        x_lines[first.x_low],
+        x_lines[first.x_high],
+        x_lines[second.x_low],
+        x_lines[second.x_high],
+    )
+    dy = interval_max_distance(
+        y_lines[first.y_low],
+        y_lines[first.y_high],
+        y_lines[second.y_low],
+        y_lines[second.y_high],
+    )
+    return dx * dx + dy * dy < denominator * denominator
+
+
+def add_basic_line_constraints(
+    solver: Solver,
+    line_vars: LineVars,
+) -> int:
+    clauses = 0
+    for square in range(line_vars.n):
+        clauses += add_clause(solver, [line_vars.x(square, 0)])
+        clauses += add_clause(solver, [-line_vars.x(square, line_vars.x_count - 1)])
+        clauses += add_clause(solver, [line_vars.y(square, 0)])
+        clauses += add_clause(solver, [-line_vars.y(square, line_vars.y_count - 1)])
+
+        for line in range(line_vars.x_count - 1):
+            clauses += add_clause(
+                solver,
+                [-line_vars.x(square, line + 1), line_vars.x(square, line)],
+            )
+        for line in range(line_vars.y_count - 1):
+            clauses += add_clause(
+                solver,
+                [-line_vars.y(square, line + 1), line_vars.y(square, line)],
+            )
+
+    for square in range(line_vars.n - 1):
+        for line in range(line_vars.x_count):
+            clauses += add_clause(
+                solver,
+                [-line_vars.x(square, line), line_vars.x(square + 1, line)],
+            )
+    return clauses
+
+
+def add_order_bound_constraints(
+    solver: Solver,
+    line_vars: LineVars,
+    *,
+    x_lines: Sequence[int],
+    b_units: int,
+    denominator: int,
+    atlas: Atlas,
+) -> tuple[int, list[dict[str, object]]]:
+    clauses = 0
+    constraints: list[dict[str, object]] = []
+    full_width = x_lines[-1]
+    full_height_index = atlas_index(b_units, denominator)
+    for square in range(line_vars.n):
+        left_count = square + 1
+        right_count = line_vars.n - square
+        for line_index, line in enumerate(x_lines):
+            left_width_index = atlas_index(line, denominator)
+            left_upper = atlas.upper_bound(left_width_index, full_height_index)
+            if left_upper is not None and left_upper < left_count:
+                clauses += add_clause(solver, [line_vars.x(square, line_index)])
+                constraints.append(
+                    {
+                        "square": square + 1,
+                        "line": line_index,
+                        "sense": "right_of",
+                        "width_index": left_width_index,
+                        "height_index": full_height_index,
+                        "upper": left_upper,
+                        "required_count": left_count,
+                    }
+                )
+
+            right_width_index = atlas_index(full_width - line, denominator)
+            right_upper = atlas.upper_bound(right_width_index, full_height_index)
+            if right_upper is not None and right_upper < right_count:
+                clauses += add_clause(solver, [-line_vars.x(square, line_index)])
+                constraints.append(
+                    {
+                        "square": square + 1,
+                        "line": line_index,
+                        "sense": "left_of",
+                        "width_index": right_width_index,
+                        "height_index": full_height_index,
+                        "upper": right_upper,
+                        "required_count": right_count,
+                    }
+                )
+    return clauses, constraints
+
+
+def abstract_cells(x_count: int, y_count: int) -> list[AbstractCell]:
+    return [
+        AbstractCell(x_low=x, x_high=x + 1, y_low=y, y_high=y + 1)
+        for x in range(x_count - 1)
+        for y in range(y_count - 1)
+    ]
+
+
+def add_pairwise_distance_clauses(
+    solver: Solver,
+    line_vars: LineVars,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    max_pair_clauses: int,
+) -> tuple[int, int]:
+    clauses = 0
+    incompatible_cell_pairs = 0
+    cells = abstract_cells(len(x_lines), len(y_lines))
+    incompatible_pairs: list[tuple[AbstractCell, AbstractCell]] = []
+    for first in cells:
+        for second in cells:
+            if x_lines[first.x_low] > x_lines[second.x_high]:
+                continue
+            if not cells_incompatible(
+                first,
+                second,
+                x_lines=x_lines,
+                y_lines=y_lines,
+                denominator=denominator,
+            ):
+                continue
+            incompatible_pairs.append((first, second))
+    incompatible_cell_pairs = len(incompatible_pairs)
+
+    for square, other in itertools.combinations(range(line_vars.n), 2):
+        for first, second in incompatible_pairs:
+            literals = line_vars.cell_literals(square, first)
+            literals.extend(line_vars.cell_literals(other, second))
+            clauses += 1
+            if clauses > max_pair_clauses:
+                raise SystemExit(
+                    "pairwise line-cell clause budget exceeded "
+                    f"({max_pair_clauses}). Try fewer lines or raise "
+                    "--max-pair-clauses for this targeted run."
+                )
+            solver.add_clause([-literal for literal in literals])
+    return clauses, incompatible_cell_pairs
+
+
+def box_cell(box: CenterBox) -> AbstractCell:
+    return AbstractCell(
+        x_low=box.x_low,
+        x_high=box.x_high,
+        y_low=box.y_low,
+        y_high=box.y_high,
+    )
+
+
+def find_pairwise_violations(
+    boxes: Sequence[CenterBox],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    max_violations: int,
+) -> list[PairwiseViolation]:
+    violations: list[PairwiseViolation] = []
+    for first, second in itertools.combinations(boxes, 2):
+        first_cell = box_cell(first)
+        second_cell = box_cell(second)
+        if cells_incompatible(
+            first_cell,
+            second_cell,
+            x_lines=x_lines,
+            y_lines=y_lines,
+            denominator=denominator,
+        ):
+            violations.append(
+                PairwiseViolation(
+                    first=first.square,
+                    second=second.square,
+                    first_cell=first_cell,
+                    second_cell=second_cell,
+                )
+            )
+            if len(violations) >= max_violations:
+                break
+    return violations
+
+
+def pairwise_cut_key(
+    violation: PairwiseViolation,
+) -> tuple[int, int, AbstractCell, AbstractCell]:
+    return (
+        violation.first,
+        violation.second,
+        violation.first_cell,
+        violation.second_cell,
+    )
+
+
+def add_pairwise_violation_cut(
+    solver: Solver,
+    line_vars: LineVars,
+    violation: PairwiseViolation,
+) -> int:
+    literals = line_vars.cell_literals(violation.first, violation.first_cell)
+    literals.extend(line_vars.cell_literals(violation.second, violation.second_cell))
+    return add_clause(solver, [-literal for literal in literals])
+
+
+def transition_interval(model: set[int], variables: Sequence[int]) -> tuple[int, int]:
+    true_indices = [index for index, variable in enumerate(variables) if variable in model]
+    false_indices = [index for index, variable in enumerate(variables) if variable not in model]
+    if not true_indices or not false_indices:
+        raise RuntimeError("line assignment is missing a boundary transition")
+    low = max(true_indices)
+    high = min(index for index in false_indices if index > low)
+    return low, high
+
+
+def model_boxes(model: Sequence[int], line_vars: LineVars) -> list[CenterBox]:
+    positives = {literal for literal in model if literal > 0}
+    boxes: list[CenterBox] = []
+    for square in range(line_vars.n):
+        x_low, x_high = transition_interval(
+            positives,
+            [line_vars.x(square, line) for line in range(line_vars.x_count)],
+        )
+        y_low, y_high = transition_interval(
+            positives,
+            [line_vars.y(square, line) for line in range(line_vars.y_count)],
+        )
+        boxes.append(
+            CenterBox(
+                square=square,
+                x_low=x_low,
+                x_high=x_high,
+                y_low=y_low,
+                y_high=y_high,
+            )
+        )
+    return boxes
+
+
+def box_payload(
+    boxes: Sequence[CenterBox],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+) -> list[dict[str, object]]:
+    return [
+        {
+            "square": box.square + 1,
+            "x_line_indices": [box.x_low, box.x_high],
+            "y_line_indices": [box.y_low, box.y_high],
+            "x_interval": [
+                str(Fraction(x_lines[box.x_low], denominator)),
+                str(Fraction(x_lines[box.x_high], denominator)),
+            ],
+            "y_interval": [
+                str(Fraction(y_lines[box.y_low], denominator)),
+                str(Fraction(y_lines[box.y_high], denominator)),
+            ],
+        }
+        for box in boxes
+    ]
+
+
+def find_rectangle_violations(
+    boxes: Sequence[CenterBox],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    atlas: Atlas,
+    max_violations: int,
+    max_rectangle_checks: int,
+) -> tuple[list[RectangleViolation], int, bool]:
+    x_lefts = sorted({box.x_low for box in boxes})
+    x_rights = sorted({box.x_high for box in boxes})
+    y_bottoms = sorted({box.y_low for box in boxes})
+    y_tops = sorted({box.y_high for box in boxes})
+    checks = 0
+    truncated = False
+    best_by_key: dict[tuple[int, int, int, int, int], RectangleViolation] = {}
+
+    for left in x_lefts:
+        for right in x_rights:
+            if right <= left:
+                continue
+            width_index = atlas_index(x_lines[right] - x_lines[left], denominator)
+            for bottom in y_bottoms:
+                for top in y_tops:
+                    if top <= bottom:
+                        continue
+                    checks += 1
+                    if checks > max_rectangle_checks:
+                        truncated = True
+                        break
+                    inside = tuple(
+                        box.square
+                        for box in boxes
+                        if left <= box.x_low
+                        and box.x_high <= right
+                        and bottom <= box.y_low
+                        and box.y_high <= top
+                    )
+                    if len(inside) <= 1:
+                        continue
+                    height_index = atlas_index(
+                        y_lines[top] - y_lines[bottom],
+                        denominator,
+                    )
+                    upper = atlas.upper_bound(width_index, height_index)
+                    if upper is None or len(inside) <= upper:
+                        continue
+                    violation = RectangleViolation(
+                        left=left,
+                        right=right,
+                        bottom=bottom,
+                        top=top,
+                        width_index=width_index,
+                        height_index=height_index,
+                        upper=upper,
+                        inside=inside,
+                    )
+                    key = (left, right, bottom, top, upper)
+                    best_by_key[key] = violation
+                if truncated:
+                    break
+            if truncated:
+                break
+        if truncated:
+            break
+
+    violations = sorted(
+        best_by_key.values(),
+        key=lambda violation: (
+            -violation.overage,
+            violation.upper,
+            violation.width_index * violation.height_index,
+            violation.width_index + violation.height_index,
+            len(violation.inside),
+        ),
+    )
+    return violations[:max_violations], checks, truncated
+
+
+def add_rectangle_cut(
+    solver: Solver,
+    vpool: IDPool,
+    line_vars: LineVars,
+    violation: RectangleViolation,
+) -> int:
+    clauses = 0
+    inside_literals: list[int] = []
+    for square in range(line_vars.n):
+        inside = vpool.id(
+            (
+                "inside",
+                violation.left,
+                violation.right,
+                violation.bottom,
+                violation.top,
+                violation.upper,
+                square,
+            )
+        )
+        inside_literals.append(inside)
+        condition = line_vars.rectangle_literals(
+            square,
+            left=violation.left,
+            right=violation.right,
+            bottom=violation.bottom,
+            top=violation.top,
+        )
+        clauses += add_clause(solver, [-literal for literal in condition] + [inside])
+    clauses += add_cardinality_atmost(
+        solver,
+        vpool,
+        inside_literals,
+        violation.upper,
+    )
+    return clauses
+
+
+def violation_payload(
+    violation: RectangleViolation,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+) -> dict[str, object]:
+    return {
+        "inside": [square + 1 for square in violation.inside],
+        "x_line_indices": [violation.left, violation.right],
+        "y_line_indices": [violation.bottom, violation.top],
+        "x_interval": [
+            str(Fraction(x_lines[violation.left], denominator)),
+            str(Fraction(x_lines[violation.right], denominator)),
+        ],
+        "y_interval": [
+            str(Fraction(y_lines[violation.bottom], denominator)),
+            str(Fraction(y_lines[violation.top], denominator)),
+        ],
+        "width_index": violation.width_index,
+        "height_index": violation.height_index,
+        "upper": violation.upper,
+        "overage": violation.overage,
+    }
+
+
+def pairwise_violation_payload(
+    violation: PairwiseViolation,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+) -> dict[str, object]:
+    def cell_payload(cell: AbstractCell) -> dict[str, object]:
+        return {
+            "x_line_indices": [cell.x_low, cell.x_high],
+            "y_line_indices": [cell.y_low, cell.y_high],
+            "x_interval": [
+                str(Fraction(x_lines[cell.x_low], denominator)),
+                str(Fraction(x_lines[cell.x_high], denominator)),
+            ],
+            "y_interval": [
+                str(Fraction(y_lines[cell.y_low], denominator)),
+                str(Fraction(y_lines[cell.y_high], denominator)),
+            ],
+        }
+
+    return {
+        "squares": [violation.first + 1, violation.second + 1],
+        "first_cell": cell_payload(violation.first_cell),
+        "second_cell": cell_payload(violation.second_cell),
+    }
+
+
+def solve(args: argparse.Namespace) -> dict[str, object]:
+    started = time.monotonic()
+    a = parse_fraction(args.a, "--a")
+    b = parse_fraction(args.b, "--b")
+    if args.n <= 0:
+        raise SystemExit("--n must be positive")
+    extra_x = parse_extra_lines(args.extra_x_line, "--extra-x-line")
+    extra_y = parse_extra_lines(args.extra_y_line, "--extra-y-line")
+    denominator = lcm(
+        [a.denominator, b.denominator, ATLAS_SCALE]
+        + [value.denominator for value in extra_x]
+        + [value.denominator for value in extra_y]
+    )
+    a_units = fraction_to_line_units(a, denominator)
+    b_units = fraction_to_line_units(b, denominator)
+    atlas = read_atlas(args.atlas_path)
+    atlas_sha256 = file_sha256(args.atlas_path)
+    full_width_index = atlas_index(a_units, denominator)
+    full_height_index = atlas_index(b_units, denominator)
+    full_upper = atlas.upper_bound(full_width_index, full_height_index)
+    if full_upper is not None and full_upper < args.n and not args.ignore_full_atlas_upper:
+        return {
+            "status": "unsat",
+            "reason": "atlas_full_rectangle",
+            "a": args.a,
+            "b": args.b,
+            "n": args.n,
+            "atlas_path": str(args.atlas_path),
+            "atlas_sha256": atlas_sha256,
+            "atlas_indices": [full_width_index, full_height_index],
+            "atlas_upper": full_upper,
+            "target_upper_bound": args.n - 1,
+            "elapsed_seconds": time.monotonic() - started,
+        }
+    if args.ignore_full_atlas_upper:
+        atlas.upper.pop((full_width_index, full_height_index), None)
+        atlas.upper.pop((full_height_index, full_width_index), None)
+
+    x_lines, y_lines, line_metadata = build_lines(
+        a=a,
+        b=b,
+        denominator=denominator,
+        atlas=atlas,
+        extra_x=extra_x,
+        extra_y=extra_y,
+    )
+    if len(x_lines) < 2 or len(y_lines) < 2:
+        raise RuntimeError("line construction produced a degenerate partition")
+
+    vpool = IDPool()
+    line_vars = LineVars(args.n, len(x_lines), len(y_lines), vpool)
+    cegar_iterations = 0
+    initial_clauses = 0
+    lazy_rectangle_cuts = 0
+    lazy_rectangle_clauses = 0
+    lazy_pairwise_cuts = 0
+    last_boxes: list[CenterBox] = []
+    last_pairwise_violations: list[PairwiseViolation] = []
+    last_violations: list[RectangleViolation] = []
+    last_rectangle_checks = 0
+    last_rectangle_checks_truncated = False
+    rectangle_cut_keys: set[tuple[int, int, int, int, int]] = set()
+    pairwise_cut_keys: set[tuple[int, int, AbstractCell, AbstractCell]] = set()
+    status = "unknown"
+
+    with Solver(name=args.solver) as solver:
+        line_clauses = add_basic_line_constraints(solver, line_vars)
+        initial_clauses += line_clauses
+        order_bound_clauses, order_bounds = add_order_bound_constraints(
+            solver,
+            line_vars,
+            x_lines=x_lines,
+            b_units=b_units,
+            denominator=denominator,
+            atlas=atlas,
+        )
+        initial_clauses += order_bound_clauses
+        if args.verbose:
+            print(
+                "line-sat lines: "
+                f"x_lines={len(x_lines)}, y_lines={len(y_lines)}, "
+                f"cells={(len(x_lines) - 1) * (len(y_lines) - 1)}, "
+                f"line/order_clauses={initial_clauses}, "
+                f"pairwise_mode={args.pairwise_mode}"
+            )
+        if args.pairwise_mode == "upfront":
+            pairwise_clauses, incompatible_cell_pairs = add_pairwise_distance_clauses(
+                solver,
+                line_vars,
+                x_lines=x_lines,
+                y_lines=y_lines,
+                denominator=denominator,
+                max_pair_clauses=args.max_pair_clauses,
+            )
+        else:
+            pairwise_clauses = 0
+            incompatible_cell_pairs = 0
+        initial_clauses += pairwise_clauses
+        if args.verbose:
+            print(
+                "line-sat setup: "
+                f"x_lines={len(x_lines)}, y_lines={len(y_lines)}, "
+                f"cells={(len(x_lines) - 1) * (len(y_lines) - 1)}, "
+                f"initial_clauses={initial_clauses}, "
+                f"pairwise_clauses={pairwise_clauses}, "
+                f"order_bound_units={len(order_bounds)}"
+            )
+
+        while cegar_iterations < args.max_iterations:
+            cegar_iterations += 1
+            iteration_started = time.monotonic()
+            sat = solver.solve()
+            solve_elapsed = time.monotonic() - iteration_started
+            if not sat:
+                status = "unsat"
+                break
+
+            last_boxes = model_boxes(solver.get_model(), line_vars)
+            pairwise_violations = (
+                []
+                if args.pairwise_mode != "lazy"
+                else find_pairwise_violations(
+                    last_boxes,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                    max_violations=args.max_pairwise_violations_per_iteration,
+                )
+            )
+            last_pairwise_violations = pairwise_violations
+            violations, checks, truncated = find_rectangle_violations(
+                last_boxes,
+                x_lines=x_lines,
+                y_lines=y_lines,
+                denominator=denominator,
+                atlas=atlas,
+                max_violations=args.max_violations_per_iteration,
+                max_rectangle_checks=args.max_rectangle_checks,
+            )
+            last_violations = violations
+            last_rectangle_checks = checks
+            last_rectangle_checks_truncated = truncated
+            if args.verbose:
+                print(
+                    "iteration "
+                    f"{cegar_iterations}: sat in {solve_elapsed:.3f}s, "
+                    f"rectangle_checks={checks}"
+                    f"{' (truncated)' if truncated else ''}, "
+                    f"pairwise_violations={len(pairwise_violations)}, "
+                    f"rectangle_violations={len(violations)}"
+                )
+                if args.report_boxes:
+                    for box in box_payload(
+                        last_boxes,
+                        x_lines=x_lines,
+                        y_lines=y_lines,
+                        denominator=denominator,
+                    ):
+                        print(f"  square {box['square']}: x={box['x_interval']} y={box['y_interval']}")
+                for violation in violations[: args.report_violations]:
+                    payload = violation_payload(
+                        violation,
+                        x_lines=x_lines,
+                        y_lines=y_lines,
+                        denominator=denominator,
+                    )
+                    print(
+                        "  cut: "
+                        f"inside={payload['inside']}, "
+                        f"x={payload['x_interval']}, y={payload['y_interval']}, "
+                        f"upper={payload['upper']}, overage={payload['overage']}"
+                    )
+
+            added_pairwise = 0
+            for violation in pairwise_violations:
+                key = pairwise_cut_key(violation)
+                if key in pairwise_cut_keys:
+                    continue
+                pairwise_cut_keys.add(key)
+                added_pairwise += add_pairwise_violation_cut(
+                    solver,
+                    line_vars,
+                    violation,
+                )
+                lazy_pairwise_cuts += 1
+            if added_pairwise > 0:
+                if args.verbose:
+                    print(
+                        f"iteration {cegar_iterations}: added "
+                        f"{added_pairwise} lazy pairwise clauses"
+                    )
+
+            added_this_iteration = 0
+            for violation in violations:
+                key = (
+                    violation.left,
+                    violation.right,
+                    violation.bottom,
+                    violation.top,
+                    violation.upper,
+                )
+                if key in rectangle_cut_keys:
+                    continue
+                rectangle_cut_keys.add(key)
+                added_this_iteration += add_rectangle_cut(
+                    solver,
+                    vpool,
+                    line_vars,
+                    violation,
+                )
+                lazy_rectangle_cuts += 1
+            lazy_rectangle_clauses += added_this_iteration
+            if added_this_iteration > 0:
+                if args.verbose:
+                    print(
+                        f"iteration {cegar_iterations}: added "
+                        f"{added_this_iteration} rectangle-cut clauses"
+                    )
+            if added_pairwise + added_this_iteration > 0:
+                continue
+            if truncated:
+                status = "unknown"
+                break
+            status = "sat"
+            break
+        else:
+            status = "iteration_limit"
+
+        result: dict[str, object] = {
+            "status": status,
+            "a": args.a,
+            "b": args.b,
+            "n": args.n,
+            "solver": args.solver,
+            "atlas_path": str(args.atlas_path),
+            "atlas_sha256": atlas_sha256,
+            "atlas_indices": [full_width_index, full_height_index],
+            "atlas_upper": full_upper,
+            "ignore_full_atlas_upper": args.ignore_full_atlas_upper,
+            "denominator": denominator,
+            "x_lines": line_payload(x_lines, denominator),
+            "y_lines": line_payload(y_lines, denominator),
+            "x_line_count": len(x_lines),
+            "y_line_count": len(y_lines),
+            "abstract_cell_count": (len(x_lines) - 1) * (len(y_lines) - 1),
+            "line_metadata": line_metadata,
+            "variables": vpool.top,
+            "initial_clauses": initial_clauses,
+            "line_clauses": line_clauses,
+            "order_bound_clauses": order_bound_clauses,
+            "order_bounds": order_bounds[: args.report_order_bounds],
+            "order_bound_count": len(order_bounds),
+            "pairwise_clauses": pairwise_clauses,
+            "incompatible_cell_pairs": incompatible_cell_pairs,
+            "lazy_rectangle_cuts": lazy_rectangle_cuts,
+            "lazy_rectangle_clauses": lazy_rectangle_clauses,
+            "lazy_pairwise_cuts": lazy_pairwise_cuts,
+            "cegar_iterations": cegar_iterations,
+            "max_iterations": args.max_iterations,
+            "pairwise_mode": args.pairwise_mode,
+            "max_pair_clauses": args.max_pair_clauses,
+            "max_pairwise_violations_per_iteration": (
+                args.max_pairwise_violations_per_iteration
+            ),
+            "max_rectangle_checks": args.max_rectangle_checks,
+            "last_rectangle_checks": last_rectangle_checks,
+            "last_rectangle_checks_truncated": last_rectangle_checks_truncated,
+            "elapsed_seconds": time.monotonic() - started,
+            "solver_stats": solver.accum_stats(),
+        }
+        if status == "unsat":
+            result["certificate_kind"] = "line_sat_unsat_run_v1"
+            result["target_upper_bound"] = args.n - 1
+        if last_boxes:
+            result["center_boxes"] = box_payload(
+                last_boxes,
+                x_lines=x_lines,
+                y_lines=y_lines,
+                denominator=denominator,
+            )
+        if last_pairwise_violations:
+            result["last_pairwise_violations"] = [
+                pairwise_violation_payload(
+                    violation,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                )
+                for violation in last_pairwise_violations[: args.report_violations]
+            ]
+        if last_violations:
+            result["last_violations"] = [
+                violation_payload(
+                    violation,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                )
+                for violation in last_violations[: args.report_violations]
+            ]
+        return result
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Try to refute an N-center packing with a sparse line-side SAT "
+            "abstraction and sound atlas rectangle CEGAR cuts."
+        )
+    )
+    parser.add_argument("--a", required=True, help="rectangle width")
+    parser.add_argument("--b", required=True, help="rectangle height")
+    parser.add_argument("--n", required=True, type=int, help="target number of centers")
+    parser.add_argument("--atlas-path", type=Path, default=Path("atlas/bounds.csv"))
+    parser.add_argument(
+        "--ignore-full-atlas-upper",
+        action="store_true",
+        help=(
+            "do not short-circuit from the current atlas upper bound for the "
+            "full target rectangle; useful when regenerating the proof that "
+            "created that atlas row"
+        ),
+    )
+    parser.add_argument("--solver", default="glucose3")
+    parser.add_argument("--max-iterations", type=int, default=100)
+    parser.add_argument(
+        "--pairwise-mode",
+        choices=["upfront", "lazy", "none"],
+        default="upfront",
+        help=(
+            "upfront adds all abstract-cell pairwise distance clauses; lazy "
+            "adds only violated pairwise box clauses seen in SAT models; none "
+            "keeps the relaxation without pairwise distance cuts"
+        ),
+    )
+    parser.add_argument("--max-pair-clauses", type=int, default=5_000_000)
+    parser.add_argument("--max-pairwise-violations-per-iteration", type=int, default=256)
+    parser.add_argument("--max-rectangle-checks", type=int, default=2_000_000)
+    parser.add_argument("--max-violations-per-iteration", type=int, default=8)
+    parser.add_argument(
+        "--extra-x-line",
+        action="append",
+        default=[],
+        help="extra vertical line coordinate; may be repeated or comma-separated",
+    )
+    parser.add_argument(
+        "--extra-y-line",
+        action="append",
+        default=[],
+        help="extra horizontal line coordinate; may be repeated or comma-separated",
+    )
+    parser.add_argument("--report-violations", type=int, default=5)
+    parser.add_argument("--report-order-bounds", type=int, default=20)
+    parser.add_argument("--report-boxes", action="store_true")
+    parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--out", type=Path)
+    return parser
+
+
+def main() -> None:
+    parser = build_parser()
+    args = parser.parse_args()
+    result = solve(args)
+    print(
+        "{status}: lines={x_lines}x{y_lines}, cells={cells}, vars={vars}, "
+        "initial_clauses={initial}, pairwise={pairwise}, iterations={iterations}, "
+        "pairwise_cuts={pairwise_cuts}, rectangle_cuts={cuts}, "
+        "elapsed={elapsed:.3f}s".format(
+            status=result["status"],
+            x_lines=result.get("x_line_count", "-"),
+            y_lines=result.get("y_line_count", "-"),
+            cells=result.get("abstract_cell_count", "-"),
+            vars=result.get("variables", "-"),
+            initial=result.get("initial_clauses", 0),
+            pairwise=result.get("pairwise_clauses", 0),
+            iterations=result.get("cegar_iterations", 0),
+            pairwise_cuts=result.get("lazy_pairwise_cuts", 0),
+            cuts=result.get("lazy_rectangle_cuts", 0),
+            elapsed=float(result["elapsed_seconds"]),
+        )
+    )
+    if args.out is not None:
+        write_result(args.out, result)
+        print(f"wrote {args.out}")
+
+
+if __name__ == "__main__":
+    main()
