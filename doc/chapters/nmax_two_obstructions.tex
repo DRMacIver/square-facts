@@ -226,6 +226,10 @@ Since \(|x|\leq\tau\), and
 \]
 for \(0\leq\theta\leq\pi/4\), this second expression is also at least \(1\).
 Thus every such chord has length at least \(1\).
+The Lean formalization now checks the central-region line section in open form:
+for strict \(|x|<(c-s)/2\), the segment of length \(1/c\) centered at
+height \(xs/c\) lies in the open rotated square.  The off-central chord formula
+is still tracked as the remaining line-section step.
 \end{proof}
 
 \begin{lemma}[Offset square chord]\label{lem:offset-square-chord}

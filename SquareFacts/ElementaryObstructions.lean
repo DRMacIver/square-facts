@@ -404,6 +404,79 @@ lemma offsetSquareChord_algebra
     nlinarith
   exact (sq_le_sq₀ hleft_nonneg hright_nonneg).1 hsquares
 
+private lemma orderedCircle_firstCoord_pos
+    {c s : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1) :
+    0 < c := by
+  have hc0 : 0 ≤ c := le_trans hs0 hsc
+  by_contra hnot
+  have hc_le : c ≤ 0 := le_of_not_gt hnot
+  have hc_eq : c = 0 := le_antisymm hc_le hc0
+  have hs_le : s ≤ 0 := by simpa [hc_eq] using hsc
+  have hs_eq : s = 0 := le_antisymm hs_le hs0
+  nlinarith
+
+/--
+Central vertical chord section for Lemma `lem:short-offset-square-chord`.
+
+After rotating coordinates so the test line is vertical, if the horizontal
+offset `x` lies strictly inside the central region `|x| < (c - s) / 2`, then
+the open segment of length `1 / c`, centered at height `x * s / c`, lies in
+the open rotated square.
+-/
+lemma centralVerticalChord_mem_openUnitSquare
+    {c s x t : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hx : |x| < (c - s) / 2)
+    (ht : |t| < 1 / (2 * c)) :
+    ((x, x * s / c + t) : Point) ∈ openUnitSquare (0, 0) c s := by
+  have hc_pos : 0 < c := orderedCircle_firstCoord_pos hs0 hsc hcircle
+  have hc_ne : c ≠ 0 := ne_of_gt hc_pos
+  have hcircle_div : c + s ^ 2 / c = 1 / c := by
+    field_simp [hc_ne]
+    nlinarith [hcircle]
+  have hproj₁ :
+      x * c + (x * s / c + t) * s = x / c + t * s := by
+    calc
+      x * c + (x * s / c + t) * s = x * (c + s ^ 2 / c) + t * s := by
+        ring
+      _ = x * (1 / c) + t * s := by rw [hcircle_div]
+      _ = x / c + t * s := by ring
+  have hproj₂ :
+      -(x * s) + (x * s / c + t) * c = t * c := by
+    field_simp [hc_ne]
+    ring
+  have hx_div_lt : |x| / c < (c - s) / (2 * c) := by
+    have hx_div := div_lt_div_of_pos_right hx hc_pos
+    convert hx_div using 1
+    ring
+  have ht_mul_le : |t| * s ≤ (1 / (2 * c)) * s :=
+    mul_le_mul_of_nonneg_right (le_of_lt ht) hs0
+  have htarget₁ : (c - s) / (2 * c) + (1 / (2 * c)) * s = 1 / 2 := by
+    field_simp [hc_ne]
+    ring
+  have hsum_lt : |x| / c + |t| * s < 1 / 2 := by
+    nlinarith
+  have hfirst_abs : |x / c + t * s| < 1 / 2 := by
+    calc
+      |x / c + t * s| ≤ |x / c| + |t * s| := abs_add_le _ _
+      _ = |x| / c + |t| * s := by
+        rw [abs_div, abs_of_pos hc_pos, abs_mul, abs_of_nonneg hs0]
+      _ < 1 / 2 := hsum_lt
+  have ht_mul_lt : |t| * c < 1 / 2 := by
+    have hmul := mul_lt_mul_of_pos_right ht hc_pos
+    have htarget₂ : (1 / (2 * c)) * c = 1 / 2 := by
+      field_simp [hc_ne]
+    nlinarith
+  have hsecond_abs : |t * c| < 1 / 2 := by
+    calc
+      |t * c| = |t| * c := by rw [abs_mul, abs_of_pos hc_pos]
+      _ < 1 / 2 := ht_mul_lt
+  unfold openUnitSquare
+  constructor
+  · simpa [hproj₁] using hfirst_abs
+  · simpa [hproj₂] using hsecond_abs
+
 private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
   rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
