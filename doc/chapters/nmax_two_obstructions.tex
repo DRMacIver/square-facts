@@ -286,14 +286,18 @@ hypothesis.
 
 \begin{theorem}[Diagonal-sensitive three-square area obstruction]
 \label{thm:three-square-area-diagonal}
-Let \(D=\sqrt{a^2+b^2}<2\).  If
+If \(a,b\geq0\) and
 \[
-  2ab < D\sqrt{4-D^2},
+  4a^2b^2 < (a^2+b^2)(4-a^2-b^2),
 \]
 then \(\Nmax(a,b)\leq2\).
 \end{theorem}
 
 \begin{proof}
+Put \(R=a^2+b^2\).  The hypothesis implies \(R(4-R)>0\), because
+\(4a^2b^2\geq0\).  Since \(R\geq0\), this gives \(R<4\).  Let
+\(D=\sqrt R\), so \(D<2\).
+
 Suppose three interior-disjoint unit squares have centers \(A,B,C\) in an
 \(a\times b\) rectangle.  The rectangle bounds every center distance by \(D\),
 and Lemma~\ref{lem:triangle-rectangle} bounds the center-triangle area by
@@ -301,13 +305,17 @@ and Lemma~\ref{lem:triangle-rectangle} bounds the center-triangle area by
   [ABC]\leq\frac{ab}{2}.
 \]
 
-We claim that any such center triangle has area at least
+We claim that any such center triangle has squared area at least
 \[
-  \frac{D\sqrt{4-D^2}}{4}.
+  \frac{R(4-R)}{16}.
 \]
 If the triangle is non-obtuse, this follows from
-Lemma~\ref{lem:center-area}, since \(D\sqrt{4-D^2}/4\leq1/2\) for
-\(0\leq D<2\).
+Lemma~\ref{lem:center-area}: its area is at least \(1/2\), hence its squared
+area is at least \(1/4\), and
+\[
+  R(4-R)\leq 4
+\]
+is just \((R-2)^2\geq0\).
 
 It remains to consider the obtuse case.  Let \(c\) be the longest side.  The
 other two sides have length at least \(1\), and \(c\leq D<2\).  Taking the
@@ -328,15 +336,17 @@ In an obtuse triangle with the other two sides at least \(1\), one has
 \[
   [ABC]\geq\frac{D\sqrt{4-D^2}}{4}.
 \]
+Squaring gives the claimed lower bound \(R(4-R)/16\).
 
-Combining the upper and lower area estimates gives
+Since \(a,b\geq0\), the upper area estimate can also be squared.  Combining the
+upper and lower squared estimates gives
 \[
-  \frac{ab}{2}\geq\frac{D\sqrt{4-D^2}}{4},
+  \frac{a^2b^2}{4}\geq\frac{R(4-R)}{16},
 \]
 contrary to the hypothesis.
 The corresponding Lean theorem checks the reduction in the equivalent
-squared-coordinate form, with Lemma~\ref{lem:center-area} left as an explicit
-hypothesis.
+squared-coordinate form and derives \(R<4\) from the displayed hypothesis, with
+Lemma~\ref{lem:center-area} left as an explicit hypothesis.
 \end{proof}
 
 \begin{lemma}[Short-offset square chord]\label{lem:short-offset-square-chord}

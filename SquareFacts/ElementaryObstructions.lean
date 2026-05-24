@@ -9514,15 +9514,14 @@ Squared-coordinate formal version of Theorem
 `doc/chapters/nmax_two_obstructions.tex`, conditional on the quoted
 center-area lemma.
 
-The TeX statement writes `D = sqrt (a ^ 2 + b ^ 2)` and assumes
-`2 * a * b < D * sqrt (4 - D ^ 2)`.  For nonnegative `a` and `b`, the
-polynomial hypothesis below is its squared form.  The only center-area input is
+The TeX statement is written in the same squared-coordinate form.  This avoids
+carrying a separate `sqrt (a ^ 2 + b ^ 2) < 2` hypothesis: the polynomial
+hypothesis already forces `a ^ 2 + b ^ 2 < 4`.  The only center-area input is
 the compact branch; the metric branch reconstructs the full lemma when needed.
 -/
 theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea
     (hcompact : CenterAreaCompactBranch)
     {a b : ℝ} (ha0 : 0 ≤ a) (hb0 : 0 ≤ b)
-    (hdiag : a ^ 2 + b ^ 2 < 4)
     (harea_diag : 4 * (a * b) ^ 2 < (a ^ 2 + b ^ 2) * (4 - (a ^ 2 + b ^ 2)))
     {A B C : Point} {cA sA cB sB cC sC : ℝ}
     (hA : A ∈ RectangleScore.rectangle a b)
@@ -9537,7 +9536,19 @@ theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerA
     False := by
   have hcenterArea : CenterAreaLemma := centerAreaLemma_of_compactBranch hcompact
   let R : ℝ := a ^ 2 + b ^ 2
-  have hR4 : R < 4 := by simpa [R] using hdiag
+  have hR_nonneg : 0 ≤ R := by
+    dsimp [R]
+    positivity
+  have hR4 : R < 4 := by
+    have hleft_nonneg : 0 ≤ 4 * (a * b) ^ 2 := by positivity
+    have hprod_pos : 0 < R * (4 - R) :=
+      lt_of_le_of_lt hleft_nonneg (by simpa [R] using harea_diag)
+    by_contra hnot
+    have hRge : 4 ≤ R := le_of_not_gt hnot
+    have hfactor_nonpos : 4 - R ≤ 0 := by linarith
+    have hprod_nonpos : R * (4 - R) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos hR_nonneg hfactor_nonpos
+    linarith
   have hABge : 1 ≤ sqDistance A B := by
     simpa [sqDistance] using
       center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleA hcircleB hAB
@@ -11319,7 +11330,6 @@ Theorem `thm:three-square-area-diagonal`.
 theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_axisAlignedCentral
     (haxis : AxisAlignedCentralCompactBranch)
     {a b : ℝ} (ha0 : 0 ≤ a) (hb0 : 0 ≤ b)
-    (hdiag : a ^ 2 + b ^ 2 < 4)
     (harea_diag : 4 * (a * b) ^ 2 < (a ^ 2 + b ^ 2) * (4 - (a ^ 2 + b ^ 2)))
     {A B C : Point} {cA sA cB sB cC sC : ℝ}
     (hA : A ∈ RectangleScore.rectangle a b)
@@ -11334,7 +11344,7 @@ theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_axisAli
     False :=
   no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea
     (centerAreaCompactBranch_of_axisAlignedCentralCompactBranch haxis)
-    ha0 hb0 hdiag harea_diag hA hB hC hcircleA hcircleB hcircleC hAB hAC hBC
+    ha0 hb0 harea_diag hA hB hC hcircleA hcircleB hcircleC hAB hAC hBC
 
 /--
 Normalized-input reduction behind Theorem

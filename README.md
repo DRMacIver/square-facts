@@ -682,7 +682,9 @@ reuse.
 3. Continue formalizing `doc/chapters/nmax_two_obstructions.tex`; the
    elementary coordinate estimates and the reduction of the `1 x s` obstruction
    and the area-diameter, diagonal-sensitive, and wide-strip sheared-threshold
-   upper obstructions to the center-area input are checked.  The `r = 1`
+   upper obstructions to the center-area input are checked.  The
+   diagonal-sensitive reduction is stated in squared-coordinate form and derives
+   its diagonal-domain bound from the squared area hypothesis.  The `r = 1`
    two-column construction used for the construction half of the wide-strip
    sheared threshold is also checked.  The scalar inequalities used by the
    first two chord lemmas are checked, and the normalized vertical open-square
