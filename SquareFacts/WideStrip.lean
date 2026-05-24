@@ -18,6 +18,143 @@ private lemma width_ne_zero_of_wideStrip
   have hinv_pos : 0 < (1 : ℝ) / Real.sqrt 2 := one_div_pos.mpr hsqrt_pos
   exact ne_of_gt (lt_of_lt_of_le hinv_pos hw)
 
+private lemma sum_successive_sub (y : ℕ → ℝ) (n : ℕ) :
+    Finset.sum (Finset.range n) (fun i => y (i + 1) - y i) = y n - y 0 := by
+  induction n with
+  | zero =>
+      simp
+  | succ n ih =>
+      rw [Finset.sum_range_succ, ih]
+      ring
+
+/--
+Odd-cardinality ordered upper-bound bridge for
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+For a Nat-indexed ordered list of the first `2 * r + 1` centers, the
+consecutive-triple gap estimate gives the paired lower bounds used by the
+abstract odd-gap summation contradiction.
+-/
+theorem no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (hcenterArea : ElementaryObstructions.CenterAreaLemma)
+    (r : ℕ) {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < (r : ℝ) / w)
+    {P : ℕ → Point} {c s : ℕ → ℝ}
+    (hP : ∀ i, i ≤ 2 * r → P i ∈ RectangleScore.rectangle w h)
+    (hcircle : ∀ i, i ≤ 2 * r → c i ^ 2 + s i ^ 2 = 1)
+    (horder : ∀ i, i < 2 * r → (P i).2 ≤ (P (i + 1)).2)
+    (h01 : ∀ i, i < r →
+      Disjoint (openUnitSquare (P (2 * i)) (c (2 * i)) (s (2 * i)))
+        (openUnitSquare (P (2 * i + 1)) (c (2 * i + 1)) (s (2 * i + 1))))
+    (h02 : ∀ i, i < r →
+      Disjoint (openUnitSquare (P (2 * i)) (c (2 * i)) (s (2 * i)))
+        (openUnitSquare (P (2 * i + 2)) (c (2 * i + 2)) (s (2 * i + 2))))
+    (h12 : ∀ i, i < r →
+      Disjoint (openUnitSquare (P (2 * i + 1)) (c (2 * i + 1)) (s (2 * i + 1)))
+        (openUnitSquare (P (2 * i + 2)) (c (2 * i + 2)) (s (2 * i + 2)))) :
+    False := by
+  let g : ℕ → ℝ := fun i => (P (i + 1)).2 - (P i).2
+  have hsum_le : Finset.sum (Finset.range (2 * r)) g ≤ h := by
+    have hsum_eq : Finset.sum (Finset.range (2 * r)) g = (P (2 * r)).2 - (P 0).2 := by
+      simpa [g] using sum_successive_sub (fun i => (P i).2) (2 * r)
+    rcases (by simpa [RectangleScore.rectangle] using hP 0 (by omega)) with
+      ⟨hP0lo, _hP0hi⟩
+    rcases (by simpa [RectangleScore.rectangle] using hP (2 * r) (by omega)) with
+      ⟨_hPlastlo, hPlasthi⟩
+    have hP0y_nonneg : 0 ≤ (P 0).2 := by simpa using hP0lo.2
+    have hPlasty_le : (P (2 * r)).2 ≤ h := by simpa using hPlasthi.2
+    rw [hsum_eq]
+    linarith
+  have hpair : ∀ i < r, 1 / w ≤ g (2 * i) + g (2 * i + 1) := by
+    intro i hi
+    simpa [g, Nat.add_assoc] using
+      ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_centerArea
+        hcenterArea hw hw1
+        (hP (2 * i) (by omega))
+        (hP (2 * i + 1) (by omega))
+        (hP (2 * i + 2) (by omega))
+        (horder (2 * i) (by omega))
+        (horder (2 * i + 1) (by omega))
+        (hcircle (2 * i) (by omega))
+        (hcircle (2 * i + 1) (by omega))
+        (hcircle (2 * i + 2) (by omega))
+        (h01 i hi) (h02 i hi) (h12 i hi)
+  exact
+    LatticeConstructions.wideStripOddGapThresholdContradiction
+      (r := r) (w := w) (h := h) (d := Real.sqrt (1 - w ^ 2))
+      (width_ne_zero_of_wideStrip hw) g hsum_le hpair hh
+
+/--
+Even-cardinality ordered upper-bound bridge for
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+For a Nat-indexed ordered list of the first `2 * r + 2` centers, the first
+`2 * r` gaps are handled by consecutive triples and the last gap by the
+adjacent-pair lower bound.
+-/
+theorem no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (hcenterArea : ElementaryObstructions.CenterAreaLemma)
+    (r : ℕ) {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < (r : ℝ) / w + Real.sqrt (1 - w ^ 2))
+    {P : ℕ → Point} {c s : ℕ → ℝ}
+    (hP : ∀ i, i ≤ 2 * r + 1 → P i ∈ RectangleScore.rectangle w h)
+    (hcircle : ∀ i, i ≤ 2 * r + 1 → c i ^ 2 + s i ^ 2 = 1)
+    (horder : ∀ i, i < 2 * r + 1 → (P i).2 ≤ (P (i + 1)).2)
+    (h01 : ∀ i, i < r →
+      Disjoint (openUnitSquare (P (2 * i)) (c (2 * i)) (s (2 * i)))
+        (openUnitSquare (P (2 * i + 1)) (c (2 * i + 1)) (s (2 * i + 1))))
+    (h02 : ∀ i, i < r →
+      Disjoint (openUnitSquare (P (2 * i)) (c (2 * i)) (s (2 * i)))
+        (openUnitSquare (P (2 * i + 2)) (c (2 * i + 2)) (s (2 * i + 2))))
+    (h12 : ∀ i, i < r →
+      Disjoint (openUnitSquare (P (2 * i + 1)) (c (2 * i + 1)) (s (2 * i + 1)))
+        (openUnitSquare (P (2 * i + 2)) (c (2 * i + 2)) (s (2 * i + 2))))
+    (hlast_disj :
+      Disjoint (openUnitSquare (P (2 * r)) (c (2 * r)) (s (2 * r)))
+        (openUnitSquare (P (2 * r + 1)) (c (2 * r + 1)) (s (2 * r + 1)))) :
+    False := by
+  let g : ℕ → ℝ := fun i => (P (i + 1)).2 - (P i).2
+  have hsum_le : Finset.sum (Finset.range (2 * r + 1)) g ≤ h := by
+    have hsum_eq :
+        Finset.sum (Finset.range (2 * r + 1)) g = (P (2 * r + 1)).2 - (P 0).2 := by
+      simpa [g] using sum_successive_sub (fun i => (P i).2) (2 * r + 1)
+    rcases (by simpa [RectangleScore.rectangle] using hP 0 (by omega)) with
+      ⟨hP0lo, _hP0hi⟩
+    rcases (by simpa [RectangleScore.rectangle] using hP (2 * r + 1) (by omega)) with
+      ⟨_hPlastlo, hPlasthi⟩
+    have hP0y_nonneg : 0 ≤ (P 0).2 := by simpa using hP0lo.2
+    have hPlasty_le : (P (2 * r + 1)).2 ≤ h := by simpa using hPlasthi.2
+    rw [hsum_eq]
+    linarith
+  have hlast : Real.sqrt (1 - w ^ 2) ≤ g (2 * r) := by
+    simpa [g] using
+      ElementaryObstructions.wideStrip_ordered_pair_gap_lower
+        hw hw1
+        (hP (2 * r) (by omega))
+        (hP (2 * r + 1) (by omega))
+        (horder (2 * r) (by omega))
+        (hcircle (2 * r) (by omega))
+        (hcircle (2 * r + 1) (by omega))
+        hlast_disj
+  have hpair : ∀ i < r, 1 / w ≤ g (2 * i) + g (2 * i + 1) := by
+    intro i hi
+    simpa [g, Nat.add_assoc] using
+      ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_centerArea
+        hcenterArea hw hw1
+        (hP (2 * i) (by omega))
+        (hP (2 * i + 1) (by omega))
+        (hP (2 * i + 2) (by omega))
+        (horder (2 * i) (by omega))
+        (horder (2 * i + 1) (by omega))
+        (hcircle (2 * i) (by omega))
+        (hcircle (2 * i + 1) (by omega))
+        (hcircle (2 * i + 2) (by omega))
+        (h01 i hi) (h02 i hi) (h12 i hi)
+  exact
+    LatticeConstructions.wideStripEvenGapThresholdContradiction
+      (r := r) (w := w) (h := h) (d := Real.sqrt (1 - w ^ 2))
+      (width_ne_zero_of_wideStrip hw) g hsum_le hlast hpair hh
+
 /--
 Five-center ordered upper-bound bridge for
 Corollary `cor:exact-wide-sheared-strip-bands`.

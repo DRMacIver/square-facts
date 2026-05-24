@@ -422,6 +422,8 @@ SquareFacts.ElementaryObstructions.wideStrip_ordered_pair_gap_lower
 SquareFacts.ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_centerArea
 SquareFacts.ElementaryObstructions.no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.ElementaryObstructions.wideStrip_three_openUnitSquares_construction
+SquareFacts.WideStrip.no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
+SquareFacts.WideStrip.no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_five_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_six_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.LatticeConstructions.diagonalChain_openUnitSquares_construction
@@ -515,7 +517,7 @@ reuse.
    adjacent-gap and consecutive-triple geometric estimates feeding that
    summation, the ordered-span calculation used in the exact four-square
    sheared upper bound, the conditional ordered-center no-four reduction below
-   the four-square threshold, and fixed ordered-center no-five/no-six bridges
+   the four-square threshold, and Nat-indexed odd/even ordered-center bridges
    for the exact wide-strip upper summation are also checked.  The
    rational-offset layered-row family is checked up to an explicit bounding-box
    containment hypothesis, exact center count, and unsheared endpoint-coordinate
