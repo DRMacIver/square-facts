@@ -1825,6 +1825,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     )
                     if promotion_clauses > 0:
                         added_rectangle_clauses += promotion_clauses
+                        added_rectangle_rules += 1
                         added_rectangle_cardinality_promotion_clauses += (
                             promotion_clauses
                         )
