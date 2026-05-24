@@ -303,6 +303,7 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
     first_suggestion = suggestions[0] if isinstance(suggestions, list) and suggestions else {}
     return {
         "variant": result.get("variant", ""),
+        "solver": result.get("solver", ""),
         "a": case.get("a", ""),
         "b": case.get("b", ""),
         "n": case.get("n", ""),
@@ -401,7 +402,15 @@ def build_parser() -> argparse.ArgumentParser:
         default=[],
         help="variant to run; repeat to compare variants",
     )
-    parser.add_argument("--solver", default="glucose3")
+    parser.add_argument(
+        "--solver",
+        action="append",
+        default=[],
+        help=(
+            "PySAT solver backend; repeat to compare solver backends. "
+            "Defaults to glucose3."
+        ),
+    )
     parser.add_argument("--max-iterations", type=int, default=10)
     parser.add_argument("--max-pair-clauses", type=int, default=5_000_000)
     parser.add_argument("--max-rectangle-checks", type=int, default=2_000_000)
@@ -437,6 +446,7 @@ def main() -> None:
         parser.error("--refinement-lines-per-pass must be nonnegative")
     cases = args.case or list(DEFAULT_CASES)
     variants = args.variant or ["exact-lazy"]
+    solvers = args.solver or ["glucose3"]
     results: list[dict[str, object]] = []
     suggestion_count = (
         args.refinement_suggestions
@@ -445,71 +455,74 @@ def main() -> None:
     )
     for case in cases:
         for variant in variants:
-            extra_x: list[str] = []
-            extra_y: list[str] = []
-            seen_x: set[str] = set()
-            seen_y: set[str] = set()
-            for refinement_pass in range(args.line_refinement_passes + 1):
-                suffix = (
-                    ""
-                    if args.line_refinement_passes == 0
-                    else f", refinement pass {refinement_pass}"
-                )
-                print(
-                    f"running {variant} on {case[0]} x {case[1]}, "
-                    f"n={case[2]}{suffix}",
-                    flush=True,
-                )
-                result = run_case(
-                    case=case,
-                    variant=variant,
-                    atlas_path=args.atlas_path,
-                    max_iterations=args.max_iterations,
-                    max_pair_clauses=args.max_pair_clauses,
-                    max_rectangle_checks=args.max_rectangle_checks,
-                    max_violations_per_iteration=args.max_violations_per_iteration,
-                    max_exact_rectangle_clauses_per_rule=(
-                        args.max_exact_rectangle_clauses_per_rule
-                    ),
-                    refinement_suggestions=suggestion_count,
-                    extra_x_lines=tuple(extra_x),
-                    extra_y_lines=tuple(extra_y),
-                    solver=args.solver,
-                )
-                result["refinement_pass"] = refinement_pass
-                results.append(result)
-                print(
-                    "  {status}: iterations={iterations}, vars={vars}, "
-                    "rectangle_cuts={cuts}, elapsed={elapsed:.3f}s".format(
-                        status=result.get("status"),
-                        iterations=result.get("cegar_iterations", 0),
-                        vars=result.get("variables", "-"),
-                        cuts=result.get("lazy_rectangle_cuts", 0),
-                        elapsed=float(result.get("elapsed_seconds", 0.0)),
-                    ),
-                    flush=True,
-                )
-                if refinement_pass >= args.line_refinement_passes:
-                    break
-                added_x, added_y = refinement_line_additions(
-                    result,
-                    existing_x=seen_x,
-                    existing_y=seen_y,
-                    limit=args.refinement_lines_per_pass,
-                )
-                result["refinement_lines_added"] = len(added_x) + len(added_y)
-                if not added_x and not added_y:
-                    print("  no new refinement lines suggested", flush=True)
-                    break
-                extra_x.extend(added_x)
-                extra_y.extend(added_y)
-                print(
-                    "  adding refinement lines: x={x_lines} y={y_lines}".format(
-                        x_lines=",".join(added_x) or "-",
-                        y_lines=",".join(added_y) or "-",
-                    ),
-                    flush=True,
-                )
+            for solver in solvers:
+                extra_x: list[str] = []
+                extra_y: list[str] = []
+                seen_x: set[str] = set()
+                seen_y: set[str] = set()
+                for refinement_pass in range(args.line_refinement_passes + 1):
+                    suffix = (
+                        ""
+                        if args.line_refinement_passes == 0
+                        else f", refinement pass {refinement_pass}"
+                    )
+                    print(
+                        f"running {variant} with {solver} on "
+                        f"{case[0]} x {case[1]}, n={case[2]}{suffix}",
+                        flush=True,
+                    )
+                    result = run_case(
+                        case=case,
+                        variant=variant,
+                        atlas_path=args.atlas_path,
+                        max_iterations=args.max_iterations,
+                        max_pair_clauses=args.max_pair_clauses,
+                        max_rectangle_checks=args.max_rectangle_checks,
+                        max_violations_per_iteration=(
+                            args.max_violations_per_iteration
+                        ),
+                        max_exact_rectangle_clauses_per_rule=(
+                            args.max_exact_rectangle_clauses_per_rule
+                        ),
+                        refinement_suggestions=suggestion_count,
+                        extra_x_lines=tuple(extra_x),
+                        extra_y_lines=tuple(extra_y),
+                        solver=solver,
+                    )
+                    result["refinement_pass"] = refinement_pass
+                    results.append(result)
+                    print(
+                        "  {status}: iterations={iterations}, vars={vars}, "
+                        "rectangle_cuts={cuts}, elapsed={elapsed:.3f}s".format(
+                            status=result.get("status"),
+                            iterations=result.get("cegar_iterations", 0),
+                            vars=result.get("variables", "-"),
+                            cuts=result.get("lazy_rectangle_cuts", 0),
+                            elapsed=float(result.get("elapsed_seconds", 0.0)),
+                        ),
+                        flush=True,
+                    )
+                    if refinement_pass >= args.line_refinement_passes:
+                        break
+                    added_x, added_y = refinement_line_additions(
+                        result,
+                        existing_x=seen_x,
+                        existing_y=seen_y,
+                        limit=args.refinement_lines_per_pass,
+                    )
+                    result["refinement_lines_added"] = len(added_x) + len(added_y)
+                    if not added_x and not added_y:
+                        print("  no new refinement lines suggested", flush=True)
+                        break
+                    extra_x.extend(added_x)
+                    extra_y.extend(added_y)
+                    print(
+                        "  adding refinement lines: x={x_lines} y={y_lines}".format(
+                            x_lines=",".join(added_x) or "-",
+                            y_lines=",".join(added_y) or "-",
+                        ),
+                        flush=True,
+                    )
     json_path, csv_path = write_outputs(args.out_dir, results)
     print(f"wrote {json_path}", flush=True)
     print(f"wrote {csv_path}", flush=True)
