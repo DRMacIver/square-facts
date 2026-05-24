@@ -6005,6 +6005,182 @@ private lemma disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
   exact not_lt_of_ge hsep hlt
 
 /--
+Concrete guardrail for the adjacent-side center-area reduction.
+
+The right/upper coordinate gap used by the checked extremal determinant branch
+is only a sufficient endpoint; it is not forced directly by rotated
+adjacent-side disjointness.  Two `45`-degree outside squares with centers
+`(1 / 2 + sqrt 2 / 2, 1 / 4)` and `(1 / 4, 1 / 2 + sqrt 2 / 2)` are beyond the
+right/upper supporting sides of the normalized central square, mutually
+interior-disjoint, and still fail both coordinate gaps.
+-/
+theorem adjacentRightAbove_coordinate_gap_counterexample :
+    ∃ (B C : Point) (r : ℝ),
+      r ^ 2 + r ^ 2 = 1 ∧
+      (∀ {z : Point}, z ∈ openUnitSquare B r r → (1 : ℝ) / 2 ≤ z.1) ∧
+      (∀ {z : Point}, z ∈ openUnitSquare C r r → (1 : ℝ) / 2 ≤ z.2) ∧
+      Disjoint (openUnitSquare ((0, 0) : Point) 1 0) (openUnitSquare B r r) ∧
+      Disjoint (openUnitSquare ((0, 0) : Point) 1 0) (openUnitSquare C r r) ∧
+      Disjoint (openUnitSquare B r r) (openUnitSquare C r r) ∧
+      sqDistance ((0, 0) : Point) B < 2 ∧
+      sqDistance ((0, 0) : Point) C < 2 ∧
+      sqDistance B C < 2 ∧
+      NonobtuseTriangle ((0, 0) : Point) B C ∧
+      ¬ (1 ≤ B.1 - C.1 ∨ 1 ≤ C.2 - B.2) ∧
+      (1 : ℝ) / 2 < triangleArea ((0, 0) : Point) B C := by
+  let r : ℝ := Real.sqrt 2 / 2
+  let a : ℝ := (1 : ℝ) / 2 + r
+  let t : ℝ := (1 : ℝ) / 4
+  let B : Point := (a, t)
+  let C : Point := (t, a)
+  refine ⟨B, C, r, ?_⟩
+  have hr_nonneg : 0 ≤ r := by
+    dsimp [r]
+    positivity
+  have hr_pos : 0 < r := by
+    dsimp [r]
+    positivity
+  have hr_sq : r ^ 2 = (1 : ℝ) / 2 := by
+    dsimp [r]
+    rw [div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+    norm_num
+  have hcircle : r ^ 2 + r ^ 2 = 1 := by
+    nlinarith
+  have hr_lt_one : r < 1 := by
+    by_contra hnot
+    have hge : (1 : ℝ) ≤ r := le_of_not_gt hnot
+    have hsqge : (1 : ℝ) ^ 2 ≤ r ^ 2 :=
+      (sq_le_sq₀ (by norm_num) hr_nonneg).2 hge
+    nlinarith
+  have hr_lt_three_fourths : r < (3 : ℝ) / 4 := by
+    by_contra hnot
+    have hge : (3 : ℝ) / 4 ≤ r := le_of_not_gt hnot
+    have hsqge : ((3 : ℝ) / 4) ^ 2 ≤ r ^ 2 :=
+      (sq_le_sq₀ (by norm_num) hr_nonneg).2 hge
+    nlinarith
+  have hr_lt_seven_eighths : r < (7 : ℝ) / 8 := by
+    linarith
+  have hr_gt_five_sixteenths : (5 : ℝ) / 16 < r := by
+    by_contra hnot
+    have hle : r ≤ (5 : ℝ) / 16 := le_of_not_gt hnot
+    have hsqle : r ^ 2 ≤ ((5 : ℝ) / 16) ^ 2 :=
+      (sq_le_sq₀ hr_nonneg (by norm_num)).2 hle
+    nlinarith
+  have hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B r r → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    rcases (by simpa [B, openUnitSquare] using hz) with ⟨hx, hy⟩
+    let X : ℝ := (z.1 - a) * r + (z.2 - t) * r
+    let Y : ℝ := -(z.1 - a) * r + (z.2 - t) * r
+    have hx' : |X| < (1 : ℝ) / 2 := by
+      simpa [X, B] using hx
+    have hy' : |Y| < (1 : ℝ) / 2 := by
+      simpa [Y, B] using hy
+    have hX_lower : -((1 : ℝ) / 2) < X := (abs_lt.mp hx').1
+    have hY_upper : Y < (1 : ℝ) / 2 := (abs_lt.mp hy').2
+    have hdiff : -1 < X - Y := by linarith
+    have hmul : (-1 : ℝ) * r < (X - Y) * r :=
+      mul_lt_mul_of_pos_right hdiff hr_pos
+    have hrel : (X - Y) * r = z.1 - a := by
+      dsimp [X, Y]
+      nlinarith
+    have hz_gt : (1 : ℝ) / 2 < z.1 := by
+      rw [hrel] at hmul
+      dsimp [a] at hmul
+      nlinarith
+    exact le_of_lt hz_gt
+  have hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C r r → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    rcases (by simpa [C, openUnitSquare] using hz) with ⟨hx, hy⟩
+    let X : ℝ := (z.1 - t) * r + (z.2 - a) * r
+    let Y : ℝ := -(z.1 - t) * r + (z.2 - a) * r
+    have hx' : |X| < (1 : ℝ) / 2 := by
+      simpa [X, C] using hx
+    have hy' : |Y| < (1 : ℝ) / 2 := by
+      simpa [Y, C] using hy
+    have hX_lower : -((1 : ℝ) / 2) < X := (abs_lt.mp hx').1
+    have hY_lower : -((1 : ℝ) / 2) < Y := (abs_lt.mp hy').1
+    have hsum : -1 < X + Y := by linarith
+    have hmul : (-1 : ℝ) * r < (X + Y) * r :=
+      mul_lt_mul_of_pos_right hsum hr_pos
+    have hrel : (X + Y) * r = z.2 - a := by
+      dsimp [X, Y]
+      nlinarith
+    have hz_gt : (1 : ℝ) / 2 < z.2 := by
+      rw [hrel] at hmul
+      dsimp [a] at hmul
+      nlinarith
+    exact le_of_lt hz_gt
+  have hcentralB :
+      Disjoint (openUnitSquare ((0, 0) : Point) 1 0) (openUnitSquare B r r) := by
+    rw [Set.disjoint_left]
+    intro z hz0 hzB
+    rcases (by simpa [openUnitSquare] using hz0) with ⟨hx0, _hy0⟩
+    have hz0x : z.1 < (1 : ℝ) / 2 := by
+      simpa [one_div] using (abs_lt.mp hx0).2
+    have hzBx : (1 : ℝ) / 2 ≤ z.1 := hB_right hzB
+    linarith
+  have hcentralC :
+      Disjoint (openUnitSquare ((0, 0) : Point) 1 0) (openUnitSquare C r r) := by
+    rw [Set.disjoint_left]
+    intro z hz0 hzC
+    rcases (by simpa [openUnitSquare] using hz0) with ⟨_hx0, hy0⟩
+    have hz0y : z.2 < (1 : ℝ) / 2 := by
+      simpa [one_div] using (abs_lt.mp hy0).2
+    have hzCy : (1 : ℝ) / 2 ≤ z.2 := hC_above hzC
+    linarith
+  have hBC :
+      Disjoint (openUnitSquare B r r) (openUnitSquare C r r) := by
+    apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+    have hnonneg :
+        0 ≤ -(C.1 - B.1) * r + (C.2 - B.2) * r := by
+      dsimp [B, C, a, t]
+      nlinarith
+    rw [abs_of_nonneg hnonneg]
+    dsimp [B, C, a, t]
+    nlinarith
+  have hBsmall : sqDistance ((0, 0) : Point) B < 2 := by
+    dsimp [sqDistance, B, a, t]
+    nlinarith
+  have hCsmall : sqDistance ((0, 0) : Point) C < 2 := by
+    dsimp [sqDistance, C, a, t]
+    nlinarith
+  have hBCsmall : sqDistance B C < 2 := by
+    dsimp [sqDistance, B, C, a, t]
+    nlinarith
+  have hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C := by
+    constructor
+    · dsimp [dotAt, B, C, a, t]
+      nlinarith
+    constructor
+    · dsimp [dotAt, B, C, a, t]
+      nlinarith
+    · dsimp [dotAt, B, C, a, t]
+      nlinarith
+  have hnot_gap : ¬ (1 ≤ B.1 - C.1 ∨ 1 ≤ C.2 - B.2) := by
+    intro hgap
+    have hd_lt : a - t < 1 := by
+      dsimp [a, t]
+      linarith
+    rcases hgap with hgap | hgap
+    · dsimp [B, C] at hgap
+      linarith
+    · dsimp [B, C] at hgap
+      linarith
+  have harea : (1 : ℝ) / 2 < triangleArea ((0, 0) : Point) B C := by
+    unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+    simp only [sub_zero]
+    have hdet_pos : 0 < a * a - t * t := by
+      dsimp [a, t]
+      nlinarith
+    rw [abs_of_pos hdet_pos]
+    dsimp [B, C, a, t]
+    nlinarith
+  exact ⟨hcircle, hB_right, hC_above, hcentralB, hcentralC, hBC,
+    hBsmall, hCsmall, hBCsmall, hnonobtuse, hnot_gap, harea⟩
+
+/--
 The `r = 1` case of Proposition `prop:two-column-odd-chain`, used for the
 construction half of Theorem `thm:wide-three-square-sheared-threshold`.
 

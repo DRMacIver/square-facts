@@ -44,7 +44,9 @@ See `TODO.md` for current follow-up tasks and verification commands.
   squared-distance bound, the determinant-area bound for triangles in
   rectangles, the coordinate non-obtuse criterion, and the checked reduction of
   the `1 x s`, area-diameter, and diagonal-sensitive obstructions to the
-  quoted center-area lemma.  It also contains checked scalar inequalities used
+  quoted center-area lemma, plus a checked counterexample showing that the
+  adjacent-side coordinate gap is not forced directly by rotated disjointness.
+  It also contains checked scalar inequalities used
   by the short-offset and offset square chord lemmas, the ordered-rectangle
   offset chord contradiction, and coordinate span and scalar ingredients for the
   wide-strip obtuse-triple obstruction.
@@ -430,6 +432,7 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_co
 SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_coordinate_gap
 SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_coordinate_gap
 SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_coordinate_gap
+SquareFacts.ElementaryObstructions.adjacentRightAbove_coordinate_gap_counterexample
 SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half_of_disjoint_axisAligned
 SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half_of_sideSeparated_axisAligned
 SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea
@@ -646,5 +649,6 @@ reuse.
    height/full bounding-box span calculation, and the quoted center-area lemma
    remain TeX-only.  For the center-area lemma, the adjacent-side coordinate
    gap currently used by the checked extremal branch is only a sufficient
-   endpoint of the intended sliding/replacement argument; it is not a direct
-   consequence of arbitrary rotated adjacent-side disjointness.
+   endpoint of the intended sliding/replacement argument; Lean now checks a
+   concrete counterexample showing it is not a direct consequence of arbitrary
+   rotated adjacent-side disjointness.
