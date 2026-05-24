@@ -668,13 +668,16 @@ reuse.
    four-square and wide sheared-strip band
    geometric/counting corollaries, the rational-offset unconditional/general
    height/full bounding-box span calculation, and the arbitrary-orientation
-   compact branch of the quoted center-area lemma remain TeX-only.  The
-   normalized axis-aligned compact center-area branch is now checked by
-   classifying the two outside squares into supporting-side cases, and the full
-   common-orientation center-area special case is checked: the metric branch
-   handles large center distances, while the compact branch translates the
-   central square to the origin and transports to the axis-aligned branch in
-   shared local coordinates.  For the center-area lemma, the
+   compact branch of the quoted center-area lemma remain TeX-only.  Lean now
+   reduces that compact branch to the normalized case with the chosen central
+   square axis-aligned at the origin and the two outside squares still allowed
+   arbitrary orientations.  The normalized fully axis-aligned compact
+   center-area branch is checked by classifying the two outside squares into
+   supporting-side cases, and the full common-orientation center-area special
+   case is checked: the metric branch handles large center distances, while the
+   compact branch translates the central square to the origin and transports to
+   the axis-aligned branch in shared local coordinates.  For the center-area
+   lemma, the
    adjacent-side coordinate gap currently used by the checked extremal branch
    is only a sufficient endpoint of the intended sliding/replacement argument;
    Lean now checks a concrete counterexample showing it is not a direct

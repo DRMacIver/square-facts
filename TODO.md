@@ -30,17 +30,20 @@ at least `1` and one squared side length at least `2` has area at least
 all-squared-side-lengths-`< 2` arbitrary-orientation square-contact branch; Lean
 now records this as the explicit `CenterAreaCompactBranch` and proves it
 equivalent to the full quoted center-area lemma using the checked metric branch.
-The normalized axis-aligned compact branch is now checked: disjointness from the
-central axis-aligned square classifies each outside square by supporting side,
-and the same-side, opposite-side, and adjacent-side theorems cover every pair of
-side choices.  The full common-orientation center-area special case is also
-checked: the metric branch handles large center distances, while the compact
-branch translates the central square to the origin and then uses shared local
-coordinates to transport the three common-orientation squares to the
-axis-aligned branch, preserving disjointness, squared distances, non-obtuseness,
-and center-triangle area.  The final axis-aligned extremal corner determinant
-calculation for that branch is checked in horizontal- and vertical-gap forms and
-is packaged as a `triangleArea >= 1/2` bound.  For
+Lean also reduces this compact branch to the normalized branch where the chosen
+central square is axis-aligned at the origin and the two outside squares retain
+arbitrary orientations.  The normalized fully axis-aligned compact branch is now
+checked: disjointness from the central axis-aligned square classifies each
+outside square by supporting side, and the same-side, opposite-side, and
+adjacent-side theorems cover every pair of side choices.  The full
+common-orientation center-area special case is also checked: the metric branch
+handles large center distances, while the compact branch translates the central
+square to the origin and then uses shared local coordinates to transport the
+three common-orientation squares to the axis-aligned branch, preserving
+disjointness, squared distances, non-obtuseness, and center-triangle area.  The
+final axis-aligned extremal corner determinant calculation for that branch is
+checked in horizontal- and vertical-gap forms and is packaged as a
+`triangleArea >= 1/2` bound.  For
 arbitrarily rotated outside squares already known to lie beyond adjacent sides
 of a normalized central square, Lean checks that these coordinate bounds plus
 the corresponding explicit corner coordinate gap imply the same area bound.
@@ -156,6 +159,11 @@ used for the even wide-strip lower thresholds.
   isolate the exact remaining center-area proof obligation.  The full quoted
   center-area lemma is now checked equivalent to this compact branch, because
   the large-distance branch is already formalized.
+- `SquareFacts.ElementaryObstructions.AxisAlignedCentralCompactBranch` and
+  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_axisAlignedCentralCompactBranch`:
+  reduce the remaining compact branch to the normalized case where the central
+  square is the axis-aligned unit square at the origin, while the two outside
+  squares still have arbitrary orientations.
 - `SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned`
   and
   `SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned`,

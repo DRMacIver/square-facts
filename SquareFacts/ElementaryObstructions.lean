@@ -8021,6 +8021,57 @@ private lemma orientationLocalPoint_mem_axisAligned_iff
     · convert h.2 using 2
       ring
 
+private lemma relativeOrientation_circle
+    {c₀ s₀ c s : ℝ}
+    (hbase : c₀ ^ 2 + s₀ ^ 2 = 1)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (c * c₀ + s * s₀) ^ 2 + (-(c * s₀) + s * c₀) ^ 2 = 1 := by
+  calc
+    (c * c₀ + s * s₀) ^ 2 + (-(c * s₀) + s * c₀) ^ 2
+        = (c ^ 2 + s ^ 2) * (c₀ ^ 2 + s₀ ^ 2) := by ring
+    _ = 1 := by rw [hcircle, hbase]; ring
+
+private lemma orientationLocalPoint_mem_openUnitSquare_iff
+    {c₀ s₀ : ℝ} (hbase : c₀ ^ 2 + s₀ ^ 2 = 1)
+    (c s : ℝ) {p z : Point} :
+    orientationLocalPoint c₀ s₀ z ∈
+        openUnitSquare (orientationLocalPoint c₀ s₀ p)
+          (c * c₀ + s * s₀) (-(c * s₀) + s * c₀) ↔
+      z ∈ openUnitSquare p c s := by
+  have hcoord₁ :
+      ((orientationLocalPoint c₀ s₀ z).1 - (orientationLocalPoint c₀ s₀ p).1) *
+            (c * c₀ + s * s₀) +
+          ((orientationLocalPoint c₀ s₀ z).2 - (orientationLocalPoint c₀ s₀ p).2) *
+            (-(c * s₀) + s * c₀) =
+        (z.1 - p.1) * c + (z.2 - p.2) * s := by
+    dsimp [orientationLocalPoint]
+    calc
+      ((z.1 * c₀ + z.2 * s₀) - (p.1 * c₀ + p.2 * s₀)) *
+            (c * c₀ + s * s₀) +
+          ((-z.1 * s₀ + z.2 * c₀) - (-p.1 * s₀ + p.2 * c₀)) *
+            (-(c * s₀) + s * c₀)
+          = (c₀ ^ 2 + s₀ ^ 2) * ((z.1 - p.1) * c + (z.2 - p.2) * s) := by ring
+      _ = (z.1 - p.1) * c + (z.2 - p.2) * s := by rw [hbase]; ring
+  have hcoord₂ :
+      ((orientationLocalPoint c₀ s₀ p).1 - (orientationLocalPoint c₀ s₀ z).1) *
+            (-(c * s₀) + s * c₀) +
+          ((orientationLocalPoint c₀ s₀ z).2 - (orientationLocalPoint c₀ s₀ p).2) *
+            (c * c₀ + s * s₀) =
+        (p.1 - z.1) * s + (z.2 - p.2) * c := by
+    dsimp [orientationLocalPoint]
+    calc
+      ((p.1 * c₀ + p.2 * s₀) - (z.1 * c₀ + z.2 * s₀)) *
+            (-(c * s₀) + s * c₀) +
+          ((-z.1 * s₀ + z.2 * c₀) - (-p.1 * s₀ + p.2 * c₀)) *
+            (c * c₀ + s * s₀)
+          = (c₀ ^ 2 + s₀ ^ 2) * ((p.1 - z.1) * s + (z.2 - p.2) * c) := by ring
+      _ = (p.1 - z.1) * s + (z.2 - p.2) * c := by rw [hbase]; ring
+  constructor
+  · intro h
+    exact ⟨by simpa [hcoord₁] using h.1, by simpa [hcoord₂] using h.2⟩
+  · intro h
+    exact ⟨by simpa [hcoord₁] using h.1, by simpa [hcoord₂] using h.2⟩
+
 private lemma orientationLocalPoint_disjoint_axisAligned
     {A B : Point} {c s : ℝ}
     (hcircle : c ^ 2 + s ^ 2 = 1)
@@ -8045,6 +8096,38 @@ private lemma orientationLocalPoint_disjoint_axisAligned
           openUnitSquare (orientationLocalPoint c s B) 1 0 := by
       simpa [hw_local] using hzB
     exact (orientationLocalPoint_mem_axisAligned_iff c s (p := B) (z := w)).1 hzB'
+  exact (Set.disjoint_left.mp hdisj hwA hwB)
+
+private lemma orientationLocalPoint_disjoint_openUnitSquare
+    {A B : Point} {c₀ s₀ cA sA cB sB : ℝ}
+    (hbase : c₀ ^ 2 + s₀ ^ 2 = 1)
+    (hdisj : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB)) :
+    Disjoint
+      (openUnitSquare (orientationLocalPoint c₀ s₀ A)
+        (cA * c₀ + sA * s₀) (-(cA * s₀) + sA * c₀))
+      (openUnitSquare (orientationLocalPoint c₀ s₀ B)
+        (cB * c₀ + sB * s₀) (-(cB * s₀) + sB * c₀)) := by
+  rw [Set.disjoint_left]
+  intro z hzA hzB
+  let w : Point := orientationGlobalPoint c₀ s₀ z
+  have hw_local : orientationLocalPoint c₀ s₀ w = z :=
+    orientationLocalPoint_globalPoint hbase z
+  have hwA : w ∈ openUnitSquare A cA sA := by
+    have hzA' :
+        orientationLocalPoint c₀ s₀ w ∈
+          openUnitSquare (orientationLocalPoint c₀ s₀ A)
+            (cA * c₀ + sA * s₀) (-(cA * s₀) + sA * c₀) := by
+      simpa [hw_local] using hzA
+    exact (orientationLocalPoint_mem_openUnitSquare_iff hbase cA sA
+      (p := A) (z := w)).1 hzA'
+  have hwB : w ∈ openUnitSquare B cB sB := by
+    have hzB' :
+        orientationLocalPoint c₀ s₀ w ∈
+          openUnitSquare (orientationLocalPoint c₀ s₀ B)
+            (cB * c₀ + sB * s₀) (-(cB * s₀) + sB * c₀) := by
+      simpa [hw_local] using hzB
+    exact (orientationLocalPoint_mem_openUnitSquare_iff hbase cB sB
+      (p := B) (z := w)).1 hzB'
   exact (Set.disjoint_left.mp hdisj hwA hwB)
 
 private lemma sqDistance_orientationLocalPoint
@@ -8254,6 +8337,112 @@ theorem centerAreaLemma_of_sameOrientation
       (Or.inr (Or.inr hBClarge))
   exact sameOrientationCompactBranch hcircle hAB hAC hBC
     (lt_of_not_ge hBClarge) hnonobtuse
+
+/--
+Normalized arbitrary-orientation compact branch of the center-area lemma.
+
+This is the compact branch after translating the chosen central square to the
+origin and rotating its displayed orientation to the axis-aligned one.  The two
+outside squares still have arbitrary displayed orientations.
+-/
+def AxisAlignedCentralCompactBranch : Prop :=
+  ∀ {B C : Point} {cB sB cC sC : ℝ},
+    cB ^ 2 + sB ^ 2 = 1 →
+    cC ^ 2 + sC ^ 2 = 1 →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB) →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare C cC sC) →
+    Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC) →
+    NonobtuseTriangle ((0, 0) : Point) B C →
+    sqDistance B C < 2 →
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
+
+/--
+The full compact center-area branch reduces to the normalized branch with the
+central square axis-aligned at the origin.
+
+This removes the central square's translation and orientation from the
+remaining proof obligation; only the relative positions and orientations of the
+two outside squares remain.
+-/
+theorem centerAreaCompactBranch_of_axisAlignedCentralCompactBranch
+    (haxis : AxisAlignedCentralCompactBranch) : CenterAreaCompactBranch := by
+  intro A B C cA sA cB sB cC sC hcircleA hcircleB hcircleC hAB hAC hBC
+    hnonobtuse _hABlt _hAClt hBClt
+  let B₀ : Point := translateFromCenter A B
+  let C₀ : Point := translateFromCenter A C
+  let B' : Point := orientationLocalPoint cA sA B₀
+  let C' : Point := orientationLocalPoint cA sA C₀
+  let cB' : ℝ := cB * cA + sB * sA
+  let sB' : ℝ := -(cB * sA) + sB * cA
+  let cC' : ℝ := cC * cA + sC * sA
+  let sC' : ℝ := -(cC * sA) + sC * cA
+  have hA0 : translateFromCenter A A = ((0, 0) : Point) :=
+    translateFromCenter_self A
+  have hcentral_c : cA * cA + sA * sA = 1 := by
+    simpa [pow_two] using hcircleA
+  have hcentral_s : -(cA * sA) + sA * cA = 0 := by ring
+  have hcircleB' : cB' ^ 2 + sB' ^ 2 = 1 := by
+    simpa [cB', sB'] using relativeOrientation_circle hcircleA hcircleB
+  have hcircleC' : cC' ^ 2 + sC' ^ 2 = 1 := by
+    simpa [cC', sC'] using relativeOrientation_circle hcircleA hcircleC
+  have hAB₀ :
+      Disjoint (openUnitSquare ((0, 0) : Point) cA sA)
+        (openUnitSquare B₀ cB sB) := by
+    have h := disjoint_openUnitSquare_translateFromCenter A hAB
+    simpa [B₀, hA0] using h
+  have hAC₀ :
+      Disjoint (openUnitSquare ((0, 0) : Point) cA sA)
+        (openUnitSquare C₀ cC sC) := by
+    have h := disjoint_openUnitSquare_translateFromCenter A hAC
+    simpa [C₀, hA0] using h
+  have hBC₀ : Disjoint (openUnitSquare B₀ cB sB) (openUnitSquare C₀ cC sC) := by
+    have h := disjoint_openUnitSquare_translateFromCenter A hBC
+    simpa [B₀, C₀] using h
+  have hOB' :
+      Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+        (openUnitSquare B' cB' sB') := by
+    have hrot :=
+      orientationLocalPoint_disjoint_openUnitSquare
+        (c₀ := cA) (s₀ := sA) hcircleA hAB₀
+    simpa [B', B₀, cB', sB', orientationLocalPoint, hcentral_c, hcentral_s] using hrot
+  have hOC' :
+      Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+        (openUnitSquare C' cC' sC') := by
+    have hrot :=
+      orientationLocalPoint_disjoint_openUnitSquare
+        (c₀ := cA) (s₀ := sA) hcircleA hAC₀
+    simpa [C', C₀, cC', sC', orientationLocalPoint, hcentral_c, hcentral_s] using hrot
+  have hBC' : Disjoint (openUnitSquare B' cB' sB') (openUnitSquare C' cC' sC') := by
+    have hrot :=
+      orientationLocalPoint_disjoint_openUnitSquare
+        (c₀ := cA) (s₀ := sA) hcircleA hBC₀
+    simpa [B', C', B₀, C₀, cB', sB', cC', sC'] using hrot
+  have hnonobtuse₀ : NonobtuseTriangle ((0, 0) : Point) B₀ C₀ := by
+    have h :=
+      NonobtuseTriangle_translateFromCenter (t := A) hnonobtuse
+    simpa [B₀, C₀, hA0] using h
+  have hnonobtuse' : NonobtuseTriangle ((0, 0) : Point) B' C' := by
+    simpa [B', C'] using
+      NonobtuseTriangle_orientationLocalPoint_origin (c := cA) (s := sA)
+        hnonobtuse₀
+  have hBCsmall₀ : sqDistance B₀ C₀ < 2 := by
+    simpa [B₀, C₀, sqDistance_translateFromCenter A B C] using hBClt
+  have hBCsmall' : sqDistance B' C' < 2 := by
+    simpa [B', C', sqDistance_orientationLocalPoint (P := B₀) (Q := C₀) hcircleA]
+      using hBCsmall₀
+  have harea' :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    haxis hcircleB' hcircleC' hOB' hOC' hBC' hnonobtuse' hBCsmall'
+  have harea₀ : (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B₀ C₀ := by
+    simpa [B', C', triangleArea_orientationLocalPoint_origin hcircleA] using harea'
+  have harea_trans :
+      (1 : ℝ) / 2 ≤
+        triangleArea (translateFromCenter A A) (translateFromCenter A B)
+          (translateFromCenter A C) := by
+    simpa [B₀, C₀, hA0] using harea₀
+  simpa [triangleArea_translateFromCenter] using harea_trans
 
 /--
 Concrete guardrail for the adjacent-side center-area reduction.
