@@ -1427,6 +1427,76 @@ theorem rationalOffsetLayeredRows_openUnitSquares_construction
   refine ⟨hmem', hunit', hdisj, ?_⟩
   rw [hcard_sum, rationalOffsetLayeredRowsLengths_sum]
 
+/--
+Endpoint-controlled unsheared version of
+Corollary `cor:rational-offset-layered-rows`.
+
+This packages the explicit bounding-box calculation for the unsheared profile
+under the endpoint hypotheses used by
+`rationalOffsetLayeredRowsShiftedCenter_mem_rectangle_noShear`, then applies
+the general rational-offset construction certificate.
+-/
+theorem rationalOffsetLayeredRows_noShear_openUnitSquares_construction
+    (middleRows m e₀ e₁ p q : ℕ) (hp : 0 < p)
+    (he₀ : e₀ ≤ m) (he₁ : e₁ ≤ m)
+    (hbottom :
+      (p : ℝ) * (q : ℝ) * ((m : ℝ) - (e₀ : ℝ)) ≤
+        (p : ℝ) ^ 2 + (q : ℝ) ^ 2)
+    (htop :
+      (p : ℝ) * (q : ℝ) * ((m : ℝ) - (e₁ : ℝ)) ≤
+        (p : ℝ) ^ 2 + (q : ℝ) ^ 2) :
+    let x0 : ℝ := -((p : ℝ) * ((m : ℝ) - (e₀ : ℝ))) /
+      Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2)
+    let W : ℝ := (p : ℝ) * ((m : ℝ) - 1) /
+      Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2)
+    let H : ℝ := rationalOffsetLayeredRowsHeightEndpointNumerator middleRows m e₀ e₁ p q /
+      ((p : ℝ) * Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+    (∀ i : Σ row : Fin (middleRows + 2),
+      Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row),
+      layeredSquareAxisRowShiftedCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          x0 0 i ∈ RectangleScore.rectangle W H) ∧
+    rationalOffsetLayeredRowsCos p q ^ 2 + rationalOffsetLayeredRowsSin p q ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin (middleRows + 2),
+        Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter
+              (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+              (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+              (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+              x0 0 i)
+            (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q))
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter
+              (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+              (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+              (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+              x0 0 j)
+            (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q))) ∧
+    Fintype.card
+      (Σ row : Fin (middleRows + 2),
+        Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row))
+      = middleRows * m + e₀ + e₁ := by
+  intro x0 W H
+  subst x0
+  subst W
+  subst H
+  exact rationalOffsetLayeredRows_openUnitSquares_construction
+    middleRows m e₀ e₁ p q 0 hp
+    (x0 := -((p : ℝ) * ((m : ℝ) - (e₀ : ℝ))) /
+      Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+    (y0 := 0)
+    (W := (p : ℝ) * ((m : ℝ) - 1) /
+      Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+    (H := rationalOffsetLayeredRowsHeightEndpointNumerator middleRows m e₀ e₁ p q /
+      ((p : ℝ) * Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2)))
+    (rationalOffsetLayeredRowsShiftedCenter_mem_rectangle_noShear
+      middleRows m e₀ e₁ p q hp he₀ he₁ hbottom htop)
+
 theorem sevenSquareLayeredRowsCenter_mem_rectangle :
     ∀ i : Σ row : Fin 3, Fin (sevenSquareLayeredRowsLengths row),
       layeredSquareAxisRowShiftedCenter sevenSquareLayeredRowsLengths
