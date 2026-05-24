@@ -438,8 +438,10 @@ SquareFacts.ElementaryObstructions.sameSideAbove_triangleArea_ge_half_of_openUni
 SquareFacts.ElementaryObstructions.sameSideBelow_triangleArea_ge_half_of_openUnitSquare_below
 SquareFacts.ElementaryObstructions.rightUpper_det_lt_one_forces_positive_cross
 SquareFacts.ElementaryObstructions.rightUpper_det_lt_one_forces_capacity
+SquareFacts.ElementaryObstructions.rightUpper_det_lt_one_forces_delta_signs
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_positive_cross
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_capacity
+SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_delta_signs
 SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_horizontal_gap
 SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_vertical_gap
 SquareFacts.ElementaryObstructions.axisAligned_openUnitSquare_disjoint_coordinate_sep
@@ -722,9 +724,13 @@ reuse.
    adjacent-side coordinate gap currently used by the checked extremal branch
    is only a sufficient endpoint of the intended sliding/replacement argument;
    Lean now checks a concrete counterexample showing it is not a direct
-   consequence of arbitrary rotated adjacent-side disjointness.  It also now
-   checks the full same-orientation adjacent-side subcase in all four reflected
-   positions: the right/upper representative branch sign-normalizes an
+   consequence of arbitrary rotated adjacent-side disjointness.  In the compact
+   right/upper adjacent branch, Lean now also checks that determinant failure
+   alone forces the right-to-upper center displacement to point up and left,
+   using the origin-distance bounds rather than a local separating-axis
+   hypothesis.  It also now checks the full same-orientation adjacent-side
+   subcase in all four reflected positions: the right/upper representative
+   branch sign-normalizes an
    arbitrary common displayed orientation and splits the common local-coordinate
    separation into its four signed cases, while the other adjacent positions
    are derived by coordinate reflections.  Some of those cases require the

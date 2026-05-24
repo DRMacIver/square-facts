@@ -68,15 +68,16 @@ orientation coordinates.  It also checks the first scalar contradiction step
 for the normalized right/upper adjacent branch: if the determinant were below
 \(1\), then the two off-axis coordinates must both be positive and must exceed
 the strict disk-capacity inequality forced by the two compact distance bounds.
-When the common local separation is in the positive second local coordinate,
-Lean further checks that the full non-obtuse endpoint conditions force the
-outside-center displacement to point up and left: \(C_x-B_x<0\) and
-\(C_y-B_y>0\).  Thus the remaining adjacent-side proof cannot use only the
-origin angle or the capacity inequality; it must also exploit the endpoint
-non-obtuseness constraints.  Lean now checks the full same-orientation
-adjacent-side subcase in all four reflected positions.  In the right/upper
-representative case, if the two outside squares have the same displayed
-orientation \((c,s)\), then the common displayed orientation may be
+Lean also checks a sharper compact sign step: under the same side-support,
+compact distance, and origin non-obtuseness hypotheses, determinant failure
+already forces the outside-center displacement to point up and left:
+\(C_x-B_x<0\) and \(C_y-B_y>0\).  The earlier positive-local-separation sign
+argument remains only as a scalar variant used inside the local-coordinate
+branches.  The remaining adjacent-side proof still has to turn rotated contact
+or separation into one of the checked determinant branches.  Lean now checks
+the full same-orientation adjacent-side subcase in all four reflected positions.
+In the right/upper representative case, if the two outside squares have the
+same displayed orientation \((c,s)\), then the common displayed orientation may be
 sign-normalized without changing either square.  In that normalized orientation
 the right/upper support bounds are the sharp \((1+|c|+|s|)/2\) bounds, and if
 the outside centers are \(<\sqrt2\) apart and the center triangle is

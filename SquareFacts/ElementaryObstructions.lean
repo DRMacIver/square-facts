@@ -5866,6 +5866,43 @@ lemma rightUpper_det_lt_one_forces_capacity
   nlinarith
 
 /--
+In the compact normalized right/upper corner geometry, determinant failure
+already forces the outside-center displacement to point up and left.
+
+Unlike `rightUpper_det_lt_one_forces_delta_signs_of_beta`, this version uses the
+two compact origin-distance bounds and does not require a local separating-axis
+hypothesis.
+-/
+lemma rightUpper_det_lt_one_forces_delta_signs
+    {x y u v : ℝ}
+    (hx : 1 ≤ x) (hv : 1 ≤ v)
+    (hB : x ^ 2 + y ^ 2 < 2)
+    (hC : u ^ 2 + v ^ 2 < 2)
+    (hdot : 0 ≤ x * u + y * v)
+    (hdet : x * v - y * u < 1) :
+    u - x < 0 ∧ 0 < v - y := by
+  have hpos := rightUpper_det_lt_one_forces_positive_cross hx hv hdot hdet
+  have hu_lt_one : u < 1 := by
+    have hu_sq_lt : u ^ 2 < 1 := by nlinarith
+    by_contra hnot
+    have hu_ge_one : 1 ≤ u := le_of_not_gt hnot
+    have hu_sq_ge : 1 ≤ u ^ 2 := by
+      simpa using
+        (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) (le_of_lt hpos.2)).2 hu_ge_one
+    linarith
+  have hy_lt_one : y < 1 := by
+    have hy_sq_lt : y ^ 2 < 1 := by nlinarith
+    by_contra hnot
+    have hy_ge_one : 1 ≤ y := le_of_not_gt hnot
+    have hy_sq_ge : 1 ≤ y ^ 2 := by
+      simpa using
+        (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) (le_of_lt hpos.1)).2 hy_ge_one
+    linarith
+  constructor
+  · linarith
+  · linarith
+
+/--
 In the normalized right/upper adjacent geometry, determinant failure plus the
 two endpoint non-obtuse inequalities force the outside-center displacement to
 point genuinely up and left.
@@ -7062,6 +7099,43 @@ lemma adjacentRightAbove_det_lt_one_forces_capacity
   have hdotcoord : 0 ≤ B.1 * C.1 + B.2 * C.2 := by
     simpa [dotAt] using hdot
   exact rightUpper_det_lt_one_forces_capacity
+    (x := B.1) (y := B.2) (u := C.1) (v := C.2)
+    hx hv hBcoord hCcoord hdotcoord hdet
+
+/--
+Point-level compact right/upper sign step.
+
+If the center triangle determinant is below `1`, the compact distance bounds
+from the origin force the displacement from the right-side center to the
+upper-side center to point up and left.  No local separating-axis hypothesis is
+needed for this sign conclusion.
+-/
+lemma adjacentRightAbove_det_lt_one_forces_delta_signs
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hdet : B.1 * C.2 - B.2 * C.1 < 1) :
+    C.1 - B.1 < 0 ∧ 0 < C.2 - B.2 := by
+  have hx : 1 ≤ B.1 :=
+    center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hv : 1 ≤ C.2 :=
+    center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_above
+  have hBcoord : B.1 ^ 2 + B.2 ^ 2 < 2 := by
+    simpa [sqDistance] using hBsmall
+  have hCcoord : C.1 ^ 2 + C.2 ^ 2 < 2 := by
+    simpa [sqDistance] using hCsmall
+  have hdotcoord : 0 ≤ B.1 * C.1 + B.2 * C.2 := by
+    simpa [dotAt] using hdot
+  exact rightUpper_det_lt_one_forces_delta_signs
     (x := B.1) (y := B.2) (u := C.1) (v := C.2)
     hx hv hBcoord hCcoord hdotcoord hdet
 

@@ -68,6 +68,11 @@ centers are both beyond the same side, have mutual squared distance at least
 `1`, and the endpoint angles are non-obtuse, then the center-triangle area is
 at least `1 / 2`.  This is also packaged for actual rotated outside squares
 beyond any one of the four supporting sides of a normalized central square.
+For the compact right/upper adjacent branch, Lean now also checks that if the
+origin determinant is below `1`, then the right-to-upper center displacement
+already points up and left; this uses only the side-support bounds, the compact
+origin-distance bounds, and non-obtuseness at the origin, not a local
+separating-axis hypothesis.
 For the arbitrary-orientation right/upper adjacent branch, Lean now also checks
 the subcases where separation occurs along one outside square's displayed axes
 and that square has the smaller relevant displayed half-width: right-square
@@ -253,19 +258,21 @@ used for the even wide-strip lower thresholds.
   packages the same-supporting-side branch for actual rotated outside squares
   lying beyond the same supporting side of the normalized central axis-aligned
   square.
-- `SquareFacts.ElementaryObstructions.rightUpper_det_lt_one_forces_positive_cross`
-  and
-  `SquareFacts.ElementaryObstructions.rightUpper_det_lt_one_forces_capacity`:
+- `SquareFacts.ElementaryObstructions.rightUpper_det_lt_one_forces_positive_cross`,
+  `SquareFacts.ElementaryObstructions.rightUpper_det_lt_one_forces_capacity`,
+  and `SquareFacts.ElementaryObstructions.rightUpper_det_lt_one_forces_delta_signs`:
   check the first contradiction steps for the normalized right/upper adjacent
   branch.  If the determinant were below `1`, then the off-axis coordinates
   `y` and `u` must both be positive, and the determinant failure forces the
   strict disk-capacity inequality
-  `(x * v - 1)^2 < (2 - x^2) * (2 - v^2)`.
+  `(x * v - 1)^2 < (2 - x^2) * (2 - v^2)`.  In the compact branch, the two
+  origin-distance bounds also force the displacement from the right center to
+  the upper center to point up and left, without any local separating-axis
+  hypothesis.
 - `SquareFacts.ElementaryObstructions.rightUpper_det_lt_one_forces_delta_signs_of_beta`:
-  adds the endpoint non-obtuse information in the positive local-separation
-  case.  Under determinant failure, the center displacement from the right
-  outside square to the upper outside square must have negative horizontal and
-  positive vertical components.
+  keeps the corresponding scalar sign step for local-coordinate branches where
+  the proof uses endpoint non-obtuseness and a positive second local-coordinate
+  separation instead of the compact origin-distance bounds.
 - `SquareFacts.ElementaryObstructions.rightUpper_cornerSupport_det_ge_one_of_localSep`
   and `SquareFacts.ElementaryObstructions.rightUpper_det_ge_one_of_localSep`:
   check the scalar support calculation for that signed positive
@@ -283,13 +290,13 @@ used for the even wide-strip lower thresholds.
   form.  The negative second-coordinate branch reduces to same-side estimates;
   the negative first-coordinate branch follows by coordinate-swap symmetry from
   the positive first-coordinate branch.
-- `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_positive_cross`
-  and
-  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_capacity`:
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_positive_cross`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_capacity`,
+  and `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_delta_signs`:
   package the preceding determinant-failure steps for actual right/upper
   side-separated rotated outside squares.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_delta_signs_of_beta`:
-  packages the preceding signed-displacement step at point level for actual
+  packages the local-separation scalar variant at point level for actual
   right/upper side-separated rotated outside squares.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_sameOrientation_localSep`
   and
