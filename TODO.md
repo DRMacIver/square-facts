@@ -113,6 +113,11 @@ used for the even wide-strip lower thresholds.
   checked the reflected left-hand off-central vertical line-section
   parameterization, completing the raw central/right/left line-section cases
   used by Lemmas `lem:short-offset-square-chord` and `lem:offset-square-chord`.
+- `SquareFacts.ElementaryObstructions.rightOffCentralShortOffsetUnitChord_mem_openUnitSquare`
+  and `SquareFacts.ElementaryObstructions.leftOffCentralShortOffsetUnitChord_mem_openUnitSquare`:
+  checked the right/left off-central unit-segment consequences of the
+  short-offset scalar inequality, reducing those branches of
+  Lemma `lem:short-offset-square-chord` to the remaining all-cases packaging.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -405,8 +410,10 @@ used for the even wide-strip lower thresholds.
    wide-strip sheared threshold, are already checked conditionally on that
    input.  The `r = 1` construction half of the wide-strip threshold is also
    checked.  The central and both off-central vertical chord line sections are
-   now checked; the next chord target is packaging those sections into the
-   chord-length statements connected to the checked scalar chord inequalities.  The
+   now checked, and the off-central branches are packaged under the short-offset
+   scalar inequality; the next chord target is the central short-offset unit
+   segment wrapper and all-cases packaging connected to the checked scalar chord
+   inequalities.  The
    diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree

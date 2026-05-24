@@ -601,6 +601,75 @@ lemma leftOffCentralVerticalChord_mem_openUnitSquare
     exact hright
   simpa [reflectOrigin_preimage_openUnitSquare_origin (c := c) (s := s)] using hpre
 
+/--
+Right-hand off-central unit segment under the short-offset hypothesis.
+
+This packages `rightOffCentralVerticalChord_mem_openUnitSquare` with the
+scalar inequality from Lemma `lem:short-offset-square-chord`: if
+`|x| < (sqrt 2 - 1) / 2`, then the right off-central chord has length greater
+than `1`, so every point of a centered open unit parameter interval lies in
+the square.
+-/
+lemma rightOffCentralShortOffsetUnitChord_mem_openUnitSquare
+    {c s x t : ℝ}
+    (hs0 : 0 < s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxcentral : (c - s) / 2 ≤ x)
+    (hxshort : |x| < (Real.sqrt 2 - 1) / 2)
+    (ht : |t| < (1 : ℝ) / 2) :
+    ((x, (x * s - 1 / 2) / c + (1 / 2 + t)) : Point) ∈
+      openUnitSquare (0, 0) c s := by
+  have hs_nonneg : 0 ≤ s := le_of_lt hs0
+  have hc_pos : 0 < c := orderedCircle_firstCoord_pos hs_nonneg hsc hcircle
+  have hsc_pos : 0 < s * c := mul_pos hs0 hc_pos
+  have hx_lt_tau : x < (Real.sqrt 2 - 1) / 2 :=
+    lt_of_le_of_lt (le_abs_self x) hxshort
+  have halg := shortOffsetSquareChord_algebra hs_nonneg hsc hcircle
+  have hlength_num : s * c < (c + s) / 2 - x := by
+    nlinarith
+  have hxedge : x < (c + s) / 2 := by nlinarith
+  have hlength_gt_one : (1 : ℝ) < ((c + s) / 2 - x) / (s * c) := by
+    rw [lt_div_iff₀ hsc_pos]
+    nlinarith
+  rw [abs_lt] at ht
+  have hT0 : 0 < (1 : ℝ) / 2 + t := by linarith
+  have hTlt : (1 : ℝ) / 2 + t < ((c + s) / 2 - x) / (s * c) := by
+    nlinarith
+  exact rightOffCentralVerticalChord_mem_openUnitSquare
+    hs0 hsc hcircle hxcentral hxedge hT0 hTlt
+
+/--
+Left-hand off-central unit segment under the short-offset hypothesis.
+
+This is the reflected companion to
+`rightOffCentralShortOffsetUnitChord_mem_openUnitSquare`.
+-/
+lemma leftOffCentralShortOffsetUnitChord_mem_openUnitSquare
+    {c s x t : ℝ}
+    (hs0 : 0 < s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxcentral : x ≤ -((c - s) / 2))
+    (hxshort : |x| < (Real.sqrt 2 - 1) / 2)
+    (ht : |t| < (1 : ℝ) / 2) :
+    ((x, (x * s + 1 / 2) / c - (1 / 2 - t)) : Point) ∈
+      openUnitSquare (0, 0) c s := by
+  have hs_nonneg : 0 ≤ s := le_of_lt hs0
+  have hc_pos : 0 < c := orderedCircle_firstCoord_pos hs_nonneg hsc hcircle
+  have hsc_pos : 0 < s * c := mul_pos hs0 hc_pos
+  rw [abs_lt] at hxshort
+  have hnegx_lt_tau : -x < (Real.sqrt 2 - 1) / 2 := by linarith
+  have halg := shortOffsetSquareChord_algebra hs_nonneg hsc hcircle
+  have hlength_num : s * c < (c + s) / 2 + x := by
+    nlinarith
+  have hxedge : -((c + s) / 2) < x := by nlinarith
+  have hlength_gt_one : (1 : ℝ) < ((c + s) / 2 + x) / (s * c) := by
+    rw [lt_div_iff₀ hsc_pos]
+    nlinarith
+  rw [abs_lt] at ht
+  have hT0 : 0 < (1 : ℝ) / 2 - t := by linarith
+  have hTlt : (1 : ℝ) / 2 - t < ((c + s) / 2 + x) / (s * c) := by
+    nlinarith
+  exact leftOffCentralVerticalChord_mem_openUnitSquare
+    hs0 hsc hcircle hxcentral hxedge hT0 hTlt
+
 private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
   rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
