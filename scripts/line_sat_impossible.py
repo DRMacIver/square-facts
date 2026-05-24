@@ -56,6 +56,8 @@ CARDINALITY_ENCODINGS = {
     "sortnetwrk": EncType.sortnetwrk,
 }
 
+SQUARE_SEARCH_REFINEMENT_DENOMINATOR = 1_000
+
 
 @dataclass(frozen=True)
 class AbstractCell:
@@ -2705,6 +2707,17 @@ def midpoint(low: int, high: int, denominator: int) -> Fraction:
     return Fraction(low + high, 2 * denominator)
 
 
+def line_fraction(value: int, denominator: int) -> Fraction:
+    return Fraction(value, denominator)
+
+
+def square_search_fraction(value: float) -> Fraction:
+    return Fraction(
+        round(value * SQUARE_SEARCH_REFINEMENT_DENOMINATOR),
+        SQUARE_SEARCH_REFINEMENT_DENOMINATOR,
+    )
+
+
 def add_refinement_candidates(
     candidates: dict[tuple[str, Fraction], RefinementCandidate],
     boxes: Sequence[CenterBox],
@@ -2811,6 +2824,97 @@ def add_refinement_candidates(
             )
 
 
+def add_square_search_refinement_candidates(
+    candidates: dict[tuple[str, Fraction], RefinementCandidate],
+    boxes: Sequence[CenterBox],
+    square_search_result: SquareSearchResult,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+) -> None:
+    if square_search_result.squares is None:
+        return
+
+    existing_x = line_fractions(x_lines, denominator)
+    existing_y = line_fractions(y_lines, denominator)
+    squares_by_square = {
+        box.square: square
+        for box, square in zip(boxes, square_search_result.squares)
+    }
+
+    for box in boxes:
+        square = squares_by_square[box.square]
+        x_span = x_lines[box.x_high] - x_lines[box.x_low]
+        y_span = y_lines[box.y_high] - y_lines[box.y_low]
+        x_coordinate = square_search_fraction(square[0])
+        if (
+            line_fraction(x_lines[box.x_low], denominator)
+            < x_coordinate
+            < line_fraction(x_lines[box.x_high], denominator)
+        ):
+            add_refinement_candidate(
+                candidates,
+                axis="x",
+                coordinate=x_coordinate,
+                score=2 * Fraction(x_span, denominator),
+                reason="square_search_center",
+                squares=[box.square],
+                existing_lines=existing_x,
+            )
+        y_coordinate = square_search_fraction(square[1])
+        if (
+            line_fraction(y_lines[box.y_low], denominator)
+            < y_coordinate
+            < line_fraction(y_lines[box.y_high], denominator)
+        ):
+            add_refinement_candidate(
+                candidates,
+                axis="y",
+                coordinate=y_coordinate,
+                score=2 * Fraction(y_span, denominator),
+                reason="square_search_center",
+                squares=[box.square],
+                existing_lines=existing_y,
+            )
+
+    full_x_low = line_fraction(x_lines[0], denominator)
+    full_x_high = line_fraction(x_lines[-1], denominator)
+    full_y_low = line_fraction(y_lines[0], denominator)
+    full_y_high = line_fraction(y_lines[-1], denominator)
+    for first_square, second_square in itertools.combinations(squares_by_square, 2):
+        first = squares_by_square[first_square]
+        second = squares_by_square[second_square]
+        margin = square_pair_margin(first, second)
+        if margin >= 0:
+            continue
+        score = Fraction(-margin).limit_denominator(
+            SQUARE_SEARCH_REFINEMENT_DENOMINATOR
+        )
+        x_coordinate = square_search_fraction((first[0] + second[0]) / 2)
+        if full_x_low < x_coordinate < full_x_high:
+            add_refinement_candidate(
+                candidates,
+                axis="x",
+                coordinate=x_coordinate,
+                score=score,
+                reason="square_search_overlap_midpoint",
+                squares=[first_square, second_square],
+                existing_lines=existing_x,
+            )
+        y_coordinate = square_search_fraction((first[1] + second[1]) / 2)
+        if full_y_low < y_coordinate < full_y_high:
+            add_refinement_candidate(
+                candidates,
+                axis="y",
+                coordinate=y_coordinate,
+                score=score,
+                reason="square_search_overlap_midpoint",
+                squares=[first_square, second_square],
+                existing_lines=existing_y,
+            )
+
+
 def format_refinement_suggestions(
     candidates: dict[tuple[str, Fraction], RefinementCandidate],
     *,
@@ -2842,6 +2946,7 @@ def refinement_suggestions(
     boxes: Sequence[CenterBox],
     pairwise_violations: Sequence[PairwiseViolation],
     rectangle_violations: Sequence[RectangleViolation],
+    square_search_result: SquareSearchResult | None,
     *,
     x_lines: Sequence[int],
     y_lines: Sequence[int],
@@ -2858,6 +2963,15 @@ def refinement_suggestions(
         y_lines=y_lines,
         denominator=denominator,
     )
+    if square_search_result is not None:
+        add_square_search_refinement_candidates(
+            candidates,
+            boxes,
+            square_search_result,
+            x_lines=x_lines,
+            y_lines=y_lines,
+            denominator=denominator,
+        )
     return format_refinement_suggestions(candidates, limit=limit)
 
 
@@ -3820,6 +3934,15 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 for violation in last_violations[: args.report_violations]
             ]
         if args.refinement_suggestion_source == "history":
+            if last_square_search_result is not None:
+                add_square_search_refinement_candidates(
+                    refinement_candidate_history,
+                    last_boxes,
+                    last_square_search_result,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                )
             suggestions = format_refinement_suggestions(
                 refinement_candidate_history,
                 limit=args.refinement_suggestions,
@@ -3829,6 +3952,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 last_boxes,
                 last_pairwise_violations,
                 last_violations,
+                last_square_search_result,
                 x_lines=x_lines,
                 y_lines=y_lines,
                 denominator=denominator,
