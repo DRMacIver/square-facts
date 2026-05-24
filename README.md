@@ -494,6 +494,8 @@ SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_ax
 SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_axisLower_disjoint
 SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_axisLeft_disjoint
 SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_axisLower_disjoint
+SquareFacts.ElementaryObstructions.sideSupportedCompactBranch_origin_of_axisFirst
+SquareFacts.ElementaryObstructions.sideSupportedCompactBranch_origin_of_axisSecond
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep
@@ -756,10 +758,12 @@ reuse.
    compact branch of the quoted center-area lemma remain TeX-only.  Lean now
    reduces that compact branch to the normalized case with the chosen central
    square axis-aligned at the origin and the two outside squares still allowed
-   arbitrary orientations.  It also checks that arbitrary disjoint rotated
-   outside squares do not automatically lie beyond one side-supporting line of
-   the normalized central square, so the remaining compact branch still needs a
-   real contact/sliding or direct rotated-contact estimate.  The recovered
+   arbitrary orientations, retaining the two origin-distance `< 2` hypotheses
+   from the actual compact branch rather than asking for a stronger normalized
+   statement.  It also checks that arbitrary disjoint rotated outside squares do
+   not automatically lie beyond one side-supporting line of the normalized
+   central square, so the remaining compact branch still needs a real
+   contact/sliding or direct rotated-contact estimate.  The recovered
    `three_unit_squares_rectangle.tex` proof sketch follows this intended
    minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
    classification and monotone-sliding determinant steps are not yet justified
@@ -836,9 +840,14 @@ reuse.
    disjointness whenever either outside square is axis-aligned, including the
    corresponding triangle-area lower-bound forms.  Coordinate reflections give
    the same one-axis-aligned result for the other three adjacent side positions.
-   The
-   finite-axis results use this to discharge the natural subcase where either outside
-   square's southeast-oriented displayed second normal supplies the separator: in
+   Consequently, Lean now also proves the side-supported normalized compact
+   branch whenever one of the two outside squares is axis-aligned: the proof
+   classifies the axis-aligned square by its side, takes the other square's
+   supplied side support as input, and then combines the checked same-side,
+   opposite-side, and one-axis adjacent branches.
+   The finite-axis results use this to discharge the natural subcase where
+   either outside square's southeast-oriented displayed second normal supplies
+   the separator: in
    that case the determinant is already at least `1`.  The missing direction
    is the remaining finite-axis/contact specialization needed to replace that
    arbitrary separating direction by one of the checked

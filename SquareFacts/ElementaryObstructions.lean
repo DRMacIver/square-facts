@@ -12150,6 +12150,159 @@ private lemma axisAligned_sideSupport_of_disjoint_origin
         linarith)))
 
 /--
+Normalized compact side-supported branch when the first outside square is
+axis-aligned.
+
+The arbitrary-orientation outside square is still assumed to have an actual
+supporting side of the normalized central square.  The proof then has no
+remaining contact hypothesis: same-side and opposite-side branches are already
+checked, while the adjacent branches use the one-axis-aligned adjacent
+theorems.
+-/
+lemma sideSupportedCompactBranch_origin_of_axisFirst
+    {B C : Point} {cC sC : ℝ}
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hOB : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B 1 0))
+    (hCside :
+      (∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.1) ∨
+      (∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.1 ≤ -(1 : ℝ) / 2) ∨
+      (∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2) ∨
+      (∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.2 ≤ -(1 : ℝ) / 2))
+    (hBC : Disjoint (openUnitSquare B 1 0) (openUnitSquare C cC sC))
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hBside := axisAligned_sideSupport_of_disjoint_origin (P := B) hOB
+  have hBCsmall_sym : sqDistance C B < 2 := by
+    simpa [sqDistance_comm] using hBCsmall
+  have hnonobtuse_swap : NonobtuseTriangle ((0, 0) : Point) C B :=
+    hnonobtuse.swap_right
+  rcases hBside with hB_right | hBside
+  · rcases hCside with hC_right | hCside
+    · exact sameSideRight_triangleArea_ge_half_of_openUnitSquare_right
+        (cB := 1) (sB := 0) (cC := cC) (sC := sC)
+        (by norm_num) hcircleC hB_right hC_right hBC hnonobtuse
+    · rcases hCside with hC_left | hCside
+      · exfalso
+        have hfour : 4 ≤ sqDistance B C :=
+          oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides
+            (cB := 1) (sB := 0) (cC := cC) (sC := sC)
+            (by norm_num) hcircleC hB_right hC_left
+        nlinarith
+      · rcases hCside with hC_above | hC_below
+        · exact adjacentRightAbove_triangleArea_ge_half_of_axisRight_disjoint
+            hcircleC hB_right hC_above hBsmall hCsmall hBCsmall hnonobtuse hBC
+        · exact adjacentRightBelow_triangleArea_ge_half_of_axisRight_disjoint
+            hcircleC hB_right hC_below hBsmall hCsmall hBCsmall hnonobtuse hBC
+  · rcases hBside with hB_left | hBside
+    · rcases hCside with hC_right | hCside
+      · exfalso
+        have hfourCB : 4 ≤ sqDistance C B :=
+          oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides
+            (B := C) (C := B) (cB := cC) (sB := sC) (cC := 1) (sC := 0)
+            hcircleC (by norm_num) hC_right hB_left
+        have hfour : 4 ≤ sqDistance B C := by
+          simpa [sqDistance_comm] using hfourCB
+        nlinarith
+      · rcases hCside with hC_left | hCside
+        · exact sameSideLeft_triangleArea_ge_half_of_openUnitSquare_left
+            (cB := 1) (sB := 0) (cC := cC) (sC := sC)
+            (by norm_num) hcircleC hB_left hC_left hBC hnonobtuse
+        · rcases hCside with hC_above | hC_below
+          · exact adjacentLeftAbove_triangleArea_ge_half_of_axisLeft_disjoint
+              hcircleC hB_left hC_above hBsmall hCsmall hBCsmall hnonobtuse hBC
+          · exact adjacentLeftBelow_triangleArea_ge_half_of_axisLeft_disjoint
+              hcircleC hB_left hC_below hBsmall hCsmall hBCsmall hnonobtuse hBC
+    · rcases hBside with hB_above | hB_below
+      · rcases hCside with hC_right | hCside
+        · have harea :
+              (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) C B :=
+            adjacentRightAbove_triangleArea_ge_half_of_axisUpper_disjoint
+              (B := C) (C := B) (cB := cC) (sB := sC)
+              hcircleC hC_right hB_above hCsmall hBsmall hBCsmall_sym
+              hnonobtuse_swap hBC.symm
+          simpa [triangleArea_swap_right] using harea
+        · rcases hCside with hC_left | hCside
+          · have harea :
+                (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) C B :=
+              adjacentLeftAbove_triangleArea_ge_half_of_axisUpper_disjoint
+                (B := C) (C := B) (cB := cC) (sB := sC)
+                hcircleC hC_left hB_above hCsmall hBsmall hBCsmall_sym
+                hnonobtuse_swap hBC.symm
+            simpa [triangleArea_swap_right] using harea
+          · rcases hCside with hC_above | hC_below
+            · exact sameSideAbove_triangleArea_ge_half_of_openUnitSquare_above
+                (cB := 1) (sB := 0) (cC := cC) (sC := sC)
+                (by norm_num) hcircleC hB_above hC_above hBC hnonobtuse
+            · exfalso
+              have hfour : 4 ≤ sqDistance B C :=
+                oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides
+                  (cB := 1) (sB := 0) (cC := cC) (sC := sC)
+                  (by norm_num) hcircleC hB_above hC_below
+              nlinarith
+      · rcases hCside with hC_right | hCside
+        · have harea :
+              (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) C B :=
+            adjacentRightBelow_triangleArea_ge_half_of_axisLower_disjoint
+              (B := C) (C := B) (cB := cC) (sB := sC)
+              hcircleC hC_right hB_below hCsmall hBsmall hBCsmall_sym
+              hnonobtuse_swap hBC.symm
+          simpa [triangleArea_swap_right] using harea
+        · rcases hCside with hC_left | hCside
+          · have harea :
+                (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) C B :=
+              adjacentLeftBelow_triangleArea_ge_half_of_axisLower_disjoint
+                (B := C) (C := B) (cB := cC) (sB := sC)
+                hcircleC hC_left hB_below hCsmall hBsmall hBCsmall_sym
+                hnonobtuse_swap hBC.symm
+            simpa [triangleArea_swap_right] using harea
+          · rcases hCside with hC_above | hC_below
+            · exfalso
+              have hfourCB : 4 ≤ sqDistance C B :=
+                oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides
+                  (B := C) (C := B) (cB := cC) (sB := sC) (cC := 1) (sC := 0)
+                  hcircleC (by norm_num) hC_above hB_below
+              have hfour : 4 ≤ sqDistance B C := by
+                simpa [sqDistance_comm] using hfourCB
+              nlinarith
+            · exact sameSideBelow_triangleArea_ge_half_of_openUnitSquare_below
+                (cB := 1) (sB := 0) (cC := cC) (sC := sC)
+                (by norm_num) hcircleC hB_below hC_below hBC hnonobtuse
+
+/--
+Normalized compact side-supported branch when the second outside square is
+axis-aligned.
+-/
+lemma sideSupportedCompactBranch_origin_of_axisSecond
+    {B C : Point} {cB sB : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hBside :
+      (∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1) ∨
+      (∀ {z : Point}, z ∈ openUnitSquare B cB sB → z.1 ≤ -(1 : ℝ) / 2) ∨
+      (∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.2) ∨
+      (∀ {z : Point}, z ∈ openUnitSquare B cB sB → z.2 ≤ -(1 : ℝ) / 2))
+    (hOC : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare C 1 0))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C 1 0))
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hBCsmall_sym : sqDistance C B < 2 := by
+    simpa [sqDistance_comm] using hBCsmall
+  have harea :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) C B :=
+    sideSupportedCompactBranch_origin_of_axisFirst
+      (B := C) (C := B) (cC := cB) (sC := sB)
+      hcircleB hOC hBside hBC.symm hCsmall hBsmall hBCsmall_sym
+      hnonobtuse.swap_right
+  simpa [triangleArea_swap_right] using harea
+
+/--
 Normalized axis-aligned compact center-area branch.
 
 The central square is the axis-aligned open unit square centered at the origin,
@@ -12629,7 +12782,9 @@ Normalized arbitrary-orientation compact branch of the center-area lemma.
 
 This is the compact branch after translating the chosen central square to the
 origin and rotating its displayed orientation to the axis-aligned one.  The two
-outside squares still have arbitrary displayed orientations.
+outside squares still have arbitrary displayed orientations.  The two
+origin-distance bounds are retained, matching the actual compact branch rather
+than asking for a stronger normalized statement.
 -/
 def AxisAlignedCentralCompactBranch : Prop :=
   ∀ {B C : Point} {cB sB cC sC : ℝ},
@@ -12641,6 +12796,8 @@ def AxisAlignedCentralCompactBranch : Prop :=
       (openUnitSquare C cC sC) →
     Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC) →
     NonobtuseTriangle ((0, 0) : Point) B C →
+    sqDistance ((0, 0) : Point) B < 2 →
+    sqDistance ((0, 0) : Point) C < 2 →
     sqDistance B C < 2 →
     (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
 
@@ -12655,7 +12812,7 @@ two outside squares remain.
 theorem centerAreaCompactBranch_of_axisAlignedCentralCompactBranch
     (haxis : AxisAlignedCentralCompactBranch) : CenterAreaCompactBranch := by
   intro A B C cA sA cB sB cC sC hcircleA hcircleB hcircleC hAB hAC hBC
-    hnonobtuse _hABlt _hAClt hBClt
+    hnonobtuse hABlt hAClt hBClt
   let B₀ : Point := translateFromCenter A B
   let C₀ : Point := translateFromCenter A C
   let B' : Point := orientationLocalPoint cA sA B₀
@@ -12713,6 +12870,48 @@ theorem centerAreaCompactBranch_of_axisAlignedCentralCompactBranch
     simpa [B', C'] using
       NonobtuseTriangle_orientationLocalPoint_origin (c := cA) (s := sA)
         hnonobtuse₀
+  have hOBsmall₀ : sqDistance ((0, 0) : Point) B₀ < 2 := by
+    have htrans :
+        sqDistance (translateFromCenter A A) (translateFromCenter A B) =
+          sqDistance A B :=
+      sqDistance_translateFromCenter (t := A) (P := A) (Q := B)
+    have htrans_lt :
+        sqDistance (translateFromCenter A A) (translateFromCenter A B) < 2 := by
+      rwa [htrans]
+    simpa [B₀, hA0] using htrans_lt
+  have hOCsmall₀ : sqDistance ((0, 0) : Point) C₀ < 2 := by
+    have htrans :
+        sqDistance (translateFromCenter A A) (translateFromCenter A C) =
+          sqDistance A C :=
+      sqDistance_translateFromCenter (t := A) (P := A) (Q := C)
+    have htrans_lt :
+        sqDistance (translateFromCenter A A) (translateFromCenter A C) < 2 := by
+      rwa [htrans]
+    simpa [C₀, hA0] using htrans_lt
+  have hOBsmall' : sqDistance ((0, 0) : Point) B' < 2 := by
+    have hrot :
+        sqDistance (orientationLocalPoint cA sA ((0, 0) : Point))
+            (orientationLocalPoint cA sA B₀) =
+          sqDistance ((0, 0) : Point) B₀ :=
+      sqDistance_orientationLocalPoint
+        (P := ((0, 0) : Point)) (Q := B₀) hcircleA
+    have hrot_lt :
+        sqDistance (orientationLocalPoint cA sA ((0, 0) : Point))
+            (orientationLocalPoint cA sA B₀) < 2 := by
+      rwa [hrot]
+    simpa [B', orientationLocalPoint] using hrot_lt
+  have hOCsmall' : sqDistance ((0, 0) : Point) C' < 2 := by
+    have hrot :
+        sqDistance (orientationLocalPoint cA sA ((0, 0) : Point))
+            (orientationLocalPoint cA sA C₀) =
+          sqDistance ((0, 0) : Point) C₀ :=
+      sqDistance_orientationLocalPoint
+        (P := ((0, 0) : Point)) (Q := C₀) hcircleA
+    have hrot_lt :
+        sqDistance (orientationLocalPoint cA sA ((0, 0) : Point))
+            (orientationLocalPoint cA sA C₀) < 2 := by
+      rwa [hrot]
+    simpa [C', orientationLocalPoint] using hrot_lt
   have hBCsmall₀ : sqDistance B₀ C₀ < 2 := by
     simpa [B₀, C₀, sqDistance_translateFromCenter A B C] using hBClt
   have hBCsmall' : sqDistance B' C' < 2 := by
@@ -12720,7 +12919,8 @@ theorem centerAreaCompactBranch_of_axisAlignedCentralCompactBranch
       using hBCsmall₀
   have harea' :
       (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
-    haxis hcircleB' hcircleC' hOB' hOC' hBC' hnonobtuse' hBCsmall'
+    haxis hcircleB' hcircleC' hOB' hOC' hBC' hnonobtuse'
+      hOBsmall' hOCsmall' hBCsmall'
   have harea₀ : (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B₀ C₀ := by
     simpa [B', C', triangleArea_orientationLocalPoint_origin hcircleA] using harea'
   have harea_trans :

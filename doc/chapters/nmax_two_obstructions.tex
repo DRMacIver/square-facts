@@ -171,7 +171,14 @@ disjointness-supplied northwest separator theorem removes the explicit
 separator hypothesis in those one-axis-aligned subcases: mutual disjointness
 of the two outside squares now gives the determinant bound, and hence
 \([ABC]\geq1/2\), directly.  Coordinate reflections give the same
-one-axis-aligned conclusion for the other three adjacent side positions.
+one-axis-aligned conclusion for the other three adjacent side positions.  Lean
+also packages this into a side-supported normalized compact branch: if one
+outside square is axis-aligned and the other is supplied with an actual
+supporting side of the normalized central square, the same-side, opposite-side,
+and one-axis adjacent cases prove the centre-area lower bound.  In this
+normalized compact branch Lean now retains the two origin-distance
+hypotheses \( |AB|<\sqrt2 \) and \( |AC|<\sqrt2 \), matching the reduced
+case used in the proof rather than asking for a stronger statement.
 Lean also applies the earlier not-southeast observation to the natural finite-axis
 relative-separation threshold: if either outside square's southeast-oriented
 displayed second normal supplies the separating axis, then the determinant is

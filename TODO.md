@@ -32,11 +32,12 @@ now records this as the explicit `CenterAreaCompactBranch` and proves it
 equivalent to the full quoted center-area lemma using the checked metric branch.
 Lean also reduces this compact branch to the normalized branch where the chosen
 central square is axis-aligned at the origin and the two outside squares retain
-arbitrary orientations.  The normalized fully axis-aligned compact branch is now
-checked: disjointness from the central axis-aligned square classifies each
-outside square by supporting side, and the same-side, opposite-side, and
-adjacent-side theorems cover every pair of side choices.  The full
-common-orientation center-area special case is also checked: the metric branch
+arbitrary orientations, while retaining the two origin-distance `< 2` bounds
+from the actual compact branch.  The normalized fully axis-aligned compact
+branch is now checked: disjointness from the central axis-aligned square
+classifies each outside square by supporting side, and the same-side,
+opposite-side, and adjacent-side theorems cover every pair of side choices.  The
+full common-orientation center-area special case is also checked: the metric branch
 handles large center distances, while the compact branch translates the central
 square to the origin and then uses shared local coordinates to transport the
 three common-orientation squares to the axis-aligned branch, preserving
@@ -216,8 +217,9 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.centerAreaLemma_of_axisAlignedCentralCompactBranch`:
   reduce the remaining compact branch to the normalized case where the central
   square is the axis-aligned unit square at the origin, while the two outside
-  squares still have arbitrary orientations, then recover the full quoted
-  center-area lemma from that normalized branch.
+  squares still have arbitrary orientations.  The normalized branch now keeps
+  the two origin-distance `< 2` hypotheses from the actual compact branch,
+  then recovers the full quoted center-area lemma from that normalized branch.
 - `SquareFacts.ElementaryObstructions.axisAlignedCentral_sideSupport_counterexample`:
   checks that arbitrary rotated outside squares disjoint from the normalized
   central square do not automatically lie beyond one of the four
@@ -558,6 +560,14 @@ used for the even wide-strip lower thresholds.
   hypothesis.  Coordinate reflections extend the resulting triangle-area lower
   bound to the left/upper, right/lower, and left/lower adjacent side positions
   whenever either outside square is axis-aligned.
+- `SquareFacts.ElementaryObstructions.sideSupportedCompactBranch_origin_of_axisFirst`
+  and
+  `SquareFacts.ElementaryObstructions.sideSupportedCompactBranch_origin_of_axisSecond`:
+  package these one-axis adjacent branches into a normalized compact
+  side-supported theorem.  If one outside square is axis-aligned and the other
+  outside square is supplied with an actual supporting side of the normalized
+  central square, then the same-side, opposite-side, and adjacent-side case
+  split gives the center-area lower bound without any further contact input.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep`,
