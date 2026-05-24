@@ -113,7 +113,6 @@ lemma cornerSupport_det_ge_one_of_weighted_quadratic_threshold
     (hH : 1 ≤ H) (hK : 1 ≤ K)
     (hX : 0 ≤ X) (hY : 0 ≤ Y)
     (hsep : S ≤ α * X + β * Y)
-    (hthreshold_nonneg : 0 ≤ α * H + β * K - S)
     (hthreshold_sq :
       (α * H + β * K - S) ^ 2 ≤ 4 * α * β * (H * K - 1))
     (hdisk : X ^ 2 + Y ^ 2 ≤ 2) :
@@ -162,74 +161,75 @@ lemma cornerSupport_det_ge_one_of_weighted_quadratic_threshold
   have hML_nonneg : 0 ≤ ML := by
     dsimp [ML]
     positivity
-  have hMS_nonneg : 0 ≤ MS := by
-    simpa [MS] using hthreshold_nonneg
   have hML_le_MS : ML ≤ MS := by
     dsimp [ML, MS]
     nlinarith
-  have hML_sq_le_MS_sq : ML ^ 2 ≤ MS ^ 2 :=
-    (sq_le_sq₀ hML_nonneg hMS_nonneg).2 hML_le_MS
-  have hMS_sq_threshold : MS ^ 2 ≤ 4 * α * β * (H * K - 1) := by
-    simpa [MS] using hthreshold_sq
-  have huv_gt : H * K - 1 < (H - X) * (K - Y) := by
-    have hFexpr :
-        K * X + H * Y - X * Y = H * K - (H - X) * (K - Y) := by
-      ring
-    nlinarith
-  have hprod_nonneg : 0 ≤ α * β := mul_nonneg hα0 hβ0
-  by_cases hprod_zero : α * β = 0
-  · rcases eq_zero_or_eq_zero_of_mul_eq_zero hprod_zero with hα | hβ
-    · subst α
-      have hMS_sq_nonpos : MS ^ 2 ≤ 0 := by
-        simpa using hMS_sq_threshold
-      have hML_zero : ML = 0 := by
-        have hML_sq_nonpos : ML ^ 2 ≤ 0 := le_trans hML_sq_le_MS_sq hMS_sq_nonpos
-        have hs := sq_nonneg ML
-        nlinarith
-      have hβ_ne : β ≠ 0 := by
-        intro hβ_zero
-        nlinarith
-      have hβ_pos : 0 < β := lt_of_le_of_ne hβ0 (Ne.symm hβ_ne)
-      have hterm_pos : 0 < β * (K - Y) := mul_pos hβ_pos hKY_pos
-      have hML_eq : ML = β * (K - Y) := by
-        dsimp [ML]
+  by_cases hMS_nonneg : 0 ≤ MS
+  · have hML_sq_le_MS_sq : ML ^ 2 ≤ MS ^ 2 :=
+      (sq_le_sq₀ hML_nonneg hMS_nonneg).2 hML_le_MS
+    have hMS_sq_threshold : MS ^ 2 ≤ 4 * α * β * (H * K - 1) := by
+      simpa [MS] using hthreshold_sq
+    have huv_gt : H * K - 1 < (H - X) * (K - Y) := by
+      have hFexpr :
+          K * X + H * Y - X * Y = H * K - (H - X) * (K - Y) := by
         ring
-      have hML_pos : 0 < ML := by
-        simpa [hML_eq] using hterm_pos
-      linarith
-    · subst β
-      have hMS_sq_nonpos : MS ^ 2 ≤ 0 := by
-        simpa using hMS_sq_threshold
-      have hML_zero : ML = 0 := by
-        have hML_sq_nonpos : ML ^ 2 ≤ 0 := le_trans hML_sq_le_MS_sq hMS_sq_nonpos
-        have hs := sq_nonneg ML
-        nlinarith
-      have hα_ne : α ≠ 0 := by
-        intro hα_zero
-        nlinarith
-      have hα_pos : 0 < α := lt_of_le_of_ne hα0 (Ne.symm hα_ne)
-      have hterm_pos : 0 < α * (H - X) := mul_pos hα_pos hHX_pos
-      have hML_eq : ML = α * (H - X) := by
-        dsimp [ML]
-        ring
-      have hML_pos : 0 < ML := by
-        simpa [hML_eq] using hterm_pos
-      linarith
-  · have hprod_pos : 0 < α * β := lt_of_le_of_ne hprod_nonneg (Ne.symm hprod_zero)
-    have hcoef_pos : 0 < 4 * α * β := by
-      have h : 0 < (4 : ℝ) * (α * β) := mul_pos (by norm_num) hprod_pos
-      simpa [mul_assoc] using h
-    have hmul_gt :
-        4 * α * β * (H * K - 1) <
-          4 * α * β * ((H - X) * (K - Y)) := by
-      have h := mul_lt_mul_of_pos_left huv_gt hcoef_pos
-      simpa [mul_assoc] using h
-    have hAMGM :
-        4 * α * β * ((H - X) * (K - Y)) ≤ ML ^ 2 := by
-      simpa [ML, mul_assoc] using four_mul_mul_le_sq_add_mul α β (H - X) (K - Y)
-    have hML_sq_threshold : ML ^ 2 ≤ 4 * α * β * (H * K - 1) :=
-      le_trans hML_sq_le_MS_sq hMS_sq_threshold
-    exact (not_lt_of_ge hML_sq_threshold) (lt_of_lt_of_le hmul_gt hAMGM)
+      nlinarith
+    have hprod_nonneg : 0 ≤ α * β := mul_nonneg hα0 hβ0
+    by_cases hprod_zero : α * β = 0
+    · rcases eq_zero_or_eq_zero_of_mul_eq_zero hprod_zero with hα | hβ
+      · subst α
+        have hMS_sq_nonpos : MS ^ 2 ≤ 0 := by
+          simpa using hMS_sq_threshold
+        have hML_zero : ML = 0 := by
+          have hML_sq_nonpos : ML ^ 2 ≤ 0 := le_trans hML_sq_le_MS_sq hMS_sq_nonpos
+          have hs := sq_nonneg ML
+          nlinarith
+        have hβ_ne : β ≠ 0 := by
+          intro hβ_zero
+          nlinarith
+        have hβ_pos : 0 < β := lt_of_le_of_ne hβ0 (Ne.symm hβ_ne)
+        have hterm_pos : 0 < β * (K - Y) := mul_pos hβ_pos hKY_pos
+        have hML_eq : ML = β * (K - Y) := by
+          dsimp [ML]
+          ring
+        have hML_pos : 0 < ML := by
+          simpa [hML_eq] using hterm_pos
+        linarith
+      · subst β
+        have hMS_sq_nonpos : MS ^ 2 ≤ 0 := by
+          simpa using hMS_sq_threshold
+        have hML_zero : ML = 0 := by
+          have hML_sq_nonpos : ML ^ 2 ≤ 0 := le_trans hML_sq_le_MS_sq hMS_sq_nonpos
+          have hs := sq_nonneg ML
+          nlinarith
+        have hα_ne : α ≠ 0 := by
+          intro hα_zero
+          nlinarith
+        have hα_pos : 0 < α := lt_of_le_of_ne hα0 (Ne.symm hα_ne)
+        have hterm_pos : 0 < α * (H - X) := mul_pos hα_pos hHX_pos
+        have hML_eq : ML = α * (H - X) := by
+          dsimp [ML]
+          ring
+        have hML_pos : 0 < ML := by
+          simpa [hML_eq] using hterm_pos
+        linarith
+    · have hprod_pos : 0 < α * β := lt_of_le_of_ne hprod_nonneg (Ne.symm hprod_zero)
+      have hcoef_pos : 0 < 4 * α * β := by
+        have h : 0 < (4 : ℝ) * (α * β) := mul_pos (by norm_num) hprod_pos
+        simpa [mul_assoc] using h
+      have hmul_gt :
+          4 * α * β * (H * K - 1) <
+            4 * α * β * ((H - X) * (K - Y)) := by
+        have h := mul_lt_mul_of_pos_left huv_gt hcoef_pos
+        simpa [mul_assoc] using h
+      have hAMGM :
+          4 * α * β * ((H - X) * (K - Y)) ≤ ML ^ 2 := by
+        simpa [ML, mul_assoc] using four_mul_mul_le_sq_add_mul α β (H - X) (K - Y)
+      have hML_sq_threshold : ML ^ 2 ≤ 4 * α * β * (H * K - 1) :=
+        le_trans hML_sq_le_MS_sq hMS_sq_threshold
+      exact (not_lt_of_ge hML_sq_threshold) (lt_of_lt_of_le hmul_gt hAMGM)
+  · have hMS_lt : MS < 0 := lt_of_not_ge hMS_nonneg
+    linarith
 
 end ElementaryObstructions
 

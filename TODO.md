@@ -508,7 +508,9 @@ used for the even wide-strip lower thresholds.
   `(H - X) * (K - Y) = H * K - 1`.  The remaining adjacent-contact work is now
   to prove that the actual northwest square-support sum meets this quadratic
   threshold, or to supply a direct replacement from the contact/separation
-  hypotheses.
+  hypotheses.  No separate nonnegativity hypothesis on the threshold expression
+  is needed: if that expression is negative, determinant failure is already
+  contradictory.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep`,

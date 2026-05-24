@@ -796,7 +796,9 @@ reuse.
    has now been sharpened to the exact quadratic threshold obtained from the
    determinant sublevel hyperbola
    `(H - X) * (K - Y) = H * K - 1`, again packaged at point level for the
-   right/upper branch.  The
+   right/upper branch.  The threshold statement has no separate nonnegativity
+   side condition: if the threshold expression is negative, determinant failure
+   is already contradictory.  The
    finite-axis results use this to discharge the natural subcase where either outside
    square's southeast-oriented displayed second normal supplies the separator: in
    that case the determinant is already at least `1`.  The missing direction

@@ -7756,10 +7756,6 @@ lemma adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold
     (hunit : a ^ 2 + b ^ 2 = 1)
     (ha0 : a ≤ 0) (hb0 : 0 ≤ b)
     (hsep : S ≤ a * (C.1 - B.1) + b * (C.2 - B.2))
-    (hthreshold_nonneg :
-      0 ≤
-        (-a) * (((1 : ℝ) + cB + sB) / 2)
-          + b * (((1 : ℝ) + cC + sC) / 2) - S)
     (hthreshold_sq :
       ((-a) * (((1 : ℝ) + cB + sB) / 2)
           + b * (((1 : ℝ) + cC + sC) / 2) - S) ^ 2
@@ -7794,8 +7790,6 @@ lemma adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold
     dsimp [X, Y]
     convert hsep using 1
     ring
-  have hthreshold_nonneg' : 0 ≤ (-a) * H + b * K - S := by
-    simpa [H, K] using hthreshold_nonneg
   have hthreshold_sq' :
       ((-a) * H + b * K - S) ^ 2 ≤ 4 * (-a) * b * (H * K - 1) := by
     simpa [H, K] using hthreshold_sq
@@ -7804,7 +7798,7 @@ lemma adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold
     cornerSupport_det_ge_one_of_weighted_quadratic_threshold
       (α := -a) (β := b) (H := H) (K := K) (S := S) (X := X) (Y := Y)
       (by linarith) hb0 hunit' hHge_one hKge_one hX hY hsepXY
-      hthreshold_nonneg' hthreshold_sq' hdXY
+      hthreshold_sq' hdXY
   have hx : H ≤ B.1 := by
     simpa [H] using
       center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right
