@@ -4497,6 +4497,28 @@ theorem sqDistance_le_rectangle_diagonal
   unfold sqDistance
   linarith
 
+/--
+Endpoint-distance form of `sqDistance_le_rectangle_diagonal`.
+
+If `ell` is the distance between two points in an `a × b` rectangle, then it is
+at most the rectangle diagonal.
+-/
+theorem endpointDistance_le_rectangle_diagonal
+    {a b : ℝ} {p q : Point} {ell : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hp : p ∈ RectangleScore.rectangle a b)
+    (hq : q ∈ RectangleScore.rectangle a b)
+    (hell : 0 ≤ ell)
+    (hdist : sqDistance p q = ell ^ 2) :
+    ell ≤ Real.sqrt (a ^ 2 + b ^ 2) := by
+  have hsqdist := sqDistance_le_rectangle_diagonal ha hb hp hq
+  have hdiag_nonneg : 0 ≤ a ^ 2 + b ^ 2 := by positivity
+  have hell_sq :
+      ell ^ 2 ≤ (Real.sqrt (a ^ 2 + b ^ 2)) ^ 2 := by
+    rw [Real.sq_sqrt hdiag_nonneg]
+    simpa [hdist] using hsqdist
+  exact (sq_le_sq₀ hell (Real.sqrt_nonneg _)).1 hell_sq
+
 theorem sqDistance_lt_two_of_mem_one_by_s
     {s : ℝ} {p q : Point}
     (hs0 : 0 ≤ s) (hs1 : s < 1)
@@ -5136,6 +5158,41 @@ lemma endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndWidt
     (cM := cM) (sM := sM)
     hw0 hw_half hp hm hq hpm_order hmq_order hell hdist
     hcircleP hcircleQ hcircleM hPM hMQ harea
+
+/--
+Very-narrow ordered-rectangle endpoint bounds.
+
+The local three-center obstruction gives the lower bound `2 <= ell`, while the
+ambient rectangle gives the diagonal upper bound.
+-/
+lemma endpointDistance_bounds_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau
+    {w h : ℝ} {p q m : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hw0 : 0 ≤ w)
+    (hh0 : 0 ≤ h)
+    (hwtau : w ≤ (Real.sqrt 2 - 1) / 2)
+    (hp : p ∈ RectangleScore.rectangle w h)
+    (hm : m ∈ RectangleScore.rectangle w h)
+    (hq : q ∈ RectangleScore.rectangle w h)
+    (hpm_order : p.2 ≤ m.2)
+    (hmq_order : m.2 ≤ q.2)
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ)) :
+    2 ≤ ell ∧ ell ≤ Real.sqrt (w ^ 2 + h ^ 2) := by
+  constructor
+  · exact endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau
+      (w := w) (h := h) (p := p) (q := q) (m := m) (ell := ell)
+      (cP := cP) (sP := sP) (cQ := cQ) (sQ := sQ)
+      (cM := cM) (sM := sM)
+      hw0 hwtau hp hm hq hpm_order hmq_order hell hdist
+      hcircleP hcircleQ hcircleM hPM hMQ
+  · exact endpointDistance_le_rectangle_diagonal
+      (a := w) (b := h) (p := p) (q := q) (ell := ell)
+      hw0 hh0 hp hq (le_of_lt hell) hdist
 
 /--
 Offset endpoint obstruction with endpoint dot products supplied by the ordered

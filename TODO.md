@@ -208,6 +208,9 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.sqDistance_le_rectangle_diagonal`:
   squared-coordinate version of the diagonal upper bound for two points in a
   rectangle, used in the proof of Theorem `thm:three-square-thin`.
+- `SquareFacts.ElementaryObstructions.endpointDistance_le_rectangle_diagonal`:
+  endpoint-distance version of the same diagonal upper bound, used in the
+  exact very-narrow strip proof after the endpoint line has been selected.
 - `SquareFacts.ElementaryObstructions.sqDistance_nonneg`,
   `SquareFacts.ElementaryObstructions.dotAt_leftEndpoint_eq_sqDistance_sub_middleDot`,
   `SquareFacts.ElementaryObstructions.dotAt_rightEndpoint_eq_sqDistance_sub_middleDot`,
@@ -915,15 +918,17 @@ used for the even wide-strip lower thresholds.
   height order and rectangle width `w <= 1/2`.
 - `SquareFacts.ElementaryObstructions.triangleArea_le_width_mul_endpoint_vertical_gap_of_ordered_rectangle`,
   `SquareFacts.ElementaryObstructions.endpoint_vertical_gap_le_endpointDistance`,
-  and
-  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau`:
+  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau`,
+  `SquareFacts.ElementaryObstructions.endpointDistance_bounds_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau`,
+  and `SquareFacts.WideStrip.nat_le_floor_add_one_of_pred_le`:
   checked the width-`tau` height-ordered triple endpoint-distance core used in
   Theorem `thm:exact-very-narrow-strip`.  This proves the determinant area
   estimate with the endpoint vertical gap, compares that gap with endpoint
   distance, and feeds the resulting closed short-offset bound into the
-  ordered-rectangle wrapper.  The remaining Lean work for the theorem is the
-  finite interval-packing and floor-cardinality assembly, not this local
-  three-center obstruction.
+  ordered-rectangle wrapper.  It also packages the endpoint upper bound by the
+  ambient rectangle diagonal and the final `n - 1 <= D` to
+  `n <= floor(D) + 1` conversion.  The remaining Lean work for the theorem is
+  the finite interval-packing assembly, not these local endpoint or floor steps.
 - `SquareFacts.ElementaryObstructions.horizontal_gap_le_rectangle_width`,
   `SquareFacts.ElementaryObstructions.vertical_gap_le_rectangle_height`,
   `SquareFacts.ElementaryObstructions.width_le_half_of_area_le_gap`,

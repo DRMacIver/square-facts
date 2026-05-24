@@ -28,6 +28,26 @@ private lemma sum_successive_sub (y : ℕ → ℝ) (n : ℕ) :
       ring
 
 /--
+Floor-cardinality conversion used at the end of the exact very-narrow strip
+argument.
+
+If a chain of `n` centers has endpoint distance at least `n - 1`, and that
+endpoint distance is bounded by `D`, then `n <= floor(D) + 1`.
+-/
+lemma nat_le_floor_add_one_of_pred_le
+    {n : ℕ} {D : ℝ}
+    (hpred : (n : ℝ) - 1 ≤ D) :
+    n ≤ ⌊D⌋₊ + 1 := by
+  cases n with
+  | zero =>
+      omega
+  | succ k =>
+      have hkD : (k : ℝ) ≤ D := by
+        simpa using hpred
+      have hkfloor : k ≤ ⌊D⌋₊ := Nat.le_floor hkD
+      omega
+
+/--
 Odd-cardinality ordered upper-bound bridge for
 Corollary `cor:exact-wide-sheared-strip-bands`.
 

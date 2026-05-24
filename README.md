@@ -410,6 +410,7 @@ SquareFacts.RotatedSquare.mem_openUnitSquare_of_sqDistance_lt_quarter
 SquareFacts.RotatedSquare.centerLine_mem_openUnitSquare
 SquareFacts.ElementaryObstructions.center_sq_distance_ge_one_of_disjoint_openUnitSquare
 SquareFacts.ElementaryObstructions.sqDistance_le_rectangle_diagonal
+SquareFacts.ElementaryObstructions.endpointDistance_le_rectangle_diagonal
 SquareFacts.ElementaryObstructions.sqDistance_nonneg
 SquareFacts.ElementaryObstructions.dotAt_leftEndpoint_eq_sqDistance_sub_middleDot
 SquareFacts.ElementaryObstructions.dotAt_rightEndpoint_eq_sqDistance_sub_middleDot
@@ -647,6 +648,7 @@ SquareFacts.ElementaryObstructions.triangleArea_le_width_mul_endpoint_vertical_g
 SquareFacts.ElementaryObstructions.endpoint_vertical_gap_le_endpointDistance
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndTriangleArea_le
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau
+SquareFacts.ElementaryObstructions.endpointDistance_bounds_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau
 SquareFacts.ElementaryObstructions.horizontal_gap_le_rectangle_width
 SquareFacts.ElementaryObstructions.vertical_gap_le_rectangle_height
 SquareFacts.ElementaryObstructions.width_le_half_of_area_le_gap
@@ -699,6 +701,7 @@ SquareFacts.ElementaryObstructions.sameOrientation_local_origin_dot
 SquareFacts.ElementaryObstructions.sameOrientation_local_dotAt_left
 SquareFacts.ElementaryObstructions.sameOrientation_local_dotAt_right
 SquareFacts.ElementaryObstructions.wideStrip_three_openUnitSquares_construction
+SquareFacts.WideStrip.nat_le_floor_add_one_of_pred_le
 SquareFacts.WideStrip.no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_five_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
@@ -793,9 +796,10 @@ reuse.
    and its arbitrary-orientation endpoint-distance consequences, including the
    endpoint-dot, middle-angle, ordered-rectangle, and area wrappers.  It also
    checks the width-`tau` ordered-triple endpoint-distance core used in the
-   exact very-narrow strip proof; the remaining theorem-level work there is the
-   finite interval-packing and floor-cardinality assembly.  The offset chord
-   package remains strict where the open-square model requires it.  The
+   exact very-narrow strip proof, the rectangle-diagonal endpoint upper bound,
+   and the final `n - 1 <= D` to `n <= floor(D) + 1` conversion; the remaining
+   theorem-level work there is the finite interval-packing assembly.  The offset
+   chord package remains strict where the open-square model requires it.  The
    construction chapter now has checked
    versions of the diagonal chain, side-midpoint three-center seed,
    alternating 45-degree chain, alternating-axis zigzag certificate,
