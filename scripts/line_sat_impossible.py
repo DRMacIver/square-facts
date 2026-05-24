@@ -1584,6 +1584,15 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     last_violations: list[RectangleViolation] = []
     last_rectangle_checks = 0
     last_rectangle_checks_truncated = False
+    total_pairwise_violations = 0
+    total_rectangle_violations = 0
+    total_rectangle_checks = 0
+    cegar_solve_seconds = 0.0
+    cegar_model_decode_seconds = 0.0
+    cegar_pairwise_scan_seconds = 0.0
+    cegar_rectangle_scan_seconds = 0.0
+    cegar_pairwise_cut_seconds = 0.0
+    cegar_rectangle_cut_seconds = 0.0
     rectangle_cardinality_cut_keys: set[tuple[int, int, int, int, int]] = set()
     rectangle_exact_cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]] = set()
     rectangle_current_cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]] = set()
@@ -1686,11 +1695,15 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             iteration_started = time.monotonic()
             sat = solver.solve()
             solve_elapsed = time.monotonic() - iteration_started
+            cegar_solve_seconds += solve_elapsed
             if not sat:
                 status = "unsat"
                 break
 
+            model_started = time.monotonic()
             last_boxes = model_boxes(solver.get_model(), line_vars)
+            cegar_model_decode_seconds += time.monotonic() - model_started
+            pairwise_scan_started = time.monotonic()
             pairwise_violations = (
                 []
                 if args.pairwise_mode != "lazy"
@@ -1703,7 +1716,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     cut_mode=args.lazy_pairwise_cut_mode,
                 )
             )
+            cegar_pairwise_scan_seconds += time.monotonic() - pairwise_scan_started
             last_pairwise_violations = pairwise_violations
+            total_pairwise_violations += len(pairwise_violations)
+            rectangle_scan_started = time.monotonic()
             violations, checks, truncated = find_rectangle_violations(
                 last_boxes,
                 x_lines=x_lines,
@@ -1713,9 +1729,12 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 max_violations=args.max_violations_per_iteration,
                 max_rectangle_checks=args.max_rectangle_checks,
             )
+            cegar_rectangle_scan_seconds += time.monotonic() - rectangle_scan_started
             last_violations = violations
             last_rectangle_checks = checks
             last_rectangle_checks_truncated = truncated
+            total_rectangle_violations += len(violations)
+            total_rectangle_checks += checks
             if args.verbose:
                 print(
                     "iteration "
@@ -1748,6 +1767,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     )
 
             added_pairwise = 0
+            pairwise_cut_started = time.monotonic()
             for violation in pairwise_violations:
                 key = pairwise_cut_key(violation)
                 if key in pairwise_cut_keys:
@@ -1762,6 +1782,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 if pairwise_clause > 0:
                     added_pairwise += pairwise_clause
                     lazy_pairwise_cuts += 1
+            cegar_pairwise_cut_seconds += time.monotonic() - pairwise_cut_started
             if added_pairwise > 0:
                 if args.verbose:
                     print(
@@ -1774,6 +1795,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             added_rectangle_cardinality_promotions = 0
             added_rectangle_cardinality_promotion_clauses = 0
             exact_truncated = 0
+            rectangle_cut_started = time.monotonic()
             for violation in violations:
                 if args.rectangle_cut_mode == "promoted-cardinality":
                     if not cardinality_promotion_available(
@@ -1884,6 +1906,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                             )
                             added_rectangle_cardinality_promotions += 1
 
+            cegar_rectangle_cut_seconds += time.monotonic() - rectangle_cut_started
             lazy_rectangle_rules += added_rectangle_rules
             lazy_rectangle_cuts += added_rectangle_clauses
             lazy_rectangle_clauses += added_rectangle_clauses
@@ -1988,6 +2011,15 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "exact_rectangle_subset_order": args.exact_rectangle_subset_order,
             "last_rectangle_checks": last_rectangle_checks,
             "last_rectangle_checks_truncated": last_rectangle_checks_truncated,
+            "total_pairwise_violations": total_pairwise_violations,
+            "total_rectangle_violations": total_rectangle_violations,
+            "total_rectangle_checks": total_rectangle_checks,
+            "cegar_solve_seconds": cegar_solve_seconds,
+            "cegar_model_decode_seconds": cegar_model_decode_seconds,
+            "cegar_pairwise_scan_seconds": cegar_pairwise_scan_seconds,
+            "cegar_rectangle_scan_seconds": cegar_rectangle_scan_seconds,
+            "cegar_pairwise_cut_seconds": cegar_pairwise_cut_seconds,
+            "cegar_rectangle_cut_seconds": cegar_rectangle_cut_seconds,
             "elapsed_seconds": time.monotonic() - started,
             "solver_stats": solver.accum_stats(),
         }

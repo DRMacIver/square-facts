@@ -356,6 +356,22 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "refinement_line_selection": result.get("refinement_line_selection", ""),
         "status": result.get("status", ""),
         "elapsed_seconds": f"{float(result.get('elapsed_seconds', 0.0)):.6f}",
+        "solve_seconds": f"{float(result.get('cegar_solve_seconds', 0.0)):.6f}",
+        "model_decode_seconds": (
+            f"{float(result.get('cegar_model_decode_seconds', 0.0)):.6f}"
+        ),
+        "pairwise_scan_seconds": (
+            f"{float(result.get('cegar_pairwise_scan_seconds', 0.0)):.6f}"
+        ),
+        "rectangle_scan_seconds": (
+            f"{float(result.get('cegar_rectangle_scan_seconds', 0.0)):.6f}"
+        ),
+        "pairwise_cut_seconds": (
+            f"{float(result.get('cegar_pairwise_cut_seconds', 0.0)):.6f}"
+        ),
+        "rectangle_cut_seconds": (
+            f"{float(result.get('cegar_rectangle_cut_seconds', 0.0)):.6f}"
+        ),
         "iterations": result.get("cegar_iterations", ""),
         "break_vertical_reflection": result.get("break_vertical_reflection", ""),
         "upfront_axis_strip_frontier": result.get(
@@ -390,7 +406,10 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "initial_clauses": result.get("initial_clauses", ""),
         "pairwise_clauses": result.get("pairwise_clauses", ""),
         "lazy_pairwise_cuts": result.get("lazy_pairwise_cuts", ""),
+        "total_pairwise_violations": result.get("total_pairwise_violations", ""),
         "rectangle_rules": result.get("lazy_rectangle_rules", ""),
+        "total_rectangle_violations": result.get("total_rectangle_violations", ""),
+        "total_rectangle_checks": result.get("total_rectangle_checks", ""),
         "rectangle_cuts": result.get("lazy_rectangle_cuts", ""),
         "rectangle_truncated": result.get("lazy_rectangle_exact_truncated", ""),
         "cardinality_promotions": result.get(
