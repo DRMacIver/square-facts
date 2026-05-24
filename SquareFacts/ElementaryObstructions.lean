@@ -162,6 +162,177 @@ theorem exists_strictSeparatingFunctional_openUnitSquare_of_disjoint
     (convex_openUnitSquare q c₂ s₂) (isOpen_openUnitSquare q c₂ s₂)
     hdisj
 
+private lemma exists_local_square_combo_gt_of_lt_half_abs_sum
+    {A B M : ℝ} (hM : M < (|A| + |B|) / 2) :
+    ∃ α β : ℝ,
+      |α| < (1 : ℝ) / 2 ∧ |β| < (1 : ℝ) / 2 ∧ M < α * A + β * B := by
+  by_cases hM_neg : M < 0
+  · exact ⟨0, 0, by norm_num, by norm_num, by simpa using hM_neg⟩
+  have hM_nonneg : 0 ≤ M := le_of_not_gt hM_neg
+  let S : ℝ := |A| + |B|
+  have hS_pos : 0 < S := by
+    dsimp [S]
+    nlinarith [hM, hM_nonneg]
+  let k : ℝ := (M / S + (1 : ℝ) / 2) / 2
+  have hk_nonneg : 0 ≤ k := by
+    have hdiv_nonneg : 0 ≤ M / S := div_nonneg hM_nonneg (le_of_lt hS_pos)
+    dsimp [k]
+    nlinarith
+  have hdiv_lt : M / S < (1 : ℝ) / 2 := by
+    rw [div_lt_iff₀ hS_pos]
+    dsimp [S] at hM ⊢
+    nlinarith
+  have hk_lt_half : k < (1 : ℝ) / 2 := by
+    dsimp [k]
+    nlinarith
+  have hM_lt_kS : M < k * S := by
+    dsimp [k]
+    field_simp [ne_of_gt hS_pos]
+    nlinarith
+  let sx : ℝ := if 0 ≤ A then 1 else -1
+  let sy : ℝ := if 0 ≤ B then 1 else -1
+  have hsx_abs : |sx| = 1 := by
+    dsimp [sx]
+    by_cases hA : 0 ≤ A <;> simp [hA]
+  have hsy_abs : |sy| = 1 := by
+    dsimp [sy]
+    by_cases hB : 0 ≤ B <;> simp [hB]
+  have hsx_mul : sx * A = |A| := by
+    dsimp [sx]
+    by_cases hA : 0 ≤ A
+    · simp [hA, abs_of_nonneg hA]
+    · have hAlt : A < 0 := lt_of_not_ge hA
+      have hAle : A ≤ 0 := le_of_lt hAlt
+      simp [hA, abs_of_nonpos hAle]
+  have hsy_mul : sy * B = |B| := by
+    dsimp [sy]
+    by_cases hB : 0 ≤ B
+    · simp [hB, abs_of_nonneg hB]
+    · have hBlt : B < 0 := lt_of_not_ge hB
+      have hBle : B ≤ 0 := le_of_lt hBlt
+      simp [hB, abs_of_nonpos hBle]
+  refine ⟨k * sx, k * sy, ?_, ?_, ?_⟩
+  · rw [abs_mul, hsx_abs, mul_one, abs_of_nonneg hk_nonneg]
+    exact hk_lt_half
+  · rw [abs_mul, hsy_abs, mul_one, abs_of_nonneg hk_nonneg]
+    exact hk_lt_half
+  · have hvalue : (k * sx) * A + (k * sy) * B = k * S := by
+      calc
+        (k * sx) * A + (k * sy) * B = k * (sx * A) + k * (sy * B) := by ring
+        _ = k * |A| + k * |B| := by rw [hsx_mul, hsy_mul]
+        _ = k * S := by dsimp [S]; ring
+    rw [hvalue]
+    exact hM_lt_kS
+
+/--
+Support-function upper bound for a strict half-plane containing a rotated open
+unit square.
+
+If every point of the open square lies strictly below `u` for the linear
+functional `z ↦ a*z.1 + b*z.2`, then the center value plus the projected
+half-width of the square is at most `u`.
+-/
+lemma linearFunctional_center_add_halfWidth_le_of_openUnitSquare_lt
+    {p : Point} {c s a b u : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hside :
+      ∀ {z : Point}, z ∈ openUnitSquare p c s → a * z.1 + b * z.2 < u) :
+    a * p.1 + b * p.2
+        + (|a * c + b * s| + |-(a * s) + b * c|) / 2 ≤ u := by
+  by_contra hnot
+  have hlt :
+      u - (a * p.1 + b * p.2)
+        < (|a * c + b * s| + |-(a * s) + b * c|) / 2 := by
+    linarith
+  obtain ⟨α, β, hα, hβ, hcombo⟩ :=
+    exists_local_square_combo_gt_of_lt_half_abs_sum hlt
+  let z : Point := (p.1 + α * c - β * s, p.2 + α * s + β * c)
+  have hz_mem : z ∈ openUnitSquare p c s := by
+    unfold openUnitSquare
+    constructor
+    · have hcoord : (z.1 - p.1) * c + (z.2 - p.2) * s = α := by
+        dsimp [z]
+        calc
+          ((p.1 + α * c - β * s) - p.1) * c
+              + ((p.2 + α * s + β * c) - p.2) * s
+              = α * (c ^ 2 + s ^ 2) := by ring
+          _ = α := by rw [hcircle]; ring
+      simpa [hcoord] using hα
+    · have hcoord : (p.1 - z.1) * s + (z.2 - p.2) * c = β := by
+        dsimp [z]
+        calc
+          (p.1 - (p.1 + α * c - β * s)) * s
+              + ((p.2 + α * s + β * c) - p.2) * c
+              = β * (c ^ 2 + s ^ 2) := by ring
+          _ = β := by rw [hcircle]; ring
+      simpa [hcoord] using hβ
+  have hz_value :
+      a * z.1 + b * z.2 =
+        a * p.1 + b * p.2
+          + (α * (a * c + b * s) + β * (-(a * s) + b * c)) := by
+    dsimp [z]
+    ring
+  have hz_lt : a * z.1 + b * z.2 < u := hside hz_mem
+  linarith
+
+/--
+Support-function lower bound for a strict half-plane containing a rotated open
+unit square on the upper side.
+-/
+lemma linearFunctional_center_sub_halfWidth_ge_of_lt_openUnitSquare
+    {p : Point} {c s a b u : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hside :
+      ∀ {z : Point}, z ∈ openUnitSquare p c s → u < a * z.1 + b * z.2) :
+    u ≤ a * p.1 + b * p.2
+        - (|a * c + b * s| + |-(a * s) + b * c|) / 2 := by
+  have hside_neg :
+      ∀ {z : Point}, z ∈ openUnitSquare p c s → (-a) * z.1 + (-b) * z.2 < -u := by
+    intro z hz
+    have h := hside hz
+    linarith
+  have hupper :=
+    linearFunctional_center_add_halfWidth_le_of_openUnitSquare_lt
+      (p := p) (c := c) (s := s) (a := -a) (b := -b) (u := -u)
+      hcircle hside_neg
+  have hwidth :
+      |(-a) * c + (-b) * s| + |-((-a) * s) + (-b) * c|
+        = |a * c + b * s| + |-(a * s) + b * c| := by
+    have h₁ : (-a) * c + (-b) * s = -(a * c + b * s) := by ring
+    have h₂ : -((-a) * s) + (-b) * c = - (-(a * s) + b * c) := by ring
+    rw [h₁, h₂, abs_neg, abs_neg]
+  rw [hwidth] at hupper
+  linarith
+
+/--
+Projected half-width gap forced by a strict separating line for two rotated
+open unit squares.
+
+This is the support-function consequence of a separator in an arbitrary
+direction.  The still-open finite-axis theorem has to show that, for two
+rotated squares, such a separating direction can be replaced by one of the four
+displayed square axes.
+-/
+theorem linearFunctional_halfWidth_sum_le_center_projection_of_strictSeparates_openUnitSquare
+    {p q : Point} {c₁ s₁ c₂ s₂ a b u : ℝ}
+    (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+    (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+    (hsep :
+      (∀ {z : Point}, z ∈ openUnitSquare p c₁ s₁ → a * z.1 + b * z.2 < u) ∧
+        ∀ {z : Point}, z ∈ openUnitSquare q c₂ s₂ → u < a * z.1 + b * z.2) :
+    (|a * c₁ + b * s₁| + |-(a * s₁) + b * c₁|) / 2
+        + (|a * c₂ + b * s₂| + |-(a * s₂) + b * c₂|) / 2
+      ≤ a * (q.1 - p.1) + b * (q.2 - p.2) := by
+  have hp_upper :=
+    linearFunctional_center_add_halfWidth_le_of_openUnitSquare_lt
+      (p := p) (c := c₁) (s := s₁) (a := a) (b := b) (u := u)
+      hcircle₁ hsep.1
+  have hq_lower :=
+    linearFunctional_center_sub_halfWidth_ge_of_lt_openUnitSquare
+      (p := q) (c := c₂) (s := s₂) (a := a) (b := b) (u := u)
+      hcircle₂ hsep.2
+  linarith
+
 /-- Span of three real coordinates. -/
 def span3 (x y z : ℝ) : ℝ :=
   max x (max y z) - min x (min y z)
