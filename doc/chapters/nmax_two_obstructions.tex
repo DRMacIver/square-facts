@@ -228,11 +228,12 @@ for \(0\leq\theta\leq\pi/4\), this second expression is also at least \(1\).
 Thus every such chord has length at least \(1\).
 The Lean formalization now checks the central-region line section in open form:
 for strict \(|x|<(c-s)/2\), the segment of length \(1/c\) centered at
-height \(xs/c\) lies in the open rotated square.  It also checks the right-hand
-off-central line section: for \((c-s)/2\leq x < (c+s)/2\), the open vertical
-segment of length \(((c+s)/2-x)/(sc)\) lies in the open square.  The remaining
-formal step is to add the left-hand symmetry and package these line sections as
-the stated chord-length lemmas.
+height \(xs/c\) lies in the open rotated square.  It also checks both
+off-central line sections: for \((c-s)/2\leq x < (c+s)/2\), the open vertical
+segment of length \(((c+s)/2-x)/(sc)\) lies in the open square, and the
+left-hand case follows by reflection through the square center.  The remaining
+formal step is to package these line sections as the stated chord-length
+lemmas.
 \end{proof}
 
 \begin{lemma}[Offset square chord]\label{lem:offset-square-chord}

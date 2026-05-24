@@ -563,6 +563,44 @@ lemma rightOffCentralVerticalChord_mem_openUnitSquare
   simp only [sub_zero, one_div, neg_mul, Set.mem_setOf_eq]
   exact ⟨by simpa using hfirst_abs, by simpa using hsecond_abs⟩
 
+/--
+Left-hand off-central vertical chord section for Lemmas
+`lem:short-offset-square-chord` and `lem:offset-square-chord`.
+
+This is the reflected companion to
+`rightOffCentralVerticalChord_mem_openUnitSquare`.
+-/
+lemma leftOffCentralVerticalChord_mem_openUnitSquare
+    {c s x t : ℝ}
+    (hs0 : 0 < s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxcentral : x ≤ -((c - s) / 2))
+    (hxedge : -((c + s) / 2) < x)
+    (ht0 : 0 < t)
+    (ht : t < ((c + s) / 2 + x) / (s * c)) :
+    ((x, (x * s + 1 / 2) / c - t) : Point) ∈ openUnitSquare (0, 0) c s := by
+  have hright :
+      ((-x, ((-x) * s - 1 / 2) / c + t) : Point) ∈
+        openUnitSquare (0, 0) c s := by
+    apply rightOffCentralVerticalChord_mem_openUnitSquare
+        (c := c) (s := s) (x := -x) (t := t) hs0 hsc hcircle
+    · linarith
+    · linarith
+    · exact ht0
+    · simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using ht
+  have hreflect :
+      reflectOrigin ((x, (x * s + 1 / 2) / c - t) : Point) =
+        ((-x, ((-x) * s - 1 / 2) / c + t) : Point) := by
+    ext <;> simp [reflectOrigin]
+    ring
+  have hpre :
+      ((x, (x * s + 1 / 2) / c - t) : Point) ∈
+        reflectOrigin ⁻¹' openUnitSquare (0, 0) c s := by
+    change reflectOrigin ((x, (x * s + 1 / 2) / c - t) : Point) ∈
+      openUnitSquare (0, 0) c s
+    rw [hreflect]
+    exact hright
+  simpa [reflectOrigin_preimage_openUnitSquare_origin (c := c) (s := s)] using hpre
+
 private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
   rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
