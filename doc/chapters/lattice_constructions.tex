@@ -1027,11 +1027,14 @@ In particular, the following low-threshold examples hold:
 The general statement is exactly
 Proposition~\ref{prop:layered-square-axis-rows} with these row lengths,
 offsets, and square-axis directions.  The number of centers is
-\((r-2)m+e_0+e_1\).  The displayed examples are obtained by substituting the
-listed values of \(p,q,m,e_0,e_1,r\) and directly evaluating the endpoint
-coordinates \((\alpha_j+k)u+jv\).
-The checked Lean version verifies the first displayed finite example directly,
-including its translated bounding box and cardinality.
+\((r-2)m+e_0+e_1\).  Every displayed example except the final
+\((2,4,5,4,2)\) row is obtained by substituting the listed values of
+\(p,q,m,e_0,e_1,r\) and directly evaluating the endpoint coordinates
+\((\alpha_j+k)u+jv\).  The final row is an additional direct finite
+certificate from Proposition~\ref{prop:layered-square-axis-rows}, with the
+listed row lengths, offsets, and direction.
+The checked Lean version verifies the first two displayed finite examples
+directly, including their translated bounding boxes and cardinalities.
 \end{proof}
 
 \begin{figure}[htbp]
