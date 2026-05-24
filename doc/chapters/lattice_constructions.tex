@@ -1318,7 +1318,9 @@ shows that, with \(m-1\) gaps,
 \]
 Lean now also checks the paired-gap summation in the two parity cases, the
 threshold-form simplifications used below, and the resulting contradiction
-form when the total span is below the relevant threshold.
+form when the total span is below the relevant threshold.  As bridge cases, it
+also checks the fixed five- and six-center ordered upper-bound reductions
+obtained by feeding the ordered gap estimates into those contradiction lemmas.
 If \(m=2r+1\), this lower bound is \(r/w=\tau_m\).  If \(m=2r+2\), it is
 \(r/w+d=\tau_m\).  Hence \(h<\tau_m\) forbids \(m\) centers.
 

@@ -38,6 +38,10 @@ checked as an explicit three-square configuration.  Lean also checks the
 conditional ordered-center no-four reduction in the upper-bound half of
 Corollary `cor:exact-four-square-sheared-threshold`, deriving the first-three
 vertical-span lower bound by translating those centers to their span rectangle.
+The first fixed odd/even ordered-center bridge cases of Corollary
+`cor:exact-wide-sheared-strip-bands` are also checked for five and six centers,
+combining the ordered triple-gap estimates with the paired-gap summation
+contradictions.
 In
 `doc/chapters/lattice_constructions.tex`, the diagonal chain, side-midpoint
 three-center seed, alternating `45`-degree chain, alternating-axis zigzag
@@ -137,6 +141,12 @@ used for the even wide-strip lower thresholds.
   checked the ordered-center upper-bound reduction for
   Corollary `cor:exact-four-square-sheared-threshold`, still conditional on the
   quoted center-area input.
+- `SquareFacts.WideStrip.no_five_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`
+  and `SquareFacts.WideStrip.no_six_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`:
+  checked the first fixed odd/even ordered-center bridge cases for
+  Corollary `cor:exact-wide-sheared-strip-bands`, combining consecutive-triple
+  and adjacent-pair gap estimates with the abstract paired-gap contradiction
+  lemmas.
 - `SquareFacts.ElementaryObstructions.wideStrip_three_openUnitSquares_construction`:
   checked the explicit `r = 1` case of Proposition
   `prop:two-column-odd-chain`, giving the construction half of Theorem
@@ -390,6 +400,8 @@ used for the even wide-strip lower thresholds.
    estimates,
    the exact wide-strip paired-gap upper summation and threshold-form parity
    simplification, including the contradiction form from a total span bound,
+   the first fixed five- and six-center ordered bridges into that exact
+   wide-strip upper summation,
    the unsheared rational-offset endpoint-coordinate simplification,
    the unsheared rational-offset scalar height-numerator bounds, translated
    coordinate formulas, width-side interval bound, endpoint-controlled

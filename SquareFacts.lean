@@ -9,3 +9,4 @@ import SquareFacts.RegionBetween
 import SquareFacts.RectangleScore
 import SquareFacts.RotatedSquare
 import SquareFacts.Sharpness
+import SquareFacts.WideStrip
