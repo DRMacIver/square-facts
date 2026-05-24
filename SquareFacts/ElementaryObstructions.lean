@@ -5811,6 +5811,106 @@ lemma rightUpper_strongLocalSep_support_det_ge_one
     exact le_trans hconv (le_add_of_nonneg_right (mul_nonneg (by linarith) hX))
 
 /--
+Stronger scalar support inequality for the positive first local-coordinate
+branch.
+
+As in `rightUpper_strongLocalSep_support_det_ge_one`, the local separation is
+measured against the right square's own support threshold.  The proof is
+slightly simpler here: after reducing to the lower support value for `Y`, the
+remaining quadratic is concave in `X`, so its endpoint lower bounds suffice.
+-/
+lemma rightUpper_strongFirstLocalSep_support_det_ge_one
+    {c s X Y v : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hX : 0 ≤ X) (hY : 0 ≤ Y)
+    (hv : 1 ≤ v)
+    (hsep : (1 + c + s) / 2 ≤ -X * c + Y * s)
+    (hd : X ^ 2 + Y ^ 2 ≤ 2) :
+    1 ≤ v * X + ((1 + c + s) / 2) * Y - X * Y := by
+  let H : ℝ := (1 + c + s) / 2
+  have hsepH : H ≤ -X * c + Y * s := by simpa [H] using hsep
+  change 1 ≤ v * X + H * Y - X * Y
+  have hcs_nonneg : 0 ≤ c + s := by positivity
+  have hcs_sq_ge_one : 1 ≤ (c + s) ^ 2 := by
+    nlinarith [mul_nonneg hc0 hs0]
+  have hcs_ge_one : 1 ≤ c + s :=
+    (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) hcs_nonneg).1
+      (by simpa using hcs_sq_ge_one)
+  have hHge_one : 1 ≤ H := by dsimp [H]; nlinarith
+  have hHpos : 0 < H := by linarith
+  by_cases hXle : X ≤ H
+  · have hfactor : 0 ≤ H - X := by linarith
+    by_cases hs_eq : s = 0
+    · subst s
+      have hc_one : c = 1 := by nlinarith [sq_nonneg (c - 1)]
+      subst c
+      dsimp [H] at hsepH
+      nlinarith
+    · have hs_pos : 0 < s := lt_of_le_of_ne hs0 (Ne.symm hs_eq)
+      have hYlower : (H + X * c) / s ≤ Y := by
+        rw [div_le_iff₀ hs_pos]
+        nlinarith
+      have hmul := mul_le_mul_of_nonneg_left hYlower hfactor
+      have hE0 : 0 ≤ H ^ 2 - s := by
+        dsimp [H]
+        nlinarith [hcircle, mul_nonneg hc0 hs0]
+      have hEH : 0 ≤ s * (H - 1) := mul_nonneg hs0 (by linarith)
+      have hE_nonneg :
+          0 ≤ s * (X - 1) + (H - X) * (H + X * c) := by
+        have hrepr :
+            H * (s * (X - 1) + (H - X) * (H + X * c)) =
+              (H - X) * (H ^ 2 - s) + X * (s * (H - 1)) +
+                c * H * X * (H - X) := by
+          ring
+        have hprod :
+            0 ≤ H * (s * (X - 1) + (H - X) * (H + X * c)) := by
+          rw [hrepr]
+          positivity
+        exact nonneg_of_mul_nonneg_left (by simpa [mul_comm] using hprod) hHpos
+      have hbase : 1 ≤ X + (H - X) * ((H + X * c) / s) := by
+        have hdiff_nonneg :
+            0 ≤ X + (H - X) * ((H + X * c) / s) - 1 := by
+          have hre :
+              X + (H - X) * ((H + X * c) / s) - 1 =
+                (s * (X - 1) + (H - X) * (H + X * c)) / s := by
+            field_simp [ne_of_gt hs_pos]
+            ring
+          rw [hre]
+          exact div_nonneg hE_nonneg (le_of_lt hs_pos)
+        linarith
+      have hmul' :
+          X + (H - X) * ((H + X * c) / s) ≤ X + (H - X) * Y := by
+        simpa [add_comm, add_left_comm, add_assoc] using add_le_add_left hmul X
+      have hbaseY : 1 ≤ X + (H - X) * Y := le_trans hbase hmul'
+      have hrewrite :
+          v * X + H * Y - X * Y = X + (H - X) * Y + (v - 1) * X := by
+        ring
+      rw [hrewrite]
+      exact le_trans hbaseY (le_add_of_nonneg_right (mul_nonneg (by linarith) hX))
+  · have hXgt : H < X := lt_of_not_ge hXle
+    have hXgt_one : 1 < X := lt_of_le_of_lt hHge_one hXgt
+    have hYle : Y ≤ 1 := by
+      by_contra hnot
+      have hYgt : 1 < Y := lt_of_not_ge hnot
+      nlinarith
+    have hconv : 1 ≤ X + Y * (H - X) := by
+      have h1Y_nonneg : 0 ≤ 1 - Y := by linarith
+      have hterm1 : 1 - Y ≤ (1 - Y) * X := by
+        simpa [mul_comm] using mul_le_mul_of_nonneg_left (le_of_lt hXgt_one) h1Y_nonneg
+      have hterm2 : Y ≤ Y * H := by
+        simpa [mul_comm] using mul_le_mul_of_nonneg_left hHge_one hY
+      calc
+        1 = (1 - Y) + Y := by ring
+        _ ≤ (1 - Y) * X + Y * H := add_le_add hterm1 hterm2
+        _ = X + Y * (H - X) := by ring
+    have hrewrite :
+        v * X + H * Y - X * Y = X + Y * (H - X) + (v - 1) * X := by
+      ring
+    rw [hrewrite]
+    exact le_trans hconv (le_add_of_nonneg_right (mul_nonneg (by linarith) hX))
+
+/--
 Positive local-separation determinant branch with the strengthened separation
 threshold.  Compared with `rightUpper_det_ge_one_of_localSep`, the upper
 coordinate only needs the basic side-support bound `1 <= v`.
@@ -5939,6 +6039,89 @@ lemma rightUpper_det_sq_ge_one_of_firstLocalSep
         mul_le_mul_of_nonneg_right hx hY_nonneg
       have hvpart : ((1 + c + s) / 2) * X ≤ v * X :=
         mul_le_mul_of_nonneg_right hv hX_nonneg
+      have hdet_expr : x * v - y * u = x * Y + v * X - X * Y := by
+        dsimp [X, Y]
+        ring
+      rw [hdet_expr]
+      nlinarith
+    have hdet_ge : 1 ≤ x * v - y * u := by linarith
+    have hdet_nonneg : 0 ≤ x * v - y * u := by linarith
+    have hsq := (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) hdet_nonneg).2 hdet_ge
+    simpa using hsq
+
+/--
+Positive first-local-coordinate branch with the strengthened separation
+threshold.
+
+The signed determinant may still be negative in the same-right-side subcase, so
+the conclusion is stated in squared determinant form.
+-/
+lemma rightUpper_det_sq_ge_one_of_strongFirstLocalSep
+    {c s x y u v : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hx : (1 + c + s) / 2 ≤ x)
+    (hv : 1 ≤ v)
+    (hBC : (u - x) ^ 2 + (v - y) ^ 2 ≤ 2)
+    (hleft : x * (u - x) + y * (v - y) ≤ 0)
+    (hright : 0 ≤ u * (u - x) + v * (v - y))
+    (halpha : (1 + c + s) / 2 ≤ (u - x) * c + (v - y) * s) :
+    1 ≤ (x * v - y * u) ^ 2 := by
+  have hcs_nonneg : 0 ≤ c + s := by positivity
+  have hcs_sq_ge_one : 1 ≤ (c + s) ^ 2 := by
+    nlinarith [mul_nonneg hc0 hs0]
+  have hcs_ge_one : 1 ≤ c + s :=
+    (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) hcs_nonneg).1
+      (by simpa using hcs_sq_ge_one)
+  have hHge_one : 1 ≤ (1 + c + s) / 2 := by nlinarith
+  have hx_one : 1 ≤ x := le_trans hHge_one hx
+  have halpha_one : 1 ≤ (u - x) * c + (v - y) * s :=
+    le_trans hHge_one halpha
+  have hBCge : 1 ≤ (u - x) ^ 2 + (v - y) ^ 2 := by
+    have hperp_nonneg : 0 ≤ (-(u - x) * s + (v - y) * c) ^ 2 := sq_nonneg _
+    have halpha_nonneg : 0 ≤ (u - x) * c + (v - y) * s := by linarith
+    have halpha_sq : 1 ≤ ((u - x) * c + (v - y) * s) ^ 2 := by
+      have hsq := (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) halpha_nonneg).2
+        halpha_one
+      simpa using hsq
+    have hsum :
+        ((u - x) * c + (v - y) * s) ^ 2
+          + (-(u - x) * s + (v - y) * c) ^ 2 =
+            (u - x) ^ 2 + (v - y) ^ 2 := by
+      nlinarith
+    nlinarith
+  by_cases hu : 1 ≤ u
+  · have hBdot : 0 ≤ x * (x - u) + y * (y - v) := by nlinarith
+    exact sameSide_right_det_sq_ge_one hx_one hu hBCge hBdot hright
+  · have hu_lt : u < 1 := lt_of_not_ge hu
+    set X : ℝ := x - u
+    set Y : ℝ := v - y
+    have hX_nonneg : 0 ≤ X := by dsimp [X]; linarith
+    have hY_nonneg : 0 ≤ Y := by
+      dsimp [Y]
+      by_contra hnot
+      have hY_neg : v - y < 0 := lt_of_not_ge hnot
+      have hsep_nonpos : (u - x) * c + (v - y) * s ≤ 0 := by
+        have hdx_nonpos : u - x ≤ 0 := by linarith
+        have hfirst : (u - x) * c ≤ 0 :=
+          mul_nonpos_of_nonpos_of_nonneg hdx_nonpos hc0
+        have hsecond : (v - y) * s ≤ 0 :=
+          mul_nonpos_of_nonpos_of_nonneg (le_of_lt hY_neg) hs0
+        linarith
+      nlinarith
+    have hsepXY : (1 + c + s) / 2 ≤ -X * c + Y * s := by
+      dsimp [X, Y]
+      simpa using halpha
+    have hdXY : X ^ 2 + Y ^ 2 ≤ 2 := by
+      dsimp [X, Y]
+      nlinarith
+    have hcorner : 1 ≤ v * X + ((1 + c + s) / 2) * Y - X * Y :=
+      rightUpper_strongFirstLocalSep_support_det_ge_one
+        hc0 hs0 hcircle hX_nonneg hY_nonneg hv hsepXY hdXY
+    have hcorner_le_det :
+        v * X + ((1 + c + s) / 2) * Y - X * Y ≤ x * v - y * u := by
+      have hxpart : ((1 + c + s) / 2) * Y ≤ x * Y :=
+        mul_le_mul_of_nonneg_right hx hY_nonneg
       have hdet_expr : x * v - y * u = x * Y + v * X - X * Y := by
         dsimp [X, Y]
         ring
@@ -6602,6 +6785,73 @@ lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_firstLocalSep
       hcB0 hsB0 hcircleB hB_right hC_height hBCsmall hnonobtuse halpha)
 
 /--
+Arbitrary-orientation right/upper branch with strengthened positive first
+local-coordinate separation in the right square's displayed axes.
+
+The upper square is only required to be genuinely above the normalized central
+square; no comparison with its displayed vertical half-width is needed.
+-/
+lemma adjacentRightAbove_det_sq_ge_one_of_rightOrientation_strongFirstLocalSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (halpha :
+      ((1 : ℝ) + cB + sB) / 2 ≤
+        (C.1 - B.1) * cB + (C.2 - B.2) * sB) :
+    1 ≤ (B.1 * C.2 - B.2 * C.1) ^ 2 := by
+  have hx : ((1 : ℝ) + cB + sB) / 2 ≤ B.1 :=
+    center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hv : 1 ≤ C.2 :=
+    center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_above
+  have hBCcoord : (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 ≤ 2 := by
+    have hBCle : sqDistance B C ≤ 2 := le_of_lt hBCsmall
+    simpa [sqDistance] using hBCle
+  have hleft : B.1 * (C.1 - B.1) + B.2 * (C.2 - B.2) ≤ 0 := by
+    have hBdot : 0 ≤ dotAt B ((0, 0) : Point) C := hnonobtuse.2.1
+    unfold dotAt at hBdot
+    norm_num at hBdot
+    linarith
+  have hright :
+      0 ≤ C.1 * (C.1 - B.1) + C.2 * (C.2 - B.2) := by
+    have hCdot : 0 ≤ dotAt C ((0, 0) : Point) B := hnonobtuse.2.2
+    unfold dotAt at hCdot
+    norm_num at hCdot
+    linarith
+  exact rightUpper_det_sq_ge_one_of_strongFirstLocalSep
+    (c := cB) (s := sB) (x := B.1) (y := B.2) (u := C.1) (v := C.2)
+    hcB0 hsB0 hcircleB hx hv hBCcoord hleft hright halpha
+
+/-- Triangle-area form of
+`adjacentRightAbove_det_sq_ge_one_of_rightOrientation_strongFirstLocalSep`. -/
+lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongFirstLocalSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (halpha :
+      ((1 : ℝ) + cB + sB) / 2 ≤
+        (C.1 - B.1) * cB + (C.2 - B.2) * sB) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  exact triangleArea_origin_ge_half_of_det_sq_ge_one
+    (adjacentRightAbove_det_sq_ge_one_of_rightOrientation_strongFirstLocalSep
+      hcB0 hsB0 hcircleB hcircleC hB_right hC_above hBCsmall hnonobtuse halpha)
+
+/--
 Arbitrary-orientation right/upper branch with negative second local-coordinate
 separation in the right square's displayed axes.
 -/
@@ -6922,6 +7172,63 @@ lemma adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongLocalSep
     convert hsep using 1 <;> ring
   have harea' : (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
     adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongLocalSep
+      (B := B') (C := C') (cB := sC) (sB := cC) (cC := sB) (sC := cB)
+      hsC0 hcC0 hcircleB' hcircleC' hB'_right hC'_above hBCsmall'
+      hnonobtuse' hsep'
+  simpa [B', C', triangleArea_swapCoords_swap B C] using harea'
+
+/--
+Coordinate-transposed strengthened positive first local-coordinate branch.
+
+The upper square supplies the separating displayed axis, and the separation in
+its side direction reaches the upper square's own support threshold.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongFirstLocalSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hsep :
+      ((1 : ℝ) + cC + sC) / 2 ≤
+        (B.1 - C.1) * cC + (B.2 - C.2) * sC) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let B' : Point := swapCoords C
+  let C' : Point := swapCoords B
+  have hB'_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B' sC cC → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    have hzC : swapCoords z ∈ openUnitSquare C cC sC := by
+      exact (swapCoords_mem_openUnitSquare_iff cC sC (p := C) (z := z)).1
+        (by simpa [B'] using hz)
+    have h := hC_above hzC
+    simpa [swapCoords] using h
+  have hC'_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C' sB cB → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    have hzB : swapCoords z ∈ openUnitSquare B cB sB := by
+      exact (swapCoords_mem_openUnitSquare_iff cB sB (p := B) (z := z)).1
+        (by simpa [C'] using hz)
+    have h := hB_right hzB
+    simpa [swapCoords] using h
+  have hcircleB' : sC ^ 2 + cC ^ 2 = 1 := by nlinarith [hcircleC]
+  have hcircleC' : sB ^ 2 + cB ^ 2 = 1 := by nlinarith [hcircleB]
+  have hBCsmall' : sqDistance B' C' < 2 := by
+    simpa [B', C', sqDistance_swapCoords_swap B C] using hBCsmall
+  have hnonobtuse' : NonobtuseTriangle ((0, 0) : Point) B' C' := by
+    simpa [B', C'] using NonobtuseTriangle_swapCoords_swap hnonobtuse
+  have hsep' :
+      ((1 : ℝ) + sC + cC) / 2 ≤
+        (C'.1 - B'.1) * sC + (C'.2 - B'.2) * cC := by
+    dsimp [B', C', swapCoords]
+    convert hsep using 1 <;> ring
+  have harea' : (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongFirstLocalSep
       (B := B') (C := C') (cB := sC) (sB := cC) (cC := sB) (sC := cB)
       hsC0 hcC0 hcircleB' hcircleC' hB'_right hC'_above hBCsmall'
       hnonobtuse' hsep'
