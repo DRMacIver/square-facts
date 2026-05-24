@@ -1252,9 +1252,20 @@ def add_rectangle_cardinality_cut(
         return add_clause(solver, [])
     if optional_bound >= len(optional_conditions):
         return 0
+    if optional_bound == 0:
+        for _, condition in optional_conditions:
+            clause = [-literal for literal in condition]
+            if len(clause) == 1:
+                clauses += add_unit_clause(solver, unit_values, clause[0])
+            else:
+                clauses += add_clause(solver, clause)
+        return clauses
 
     inside_literals: list[int] = []
     for square, condition in optional_conditions:
+        if len(condition) == 1:
+            inside_literals.append(condition[0])
+            continue
         inside = vpool.id(
             (
                 "inside",
