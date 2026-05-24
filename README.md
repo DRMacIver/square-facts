@@ -673,9 +673,7 @@ reuse.
    is only a sufficient endpoint of the intended sliding/replacement argument;
    Lean now checks a concrete counterexample showing it is not a direct
    consequence of arbitrary rotated adjacent-side disjointness.  It also now
-   checks the positive local-separation same-orientation right/upper subcase:
-   determinant failure and the full non-obtuse endpoint conditions force the
-   outside-center displacement to be strictly up-left, and the sharp support
-   bounds plus the compact outside-center distance then give determinant at
-   least one.  The positive first-local-coordinate same-orientation subcase is
-   also checked in the necessary absolute-determinant form.
+   checks the full same-orientation right/upper adjacent subcase by splitting
+   the common local-coordinate separation into its four signed cases.  Some of
+   those cases require the absolute-determinant form because the signed
+   determinant need not be positive.

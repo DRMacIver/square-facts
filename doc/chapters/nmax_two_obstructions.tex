@@ -54,15 +54,15 @@ Lean further checks that the full non-obtuse endpoint conditions force the
 outside-center displacement to point up and left: \(C_x-B_x<0\) and
 \(C_y-B_y>0\).  Thus the remaining adjacent-side proof cannot use only the
 origin angle or the capacity inequality; it must also exploit the endpoint
-non-obtuseness constraints.  Lean now also checks the resulting support
-calculation for this positive local-separation subcase: if the two outside
-squares have the same displayed orientation \((c,s)\) with \(c,s\geq0\), the
-right/upper support bounds are the sharp \((1+c+s)/2\) bounds, and the
-outside-center distance is \(<\sqrt2\), then this subcase already gives
-\(\det(B,C)\geq1\), hence \([ABC]\geq1/2\).  The analogous positive
-first-local-coordinate subcase is also checked, but only in the correct
-absolute-determinant form: in that branch the signed determinant need not be
-positive, while \(\det(B,C)^2\geq1\) still gives \([ABC]\geq1/2\).
+non-obtuseness constraints.  Lean now checks the full same-orientation
+right/upper adjacent subcase: if the two outside squares have the same
+displayed orientation \((c,s)\) with \(c,s\geq0\), the right/upper support
+bounds are the sharp \((1+c+s)/2\) bounds, their centers are
+\(<\sqrt2\) apart, and the center triangle is non-obtuse, then
+\([ABC]\geq1/2\).  The proof splits the common local-coordinate separation
+into four signed cases.  Some of these only have the correct
+absolute-determinant conclusion: the signed determinant need not be positive,
+while \(\det(B,C)^2\geq1\) still gives the required area bound.
 This coordinate gap is a sufficient endpoint for the checked determinant
 calculation, not a direct consequence of rotated disjointness.  For example,
 let \(r=\sqrt2/2\), \(a=1/2+r\), \(t=1/4\), take centers

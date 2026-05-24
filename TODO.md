@@ -220,6 +220,12 @@ used for the even wide-strip lower thresholds.
   check the positive first-local-coordinate branch.  This branch needs an
   absolute-determinant conclusion: the signed determinant can be negative, but
   its square is at least `1`.
+- `SquareFacts.ElementaryObstructions.rightUpper_det_sq_ge_one_of_negSecondLocalSep`
+  and `SquareFacts.ElementaryObstructions.rightUpper_det_sq_ge_one_of_negFirstLocalSep`:
+  check the two negative local-coordinate branches in absolute-determinant
+  form.  The negative second-coordinate branch reduces to same-side estimates;
+  the negative first-coordinate branch follows by coordinate-swap symmetry from
+  the positive first-coordinate branch.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_positive_cross`
   and
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_capacity`:
@@ -238,6 +244,17 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_sameOrientation_firstLocalSep`:
   prove the positive first-local-coordinate branch of the common-orientation
   right/upper adjacent case at point level.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_sq_ge_one_of_sameOrientation_negSecondLocalSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_sameOrientation_negSecondLocalSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_sq_ge_one_of_sameOrientation_negFirstLocalSep`,
+  and
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_sameOrientation_negFirstLocalSep`:
+  prove the two negative local-coordinate branches of the common-orientation
+  right/upper adjacent case at point level.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_sameOrientation`:
+  combines the four signed local-separation branches with the checked
+  same-orientation disjointness criterion, completing the same-orientation
+  right/upper adjacent subcase.
 - `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_horizontal_gap`
   and `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_vertical_gap`:
   checked the final coordinate calculation in the restored corner proof for
