@@ -11610,6 +11610,432 @@ private lemma NonobtuseTriangle_reflectBothCoords_origin
   refine ⟨?_, ?_, ?_⟩ <;> dsimp [dotAt] at hO hB hC ⊢ <;> nlinarith
 
 /--
+Left/upper adjacent branch at the right square's relative-projection threshold,
+obtained by reflecting the checked right/upper representative.
+-/
+lemma adjacentLeftAbove_triangleArea_ge_half_of_rightOrientation_relativeSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : sB ≤ 0)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_left :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → z.1 ≤ -(1 : ℝ) / 2)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hwidth :
+      cB - sB ≤ |cC * cB + sC * sB| + |cC * sB - sC * cB|)
+    (hsep :
+      ((1 : ℝ) + |cC * cB + sC * sB| + |cC * sB - sC * cB|) / 2 ≤
+          |-(C.1 - B.1) * sB + (C.2 - B.2) * cB| ∨
+      ((1 : ℝ) + |cC * cB + sC * sB| + |cC * sB - sC * cB|) / 2 ≤
+          |-((C.1 - B.1) * cB + (C.2 - B.2) * sB)|) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let B' : Point := (-B.1, B.2)
+  let C' : Point := (-C.1, C.2)
+  have hsB'0 : 0 ≤ -sB := by linarith
+  have hcircleB' : cB ^ 2 + (-sB) ^ 2 = 1 := by nlinarith [hcircleB]
+  have hcircleC' : cC ^ 2 + (-sC) ^ 2 = 1 := by nlinarith [hcircleC]
+  have hB'_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B' cB (-sB) → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    have hzB : ((-z.1, z.2) : Point) ∈ openUnitSquare B cB sB := by
+      simpa [B'] using reflectFirst_mem_openUnitSquare (p := B) (z := z) hz
+    have hleft := hB_left (z := ((-z.1, z.2) : Point)) hzB
+    dsimp at hleft
+    linarith
+  have hC'_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C' cC (-sC) → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    have hzC : ((-z.1, z.2) : Point) ∈ openUnitSquare C cC sC := by
+      simpa [C'] using reflectFirst_mem_openUnitSquare (p := C) (z := z) hz
+    exact hC_above (z := ((-z.1, z.2) : Point)) hzC
+  have hwidth' :
+      cB + (-sB) ≤
+        |cC * cB + (-sC) * (-sB)| + |-(cC * (-sB)) + (-sC) * cB| := by
+    convert hwidth using 1
+    ring_nf
+  have hsep' :
+      ((1 : ℝ) + |cC * cB + (-sC) * (-sB)|
+          + |-(cC * (-sB)) + (-sC) * cB|) / 2 ≤
+          |-(C'.1 - B'.1) * (-sB) + (C'.2 - B'.2) * cB| ∨
+      ((1 : ℝ) + |cC * cB + (-sC) * (-sB)|
+          + |-(cC * (-sB)) + (-sC) * cB|) / 2 ≤
+          |(C'.1 - B'.1) * cB + (C'.2 - B'.2) * (-sB)| := by
+    rcases hsep with hsep | hsep
+    · exact Or.inl (by
+        dsimp [B', C']
+        convert hsep using 1
+        · ring_nf
+        · congr 1
+          ring)
+    · exact Or.inr (by
+        dsimp [B', C']
+        convert hsep using 1
+        · ring_nf
+        · congr 1
+          ring)
+  have harea' :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeSep
+      (B := B') (C := C') (cB := cB) (sB := -sB) (cC := cC) (sC := -sC)
+      hcB0 hsB'0 hcircleB' hcircleC' hB'_right hC'_above
+      (by simpa [B', C', sqDistance_reflectFirst B C] using hBCsmall)
+      (NonobtuseTriangle_reflectFirstCoord_origin hnonobtuse)
+      hwidth' hsep'
+  simpa [B', C', triangleArea_reflectFirstCoord_origin B C] using harea'
+
+/--
+Right/lower adjacent branch at the right square's relative-projection threshold,
+obtained by reflecting the checked right/upper representative.
+-/
+lemma adjacentRightBelow_triangleArea_ge_half_of_rightOrientation_relativeSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : sB ≤ 0)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_below :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.2 ≤ -(1 : ℝ) / 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hwidth :
+      cB - sB ≤ |cC * cB + sC * sB| + |cC * sB - sC * cB|)
+    (hsep :
+      ((1 : ℝ) + |cC * cB + sC * sB| + |cC * sB - sC * cB|) / 2 ≤
+          |(C.1 - B.1) * sB - (C.2 - B.2) * cB| ∨
+      ((1 : ℝ) + |cC * cB + sC * sB| + |cC * sB - sC * cB|) / 2 ≤
+          |(C.1 - B.1) * cB + (C.2 - B.2) * sB|) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let B' : Point := (B.1, -B.2)
+  let C' : Point := (C.1, -C.2)
+  have hsB'0 : 0 ≤ -sB := by linarith
+  have hcircleB' : cB ^ 2 + (-sB) ^ 2 = 1 := by nlinarith [hcircleB]
+  have hcircleC' : cC ^ 2 + (-sC) ^ 2 = 1 := by nlinarith [hcircleC]
+  have hB'_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B' cB (-sB) → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    have hzB : ((z.1, -z.2) : Point) ∈ openUnitSquare B cB sB := by
+      simpa [B'] using reflectSecond_mem_openUnitSquare (p := B) (z := z) hz
+    exact hB_right (z := ((z.1, -z.2) : Point)) hzB
+  have hC'_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C' cC (-sC) → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    have hzC : ((z.1, -z.2) : Point) ∈ openUnitSquare C cC sC := by
+      simpa [C'] using reflectSecond_mem_openUnitSquare (p := C) (z := z) hz
+    have hbelow := hC_below (z := ((z.1, -z.2) : Point)) hzC
+    dsimp at hbelow
+    linarith
+  have hwidth' :
+      cB + (-sB) ≤
+        |cC * cB + (-sC) * (-sB)| + |-(cC * (-sB)) + (-sC) * cB| := by
+    convert hwidth using 1
+    ring_nf
+  have hsep' :
+      ((1 : ℝ) + |cC * cB + (-sC) * (-sB)|
+          + |-(cC * (-sB)) + (-sC) * cB|) / 2 ≤
+          |-(C'.1 - B'.1) * (-sB) + (C'.2 - B'.2) * cB| ∨
+      ((1 : ℝ) + |cC * cB + (-sC) * (-sB)|
+          + |-(cC * (-sB)) + (-sC) * cB|) / 2 ≤
+          |(C'.1 - B'.1) * cB + (C'.2 - B'.2) * (-sB)| := by
+    rcases hsep with hsep | hsep
+    · exact Or.inl (by
+        dsimp [B', C']
+        convert hsep using 1
+        · ring_nf
+        · apply congrArg abs
+          ring)
+    · exact Or.inr (by
+        dsimp [B', C']
+        convert hsep using 1
+        · ring_nf
+        · apply congrArg abs
+          ring)
+  have harea' :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeSep
+      (B := B') (C := C') (cB := cB) (sB := -sB) (cC := cC) (sC := -sC)
+      hcB0 hsB'0 hcircleB' hcircleC' hB'_right hC'_above
+      (by simpa [B', C', sqDistance_reflectSecond B C] using hBCsmall)
+      (NonobtuseTriangle_reflectSecondCoord_origin hnonobtuse)
+      hwidth' hsep'
+  simpa [B', C', triangleArea_reflectSecondCoord_origin B C] using harea'
+
+/--
+Left/lower adjacent branch at the right square's relative-projection threshold,
+obtained by reflecting the checked right/upper representative.
+-/
+lemma adjacentLeftBelow_triangleArea_ge_half_of_rightOrientation_relativeSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_left :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → z.1 ≤ -(1 : ℝ) / 2)
+    (hC_below :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.2 ≤ -(1 : ℝ) / 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hwidth :
+      cB + sB ≤ |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|)
+    (hsep :
+      ((1 : ℝ) + |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|) / 2 ≤
+          |(C.1 - B.1) * sB - (C.2 - B.2) * cB| ∨
+      ((1 : ℝ) + |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|) / 2 ≤
+          |-((C.1 - B.1) * cB + (C.2 - B.2) * sB)|) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let B' : Point := (-B.1, -B.2)
+  let C' : Point := (-C.1, -C.2)
+  have hB'_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B' cB sB → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    have hzB : ((-z.1, -z.2) : Point) ∈ openUnitSquare B cB sB := by
+      simpa [B'] using reflectBoth_mem_openUnitSquare (p := B) (z := z) hz
+    have hleft := hB_left (z := ((-z.1, -z.2) : Point)) hzB
+    dsimp at hleft
+    linarith
+  have hC'_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C' cC sC → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    have hzC : ((-z.1, -z.2) : Point) ∈ openUnitSquare C cC sC := by
+      simpa [C'] using reflectBoth_mem_openUnitSquare (p := C) (z := z) hz
+    have hbelow := hC_below (z := ((-z.1, -z.2) : Point)) hzC
+    dsimp at hbelow
+    linarith
+  have hsep' :
+      ((1 : ℝ) + |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|) / 2 ≤
+          |-(C'.1 - B'.1) * sB + (C'.2 - B'.2) * cB| ∨
+      ((1 : ℝ) + |cC * cB + sC * sB| + |-(cC * sB) + sC * cB|) / 2 ≤
+          |(C'.1 - B'.1) * cB + (C'.2 - B'.2) * sB| := by
+    rcases hsep with hsep | hsep
+    · exact Or.inl (by dsimp [B', C']; convert hsep using 1; ring_nf)
+    · exact Or.inr (by dsimp [B', C']; convert hsep using 1; ring_nf)
+  have harea' :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeSep
+      (B := B') (C := C') (cB := cB) (sB := sB) (cC := cC) (sC := sC)
+      hcB0 hsB0 hcircleB hcircleC hB'_right hC'_above
+      (by simpa [B', C', sqDistance_reflectBoth B C] using hBCsmall)
+      (NonobtuseTriangle_reflectBothCoords_origin hnonobtuse)
+      hwidth hsep'
+  simpa [B', C', triangleArea_reflectBothCoords_origin B C] using harea'
+
+/--
+Left/upper adjacent branch at the upper square's relative-projection threshold,
+obtained by reflecting the checked right/upper representative.
+-/
+lemma adjacentLeftAbove_triangleArea_ge_half_of_upperOrientation_relativeSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcC0 : 0 ≤ cC) (hsC0 : sC ≤ 0)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_left :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → z.1 ≤ -(1 : ℝ) / 2)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hwidth :
+      cC - sC ≤ |cB * cC + sB * sC| + |cB * sC - sB * cC|)
+    (hsep :
+      ((1 : ℝ) + |cB * cC + sB * sC| + |cB * sC - sB * cC|) / 2 ≤
+          |-(C.1 - B.1) * sC + (C.2 - B.2) * cC| ∨
+      ((1 : ℝ) + |cB * cC + sB * sC| + |cB * sC - sB * cC|) / 2 ≤
+          |(C.1 - B.1) * cC + (C.2 - B.2) * sC|) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let B' : Point := (-B.1, B.2)
+  let C' : Point := (-C.1, C.2)
+  have hsC'0 : 0 ≤ -sC := by linarith
+  have hcircleB' : cB ^ 2 + (-sB) ^ 2 = 1 := by nlinarith [hcircleB]
+  have hcircleC' : cC ^ 2 + (-sC) ^ 2 = 1 := by nlinarith [hcircleC]
+  have hB'_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B' cB (-sB) → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    have hzB : ((-z.1, z.2) : Point) ∈ openUnitSquare B cB sB := by
+      simpa [B'] using reflectFirst_mem_openUnitSquare (p := B) (z := z) hz
+    have hleft := hB_left (z := ((-z.1, z.2) : Point)) hzB
+    dsimp at hleft
+    linarith
+  have hC'_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C' cC (-sC) → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    have hzC : ((-z.1, z.2) : Point) ∈ openUnitSquare C cC sC := by
+      simpa [C'] using reflectFirst_mem_openUnitSquare (p := C) (z := z) hz
+    exact hC_above (z := ((-z.1, z.2) : Point)) hzC
+  have hwidth' :
+      cC + (-sC) ≤
+        |cB * cC + (-sB) * (-sC)| + |-(cB * (-sC)) + (-sB) * cC| := by
+    convert hwidth using 1
+    ring_nf
+  have hsep' :
+      ((1 : ℝ) + |cB * cC + (-sB) * (-sC)|
+          + |-(cB * (-sC)) + (-sB) * cC|) / 2 ≤
+          |(B'.1 - C'.1) * (-sC) - (B'.2 - C'.2) * cC| ∨
+      ((1 : ℝ) + |cB * cC + (-sB) * (-sC)|
+          + |-(cB * (-sC)) + (-sB) * cC|) / 2 ≤
+          |(B'.1 - C'.1) * cC + (B'.2 - C'.2) * (-sC)| := by
+    rcases hsep with hsep | hsep
+    · exact Or.inl (by
+        dsimp [B', C']
+        convert hsep using 1
+        · ring_nf
+        · apply congrArg abs
+          ring)
+    · exact Or.inr (by
+        dsimp [B', C']
+        convert hsep using 1
+        · ring_nf
+        · apply congrArg abs
+          ring)
+  have harea' :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_relativeSep
+      (B := B') (C := C') (cB := cB) (sB := -sB) (cC := cC) (sC := -sC)
+      hcC0 hsC'0 hcircleB' hcircleC' hB'_right hC'_above
+      (by simpa [B', C', sqDistance_reflectFirst B C] using hBCsmall)
+      (NonobtuseTriangle_reflectFirstCoord_origin hnonobtuse)
+      hwidth' hsep'
+  simpa [B', C', triangleArea_reflectFirstCoord_origin B C] using harea'
+
+/--
+Right/lower adjacent branch at the lower square's relative-projection threshold,
+obtained by reflecting the checked right/upper representative.
+-/
+lemma adjacentRightBelow_triangleArea_ge_half_of_lowerOrientation_relativeSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcC0 : 0 ≤ cC) (hsC0 : sC ≤ 0)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_below :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.2 ≤ -(1 : ℝ) / 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hwidth :
+      cC - sC ≤ |cB * cC + sB * sC| + |cB * sC - sB * cC|)
+    (hsep :
+      ((1 : ℝ) + |cB * cC + sB * sC| + |cB * sC - sB * cC|) / 2 ≤
+          |(C.1 - B.1) * sC - (C.2 - B.2) * cC| ∨
+      ((1 : ℝ) + |cB * cC + sB * sC| + |cB * sC - sB * cC|) / 2 ≤
+          |-((C.1 - B.1) * cC + (C.2 - B.2) * sC)|) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let B' : Point := (B.1, -B.2)
+  let C' : Point := (C.1, -C.2)
+  have hsC'0 : 0 ≤ -sC := by linarith
+  have hcircleB' : cB ^ 2 + (-sB) ^ 2 = 1 := by nlinarith [hcircleB]
+  have hcircleC' : cC ^ 2 + (-sC) ^ 2 = 1 := by nlinarith [hcircleC]
+  have hB'_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B' cB (-sB) → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    have hzB : ((z.1, -z.2) : Point) ∈ openUnitSquare B cB sB := by
+      simpa [B'] using reflectSecond_mem_openUnitSquare (p := B) (z := z) hz
+    exact hB_right (z := ((z.1, -z.2) : Point)) hzB
+  have hC'_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C' cC (-sC) → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    have hzC : ((z.1, -z.2) : Point) ∈ openUnitSquare C cC sC := by
+      simpa [C'] using reflectSecond_mem_openUnitSquare (p := C) (z := z) hz
+    have hbelow := hC_below (z := ((z.1, -z.2) : Point)) hzC
+    dsimp at hbelow
+    linarith
+  have hwidth' :
+      cC + (-sC) ≤
+        |cB * cC + (-sB) * (-sC)| + |-(cB * (-sC)) + (-sB) * cC| := by
+    convert hwidth using 1
+    ring_nf
+  have hsep' :
+      ((1 : ℝ) + |cB * cC + (-sB) * (-sC)|
+          + |-(cB * (-sC)) + (-sB) * cC|) / 2 ≤
+          |(B'.1 - C'.1) * (-sC) - (B'.2 - C'.2) * cC| ∨
+      ((1 : ℝ) + |cB * cC + (-sB) * (-sC)|
+          + |-(cB * (-sC)) + (-sB) * cC|) / 2 ≤
+          |(B'.1 - C'.1) * cC + (B'.2 - C'.2) * (-sC)| := by
+    rcases hsep with hsep | hsep
+    · exact Or.inl (by
+        dsimp [B', C']
+        convert hsep using 1
+        · ring_nf
+        · apply congrArg abs
+          ring)
+    · exact Or.inr (by
+        dsimp [B', C']
+        convert hsep using 1
+        · ring_nf
+        · apply congrArg abs
+          ring)
+  have harea' :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_relativeSep
+      (B := B') (C := C') (cB := cB) (sB := -sB) (cC := cC) (sC := -sC)
+      hcC0 hsC'0 hcircleB' hcircleC' hB'_right hC'_above
+      (by simpa [B', C', sqDistance_reflectSecond B C] using hBCsmall)
+      (NonobtuseTriangle_reflectSecondCoord_origin hnonobtuse)
+      hwidth' hsep'
+  simpa [B', C', triangleArea_reflectSecondCoord_origin B C] using harea'
+
+/--
+Left/lower adjacent branch at the lower square's relative-projection threshold,
+obtained by reflecting the checked right/upper representative.
+-/
+lemma adjacentLeftBelow_triangleArea_ge_half_of_lowerOrientation_relativeSep
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_left :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → z.1 ≤ -(1 : ℝ) / 2)
+    (hC_below :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.2 ≤ -(1 : ℝ) / 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hwidth :
+      cC + sC ≤ |cB * cC + sB * sC| + |-(cB * sC) + sB * cC|)
+    (hsep :
+      ((1 : ℝ) + |cB * cC + sB * sC| + |-(cB * sC) + sB * cC|) / 2 ≤
+          |(C.1 - B.1) * sC - (C.2 - B.2) * cC| ∨
+      ((1 : ℝ) + |cB * cC + sB * sC| + |-(cB * sC) + sB * cC|) / 2 ≤
+          |(C.1 - B.1) * cC + (C.2 - B.2) * sC|) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let B' : Point := (-B.1, -B.2)
+  let C' : Point := (-C.1, -C.2)
+  have hB'_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B' cB sB → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    have hzB : ((-z.1, -z.2) : Point) ∈ openUnitSquare B cB sB := by
+      simpa [B'] using reflectBoth_mem_openUnitSquare (p := B) (z := z) hz
+    have hleft := hB_left (z := ((-z.1, -z.2) : Point)) hzB
+    dsimp at hleft
+    linarith
+  have hC'_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C' cC sC → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    have hzC : ((-z.1, -z.2) : Point) ∈ openUnitSquare C cC sC := by
+      simpa [C'] using reflectBoth_mem_openUnitSquare (p := C) (z := z) hz
+    have hbelow := hC_below (z := ((-z.1, -z.2) : Point)) hzC
+    dsimp at hbelow
+    linarith
+  have hsep' :
+      ((1 : ℝ) + |cB * cC + sB * sC| + |-(cB * sC) + sB * cC|) / 2 ≤
+          |(B'.1 - C'.1) * sC - (B'.2 - C'.2) * cC| ∨
+      ((1 : ℝ) + |cB * cC + sB * sC| + |-(cB * sC) + sB * cC|) / 2 ≤
+          |(B'.1 - C'.1) * cC + (B'.2 - C'.2) * sC| := by
+    rcases hsep with hsep | hsep
+    · exact Or.inl (by dsimp [B', C']; convert hsep using 1; ring_nf)
+    · exact Or.inr (by dsimp [B', C']; convert hsep using 1; ring_nf)
+  have harea' :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_relativeSep
+      (B := B') (C := C') (cB := cB) (sB := sB) (cC := cC) (sC := sC)
+      hcC0 hsC0 hcircleB hcircleC hB'_right hC'_above
+      (by simpa [B', C', sqDistance_reflectBoth B C] using hBCsmall)
+      (NonobtuseTriangle_reflectBothCoords_origin hnonobtuse)
+      hwidth hsep'
+  simpa [B', C', triangleArea_reflectBothCoords_origin B C] using harea'
+
+/--
 Left/upper finite-axis branch using the left square's displayed negative
 second normal after reflecting to the checked right/upper representative.
 -/

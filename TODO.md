@@ -373,6 +373,12 @@ used for the even wide-strip lower thresholds.
   upper square's projected half-width in the right square's displayed axes, to
   the support-threshold package when that projected half-width dominates the
   right square's central support half-width.
+- `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_rightOrientation_relativeSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_rightOrientation_relativeSep`,
+  and
+  `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_rightOrientation_relativeSep`:
+  reflect the right-square-axis relative-projection bridge to the other
+  adjacent side positions, with the corresponding reflected sign conventions.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le`:
   packages the preceding arbitrary-orientation right-square-axis branches for
   the case where the right square's displayed half-width is at most the upper
@@ -406,6 +412,12 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_relativeSep`:
   proves the coordinate-transposed relative-projection bridge for separations
   detected in the upper square's displayed axes.
+- `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_upperOrientation_relativeSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_lowerOrientation_relativeSep`,
+  and
+  `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_lowerOrientation_relativeSep`:
+  reflect the upper/lower-square-axis relative-projection bridge to the other
+  adjacent side positions, again with the reflected sign conventions.
 - `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_sameOrientation`,
   `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_sameOrientation`,
   and
