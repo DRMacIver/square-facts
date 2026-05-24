@@ -867,6 +867,71 @@ def rectangle_spans_axis(violation: RectangleViolation, line_vars: LineVars) -> 
     )
 
 
+def axis_strip_cardinality_rules(
+    line_vars: LineVars,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    atlas: Atlas,
+) -> list[RectangleViolation]:
+    rules: list[RectangleViolation] = []
+    all_squares = tuple(range(line_vars.n))
+    full_width_index = atlas_index(x_lines[-1] - x_lines[0], denominator)
+    full_height_index = atlas_index(y_lines[-1] - y_lines[0], denominator)
+
+    for bottom in range(len(y_lines)):
+        for top in range(bottom + 1, len(y_lines)):
+            height_index = atlas_index(y_lines[top] - y_lines[bottom], denominator)
+            upper = atlas.upper_bound(full_width_index, height_index)
+            if upper is None or upper >= line_vars.n:
+                continue
+            rules.append(
+                RectangleViolation(
+                    left=0,
+                    right=line_vars.x_count - 1,
+                    bottom=bottom,
+                    top=top,
+                    width_index=full_width_index,
+                    height_index=height_index,
+                    upper=upper,
+                    inside=all_squares,
+                )
+            )
+
+    for left in range(len(x_lines)):
+        for right in range(left + 1, len(x_lines)):
+            width_index = atlas_index(x_lines[right] - x_lines[left], denominator)
+            upper = atlas.upper_bound(width_index, full_height_index)
+            if upper is None or upper >= line_vars.n:
+                continue
+            rules.append(
+                RectangleViolation(
+                    left=left,
+                    right=right,
+                    bottom=0,
+                    top=line_vars.y_count - 1,
+                    width_index=width_index,
+                    height_index=full_height_index,
+                    upper=upper,
+                    inside=all_squares,
+                )
+            )
+
+    return sorted(
+        rules,
+        key=lambda rule: (
+            rule.upper,
+            rule.width_index * rule.height_index,
+            rule.width_index + rule.height_index,
+            rule.left,
+            rule.right,
+            rule.bottom,
+            rule.top,
+        ),
+    )
+
+
 def rectangle_exact_key(
     violation: RectangleViolation,
     subset: tuple[int, ...],
@@ -1362,6 +1427,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     cegar_iterations = 0
     initial_clauses = 0
     symmetry_clauses = 0
+    upfront_axis_strip_rules = 0
+    upfront_axis_strip_clauses = 0
+    upfront_axis_strip_truncated = False
     lazy_rectangle_rules = 0
     lazy_rectangle_cuts = 0
     lazy_rectangle_clauses = 0
@@ -1391,6 +1459,35 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 -line_vars.y(0, half_height_index),
             )
         initial_clauses += symmetry_clauses
+        if args.upfront_axis_strip_cardinality:
+            axis_rules = axis_strip_cardinality_rules(
+                line_vars,
+                x_lines=x_lines,
+                y_lines=y_lines,
+                denominator=denominator,
+                atlas=atlas,
+            )
+            if (
+                args.max_upfront_axis_strip_cardinality_rules >= 0
+                and len(axis_rules) > args.max_upfront_axis_strip_cardinality_rules
+            ):
+                upfront_axis_strip_truncated = True
+                axis_rules = axis_rules[
+                    : args.max_upfront_axis_strip_cardinality_rules
+                ]
+            for violation in axis_rules:
+                key = rectangle_cardinality_key(violation)
+                if key in rectangle_cardinality_cut_keys:
+                    continue
+                rectangle_cardinality_cut_keys.add(key)
+                upfront_axis_strip_clauses += add_rectangle_cardinality_cut(
+                    solver,
+                    vpool,
+                    line_vars,
+                    violation,
+                )
+                upfront_axis_strip_rules += 1
+            initial_clauses += upfront_axis_strip_clauses
         order_bound_clauses, order_bounds = add_order_bound_constraints(
             solver,
             line_vars,
@@ -1406,8 +1503,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 "line-sat lines: "
                 f"x_lines={len(x_lines)}, y_lines={len(y_lines)}, "
                 f"cells={(len(x_lines) - 1) * (len(y_lines) - 1)}, "
-                f"line/order_clauses={initial_clauses}, "
-                f"pairwise_mode={args.pairwise_mode}"
+                f"initial_clauses={initial_clauses}, "
+                f"pairwise_mode={args.pairwise_mode}, "
+                f"upfront_axis_strip_rules={upfront_axis_strip_rules}"
             )
         if args.pairwise_mode == "upfront":
             pairwise_clauses, incompatible_cell_pairs = add_pairwise_distance_clauses(
@@ -1623,6 +1721,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "line_clauses": line_clauses,
             "symmetry_clauses": symmetry_clauses,
             "break_vertical_reflection": args.break_vertical_reflection,
+            "upfront_axis_strip_cardinality": args.upfront_axis_strip_cardinality,
+            "upfront_axis_strip_rules": upfront_axis_strip_rules,
+            "upfront_axis_strip_clauses": upfront_axis_strip_clauses,
+            "upfront_axis_strip_truncated": upfront_axis_strip_truncated,
+            "max_upfront_axis_strip_cardinality_rules": (
+                args.max_upfront_axis_strip_cardinality_rules
+            ),
             "order_bound_clauses": order_bound_clauses,
             "order_bounds": order_bounds[: args.report_order_bounds],
             "order_bound_count": len(order_bounds),
@@ -1724,6 +1829,23 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "add the b/2 horizontal line and require the first x-ordered "
             "square center to be on or below it"
+        ),
+    )
+    parser.add_argument(
+        "--upfront-axis-strip-cardinality",
+        action="store_true",
+        help=(
+            "add cardinality constraints for full-width horizontal strips and "
+            "full-height vertical strips over the initial line arrangement"
+        ),
+    )
+    parser.add_argument(
+        "--max-upfront-axis-strip-cardinality-rules",
+        type=int,
+        default=5_000,
+        help=(
+            "maximum number of upfront axis-strip cardinality constraints to "
+            "add; negative means no limit"
         ),
     )
     parser.add_argument(

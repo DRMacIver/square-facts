@@ -75,6 +75,18 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--rectangle-cut-mode",
         "strip-cardinality",
     ),
+    "upfront-strips-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--upfront-axis-strip-cardinality",
+    ),
+    "upfront128-strips-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--upfront-axis-strip-cardinality",
+        "--max-upfront-axis-strip-cardinality-rules",
+        "128",
+    ),
     "cardinality-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -209,6 +221,16 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "elapsed_seconds": f"{float(result.get('elapsed_seconds', 0.0)):.6f}",
         "iterations": result.get("cegar_iterations", ""),
         "break_vertical_reflection": result.get("break_vertical_reflection", ""),
+        "upfront_axis_strip_rules": result.get("upfront_axis_strip_rules", ""),
+        "upfront_axis_strip_clauses": result.get("upfront_axis_strip_clauses", ""),
+        "upfront_axis_strip_truncated": result.get(
+            "upfront_axis_strip_truncated",
+            "",
+        ),
+        "max_upfront_axis_strip_rules": result.get(
+            "max_upfront_axis_strip_cardinality_rules",
+            "",
+        ),
         "lazy_pairwise_cut_mode": result.get("lazy_pairwise_cut_mode", ""),
         "rectangle_cut_mode": result.get("rectangle_cut_mode", ""),
         "exact_cap": result.get("max_exact_rectangle_clauses_per_rule", ""),
