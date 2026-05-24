@@ -1370,6 +1370,77 @@ lemma offsetVerticalChord_withFootParameter_openUnitSquare
       ring
 
 /--
+Signed short-offset vertical chord with a foot-containing parameter interval.
+
+The normalized vertical chord theorem assumes `0 <= s <= c`.  For the chord
+applications the square orientation may have the opposite signed second
+coordinate; reflecting the local vertical coordinate reduces that case to the
+already checked normalized package.
+-/
+lemma shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare_of_abs_second_le
+    {c s x : ℝ}
+    (habs : |s| ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxshort : |x| < (Real.sqrt 2 - 1) / 2) :
+    ∃ y : ℝ, |y| < (1 : ℝ) / 2 ∧
+      ∀ {t : ℝ}, |t| < (1 : ℝ) / 2 →
+        ((x, y + t) : Point) ∈ openUnitSquare (0, 0) c s := by
+  by_cases hs0 : 0 ≤ s
+  · have hsc : s ≤ c := by
+      simpa [abs_of_nonneg hs0] using habs
+    exact shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare
+      hs0 hsc hcircle hxshort
+  · have hs_nonpos : s ≤ 0 := le_of_not_ge hs0
+    have hneg0 : 0 ≤ -s := by linarith
+    have hneg_le : -s ≤ c := by
+      simpa [abs_of_nonpos hs_nonpos] using habs
+    have hcircle_neg : c ^ 2 + (-s) ^ 2 = 1 := by
+      nlinarith [hcircle]
+    obtain ⟨y, hy, hmem⟩ :=
+      shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare
+        hneg0 hneg_le hcircle_neg hxshort
+    refine ⟨-y, by simpa [abs_neg] using hy, ?_⟩
+    intro t ht
+    have hmem' := hmem (t := -t) (by simpa [abs_neg] using ht)
+    rw [← reflectX_preimage_openUnitSquare_origin_neg c s]
+    change reflectX ((x, -y + t) : Point) ∈ openUnitSquare (0, 0) c (-s)
+    simpa [reflectX, add_comm, add_left_comm, add_assoc] using hmem'
+
+/--
+Signed offset vertical chord with a foot-containing parameter interval.
+
+This is the variable-length analogue of
+`shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare_of_abs_second_le`.
+-/
+lemma offsetVerticalChord_withFootParameter_openUnitSquare_of_abs_second_le
+    {c s x : ℝ}
+    (habs : |s| ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxhalf : |x| < (1 : ℝ) / 2) :
+    ∃ y : ℝ, |y| < (min (1 : ℝ) (Real.sqrt 2 - 2 * |x|)) / 2 ∧
+      ∀ {t : ℝ},
+        |t| < (min (1 : ℝ) (Real.sqrt 2 - 2 * |x|)) / 2 →
+        ((x, y + t) : Point) ∈ openUnitSquare (0, 0) c s := by
+  by_cases hs0 : 0 ≤ s
+  · have hsc : s ≤ c := by
+      simpa [abs_of_nonneg hs0] using habs
+    exact offsetVerticalChord_withFootParameter_openUnitSquare
+      hs0 hsc hcircle hxhalf
+  · have hs_nonpos : s ≤ 0 := le_of_not_ge hs0
+    have hneg0 : 0 ≤ -s := by linarith
+    have hneg_le : -s ≤ c := by
+      simpa [abs_of_nonpos hs_nonpos] using habs
+    have hcircle_neg : c ^ 2 + (-s) ^ 2 = 1 := by
+      nlinarith [hcircle]
+    obtain ⟨y, hy, hmem⟩ :=
+      offsetVerticalChord_withFootParameter_openUnitSquare
+        hneg0 hneg_le hcircle_neg hxhalf
+    refine ⟨-y, by simpa [abs_neg] using hy, ?_⟩
+    intro t ht
+    have hmem' := hmem (t := -t) (by simpa [abs_neg] using ht)
+    rw [← reflectX_preimage_openUnitSquare_origin_neg c s]
+    change reflectX ((x, -y + t) : Point) ∈ openUnitSquare (0, 0) c (-s)
+    simpa [reflectX, add_comm, add_left_comm, add_assoc] using hmem'
+
+/--
 The perpendicular foot on a vertical line at strict offset less than `1 / 2`
 lies in the open rotated square.  This is the open-square version of the
 inscribed disk step used in the chord obstruction arguments.
@@ -1430,6 +1501,53 @@ lemma lineLocal_orientation_sq
     ring
   rw [hfactor, hu, hcircle]
   ring
+
+private lemma lineLocal_exists_abs_second_le_orientation
+    {p u : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    ∃ c' s' : ℝ,
+      c' ^ 2 + s' ^ 2 = 1 ∧
+        |u.1 * c' + u.2 * s'| ≤ u.2 * c' - u.1 * s' ∧
+        openUnitSquare p c' s' = openUnitSquare p c s := by
+  by_cases hba : |u.1 * c + u.2 * s| ≤ |u.2 * c - u.1 * s|
+  · by_cases ha0 : 0 ≤ u.2 * c - u.1 * s
+    · refine ⟨c, s, hcircle, ?_, rfl⟩
+      simpa [abs_of_nonneg ha0] using hba
+    · have ha_nonpos : u.2 * c - u.1 * s ≤ 0 := le_of_not_ge ha0
+      refine ⟨-c, -s, ?_, ?_, openUnitSquare_neg_neg p c s⟩
+      · nlinarith [hcircle]
+      · have hnorm : |u.1 * c + u.2 * s| ≤ -(u.2 * c - u.1 * s) := by
+          simpa [abs_of_nonpos ha_nonpos] using hba
+        calc
+          |u.1 * (-c) + u.2 * (-s)| ≤ -(u.2 * c - u.1 * s) := by
+            rw [show u.1 * (-c) + u.2 * (-s) =
+              -(u.1 * c + u.2 * s) by ring, abs_neg]
+            exact hnorm
+          _ = u.2 * (-c) - u.1 * (-s) := by ring
+  · have hab_lt : |u.2 * c - u.1 * s| < |u.1 * c + u.2 * s| :=
+      lt_of_not_ge hba
+    by_cases hb0 : 0 ≤ u.1 * c + u.2 * s
+    · refine ⟨s, -c, ?_, ?_, openUnitSquare_quarterTurn' p c s⟩
+      · nlinarith [hcircle]
+      · have hnorm : |u.2 * c - u.1 * s| ≤ u.1 * c + u.2 * s := by
+          simpa [abs_of_nonneg hb0] using le_of_lt hab_lt
+        calc
+          |u.1 * s + u.2 * (-c)| ≤ u.1 * c + u.2 * s := by
+            rw [show u.1 * s + u.2 * (-c) =
+              -(u.2 * c - u.1 * s) by ring, abs_neg]
+            exact hnorm
+          _ = u.2 * s - u.1 * (-c) := by ring
+    · have hb_nonpos : u.1 * c + u.2 * s ≤ 0 := le_of_not_ge hb0
+      refine ⟨-s, c, ?_, ?_, openUnitSquare_quarterTurn p c s⟩
+      · nlinarith [hcircle]
+      · have hnorm : |u.2 * c - u.1 * s| ≤ -(u.1 * c + u.2 * s) := by
+          simpa [abs_of_nonpos hb_nonpos] using le_of_lt hab_lt
+        calc
+          |u.1 * (-s) + u.2 * c| ≤ -(u.1 * c + u.2 * s) := by
+            rw [show u.1 * (-s) + u.2 * c =
+              u.2 * c - u.1 * s by ring]
+            exact hnorm
+          _ = u.2 * (-s) - u.1 * c := by ring
 
 /--
 Coordinate transport for line chords.
@@ -1592,6 +1710,69 @@ lemma offsetLineChord_withFootParameter_openUnitSquare
   intro t ht
   exact lineLocalCoord_mem_openUnitSquare
     (m := m) (u := u) (x := x) (y := y + t) (c := c) (s := s) (hmem ht)
+
+/--
+Transported short-offset line chord with arbitrary square orientation.
+
+The preceding transported theorem assumes an ordered local orientation.  This
+wrapper uses the square's quarter-turn/sign symmetries and the signed vertical
+chord package to remove that artificial normalization hypothesis.
+-/
+lemma shortOffsetLineChord_withFootParameter_anyOrientation_openUnitSquare
+    {m u : Point} {c s x : ℝ}
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxshort : |x| < (Real.sqrt 2 - 1) / 2) :
+    ∃ y : ℝ, |y| < (1 : ℝ) / 2 ∧
+      ∀ {t : ℝ}, |t| < (1 : ℝ) / 2 →
+        ((m.1 + x * u.2 + (y + t) * u.1,
+          m.2 - x * u.1 + (y + t) * u.2) : Point) ∈ openUnitSquare m c s := by
+  obtain ⟨c', s', hcircle', hlocal_abs, heq⟩ :=
+    lineLocal_exists_abs_second_le_orientation
+      (p := m) (u := u) (c := c) (s := s) hcircle
+  have hlocal_circle :
+      (u.2 * c' - u.1 * s') ^ 2 + (u.1 * c' + u.2 * s') ^ 2 = 1 :=
+    lineLocal_orientation_sq hu hcircle'
+  obtain ⟨y, hy, hmem⟩ :=
+    shortOffsetVerticalUnitChord_withFootParameter_openUnitSquare_of_abs_second_le
+      (c := u.2 * c' - u.1 * s') (s := u.1 * c' + u.2 * s')
+      hlocal_abs hlocal_circle hxshort
+  refine ⟨y, hy, ?_⟩
+  intro t ht
+  have htransport :=
+    lineLocalCoord_mem_openUnitSquare
+      (m := m) (u := u) (x := x) (y := y + t) (c := c') (s := s') (hmem ht)
+  simpa [heq] using htransport
+
+/--
+Transported offset line chord with arbitrary square orientation.
+-/
+lemma offsetLineChord_withFootParameter_anyOrientation_openUnitSquare
+    {m u : Point} {c s x : ℝ}
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxhalf : |x| < (1 : ℝ) / 2) :
+    ∃ y : ℝ, |y| < (min (1 : ℝ) (Real.sqrt 2 - 2 * |x|)) / 2 ∧
+      ∀ {t : ℝ},
+        |t| < (min (1 : ℝ) (Real.sqrt 2 - 2 * |x|)) / 2 →
+        ((m.1 + x * u.2 + (y + t) * u.1,
+          m.2 - x * u.1 + (y + t) * u.2) : Point) ∈ openUnitSquare m c s := by
+  obtain ⟨c', s', hcircle', hlocal_abs, heq⟩ :=
+    lineLocal_exists_abs_second_le_orientation
+      (p := m) (u := u) (c := c) (s := s) hcircle
+  have hlocal_circle :
+      (u.2 * c' - u.1 * s') ^ 2 + (u.1 * c' + u.2 * s') ^ 2 = 1 :=
+    lineLocal_orientation_sq hu hcircle'
+  obtain ⟨y, hy, hmem⟩ :=
+    offsetVerticalChord_withFootParameter_openUnitSquare_of_abs_second_le
+      (c := u.2 * c' - u.1 * s') (s := u.1 * c' + u.2 * s')
+      hlocal_abs hlocal_circle hxhalf
+  refine ⟨y, hy, ?_⟩
+  intro t ht
+  have htransport :=
+    lineLocalCoord_mem_openUnitSquare
+      (m := m) (u := u) (x := x) (y := y + t) (c := c') (s := s') (hmem ht)
+  simpa [heq] using htransport
 
 /--
 Transfer disjointness of two open squares to disjointness of parameter intervals
@@ -1878,6 +2059,71 @@ lemma endpointDistance_lower_of_offsetLineChord
     offsetLineChord_withFootParameter_openUnitSquare
       (m := m) (u := u) (c := cM) (s := sM) (x := x)
       hu hcircleM hlocal_nonneg hlocal_order hxhalf
+  exact endpointDistance_lower_of_lineChord_withFootParameter
+    (p := p) (q := q) (m := m) (u := u) (ell := ell)
+    (f := f) (x := x) (y := y)
+    (L := min (1 : ℝ) (Real.sqrt 2 - 2 * |x|))
+    hq hu hcircleP hcircleQ hPM hMQ hfoot hchord hy hf0 hfell
+
+/--
+Short-offset line-chord endpoint obstruction with arbitrary middle-square
+orientation.
+
+This removes the ordered local-orientation side condition from
+`endpointDistance_lower_of_shortOffsetLineChord`; the remaining hypotheses are
+the geometric line-coordinate facts needed by the interval-separation
+framework.
+-/
+lemma endpointDistance_lower_of_shortOffsetLineChord_anyOrientation
+    {p q m u : Point} {ell f x cP sP cQ sQ cM sM : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hfoot :
+      ((p.1 + f * u.1, p.2 + f * u.2) : Point) =
+        ((m.1 + x * u.2, m.2 - x * u.1) : Point))
+    (hxshort : |x| < (Real.sqrt 2 - 1) / 2)
+    (hf0 : 0 ≤ f) (hfell : f ≤ ell) :
+    2 ≤ ell := by
+  obtain ⟨y, hy, hchord⟩ :=
+    shortOffsetLineChord_withFootParameter_anyOrientation_openUnitSquare
+      (m := m) (u := u) (c := cM) (s := sM) (x := x)
+      hu hcircleM hxshort
+  have hlower :
+      1 + (1 : ℝ) ≤ ell :=
+    endpointDistance_lower_of_lineChord_withFootParameter
+      (p := p) (q := q) (m := m) (u := u) (ell := ell)
+      (f := f) (x := x) (y := y) (L := 1)
+      hq hu hcircleP hcircleQ hPM hMQ hfoot hchord hy hf0 hfell
+  linarith
+
+/--
+Offset line-chord endpoint obstruction with arbitrary middle-square
+orientation.
+-/
+lemma endpointDistance_lower_of_offsetLineChord_anyOrientation
+    {p q m u : Point} {ell f x cP sP cQ sQ cM sM : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hfoot :
+      ((p.1 + f * u.1, p.2 + f * u.2) : Point) =
+        ((m.1 + x * u.2, m.2 - x * u.1) : Point))
+    (hxhalf : |x| < (1 : ℝ) / 2)
+    (hf0 : 0 ≤ f) (hfell : f ≤ ell) :
+    1 + min (1 : ℝ) (Real.sqrt 2 - 2 * |x|) ≤ ell := by
+  obtain ⟨y, hy, hchord⟩ :=
+    offsetLineChord_withFootParameter_anyOrientation_openUnitSquare
+      (m := m) (u := u) (c := cM) (s := sM) (x := x)
+      hu hcircleM hxhalf
   exact endpointDistance_lower_of_lineChord_withFootParameter
     (p := p) (q := q) (m := m) (u := u) (ell := ell)
     (f := f) (x := x) (y := y)
