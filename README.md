@@ -644,4 +644,7 @@ reuse.
    four-square and wide sheared-strip band
    geometric/counting corollaries, the rational-offset unconditional/general
    height/full bounding-box span calculation, and the quoted center-area lemma
-   remain TeX-only.
+   remain TeX-only.  For the center-area lemma, the adjacent-side coordinate
+   gap currently used by the checked extremal branch is only a sufficient
+   endpoint of the intended sliding/replacement argument; it is not a direct
+   consequence of arbitrary rotated adjacent-side disjointness.

@@ -34,7 +34,12 @@ bound.  For arbitrarily rotated outside squares already known to lie beyond
 adjacent sides of a normalized central square, Lean checks that these coordinate
 bounds plus the corresponding explicit corner coordinate gap imply the same
 area bound.  For actual axis-aligned outside squares, Lean also checks that
-their disjointness gives the right/upper coordinate gap.  The
+their disjointness gives the right/upper coordinate gap.  The formalisation
+also found that this coordinate gap is not a direct consequence of rotated
+adjacent-side disjointness: a pair of \(45\)-degree outside squares with centers
+`(1/2 + sqrt 2 / 2, 1/4)` and `(1/4, 1/2 + sqrt 2 / 2)` is disjoint and lies
+beyond the right/upper supporting sides, but both coordinate gaps are
+`1/4 + sqrt 2 / 2 < 1`.  The
 opposite-side normalized branch is also checked: actual rotated outside squares
 beyond opposite horizontal or vertical supporting sides have squared center
 distance at least `4`, so they cannot occur in the all-distances-`< 2` branch.
@@ -43,8 +48,9 @@ centers are both beyond the same side, have mutual squared distance at least
 `1`, and the endpoint angles are non-obtuse, then the center-triangle area is
 at least `1 / 2`.  This is also packaged for actual rotated outside squares
 beyond any one of the four supporting sides of a normalized central square.  The
-remaining work is the reduction from arbitrary rotated square contacts to these
-checked side/corner configurations.  The proof of Theorem
+remaining work is therefore the sliding/replacement argument reducing arbitrary
+rotated adjacent-side contacts to a checked extremal configuration, or a direct
+rotated-contact estimate replacing that argument.  The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the quoted center-area
 input, with that input represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
@@ -179,7 +185,8 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_coordinate_gap`:
   package the four adjacent-side branches for actual rotated outside squares
   once the remaining contact reduction supplies the corresponding coordinate
-  gap.
+  gap.  The coordinate gap is only a sufficient endpoint: it is false as a
+  direct consequence of arbitrary rotated adjacent-side disjointness.
 - `SquareFacts.ElementaryObstructions.axisAligned_openUnitSquare_disjoint_coordinate_sep`,
   `SquareFacts.ElementaryObstructions.axisAlignedCorner_gap_of_disjoint_outside`,
   and

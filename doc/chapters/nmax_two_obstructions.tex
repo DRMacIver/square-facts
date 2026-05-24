@@ -34,8 +34,19 @@ arbitrarily rotated outside squares once the corresponding coordinate gap has
 been supplied; for the right/upper branch this gap is
 \[
   B_x-C_x\geq1 \quad\text{or}\quad C_y-B_y\geq1
-\]
-has been supplied.  The opposite-side normalized branch is now checked:
+\].
+This coordinate gap is a sufficient endpoint for the checked determinant
+calculation, not a direct consequence of rotated disjointness.  For example,
+let \(r=\sqrt2/2\), \(a=1/2+r\), \(t=1/4\), take centers
+\(B=(a,t)\) and \(C=(t,a)\), and give both outside squares side direction
+\((r,r)\).  These two squares lie beyond the right and upper supporting sides
+of the normalized central square and are mutually interior-disjoint, while all
+three center distances are \(<\sqrt2\) and the center triangle is non-obtuse.
+However \(B_x-C_x=C_y-B_y=a-t=1/4+\sqrt2/2<1\).  The example is not a
+counterexample to Lemma~\ref{lem:center-area}, since its center-triangle area
+is already \(>1/2\); it only shows that the displayed coordinate gap cannot be
+the raw statement of the remaining rotated-contact lemma.
+The opposite-side normalized branch is now checked:
 actual rotated outside squares beyond opposite horizontal or vertical
 supporting sides have squared center distance at least \(4\), and so cannot
 occur in the all-distances-\(<2\) branch.  These pieces are also packaged as a
@@ -45,9 +56,10 @@ actual rotated outside squares beyond any one of the four supporting sides of
 the normalized central square; the formal proof derives the center-coordinate
 bounds from the support condition and the mutual center-distance bound from
 disjointness.
-What remains unproved is the reduction from arbitrary rotated adjacent-side
-contacts to the displayed coordinate gap, or equivalently to the checked
-axis-aligned extremal corner configuration.  In particular, the
+What remains unproved is the sliding or replacement argument that reduces
+arbitrary rotated adjacent-side contacts to a checked extremal configuration,
+or alternatively a direct rotated-contact estimate replacing that reduction.
+In particular, the
 tempting proof by ``sliding'' neighboring squares into a corner requires a
 careful treatment of contacts, vertex contacts, and limiting configurations;
 the short rectangle argument below does not depend on those details, only on
