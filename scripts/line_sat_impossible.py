@@ -5142,7 +5142,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--rotated-projection-direction-max",
         type=int,
-        default=6,
+        default=2,
         help=(
             "largest integer component used for primitive rotated-projection "
             "directions"
