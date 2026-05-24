@@ -171,14 +171,16 @@ used for the even wide-strip lower thresholds.
   hypothesis for the short-offset and offset foot-containing parameter
   intervals using square quarter-turn/sign symmetries.
 - `SquareFacts.ElementaryObstructions.lineFootParameter_eq_offsetBase`,
+  `SquareFacts.ElementaryObstructions.endpointDirection_sq`,
+  `SquareFacts.ElementaryObstructions.endpointDirection_param`,
   `SquareFacts.ElementaryObstructions.dotAt_leftEndpoint_eq_mul_lineFootParameter`,
   `SquareFacts.ElementaryObstructions.dotAt_rightEndpoint_eq_mul_lineFootParameter_complement`,
   and
   `SquareFacts.ElementaryObstructions.lineFootParameter_between_of_endpoint_dots`:
-  checked the coordinate algebra identifying the perpendicular foot and signed
-  offset of a middle center relative to an endpoint line, and proved that the
-  foot parameter lies between the endpoints when the two endpoint dot products
-  are nonnegative.
+  checked the coordinate algebra identifying the normalized endpoint direction,
+  the perpendicular foot, and signed offset of a middle center relative to an
+  endpoint line, and proved that the foot parameter lies between the endpoints
+  when the two endpoint dot products are nonnegative.
 - `SquareFacts.ElementaryObstructions.signedTwiceTriangleArea_eq_mul_signedLineOffset`,
   `SquareFacts.ElementaryObstructions.twiceTriangleArea_eq_mul_abs_signedLineOffset`,
   and
@@ -231,6 +233,12 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDotsAndTriangleArea`:
   feed the area-to-offset bridge into the endpoint-distance conclusions, in
   both determinant twice-area and ordinary triangle-area forms.
+- `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndTriangleArea`
+  and
+  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndTriangleArea`:
+  additionally construct the unit endpoint direction from the two endpoint
+  centers and the endpoint distance `ell`, matching the TeX notation
+  `c = |AC|`.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -533,15 +541,16 @@ used for the even wide-strip lower thresholds.
    variable-length foot-containing parameter interval.  Square symmetries now
    remove the ordered local-orientation hypothesis in both endpoint-distance
    conclusions, and the explicit line-coordinate foot identity and
-   between-endpoints condition are derived from endpoint dot products.  Strict
-   area bounds are also converted into the signed-offset hypotheses through
+   between-endpoints condition are derived from endpoint dot products.  The
+   unit endpoint direction is now constructed from the endpoint distance, and
+   strict area bounds are converted into the signed-offset hypotheses through
    the determinant form of `r = 2*Delta/c`.  The endpoint half-chord parameter
    intervals,
    parameter-disjointness bridge, abstract real-line interval-separation step,
    composed endpoint-distance framework, and generic endpoint-parameter bridge
    for a transported chord interval containing the foot are also checked; the
    next chord target is the theorem-level triangle/rectangle assembly that
-   supplies the area and endpoint dot-product hypotheses.
+   supplies the endpoint-distance, area, and endpoint dot-product hypotheses.
    The diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree

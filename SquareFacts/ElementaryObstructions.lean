@@ -1949,6 +1949,27 @@ local coordinate convention used by `lineLocalCoord_mem_openUnitSquare`.
 def signedLineOffset (p m u : Point) : ℝ :=
   (p.1 - m.1) * u.2 + (m.2 - p.2) * u.1
 
+/-- Unit direction from `p` to `q`, normalized by an explicit endpoint distance. -/
+noncomputable def endpointDirection (p q : Point) (ell : ℝ) : Point :=
+  ((q.1 - p.1) / ell, (q.2 - p.2) / ell)
+
+lemma endpointDirection_sq
+    {p q : Point} {ell : ℝ}
+    (hdist : sqDistance p q = ell ^ 2) (hell_ne : ell ≠ 0) :
+    (endpointDirection p q ell).1 ^ 2 + (endpointDirection p q ell).2 ^ 2 = 1 := by
+  dsimp [endpointDirection, sqDistance]
+  unfold sqDistance at hdist
+  field_simp [hell_ne]
+  nlinarith
+
+lemma endpointDirection_param
+    {p q : Point} {ell : ℝ}
+    (hell_ne : ell ≠ 0) :
+    q = ((p.1 + ell * (endpointDirection p q ell).1,
+      p.2 + ell * (endpointDirection p q ell).2) : Point) := by
+  unfold endpointDirection
+  ext <;> field_simp [hell_ne] <;> ring
+
 /--
 The coordinate foot identity for the line parametrization used by the chord
 packages.
@@ -2417,6 +2438,63 @@ lemma endpointDistance_lower_of_offsetLineChord_fromEndpointDotsAndTriangleArea
   exact endpointDistance_lower_of_offsetLineChord_fromEndpointDotsAndArea
     (p := p) (q := q) (m := m) (u := u) (ell := ell)
     hq hu hell hcircleP hcircleQ hcircleM hPM hMQ hleft hright htwice
+
+/--
+Short-offset endpoint obstruction with the endpoint direction constructed from
+the two endpoint centers and their distance.
+-/
+lemma endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndTriangleArea
+    {p q m : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hleft : 0 ≤ dotAt p m q)
+    (hright : 0 ≤ dotAt q m p)
+    (harea : triangleArea p q m <
+      ell * ((Real.sqrt 2 - 1) / 4)) :
+    2 ≤ ell := by
+  let u : Point := endpointDirection p q ell
+  have hell_ne : ell ≠ 0 := ne_of_gt hell
+  have hu : u.1 ^ 2 + u.2 ^ 2 = 1 := by
+    simpa [u] using endpointDirection_sq (p := p) (q := q) hdist hell_ne
+  have hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point) := by
+    simpa [u] using endpointDirection_param (p := p) (q := q) (ell := ell) hell_ne
+  exact endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDotsAndTriangleArea
+    (p := p) (q := q) (m := m) (u := u) (ell := ell)
+    hq hu hell hcircleP hcircleQ hcircleM hPM hMQ hleft hright harea
+
+/--
+Offset endpoint obstruction with the endpoint direction constructed from the
+two endpoint centers and their distance.
+-/
+lemma endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndTriangleArea
+    {p q m : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hleft : 0 ≤ dotAt p m q)
+    (hright : 0 ≤ dotAt q m p)
+    (harea : triangleArea p q m < ell * ((1 : ℝ) / 4)) :
+    1 + min (1 : ℝ)
+        (Real.sqrt 2 - 2 * |signedLineOffset p m (endpointDirection p q ell)|) ≤ ell := by
+  let u : Point := endpointDirection p q ell
+  have hell_ne : ell ≠ 0 := ne_of_gt hell
+  have hu : u.1 ^ 2 + u.2 ^ 2 = 1 := by
+    simpa [u] using endpointDirection_sq (p := p) (q := q) hdist hell_ne
+  have hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point) := by
+    simpa [u] using endpointDirection_param (p := p) (q := q) (ell := ell) hell_ne
+  simpa [u] using
+    endpointDistance_lower_of_offsetLineChord_fromEndpointDotsAndTriangleArea
+      (p := p) (q := q) (m := m) (u := u) (ell := ell)
+      hq hu hell hcircleP hcircleQ hcircleM hPM hMQ hleft hright harea
 
 private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
   rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
