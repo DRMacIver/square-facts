@@ -248,6 +248,17 @@ lemma horizontal_gap_le_rectangle_width
   rcases (by simpa [RectangleScore.rectangle] using hq) with ⟨hqlo, hqhi⟩
   simpa using abs_sub_le_of_mem_span hqlo.1 hqhi.1 hplo.1 hphi.1
 
+lemma vertical_gap_le_rectangle_height
+    {a b : ℝ} {p q : Point}
+    (hp : p ∈ RectangleScore.rectangle a b)
+    (hq : q ∈ RectangleScore.rectangle a b) :
+    q.2 - p.2 ≤ b := by
+  rcases (by simpa [RectangleScore.rectangle] using hp) with ⟨hplo, _hphi⟩
+  rcases (by simpa [RectangleScore.rectangle] using hq) with ⟨_hqlo, hqhi⟩
+  have hp0y : 0 ≤ p.2 := hplo.2
+  have hqyb : q.2 ≤ b := hqhi.2
+  linarith
+
 lemma sqDistance_comm (p q : Point) : sqDistance p q = sqDistance q p := by
   unfold sqDistance
   ring
@@ -3529,6 +3540,18 @@ private lemma mul_ge_neg_sq_of_abs_le
   have hneg : -|x * y| ≤ x * y := neg_abs_le (x * y)
   nlinarith
 
+lemma width_le_half_of_area_le_gap
+    {w h d : ℝ}
+    (hw0 : 0 ≤ w) (hd : 0 < d)
+    (hheight : 2 * d ≤ h)
+    (harea : w * h ≤ d) :
+    w ≤ (1 : ℝ) / 2 := by
+  have hmul : 2 * w * d ≤ w * h := by
+    have h := mul_le_mul_of_nonneg_left hheight hw0
+    nlinarith
+  have hbound : 2 * w * d ≤ d := le_trans hmul harea
+  nlinarith
+
 /--
 Endpoint dot products from the ordered-rectangle estimate used in
 Theorem `thm:offset-chord-three`.
@@ -3634,6 +3657,64 @@ lemma endpoint_dots_nonneg_of_ordered_rectangle_disjoint
     hw0 hd0 hd_sq hw_half hpm_x hpq_x hmq_x hqp_x hpm_y hmq_y
 
 /--
+Ordered-rectangle endpoint-dot estimate with the `w <= 1/2` fact derived from
+the TeX hypotheses `P = w*h <= d` and the two adjacent vertical gaps.
+-/
+lemma endpoint_dots_nonneg_of_ordered_rectangle_disjoint_of_area_le_gap
+    {w h : ℝ} (hw0 : 0 ≤ w) (hw1 : w < 1)
+    {p m q : Point} {cP sP cM sM cQ sQ : ℝ}
+    (hp : p ∈ RectangleScore.rectangle w h)
+    (hm : m ∈ RectangleScore.rectangle w h)
+    (hq : q ∈ RectangleScore.rectangle w h)
+    (hpm_order : p.2 ≤ m.2)
+    (hmq_order : m.2 ≤ q.2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (harea_le_gap : w * h ≤ Real.sqrt (1 - w ^ 2)) :
+    0 ≤ dotAt p m q ∧ 0 ≤ dotAt q m p := by
+  let d : ℝ := Real.sqrt (1 - w ^ 2)
+  have hwle : w ≤ 1 := le_of_lt hw1
+  have hrad_nonneg : 0 ≤ 1 - w ^ 2 :=
+    one_sub_sq_nonneg_of_width_le_one hw0 hwle
+  have hrad_pos : 0 < 1 - w ^ 2 := by
+    have hsq : w ^ 2 < (1 : ℝ) ^ 2 :=
+      (sq_lt_sq₀ hw0 (by norm_num)).2 hw1
+    nlinarith
+  have hd_pos : 0 < d := by
+    simpa [d] using Real.sqrt_pos.2 hrad_pos
+  have hpm_x : |m.1 - p.1| ≤ w :=
+    horizontal_gap_le_rectangle_width hp hm
+  have hmq_x : |q.1 - m.1| ≤ w :=
+    horizontal_gap_le_rectangle_width hm hq
+  have hPMdist : 1 ≤ sqDistance p m := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleP hcircleM hPM
+  have hMQdist : 1 ≤ sqDistance m q := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleM hcircleQ hMQ
+  have hpm_y : d ≤ m.2 - p.2 :=
+    vertical_gap_ge_sqrt_one_sub_sq_of_sqDistance_ge_one
+      hw0 hwle hpm_x hpm_order hPMdist
+  have hmq_y : d ≤ q.2 - m.2 :=
+    vertical_gap_ge_sqrt_one_sub_sq_of_sqDistance_ge_one
+      hw0 hwle hmq_x hmq_order hMQdist
+  have hheight : 2 * d ≤ h := by
+    have hpq_height : q.2 - p.2 ≤ h := vertical_gap_le_rectangle_height hp hq
+    linarith
+  have hw_half : w ≤ (1 : ℝ) / 2 :=
+    width_le_half_of_area_le_gap
+      (w := w) (h := h) (d := d) hw0 hd_pos hheight (by simpa [d] using harea_le_gap)
+  exact endpoint_dots_nonneg_of_ordered_rectangle_disjoint
+    (w := w) (h := h) (p := p) (m := m) (q := q)
+    (cP := cP) (sP := sP) (cM := cM) (sM := sM)
+    (cQ := cQ) (sQ := sQ)
+    hw0 hw_half hp hm hq hpm_order hmq_order
+    hcircleP hcircleM hcircleQ hPM hMQ
+
+/--
 Offset endpoint obstruction with endpoint dot products supplied by the ordered
 rectangle setup from Theorem `thm:offset-chord-three`.
 -/
@@ -3662,6 +3743,40 @@ lemma endpointDistance_lower_of_offsetLineChord_fromOrderedRectangleAndTriangleA
       (cQ := cQ) (sQ := sQ)
       hw0 hw_half hp hm hq hpm_order hmq_order
       hcircleP hcircleM hcircleQ hPM hMQ
+  exact endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndTriangleArea
+    (p := p) (q := q) (m := m) (ell := ell)
+    hell hdist hcircleP hcircleQ hcircleM hPM hMQ hdots.1 hdots.2 harea
+
+/--
+Offset endpoint obstruction where the ordered rectangle supplies both the
+endpoint dot products and the `w <= 1/2` hypothesis from `w*h <= sqrt(1-w^2)`.
+-/
+lemma endpointDistance_lower_of_offsetLineChord_fromOrderedRectangleAreaGapAndTriangleArea
+    {w h : ℝ} {p q m : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hw0 : 0 ≤ w) (hw1 : w < 1)
+    (hp : p ∈ RectangleScore.rectangle w h)
+    (hm : m ∈ RectangleScore.rectangle w h)
+    (hq : q ∈ RectangleScore.rectangle w h)
+    (hpm_order : p.2 ≤ m.2)
+    (hmq_order : m.2 ≤ q.2)
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (harea_le_gap : w * h ≤ Real.sqrt (1 - w ^ 2))
+    (harea : triangleArea p q m < ell * ((1 : ℝ) / 4)) :
+    1 + min (1 : ℝ)
+        (Real.sqrt 2 - 2 * |signedLineOffset p m (endpointDirection p q ell)|) ≤ ell := by
+  have hdots :=
+    endpoint_dots_nonneg_of_ordered_rectangle_disjoint_of_area_le_gap
+      (w := w) (h := h) (p := p) (m := m) (q := q)
+      (cP := cP) (sP := sP) (cM := cM) (sM := sM)
+      (cQ := cQ) (sQ := sQ)
+      hw0 hw1 hp hm hq hpm_order hmq_order
+      hcircleP hcircleM hcircleQ hPM hMQ harea_le_gap
   exact endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndTriangleArea
     (p := p) (q := q) (m := m) (ell := ell)
     hell hdist hcircleP hcircleQ hcircleM hPM hMQ hdots.1 hdots.2 harea

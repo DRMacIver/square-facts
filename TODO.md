@@ -254,15 +254,20 @@ used for the even wide-strip lower thresholds.
   replace the two endpoint dot-product hypotheses by a single nonpositive
   middle-angle dot product.
 - `SquareFacts.ElementaryObstructions.horizontal_gap_le_rectangle_width`,
+  `SquareFacts.ElementaryObstructions.vertical_gap_le_rectangle_height`,
+  `SquareFacts.ElementaryObstructions.width_le_half_of_area_le_gap`,
   `SquareFacts.ElementaryObstructions.endpoint_dots_nonneg_of_width_half_and_vertical_gaps`,
   `SquareFacts.ElementaryObstructions.endpoint_dots_nonneg_of_ordered_rectangle_disjoint`,
+  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromOrderedRectangleAndTriangleArea`,
+  `SquareFacts.ElementaryObstructions.endpoint_dots_nonneg_of_ordered_rectangle_disjoint_of_area_le_gap`,
   and
-  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromOrderedRectangleAndTriangleArea`:
+  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromOrderedRectangleAreaGapAndTriangleArea`:
   checked the ordered-rectangle endpoint-dot estimate used in Theorem
-  `thm:offset-chord-three`: in a width-`w <= 1/2` rectangle, height-ordered
-  adjacent disjoint centers force the perpendicular foot from the middle
-  center to lie between the endpoint centers, and this feeds the offset
-  endpoint-distance conclusion.
+  `thm:offset-chord-three`: height-ordered adjacent disjoint centers force the
+  perpendicular foot from the middle center to lie between the endpoint
+  centers.  The `w <= 1/2` hypothesis is now derived from the TeX area-gap
+  bound `w*h <= sqrt(1-w^2)` and the two adjacent vertical gaps, and the result
+  feeds the offset endpoint-distance conclusion.
 - `SquareFacts.ElementaryObstructions.offsetChord_endpointLower_to_areaRatio`
   and
   `SquareFacts.ElementaryObstructions.offsetChord_areaRatio_mono_on_endpoint_interval`:
@@ -578,14 +583,15 @@ used for the even wide-strip lower thresholds.
    derived automatically.  Strict area bounds are converted into the
    signed-offset hypotheses through the determinant form of `r = 2*Delta/c`,
    the offset proof's ordered-rectangle endpoint dot-product estimate is
-   checked under the width-half and height-order hypotheses, and the final
-   offset scalar comparison with `D + 2*P/D` is checked.
+   checked under the height-order and area-gap hypotheses, including the
+   derivation of the width-half condition, and the final offset scalar
+   comparison with `D + 2*P/D` is checked.
    The endpoint half-chord parameter intervals,
    parameter-disjointness bridge, abstract real-line interval-separation step,
    composed endpoint-distance framework, and generic endpoint-parameter bridge
    for a transported chord interval containing the foot are also checked; the
    next chord target is the theorem-level triangle/rectangle assembly that
-   supplies the endpoint-distance, area, width-half, and middle-angle or
+   supplies the endpoint-distance, strict area, area-gap, and middle-angle or
    ordered-rectangle hypotheses.
    The diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row

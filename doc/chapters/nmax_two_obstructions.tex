@@ -928,9 +928,10 @@ bounds, and checks that the transported offset chord can be chosen with a
 foot-containing parameter interval.  Hence it checks the corresponding
 endpoint-distance conclusion once the ordered rectangle setup supplies the
 endpoint-distance and area hypotheses.  Lean also checks the ordered-rectangle
-endpoint-dot estimate used here: in a width-\(w\leq1/2\) rectangle, two
-height-ordered adjacent disjoint center pairs force the perpendicular foot from
-the middle center to lie between the endpoint centers, and this feeds the
+endpoint-dot estimate used here: two height-ordered adjacent disjoint center
+pairs force the perpendicular foot from the middle center to lie between the
+endpoint centers.  It also derives the needed \(w\leq1/2\) condition from
+\(P\leq d\) and the two adjacent vertical gaps, and feeds the result into the
 offset endpoint-distance conclusion.
 Lean also checks the scalar conversion from this endpoint-distance conclusion,
 the area ratio \(P/c\), and the offset bound \(r\leq P/c\) to
