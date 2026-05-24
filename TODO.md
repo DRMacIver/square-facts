@@ -31,9 +31,11 @@ all-squared-side-lengths-`< 2` square-contact branch.  The final
 axis-aligned extremal corner determinant calculation for that branch is checked
 in horizontal- and vertical-gap forms and is packaged as a `triangleArea >= 1/2`
 bound.  For actual axis-aligned outside squares, Lean also checks that their
-disjointness gives the required coordinate gap.  The remaining work is the
-reduction from arbitrarily rotated square contacts to this extremal
-axis-aligned corner calculation.  The proof of Theorem
+disjointness gives the required coordinate gap.  For arbitrarily rotated squares
+already known to lie beyond the right/upper side of an axis-aligned central
+square, Lean checks the corresponding center-coordinate lower bounds.  The
+remaining work is the reduction from arbitrary rotated square contacts to this
+extremal axis-aligned corner calculation.  The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the quoted center-area
 input, with that input represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
@@ -120,6 +122,12 @@ used for the even wide-strip lower thresholds.
   applies that metric branch to actual pairwise-disjoint rotated open unit
   squares.  The only remaining center-area case is the one where all three
   squared side lengths are `< 2`.
+- `SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned`
+  and
+  `SquareFacts.ElementaryObstructions.center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned`:
+  check the support-radius facts that a rotated unit square lying wholly beyond
+  the right or upper supporting side of the central axis-aligned unit square has
+  the expected center-coordinate lower bound.
 - `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_horizontal_gap`
   and `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_vertical_gap`:
   checked the final coordinate calculation in the restored corner proof for

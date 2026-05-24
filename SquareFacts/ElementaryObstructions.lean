@@ -4469,6 +4469,88 @@ theorem centerArea_metricBranch_of_sqDistance_ge_two
         hABge hACge hBClarge hnonobtuse
 
 /--
+If a rotated unit square is entirely beyond the right supporting line
+`x = 1 / 2` of the axis-aligned unit square centered at the origin, then its
+center has horizontal coordinate at least `1`.
+
+This is the formal support-radius fact used by the restored corner argument:
+even without knowing the square's orientation, its open half-chord in the
+horizontal direction has radius `1 / 2`.
+-/
+lemma center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hright : ∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.1) :
+    1 ≤ q.1 := by
+  have hq_half : (1 : ℝ) / 2 ≤ q.1 :=
+    hright (center_mem_openUnitSquare q c s)
+  by_contra hnot
+  have hq_lt : q.1 < 1 := lt_of_not_ge hnot
+  let u : Point := ((-1, 0) : Point)
+  let z : Point := ((q.1 / 2, q.2) : Point)
+  have hu : u.1 ^ 2 + u.2 ^ 2 = 1 := by
+    dsimp [u]
+    norm_num
+  have ht : |q.1 / 2| < (1 : ℝ) / 2 := by
+    rw [abs_of_nonneg (by nlinarith : 0 ≤ q.1 / 2)]
+    nlinarith
+  have hz_mem : z ∈ openUnitSquare q c s := by
+    have hmem := centerLine_mem_openUnitSquare
+      (p := q) (u := u) (t := q.1 / 2) (c := c) (s := s)
+      hcircle hu ht
+    have hz_eq :
+        z = ((q.1 + (q.1 / 2) * u.1, q.2 + (q.1 / 2) * u.2) : Point) := by
+      ext
+      · dsimp [z, u]
+        ring_nf
+      · dsimp [z, u]
+        ring_nf
+    rw [hz_eq]
+    exact hmem
+  have hz_right : (1 : ℝ) / 2 ≤ z.1 := hright hz_mem
+  dsimp [z] at hz_right
+  nlinarith
+
+/--
+If a rotated unit square is entirely beyond the upper supporting line
+`y = 1 / 2` of the axis-aligned unit square centered at the origin, then its
+center has vertical coordinate at least `1`.
+-/
+lemma center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (habove : ∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.2) :
+    1 ≤ q.2 := by
+  have hq_half : (1 : ℝ) / 2 ≤ q.2 :=
+    habove (center_mem_openUnitSquare q c s)
+  by_contra hnot
+  have hq_lt : q.2 < 1 := lt_of_not_ge hnot
+  let u : Point := ((0, -1) : Point)
+  let z : Point := ((q.1, q.2 / 2) : Point)
+  have hu : u.1 ^ 2 + u.2 ^ 2 = 1 := by
+    dsimp [u]
+    norm_num
+  have ht : |q.2 / 2| < (1 : ℝ) / 2 := by
+    rw [abs_of_nonneg (by nlinarith : 0 ≤ q.2 / 2)]
+    nlinarith
+  have hz_mem : z ∈ openUnitSquare q c s := by
+    have hmem := centerLine_mem_openUnitSquare
+      (p := q) (u := u) (t := q.2 / 2) (c := c) (s := s)
+      hcircle hu ht
+    have hz_eq :
+        z = ((q.1 + (q.2 / 2) * u.1, q.2 + (q.2 / 2) * u.2) : Point) := by
+      ext
+      · dsimp [z, u]
+        ring_nf
+      · dsimp [z, u]
+        ring_nf
+    rw [hz_eq]
+    exact hmem
+  have hz_above : (1 : ℝ) / 2 ≤ z.2 := habove hz_mem
+  dsimp [z] at hz_above
+  nlinarith
+
+/--
 Axis-aligned extremal corner calculation used by the restored center-area
 argument.
 
