@@ -1224,6 +1224,14 @@ def add_rectangle_cardinality_cut(
     return clauses
 
 
+def cardinality_promotion_available(
+    *,
+    added_promotions: int,
+    max_promotions: int,
+) -> bool:
+    return max_promotions < 0 or added_promotions < max_promotions
+
+
 def violation_payload(
     violation: RectangleViolation,
     *,
@@ -1698,6 +1706,27 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             added_rectangle_cardinality_promotion_clauses = 0
             exact_truncated = 0
             for violation in violations:
+                if args.rectangle_cut_mode == "promoted-cardinality":
+                    if not cardinality_promotion_available(
+                        added_promotions=added_rectangle_cardinality_promotions,
+                        max_promotions=args.max_cardinality_promotions_per_iteration,
+                    ):
+                        continue
+                    key = rectangle_cardinality_key(violation)
+                    if key in rectangle_cardinality_cut_keys:
+                        continue
+                    rectangle_cardinality_cut_keys.add(key)
+                    promotion_clauses = add_rectangle_cardinality_cut(
+                        solver,
+                        vpool,
+                        line_vars,
+                        violation,
+                    )
+                    added_rectangle_clauses += promotion_clauses
+                    added_rectangle_cardinality_promotion_clauses += promotion_clauses
+                    added_rectangle_cardinality_promotions += 1
+                    continue
+
                 use_cardinality = (
                     args.rectangle_cut_mode == "cardinality"
                     or (
@@ -1750,10 +1779,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     exact_truncated += 1
                     can_promote = (
                         args.promote_truncated_rectangle_cardinality
-                        and (
-                            args.max_cardinality_promotions_per_iteration < 0
-                            or added_rectangle_cardinality_promotions
-                            < args.max_cardinality_promotions_per_iteration
+                        and cardinality_promotion_available(
+                            added_promotions=(
+                                added_rectangle_cardinality_promotions
+                            ),
+                            max_promotions=(
+                                args.max_cardinality_promotions_per_iteration
+                            ),
                         )
                     )
                     key = rectangle_cardinality_key(violation)
@@ -2013,15 +2045,22 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-violations-per-iteration", type=int, default=8)
     parser.add_argument(
         "--rectangle-cut-mode",
-        choices=["exact", "current", "strip-cardinality", "cardinality"],
+        choices=[
+            "exact",
+            "current",
+            "promoted-cardinality",
+            "strip-cardinality",
+            "cardinality",
+        ],
         default="exact",
         help=(
             "exact adds no-auxiliary no-good clauses for violated "
             "upper+1-square subsets; current adds one no-good for the whole "
-            "currently overloaded square set; strip-cardinality uses full "
-            "at-most constraints only for full-width/full-height strips; "
-            "cardinality adds full at-most rectangle constraints with "
-            "auxiliary variables"
+            "currently overloaded square set; promoted-cardinality adds "
+            "budgeted cardinality cuts for violated rectangles; "
+            "strip-cardinality uses full at-most constraints only for "
+            "full-width/full-height strips; cardinality adds full at-most "
+            "rectangle constraints with auxiliary variables"
         ),
     )
     parser.add_argument(

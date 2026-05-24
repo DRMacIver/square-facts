@@ -52,6 +52,12 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "0",
         "--promote-truncated-rectangle-cardinality",
     ),
+    "promoted-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+    ),
     "promote8-lazy": (
         "--pairwise-mode",
         "lazy",
