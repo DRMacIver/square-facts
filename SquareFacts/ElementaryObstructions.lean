@@ -11338,6 +11338,161 @@ theorem no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
   linarith
 
 /--
+Arbitrary four-center upper-bound reduction for
+Corollary `cor:exact-four-square-sheared-threshold`.
+
+This is the unordered four-point wrapper around
+`no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`: the proof
+orders the four named centers by height and applies the checked ordered
+reduction.
+-/
+theorem no_four_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (hcompact : CenterAreaCompactBranch)
+    {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < 1 / w + Real.sqrt (1 - w ^ 2))
+    {A B C D : Point} {cA sA cB sB cC sC cD sD : ℝ}
+    (hA : A ∈ RectangleScore.rectangle w h)
+    (hB : B ∈ RectangleScore.rectangle w h)
+    (hC : C ∈ RectangleScore.rectangle w h)
+    (hD : D ∈ RectangleScore.rectangle w h)
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hcircleD : cD ^ 2 + sD ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hAD : Disjoint (openUnitSquare A cA sA) (openUnitSquare D cD sD))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC))
+    (hBD : Disjoint (openUnitSquare B cB sB) (openUnitSquare D cD sD))
+    (hCD : Disjoint (openUnitSquare C cC sC) (openUnitSquare D cD sD)) :
+    False := by
+  have ordered
+      {P₀ P₁ P₂ P₃ : Point} {c₀ s₀ c₁ s₁ c₂ s₂ c₃ s₃ : ℝ}
+      (hP₀ : P₀ ∈ RectangleScore.rectangle w h)
+      (hP₁ : P₁ ∈ RectangleScore.rectangle w h)
+      (hP₂ : P₂ ∈ RectangleScore.rectangle w h)
+      (hP₃ : P₃ ∈ RectangleScore.rectangle w h)
+      (hcircle₀ : c₀ ^ 2 + s₀ ^ 2 = 1)
+      (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+      (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+      (hcircle₃ : c₃ ^ 2 + s₃ ^ 2 = 1)
+      (h01_order : P₀.2 ≤ P₁.2) (h12_order : P₁.2 ≤ P₂.2)
+      (h23_order : P₂.2 ≤ P₃.2)
+      (h01 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₁ c₁ s₁))
+      (h02 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₂ c₂ s₂))
+      (h12 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₂ c₂ s₂))
+      (h23 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₃ c₃ s₃)) :
+      False :=
+    no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
+      hcompact hw hw1 hh hP₀ hP₁ hP₂ hP₃ hcircle₀ hcircle₁ hcircle₂ hcircle₃
+      h01_order h12_order h23_order h01 h02 h12 h23
+  have insert_sorted
+      {P₀ P₁ P₂ P₃ : Point} {c₀ s₀ c₁ s₁ c₂ s₂ c₃ s₃ : ℝ}
+      (hP₀ : P₀ ∈ RectangleScore.rectangle w h)
+      (hP₁ : P₁ ∈ RectangleScore.rectangle w h)
+      (hP₂ : P₂ ∈ RectangleScore.rectangle w h)
+      (hP₃ : P₃ ∈ RectangleScore.rectangle w h)
+      (hcircle₀ : c₀ ^ 2 + s₀ ^ 2 = 1)
+      (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+      (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+      (hcircle₃ : c₃ ^ 2 + s₃ ^ 2 = 1)
+      (h01 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₁ c₁ s₁))
+      (h02 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₂ c₂ s₂))
+      (h03 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₃ c₃ s₃))
+      (h12 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₂ c₂ s₂))
+      (h13 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₃ c₃ s₃))
+      (h23 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₃ c₃ s₃))
+      (h01_order : P₀.2 ≤ P₁.2) (h12_order : P₁.2 ≤ P₂.2) :
+      False := by
+    by_cases h23_order : P₂.2 ≤ P₃.2
+    · exact ordered hP₀ hP₁ hP₂ hP₃ hcircle₀ hcircle₁ hcircle₂ hcircle₃
+        h01_order h12_order h23_order h01 h02 h12 h23
+    · have h32_order : P₃.2 ≤ P₂.2 := le_of_not_ge h23_order
+      by_cases h13_order : P₁.2 ≤ P₃.2
+      · exact ordered hP₀ hP₁ hP₃ hP₂ hcircle₀ hcircle₁ hcircle₃ hcircle₂
+          h01_order h13_order h32_order h01 h03 h13 h23.symm
+      · have h31_order : P₃.2 ≤ P₁.2 := le_of_not_ge h13_order
+        by_cases h03_order : P₀.2 ≤ P₃.2
+        · exact ordered hP₀ hP₃ hP₁ hP₂ hcircle₀ hcircle₃ hcircle₁ hcircle₂
+            h03_order h31_order h12_order h03 h01 h13.symm h12
+        · have h30_order : P₃.2 ≤ P₀.2 := le_of_not_ge h03_order
+          exact ordered hP₃ hP₀ hP₁ hP₂ hcircle₃ hcircle₀ hcircle₁ hcircle₂
+            h30_order h01_order h12_order h03.symm h13.symm h01 h12
+  by_cases hAB_order : A.2 ≤ B.2
+  · by_cases hBC_order : B.2 ≤ C.2
+    · exact insert_sorted hA hB hC hD hcircleA hcircleB hcircleC hcircleD
+        hAB hAC hAD hBC hBD hCD hAB_order hBC_order
+    · have hCB_order : C.2 ≤ B.2 := le_of_not_ge hBC_order
+      by_cases hAC_order : A.2 ≤ C.2
+      · exact insert_sorted hA hC hB hD hcircleA hcircleC hcircleB hcircleD
+          hAC hAB hAD hBC.symm hCD hBD hAC_order hCB_order
+      · have hCA_order : C.2 ≤ A.2 := le_of_not_ge hAC_order
+        exact insert_sorted hC hA hB hD hcircleC hcircleA hcircleB hcircleD
+          hAC.symm hBC.symm hCD hAB hAD hBD hCA_order hAB_order
+  · have hBA_order : B.2 ≤ A.2 := le_of_not_ge hAB_order
+    by_cases hAC_order : A.2 ≤ C.2
+    · exact insert_sorted hB hA hC hD hcircleB hcircleA hcircleC hcircleD
+        hAB.symm hBC hBD hAC hAD hCD hBA_order hAC_order
+    · have hCA_order : C.2 ≤ A.2 := le_of_not_ge hAC_order
+      by_cases hBC_order : B.2 ≤ C.2
+      · exact insert_sorted hB hC hA hD hcircleB hcircleC hcircleA hcircleD
+          hBC hAB.symm hBD hAC.symm hCD hAD hBC_order hCA_order
+      · have hCB_order : C.2 ≤ B.2 := le_of_not_ge hBC_order
+        exact insert_sorted hC hB hA hD hcircleC hcircleB hcircleA hcircleD
+          hBC.symm hAC.symm hCD hAB.symm hBD hAD hCB_order hBA_order
+
+/--
+Finite bookkeeping wrapper for four-point obstructions.
+
+If every quadruple of distinct indices is impossible, then the finite family
+has cardinality at most three.
+-/
+private lemma card_le_three_of_no_four_distinct
+    {ι : Type*} [Fintype ι]
+    (hno :
+      ∀ i j k l : ι,
+        i ≠ j → i ≠ k → i ≠ l → j ≠ k → j ≠ l → k ≠ l → False) :
+    Fintype.card ι ≤ 3 := by
+  classical
+  by_contra hnot
+  have hfour : 4 ≤ Fintype.card ι := by omega
+  obtain ⟨t, _ht_subset, ht_card⟩ :=
+    Finset.exists_subset_card_eq (s := (Finset.univ : Finset ι)) hfour
+  obtain ⟨i, j, k, l, hij, hik, hil, hjk, hjl, hkl, _ht_eq⟩ :=
+    Finset.card_eq_four.mp ht_card
+  exact hno i j k l hij hik hil hjk hjl hkl
+
+/--
+Finite-cardinality upper-bound reduction for
+Corollary `cor:exact-four-square-sheared-threshold`.
+
+Under the wide-strip threshold and the compact center-area input, a finite
+pairwise-disjoint family of rotated unit-square interiors with centers in the
+`w × h` rectangle has at most three members.
+-/
+theorem card_le_three_of_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (hcompact : CenterAreaCompactBranch)
+    {ι : Type*} [Fintype ι] {w h : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < 1 / w + Real.sqrt (1 - w ^ 2))
+    (center : ι → Point) (cos sin : ι → ℝ)
+    (hcenter : ∀ i, center i ∈ RectangleScore.rectangle w h)
+    (hcircle : ∀ i, (cos i) ^ 2 + (sin i) ^ 2 = 1)
+    (hdisj :
+      Pairwise
+        (fun i j =>
+          Disjoint (openUnitSquare (center i) (cos i) (sin i))
+            (openUnitSquare (center j) (cos j) (sin j)))) :
+    Fintype.card ι ≤ 3 := by
+  exact card_le_three_of_no_four_distinct (fun i j k l hij hik hil hjk hjl hkl =>
+    no_four_openUnitSquare_centers_in_wide_strip_of_centerArea
+      hcompact hw hw1 hh
+      (hcenter i) (hcenter j) (hcenter k) (hcenter l)
+      (hcircle i) (hcircle j) (hcircle k) (hcircle l)
+      (hdisj hij) (hdisj hik) (hdisj hil)
+      (hdisj hjk) (hdisj hjl) (hdisj hkl))
+
+/--
 Squared center distance in local coordinates for a common displayed
 orientation.
 -/
@@ -15357,6 +15512,57 @@ theorem no_four_ordered_openUnitSquare_centers_in_wide_strip_of_axisAlignedCentr
     (centerAreaCompactBranch_of_axisAlignedCentralCompactBranch haxis)
     hw hw1 hh hP₀ hP₁ hP₂ hP₃ hcircle₀ hcircle₁ hcircle₂ hcircle₃
     h01_order h12_order h23_order h01 h02 h12 h23
+
+/--
+Normalized-input arbitrary four-center upper-bound reduction for
+Corollary `cor:exact-four-square-sheared-threshold`.
+-/
+theorem no_four_openUnitSquare_centers_in_wide_strip_of_axisAlignedCentral
+    (haxis : AxisAlignedCentralCompactBranch)
+    {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < 1 / w + Real.sqrt (1 - w ^ 2))
+    {A B C D : Point} {cA sA cB sB cC sC cD sD : ℝ}
+    (hA : A ∈ RectangleScore.rectangle w h)
+    (hB : B ∈ RectangleScore.rectangle w h)
+    (hC : C ∈ RectangleScore.rectangle w h)
+    (hD : D ∈ RectangleScore.rectangle w h)
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hcircleD : cD ^ 2 + sD ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hAD : Disjoint (openUnitSquare A cA sA) (openUnitSquare D cD sD))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC))
+    (hBD : Disjoint (openUnitSquare B cB sB) (openUnitSquare D cD sD))
+    (hCD : Disjoint (openUnitSquare C cC sC) (openUnitSquare D cD sD)) :
+    False :=
+  no_four_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (centerAreaCompactBranch_of_axisAlignedCentralCompactBranch haxis)
+    hw hw1 hh hA hB hC hD hcircleA hcircleB hcircleC hcircleD
+    hAB hAC hAD hBC hBD hCD
+
+/--
+Normalized-input finite-cardinality upper-bound reduction for
+Corollary `cor:exact-four-square-sheared-threshold`.
+-/
+theorem card_le_three_of_openUnitSquare_centers_in_wide_strip_of_axisAlignedCentral
+    (haxis : AxisAlignedCentralCompactBranch)
+    {ι : Type*} [Fintype ι] {w h : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < 1 / w + Real.sqrt (1 - w ^ 2))
+    (center : ι → Point) (cos sin : ι → ℝ)
+    (hcenter : ∀ i, center i ∈ RectangleScore.rectangle w h)
+    (hcircle : ∀ i, (cos i) ^ 2 + (sin i) ^ 2 = 1)
+    (hdisj :
+      Pairwise
+        (fun i j =>
+          Disjoint (openUnitSquare (center i) (cos i) (sin i))
+            (openUnitSquare (center j) (cos j) (sin j)))) :
+    Fintype.card ι ≤ 3 :=
+  card_le_three_of_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (centerAreaCompactBranch_of_axisAlignedCentralCompactBranch haxis)
+    hw hw1 hh center cos sin hcenter hcircle hdisj
 
 /--
 Concrete guardrail for the normalized central-square compact branch.

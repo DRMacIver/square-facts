@@ -674,6 +674,10 @@ SquareFacts.ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_cen
 SquareFacts.ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_axisAlignedCentral
 SquareFacts.ElementaryObstructions.no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.ElementaryObstructions.no_four_ordered_openUnitSquare_centers_in_wide_strip_of_axisAlignedCentral
+SquareFacts.ElementaryObstructions.no_four_openUnitSquare_centers_in_wide_strip_of_centerArea
+SquareFacts.ElementaryObstructions.card_le_three_of_openUnitSquare_centers_in_wide_strip_of_centerArea
+SquareFacts.ElementaryObstructions.no_four_openUnitSquare_centers_in_wide_strip_of_axisAlignedCentral
+SquareFacts.ElementaryObstructions.card_le_three_of_openUnitSquare_centers_in_wide_strip_of_axisAlignedCentral
 SquareFacts.ElementaryObstructions.sameOrientation_local_sqDistance
 SquareFacts.ElementaryObstructions.sameOrientation_local_det_origin
 SquareFacts.ElementaryObstructions.sameOrientation_local_origin_dot
@@ -787,12 +791,10 @@ reuse.
    simplification, including scalar height-numerator bounds, translated
    coordinate formulas, the width-side interval bound, conditional
    endpoint-controlled rectangle containment, and the corresponding unsheared
-   endpoint-controlled construction theorem.  Apart from the checked
-   inscribed-disk/center-line chord support lemmas, normalized short/offset
-   vertical chord packages, arbitrary-orientation endpoint chord bounds, and the
-   arbitrary three-center offset chord obstruction, and its finite-cardinality
-   wrapper, the exact four-square and wide sheared-strip band
-   geometric/counting corollaries, the rational-offset unconditional/general
+   endpoint-controlled construction theorem.  The exact four-square upper
+   finite-cardinality wrapper is now checked as well.  Apart from these checked
+   chord, offset-chord, and four-square upper pieces, the wide sheared-strip
+   band geometric/counting corollaries, the rational-offset unconditional/general
    height/full bounding-box span calculation, and the arbitrary-orientation
    compact branch of the quoted center-area lemma remain TeX-only.  Lean now
    reduces that compact branch to the normalized case with the chosen central

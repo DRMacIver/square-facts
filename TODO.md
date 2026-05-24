@@ -953,6 +953,16 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.no_four_ordered_openUnitSquare_centers_in_wide_strip_of_axisAlignedCentral`:
   checked the same ordered-center upper-bound reduction conditional on the
   normalized central-square compact branch.
+- `SquareFacts.ElementaryObstructions.no_four_openUnitSquare_centers_in_wide_strip_of_centerArea`
+  and
+  `SquareFacts.ElementaryObstructions.no_four_openUnitSquare_centers_in_wide_strip_of_axisAlignedCentral`:
+  remove the ordered-center input from the exact four-square upper reduction by
+  sorting the four named centers by height.
+- `SquareFacts.ElementaryObstructions.card_le_three_of_openUnitSquare_centers_in_wide_strip_of_centerArea`
+  and
+  `SquareFacts.ElementaryObstructions.card_le_three_of_openUnitSquare_centers_in_wide_strip_of_axisAlignedCentral`:
+  wrap the arbitrary four-center contradiction into the finite cardinality
+  statement for Corollary `cor:exact-four-square-sheared-threshold`.
 - `SquareFacts.WideStrip.no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`
   and `SquareFacts.WideStrip.no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`:
   checked Nat-indexed odd/even ordered-center bridge cases for
