@@ -2871,6 +2871,64 @@ theorem fourSquareShearedGrid_openUnitSquares_construction
     exact rectangle_mem_of_le hW hH (by simpa using hmem i)
   · simp
 
+/--
+Formal version of Corollary `prop:six-square-sheared-grid`.
+
+For `0 < h ≤ 2`, the `3 × 2` rectangular sheared grid fits in any rectangle
+whose other side is at least `2 / h + sqrt (4 - h ^ 2)`.
+-/
+theorem sixSquareShearedGrid_openUnitSquares_construction
+    {a h : ℝ} (hh0 : 0 < h) (hh2 : h ≤ 2)
+    (ha : 2 / h + Real.sqrt (4 - h ^ 2) ≤ a) :
+    let s : ℝ := h / 2
+    let gamma : ℝ := Real.sqrt (1 - s ^ 2)
+    (∀ i : Fin 3 × Fin 2,
+      rectangularShearedGridCenter 2 1 gamma s i ∈ RectangleScore.rectangle a h) ∧
+    gamma ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Fin 3 × Fin 2 =>
+        Disjoint
+          (openUnitSquare (rectangularShearedGridCenter 2 1 gamma s i) gamma s)
+          (openUnitSquare (rectangularShearedGridCenter 2 1 gamma s j) gamma s)) ∧
+    Fintype.card (Fin 3 × Fin 2) = 6 := by
+  intro s gamma
+  subst s
+  subst gamma
+  have hs0 : 0 < h / 2 := by positivity
+  have hs1 : h / 2 ≤ 1 := by nlinarith
+  have hsq_le_four : h ^ 2 ≤ 4 := by
+    have hmul : h * h ≤ h * 2 := mul_le_mul_of_nonneg_left hh2 (le_of_lt hh0)
+    nlinarith
+  have hrad : 0 ≤ 1 - (h / 2) ^ 2 := by nlinarith
+  have hrad4 : 0 ≤ 4 - h ^ 2 := by nlinarith
+  have hsqrt :
+      2 * Real.sqrt (1 - (h / 2) ^ 2) = Real.sqrt (4 - h ^ 2) := by
+    have hleft_nonneg : 0 ≤ 2 * Real.sqrt (1 - (h / 2) ^ 2) := by positivity
+    have hright_nonneg : 0 ≤ Real.sqrt (4 - h ^ 2) := by positivity
+    apply (sq_eq_sq₀ hleft_nonneg hright_nonneg).mp
+    rw [mul_pow, Real.sq_sqrt hrad, Real.sq_sqrt hrad4]
+    ring
+  have hinv : (1 : ℝ) / (h / 2) = 2 / h := by
+    field_simp [ne_of_gt hh0]
+  have hbase :=
+    rectangularShearedGrid_openUnitSquares_construction 2 1 (s := h / 2) hs0 hs1
+  rcases hbase with ⟨hmem, hunit, hdisj, _hcard⟩
+  refine ⟨?_, hunit, hdisj, ?_⟩
+  · intro i
+    have hW :
+        ((1 : ℕ) : ℝ) / (h / 2)
+            + ((2 : ℕ) : ℝ) * Real.sqrt (1 - (h / 2) ^ 2) ≤ a := by
+      calc
+        ((1 : ℕ) : ℝ) / (h / 2)
+              + ((2 : ℕ) : ℝ) * Real.sqrt (1 - (h / 2) ^ 2)
+            = 2 / h + Real.sqrt (4 - h ^ 2) := by
+              norm_num
+              exact hsqrt
+        _ ≤ a := ha
+    have hH : ((2 : ℕ) : ℝ) * (h / 2) ≤ h := by nlinarith
+    exact rectangle_mem_of_le hW hH (by simpa using hmem i)
+  · simp
+
 private lemma twoColumnOddChain_left_left_disjoint
     {w s : ℝ} {r : ℕ} (hw0 : 0 < w)
     {k l : Fin (r + 1)} (hkl : k ≠ l) :

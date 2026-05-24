@@ -39,8 +39,8 @@ checked as an explicit three-square configuration.  In
 three-center seed, alternating `45`-degree chain, alternating-axis zigzag
 certificate, layered square-axis row certificate, the seven-square layered-row
 corollary, small `45`-degree layered-square table, rectangular sheared grid,
-four-square sheared-grid corollary, and full two-column odd-chain construction
-are also checked.
+four- and six-square sheared-grid corollaries, and full two-column odd-chain
+construction are also checked.
 
 ## Checked Ingredients
 
@@ -237,6 +237,10 @@ are also checked.
   checked Corollary `prop:four-square-sheared-grid` as the `2 x 2`
   rectangular sheared-grid specialization, including enlargement to any
   rectangle whose other side is at least `1/h + sqrt(1 - h^2)`.
+- `SquareFacts.LatticeConstructions.sixSquareShearedGrid_openUnitSquares_construction`:
+  checked Corollary `prop:six-square-sheared-grid` as the `3 x 2`
+  rectangular sheared-grid specialization, including the algebraic conversion
+  from the `s = h/2` grid width to `2/h + sqrt(4 - h^2)`.
 - `SquareFacts.LatticeConstructions.twoColumnOddChain_openUnitSquares_construction`:
   checked Proposition `prop:two-column-odd-chain`, with centers indexed by
   the sum type `Fin (r + 1)` / `Fin r`, membership in the `w x h` center
@@ -264,10 +268,11 @@ are also checked.
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree
    layered-square table, displayed rational-offset layered-row finite examples,
-   rectangular sheared grid, four-square sheared-grid lower corollary, and
-   general two-column odd-chain construction are now checked.  The exact
-   sheared-strip band corollaries and the general parameterized rational-offset
-   count/span statement remain natural next construction targets.
+   rectangular sheared grid, four- and six-square sheared-grid lower
+   corollaries, and general two-column odd-chain construction are now checked.
+   The exact sheared-strip band corollaries and the general parameterized
+   rational-offset count/span statement remain natural next construction
+   targets.
 
 ## Computational Atlas Tasks
 
