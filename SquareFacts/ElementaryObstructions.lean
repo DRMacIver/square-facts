@@ -5990,6 +5990,71 @@ theorem no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
     linarith
   linarith
 
+/--
+For two open unit squares with the same orientation, disjointness is equivalent
+to separation by at least one unit in one of their common local coordinates.
+
+This is the midpoint half of that equivalence: if both local center-coordinate
+differences were strictly smaller than `1`, the midpoint of the two centers
+would lie in both open squares.
+-/
+lemma sameOrientation_openUnitSquare_disjoint_coordinate_sep
+    {p q : Point} {c s : ℝ}
+    (hdisj : Disjoint (openUnitSquare p c s) (openUnitSquare q c s)) :
+    1 ≤ |(q.1 - p.1) * c + (q.2 - p.2) * s| ∨
+      1 ≤ |-(q.1 - p.1) * s + (q.2 - p.2) * c| := by
+  by_contra hnot
+  have hxlt : |(q.1 - p.1) * c + (q.2 - p.2) * s| < 1 := by
+    exact lt_of_not_ge (fun hx => hnot (Or.inl hx))
+  have hylt : |-(q.1 - p.1) * s + (q.2 - p.2) * c| < 1 := by
+    exact lt_of_not_ge (fun hy => hnot (Or.inr hy))
+  let m : Point := ((p.1 + q.1) / 2, (p.2 + q.2) / 2)
+  have hylt' : |(p.1 - q.1) * s + (q.2 - p.2) * c| < 1 := by
+    have hrewrite :
+        (p.1 - q.1) * s + (q.2 - p.2) * c =
+          -(q.1 - p.1) * s + (q.2 - p.2) * c := by
+      ring
+    rwa [hrewrite]
+  have hm_p : m ∈ openUnitSquare p c s := by
+    unfold openUnitSquare
+    constructor
+    · have hcoord :
+          (m.1 - p.1) * c + (m.2 - p.2) * s =
+            ((q.1 - p.1) * c + (q.2 - p.2) * s) / 2 := by
+        dsimp [m]
+        ring
+      rw [hcoord, abs_div]
+      norm_num
+      nlinarith [hylt']
+    · have hcoord :
+          -(m.1 - p.1) * s + (m.2 - p.2) * c =
+            (-(q.1 - p.1) * s + (q.2 - p.2) * c) / 2 := by
+        dsimp [m]
+        ring
+      rw [hcoord, abs_div]
+      norm_num
+      nlinarith
+  have hm_q : m ∈ openUnitSquare q c s := by
+    unfold openUnitSquare
+    constructor
+    · have hcoord :
+          (m.1 - q.1) * c + (m.2 - q.2) * s =
+            -(((q.1 - p.1) * c + (q.2 - p.2) * s) / 2) := by
+        dsimp [m]
+        ring
+      rw [hcoord, abs_neg, abs_div]
+      norm_num
+      nlinarith [hylt']
+    · have hcoord :
+          -(m.1 - q.1) * s + (m.2 - q.2) * c =
+            -((-(q.1 - p.1) * s + (q.2 - p.2) * c) / 2) := by
+        dsimp [m]
+        ring
+      rw [hcoord, abs_neg, abs_div]
+      norm_num
+      nlinarith
+  exact (Set.disjoint_left.mp hdisj hm_p hm_q)
+
 private lemma disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
     {p q : Point} {c s : ℝ}
     (hsep : 1 ≤ |(q.1 - p.1) * c + (q.2 - p.2) * s|) :

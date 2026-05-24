@@ -198,6 +198,11 @@ used for the even wide-strip lower thresholds.
   checks a concrete right/upper adjacent-side configuration showing that the
   coordinate gap is false as a direct consequence of arbitrary rotated
   adjacent-side disjointness.
+- `SquareFacts.ElementaryObstructions.sameOrientation_openUnitSquare_disjoint_coordinate_sep`:
+  checks the common-orientation contact primitive: two disjoint open squares
+  with the same side directions are separated by at least one unit in one of
+  their shared local coordinates.  This is one reusable piece of the remaining
+  compact contact analysis.
 - `SquareFacts.ElementaryObstructions.axisAligned_openUnitSquare_disjoint_coordinate_sep`,
   `SquareFacts.ElementaryObstructions.axisAlignedCorner_gap_of_disjoint_outside`,
   and
