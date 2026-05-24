@@ -251,6 +251,11 @@ checked as a finite common-orientation certificate.
   four corners and rectangle center, common side direction
   `(1/a, sqrt(1 - (1/a)^2))`, rectangle containment, pairwise disjointness,
   and cardinality `5`.
+- `SquareFacts.LatticeConstructions.tiledCornerCenter_openUnitSquares_construction`:
+  checked Proposition `prop:tiled-corner-center`, with grid-vertex and
+  cell-center indices for an `m x n` tiling, common side direction
+  `(1/A, sqrt(1 - (1/A)^2))` for `A = a/m`, rectangle containment, pairwise
+  disjointness, and cardinality `(m + 1) * (n + 1) + m * n`.
 - `SquareFacts.Sharpness`: integer-grid sharpness construction.
 
 ## Follow-Up Tasks
@@ -275,11 +280,11 @@ checked as a finite common-orientation certificate.
    certificate, the seven-square layered-row corollary, small `45`-degree
    layered-square table, displayed rational-offset layered-row finite examples,
    rectangular sheared grid, four- and six-square sheared-grid lower
-   corollaries, general two-column odd-chain construction, and five-square
-   corner-centre construction are now checked.  The exact sheared-strip band
-   corollaries, tiled corner-centre construction, and general parameterized
-   rational-offset count/span statement remain natural next construction
-   targets.
+   corollaries, general two-column odd-chain construction, five-square
+   corner-centre construction, and tiled corner-centre construction are now
+   checked.  The exact sheared-strip band corollaries and general
+   parameterized rational-offset count/span statement remain natural next
+   construction targets.
 
 ## Computational Atlas Tasks
 

@@ -3354,6 +3354,623 @@ theorem cornerCenterFive_openUnitSquares_construction
     · exact False.elim (hij rfl)
   exact ⟨cornerCenterFiveCenter_mem_rectangle ha_nonneg hb_nonneg, hcircle, hpair, by simp⟩
 
+/--
+Centers for Proposition `prop:tiled-corner-center`: all grid vertices together
+with all cell centers of an `m × n` rectangular tiling whose tile dimensions are
+`A × B`.
+-/
+noncomputable def tiledCornerCenterCenter (m n : ℕ) (A B : ℝ) :
+    (Fin (m + 1) × Fin (n + 1)) ⊕ (Fin m × Fin n) → Point
+  | Sum.inl p => ((p.1.val : ℝ) * A, (p.2.val : ℝ) * B)
+  | Sum.inr p => (((p.1.val : ℝ) + 1 / 2) * A, ((p.2.val : ℝ) + 1 / 2) * B)
+
+private lemma one_le_abs_mul_of_one_le_abs_of_one_le
+    {x y : ℝ} (hx : 1 ≤ |x|) (hy : 1 ≤ y) :
+    1 ≤ |x * y| := by
+  have hy0 : 0 ≤ y := by linarith
+  rw [abs_mul, abs_of_nonneg hy0]
+  calc
+    1 = (1 : ℝ) * 1 := by norm_num
+    _ ≤ |x| * y := mul_le_mul hx hy (by norm_num) (abs_nonneg x)
+
+private lemma one_le_natCast_sub_natCast_of_lt {m n : ℕ} (h : m < n) :
+    (1 : ℝ) ≤ (n : ℝ) - (m : ℝ) := by
+  have hsucc : m + 1 ≤ n := Nat.succ_le_iff.mpr h
+  have hsuccR : (m : ℝ) + 1 ≤ (n : ℝ) := by
+    exact_mod_cast hsucc
+  linarith
+
+private lemma tiledCornerCenter_lattice_step_disjoint
+    {A B c s : ℝ}
+    (hAc : A * c = 1) (hBs : 1 ≤ B * s)
+    (hAs_nonneg : 0 ≤ A * s) (hBc_nonneg : 0 ≤ B * c)
+    (hdiag : 2 ≤ A * s + B * c)
+    {r₁ r₂ t₁ t₂ : ℕ} (hne : r₁ ≠ r₂ ∨ t₁ ≠ t₂) :
+    Disjoint
+      (openUnitSquare (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point) c s)
+      (openUnitSquare (((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point) c s) := by
+  by_cases hr : r₁ = r₂
+  · have ht : t₁ ≠ t₂ := by
+      rcases hne with hr_ne | ht_ne
+      · exact False.elim (hr_ne hr)
+      · exact ht_ne
+    apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hproj :
+        ((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).1 -
+              (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * c
+          + ((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).2 -
+              (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * s
+          = ((t₂ : ℝ) - (t₁ : ℝ)) * (B * s) := by
+      subst r₂
+      ring
+    rw [hproj]
+    exact one_le_abs_mul_of_one_le_abs_of_one_le
+      (one_le_abs_natCast_sub_natCast_of_ne (by intro h; exact ht h.symm)) hBs
+  · by_cases ht : t₁ = t₂
+    · apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+      have hproj :
+          ((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).1 -
+                (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * c
+            + ((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).2 -
+                (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * s
+            = (r₂ : ℝ) - (r₁ : ℝ) := by
+        subst t₂
+        calc
+          ((((r₂ : ℝ) * A, (t₁ : ℝ) * B) : Point).1 -
+                (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * c
+            + ((((r₂ : ℝ) * A, (t₁ : ℝ) * B) : Point).2 -
+                (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * s
+              = ((r₂ : ℝ) - (r₁ : ℝ)) * (A * c) := by ring
+          _ = (r₂ : ℝ) - (r₁ : ℝ) := by rw [hAc, mul_one]
+      rw [hproj]
+      exact one_le_abs_natCast_sub_natCast_of_ne (by intro h; exact hr h.symm)
+    · rcases lt_or_gt_of_ne hr with hr_lt | hr_gt
+      · rcases lt_or_gt_of_ne ht with ht_lt | ht_gt
+        · apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+          have hproj :
+              ((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).1 -
+                    (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * c
+                + ((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).2 -
+                    (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * s
+                = ((r₂ : ℝ) - (r₁ : ℝ)) + ((t₂ : ℝ) - (t₁ : ℝ)) * (B * s) := by
+            calc
+              ((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).1 -
+                    (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * c
+                + ((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).2 -
+                    (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * s
+                  = ((r₂ : ℝ) - (r₁ : ℝ)) * (A * c)
+                      + ((t₂ : ℝ) - (t₁ : ℝ)) * (B * s) := by ring
+              _ = ((r₂ : ℝ) - (r₁ : ℝ))
+                    + ((t₂ : ℝ) - (t₁ : ℝ)) * (B * s) := by rw [hAc, mul_one]
+          rw [hproj]
+          have hdr : 1 ≤ (r₂ : ℝ) - (r₁ : ℝ) :=
+            one_le_natCast_sub_natCast_of_lt hr_lt
+          have hdt_nonneg : 0 ≤ (t₂ : ℝ) - (t₁ : ℝ) := by
+            exact sub_nonneg.mpr (by exact_mod_cast Nat.le_of_lt ht_lt)
+          exact le_trans (by nlinarith : (1 : ℝ) ≤
+            ((r₂ : ℝ) - (r₁ : ℝ)) + ((t₂ : ℝ) - (t₁ : ℝ)) * (B * s))
+            (le_abs_self _)
+        · apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+          have hproj :
+              -((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).1 -
+                    (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * s
+                + ((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).2 -
+                    (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * c
+                = -(((r₂ : ℝ) - (r₁ : ℝ)) * (A * s))
+                    + ((t₂ : ℝ) - (t₁ : ℝ)) * (B * c) := by
+            ring
+          rw [hproj]
+          have hdr : 1 ≤ (r₂ : ℝ) - (r₁ : ℝ) :=
+            one_le_natCast_sub_natCast_of_lt hr_lt
+          have hdt : 1 ≤ (t₁ : ℝ) - (t₂ : ℝ) :=
+            one_le_natCast_sub_natCast_of_lt ht_gt
+          have hAs_le : A * s ≤ ((r₂ : ℝ) - (r₁ : ℝ)) * (A * s) :=
+            by simpa [one_mul] using mul_le_mul_of_nonneg_right hdr hAs_nonneg
+          have hBc_le : B * c ≤ ((t₁ : ℝ) - (t₂ : ℝ)) * (B * c) :=
+            by simpa [one_mul] using mul_le_mul_of_nonneg_right hdt hBc_nonneg
+          have hnonpos :
+              -(((r₂ : ℝ) - (r₁ : ℝ)) * (A * s))
+                  + ((t₂ : ℝ) - (t₁ : ℝ)) * (B * c) ≤ 0 := by
+            nlinarith
+          rw [abs_of_nonpos hnonpos]
+          nlinarith
+      · rcases lt_or_gt_of_ne ht with ht_lt | ht_gt
+        · apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+          have hproj :
+              -((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).1 -
+                    (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * s
+                + ((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).2 -
+                    (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * c
+                = -(((r₂ : ℝ) - (r₁ : ℝ)) * (A * s))
+                    + ((t₂ : ℝ) - (t₁ : ℝ)) * (B * c) := by
+            ring
+          rw [hproj]
+          have hdr : 1 ≤ (r₁ : ℝ) - (r₂ : ℝ) :=
+            one_le_natCast_sub_natCast_of_lt hr_gt
+          have hdt : 1 ≤ (t₂ : ℝ) - (t₁ : ℝ) :=
+            one_le_natCast_sub_natCast_of_lt ht_lt
+          have hAs_le : A * s ≤ ((r₁ : ℝ) - (r₂ : ℝ)) * (A * s) :=
+            by simpa [one_mul] using mul_le_mul_of_nonneg_right hdr hAs_nonneg
+          have hBc_le : B * c ≤ ((t₂ : ℝ) - (t₁ : ℝ)) * (B * c) :=
+            by simpa [one_mul] using mul_le_mul_of_nonneg_right hdt hBc_nonneg
+          exact le_trans (by nlinarith : (1 : ℝ) ≤
+            -(((r₂ : ℝ) - (r₁ : ℝ)) * (A * s))
+                + ((t₂ : ℝ) - (t₁ : ℝ)) * (B * c))
+            (le_abs_self _)
+        · apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+          have hproj :
+              ((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).1 -
+                    (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * c
+                + ((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).2 -
+                    (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * s
+                = ((r₂ : ℝ) - (r₁ : ℝ)) + ((t₂ : ℝ) - (t₁ : ℝ)) * (B * s) := by
+            calc
+              ((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).1 -
+                    (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * c
+                + ((((r₂ : ℝ) * A, (t₂ : ℝ) * B) : Point).2 -
+                    (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * s
+                  = ((r₂ : ℝ) - (r₁ : ℝ)) * (A * c)
+                      + ((t₂ : ℝ) - (t₁ : ℝ)) * (B * s) := by ring
+              _ = ((r₂ : ℝ) - (r₁ : ℝ))
+                    + ((t₂ : ℝ) - (t₁ : ℝ)) * (B * s) := by rw [hAc, mul_one]
+          rw [hproj]
+          have hdr : 1 ≤ (r₁ : ℝ) - (r₂ : ℝ) :=
+            one_le_natCast_sub_natCast_of_lt hr_gt
+          have hdt : 1 ≤ (t₁ : ℝ) - (t₂ : ℝ) :=
+            one_le_natCast_sub_natCast_of_lt ht_gt
+          have hterm_le : ((t₂ : ℝ) - (t₁ : ℝ)) * (B * s) ≤ -1 := by
+            nlinarith [mul_le_mul_of_nonneg_right hdt (by linarith : 0 ≤ B * s)]
+          have hnonpos :
+              ((r₂ : ℝ) - (r₁ : ℝ)) + ((t₂ : ℝ) - (t₁ : ℝ)) * (B * s) ≤ 0 := by
+            nlinarith
+          rw [abs_of_nonpos hnonpos]
+          nlinarith
+
+private lemma disjoint_openUnitSquare_translate
+    {p q : Point} {c s dx dy : ℝ}
+    (h : Disjoint (openUnitSquare p c s) (openUnitSquare q c s)) :
+    Disjoint
+      (openUnitSquare ((p.1 + dx, p.2 + dy) : Point) c s)
+      (openUnitSquare ((q.1 + dx, q.2 + dy) : Point) c s) := by
+  rw [Set.disjoint_left] at h ⊢
+  intro z hz_p hz_q
+  let z' : Point := (z.1 - dx, z.2 - dy)
+  have hz_p' : z' ∈ openUnitSquare p c s := by
+    rcases (by simpa [openUnitSquare] using hz_p) with ⟨hx, hy⟩
+    constructor
+    · have hcalc :
+          (z'.1 - p.1) * c + (z'.2 - p.2) * s =
+            (z.1 - (p.1 + dx)) * c + (z.2 - (p.2 + dy)) * s := by
+        dsimp [z']
+        ring
+      rw [hcalc]
+      simpa [one_div] using hx
+    · have hcalc :
+          -(z'.1 - p.1) * s + (z'.2 - p.2) * c =
+            (p.1 + dx - z.1) * s + (z.2 - (p.2 + dy)) * c := by
+        dsimp [z']
+        ring
+      rw [hcalc]
+      simpa [one_div] using hy
+  have hz_q' : z' ∈ openUnitSquare q c s := by
+    rcases (by simpa [openUnitSquare] using hz_q) with ⟨hx, hy⟩
+    constructor
+    · have hcalc :
+          (z'.1 - q.1) * c + (z'.2 - q.2) * s =
+            (z.1 - (q.1 + dx)) * c + (z.2 - (q.2 + dy)) * s := by
+        dsimp [z']
+        ring
+      rw [hcalc]
+      simpa [one_div] using hx
+    · have hcalc :
+          -(z'.1 - q.1) * s + (z'.2 - q.2) * c =
+            (q.1 + dx - z.1) * s + (z.2 - (q.2 + dy)) * c := by
+        dsimp [z']
+        ring
+      rw [hcalc]
+      simpa [one_div] using hy
+  exact h hz_p' hz_q'
+
+private lemma half_le_natCast_add_half_sub_natCast_of_le
+    {m n : ℕ} (h : m ≤ n) :
+    (1 / 2 : ℝ) ≤ (n : ℝ) + 1 / 2 - (m : ℝ) := by
+  have hR : (m : ℝ) ≤ (n : ℝ) := by
+    exact_mod_cast h
+  linarith
+
+private lemma natCast_add_half_sub_natCast_le_neg_half_of_lt
+    {m n : ℕ} (h : n < m) :
+    (n : ℝ) + 1 / 2 - (m : ℝ) ≤ -(1 / 2 : ℝ) := by
+  have hsucc : n + 1 ≤ m := Nat.succ_le_iff.mpr h
+  have hsuccR : (n : ℝ) + 1 ≤ (m : ℝ) := by
+    exact_mod_cast hsucc
+  linarith
+
+private lemma half_le_mul_of_half_le_of_one_le
+    {x y : ℝ} (hx : (1 / 2 : ℝ) ≤ x) (hy : 1 ≤ y) :
+    (1 / 2 : ℝ) ≤ x * y := by
+  have hx0 : 0 ≤ x := by linarith
+  calc
+    (1 / 2 : ℝ) = (1 / 2 : ℝ) * 1 := by ring
+    _ ≤ x * y := mul_le_mul hx hy (by norm_num) hx0
+
+private lemma tiledCornerCenter_vertex_cell_disjoint
+    {A B c s : ℝ}
+    (hAc : A * c = 1) (hBs : 1 ≤ B * s)
+    (hAs_nonneg : 0 ≤ A * s) (hBc_nonneg : 0 ≤ B * c)
+    (hdiag : 2 ≤ A * s + B * c)
+    (r₁ r₂ t₁ t₂ : ℕ) :
+    Disjoint
+      (openUnitSquare (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point) c s)
+      (openUnitSquare ((((r₂ : ℝ) + 1 / 2) * A,
+        ((t₂ : ℝ) + 1 / 2) * B) : Point) c s) := by
+  by_cases hr : r₁ ≤ r₂
+  · by_cases ht : t₁ ≤ t₂
+    · apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+      set dr : ℝ := (r₂ : ℝ) + 1 / 2 - (r₁ : ℝ)
+      set dt : ℝ := (t₂ : ℝ) + 1 / 2 - (t₁ : ℝ)
+      have hproj :
+          (((((r₂ : ℝ) + 1 / 2) * A,
+                ((t₂ : ℝ) + 1 / 2) * B) : Point).1 -
+              (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * c
+            + (((((r₂ : ℝ) + 1 / 2) * A,
+                ((t₂ : ℝ) + 1 / 2) * B) : Point).2 -
+              (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * s
+            = dr + dt * (B * s) := by
+        dsimp [dr, dt]
+        calc
+          (((((r₂ : ℝ) + 1 / 2) * A,
+                ((t₂ : ℝ) + 1 / 2) * B) : Point).1 -
+              (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * c
+            + (((((r₂ : ℝ) + 1 / 2) * A,
+                ((t₂ : ℝ) + 1 / 2) * B) : Point).2 -
+              (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * s
+              = ((r₂ : ℝ) + 1 / 2 - (r₁ : ℝ)) * (A * c)
+                  + ((t₂ : ℝ) + 1 / 2 - (t₁ : ℝ)) * (B * s) := by ring
+          _ = (r₂ : ℝ) + 1 / 2 - (r₁ : ℝ)
+                  + ((t₂ : ℝ) + 1 / 2 - (t₁ : ℝ)) * (B * s) := by
+                rw [hAc, mul_one]
+      rw [hproj]
+      have hdr : (1 / 2 : ℝ) ≤ dr := by
+        dsimp [dr]
+        exact half_le_natCast_add_half_sub_natCast_of_le hr
+      have hdt : (1 / 2 : ℝ) ≤ dt := by
+        dsimp [dt]
+        exact half_le_natCast_add_half_sub_natCast_of_le ht
+      have hdtprod : (1 / 2 : ℝ) ≤ dt * (B * s) :=
+        half_le_mul_of_half_le_of_one_le hdt hBs
+      exact le_trans (by nlinarith : (1 : ℝ) ≤ dr + dt * (B * s)) (le_abs_self _)
+    · have ht_gt : t₂ < t₁ := Nat.lt_of_not_ge ht
+      apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+      set dr : ℝ := (r₂ : ℝ) + 1 / 2 - (r₁ : ℝ)
+      set dt : ℝ := (t₂ : ℝ) + 1 / 2 - (t₁ : ℝ)
+      have hproj :
+          -(((((r₂ : ℝ) + 1 / 2) * A,
+                ((t₂ : ℝ) + 1 / 2) * B) : Point).1 -
+              (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * s
+            + (((((r₂ : ℝ) + 1 / 2) * A,
+                ((t₂ : ℝ) + 1 / 2) * B) : Point).2 -
+              (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * c
+            = -(dr * (A * s)) + dt * (B * c) := by
+        dsimp [dr, dt]
+        ring
+      rw [hproj]
+      have hdr : (1 / 2 : ℝ) ≤ dr := by
+        dsimp [dr]
+        exact half_le_natCast_add_half_sub_natCast_of_le hr
+      have hdt_neg : dt ≤ -(1 / 2 : ℝ) := by
+        dsimp [dt]
+        exact natCast_add_half_sub_natCast_le_neg_half_of_lt ht_gt
+      have hdt_abs : (1 / 2 : ℝ) ≤ -dt := by linarith
+      have hAs_le : (1 / 2 : ℝ) * (A * s) ≤ dr * (A * s) :=
+        mul_le_mul_of_nonneg_right hdr hAs_nonneg
+      have hBc_le : (1 / 2 : ℝ) * (B * c) ≤ (-dt) * (B * c) :=
+        mul_le_mul_of_nonneg_right hdt_abs hBc_nonneg
+      have hnonpos : -(dr * (A * s)) + dt * (B * c) ≤ 0 := by
+        nlinarith
+      rw [abs_of_nonpos hnonpos]
+      nlinarith
+  · have hr_gt : r₂ < r₁ := Nat.lt_of_not_ge hr
+    by_cases ht : t₁ ≤ t₂
+    · apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+      set dr : ℝ := (r₂ : ℝ) + 1 / 2 - (r₁ : ℝ)
+      set dt : ℝ := (t₂ : ℝ) + 1 / 2 - (t₁ : ℝ)
+      have hproj :
+          -(((((r₂ : ℝ) + 1 / 2) * A,
+                ((t₂ : ℝ) + 1 / 2) * B) : Point).1 -
+              (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * s
+            + (((((r₂ : ℝ) + 1 / 2) * A,
+                ((t₂ : ℝ) + 1 / 2) * B) : Point).2 -
+              (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * c
+            = -(dr * (A * s)) + dt * (B * c) := by
+        dsimp [dr, dt]
+        ring
+      rw [hproj]
+      have hdr_neg : dr ≤ -(1 / 2 : ℝ) := by
+        dsimp [dr]
+        exact natCast_add_half_sub_natCast_le_neg_half_of_lt hr_gt
+      have hdt : (1 / 2 : ℝ) ≤ dt := by
+        dsimp [dt]
+        exact half_le_natCast_add_half_sub_natCast_of_le ht
+      have hdr_abs : (1 / 2 : ℝ) ≤ -dr := by linarith
+      have hAs_le : (1 / 2 : ℝ) * (A * s) ≤ (-dr) * (A * s) :=
+        mul_le_mul_of_nonneg_right hdr_abs hAs_nonneg
+      have hBc_le : (1 / 2 : ℝ) * (B * c) ≤ dt * (B * c) :=
+        mul_le_mul_of_nonneg_right hdt hBc_nonneg
+      exact le_trans (by nlinarith : (1 : ℝ) ≤
+        -(dr * (A * s)) + dt * (B * c)) (le_abs_self _)
+    · have ht_gt : t₂ < t₁ := Nat.lt_of_not_ge ht
+      apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+      set dr : ℝ := (r₂ : ℝ) + 1 / 2 - (r₁ : ℝ)
+      set dt : ℝ := (t₂ : ℝ) + 1 / 2 - (t₁ : ℝ)
+      have hproj :
+          (((((r₂ : ℝ) + 1 / 2) * A,
+                ((t₂ : ℝ) + 1 / 2) * B) : Point).1 -
+              (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * c
+            + (((((r₂ : ℝ) + 1 / 2) * A,
+                ((t₂ : ℝ) + 1 / 2) * B) : Point).2 -
+              (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * s
+            = dr + dt * (B * s) := by
+        dsimp [dr, dt]
+        calc
+          (((((r₂ : ℝ) + 1 / 2) * A,
+                ((t₂ : ℝ) + 1 / 2) * B) : Point).1 -
+              (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).1) * c
+            + (((((r₂ : ℝ) + 1 / 2) * A,
+                ((t₂ : ℝ) + 1 / 2) * B) : Point).2 -
+              (((r₁ : ℝ) * A, (t₁ : ℝ) * B) : Point).2) * s
+              = ((r₂ : ℝ) + 1 / 2 - (r₁ : ℝ)) * (A * c)
+                  + ((t₂ : ℝ) + 1 / 2 - (t₁ : ℝ)) * (B * s) := by ring
+          _ = (r₂ : ℝ) + 1 / 2 - (r₁ : ℝ)
+                  + ((t₂ : ℝ) + 1 / 2 - (t₁ : ℝ)) * (B * s) := by
+                rw [hAc, mul_one]
+      rw [hproj]
+      have hdr_neg : dr ≤ -(1 / 2 : ℝ) := by
+        dsimp [dr]
+        exact natCast_add_half_sub_natCast_le_neg_half_of_lt hr_gt
+      have hdt_neg : dt ≤ -(1 / 2 : ℝ) := by
+        dsimp [dt]
+        exact natCast_add_half_sub_natCast_le_neg_half_of_lt ht_gt
+      have hdt_abs : (1 / 2 : ℝ) ≤ -dt := by linarith
+      have hdtprod : (1 / 2 : ℝ) ≤ (-dt) * (B * s) :=
+        half_le_mul_of_half_le_of_one_le hdt_abs hBs
+      have hnonpos : dr + dt * (B * s) ≤ 0 := by nlinarith
+      rw [abs_of_nonpos hnonpos]
+      nlinarith
+
+theorem tiledCornerCenterCenter_mem_rectangle
+    {a b A B : ℝ} {m n : ℕ}
+    (hA_nonneg : 0 ≤ A) (hB_nonneg : 0 ≤ B)
+    (hAm : (m : ℝ) * A = a) (hBn : (n : ℝ) * B = b) :
+    ∀ i : (Fin (m + 1) × Fin (n + 1)) ⊕ (Fin m × Fin n),
+      tiledCornerCenterCenter m n A B i ∈ RectangleScore.rectangle a b := by
+  intro i
+  cases i with
+  | inl p =>
+      rcases p with ⟨r, t⟩
+      have hr_le_nat : r.val ≤ m := Nat.lt_succ_iff.mp r.isLt
+      have ht_le_nat : t.val ≤ n := Nat.lt_succ_iff.mp t.isLt
+      have hr_le : (r.val : ℝ) ≤ (m : ℝ) := by exact_mod_cast hr_le_nat
+      have ht_le : (t.val : ℝ) ≤ (n : ℝ) := by exact_mod_cast ht_le_nat
+      have hx_le : (r.val : ℝ) * A ≤ a := by
+        calc
+          (r.val : ℝ) * A ≤ (m : ℝ) * A :=
+            mul_le_mul_of_nonneg_right hr_le hA_nonneg
+          _ = a := hAm
+      have hy_le : (t.val : ℝ) * B ≤ b := by
+        calc
+          (t.val : ℝ) * B ≤ (n : ℝ) * B :=
+            mul_le_mul_of_nonneg_right ht_le hB_nonneg
+          _ = b := hBn
+      change ((r.val : ℝ) * A) ∈ Set.Icc (0 : ℝ) a ∧
+        ((t.val : ℝ) * B) ∈ Set.Icc (0 : ℝ) b
+      exact ⟨⟨mul_nonneg (by positivity) hA_nonneg, hx_le⟩,
+        ⟨mul_nonneg (by positivity) hB_nonneg, hy_le⟩⟩
+  | inr p =>
+      rcases p with ⟨r, t⟩
+      have hr_succ_nat : r.val + 1 ≤ m := Nat.succ_le_iff.mpr r.isLt
+      have ht_succ_nat : t.val + 1 ≤ n := Nat.succ_le_iff.mpr t.isLt
+      have hr_succ : (r.val : ℝ) + 1 ≤ (m : ℝ) := by
+        exact_mod_cast hr_succ_nat
+      have ht_succ : (t.val : ℝ) + 1 ≤ (n : ℝ) := by
+        exact_mod_cast ht_succ_nat
+      have hr_half_le : (r.val : ℝ) + 1 / 2 ≤ (m : ℝ) := by linarith
+      have ht_half_le : (t.val : ℝ) + 1 / 2 ≤ (n : ℝ) := by linarith
+      have hx_le : ((r.val : ℝ) + 1 / 2) * A ≤ a := by
+        calc
+          ((r.val : ℝ) + 1 / 2) * A ≤ (m : ℝ) * A :=
+            mul_le_mul_of_nonneg_right hr_half_le hA_nonneg
+          _ = a := hAm
+      have hy_le : ((t.val : ℝ) + 1 / 2) * B ≤ b := by
+        calc
+          ((t.val : ℝ) + 1 / 2) * B ≤ (n : ℝ) * B :=
+            mul_le_mul_of_nonneg_right ht_half_le hB_nonneg
+          _ = b := hBn
+      change (((r.val : ℝ) + 1 / 2) * A) ∈ Set.Icc (0 : ℝ) a ∧
+        (((t.val : ℝ) + 1 / 2) * B) ∈ Set.Icc (0 : ℝ) b
+      exact ⟨⟨mul_nonneg (by positivity) hA_nonneg, hx_le⟩,
+        ⟨mul_nonneg (by positivity) hB_nonneg, hy_le⟩⟩
+
+theorem tiledCornerCenter_card (m n : ℕ) :
+    Fintype.card ((Fin (m + 1) × Fin (n + 1)) ⊕ (Fin m × Fin n))
+      = (m + 1) * (n + 1) + m * n := by
+  simp
+
+private lemma prod_fin_val_ne_or_val_ne_of_ne
+    {m n : ℕ} {p q : Fin m × Fin n} (hpq : p ≠ q) :
+    p.1.val ≠ q.1.val ∨ p.2.val ≠ q.2.val := by
+  by_cases hr : p.1.val = q.1.val
+  · right
+    intro ht
+    exact hpq (Prod.ext (Fin.ext hr) (Fin.ext ht))
+  · exact Or.inl hr
+
+theorem tiledCornerCenter_pairwiseDisjoint
+    {m n : ℕ} {A B c s : ℝ}
+    (hAc : A * c = 1) (hBs : 1 ≤ B * s)
+    (hAs_nonneg : 0 ≤ A * s) (hBc_nonneg : 0 ≤ B * c)
+    (hdiag : 2 ≤ A * s + B * c) :
+    Pairwise
+      (fun i j : (Fin (m + 1) × Fin (n + 1)) ⊕ (Fin m × Fin n) =>
+        Disjoint
+          (openUnitSquare (tiledCornerCenterCenter m n A B i) c s)
+          (openUnitSquare (tiledCornerCenterCenter m n A B j) c s)) := by
+  intro i j hij
+  cases i with
+  | inl p =>
+      cases j with
+      | inl q =>
+          have hpq : p ≠ q := by
+            intro hpq
+            exact hij (by simp [hpq])
+          have hne := prod_fin_val_ne_or_val_ne_of_ne hpq
+          simpa [tiledCornerCenterCenter] using
+            (tiledCornerCenter_lattice_step_disjoint
+              (A := A) (B := B) (c := c) (s := s)
+              hAc hBs hAs_nonneg hBc_nonneg hdiag
+              (r₁ := p.1.val) (r₂ := q.1.val)
+              (t₁ := p.2.val) (t₂ := q.2.val) hne)
+      | inr q =>
+          simpa [tiledCornerCenterCenter] using
+            (tiledCornerCenter_vertex_cell_disjoint
+              (A := A) (B := B) (c := c) (s := s)
+              hAc hBs hAs_nonneg hBc_nonneg hdiag
+              (r₁ := p.1.val) (r₂ := q.1.val)
+              (t₁ := p.2.val) (t₂ := q.2.val))
+  | inr p =>
+      cases j with
+      | inl q =>
+          simpa [tiledCornerCenterCenter] using
+            (tiledCornerCenter_vertex_cell_disjoint
+              (A := A) (B := B) (c := c) (s := s)
+              hAc hBs hAs_nonneg hBc_nonneg hdiag
+              (r₁ := q.1.val) (r₂ := p.1.val)
+              (t₁ := q.2.val) (t₂ := p.2.val)).symm
+      | inr q =>
+          have hpq : p ≠ q := by
+            intro hpq
+            exact hij (by simp [hpq])
+          have hne := prod_fin_val_ne_or_val_ne_of_ne hpq
+          have hlat :
+              Disjoint
+                (openUnitSquare (((p.1.val : ℝ) * A,
+                  (p.2.val : ℝ) * B) : Point) c s)
+                (openUnitSquare (((q.1.val : ℝ) * A,
+                  (q.2.val : ℝ) * B) : Point) c s) :=
+            tiledCornerCenter_lattice_step_disjoint
+              (A := A) (B := B) (c := c) (s := s)
+              hAc hBs hAs_nonneg hBc_nonneg hdiag
+              (r₁ := p.1.val) (r₂ := q.1.val)
+              (t₁ := p.2.val) (t₂ := q.2.val) hne
+          have htrans := disjoint_openUnitSquare_translate
+            (dx := A / 2) (dy := B / 2) hlat
+          change Disjoint
+            (openUnitSquare ((((p.1.val : ℝ) + 1 / 2) * A,
+              ((p.2.val : ℝ) + 1 / 2) * B) : Point) c s)
+            (openUnitSquare ((((q.1.val : ℝ) + 1 / 2) * A,
+              ((q.2.val : ℝ) + 1 / 2) * B) : Point) c s)
+          convert htrans using 1 <;> ext <;> ring_nf
+
+/--
+Formal version of Proposition `prop:tiled-corner-center`.
+
+For positive integers `m,n`, if `(m / a)^2 + (n / b)^2 ≤ 1`, then the
+`m × n` tiling whose tile dimensions are `A = a / m` and `B = b / n`
+supports one center at every grid vertex and one at every cell center, all with
+the common side direction `(1 / A, sqrt (1 - (1 / A)^2))`.
+-/
+theorem tiledCornerCenter_openUnitSquares_construction
+    {a b : ℝ} (m n : ℕ) (hm : 0 < m) (hn : 0 < n)
+    (ha : 0 < a) (hb : 0 < b)
+    (hab : (m : ℝ) ^ 2 / a ^ 2 + (n : ℝ) ^ 2 / b ^ 2 ≤ 1) :
+    let A : ℝ := a / (m : ℝ)
+    let B : ℝ := b / (n : ℝ)
+    let c : ℝ := 1 / A
+    let s : ℝ := Real.sqrt (1 - (1 / A) ^ 2)
+    (∀ i : (Fin (m + 1) × Fin (n + 1)) ⊕ (Fin m × Fin n),
+      tiledCornerCenterCenter m n A B i ∈ RectangleScore.rectangle a b) ∧
+    c ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : (Fin (m + 1) × Fin (n + 1)) ⊕ (Fin m × Fin n) =>
+        Disjoint
+          (openUnitSquare (tiledCornerCenterCenter m n A B i) c s)
+          (openUnitSquare (tiledCornerCenterCenter m n A B j) c s)) ∧
+    Fintype.card ((Fin (m + 1) × Fin (n + 1)) ⊕ (Fin m × Fin n))
+      = (m + 1) * (n + 1) + m * n := by
+  intro A B c s
+  have hmR_pos : 0 < (m : ℝ) := by exact_mod_cast hm
+  have hnR_pos : 0 < (n : ℝ) := by exact_mod_cast hn
+  have hmR_ne : (m : ℝ) ≠ 0 := ne_of_gt hmR_pos
+  have hnR_ne : (n : ℝ) ≠ 0 := ne_of_gt hnR_pos
+  have ha_ne : a ≠ 0 := ne_of_gt ha
+  have hb_ne : b ≠ 0 := ne_of_gt hb
+  have hA_pos : 0 < A := by
+    dsimp [A]
+    exact div_pos ha hmR_pos
+  have hB_pos : 0 < B := by
+    dsimp [B]
+    exact div_pos hb hnR_pos
+  have hA_nonneg : 0 ≤ A := le_of_lt hA_pos
+  have hB_nonneg : 0 ≤ B := le_of_lt hB_pos
+  have hAm : (m : ℝ) * A = a := by
+    dsimp [A]
+    field_simp [hmR_ne]
+  have hBn : (n : ℝ) * B = b := by
+    dsimp [B]
+    field_simp [hnR_ne]
+  have hA_inv_sq : (1 / A) ^ 2 = (m : ℝ) ^ 2 / a ^ 2 := by
+    dsimp [A]
+    field_simp [hmR_ne, ha_ne]
+  have hB_inv_sq : (1 / B) ^ 2 = (n : ℝ) ^ 2 / b ^ 2 := by
+    dsimp [B]
+    field_simp [hnR_ne, hb_ne]
+  have hAB : (1 / A) ^ 2 + (1 / B) ^ 2 ≤ 1 := by
+    rw [hA_inv_sq, hB_inv_sq]
+    exact hab
+  have hrad : 0 ≤ 1 - (1 / A) ^ 2 := by
+    have hinvB_sq_nonneg : 0 ≤ (1 / B) ^ 2 := sq_nonneg _
+    nlinarith
+  have hs_nonneg : 0 ≤ s := by
+    dsimp [s]
+    positivity
+  have hcircle : c ^ 2 + s ^ 2 = 1 := by
+    dsimp [c, s]
+    rw [Real.sq_sqrt hrad]
+    ring
+  have hinvB_nonneg : 0 ≤ 1 / B := by positivity
+  have hs_ge_invB : 1 / B ≤ s := by
+    apply (sq_le_sq₀ hinvB_nonneg hs_nonneg).mp
+    dsimp [s]
+    rw [Real.sq_sqrt hrad]
+    nlinarith
+  have hAc : A * c = 1 := by
+    dsimp [c]
+    field_simp [ne_of_gt hA_pos]
+  have hBs : 1 ≤ B * s := by
+    rw [div_le_iff₀ hB_pos] at hs_ge_invB
+    nlinarith
+  have hc_pos : 0 < c := by
+    dsimp [c]
+    positivity
+  have hAs_nonneg : 0 ≤ A * s := mul_nonneg hA_nonneg hs_nonneg
+  have hBc_nonneg : 0 ≤ B * c := mul_nonneg hB_nonneg (le_of_lt hc_pos)
+  have hAs_ge : A / B ≤ A * s := by
+    calc
+      A / B = A * (1 / B) := by ring
+      _ ≤ A * s := mul_le_mul_of_nonneg_left hs_ge_invB hA_nonneg
+  have hBc_eq : B * c = B / A := by
+    dsimp [c]
+    ring
+  have hdiag : 2 ≤ A * s + B * c := by
+    have htwo : 2 ≤ A / B + B / A := two_le_div_add_div_of_pos hA_pos hB_pos
+    rw [hBc_eq]
+    nlinarith
+  exact ⟨
+    tiledCornerCenterCenter_mem_rectangle hA_nonneg hB_nonneg hAm hBn,
+    hcircle,
+    tiledCornerCenter_pairwiseDisjoint hAc hBs hAs_nonneg hBc_nonneg hdiag,
+    tiledCornerCenter_card m n⟩
+
 end LatticeConstructions
 
 end SquareFacts
