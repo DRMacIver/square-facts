@@ -384,12 +384,25 @@ used for the even wide-strip lower thresholds.
   the case where the right square's displayed half-width is at most the upper
   square's displayed vertical half-width.  This narrows the remaining
   adjacent-contact work to the complementary axis and half-width choices.
+- `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le`,
+  `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le`,
+  and
+  `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le`:
+  reflect the right/upper right-square-axis half-width-ordered package to the
+  other adjacent side positions, with the corresponding reflected sign
+  conventions.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_sep_of_halfWidth_le`:
   proves the coordinate-transposed companion: if the separating axis is one of
   the upper square's displayed axes and the upper square's displayed vertical
   half-width is at most the right square's displayed horizontal half-width,
   then the right/upper adjacent branch also gives center-triangle area at least
   `1 / 2`.
+- `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_upperOrientation_sep_of_halfWidth_le`,
+  `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_lowerOrientation_sep_of_halfWidth_le`,
+  and
+  `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_lowerOrientation_sep_of_halfWidth_le`:
+  reflect the upper/lower-square-axis half-width-ordered package to the other
+  adjacent side positions, again with the reflected sign conventions.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongLocalSep`:
   proves the coordinate-transposed strengthened positive local-coordinate
   branch, again with the chosen square's own support-threshold separation and

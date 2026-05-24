@@ -527,7 +527,13 @@ SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_rig
 SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_rightOrientation_relativeSep
 SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_rightOrientation_relativeSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le
+SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le
+SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le
+SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_sep_of_halfWidth_le
+SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_upperOrientation_sep_of_halfWidth_le
+SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_lowerOrientation_sep_of_halfWidth_le
+SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_lowerOrientation_sep_of_halfWidth_le
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongLocalSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongFirstLocalSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_strongNegSecondLocalSep
@@ -812,9 +818,10 @@ reuse.
    needed.  It also checks that the natural relative-orientation projected
    half-width threshold is sufficient for disjointness, and bridges that
    threshold to these packages when the projected half-width dominates the chosen
-   square's central support half-width.  Coordinate reflections now give this
-   relative-projection bridge for the left/upper, right/lower, and left/lower
-   adjacent side positions as well.  Lean also checks the generic
+   square's central support half-width.  Coordinate reflections now give both
+   this relative-projection bridge and the half-width-ordered displayed-axis
+   packages for the left/upper, right/lower, and left/lower adjacent side
+   positions as well.  Lean also checks the generic
    separating-line step: open rotated squares are convex, so mathlib's
    Hahn-Banach separation theorem gives a strict separating continuous linear
    functional for any two disjoint open rotated squares.  It also checks the
