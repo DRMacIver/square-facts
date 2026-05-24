@@ -934,10 +934,13 @@ endpoint centers.  It also derives the needed \(w\leq1/2\) condition from
 \(P\leq d\) and the two adjacent vertical gaps, and feeds the result into the
 offset endpoint-distance conclusion.
 Lean also checks the scalar conversion from this endpoint-distance conclusion,
-the area ratio \(P/c\), and the offset bound \(r\leq P/c\) to
-\(1+\sqrt2\leq c+2P/c\), as well as the final monotonic comparison
-\(c+2P/c\leq D+2P/D\) on the interval \(2d\leq c\leq D\) when
-\(P\leq2d^2\).
+the area ratio \(P/c\), and the offset bound \(r\leq P/c\), itself derived
+from the rectangle area bound, to \(1+\sqrt2\leq c+2P/c\).  It also derives
+the endpoint-distance interval \(2d\leq c\leq D\), checks the final monotonic
+comparison \(c+2P/c\leq D+2P/D\) when \(P\leq2d^2\), and assembles these
+pieces into a contradiction from the theorem-level scalar hypotheses,
+conditional on the strict area inequality required by the open-square chord
+package.
 Informally, the
 three intervals on \(\ell\) have disjoint interiors, so the endpoint segment
 must have length at least

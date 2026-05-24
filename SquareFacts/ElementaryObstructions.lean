@@ -2120,6 +2120,34 @@ lemma abs_signedLineOffset_lt_of_twiceTriangleArea_lt_mul
   nlinarith
 
 /--
+Non-strict area-to-offset bound used in Theorem `thm:offset-chord-three`.
+
+The strict version feeds the open-square chord theorem; this non-strict version
+is the TeX inequality `r <= P/c` used in the final scalar comparison.
+-/
+lemma abs_signedLineOffset_endpointDirection_le_of_triangleArea_le
+    {p q m : Point} {ell P : ℝ}
+    (hell : 0 < ell)
+    (harea : triangleArea p q m ≤ P / 2) :
+    |signedLineOffset p m (endpointDirection p q ell)| ≤ P / ell := by
+  let u : Point := endpointDirection p q ell
+  have hell_ne : ell ≠ 0 := ne_of_gt hell
+  have hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point) := by
+    simpa [u] using endpointDirection_param (p := p) (q := q) (ell := ell) hell_ne
+  have htwice_eq :
+      twiceTriangleArea p q m =
+        ell * |signedLineOffset p m (endpointDirection p q ell)| := by
+    simpa [u] using
+      twiceTriangleArea_eq_mul_abs_signedLineOffset
+        (p := p) (q := q) (m := m) (u := u) (ell := ell) hq (le_of_lt hell)
+  have htwice_le : twiceTriangleArea p q m ≤ P := by
+    rw [twiceTriangleArea_eq_two_mul_triangleArea]
+    nlinarith
+  rw [htwice_eq] at htwice_le
+  rw [le_div_iff₀ hell]
+  nlinarith
+
+/--
 Endpoint-distance framework fed by a line-coordinate chord segment.
 
 The transported middle-square chord packages produce points in the form
@@ -2645,6 +2673,40 @@ lemma offsetChord_areaRatio_mono_on_endpoint_interval
     field_simp [ne_of_gt hc_pos, ne_of_gt hD_pos]
     nlinarith [mul_nonneg (sub_nonneg.mpr hcD) (sub_nonneg.mpr htwop_cd)]
   exact le_of_mul_le_mul_right hmain hden_pos
+
+/--
+Final scalar contradiction in Theorem `thm:offset-chord-three`, after the
+endpoint-distance lower bound and endpoint-distance interval have been
+established.
+-/
+lemma offsetChord_scalar_contradiction_from_endpoint_bounds
+    {P ell D d r : ℝ}
+    (hP0 : 0 ≤ P)
+    (hell : 0 < ell)
+    (hD : 0 < D)
+    (hd : 0 < d)
+    (hPratioD : (Real.sqrt 2 - 1) / 2 ≤ P / D)
+    (hr : r ≤ P / ell)
+    (hlower : 1 + min (1 : ℝ) (Real.sqrt 2 - 2 * r) ≤ ell)
+    (hell_low : 2 * d ≤ ell)
+    (hell_D : ell ≤ D)
+    (hPmono : P ≤ 2 * d ^ 2)
+    (hfinal : D + 2 * (P / D) < 1 + Real.sqrt 2) :
+    False := by
+  have hden_pos : 0 < ell * D := mul_pos hell hD
+  have hdiv_le : P / D ≤ P / ell := by
+    have hmul :
+        (P / D) * (ell * D) ≤ (P / ell) * (ell * D) := by
+      field_simp [ne_of_gt hell, ne_of_gt hD]
+      nlinarith [mul_nonneg hP0 (sub_nonneg.mpr hell_D)]
+    exact le_of_mul_le_mul_right hmul hden_pos
+  have hPratio_ell : (Real.sqrt 2 - 1) / 2 ≤ P / ell :=
+    le_trans hPratioD hdiv_le
+  have hleft : 1 + Real.sqrt 2 ≤ ell + 2 * (P / ell) :=
+    offsetChord_endpointLower_to_areaRatio hPratio_ell hr hlower
+  have hright : ell + 2 * (P / ell) ≤ D + 2 * (P / D) :=
+    offsetChord_areaRatio_mono_on_endpoint_interval hd hell_low hell_D hPmono
+  linarith
 
 private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
   rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
@@ -3780,6 +3842,150 @@ lemma endpointDistance_lower_of_offsetLineChord_fromOrderedRectangleAreaGapAndTr
   exact endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndTriangleArea
     (p := p) (q := q) (m := m) (ell := ell)
     hell hdist hcircleP hcircleQ hcircleM hPM hMQ hdots.1 hdots.2 harea
+
+/--
+Endpoint-distance interval `2d <= c <= D` from the ordered rectangle setup in
+Theorem `thm:offset-chord-three`.
+-/
+lemma offsetChord_endpointDistance_bounds_of_ordered_rectangle_disjoint
+    {w h D ell : ℝ} {p m q : Point} {cP sP cM sM cQ sQ : ℝ}
+    (hw0 : 0 ≤ w) (hw1 : w < 1)
+    (hD0 : 0 ≤ D)
+    (hDsq : D ^ 2 = w ^ 2 + h ^ 2)
+    (hp : p ∈ RectangleScore.rectangle w h)
+    (hm : m ∈ RectangleScore.rectangle w h)
+    (hq : q ∈ RectangleScore.rectangle w h)
+    (hpm_order : p.2 ≤ m.2)
+    (hmq_order : m.2 ≤ q.2)
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ)) :
+    2 * Real.sqrt (1 - w ^ 2) ≤ ell ∧ ell ≤ D := by
+  let d : ℝ := Real.sqrt (1 - w ^ 2)
+  have hwle : w ≤ 1 := le_of_lt hw1
+  have hrad : 0 ≤ 1 - w ^ 2 :=
+    one_sub_sq_nonneg_of_width_le_one hw0 hwle
+  have hd0 : 0 ≤ d := by positivity
+  have hpm_x : |m.1 - p.1| ≤ w :=
+    horizontal_gap_le_rectangle_width hp hm
+  have hmq_x : |q.1 - m.1| ≤ w :=
+    horizontal_gap_le_rectangle_width hm hq
+  have hPMdist : 1 ≤ sqDistance p m := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleP hcircleM hPM
+  have hMQdist : 1 ≤ sqDistance m q := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleM hcircleQ hMQ
+  have hpm_y : d ≤ m.2 - p.2 :=
+    vertical_gap_ge_sqrt_one_sub_sq_of_sqDistance_ge_one
+      hw0 hwle hpm_x hpm_order hPMdist
+  have hmq_y : d ≤ q.2 - m.2 :=
+    vertical_gap_ge_sqrt_one_sub_sq_of_sqDistance_ge_one
+      hw0 hwle hmq_x hmq_order hMQdist
+  have hpq_y_lower : 2 * d ≤ q.2 - p.2 := by linarith
+  have hpq_y_nonneg : 0 ≤ q.2 - p.2 := by nlinarith
+  have hpq_y_le_ell : q.2 - p.2 ≤ ell := by
+    have hsq : (q.2 - p.2) ^ 2 ≤ ell ^ 2 := by
+      unfold sqDistance at hdist
+      nlinarith [sq_nonneg (q.1 - p.1)]
+    exact (sq_le_sq₀ hpq_y_nonneg (le_of_lt hell)).1 hsq
+  have hell_low : 2 * Real.sqrt (1 - w ^ 2) ≤ ell := by
+    simpa [d] using le_trans hpq_y_lower hpq_y_le_ell
+  have hh0 : 0 ≤ h := by
+    rcases (by simpa [RectangleScore.rectangle] using hp) with ⟨hplo, hphi⟩
+    exact le_trans hplo.2 hphi.2
+  have hdiag : sqDistance p q ≤ w ^ 2 + h ^ 2 :=
+    sqDistance_le_rectangle_diagonal hw0 hh0 hp hq
+  have hell_sq_le_D_sq : ell ^ 2 ≤ D ^ 2 := by
+    nlinarith
+  have hell_D : ell ≤ D :=
+    (sq_le_sq₀ (le_of_lt hell) hD0).1 hell_sq_le_D_sq
+  exact ⟨hell_low, hell_D⟩
+
+/--
+Conditional ordered-rectangle assembly of Theorem `thm:offset-chord-three`.
+
+This packages all checked pieces of the proof after the remaining strict
+open-square area hypothesis has been supplied.
+-/
+theorem offsetChord_orderedRectangle_contradiction_of_strict_area
+    {w h D ell : ℝ} {p m q : Point} {cP sP cM sM cQ sQ : ℝ}
+    (hw0 : 0 ≤ w) (hw1 : w < 1)
+    (hD : 0 < D)
+    (hDsq : D ^ 2 = w ^ 2 + h ^ 2)
+    (hPratioD : (Real.sqrt 2 - 1) / 2 ≤ (w * h) / D)
+    (harea_le_gap : w * h ≤ Real.sqrt (1 - w ^ 2))
+    (hPmono : w * h ≤ 2 * (Real.sqrt (1 - w ^ 2)) ^ 2)
+    (hfinal : D + 2 * ((w * h) / D) < 1 + Real.sqrt 2)
+    (hp : p ∈ RectangleScore.rectangle w h)
+    (hm : m ∈ RectangleScore.rectangle w h)
+    (hq : q ∈ RectangleScore.rectangle w h)
+    (hpm_order : p.2 ≤ m.2)
+    (hmq_order : m.2 ≤ q.2)
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (harea_strict : triangleArea p q m < ell * ((1 : ℝ) / 4)) :
+    False := by
+  let P : ℝ := w * h
+  let d : ℝ := Real.sqrt (1 - w ^ 2)
+  have hbounds :=
+    offsetChord_endpointDistance_bounds_of_ordered_rectangle_disjoint
+      (w := w) (h := h) (D := D) (ell := ell)
+      (p := p) (m := m) (q := q)
+      (cP := cP) (sP := sP) (cM := cM) (sM := sM)
+      (cQ := cQ) (sQ := sQ)
+      hw0 hw1 (le_of_lt hD) hDsq hp hm hq hpm_order hmq_order
+      hell hdist hcircleP hcircleM hcircleQ hPM hMQ
+  have hlower :
+      1 + min (1 : ℝ)
+          (Real.sqrt 2 - 2 * |signedLineOffset p m (endpointDirection p q ell)|) ≤ ell :=
+    endpointDistance_lower_of_offsetLineChord_fromOrderedRectangleAreaGapAndTriangleArea
+      (w := w) (h := h) (p := p) (q := q) (m := m) (ell := ell)
+      (cP := cP) (sP := sP) (cQ := cQ) (sQ := sQ)
+      (cM := cM) (sM := sM)
+      hw0 hw1 hp hm hq hpm_order hmq_order hell hdist
+      hcircleP hcircleQ hcircleM hPM hMQ harea_le_gap harea_strict
+  have hh0 : 0 ≤ h := by
+    rcases (by simpa [RectangleScore.rectangle] using hp) with ⟨hplo, hphi⟩
+    exact le_trans hplo.2 hphi.2
+  have hP0 : 0 ≤ P := by
+    dsimp [P]
+    exact mul_nonneg hw0 hh0
+  have harea_rect : triangleArea p q m ≤ P / 2 := by
+    dsimp [P]
+    exact triangleArea_le_rectangle hw0 hh0 hp hq hm
+  have hr :
+      |signedLineOffset p m (endpointDirection p q ell)| ≤ P / ell := by
+    dsimp [P]
+    exact abs_signedLineOffset_endpointDirection_le_of_triangleArea_le
+      (p := p) (q := q) (m := m) (ell := ell) (P := w * h)
+      hell harea_rect
+  have hd_pos : 0 < d := by
+    have hrad_pos : 0 < 1 - w ^ 2 := by
+      have hsq : w ^ 2 < (1 : ℝ) ^ 2 :=
+        (sq_lt_sq₀ hw0 (by norm_num)).2 hw1
+      nlinarith
+    simpa [d] using Real.sqrt_pos.2 hrad_pos
+  exact offsetChord_scalar_contradiction_from_endpoint_bounds
+    (P := P) (ell := ell) (D := D) (d := d)
+    (r := |signedLineOffset p m (endpointDirection p q ell)|)
+    hP0 hell hD hd_pos
+    (by simpa [P] using hPratioD)
+    hr
+    (by simpa [d] using hlower)
+    (by simpa [d] using hbounds.1)
+    hbounds.2
+    (by simpa [P, d] using hPmono)
+    (by simpa [P] using hfinal)
 
 /--
 Algebraic upper-bound span step from Corollary

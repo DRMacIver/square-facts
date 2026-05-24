@@ -192,11 +192,13 @@ used for the even wide-strip lower thresholds.
   when the two endpoint dot products are nonnegative.
 - `SquareFacts.ElementaryObstructions.signedTwiceTriangleArea_eq_mul_signedLineOffset`,
   `SquareFacts.ElementaryObstructions.twiceTriangleArea_eq_mul_abs_signedLineOffset`,
+  `SquareFacts.ElementaryObstructions.abs_signedLineOffset_lt_of_twiceTriangleArea_lt_mul`,
   and
-  `SquareFacts.ElementaryObstructions.abs_signedLineOffset_lt_of_twiceTriangleArea_lt_mul`:
+  `SquareFacts.ElementaryObstructions.abs_signedLineOffset_endpointDirection_le_of_triangleArea_le`:
   checked the determinant form of the TeX relation `r = 2*Delta/c`, converting
   strict twice-area bounds into strict signed-offset bounds for the middle
-  square.
+  square and non-strict rectangle-area bounds into the final ratio
+  `r <= P/c`.
 - `SquareFacts.ElementaryObstructions.lineInterval_length_le_endpoint_distance_of_disjoint_half_chords`:
   checked the abstract one-dimensional interval-separation step used at the end
   of the small-area and offset chord three-square obstructions.
@@ -275,6 +277,14 @@ used for the even wide-strip lower thresholds.
   the endpoint-distance lower bound into `1 + sqrt 2 <= c + 2*P/c` and
   comparing `c + 2*P/c` to `D + 2*P/D` on the ordered endpoint-distance
   interval.
+- `SquareFacts.ElementaryObstructions.offsetChord_scalar_contradiction_from_endpoint_bounds`,
+  `SquareFacts.ElementaryObstructions.offsetChord_endpointDistance_bounds_of_ordered_rectangle_disjoint`,
+  and
+  `SquareFacts.ElementaryObstructions.offsetChord_orderedRectangle_contradiction_of_strict_area`:
+  assembled the checked offset-chord proof pieces into a contradiction from
+  the theorem-level scalar hypotheses and ordered rectangle setup, conditional
+  only on the remaining strict open-square area hypothesis
+  `triangleArea p q m < c/4`.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -582,17 +592,18 @@ used for the even wide-strip lower thresholds.
    in the right-or-obtuse middle-angle case the endpoint dot products are
    derived automatically.  Strict area bounds are converted into the
    signed-offset hypotheses through the determinant form of `r = 2*Delta/c`,
-   the offset proof's ordered-rectangle endpoint dot-product estimate is
-   checked under the height-order and area-gap hypotheses, including the
-   derivation of the width-half condition, and the final offset scalar
-   comparison with `D + 2*P/D` is checked.
+   non-strict rectangle-area bounds are converted into `r <= P/c`, the offset
+   proof's ordered-rectangle endpoint dot-product estimate is checked under
+   the height-order and area-gap hypotheses, including the derivation of the
+   width-half condition, and the endpoint-distance bounds plus final scalar
+   comparison with `D + 2*P/D` are assembled into a contradiction conditional
+   on the remaining strict area hypothesis.
    The endpoint half-chord parameter intervals,
    parameter-disjointness bridge, abstract real-line interval-separation step,
    composed endpoint-distance framework, and generic endpoint-parameter bridge
    for a transported chord interval containing the foot are also checked; the
-   next chord target is the theorem-level triangle/rectangle assembly that
-   supplies the endpoint-distance, strict area, area-gap, and middle-angle or
-   ordered-rectangle hypotheses.
+   next chord target is to remove or justify the strict area hypothesis needed
+   by the open-square offset chord package.
    The diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree
