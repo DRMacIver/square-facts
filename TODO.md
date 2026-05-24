@@ -325,7 +325,9 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.LatticeConstructions.wideStripOddGapSumLower` and
   `SquareFacts.LatticeConstructions.wideStripEvenGapSumLower`, plus
   `SquareFacts.LatticeConstructions.wideStripOddGapThreshold_simplify` and
-  `SquareFacts.LatticeConstructions.wideStripEvenGapThreshold_simplify`:
+  `SquareFacts.LatticeConstructions.wideStripEvenGapThreshold_simplify`, and
+  `SquareFacts.LatticeConstructions.wideStripOddGapThresholdLower` and
+  `SquareFacts.LatticeConstructions.wideStripEvenGapThresholdLower`:
   checked the paired-gap summation and parity simplification in the upper-bound
   half of Corollary `cor:exact-wide-sheared-strip-bands`, converting disjoint
   adjacent pair lower bounds, plus the final single gap in the even-threshold
@@ -384,7 +386,8 @@ used for the even wide-strip lower thresholds.
    threshold,
    the exact wide-strip adjacent-gap and consecutive-triple geometric
    estimates,
-   the exact wide-strip paired-gap upper summation and parity simplification,
+   the exact wide-strip paired-gap upper summation and threshold-form parity
+   simplification,
    the unsheared rational-offset endpoint-coordinate simplification,
    the unsheared rational-offset scalar height-numerator bounds, translated
    coordinate formulas, width-side interval bound, endpoint-controlled

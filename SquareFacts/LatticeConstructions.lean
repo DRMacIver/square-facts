@@ -3930,6 +3930,56 @@ theorem wideStripEvenGapThreshold_simplify
   ring
 
 /--
+Threshold-form algebraic summation for the odd-cardinality bands in
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+If the `2 * r` gaps can be paired so that each pair has total at least
+`1 / w`, then their total is at least the threshold `r / w`.
+-/
+theorem wideStripOddGapThresholdLower
+    (r : ℕ) {w d : ℝ} (hw : w ≠ 0) (g : ℕ → ℝ)
+    (hpair : ∀ i < r, 1 / w ≤ g (2 * i) + g (2 * i + 1)) :
+    (r : ℝ) / w ≤ Finset.sum (Finset.range (2 * r)) g := by
+  have hpair' :
+      ∀ i < r, 2 * d + (1 / w - 2 * d) ≤ g (2 * i) + g (2 * i + 1) := by
+    intro i hi
+    have htarget : 2 * d + (1 / w - 2 * d) = 1 / w := by ring
+    simpa [htarget] using hpair i hi
+  have hsum :=
+    wideStripOddGapSumLower (r := r) (d := d) (c := 1 / w - 2 * d) g hpair'
+  have hsimp := wideStripOddGapThreshold_simplify (r := r) (d := d) hw
+  calc
+    (r : ℝ) / w =
+        ((2 * r : ℕ) : ℝ) * d + (r : ℝ) * (1 / w - 2 * d) := hsimp.symm
+    _ ≤ Finset.sum (Finset.range (2 * r)) g := hsum
+
+/--
+Threshold-form algebraic summation for the even-cardinality bands in
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+If the first `2 * r` gaps can be paired with total at least `1 / w`, and the
+last gap is at least `d`, then the total of `2 * r + 1` gaps is at least
+`r / w + d`.
+-/
+theorem wideStripEvenGapThresholdLower
+    (r : ℕ) {w d : ℝ} (hw : w ≠ 0) (g : ℕ → ℝ)
+    (hlast : d ≤ g (2 * r))
+    (hpair : ∀ i < r, 1 / w ≤ g (2 * i) + g (2 * i + 1)) :
+    (r : ℝ) / w + d ≤ Finset.sum (Finset.range (2 * r + 1)) g := by
+  have hpair' :
+      ∀ i < r, 2 * d + (1 / w - 2 * d) ≤ g (2 * i) + g (2 * i + 1) := by
+    intro i hi
+    have htarget : 2 * d + (1 / w - 2 * d) = 1 / w := by ring
+    simpa [htarget] using hpair i hi
+  have hsum :=
+    wideStripEvenGapSumLower (r := r) (d := d) (c := 1 / w - 2 * d) g hlast hpair'
+  have hsimp := wideStripEvenGapThreshold_simplify (r := r) (d := d) hw
+  calc
+    (r : ℝ) / w + d =
+        ((2 * r + 1 : ℕ) : ℝ) * d + (r : ℝ) * (1 / w - 2 * d) := hsimp.symm
+    _ ≤ Finset.sum (Finset.range (2 * r + 1)) g := hsum
+
+/--
 Formal version of Corollary `prop:four-square-sheared-grid`.
 
 For `0 < h ≤ 1`, the `2 × 2` rectangular sheared grid fits in any rectangle

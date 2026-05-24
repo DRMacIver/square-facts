@@ -473,6 +473,8 @@ SquareFacts.LatticeConstructions.wideStripOddGapSumLower
 SquareFacts.LatticeConstructions.wideStripEvenGapSumLower
 SquareFacts.LatticeConstructions.wideStripOddGapThreshold_simplify
 SquareFacts.LatticeConstructions.wideStripEvenGapThreshold_simplify
+SquareFacts.LatticeConstructions.wideStripOddGapThresholdLower
+SquareFacts.LatticeConstructions.wideStripEvenGapThresholdLower
 SquareFacts.LatticeConstructions.twoColumnOddChain_openUnitSquares_construction
 SquareFacts.LatticeConstructions.cornerCenterFive_openUnitSquares_construction
 ```
@@ -503,12 +505,12 @@ reuse.
    six-square sheared-grid corollaries, general two-column odd-chain
    construction, the two-corner construction for the `n = 2` exact wide-strip
    lower threshold, five-square corner-centre construction, and tiled
-   corner-centre construction.  The paired-gap summation used in the exact
-   wide sheared-strip band upper bound, the adjacent-gap and consecutive-triple
-   geometric estimates feeding that summation, the ordered-span calculation
-   used in the exact four-square sheared upper bound, and the conditional
-   ordered-center no-four reduction below the four-square threshold are also
-   checked.  The
+   corner-centre construction.  The paired-gap summation and threshold-form
+   parity simplifications used in the exact wide sheared-strip band upper
+   bound, the adjacent-gap and consecutive-triple geometric estimates feeding
+   that summation, the ordered-span calculation used in the exact four-square
+   sheared upper bound, and the conditional ordered-center no-four reduction
+   below the four-square threshold are also checked.  The
    rational-offset layered-row family is checked up to an explicit bounding-box
    containment hypothesis, exact center count, and unsheared endpoint-coordinate
    simplification, including scalar height-numerator bounds, translated
