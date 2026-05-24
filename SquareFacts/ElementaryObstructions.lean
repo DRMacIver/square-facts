@@ -5521,6 +5521,62 @@ def CenterAreaLemma : Prop :=
     (1 : ℝ) / 2 ≤ triangleArea A B C
 
 /--
+The exact remaining compact branch of the quoted center-area lemma.
+
+The metric branch above proves the center-area conclusion as soon as one
+squared center distance is at least `2`.  Thus this is the only branch not yet
+proved directly in Lean: all three squared center distances are strictly below
+`2`, while pairwise disjointness still gives them all at least `1`.
+-/
+def CenterAreaCompactBranch : Prop :=
+  ∀ {A B C : Point} {cA sA cB sB cC sC : ℝ},
+    cA ^ 2 + sA ^ 2 = 1 →
+    cB ^ 2 + sB ^ 2 = 1 →
+    cC ^ 2 + sC ^ 2 = 1 →
+    Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB) →
+    Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC) →
+    Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC) →
+    NonobtuseTriangle A B C →
+    sqDistance A B < 2 →
+    sqDistance A C < 2 →
+    sqDistance B C < 2 →
+    (1 : ℝ) / 2 ≤ triangleArea A B C
+
+/--
+The quoted center-area lemma is equivalent to its compact branch, because the
+large-distance branch has already been checked by
+`centerArea_metricBranch_of_sqDistance_ge_two`.
+-/
+theorem centerAreaLemma_of_compactBranch
+    (hcompact : CenterAreaCompactBranch) : CenterAreaLemma := by
+  intro A B C cA sA cB sB cC sC hcircleA hcircleB hcircleC hAB hAC hBC hnonobtuse
+  by_cases hABlarge : 2 ≤ sqDistance A B
+  · exact centerArea_metricBranch_of_sqDistance_ge_two
+      hcircleA hcircleB hcircleC hAB hAC hBC hnonobtuse
+      (Or.inl hABlarge)
+  by_cases hAClarge : 2 ≤ sqDistance A C
+  · exact centerArea_metricBranch_of_sqDistance_ge_two
+      hcircleA hcircleB hcircleC hAB hAC hBC hnonobtuse
+      (Or.inr (Or.inl hAClarge))
+  by_cases hBClarge : 2 ≤ sqDistance B C
+  · exact centerArea_metricBranch_of_sqDistance_ge_two
+      hcircleA hcircleB hcircleC hAB hAC hBC hnonobtuse
+      (Or.inr (Or.inr hBClarge))
+  exact hcompact hcircleA hcircleB hcircleC hAB hAC hBC hnonobtuse
+    (lt_of_not_ge hABlarge) (lt_of_not_ge hAClarge) (lt_of_not_ge hBClarge)
+
+/--
+Conversely, the full center-area lemma immediately supplies the compact branch.
+Together with `centerAreaLemma_of_compactBranch`, this records the exact current
+formal gap.
+-/
+theorem centerAreaCompactBranch_of_centerAreaLemma
+    (hcenterArea : CenterAreaLemma) : CenterAreaCompactBranch := by
+  intro A B C cA sA cB sB cC sC hcircleA hcircleB hcircleC hAB hAC hBC
+    hnonobtuse _hABlt _hAClt _hBClt
+  exact hcenterArea hcircleA hcircleB hcircleC hAB hAC hBC hnonobtuse
+
+/--
 The formal reduction behind Theorem `thm:three-square-thin`: assuming the
 quoted center-area lemma, three pairwise-disjoint rotated unit-square interiors
 cannot have centers in a `1 × s` rectangle when `s < 1`.

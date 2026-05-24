@@ -44,9 +44,10 @@ See `TODO.md` for current follow-up tasks and verification commands.
   squared-distance bound, the determinant-area bound for triangles in
   rectangles, the coordinate non-obtuse criterion, and the checked reduction of
   the `1 x s`, area-diameter, and diagonal-sensitive obstructions to the
-  quoted center-area lemma, plus a checked counterexample showing that the
-  adjacent-side coordinate gap is not forced directly by rotated disjointness.
-  It also contains checked scalar inequalities used
+  quoted center-area lemma and a checked reduction of that lemma to its compact
+  all-distances-`< sqrt 2` branch, plus a checked counterexample showing that
+  the adjacent-side coordinate gap is not forced directly by rotated
+  disjointness.  It also contains checked scalar inequalities used
   by the short-offset and offset square chord lemmas, the ordered-rectangle
   offset chord contradiction, and coordinate span and scalar ingredients for the
   wide-strip obtuse-triple obstruction.
@@ -409,6 +410,9 @@ SquareFacts.ElementaryObstructions.triangleArea_le_rectangle
 SquareFacts.ElementaryObstructions.twiceTriangleArea_eq_two_mul_triangleArea
 SquareFacts.ElementaryObstructions.triangleArea_ge_half_of_nonobtuse_sqDistance_ge_one_of_sqDistance_ge_two
 SquareFacts.ElementaryObstructions.centerArea_metricBranch_of_sqDistance_ge_two
+SquareFacts.ElementaryObstructions.CenterAreaCompactBranch
+SquareFacts.ElementaryObstructions.centerAreaLemma_of_compactBranch
+SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centerAreaLemma
 SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
 SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
 SquareFacts.ElementaryObstructions.center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned

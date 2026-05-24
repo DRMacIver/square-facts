@@ -24,8 +24,11 @@ centers \(A,B,C\).  If \(\triangle ABC\) is non-obtuse, then
 We use Lemma~\ref{lem:center-area} as a quoted input.  The formalisation has
 checked the purely metric branch: if one center distance is at least
 \(\sqrt2\), the distance lower bounds and non-obtuseness already imply
-\([ABC]\geq1/2\).  It has also checked the normalized axis-aligned corner
-calculation in the remaining all-distances-\(<\sqrt2\) branch, including the
+\([ABC]\geq1/2\).  Consequently the formalisation now isolates the exact
+remaining proof obligation as the compact branch where all three center
+distances are \(<\sqrt2\), and checks that this branch is equivalent to the
+full lemma.  It has also checked the normalized axis-aligned corner
+calculation in this compact branch, including the
 step from disjoint axis-aligned outside squares to the needed coordinate gap,
 and the support-radius fact that an arbitrarily rotated square beyond a
 supporting side of the normalized central square has the corresponding

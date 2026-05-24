@@ -27,7 +27,9 @@ center-area proof is also checked: a non-obtuse triangle with all side lengths
 at least `1` and one squared side length at least `2` has area at least
 `1 / 2`.  This has also been wrapped for actual pairwise-disjoint
 `openUnitSquare` hypotheses, so the remaining center-area gap is exactly the
-all-squared-side-lengths-`< 2` square-contact branch.  The final
+all-squared-side-lengths-`< 2` square-contact branch; Lean now records this as
+the explicit `CenterAreaCompactBranch` and proves it equivalent to the full
+quoted center-area lemma using the checked metric branch.  The final
 axis-aligned extremal corner determinant calculation for that branch is checked
 in horizontal- and vertical-gap forms and is packaged as a `triangleArea >= 1/2`
 bound.  For arbitrarily rotated outside squares already known to lie beyond
@@ -137,6 +139,12 @@ used for the even wide-strip lower thresholds.
   applies that metric branch to actual pairwise-disjoint rotated open unit
   squares.  The only remaining center-area case is the one where all three
   squared side lengths are `< 2`.
+- `SquareFacts.ElementaryObstructions.CenterAreaCompactBranch`,
+  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_compactBranch`, and
+  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centerAreaLemma`:
+  isolate the exact remaining center-area proof obligation.  The full quoted
+  center-area lemma is now checked equivalent to this compact branch, because
+  the large-distance branch is already formalized.
 - `SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned`
   and
   `SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned`,
