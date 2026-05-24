@@ -147,6 +147,11 @@ and full two-column odd-chain construction are also checked.
   `(1, 3, 2)`, `(1, 3, 4, 2)`, `(1, 3, 5, 6, 4, 2)`, and
   `(1, 3, 5, 7, 6, 4, 2)` in square bounding boxes of side
   `5/(2*sqrt(2))`, `7/(2*sqrt(2))`, `11/(2*sqrt(2))`, and `13/(2*sqrt(2))`.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsThreeOne_openUnitSquares_construction`:
+  checked the first displayed example of Corollary
+  `cor:rational-offset-layered-rows`, with row profile `(2, 3, 2)`, direction
+  `(3, 1) / sqrt(10)`, offsets `(0, -2/3, -1/3)`, translated bounding
+  rectangle `6/sqrt(10) x 20/(3*sqrt(10))`, and cardinality `7`.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
@@ -178,8 +183,9 @@ and full two-column odd-chain construction are also checked.
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree
    layered-square table, rectangular sheared grid, and general two-column
-   odd-chain construction are now checked.  The rational-offset layered-row
-   examples remain natural next construction targets.
+   odd-chain construction are now checked.  The remaining rational-offset
+   layered-row examples and the general parameterized rational-offset
+   count/span statement remain natural next construction targets.
 
 ## Computational Atlas Tasks
 
