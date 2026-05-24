@@ -5303,6 +5303,94 @@ lemma sameSideBelow_triangleArea_ge_half_of_openUnitSquare_below
     hnonobtuse.2.1 hnonobtuse.2.2
 
 /--
+In the normalized right/upper corner geometry, if the determinant were smaller
+than `1`, then the two off-axis coordinates would both have to be positive.
+
+This is a reusable contradiction step for the remaining adjacent-side contact
+analysis: the hypotheses are exactly the right-side lower bound for `x`, the
+upper-side lower bound for `v`, and non-obtuseness at the origin.
+-/
+lemma rightUpper_det_lt_one_forces_positive_cross
+    {x y u v : ℝ}
+    (hx : 1 ≤ x) (hv : 1 ≤ v)
+    (hdot : 0 ≤ x * u + y * v)
+    (hdet : x * v - y * u < 1) :
+    0 < y ∧ 0 < u := by
+  have hx0 : 0 < x := by linarith
+  have hv0 : 0 < v := by linarith
+  have hxv_ge_one : 1 ≤ x * v := by nlinarith
+  have hyu_gt : x * v - 1 < y * u := by linarith
+  have hyu_pos : 0 < y * u := by linarith
+  have hy_ne : y ≠ 0 := by
+    intro hy
+    rw [hy] at hyu_pos
+    nlinarith
+  have hu_ne : u ≠ 0 := by
+    intro hu
+    rw [hu] at hyu_pos
+    nlinarith
+  constructor
+  · by_contra hy_not
+    have hy_nonpos : y ≤ 0 := le_of_not_gt hy_not
+    have hu_neg : u < 0 := by
+      by_contra hu_not
+      have hu_nonneg : 0 ≤ u := le_of_not_gt hu_not
+      nlinarith
+    have hxu_neg : x * u < 0 := mul_neg_of_pos_of_neg hx0 hu_neg
+    have hyv_nonpos : y * v ≤ 0 :=
+      mul_nonpos_of_nonpos_of_nonneg hy_nonpos (le_of_lt hv0)
+    nlinarith
+  · by_contra hu_not
+    have hu_nonpos : u ≤ 0 := le_of_not_gt hu_not
+    have hy_neg : y < 0 := by
+      by_contra hy_not
+      have hy_nonneg : 0 ≤ y := le_of_not_gt hy_not
+      nlinarith
+    have hxu_nonpos : x * u ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (le_of_lt hx0) hu_nonpos
+    have hyv_neg : y * v < 0 := mul_neg_of_neg_of_pos hy_neg hv0
+    nlinarith
+
+/--
+If the normalized right/upper determinant is smaller than `1`, the off-axis
+coordinates must exceed the disk-capacity left by the two compact-branch
+distance bounds.
+
+This packages the strict capacity inequality that the remaining adjacent-side
+scalar proof has to contradict using the square-contact information.
+-/
+lemma rightUpper_det_lt_one_forces_capacity
+    {x y u v : ℝ}
+    (hx : 1 ≤ x) (hv : 1 ≤ v)
+    (hB : x ^ 2 + y ^ 2 < 2)
+    (hC : u ^ 2 + v ^ 2 < 2)
+    (hdot : 0 ≤ x * u + y * v)
+    (hdet : x * v - y * u < 1) :
+    (x * v - 1) ^ 2 < (2 - x ^ 2) * (2 - v ^ 2) := by
+  have hpos := rightUpper_det_lt_one_forces_positive_cross hx hv hdot hdet
+  have hxv_ge_one : 1 ≤ x * v := by nlinarith
+  have hyu_gt : x * v - 1 < y * u := by linarith
+  have hsq_lt : (x * v - 1) ^ 2 < (y * u) ^ 2 := by
+    have hdiff_pos : 0 < y * u - (x * v - 1) := by linarith
+    have hsum_pos : 0 < y * u + (x * v - 1) := by nlinarith
+    have hprod_pos : 0 < (y * u - (x * v - 1)) * (y * u + (x * v - 1)) :=
+      mul_pos hdiff_pos hsum_pos
+    have hidentity :
+        (y * u) ^ 2 - (x * v - 1) ^ 2 =
+          (y * u - (x * v - 1)) * (y * u + (x * v - 1)) := by ring
+    nlinarith
+  have hy_sq_lt : y ^ 2 < 2 - x ^ 2 := by nlinarith
+  have hu_sq_lt : u ^ 2 < 2 - v ^ 2 := by nlinarith
+  have hy_sq_pos : 0 < y ^ 2 := sq_pos_of_ne_zero (by nlinarith [hpos.1])
+  have hu_sq_pos : 0 < u ^ 2 := sq_pos_of_ne_zero (by nlinarith [hpos.2])
+  have hcap_pos_x : 0 < 2 - x ^ 2 := by nlinarith
+  have hprod_lt : y ^ 2 * u ^ 2 < (2 - x ^ 2) * (2 - v ^ 2) := by
+    exact mul_lt_mul hy_sq_lt (le_of_lt hu_sq_lt) hu_sq_pos
+      (le_of_lt hcap_pos_x)
+  have hyu_sq : (y * u) ^ 2 = y ^ 2 * u ^ 2 := by ring
+  nlinarith
+
+/--
 Axis-aligned extremal corner calculation used by the restored center-area
 argument.
 

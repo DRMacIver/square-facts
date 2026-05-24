@@ -196,6 +196,14 @@ used for the even wide-strip lower thresholds.
   packages the same-supporting-side branch for actual rotated outside squares
   lying beyond the same supporting side of the normalized central axis-aligned
   square.
+- `SquareFacts.ElementaryObstructions.rightUpper_det_lt_one_forces_positive_cross`
+  and
+  `SquareFacts.ElementaryObstructions.rightUpper_det_lt_one_forces_capacity`:
+  check the first contradiction steps for the normalized right/upper adjacent
+  branch.  If the determinant were below `1`, then the off-axis coordinates
+  `y` and `u` must both be positive, and the determinant failure forces the
+  strict disk-capacity inequality
+  `(x * v - 1)^2 < (2 - x^2) * (2 - v^2)`.
 - `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_horizontal_gap`
   and `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_vertical_gap`:
   checked the final coordinate calculation in the restored corner proof for

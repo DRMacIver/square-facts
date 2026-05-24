@@ -45,7 +45,10 @@ right/upper branch this gap is
 For the common-orientation adjacent subcase, Lean also records the
 local-coordinate formulas expressing the squared outside-center distance, the
 origin determinant, and the three non-obtuse dot products in the shared
-orientation coordinates.
+orientation coordinates.  It also checks the first scalar contradiction step
+for the normalized right/upper adjacent branch: if the determinant were below
+\(1\), then the two off-axis coordinates must both be positive and must exceed
+the strict disk-capacity inequality forced by the two compact distance bounds.
 This coordinate gap is a sufficient endpoint for the checked determinant
 calculation, not a direct consequence of rotated disjointness.  For example,
 let \(r=\sqrt2/2\), \(a=1/2+r\), \(t=1/4\), take centers
