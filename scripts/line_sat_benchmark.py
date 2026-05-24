@@ -371,6 +371,42 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--refinement-suggestion-source",
         "history",
     ),
+    "exact8-rect250-square-fast-limit-history-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "exact",
+        "--max-exact-rectangle-clauses-per-rule",
+        "8",
+        "--max-rectangle-checks",
+        "250",
+        "--square-search",
+        "--square-search-starts",
+        "1",
+        "--square-search-maxiter",
+        "100",
+        "--search-on-limit",
+        "--refinement-suggestion-source",
+        "history",
+    ),
+    "promoted-kmtotalizer-rect250-square-fast-limit-history-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--square-search",
+        "--square-search-starts",
+        "1",
+        "--square-search-maxiter",
+        "100",
+        "--search-on-limit",
+        "--refinement-suggestion-source",
+        "history",
+    ),
     "promoted-kmtotalizer-rect250-center-interval-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -849,6 +885,21 @@ def refinement_line_additions(
             return []
         return [str(reason) for reason in reasons]
 
+    if selection == "search":
+        search_suggestions: list[object] = []
+        other_suggestions: list[object] = []
+        for suggestion in suggestions:
+            reasons = suggestion_reasons(suggestion)
+            if any(reason.startswith("square_search_") for reason in reasons):
+                search_suggestions.append(suggestion)
+            else:
+                other_suggestions.append(suggestion)
+        for suggestion in [*search_suggestions, *other_suggestions]:
+            add_suggestion(suggestion)
+            if len(extra_x) + len(extra_y) >= limit:
+                break
+        return extra_x, extra_y
+
     if selection == "balanced":
         by_axis: dict[str, list[object]] = {"x": [], "y": []}
         for suggestion in suggestions:
@@ -1072,15 +1123,18 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "center_search": result.get("center_search", ""),
         "center_search_status": center_search.get("status", ""),
         "center_search_starts": center_search.get("starts", ""),
+        "center_search_maxiter": result.get("center_search_maxiter", ""),
         "center_search_min_margin": center_search.get("min_margin", ""),
         "square_search": result.get("square_search", ""),
         "square_search_status": square_search.get("status", ""),
         "square_search_starts": square_search.get("starts", ""),
+        "square_search_maxiter": result.get("square_search_maxiter", ""),
         "square_search_max_overlap": square_search.get("max_overlap", ""),
         "square_search_sum_overlap_squared": square_search.get(
             "sum_overlap_squared",
             "",
         ),
+        "search_on_limit": result.get("search_on_limit", ""),
         "center_interval_cuts": result.get("center_interval_cuts", ""),
         "center_interval_status": center_interval.get("status", ""),
         "center_interval_nodes": center_interval.get("nodes", ""),
@@ -1344,13 +1398,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--refinement-line-selection",
-        choices=["score", "balanced", "diverse"],
+        choices=["score", "balanced", "diverse", "search"],
         default="score",
         help=(
             "how to choose suggested x/y lines during refinement passes; "
             "score keeps the highest-scoring suggestions, balanced alternates "
             "between x and y suggestions, diverse round-robins by suggestion "
-            "reason"
+            "reason, and search prioritizes square-search-derived suggestions"
         ),
     )
     parser.add_argument(
@@ -1358,7 +1412,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=2,
         help=(
-            "when using balanced or diverse line refinement, ask the solver "
+            "when using balanced, diverse, or search line refinement, ask the solver "
             "for this many times --refinement-lines-per-pass suggestions so "
             "lower-ranked suggestions can still be selected"
         ),
@@ -1427,7 +1481,7 @@ def main() -> None:
     results: list[dict[str, object]] = []
     refinement_suggestion_multiplier = (
         args.balanced_refinement_suggestion_pool_multiplier
-        if args.refinement_line_selection in {"balanced", "diverse"}
+        if args.refinement_line_selection in {"balanced", "diverse", "search"}
         else 1
     )
     suggestion_count = (

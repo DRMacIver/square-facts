@@ -1525,6 +1525,7 @@ def search_center_feasible_model(
     denominator: int,
     starts: int,
     tolerance: float,
+    maxiter: int,
 ) -> CenterSearchResult:
     intervals: list[tuple[float, float]] = []
     for box in boxes:
@@ -1588,7 +1589,7 @@ def search_center_feasible_model(
             initial,
             bounds=intervals,
             method="SLSQP",
-            options={"maxiter": 1000, "ftol": 1e-12, "disp": False},
+            options={"maxiter": maxiter, "ftol": 1e-12, "disp": False},
         )
         margin = float(margins(result.x).min())
         if best_margin is None or margin > best_margin:
@@ -1736,6 +1737,7 @@ def search_square_feasible_model(
     denominator: int,
     starts: int,
     tolerance: float,
+    maxiter: int,
 ) -> SquareSearchResult:
     bounds: list[tuple[float, float]] = []
     for box in boxes:
@@ -1803,7 +1805,7 @@ def search_square_feasible_model(
             initial,
             bounds=bounds,
             method="SLSQP",
-            options={"maxiter": 1000, "ftol": 1e-12, "disp": False},
+            options={"maxiter": maxiter, "ftol": 1e-12, "disp": False},
         )
         overlap, sum_overlap = square_overlap_score(unpack(result.x))
         if best_sum is None or sum_overlap < best_sum:
@@ -3341,10 +3343,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         )
     if args.center_search and args.center_search_starts <= 0:
         raise SystemExit("--center-search-starts must be positive")
+    if args.center_search and args.center_search_maxiter <= 0:
+        raise SystemExit("--center-search-maxiter must be positive")
     if args.center_search_tolerance < 0 or not math.isfinite(args.center_search_tolerance):
         raise SystemExit("--center-search-tolerance must be a nonnegative finite value")
     if args.square_search and args.square_search_starts <= 0:
         raise SystemExit("--square-search-starts must be positive")
+    if args.square_search and args.square_search_maxiter <= 0:
+        raise SystemExit("--square-search-maxiter must be positive")
     if args.square_search_tolerance < 0 or not math.isfinite(args.square_search_tolerance):
         raise SystemExit("--square-search-tolerance must be a nonnegative finite value")
     if args.center_interval_cuts and args.center_interval_resolution_depth < 0:
@@ -3591,6 +3597,51 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 f"pairwise_clauses={pairwise_clauses}, "
                 f"order_bound_units={len(order_bounds)}"
             )
+
+        def run_diagnostic_searches() -> None:
+            nonlocal center_search_seconds
+            nonlocal square_search_seconds
+            nonlocal last_center_search_result
+            nonlocal last_square_search_result
+
+            if args.center_search:
+                center_search_started = time.monotonic()
+                last_center_search_result = search_center_feasible_model(
+                    last_boxes,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                    starts=args.center_search_starts,
+                    tolerance=args.center_search_tolerance,
+                    maxiter=args.center_search_maxiter,
+                )
+                center_search_seconds += time.monotonic() - center_search_started
+                if args.verbose:
+                    print(
+                        "center search: "
+                        f"{last_center_search_result.status}, "
+                        f"starts={last_center_search_result.starts}, "
+                        f"min_margin={last_center_search_result.min_margin}"
+                    )
+            if args.square_search:
+                square_search_started = time.monotonic()
+                last_square_search_result = search_square_feasible_model(
+                    last_boxes,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                    starts=args.square_search_starts,
+                    tolerance=args.square_search_tolerance,
+                    maxiter=args.square_search_maxiter,
+                )
+                square_search_seconds += time.monotonic() - square_search_started
+                if args.verbose:
+                    print(
+                        "square search: "
+                        f"{last_square_search_result.status}, "
+                        f"starts={last_square_search_result.starts}, "
+                        f"max_overlap={last_square_search_result.max_overlap}"
+                    )
 
         while cegar_iterations < args.max_iterations:
             cegar_iterations += 1
@@ -4080,46 +4131,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             if truncated:
                 status = "unknown"
                 break
-            if args.center_search:
-                center_search_started = time.monotonic()
-                last_center_search_result = search_center_feasible_model(
-                    last_boxes,
-                    x_lines=x_lines,
-                    y_lines=y_lines,
-                    denominator=denominator,
-                    starts=args.center_search_starts,
-                    tolerance=args.center_search_tolerance,
-                )
-                center_search_seconds += time.monotonic() - center_search_started
-                if args.verbose:
-                    print(
-                        "center search: "
-                        f"{last_center_search_result.status}, "
-                        f"starts={last_center_search_result.starts}, "
-                        f"min_margin={last_center_search_result.min_margin}"
-                    )
-            if args.square_search:
-                square_search_started = time.monotonic()
-                last_square_search_result = search_square_feasible_model(
-                    last_boxes,
-                    x_lines=x_lines,
-                    y_lines=y_lines,
-                    denominator=denominator,
-                    starts=args.square_search_starts,
-                    tolerance=args.square_search_tolerance,
-                )
-                square_search_seconds += time.monotonic() - square_search_started
-                if args.verbose:
-                    print(
-                        "square search: "
-                        f"{last_square_search_result.status}, "
-                        f"starts={last_square_search_result.starts}, "
-                        f"max_overlap={last_square_search_result.max_overlap}"
-                    )
+            run_diagnostic_searches()
             status = "sat"
             break
         else:
             status = "iteration_limit"
+            if args.search_on_limit and last_boxes:
+                run_diagnostic_searches()
 
         result: dict[str, object] = {
             "status": status,
@@ -4266,11 +4284,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "center_search": args.center_search,
             "center_search_starts": args.center_search_starts,
             "center_search_tolerance": args.center_search_tolerance,
+            "center_search_maxiter": args.center_search_maxiter,
             "center_search_seconds": center_search_seconds,
             "square_search": args.square_search,
             "square_search_starts": args.square_search_starts,
             "square_search_tolerance": args.square_search_tolerance,
+            "square_search_maxiter": args.square_search_maxiter,
             "square_search_seconds": square_search_seconds,
+            "search_on_limit": args.search_on_limit,
             "center_interval_check_seconds": center_interval_check_seconds,
             "elapsed_seconds": time.monotonic() - started,
             "solver_stats": solver.accum_stats(),
@@ -4559,6 +4580,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="number of deterministic starts for --center-search",
     )
     parser.add_argument(
+        "--center-search-maxiter",
+        type=int,
+        default=1000,
+        help="SLSQP iteration budget per start for --center-search",
+    )
+    parser.add_argument(
         "--center-search-tolerance",
         type=float,
         default=1e-9,
@@ -4580,10 +4607,24 @@ def build_parser() -> argparse.ArgumentParser:
         help="number of deterministic starts for --square-search",
     )
     parser.add_argument(
+        "--square-search-maxiter",
+        type=int,
+        default=1000,
+        help="SLSQP iteration budget per start for --square-search",
+    )
+    parser.add_argument(
         "--square-search-tolerance",
         type=float,
         default=1e-8,
         help="maximum separating-axis overlap tolerated by --square-search",
+    )
+    parser.add_argument(
+        "--search-on-limit",
+        action="store_true",
+        help=(
+            "when the CEGAR loop hits --max-iterations, still run any enabled "
+            "diagnostic center/square search on the last SAT model"
+        ),
     )
     parser.add_argument(
         "--center-interval-cuts",
