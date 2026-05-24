@@ -399,6 +399,95 @@ theorem exists_linearFunctional_halfWidth_sum_le_center_projection_of_disjoint_o
     linearFunctional_halfWidth_sum_le_center_projection_of_strictSeparates_openUnitSquare
       hcircle₁ hcircle₂ hsep⟩
 
+/--
+Unit-direction form of the scalar support-function consequence of disjointness.
+
+The preceding theorem produces a nonzero scalar direction.  Since the support
+inequality is positively homogeneous in that direction, this version normalizes
+the coefficients to lie on the unit circle.
+-/
+theorem exists_unitDirection_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare
+    {p q : Point} {c₁ s₁ c₂ s₂ : ℝ}
+    (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+    (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+    (hdisj : Disjoint (openUnitSquare p c₁ s₁) (openUnitSquare q c₂ s₂)) :
+    ∃ a b : ℝ,
+      a ^ 2 + b ^ 2 = 1 ∧
+      (|a * c₁ + b * s₁| + |-(a * s₁) + b * c₁|) / 2
+          + (|a * c₂ + b * s₂| + |-(a * s₂) + b * c₂|) / 2
+        ≤ a * (q.1 - p.1) + b * (q.2 - p.2) := by
+  obtain ⟨a, b, hnonzero, hineq⟩ :=
+    exists_linearFunctional_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare
+      hcircle₁ hcircle₂ hdisj
+  let n : ℝ := Real.sqrt (a ^ 2 + b ^ 2)
+  have hsum_pos : 0 < a ^ 2 + b ^ 2 := by
+    by_contra hnot
+    have hle : a ^ 2 + b ^ 2 ≤ 0 := le_of_not_gt hnot
+    have ha0 : a = 0 := by nlinarith [sq_nonneg a, sq_nonneg b]
+    have hb0 : b = 0 := by nlinarith [sq_nonneg a, sq_nonneg b]
+    rcases hnonzero with ha | hb
+    · exact ha ha0
+    · exact hb hb0
+  have hn_pos : 0 < n := by
+    dsimp [n]
+    exact Real.sqrt_pos.2 hsum_pos
+  let μ : ℝ := 1 / n
+  have hμ_pos : 0 < μ := by
+    dsimp [μ]
+    positivity
+  have hμ_nonneg : 0 ≤ μ := le_of_lt hμ_pos
+  let A : ℝ := μ * a
+  let B : ℝ := μ * b
+  have hunit : A ^ 2 + B ^ 2 = 1 := by
+    have hn_sq : n ^ 2 = a ^ 2 + b ^ 2 := by
+      dsimp [n]
+      exact Real.sq_sqrt (le_of_lt hsum_pos)
+    dsimp [A, B, μ]
+    field_simp [ne_of_gt hn_pos]
+    nlinarith
+  let L : ℝ :=
+    (|a * c₁ + b * s₁| + |-(a * s₁) + b * c₁|) / 2
+      + (|a * c₂ + b * s₂| + |-(a * s₂) + b * c₂|) / 2
+  let R : ℝ := a * (q.1 - p.1) + b * (q.2 - p.2)
+  have hineqLR : L ≤ R := by
+    simpa [L, R] using hineq
+  have hscaled : μ * L ≤ μ * R :=
+    mul_le_mul_of_nonneg_left hineqLR hμ_nonneg
+  have hleft :
+      (|A * c₁ + B * s₁| + |-(A * s₁) + B * c₁|) / 2
+          + (|A * c₂ + B * s₂| + |-(A * s₂) + B * c₂|) / 2 =
+        μ * L := by
+    have h₁ : |A * c₁ + B * s₁| = μ * |a * c₁ + b * s₁| := by
+      have harg : A * c₁ + B * s₁ = μ * (a * c₁ + b * s₁) := by
+        dsimp [A, B]
+        ring
+      rw [harg, abs_mul, abs_of_nonneg hμ_nonneg]
+    have h₂ : |-(A * s₁) + B * c₁| = μ * |-(a * s₁) + b * c₁| := by
+      have harg : -(A * s₁) + B * c₁ = μ * (-(a * s₁) + b * c₁) := by
+        dsimp [A, B]
+        ring
+      rw [harg, abs_mul, abs_of_nonneg hμ_nonneg]
+    have h₃ : |A * c₂ + B * s₂| = μ * |a * c₂ + b * s₂| := by
+      have harg : A * c₂ + B * s₂ = μ * (a * c₂ + b * s₂) := by
+        dsimp [A, B]
+        ring
+      rw [harg, abs_mul, abs_of_nonneg hμ_nonneg]
+    have h₄ : |-(A * s₂) + B * c₂| = μ * |-(a * s₂) + b * c₂| := by
+      have harg : -(A * s₂) + B * c₂ = μ * (-(a * s₂) + b * c₂) := by
+        dsimp [A, B]
+        ring
+      rw [harg, abs_mul, abs_of_nonneg hμ_nonneg]
+    rw [h₁, h₂, h₃, h₄]
+    dsimp [L]
+    ring
+  have hright :
+      A * (q.1 - p.1) + B * (q.2 - p.2) = μ * R := by
+    dsimp [A, B, R]
+    ring
+  refine ⟨A, B, hunit, ?_⟩
+  rw [hleft, hright]
+  exact hscaled
+
 /-- Span of three real coordinates. -/
 def span3 (x y z : ℝ) : ℝ :=
   max x (max y z) - min x (min y z)

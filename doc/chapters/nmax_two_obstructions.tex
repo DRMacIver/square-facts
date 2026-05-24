@@ -117,13 +117,14 @@ functional.  It also checks the support-function consequence of such a
 separator: in the separator's nonzero direction, the projected center
 displacement is at least the sum of the two projected half-widths.  Lean
 packages this directly from disjointness by expanding the abstract continuous
-linear functional into ordinary scalar coefficients \((a,b)\), not both zero.
-What remains is not the existence of
-some separator, but the finite-axis/contact specialization needed by the corner
-proof: the remaining adjacent-contact proof must justify the converse
-sliding/replacement or separating-axis direction, reducing arbitrary rotated
-contacts to one of these checked relative-projection, support-threshold, or
-half-width-ordered configurations, or replace that reduction by a direct
+linear functional into ordinary scalar coefficients \((a,b)\), not both zero,
+and then normalizing them to a unit direction.  What remains is not the
+existence of some separator, but the finite-axis/contact specialization needed
+by the corner proof: the remaining adjacent-contact proof must justify the
+converse sliding/replacement or separating-axis direction, reducing arbitrary
+rotated contacts to one of these checked relative-projection,
+support-threshold, or half-width-ordered configurations, or replace that
+reduction by a direct
 rotated-contact estimate.
 This coordinate gap is a sufficient endpoint for the checked determinant
 calculation, not a direct consequence of rotated disjointness.  For example,

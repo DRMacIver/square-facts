@@ -451,6 +451,7 @@ SquareFacts.ElementaryObstructions.linearFunctional_center_add_halfWidth_le_of_o
 SquareFacts.ElementaryObstructions.linearFunctional_center_sub_halfWidth_ge_of_lt_openUnitSquare
 SquareFacts.ElementaryObstructions.linearFunctional_halfWidth_sum_le_center_projection_of_strictSeparates_openUnitSquare
 SquareFacts.ElementaryObstructions.exists_linearFunctional_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare
+SquareFacts.ElementaryObstructions.exists_unitDirection_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare
 SquareFacts.ElementaryObstructions.openUnitSquare_disjoint_of_relative_coordinate_sep
 SquareFacts.ElementaryObstructions.axisAlignedCorner_gap_of_disjoint_outside
 SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half
@@ -747,7 +748,7 @@ reuse.
    nonzero direction, the center displacement is at least the sum of the two
    projected half-widths.  This is also packaged directly from disjointness by
    expanding the abstract linear functional into nonzero scalar coordinate
-   coefficients.  The
+   coefficients, and then normalized to a unit direction.  The
    missing direction is the finite-axis/contact specialization needed to replace
    that arbitrary separating direction by one of the checked
    relative-projection, support-threshold, or half-width-ordered configurations.

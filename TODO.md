@@ -87,7 +87,7 @@ consequence of a strict separating line: the projected center displacement in
 that line's nonzero normal direction is at least the sum of the two projected
 half-widths.  This has also been packaged directly from disjointness by
 expanding the abstract linear functional into nonzero scalar coordinate
-coefficients.
+coefficients, and then normalized to a unit direction.
 The remaining work is therefore the finite-axis/contact specialization replacing
 that arbitrary scalar separator by one of the square axes, or another
 sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
@@ -437,6 +437,9 @@ used for the even wide-strip lower thresholds.
   scalar theorem: any two disjoint rotated open squares have coefficients
   `(a,b)`, not both zero, whose projected center displacement is at least the sum
   of the two projected half-widths in direction `(a,b)`.
+- `SquareFacts.ElementaryObstructions.exists_unitDirection_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare`:
+  normalizes that nonzero scalar direction, giving the same support inequality
+  with `a ^ 2 + b ^ 2 = 1`.
 - `SquareFacts.ElementaryObstructions.openUnitSquare_disjoint_of_relative_coordinate_sep`:
   proves the sufficient half of the arbitrary-orientation separating-axis
   criterion: if two square centers are separated along one square's displayed
