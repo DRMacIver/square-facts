@@ -156,6 +156,15 @@ class OrderStripRule:
 
 
 @dataclass(frozen=True)
+class RectangleAxisInterval:
+    low: int
+    high: int
+    atlas_index: int
+    inside: frozenset[int]
+    span: int
+
+
+@dataclass(frozen=True)
 class CenterSearchResult:
     status: str
     starts: int
@@ -2042,6 +2051,76 @@ def add_center_interval_cut(
     return add_clause(solver, tuple(sorted(set(clause))))
 
 
+def rectangle_axis_intervals(
+    boxes: Sequence[CenterBox],
+    *,
+    lows: Sequence[int],
+    highs: Sequence[int],
+    lines: Sequence[int],
+    denominator: int,
+    axis: str,
+    check_order: str,
+) -> list[RectangleAxisInterval]:
+    intervals: list[RectangleAxisInterval] = []
+    for low in lows:
+        for high in highs:
+            if high <= low:
+                continue
+            if axis == "x":
+                inside = frozenset(
+                    box.square
+                    for box in boxes
+                    if low <= box.x_low and box.x_high <= high
+                )
+            else:
+                inside = frozenset(
+                    box.square
+                    for box in boxes
+                    if low <= box.y_low and box.y_high <= high
+                )
+            intervals.append(
+                RectangleAxisInterval(
+                    low=low,
+                    high=high,
+                    atlas_index=atlas_index(lines[high] - lines[low], denominator),
+                    inside=inside,
+                    span=lines[high] - lines[low],
+                )
+            )
+    if check_order == "balanced":
+        full_span = lines[-1] - lines[0]
+        return sorted(
+            intervals,
+            key=lambda interval: (
+                -len(interval.inside),
+                -interval.span,
+                abs(lines[interval.low] + lines[interval.high] - full_span),
+                interval.low,
+                interval.high,
+            ),
+        )
+    return sorted(intervals, key=lambda interval: (interval.low, interval.high))
+
+
+def rectangle_interval_pairs(
+    x_intervals: Sequence[RectangleAxisInterval],
+    y_intervals: Sequence[RectangleAxisInterval],
+    *,
+    check_order: str,
+) -> Iterator[tuple[RectangleAxisInterval, RectangleAxisInterval]]:
+    if check_order == "balanced":
+        for rank_sum in range(len(x_intervals) + len(y_intervals) - 1):
+            first_x = max(0, rank_sum - len(y_intervals) + 1)
+            last_x = min(len(x_intervals) - 1, rank_sum)
+            for x_rank in range(first_x, last_x + 1):
+                yield x_intervals[x_rank], y_intervals[rank_sum - x_rank]
+        return
+
+    for x_interval in x_intervals:
+        for y_interval in y_intervals:
+            yield x_interval, y_interval
+
+
 def find_rectangle_violations(
     boxes: Sequence[CenterBox],
     *,
@@ -2052,6 +2131,7 @@ def find_rectangle_violations(
     max_violations: int,
     max_rectangle_checks: int,
     selection: str,
+    check_order: str,
 ) -> tuple[list[RectangleViolation], int, bool]:
     x_lefts = sorted({box.x_low for box in boxes})
     x_rights = sorted({box.x_high for box in boxes})
@@ -2062,59 +2142,57 @@ def find_rectangle_violations(
     best_by_key: dict[tuple[int, int, int, int, int], RectangleViolation] = {}
     first_violations: list[RectangleViolation] = []
 
-    for left in x_lefts:
-        for right in x_rights:
-            if right <= left:
-                continue
-            width_index = atlas_index(x_lines[right] - x_lines[left], denominator)
-            for bottom in y_bottoms:
-                for top in y_tops:
-                    if top <= bottom:
-                        continue
-                    if checks >= max_rectangle_checks:
-                        truncated = True
-                        break
-                    checks += 1
-                    inside = tuple(
-                        box.square
-                        for box in boxes
-                        if left <= box.x_low
-                        and box.x_high <= right
-                        and bottom <= box.y_low
-                        and box.y_high <= top
-                    )
-                    if len(inside) <= 1:
-                        continue
-                    height_index = atlas_index(
-                        y_lines[top] - y_lines[bottom],
-                        denominator,
-                    )
-                    upper = atlas.upper_bound(width_index, height_index)
-                    if upper is None or len(inside) <= upper:
-                        continue
-                    violation = RectangleViolation(
-                        left=left,
-                        right=right,
-                        bottom=bottom,
-                        top=top,
-                        width_index=width_index,
-                        height_index=height_index,
-                        upper=upper,
-                        inside=inside,
-                    )
-                    if selection == "first":
-                        first_violations.append(violation)
-                        if len(first_violations) >= max_violations:
-                            return first_violations, checks, False
-                        continue
-                    key = (left, right, bottom, top, upper)
-                    best_by_key[key] = violation
-                if truncated:
-                    break
-            if truncated:
-                break
-        if truncated:
+    x_intervals = rectangle_axis_intervals(
+        boxes,
+        lows=x_lefts,
+        highs=x_rights,
+        lines=x_lines,
+        denominator=denominator,
+        axis="x",
+        check_order=check_order,
+    )
+    y_intervals = rectangle_axis_intervals(
+        boxes,
+        lows=y_bottoms,
+        highs=y_tops,
+        lines=y_lines,
+        denominator=denominator,
+        axis="y",
+        check_order=check_order,
+    )
+
+    for x_interval, y_interval in rectangle_interval_pairs(
+        x_intervals,
+        y_intervals,
+        check_order=check_order,
+    ):
+        if checks >= max_rectangle_checks:
+            truncated = True
             break
+        checks += 1
+        inside = tuple(sorted(x_interval.inside & y_interval.inside))
+        if len(inside) <= 1:
+            continue
+        upper = atlas.upper_bound(x_interval.atlas_index, y_interval.atlas_index)
+        if upper is None or len(inside) <= upper:
+            continue
+        violation = RectangleViolation(
+            left=x_interval.low,
+            right=x_interval.high,
+            bottom=y_interval.low,
+            top=y_interval.high,
+            width_index=x_interval.atlas_index,
+            height_index=y_interval.atlas_index,
+            upper=upper,
+            inside=inside,
+        )
+        if selection == "first":
+            first_violations.append(violation)
+            if len(first_violations) >= max_violations:
+                return first_violations, checks, False
+            continue
+        key = (violation.left, violation.right, violation.bottom, violation.top, upper)
+        best_by_key[key] = violation
 
     violations = sorted(
         best_by_key.values(),
@@ -3503,6 +3581,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 max_violations=args.max_violations_per_iteration,
                 max_rectangle_checks=rectangle_check_limit,
                 selection=args.rectangle_violation_selection,
+                check_order=args.rectangle_check_order,
             )
             cegar_rectangle_scan_seconds += time.monotonic() - rectangle_scan_started
             last_violations = violations
@@ -4031,6 +4110,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "rectangle_check_growth_factor": args.rectangle_check_growth_factor,
             "max_rectangle_check_limit_used": max_rectangle_check_limit_used,
             "rectangle_violation_selection": args.rectangle_violation_selection,
+            "rectangle_check_order": args.rectangle_check_order,
             "max_exact_rectangle_clauses_per_rule": (
                 args.max_exact_rectangle_clauses_per_rule
             ),
@@ -4437,6 +4517,16 @@ def build_parser() -> argparse.ArgumentParser:
             "best scans all candidate rectangles and cuts the strongest "
             "maximal violations; first stops after the first violated "
             "rectangles found, which is still sound but may add weaker cuts"
+        ),
+    )
+    parser.add_argument(
+        "--rectangle-check-order",
+        choices=["lex", "balanced"],
+        default="lex",
+        help=(
+            "order used for capped rectangle scans; lex preserves the nested "
+            "boundary loop, balanced prioritizes x/y intervals containing "
+            "many current boxes and interleaves their cross-product by rank"
         ),
     )
     parser.add_argument(
