@@ -125,6 +125,14 @@ used for the even wide-strip lower thresholds.
   wide-strip regime, three disjoint centers with horizontal span at most `w`
   have vertical span at least `1 / w`, conditional on the quoted center-area
   input.
+- `SquareFacts.ElementaryObstructions.wideStrip_ordered_pair_gap_lower`:
+  checked the adjacent-gap estimate in the exact wide-strip upper proof:
+  ordered disjoint centers in a width-`w` strip are separated vertically by at
+  least `sqrt(1 - w^2)`.
+- `SquareFacts.ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_centerArea`:
+  checked the consecutive-triple estimate in the exact wide-strip upper proof:
+  in the wide-strip regime, the sum of two adjacent ordered gaps is at least
+  `1 / w`, conditional on the quoted center-area input.
 - `SquareFacts.ElementaryObstructions.no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`:
   checked the ordered-center upper-bound reduction for
   Corollary `cor:exact-four-square-sheared-threshold`, still conditional on the
@@ -374,6 +382,8 @@ used for the even wide-strip lower thresholds.
    the exact four-square ordered-span upper calculation,
    the conditional ordered no-four reduction below the exact four-square
    threshold,
+   the exact wide-strip adjacent-gap and consecutive-triple geometric
+   estimates,
    the exact wide-strip paired-gap upper summation and parity simplification,
    the unsheared rational-offset endpoint-coordinate simplification,
    the unsheared rational-offset scalar height-numerator bounds, translated

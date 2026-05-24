@@ -1626,6 +1626,67 @@ theorem wideStrip_three_verticalSpan_lower_of_centerArea
     hcircleA hcircleB hcircleC hAB' hAC' hBC'
 
 /--
+The adjacent-gap estimate used in the upper-bound half of
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+In a width-`w` strip, two ordered disjoint centers have vertical gap at least
+`sqrt (1 - w ^ 2)`.
+-/
+theorem wideStrip_ordered_pair_gap_lower
+    {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    {P Q : Point} {cP sP cQ sQ : ℝ}
+    (hP : P ∈ RectangleScore.rectangle w h)
+    (hQ : Q ∈ RectangleScore.rectangle w h)
+    (horder : P.2 ≤ Q.2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hdisj : Disjoint (openUnitSquare P cP sP) (openUnitSquare Q cQ sQ)) :
+    Real.sqrt (1 - w ^ 2) ≤ Q.2 - P.2 := by
+  have hw0 : 0 ≤ w := le_of_lt (wideStrip_width_pos hw)
+  have hwle : w ≤ 1 := le_of_lt hw1
+  have hhoriz : |Q.1 - P.1| ≤ w := by
+    rcases (by simpa [RectangleScore.rectangle] using hP) with ⟨hPlo, hPhi⟩
+    rcases (by simpa [RectangleScore.rectangle] using hQ) with ⟨hQlo, hQhi⟩
+    simpa using abs_sub_le_of_mem_span hQlo.1 hQhi.1 hPlo.1 hPhi.1
+  have hdist : 1 ≤ sqDistance P Q := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleP hcircleQ hdisj
+  exact vertical_gap_ge_sqrt_one_sub_sq_of_sqDistance_ge_one
+    hw0 hwle hhoriz horder hdist
+
+/--
+The consecutive-triple gap estimate used in the upper-bound half of
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+Assuming the quoted center-area input, three ordered disjoint centers in a
+width-`w` strip have the sum of their two adjacent vertical gaps at least
+`1 / w`.
+-/
+theorem wideStrip_ordered_triple_gap_sum_lower_of_centerArea
+    (hcenterArea : CenterAreaLemma)
+    {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    {P₀ P₁ P₂ : Point} {c₀ s₀ c₁ s₁ c₂ s₂ : ℝ}
+    (hP₀ : P₀ ∈ RectangleScore.rectangle w h)
+    (hP₁ : P₁ ∈ RectangleScore.rectangle w h)
+    (hP₂ : P₂ ∈ RectangleScore.rectangle w h)
+    (h01_order : P₀.2 ≤ P₁.2) (h12_order : P₁.2 ≤ P₂.2)
+    (hcircle₀ : c₀ ^ 2 + s₀ ^ 2 = 1)
+    (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+    (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+    (h01 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₁ c₁ s₁))
+    (h02 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₂ c₂ s₂))
+    (h12 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₂ c₂ s₂)) :
+    1 / w ≤ (P₁.2 - P₀.2) + (P₂.2 - P₁.2) := by
+  have hspan : 1 / w ≤ verticalSpan3 P₀ P₁ P₂ :=
+    wideStrip_three_verticalSpan_lower_of_centerArea
+      hcenterArea hw hw1
+      (horizontalSpan3_le_rectangle hP₀ hP₁ hP₂)
+      hcircle₀ hcircle₁ hcircle₂ h01 h02 h12
+  have hspan_eq : verticalSpan3 P₀ P₁ P₂ = P₂.2 - P₀.2 :=
+    verticalSpan3_eq_right_sub_left_of_le h01_order h12_order
+  linarith
+
+/--
 Ordered-center upper-bound reduction for
 Corollary `cor:exact-four-square-sheared-threshold`.
 
