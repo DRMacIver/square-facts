@@ -466,6 +466,7 @@ SquareFacts.LatticeConstructions.rationalOffsetLayeredRows_noShear_openUnitSquar
 SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction
 SquareFacts.LatticeConstructions.fourSquareShearedGrid_openUnitSquares_construction
 SquareFacts.LatticeConstructions.sixSquareShearedGrid_openUnitSquares_construction
+SquareFacts.LatticeConstructions.wideStripTwo_openUnitSquares_construction
 SquareFacts.LatticeConstructions.wideStripOddGapSumLower
 SquareFacts.LatticeConstructions.wideStripEvenGapSumLower
 SquareFacts.LatticeConstructions.wideStripOddGapThreshold_simplify
@@ -498,7 +499,8 @@ reuse.
    in both side orders, the small 45-degree layered-square table, rectangular
    sheared grid, its side-interchanged wide-strip specialization, four- and
    six-square sheared-grid corollaries, general two-column odd-chain
-   construction, five-square corner-centre construction, and tiled
+   construction, the two-corner construction for the `n = 2` exact wide-strip
+   lower threshold, five-square corner-centre construction, and tiled
    corner-centre construction.  The paired-gap summation used in the exact
    wide sheared-strip band upper bound, the ordered-span calculation used
    in the exact four-square sheared upper bound, and the conditional

@@ -305,6 +305,11 @@ used for the even wide-strip lower thresholds.
   checked the side-interchanged rectangular sheared grid, including rectangle
   containment in `R*s x (Q/s + R*sqrt(1 - s^2))`, pairwise disjointness, and
   cardinality `(R + 1) * (Q + 1)`.
+- `SquareFacts.LatticeConstructions.wideStripTwo_openUnitSquares_construction`:
+  checked the two-corner `n = 2` lower construction in
+  Corollary `cor:exact-wide-sheared-strip-bands`, with centers at `(0,0)` and
+  `(w, sqrt(1 - w^2))`, common direction `(w, sqrt(1 - w^2))`, rectangle
+  containment, pairwise disjointness, and cardinality `2`.
 - `SquareFacts.LatticeConstructions.wideStripEven_openUnitSquares_construction`:
   checked the even construction half of
   Corollary `cor:exact-wide-sheared-strip-bands`: for width `w` and height at
@@ -364,8 +369,9 @@ used for the even wide-strip lower thresholds.
    layered-square table, displayed rational-offset layered-row finite examples,
    the parameterized rational-offset count/disjointness certificate, rectangular
    sheared grid, four- and six-square sheared-grid lower corollaries, general
-   two-column odd-chain construction, the side-interchanged even wide-strip
-   construction, the exact four-square ordered-span upper calculation,
+   two-column odd-chain construction, the two-corner `n = 2` exact wide-strip
+   lower construction, the side-interchanged even wide-strip construction,
+   the exact four-square ordered-span upper calculation,
    the conditional ordered no-four reduction below the exact four-square
    threshold,
    the exact wide-strip paired-gap upper summation and parity simplification,

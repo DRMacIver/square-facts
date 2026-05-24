@@ -3728,6 +3728,81 @@ theorem swappedRectangularShearedGrid_openUnitSquares_construction
     swappedRectangularShearedGrid_pairwiseDisjoint hs0 hcircle_gamma,
     rectangularShearedGrid_card R Q⟩
 
+/-- The two-corner construction used for the `n = 2` lower threshold in
+Corollary `cor:exact-wide-sheared-strip-bands`. -/
+noncomputable def wideStripTwoCenter (w d : ℝ) : Fin 2 → Point
+  | 0 => (0, 0)
+  | 1 => (w, d)
+
+theorem wideStripTwoCenter_mem_rectangle
+    {w h d : ℝ} (hw0 : 0 ≤ w) (hd0 : 0 ≤ d) (hh : d ≤ h) :
+    ∀ i : Fin 2, wideStripTwoCenter w d i ∈ RectangleScore.rectangle w h := by
+  intro i
+  fin_cases i
+  · change (0 : ℝ) ∈ Set.Icc (0 : ℝ) w ∧ (0 : ℝ) ∈ Set.Icc (0 : ℝ) h
+    exact ⟨⟨by norm_num, hw0⟩, ⟨by norm_num, le_trans hd0 hh⟩⟩
+  · change w ∈ Set.Icc (0 : ℝ) w ∧ d ∈ Set.Icc (0 : ℝ) h
+    exact ⟨⟨hw0, le_rfl⟩, ⟨hd0, hh⟩⟩
+
+theorem wideStripTwo_pairwiseDisjoint
+    {w d : ℝ} (hcircle : w ^ 2 + d ^ 2 = 1) :
+    Pairwise
+      (fun i j : Fin 2 =>
+        Disjoint
+          (openUnitSquare (wideStripTwoCenter w d i) w d)
+          (openUnitSquare (wideStripTwoCenter w d j) w d)) := by
+  intro i j hij
+  fin_cases i <;> fin_cases j
+  · exact False.elim (hij rfl)
+  · apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hsep : 1 ≤ |w * w + d * d| := by
+      rw [show w * w + d * d = 1 by simpa [pow_two] using hcircle]
+      norm_num
+    simpa [wideStripTwoCenter] using hsep
+  · apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hsep : 1 ≤ |(-w) * w + (-d) * d| := by
+      rw [show (-w) * w + (-d) * d = -1 by nlinarith [hcircle]]
+      norm_num
+    simpa [wideStripTwoCenter] using hsep
+  · exact False.elim (hij rfl)
+
+/--
+The two-center lower construction in Corollary
+`cor:exact-wide-sheared-strip-bands`.
+
+For `0 < w ≤ 1`, two unit-square interiors fit with centers at opposite
+corners of the `w × sqrt (1 - w ^ 2)` center rectangle, using the line between
+the centers as a square axis.
+-/
+theorem wideStripTwo_openUnitSquares_construction
+    {w h : ℝ} (hw0 : 0 < w) (hw1 : w ≤ 1)
+    (hh : Real.sqrt (1 - w ^ 2) ≤ h) :
+    let d : ℝ := Real.sqrt (1 - w ^ 2)
+    (∀ i : Fin 2, wideStripTwoCenter w d i ∈ RectangleScore.rectangle w h) ∧
+    w ^ 2 + d ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Fin 2 =>
+        Disjoint
+          (openUnitSquare (wideStripTwoCenter w d i) w d)
+          (openUnitSquare (wideStripTwoCenter w d j) w d)) ∧
+    Fintype.card (Fin 2) = 2 := by
+  intro d
+  subst d
+  have hw_nonneg : 0 ≤ w := le_of_lt hw0
+  have hrad : 0 ≤ 1 - w ^ 2 := by
+    have hsq : w ^ 2 ≤ (1 : ℝ) ^ 2 :=
+      (sq_le_sq₀ hw_nonneg (by norm_num)).2 hw1
+    nlinarith
+  have hd_nonneg : 0 ≤ Real.sqrt (1 - w ^ 2) := Real.sqrt_nonneg _
+  have hcircle : w ^ 2 + (Real.sqrt (1 - w ^ 2)) ^ 2 = 1 := by
+    rw [Real.sq_sqrt hrad]
+    ring
+  exact ⟨
+    wideStripTwoCenter_mem_rectangle hw_nonneg hd_nonneg hh,
+    hcircle,
+    wideStripTwo_pairwiseDisjoint hcircle,
+    by simp⟩
+
 private theorem rectangle_mem_of_le
     {W H a b : ℝ} {p : Point} (hW : W ≤ a) (hH : H ≤ b)
     (hp : p ∈ RectangleScore.rectangle W H) :
