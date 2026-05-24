@@ -115,6 +115,28 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--refinement-suggestion-source",
         "history",
     ),
+    "promoted-kmtotalizer-rect250-center-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--center-search",
+    ),
+    "promoted-kmtotalizer-rect250-center-interval-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--center-interval-cuts",
+    ),
     "promoted-kmtotalizer-rect250-chain-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -559,6 +581,12 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
     assert isinstance(case, dict)
     suggestions = result.get("refinement_suggestions") or []
     first_suggestion = suggestions[0] if isinstance(suggestions, list) and suggestions else {}
+    center_search = result.get("center_search_result") or {}
+    if not isinstance(center_search, dict):
+        center_search = {}
+    center_interval = result.get("last_center_interval_check") or {}
+    if not isinstance(center_interval, dict):
+        center_interval = {}
     iterations = int(result.get("cegar_iterations", 0) or 0)
     elapsed_seconds = float(result.get("elapsed_seconds", 0.0))
     rectangle_scan_seconds = float(result.get("cegar_rectangle_scan_seconds", 0.0))
@@ -594,6 +622,12 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "solve_seconds": f"{float(result.get('cegar_solve_seconds', 0.0)):.6f}",
         "model_decode_seconds": (
             f"{float(result.get('cegar_model_decode_seconds', 0.0)):.6f}"
+        ),
+        "center_search_seconds": (
+            f"{float(result.get('center_search_seconds', 0.0)):.6f}"
+        ),
+        "center_interval_check_seconds": (
+            f"{float(result.get('center_interval_check_seconds', 0.0)):.6f}"
         ),
         "pairwise_scan_seconds": (
             f"{float(result.get('cegar_pairwise_scan_seconds', 0.0)):.6f}"
@@ -650,6 +684,15 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
             "",
         ),
         "lazy_pairwise_cut_mode": result.get("lazy_pairwise_cut_mode", ""),
+        "center_search": result.get("center_search", ""),
+        "center_search_status": center_search.get("status", ""),
+        "center_search_starts": center_search.get("starts", ""),
+        "center_search_min_margin": center_search.get("min_margin", ""),
+        "center_interval_cuts": result.get("center_interval_cuts", ""),
+        "center_interval_status": center_interval.get("status", ""),
+        "center_interval_nodes": center_interval.get("nodes", ""),
+        "center_interval_depth": center_interval.get("resolution_depth", ""),
+        "center_interval_max_nodes": result.get("center_interval_max_nodes", ""),
         "triple_area_cuts": result.get("triple_area_cuts", ""),
         "max_triple_area_violations_per_iteration": result.get(
             "max_triple_area_violations_per_iteration",
@@ -703,6 +746,7 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
             "total_ordered_chain_violations",
             "",
         ),
+        "center_interval_cuts_added": result.get("lazy_center_interval_cuts", ""),
         "rectangle_rules": result.get("lazy_rectangle_rules", ""),
         "total_rectangle_violations": result.get("total_rectangle_violations", ""),
         "total_rectangle_checks": result.get("total_rectangle_checks", ""),
@@ -1002,13 +1046,14 @@ def main() -> None:
                     print(
                         "  {status}: iterations={iterations}, vars={vars}, "
                         "triple_cuts={triple_cuts}, chain_cuts={chain_cuts}, "
-                        "rectangle_cuts={cuts}, "
+                        "center_cuts={center_cuts}, rectangle_cuts={cuts}, "
                         "elapsed={elapsed:.3f}s".format(
                             status=result.get("status"),
                             iterations=result.get("cegar_iterations", 0),
                             vars=result.get("variables", "-"),
                             triple_cuts=result.get("lazy_triple_area_cuts", 0),
                             chain_cuts=result.get("lazy_ordered_chain_cuts", 0),
+                            center_cuts=result.get("lazy_center_interval_cuts", 0),
                             cuts=result.get("lazy_rectangle_cuts", 0),
                             elapsed=float(result.get("elapsed_seconds", 0.0)),
                         ),
