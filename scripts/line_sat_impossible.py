@@ -866,6 +866,24 @@ def maximal_rectangle_violations(
     return maximal
 
 
+def rectangle_check_limit_for_iteration(
+    args: argparse.Namespace,
+    iteration: int,
+) -> int:
+    if (
+        args.initial_rectangle_checks <= 0
+        or args.rectangle_check_growth_interval <= 0
+    ):
+        return args.max_rectangle_checks
+    phases = (iteration - 1) // args.rectangle_check_growth_interval
+    limit = args.initial_rectangle_checks
+    for _ in range(phases):
+        if limit >= args.max_rectangle_checks:
+            return args.max_rectangle_checks
+        limit *= args.rectangle_check_growth_factor
+    return min(limit, args.max_rectangle_checks)
+
+
 def rectangle_cardinality_key(
     violation: RectangleViolation,
 ) -> tuple[int, int, int, int, int]:
@@ -1524,6 +1542,18 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     b = parse_fraction(args.b, "--b")
     if args.n <= 0:
         raise SystemExit("--n must be positive")
+    if args.max_rectangle_checks < 0:
+        raise SystemExit("--max-rectangle-checks must be nonnegative")
+    if args.initial_rectangle_checks < 0:
+        raise SystemExit("--initial-rectangle-checks must be nonnegative")
+    if args.rectangle_check_growth_interval < 0:
+        raise SystemExit("--rectangle-check-growth-interval must be nonnegative")
+    if (
+        args.initial_rectangle_checks > 0
+        and args.rectangle_check_growth_interval > 0
+        and args.rectangle_check_growth_factor < 2
+    ):
+        raise SystemExit("--rectangle-check-growth-factor must be at least 2")
     extra_x = parse_extra_lines(args.extra_x_line, "--extra-x-line")
     extra_y = parse_extra_lines(args.extra_y_line, "--extra-y-line")
     if args.break_vertical_reflection:
@@ -1590,6 +1620,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     last_pairwise_violations: list[PairwiseViolation] = []
     last_violations: list[RectangleViolation] = []
     last_rectangle_checks = 0
+    last_rectangle_check_limit = args.max_rectangle_checks
+    max_rectangle_check_limit_used = 0
     last_rectangle_checks_truncated = False
     total_pairwise_violations = 0
     total_rectangle_violations = 0
@@ -1726,6 +1758,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             cegar_pairwise_scan_seconds += time.monotonic() - pairwise_scan_started
             last_pairwise_violations = pairwise_violations
             total_pairwise_violations += len(pairwise_violations)
+            rectangle_check_limit = rectangle_check_limit_for_iteration(
+                args,
+                cegar_iterations,
+            )
+            max_rectangle_check_limit_used = max(
+                max_rectangle_check_limit_used,
+                rectangle_check_limit,
+            )
             rectangle_scan_started = time.monotonic()
             violations, checks, truncated = find_rectangle_violations(
                 last_boxes,
@@ -1734,12 +1774,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 denominator=denominator,
                 atlas=atlas,
                 max_violations=args.max_violations_per_iteration,
-                max_rectangle_checks=args.max_rectangle_checks,
+                max_rectangle_checks=rectangle_check_limit,
                 selection=args.rectangle_violation_selection,
             )
             cegar_rectangle_scan_seconds += time.monotonic() - rectangle_scan_started
             last_violations = violations
             last_rectangle_checks = checks
+            last_rectangle_check_limit = rectangle_check_limit
             last_rectangle_checks_truncated = truncated
             total_rectangle_violations += len(violations)
             total_rectangle_checks += checks
@@ -1747,7 +1788,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 print(
                     "iteration "
                     f"{cegar_iterations}: sat in {solve_elapsed:.3f}s, "
-                    f"rectangle_checks={checks}"
+                    f"rectangle_checks={checks}/{rectangle_check_limit}"
                     f"{' (truncated)' if truncated else ''}, "
                     f"pairwise_violations={len(pairwise_violations)}, "
                     f"rectangle_violations={len(violations)}"
@@ -2014,12 +2055,19 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 args.max_pairwise_violations_per_iteration
             ),
             "max_rectangle_checks": args.max_rectangle_checks,
+            "initial_rectangle_checks": args.initial_rectangle_checks,
+            "rectangle_check_growth_interval": (
+                args.rectangle_check_growth_interval
+            ),
+            "rectangle_check_growth_factor": args.rectangle_check_growth_factor,
+            "max_rectangle_check_limit_used": max_rectangle_check_limit_used,
             "rectangle_violation_selection": args.rectangle_violation_selection,
             "max_exact_rectangle_clauses_per_rule": (
                 args.max_exact_rectangle_clauses_per_rule
             ),
             "exact_rectangle_subset_order": args.exact_rectangle_subset_order,
             "last_rectangle_checks": last_rectangle_checks,
+            "last_rectangle_check_limit": last_rectangle_check_limit,
             "last_rectangle_checks_truncated": last_rectangle_checks_truncated,
             "total_pairwise_violations": total_pairwise_violations,
             "total_rectangle_violations": total_rectangle_violations,
@@ -2166,6 +2214,30 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument("--max-rectangle-checks", type=int, default=2_000_000)
+    parser.add_argument(
+        "--initial-rectangle-checks",
+        type=int,
+        default=0,
+        help=(
+            "if positive, start capped rectangle scans at this many candidate "
+            "checks and grow them during CEGAR up to --max-rectangle-checks"
+        ),
+    )
+    parser.add_argument(
+        "--rectangle-check-growth-interval",
+        type=int,
+        default=0,
+        help=(
+            "number of CEGAR iterations between adaptive rectangle-check "
+            "budget increases; zero disables adaptive growth"
+        ),
+    )
+    parser.add_argument(
+        "--rectangle-check-growth-factor",
+        type=int,
+        default=2,
+        help="integer multiplier for adaptive rectangle-check budget growth",
+    )
     parser.add_argument("--max-violations-per-iteration", type=int, default=8)
     parser.add_argument(
         "--rectangle-violation-selection",

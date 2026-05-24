@@ -112,6 +112,22 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--max-rectangle-checks",
         "1000",
     ),
+    "promoted-kmtotalizer-adaptive-rect-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "2000000",
+        "--initial-rectangle-checks",
+        "250",
+        "--rectangle-check-growth-interval",
+        "100",
+        "--rectangle-check-growth-factor",
+        "4",
+    ),
     "promoted-kmtotalizer-expanded-pairwise-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -451,6 +467,20 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "rectangle_cut_mode": result.get("rectangle_cut_mode", ""),
         "rectangle_violation_selection": result.get(
             "rectangle_violation_selection",
+            "",
+        ),
+        "max_rectangle_checks": result.get("max_rectangle_checks", ""),
+        "initial_rectangle_checks": result.get("initial_rectangle_checks", ""),
+        "rectangle_check_growth_interval": result.get(
+            "rectangle_check_growth_interval",
+            "",
+        ),
+        "rectangle_check_growth_factor": result.get(
+            "rectangle_check_growth_factor",
+            "",
+        ),
+        "max_rectangle_check_limit_used": result.get(
+            "max_rectangle_check_limit_used",
             "",
         ),
         "exact_cap": result.get("max_exact_rectangle_clauses_per_rule", ""),
