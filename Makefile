@@ -44,6 +44,7 @@ LINE_SAT_ARGS ?= --a 0.67 --b 3.72 --n 6 --max-iterations 50 --verbose --out $(B
 LINE_SAT_BENCHMARK_ARGS ?= --max-iterations 10 --variant exact-lazy --variant promoted-lazy --out-dir $(BUILD_DIR)/line-sat/benchmark
 LINE_SAT_HARD_BENCHMARK_ARGS ?= --case 3.49,4.57,25 --case 4.99,4.94,35 --max-iterations 50 --variant promoted-lazy --variant promoted-kmtotalizer-lazy --out-dir $(BUILD_DIR)/line-sat/hard-benchmark
 LINE_SAT_SOLVER_BENCHMARK_ARGS ?= --case 3.49,4.57,25 --case 4.99,4.94,35 --max-iterations 50 --variant promoted-kmtotalizer-lazy --solver glucose3 --solver cadical153 --out-dir $(BUILD_DIR)/line-sat/solver-benchmark
+LINE_SAT_REFINEMENT_BENCHMARK_ARGS ?= --case 3.49,4.57,25 --case 4.99,4.94,35 --max-iterations 50 --variant promoted-kmtotalizer-lazy --solver cadical153 --line-refinement-passes 2 --refinement-lines-per-pass 8 --out-dir $(BUILD_DIR)/line-sat/refinement-benchmark
 MINIZINC_ARGS ?= --a 1.96 --b 2.00 --n 7 --grid 0.20 --cut-mode box --max-iterations 3 --minizinc-time-limit-ms 10000 --out $(BUILD_DIR)/minizinc/1p96x2p00-n7-grid0p20.json
 SCIP_CENTER_ARGS ?= --a 1.96 --b 2.00 --grid 0.20 --cut-mode box --max-iterations 20 --scip-time-limit 10 --out $(BUILD_DIR)/scip/1p96x2p00-grid0p20.json
 CBC_CENTER_ARGS ?= --solver cbc --a 4.99 --b 4.94 --grid 0.25 --cut-mode box --max-iterations 20 --solver-time-limit 10 --no-axis-cardinality-cuts --no-rectangle-cardinality-cuts --atlas-cut-max-subset-size 3 --ordered-chain-max-violations 16 --ordered-chain-batch-max-cuts 50000 --no-center-search --progress --out $(BUILD_DIR)/cbc/4p99x4p94-grid0p25.json
@@ -52,7 +53,7 @@ CELL_CHECK_ARGS ?= $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 CORNER_THREE_ARGS ?= --a 0.22 --b 1.98 --max-nodes 250000 --max-depth 65
 export PDFLATEX
 
-.PHONY: all pdf doc literature-sources python-env figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag sat-impossible line-sat-impossible line-sat-benchmark line-sat-hard-benchmark line-sat-solver-benchmark minizinc-impossible scip-center-opt cbc-center-opt sat-rotated-box-probe check-cell-packing corner-three-search rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable cegar-unavoidable random-search-campaign witness lean check clean
+.PHONY: all pdf doc literature-sources python-env figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag sat-impossible line-sat-impossible line-sat-benchmark line-sat-hard-benchmark line-sat-solver-benchmark line-sat-refinement-benchmark minizinc-impossible scip-center-opt cbc-center-opt sat-rotated-box-probe check-cell-packing corner-three-search rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable cegar-unavoidable random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -249,6 +250,13 @@ line-sat-solver-benchmark:
 		exit 1; \
 	fi
 	$(PYTHON) scripts/line_sat_benchmark.py $(LINE_SAT_SOLVER_BENCHMARK_ARGS)
+
+line-sat-refinement-benchmark:
+	@if [ ! -x "$(PYTHON)" ]; then \
+		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
+		exit 1; \
+	fi
+	$(PYTHON) scripts/line_sat_benchmark.py $(LINE_SAT_REFINEMENT_BENCHMARK_ARGS)
 
 minizinc-impossible:
 	@if [ ! -x "$(PYTHON)" ]; then \
