@@ -181,6 +181,8 @@ class SquareSearchResult:
     sum_overlap_squared: float | None
     message: str
     squares: tuple[tuple[float, float, float], ...] | None = None
+    worst_pair: tuple[int, int] | None = None
+    worst_margin: float | None = None
 
 
 @dataclass(frozen=True)
@@ -1774,15 +1776,26 @@ def square_pair_margin(left: Sequence[float], right: Sequence[float]) -> float:
 def square_overlap_score(
     squares: Sequence[Sequence[float]],
 ) -> tuple[float, float]:
-    max_overlap = 0.0
+    max_overlap, sum_overlap_squared, _, _ = square_overlap_details(squares)
+    return max_overlap, sum_overlap_squared
+
+
+def square_overlap_details(
+    squares: Sequence[Sequence[float]],
+) -> tuple[float, float, tuple[int, int] | None, float | None]:
     sum_overlap_squared = 0.0
-    for first, second in itertools.combinations(squares, 2):
-        margin = square_pair_margin(first, second)
+    worst_pair: tuple[int, int] | None = None
+    worst_margin: float | None = None
+    for first_index, second_index in itertools.combinations(range(len(squares)), 2):
+        margin = square_pair_margin(squares[first_index], squares[second_index])
+        if worst_margin is None or margin < worst_margin:
+            worst_margin = margin
+            worst_pair = (first_index, second_index)
         if margin < 0.0:
             overlap = -margin
-            max_overlap = max(max_overlap, overlap)
             sum_overlap_squared += overlap * overlap
-    return max_overlap, sum_overlap_squared
+    max_overlap = max(0.0, -worst_margin) if worst_margin is not None else 0.0
+    return max_overlap, sum_overlap_squared, worst_pair, worst_margin
 
 
 def square_search_start(
@@ -1873,6 +1886,8 @@ def search_square_feasible_model(
             sum_overlap_squared=0.0,
             message="no pair constraints",
             squares=squares,
+            worst_pair=None,
+            worst_margin=None,
         )
 
     try:
@@ -1904,6 +1919,8 @@ def search_square_feasible_model(
     best_point: np.ndarray | None = None
     best_overlap: float | None = None
     best_sum: float | None = None
+    best_worst_pair: tuple[int, int] | None = None
+    best_worst_margin: float | None = None
     best_message = "no optimization run"
     bounded_starts = max(1, starts)
     for start_index in range(bounded_starts):
@@ -1915,11 +1932,16 @@ def search_square_feasible_model(
             method="SLSQP",
             options={"maxiter": maxiter, "ftol": 1e-12, "disp": False},
         )
-        overlap, sum_overlap = square_overlap_score(unpack(result.x))
+        squares = unpack(result.x)
+        overlap, sum_overlap, worst_pair, worst_margin = square_overlap_details(
+            squares
+        )
         if best_sum is None or sum_overlap < best_sum:
             best_point = result.x
             best_overlap = overlap
             best_sum = sum_overlap
+            best_worst_pair = worst_pair
+            best_worst_margin = worst_margin
             best_message = str(result.message)
         if overlap <= tolerance:
             return SquareSearchResult(
@@ -1928,7 +1950,9 @@ def search_square_feasible_model(
                 max_overlap=overlap,
                 sum_overlap_squared=sum_overlap,
                 message=str(result.message),
-                squares=tuple(unpack(result.x)),
+                squares=tuple(squares),
+                worst_pair=worst_pair,
+                worst_margin=worst_margin,
             )
 
     squares = tuple(unpack(best_point)) if best_point is not None else None
@@ -1939,6 +1963,8 @@ def search_square_feasible_model(
         sum_overlap_squared=best_sum,
         message=best_message,
         squares=squares,
+        worst_pair=best_worst_pair,
+        worst_margin=best_worst_margin,
     )
 
 
@@ -1948,8 +1974,11 @@ def square_search_payload(result: SquareSearchResult) -> dict[str, object]:
         "starts": result.starts,
         "max_overlap": result.max_overlap,
         "sum_overlap_squared": result.sum_overlap_squared,
+        "worst_margin": result.worst_margin,
         "message": result.message,
     }
+    if result.worst_pair is not None:
+        payload["worst_pair"] = [index + 1 for index in result.worst_pair]
     if result.squares is not None:
         payload["squares"] = [
             {"x": x, "y": y, "theta": theta}

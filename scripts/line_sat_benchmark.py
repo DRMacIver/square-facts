@@ -1248,6 +1248,12 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
             "sum_overlap_squared",
             "",
         ),
+        "square_search_worst_pair": (
+            ",".join(str(index) for index in square_search.get("worst_pair", []))
+            if isinstance(square_search.get("worst_pair"), list)
+            else ""
+        ),
+        "square_search_worst_margin": square_search.get("worst_margin", ""),
         "search_on_limit": result.get("search_on_limit", ""),
         "center_interval_cuts": result.get("center_interval_cuts", ""),
         "center_interval_status": center_interval.get("status", ""),
