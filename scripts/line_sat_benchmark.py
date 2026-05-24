@@ -282,25 +282,60 @@ def refinement_line_additions(
     existing_x: set[str],
     existing_y: set[str],
     limit: int,
+    selection: str,
 ) -> tuple[list[str], list[str]]:
     suggestions = result.get("refinement_suggestions") or []
     if not isinstance(suggestions, list) or limit <= 0:
         return [], []
     extra_x: list[str] = []
     extra_y: list[str] = []
-    for suggestion in suggestions:
+
+    def add_suggestion(suggestion: object) -> bool:
         if not isinstance(suggestion, dict):
-            continue
+            return False
         coordinate = suggestion.get("coordinate")
         axis = suggestion.get("axis")
         if not isinstance(coordinate, str):
-            continue
+            return False
         if axis == "x" and coordinate not in existing_x:
             extra_x.append(coordinate)
             existing_x.add(coordinate)
-        elif axis == "y" and coordinate not in existing_y:
+            return True
+        if axis == "y" and coordinate not in existing_y:
             extra_y.append(coordinate)
             existing_y.add(coordinate)
+            return True
+        return False
+
+    if selection == "balanced":
+        by_axis: dict[str, list[object]] = {"x": [], "y": []}
+        for suggestion in suggestions:
+            if isinstance(suggestion, dict) and suggestion.get("axis") in by_axis:
+                by_axis[str(suggestion["axis"])].append(suggestion)
+        first_axis = "x"
+        for suggestion in suggestions:
+            if isinstance(suggestion, dict) and suggestion.get("axis") in by_axis:
+                first_axis = str(suggestion["axis"])
+                break
+        axes = [first_axis, "y" if first_axis == "x" else "x"]
+        offsets = {"x": 0, "y": 0}
+        while len(extra_x) + len(extra_y) < limit:
+            changed = False
+            for axis in axes:
+                while offsets[axis] < len(by_axis[axis]):
+                    suggestion = by_axis[axis][offsets[axis]]
+                    offsets[axis] += 1
+                    if add_suggestion(suggestion):
+                        changed = True
+                        break
+                if len(extra_x) + len(extra_y) >= limit:
+                    break
+            if not changed:
+                break
+        return extra_x, extra_y
+
+    for suggestion in suggestions:
+        add_suggestion(suggestion)
         if len(extra_x) + len(extra_y) >= limit:
             break
     return extra_x, extra_y
@@ -318,6 +353,7 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "b": case.get("b", ""),
         "n": case.get("n", ""),
         "refinement_pass": result.get("refinement_pass", ""),
+        "refinement_line_selection": result.get("refinement_line_selection", ""),
         "status": result.get("status", ""),
         "elapsed_seconds": f"{float(result.get('elapsed_seconds', 0.0)):.6f}",
         "iterations": result.get("cegar_iterations", ""),
@@ -440,6 +476,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="maximum suggested x/y lines inserted before each refinement rerun",
     )
     parser.add_argument(
+        "--refinement-line-selection",
+        choices=["score", "balanced"],
+        default="score",
+        help=(
+            "how to choose suggested x/y lines during refinement passes; "
+            "score keeps the highest-scoring suggestions, balanced alternates "
+            "between x and y suggestions"
+        ),
+    )
+    parser.add_argument(
         "--out-dir",
         type=Path,
         default=Path("build/line-sat/benchmark"),
@@ -458,10 +504,16 @@ def main() -> None:
     variants = args.variant or ["exact-lazy"]
     solvers = args.solver or ["glucose3"]
     results: list[dict[str, object]] = []
+    refinement_suggestion_multiplier = (
+        2 if args.refinement_line_selection == "balanced" else 1
+    )
     suggestion_count = (
         args.refinement_suggestions
         if args.line_refinement_passes == 0
-        else max(args.refinement_suggestions, args.refinement_lines_per_pass)
+        else max(
+            args.refinement_suggestions,
+            refinement_suggestion_multiplier * args.refinement_lines_per_pass,
+        )
     )
     for case in cases:
         for variant in variants:
@@ -500,6 +552,9 @@ def main() -> None:
                         solver=solver,
                     )
                     result["refinement_pass"] = refinement_pass
+                    result["refinement_line_selection"] = (
+                        args.refinement_line_selection
+                    )
                     results.append(result)
                     print(
                         "  {status}: iterations={iterations}, vars={vars}, "
@@ -519,6 +574,7 @@ def main() -> None:
                         existing_x=seen_x,
                         existing_y=seen_y,
                         limit=args.refinement_lines_per_pass,
+                        selection=args.refinement_line_selection,
                     )
                     result["refinement_lines_added"] = len(added_x) + len(added_y)
                     if not added_x and not added_y:
