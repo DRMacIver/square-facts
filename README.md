@@ -677,4 +677,5 @@ reuse.
    determinant failure and the full non-obtuse endpoint conditions force the
    outside-center displacement to be strictly up-left, and the sharp support
    bounds plus the compact outside-center distance then give determinant at
-   least one.
+   least one.  The positive first-local-coordinate same-orientation subcase is
+   also checked in the necessary absolute-determinant form.

@@ -5552,6 +5552,59 @@ lemma rightUpper_cornerSupport_det_ge_one_of_localSep
       nlinarith
 
 /--
+Scalar support inequality for the signed right/upper adjacent branch when the
+positive separation is in the first local coordinate.
+
+In the subcase where the upper square is not itself beyond the right support
+line, determinant failure forces the displacement to have the form `(-X, Y)`;
+this lemma is the corresponding support calculation.
+-/
+lemma rightUpper_cornerSupport_det_ge_one_of_firstLocalSep
+    {c s X Y : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hX : 0 ≤ X) (hY : 0 ≤ Y)
+    (hsep : 1 ≤ -X * c + Y * s)
+    (hd : X ^ 2 + Y ^ 2 ≤ 2) :
+    1 ≤ ((1 + c + s) / 2) * (X + Y) - X * Y := by
+  have hs_pos : 0 < s := by
+    by_contra hnot
+    have hs_nonpos : s ≤ 0 := le_of_not_gt hnot
+    have hs_eq : s = 0 := le_antisymm hs_nonpos hs0
+    subst s
+    nlinarith
+  have hs_le_one : s ≤ 1 := by nlinarith [sq_nonneg c, sq_nonneg (s - 1)]
+  have hYge : 1 ≤ Y := by
+    have hYposprod : 1 ≤ Y * s := by nlinarith
+    nlinarith [mul_le_mul_of_nonneg_left hs_le_one hY]
+  have hXle : X ≤ 1 := by
+    by_contra hnot
+    have hXgt : 1 < X := lt_of_not_ge hnot
+    nlinarith
+  have hYlower : (1 + X * c) / s ≤ Y := by
+    rw [div_le_iff₀ hs_pos]
+    nlinarith
+  have hfactor_nonneg : 0 ≤ (1 + c + s) / 2 - X := by nlinarith
+  have hmul := mul_le_mul_of_nonneg_left hYlower hfactor_nonneg
+  have hmin :
+      1 ≤ ((1 + c + s) / 2) * (X + (1 + X * c) / s)
+        - X * ((1 + X * c) / s) := by
+    have hF0 : 0 ≤ 1 + c - s := by nlinarith
+    have hX01 : 0 ≤ 1 - X := by linarith
+    have hrepr :
+        (1 + c + s) * (s * X + (1 + X * c)) - 2 * X * (1 + X * c) - s * 2 =
+          (1 - X) * (1 + c - s) + X * (2 * c * s) + 2 * c * X * (1 - X) := by
+      nlinarith
+    have hFnonneg :
+        0 ≤ (1 + c + s) * (s * X + (1 + X * c))
+          - 2 * X * (1 + X * c) - s * 2 := by
+      rw [hrepr]
+      positivity
+    field_simp [ne_of_gt hs_pos]
+    nlinarith
+  nlinarith
+
+/--
 Positive local-separation determinant branch for the normalized right/upper
 adjacent geometry.
 
@@ -5611,6 +5664,90 @@ lemma rightUpper_det_ge_one_of_localSep
     rw [hdet_expr]
     nlinarith
   linarith
+
+/--
+Positive first-local-coordinate branch for the normalized right/upper adjacent
+geometry.
+
+This branch has to be stated as a squared determinant estimate: the signed
+determinant can be negative in this case, but its absolute value is still at
+least `1`.
+-/
+lemma rightUpper_det_sq_ge_one_of_firstLocalSep
+    {c s x y u v : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hx : (1 + c + s) / 2 ≤ x)
+    (hv : (1 + c + s) / 2 ≤ v)
+    (hBC : (u - x) ^ 2 + (v - y) ^ 2 ≤ 2)
+    (hleft : x * (u - x) + y * (v - y) ≤ 0)
+    (hright : 0 ≤ u * (u - x) + v * (v - y))
+    (halpha : 1 ≤ (u - x) * c + (v - y) * s) :
+    1 ≤ (x * v - y * u) ^ 2 := by
+  have hcs_nonneg : 0 ≤ c + s := by positivity
+  have hcs_sq_ge_one : 1 ≤ (c + s) ^ 2 := by
+    nlinarith [mul_nonneg hc0 hs0]
+  have hcs_ge_one : 1 ≤ c + s :=
+    (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) hcs_nonneg).1
+      (by simpa using hcs_sq_ge_one)
+  have hHge_one : 1 ≤ (1 + c + s) / 2 := by nlinarith
+  have hx_one : 1 ≤ x := le_trans hHge_one hx
+  have hBCge : 1 ≤ (u - x) ^ 2 + (v - y) ^ 2 := by
+    have hperp_nonneg : 0 ≤ (-(u - x) * s + (v - y) * c) ^ 2 := sq_nonneg _
+    have halpha_nonneg : 0 ≤ (u - x) * c + (v - y) * s := by linarith
+    have halpha_sq : 1 ≤ ((u - x) * c + (v - y) * s) ^ 2 :=
+      by
+        have hsq := (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) halpha_nonneg).2 halpha
+        simpa using hsq
+    have hsum :
+        ((u - x) * c + (v - y) * s) ^ 2
+          + (-(u - x) * s + (v - y) * c) ^ 2 =
+            (u - x) ^ 2 + (v - y) ^ 2 := by
+      nlinarith
+    nlinarith
+  by_cases hu : 1 ≤ u
+  · have hBdot : 0 ≤ x * (x - u) + y * (y - v) := by nlinarith
+    exact sameSide_right_det_sq_ge_one hx_one hu hBCge hBdot hright
+  · have hu_lt : u < 1 := lt_of_not_ge hu
+    set X : ℝ := x - u
+    set Y : ℝ := v - y
+    have hX_nonneg : 0 ≤ X := by dsimp [X]; linarith
+    have hY_nonneg : 0 ≤ Y := by
+      dsimp [Y]
+      by_contra hnot
+      have hY_neg : v - y < 0 := lt_of_not_ge hnot
+      have hsep_nonpos : (u - x) * c + (v - y) * s ≤ 0 := by
+        have hdx_nonpos : u - x ≤ 0 := by linarith
+        have hfirst : (u - x) * c ≤ 0 :=
+          mul_nonpos_of_nonpos_of_nonneg hdx_nonpos hc0
+        have hsecond : (v - y) * s ≤ 0 :=
+          mul_nonpos_of_nonpos_of_nonneg (le_of_lt hY_neg) hs0
+        linarith
+      linarith
+    have hsepXY : 1 ≤ -X * c + Y * s := by
+      dsimp [X, Y]
+      simpa using halpha
+    have hdXY : X ^ 2 + Y ^ 2 ≤ 2 := by
+      dsimp [X, Y]
+      nlinarith
+    have hcorner : 1 ≤ ((1 + c + s) / 2) * (X + Y) - X * Y :=
+      rightUpper_cornerSupport_det_ge_one_of_firstLocalSep
+        hc0 hs0 hcircle hX_nonneg hY_nonneg hsepXY hdXY
+    have hcorner_le_det :
+        ((1 + c + s) / 2) * (X + Y) - X * Y ≤ x * v - y * u := by
+      have hxpart : ((1 + c + s) / 2) * Y ≤ x * Y :=
+        mul_le_mul_of_nonneg_right hx hY_nonneg
+      have hvpart : ((1 + c + s) / 2) * X ≤ v * X :=
+        mul_le_mul_of_nonneg_right hv hX_nonneg
+      have hdet_expr : x * v - y * u = x * Y + v * X - X * Y := by
+        dsimp [X, Y]
+        ring
+      rw [hdet_expr]
+      nlinarith
+    have hdet_ge : 1 ≤ x * v - y * u := by linarith
+    have hdet_nonneg : 0 ≤ x * v - y * u := by linarith
+    have hsq := (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) hdet_nonneg).2 hdet_ge
+    simpa using hsq
 
 /--
 Point-level right/upper determinant-failure positivity step.
@@ -5789,6 +5926,70 @@ lemma adjacentRightAbove_triangleArea_ge_half_of_sameOrientation_localSep
   norm_num
   rw [abs_of_nonneg hdet_nonneg]
   linarith
+
+/--
+Point-level determinant branch for same-orientation right/upper adjacent
+outside squares with positive first local-coordinate separation.
+
+Unlike the positive second-coordinate branch, the signed determinant is not
+forced to be positive here; the checked conclusion is the absolute determinant
+bound in squared form.
+-/
+lemma adjacentRightAbove_det_sq_ge_one_of_sameOrientation_firstLocalSep
+    {B C : Point} {c s : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B c s → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C c s → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (halpha : 1 ≤ (C.1 - B.1) * c + (C.2 - B.2) * s) :
+    1 ≤ (B.1 * C.2 - B.2 * C.1) ^ 2 := by
+  have hx : ((1 : ℝ) + c + s) / 2 ≤ B.1 :=
+    center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right
+      (q := B) (c := c) (s := s) hcircle hB_right
+  have hv : ((1 : ℝ) + c + s) / 2 ≤ C.2 :=
+    center_secondCoord_ge_half_add_half_sum_of_openUnitSquare_above
+      (q := C) (c := c) (s := s) hcircle hC_above
+  have hBCcoord : (C.1 - B.1) ^ 2 + (C.2 - B.2) ^ 2 ≤ 2 := by
+    have hBCle : sqDistance B C ≤ 2 := le_of_lt hBCsmall
+    simpa [sqDistance] using hBCle
+  have hleft : B.1 * (C.1 - B.1) + B.2 * (C.2 - B.2) ≤ 0 := by
+    have hBdot : 0 ≤ dotAt B ((0, 0) : Point) C := hnonobtuse.2.1
+    unfold dotAt at hBdot
+    norm_num at hBdot
+    linarith
+  have hright :
+      0 ≤ C.1 * (C.1 - B.1) + C.2 * (C.2 - B.2) := by
+    have hCdot : 0 ≤ dotAt C ((0, 0) : Point) B := hnonobtuse.2.2
+    unfold dotAt at hCdot
+    norm_num at hCdot
+    linarith
+  exact rightUpper_det_sq_ge_one_of_firstLocalSep
+    (c := c) (s := s) (x := B.1) (y := B.2) (u := C.1) (v := C.2)
+    hc0 hs0 hcircle hx hv hBCcoord hleft hright halpha
+
+/--
+Triangle-area form of
+`adjacentRightAbove_det_sq_ge_one_of_sameOrientation_firstLocalSep`.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_sameOrientation_firstLocalSep
+    {B C : Point} {c s : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B c s → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C c s → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (halpha : 1 ≤ (C.1 - B.1) * c + (C.2 - B.2) * s) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  exact triangleArea_origin_ge_half_of_det_sq_ge_one
+    (adjacentRightAbove_det_sq_ge_one_of_sameOrientation_firstLocalSep
+      hc0 hs0 hcircle hB_right hC_above hBCsmall hnonobtuse halpha)
 
 /--
 Axis-aligned extremal corner calculation used by the restored center-area

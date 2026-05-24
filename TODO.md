@@ -215,6 +215,11 @@ used for the even wide-strip lower thresholds.
   local-separation case.  With sharp `(1 + c + s) / 2` right/upper support
   bounds and outside-center displacement length at most `sqrt 2`, the
   determinant is at least `1`.
+- `SquareFacts.ElementaryObstructions.rightUpper_cornerSupport_det_ge_one_of_firstLocalSep`
+  and `SquareFacts.ElementaryObstructions.rightUpper_det_sq_ge_one_of_firstLocalSep`:
+  check the positive first-local-coordinate branch.  This branch needs an
+  absolute-determinant conclusion: the signed determinant can be negative, but
+  its square is at least `1`.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_positive_cross`
   and
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_capacity`:
@@ -227,6 +232,11 @@ used for the even wide-strip lower thresholds.
   and
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_sameOrientation_localSep`:
   prove the positive second-local-coordinate branch of the common-orientation
+  right/upper adjacent case at point level.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_sq_ge_one_of_sameOrientation_firstLocalSep`
+  and
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_sameOrientation_firstLocalSep`:
+  prove the positive first-local-coordinate branch of the common-orientation
   right/upper adjacent case at point level.
 - `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_horizontal_gap`
   and `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_vertical_gap`:
