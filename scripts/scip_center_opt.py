@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SCIP optimization workbench for center-cell packing upper bounds.
+"""MILP optimization workbench for center-cell packing upper bounds.
 
 This is an opt-in CEGAR experiment, separate from routine atlas closure.  It
 uses one binary variable per grid cell and maximizes the number of occupied
@@ -20,7 +20,9 @@ from pathlib import Path
 from typing import Sequence
 
 import numpy as np
-from pyscipopt import Model, quicksum
+import mip
+from pyscipopt import Model as ScipModel
+from pyscipopt import quicksum as scip_quicksum
 
 from sat_impossible import (
     Atlas,
@@ -89,6 +91,227 @@ class RectangleCutStats:
     filtered_candidates: int
 
 
+@dataclass(frozen=True)
+class SolveSnapshot:
+    status: str
+    has_solution: bool
+    objective_value: float | None
+    primal_bound: float | None
+    dual_bound: float | None
+    gap: float | None
+    solving_time: float
+    nodes: int | None
+
+
+class CenterMilpModel:
+    solver_name: str
+    variables: Sequence[object]
+
+    def add_at_most(self, region: Sequence[int], bound: int) -> None:
+        raise NotImplementedError
+
+    def optimize(self) -> SolveSnapshot:
+        raise NotImplementedError
+
+    def selected_variables(self) -> list[int]:
+        raise NotImplementedError
+
+    def prepare_for_constraints(self) -> None:
+        return None
+
+    def set_start(self, selected: Sequence[int]) -> None:
+        return None
+
+
+class ScipCenterMilpModel(CenterMilpModel):
+    solver_name = "scip"
+
+    def __init__(
+        self,
+        variable_count: int,
+        quiet: bool,
+        time_limit: float,
+        node_limit: int,
+        gap_limit: float,
+        preprocess: bool,
+    ) -> None:
+        self.model = ScipModel("square-facts-center-cell-opt")
+        if quiet:
+            self.model.hideOutput()
+        if time_limit > 0:
+            self.model.setParam("limits/time", time_limit)
+        if node_limit > 0:
+            self.model.setParam("limits/nodes", node_limit)
+        if gap_limit > 0:
+            self.model.setParam("limits/gap", gap_limit)
+        self.variables = [
+            self.model.addVar(vtype="B", name=f"x_{index}")
+            for index in range(1, variable_count + 1)
+        ]
+        self.model.setObjective(scip_quicksum(self.variables), "maximize")
+
+    def add_at_most(self, region: Sequence[int], bound: int) -> None:
+        self.model.addCons(
+            scip_quicksum(self.variables[index - 1] for index in region) <= bound
+        )
+
+    def optimize(self) -> SolveSnapshot:
+        self.model.optimize()
+        status = str(self.model.getStatus())
+        solving_time = self.model.getSolvingTime()
+        nodes = self.model.getNNodes()
+        if self.model.getNSols() == 0:
+            return SolveSnapshot(
+                status=status,
+                has_solution=False,
+                objective_value=None,
+                primal_bound=None,
+                dual_bound=None,
+                gap=None,
+                solving_time=solving_time,
+                nodes=nodes,
+            )
+        return SolveSnapshot(
+            status=status,
+            has_solution=True,
+            objective_value=self.model.getObjVal(),
+            primal_bound=self.model.getPrimalbound(),
+            dual_bound=self.model.getDualbound(),
+            gap=self.model.getGap(),
+            solving_time=solving_time,
+            nodes=nodes,
+        )
+
+    def selected_variables(self) -> list[int]:
+        return [
+            index
+            for index, variable in enumerate(self.variables, start=1)
+            if self.model.getVal(variable) > 0.5
+        ]
+
+    def prepare_for_constraints(self) -> None:
+        self.model.freeTransform()
+
+
+class CbcCenterMilpModel(CenterMilpModel):
+    solver_name = "cbc"
+
+    def __init__(
+        self,
+        variable_count: int,
+        quiet: bool,
+        time_limit: float,
+        node_limit: int,
+        gap_limit: float,
+        preprocess: bool,
+    ) -> None:
+        self.variable_count = variable_count
+        self.quiet = quiet
+        self.time_limit = time_limit
+        self.node_limit = node_limit
+        self.gap_limit = gap_limit
+        self.preprocess = preprocess
+        self.variables = list(range(1, variable_count + 1))
+        self.constraints: list[tuple[tuple[int, ...], int]] = []
+        self.start_indices: tuple[int, ...] = ()
+        self.last_values: list[float | None] = [None for _ in range(variable_count + 1)]
+
+    def add_at_most(self, region: Sequence[int], bound: int) -> None:
+        self.constraints.append((tuple(region), bound))
+
+    def optimize(self) -> SolveSnapshot:
+        model = mip.Model(
+            name="square-facts-center-cell-opt",
+            sense=mip.MAXIMIZE,
+            solver_name=mip.CBC,
+        )
+        model.verbose = 0 if self.quiet else 1
+        # CBC's CGL postprocess path has crashed on dense strip instances in
+        # the Python-MIP/cbcbox binding. The default disables preprocessing for
+        # stability; pass --cbc-preprocess to request CBC's normal path.
+        model.preprocess = -1 if self.preprocess else 0
+        if self.time_limit > 0:
+            model.max_seconds = self.time_limit
+        if self.node_limit > 0:
+            model.max_nodes = self.node_limit
+        if self.gap_limit > 0:
+            model.max_mip_gap = self.gap_limit
+        variables = [
+            model.add_var(var_type=mip.BINARY, name=f"x_{index}")
+            for index in range(1, self.variable_count + 1)
+        ]
+        model.objective = mip.xsum(variables)
+        for region, bound in self.constraints:
+            model += mip.xsum(variables[index - 1] for index in region) <= bound
+        if self.start_indices:
+            start_set = set(self.start_indices)
+            model.start = [
+                (variable, 1.0 if index in start_set else 0.0)
+                for index, variable in enumerate(variables, start=1)
+            ]
+
+        started = time.monotonic()
+        status = model.optimize()
+        solving_time = time.monotonic() - started
+        has_solution = model.num_solutions > 0
+        objective_value = model.objective_value if has_solution else None
+        dual_bound = model.objective_bound
+        gap = model.gap if has_solution else None
+        status_name = status.name.lower()
+        if (
+            status_name == "optimal"
+            and has_solution
+            and gap is not None
+            and math.isfinite(gap)
+            and gap > 1.0e-7
+        ):
+            status_name = "feasible"
+        self.last_values = [None] + [
+            variable.x if variable.x is not None else None for variable in variables
+        ]
+        return SolveSnapshot(
+            status=status_name,
+            has_solution=has_solution,
+            objective_value=objective_value,
+            primal_bound=objective_value,
+            dual_bound=dual_bound,
+            gap=gap,
+            solving_time=solving_time,
+            nodes=None,
+        )
+
+    def selected_variables(self) -> list[int]:
+        return [
+            index
+            for index, value in enumerate(self.last_values[1:], start=1)
+            if value is not None and value > 0.5
+        ]
+
+    def set_start(self, selected: Sequence[int]) -> None:
+        self.start_indices = tuple(sorted(selected))
+
+
+def build_milp_model(args: argparse.Namespace, variable_count: int) -> CenterMilpModel:
+    if args.solver == "scip":
+        return ScipCenterMilpModel(
+            variable_count,
+            args.quiet,
+            args.solver_time_limit,
+            args.solver_node_limit,
+            args.solver_gap_limit,
+        )
+    if args.solver == "cbc":
+        return CbcCenterMilpModel(
+            variable_count,
+            args.quiet,
+            args.solver_time_limit,
+            args.solver_node_limit,
+            args.solver_gap_limit,
+            args.cbc_preprocess,
+        )
+    raise AssertionError(f"unknown solver: {args.solver}")
+
+
 @dataclass
 class CutState:
     records: list[CutRecord] = field(default_factory=list)
@@ -98,7 +321,7 @@ class CutState:
 
     def add(
         self,
-        model: Model,
+        model: CenterMilpModel,
         variables: Sequence[object],
         cells: Sequence[int],
         bound: int,
@@ -116,7 +339,7 @@ class CutState:
             if key in self.keys:
                 return 0
             self.keys.add(key)
-        model.addCons(quicksum(variables[index - 1] for index in region) <= bound)
+        model.add_at_most(region, bound)
         self.total += 1
         if record:
             self.records.append(
@@ -167,17 +390,55 @@ def pairwise_incompatible_pairs(
 
 
 def add_pairwise_constraints(
-    model: Model,
+    model: CenterMilpModel,
     variables: Sequence[object],
     pairs: Sequence[tuple[int, int]],
 ) -> None:
     for first, second in pairs:
-        model.addCons(variables[first - 1] + variables[second - 1] <= 1)
+        model.add_at_most((first, second), 1)
+
+
+def greedy_pairwise_independent_set(
+    variable_count: int,
+    pairs: Sequence[tuple[int, int]],
+    cardinality_cuts: Sequence[tuple[tuple[int, ...], int]] = (),
+) -> list[int]:
+    neighbors: list[set[int]] = [set() for _ in range(variable_count + 1)]
+    for first, second in pairs:
+        neighbors[first].add(second)
+        neighbors[second].add(first)
+
+    cuts_by_variable: list[list[int]] = [[] for _ in range(variable_count + 1)]
+    cut_bounds: list[int] = []
+    for cut_index, (region, bound) in enumerate(cardinality_cuts):
+        cut_bounds.append(bound)
+        for variable in region:
+            cuts_by_variable[variable].append(cut_index)
+    cut_counts = [0 for _ in cut_bounds]
+
+    remaining = set(range(1, variable_count + 1))
+    selected: list[int] = []
+    while remaining:
+        chosen = min(
+            remaining,
+            key=lambda variable: (
+                len(neighbors[variable] & remaining),
+                variable,
+            ),
+        )
+        remaining.remove(chosen)
+        if all(cut_counts[cut_index] < cut_bounds[cut_index] for cut_index in cuts_by_variable[chosen]):
+            selected.append(chosen)
+            for cut_index in cuts_by_variable[chosen]:
+                cut_counts[cut_index] += 1
+            remaining.difference_update(neighbors[chosen])
+    selected.sort()
+    return selected
 
 
 def maybe_add_initial_cut(
     cut_state: CutState,
-    model: Model,
+    model: CenterMilpModel,
     variables: Sequence[object],
     atlas: Atlas,
     cells: list[Cell],
@@ -213,7 +474,7 @@ def maybe_add_initial_cut(
 
 def add_axis_cardinality_cuts(
     cut_state: CutState,
-    model: Model,
+    model: CenterMilpModel,
     variables: Sequence[object],
     atlas: Atlas,
     cells: list[Cell],
@@ -450,7 +711,7 @@ def pareto_rectangle_candidates(
 
 def add_rectangle_cardinality_cuts(
     cut_state: CutState,
-    model: Model,
+    model: CenterMilpModel,
     variables: Sequence[object],
     atlas: Atlas,
     cells: list[Cell],
@@ -506,12 +767,10 @@ def add_rectangle_cardinality_cuts(
     )
 
 
-def selected_variables(model: Model, variables: Sequence[object]) -> list[int]:
-    return [
-        index
-        for index, variable in enumerate(variables, start=1)
-        if model.getVal(variable) > 0.5
-    ]
+def selected_variables(
+    model: CenterMilpModel, variables: Sequence[object]
+) -> list[int]:
+    return model.selected_variables()
 
 
 def find_full_box_violation(
@@ -577,7 +836,7 @@ def find_limited_atlas_violations(
 
 def add_atlas_violation_cuts(
     cut_state: CutState,
-    model: Model,
+    model: CenterMilpModel,
     variables: Sequence[object],
     violations: list[Violation],
     cells: list[Cell],
@@ -632,7 +891,7 @@ def add_atlas_violation_cuts(
 
 def add_rotated_box_violation_cuts(
     cut_state: CutState,
-    model: Model,
+    model: CenterMilpModel,
     variables: Sequence[object],
     violations: list[RotatedBoxViolation],
     cells: list[Cell],
@@ -682,7 +941,7 @@ def add_rotated_box_violation_cuts(
 
 def add_exact_subset_cuts(
     cut_state: CutState,
-    model: Model,
+    model: CenterMilpModel,
     variables: Sequence[object],
     violations: Sequence[TripleAreaViolation | DistanceSqueezeViolation],
     kind: str,
@@ -701,7 +960,7 @@ def add_exact_subset_cuts(
 
 def add_ordered_chain_cuts(
     cut_state: CutState,
-    model: Model,
+    model: CenterMilpModel,
     variables: Sequence[object],
     violations: list[OrderedChainViolation],
     cells: list[Cell],
@@ -878,21 +1137,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         atlas.upper.pop((full_width_index, full_height_index), None)
         atlas.upper.pop((full_height_index, full_width_index), None)
 
-    model = Model("square-facts-center-cell-opt")
-    if args.quiet:
-        model.hideOutput()
-    if args.scip_time_limit > 0:
-        model.setParam("limits/time", args.scip_time_limit)
-    if args.scip_node_limit > 0:
-        model.setParam("limits/nodes", args.scip_node_limit)
-    if args.scip_gap_limit > 0:
-        model.setParam("limits/gap", args.scip_gap_limit)
-
-    variables = [
-        model.addVar(vtype="B", name=f"x_{index}")
-        for index in range(1, len(cells) + 1)
-    ]
-    model.setObjective(quicksum(variables), "maximize")
+    model = build_milp_model(args, len(cells))
+    variables = model.variables
 
     pairwise_pairs = pairwise_incompatible_pairs(
         cells,
@@ -902,6 +1148,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         args.max_pair_constraints,
     )
     add_pairwise_constraints(model, variables, pairwise_pairs)
+    mip_start: list[int] = []
 
     cut_state = CutState()
     rectangle_cut_stats = RectangleCutStats(
@@ -939,8 +1186,35 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             denominator,
         )
 
+    if (
+        args.mip_start == "greedy"
+        and args.solver == "cbc"
+        and rectangle_cut_stats.added == 0
+    ):
+        mip_start = greedy_pairwise_independent_set(
+            len(cells), pairwise_pairs, tuple(cut_state.keys)
+        )
+
+    if args.progress:
+        print(
+            "setup: solver={solver}, grid={columns}x{rows}, vars={variables}, "
+            "pairwise={pairwise}, initial_rect={rect}, initial_axis={axis}, "
+            "mip_start={mip_start}, cut_count={cut_count}".format(
+                solver=args.solver,
+                columns=columns,
+                rows=rows,
+                variables=len(cells),
+                pairwise=len(pairwise_pairs),
+                rect=rectangle_cut_stats.added,
+                axis=initial_axis_cuts,
+                mip_start=len(mip_start),
+                cut_count=cut_state.total,
+            ),
+            flush=True,
+        )
+
     status = "unknown"
-    scip_status = "unknown"
+    solver_status = "unknown"
     cegar_iterations = 0
     last_model: list[int] = []
     last_violations: list[Violation] = []
@@ -954,26 +1228,64 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     last_primal_bound: float | None = None
     last_dual_bound: float | None = None
     last_gap: float | None = None
-    last_scip_solving_time = 0.0
-    last_scip_nodes = 0
+    last_solver_solving_time = 0.0
+    last_solver_nodes: int | None = 0
 
     for cegar_iterations in range(1, args.max_iterations + 1):
-        model.optimize()
-        scip_status = str(model.getStatus())
-        last_scip_solving_time = model.getSolvingTime()
-        last_scip_nodes = model.getNNodes()
-        if model.getNSols() == 0:
-            status = scip_status
+        if (
+            args.mip_start == "greedy"
+            and args.solver == "cbc"
+            and rectangle_cut_stats.added == 0
+        ):
+            mip_start = greedy_pairwise_independent_set(
+                len(cells), pairwise_pairs, tuple(cut_state.keys)
+            )
+            model.set_start(mip_start)
+            if args.progress:
+                print(
+                    f"iteration {cegar_iterations}: mip_start={len(mip_start)}",
+                    flush=True,
+                )
+        iteration_started = time.monotonic()
+        snapshot = model.optimize()
+        solver_status = snapshot.status
+        last_solver_solving_time = snapshot.solving_time
+        last_solver_nodes = snapshot.nodes
+        if not snapshot.has_solution:
+            status = solver_status
+            if args.progress:
+                print(
+                    f"iteration {cegar_iterations}: solve status={solver_status}, "
+                    f"no incumbent, solve_time={snapshot.solving_time:.3f}s",
+                    flush=True,
+                )
             break
 
-        last_objective_value = model.getObjVal()
-        last_primal_bound = model.getPrimalbound()
-        last_dual_bound = model.getDualbound()
-        last_gap = model.getGap()
+        last_objective_value = snapshot.objective_value
+        last_primal_bound = snapshot.primal_bound
+        last_dual_bound = snapshot.dual_bound
+        last_gap = snapshot.gap
         selected = selected_variables(model, variables)
         last_model = selected
         last_center_interval_check = None
         last_center_search_result = None
+
+        if args.progress:
+            print(
+                "iteration {iteration}: solve status={status}, selected={selected}, "
+                "obj={objective}, dual={dual}, gap={gap}, solve_time={solve:.3f}s, "
+                "nodes={nodes}".format(
+                    iteration=cegar_iterations,
+                    status=solver_status,
+                    selected=len(selected),
+                    objective=last_objective_value,
+                    dual=last_dual_bound,
+                    gap=last_gap,
+                    solve=snapshot.solving_time,
+                    nodes=snapshot.nodes,
+                ),
+                flush=True,
+            )
 
         last_violations = find_limited_atlas_violations(
             selected,
@@ -1015,6 +1327,22 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             else []
         )
 
+        if args.progress:
+            print(
+                "iteration {iteration}: violations atlas={atlas}, rotated={rotated}, "
+                "triple_area={triple}, distance_squeeze={squeeze}, "
+                "ordered_chain={chain}, check_time={check:.3f}s".format(
+                    iteration=cegar_iterations,
+                    atlas=len(last_violations),
+                    rotated=len(last_rotated_box_violations),
+                    triple=len(last_triple_area_violations),
+                    squeeze=len(last_distance_squeeze_violations),
+                    chain=len(last_ordered_chain_violations),
+                    check=time.monotonic() - iteration_started - snapshot.solving_time,
+                ),
+                flush=True,
+            )
+
         if (
             not last_violations
             and not last_rotated_box_violations
@@ -1039,7 +1367,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     args.interval_center_max_nodes,
                 )
                 if last_center_interval_check.status == "infeasible":
-                    model.freeTransform()
+                    model.prepare_for_constraints()
                     if cut_state.add(
                         model,
                         variables,
@@ -1049,11 +1377,18 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         center_interval_check_payload(last_center_interval_check),
                     ):
                         continue
-            status = "optimal" if scip_status == "optimal" else scip_status
+            status = "optimal" if solver_status == "optimal" else solver_status
+            if args.progress:
+                print(
+                    f"iteration {cegar_iterations}: no cuts added, stopping with "
+                    f"status={status}",
+                    flush=True,
+                )
             break
 
-        model.freeTransform()
+        model.prepare_for_constraints()
         added = 0
+        previous_counts = dict(cut_state.counts)
         added += add_atlas_violation_cuts(
             cut_state,
             model,
@@ -1107,6 +1442,24 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 "lazy_repeated_model_fallback",
                 {"selected": selected},
             )
+            added = 1
+        if args.progress:
+            delta_counts = {
+                kind: count - previous_counts.get(kind, 0)
+                for kind, count in cut_state.counts.items()
+                if count - previous_counts.get(kind, 0)
+            }
+            print(
+                "iteration {iteration}: added_cuts={added}, cut_delta={delta}, "
+                "total_cuts={total}, elapsed={elapsed:.3f}s".format(
+                    iteration=cegar_iterations,
+                    added=added,
+                    delta=delta_counts,
+                    total=cut_state.total,
+                    elapsed=time.monotonic() - iteration_started,
+                ),
+                flush=True,
+            )
     else:
         status = "iteration_limit"
 
@@ -1134,7 +1487,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
 
     result: dict[str, object] = {
         "status": status,
-        "scip_status": scip_status,
+        "solver": args.solver,
+        "solver_status": solver_status,
+        "cbc_preprocess": args.cbc_preprocess if args.solver == "cbc" else None,
+        "scip_status": solver_status if args.solver == "scip" else None,
         "a": args.a,
         "b": args.b,
         "grid": args.grid,
@@ -1154,6 +1510,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         "gap": last_gap,
         "selected_count": len(last_model),
         "pairwise_constraints": len(pairwise_pairs),
+        "mip_start": args.mip_start,
+        "mip_start_count": len(mip_start),
         "initial_rectangle_cuts": rectangle_cut_stats.added,
         "rectangle_cardinality_cuts": args.rectangle_cardinality_cuts,
         "rectangle_cut_mode": args.rectangle_cut_mode,
@@ -1198,11 +1556,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         "cut_count": cut_state.total,
         "recorded_cut_count": len(cut_state.records),
         "elapsed_seconds": time.monotonic() - started,
-        "scip_solving_time": last_scip_solving_time,
-        "scip_nodes": last_scip_nodes,
+        "solver_solving_time": last_solver_solving_time,
+        "solver_nodes": last_solver_nodes,
+        "scip_solving_time": last_solver_solving_time if args.solver == "scip" else None,
+        "scip_nodes": last_solver_nodes if args.solver == "scip" else None,
     }
     if status == "optimal" and last_dual_bound is not None:
-        result["certificate_kind"] = "scip_center_opt_upper_bound_v1"
+        result["certificate_kind"] = f"{args.solver}_center_opt_upper_bound_v1"
         result["target_upper_bound"] = finite_floor(last_dual_bound)
     if last_center_interval_check is not None:
         result["last_center_interval_check"] = center_interval_check_payload(
@@ -1228,7 +1588,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Optimize a center-cell packing upper bound with PySCIPOpt."
+        description="Optimize a center-cell packing upper bound with a MILP solver."
+    )
+    parser.add_argument(
+        "--solver",
+        choices=["cbc", "scip"],
+        default="scip",
+        help="MILP backend to use",
     )
     parser.add_argument("--a", required=True, help="rectangle width")
     parser.add_argument("--b", required=True, help="rectangle height")
@@ -1340,9 +1706,54 @@ def main() -> None:
     )
     parser.add_argument("--center-search-starts", type=int, default=4)
     parser.add_argument("--center-search-tolerance", type=float, default=1e-9)
-    parser.add_argument("--scip-time-limit", type=float, default=0.0)
-    parser.add_argument("--scip-node-limit", type=int, default=0)
-    parser.add_argument("--scip-gap-limit", type=float, default=0.0)
+    parser.add_argument(
+        "--solver-time-limit",
+        "--scip-time-limit",
+        dest="solver_time_limit",
+        type=float,
+        default=0.0,
+        help="per-iteration MILP solver time limit; --scip-time-limit is an alias",
+    )
+    parser.add_argument(
+        "--solver-node-limit",
+        "--scip-node-limit",
+        dest="solver_node_limit",
+        type=int,
+        default=0,
+        help="per-iteration MILP node limit; --scip-node-limit is an alias",
+    )
+    parser.add_argument(
+        "--solver-gap-limit",
+        "--scip-gap-limit",
+        dest="solver_gap_limit",
+        type=float,
+        default=0.0,
+        help="relative MIP gap limit; --scip-gap-limit is an alias",
+    )
+    parser.add_argument(
+        "--progress",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="print CEGAR iteration progress independent of solver logs",
+    )
+    parser.add_argument(
+        "--mip-start",
+        choices=["greedy", "none"],
+        default="greedy",
+        help=(
+            "provide an initial incumbent; greedy is currently used for CBC "
+            "when no initial axis or rectangle cuts are present"
+        ),
+    )
+    parser.add_argument(
+        "--cbc-preprocess",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "enable CBC preprocessing in the Python-MIP backend; disabled by "
+            "default because cbcbox has crashed on dense strip CEGAR instances"
+        ),
+    )
     parser.add_argument("--quiet", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--report-violations", type=int, default=20)
     parser.add_argument("--out", type=Path)
@@ -1352,6 +1763,12 @@ def main() -> None:
         raise SystemExit("--max-iterations must be positive")
     if args.max_pair_constraints <= 0:
         raise SystemExit("--max-pair-constraints must be positive")
+    if args.solver_time_limit < 0:
+        raise SystemExit("--solver-time-limit must be nonnegative")
+    if args.solver_node_limit < 0:
+        raise SystemExit("--solver-node-limit must be nonnegative")
+    if args.solver_gap_limit < 0:
+        raise SystemExit("--solver-gap-limit must be nonnegative")
     if args.max_rectangle_regions < 0:
         raise SystemExit("--max-rectangle-regions must be nonnegative")
     if args.rectangle_upper_equals is not None and args.rectangle_upper_equals < 0:
@@ -1369,13 +1786,14 @@ def main() -> None:
 
     result = solve(args)
     print(
-        "{status}: grid={columns}x{rows}, vars={variables}, selected={selected}, "
-        "dual={dual}, iterations={iterations}, initial_rect={initial_rect}, "
-        "lazy_cuts={cuts} (atlas={atlas_cuts}, rotated={rotated_cuts}, "
-        "area={area_cuts}, squeeze={squeeze_cuts}, chain={chain_cuts}, "
-        "interval={interval_cuts}), "
+        "{status}: solver={solver}, grid={columns}x{rows}, vars={variables}, "
+        "selected={selected}, dual={dual}, iterations={iterations}, "
+        "initial_rect={initial_rect}, lazy_cuts={cuts} "
+        "(atlas={atlas_cuts}, rotated={rotated_cuts}, area={area_cuts}, "
+        "squeeze={squeeze_cuts}, chain={chain_cuts}, interval={interval_cuts}), "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
+            solver=result["solver"],
             columns=result.get("columns", "-"),
             rows=result.get("rows", "-"),
             variables=result.get("variables", "-"),

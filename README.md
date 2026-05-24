@@ -68,6 +68,7 @@ make atlas-enrich  # one-off expensive direct bound families, then propagate
 make sat-impossible  # targeted SAT abstraction for one hard upper-bound cell
 make minizinc-impossible  # experimental MiniZinc center-cell abstraction
 make scip-center-opt  # optimize occupied center cells with PySCIPOpt
+make cbc-center-opt  # optimize occupied center cells with in-process CBC
 make check-cell-packing  # interval-check a saved SAT cell model with rotations
 make packing-search  # searches for an explicit construction candidate
 make tighten-packing  # shrinks the saved candidate's center rectangle
@@ -100,8 +101,8 @@ Run `make python-env` once after checkout or dependency changes; `make atlas`
 then uses `.venv/bin/python` for repeatable local runs.
 The experimental `make minizinc-impossible` target also requires a `minizinc`
 CLI on `PATH`; it is not installed by `uv`.
-The experimental `make scip-center-opt` target uses PySCIPOpt from the Python
-environment managed by `uv`.
+The experimental `make scip-center-opt` and `make cbc-center-opt` targets use
+PySCIPOpt and Python-MIP/CBC from the Python environment managed by `uv`.
 
 When new certificates, witnesses, or imported literature thresholds are added,
 use `make atlas-sources` to merge those source bounds into the persistent CSVs
@@ -251,8 +252,23 @@ instance with:
 make scip-center-opt SCIP_CENTER_ARGS="--a 1.96 --b 2.00 --grid 0.20 --max-iterations 20 --scip-time-limit 10 --out build/scip/1p96x2p00-grid0p20.json"
 ```
 
+The `cbc-center-opt` target uses the same script with `--solver cbc`, backed by
+Python-MIP's in-process CBC bindings.  Its default instance starts with only
+the pairwise center-distance constraints, disables initial atlas rectangle and
+axis cuts, disables CBC preprocessing for stability, and prints per-iteration
+CEGAR progress:
+
+```bash
+make cbc-center-opt CBC_CENTER_ARGS="--solver cbc --a 4.99 --b 4.94 --grid 0.25 --no-axis-cardinality-cuts --no-rectangle-cardinality-cuts --atlas-cut-max-subset-size 3 --progress --out build/cbc/4p99x4p94-grid0p25.json"
+```
+
+Pass `--cbc-preprocess` to request CBC's normal preprocessing path.  This can
+give stronger dual bounds on some models, but the Python-MIP/cbcbox binding has
+segfaulted there on dense strip instances, so the default is the more stable
+CEGAR-search mode.
+
 The JSON result records both the incumbent and dual bound.  An `optimal` result
-is a proof relative to the trusted atlas bounds, SCIP, and the center-cell
+is a proof relative to the trusted atlas bounds, the selected MILP solver, and the center-cell
 abstraction; non-optimal dual bounds are useful diagnostics for proof mining
 but are not imported into the atlas by any routine target.  Fine grids can
 generate many candidate rectangles, so use `--max-rectangle-regions` or
