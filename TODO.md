@@ -154,9 +154,10 @@ vertical-span lower bound by translating those centers to their span rectangle.
 Nat-indexed odd/even ordered-center bridge forms of Corollary
 `cor:exact-wide-sheared-strip-bands` are also checked, combining the ordered
 triple-gap estimates with the paired-gap summation contradictions.  The fixed
-five-center wrapper also removes the ordered-center input by sorting the named
-centers by height before applying the checked ordered bridge, and this is now
-wrapped as a finite-cardinality `card <= 4` statement.
+five- and six-center wrappers also remove the ordered-center input by sorting
+the named centers by height before applying the checked ordered bridge, and
+these are now wrapped as finite-cardinality `card <= 4` and `card <= 5`
+statements.
 In
 `doc/chapters/lattice_constructions.tex`, the diagonal chain, side-midpoint
 three-center seed, alternating `45`-degree chain, alternating-axis zigzag
@@ -992,6 +993,11 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.WideStrip.card_le_four_of_openUnitSquare_centers_in_wide_strip_of_centerArea`:
   wraps the fixed five-center contradiction into the finite cardinality
   statement for the five-center exact wide-strip threshold.
+- `SquareFacts.WideStrip.no_six_openUnitSquare_centers_in_wide_strip_of_centerArea`
+  and
+  `SquareFacts.WideStrip.card_le_five_of_openUnitSquare_centers_in_wide_strip_of_centerArea`:
+  remove the ordered-center input from the fixed six-center exact wide-strip
+  bridge and wrap it into the corresponding finite cardinality statement.
 - `SquareFacts.ElementaryObstructions.wideStrip_three_openUnitSquares_construction`:
   checked the explicit `r = 1` case of Proposition
   `prop:two-column-odd-chain`, giving the construction half of Theorem
@@ -1273,18 +1279,18 @@ used for the even wide-strip lower thresholds.
    the exact wide-strip paired-gap upper summation and threshold-form parity
    simplification, including the contradiction form from a total span bound,
    the Nat-indexed odd/even ordered bridges into that exact wide-strip upper
-   summation, the unordered fixed five-center wrapper, and its finite
-   cardinality form,
+   summation, the unordered fixed five- and six-center wrappers, and their
+   finite cardinality forms,
    the unsheared rational-offset endpoint-coordinate simplification,
    the unsheared rational-offset scalar height-numerator bounds, translated
    coordinate formulas, width-side interval bound, endpoint-controlled
    rectangle containment, and the endpoint-controlled unsheared construction
    theorem,
    five-square corner-centre construction, and tiled
-   corner-centre construction are now checked.  The exact sheared-strip band
-   geometric/counting corollaries and the rational-offset unconditional/general
-   height/full bounding-box span calculation remain natural next construction
-   targets.
+   corner-centre construction are now checked.  The general unordered finite
+   exact sheared-strip band corollary and the rational-offset
+   unconditional/general height/full bounding-box span calculation remain natural
+   next construction targets.
 
 ## Computational Atlas Tasks
 

@@ -694,6 +694,8 @@ SquareFacts.WideStrip.no_five_ordered_openUnitSquare_centers_in_wide_strip_of_ce
 SquareFacts.WideStrip.no_five_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.card_le_four_of_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_six_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
+SquareFacts.WideStrip.no_six_openUnitSquare_centers_in_wide_strip_of_centerArea
+SquareFacts.WideStrip.card_le_five_of_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.LatticeConstructions.diagonalChain_openUnitSquares_construction
 SquareFacts.LatticeConstructions.sideMidpointThree_openUnitSquares_construction
 SquareFacts.LatticeConstructions.alternating45Chain_openUnitSquares_construction
@@ -791,9 +793,9 @@ reuse.
    summation, the ordered-span calculation used in the exact four-square
    sheared upper bound, the conditional ordered-center no-four reduction below
    the four-square threshold, Nat-indexed odd/even ordered-center bridges
-   for the exact wide-strip upper summation, the unordered five-center
-   wrapper obtained by sorting named centers by height, and its finite
-   cardinality form are also checked.  The
+   for the exact wide-strip upper summation, the unordered fixed five- and
+   six-center wrappers obtained by sorting named centers by height, and their
+   finite cardinality forms are also checked.  The
    rational-offset layered-row family is checked up to an explicit bounding-box
    containment hypothesis, exact center count, and unsheared endpoint-coordinate
    simplification, including scalar height-numerator bounds, translated
@@ -801,10 +803,11 @@ reuse.
    endpoint-controlled rectangle containment, and the corresponding unsheared
    endpoint-controlled construction theorem.  The exact four-square upper
    finite-cardinality wrapper is now checked as well.  Apart from these checked
-   chord, offset-chord, and four-square upper pieces, the wide sheared-strip
-   band geometric/counting corollaries, the rational-offset unconditional/general
-   height/full bounding-box span calculation, and the arbitrary-orientation
-   compact branch of the quoted center-area lemma remain TeX-only.  Lean now
+   chord, offset-chord, four-square upper, and fixed five-/six-square wide-strip
+   pieces, the general unordered finite exact sheared-strip band corollary, the
+   rational-offset unconditional/general height/full bounding-box span
+   calculation, and the arbitrary-orientation compact branch of the quoted
+   center-area lemma remain TeX-only.  Lean now
    reduces that compact branch to the normalized case with the chosen central
    square axis-aligned at the origin and the two outside squares still allowed
    arbitrary orientations, retaining the two origin-distance `< 2` hypotheses

@@ -574,6 +574,369 @@ theorem no_six_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
       (r := 2) (w := w) (h := h) (d := Real.sqrt (1 - w ^ 2))
       (width_ne_zero_of_wideStrip hw) g hsum_le hlast hpair hh
 
+/--
+Unordered six-center upper-bound bridge for
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+This removes the ordered-height input from
+`no_six_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea` for six
+named centers by sorting them by height and then applying the checked ordered
+bridge.
+-/
+theorem no_six_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (haxis : ElementaryObstructions.AxisAlignedCentralCompactBranch)
+    {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < (2 : ℝ) / w + Real.sqrt (1 - w ^ 2))
+    {A B C D E F : Point}
+    {cA sA cB sB cC sC cD sD cE sE cF sF : ℝ}
+    (hA : A ∈ RectangleScore.rectangle w h)
+    (hB : B ∈ RectangleScore.rectangle w h)
+    (hC : C ∈ RectangleScore.rectangle w h)
+    (hD : D ∈ RectangleScore.rectangle w h)
+    (hE : E ∈ RectangleScore.rectangle w h)
+    (hF : F ∈ RectangleScore.rectangle w h)
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hcircleD : cD ^ 2 + sD ^ 2 = 1)
+    (hcircleE : cE ^ 2 + sE ^ 2 = 1)
+    (hcircleF : cF ^ 2 + sF ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hAD : Disjoint (openUnitSquare A cA sA) (openUnitSquare D cD sD))
+    (hAE : Disjoint (openUnitSquare A cA sA) (openUnitSquare E cE sE))
+    (hAF : Disjoint (openUnitSquare A cA sA) (openUnitSquare F cF sF))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC))
+    (hBD : Disjoint (openUnitSquare B cB sB) (openUnitSquare D cD sD))
+    (hBE : Disjoint (openUnitSquare B cB sB) (openUnitSquare E cE sE))
+    (hBF : Disjoint (openUnitSquare B cB sB) (openUnitSquare F cF sF))
+    (hCD : Disjoint (openUnitSquare C cC sC) (openUnitSquare D cD sD))
+    (hCE : Disjoint (openUnitSquare C cC sC) (openUnitSquare E cE sE))
+    (hCF : Disjoint (openUnitSquare C cC sC) (openUnitSquare F cF sF))
+    (hDE : Disjoint (openUnitSquare D cD sD) (openUnitSquare E cE sE))
+    (hDF : Disjoint (openUnitSquare D cD sD) (openUnitSquare F cF sF))
+    (hEF : Disjoint (openUnitSquare E cE sE) (openUnitSquare F cF sF)) :
+    False := by
+  have ordered
+      {P₀ P₁ P₂ P₃ P₄ P₅ : Point}
+      {c₀ s₀ c₁ s₁ c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ : ℝ}
+      (hP₀ : P₀ ∈ RectangleScore.rectangle w h)
+      (hP₁ : P₁ ∈ RectangleScore.rectangle w h)
+      (hP₂ : P₂ ∈ RectangleScore.rectangle w h)
+      (hP₃ : P₃ ∈ RectangleScore.rectangle w h)
+      (hP₄ : P₄ ∈ RectangleScore.rectangle w h)
+      (hP₅ : P₅ ∈ RectangleScore.rectangle w h)
+      (hcircle₀ : c₀ ^ 2 + s₀ ^ 2 = 1)
+      (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+      (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+      (hcircle₃ : c₃ ^ 2 + s₃ ^ 2 = 1)
+      (hcircle₄ : c₄ ^ 2 + s₄ ^ 2 = 1)
+      (hcircle₅ : c₅ ^ 2 + s₅ ^ 2 = 1)
+      (h01_order : P₀.2 ≤ P₁.2) (h12_order : P₁.2 ≤ P₂.2)
+      (h23_order : P₂.2 ≤ P₃.2) (h34_order : P₃.2 ≤ P₄.2)
+      (h45_order : P₄.2 ≤ P₅.2)
+      (h01 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₁ c₁ s₁))
+      (h02 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₂ c₂ s₂))
+      (h12 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₂ c₂ s₂))
+      (h23 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₃ c₃ s₃))
+      (h24 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₄ c₄ s₄))
+      (h34 : Disjoint (openUnitSquare P₃ c₃ s₃) (openUnitSquare P₄ c₄ s₄))
+      (h45 : Disjoint (openUnitSquare P₄ c₄ s₄) (openUnitSquare P₅ c₅ s₅)) :
+      False :=
+    no_six_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
+      haxis hw hw1 hh hP₀ hP₁ hP₂ hP₃ hP₄ hP₅
+      hcircle₀ hcircle₁ hcircle₂ hcircle₃ hcircle₄ hcircle₅
+      h01_order h12_order h23_order h34_order h45_order
+      h01 h02 h12 h23 h24 h34 h45
+  have insert_sixth
+      {P₀ P₁ P₂ P₃ P₄ P₅ : Point}
+      {c₀ s₀ c₁ s₁ c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ : ℝ}
+      (hP₀ : P₀ ∈ RectangleScore.rectangle w h)
+      (hP₁ : P₁ ∈ RectangleScore.rectangle w h)
+      (hP₂ : P₂ ∈ RectangleScore.rectangle w h)
+      (hP₃ : P₃ ∈ RectangleScore.rectangle w h)
+      (hP₄ : P₄ ∈ RectangleScore.rectangle w h)
+      (hP₅ : P₅ ∈ RectangleScore.rectangle w h)
+      (hcircle₀ : c₀ ^ 2 + s₀ ^ 2 = 1)
+      (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+      (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+      (hcircle₃ : c₃ ^ 2 + s₃ ^ 2 = 1)
+      (hcircle₄ : c₄ ^ 2 + s₄ ^ 2 = 1)
+      (hcircle₅ : c₅ ^ 2 + s₅ ^ 2 = 1)
+      (h01 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₁ c₁ s₁))
+      (h02 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₂ c₂ s₂))
+      (h03 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₃ c₃ s₃))
+      (h04 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₄ c₄ s₄))
+      (h05 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₅ c₅ s₅))
+      (h12 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₂ c₂ s₂))
+      (h13 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₃ c₃ s₃))
+      (h14 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₄ c₄ s₄))
+      (h15 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₅ c₅ s₅))
+      (h23 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₃ c₃ s₃))
+      (h24 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₄ c₄ s₄))
+      (h25 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₅ c₅ s₅))
+      (h34 : Disjoint (openUnitSquare P₃ c₃ s₃) (openUnitSquare P₄ c₄ s₄))
+      (h35 : Disjoint (openUnitSquare P₃ c₃ s₃) (openUnitSquare P₅ c₅ s₅))
+      (h45 : Disjoint (openUnitSquare P₄ c₄ s₄) (openUnitSquare P₅ c₅ s₅))
+      (h01_order : P₀.2 ≤ P₁.2) (h12_order : P₁.2 ≤ P₂.2)
+      (h23_order : P₂.2 ≤ P₃.2) (h34_order : P₃.2 ≤ P₄.2) :
+      False := by
+    by_cases h45_order : P₄.2 ≤ P₅.2
+    · exact ordered hP₀ hP₁ hP₂ hP₃ hP₄ hP₅
+        hcircle₀ hcircle₁ hcircle₂ hcircle₃ hcircle₄ hcircle₅
+        h01_order h12_order h23_order h34_order h45_order
+        h01 h02 h12 h23 h24 h34 h45
+    · have h54_order : P₅.2 ≤ P₄.2 := le_of_not_ge h45_order
+      by_cases h35_order : P₃.2 ≤ P₅.2
+      · exact ordered hP₀ hP₁ hP₂ hP₃ hP₅ hP₄
+          hcircle₀ hcircle₁ hcircle₂ hcircle₃ hcircle₅ hcircle₄
+          h01_order h12_order h23_order h35_order h54_order
+          h01 h02 h12 h23 h25 h35 h45.symm
+      · have h53_order : P₅.2 ≤ P₃.2 := le_of_not_ge h35_order
+        by_cases h25_order : P₂.2 ≤ P₅.2
+        · exact ordered hP₀ hP₁ hP₂ hP₅ hP₃ hP₄
+            hcircle₀ hcircle₁ hcircle₂ hcircle₅ hcircle₃ hcircle₄
+            h01_order h12_order h25_order h53_order h34_order
+            h01 h02 h12 h25 h23 h35.symm h34
+        · have h52_order : P₅.2 ≤ P₂.2 := le_of_not_ge h25_order
+          by_cases h15_order : P₁.2 ≤ P₅.2
+          · exact ordered hP₀ hP₁ hP₅ hP₂ hP₃ hP₄
+              hcircle₀ hcircle₁ hcircle₅ hcircle₂ hcircle₃ hcircle₄
+              h01_order h15_order h52_order h23_order h34_order
+              h01 h05 h15 h25.symm h35.symm h23 h34
+          · have h51_order : P₅.2 ≤ P₁.2 := le_of_not_ge h15_order
+            by_cases h05_order : P₀.2 ≤ P₅.2
+            · exact ordered hP₀ hP₅ hP₁ hP₂ hP₃ hP₄
+                hcircle₀ hcircle₅ hcircle₁ hcircle₂ hcircle₃ hcircle₄
+                h05_order h51_order h12_order h23_order h34_order
+                h05 h01 h15.symm h12 h13 h23 h34
+            · have h50_order : P₅.2 ≤ P₀.2 := le_of_not_ge h05_order
+              exact ordered hP₅ hP₀ hP₁ hP₂ hP₃ hP₄
+                hcircle₅ hcircle₀ hcircle₁ hcircle₂ hcircle₃ hcircle₄
+                h50_order h01_order h12_order h23_order h34_order
+                h05.symm h15.symm h01 h12 h13 h23 h34
+  have insert_fifth
+      {P₀ P₁ P₂ P₃ P₄ P₅ : Point}
+      {c₀ s₀ c₁ s₁ c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ : ℝ}
+      (hP₀ : P₀ ∈ RectangleScore.rectangle w h)
+      (hP₁ : P₁ ∈ RectangleScore.rectangle w h)
+      (hP₂ : P₂ ∈ RectangleScore.rectangle w h)
+      (hP₃ : P₃ ∈ RectangleScore.rectangle w h)
+      (hP₄ : P₄ ∈ RectangleScore.rectangle w h)
+      (hP₅ : P₅ ∈ RectangleScore.rectangle w h)
+      (hcircle₀ : c₀ ^ 2 + s₀ ^ 2 = 1)
+      (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+      (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+      (hcircle₃ : c₃ ^ 2 + s₃ ^ 2 = 1)
+      (hcircle₄ : c₄ ^ 2 + s₄ ^ 2 = 1)
+      (hcircle₅ : c₅ ^ 2 + s₅ ^ 2 = 1)
+      (h01 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₁ c₁ s₁))
+      (h02 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₂ c₂ s₂))
+      (h03 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₃ c₃ s₃))
+      (h04 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₄ c₄ s₄))
+      (h05 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₅ c₅ s₅))
+      (h12 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₂ c₂ s₂))
+      (h13 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₃ c₃ s₃))
+      (h14 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₄ c₄ s₄))
+      (h15 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₅ c₅ s₅))
+      (h23 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₃ c₃ s₃))
+      (h24 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₄ c₄ s₄))
+      (h25 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₅ c₅ s₅))
+      (h34 : Disjoint (openUnitSquare P₃ c₃ s₃) (openUnitSquare P₄ c₄ s₄))
+      (h35 : Disjoint (openUnitSquare P₃ c₃ s₃) (openUnitSquare P₅ c₅ s₅))
+      (h45 : Disjoint (openUnitSquare P₄ c₄ s₄) (openUnitSquare P₅ c₅ s₅))
+      (h01_order : P₀.2 ≤ P₁.2) (h12_order : P₁.2 ≤ P₂.2)
+      (h23_order : P₂.2 ≤ P₃.2) :
+      False := by
+    by_cases h34_order : P₃.2 ≤ P₄.2
+    · exact insert_sixth hP₀ hP₁ hP₂ hP₃ hP₄ hP₅
+        hcircle₀ hcircle₁ hcircle₂ hcircle₃ hcircle₄ hcircle₅
+        h01 h02 h03 h04 h05 h12 h13 h14 h15 h23 h24 h25 h34 h35 h45
+        h01_order h12_order h23_order h34_order
+    · have h43_order : P₄.2 ≤ P₃.2 := le_of_not_ge h34_order
+      by_cases h24_order : P₂.2 ≤ P₄.2
+      · exact insert_sixth hP₀ hP₁ hP₂ hP₄ hP₃ hP₅
+          hcircle₀ hcircle₁ hcircle₂ hcircle₄ hcircle₃ hcircle₅
+          h01 h02 h04 h03 h05 h12 h14 h13 h15 h24 h23 h25 h34.symm h45 h35
+          h01_order h12_order h24_order h43_order
+      · have h42_order : P₄.2 ≤ P₂.2 := le_of_not_ge h24_order
+        by_cases h14_order : P₁.2 ≤ P₄.2
+        · exact insert_sixth hP₀ hP₁ hP₄ hP₂ hP₃ hP₅
+            hcircle₀ hcircle₁ hcircle₄ hcircle₂ hcircle₃ hcircle₅
+            h01 h04 h02 h03 h05 h14 h12 h13 h15 h24.symm h34.symm h45 h23 h25 h35
+            h01_order h14_order h42_order h23_order
+        · have h41_order : P₄.2 ≤ P₁.2 := le_of_not_ge h14_order
+          by_cases h04_order : P₀.2 ≤ P₄.2
+          · exact insert_sixth hP₀ hP₄ hP₁ hP₂ hP₃ hP₅
+              hcircle₀ hcircle₄ hcircle₁ hcircle₂ hcircle₃ hcircle₅
+              h04 h01 h02 h03 h05 h14.symm h24.symm h34.symm h45 h12 h13 h15 h23 h25 h35
+              h04_order h41_order h12_order h23_order
+          · have h40_order : P₄.2 ≤ P₀.2 := le_of_not_ge h04_order
+            exact insert_sixth hP₄ hP₀ hP₁ hP₂ hP₃ hP₅
+              hcircle₄ hcircle₀ hcircle₁ hcircle₂ hcircle₃ hcircle₅
+              h04.symm h14.symm h24.symm h34.symm h45 h01 h02 h03 h05 h12 h13 h15 h23 h25 h35
+              h40_order h01_order h12_order h23_order
+  have insert_fourth
+      {P₀ P₁ P₂ P₃ P₄ P₅ : Point}
+      {c₀ s₀ c₁ s₁ c₂ s₂ c₃ s₃ c₄ s₄ c₅ s₅ : ℝ}
+      (hP₀ : P₀ ∈ RectangleScore.rectangle w h)
+      (hP₁ : P₁ ∈ RectangleScore.rectangle w h)
+      (hP₂ : P₂ ∈ RectangleScore.rectangle w h)
+      (hP₃ : P₃ ∈ RectangleScore.rectangle w h)
+      (hP₄ : P₄ ∈ RectangleScore.rectangle w h)
+      (hP₅ : P₅ ∈ RectangleScore.rectangle w h)
+      (hcircle₀ : c₀ ^ 2 + s₀ ^ 2 = 1)
+      (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+      (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+      (hcircle₃ : c₃ ^ 2 + s₃ ^ 2 = 1)
+      (hcircle₄ : c₄ ^ 2 + s₄ ^ 2 = 1)
+      (hcircle₅ : c₅ ^ 2 + s₅ ^ 2 = 1)
+      (h01 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₁ c₁ s₁))
+      (h02 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₂ c₂ s₂))
+      (h03 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₃ c₃ s₃))
+      (h04 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₄ c₄ s₄))
+      (h05 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₅ c₅ s₅))
+      (h12 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₂ c₂ s₂))
+      (h13 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₃ c₃ s₃))
+      (h14 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₄ c₄ s₄))
+      (h15 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₅ c₅ s₅))
+      (h23 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₃ c₃ s₃))
+      (h24 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₄ c₄ s₄))
+      (h25 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₅ c₅ s₅))
+      (h34 : Disjoint (openUnitSquare P₃ c₃ s₃) (openUnitSquare P₄ c₄ s₄))
+      (h35 : Disjoint (openUnitSquare P₃ c₃ s₃) (openUnitSquare P₅ c₅ s₅))
+      (h45 : Disjoint (openUnitSquare P₄ c₄ s₄) (openUnitSquare P₅ c₅ s₅))
+      (h01_order : P₀.2 ≤ P₁.2) (h12_order : P₁.2 ≤ P₂.2) :
+      False := by
+    by_cases h23_order : P₂.2 ≤ P₃.2
+    · exact insert_fifth hP₀ hP₁ hP₂ hP₃ hP₄ hP₅
+        hcircle₀ hcircle₁ hcircle₂ hcircle₃ hcircle₄ hcircle₅
+        h01 h02 h03 h04 h05 h12 h13 h14 h15 h23 h24 h25 h34 h35 h45
+        h01_order h12_order h23_order
+    · have h32_order : P₃.2 ≤ P₂.2 := le_of_not_ge h23_order
+      by_cases h13_order : P₁.2 ≤ P₃.2
+      · exact insert_fifth hP₀ hP₁ hP₃ hP₂ hP₄ hP₅
+          hcircle₀ hcircle₁ hcircle₃ hcircle₂ hcircle₄ hcircle₅
+          h01 h03 h02 h04 h05 h13 h12 h14 h15 h23.symm h34 h35 h24 h25 h45
+          h01_order h13_order h32_order
+      · have h31_order : P₃.2 ≤ P₁.2 := le_of_not_ge h13_order
+        by_cases h03_order : P₀.2 ≤ P₃.2
+        · exact insert_fifth hP₀ hP₃ hP₁ hP₂ hP₄ hP₅
+            hcircle₀ hcircle₃ hcircle₁ hcircle₂ hcircle₄ hcircle₅
+            h03 h01 h02 h04 h05 h13.symm h23.symm h34 h35 h12 h14 h15 h24 h25 h45
+            h03_order h31_order h12_order
+        · have h30_order : P₃.2 ≤ P₀.2 := le_of_not_ge h03_order
+          exact insert_fifth hP₃ hP₀ hP₁ hP₂ hP₄ hP₅
+            hcircle₃ hcircle₀ hcircle₁ hcircle₂ hcircle₄ hcircle₅
+            h03.symm h13.symm h23.symm h34 h35 h01 h02 h04 h05 h12 h14 h15 h24 h25 h45
+            h30_order h01_order h12_order
+  by_cases hAB_order : A.2 ≤ B.2
+  · by_cases hBC_order : B.2 ≤ C.2
+    · exact insert_fourth hA hB hC hD hE hF
+        hcircleA hcircleB hcircleC hcircleD hcircleE hcircleF
+        hAB hAC hAD hAE hAF hBC hBD hBE hBF hCD hCE hCF hDE hDF hEF
+        hAB_order hBC_order
+    · have hCB_order : C.2 ≤ B.2 := le_of_not_ge hBC_order
+      by_cases hAC_order : A.2 ≤ C.2
+      · exact insert_fourth hA hC hB hD hE hF
+          hcircleA hcircleC hcircleB hcircleD hcircleE hcircleF
+          hAC hAB hAD hAE hAF hBC.symm hCD hCE hCF hBD hBE hBF hDE hDF hEF
+          hAC_order hCB_order
+      · have hCA_order : C.2 ≤ A.2 := le_of_not_ge hAC_order
+        exact insert_fourth hC hA hB hD hE hF
+          hcircleC hcircleA hcircleB hcircleD hcircleE hcircleF
+          hAC.symm hBC.symm hCD hCE hCF hAB hAD hAE hAF hBD hBE hBF hDE hDF hEF
+          hCA_order hAB_order
+  · have hBA_order : B.2 ≤ A.2 := le_of_not_ge hAB_order
+    by_cases hAC_order : A.2 ≤ C.2
+    · exact insert_fourth hB hA hC hD hE hF
+        hcircleB hcircleA hcircleC hcircleD hcircleE hcircleF
+        hAB.symm hBC hBD hBE hBF hAC hAD hAE hAF hCD hCE hCF hDE hDF hEF
+        hBA_order hAC_order
+    · have hCA_order : C.2 ≤ A.2 := le_of_not_ge hAC_order
+      by_cases hBC_order : B.2 ≤ C.2
+      · exact insert_fourth hB hC hA hD hE hF
+          hcircleB hcircleC hcircleA hcircleD hcircleE hcircleF
+          hBC hAB.symm hBD hBE hBF hAC.symm hCD hCE hCF hAD hAE hAF hDE hDF hEF
+          hBC_order hCA_order
+      · have hCB_order : C.2 ≤ B.2 := le_of_not_ge hBC_order
+        exact insert_fourth hC hB hA hD hE hF
+          hcircleC hcircleB hcircleA hcircleD hcircleE hcircleF
+          hBC.symm hAC.symm hCD hCE hCF hAB.symm hBD hBE hBF hAD hAE hAF hDE hDF hEF
+          hCB_order hBA_order
+
+/--
+Finite bookkeeping wrapper for six-point obstructions.
+
+If every embedding of six distinct indices is impossible, then the finite
+family has cardinality at most five.
+-/
+private lemma card_le_five_of_no_six_embedding
+    {ι : Type*} [Fintype ι]
+    (hno : ∀ _e : Fin 6 ↪ ι, False) :
+    Fintype.card ι ≤ 5 := by
+  classical
+  by_contra hnot
+  have hsix : Fintype.card (Fin 6) ≤ Fintype.card ι := by
+    simp
+    omega
+  exact hno (Classical.choice (Function.Embedding.nonempty_of_card_le hsix))
+
+/--
+Finite-cardinality upper-bound reduction for the fixed six-center case of
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+Under the exact six-center wide-strip threshold and the normalized compact
+center-area input, a finite pairwise-disjoint family of rotated unit-square
+interiors with centers in the `w × h` rectangle has at most five members.
+-/
+theorem card_le_five_of_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (haxis : ElementaryObstructions.AxisAlignedCentralCompactBranch)
+    {ι : Type*} [Fintype ι] {w h : ℝ}
+    (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < (2 : ℝ) / w + Real.sqrt (1 - w ^ 2))
+    (center : ι → Point) (cos sin : ι → ℝ)
+    (hcenter : ∀ i, center i ∈ RectangleScore.rectangle w h)
+    (hcircle : ∀ i, (cos i) ^ 2 + (sin i) ^ 2 = 1)
+    (hdisj :
+      Pairwise
+        (fun i j =>
+          Disjoint (openUnitSquare (center i) (cos i) (sin i))
+            (openUnitSquare (center j) (cos j) (sin j)))) :
+    Fintype.card ι ≤ 5 := by
+  classical
+  refine card_le_five_of_no_six_embedding ?_
+  intro e
+  let i0 : ι := e 0
+  let i1 : ι := e 1
+  let i2 : ι := e 2
+  let i3 : ι := e 3
+  let i4 : ι := e 4
+  let i5 : ι := e 5
+  have h01 : i0 ≠ i1 := by exact e.injective.ne (by decide : (0 : Fin 6) ≠ 1)
+  have h02 : i0 ≠ i2 := by exact e.injective.ne (by decide : (0 : Fin 6) ≠ 2)
+  have h03 : i0 ≠ i3 := by exact e.injective.ne (by decide : (0 : Fin 6) ≠ 3)
+  have h04 : i0 ≠ i4 := by exact e.injective.ne (by decide : (0 : Fin 6) ≠ 4)
+  have h05 : i0 ≠ i5 := by exact e.injective.ne (by decide : (0 : Fin 6) ≠ 5)
+  have h12 : i1 ≠ i2 := by exact e.injective.ne (by decide : (1 : Fin 6) ≠ 2)
+  have h13 : i1 ≠ i3 := by exact e.injective.ne (by decide : (1 : Fin 6) ≠ 3)
+  have h14 : i1 ≠ i4 := by exact e.injective.ne (by decide : (1 : Fin 6) ≠ 4)
+  have h15 : i1 ≠ i5 := by exact e.injective.ne (by decide : (1 : Fin 6) ≠ 5)
+  have h23 : i2 ≠ i3 := by exact e.injective.ne (by decide : (2 : Fin 6) ≠ 3)
+  have h24 : i2 ≠ i4 := by exact e.injective.ne (by decide : (2 : Fin 6) ≠ 4)
+  have h25 : i2 ≠ i5 := by exact e.injective.ne (by decide : (2 : Fin 6) ≠ 5)
+  have h34 : i3 ≠ i4 := by exact e.injective.ne (by decide : (3 : Fin 6) ≠ 4)
+  have h35 : i3 ≠ i5 := by exact e.injective.ne (by decide : (3 : Fin 6) ≠ 5)
+  have h45 : i4 ≠ i5 := by exact e.injective.ne (by decide : (4 : Fin 6) ≠ 5)
+  exact no_six_openUnitSquare_centers_in_wide_strip_of_centerArea
+    haxis hw hw1 hh
+    (hcenter i0) (hcenter i1) (hcenter i2) (hcenter i3) (hcenter i4) (hcenter i5)
+    (hcircle i0) (hcircle i1) (hcircle i2) (hcircle i3) (hcircle i4) (hcircle i5)
+    (hdisj h01) (hdisj h02) (hdisj h03) (hdisj h04) (hdisj h05)
+    (hdisj h12) (hdisj h13) (hdisj h14) (hdisj h15)
+    (hdisj h23) (hdisj h24) (hdisj h25)
+    (hdisj h34) (hdisj h35) (hdisj h45)
+
 end WideStrip
 
 end SquareFacts
