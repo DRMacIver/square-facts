@@ -3010,6 +3010,18 @@ lemma abs_signedLineOffset_lt_of_twiceTriangleArea_lt_mul
   rw [htwice] at harea
   nlinarith
 
+lemma abs_signedLineOffset_le_of_twiceTriangleArea_le_mul
+    {p q m u : Point} {ell R : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hell : 0 < ell)
+    (harea : twiceTriangleArea p q m ≤ ell * R) :
+    |signedLineOffset p m u| ≤ R := by
+  have htwice :=
+    twiceTriangleArea_eq_mul_abs_signedLineOffset
+      (p := p) (q := q) (m := m) (u := u) (ell := ell) hq (le_of_lt hell)
+  rw [htwice] at harea
+  nlinarith
+
 /--
 Non-strict area-to-offset bound used in Theorem `thm:offset-chord-three`.
 
@@ -3301,6 +3313,37 @@ lemma endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDots
     hxshort hbetween.1 hbetween.2
 
 /--
+Closed-short-offset endpoint obstruction from raw line-coordinate data.
+
+This is the boundary version of
+`endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDots`.
+-/
+lemma endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDots_of_abs_le
+    {p q m u : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hell : 0 < ell)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hleft : 0 ≤ dotAt p m q)
+    (hright : 0 ≤ dotAt q m p)
+    (hxshort : |signedLineOffset p m u| ≤ (Real.sqrt 2 - 1) / 2) :
+    2 ≤ ell := by
+  have hbetween :=
+    lineFootParameter_between_of_endpoint_dots
+      (p := p) (q := q) (m := m) (u := u) (ell := ell)
+      hq hu hell hleft hright
+  exact endpointDistance_lower_of_shortOffsetLineChord_anyOrientation_of_abs_le
+    (p := p) (q := q) (m := m) (u := u) (ell := ell)
+    (f := lineFootParameter p m u) (x := signedLineOffset p m u)
+    hq hu hcircleP hcircleQ hcircleM hPM hMQ
+    (lineFootParameter_eq_offsetBase (p := p) (m := m) (u := u) hu)
+    hxshort hbetween.1 hbetween.2
+
+/--
 Offset endpoint obstruction from raw line-coordinate data.
 -/
 lemma endpointDistance_lower_of_offsetLineChord_fromEndpointDots
@@ -3359,6 +3402,34 @@ lemma endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDotsAndArea
     hq hu hell hcircleP hcircleQ hcircleM hPM hMQ hleft hright hxshort
 
 /--
+Closed-short-offset endpoint obstruction from endpoint dots and a non-strict
+twice-area bound.
+-/
+lemma endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDotsAndArea_le
+    {p q m u : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hell : 0 < ell)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hleft : 0 ≤ dotAt p m q)
+    (hright : 0 ≤ dotAt q m p)
+    (harea : twiceTriangleArea p q m ≤
+      ell * ((Real.sqrt 2 - 1) / 2)) :
+    2 ≤ ell := by
+  have hxshort :
+      |signedLineOffset p m u| ≤ (Real.sqrt 2 - 1) / 2 :=
+    abs_signedLineOffset_le_of_twiceTriangleArea_le_mul
+      (p := p) (q := q) (m := m) (u := u) (ell := ell)
+      hq hell harea
+  exact endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDots_of_abs_le
+    (p := p) (q := q) (m := m) (u := u) (ell := ell)
+    hq hu hell hcircleP hcircleQ hcircleM hPM hMQ hleft hright hxshort
+
+/--
 Offset endpoint obstruction from endpoint dots and a strict area bound placing
 the middle center inside the open radius-`1/2` disk around its center.
 -/
@@ -3412,6 +3483,33 @@ lemma endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDotsAndTriangle
     hq hu hell hcircleP hcircleQ hcircleM hPM hMQ hleft hright htwice
 
 /--
+Closed-short-offset endpoint obstruction using the ordinary triangle area
+`Delta`.
+-/
+lemma endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDotsAndTriangleArea_le
+    {p q m u : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hell : 0 < ell)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hleft : 0 ≤ dotAt p m q)
+    (hright : 0 ≤ dotAt q m p)
+    (harea : triangleArea p q m ≤
+      ell * ((Real.sqrt 2 - 1) / 4)) :
+    2 ≤ ell := by
+  have htwice : twiceTriangleArea p q m ≤
+      ell * ((Real.sqrt 2 - 1) / 2) := by
+    rw [twiceTriangleArea_eq_two_mul_triangleArea]
+    nlinarith
+  exact endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDotsAndArea_le
+    (p := p) (q := q) (m := m) (u := u) (ell := ell)
+    hq hu hell hcircleP hcircleQ hcircleM hPM hMQ hleft hright htwice
+
+/--
 Offset endpoint obstruction using the ordinary triangle area `Delta`.
 -/
 lemma endpointDistance_lower_of_offsetLineChord_fromEndpointDotsAndTriangleArea
@@ -3460,6 +3558,34 @@ lemma endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndTria
   have hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point) := by
     simpa [u] using endpointDirection_param (p := p) (q := q) (ell := ell) hell_ne
   exact endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDotsAndTriangleArea
+    (p := p) (q := q) (m := m) (u := u) (ell := ell)
+    hq hu hell hcircleP hcircleQ hcircleM hPM hMQ hleft hright harea
+
+/--
+Closed-short-offset endpoint obstruction with the endpoint direction
+constructed from the two endpoint centers and their distance.
+-/
+lemma endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndTriangleArea_le
+    {p q m : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hleft : 0 ≤ dotAt p m q)
+    (hright : 0 ≤ dotAt q m p)
+    (harea : triangleArea p q m ≤
+      ell * ((Real.sqrt 2 - 1) / 4)) :
+    2 ≤ ell := by
+  let u : Point := endpointDirection p q ell
+  have hell_ne : ell ≠ 0 := ne_of_gt hell
+  have hu : u.1 ^ 2 + u.2 ^ 2 = 1 := by
+    simpa [u] using endpointDirection_sq (p := p) (q := q) hdist hell_ne
+  have hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point) := by
+    simpa [u] using endpointDirection_param (p := p) (q := q) (ell := ell) hell_ne
+  exact endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDotsAndTriangleArea_le
     (p := p) (q := q) (m := m) (u := u) (ell := ell)
     hq hu hell hcircleP hcircleQ hcircleM hPM hMQ hleft hright harea
 

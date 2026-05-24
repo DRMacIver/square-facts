@@ -145,9 +145,9 @@ lemmas.  The normalized vertical open-square forms of the short-offset and
 offset chord lemmas are now packaged.  The short-offset package now includes
 the closed endpoint hypothesis
 `|x| <= (sqrt 2 - 1) / 2` for the foot-containing open unit interval and its
-arbitrary-orientation endpoint-distance consequence; the offset statement
-remains strict at `|x| < 1/2` to match the open-square model.  Lean also checks
-Lemma
+arbitrary-orientation endpoint-distance consequence, including the corresponding
+endpoint-dot and area wrappers.  The offset statement remains strict at
+`|x| < 1/2` to match the open-square model.  Lean also checks Lemma
 `lem:wide-strip-obtuse-triple` in coordinate form and the upper-bound reduction
 in Theorem `thm:wide-three-square-sheared-threshold`, again with
 the normalized central-square compact branch represented as the explicit
@@ -832,11 +832,12 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.signedTwiceTriangleArea_eq_mul_signedLineOffset`,
   `SquareFacts.ElementaryObstructions.twiceTriangleArea_eq_mul_abs_signedLineOffset`,
   `SquareFacts.ElementaryObstructions.abs_signedLineOffset_lt_of_twiceTriangleArea_lt_mul`,
+  `SquareFacts.ElementaryObstructions.abs_signedLineOffset_le_of_twiceTriangleArea_le_mul`,
   and
   `SquareFacts.ElementaryObstructions.abs_signedLineOffset_endpointDirection_le_of_triangleArea_le`:
   checked the determinant form of the TeX relation `r = 2*Delta/c`, converting
-  strict twice-area bounds into strict signed-offset bounds for the middle
-  square and non-strict rectangle-area bounds into the final ratio
+  strict and non-strict twice-area bounds into signed-offset bounds for the
+  middle square and non-strict rectangle-area bounds into the final ratio
   `r <= P/c`.
 - `SquareFacts.ElementaryObstructions.lineInterval_length_le_endpoint_distance_of_disjoint_half_chords`:
   checked the abstract one-dimensional interval-separation step used at the end
@@ -879,6 +880,8 @@ used for the even wide-strip lower thresholds.
   derive the line-coordinate foot identity and between-endpoints hypotheses
   from the explicit unit endpoint direction and the two nonnegative endpoint
   dot products, leaving only disjointness and the signed offset bound.
+- `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDots_of_abs_le`:
+  checked the closed-endpoint short-offset version of the endpoint-dot wrapper.
 - `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDotsAndArea`,
   `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDotsAndArea`,
   `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDotsAndTriangleArea`,
@@ -886,6 +889,12 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDotsAndTriangleArea`:
   feed the area-to-offset bridge into the endpoint-distance conclusions, in
   both determinant twice-area and ordinary triangle-area forms.
+- `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDotsAndArea_le`,
+  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDotsAndTriangleArea_le`,
+  and
+  `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndTriangleArea_le`:
+  checked the closed-endpoint short-offset area wrappers needed when the TeX
+  argument proves `r <= (sqrt 2 - 1) / 2` rather than a strict inequality.
 - `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromEndpointDistanceAndTriangleArea`
   and
   `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndTriangleArea`:
