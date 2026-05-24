@@ -985,6 +985,56 @@ lemma offsetVerticalChord_exists_openUnitSquare
     exact leftOffCentralOffsetChord_mem_openUnitSquare
       hs_pos hsc hcircle hxcentral hxhalf_neg ht'
 
+/--
+The perpendicular foot on a vertical line at strict offset less than `1 / 2`
+lies in the open rotated square.  This is the open-square version of the
+inscribed disk step used in the chord obstruction arguments.
+-/
+lemma verticalFoot_mem_openUnitSquare_of_abs_lt_half
+    {c s x : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxhalf : |x| < (1 : ℝ) / 2) :
+    ((x, 0) : Point) ∈ openUnitSquare (0, 0) c s := by
+  apply mem_openUnitSquare_of_sqDistance_lt_quarter hcircle
+  rw [abs_lt] at hxhalf
+  change (x - 0) ^ 2 + (0 - 0) ^ 2 < ((1 : ℝ) / 2) ^ 2
+  nlinarith [sq_nonneg (x + (1 : ℝ) / 2), sq_nonneg (x - (1 : ℝ) / 2)]
+
+/--
+Short-offset vertical chord package with the perpendicular foot included.
+
+This is the normalized open-square data needed before the one-dimensional
+interval separation step in Theorem `thm:small-area-chord-three`.
+-/
+lemma shortOffsetVerticalUnitChord_withFoot_openUnitSquare
+    {c s x : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxshort : |x| < (Real.sqrt 2 - 1) / 2) :
+    ((x, 0) : Point) ∈ openUnitSquare (0, 0) c s ∧
+      ∃ y : ℝ, ∀ {t : ℝ}, |t| < (1 : ℝ) / 2 →
+        ((x, y + t) : Point) ∈ openUnitSquare (0, 0) c s := by
+  have hxhalf : |x| < (1 : ℝ) / 2 :=
+    lt_trans hxshort shortOffset_tau_lt_half
+  exact ⟨verticalFoot_mem_openUnitSquare_of_abs_lt_half hcircle hxhalf,
+    shortOffsetVerticalUnitChord_exists_openUnitSquare hs0 hsc hcircle hxshort⟩
+
+/--
+Offset vertical chord package with the perpendicular foot included.
+
+This is the normalized strict open-square data needed before the
+one-dimensional interval separation step in Theorem `thm:offset-chord-three`.
+-/
+lemma offsetVerticalChord_withFoot_openUnitSquare
+    {c s x : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxhalf : |x| < (1 : ℝ) / 2) :
+    ((x, 0) : Point) ∈ openUnitSquare (0, 0) c s ∧
+      ∃ y : ℝ, ∀ {t : ℝ},
+        |t| < (min (1 : ℝ) (Real.sqrt 2 - 2 * |x|)) / 2 →
+        ((x, y + t) : Point) ∈ openUnitSquare (0, 0) c s := by
+  exact ⟨verticalFoot_mem_openUnitSquare_of_abs_lt_half hcircle hxhalf,
+    offsetVerticalChord_exists_openUnitSquare hs0 hsc hcircle hxhalf⟩
+
 private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
   rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
