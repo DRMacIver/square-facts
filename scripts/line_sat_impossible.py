@@ -37,7 +37,11 @@ except ImportError as error:  # pragma: no cover - exercised only before setup.
 from sat_impossible import (
     ATLAS_SCALE,
     Atlas,
+    Cell as GridCell,
+    CornerSatCheck,
     atlas_index,
+    check_corner_sat_feasibility,
+    corner_sat_check_payload,
     file_sha256,
     fraction_to_units,
     lcm,
@@ -2552,6 +2556,66 @@ def add_center_interval_cut(
     return add_clause(solver, tuple(sorted(set(clause))))
 
 
+def corner_sat_cells_for_boxes(
+    boxes: Sequence[CenterBox],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+) -> list[GridCell]:
+    cells: list[GridCell | None] = [None] * len(boxes)
+    for box in boxes:
+        cells[box.square] = GridCell(
+            ix=box.x_low,
+            iy=box.y_low,
+            left=x_lines[box.x_low],
+            right=x_lines[box.x_high],
+            bottom=y_lines[box.y_low],
+            top=y_lines[box.y_high],
+        )
+    result: list[GridCell] = []
+    for cell in cells:
+        if cell is None:
+            raise RuntimeError("line SAT model did not assign one box per square")
+        result.append(cell)
+    return result
+
+
+def corner_sat_cut_key(
+    boxes: Sequence[CenterBox],
+    subset: Sequence[int],
+) -> tuple[tuple[int, AbstractCell], ...]:
+    boxes_by_square = {box.square: box for box in boxes}
+    key: list[tuple[int, AbstractCell]] = []
+    for variable in subset:
+        square = variable - 1
+        key.append((square, box_cell(boxes_by_square[square])))
+    return tuple(key)
+
+
+def add_corner_sat_cut(
+    solver: Solver,
+    line_vars: LineVars,
+    unit_values: dict[int, bool],
+    boxes: Sequence[CenterBox],
+    subset: Sequence[int],
+) -> int:
+    boxes_by_square = {box.square: box for box in boxes}
+    clause: list[int] = []
+    for variable in subset:
+        square = variable - 1
+        box = boxes_by_square[square]
+        for literal in line_vars.cell_literals(square, box_cell(box)):
+            unit_value = unit_values.get(abs(literal))
+            literal_value = literal > 0
+            if unit_value is None:
+                clause.append(-literal)
+            elif unit_value == literal_value:
+                continue
+            else:
+                return 0
+    return add_clause(solver, tuple(sorted(set(clause))))
+
+
 def rectangle_axis_intervals(
     boxes: Sequence[CenterBox],
     *,
@@ -3997,6 +4061,27 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         raise SystemExit("--center-interval-max-nodes must be positive")
     if args.center_interval_period < 0:
         raise SystemExit("--center-interval-period must be nonnegative")
+    corner_grid = parse_fraction(args.corner_grid, "--corner-grid")
+    if corner_grid < 0:
+        raise SystemExit("--corner-grid must be nonnegative")
+    args.corner_grid_value = float(corner_grid)
+    if args.corner_grid_floor <= 0 or not math.isfinite(args.corner_grid_floor):
+        raise SystemExit("--corner-grid-floor must be a positive finite value")
+    if args.corner_center_subdivisions <= 0:
+        raise SystemExit("--corner-center-subdivisions must be positive")
+    if args.corner_sat_max_corner_cells_per_center <= 0:
+        raise SystemExit("--corner-sat-max-corner-cells-per-center must be positive")
+    if args.corner_sat_max_pair_checks <= 0:
+        raise SystemExit("--corner-sat-max-pair-checks must be positive")
+    if args.corner_local_search_starts < 0:
+        raise SystemExit("--corner-local-search-starts must be nonnegative")
+    if (
+        args.corner_local_search_tolerance < 0
+        or not math.isfinite(args.corner_local_search_tolerance)
+    ):
+        raise SystemExit(
+            "--corner-local-search-tolerance must be a nonnegative finite value"
+        )
     if args.initial_rectangle_checks < 0:
         raise SystemExit("--initial-rectangle-checks must be nonnegative")
     if args.rectangle_check_growth_interval < 0:
@@ -4078,10 +4163,12 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     lazy_ordered_chain_cuts = 0
     lazy_rotated_projection_cuts = 0
     lazy_center_interval_cuts = 0
+    lazy_corner_sat_cuts = 0
     lazy_pairwise_cut_literals = 0
     lazy_ordered_pairwise_cuts = 0
     lazy_cell_pairwise_cuts = 0
     center_interval_checks = 0
+    corner_sat_checks = 0
     last_boxes: list[CenterBox] = []
     last_pairwise_violations: list[PairwiseViolation] = []
     last_triple_area_violations: list[TripleAreaViolation] = []
@@ -4092,6 +4179,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     last_center_search_result: CenterSearchResult | None = None
     last_square_search_result: SquareSearchResult | None = None
     last_center_interval_check: CenterIntervalCheck | None = None
+    last_corner_sat_check: CornerSatCheck | None = None
     refinement_candidate_history: dict[tuple[str, Fraction], RefinementCandidate] = {}
     last_rectangle_checks = 0
     last_rectangle_check_limit = args.max_rectangle_checks
@@ -4121,6 +4209,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     center_search_seconds = 0.0
     square_search_seconds = 0.0
     center_interval_check_seconds = 0.0
+    corner_sat_check_seconds = 0.0
     rectangle_cardinality_cut_keys: set[tuple[int, int, int, int, int]] = set()
     rectangle_exact_cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]] = set()
     rectangle_current_cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]] = set()
@@ -4131,6 +4220,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     ordered_chain_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     rotated_projection_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     center_interval_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
+    corner_sat_check_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
+    corner_sat_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     pairwise_expansion_cache: PairwiseExpansionCache = {}
     rotated_projection_expansion_cache: RotatedProjectionExpansionCache = {}
     pairwise_expansion_cache_hits = 0
@@ -4846,7 +4937,66 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     )
                     if added_center_interval > 0:
                         lazy_center_interval_cuts += 1
-            if added_simple_clauses + added_center_interval > 0:
+            added_corner_sat = 0
+            if (
+                args.corner_sat_cuts
+                and idle_center_interval
+                and added_center_interval == 0
+            ):
+                corner_full_key = center_interval_cut_key(last_boxes)
+                corner_sat_started = time.monotonic()
+                if corner_full_key in corner_sat_check_keys:
+                    last_corner_sat_check = None
+                else:
+                    corner_sat_check_keys.add(corner_full_key)
+                    corner_sat_checks += 1
+                    corner_cells = corner_sat_cells_for_boxes(
+                        last_boxes,
+                        x_lines=x_lines,
+                        y_lines=y_lines,
+                    )
+                    last_corner_sat_check = check_corner_sat_feasibility(
+                        [box.square + 1 for box in last_boxes],
+                        corner_cells,
+                        denominator,
+                        args,
+                    )
+                corner_sat_check_seconds += time.monotonic() - corner_sat_started
+                if args.verbose and last_corner_sat_check is not None:
+                    print(
+                        "corner SAT check: "
+                        f"{last_corner_sat_check.status}, "
+                        f"vars={last_corner_sat_check.variables}, "
+                        f"pair_checks={last_corner_sat_check.pair_checks}, "
+                        f"grid={last_corner_sat_check.corner_grid}"
+                    )
+                if (
+                    last_corner_sat_check is not None
+                    and last_corner_sat_check.status == "unsat"
+                ):
+                    corner_key = corner_sat_cut_key(
+                        last_boxes,
+                        last_corner_sat_check.minimized_subset,
+                    )
+                    if corner_key not in corner_sat_cut_keys:
+                        corner_sat_cut_keys.add(corner_key)
+                        added_corner_sat = add_corner_sat_cut(
+                            solver,
+                            line_vars,
+                            unit_values,
+                            last_boxes,
+                            last_corner_sat_check.minimized_subset,
+                        )
+                        if added_corner_sat > 0:
+                            lazy_corner_sat_cuts += 1
+                            if args.verbose:
+                                print(
+                                    f"iteration {cegar_iterations}: added "
+                                    "1 corner-SAT no-good over "
+                                    f"{len(last_corner_sat_check.minimized_subset)} "
+                                    "squares"
+                                )
+            if added_simple_clauses + added_center_interval + added_corner_sat > 0:
                 continue
             if triple_area_violations:
                 status = "unknown"
@@ -4985,6 +5135,19 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "center_interval_period": args.center_interval_period,
             "center_interval_checks": center_interval_checks,
             "lazy_center_interval_cuts": lazy_center_interval_cuts,
+            "corner_sat_cuts": args.corner_sat_cuts,
+            "corner_grid": args.corner_grid,
+            "corner_grid_floor": args.corner_grid_floor,
+            "corner_center_subdivisions": args.corner_center_subdivisions,
+            "corner_sat_max_corner_cells_per_center": (
+                args.corner_sat_max_corner_cells_per_center
+            ),
+            "corner_sat_max_pair_checks": args.corner_sat_max_pair_checks,
+            "corner_sat_minimize": args.corner_sat_minimize,
+            "corner_local_search_starts": args.corner_local_search_starts,
+            "corner_local_search_tolerance": args.corner_local_search_tolerance,
+            "corner_sat_checks": corner_sat_checks,
+            "lazy_corner_sat_cuts": lazy_corner_sat_cuts,
             "cegar_iterations": cegar_iterations,
             "max_iterations": args.max_iterations,
             "pairwise_mode": args.pairwise_mode,
@@ -5055,6 +5218,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "square_search_seconds": square_search_seconds,
             "search_on_limit": args.search_on_limit,
             "center_interval_check_seconds": center_interval_check_seconds,
+            "corner_sat_check_seconds": corner_sat_check_seconds,
             "elapsed_seconds": time.monotonic() - started,
             "solver_stats": solver.accum_stats(),
         }
@@ -5079,6 +5243,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         if last_center_interval_check is not None:
             result["last_center_interval_check"] = center_interval_check_payload(
                 last_center_interval_check
+            )
+        if last_corner_sat_check is not None:
+            result["last_corner_sat_check"] = corner_sat_check_payload(
+                last_corner_sat_check
             )
         if last_pairwise_violations:
             result["last_pairwise_violations"] = [
@@ -5466,6 +5634,66 @@ def build_parser() -> argparse.ArgumentParser:
             "even when cheaper cuts are also available"
         ),
     )
+    parser.add_argument(
+        "--corner-sat-cuts",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "when no cheaper CEGAR violation remains, run a privileged-corner "
+            "SAT over-approximation for the current line boxes and cut the "
+            "assignment if that abstraction is UNSAT"
+        ),
+    )
+    parser.add_argument(
+        "--corner-grid",
+        default="0",
+        help=(
+            "corner-cell grid size for --corner-sat-cuts; zero chooses the "
+            "larger of the current center-cell width and --corner-grid-floor"
+        ),
+    )
+    parser.add_argument(
+        "--corner-grid-floor",
+        type=float,
+        default=0.05,
+        help="minimum auto corner-cell grid size used when --corner-grid is zero",
+    )
+    parser.add_argument(
+        "--corner-center-subdivisions",
+        type=int,
+        default=1,
+        help="subdivide each center line box per axis before corner SAT",
+    )
+    parser.add_argument(
+        "--corner-sat-max-corner-cells-per-center",
+        type=int,
+        default=5_000,
+        help="maximum privileged-corner options generated for one center",
+    )
+    parser.add_argument(
+        "--corner-sat-max-pair-checks",
+        type=int,
+        default=5_000_000,
+        help="maximum corner-option pair checks in one lazy corner SAT check",
+    )
+    parser.add_argument(
+        "--corner-sat-minimize",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="greedily minimize UNSAT corner-SAT subsets before adding no-goods",
+    )
+    parser.add_argument(
+        "--corner-local-search-starts",
+        type=int,
+        default=2,
+        help="diagnostic local-search starts for SAT corner assignments",
+    )
+    parser.add_argument(
+        "--corner-local-search-tolerance",
+        type=float,
+        default=1e-9,
+        help="diagnostic local-search overlap tolerance for SAT corner assignments",
+    )
     parser.add_argument("--max-rectangle-checks", type=int, default=2_000_000)
     parser.add_argument(
         "--initial-rectangle-checks",
@@ -5640,7 +5868,8 @@ def main() -> None:
         "pairwise_cuts={pairwise_cuts}, rectangle_rules={rules}, "
         "triple_cuts={triple_cuts}, squeeze_cuts={squeeze_cuts}, "
         "rotated_cuts={rotated_cuts}, chain_cuts={chain_cuts}, "
-        "center_cuts={center_cuts}, rectangle_cuts={cuts}, "
+        "center_cuts={center_cuts}, corner_cuts={corner_cuts}, "
+        "rectangle_cuts={cuts}, "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
             x_lines=result.get("x_line_count", "-"),
@@ -5656,6 +5885,7 @@ def main() -> None:
             rotated_cuts=result.get("lazy_rotated_projection_cuts", 0),
             chain_cuts=result.get("lazy_ordered_chain_cuts", 0),
             center_cuts=result.get("lazy_center_interval_cuts", 0),
+            corner_cuts=result.get("lazy_corner_sat_cuts", 0),
             rules=result.get("lazy_rectangle_rules", 0),
             cuts=result.get("lazy_rectangle_cuts", 0),
             elapsed=float(result["elapsed_seconds"]),
@@ -5700,6 +5930,17 @@ def main() -> None:
                 status=center_interval_check.get("status"),
                 nodes=center_interval_check.get("nodes"),
                 depth=center_interval_check.get("resolution_depth"),
+            )
+        )
+    corner_sat_check = result.get("last_corner_sat_check")
+    if isinstance(corner_sat_check, dict):
+        print(
+            "corner SAT: {status}, vars={variables}, pair_checks={pair_checks}, "
+            "grid={grid}".format(
+                status=corner_sat_check.get("status"),
+                variables=corner_sat_check.get("variables"),
+                pair_checks=corner_sat_check.get("pair_checks"),
+                grid=corner_sat_check.get("corner_grid"),
             )
         )
     if args.out is not None:

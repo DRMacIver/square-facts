@@ -180,6 +180,20 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "250",
         "--rotated-projection-cuts",
     ),
+    "promoted-kmtotalizer-expanded-rect250-rotated-corner-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--rotated-projection-cuts",
+        "--corner-sat-cuts",
+    ),
     "promoted-kmtotalizer-expanded-rect250-expanded-rotated-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -1264,6 +1278,9 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
     center_interval = result.get("last_center_interval_check") or {}
     if not isinstance(center_interval, dict):
         center_interval = {}
+    corner_sat = result.get("last_corner_sat_check") or {}
+    if not isinstance(corner_sat, dict):
+        corner_sat = {}
     iterations = int(result.get("cegar_iterations", 0) or 0)
     elapsed_seconds = float(result.get("elapsed_seconds", 0.0))
     rectangle_scan_seconds = float(result.get("cegar_rectangle_scan_seconds", 0.0))
@@ -1281,6 +1298,7 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         result.get("lazy_rotated_projection_cuts", 0) or 0
     )
     lazy_ordered_chain_cuts = int(result.get("lazy_ordered_chain_cuts", 0) or 0)
+    lazy_corner_sat_cuts = int(result.get("lazy_corner_sat_cuts", 0) or 0)
 
     def per_iteration(value: int | float) -> str:
         return f"{value / iterations:.6f}" if iterations else ""
@@ -1393,6 +1411,9 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         ),
         "center_interval_check_seconds": (
             f"{float(result.get('center_interval_check_seconds', 0.0)):.6f}"
+        ),
+        "corner_sat_check_seconds": (
+            f"{float(result.get('corner_sat_check_seconds', 0.0)):.6f}"
         ),
         "pairwise_scan_seconds": (
             f"{float(result.get('cegar_pairwise_scan_seconds', 0.0)):.6f}"
@@ -1539,6 +1560,40 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "center_interval_max_nodes": result.get("center_interval_max_nodes", ""),
         "center_interval_period": result.get("center_interval_period", ""),
         "center_interval_checks": result.get("center_interval_checks", ""),
+        "corner_sat_cuts": result.get("corner_sat_cuts", ""),
+        "corner_sat_status": corner_sat.get("status", ""),
+        "corner_sat_variables": corner_sat.get("variables", ""),
+        "corner_sat_exactly_clauses": corner_sat.get("exactly_clauses", ""),
+        "corner_sat_incompatibility_clauses": corner_sat.get(
+            "incompatibility_clauses",
+            "",
+        ),
+        "corner_sat_pair_checks": corner_sat.get("pair_checks", ""),
+        "corner_sat_seconds": corner_sat.get("elapsed_seconds", ""),
+        "corner_sat_checks": result.get("corner_sat_checks", ""),
+        "corner_grid": result.get("corner_grid", ""),
+        "corner_grid_floor": result.get("corner_grid_floor", ""),
+        "corner_center_subdivisions": result.get(
+            "corner_center_subdivisions",
+            "",
+        ),
+        "corner_sat_max_corner_cells_per_center": result.get(
+            "corner_sat_max_corner_cells_per_center",
+            "",
+        ),
+        "corner_sat_max_pair_checks": result.get(
+            "corner_sat_max_pair_checks",
+            "",
+        ),
+        "corner_sat_minimize": result.get("corner_sat_minimize", ""),
+        "corner_local_search_starts": result.get(
+            "corner_local_search_starts",
+            "",
+        ),
+        "corner_local_search_tolerance": result.get(
+            "corner_local_search_tolerance",
+            "",
+        ),
         "triple_area_cuts": result.get("triple_area_cuts", ""),
         "max_triple_area_violations_per_iteration": result.get(
             "max_triple_area_violations_per_iteration",
@@ -1662,6 +1717,8 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
             "",
         ),
         "center_interval_cuts_added": result.get("lazy_center_interval_cuts", ""),
+        "corner_sat_cuts_added": result.get("lazy_corner_sat_cuts", ""),
+        "corner_sat_cuts_per_iteration": per_iteration(lazy_corner_sat_cuts),
         "rectangle_rules": result.get("lazy_rectangle_rules", ""),
         "total_rectangle_violations": result.get("total_rectangle_violations", ""),
         "total_rectangle_checks": result.get("total_rectangle_checks", ""),
@@ -2038,7 +2095,8 @@ def main() -> None:
                             "  {status}: iterations={iterations}, vars={vars}, "
                             "triple_cuts={triple_cuts}, squeeze_cuts={squeeze_cuts}, "
                             "rotated_cuts={rotated_cuts}, chain_cuts={chain_cuts}, "
-                            "center_cuts={center_cuts}, rectangle_cuts={cuts}, "
+                            "center_cuts={center_cuts}, corner_cuts={corner_cuts}, "
+                            "rectangle_cuts={cuts}, "
                             "elapsed={elapsed:.3f}s".format(
                                 status=result.get("status"),
                                 iterations=result.get("cegar_iterations", 0),
@@ -2057,6 +2115,7 @@ def main() -> None:
                                     "lazy_center_interval_cuts",
                                     0,
                                 ),
+                                corner_cuts=result.get("lazy_corner_sat_cuts", 0),
                                 cuts=result.get("lazy_rectangle_cuts", 0),
                                 elapsed=float(result.get("elapsed_seconds", 0.0)),
                             ),
