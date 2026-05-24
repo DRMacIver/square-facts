@@ -4197,6 +4197,135 @@ theorem offsetChord_orderedRectangle_contradiction
     hcircleP hcircleM hcircleQ hPM hMQ harea_strict
 
 /--
+Ordered-rectangle offset chord contradiction with all three pairwise
+disjointness hypotheses supplied.  This constructs the endpoint distance
+internally from the endpoint centers.
+-/
+theorem offsetChord_orderedRectangle_contradiction_of_pairwise
+    {w h D : ℝ} {p m q : Point} {cP sP cM sM cQ sQ : ℝ}
+    (hw0 : 0 ≤ w) (hw1 : w < 1)
+    (hD : 0 < D)
+    (hDsq : D ^ 2 = w ^ 2 + h ^ 2)
+    (hPratioD : (Real.sqrt 2 - 1) / 2 ≤ (w * h) / D)
+    (harea_le_gap : w * h ≤ Real.sqrt (1 - w ^ 2))
+    (hPmono : w * h ≤ 2 * (Real.sqrt (1 - w ^ 2)) ^ 2)
+    (hfinal : D + 2 * ((w * h) / D) < 1 + Real.sqrt 2)
+    (hp : p ∈ RectangleScore.rectangle w h)
+    (hm : m ∈ RectangleScore.rectangle w h)
+    (hq : q ∈ RectangleScore.rectangle w h)
+    (hpm_order : p.2 ≤ m.2)
+    (hmq_order : m.2 ≤ q.2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hPQ : Disjoint (openUnitSquare p cP sP) (openUnitSquare q cQ sQ))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ)) :
+    False := by
+  let ell : ℝ := Real.sqrt (sqDistance p q)
+  have hPQdist : 1 ≤ sqDistance p q := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleP hcircleQ hPQ
+  have hell : 0 < ell := by
+    exact Real.sqrt_pos.2 (by nlinarith)
+  have hdist : sqDistance p q = ell ^ 2 := by
+    have hnonneg : 0 ≤ sqDistance p q := sqDistance_nonneg p q
+    simpa [ell] using (Real.sq_sqrt hnonneg).symm
+  exact offsetChord_orderedRectangle_contradiction
+    (w := w) (h := h) (D := D) (ell := ell)
+    (p := p) (m := m) (q := q)
+    (cP := cP) (sP := sP) (cM := cM) (sM := sM)
+    (cQ := cQ) (sQ := sQ)
+    hw0 hw1 hD hDsq hPratioD harea_le_gap hPmono hfinal
+    hp hm hq hpm_order hmq_order hell hdist
+    hcircleP hcircleM hcircleQ hPM hMQ
+
+/--
+Formal point-level version of Theorem `thm:offset-chord-three`.
+
+Under the scalar offset-chord hypotheses, three pairwise-disjoint rotated
+unit-square interiors cannot all have centers in a `w × h` rectangle.
+-/
+theorem no_three_openUnitSquare_centers_in_rectangle_of_offset_chord
+    {w h D : ℝ}
+    (hw0 : 0 ≤ w) (hw1 : w < 1)
+    (hD : 0 < D) (_hDlt : D < 2)
+    (hDsq : D ^ 2 = w ^ 2 + h ^ 2)
+    (hPratioD : (Real.sqrt 2 - 1) / 2 ≤ (w * h) / D)
+    (harea_le_gap : w * h ≤ Real.sqrt (1 - w ^ 2))
+    (hPmono : w * h ≤ 2 * (Real.sqrt (1 - w ^ 2)) ^ 2)
+    (hfinal : D + 2 * ((w * h) / D) < 1 + Real.sqrt 2)
+    {A B C : Point} {cA sA cB sB cC sC : ℝ}
+    (hA : A ∈ RectangleScore.rectangle w h)
+    (hB : B ∈ RectangleScore.rectangle w h)
+    (hC : C ∈ RectangleScore.rectangle w h)
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    False := by
+  by_cases hAB_y : A.2 ≤ B.2
+  · by_cases hBC_y : B.2 ≤ C.2
+    · exact offsetChord_orderedRectangle_contradiction_of_pairwise
+        (w := w) (h := h) (D := D)
+        (p := A) (m := B) (q := C)
+        (cP := cA) (sP := sA) (cM := cB) (sM := sB)
+        (cQ := cC) (sQ := sC)
+        hw0 hw1 hD hDsq hPratioD harea_le_gap hPmono hfinal
+        hA hB hC hAB_y hBC_y
+        hcircleA hcircleB hcircleC hAB hAC hBC
+    · have hCB_y : C.2 ≤ B.2 := le_of_not_ge hBC_y
+      by_cases hAC_y : A.2 ≤ C.2
+      · exact offsetChord_orderedRectangle_contradiction_of_pairwise
+          (w := w) (h := h) (D := D)
+          (p := A) (m := C) (q := B)
+          (cP := cA) (sP := sA) (cM := cC) (sM := sC)
+          (cQ := cB) (sQ := sB)
+          hw0 hw1 hD hDsq hPratioD harea_le_gap hPmono hfinal
+          hA hC hB hAC_y hCB_y
+          hcircleA hcircleC hcircleB hAC hAB hBC.symm
+      · have hCA_y : C.2 ≤ A.2 := le_of_not_ge hAC_y
+        exact offsetChord_orderedRectangle_contradiction_of_pairwise
+          (w := w) (h := h) (D := D)
+          (p := C) (m := A) (q := B)
+          (cP := cC) (sP := sC) (cM := cA) (sM := sA)
+          (cQ := cB) (sQ := sB)
+          hw0 hw1 hD hDsq hPratioD harea_le_gap hPmono hfinal
+          hC hA hB hCA_y hAB_y
+          hcircleC hcircleA hcircleB hAC.symm hBC.symm hAB
+  · have hBA_y : B.2 ≤ A.2 := le_of_not_ge hAB_y
+    by_cases hAC_y : A.2 ≤ C.2
+    · exact offsetChord_orderedRectangle_contradiction_of_pairwise
+        (w := w) (h := h) (D := D)
+        (p := B) (m := A) (q := C)
+        (cP := cB) (sP := sB) (cM := cA) (sM := sA)
+        (cQ := cC) (sQ := sC)
+        hw0 hw1 hD hDsq hPratioD harea_le_gap hPmono hfinal
+        hB hA hC hBA_y hAC_y
+        hcircleB hcircleA hcircleC hAB.symm hBC hAC
+    · have hCA_y : C.2 ≤ A.2 := le_of_not_ge hAC_y
+      by_cases hBC_y : B.2 ≤ C.2
+      · exact offsetChord_orderedRectangle_contradiction_of_pairwise
+          (w := w) (h := h) (D := D)
+          (p := B) (m := C) (q := A)
+          (cP := cB) (sP := sB) (cM := cC) (sM := sC)
+          (cQ := cA) (sQ := sA)
+          hw0 hw1 hD hDsq hPratioD harea_le_gap hPmono hfinal
+          hB hC hA hBC_y hCA_y
+          hcircleB hcircleC hcircleA hBC hAB.symm hAC.symm
+      · have hCB_y : C.2 ≤ B.2 := le_of_not_ge hBC_y
+        exact offsetChord_orderedRectangle_contradiction_of_pairwise
+          (w := w) (h := h) (D := D)
+          (p := C) (m := B) (q := A)
+          (cP := cC) (sP := sC) (cM := cB) (sM := sB)
+          (cQ := cA) (sQ := sA)
+          hw0 hw1 hD hDsq hPratioD harea_le_gap hPmono hfinal
+          hC hB hA hCB_y hBA_y
+          hcircleC hcircleB hcircleA hBC.symm hAC.symm hAB.symm
+
+/--
 Algebraic upper-bound span step from Corollary
 `cor:exact-four-square-sheared-threshold`.
 

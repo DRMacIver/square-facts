@@ -283,12 +283,15 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.offsetChord_area_gap_strict_of_height_span_and_final`,
   `SquareFacts.ElementaryObstructions.offsetChord_endpointDistance_bounds_of_ordered_rectangle_disjoint`,
   `SquareFacts.ElementaryObstructions.offsetChord_orderedRectangle_contradiction_of_strict_area`,
+  `SquareFacts.ElementaryObstructions.offsetChord_orderedRectangle_contradiction_of_pairwise`,
+  `SquareFacts.ElementaryObstructions.offsetChord_orderedRectangle_contradiction`,
   and
-  `SquareFacts.ElementaryObstructions.offsetChord_orderedRectangle_contradiction`:
-  assembled the checked offset-chord proof pieces into a contradiction from
-  the theorem-level scalar hypotheses and ordered rectangle setup.  The strict
-  open-square area hypothesis is now derived from the ordered height span and
-  final strict scalar hypothesis.
+  `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_offset_chord`:
+  assembled the checked offset-chord proof pieces into a contradiction from the
+  theorem-level scalar hypotheses, first for the ordered rectangle setup and
+  then for arbitrary three named centers by case-splitting on height order.  The
+  strict open-square area hypothesis is now derived from the ordered height span
+  and final strict scalar hypothesis.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -607,8 +610,8 @@ used for the even wide-strip lower thresholds.
    parameter-disjointness bridge, abstract real-line interval-separation step,
    composed endpoint-distance framework, and generic endpoint-parameter bridge
    for a transported chord interval containing the foot are also checked; the
-   next chord target is packaging the ordered-center contradiction into the
-   final arbitrary three-center statement and corresponding `N_max` wrapper.
+   next chord target is adding the corresponding finite-cardinality/`N_max`
+   wrapper around the arbitrary three-center contradiction.
    The diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree

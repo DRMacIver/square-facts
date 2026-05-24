@@ -483,6 +483,8 @@ SquareFacts.ElementaryObstructions.offsetChord_area_gap_strict_of_height_span_an
 SquareFacts.ElementaryObstructions.offsetChord_endpointDistance_bounds_of_ordered_rectangle_disjoint
 SquareFacts.ElementaryObstructions.offsetChord_orderedRectangle_contradiction_of_strict_area
 SquareFacts.ElementaryObstructions.offsetChord_orderedRectangle_contradiction
+SquareFacts.ElementaryObstructions.offsetChord_orderedRectangle_contradiction_of_pairwise
+SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_offset_chord
 SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle
 SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle
 SquareFacts.ElementaryObstructions.vertical_gap_ge_sqrt_one_sub_sq_of_sqDistance_ge_one
@@ -610,8 +612,8 @@ reuse.
    endpoint-controlled construction theorem.  Apart from the checked
    inscribed-disk/center-line chord support lemmas, normalized short/offset
    vertical chord packages, arbitrary-orientation endpoint chord bounds, and the
-   ordered-rectangle offset chord contradiction, the remaining theorem-level
-   chord packaging, the exact
+   arbitrary three-center offset chord obstruction, the remaining cardinality
+   wrapper for this chord theorem, the exact
    four-square and wide sheared-strip band
    geometric/counting corollaries, the rational-offset unconditional/general
    height/full bounding-box span calculation, and the quoted center-area lemma
