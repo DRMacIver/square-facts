@@ -1579,13 +1579,42 @@ def square_search_start(
                 values.append((low + high) / 2)
         return values
 
+    strip_theta_starts = (math.pi / 4, 0.72, 0.78)
+    strip_start_count = 2 * len(strip_theta_starts)
+    if start_index <= strip_start_count:
+        theta = strip_theta_starts[(start_index - 1) % len(strip_theta_starts)]
+        phase = (start_index - 1) // len(strip_theta_starts)
+        count = len(bounds) // 3
+        values = [
+            (low + high) / 2 if coordinate % 3 != 2 else theta
+            for coordinate, (low, high) in enumerate(bounds)
+        ]
+        ordered = sorted(
+            range(count),
+            key=lambda index: (
+                bounds[3 * index + 1][0],
+                bounds[3 * index + 1][1],
+                bounds[3 * index][0],
+                bounds[3 * index][1],
+                index,
+            ),
+        )
+        for rank, index in enumerate(ordered):
+            x_low, x_high = bounds[3 * index]
+            y_low, y_high = bounds[3 * index + 1]
+            use_high_x = (rank + phase) % 2 == 0
+            values[3 * index] = x_high if use_high_x else x_low
+            values[3 * index + 1] = y_low if use_high_x else y_high
+        return values
+
     values = []
-    pattern = start_index - 1
+    seed = (start_index - strip_start_count) * 1_103_515_245
     for coordinate, (low, high) in enumerate(bounds):
+        fraction = ((seed + coordinate * 12_345) % 997) / 996
         if coordinate % 3 == 2:
-            values.append((math.pi / 2) * (((pattern + coordinate) % 997) / 996))
+            values.append((math.pi / 2) * fraction)
         else:
-            values.append(high if (pattern >> (coordinate % 8)) & 1 else low)
+            values.append(low + (high - low) * fraction)
     return values
 
 
