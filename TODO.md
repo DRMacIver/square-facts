@@ -69,14 +69,15 @@ centers are both beyond the same side, have mutual squared distance at least
 at least `1 / 2`.  This is also packaged for actual rotated outside squares
 beyond any one of the four supporting sides of a normalized central square.
 For the arbitrary-orientation right/upper adjacent branch, Lean now also checks
-the subcase where separation occurs along one of the right square's displayed
-axes and the right square's displayed half-width is no larger than the upper
-square's displayed vertical half-width.  The remaining work is therefore the
-sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
-to checked extremal configurations, the complementary adjacent-axis and
-half-width choices, a reduction from arbitrary compact contacts to the checked
-axis-aligned/common-orientation branches, or a direct rotated-contact estimate
-replacing that argument.  The proof of Theorem
+the subcases where separation occurs along one outside square's displayed axes
+and that square has the smaller relevant displayed half-width: right-square
+axes under the right-horizontal/upper-vertical half-width ordering, and the
+coordinate-transposed upper-square-axis companion under the opposite ordering.
+The remaining work is therefore the sliding/replacement argument reducing
+arbitrary rotated adjacent-side contacts to checked extremal configurations,
+the complementary axis/half-width choices, a reduction from arbitrary compact
+contacts to the checked axis-aligned/common-orientation branches, or a direct
+rotated-contact estimate replacing that argument.  The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the compact center-area
 branch, with that branch represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
@@ -313,6 +314,12 @@ used for the even wide-strip lower thresholds.
   the case where the right square's displayed half-width is at most the upper
   square's displayed vertical half-width.  This narrows the remaining
   adjacent-contact work to the complementary axis and half-width choices.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_sep_of_halfWidth_le`:
+  proves the coordinate-transposed companion: if the separating axis is one of
+  the upper square's displayed axes and the upper square's displayed vertical
+  half-width is at most the right square's displayed horizontal half-width,
+  then the right/upper adjacent branch also gives center-triangle area at least
+  `1 / 2`.
 - `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_sameOrientation`,
   `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_sameOrientation`,
   and

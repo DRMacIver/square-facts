@@ -93,8 +93,12 @@ the same four signed local-coordinate determinant estimates give
 \([ABC]\geq1/2\).  In particular this applies when the right square's displayed
 horizontal half-width is no larger than the upper square's displayed vertical
 half-width, because the upper support condition supplies the required center
-height.  Thus the remaining adjacent-contact proof can be narrowed to the
-complementary half-width/axis choices rather than the whole arbitrary
+height.  By transposing coordinates, Lean also checks the companion subcase
+where the separating axis belongs to the upper square and the upper square's
+displayed vertical half-width is no larger than the right square's displayed
+horizontal half-width.  Thus the remaining adjacent-contact proof can be
+narrowed to the cases where the available separating axis belongs to the square
+with the larger relevant displayed half-width, rather than the whole arbitrary
 right/upper branch.
 This coordinate gap is a sufficient endpoint for the checked determinant
 calculation, not a direct consequence of rotated disjointness.  For example,

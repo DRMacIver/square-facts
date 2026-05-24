@@ -6515,6 +6515,129 @@ lemma adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWid
   · exact adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negFirstLocalSep
       hcB0 hsB0 hcircleB hB_right hC_height hBCsmall hnonobtuse halpha_neg
 
+private def swapCoords (p : Point) : Point := (p.2, p.1)
+
+private lemma swapCoords_mem_openUnitSquare_iff
+    (c s : ℝ) {p z : Point} :
+    z ∈ openUnitSquare (swapCoords p) s c ↔
+      swapCoords z ∈ openUnitSquare p c s := by
+  dsimp [swapCoords, openUnitSquare]
+  constructor
+  · intro h
+    constructor
+    · convert h.1 using 2
+      ring
+    · have hcoord :
+          -(z.2 - p.1) * s + (z.1 - p.2) * c =
+            - (-(z.1 - p.2) * c + (z.2 - p.1) * s) := by ring
+      rw [hcoord, abs_neg]
+      exact h.2
+  · intro h
+    constructor
+    · convert h.1 using 2
+      ring
+    · have hcoord :
+          -(z.1 - p.2) * c + (z.2 - p.1) * s =
+            - (-(z.2 - p.1) * s + (z.1 - p.2) * c) := by ring
+      rw [hcoord, abs_neg]
+      exact h.2
+
+private lemma triangleArea_swapCoords_swap (B C : Point) :
+    triangleArea ((0, 0) : Point) (swapCoords C) (swapCoords B) =
+      triangleArea ((0, 0) : Point) B C := by
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea swapCoords
+  simp only [sub_zero]
+  have hdet : C.2 * B.1 - C.1 * B.2 = B.1 * C.2 - B.2 * C.1 := by ring
+  rw [hdet]
+
+private lemma sqDistance_swapCoords_swap (B C : Point) :
+    sqDistance (swapCoords C) (swapCoords B) = sqDistance B C := by
+  unfold sqDistance swapCoords
+  ring
+
+private lemma NonobtuseTriangle_swapCoords_swap
+    {B C : Point} (h : NonobtuseTriangle ((0, 0) : Point) B C) :
+    NonobtuseTriangle ((0, 0) : Point) (swapCoords C) (swapCoords B) := by
+  have hswap := h.swap_right
+  rcases hswap with ⟨hO, hC, hB⟩
+  refine ⟨?_, ?_, ?_⟩ <;>
+    dsimp [dotAt, swapCoords] at hO hC hB ⊢ <;> nlinarith
+
+/--
+Right/upper adjacent branch for arbitrary outside orientations when the
+separating axis is one of the upper square's displayed axes and that square's
+vertical half-width is no larger than the right square's horizontal half-width.
+
+This is the coordinate-transpose companion to
+`adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le`.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_sep_of_halfWidth_le
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hwidth : cC + sC ≤ |cB| + |sB|)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hsep :
+      1 ≤ (B.1 - C.1) * sC - (B.2 - C.2) * cC ∨
+      1 ≤ (B.1 - C.1) * cC + (B.2 - C.2) * sC ∨
+      1 ≤ -((B.1 - C.1) * sC) + (B.2 - C.2) * cC ∨
+      1 ≤ -((B.1 - C.1) * cC + (B.2 - C.2) * sC)) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let B' : Point := swapCoords C
+  let C' : Point := swapCoords B
+  have hB'_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B' sC cC → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    have hzC : swapCoords z ∈ openUnitSquare C cC sC := by
+      exact (swapCoords_mem_openUnitSquare_iff cC sC (p := C) (z := z)).1
+        (by simpa [B'] using hz)
+    have h := hC_above hzC
+    simpa [swapCoords] using h
+  have hC'_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C' sB cB → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    have hzB : swapCoords z ∈ openUnitSquare B cB sB := by
+      exact (swapCoords_mem_openUnitSquare_iff cB sB (p := B) (z := z)).1
+        (by simpa [C'] using hz)
+    have h := hB_right hzB
+    simpa [swapCoords] using h
+  have hcircleB' : sC ^ 2 + cC ^ 2 = 1 := by nlinarith [hcircleC]
+  have hcircleC' : sB ^ 2 + cB ^ 2 = 1 := by nlinarith [hcircleB]
+  have hwidth' : sC + cC ≤ |sB| + |cB| := by nlinarith [hwidth]
+  have hBCsmall' : sqDistance B' C' < 2 := by
+    simpa [B', C', sqDistance_swapCoords_swap B C] using hBCsmall
+  have hnonobtuse' : NonobtuseTriangle ((0, 0) : Point) B' C' := by
+    simpa [B', C'] using NonobtuseTriangle_swapCoords_swap hnonobtuse
+  have hsep' :
+      1 ≤ -(C'.1 - B'.1) * cC + (C'.2 - B'.2) * sC ∨
+      1 ≤ (C'.1 - B'.1) * sC + (C'.2 - B'.2) * cC ∨
+      1 ≤ (C'.1 - B'.1) * cC - (C'.2 - B'.2) * sC ∨
+      1 ≤ -((C'.1 - B'.1) * sC + (C'.2 - B'.2) * cC) := by
+    rcases hsep with hsep | hsep
+    · exact Or.inl (by dsimp [B', C', swapCoords]; convert hsep using 1; ring)
+    rcases hsep with hsep | hsep
+    · exact Or.inr
+        (Or.inl (by dsimp [B', C', swapCoords]; convert hsep using 1; ring))
+    rcases hsep with hsep | hsep
+    · exact Or.inr
+        (Or.inr
+          (Or.inl (by dsimp [B', C', swapCoords]; convert hsep using 1; ring)))
+    · exact Or.inr
+        (Or.inr
+          (Or.inr (by dsimp [B', C', swapCoords]; convert hsep using 1; ring)))
+  have harea' : (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le
+      (B := B') (C := C') (cB := sC) (sB := cC) (cC := sB) (sC := cB)
+      hsC0 hcC0 hcircleB' hcircleC' hwidth' hB'_right hC'_above
+      hBCsmall' hnonobtuse' hsep'
+  simpa [B', C', triangleArea_swapCoords_swap B C] using harea'
+
 /--
 Axis-aligned extremal corner calculation used by the restored center-area
 argument.

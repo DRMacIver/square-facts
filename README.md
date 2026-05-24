@@ -456,6 +456,7 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_ri
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negSecondLocalSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_negFirstLocalSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le
+SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_sep_of_halfWidth_le
 SquareFacts.ElementaryObstructions.axisAlignedCentral_sideSupport_counterexample
 SquareFacts.ElementaryObstructions.adjacentRightAbove_coordinate_gap_counterexample
 SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half_of_disjoint_axisAligned
@@ -711,4 +712,6 @@ reuse.
    positive.  It now also checks the arbitrary-orientation right/upper subcase
    where separation occurs along one of the right square's displayed axes and
    the right square's displayed half-width is no larger than the upper square's
-   displayed vertical half-width.
+   displayed vertical half-width, plus the coordinate-transposed companion
+   where separation occurs along one of the upper square's displayed axes under
+   the opposite half-width ordering.
