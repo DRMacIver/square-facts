@@ -22,7 +22,10 @@ Lean formalization has also started on the later TeX obstruction chapters.  In
 `doc/chapters/nmax_two_obstructions.tex`, the center-distance lemma is checked
 in squared-coordinate form, the rectangle diagonal distance estimate is checked
 without square roots, and the triangle-in-rectangle estimate is checked in
-explicit determinant-area form.  The proof of Theorem
+explicit determinant-area form.  The metric branch of the restored
+center-area proof is also checked: a non-obtuse triangle with all side lengths
+at least `1` and one squared side length at least `2` has area at least
+`1 / 2`.  The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the quoted center-area
 input, with that input represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
@@ -101,6 +104,10 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.twiceTriangleArea_eq_two_mul_triangleArea`:
   checked the conversion between the determinant twice-area normalization and
   the ordinary triangle area used in the prose proofs.
+- `SquareFacts.ElementaryObstructions.triangleArea_ge_half_of_nonobtuse_sqDistance_ge_one_of_sqDistance_ge_two`:
+  checked the metric branch of the restored center-area proof: once a
+  non-obtuse center triangle has all sides at least `1` and one side at least
+  `sqrt 2`, its area is at least `1 / 2`.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea`:
   checked reduction of Theorem `thm:three-square-thin` to the quoted
   center-area input.

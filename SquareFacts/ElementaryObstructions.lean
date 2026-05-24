@@ -384,6 +384,77 @@ theorem triangleArea_sq_ge_diagonal_term_of_obtuse_at
     R * (4 - R) / 16 ≤ (u * v - d ^ 2) / 4 := by nlinarith
     _ = triangleArea p q r ^ 2 := harea_eq.symm
 
+private lemma mul_sub_sq_ge_one_of_nonobtuse_side_ge_two
+    {u v d : ℝ}
+    (hu : 1 ≤ u) (hv : 1 ≤ v) (hd0 : 0 ≤ d)
+    (hdu : d ≤ u) (hdv : d ≤ v)
+    (hside : 2 ≤ u + v - 2 * d) :
+    1 ≤ u * v - d ^ 2 := by
+  let a : ℝ := u - d
+  let b : ℝ := v - d
+  have ha0 : 0 ≤ a := by dsimp [a]; linarith
+  have hb0 : 0 ≤ b := by dsimp [b]; linarith
+  have hsum : 2 ≤ a + b := by dsimp [a, b]; linarith
+  have huv : u * v - d ^ 2 = a * b + d * (a + b) := by
+    dsimp [a, b]
+    ring
+  by_cases hdhalf : (1 : ℝ) / 2 ≤ d
+  · have hterm : 1 ≤ d * (a + b) := by
+      nlinarith [mul_le_mul hdhalf hsum (by norm_num : (0 : ℝ) ≤ 2) hd0]
+    have hab_nonneg : 0 ≤ a * b := mul_nonneg ha0 hb0
+    nlinarith
+  · have hdle : d ≤ (1 : ℝ) / 2 := by linarith
+    have ha_lower : 1 - d ≤ a := by dsimp [a]; linarith
+    have hb_lower : 1 - d ≤ b := by dsimp [b]; linarith
+    have hone_minus_nonneg : 0 ≤ 1 - d := by linarith
+    have hab_lower : (1 - d) ^ 2 ≤ a * b := by
+      have hmul := mul_le_mul ha_lower hb_lower hone_minus_nonneg ha0
+      nlinarith
+    have hdsum : 2 * d ≤ d * (a + b) := by
+      nlinarith [mul_le_mul_of_nonneg_left hsum hd0]
+    nlinarith [sq_nonneg d]
+
+/--
+Metric part of the center-area argument.
+
+If a non-obtuse triangle has all side lengths at least `1` and the side `q r`
+has squared length at least `2`, then its area is at least `1 / 2`.
+-/
+theorem triangleArea_ge_half_of_nonobtuse_sqDistance_ge_one_of_sqDistance_ge_two
+    {p q r : Point}
+    (hpq : 1 ≤ sqDistance p q)
+    (hpr : 1 ≤ sqDistance p r)
+    (hqr : 2 ≤ sqDistance q r)
+    (hnonobtuse : NonobtuseTriangle p q r) :
+    (1 : ℝ) / 2 ≤ triangleArea p q r := by
+  set u : ℝ := sqDistance p q
+  set v : ℝ := sqDistance p r
+  set d : ℝ := dotAt p q r
+  have hu : 1 ≤ u := by simpa [u] using hpq
+  have hv : 1 ≤ v := by simpa [v] using hpr
+  have hd0 : 0 ≤ d := by simpa [d] using hnonobtuse.1
+  have hdu : d ≤ u := by
+    have hqdot : 0 ≤ dotAt q p r := hnonobtuse.2.1
+    have hrewrite : dotAt q p r = sqDistance q p - dotAt p q r :=
+      dotAt_leftEndpoint_eq_sqDistance_sub_middleDot q p r
+    have hucomm : sqDistance q p = u := by simp [u, sqDistance_comm]
+    nlinarith
+  have hdv : d ≤ v := by
+    have hrdot : 0 ≤ dotAt r p q := hnonobtuse.2.2
+    have hrewrite : dotAt r p q = sqDistance r p - dotAt p q r :=
+      dotAt_rightEndpoint_eq_sqDistance_sub_middleDot q p r
+    have hvcomm : sqDistance r p = v := by simp [v, sqDistance_comm]
+    nlinarith
+  have hside : 2 ≤ u + v - 2 * d := by
+    have hdist := sqDistance_eq_sum_sub_two_dot p q r
+    nlinarith
+  have halg : 1 ≤ u * v - d ^ 2 :=
+    mul_sub_sq_ge_one_of_nonobtuse_side_ge_two hu hv hd0 hdu hdv hside
+  have harea_sq : ((1 : ℝ) / 2) ^ 2 ≤ triangleArea p q r ^ 2 := by
+    rw [triangleArea_sq_eq, signedTwiceTriangleArea_sq_eq]
+    nlinarith
+  exact (sq_le_sq₀ (by norm_num) (triangleArea_nonneg p q r)).1 harea_sq
+
 private lemma sinCos_mul_le_half_of_ordered_circle
     {c s : ℝ}
     (_hs0 : 0 ≤ s) (_hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1) :
