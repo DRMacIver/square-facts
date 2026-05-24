@@ -1035,6 +1035,60 @@ lemma offsetVerticalChord_withFoot_openUnitSquare
   exact ⟨verticalFoot_mem_openUnitSquare_of_abs_lt_half hcircle hxhalf,
     offsetVerticalChord_exists_openUnitSquare hs0 hsc hcircle hxhalf⟩
 
+/--
+Transfer disjointness of two open squares to disjointness of parameter intervals
+on a common line parametrization.
+
+This is the set-theoretic bridge used when the chord obstruction proofs turn
+square-line intersections into one-dimensional intervals.
+-/
+lemma lineParameterIntervals_disjoint_of_disjoint_openUnitSquares
+    {γ : ℝ → Point} {I J : Set ℝ}
+    {p q : Point} {c₁ s₁ c₂ s₂ : ℝ}
+    (hdisj : Disjoint (openUnitSquare p c₁ s₁) (openUnitSquare q c₂ s₂))
+    (hI : ∀ {t : ℝ}, t ∈ I → γ t ∈ openUnitSquare p c₁ s₁)
+    (hJ : ∀ {t : ℝ}, t ∈ J → γ t ∈ openUnitSquare q c₂ s₂) :
+    Disjoint I J := by
+  rw [Set.disjoint_left]
+  intro t htI htJ
+  exact (Set.disjoint_left.mp hdisj (hI htI) (hJ htJ))
+
+/--
+The positive half of a center-line chord, written as a line-parameter interval.
+-/
+lemma centerLine_leftHalfChord_mem_openUnitSquare
+    {p u : Point} {t c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (ht : t ∈ Set.Ioo (0 : ℝ) ((1 : ℝ) / 2)) :
+    ((p.1 + t * u.1, p.2 + t * u.2) : Point) ∈ openUnitSquare p c s := by
+  exact centerLine_mem_openUnitSquare hcircle hu (by
+    rw [abs_lt]
+    exact ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+
+/--
+The negative half of a center-line chord at the right endpoint of a segment,
+written in the original left-endpoint line parameter.
+-/
+lemma centerLine_rightHalfChord_mem_openUnitSquare
+    {p q u : Point} {ell t c s : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (ht : t ∈ Set.Ioo (ell - (1 : ℝ) / 2) ell) :
+    ((p.1 + t * u.1, p.2 + t * u.2) : Point) ∈ openUnitSquare q c s := by
+  have hparam :
+      ((p.1 + t * u.1, p.2 + t * u.2) : Point) =
+        ((q.1 + (t - ell) * u.1, q.2 + (t - ell) * u.2) : Point) := by
+    rw [hq]
+    ext <;> simp
+    · ring
+    · ring
+  rw [hparam]
+  exact centerLine_mem_openUnitSquare hcircle hu (by
+    rw [abs_lt]
+    exact ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+
 private lemma interval_left_endpoint_ge_half_of_disjoint_left_half
     {u v f : ℝ}
     (huf : u < f) (hfv : f < v) (hf0 : 0 ≤ f)

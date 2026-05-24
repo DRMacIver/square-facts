@@ -146,6 +146,12 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.lineInterval_length_le_endpoint_distance_of_disjoint_half_chords`:
   checked the abstract one-dimensional interval-separation step used at the end
   of the small-area and offset chord three-square obstructions.
+- `SquareFacts.ElementaryObstructions.lineParameterIntervals_disjoint_of_disjoint_openUnitSquares`,
+  `SquareFacts.ElementaryObstructions.centerLine_leftHalfChord_mem_openUnitSquare`,
+  and `SquareFacts.ElementaryObstructions.centerLine_rightHalfChord_mem_openUnitSquare`:
+  checked the set-theoretic bridge from disjoint open squares to disjoint
+  parameter intervals on a common line, plus the two endpoint half-chord
+  parameter intervals.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -441,9 +447,10 @@ used for the even wide-strip lower thresholds.
    now checked, and the normalized vertical open-square forms of
    Lemmas `lem:short-offset-square-chord` and `lem:offset-square-chord` are
    packaged, including the strict middle-foot open-square fact and the abstract
-   real-line interval-separation step; the next chord target is extracting the
-   actual line-intersection interval data needed to apply that separation lemma
-   inside the three-square chord obstructions.  The
+   real-line interval-separation step.  The endpoint half-chord parameter
+   intervals and parameter-disjointness bridge are also checked; the next chord
+   target is the coordinate-normalization/application step that feeds the
+   middle-square chord interval into this one-dimensional framework.  The
    diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree
