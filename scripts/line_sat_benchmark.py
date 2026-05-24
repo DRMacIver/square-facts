@@ -139,6 +139,42 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "history",
         "--ordered-chain-cuts",
     ),
+    "promoted-kmtotalizer-rect250-triple-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--triple-area-cuts",
+    ),
+    "promoted-kmtotalizer-rect250-history-triple-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--refinement-suggestion-source",
+        "history",
+        "--triple-area-cuts",
+    ),
+    "promoted-kmtotalizer-rect250-triple-chain-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--triple-area-cuts",
+        "--ordered-chain-cuts",
+    ),
     "promoted-kmtotalizer-rect1000-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -529,6 +565,7 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
     total_rectangle_checks = int(result.get("total_rectangle_checks", 0) or 0)
     lazy_rectangle_cuts = int(result.get("lazy_rectangle_cuts", 0) or 0)
     lazy_pairwise_cuts = int(result.get("lazy_pairwise_cuts", 0) or 0)
+    lazy_triple_area_cuts = int(result.get("lazy_triple_area_cuts", 0) or 0)
     lazy_ordered_chain_cuts = int(result.get("lazy_ordered_chain_cuts", 0) or 0)
 
     def per_iteration(value: int | float) -> str:
@@ -561,6 +598,9 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "pairwise_scan_seconds": (
             f"{float(result.get('cegar_pairwise_scan_seconds', 0.0)):.6f}"
         ),
+        "triple_area_scan_seconds": (
+            f"{float(result.get('cegar_triple_area_scan_seconds', 0.0)):.6f}"
+        ),
         "ordered_chain_scan_seconds": (
             f"{float(result.get('cegar_ordered_chain_scan_seconds', 0.0)):.6f}"
         ),
@@ -569,6 +609,9 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         ),
         "pairwise_cut_seconds": (
             f"{float(result.get('cegar_pairwise_cut_seconds', 0.0)):.6f}"
+        ),
+        "triple_area_cut_seconds": (
+            f"{float(result.get('cegar_triple_area_cut_seconds', 0.0)):.6f}"
         ),
         "ordered_chain_cut_seconds": (
             f"{float(result.get('cegar_ordered_chain_cut_seconds', 0.0)):.6f}"
@@ -607,6 +650,11 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
             "",
         ),
         "lazy_pairwise_cut_mode": result.get("lazy_pairwise_cut_mode", ""),
+        "triple_area_cuts": result.get("triple_area_cuts", ""),
+        "max_triple_area_violations_per_iteration": result.get(
+            "max_triple_area_violations_per_iteration",
+            "",
+        ),
         "ordered_chain_cuts": result.get("ordered_chain_cuts", ""),
         "ordered_chain_axis": result.get("ordered_chain_axis", ""),
         "ordered_chain_tolerance": result.get("ordered_chain_tolerance", ""),
@@ -643,6 +691,12 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "lazy_pairwise_cuts": result.get("lazy_pairwise_cuts", ""),
         "lazy_pairwise_cuts_per_iteration": per_iteration(lazy_pairwise_cuts),
         "total_pairwise_violations": result.get("total_pairwise_violations", ""),
+        "triple_area_cuts_added": result.get("lazy_triple_area_cuts", ""),
+        "triple_area_cuts_per_iteration": per_iteration(lazy_triple_area_cuts),
+        "total_triple_area_violations": result.get(
+            "total_triple_area_violations",
+            "",
+        ),
         "ordered_chain_cuts_added": result.get("lazy_ordered_chain_cuts", ""),
         "ordered_chain_cuts_per_iteration": per_iteration(lazy_ordered_chain_cuts),
         "total_ordered_chain_violations": result.get(
@@ -947,11 +1001,13 @@ def main() -> None:
                     results.append(result)
                     print(
                         "  {status}: iterations={iterations}, vars={vars}, "
-                        "chain_cuts={chain_cuts}, rectangle_cuts={cuts}, "
+                        "triple_cuts={triple_cuts}, chain_cuts={chain_cuts}, "
+                        "rectangle_cuts={cuts}, "
                         "elapsed={elapsed:.3f}s".format(
                             status=result.get("status"),
                             iterations=result.get("cegar_iterations", 0),
                             vars=result.get("variables", "-"),
+                            triple_cuts=result.get("lazy_triple_area_cuts", 0),
                             chain_cuts=result.get("lazy_ordered_chain_cuts", 0),
                             cuts=result.get("lazy_rectangle_cuts", 0),
                             elapsed=float(result.get("elapsed_seconds", 0.0)),

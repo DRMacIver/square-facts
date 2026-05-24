@@ -97,6 +97,15 @@ class PairwiseViolation:
 
 
 @dataclass(frozen=True)
+class TripleAreaViolation:
+    squares: tuple[int, int, int]
+    cells: tuple[AbstractCell, AbstractCell, AbstractCell]
+    max_area_numerator: int
+    max_area_denominator: int
+    max_pair_distance_squared: tuple[Fraction, Fraction, Fraction]
+
+
+@dataclass(frozen=True)
 class OrderedChainViolation:
     axis: str
     squares: tuple[int, ...]
@@ -702,6 +711,148 @@ def add_pairwise_violation_cut(
             continue
         else:
             return 0
+    return add_clause(solver, tuple(sorted(set(clause))))
+
+
+def cell_corners(
+    cell: AbstractCell,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+) -> tuple[tuple[int, int], tuple[int, int], tuple[int, int], tuple[int, int]]:
+    return (
+        (x_lines[cell.x_low], y_lines[cell.y_low]),
+        (x_lines[cell.x_low], y_lines[cell.y_high]),
+        (x_lines[cell.x_high], y_lines[cell.y_low]),
+        (x_lines[cell.x_high], y_lines[cell.y_high]),
+    )
+
+
+def max_pair_distance_squared_units(
+    first: AbstractCell,
+    second: AbstractCell,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+) -> int:
+    dx = interval_max_distance(
+        x_lines[first.x_low],
+        x_lines[first.x_high],
+        x_lines[second.x_low],
+        x_lines[second.x_high],
+    )
+    dy = interval_max_distance(
+        y_lines[first.y_low],
+        y_lines[first.y_high],
+        y_lines[second.y_low],
+        y_lines[second.y_high],
+    )
+    return dx * dx + dy * dy
+
+
+def max_triangle_double_area_units(
+    first: AbstractCell,
+    second: AbstractCell,
+    third: AbstractCell,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+) -> int:
+    best = 0
+    for ax, ay in cell_corners(first, x_lines=x_lines, y_lines=y_lines):
+        for bx, by in cell_corners(second, x_lines=x_lines, y_lines=y_lines):
+            for cx, cy in cell_corners(third, x_lines=x_lines, y_lines=y_lines):
+                double_area = abs((bx - ax) * (cy - ay) - (by - ay) * (cx - ax))
+                best = max(best, double_area)
+    return best
+
+
+def find_triple_area_violations(
+    boxes: Sequence[CenterBox],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    max_violations: int,
+) -> list[TripleAreaViolation]:
+    if len(boxes) < 3 or max_violations <= 0:
+        return []
+    violations: list[TripleAreaViolation] = []
+    sqrt_two_squared = 2 * denominator * denominator
+    half_area_double_threshold = denominator * denominator
+    for first_box, second_box, third_box in itertools.combinations(boxes, 3):
+        cells = (box_cell(first_box), box_cell(second_box), box_cell(third_box))
+        pair_distances = (
+            max_pair_distance_squared_units(
+                cells[0],
+                cells[1],
+                x_lines=x_lines,
+                y_lines=y_lines,
+            ),
+            max_pair_distance_squared_units(
+                cells[0],
+                cells[2],
+                x_lines=x_lines,
+                y_lines=y_lines,
+            ),
+            max_pair_distance_squared_units(
+                cells[1],
+                cells[2],
+                x_lines=x_lines,
+                y_lines=y_lines,
+            ),
+        )
+        if any(distance >= sqrt_two_squared for distance in pair_distances):
+            continue
+        max_double_area = max_triangle_double_area_units(
+            cells[0],
+            cells[1],
+            cells[2],
+            x_lines=x_lines,
+            y_lines=y_lines,
+        )
+        if max_double_area >= half_area_double_threshold:
+            continue
+        violations.append(
+            TripleAreaViolation(
+                squares=(first_box.square, second_box.square, third_box.square),
+                cells=cells,
+                max_area_numerator=max_double_area,
+                max_area_denominator=2 * denominator * denominator,
+                max_pair_distance_squared=tuple(
+                    Fraction(distance, denominator * denominator)
+                    for distance in pair_distances
+                ),
+            )
+        )
+        if len(violations) >= max_violations:
+            break
+    return violations
+
+
+def triple_area_cut_key(
+    violation: TripleAreaViolation,
+) -> tuple[tuple[int, AbstractCell], ...]:
+    return tuple(zip(violation.squares, violation.cells))
+
+
+def add_triple_area_cut(
+    solver: Solver,
+    line_vars: LineVars,
+    unit_values: dict[int, bool],
+    violation: TripleAreaViolation,
+) -> int:
+    clause: list[int] = []
+    for square, cell in zip(violation.squares, violation.cells):
+        for literal in line_vars.cell_literals(square, cell):
+            unit_value = unit_values.get(abs(literal))
+            literal_value = literal > 0
+            if unit_value is None:
+                clause.append(-literal)
+            elif unit_value == literal_value:
+                continue
+            else:
+                return 0
     return add_clause(solver, tuple(sorted(set(clause))))
 
 
@@ -1641,6 +1792,33 @@ def abstract_cell_payload(
     }
 
 
+def triple_area_violation_payload(
+    violation: TripleAreaViolation,
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+) -> dict[str, object]:
+    return {
+        "squares": [square + 1 for square in violation.squares],
+        "max_area": str(
+            Fraction(violation.max_area_numerator, violation.max_area_denominator)
+        ),
+        "max_pair_distance_squared": [
+            str(distance) for distance in violation.max_pair_distance_squared
+        ],
+        "cells": [
+            abstract_cell_payload(
+                cell,
+                x_lines=x_lines,
+                y_lines=y_lines,
+                denominator=denominator,
+            )
+            for cell in violation.cells
+        ],
+    }
+
+
 def ordered_chain_violation_payload(
     violation: OrderedChainViolation,
     *,
@@ -1866,6 +2044,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         raise SystemExit("--max-ordered-chain-violations-per-iteration must be positive")
     if not math.isfinite(args.ordered_chain_tolerance) or args.ordered_chain_tolerance < 0:
         raise SystemExit("--ordered-chain-tolerance must be a nonnegative finite value")
+    if args.triple_area_cuts and args.max_triple_area_violations_per_iteration <= 0:
+        raise SystemExit("--max-triple-area-violations-per-iteration must be positive")
     if args.initial_rectangle_checks < 0:
         raise SystemExit("--initial-rectangle-checks must be nonnegative")
     if args.rectangle_check_growth_interval < 0:
@@ -1938,9 +2118,11 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     lazy_rectangle_cardinality_promotions = 0
     lazy_rectangle_cardinality_promotion_clauses = 0
     lazy_pairwise_cuts = 0
+    lazy_triple_area_cuts = 0
     lazy_ordered_chain_cuts = 0
     last_boxes: list[CenterBox] = []
     last_pairwise_violations: list[PairwiseViolation] = []
+    last_triple_area_violations: list[TripleAreaViolation] = []
     last_ordered_chain_violations: list[OrderedChainViolation] = []
     last_violations: list[RectangleViolation] = []
     refinement_candidate_history: dict[tuple[str, Fraction], RefinementCandidate] = {}
@@ -1949,15 +2131,18 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     max_rectangle_check_limit_used = 0
     last_rectangle_checks_truncated = False
     total_pairwise_violations = 0
+    total_triple_area_violations = 0
     total_ordered_chain_violations = 0
     total_rectangle_violations = 0
     total_rectangle_checks = 0
     cegar_solve_seconds = 0.0
     cegar_model_decode_seconds = 0.0
     cegar_pairwise_scan_seconds = 0.0
+    cegar_triple_area_scan_seconds = 0.0
     cegar_ordered_chain_scan_seconds = 0.0
     cegar_rectangle_scan_seconds = 0.0
     cegar_pairwise_cut_seconds = 0.0
+    cegar_triple_area_cut_seconds = 0.0
     cegar_ordered_chain_cut_seconds = 0.0
     cegar_rectangle_cut_seconds = 0.0
     rectangle_cardinality_cut_keys: set[tuple[int, int, int, int, int]] = set()
@@ -1965,6 +2150,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     rectangle_current_cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]] = set()
     rectangle_clause_keys: set[tuple[int, ...]] = set()
     pairwise_cut_keys: set[tuple[int, int, AbstractCell, AbstractCell]] = set()
+    triple_area_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     ordered_chain_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     status = "unknown"
 
@@ -2087,6 +2273,23 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             cegar_pairwise_scan_seconds += time.monotonic() - pairwise_scan_started
             last_pairwise_violations = pairwise_violations
             total_pairwise_violations += len(pairwise_violations)
+            triple_area_scan_started = time.monotonic()
+            triple_area_violations = (
+                find_triple_area_violations(
+                    last_boxes,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                    max_violations=args.max_triple_area_violations_per_iteration,
+                )
+                if args.triple_area_cuts
+                else []
+            )
+            cegar_triple_area_scan_seconds += (
+                time.monotonic() - triple_area_scan_started
+            )
+            last_triple_area_violations = triple_area_violations
+            total_triple_area_violations += len(triple_area_violations)
             rectangle_check_limit = rectangle_check_limit_for_iteration(
                 args,
                 cegar_iterations,
@@ -2149,6 +2352,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     f"rectangle_checks={checks}/{rectangle_check_limit}"
                     f"{' (truncated)' if truncated else ''}, "
                     f"pairwise_violations={len(pairwise_violations)}, "
+                    f"triple_area_violations={len(triple_area_violations)}, "
                     f"ordered_chain_violations={len(ordered_chain_violations)}, "
                     f"rectangle_violations={len(violations)}"
                 )
@@ -2196,6 +2400,32 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     print(
                         f"iteration {cegar_iterations}: added "
                         f"{added_pairwise} lazy pairwise clauses"
+                    )
+
+            added_triple_area = 0
+            triple_area_cut_started = time.monotonic()
+            for violation in triple_area_violations:
+                key = triple_area_cut_key(violation)
+                if key in triple_area_cut_keys:
+                    continue
+                triple_area_cut_keys.add(key)
+                triple_area_clause = add_triple_area_cut(
+                    solver,
+                    line_vars,
+                    unit_values,
+                    violation,
+                )
+                if triple_area_clause > 0:
+                    added_triple_area += triple_area_clause
+                    lazy_triple_area_cuts += 1
+            cegar_triple_area_cut_seconds += (
+                time.monotonic() - triple_area_cut_started
+            )
+            if added_triple_area > 0:
+                if args.verbose:
+                    print(
+                        f"iteration {cegar_iterations}: added "
+                        f"{added_triple_area} triple-area clauses"
                     )
 
             added_ordered_chain = 0
@@ -2361,8 +2591,17 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         f", promotions={added_rectangle_cardinality_promotions}"
                         f"{' (truncated)' if exact_truncated else ''}"
                     )
-            if added_pairwise + added_ordered_chain + added_rectangle_clauses > 0:
+            if (
+                added_pairwise
+                + added_triple_area
+                + added_ordered_chain
+                + added_rectangle_clauses
+                > 0
+            ):
                 continue
+            if triple_area_violations:
+                status = "unknown"
+                break
             if ordered_chain_violations:
                 status = "unknown"
                 break
@@ -2435,6 +2674,11 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             ),
             "cardinality_encoding": args.cardinality_encoding,
             "lazy_pairwise_cuts": lazy_pairwise_cuts,
+            "triple_area_cuts": args.triple_area_cuts,
+            "max_triple_area_violations_per_iteration": (
+                args.max_triple_area_violations_per_iteration
+            ),
+            "lazy_triple_area_cuts": lazy_triple_area_cuts,
             "ordered_chain_cuts": args.ordered_chain_cuts,
             "ordered_chain_axis": args.ordered_chain_axis,
             "ordered_chain_tolerance": args.ordered_chain_tolerance,
@@ -2466,15 +2710,18 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "last_rectangle_check_limit": last_rectangle_check_limit,
             "last_rectangle_checks_truncated": last_rectangle_checks_truncated,
             "total_pairwise_violations": total_pairwise_violations,
+            "total_triple_area_violations": total_triple_area_violations,
             "total_ordered_chain_violations": total_ordered_chain_violations,
             "total_rectangle_violations": total_rectangle_violations,
             "total_rectangle_checks": total_rectangle_checks,
             "cegar_solve_seconds": cegar_solve_seconds,
             "cegar_model_decode_seconds": cegar_model_decode_seconds,
             "cegar_pairwise_scan_seconds": cegar_pairwise_scan_seconds,
+            "cegar_triple_area_scan_seconds": cegar_triple_area_scan_seconds,
             "cegar_ordered_chain_scan_seconds": cegar_ordered_chain_scan_seconds,
             "cegar_rectangle_scan_seconds": cegar_rectangle_scan_seconds,
             "cegar_pairwise_cut_seconds": cegar_pairwise_cut_seconds,
+            "cegar_triple_area_cut_seconds": cegar_triple_area_cut_seconds,
             "cegar_ordered_chain_cut_seconds": cegar_ordered_chain_cut_seconds,
             "cegar_rectangle_cut_seconds": cegar_rectangle_cut_seconds,
             "elapsed_seconds": time.monotonic() - started,
@@ -2499,6 +2746,16 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     denominator=denominator,
                 )
                 for violation in last_pairwise_violations[: args.report_violations]
+            ]
+        if last_triple_area_violations:
+            result["last_triple_area_violations"] = [
+                triple_area_violation_payload(
+                    violation,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                )
+                for violation in last_triple_area_violations[: args.report_violations]
             ]
         if last_ordered_chain_violations:
             result["last_ordered_chain_violations"] = [
@@ -2629,6 +2886,20 @@ def build_parser() -> argparse.ArgumentParser:
             "greedily enlarges that pair while every placement inside the "
             "enlarged boxes is still too close"
         ),
+    )
+    parser.add_argument(
+        "--triple-area-cuts",
+        action="store_true",
+        help=(
+            "lazily cut triples of line-cells whose center triangle is too "
+            "small for three pairwise-disjoint unit squares"
+        ),
+    )
+    parser.add_argument(
+        "--max-triple-area-violations-per-iteration",
+        type=int,
+        default=32,
+        help="maximum triple-area violations extracted from one SAT model",
     )
     parser.add_argument(
         "--ordered-chain-cuts",
@@ -2805,7 +3076,7 @@ def main() -> None:
         "{status}: lines={x_lines}x{y_lines}, cells={cells}, vars={vars}, "
         "initial_clauses={initial}, pairwise={pairwise}, iterations={iterations}, "
         "pairwise_cuts={pairwise_cuts}, rectangle_rules={rules}, "
-        "chain_cuts={chain_cuts}, rectangle_cuts={cuts}, "
+        "triple_cuts={triple_cuts}, chain_cuts={chain_cuts}, rectangle_cuts={cuts}, "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
             x_lines=result.get("x_line_count", "-"),
@@ -2816,6 +3087,7 @@ def main() -> None:
             pairwise=result.get("pairwise_clauses", 0),
             iterations=result.get("cegar_iterations", 0),
             pairwise_cuts=result.get("lazy_pairwise_cuts", 0),
+            triple_cuts=result.get("lazy_triple_area_cuts", 0),
             chain_cuts=result.get("lazy_ordered_chain_cuts", 0),
             rules=result.get("lazy_rectangle_rules", 0),
             cuts=result.get("lazy_rectangle_cuts", 0),
