@@ -404,6 +404,8 @@ SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_
 SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea
 SquareFacts.ElementaryObstructions.shortOffsetSquareChord_algebra
 SquareFacts.ElementaryObstructions.offsetSquareChord_algebra
+SquareFacts.ElementaryObstructions.offsetSquareChord_endpoint_algebra
+SquareFacts.ElementaryObstructions.offsetSquareChord_offCentral_length_bound
 SquareFacts.ElementaryObstructions.centralVerticalChord_mem_openUnitSquare
 SquareFacts.ElementaryObstructions.centralUnitChord_mem_openUnitSquare
 SquareFacts.ElementaryObstructions.rightOffCentralVerticalChord_mem_openUnitSquare
@@ -411,6 +413,9 @@ SquareFacts.ElementaryObstructions.leftOffCentralVerticalChord_mem_openUnitSquar
 SquareFacts.ElementaryObstructions.rightOffCentralShortOffsetUnitChord_mem_openUnitSquare
 SquareFacts.ElementaryObstructions.leftOffCentralShortOffsetUnitChord_mem_openUnitSquare
 SquareFacts.ElementaryObstructions.shortOffsetVerticalUnitChord_exists_openUnitSquare
+SquareFacts.ElementaryObstructions.rightOffCentralOffsetChord_mem_openUnitSquare
+SquareFacts.ElementaryObstructions.leftOffCentralOffsetChord_mem_openUnitSquare
+SquareFacts.ElementaryObstructions.offsetVerticalChord_exists_openUnitSquare
 SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle
 SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle
 SquareFacts.ElementaryObstructions.vertical_gap_ge_sqrt_one_sub_sq_of_sqDistance_ge_one
@@ -512,8 +517,8 @@ reuse.
    two-column construction used for the construction half of the wide-strip
    sheared threshold is also checked.  The scalar inequalities used by the
    first two chord lemmas are checked, and the normalized vertical open-square
-   form of the short-offset chord lemma is packaged.  The construction chapter
-   now has checked
+   forms of the short-offset and offset chord lemmas are packaged.  The
+   construction chapter now has checked
    versions of the diagonal chain, side-midpoint three-center seed,
    alternating 45-degree chain, alternating-axis zigzag certificate,
    layered square-axis row certificate, the seven-square layered-row corollary
@@ -536,8 +541,8 @@ reuse.
    coordinate formulas, the width-side interval bound, conditional
    endpoint-controlled rectangle containment, and the corresponding unsheared
    endpoint-controlled construction theorem.  Apart from the checked
-   inscribed-disk/center-line chord support lemmas and normalized short-offset
-   vertical chord package, the remaining chord-geometry statements, the exact
+   inscribed-disk/center-line chord support lemmas and normalized short/offset
+   vertical chord packages, the remaining chord-geometry statements, the exact
    four-square and wide sheared-strip band
    geometric/counting corollaries, the rational-offset unconditional/general
    height/full bounding-box span calculation, and the quoted center-area lemma

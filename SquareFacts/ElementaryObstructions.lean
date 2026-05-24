@@ -404,6 +404,59 @@ lemma offsetSquareChord_algebra
     nlinarith
   exact (sq_le_sq₀ hleft_nonneg hright_nonneg).1 hsquares
 
+/--
+Endpoint scalar inequality for Lemma `lem:offset-square-chord`.
+
+This is the strengthened form needed at offset `r = 1 / 2`; together with
+`s * c ≤ 1 / 2` it implies
+`sqrt 2 - 2*r ≤ (((c+s)/2)-r)/(s*c)` for every `0 ≤ r ≤ 1/2`.
+-/
+lemma offsetSquareChord_endpoint_algebra
+    {c s : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (Real.sqrt 2 - 1) * (s * c) ≤ (c + s - 1) / 2 := by
+  have hc0 : 0 ≤ c := le_trans hs0 hsc
+  set u : ℝ := c + s
+  have hu_nonneg : 0 ≤ u := by
+    simp [u]
+    linarith
+  have hsqrt2_nonneg : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+  have hsqrt2_sq : (Real.sqrt 2) ^ 2 = (2 : ℝ) :=
+    Real.sq_sqrt (by norm_num)
+  have hsqrt2_ge_one : (1 : ℝ) ≤ Real.sqrt 2 := by
+    have hsquares : (1 : ℝ) ^ 2 ≤ (Real.sqrt 2) ^ 2 := by
+      rw [hsqrt2_sq]
+      norm_num
+    exact (sq_le_sq₀ (by norm_num) hsqrt2_nonneg).1 hsquares
+  have hu_sq_ge_one : (1 : ℝ) ^ 2 ≤ u ^ 2 := by
+    rw [show u = c + s by rfl]
+    nlinarith
+  have hu_ge_one : 1 ≤ u :=
+    (sq_le_sq₀ (by norm_num) hu_nonneg).1 hu_sq_ge_one
+  have hu_sq_le_two : u ^ 2 ≤ (Real.sqrt 2) ^ 2 := by
+    rw [show u = c + s by rfl, hsqrt2_sq]
+    have hsq : 0 ≤ (c - s) ^ 2 := sq_nonneg _
+    nlinarith
+  have hu_le_sqrt2 : u ≤ Real.sqrt 2 :=
+    (sq_le_sq₀ hu_nonneg hsqrt2_nonneg).1 hu_sq_le_two
+  have hsqrt_minus_nonneg : 0 ≤ Real.sqrt 2 - 1 := by linarith
+  have hfactor_one : (Real.sqrt 2 - 1) * (Real.sqrt 2 + 1) = (1 : ℝ) := by
+    nlinarith
+  have hprod_le :
+      (Real.sqrt 2 - 1) * (u + 1) ≤ 1 := by
+    have hmul :=
+      mul_le_mul_of_nonneg_left (by linarith : u + 1 ≤ Real.sqrt 2 + 1)
+        hsqrt_minus_nonneg
+    nlinarith
+  have hleft_nonneg : 0 ≤ u - 1 := by linarith
+  have hprod_mul :=
+    mul_le_mul_of_nonneg_left hprod_le hleft_nonneg
+  have hsc_eq : 2 * (s * c) = u ^ 2 - 1 := by
+    rw [show u = c + s by rfl]
+    nlinarith
+  rw [show u = c + s by rfl] at hsc_eq
+  nlinarith
+
 private lemma orderedCircle_firstCoord_pos
     {c s : ℝ}
     (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1) :
@@ -414,6 +467,37 @@ private lemma orderedCircle_firstCoord_pos
   have hc_eq : c = 0 := le_antisymm hc_le hc0
   have hs_le : s ≤ 0 := by simpa [hc_eq] using hsc
   have hs_eq : s = 0 := le_antisymm hs_le hs0
+  nlinarith
+
+private lemma orderedCircle_coord_sum_gt_one_of_secondCoord_pos
+    {c s : ℝ}
+    (hs0 : 0 < s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1) :
+    1 < c + s := by
+  have hs_nonneg : 0 ≤ s := le_of_lt hs0
+  have hc_pos : 0 < c := orderedCircle_firstCoord_pos hs_nonneg hsc hcircle
+  have hsum_nonneg : 0 ≤ c + s := by nlinarith
+  have hsc_pos : 0 < s * c := mul_pos hs0 hc_pos
+  have hsq_gt : (1 : ℝ) ^ 2 < (c + s) ^ 2 := by
+    nlinarith
+  exact (sq_lt_sq₀ (by norm_num) hsum_nonneg).1 hsq_gt
+
+lemma offsetSquareChord_offCentral_length_bound
+    {c s r : ℝ}
+    (hs0 : 0 < s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (_hr0 : 0 ≤ r) (hrhalf : r ≤ (1 : ℝ) / 2) :
+    Real.sqrt 2 - 2 * r ≤ ((c + s) / 2 - r) / (s * c) := by
+  have hs_nonneg : 0 ≤ s := le_of_lt hs0
+  have hc_pos : 0 < c := orderedCircle_firstCoord_pos hs_nonneg hsc hcircle
+  have hsc_pos : 0 < s * c := mul_pos hs0 hc_pos
+  have hsc_half : s * c ≤ (1 : ℝ) / 2 :=
+    sinCos_mul_le_half_of_ordered_circle hs_nonneg hsc hcircle
+  have hendpoint :=
+    offsetSquareChord_endpoint_algebra hs_nonneg hsc hcircle
+  have hfactor_nonneg : 0 ≤ 1 - 2 * (s * c) := by nlinarith
+  have hrterm :
+      r * (1 - 2 * (s * c)) ≤ ((1 : ℝ) / 2) * (1 - 2 * (s * c)) :=
+    mul_le_mul_of_nonneg_right hrhalf hfactor_nonneg
+  rw [le_div_iff₀ hsc_pos]
   nlinarith
 
 /--
@@ -755,6 +839,151 @@ lemma shortOffsetVerticalUnitChord_exists_openUnitSquare
         hs_pos hsc hcircle hxcentral hxshort ht
     convert hmem using 2
     ring
+
+/--
+Right-hand off-central segment for Lemma `lem:offset-square-chord`.
+
+The segment length is the normalized lower bound
+`min 1 (sqrt 2 - 2*x)` for a right-hand offset `x`.
+-/
+lemma rightOffCentralOffsetChord_mem_openUnitSquare
+    {c s x t : ℝ}
+    (hs0 : 0 < s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxcentral : (c - s) / 2 ≤ x)
+    (hxhalf : x < (1 : ℝ) / 2)
+    (ht : |t| < (min (1 : ℝ) (Real.sqrt 2 - 2 * x)) / 2) :
+    ((x, (x * s - 1 / 2) / c +
+        (min (1 : ℝ) (Real.sqrt 2 - 2 * x)) / 2 + t) : Point) ∈
+      openUnitSquare (0, 0) c s := by
+  have hs_nonneg : 0 ≤ s := le_of_lt hs0
+  have hx0 : 0 ≤ x := by nlinarith
+  have hc_pos : 0 < c := orderedCircle_firstCoord_pos hs_nonneg hsc hcircle
+  have hsc_pos : 0 < s * c := mul_pos hs0 hc_pos
+  have hsum_gt_one :
+      1 < c + s :=
+    orderedCircle_coord_sum_gt_one_of_secondCoord_pos hs0 hsc hcircle
+  have hxedge : x < (c + s) / 2 := by nlinarith
+  have hlength_ge_sqrt :
+      Real.sqrt 2 - 2 * x ≤ ((c + s) / 2 - x) / (s * c) :=
+    offsetSquareChord_offCentral_length_bound hs0 hsc hcircle hx0 (le_of_lt hxhalf)
+  have hbound_le_length :
+      min (1 : ℝ) (Real.sqrt 2 - 2 * x) ≤ ((c + s) / 2 - x) / (s * c) :=
+    le_trans (min_le_right _ _) hlength_ge_sqrt
+  rw [abs_lt] at ht
+  have hT0 : 0 < (min (1 : ℝ) (Real.sqrt 2 - 2 * x)) / 2 + t := by
+    linarith
+  have hTlt :
+      (min (1 : ℝ) (Real.sqrt 2 - 2 * x)) / 2 + t <
+        ((c + s) / 2 - x) / (s * c) := by
+    nlinarith
+  have hmem := rightOffCentralVerticalChord_mem_openUnitSquare
+    hs0 hsc hcircle hxcentral hxedge hT0 hTlt
+  simpa [add_assoc] using hmem
+
+/--
+Left-hand off-central segment for Lemma `lem:offset-square-chord`.
+
+This is the reflected companion to
+`rightOffCentralOffsetChord_mem_openUnitSquare`.
+-/
+lemma leftOffCentralOffsetChord_mem_openUnitSquare
+    {c s x t : ℝ}
+    (hs0 : 0 < s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxcentral : x ≤ -((c - s) / 2))
+    (hxhalf : -x < (1 : ℝ) / 2)
+    (ht : |t| < (min (1 : ℝ) (Real.sqrt 2 - 2 * (-x))) / 2) :
+    ((x, (x * s + 1 / 2) / c -
+        (min (1 : ℝ) (Real.sqrt 2 - 2 * (-x))) / 2 + t) : Point) ∈
+      openUnitSquare (0, 0) c s := by
+  have hs_nonneg : 0 ≤ s := le_of_lt hs0
+  have hx_nonpos : x ≤ 0 := by nlinarith
+  have hnegx0 : 0 ≤ -x := by linarith
+  have hc_pos : 0 < c := orderedCircle_firstCoord_pos hs_nonneg hsc hcircle
+  have hsc_pos : 0 < s * c := mul_pos hs0 hc_pos
+  have hsum_gt_one :
+      1 < c + s :=
+    orderedCircle_coord_sum_gt_one_of_secondCoord_pos hs0 hsc hcircle
+  have hxedge : -((c + s) / 2) < x := by nlinarith
+  have hlength_ge_sqrt :
+      Real.sqrt 2 - 2 * (-x) ≤ ((c + s) / 2 + x) / (s * c) := by
+    simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using
+      offsetSquareChord_offCentral_length_bound
+        (c := c) (s := s) (r := -x) hs0 hsc hcircle hnegx0 (le_of_lt hxhalf)
+  have hbound_le_length :
+      min (1 : ℝ) (Real.sqrt 2 - 2 * (-x)) ≤ ((c + s) / 2 + x) / (s * c) :=
+    le_trans (min_le_right _ _) hlength_ge_sqrt
+  rw [abs_lt] at ht
+  have hT0 : 0 < (min (1 : ℝ) (Real.sqrt 2 - 2 * (-x))) / 2 - t := by
+    linarith
+  have hTlt :
+      (min (1 : ℝ) (Real.sqrt 2 - 2 * (-x))) / 2 - t <
+        ((c + s) / 2 + x) / (s * c) := by
+    nlinarith
+  have hmem := leftOffCentralVerticalChord_mem_openUnitSquare
+    hs0 hsc hcircle hxcentral hxedge hT0 hTlt
+  convert hmem using 2
+  ring
+
+/--
+All-cases vertical chord package for Lemma `lem:offset-square-chord`.
+
+For a normalized rotated square with `0 ≤ s ≤ c` and `c^2+s^2=1`, every
+vertical line at strict offset less than `1 / 2` contains an open segment of
+length `min 1 (sqrt 2 - 2*|x|)` lying inside the open square.
+-/
+lemma offsetVerticalChord_exists_openUnitSquare
+    {c s x : ℝ}
+    (hs0 : 0 ≤ s) (hsc : s ≤ c) (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hxhalf : |x| < (1 : ℝ) / 2) :
+    ∃ y : ℝ, ∀ {t : ℝ},
+      |t| < (min (1 : ℝ) (Real.sqrt 2 - 2 * |x|)) / 2 →
+      ((x, y + t) : Point) ∈ openUnitSquare (0, 0) c s := by
+  by_cases hcentral : |x| < (c - s) / 2
+  · refine ⟨x * s / c, ?_⟩
+    intro t ht
+    have hbound_le_one :
+        min (1 : ℝ) (Real.sqrt 2 - 2 * |x|) ≤ 1 :=
+      min_le_left _ _
+    exact centralUnitChord_mem_openUnitSquare hs0 hsc hcircle hcentral
+      (by nlinarith)
+  have hc_pos : 0 < c := orderedCircle_firstCoord_pos hs0 hsc hcircle
+  have hs_pos : 0 < s := by
+    by_contra hnot
+    have hs_eq : s = 0 := le_antisymm (le_of_not_gt hnot) hs0
+    have hc_sq : c ^ 2 = (1 : ℝ) ^ 2 := by
+      rw [one_pow]
+      nlinarith [hcircle, hs_eq]
+    have hc_eq : c = 1 :=
+      (sq_eq_sq₀ (le_of_lt hc_pos) (by norm_num : (0 : ℝ) ≤ 1)).1 hc_sq
+    have hcentral' : |x| < (c - s) / 2 := by
+      simpa [hc_eq, hs_eq] using hxhalf
+    exact hcentral hcentral'
+  have hxcentral_abs : (c - s) / 2 ≤ |x| := le_of_not_gt hcentral
+  by_cases hx_nonneg : 0 ≤ x
+  · have hxcentral : (c - s) / 2 ≤ x := by
+      simpa [abs_of_nonneg hx_nonneg] using hxcentral_abs
+    have hxhalf_pos : x < (1 : ℝ) / 2 := by
+      simpa [abs_of_nonneg hx_nonneg] using hxhalf
+    refine ⟨(x * s - 1 / 2) / c +
+        (min (1 : ℝ) (Real.sqrt 2 - 2 * x)) / 2, ?_⟩
+    intro t ht
+    have ht' : |t| < (min (1 : ℝ) (Real.sqrt 2 - 2 * x)) / 2 := by
+      simpa [abs_of_nonneg hx_nonneg] using ht
+    exact rightOffCentralOffsetChord_mem_openUnitSquare
+      hs_pos hsc hcircle hxcentral hxhalf_pos ht'
+  · have hx_nonpos : x ≤ 0 := le_of_lt (lt_of_not_ge hx_nonneg)
+    have hxcentral_neg : (c - s) / 2 ≤ -x := by
+      simpa [abs_of_nonpos hx_nonpos] using hxcentral_abs
+    have hxcentral : x ≤ -((c - s) / 2) := by linarith
+    have hxhalf_neg : -x < (1 : ℝ) / 2 := by
+      simpa [abs_of_nonpos hx_nonpos] using hxhalf
+    refine ⟨(x * s + 1 / 2) / c -
+        (min (1 : ℝ) (Real.sqrt 2 - 2 * (-x))) / 2, ?_⟩
+    intro t ht
+    have ht' : |t| < (min (1 : ℝ) (Real.sqrt 2 - 2 * (-x))) / 2 := by
+      simpa [abs_of_nonpos hx_nonpos] using ht
+    exact leftOffCentralOffsetChord_mem_openUnitSquare
+      hs_pos hsc hcircle hxcentral hxhalf_neg ht'
 
 private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
   rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]

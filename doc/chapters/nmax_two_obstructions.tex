@@ -256,23 +256,35 @@ In the central region \(r\leq(c-s)/2\), the chord length is at least
 \[
   \frac{(c+s)/2-r}{sc}.
 \]
-For \(0\leq\theta\leq\pi/4\), we have \(sc\leq1/2\) and
+For \(0\leq\theta\leq\pi/4\), we have \(sc\leq1/2\).  The endpoint case of
+the off-central estimate uses a slightly stronger scalar inequality.  Put
+\(u=c+s\).  Then \(1\leq u\leq\sqrt2\) and \(2sc=u^2-1\), so
 \[
-  \frac{c+s}{2}-\sqrt2\,sc
-  =
-  \frac{\sqrt2}{2}
-  \left(\cos\left(\frac\pi4-\theta\right)
-        -\cos\left(\frac\pi2-2\theta\right)\right)
-  \geq0,
+  (\sqrt2-1)sc
+  =\frac{\sqrt2-1}{2}(u-1)(u+1)
+  \leq \frac{u-1}{2}
+  =\frac{c+s-1}{2}.
 \]
-because \(0\leq\pi/4-\theta\leq\pi/2-2\theta\leq\pi/2\).
-Hence
+Equivalently,
+\[
+  \frac{c+s}{2}-\sqrt2\,sc\geq\frac12-sc.
+\]
+Since \(r\leq1/2\) and \(1-2sc\geq0\), this gives
+\[
+  \frac{c+s}{2}-r
+  \geq sc(\sqrt2-2r),
+\]
+and hence
 \[
   \frac{(c+s)/2-r}{sc}
   \geq
   \sqrt2-2r.
 \]
 Combining the two cases gives the stated lower bound.
+The Lean formalization checks this endpoint scalar inequality and packages the
+normalized strict open-square form: for \(|x|<1/2\), the vertical line \(X=x\)
+contains an open segment of length \(\min\{1,\sqrt2-2|x|\}\) inside the open
+rotated square.
 \end{proof}
 
 \begin{lemma}[Rounded exclusion neighbourhood]
