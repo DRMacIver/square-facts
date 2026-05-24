@@ -2585,6 +2585,69 @@ def add_rectangle_exact_cuts(
     return clauses, truncated
 
 
+def window_rectangle_subsets(
+    *,
+    candidates: Sequence[int],
+    inside: Sequence[int],
+    subset_size: int,
+) -> Iterator[tuple[int, ...]]:
+    candidate_set = set(candidates)
+    ordered_inside = [square for square in inside if square in candidate_set]
+    window_count = len(ordered_inside) - subset_size + 1
+    for start in balanced_indices(window_count):
+        yield tuple(ordered_inside[start : start + subset_size])
+
+
+def add_rectangle_window_cuts(
+    solver: Solver,
+    line_vars: LineVars,
+    unit_values: dict[int, bool],
+    violation: RectangleViolation,
+    cut_keys: set[tuple[int, int, int, int, tuple[int, ...]]],
+    clause_keys: set[tuple[int, ...]],
+    *,
+    max_clauses: int,
+) -> tuple[int, bool]:
+    clauses = 0
+    subset_size = violation.upper + 1
+    truncated = False
+    square_clauses: dict[int, list[int]] = {}
+    for square in violation.inside:
+        clause = exact_rectangle_square_clause(
+            line_vars,
+            unit_values,
+            violation,
+            square,
+        )
+        if clause is not None:
+            square_clauses[square] = clause
+
+    for subset in window_rectangle_subsets(
+        candidates=tuple(square_clauses),
+        inside=violation.inside,
+        subset_size=subset_size,
+    ):
+        if max_clauses >= 0 and clauses >= max_clauses:
+            truncated = True
+            break
+        key = rectangle_exact_key(violation, subset)
+        if key in cut_keys:
+            continue
+        clause = [
+            literal
+            for square in subset
+            for literal in square_clauses[square]
+        ]
+        clause_key = tuple(sorted(set(clause)))
+        if clause_key in clause_keys:
+            cut_keys.add(key)
+            continue
+        clause_keys.add(clause_key)
+        cut_keys.add(key)
+        clauses += add_clause(solver, clause_key)
+    return clauses, truncated
+
+
 def add_rectangle_ordered_exact_cuts(
     solver: Solver,
     line_vars: LineVars,
@@ -3828,21 +3891,32 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         added_rectangle_rules += 1
                     continue
 
-                exact_cut = (
-                    add_rectangle_ordered_exact_cuts
-                    if args.rectangle_cut_mode == "ordered-exact"
-                    else add_rectangle_exact_cuts
-                )
-                exact_clauses, was_truncated = exact_cut(
-                    solver,
-                    line_vars,
-                    unit_values,
-                    violation,
-                    rectangle_exact_cut_keys,
-                    rectangle_clause_keys,
-                    max_clauses=args.max_exact_rectangle_clauses_per_rule,
-                    subset_order=args.exact_rectangle_subset_order,
-                )
+                if args.rectangle_cut_mode == "window-exact":
+                    exact_clauses, was_truncated = add_rectangle_window_cuts(
+                        solver,
+                        line_vars,
+                        unit_values,
+                        violation,
+                        rectangle_exact_cut_keys,
+                        rectangle_clause_keys,
+                        max_clauses=args.max_exact_rectangle_clauses_per_rule,
+                    )
+                else:
+                    exact_cut = (
+                        add_rectangle_ordered_exact_cuts
+                        if args.rectangle_cut_mode == "ordered-exact"
+                        else add_rectangle_exact_cuts
+                    )
+                    exact_clauses, was_truncated = exact_cut(
+                        solver,
+                        line_vars,
+                        unit_values,
+                        violation,
+                        rectangle_exact_cut_keys,
+                        rectangle_clause_keys,
+                        max_clauses=args.max_exact_rectangle_clauses_per_rule,
+                        subset_order=args.exact_rectangle_subset_order,
+                    )
                 if exact_clauses > 0:
                     added_rectangle_clauses += exact_clauses
                     added_rectangle_rules += 1
@@ -4534,6 +4608,7 @@ def build_parser() -> argparse.ArgumentParser:
         choices=[
             "exact",
             "ordered-exact",
+            "window-exact",
             "current",
             "promoted-cardinality",
             "strip-cardinality",
@@ -4543,8 +4618,10 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "exact adds no-auxiliary no-good clauses for violated "
             "upper+1-square subsets; ordered-exact strengthens those subset "
-            "no-goods using the global x ordering; current adds one no-good "
-            "for the whole currently overloaded square set; "
+            "no-goods using the global x ordering; window-exact cuts only "
+            "x-order-contiguous upper+1-square windows from the current "
+            "overloaded set; current adds one no-good for the whole currently "
+            "overloaded square set; "
             "promoted-cardinality adds budgeted cardinality cuts for violated "
             "rectangles; "
             "strip-cardinality uses full at-most constraints only for "
