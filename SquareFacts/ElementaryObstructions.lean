@@ -4542,6 +4542,36 @@ lemma axisAlignedCorner_det_ge_one_of_vertical_gap
     nlinarith
 
 /--
+Axis-aligned extremal corner calculation, packaged as a triangle-area bound.
+
+The normalized centers are `A = (0,0)`, `B = (x,y)`, and `C = (u,v)`, with
+`B` beyond the right side of the central square and `C` beyond the upper side.
+The final hypothesis is the coordinate separation forced by the two outside
+axis-aligned unit squares.
+-/
+lemma axisAlignedCorner_triangleArea_ge_half
+    {x y u v : ℝ}
+    (hx : 1 ≤ x) (hv : 1 ≤ v)
+    (hB : x ^ 2 + y ^ 2 < 2)
+    (hC : u ^ 2 + v ^ 2 < 2)
+    (hdot : 0 ≤ x * u + y * v)
+    (hgap : 1 ≤ x - u ∨ 1 ≤ v - y) :
+    (1 : ℝ) / 2 ≤
+      triangleArea ((0, 0) : Point) ((x, y) : Point) ((u, v) : Point) := by
+  have hdet : 1 ≤ x * v - y * u := by
+    rcases hgap with hgap | hgap
+    · exact axisAlignedCorner_det_ge_one_of_horizontal_gap
+        hx hv hB hC hdot hgap
+    · exact axisAlignedCorner_det_ge_one_of_vertical_gap
+        hx hv hB hC hdot hgap
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  have hdet_nonneg : 0 ≤ x * v - y * u := by linarith
+  simp only [sub_zero]
+  rw [abs_of_nonneg hdet_nonneg]
+  norm_num
+  linarith
+
+/--
 Algebraic upper-bound span step from Corollary
 `cor:exact-four-square-sheared-threshold`.
 

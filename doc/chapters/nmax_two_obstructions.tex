@@ -21,9 +21,15 @@ centers \(A,B,C\).  If \(\triangle ABC\) is non-obtuse, then
 \end{lemma}
 
 \begin{remark}
-We use Lemma~\ref{lem:center-area} as a quoted input.  The tempting proof by
-``sliding'' neighboring squares into a corner requires a careful treatment of
-contacts, vertex contacts, and limiting configurations; the short rectangle
+We use Lemma~\ref{lem:center-area} as a quoted input.  The formalisation has
+checked the purely metric branch: if one center distance is at least
+\(\sqrt2\), the distance lower bounds and non-obtuseness already imply
+\([ABC]\geq1/2\).  It has also checked the normalized axis-aligned corner
+calculation in the remaining all-distances-\(<\sqrt2\) branch.  What remains
+unproved is the reduction from arbitrary rotated square contacts to that
+axis-aligned extremal corner configuration.  In particular, the tempting proof
+by ``sliding'' neighboring squares into a corner requires a careful treatment
+of contacts, vertex contacts, and limiting configurations; the short rectangle
 argument below does not depend on those details, only on the lemma itself.
 \end{remark}
 

@@ -29,9 +29,9 @@ at least `1` and one squared side length at least `2` has area at least
 `openUnitSquare` hypotheses, so the remaining center-area gap is exactly the
 all-squared-side-lengths-`< 2` square-contact branch.  The final
 axis-aligned extremal corner determinant calculation for that branch is checked
-in horizontal- and vertical-gap forms; the remaining work is the reduction from
-arbitrarily rotated square contacts to this extremal axis-aligned corner
-calculation.  The proof of Theorem
+in horizontal- and vertical-gap forms and is packaged as a `triangleArea >= 1/2`
+bound; the remaining work is the reduction from arbitrarily rotated square
+contacts to this extremal axis-aligned corner calculation.  The proof of Theorem
 `thm:three-square-thin` has also been formalized up to the quoted center-area
 input, with that input represented as an explicit Lean hypothesis rather than
 as an axiom.  The same is true for Theorem
@@ -123,6 +123,9 @@ used for the even wide-strip lower thresholds.
   checked the final coordinate calculation in the restored corner proof for
   axis-aligned outside squares, in the two possible disjointness-coordinate
   gap cases.
+- `SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half`:
+  packages the two axis-aligned corner determinant cases as the corresponding
+  normalized center-triangle area lower bound.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea`:
   checked reduction of Theorem `thm:three-square-thin` to the quoted
   center-area input.
