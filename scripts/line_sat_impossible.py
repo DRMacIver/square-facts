@@ -1972,10 +1972,10 @@ def find_rectangle_violations(
                 for top in y_tops:
                     if top <= bottom:
                         continue
-                    checks += 1
-                    if checks > max_rectangle_checks:
+                    if checks >= max_rectangle_checks:
                         truncated = True
                         break
+                    checks += 1
                     inside = tuple(
                         box.square
                         for box in boxes

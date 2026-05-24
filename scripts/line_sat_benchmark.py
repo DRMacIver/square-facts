@@ -103,6 +103,68 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--max-rectangle-checks",
         "250",
     ),
+    "current-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "current",
+        "--max-rectangle-checks",
+        "250",
+    ),
+    "current-expanded-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded",
+        "--rectangle-cut-mode",
+        "current",
+        "--max-rectangle-checks",
+        "250",
+    ),
+    "exact8-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "exact",
+        "--max-exact-rectangle-clauses-per-rule",
+        "8",
+        "--max-rectangle-checks",
+        "250",
+    ),
+    "exact8-expanded-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded",
+        "--rectangle-cut-mode",
+        "exact",
+        "--max-exact-rectangle-clauses-per-rule",
+        "8",
+        "--max-rectangle-checks",
+        "250",
+    ),
+    "strip-cardinality-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "strip-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+    ),
+    "strip-cardinality-expanded-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded",
+        "--rectangle-cut-mode",
+        "strip-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+    ),
     "promoted-kmtotalizer-rect250-history-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -136,6 +198,19 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--max-rectangle-checks",
         "250",
         "--square-search",
+    ),
+    "promoted-kmtotalizer-rect250-square-history-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--square-search",
+        "--refinement-suggestion-source",
+        "history",
     ),
     "promoted-kmtotalizer-rect250-center-interval-lazy": (
         "--pairwise-mode",
@@ -616,6 +691,16 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
     assert isinstance(case, dict)
     suggestions = result.get("refinement_suggestions") or []
     first_suggestion = suggestions[0] if isinstance(suggestions, list) and suggestions else {}
+    first_suggestion_reasons = (
+        first_suggestion.get("reasons", [])
+        if isinstance(first_suggestion, dict)
+        else []
+    )
+    first_suggestion_squares = (
+        first_suggestion.get("squares", [])
+        if isinstance(first_suggestion, dict)
+        else []
+    )
     center_search = result.get("center_search_result") or {}
     if not isinstance(center_search, dict):
         center_search = {}
@@ -827,6 +912,12 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "total_rectangle_checks_per_iteration": per_iteration(
             total_rectangle_checks
         ),
+        "last_rectangle_checks": result.get("last_rectangle_checks", ""),
+        "last_rectangle_check_limit": result.get("last_rectangle_check_limit", ""),
+        "last_rectangle_checks_truncated": result.get(
+            "last_rectangle_checks_truncated",
+            "",
+        ),
         "rectangle_cuts": result.get("lazy_rectangle_cuts", ""),
         "rectangle_cuts_per_iteration": per_iteration(lazy_rectangle_cuts),
         "rectangle_truncated": result.get("lazy_rectangle_exact_truncated", ""),
@@ -842,9 +933,22 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "extra_x_lines": ",".join(str(line) for line in result.get("extra_x_lines", [])),
         "extra_y_lines": ",".join(str(line) for line in result.get("extra_y_lines", [])),
         "refinement_lines_added": result.get("refinement_lines_added", ""),
+        "refinement_suggestion_count": (
+            len(suggestions) if isinstance(suggestions, list) else ""
+        ),
         "top_refinement": (
             f"{first_suggestion.get('axis')}={first_suggestion.get('coordinate')}"
             if isinstance(first_suggestion, dict) and first_suggestion
+            else ""
+        ),
+        "top_refinement_reasons": (
+            ",".join(str(reason) for reason in first_suggestion_reasons)
+            if isinstance(first_suggestion_reasons, list)
+            else ""
+        ),
+        "top_refinement_squares": (
+            ",".join(str(square) for square in first_suggestion_squares)
+            if isinstance(first_suggestion_squares, list)
             else ""
         ),
         "error": result.get("error", ""),
