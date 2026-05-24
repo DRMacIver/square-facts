@@ -500,6 +500,12 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrienta
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_relativeNegSecondSep
+SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep
+SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep
+SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep
+SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_upperOrientation_relativeNegSecondSep
+SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_lowerOrientation_relativeNegSecondSep
+SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_lowerOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.openUnitSquare_disjoint_of_relative_coordinate_sep
 SquareFacts.ElementaryObstructions.axisAlignedCorner_gap_of_disjoint_outside
 SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half
@@ -848,7 +854,11 @@ reuse.
    The finite-axis results use this to discharge the natural subcase where
    either outside square's southeast-oriented displayed second normal supplies
    the separator: in
-   that case the determinant is already at least `1`.  The missing direction
+   that case the determinant is already at least `1`.  Coordinate-reflected
+   adjacent positions are no longer part of this gap: Lean now proves the
+   corresponding triangle-area forms for the left/upper, right/lower, and
+   left/lower side choices, with the reflected sign convention on the chosen
+   displayed normal.  The remaining finite-axis gap
    is the remaining finite-axis/contact specialization needed to replace that
    arbitrary separating direction by one of the checked
    relative-projection, support-threshold, or half-width-ordered configurations.

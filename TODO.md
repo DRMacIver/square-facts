@@ -577,6 +577,16 @@ used for the even wide-strip lower thresholds.
   finite-axis subcase where the separating normal is the southeast-oriented
   displayed second normal of either outside square.  Under determinant failure
   this normal would be forbidden, so the determinant must be at least `1`.
+  Lean also proves the reflected triangle-area forms
+  `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep`,
+  `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep`,
+  `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_upperOrientation_relativeNegSecondSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_lowerOrientation_relativeNegSecondSep`,
+  and
+  `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_lowerOrientation_relativeNegSecondSep`,
+  covering the left/upper, right/lower, and left/lower adjacent side choices
+  with the reflected sign convention for the selected displayed normal.
 - `SquareFacts.ElementaryObstructions.openUnitSquare_disjoint_of_relative_coordinate_sep`:
   proves the sufficient half of the arbitrary-orientation separating-axis
   criterion: if two square centers are separated along one square's displayed
