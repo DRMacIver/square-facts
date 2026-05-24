@@ -271,11 +271,13 @@ used for the even wide-strip lower thresholds.
   Corollary `cor:exact-wide-sheared-strip-bands`: for width `w` and height at
   least `r/w + sqrt(1 - w^2)`, it gives `2*r + 2` centers.
 - `SquareFacts.LatticeConstructions.wideStripOddGapSumLower` and
-  `SquareFacts.LatticeConstructions.wideStripEvenGapSumLower`: checked the
-  paired-gap summation in the upper-bound half of
-  Corollary `cor:exact-wide-sheared-strip-bands`, converting disjoint adjacent
-  pair lower bounds, plus the final single gap in the even-threshold case, into
-  the displayed threshold span.
+  `SquareFacts.LatticeConstructions.wideStripEvenGapSumLower`, plus
+  `SquareFacts.LatticeConstructions.wideStripOddGapThreshold_simplify` and
+  `SquareFacts.LatticeConstructions.wideStripEvenGapThreshold_simplify`:
+  checked the paired-gap summation and parity simplification in the upper-bound
+  half of Corollary `cor:exact-wide-sheared-strip-bands`, converting disjoint
+  adjacent pair lower bounds, plus the final single gap in the even-threshold
+  case, into the displayed threshold span.
 - `SquareFacts.LatticeConstructions.fourSquareShearedGrid_openUnitSquares_construction`:
   checked Corollary `prop:four-square-sheared-grid` as the `2 x 2`
   rectangular sheared-grid specialization, including enlargement to any
@@ -325,7 +327,7 @@ used for the even wide-strip lower thresholds.
    sheared grid, four- and six-square sheared-grid lower corollaries, general
    two-column odd-chain construction, the side-interchanged even wide-strip
    construction, the exact four-square ordered-span upper calculation,
-   the exact wide-strip paired-gap upper summation,
+   the exact wide-strip paired-gap upper summation and parity simplification,
    the unsheared rational-offset endpoint-coordinate simplification,
    the unsheared rational-offset width-side interval bound,
    five-square corner-centre construction, and tiled

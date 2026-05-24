@@ -3413,6 +3413,29 @@ theorem wideStripEvenGapSumLower
       rw [hsum]
 
 /--
+Parity simplification for the odd-cardinality thresholds in Corollary
+`cor:exact-wide-sheared-strip-bands`.
+-/
+theorem wideStripOddGapThreshold_simplify
+    (r : ℕ) {w d : ℝ} (hw : w ≠ 0) :
+    ((2 * r : ℕ) : ℝ) * d + (r : ℝ) * (1 / w - 2 * d) = (r : ℝ) / w := by
+  field_simp [hw]
+  norm_num [Nat.cast_mul]
+  ring
+
+/--
+Parity simplification for the even-cardinality thresholds in Corollary
+`cor:exact-wide-sheared-strip-bands`.
+-/
+theorem wideStripEvenGapThreshold_simplify
+    (r : ℕ) {w d : ℝ} (hw : w ≠ 0) :
+    ((2 * r + 1 : ℕ) : ℝ) * d + (r : ℝ) * (1 / w - 2 * d) =
+      (r : ℝ) / w + d := by
+  field_simp [hw]
+  norm_num [Nat.cast_add, Nat.cast_mul]
+  ring
+
+/--
 Formal version of Corollary `prop:four-square-sheared-grid`.
 
 For `0 < h ≤ 1`, the `2 × 2` rectangular sheared grid fits in any rectangle
