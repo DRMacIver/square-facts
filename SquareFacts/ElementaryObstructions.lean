@@ -5391,6 +5391,67 @@ lemma rightUpper_det_lt_one_forces_capacity
   nlinarith
 
 /--
+In the normalized right/upper adjacent geometry, determinant failure plus the
+two endpoint non-obtuse inequalities force the outside-center displacement to
+point genuinely up and left.
+
+This is the sign information missing from the capacity-only contradiction
+step above.  The displayed separation hypothesis is the positive second local
+coordinate of the displacement in a common orientation.
+-/
+lemma rightUpper_det_lt_one_forces_delta_signs_of_beta
+    {c s x y u v : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hx : 1 ≤ x) (hv : 1 ≤ v)
+    (hdot : 0 ≤ x * u + y * v)
+    (hleft : x * (u - x) + y * (v - y) ≤ 0)
+    (hright : 0 ≤ u * (u - x) + v * (v - y))
+    (hbeta : 1 ≤ -(u - x) * s + (v - y) * c)
+    (hdet : x * v - y * u < 1) :
+    u - x < 0 ∧ 0 < v - y := by
+  have hpos := rightUpper_det_lt_one_forces_positive_cross hx hv hdot hdet
+  have hxpos : 0 < x := by linarith
+  have hvpos : 0 < v := by linarith
+  have hypos : 0 < y := hpos.1
+  have hupos : 0 < u := hpos.2
+  have hdx_neg : u - x < 0 := by
+    by_contra hnot
+    have hdx_nonneg : 0 ≤ u - x := le_of_not_gt hnot
+    by_cases hdy_nonneg : 0 ≤ v - y
+    · have hxdx_nonneg : 0 ≤ x * (u - x) :=
+        mul_nonneg (le_of_lt hxpos) hdx_nonneg
+      have hydy_nonneg : 0 ≤ y * (v - y) :=
+        mul_nonneg (le_of_lt hypos) hdy_nonneg
+      have hxdx_zero : x * (u - x) = 0 := by nlinarith
+      have hydy_zero : y * (v - y) = 0 := by nlinarith
+      have hdx_zero : u - x = 0 := by
+        rcases mul_eq_zero.mp hxdx_zero with hxzero | hdxzero
+        · nlinarith
+        · exact hdxzero
+      have hdy_zero : v - y = 0 := by
+        rcases mul_eq_zero.mp hydy_zero with hyzero | hdyzero
+        · nlinarith
+        · exact hdyzero
+      nlinarith
+    · have hdy_neg : v - y < 0 := lt_of_not_ge hdy_nonneg
+      have hbeta_nonpos : -(u - x) * s + (v - y) * c ≤ 0 := by
+        have hfirst : -(u - x) * s ≤ 0 :=
+          mul_nonpos_of_nonpos_of_nonneg (by linarith) hs0
+        have hsecond : (v - y) * c ≤ 0 :=
+          mul_nonpos_of_nonpos_of_nonneg (le_of_lt hdy_neg) hc0
+        linarith
+      linarith
+  have hdy_pos : 0 < v - y := by
+    by_contra hnot
+    have hdy_nonpos : v - y ≤ 0 := le_of_not_gt hnot
+    have hudx_neg : u * (u - x) < 0 :=
+      mul_neg_of_pos_of_neg hupos hdx_neg
+    have hvdy_nonpos : v * (v - y) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (le_of_lt hvpos) hdy_nonpos
+    nlinarith
+  exact ⟨hdx_neg, hdy_pos⟩
+
+/--
 Point-level right/upper determinant-failure positivity step.
 -/
 lemma adjacentRightAbove_det_lt_one_forces_positive_cross
@@ -5451,6 +5512,50 @@ lemma adjacentRightAbove_det_lt_one_forces_capacity
   exact rightUpper_det_lt_one_forces_capacity
     (x := B.1) (y := B.2) (u := C.1) (v := C.2)
     hx hv hBcoord hCcoord hdotcoord hdet
+
+/--
+Point-level right/upper sign step for the positive local-coordinate adjacent
+separation case.
+
+If the determinant is still below `1`, the full non-obtuse endpoint conditions
+force the center displacement from `B` to `C` to have negative horizontal and
+positive vertical components.
+-/
+lemma adjacentRightAbove_det_lt_one_forces_delta_signs_of_beta
+    {B C : Point} {cB sB cC sC c s : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hbeta : 1 ≤ -(C.1 - B.1) * s + (C.2 - B.2) * c)
+    (hdet : B.1 * C.2 - B.2 * C.1 < 1) :
+    C.1 - B.1 < 0 ∧ 0 < C.2 - B.2 := by
+  have hx : 1 ≤ B.1 :=
+    center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hv : 1 ≤ C.2 :=
+    center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_above
+  have hdotcoord : 0 ≤ B.1 * C.1 + B.2 * C.2 := by
+    simpa [dotAt] using hnonobtuse.1
+  have hleft : B.1 * (C.1 - B.1) + B.2 * (C.2 - B.2) ≤ 0 := by
+    have hBdot : 0 ≤ dotAt B ((0, 0) : Point) C := hnonobtuse.2.1
+    unfold dotAt at hBdot
+    norm_num at hBdot
+    linarith
+  have hright :
+      0 ≤ C.1 * (C.1 - B.1) + C.2 * (C.2 - B.2) := by
+    have hCdot : 0 ≤ dotAt C ((0, 0) : Point) B := hnonobtuse.2.2
+    unfold dotAt at hCdot
+    norm_num at hCdot
+    linarith
+  exact rightUpper_det_lt_one_forces_delta_signs_of_beta
+    (c := c) (s := s) (x := B.1) (y := B.2) (u := C.1) (v := C.2)
+    hc0 hs0 hx hv hdotcoord hleft hright hbeta hdet
 
 /--
 Axis-aligned extremal corner calculation used by the restored center-area

@@ -204,11 +204,19 @@ used for the even wide-strip lower thresholds.
   `y` and `u` must both be positive, and the determinant failure forces the
   strict disk-capacity inequality
   `(x * v - 1)^2 < (2 - x^2) * (2 - v^2)`.
+- `SquareFacts.ElementaryObstructions.rightUpper_det_lt_one_forces_delta_signs_of_beta`:
+  adds the endpoint non-obtuse information in the positive local-separation
+  case.  Under determinant failure, the center displacement from the right
+  outside square to the upper outside square must have negative horizontal and
+  positive vertical components.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_positive_cross`
   and
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_capacity`:
   package the preceding determinant-failure steps for actual right/upper
   side-separated rotated outside squares.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_lt_one_forces_delta_signs_of_beta`:
+  packages the preceding signed-displacement step at point level for actual
+  right/upper side-separated rotated outside squares.
 - `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_horizontal_gap`
   and `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_vertical_gap`:
   checked the final coordinate calculation in the restored corner proof for

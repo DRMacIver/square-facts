@@ -672,4 +672,7 @@ reuse.
    adjacent-side coordinate gap currently used by the checked extremal branch
    is only a sufficient endpoint of the intended sliding/replacement argument;
    Lean now checks a concrete counterexample showing it is not a direct
-   consequence of arbitrary rotated adjacent-side disjointness.
+   consequence of arbitrary rotated adjacent-side disjointness.  It also now
+   checks that, in the positive local-separation subcase, determinant failure
+   and the full non-obtuse endpoint conditions force the right/upper
+   outside-center displacement to be strictly up-left.
