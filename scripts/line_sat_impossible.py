@@ -762,6 +762,7 @@ def find_rectangle_violations(
     atlas: Atlas,
     max_violations: int,
     max_rectangle_checks: int,
+    selection: str,
 ) -> tuple[list[RectangleViolation], int, bool]:
     x_lefts = sorted({box.x_low for box in boxes})
     x_rights = sorted({box.x_high for box in boxes})
@@ -770,6 +771,7 @@ def find_rectangle_violations(
     checks = 0
     truncated = False
     best_by_key: dict[tuple[int, int, int, int, int], RectangleViolation] = {}
+    first_violations: list[RectangleViolation] = []
 
     for left in x_lefts:
         for right in x_rights:
@@ -811,6 +813,11 @@ def find_rectangle_violations(
                         upper=upper,
                         inside=inside,
                     )
+                    if selection == "first":
+                        first_violations.append(violation)
+                        if len(first_violations) >= max_violations:
+                            return first_violations, checks, False
+                        continue
                     key = (left, right, bottom, top, upper)
                     best_by_key[key] = violation
                 if truncated:
@@ -1728,6 +1735,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 atlas=atlas,
                 max_violations=args.max_violations_per_iteration,
                 max_rectangle_checks=args.max_rectangle_checks,
+                selection=args.rectangle_violation_selection,
             )
             cegar_rectangle_scan_seconds += time.monotonic() - rectangle_scan_started
             last_violations = violations
@@ -2005,6 +2013,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 args.max_pairwise_violations_per_iteration
             ),
             "max_rectangle_checks": args.max_rectangle_checks,
+            "rectangle_violation_selection": args.rectangle_violation_selection,
             "max_exact_rectangle_clauses_per_rule": (
                 args.max_exact_rectangle_clauses_per_rule
             ),
@@ -2157,6 +2166,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--max-rectangle-checks", type=int, default=2_000_000)
     parser.add_argument("--max-violations-per-iteration", type=int, default=8)
+    parser.add_argument(
+        "--rectangle-violation-selection",
+        choices=["best", "first"],
+        default="best",
+        help=(
+            "best scans all candidate rectangles and cuts the strongest "
+            "maximal violations; first stops after the first violated "
+            "rectangles found, which is still sound but may add weaker cuts"
+        ),
+    )
     parser.add_argument(
         "--rectangle-cut-mode",
         choices=[

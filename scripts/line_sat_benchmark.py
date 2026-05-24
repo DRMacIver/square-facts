@@ -82,6 +82,16 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--cardinality-encoding",
         "kmtotalizer",
     ),
+    "promoted-kmtotalizer-first-rect-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--rectangle-violation-selection",
+        "first",
+    ),
     "promoted-kmtotalizer-expanded-pairwise-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -398,6 +408,10 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         ),
         "lazy_pairwise_cut_mode": result.get("lazy_pairwise_cut_mode", ""),
         "rectangle_cut_mode": result.get("rectangle_cut_mode", ""),
+        "rectangle_violation_selection": result.get(
+            "rectangle_violation_selection",
+            "",
+        ),
         "exact_cap": result.get("max_exact_rectangle_clauses_per_rule", ""),
         "exact_subset_order": result.get("exact_rectangle_subset_order", ""),
         "x_lines": result.get("x_line_count", ""),
