@@ -87,6 +87,15 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--max-upfront-axis-strip-cardinality-rules",
         "128",
     ),
+    "upfront128-balanced-strips-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--upfront-axis-strip-cardinality",
+        "--max-upfront-axis-strip-cardinality-rules",
+        "128",
+        "--upfront-axis-strip-selection",
+        "balanced",
+    ),
     "cardinality-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -225,6 +234,10 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "upfront_axis_strip_clauses": result.get("upfront_axis_strip_clauses", ""),
         "upfront_axis_strip_truncated": result.get(
             "upfront_axis_strip_truncated",
+            "",
+        ),
+        "upfront_axis_strip_selection": result.get(
+            "upfront_axis_strip_selection",
             "",
         ),
         "max_upfront_axis_strip_rules": result.get(

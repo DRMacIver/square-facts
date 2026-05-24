@@ -932,6 +932,47 @@ def axis_strip_cardinality_rules(
     )
 
 
+def axis_strip_rule_axis(rule: RectangleViolation, line_vars: LineVars) -> str:
+    if rule.left == 0 and rule.right == line_vars.x_count - 1:
+        return "horizontal"
+    if rule.bottom == 0 and rule.top == line_vars.y_count - 1:
+        return "vertical"
+    raise ValueError("axis strip rule does not span either axis")
+
+
+def select_axis_strip_cardinality_rules(
+    rules: Sequence[RectangleViolation],
+    line_vars: LineVars,
+    *,
+    limit: int,
+    selection: str,
+) -> tuple[list[RectangleViolation], bool]:
+    if limit < 0 or len(rules) <= limit:
+        return list(rules), False
+    if selection == "tight":
+        return list(rules[:limit]), True
+
+    horizontal = [
+        rule
+        for rule in rules
+        if axis_strip_rule_axis(rule, line_vars) == "horizontal"
+    ]
+    vertical = [
+        rule
+        for rule in rules
+        if axis_strip_rule_axis(rule, line_vars) == "vertical"
+    ]
+    selected: list[RectangleViolation] = []
+    for pair in itertools.zip_longest(horizontal, vertical):
+        for rule in pair:
+            if rule is None:
+                continue
+            selected.append(rule)
+            if len(selected) >= limit:
+                return selected, True
+    return selected, len(selected) < len(rules)
+
+
 def rectangle_exact_key(
     violation: RectangleViolation,
     subset: tuple[int, ...],
@@ -1467,14 +1508,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 denominator=denominator,
                 atlas=atlas,
             )
-            if (
-                args.max_upfront_axis_strip_cardinality_rules >= 0
-                and len(axis_rules) > args.max_upfront_axis_strip_cardinality_rules
-            ):
-                upfront_axis_strip_truncated = True
-                axis_rules = axis_rules[
-                    : args.max_upfront_axis_strip_cardinality_rules
-                ]
+            axis_rules, upfront_axis_strip_truncated = (
+                select_axis_strip_cardinality_rules(
+                    axis_rules,
+                    line_vars,
+                    limit=args.max_upfront_axis_strip_cardinality_rules,
+                    selection=args.upfront_axis_strip_selection,
+                )
+            )
             for violation in axis_rules:
                 key = rectangle_cardinality_key(violation)
                 if key in rectangle_cardinality_cut_keys:
@@ -1725,6 +1766,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "upfront_axis_strip_rules": upfront_axis_strip_rules,
             "upfront_axis_strip_clauses": upfront_axis_strip_clauses,
             "upfront_axis_strip_truncated": upfront_axis_strip_truncated,
+            "upfront_axis_strip_selection": args.upfront_axis_strip_selection,
             "max_upfront_axis_strip_cardinality_rules": (
                 args.max_upfront_axis_strip_cardinality_rules
             ),
@@ -1846,6 +1888,16 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "maximum number of upfront axis-strip cardinality constraints to "
             "add; negative means no limit"
+        ),
+    )
+    parser.add_argument(
+        "--upfront-axis-strip-selection",
+        choices=["tight", "balanced"],
+        default="tight",
+        help=(
+            "which axis-strip rules to keep when the upfront rule budget is "
+            "hit; tight uses the strongest atlas bounds first, balanced "
+            "alternates horizontal and vertical strips"
         ),
     )
     parser.add_argument(
