@@ -185,6 +185,13 @@ noncomputable def rationalOffsetLayeredRowsThreeTwoOffsets : Fin 3 → ℝ
   | 1 => -(1 / 3)
   | 2 => 1 / 3
 
+/-- Row offsets for the fourth displayed example in Corollary
+`cor:rational-offset-layered-rows`, with direction `(5, 3) / sqrt 34`. -/
+noncomputable def rationalOffsetLayeredRowsFiveThreeOffsets : Fin 3 → ℝ
+  | 0 => 0
+  | 1 => -(2 / 5)
+  | 2 => 1 / 5
+
 private lemma one_le_abs_natCast_sub_natCast_of_ne
     {m n : ℕ} (hmn : m ≠ n) :
     (1 : ℝ) ≤ |(m : ℝ) - (n : ℝ)| := by
@@ -1241,6 +1248,80 @@ theorem rationalOffsetLayeredRowsThreeTwo_openUnitSquares_construction :
       (c := c) (s := s) (x0 := x0) (y0 := 0)
       (W := 6 / Real.sqrt 13) (H := 26 / (3 * Real.sqrt 13)) hcircle
       rationalOffsetLayeredRowsThreeTwoCenter_mem_rectangle
+  rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
+  refine ⟨hmem, hunit, hdisj, ?_⟩
+  rw [hcard_sum, Fin.sum_univ_three]
+  norm_num [sevenSquareLayeredRowsLengths]
+
+theorem rationalOffsetLayeredRowsFiveThreeCenter_mem_rectangle :
+    ∀ i : Σ row : Fin 3, Fin (sevenSquareLayeredRowsLengths row),
+      layeredSquareAxisRowShiftedCenter sevenSquareLayeredRowsLengths
+          rationalOffsetLayeredRowsFiveThreeOffsets
+          (5 / Real.sqrt 34) (3 / Real.sqrt 34)
+          (-5 / Real.sqrt 34) 0 i ∈
+        RectangleScore.rectangle (10 / Real.sqrt 34) (68 / (5 * Real.sqrt 34)) := by
+  intro i
+  have hsqrt_pos : 0 < Real.sqrt 34 := by positivity
+  have hsqrt_ne : Real.sqrt 34 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 34) ^ 2 = (34 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 34)]
+  rcases i with ⟨j, k⟩
+  fin_cases j <;> fin_cases k
+  all_goals
+    change _ ∈
+      RectangleScore.rectangle (10 / Real.sqrt 34) (68 / (5 * Real.sqrt 34))
+    simp only [layeredSquareAxisRowShiftedCenter, layeredSquareAxisRowCenter,
+      rationalOffsetLayeredRowsFiveThreeOffsets, RectangleScore.rectangle,
+      Set.mem_prod, Set.mem_Icc, one_div]
+    norm_num
+    repeat' constructor
+    all_goals
+      try positivity
+      try
+        field_simp [hsqrt_ne]
+        nlinarith [hsqrt_sq, hsqrt_pos]
+
+/--
+Fourth displayed example in Corollary `cor:rational-offset-layered-rows`.
+
+This is the `(2, 3, 2)` profile with direction `(5, 3) / sqrt 34`, offsets
+`(0, -2/5, 1/5)`, and translated bounding box
+`10/sqrt 34` by `68/(5*sqrt 34)`.
+-/
+theorem rationalOffsetLayeredRowsFiveThree_openUnitSquares_construction :
+    let c : ℝ := 5 / Real.sqrt 34
+    let s : ℝ := 3 / Real.sqrt 34
+    let x0 : ℝ := -5 / Real.sqrt 34
+    (∀ i : Σ row : Fin 3, Fin (sevenSquareLayeredRowsLengths row),
+      layeredSquareAxisRowShiftedCenter sevenSquareLayeredRowsLengths
+          rationalOffsetLayeredRowsFiveThreeOffsets c s x0 0 i ∈
+        RectangleScore.rectangle (10 / Real.sqrt 34) (68 / (5 * Real.sqrt 34))) ∧
+    c ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Σ row : Fin 3, Fin (sevenSquareLayeredRowsLengths row) =>
+        Disjoint
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter sevenSquareLayeredRowsLengths
+              rationalOffsetLayeredRowsFiveThreeOffsets c s x0 0 i) c s)
+          (openUnitSquare
+            (layeredSquareAxisRowShiftedCenter sevenSquareLayeredRowsLengths
+              rationalOffsetLayeredRowsFiveThreeOffsets c s x0 0 j) c s)) ∧
+    Fintype.card (Σ row : Fin 3, Fin (sevenSquareLayeredRowsLengths row)) = 7 := by
+  intro c s x0
+  have hsqrt_pos : 0 < Real.sqrt 34 := by positivity
+  have hsqrt_ne : Real.sqrt 34 ≠ 0 := ne_of_gt hsqrt_pos
+  have hsqrt_sq : (Real.sqrt 34) ^ 2 = (34 : ℝ) := by
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 34)]
+  have hcircle : c ^ 2 + s ^ 2 = 1 := by
+    dsimp [c, s]
+    field_simp [hsqrt_ne]
+    nlinarith [hsqrt_sq]
+  have hbase :=
+    layeredSquareAxisRows_openUnitSquares_construction
+      sevenSquareLayeredRowsLengths rationalOffsetLayeredRowsFiveThreeOffsets
+      (c := c) (s := s) (x0 := x0) (y0 := 0)
+      (W := 10 / Real.sqrt 34) (H := 68 / (5 * Real.sqrt 34)) hcircle
+      rationalOffsetLayeredRowsFiveThreeCenter_mem_rectangle
   rcases hbase with ⟨hmem, hunit, hdisj, hcard_sum⟩
   refine ⟨hmem, hunit, hdisj, ?_⟩
   rw [hcard_sum, Fin.sum_univ_three]
