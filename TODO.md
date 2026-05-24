@@ -155,6 +155,13 @@ used for the even wide-strip lower thresholds.
   check the support-radius facts that a rotated unit square lying wholly beyond
   a supporting side of the central axis-aligned unit square has the expected
   center-coordinate bound.
+- `SquareFacts.ElementaryObstructions.center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right`
+  and
+  `SquareFacts.ElementaryObstructions.center_secondCoord_ge_half_add_half_sum_of_openUnitSquare_above`:
+  check sharper displayed-coordinate support bounds, giving the center at least
+  `(c + s) / 2` past the supporting line.  These are sharp after sign
+  normalization and are intended for the remaining compact adjacent-contact
+  branch.
 - `SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides`
   and
   `SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides`:

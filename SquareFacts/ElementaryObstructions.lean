@@ -4628,6 +4628,134 @@ lemma center_secondCoord_le_neg_one_of_openUnitSquare_below_of_axisAligned
   dsimp [z] at hz_below
   nlinarith
 
+/--
+Displayed-coordinate right-support bound.
+
+If every point of the open square lies to the right of `x = 1 / 2`, then its
+center is at least `(c + s) / 2` past that supporting line.  This is the sharp
+horizontal half-width bound when the displayed orientation has `0 <= c` and
+`0 <= s`; sign-normalized variants will use square symmetries before applying
+this lemma.
+-/
+lemma center_firstCoord_ge_half_add_half_sum_of_openUnitSquare_right
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hright : ∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.1) :
+    ((1 : ℝ) + c + s) / 2 ≤ q.1 := by
+  by_contra hnot
+  have hq_lt : q.1 < ((1 : ℝ) + c + s) / 2 := lt_of_not_ge hnot
+  by_cases hq_half_lt : q.1 < (1 : ℝ) / 2
+  · have hq_right : (1 : ℝ) / 2 ≤ q.1 := hright (center_mem_openUnitSquare q c s)
+    linarith
+  have hq_half : (1 : ℝ) / 2 ≤ q.1 := le_of_not_gt hq_half_lt
+  have hsum_pos : 0 < c + s := by
+    nlinarith
+  let d : ℝ := ((1 : ℝ) + c + s) / 2 - q.1
+  have hd_pos : 0 < d := by
+    dsimp [d]
+    linarith
+  have hd_lt_sum : d < c + s := by
+    dsimp [d]
+    nlinarith
+  have hden_pos : 0 < 2 * (c + s) := by positivity
+  let r : ℝ := (1 : ℝ) / 2 - d / (2 * (c + s))
+  have hfrac_pos : 0 < d / (2 * (c + s)) := div_pos hd_pos hden_pos
+  have hfrac_lt_half : d / (2 * (c + s)) < (1 : ℝ) / 2 := by
+    rw [div_lt_iff₀ hden_pos]
+    nlinarith
+  have hr_nonneg : 0 ≤ r := by
+    dsimp [r]
+    nlinarith
+  have hr_lt_half : r < (1 : ℝ) / 2 := by
+    dsimp [r]
+    nlinarith
+  let z : Point := (q.1 - r * c - r * s, q.2 - r * s + r * c)
+  have hz_mem : z ∈ openUnitSquare q c s := by
+    unfold openUnitSquare
+    constructor
+    · have hcoord :
+          (z.1 - q.1) * c + (z.2 - q.2) * s = -r := by
+        dsimp [z]
+        nlinarith
+      rw [hcoord, abs_neg, abs_of_nonneg hr_nonneg]
+      exact hr_lt_half
+    · have hcoord :
+          -(z.1 - q.1) * s + (z.2 - q.2) * c = r := by
+        dsimp [z]
+        nlinarith
+      rw [hcoord, abs_of_nonneg hr_nonneg]
+      exact hr_lt_half
+  have hz_x_lt : z.1 < (1 : ℝ) / 2 := by
+    have hzx_eq : z.1 = (1 : ℝ) / 2 - d / 2 := by
+      dsimp [z, r, d]
+      field_simp [ne_of_gt hsum_pos]
+      ring
+    rw [hzx_eq]
+    nlinarith
+  have hz_right : (1 : ℝ) / 2 ≤ z.1 := hright hz_mem
+  linarith
+
+/--
+Displayed-coordinate upper-support bound.
+-/
+lemma center_secondCoord_ge_half_add_half_sum_of_openUnitSquare_above
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (habove : ∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.2) :
+    ((1 : ℝ) + c + s) / 2 ≤ q.2 := by
+  by_contra hnot
+  have hq_lt : q.2 < ((1 : ℝ) + c + s) / 2 := lt_of_not_ge hnot
+  by_cases hq_half_lt : q.2 < (1 : ℝ) / 2
+  · have hq_above : (1 : ℝ) / 2 ≤ q.2 := habove (center_mem_openUnitSquare q c s)
+    linarith
+  have hq_half : (1 : ℝ) / 2 ≤ q.2 := le_of_not_gt hq_half_lt
+  have hsum_pos : 0 < c + s := by
+    nlinarith
+  let d : ℝ := ((1 : ℝ) + c + s) / 2 - q.2
+  have hd_pos : 0 < d := by
+    dsimp [d]
+    linarith
+  have hd_lt_sum : d < c + s := by
+    dsimp [d]
+    nlinarith
+  have hden_pos : 0 < 2 * (c + s) := by positivity
+  let r : ℝ := (1 : ℝ) / 2 - d / (2 * (c + s))
+  have hfrac_pos : 0 < d / (2 * (c + s)) := div_pos hd_pos hden_pos
+  have hfrac_lt_half : d / (2 * (c + s)) < (1 : ℝ) / 2 := by
+    rw [div_lt_iff₀ hden_pos]
+    nlinarith
+  have hr_nonneg : 0 ≤ r := by
+    dsimp [r]
+    nlinarith
+  have hr_lt_half : r < (1 : ℝ) / 2 := by
+    dsimp [r]
+    nlinarith
+  let z : Point := (q.1 - r * c + r * s, q.2 - r * s - r * c)
+  have hz_mem : z ∈ openUnitSquare q c s := by
+    unfold openUnitSquare
+    constructor
+    · have hcoord :
+          (z.1 - q.1) * c + (z.2 - q.2) * s = -r := by
+        dsimp [z]
+        nlinarith
+      rw [hcoord, abs_neg, abs_of_nonneg hr_nonneg]
+      exact hr_lt_half
+    · have hcoord :
+          -(z.1 - q.1) * s + (z.2 - q.2) * c = -r := by
+        dsimp [z]
+        nlinarith
+      rw [hcoord, abs_neg, abs_of_nonneg hr_nonneg]
+      exact hr_lt_half
+  have hz_y_lt : z.2 < (1 : ℝ) / 2 := by
+    have hzy_eq : z.2 = (1 : ℝ) / 2 - d / 2 := by
+      dsimp [z, r, d]
+      field_simp [ne_of_gt hsum_pos]
+      ring
+    rw [hzy_eq]
+    nlinarith
+  have hz_above : (1 : ℝ) / 2 ≤ z.2 := habove hz_mem
+  linarith
+
 lemma sqDistance_ge_four_of_firstCoord_opposite
     {B C : Point}
     (hB : 1 ≤ B.1) (hC : C.1 ≤ -1) :
