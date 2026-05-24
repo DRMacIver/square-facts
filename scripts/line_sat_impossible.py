@@ -1503,6 +1503,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     lazy_rectangle_cuts = 0
     lazy_rectangle_clauses = 0
     lazy_rectangle_exact_truncated = 0
+    lazy_rectangle_cardinality_promotions = 0
+    lazy_rectangle_cardinality_promotion_clauses = 0
     lazy_pairwise_cuts = 0
     last_boxes: list[CenterBox] = []
     last_pairwise_violations: list[PairwiseViolation] = []
@@ -1692,6 +1694,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
 
             added_rectangle_clauses = 0
             added_rectangle_rules = 0
+            added_rectangle_cardinality_promotions = 0
+            added_rectangle_cardinality_promotion_clauses = 0
             exact_truncated = 0
             for violation in violations:
                 use_cardinality = (
@@ -1744,17 +1748,46 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     added_rectangle_rules += 1
                 if was_truncated:
                     exact_truncated += 1
+                    can_promote = (
+                        args.promote_truncated_rectangle_cardinality
+                        and (
+                            args.max_cardinality_promotions_per_iteration < 0
+                            or added_rectangle_cardinality_promotions
+                            < args.max_cardinality_promotions_per_iteration
+                        )
+                    )
+                    key = rectangle_cardinality_key(violation)
+                    if can_promote and key not in rectangle_cardinality_cut_keys:
+                        rectangle_cardinality_cut_keys.add(key)
+                        promotion_clauses = add_rectangle_cardinality_cut(
+                            solver,
+                            vpool,
+                            line_vars,
+                            violation,
+                        )
+                        added_rectangle_clauses += promotion_clauses
+                        added_rectangle_cardinality_promotion_clauses += (
+                            promotion_clauses
+                        )
+                        added_rectangle_cardinality_promotions += 1
 
             lazy_rectangle_rules += added_rectangle_rules
             lazy_rectangle_cuts += added_rectangle_clauses
             lazy_rectangle_clauses += added_rectangle_clauses
             lazy_rectangle_exact_truncated += exact_truncated
+            lazy_rectangle_cardinality_promotions += (
+                added_rectangle_cardinality_promotions
+            )
+            lazy_rectangle_cardinality_promotion_clauses += (
+                added_rectangle_cardinality_promotion_clauses
+            )
             if added_rectangle_clauses > 0:
                 if args.verbose:
                     print(
                         f"iteration {cegar_iterations}: added "
                         f"{added_rectangle_clauses} rectangle-cut clauses "
                         f"from {added_rectangle_rules} rectangle rules"
+                        f", promotions={added_rectangle_cardinality_promotions}"
                         f"{' (truncated)' if exact_truncated else ''}"
                     )
             if added_pairwise + added_rectangle_clauses > 0:
@@ -1813,6 +1846,18 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "lazy_rectangle_cuts": lazy_rectangle_cuts,
             "lazy_rectangle_clauses": lazy_rectangle_clauses,
             "lazy_rectangle_exact_truncated": lazy_rectangle_exact_truncated,
+            "lazy_rectangle_cardinality_promotions": (
+                lazy_rectangle_cardinality_promotions
+            ),
+            "lazy_rectangle_cardinality_promotion_clauses": (
+                lazy_rectangle_cardinality_promotion_clauses
+            ),
+            "promote_truncated_rectangle_cardinality": (
+                args.promote_truncated_rectangle_cardinality
+            ),
+            "max_cardinality_promotions_per_iteration": (
+                args.max_cardinality_promotions_per_iteration
+            ),
             "lazy_pairwise_cuts": lazy_pairwise_cuts,
             "cegar_iterations": cegar_iterations,
             "max_iterations": args.max_iterations,
@@ -1987,6 +2032,24 @@ def build_parser() -> argparse.ArgumentParser:
             "maximum exact no-good clauses generated from one violated "
             "rectangle rule in one CEGAR iteration; remaining combinations "
             "are deferred to later iterations. Negative means no per-rule limit"
+        ),
+    )
+    parser.add_argument(
+        "--promote-truncated-rectangle-cardinality",
+        action="store_true",
+        help=(
+            "when an exact rectangle no-good rule hits its per-rule clause "
+            "cap, also add a full cardinality cut for that rectangle, subject "
+            "to the promotion budget"
+        ),
+    )
+    parser.add_argument(
+        "--max-cardinality-promotions-per-iteration",
+        type=int,
+        default=4,
+        help=(
+            "maximum truncated exact rectangle rules promoted to cardinality "
+            "cuts per CEGAR iteration; negative means no limit"
         ),
     )
     parser.add_argument(

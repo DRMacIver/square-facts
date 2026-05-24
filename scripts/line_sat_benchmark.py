@@ -45,6 +45,27 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--max-exact-rectangle-clauses-per-rule",
         "32",
     ),
+    "promote0-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--max-exact-rectangle-clauses-per-rule",
+        "0",
+        "--promote-truncated-rectangle-cardinality",
+    ),
+    "promote8-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--max-exact-rectangle-clauses-per-rule",
+        "8",
+        "--promote-truncated-rectangle-cardinality",
+    ),
+    "promote32-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--max-exact-rectangle-clauses-per-rule",
+        "32",
+        "--promote-truncated-rectangle-cardinality",
+    ),
     "window-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -279,6 +300,14 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "rectangle_rules": result.get("lazy_rectangle_rules", ""),
         "rectangle_cuts": result.get("lazy_rectangle_cuts", ""),
         "rectangle_truncated": result.get("lazy_rectangle_exact_truncated", ""),
+        "cardinality_promotions": result.get(
+            "lazy_rectangle_cardinality_promotions",
+            "",
+        ),
+        "cardinality_promotion_clauses": result.get(
+            "lazy_rectangle_cardinality_promotion_clauses",
+            "",
+        ),
         "extra_x_lines": ",".join(str(line) for line in result.get("extra_x_lines", [])),
         "extra_y_lines": ",".join(str(line) for line in result.get("extra_y_lines", [])),
         "refinement_lines_added": result.get("refinement_lines_added", ""),
