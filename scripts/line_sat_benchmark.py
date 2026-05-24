@@ -494,6 +494,10 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "n": case.get("n", ""),
         "refinement_pass": result.get("refinement_pass", ""),
         "refinement_line_selection": result.get("refinement_line_selection", ""),
+        "refinement_suggestion_pool": result.get(
+            "refinement_suggestion_pool",
+            "",
+        ),
         "status": result.get("status", ""),
         "elapsed_seconds": f"{float(result.get('elapsed_seconds', 0.0)):.6f}",
         "elapsed_seconds_per_iteration": per_iteration(elapsed_seconds),
@@ -706,6 +710,16 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--balanced-refinement-suggestion-pool-multiplier",
+        type=int,
+        default=2,
+        help=(
+            "when using balanced line refinement, ask the solver for this "
+            "many times --refinement-lines-per-pass suggestions so lower-ranked "
+            "suggestions on the other axis can still be selected"
+        ),
+    )
+    parser.add_argument(
         "--out-dir",
         type=Path,
         default=Path("build/line-sat/benchmark"),
@@ -724,6 +738,8 @@ def main() -> None:
         parser.error("--atlas-gap-cases must be nonnegative")
     if args.atlas_gap_min_gap < 0:
         parser.error("--atlas-gap-min-gap must be nonnegative")
+    if args.balanced_refinement_suggestion_pool_multiplier < 1:
+        parser.error("--balanced-refinement-suggestion-pool-multiplier must be positive")
     cases = list(args.case)
     cases.extend(
         atlas_gap_cases(
@@ -739,7 +755,9 @@ def main() -> None:
     solvers = args.solver or ["glucose3"]
     results: list[dict[str, object]] = []
     refinement_suggestion_multiplier = (
-        2 if args.refinement_line_selection == "balanced" else 1
+        args.balanced_refinement_suggestion_pool_multiplier
+        if args.refinement_line_selection == "balanced"
+        else 1
     )
     suggestion_count = (
         args.refinement_suggestions
@@ -790,6 +808,7 @@ def main() -> None:
                     result["refinement_line_selection"] = (
                         args.refinement_line_selection
                     )
+                    result["refinement_suggestion_pool"] = suggestion_count
                     results.append(result)
                     print(
                         "  {status}: iterations={iterations}, vars={vars}, "
