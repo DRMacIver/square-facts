@@ -40,7 +40,8 @@ three-center seed, alternating `45`-degree chain, alternating-axis zigzag
 certificate, layered square-axis row certificate, the seven-square layered-row
 corollary, small `45`-degree layered-square table, rectangular sheared grid,
 four- and six-square sheared-grid corollaries, and full two-column odd-chain
-construction are also checked.
+construction are also checked.  The five-square corner-centre construction is
+checked as a finite common-orientation certificate.
 
 ## Checked Ingredients
 
@@ -245,6 +246,11 @@ construction are also checked.
   checked Proposition `prop:two-column-odd-chain`, with centers indexed by
   the sum type `Fin (r + 1)` / `Fin r`, membership in the `w x h` center
   rectangle, pairwise disjointness, and cardinality `2 * r + 1`.
+- `SquareFacts.LatticeConstructions.cornerCenterFive_openUnitSquares_construction`:
+  checked Proposition `prop:five-square-corner-center`, with centers at the
+  four corners and rectangle center, common side direction
+  `(1/a, sqrt(1 - (1/a)^2))`, rectangle containment, pairwise disjointness,
+  and cardinality `5`.
 - `SquareFacts.Sharpness`: integer-grid sharpness construction.
 
 ## Follow-Up Tasks
@@ -269,8 +275,9 @@ construction are also checked.
    certificate, the seven-square layered-row corollary, small `45`-degree
    layered-square table, displayed rational-offset layered-row finite examples,
    rectangular sheared grid, four- and six-square sheared-grid lower
-   corollaries, and general two-column odd-chain construction are now checked.
-   The exact sheared-strip band corollaries and the general parameterized
+   corollaries, general two-column odd-chain construction, and five-square
+   corner-centre construction are now checked.  The exact sheared-strip band
+   corollaries, tiled corner-centre construction, and general parameterized
    rational-offset count/span statement remain natural next construction
    targets.
 

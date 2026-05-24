@@ -3098,6 +3098,262 @@ theorem twoColumnOddChain_openUnitSquares_construction
     twoColumnOddChain_pairwiseDisjoint hw0 hs_nonneg hcircle,
     twoColumnOddChain_card r⟩
 
+/--
+Centers for Proposition `prop:five-square-corner-center`: the four rectangle
+corners and the rectangle center.
+-/
+noncomputable def cornerCenterFiveCenter (a b : ℝ) : Fin 5 → Point
+  | 0 => (0, 0)
+  | 1 => (a, 0)
+  | 2 => (0, b)
+  | 3 => (a, b)
+  | 4 => (a / 2, b / 2)
+
+private lemma two_le_div_add_div_of_pos {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    2 ≤ a / b + b / a := by
+  have hab_pos : 0 < a * b := mul_pos ha hb
+  have hsq : 2 * (a * b) ≤ a ^ 2 + b ^ 2 := by
+    nlinarith [sq_nonneg (a - b)]
+  have hmul :
+      2 * (a * b) ≤ (a / b + b / a) * (a * b) := by
+    calc
+      2 * (a * b) ≤ a ^ 2 + b ^ 2 := hsq
+      _ = (a / b + b / a) * (a * b) := by
+        field_simp [ne_of_gt ha, ne_of_gt hb]
+  calc
+    2 = (2 * (a * b)) / (a * b) := by
+      field_simp [ne_of_gt hab_pos]
+    _ ≤ ((a / b + b / a) * (a * b)) / (a * b) :=
+      div_le_div_of_nonneg_right hmul (le_of_lt hab_pos)
+    _ = a / b + b / a := by
+      field_simp [ne_of_gt hab_pos]
+
+theorem cornerCenterFiveCenter_mem_rectangle
+    {a b : ℝ} (ha0 : 0 ≤ a) (hb0 : 0 ≤ b) :
+    ∀ i : Fin 5, cornerCenterFiveCenter a b i ∈ RectangleScore.rectangle a b := by
+  intro i
+  fin_cases i
+  · change (0 : ℝ) ∈ Set.Icc (0 : ℝ) a ∧ (0 : ℝ) ∈ Set.Icc (0 : ℝ) b
+    exact ⟨⟨by norm_num, ha0⟩, ⟨by norm_num, hb0⟩⟩
+  · change a ∈ Set.Icc (0 : ℝ) a ∧ (0 : ℝ) ∈ Set.Icc (0 : ℝ) b
+    exact ⟨⟨ha0, le_rfl⟩, ⟨by norm_num, hb0⟩⟩
+  · change (0 : ℝ) ∈ Set.Icc (0 : ℝ) a ∧ b ∈ Set.Icc (0 : ℝ) b
+    exact ⟨⟨by norm_num, ha0⟩, ⟨hb0, le_rfl⟩⟩
+  · change a ∈ Set.Icc (0 : ℝ) a ∧ b ∈ Set.Icc (0 : ℝ) b
+    exact ⟨⟨ha0, le_rfl⟩, ⟨hb0, le_rfl⟩⟩
+  · change (a / 2) ∈ Set.Icc (0 : ℝ) a ∧ (b / 2) ∈ Set.Icc (0 : ℝ) b
+    exact ⟨⟨by positivity, by nlinarith⟩, ⟨by positivity, by nlinarith⟩⟩
+
+/--
+Formal version of Proposition `prop:five-square-corner-center`.
+
+If `(1 / a)^2 + (1 / b)^2 ≤ 1`, the four corners and center of the `a × b`
+rectangle support five pairwise-disjoint open unit squares in the common
+orientation `(1 / a, sqrt (1 - (1 / a)^2))`.
+-/
+theorem cornerCenterFive_openUnitSquares_construction
+    {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
+    (hab : (1 / a) ^ 2 + (1 / b) ^ 2 ≤ 1) :
+    let c : ℝ := 1 / a
+    let s : ℝ := Real.sqrt (1 - (1 / a) ^ 2)
+    (∀ i : Fin 5,
+      cornerCenterFiveCenter a b i ∈ RectangleScore.rectangle a b) ∧
+    c ^ 2 + s ^ 2 = 1 ∧
+    Pairwise
+      (fun i j : Fin 5 =>
+        Disjoint
+          (openUnitSquare (cornerCenterFiveCenter a b i) c s)
+          (openUnitSquare (cornerCenterFiveCenter a b j) c s)) ∧
+    Fintype.card (Fin 5) = 5 := by
+  intro c s
+  have ha_nonneg : 0 ≤ a := le_of_lt ha
+  have hb_nonneg : 0 ≤ b := le_of_lt hb
+  have hrad : 0 ≤ 1 - (1 / a) ^ 2 := by
+    have hinvb_sq_nonneg : 0 ≤ (1 / b) ^ 2 := sq_nonneg _
+    nlinarith
+  have hs_nonneg : 0 ≤ s := by
+    dsimp [s]
+    positivity
+  have hcircle : c ^ 2 + s ^ 2 = 1 := by
+    dsimp [c, s]
+    rw [Real.sq_sqrt hrad]
+    ring
+  have hinvb_nonneg : 0 ≤ 1 / b := by positivity
+  have hs_ge_invb : 1 / b ≤ s := by
+    apply (sq_le_sq₀ hinvb_nonneg hs_nonneg).mp
+    dsimp [s]
+    rw [Real.sq_sqrt hrad]
+    nlinarith
+  have hbs : 1 ≤ b * s := by
+    rw [div_le_iff₀ hb] at hs_ge_invb
+    nlinarith
+  have ham : 2 ≤ a / b + b / a := two_le_div_add_div_of_pos ha hb
+  have has : a / b ≤ a * s := by
+    calc
+      a / b = a * (1 / b) := by ring
+      _ ≤ a * s := mul_le_mul_of_nonneg_left hs_ge_invb ha_nonneg
+  have hcross : 2 ≤ a * s + b / a := by
+    nlinarith
+  have h01 :
+      Disjoint (openUnitSquare (cornerCenterFiveCenter a b 0) c s)
+        (openUnitSquare (cornerCenterFiveCenter a b 1) c s) := by
+    apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hproj :
+        ((cornerCenterFiveCenter a b 1).1 - (cornerCenterFiveCenter a b 0).1) * c
+          + ((cornerCenterFiveCenter a b 1).2 - (cornerCenterFiveCenter a b 0).2) * s
+          = 1 := by
+      dsimp [cornerCenterFiveCenter, c]
+      field_simp [ne_of_gt ha]
+      ring
+    rw [hproj]
+    norm_num
+  have h02 :
+      Disjoint (openUnitSquare (cornerCenterFiveCenter a b 0) c s)
+        (openUnitSquare (cornerCenterFiveCenter a b 2) c s) := by
+    apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hproj :
+        ((cornerCenterFiveCenter a b 2).1 - (cornerCenterFiveCenter a b 0).1) * c
+          + ((cornerCenterFiveCenter a b 2).2 - (cornerCenterFiveCenter a b 0).2) * s
+          = b * s := by
+      dsimp [cornerCenterFiveCenter]
+      ring
+    rw [hproj]
+    exact le_trans hbs (le_abs_self _)
+  have h03 :
+      Disjoint (openUnitSquare (cornerCenterFiveCenter a b 0) c s)
+        (openUnitSquare (cornerCenterFiveCenter a b 3) c s) := by
+    apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hproj :
+        ((cornerCenterFiveCenter a b 3).1 - (cornerCenterFiveCenter a b 0).1) * c
+          + ((cornerCenterFiveCenter a b 3).2 - (cornerCenterFiveCenter a b 0).2) * s
+          = 1 + b * s := by
+      dsimp [cornerCenterFiveCenter, c]
+      field_simp [ne_of_gt ha]
+      ring
+    rw [hproj]
+    exact le_trans (by linarith : (1 : ℝ) ≤ 1 + b * s) (le_abs_self _)
+  have h04 :
+      Disjoint (openUnitSquare (cornerCenterFiveCenter a b 0) c s)
+        (openUnitSquare (cornerCenterFiveCenter a b 4) c s) := by
+    apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hproj :
+        ((cornerCenterFiveCenter a b 4).1 - (cornerCenterFiveCenter a b 0).1) * c
+          + ((cornerCenterFiveCenter a b 4).2 - (cornerCenterFiveCenter a b 0).2) * s
+          = (1 + b * s) / 2 := by
+      dsimp [cornerCenterFiveCenter, c]
+      field_simp [ne_of_gt ha]
+      ring
+    rw [hproj]
+    exact le_trans (by nlinarith : (1 : ℝ) ≤ (1 + b * s) / 2) (le_abs_self _)
+  have h12 :
+      Disjoint (openUnitSquare (cornerCenterFiveCenter a b 1) c s)
+        (openUnitSquare (cornerCenterFiveCenter a b 2) c s) := by
+    apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+    have hproj :
+        -((cornerCenterFiveCenter a b 2).1 - (cornerCenterFiveCenter a b 1).1) * s
+          + ((cornerCenterFiveCenter a b 2).2 - (cornerCenterFiveCenter a b 1).2) * c
+          = a * s + b / a := by
+      dsimp [cornerCenterFiveCenter, c]
+      ring
+    rw [hproj]
+    exact le_trans (by linarith : (1 : ℝ) ≤ a * s + b / a) (le_abs_self _)
+  have h13 :
+      Disjoint (openUnitSquare (cornerCenterFiveCenter a b 1) c s)
+        (openUnitSquare (cornerCenterFiveCenter a b 3) c s) := by
+    apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hproj :
+        ((cornerCenterFiveCenter a b 3).1 - (cornerCenterFiveCenter a b 1).1) * c
+          + ((cornerCenterFiveCenter a b 3).2 - (cornerCenterFiveCenter a b 1).2) * s
+          = b * s := by
+      dsimp [cornerCenterFiveCenter]
+      ring
+    rw [hproj]
+    exact le_trans hbs (le_abs_self _)
+  have h14 :
+      Disjoint (openUnitSquare (cornerCenterFiveCenter a b 1) c s)
+        (openUnitSquare (cornerCenterFiveCenter a b 4) c s) := by
+    apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+    have hproj :
+        -((cornerCenterFiveCenter a b 4).1 - (cornerCenterFiveCenter a b 1).1) * s
+          + ((cornerCenterFiveCenter a b 4).2 - (cornerCenterFiveCenter a b 1).2) * c
+          = (a * s + b / a) / 2 := by
+      dsimp [cornerCenterFiveCenter, c]
+      ring
+    rw [hproj]
+    exact le_trans (by nlinarith : (1 : ℝ) ≤ (a * s + b / a) / 2) (le_abs_self _)
+  have h23 :
+      Disjoint (openUnitSquare (cornerCenterFiveCenter a b 2) c s)
+        (openUnitSquare (cornerCenterFiveCenter a b 3) c s) := by
+    apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hproj :
+        ((cornerCenterFiveCenter a b 3).1 - (cornerCenterFiveCenter a b 2).1) * c
+          + ((cornerCenterFiveCenter a b 3).2 - (cornerCenterFiveCenter a b 2).2) * s
+          = 1 := by
+      dsimp [cornerCenterFiveCenter, c]
+      field_simp [ne_of_gt ha]
+      ring
+    rw [hproj]
+    norm_num
+  have h24 :
+      Disjoint (openUnitSquare (cornerCenterFiveCenter a b 2) c s)
+        (openUnitSquare (cornerCenterFiveCenter a b 4) c s) := by
+    apply disjoint_openUnitSquare_same_orientation_of_secondCoord_sep
+    have hproj :
+        -((cornerCenterFiveCenter a b 4).1 - (cornerCenterFiveCenter a b 2).1) * s
+          + ((cornerCenterFiveCenter a b 4).2 - (cornerCenterFiveCenter a b 2).2) * c
+          = -((a * s + b / a) / 2) := by
+      dsimp [cornerCenterFiveCenter, c]
+      ring
+    rw [hproj, abs_neg]
+    exact le_trans (by nlinarith : (1 : ℝ) ≤ (a * s + b / a) / 2) (le_abs_self _)
+  have h34 :
+      Disjoint (openUnitSquare (cornerCenterFiveCenter a b 3) c s)
+        (openUnitSquare (cornerCenterFiveCenter a b 4) c s) := by
+    apply disjoint_openUnitSquare_same_orientation_of_firstCoord_sep
+    have hproj :
+        ((cornerCenterFiveCenter a b 4).1 - (cornerCenterFiveCenter a b 3).1) * c
+          + ((cornerCenterFiveCenter a b 4).2 - (cornerCenterFiveCenter a b 3).2) * s
+          = -((1 + b * s) / 2) := by
+      dsimp [cornerCenterFiveCenter, c]
+      field_simp [ne_of_gt ha]
+      ring
+    rw [hproj, abs_neg]
+    exact le_trans (by nlinarith : (1 : ℝ) ≤ (1 + b * s) / 2) (le_abs_self _)
+  have hpair :
+      Pairwise
+        (fun i j : Fin 5 =>
+          Disjoint
+            (openUnitSquare (cornerCenterFiveCenter a b i) c s)
+            (openUnitSquare (cornerCenterFiveCenter a b j) c s)) := by
+    intro i j hij
+    fin_cases i <;> fin_cases j
+    · exact False.elim (hij rfl)
+    · exact h01
+    · exact h02
+    · exact h03
+    · exact h04
+    · exact h01.symm
+    · exact False.elim (hij rfl)
+    · exact h12
+    · exact h13
+    · exact h14
+    · exact h02.symm
+    · exact h12.symm
+    · exact False.elim (hij rfl)
+    · exact h23
+    · exact h24
+    · exact h03.symm
+    · exact h13.symm
+    · exact h23.symm
+    · exact False.elim (hij rfl)
+    · exact h34
+    · exact h04.symm
+    · exact h14.symm
+    · exact h24.symm
+    · exact h34.symm
+    · exact False.elim (hij rfl)
+  exact ⟨cornerCenterFiveCenter_mem_rectangle ha_nonneg hb_nonneg, hcircle, hpair, by simp⟩
+
 end LatticeConstructions
 
 end SquareFacts
