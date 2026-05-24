@@ -996,6 +996,44 @@ def refinement_line_additions(
             return []
         return [str(reason) for reason in reasons]
 
+    if selection == "overlap":
+        prioritized: list[object] = []
+        seen_keys: set[tuple[str, str]] = set()
+
+        def suggestion_key(suggestion: object) -> tuple[str, str] | None:
+            if not isinstance(suggestion, dict):
+                return None
+            axis = suggestion.get("axis")
+            coordinate = suggestion.get("coordinate")
+            if axis not in {"x", "y"} or not isinstance(coordinate, str):
+                return None
+            return str(axis), coordinate
+
+        def collect(reason: str) -> None:
+            for suggestion in suggestions:
+                key = suggestion_key(suggestion)
+                if key is None or key in seen_keys:
+                    continue
+                if reason not in suggestion_reasons(suggestion):
+                    continue
+                prioritized.append(suggestion)
+                seen_keys.add(key)
+
+        collect("square_search_worst_overlap_midpoint")
+        collect("square_search_overlap_midpoint")
+        collect("square_search_center")
+        for suggestion in suggestions:
+            key = suggestion_key(suggestion)
+            if key is None or key in seen_keys:
+                continue
+            prioritized.append(suggestion)
+            seen_keys.add(key)
+        for suggestion in prioritized:
+            add_suggestion(suggestion)
+            if len(extra_x) + len(extra_y) >= limit:
+                break
+        return extra_x, extra_y
+
     if selection == "search":
         search_suggestions: list[object] = []
         other_suggestions: list[object] = []
@@ -1557,13 +1595,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--refinement-line-selection",
-        choices=["score", "balanced", "diverse", "search"],
+        choices=["score", "balanced", "diverse", "search", "overlap"],
         default="score",
         help=(
             "how to choose suggested x/y lines during refinement passes; "
             "score keeps the highest-scoring suggestions, balanced alternates "
             "between x and y suggestions, diverse round-robins by suggestion "
-            "reason, and search prioritizes square-search-derived suggestions"
+            "reason, search prioritizes square-search-derived suggestions, "
+            "and overlap prioritizes square-search overlap midpoints"
         ),
     )
     parser.add_argument(
@@ -1644,9 +1683,10 @@ def main() -> None:
     variants = args.variant or ["exact-lazy"]
     solvers = args.solver or ["glucose3"]
     results: list[dict[str, object]] = []
+    line_refinement_pool_modes = {"balanced", "diverse", "search", "overlap"}
     refinement_suggestion_multiplier = (
         args.balanced_refinement_suggestion_pool_multiplier
-        if args.refinement_line_selection in {"balanced", "diverse", "search"}
+        if args.refinement_line_selection in line_refinement_pool_modes
         else 1
     )
     suggestion_count = (

@@ -3353,6 +3353,7 @@ def add_square_search_refinement_candidates(
         box.square: square
         for box, square in zip(boxes, square_search_result.squares)
     }
+    boxes_by_square = {box.square: box for box in boxes}
 
     for box in boxes:
         square = squares_by_square[box.square]
@@ -3393,15 +3394,16 @@ def add_square_search_refinement_candidates(
     full_x_high = line_fraction(x_lines[-1], denominator)
     full_y_low = line_fraction(y_lines[0], denominator)
     full_y_high = line_fraction(y_lines[-1], denominator)
-    for first_square, second_square in itertools.combinations(squares_by_square, 2):
+
+    def add_overlap_midpoint_candidates(
+        first_square: int,
+        second_square: int,
+        *,
+        score: Fraction,
+        reason: str,
+    ) -> None:
         first = squares_by_square[first_square]
         second = squares_by_square[second_square]
-        margin = square_pair_margin(first, second)
-        if margin >= 0:
-            continue
-        score = Fraction(-margin).limit_denominator(
-            SQUARE_SEARCH_REFINEMENT_DENOMINATOR
-        )
         x_coordinate = square_search_fraction((first[0] + second[0]) / 2)
         if full_x_low < x_coordinate < full_x_high:
             add_refinement_candidate(
@@ -3409,7 +3411,7 @@ def add_square_search_refinement_candidates(
                 axis="x",
                 coordinate=x_coordinate,
                 score=score,
-                reason="square_search_overlap_midpoint",
+                reason=reason,
                 squares=[first_square, second_square],
                 existing_lines=existing_x,
             )
@@ -3420,9 +3422,63 @@ def add_square_search_refinement_candidates(
                 axis="y",
                 coordinate=y_coordinate,
                 score=score,
-                reason="square_search_overlap_midpoint",
+                reason=reason,
                 squares=[first_square, second_square],
                 existing_lines=existing_y,
+            )
+
+    def pair_localization_score(first_square: int, second_square: int) -> Fraction:
+        score = Fraction(0)
+        for square in (first_square, second_square):
+            box = boxes_by_square[square]
+            score += Fraction(
+                x_lines[box.x_high]
+                - x_lines[box.x_low]
+                + y_lines[box.y_high]
+                - y_lines[box.y_low],
+                denominator,
+            )
+        return score
+
+    for first_square, second_square in itertools.combinations(squares_by_square, 2):
+        first = squares_by_square[first_square]
+        second = squares_by_square[second_square]
+        margin = square_pair_margin(first, second)
+        if margin >= 0:
+            continue
+        score = Fraction(-margin).limit_denominator(
+            SQUARE_SEARCH_REFINEMENT_DENOMINATOR
+        )
+        add_overlap_midpoint_candidates(
+            first_square,
+            second_square,
+            score=score,
+            reason="square_search_overlap_midpoint",
+        )
+
+    if (
+        square_search_result.worst_pair is not None
+        and square_search_result.worst_margin is not None
+        and square_search_result.worst_margin < 0
+    ):
+        first_index, second_index = square_search_result.worst_pair
+        if 0 <= first_index < len(boxes) and 0 <= second_index < len(boxes):
+            first_square = boxes[first_index].square
+            second_square = boxes[second_index].square
+            overlap_score = Fraction(
+                -square_search_result.worst_margin
+            ).limit_denominator(
+                SQUARE_SEARCH_REFINEMENT_DENOMINATOR
+            )
+            score = (
+                pair_localization_score(first_square, second_square)
+                + overlap_score
+            )
+            add_overlap_midpoint_candidates(
+                first_square,
+                second_square,
+                score=score,
+                reason="square_search_worst_overlap_midpoint",
             )
 
 
