@@ -7694,6 +7694,41 @@ lemma adjacentRightAbove_unitSeparator_northwest_of_det_lt_one
       exact hnot_southeast ⟨ha0, hb_nonpos⟩
 
 /--
+Disjointness supplies a unit separating direction in the compact right/upper
+branch, and determinant failure forces that supplied direction to point
+northwest.
+-/
+theorem exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC))
+    (hdet : B.1 * C.2 - B.2 * C.1 < 1) :
+    ∃ a b : ℝ,
+      a ^ 2 + b ^ 2 = 1 ∧
+      (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2
+        ≤ a * (C.1 - B.1) + b * (C.2 - B.2) ∧
+      a < 0 ∧ 0 < b := by
+  obtain ⟨a, b, hunit, hsep⟩ :=
+    exists_unitDirection_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare
+      hcircleB hcircleC hBC
+  exact ⟨a, b, hunit, hsep,
+    adjacentRightAbove_unitSeparator_northwest_of_det_lt_one
+      hcB0 hsB0 hcC0 hsC0 hcircleB hcircleC hB_right hC_above
+      hBsmall hCsmall hBCsmall hdot hdet hunit hsep⟩
+
+/--
 In the compact right/upper branch, a natural separating-axis inequality along
 the right square's southeast-pointing displayed normal already forces the
 signed determinant to be at least `1`.

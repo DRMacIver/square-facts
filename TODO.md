@@ -485,13 +485,15 @@ used for the even wide-strip lower thresholds.
   cannot lie in the closed southeast quadrant.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northeast_unitSeparator`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_southwest_unitSeparator`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_northwest_of_det_lt_one`,
   and
-  `SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_northwest_of_det_lt_one`:
+  `SquareFacts.ElementaryObstructions.exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one`:
   further constrain the arbitrary separator in the sign-normalized compact
   right/upper determinant-failure branch.  Northeast and southwest unit
   separators already force the determinant bound, using the total half-width
   lower bound above; combined with the not-southeast lemma, any remaining
-  determinant-failure separator must point northwest.
+  determinant-failure separator must point northwest.  The final theorem packages
+  this directly from disjointness as an existential northwest-separator result.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep`,

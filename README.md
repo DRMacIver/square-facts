@@ -465,6 +465,7 @@ SquareFacts.ElementaryObstructions.exists_unitSeparator_not_southeast_of_adjacen
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northeast_unitSeparator
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_southwest_unitSeparator
 SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_northwest_of_det_lt_one
+SquareFacts.ElementaryObstructions.exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep
@@ -778,10 +779,11 @@ reuse.
    the determinant bound, using the universal `>= 1` lower bound on the sum of
    two projected unit-square half-widths.  Consequently, under determinant
    failure in the sign-normalized right/upper adjacent branch, any supplied unit
-   separator must point northwest.  The finite-axis results use this to discharge
-   the natural subcase where either outside square's southeast-oriented displayed
-   second normal supplies the separator: in that case the determinant is already
-   at least `1`.  The missing direction
+   separator must point northwest; this is also packaged directly from
+   disjointness as an existential northwest-separator theorem.  The finite-axis
+   results use this to discharge the natural subcase where either outside
+   square's southeast-oriented displayed second normal supplies the separator: in
+   that case the determinant is already at least `1`.  The missing direction
    is the remaining finite-axis/contact specialization needed to replace that
    arbitrary separating direction by one of the checked
    relative-projection, support-threshold, or half-width-ordered configurations.
