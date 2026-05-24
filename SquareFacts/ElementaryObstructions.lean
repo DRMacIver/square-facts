@@ -4772,6 +4772,47 @@ lemma axisAlignedCorner_triangleArea_ge_half_of_disjoint_axisAligned
     (axisAlignedCorner_gap_of_disjoint_outside hx hv hB hC hBC)
 
 /--
+Point-level normalized axis-aligned corner branch.
+
+The central square is the axis-aligned open unit square centered at the origin.
+The two outside axis-aligned unit squares are assumed to lie beyond its right
+and upper supporting sides.  Together with their mutual disjointness, the
+all-center-distances-`< sqrt 2` bounds, and the non-obtuse angle at the origin,
+the center triangle has area at least `1 / 2`.
+-/
+lemma axisAlignedCorner_triangleArea_ge_half_of_sideSeparated_axisAligned
+    {B C : Point}
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B 1 0 → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C 1 0 → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hBC : Disjoint (openUnitSquare B 1 0) (openUnitSquare C 1 0)) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hx : 1 ≤ B.1 :=
+    center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
+      (q := B) (c := 1) (s := 0) (by norm_num) hB_right
+  have hv : 1 ≤ C.2 :=
+    center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
+      (q := C) (c := 1) (s := 0) (by norm_num) hC_above
+  have hBcoord : B.1 ^ 2 + B.2 ^ 2 < 2 := by
+    simpa [sqDistance] using hBsmall
+  have hCcoord : C.1 ^ 2 + C.2 ^ 2 < 2 := by
+    simpa [sqDistance] using hCsmall
+  have hdotcoord : 0 ≤ B.1 * C.1 + B.2 * C.2 := by
+    simpa [dotAt] using hdot
+  have hBCcoord :
+      Disjoint (openUnitSquare ((B.1, B.2) : Point) 1 0)
+        (openUnitSquare ((C.1, C.2) : Point) 1 0) := by
+    simpa using hBC
+  simpa using
+    axisAlignedCorner_triangleArea_ge_half_of_disjoint_axisAligned
+      (x := B.1) (y := B.2) (u := C.1) (v := C.2)
+      hx hv hBcoord hCcoord hdotcoord hBCcoord
+
+/--
 Algebraic upper-bound span step from Corollary
 `cor:exact-four-square-sheared-threshold`.
 

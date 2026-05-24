@@ -142,6 +142,11 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half_of_disjoint_axisAligned`:
   bridge actual disjoint axis-aligned outside squares to the coordinate gap and
   normalized center-triangle area bound used by the restored corner proof.
+- `SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half_of_sideSeparated_axisAligned`:
+  packages the normalized corner branch at point level: side-separated
+  axis-aligned outside squares with all relevant center distances `< sqrt 2`
+  and a non-obtuse angle at the central square give center-triangle area at
+  least `1 / 2`.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea`:
   checked reduction of Theorem `thm:three-square-thin` to the quoted
   center-area input.
