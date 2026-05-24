@@ -5225,6 +5225,44 @@ lemma axisAlignedCorner_triangleArea_ge_half
   linarith
 
 /--
+Point-level adjacent-side branch with the remaining coordinate gap explicit.
+
+The central square is normalized to the axis-aligned unit square centered at
+the origin.  The outside squares may be arbitrarily rotated: all that is used
+from their support-side hypotheses is the center-coordinate bound.  The
+unproved geometric reduction still has to supply the final coordinate gap
+`1 ≤ B.1 - C.1 ∨ 1 ≤ C.2 - B.2` from the rotated contact configuration.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_coordinate_gap
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hgap : 1 ≤ B.1 - C.1 ∨ 1 ≤ C.2 - B.2) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hx : 1 ≤ B.1 :=
+    center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
+      (q := B) (c := cB) (s := sB) hcircleB hB_right
+  have hv : 1 ≤ C.2 :=
+    center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_above
+  have hBcoord : B.1 ^ 2 + B.2 ^ 2 < 2 := by
+    simpa [sqDistance] using hBsmall
+  have hCcoord : C.1 ^ 2 + C.2 ^ 2 < 2 := by
+    simpa [sqDistance] using hCsmall
+  have hdotcoord : 0 ≤ B.1 * C.1 + B.2 * C.2 := by
+    simpa [dotAt] using hdot
+  exact axisAlignedCorner_triangleArea_ge_half
+    (x := B.1) (y := B.2) (u := C.1) (v := C.2)
+    hx hv hBcoord hCcoord hdotcoord hgap
+
+/--
 Axis-aligned extremal corner branch for actual axis-aligned outside squares.
 -/
 lemma axisAlignedCorner_triangleArea_ge_half_of_disjoint_axisAligned

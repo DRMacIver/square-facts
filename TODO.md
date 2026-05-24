@@ -30,10 +30,12 @@ at least `1` and one squared side length at least `2` has area at least
 all-squared-side-lengths-`< 2` square-contact branch.  The final
 axis-aligned extremal corner determinant calculation for that branch is checked
 in horizontal- and vertical-gap forms and is packaged as a `triangleArea >= 1/2`
-bound.  For actual axis-aligned outside squares, Lean also checks that their
-disjointness gives the required coordinate gap.  For arbitrarily rotated squares
-already known to lie beyond the right/upper side of an axis-aligned central
-square, Lean checks the corresponding center-coordinate lower bounds.  The
+bound.  For arbitrarily rotated outside squares already known to lie beyond the
+right/upper sides of a normalized central square, Lean checks that these
+coordinate bounds plus the explicit corner coordinate gap
+`1 <= B.1 - C.1 or 1 <= C.2 - B.2` imply the same area bound.  For actual
+axis-aligned outside squares, Lean also checks that their disjointness gives
+this coordinate gap.  The
 opposite-side normalized branch is also checked: actual rotated outside squares
 beyond opposite horizontal or vertical supporting sides have squared center
 distance at least `4`, so they cannot occur in the all-distances-`< 2` branch.
@@ -171,6 +173,10 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half`:
   packages the two axis-aligned corner determinant cases as the corresponding
   normalized center-triangle area lower bound.
+- `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_coordinate_gap`:
+  packages the adjacent right/upper branch for actual rotated outside squares
+  once the remaining contact reduction supplies the coordinate gap
+  `1 <= B.1 - C.1 or 1 <= C.2 - B.2`.
 - `SquareFacts.ElementaryObstructions.axisAligned_openUnitSquare_disjoint_coordinate_sep`,
   `SquareFacts.ElementaryObstructions.axisAlignedCorner_gap_of_disjoint_outside`,
   and
