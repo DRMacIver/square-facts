@@ -177,8 +177,9 @@ On the other hand, Lemma~\ref{lem:triangle-rectangle} gives
   [ABC]\leq \frac{1\cdot s}{2}<\frac12,
 \]
 a contradiction.
-The corresponding Lean theorem checks this contradiction with
-Lemma~\ref{lem:center-area} left as an explicit hypothesis.
+The corresponding Lean theorem checks this contradiction with the normalized
+central-square compact branch left as the explicit remaining center-area
+hypothesis.
 \end{proof}
 
 \begin{corollary}[Unit-width slab bound]\label{cor:unit-width-slab}
@@ -219,8 +220,9 @@ This contradicts \(c<\sqrt2\).  Hence the triangle is non-obtuse, so
 Lemma~\ref{lem:center-area} gives \([ABC]\geq1/2\).  But
 Lemma~\ref{lem:triangle-rectangle} gives \([ABC]\leq ab/2<1/2\), a
 contradiction.
-The corresponding Lean theorem checks this reduction with
-Lemma~\ref{lem:center-area} left as an explicit hypothesis.
+The corresponding Lean theorem checks this reduction with the normalized
+central-square compact branch left as the explicit remaining center-area
+hypothesis.
 \end{proof}
 
 \begin{theorem}[Diagonal-sensitive three-square area obstruction]
@@ -841,8 +843,9 @@ On the other hand, Lemma~\ref{lem:triangle-rectangle} bounds the same area by
   \frac{wh}{2}<\frac12,
 \]
 a contradiction.  This proves the upper bound.
-The corresponding Lean theorem checks this upper-bound reduction with
-Lemma~\ref{lem:center-area} left as an explicit hypothesis.
+The corresponding Lean theorem checks this upper-bound reduction with the
+normalized central-square compact branch left as the explicit remaining
+center-area hypothesis.
 
 For the final assertion, Proposition~\ref{prop:two-column-odd-chain} with
 \(r=1\) gives three squares whenever \(h\geq1/w\).

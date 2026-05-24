@@ -33,10 +33,11 @@ Corollary `cor:exact-wide-sheared-strip-bands`.
 
 For a Nat-indexed ordered list of the first `2 * r + 1` centers, the
 consecutive-triple gap estimate gives the paired lower bounds used by the
-abstract odd-gap summation contradiction.
+abstract odd-gap summation contradiction.  The exposed geometric input is the
+normalized central-square compact branch of the center-area lemma.
 -/
 theorem no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
-    (hcompact : ElementaryObstructions.CenterAreaCompactBranch)
+    (haxis : ElementaryObstructions.AxisAlignedCentralCompactBranch)
     (r : ℕ) {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
     (hh : h < (r : ℝ) / w)
     {P : ℕ → Point} {c s : ℕ → ℝ}
@@ -68,8 +69,8 @@ theorem no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
   have hpair : ∀ i < r, 1 / w ≤ g (2 * i) + g (2 * i + 1) := by
     intro i hi
     simpa [g, Nat.add_assoc] using
-      ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_centerArea
-        hcompact hw hw1
+      ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_axisAlignedCentral
+        haxis hw hw1
         (hP (2 * i) (by omega))
         (hP (2 * i + 1) (by omega))
         (hP (2 * i + 2) (by omega))
@@ -90,10 +91,11 @@ Corollary `cor:exact-wide-sheared-strip-bands`.
 
 For a Nat-indexed ordered list of the first `2 * r + 2` centers, the first
 `2 * r` gaps are handled by consecutive triples and the last gap by the
-adjacent-pair lower bound.
+adjacent-pair lower bound.  The exposed geometric input is the normalized
+central-square compact branch of the center-area lemma.
 -/
 theorem no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
-    (hcompact : ElementaryObstructions.CenterAreaCompactBranch)
+    (haxis : ElementaryObstructions.AxisAlignedCentralCompactBranch)
     (r : ℕ) {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
     (hh : h < (r : ℝ) / w + Real.sqrt (1 - w ^ 2))
     {P : ℕ → Point} {c s : ℕ → ℝ}
@@ -139,8 +141,8 @@ theorem no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
   have hpair : ∀ i < r, 1 / w ≤ g (2 * i) + g (2 * i + 1) := by
     intro i hi
     simpa [g, Nat.add_assoc] using
-      ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_centerArea
-        hcompact hw hw1
+      ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_axisAlignedCentral
+        haxis hw hw1
         (hP (2 * i) (by omega))
         (hP (2 * i + 1) (by omega))
         (hP (2 * i + 2) (by omega))
@@ -161,10 +163,11 @@ Corollary `cor:exact-wide-sheared-strip-bands`.
 
 The geometric consecutive-triple estimate supplies the two paired gap lower
 bounds, and the algebraic odd-gap summation lemma turns those into the
-threshold contradiction `h < 2 / w`.
+threshold contradiction `h < 2 / w`.  The exposed geometric input is the
+normalized central-square compact branch of the center-area lemma.
 -/
 theorem no_five_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
-    (hcompact : ElementaryObstructions.CenterAreaCompactBranch)
+    (haxis : ElementaryObstructions.AxisAlignedCentralCompactBranch)
     {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
     (hh : h < (2 : ℝ) / w)
     {P₀ P₁ P₂ P₃ P₄ : Point} {c₀ s₀ c₁ s₁ c₂ s₂ c₃ s₃ c₄ s₄ : ℝ}
@@ -210,13 +213,13 @@ theorem no_five_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
     interval_cases i
     · dsimp [g]
       exact
-        ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_centerArea
-          hcompact hw hw1 hP₀ hP₁ hP₂ h01_order h12_order
+        ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_axisAlignedCentral
+          haxis hw hw1 hP₀ hP₁ hP₂ h01_order h12_order
           hcircle₀ hcircle₁ hcircle₂ h01 h02 h12
     · dsimp [g]
       exact
-        ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_centerArea
-          hcompact hw hw1 hP₂ hP₃ hP₄ h23_order h34_order
+        ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_axisAlignedCentral
+          haxis hw hw1 hP₂ hP₃ hP₄ h23_order h34_order
           hcircle₂ hcircle₃ hcircle₄ h23 h24 h34
   exact
     LatticeConstructions.wideStripOddGapThresholdContradiction
@@ -230,10 +233,11 @@ Corollary `cor:exact-wide-sheared-strip-bands`.
 This is the fixed even-cardinality companion to
 `no_five_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`: two
 consecutive triples give the paired lower bounds, and the final adjacent pair
-contributes the `sqrt (1 - w ^ 2)` gap.
+contributes the `sqrt (1 - w ^ 2)` gap.  The exposed geometric input is the
+normalized central-square compact branch of the center-area lemma.
 -/
 theorem no_six_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
-    (hcompact : ElementaryObstructions.CenterAreaCompactBranch)
+    (haxis : ElementaryObstructions.AxisAlignedCentralCompactBranch)
     {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
     (hh : h < (2 : ℝ) / w + Real.sqrt (1 - w ^ 2))
     {P₀ P₁ P₂ P₃ P₄ P₅ : Point}
@@ -290,13 +294,13 @@ theorem no_six_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
     interval_cases i
     · dsimp [g]
       exact
-        ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_centerArea
-          hcompact hw hw1 hP₀ hP₁ hP₂ h01_order h12_order
+        ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_axisAlignedCentral
+          haxis hw hw1 hP₀ hP₁ hP₂ h01_order h12_order
           hcircle₀ hcircle₁ hcircle₂ h01 h02 h12
     · dsimp [g]
       exact
-        ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_centerArea
-          hcompact hw hw1 hP₂ hP₃ hP₄ h23_order h34_order
+        ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_axisAlignedCentral
+          haxis hw hw1 hP₂ hP₃ hP₄ h23_order h34_order
           hcircle₂ hcircle₃ hcircle₄ h23 h24 h34
   exact
     LatticeConstructions.wideStripEvenGapThresholdContradiction

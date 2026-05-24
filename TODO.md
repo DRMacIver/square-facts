@@ -79,7 +79,8 @@ offset chord lemmas are now packaged, with the offset statement strict at
 `|x| < 1/2` to match the open-square model.  Lean also checks Lemma
 `lem:wide-strip-obtuse-triple` in coordinate form and the upper-bound reduction
 in Theorem `thm:wide-three-square-sheared-threshold`, again with
-`lem:center-area` represented as an explicit hypothesis.  The `r = 1`
+the normalized central-square compact branch represented as the explicit
+remaining center-area hypothesis.  The `r = 1`
 two-column construction used for the construction half of that theorem is
 checked as an explicit three-square configuration.  Lean also checks the
 ordered-rectangle offset chord contradiction, the conditional ordered-center
@@ -160,10 +161,13 @@ used for the even wide-strip lower thresholds.
   center-area lemma is now checked equivalent to this compact branch, because
   the large-distance branch is already formalized.
 - `SquareFacts.ElementaryObstructions.AxisAlignedCentralCompactBranch` and
-  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_axisAlignedCentralCompactBranch`:
+  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_axisAlignedCentralCompactBranch`,
+  together with
+  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_axisAlignedCentralCompactBranch`:
   reduce the remaining compact branch to the normalized case where the central
   square is the axis-aligned unit square at the origin, while the two outside
-  squares still have arbitrary orientations.
+  squares still have arbitrary orientations, then recover the full quoted
+  center-area lemma from that normalized branch.
 - `SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned`
   and
   `SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned`,
@@ -347,12 +351,22 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_centerArea`:
   checked reduction of Theorem `thm:three-square-thin` to the compact
   center-area branch.
+- `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_one_by_s_of_axisAlignedCentral`:
+  checked reduction of Theorem `thm:three-square-thin` to the normalized
+  central-square compact branch.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diameter_of_centerArea`:
   checked reduction of Theorem `thm:area-diameter-three-square` to the compact
   center-area branch.
+- `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diameter_of_axisAlignedCentral`:
+  checked reduction of Theorem `thm:area-diameter-three-square` to the
+  normalized central-square compact branch.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea`:
   checked squared-coordinate reduction of Theorem
   `thm:three-square-area-diagonal` to the compact center-area branch.
+- `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_axisAlignedCentral`:
+  checked squared-coordinate reduction of Theorem
+  `thm:three-square-area-diagonal` to the normalized central-square compact
+  branch.
 - `SquareFacts.ElementaryObstructions.shortOffsetSquareChord_algebra` and
   `SquareFacts.ElementaryObstructions.offsetSquareChord_algebra`: checked
   scalar inequalities used in Lemmas `lem:short-offset-square-chord` and
@@ -563,11 +577,18 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_wide_strip_of_centerArea`:
   checked upper-bound reduction of Theorem
   `thm:wide-three-square-sheared-threshold` to the compact center-area branch.
+- `SquareFacts.ElementaryObstructions.no_three_openUnitSquare_centers_in_wide_strip_of_axisAlignedCentral`:
+  checked upper-bound reduction of Theorem
+  `thm:wide-three-square-sheared-threshold` to the normalized central-square
+  compact branch.
 - `SquareFacts.ElementaryObstructions.wideStrip_three_verticalSpan_lower_of_centerArea`:
   checked the span form used in the four-square threshold proof: in the
   wide-strip regime, three disjoint centers with horizontal span at most `w`
   have vertical span at least `1 / w`, conditional on the compact center-area
   branch.
+- `SquareFacts.ElementaryObstructions.wideStrip_three_verticalSpan_lower_of_axisAlignedCentral`:
+  checked the same span form conditional on the normalized central-square
+  compact branch.
 - `SquareFacts.ElementaryObstructions.wideStrip_ordered_pair_gap_lower`:
   checked the adjacent-gap estimate in the exact wide-strip upper proof:
   ordered disjoint centers in a width-`w` strip are separated vertically by at
@@ -576,20 +597,28 @@ used for the even wide-strip lower thresholds.
   checked the consecutive-triple estimate in the exact wide-strip upper proof:
   in the wide-strip regime, the sum of two adjacent ordered gaps is at least
   `1 / w`, conditional on the compact center-area branch.
+- `SquareFacts.ElementaryObstructions.wideStrip_ordered_triple_gap_sum_lower_of_axisAlignedCentral`:
+  checked the same consecutive-triple estimate conditional on the normalized
+  central-square compact branch.
 - `SquareFacts.ElementaryObstructions.no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`:
   checked the ordered-center upper-bound reduction for
   Corollary `cor:exact-four-square-sheared-threshold`, conditional on the
   compact center-area branch.
+- `SquareFacts.ElementaryObstructions.no_four_ordered_openUnitSquare_centers_in_wide_strip_of_axisAlignedCentral`:
+  checked the same ordered-center upper-bound reduction conditional on the
+  normalized central-square compact branch.
 - `SquareFacts.WideStrip.no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`
   and `SquareFacts.WideStrip.no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`:
   checked Nat-indexed odd/even ordered-center bridge cases for
   Corollary `cor:exact-wide-sheared-strip-bands`, combining consecutive-triple
   and adjacent-pair gap estimates with the abstract paired-gap contradiction
-  lemmas.
+  lemmas.  These bridges now expose the normalized central-square compact
+  branch as their remaining geometric input.
 - `SquareFacts.WideStrip.no_five_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`
   and `SquareFacts.WideStrip.no_six_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea`:
   checked fixed five- and six-center specializations of the same ordered
-  bridge pattern.
+  bridge pattern, again with the normalized central-square compact branch as
+  the remaining geometric input.
 - `SquareFacts.ElementaryObstructions.wideStrip_three_openUnitSquares_construction`:
   checked the explicit `r = 1` case of Proposition
   `prop:two-column-odd-chain`, giving the construction half of Theorem

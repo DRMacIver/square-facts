@@ -6739,7 +6739,10 @@ theorem fourSquareShearedUpperSpanLower
 The full center-area statement from `doc/chapters/nmax_two_obstructions.tex`,
 expressed against the coordinate notions in this file.
 
-Current conditional reductions below take `CenterAreaCompactBranch` instead;
+The first conditional reductions below take `CenterAreaCompactBranch`;
+later normalized-input wrappers use `AxisAlignedCentralCompactBranch`, which is
+reduced to this compact branch by
+`centerAreaCompactBranch_of_axisAlignedCentralCompactBranch`.  In either case,
 `centerAreaLemma_of_compactBranch` reconstructs this full statement using the
 already checked metric branch.
 -/
@@ -8443,6 +8446,177 @@ theorem centerAreaCompactBranch_of_axisAlignedCentralCompactBranch
           (translateFromCenter A C) := by
     simpa [B₀, C₀, hA0] using harea₀
   simpa [triangleArea_translateFromCenter] using harea_trans
+
+/--
+The full center-area lemma follows from the normalized central-square compact
+branch, via the checked metric branch and the normalization reduction above.
+-/
+theorem centerAreaLemma_of_axisAlignedCentralCompactBranch
+    (haxis : AxisAlignedCentralCompactBranch) : CenterAreaLemma :=
+  centerAreaLemma_of_compactBranch
+    (centerAreaCompactBranch_of_axisAlignedCentralCompactBranch haxis)
+
+/--
+Normalized-input reduction behind Theorem `thm:three-square-thin`.
+-/
+theorem no_three_openUnitSquare_centers_in_one_by_s_of_axisAlignedCentral
+    (haxis : AxisAlignedCentralCompactBranch)
+    {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s < 1)
+    {A B C : Point} {cA sA cB sB cC sC : ℝ}
+    (hA : A ∈ RectangleScore.rectangle 1 s)
+    (hB : B ∈ RectangleScore.rectangle 1 s)
+    (hC : C ∈ RectangleScore.rectangle 1 s)
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    False :=
+  no_three_openUnitSquare_centers_in_one_by_s_of_centerArea
+    (centerAreaCompactBranch_of_axisAlignedCentralCompactBranch haxis)
+    hs0 hs1 hA hB hC hcircleA hcircleB hcircleC hAB hAC hBC
+
+/--
+Normalized-input reduction behind Theorem `thm:area-diameter-three-square`.
+-/
+theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diameter_of_axisAlignedCentral
+    (haxis : AxisAlignedCentralCompactBranch)
+    {a b : ℝ} (ha0 : 0 ≤ a) (hb0 : 0 ≤ b)
+    (harea : a * b < 1) (hdiag : a ^ 2 + b ^ 2 < 2)
+    {A B C : Point} {cA sA cB sB cC sC : ℝ}
+    (hA : A ∈ RectangleScore.rectangle a b)
+    (hB : B ∈ RectangleScore.rectangle a b)
+    (hC : C ∈ RectangleScore.rectangle a b)
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    False :=
+  no_three_openUnitSquare_centers_in_rectangle_of_area_diameter_of_centerArea
+    (centerAreaCompactBranch_of_axisAlignedCentralCompactBranch haxis)
+    ha0 hb0 harea hdiag hA hB hC hcircleA hcircleB hcircleC hAB hAC hBC
+
+/--
+Normalized-input squared-coordinate reduction behind
+Theorem `thm:three-square-area-diagonal`.
+-/
+theorem no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_axisAlignedCentral
+    (haxis : AxisAlignedCentralCompactBranch)
+    {a b : ℝ} (ha0 : 0 ≤ a) (hb0 : 0 ≤ b)
+    (hdiag : a ^ 2 + b ^ 2 < 4)
+    (harea_diag : 4 * (a * b) ^ 2 < (a ^ 2 + b ^ 2) * (4 - (a ^ 2 + b ^ 2)))
+    {A B C : Point} {cA sA cB sB cC sC : ℝ}
+    (hA : A ∈ RectangleScore.rectangle a b)
+    (hB : B ∈ RectangleScore.rectangle a b)
+    (hC : C ∈ RectangleScore.rectangle a b)
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    False :=
+  no_three_openUnitSquare_centers_in_rectangle_of_area_diagonal_of_centerArea
+    (centerAreaCompactBranch_of_axisAlignedCentralCompactBranch haxis)
+    ha0 hb0 hdiag harea_diag hA hB hC hcircleA hcircleB hcircleC hAB hAC hBC
+
+/--
+Normalized-input reduction behind Theorem
+`thm:wide-three-square-sheared-threshold`.
+-/
+theorem no_three_openUnitSquare_centers_in_wide_strip_of_axisAlignedCentral
+    (haxis : AxisAlignedCentralCompactBranch)
+    {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1) (hh0 : 0 ≤ h)
+    (hh : h < 1 / w)
+    {A B C : Point} {cA sA cB sB cC sC : ℝ}
+    (hA : A ∈ RectangleScore.rectangle w h)
+    (hB : B ∈ RectangleScore.rectangle w h)
+    (hC : C ∈ RectangleScore.rectangle w h)
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    False :=
+  no_three_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (centerAreaCompactBranch_of_axisAlignedCentralCompactBranch haxis)
+    hw hw1 hh0 hh hA hB hC hcircleA hcircleB hcircleC hAB hAC hBC
+
+/--
+Normalized-input span form of Theorem
+`thm:wide-three-square-sheared-threshold`.
+-/
+theorem wideStrip_three_verticalSpan_lower_of_axisAlignedCentral
+    (haxis : AxisAlignedCentralCompactBranch)
+    {w : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    {A B C : Point} {cA sA cB sB cC sC : ℝ}
+    (hhorizontal : horizontalSpan3 A B C ≤ w)
+    (hcircleA : cA ^ 2 + sA ^ 2 = 1)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hAB : Disjoint (openUnitSquare A cA sA) (openUnitSquare B cB sB))
+    (hAC : Disjoint (openUnitSquare A cA sA) (openUnitSquare C cC sC))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    1 / w ≤ verticalSpan3 A B C :=
+  wideStrip_three_verticalSpan_lower_of_centerArea
+    (centerAreaCompactBranch_of_axisAlignedCentralCompactBranch haxis)
+    hw hw1 hhorizontal hcircleA hcircleB hcircleC hAB hAC hBC
+
+/--
+Normalized-input consecutive-triple gap estimate used in the wide-strip upper
+bound.
+-/
+theorem wideStrip_ordered_triple_gap_sum_lower_of_axisAlignedCentral
+    (haxis : AxisAlignedCentralCompactBranch)
+    {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    {P₀ P₁ P₂ : Point} {c₀ s₀ c₁ s₁ c₂ s₂ : ℝ}
+    (hP₀ : P₀ ∈ RectangleScore.rectangle w h)
+    (hP₁ : P₁ ∈ RectangleScore.rectangle w h)
+    (hP₂ : P₂ ∈ RectangleScore.rectangle w h)
+    (h01_order : P₀.2 ≤ P₁.2) (h12_order : P₁.2 ≤ P₂.2)
+    (hcircle₀ : c₀ ^ 2 + s₀ ^ 2 = 1)
+    (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+    (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+    (h01 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₁ c₁ s₁))
+    (h02 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₂ c₂ s₂))
+    (h12 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₂ c₂ s₂)) :
+    1 / w ≤ (P₁.2 - P₀.2) + (P₂.2 - P₁.2) :=
+  wideStrip_ordered_triple_gap_sum_lower_of_centerArea
+    (centerAreaCompactBranch_of_axisAlignedCentralCompactBranch haxis)
+    hw hw1 hP₀ hP₁ hP₂ h01_order h12_order hcircle₀ hcircle₁ hcircle₂ h01 h02 h12
+
+/--
+Normalized-input ordered-center upper-bound reduction for
+Corollary `cor:exact-four-square-sheared-threshold`.
+-/
+theorem no_four_ordered_openUnitSquare_centers_in_wide_strip_of_axisAlignedCentral
+    (haxis : AxisAlignedCentralCompactBranch)
+    {w h : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) (hw1 : w < 1)
+    (hh : h < 1 / w + Real.sqrt (1 - w ^ 2))
+    {P₀ P₁ P₂ P₃ : Point} {c₀ s₀ c₁ s₁ c₂ s₂ c₃ s₃ : ℝ}
+    (hP₀ : P₀ ∈ RectangleScore.rectangle w h)
+    (hP₁ : P₁ ∈ RectangleScore.rectangle w h)
+    (hP₂ : P₂ ∈ RectangleScore.rectangle w h)
+    (hP₃ : P₃ ∈ RectangleScore.rectangle w h)
+    (hcircle₀ : c₀ ^ 2 + s₀ ^ 2 = 1)
+    (hcircle₁ : c₁ ^ 2 + s₁ ^ 2 = 1)
+    (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
+    (hcircle₃ : c₃ ^ 2 + s₃ ^ 2 = 1)
+    (h01_order : P₀.2 ≤ P₁.2) (h12_order : P₁.2 ≤ P₂.2)
+    (h23_order : P₂.2 ≤ P₃.2)
+    (h01 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₁ c₁ s₁))
+    (h02 : Disjoint (openUnitSquare P₀ c₀ s₀) (openUnitSquare P₂ c₂ s₂))
+    (h12 : Disjoint (openUnitSquare P₁ c₁ s₁) (openUnitSquare P₂ c₂ s₂))
+    (h23 : Disjoint (openUnitSquare P₂ c₂ s₂) (openUnitSquare P₃ c₃ s₃)) :
+    False :=
+  no_four_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
+    (centerAreaCompactBranch_of_axisAlignedCentralCompactBranch haxis)
+    hw hw1 hh hP₀ hP₁ hP₂ hP₃ hcircle₀ hcircle₁ hcircle₂ hcircle₃
+    h01_order h12_order h23_order h01 h02 h12 h23
 
 /--
 Concrete guardrail for the adjacent-side center-area reduction.
