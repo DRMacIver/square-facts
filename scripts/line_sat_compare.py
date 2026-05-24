@@ -51,6 +51,20 @@ DISPLAY_COLUMNS = (
     "error",
 )
 
+SUMMARY_COLUMNS = (
+    "group",
+    "cases",
+    "rows",
+    "best_cases",
+    "statuses",
+    "avg_iterations",
+    "avg_elapsed_seconds",
+    "avg_variables",
+    "avg_x_lines",
+    "avg_y_lines",
+    "avg_square_search_max_overlap",
+)
+
 
 def discover_summary_paths(inputs: Sequence[Path]) -> list[Path]:
     paths: list[Path] = []
@@ -108,6 +122,16 @@ def float_value(row: dict[str, str], column: str, default: float = 0.0) -> float
         return float(value)
     except ValueError:
         return default
+
+
+def optional_float_value(row: dict[str, str], column: str) -> float | None:
+    value = row.get(column, "")
+    if value == "":
+        return None
+    try:
+        return float(value)
+    except ValueError:
+        return None
 
 
 def case_key(row: dict[str, str]) -> tuple[str, str, str]:
@@ -208,6 +232,12 @@ def display_value(row: dict[str, str], column: str) -> str:
     return value
 
 
+def format_float(value: float | None) -> str:
+    if value is None:
+        return ""
+    return f"{value:.6g}"
+
+
 def markdown_table(rows: Sequence[dict[str, str]], columns: Sequence[str]) -> str:
     if not rows:
         return "(no rows)"
@@ -231,6 +261,99 @@ def markdown_table(rows: Sequence[dict[str, str]], columns: Sequence[str]) -> st
             + " |"
         )
     return "\n".join(lines)
+
+
+def average(rows: Sequence[dict[str, str]], column: str) -> float | None:
+    values = [
+        value
+        for row in rows
+        if (value := optional_float_value(row, column)) is not None
+    ]
+    if not values:
+        return None
+    return sum(values) / len(values)
+
+
+def summary_group_key(
+    row: dict[str, str],
+    group_columns: Sequence[str],
+) -> tuple[str, ...]:
+    values: list[str] = []
+    for column in group_columns:
+        if column == "source":
+            values.append(row.get("_source", ""))
+        else:
+            values.append(row.get(column, ""))
+    return tuple(values)
+
+
+def summary_group_label(
+    key: tuple[str, ...],
+    group_columns: Sequence[str],
+) -> str:
+    return ", ".join(
+        f"{column}={value or '-'}" for column, value in zip(group_columns, key)
+    )
+
+
+def policy_summary_rows(
+    rows: Sequence[dict[str, str]],
+    *,
+    group_columns: Sequence[str],
+    mode: str,
+) -> list[dict[str, str]]:
+    grouped: dict[tuple[str, ...], list[dict[str, str]]] = defaultdict(list)
+    best_keys_by_case: dict[NormalizedCase, tuple[object, ...]] = {}
+    for row in rows:
+        grouped[summary_group_key(row, group_columns)].append(row)
+        case = normalized_case_key(row)
+        current_key = sort_key(row, mode)
+        best_key = best_keys_by_case.get(case)
+        if best_key is None or current_key < best_key:
+            best_keys_by_case[case] = current_key
+
+    best_cases_by_group: dict[tuple[str, ...], set[NormalizedCase]] = defaultdict(set)
+    for row in rows:
+        case = normalized_case_key(row)
+        if sort_key(row, mode) == best_keys_by_case[case]:
+            best_cases_by_group[summary_group_key(row, group_columns)].add(case)
+
+    summary: list[dict[str, str]] = []
+    for key, group_rows in grouped.items():
+        status_counts = Counter(row.get("status", "") or "(blank)" for row in group_rows)
+        cases = {normalized_case_key(row) for row in group_rows}
+        summary.append(
+            {
+                "group": summary_group_label(key, group_columns),
+                "cases": str(len(cases)),
+                "rows": str(len(group_rows)),
+                "best_cases": str(len(best_cases_by_group[key])),
+                "statuses": ",".join(
+                    f"{status}:{count}"
+                    for status, count in sorted(status_counts.items())
+                ),
+                "avg_iterations": format_float(average(group_rows, "iterations")),
+                "avg_elapsed_seconds": format_float(
+                    average(group_rows, "elapsed_seconds")
+                ),
+                "avg_variables": format_float(average(group_rows, "variables")),
+                "avg_x_lines": format_float(average(group_rows, "x_lines")),
+                "avg_y_lines": format_float(average(group_rows, "y_lines")),
+                "avg_square_search_max_overlap": format_float(
+                    average(group_rows, "square_search_max_overlap")
+                ),
+            }
+        )
+    return sorted(
+        summary,
+        key=lambda row: (
+            -int_value(row, "best_cases"),
+            -int_value(row, "cases"),
+            float_value(row, "avg_iterations"),
+            float_value(row, "avg_variables"),
+            row["group"],
+        ),
+    )
 
 
 def parse_case(text: str) -> NormalizedCase:
@@ -293,6 +416,30 @@ def build_parser() -> argparse.ArgumentParser:
         default=",".join(DISPLAY_COLUMNS),
         help="comma-separated output columns; use source for the CSV parent directory",
     )
+    parser.add_argument(
+        "--policy-summary",
+        action="store_true",
+        help=(
+            "also print an aggregate leaderboard grouped by variant, solver, "
+            "and refinement policy"
+        ),
+    )
+    parser.add_argument(
+        "--summary-by",
+        default="variant,solver,refinement_line_selection",
+        help="comma-separated columns used by --policy-summary grouping",
+    )
+    parser.add_argument(
+        "--summary-top",
+        type=int,
+        default=0,
+        help="maximum policy-summary rows to show; zero means all",
+    )
+    parser.add_argument(
+        "--summary-columns",
+        default=",".join(SUMMARY_COLUMNS),
+        help="comma-separated columns shown by --policy-summary",
+    )
     return parser
 
 
@@ -300,6 +447,8 @@ def main() -> None:
     args = build_parser().parse_args()
     if args.top <= 0:
         raise SystemExit("--top must be positive")
+    if args.summary_top < 0:
+        raise SystemExit("--summary-top must be nonnegative")
     paths = discover_summary_paths(args.inputs)
     if not paths:
         raise SystemExit("no summary.csv files found")
@@ -314,6 +463,18 @@ def main() -> None:
     columns = [column.strip() for column in args.columns.split(",") if column.strip()]
     if not columns:
         raise SystemExit("--columns must include at least one column")
+    summary_group_columns = [
+        column.strip() for column in args.summary_by.split(",") if column.strip()
+    ]
+    if args.policy_summary and not summary_group_columns:
+        raise SystemExit("--summary-by must include at least one column")
+    summary_columns = [
+        column.strip()
+        for column in args.summary_columns.split(",")
+        if column.strip()
+    ]
+    if args.policy_summary and not summary_columns:
+        raise SystemExit("--summary-columns must include at least one column")
 
     print(f"loaded {len(rows)} rows from {len(paths)} summary files")
     status_counts = Counter(row.get("status", "") or "(blank)" for row in rows)
@@ -321,6 +482,18 @@ def main() -> None:
         f"{status}={count}" for status, count in sorted(status_counts.items())
     )
     print("statuses: " + (status_summary or "(none)"))
+
+    if args.policy_summary:
+        summary = policy_summary_rows(
+            rows,
+            group_columns=summary_group_columns,
+            mode=args.sort,
+        )
+        if args.summary_top:
+            summary = summary[: args.summary_top]
+        print()
+        print("policy summary")
+        print(markdown_table(summary, summary_columns))
 
     grouped: dict[tuple[str, str, str], list[dict[str, str]]] = defaultdict(list)
     for row in rows:
