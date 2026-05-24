@@ -111,9 +111,8 @@ threshold: if either outside square's southeast-oriented displayed second
 normal separates the two outside squares in the compact right/upper branch,
 then the determinant is already at least `1`, so the center-area bound follows
 for that signed subcase.  The right/upper representative also has both signs
-of the right square's displayed first-normal finite-axis threshold checked: the
-positive sign is the northeast unit-separator case, and the negative sign is
-the southwest unit-separator case.
+of each outside square's displayed first-normal finite-axis threshold checked:
+each sign is just one of the northeast or southwest unit-separator cases.
 The remaining work is therefore the finite-axis/contact specialization replacing
 that arbitrary scalar separator by one of the square axes, or another
 sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
@@ -599,11 +598,15 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeFirstSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeFirstSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_relativeFirstSep`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegFirstSep`,
   and
-  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegFirstSep`:
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_upperOrientation_relativeNegFirstSep`:
   specialize the northeast and southwest unit-separator determinant theorems to
-  the natural finite-axis thresholds given by the right outside square's
-  displayed first normal in the compact right/upper branch.  Both signs of that
+  the natural finite-axis thresholds given by either outside square's displayed
+  first normal in the compact right/upper branch.  Both signs of either
   first-normal threshold now give the signed determinant bound, and hence the
   center-triangle area lower bound, without an additional half-width ordering
   hypothesis.
