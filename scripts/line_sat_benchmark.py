@@ -103,6 +103,18 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--max-rectangle-checks",
         "250",
     ),
+    "promoted-kmtotalizer-ordered-pairwise-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "ordered",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+    ),
     "projection-promoted-kmtotalizer-rect250-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -210,9 +222,31 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--max-rectangle-checks",
         "250",
     ),
+    "current-ordered-pairwise-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "ordered",
+        "--rectangle-cut-mode",
+        "current",
+        "--max-rectangle-checks",
+        "250",
+    ),
     "exact8-rect250-lazy": (
         "--pairwise-mode",
         "lazy",
+        "--rectangle-cut-mode",
+        "exact",
+        "--max-exact-rectangle-clauses-per-rule",
+        "8",
+        "--max-rectangle-checks",
+        "250",
+    ),
+    "exact8-ordered-pairwise-rect250-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "ordered",
         "--rectangle-cut-mode",
         "exact",
         "--max-exact-rectangle-clauses-per-rule",
@@ -1023,6 +1057,9 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
     total_rectangle_checks = int(result.get("total_rectangle_checks", 0) or 0)
     lazy_rectangle_cuts = int(result.get("lazy_rectangle_cuts", 0) or 0)
     lazy_pairwise_cuts = int(result.get("lazy_pairwise_cuts", 0) or 0)
+    lazy_pairwise_cut_literals = int(
+        result.get("lazy_pairwise_cut_literals", 0) or 0
+    )
     lazy_triple_area_cuts = int(result.get("lazy_triple_area_cuts", 0) or 0)
     lazy_distance_squeeze_cuts = int(
         result.get("lazy_distance_squeeze_cuts", 0) or 0
@@ -1218,6 +1255,12 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "initial_clauses": result.get("initial_clauses", ""),
         "pairwise_clauses": result.get("pairwise_clauses", ""),
         "lazy_pairwise_cuts": result.get("lazy_pairwise_cuts", ""),
+        "lazy_pairwise_cut_literals": result.get("lazy_pairwise_cut_literals", ""),
+        "lazy_pairwise_literals_per_cut": (
+            f"{lazy_pairwise_cut_literals / lazy_pairwise_cuts:.6f}"
+            if lazy_pairwise_cuts
+            else ""
+        ),
         "lazy_pairwise_cuts_per_iteration": per_iteration(lazy_pairwise_cuts),
         "total_pairwise_violations": result.get("total_pairwise_violations", ""),
         "triple_area_cuts_added": result.get("lazy_triple_area_cuts", ""),
