@@ -182,6 +182,11 @@ and full two-column odd-chain construction are also checked.
   `cor:rational-offset-layered-rows`, with row profile `(2, 3, 3, 2)`,
   direction `(3, 1) / sqrt(10)`, offsets `(0, -2/3, -1/3, 0)`, translated
   bounding rectangle `6/sqrt(10) x sqrt(10)`, and cardinality `10`.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsFiveTwoTen_openUnitSquares_construction`:
+  checked the eighth displayed example of Corollary
+  `cor:rational-offset-layered-rows`, with row profile `(2, 3, 3, 2)`,
+  direction `(5, 2) / sqrt(29)`, offsets `(0, -3/5, -1/5, 1/5)`, translated
+  bounding rectangle `10/sqrt(29) x 87/(5*sqrt(29))`, and cardinality `10`.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
@@ -214,7 +219,7 @@ and full two-column odd-chain construction are also checked.
    certificate, the seven-square layered-row corollary, small `45`-degree
    layered-square table, rectangular sheared grid, and general two-column
    odd-chain construction are now checked.  The remaining rational-offset
-   layered-row examples beyond the first seven and the general parameterized
+   layered-row examples beyond the first eight and the general parameterized
    rational-offset count/span statement remain natural next construction
    targets.
 
