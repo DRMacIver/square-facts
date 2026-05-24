@@ -180,6 +180,21 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "250",
         "--rotated-projection-cuts",
     ),
+    "promoted-kmtotalizer-expanded-rect250-expanded-rotated-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--rotated-projection-cuts",
+        "--rotated-projection-cut-mode",
+        "expanded",
+    ),
     "promoted-kmtotalizer-expanded-rect250-triple-chain-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -1427,6 +1442,10 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
             "",
         ),
         "rotated_projection_cuts": result.get("rotated_projection_cuts", ""),
+        "rotated_projection_cut_mode": result.get(
+            "rotated_projection_cut_mode",
+            "",
+        ),
         "rotated_projection_direction_max": result.get(
             "rotated_projection_direction_max",
             "",
@@ -1522,6 +1541,10 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         ),
         "total_rotated_projection_violations": result.get(
             "total_rotated_projection_violations",
+            "",
+        ),
+        "rotated_projection_expansion_cache_entries": result.get(
+            "rotated_projection_expansion_cache_entries",
             "",
         ),
         "ordered_chain_cuts_added": result.get("lazy_ordered_chain_cuts", ""),

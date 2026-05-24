@@ -844,6 +844,11 @@ PairwiseExpansionCache = dict[
     tuple[AbstractCell, AbstractCell],
 ]
 
+RotatedProjectionExpansionCache = dict[
+    tuple[tuple[int, ...], tuple[AbstractCell, ...], tuple[int, int]],
+    RotatedProjectionViolation,
+]
+
 
 def cached_expand_pairwise_cells(
     first: AbstractCell,
@@ -1657,6 +1662,8 @@ def find_rotated_projection_violations(
     atlas: Atlas,
     direction_max: int,
     max_violations: int,
+    cut_mode: str,
+    expansion_cache: RotatedProjectionExpansionCache,
 ) -> list[RotatedProjectionViolation]:
     if direction_max <= 0 or max_violations <= 0:
         return []
@@ -1666,45 +1673,24 @@ def find_rotated_projection_violations(
     violations: list[RotatedProjectionViolation] = []
     for size in range(2, len(boxes) + 1):
         for subset in itertools.combinations(boxes, size):
+            squares = tuple(box.square for box in subset)
             cells = tuple(
                 AbstractCell(box.x_low, box.x_high, box.y_low, box.y_high)
                 for box in subset
             )
             best: RotatedProjectionViolation | None = None
             for direction in directions:
-                axis_min, axis_max, perp_min, perp_max = subset_projection_box(
+                violation = rotated_projection_violation_for_cells(
+                    squares,
                     cells,
                     direction,
                     x_lines=x_lines,
                     y_lines=y_lines,
+                    denominator=denominator,
+                    atlas=atlas,
                 )
-                u, v = direction
-                norm_square = u * u + v * v
-                width_index = projection_atlas_index(
-                    axis_max - axis_min,
-                    norm_square,
-                    denominator,
-                )
-                height_index = projection_atlas_index(
-                    perp_max - perp_min,
-                    norm_square,
-                    denominator,
-                )
-                upper = atlas.upper_bound(width_index, height_index)
-                if upper is None or size <= upper:
+                if violation is None:
                     continue
-                violation = RotatedProjectionViolation(
-                    squares=tuple(box.square for box in subset),
-                    cells=cells,
-                    direction=direction,
-                    axis_min=axis_min,
-                    axis_max=axis_max,
-                    perp_min=perp_min,
-                    perp_max=perp_max,
-                    width_index=width_index,
-                    height_index=height_index,
-                    upper=upper,
-                )
                 if best is None or (
                     violation.upper,
                     violation.width_index * violation.height_index,
@@ -1718,11 +1704,191 @@ def find_rotated_projection_violations(
                 ):
                     best = violation
             if best is not None:
+                if cut_mode == "expanded":
+                    best = cached_expand_rotated_projection_violation(
+                        best,
+                        x_count=len(x_lines),
+                        y_count=len(y_lines),
+                        x_lines=x_lines,
+                        y_lines=y_lines,
+                        denominator=denominator,
+                        atlas=atlas,
+                        cache=expansion_cache,
+                    )
                 violations.append(best)
     return minimize_rotated_projection_violations(
         violations,
         max_violations=max_violations,
     )
+
+
+def rotated_projection_expansion_key(
+    violation: RotatedProjectionViolation,
+) -> tuple[tuple[int, ...], tuple[AbstractCell, ...], tuple[int, int]]:
+    return violation.squares, violation.cells, violation.direction
+
+
+def cached_expand_rotated_projection_violation(
+    violation: RotatedProjectionViolation,
+    *,
+    x_count: int,
+    y_count: int,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    atlas: Atlas,
+    cache: RotatedProjectionExpansionCache,
+) -> RotatedProjectionViolation:
+    key = rotated_projection_expansion_key(violation)
+    cached = cache.get(key)
+    if cached is not None:
+        return cached
+    expanded = expand_rotated_projection_violation(
+        violation,
+        x_count=x_count,
+        y_count=y_count,
+        x_lines=x_lines,
+        y_lines=y_lines,
+        denominator=denominator,
+        atlas=atlas,
+    )
+    cache[key] = expanded
+    return expanded
+
+
+def rotated_projection_violation_for_cells(
+    squares: tuple[int, ...],
+    cells: tuple[AbstractCell, ...],
+    direction: tuple[int, int],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    atlas: Atlas,
+) -> RotatedProjectionViolation | None:
+    axis_min, axis_max, perp_min, perp_max = subset_projection_box(
+        cells,
+        direction,
+        x_lines=x_lines,
+        y_lines=y_lines,
+    )
+    u, v = direction
+    norm_square = u * u + v * v
+    width_index = projection_atlas_index(
+        axis_max - axis_min,
+        norm_square,
+        denominator,
+    )
+    height_index = projection_atlas_index(
+        perp_max - perp_min,
+        norm_square,
+        denominator,
+    )
+    upper = atlas.upper_bound(width_index, height_index)
+    if upper is None or len(squares) <= upper:
+        return None
+    return RotatedProjectionViolation(
+        squares=squares,
+        cells=cells,
+        direction=direction,
+        axis_min=axis_min,
+        axis_max=axis_max,
+        perp_min=perp_min,
+        perp_max=perp_max,
+        width_index=width_index,
+        height_index=height_index,
+        upper=upper,
+    )
+
+
+def expand_rotated_projection_violation(
+    violation: RotatedProjectionViolation,
+    *,
+    x_count: int,
+    y_count: int,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    atlas: Atlas,
+) -> RotatedProjectionViolation:
+    """Greedily enlarge rotated-projection line boxes while preserving the cut."""
+
+    current = violation
+    cells = list(violation.cells)
+    while True:
+        current_coverage = math.prod(cell_area(cell) for cell in cells)
+        candidates: list[tuple[int, int, RotatedProjectionViolation]] = []
+
+        def consider(order: int, index: int, cell: AbstractCell) -> None:
+            new_cells = list(cells)
+            new_cells[index] = cell
+            new_violation = rotated_projection_violation_for_cells(
+                current.squares,
+                tuple(new_cells),
+                current.direction,
+                x_lines=x_lines,
+                y_lines=y_lines,
+                denominator=denominator,
+                atlas=atlas,
+            )
+            if new_violation is None:
+                return
+            coverage = math.prod(cell_area(candidate) for candidate in new_cells)
+            if coverage <= current_coverage:
+                return
+            candidates.append((coverage - current_coverage, -order, new_violation))
+
+        for index, cell in enumerate(cells):
+            base_order = 4 * index
+            if cell.x_low > 0:
+                consider(
+                    base_order,
+                    index,
+                    AbstractCell(
+                        cell.x_low - 1,
+                        cell.x_high,
+                        cell.y_low,
+                        cell.y_high,
+                    ),
+                )
+            if cell.x_high < x_count - 1:
+                consider(
+                    base_order + 1,
+                    index,
+                    AbstractCell(
+                        cell.x_low,
+                        cell.x_high + 1,
+                        cell.y_low,
+                        cell.y_high,
+                    ),
+                )
+            if cell.y_low > 0:
+                consider(
+                    base_order + 2,
+                    index,
+                    AbstractCell(
+                        cell.x_low,
+                        cell.x_high,
+                        cell.y_low - 1,
+                        cell.y_high,
+                    ),
+                )
+            if cell.y_high < y_count - 1:
+                consider(
+                    base_order + 3,
+                    index,
+                    AbstractCell(
+                        cell.x_low,
+                        cell.x_high,
+                        cell.y_low,
+                        cell.y_high + 1,
+                    ),
+                )
+
+        if not candidates:
+            return current
+        _, _, current = max(candidates)
+        cells = list(current.cells)
 
 
 def rotated_projection_cut_key(
@@ -3799,6 +3965,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     if args.rotated_projection_cuts and args.rotated_projection_direction_max <= 0:
         raise SystemExit("--rotated-projection-direction-max must be positive")
     if (
+        args.rotated_projection_cut_mode == "expanded"
+        and not args.rotated_projection_cuts
+    ):
+        raise SystemExit(
+            "--rotated-projection-cut-mode=expanded requires "
+            "--rotated-projection-cuts"
+        )
+    if (
         args.rotated_projection_cuts
         and args.max_rotated_projection_violations_per_iteration <= 0
     ):
@@ -3958,6 +4132,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     rotated_projection_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     center_interval_cut_keys: set[tuple[tuple[int, AbstractCell], ...]] = set()
     pairwise_expansion_cache: PairwiseExpansionCache = {}
+    rotated_projection_expansion_cache: RotatedProjectionExpansionCache = {}
     pairwise_expansion_cache_hits = 0
     pairwise_expansion_cache_misses = 0
     status = "unknown"
@@ -4204,6 +4379,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     max_violations=(
                         args.max_rotated_projection_violations_per_iteration
                     ),
+                    cut_mode=args.rotated_projection_cut_mode,
+                    expansion_cache=rotated_projection_expansion_cache,
                 )
                 if args.rotated_projection_cuts
                 else []
@@ -4771,6 +4948,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "pairwise_expansion_cache_entries": len(pairwise_expansion_cache),
             "pairwise_expansion_cache_hits": pairwise_expansion_cache_hits,
             "pairwise_expansion_cache_misses": pairwise_expansion_cache_misses,
+            "rotated_projection_expansion_cache_entries": len(
+                rotated_projection_expansion_cache
+            ),
             "triple_area_cuts": args.triple_area_cuts,
             "max_triple_area_violations_per_iteration": (
                 args.max_triple_area_violations_per_iteration
@@ -4782,6 +4962,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             ),
             "lazy_distance_squeeze_cuts": lazy_distance_squeeze_cuts,
             "rotated_projection_cuts": args.rotated_projection_cuts,
+            "rotated_projection_cut_mode": args.rotated_projection_cut_mode,
             "rotated_projection_direction_max": (
                 args.rotated_projection_direction_max
             ),
@@ -5137,6 +5318,16 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "lazily cut current line-box subsets whose rotated projection "
             "bounding rectangle has an atlas upper bound below the subset size"
+        ),
+    )
+    parser.add_argument(
+        "--rotated-projection-cut-mode",
+        choices=["cell", "expanded"],
+        default="cell",
+        help=(
+            "cell cuts the current rotated-projection line boxes; expanded "
+            "greedily enlarges those boxes while the same rotated atlas "
+            "obstruction remains valid"
         ),
     )
     parser.add_argument(

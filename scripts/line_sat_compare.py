@@ -69,6 +69,7 @@ SUMMARY_COLUMNS = (
     "avg_rectangle_cuts",
     "avg_triple_area_cuts_added",
     "avg_distance_squeeze_cuts_added",
+    "avg_rotated_projection_scan_seconds",
     "avg_rotated_projection_cuts_added",
     "avg_ordered_chain_cuts_added",
     "avg_center_interval_cuts_added",
@@ -357,6 +358,9 @@ def policy_summary_rows(
                 ),
                 "avg_distance_squeeze_cuts_added": format_float(
                     average(group_rows, "distance_squeeze_cuts_added")
+                ),
+                "avg_rotated_projection_scan_seconds": format_float(
+                    average(group_rows, "rotated_projection_scan_seconds")
                 ),
                 "avg_rotated_projection_cuts_added": format_float(
                     average(group_rows, "rotated_projection_cuts_added")
