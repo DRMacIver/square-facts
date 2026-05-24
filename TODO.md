@@ -163,6 +163,10 @@ used for the even wide-strip lower thresholds.
   bridge, and real-line interval-separation lemma into the endpoint-distance
   lower bound used by the small-area and offset chord three-square
   obstructions, assuming the middle line interval has already been extracted.
+- `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_lineChord_withFootParameter`:
+  checked the bridge from a transported middle-square line chord, whose
+  endpoint-parameter interval contains the perpendicular-foot parameter, into
+  the composed endpoint-distance lower-bound framework.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -461,9 +465,11 @@ used for the even wide-strip lower thresholds.
    from normalized vertical coordinates to arbitrary line coordinates under an
    ordered local orientation.  The endpoint half-chord parameter intervals,
    parameter-disjointness bridge, abstract real-line interval-separation step,
-   and composed endpoint-distance framework are also checked; the next chord
-   target is the remaining orientation normalization and extraction of the
-   middle-square endpoint-parameter interval containing the perpendicular foot.
+   composed endpoint-distance framework, and endpoint-parameter bridge for a
+   transported chord interval containing the foot are also checked; the next
+   chord target is the remaining orientation normalization and the proof that
+   the transported middle-square chord can be chosen with its parameter
+   interval containing the perpendicular foot.
    The diagonal chain, side-midpoint three-center seed, alternating `45`-degree
    chain, alternating-axis zigzag certificate, layered square-axis row
    certificate, the seven-square layered-row corollary, small `45`-degree

@@ -1311,6 +1311,66 @@ lemma endpointDistance_lower_of_middleLineInterval
   exact lineInterval_length_le_endpoint_distance_of_disjoint_half_chords
     hf0 hfell haf hfb hL hleft hright
 
+/--
+Endpoint-distance framework fed by a line-coordinate chord segment.
+
+The transported middle-square chord packages produce points in the form
+`m + x * (u.2, -u.1) + (y + r) * u`.  If the perpendicular foot
+`p + f * u` is the local base point `m + x * (u.2, -u.1)` and the segment
+center parameter `y` is close enough that the foot lies inside the segment's
+endpoint-parameter interval, then the composed interval framework gives the
+endpoint lower bound.
+-/
+lemma endpointDistance_lower_of_lineChord_withFootParameter
+    {p q m u : Point} {ell f x y L cP sP cQ sQ cM sM : ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ))
+    (hfoot :
+      ((p.1 + f * u.1, p.2 + f * u.2) : Point) =
+        ((m.1 + x * u.2, m.2 - x * u.1) : Point))
+    (hchord : ∀ {r : ℝ}, |r| < L / 2 →
+      ((m.1 + x * u.2 + (y + r) * u.1,
+        m.2 - x * u.1 + (y + r) * u.2) : Point) ∈ openUnitSquare m cM sM)
+    (hy : |y| < L / 2)
+    (hf0 : 0 ≤ f) (hfell : f ≤ ell) :
+    1 + L ≤ ell := by
+  let a : ℝ := f + y - L / 2
+  let b : ℝ := f + y + L / 2
+  have hy_bounds : -(L / 2) < y ∧ y < L / 2 := by
+    simpa using (abs_lt.mp hy)
+  have haf : a < f := by
+    dsimp [a]
+    linarith [hy_bounds.2]
+  have hfb : f < b := by
+    dsimp [b]
+    linarith [hy_bounds.1]
+  have hL : L ≤ b - a := by
+    dsimp [a, b]
+    ring_nf
+    exact le_rfl
+  have hfoot₁ : p.1 + f * u.1 = m.1 + x * u.2 := congrArg Prod.fst hfoot
+  have hfoot₂ : p.2 + f * u.2 = m.2 - x * u.1 := congrArg Prod.snd hfoot
+  have hmid : ∀ {t : ℝ}, t ∈ Set.Ioo a b →
+      ((p.1 + t * u.1, p.2 + t * u.2) : Point) ∈ openUnitSquare m cM sM := by
+    intro t ht
+    have ht_abs : |t - (f + y)| < L / 2 := by
+      dsimp [a, b] at ht
+      exact abs_lt.mpr ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    have hmem := hchord (r := t - (f + y)) ht_abs
+    convert hmem using 2
+    · rw [← hfoot₁]
+      ring
+    · rw [← hfoot₂]
+      ring
+  exact endpointDistance_lower_of_middleLineInterval
+    (p := p) (q := q) (m := m) (u := u) (ell := ell)
+    (a := a) (b := b) (f := f) (L := L)
+    hq hu hcircleP hcircleQ hPM hMQ hmid hf0 hfell haf hfb hL
+
 private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
   rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
