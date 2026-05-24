@@ -85,6 +85,15 @@ class PairwiseViolation:
     second_cell: AbstractCell
 
 
+@dataclass
+class RefinementCandidate:
+    axis: str
+    coordinate: Fraction
+    score: Fraction
+    reasons: set[str]
+    squares: set[int]
+
+
 class LineVars:
     def __init__(self, n: int, x_count: int, y_count: int, vpool: IDPool) -> None:
         self.n = n
@@ -129,6 +138,10 @@ def fraction_to_line_units(value: Fraction, denominator: int) -> int:
 
 def line_payload(lines: Sequence[int], denominator: int) -> list[str]:
     return [str(Fraction(line, denominator)) for line in lines]
+
+
+def line_fractions(lines: Sequence[int], denominator: int) -> set[Fraction]:
+    return {Fraction(line, denominator) for line in lines}
 
 
 def add_clause(solver: Solver, clause: Sequence[int]) -> int:
@@ -869,6 +882,166 @@ def pairwise_violation_payload(
     }
 
 
+def add_refinement_candidate(
+    candidates: dict[tuple[str, Fraction], RefinementCandidate],
+    *,
+    axis: str,
+    coordinate: Fraction,
+    score: Fraction,
+    reason: str,
+    squares: Sequence[int],
+    existing_lines: set[Fraction],
+) -> None:
+    if coordinate in existing_lines or score <= 0:
+        return
+    key = (axis, coordinate)
+    candidate = candidates.get(key)
+    if candidate is None:
+        candidates[key] = RefinementCandidate(
+            axis=axis,
+            coordinate=coordinate,
+            score=score,
+            reasons={reason},
+            squares=set(squares),
+        )
+        return
+    candidate.score += score
+    candidate.reasons.add(reason)
+    candidate.squares.update(squares)
+
+
+def midpoint(low: int, high: int, denominator: int) -> Fraction:
+    return Fraction(low + high, 2 * denominator)
+
+
+def refinement_suggestions(
+    boxes: Sequence[CenterBox],
+    pairwise_violations: Sequence[PairwiseViolation],
+    rectangle_violations: Sequence[RectangleViolation],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+    denominator: int,
+    limit: int,
+) -> list[dict[str, object]]:
+    if limit <= 0:
+        return []
+    existing_x = line_fractions(x_lines, denominator)
+    existing_y = line_fractions(y_lines, denominator)
+    candidates: dict[tuple[str, Fraction], RefinementCandidate] = {}
+
+    for box in boxes:
+        x_span = x_lines[box.x_high] - x_lines[box.x_low]
+        y_span = y_lines[box.y_high] - y_lines[box.y_low]
+        add_refinement_candidate(
+            candidates,
+            axis="x",
+            coordinate=midpoint(x_lines[box.x_low], x_lines[box.x_high], denominator),
+            score=Fraction(x_span, denominator),
+            reason="wide_center_box",
+            squares=[box.square],
+            existing_lines=existing_x,
+        )
+        add_refinement_candidate(
+            candidates,
+            axis="y",
+            coordinate=midpoint(y_lines[box.y_low], y_lines[box.y_high], denominator),
+            score=Fraction(y_span, denominator),
+            reason="wide_center_box",
+            squares=[box.square],
+            existing_lines=existing_y,
+        )
+
+    box_by_square = {box.square: box for box in boxes}
+    for violation in pairwise_violations:
+        for square in (violation.first, violation.second):
+            box = box_by_square.get(square)
+            if box is None:
+                continue
+            x_span = x_lines[box.x_high] - x_lines[box.x_low]
+            y_span = y_lines[box.y_high] - y_lines[box.y_low]
+            if x_span >= y_span and x_span > 0:
+                add_refinement_candidate(
+                    candidates,
+                    axis="x",
+                    coordinate=midpoint(
+                        x_lines[box.x_low],
+                        x_lines[box.x_high],
+                        denominator,
+                    ),
+                    score=2 * Fraction(x_span, denominator),
+                    reason="pairwise_violation_box",
+                    squares=[violation.first, violation.second],
+                    existing_lines=existing_x,
+                )
+            elif y_span > 0:
+                add_refinement_candidate(
+                    candidates,
+                    axis="y",
+                    coordinate=midpoint(
+                        y_lines[box.y_low],
+                        y_lines[box.y_high],
+                        denominator,
+                    ),
+                    score=2 * Fraction(y_span, denominator),
+                    reason="pairwise_violation_box",
+                    squares=[violation.first, violation.second],
+                    existing_lines=existing_y,
+                )
+
+    for violation in rectangle_violations:
+        x_span = x_lines[violation.right] - x_lines[violation.left]
+        y_span = y_lines[violation.top] - y_lines[violation.bottom]
+        weight = violation.overage * len(violation.inside)
+        if x_span > 0:
+            add_refinement_candidate(
+                candidates,
+                axis="x",
+                coordinate=midpoint(
+                    x_lines[violation.left],
+                    x_lines[violation.right],
+                    denominator,
+                ),
+                score=weight * Fraction(x_span, denominator),
+                reason="rectangle_violation_span",
+                squares=violation.inside,
+                existing_lines=existing_x,
+            )
+        if y_span > 0:
+            add_refinement_candidate(
+                candidates,
+                axis="y",
+                coordinate=midpoint(
+                    y_lines[violation.bottom],
+                    y_lines[violation.top],
+                    denominator,
+                ),
+                score=weight * Fraction(y_span, denominator),
+                reason="rectangle_violation_span",
+                squares=violation.inside,
+                existing_lines=existing_y,
+            )
+
+    ordered = sorted(
+        candidates.values(),
+        key=lambda candidate: (
+            -float(candidate.score),
+            candidate.axis,
+            candidate.coordinate,
+        ),
+    )
+    return [
+        {
+            "axis": candidate.axis,
+            "coordinate": str(candidate.coordinate),
+            "score": str(candidate.score),
+            "reasons": sorted(candidate.reasons),
+            "squares": [square + 1 for square in sorted(candidate.squares)],
+        }
+        for candidate in ordered[:limit]
+    ]
+
+
 def solve(args: argparse.Namespace) -> dict[str, object]:
     started = time.monotonic()
     a = parse_fraction(args.a, "--a")
@@ -1203,6 +1376,17 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 )
                 for violation in last_violations[: args.report_violations]
             ]
+        suggestions = refinement_suggestions(
+            last_boxes,
+            last_pairwise_violations,
+            last_violations,
+            x_lines=x_lines,
+            y_lines=y_lines,
+            denominator=denominator,
+            limit=args.refinement_suggestions,
+        )
+        if suggestions:
+            result["refinement_suggestions"] = suggestions
         return result
 
 
@@ -1276,6 +1460,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--report-violations", type=int, default=5)
     parser.add_argument("--report-order-bounds", type=int, default=20)
+    parser.add_argument(
+        "--refinement-suggestions",
+        type=int,
+        default=12,
+        help=(
+            "number of diagnostic line-refinement suggestions to report in "
+            "SAT/iteration-limit results; these are not added automatically"
+        ),
+    )
     parser.add_argument("--report-boxes", action="store_true")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--out", type=Path)
@@ -1306,6 +1499,20 @@ def main() -> None:
             elapsed=float(result["elapsed_seconds"]),
         )
     )
+    suggestions = result.get("refinement_suggestions")
+    if suggestions and args.verbose:
+        print("refinement suggestions:")
+        for suggestion in suggestions:
+            flag = "--extra-x-line" if suggestion["axis"] == "x" else "--extra-y-line"
+            print(
+                "  {flag} {coordinate}  score={score} reasons={reasons} squares={squares}".format(
+                    flag=flag,
+                    coordinate=suggestion["coordinate"],
+                    score=suggestion["score"],
+                    reasons=",".join(suggestion["reasons"]),
+                    squares=",".join(str(square) for square in suggestion["squares"]),
+                )
+            )
     if args.out is not None:
         write_result(args.out, result)
         print(f"wrote {args.out}")
