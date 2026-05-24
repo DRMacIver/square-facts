@@ -252,9 +252,10 @@ used for the even wide-strip lower thresholds.
   prove the two negative local-coordinate branches of the common-orientation
   right/upper adjacent case at point level.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_sameOrientation`:
-  combines the four signed local-separation branches with the checked
-  same-orientation disjointness criterion, completing the same-orientation
-  right/upper adjacent subcase.
+  sign-normalizes an arbitrary common displayed orientation, then combines the
+  four signed local-separation branches with the checked same-orientation
+  disjointness criterion, completing the same-orientation right/upper adjacent
+  subcase without a `c >= 0`, `s >= 0` display-orientation hypothesis.
 - `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_horizontal_gap`
   and `SquareFacts.ElementaryObstructions.axisAlignedCorner_det_ge_one_of_vertical_gap`:
   checked the final coordinate calculation in the restored corner proof for

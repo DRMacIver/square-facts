@@ -4789,6 +4789,41 @@ private lemma exists_nonneg_orientation_openUnitSquare_eq
       · rw [abs_of_nonpos hc_nonpos, abs_of_nonpos hs_nonpos]
 
 /--
+Choose one equivalent nonnegative displayed orientation simultaneously for two
+squares with the same displayed side directions.
+-/
+private lemma exists_nonneg_orientation_openUnitSquare_eq_two
+    (p q : Point) (c s : ℝ)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    ∃ c' s' : ℝ,
+      0 ≤ c' ∧ 0 ≤ s' ∧ c' ^ 2 + s' ^ 2 = 1 ∧
+        c' + s' = |c| + |s| ∧
+        openUnitSquare p c' s' = openUnitSquare p c s ∧
+        openUnitSquare q c' s' = openUnitSquare q c s := by
+  by_cases hc0 : 0 ≤ c
+  · by_cases hs0 : 0 ≤ s
+    · refine ⟨c, s, hc0, hs0, hcircle, ?_, rfl, rfl⟩
+      rw [abs_of_nonneg hc0, abs_of_nonneg hs0]
+    · have hs_nonpos : s ≤ 0 := le_of_not_ge hs0
+      refine ⟨-s, c, by linarith, hc0, ?_, ?_,
+        openUnitSquare_quarterTurn p c s, openUnitSquare_quarterTurn q c s⟩
+      · nlinarith [hcircle]
+      · rw [abs_of_nonneg hc0, abs_of_nonpos hs_nonpos]
+        ring
+  · have hc_nonpos : c ≤ 0 := le_of_not_ge hc0
+    by_cases hs0 : 0 ≤ s
+    · refine ⟨s, -c, hs0, by linarith, ?_, ?_,
+        openUnitSquare_quarterTurn' p c s, openUnitSquare_quarterTurn' q c s⟩
+      · nlinarith [hcircle]
+      · rw [abs_of_nonpos hc_nonpos, abs_of_nonneg hs0]
+        ring
+    · have hs_nonpos : s ≤ 0 := le_of_not_ge hs0
+      refine ⟨-c, -s, by linarith, by linarith, ?_, ?_,
+        openUnitSquare_neg_neg p c s, openUnitSquare_neg_neg q c s⟩
+      · nlinarith [hcircle]
+      · rw [abs_of_nonpos hc_nonpos, abs_of_nonpos hs_nonpos]
+
+/--
 Orientation-invariant right-support bound.
 
 If every point of a rotated open unit square lies to the right of `x = 1 / 2`,
@@ -7446,14 +7481,15 @@ theorem sameOrientation_openUnitSquare_disjoint_iff_coordinate_sep
     · exact disjoint_openUnitSquare_same_orientation_of_secondCoord_sep hsep
 
 /--
-Common-orientation right/upper adjacent branch.
+Common-orientation right/upper adjacent branch after choosing a displayed
+orientation with nonnegative direction coordinates.
 
 If the two outside squares have the same displayed orientation with
 nonnegative direction coordinates, then same-orientation disjointness supplies
 one of the four signed local-coordinate separations, and the preceding four
 branches prove the center-area lower bound.
 -/
-lemma adjacentRightAbove_triangleArea_ge_half_of_sameOrientation
+lemma adjacentRightAbove_triangleArea_ge_half_of_sameOrientation_nonneg
     {B C : Point} {c s : ℝ}
     (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
     (hcircle : c ^ 2 + s ^ 2 = 1)
@@ -7492,6 +7528,40 @@ lemma adjacentRightAbove_triangleArea_ge_half_of_sameOrientation
         linarith
       exact adjacentRightAbove_triangleArea_ge_half_of_sameOrientation_negSecondLocalSep
         hc0 hs0 hcircle hB_right hC_above hnonobtuse hbeta_neg
+
+/--
+Common-orientation right/upper adjacent branch.
+
+If the two outside squares have the same displayed orientation, then
+same-orientation disjointness supplies one of the four signed local-coordinate
+separations after sign-normalizing the common displayed orientation.  The
+underlying open squares are unchanged by this normalization.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_sameOrientation
+    {B C : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B c s → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C c s → (1 : ℝ) / 2 ≤ z.2)
+    (hBC : Disjoint (openUnitSquare B c s) (openUnitSquare C c s))
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  obtain ⟨c', s', hc'0, hs'0, hcircle', _hsum, heqB, heqC⟩ :=
+    exists_nonneg_orientation_openUnitSquare_eq_two B C c s hcircle
+  have hB_right' :
+      ∀ {z : Point}, z ∈ openUnitSquare B c' s' → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    exact hB_right (by simpa [heqB] using hz)
+  have hC_above' :
+      ∀ {z : Point}, z ∈ openUnitSquare C c' s' → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    exact hC_above (by simpa [heqC] using hz)
+  have hBC' : Disjoint (openUnitSquare B c' s') (openUnitSquare C c' s') := by
+    simpa [heqB, heqC] using hBC
+  exact adjacentRightAbove_triangleArea_ge_half_of_sameOrientation_nonneg
+    hc'0 hs'0 hcircle' hB_right' hC_above' hBC' hBCsmall hnonobtuse
 
 /--
 Concrete guardrail for the adjacent-side center-area reduction.
