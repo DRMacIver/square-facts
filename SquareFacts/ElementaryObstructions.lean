@@ -353,7 +353,7 @@ squares.
 
 Combining Hahn-Banach separation, coordinate expansion of a linear functional
 on `ℝ × ℝ`, and the support-function calculation above, any two disjoint
-rotated open squares have some direction `(a,b)` in which the center
+rotated open squares have some nonzero direction `(a,b)` in which the center
 projection is at least the sum of their projected half-widths.
 -/
 theorem exists_linearFunctional_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare
@@ -362,6 +362,7 @@ theorem exists_linearFunctional_halfWidth_sum_le_center_projection_of_disjoint_o
     (hcircle₂ : c₂ ^ 2 + s₂ ^ 2 = 1)
     (hdisj : Disjoint (openUnitSquare p c₁ s₁) (openUnitSquare q c₂ s₂)) :
     ∃ a b : ℝ,
+      (a ≠ 0 ∨ b ≠ 0) ∧
       (|a * c₁ + b * s₁| + |-(a * s₁) + b * c₁|) / 2
           + (|a * c₂ + b * s₂| + |-(a * s₂) + b * c₂|) / 2
         ≤ a * (q.1 - p.1) + b * (q.2 - p.2) := by
@@ -379,7 +380,22 @@ theorem exists_linearFunctional_halfWidth_sum_le_center_projection_of_disjoint_o
     · intro z hz
       have hz_gt : u < f z := hright z hz
       simpa [a, b, strongDual_apply_eq_coord f z] using hz_gt
-  exact ⟨a, b,
+  have hnonzero : a ≠ 0 ∨ b ≠ 0 := by
+    by_contra hzero
+    have ha0 : a = 0 := by
+      by_contra ha
+      exact hzero (Or.inl ha)
+    have hb0 : b = 0 := by
+      by_contra hb
+      exact hzero (Or.inr hb)
+    have hp_lt : a * p.1 + b * p.2 < u :=
+      hsep.1 (center_mem_openUnitSquare p c₁ s₁)
+    have hq_gt : u < a * q.1 + b * q.2 :=
+      hsep.2 (center_mem_openUnitSquare q c₂ s₂)
+    rw [ha0, hb0] at hp_lt hq_gt
+    norm_num at hp_lt hq_gt
+    linarith
+  exact ⟨a, b, hnonzero,
     linearFunctional_halfWidth_sum_le_center_projection_of_strictSeparates_openUnitSquare
       hcircle₁ hcircle₂ hsep⟩
 

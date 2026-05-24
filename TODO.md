@@ -84,9 +84,10 @@ disjointness, and, independently, convexity plus mathlib's Hahn-Banach
 separation theorem gives a strict separating continuous linear functional for
 any two disjoint open rotated squares.  Lean also checks the support-function
 consequence of a strict separating line: the projected center displacement in
-that line's normal direction is at least the sum of the two projected
+that line's nonzero normal direction is at least the sum of the two projected
 half-widths.  This has also been packaged directly from disjointness by
-expanding the abstract linear functional into scalar coordinate coefficients.
+expanding the abstract linear functional into nonzero scalar coordinate
+coefficients.
 The remaining work is therefore the finite-axis/contact specialization replacing
 that arbitrary scalar separator by one of the square axes, or another
 sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
@@ -434,8 +435,8 @@ used for the even wide-strip lower thresholds.
   combines Hahn-Banach separation, coordinate expansion of a continuous linear
   functional on `R x R`, and the support-function calculation into a direct
   scalar theorem: any two disjoint rotated open squares have coefficients
-  `(a,b)` whose projected center displacement is at least the sum of the two
-  projected half-widths in direction `(a,b)`.
+  `(a,b)`, not both zero, whose projected center displacement is at least the sum
+  of the two projected half-widths in direction `(a,b)`.
 - `SquareFacts.ElementaryObstructions.openUnitSquare_disjoint_of_relative_coordinate_sep`:
   proves the sufficient half of the arbitrary-orientation separating-axis
   criterion: if two square centers are separated along one square's displayed

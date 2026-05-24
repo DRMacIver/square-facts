@@ -744,9 +744,10 @@ reuse.
    Hahn-Banach separation theorem gives a strict separating continuous linear
    functional for any two disjoint open rotated squares.  It also checks the
    support-function consequence of such a separator: in the separator's
-   direction, the center displacement is at least the sum of the two projected
-   half-widths.  This is also packaged directly from disjointness by expanding
-   the abstract linear functional into scalar coordinate coefficients.  The
+   nonzero direction, the center displacement is at least the sum of the two
+   projected half-widths.  This is also packaged directly from disjointness by
+   expanding the abstract linear functional into nonzero scalar coordinate
+   coefficients.  The
    missing direction is the finite-axis/contact specialization needed to replace
    that arbitrary separating direction by one of the checked
    relative-projection, support-threshold, or half-width-ordered configurations.
