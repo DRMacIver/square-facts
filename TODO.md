@@ -270,10 +270,15 @@ used for the even wide-strip lower thresholds.
   for the unsheared rational-offset profile.
 - `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_secondCoord_scaled_noShear`:
   checked the corresponding translated second-coordinate formula for the
-  unsheared rational-offset profile; the height interval bound remains open.
+  unsheared rational-offset profile.
 - `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_secondCoord_scaled_eq_heightNumerator_noShear`:
   connected the shifted second-coordinate formula to the scalar height
   numerator.
+- `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_secondCoord_mem_Icc_noShear`
+  and
+  `SquareFacts.LatticeConstructions.rationalOffsetLayeredRowsShiftedCenter_mem_rectangle_noShear`:
+  checked the height-side interval bound and full rectangle containment in the
+  endpoint-controlled unsheared rational-offset regime.
 - `SquareFacts.LatticeConstructions.rectangularShearedGrid_openUnitSquares_construction`:
   checked Proposition `prop:rectangular-sheared-grid` with shifted parameters
   `R + 1` rows and `Q + 1` columns, including rectangle containment,
@@ -346,11 +351,13 @@ used for the even wide-strip lower thresholds.
    the exact wide-strip paired-gap upper summation and parity simplification,
    the unsheared rational-offset endpoint-coordinate simplification,
    the unsheared rational-offset scalar height-numerator bounds, translated
-   coordinate formulas, and width-side interval bound,
+   coordinate formulas, width-side interval bound, and endpoint-controlled
+   rectangle containment,
    five-square corner-centre construction, and tiled
    corner-centre construction are now checked.  The exact sheared-strip band
-   geometric/counting corollaries and the rational-offset height/full
-   bounding-box span calculation remain natural next construction targets.
+   geometric/counting corollaries and the rational-offset unconditional/general
+   height/full bounding-box span calculation remain natural next construction
+   targets.
 
 ## Computational Atlas Tasks
 

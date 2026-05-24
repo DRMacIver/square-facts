@@ -1011,6 +1011,125 @@ theorem rationalOffsetLayeredRowsShiftedCenter_secondCoord_scaled_eq_heightNumer
       exact hrow (Fin.ext h)
     simp [rationalOffsetLayeredRowsHeightNumerator, hrow, hval]
 
+/--
+Height side of the unsheared rational-offset endpoint span calculation in the
+endpoint-controlled regime.
+-/
+theorem rationalOffsetLayeredRowsShiftedCenter_secondCoord_mem_Icc_noShear
+    (middleRows m e₀ e₁ p q : ℕ) (hp : 0 < p)
+    (hbottom :
+      (p : ℝ) * (q : ℝ) * ((m : ℝ) - (e₀ : ℝ)) ≤
+        (p : ℝ) ^ 2 + (q : ℝ) ^ 2)
+    (htop :
+      (p : ℝ) * (q : ℝ) * ((m : ℝ) - (e₁ : ℝ)) ≤
+        (p : ℝ) ^ 2 + (q : ℝ) ^ 2)
+    (i : Σ row : Fin (middleRows + 2),
+      Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row)) :
+    (layeredSquareAxisRowShiftedCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          (-((p : ℝ) * ((m : ℝ) - (e₀ : ℝ))) /
+            Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+          0 i).2 ∈
+      Set.Icc 0
+        (rationalOffsetLayeredRowsHeightEndpointNumerator middleRows m e₀ e₁ p q /
+          ((p : ℝ) * Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))) := by
+  have hsqrt_pos :
+      0 < Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) := by
+    simpa [alternatingAxisZigzagNorm] using
+      alternatingAxisZigzagNorm_pos (p := p) (q := q) hp
+  have hden_pos :
+      0 < (p : ℝ) * Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) := by
+    exact mul_pos (by exact_mod_cast hp) hsqrt_pos
+  set y : ℝ :=
+    (layeredSquareAxisRowShiftedCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          (-((p : ℝ) * ((m : ℝ) - (e₀ : ℝ))) /
+            Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+          0 i).2 with hy_def
+  have hk_len :
+      i.2.val < rationalOffsetLayeredRowsLengthAt middleRows m e₀ e₁ i.1.val := by
+    simpa [rationalOffsetLayeredRowsLengths_eq_lengthAt] using i.2.isLt
+  have hbounds :=
+    rationalOffsetLayeredRowsHeightNumerator_bounds_noShear
+      middleRows m e₀ e₁ p q i.1.val i.2.val i.1.isLt hk_len hbottom htop
+  have hscaled :
+      (p : ℝ) * Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2) * y =
+        rationalOffsetLayeredRowsHeightNumerator middleRows m e₀ p q i.1.val i.2.val := by
+    simpa [hy_def] using
+      rationalOffsetLayeredRowsShiftedCenter_secondCoord_scaled_eq_heightNumerator_noShear
+        middleRows m e₀ e₁ p q hp i
+  have hy_nonneg : 0 ≤ y := by
+    have hscaled_nonneg :
+        0 ≤ y * ((p : ℝ) * Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2)) := by
+      rw [mul_comm, hscaled]
+      exact hbounds.1
+    exact nonneg_of_mul_nonneg_left hscaled_nonneg hden_pos
+  have hy_le :
+      y ≤ rationalOffsetLayeredRowsHeightEndpointNumerator middleRows m e₀ e₁ p q /
+          ((p : ℝ) * Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2)) := by
+    rw [le_div_iff₀ hden_pos]
+    rw [mul_comm, hscaled]
+    exact hbounds.2
+  simpa [hy_def] using And.intro hy_nonneg hy_le
+
+/--
+Conditional rectangle containment for the unsheared rational-offset profile
+using the explicit width and endpoint-controlled height formulas.
+-/
+theorem rationalOffsetLayeredRowsShiftedCenter_mem_rectangle_noShear
+    (middleRows m e₀ e₁ p q : ℕ) (hp : 0 < p)
+    (he₀ : e₀ ≤ m) (he₁ : e₁ ≤ m)
+    (hbottom :
+      (p : ℝ) * (q : ℝ) * ((m : ℝ) - (e₀ : ℝ)) ≤
+        (p : ℝ) ^ 2 + (q : ℝ) ^ 2)
+    (htop :
+      (p : ℝ) * (q : ℝ) * ((m : ℝ) - (e₁ : ℝ)) ≤
+        (p : ℝ) ^ 2 + (q : ℝ) ^ 2) :
+    ∀ i : Σ row : Fin (middleRows + 2),
+      Fin (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁ row),
+      layeredSquareAxisRowShiftedCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          (-((p : ℝ) * ((m : ℝ) - (e₀ : ℝ))) /
+            Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+          0 i ∈
+        RectangleScore.rectangle
+          ((p : ℝ) * ((m : ℝ) - 1) /
+            Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+          (rationalOffsetLayeredRowsHeightEndpointNumerator middleRows m e₀ e₁ p q /
+            ((p : ℝ) * Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))) := by
+  intro i
+  change
+    (layeredSquareAxisRowShiftedCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          (-((p : ℝ) * ((m : ℝ) - (e₀ : ℝ))) /
+            Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+          0 i).1 ∈
+      Set.Icc 0
+        ((p : ℝ) * ((m : ℝ) - 1) / Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2)) ∧
+    (layeredSquareAxisRowShiftedCenter
+          (rationalOffsetLayeredRowsLengths middleRows m e₀ e₁)
+          (rationalOffsetLayeredRowsOffsets middleRows m e₀ p q 0)
+          (rationalOffsetLayeredRowsCos p q) (rationalOffsetLayeredRowsSin p q)
+          (-((p : ℝ) * ((m : ℝ) - (e₀ : ℝ))) /
+            Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2))
+          0 i).2 ∈
+      Set.Icc 0
+        (rationalOffsetLayeredRowsHeightEndpointNumerator middleRows m e₀ e₁ p q /
+          ((p : ℝ) * Real.sqrt ((p : ℝ) ^ 2 + (q : ℝ) ^ 2)))
+  exact ⟨
+    rationalOffsetLayeredRowsShiftedCenter_firstCoord_mem_Icc_noShear
+      middleRows m e₀ e₁ p q hp he₀ he₁ i,
+    rationalOffsetLayeredRowsShiftedCenter_secondCoord_mem_Icc_noShear
+      middleRows m e₀ e₁ p q hp hbottom htop i⟩
+
 theorem alternatingAxisZigzag_right_step_firstProjection
     {p q : ℕ} (hp : 0 < p) (hq : 0 < q) (w : ℝ) :
     w * alternatingAxisZigzagCos p q

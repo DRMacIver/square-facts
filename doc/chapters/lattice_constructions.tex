@@ -1036,9 +1036,16 @@ listed row lengths, offsets, and direction.
 The checked Lean version verifies all displayed finite examples directly,
 including their translated bounding boxes and cardinalities.  It also packages
 the general rational-offset profile, including the optional integer shear, with
-an explicit bounding-box containment hypothesis; the remaining unformalized
-part of this corollary is the endpoint-coordinate span calculation that turns
-that hypothesis into the displayed \(W,H\).
+an explicit bounding-box containment hypothesis.  For the unsheared profile,
+Lean now also checks the translated endpoint-coordinate formulas, the
+width-side interval bound, and the corresponding height and rectangle
+containment bounds under the endpoint-controlled hypotheses
+\[
+  pq(m-e_0)\leq p^2+q^2,\qquad pq(m-e_1)\leq p^2+q^2.
+\]
+The remaining unformalized part of this corollary is the unconditional/general
+endpoint-coordinate span calculation that turns the profile into displayed
+\(W,H\) values.
 \end{proof}
 
 \begin{figure}[htbp]
