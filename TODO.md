@@ -496,9 +496,11 @@ used for the even wide-strip lower thresholds.
   this directly from disjointness as an existential northwest-separator result.
 - `SquareFacts.ElementaryObstructions.one_le_x_add_y_sub_mul_of_weighted_unit_sum`,
   `SquareFacts.ElementaryObstructions.weighted_unit_sum_cornerSupport_det_ge_one`,
+  `SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_nonpos`,
   `SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_quadratic_threshold`,
   and
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_weighted_unit_sum`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_nonpos`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold`:
   split out and apply a reusable northwest endpoint criterion.  In the compact
   right/upper branch, once a northwest unit direction sees the up-left
@@ -510,7 +512,10 @@ used for the even wide-strip lower thresholds.
   threshold, or to supply a direct replacement from the contact/separation
   hypotheses.  No separate nonnegativity hypothesis on the threshold expression
   is needed: if that expression is negative, determinant failure is already
-  contradictory.
+  contradictory, and that negative-threshold branch is now packaged separately.
+  The remaining support calculation can therefore be stated as a disjunction:
+  the actual northwest support sum either lies above the weighted corner value
+  or satisfies the squared quadratic threshold.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeNegSecondSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_upperOrientation_relativeNegSecondSep`,

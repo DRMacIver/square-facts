@@ -95,6 +95,91 @@ lemma weighted_unit_sum_cornerSupport_det_ge_one
   nlinarith
 
 /--
+Negative-threshold form of the compact corner calculation.
+
+If the support value `S` is already at least `α * H + β * K`, determinant
+failure is impossible: under determinant failure the displacement is forced
+strictly inside the corner box, so
+`α * (H - X) + β * (K - Y)` is positive, contradicting
+`S <= α * X + β * Y`.
+-/
+lemma cornerSupport_det_ge_one_of_weighted_threshold_nonpos
+    {α β H K S X Y : ℝ}
+    (hα0 : 0 ≤ α) (hβ0 : 0 ≤ β)
+    (hunit : α ^ 2 + β ^ 2 = 1)
+    (hH : 1 ≤ H) (hK : 1 ≤ K)
+    (hX : 0 ≤ X) (hY : 0 ≤ Y)
+    (hsep : S ≤ α * X + β * Y)
+    (hthreshold_nonpos : α * H + β * K - S ≤ 0)
+    (hdisk : X ^ 2 + Y ^ 2 ≤ 2) :
+    1 ≤ K * X + H * Y - X * Y := by
+  by_contra hnot
+  have hFlt : K * X + H * Y - X * Y < 1 := lt_of_not_ge hnot
+  have hrewrite :
+      K * X + H * Y - X * Y =
+        (X + Y - X * Y) + (K - 1) * X + (H - 1) * Y := by
+    ring
+  have hXlt : X < 1 := by
+    by_contra hnotX
+    have hXge : 1 ≤ X := le_of_not_gt hnotX
+    have hYle : Y ≤ 1 := by
+      have hXsq_ge : 1 ≤ X ^ 2 := by
+        have hsq : (1 : ℝ) ^ 2 ≤ X ^ 2 :=
+          (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) hX).2 hXge
+        nlinarith
+      have hYsq_le : Y ^ 2 ≤ (1 : ℝ) ^ 2 := by nlinarith
+      exact (sq_le_sq₀ hY (by norm_num : (0 : ℝ) ≤ 1)).1 hYsq_le
+    have hbase : 1 ≤ X + Y - X * Y := by
+      have hcorner : 0 ≤ (X - 1) * (1 - Y) :=
+        mul_nonneg (by linarith) (by linarith)
+      nlinarith
+    have hFge : 1 ≤ K * X + H * Y - X * Y := by
+      rw [hrewrite]
+      nlinarith [mul_nonneg (by linarith : 0 ≤ K - 1) hX,
+        mul_nonneg (by linarith : 0 ≤ H - 1) hY]
+    linarith
+  have hYlt : Y < 1 := by
+    by_contra hnotY
+    have hYge : 1 ≤ Y := le_of_not_gt hnotY
+    have hbase : 1 ≤ X + Y - X * Y := by
+      have hcorner : 0 ≤ (1 - X) * (Y - 1) :=
+        mul_nonneg (by linarith) (by linarith)
+      nlinarith
+    have hFge : 1 ≤ K * X + H * Y - X * Y := by
+      rw [hrewrite]
+      nlinarith [mul_nonneg (by linarith : 0 ≤ K - 1) hX,
+        mul_nonneg (by linarith : 0 ≤ H - 1) hY]
+    linarith
+  let ML : ℝ := α * (H - X) + β * (K - Y)
+  let MS : ℝ := α * H + β * K - S
+  have hHX_pos : 0 < H - X := by linarith
+  have hKY_pos : 0 < K - Y := by linarith
+  have hML_le_MS : ML ≤ MS := by
+    dsimp [ML, MS]
+    nlinarith
+  have hML_pos : 0 < ML := by
+    by_cases hα_zero : α = 0
+    · subst α
+      have hβ_ne : β ≠ 0 := by
+        intro hβ_zero
+        nlinarith
+      have hβ_pos : 0 < β := lt_of_le_of_ne hβ0 (Ne.symm hβ_ne)
+      have hterm_pos : 0 < β * (K - Y) := mul_pos hβ_pos hKY_pos
+      have hML_eq : ML = β * (K - Y) := by
+        dsimp [ML]
+        ring
+      simpa [hML_eq] using hterm_pos
+    · have hα_pos : 0 < α := lt_of_le_of_ne hα0 (Ne.symm hα_zero)
+      have hterm_pos : 0 < α * (H - X) := mul_pos hα_pos hHX_pos
+      have hterm_nonneg : 0 ≤ β * (K - Y) :=
+        mul_nonneg hβ0 (le_of_lt hKY_pos)
+      have hML_pos' : 0 < α * (H - X) + β * (K - Y) := by nlinarith
+      simpa [ML] using hML_pos'
+  have hMS_nonpos : MS ≤ 0 := by
+    simpa [MS] using hthreshold_nonpos
+  linarith
+
+/--
 Sharp weighted-threshold form of the compact corner calculation.
 
 For fixed side-support coefficients `H, K >= 1`, the sublevel
