@@ -327,11 +327,13 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.LatticeConstructions.wideStripOddGapThreshold_simplify` and
   `SquareFacts.LatticeConstructions.wideStripEvenGapThreshold_simplify`, and
   `SquareFacts.LatticeConstructions.wideStripOddGapThresholdLower` and
-  `SquareFacts.LatticeConstructions.wideStripEvenGapThresholdLower`:
+  `SquareFacts.LatticeConstructions.wideStripEvenGapThresholdLower`, and
+  `SquareFacts.LatticeConstructions.wideStripOddGapThresholdContradiction` and
+  `SquareFacts.LatticeConstructions.wideStripEvenGapThresholdContradiction`:
   checked the paired-gap summation and parity simplification in the upper-bound
   half of Corollary `cor:exact-wide-sheared-strip-bands`, converting disjoint
   adjacent pair lower bounds, plus the final single gap in the even-threshold
-  case, into the displayed threshold span.
+  case, into the displayed threshold span and contradiction form.
 - `SquareFacts.LatticeConstructions.fourSquareShearedGrid_openUnitSquares_construction`:
   checked Corollary `prop:four-square-sheared-grid` as the `2 x 2`
   rectangular sheared-grid specialization, including enlargement to any
@@ -387,7 +389,7 @@ used for the even wide-strip lower thresholds.
    the exact wide-strip adjacent-gap and consecutive-triple geometric
    estimates,
    the exact wide-strip paired-gap upper summation and threshold-form parity
-   simplification,
+   simplification, including the contradiction form from a total span bound,
    the unsheared rational-offset endpoint-coordinate simplification,
    the unsheared rational-offset scalar height-numerator bounds, translated
    coordinate formulas, width-side interval bound, endpoint-controlled

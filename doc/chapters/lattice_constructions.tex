@@ -1316,8 +1316,9 @@ shows that, with \(m-1\) gaps,
 \[
   \sum_i g_i\geq (m-1)d+\left\lfloor\frac{m-1}{2}\right\rfloor c.
 \]
-Lean now also checks the paired-gap summation in the two parity cases and the
-threshold-form simplifications used below.
+Lean now also checks the paired-gap summation in the two parity cases, the
+threshold-form simplifications used below, and the resulting contradiction
+form when the total span is below the relevant threshold.
 If \(m=2r+1\), this lower bound is \(r/w=\tau_m\).  If \(m=2r+2\), it is
 \(r/w+d=\tau_m\).  Hence \(h<\tau_m\) forbids \(m\) centers.
 

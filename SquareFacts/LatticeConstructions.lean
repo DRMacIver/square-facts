@@ -3980,6 +3980,41 @@ theorem wideStripEvenGapThresholdLower
     _ ≤ Finset.sum (Finset.range (2 * r + 1)) g := hsum
 
 /--
+Contradiction form of the odd-cardinality upper-bound summation in
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+If the total span of `2 * r` gaps is below `r / w`, the paired lower bounds
+forbid that many gaps.
+-/
+theorem wideStripOddGapThresholdContradiction
+    (r : ℕ) {w h d : ℝ} (hw : w ≠ 0) (g : ℕ → ℝ)
+    (hsum_le : Finset.sum (Finset.range (2 * r)) g ≤ h)
+    (hpair : ∀ i < r, 1 / w ≤ g (2 * i) + g (2 * i + 1))
+    (hh : h < (r : ℝ) / w) :
+    False := by
+  have hlow : (r : ℝ) / w ≤ Finset.sum (Finset.range (2 * r)) g :=
+    wideStripOddGapThresholdLower (r := r) (w := w) (d := d) hw g hpair
+  linarith
+
+/--
+Contradiction form of the even-cardinality upper-bound summation in
+Corollary `cor:exact-wide-sheared-strip-bands`.
+
+If the total span of `2 * r + 1` gaps is below `r / w + d`, the paired lower
+bounds plus the final single-gap lower bound forbid that many gaps.
+-/
+theorem wideStripEvenGapThresholdContradiction
+    (r : ℕ) {w h d : ℝ} (hw : w ≠ 0) (g : ℕ → ℝ)
+    (hsum_le : Finset.sum (Finset.range (2 * r + 1)) g ≤ h)
+    (hlast : d ≤ g (2 * r))
+    (hpair : ∀ i < r, 1 / w ≤ g (2 * i) + g (2 * i + 1))
+    (hh : h < (r : ℝ) / w + d) :
+    False := by
+  have hlow : (r : ℝ) / w + d ≤ Finset.sum (Finset.range (2 * r + 1)) g :=
+    wideStripEvenGapThresholdLower (r := r) (w := w) (d := d) hw g hlast hpair
+  linarith
+
+/--
 Formal version of Corollary `prop:four-square-sheared-grid`.
 
 For `0 < h ≤ 1`, the `2 × 2` rectangular sheared grid fits in any rectangle
