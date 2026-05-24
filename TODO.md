@@ -253,6 +253,13 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndMiddleDot`:
   replace the two endpoint dot-product hypotheses by a single nonpositive
   middle-angle dot product.
+- `SquareFacts.ElementaryObstructions.offsetChord_endpointLower_to_areaRatio`
+  and
+  `SquareFacts.ElementaryObstructions.offsetChord_areaRatio_mono_on_endpoint_interval`:
+  checked the final scalar steps in Theorem `thm:offset-chord-three`, turning
+  the endpoint-distance lower bound into `1 + sqrt 2 <= c + 2*P/c` and
+  comparing `c + 2*P/c` to `D + 2*P/D` on the ordered endpoint-distance
+  interval.
 - `SquareFacts.ElementaryObstructions.horizontalSpan3_le_rectangle` and
   `SquareFacts.ElementaryObstructions.verticalSpan3_le_rectangle`: checked
   coordinate-span bridge from three points in a rectangle to horizontal and
@@ -559,7 +566,8 @@ used for the even wide-strip lower thresholds.
    unit endpoint direction is now constructed from the endpoint distance, and
    in the right-or-obtuse middle-angle case the endpoint dot products are
    derived automatically.  Strict area bounds are converted into the
-   signed-offset hypotheses through the determinant form of `r = 2*Delta/c`.
+   signed-offset hypotheses through the determinant form of `r = 2*Delta/c`,
+   and the final offset scalar comparison with `D + 2*P/D` is checked.
    The endpoint half-chord parameter intervals,
    parameter-disjointness bridge, abstract real-line interval-separation step,
    composed endpoint-distance framework, and generic endpoint-parameter bridge

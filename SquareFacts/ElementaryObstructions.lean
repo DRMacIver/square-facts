@@ -2569,6 +2569,63 @@ lemma endpointDistance_lower_of_offsetLineChord_fromEndpointDistanceAndMiddleDot
     (p := p) (q := q) (m := m) (ell := ell)
     hell hdist hcircleP hcircleQ hcircleM hPM hMQ hdots.1 hdots.2 harea
 
+/--
+Scalar conversion used after the endpoint-distance conclusion in Theorem
+`thm:offset-chord-three`.
+
+If the chord lower bound gives
+`1 + min 1 (sqrt 2 - 2*r) <= ell`, the area-per-distance ratio is at least
+`(sqrt 2 - 1) / 2`, and the actual offset `r` is bounded by that ratio, then
+the TeX inequality `1 + sqrt 2 <= ell + 2*P/ell` follows.
+-/
+lemma offsetChord_endpointLower_to_areaRatio
+    {ell P r : ℝ}
+    (hPratio : (Real.sqrt 2 - 1) / 2 ≤ P / ell)
+    (hr : r ≤ P / ell)
+    (hlower : 1 + min (1 : ℝ) (Real.sqrt 2 - 2 * r) ≤ ell) :
+    1 + Real.sqrt 2 ≤ ell + 2 * (P / ell) := by
+  by_cases hcentral : (1 : ℝ) ≤ Real.sqrt 2 - 2 * r
+  · have hmin :
+        min (1 : ℝ) (Real.sqrt 2 - 2 * r) = 1 :=
+      min_eq_left hcentral
+    rw [hmin] at hlower
+    have hratio : Real.sqrt 2 - 1 ≤ 2 * (P / ell) := by
+      nlinarith
+    nlinarith
+  · have hmin :
+        min (1 : ℝ) (Real.sqrt 2 - 2 * r) = Real.sqrt 2 - 2 * r :=
+      min_eq_right (le_of_not_ge hcentral)
+    rw [hmin] at hlower
+    have hoffset : 2 * r ≤ 2 * (P / ell) := by
+      nlinarith
+    nlinarith
+
+/--
+Monotonicity of `x + 2*P/x` on the interval used in Theorem
+`thm:offset-chord-three`, expressed in the algebraic form needed by Lean.
+-/
+lemma offsetChord_areaRatio_mono_on_endpoint_interval
+    {P c D d : ℝ}
+    (hd : 0 < d)
+    (hc_low : 2 * d ≤ c)
+    (hcD : c ≤ D)
+    (hP : P ≤ 2 * d ^ 2) :
+    c + 2 * (P / c) ≤ D + 2 * (P / D) := by
+  have hc_pos : 0 < c := by nlinarith
+  have hD_pos : 0 < D := by nlinarith
+  have hD_low : 2 * d ≤ D := le_trans hc_low hcD
+  have hcd_low : (2 * d) * (2 * d) ≤ c * D :=
+    mul_le_mul hc_low hD_low (by nlinarith) (by nlinarith)
+  have htwop_cd : 2 * P ≤ c * D := by
+    nlinarith
+  have hden_pos : 0 < c * D := mul_pos hc_pos hD_pos
+  have hmain :
+      (c + 2 * (P / c)) * (c * D) ≤
+        (D + 2 * (P / D)) * (c * D) := by
+    field_simp [ne_of_gt hc_pos, ne_of_gt hD_pos]
+    nlinarith [mul_nonneg (sub_nonneg.mpr hcD) (sub_nonneg.mpr htwop_cd)]
+  exact le_of_mul_le_mul_right hmain hden_pos
+
 private lemma inv_sqrt_two_sq : (1 / Real.sqrt 2 : ℝ) ^ 2 = (1 : ℝ) / 2 := by
   rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
