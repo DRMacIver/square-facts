@@ -4550,6 +4550,114 @@ lemma center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
   dsimp [z] at hz_above
   nlinarith
 
+private lemma sameSide_right_det_sq_ge_one
+    {x y u v : ℝ}
+    (hx : 1 ≤ x) (hu : 1 ≤ u)
+    (hBC : 1 ≤ (u - x) ^ 2 + (v - y) ^ 2)
+    (hBdot : 0 ≤ x * (x - u) + y * (y - v))
+    (hCdot : 0 ≤ u * (u - x) + v * (v - y)) :
+    1 ≤ (x * v - y * u) ^ 2 := by
+  let a : ℝ := u - x
+  let b : ℝ := v - y
+  let L : ℝ := a ^ 2 + b ^ 2
+  let bd : ℝ := x * a + y * b
+  let D : ℝ := x * b - y * a
+  let N : ℝ := x * L - bd * a
+  have hL : 1 ≤ L := by
+    dsimp [L, a, b]
+    simpa [sub_eq_add_neg] using hBC
+  have hL_nonneg : 0 ≤ L := by linarith
+  have hL_pos : 0 < L := by linarith
+  have hbd_nonpos : bd ≤ 0 := by
+    dsimp [bd, a, b] at *
+    nlinarith
+  have hbd_lower : -L ≤ bd := by
+    dsimp [bd, L, a, b] at *
+    nlinarith
+  have hN : L ≤ N := by
+    have hx_minus_nonneg : 0 ≤ x - 1 := by linarith
+    by_cases ha : 0 ≤ a
+    · have hbd_a_nonpos : bd * a ≤ 0 :=
+        mul_nonpos_of_nonpos_of_nonneg hbd_nonpos ha
+      have hmain : 0 ≤ (x - 1) * L - bd * a := by
+        have hleft : 0 ≤ (x - 1) * L :=
+          mul_nonneg hx_minus_nonneg hL_nonneg
+        nlinarith
+      dsimp [N]
+      nlinarith
+    · have ha_nonpos : a ≤ 0 := le_of_not_ge ha
+      have hneg_a_nonneg : 0 ≤ -a := by linarith
+      have hneg_a_le : -a ≤ x - 1 := by
+        dsimp [a] at *
+        linarith
+      have hneg_bd_nonneg : 0 ≤ -bd := by linarith
+      have hneg_bd_le : -bd ≤ L := by linarith
+      have hprod : (-bd) * (-a) ≤ L * (x - 1) :=
+        mul_le_mul hneg_bd_le hneg_a_le hneg_a_nonneg hL_nonneg
+      have hrewrite : bd * a = (-bd) * (-a) := by ring
+      have hmain : bd * a ≤ (x - 1) * L := by
+        rw [hrewrite]
+        nlinarith
+      dsimp [N]
+      nlinarith
+  have hN_nonneg : 0 ≤ N := le_trans hL_nonneg hN
+  have hN_sq : L ^ 2 ≤ N ^ 2 :=
+    (sq_le_sq₀ hL_nonneg hN_nonneg).2 hN
+  have hidentity :
+      L * D ^ 2 = N ^ 2 + (y * L - bd * b) ^ 2 := by
+    dsimp [L, D, N, bd, a, b]
+    ring
+  have hLD : L * L ≤ L * D ^ 2 := by
+    rw [hidentity]
+    nlinarith [sq_nonneg (y * L - bd * b)]
+  have hD_ge_L : L ≤ D ^ 2 := by
+    by_contra hnot
+    have hlt : D ^ 2 < L := lt_of_not_ge hnot
+    have hmul_lt : L * D ^ 2 < L * L :=
+      mul_lt_mul_of_pos_left hlt hL_pos
+    nlinarith
+  dsimp [D, a, b] at hD_ge_L
+  have hD_eq : x * b - y * a = x * v - y * u := by
+    dsimp [a, b]
+    ring
+  rw [hD_eq] at hD_ge_L
+  exact le_trans hL hD_ge_L
+
+/--
+Same-side branch of the restored center-area proof, in coordinates.
+
+If the two outside centers both lie beyond the same right supporting side of
+the central square, are at mutual distance at least `1`, and the endpoint
+angles are non-obtuse, then the center-triangle area is at least `1 / 2`.
+-/
+lemma sameSideRight_triangleArea_ge_half
+    {B C : Point}
+    (hBx : 1 ≤ B.1) (hCx : 1 ≤ C.1)
+    (hBC : 1 ≤ sqDistance B C)
+    (hBdot : 0 ≤ dotAt B ((0, 0) : Point) C)
+    (hCdot : 0 ≤ dotAt C ((0, 0) : Point) B) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hdet_sq :
+      1 ≤ (B.1 * C.2 - B.2 * C.1) ^ 2 :=
+    sameSide_right_det_sq_ge_one
+      (x := B.1) (y := B.2) (u := C.1) (v := C.2)
+      hBx hCx
+      (by simpa [sqDistance, sub_eq_add_neg] using hBC)
+      (by
+        dsimp [dotAt] at hBdot ⊢
+        nlinarith)
+      (by
+        dsimp [dotAt] at hCdot ⊢
+        nlinarith)
+  have hdet_abs : 1 ≤ |B.1 * C.2 - B.2 * C.1| := by
+    have hsq : (1 : ℝ) ^ 2 ≤ |B.1 * C.2 - B.2 * C.1| ^ 2 := by
+      simpa [sq_abs] using hdet_sq
+    exact (sq_le_sq₀ (by norm_num) (abs_nonneg _)).1 hsq
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  simp only [sub_zero]
+  norm_num
+  linarith
+
 /--
 Axis-aligned extremal corner calculation used by the restored center-area
 argument.
