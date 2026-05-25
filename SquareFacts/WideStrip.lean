@@ -98,6 +98,55 @@ lemma ordered_unit_interval_chain_card_le_span
           linarith
 
 /--
+Order two disjoint open intervals by ordered points inside them.
+
+If `(a,b)` and `(c,d)` are disjoint, `x ∈ (a,b)`, `y ∈ (c,d)`, and
+`x <= y`, then the first interval lies weakly to the left of the second.
+-/
+lemma right_endpoint_le_left_endpoint_of_disjoint_Ioo_of_ordered_points
+    {a b c d x y : ℝ}
+    (hdisj : Disjoint (Set.Ioo a b) (Set.Ioo c d))
+    (hax : a < x) (hxb : x < b)
+    (hcy : c < y) (hyd : y < d)
+    (hxy : x ≤ y) :
+    b ≤ c := by
+  by_contra hnot
+  have hc_lt_b : c < b := lt_of_not_ge hnot
+  have ha_lt_d : a < d := lt_of_lt_of_le hax (le_trans hxy (le_of_lt hyd))
+  have hmax_lt_min : max a c < min b d := by
+    exact lt_min
+      (max_lt (lt_trans hax hxb) hc_lt_b)
+      (max_lt ha_lt_d (lt_trans hcy hyd))
+  obtain ⟨z, hzlo, hzhi⟩ := exists_between hmax_lt_min
+  have hz_left : z ∈ Set.Ioo a b := by
+    exact ⟨lt_of_le_of_lt (le_max_left _ _) hzlo,
+      lt_of_lt_of_le hzhi (min_le_left _ _)⟩
+  have hz_right : z ∈ Set.Ioo c d := by
+    exact ⟨lt_of_le_of_lt (le_max_right _ _) hzlo,
+      lt_of_lt_of_le hzhi (min_le_right _ _)⟩
+  exact (Set.disjoint_left.mp hdisj hz_left hz_right)
+
+/--
+Consecutive ordering for a chain of disjoint open intervals whose marked
+interior points have already been sorted.
+-/
+lemma ordered_interval_endpoints_of_disjoint_Ioo_chain
+    {k : ℕ} {l u f : ℕ → ℝ}
+    (hcontains : ∀ i, i < k → l i < f i ∧ f i < u i)
+    (hfoot_order : ∀ i, i + 1 < k → f i ≤ f (i + 1))
+    (hdisj : ∀ i, i + 1 < k →
+      Disjoint (Set.Ioo (l i) (u i)) (Set.Ioo (l (i + 1)) (u (i + 1)))) :
+    ∀ i, i + 1 < k → u i ≤ l (i + 1) := by
+  intro i hi
+  exact right_endpoint_le_left_endpoint_of_disjoint_Ioo_of_ordered_points
+    (hdisj i hi)
+    (hcontains i (by omega)).1
+    (hcontains i (by omega)).2
+    (hcontains (i + 1) hi).1
+    (hcontains (i + 1) hi).2
+    (hfoot_order i hi)
+
+/--
 Endpoint-chord interval packing for the exact very-narrow strip proof.
 
 If the two endpoint squares reserve half-unit intervals at the two ends of a
@@ -121,6 +170,31 @@ lemma ordered_middle_unit_intervals_endpoint_distance_lower
       (l := l) (u := u)
       hLU hleft hright hlen horder
   linarith
+
+/--
+Endpoint-chord interval packing when the middle intervals are represented by
+marked foot parameters.
+
+This combines the disjoint-interval ordering step with
+`ordered_middle_unit_intervals_endpoint_distance_lower`.  It is the abstract
+shape of the remaining line-chord assembly in the exact very-narrow strip
+proof once the middle chords have been enumerated in increasing foot parameter.
+-/
+lemma disjoint_ordered_middle_unit_intervals_endpoint_distance_lower
+    {k : ℕ} {ell : ℝ} {l u f : ℕ → ℝ}
+    (hell : 1 ≤ ell)
+    (hleft : (1 : ℝ) / 2 ≤ l 0)
+    (hright : ∀ i, i < k → u i ≤ ell - (1 : ℝ) / 2)
+    (hcontains : ∀ i, i < k → l i < f i ∧ f i < u i)
+    (hfoot_order : ∀ i, i + 1 < k → f i ≤ f (i + 1))
+    (hdisj : ∀ i, i + 1 < k →
+      Disjoint (Set.Ioo (l i) (u i)) (Set.Ioo (l (i + 1)) (u (i + 1))))
+    (hlen : ∀ i, i < k → 1 ≤ u i - l i) :
+    (k : ℝ) + 1 ≤ ell := by
+  exact ordered_middle_unit_intervals_endpoint_distance_lower
+    hell hleft hright hlen
+    (ordered_interval_endpoints_of_disjoint_Ioo_chain
+      hcontains hfoot_order hdisj)
 
 /--
 Odd-cardinality ordered upper-bound bridge for
