@@ -475,6 +475,7 @@ SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshol
 SquareFacts.ElementaryObstructions.concave_quadratic_threshold_of_endpoints
 SquareFacts.ElementaryObstructions.concave_quadratic_threshold_of_conditional_endpoints
 SquareFacts.ElementaryObstructions.concave_quadratic_threshold_of_left_endpoint_nonpos_slope
+SquareFacts.ElementaryObstructions.concave_quadratic_threshold_of_right_endpoint_pos_slope
 SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_neg_pos_signs
 SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_neg_neg_signs
 SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_pos_neg_signs
@@ -503,6 +504,8 @@ SquareFacts.ElementaryObstructions.actualSupport_threshold_disjunction_of_pos_ne
 SquareFacts.ElementaryObstructions.actualSupport_threshold_disjunction_of_pos_neg_signs_nonneg
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_neg_signs_of_pos
 SquareFacts.ElementaryObstructions.actualSupport_threshold_disjunction_of_neg_neg_signs_nonneg
+SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_pos_pos_signs_of_pos
+SquareFacts.ElementaryObstructions.actualSupport_threshold_disjunction_of_pos_pos_signs_nonneg
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_same_orientation
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le
@@ -1044,6 +1047,11 @@ reuse.
    original absolute-value threshold disjunction.  For the double-negative
    one-sided sign interval, Lean checks the decreasing-threshold ray from the
    relevant lower endpoint to the zero of the threshold and packages the full
-   nonnegative-coordinate absolute-value disjunction.  The remaining scalar
-   support work is the double-positive one-sided sign interval; a direct raw
-   `nlinarith` split is not the right remaining proof target.
+   nonnegative-coordinate absolute-value disjunction.  For the double-positive
+   one-sided sign interval, Lean checks the increasing-threshold ray from the
+   zero of the threshold to the relevant upper endpoint and packages the full
+   nonnegative-coordinate absolute-value disjunction under the ambient
+   nonnegative-weight hypothesis `0 <= α` needed by the axis boundary cases.
+   The four absolute-value sign branches of the scalar support split are now
+   checked; the remaining formalization work is to connect this packaged scalar
+   split back into the adjacent-contact center-area argument.

@@ -585,6 +585,39 @@ lemma concave_quadratic_threshold_of_left_endpoint_nonpos_slope
       hlr hlt htr hleft hright
 
 /--
+One-sided interpolation for an increasing positive threshold.
+
+If the linear threshold `t * A + B` has positive slope and nonpositive value at
+zero, then the positive part before a checked endpoint begins at its zero.
+Concavity between that zero and the checked endpoint gives the whole positive
+ray segment.
+-/
+lemma concave_quadratic_threshold_of_right_endpoint_pos_slope
+    {A B L r t : ℝ}
+    (htr : t ≤ r) (hA : 0 < A) (hB : B ≤ 0) (hL0 : 0 ≤ L)
+    (htpos : 0 < t * A + B)
+    (hright : (r * A + B) ^ 2 ≤ 4 * r * L) :
+    (t * A + B) ^ 2 ≤ 4 * t * L := by
+  let l : ℝ := (-B) / A
+  have hl0 : 0 ≤ l := by
+    dsimp [l]
+    exact div_nonneg (by linarith) (le_of_lt hA)
+  have hlt : l ≤ t := by
+    dsimp [l]
+    rw [div_le_iff₀ hA]
+    nlinarith
+  have hlr : l ≤ r := le_trans hlt htr
+  have hzero : l * A + B = 0 := by
+    dsimp [l]
+    field_simp [ne_of_gt hA]
+    ring
+  have hleft : (l * A + B) ^ 2 ≤ 4 * l * L := by
+    rw [hzero]
+    nlinarith [mul_nonneg hl0 hL0]
+  exact concave_quadratic_threshold_of_endpoints
+    hlr hlt htr hleft hright
+
+/--
 Representative sign simplification for the northwest actual-support threshold.
 
 When `β * s <= α * c` and `α * p <= β * q`, the positive threshold expression
@@ -2256,6 +2289,116 @@ lemma actualSupport_threshold_disjunction_of_neg_neg_signs_nonneg
                 ((((1 : ℝ) + c + s) / 2) * (((1 : ℝ) + p + q) / 2) - 1) := by
             ring
 
+/--
+Double-positive northwest sign case in the positive-threshold,
+nonzero-coordinate regime.
+
+The sign hypotheses put `α / β` to the left of both orientation ratios.  The
+linear threshold has positive slope in that ratio, so the positive part is
+controlled by the zero of the threshold and the relevant upper endpoint.
+-/
+lemma actualSupport_threshold_sq_of_pos_pos_signs_of_pos
+    {α β c s p q : ℝ}
+    (hβpos : 0 < β) (hcpos : 0 < c) (hppos : 0 < p)
+    (hs0 : 0 ≤ s) (hq0 : 0 ≤ q)
+    (hcircle₁ : c ^ 2 + s ^ 2 = 1)
+    (hcircle₂ : p ^ 2 + q ^ 2 = 1)
+    (hB : α * c ≤ β * s)
+    (hC : α * p ≤ β * q)
+    (hpositive :
+      0 < α * (1 + 2 * c + p - q) + β * (1 - c - s)) :
+    (α * (1 + 2 * c + p - q) + β * (1 - c - s)) ^ 2
+      ≤ 4 * α * β * ((1 + c + s) * (1 + p + q) - 4) := by
+  let A : ℝ := 1 + 2 * c + p - q
+  let B : ℝ := 1 - c - s
+  let L : ℝ := (1 + c + s) * (1 + p + q) - 4
+  have hc0 : 0 ≤ c := le_of_lt hcpos
+  have hp0 : 0 ≤ p := le_of_lt hppos
+  have hc : c ≠ 0 := ne_of_gt hcpos
+  have hp : p ≠ 0 := ne_of_gt hppos
+  have hβne : β ≠ 0 := ne_of_gt hβpos
+  have hratio := ratio_bounds_of_pos_pos_signs
+    (α := α) (β := β) (c := c) (s := s) (p := p) (q := q)
+    hβpos hcpos hppos hB hC
+  have hq_le_one : q ≤ 1 := by nlinarith [sq_nonneg p, sq_nonneg (q - 1)]
+  have hApos : 0 < A := by
+    dsimp [A]
+    nlinarith
+  have hB_nonpos : B ≤ 0 := by
+    have hcs : 1 ≤ c + s := one_le_add_of_nonneg_unit hc0 hs0 hcircle₁
+    dsimp [B]
+    linarith
+  have hL0 : 0 ≤ L := by
+    dsimp [L]
+    exact actualSupport_threshold_product_sub_four_nonneg
+      hc0 hs0 hp0 hq0 hcircle₁ hcircle₂
+  have htpos : 0 < (α / β) * A + B := by
+    have hmul := mul_pos hβpos hpositive
+    have hrewrite :
+        β * ((α / β) * A + B) =
+          α * (1 + 2 * c + p - q) + β * (1 - c - s) := by
+      dsimp [A, B]
+      field_simp [hβne]
+    nlinarith
+  have hendpoint :
+      ((α / β) * A + B) ^ 2 ≤ 4 * (α / β) * L := by
+    by_cases horder_le : p * s ≤ q * c
+    · have hleft_endpoint :=
+        actualSupport_left_endpoint_threshold_of_cross_le
+          hcpos hs0 hp0 hq0 hcircle₁ hcircle₂ horder_le
+      have hright :
+          ((s / c) * A + B) ^ 2 ≤ 4 * (s / c) * L := by
+        have hrewrite :
+            (s / c) * A + B = (s / c) * (1 + p - q) + (1 - c + s) := by
+          dsimp [A, B]
+          field_simp [hc]
+          ring
+        simpa [L, hrewrite] using hleft_endpoint
+      exact concave_quadratic_threshold_of_right_endpoint_pos_slope
+        (A := A) (B := B) (L := L) (r := s / c) (t := α / β)
+        hratio.1 hApos hB_nonpos hL0 htpos hright
+    · have horder_ge : q * c ≤ s * p := by nlinarith
+      have hendpoint_pos : 0 < (q / p) * A + B := by
+        have hmul := mul_le_mul_of_nonneg_right hratio.2 (le_of_lt hApos)
+        nlinarith
+      have hendpoint_pos' :
+          0 < (q / p) * (1 + 2 * c - p - q) + (1 - c - s + 2 * q) := by
+        have hrewrite :
+            (q / p) * (1 + 2 * c - p - q) + (1 - c - s + 2 * q)
+              = (q / p) * A + B := by
+          dsimp [A, B]
+          field_simp [hp]
+          ring
+        rwa [hrewrite]
+      have hright :
+          ((q / p) * A + B) ^ 2 ≤ 4 * (q / p) * L := by
+        have hlower :=
+          actualSupport_lower_endpoint_threshold_of_pos_neg_cross_ge_of_pos
+            hc0 hs0 hppos hq0 hcircle₁ hcircle₂ horder_ge hendpoint_pos'
+        have hrewrite :
+            (q / p) * (1 + 2 * c - p - q) + (1 - c - s + 2 * q)
+              = (q / p) * A + B := by
+          dsimp [A, B]
+          field_simp [hp]
+          ring
+        simpa [L, hrewrite] using hlower
+      exact concave_quadratic_threshold_of_right_endpoint_pos_slope
+        (A := A) (B := B) (L := L) (r := q / p) (t := α / β)
+        hratio.2 hApos hB_nonpos hL0 htpos hright
+  have hscale := mul_le_mul_of_nonneg_left hendpoint (sq_nonneg β)
+  have hleft_scale :
+      β ^ 2 * (((α / β) * A + B) ^ 2) =
+        (α * (1 + 2 * c + p - q) + β * (1 - c - s)) ^ 2 := by
+    dsimp [A, B]
+    field_simp [hβne]
+  have hright_scale :
+      β ^ 2 * (4 * (α / β) * L) =
+        4 * α * β * ((1 + c + s) * (1 + p + q) - 4) := by
+    dsimp [L]
+    field_simp [hβne]
+  rw [hleft_scale, hright_scale] at hscale
+  simpa [A, B, L, mul_comm, mul_left_comm, mul_assoc] using hscale
+
 private lemma axisSupport_q_mul_one_add_sub_le
     {p q : ℝ} (_hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
     (hcircle : p ^ 2 + q ^ 2 = 1) :
@@ -2469,6 +2612,90 @@ lemma actualSupport_threshold_disjunction_of_pos_neg_signs_nonneg
     · have hcpos : 0 < c := lt_of_le_of_ne hc0 (Ne.symm hc_eq)
       exact actualSupport_threshold_disjunction_of_pos_neg_signs_cross_ge_of_pos
         hβpos hcpos hppos hs0 hq0 hcircle₁ hcircle₂ hB hC
+
+/--
+Actual absolute-value disjunction for the double-positive northwest sign case.
+
+At the two zero-coordinate boundaries this is exactly one of the checked axis
+support disjunctions.  The explicit `0 <= α` hypothesis is the ambient
+nonnegative-weight assumption needed for those axis boundary reductions.
+-/
+lemma actualSupport_threshold_disjunction_of_pos_pos_signs_nonneg
+    {α β c s p q : ℝ}
+    (hα0 : 0 ≤ α) (hβpos : 0 < β) (hc0 : 0 ≤ c) (hp0 : 0 ≤ p)
+    (hs0 : 0 ≤ s) (hq0 : 0 ≤ q)
+    (hcircle₁ : c ^ 2 + s ^ 2 = 1)
+    (hcircle₂ : p ^ 2 + q ^ 2 = 1)
+    (hB : α * c ≤ β * s)
+    (hC : α * p ≤ β * q) :
+    α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+        - ((|β * s - α * c| + α * s + β * c) / 2
+            + (|β * q - α * p| + α * q + β * p) / 2) ≤ 0 ∨
+      (α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+          - ((|β * s - α * c| + α * s + β * c) / 2
+              + (|β * q - α * p| + α * q + β * p) / 2)) ^ 2
+        ≤ 4 * α * β *
+          ((((1 : ℝ) + c + s) / 2) * (((1 : ℝ) + p + q) / 2) - 1) := by
+  by_cases hc_eq : c = 0
+  · subst c
+    have hs_one : s = 1 := by nlinarith [sq_nonneg (s - 1)]
+    subst s
+    have haxis :=
+      axisRight_actualSupport_threshold_disjunction
+        (α := α) (β := β) (p := p) (q := q)
+        hα0 (le_of_lt hβpos) hp0 hq0 hcircle₂
+    have hβabs : |β| = β := abs_of_pos hβpos
+    simpa [hβabs, add_comm, add_left_comm, add_assoc, mul_comm,
+      mul_left_comm, mul_assoc] using haxis
+  · have hcpos : 0 < c := lt_of_le_of_ne hc0 (Ne.symm hc_eq)
+    by_cases hp_eq : p = 0
+    · subst p
+      have hq_one : q = 1 := by nlinarith [sq_nonneg (q - 1)]
+      subst q
+      have haxis :=
+        axisUpper_actualSupport_threshold_disjunction
+          (α := α) (β := β) (c := c) (s := s)
+          hα0 (le_of_lt hβpos) hc0 hs0 hcircle₁
+      have hβabs : |β| = β := abs_of_pos hβpos
+      simpa [hβabs, add_comm, add_left_comm, add_assoc, mul_comm,
+        mul_left_comm, mul_assoc] using haxis
+    · have hppos : 0 < p := lt_of_le_of_ne hp0 (Ne.symm hp_eq)
+      by_cases hthreshold_nonpos :
+          α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+              - ((|β * s - α * c| + α * s + β * c) / 2
+                  + (|β * q - α * p| + α * q + β * p) / 2) ≤ 0
+      · exact Or.inl hthreshold_nonpos
+      · refine Or.inr ?_
+        have hthreshold_pos :
+            0 <
+              α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+                - ((|β * s - α * c| + α * s + β * c) / 2
+                    + (|β * q - α * p| + α * q + β * p) / 2) :=
+          lt_of_not_ge hthreshold_nonpos
+        have hexpr :=
+          actualSupport_threshold_expr_of_pos_pos_signs
+            (α := α) (β := β) (c := c) (s := s) (p := p) (q := q) hB hC
+        have hpositive :
+            0 < α * (1 + 2 * c + p - q) + β * (1 - c - s) := by
+          rw [hexpr] at hthreshold_pos
+          nlinarith
+        have hsimp :=
+          actualSupport_threshold_sq_of_pos_pos_signs_of_pos
+            (α := α) (β := β) (c := c) (s := s) (p := p) (q := q)
+            hβpos hcpos hppos hs0 hq0 hcircle₁ hcircle₂ hB hC hpositive
+        calc
+          (α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+                - ((|β * s - α * c| + α * s + β * c) / 2
+                    + (|β * q - α * p| + α * q + β * p) / 2)) ^ 2
+              = ((α * (1 + 2 * c + p - q) + β * (1 - c - s)) / 2) ^ 2 := by
+            rw [hexpr]
+          _ = (α * (1 + 2 * c + p - q) + β * (1 - c - s)) ^ 2 / 4 := by
+            ring
+          _ ≤ (4 * α * β * ((1 + c + s) * (1 + p + q) - 4)) / 4 := by
+            exact div_le_div_of_nonneg_right hsimp (by norm_num)
+          _ = 4 * α * β *
+                ((((1 : ℝ) + c + s) / 2) * (((1 : ℝ) + p + q) / 2) - 1) := by
+            ring
 
 /--
 Guardrail for the remaining northwest-support calculation.

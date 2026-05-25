@@ -223,8 +223,14 @@ expression as the threshold disjunction consumed by the adjacent-corner
 determinant criterion.  For the double-negative one-sided sign interval, Lean
 checks the decreasing-threshold ray from the relevant lower endpoint to the zero
 of the threshold and packages the full nonnegative-coordinate absolute-value
-disjunction.  The remaining scalar work is the double-positive one-sided sign
-interval; it is not a new assumed input.
+disjunction.  For the double-positive one-sided sign interval, Lean checks the
+increasing-threshold ray from the zero of the threshold to the relevant upper
+endpoint and packages the full nonnegative-coordinate absolute-value
+disjunction under the ambient nonnegative-weight hypothesis \(0\leq\alpha\)
+needed by the axis boundary cases.  Thus all four absolute-value sign branches
+of the scalar support split are now checked; the remaining formalization work is
+to connect this packaged scalar split back into the adjacent-contact
+center-area argument.  It is not a new assumed input.
 Lean also applies the earlier not-southeast observation to the natural finite-axis
 relative-separation threshold: if either outside square's southeast-oriented
 displayed second normal supplies the separating axis, then the determinant is
