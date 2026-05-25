@@ -142,9 +142,10 @@ strict support box, and the right/upward overhang bounds
 `2*x - 1 < |c| + |s|` and `2*y - 1 < |c| + |s|`.  Lean also proves that any
 unit support-function separator between the normalized central square and this
 upper-right crossing square points northeast.  The separator-direction lemma is
-now generalized to any central-crossing square whose center lies in the closed
-first quadrant, so the proof can use the same contact direction when the
-outside-center split gives `y >= 1 / 2` instead of `x >= 1 / 2`.
+now generalized to all four closed quadrants by reflection: northeast,
+northwest, southeast, or southwest according to the signs of the crossing
+center, with existential separator versions packaged directly from
+disjointness.
 Numerical testing did not find a counterexample to the center-area lemma, but
 the formal proof still needs a real argument for that case rather than a new
 assumed input.
@@ -311,6 +312,12 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_upperRightCentralCrossing`,
   `SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_northeast_of_nonneg`,
   `SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_originCentralCrossing_nonneg`,
+  `SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_northwest_of_nonpos_nonneg`,
+  `SquareFacts.ElementaryObstructions.exists_northwest_unitSeparator_of_originCentralCrossing_nonpos_nonneg`,
+  `SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_southeast_of_nonneg_nonpos`,
+  `SquareFacts.ElementaryObstructions.exists_southeast_unitSeparator_of_originCentralCrossing_nonneg_nonpos`,
+  `SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_southwest_of_nonpos_nonpos`,
+  `SquareFacts.ElementaryObstructions.exists_southwest_unitSeparator_of_originCentralCrossing_nonpos_nonpos`,
   `SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch`,
@@ -408,10 +415,10 @@ used for the even wide-strip lower thresholds.
   coordinate overhang bounds available after the symmetry reduction.  The
   corresponding separator lemma proves that every unit support-function
   separator between the normalized central square and that upper-right crossing
-  square points northeast.  The first-quadrant generalization combines the
-  outside-center four-case split with coordinate swap, so the same northeast
-  separator conclusion is available whenever a central-crossing center has
-  nonnegative coordinates.
+  square points northeast.  Reflection now gives the corresponding all-quadrant
+  forms: northeast for nonnegative coordinates, northwest for `x <= 0 <= y`,
+  southeast for `y <= 0 <= x`, and southwest for nonpositive coordinates, with
+  existential versions packaged directly from disjointness.
 - `SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides`
   and
   `SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides`:

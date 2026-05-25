@@ -429,6 +429,12 @@ SquareFacts.ElementaryObstructions.upperRightCentralCrossing_unitSeparator_north
 SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_upperRightCentralCrossing
 SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_northeast_of_nonneg
 SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_originCentralCrossing_nonneg
+SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_northwest_of_nonpos_nonneg
+SquareFacts.ElementaryObstructions.exists_northwest_unitSeparator_of_originCentralCrossing_nonpos_nonneg
+SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_southeast_of_nonneg_nonpos
+SquareFacts.ElementaryObstructions.exists_southeast_unitSeparator_of_originCentralCrossing_nonneg_nonpos
+SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_southwest_of_nonpos_nonpos
+SquareFacts.ElementaryObstructions.exists_southwest_unitSeparator_of_originCentralCrossing_nonpos_nonpos
 SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch
@@ -995,9 +1001,11 @@ reuse.
    `2*y - 1 < |c| + |s|`.  It also proves the first contact-direction fact for
    this representative: any unit support-function separator between the
    normalized central square and the crossing square points northeast.  This
-   separator-direction fact is now also checked for any central-crossing square
-   whose center lies in the closed first quadrant, using the four-case
-   outside-center split and coordinate swap.
+   separator-direction fact is now also checked in all four closed quadrants:
+   northeast for nonnegative coordinates, northwest for `x <= 0 <= y`,
+   southeast for `y <= 0 <= x`, and southwest for nonpositive coordinates.
+   Each non-first-quadrant form is obtained by reflecting the first-quadrant
+   theorem, so the formal proof does not add a new geometric assumption.
    The recovered
    `three_unit_squares_rectangle.tex` proof sketch follows this intended
    minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
@@ -1146,7 +1154,6 @@ reuse.
    `UpperRightCentralCrossingCompactBranch` suffices for the full center-area
    lemma, and Lean records the corresponding annular/support-box scalar
    constraints and northeast central-square separator for that upper-right
-   center.  The northeast separator statement is also generalized to any
-   central-crossing outside center in the closed first quadrant, so future
-   branches can use it when the large coordinate is vertical rather than
-   horizontal.
+   center.  The separator statement is now generalized by reflection to all
+   four closed quadrants, giving the expected northeast, northwest, southeast,
+   or southwest sign pattern for the unit support separator.

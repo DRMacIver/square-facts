@@ -17447,6 +17447,321 @@ theorem exists_northeast_unitSeparator_of_originCentralCrossing_nonneg
       hB_x_nonneg hB_y_nonneg hunit hsep'⟩
 
 /--
+Second-quadrant central-crossing separator direction.
+
+This is the first-quadrant direction reflected in the vertical axis.
+-/
+lemma originCentralCrossing_unitSeparator_northwest_of_nonpos_nonneg
+    {B : Point} {cB sB a b : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hBcross : originCentralCrossing B cB sB)
+    (hBoutside :
+      (1 : ℝ) / 2 ≤ B.1 ∨ B.1 ≤ -(1 : ℝ) / 2 ∨
+        (1 : ℝ) / 2 ≤ B.2 ∨ B.2 ≤ -(1 : ℝ) / 2)
+    (hB_x_nonpos : B.1 ≤ 0)
+    (hB_y_nonneg : 0 ≤ B.2)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (hsep :
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2) :
+    a < 0 ∧ 0 < b := by
+  let B' : Point := ((-B.1, B.2) : Point)
+  have hcircleB' : cB ^ 2 + (-sB) ^ 2 = 1 := by
+    nlinarith [hcircleB]
+  have hBcross' : originCentralCrossing B' cB (-sB) := by
+    simpa [B'] using originCentralCrossing_reflectFirst hcircleB hBcross
+  have houtside' :
+      (1 : ℝ) / 2 ≤ B'.1 ∨ B'.1 ≤ -(1 : ℝ) / 2 ∨
+        (1 : ℝ) / 2 ≤ B'.2 ∨ B'.2 ≤ -(1 : ℝ) / 2 := by
+    rcases hBoutside with hright | hleft | habove | hbelow
+    · right
+      left
+      dsimp [B']
+      linarith
+    · left
+      dsimp [B']
+      linarith
+    · right
+      right
+      left
+      simpa [B'] using habove
+    · right
+      right
+      right
+      simpa [B'] using hbelow
+  have hunit' : (-a) ^ 2 + b ^ 2 = 1 := by
+    nlinarith [hunit]
+  have hsep' :
+      (|-a| + |b|) / 2
+          + (|(-a) * cB + b * (-sB)| + |-((-a) * (-sB)) + b * cB|) / 2
+        ≤ (-a) * B'.1 + b * B'.2 := by
+    have hleft_eq :
+        (|-a| + |b|) / 2
+            + (|(-a) * cB + b * (-sB)| + |-((-a) * (-sB)) + b * cB|) / 2 =
+          (|a| + |b|) / 2
+            + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2 := by
+      have h₁ : (-a) * cB + b * (-sB) = -(a * cB + b * sB) := by
+        ring
+      have h₂ : -((-a) * (-sB)) + b * cB = -(a * sB) + b * cB := by
+        ring
+      rw [h₁, h₂, abs_neg, abs_neg]
+    have hrhs_eq : (-a) * B'.1 + b * B'.2 = a * B.1 + b * B.2 := by
+      dsimp [B']
+      ring
+    rwa [hleft_eq, hrhs_eq]
+  have hsigns :=
+    originCentralCrossing_unitSeparator_northeast_of_nonneg
+      (B := B') (cB := cB) (sB := -sB) (a := -a) (b := b)
+      hcircleB' hBcross' houtside'
+      (by dsimp [B']; linarith) (by simpa [B'] using hB_y_nonneg)
+      hunit' hsep'
+  exact ⟨by linarith [hsigns.1], hsigns.2⟩
+
+/--
+Disjointness supplies a northwest unit support separator for any
+central-crossing square whose center lies in the closed second quadrant.
+-/
+theorem exists_northwest_unitSeparator_of_originCentralCrossing_nonpos_nonneg
+    {B : Point} {cB sB : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hOB : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB))
+    (hBcross : originCentralCrossing B cB sB)
+    (hB_x_nonpos : B.1 ≤ 0)
+    (hB_y_nonneg : 0 ≤ B.2) :
+    ∃ a b : ℝ,
+      a ^ 2 + b ^ 2 = 1 ∧
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2 ∧
+      a < 0 ∧ 0 < b := by
+  obtain ⟨a, b, hunit, hsep⟩ :=
+    exists_unitDirection_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare
+      (p := ((0, 0) : Point)) (q := B)
+      (c₁ := 1) (s₁ := 0) (c₂ := cB) (s₂ := sB)
+      (by norm_num) hcircleB hOB
+  have hsep' :
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2 := by
+    simpa using hsep
+  exact ⟨a, b, hunit, hsep',
+    originCentralCrossing_unitSeparator_northwest_of_nonpos_nonneg
+      hcircleB hBcross (center_four_cases_of_disjoint_origin hOB)
+      hB_x_nonpos hB_y_nonneg hunit hsep'⟩
+
+/--
+Fourth-quadrant central-crossing separator direction.
+
+This is the first-quadrant direction reflected in the horizontal axis.
+-/
+lemma originCentralCrossing_unitSeparator_southeast_of_nonneg_nonpos
+    {B : Point} {cB sB a b : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hBcross : originCentralCrossing B cB sB)
+    (hBoutside :
+      (1 : ℝ) / 2 ≤ B.1 ∨ B.1 ≤ -(1 : ℝ) / 2 ∨
+        (1 : ℝ) / 2 ≤ B.2 ∨ B.2 ≤ -(1 : ℝ) / 2)
+    (hB_x_nonneg : 0 ≤ B.1)
+    (hB_y_nonpos : B.2 ≤ 0)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (hsep :
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2) :
+    0 < a ∧ b < 0 := by
+  let B' : Point := ((B.1, -B.2) : Point)
+  have hcircleB' : cB ^ 2 + (-sB) ^ 2 = 1 := by
+    nlinarith [hcircleB]
+  have hBcross' : originCentralCrossing B' cB (-sB) := by
+    simpa [B'] using originCentralCrossing_reflectSecond hcircleB hBcross
+  have houtside' :
+      (1 : ℝ) / 2 ≤ B'.1 ∨ B'.1 ≤ -(1 : ℝ) / 2 ∨
+        (1 : ℝ) / 2 ≤ B'.2 ∨ B'.2 ≤ -(1 : ℝ) / 2 := by
+    rcases hBoutside with hright | hleft | habove | hbelow
+    · left
+      simpa [B'] using hright
+    · right
+      left
+      simpa [B'] using hleft
+    · right
+      right
+      right
+      dsimp [B']
+      linarith
+    · right
+      right
+      left
+      dsimp [B']
+      linarith
+  have hunit' : a ^ 2 + (-b) ^ 2 = 1 := by
+    nlinarith [hunit]
+  have hsep' :
+      (|a| + |-b|) / 2
+          + (|a * cB + (-b) * (-sB)| + |-(a * (-sB)) + (-b) * cB|) / 2
+        ≤ a * B'.1 + (-b) * B'.2 := by
+    have hleft_eq :
+        (|a| + |-b|) / 2
+            + (|a * cB + (-b) * (-sB)| + |-(a * (-sB)) + (-b) * cB|) / 2 =
+          (|a| + |b|) / 2
+            + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2 := by
+      have h₁ : a * cB + (-b) * (-sB) = a * cB + b * sB := by
+        ring
+      have h₂ : -(a * (-sB)) + (-b) * cB = - (-(a * sB) + b * cB) := by
+        ring
+      rw [h₁, h₂, abs_neg, abs_neg]
+    have hrhs_eq : a * B'.1 + (-b) * B'.2 = a * B.1 + b * B.2 := by
+      dsimp [B']
+      ring
+    rwa [hleft_eq, hrhs_eq]
+  have hsigns :=
+    originCentralCrossing_unitSeparator_northeast_of_nonneg
+      (B := B') (cB := cB) (sB := -sB) (a := a) (b := -b)
+      hcircleB' hBcross' houtside'
+      (by simpa [B'] using hB_x_nonneg) (by dsimp [B']; linarith)
+      hunit' hsep'
+  exact ⟨hsigns.1, by linarith [hsigns.2]⟩
+
+/--
+Disjointness supplies a southeast unit support separator for any
+central-crossing square whose center lies in the closed fourth quadrant.
+-/
+theorem exists_southeast_unitSeparator_of_originCentralCrossing_nonneg_nonpos
+    {B : Point} {cB sB : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hOB : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB))
+    (hBcross : originCentralCrossing B cB sB)
+    (hB_x_nonneg : 0 ≤ B.1)
+    (hB_y_nonpos : B.2 ≤ 0) :
+    ∃ a b : ℝ,
+      a ^ 2 + b ^ 2 = 1 ∧
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2 ∧
+      0 < a ∧ b < 0 := by
+  obtain ⟨a, b, hunit, hsep⟩ :=
+    exists_unitDirection_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare
+      (p := ((0, 0) : Point)) (q := B)
+      (c₁ := 1) (s₁ := 0) (c₂ := cB) (s₂ := sB)
+      (by norm_num) hcircleB hOB
+  have hsep' :
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2 := by
+    simpa using hsep
+  exact ⟨a, b, hunit, hsep',
+    originCentralCrossing_unitSeparator_southeast_of_nonneg_nonpos
+      hcircleB hBcross (center_four_cases_of_disjoint_origin hOB)
+      hB_x_nonneg hB_y_nonpos hunit hsep'⟩
+
+/--
+Third-quadrant central-crossing separator direction.
+
+This is the fourth-quadrant direction reflected in the vertical axis.
+-/
+lemma originCentralCrossing_unitSeparator_southwest_of_nonpos_nonpos
+    {B : Point} {cB sB a b : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hBcross : originCentralCrossing B cB sB)
+    (hBoutside :
+      (1 : ℝ) / 2 ≤ B.1 ∨ B.1 ≤ -(1 : ℝ) / 2 ∨
+        (1 : ℝ) / 2 ≤ B.2 ∨ B.2 ≤ -(1 : ℝ) / 2)
+    (hB_x_nonpos : B.1 ≤ 0)
+    (hB_y_nonpos : B.2 ≤ 0)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (hsep :
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2) :
+    a < 0 ∧ b < 0 := by
+  let B' : Point := ((-B.1, B.2) : Point)
+  have hcircleB' : cB ^ 2 + (-sB) ^ 2 = 1 := by
+    nlinarith [hcircleB]
+  have hBcross' : originCentralCrossing B' cB (-sB) := by
+    simpa [B'] using originCentralCrossing_reflectFirst hcircleB hBcross
+  have houtside' :
+      (1 : ℝ) / 2 ≤ B'.1 ∨ B'.1 ≤ -(1 : ℝ) / 2 ∨
+        (1 : ℝ) / 2 ≤ B'.2 ∨ B'.2 ≤ -(1 : ℝ) / 2 := by
+    rcases hBoutside with hright | hleft | habove | hbelow
+    · right
+      left
+      dsimp [B']
+      linarith
+    · left
+      dsimp [B']
+      linarith
+    · right
+      right
+      left
+      simpa [B'] using habove
+    · right
+      right
+      right
+      simpa [B'] using hbelow
+  have hunit' : (-a) ^ 2 + b ^ 2 = 1 := by
+    nlinarith [hunit]
+  have hsep' :
+      (|-a| + |b|) / 2
+          + (|(-a) * cB + b * (-sB)| + |-((-a) * (-sB)) + b * cB|) / 2
+        ≤ (-a) * B'.1 + b * B'.2 := by
+    have hleft_eq :
+        (|-a| + |b|) / 2
+            + (|(-a) * cB + b * (-sB)| + |-((-a) * (-sB)) + b * cB|) / 2 =
+          (|a| + |b|) / 2
+            + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2 := by
+      have h₁ : (-a) * cB + b * (-sB) = -(a * cB + b * sB) := by
+        ring
+      have h₂ : -((-a) * (-sB)) + b * cB = -(a * sB) + b * cB := by
+        ring
+      rw [h₁, h₂, abs_neg, abs_neg]
+    have hrhs_eq : (-a) * B'.1 + b * B'.2 = a * B.1 + b * B.2 := by
+      dsimp [B']
+      ring
+    rwa [hleft_eq, hrhs_eq]
+  have hsigns :=
+    originCentralCrossing_unitSeparator_southeast_of_nonneg_nonpos
+      (B := B') (cB := cB) (sB := -sB) (a := -a) (b := b)
+      hcircleB' hBcross' houtside'
+      (by dsimp [B']; linarith) (by simpa [B'] using hB_y_nonpos)
+      hunit' hsep'
+  exact ⟨by linarith [hsigns.1], hsigns.2⟩
+
+/--
+Disjointness supplies a southwest unit support separator for any
+central-crossing square whose center lies in the closed third quadrant.
+-/
+theorem exists_southwest_unitSeparator_of_originCentralCrossing_nonpos_nonpos
+    {B : Point} {cB sB : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hOB : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB))
+    (hBcross : originCentralCrossing B cB sB)
+    (hB_x_nonpos : B.1 ≤ 0)
+    (hB_y_nonpos : B.2 ≤ 0) :
+    ∃ a b : ℝ,
+      a ^ 2 + b ^ 2 = 1 ∧
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2 ∧
+      a < 0 ∧ b < 0 := by
+  obtain ⟨a, b, hunit, hsep⟩ :=
+    exists_unitDirection_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare
+      (p := ((0, 0) : Point)) (q := B)
+      (c₁ := 1) (s₁ := 0) (c₂ := cB) (s₂ := sB)
+      (by norm_num) hcircleB hOB
+  have hsep' :
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2 := by
+    simpa using hsep
+  exact ⟨a, b, hunit, hsep',
+    originCentralCrossing_unitSeparator_southwest_of_nonpos_nonpos
+      hcircleB hBcross (center_four_cases_of_disjoint_origin hOB)
+      hB_x_nonpos hB_y_nonpos hunit hsep'⟩
+
+/--
 Representative right-half-plane central-crossing branch.
 
 By reflection, coordinate swap, and interchange of the two outside squares,
