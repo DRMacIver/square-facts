@@ -9102,6 +9102,102 @@ lemma adjacentRightAbove_det_ge_one_of_northwest_actualSupport_disjunction
     hBsmall hCsmall hBCsmall hdot hunit ha0 hb0 hsep hthreshold
 
 /--
+Arbitrary-orientation northwest support calculation.
+
+For nonnegative displayed orientations, the scalar support-threshold package
+proves the disjunction required by
+`adjacentRightAbove_det_ge_one_of_northwest_actualSupport_disjunction`.  Thus a
+supplied northwest separating unit normal already forces the determinant bound.
+-/
+lemma adjacentRightAbove_det_ge_one_of_northwest_actualSupport
+    {B C : Point} {cB sB cC sC a b : ℝ}
+    (hcB0 : 0 ≤ cB) (hsB0 : 0 ≤ sB)
+    (hcC0 : 0 ≤ cC) (hsC0 : 0 ≤ sC)
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (ha0 : a ≤ 0) (hbpos : 0 < b)
+    (hsep :
+      (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2
+        ≤ a * (C.1 - B.1) + b * (C.2 - B.2)) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  have hthreshold₀ :=
+    actualSupport_threshold_disjunction_nonneg
+      (α := -a) (β := b) (c := cB) (s := sB) (p := cC) (q := sC)
+      (by linarith) hbpos hcB0 hcC0 hsB0 hsC0 hcircleB hcircleC
+  have habsB₁ : |b * sB - (-a) * cB| = |a * cB + b * sB| := by
+    have hinner : b * sB - (-a) * cB = a * cB + b * sB := by ring
+    rw [hinner]
+  have habsC₁ : |b * sC - (-a) * cC| = |a * cC + b * sC| := by
+    have hinner : b * sC - (-a) * cC = a * cC + b * sC := by ring
+    rw [hinner]
+  have hb0 : 0 ≤ b := le_of_lt hbpos
+  have habsB₂ : |-(a * sB) + b * cB| = -(a * sB) + b * cB := by
+    exact abs_of_nonneg (by
+      have hleft : 0 ≤ -(a * sB) := by
+        have hmul : a * sB ≤ 0 := mul_nonpos_of_nonpos_of_nonneg ha0 hsB0
+        linarith
+      have hright : 0 ≤ b * cB := mul_nonneg hb0 hcB0
+      linarith)
+  have habsC₂ : |-(a * sC) + b * cC| = -(a * sC) + b * cC := by
+    exact abs_of_nonneg (by
+      have hleft : 0 ≤ -(a * sC) := by
+        have hmul : a * sC ≤ 0 := mul_nonpos_of_nonpos_of_nonneg ha0 hsC0
+        linarith
+      have hright : 0 ≤ b * cC := mul_nonneg hb0 hcC0
+      linarith)
+  have habsB₂' : |cB * b + -(sB * a)| = cB * b + -(sB * a) := by
+    exact abs_of_nonneg (by
+      have hleft : 0 ≤ cB * b := mul_nonneg hcB0 hb0
+      have hright : 0 ≤ -(sB * a) := by
+        have hmul : sB * a ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hsB0 ha0
+        linarith
+      linarith)
+  have habsC₂' : |cC * b + -(sC * a)| = cC * b + -(sC * a) := by
+    exact abs_of_nonneg (by
+      have hleft : 0 ≤ cC * b := mul_nonneg hcC0 hb0
+      have hright : 0 ≤ -(sC * a) := by
+        have hmul : sC * a ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hsC0 ha0
+        linarith
+      linarith)
+  have hsupport_eq :
+      (|b * sB - (-a) * cB| + (-a) * sB + b * cB) / 2
+          + (|b * sC - (-a) * cC| + (-a) * sC + b * cC) / 2
+        =
+        (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+          + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2 := by
+    rw [habsB₁, habsC₁, habsB₂, habsC₂]
+    ring
+  have hthreshold :
+      (-a) * (((1 : ℝ) + cB + sB) / 2)
+          + b * (((1 : ℝ) + cC + sC) / 2)
+          - ((|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+              + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2) ≤ 0 ∨
+        ((-a) * (((1 : ℝ) + cB + sB) / 2)
+            + b * (((1 : ℝ) + cC + sC) / 2)
+            - ((|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+                + (|a * cC + b * sC| + |-(a * sC) + b * cC|) / 2)) ^ 2
+          ≤
+            4 * (-a) * b *
+              ((((1 : ℝ) + cB + sB) / 2) * (((1 : ℝ) + cC + sC) / 2) - 1) := by
+    simpa [hsupport_eq, habsB₂', habsC₂', sub_eq_add_neg, add_comm,
+      add_left_comm, add_assoc, mul_comm, mul_left_comm, mul_assoc] using hthreshold₀
+  exact adjacentRightAbove_det_ge_one_of_northwest_actualSupport_disjunction
+    (B := B) (C := C) (cB := cB) (sB := sB) (cC := cC) (sC := sC)
+    (a := a) (b := b)
+    hcB0 hsB0 hcC0 hsC0 hcircleB hcircleC hB_right hC_above
+    hBsmall hCsmall hBCsmall hdot hunit ha0 hb0 hsep hthreshold
+
+/--
 Axis-aligned right-square subcase of the northwest support calculation.
 
 When the right outside square has displayed orientation `(1, 0)`, the actual
@@ -9335,6 +9431,89 @@ theorem exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
     adjacentRightAbove_unitSeparator_northwest_of_det_lt_one
       hcB0 hsB0 hcC0 hsC0 hcircleB hcircleC hB_right hC_above
       hBsmall hCsmall hBCsmall hdot hdet hunit hsep⟩
+
+/--
+Arbitrary-orientation right/upper adjacent branch from actual disjointness.
+
+After replacing each displayed orientation by an equivalent nonnegative one,
+determinant failure would supply a northwest unit separator.  The arbitrary
+northwest support calculation rules that out, so the determinant is at least
+`1`.
+-/
+lemma adjacentRightAbove_det_ge_one_of_arbitrary_disjoint
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C)
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    1 ≤ B.1 * C.2 - B.2 * C.1 := by
+  obtain ⟨cB', sB', hcB'0, hsB'0, hcircleB', _hsumB', hBeq⟩ :=
+    exists_nonneg_orientation_openUnitSquare_eq B cB sB hcircleB
+  obtain ⟨cC', sC', hcC'0, hsC'0, hcircleC', _hsumC', hCeq⟩ :=
+    exists_nonneg_orientation_openUnitSquare_eq C cC sC hcircleC
+  have hB_right' :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB' sB' → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    exact hB_right (by simpa [hBeq] using hz)
+  have hC_above' :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC' sC' → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    exact hC_above (by simpa [hCeq] using hz)
+  have hBC' :
+      Disjoint (openUnitSquare B cB' sB') (openUnitSquare C cC' sC') := by
+    simpa [hBeq, hCeq] using hBC
+  by_contra hnot
+  have hdet : B.1 * C.2 - B.2 * C.1 < 1 := lt_of_not_ge hnot
+  obtain ⟨a, b, hunit, hsep, ha_neg, hb_pos⟩ :=
+    exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
+      (B := B) (C := C) (cB := cB') (sB := sB') (cC := cC') (sC := sC')
+      hcB'0 hsB'0 hcC'0 hsC'0 hcircleB' hcircleC'
+      hB_right' hC_above' hBsmall hCsmall hBCsmall hdot hBC' hdet
+  have hdet_ge :
+      1 ≤ B.1 * C.2 - B.2 * C.1 :=
+    adjacentRightAbove_det_ge_one_of_northwest_actualSupport
+      (B := B) (C := C) (cB := cB') (sB := sB') (cC := cC') (sC := sC')
+      (a := a) (b := b)
+      hcB'0 hsB'0 hcC'0 hsC'0 hcircleB' hcircleC'
+      hB_right' hC_above' hBsmall hCsmall hBCsmall hdot hunit
+      (le_of_lt ha_neg) hb_pos hsep
+  linarith
+
+/--
+Triangle-area form of
+`adjacentRightAbove_det_ge_one_of_arbitrary_disjoint`.
+-/
+lemma adjacentRightAbove_triangleArea_ge_half_of_arbitrary_disjoint
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hdet :
+      1 ≤ B.1 * C.2 - B.2 * C.1 :=
+    adjacentRightAbove_det_ge_one_of_arbitrary_disjoint
+      hcircleB hcircleC hB_right hC_above hBsmall hCsmall hBCsmall
+      hnonobtuse.1 hBC
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  have hdet_nonneg : 0 ≤ B.1 * C.2 - B.2 * C.1 := by linarith
+  norm_num
+  rw [abs_of_nonneg hdet_nonneg]
+  linarith
 
 /--
 Axis-aligned right-square adjacent branch from actual disjointness.
@@ -14752,6 +14931,180 @@ lemma adjacentLeftBelow_triangleArea_ge_half_of_lowerOrientation_relativeNegFirs
   simpa [B', C', triangleArea_reflectBothCoords_origin B C] using harea'
 
 /--
+Left/upper adjacent branch for arbitrary orientations.
+
+Reflecting the first coordinate reduces this to the checked right/upper
+arbitrary-orientation branch.
+-/
+lemma adjacentLeftAbove_triangleArea_ge_half_of_arbitrary_disjoint
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_left :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → z.1 ≤ -(1 : ℝ) / 2)
+    (hC_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let B' : Point := (-B.1, B.2)
+  let C' : Point := (-C.1, C.2)
+  have hcircleB' : cB ^ 2 + (-sB) ^ 2 = 1 := by nlinarith [hcircleB]
+  have hcircleC' : cC ^ 2 + (-sC) ^ 2 = 1 := by nlinarith [hcircleC]
+  have hB'_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B' cB (-sB) → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    have hzB : ((-z.1, z.2) : Point) ∈ openUnitSquare B cB sB := by
+      simpa [B'] using reflectFirst_mem_openUnitSquare (p := B) (z := z) hz
+    have hleft := hB_left (z := ((-z.1, z.2) : Point)) hzB
+    dsimp at hleft
+    linarith
+  have hC'_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C' cC (-sC) → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    have hzC : ((-z.1, z.2) : Point) ∈ openUnitSquare C cC sC := by
+      simpa [C'] using reflectFirst_mem_openUnitSquare (p := C) (z := z) hz
+    exact hC_above (z := ((-z.1, z.2) : Point)) hzC
+  have hBC' :
+      Disjoint (openUnitSquare B' cB (-sB)) (openUnitSquare C' cC (-sC)) := by
+    rw [Set.disjoint_left]
+    intro z hzB hzC
+    have hzB' : ((-z.1, z.2) : Point) ∈ openUnitSquare B cB sB := by
+      simpa [B'] using reflectFirst_mem_openUnitSquare (p := B) (z := z) hzB
+    have hzC' : ((-z.1, z.2) : Point) ∈ openUnitSquare C cC sC := by
+      simpa [C'] using reflectFirst_mem_openUnitSquare (p := C) (z := z) hzC
+    exact Set.disjoint_left.mp hBC hzB' hzC'
+  have harea' :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    adjacentRightAbove_triangleArea_ge_half_of_arbitrary_disjoint
+      hcircleB' hcircleC' hB'_right hC'_above
+      (by simpa [B', sqDistance_reflectFirst_origin B] using hBsmall)
+      (by simpa [C', sqDistance_reflectFirst_origin C] using hCsmall)
+      (by simpa [B', C', sqDistance_reflectFirst B C] using hBCsmall)
+      (by simpa [B', C'] using NonobtuseTriangle_reflectFirstCoord_origin hnonobtuse)
+      hBC'
+  simpa [B', C', triangleArea_reflectFirstCoord_origin B C] using harea'
+
+/--
+Right/lower adjacent branch for arbitrary orientations.
+
+Reflecting the second coordinate reduces this to the checked right/upper
+arbitrary-orientation branch.
+-/
+lemma adjacentRightBelow_triangleArea_ge_half_of_arbitrary_disjoint
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1)
+    (hC_below :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.2 ≤ -(1 : ℝ) / 2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let B' : Point := (B.1, -B.2)
+  let C' : Point := (C.1, -C.2)
+  have hcircleB' : cB ^ 2 + (-sB) ^ 2 = 1 := by nlinarith [hcircleB]
+  have hcircleC' : cC ^ 2 + (-sC) ^ 2 = 1 := by nlinarith [hcircleC]
+  have hB'_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B' cB (-sB) → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    have hzB : ((z.1, -z.2) : Point) ∈ openUnitSquare B cB sB := by
+      simpa [B'] using reflectSecond_mem_openUnitSquare (p := B) (z := z) hz
+    exact hB_right (z := ((z.1, -z.2) : Point)) hzB
+  have hC'_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C' cC (-sC) → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    have hzC : ((z.1, -z.2) : Point) ∈ openUnitSquare C cC sC := by
+      simpa [C'] using reflectSecond_mem_openUnitSquare (p := C) (z := z) hz
+    have hbelow := hC_below (z := ((z.1, -z.2) : Point)) hzC
+    dsimp at hbelow
+    linarith
+  have hBC' :
+      Disjoint (openUnitSquare B' cB (-sB)) (openUnitSquare C' cC (-sC)) := by
+    rw [Set.disjoint_left]
+    intro z hzB hzC
+    have hzB' : ((z.1, -z.2) : Point) ∈ openUnitSquare B cB sB := by
+      simpa [B'] using reflectSecond_mem_openUnitSquare (p := B) (z := z) hzB
+    have hzC' : ((z.1, -z.2) : Point) ∈ openUnitSquare C cC sC := by
+      simpa [C'] using reflectSecond_mem_openUnitSquare (p := C) (z := z) hzC
+    exact Set.disjoint_left.mp hBC hzB' hzC'
+  have harea' :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    adjacentRightAbove_triangleArea_ge_half_of_arbitrary_disjoint
+      hcircleB' hcircleC' hB'_right hC'_above
+      (by simpa [B', sqDistance_reflectSecond_origin B] using hBsmall)
+      (by simpa [C', sqDistance_reflectSecond_origin C] using hCsmall)
+      (by simpa [B', C', sqDistance_reflectSecond B C] using hBCsmall)
+      (by simpa [B', C'] using NonobtuseTriangle_reflectSecondCoord_origin hnonobtuse)
+      hBC'
+  simpa [B', C', triangleArea_reflectSecondCoord_origin B C] using harea'
+
+/--
+Left/lower adjacent branch for arbitrary orientations.
+
+Reflecting both coordinates reduces this to the checked right/upper
+arbitrary-orientation branch.
+-/
+lemma adjacentLeftBelow_triangleArea_ge_half_of_arbitrary_disjoint
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hB_left :
+      ∀ {z : Point}, z ∈ openUnitSquare B cB sB → z.1 ≤ -(1 : ℝ) / 2)
+    (hC_below :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.2 ≤ -(1 : ℝ) / 2)
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  let B' : Point := (-B.1, -B.2)
+  let C' : Point := (-C.1, -C.2)
+  have hB'_right :
+      ∀ {z : Point}, z ∈ openUnitSquare B' cB sB → (1 : ℝ) / 2 ≤ z.1 := by
+    intro z hz
+    have hzB : ((-z.1, -z.2) : Point) ∈ openUnitSquare B cB sB := by
+      simpa [B'] using reflectBoth_mem_openUnitSquare (p := B) (z := z) hz
+    have hleft := hB_left (z := ((-z.1, -z.2) : Point)) hzB
+    dsimp at hleft
+    linarith
+  have hC'_above :
+      ∀ {z : Point}, z ∈ openUnitSquare C' cC sC → (1 : ℝ) / 2 ≤ z.2 := by
+    intro z hz
+    have hzC : ((-z.1, -z.2) : Point) ∈ openUnitSquare C cC sC := by
+      simpa [C'] using reflectBoth_mem_openUnitSquare (p := C) (z := z) hz
+    have hbelow := hC_below (z := ((-z.1, -z.2) : Point)) hzC
+    dsimp at hbelow
+    linarith
+  have hBC' :
+      Disjoint (openUnitSquare B' cB sB) (openUnitSquare C' cC sC) := by
+    rw [Set.disjoint_left]
+    intro z hzB hzC
+    have hzB' : ((-z.1, -z.2) : Point) ∈ openUnitSquare B cB sB := by
+      simpa [B'] using reflectBoth_mem_openUnitSquare (p := B) (z := z) hzB
+    have hzC' : ((-z.1, -z.2) : Point) ∈ openUnitSquare C cC sC := by
+      simpa [C'] using reflectBoth_mem_openUnitSquare (p := C) (z := z) hzC
+    exact Set.disjoint_left.mp hBC hzB' hzC'
+  have harea' :
+      (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+    adjacentRightAbove_triangleArea_ge_half_of_arbitrary_disjoint
+      hcircleB hcircleC hB'_right hC'_above
+      (by simpa [B', sqDistance_reflectBoth_origin B] using hBsmall)
+      (by simpa [C', sqDistance_reflectBoth_origin C] using hCsmall)
+      (by simpa [B', C', sqDistance_reflectBoth B C] using hBCsmall)
+      (by simpa [B', C'] using NonobtuseTriangle_reflectBothCoords_origin hnonobtuse)
+      hBC'
+  simpa [B', C', triangleArea_reflectBothCoords_origin B C] using harea'
+
+/--
 Left/upper adjacent branch with an axis-aligned left square.
 
 Reflecting the first coordinate reduces this to the checked right/upper branch
@@ -15290,6 +15643,121 @@ private lemma axisAligned_sideSupport_of_disjoint_origin
         have hzmem := (mem_axisAligned_openUnitSquare_iff (p := P) (q := z)).1 hz
         have hupper : z.2 - P.2 < (1 : ℝ) / 2 := (abs_lt.mp hzmem.2).2
         linarith)))
+
+/--
+Normalized compact side-supported branch for arbitrary outside orientations.
+
+If each outside square is entirely beyond one side of the normalized central
+axis-aligned square, then the same-side, opposite-side, and adjacent-side
+packages cover all side choices.
+-/
+lemma sideSupportedCompactBranch_origin
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hBside :
+      (∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.1) ∨
+      (∀ {z : Point}, z ∈ openUnitSquare B cB sB → z.1 ≤ -(1 : ℝ) / 2) ∨
+      (∀ {z : Point}, z ∈ openUnitSquare B cB sB → (1 : ℝ) / 2 ≤ z.2) ∨
+      (∀ {z : Point}, z ∈ openUnitSquare B cB sB → z.2 ≤ -(1 : ℝ) / 2))
+    (hCside :
+      (∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.1) ∨
+      (∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.1 ≤ -(1 : ℝ) / 2) ∨
+      (∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2) ∨
+      (∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.2 ≤ -(1 : ℝ) / 2))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC))
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hCsmall : sqDistance ((0, 0) : Point) C < 2)
+    (hBCsmall : sqDistance B C < 2)
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hBCsmall_sym : sqDistance C B < 2 := by
+    simpa [sqDistance_comm] using hBCsmall
+  have hnonobtuse_swap : NonobtuseTriangle ((0, 0) : Point) C B :=
+    hnonobtuse.swap_right
+  rcases hBside with hB_right | hBside
+  · rcases hCside with hC_right | hCside
+    · exact sameSideRight_triangleArea_ge_half_of_openUnitSquare_right
+        hcircleB hcircleC hB_right hC_right hBC hnonobtuse
+    · rcases hCside with hC_left | hCside
+      · exfalso
+        have hfour : 4 ≤ sqDistance B C :=
+          oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides
+            hcircleB hcircleC hB_right hC_left
+        nlinarith
+      · rcases hCside with hC_above | hC_below
+        · exact adjacentRightAbove_triangleArea_ge_half_of_arbitrary_disjoint
+            hcircleB hcircleC hB_right hC_above hBsmall hCsmall
+            hBCsmall hnonobtuse hBC
+        · exact adjacentRightBelow_triangleArea_ge_half_of_arbitrary_disjoint
+            hcircleB hcircleC hB_right hC_below hBsmall hCsmall
+            hBCsmall hnonobtuse hBC
+  · rcases hBside with hB_left | hBside
+    · rcases hCside with hC_right | hCside
+      · exfalso
+        have hfourCB : 4 ≤ sqDistance C B :=
+          oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides
+            (B := C) (C := B) hcircleC hcircleB hC_right hB_left
+        have hfour : 4 ≤ sqDistance B C := by
+          simpa [sqDistance_comm] using hfourCB
+        nlinarith
+      · rcases hCside with hC_left | hCside
+        · exact sameSideLeft_triangleArea_ge_half_of_openUnitSquare_left
+            hcircleB hcircleC hB_left hC_left hBC hnonobtuse
+        · rcases hCside with hC_above | hC_below
+          · exact adjacentLeftAbove_triangleArea_ge_half_of_arbitrary_disjoint
+              hcircleB hcircleC hB_left hC_above hBsmall hCsmall
+              hBCsmall hnonobtuse hBC
+          · exact adjacentLeftBelow_triangleArea_ge_half_of_arbitrary_disjoint
+              hcircleB hcircleC hB_left hC_below hBsmall hCsmall
+              hBCsmall hnonobtuse hBC
+    · rcases hBside with hB_above | hB_below
+      · rcases hCside with hC_right | hCside
+        · have harea :
+              (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) C B :=
+            adjacentRightAbove_triangleArea_ge_half_of_arbitrary_disjoint
+              (B := C) (C := B) hcircleC hcircleB hC_right hB_above
+              hCsmall hBsmall hBCsmall_sym hnonobtuse_swap hBC.symm
+          simpa [triangleArea_swap_right] using harea
+        · rcases hCside with hC_left | hCside
+          · have harea :
+                (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) C B :=
+              adjacentLeftAbove_triangleArea_ge_half_of_arbitrary_disjoint
+                (B := C) (C := B) hcircleC hcircleB hC_left hB_above
+                hCsmall hBsmall hBCsmall_sym hnonobtuse_swap hBC.symm
+            simpa [triangleArea_swap_right] using harea
+          · rcases hCside with hC_above | hC_below
+            · exact sameSideAbove_triangleArea_ge_half_of_openUnitSquare_above
+                hcircleB hcircleC hB_above hC_above hBC hnonobtuse
+            · exfalso
+              have hfour : 4 ≤ sqDistance B C :=
+                oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides
+                  hcircleB hcircleC hB_above hC_below
+              nlinarith
+      · rcases hCside with hC_right | hCside
+        · have harea :
+              (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) C B :=
+            adjacentRightBelow_triangleArea_ge_half_of_arbitrary_disjoint
+              (B := C) (C := B) hcircleC hcircleB hC_right hB_below
+              hCsmall hBsmall hBCsmall_sym hnonobtuse_swap hBC.symm
+          simpa [triangleArea_swap_right] using harea
+        · rcases hCside with hC_left | hCside
+          · have harea :
+                (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) C B :=
+              adjacentLeftBelow_triangleArea_ge_half_of_arbitrary_disjoint
+                (B := C) (C := B) hcircleC hcircleB hC_left hB_below
+                hCsmall hBsmall hBCsmall_sym hnonobtuse_swap hBC.symm
+            simpa [triangleArea_swap_right] using harea
+          · rcases hCside with hC_above | hC_below
+            · exfalso
+              have hfourCB : 4 ≤ sqDistance C B :=
+                oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides
+                  (B := C) (C := B) hcircleC hcircleB hC_above hB_below
+              have hfour : 4 ≤ sqDistance B C := by
+                simpa [sqDistance_comm] using hfourCB
+              nlinarith
+            · exact sameSideBelow_triangleArea_ge_half_of_openUnitSquare_below
+                hcircleB hcircleC hB_below hC_below hBC hnonobtuse
 
 /--
 Normalized compact side-supported branch when the first outside square is

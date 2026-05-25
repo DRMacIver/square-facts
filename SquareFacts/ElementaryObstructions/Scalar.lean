@@ -2698,6 +2698,42 @@ lemma actualSupport_threshold_disjunction_of_pos_pos_signs_nonneg
             ring
 
 /--
+Complete northwest actual-support threshold disjunction for nonnegative
+first-quadrant orientations and nonnegative separator weights.
+
+This packages the four absolute-value sign branches into the single scalar
+form consumed by the adjacent-contact center-area argument.
+-/
+lemma actualSupport_threshold_disjunction_nonneg
+    {α β c s p q : ℝ}
+    (hα0 : 0 ≤ α) (hβpos : 0 < β) (hc0 : 0 ≤ c) (hp0 : 0 ≤ p)
+    (hs0 : 0 ≤ s) (hq0 : 0 ≤ q)
+    (hcircle₁ : c ^ 2 + s ^ 2 = 1)
+    (hcircle₂ : p ^ 2 + q ^ 2 = 1) :
+    α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+        - ((|β * s - α * c| + α * s + β * c) / 2
+            + (|β * q - α * p| + α * q + β * p) / 2) ≤ 0 ∨
+      (α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+          - ((|β * s - α * c| + α * s + β * c) / 2
+              + (|β * q - α * p| + α * q + β * p) / 2)) ^ 2
+        ≤ 4 * α * β *
+          ((((1 : ℝ) + c + s) / 2) * (((1 : ℝ) + p + q) / 2) - 1) := by
+  by_cases hB : β * s ≤ α * c
+  · by_cases hC : α * p ≤ β * q
+    · exact actualSupport_threshold_disjunction_of_neg_pos_signs_nonneg
+        hβpos hc0 hp0 hs0 hq0 hcircle₁ hcircle₂ hB hC
+    · have hC' : β * q ≤ α * p := le_of_not_ge hC
+      exact actualSupport_threshold_disjunction_of_neg_neg_signs_nonneg
+        hβpos hc0 hp0 hs0 hq0 hcircle₁ hcircle₂ hB hC'
+  · have hB' : α * c ≤ β * s := le_of_not_ge hB
+    by_cases hC : α * p ≤ β * q
+    · exact actualSupport_threshold_disjunction_of_pos_pos_signs_nonneg
+        hα0 hβpos hc0 hp0 hs0 hq0 hcircle₁ hcircle₂ hB' hC
+    · have hC' : β * q ≤ α * p := le_of_not_ge hC
+      exact actualSupport_threshold_disjunction_of_pos_neg_signs_nonneg
+        hβpos hc0 hp0 hs0 hq0 hcircle₁ hcircle₂ hB' hC'
+
+/--
 Guardrail for the remaining northwest-support calculation.
 
 The arbitrary-orientation two-square support threshold cannot be proved by

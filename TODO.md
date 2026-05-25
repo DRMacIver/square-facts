@@ -116,20 +116,17 @@ each sign is just one of the northeast or southwest unit-separator cases.
 Coordinate reflections now carry these first-normal triangle-area conclusions
 to the left/upper, right/lower, and left/lower adjacent side positions, matching
 the already-reflected southeast-oriented second-normal forms.
-The remaining work is therefore the finite-axis/contact specialization replacing
-that arbitrary scalar separator by one of the square axes, or another
-sliding/replacement argument reducing arbitrary rotated adjacent-side contacts
-to the checked relative-projection, support-threshold, or half-width-ordered
-configurations, a reduction from arbitrary compact contacts to the checked
-axis-aligned/common-orientation branches, or a direct rotated-contact estimate
-replacing that argument.
-The most concrete scalar target exposed by this audit is the arbitrary-orientation
-northwest support-threshold calculation: with both outside orientations
-sign-normalized and a northwest unit separator supplied by disjointness, the
-actual projected half-width sum should satisfy the same disjunctive threshold
-already checked in the one-axis-aligned subcases.  Numerical testing did not
-find a counterexample, but a direct four-sign `nlinarith` split does not produce
-a certificate; this needs a real scalar proof rather than a new assumed input.
+The arbitrary northwest support-threshold calculation is now checked directly:
+with both outside orientations sign-normalized and a northwest unit separator
+supplied by disjointness, the actual projected half-width sum satisfies the
+disjunctive threshold.  Lean wires this into the arbitrary-orientation
+right/upper adjacent branch, reflects it to the other adjacent side positions,
+and packages the resulting arbitrary-orientation side-supported compact branch.
+The remaining center-area work is therefore the central-crossing case, where an
+outside rotated square is not supplied with a genuine supporting side of the
+normalized central square.  Numerical testing did not find a counterexample to
+the center-area lemma, but the formal proof still needs a real argument for that
+case rather than a new assumed input.
 The sign split is nevertheless informative.  For example, in the sign case
 `beta * s <= alpha * c` and `alpha * p <= beta * q`, the positive threshold
 expression simplifies to
@@ -641,6 +638,7 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le_of_nonneg_right`,
   `SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le_nonneg`,
   `SquareFacts.ElementaryObstructions.actualSupport_threshold_disjunction_of_neg_pos_signs_nonneg`,
+  `SquareFacts.ElementaryObstructions.actualSupport_threshold_disjunction_nonneg`,
   `SquareFacts.ElementaryObstructions.axisRight_actualSupport_threshold_disjunction`,
   `SquareFacts.ElementaryObstructions.axisUpper_actualSupport_threshold_disjunction`,
   `SquareFacts.ElementaryObstructions.single_actualSupport_positive_part_bound_counterexample`,
@@ -650,16 +648,22 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_disjunction`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_actualSupport_disjunction`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_actualSupport`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_axisRight_actualSupport`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_axisUpper_actualSupport`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_arbitrary_disjoint`,
+  `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_arbitrary_disjoint`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_axisRight_disjoint`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_axisRight_disjoint`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_axisUpper_disjoint`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_axisUpper_disjoint`,
+  `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_arbitrary_disjoint`,
   `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_axisLeft_disjoint`,
   `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_axisUpper_disjoint`,
+  `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_arbitrary_disjoint`,
   `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_axisRight_disjoint`,
   `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_axisLower_disjoint`,
+  `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_arbitrary_disjoint`,
   `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_axisLeft_disjoint`,
   `SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_axisLower_disjoint`:
   split out and apply a reusable northwest endpoint criterion.  In the compact
@@ -667,43 +671,36 @@ used for the even wide-strip lower thresholds.
   displacement at least as far as it sees the corner vector `(-1, 1)`, the
   determinant is already at least `1`.  This endpoint has now been sharpened to
   the exact quadratic threshold obtained from the determinant sublevel hyperbola
-  `(H - X) * (K - Y) = H * K - 1`.  The remaining adjacent-contact work is now
-  to prove that the actual northwest square-support sum meets this quadratic
-  threshold, or to supply a direct replacement from the contact/separation
-  hypotheses.  No separate nonnegativity hypothesis on the threshold expression
-  is needed: if that expression is negative, determinant failure is already
-  contradictory, and that negative-threshold branch is now packaged separately.
-  The remaining support calculation can therefore be stated as a disjunction:
-  the actual northwest support sum either lies above the weighted corner value
-  or satisfies the squared quadratic threshold.  This disjunctive endpoint is
-  now packaged both as a reusable scalar lemma and at point level for the
-  right/upper branch.  The point-level package has also been specialized to
-  the actual projected half-width sum, so the remaining support calculation no
-  longer has an extra abstract `S` parameter.  The actual-support disjunction
-  is now proved in the subcases where either the right outside square or the
-  upper outside square is axis-aligned, and these are packaged as point-level
-  determinant theorems for the corresponding right/upper adjacent subcases.
-  The single-square positive-part counterexample records why the remaining
-  arbitrary-orientation scalar proof must use the two outside supports together
-  rather than bounding each contribution independently.
-  Combining those support packages with the disjointness-supplied northwest
-  separator theorem removes the explicit separator hypothesis in the
-  one-axis-aligned subcases: mutual disjointness of the two outside squares now
-  gives both the determinant and triangle-area lower bounds directly in the
-  right/upper representative case.  The right/upper theorem now chooses a
-  nonnegative equivalent orientation internally for the non-axis-aligned
-  square, so it no longer needs a sign-normalized displayed-orientation
-  hypothesis.  Coordinate reflections extend the resulting triangle-area lower
-  bound to the left/upper, right/lower, and left/lower adjacent side positions
-  whenever either outside square is axis-aligned.
-- `SquareFacts.ElementaryObstructions.sideSupportedCompactBranch_origin_of_axisFirst`
+  `(H - X) * (K - Y) = H * K - 1`.  No separate nonnegativity hypothesis on the
+  threshold expression is needed: if that expression is negative, determinant
+  failure is already contradictory, and that negative-threshold branch is now
+  packaged separately.  The support calculation is stated as a disjunction: the
+  actual northwest support sum either lies above the weighted corner value or
+  satisfies the squared quadratic threshold.  This disjunctive endpoint is now
+  packaged both as a reusable scalar lemma and at point level for the
+  right/upper branch, specialized to the actual projected half-width sum.  The
+  actual-support disjunction is proved for arbitrary nonnegative displayed
+  orientations and connected back to the adjacent-contact theorem.  The
+  single-square positive-part counterexample records why this proof has to use
+  the two outside supports together rather than bounding each contribution
+  independently.
+  Combining the scalar package with the disjointness-supplied northwest
+  separator theorem removes the explicit separator hypothesis: mutual
+  disjointness of the two outside squares now gives both the determinant and
+  triangle-area lower bounds directly in the right/upper representative case
+  for arbitrary outside orientations.  Coordinate reflections extend the
+  resulting triangle-area lower bound to the left/upper, right/lower, and
+  left/lower adjacent side positions.
+- `SquareFacts.ElementaryObstructions.sideSupportedCompactBranch_origin`,
+  `SquareFacts.ElementaryObstructions.sideSupportedCompactBranch_origin_of_axisFirst`
   and
   `SquareFacts.ElementaryObstructions.sideSupportedCompactBranch_origin_of_axisSecond`:
-  package these one-axis adjacent branches into a normalized compact
-  side-supported theorem.  If one outside square is axis-aligned and the other
-  outside square is supplied with an actual supporting side of the normalized
-  central square, then the same-side, opposite-side, and adjacent-side case
-  split gives the center-area lower bound without any further contact input.
+  package these adjacent branches into normalized compact side-supported
+  theorems.  If both outside squares are supplied with actual supporting sides
+  of the normalized central square, then the same-side, opposite-side, and
+  adjacent-side case split gives the center-area lower bound without any
+  further contact input.  The older one-axis variants remain as specialized
+  conveniences.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeFirstSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeFirstSep`,
   `SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeNegFirstSep`,

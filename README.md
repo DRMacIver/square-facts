@@ -512,6 +512,7 @@ SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_c
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le_of_nonneg_right
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le_nonneg
 SquareFacts.ElementaryObstructions.actualSupport_threshold_disjunction_of_neg_pos_signs_nonneg
+SquareFacts.ElementaryObstructions.actualSupport_threshold_disjunction_nonneg
 SquareFacts.ElementaryObstructions.axisRight_actualSupport_threshold_disjunction
 SquareFacts.ElementaryObstructions.axisUpper_actualSupport_threshold_disjunction
 SquareFacts.ElementaryObstructions.single_actualSupport_positive_part_bound_counterexample
@@ -526,20 +527,27 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_th
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_quadratic_threshold
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_threshold_disjunction
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_actualSupport_disjunction
+SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_actualSupport
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_axisRight_actualSupport
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_northwest_axisUpper_actualSupport
 SquareFacts.ElementaryObstructions.adjacentRightAbove_unitSeparator_northwest_of_det_lt_one
 SquareFacts.ElementaryObstructions.exists_unitSeparator_northwest_of_adjacentRightAbove_det_lt_one
+SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_arbitrary_disjoint
+SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_arbitrary_disjoint
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_axisRight_disjoint
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_axisRight_disjoint
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_axisUpper_disjoint
 SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_axisUpper_disjoint
+SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_arbitrary_disjoint
 SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_axisLeft_disjoint
 SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_axisUpper_disjoint
+SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_arbitrary_disjoint
 SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_axisRight_disjoint
 SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_axisLower_disjoint
+SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_arbitrary_disjoint
 SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_axisLeft_disjoint
 SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_axisLower_disjoint
+SquareFacts.ElementaryObstructions.sideSupportedCompactBranch_origin
 SquareFacts.ElementaryObstructions.sideSupportedCompactBranch_origin_of_axisFirst
 SquareFacts.ElementaryObstructions.sideSupportedCompactBranch_origin_of_axisSecond
 SquareFacts.ElementaryObstructions.adjacentRightAbove_det_ge_one_of_rightOrientation_relativeFirstSep
@@ -983,24 +991,22 @@ reuse.
    side condition: if the threshold expression is negative, determinant failure
    is already contradictory; this negative-threshold branch is now packaged
    separately as well.  Lean now also packages the point-level disjunctive
-   criterion, so the remaining northwest support calculation is exactly the
-   disjunction between this negative branch and the squared quadratic threshold.
-   This is also specialized to the actual projected half-width sum of the two
-   outside squares, removing the abstract support parameter from the next
-   proof obligation.  Lean now proves this actual-support disjunction in the
-   subcases where either the right outside square or the upper outside square is
-   axis-aligned, without requiring the other square's displayed orientation to
-   be sign-normalized, and packages the corresponding point-level determinant
-   theorems.  Combining this with the northwest-separator theorem, Lean now
-   discharges the full compact right/upper adjacent subcase from mutual
-   disjointness whenever either outside square is axis-aligned, including the
-   corresponding triangle-area lower-bound forms.  Coordinate reflections give
-   the same one-axis-aligned result for the other three adjacent side positions.
-   Consequently, Lean now also proves the side-supported normalized compact
-   branch whenever one of the two outside squares is axis-aligned: the proof
-   classifies the axis-aligned square by its side, takes the other square's
-   supplied side support as input, and then combines the checked same-side,
-   opposite-side, and one-axis adjacent branches.
+   criterion: the northwest support calculation is exactly the disjunction
+   between this negative branch and the squared quadratic threshold.  This is
+   also specialized to the actual projected half-width sum of the two outside
+   squares, removing the abstract support parameter from the point-level
+   statement.  Lean now proves this actual-support disjunction for
+   arbitrary nonnegative displayed orientations and wires it into the
+   right/upper adjacent branch with a supplied northwest separator.  Combining
+   this with the disjointness-supplied northwest-separator theorem discharges
+   the compact right/upper adjacent subcase from mutual disjointness for
+   arbitrary outside orientations, including the corresponding triangle-area
+   lower-bound form.  Coordinate reflections give the same arbitrary-orientation
+   result for the other three adjacent side positions.  Consequently, Lean now
+   also proves the side-supported normalized compact branch for arbitrary
+   outside orientations whenever both outside squares are supplied with actual
+   supporting sides of the normalized central square: the proof combines the
+   checked same-side, opposite-side, and adjacent-side branches.
    The finite-axis results use this to discharge the natural subcase where
    either outside square's southeast-oriented displayed second normal supplies
    the separator: in
@@ -1053,5 +1059,7 @@ reuse.
    nonnegative-coordinate absolute-value disjunction under the ambient
    nonnegative-weight hypothesis `0 <= α` needed by the axis boundary cases.
    The four absolute-value sign branches of the scalar support split are now
-   checked; the remaining formalization work is to connect this packaged scalar
-   split back into the adjacent-contact center-area argument.
+   checked and connected to the adjacent-contact center-area argument through
+   the arbitrary-orientation side-supported branch.  The remaining compact
+   center-area work is the central-crossing case: side support of each outside
+   square is not automatic for arbitrary rotations.

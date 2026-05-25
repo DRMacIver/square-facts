@@ -24,10 +24,12 @@
 This file records a recovered proof sketch for the claim that three pairwise
 disjoint unit squares, allowed arbitrary rotations, cannot have their centres
 contained in a rectangle of side lengths $1$ and $s<1$.  The formalisation audit
-has not yet certified the sketch as a proof.  The remaining gaps are in the
-centre-area lemma: the compactness/minimality step must justify the asserted
-side-neighbour classification, and the sliding step in the corner estimate must
-prove preservation of disjointness and non-increase of the determinant.
+has not yet certified the sketch as a proof.  The formalisation now certifies
+the side-supported compact branch of the centre-area lemma for arbitrary
+outside orientations.  The remaining gaps are the compactness/minimality or
+sliding steps that would have to reduce the central-crossing case to that
+side-supported branch while preserving disjointness and the needed determinant
+inequality.
 \end{abstract}
 
 \section{Conventions and statement of the problem}
@@ -67,11 +69,12 @@ lower bounds and non-obtuseness.  It has reduced the remaining work to the
 compact branch where all three centre distances are $<\sqrt2$, with one square
 normalised to the axis-aligned unit square at the origin and the other two
 allowed arbitrary orientations.  Lean has also checked the full branch when all
-three squares have a common orientation, and several side-supported adjacent
-branches.  It also checks that one naive northwest-support shortcut is false:
-the arbitrary-orientation scalar step cannot be reduced to independent
-one-square positive-part bounds.  It has not yet checked the
-arbitrary-orientation compact branch.
+three squares have a common orientation, the arbitrary-orientation adjacent
+side-supported branch, and the normalized side-supported compact branch.  It
+also checks that one naive northwest-support shortcut is false: the scalar step
+cannot be reduced to independent one-square positive-part bounds.  It has not
+yet checked the central-crossing compact branch, where an outside rotated square
+need not lie beyond a single supporting side of the normalized central square.
 \end{remark}
 
 \section{Elementary metric estimates}\label{sec:metric}
