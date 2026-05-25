@@ -474,6 +474,7 @@ SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_quadrati
 SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_disjunction
 SquareFacts.ElementaryObstructions.concave_quadratic_threshold_of_endpoints
 SquareFacts.ElementaryObstructions.concave_quadratic_threshold_of_conditional_endpoints
+SquareFacts.ElementaryObstructions.concave_quadratic_threshold_of_left_endpoint_nonpos_slope
 SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_neg_pos_signs
 SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_neg_neg_signs
 SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_pos_neg_signs
@@ -487,6 +488,7 @@ SquareFacts.ElementaryObstructions.orientation_cross_ge_of_pos_neg_signs
 SquareFacts.ElementaryObstructions.endpoint_coordinate_order_of_cross_le
 SquareFacts.ElementaryObstructions.endpoint_coordinate_order_of_cross_ge
 SquareFacts.ElementaryObstructions.one_le_add_of_nonneg_unit
+SquareFacts.ElementaryObstructions.actualSupport_threshold_product_sub_four_nonneg
 SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_same_orientation
 SquareFacts.ElementaryObstructions.actualSupport_right_endpoint_threshold_of_same_orientation
 SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_horizontal_orientation
@@ -499,6 +501,8 @@ SquareFacts.ElementaryObstructions.actualSupport_upper_endpoint_threshold_of_pos
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_pos_neg_signs_cross_ge_of_pos
 SquareFacts.ElementaryObstructions.actualSupport_threshold_disjunction_of_pos_neg_signs_cross_ge_of_pos
 SquareFacts.ElementaryObstructions.actualSupport_threshold_disjunction_of_pos_neg_signs_nonneg
+SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_neg_signs_of_pos
+SquareFacts.ElementaryObstructions.actualSupport_threshold_disjunction_of_neg_neg_signs_nonneg
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_same_orientation
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le
@@ -1037,7 +1041,9 @@ reuse.
    but the false cases are already in the nonpositive-threshold branch.  Lean
    now has the corresponding conditional concavity bridge and packages the
    whole opposite interval, including the zero-coordinate boundary, through the
-   original absolute-value threshold disjunction.  The remaining work for the
-   arbitrary-orientation support calculation is to close the two one-sided sign
-   intervals; a direct raw `nlinarith` split is not the right remaining proof
-   target.
+   original absolute-value threshold disjunction.  For the double-negative
+   one-sided sign interval, Lean checks the decreasing-threshold ray from the
+   relevant lower endpoint to the zero of the threshold and packages the full
+   nonnegative-coordinate absolute-value disjunction.  The remaining scalar
+   support work is the double-positive one-sided sign interval; a direct raw
+   `nlinarith` split is not the right remaining proof target.
