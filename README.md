@@ -458,6 +458,8 @@ SquareFacts.ElementaryObstructions.not_sideSupported_openUnitSquare_iff_center_i
 SquareFacts.ElementaryObstructions.originCentralCrossing_iff_center_inside_support_box
 SquareFacts.ElementaryObstructions.center_abs_first_or_second_ge_half_of_disjoint_origin
 SquareFacts.ElementaryObstructions.originCentralCrossing_center_in_annular_support_box
+SquareFacts.ElementaryObstructions.center_four_cases_of_disjoint_origin
+SquareFacts.ElementaryObstructions.originCentralCrossing_center_in_four_case_support_box
 SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides
 SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides
 SquareFacts.ElementaryObstructions.sameSideRight_triangleArea_ge_half
@@ -960,7 +962,9 @@ reuse.
    already checked.  Lean further unpacks central crossing as genuine projection
    crossing of all four supporting lines, and combines it with disjointness from
    the normalized central square to place the center in the strict support box
-   but outside the central open square.
+   but outside the central open square; Lean packages the latter as the four
+   explicit coordinate cases `x >= 1 / 2`, `x <= -1 / 2`, `y >= 1 / 2`, or
+   `y <= -1 / 2`.
    The recovered
    `three_unit_squares_rectangle.tex` proof sketch follows this intended
    minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
@@ -1102,5 +1106,6 @@ reuse.
    side-supported theorem, this is equivalent to proving the normalized compact
    branch, and it is the case where at least one outside square fails the four
    sharp center-coordinate support inequalities.  The central-crossing outside
-   center is now also known to lie outside the central open square, so future
-   arguments can branch on which coordinate has absolute value at least `1 / 2`.
+   center is now also known to lie outside the central open square, packaged as
+   the four coordinate half-plane cases, so future arguments can branch on
+   which side of the central closed square contains the center.

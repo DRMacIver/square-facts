@@ -131,7 +131,8 @@ theorem for the complementary case.
 It also proves that central crossing really means projection crossing of all
 four supporting lines, and that a central-crossing square disjoint from the
 normalized central square has its center in the strict support box but outside
-the central open square.
+the central open square, packaged as the four coordinate cases
+`x >= 1 / 2`, `x <= -1 / 2`, `y >= 1 / 2`, or `y <= -1 / 2`.
 Numerical testing did not find a counterexample to the center-area lemma, but
 the formal proof still needs a real argument for that case rather than a new
 assumed input.
@@ -353,14 +354,18 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.not_sideSupported_openUnitSquare_iff_center_inside_support_box`,
   `SquareFacts.ElementaryObstructions.originCentralCrossing_iff_center_inside_support_box`,
   `SquareFacts.ElementaryObstructions.center_abs_first_or_second_ge_half_of_disjoint_origin`,
+  `SquareFacts.ElementaryObstructions.originCentralCrossing_center_in_annular_support_box`,
+  `SquareFacts.ElementaryObstructions.center_four_cases_of_disjoint_origin`,
   and
-  `SquareFacts.ElementaryObstructions.originCentralCrossing_center_in_annular_support_box`:
+  `SquareFacts.ElementaryObstructions.originCentralCrossing_center_in_four_case_support_box`:
   check the converses to the sharp side-support bounds.  A square lies beyond a
   supporting side exactly when the corresponding center coordinate is at least
   the projected half-width past that side; failing all four side supports is
   therefore the strict central-crossing support box condition on its center.
   Lean also records the projection-crossing form and the annular fact forced by
-  disjointness from the normalized central open square.
+  disjointness from the normalized central open square, packaged as the four
+  coordinate cases `x >= 1 / 2`, `x <= -1 / 2`, `y >= 1 / 2`, or
+  `y <= -1 / 2`.
 - `SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides`
   and
   `SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides`:

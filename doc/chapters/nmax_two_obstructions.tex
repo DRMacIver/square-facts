@@ -81,7 +81,11 @@ case where at least one outside square is central-crossing in this sense.
 It further unpacks this alternative: central crossing means the outside square
 has points on both sides of each horizontal and vertical supporting line, and
 disjointness from the central open square forces its center outside the central
-open square, so at least one of \(|x|\) and \(|y|\) is at least \(1/2\).
+open square.  Lean packages this last conclusion as the four coordinate cases
+\[
+  x\geq\frac12,\qquad x\leq-\frac12,\qquad
+  y\geq\frac12,\qquad\text{or}\qquad y\leq-\frac12 .
+\]
 It also packages the adjacent-side branches for arbitrarily rotated outside
 squares once the corresponding coordinate gap has been supplied; for the
 right/upper branch this gap is

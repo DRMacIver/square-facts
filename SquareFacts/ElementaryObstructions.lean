@@ -6668,6 +6668,59 @@ lemma originCentralCrossing_center_in_annular_support_box
   exact ⟨center_abs_first_or_second_ge_half_of_disjoint_origin hdisj,
     (originCentralCrossing_iff_center_inside_support_box hcircle).1 hcross⟩
 
+/--
+An outside square disjoint from the normalized central square has its center on
+or beyond one of the four center lines of the central closed square.
+-/
+lemma center_four_cases_of_disjoint_origin
+    {q : Point} {c s : ℝ}
+    (hdisj : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare q c s)) :
+    (1 : ℝ) / 2 ≤ q.1 ∨ q.1 ≤ -(1 : ℝ) / 2 ∨
+      (1 : ℝ) / 2 ≤ q.2 ∨ q.2 ≤ -(1 : ℝ) / 2 := by
+  have h :=
+    center_abs_first_or_second_ge_half_of_disjoint_origin (q := q) (c := c) (s := s) hdisj
+  rcases h with hx | hy
+  · by_cases hqx : 0 ≤ q.1
+    · left
+      rwa [abs_of_nonneg hqx] at hx
+    · right
+      left
+      have hqxlt : q.1 < 0 := lt_of_not_ge hqx
+      rw [abs_of_neg hqxlt] at hx
+      linarith
+  · by_cases hqy : 0 ≤ q.2
+    · right
+      right
+      left
+      rwa [abs_of_nonneg hqy] at hy
+    · right
+      right
+      right
+      have hqylt : q.2 < 0 := lt_of_not_ge hqy
+      rw [abs_of_neg hqylt] at hy
+      linarith
+
+/--
+Central-crossing outside squares disjoint from the normalized central square
+have centers in one of the four coordinate half-planes outside the central open
+square and in the strict support box.
+-/
+lemma originCentralCrossing_center_in_four_case_support_box
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hdisj : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare q c s))
+    (hcross : originCentralCrossing q c s) :
+    ((1 : ℝ) / 2 ≤ q.1 ∨ q.1 ≤ -(1 : ℝ) / 2 ∨
+      (1 : ℝ) / 2 ≤ q.2 ∨ q.2 ≤ -(1 : ℝ) / 2) ∧
+      q.1 < ((1 : ℝ) + |c| + |s|) / 2 ∧
+      -(((1 : ℝ) + |c| + |s|) / 2) < q.1 ∧
+      q.2 < ((1 : ℝ) + |c| + |s|) / 2 ∧
+      -(((1 : ℝ) + |c| + |s|) / 2) < q.2 := by
+  exact ⟨center_four_cases_of_disjoint_origin hdisj,
+    (originCentralCrossing_iff_center_inside_support_box hcircle).1 hcross⟩
+
 lemma sqDistance_ge_four_of_firstCoord_opposite
     {B C : Point}
     (hB : 1 ≤ B.1) (hC : C.1 ≤ -1) :
