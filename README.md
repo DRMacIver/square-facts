@@ -671,6 +671,8 @@ SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_up
 SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_upperOrientation_relativeSep
 SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_lowerOrientation_relativeSep
 SquareFacts.ElementaryObstructions.adjacentLeftBelow_triangleArea_ge_half_of_lowerOrientation_relativeSep
+SquareFacts.ElementaryObstructions.upperRight_rightSide_scalar_shortcut_counterexample
+SquareFacts.ElementaryObstructions.upperRight_upperSide_scalar_shortcut_counterexample
 SquareFacts.ElementaryObstructions.axisAlignedCentral_sideSupport_counterexample
 SquareFacts.ElementaryObstructions.adjacentRightAbove_coordinate_gap_counterexample
 SquareFacts.ElementaryObstructions.axisAlignedCorner_triangleArea_ge_half_of_disjoint_axisAligned
@@ -1014,7 +1016,11 @@ reuse.
    crossing center and non-obtuseness at the origin already force the
    determinant-area bound.  The remaining upper-right work is therefore still
    real, but it no longer includes those two side-supported positions for the
-   second square.
+   second square.  Lean also records rational scalar counterexamples showing
+   that the corresponding right- and upper-side-supported placements cannot be
+   proved from center annulus, center separation, and non-obtuseness alone;
+   those cases must use more of the actual square disjointness or contact
+   geometry.
    The recovered
    `three_unit_squares_rectangle.tex` proof sketch follows this intended
    minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
@@ -1169,4 +1175,6 @@ reuse.
    lower-side-supported placements of the second outside square in this
    representative are also checked directly by determinant estimates, leaving
    the right/upper side-supported placements and the genuinely central-crossing
-   second-square cases as the visible frontier.
+   second-square cases as the visible frontier.  Lean also checks that a
+   center-only scalar proof of those right/upper placements is false, via
+   explicit rational center configurations with area `< 1 / 2`.

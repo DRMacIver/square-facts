@@ -18729,6 +18729,56 @@ theorem card_le_three_of_openUnitSquare_centers_in_wide_strip_of_axisAlignedCent
     hw hw1 hh center cos sin hcenter hcircle hdisj
 
 /--
+Concrete guardrail for the remaining upper-right central-crossing branch.
+
+The right/above side-supported placements of the second outside square cannot
+be discharged from center-coordinate inequalities alone.  The rational centers
+`B = (3 / 5, 4 / 5)` and `C = (1, -1 / 5)` satisfy the upper-right annular
+constraints for `B`, put `C` on the right side, have all three squared side
+lengths in `[1, 2)`, and form a non-obtuse triangle, but their center-triangle
+area is still `< 1 / 2`.
+-/
+theorem upperRight_rightSide_scalar_shortcut_counterexample :
+    ∃ B C : Point,
+      1 ≤ B.1 ^ 2 + B.2 ^ 2 ∧
+      B.1 ^ 2 + B.2 ^ 2 < 2 ∧
+      (1 : ℝ) / 2 ≤ B.1 ∧
+      0 ≤ B.2 ∧
+      1 ≤ C.1 ∧
+      C.1 ^ 2 + C.2 ^ 2 < 2 ∧
+      1 ≤ sqDistance B C ∧
+      sqDistance B C < 2 ∧
+      NonobtuseTriangle ((0, 0) : Point) B C ∧
+      triangleArea ((0, 0) : Point) B C < (1 : ℝ) / 2 := by
+  refine ⟨((3 / 5, 4 / 5) : Point), ((1, -1 / 5) : Point), ?_⟩
+  constructor <;> norm_num [sqDistance, NonobtuseTriangle, dotAt,
+    triangleArea, twiceTriangleArea, signedTwiceTriangleArea]
+
+/--
+Coordinate-swapped version of
+`upperRight_rightSide_scalar_shortcut_counterexample`.
+
+The same scalar shortcut also fails when the second center is on the upper
+side: `B = (4 / 5, 3 / 5)` and `C = (-1 / 5, 1)` satisfy the corresponding
+center-only hypotheses but still have area `< 1 / 2`.
+-/
+theorem upperRight_upperSide_scalar_shortcut_counterexample :
+    ∃ B C : Point,
+      1 ≤ B.1 ^ 2 + B.2 ^ 2 ∧
+      B.1 ^ 2 + B.2 ^ 2 < 2 ∧
+      (1 : ℝ) / 2 ≤ B.1 ∧
+      0 ≤ B.2 ∧
+      1 ≤ C.2 ∧
+      C.1 ^ 2 + C.2 ^ 2 < 2 ∧
+      1 ≤ sqDistance B C ∧
+      sqDistance B C < 2 ∧
+      NonobtuseTriangle ((0, 0) : Point) B C ∧
+      triangleArea ((0, 0) : Point) B C < (1 : ℝ) / 2 := by
+  refine ⟨((4 / 5, 3 / 5) : Point), ((-1 / 5, 1) : Point), ?_⟩
+  constructor <;> norm_num [sqDistance, NonobtuseTriangle, dotAt,
+    triangleArea, twiceTriangleArea, signedTwiceTriangleArea]
+
+/--
 Concrete guardrail for the normalized central-square compact branch.
 
 For arbitrary rotated outside squares, disjointness from the normalized

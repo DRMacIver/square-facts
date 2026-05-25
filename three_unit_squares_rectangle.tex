@@ -107,7 +107,9 @@ quadrants, giving northwest, southeast, or southwest separators according to
 the signs of the crossing center.  In the upper-right representative it also
 checks the cases where the second outside square is side-supported on the left
 or below; those already imply \(|\det(B,C)|\geq1\) from the annular center
-bound and non-obtuseness at the origin.
+bound and non-obtuseness at the origin.  The analogous center-only shortcut for
+a second square on the right or above is false, as Lean now checks using exact
+rational center configurations with area \(<1/2\).
 \end{remark}
 
 \section{Elementary metric estimates}\label{sec:metric}

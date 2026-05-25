@@ -113,7 +113,12 @@ representative, Lean now also checks two side-supported positions for the
 second outside square: if that square lies beyond the left side or below the
 bottom side of the normalized central square, then the compact annulus for the
 crossing center and non-obtuseness at the origin already force
-\(|\det(B,C)|\geq1\).
+\(|\det(B,C)|\geq1\).  The analogous center-only shortcut for the second
+square on the right or upper side is false: Lean checks rational center
+configurations satisfying the corresponding annular, compact-distance,
+center-separation, and non-obtuse scalar conditions but still having
+\([OBC]<1/2\).  Those remaining side-supported placements therefore require
+more of the actual square-disjointness or contact geometry.
 It also packages the adjacent-side branches for arbitrarily rotated outside
 squares once the corresponding coordinate gap has been supplied; for the
 right/upper branch this gap is

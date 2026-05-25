@@ -149,7 +149,11 @@ disjointness.  In this same upper-right representative, Lean now also checks
 the side-supported subcases where the second outside square lies beyond the
 left or lower side of the normalized central square.  In each case the compact
 annulus for the crossing center and non-obtuseness at the origin force the
-determinant-area bound directly.
+determinant-area bound directly.  Lean also checks rational center-only
+counterexamples to the analogous shortcut for the second square on the right
+or upper side, so those remaining side-supported placements need genuine
+square-disjointness or contact information rather than just the scalar center
+constraints.
 Numerical testing did not find a counterexample to the center-area lemma, but
 the formal proof still needs a real argument for that case rather than a new
 assumed input.
@@ -429,6 +433,15 @@ used for the even wide-strip lower thresholds.
   side-supported on the left or below, the determinant-area bound follows from
   the crossing center's annular lower bound and the origin non-obtuse dot
   product.
+- `SquareFacts.ElementaryObstructions.upperRight_rightSide_scalar_shortcut_counterexample`
+  and
+  `SquareFacts.ElementaryObstructions.upperRight_upperSide_scalar_shortcut_counterexample`:
+  record that the remaining upper-right side-supported positions for the
+  second square cannot be proved from center-only scalar hypotheses.  There are
+  rational center configurations satisfying the upper-right annulus, compact
+  center-distance bounds, center separation, and non-obtuseness, with the
+  second center on the right or upper side respectively, but with
+  center-triangle area `< 1 / 2`.
 - `SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides`
   and
   `SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides`:
