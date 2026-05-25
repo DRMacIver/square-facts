@@ -5046,6 +5046,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         raise SystemExit(
             "--orientation-cell-position-branch-weight must be a nonnegative finite value"
         )
+    if args.orientation_cell_period < 0:
+        raise SystemExit("--orientation-cell-period must be nonnegative")
     if (
         args.orientation_cell_cut_mode
         in {"expanded", "expanded-batch", "expanded-neighborhood"}
@@ -6042,9 +6044,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                                     "squares"
                                 )
             added_orientation_cell = 0
+            periodic_orientation_cell = (
+                args.orientation_cell_period > 0
+                and cegar_iterations % args.orientation_cell_period == 0
+            )
             if (
                 args.orientation_cell_cuts
-                and idle_center_interval
+                and (idle_center_interval or periodic_orientation_cell)
                 and added_center_interval == 0
                 and added_corner_sat == 0
             ):
@@ -6346,6 +6352,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "orientation_cell_timeout_seconds": (
                 args.orientation_cell_timeout_seconds
             ),
+            "orientation_cell_period": args.orientation_cell_period,
             "orientation_cell_expansion_timeout_seconds": (
                 args.orientation_cell_expansion_timeout_seconds
             ),
@@ -7031,6 +7038,15 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "wall-clock timeout for each primary Rust orientation check; "
             "zero disables the timeout"
+        ),
+    )
+    parser.add_argument(
+        "--orientation-cell-period",
+        type=int,
+        default=0,
+        help=(
+            "if positive, run --orientation-cell-cuts every N CEGAR iterations "
+            "even when cheaper cuts are also available"
         ),
     )
     parser.add_argument(

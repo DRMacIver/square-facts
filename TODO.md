@@ -2618,7 +2618,10 @@ grid as the first concrete target.
       certified no-goods from eight checks, but an 80-iteration run with four
       expansion checks per cut still hits the same limit with the same `72s`
       expansion cost.  Treat these modes as proof-mining tools rather than
-      routine inner-loop settings.
+      routine inner-loop settings.  Periodic exact orientation checks can also
+      interrupt the cheap-cut churn (`--orientation-cell-period`), but on the
+      heavy replay a 120-iteration run with period 25 still hits the limit
+      after 33 exact orientation cuts and spends about `84s` in Rust checks.
 16. Park unavoidable-set search for now, but keep the workflow available for
     later proof mining.  Current state:
 

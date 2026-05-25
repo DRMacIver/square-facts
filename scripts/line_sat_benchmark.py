@@ -1668,6 +1668,7 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
             "orientation_cell_timeout_seconds",
             "",
         ),
+        "orientation_cell_period": result.get("orientation_cell_period", ""),
         "orientation_cell_expansion_timeout_seconds": result.get(
             "orientation_cell_expansion_timeout_seconds",
             "",
