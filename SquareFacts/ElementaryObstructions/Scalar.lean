@@ -552,6 +552,148 @@ lemma actualSupport_left_endpoint_threshold_of_vertical_orientation
   exact le_of_mul_le_mul_left hmul (sq_pos_of_ne_zero hc)
 
 /--
+Left-endpoint form of the representative northwest threshold under the
+first-quadrant cross-order.
+
+The proof projects `(p, q)` down to the chord from `(c, s)` to `(0, 1)` at the
+same first coordinate.  The threshold deficit is monotone in the second
+coordinate, and on the chord it is a nonnegative interpolation of the vertical
+and same-orientation endpoint deficits, plus a nonnegative correction term.
+-/
+lemma actualSupport_left_endpoint_threshold_of_cross_le
+    {c s p q : ℝ}
+    (hcpos : 0 < c) (hs0 : 0 ≤ s) (hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
+    (hcircle₁ : c ^ 2 + s ^ 2 = 1)
+    (hcircle₂ : p ^ 2 + q ^ 2 = 1)
+    (horder : p * s ≤ q * c) :
+    ((s / c) * (1 + p - q) + (1 - c + s)) ^ 2
+      ≤ 4 * (s / c) * ((1 + c + s) * (1 + p + q) - 4) := by
+  let D : ℝ → ℝ → ℝ := fun P Q =>
+    4 * c * s * ((1 + c + s) * (1 + P + Q) - 4)
+      - (s * (1 + P - Q) + c * (1 - c + s)) ^ 2
+  let l : ℝ := p / c
+  let qbar : ℝ := 1 - l * (1 - s)
+  have hc0 : 0 ≤ c := le_of_lt hcpos
+  have hc : c ≠ 0 := ne_of_gt hcpos
+  have horder_coords :=
+    endpoint_coordinate_order_of_cross_le hc0 hs0 hp0 hq0 hcircle₁ hcircle₂ horder
+  have hp_le_c : p ≤ c := horder_coords.1
+  have hs_le_one : s ≤ 1 := by nlinarith [sq_nonneg c, sq_nonneg (s - 1)]
+  have hl0 : 0 ≤ l := by
+    dsimp [l]
+    positivity
+  have hl1 : l ≤ 1 := by
+    dsimp [l]
+    rw [div_le_iff₀ hcpos]
+    simpa using hp_le_c
+  have hqbar_ge_s : s ≤ qbar := by
+    dsimp [qbar, l]
+    field_simp [hc]
+    nlinarith [mul_le_mul_of_nonneg_right hp_le_c (sub_nonneg.mpr hs_le_one)]
+  have hqbar0 : 0 ≤ qbar := le_trans hs0 hqbar_ge_s
+  have hqbar_sq_le : qbar ^ 2 ≤ q ^ 2 := by
+    have hscaled : 0 ≤ c ^ 2 * (q ^ 2 - qbar ^ 2) := by
+      dsimp [qbar, l]
+      field_simp [hc]
+      nlinarith [hcircle₁, hcircle₂,
+        mul_nonneg hp0 (sub_nonneg.mpr hs_le_one),
+        mul_nonneg (sub_nonneg.mpr hp_le_c) (sub_nonneg.mpr hs_le_one)]
+    have hpos : 0 < c ^ 2 := sq_pos_of_ne_zero hc
+    have hdiff : 0 ≤ q ^ 2 - qbar ^ 2 :=
+      nonneg_of_mul_nonneg_left (by simpa [mul_comm] using hscaled) hpos
+    nlinarith
+  have hqbar_le_q : qbar ≤ q := (sq_le_sq₀ hqbar0 hq0).1 hqbar_sq_le
+  have hNq_nonneg : 0 ≤ s * (1 + p - q) + c * (1 - c + s) := by
+    have hpq_nonneg : 0 ≤ 1 + p - q := by nlinarith [sq_nonneg p, sq_nonneg (q - 1)]
+    have hcc_nonneg : 0 ≤ 1 - c + s := by nlinarith
+    positivity
+  have hNqb_nonneg : 0 ≤ s * (1 + p - qbar) + c * (1 - c + s) := by
+    have hpq_nonneg : 0 ≤ 1 + p - qbar := by nlinarith [hqbar_ge_s, hs_le_one, hp0]
+    have hcc_nonneg : 0 ≤ 1 - c + s := by nlinarith
+    positivity
+  have hmono : D p qbar ≤ D p q := by
+    have hcoef_nonneg :
+        0 ≤ 4 * c * s * (1 + c + s)
+          + s * ((s * (1 + p - q) + c * (1 - c + s))
+            + (s * (1 + p - qbar) + c * (1 - c + s))) := by
+      positivity
+    have hdiff :
+        D p q - D p qbar =
+          (q - qbar) *
+            (4 * c * s * (1 + c + s)
+              + s * ((s * (1 + p - q) + c * (1 - c + s))
+                + (s * (1 + p - qbar) + c * (1 - c + s)))) := by
+      dsimp [D]
+      ring
+    have hprod := mul_nonneg (sub_nonneg.mpr hqbar_le_q) hcoef_nonneg
+    exact sub_nonneg.mp (by rw [hdiff]; exact hprod)
+  have hD0 : 0 ≤ D 0 1 := by
+    have hvertical :=
+      actualSupport_left_endpoint_threshold_of_vertical_orientation hcpos hs0 hcircle₁
+    have hscale := mul_le_mul_of_nonneg_left hvertical (sq_nonneg c)
+    have hleft :
+        c ^ 2 * (((s / c) * (1 + 0 - 1) + (1 - c + s)) ^ 2)
+          = (c * (1 - c + s)) ^ 2 := by
+      field_simp [hc]
+      ring
+    have hright :
+        c ^ 2 * (4 * (s / c) * ((1 + c + s) * (1 + 0 + 1) - 4))
+          = 4 * c * s * ((1 + c + s) * (1 + 0 + 1) - 4) := by
+      field_simp [hc]
+    rw [hleft, hright] at hscale
+    have hnonneg : 0 ≤ 4 * c * s * ((1 + c + s) * (1 + 0 + 1) - 4)
+        - (c * (1 - c + s)) ^ 2 := sub_nonneg.mpr hscale
+    simpa [D] using hnonneg
+  have hD1 : 0 ≤ D c s := by
+    have hsame :=
+      actualSupport_left_endpoint_threshold_of_same_orientation hcpos hs0 hcircle₁
+    have hscale := mul_le_mul_of_nonneg_left hsame (sq_nonneg c)
+    have hleft :
+        c ^ 2 * (((s / c) * (1 + c - s) + (1 - c + s)) ^ 2)
+          = (s * (1 + c - s) + c * (1 - c + s)) ^ 2 := by
+      field_simp [hc]
+    have hright :
+        c ^ 2 * (4 * (s / c) * ((1 + c + s) * (1 + c + s) - 4))
+          = 4 * c * s * ((1 + c + s) * (1 + c + s) - 4) := by
+      field_simp [hc]
+    rw [hleft, hright] at hscale
+    have hnonneg : 0 ≤ 4 * c * s * ((1 + c + s) * (1 + c + s) - 4)
+        - (s * (1 + c - s) + c * (1 - c + s)) ^ 2 := sub_nonneg.mpr hscale
+    simpa [D] using hnonneg
+  have hchord :
+      D p qbar =
+        (1 - l) * D 0 1 + l * D c s
+          + 2 * s ^ 2 * (1 - s) * (1 + c) * l * (1 - l) := by
+    dsimp [D, qbar, l]
+    field_simp [hc]
+    ring_nf
+    linear_combination s ^ 2 * p * (c - p) * hcircle₁
+  have hextra_nonneg : 0 ≤ 2 * s ^ 2 * (1 - s) * (1 + c) * l * (1 - l) := by
+    have h1s : 0 ≤ 1 - s := by linarith
+    have h1c : 0 ≤ 1 + c := by linarith
+    have h1l : 0 ≤ 1 - l := by linarith
+    exact mul_nonneg
+      (mul_nonneg
+        (mul_nonneg
+          (mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg s)) h1s)
+          h1c)
+        hl0)
+      h1l
+  have hDqbar : 0 ≤ D p qbar := by
+    rw [hchord]
+    have hleft : 0 ≤ (1 - l) * D 0 1 := mul_nonneg (by linarith) hD0
+    have hright : 0 ≤ l * D c s := mul_nonneg hl0 hD1
+    exact add_nonneg (add_nonneg hleft hright) hextra_nonneg
+  have hDq : 0 ≤ D p q := le_trans hDqbar hmono
+  have hmul :
+      c ^ 2 * ((s / c) * (1 + p - q) + (1 - c + s)) ^ 2
+        ≤ c ^ 2 * (4 * (s / c) * ((1 + c + s) * (1 + p + q) - 4)) := by
+    field_simp [hc]
+    dsimp [D] at hDq
+    simpa [mul_comm, mul_left_comm, mul_assoc] using sub_nonneg.mp hDq
+  exact le_of_mul_le_mul_left hmul (sq_pos_of_ne_zero hc)
+
+/--
 Representative northwest sign case reduced to endpoint threshold inequalities.
 
 In the nonzero-coordinate case, once the two endpoint ratios `s / c` and

@@ -481,6 +481,7 @@ SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_same
 SquareFacts.ElementaryObstructions.actualSupport_right_endpoint_threshold_of_same_orientation
 SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_horizontal_orientation
 SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_vertical_orientation
+SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_cross_le
 SquareFacts.ElementaryObstructions.actualSupport_right_endpoint_threshold_of_horizontal_orientation
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_same_orientation
@@ -1000,9 +1001,11 @@ reuse.
    inequalities.  It also checks the endpoint-coordinate order forced by the
    orientation cross-inequality, both same-orientation endpoint inequalities,
    the horizontal and vertical boundary inequalities for the left ratio
-   endpoint, the horizontal boundary inequality for the right ratio endpoint,
-   and the nonzero-coordinate wrapper that turns the two endpoint threshold
-   inequalities into the full squared-threshold conclusion for this sign case.
-   The same-orientation subcase is now packaged all the way through that
-   wrapper.  A direct raw `nlinarith` split is not the right remaining proof
-   target.
+   endpoint, the full left endpoint inequality under that cross-order, the
+   horizontal boundary inequality for the right ratio endpoint, and the
+   nonzero-coordinate wrapper that turns the two endpoint threshold inequalities
+   into the full squared-threshold conclusion for this sign case.  The
+   same-orientation subcase is now packaged all the way through that wrapper.
+   The remaining endpoint work in this scalar branch is the general right
+   endpoint inequality and the remaining zero-coordinate endpoint cases; a
+   direct raw `nlinarith` split is not the right remaining proof target.

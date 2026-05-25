@@ -141,12 +141,13 @@ showing that a squared threshold at an intermediate ratio follows from the two
 endpoint thresholds.  Lean also checks the endpoint-coordinate order forced by
 the orientation cross-inequality, both same-orientation endpoint inequalities,
 the horizontal and vertical boundary inequalities for the left ratio endpoint,
-the horizontal boundary inequality for the right ratio endpoint, and the
-nonzero-coordinate wrapper: under this sign case, the two endpoint threshold
-inequalities imply the full squared threshold conclusion.  The same-orientation
-subcase is now packaged all the way through that wrapper.  Thus the remaining
-work in this representative sign case is the general endpoint inequalities and
-the remaining zero-coordinate endpoint cases, not an unstructured polynomial
+the full left endpoint inequality under that cross-order, the horizontal
+boundary inequality for the right ratio endpoint, and the nonzero-coordinate
+wrapper: under this sign case, the two endpoint threshold inequalities imply the
+full squared threshold conclusion.  The same-orientation subcase is now
+packaged all the way through that wrapper.  Thus the remaining work in this
+representative sign case is the general right endpoint inequality and the
+remaining zero-coordinate endpoint cases, not an unstructured polynomial
 certificate.
 Lean now also records that this cannot be reduced to independent one-square
 positive-part threshold bounds: the axis-aligned orientation with northwest
@@ -606,6 +607,7 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.actualSupport_right_endpoint_threshold_of_same_orientation`,
   `SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_horizontal_orientation`,
   `SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_vertical_orientation`,
+  `SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_cross_le`,
   `SquareFacts.ElementaryObstructions.actualSupport_right_endpoint_threshold_of_horizontal_orientation`,
   `SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds`,
   `SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_same_orientation`,
