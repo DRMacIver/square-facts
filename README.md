@@ -423,14 +423,22 @@ SquareFacts.ElementaryObstructions.CenterAreaCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaLemma_of_compactBranch
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centerAreaLemma
 SquareFacts.ElementaryObstructions.AxisAlignedCentralCompactBranch
+SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_axisAlignedCentralCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaLemma_of_axisAlignedCentralCompactBranch
+SquareFacts.ElementaryObstructions.firstCentralCrossingCompactBranch_of_rightCentralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_firstCentralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_centralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_axisAlignedCentralCompactBranch
 SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_iff_centralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaLemma_of_centralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightCentralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightCentralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
 SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
 SquareFacts.ElementaryObstructions.center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
@@ -460,6 +468,8 @@ SquareFacts.ElementaryObstructions.center_abs_first_or_second_ge_half_of_disjoin
 SquareFacts.ElementaryObstructions.originCentralCrossing_center_in_annular_support_box
 SquareFacts.ElementaryObstructions.center_four_cases_of_disjoint_origin
 SquareFacts.ElementaryObstructions.originCentralCrossing_center_in_four_case_support_box
+SquareFacts.ElementaryObstructions.originCentralCrossing_reflectFirst
+SquareFacts.ElementaryObstructions.originCentralCrossing_reflectSecond
 SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides
 SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides
 SquareFacts.ElementaryObstructions.sameSideRight_triangleArea_ge_half
@@ -964,7 +974,10 @@ reuse.
    the normalized central square to place the center in the strict support box
    but outside the central open square; Lean packages the latter as the four
    explicit coordinate cases `x >= 1 / 2`, `x <= -1 / 2`, `y >= 1 / 2`, or
-   `y <= -1 / 2`.
+   `y <= -1 / 2`.  Lean then uses reflection, coordinate swap, and interchange
+   of the two outside squares to reduce this residual branch to
+   `RightCentralCrossingCompactBranch`: the representative case where the first
+   outside square is central-crossing and its center satisfies `x >= 1 / 2`.
    The recovered
    `three_unit_squares_rectangle.tex` proof sketch follows this intended
    minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
@@ -1108,4 +1121,6 @@ reuse.
    sharp center-coordinate support inequalities.  The central-crossing outside
    center is now also known to lie outside the central open square, packaged as
    the four coordinate half-plane cases, so future arguments can branch on
-   which side of the central closed square contains the center.
+   which side of the central closed square contains the center.  The symmetry
+   reduction is now checked too: proving the right-half-plane representative
+   `RightCentralCrossingCompactBranch` suffices for the full center-area lemma.

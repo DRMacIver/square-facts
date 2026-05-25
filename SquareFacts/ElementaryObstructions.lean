@@ -6721,6 +6721,46 @@ lemma originCentralCrossing_center_in_four_case_support_box
   exact ⟨center_four_cases_of_disjoint_origin hdisj,
     (originCentralCrossing_iff_center_inside_support_box hcircle).1 hcross⟩
 
+/--
+Reflecting in the vertical axis preserves the central-crossing alternative.
+-/
+lemma originCentralCrossing_reflectFirst
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hcross : originCentralCrossing q c s) :
+    originCentralCrossing ((-q.1, q.2) : Point) c (-s) := by
+  have hcircle' : c ^ 2 + (-s) ^ 2 = 1 := by
+    nlinarith [hcircle]
+  have hbox := (originCentralCrossing_iff_center_inside_support_box hcircle).1 hcross
+  refine (originCentralCrossing_iff_center_inside_support_box hcircle').2 ?_
+  simpa [abs_neg] using
+    (show
+      (-q.1) < ((1 : ℝ) + |c| + |s|) / 2 ∧
+        -(((1 : ℝ) + |c| + |s|) / 2) < (-q.1) ∧
+        q.2 < ((1 : ℝ) + |c| + |s|) / 2 ∧
+        -(((1 : ℝ) + |c| + |s|) / 2) < q.2 from
+      ⟨by linarith [hbox.2.1], by linarith [hbox.1], hbox.2.2.1, hbox.2.2.2⟩)
+
+/--
+Reflecting in the horizontal axis preserves the central-crossing alternative.
+-/
+lemma originCentralCrossing_reflectSecond
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hcross : originCentralCrossing q c s) :
+    originCentralCrossing ((q.1, -q.2) : Point) c (-s) := by
+  have hcircle' : c ^ 2 + (-s) ^ 2 = 1 := by
+    nlinarith [hcircle]
+  have hbox := (originCentralCrossing_iff_center_inside_support_box hcircle).1 hcross
+  refine (originCentralCrossing_iff_center_inside_support_box hcircle').2 ?_
+  simpa [abs_neg] using
+    (show
+      q.1 < ((1 : ℝ) + |c| + |s|) / 2 ∧
+        -(((1 : ℝ) + |c| + |s|) / 2) < q.1 ∧
+        (-q.2) < ((1 : ℝ) + |c| + |s|) / 2 ∧
+        -(((1 : ℝ) + |c| + |s|) / 2) < (-q.2) from
+      ⟨hbox.1, hbox.2.1, by linarith [hbox.2.2.2], by linarith [hbox.2.2.1]⟩)
+
 lemma sqDistance_ge_four_of_firstCoord_opposite
     {B C : Point}
     (hB : 1 ≤ B.1) (hC : C.1 ≤ -1) :
@@ -11237,6 +11277,84 @@ private lemma NonobtuseTriangle_swapCoords_swap
   refine ⟨?_, ?_, ?_⟩ <;>
     dsimp [dotAt, swapCoords] at hO hC hB ⊢ <;> nlinarith
 
+private lemma triangleArea_swapCoords_origin (B C : Point) :
+    triangleArea ((0, 0) : Point) (swapCoords B) (swapCoords C) =
+      triangleArea ((0, 0) : Point) B C := by
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea swapCoords
+  simp only [sub_zero]
+  have hdet : B.2 * C.1 - B.1 * C.2 =
+      -(B.1 * C.2 - B.2 * C.1) := by
+    ring
+  rw [hdet, abs_neg]
+
+private lemma sqDistance_swapCoords_origin (P : Point) :
+    sqDistance ((0, 0) : Point) (swapCoords P) =
+      sqDistance ((0, 0) : Point) P := by
+  unfold sqDistance swapCoords
+  ring
+
+private lemma sqDistance_swapCoords (B C : Point) :
+    sqDistance (swapCoords B) (swapCoords C) = sqDistance B C := by
+  unfold sqDistance swapCoords
+  ring
+
+private lemma NonobtuseTriangle_swapCoords_origin
+    {B C : Point} (h : NonobtuseTriangle ((0, 0) : Point) B C) :
+    NonobtuseTriangle ((0, 0) : Point) (swapCoords B) (swapCoords C) := by
+  rcases h with ⟨hO, hB, hC⟩
+  refine ⟨?_, ?_, ?_⟩ <;>
+    dsimp [dotAt, swapCoords] at hO hB hC ⊢ <;> nlinarith
+
+private lemma swapCoords_mem_origin_openUnitSquare
+    {z : Point}
+    (hz : z ∈ openUnitSquare ((0, 0) : Point) 1 0) :
+    swapCoords z ∈ openUnitSquare ((0, 0) : Point) 1 0 := by
+  dsimp [swapCoords, openUnitSquare] at hz ⊢
+  constructor
+  · convert hz.2 using 2
+    ring
+  · convert hz.1 using 2
+    ring
+
+private lemma originCentralCrossing_swapCoords
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hcross : originCentralCrossing q c s) :
+    originCentralCrossing (swapCoords q) s c := by
+  have hcircle' : s ^ 2 + c ^ 2 = 1 := by
+    nlinarith [hcircle]
+  have hbox := (originCentralCrossing_iff_center_inside_support_box hcircle).1 hcross
+  refine (originCentralCrossing_iff_center_inside_support_box hcircle').2 ?_
+  dsimp [swapCoords]
+  have hsum :
+      ((1 : ℝ) + |s| + |c|) / 2 =
+        ((1 : ℝ) + |c| + |s|) / 2 := by
+    ring
+  simpa [hsum] using ⟨hbox.2.2.1, hbox.2.2.2, hbox.1, hbox.2.1⟩
+
+private lemma disjoint_origin_swapCoords_openUnitSquare
+    {P : Point} {c s : ℝ}
+    (h : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare P c s)) :
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare (swapCoords P) s c) := by
+  rw [Set.disjoint_left]
+  intro z hz0 hzP
+  exact Set.disjoint_left.mp h
+    (swapCoords_mem_origin_openUnitSquare hz0)
+    ((swapCoords_mem_openUnitSquare_iff c s (p := P) (z := z)).1 hzP)
+
+private lemma disjoint_swapCoords_openUnitSquare
+    {B C : Point} {cB sB cC sC : ℝ}
+    (h : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    Disjoint (openUnitSquare (swapCoords B) sB cB)
+      (openUnitSquare (swapCoords C) sC cC) := by
+  rw [Set.disjoint_left]
+  intro z hzB hzC
+  exact Set.disjoint_left.mp h
+    ((swapCoords_mem_openUnitSquare_iff cB sB (p := B) (z := z)).1 hzB)
+    ((swapCoords_mem_openUnitSquare_iff cC sC (p := C) (z := z)).1 hzC)
+
 /--
 Right/upper adjacent branch for arbitrary outside orientations when the
 separating axis is one of the upper square's displayed axes and that square's
@@ -13458,6 +13576,66 @@ private lemma NonobtuseTriangle_reflectBothCoords_origin
       ((-B.1, -B.2) : Point) ((-C.1, -C.2) : Point) := by
   rcases h with ⟨hO, hB, hC⟩
   refine ⟨?_, ?_, ?_⟩ <;> dsimp [dotAt] at hO hB hC ⊢ <;> nlinarith
+
+private lemma reflectFirst_mem_origin_openUnitSquare
+    {z : Point}
+    (hz : z ∈ openUnitSquare ((0, 0) : Point) 1 0) :
+    ((-z.1, z.2) : Point) ∈ openUnitSquare ((0, 0) : Point) 1 0 := by
+  dsimp [openUnitSquare] at hz ⊢
+  simpa [abs_neg] using hz
+
+private lemma reflectSecond_mem_origin_openUnitSquare
+    {z : Point}
+    (hz : z ∈ openUnitSquare ((0, 0) : Point) 1 0) :
+    ((z.1, -z.2) : Point) ∈ openUnitSquare ((0, 0) : Point) 1 0 := by
+  dsimp [openUnitSquare] at hz ⊢
+  simpa [abs_neg] using hz
+
+private lemma disjoint_origin_reflectFirst_openUnitSquare
+    {P : Point} {c s : ℝ}
+    (h : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare P c s)) :
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare ((-P.1, P.2) : Point) c (-s)) := by
+  rw [Set.disjoint_left]
+  intro z hz0 hzP
+  exact Set.disjoint_left.mp h
+    (reflectFirst_mem_origin_openUnitSquare hz0)
+    (reflectFirst_mem_openUnitSquare (p := P) (z := z) hzP)
+
+private lemma disjoint_origin_reflectSecond_openUnitSquare
+    {P : Point} {c s : ℝ}
+    (h : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare P c s)) :
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare ((P.1, -P.2) : Point) c (-s)) := by
+  rw [Set.disjoint_left]
+  intro z hz0 hzP
+  exact Set.disjoint_left.mp h
+    (reflectSecond_mem_origin_openUnitSquare hz0)
+    (reflectSecond_mem_openUnitSquare (p := P) (z := z) hzP)
+
+private lemma disjoint_reflectFirst_openUnitSquare
+    {B C : Point} {cB sB cC sC : ℝ}
+    (h : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    Disjoint (openUnitSquare ((-B.1, B.2) : Point) cB (-sB))
+      (openUnitSquare ((-C.1, C.2) : Point) cC (-sC)) := by
+  rw [Set.disjoint_left]
+  intro z hzB hzC
+  exact Set.disjoint_left.mp h
+    (reflectFirst_mem_openUnitSquare (p := B) (z := z) hzB)
+    (reflectFirst_mem_openUnitSquare (p := C) (z := z) hzC)
+
+private lemma disjoint_reflectSecond_openUnitSquare
+    {B C : Point} {cB sB cC sC : ℝ}
+    (h : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC)) :
+    Disjoint (openUnitSquare ((B.1, -B.2) : Point) cB (-sB))
+      (openUnitSquare ((C.1, -C.2) : Point) cC (-sC)) := by
+  rw [Set.disjoint_left]
+  intro z hzB hzC
+  exact Set.disjoint_left.mp h
+    (reflectSecond_mem_openUnitSquare (p := B) (z := z) hzB)
+    (reflectSecond_mem_openUnitSquare (p := C) (z := z) hzC)
 
 /--
 Left/upper adjacent branch at the right square's relative-projection threshold,
@@ -16835,6 +17013,54 @@ def AxisAlignedCentralCompactBranch : Prop :=
     (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
 
 /--
+Representative right-half-plane central-crossing branch.
+
+By reflection, coordinate swap, and interchange of the two outside squares,
+this is enough to prove the named central-crossing branch below.  It keeps only
+the case where the first outside square is central-crossing and its center lies
+on or to the right of the vertical center line of the normalized central square.
+-/
+def RightCentralCrossingCompactBranch : Prop :=
+  ∀ {B C : Point} {cB sB cC sC : ℝ},
+    cB ^ 2 + sB ^ 2 = 1 →
+    cC ^ 2 + sC ^ 2 = 1 →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB) →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare C cC sC) →
+    Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC) →
+    NonobtuseTriangle ((0, 0) : Point) B C →
+    sqDistance ((0, 0) : Point) B < 2 →
+    sqDistance ((0, 0) : Point) C < 2 →
+    sqDistance B C < 2 →
+    originCentralCrossing B cB sB →
+    (1 : ℝ) / 2 ≤ B.1 →
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
+
+/--
+First-square central-crossing branch.
+
+This removes the disjunction over the two outside squares in
+`CentralCrossingCompactBranch`.  The remaining symmetry reduction below shows
+that the right-half-plane representative is enough for this branch.
+-/
+def FirstCentralCrossingCompactBranch : Prop :=
+  ∀ {B C : Point} {cB sB cC sC : ℝ},
+    cB ^ 2 + sB ^ 2 = 1 →
+    cC ^ 2 + sC ^ 2 = 1 →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB) →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare C cC sC) →
+    Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC) →
+    NonobtuseTriangle ((0, 0) : Point) B C →
+    sqDistance ((0, 0) : Point) B < 2 →
+    sqDistance ((0, 0) : Point) C < 2 →
+    sqDistance B C < 2 →
+    originCentralCrossing B cB sB →
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
+
+/--
 The named remaining normalized central-crossing branch.
 
 The existing side-supported theorem covers the case where both outside squares
@@ -16858,6 +17084,209 @@ def CentralCrossingCompactBranch : Prop :=
     sqDistance B C < 2 →
     (originCentralCrossing B cB sB ∨ originCentralCrossing C cC sC) →
     (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
+
+/--
+The right-half-plane representative proves the first-square central-crossing
+branch.
+
+Disjointness from the normalized central square puts the crossing center in one
+of the four coordinate half-planes.  Reflection in a coordinate axis and
+coordinate swap reduce the three non-right cases to the right case.
+-/
+theorem firstCentralCrossingCompactBranch_of_rightCentralCrossingCompactBranch
+    (hright : RightCentralCrossingCompactBranch) :
+    FirstCentralCrossingCompactBranch := by
+  intro B C cB sB cC sC hcircleB hcircleC hOB hOC hBC hnonobtuse
+    hBsmall hCsmall hBCsmall hBcross
+  have hcases :=
+    center_four_cases_of_disjoint_origin (q := B) (c := cB) (s := sB) hOB
+  rcases hcases with hB_right | hcases
+  · exact hright hcircleB hcircleC hOB hOC hBC hnonobtuse
+      hBsmall hCsmall hBCsmall hBcross hB_right
+  rcases hcases with hB_left | hcases
+  · let B' : Point := ((-B.1, B.2) : Point)
+    let C' : Point := ((-C.1, C.2) : Point)
+    have hcircleB' : cB ^ 2 + (-sB) ^ 2 = 1 := by
+      nlinarith [hcircleB]
+    have hcircleC' : cC ^ 2 + (-sC) ^ 2 = 1 := by
+      nlinarith [hcircleC]
+    have hOB' :
+        Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+          (openUnitSquare B' cB (-sB)) := by
+      simpa [B'] using disjoint_origin_reflectFirst_openUnitSquare
+        (P := B) (c := cB) (s := sB) hOB
+    have hOC' :
+        Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+          (openUnitSquare C' cC (-sC)) := by
+      simpa [C'] using disjoint_origin_reflectFirst_openUnitSquare
+        (P := C) (c := cC) (s := sC) hOC
+    have hBC' :
+        Disjoint (openUnitSquare B' cB (-sB))
+          (openUnitSquare C' cC (-sC)) := by
+      simpa [B', C'] using disjoint_reflectFirst_openUnitSquare
+        (B := B) (C := C) (cB := cB) (sB := sB) (cC := cC) (sC := sC) hBC
+    have hnonobtuse' : NonobtuseTriangle ((0, 0) : Point) B' C' := by
+      simpa [B', C'] using NonobtuseTriangle_reflectFirstCoord_origin hnonobtuse
+    have hBsmall' : sqDistance ((0, 0) : Point) B' < 2 := by
+      simpa [B', sqDistance_reflectFirst_origin B] using hBsmall
+    have hCsmall' : sqDistance ((0, 0) : Point) C' < 2 := by
+      simpa [C', sqDistance_reflectFirst_origin C] using hCsmall
+    have hBCsmall' : sqDistance B' C' < 2 := by
+      simpa [B', C', sqDistance_reflectFirst B C] using hBCsmall
+    have hBcross' : originCentralCrossing B' cB (-sB) := by
+      simpa [B'] using originCentralCrossing_reflectFirst hcircleB hBcross
+    have hB'_right : (1 : ℝ) / 2 ≤ B'.1 := by
+      dsimp [B']
+      linarith
+    have harea' :
+        (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+      hright hcircleB' hcircleC' hOB' hOC' hBC' hnonobtuse'
+        hBsmall' hCsmall' hBCsmall' hBcross' hB'_right
+    simpa [B', C', triangleArea_reflectFirstCoord_origin B C] using harea'
+  rcases hcases with hB_above | hB_below
+  · let B' : Point := swapCoords B
+    let C' : Point := swapCoords C
+    have hcircleB' : sB ^ 2 + cB ^ 2 = 1 := by
+      nlinarith [hcircleB]
+    have hcircleC' : sC ^ 2 + cC ^ 2 = 1 := by
+      nlinarith [hcircleC]
+    have hOB' :
+        Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+          (openUnitSquare B' sB cB) := by
+      simpa [B'] using disjoint_origin_swapCoords_openUnitSquare
+        (P := B) (c := cB) (s := sB) hOB
+    have hOC' :
+        Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+          (openUnitSquare C' sC cC) := by
+      simpa [C'] using disjoint_origin_swapCoords_openUnitSquare
+        (P := C) (c := cC) (s := sC) hOC
+    have hBC' :
+        Disjoint (openUnitSquare B' sB cB)
+          (openUnitSquare C' sC cC) := by
+      simpa [B', C'] using disjoint_swapCoords_openUnitSquare
+        (B := B) (C := C) (cB := cB) (sB := sB) (cC := cC) (sC := sC) hBC
+    have hnonobtuse' : NonobtuseTriangle ((0, 0) : Point) B' C' := by
+      simpa [B', C'] using NonobtuseTriangle_swapCoords_origin hnonobtuse
+    have hBsmall' : sqDistance ((0, 0) : Point) B' < 2 := by
+      simpa [B', sqDistance_swapCoords_origin B] using hBsmall
+    have hCsmall' : sqDistance ((0, 0) : Point) C' < 2 := by
+      simpa [C', sqDistance_swapCoords_origin C] using hCsmall
+    have hBCsmall' : sqDistance B' C' < 2 := by
+      simpa [B', C', sqDistance_swapCoords B C] using hBCsmall
+    have hBcross' : originCentralCrossing B' sB cB := by
+      simpa [B'] using originCentralCrossing_swapCoords hcircleB hBcross
+    have hB'_right : (1 : ℝ) / 2 ≤ B'.1 := by
+      dsimp [B']
+      exact hB_above
+    have harea' :
+        (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+      hright hcircleB' hcircleC' hOB' hOC' hBC' hnonobtuse'
+        hBsmall' hCsmall' hBCsmall' hBcross' hB'_right
+    simpa [B', C', triangleArea_swapCoords_origin B C] using harea'
+  · let B₁ : Point := ((B.1, -B.2) : Point)
+    let C₁ : Point := ((C.1, -C.2) : Point)
+    let B' : Point := swapCoords B₁
+    let C' : Point := swapCoords C₁
+    have hcircleB₁ : cB ^ 2 + (-sB) ^ 2 = 1 := by
+      nlinarith [hcircleB]
+    have hcircleC₁ : cC ^ 2 + (-sC) ^ 2 = 1 := by
+      nlinarith [hcircleC]
+    have hcircleB' : (-sB) ^ 2 + cB ^ 2 = 1 := by
+      nlinarith [hcircleB]
+    have hcircleC' : (-sC) ^ 2 + cC ^ 2 = 1 := by
+      nlinarith [hcircleC]
+    have hOB₁ :
+        Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+          (openUnitSquare B₁ cB (-sB)) := by
+      simpa [B₁] using disjoint_origin_reflectSecond_openUnitSquare
+        (P := B) (c := cB) (s := sB) hOB
+    have hOC₁ :
+        Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+          (openUnitSquare C₁ cC (-sC)) := by
+      simpa [C₁] using disjoint_origin_reflectSecond_openUnitSquare
+        (P := C) (c := cC) (s := sC) hOC
+    have hBC₁ :
+        Disjoint (openUnitSquare B₁ cB (-sB))
+          (openUnitSquare C₁ cC (-sC)) := by
+      simpa [B₁, C₁] using disjoint_reflectSecond_openUnitSquare
+        (B := B) (C := C) (cB := cB) (sB := sB) (cC := cC) (sC := sC) hBC
+    have hOB' :
+        Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+          (openUnitSquare B' (-sB) cB) := by
+      simpa [B'] using disjoint_origin_swapCoords_openUnitSquare
+        (P := B₁) (c := cB) (s := -sB) hOB₁
+    have hOC' :
+        Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+          (openUnitSquare C' (-sC) cC) := by
+      simpa [C'] using disjoint_origin_swapCoords_openUnitSquare
+        (P := C₁) (c := cC) (s := -sC) hOC₁
+    have hBC' :
+        Disjoint (openUnitSquare B' (-sB) cB)
+          (openUnitSquare C' (-sC) cC) := by
+      simpa [B', C'] using disjoint_swapCoords_openUnitSquare
+        (B := B₁) (C := C₁) (cB := cB) (sB := -sB) (cC := cC) (sC := -sC) hBC₁
+    have hnonobtuse₁ : NonobtuseTriangle ((0, 0) : Point) B₁ C₁ := by
+      simpa [B₁, C₁] using NonobtuseTriangle_reflectSecondCoord_origin hnonobtuse
+    have hnonobtuse' : NonobtuseTriangle ((0, 0) : Point) B' C' := by
+      simpa [B', C'] using NonobtuseTriangle_swapCoords_origin hnonobtuse₁
+    have hBsmall₁ : sqDistance ((0, 0) : Point) B₁ < 2 := by
+      simpa [B₁, sqDistance_reflectSecond_origin B] using hBsmall
+    have hCsmall₁ : sqDistance ((0, 0) : Point) C₁ < 2 := by
+      simpa [C₁, sqDistance_reflectSecond_origin C] using hCsmall
+    have hBCsmall₁ : sqDistance B₁ C₁ < 2 := by
+      simpa [B₁, C₁, sqDistance_reflectSecond B C] using hBCsmall
+    have hBsmall' : sqDistance ((0, 0) : Point) B' < 2 := by
+      simpa [B', sqDistance_swapCoords_origin B₁] using hBsmall₁
+    have hCsmall' : sqDistance ((0, 0) : Point) C' < 2 := by
+      simpa [C', sqDistance_swapCoords_origin C₁] using hCsmall₁
+    have hBCsmall' : sqDistance B' C' < 2 := by
+      simpa [B', C', sqDistance_swapCoords B₁ C₁] using hBCsmall₁
+    have hBcross₁ : originCentralCrossing B₁ cB (-sB) := by
+      simpa [B₁] using originCentralCrossing_reflectSecond hcircleB hBcross
+    have hBcross' : originCentralCrossing B' (-sB) cB := by
+      simpa [B'] using originCentralCrossing_swapCoords hcircleB₁ hBcross₁
+    have hB'_right : (1 : ℝ) / 2 ≤ B'.1 := by
+      dsimp [B', B₁, swapCoords]
+      linarith
+    have harea' :
+        (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+      hright hcircleB' hcircleC' hOB' hOC' hBC' hnonobtuse'
+        hBsmall' hCsmall' hBCsmall' hBcross' hB'_right
+    have harea₁ :
+        (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B₁ C₁ := by
+      simpa [B', C', triangleArea_swapCoords_origin B₁ C₁] using harea'
+    simpa [B₁, C₁, triangleArea_reflectSecondCoord_origin B C] using harea₁
+
+/--
+The first-square central-crossing branch proves the disjunctive named branch;
+if the second square is the crossing one, swap the two outside squares.
+-/
+theorem centralCrossingCompactBranch_of_firstCentralCrossingCompactBranch
+    (hfirst : FirstCentralCrossingCompactBranch) :
+    CentralCrossingCompactBranch := by
+  intro B C cB sB cC sC hcircleB hcircleC hOB hOC hBC hnonobtuse
+    hBsmall hCsmall hBCsmall hcross
+  rcases hcross with hBcross | hCcross
+  · exact hfirst hcircleB hcircleC hOB hOC hBC hnonobtuse
+      hBsmall hCsmall hBCsmall hBcross
+  · have hBCsmall_sym : sqDistance C B < 2 := by
+      simpa [sqDistance_comm] using hBCsmall
+    have harea :
+        (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) C B :=
+      hfirst (B := C) (C := B) (cB := cC) (sB := sC) (cC := cB) (sC := sB)
+        hcircleC hcircleB hOC hOB hBC.symm hnonobtuse.swap_right
+        hCsmall hBsmall hBCsmall_sym hCcross
+    simpa [triangleArea_swap_right] using harea
+
+/--
+The right-half-plane representative branch proves the full named
+central-crossing branch.
+-/
+theorem centralCrossingCompactBranch_of_rightCentralCrossingCompactBranch
+    (hright : RightCentralCrossingCompactBranch) :
+    CentralCrossingCompactBranch :=
+  centralCrossingCompactBranch_of_firstCentralCrossingCompactBranch
+    (firstCentralCrossingCompactBranch_of_rightCentralCrossingCompactBranch hright)
 
 /--
 The normalized compact branch reduces to the central-crossing branch plus the
@@ -17058,6 +17487,35 @@ theorem centerAreaLemma_of_centralCrossingCompactBranch
     (hcross : CentralCrossingCompactBranch) : CenterAreaLemma :=
   centerAreaLemma_of_compactBranch
     (centerAreaCompactBranch_of_centralCrossingCompactBranch hcross)
+
+/--
+The normalized compact branch follows from the right-half-plane representative
+central-crossing branch by the checked symmetry reductions.
+-/
+theorem axisAlignedCentralCompactBranch_of_rightCentralCrossingCompactBranch
+    (hright : RightCentralCrossingCompactBranch) :
+    AxisAlignedCentralCompactBranch :=
+  axisAlignedCentralCompactBranch_of_centralCrossingCompactBranch
+    (centralCrossingCompactBranch_of_rightCentralCrossingCompactBranch hright)
+
+/--
+The full compact center-area branch follows from the right-half-plane
+representative central-crossing branch.
+-/
+theorem centerAreaCompactBranch_of_rightCentralCrossingCompactBranch
+    (hright : RightCentralCrossingCompactBranch) : CenterAreaCompactBranch :=
+  centerAreaCompactBranch_of_centralCrossingCompactBranch
+    (centralCrossingCompactBranch_of_rightCentralCrossingCompactBranch hright)
+
+/--
+The full center-area lemma follows from the right-half-plane representative
+central-crossing branch, via symmetry, the side-supported theorem, normalization,
+and the metric branch.
+-/
+theorem centerAreaLemma_of_rightCentralCrossingCompactBranch
+    (hright : RightCentralCrossingCompactBranch) : CenterAreaLemma :=
+  centerAreaLemma_of_centralCrossingCompactBranch
+    (centralCrossingCompactBranch_of_rightCentralCrossingCompactBranch hright)
 
 /--
 Normalized-input reduction behind Theorem `thm:three-square-thin`.

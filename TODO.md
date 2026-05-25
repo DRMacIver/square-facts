@@ -133,6 +133,10 @@ four supporting lines, and that a central-crossing square disjoint from the
 normalized central square has its center in the strict support box but outside
 the central open square, packaged as the four coordinate cases
 `x >= 1 / 2`, `x <= -1 / 2`, `y >= 1 / 2`, or `y <= -1 / 2`.
+Lean now uses reflection, coordinate swap, and interchange of the two outside
+squares to reduce this residual branch to the representative input
+`RightCentralCrossingCompactBranch`: the first outside square is
+central-crossing and its center satisfies `x >= 1 / 2`.
 Numerical testing did not find a counterexample to the center-area lemma, but
 the formal proof still needs a real argument for that case rather than a new
 assumed input.
@@ -293,17 +297,27 @@ used for the even wide-strip lower thresholds.
   squares still have arbitrary orientations.  The normalized branch now keeps
   the two origin-distance `< 2` hypotheses from the actual compact branch,
   then recovers the full quoted center-area lemma from that normalized branch.
-- `SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch`,
+- `SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch`,
+  `SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch`,
+  `SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch`,
+  `SquareFacts.ElementaryObstructions.firstCentralCrossingCompactBranch_of_rightCentralCrossingCompactBranch`,
+  `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_firstCentralCrossingCompactBranch`,
+  `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightCentralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_centralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_axisAlignedCentralCompactBranch`,
   `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_iff_centralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centralCrossingCompactBranch`,
+  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_centralCrossingCompactBranch`,
+  `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightCentralCrossingCompactBranch`,
+  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightCentralCrossingCompactBranch`,
   and
-  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_centralCrossingCompactBranch`:
+  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightCentralCrossingCompactBranch`:
   name the exact residual branch after the arbitrary-orientation side-supported
   theorem.  The normalized compact branch is now equivalent to the case where
   at least one outside square is central-crossing, i.e. not side-supported
-  relative to the normalized central square.
+  relative to the normalized central square.  Lean further reduces this
+  residual branch by symmetry to the representative case where the first
+  outside square is central-crossing and its center satisfies `x >= 1 / 2`.
 - `SquareFacts.ElementaryObstructions.axisAlignedCentral_sideSupport_counterexample`:
   checks that arbitrary rotated outside squares disjoint from the normalized
   central square do not automatically lie beyond one of the four
@@ -356,8 +370,10 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.center_abs_first_or_second_ge_half_of_disjoint_origin`,
   `SquareFacts.ElementaryObstructions.originCentralCrossing_center_in_annular_support_box`,
   `SquareFacts.ElementaryObstructions.center_four_cases_of_disjoint_origin`,
+  `SquareFacts.ElementaryObstructions.originCentralCrossing_center_in_four_case_support_box`,
+  `SquareFacts.ElementaryObstructions.originCentralCrossing_reflectFirst`,
   and
-  `SquareFacts.ElementaryObstructions.originCentralCrossing_center_in_four_case_support_box`:
+  `SquareFacts.ElementaryObstructions.originCentralCrossing_reflectSecond`:
   check the converses to the sharp side-support bounds.  A square lies beyond a
   supporting side exactly when the corresponding center coordinate is at least
   the projected half-width past that side; failing all four side supports is
@@ -365,7 +381,9 @@ used for the even wide-strip lower thresholds.
   Lean also records the projection-crossing form and the annular fact forced by
   disjointness from the normalized central open square, packaged as the four
   coordinate cases `x >= 1 / 2`, `x <= -1 / 2`, `y >= 1 / 2`, or
-  `y <= -1 / 2`.
+  `y <= -1 / 2`.  The reflection lemmas record that central crossing is
+  preserved by horizontal and vertical coordinate reflection, with the displayed
+  orientation reflected accordingly.
 - `SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides`
   and
   `SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides`:
