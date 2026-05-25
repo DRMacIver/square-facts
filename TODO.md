@@ -2599,8 +2599,14 @@ grid as the first concrete target.
       replay reaches orientation no-goods from iteration 75 onward, but a
       100-iteration replay still leaves neighboring survivors after 23 exact
       orientation cuts.  The existing expanded-orientation mode does not
-      generalize these boxes here (coverage stays 1), so this looks more like
-      a proof-mining signal for a reciprocal corner-centre obstruction than a
+      generalize these boxes with the cheap `0.1s` speculative timeout
+      (coverage stays 1).  One-step expansion timing shows that most useful
+      enlargements take about `2.9s` to `3.4s` each, while center vertical
+      enlargements can take over `10s`; a `3s` speculative timeout and 24
+      expansion checks gives only coverage `4` in about `71s`.  The workbench
+      now records the base and expanded orientation-cut boxes in result JSON,
+      which should make this useful for proof mining, but this still looks
+      more like a signal for a reciprocal corner-centre obstruction than a
       finished SAT-only proof path.
 16. Park unavoidable-set search for now, but keep the workflow available for
     later proof mining.  Current state:

@@ -5058,6 +5058,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     last_center_interval_check: CenterIntervalCheck | None = None
     last_corner_sat_check: CornerSatCheck | None = None
     last_orientation_cell_check: OrientationCellCheck | None = None
+    last_orientation_cell_base_boxes: list[CenterBox] = []
+    last_orientation_cell_cut_boxes: list[CenterBox] = []
+    last_orientation_cell_expansion_checks = 0
+    last_orientation_cell_expansion_seconds = 0.0
     refinement_candidate_history: dict[tuple[str, Fraction], RefinementCandidate] = {}
     last_rectangle_checks = 0
     last_rectangle_check_limit = args.max_rectangle_checks
@@ -5964,7 +5968,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     last_orientation_cell_check is not None
                     and last_orientation_cell_check.status == "infeasible"
                 ):
+                    last_orientation_cell_base_boxes = list(last_boxes)
                     orientation_boxes = list(last_boxes)
+                    expansion_checks = 0
+                    expansion_seconds = 0.0
                     if (
                         args.orientation_cell_cut_mode == "expanded"
                         and args.orientation_cell_max_expansion_checks > 0
@@ -5983,10 +5990,14 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         orientation_cell_expansion_checks += expansion_checks
                         orientation_cell_expansion_seconds += expansion_seconds
                         if args.verbose and expansion_checks:
+                            base_coverage = orientation_cell_expansion_coverage(
+                                last_orientation_cell_base_boxes
+                            )
                             print(
                                 "orientation expansion: "
                                 f"checks={expansion_checks}, "
                                 "coverage="
+                                f"{base_coverage}->"
                                 f"{orientation_cell_expansion_coverage(orientation_boxes)}"
                             )
                     orientation_cut_key = center_interval_cut_key(orientation_boxes)
@@ -5999,6 +6010,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                             orientation_boxes,
                         )
                         if added_orientation_cell > 0:
+                            last_orientation_cell_cut_boxes = list(orientation_boxes)
+                            last_orientation_cell_expansion_checks = expansion_checks
+                            last_orientation_cell_expansion_seconds = expansion_seconds
                             lazy_orientation_cell_cuts += 1
                             if args.verbose:
                                 print(
@@ -6301,6 +6315,29 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             result["last_orientation_cell_check"] = orientation_cell_check_payload(
                 last_orientation_cell_check
             )
+        if last_orientation_cell_cut_boxes:
+            result["last_orientation_cell_cut"] = {
+                "base_boxes": box_payload(
+                    last_orientation_cell_base_boxes,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                ),
+                "cut_boxes": box_payload(
+                    last_orientation_cell_cut_boxes,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                    denominator=denominator,
+                ),
+                "base_coverage": orientation_cell_expansion_coverage(
+                    last_orientation_cell_base_boxes
+                ),
+                "cut_coverage": orientation_cell_expansion_coverage(
+                    last_orientation_cell_cut_boxes
+                ),
+                "expansion_checks": last_orientation_cell_expansion_checks,
+                "expansion_seconds": last_orientation_cell_expansion_seconds,
+            }
         if last_pairwise_violations:
             result["last_pairwise_violations"] = [
                 pairwise_violation_payload(
