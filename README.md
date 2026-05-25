@@ -493,6 +493,7 @@ SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_vert
 SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_cross_le
 SquareFacts.ElementaryObstructions.actualSupport_right_endpoint_threshold_of_cross_le
 SquareFacts.ElementaryObstructions.actualSupport_right_endpoint_threshold_of_horizontal_orientation
+SquareFacts.ElementaryObstructions.actualSupport_lower_endpoint_threshold_of_pos_neg_cross_ge_of_pos
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_same_orientation
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le
@@ -1025,9 +1026,13 @@ reuse.
    sign case.  The same-orientation subcase and the whole representative sign
    case, including the zero-coordinate orientation boundaries compatible with
    that sign pattern, are now packaged all the way through that wrapper.  Lean
-   also rewrites this branch back into the original absolute-value
+   also proves the lower-ratio endpoint for the opposite interval sign case
+   under the precise positivity hypothesis needed by the disjunctive threshold
+   proof; without that positivity hypothesis this endpoint inequality is false,
+   but the false cases are already in the nonpositive-threshold branch.  Lean
+   also rewrites the representative branch back into the original absolute-value
    actual-support expression and exposes the threshold disjunction in the form
    consumed by the adjacent-corner determinant criterion.  The remaining work
-   for the arbitrary-orientation support calculation is to prove the endpoint
-   threshold inequalities for the other explicit sign intervals; a direct raw
+   for the arbitrary-orientation support calculation is to package the rest of
+   the opposite interval and the two one-sided sign intervals; a direct raw
    `nlinarith` split is not the right remaining proof target.
