@@ -17013,6 +17013,31 @@ def AxisAlignedCentralCompactBranch : Prop :=
     (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
 
 /--
+Representative upper-right central-crossing branch.
+
+This is the right-half-plane representative with the crossing center also
+reflected into the upper half-plane.  It is the current smallest named residual
+input for the central-crossing center-area work.
+-/
+def UpperRightCentralCrossingCompactBranch : Prop :=
+  ∀ {B C : Point} {cB sB cC sC : ℝ},
+    cB ^ 2 + sB ^ 2 = 1 →
+    cC ^ 2 + sC ^ 2 = 1 →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB) →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare C cC sC) →
+    Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC) →
+    NonobtuseTriangle ((0, 0) : Point) B C →
+    sqDistance ((0, 0) : Point) B < 2 →
+    sqDistance ((0, 0) : Point) C < 2 →
+    sqDistance B C < 2 →
+    originCentralCrossing B cB sB →
+    (1 : ℝ) / 2 ≤ B.1 →
+    0 ≤ B.2 →
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
+
+/--
 Representative right-half-plane central-crossing branch.
 
 By reflection, coordinate swap, and interchange of the two outside squares,
@@ -17084,6 +17109,63 @@ def CentralCrossingCompactBranch : Prop :=
     sqDistance B C < 2 →
     (originCentralCrossing B cB sB ∨ originCentralCrossing C cC sC) →
     (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
+
+/--
+The upper-right representative proves the right-half-plane representative.
+
+If the crossing center has negative second coordinate, reflect the whole
+normalized configuration across the horizontal axis; all compact hypotheses,
+central crossing, and triangle area are preserved.
+-/
+theorem rightCentralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch
+    (hupper : UpperRightCentralCrossingCompactBranch) :
+    RightCentralCrossingCompactBranch := by
+  intro B C cB sB cC sC hcircleB hcircleC hOB hOC hBC hnonobtuse
+    hBsmall hCsmall hBCsmall hBcross hB_right
+  by_cases hB_upper : 0 ≤ B.2
+  · exact hupper hcircleB hcircleC hOB hOC hBC hnonobtuse
+      hBsmall hCsmall hBCsmall hBcross hB_right hB_upper
+  · let B' : Point := ((B.1, -B.2) : Point)
+    let C' : Point := ((C.1, -C.2) : Point)
+    have hcircleB' : cB ^ 2 + (-sB) ^ 2 = 1 := by
+      nlinarith [hcircleB]
+    have hcircleC' : cC ^ 2 + (-sC) ^ 2 = 1 := by
+      nlinarith [hcircleC]
+    have hOB' :
+        Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+          (openUnitSquare B' cB (-sB)) := by
+      simpa [B'] using disjoint_origin_reflectSecond_openUnitSquare
+        (P := B) (c := cB) (s := sB) hOB
+    have hOC' :
+        Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+          (openUnitSquare C' cC (-sC)) := by
+      simpa [C'] using disjoint_origin_reflectSecond_openUnitSquare
+        (P := C) (c := cC) (s := sC) hOC
+    have hBC' :
+        Disjoint (openUnitSquare B' cB (-sB))
+          (openUnitSquare C' cC (-sC)) := by
+      simpa [B', C'] using disjoint_reflectSecond_openUnitSquare
+        (B := B) (C := C) (cB := cB) (sB := sB) (cC := cC) (sC := sC) hBC
+    have hnonobtuse' : NonobtuseTriangle ((0, 0) : Point) B' C' := by
+      simpa [B', C'] using NonobtuseTriangle_reflectSecondCoord_origin hnonobtuse
+    have hBsmall' : sqDistance ((0, 0) : Point) B' < 2 := by
+      simpa [B', sqDistance_reflectSecond_origin B] using hBsmall
+    have hCsmall' : sqDistance ((0, 0) : Point) C' < 2 := by
+      simpa [C', sqDistance_reflectSecond_origin C] using hCsmall
+    have hBCsmall' : sqDistance B' C' < 2 := by
+      simpa [B', C', sqDistance_reflectSecond B C] using hBCsmall
+    have hBcross' : originCentralCrossing B' cB (-sB) := by
+      simpa [B'] using originCentralCrossing_reflectSecond hcircleB hBcross
+    have hB'_right : (1 : ℝ) / 2 ≤ B'.1 := by
+      simpa [B'] using hB_right
+    have hB'_upper : 0 ≤ B'.2 := by
+      dsimp [B']
+      linarith [lt_of_not_ge hB_upper]
+    have harea' :
+        (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B' C' :=
+      hupper hcircleB' hcircleC' hOB' hOC' hBC' hnonobtuse'
+        hBsmall' hCsmall' hBCsmall' hBcross' hB'_right hB'_upper
+    simpa [B', C', triangleArea_reflectSecondCoord_origin B C] using harea'
 
 /--
 The right-half-plane representative proves the first-square central-crossing
@@ -17516,6 +17598,44 @@ theorem centerAreaLemma_of_rightCentralCrossingCompactBranch
     (hright : RightCentralCrossingCompactBranch) : CenterAreaLemma :=
   centerAreaLemma_of_centralCrossingCompactBranch
     (centralCrossingCompactBranch_of_rightCentralCrossingCompactBranch hright)
+
+/--
+The upper-right representative branch proves the full named central-crossing
+branch.
+-/
+theorem centralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch
+    (hupper : UpperRightCentralCrossingCompactBranch) :
+    CentralCrossingCompactBranch :=
+  centralCrossingCompactBranch_of_rightCentralCrossingCompactBranch
+    (rightCentralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch hupper)
+
+/--
+The normalized compact branch follows from the upper-right representative
+central-crossing branch by the checked reflection and side-supported reductions.
+-/
+theorem axisAlignedCentralCompactBranch_of_upperRightCentralCrossingCompactBranch
+    (hupper : UpperRightCentralCrossingCompactBranch) :
+    AxisAlignedCentralCompactBranch :=
+  axisAlignedCentralCompactBranch_of_rightCentralCrossingCompactBranch
+    (rightCentralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch hupper)
+
+/--
+The full compact center-area branch follows from the upper-right representative
+central-crossing branch.
+-/
+theorem centerAreaCompactBranch_of_upperRightCentralCrossingCompactBranch
+    (hupper : UpperRightCentralCrossingCompactBranch) : CenterAreaCompactBranch :=
+  centerAreaCompactBranch_of_rightCentralCrossingCompactBranch
+    (rightCentralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch hupper)
+
+/--
+The full center-area lemma follows from the upper-right representative
+central-crossing branch.
+-/
+theorem centerAreaLemma_of_upperRightCentralCrossingCompactBranch
+    (hupper : UpperRightCentralCrossingCompactBranch) : CenterAreaLemma :=
+  centerAreaLemma_of_rightCentralCrossingCompactBranch
+    (rightCentralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch hupper)
 
 /--
 Normalized-input reduction behind Theorem `thm:three-square-thin`.

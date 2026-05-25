@@ -423,11 +423,13 @@ SquareFacts.ElementaryObstructions.CenterAreaCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaLemma_of_compactBranch
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centerAreaLemma
 SquareFacts.ElementaryObstructions.AxisAlignedCentralCompactBranch
+SquareFacts.ElementaryObstructions.UpperRightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_axisAlignedCentralCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaLemma_of_axisAlignedCentralCompactBranch
+SquareFacts.ElementaryObstructions.rightCentralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.firstCentralCrossingCompactBranch_of_rightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_firstCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightCentralCrossingCompactBranch
@@ -439,6 +441,10 @@ SquareFacts.ElementaryObstructions.centerAreaLemma_of_centralCrossingCompactBran
 SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightCentralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_upperRightCentralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_upperRightCentralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.centerAreaLemma_of_upperRightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
 SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
 SquareFacts.ElementaryObstructions.center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
@@ -976,8 +982,9 @@ reuse.
    explicit coordinate cases `x >= 1 / 2`, `x <= -1 / 2`, `y >= 1 / 2`, or
    `y <= -1 / 2`.  Lean then uses reflection, coordinate swap, and interchange
    of the two outside squares to reduce this residual branch to
-   `RightCentralCrossingCompactBranch`: the representative case where the first
-   outside square is central-crossing and its center satisfies `x >= 1 / 2`.
+   `UpperRightCentralCrossingCompactBranch`: the representative case where the
+   first outside square is central-crossing and its center satisfies
+   `x >= 1 / 2` and `0 <= y`.
    The recovered
    `three_unit_squares_rectangle.tex` proof sketch follows this intended
    minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
@@ -1122,5 +1129,6 @@ reuse.
    center is now also known to lie outside the central open square, packaged as
    the four coordinate half-plane cases, so future arguments can branch on
    which side of the central closed square contains the center.  The symmetry
-   reduction is now checked too: proving the right-half-plane representative
-   `RightCentralCrossingCompactBranch` suffices for the full center-area lemma.
+   reduction is now checked too: proving the upper-right-center representative
+   `UpperRightCentralCrossingCompactBranch` suffices for the full center-area
+   lemma.
