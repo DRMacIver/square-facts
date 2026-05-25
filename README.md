@@ -472,6 +472,8 @@ SquareFacts.ElementaryObstructions.weighted_unit_sum_cornerSupport_det_ge_one
 SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_nonpos
 SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_quadratic_threshold
 SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_disjunction
+SquareFacts.ElementaryObstructions.concave_quadratic_threshold_of_endpoints
+SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_neg_pos_signs
 SquareFacts.ElementaryObstructions.axisRight_actualSupport_threshold_disjunction
 SquareFacts.ElementaryObstructions.axisUpper_actualSupport_threshold_disjunction
 SquareFacts.ElementaryObstructions.single_actualSupport_positive_part_bound_counterexample
@@ -982,5 +984,8 @@ reuse.
    `beta * s <= alpha * c`, `alpha * p <= beta * q` case, where the threshold
    expression becomes
    `(alpha * (1 + p - q) + beta * (1 - c + s)) / 2` and the sign hypotheses
-   bound `alpha / beta` between the corresponding orientation ratios.  A direct
-   raw `nlinarith` split is not the right remaining proof target.
+   bound `alpha / beta` between the corresponding orientation ratios.  Lean now
+   checks this representative sign simplification and the concave-quadratic
+   interpolation step that reduces an intermediate ratio to endpoint threshold
+   inequalities.  A direct raw `nlinarith` split is not the right remaining
+   proof target.

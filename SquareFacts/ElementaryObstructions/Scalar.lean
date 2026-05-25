@@ -341,6 +341,80 @@ lemma cornerSupport_det_ge_one_of_weighted_threshold_disjunction
   · exact cornerSupport_det_ge_one_of_weighted_quadratic_threshold
       hα0 hβ0 hunit hH hK hX hY hsep hthreshold_sq hdisk
 
+/--
+Concavity interpolation for the squared northwest threshold.
+
+For fixed `A`, `B`, and `L`, the expression
+`4 * t * L - (t * A + B) ^ 2` is a concave quadratic in `t`.  Hence the
+squared threshold at an intermediate ratio follows from the two endpoint
+thresholds.  This is the scalar bridge needed by the ratio/endpoint approach to
+the remaining northwest support calculation.
+-/
+lemma concave_quadratic_threshold_of_endpoints
+    {A B L l r t : ℝ}
+    (hlr : l ≤ r) (hlt : l ≤ t) (htr : t ≤ r)
+    (hl : (l * A + B) ^ 2 ≤ 4 * l * L)
+    (hr : (r * A + B) ^ 2 ≤ 4 * r * L) :
+    (t * A + B) ^ 2 ≤ 4 * t * L := by
+  by_cases h_eq : l = r
+  · subst r
+    have ht : t = l := le_antisymm htr hlt
+    subst t
+    exact hl
+  · have hlt_r : l < r := lt_of_le_of_ne hlr h_eq
+    have hden_pos : 0 < r - l := by linarith
+    let Q : ℝ → ℝ := fun x => 4 * x * L - (x * A + B) ^ 2
+    have hQ_l : 0 ≤ Q l := by dsimp [Q]; nlinarith
+    have hQ_r : 0 ≤ Q r := by dsimp [Q]; nlinarith
+    have hmain : 0 ≤ (r - l) * Q t := by
+      have hweights_nonneg :
+          0 ≤ (r - t) * Q l + (t - l) * Q r := by
+        exact add_nonneg
+          (mul_nonneg (by linarith) hQ_l)
+          (mul_nonneg (by linarith) hQ_r)
+      have hidentity :
+          (r - l) * Q t =
+            (r - t) * Q l + (t - l) * Q r
+              + A ^ 2 * (t - l) * (r - t) * (r - l) := by
+        dsimp [Q]
+        ring
+      rw [hidentity]
+      have hextra : 0 ≤ A ^ 2 * (t - l) * (r - t) * (r - l) := by
+        exact mul_nonneg
+          (mul_nonneg
+            (mul_nonneg (sq_nonneg A) (by linarith))
+            (by linarith))
+          (by linarith)
+      nlinarith
+    have hQ_t : 0 ≤ Q t :=
+      nonneg_of_mul_nonneg_left (by simpa [mul_comm] using hmain) hden_pos
+    dsimp [Q] at hQ_t
+    nlinarith
+
+/--
+Representative sign simplification for the northwest actual-support threshold.
+
+When `β * s <= α * c` and `α * p <= β * q`, the positive threshold expression
+is exactly the ratio-friendly numerator used in the remaining support proof.
+-/
+lemma actualSupport_threshold_expr_of_neg_pos_signs
+    {α β c s p q : ℝ}
+    (hB : β * s ≤ α * c)
+    (hC : α * p ≤ β * q) :
+    α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+        - ((|β * s - α * c| + α * s + β * c) / 2
+            + (|β * q - α * p| + α * q + β * p) / 2)
+      =
+        (α * (1 + p - q) + β * (1 - c + s)) / 2 := by
+  have hBabs : |β * s - α * c| = α * c - β * s := by
+    calc
+      |β * s - α * c| = -(β * s - α * c) := abs_of_nonpos (by linarith)
+      _ = α * c - β * s := by ring
+  have hCabs : |β * q - α * p| = β * q - α * p :=
+    abs_of_nonneg (by linarith)
+  rw [hBabs, hCabs]
+  ring
+
 private lemma axisSupport_q_mul_one_add_sub_sq_le
     {p q : ℝ} (_hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
     (hcircle : p ^ 2 + q ^ 2 = 1) :

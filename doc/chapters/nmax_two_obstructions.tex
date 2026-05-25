@@ -197,8 +197,11 @@ expression simplifies to
 \]
 and the two sign inequalities bound the ratio \(\alpha/\beta\) between the
 corresponding orientation ratios (away from zero-coordinate endpoint cases).
-This is now the intended scalar route for that branch; it is not a new
-assumed input.
+Lean now checks this representative sign simplification and the
+concave-quadratic interpolation step showing that the squared threshold at an
+intermediate ratio follows from the two endpoint thresholds.  Thus the
+intended scalar route for that branch is to prove the endpoint inequalities
+and handle the zero-coordinate endpoint cases; it is not a new assumed input.
 Lean also applies the earlier not-southeast observation to the natural finite-axis
 relative-separation threshold: if either outside square's southeast-oriented
 displayed second normal supplies the separating axis, then the determinant is

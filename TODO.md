@@ -135,8 +135,12 @@ The sign split is nevertheless informative.  For example, in the sign case
 expression simplifies to
 `(alpha * (1 + p - q) + beta * (1 - c + s)) / 2`; the two sign inequalities
 bound the ratio `alpha / beta` between `s / c` and `q / p` when the displayed
-coordinates are nonzero.  Thus the next proof attempt should treat this as a
-ratio/endpoint inequality, not as an unstructured polynomial certificate.
+coordinates are nonzero.  Lean now checks this representative sign
+simplification, and it also checks the concave-quadratic interpolation step
+showing that a squared threshold at an intermediate ratio follows from the two
+endpoint thresholds.  Thus the next proof attempt should treat the remaining
+work as endpoint inequalities plus endpoint cases, not as an unstructured
+polynomial certificate.
 Lean now also records that this cannot be reduced to independent one-square
 positive-part threshold bounds: the axis-aligned orientation with northwest
 weight `(1, 0)` is already a counterexample to that decomposition.
@@ -586,6 +590,8 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_nonpos`,
   `SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_quadratic_threshold`,
   `SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_disjunction`,
+  `SquareFacts.ElementaryObstructions.concave_quadratic_threshold_of_endpoints`,
+  `SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_neg_pos_signs`,
   `SquareFacts.ElementaryObstructions.axisRight_actualSupport_threshold_disjunction`,
   `SquareFacts.ElementaryObstructions.axisUpper_actualSupport_threshold_disjunction`,
   `SquareFacts.ElementaryObstructions.single_actualSupport_positive_part_bound_counterexample`,
