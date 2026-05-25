@@ -972,6 +972,94 @@ lemma actualSupport_threshold_sq_of_neg_pos_signs_cross_le
     (actualSupport_right_endpoint_threshold_of_cross_le
       hc0 hs0 hppos hq0 hcircle₁ hcircle₂ horder)
 
+/--
+Representative northwest sign case with the right orientation allowed to be
+vertical.
+
+The main cross-order theorem covers `p > 0`.  If `p = 0`, then `q = 1`, and the
+same squared threshold follows directly from the vertical left-endpoint bound
+and the sign inequality `β * s <= α * c`.
+-/
+lemma actualSupport_threshold_sq_of_neg_pos_signs_cross_le_of_nonneg_right
+    {α β c s p q : ℝ}
+    (hβpos : 0 < β) (hcpos : 0 < c) (hp0 : 0 ≤ p)
+    (hs0 : 0 ≤ s) (hq0 : 0 ≤ q)
+    (hcircle₁ : c ^ 2 + s ^ 2 = 1)
+    (hcircle₂ : p ^ 2 + q ^ 2 = 1)
+    (hB : β * s ≤ α * c)
+    (hC : α * p ≤ β * q) :
+    (α * (1 + p - q) + β * (1 - c + s)) ^ 2
+      ≤ 4 * α * β * ((1 + c + s) * (1 + p + q) - 4) := by
+  by_cases hp_eq : p = 0
+  · subst p
+    have hq_one : q = 1 := by nlinarith [sq_nonneg (q - 1)]
+    subst q
+    have hc : c ≠ 0 := ne_of_gt hcpos
+    have hc0 : 0 ≤ c := le_of_lt hcpos
+    have hvertical :=
+      actualSupport_left_endpoint_threshold_of_vertical_orientation hcpos hs0 hcircle₁
+    have hscale := mul_le_mul_of_nonneg_left hvertical (sq_nonneg (β * c))
+    have hleft :
+        (β * c) ^ 2 * (((s / c) * (1 + 0 - 1) + (1 - c + s)) ^ 2)
+          = c ^ 2 * (β * (1 - c + s)) ^ 2 := by
+      field_simp [hc]
+      ring
+    have hright :
+        (β * c) ^ 2 *
+            (4 * (s / c) * ((1 + c + s) * (1 + 0 + 1) - 4))
+          = 4 * c * β * (β * s) * ((1 + c + s) * (1 + 0 + 1) - 4) := by
+      field_simp [hc]
+    rw [hleft, hright] at hscale
+    have hL0 : 0 ≤ ((1 + c + s) * (1 + 0 + 1) - 4) := by
+      have hone : 1 ≤ c + s := one_le_add_of_nonneg_unit hc0 hs0 hcircle₁
+      nlinarith
+    have hright_le :
+        4 * c * β * (β * s) * ((1 + c + s) * (1 + 0 + 1) - 4)
+          ≤ c ^ 2 * (4 * α * β * ((1 + c + s) * (1 + 0 + 1) - 4)) := by
+      nlinarith [mul_le_mul_of_nonneg_left hB
+        (mul_nonneg (by positivity : 0 ≤ 4 * c * β) hL0)]
+    have hscaled_target :
+        c ^ 2 * (β * (1 - c + s)) ^ 2
+          ≤ c ^ 2 * (4 * α * β * ((1 + c + s) * (1 + 0 + 1) - 4)) :=
+      le_trans hscale hright_le
+    have htarget :
+        (β * (1 - c + s)) ^ 2
+          ≤ 4 * α * β * ((1 + c + s) * (1 + 0 + 1) - 4) :=
+      le_of_mul_le_mul_left hscaled_target (sq_pos_of_ne_zero hc)
+    simpa using htarget
+  · have hppos : 0 < p := lt_of_le_of_ne hp0 (Ne.symm hp_eq)
+    exact actualSupport_threshold_sq_of_neg_pos_signs_cross_le
+      hβpos hcpos hppos hs0 hq0 hcircle₁ hcircle₂ hB hC
+
+/--
+Representative northwest sign case with both displayed orientations merely
+nonnegative.
+
+The only extra boundary not covered by
+`actualSupport_threshold_sq_of_neg_pos_signs_cross_le_of_nonneg_right` would be
+`c = 0`; in this sign case that is impossible, because the unit and
+nonnegativity hypotheses force `s = 1`, contradicting `0 < β` and
+`β * s <= α * c`.
+-/
+lemma actualSupport_threshold_sq_of_neg_pos_signs_cross_le_nonneg
+    {α β c s p q : ℝ}
+    (hβpos : 0 < β) (hc0 : 0 ≤ c) (hp0 : 0 ≤ p)
+    (hs0 : 0 ≤ s) (hq0 : 0 ≤ q)
+    (hcircle₁ : c ^ 2 + s ^ 2 = 1)
+    (hcircle₂ : p ^ 2 + q ^ 2 = 1)
+    (hB : β * s ≤ α * c)
+    (hC : α * p ≤ β * q) :
+    (α * (1 + p - q) + β * (1 - c + s)) ^ 2
+      ≤ 4 * α * β * ((1 + c + s) * (1 + p + q) - 4) := by
+  by_cases hc_eq : c = 0
+  · subst c
+    have hs_one : s = 1 := by nlinarith [sq_nonneg (s - 1)]
+    subst s
+    linarith
+  · have hcpos : 0 < c := lt_of_le_of_ne hc0 (Ne.symm hc_eq)
+    exact actualSupport_threshold_sq_of_neg_pos_signs_cross_le_of_nonneg_right
+      hβpos hcpos hp0 hs0 hq0 hcircle₁ hcircle₂ hB hC
+
 private lemma axisSupport_q_mul_one_add_sub_sq_le
     {p q : ℝ} (_hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
     (hcircle : p ^ 2 + q ^ 2 = 1) :

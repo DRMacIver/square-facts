@@ -487,6 +487,8 @@ SquareFacts.ElementaryObstructions.actualSupport_right_endpoint_threshold_of_hor
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_same_orientation
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le
+SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le_of_nonneg_right
+SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le_nonneg
 SquareFacts.ElementaryObstructions.axisRight_actualSupport_threshold_disjunction
 SquareFacts.ElementaryObstructions.axisUpper_actualSupport_threshold_disjunction
 SquareFacts.ElementaryObstructions.single_actualSupport_positive_part_bound_counterexample
@@ -1007,9 +1009,9 @@ reuse.
    full right endpoint inequality under that cross-order, and the
    nonzero-coordinate wrapper that turns the two endpoint threshold inequalities
    into the full squared-threshold conclusion for this sign case.  The
-   same-orientation subcase and the whole nonzero-coordinate representative sign
-   case are now packaged all the way through that wrapper.  The remaining work
-   for the arbitrary-orientation support calculation is to transport this
-   representative branch across the other sign cases and handle the remaining
-   zero-coordinate ratio cases; a direct raw `nlinarith` split is not the right
+   same-orientation subcase and the whole representative sign case, including
+   the zero-coordinate orientation boundaries compatible with that sign pattern,
+   are now packaged all the way through that wrapper.  The remaining work for
+   the arbitrary-orientation support calculation is to transport this branch
+   across the other sign cases; a direct raw `nlinarith` split is not the right
    remaining proof target.
