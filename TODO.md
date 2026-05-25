@@ -852,6 +852,12 @@ used for the even wide-strip lower thresholds.
   checked the set-theoretic bridge from disjoint open squares to disjoint
   parameter intervals on a common line, plus the two endpoint half-chord
   parameter intervals.
+- `SquareFacts.ElementaryObstructions.lineInterval_left_endpoint_ge_half_of_disjoint_left_half`
+  and
+  `SquareFacts.ElementaryObstructions.lineInterval_right_endpoint_le_of_disjoint_right_half`:
+  exposed the endpoint half-chord exclusion bounds used by both the
+  single-middle-square endpoint-distance argument and the finite very-narrow
+  interval-counting bridge.
 - `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_middleLineInterval`:
   composed the endpoint half-chord parameter intervals, square-disjointness
   bridge, and real-line interval-separation lemma into the endpoint-distance
@@ -926,6 +932,7 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.WideStrip.ordered_middle_unit_intervals_endpoint_distance_lower`,
   `SquareFacts.WideStrip.disjoint_ordered_middle_unit_intervals_endpoint_distance_lower`,
   `SquareFacts.WideStrip.finite_middle_unit_intervals_endpoint_distance_lower`,
+  `SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower`,
   and `SquareFacts.WideStrip.nat_le_floor_add_one_of_pred_le`:
   checked the width-`tau` height-ordered triple endpoint-distance core used in
   Theorem `thm:exact-very-narrow-strip`.  This proves the determinant area
@@ -934,11 +941,13 @@ used for the even wide-strip lower thresholds.
   ordered-rectangle wrapper.  It also packages the endpoint upper bound by the
   ambient rectangle diagonal, the ordered one-dimensional interval-packing
   count, the ordering of disjoint intervals from sorted marked foot parameters,
-  the finite sorting wrapper for unordered middle intervals, and the final
-  `n - 1 <= D` to `n <= floor(D) + 1` conversion.  The remaining Lean work for
-  the theorem is extracting the chord interval hypotheses from the square-line
-  intersections, not these local endpoint, interval-ordering/counting, sorting,
-  or floor steps.
+  the finite sorting wrapper for unordered middle intervals, the finite
+  line-parameter bridge from square disjointness and endpoint half-chords to
+  the `k + 1 <= ell` interval count, and the final `n - 1 <= D` to
+  `n <= floor(D) + 1` conversion.  The remaining Lean work for the theorem is
+  constructing the middle line intervals and their foot/length hypotheses from
+  the short-offset square-line intersections, not these local endpoint,
+  interval-ordering/counting, sorting, endpoint-half-chord, or floor steps.
 - `SquareFacts.ElementaryObstructions.horizontal_gap_le_rectangle_width`,
   `SquareFacts.ElementaryObstructions.vertical_gap_le_rectangle_height`,
   `SquareFacts.ElementaryObstructions.width_le_half_of_area_le_gap`,

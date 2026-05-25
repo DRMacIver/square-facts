@@ -622,6 +622,8 @@ SquareFacts.ElementaryObstructions.abs_signedLineOffset_endpointDirection_le_of_
 SquareFacts.ElementaryObstructions.lineParameterIntervals_disjoint_of_disjoint_openUnitSquares
 SquareFacts.ElementaryObstructions.centerLine_leftHalfChord_mem_openUnitSquare
 SquareFacts.ElementaryObstructions.centerLine_rightHalfChord_mem_openUnitSquare
+SquareFacts.ElementaryObstructions.lineInterval_left_endpoint_ge_half_of_disjoint_left_half
+SquareFacts.ElementaryObstructions.lineInterval_right_endpoint_le_of_disjoint_right_half
 SquareFacts.ElementaryObstructions.lineInterval_length_le_endpoint_distance_of_disjoint_half_chords
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_middleLineInterval
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_lineChord_withFootParameter
@@ -708,6 +710,7 @@ SquareFacts.WideStrip.ordered_interval_endpoints_of_disjoint_Ioo_chain
 SquareFacts.WideStrip.ordered_middle_unit_intervals_endpoint_distance_lower
 SquareFacts.WideStrip.disjoint_ordered_middle_unit_intervals_endpoint_distance_lower
 SquareFacts.WideStrip.finite_middle_unit_intervals_endpoint_distance_lower
+SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower
 SquareFacts.WideStrip.no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_five_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
@@ -806,8 +809,12 @@ reuse.
    the ordered one-dimensional interval-packing count, the ordering of disjoint
    intervals from sorted marked foot parameters, the finite sorting wrapper for
    unordered middle intervals, and the final `n - 1 <= D` to
-   `n <= floor(D) + 1` conversion; the remaining theorem-level work there is
-   extracting the line-chord interval hypotheses from the square geometry.  The
+   `n <= floor(D) + 1` conversion.  It now also checks the finite
+   line-parameter bridge that turns a common endpoint line, pairwise square
+   disjointness, endpoint half-chords, and unordered middle intervals into
+   `k + 1 <= ell`.  The remaining theorem-level work there is constructing
+   those middle line intervals and their foot/length hypotheses from the
+   short-offset square-line intersections.  The
    offset chord package remains strict
    where the open-square model requires it.  The
    construction chapter now has checked

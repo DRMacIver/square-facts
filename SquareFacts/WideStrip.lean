@@ -275,6 +275,82 @@ lemma finite_middle_unit_intervals_endpoint_distance_lower
           hell hleft' hright' hcontains' hfoot_order' hdisj' hlen'
 
 /--
+Finite line-parameter interval framework for the exact very-narrow strip proof.
+
+The endpoint squares supply the inward open half-chords on the line from `p`
+to `q`.  A finite unordered family of middle intervals lies in the middle
+squares on the same line.  Pairwise square disjointness gives pairwise
+interval disjointness, while endpoint disjointness pushes each middle interval
+between the endpoint half-chords.  The finite sorting/counting wrapper then
+forces `(k : ℝ) + 1 <= ell`.
+-/
+lemma finite_middle_line_intervals_endpoint_distance_lower
+    {k : ℕ} {p q u : Point} {ell cP sP cQ sQ : ℝ}
+    {m : Fin k → Point} {cM sM l r f : Fin k → ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hell : 1 ≤ ell)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hPM : ∀ i,
+      Disjoint (openUnitSquare p cP sP) (openUnitSquare (m i) (cM i) (sM i)))
+    (hMQ : ∀ i,
+      Disjoint (openUnitSquare (m i) (cM i) (sM i)) (openUnitSquare q cQ sQ))
+    (hMM : Pairwise
+      (fun i j : Fin k =>
+        Disjoint (openUnitSquare (m i) (cM i) (sM i))
+          (openUnitSquare (m j) (cM j) (sM j))))
+    (hmid : ∀ i {t : ℝ}, t ∈ Set.Ioo (l i) (r i) →
+      ((p.1 + t * u.1, p.2 + t * u.2) : Point) ∈
+        openUnitSquare (m i) (cM i) (sM i))
+    (hcontains : ∀ i, l i < f i ∧ f i < r i)
+    (hfoot_between : ∀ i, 0 ≤ f i ∧ f i ≤ ell)
+    (hlen : ∀ i, 1 ≤ r i - l i) :
+    (k : ℝ) + 1 ≤ ell := by
+  let γ : ℝ → Point := fun t => ((p.1 + t * u.1, p.2 + t * u.2) : Point)
+  have hleft : ∀ i, (1 : ℝ) / 2 ≤ l i := by
+    intro i
+    have hdisj :
+        Disjoint (Set.Ioo (l i) (r i)) (Set.Ioo (0 : ℝ) ((1 : ℝ) / 2)) := by
+      exact ElementaryObstructions.lineParameterIntervals_disjoint_of_disjoint_openUnitSquares
+        (γ := γ) (I := Set.Ioo (l i) (r i)) (J := Set.Ioo (0 : ℝ) ((1 : ℝ) / 2))
+        (hPM i).symm
+        (by intro t ht; exact hmid i ht)
+        (by
+          intro t ht
+          exact ElementaryObstructions.centerLine_leftHalfChord_mem_openUnitSquare
+            hcircleP hu ht)
+    exact ElementaryObstructions.lineInterval_left_endpoint_ge_half_of_disjoint_left_half
+      (hcontains i).1 (hcontains i).2 (hfoot_between i).1 hdisj
+  have hright : ∀ i, r i ≤ ell - (1 : ℝ) / 2 := by
+    intro i
+    have hdisj :
+        Disjoint (Set.Ioo (l i) (r i)) (Set.Ioo (ell - (1 : ℝ) / 2) ell) := by
+      exact ElementaryObstructions.lineParameterIntervals_disjoint_of_disjoint_openUnitSquares
+        (γ := γ) (I := Set.Ioo (l i) (r i))
+        (J := Set.Ioo (ell - (1 : ℝ) / 2) ell)
+        (hMQ i)
+        (by intro t ht; exact hmid i ht)
+        (by
+          intro t ht
+          exact ElementaryObstructions.centerLine_rightHalfChord_mem_openUnitSquare
+            hq hcircleQ hu ht)
+    exact ElementaryObstructions.lineInterval_right_endpoint_le_of_disjoint_right_half
+      (hcontains i).1 (hcontains i).2 (hfoot_between i).2 hdisj
+  have hdisj : Pairwise
+      (fun i j : Fin k =>
+        Disjoint (Set.Ioo (l i) (r i)) (Set.Ioo (l j) (r j))) := by
+    intro i j hij
+    exact ElementaryObstructions.lineParameterIntervals_disjoint_of_disjoint_openUnitSquares
+      (γ := γ) (I := Set.Ioo (l i) (r i)) (J := Set.Ioo (l j) (r j))
+      (hMM hij)
+      (by intro t ht; exact hmid i ht)
+      (by intro t ht; exact hmid j ht)
+  exact finite_middle_unit_intervals_endpoint_distance_lower
+    (k := k) (ell := ell) (l := l) (u := r) (f := f)
+    hell hleft hright hcontains hdisj hlen
+
+/--
 Odd-cardinality ordered upper-bound bridge for
 Corollary `cor:exact-wide-sheared-strip-bands`.
 

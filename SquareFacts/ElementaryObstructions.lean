@@ -2770,7 +2770,13 @@ lemma centerLine_rightHalfChord_mem_openUnitSquare
     rw [abs_lt]
     exact ⟨by linarith [ht.1], by linarith [ht.2]⟩)
 
-private lemma interval_left_endpoint_ge_half_of_disjoint_left_half
+/--
+Left endpoint bound from disjointness from the left endpoint half-chord.
+
+If an open interval `(u,v)` contains `f >= 0` and is disjoint from
+`(0,1/2)`, then its left endpoint is at least `1/2`.
+-/
+lemma lineInterval_left_endpoint_ge_half_of_disjoint_left_half
     {u v f : ℝ}
     (huf : u < f) (hfv : f < v) (hf0 : 0 ≤ f)
     (hdisj : Disjoint (Set.Ioo u v) (Set.Ioo (0 : ℝ) ((1 : ℝ) / 2))) :
@@ -2790,7 +2796,13 @@ private lemma interval_left_endpoint_ge_half_of_disjoint_left_half
       lt_of_lt_of_le hzhi (min_le_right _ _)⟩
   exact (Set.disjoint_left.mp hdisj hz_mid hz_left)
 
-private lemma interval_right_endpoint_le_of_disjoint_right_half
+/--
+Right endpoint bound from disjointness from the right endpoint half-chord.
+
+If an open interval `(u,v)` contains `f <= c` and is disjoint from
+`(c-1/2,c)`, then its right endpoint is at most `c-1/2`.
+-/
+lemma lineInterval_right_endpoint_le_of_disjoint_right_half
     {u v f c : ℝ}
     (huf : u < f) (hfv : f < v) (hfc : f ≤ c)
     (hdisj : Disjoint (Set.Ioo u v) (Set.Ioo (c - (1 : ℝ) / 2) c)) :
@@ -2828,9 +2840,9 @@ lemma lineInterval_length_le_endpoint_distance_of_disjoint_half_chords
     (hright : Disjoint (Set.Ioo u v) (Set.Ioo (c - (1 : ℝ) / 2) c)) :
     1 + L ≤ c := by
   have hu : (1 : ℝ) / 2 ≤ u :=
-    interval_left_endpoint_ge_half_of_disjoint_left_half huf hfv hf0 hleft
+    lineInterval_left_endpoint_ge_half_of_disjoint_left_half huf hfv hf0 hleft
   have hv : v ≤ c - (1 : ℝ) / 2 :=
-    interval_right_endpoint_le_of_disjoint_right_half huf hfv hfc hright
+    lineInterval_right_endpoint_le_of_disjoint_right_half huf hfv hfc hright
   nlinarith
 
 /--
