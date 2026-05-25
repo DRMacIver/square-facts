@@ -498,6 +498,7 @@ SquareFacts.ElementaryObstructions.actualSupport_lower_endpoint_threshold_of_pos
 SquareFacts.ElementaryObstructions.actualSupport_upper_endpoint_threshold_of_pos_neg_cross_ge_of_pos
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_pos_neg_signs_cross_ge_of_pos
 SquareFacts.ElementaryObstructions.actualSupport_threshold_disjunction_of_pos_neg_signs_cross_ge_of_pos
+SquareFacts.ElementaryObstructions.actualSupport_threshold_disjunction_of_pos_neg_signs_nonneg
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_same_orientation
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le
@@ -1035,8 +1036,8 @@ reuse.
    without those positivity hypotheses these endpoint inequalities are false,
    but the false cases are already in the nonpositive-threshold branch.  Lean
    now has the corresponding conditional concavity bridge and packages the
-   nonzero-coordinate opposite interval through the original absolute-value
-   threshold disjunction.  The remaining work for the arbitrary-orientation
-   support calculation is to close the zero-coordinate boundary of that
-   opposite interval and the two one-sided sign intervals; a direct raw
-   `nlinarith` split is not the right remaining proof target.
+   whole opposite interval, including the zero-coordinate boundary, through the
+   original absolute-value threshold disjunction.  The remaining work for the
+   arbitrary-orientation support calculation is to close the two one-sided sign
+   intervals; a direct raw `nlinarith` split is not the right remaining proof
+   target.

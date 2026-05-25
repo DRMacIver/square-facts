@@ -2190,6 +2190,55 @@ lemma axisUpper_actualSupport_threshold_disjunction
     mul_left_comm, mul_assoc] using h
 
 /--
+Actual absolute-value disjunction for the reversed representative northwest
+sign interval with merely nonnegative displayed coordinates.
+
+The nonzero-coordinate case is the interval wrapper above.  The boundary
+`p = 0` contradicts the sign condition and `β > 0`; the boundary `c = 0`
+reduces to the already checked axis-right support disjunction.
+-/
+lemma actualSupport_threshold_disjunction_of_pos_neg_signs_nonneg
+    {α β c s p q : ℝ}
+    (hβpos : 0 < β) (hc0 : 0 ≤ c) (hp0 : 0 ≤ p)
+    (hs0 : 0 ≤ s) (hq0 : 0 ≤ q)
+    (hcircle₁ : c ^ 2 + s ^ 2 = 1)
+    (hcircle₂ : p ^ 2 + q ^ 2 = 1)
+    (hB : α * c ≤ β * s)
+    (hC : β * q ≤ α * p) :
+    α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+        - ((|β * s - α * c| + α * s + β * c) / 2
+            + (|β * q - α * p| + α * q + β * p) / 2) ≤ 0 ∨
+      (α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+          - ((|β * s - α * c| + α * s + β * c) / 2
+              + (|β * q - α * p| + α * q + β * p) / 2)) ^ 2
+        ≤ 4 * α * β *
+          ((((1 : ℝ) + c + s) / 2) * (((1 : ℝ) + p + q) / 2) - 1) := by
+  by_cases hp_eq : p = 0
+  · subst p
+    have hq_one : q = 1 := by nlinarith [sq_nonneg (q - 1)]
+    subst q
+    nlinarith
+  · have hppos : 0 < p := lt_of_le_of_ne hp0 (Ne.symm hp_eq)
+    by_cases hc_eq : c = 0
+    · subst c
+      have hs_one : s = 1 := by nlinarith [sq_nonneg (s - 1)]
+      subst s
+      have hα0 : 0 ≤ α := by
+        have hβq0 : 0 ≤ β * q := mul_nonneg (le_of_lt hβpos) hq0
+        have hαp0 : 0 ≤ α * p := le_trans hβq0 hC
+        exact nonneg_of_mul_nonneg_right (by simpa [mul_comm] using hαp0) hppos
+      have haxis :=
+        axisRight_actualSupport_threshold_disjunction
+          (α := α) (β := β) (p := p) (q := q)
+          hα0 (le_of_lt hβpos) hp0 hq0 hcircle₂
+      have hβabs : |β| = β := abs_of_pos hβpos
+      simpa [hβabs, add_comm, add_left_comm, add_assoc, mul_comm,
+        mul_left_comm, mul_assoc] using haxis
+    · have hcpos : 0 < c := lt_of_le_of_ne hc0 (Ne.symm hc_eq)
+      exact actualSupport_threshold_disjunction_of_pos_neg_signs_cross_ge_of_pos
+        hβpos hcpos hppos hs0 hq0 hcircle₁ hcircle₂ hB hC
+
+/--
 Guardrail for the remaining northwest-support calculation.
 
 The arbitrary-orientation two-square support threshold cannot be proved by
