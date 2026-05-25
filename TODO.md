@@ -2605,8 +2605,10 @@ grid as the first concrete target.
       enlargements can take over `10s`; a `3s` speculative timeout and 24
       expansion checks gives only coverage `4` in about `71s`.  The workbench
       now records the base and expanded orientation-cut boxes in result JSON,
-      which should make this useful for proof mining, but this still looks
-      more like a signal for a reciprocal corner-centre obstruction than a
+      and tries smaller-span speculative enlargements first.  That improves
+      the first expanded cut from coverage `1` to coverage `2` with one
+      speculative check, but an eight-check run still only reaches coverage
+      `2`, so this should make proof mining easier rather than being a
       finished SAT-only proof path.
 16. Park unavoidable-set search for now, but keep the workflow available for
     later proof mining.  Current state:

@@ -3156,6 +3156,22 @@ def orientation_cell_expansion_candidates(
             yield candidate
 
 
+def orientation_cell_expansion_added_span(
+    current: Sequence[CenterBox],
+    candidate: Sequence[CenterBox],
+    *,
+    x_lines: Sequence[int],
+    y_lines: Sequence[int],
+) -> int:
+    added = 0
+    for old, new in zip(current, candidate):
+        added += x_lines[old.x_low] - x_lines[new.x_low]
+        added += x_lines[new.x_high] - x_lines[old.x_high]
+        added += y_lines[old.y_low] - y_lines[new.y_low]
+        added += y_lines[new.y_high] - y_lines[old.y_high]
+    return added
+
+
 def expand_orientation_cell_cut_boxes(
     boxes: Sequence[CenterBox],
     *,
@@ -3171,11 +3187,23 @@ def expand_orientation_cell_cut_boxes(
     while checks < args.orientation_cell_max_expansion_checks:
         current_coverage = orientation_cell_expansion_coverage(current)
         best: tuple[int, list[CenterBox]] | None = None
-        for candidate in orientation_cell_expansion_candidates(
-            current,
-            x_count=len(x_lines),
-            y_count=len(y_lines),
-        ):
+        candidates = sorted(
+            orientation_cell_expansion_candidates(
+                current,
+                x_count=len(x_lines),
+                y_count=len(y_lines),
+            ),
+            key=lambda candidate: (
+                orientation_cell_expansion_added_span(
+                    current,
+                    candidate,
+                    x_lines=x_lines,
+                    y_lines=y_lines,
+                ),
+                -orientation_cell_expansion_coverage(candidate),
+            ),
+        )
+        for candidate in candidates:
             key = center_interval_cut_key(candidate)
             if key in seen:
                 continue
