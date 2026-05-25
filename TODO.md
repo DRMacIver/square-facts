@@ -2580,14 +2580,18 @@ grid as the first concrete target.
       `N_max(1.30,1.53) <= 4` by starting from the coarse threshold-line
       abstraction, then adding six suggested split lines and closing the
       refined SAT instance with only sound pairwise, rectangle, triple-area,
-      distance-squeeze, and ordered-chain cuts.  Nearby cells
-      `1.32 x 1.51`, `1.34 x 1.49`, and `1.36 x 1.47` close in the same way,
-      while `1.37 x 1.46` and `1.38 x 1.45` still survive the same refinement
-      budget.  This strongly suggests a product-two/five-center obstruction
-      near the corner-center construction threshold, but the obvious
-      `ab < 2` proof route still has a real gap: the center-area lemma only
-      applies to non-obtuse triples, so a small-area triple from the
-      pigeonhole argument is not by itself a contradiction.
+      distance-squeeze, and ordered-chain cuts.  The same proof shape now
+      imports `1.32 x 1.51`, `1.34 x 1.49`, and `1.36 x 1.47` certificates.
+      Closure also propagates a few `N_max <= 8` subadditivity consequences
+      such as `1.49 x 2.67`.  The first remaining `N_max=4` target is
+      `1.37 x 1.46`; a three-pass overlap-balanced refinement still leaves a
+      SAT survivor, and square search finds a near common-orientation
+      corner-centre configuration with maximum overlap about `9.6e-4`.
+      The boundary therefore looks tied to the reciprocal corner-centre curve
+      `1/a^2 + 1/b^2 = 1`, not merely to `ab=2`.  The tempting `ab < 2`
+      proof route still has a real gap: the center-area lemma only applies to
+      non-obtuse triples, so a small-area triple from the pigeonhole argument
+      is not by itself a contradiction.
 16. Park unavoidable-set search for now, but keep the workflow available for
     later proof mining.  Current state:
 
