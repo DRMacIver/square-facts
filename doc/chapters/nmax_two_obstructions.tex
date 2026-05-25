@@ -125,11 +125,17 @@ lower second-square side placements and proving that this narrowed branch still
 suffices for the full center-area lemma.  It further splits this input into
 the right/above side-supported second-square branch and the double
 central-crossing branch, and proves that those two named residual branches
-together suffice for the full center-area lemma.  In the double-crossing
-branch, Lean also checks the southwest closed-quadrant placement of the second
-center: the annular lower bounds for both outside centers and non-obtuseness at
-the origin already imply \([OBC]\geq1/2\).  The remaining double-crossing input
-therefore excludes that southwest second-center case.
+together suffice for the full center-area lemma.  Lean also removes one more
+piece of the right-supported side branch: if the upper-right crossing center
+has height \(<1/2\), then the inscribed disk in that crossing square forces its
+center to have \(x\geq1\), and the same-side-right determinant estimate closes
+the case.  The remaining side-supported inputs are therefore the right-side
+case with crossing-center height at least \(1/2\), and the above-side case.  In
+the double-crossing branch, Lean also checks the southwest closed-quadrant
+placement of the second center: the annular lower bounds for both outside
+centers and non-obtuseness at the origin already imply \([OBC]\geq1/2\).  The
+remaining double-crossing input therefore excludes that southwest second-center
+case.
 It also packages the adjacent-side branches for arbitrarily rotated outside
 squares once the corresponding coordinate gap has been supplied; for the
 right/upper branch this gap is
@@ -474,13 +480,11 @@ then \(\Nmax(a,b)\leq2\).
 \end{theorem}
 
 \begin{proof}
-Put \(R=a^2+b^2\).  The hypothesis implies \(R(4-R)>0\), because
-\(4a^2b^2\geq0\).  Since \(R\geq0\), this gives \(R<4\).  Let
-\(D=\sqrt R\), so \(D<2\).
+Put \(R=a^2+b^2\).
 
 Suppose three interior-disjoint unit squares have centers \(A,B,C\) in an
-\(a\times b\) rectangle.  The rectangle bounds every center distance by \(D\),
-and Lemma~\ref{lem:triangle-rectangle} bounds the center-triangle area by
+\(a\times b\) rectangle.  The rectangle bounds every squared center distance by
+\(R\), and Lemma~\ref{lem:triangle-rectangle} bounds the center-triangle area by
 \[
   [ABC]\leq\frac{ab}{2}.
 \]
@@ -498,25 +502,20 @@ area is at least \(1/4\), and
 is just \((R-2)^2\geq0\).
 
 It remains to consider the obtuse case.  Let \(c\) be the longest side.  The
-other two sides have length at least \(1\), and \(c\leq D<2\).  Taking the
-longest side as a base, the third vertex is at distance at least \(1\) from
-both endpoints of a segment of length \(c\).  Since \(c<2\), its height over
-that base is at least
+other two sides have length at least \(1\), and \(c^2\leq R\).  If \(R\geq4\)
+then the desired lower bound is nonpositive and hence immediate.  Otherwise
+\(c<2\).  Taking the longest side as a base, the third vertex is at distance at
+least \(1\) from both endpoints of a segment of length \(c\), so its height over
+that base is at least \(\sqrt{1-c^2/4}\).  Thus
 \[
-  \sqrt{1-\frac{c^2}{4}},
-\]
-with the minimum attained above the midpoint of the base.  Thus
-\[
-  [ABC]\geq \frac{c}{2}\sqrt{1-\frac{c^2}{4}}
-  = \frac{c\sqrt{4-c^2}}{4}.
+  [ABC]^2\geq \frac{c^2(4-c^2)}{16}.
 \]
 In an obtuse triangle with the other two sides at least \(1\), one has
-\(c\geq\sqrt2\).  The function \(x\sqrt{4-x^2}\) is decreasing on
-\([\sqrt2,2]\), so \(c\leq D\) gives
+\(c^2\geq2\).  The function \(t(4-t)\) is decreasing on \([2,4]\), so
+\(c^2\leq R<4\) gives
 \[
-  [ABC]\geq\frac{D\sqrt{4-D^2}}{4}.
+  [ABC]^2\geq\frac{R(4-R)}{16}.
 \]
-Squaring gives the claimed lower bound \(R(4-R)/16\).
 
 Since \(a,b\geq0\), the upper area estimate can also be squared.  Combining the
 upper and lower squared estimates gives

@@ -6749,6 +6749,47 @@ lemma center_four_cases_of_disjoint_origin
       linarith
 
 /--
+Inscribed-disk strengthening of the crude center-line alternative.
+
+If the center of a rotated unit square lies on or to the right of the central
+vertical midline, but its vertical coordinate is still in the open central
+strip, then disjointness from the normalized central square forces the center at
+least one full unit to the right.
+-/
+lemma center_firstCoord_ge_one_of_disjoint_origin_right_of_abs_second_lt_half
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hdisj : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare q c s))
+    (hx : (1 : ℝ) / 2 ≤ q.1)
+    (hy : |q.2| < (1 : ℝ) / 2) :
+    1 ≤ q.1 := by
+  by_contra hx_not
+  have hx_lt_one : q.1 < 1 := lt_of_not_ge hx_not
+  let z : Point := (q.1 / 2, q.2)
+  have hx_nonneg : 0 ≤ q.1 := by linarith
+  have hx_half_nonneg : 0 ≤ q.1 / 2 := by linarith
+  have hx_half_lt : q.1 / 2 < (1 : ℝ) / 2 := by linarith
+  have hz0 : z ∈ openUnitSquare ((0, 0) : Point) 1 0 := by
+    dsimp [z, openUnitSquare]
+    constructor
+    · have hcoord :
+          (q.1 / 2 - 0) * 1 + (q.2 - 0) * 0 = q.1 / 2 := by ring
+      rw [hcoord, abs_of_nonneg hx_half_nonneg]
+      exact hx_half_lt
+    · simpa using hy
+  have hx_sq_lt : q.1 ^ 2 < 1 := by
+    simpa using
+      (sq_lt_sq₀ hx_nonneg (by norm_num : (0 : ℝ) ≤ 1)).2 hx_lt_one
+  have hzq : z ∈ openUnitSquare q c s := by
+    apply mem_openUnitSquare_of_sqDistance_lt_quarter hcircle
+    dsimp [z]
+    have hcoord : q.1 / 2 - q.1 = -(q.1 / 2) := by ring
+    rw [hcoord]
+    nlinarith
+  exact Set.disjoint_left.mp hdisj hz0 hzq
+
+/--
 Central-crossing outside squares disjoint from the normalized central square
 have centers in one of the four coordinate half-planes outside the central open
 square and in the strict support box.
@@ -17139,6 +17180,54 @@ def UpperRightCentralCrossingRightAboveSideBranch : Prop :=
     (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
 
 /--
+Right-side residual after the low crossing-center case has been discharged.
+
+The second square lies beyond the right side of the normalized central square,
+and the first central-crossing center is in the upper half of the central
+support box.
+-/
+def UpperRightCentralCrossingRightSideHighBranch : Prop :=
+  ∀ {B C : Point} {cB sB cC sC : ℝ},
+    cB ^ 2 + sB ^ 2 = 1 →
+    cC ^ 2 + sC ^ 2 = 1 →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB) →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare C cC sC) →
+    Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC) →
+    NonobtuseTriangle ((0, 0) : Point) B C →
+    sqDistance ((0, 0) : Point) B < 2 →
+    sqDistance ((0, 0) : Point) C < 2 →
+    sqDistance B C < 2 →
+    originCentralCrossing B cB sB →
+    (1 : ℝ) / 2 ≤ B.1 →
+    (1 : ℝ) / 2 ≤ B.2 →
+    (∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.1) →
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
+
+/--
+Above-side residual for the upper-right central-crossing representative.
+-/
+def UpperRightCentralCrossingAboveSideBranch : Prop :=
+  ∀ {B C : Point} {cB sB cC sC : ℝ},
+    cB ^ 2 + sB ^ 2 = 1 →
+    cC ^ 2 + sC ^ 2 = 1 →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB) →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare C cC sC) →
+    Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC) →
+    NonobtuseTriangle ((0, 0) : Point) B C →
+    sqDistance ((0, 0) : Point) B < 2 →
+    sqDistance ((0, 0) : Point) C < 2 →
+    sqDistance B C < 2 →
+    originCentralCrossing B cB sB →
+    (1 : ℝ) / 2 ≤ B.1 →
+    0 ≤ B.2 →
+    (∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2) →
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
+
+/--
 Double-central-crossing part of the residual upper-right branch.
 
 Both outside squares cross the support box of the normalized central square;
@@ -18107,6 +18196,43 @@ lemma upperRight_center_triangleArea_ge_half_of_southwest_center
   linarith
 
 /--
+Upper-right center branch when the second outside square is side-supported on
+the right and the crossing center is still below the horizontal midline of the
+central square.
+
+The inscribed disk in the crossing square forces its center at least one unit
+to the right, so the checked same-side-right determinant estimate applies.
+-/
+lemma upperRight_center_triangleArea_ge_half_of_openUnitSquare_right_low_center
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hOB : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB))
+    (hBC : Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC))
+    (hnonobtuse : NonobtuseTriangle ((0, 0) : Point) B C)
+    (hB_right : (1 : ℝ) / 2 ≤ B.1)
+    (hB_upper : 0 ≤ B.2)
+    (hB_low : B.2 < (1 : ℝ) / 2)
+    (hC_right :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.1) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hB_abs_y : |B.2| < (1 : ℝ) / 2 := by
+    rw [abs_of_nonneg hB_upper]
+    exact hB_low
+  have hBx : 1 ≤ B.1 :=
+    center_firstCoord_ge_one_of_disjoint_origin_right_of_abs_second_lt_half
+      hcircleB hOB hB_right hB_abs_y
+  have hCx : 1 ≤ C.1 :=
+    center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_right
+  have hBCge : 1 ≤ sqDistance B C := by
+    simpa [sqDistance] using
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare hcircleB hcircleC hBC
+  exact sameSideRight_triangleArea_ge_half hBx hCx hBCge
+    hnonobtuse.2.1 hnonobtuse.2.2
+
+/--
 The narrower remaining upper-right branch proves the original upper-right
 representative branch.
 
@@ -18129,6 +18255,30 @@ theorem upperRightCentralCrossingCompactBranch_of_remaining
       hcircleB hcircleC hOB hC_below hB_right hB_upper hnonobtuse.1
   exact hremaining hcircleB hcircleC hOB hOC hBC hnonobtuse
     hBsmall hCsmall hBCsmall hBcross hB_right hB_upper hC_left hC_below
+
+/--
+The high-right and above-side residual branches prove the older right/above
+side-supported residual branch.
+
+If the second square is right-supported but the crossing center has
+`B.2 < 1 / 2`, the inscribed-disk strengthening puts `B.1 >= 1`, and the
+same-side-right determinant estimate closes the case.
+-/
+theorem upperRightCentralCrossingRightAboveSideBranch_of_rightHigh_or_above
+    (hrightHigh : UpperRightCentralCrossingRightSideHighBranch)
+    (habove : UpperRightCentralCrossingAboveSideBranch) :
+    UpperRightCentralCrossingRightAboveSideBranch := by
+  intro B C cB sB cC sC hcircleB hcircleC hOB hOC hBC hnonobtuse
+    hBsmall hCsmall hBCsmall hBcross hB_right hB_upper hCside
+  rcases hCside with hC_right | hC_above
+  · by_cases hB_high : (1 : ℝ) / 2 ≤ B.2
+    · exact hrightHigh hcircleB hcircleC hOB hOC hBC hnonobtuse
+        hBsmall hCsmall hBCsmall hBcross hB_right hB_high hC_right
+    · exact upperRight_center_triangleArea_ge_half_of_openUnitSquare_right_low_center
+        hcircleB hcircleC hOB hBC hnonobtuse hB_right hB_upper
+        (lt_of_not_ge hB_high) hC_right
+  · exact habove hcircleB hcircleC hOB hOC hBC hnonobtuse
+      hBsmall hCsmall hBCsmall hBcross hB_right hB_upper hC_above
 
 /--
 The narrowed residual upper-right branch splits into the remaining
@@ -18193,6 +18343,20 @@ theorem upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_nonSouthwest
     UpperRightCentralCrossingCompactBranch :=
   upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_doubleCrossing
     hside (upperRightDoubleCentralCrossingBranch_of_nonSouthwest hnonSouthwest)
+
+/--
+The high-right, above-side, and non-southwest double-crossing residual branches
+prove the original upper-right representative branch.
+-/
+theorem upperRightCentralCrossingCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
+    (hrightHigh : UpperRightCentralCrossingRightSideHighBranch)
+    (habove : UpperRightCentralCrossingAboveSideBranch)
+    (hnonSouthwest : UpperRightDoubleCentralCrossingNonSouthwestBranch) :
+    UpperRightCentralCrossingCompactBranch :=
+  upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing
+    (upperRightCentralCrossingRightAboveSideBranch_of_rightHigh_or_above
+      hrightHigh habove)
+    hnonSouthwest
 
 /--
 Representative right-half-plane central-crossing branch.
@@ -18926,6 +19090,58 @@ theorem centerAreaLemma_of_rightAboveSide_or_nonSouthwestDoubleCrossing
   centerAreaLemma_of_upperRightCentralCrossingCompactBranch
     (upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing
       hside hnonSouthwest)
+
+/--
+The full named central-crossing branch follows from the high-right side,
+above-side, and non-southwest double-crossing residual branches.
+-/
+theorem centralCrossingCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
+    (hrightHigh : UpperRightCentralCrossingRightSideHighBranch)
+    (habove : UpperRightCentralCrossingAboveSideBranch)
+    (hnonSouthwest : UpperRightDoubleCentralCrossingNonSouthwestBranch) :
+    CentralCrossingCompactBranch :=
+  centralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch
+    (upperRightCentralCrossingCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
+      hrightHigh habove hnonSouthwest)
+
+/--
+The normalized compact branch follows from the high-right side, above-side, and
+non-southwest double-crossing residual branches.
+-/
+theorem axisAlignedCentralCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
+    (hrightHigh : UpperRightCentralCrossingRightSideHighBranch)
+    (habove : UpperRightCentralCrossingAboveSideBranch)
+    (hnonSouthwest : UpperRightDoubleCentralCrossingNonSouthwestBranch) :
+    AxisAlignedCentralCompactBranch :=
+  axisAlignedCentralCompactBranch_of_upperRightCentralCrossingCompactBranch
+    (upperRightCentralCrossingCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
+      hrightHigh habove hnonSouthwest)
+
+/--
+The full compact center-area branch follows from the high-right side,
+above-side, and non-southwest double-crossing residual branches.
+-/
+theorem centerAreaCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
+    (hrightHigh : UpperRightCentralCrossingRightSideHighBranch)
+    (habove : UpperRightCentralCrossingAboveSideBranch)
+    (hnonSouthwest : UpperRightDoubleCentralCrossingNonSouthwestBranch) :
+    CenterAreaCompactBranch :=
+  centerAreaCompactBranch_of_upperRightCentralCrossingCompactBranch
+    (upperRightCentralCrossingCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
+      hrightHigh habove hnonSouthwest)
+
+/--
+The full center-area lemma follows from the high-right side, above-side, and
+non-southwest double-crossing residual branches.
+-/
+theorem centerAreaLemma_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
+    (hrightHigh : UpperRightCentralCrossingRightSideHighBranch)
+    (habove : UpperRightCentralCrossingAboveSideBranch)
+    (hnonSouthwest : UpperRightDoubleCentralCrossingNonSouthwestBranch) :
+    CenterAreaLemma :=
+  centerAreaLemma_of_upperRightCentralCrossingCompactBranch
+    (upperRightCentralCrossingCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
+      hrightHigh habove hnonSouthwest)
 
 /--
 Normalized-input reduction behind Theorem `thm:three-square-thin`.
