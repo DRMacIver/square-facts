@@ -108,7 +108,12 @@ and applies the same representative argument.  Reflecting this first-quadrant
 statement now gives the corresponding all-quadrant separator directions:
 northwest for \(x\leq0\leq y\), southeast for \(y\leq0\leq x\), and southwest
 for nonpositive centers, again packaged both as direct sign lemmas and as
-existential consequences of disjointness.
+existential consequences of disjointness.  In the same upper-right
+representative, Lean now also checks two side-supported positions for the
+second outside square: if that square lies beyond the left side or below the
+bottom side of the normalized central square, then the compact annulus for the
+crossing center and non-obtuseness at the origin already force
+\(|\det(B,C)|\geq1\).
 It also packages the adjacent-side branches for arbitrarily rotated outside
 squares once the corresponding coordinate gap has been supplied; for the
 right/upper branch this gap is

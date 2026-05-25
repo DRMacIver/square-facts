@@ -145,7 +145,11 @@ upper-right crossing square points northeast.  The separator-direction lemma is
 now generalized to all four closed quadrants by reflection: northeast,
 northwest, southeast, or southwest according to the signs of the crossing
 center, with existential separator versions packaged directly from
-disjointness.
+disjointness.  In this same upper-right representative, Lean now also checks
+the side-supported subcases where the second outside square lies beyond the
+left or lower side of the normalized central square.  In each case the compact
+annulus for the crossing center and non-obtuseness at the origin force the
+determinant-area bound directly.
 Numerical testing did not find a counterexample to the center-area lemma, but
 the formal proof still needs a real argument for that case rather than a new
 assumed input.
@@ -318,6 +322,8 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.exists_southeast_unitSeparator_of_originCentralCrossing_nonneg_nonpos`,
   `SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_southwest_of_nonpos_nonpos`,
   `SquareFacts.ElementaryObstructions.exists_southwest_unitSeparator_of_originCentralCrossing_nonpos_nonpos`,
+  `SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_left`,
+  `SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_below`,
   `SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch`,
@@ -418,7 +424,11 @@ used for the even wide-strip lower thresholds.
   square points northeast.  Reflection now gives the corresponding all-quadrant
   forms: northeast for nonnegative coordinates, northwest for `x <= 0 <= y`,
   southeast for `y <= 0 <= x`, and southwest for nonpositive coordinates, with
-  existential versions packaged directly from disjointness.
+  existential versions packaged directly from disjointness.  Two more
+  upper-right subcases are checked directly: if the second outside square is
+  side-supported on the left or below, the determinant-area bound follows from
+  the crossing center's annular lower bound and the origin non-obtuse dot
+  product.
 - `SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides`
   and
   `SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides`:

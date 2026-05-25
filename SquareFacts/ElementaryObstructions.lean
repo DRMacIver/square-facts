@@ -17761,6 +17761,161 @@ theorem exists_southwest_unitSeparator_of_originCentralCrossing_nonpos_nonpos
       hcircleB hBcross (center_four_cases_of_disjoint_origin hOB)
       hB_x_nonpos hB_y_nonpos hunit hsep'⟩
 
+private lemma upperRight_center_det_ge_one_of_left
+    {x y u v : ℝ}
+    (hBnorm : 1 ≤ x ^ 2 + y ^ 2)
+    (hx : (1 : ℝ) / 2 ≤ x)
+    (hy : 0 ≤ y)
+    (hu : u ≤ -1)
+    (hdot : 0 ≤ x * u + y * v) :
+    1 ≤ x * v - y * u := by
+  have hxpos : 0 < x := by linarith
+  by_cases hy_zero : y = 0
+  · subst y
+    nlinarith
+  have hypos : 0 < y := lt_of_le_of_ne hy (Ne.symm hy_zero)
+  have hxu_le_negx : x * u ≤ -x := by
+    have h := mul_le_mul_of_nonneg_left hu (le_of_lt hxpos)
+    nlinarith
+  have hx_le_yv : x ≤ y * v := by
+    nlinarith
+  have hx2_le_xyv : x ^ 2 ≤ x * (y * v) := by
+    have h := mul_le_mul_of_nonneg_left hx_le_yv (le_of_lt hxpos)
+    simpa [pow_two] using h
+  have hy2_le_negy2u : y ^ 2 ≤ -(y ^ 2 * u) := by
+    have hy2_nonneg : 0 ≤ y ^ 2 := sq_nonneg y
+    have h := mul_le_mul_of_nonneg_left hu hy2_nonneg
+    nlinarith
+  have hnorm_le_y_det : x ^ 2 + y ^ 2 ≤ y * (x * v - y * u) := by
+    nlinarith
+  have hy_le_norm : y ≤ x ^ 2 + y ^ 2 := by
+    by_cases hy_le_one : y ≤ 1
+    · linarith
+    · have hy_ge_one : 1 ≤ y := le_of_lt (lt_of_not_ge hy_le_one)
+      nlinarith [sq_nonneg x]
+  have hy_le_y_det : y ≤ y * (x * v - y * u) := le_trans hy_le_norm hnorm_le_y_det
+  have hy_mul_one : y * 1 ≤ y * (x * v - y * u) := by
+    simpa using hy_le_y_det
+  exact le_of_mul_le_mul_left hy_mul_one hypos
+
+private lemma upperRight_center_neg_det_ge_one_of_below
+    {x y u v : ℝ}
+    (hBnorm : 1 ≤ x ^ 2 + y ^ 2)
+    (hx : (1 : ℝ) / 2 ≤ x)
+    (hy : 0 ≤ y)
+    (hv : v ≤ -1)
+    (hdot : 0 ≤ x * u + y * v) :
+    1 ≤ y * u - x * v := by
+  have hxpos : 0 < x := by linarith
+  have hyv_le_negy : y * v ≤ -y := by
+    have h := mul_le_mul_of_nonneg_left hv hy
+    nlinarith
+  have hy_le_xu : y ≤ x * u := by
+    nlinarith
+  have hy2_le_xyu : y ^ 2 ≤ x * (y * u) := by
+    have h := mul_le_mul_of_nonneg_left hy_le_xu hy
+    nlinarith
+  have hx2_le_negx2v : x ^ 2 ≤ -(x ^ 2 * v) := by
+    have hx2_nonneg : 0 ≤ x ^ 2 := sq_nonneg x
+    have h := mul_le_mul_of_nonneg_left hv hx2_nonneg
+    nlinarith
+  have hnorm_le_x_det : x ^ 2 + y ^ 2 ≤ x * (y * u - x * v) := by
+    nlinarith
+  have hx_le_norm : x ≤ x ^ 2 + y ^ 2 := by
+    by_cases hx_le_one : x ≤ 1
+    · linarith
+    · have hx_ge_one : 1 ≤ x := le_of_lt (lt_of_not_ge hx_le_one)
+      nlinarith [sq_nonneg y]
+  have hx_le_x_det : x ≤ x * (y * u - x * v) := le_trans hx_le_norm hnorm_le_x_det
+  have hx_mul_one : x * 1 ≤ x * (y * u - x * v) := by
+    simpa using hx_le_x_det
+  exact le_of_mul_le_mul_left hx_mul_one hxpos
+
+/--
+Upper-right center branch when the second outside square is side-supported on
+the left.
+
+This is a scalar determinant consequence of the compact annulus for `B` and
+non-obtuseness at the origin; it does not use a new contact assumption.
+-/
+lemma upperRight_center_triangleArea_ge_half_of_openUnitSquare_left
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hOB : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB))
+    (hC_left :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.1 ≤ -(1 : ℝ) / 2)
+    (hB_right : (1 : ℝ) / 2 ≤ B.1)
+    (hB_upper : 0 ≤ B.2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hBnorm : 1 ≤ B.1 ^ 2 + B.2 ^ 2 := by
+    have hdist :
+        1 ≤ ((B.1 - (0 : ℝ)) ^ 2 + (B.2 - (0 : ℝ)) ^ 2) :=
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare
+        (p := ((0, 0) : Point)) (q := B)
+        (c₁ := 1) (s₁ := 0) (c₂ := cB) (s₂ := sB)
+        (by norm_num) hcircleB hOB
+    simpa using hdist
+  have hC_left_center : C.1 ≤ -1 :=
+    center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_left
+  have hdotcoord : 0 ≤ B.1 * C.1 + B.2 * C.2 := by
+    simpa [dotAt] using hdot
+  have hdet :
+      1 ≤ B.1 * C.2 - B.2 * C.1 :=
+    upperRight_center_det_ge_one_of_left
+      hBnorm hB_right hB_upper hC_left_center hdotcoord
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  have hdet_nonneg : 0 ≤ B.1 * C.2 - B.2 * C.1 := by linarith
+  simp only [sub_zero]
+  rw [abs_of_nonneg hdet_nonneg]
+  norm_num
+  linarith
+
+/--
+Upper-right center branch when the second outside square is side-supported
+below the normalized central square.
+
+This is the reflected scalar companion to the left-side case.
+-/
+lemma upperRight_center_triangleArea_ge_half_of_openUnitSquare_below
+    {B C : Point} {cB sB cC sC : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hcircleC : cC ^ 2 + sC ^ 2 = 1)
+    (hOB : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB))
+    (hC_below :
+      ∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.2 ≤ -(1 : ℝ) / 2)
+    (hB_right : (1 : ℝ) / 2 ≤ B.1)
+    (hB_upper : 0 ≤ B.2)
+    (hdot : 0 ≤ dotAt ((0, 0) : Point) B C) :
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C := by
+  have hBnorm : 1 ≤ B.1 ^ 2 + B.2 ^ 2 := by
+    have hdist :
+        1 ≤ ((B.1 - (0 : ℝ)) ^ 2 + (B.2 - (0 : ℝ)) ^ 2) :=
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare
+        (p := ((0, 0) : Point)) (q := B)
+        (c₁ := 1) (s₁ := 0) (c₂ := cB) (s₂ := sB)
+        (by norm_num) hcircleB hOB
+    simpa using hdist
+  have hC_below_center : C.2 ≤ -1 :=
+    center_secondCoord_le_neg_one_of_openUnitSquare_below_of_axisAligned
+      (q := C) (c := cC) (s := sC) hcircleC hC_below
+  have hdotcoord : 0 ≤ B.1 * C.1 + B.2 * C.2 := by
+    simpa [dotAt] using hdot
+  have hnegdet :
+      1 ≤ B.2 * C.1 - B.1 * C.2 :=
+    upperRight_center_neg_det_ge_one_of_below
+      hBnorm hB_right hB_upper hC_below_center hdotcoord
+  unfold triangleArea twiceTriangleArea signedTwiceTriangleArea
+  have hdet_nonpos : B.1 * C.2 - B.2 * C.1 ≤ 0 := by linarith
+  simp only [sub_zero]
+  rw [abs_of_nonpos hdet_nonpos]
+  norm_num
+  linarith
+
 /--
 Representative right-half-plane central-crossing branch.
 

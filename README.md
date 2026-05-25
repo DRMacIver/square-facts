@@ -435,6 +435,8 @@ SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_southeast
 SquareFacts.ElementaryObstructions.exists_southeast_unitSeparator_of_originCentralCrossing_nonneg_nonpos
 SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_southwest_of_nonpos_nonpos
 SquareFacts.ElementaryObstructions.exists_southwest_unitSeparator_of_originCentralCrossing_nonpos_nonpos
+SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_left
+SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_below
 SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch
@@ -1006,6 +1008,13 @@ reuse.
    southeast for `y <= 0 <= x`, and southwest for nonpositive coordinates.
    Each non-first-quadrant form is obtained by reflecting the first-quadrant
    theorem, so the formal proof does not add a new geometric assumption.
+   In the same upper-right representative, Lean now also discharges the
+   side-supported subcases where the second outside square lies beyond the left
+   or lower side of the normalized central square: the compact annulus for the
+   crossing center and non-obtuseness at the origin already force the
+   determinant-area bound.  The remaining upper-right work is therefore still
+   real, but it no longer includes those two side-supported positions for the
+   second square.
    The recovered
    `three_unit_squares_rectangle.tex` proof sketch follows this intended
    minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
@@ -1156,4 +1165,8 @@ reuse.
    constraints and northeast central-square separator for that upper-right
    center.  The separator statement is now generalized by reflection to all
    four closed quadrants, giving the expected northeast, northwest, southeast,
-   or southwest sign pattern for the unit support separator.
+   or southwest sign pattern for the unit support separator.  The left- and
+   lower-side-supported placements of the second outside square in this
+   representative are also checked directly by determinant estimates, leaving
+   the right/upper side-supported placements and the genuinely central-crossing
+   second-square cases as the visible frontier.
