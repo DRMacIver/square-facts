@@ -453,8 +453,11 @@ SquareFacts.ElementaryObstructions.openUnitSquare_above_iff_center_secondCoord_g
 SquareFacts.ElementaryObstructions.openUnitSquare_below_iff_center_secondCoord_le_neg_half_add_half_abs_sum
 SquareFacts.ElementaryObstructions.originSideSupported
 SquareFacts.ElementaryObstructions.originCentralCrossing
+SquareFacts.ElementaryObstructions.originCentralCrossing_iff_exists_crosses_support_lines
 SquareFacts.ElementaryObstructions.not_sideSupported_openUnitSquare_iff_center_inside_support_box
 SquareFacts.ElementaryObstructions.originCentralCrossing_iff_center_inside_support_box
+SquareFacts.ElementaryObstructions.center_abs_first_or_second_ge_half_of_disjoint_origin
+SquareFacts.ElementaryObstructions.originCentralCrossing_center_in_annular_support_box
 SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides
 SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides
 SquareFacts.ElementaryObstructions.sameSideRight_triangleArea_ge_half
@@ -954,7 +957,10 @@ reuse.
    `CentralCrossingCompactBranch` is the case where at least one outside square
    is central-crossing, and it proves that this branch is equivalent to the full
    normalized central compact branch because the side-supported complement is
-   already checked.
+   already checked.  Lean further unpacks central crossing as genuine projection
+   crossing of all four supporting lines, and combines it with disjointness from
+   the normalized central square to place the center in the strict support box
+   but outside the central open square.
    The recovered
    `three_unit_squares_rectangle.tex` proof sketch follows this intended
    minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
@@ -1095,4 +1101,6 @@ reuse.
    compact center-area work as `CentralCrossingCompactBranch`: after the
    side-supported theorem, this is equivalent to proving the normalized compact
    branch, and it is the case where at least one outside square fails the four
-   sharp center-coordinate support inequalities.
+   sharp center-coordinate support inequalities.  The central-crossing outside
+   center is now also known to lie outside the central open square, so future
+   arguments can branch on which coordinate has absolute value at least `1 / 2`.

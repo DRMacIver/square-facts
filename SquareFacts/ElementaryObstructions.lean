@@ -6506,6 +6506,86 @@ def originCentralCrossing (q : Point) (c s : ℝ) : Prop :=
   ¬ originSideSupported q c s
 
 /--
+Projection-crossing form of the central-crossing alternative.
+
+Failing all four side supports means that the outside square has points on both
+sides of each horizontal and vertical supporting line of the normalized central
+square.
+-/
+lemma originCentralCrossing_iff_exists_crosses_support_lines
+    {q : Point} {c s : ℝ} :
+    originCentralCrossing q c s ↔
+      (∃ z : Point, z ∈ openUnitSquare q c s ∧ z.1 < (1 : ℝ) / 2) ∧
+        (∃ z : Point, z ∈ openUnitSquare q c s ∧ -(1 : ℝ) / 2 < z.1) ∧
+        (∃ z : Point, z ∈ openUnitSquare q c s ∧ z.2 < (1 : ℝ) / 2) ∧
+        (∃ z : Point, z ∈ openUnitSquare q c s ∧ -(1 : ℝ) / 2 < z.2) := by
+  classical
+  unfold originCentralCrossing originSideSupported
+  constructor
+  · intro hcross
+    have hnot_right :
+        ¬ (∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.1) := by
+      intro hright
+      exact hcross (Or.inl hright)
+    have hnot_left :
+        ¬ (∀ {z : Point}, z ∈ openUnitSquare q c s → z.1 ≤ -(1 : ℝ) / 2) := by
+      intro hleft
+      exact hcross (Or.inr (Or.inl hleft))
+    have hnot_above :
+        ¬ (∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.2) := by
+      intro habove
+      exact hcross (Or.inr (Or.inr (Or.inl habove)))
+    have hnot_below :
+        ¬ (∀ {z : Point}, z ∈ openUnitSquare q c s → z.2 ≤ -(1 : ℝ) / 2) := by
+      intro hbelow
+      exact hcross (Or.inr (Or.inr (Or.inr hbelow)))
+    have hright_exists :
+        ∃ z : Point, z ∈ openUnitSquare q c s ∧ z.1 < (1 : ℝ) / 2 := by
+      by_contra hnone
+      exact hnot_right (by
+        intro z hz
+        exact le_of_not_gt (by
+          intro hzlt
+          exact hnone ⟨z, hz, hzlt⟩))
+    have hleft_exists :
+        ∃ z : Point, z ∈ openUnitSquare q c s ∧ -(1 : ℝ) / 2 < z.1 := by
+      by_contra hnone
+      exact hnot_left (by
+        intro z hz
+        exact le_of_not_gt (by
+          intro hzlt
+          exact hnone ⟨z, hz, hzlt⟩))
+    have habove_exists :
+        ∃ z : Point, z ∈ openUnitSquare q c s ∧ z.2 < (1 : ℝ) / 2 := by
+      by_contra hnone
+      exact hnot_above (by
+        intro z hz
+        exact le_of_not_gt (by
+          intro hzlt
+          exact hnone ⟨z, hz, hzlt⟩))
+    have hbelow_exists :
+        ∃ z : Point, z ∈ openUnitSquare q c s ∧ -(1 : ℝ) / 2 < z.2 := by
+      by_contra hnone
+      exact hnot_below (by
+        intro z hz
+        exact le_of_not_gt (by
+          intro hzlt
+          exact hnone ⟨z, hz, hzlt⟩))
+    exact ⟨hright_exists, hleft_exists, habove_exists, hbelow_exists⟩
+  · rintro ⟨hright_exists, hleft_exists, habove_exists, hbelow_exists⟩ hside
+    rcases hside with hright | hside
+    · obtain ⟨z, hz, hzlt⟩ := hright_exists
+      exact not_lt_of_ge (hright hz) hzlt
+    · rcases hside with hleft | hside
+      · obtain ⟨z, hz, hzlt⟩ := hleft_exists
+        exact not_lt_of_ge (hleft hz) hzlt
+      · rcases hside with habove | hbelow
+        · obtain ⟨z, hz, hzlt⟩ := habove_exists
+          exact not_lt_of_ge (habove hz) hzlt
+        · obtain ⟨z, hz, hzlt⟩ := hbelow_exists
+          exact not_lt_of_ge (hbelow hz) hzlt
+
+/--
 Algebraic form of the central-crossing alternative.
 
 For a square with displayed unit orientation, failing to lie beyond any of the
@@ -6549,6 +6629,44 @@ lemma originCentralCrossing_iff_center_inside_support_box
         -(((1 : ℝ) + |c| + |s|) / 2) < q.2 := by
   simpa [originCentralCrossing, originSideSupported, not_or] using
     not_sideSupported_openUnitSquare_iff_center_inside_support_box hcircle
+
+/--
+The center of an outside square disjoint from the normalized central square
+cannot lie in the central open square.
+-/
+lemma center_abs_first_or_second_ge_half_of_disjoint_origin
+    {q : Point} {c s : ℝ}
+    (hdisj : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare q c s)) :
+    (1 : ℝ) / 2 ≤ |q.1| ∨ (1 : ℝ) / 2 ≤ |q.2| := by
+  by_contra hnot
+  have hxlt : |q.1| < (1 : ℝ) / 2 := by
+    by_contra hxnot
+    exact hnot (Or.inl (le_of_not_gt hxnot))
+  have hylt : |q.2| < (1 : ℝ) / 2 := by
+    by_contra hynot
+    exact hnot (Or.inr (le_of_not_gt hynot))
+  have hq_origin : q ∈ openUnitSquare ((0, 0) : Point) 1 0 := by
+    simpa [openUnitSquare] using And.intro hxlt hylt
+  exact Set.disjoint_left.mp hdisj hq_origin (center_mem_openUnitSquare q c s)
+
+/--
+Central-crossing outside squares disjoint from the normalized central square
+have centers in the strict support box but outside the central open square.
+-/
+lemma originCentralCrossing_center_in_annular_support_box
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hdisj : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare q c s))
+    (hcross : originCentralCrossing q c s) :
+    ((1 : ℝ) / 2 ≤ |q.1| ∨ (1 : ℝ) / 2 ≤ |q.2|) ∧
+      q.1 < ((1 : ℝ) + |c| + |s|) / 2 ∧
+      -(((1 : ℝ) + |c| + |s|) / 2) < q.1 ∧
+      q.2 < ((1 : ℝ) + |c| + |s|) / 2 ∧
+      -(((1 : ℝ) + |c| + |s|) / 2) < q.2 := by
+  exact ⟨center_abs_first_or_second_ge_half_of_disjoint_origin hdisj,
+    (originCentralCrossing_iff_center_inside_support_box hcircle).1 hcross⟩
 
 lemma sqDistance_ge_four_of_firstCoord_opposite
     {B C : Point}
