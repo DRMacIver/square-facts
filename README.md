@@ -474,7 +474,13 @@ SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_quadrati
 SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_disjunction
 SquareFacts.ElementaryObstructions.concave_quadratic_threshold_of_endpoints
 SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_neg_pos_signs
+SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_neg_neg_signs
+SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_pos_neg_signs
+SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_pos_pos_signs
 SquareFacts.ElementaryObstructions.ratio_bounds_of_neg_pos_signs
+SquareFacts.ElementaryObstructions.ratio_bounds_of_neg_neg_signs
+SquareFacts.ElementaryObstructions.ratio_bounds_of_pos_neg_signs
+SquareFacts.ElementaryObstructions.ratio_bounds_of_pos_pos_signs
 SquareFacts.ElementaryObstructions.endpoint_coordinate_order_of_cross_le
 SquareFacts.ElementaryObstructions.one_le_add_of_nonneg_unit
 SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_same_orientation
@@ -1001,20 +1007,22 @@ reuse.
    expression becomes
    `(alpha * (1 + p - q) + beta * (1 - c + s)) / 2` and the sign hypotheses
    bound `alpha / beta` between the corresponding orientation ratios.  Lean now
-   checks this representative sign simplification and the concave-quadratic
-   interpolation step that reduces an intermediate ratio to endpoint threshold
-   inequalities.  It also checks the endpoint-coordinate order forced by the
-   orientation cross-inequality, both same-orientation endpoint inequalities,
-   the horizontal and vertical boundary inequalities for the left ratio
-   endpoint, the full left endpoint inequality under that cross-order, the
-   full right endpoint inequality under that cross-order, and the
-   nonzero-coordinate wrapper that turns the two endpoint threshold inequalities
-   into the full squared-threshold conclusion for this sign case.  The
-   same-orientation subcase and the whole representative sign case, including
-   the zero-coordinate orientation boundaries compatible with that sign pattern,
-   are now packaged all the way through that wrapper.  Lean also rewrites this
-   branch back into the original absolute-value actual-support expression and
-   exposes the threshold disjunction in the form consumed by the adjacent-corner
-   determinant criterion.  The remaining work for the arbitrary-orientation
-   support calculation is to transport this branch across the other sign cases;
-   a direct raw `nlinarith` split is not the right remaining proof target.
+   checks all four absolute-value sign simplifications and the corresponding
+   ratio lower, upper, or interval bounds.  For the representative interval
+   case it also checks the concave-quadratic interpolation step that reduces an
+   intermediate ratio to endpoint threshold inequalities.  It also checks the
+   endpoint-coordinate order forced by the orientation cross-inequality, both
+   same-orientation endpoint inequalities, the horizontal and vertical boundary
+   inequalities for the left ratio endpoint, the full left endpoint inequality
+   under that cross-order, the full right endpoint inequality under that
+   cross-order, and the nonzero-coordinate wrapper that turns the two endpoint
+   threshold inequalities into the full squared-threshold conclusion for this
+   sign case.  The same-orientation subcase and the whole representative sign
+   case, including the zero-coordinate orientation boundaries compatible with
+   that sign pattern, are now packaged all the way through that wrapper.  Lean
+   also rewrites this branch back into the original absolute-value
+   actual-support expression and exposes the threshold disjunction in the form
+   consumed by the adjacent-corner determinant criterion.  The remaining work
+   for the arbitrary-orientation support calculation is to prove the endpoint
+   threshold inequalities for the other explicit sign intervals; a direct raw
+   `nlinarith` split is not the right remaining proof target.

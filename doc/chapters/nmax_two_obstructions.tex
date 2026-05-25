@@ -197,20 +197,22 @@ expression simplifies to
 \]
 and the two sign inequalities bound the ratio \(\alpha/\beta\) between the
 corresponding orientation ratios (away from zero-coordinate endpoint cases).
-Lean now checks this representative sign simplification, the ratio bounds, and
-the endpoint-coordinate order forced by the orientation cross-inequality, as
-well as both same-orientation endpoint inequalities, the horizontal and
-vertical boundary inequalities for the left ratio endpoint, the full left
-endpoint inequality under that cross-order, and the full right endpoint
-inequality under that cross-order.  It also checks the nonzero-coordinate
-wrapper reducing the full squared-threshold conclusion to the two endpoint
-threshold inequalities, and packages both the same-orientation subcase and the
-whole representative sign case, including the zero-coordinate orientation
-boundaries compatible with that sign pattern, through that wrapper.  Thus the
-branch is also checked in the original absolute-value actual-support expression,
-as the threshold disjunction consumed by the adjacent-corner determinant
-criterion.  The remaining scalar work is to transport this branch across the
-other sign cases; it is not a new assumed input.
+Lean now checks all four absolute-value sign simplifications, together with the
+corresponding ratio lower, upper, or interval bounds for \(\alpha/\beta\).  For
+the representative interval case it also checks the endpoint-coordinate order
+forced by the orientation cross-inequality, both same-orientation endpoint
+inequalities, the horizontal and vertical boundary inequalities for the left
+ratio endpoint, the full left endpoint inequality under that cross-order, and
+the full right endpoint inequality under that cross-order.  It also checks the
+nonzero-coordinate wrapper reducing the full squared-threshold conclusion to
+the two endpoint threshold inequalities, and packages both the same-orientation
+subcase and the whole representative sign case, including the zero-coordinate
+orientation boundaries compatible with that sign pattern, through that wrapper.
+Thus the branch is also checked in the original absolute-value actual-support
+expression, as the threshold disjunction consumed by the adjacent-corner
+determinant criterion.  The remaining scalar work is to prove the endpoint
+threshold inequalities for the other explicit sign intervals; it is not a new
+assumed input.
 Lean also applies the earlier not-southeast observation to the natural finite-axis
 relative-separation threshold: if either outside square's southeast-oriented
 displayed second normal supplies the separating axis, then the determinant is

@@ -416,6 +416,73 @@ lemma actualSupport_threshold_expr_of_neg_pos_signs
   ring
 
 /--
+Sign simplification for the northwest actual-support threshold when both
+absolute values are on their nonpositive branches.
+-/
+lemma actualSupport_threshold_expr_of_neg_neg_signs
+    {α β c s p q : ℝ}
+    (hB : β * s ≤ α * c)
+    (hC : β * q ≤ α * p) :
+    α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+        - ((|β * s - α * c| + α * s + β * c) / 2
+            + (|β * q - α * p| + α * q + β * p) / 2)
+      =
+        (α * (1 - p - q) + β * (1 - c + s + 2 * q)) / 2 := by
+  have hBabs : |β * s - α * c| = α * c - β * s := by
+    calc
+      |β * s - α * c| = -(β * s - α * c) := abs_of_nonpos (by linarith)
+      _ = α * c - β * s := by ring
+  have hCabs : |β * q - α * p| = α * p - β * q := by
+    calc
+      |β * q - α * p| = -(β * q - α * p) := abs_of_nonpos (by linarith)
+      _ = α * p - β * q := by ring
+  rw [hBabs, hCabs]
+  ring
+
+/--
+Sign simplification for the northwest actual-support threshold when the first
+absolute value is on its nonnegative branch and the second is on its
+nonpositive branch.
+-/
+lemma actualSupport_threshold_expr_of_pos_neg_signs
+    {α β c s p q : ℝ}
+    (hB : α * c ≤ β * s)
+    (hC : β * q ≤ α * p) :
+    α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+        - ((|β * s - α * c| + α * s + β * c) / 2
+            + (|β * q - α * p| + α * q + β * p) / 2)
+      =
+        (α * (1 + 2 * c - p - q) + β * (1 - c - s + 2 * q)) / 2 := by
+  have hBabs : |β * s - α * c| = β * s - α * c :=
+    abs_of_nonneg (by linarith)
+  have hCabs : |β * q - α * p| = α * p - β * q := by
+    calc
+      |β * q - α * p| = -(β * q - α * p) := abs_of_nonpos (by linarith)
+      _ = α * p - β * q := by ring
+  rw [hBabs, hCabs]
+  ring
+
+/--
+Sign simplification for the northwest actual-support threshold when both
+absolute values are on their nonnegative branches.
+-/
+lemma actualSupport_threshold_expr_of_pos_pos_signs
+    {α β c s p q : ℝ}
+    (hB : α * c ≤ β * s)
+    (hC : α * p ≤ β * q) :
+    α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+        - ((|β * s - α * c| + α * s + β * c) / 2
+            + (|β * q - α * p| + α * q + β * p) / 2)
+      =
+        (α * (1 + 2 * c + p - q) + β * (1 - c - s)) / 2 := by
+  have hBabs : |β * s - α * c| = β * s - α * c :=
+    abs_of_nonneg (by linarith)
+  have hCabs : |β * q - α * p| = β * q - α * p :=
+    abs_of_nonneg (by linarith)
+  rw [hBabs, hCabs]
+  ring
+
+/--
 Ratio bounds encoded by the representative northwest sign case.
 
 Away from the zero-coordinate endpoint cases, the sign conditions
@@ -430,6 +497,54 @@ lemma ratio_bounds_of_neg_pos_signs
     s / c ≤ α / β ∧ α / β ≤ q / p := by
   constructor
   · rw [div_le_div_iff₀ hcpos hβpos]
+    nlinarith
+  · rw [div_le_div_iff₀ hβpos hppos]
+    nlinarith
+
+/--
+Ratio lower bounds encoded by the double-negative northwest sign case.
+-/
+lemma ratio_bounds_of_neg_neg_signs
+    {α β c s p q : ℝ}
+    (hβpos : 0 < β) (hcpos : 0 < c) (hppos : 0 < p)
+    (hB : β * s ≤ α * c)
+    (hC : β * q ≤ α * p) :
+    s / c ≤ α / β ∧ q / p ≤ α / β := by
+  constructor
+  · rw [div_le_div_iff₀ hcpos hβpos]
+    nlinarith
+  · rw [div_le_div_iff₀ hppos hβpos]
+    nlinarith
+
+/--
+Ratio interval encoded by the reversed representative northwest sign case.
+
+Here the separator ratio lies between the same two orientation ratios, but in
+the opposite order from `ratio_bounds_of_neg_pos_signs`.
+-/
+lemma ratio_bounds_of_pos_neg_signs
+    {α β c s p q : ℝ}
+    (hβpos : 0 < β) (hcpos : 0 < c) (hppos : 0 < p)
+    (hB : α * c ≤ β * s)
+    (hC : β * q ≤ α * p) :
+    q / p ≤ α / β ∧ α / β ≤ s / c := by
+  constructor
+  · rw [div_le_div_iff₀ hppos hβpos]
+    nlinarith
+  · rw [div_le_div_iff₀ hβpos hcpos]
+    nlinarith
+
+/--
+Ratio upper bounds encoded by the double-positive northwest sign case.
+-/
+lemma ratio_bounds_of_pos_pos_signs
+    {α β c s p q : ℝ}
+    (hβpos : 0 < β) (hcpos : 0 < c) (hppos : 0 < p)
+    (hB : α * c ≤ β * s)
+    (hC : α * p ≤ β * q) :
+    α / β ≤ s / c ∧ α / β ≤ q / p := by
+  constructor
+  · rw [div_le_div_iff₀ hβpos hcpos]
     nlinarith
   · rw [div_le_div_iff₀ hβpos hppos]
     nlinarith
