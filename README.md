@@ -423,8 +423,14 @@ SquareFacts.ElementaryObstructions.CenterAreaCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaLemma_of_compactBranch
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centerAreaLemma
 SquareFacts.ElementaryObstructions.AxisAlignedCentralCompactBranch
+SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_axisAlignedCentralCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaLemma_of_axisAlignedCentralCompactBranch
+SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_centralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_axisAlignedCentralCompactBranch
+SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_iff_centralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.centerAreaLemma_of_centralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
 SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
 SquareFacts.ElementaryObstructions.center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
@@ -445,7 +451,10 @@ SquareFacts.ElementaryObstructions.openUnitSquare_right_iff_center_firstCoord_ge
 SquareFacts.ElementaryObstructions.openUnitSquare_left_iff_center_firstCoord_le_neg_half_add_half_abs_sum
 SquareFacts.ElementaryObstructions.openUnitSquare_above_iff_center_secondCoord_ge_half_add_half_abs_sum
 SquareFacts.ElementaryObstructions.openUnitSquare_below_iff_center_secondCoord_le_neg_half_add_half_abs_sum
+SquareFacts.ElementaryObstructions.originSideSupported
+SquareFacts.ElementaryObstructions.originCentralCrossing
 SquareFacts.ElementaryObstructions.not_sideSupported_openUnitSquare_iff_center_inside_support_box
+SquareFacts.ElementaryObstructions.originCentralCrossing_iff_center_inside_support_box
 SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides
 SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides
 SquareFacts.ElementaryObstructions.sameSideRight_triangleArea_ge_half
@@ -940,7 +949,13 @@ reuse.
    equivalent to the corresponding center coordinate being at least the
    projected half-width `(|c| + |s|) / 2` past that supporting line.  Thus the
    central-crossing alternative is formalized as a strict box condition on the
-   outside center relative to these four sharp support thresholds.  The recovered
+   outside center relative to these four sharp support thresholds.  Lean now
+   also names the remaining normalized compact branch:
+   `CentralCrossingCompactBranch` is the case where at least one outside square
+   is central-crossing, and it proves that this branch is equivalent to the full
+   normalized central compact branch because the side-supported complement is
+   already checked.
+   The recovered
    `three_unit_squares_rectangle.tex` proof sketch follows this intended
    minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
    classification and monotone-sliding determinant steps are not yet justified
@@ -1076,8 +1091,8 @@ reuse.
    nonnegative-weight hypothesis `0 <= α` needed by the axis boundary cases.
    The four absolute-value sign branches of the scalar support split are now
    checked and connected to the adjacent-contact center-area argument through
-   the arbitrary-orientation side-supported branch.  The remaining compact
-   center-area work is the central-crossing case: side support of each outside
-   square is not automatic for arbitrary rotations, and Lean now records this
-   alternative as failure of the four sharp center-coordinate support
-   inequalities.
+   the arbitrary-orientation side-supported branch.  Lean packages the remaining
+   compact center-area work as `CentralCrossingCompactBranch`: after the
+   side-supported theorem, this is equivalent to proving the normalized compact
+   branch, and it is the case where at least one outside square fails the four
+   sharp center-coordinate support inequalities.

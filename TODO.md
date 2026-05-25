@@ -124,9 +124,13 @@ right/upper adjacent branch, reflects it to the other adjacent side positions,
 and packages the resulting arbitrary-orientation side-supported compact branch.
 The remaining center-area work is therefore the central-crossing case, where an
 outside rotated square fails all four sharp side-support inequalities for the
-normalized central square.  Numerical testing did not find a counterexample to
-the center-area lemma, but the formal proof still needs a real argument for that
-case rather than a new assumed input.
+normalized central square.  Lean now names this exact residual normalized branch
+as `CentralCrossingCompactBranch` and proves it equivalent to the full
+normalized central compact branch, using the already checked side-supported
+theorem for the complementary case.
+Numerical testing did not find a counterexample to the center-area lemma, but
+the formal proof still needs a real argument for that case rather than a new
+assumed input.
 The sign split is nevertheless informative.  For example, in the sign case
 `beta * s <= alpha * c` and `alpha * p <= beta * q`, the positive threshold
 expression simplifies to
@@ -284,6 +288,17 @@ used for the even wide-strip lower thresholds.
   squares still have arbitrary orientations.  The normalized branch now keeps
   the two origin-distance `< 2` hypotheses from the actual compact branch,
   then recovers the full quoted center-area lemma from that normalized branch.
+- `SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch`,
+  `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_centralCrossingCompactBranch`,
+  `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_axisAlignedCentralCompactBranch`,
+  `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_iff_centralCrossingCompactBranch`,
+  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centralCrossingCompactBranch`,
+  and
+  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_centralCrossingCompactBranch`:
+  name the exact residual branch after the arbitrary-orientation side-supported
+  theorem.  The normalized compact branch is now equivalent to the case where
+  at least one outside square is central-crossing, i.e. not side-supported
+  relative to the normalized central square.
 - `SquareFacts.ElementaryObstructions.axisAlignedCentral_sideSupport_counterexample`:
   checks that arbitrary rotated outside squares disjoint from the normalized
   central square do not automatically lie beyond one of the four
@@ -328,8 +343,11 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.openUnitSquare_left_iff_center_firstCoord_le_neg_half_add_half_abs_sum`,
   `SquareFacts.ElementaryObstructions.openUnitSquare_above_iff_center_secondCoord_ge_half_add_half_abs_sum`,
   `SquareFacts.ElementaryObstructions.openUnitSquare_below_iff_center_secondCoord_le_neg_half_add_half_abs_sum`,
+  `SquareFacts.ElementaryObstructions.originSideSupported`,
+  `SquareFacts.ElementaryObstructions.originCentralCrossing`,
+  `SquareFacts.ElementaryObstructions.not_sideSupported_openUnitSquare_iff_center_inside_support_box`,
   and
-  `SquareFacts.ElementaryObstructions.not_sideSupported_openUnitSquare_iff_center_inside_support_box`:
+  `SquareFacts.ElementaryObstructions.originCentralCrossing_iff_center_inside_support_box`:
   check the converses to the sharp side-support bounds.  A square lies beyond a
   supporting side exactly when the corresponding center coordinate is at least
   the projected half-width past that side; failing all four side supports is

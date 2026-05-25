@@ -6488,6 +6488,24 @@ lemma openUnitSquare_below_iff_center_secondCoord_le_neg_half_add_half_abs_sum
   · exact openUnitSquare_below_of_center_secondCoord_le_neg_half_add_half_abs_sum hcircle
 
 /--
+An outside square is side-supported relative to the normalized central square if
+it lies beyond one of the four supporting lines of the central axis-aligned unit
+square.
+-/
+def originSideSupported (q : Point) (c s : ℝ) : Prop :=
+  (∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.1) ∨
+    (∀ {z : Point}, z ∈ openUnitSquare q c s → z.1 ≤ -(1 : ℝ) / 2) ∨
+    (∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.2) ∨
+    (∀ {z : Point}, z ∈ openUnitSquare q c s → z.2 ≤ -(1 : ℝ) / 2)
+
+/--
+The central-crossing alternative for an outside square relative to the
+normalized central square.
+-/
+def originCentralCrossing (q : Point) (c s : ℝ) : Prop :=
+  ¬ originSideSupported q c s
+
+/--
 Algebraic form of the central-crossing alternative.
 
 For a square with displayed unit orientation, failing to lie beyond any of the
@@ -6517,6 +6535,20 @@ lemma not_sideSupported_openUnitSquare_iff_center_inside_support_box
   · intro h
     exact ⟨not_le_of_gt h.1, not_le_of_gt h.2.1, not_le_of_gt h.2.2.1,
       not_le_of_gt h.2.2.2⟩
+
+/--
+Named-predicate form of the central-crossing support box equivalence.
+-/
+lemma originCentralCrossing_iff_center_inside_support_box
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    originCentralCrossing q c s ↔
+      q.1 < ((1 : ℝ) + |c| + |s|) / 2 ∧
+        -(((1 : ℝ) + |c| + |s|) / 2) < q.1 ∧
+        q.2 < ((1 : ℝ) + |c| + |s|) / 2 ∧
+        -(((1 : ℝ) + |c| + |s|) / 2) < q.2 := by
+  simpa [originCentralCrossing, originSideSupported, not_or] using
+    not_sideSupported_openUnitSquare_iff_center_inside_support_box hcircle
 
 lemma sqDistance_ge_four_of_firstCoord_opposite
     {B C : Point}
@@ -16632,6 +16664,75 @@ def AxisAlignedCentralCompactBranch : Prop :=
     (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
 
 /--
+The named remaining normalized central-crossing branch.
+
+The existing side-supported theorem covers the case where both outside squares
+lie beyond supporting sides of the normalized central square.  This proposition
+therefore asks only for the complementary compact branch: at least one outside
+square crosses the central support box in the precise sense of
+`originCentralCrossing`.
+-/
+def CentralCrossingCompactBranch : Prop :=
+  ∀ {B C : Point} {cB sB cC sC : ℝ},
+    cB ^ 2 + sB ^ 2 = 1 →
+    cC ^ 2 + sC ^ 2 = 1 →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB) →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare C cC sC) →
+    Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC) →
+    NonobtuseTriangle ((0, 0) : Point) B C →
+    sqDistance ((0, 0) : Point) B < 2 →
+    sqDistance ((0, 0) : Point) C < 2 →
+    sqDistance B C < 2 →
+    (originCentralCrossing B cB sB ∨ originCentralCrossing C cC sC) →
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
+
+/--
+The normalized compact branch reduces to the central-crossing branch plus the
+already checked side-supported branch.
+-/
+theorem axisAlignedCentralCompactBranch_of_centralCrossingCompactBranch
+    (hcross : CentralCrossingCompactBranch) : AxisAlignedCentralCompactBranch := by
+  intro B C cB sB cC sC hcircleB hcircleC hOB hOC hBC hnonobtuse
+    hBsmall hCsmall hBCsmall
+  by_cases hBside : originSideSupported B cB sB
+  · by_cases hCside : originSideSupported C cC sC
+    · exact sideSupportedCompactBranch_origin hcircleB hcircleC hBside hCside
+        hBC hBsmall hCsmall hBCsmall hnonobtuse
+    · have hCcross : originCentralCrossing C cC sC := by
+        simpa [originCentralCrossing] using hCside
+      exact hcross hcircleB hcircleC hOB hOC hBC hnonobtuse
+        hBsmall hCsmall hBCsmall (Or.inr hCcross)
+  · have hBcross : originCentralCrossing B cB sB := by
+      simpa [originCentralCrossing] using hBside
+    exact hcross hcircleB hcircleC hOB hOC hBC hnonobtuse
+      hBsmall hCsmall hBCsmall (Or.inl hBcross)
+
+/--
+Conversely, the full normalized compact branch immediately supplies the named
+central-crossing branch.  Together with
+`axisAlignedCentralCompactBranch_of_centralCrossingCompactBranch`, this records
+that `CentralCrossingCompactBranch` is exactly the residual normalized gap after
+the side-supported theorem.
+-/
+theorem centralCrossingCompactBranch_of_axisAlignedCentralCompactBranch
+    (haxis : AxisAlignedCentralCompactBranch) : CentralCrossingCompactBranch := by
+  intro B C cB sB cC sC hcircleB hcircleC hOB hOC hBC hnonobtuse
+    hBsmall hCsmall hBCsmall _hcross
+  exact haxis hcircleB hcircleC hOB hOC hBC hnonobtuse
+    hBsmall hCsmall hBCsmall
+
+/--
+The named central-crossing branch is equivalent to the normalized central-square
+compact branch, because the side-supported complement is already checked.
+-/
+theorem axisAlignedCentralCompactBranch_iff_centralCrossingCompactBranch :
+    AxisAlignedCentralCompactBranch ↔ CentralCrossingCompactBranch :=
+  ⟨centralCrossingCompactBranch_of_axisAlignedCentralCompactBranch,
+    axisAlignedCentralCompactBranch_of_centralCrossingCompactBranch⟩
+
+/--
 The full compact center-area branch reduces to the normalized branch with the
 central square axis-aligned at the origin.
 
@@ -16761,6 +16862,15 @@ theorem centerAreaCompactBranch_of_axisAlignedCentralCompactBranch
   simpa [triangleArea_translateFromCenter] using harea_trans
 
 /--
+The full compact branch follows from the named central-crossing branch, since
+the normalized side-supported cases are already checked.
+-/
+theorem centerAreaCompactBranch_of_centralCrossingCompactBranch
+    (hcross : CentralCrossingCompactBranch) : CenterAreaCompactBranch :=
+  centerAreaCompactBranch_of_axisAlignedCentralCompactBranch
+    (axisAlignedCentralCompactBranch_of_centralCrossingCompactBranch hcross)
+
+/--
 The full center-area lemma follows from the normalized central-square compact
 branch, via the checked metric branch and the normalization reduction above.
 -/
@@ -16768,6 +16878,15 @@ theorem centerAreaLemma_of_axisAlignedCentralCompactBranch
     (haxis : AxisAlignedCentralCompactBranch) : CenterAreaLemma :=
   centerAreaLemma_of_compactBranch
     (centerAreaCompactBranch_of_axisAlignedCentralCompactBranch haxis)
+
+/--
+The full center-area lemma follows from the named central-crossing branch, via
+the checked side-supported, normalization, and metric reductions.
+-/
+theorem centerAreaLemma_of_centralCrossingCompactBranch
+    (hcross : CentralCrossingCompactBranch) : CenterAreaLemma :=
+  centerAreaLemma_of_compactBranch
+    (centerAreaCompactBranch_of_centralCrossingCompactBranch hcross)
 
 /--
 Normalized-input reduction behind Theorem `thm:three-square-thin`.
