@@ -5208,7 +5208,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.10,1.96,10,196,2,2,0,axis_grid,"subadditive_y:10,97+99"
 0.10,1.97,10,197,2,2,0,axis_grid,"subadditive_y:10,98+99"
 0.10,1.98,10,198,2,2,0,axis_grid,"subadditive_y:10,99+99"
-0.10,1.99,10,199,2,2,0,axis_grid,sat_certificate:0p10x1p99-n3-grid0p01.json
+0.10,1.99,10,199,2,2,0,axis_grid,small_area_chord_three
 0.10,2.00,10,200,3,3,0,axis_grid,center_bound
 0.10,2.01,10,201,3,3,0,axis_grid,center_bound
 0.10,2.02,10,202,3,3,0,axis_grid,center_bound
@@ -25817,8 +25817,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.51,2.64,51,264,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.51,2.65,51,265,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.51,2.66,51,266,3,3,0,axis_grid,middle_line_offset_chord_strip
-0.51,2.67,51,267,3,3,0,axis_grid,sat_certificate:0p51x2p67-n4-grid0p05.json
-0.51,2.68,51,268,3,3,0,axis_grid,sat_certificate:0p51x2p68-n4-grid0p05.json
+0.51,2.67,51,267,3,3,0,axis_grid,four_strip_interval:51x270
+0.51,2.68,51,268,3,3,0,axis_grid,four_strip_interval:51x270
 0.51,2.69,51,269,3,3,0,axis_grid,four_strip_interval:51x270
 0.51,2.70,51,270,3,3,0,axis_grid,four_strip_interval:51x270
 0.51,2.71,51,271,4,4,0,"axis_zigzag:gaps=3,w=(20,21,29)","subadditive_y:51,13+258"
@@ -26316,9 +26316,9 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.52,2.62,52,262,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.52,2.63,52,263,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.52,2.64,52,264,3,3,0,axis_grid,middle_line_offset_chord_strip
-0.52,2.65,52,265,3,3,0,axis_grid,sat_certificate:0p52x2p65-n4-grid0p05.json
-0.52,2.66,52,266,3,3,0,axis_grid,sat_certificate:0p52x2p66-n4-grid0p05.json
-0.52,2.67,52,267,3,3,0,axis_grid,sat_certificate:0p52x2p67-n4-grid0p025.json
+0.52,2.65,52,265,3,3,0,axis_grid,four_strip_interval:52x267
+0.52,2.66,52,266,3,3,0,axis_grid,four_strip_interval:52x267
+0.52,2.67,52,267,3,3,0,axis_grid,four_strip_interval:52x267
 0.52,2.68,52,268,4,4,0,"axis_zigzag:gaps=3,w=(20,21,29)","subadditive_y:52,13+255"
 0.52,2.69,52,269,4,4,0,alternating_45_chain,"subadditive_y:52,14+255"
 0.52,2.70,52,270,4,4,0,alternating_45_chain,"subadditive_y:52,15+255"
@@ -26814,9 +26814,9 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.53,2.59,53,259,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.53,2.60,53,260,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.53,2.61,53,261,3,3,0,axis_grid,middle_line_offset_chord_strip
-0.53,2.62,53,262,3,3,0,axis_grid,sat_certificate:0p53x2p62-n4-grid0p05.json
-0.53,2.63,53,263,3,3,0,axis_grid,sat_certificate:0p53x2p63-n4-grid0p05.json
-0.53,2.64,53,264,3,3,0,axis_grid,sat_certificate:0p53x2p64-n4-grid0p05.json
+0.53,2.62,53,262,3,3,0,axis_grid,four_strip_interval:53x264
+0.53,2.63,53,263,3,3,0,axis_grid,four_strip_interval:53x264
+0.53,2.64,53,264,3,3,0,axis_grid,four_strip_interval:53x264
 0.53,2.65,53,265,4,4,0,"axis_zigzag:gaps=3,w=(20,21,29)","subadditive_y:53,13+252"
 0.53,2.66,53,266,4,4,0,alternating_45_chain,"subadditive_y:53,14+252"
 0.53,2.67,53,267,4,4,0,alternating_45_chain,"subadditive_y:53,15+252"
@@ -27313,8 +27313,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.54,2.57,54,257,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.54,2.58,54,258,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.54,2.59,54,259,3,3,0,axis_grid,middle_line_offset_chord_strip
-0.54,2.60,54,260,3,3,0,axis_grid,sat_certificate:0p54x2p60-n4-grid0p05.json
-0.54,2.61,54,261,3,3,0,axis_grid,sat_certificate:0p54x2p61-n4-grid0p05.json
+0.54,2.60,54,260,3,3,0,axis_grid,four_strip_interval:54x261
+0.54,2.61,54,261,3,3,0,axis_grid,four_strip_interval:54x261
 0.54,2.62,54,262,4,4,0,"axis_zigzag:gaps=3,w=(20,21,29)","subadditive_y:54,10+252"
 0.54,2.63,54,263,4,4,0,alternating_45_chain,"subadditive_y:54,11+252"
 0.54,2.64,54,264,4,4,0,alternating_45_chain,"subadditive_y:54,12+252"
@@ -27811,8 +27811,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.55,2.54,55,254,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.55,2.55,55,255,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.55,2.56,55,256,3,3,0,axis_grid,middle_line_offset_chord_strip
-0.55,2.57,55,257,3,3,0,axis_grid,sat_certificate:0p55x2p57-n4-grid0p05.json
-0.55,2.58,55,258,3,3,0,axis_grid,sat_certificate:0p55x2p58-n4-grid0p05.json
+0.55,2.57,55,257,3,3,0,axis_grid,four_strip_interval:55x258
+0.55,2.58,55,258,3,3,0,axis_grid,four_strip_interval:55x258
 0.55,2.59,55,259,4,4,0,"axis_zigzag:gaps=3,w=(20,21,29)","subadditive_y:55,10+249"
 0.55,2.60,55,260,4,4,0,alternating_45_chain,"subadditive_y:55,11+249"
 0.55,2.61,55,261,4,4,0,alternating_45_chain,"subadditive_y:55,12+249"
@@ -28309,8 +28309,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.56,2.51,56,251,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.56,2.52,56,252,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.56,2.53,56,253,3,3,0,axis_grid,middle_line_offset_chord_strip
-0.56,2.54,56,254,3,3,0,axis_grid,sat_certificate:0p56x2p54-n4-grid0p05.json
-0.56,2.55,56,255,3,3,0,axis_grid,sat_certificate:0p56x2p55-n4-grid0p05.json
+0.56,2.54,56,254,3,3,0,axis_grid,four_strip_interval:56x255
+0.56,2.55,56,255,3,3,0,axis_grid,four_strip_interval:56x255
 0.56,2.56,56,256,4,4,0,"axis_zigzag:gaps=3,w=(20,21,29)","subadditive_y:56,10+246"
 0.56,2.57,56,257,4,4,0,alternating_45_chain,"subadditive_y:56,11+246"
 0.56,2.58,56,258,4,4,0,alternating_45_chain,"subadditive_y:56,12+246"
@@ -28808,7 +28808,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.57,2.49,57,249,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.57,2.50,57,250,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.57,2.51,57,251,3,3,0,axis_grid,middle_line_offset_chord_strip
-0.57,2.52,57,252,3,3,0,axis_grid,sat_certificate:0p57x2p52-n4-grid0p05.json
+0.57,2.52,57,252,3,3,0,axis_grid,four_strip_interval:57x252
 0.57,2.53,57,253,4,4,0,"axis_zigzag:gaps=3,w=(20,21,29)","subadditive_y:57,7+246"
 0.57,2.54,57,254,4,4,0,alternating_45_chain,"subadditive_y:57,8+246"
 0.57,2.55,57,255,4,4,0,alternating_45_chain,"subadditive_y:57,9+246"
@@ -29306,7 +29306,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.58,2.46,58,246,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.58,2.47,58,247,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.58,2.48,58,248,3,3,0,axis_grid,middle_line_offset_chord_strip
-0.58,2.49,58,249,3,3,0,axis_grid,sat_certificate:0p58x2p49-n4-grid0p05.json
+0.58,2.49,58,249,3,3,0,axis_grid,four_strip_interval:58x249
 0.58,2.50,58,250,4,4,0,"axis_zigzag:gaps=3,w=(20,21,29)","subadditive_y:58,7+243"
 0.58,2.51,58,251,4,4,0,alternating_45_chain,"subadditive_y:58,8+243"
 0.58,2.52,58,252,4,4,0,alternating_45_chain,"subadditive_y:58,9+243"
@@ -29804,7 +29804,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.59,2.43,59,243,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.59,2.44,59,244,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.59,2.45,59,245,3,3,0,axis_grid,middle_line_offset_chord_strip
-0.59,2.46,59,246,3,3,0,axis_grid,sat_certificate:0p59x2p46-n4-grid0p05.json
+0.59,2.46,59,246,3,3,0,axis_grid,four_strip_interval:59x246
 0.59,2.47,59,247,4,4,0,"axis_zigzag:gaps=3,w=(20,21,29)","subadditive_y:59,7+240"
 0.59,2.48,59,248,4,4,0,alternating_45_chain,"subadditive_y:59,8+240"
 0.59,2.49,59,249,4,4,0,alternating_45_chain,"subadditive_y:59,9+240"
@@ -30302,7 +30302,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.60,2.40,60,240,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.60,2.41,60,241,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.60,2.42,60,242,3,3,0,axis_grid,middle_line_offset_chord_strip
-0.60,2.43,60,243,3,3,0,axis_grid,sat_certificate:0p60x2p43-n4-grid0p05.json
+0.60,2.43,60,243,3,3,0,axis_grid,four_strip_interval:60x243
 0.60,2.44,60,244,4,4,0,"axis_zigzag:gaps=3,w=(20,21,29)","subadditive_y:60,7+237"
 0.60,2.45,60,245,4,4,0,alternating_45_chain,"subadditive_y:60,8+237"
 0.60,2.46,60,246,4,4,0,alternating_45_chain,"subadditive_y:60,9+237"
@@ -31797,7 +31797,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.63,2.32,63,232,3,3,0,axis_grid,subadditive_y:77+*
 0.63,2.33,63,233,3,3,0,axis_grid,middle_line_offset_chord_strip
 0.63,2.34,63,234,3,3,0,axis_grid,middle_line_offset_chord_strip
-0.63,2.35,63,235,3,3,0,axis_grid,sat_certificate:0p63x2p35-n4-grid0p05.json
+0.63,2.35,63,235,3,3,0,axis_grid,four_strip_interval:63x235
 0.63,2.36,63,236,4,4,0,alternating_45_chain,"subadditive_y:63,5+231"
 0.63,2.37,63,237,4,4,0,four_square_sheared_grid,"subadditive_y:63,6+231"
 0.63,2.38,63,238,4,4,0,four_square_sheared_grid,"subadditive_y:63,7+231"
@@ -32295,7 +32295,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.64,2.29,64,229,3,3,0,axis_grid,subadditive_y:76+*
 0.64,2.30,64,230,3,3,0,axis_grid,ordered_center_strip
 0.64,2.31,64,231,3,3,0,axis_grid,middle_line_offset_chord_strip
-0.64,2.32,64,232,3,3,0,axis_grid,sat_certificate:0p64x2p32-n4-grid0p05.json
+0.64,2.32,64,232,3,3,0,axis_grid,four_strip_interval:64x232
 0.64,2.33,64,233,4,4,0,alternating_45_chain,"subadditive_y:64,5+228"
 0.64,2.34,64,234,4,4,0,four_square_sheared_grid,"subadditive_y:64,6+228"
 0.64,2.35,64,235,4,4,0,four_square_sheared_grid,"subadditive_y:64,7+228"
@@ -32793,7 +32793,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.65,2.26,65,226,3,3,0,axis_grid,subadditive_y:75+*
 0.65,2.27,65,227,3,3,0,axis_grid,ordered_center_strip
 0.65,2.28,65,228,3,3,0,axis_grid,middle_line_offset_chord_strip
-0.65,2.29,65,229,3,3,0,axis_grid,sat_certificate:0p65x2p29-n4-grid0p05.json
+0.65,2.29,65,229,3,3,0,axis_grid,four_strip_interval:65x229
 0.65,2.30,65,230,4,4,0,four_square_sheared_grid,"subadditive_y:65,5+225"
 0.65,2.31,65,231,4,4,0,four_square_sheared_grid,"subadditive_y:65,6+225"
 0.65,2.32,65,232,4,4,0,four_square_sheared_grid,"subadditive_y:65,7+225"
@@ -33291,7 +33291,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.66,2.23,66,223,3,3,0,axis_grid,"subadditive_y:66,73+150"
 0.66,2.24,66,224,3,3,0,axis_grid,"subadditive_y:66,74+150"
 0.66,2.25,66,225,3,3,0,axis_grid,"subadditive_y:66,75+150"
-0.66,2.26,66,226,3,3,0,axis_grid,sat_certificate:0p66x2p26-n4-grid0p05.json
+0.66,2.26,66,226,3,3,0,axis_grid,four_strip_interval:66x226
 0.66,2.27,66,227,4,4,0,four_square_sheared_grid,"subadditive_y:66,2+225"
 0.66,2.28,66,228,4,4,0,four_square_sheared_grid,"subadditive_y:66,3+225"
 0.66,2.29,66,229,4,4,0,four_square_sheared_grid,"subadditive_y:66,4+225"
@@ -37208,7 +37208,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.74,1.32,74,132,2,2,0,axis_grid,"subadditive_y:74,65+67"
 0.74,1.33,74,133,2,2,0,axis_grid,"subadditive_y:74,66+67"
 0.74,1.34,74,134,2,2,0,axis_grid,"subadditive_y:74,67+67"
-0.74,1.35,74,135,2,2,0,axis_grid,sat_certificate:0p74x1p35-n3-grid0p05.json
+0.74,1.35,74,135,2,2,0,axis_grid,wide_three_sheared_threshold
 0.74,1.36,74,136,3,3,0,three_square_sheared_l,"subadditive_y:74,2+134"
 0.74,1.37,74,137,3,3,0,three_square_sheared_l,"subadditive_y:74,3+134"
 0.74,1.38,74,138,3,3,0,three_square_sheared_l,"subadditive_y:74,4+134"
@@ -37707,7 +37707,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.75,1.30,75,130,2,2,0,axis_grid,"subadditive_y:75,64+66"
 0.75,1.31,75,131,2,2,0,axis_grid,"subadditive_y:75,65+66"
 0.75,1.32,75,132,2,2,0,axis_grid,"subadditive_y:75,66+66"
-0.75,1.33,75,133,2,2,0,axis_grid,sat_certificate:0p75x1p33-n3-grid0p05.json
+0.75,1.33,75,133,2,2,0,axis_grid,wide_three_sheared_threshold
 0.75,1.34,75,134,3,3,0,three_square_sheared_l,"subadditive_y:75,2+132"
 0.75,1.35,75,135,3,3,0,three_square_sheared_l,"subadditive_y:75,3+132"
 0.75,1.36,75,136,3,3,0,three_square_sheared_l,"subadditive_y:75,4+132"
@@ -38206,7 +38206,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.76,1.28,76,128,2,2,0,axis_grid,"subadditive_y:76,64+64"
 0.76,1.29,76,129,2,2,0,axis_grid,three_center_strip
 0.76,1.30,76,130,2,2,0,axis_grid,three_square_area_diagonal
-0.76,1.31,76,131,2,2,0,axis_grid,sat_certificate:0p76x1p31-n3-grid0p05.json
+0.76,1.31,76,131,2,2,0,axis_grid,wide_three_sheared_threshold
 0.76,1.32,76,132,3,3,0,certified_witness:small-0p76x1p32-n3-tight.cert.json,"subadditive_y:76,4+128"
 0.76,1.33,76,133,3,3,0,monotone_lower,"subadditive_y:76,5+128"
 0.76,1.34,76,134,3,3,0,witness_subset:campaign-20260521-random-gap-003-t015-3p82x4p91-n22-tight.cert.json,"subadditive_y:76,6+128"
@@ -38705,7 +38705,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.77,1.26,77,126,2,2,0,axis_grid,"subadditive_y:77,63+63"
 0.77,1.27,77,127,2,2,0,axis_grid,three_center_strip
 0.77,1.28,77,128,2,2,0,axis_grid,three_square_area_diagonal
-0.77,1.29,77,129,2,2,0,axis_grid,sat_certificate:0p77x1p29-n3-grid0p05.json
+0.77,1.29,77,129,2,2,0,axis_grid,wide_three_sheared_threshold
 0.77,1.30,77,130,3,3,0,three_square_sheared_l,"subadditive_y:77,4+126"
 0.77,1.31,77,131,3,3,0,three_square_sheared_l,"subadditive_y:77,5+126"
 0.77,1.32,77,132,3,3,0,monotone_lower,"subadditive_y:77,6+126"
@@ -39205,7 +39205,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.78,1.25,78,125,2,2,0,axis_grid,three_center_strip
 0.78,1.26,78,126,2,2,0,axis_grid,three_square_area_diagonal
 0.78,1.27,78,127,2,2,0,axis_grid,three_square_area_diagonal
-0.78,1.28,78,128,2,2,0,axis_grid,sat_certificate:0p78x1p28-n3-grid0p05.json
+0.78,1.28,78,128,2,2,0,axis_grid,wide_three_sheared_threshold
 0.78,1.29,78,129,3,3,0,three_square_sheared_l,"subadditive_y:78,5+124"
 0.78,1.30,78,130,3,3,0,three_square_sheared_l,"subadditive_y:78,6+124"
 0.78,1.31,78,131,3,3,0,three_square_sheared_l,"subadditive_y:78,7+124"
@@ -39704,7 +39704,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.79,1.23,79,123,2,2,0,axis_grid,three_square_area_diagonal
 0.79,1.24,79,124,2,2,0,axis_grid,three_square_area_diagonal
 0.79,1.25,79,125,2,2,0,axis_grid,three_square_area_diagonal
-0.79,1.26,79,126,2,2,0,axis_grid,sat_certificate:0p79x1p26-n3-grid0p05.json
+0.79,1.26,79,126,2,2,0,axis_grid,wide_three_sheared_threshold
 0.79,1.27,79,127,3,3,0,three_square_sheared_l,"subadditive_y:79,5+122"
 0.79,1.28,79,128,3,3,0,three_square_sheared_l,"subadditive_y:79,6+122"
 0.79,1.29,79,129,3,3,0,three_square_sheared_l,"subadditive_y:79,7+122"
@@ -42202,7 +42202,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.84,1.16,84,116,2,2,0,axis_grid,three_square_area_diagonal
 0.84,1.17,84,117,2,2,0,axis_grid,three_square_area_diagonal
 0.84,1.18,84,118,2,2,0,axis_grid,three_square_area_diagonal
-0.84,1.19,84,119,2,2,0,axis_grid,sat_certificate:0p84x1p19-n3-grid0p05.json
+0.84,1.19,84,119,2,2,0,axis_grid,wide_three_sheared_threshold
 0.84,1.20,84,120,3,3,0,three_square_sheared_l,"subadditive_y:84,12+108"
 0.84,1.21,84,121,3,3,0,witness_subset:3.95x4.86-n22-tight.cert.json,"subadditive_y:84,13+108"
 0.84,1.22,84,122,3,3,0,witness_subset:3.95x4.86-n22-tight.cert.json,"subadditive_y:84,14+108"
@@ -46736,7 +46736,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 0.93,1.41,93,141,3,3,0,"lattice_average:D=5,w=(1,2)",subadditive_y:35+*
 0.93,1.42,93,142,3,3,0,"lattice_average:D=2,w=(1,1)",subadditive_y:36+*
 0.93,1.43,93,143,3,3,0,"lattice_average:D=2,w=(1,1)",subadditive_y:36+*
-0.93,1.44,93,144,3,3,0,"lattice_average:D=2,w=(1,1)",sat_certificate:0p93x1p44-n4-grid0p03.json
+0.93,1.44,93,144,3,3,0,"lattice_average:D=2,w=(1,1)",wide_four_sheared_threshold
 0.93,1.45,93,145,4,4,0,four_square_sheared_grid,center_bound
 0.93,1.46,93,146,4,4,0,four_square_sheared_grid,center_bound
 0.93,1.47,93,147,4,4,0,four_square_sheared_grid,center_bound
@@ -59702,7 +59702,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.19,0.81,119,81,2,2,0,axis_grid,three_square_area_diagonal
 1.19,0.82,119,82,2,2,0,axis_grid,three_square_area_diagonal
 1.19,0.83,119,83,2,2,0,axis_grid,three_square_area_diagonal
-1.19,0.84,119,84,2,2,0,axis_grid,"symmetry:84,119"
+1.19,0.84,119,84,2,2,0,axis_grid,wide_three_sheared_threshold
 1.19,0.85,119,85,3,3,0,three_square_sheared_l,"subadditive_x:15+104,85"
 1.19,0.86,119,86,3,3,0,three_square_sheared_l,"subadditive_x:17+102,86"
 1.19,0.87,119,87,3,3,0,"symmetry:87,119","subadditive_x:19+100,87"
@@ -63204,7 +63204,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.26,0.76,126,76,2,2,0,axis_grid,"subadditive_x:62+64,76"
 1.26,0.77,126,77,2,2,0,axis_grid,"subadditive_x:63+63,77"
 1.26,0.78,126,78,2,2,0,axis_grid,three_square_area_diagonal
-1.26,0.79,126,79,2,2,0,axis_grid,"symmetry:79,126"
+1.26,0.79,126,79,2,2,0,axis_grid,wide_three_sheared_threshold
 1.26,0.80,126,80,3,3,0,three_square_sheared_l,"subadditive_x:8+118,80"
 1.26,0.81,126,81,3,3,0,three_square_sheared_l,"subadditive_x:10+116,81"
 1.26,0.82,126,82,3,3,0,three_square_sheared_l,"subadditive_x:12+114,82"
@@ -64205,7 +64205,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.28,0.75,128,75,2,2,0,axis_grid,"subadditive_x:62+66,75"
 1.28,0.76,128,76,2,2,0,axis_grid,"subadditive_x:64+64,76"
 1.28,0.77,128,77,2,2,0,axis_grid,three_square_area_diagonal
-1.28,0.78,128,78,2,2,0,axis_grid,"symmetry:78,128"
+1.28,0.78,128,78,2,2,0,axis_grid,wide_three_sheared_threshold
 1.28,0.79,128,79,3,3,0,three_square_sheared_l,"subadditive_x:6+122,79"
 1.28,0.80,128,80,3,3,0,three_square_sheared_l,"subadditive_x:10+118,80"
 1.28,0.81,128,81,3,3,0,three_square_sheared_l,"subadditive_x:12+116,81"
@@ -64705,7 +64705,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.29,0.74,129,74,2,2,0,axis_grid,"subadditive_x:62+67,74"
 1.29,0.75,129,75,2,2,0,axis_grid,"subadditive_x:63+66,75"
 1.29,0.76,129,76,2,2,0,axis_grid,three_center_strip
-1.29,0.77,129,77,2,2,0,axis_grid,"symmetry:77,129"
+1.29,0.77,129,77,2,2,0,axis_grid,wide_three_sheared_threshold
 1.29,0.78,129,78,3,3,0,three_square_sheared_l,"subadditive_x:5+124,78"
 1.29,0.79,129,79,3,3,0,three_square_sheared_l,"subadditive_x:7+122,79"
 1.29,0.80,129,80,3,3,0,three_square_sheared_l,"subadditive_x:11+118,80"
@@ -65706,7 +65706,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.31,0.73,131,73,2,2,0,axis_grid,"subadditive_x:63+68,73"
 1.31,0.74,131,74,2,2,0,axis_grid,"subadditive_x:64+67,74"
 1.31,0.75,131,75,2,2,0,axis_grid,"subadditive_x:65+66,75"
-1.31,0.76,131,76,2,2,0,axis_grid,"symmetry:76,131"
+1.31,0.76,131,76,2,2,0,axis_grid,wide_three_sheared_threshold
 1.31,0.77,131,77,3,3,0,three_square_sheared_l,"subadditive_x:5+126,77"
 1.31,0.78,131,78,3,3,0,three_square_sheared_l,"subadditive_x:7+124,78"
 1.31,0.79,131,79,3,3,0,three_square_sheared_l,"subadditive_x:9+122,79"
@@ -66707,7 +66707,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.33,0.72,133,72,2,2,0,axis_grid,"subadditive_x:64+69,72"
 1.33,0.73,133,73,2,2,0,axis_grid,"subadditive_x:65+68,73"
 1.33,0.74,133,74,2,2,0,axis_grid,"subadditive_x:66+67,74"
-1.33,0.75,133,75,2,2,0,axis_grid,"symmetry:75,133"
+1.33,0.75,133,75,2,2,0,axis_grid,wide_three_sheared_threshold
 1.33,0.76,133,76,3,3,0,monotone_lower,"subadditive_x:5+128,76"
 1.33,0.77,133,77,3,3,0,monotone_lower,"subadditive_x:7+126,77"
 1.33,0.78,133,78,3,3,0,monotone_lower,"subadditive_x:9+124,78"
@@ -67708,7 +67708,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.35,0.71,135,71,2,2,0,axis_grid,"subadditive_x:65+70,71"
 1.35,0.72,135,72,2,2,0,axis_grid,"subadditive_x:66+69,72"
 1.35,0.73,135,73,2,2,0,axis_grid,"subadditive_x:67+68,73"
-1.35,0.74,135,74,2,2,0,axis_grid,"symmetry:74,135"
+1.35,0.74,135,74,2,2,0,axis_grid,wide_three_sheared_threshold
 1.35,0.75,135,75,3,3,0,three_square_sheared_l,"subadditive_x:3+132,75"
 1.35,0.76,135,76,3,3,0,"symmetry:76,135","subadditive_x:7+128,76"
 1.35,0.77,135,77,3,3,0,monotone_lower,"subadditive_x:9+126,77"
@@ -72236,7 +72236,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.44,0.90,144,90,3,3,0,"lattice_average:D=2,w=(1,1)",subadditive_x:35+*
 1.44,0.91,144,91,3,3,0,"lattice_average:D=2,w=(1,1)",subadditive_x:36+*
 1.44,0.92,144,92,3,3,0,"lattice_average:D=2,w=(1,1)",subadditive_x:37+*
-1.44,0.93,144,93,3,3,0,"lattice_average:D=2,w=(1,1)","symmetry:93,144"
+1.44,0.93,144,93,3,3,0,"lattice_average:D=2,w=(1,1)",wide_four_sheared_threshold
 1.44,0.94,144,94,4,4,0,four_square_sheared_grid,center_bound
 1.44,0.95,144,95,4,4,0,four_square_sheared_grid,center_bound
 1.44,0.96,144,96,4,4,0,four_square_sheared_grid,center_bound
@@ -82395,7 +82395,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.64,2.29,164,229,6,7,1,axis_grid,monotone_upper
 1.64,2.30,164,230,6,7,1,axis_grid,monotone_upper
 1.64,2.31,164,231,6,7,1,axis_grid,monotone_upper
-1.64,2.32,164,232,6,7,1,axis_grid,sat_certificate:1p64x2p32-n8-grid0p10.json
+1.64,2.32,164,232,6,7,1,axis_grid,local_obstruction_cell_cover:g0.1:area:squeeze:direct-box:direct-rotbox3-3_2
 1.64,2.33,164,233,6,8,2,axis_grid,center_bound
 1.64,2.34,164,234,6,8,2,axis_grid,center_bound
 1.64,2.35,164,235,6,8,2,axis_grid,center_bound
@@ -86030,7 +86030,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.71,3.57,171,357,10,11,1,monotone_lower,monotone_upper
 1.71,3.58,171,358,10,11,1,monotone_lower,monotone_upper
 1.71,3.59,171,359,10,11,1,monotone_lower,monotone_upper
-1.71,3.60,171,360,10,11,1,monotone_lower,sat_certificate:1p71x3p60-n12-grid0p10-rotated.json
+1.71,3.60,171,360,10,11,1,monotone_lower,row_transfer_cell_cover:g0.1:area:squeeze:chain3
 1.71,3.61,171,361,10,12,2,monotone_lower,center_bound
 1.71,3.62,171,362,10,12,2,monotone_lower,center_bound
 1.71,3.63,171,363,10,12,2,monotone_lower,center_bound
@@ -91865,7 +91865,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.83,1.80,183,180,6,6,0,monotone_lower,monotone_upper
 1.83,1.81,183,181,6,6,0,witness_subset:campaign-20260522-011138-t024-4p79x4p69-n26-width-s7.cert.json,monotone_upper
 1.83,1.82,183,182,6,6,0,witness_subset:campaign-20260522-011138-t024-4p79x4p69-n26-maxside-s23.cert.json,monotone_upper
-1.83,1.83,183,183,6,6,0,monotone_lower,sat_certificate:1p83x1p83-n7-grid0p10.json
+1.83,1.83,183,183,6,6,0,monotone_lower,local_obstruction_cell_cover:g0.1:area:squeeze
 1.83,1.84,183,184,6,7,1,monotone_lower,subadditive_x:76+*
 1.83,1.85,183,185,6,7,1,monotone_lower,subadditive_x:77+*
 1.83,1.86,183,186,6,7,1,monotone_lower,subadditive_x:77+*
@@ -95369,7 +95369,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.90,1.77,190,177,6,6,0,monotone_lower,monotone_upper
 1.90,1.78,190,178,6,6,0,monotone_lower,monotone_upper
 1.90,1.79,190,179,6,6,0,monotone_lower,monotone_upper
-1.90,1.80,190,180,6,6,0,monotone_lower,sat_certificate:1p90x1p80-n7-grid0p10.json
+1.90,1.80,190,180,6,6,0,monotone_lower,local_obstruction_cell_cover:g0.1:area:squeeze:direct-box:center-interval8x50000
 1.90,1.81,190,181,6,7,1,monotone_lower,"symmetry:181,190"
 1.90,1.82,190,182,6,7,1,monotone_lower,"symmetry:182,190"
 1.90,1.83,190,183,6,7,1,monotone_lower,monotone_upper
@@ -95386,7 +95386,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.90,1.94,190,194,6,7,1,monotone_lower,monotone_upper
 1.90,1.95,190,195,6,7,1,monotone_lower,monotone_upper
 1.90,1.96,190,196,6,7,1,monotone_lower,monotone_upper
-1.90,1.97,190,197,6,7,1,monotone_lower,sat_certificate:1p90x1p97-n8-grid0p05.json
+1.90,1.97,190,197,6,7,1,monotone_lower,local_obstruction_cell_cover:g0.1:left-right-bottom-top:area:squeeze:direct-box:center-interval8x50000c4
 1.90,1.98,190,198,6,8,2,monotone_lower,center_bound
 1.90,1.99,190,199,6,8,2,monotone_lower,center_bound
 1.90,2.00,190,200,6,8,2,axis_grid,center_bound
@@ -95854,7 +95854,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.91,1.61,191,161,6,6,0,monotone_lower,cell_cover:10x10
 1.91,1.62,191,162,6,6,0,monotone_lower,monotone_upper
 1.91,1.63,191,163,6,6,0,monotone_lower,monotone_upper
-1.91,1.64,191,164,6,6,0,monotone_lower,sat_certificate:1p91x1p64-n7-grid0p05.json
+1.91,1.64,191,164,6,6,0,monotone_lower,edge_demand_cell_cover:g0.05:left-bottom-top
 1.91,1.65,191,165,6,6,0,six_square_sheared_grid,monotone_upper
 1.91,1.66,191,166,6,6,0,six_square_sheared_grid,monotone_upper
 1.91,1.67,191,167,6,6,0,six_square_sheared_grid,monotone_upper
@@ -96366,7 +96366,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.92,1.72,192,172,6,6,0,monotone_lower,monotone_upper
 1.92,1.73,192,173,6,6,0,monotone_lower,monotone_upper
 1.92,1.74,192,174,6,6,0,monotone_lower,monotone_upper
-1.92,1.75,192,175,6,6,0,monotone_lower,sat_certificate:1p92x1p75-n7-grid0p10.json
+1.92,1.75,192,175,6,6,0,monotone_lower,local_obstruction_cell_cover:g0.1:area:squeeze
 1.92,1.76,192,176,6,7,1,monotone_lower,"symmetry:176,192"
 1.92,1.77,192,177,6,7,1,"symmetry:177,192","symmetry:177,192"
 1.92,1.78,192,178,6,7,1,monotone_lower,"symmetry:178,192"
@@ -97864,7 +97864,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.95,1.67,195,167,6,6,0,six_square_sheared_grid,monotone_upper
 1.95,1.68,195,168,6,6,0,monotone_lower,monotone_upper
 1.95,1.69,195,169,6,6,0,monotone_lower,monotone_upper
-1.95,1.70,195,170,6,6,0,monotone_lower,sat_certificate:1p95x1p70-n7-grid0p10.json
+1.95,1.70,195,170,6,6,0,monotone_lower,local_obstruction_cell_cover:g0.1:left:area:squeeze
 1.95,1.71,195,171,6,7,1,monotone_lower,center_bound
 1.95,1.72,195,172,6,7,1,monotone_lower,"symmetry:172,195"
 1.95,1.73,195,173,6,7,1,monotone_lower,"symmetry:173,195"
@@ -98391,7 +98391,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.96,1.93,196,193,6,7,1,monotone_lower,monotone_upper
 1.96,1.94,196,194,6,7,1,monotone_lower,monotone_upper
 1.96,1.95,196,195,6,7,1,monotone_lower,monotone_upper
-1.96,1.96,196,196,6,7,1,monotone_lower,sat_certificate:1p96x1p96-n8-grid0p10.json
+1.96,1.96,196,196,6,7,1,monotone_lower,local_obstruction_cell_cover:g0.1:area:squeeze:direct-box:center-interval8x50000c4
 1.96,1.97,196,197,6,8,2,monotone_lower,center_bound
 1.96,1.98,196,198,6,8,2,monotone_lower,center_bound
 1.96,1.99,196,199,6,8,2,monotone_lower,center_bound
@@ -98812,7 +98812,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.97,1.13,197,113,5,5,0,monotone_lower,monotone_upper
 1.97,1.14,197,114,5,5,0,monotone_lower,monotone_upper
 1.97,1.15,197,115,5,5,0,monotone_lower,monotone_upper
-1.97,1.16,197,116,5,5,0,certified_witness:1p97x1p16-n5-sat-scipy.cert.json,sat_certificate:1p97x1p16-n6-grid0p10.json
+1.97,1.16,197,116,5,5,0,certified_witness:1p97x1p16-n5-sat-scipy.cert.json,local_obstruction_cell_cover:g0.1:left-right-bottom-top:area:squeeze:direct-box
 1.97,1.17,197,117,5,6,1,five_square_corner_center,center_bound
 1.97,1.18,197,118,5,6,1,five_square_corner_center,center_bound
 1.97,1.19,197,119,5,6,1,five_square_corner_center,center_bound
@@ -98907,7 +98907,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.97,2.08,197,208,7,8,1,witness_subset:3.95x4.86-n22-tight.cert.json,monotone_upper
 1.97,2.09,197,209,7,8,1,witness_subset:3.95x4.86-n22-tight.cert.json,monotone_upper
 1.97,2.10,197,210,7,8,1,witness_subset:3.95x4.86-n22-tight.cert.json,monotone_upper
-1.97,2.11,197,211,7,8,1,monotone_lower,sat_certificate:1p97x2p11-n9-grid0p10.json
+1.97,2.11,197,211,7,8,1,monotone_lower,local_obstruction_cell_cover:g0.2:left-right-bottom:area:squeeze:chain:direct-box:center-interval8x50000c4
 1.97,2.12,197,212,7,9,2,monotone_lower,center_bound
 1.97,2.13,197,213,7,9,2,monotone_lower,center_bound
 1.97,2.14,197,214,7,9,2,monotone_lower,center_bound
@@ -99311,7 +99311,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.98,1.11,198,111,5,5,0,"layered_sheared_ends:m=3,e0=1,e1=1,rows=3,D=410,w=(17,11),s=-3",monotone_upper
 1.98,1.12,198,112,5,5,0,monotone_lower,monotone_upper
 1.98,1.13,198,113,5,5,0,monotone_lower,monotone_upper
-1.98,1.14,198,114,5,5,0,monotone_lower,sat_certificate:1p98x1p14-n6-grid0p10.json
+1.98,1.14,198,114,5,5,0,monotone_lower,local_obstruction_cell_cover:g0.1:left-right-bottom:area:squeeze:direct-box
 1.98,1.15,198,115,5,6,1,certified_witness:1p98x1p15-n5-sat-seed.cert.json,center_bound
 1.98,1.16,198,116,5,6,1,five_square_corner_center,center_bound
 1.98,1.17,198,117,5,6,1,five_square_corner_center,center_bound
@@ -99708,7 +99708,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.99,0.07,199,7,2,2,0,axis_grid,three_center_strip
 1.99,0.08,199,8,2,2,0,axis_grid,three_center_strip
 1.99,0.09,199,9,2,2,0,axis_grid,three_center_strip
-1.99,0.10,199,10,2,2,0,axis_grid,"symmetry:10,199"
+1.99,0.10,199,10,2,2,0,axis_grid,small_area_chord_three
 1.99,0.11,199,11,2,2,0,axis_grid,middle_line_chord_strip
 1.99,0.12,199,12,2,2,0,axis_grid,middle_line_chord_strip
 1.99,0.13,199,13,2,2,0,axis_grid,middle_line_chord_strip
@@ -99807,7 +99807,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.99,1.06,199,106,4,5,1,axis_grid,monotone_upper
 1.99,1.07,199,107,4,5,1,axis_grid,monotone_upper
 1.99,1.08,199,108,4,5,1,axis_grid,monotone_upper
-1.99,1.09,199,109,4,5,1,axis_grid,sat_certificate:1p99x1p09-n6-grid0p05.json
+1.99,1.09,199,109,4,5,1,axis_grid,local_obstruction_cell_cover:g0.05:left-right:area:squeeze:direct-box
 1.99,1.10,199,110,5,6,1,"symmetry:110,199",center_bound
 1.99,1.11,199,111,5,6,1,monotone_lower,center_bound
 1.99,1.12,199,112,5,6,1,monotone_lower,center_bound
@@ -100388,7 +100388,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.00,1.86,200,186,6,7,1,axis_grid,monotone_upper
 2.00,1.87,200,187,6,7,1,axis_grid,monotone_upper
 2.00,1.88,200,188,6,7,1,axis_grid,monotone_upper
-2.00,1.89,200,189,6,7,1,axis_grid,sat_certificate:2p00x1p89-n8-grid0p10.json
+2.00,1.89,200,189,6,7,1,axis_grid,local_obstruction_cell_cover:g0.1:area:squeeze
 2.00,1.90,200,190,6,8,2,axis_grid,center_bound
 2.00,1.91,200,191,6,8,2,axis_grid,center_bound
 2.00,1.92,200,192,6,8,2,axis_grid,center_bound
@@ -112415,7 +112415,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.24,1.89,224,189,7,8,1,monotone_lower,monotone_upper
 2.24,1.90,224,190,7,8,1,monotone_lower,monotone_upper
 2.24,1.91,224,191,7,8,1,monotone_lower,monotone_upper
-2.24,1.92,224,192,7,8,1,monotone_lower,sat_certificate:2p24x1p92-n9-grid0p10.json
+2.24,1.92,224,192,7,8,1,monotone_lower,local_obstruction_cell_cover:g0.2:left-bottom:area:squeeze:chain:direct-box:center-interval8x50000c4
 2.24,1.93,224,193,7,9,2,monotone_lower,center_bound
 2.24,1.94,224,194,7,9,2,monotone_lower,center_bound
 2.24,1.95,224,195,7,9,2,monotone_lower,center_bound
@@ -113291,7 +113291,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.26,0.63,226,63,3,3,0,axis_grid,"subadditive_x:72+154,63"
 2.26,0.64,226,64,3,3,0,axis_grid,"subadditive_x:74+152,64"
 2.26,0.65,226,65,3,3,0,axis_grid,subadditive_x:75+*
-2.26,0.66,226,66,3,3,0,axis_grid,"symmetry:66,226"
+2.26,0.66,226,66,3,3,0,axis_grid,four_strip_interval:66x226
 2.26,0.67,226,67,4,4,0,four_square_sheared_grid,"subadditive_x:4+222,67"
 2.26,0.68,226,68,4,4,0,four_square_sheared_grid,"subadditive_x:7+219,68"
 2.26,0.69,226,69,4,4,0,monotone_lower,"subadditive_x:10+216,69"
@@ -114793,7 +114793,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.29,0.62,229,62,3,3,0,axis_grid,"subadditive_x:73+156,62"
 2.29,0.63,229,63,3,3,0,axis_grid,"subadditive_x:75+154,63"
 2.29,0.64,229,64,3,3,0,axis_grid,subadditive_x:76+*
-2.29,0.65,229,65,3,3,0,axis_grid,"symmetry:65,229"
+2.29,0.65,229,65,3,3,0,axis_grid,four_strip_interval:65x229
 2.29,0.66,229,66,4,4,0,four_square_sheared_grid,"subadditive_x:4+225,66"
 2.29,0.67,229,67,4,4,0,four_square_sheared_grid,"subadditive_x:7+222,67"
 2.29,0.68,229,68,4,4,0,four_square_sheared_grid,"subadditive_x:10+219,68"
@@ -116295,7 +116295,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.32,0.61,232,61,3,3,0,axis_grid,"subadditive_x:74+158,61"
 2.32,0.62,232,62,3,3,0,axis_grid,"subadditive_x:76+156,62"
 2.32,0.63,232,63,3,3,0,axis_grid,subadditive_x:77+*
-2.32,0.64,232,64,3,3,0,axis_grid,"symmetry:64,232"
+2.32,0.64,232,64,3,3,0,axis_grid,four_strip_interval:64x232
 2.32,0.65,232,65,4,4,0,four_square_sheared_grid,"subadditive_x:7+225,65"
 2.32,0.66,232,66,4,4,0,four_square_sheared_grid,"subadditive_x:7+225,66"
 2.32,0.67,232,67,4,4,0,four_square_sheared_grid,"subadditive_x:10+222,67"
@@ -117797,7 +117797,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.35,0.60,235,60,3,3,0,axis_grid,"subadditive_x:77+158,60"
 2.35,0.61,235,61,3,3,0,axis_grid,"subadditive_x:77+158,61"
 2.35,0.62,235,62,3,3,0,axis_grid,ordered_center_strip
-2.35,0.63,235,63,3,3,0,axis_grid,"symmetry:63,235"
+2.35,0.63,235,63,3,3,0,axis_grid,four_strip_interval:63x235
 2.35,0.64,235,64,4,4,0,four_square_sheared_grid,"subadditive_x:7+228,64"
 2.35,0.65,235,65,4,4,0,four_square_sheared_grid,"subadditive_x:10+225,65"
 2.35,0.66,235,66,4,4,0,four_square_sheared_grid,"subadditive_x:10+225,66"
@@ -121802,7 +121802,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.43,0.57,243,57,3,3,0,axis_grid,"subadditive_x:79+164,57"
 2.43,0.58,243,58,3,3,0,axis_grid,"subadditive_x:81+162,58"
 2.43,0.59,243,59,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.43,0.60,243,60,3,3,0,axis_grid,"symmetry:60,243"
+2.43,0.60,243,60,3,3,0,axis_grid,four_strip_interval:60x243
 2.43,0.61,243,61,4,4,0,alternating_45_chain,"subadditive_x:6+237,61"
 2.43,0.62,243,62,4,4,0,four_square_sheared_grid,"subadditive_x:9+234,62"
 2.43,0.63,243,63,4,4,0,four_square_sheared_grid,"subadditive_x:12+231,63"
@@ -123304,7 +123304,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.46,0.56,246,56,3,3,0,axis_grid,"subadditive_x:82+164,56"
 2.46,0.57,246,57,3,3,0,axis_grid,"subadditive_x:82+164,57"
 2.46,0.58,246,58,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.46,0.59,246,59,3,3,0,axis_grid,"symmetry:59,246"
+2.46,0.59,246,59,3,3,0,axis_grid,four_strip_interval:59x246
 2.46,0.60,246,60,4,4,0,alternating_45_chain,"subadditive_x:9+237,60"
 2.46,0.61,246,61,4,4,0,four_square_sheared_grid,"subadditive_x:9+237,61"
 2.46,0.62,246,62,4,4,0,four_square_sheared_grid,"subadditive_x:12+234,62"
@@ -123944,7 +123944,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.47,1.95,247,195,8,9,1,monotone_lower,monotone_upper
 2.47,1.96,247,196,9,9,0,sheared_grid:3x3,monotone_upper
 2.47,1.97,247,197,9,9,0,sheared_grid:3x3,monotone_upper
-2.47,1.98,247,198,9,9,0,sheared_grid:3x3,sat_certificate:2p47x1p98-n10-grid0p10.json
+2.47,1.98,247,198,9,9,0,sheared_grid:3x3,local_obstruction_cell_cover:g0.2:bottom-top:area:squeeze:chain:direct-box:center-interval8x50000c4
 2.47,1.99,247,199,9,10,1,sheared_grid:3x3,center_bound
 2.47,2.00,247,200,9,10,1,axis_grid,center_bound
 2.47,2.01,247,201,9,10,1,axis_grid,center_bound
@@ -124806,7 +124806,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.49,0.55,249,55,3,3,0,axis_grid,"subadditive_x:83+166,55"
 2.49,0.56,249,56,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.49,0.57,249,57,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.49,0.58,249,58,3,3,0,axis_grid,"symmetry:58,249"
+2.49,0.58,249,58,3,3,0,axis_grid,four_strip_interval:58x249
 2.49,0.59,249,59,4,4,0,alternating_45_chain,"subadditive_x:9+240,59"
 2.49,0.60,249,60,4,4,0,four_square_sheared_grid,"subadditive_x:12+237,60"
 2.49,0.61,249,61,4,4,0,four_square_sheared_grid,"subadditive_x:12+237,61"
@@ -126308,7 +126308,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.52,0.54,252,54,3,3,0,axis_grid,"subadditive_x:84+168,54"
 2.52,0.55,252,55,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.52,0.56,252,56,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.52,0.57,252,57,3,3,0,axis_grid,"symmetry:57,252"
+2.52,0.57,252,57,3,3,0,axis_grid,four_strip_interval:57x252
 2.52,0.58,252,58,4,4,0,alternating_45_chain,"subadditive_x:9+243,58"
 2.52,0.59,252,59,4,4,0,four_square_sheared_grid,"subadditive_x:12+240,59"
 2.52,0.60,252,60,4,4,0,four_square_sheared_grid,"subadditive_x:15+237,60"
@@ -127309,7 +127309,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.54,0.53,254,53,3,3,0,axis_grid,ordered_center_strip
 2.54,0.54,254,54,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.54,0.55,254,55,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.54,0.56,254,56,3,3,0,axis_grid,"symmetry:56,254"
+2.54,0.56,254,56,3,3,0,axis_grid,four_strip_interval:56x255
 2.54,0.57,254,57,4,4,0,alternating_45_chain,"subadditive_x:8+246,57"
 2.54,0.58,254,58,4,4,0,four_square_sheared_grid,"subadditive_x:11+243,58"
 2.54,0.59,254,59,4,4,0,four_square_sheared_grid,"subadditive_x:14+240,59"
@@ -127810,7 +127810,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.55,0.53,255,53,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.55,0.54,255,54,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.55,0.55,255,55,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.55,0.56,255,56,3,3,0,axis_grid,"symmetry:56,255"
+2.55,0.56,255,56,3,3,0,axis_grid,four_strip_interval:56x255
 2.55,0.57,255,57,4,4,0,alternating_45_chain,"subadditive_x:9+246,57"
 2.55,0.58,255,58,4,4,0,four_square_sheared_grid,"subadditive_x:12+243,58"
 2.55,0.59,255,59,4,4,0,four_square_sheared_grid,"subadditive_x:15+240,59"
@@ -128811,7 +128811,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.57,0.52,257,52,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.57,0.53,257,53,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.57,0.54,257,54,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.57,0.55,257,55,3,3,0,axis_grid,"symmetry:55,257"
+2.57,0.55,257,55,3,3,0,axis_grid,four_strip_interval:55x258
 2.57,0.56,257,56,4,4,0,alternating_45_chain,"subadditive_x:11+246,56"
 2.57,0.57,257,57,4,4,0,"symmetry:57,257","subadditive_x:11+246,57"
 2.57,0.58,257,58,4,4,0,four_square_sheared_grid,"subadditive_x:14+243,58"
@@ -129312,7 +129312,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.58,0.52,258,52,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.58,0.53,258,53,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.58,0.54,258,54,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.58,0.55,258,55,3,3,0,axis_grid,"symmetry:55,258"
+2.58,0.55,258,55,3,3,0,axis_grid,four_strip_interval:55x258
 2.58,0.56,258,56,4,4,0,alternating_45_chain,"subadditive_x:12+246,56"
 2.58,0.57,258,57,4,4,0,four_square_sheared_grid,"subadditive_x:12+246,57"
 2.58,0.58,258,58,4,4,0,four_square_sheared_grid,"subadditive_x:15+243,58"
@@ -130313,7 +130313,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.60,0.51,260,51,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.60,0.52,260,52,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.60,0.53,260,53,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.60,0.54,260,54,3,3,0,axis_grid,"symmetry:54,260"
+2.60,0.54,260,54,3,3,0,axis_grid,four_strip_interval:54x261
 2.60,0.55,260,55,4,4,0,alternating_45_chain,"subadditive_x:11+249,55"
 2.60,0.56,260,56,4,4,0,alternating_45_chain,"subadditive_x:14+246,56"
 2.60,0.57,260,57,4,4,0,four_square_sheared_grid,"subadditive_x:14+246,57"
@@ -130814,7 +130814,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.61,0.51,261,51,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.61,0.52,261,52,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.61,0.53,261,53,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.61,0.54,261,54,3,3,0,axis_grid,"symmetry:54,261"
+2.61,0.54,261,54,3,3,0,axis_grid,four_strip_interval:54x261
 2.61,0.55,261,55,4,4,0,alternating_45_chain,"subadditive_x:12+249,55"
 2.61,0.56,261,56,4,4,0,alternating_45_chain,"subadditive_x:15+246,56"
 2.61,0.57,261,57,4,4,0,four_square_sheared_grid,"subadditive_x:15+246,57"
@@ -131314,7 +131314,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.62,0.50,262,50,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.62,0.51,262,51,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.62,0.52,262,52,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.62,0.53,262,53,3,3,0,axis_grid,"symmetry:53,262"
+2.62,0.53,262,53,3,3,0,axis_grid,four_strip_interval:53x264
 2.62,0.54,262,54,4,4,0,"axis_zigzag:gaps=3,w=(20,21,29)","subadditive_x:10+252,54"
 2.62,0.55,262,55,4,4,0,alternating_45_chain,"subadditive_x:13+249,55"
 2.62,0.56,262,56,4,4,0,four_square_sheared_grid,"subadditive_x:16+246,56"
@@ -131815,7 +131815,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.63,0.50,263,50,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.63,0.51,263,51,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.63,0.52,263,52,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.63,0.53,263,53,3,3,0,axis_grid,"symmetry:53,263"
+2.63,0.53,263,53,3,3,0,axis_grid,four_strip_interval:53x264
 2.63,0.54,263,54,4,4,0,alternating_45_chain,"subadditive_x:11+252,54"
 2.63,0.55,263,55,4,4,0,alternating_45_chain,"subadditive_x:14+249,55"
 2.63,0.56,263,56,4,4,0,four_square_sheared_grid,"subadditive_x:17+246,56"
@@ -132316,7 +132316,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.64,0.50,264,50,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.64,0.51,264,51,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.64,0.52,264,52,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.64,0.53,264,53,3,3,0,axis_grid,"symmetry:53,264"
+2.64,0.53,264,53,3,3,0,axis_grid,four_strip_interval:53x264
 2.64,0.54,264,54,4,4,0,alternating_45_chain,"subadditive_x:12+252,54"
 2.64,0.55,264,55,4,4,0,alternating_45_chain,"subadditive_x:15+249,55"
 2.64,0.56,264,56,4,4,0,four_square_sheared_grid,"subadditive_x:18+246,56"
@@ -132816,7 +132816,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.65,0.49,265,49,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.65,0.50,265,50,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.65,0.51,265,51,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.65,0.52,265,52,3,3,0,axis_grid,"symmetry:52,265"
+2.65,0.52,265,52,3,3,0,axis_grid,four_strip_interval:52x267
 2.65,0.53,265,53,4,4,0,"axis_zigzag:gaps=3,w=(20,21,29)","subadditive_x:13+252,53"
 2.65,0.54,265,54,4,4,0,alternating_45_chain,"subadditive_x:13+252,54"
 2.65,0.55,265,55,4,4,0,alternating_45_chain,"subadditive_x:16+249,55"
@@ -133317,7 +133317,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.66,0.49,266,49,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.66,0.50,266,50,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.66,0.51,266,51,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.66,0.52,266,52,3,3,0,axis_grid,"symmetry:52,266"
+2.66,0.52,266,52,3,3,0,axis_grid,four_strip_interval:52x267
 2.66,0.53,266,53,4,4,0,alternating_45_chain,"subadditive_x:14+252,53"
 2.66,0.54,266,54,4,4,0,alternating_45_chain,"subadditive_x:14+252,54"
 2.66,0.55,266,55,4,4,0,four_square_sheared_grid,"subadditive_x:17+249,55"
@@ -133817,8 +133817,8 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.67,0.48,267,48,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.67,0.49,267,49,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.67,0.50,267,50,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.67,0.51,267,51,3,3,0,axis_grid,"symmetry:51,267"
-2.67,0.52,267,52,3,3,0,axis_grid,"symmetry:52,267"
+2.67,0.51,267,51,3,3,0,axis_grid,four_strip_interval:51x270
+2.67,0.52,267,52,3,3,0,axis_grid,four_strip_interval:52x267
 2.67,0.53,267,53,4,4,0,alternating_45_chain,"subadditive_x:15+252,53"
 2.67,0.54,267,54,4,4,0,alternating_45_chain,"subadditive_x:15+252,54"
 2.67,0.55,267,55,4,4,0,four_square_sheared_grid,"subadditive_x:18+249,55"
@@ -134318,7 +134318,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 2.68,0.48,268,48,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.68,0.49,268,49,3,3,0,axis_grid,middle_line_offset_chord_strip
 2.68,0.50,268,50,3,3,0,axis_grid,middle_line_offset_chord_strip
-2.68,0.51,268,51,3,3,0,axis_grid,"symmetry:51,268"
+2.68,0.51,268,51,3,3,0,axis_grid,four_strip_interval:51x270
 2.68,0.52,268,52,4,4,0,"axis_zigzag:gaps=3,w=(20,21,29)","subadditive_x:13+255,52"
 2.68,0.53,268,53,4,4,0,alternating_45_chain,"subadditive_x:16+252,53"
 2.68,0.54,268,54,4,4,0,alternating_45_chain,"subadditive_x:16+252,54"

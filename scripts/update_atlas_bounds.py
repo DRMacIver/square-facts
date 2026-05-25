@@ -49,6 +49,53 @@ from bounds_atlas import (
 )
 
 
+def upper_source_is_sat_derived(
+    source: str,
+    existing: dict[tuple[int, int], AtlasRow],
+    *,
+    seen: set[tuple[int, int]] | None = None,
+) -> bool:
+    if source.startswith("sat_certificate:"):
+        return True
+    if not source.startswith("symmetry:"):
+        return False
+    try:
+        i_text, j_text = source.split(":", 1)[1].split(",", 1)
+        key = (int(i_text), int(j_text))
+    except ValueError:
+        return False
+    if seen is None:
+        seen = set()
+    if key in seen:
+        return False
+    referenced = existing.get(key)
+    if referenced is None:
+        return False
+    seen.add(key)
+    return upper_source_is_sat_derived(
+        referenced.upper_source,
+        existing,
+        seen=seen,
+    )
+
+
+def prefer_direct_upper_source_over_sat(
+    row: AtlasRow,
+    candidate: AtlasRow,
+    existing: dict[tuple[int, int], AtlasRow],
+) -> bool:
+    if candidate.upper != row.upper:
+        return False
+    if candidate.upper_source == row.upper_source:
+        return False
+    if candidate.upper_source.startswith("sat_certificate:"):
+        return False
+    if not upper_source_is_sat_derived(row.upper_source, existing):
+        return False
+    row.upper_source = candidate.upper_source
+    return True
+
+
 def parser() -> argparse.ArgumentParser:
     argument_parser = argparse.ArgumentParser(
         description="Update atlas CSVs with explicit non-propagation bounds."
@@ -61,6 +108,13 @@ def parser() -> argparse.ArgumentParser:
     )
     argument_parser.add_argument("--scale", type=int, default=100)
     argument_parser.add_argument("--max-index", type=int, default=500)
+    argument_parser.add_argument(
+        "--only-n-cell",
+        help=(
+            "only update one N atlas cell, formatted as i,j atlas indices; "
+            "useful for checking a single expensive bound-family certificate"
+        ),
+    )
     argument_parser.add_argument("--d-max", type=int, default=500)
     argument_parser.add_argument("--exact-d-max", type=int, default=500)
     argument_parser.add_argument(
@@ -151,6 +205,18 @@ def parser() -> argparse.ArgumentParser:
     return argument_parser
 
 
+def parse_only_n_cell(text: str | None) -> tuple[int, int] | None:
+    if text is None:
+        return None
+    parts = text.split(",")
+    if len(parts) != 2:
+        raise SystemExit("--only-n-cell must be formatted as i,j")
+    try:
+        return int(parts[0]), int(parts[1])
+    except ValueError as error:
+        raise SystemExit("--only-n-cell must contain integer atlas indices") from error
+
+
 def make_config(args: argparse.Namespace) -> BoundSourceConfig:
     return BoundSourceConfig(
         scale=args.scale,
@@ -199,6 +265,7 @@ def seeded_s_row(existing: AtlasRow | None, i: int, j: int, scale: int) -> Atlas
 
 def main() -> None:
     args = parser().parse_args()
+    only_n_cell = parse_only_n_cell(args.only_n_cell)
     if not (
         args.direct_lowers
         or args.direct_bounds
@@ -225,7 +292,7 @@ def main() -> None:
 
     lower_family = None
     lower_family_source = None
-    if args.bound_families:
+    if args.bound_families and only_n_cell is None:
         reps = sum_of_two_squares(config.d_max)
         lower_family, lower_family_source = build_lower_tables(config, reps)
 
@@ -276,37 +343,58 @@ def main() -> None:
     n_rows: list[AtlasRow] = []
     s_rows: list[AtlasRow] = []
     n_lower_updates = n_upper_updates = 0
+    n_upper_source_updates = 0
     s_lower_updates = s_upper_updates = 0
 
     for i in range(config.max_index + 1):
         for j in range(config.max_index + 1):
             key = (i, j)
+            apply_n_updates = only_n_cell is None or key == only_n_cell
+            apply_s_updates = only_n_cell is None
             row = seeded_n_row(n_existing.get(key), i, j, config.scale)
-            if args.bound_families:
-                assert lower_family is not None
-                assert lower_family_source is not None
+            if args.bound_families and apply_n_updates:
                 upper, upper_source = upper_bound(
                     i, j, config.scale, include_cell_cover=True
                 )
+                if only_n_cell is None:
+                    assert lower_family is not None
+                    assert lower_family_source is not None
+                    lower = lower_family[i][j]
+                    lower_source = lower_family_source[i][j]
+                else:
+                    lower = row.lower
+                    lower_source = row.lower_source
                 candidate = AtlasRow(
                     a_index=i,
                     b_index=j,
-                    lower=lower_family[i][j],
+                    lower=lower,
                     upper=upper,
-                    lower_source=lower_family_source[i][j],
+                    lower_source=lower_source,
                     upper_source=upper_source,
                 )
                 row, lower_updated, upper_updated = merge_row(row, candidate)
                 n_lower_updates += int(lower_updated)
                 n_upper_updates += int(upper_updated)
-            elif args.direct_bounds:
+                if not upper_updated and prefer_direct_upper_source_over_sat(
+                    row,
+                    candidate,
+                    n_existing,
+                ):
+                    n_upper_source_updates += 1
+            elif args.direct_bounds and apply_n_updates:
                 lower, lower_source = initial_lower_bound(i, j, config.scale)
                 upper, upper_source = upper_bound(i, j, config.scale)
                 candidate = AtlasRow(i, j, lower, upper, lower_source, upper_source)
                 row, lower_updated, upper_updated = merge_row(row, candidate)
                 n_lower_updates += int(lower_updated)
                 n_upper_updates += int(upper_updated)
-            elif args.direct_lowers:
+                if not upper_updated and prefer_direct_upper_source_over_sat(
+                    row,
+                    candidate,
+                    n_existing,
+                ):
+                    n_upper_source_updates += 1
+            elif args.direct_lowers and apply_n_updates:
                 lower, lower_source = initial_lower_bound(i, j, config.scale)
                 candidate = AtlasRow(
                     i, j, lower, row.upper, lower_source, row.upper_source
@@ -314,44 +402,45 @@ def main() -> None:
                 row, lower_updated, _ = merge_row(row, candidate)
                 n_lower_updates += int(lower_updated)
 
-            for source_lower in (
-                certified_lowers,
-                rotated_witness_lowers,
-                n_boundary_lowers,
-                n_boundary_stack_lowers,
-                n_separated_sum_lowers,
-                n_layered_row_lowers,
-                n_axis_zigzag_lowers,
-                n_quadratic_axis_zigzag_lowers,
-            ):
-                certified = source_lower.get(key)
-                if certified is None:
-                    continue
-                candidate = AtlasRow(
-                    i, j, certified[0], row.upper, certified[1], row.upper_source
-                )
-                row, lower_updated, _ = merge_row(row, candidate)
-                n_lower_updates += int(lower_updated)
-            for source_upper in (sat_uppers, shifted_s_threshold_n_uppers):
-                sat_upper = source_upper.get(key)
-                if sat_upper is None:
-                    continue
-                candidate = AtlasRow(
-                    i, j, row.lower, sat_upper[0], row.lower_source, sat_upper[1]
-                )
-                row, _, upper_updated = merge_row(row, candidate)
-                n_upper_updates += int(upper_updated)
+            if apply_n_updates:
+                for source_lower in (
+                    certified_lowers,
+                    rotated_witness_lowers,
+                    n_boundary_lowers,
+                    n_boundary_stack_lowers,
+                    n_separated_sum_lowers,
+                    n_layered_row_lowers,
+                    n_axis_zigzag_lowers,
+                    n_quadratic_axis_zigzag_lowers,
+                ):
+                    certified = source_lower.get(key)
+                    if certified is None:
+                        continue
+                    candidate = AtlasRow(
+                        i, j, certified[0], row.upper, certified[1], row.upper_source
+                    )
+                    row, lower_updated, _ = merge_row(row, candidate)
+                    n_lower_updates += int(lower_updated)
+                for source_upper in (sat_uppers, shifted_s_threshold_n_uppers):
+                    sat_upper = source_upper.get(key)
+                    if sat_upper is None:
+                        continue
+                    candidate = AtlasRow(
+                        i, j, row.lower, sat_upper[0], row.lower_source, sat_upper[1]
+                    )
+                    row, _, upper_updated = merge_row(row, candidate)
+                    n_upper_updates += int(upper_updated)
             n_rows.append(row)
 
             s_row = seeded_s_row(s_existing.get(key), i, j, config.scale)
-            if args.direct_bounds or args.bound_families:
+            if (args.direct_bounds or args.bound_families) and apply_s_updates:
                 lower, lower_source = contained_grid_lower(i, j, config.scale)
                 upper, upper_source = contained_upper_bound(i, j, config.scale)
                 candidate = AtlasRow(i, j, lower, upper, lower_source, upper_source)
                 s_row, lower_updated, upper_updated = merge_row(s_row, candidate)
                 s_lower_updates += int(lower_updated)
                 s_upper_updates += int(upper_updated)
-            elif args.direct_lowers:
+            elif args.direct_lowers and apply_s_updates:
                 lower, lower_source = contained_grid_lower(i, j, config.scale)
                 candidate = AtlasRow(
                     i, j, lower, s_row.upper, lower_source, s_row.upper_source
@@ -359,41 +448,42 @@ def main() -> None:
                 s_row, lower_updated, _ = merge_row(s_row, candidate)
                 s_lower_updates += int(lower_updated)
 
-            for source_bounds in (
-                s_witness_lowers,
-                s_certified_lowers,
-            ):
-                source_lower = source_bounds.get(key)
-                if source_lower is not None:
-                    candidate = AtlasRow(
-                        i,
-                        j,
-                        source_lower[0],
-                        s_row.upper,
-                        source_lower[1],
-                        s_row.upper_source,
-                    )
-                    s_row, lower_updated, _ = merge_row(s_row, candidate)
-                    s_lower_updates += int(lower_updated)
+            if apply_s_updates:
+                for source_bounds in (
+                    s_witness_lowers,
+                    s_certified_lowers,
+                ):
+                    source_lower = source_bounds.get(key)
+                    if source_lower is not None:
+                        candidate = AtlasRow(
+                            i,
+                            j,
+                            source_lower[0],
+                            s_row.upper,
+                            source_lower[1],
+                            s_row.upper_source,
+                        )
+                        s_row, lower_updated, _ = merge_row(s_row, candidate)
+                        s_lower_updates += int(lower_updated)
 
-            for source_bounds in (
-                s_witness_uppers,
-                s_literature_uppers,
-                s_sat_uppers,
-                s_unavoidable_uppers,
-            ):
-                source_upper = source_bounds.get(key)
-                if source_upper is not None:
-                    candidate = AtlasRow(
-                        i,
-                        j,
-                        s_row.lower,
-                        source_upper[0],
-                        s_row.lower_source,
-                        source_upper[1],
-                    )
-                    s_row, _, upper_updated = merge_row(s_row, candidate)
-                    s_upper_updates += int(upper_updated)
+                for source_bounds in (
+                    s_witness_uppers,
+                    s_literature_uppers,
+                    s_sat_uppers,
+                    s_unavoidable_uppers,
+                ):
+                    source_upper = source_bounds.get(key)
+                    if source_upper is not None:
+                        candidate = AtlasRow(
+                            i,
+                            j,
+                            s_row.lower,
+                            source_upper[0],
+                            s_row.lower_source,
+                            source_upper[1],
+                        )
+                        s_row, _, upper_updated = merge_row(s_row, candidate)
+                        s_upper_updates += int(upper_updated)
             s_rows.append(s_row)
 
     n_rows.sort(key=lambda row: row.key())
@@ -403,6 +493,7 @@ def main() -> None:
     print(
         "Updated explicit bounds: "
         f"N lower {n_lower_updates}, N upper {n_upper_updates}, "
+        f"N upper source {n_upper_source_updates}, "
         f"S lower {s_lower_updates}, S upper {s_upper_updates}."
     )
 

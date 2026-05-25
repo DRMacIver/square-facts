@@ -440,11 +440,25 @@ it is enough to check the \(16\) side vertices.  The remaining four orientation
 variables are checked by interval branch-and-bound.  The binary
 \texttt{certify-four-strip} certifies the following maximal grid rows:
 \[
-\begin{array}{c|ccccccccccc}
-w & .42&.43&.44&.45&.46&.47&.48&.49&.50&.51&.52\\
+\begin{gathered}
+\begin{array}{c|ccccccccc}
+w & .42&.43&.44&.45&.46&.47&.48&.49&.50\\
 \hline
-h & 2.96&2.93&2.90&2.87&2.84&2.81&2.78&2.75&2.72&2.70&2.67 .
+h & 2.96&2.93&2.90&2.87&2.84&2.81&2.78&2.75&2.72
 \end{array}
+\\[1mm]
+\begin{array}{c|cccccccc}
+w & .51&.52&.53&.54&.55&.56&.57&.58\\
+\hline
+h & 2.70&2.67&2.64&2.61&2.58&2.55&2.52&2.49
+\end{array}
+\\[1mm]
+\begin{array}{c|cccccccc}
+w & .59&.60&.61&.62&.63&.64&.65&.66\\
+\hline
+h & 2.46&2.43&2.40&2.37&2.35&2.32&2.29&2.26 .
+\end{array}
+\end{gathered}
 \]
 Thus every grid rectangle with width at most one of the displayed \(w\)'s and
 height at most the corresponding \(h\) has \(\Nmax\leq3\).  The direct updater
@@ -536,6 +550,106 @@ right, bottom, and top strips.  These edge-strip clauses are therefore just
 instances of Proposition~\ref{prop:sat-cell-obstruction} plus monotonicity and
 translation.
 
+The same edge-strip idea can sometimes be checked without a SAT solver.  After
+partitioning \(\rect{a}{b}\) into cells of diameter \(<1\), form the graph in
+which two cells are adjacent when they can simultaneously contain two centers
+at distance at least \(1\).  If the edge-strip argument above shows that every
+\(n\)-center packing must occupy at least one cell from each of several
+specified edge families, and this graph has no \(n\)-clique meeting all those
+families, then \(\Nmax(a,b)<n\).  This is just the contrapositive of the map
+from a real packing to its occupied cells, but it gives a compact
+non-SAT certificate for some near-center-bound rows.  The
+\texttt{edge\_demand\_cell\_cover} enrichment source currently uses this to
+prove
+\[
+  \Nmax(1.91,1.64)\leq6,
+\]
+using a \(0.05\)-grid and required hits in the left, bottom, and top edge
+strips.  The three smaller-strip requirements are themselves justified by
+direct cell-cover upper bounds.
+
+The next finite-cover refinement uses small local obstructions in addition to
+the pairwise compatibility graph.  A candidate set of occupied cells is rejected
+if some triple of cells is ruled out by the three-center area obstruction or by
+the distance-squeeze obstruction described below.  If there is no \(n\)-set of
+cells satisfying the edge demands, pairwise compatibility, and all triple
+obstructions, then again \(\Nmax(a,b)<n\).  This is still a finite
+contrapositive argument: every real packing determines occupied cells, and
+every one of the added local tests is a proved necessary condition for those
+cells to be simultaneously occupied.  The
+\texttt{local\_obstruction\_cell\_cover} enrichment source currently applies
+this with a \(0.10\)-grid to prove
+\[
+  \begin{aligned}
+    \Nmax(1.83,1.83)&\leq6,
+    &\Nmax(1.95,1.70)&\leq6,\\
+    \Nmax(1.92,1.75)&\leq6,
+    &\Nmax(2.00,1.89)&\leq7.
+  \end{aligned}
+\]
+The \(1.95\times1.70\) certificate also uses the left-edge demand forced by
+the smaller rectangle \((1.85)\times(1.70)\).
+
+The same finite-cover search can also use translated sub-box capacities seeded
+by direct upper-bound formulas and then closed under the ordinary non-SAT
+consistency rules such as symmetry, monotonicity, and subadditivity.  If a
+subset of occupied cells has bounding box \(u\times v\) and this direct closure
+gives \(\Nmax(u,v)\leq m\), then at most \(m\) cells in that subset can be
+occupied.  This adds no SAT dependency: the box table is rebuilt from direct
+theorem sources inside the opt-in bound-family updater.  With these direct
+boxes and the edge demands forced by smaller rectangles, the same source proves
+\[
+  \Nmax(1.97,1.16)\leq5,\qquad
+  \Nmax(1.98,1.14)\leq5,\qquad
+  \Nmax(1.99,1.09)\leq5.
+\]
+It can also use a finite list of translated rotated boxes.  For example, using
+the single primitive direction \((3,2)\) for three-cell rotated boxes proves
+\[
+  \Nmax(1.64,2.32)\leq7.
+\]
+Finally, when all cheaper local tests leave a full \(n\)-cell candidate, the
+same finite theorem may run an exact interval subdivision on the selected
+center boxes.  Each terminal box is either rejected because some pair of boxes
+has maximum possible center distance \(<1\), or accepted only if every pair is
+forced to have distance at least \(1\).  If the subdivision exhausts all boxes
+without acceptance, the selected cell set cannot come from a real center
+packing.  The search can also learn a smaller interval-infeasible subset from
+a rejected full candidate and reuse that subset as a sound finite-cover cut.
+With the direct boxes above, and with edge demands justified by smaller
+certified subrectangles when needed, this terminal interval check proves
+\[
+  \Nmax(1.90,1.80)\leq6,\qquad
+  \Nmax(1.90,1.97)\leq7,\qquad
+  \Nmax(1.96,1.96)\leq7.
+\]
+Coarser \(0.20\)-grid variants of the same finite cover, now also using
+ordered-chain cell obstructions, prove the larger near-center-bound rows
+\[
+  \Nmax(1.97,2.11)\leq8,\qquad
+  \Nmax(2.24,1.92)\leq8,\qquad
+  \Nmax(2.47,1.98)\leq9.
+\]
+The edge demands in these certificates are again justified by direct
+upper bounds on the corresponding smaller rectangles, so these rows have no
+remaining SAT dependency.
+
+The last SAT-mined upper row uses the same local lemmas in a row-transfer
+finite cover.  When the cell grid has horizontal rows of equal height, enumerate
+the possible occupied-cell masks in one row.  A dynamic program scans the
+rectangle from bottom to top, keeping only the recent row masks that can still
+interact with the next row by the center-distance test.  A transition is
+allowed only if all newly created pairs are cell-compatible and every newly
+created triple avoids the area, distance-squeeze, and ordered-chain
+obstructions above.  Forgetting older rows is harmless: older cells are already
+vertically separated enough to be pairwise compatible with every new cell, and
+dropping further triple tests only enlarges the model.  Therefore, if this
+over-approximation has maximum count \(m\), then the true value of \(\Nmax\)
+is at most \(m\).  On the \(0.10\)-grid this row transfer proves
+\[
+  \Nmax(1.71,3.60)\leq11.
+\]
+
 The atlas-box clauses need not be axis-parallel in the original coordinates.
 If selected cells are contained in a rectangle after a common rigid rotation of
 the coordinate system, then rotating any realized packing by the same angle
@@ -589,6 +703,33 @@ forbidden chain often has many horizontally shifted variants, so the tool can
 also add a batch of clauses with the same row pattern and different columns;
 each batched clause is still an instance of
 Lemma~\ref{lem:ordered-chain-cell-obstruction}.
+
+Two other lazy cuts used in the saved certificates are also direct
+center-geometry lemmas, rather than SAT-specific facts.  The first is the
+three-center area obstruction from Lemma~\ref{lem:center-area}: if three cells
+force all three pairwise center distances to be \(<\sqrt2\) and force the
+largest possible triangle area to be \(<1/2\), then the cells cannot all be
+occupied.  Indeed, any realized triangle would have side lengths at least \(1\)
+by Lemma~\ref{lem:center-distance}; the strict \(\sqrt2\) upper bound makes it
+non-obtuse, and Lemma~\ref{lem:center-area} then gives area at least \(1/2\),
+contradicting the cell area bound.
+
+The second is a distance-squeeze obstruction.  Suppose a pivot center \(P\)
+lies in a cell \(C\), and two other occupied cells force, along one coordinate
+axis, lower and upper bounds
+\[
+  P_\xi \geq \ell+\sqrt{1-\Delta_-^2},
+  \qquad
+  P_\xi \leq u-\sqrt{1-\Delta_+^2}.
+\]
+Here \(\Delta_-\) and \(\Delta_+\) are conservative upper bounds for the
+perpendicular separations from \(P\) to the two other cells.  These inequalities
+are just Lemma~\ref{lem:center-distance} written in coordinates.  If
+\[
+  \sqrt{1-\Delta_-^2}+\sqrt{1-\Delta_+^2}>u-\ell,
+\]
+then the three cells cannot all be occupied.  The SAT tool uses exact rational
+cell endpoints and an exact square-root comparison for this test.
 
 There is also an experimental orientation-aware refinement.  For a surviving
 center-cell assignment, choose one distinguished corner of each rotated square,

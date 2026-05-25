@@ -12,11 +12,12 @@ from __future__ import annotations
 
 import csv
 import json
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from functools import cache
 from fractions import Fraction
+from itertools import combinations
 from math import ceil, gcd, isqrt
 from pathlib import Path
 
@@ -203,6 +204,20 @@ FOUR_STRIP_INTERVAL_CERTIFICATES = (
     (50, 272),
     (51, 270),
     (52, 267),
+    (53, 264),
+    (54, 261),
+    (55, 258),
+    (56, 255),
+    (57, 252),
+    (58, 249),
+    (59, 246),
+    (60, 243),
+    (61, 240),
+    (62, 237),
+    (63, 235),
+    (64, 232),
+    (65, 229),
+    (66, 226),
 )
 
 
@@ -1397,6 +1412,1623 @@ def small_cell_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None
     return bound, f"cell_cover:{columns}x{rows}"
 
 
+@dataclass(frozen=True)
+class EdgeDemandCellCoverCertificate:
+    width: int
+    height: int
+    target: int
+    grid: int
+    demands: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class LocalObstructionCellCoverCertificate:
+    width: int
+    height: int
+    target: int
+    grid: int
+    demands: tuple[str, ...] = ()
+    use_area: bool = True
+    use_squeeze: bool = True
+    use_chain: bool = False
+    use_direct_boxes: bool = False
+    use_direct_rotated_box_triples: bool = False
+    use_direct_rotated_boxes: bool = False
+    direct_rotated_box_direction_max: int = 6
+    direct_rotated_box_directions: tuple[tuple[int, int], ...] = ()
+    use_center_interval: bool = False
+    center_interval_resolution_depth: int = 8
+    center_interval_max_nodes: int = 50_000
+    center_interval_conflict_size_max: int = 0
+
+
+@dataclass(frozen=True)
+class RowTransferCellCoverCertificate:
+    width: int
+    height: int
+    target: int
+    grid: int
+    use_area: bool = True
+    use_squeeze: bool = True
+    use_chain: bool = True
+
+
+EDGE_DEMAND_CELL_COVER_CERTIFICATES = (
+    # The SAT certificate for 1.91 x 1.64 proves UNSAT before any lazy cuts:
+    # pairwise center-distance clauses plus forced hits in the left, bottom,
+    # and top edge strips already rule out seven centers.  This records the
+    # same argument as an exact finite graph theorem for atlas-enrich.
+    EdgeDemandCellCoverCertificate(191, 164, 7, 5, ("left", "bottom", "top")),
+)
+
+
+LOCAL_OBSTRUCTION_CELL_COVER_CERTIFICATES = (
+    # These are the first SAT-mined near-center-bound rows for which the CEGAR
+    # proof collapses to pairwise cell compatibility plus local three-cell
+    # center obstructions, with no atlas box cuts needed in the final theorem.
+    LocalObstructionCellCoverCertificate(183, 183, 7, 10),
+    LocalObstructionCellCoverCertificate(195, 170, 7, 10, ("left",)),
+    LocalObstructionCellCoverCertificate(192, 175, 7, 10),
+    LocalObstructionCellCoverCertificate(200, 189, 8, 10),
+    LocalObstructionCellCoverCertificate(
+        197,
+        116,
+        6,
+        10,
+        ("left", "right", "bottom", "top"),
+        use_direct_boxes=True,
+    ),
+    LocalObstructionCellCoverCertificate(
+        198,
+        114,
+        6,
+        10,
+        ("left", "right", "bottom"),
+        use_direct_boxes=True,
+    ),
+    LocalObstructionCellCoverCertificate(
+        199,
+        109,
+        6,
+        5,
+        ("left", "right"),
+        use_direct_boxes=True,
+    ),
+    LocalObstructionCellCoverCertificate(
+        164,
+        232,
+        8,
+        10,
+        use_direct_boxes=True,
+        use_direct_rotated_box_triples=True,
+        direct_rotated_box_directions=((3, 2),),
+    ),
+    LocalObstructionCellCoverCertificate(
+        190,
+        180,
+        7,
+        10,
+        use_direct_boxes=True,
+        use_center_interval=True,
+    ),
+    LocalObstructionCellCoverCertificate(
+        196,
+        196,
+        8,
+        10,
+        use_direct_boxes=True,
+        use_center_interval=True,
+        center_interval_conflict_size_max=4,
+    ),
+    # These three subrectangles justify the coarser 0.10-grid edge demands in
+    # the following 1.90 x 1.97 certificate.
+    LocalObstructionCellCoverCertificate(
+        180,
+        197,
+        8,
+        10,
+        use_direct_boxes=True,
+        use_center_interval=True,
+        center_interval_conflict_size_max=4,
+    ),
+    LocalObstructionCellCoverCertificate(
+        190,
+        187,
+        8,
+        10,
+        use_direct_boxes=True,
+        use_center_interval=True,
+        center_interval_conflict_size_max=4,
+    ),
+    LocalObstructionCellCoverCertificate(
+        190,
+        190,
+        8,
+        10,
+        use_direct_boxes=True,
+        use_center_interval=True,
+        center_interval_conflict_size_max=4,
+    ),
+    LocalObstructionCellCoverCertificate(
+        190,
+        197,
+        8,
+        10,
+        ("left", "right", "bottom", "top"),
+        use_direct_boxes=True,
+        use_center_interval=True,
+        center_interval_conflict_size_max=4,
+    ),
+    # Coarser 0.20-grid variants keep the finite cover small enough for the
+    # larger near-center-bound rows.  Their edge demands are justified directly
+    # by the center bound on the corresponding smaller rectangles.
+    LocalObstructionCellCoverCertificate(
+        197,
+        211,
+        9,
+        20,
+        ("left", "right", "bottom"),
+        use_chain=True,
+        use_direct_boxes=True,
+        use_center_interval=True,
+        center_interval_conflict_size_max=4,
+    ),
+    LocalObstructionCellCoverCertificate(
+        224,
+        192,
+        9,
+        20,
+        ("left", "bottom"),
+        use_chain=True,
+        use_direct_boxes=True,
+        use_center_interval=True,
+        center_interval_conflict_size_max=4,
+    ),
+    LocalObstructionCellCoverCertificate(
+        247,
+        198,
+        10,
+        20,
+        ("bottom", "top"),
+        use_chain=True,
+        use_direct_boxes=True,
+        use_center_interval=True,
+        center_interval_conflict_size_max=4,
+    ),
+)
+
+
+ROW_TRANSFER_CELL_COVER_CERTIFICATES = (
+    # The last SAT-backed near-center-bound row has a cleaner point-center
+    # obstruction: a row-by-row transfer DP on the 0.10 center grid, using only
+    # pairwise compatibility plus the local three-cell area, distance-squeeze,
+    # and ordered-chain lemmas, has maximum count 11.
+    RowTransferCellCoverCertificate(171, 360, 12, 10),
+)
+
+
+def edge_demand_strip_size(
+    width: int, height: int, grid: int, demand: str
+) -> tuple[int, int]:
+    columns = max(1, ceil(width / grid))
+    rows = max(1, ceil(height / grid))
+    if demand == "left":
+        return max(0, width - min(grid, width)), height
+    if demand == "right":
+        return max(0, (columns - 1) * grid), height
+    if demand == "bottom":
+        return width, max(0, height - min(grid, height))
+    if demand == "top":
+        return width, max(0, (rows - 1) * grid)
+    raise ValueError(f"unknown edge demand {demand!r}")
+
+
+def edge_demand_justified_by_direct_bounds(
+    certificate: EdgeDemandCellCoverCertificate, scale: int
+) -> bool:
+    for demand in certificate.demands:
+        strip_width, strip_height = edge_demand_strip_size(
+            certificate.width,
+            certificate.height,
+            certificate.grid,
+            demand,
+        )
+        upper, _ = upper_bound(
+            strip_width,
+            strip_height,
+            scale,
+            include_cell_cover=True,
+        )
+        if upper >= certificate.target:
+            return False
+    return True
+
+
+def edge_demand_cells(
+    width: int, height: int, grid: int
+) -> tuple[tuple[int, int, int, int, int, int], ...]:
+    columns = max(1, ceil(width / grid))
+    rows = max(1, ceil(height / grid))
+    cells = []
+    for iy in range(rows):
+        bottom = iy * grid
+        top = min((iy + 1) * grid, height)
+        for ix in range(columns):
+            left = ix * grid
+            right = min((ix + 1) * grid, width)
+            cells.append((ix, iy, left, right, bottom, top))
+    return tuple(cells)
+
+
+def edge_demand_cell_pair_incompatible(
+    first: tuple[int, int, int, int, int, int],
+    second: tuple[int, int, int, int, int, int],
+    scale: int,
+) -> bool:
+    _, _, left_1, right_1, bottom_1, top_1 = first
+    _, _, left_2, right_2, bottom_2, top_2 = second
+    dx = max(abs(right_2 - left_1), abs(right_1 - left_2))
+    dy = max(abs(top_2 - bottom_1), abs(top_1 - bottom_2))
+    return dx * dx + dy * dy < scale * scale
+
+
+def edge_demand_cell_mask(
+    cells: Sequence[tuple[int, int, int, int, int, int]],
+    width: int,
+    height: int,
+    grid: int,
+    demand: str,
+) -> int:
+    columns = max(1, ceil(width / grid))
+    rows = max(1, ceil(height / grid))
+    mask = 0
+    for index, (ix, iy, _, _, _, _) in enumerate(cells):
+        if demand == "left" and ix == 0:
+            mask |= 1 << index
+        elif demand == "right" and ix == columns - 1:
+            mask |= 1 << index
+        elif demand == "bottom" and iy == 0:
+            mask |= 1 << index
+        elif demand == "top" and iy == rows - 1:
+            mask |= 1 << index
+    return mask
+
+
+def local_cell_interval_max_distance(
+    first_low: int,
+    first_high: int,
+    second_low: int,
+    second_high: int,
+) -> int:
+    return max(abs(second_high - first_low), abs(first_high - second_low))
+
+
+def local_cell_max_pair_distance_squared(
+    first: tuple[int, int, int, int, int, int],
+    second: tuple[int, int, int, int, int, int],
+) -> int:
+    _, _, left_1, right_1, bottom_1, top_1 = first
+    _, _, left_2, right_2, bottom_2, top_2 = second
+    dx = local_cell_interval_max_distance(left_1, right_1, left_2, right_2)
+    dy = local_cell_interval_max_distance(bottom_1, top_1, bottom_2, top_2)
+    return dx * dx + dy * dy
+
+
+def local_cell_corners(
+    cell: tuple[int, int, int, int, int, int]
+) -> tuple[tuple[int, int], ...]:
+    _, _, left, right, bottom, top = cell
+    return (
+        (left, bottom),
+        (left, top),
+        (right, bottom),
+        (right, top),
+    )
+
+
+def local_cell_max_triangle_double_area(
+    first: tuple[int, int, int, int, int, int],
+    second: tuple[int, int, int, int, int, int],
+    third: tuple[int, int, int, int, int, int],
+) -> int:
+    best = 0
+    for ax, ay in local_cell_corners(first):
+        for bx, by in local_cell_corners(second):
+            for cx, cy in local_cell_corners(third):
+                double_area = abs((bx - ax) * (cy - ay) - (by - ay) * (cx - ax))
+                best = max(best, double_area)
+    return best
+
+
+def local_cell_area_triple_forbidden(
+    first: tuple[int, int, int, int, int, int],
+    second: tuple[int, int, int, int, int, int],
+    third: tuple[int, int, int, int, int, int],
+    scale: int,
+) -> bool:
+    sqrt_two_squared = 2 * scale * scale
+    distances = (
+        local_cell_max_pair_distance_squared(first, second),
+        local_cell_max_pair_distance_squared(first, third),
+        local_cell_max_pair_distance_squared(second, third),
+    )
+    if any(distance >= sqrt_two_squared for distance in distances):
+        return False
+    return local_cell_max_triangle_double_area(first, second, third) < scale * scale
+
+
+def local_cell_squeeze_bounds_from_pair(
+    pivot_index: int,
+    other_index: int,
+    cells: Sequence[tuple[int, int, int, int, int, int]],
+    scale: int,
+) -> list[tuple[int, str, str, int, int]]:
+    pivot = cells[pivot_index]
+    other = cells[other_index]
+    _, _, pivot_left, pivot_right, pivot_bottom, pivot_top = pivot
+    _, _, other_left, other_right, other_bottom, other_top = other
+    unit_square = scale * scale
+    bounds: list[tuple[int, str, str, int, int]] = []
+
+    max_dy = local_cell_interval_max_distance(
+        pivot_bottom,
+        pivot_top,
+        other_bottom,
+        other_top,
+    )
+    if max_dy < scale:
+        root_square = unit_square - max_dy * max_dy
+        if other_left >= pivot_right:
+            bounds.append((other_index, "x", "upper", other_right, root_square))
+        elif other_right <= pivot_left:
+            bounds.append((other_index, "x", "lower", other_left, root_square))
+
+    max_dx = local_cell_interval_max_distance(
+        pivot_left,
+        pivot_right,
+        other_left,
+        other_right,
+    )
+    if max_dx < scale:
+        root_square = unit_square - max_dx * max_dx
+        if other_bottom >= pivot_top:
+            bounds.append((other_index, "y", "upper", other_top, root_square))
+        elif other_top <= pivot_bottom:
+            bounds.append((other_index, "y", "lower", other_bottom, root_square))
+
+    return bounds
+
+
+def local_cell_squeeze_triple_forbidden(
+    triple: tuple[int, int, int],
+    cells: Sequence[tuple[int, int, int, int, int, int]],
+    scale: int,
+) -> bool:
+    for pivot_index in triple:
+        bounds_by_axis = {
+            "x": {"lower": [], "upper": []},
+            "y": {"lower": [], "upper": []},
+        }
+        for other_index in triple:
+            if other_index == pivot_index:
+                continue
+            for bound in local_cell_squeeze_bounds_from_pair(
+                pivot_index,
+                other_index,
+                cells,
+                scale,
+            ):
+                _, axis, sense, _, _ = bound
+                bounds_by_axis[axis][sense].append(bound)
+        for axis_bounds in bounds_by_axis.values():
+            for lower in axis_bounds["lower"]:
+                for upper in axis_bounds["upper"]:
+                    lower_source, _, _, lower_anchor, lower_root = lower
+                    upper_source, _, _, upper_anchor, upper_root = upper
+                    if lower_source == upper_source:
+                        continue
+                    if less_than_sum_of_square_roots(
+                        upper_anchor - lower_anchor,
+                        lower_root,
+                        upper_root,
+                    ):
+                        return True
+    return False
+
+
+ORDERED_CHAIN_ROOT_DENOMINATOR = 1_000_000
+
+
+def local_cell_axis_bounds(
+    cell: tuple[int, int, int, int, int, int], axis: str
+) -> tuple[int, int, int, int]:
+    _, _, left, right, bottom, top = cell
+    if axis == "x":
+        return left, right, bottom, top
+    if axis == "y":
+        return bottom, top, left, right
+    raise ValueError(f"unknown axis {axis!r}")
+
+
+def local_cell_ordered_chain_gap_lower_scaled(
+    first: tuple[int, int, int, int, int, int],
+    second: tuple[int, int, int, int, int, int],
+    scale: int,
+    axis: str,
+) -> int | None:
+    first_low, first_high, first_perp_low, first_perp_high = local_cell_axis_bounds(
+        first,
+        axis,
+    )
+    second_low, _, second_perp_low, second_perp_high = local_cell_axis_bounds(
+        second,
+        axis,
+    )
+    if first_high > second_low:
+        return None
+    max_perp = local_cell_interval_max_distance(
+        first_perp_low,
+        first_perp_high,
+        second_perp_low,
+        second_perp_high,
+    )
+    if max_perp >= scale:
+        return 0
+    radicand = scale * scale - max_perp * max_perp
+    denominator = ORDERED_CHAIN_ROOT_DENOMINATOR
+    return isqrt(radicand * denominator * denominator)
+
+
+def local_cell_ordered_chain_forbidden(
+    chosen: tuple[int, ...],
+    cells: Sequence[tuple[int, int, int, int, int, int]],
+    scale: int,
+) -> bool:
+    if len(chosen) < 3:
+        return False
+
+    denominator = ORDERED_CHAIN_ROOT_DENOMINATOR
+    for axis in ("x", "y"):
+        ordered = sorted(chosen, key=lambda index: local_cell_axis_bounds(cells[index], axis)[0])
+        axis_bounds = {
+            index: local_cell_axis_bounds(cells[index], axis) for index in ordered
+        }
+        for start_position, start in enumerate(ordered):
+            start_low, _, _, _ = axis_bounds[start]
+            best_required: dict[int, int] = {start: 0}
+            for current in ordered[start_position:]:
+                required = best_required.get(current)
+                if required is None:
+                    continue
+                _, current_high, _, _ = axis_bounds[current]
+                available = current_high - start_low
+                if required > available * denominator:
+                    return True
+                for next_cell in ordered:
+                    if next_cell == current:
+                        continue
+                    gap = local_cell_ordered_chain_gap_lower_scaled(
+                        cells[current],
+                        cells[next_cell],
+                        scale,
+                        axis,
+                    )
+                    if gap is None:
+                        continue
+                    candidate = required + gap
+                    if candidate > best_required.get(next_cell, -1):
+                        best_required[next_cell] = candidate
+    return False
+
+
+def interval_box_max_pair_distance_squared(
+    first: tuple[int, int, int, int],
+    second: tuple[int, int, int, int],
+) -> int:
+    first_left, first_right, first_bottom, first_top = first
+    second_left, second_right, second_bottom, second_top = second
+    dx = local_cell_interval_max_distance(first_left, first_right, second_left, second_right)
+    dy = local_cell_interval_max_distance(
+        first_bottom,
+        first_top,
+        second_bottom,
+        second_top,
+    )
+    return dx * dx + dy * dy
+
+
+def interval_box_min_pair_distance_squared(
+    first: tuple[int, int, int, int],
+    second: tuple[int, int, int, int],
+) -> int:
+    first_left, first_right, first_bottom, first_top = first
+    second_left, second_right, second_bottom, second_top = second
+    dx = max(0, first_left - second_right, second_left - first_right)
+    dy = max(0, first_bottom - second_top, second_bottom - first_top)
+    return dx * dx + dy * dy
+
+
+def classify_center_interval_boxes(
+    boxes: tuple[tuple[int, int, int, int], ...],
+    threshold_squared: int,
+) -> str:
+    all_pairs_forced_apart = True
+    for first_index, first in enumerate(boxes):
+        for second in boxes[first_index + 1 :]:
+            if interval_box_max_pair_distance_squared(first, second) < threshold_squared:
+                return "infeasible"
+            if interval_box_min_pair_distance_squared(first, second) < threshold_squared:
+                all_pairs_forced_apart = False
+    if all_pairs_forced_apart:
+        return "feasible"
+    return "unknown"
+
+
+def choose_center_interval_branch(
+    boxes: tuple[tuple[int, int, int, int], ...],
+    threshold_squared: int,
+) -> tuple[int, int] | None:
+    best: tuple[int, int, int] | None = None
+    for first_index, first in enumerate(boxes):
+        for second_index in range(first_index + 1, len(boxes)):
+            second = boxes[second_index]
+            if interval_box_min_pair_distance_squared(first, second) >= threshold_squared:
+                continue
+            for index, box in ((first_index, first), (second_index, second)):
+                left, right, bottom, top = box
+                x_width = right - left
+                y_width = top - bottom
+                if x_width > 1 and (best is None or x_width > best[0]):
+                    best = (x_width, index, 0)
+                if y_width > 1 and (best is None or y_width > best[0]):
+                    best = (y_width, index, 1)
+    if best is None:
+        return None
+    _, index, axis = best
+    return index, axis
+
+
+def split_center_interval_boxes(
+    boxes: tuple[tuple[int, int, int, int], ...],
+    index: int,
+    axis: int,
+) -> tuple[tuple[tuple[int, int, int, int], ...], tuple[tuple[int, int, int, int], ...]] | None:
+    left, right, bottom, top = boxes[index]
+    if axis == 0:
+        if right - left <= 1:
+            return None
+        midpoint = (left + right) // 2
+        low_box = (left, midpoint, bottom, top)
+        high_box = (midpoint, right, bottom, top)
+    else:
+        if top - bottom <= 1:
+            return None
+        midpoint = (bottom + top) // 2
+        low_box = (left, right, bottom, midpoint)
+        high_box = (left, right, midpoint, top)
+
+    first = list(boxes)
+    second = list(boxes)
+    first[index] = low_box
+    second[index] = high_box
+    return tuple(first), tuple(second)
+
+
+def local_center_interval_infeasible(
+    subset: tuple[int, ...],
+    cells: Sequence[tuple[int, int, int, int, int, int]],
+    scale: int,
+    *,
+    resolution_depth: int,
+    max_nodes: int,
+) -> bool:
+    scale_factor = 1 << resolution_depth
+    threshold_squared = scale * scale * scale_factor * scale_factor
+    initial = tuple(
+        (
+            cells[index][2] * scale_factor,
+            cells[index][3] * scale_factor,
+            cells[index][4] * scale_factor,
+            cells[index][5] * scale_factor,
+        )
+        for index in subset
+    )
+    stack = [initial]
+    nodes = 0
+    while stack:
+        boxes = stack.pop()
+        nodes += 1
+        if nodes > max_nodes:
+            return False
+        status = classify_center_interval_boxes(boxes, threshold_squared)
+        if status == "infeasible":
+            continue
+        if status == "feasible":
+            return False
+        branch = choose_center_interval_branch(boxes, threshold_squared)
+        if branch is None:
+            return False
+        split = split_center_interval_boxes(boxes, branch[0], branch[1])
+        if split is None:
+            return False
+        stack.extend(split)
+    return True
+
+
+@cache
+def direct_upper_closure_table(max_index: int, scale: int) -> np.ndarray:
+    upper = np.empty((max_index + 1, max_index + 1), dtype=np.int16)
+    for i in range(max_index + 1):
+        for j in range(max_index + 1):
+            upper[i, j] = upper_bound(i, j, scale, include_cell_cover=False)[0]
+
+    size = max_index + 1
+    for _ in range(20):
+        changed = False
+
+        transposed = upper.T
+        mask = transposed < upper
+        if mask.any():
+            upper[mask] = transposed[mask]
+            changed = True
+
+        suffix_upper = np.flip(
+            np.minimum.accumulate(
+                np.minimum.accumulate(np.flip(upper, axis=(0, 1)), axis=0),
+                axis=1,
+            ),
+            axis=(0, 1),
+        )
+        mask = suffix_upper < upper
+        if mask.any():
+            upper[mask] = suffix_upper[mask]
+            changed = True
+
+        for split in range(1, size):
+            candidate = upper[:, [split]] + upper[:, : size - split]
+            target = upper[:, split:]
+            mask = candidate < target
+            if mask.any():
+                target[mask] = candidate[mask]
+                changed = True
+
+        for split in range(1, size):
+            candidate = upper[[split], :] + upper[: size - split, :]
+            target = upper[split:, :]
+            mask = candidate < target
+            if mask.any():
+                target[mask] = candidate[mask]
+                changed = True
+
+        for narrow in range(1, min(size, scale)):
+            drop = isqrt(scale * scale - narrow * narrow)
+            if drop <= 0:
+                continue
+            for height in range(1, size):
+                lower_height = max(0, height - drop)
+                candidate = max(
+                    int(upper[narrow, height - 1]),
+                    1 + int(upper[narrow, lower_height]),
+                )
+                if candidate < upper[narrow, height]:
+                    upper[narrow, height] = candidate
+                    changed = True
+
+        transposed = upper.T
+        mask = transposed < upper
+        if mask.any():
+            upper[mask] = transposed[mask]
+            changed = True
+
+        if not changed:
+            break
+    return upper
+
+
+@cache
+def direct_box_capacity_upper(width: int, height: int, scale: int) -> int:
+    max_index = max(width, height)
+    if scale == 100 and max_index <= 500:
+        max_index = 500
+    table = direct_upper_closure_table(max_index, scale)
+    return int(table[width, height])
+
+
+@cache
+def local_cell_direct_box_subset_forbidden(
+    subset: tuple[int, ...],
+    cells: tuple[tuple[int, int, int, int, int, int], ...],
+    scale: int,
+) -> bool:
+    left = min(cells[index][2] for index in subset)
+    right = max(cells[index][3] for index in subset)
+    bottom = min(cells[index][4] for index in subset)
+    top = max(cells[index][5] for index in subset)
+    return len(subset) > direct_box_capacity_upper(right - left, top - bottom, scale)
+
+
+@cache
+def local_cell_direct_rotated_box_directions(
+    max_component: int,
+) -> tuple[tuple[int, int], ...]:
+    directions = []
+    for p in range(max_component + 1):
+        for q in range(-max_component, max_component + 1):
+            if p == 0 and q <= 0:
+                continue
+            if p == 0 and q != 1:
+                continue
+            if p > 0 and gcd(p, abs(q)) != 1:
+                continue
+            directions.append((p, q))
+    return tuple(directions)
+
+
+def local_cell_rotated_projection_interval(
+    subset: tuple[int, ...],
+    cells: tuple[tuple[int, int, int, int, int, int], ...],
+    direction: tuple[int, int],
+    *,
+    perpendicular: bool,
+) -> tuple[int, int]:
+    p, q = direction
+    if perpendicular:
+        p, q = -q, p
+    low: int | None = None
+    high: int | None = None
+    for index in subset:
+        for x, y in local_cell_corners(cells[index]):
+            value = p * x + q * y
+            low = value if low is None else min(low, value)
+            high = value if high is None else max(high, value)
+    assert low is not None
+    assert high is not None
+    return low, high
+
+
+@cache
+def local_cell_direct_rotated_box_subset_forbidden(
+    subset: tuple[int, ...],
+    cells: tuple[tuple[int, int, int, int, int, int], ...],
+    scale: int,
+    max_direction: int,
+) -> bool:
+    for direction in local_cell_direct_rotated_box_directions(max_direction):
+        norm_square = direction[0] * direction[0] + direction[1] * direction[1]
+        axis_low, axis_high = local_cell_rotated_projection_interval(
+            subset,
+            cells,
+            direction,
+            perpendicular=False,
+        )
+        perp_low, perp_high = local_cell_rotated_projection_interval(
+            subset,
+            cells,
+            direction,
+            perpendicular=True,
+        )
+        width = ceil_div_sqrt_units(axis_high - axis_low, norm_square)
+        height = ceil_div_sqrt_units(perp_high - perp_low, norm_square)
+        if len(subset) > direct_box_capacity_upper(width, height, scale):
+            return True
+    return False
+
+
+def local_cell_direct_box_forbidden_with_vertex(
+    vertex: int,
+    chosen: tuple[int, ...],
+    cells: tuple[tuple[int, int, int, int, int, int], ...],
+    scale: int,
+    *,
+    use_rotated_boxes: bool,
+    rotated_box_direction_max: int,
+) -> bool:
+    subset = [vertex]
+
+    def search(position: int) -> bool:
+        if position == len(chosen):
+            if len(subset) < 2:
+                return False
+            ordered_subset = tuple(sorted(subset))
+            if local_cell_direct_box_subset_forbidden(
+                ordered_subset,
+                cells,
+                scale,
+            ):
+                return True
+            return use_rotated_boxes and local_cell_direct_rotated_box_subset_forbidden(
+                ordered_subset,
+                cells,
+                scale,
+                rotated_box_direction_max,
+            )
+        if search(position + 1):
+            return True
+        subset.append(chosen[position])
+        try:
+            return search(position + 1)
+        finally:
+            subset.pop()
+
+    return search(0)
+
+
+def local_cell_triple_forbidden(
+    first: int,
+    second: int,
+    third: int,
+    cells: Sequence[tuple[int, int, int, int, int, int]],
+    scale: int,
+    *,
+    use_area: bool,
+    use_squeeze: bool,
+    use_direct_boxes: bool,
+    use_direct_rotated_box_triples: bool,
+    direct_rotated_box_direction_max: int,
+) -> bool:
+    subset = tuple(sorted((first, second, third)))
+    if use_area and local_cell_area_triple_forbidden(
+        cells[first],
+        cells[second],
+        cells[third],
+        scale,
+    ):
+        return True
+    if use_squeeze and local_cell_squeeze_triple_forbidden(
+        (first, second, third),
+        cells,
+        scale,
+    ):
+        return True
+    if use_direct_boxes and local_cell_direct_box_subset_forbidden(
+        subset,
+        tuple(cells),
+        scale,
+    ):
+        return True
+    if (
+        use_direct_rotated_box_triples
+        and local_cell_direct_rotated_box_subset_forbidden(
+            subset,
+            tuple(cells),
+            scale,
+            direct_rotated_box_direction_max,
+        )
+    ):
+        return True
+    return False
+
+
+def edge_demand_color_sort(
+    candidates: int,
+    compatibility: Sequence[int],
+) -> tuple[list[int], list[int]]:
+    order: list[int] = []
+    bounds: list[int] = []
+    remaining = candidates
+    color = 0
+    while remaining:
+        color += 1
+        available = remaining
+        while available:
+            bit = available & -available
+            vertex = bit.bit_length() - 1
+            order.append(vertex)
+            bounds.append(color)
+            remaining ^= bit
+            available &= ~bit
+            available &= ~compatibility[vertex]
+    return order, bounds
+
+
+@cache
+def edge_demand_cell_cover_feasible(
+    width: int,
+    height: int,
+    target: int,
+    grid: int,
+    scale: int,
+    demands: tuple[str, ...],
+) -> bool:
+    cells = edge_demand_cells(width, height, grid)
+    vertex_count = len(cells)
+    compatibility = [0] * vertex_count
+    for first in range(vertex_count):
+        for second in range(first + 1, vertex_count):
+            if not edge_demand_cell_pair_incompatible(
+                cells[first],
+                cells[second],
+                scale,
+            ):
+                compatibility[first] |= 1 << second
+                compatibility[second] |= 1 << first
+
+    demand_masks = tuple(
+        edge_demand_cell_mask(cells, width, height, grid, demand)
+        for demand in demands
+    )
+    all_demands = (1 << len(demands)) - 1
+
+    def demands_possible(candidates: int, seen_demands: int) -> bool:
+        for index, mask in enumerate(demand_masks):
+            if not (seen_demands >> index) & 1 and not (candidates & mask):
+                return False
+        return True
+
+    def search(candidates: int, chosen_count: int, seen_demands: int) -> bool:
+        if chosen_count == target:
+            return seen_demands == all_demands
+        needed = target - chosen_count
+        if candidates.bit_count() < needed:
+            return False
+        if not demands_possible(candidates, seen_demands):
+            return False
+        order, color_bounds = edge_demand_color_sort(candidates, compatibility)
+        for position in range(len(order) - 1, -1, -1):
+            if chosen_count + color_bounds[position] < target:
+                return False
+            vertex = order[position]
+            bit = 1 << vertex
+            if not candidates & bit:
+                continue
+            next_demands = seen_demands
+            for index, mask in enumerate(demand_masks):
+                if bit & mask:
+                    next_demands |= 1 << index
+            if search(
+                candidates & compatibility[vertex],
+                chosen_count + 1,
+                next_demands,
+            ):
+                return True
+            candidates &= ~bit
+        return False
+
+    return search((1 << vertex_count) - 1, 0, 0)
+
+
+def local_obstruction_demands_justified(
+    certificate: LocalObstructionCellCoverCertificate,
+    scale: int,
+) -> bool:
+    if not certificate.demands:
+        return True
+    return edge_demand_justified_by_direct_bounds(
+        EdgeDemandCellCoverCertificate(
+            certificate.width,
+            certificate.height,
+            certificate.target,
+            certificate.grid,
+            certificate.demands,
+        ),
+        scale,
+    )
+
+
+@cache
+def local_obstruction_cell_cover_feasible(
+    width: int,
+    height: int,
+    target: int,
+    grid: int,
+    scale: int,
+    demands: tuple[str, ...],
+    use_area: bool,
+    use_squeeze: bool,
+    use_chain: bool,
+    use_direct_boxes: bool,
+    use_direct_rotated_box_triples: bool,
+    use_direct_rotated_boxes: bool,
+    direct_rotated_box_direction_max: int,
+    direct_rotated_box_directions: tuple[tuple[int, int], ...],
+    use_center_interval: bool,
+    center_interval_resolution_depth: int,
+    center_interval_max_nodes: int,
+    center_interval_conflict_size_max: int,
+) -> bool:
+    cells = edge_demand_cells(width, height, grid)
+    vertex_count = len(cells)
+    compatibility = [0] * vertex_count
+    for first in range(vertex_count):
+        for second in range(first + 1, vertex_count):
+            if not edge_demand_cell_pair_incompatible(
+                cells[first],
+                cells[second],
+                scale,
+            ):
+                compatibility[first] |= 1 << second
+                compatibility[second] |= 1 << first
+
+    chain_data: dict[
+        str,
+        tuple[
+            tuple[tuple[int, int, int, int], ...],
+            tuple[tuple[int, ...], ...],
+        ],
+    ] = {}
+    if use_chain:
+        for axis in ("x", "y"):
+            bounds = tuple(local_cell_axis_bounds(cell, axis) for cell in cells)
+            gaps = []
+            for first in range(vertex_count):
+                row = []
+                for second in range(vertex_count):
+                    if first == second:
+                        row.append(-1)
+                        continue
+                    gap = local_cell_ordered_chain_gap_lower_scaled(
+                        cells[first],
+                        cells[second],
+                        scale,
+                        axis,
+                    )
+                    row.append(-1 if gap is None else gap)
+                gaps.append(tuple(row))
+            chain_data[axis] = (bounds, tuple(gaps))
+
+    demand_masks = tuple(
+        edge_demand_cell_mask(cells, width, height, grid, demand)
+        for demand in demands
+    )
+    all_demands = (1 << len(demands)) - 1
+    forbidden_triples: dict[tuple[int, int, int], bool] = {}
+    direct_box_cache: dict[tuple[int, ...], bool] = {}
+    direct_rotated_box_cache: dict[tuple[int, ...], bool] = {}
+    center_interval_cache: dict[tuple[int, ...], bool] = {}
+    center_interval_forbidden_subsets: list[tuple[int, ...]] = []
+    rotated_projection_data: tuple[
+        tuple[
+            int,
+            tuple[tuple[int, int], ...],
+            tuple[tuple[int, int], ...],
+        ],
+        ...,
+    ] = ()
+    if use_direct_rotated_box_triples or use_direct_rotated_boxes:
+        directions = direct_rotated_box_directions
+        if not directions:
+            directions = local_cell_direct_rotated_box_directions(
+                direct_rotated_box_direction_max
+            )
+        projection_data = []
+        for direction in directions:
+            norm_square = direction[0] * direction[0] + direction[1] * direction[1]
+            axis_intervals = []
+            perp_intervals = []
+            for cell in cells:
+                values = [
+                    direction[0] * x + direction[1] * y
+                    for x, y in local_cell_corners(cell)
+                ]
+                axis_intervals.append((min(values), max(values)))
+                perp_values = [
+                    -direction[1] * x + direction[0] * y
+                    for x, y in local_cell_corners(cell)
+                ]
+                perp_intervals.append((min(perp_values), max(perp_values)))
+            projection_data.append(
+                (norm_square, tuple(axis_intervals), tuple(perp_intervals))
+            )
+        rotated_projection_data = tuple(projection_data)
+
+    def direct_box_subset_forbidden(subset: tuple[int, ...]) -> bool:
+        forbidden = direct_box_cache.get(subset)
+        if forbidden is None:
+            left = min(cells[index][2] for index in subset)
+            right = max(cells[index][3] for index in subset)
+            bottom = min(cells[index][4] for index in subset)
+            top = max(cells[index][5] for index in subset)
+            forbidden = len(subset) > direct_box_capacity_upper(
+                right - left,
+                top - bottom,
+                scale,
+            )
+            direct_box_cache[subset] = forbidden
+        return forbidden
+
+    def direct_rotated_box_subset_forbidden(subset: tuple[int, ...]) -> bool:
+        forbidden = direct_rotated_box_cache.get(subset)
+        if forbidden is not None:
+            return forbidden
+        forbidden = False
+        for norm_square, axis_intervals, perp_intervals in rotated_projection_data:
+            axis_low = min(axis_intervals[index][0] for index in subset)
+            axis_high = max(axis_intervals[index][1] for index in subset)
+            perp_low = min(perp_intervals[index][0] for index in subset)
+            perp_high = max(perp_intervals[index][1] for index in subset)
+            width_index = ceil_div_sqrt_units(axis_high - axis_low, norm_square)
+            height_index = ceil_div_sqrt_units(perp_high - perp_low, norm_square)
+            if len(subset) > direct_box_capacity_upper(width_index, height_index, scale):
+                forbidden = True
+                break
+        direct_rotated_box_cache[subset] = forbidden
+        return forbidden
+
+    def direct_box_forbidden_with_vertex(
+        vertex: int,
+        chosen: tuple[int, ...],
+        *,
+        include_axis: bool,
+        include_rotated: bool,
+    ) -> bool:
+        subset = [vertex]
+
+        def search_subset(position: int) -> bool:
+            if position == len(chosen):
+                if len(subset) < 2:
+                    return False
+                ordered_subset = tuple(sorted(subset))
+                return (
+                    (include_axis and direct_box_subset_forbidden(ordered_subset))
+                    or (
+                        include_rotated
+                        and direct_rotated_box_subset_forbidden(ordered_subset)
+                    )
+                )
+            if search_subset(position + 1):
+                return True
+            subset.append(chosen[position])
+            try:
+                return search_subset(position + 1)
+            finally:
+                subset.pop()
+
+        return search_subset(0)
+
+    def learned_subset_forbidden_with_vertex(
+        vertex: int,
+        chosen: tuple[int, ...],
+        forbidden_subsets: Sequence[tuple[int, ...]],
+    ) -> bool:
+        if not forbidden_subsets:
+            return False
+        selected = set(chosen)
+        selected.add(vertex)
+        return any(
+            all(index in selected for index in subset)
+            for subset in forbidden_subsets
+        )
+
+    def center_interval_subset_forbidden(subset: tuple[int, ...]) -> bool:
+        ordered_subset = tuple(sorted(subset))
+        forbidden = center_interval_cache.get(ordered_subset)
+        if forbidden is None:
+            forbidden = local_center_interval_infeasible(
+                ordered_subset,
+                cells,
+                scale,
+                resolution_depth=center_interval_resolution_depth,
+                max_nodes=center_interval_max_nodes,
+            )
+            center_interval_cache[ordered_subset] = forbidden
+        return forbidden
+
+    def learn_center_interval_conflict(chosen: tuple[int, ...]) -> None:
+        if center_interval_conflict_size_max <= 0:
+            center_interval_forbidden_subsets.append(tuple(sorted(chosen)))
+            return
+        size_limit = min(center_interval_conflict_size_max, len(chosen))
+        for size in range(3, size_limit + 1):
+            for subset in combinations(chosen, size):
+                if center_interval_subset_forbidden(subset):
+                    conflict = tuple(sorted(subset))
+                    if conflict not in center_interval_forbidden_subsets:
+                        center_interval_forbidden_subsets.append(conflict)
+                    return
+        conflict = tuple(sorted(chosen))
+        if conflict not in center_interval_forbidden_subsets:
+            center_interval_forbidden_subsets.append(conflict)
+
+    def learned_center_interval_forbidden_with_vertex(
+        vertex: int,
+        chosen: tuple[int, ...],
+    ) -> bool:
+        return learned_subset_forbidden_with_vertex(
+            vertex,
+            chosen,
+            center_interval_forbidden_subsets,
+        )
+
+    def demands_possible(candidates: int, seen_demands: int) -> bool:
+        for index, mask in enumerate(demand_masks):
+            if not (seen_demands >> index) & 1 and not (candidates & mask):
+                return False
+        return True
+
+    def allowed_with_chosen(vertex: int, chosen: tuple[int, ...]) -> bool:
+        if learned_center_interval_forbidden_with_vertex(vertex, chosen):
+            return False
+        if len(chosen) < 2:
+            return True
+        for first_index, first in enumerate(chosen):
+            for second in chosen[first_index + 1 :]:
+                triple = tuple(sorted((first, second, vertex)))
+                forbidden = forbidden_triples.get(triple)
+                if forbidden is None:
+                    forbidden = local_cell_triple_forbidden(
+                        triple[0],
+                        triple[1],
+                        triple[2],
+                        cells,
+                        scale,
+                        use_area=use_area,
+                        use_squeeze=use_squeeze,
+                        use_direct_boxes=False,
+                        use_direct_rotated_box_triples=False,
+                        direct_rotated_box_direction_max=0,
+                    )
+                    if not forbidden and use_direct_boxes:
+                        forbidden = direct_box_subset_forbidden(triple)
+                    if not forbidden and use_direct_rotated_box_triples:
+                        forbidden = direct_rotated_box_subset_forbidden(triple)
+                    forbidden_triples[triple] = forbidden
+                if forbidden:
+                    return False
+        if use_chain:
+            if local_cell_precomputed_ordered_chain_forbidden(chosen + (vertex,)):
+                return False
+        if (
+            (use_direct_boxes or use_direct_rotated_boxes)
+            and direct_box_forbidden_with_vertex(
+                vertex,
+                chosen,
+                include_axis=use_direct_boxes,
+                include_rotated=use_direct_rotated_boxes,
+            )
+        ):
+            return False
+        return True
+
+    def local_cell_precomputed_ordered_chain_forbidden(
+        chosen: tuple[int, ...],
+    ) -> bool:
+        if len(chosen) < 3:
+            return False
+
+        denominator = ORDERED_CHAIN_ROOT_DENOMINATOR
+        for axis in ("x", "y"):
+            axis_bounds, gap_matrix = chain_data[axis]
+            ordered = sorted(chosen, key=lambda index: axis_bounds[index][0])
+            for start_position, start in enumerate(ordered):
+                start_low = axis_bounds[start][0]
+                best_required: dict[int, int] = {start: 0}
+                for current in ordered[start_position:]:
+                    required = best_required.get(current)
+                    if required is None:
+                        continue
+                    current_high = axis_bounds[current][1]
+                    available = current_high - start_low
+                    if required > available * denominator:
+                        return True
+                    current_gaps = gap_matrix[current]
+                    for next_cell in ordered:
+                        if next_cell == current:
+                            continue
+                        gap = current_gaps[next_cell]
+                        if gap < 0:
+                            continue
+                        candidate = required + gap
+                        if candidate > best_required.get(next_cell, -1):
+                            best_required[next_cell] = candidate
+        return False
+
+    def filter_candidates(candidates: int, chosen: tuple[int, ...]) -> int:
+        if len(chosen) < 2:
+            return candidates
+        filtered = 0
+        remaining = candidates
+        while remaining:
+            bit = remaining & -remaining
+            vertex = bit.bit_length() - 1
+            remaining ^= bit
+            if allowed_with_chosen(vertex, chosen):
+                filtered |= bit
+        return filtered
+
+    def search(candidates: int, chosen: tuple[int, ...], seen_demands: int) -> bool:
+        if len(chosen) == target:
+            if seen_demands != all_demands:
+                return False
+            if use_center_interval and local_center_interval_infeasible(
+                chosen,
+                cells,
+                scale,
+                resolution_depth=center_interval_resolution_depth,
+                max_nodes=center_interval_max_nodes,
+            ):
+                learn_center_interval_conflict(chosen)
+                return False
+            return True
+        needed = target - len(chosen)
+        if candidates.bit_count() < needed:
+            return False
+        if not demands_possible(candidates, seen_demands):
+            return False
+        order, color_bounds = edge_demand_color_sort(candidates, compatibility)
+        for position in range(len(order) - 1, -1, -1):
+            if len(chosen) + color_bounds[position] < target:
+                return False
+            vertex = order[position]
+            bit = 1 << vertex
+            if not candidates & bit:
+                continue
+            if not allowed_with_chosen(vertex, chosen):
+                candidates &= ~bit
+                continue
+            next_demands = seen_demands
+            for index, mask in enumerate(demand_masks):
+                if bit & mask:
+                    next_demands |= 1 << index
+            next_chosen = chosen + (vertex,)
+            next_candidates = filter_candidates(
+                candidates & compatibility[vertex],
+                next_chosen,
+            )
+            if search(next_candidates, next_chosen, next_demands):
+                return True
+            candidates &= ~bit
+        return False
+
+    return search((1 << vertex_count) - 1, (), 0)
+
+
+def local_obstruction_cell_cover_bound(
+    i: int, j: int, scale: int
+) -> tuple[int, str] | None:
+    for certificate in LOCAL_OBSTRUCTION_CELL_COVER_CERTIFICATES:
+        if (i, j) != (certificate.width, certificate.height):
+            continue
+        if not local_obstruction_demands_justified(certificate, scale):
+            continue
+        feasible = local_obstruction_cell_cover_feasible(
+            certificate.width,
+            certificate.height,
+            certificate.target,
+            certificate.grid,
+            scale,
+            certificate.demands,
+            certificate.use_area,
+            certificate.use_squeeze,
+            certificate.use_chain,
+            certificate.use_direct_boxes,
+            certificate.use_direct_rotated_box_triples,
+            certificate.use_direct_rotated_boxes,
+            certificate.direct_rotated_box_direction_max,
+            certificate.direct_rotated_box_directions,
+            certificate.use_center_interval,
+            certificate.center_interval_resolution_depth,
+            certificate.center_interval_max_nodes,
+            certificate.center_interval_conflict_size_max,
+        )
+        if feasible:
+            continue
+        grid_text = f"{certificate.grid / scale:.2f}".rstrip("0").rstrip(".")
+        parts = [f"g{grid_text}"]
+        if certificate.demands:
+            parts.append("-".join(certificate.demands))
+        if certificate.use_area:
+            parts.append("area")
+        if certificate.use_squeeze:
+            parts.append("squeeze")
+        if certificate.use_chain:
+            parts.append("chain")
+        if certificate.use_direct_boxes:
+            parts.append("direct-box")
+        if certificate.use_direct_rotated_box_triples:
+            if certificate.direct_rotated_box_directions:
+                directions = ",".join(
+                    f"{p}_{q}" for p, q in certificate.direct_rotated_box_directions
+                )
+                parts.append(f"direct-rotbox3-{directions}")
+            else:
+                parts.append(
+                    f"direct-rotbox3-{certificate.direct_rotated_box_direction_max}"
+                )
+        if certificate.use_direct_rotated_boxes:
+            parts.append(f"direct-rotbox{certificate.direct_rotated_box_direction_max}")
+        if certificate.use_center_interval:
+            suffix = (
+                "center-interval"
+                f"{certificate.center_interval_resolution_depth}"
+                f"x{certificate.center_interval_max_nodes}"
+            )
+            if certificate.center_interval_conflict_size_max:
+                suffix += f"c{certificate.center_interval_conflict_size_max}"
+            parts.append(suffix)
+        return (
+            certificate.target - 1,
+            "local_obstruction_cell_cover:" + ":".join(parts),
+        )
+    return None
+
+
+@cache
+def row_transfer_cell_cover_max_count(
+    width: int,
+    height: int,
+    grid: int,
+    scale: int,
+    use_area: bool,
+    use_squeeze: bool,
+    use_chain: bool,
+) -> int | None:
+    if height % grid != 0:
+        return None
+    columns = max(1, ceil(width / grid))
+    rows = height // grid
+    memory_rows = scale // grid + 1
+    canonical_cells = edge_demand_cells(width, (memory_rows + 1) * grid, grid)
+
+    @cache
+    def pair_compatible(first: int, second: int) -> bool:
+        if first == second:
+            return False
+        if first > second:
+            first, second = second, first
+        return not edge_demand_cell_pair_incompatible(
+            canonical_cells[first],
+            canonical_cells[second],
+            scale,
+        )
+
+    row_masks = []
+    for mask in range(1 << columns):
+        bits = [column for column in range(columns) if (mask >> column) & 1]
+        valid = True
+        for first_index, first in enumerate(bits):
+            for second in bits[first_index + 1 :]:
+                if not pair_compatible(first, second):
+                    valid = False
+                    break
+            if not valid:
+                break
+        if valid:
+            row_masks.append(mask)
+    row_masks = tuple(row_masks)
+
+    @cache
+    def row_masks_compatible(delta: int, first_mask: int, second_mask: int) -> bool:
+        for first_column in range(columns):
+            if not (first_mask >> first_column) & 1:
+                continue
+            first = first_column
+            for second_column in range(columns):
+                if (second_mask >> second_column) & 1 and not pair_compatible(
+                    first,
+                    delta * columns + second_column,
+                ):
+                    return False
+        return True
+
+    @cache
+    def forbidden_triple(first: int, second: int, third: int) -> bool:
+        triple = tuple(sorted((first, second, third)))
+        if local_cell_triple_forbidden(
+            triple[0],
+            triple[1],
+            triple[2],
+            canonical_cells,
+            scale,
+            use_area=use_area,
+            use_squeeze=use_squeeze,
+            use_direct_boxes=False,
+            use_direct_rotated_box_triples=False,
+            direct_rotated_box_direction_max=0,
+        ):
+            return True
+        return use_chain and local_cell_ordered_chain_forbidden(
+            triple,
+            canonical_cells,
+            scale,
+        )
+
+    def mask_vertices(row: int, mask: int) -> tuple[int, ...]:
+        return tuple(
+            row * columns + column
+            for column in range(columns)
+            if (mask >> column) & 1
+        )
+
+    @cache
+    def transition_valid(state: tuple[int, ...], next_mask: int) -> bool:
+        next_row = len(state)
+        for offset, previous_mask in enumerate(reversed(state), start=1):
+            if not row_masks_compatible(offset, previous_mask, next_mask):
+                return False
+
+        previous_vertices = []
+        for row, mask in enumerate(state):
+            previous_vertices.extend(mask_vertices(row, mask))
+        next_vertices = mask_vertices(next_row, next_mask)
+        next_vertex_set = set(next_vertices)
+        vertices = tuple(previous_vertices) + next_vertices
+        for first_index, first in enumerate(vertices):
+            for second_index in range(first_index + 1, len(vertices)):
+                second = vertices[second_index]
+                for third in vertices[second_index + 1 :]:
+                    if (
+                        first not in next_vertex_set
+                        and second not in next_vertex_set
+                        and third not in next_vertex_set
+                    ):
+                        continue
+                    if forbidden_triple(first, second, third):
+                        return False
+        return True
+
+    states: dict[tuple[int, ...], int] = {(): 0}
+    for _row in range(rows):
+        next_states: dict[tuple[int, ...], int] = {}
+        for state, count in states.items():
+            for mask in row_masks:
+                if not transition_valid(state, mask):
+                    continue
+                next_state = (state + (mask,))[-memory_rows:]
+                candidate = count + mask.bit_count()
+                if candidate > next_states.get(next_state, -1):
+                    next_states[next_state] = candidate
+        states = next_states
+        if not states:
+            return 0
+    return max(states.values(), default=0)
+
+
+def row_transfer_cell_cover_bound(
+    i: int, j: int, scale: int
+) -> tuple[int, str] | None:
+    for certificate in ROW_TRANSFER_CELL_COVER_CERTIFICATES:
+        if (i, j) != (certificate.width, certificate.height):
+            continue
+        max_count = row_transfer_cell_cover_max_count(
+            certificate.width,
+            certificate.height,
+            certificate.grid,
+            scale,
+            certificate.use_area,
+            certificate.use_squeeze,
+            certificate.use_chain,
+        )
+        if max_count is None or max_count >= certificate.target:
+            continue
+        grid_text = f"{certificate.grid / scale:.2f}".rstrip("0").rstrip(".")
+        parts = [f"g{grid_text}"]
+        if certificate.use_area:
+            parts.append("area")
+        if certificate.use_squeeze:
+            parts.append("squeeze")
+        if certificate.use_chain:
+            parts.append("chain3")
+        return max_count, "row_transfer_cell_cover:" + ":".join(parts)
+    return None
+
+
+def edge_demand_cell_cover_bound(
+    i: int, j: int, scale: int
+) -> tuple[int, str] | None:
+    for certificate in EDGE_DEMAND_CELL_COVER_CERTIFICATES:
+        if (i, j) != (certificate.width, certificate.height):
+            continue
+        if not edge_demand_justified_by_direct_bounds(certificate, scale):
+            continue
+        feasible = edge_demand_cell_cover_feasible(
+            certificate.width,
+            certificate.height,
+            certificate.target,
+            certificate.grid,
+            scale,
+            certificate.demands,
+        )
+        if feasible:
+            continue
+        grid_text = f"{certificate.grid / scale:.2f}".rstrip("0").rstrip(".")
+        demands_text = "-".join(certificate.demands)
+        return (
+            certificate.target - 1,
+            f"edge_demand_cell_cover:g{grid_text}:{demands_text}",
+        )
+    return None
+
+
 def upper_bound(
     i: int, j: int, scale: int, *, include_cell_cover: bool = False
 ) -> tuple[int, str]:
@@ -1562,6 +3194,31 @@ def upper_bound(
         cell_cover = small_cell_cover_bound(i, j, scale)
         if cell_cover is not None and cell_cover[0] < upper:
             upper, source = cell_cover
+
+        edge_demand_cell_cover = edge_demand_cell_cover_bound(i, j, scale)
+        if (
+            edge_demand_cell_cover is not None
+            and edge_demand_cell_cover[0] < upper
+        ):
+            upper, source = edge_demand_cell_cover
+
+        local_obstruction_cell_cover = local_obstruction_cell_cover_bound(
+            i,
+            j,
+            scale,
+        )
+        if (
+            local_obstruction_cell_cover is not None
+            and local_obstruction_cell_cover[0] < upper
+        ):
+            upper, source = local_obstruction_cell_cover
+
+        row_transfer_cell_cover = row_transfer_cell_cover_bound(i, j, scale)
+        if (
+            row_transfer_cell_cover is not None
+            and row_transfer_cell_cover[0] < upper
+        ):
+            upper, source = row_transfer_cell_cover
 
     return upper, source
 

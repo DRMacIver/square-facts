@@ -31,3 +31,7 @@ path = "src/bin/corner-three-search.rs"
 [[bin]]
 name = "certify-four-strip"
 path = "src/bin/certify-four-strip.rs"
+
+[[bin]]
+name = "certify-alternating-chain"
+path = "src/bin/certify-alternating-chain.rs"

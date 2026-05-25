@@ -550,12 +550,15 @@ grid as the first concrete target.
     interval branch-and-bound.  This resolves the maximal grid rows
     `(0.42,2.96)`, `(0.43,2.93)`, `(0.44,2.90)`, `(0.45,2.87)`,
     `(0.46,2.84)`, `(0.47,2.81)`, `(0.48,2.78)`, `(0.49,2.75)`,
-    `(0.50,2.72)`, `(0.51,2.70)`, and `(0.52,2.67)`, with monotonicity
-    covering all smaller rectangles.  The opt-in direct atlas source records
-    these as `four_strip_interval:*` rows; rerunning `make atlas-direct`
-    applied 166 direct `N` upper-bound updates and reduced the current
-    `min(a,b)<1` unresolved set from 724 entries, or 362 up to symmetry, to
-    486 entries, or 243 up to symmetry.
+    `(0.50,2.72)`, `(0.51,2.70)`, `(0.52,2.67)`, `(0.53,2.64)`,
+    `(0.54,2.61)`, `(0.55,2.58)`, `(0.56,2.55)`, `(0.57,2.52)`,
+    `(0.58,2.49)`, `(0.59,2.46)`, `(0.60,2.43)`, `(0.61,2.40)`,
+    `(0.62,2.37)`, `(0.63,2.35)`, `(0.64,2.32)`, `(0.65,2.29)`, and
+    `(0.66,2.26)`, with monotonicity covering all smaller rectangles.  The
+    opt-in direct atlas source records these as `four_strip_interval:*` rows.
+    The direct updater now also refreshes SAT-derived equal upper-bound
+    provenance, so these cells and their symmetric counterparts no longer need
+    to cite the SAT certificates as their upper-bound source.
 
     The diagnostic script `scripts/analyze_four_zigzag_threshold.py` is still
     useful for understanding the likely closed-form threshold.  For strip
@@ -571,6 +574,46 @@ grid as the first concrete target.
     minimum on the tested widths.  A clean symbolic proof of the closed-form
     threshold remains desirable, but it is no longer blocking these atlas
     cells.
+
+    The same proof-mining pattern also explains the later six-center
+    line-SAT certificates at `0.67 x 3.72`, `0.66 x 3.77`, and
+    `0.65 x 3.82`.  The useful general target is an alternating-edge chain
+    theorem.  For `g` consecutive gaps in a width-`w` strip, define
+    `p=ceil(g/2)`, `q=floor(g/2)`, and
+    `Z_g(w)=min_theta p(1-w cos(theta))/sin(theta)
+                   + q(1-w sin(theta))/cos(theta)`.
+    The useful theorem schema is that any vertically ordered alternating
+    side chain of `g+1` unit squares in a width-`w` strip, with alternating
+    signed horizontal displacements of magnitude at most `w`, has vertical
+    span at least `Z_g(w)`.  Equality is expected only in the limiting
+    edge-to-edge common-orientation alternating-axis zigzag.  The new
+    diagnostic
+    `scripts/analyze_alternating_chain_threshold.py` checks this numerically
+    by optimizing over independent orientations and can print the linear
+    dual data for a certificate.  The companion proof-mining binary
+    `certify-alternating-chain` interval-certifies the resulting two-angle
+    dual inequalities with `--dual-check-all-branches --dual-dx-interval`.
+    This now certifies the fully alternating six-center obstruction (`g=5`,
+    e.g.
+    `Z_5(0.67)=3.720714706... > 3.72`) for every separating-axis branch,
+    replacing the local orientation-cell SAT cuts by a reusable
+    alternating-chain threshold.  The proof shape is
+    recorded in `doc/alternating_chain_dual.md`.  The four-square rows
+    (`g=3`, e.g. `Z_3(0.66)=2.261711772... > 2.26`) are numerically consistent
+    with the same threshold family and are now handled for atlas purposes by
+    the stronger four-strip interval theorem, which does not assume the
+    alternating side pattern.
+    The side-sequence reduction is now also explicit: for every total order
+    consistent with the line cells' strict y-interval partial order, maximal
+    alternating left/right edge-strip runs contribute their `Z_g(w)`
+    thresholds and every adjacent pair outside those runs contributes the
+    elementary center-distance gap from its maximum possible horizontal
+    separation.  The diagnostic `scripts/analyze_line_sat_side_chains.py`
+    verifies this reduction on the stored six-square rows, including the
+    `0.65 x 3.82` side-chain survivor as a `g=3` alternating run plus two
+    center-distance gaps.  With `--side-chain-cuts`, the line-SAT CEGAR loop
+    reproves all three six-center rows without orientation-cell cuts.
+
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT
@@ -771,6 +814,107 @@ grid as the first concrete target.
       four side-midpoint cells; use it to investigate whether the remaining
       obstruction is genuinely orientation-theoretic or whether an actual
       eight-square packing exists nearby.
+    - After the four-strip provenance refresh, the still-active SAT upper
+      sources are concentrated near the center-bound frontier rather than in
+      the thin-strip family.  The diagnostic
+      `scripts/sat_certificate_audit.py` prints the active SAT rows together
+      with the center-bound gap and the lazy-cut families used by the saved
+      certificate.  On the current atlas every remaining SAT row has
+      center-bound gap `1` or `2`; the gap-`2` rows are
+      `1.90 x 1.80`.  This suggests the next
+      genuinely mathematical target should be a stability/refinement of the
+      rectangle score proof or a finite family of local score cuts for the
+      near-`2 x 2` regime, not another alternating-strip theorem.
+    - The saved SAT proofs already use a small common library of sound local
+      obstructions: atlas subrectangle capacity, rotated atlas boxes,
+      three-center area, distance squeeze, ordered center chains, and a few
+      orientation/corner interval cuts.  The computational-atlas chapter now
+      spells out the three-center area and distance-squeeze lemmas alongside
+      the existing ordered-chain cell lemma.  A good proof-mining path is to
+      turn the remaining near-center-bound certificates into weighted
+      score/cover arguments using this local library, then retire the
+      corresponding `sat_certificate:*` sources the same way the four-strip
+      rows were retired.
+    - One more SAT row has been retired without using a SAT certificate:
+      `N_max(1.91,1.64) <= 6` now follows from an edge-demand finite-cover
+      theorem.  The smaller-strip direct bounds force any hypothetical
+      seven-center packing to hit the left, bottom, and top `0.05` edge strips;
+      an exact clique search in the cell compatibility graph proves that no
+      seven compatible cells can meet all three edge-demand families.  The
+      atlas source is `edge_demand_cell_cover:g0.05:left-bottom-top`, and the
+      symmetric `1.64 x 1.91` row follows by ordinary atlas symmetry.  This
+      reduces the active `sat_certificate:*` upper-source rows from `16` to
+      `15`.  The same theorem is worth trying on other edge-forced rows, but
+      the current direct certificate only covers this one row.  The audit tool
+      now has `--check-edge-demand`, which tests this exact obstruction against
+      the remaining SAT rows.  All other active edge-forced rows still have a
+      compatible cell clique satisfying their edge demands, so they need some
+      additional local obstruction such as area, distance-squeeze, ordered-chain,
+      or orientation information.
+    - Four further SAT rows are now retired by adding exactly those local
+      obstructions to the finite cell-cover argument.  On a `0.10` center-cell
+      grid, pairwise compatibility plus the three-center area and
+      distance-squeeze tests leave no compatible seven-cell selection for
+      `1.83 x 1.83` and `1.92 x 1.75`, and no compatible eight-cell selection
+      for `2.00 x 1.89`.  The same check proves `N_max(1.95,1.70) <= 6` after
+      the direct smaller-rectangle bounds force a hit in the left `0.10` edge
+      strip.  The atlas sources are
+      `local_obstruction_cell_cover:g0.1:area:squeeze` and
+      `local_obstruction_cell_cover:g0.1:left:area:squeeze`, with symmetric rows
+      following by atlas symmetry.  This reduces the active `sat_certificate:*`
+      upper-source rows to `11`.
+    - Adding translated direct-box capacities to the same finite-cover theorem
+      retires three more SAT upper sources.  The proof checks every selected
+      subfamily's axis-aligned bounding box against a table seeded by direct
+      upper-bound formulas and closed under non-SAT consistency propagation,
+      together with the already sound edge-demand, pairwise, area, and
+      distance-squeeze tests.  This proves `N_max(1.97,1.16) <= 5`,
+      `N_max(1.98,1.14) <= 5`, and `N_max(1.99,1.09) <= 5`, with sources
+      ending in `direct-box`.  The first two rows are resolved; `1.99 x 1.09`
+      still has lower `4`, upper `5`, but its upper provenance is no longer SAT.
+      A targeted translated rotated-box triple check then retires
+      `1.64 x 2.32`: using only primitive direction `(3,2)`, the finite cover
+      proves `N_max(1.64,2.32) <= 7`.  The active `sat_certificate:*`
+      upper-source rows are now down to `7`.  Broad rotated-box scans still time
+      out on the remaining active rows, so the next useful step is probably
+      certificate-specific rotated directions, a stronger search order for this
+      finite-cover theorem, or a non-SAT proof of the edge demands used by
+      `1.90 x 1.97`, `1.97 x 2.11`, `2.24 x 1.92`, and `2.47 x 1.98`.
+    - A terminal center-interval subdivision step in the same finite-cover
+      theorem now retires `1.90 x 1.80`, `1.90 x 1.97`, and `1.96 x 1.96`.
+      After the pairwise, area, distance-squeeze, and direct-box tests, a
+      surviving full selection is checked by exact interval subdivision of the
+      center boxes; no terminal box can realize all pairwise center distances
+      at least `1`.  For `1.96 x 1.96`, and for the edge-demand proof of
+      `1.90 x 1.97`, the search learns small interval-infeasible subsets
+      exposed by rejected full candidates and reuses them as sound finite-cover
+      cuts.  The resulting sources are
+      `local_obstruction_cell_cover:g0.1:area:squeeze:direct-box:center-interval8x50000`
+      and
+      `local_obstruction_cell_cover:g0.1:area:squeeze:direct-box:center-interval8x50000c4`,
+      plus
+      `local_obstruction_cell_cover:g0.1:left-right-bottom-top:area:squeeze:direct-box:center-interval8x50000c4`.
+      This resolves these rows and reduces active `sat_certificate:*` upper
+      sources to `4`.
+    - Coarser `0.20`-grid variants of the same theorem, with ordered-chain
+      cell obstructions and terminal center-interval subdivision, retire
+      `1.97 x 2.11`, `2.24 x 1.92`, and `2.47 x 1.98`.  Their edge demands
+      are justified by direct smaller-rectangle upper bounds, so the imported
+      sources are non-SAT finite covers:
+      `local_obstruction_cell_cover:g0.2:left-right-bottom:area:squeeze:chain:direct-box:center-interval8x50000c4`,
+      `local_obstruction_cell_cover:g0.2:left-bottom:area:squeeze:chain:direct-box:center-interval8x50000c4`,
+      and
+      `local_obstruction_cell_cover:g0.2:bottom-top:area:squeeze:chain:direct-box:center-interval8x50000c4`.
+      The final active SAT row, `1.71 x 3.60`, is now retired by a row-transfer
+      finite-cover theorem.  The proof scans the `0.10` center grid row by row,
+      with a finite state consisting of recent row masks, and allows only
+      transitions that satisfy pairwise cell compatibility plus the local
+      three-cell area, distance-squeeze, and ordered-chain lemmas.  This
+      over-approximation has maximum count `11`, giving
+      `N_max(1.71,3.60) <= 11` with source
+      `row_transfer_cell_cover:g0.1:area:squeeze:chain3`.  After importing this
+      source and running atlas closure, `scripts/sat_certificate_audit.py`
+      reports no active `sat_certificate:*` upper-source rows.
 16. Park unavoidable-set search for now, but keep the workflow available for
     later proof mining.  Current state:
 
