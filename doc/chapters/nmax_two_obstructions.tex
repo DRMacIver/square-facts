@@ -66,6 +66,15 @@ center-coordinate bound.  The sharper support form now records the actual
 horizontal or vertical half-width: a square with displayed side direction
 \((c,s)\) lying beyond any horizontal or vertical supporting line has its
 center at least \((|c|+|s|)/2\) past that line, in the appropriate direction.
+Lean now checks the converses too, so side support is equivalent to the
+corresponding sharp center-coordinate inequality.  Thus the remaining
+central-crossing alternative is formalized as the failure of all four such
+inequalities: if the outside square has center \((x,y)\), then
+\[
+  -\frac{1+|c|+|s|}{2}<x<\frac{1+|c|+|s|}{2},
+  \qquad
+  -\frac{1+|c|+|s|}{2}<y<\frac{1+|c|+|s|}{2}.
+\]
 It also packages the adjacent-side branches for arbitrarily rotated outside
 squares once the corresponding coordinate gap has been supplied; for the
 right/upper branch this gap is

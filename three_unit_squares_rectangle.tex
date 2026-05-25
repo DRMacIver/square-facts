@@ -75,6 +75,10 @@ also checks that one naive northwest-support shortcut is false: the scalar step
 cannot be reduced to independent one-square positive-part bounds.  It has not
 yet checked the central-crossing compact branch, where an outside rotated square
 need not lie beyond a single supporting side of the normalized central square.
+Lean now makes this alternative precise by proving that side support is
+equivalent to the corresponding sharp center-coordinate inequality with
+half-width $(|c|+|s|)/2$; central crossing is failure of all four such
+inequalities.
 \end{remark}
 
 \section{Elementary metric estimates}\label{sec:metric}

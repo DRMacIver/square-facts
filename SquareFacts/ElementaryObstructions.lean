@@ -6298,6 +6298,226 @@ lemma center_secondCoord_le_neg_half_add_half_abs_sum_of_openUnitSquare_below
   rw [abs_neg] at hbound
   linarith
 
+/--
+Horizontal projection radius of a rotated open unit square.
+
+Every point of the square has first coordinate within the sharp horizontal
+half-width `(|c| + |s|) / 2` of the center.
+-/
+lemma abs_firstCoord_sub_center_le_half_abs_sum_of_mem_openUnitSquare
+    {q z : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hz : z ∈ openUnitSquare q c s) :
+    |z.1 - q.1| ≤ (|c| + |s|) / 2 := by
+  rcases (by simpa [openUnitSquare] using hz) with ⟨hα_raw, hβ_raw⟩
+  let α : ℝ := (z.1 - q.1) * c + (z.2 - q.2) * s
+  let β : ℝ := -(z.1 - q.1) * s + (z.2 - q.2) * c
+  have hα : |α| ≤ (1 : ℝ) / 2 := le_of_lt (by simpa [α] using hα_raw)
+  have hβ : |β| ≤ (1 : ℝ) / 2 := by
+    have hrewrite :
+        (q.1 - z.1) * s + (z.2 - q.2) * c =
+          -(z.1 - q.1) * s + (z.2 - q.2) * c := by ring
+    exact le_of_lt (by simpa [β, hrewrite] using hβ_raw)
+  have hcoord : z.1 - q.1 = α * c - β * s := by
+    dsimp [α, β]
+    calc
+      z.1 - q.1 = (c ^ 2 + s ^ 2) * (z.1 - q.1) := by
+        rw [hcircle]
+        ring
+      _ =
+          ((z.1 - q.1) * c + (z.2 - q.2) * s) * c
+            - (-(z.1 - q.1) * s + (z.2 - q.2) * c) * s := by ring
+  have htri : |α * c - β * s| ≤ |α * c| + |β * s| := by
+    simpa [sub_eq_add_neg, abs_neg] using abs_add_le (α * c) (-(β * s))
+  have hαc : |α * c| ≤ ((1 : ℝ) / 2) * |c| := by
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_right hα (abs_nonneg c)
+  have hβs : |β * s| ≤ ((1 : ℝ) / 2) * |s| := by
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_right hβ (abs_nonneg s)
+  calc
+    |z.1 - q.1| = |α * c - β * s| := by rw [hcoord]
+    _ ≤ |α * c| + |β * s| := htri
+    _ ≤ ((1 : ℝ) / 2) * |c| + ((1 : ℝ) / 2) * |s| := add_le_add hαc hβs
+    _ = (|c| + |s|) / 2 := by ring
+
+/--
+Vertical projection radius of a rotated open unit square.
+
+Every point of the square has second coordinate within the sharp vertical
+half-width `(|c| + |s|) / 2` of the center.
+-/
+lemma abs_secondCoord_sub_center_le_half_abs_sum_of_mem_openUnitSquare
+    {q z : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hz : z ∈ openUnitSquare q c s) :
+    |z.2 - q.2| ≤ (|c| + |s|) / 2 := by
+  rcases (by simpa [openUnitSquare] using hz) with ⟨hα_raw, hβ_raw⟩
+  let α : ℝ := (z.1 - q.1) * c + (z.2 - q.2) * s
+  let β : ℝ := -(z.1 - q.1) * s + (z.2 - q.2) * c
+  have hα : |α| ≤ (1 : ℝ) / 2 := le_of_lt (by simpa [α] using hα_raw)
+  have hβ : |β| ≤ (1 : ℝ) / 2 := by
+    have hrewrite :
+        (q.1 - z.1) * s + (z.2 - q.2) * c =
+          -(z.1 - q.1) * s + (z.2 - q.2) * c := by ring
+    exact le_of_lt (by simpa [β, hrewrite] using hβ_raw)
+  have hcoord : z.2 - q.2 = α * s + β * c := by
+    dsimp [α, β]
+    calc
+      z.2 - q.2 = (c ^ 2 + s ^ 2) * (z.2 - q.2) := by
+        rw [hcircle]
+        ring
+      _ =
+          ((z.1 - q.1) * c + (z.2 - q.2) * s) * s
+            + (-(z.1 - q.1) * s + (z.2 - q.2) * c) * c := by ring
+  have htri : |α * s + β * c| ≤ |α * s| + |β * c| := abs_add_le _ _
+  have hαs : |α * s| ≤ ((1 : ℝ) / 2) * |s| := by
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_right hα (abs_nonneg s)
+  have hβc : |β * c| ≤ ((1 : ℝ) / 2) * |c| := by
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_right hβ (abs_nonneg c)
+  calc
+    |z.2 - q.2| = |α * s + β * c| := by rw [hcoord]
+    _ ≤ |α * s| + |β * c| := htri
+    _ ≤ ((1 : ℝ) / 2) * |s| + ((1 : ℝ) / 2) * |c| := add_le_add hαs hβc
+    _ = (|c| + |s|) / 2 := by ring
+
+/--
+Sharp converse to the right-support bound.
+-/
+lemma openUnitSquare_right_of_center_firstCoord_ge_half_add_half_abs_sum
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hcenter : ((1 : ℝ) + |c| + |s|) / 2 ≤ q.1) :
+    ∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.1 := by
+  intro z hz
+  have hproj :=
+    abs_firstCoord_sub_center_le_half_abs_sum_of_mem_openUnitSquare hcircle hz
+  have hlow : -((|c| + |s|) / 2) ≤ z.1 - q.1 := (abs_le.mp hproj).1
+  linarith
+
+/--
+Sharp converse to the left-support bound.
+-/
+lemma openUnitSquare_left_of_center_firstCoord_le_neg_half_add_half_abs_sum
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hcenter : q.1 ≤ -(((1 : ℝ) + |c| + |s|) / 2)) :
+    ∀ {z : Point}, z ∈ openUnitSquare q c s → z.1 ≤ -(1 : ℝ) / 2 := by
+  intro z hz
+  have hproj :=
+    abs_firstCoord_sub_center_le_half_abs_sum_of_mem_openUnitSquare hcircle hz
+  have hupper : z.1 - q.1 ≤ (|c| + |s|) / 2 := (abs_le.mp hproj).2
+  linarith
+
+/--
+Sharp converse to the upper-support bound.
+-/
+lemma openUnitSquare_above_of_center_secondCoord_ge_half_add_half_abs_sum
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hcenter : ((1 : ℝ) + |c| + |s|) / 2 ≤ q.2) :
+    ∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.2 := by
+  intro z hz
+  have hproj :=
+    abs_secondCoord_sub_center_le_half_abs_sum_of_mem_openUnitSquare hcircle hz
+  have hlow : -((|c| + |s|) / 2) ≤ z.2 - q.2 := (abs_le.mp hproj).1
+  linarith
+
+/--
+Sharp converse to the lower-support bound.
+-/
+lemma openUnitSquare_below_of_center_secondCoord_le_neg_half_add_half_abs_sum
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hcenter : q.2 ≤ -(((1 : ℝ) + |c| + |s|) / 2)) :
+    ∀ {z : Point}, z ∈ openUnitSquare q c s → z.2 ≤ -(1 : ℝ) / 2 := by
+  intro z hz
+  have hproj :=
+    abs_secondCoord_sub_center_le_half_abs_sum_of_mem_openUnitSquare hcircle hz
+  have hupper : z.2 - q.2 ≤ (|c| + |s|) / 2 := (abs_le.mp hproj).2
+  linarith
+
+/--
+Side support to the right is exactly the sharp center-coordinate bound.
+-/
+lemma openUnitSquare_right_iff_center_firstCoord_ge_half_add_half_abs_sum
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.1) ↔
+      ((1 : ℝ) + |c| + |s|) / 2 ≤ q.1 := by
+  constructor
+  · exact center_firstCoord_ge_half_add_half_abs_sum_of_openUnitSquare_right hcircle
+  · exact openUnitSquare_right_of_center_firstCoord_ge_half_add_half_abs_sum hcircle
+
+/--
+Side support to the left is exactly the sharp center-coordinate bound.
+-/
+lemma openUnitSquare_left_iff_center_firstCoord_le_neg_half_add_half_abs_sum
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (∀ {z : Point}, z ∈ openUnitSquare q c s → z.1 ≤ -(1 : ℝ) / 2) ↔
+      q.1 ≤ -(((1 : ℝ) + |c| + |s|) / 2) := by
+  constructor
+  · exact center_firstCoord_le_neg_half_add_half_abs_sum_of_openUnitSquare_left hcircle
+  · exact openUnitSquare_left_of_center_firstCoord_le_neg_half_add_half_abs_sum hcircle
+
+/--
+Side support above is exactly the sharp center-coordinate bound.
+-/
+lemma openUnitSquare_above_iff_center_secondCoord_ge_half_add_half_abs_sum
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.2) ↔
+      ((1 : ℝ) + |c| + |s|) / 2 ≤ q.2 := by
+  constructor
+  · exact center_secondCoord_ge_half_add_half_abs_sum_of_openUnitSquare_above hcircle
+  · exact openUnitSquare_above_of_center_secondCoord_ge_half_add_half_abs_sum hcircle
+
+/--
+Side support below is exactly the sharp center-coordinate bound.
+-/
+lemma openUnitSquare_below_iff_center_secondCoord_le_neg_half_add_half_abs_sum
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (∀ {z : Point}, z ∈ openUnitSquare q c s → z.2 ≤ -(1 : ℝ) / 2) ↔
+      q.2 ≤ -(((1 : ℝ) + |c| + |s|) / 2) := by
+  constructor
+  · exact center_secondCoord_le_neg_half_add_half_abs_sum_of_openUnitSquare_below hcircle
+  · exact openUnitSquare_below_of_center_secondCoord_le_neg_half_add_half_abs_sum hcircle
+
+/--
+Algebraic form of the central-crossing alternative.
+
+For a square with displayed unit orientation, failing to lie beyond any of the
+four supporting sides of the normalized central square is exactly the statement
+that its center lies strictly inside the box cut out by the sharp horizontal and
+vertical projection half-widths.
+-/
+lemma not_sideSupported_openUnitSquare_iff_center_inside_support_box
+    {q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    (¬ (∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.1) ∧
+      ¬ (∀ {z : Point}, z ∈ openUnitSquare q c s → z.1 ≤ -(1 : ℝ) / 2) ∧
+      ¬ (∀ {z : Point}, z ∈ openUnitSquare q c s → (1 : ℝ) / 2 ≤ z.2) ∧
+      ¬ (∀ {z : Point}, z ∈ openUnitSquare q c s → z.2 ≤ -(1 : ℝ) / 2)) ↔
+      q.1 < ((1 : ℝ) + |c| + |s|) / 2 ∧
+        -(((1 : ℝ) + |c| + |s|) / 2) < q.1 ∧
+        q.2 < ((1 : ℝ) + |c| + |s|) / 2 ∧
+        -(((1 : ℝ) + |c| + |s|) / 2) < q.2 := by
+  rw [openUnitSquare_right_iff_center_firstCoord_ge_half_add_half_abs_sum hcircle,
+    openUnitSquare_left_iff_center_firstCoord_le_neg_half_add_half_abs_sum hcircle,
+    openUnitSquare_above_iff_center_secondCoord_ge_half_add_half_abs_sum hcircle,
+    openUnitSquare_below_iff_center_secondCoord_le_neg_half_add_half_abs_sum hcircle]
+  constructor
+  · intro h
+    exact ⟨lt_of_not_ge h.1, lt_of_not_ge h.2.1, lt_of_not_ge h.2.2.1,
+      lt_of_not_ge h.2.2.2⟩
+  · intro h
+    exact ⟨not_le_of_gt h.1, not_le_of_gt h.2.1, not_le_of_gt h.2.2.1,
+      not_le_of_gt h.2.2.2⟩
+
 lemma sqDistance_ge_four_of_firstCoord_opposite
     {B C : Point}
     (hB : 1 ≤ B.1) (hC : C.1 ≤ -1) :

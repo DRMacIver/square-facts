@@ -123,7 +123,7 @@ disjunctive threshold.  Lean wires this into the arbitrary-orientation
 right/upper adjacent branch, reflects it to the other adjacent side positions,
 and packages the resulting arbitrary-orientation side-supported compact branch.
 The remaining center-area work is therefore the central-crossing case, where an
-outside rotated square is not supplied with a genuine supporting side of the
+outside rotated square fails all four sharp side-support inequalities for the
 normalized central square.  Numerical testing did not find a counterexample to
 the center-area lemma, but the formal proof still needs a real argument for that
 case rather than a new assumed input.
@@ -318,6 +318,22 @@ used for the even wide-strip lower thresholds.
   four sides, with horizontal or vertical half-width `(|c| + |s|) / 2`.
   These remove the displayed-sign artefact from the remaining adjacent-contact
   branch.
+- `SquareFacts.ElementaryObstructions.abs_firstCoord_sub_center_le_half_abs_sum_of_mem_openUnitSquare`,
+  `SquareFacts.ElementaryObstructions.abs_secondCoord_sub_center_le_half_abs_sum_of_mem_openUnitSquare`,
+  `SquareFacts.ElementaryObstructions.openUnitSquare_right_of_center_firstCoord_ge_half_add_half_abs_sum`,
+  `SquareFacts.ElementaryObstructions.openUnitSquare_left_of_center_firstCoord_le_neg_half_add_half_abs_sum`,
+  `SquareFacts.ElementaryObstructions.openUnitSquare_above_of_center_secondCoord_ge_half_add_half_abs_sum`,
+  `SquareFacts.ElementaryObstructions.openUnitSquare_below_of_center_secondCoord_le_neg_half_add_half_abs_sum`,
+  `SquareFacts.ElementaryObstructions.openUnitSquare_right_iff_center_firstCoord_ge_half_add_half_abs_sum`,
+  `SquareFacts.ElementaryObstructions.openUnitSquare_left_iff_center_firstCoord_le_neg_half_add_half_abs_sum`,
+  `SquareFacts.ElementaryObstructions.openUnitSquare_above_iff_center_secondCoord_ge_half_add_half_abs_sum`,
+  `SquareFacts.ElementaryObstructions.openUnitSquare_below_iff_center_secondCoord_le_neg_half_add_half_abs_sum`,
+  and
+  `SquareFacts.ElementaryObstructions.not_sideSupported_openUnitSquare_iff_center_inside_support_box`:
+  check the converses to the sharp side-support bounds.  A square lies beyond a
+  supporting side exactly when the corresponding center coordinate is at least
+  the projected half-width past that side; failing all four side supports is
+  therefore the strict central-crossing support box condition on its center.
 - `SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides`
   and
   `SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides`:

@@ -435,6 +435,17 @@ SquareFacts.ElementaryObstructions.center_firstCoord_ge_half_add_half_abs_sum_of
 SquareFacts.ElementaryObstructions.center_secondCoord_ge_half_add_half_abs_sum_of_openUnitSquare_above
 SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_half_add_half_abs_sum_of_openUnitSquare_left
 SquareFacts.ElementaryObstructions.center_secondCoord_le_neg_half_add_half_abs_sum_of_openUnitSquare_below
+SquareFacts.ElementaryObstructions.abs_firstCoord_sub_center_le_half_abs_sum_of_mem_openUnitSquare
+SquareFacts.ElementaryObstructions.abs_secondCoord_sub_center_le_half_abs_sum_of_mem_openUnitSquare
+SquareFacts.ElementaryObstructions.openUnitSquare_right_of_center_firstCoord_ge_half_add_half_abs_sum
+SquareFacts.ElementaryObstructions.openUnitSquare_left_of_center_firstCoord_le_neg_half_add_half_abs_sum
+SquareFacts.ElementaryObstructions.openUnitSquare_above_of_center_secondCoord_ge_half_add_half_abs_sum
+SquareFacts.ElementaryObstructions.openUnitSquare_below_of_center_secondCoord_le_neg_half_add_half_abs_sum
+SquareFacts.ElementaryObstructions.openUnitSquare_right_iff_center_firstCoord_ge_half_add_half_abs_sum
+SquareFacts.ElementaryObstructions.openUnitSquare_left_iff_center_firstCoord_le_neg_half_add_half_abs_sum
+SquareFacts.ElementaryObstructions.openUnitSquare_above_iff_center_secondCoord_ge_half_add_half_abs_sum
+SquareFacts.ElementaryObstructions.openUnitSquare_below_iff_center_secondCoord_le_neg_half_add_half_abs_sum
+SquareFacts.ElementaryObstructions.not_sideSupported_openUnitSquare_iff_center_inside_support_box
 SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides
 SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides
 SquareFacts.ElementaryObstructions.sameSideRight_triangleArea_ge_half
@@ -924,7 +935,12 @@ reuse.
    statement.  It also checks that arbitrary disjoint rotated outside squares do
    not automatically lie beyond one side-supporting line of the normalized
    central square, so the remaining compact branch still needs a real
-   contact/sliding or direct rotated-contact estimate.  The recovered
+   contact/sliding or direct rotated-contact estimate.  Lean now also proves
+   the converse to the sharp side-support bounds: lying beyond a side is
+   equivalent to the corresponding center coordinate being at least the
+   projected half-width `(|c| + |s|) / 2` past that supporting line.  Thus the
+   central-crossing alternative is formalized as a strict box condition on the
+   outside center relative to these four sharp support thresholds.  The recovered
    `three_unit_squares_rectangle.tex` proof sketch follows this intended
    minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
    classification and monotone-sliding determinant steps are not yet justified
@@ -1062,4 +1078,6 @@ reuse.
    checked and connected to the adjacent-contact center-area argument through
    the arbitrary-orientation side-supported branch.  The remaining compact
    center-area work is the central-crossing case: side support of each outside
-   square is not automatic for arbitrary rotations.
+   square is not automatic for arbitrary rotations, and Lean now records this
+   alternative as failure of the four sharp center-coordinate support
+   inequalities.
