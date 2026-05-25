@@ -435,6 +435,30 @@ lemma ratio_bounds_of_neg_pos_signs
     nlinarith
 
 /--
+Endpoint-coordinate order from the first-quadrant orientation cross-order.
+
+For nonnegative unit orientations `(c, s)` and `(p, q)`, the inequality
+`p * s <= q * c` says that the second orientation is counterclockwise from the
+first inside the first quadrant.  In coordinates this forces `p <= c` and
+`s <= q`.  This is the endpoint-order fact needed by the remaining scalar
+endpoint inequalities.
+-/
+lemma endpoint_coordinate_order_of_cross_le
+    {c s p q : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s) (hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
+    (hcircle₁ : c ^ 2 + s ^ 2 = 1)
+    (hcircle₂ : p ^ 2 + q ^ 2 = 1)
+    (horder : p * s ≤ q * c) :
+    p ≤ c ∧ s ≤ q := by
+  have hmul_nonneg : 0 ≤ p * s := mul_nonneg hp0 hs0
+  have hsq_order : (p * s) ^ 2 ≤ (q * c) ^ 2 :=
+    (sq_le_sq₀ hmul_nonneg (mul_nonneg hq0 hc0)).2 horder
+  have hp_sq_le_c_sq : p ^ 2 ≤ c ^ 2 := by nlinarith
+  have hs_sq_le_q_sq : s ^ 2 ≤ q ^ 2 := by nlinarith
+  exact ⟨(sq_le_sq₀ hp0 hc0).1 hp_sq_le_c_sq,
+    (sq_le_sq₀ hs0 hq0).1 hs_sq_le_q_sq⟩
+
+/--
 Representative northwest sign case reduced to endpoint threshold inequalities.
 
 In the nonzero-coordinate case, once the two endpoint ratios `s / c` and

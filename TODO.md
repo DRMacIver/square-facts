@@ -138,8 +138,9 @@ bound the ratio `alpha / beta` between `s / c` and `q / p` when the displayed
 coordinates are nonzero.  Lean now checks this representative sign
 simplification, and it also checks the concave-quadratic interpolation step
 showing that a squared threshold at an intermediate ratio follows from the two
-endpoint thresholds.  Lean also checks the nonzero-coordinate wrapper: under
-this sign case, the two endpoint threshold inequalities imply the full squared
+endpoint thresholds.  Lean also checks the endpoint-coordinate order forced by
+the orientation cross-inequality, and the nonzero-coordinate wrapper: under this
+sign case, the two endpoint threshold inequalities imply the full squared
 threshold conclusion.  Thus the remaining work in this representative sign case
 is the endpoint inequalities and the zero-coordinate endpoint cases, not an
 unstructured polynomial certificate.
@@ -595,6 +596,7 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.concave_quadratic_threshold_of_endpoints`,
   `SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_neg_pos_signs`,
   `SquareFacts.ElementaryObstructions.ratio_bounds_of_neg_pos_signs`,
+  `SquareFacts.ElementaryObstructions.endpoint_coordinate_order_of_cross_le`,
   `SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds`,
   `SquareFacts.ElementaryObstructions.axisRight_actualSupport_threshold_disjunction`,
   `SquareFacts.ElementaryObstructions.axisUpper_actualSupport_threshold_disjunction`,

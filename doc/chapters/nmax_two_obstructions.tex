@@ -198,10 +198,11 @@ expression simplifies to
 and the two sign inequalities bound the ratio \(\alpha/\beta\) between the
 corresponding orientation ratios (away from zero-coordinate endpoint cases).
 Lean now checks this representative sign simplification, the ratio bounds, and
-the nonzero-coordinate wrapper reducing the full squared-threshold conclusion to
-the two endpoint threshold inequalities.  Thus the intended scalar route for
-that branch is to prove the endpoint inequalities and handle the zero-coordinate
-endpoint cases; it is not a new assumed input.
+the endpoint-coordinate order forced by the orientation cross-inequality, as
+well as the nonzero-coordinate wrapper reducing the full squared-threshold
+conclusion to the two endpoint threshold inequalities.  Thus the intended
+scalar route for that branch is to prove the endpoint inequalities and handle
+the zero-coordinate endpoint cases; it is not a new assumed input.
 Lean also applies the earlier not-southeast observation to the natural finite-axis
 relative-separation threshold: if either outside square's southeast-oriented
 displayed second normal supplies the separating axis, then the determinant is
