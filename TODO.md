@@ -2613,8 +2613,12 @@ grid as the first concrete target.
       adds three orientation no-goods from eight expansion checks, but an
       80-iteration replay still hits the iteration limit after eight
       orientation cuts and spends about `72s` in speculative expansion checks.
-      Treat this as a proof-mining mode rather than a routine inner-loop
-      setting.
+      The cheaper `expanded-neighborhood` mode spends the budget only on
+      immediate neighboring enlargements; on the first cut it adds five
+      certified no-goods from eight checks, but an 80-iteration run with four
+      expansion checks per cut still hits the same limit with the same `72s`
+      expansion cost.  Treat these modes as proof-mining tools rather than
+      routine inner-loop settings.
 16. Park unavoidable-set search for now, but keep the workflow available for
     later proof mining.  Current state:
 
