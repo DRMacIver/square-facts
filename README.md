@@ -707,6 +707,7 @@ SquareFacts.WideStrip.right_endpoint_le_left_endpoint_of_disjoint_Ioo_of_ordered
 SquareFacts.WideStrip.ordered_interval_endpoints_of_disjoint_Ioo_chain
 SquareFacts.WideStrip.ordered_middle_unit_intervals_endpoint_distance_lower
 SquareFacts.WideStrip.disjoint_ordered_middle_unit_intervals_endpoint_distance_lower
+SquareFacts.WideStrip.finite_middle_unit_intervals_endpoint_distance_lower
 SquareFacts.WideStrip.no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_five_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
@@ -803,10 +804,11 @@ reuse.
    checks the width-`tau` ordered-triple endpoint-distance core used in the
    exact very-narrow strip proof, the rectangle-diagonal endpoint upper bound,
    the ordered one-dimensional interval-packing count, the ordering of disjoint
-   intervals from sorted marked foot parameters, and the final `n - 1 <= D` to
+   intervals from sorted marked foot parameters, the finite sorting wrapper for
+   unordered middle intervals, and the final `n - 1 <= D` to
    `n <= floor(D) + 1` conversion; the remaining theorem-level work there is
-   extracting the line-chord intervals from the square geometry and enumerating
-   the middle chords by foot parameter.  The offset chord package remains strict
+   extracting the line-chord interval hypotheses from the square geometry.  The
+   offset chord package remains strict
    where the open-square model requires it.  The
    construction chapter now has checked
    versions of the diagonal chain, side-midpoint three-center seed,

@@ -197,6 +197,84 @@ lemma disjoint_ordered_middle_unit_intervals_endpoint_distance_lower
       hcontains hfoot_order hdisj)
 
 /--
+Unordered finite endpoint-chord interval packing.
+
+The middle chord intervals are indexed by `Fin k` with no order assumption.
+Lean sorts them by their marked foot parameters using `Tuple.sort`, then feeds
+the sorted Nat-indexed chain to
+`disjoint_ordered_middle_unit_intervals_endpoint_distance_lower`.
+-/
+lemma finite_middle_unit_intervals_endpoint_distance_lower
+    {k : ℕ} {ell : ℝ} {l u f : Fin k → ℝ}
+    (hell : 1 ≤ ell)
+    (hleft : ∀ i, (1 : ℝ) / 2 ≤ l i)
+    (hright : ∀ i, u i ≤ ell - (1 : ℝ) / 2)
+    (hcontains : ∀ i, l i < f i ∧ f i < u i)
+    (hdisj : Pairwise
+      (fun i j : Fin k =>
+        Disjoint (Set.Ioo (l i) (u i)) (Set.Ioo (l j) (u j))))
+    (hlen : ∀ i, 1 ≤ u i - l i) :
+    (k : ℝ) + 1 ≤ ell := by
+  classical
+  cases k with
+  | zero =>
+      simpa using hell
+  | succ k =>
+      let σ : Equiv.Perm (Fin (k + 1)) := Tuple.sort f
+      let l' : ℕ → ℝ := fun i =>
+        if hi : i ≤ k then l (σ ⟨i, Nat.lt_succ_of_le hi⟩) else l (σ 0)
+      let u' : ℕ → ℝ := fun i =>
+        if hi : i ≤ k then u (σ ⟨i, Nat.lt_succ_of_le hi⟩) else u (σ 0)
+      let f' : ℕ → ℝ := fun i =>
+        if hi : i ≤ k then f (σ ⟨i, Nat.lt_succ_of_le hi⟩) else f (σ 0)
+      have hmono : Monotone (f ∘ σ) := Tuple.monotone_sort f
+      have hleft' : (1 : ℝ) / 2 ≤ l' 0 := by
+        have h0 : 0 ≤ k := by omega
+        simpa [l', h0] using hleft (σ ⟨0, Nat.lt_succ_of_le h0⟩)
+      have hright' : ∀ i, i < k + 1 → u' i ≤ ell - (1 : ℝ) / 2 := by
+        intro i hi
+        have hle : i ≤ k := by omega
+        simpa [u', hle] using hright (σ ⟨i, Nat.lt_succ_of_le hle⟩)
+      have hcontains' : ∀ i, i < k + 1 → l' i < f' i ∧ f' i < u' i := by
+        intro i hi
+        have hle : i ≤ k := by omega
+        simpa [l', u', f', hle] using hcontains (σ ⟨i, Nat.lt_succ_of_le hle⟩)
+      have hfoot_order' : ∀ i, i + 1 < k + 1 → f' i ≤ f' (i + 1) := by
+        intro i hi
+        have hi0 : i ≤ k := by omega
+        have hsucc : i + 1 ≤ k := by omega
+        have hle_fin :
+            (⟨i, Nat.lt_succ_of_le hi0⟩ : Fin (k + 1)) ≤
+              ⟨i + 1, Nat.lt_succ_of_le hsucc⟩ := by
+          rw [Fin.le_def]
+          exact Nat.le_succ i
+        simpa [f', hi0, hsucc] using hmono hle_fin
+      have hdisj' : ∀ i, i + 1 < k + 1 →
+          Disjoint (Set.Ioo (l' i) (u' i))
+            (Set.Ioo (l' (i + 1)) (u' (i + 1))) := by
+        intro i hi
+        have hi0 : i ≤ k := by omega
+        have hsucc : i + 1 ≤ k := by omega
+        have hneq :
+            σ ⟨i, Nat.lt_succ_of_le hi0⟩ ≠
+              σ ⟨i + 1, Nat.lt_succ_of_le hsucc⟩ := by
+          intro hσ
+          have hfin :
+              (⟨i, Nat.lt_succ_of_le hi0⟩ : Fin (k + 1)) =
+                ⟨i + 1, Nat.lt_succ_of_le hsucc⟩ :=
+            Equiv.injective σ hσ
+          exact (by omega : i ≠ i + 1) (congrArg Fin.val hfin)
+        simpa [l', u', hi0, hsucc] using hdisj hneq
+      have hlen' : ∀ i, i < k + 1 → 1 ≤ u' i - l' i := by
+        intro i hi
+        have hle : i ≤ k := by omega
+        simpa [l', u', hle] using hlen (σ ⟨i, Nat.lt_succ_of_le hle⟩)
+      simpa [Nat.cast_add, Nat.cast_one] using
+        disjoint_ordered_middle_unit_intervals_endpoint_distance_lower
+          (k := k + 1) (ell := ell) (l := l') (u := u') (f := f')
+          hell hleft' hright' hcontains' hfoot_order' hdisj' hlen'
+
+/--
 Odd-cardinality ordered upper-bound bridge for
 Corollary `cor:exact-wide-sheared-strip-bands`.
 

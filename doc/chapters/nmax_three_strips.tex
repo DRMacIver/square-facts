@@ -351,10 +351,10 @@ distance, and the resulting closed short-offset hypothesis gives endpoint
 distance at least \(2\) for the three-center obstruction.  Lean also checks the
 endpoint upper bound by the rectangle diagonal, the ordered one-dimensional
 interval-packing count used below, the ordering of disjoint intervals from
-sorted marked foot parameters, and the final conversion from \(n-1\leq D\) to
+sorted marked foot parameters, the finite sorting wrapper for unordered middle
+intervals, and the final conversion from \(n-1\leq D\) to
 \(n\leq\floor D+1\).  The remaining theorem-level formalisation work is to
-extract the chord intervals from the square-line intersections and enumerate
-the middle chords by foot parameter.
+extract the chord interval hypotheses from the square-line intersections.
 
 Intersect all \(n\) squares with the endpoint line.  The two endpoint squares
 contribute inward half-chords of length at least \(1/2\).  For each middle

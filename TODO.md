@@ -925,6 +925,7 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.WideStrip.ordered_interval_endpoints_of_disjoint_Ioo_chain`,
   `SquareFacts.WideStrip.ordered_middle_unit_intervals_endpoint_distance_lower`,
   `SquareFacts.WideStrip.disjoint_ordered_middle_unit_intervals_endpoint_distance_lower`,
+  `SquareFacts.WideStrip.finite_middle_unit_intervals_endpoint_distance_lower`,
   and `SquareFacts.WideStrip.nat_le_floor_add_one_of_pred_le`:
   checked the width-`tau` height-ordered triple endpoint-distance core used in
   Theorem `thm:exact-very-narrow-strip`.  This proves the determinant area
@@ -933,10 +934,11 @@ used for the even wide-strip lower thresholds.
   ordered-rectangle wrapper.  It also packages the endpoint upper bound by the
   ambient rectangle diagonal, the ordered one-dimensional interval-packing
   count, the ordering of disjoint intervals from sorted marked foot parameters,
-  and the final `n - 1 <= D` to `n <= floor(D) + 1` conversion.  The remaining
-  Lean work for the theorem is extracting the chord intervals from the
-  square-line intersections and enumerating the middle chords by foot parameter,
-  not these local endpoint, interval-ordering/counting, or floor steps.
+  the finite sorting wrapper for unordered middle intervals, and the final
+  `n - 1 <= D` to `n <= floor(D) + 1` conversion.  The remaining Lean work for
+  the theorem is extracting the chord interval hypotheses from the square-line
+  intersections, not these local endpoint, interval-ordering/counting, sorting,
+  or floor steps.
 - `SquareFacts.ElementaryObstructions.horizontal_gap_le_rectangle_width`,
   `SquareFacts.ElementaryObstructions.vertical_gap_le_rectangle_height`,
   `SquareFacts.ElementaryObstructions.width_le_half_of_area_le_gap`,
