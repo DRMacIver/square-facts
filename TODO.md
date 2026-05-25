@@ -139,13 +139,15 @@ coordinates are nonzero.  Lean now checks this representative sign
 simplification, and it also checks the concave-quadratic interpolation step
 showing that a squared threshold at an intermediate ratio follows from the two
 endpoint thresholds.  Lean also checks the endpoint-coordinate order forced by
-the orientation cross-inequality, the same-orientation boundary inequality, the
-vertical boundary inequality for the left ratio endpoint, the horizontal
-boundary inequality for the right ratio endpoint, and the nonzero-coordinate
-wrapper: under this sign case, the two endpoint threshold inequalities imply
-the full squared threshold conclusion.  Thus the remaining work in this
-representative sign case is the general endpoint inequalities and the remaining
-zero-coordinate endpoint cases, not an unstructured polynomial certificate.
+the orientation cross-inequality, both same-orientation endpoint inequalities,
+the horizontal and vertical boundary inequalities for the left ratio endpoint,
+the horizontal boundary inequality for the right ratio endpoint, and the
+nonzero-coordinate wrapper: under this sign case, the two endpoint threshold
+inequalities imply the full squared threshold conclusion.  The same-orientation
+subcase is now packaged all the way through that wrapper.  Thus the remaining
+work in this representative sign case is the general endpoint inequalities and
+the remaining zero-coordinate endpoint cases, not an unstructured polynomial
+certificate.
 Lean now also records that this cannot be reduced to independent one-square
 positive-part threshold bounds: the axis-aligned orientation with northwest
 weight `(1, 0)` is already a counterexample to that decomposition.
@@ -601,9 +603,12 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.endpoint_coordinate_order_of_cross_le`,
   `SquareFacts.ElementaryObstructions.one_le_add_of_nonneg_unit`,
   `SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_same_orientation`,
+  `SquareFacts.ElementaryObstructions.actualSupport_right_endpoint_threshold_of_same_orientation`,
+  `SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_horizontal_orientation`,
   `SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_vertical_orientation`,
   `SquareFacts.ElementaryObstructions.actualSupport_right_endpoint_threshold_of_horizontal_orientation`,
   `SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds`,
+  `SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_same_orientation`,
   `SquareFacts.ElementaryObstructions.axisRight_actualSupport_threshold_disjunction`,
   `SquareFacts.ElementaryObstructions.axisUpper_actualSupport_threshold_disjunction`,
   `SquareFacts.ElementaryObstructions.single_actualSupport_positive_part_bound_counterexample`,

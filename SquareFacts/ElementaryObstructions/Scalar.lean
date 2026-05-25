@@ -499,6 +499,33 @@ lemma actualSupport_left_endpoint_threshold_of_same_orientation
   exact le_of_mul_le_mul_left hmul (sq_pos_of_ne_zero hc)
 
 /--
+Right-endpoint form of the same-orientation boundary case.
+
+When the two displayed orientations coincide, the two endpoint ratios are the
+same; this is the right-ratio version of
+`actualSupport_left_endpoint_threshold_of_same_orientation`.
+-/
+lemma actualSupport_right_endpoint_threshold_of_same_orientation
+    {p q : ℝ}
+    (hppos : 0 < p) (hq0 : 0 ≤ q)
+    (hcircle : p ^ 2 + q ^ 2 = 1) :
+    ((q / p) * (1 + p - q) + (1 - p + q)) ^ 2
+      ≤ 4 * (q / p) * ((1 + p + q) * (1 + p + q) - 4) :=
+  actualSupport_left_endpoint_threshold_of_same_orientation hppos hq0 hcircle
+
+/--
+Horizontal-orientation boundary endpoint for the left endpoint ratio.
+
+This is the `c = 1, s = 0` case: the left endpoint ratio is zero, so the
+squared endpoint threshold is immediate.
+-/
+lemma actualSupport_left_endpoint_threshold_of_horizontal_orientation
+    {p q : ℝ} :
+    ((0 / 1 : ℝ) * (1 + p - q) + (1 - 1 + 0)) ^ 2
+      ≤ 4 * (0 / 1 : ℝ) * ((1 + 1 + 0) * (1 + p + q) - 4) := by
+  norm_num
+
+/--
 Vertical-orientation boundary endpoint for the representative northwest
 threshold.
 
@@ -568,6 +595,26 @@ lemma actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds
     field_simp [hβne]
   rw [hleft_scale, hright_scale] at hscale
   simpa [A, B, L, mul_comm, mul_left_comm, mul_assoc] using hscale
+
+/--
+Same-orientation representative sign case for the northwest support threshold.
+
+This packages the checked same-orientation endpoint inequalities through the
+nonzero-coordinate interval wrapper.
+-/
+lemma actualSupport_threshold_sq_of_neg_pos_signs_same_orientation
+    {α β c s : ℝ}
+    (hβpos : 0 < β) (hcpos : 0 < c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hB : β * s ≤ α * c)
+    (hC : α * c ≤ β * s) :
+    (α * (1 + c - s) + β * (1 - c + s)) ^ 2
+      ≤ 4 * α * β * ((1 + c + s) * (1 + c + s) - 4) := by
+  exact actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds
+    (α := α) (β := β) (c := c) (s := s) (p := c) (q := s)
+    hβpos hcpos hcpos hB hC
+    (actualSupport_left_endpoint_threshold_of_same_orientation hcpos hs0 hcircle)
+    (actualSupport_right_endpoint_threshold_of_same_orientation hcpos hs0 hcircle)
 
 private lemma axisSupport_q_mul_one_add_sub_sq_le
     {p q : ℝ} (_hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
