@@ -427,6 +427,7 @@ SquareFacts.ElementaryObstructions.UpperRightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.UpperRightCentralCrossingRemainingBranch
 SquareFacts.ElementaryObstructions.UpperRightCentralCrossingRightAboveSideBranch
 SquareFacts.ElementaryObstructions.UpperRightDoubleCentralCrossingBranch
+SquareFacts.ElementaryObstructions.UpperRightDoubleCentralCrossingNonSouthwestBranch
 SquareFacts.ElementaryObstructions.upperRightCentralCrossing_center_constraints
 SquareFacts.ElementaryObstructions.upperRightCentralCrossing_unitSeparator_northeast
 SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_upperRightCentralCrossing
@@ -440,9 +441,12 @@ SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_southwest
 SquareFacts.ElementaryObstructions.exists_southwest_unitSeparator_of_originCentralCrossing_nonpos_nonpos
 SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_left
 SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_below
+SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_southwest_center
 SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_remaining
 SquareFacts.ElementaryObstructions.upperRightCentralCrossingRemainingBranch_of_rightAboveSide_or_doubleCrossing
 SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_doubleCrossing
+SquareFacts.ElementaryObstructions.upperRightDoubleCentralCrossingBranch_of_nonSouthwest
+SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing
 SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch
@@ -472,6 +476,10 @@ SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightAboveSid
 SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightAboveSide_or_doubleCrossing
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightAboveSide_or_doubleCrossing
 SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightAboveSide_or_doubleCrossing
+SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing
+SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing
+SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing
+SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightAboveSide_or_nonSouthwestDoubleCrossing
 SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
 SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
 SquareFacts.ElementaryObstructions.center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
@@ -1037,7 +1045,11 @@ reuse.
    `UpperRightCentralCrossingRightAboveSideBranch`, where the second square is
    side-supported on the right or above, and
    `UpperRightDoubleCentralCrossingBranch`, where both outside squares are
-   central-crossing.
+   central-crossing.  In the double-crossing branch, Lean also discharges the
+   southwest closed-quadrant placement of the second center: the two annular
+   center-distance lower bounds and non-obtuseness at the origin force the
+   determinant-area bound.  Thus the double-crossing input is further narrowed
+   to `UpperRightDoubleCentralCrossingNonSouthwestBranch`.
    Lean also records rational scalar counterexamples showing
    that the corresponding right- and upper-side-supported placements cannot be
    proved from center annulus, center separation, and non-obtuseness alone;
@@ -1200,6 +1212,8 @@ reuse.
    right/upper side-supported placements and the genuinely central-crossing
    second-square cases.  Lean now records this as the disjunction of
    `UpperRightCentralCrossingRightAboveSideBranch` and
-   `UpperRightDoubleCentralCrossingBranch`.  Lean also checks that a
-   center-only scalar proof of those right/upper placements is false, via
+   `UpperRightDoubleCentralCrossingBranch`, and then removes the southwest
+   closed-quadrant second-center case from the latter, leaving
+   `UpperRightDoubleCentralCrossingNonSouthwestBranch`.  Lean also checks that
+   a center-only scalar proof of those right/upper placements is false, via
    explicit rational center configurations with area `< 1 / 2`.

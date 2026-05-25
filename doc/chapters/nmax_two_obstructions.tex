@@ -125,7 +125,11 @@ lower second-square side placements and proving that this narrowed branch still
 suffices for the full center-area lemma.  It further splits this input into
 the right/above side-supported second-square branch and the double
 central-crossing branch, and proves that those two named residual branches
-together suffice for the full center-area lemma.
+together suffice for the full center-area lemma.  In the double-crossing
+branch, Lean also checks the southwest closed-quadrant placement of the second
+center: the annular lower bounds for both outside centers and non-obtuseness at
+the origin already imply \([OBC]\geq1/2\).  The remaining double-crossing input
+therefore excludes that southwest second-center case.
 It also packages the adjacent-side branches for arbitrarily rotated outside
 squares once the corresponding coordinate gap has been supplied; for the
 right/upper branch this gap is
