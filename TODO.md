@@ -623,6 +623,7 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.actualSupport_right_endpoint_threshold_of_cross_le`,
   `SquareFacts.ElementaryObstructions.actualSupport_right_endpoint_threshold_of_horizontal_orientation`,
   `SquareFacts.ElementaryObstructions.actualSupport_lower_endpoint_threshold_of_pos_neg_cross_ge_of_pos`,
+  `SquareFacts.ElementaryObstructions.actualSupport_upper_endpoint_threshold_of_pos_neg_cross_ge_of_pos`,
   `SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds`,
   `SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_same_orientation`,
   `SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le`,

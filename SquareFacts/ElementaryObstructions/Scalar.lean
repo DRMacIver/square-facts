@@ -1521,6 +1521,228 @@ lemma actualSupport_lower_endpoint_threshold_of_pos_neg_cross_ge_of_pos
     exact hscaled
   exact le_of_mul_le_mul_left hmul (sq_pos_of_ne_zero hp)
 
+private lemma posNeg_upperEndpoint_chord_deficit_identity
+    {c s l : ℝ} (hcircle : c ^ 2 + s ^ 2 = 1) :
+    let E : ℝ → ℝ → ℝ := fun P Q =>
+      4 * c * s * ((1 + c + s) * (1 + P + Q) - 4)
+        - (s * (1 + 2 * c - P - Q) + c * (1 - c - s + 2 * Q)) ^ 2
+    E (1 - l * (1 - c)) (l * s) =
+      (1 - l) * E 1 0 + l * E c s
+        + 2 * s ^ 2 * (1 - s) * (1 + c) * l * (1 - l) := by
+  dsimp
+  ring_nf
+  linear_combination s ^ 2 * l * (1 - l) * hcircle
+
+private lemma actualSupport_pos_neg_upper_endpoint_threshold_scaled_of_pos
+    {c s p q : ℝ}
+    (hcpos : 0 < c) (hs0 : 0 ≤ s) (hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
+    (hcircle₁ : c ^ 2 + s ^ 2 = 1)
+    (hcircle₂ : p ^ 2 + q ^ 2 = 1)
+    (horder : q * c ≤ s * p)
+    (hNpos :
+      0 < s * (1 + 2 * c - p - q) + c * (1 - c - s + 2 * q)) :
+    (s * (1 + 2 * c - p - q) + c * (1 - c - s + 2 * q)) ^ 2
+      ≤ 4 * c * s * ((1 + c + s) * (1 + p + q) - 4) := by
+  by_cases hs_eq : s = 0
+  · subst s
+    have hc_one : c = 1 := by nlinarith [sq_nonneg (c - 1)]
+    subst c
+    have hq_zero : q = 0 := by nlinarith
+    subst q
+    have hp_one : p = 1 := by nlinarith [sq_nonneg (p - 1)]
+    subst p
+    norm_num at hNpos
+  · let E : ℝ → ℝ → ℝ := fun P Q =>
+      4 * c * s * ((1 + c + s) * (1 + P + Q) - 4)
+        - (s * (1 + 2 * c - P - Q) + c * (1 - c - s + 2 * Q)) ^ 2
+    let l : ℝ := q / s
+    let pbar : ℝ := 1 - l * (1 - c)
+    have hc0 : 0 ≤ c := le_of_lt hcpos
+    have hspos : 0 < s := lt_of_le_of_ne hs0 (Ne.symm hs_eq)
+    have hs : s ≠ 0 := ne_of_gt hspos
+    have hcoords :=
+      endpoint_coordinate_order_of_cross_ge hc0 hs0 hp0 hq0 hcircle₁ hcircle₂ horder
+    have hcp : c ≤ p := hcoords.1
+    have hq_le_s : q ≤ s := hcoords.2
+    have hc_le_one : c ≤ 1 := by nlinarith [sq_nonneg s, sq_nonneg (c - 1)]
+    have hs_le_one : s ≤ 1 := by nlinarith [sq_nonneg c, sq_nonneg (s - 1)]
+    have hl0 : 0 ≤ l := by
+      dsimp [l]
+      positivity
+    have hl1 : l ≤ 1 := by
+      dsimp [l]
+      rw [div_le_iff₀ hspos]
+      simpa using hq_le_s
+    have hpbar0 : 0 ≤ pbar := by
+      dsimp [pbar, l]
+      field_simp [hs]
+      nlinarith [mul_le_mul_of_nonneg_right hq_le_s (sub_nonneg.mpr hc_le_one), hc0]
+    have hpbar_sq_le : pbar ^ 2 ≤ p ^ 2 := by
+      have hscaled : 0 ≤ s ^ 2 * (p ^ 2 - pbar ^ 2) := by
+        dsimp [pbar, l]
+        field_simp [hs]
+        nlinarith [hcircle₁, hcircle₂,
+          mul_nonneg hq0 (sub_nonneg.mpr hc_le_one),
+          mul_nonneg (sub_nonneg.mpr hq_le_s) (sub_nonneg.mpr hc_le_one)]
+      have hpos : 0 < s ^ 2 := sq_pos_of_ne_zero hs
+      have hdiff : 0 ≤ p ^ 2 - pbar ^ 2 :=
+        nonneg_of_mul_nonneg_left (by simpa [mul_comm] using hscaled) hpos
+      nlinarith
+    have hpbar_le_p : pbar ≤ p := (sq_le_sq₀ hpbar0 hp0).1 hpbar_sq_le
+    have hN_pbar_nonneg :
+        0 ≤ s * (1 + 2 * c - pbar - q) + c * (1 - c - s + 2 * q) := by
+      have hdiff :
+          s * (1 + 2 * c - pbar - q) + c * (1 - c - s + 2 * q)
+            - (s * (1 + 2 * c - p - q) + c * (1 - c - s + 2 * q))
+          = s * (p - pbar) := by ring
+      have hprod : 0 ≤ s * (p - pbar) :=
+        mul_nonneg hs0 (sub_nonneg.mpr hpbar_le_p)
+      nlinarith
+    have hmono : E pbar q ≤ E p q := by
+      have hcoef_nonneg :
+          0 ≤ 4 * c * s * (1 + c + s)
+            + s * ((s * (1 + 2 * c - p - q) + c * (1 - c - s + 2 * q))
+              + (s * (1 + 2 * c - pbar - q) + c * (1 - c - s + 2 * q))) := by
+        positivity
+      have hdiff :
+          E p q - E pbar q =
+            (p - pbar) *
+              (4 * c * s * (1 + c + s)
+                + s * ((s * (1 + 2 * c - p - q) + c * (1 - c - s + 2 * q))
+                  + (s * (1 + 2 * c - pbar - q) + c * (1 - c - s + 2 * q)))) := by
+        dsimp [E]
+        ring
+      have hprod := mul_nonneg (sub_nonneg.mpr hpbar_le_p) hcoef_nonneg
+      exact sub_nonneg.mp (by rw [hdiff]; exact hprod)
+    have hE0 : 0 ≤ E 1 0 := by
+      have hendpoint :=
+        actualSupport_left_endpoint_threshold_of_vertical_orientation hcpos hs0 hcircle₁
+      have hscale := mul_le_mul_of_nonneg_left hendpoint (sq_nonneg c)
+      have hleft :
+          c ^ 2 * (((s / c) * (1 + 0 - 1) + (1 - c + s)) ^ 2)
+            = (c * (1 - c + s)) ^ 2 := by
+        have hc : c ≠ 0 := ne_of_gt hcpos
+        field_simp [hc]
+        ring
+      have hright :
+          c ^ 2 * (4 * (s / c) * ((1 + c + s) * (1 + 0 + 1) - 4))
+            = 4 * c * s * ((1 + c + s) * (1 + 1 + 0) - 4) := by
+        have hc : c ≠ 0 := ne_of_gt hcpos
+        field_simp [hc]
+        ring
+      rw [hleft, hright] at hscale
+      have hnonneg :
+          0 ≤ 4 * c * s * ((1 + c + s) * (1 + 1 + 0) - 4)
+            - (c * (1 - c + s)) ^ 2 := sub_nonneg.mpr hscale
+      have hrewrite :
+          s * (1 + 2 * c - 1 - 0) + c * (1 - c - s + 2 * 0)
+            = c * (1 - c + s) := by ring
+      have htarget :
+          0 ≤ 4 * c * s * ((1 + c + s) * (1 + 1 + 0) - 4)
+            - (s * (1 + 2 * c - 1 - 0) + c * (1 - c - s + 2 * 0)) ^ 2 := by
+        rw [hrewrite]
+        exact hnonneg
+      simpa [E] using htarget
+    have hE1 : 0 ≤ E c s := by
+      have hendpoint :=
+        actualSupport_left_endpoint_threshold_of_same_orientation hcpos hs0 hcircle₁
+      have hscale := mul_le_mul_of_nonneg_left hendpoint (sq_nonneg c)
+      have hleft :
+          c ^ 2 * (((s / c) * (1 + c - s) + (1 - c + s)) ^ 2)
+            = (s * (1 + c - s) + c * (1 - c + s)) ^ 2 := by
+        have hc : c ≠ 0 := ne_of_gt hcpos
+        field_simp [hc]
+      have hright :
+          c ^ 2 * (4 * (s / c) * ((1 + c + s) * (1 + c + s) - 4))
+            = 4 * c * s * ((1 + c + s) * (1 + c + s) - 4) := by
+        have hc : c ≠ 0 := ne_of_gt hcpos
+        field_simp [hc]
+      rw [hleft, hright] at hscale
+      have hnonneg :
+          0 ≤ 4 * c * s * ((1 + c + s) * (1 + c + s) - 4)
+            - (s * (1 + c - s) + c * (1 - c + s)) ^ 2 :=
+        sub_nonneg.mpr hscale
+      have hrewrite :
+          s * (1 + 2 * c - c - s) + c * (1 - c - s + 2 * s)
+            = s * (1 + c - s) + c * (1 - c + s) := by ring
+      simpa [E, hrewrite] using hnonneg
+    have hchord :
+        E pbar q =
+          (1 - l) * E 1 0 + l * E c s
+            + 2 * s ^ 2 * (1 - s) * (1 + c) * l * (1 - l) := by
+      have hl_mul : l * s = q := by
+        dsimp [l]
+        field_simp [hs]
+      simpa [E, pbar, hl_mul] using
+        posNeg_upperEndpoint_chord_deficit_identity (c := c) (s := s) (l := l) hcircle₁
+    have hextra_nonneg :
+        0 ≤ 2 * s ^ 2 * (1 - s) * (1 + c) * l * (1 - l) := by
+      have h1s : 0 ≤ 1 - s := sub_nonneg.mpr hs_le_one
+      have h1c : 0 ≤ 1 + c := by positivity
+      have h1l : 0 ≤ 1 - l := sub_nonneg.mpr hl1
+      positivity
+    have hEpbar : 0 ≤ E pbar q := by
+      rw [hchord]
+      exact add_nonneg
+        (add_nonneg
+          (mul_nonneg (sub_nonneg.mpr hl1) hE0)
+          (mul_nonneg hl0 hE1))
+        hextra_nonneg
+    have hEpq : 0 ≤ E p q := le_trans hEpbar hmono
+    dsimp [E] at hEpq
+    exact sub_nonneg.mp hEpq
+
+/--
+Upper-ratio endpoint for the reversed representative northwest threshold,
+conditional on the endpoint threshold being positive.
+
+As with the lower-ratio endpoint, the unconditional endpoint inequality is
+false in the nonpositive-threshold regime.  The positive-threshold form is the
+one needed for the disjunctive support proof for the `pos_neg` sign interval.
+-/
+lemma actualSupport_upper_endpoint_threshold_of_pos_neg_cross_ge_of_pos
+    {c s p q : ℝ}
+    (hcpos : 0 < c) (hs0 : 0 ≤ s) (hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
+    (hcircle₁ : c ^ 2 + s ^ 2 = 1)
+    (hcircle₂ : p ^ 2 + q ^ 2 = 1)
+    (horder : q * c ≤ s * p)
+    (hpositive :
+      0 < (s / c) * (1 + 2 * c - p - q) + (1 - c - s + 2 * q)) :
+    ((s / c) * (1 + 2 * c - p - q) + (1 - c - s + 2 * q)) ^ 2
+      ≤ 4 * (s / c) * ((1 + c + s) * (1 + p + q) - 4) := by
+  have hc : c ≠ 0 := ne_of_gt hcpos
+  have hNpos :
+      0 < s * (1 + 2 * c - p - q) + c * (1 - c - s + 2 * q) := by
+    have hmul :=
+      mul_pos hcpos hpositive
+    have hrewrite :
+        c * ((s / c) * (1 + 2 * c - p - q) + (1 - c - s + 2 * q))
+          = s * (1 + 2 * c - p - q) + c * (1 - c - s + 2 * q) := by
+      field_simp [hc]
+    simpa [hrewrite] using hmul
+  have hscaled :=
+    actualSupport_pos_neg_upper_endpoint_threshold_scaled_of_pos
+      hcpos hs0 hp0 hq0 hcircle₁ hcircle₂ horder hNpos
+  have hmul :
+      c ^ 2 *
+          (((s / c) * (1 + 2 * c - p - q) + (1 - c - s + 2 * q)) ^ 2)
+        ≤
+          c ^ 2 *
+            (4 * (s / c) * ((1 + c + s) * (1 + p + q) - 4)) := by
+    have hleft :
+        c ^ 2 *
+            (((s / c) * (1 + 2 * c - p - q) + (1 - c - s + 2 * q)) ^ 2)
+          =
+            (s * (1 + 2 * c - p - q) + c * (1 - c - s + 2 * q)) ^ 2 := by
+      field_simp [hc]
+    have hright :
+        c ^ 2 * (4 * (s / c) * ((1 + c + s) * (1 + p + q) - 4))
+          = 4 * c * s * ((1 + c + s) * (1 + p + q) - 4) := by
+      field_simp [hc]
+    rw [hleft, hright]
+    exact hscaled
+  exact le_of_mul_le_mul_left hmul (sq_pos_of_ne_zero hc)
+
 private lemma axisSupport_q_mul_one_add_sub_le
     {p q : ℝ} (_hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
     (hcircle : p ^ 2 + q ^ 2 = 1) :
