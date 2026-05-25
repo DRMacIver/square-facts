@@ -118,7 +118,11 @@ square on the right or upper side is false: Lean checks rational center
 configurations satisfying the corresponding annular, compact-distance,
 center-separation, and non-obtuse scalar conditions but still having
 \([OBC]<1/2\).  Those remaining side-supported placements therefore require
-more of the actual square-disjointness or contact geometry.
+more of the actual square-disjointness or contact geometry.  Lean now records
+this as the narrower remaining input
+\(\texttt{UpperRightCentralCrossingRemainingBranch}\), excluding the left and
+lower second-square side placements and proving that this narrowed branch still
+suffices for the full center-area lemma.
 It also packages the adjacent-side branches for arbitrarily rotated outside
 squares once the corresponding coordinate gap has been supplied; for the
 right/upper branch this gap is

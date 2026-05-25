@@ -424,6 +424,7 @@ SquareFacts.ElementaryObstructions.centerAreaLemma_of_compactBranch
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centerAreaLemma
 SquareFacts.ElementaryObstructions.AxisAlignedCentralCompactBranch
 SquareFacts.ElementaryObstructions.UpperRightCentralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.UpperRightCentralCrossingRemainingBranch
 SquareFacts.ElementaryObstructions.upperRightCentralCrossing_center_constraints
 SquareFacts.ElementaryObstructions.upperRightCentralCrossing_unitSeparator_northeast
 SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_upperRightCentralCrossing
@@ -437,6 +438,7 @@ SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_southwest
 SquareFacts.ElementaryObstructions.exists_southwest_unitSeparator_of_originCentralCrossing_nonpos_nonpos
 SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_left
 SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_below
+SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_remaining
 SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch
@@ -458,6 +460,10 @@ SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_upperRightCen
 SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_upperRightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_upperRightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaLemma_of_upperRightCentralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_upperRightCentralCrossingRemainingBranch
+SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_upperRightCentralCrossingRemainingBranch
+SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_upperRightCentralCrossingRemainingBranch
+SquareFacts.ElementaryObstructions.centerAreaLemma_of_upperRightCentralCrossingRemainingBranch
 SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
 SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
 SquareFacts.ElementaryObstructions.center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
@@ -1016,7 +1022,10 @@ reuse.
    crossing center and non-obtuseness at the origin already force the
    determinant-area bound.  The remaining upper-right work is therefore still
    real, but it no longer includes those two side-supported positions for the
-   second square.  Lean also records rational scalar counterexamples showing
+   second square.  Lean now names this narrowed input as
+   `UpperRightCentralCrossingRemainingBranch` and proves that it suffices for
+   the old upper-right representative, hence for the full center-area lemma.
+   Lean also records rational scalar counterexamples showing
    that the corresponding right- and upper-side-supported placements cannot be
    proved from center annulus, center separation, and non-obtuseness alone;
    those cases must use more of the actual square disjointness or contact
@@ -1174,7 +1183,8 @@ reuse.
    or southwest sign pattern for the unit support separator.  The left- and
    lower-side-supported placements of the second outside square in this
    representative are also checked directly by determinant estimates, leaving
-   the right/upper side-supported placements and the genuinely central-crossing
-   second-square cases as the visible frontier.  Lean also checks that a
-   center-only scalar proof of those right/upper placements is false, via
-   explicit rational center configurations with area `< 1 / 2`.
+   the formally named `UpperRightCentralCrossingRemainingBranch`: the
+   right/upper side-supported placements and the genuinely central-crossing
+   second-square cases.  Lean also checks that a center-only scalar proof of
+   those right/upper placements is false, via explicit rational center
+   configurations with area `< 1 / 2`.

@@ -149,7 +149,11 @@ disjointness.  In this same upper-right representative, Lean now also checks
 the side-supported subcases where the second outside square lies beyond the
 left or lower side of the normalized central square.  In each case the compact
 annulus for the crossing center and non-obtuseness at the origin force the
-determinant-area bound directly.  Lean also checks rational center-only
+determinant-area bound directly.  Lean now names the actual remaining
+upper-right input as `UpperRightCentralCrossingRemainingBranch`, explicitly
+excluding those left/below second-square cases, and proves that this narrower
+branch implies the old upper-right representative and hence the full
+center-area lemma.  Lean also checks rational center-only
 counterexamples to the analogous shortcut for the second square on the right
 or upper side, so those remaining side-supported placements need genuine
 square-disjointness or contact information rather than just the scalar center
@@ -315,6 +319,7 @@ used for the even wide-strip lower thresholds.
   the two origin-distance `< 2` hypotheses from the actual compact branch,
   then recovers the full quoted center-area lemma from that normalized branch.
 - `SquareFacts.ElementaryObstructions.UpperRightCentralCrossingCompactBranch`,
+  `SquareFacts.ElementaryObstructions.UpperRightCentralCrossingRemainingBranch`,
   `SquareFacts.ElementaryObstructions.upperRightCentralCrossing_center_constraints`,
   `SquareFacts.ElementaryObstructions.upperRightCentralCrossing_unitSeparator_northeast`,
   `SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_upperRightCentralCrossing`,
@@ -328,6 +333,7 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.exists_southwest_unitSeparator_of_originCentralCrossing_nonpos_nonpos`,
   `SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_left`,
   `SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_below`,
+  `SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_remaining`,
   `SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch`,
@@ -346,15 +352,20 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_upperRightCentralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_upperRightCentralCrossingCompactBranch`,
+  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_upperRightCentralCrossingCompactBranch`,
+  `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_upperRightCentralCrossingRemainingBranch`,
+  `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_upperRightCentralCrossingRemainingBranch`,
+  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_upperRightCentralCrossingRemainingBranch`,
   and
-  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_upperRightCentralCrossingCompactBranch`:
+  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_upperRightCentralCrossingRemainingBranch`:
   name the exact residual branch after the arbitrary-orientation side-supported
   theorem.  The normalized compact branch is now equivalent to the case where
   at least one outside square is central-crossing, i.e. not side-supported
   relative to the normalized central square.  Lean further reduces this
   residual branch by symmetry to the representative case where the first
   outside square is central-crossing and its center satisfies `x >= 1 / 2` and
-  `0 <= y`.
+  `0 <= y`, then narrows that representative by removing the already checked
+  cases where the second outside square is side-supported on the left or below.
 - `SquareFacts.ElementaryObstructions.axisAlignedCentral_sideSupport_counterexample`:
   checks that arbitrary rotated outside squares disjoint from the normalized
   central square do not automatically lie beyond one of the four
