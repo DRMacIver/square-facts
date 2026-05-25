@@ -459,6 +459,72 @@ lemma endpoint_coordinate_order_of_cross_le
     (sq_le_sq₀ hs0 hq0).1 hs_sq_le_q_sq⟩
 
 /--
+The first-quadrant coordinates of a unit direction have sum at least `1`.
+
+This tiny scalar fact is used by the boundary endpoint cases of the remaining
+northwest support-threshold calculation.
+-/
+lemma one_le_add_of_nonneg_unit
+    {c s : ℝ} (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    1 ≤ c + s := by
+  have hsum_nonneg : 0 ≤ c + s := by positivity
+  have hsum_sq_ge_one : 1 ≤ (c + s) ^ 2 := by
+    nlinarith [mul_nonneg hc0 hs0]
+  exact (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) hsum_nonneg).1
+    (by simpa using hsum_sq_ge_one)
+
+/--
+Same-orientation boundary endpoint for the representative northwest threshold.
+
+This checks the squared endpoint inequality when the two displayed
+first-quadrant orientations coincide, so the two ratio endpoints collapse.
+-/
+lemma actualSupport_left_endpoint_threshold_of_same_orientation
+    {c s : ℝ}
+    (hcpos : 0 < c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    ((s / c) * (1 + c - s) + (1 - c + s)) ^ 2
+      ≤ 4 * (s / c) * ((1 + c + s) * (1 + c + s) - 4) := by
+  have hc0 : 0 ≤ c := le_of_lt hcpos
+  have hc : c ≠ 0 := ne_of_gt hcpos
+  have hsum_ge_one : 1 ≤ c + s :=
+    one_le_add_of_nonneg_unit hc0 hs0 hcircle
+  have hmul :
+      c ^ 2 * (((s / c) * (1 + c - s) + (1 - c + s)) ^ 2)
+        ≤ c ^ 2 * (4 * (s / c) * ((1 + c + s) * (1 + c + s) - 4)) := by
+    field_simp [hc]
+    nlinarith [sq_nonneg (c + s - 1), sq_nonneg (c - s),
+      sq_nonneg (s - 1), sq_nonneg (c - 1), mul_nonneg hc0 hs0]
+  exact le_of_mul_le_mul_left hmul (sq_pos_of_ne_zero hc)
+
+/--
+Vertical-orientation boundary endpoint for the representative northwest
+threshold.
+
+This is the `p = 0, q = 1` boundary case for the left endpoint ratio `s / c`.
+It covers one of the zero-coordinate endpoint cases exposed by the ratio
+reduction.
+-/
+lemma actualSupport_left_endpoint_threshold_of_vertical_orientation
+    {c s : ℝ}
+    (hcpos : 0 < c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    ((s / c) * (1 + 0 - 1) + (1 - c + s)) ^ 2
+      ≤ 4 * (s / c) * ((1 + c + s) * (1 + 0 + 1) - 4) := by
+  have hc0 : 0 ≤ c := le_of_lt hcpos
+  have hc : c ≠ 0 := ne_of_gt hcpos
+  have hsum_ge_one : 1 ≤ c + s :=
+    one_le_add_of_nonneg_unit hc0 hs0 hcircle
+  have hmul :
+      c ^ 2 * (((s / c) * (1 + 0 - 1) + (1 - c + s)) ^ 2)
+        ≤ c ^ 2 * (4 * (s / c) * ((1 + c + s) * (1 + 0 + 1) - 4)) := by
+    field_simp [hc]
+    nlinarith [sq_nonneg (c + s - 1), sq_nonneg (c - s),
+      sq_nonneg (s - 1), sq_nonneg (c - 1), mul_nonneg hc0 hs0]
+  exact le_of_mul_le_mul_left hmul (sq_pos_of_ne_zero hc)
+
+/--
 Representative northwest sign case reduced to endpoint threshold inequalities.
 
 In the nonzero-coordinate case, once the two endpoint ratios `s / c` and
@@ -509,6 +575,31 @@ private lemma axisSupport_q_mul_one_add_sub_sq_le
     q * (1 + p - q) ^ 2 ≤ 8 * p * (p + q - 1) := by
   nlinarith [sq_nonneg (p + q - 1), sq_nonneg (p - q), sq_nonneg (p - 1),
     sq_nonneg (q - 1), hq0]
+
+/--
+Horizontal-orientation boundary endpoint for the representative northwest
+threshold.
+
+This is the `c = 1, s = 0` boundary case for the right endpoint ratio `q / p`.
+It is the coordinate-transposed companion to the vertical left-endpoint
+boundary case above.
+-/
+lemma actualSupport_right_endpoint_threshold_of_horizontal_orientation
+    {p q : ℝ}
+    (hppos : 0 < p) (hq0 : 0 ≤ q)
+    (hcircle : p ^ 2 + q ^ 2 = 1) :
+    ((q / p) * (1 + p - q) + (1 - 1 + 0)) ^ 2
+      ≤ 4 * (q / p) * ((1 + 1 + 0) * (1 + p + q) - 4) := by
+  have hp0 : 0 ≤ p := le_of_lt hppos
+  have hp : p ≠ 0 := ne_of_gt hppos
+  have hpure : q * (1 + p - q) ^ 2 ≤ 8 * p * (p + q - 1) :=
+    axisSupport_q_mul_one_add_sub_sq_le hp0 hq0 hcircle
+  have hmul :
+      p ^ 2 * (((q / p) * (1 + p - q) + (1 - 1 + 0)) ^ 2)
+        ≤ p ^ 2 * (4 * (q / p) * ((1 + 1 + 0) * (1 + p + q) - 4)) := by
+    field_simp [hp]
+    nlinarith [mul_le_mul_of_nonneg_left hpure hq0]
+  exact le_of_mul_le_mul_left hmul (sq_pos_of_ne_zero hp)
 
 private lemma axisSupport_q_mul_one_add_sub_le
     {p q : ℝ} (_hp0 : 0 ≤ p) (hq0 : 0 ≤ q)

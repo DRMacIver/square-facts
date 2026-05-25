@@ -476,6 +476,10 @@ SquareFacts.ElementaryObstructions.concave_quadratic_threshold_of_endpoints
 SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_neg_pos_signs
 SquareFacts.ElementaryObstructions.ratio_bounds_of_neg_pos_signs
 SquareFacts.ElementaryObstructions.endpoint_coordinate_order_of_cross_le
+SquareFacts.ElementaryObstructions.one_le_add_of_nonneg_unit
+SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_same_orientation
+SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_vertical_orientation
+SquareFacts.ElementaryObstructions.actualSupport_right_endpoint_threshold_of_horizontal_orientation
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds
 SquareFacts.ElementaryObstructions.axisRight_actualSupport_threshold_disjunction
 SquareFacts.ElementaryObstructions.axisUpper_actualSupport_threshold_disjunction
@@ -991,7 +995,9 @@ reuse.
    checks this representative sign simplification and the concave-quadratic
    interpolation step that reduces an intermediate ratio to endpoint threshold
    inequalities.  It also checks the endpoint-coordinate order forced by the
-   orientation cross-inequality, and the nonzero-coordinate wrapper that turns
-   those endpoint threshold inequalities into the full squared-threshold
-   conclusion for this sign case.  A direct raw `nlinarith` split is not the
-   right remaining proof target.
+   orientation cross-inequality, the same-orientation boundary inequality, the
+   vertical boundary inequality for the left ratio endpoint, the horizontal
+   boundary inequality for the right ratio endpoint, and the nonzero-coordinate
+   wrapper that turns the two endpoint threshold inequalities into the full
+   squared-threshold conclusion for this sign case.  A direct raw `nlinarith`
+   split is not the right remaining proof target.
