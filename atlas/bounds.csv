@@ -65282,7 +65282,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.30,1.50,130,150,4,4,0,axis_grid,"subadditive_x:64+66,150"
 1.30,1.51,130,151,4,4,0,axis_grid,subadditive_x:65+*
 1.30,1.52,130,152,4,4,0,axis_grid,subadditive_y:76+*
-1.30,1.53,130,153,4,5,1,axis_grid,center_bound
+1.30,1.53,130,153,4,4,0,axis_grid,sat_certificate:1p30x1p53-n5-line-sat.json
 1.30,1.54,130,154,4,5,1,axis_grid,center_bound
 1.30,1.55,130,155,4,5,1,axis_grid,center_bound
 1.30,1.56,130,156,5,5,0,"layered_sheared_ends:m=3,e0=1,e1=1,rows=3,D=2906,w=(41,35),s=-1",center_bound
@@ -76782,7 +76782,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.53,1.27,153,127,4,4,0,axis_grid,subadditive_y:63+*
 1.53,1.28,153,128,4,4,0,axis_grid,subadditive_y:64+*
 1.53,1.29,153,129,4,4,0,axis_grid,subadditive_x:76+*
-1.53,1.30,153,130,4,5,1,axis_grid,center_bound
+1.53,1.30,153,130,4,4,0,axis_grid,"symmetry:130,153"
 1.53,1.31,153,131,4,5,1,axis_grid,center_bound
 1.53,1.32,153,132,5,5,0,"layered_sheared_ends:m=3,e0=1,e1=1,rows=3,D=5749,w=(57,50),s=-1",center_bound
 1.53,1.33,153,133,5,5,0,five_square_corner_center,center_bound

@@ -2575,6 +2575,19 @@ grid as the first concrete target.
       `row_transfer_cell_cover:g0.1:area:squeeze:chain3`.  After importing this
       source and running atlas closure, `scripts/sat_certificate_audit.py`
       reports no active `sat_certificate:*` upper-source rows.
+    - The first unresolved exact value has since moved down to the
+      `N_max=4` frontier.  The new line-side SAT auto-refinement mode proves
+      `N_max(1.30,1.53) <= 4` by starting from the coarse threshold-line
+      abstraction, then adding six suggested split lines and closing the
+      refined SAT instance with only sound pairwise, rectangle, triple-area,
+      distance-squeeze, and ordered-chain cuts.  Nearby cells
+      `1.32 x 1.51`, `1.34 x 1.49`, and `1.36 x 1.47` close in the same way,
+      while `1.37 x 1.46` and `1.38 x 1.45` still survive the same refinement
+      budget.  This strongly suggests a product-two/five-center obstruction
+      near the corner-center construction threshold, but the obvious
+      `ab < 2` proof route still has a real gap: the center-area lemma only
+      applies to non-obtuse triples, so a small-area triple from the
+      pigeonhole argument is not by itself a contradiction.
 16. Park unavoidable-set search for now, but keep the workflow available for
     later proof mining.  Current state:
 

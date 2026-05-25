@@ -1,0 +1,1162 @@
+{
+  "a": "1.30",
+  "abstract_cell_count": 63,
+  "atlas_indices": [
+    130,
+    153
+  ],
+  "atlas_path": "atlas/bounds.csv",
+  "atlas_sha256": "f4c9ed5c9efc4c8fe393927812305edd8d6b369f1c818d24c722698200ea890d",
+  "atlas_upper": 5,
+  "b": "1.53",
+  "break_vertical_reflection": true,
+  "cardinality_encoding": "kmtotalizer",
+  "cegar_distance_squeeze_cut_seconds": 0.0002642483450472355,
+  "cegar_distance_squeeze_scan_seconds": 0.0010535838082432747,
+  "cegar_iterations": 33,
+  "cegar_model_decode_seconds": 0.0011224932968616486,
+  "cegar_ordered_chain_cut_seconds": 0.00019937288016080856,
+  "cegar_ordered_chain_scan_seconds": 0.0013995389454066753,
+  "cegar_pairwise_cut_seconds": 0.00013854308053851128,
+  "cegar_pairwise_scan_seconds": 0.0021253330633044243,
+  "cegar_rectangle_cut_seconds": 0.0006697899661958218,
+  "cegar_rectangle_scan_seconds": 0.001480707898736,
+  "cegar_rotated_projection_cut_seconds": 2.498738467693329e-06,
+  "cegar_rotated_projection_scan_seconds": 3.2121315598487854e-06,
+  "cegar_side_chain_cut_seconds": 3.8710422813892365e-06,
+  "cegar_side_chain_scan_seconds": 3.3383257687091827e-06,
+  "cegar_solve_seconds": 0.0009887879714369774,
+  "cegar_triple_area_cut_seconds": 0.00026845745742321014,
+  "cegar_triple_area_scan_seconds": 0.0017240396700799465,
+  "center_boxes": [
+    {
+      "square": 1,
+      "x_interval": [
+        "0",
+        "39/200"
+      ],
+      "x_line_indices": [
+        0,
+        1
+      ],
+      "y_interval": [
+        "7/25",
+        "14/25"
+      ],
+      "y_line_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "square": 2,
+      "x_interval": [
+        "0",
+        "39/200"
+      ],
+      "x_line_indices": [
+        0,
+        1
+      ],
+      "y_interval": [
+        "5/4",
+        "153/100"
+      ],
+      "y_line_indices": [
+        8,
+        9
+      ]
+    },
+    {
+      "square": 3,
+      "x_interval": [
+        "13/20",
+        "91/100"
+      ],
+      "x_line_indices": [
+        4,
+        5
+      ],
+      "y_interval": [
+        "0",
+        "7/25"
+      ],
+      "y_line_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "square": 4,
+      "x_interval": [
+        "91/100",
+        "221/200"
+      ],
+      "x_line_indices": [
+        5,
+        6
+      ],
+      "y_interval": [
+        "5/4",
+        "153/100"
+      ],
+      "y_line_indices": [
+        8,
+        9
+      ]
+    },
+    {
+      "square": 5,
+      "x_interval": [
+        "221/200",
+        "13/10"
+      ],
+      "x_line_indices": [
+        6,
+        7
+      ],
+      "y_interval": [
+        "153/200",
+        "77/100"
+      ],
+      "y_line_indices": [
+        5,
+        6
+      ]
+    }
+  ],
+  "center_interval_check_seconds": 0.0,
+  "center_interval_checks": 0,
+  "center_interval_cuts": false,
+  "center_interval_max_nodes": 50000,
+  "center_interval_period": 0,
+  "center_interval_resolution_depth": 10,
+  "center_search": false,
+  "center_search_maxiter": 1000,
+  "center_search_seconds": 0.0,
+  "center_search_starts": 4,
+  "center_search_tolerance": 1e-09,
+  "certificate_kind": "line_sat_unsat_run_v1",
+  "corner_center_subdivisions": 1,
+  "corner_grid": "0",
+  "corner_grid_floor": 0.05,
+  "corner_local_search_starts": 2,
+  "corner_local_search_tolerance": 1e-09,
+  "corner_sat_check_seconds": 0.0,
+  "corner_sat_checks": 0,
+  "corner_sat_cuts": false,
+  "corner_sat_max_corner_cells_per_center": 5000,
+  "corner_sat_max_pair_checks": 5000000,
+  "corner_sat_minimize": true,
+  "denominator": 400,
+  "distance_squeeze_cuts": true,
+  "elapsed_seconds": 0.3377618328668177,
+  "exact_rectangle_subset_order": "lex",
+  "ignore_full_atlas_upper": false,
+  "incompatible_cell_pairs": 0,
+  "initial_clauses": 164,
+  "initial_rectangle_checks": 0,
+  "last_distance_squeeze_violations": [
+    {
+      "axis": "x",
+      "cells": [
+        {
+          "x_interval": [
+            "0",
+            "39/200"
+          ],
+          "x_line_indices": [
+            0,
+            1
+          ],
+          "y_interval": [
+            "7/25",
+            "14/25"
+          ],
+          "y_line_indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "x_interval": [
+            "13/20",
+            "91/100"
+          ],
+          "x_line_indices": [
+            4,
+            5
+          ],
+          "y_interval": [
+            "0",
+            "7/25"
+          ],
+          "y_line_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "x_interval": [
+            "221/200",
+            "13/10"
+          ],
+          "x_line_indices": [
+            6,
+            7
+          ],
+          "y_interval": [
+            "153/200",
+            "77/100"
+          ],
+          "y_line_indices": [
+            5,
+            6
+          ]
+        }
+      ],
+      "lower": {
+        "anchor": "0",
+        "axis": "x",
+        "description": "x >= 0 + sqrt(429/625)",
+        "root_square": "429/625",
+        "sense": "lower",
+        "source": 1
+      },
+      "pivot": 3,
+      "squares": [
+        1,
+        3,
+        5
+      ],
+      "upper": {
+        "anchor": "13/10",
+        "axis": "x",
+        "description": "x <= 13/10 - sqrt(4071/10000)",
+        "root_square": "4071/10000",
+        "sense": "upper",
+        "source": 5
+      }
+    },
+    {
+      "axis": "x",
+      "cells": [
+        {
+          "x_interval": [
+            "0",
+            "39/200"
+          ],
+          "x_line_indices": [
+            0,
+            1
+          ],
+          "y_interval": [
+            "5/4",
+            "153/100"
+          ],
+          "y_line_indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "x_interval": [
+            "91/100",
+            "221/200"
+          ],
+          "x_line_indices": [
+            5,
+            6
+          ],
+          "y_interval": [
+            "5/4",
+            "153/100"
+          ],
+          "y_line_indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "x_interval": [
+            "221/200",
+            "13/10"
+          ],
+          "x_line_indices": [
+            6,
+            7
+          ],
+          "y_interval": [
+            "153/200",
+            "77/100"
+          ],
+          "y_line_indices": [
+            5,
+            6
+          ]
+        }
+      ],
+      "lower": {
+        "anchor": "0",
+        "axis": "x",
+        "description": "x >= 0 + sqrt(576/625)",
+        "root_square": "576/625",
+        "sense": "lower",
+        "source": 2
+      },
+      "pivot": 4,
+      "squares": [
+        2,
+        4,
+        5
+      ],
+      "upper": {
+        "anchor": "13/10",
+        "axis": "x",
+        "description": "x <= 13/10 - sqrt(16591/40000)",
+        "root_square": "16591/40000",
+        "sense": "upper",
+        "source": 5
+      }
+    },
+    {
+      "axis": "y",
+      "cells": [
+        {
+          "x_interval": [
+            "13/20",
+            "91/100"
+          ],
+          "x_line_indices": [
+            4,
+            5
+          ],
+          "y_interval": [
+            "0",
+            "7/25"
+          ],
+          "y_line_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "x_interval": [
+            "91/100",
+            "221/200"
+          ],
+          "x_line_indices": [
+            5,
+            6
+          ],
+          "y_interval": [
+            "5/4",
+            "153/100"
+          ],
+          "y_line_indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "x_interval": [
+            "221/200",
+            "13/10"
+          ],
+          "x_line_indices": [
+            6,
+            7
+          ],
+          "y_interval": [
+            "153/200",
+            "77/100"
+          ],
+          "y_line_indices": [
+            5,
+            6
+          ]
+        }
+      ],
+      "lower": {
+        "anchor": "0",
+        "axis": "y",
+        "description": "y >= 0 + sqrt(231/400)",
+        "root_square": "231/400",
+        "sense": "lower",
+        "source": 3
+      },
+      "pivot": 5,
+      "squares": [
+        3,
+        4,
+        5
+      ],
+      "upper": {
+        "anchor": "153/100",
+        "axis": "y",
+        "description": "y <= 153/100 - sqrt(8479/10000)",
+        "root_square": "8479/10000",
+        "sense": "upper",
+        "source": 4
+      }
+    }
+  ],
+  "last_ordered_chain_violations": [
+    {
+      "available_span": 1.3,
+      "axis": "x",
+      "cells": [
+        {
+          "x_interval": [
+            "0",
+            "39/200"
+          ],
+          "x_line_indices": [
+            0,
+            1
+          ],
+          "y_interval": [
+            "5/4",
+            "153/100"
+          ],
+          "y_line_indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "x_interval": [
+            "91/100",
+            "221/200"
+          ],
+          "x_line_indices": [
+            5,
+            6
+          ],
+          "y_interval": [
+            "5/4",
+            "153/100"
+          ],
+          "y_line_indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "x_interval": [
+            "221/200",
+            "13/10"
+          ],
+          "x_line_indices": [
+            6,
+            7
+          ],
+          "y_interval": [
+            "153/200",
+            "77/100"
+          ],
+          "y_line_indices": [
+            5,
+            6
+          ]
+        }
+      ],
+      "excess": 0.3040302774999999,
+      "required_span": 1.6040302775,
+      "squares": [
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "available_span": 1.53,
+      "axis": "y",
+      "cells": [
+        {
+          "x_interval": [
+            "13/20",
+            "91/100"
+          ],
+          "x_line_indices": [
+            4,
+            5
+          ],
+          "y_interval": [
+            "0",
+            "7/25"
+          ],
+          "y_line_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "x_interval": [
+            "221/200",
+            "13/10"
+          ],
+          "x_line_indices": [
+            6,
+            7
+          ],
+          "y_interval": [
+            "153/200",
+            "77/100"
+          ],
+          "y_line_indices": [
+            5,
+            6
+          ]
+        },
+        {
+          "x_interval": [
+            "91/100",
+            "221/200"
+          ],
+          "x_line_indices": [
+            5,
+            6
+          ],
+          "y_interval": [
+            "5/4",
+            "153/100"
+          ],
+          "y_line_indices": [
+            8,
+            9
+          ]
+        }
+      ],
+      "excess": 0.15074906249999986,
+      "required_span": 1.6807490625,
+      "squares": [
+        3,
+        5,
+        4
+      ]
+    }
+  ],
+  "last_pairwise_violations": [
+    {
+      "first_cell": {
+        "x_interval": [
+          "91/100",
+          "13/10"
+        ],
+        "x_line_indices": [
+          5,
+          7
+        ],
+        "y_interval": [
+          "19/25",
+          "153/100"
+        ],
+        "y_line_indices": [
+          3,
+          9
+        ]
+      },
+      "second_cell": {
+        "x_interval": [
+          "91/100",
+          "13/10"
+        ],
+        "x_line_indices": [
+          5,
+          7
+        ],
+        "y_interval": [
+          "19/25",
+          "153/100"
+        ],
+        "y_line_indices": [
+          3,
+          9
+        ]
+      },
+      "squares": [
+        4,
+        5
+      ]
+    }
+  ],
+  "last_rectangle_check_limit": 250,
+  "last_rectangle_checks": 100,
+  "last_rectangle_checks_truncated": false,
+  "last_triple_area_violations": [
+    {
+      "cells": [
+        {
+          "x_interval": [
+            "0",
+            "39/200"
+          ],
+          "x_line_indices": [
+            0,
+            1
+          ],
+          "y_interval": [
+            "7/25",
+            "14/25"
+          ],
+          "y_line_indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "x_interval": [
+            "13/20",
+            "91/100"
+          ],
+          "x_line_indices": [
+            4,
+            5
+          ],
+          "y_interval": [
+            "0",
+            "7/25"
+          ],
+          "y_line_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "x_interval": [
+            "221/200",
+            "13/10"
+          ],
+          "x_line_indices": [
+            6,
+            7
+          ],
+          "y_interval": [
+            "153/200",
+            "77/100"
+          ],
+          "y_line_indices": [
+            5,
+            6
+          ]
+        }
+      ],
+      "max_area": "9191/20000",
+      "max_pair_distance_squared": [
+        "11417/10000",
+        "19301/10000",
+        "5077/5000"
+      ],
+      "squares": [
+        1,
+        3,
+        5
+      ]
+    }
+  ],
+  "last_violations": [
+    {
+      "height_index": 77,
+      "inside": [
+        4,
+        5
+      ],
+      "overage": 1,
+      "upper": 1,
+      "width_index": 39,
+      "x_interval": [
+        "91/100",
+        "13/10"
+      ],
+      "x_line_indices": [
+        5,
+        7
+      ],
+      "y_interval": [
+        "153/200",
+        "153/100"
+      ],
+      "y_line_indices": [
+        5,
+        9
+      ]
+    }
+  ],
+  "lazy_cell_pairwise_cuts": 35,
+  "lazy_center_interval_cuts": 0,
+  "lazy_corner_sat_cuts": 0,
+  "lazy_distance_squeeze_cuts": 69,
+  "lazy_ordered_chain_cuts": 52,
+  "lazy_ordered_pairwise_cuts": 0,
+  "lazy_orientation_cell_cuts": 0,
+  "lazy_pairwise_cut_literals": 115,
+  "lazy_pairwise_cut_mode": "expanded",
+  "lazy_pairwise_cuts": 35,
+  "lazy_rectangle_cardinality_promotion_clauses": 485,
+  "lazy_rectangle_cardinality_promotions": 40,
+  "lazy_rectangle_clauses": 485,
+  "lazy_rectangle_cuts": 485,
+  "lazy_rectangle_exact_truncated": 0,
+  "lazy_rectangle_rules": 40,
+  "lazy_rotated_projection_cuts": 0,
+  "lazy_side_chain_cuts": 0,
+  "lazy_triple_area_cuts": 55,
+  "line_clauses": 132,
+  "line_metadata": {
+    "atlas_indices": [
+      130,
+      153
+    ],
+    "x_threshold_indices": [
+      0,
+      65,
+      91,
+      130
+    ],
+    "y_threshold_indices": [
+      0,
+      77,
+      97,
+      153
+    ]
+  },
+  "line_refinement_history": [
+    {
+      "iterations": 15,
+      "pass": 0,
+      "selected_x": [
+        "39/200",
+        "221/200",
+        "13/25"
+      ],
+      "selected_y": [
+        "7/25",
+        "5/4",
+        "61/80"
+      ],
+      "status": "sat",
+      "x_line_count": 5,
+      "y_line_count": 7
+    }
+  ],
+  "line_refinement_lines_per_pass": 6,
+  "line_refinement_pass": 1,
+  "line_refinement_passes_requested": 1,
+  "line_refinement_selection": "score",
+  "line_refinement_total_elapsed_seconds": 0.6872088341042399,
+  "line_refinement_x_lines_added": [
+    "39/200",
+    "221/200",
+    "13/25"
+  ],
+  "line_refinement_y_lines_added": [
+    "7/25",
+    "5/4",
+    "61/80"
+  ],
+  "max_cardinality_promotions_per_iteration": 4,
+  "max_distance_squeeze_violations_per_iteration": 32,
+  "max_exact_rectangle_clauses_per_rule": 128,
+  "max_iterations": 200,
+  "max_ordered_chain_violations_per_iteration": 16,
+  "max_pair_clauses": 5000000,
+  "max_pairwise_violations_per_iteration": 256,
+  "max_rectangle_check_limit_used": 250,
+  "max_rectangle_checks": 250,
+  "max_rotated_projection_violations_per_iteration": 16,
+  "max_side_chain_violations_per_iteration": 16,
+  "max_triple_area_violations_per_iteration": 32,
+  "max_upfront_axis_strip_cardinality_rules": 5000,
+  "max_upfront_order_strip_clauses": 250000,
+  "n": 5,
+  "order_bound_clauses": 31,
+  "order_bound_count": 31,
+  "order_bounds": [
+    {
+      "height_index": 153,
+      "line": 1,
+      "required_count": 5,
+      "sense": "left_of",
+      "square": 1,
+      "upper": 4,
+      "width_index": 111
+    },
+    {
+      "height_index": 153,
+      "line": 2,
+      "required_count": 5,
+      "sense": "left_of",
+      "square": 1,
+      "upper": 4,
+      "width_index": 91
+    },
+    {
+      "height_index": 153,
+      "line": 3,
+      "required_count": 5,
+      "sense": "left_of",
+      "square": 1,
+      "upper": 3,
+      "width_index": 78
+    },
+    {
+      "height_index": 153,
+      "line": 4,
+      "required_count": 5,
+      "sense": "left_of",
+      "square": 1,
+      "upper": 3,
+      "width_index": 65
+    },
+    {
+      "height_index": 153,
+      "line": 5,
+      "required_count": 5,
+      "sense": "left_of",
+      "square": 1,
+      "upper": 2,
+      "width_index": 39
+    },
+    {
+      "height_index": 153,
+      "line": 6,
+      "required_count": 5,
+      "sense": "left_of",
+      "square": 1,
+      "upper": 2,
+      "width_index": 20
+    },
+    {
+      "height_index": 153,
+      "line": 7,
+      "required_count": 5,
+      "sense": "left_of",
+      "square": 1,
+      "upper": 2,
+      "width_index": 0
+    },
+    {
+      "height_index": 153,
+      "line": 3,
+      "required_count": 4,
+      "sense": "left_of",
+      "square": 2,
+      "upper": 3,
+      "width_index": 78
+    },
+    {
+      "height_index": 153,
+      "line": 4,
+      "required_count": 4,
+      "sense": "left_of",
+      "square": 2,
+      "upper": 3,
+      "width_index": 65
+    },
+    {
+      "height_index": 153,
+      "line": 5,
+      "required_count": 4,
+      "sense": "left_of",
+      "square": 2,
+      "upper": 2,
+      "width_index": 39
+    },
+    {
+      "height_index": 153,
+      "line": 6,
+      "required_count": 4,
+      "sense": "left_of",
+      "square": 2,
+      "upper": 2,
+      "width_index": 20
+    },
+    {
+      "height_index": 153,
+      "line": 7,
+      "required_count": 4,
+      "sense": "left_of",
+      "square": 2,
+      "upper": 2,
+      "width_index": 0
+    },
+    {
+      "height_index": 153,
+      "line": 0,
+      "required_count": 3,
+      "sense": "right_of",
+      "square": 3,
+      "upper": 2,
+      "width_index": 0
+    },
+    {
+      "height_index": 153,
+      "line": 1,
+      "required_count": 3,
+      "sense": "right_of",
+      "square": 3,
+      "upper": 2,
+      "width_index": 20
+    },
+    {
+      "height_index": 153,
+      "line": 2,
+      "required_count": 3,
+      "sense": "right_of",
+      "square": 3,
+      "upper": 2,
+      "width_index": 39
+    },
+    {
+      "height_index": 153,
+      "line": 3,
+      "required_count": 3,
+      "sense": "right_of",
+      "square": 3,
+      "upper": 2,
+      "width_index": 52
+    },
+    {
+      "height_index": 153,
+      "line": 5,
+      "required_count": 3,
+      "sense": "left_of",
+      "square": 3,
+      "upper": 2,
+      "width_index": 39
+    },
+    {
+      "height_index": 153,
+      "line": 6,
+      "required_count": 3,
+      "sense": "left_of",
+      "square": 3,
+      "upper": 2,
+      "width_index": 20
+    },
+    {
+      "height_index": 153,
+      "line": 7,
+      "required_count": 3,
+      "sense": "left_of",
+      "square": 3,
+      "upper": 2,
+      "width_index": 0
+    },
+    {
+      "height_index": 153,
+      "line": 0,
+      "required_count": 4,
+      "sense": "right_of",
+      "square": 4,
+      "upper": 2,
+      "width_index": 0
+    }
+  ],
+  "ordered_chain_axis": "both",
+  "ordered_chain_cuts": true,
+  "ordered_chain_tolerance": 0.0,
+  "orientation_cell_check_seconds": 0.0,
+  "orientation_cell_checks": 0,
+  "orientation_cell_cut_mode": "exact",
+  "orientation_cell_cuts": false,
+  "orientation_cell_expansion_checks": 0,
+  "orientation_cell_expansion_seconds": 0.0,
+  "orientation_cell_expansion_timeout_seconds": 0.5,
+  "orientation_cell_max_depth": 80,
+  "orientation_cell_max_expansion_checks": 100,
+  "orientation_cell_max_nodes": 500000,
+  "orientation_cell_position_branch_weight": 10.0,
+  "orientation_cell_timeout_seconds": 10.0,
+  "orientation_checker": "target/release/check-cell-packing",
+  "pairwise_clauses": 0,
+  "pairwise_expansion_cache_entries": 30,
+  "pairwise_expansion_cache_hits": 5,
+  "pairwise_expansion_cache_misses": 30,
+  "pairwise_mode": "lazy",
+  "projection_strip_rectangle_bounds": false,
+  "promote_truncated_rectangle_cardinality": false,
+  "rectangle_check_growth_factor": 2,
+  "rectangle_check_growth_interval": 0,
+  "rectangle_check_order": "lex",
+  "rectangle_cut_mode": "promoted-cardinality",
+  "rectangle_violation_selection": "best",
+  "refinement_suggestion_source": "last",
+  "refinement_suggestions": [
+    {
+      "axis": "y",
+      "coordinate": "459/400",
+      "reasons": [
+        "rectangle_violation_span"
+      ],
+      "score": "153/100",
+      "squares": [
+        4,
+        5
+      ]
+    },
+    {
+      "axis": "y",
+      "coordinate": "139/100",
+      "reasons": [
+        "pairwise_violation_box",
+        "wide_center_box"
+      ],
+      "score": "28/25",
+      "squares": [
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "axis": "x",
+      "coordinate": "481/400",
+      "reasons": [
+        "pairwise_violation_box",
+        "wide_center_box"
+      ],
+      "score": "117/200",
+      "squares": [
+        4,
+        5
+      ]
+    },
+    {
+      "axis": "x",
+      "coordinate": "39/400",
+      "reasons": [
+        "wide_center_box"
+      ],
+      "score": "39/100",
+      "squares": [
+        1,
+        2
+      ]
+    },
+    {
+      "axis": "y",
+      "coordinate": "7/50",
+      "reasons": [
+        "wide_center_box"
+      ],
+      "score": "7/25",
+      "squares": [
+        3
+      ]
+    },
+    {
+      "axis": "y",
+      "coordinate": "21/50",
+      "reasons": [
+        "wide_center_box"
+      ],
+      "score": "7/25",
+      "squares": [
+        1
+      ]
+    },
+    {
+      "axis": "x",
+      "coordinate": "39/50",
+      "reasons": [
+        "wide_center_box"
+      ],
+      "score": "13/50",
+      "squares": [
+        3
+      ]
+    },
+    {
+      "axis": "x",
+      "coordinate": "403/400",
+      "reasons": [
+        "wide_center_box"
+      ],
+      "score": "39/200",
+      "squares": [
+        4
+      ]
+    },
+    {
+      "axis": "y",
+      "coordinate": "307/400",
+      "reasons": [
+        "wide_center_box"
+      ],
+      "score": "1/200",
+      "squares": [
+        5
+      ]
+    }
+  ],
+  "rotated_projection_cut_mode": "cell",
+  "rotated_projection_cuts": false,
+  "rotated_projection_direction_max": 2,
+  "rotated_projection_expansion_cache_entries": 0,
+  "search_on_limit": false,
+  "side_chain_cuts": false,
+  "side_chain_tolerance": 0.0,
+  "solver": "cadical153",
+  "solver_stats": {
+    "conflicts": 54,
+    "decisions": 1088,
+    "propagations": 7590,
+    "restarts": 0
+  },
+  "square_search": false,
+  "square_search_maxiter": 1000,
+  "square_search_seconds": 0.0,
+  "square_search_starts": 8,
+  "square_search_tolerance": 1e-08,
+  "status": "unsat",
+  "symmetry_clauses": 1,
+  "target_upper_bound": 4,
+  "total_distance_squeeze_violations": 69,
+  "total_ordered_chain_violations": 52,
+  "total_pairwise_violations": 35,
+  "total_rectangle_checks": 2119,
+  "total_rectangle_violations": 51,
+  "total_rotated_projection_violations": 0,
+  "total_side_chain_violations": 0,
+  "total_triple_area_violations": 55,
+  "triple_area_cuts": true,
+  "upfront_axis_strip_candidate_rules": 0,
+  "upfront_axis_strip_cardinality": false,
+  "upfront_axis_strip_clauses": 0,
+  "upfront_axis_strip_frontier": false,
+  "upfront_axis_strip_rules": 0,
+  "upfront_axis_strip_selection": "tight",
+  "upfront_axis_strip_truncated": false,
+  "upfront_order_strip_candidate_rules": 0,
+  "upfront_order_strip_clause_count": 0,
+  "upfront_order_strip_clauses": false,
+  "upfront_order_strip_rules": 0,
+  "upfront_order_strip_truncated": false,
+  "variables": 351,
+  "x_line_count": 8,
+  "x_lines": [
+    "0",
+    "39/200",
+    "39/100",
+    "13/25",
+    "13/20",
+    "91/100",
+    "221/200",
+    "13/10"
+  ],
+  "y_line_count": 10,
+  "y_lines": [
+    "0",
+    "7/25",
+    "14/25",
+    "19/25",
+    "61/80",
+    "153/200",
+    "77/100",
+    "97/100",
+    "5/4",
+    "153/100"
+  ]
+}

@@ -4606,6 +4606,204 @@ def refinement_suggestions(
     return format_refinement_suggestions(candidates, limit=limit)
 
 
+def _suggestion_key(suggestion: object) -> tuple[str, str] | None:
+    if not isinstance(suggestion, dict):
+        return None
+    axis = suggestion.get("axis")
+    coordinate = suggestion.get("coordinate")
+    if axis not in {"x", "y"} or not isinstance(coordinate, str):
+        return None
+    return str(axis), coordinate
+
+
+def _suggestion_reasons(suggestion: object) -> list[str]:
+    if not isinstance(suggestion, dict):
+        return []
+    reasons = suggestion.get("reasons")
+    if not isinstance(reasons, list):
+        return []
+    return [str(reason) for reason in reasons]
+
+
+def _ordered_refinement_suggestions(
+    suggestions: list[object],
+    *,
+    selection: str,
+) -> list[object]:
+    if selection == "search":
+        search_suggestions: list[object] = []
+        other_suggestions: list[object] = []
+        for suggestion in suggestions:
+            reasons = _suggestion_reasons(suggestion)
+            if any(reason.startswith("square_search_") for reason in reasons):
+                search_suggestions.append(suggestion)
+            else:
+                other_suggestions.append(suggestion)
+        return [*search_suggestions, *other_suggestions]
+
+    if selection in {"overlap", "overlap-balanced"}:
+        ordered: list[object] = []
+        seen_keys: set[tuple[str, str]] = set()
+
+        def collect(reason: str) -> None:
+            for suggestion in suggestions:
+                key = _suggestion_key(suggestion)
+                if key is None or key in seen_keys:
+                    continue
+                if reason not in _suggestion_reasons(suggestion):
+                    continue
+                ordered.append(suggestion)
+                seen_keys.add(key)
+
+        collect("square_search_worst_overlap_midpoint")
+        collect("square_search_overlap_midpoint")
+        collect("square_search_center")
+        for suggestion in suggestions:
+            key = _suggestion_key(suggestion)
+            if key is None or key in seen_keys:
+                continue
+            ordered.append(suggestion)
+            seen_keys.add(key)
+        return ordered
+
+    return suggestions
+
+
+def select_refinement_lines(
+    result: dict[str, object],
+    *,
+    existing_x: set[str],
+    existing_y: set[str],
+    limit: int,
+    selection: str,
+) -> tuple[list[str], list[str]]:
+    suggestions = result.get("refinement_suggestions") or []
+    if not isinstance(suggestions, list) or limit <= 0:
+        return [], []
+
+    ordered = _ordered_refinement_suggestions(suggestions, selection=selection)
+    extra_x: list[str] = []
+    extra_y: list[str] = []
+
+    def add_suggestion(suggestion: object) -> bool:
+        key = _suggestion_key(suggestion)
+        if key is None:
+            return False
+        axis, coordinate = key
+        if axis == "x" and coordinate not in existing_x:
+            extra_x.append(coordinate)
+            existing_x.add(coordinate)
+            return True
+        if axis == "y" and coordinate not in existing_y:
+            extra_y.append(coordinate)
+            existing_y.add(coordinate)
+            return True
+        return False
+
+    if selection in {"balanced", "overlap-balanced"}:
+        by_axis: dict[str, list[object]] = {"x": [], "y": []}
+        for suggestion in ordered:
+            key = _suggestion_key(suggestion)
+            if key is not None:
+                by_axis[key[0]].append(suggestion)
+        first_axis = "x"
+        for suggestion in ordered:
+            key = _suggestion_key(suggestion)
+            if key is not None:
+                first_axis = key[0]
+                break
+        axes = [first_axis, "y" if first_axis == "x" else "x"]
+        offsets = {"x": 0, "y": 0}
+        while len(extra_x) + len(extra_y) < limit:
+            changed = False
+            for axis in axes:
+                while offsets[axis] < len(by_axis[axis]):
+                    suggestion = by_axis[axis][offsets[axis]]
+                    offsets[axis] += 1
+                    if add_suggestion(suggestion):
+                        changed = True
+                        break
+                if len(extra_x) + len(extra_y) >= limit:
+                    break
+            if not changed:
+                break
+        return extra_x, extra_y
+
+    for suggestion in ordered:
+        add_suggestion(suggestion)
+        if len(extra_x) + len(extra_y) >= limit:
+            break
+    return extra_x, extra_y
+
+
+def solve_with_line_refinement(args: argparse.Namespace) -> dict[str, object]:
+    result_history: list[dict[str, object]] = []
+    total_started = time.monotonic()
+    run_args = argparse.Namespace(**vars(args))
+    existing_x = {str(line) for line in run_args.extra_x_line}
+    existing_y = {str(line) for line in run_args.extra_y_line}
+    added_x_total: list[str] = []
+    added_y_total: list[str] = []
+
+    for refinement_pass in range(args.line_refinement_passes + 1):
+        result = solve(run_args)
+        result["line_refinement_pass"] = refinement_pass
+        result["line_refinement_passes_requested"] = args.line_refinement_passes
+        result["line_refinement_lines_per_pass"] = args.refinement_lines_per_pass
+        result["line_refinement_selection"] = args.refinement_line_selection
+        if result.get("status") == "unsat":
+            break
+        if refinement_pass >= args.line_refinement_passes:
+            break
+
+        added_x, added_y = select_refinement_lines(
+            result,
+            existing_x=existing_x,
+            existing_y=existing_y,
+            limit=args.refinement_lines_per_pass,
+            selection=args.refinement_line_selection,
+        )
+        result["line_refinement_x_lines_selected"] = added_x
+        result["line_refinement_y_lines_selected"] = added_y
+        result_history.append(result)
+        if not added_x and not added_y:
+            break
+        added_x_total.extend(added_x)
+        added_y_total.extend(added_y)
+        if args.verbose:
+            print(
+                "line refinement: pass {pass_index} adding x={x_lines} y={y_lines}".format(
+                    pass_index=refinement_pass + 1,
+                    x_lines=",".join(added_x) or "-",
+                    y_lines=",".join(added_y) or "-",
+                ),
+                flush=True,
+            )
+        run_args = argparse.Namespace(**vars(run_args))
+        run_args.extra_x_line = [*run_args.extra_x_line, *added_x]
+        run_args.extra_y_line = [*run_args.extra_y_line, *added_y]
+    else:  # pragma: no cover - loop always breaks explicitly.
+        result = solve(run_args)
+
+    result["line_refinement_x_lines_added"] = added_x_total
+    result["line_refinement_y_lines_added"] = added_y_total
+    result["line_refinement_total_elapsed_seconds"] = time.monotonic() - total_started
+    if result_history:
+        result["line_refinement_history"] = [
+            {
+                "pass": int(previous.get("line_refinement_pass", 0)),
+                "status": previous.get("status"),
+                "iterations": previous.get("cegar_iterations"),
+                "x_line_count": previous.get("x_line_count"),
+                "y_line_count": previous.get("y_line_count"),
+                "selected_x": previous.get("line_refinement_x_lines_selected", []),
+                "selected_y": previous.get("line_refinement_y_lines_selected", []),
+            }
+            for previous in result_history
+        ]
+    return result
+
+
 def solve(args: argparse.Namespace) -> dict[str, object]:
     started = time.monotonic()
     a = parse_fraction(args.a, "--a")
@@ -6786,6 +6984,33 @@ def build_parser() -> argparse.ArgumentParser:
             "aggregates suggestions across all CEGAR models seen in the run"
         ),
     )
+    parser.add_argument(
+        "--line-refinement-passes",
+        type=int,
+        default=0,
+        help=(
+            "rerun this workbench with newly suggested x/y split lines after "
+            "a surviving abstraction; each pass remains a sound refinement of "
+            "the same center-side SAT abstraction"
+        ),
+    )
+    parser.add_argument(
+        "--refinement-lines-per-pass",
+        type=int,
+        default=4,
+        help="maximum suggested split lines added before each refinement rerun",
+    )
+    parser.add_argument(
+        "--refinement-line-selection",
+        choices=["score", "balanced", "search", "overlap", "overlap-balanced"],
+        default="score",
+        help=(
+            "how --line-refinement-passes selects from reported suggestions: "
+            "score keeps the existing score order, balanced alternates axes, "
+            "search prioritizes square-search-derived lines, and overlap modes "
+            "prioritize worst-overlap square-search lines"
+        ),
+    )
     parser.add_argument("--report-boxes", action="store_true")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--out", type=Path)
@@ -6795,7 +7020,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
-    result = solve(args)
+    if args.line_refinement_passes < 0:
+        raise SystemExit("--line-refinement-passes must be nonnegative")
+    if args.refinement_lines_per_pass < 0:
+        raise SystemExit("--refinement-lines-per-pass must be nonnegative")
+    result = solve_with_line_refinement(args)
     print(
         "{status}: lines={x_lines}x{y_lines}, cells={cells}, vars={vars}, "
         "initial_clauses={initial}, pairwise={pairwise}, iterations={iterations}, "
