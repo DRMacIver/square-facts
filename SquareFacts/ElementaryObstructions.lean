@@ -17112,6 +17112,57 @@ def UpperRightCentralCrossingRemainingBranch : Prop :=
     ¬ (∀ {z : Point}, z ∈ openUnitSquare C cC sC → z.2 ≤ -(1 : ℝ) / 2) →
     (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
 
+/--
+Right/above side-supported part of the residual upper-right branch.
+
+After removing the already checked left and below side placements, this is the
+only remaining side-supported possibility for the second outside square.
+-/
+def UpperRightCentralCrossingRightAboveSideBranch : Prop :=
+  ∀ {B C : Point} {cB sB cC sC : ℝ},
+    cB ^ 2 + sB ^ 2 = 1 →
+    cC ^ 2 + sC ^ 2 = 1 →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB) →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare C cC sC) →
+    Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC) →
+    NonobtuseTriangle ((0, 0) : Point) B C →
+    sqDistance ((0, 0) : Point) B < 2 →
+    sqDistance ((0, 0) : Point) C < 2 →
+    sqDistance B C < 2 →
+    originCentralCrossing B cB sB →
+    (1 : ℝ) / 2 ≤ B.1 →
+    0 ≤ B.2 →
+    ((∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.1) ∨
+      (∀ {z : Point}, z ∈ openUnitSquare C cC sC → (1 : ℝ) / 2 ≤ z.2)) →
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
+
+/--
+Double-central-crossing part of the residual upper-right branch.
+
+Both outside squares cross the support box of the normalized central square;
+the first crossing square is in the upper-right representative.
+-/
+def UpperRightDoubleCentralCrossingBranch : Prop :=
+  ∀ {B C : Point} {cB sB cC sC : ℝ},
+    cB ^ 2 + sB ^ 2 = 1 →
+    cC ^ 2 + sC ^ 2 = 1 →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB) →
+    Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare C cC sC) →
+    Disjoint (openUnitSquare B cB sB) (openUnitSquare C cC sC) →
+    NonobtuseTriangle ((0, 0) : Point) B C →
+    sqDistance ((0, 0) : Point) B < 2 →
+    sqDistance ((0, 0) : Point) C < 2 →
+    sqDistance B C < 2 →
+    originCentralCrossing B cB sB →
+    (1 : ℝ) / 2 ≤ B.1 →
+    0 ≤ B.2 →
+    originCentralCrossing C cC sC →
+    (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
+
 private lemma nonneg_orientation_supportTerm_southeast_bound
     {A B c s : ℝ}
     (_hA0 : 0 ≤ A) (hB0 : 0 ≤ B)
@@ -17969,6 +18020,42 @@ theorem upperRightCentralCrossingCompactBranch_of_remaining
     hBsmall hCsmall hBCsmall hBcross hB_right hB_upper hC_left hC_below
 
 /--
+The narrowed residual upper-right branch splits into the remaining
+side-supported placements for the second square, and the double-central-crossing
+case.
+-/
+theorem upperRightCentralCrossingRemainingBranch_of_rightAboveSide_or_doubleCrossing
+    (hside : UpperRightCentralCrossingRightAboveSideBranch)
+    (hdouble : UpperRightDoubleCentralCrossingBranch) :
+    UpperRightCentralCrossingRemainingBranch := by
+  intro B C cB sB cC sC hcircleB hcircleC hOB hOC hBC hnonobtuse
+    hBsmall hCsmall hBCsmall hBcross hB_right hB_upper hC_not_left hC_not_below
+  by_cases hCside : originSideSupported C cC sC
+  · rcases hCside with hC_right | hCside
+    · exact hside hcircleB hcircleC hOB hOC hBC hnonobtuse
+        hBsmall hCsmall hBCsmall hBcross hB_right hB_upper (Or.inl hC_right)
+    · rcases hCside with hC_left | hCside
+      · exact False.elim (hC_not_left hC_left)
+      · rcases hCside with hC_above | hC_below
+        · exact hside hcircleB hcircleC hOB hOC hBC hnonobtuse
+            hBsmall hCsmall hBCsmall hBcross hB_right hB_upper (Or.inr hC_above)
+        · exact False.elim (hC_not_below hC_below)
+  · exact hdouble hcircleB hcircleC hOB hOC hBC hnonobtuse
+      hBsmall hCsmall hBCsmall hBcross hB_right hB_upper hCside
+
+/--
+The right/above side-supported and double-central-crossing residual branches
+prove the original upper-right representative branch.
+-/
+theorem upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_doubleCrossing
+    (hside : UpperRightCentralCrossingRightAboveSideBranch)
+    (hdouble : UpperRightDoubleCentralCrossingBranch) :
+    UpperRightCentralCrossingCompactBranch :=
+  upperRightCentralCrossingCompactBranch_of_remaining
+    (upperRightCentralCrossingRemainingBranch_of_rightAboveSide_or_doubleCrossing
+      hside hdouble)
+
+/--
 Representative right-half-plane central-crossing branch.
 
 By reflection, coordinate swap, and interchange of the two outside squares,
@@ -18605,6 +18692,53 @@ theorem centerAreaLemma_of_upperRightCentralCrossingRemainingBranch
     (hremaining : UpperRightCentralCrossingRemainingBranch) : CenterAreaLemma :=
   centerAreaLemma_of_upperRightCentralCrossingCompactBranch
     (upperRightCentralCrossingCompactBranch_of_remaining hremaining)
+
+/--
+The full named central-crossing branch follows from the two explicit residual
+upper-right branches: right/above side support for the second square, or double
+central crossing.
+-/
+theorem centralCrossingCompactBranch_of_rightAboveSide_or_doubleCrossing
+    (hside : UpperRightCentralCrossingRightAboveSideBranch)
+    (hdouble : UpperRightDoubleCentralCrossingBranch) :
+    CentralCrossingCompactBranch :=
+  centralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch
+    (upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_doubleCrossing
+      hside hdouble)
+
+/--
+The normalized compact branch follows from the two explicit residual
+upper-right branches.
+-/
+theorem axisAlignedCentralCompactBranch_of_rightAboveSide_or_doubleCrossing
+    (hside : UpperRightCentralCrossingRightAboveSideBranch)
+    (hdouble : UpperRightDoubleCentralCrossingBranch) :
+    AxisAlignedCentralCompactBranch :=
+  axisAlignedCentralCompactBranch_of_upperRightCentralCrossingCompactBranch
+    (upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_doubleCrossing
+      hside hdouble)
+
+/--
+The full compact center-area branch follows from the two explicit residual
+upper-right branches.
+-/
+theorem centerAreaCompactBranch_of_rightAboveSide_or_doubleCrossing
+    (hside : UpperRightCentralCrossingRightAboveSideBranch)
+    (hdouble : UpperRightDoubleCentralCrossingBranch) : CenterAreaCompactBranch :=
+  centerAreaCompactBranch_of_upperRightCentralCrossingCompactBranch
+    (upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_doubleCrossing
+      hside hdouble)
+
+/--
+The full center-area lemma follows from the two explicit residual upper-right
+branches.
+-/
+theorem centerAreaLemma_of_rightAboveSide_or_doubleCrossing
+    (hside : UpperRightCentralCrossingRightAboveSideBranch)
+    (hdouble : UpperRightDoubleCentralCrossingBranch) : CenterAreaLemma :=
+  centerAreaLemma_of_upperRightCentralCrossingCompactBranch
+    (upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_doubleCrossing
+      hside hdouble)
 
 /--
 Normalized-input reduction behind Theorem `thm:three-square-thin`.

@@ -111,7 +111,9 @@ bound and non-obtuseness at the origin.  The analogous center-only shortcut for
 a second square on the right or above is false, as Lean now checks using exact
 rational center configurations with area \(<1/2\).  Lean packages the exact
 remaining upper-right input after removing the left and below second-square
-side cases as \(\texttt{UpperRightCentralCrossingRemainingBranch}\).
+side cases as \(\texttt{UpperRightCentralCrossingRemainingBranch}\), and then
+splits it into the right/above side-supported second-square branch and the
+double-central-crossing branch.
 \end{remark}
 
 \section{Elementary metric estimates}\label{sec:metric}
