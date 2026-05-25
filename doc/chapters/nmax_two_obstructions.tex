@@ -90,6 +90,13 @@ Reflection in the coordinate axes, coordinate swap, and interchange of the two
 outside squares are now also formalized, so it remains only to prove the
 representative central-crossing branch in which the first outside square is
 central-crossing and its center satisfies \(x\geq 1/2\) and \(y\geq 0\).
+For that representative Lean also records the scalar constraints
+\[
+  1\leq x^2+y^2<2,\qquad
+  2x-1< |c|+|s|,\qquad
+  2y-1< |c|+|s|,
+\]
+together with the strict support-box inequalities above.
 It also packages the adjacent-side branches for arbitrarily rotated outside
 squares once the corresponding coordinate gap has been supplied; for the
 right/upper branch this gap is

@@ -91,7 +91,14 @@ outside that open square, packaged as the four coordinate cases
 Lean has also checked the symmetry reduction by reflection, coordinate swap,
 and interchange of the two outside squares: it is enough to prove the
 representative central-crossing branch where the first outside square has
-center coordinates \(x\geq 1/2\) and \(y\geq 0\).
+center coordinates \(x\geq 1/2\) and \(y\geq 0\).  In that representative Lean
+also records
+\[
+  1\leq x^2+y^2<2,\qquad
+  2x-1< |c|+|s|,\qquad
+  2y-1< |c|+|s|,
+\]
+together with the strict support-box inequalities above.
 \end{remark}
 
 \section{Elementary metric estimates}\label{sec:metric}

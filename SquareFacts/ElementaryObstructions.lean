@@ -17038,6 +17038,52 @@ def UpperRightCentralCrossingCompactBranch : Prop :=
     (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
 
 /--
+The scalar center constraints carried by the upper-right central-crossing
+representative.
+
+The crossing center lies in the compact annulus forced by disjointness from the
+central square and by the compact branch, lies in the strict central-crossing
+support box, and can overhang the right and upper sides of the central square
+only by the displayed rotated half-width.
+-/
+lemma upperRightCentralCrossing_center_constraints
+    {B : Point} {cB sB : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hOB : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB))
+    (hBsmall : sqDistance ((0, 0) : Point) B < 2)
+    (hBcross : originCentralCrossing B cB sB)
+    (hB_right : (1 : ℝ) / 2 ≤ B.1)
+    (hB_upper : 0 ≤ B.2) :
+    1 ≤ B.1 ^ 2 + B.2 ^ 2 ∧
+      B.1 ^ 2 + B.2 ^ 2 < 2 ∧
+      (1 : ℝ) / 2 ≤ B.1 ∧
+      0 ≤ B.2 ∧
+      B.1 < ((1 : ℝ) + |cB| + |sB|) / 2 ∧
+      -(((1 : ℝ) + |cB| + |sB|) / 2) < B.1 ∧
+      B.2 < ((1 : ℝ) + |cB| + |sB|) / 2 ∧
+      -(((1 : ℝ) + |cB| + |sB|) / 2) < B.2 ∧
+      2 * B.1 - 1 < |cB| + |sB| ∧
+      2 * B.2 - 1 < |cB| + |sB| := by
+  have hOBge_coord : 1 ≤ B.1 ^ 2 + B.2 ^ 2 := by
+    have hdist :
+        1 ≤ ((B.1 - (0 : ℝ)) ^ 2 + (B.2 - (0 : ℝ)) ^ 2) :=
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare
+        (p := ((0, 0) : Point)) (q := B)
+        (c₁ := 1) (s₁ := 0) (c₂ := cB) (s₂ := sB)
+        (by norm_num) hcircleB hOB
+    simpa using hdist
+  have hBsmall_coord : B.1 ^ 2 + B.2 ^ 2 < 2 := by
+    simpa [sqDistance] using hBsmall
+  have hbox := (originCentralCrossing_iff_center_inside_support_box hcircleB).1 hBcross
+  have hover_x : 2 * B.1 - 1 < |cB| + |sB| := by
+    nlinarith [hbox.1]
+  have hover_y : 2 * B.2 - 1 < |cB| + |sB| := by
+    nlinarith [hbox.2.2.1]
+  exact ⟨hOBge_coord, hBsmall_coord, hB_right, hB_upper,
+    hbox.1, hbox.2.1, hbox.2.2.1, hbox.2.2.2, hover_x, hover_y⟩
+
+/--
 Representative right-half-plane central-crossing branch.
 
 By reflection, coordinate swap, and interchange of the two outside squares,

@@ -424,6 +424,7 @@ SquareFacts.ElementaryObstructions.centerAreaLemma_of_compactBranch
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centerAreaLemma
 SquareFacts.ElementaryObstructions.AxisAlignedCentralCompactBranch
 SquareFacts.ElementaryObstructions.UpperRightCentralCrossingCompactBranch
+SquareFacts.ElementaryObstructions.upperRightCentralCrossing_center_constraints
 SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch
@@ -984,7 +985,10 @@ reuse.
    of the two outside squares to reduce this residual branch to
    `UpperRightCentralCrossingCompactBranch`: the representative case where the
    first outside square is central-crossing and its center satisfies
-   `x >= 1 / 2` and `0 <= y`.
+   `x >= 1 / 2` and `0 <= y`.  In that representative Lean now also packages
+   the scalar center constraints `1 <= x^2 + y^2 < 2`, the strict support-box
+   inequalities, and the overhang bounds `2*x - 1 < |c| + |s|` and
+   `2*y - 1 < |c| + |s|`.
    The recovered
    `three_unit_squares_rectangle.tex` proof sketch follows this intended
    minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
@@ -1131,4 +1135,5 @@ reuse.
    which side of the central closed square contains the center.  The symmetry
    reduction is now checked too: proving the upper-right-center representative
    `UpperRightCentralCrossingCompactBranch` suffices for the full center-area
-   lemma.
+   lemma, and Lean records the corresponding annular/support-box scalar
+   constraints for that upper-right center.
