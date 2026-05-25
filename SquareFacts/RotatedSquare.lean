@@ -719,6 +719,41 @@ lemma openUnitSquare_preimage_centered
     exact ⟨by simpa using h.1, by simpa [sub_eq_add_neg, add_comm, add_left_comm,
       add_assoc, mul_comm, mul_left_comm, mul_assoc] using h.2⟩
 
+lemma openUnitSquare_translateFromCenter_iff
+    (t p z : Point) (c s : ℝ) :
+    z ∈ openUnitSquare (translateFromCenter t p) c s ↔
+      translateToCenter t z ∈ openUnitSquare p c s := by
+  unfold openUnitSquare translateFromCenter translateToCenter
+  constructor
+  · intro h
+    exact
+      ⟨by
+        convert h.1 using 2
+        ring,
+      by
+        convert h.2 using 2
+        ring⟩
+  · intro h
+    exact
+      ⟨by
+        convert h.1 using 2
+        ring,
+      by
+        convert h.2 using 2
+        ring⟩
+
+lemma disjoint_openUnitSquare_translateFromCenter
+    (t : Point) {p q : Point} {c₁ s₁ c₂ s₂ : ℝ}
+    (hdisj : Disjoint (openUnitSquare p c₁ s₁) (openUnitSquare q c₂ s₂)) :
+    Disjoint
+      (openUnitSquare (translateFromCenter t p) c₁ s₁)
+      (openUnitSquare (translateFromCenter t q) c₂ s₂) := by
+  rw [Set.disjoint_left] at hdisj ⊢
+  intro z hz_p hz_q
+  exact hdisj
+    ((openUnitSquare_translateFromCenter_iff t p z c₁ s₁).mp hz_p)
+    ((openUnitSquare_translateFromCenter_iff t q z c₂ s₂).mp hz_q)
+
 lemma score_openUnitSquare_eq_centeredScore
     (a b : ℝ) (p : Point) (c s : ℝ) :
     RectangleScore.score a b (openUnitSquare p c s)
@@ -1167,6 +1202,73 @@ lemma center_mem_openUnitSquare
     p ∈ openUnitSquare p c s := by
   unfold openUnitSquare
   constructor <;> simp
+
+/--
+The open disk of radius `1 / 2` around the center of a rotated unit square is
+contained in the square interior.
+-/
+lemma mem_openUnitSquare_of_sqDistance_lt_quarter
+    {p q : Point} {c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hsmall : (q.1 - p.1) ^ 2 + (q.2 - p.2) ^ 2 < ((1 : ℝ) / 2) ^ 2) :
+    q ∈ openUnitSquare p c s := by
+  unfold openUnitSquare
+  constructor
+  · set x : ℝ := (q.1 - p.1) * c + (q.2 - p.2) * s with hx
+    have hx_sq_le :
+        x ^ 2 ≤ (q.1 - p.1) ^ 2 + (q.2 - p.2) ^ 2 := by
+      have hnonneg :
+          0 ≤ (-(q.1 - p.1) * s + (q.2 - p.2) * c) ^ 2 :=
+        sq_nonneg _
+      have hsum :
+          x ^ 2 + (-(q.1 - p.1) * s + (q.2 - p.2) * c) ^ 2 =
+            (q.1 - p.1) ^ 2 + (q.2 - p.2) ^ 2 := by
+        rw [hx]
+        nlinarith
+      nlinarith
+    have hx_lt : x ^ 2 < ((1 : ℝ) / 2) ^ 2 := by nlinarith
+    change |x| < (1 : ℝ) / 2
+    rw [abs_lt]
+    constructor
+    · nlinarith [sq_nonneg (x + (1 : ℝ) / 2)]
+    · nlinarith [sq_nonneg (x - (1 : ℝ) / 2)]
+  · set y : ℝ := -(q.1 - p.1) * s + (q.2 - p.2) * c with hy
+    have hy_sq_le :
+        y ^ 2 ≤ (q.1 - p.1) ^ 2 + (q.2 - p.2) ^ 2 := by
+      have hnonneg :
+          0 ≤ ((q.1 - p.1) * c + (q.2 - p.2) * s) ^ 2 :=
+        sq_nonneg _
+      have hsum :
+          y ^ 2 + ((q.1 - p.1) * c + (q.2 - p.2) * s) ^ 2 =
+            (q.1 - p.1) ^ 2 + (q.2 - p.2) ^ 2 := by
+        rw [hy]
+        nlinarith
+      nlinarith
+    have hy_lt : y ^ 2 < ((1 : ℝ) / 2) ^ 2 := by nlinarith
+    change |y| < (1 : ℝ) / 2
+    rw [abs_lt]
+    constructor
+    · nlinarith [sq_nonneg (y + (1 : ℝ) / 2)]
+    · nlinarith [sq_nonneg (y - (1 : ℝ) / 2)]
+
+/--
+Any line through the center of a rotated unit square contributes the expected
+open half-chord: moving a distance strictly less than `1 / 2` along any unit
+direction stays inside the square.
+-/
+lemma centerLine_mem_openUnitSquare
+    {p u : Point} {t c s : ℝ}
+    (hcircle : c ^ 2 + s ^ 2 = 1)
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (ht : |t| < (1 : ℝ) / 2) :
+    ((p.1 + t * u.1, p.2 + t * u.2) : Point) ∈ openUnitSquare p c s := by
+  apply mem_openUnitSquare_of_sqDistance_lt_quarter hcircle
+  rw [abs_lt] at ht
+  have ht_sq : t ^ 2 < ((1 : ℝ) / 2) ^ 2 := by
+    nlinarith [sq_nonneg (t + (1 : ℝ) / 2), sq_nonneg (t - (1 : ℝ) / 2)]
+  change ((p.1 + t * u.1) - p.1) ^ 2 + ((p.2 + t * u.2) - p.2) ^ 2 <
+    ((1 : ℝ) / 2) ^ 2
+  nlinarith
 
 end RotatedSquare
 

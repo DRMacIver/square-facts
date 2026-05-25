@@ -1,0 +1,362 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{Three Unit Squares with Centres in a Thin Rectangle}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This file records a recovered proof sketch for the claim that three pairwise
+disjoint unit squares, allowed arbitrary rotations, cannot have their centres
+contained in a rectangle of side lengths $1$ and $s<1$.  The formalisation audit
+has not yet certified the sketch as a proof.  The formalisation now certifies
+the side-supported compact branch of the centre-area lemma for arbitrary
+outside orientations.  The remaining gaps are the compactness/minimality or
+sliding steps that would have to reduce the central-crossing case to that
+side-supported branch while preserving disjointness and the needed determinant
+inequality.
+\end{abstract}
+
+\section{Conventions and statement of the problem}
+
+\begin{definition}[Unit square]
+A \emph{unit square} is a closed Euclidean square of side length $1$.  Its
+\emph{centre} is the intersection of its two diagonals.  The square may be
+arbitrarily rotated.
+\end{definition}
+
+\begin{definition}[Disjointness convention]
+The proof below is written for pairwise \emph{interior-disjoint} squares.  If
+one insists that the closed squares themselves be pairwise disjoint, replace
+all non-strict inequalities coming from contact by strict inequalities, or argue
+by an arbitrarily small perturbation.  The infimum for the rectangle parameter
+is unchanged.
+\end{definition}
+
+The intended theorem is the following.
+
+\begin{theorem}\label{thm:main}
+There is no real number $s<1$ for which three pairwise disjoint unit squares can
+be placed in the plane, with arbitrary rotations, so that their centres are all
+contained in a closed rectangle of side lengths $1$ and $s$.
+\end{theorem}
+
+The proof is short once the centre-area lemma is available.  The rest of the
+note is organized as follows.  Section~\ref{sec:metric} records two elementary
+metric estimates.  Section~\ref{sec:centre-area} records the recovered sketch of
+the centre-area lemma and the formalisation gaps in it.  Section~\ref{sec:rectangle}
+applies the centre-area lemma to the rectangle problem.
+
+\begin{remark}[Formalisation status]
+Lean has checked the metric branch of Lemma~\ref{lem:centre-area}: if one
+centre distance is at least $\sqrt2$, the area bound follows from the distance
+lower bounds and non-obtuseness.  It has reduced the remaining work to the
+compact branch where all three centre distances are $<\sqrt2$, with one square
+normalised to the axis-aligned unit square at the origin and the other two
+allowed arbitrary orientations.  Lean has also checked the full branch when all
+three squares have a common orientation, the arbitrary-orientation adjacent
+side-supported branch, and the normalized side-supported compact branch.  It
+also checks that one naive northwest-support shortcut is false: the scalar step
+cannot be reduced to independent one-square positive-part bounds.  It has not
+yet checked the central-crossing compact branch, where an outside rotated square
+need not lie beyond a single supporting side of the normalized central square.
+Lean now makes this alternative precise by proving that side support is
+equivalent to the corresponding sharp center-coordinate inequality with
+half-width $(|c|+|s|)/2$; central crossing is failure of all four such
+inequalities.  Lean also names the exact residual normalized branch: after the
+checked side-supported theorem, the normalized compact branch is equivalent to
+the case where at least one outside square is central-crossing.  It also checks
+that central crossing is projection crossing across all four supporting lines,
+and that disjointness from the central open square places the outside center
+outside that open square, packaged as the four coordinate cases
+\[
+  x\geq\frac12,\qquad x\leq-\frac12,\qquad
+  y\geq\frac12,\qquad\text{or}\qquad y\leq-\frac12 .
+\]
+Lean has also checked the symmetry reduction by reflection, coordinate swap,
+and interchange of the two outside squares: it is enough to prove the
+representative central-crossing branch where the first outside square has
+center coordinates \(x\geq 1/2\) and \(y\geq 0\).  In that representative Lean
+also records
+\[
+  1\leq x^2+y^2<2,\qquad
+  2x-1< |c|+|s|,\qquad
+  2y-1< |c|+|s|,
+\]
+together with the strict support-box inequalities above.
+Lean also proves that every unit support-function separator between the
+normalized central square and this upper-right crossing square points
+northeast, extends this to any central-crossing square whose center lies in the
+closed first quadrant, and then reflects the result to the other three closed
+quadrants, giving northwest, southeast, or southwest separators according to
+the signs of the crossing center.  In the upper-right representative it also
+checks the cases where the second outside square is side-supported on the left
+or below; those already imply \(|\det(B,C)|\geq1\) from the annular center
+bound and non-obtuseness at the origin.  The analogous center-only shortcut for
+a second square on the right or above is false, as Lean now checks using exact
+rational center configurations with area \(<1/2\).  Lean packages the exact
+remaining upper-right input after removing the left and below second-square
+side cases as \(\texttt{UpperRightCentralCrossingRemainingBranch}\), and then
+splits it into the right/above side-supported second-square branch and the
+double-central-crossing branch.  In the right-supported side branch, Lean now
+also checks the subcase where the upper-right crossing center has height
+\(<1/2\): the inscribed disk in that crossing square forces its center to have
+\(x\geq1\), so the same-side-right determinant estimate applies.  In the
+double-central-crossing branch, the southwest closed-quadrant placement of the
+second center is now also checked directly from annular center distance and
+non-obtuseness.
+\end{remark}
+
+\section{Elementary metric estimates}\label{sec:metric}
+
+\begin{lemma}[Distance between centres]\label{lem:distance}
+If two unit squares are pairwise interior-disjoint, then the distance between
+their centres is at least $1$.
+\end{lemma}
+
+\begin{proof}
+Each unit square contains the closed disk of radius $1/2$ centred at its centre.
+If two centres were at distance less than $1$, the corresponding open disks of
+radius $1/2$ would overlap, forcing the two square interiors to overlap.  Hence
+the centre distance is at least $1$.
+\end{proof}
+
+\begin{lemma}[A metric area bound]\label{lem:metric-area}
+Let $ABC$ be a non-obtuse triangle.  Suppose all three side lengths are at least
+$1$, and at least one side length is at least $\sqrt 2$.  Then
+\[
+        [ABC] \geq \frac12 .
+\]
+Here $[ABC]$ denotes the Euclidean area of the triangle.
+\end{lemma}
+
+\begin{proof}
+Let $BC=c\geq\sqrt2$, and let the altitude from $A$ to $BC$ have length $h$.
+Because the triangle is non-obtuse, the foot of this altitude lies on the
+segment $BC$.  Let it split $BC$ into lengths $u$ and $v$, so that
+$u,v\geq0$ and $u+v=c$.
+
+The side-length hypotheses give
+\[
+        u^2+h^2\geq 1,
+        \qquad
+        v^2+h^2\geq 1.
+\]
+Non-obtuseness at $A$ gives
+\[
+        h^2\geq uv,
+\]
+because the two vectors from $A$ to $B$ and $C$ have dot product
+$h^2-uv$.
+
+If $h^2<1/2$, then $u^2>1/2$ and $v^2>1/2$, whence $uv>1/2>h^2$, contrary to
+$h^2\geq uv$.  Thus $h\geq 1/\sqrt2$.  Therefore
+\[
+        [ABC]
+        = \frac12 ch
+        \geq \frac12\cdot\sqrt2\cdot\frac1{\sqrt2}
+        = \frac12 .
+\]
+\end{proof}
+
+\section{The centre-area lemma}\label{sec:centre-area}
+
+\begin{lemma}[Centre-area lemma]\label{lem:centre-area}
+Let $S_A,S_B,S_C$ be three pairwise interior-disjoint unit squares with centres
+$A,B,C$.  If $\triangle ABC$ is non-obtuse, then
+\[
+        [ABC]\geq \frac12 .
+\]
+\end{lemma}
+
+The proof uses the following elementary ``corner'' estimate.  It is the only
+place where the geometry of squares, rather than merely their inscribed disks,
+enters.
+
+\begin{lemma}[Corner estimate]\label{lem:corner}
+Let $Q$ be a unit square centred at $A$.  Let $Q_B$ and $Q_C$ be two further
+unit squares, pairwise interior-disjoint from $Q$ and from each other.  Suppose
+that $Q_B$ lies beyond one side of $Q$, while $Q_C$ lies beyond an adjacent side
+of $Q$, in the sense that separating supporting lines may be chosen along those
+two adjacent sides of $Q$.  Assume also that
+\[
+        |AB|<\sqrt2,\qquad |AC|<\sqrt2,\qquad |BC|<\sqrt2 .
+\]
+If the angle $\angle BAC$ is non-obtuse, then
+\[
+        |\det(B-A,C-A)|\geq 1.
+\]
+Consequently $[ABC]\geq 1/2$.
+\end{lemma}
+
+\begin{remark}
+The side-length hypotheses in Lemma~\ref{lem:corner} are essential.  Without
+them the stated corner estimate is false: the upper-side square could be placed
+far to the right, making its centre direction almost parallel to the
+right-side neighbour while preserving the non-obtuse angle at \(A\).  The
+application below is precisely in the reduced branch where all three centre
+distances are \(<\sqrt2\).
+\end{remark}
+
+\begin{proof}[Proof sketch]
+Apply a rigid motion and write $A=(0,0)$, with the relevant adjacent sides of
+$Q$ being the right and upper sides.  Thus the two neighbouring squares lie in
+the right and upper side-neighbour regions of $Q$.
+
+The determinant $|\det(B,C)|$ is the signed area of the parallelogram spanned
+by the two centre vectors.  Move $Q_B$ monotonically left until it first touches
+the right side of $Q$, and move $Q_C$ monotonically down until it first touches
+the upper side of $Q$.  These moves cannot increase $|\det(B,C)|$ in the
+non-obtuse case.  Next slide the two squares, still keeping the corresponding
+contacts with $Q$, toward the common corner of the two sides.  Again the
+determinant cannot increase, and the process stops only when either $Q_B$ and
+$Q_C$ touch one another or both are blocked at the common corner.
+
+This is the first unproved step in the recovered sketch.  A complete proof must
+turn this monotone-sliding paragraph into explicit lemmas: the moves have to
+preserve the relevant disjointness and compact distance hypotheses, preserve
+the non-obtuse hypothesis or replace it by an inequality sufficient for the
+determinant bound, and prove that the determinant cannot decrease below the
+claimed corner value.  These facts are not consequences of side support alone
+for arbitrary orientations.
+
+It remains to check the extremal corner configuration.  At the common corner,
+the three square interiors determine three disjoint angular sectors.  Since $Q$
+already occupies a right angle, the two remaining squares must occupy two
+non-overlapping sectors in the complementary angle.  The determinant is minimized
+when the two free centre directions are as close as the disjointness condition
+allows; this is precisely the limiting configuration in which the two outside
+squares touch along a supporting line through the common corner.  In coordinates
+this gives
+\[
+        B=(1,t),\qquad C=(0,1)
+        \quad\text{or symmetrically}\quad
+        B=(1,0),\qquad C=(t,1),
+        \qquad 0\leq t\leq 1,
+\]
+up to reflection and interchange of $B$ and $C$.  In either case
+\[
+        |\det(B,C)|=1.
+\]
+Every earlier position in the monotone sliding process has determinant at least
+this large.  Hence $|\det(B,C)|\geq1$, and therefore
+\[
+        [ABC]=\frac12 |\det(B,C)|\geq\frac12 .
+\]
+\end{proof}
+
+\begin{remark}
+The equality case of the centre-area lemma is not needed for the rectangle
+argument.  The familiar staircase configuration of three parallel unit squares
+centred at three vertices of a unit square gives equality, but boundary-touching
+variants give other equality cases under the interior-disjoint convention.
+\end{remark}
+
+\begin{proof}[Recovered proof sketch of Lemma~\ref{lem:centre-area}]
+By Lemma~\ref{lem:distance}, the three side lengths of $\triangle ABC$ are all
+at least $1$.  If some side length is at least $\sqrt2$, the result follows from
+Lemma~\ref{lem:metric-area}.  We may therefore assume that all three side
+lengths lie in the interval $[1,\sqrt2)$.
+
+Suppose for contradiction that $[ABC]<1/2$.  Among all such counterexamples,
+choose one with centre-triangle area minimal.  Equivalently, take an infimizing
+sequence and pass to a limiting jammed configuration; compactness is immediate
+after fixing one centre and using the side-length bound just obtained.
+
+In such a minimal configuration the three squares may be assumed mutually
+blocked.  If a pair of squares has positive clearance, the centre triangle can
+be shrunk slightly about its circumcentre, which lies inside the triangle
+because the triangle is non-obtuse, until a new contact occurs.  This preserves
+non-obtuseness and decreases the area.  Repeating the operation gives a jammed
+minimal counterexample.
+
+This compactness/minimality paragraph is the second unproved step in the
+recovered sketch.  The formalisation has shown that disjointness from the
+central square alone does not imply that an arbitrarily rotated outside square
+lies beyond one supporting side of the central square: a rotated square can be
+disjoint from the central open square, have centre distance $<\sqrt2$, and cross
+two adjacent supporting lines.  Thus the ``blocked'' reduction must supply
+additional contact information strong enough to recover the side-neighbour
+classification used below, or the classification must be replaced by a direct
+rotated-contact estimate.
+
+Fix one of the squares, say $S_A$.  The two neighbouring squares $S_B$ and
+$S_C$ must block $S_A$ through two side-neighbour positions.  If these positions
+are on opposite sides of $S_A$, then the distance $BC$ is at least $2$, contrary
+to the standing assumption that all side lengths are $<\sqrt2$.  If they are on
+the same side of $S_A$, then the whole segment $BC$ lies beyond a supporting
+line at distance at least $1$ from $A$.  Since $\triangle ABC$ is non-obtuse, the
+altitude from $A$ to $BC$ meets the segment $BC$; hence this altitude has length
+at least $1$.  Together with $BC\geq1$, this gives $[ABC]\geq1/2$.
+
+Thus, in any remaining counterexample, the two neighbouring squares of $S_A$
+occupy adjacent side-neighbour positions.  Lemma~\ref{lem:corner} then gives
+\[
+        [ABC]=\frac12 |\det(B-A,C-A)|\geq\frac12,
+\]
+again contradicting the assumption $[ABC]<1/2$.
+
+Therefore no counterexample exists, and the centre-area lemma follows.
+\end{proof}
+
+\section{Application to the rectangle}\label{sec:rectangle}
+
+\begin{lemma}[Area of a triangle in a rectangle]\label{lem:triangle-rectangle}
+Every triangle contained in a rectangle of side lengths $a$ and $b$ has area at
+most $ab/2$.
+\end{lemma}
+
+\begin{proof}
+The area of a triangle is half the absolute value of an affine determinant.
+Since an affine map sends rectangles to rectangles and scales both the rectangle
+area and the triangle area by the same factor, it suffices to consider the unit
+square.  In a unit square, the largest triangle has area $1/2$, achieved by any
+triangle using three vertices of the square.  Hence the general bound is
+$ab/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume three pairwise interior-disjoint unit squares have centres $A,B,C$ inside
+a rectangle of side lengths $1$ and $s<1$.
+
+By Lemma~\ref{lem:distance}, every side length of $\triangle ABC$ is at least
+$1$.  Since the centres lie in a $1\times s$ rectangle, every centre distance is
+strictly less than $\sqrt{1^2+s^2}<\sqrt2$.  Therefore the triangle is acute:
+if it had an obtuse angle, its longest side $c$ would satisfy
+$c^2>a^2+b^2\geq2$, forcing $c\geq\sqrt2$.
+
+Thus $\triangle ABC$ is non-obtuse, and Lemma~\ref{lem:centre-area} gives
+\[
+        [ABC]\geq\frac12 .
+\]
+On the other hand, Lemma~\ref{lem:triangle-rectangle} gives
+\[
+        [ABC]\leq \frac{1\cdot s}{2}<\frac12,
+\]
+a contradiction.  Hence no such $s<1$ exists.
+\end{proof}
+
+\begin{corollary}
+For the interior-disjoint convention, the infimum of possible values of $s$ is
+$1$, and it is attained by three parallel unit squares centred at three vertices
+of a unit square.  For pairwise disjoint closed squares, the same infimum is
+approached by an arbitrarily small separation but is not attained by a touching
+configuration.
+\end{corollary}
+
+\end{document}

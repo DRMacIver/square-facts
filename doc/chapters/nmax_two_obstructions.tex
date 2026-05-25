@@ -1,0 +1,1312 @@
+\section{The first three-center obstruction}
+
+\begin{theorem}[Three centers need width one]\label{thm:three-square-thin}
+For every \(0\leq s<1\),
+\[
+  \Nmax(1,s)\leq 2.
+\]
+Equivalently, three interior-disjoint unit squares, allowed arbitrary rotations,
+cannot have all their centers in a closed rectangle of side lengths \(1\) and
+\(s<1\).
+\end{theorem}
+
+The proof uses the following standard geometric input.
+
+\begin{lemma}[Center-area lemma]\label{lem:center-area}
+Let \(S_A,S_B,S_C\) be three pairwise interior-disjoint unit squares with
+centers \(A,B,C\).  If \(\triangle ABC\) is non-obtuse, then
+\[
+  [ABC]\geq \frac12 .
+\]
+\end{lemma}
+
+\begin{remark}
+We use Lemma~\ref{lem:center-area} as a quoted input.  The formalisation has
+checked the purely metric branch: if one center distance is at least
+\(\sqrt2\), the distance lower bounds and non-obtuseness already imply
+\([ABC]\geq1/2\).  Consequently the formalisation now isolates the exact
+remaining proof obligation as the compact branch where all three center
+distances are \(<\sqrt2\), and checks that this branch is equivalent to the
+full lemma.  It also reduces this compact branch to the normalized case where
+the chosen central square is the axis-aligned unit square centered at the
+origin, while the two outside squares retain arbitrary displayed orientations.
+Lean also checks that, for such arbitrary outside orientations, disjointness
+from the central axis-aligned square alone does not classify an outside square
+as lying beyond one of the four side-supporting lines: a \(45^\circ\)-rotated
+unit square centered at \((7/8,7/8)\) is already disjoint from the central
+open square and has center distance \(<\sqrt2\), but it crosses both the
+right and upper supporting lines.  Thus any proof of the compact branch still
+needs a genuine contact/sliding argument or a direct replacement estimate; the
+axis-aligned side classification below is not available for arbitrary
+orientations.
+The recovered informal proof sketch of Lemma~\ref{lem:center-area} follows
+this same intended route: reduce to a compact minimal counterexample, argue
+that the outside squares can be treated as side-neighbours of the central
+square, and then slide adjacent side-neighbours toward their common corner.
+The formalisation audit does not yet justify these steps.  In particular, the
+side-neighbour classification is false without an additional contact or
+replacement argument, as the \(45^\circ\)-rotated example above shows, and the
+monotone sliding step still has to prove both preservation of disjointness and
+non-increase of the determinant.  We therefore do not treat that recovered
+sketch as a proof of the lemma until those steps are replaced by checked
+lemmas or by a cited theorem.
+It has also checked the full normalized axis-aligned compact branch: once the
+central square and the two outside squares are all axis-aligned, disjointness
+from the central square classifies the two outside squares by supporting side,
+and the same-side, opposite-side, and adjacent-side branches cover all side
+choices.  The full center-area conclusion is also
+checked whenever all three squares share a displayed orientation: the metric
+branch handles the case where some center distance is at least \(\sqrt2\), and
+otherwise translating the central square to the origin and then passing to
+coordinates in the shared displayed orientation reduces the compact
+configuration to the axis-aligned branch.  It has also
+checked the support-radius fact that an arbitrarily rotated square beyond a
+supporting side of the normalized central square has the corresponding
+center-coordinate bound.  The sharper support form now records the actual
+horizontal or vertical half-width: a square with displayed side direction
+\((c,s)\) lying beyond any horizontal or vertical supporting line has its
+center at least \((|c|+|s|)/2\) past that line, in the appropriate direction.
+Lean now checks the converses too, so side support is equivalent to the
+corresponding sharp center-coordinate inequality.  Thus the remaining
+central-crossing alternative is formalized as the failure of all four such
+inequalities: if the outside square has center \((x,y)\), then
+\[
+  -\frac{1+|c|+|s|}{2}<x<\frac{1+|c|+|s|}{2},
+  \qquad
+  -\frac{1+|c|+|s|}{2}<y<\frac{1+|c|+|s|}{2}.
+\]
+Lean also names the residual normalized compact branch after the checked
+side-supported case: the full normalized compact branch is equivalent to the
+case where at least one outside square is central-crossing in this sense.
+It further unpacks this alternative: central crossing means the outside square
+has points on both sides of each horizontal and vertical supporting line, and
+disjointness from the central open square forces its center outside the central
+open square.  Lean packages this last conclusion as the four coordinate cases
+\[
+  x\geq\frac12,\qquad x\leq-\frac12,\qquad
+  y\geq\frac12,\qquad\text{or}\qquad y\leq-\frac12 .
+\]
+Reflection in the coordinate axes, coordinate swap, and interchange of the two
+outside squares are now also formalized, so it remains only to prove the
+representative central-crossing branch in which the first outside square is
+central-crossing and its center satisfies \(x\geq 1/2\) and \(y\geq 0\).
+For that representative Lean also records the scalar constraints
+\[
+  1\leq x^2+y^2<2,\qquad
+  2x-1< |c|+|s|,\qquad
+  2y-1< |c|+|s|,
+\]
+together with the strict support-box inequalities above.
+It also proves that every unit support-function separator between the
+normalized central square and this upper-right crossing square points
+northeast; southeast or northwest separators would contradict the sharp support
+box, and southwest separators point away from the center.  The same northeast
+separator conclusion is now checked for any central-crossing square whose
+center lies in the closed first quadrant: if the outside-center split supplies
+the vertical coordinate instead of the horizontal one, Lean swaps coordinates
+and applies the same representative argument.  Reflecting this first-quadrant
+statement now gives the corresponding all-quadrant separator directions:
+northwest for \(x\leq0\leq y\), southeast for \(y\leq0\leq x\), and southwest
+for nonpositive centers, again packaged both as direct sign lemmas and as
+existential consequences of disjointness.  In the same upper-right
+representative, Lean now also checks two side-supported positions for the
+second outside square: if that square lies beyond the left side or below the
+bottom side of the normalized central square, then the compact annulus for the
+crossing center and non-obtuseness at the origin already force
+\(|\det(B,C)|\geq1\).  The analogous center-only shortcut for the second
+square on the right or upper side is false: Lean checks rational center
+configurations satisfying the corresponding annular, compact-distance,
+center-separation, and non-obtuse scalar conditions but still having
+\([OBC]<1/2\).  Those remaining side-supported placements therefore require
+more of the actual square-disjointness or contact geometry.  Lean now records
+this as the narrower remaining input
+\(\texttt{UpperRightCentralCrossingRemainingBranch}\), excluding the left and
+lower second-square side placements and proving that this narrowed branch still
+suffices for the full center-area lemma.  It further splits this input into
+the right/above side-supported second-square branch and the double
+central-crossing branch, and proves that those two named residual branches
+together suffice for the full center-area lemma.  Lean also removes one more
+piece of the right-supported side branch: if the upper-right crossing center
+has height \(<1/2\), then the inscribed disk in that crossing square forces its
+center to have \(x\geq1\), and the same-side-right determinant estimate closes
+the case.  The remaining side-supported inputs are therefore the right-side
+case with crossing-center height at least \(1/2\), and the above-side case.  In
+the double-crossing branch, Lean also checks the southwest closed-quadrant
+placement of the second center: the annular lower bounds for both outside
+centers and non-obtuseness at the origin already imply \([OBC]\geq1/2\).  The
+remaining double-crossing input therefore excludes that southwest second-center
+case.
+It also packages the adjacent-side branches for arbitrarily rotated outside
+squares once the corresponding coordinate gap has been supplied; for the
+right/upper branch this gap is
+\[
+  B_x-C_x\geq1 \quad\text{or}\quad C_y-B_y\geq1
+\].
+For the common-orientation adjacent subcase, Lean also records the
+local-coordinate formulas expressing the squared outside-center distance, the
+origin determinant, and the three non-obtuse dot products in the shared
+orientation coordinates.  It also checks the first scalar contradiction step
+for the normalized right/upper adjacent branch: if the determinant were below
+\(1\), then the two off-axis coordinates must both be positive and must exceed
+the strict disk-capacity inequality forced by the two compact distance bounds.
+Lean also checks a sharper compact sign step: under the same side-support,
+compact distance, and origin non-obtuseness hypotheses, determinant failure
+already forces the outside-center displacement to point up and left:
+\(C_x-B_x<0\) and \(C_y-B_y>0\).  The earlier positive-local-separation sign
+argument remains only as a scalar variant used inside the local-coordinate
+branches.  The scalar support argument below now turns arbitrary rotated
+right/upper side support plus mutual disjointness into the determinant bound,
+and coordinate reflections give the other adjacent side positions.  Lean also
+checks the full same-orientation adjacent-side subcase in all four reflected
+positions.
+In the right/upper representative case, if the two outside squares have the
+same displayed orientation \((c,s)\), then the common displayed orientation may be
+sign-normalized without changing either square.  In that normalized orientation
+the right/upper support bounds are the sharp \((1+|c|+|s|)/2\) bounds, and if
+the outside centers are \(<\sqrt2\) apart and the center triangle is
+non-obtuse, then \([ABC]\geq1/2\).  The proof splits the common local-coordinate
+separation into four signed cases.  Some of these only have the correct
+absolute-determinant conclusion: the signed determinant need not be positive,
+while \(\det(B,C)^2\geq1\) still gives the required area bound.
+Lean also checks the corresponding right-square-axis subcase for arbitrary
+outside orientations.  In the right/upper representative case, suppose the
+right square has sign-normalized displayed direction \((c_B,s_B)\), the upper
+center is at least \((1+c_B+s_B)/2\) above the origin, and the two outside
+squares are separated by one of the right square's two displayed axes.  Then
+the same four signed local-coordinate determinant estimates give
+\([ABC]\geq1/2\).  In particular this applies when the right square's displayed
+horizontal half-width is no larger than the upper square's displayed vertical
+half-width, because the upper support condition supplies the required center
+height.  By transposing coordinates, Lean also checks the companion subcase
+where the separating axis belongs to the upper square and the upper square's
+displayed vertical half-width is no larger than the right square's displayed
+horizontal half-width.  In all four signed local-coordinate branches, Lean
+checks sharper statements: if the separation along the chosen square's displayed
+axis reaches that same square's support threshold, the area bound follows
+without any comparison between the two displayed half-widths; these four cases
+are also packaged as a single disjunctive support-threshold statement for either
+choice of separating square.  Lean also checks the bridge from the natural
+relative-orientation projection threshold to these packages when that projected
+half-width dominates the chosen square's central support half-width, and
+coordinate reflections give both this relative-projection bridge and the
+half-width-ordered displayed-axis packages for the left/upper, right/lower, and
+left/lower adjacent side positions.  It also checks
+the easy direction of the arbitrary-orientation separating-axis criterion:
+separation by the sum of projected half-widths along one displayed axis is
+sufficient for the two open squares to be disjoint.  The positive first-,
+negative second-, and negative first-coordinate branches use the
+absolute-determinant form, as in the corresponding same-orientation
+calculations.  Thus no signed branch remains under the support-threshold
+hypotheses.  Lean also checks the generic separating-line step, using
+Hahn--Banach separation from mathlib: open rotated squares are convex, and two
+disjoint open rotated squares have a strict separating continuous linear
+functional.  It also checks the support-function consequence of such a
+separator: in the separator's nonzero direction, the projected center
+displacement is at least the sum of the two projected half-widths.  Lean
+packages this directly from disjointness by expanding the abstract continuous
+linear functional into ordinary scalar coefficients \((a,b)\), not both zero,
+and then normalizing them to a unit direction.  In the compact right/upper
+determinant-failure branch, Lean further combines the up-left displacement sign
+with strict positivity of projected half-widths to rule out a southeast-pointing
+unit separator.  It also checks the quantitative support bound behind a direct
+separator reduction: every unit square has projected half-width at least
+\(1/2\) in every unit direction, so two unit squares have total projected
+half-width at least \(1\).  Using this, Lean rules out northeast- and
+southwest-pointing unit separators in the same determinant-failure branch,
+because either case already forces the determinant to be at least \(1\).  Thus,
+after sign-normalizing the right and upper outside squares, any remaining
+determinant-failure separator supplied by disjointness must point northwest.
+Lean also isolates the corresponding northwest endpoint: if such a northwest
+unit direction sees the up-left center displacement at least as far as it sees
+the corner vector \((-1,1)\), then the determinant is already at least \(1\).
+It further sharpens this endpoint to the exact quadratic threshold obtained
+from the determinant sublevel hyperbola
+\[
+  (H-X)(K-Y)=HK-1,
+\]
+where \(H\) and \(K\) are the right and upper side-support coefficients and
+\((X,Y)\) is the up-left displacement.  Thus the remaining northwest task is
+now the square-support calculation showing that the actual projected support
+sum meets this quadratic threshold, or a direct substitute for that calculation;
+no separate sign condition on the threshold expression is needed.  Lean also
+packages the negative-threshold branch separately, so the remaining support
+calculation can be stated as the disjunction that the actual northwest support
+sum either lies above the weighted corner value or satisfies the squared
+quadratic threshold.  This disjunctive endpoint is now packaged directly in
+Lean, both in the scalar corner-support form and in the point-level
+right/upper adjacent branch.  The point-level version has also been specialized
+to the actual projected half-width sum, so the support calculation no longer
+carries an auxiliary support parameter.  Lean also rules out one tempting
+shortcut: the arbitrary-orientation scalar proof cannot be reduced to
+independent one-square positive-part threshold bounds, since the axis-aligned
+orientation with northwest weight \((1,0)\) already violates that one-square
+bound.  Lean now proves the actual-support disjunction for arbitrary
+nonnegative displayed orientations and wires it into the right/upper adjacent
+branch with a supplied northwest separator.  Combining this with the
+disjointness-supplied northwest separator theorem removes the explicit
+separator hypothesis: mutual disjointness of the two outside squares now gives
+the determinant bound, and hence \([ABC]\geq1/2\), directly in the arbitrary
+right/upper adjacent branch.  Coordinate reflections give the same conclusion
+for the other three adjacent side positions.  Lean also packages this into an
+arbitrary-orientation side-supported normalized compact branch: if both outside
+squares are supplied with actual supporting sides of the normalized central
+square, the same-side, opposite-side, and adjacent cases prove the centre-area
+lower bound.  In this normalized compact branch Lean now retains the two
+origin-distance
+hypotheses \( |AB|<\sqrt2 \) and \( |AC|<\sqrt2 \), matching the reduced
+case used in the proof rather than asking for a stronger statement.
+The scalar audit also gives a more precise shape for the remaining northwest
+support proof.  After splitting the two absolute values by sign, the support
+threshold is no longer an unstructured polynomial problem.  For instance, in
+the representative sign case
+\(\beta s\leq \alpha c\) and \(\alpha p\leq \beta q\), the positive threshold
+expression simplifies to
+\[
+  \frac{\alpha(1+p-q)+\beta(1-c+s)}{2},
+\]
+and the two sign inequalities bound the ratio \(\alpha/\beta\) between the
+corresponding orientation ratios (away from zero-coordinate endpoint cases).
+Lean now checks all four absolute-value sign simplifications, together with the
+corresponding ratio lower, upper, or interval bounds for \(\alpha/\beta\).  For
+the representative interval case it also checks the orientation cross-order
+forced by the sign inequalities and the resulting endpoint-coordinate order.
+For the opposite interval sign case it now checks the reverse cross-order and
+the corresponding reverse coordinate order.  For the representative interval it
+checks both
+same-orientation endpoint inequalities, the horizontal and vertical boundary
+inequalities for the left ratio endpoint, the full left endpoint inequality
+under that cross-order, and the full right endpoint inequality under that
+cross-order.  It also checks the nonzero-coordinate wrapper reducing the full
+squared-threshold conclusion to the two endpoint threshold inequalities, and
+packages both the same-orientation subcase and the whole representative sign
+case, including the zero-coordinate orientation boundaries compatible with that
+sign pattern, through that wrapper.
+For the opposite interval sign case, Lean now checks both ratio endpoints under
+the exact positivity hypotheses needed by the disjunctive threshold argument.
+This qualification is necessary: without positivity, these endpoint
+inequalities are false, but those cases already fall into the
+nonpositive-threshold branch.  Lean also checks the corresponding conditional
+concavity interpolation and packages the whole opposite interval, including its
+zero-coordinate boundary, in the original absolute-value actual-support
+expression as the threshold disjunction consumed by the adjacent-corner
+determinant criterion.  For the double-negative one-sided sign interval, Lean
+checks the decreasing-threshold ray from the relevant lower endpoint to the zero
+of the threshold and packages the full nonnegative-coordinate absolute-value
+disjunction.  For the double-positive one-sided sign interval, Lean checks the
+increasing-threshold ray from the zero of the threshold to the relevant upper
+endpoint and packages the full nonnegative-coordinate absolute-value
+disjunction under the ambient nonnegative-weight hypothesis \(0\leq\alpha\)
+needed by the axis boundary cases.  Thus all four absolute-value sign branches
+of the scalar support split are now checked; the remaining formalization work is
+to connect this packaged scalar split back into the adjacent-contact
+center-area argument.  It is not a new assumed input.
+Lean also applies the earlier not-southeast observation to the natural finite-axis
+relative-separation threshold: if either outside square's southeast-oriented
+displayed second normal supplies the separating axis, then the determinant is
+already at least \(1\), so that signed subcase of the corner estimate is
+checked.  In the right/upper representative, Lean also checks both signs of
+each outside square's displayed first normal: each sign is just one of the
+northeast or southwest unit-separator cases, so neither requires an additional
+half-width ordering hypothesis.  Coordinate reflections give the same
+first-normal triangle-area conclusions for the reflected left/upper,
+right/lower, and left/lower adjacent side positions, for both signs of the
+selected side square's displayed first normal.  The same triangle-area
+conclusion for the southeast-oriented second-normal subcase is also checked for
+those reflected adjacent side positions, with the corresponding reflected sign
+convention for the displayed normal.  What remains
+is not the existence of some separator, but the remaining finite-axis/contact
+specialization needed by the corner proof: the remaining adjacent-contact proof
+must justify the converse sliding/replacement or separating-axis direction,
+reducing arbitrary rotated contacts to one of these checked relative-projection,
+support-threshold, or half-width-ordered configurations, or replace that
+reduction by a direct rotated-contact estimate.
+This coordinate gap is a sufficient endpoint for the checked determinant
+calculation, not a direct consequence of rotated disjointness.  For example,
+let \(r=\sqrt2/2\), \(a=1/2+r\), \(t=1/4\), take centers
+\(B=(a,t)\) and \(C=(t,a)\), and give both outside squares side direction
+\((r,r)\).  These two squares lie beyond the right and upper supporting sides
+of the normalized central square and are mutually interior-disjoint, while all
+three center distances are \(<\sqrt2\) and the center triangle is non-obtuse.
+However \(B_x-C_x=C_y-B_y=a-t=1/4+\sqrt2/2<1\).  This example is checked in
+Lean as
+\texttt{adjacentRightAbove\_coordinate\_gap\_counterexample}.  It is not a
+counterexample to Lemma~\ref{lem:center-area}, since its center-triangle area
+is already \(>1/2\); it only shows that the displayed coordinate gap cannot be
+the raw statement of the remaining rotated-contact lemma.
+The opposite-side normalized branch is now checked:
+actual rotated outside squares beyond opposite horizontal or vertical
+supporting sides have squared center distance at least \(4\), and so cannot
+occur in the all-distances-\(<2\) branch.  These pieces are also packaged as a
+point-level theorem for the normalized side-separated axis-aligned corner
+branch.  The same-side branch of the restored proof has also been checked for
+actual rotated outside squares beyond any one of the four supporting sides of
+the normalized central square; the formal proof derives the center-coordinate
+bounds from the support condition and the mutual center-distance bound from
+disjointness.
+What remains unproved is the sliding or replacement argument that reduces
+arbitrary rotated adjacent-side contacts to a checked extremal configuration,
+or alternatively a direct rotated-contact estimate replacing that reduction.
+In particular, the
+tempting proof by ``sliding'' neighboring squares into a corner requires a
+careful treatment of contacts, vertex contacts, and limiting configurations;
+the short rectangle argument below does not depend on those details, only on
+the lemma itself.
+\end{remark}
+
+\section{Elementary estimates}
+
+\begin{lemma}[Distance between centers]\label{lem:center-distance}
+If two unit squares have disjoint interiors, then the distance between their
+centers is at least \(1\).
+\end{lemma}
+
+\begin{proof}
+Each unit square contains the closed disk of radius \(1/2\) centered at its
+center.  If two centers were at distance less than \(1\), the corresponding
+open disks of radius \(1/2\) would overlap, forcing the two square interiors to
+overlap.  Hence the center distance is at least \(1\).
+The checked Lean version records the same assertion in squared-coordinate form.
+\end{proof}
+
+\begin{lemma}[Triangle area in a rectangle]\label{lem:triangle-rectangle}
+Every triangle contained in a rectangle of side lengths \(a\) and \(b\) has area
+at most \(ab/2\).
+\end{lemma}
+
+\begin{proof}
+If \(a=0\) or \(b=0\), the rectangle is contained in a line and every triangle
+in it has area \(0\).  Otherwise, scale the rectangle affinely to the unit
+square.  The area of a triangle is half the absolute value of an affine
+determinant.  This affine scaling changes areas by the factor \(ab\), so it
+suffices to consider the unit square.  In a unit square, the largest triangle
+has area \(1/2\), achieved by any triangle using three vertices of the square.
+Hence the general bound is \(ab/2\).
+The checked Lean version uses the explicit determinant formula for triangle
+area and proves this bound after sorting the three horizontal coordinates.
+\end{proof}
+
+\section{Proof of the thin-rectangle theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:three-square-thin}]
+It is enough to rule out three such squares, since any larger family contains a
+three-square subfamily.  Assume three interior-disjoint unit squares have
+centers \(A,B,C\) inside a rectangle of side lengths \(1\) and \(0\leq s<1\).
+
+By Lemma~\ref{lem:center-distance}, every side length of \(\triangle ABC\) is
+at least \(1\).  Since the centers lie in a \(1\times s\) rectangle, every
+center distance is at most
+\[
+  \sqrt{1^2+s^2}<\sqrt2.
+\]
+The checked Lean version records the corresponding squared-distance estimate
+for arbitrary rectangles, avoiding square roots.
+In particular the centers are not collinear: three collinear points with
+pairwise distances at least \(1\) have two points at distance at least \(2\).
+
+The triangle is acute.  Indeed, if it had a right or obtuse angle, its longest
+side \(c\) would satisfy
+\[
+  c^2\geq a^2+b^2\geq 2,
+\]
+forcing \(c\geq\sqrt2\), contrary to the strict upper bound on center
+distances.
+In Lean this step is encoded as a coordinate non-obtuse criterion from the
+three lower distance bounds and the three strict diagonal upper bounds.
+
+Thus \(\triangle ABC\) is non-obtuse, and Lemma~\ref{lem:center-area} gives
+\[
+  [ABC]\geq\frac12 .
+\]
+On the other hand, Lemma~\ref{lem:triangle-rectangle} gives
+\[
+  [ABC]\leq \frac{1\cdot s}{2}<\frac12,
+\]
+a contradiction.
+The corresponding Lean theorem checks this contradiction with the normalized
+central-square compact branch left as the explicit remaining center-area
+hypothesis.
+\end{proof}
+
+\begin{corollary}[Unit-width slab bound]\label{cor:unit-width-slab}
+For every \(0\leq w\leq1\) and every \(h\geq0\),
+\[
+  \Nmax(w,h)\leq 2(\floor h+1).
+\]
+\end{corollary}
+
+\begin{proof}
+By monotonicity it is enough to consider \(w=1\).  Put
+\(m=\floor h+1\).  Split the height interval into \(m\) slabs of height
+\(h/m<1\), assigning centers on slab boundaries to either adjacent slab.  Each
+slab is contained in a \(1\times(h/m)\) rectangle with second side \(<1\), so
+Theorem~\ref{thm:three-square-thin} puts at most two centers in each slab.
+Summing over the \(m\) slabs gives the claim.
+\end{proof}
+
+\begin{theorem}[Area-diameter three-square obstruction]
+\label{thm:area-diameter-three-square}
+If \(a,b\geq0\), \(ab<1\), and \(a^2+b^2<2\), then
+\[
+  \Nmax(a,b)\leq2.
+\]
+\end{theorem}
+
+\begin{proof}
+Again it is enough to rule out three squares.  Suppose three
+interior-disjoint unit squares have centers \(A,B,C\) in an \(a\times b\)
+rectangle.  By Lemma~\ref{lem:center-distance}, every side of
+\(\triangle ABC\) has length at least \(1\).  Since the rectangle has diagonal
+length less than \(\sqrt2\), every center distance is also less than
+\(\sqrt2\).
+
+If \(\triangle ABC\) had a right or obtuse angle, its longest side \(c\) would
+satisfy \(c^2\geq x^2+y^2\geq2\), where \(x,y\) are the other two side lengths.
+This contradicts \(c<\sqrt2\).  Hence the triangle is non-obtuse, so
+Lemma~\ref{lem:center-area} gives \([ABC]\geq1/2\).  But
+Lemma~\ref{lem:triangle-rectangle} gives \([ABC]\leq ab/2<1/2\), a
+contradiction.
+The corresponding Lean theorem checks this reduction with the normalized
+central-square compact branch left as the explicit remaining center-area
+hypothesis.
+\end{proof}
+
+\begin{theorem}[Diagonal-sensitive three-square area obstruction]
+\label{thm:three-square-area-diagonal}
+If \(a,b\geq0\) and
+\[
+  4a^2b^2 < (a^2+b^2)(4-a^2-b^2),
+\]
+then \(\Nmax(a,b)\leq2\).
+\end{theorem}
+
+\begin{proof}
+Put \(R=a^2+b^2\).
+
+Suppose three interior-disjoint unit squares have centers \(A,B,C\) in an
+\(a\times b\) rectangle.  The rectangle bounds every squared center distance by
+\(R\), and Lemma~\ref{lem:triangle-rectangle} bounds the center-triangle area by
+\[
+  [ABC]\leq\frac{ab}{2}.
+\]
+
+We claim that any such center triangle has squared area at least
+\[
+  \frac{R(4-R)}{16}.
+\]
+If the triangle is non-obtuse, this follows from
+Lemma~\ref{lem:center-area}: its area is at least \(1/2\), hence its squared
+area is at least \(1/4\), and
+\[
+  R(4-R)\leq 4
+\]
+is just \((R-2)^2\geq0\).
+
+It remains to consider the obtuse case.  Let \(c\) be the longest side.  The
+other two sides have length at least \(1\), and \(c^2\leq R\).  If \(R\geq4\)
+then the desired lower bound is nonpositive and hence immediate.  Otherwise
+\(c<2\).  Taking the longest side as a base, the third vertex is at distance at
+least \(1\) from both endpoints of a segment of length \(c\), so its height over
+that base is at least \(\sqrt{1-c^2/4}\).  Thus
+\[
+  [ABC]^2\geq \frac{c^2(4-c^2)}{16}.
+\]
+In an obtuse triangle with the other two sides at least \(1\), one has
+\(c^2\geq2\).  The function \(t(4-t)\) is decreasing on \([2,4]\), so
+\(c^2\leq R<4\) gives
+\[
+  [ABC]^2\geq\frac{R(4-R)}{16}.
+\]
+
+Since \(a,b\geq0\), the upper area estimate can also be squared.  Combining the
+upper and lower squared estimates gives
+\[
+  \frac{a^2b^2}{4}\geq\frac{R(4-R)}{16},
+\]
+contrary to the hypothesis.
+The corresponding Lean theorem checks the reduction in the equivalent
+squared-coordinate form, with Lemma~\ref{lem:center-area} left as an explicit
+hypothesis.  Its auxiliary squared obtuse estimate does not carry a separate
+\(R<4\), or equivalently \(D<2\), side condition; outside that range the
+squared lower bound is nonpositive and therefore vacuous.
+\end{proof}
+
+\begin{lemma}[Short-offset square chord]\label{lem:short-offset-square-chord}
+Let
+\[
+  \tau=\frac{\sqrt2-1}{2}.
+\]
+If a line is at distance at most \(\tau\) from the center of a unit square,
+then its intersection with the square is a line segment of length at least
+\(1\).
+\end{lemma}
+
+\begin{proof}
+Rotate the picture so that the line is vertical.  Write the square in
+coordinates along its sides, rotated by an angle \(\theta\), with
+\(0\leq\theta\leq\pi/4\) after possibly interchanging the two side directions.
+Put \(c=\cos\theta\) and \(s=\sin\theta\), and let \(x\) be the horizontal
+offset of the line from the square center.
+
+A vertical line through the square has chord length at least \(1/c\) in the
+central region \(|x|\leq(c-s)/2\).  Outside that central region, but before
+the right or left edge of the square, and with \(s>0\), the chord length is
+\[
+  \frac{(c+s)/2-|x|}{sc}.
+\]
+Since \(|x|\leq\tau\), and
+\[
+  \frac{c+s}{2}-sc\geq \frac{\sqrt2-1}{2}=\tau
+\]
+for \(0\leq\theta\leq\pi/4\), this second expression is also at least \(1\).
+Thus every such chord has length at least \(1\).
+The Lean formalization now checks the central-region line section in open form:
+for strict \(|x|<(c-s)/2\), the segment of length \(1/c\) centered at
+height \(xs/c\) lies in the open rotated square.  It also checks both
+off-central line sections: for \((c-s)/2\leq x < (c+s)/2\), the open vertical
+segment of length \(((c+s)/2-x)/(sc)\) lies in the open square, and the
+left-hand case follows by reflection through the square center.  These branches
+are packaged in Lean as normalized vertical open-square forms.  The basic
+short-offset package is strict, but the foot-containing package needed by the
+endpoint-line arguments has now been checked under the closed hypothesis
+\(|x|\leq\tau\): at equality the available chord has length exactly \(1\), and
+the open parameter interval still fits inside the open square.
+\end{proof}
+
+\begin{lemma}[Offset square chord]\label{lem:offset-square-chord}
+If a line is at distance \(r\leq1/2\) from the center of a unit square, then
+its intersection with the square has length at least
+\[
+  \min\{1,\sqrt2-2r\}.
+\]
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:short-offset-square-chord}, rotate the
+picture so that the line is vertical, write the square's side directions using
+\(c=\cos\theta\), \(s=\sin\theta\), with \(0\leq\theta\leq\pi/4\), and let
+\(r\) be the horizontal offset from the square center.
+
+In the central region \(r\leq(c-s)/2\), the chord length is at least
+\(1/c\geq1\).  Outside that region, the chord length is
+\[
+  \frac{(c+s)/2-r}{sc}.
+\]
+For \(0\leq\theta\leq\pi/4\), we have \(sc\leq1/2\).  The endpoint case of
+the off-central estimate uses a slightly stronger scalar inequality.  Put
+\(u=c+s\).  Then \(1\leq u\leq\sqrt2\) and \(2sc=u^2-1\), so
+\[
+  (\sqrt2-1)sc
+  =\frac{\sqrt2-1}{2}(u-1)(u+1)
+  \leq \frac{u-1}{2}
+  =\frac{c+s-1}{2}.
+\]
+Equivalently,
+\[
+  \frac{c+s}{2}-\sqrt2\,sc\geq\frac12-sc.
+\]
+Since \(r\leq1/2\) and \(1-2sc\geq0\), this gives
+\[
+  \frac{c+s}{2}-r
+  \geq sc(\sqrt2-2r),
+\]
+and hence
+\[
+  \frac{(c+s)/2-r}{sc}
+  \geq
+  \sqrt2-2r.
+\]
+Combining the two cases gives the stated lower bound.
+The Lean formalization checks this endpoint scalar inequality and packages the
+normalized strict open-square form: for \(|x|<1/2\), the vertical line \(X=x\)
+contains an open segment of length \(\min\{1,\sqrt2-2|x|\}\) inside the open
+rotated square.
+\end{proof}
+
+\begin{lemma}[Rounded exclusion neighbourhood]
+\label{lem:rounded-exclusion-neighbourhood}
+Let \(Q\) be a unit square centered at \(O\), and let
+\[
+  K=Q+B(0,1/2)
+\]
+be the Minkowski sum of \(Q\) with the closed disk of radius \(1/2\).  If
+another unit square \(Q'\), with arbitrary orientation, is interior-disjoint
+from \(Q\), then the center of \(Q'\) does not lie in the interior of \(K\).
+\end{lemma}
+
+\begin{proof}
+Write \(h_Q(u)\) for the support radius of \(Q\) in the unit direction \(u\).
+The support radius of \(K\) is \(h_Q(u)+1/2\).  If the center \(P\) of \(Q'\)
+lay in the interior of \(K\), then, for every unit direction \(u\),
+\[
+  |(P-O)\cdot u| < h_Q(u)+1/2.
+\]
+Every unit square has support radius at least \(1/2\) in every direction, so
+\[
+  |(P-O)\cdot u| < h_Q(u)+h_{Q'}(u)
+\]
+for every \(u\).  Thus no line can strictly separate \(Q\) and \(Q'\),
+contradicting interior-disjointness.
+\end{proof}
+
+\begin{lemma}[Vertical chord of a rounded square]
+\label{lem:rounded-square-vertical-chord}
+Let \(Q\) be any unit square centered at the origin, and put
+\[
+  K=Q+B(0,1/2).
+\]
+For \(0\leq x\leq1/\sqrt2\), the vertical line \(X=x\) cuts \(K\) in an
+interval of length at least
+\[
+  \nu(x)=\min\{2,\,2\sqrt2-2x\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Rotate the square so that its side directions make angles
+\(\theta\) and \(\theta+\pi/2\) with the horizontal, where
+\(0\leq\theta\leq\pi/4\).  Put \(c=\cos\theta\) and \(s=\sin\theta\).
+The boundary of \(K\) consists of the four sides of \(Q\), shifted outward by
+distance \(1/2\), together with four circular arcs of radius \(1/2\) around
+the vertices of \(Q\).  Hence the two endpoints of the vertical section are
+obtained from one of three elementary active-boundary cases: two shifted
+sides, a shifted side and a rounded vertex, or two rounded vertices.
+
+Substituting the four side equations
+\[
+  |\alpha|\leq1/2,\qquad |\beta|\leq1/2,\qquad
+  (X,Y)=\alpha(c,s)+\beta(-s,c)
+\]
+and the four radius-\(1/2\) vertex circles gives the following lower bounds
+for the section length in the three cases:
+\[
+  2,\qquad
+  2\sqrt2-2x,\qquad
+  2\sqrt2-2x.
+\]
+The side-side case is the active minimum for \(0\leq x\leq\sqrt2-1\), while
+the rounded-vertex cases are the active minimum for
+\(\sqrt2-1\leq x\leq1/\sqrt2\).  Equality occurs for an axis-parallel square
+in the first range and for a square rotated by \(45^\circ\) in the second
+range.  This gives the asserted lower bound.
+\end{proof}
+
+\begin{proposition}[Same-side three-square obstruction]
+\label{prop:same-side-three-square-obstruction}
+Let \(0\leq w\leq1/\sqrt2\).  Suppose three interior-disjoint unit squares
+have centers in a \(w\times h\) rectangle, and suppose that, after replacing
+the rectangle by the axis-aligned bounding box of the three centers, two
+centers lie at the two ends of one side of length \(h\), while the third center
+lies on the opposite side.  Then
+\[
+  h\geq \min\{2,\,2\sqrt2-2w\}.
+\]
+In particular, if \(h<2\) and \(h+2w<2\sqrt2\), this same-side edge
+configuration cannot occur.
+\end{proposition}
+
+\begin{proof}
+Place the two same-side centers at \(A=(0,0)\) and \(C=(0,h)\), and place the
+third center at \(B=(x,y)\), where \(0\leq x\leq w\) and \(0\leq y\leq h\).
+Let \(Q_B\) be the square centered at \(B\), and let
+\[
+  K_B=Q_B+B(0,1/2).
+\]
+By Lemma~\ref{lem:rounded-exclusion-neighbourhood}, neither \(A\) nor \(C\)
+can lie in the interior of \(K_B\).
+
+Intersect \(K_B\) with the vertical line through \(A\) and \(C\).  In
+coordinates centered at \(B\), this is a vertical line at horizontal distance
+\(x\).  By Lemma~\ref{lem:rounded-square-vertical-chord}, the intersection is
+an interval of length at least
+\[
+  \nu(x)=\min\{2,\,2\sqrt2-2x\}.
+\]
+This interval contains the point \((0,y)\).  Indeed, in coordinates centered
+at \(B\), the horizontal support radius of \(Q_B\) is at least \(1/2\), while
+\(x\leq w\leq1/\sqrt2\), so the horizontal distance from \((-x,0)\) to
+\(Q_B\) is at most \(1/\sqrt2-1/2<1/2\).  Hence \((0,y)\in K_B\).
+Since \(A\) and \(C\) lie on opposite sides of this point and are not in the
+interior of \(K_B\), their vertical separation must be at least \(\nu(x)\).
+Therefore
+\[
+  h\geq\nu(x)\geq\nu(w)=\min\{2,\,2\sqrt2-2w\},
+\]
+because \(\nu\) is nonincreasing.
+\end{proof}
+
+\begin{lemma}[Staircase three-square obstruction]
+\label{lem:staircase-three-square-obstruction}
+Let \(0\leq w\leq1/\sqrt2\), let \(h\geq0\), and suppose
+\[
+  w^2+h^2<4.
+\]
+Suppose three interior-disjoint unit squares have centers
+\[
+  A=(0,y),\qquad B=(x,0),\qquad C=(w,h),
+\]
+where \(0\leq x\leq w\) and \(0\leq y\leq h\).  Then
+\[
+  h+2w\geq2\sqrt2.
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(t=h-y\), \(u=w-x\), \(d=\sqrt{1-w^2}\), and
+\[
+  c=|BC|=\sqrt{h^2+u^2}.
+\]
+Since \(A\) and \(C\) are centers of disjoint unit squares,
+\[
+  w^2+t^2\geq1,
+\]
+so \(t\geq d\).  Let \(\ell\) be the line through \(B\) and \(C\), and let
+\(r\) be the distance from \(A\) to \(\ell\).  The doubled area of
+\(\triangle ABC\) is
+\[
+  x(h-y)+wy=wh-ut,
+\]
+so
+\[
+  r=\frac{wh-ut}{c}\leq \frac{wh-ud}{c}.
+\]
+In particular \(r\leq wh/c\leq w\leq1/\sqrt2\).
+
+We next compare \(c+2r\) with the rectangle sides.  Define, for
+\(0\leq u\leq w\),
+\[
+  F(u)=(h+2w)\sqrt{h^2+u^2}-(h^2+u^2)-2wh+2ud .
+\]
+Then \(F(0)=0\), and
+\[
+  F'(u)=\frac{(h+2w)u}{\sqrt{h^2+u^2}}-2u+2d
+  \geq 2(d-u)\geq0,
+\]
+because \(u\leq w\leq d\).  Hence \(F(u)\geq0\), which is exactly
+\[
+  c+2\frac{wh-ud}{c}\leq h+2w.
+\]
+Thus
+\[
+  c+2r\leq h+2w. \tag{1}
+\]
+
+The perpendicular foot from \(A\) to \(\ell\) lies on the segment \(BC\).  The
+inequality at \(C\) is immediate:
+\[
+  (A-C)\cdot(B-C)=wt+hu>0.
+\]
+For the inequality at \(B\), use \(x^2+y^2\geq1\), \(x\leq w\leq1/\sqrt2\),
+and \(u\leq w\):
+\[
+  (A-B)\cdot(C-B)=hy-xu
+  \geq y^2-xu
+  \geq 1-x^2-xu
+  \geq 1-w^2\geq0.
+\]
+
+Now apply Lemma~\ref{lem:rounded-exclusion-neighbourhood} to the square
+centered at \(A\).  The centers \(B\) and \(C\) do not lie in the interior of
+the corresponding rounded neighbourhood.  Intersect that rounded
+neighbourhood with \(\ell\).  By
+Lemma~\ref{lem:rounded-square-vertical-chord}, after rotating coordinates so
+that \(\ell\) is vertical, this section has length at least
+\[
+  \nu(r)=\min\{2,\,2\sqrt2-2r\}.
+\]
+It is centered at the perpendicular foot from \(A\) to \(\ell\), and that foot
+lies between \(B\) and \(C\).  Since \(B\) and \(C\) lie outside the interior
+of the section, \(c\geq\nu(r)\).  The hypothesis \(w^2+h^2<4\) gives
+\(c<2\), so the alternative \(\nu(r)=2\) is impossible.  Therefore
+\[
+  c+2r\geq2\sqrt2. \tag{2}
+\]
+Combining (1) and (2) gives the claim.
+\end{proof}
+
+\begin{lemma}[Opposite-corner three-square obstruction]
+\label{lem:opposite-corner-three-square-obstruction}
+Let \(0\leq w\leq1/\sqrt2\), let \(h\geq0\), and suppose
+\[
+  w^2+h^2<4.
+\]
+Suppose three interior-disjoint unit squares have two centers at opposite
+corners of a \(w\times h\) rectangle and the third center inside the rectangle.
+Then
+\[
+  h+2w\geq2\sqrt2.
+\]
+\end{lemma}
+
+\begin{proof}
+Place the opposite-corner centers at \(O=(0,0)\) and \(C=(w,h)\), and let the
+third center be \(P=(x,y)\).  Put \(D=\sqrt{w^2+h^2}\).  Let \(r\) be the
+distance from \(P\) to the diagonal line \(OC\).
+
+Assume first that \(hx\geq wy\), so
+\[
+  r=\frac{hx-wy}{D}.
+\]
+Since \(O\) and \(P\) are centers of disjoint unit squares and \(x\leq w\), we
+have \(y\geq\sqrt{1-x^2}\).  The function
+\[
+  x\mapsto hx-w\sqrt{1-x^2}
+\]
+is increasing on \(0\leq x\leq w\), so
+\[
+  r\leq\frac{hw-wd}{D},
+  \qquad d=\sqrt{1-w^2}.
+\]
+Taking \(u=w\) in the calculation of
+Lemma~\ref{lem:staircase-three-square-obstruction} gives
+\[
+  D+2r\leq h+2w.
+\]
+The case \(hx<wy\) is the same after measuring from the opposite corner
+\(C\): writing \(u=w-x\) and \(t=h-y\), one uses
+\[
+  u^2+t^2\geq1,\qquad
+  r=\frac{hu-wt}{D}.
+\]
+
+The rest is identical to the final paragraph of the staircase proof.  The
+rounded neighbourhood of the square centered at \(P\) has a diagonal-line
+section of length at least \(\nu(r)\), and the two opposite-corner centers are
+outside its interior.  The center \(P\) is inside the rectangle, so the
+perpendicular foot lies on the diagonal segment \(OC\).  Since \(D<2\), this
+forces
+\[
+  D+2r\geq2\sqrt2.
+\]
+Together with \(D+2r\leq h+2w\), this gives \(h+2w\geq2\sqrt2\).
+\end{proof}
+
+\begin{theorem}[Narrow three-square obstruction]
+\label{thm:narrow-three-square-obstruction}
+Let \(0\leq w\leq1/\sqrt2\).  If
+\[
+  w^2+h^2<4
+  \qquad\text{and}\qquad
+  h+2w<2\sqrt2,
+\]
+then
+\[
+  \Nmax(w,h)\leq2.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose, towards a contradiction, that three such squares exist.  Replace the
+ambient rectangle by the axis-aligned bounding box of their centers, with side
+lengths \(w'\leq w\) and \(h'\leq h\).  It is enough to prove the contradiction
+for this smaller rectangle, since
+\[
+  (w')^2+(h')^2<4,\qquad h'+2w'<2\sqrt2,\qquad w'\leq1/\sqrt2 .
+\]
+Thus assume every side of the rectangle contains at least one center.
+
+Because \(w'<1\), the top side contains at most one center and the bottom side
+contains at most one center: two centers on the same horizontal side would be
+less than one unit apart.  If one vertical side contains centers at both of
+its endpoints, Proposition~\ref{prop:same-side-three-square-obstruction}
+contradicts \(h'+2w'<2\sqrt2\).
+
+Otherwise, if all three centers lie on the boundary, then up to reflecting the
+rectangle one of them is the upper-right corner, while the other two occupy
+the left and bottom sides.  This is exactly the staircase configuration of
+Lemma~\ref{lem:staircase-three-square-obstruction}, again contradicting
+\(h'+2w'<2\sqrt2\).
+
+The remaining possibility is that one center is in the interior.  Then the
+other two centers alone must touch all four sides of the bounding box, so they
+are opposite corners.  Lemma~\ref{lem:opposite-corner-three-square-obstruction}
+gives the same contradiction.
+\end{proof}
+
+\begin{corollary}[Narrow three-square parity strip]
+\label{cor:narrow-three-parity-strip}
+Let \(0\leq w\leq1/\sqrt2\), and put
+\[
+  H(w)=\min\{\sqrt{4-w^2},\,2\sqrt2-2w\}.
+\]
+Then, for every \(h\geq0\),
+\[
+  \Nmax(w,h)\leq2\left(\floor{\frac{h}{H(w)}}+1\right).
+\]
+\end{corollary}
+
+\begin{proof}
+Order the centers by height, writing them as
+\[
+  P_1,\ldots,P_n,\qquad y_1\leq\cdots\leq y_n .
+\]
+For each \(i\leq n-2\), the three centers \(P_i,P_{i+1},P_{i+2}\) have
+horizontal span at most \(w\) and vertical span \(s=y_{i+2}-y_i\).  If
+\(s<H(w)\), then
+\[
+  s^2+w^2<4,\qquad s+2w<2\sqrt2.
+\]
+Their own bounding rectangle has width \(w'\leq w\) and height \(s\), so the
+same strict inequalities hold with \(w'\) in place of \(w\).
+Theorem~\ref{thm:narrow-three-square-obstruction} would put at most two centers
+in that smaller rectangle, a contradiction.  Hence
+\[
+  y_{i+2}-y_i\geq H(w)
+\]
+for every \(i\leq n-2\).
+
+Apply this to the odd-indexed and even-indexed subsequences separately.  Each
+subsequence lies in an interval of height at most \(h\), and consecutive terms
+in it are separated by at least \(H(w)\).  Therefore each subsequence has at
+most \(\floor{h/H(w)}+1\) centers, and summing the two parities gives the
+claim.
+\end{proof}
+
+\begin{corollary}[Exact first diagonal threshold]
+\label{cor:exact-first-diagonal-threshold}
+Let
+\[
+  \omega=\frac{4\sqrt2-2\sqrt3}{5}.
+\]
+If \(0\leq w\leq\omega\), \(h\geq0\), and
+\[
+  \sqrt{w^2+h^2}<2,
+\]
+then
+\[
+  \Nmax(w,h)=\floor{\sqrt{w^2+h^2}}+1.
+\]
+\end{corollary}
+
+\begin{proof}
+Put \(D=\sqrt{w^2+h^2}\).  The lower bound is the diagonal-chain construction:
+for \(D>0\), orient the squares with one side direction parallel to \((w,h)\)
+and place centers at unit spacing along the diagonal segment; the case \(D=0\)
+is immediate.
+If \(D<1\), then Lemma~\ref{lem:center-distance} gives \(\Nmax(w,h)\leq1\).
+
+It remains to consider \(1\leq D<2\).  The number \(\omega\) is the smaller
+positive root of
+\[
+  \sqrt{4-w^2}+2w=2\sqrt2.
+\]
+The left-hand side is increasing for \(0\leq w\leq\omega\), so \(w\leq\omega\)
+gives
+\[
+  \sqrt{4-w^2}+2w\leq2\sqrt2.
+\]
+Since \(D<2\), we have \(h<\sqrt{4-w^2}\), and therefore
+\[
+  h+2w<2\sqrt2.
+\]
+Also \(\omega<1/\sqrt2\).  The narrow three-square obstruction,
+Theorem~\ref{thm:narrow-three-square-obstruction}, gives
+\(\Nmax(w,h)\leq2\).  Since \(\floor D+1=2\) in this case, the upper bound
+matches the diagonal-chain lower bound.
+\end{proof}
+
+\begin{lemma}[Obtuse triples in a wide thin strip]
+\label{lem:wide-strip-obtuse-triple}
+Let \(1/\sqrt2\leq w<1\).  Suppose three points with pairwise distances at
+least \(1\) lie in a rectangle of width \(w\), and suppose their triangle is
+right or obtuse.  Then their vertical span is at least \(1/w\).
+\end{lemma}
+
+\begin{proof}
+Let the right or obtuse angle occur at \(B\), and write the other two points
+relative to \(B\) as
+\[
+  u=(\alpha,p),\qquad v=(\beta,q),
+\]
+so that \(u\cdot v\leq0\), \(|u|\geq1\), and \(|v|\geq1\).
+
+First \(p\) and \(q\) cannot have the same sign.  If they did, then
+\(\alpha\) and \(\beta\) would have opposite signs.  Put
+\(a=|\alpha|\), \(b=|\beta|\).  Since the horizontal span is at most \(w\),
+we have \(a+b\leq w<1\).  But \(|u|,|v|\geq1\) and \(u\cdot v\leq0\) give
+\[
+  \sqrt{1-a^2}\sqrt{1-b^2}\leq |p|\,|q|\leq ab,
+\]
+and hence \(a^2+b^2\geq1\), contradicting \(a+b<1\).
+
+Thus the two points lie on opposite vertical sides of \(B\).  Put
+\[
+  a=|\alpha|,\qquad b=|\beta|,\qquad P=|p|,\qquad Q=|q|.
+\]
+The vertical span is at least \(P+Q\).
+
+If \(\alpha\) and \(\beta\) have opposite signs, then \(a+b\leq w\), and
+\[
+  P+Q\geq \sqrt{1-a^2}+\sqrt{1-b^2}
+       \geq 1+\sqrt{1-w^2}
+       \geq \frac1w.
+\]
+The middle inequality is the endpoint minimum of a concave function on
+\(a+b\leq w\), and the last inequality follows from \(w\geq1/\sqrt2\).
+
+It remains to consider the case where \(\alpha\) and \(\beta\) have the same
+sign.  Then \(u\cdot v\leq0\) gives \(PQ\geq ab\), while
+\[
+  P^2+a^2\geq1,\qquad Q^2+b^2\geq1.
+\]
+If \(a^2+b^2\leq1\), then
+\[
+  P+Q\geq\sqrt{1-a^2}+\sqrt{1-b^2}.
+\]
+The right-hand side is minimized on
+\(0\leq a,b\leq w\), \(a^2+b^2\leq1\), by taking one of \(a,b\) equal to
+\(w\) and the other equal to \(d=\sqrt{1-w^2}\).  Hence
+\[
+  P+Q\geq w+d.
+\]
+If \(a^2+b^2\geq1\), then
+\[
+  (P+Q)^2\geq 2-a^2-b^2+2ab=2-(a-b)^2.
+\]
+Since \(a,b\leq w\) and \(a^2+b^2\geq1\), the smaller of \(a,b\) is at least
+\(d\), so \(|a-b|\leq w-d\).  Thus again
+\[
+  P+Q\geq \sqrt{2-(w-d)^2}=w+d.
+\]
+Finally \(w+d\geq1/w\) for \(w\geq1/\sqrt2\), so this case also gives the
+required bound.
+Thus every case gives vertical span at least \(1/w\).
+\end{proof}
+
+\begin{theorem}[Wide three-square sheared threshold]
+\label{thm:wide-three-square-sheared-threshold}
+Let \(1/\sqrt2\leq w<1\).  If \(h<1/w\), then
+\[
+  \Nmax(w,h)\leq2.
+\]
+Consequently, for \(1/w\leq h\), three squares are possible.
+\end{theorem}
+
+\begin{proof}
+Suppose, towards a contradiction, that three interior-disjoint unit squares
+have centers in a \(w\times h\) rectangle with \(h<1/w\).  Their pairwise
+center distances are at least \(1\).  If their center triangle were right or
+obtuse, Lemma~\ref{lem:wide-strip-obtuse-triple} would force its vertical span
+to be at least \(1/w\), contrary to \(h<1/w\).  Hence the center triangle is
+non-obtuse.
+
+Lemma~\ref{lem:center-area} now gives center-triangle area at least \(1/2\).
+On the other hand, Lemma~\ref{lem:triangle-rectangle} bounds the same area by
+\[
+  \frac{wh}{2}<\frac12,
+\]
+a contradiction.  This proves the upper bound.
+The corresponding Lean theorem checks this upper-bound reduction with the
+normalized central-square compact branch left as the explicit remaining
+center-area hypothesis.
+
+For the final assertion, Proposition~\ref{prop:two-column-odd-chain} with
+\(r=1\) gives three squares whenever \(h\geq1/w\).
+The Lean files also check the general two-column construction, and hence this
+explicit three-square instance.
+\end{proof}
+
+\begin{theorem}[Small-area chord obstruction]\label{thm:small-area-chord-three}
+Let
+\[
+  \kappa=\frac12\sqrt{4\sqrt2-5}.
+\]
+If \(a,b\geq0\), \(a^2+b^2<4\), and \(ab<\kappa\), then
+\[
+  \Nmax(a,b)\leq2.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose, towards a contradiction, that three interior-disjoint unit squares
+have centers \(A,B,C\) in an \(a\times b\) rectangle.  Put \(P=ab\), and let
+\(\Delta\) be the area of the center triangle.  Since the triangle lies in the
+rectangle,
+\[
+  \Delta\leq \frac{P}{2}.
+\]
+The constant \(\kappa\) is less than \(1\), so \(P<1\).  If the center
+triangle were non-obtuse, Lemma~\ref{lem:center-area} would give
+\(\Delta\geq1/2\), contradicting \(\Delta\leq P/2<1/2\).  Hence the center
+triangle is obtuse.
+
+Let \(A C\) be the longest side, let \(c=|A C|\), and let \(d\) be the distance
+from \(B\) to the line \(A C\).  The rectangle diagonal gives \(c<2\).  The
+other two sides of the triangle have length at least \(1\), so the usual
+height estimate over the longest side gives
+\[
+  \Delta\geq \frac{c\sqrt{4-c^2}}{4}.
+\]
+Also \(c>\sqrt2\), because the angle at \(B\) is obtuse and the two sides
+meeting there both have length at least \(1\).
+
+Let \(\tau=(\sqrt2-1)/2\).  We claim that \(c\geq P/\tau\).  If
+\(P/\tau\leq\sqrt2\), this follows from \(c>\sqrt2\).  Otherwise set
+\(q=P/\tau\).  The hypothesis \(P<\kappa=2\tau\sqrt{1-\tau^2}\) gives
+\(q<2\sqrt{1-\tau^2}<2\).  On \([\sqrt2,2]\), the function
+\[
+  x\mapsto \frac{x\sqrt{4-x^2}}{4}
+\]
+is decreasing.  If \(c<q\), then
+\[
+  \Delta>
+  \frac{q\sqrt{4-q^2}}{4}
+  =
+  \frac{P}{4\tau}\sqrt{4-\frac{P^2}{\tau^2}}
+  >
+  \frac{P}{2},
+\]
+again contradicting \(\Delta\leq P/2\).  Therefore \(c\geq P/\tau\).  It
+follows that
+\[
+  d=\frac{2\Delta}{c}\leq \frac{P}{c}\leq \tau.
+\]
+
+Now intersect the three squares with the line \(A C\).  The line passes
+through the centers of the two outer squares, so in each of those two squares
+it cuts a chord through the center; each such chord contains a half-segment of
+length at least \(1/2\) pointing toward the other outer center.  The foot of
+the perpendicular from \(B\) to \(A C\) lies between \(A\) and \(C\), since the
+other two angles of an obtuse triangle are acute.  By the bound \(d\leq\tau\)
+and Lemma~\ref{lem:short-offset-square-chord}, the middle square cuts a
+segment of length at least \(1\) on the same line.  Moreover, \(\tau<1/2\),
+so the inscribed radius-\(1/2\) disk around \(B\) shows that this middle chord
+contains the perpendicular foot.
+The Lean support lemmas now check this inscribed-disk fact for the
+\texttt{openUnitSquare} model, including the center-line half-chord
+consequence used for the two outer squares, and bundle it with the normalized
+short-offset chord package.  Lean also checks the coordinate transport from
+normalized vertical coordinates to arbitrary line coordinates, constructs the
+unit endpoint direction from the endpoint distance, uses square symmetries to
+remove the ordered local-orientation normalization, and derives the
+line-coordinate foot identity and between-endpoints condition.  In the
+right-or-obtuse middle-angle case it also derives the needed endpoint
+dot-product hypotheses automatically.  It also checks the determinant form of
+the relation \(r=2\Delta/c\), converting the strict area bound into the strict
+signed offset bound used in the small-area form; the lower-level transported
+unit chord and endpoint-distance package is now also available under the
+closed short-offset hypothesis \(r\leq\tau\), and this closed form has now
+been lifted through the endpoint-dot, middle-angle, ordered-rectangle, and area
+wrappers.  In both cases the transported unit chord can be chosen with a
+parameter interval containing the perpendicular foot.  Hence it checks the
+endpoint-distance conclusion once the triangle setup supplies the endpoint
+distance, area, and middle-angle hypotheses, and it also checks the
+height-ordered rectangle interface needed by later strip arguments.  In
+particular, Lean checks the closed width-\(\tau\) ordered-triple consequence
+used by Theorem~\ref{thm:exact-very-narrow-strip}: the rectangle-width area
+bound and endpoint vertical-gap comparison imply the endpoint distance is at
+least \(2\).
+
+The three square interiors are disjoint, so these three line intervals have
+disjoint interiors.  The middle interval is connected and contains a point of
+the segment \(A C\).  Disjointness from the two inward half-chords therefore
+places it between their inner endpoints.  Along the segment from \(A\) to
+\(C\) there must be room for a half-chord of length \(1/2\), then the middle
+chord of length at least \(1\), then another half-chord of length \(1/2\).
+Thus \(c\geq2\), contradicting \(c<2\).  This proves that no such three-square
+packing exists.
+\end{proof}
+
+\begin{theorem}[Offset chord three-square obstruction]
+\label{thm:offset-chord-three}
+Let \(0\leq w<1\), \(d=\sqrt{1-w^2}\), \(D=\sqrt{w^2+h^2}\), and
+\(P=wh\).  Suppose
+\[
+  \frac{P}{D}\geq\frac{\sqrt2-1}{2},\qquad
+  P\leq d,\qquad 2d^2\geq P,
+\]
+and
+\[
+  D+\frac{2P}{D}<1+\sqrt2.
+\]
+Then
+\[
+  \Nmax(w,h)\leq2.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose three interior-disjoint unit squares have centers \(P_0,P_1,P_2\) in
+a \(w\times h\) rectangle.  Place the rectangle as \(0\leq x\leq w\),
+\(0\leq y\leq h\), and order the centers by height.  Consecutive center
+heights differ by at least \(d\), so, for the endpoint distance
+\[
+  c=|P_2-P_0|,
+\]
+we have
+\[
+  2d\leq c\leq D.
+\]
+Let \(\ell\) be the line through \(P_0\) and \(P_2\), and let \(r\) be the
+distance from \(P_1\) to \(\ell\).  The triangle \(P_0P_1P_2\) lies in the
+rectangle, so
+\[
+  r=\frac{2[P_0P_1P_2]}{c}\leq\frac{P}{c}\leq\frac{P}{2d}\leq\frac12.
+\]
+The perpendicular foot from \(P_1\) to \(\ell\) lies between \(P_0\) and
+\(P_2\): if \(Y=y_2-y_0\), then \(Y\geq2d\), and
+\[
+  (P_1-P_0)\cdot(P_2-P_0)
+  \geq dY-w^2
+  \geq2d^2-w^2
+  =2-3w^2>0,
+\]
+where the last inequality follows from \(P\leq d\) and \(h\geq2d\), which
+imply \(w\leq1/2\).  The same estimate applied to \(P_2-P_1\) gives the other
+side.
+
+Intersect the three squares with \(\ell\).  The two endpoint squares
+contribute inward half-chords of length at least \(1/2\).  By
+Lemma~\ref{lem:offset-square-chord}, the middle square contributes a chord of
+length at least \(\sqrt2-2P/c\): indeed \(P/c\geq P/D\geq(\sqrt2-1)/2\) and
+the actual offset \(r\) is at most \(P/c\).  This chord contains the
+perpendicular foot, because \(r\leq1/2\).  In the open-square Lean model this
+middle-foot step is checked in the strict-offset form and bundled with the
+normalized offset chord package.  Lean also checks the coordinate transport
+from normalized vertical coordinates to arbitrary line coordinates, constructs
+the unit endpoint direction from the endpoint distance, uses square symmetries
+to remove the ordered local-orientation normalization, and derives the
+line-coordinate foot identity and between-endpoints condition from the endpoint
+dot products.  It also checks the determinant form of the relation
+\(r=2\Delta/c\), converting strict area bounds into strict signed-offset
+bounds, and checks that the transported offset chord can be chosen with a
+foot-containing parameter interval.  Hence it checks the corresponding
+endpoint-distance conclusion once the ordered rectangle setup supplies the
+endpoint-distance and area hypotheses.  Lean also checks the ordered-rectangle
+endpoint-dot estimate used here: two height-ordered adjacent disjoint center
+pairs force the perpendicular foot from the middle center to lie between the
+endpoint centers.  It also derives the needed \(w\leq1/2\) condition from
+\(P\leq d\) and the two adjacent vertical gaps, and feeds the result into the
+offset endpoint-distance conclusion.
+Lean also checks the scalar conversion from this endpoint-distance conclusion,
+the area ratio \(P/c\), and the offset bound \(r\leq P/c\), itself derived
+from the rectangle area bound, to \(1+\sqrt2\leq c+2P/c\).  It also derives
+the endpoint-distance interval \(2d\leq c\leq D\), checks the final monotonic
+comparison \(c+2P/c\leq D+2P/D\) when \(P\leq2d^2\), and assembles these
+pieces into an ordered-rectangle contradiction from the theorem-level scalar
+hypotheses.  In the ordered setup, Lean derives the strict area inequality
+required by the open-square chord package from the ordered height span and the
+final strict scalar hypothesis.  It then checks the height-order case split
+that packages this as an arbitrary three-center contradiction, and also checks
+the finite-cardinality wrapper: under the same scalar hypotheses, any finite
+pairwise-disjoint family of rotated unit-square interiors with centers in the
+rectangle has at most two members.
+Informally, the
+three intervals on \(\ell\) have disjoint interiors, so the endpoint segment
+must have length at least
+\[
+  c\geq 1+\sqrt2-2r
+  \geq 1+\sqrt2-\frac{2P}{c}.
+\]
+Thus
+\[
+  c+\frac{2P}{c}\geq1+\sqrt2.
+\]
+On the interval \(c\geq2d\), the function \(x\mapsto x+2P/x\) is increasing,
+because \(2d^2\geq P\).  Therefore
+\[
+  1+\sqrt2
+  \leq c+\frac{2P}{c}
+  \leq D+\frac{2P}{D},
+\]
+contrary to the hypothesis.
+\end{proof}

@@ -36,13 +36,15 @@ import math
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
+from collections import Counter
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations, product
 from pathlib import Path
-from typing import Iterable, Sequence
+from typing import Callable, Iterable, Sequence
 
 try:
     from pysat.card import CardEnc, EncType
@@ -56,6 +58,39 @@ except ImportError as error:  # pragma: no cover - exercised only before setup.
 
 
 ATLAS_SCALE = 100
+
+
+def run_with_progress(
+    command: list[str],
+    *,
+    progress: Callable[[], None] | None = None,
+) -> subprocess.CompletedProcess[str]:
+    if progress is None:
+        return subprocess.run(
+            command,
+            check=False,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        )
+
+    process = subprocess.Popen(
+        command,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+    )
+    while True:
+        try:
+            output, _ = process.communicate(timeout=0.5)
+            return subprocess.CompletedProcess(
+                command,
+                process.returncode,
+                output,
+                None,
+            )
+        except subprocess.TimeoutExpired:
+            progress()
 
 
 @dataclass(frozen=True)
@@ -1601,6 +1636,126 @@ def orientation_side_zigzag_groups(
     return groups, payload
 
 
+def orientation_row_sweep_group_candidates(
+    selected: list[int],
+    cells: list[Cell],
+    columns: int,
+    rows: int,
+    denominator: int,
+    edge_pair_cuts: bool,
+) -> list[tuple[list[list[int]], list[dict[str, object]], dict[str, object]]]:
+    selected_cells = [cell_for_var(literal, cells) for literal in selected]
+    row_counts = Counter(cell.iy for cell in selected_cells)
+    candidates = []
+
+    # Edge rows tend to be the repeating SAT survivors in narrow strips.  Try
+    # the top row first because the solver often enumerates the top-cell
+    # alternatives while keeping the lower chain fixed, then try the bottom
+    # edge before spending checker budget on interior rows.
+    order = sorted(
+        range(len(selected_cells)),
+        key=lambda index: (
+            min(selected_cells[index].iy, rows - 1 - selected_cells[index].iy),
+            0 if selected_cells[index].iy == rows - 1 else 1,
+            selected_cells[index].iy,
+            selected_cells[index].ix,
+        ),
+    )
+
+    sweep_specs: list[tuple[tuple[int, ...], str]] = []
+    if edge_pair_cuts:
+        edge_indices = [
+            index
+            for index, cell in enumerate(selected_cells)
+            if cell.iy in {0, rows - 1} and row_counts[cell.iy] == 1
+        ]
+        if len(edge_indices) == 2:
+            sweep_specs.append((tuple(edge_indices), "edge_pair"))
+    for sweep_index in order:
+        sweep_specs.append(((sweep_index,), "single"))
+
+    seen_sweep_specs: set[tuple[int, ...]] = set()
+    for sweep_indices, sweep_kind in sweep_specs:
+        sweep_indices = tuple(sorted(sweep_indices))
+        if sweep_indices in seen_sweep_specs:
+            continue
+        seen_sweep_specs.add(sweep_indices)
+        if any(row_counts[selected_cells[index].iy] != 1 for index in sweep_indices):
+            continue
+
+        groups: list[list[int]] = []
+        payload: list[dict[str, object]] = []
+        valid = True
+        for index, cell in enumerate(selected_cells):
+            if index in sweep_indices:
+                group = [var_for(ix, cell.iy, columns) for ix in range(columns)]
+            else:
+                group = [selected[index]]
+
+            for first, second in combinations(group, 2):
+                if not cell_pair_incompatible(
+                    cell_for_var(first, cells),
+                    cell_for_var(second, cells),
+                    denominator,
+                ):
+                    valid = False
+                    break
+            if not valid:
+                break
+
+            left = min(cell_for_var(literal, cells).left for literal in group)
+            right = max(cell_for_var(literal, cells).right for literal in group)
+            bottom = min(cell_for_var(literal, cells).bottom for literal in group)
+            top = max(cell_for_var(literal, cells).top for literal in group)
+            groups.append(group)
+            payload.append(
+                {
+                    "x_interval": [
+                        str(Fraction(left, denominator)),
+                        str(Fraction(right, denominator)),
+                    ],
+                    "y_interval": [
+                        str(Fraction(bottom, denominator)),
+                        str(Fraction(top, denominator)),
+                    ],
+                }
+            )
+        if not valid:
+            continue
+
+        seen: set[int] = set()
+        for group in groups:
+            for literal in group:
+                if literal in seen:
+                    valid = False
+                    break
+                seen.add(literal)
+            if not valid:
+                break
+        if not valid:
+            continue
+        info: dict[str, object] = {
+            "sweep_kind": sweep_kind,
+            "swept_vars": [selected[index] for index in sweep_indices],
+            "swept_ixs": [selected_cells[index].ix for index in sweep_indices],
+            "swept_iys": [selected_cells[index].iy for index in sweep_indices],
+            "swept_row_sizes": [len(groups[index]) for index in sweep_indices],
+        }
+        if len(sweep_indices) == 1:
+            sweep_index = sweep_indices[0]
+            swept_cell = selected_cells[sweep_index]
+            info.update(
+                {
+                    "swept_var": selected[sweep_index],
+                    "swept_ix": swept_cell.ix,
+                    "swept_iy": swept_cell.iy,
+                    "swept_row_size": len(groups[sweep_index]),
+                }
+            )
+        candidates.append((groups, payload, info))
+    return candidates
+
+
 def check_orientation_payload_feasibility(
     payload: list[dict[str, object]],
     container: dict[str, object] | None,
@@ -1608,6 +1763,7 @@ def check_orientation_payload_feasibility(
     max_nodes: int,
     max_depth: int,
     position_branch_weight: float,
+    progress: Callable[[], None] | None = None,
 ) -> OrientationCellCheck:
     checker_payload: dict[str, object] = {"selected_cells": payload}
     if container is not None:
@@ -1620,7 +1776,7 @@ def check_orientation_payload_feasibility(
         temp_path = Path(file.name)
 
     try:
-        result = subprocess.run(
+        result = run_with_progress(
             [
                 checker,
                 str(temp_path),
@@ -1631,10 +1787,7 @@ def check_orientation_payload_feasibility(
                 "--position-branch-weight",
                 str(position_branch_weight),
             ],
-            check=False,
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
+            progress=progress,
         )
     finally:
         try:
@@ -1708,6 +1861,7 @@ def check_orientation_cell_feasibility(
     max_nodes: int,
     max_depth: int,
     position_branch_weight: float,
+    progress: Callable[[], None] | None = None,
 ) -> OrientationCellCheck:
     if max_nodes <= 0:
         raise SystemExit("--orientation-cell-max-nodes must be positive")
@@ -1727,7 +1881,7 @@ def check_orientation_cell_feasibility(
         temp_path = Path(file.name)
 
     try:
-        result = subprocess.run(
+        result = run_with_progress(
             [
                 checker,
                 str(temp_path),
@@ -1738,10 +1892,7 @@ def check_orientation_cell_feasibility(
                 "--position-branch-weight",
                 str(position_branch_weight),
             ],
-            check=False,
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
+            progress=progress,
         )
     finally:
         try:
@@ -2747,7 +2898,11 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "orientation_cell_max_nodes": args.orientation_cell_max_nodes,
             "orientation_cell_max_depth": args.orientation_cell_max_depth,
             "orientation_cell_position_branch_weight": args.orientation_cell_position_branch_weight,
+            "orientation_family_position_branch_weight": args.orientation_family_position_branch_weight,
             "orientation_container": orientation_container,
+            "orientation_row_sweep_cuts": args.orientation_row_sweep_cuts,
+            "orientation_row_sweep_edge_pair_cuts": args.orientation_row_sweep_edge_pair_cuts,
+            "orientation_row_sweep_max_cuts_per_model": args.orientation_row_sweep_max_cuts_per_model,
             "orientation_side_zigzag_cuts": args.orientation_side_zigzag_cuts,
             "orientation_side_zigzag_x_pad": args.orientation_side_zigzag_x_pad,
             "orientation_side_zigzag_y_pad": args.orientation_side_zigzag_y_pad,
@@ -2822,7 +2977,13 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         lazy_corner_sat_cuts = 0
         lazy_orientation_cell_cuts = 0
         lazy_orientation_box_cuts = 0
+        lazy_orientation_row_sweep_cuts = 0
         lazy_orientation_side_zigzag_cuts = 0
+        orientation_family_position_branch_weight = (
+            args.orientation_family_position_branch_weight
+            if args.orientation_family_position_branch_weight > 0
+            else args.orientation_cell_position_branch_weight
+        )
         last_model: list[int] | None = None
         last_violations: list[Violation] = []
         last_rotated_box_violations: list[RotatedBoxViolation] = []
@@ -2835,10 +2996,61 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         last_orientation_box_check: OrientationCellCheck | None = None
         last_center_search_result: CenterSearchResult | None = None
         status = "unknown"
+        last_progress_report = started
+
+        def report_progress(phase: str, *, force: bool = False) -> None:
+            nonlocal last_progress_report
+            if args.progress_interval <= 0:
+                return
+            now = time.monotonic()
+            if not force and now - last_progress_report < args.progress_interval:
+                return
+            lazy_geometric_cuts = (
+                lazy_triple_area_cuts
+                + lazy_distance_squeeze_cuts
+                + lazy_ordered_chain_cuts
+            )
+            total_lazy_cuts = (
+                lazy_atlas_cuts
+                + lazy_rotated_box_cuts
+                + lazy_geometric_cuts
+                + lazy_interval_center_cuts
+                + lazy_corner_sat_cuts
+                + lazy_orientation_cell_cuts
+                + lazy_orientation_box_cuts
+                + lazy_orientation_row_sweep_cuts
+                + lazy_orientation_side_zigzag_cuts
+            )
+            print(
+                "[sat-impossible] "
+                f"{phase}: elapsed={now - started:.1f}s "
+                f"iter={cegar_iterations}/{args.max_iterations} "
+                f"cuts={total_lazy_cuts} "
+                f"(atlas={lazy_atlas_cuts}, rotated={lazy_rotated_box_cuts}, "
+                f"area={lazy_triple_area_cuts}, "
+                f"squeeze={lazy_distance_squeeze_cuts}, "
+                f"chain={lazy_ordered_chain_cuts}, "
+                f"interval={lazy_interval_center_cuts}, "
+                f"corner={lazy_corner_sat_cuts}, "
+                f"orientation={lazy_orientation_cell_cuts}, "
+                f"orientation_box={lazy_orientation_box_cuts}, "
+                f"orientation_row={lazy_orientation_row_sweep_cuts}, "
+                f"orientation_side={lazy_orientation_side_zigzag_cuts})",
+                file=sys.stderr,
+                flush=True,
+            )
+            last_progress_report = now
+
+        report_progress(
+            f"initialized grid={columns}x{rows} vars={variable_count} "
+            f"pairwise={pairwise_clauses}",
+            force=True,
+        )
         while cegar_iterations < args.max_iterations:
             cegar_iterations += 1
             if recorder is not None:
                 recorder.start_iteration(cegar_iterations)
+            report_progress("solving")
             if not solver.solve():
                 status = "unsat"
                 break
@@ -2955,6 +3167,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                             )
                         continue
                 if args.orientation_cell_cuts:
+                    report_progress("orientation-check-start", force=True)
                     orientation_check = check_orientation_cell_feasibility(
                         selected,
                         cells,
@@ -2964,8 +3177,19 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                         args.orientation_cell_max_nodes,
                         args.orientation_cell_max_depth,
                         args.orientation_cell_position_branch_weight,
+                        lambda: report_progress("orientation-check-running"),
                     )
                     last_orientation_cell_check = orientation_check
+                    report_progress(
+                        "orientation-check-"
+                        f"{orientation_check.status}"
+                        + (
+                            f" nodes={orientation_check.nodes}"
+                            if orientation_check.nodes is not None
+                            else ""
+                        ),
+                        force=True,
+                    )
                     if recorder is not None:
                         recorder.event(
                             "orientation_cell_check",
@@ -2989,7 +3213,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                                     args.orientation_checker,
                                     args.orientation_box_max_nodes,
                                     args.orientation_box_max_depth,
-                                    args.orientation_cell_position_branch_weight,
+                                    orientation_family_position_branch_weight,
+                                    lambda: report_progress(
+                                        "orientation-box-check-running"
+                                    ),
                                 )
                                 last_orientation_box_check = box_check
                                 if box_check.status == "infeasible":
@@ -3011,6 +3238,59 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                                 if box_check.status == "error":
                                     status = "orientation_checker_error"
                                     break
+                        if args.orientation_row_sweep_cuts:
+                            row_cuts_added = 0
+                            for row_groups, row_payload, row_info in (
+                                orientation_row_sweep_group_candidates(
+                                    selected,
+                                    cells,
+                                    columns,
+                                    rows,
+                                    denominator,
+                                    args.orientation_row_sweep_edge_pair_cuts,
+                                )
+                            ):
+                                row_check = check_orientation_payload_feasibility(
+                                    row_payload,
+                                    orientation_container,
+                                    args.orientation_checker,
+                                    args.orientation_box_max_nodes,
+                                    args.orientation_box_max_depth,
+                                    orientation_family_position_branch_weight,
+                                    lambda: report_progress(
+                                        "orientation-row-check-running"
+                                    ),
+                                )
+                                last_orientation_box_check = row_check
+                                if row_check.status == "infeasible":
+                                    with clause_group(
+                                        solver,
+                                        "lazy_orientation_row_sweep_cut",
+                                        {
+                                            "selected": selected,
+                                            "groups": row_groups,
+                                            "sweep": row_info,
+                                            "violation_details": orientation_cell_check_payload(
+                                                row_check
+                                            ),
+                                        },
+                                    ):
+                                        lazy_orientation_row_sweep_cuts += add_orientation_box_cut(
+                                            solver, vpool, row_groups
+                                        )
+                                    row_cuts_added += 1
+                                    if (
+                                        row_cuts_added
+                                        >= args.orientation_row_sweep_max_cuts_per_model
+                                    ):
+                                        break
+                                if row_check.status == "error":
+                                    status = "orientation_checker_error"
+                                    break
+                            if row_cuts_added:
+                                continue
+                            if status == "orientation_checker_error":
+                                break
                         if args.orientation_side_zigzag_cuts:
                             side_data = orientation_side_zigzag_groups(
                                 selected,
@@ -3029,7 +3309,10 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                                     args.orientation_checker,
                                     args.orientation_box_max_nodes,
                                     args.orientation_box_max_depth,
-                                    args.orientation_cell_position_branch_weight,
+                                    orientation_family_position_branch_weight,
+                                    lambda: report_progress(
+                                        "orientation-side-check-running"
+                                    ),
                                 )
                                 last_orientation_box_check = side_check
                                 if side_check.status == "infeasible":
@@ -3070,6 +3353,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                                 rows,
                                 args.orientation_cell_translate_cuts,
                             )
+                        report_progress("orientation-cut-added", force=True)
                         continue
                     if orientation_check.status == "error":
                         status = "orientation_checker_error"
@@ -3240,6 +3524,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     args.ordered_chain_batch_max_clauses,
                     args.ordered_chain_batch_radius,
                 )
+            report_progress("cuts-added")
         else:
             status = "iteration_limit"
 
@@ -3251,6 +3536,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             + lazy_corner_sat_cuts
             + lazy_orientation_cell_cuts
             + lazy_orientation_box_cuts
+            + lazy_orientation_row_sweep_cuts
             + lazy_orientation_side_zigzag_cuts
         )
         result: dict[str, object] = {
@@ -3294,11 +3580,15 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "orientation_cell_max_nodes": args.orientation_cell_max_nodes,
             "orientation_cell_max_depth": args.orientation_cell_max_depth,
             "orientation_cell_position_branch_weight": args.orientation_cell_position_branch_weight,
+            "orientation_family_position_branch_weight": args.orientation_family_position_branch_weight,
             "orientation_cell_translate_cuts": args.orientation_cell_translate_cuts,
             "orientation_container": orientation_container,
             "orientation_box_cuts": args.orientation_box_cuts,
             "orientation_box_max_nodes": args.orientation_box_max_nodes,
             "orientation_box_max_depth": args.orientation_box_max_depth,
+            "orientation_row_sweep_cuts": args.orientation_row_sweep_cuts,
+            "orientation_row_sweep_edge_pair_cuts": args.orientation_row_sweep_edge_pair_cuts,
+            "orientation_row_sweep_max_cuts_per_model": args.orientation_row_sweep_max_cuts_per_model,
             "orientation_side_zigzag_cuts": args.orientation_side_zigzag_cuts,
             "orientation_side_zigzag_x_pad": args.orientation_side_zigzag_x_pad,
             "orientation_side_zigzag_y_pad": args.orientation_side_zigzag_y_pad,
@@ -3320,6 +3610,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "lazy_corner_sat_cuts": lazy_corner_sat_cuts,
             "lazy_orientation_cell_cuts": lazy_orientation_cell_cuts,
             "lazy_orientation_box_cuts": lazy_orientation_box_cuts,
+            "lazy_orientation_row_sweep_cuts": lazy_orientation_row_sweep_cuts,
             "lazy_orientation_side_zigzag_cuts": lazy_orientation_side_zigzag_cuts,
             "lazy_geometric_cuts": lazy_geometric_cuts,
             "lazy_cuts": lazy_atlas_cuts + lazy_rotated_box_cuts + lazy_geometric_cuts,
@@ -3760,6 +4051,15 @@ def main() -> None:
         ),
     )
     parser.add_argument(
+        "--orientation-family-position-branch-weight",
+        type=float,
+        default=0.0,
+        help=(
+            "position interval weight for broadened orientation family checks; "
+            "nonpositive reuses --orientation-cell-position-branch-weight"
+        ),
+    )
+    parser.add_argument(
         "--orientation-container",
         help=(
             "optional containing rectangle A,B for orientation checks; selected "
@@ -3805,6 +4105,31 @@ def main() -> None:
         help="branch depth limit for each broadened orientation box check",
     )
     parser.add_argument(
+        "--orientation-row-sweep-cuts",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "after an exact orientation-cell cut, try broadening one selected "
+            "cell to its whole horizontal grid row and add a cardinality cut "
+            "if that row-sweep family is infeasible"
+        ),
+    )
+    parser.add_argument(
+        "--orientation-row-sweep-max-cuts-per-model",
+        type=int,
+        default=1,
+        help="maximum row-sweep family cuts to add from one exact orientation-infeasible model",
+    )
+    parser.add_argument(
+        "--orientation-row-sweep-edge-pair-cuts",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "when row-sweep cuts are enabled, first try broadening both selected "
+            "edge-row cells together before trying single-row sweep families"
+        ),
+    )
+    parser.add_argument(
         "--orientation-side-zigzag-cuts",
         action=argparse.BooleanOptionalAction,
         default=False,
@@ -3845,6 +4170,14 @@ def main() -> None:
         help="negative distance-squared margin tolerated by the diagnostic center search",
     )
     parser.add_argument("--report-violations", type=int, default=20)
+    parser.add_argument(
+        "--progress-interval",
+        type=float,
+        default=15.0,
+        help=(
+            "seconds between progress reports on stderr; set to 0 to disable"
+        ),
+    )
     parser.add_argument("--out", type=Path)
     parser.add_argument(
         "--proof-dir",
@@ -3919,10 +4252,14 @@ def main() -> None:
         raise SystemExit("--ordered-chain-batch-max-clauses must be positive")
     if args.rotated_box_direction_max < 0:
         raise SystemExit("--rotated-box-direction-max must be nonnegative")
+    if args.orientation_row_sweep_max_cuts_per_model <= 0:
+        raise SystemExit("--orientation-row-sweep-max-cuts-per-model must be positive")
     if args.orientation_side_zigzag_x_pad < 0:
         raise SystemExit("--orientation-side-zigzag-x-pad must be nonnegative")
     if args.orientation_side_zigzag_y_pad < 0:
         raise SystemExit("--orientation-side-zigzag-y-pad must be nonnegative")
+    if args.progress_interval < 0:
+        raise SystemExit("--progress-interval must be nonnegative")
     if (args.pysat_proof or args.cadical_proof) and args.proof_dir is None:
         raise SystemExit("--pysat-proof and --cadical-proof require --proof-dir")
 
@@ -3934,6 +4271,7 @@ def main() -> None:
         "area={area_cuts}, squeeze={squeeze_cuts}, chain={chain_cuts}, "
         "interval={interval_cuts}, corner={corner_cuts}, "
         "orientation={orientation_cuts}, orientation_box={orientation_box_cuts}, "
+        "orientation_row={orientation_row_cuts}, "
         "orientation_side={orientation_side_cuts}), "
         "elapsed={elapsed:.3f}s".format(
             status=result["status"],
@@ -3952,6 +4290,7 @@ def main() -> None:
             corner_cuts=result.get("lazy_corner_sat_cuts", 0),
             orientation_cuts=result.get("lazy_orientation_cell_cuts", 0),
             orientation_box_cuts=result.get("lazy_orientation_box_cuts", 0),
+            orientation_row_cuts=result.get("lazy_orientation_row_sweep_cuts", 0),
             orientation_side_cuts=result.get("lazy_orientation_side_zigzag_cuts", 0),
             elapsed=float(result["elapsed_seconds"]),
         )

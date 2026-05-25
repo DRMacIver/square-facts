@@ -1,0 +1,104 @@
+\chapter{The \texorpdfstring{\(\Nmax=4\)}{Nmax=4} Region}
+\label{ch:four-square-region}
+
+\section{First sources of four-square exactness}
+
+There are two qualitatively different ways that \(\Nmax(a,b)=4\) first
+appears.  In strips with one side \(<1\), four centers are governed by the same
+ordered-chain and sheared-grid thresholds that control the smaller values.  In
+rectangles with both sides at least \(1\), the four corner centers give an
+immediate lower bound of \(4\), and the global center bound proves exactness
+near the unit square.
+
+\section{Exact four-square bands}
+
+Let
+\[
+  \tau=\frac{\sqrt2-1}{2},\qquad
+  d(w)=\sqrt{1-w^2},\qquad
+  \lambda(w)=\sqrt2-w.
+\]
+
+\begin{proposition}[Four-square exact bands]\label{prop:four-square-exact-bands}
+Let \(0\leq w\leq h\).  In each of the following cases,
+\[
+  \Nmax(w,h)=4.
+\]
+\begin{enumerate}
+\item \(w\leq\tau\) and \(3\leq\sqrt{w^2+h^2}<4\).
+\item \(0\leq w<1\) and \(3\leq h<4d(w)\).
+\item \(\sqrt2-1\leq w\leq1/\sqrt2\) and
+  \(3\lambda(w)\leq h<d(w)+3\lambda(w)\).
+\item \(1/\sqrt2\leq w<1\) and
+  \(1/w+d(w)\leq h<2/w\).
+\item \(w\geq1\) and \((w+1)(h+1)<5\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The first four cases are respectively
+Theorem~\ref{thm:exact-very-narrow-strip},
+Corollary~\ref{cor:exact-axis-chain-band},
+Corollary~\ref{cor:exact-alternating-chain-band}, and
+Corollary~\ref{cor:exact-wide-sheared-strip-bands}.
+
+For the last case, place axis-parallel unit squares at the four corner centers
+\[
+  (0,0),\quad (w,0),\quad (0,h),\quad (w,h).
+\]
+Because \(w,h\geq1\), these four squares have disjoint interiors.  The
+center-bound theorem gives
+\[
+  \Nmax(w,h)\leq (w+1)(h+1)<5.
+\]
+Since \(\Nmax(w,h)\) is an integer and is at least \(4\), it is exactly \(4\).
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.43\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.02, every node/.style={font=\scriptsize}]
+  \def\a{1.42}
+  \def\h{1.0}
+  \def\g{0.72}
+  \fill[black!3] (0,0) rectangle (\a,\h);
+  \draw[black!65, thick] (0,0) rectangle (\a,\h);
+  \foreach \x/\y in {0/0,\g/0,{0.42}/\h,\a/\h} {
+    \draw[blue!65!black, rotate around={38:(\x,\y)}] ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
+    \fill[blue!70!black] (\x,\y) circle (1.6pt);
+  }
+  \draw[blue!70!black, thick] (0,0) -- (\g,0) -- (\a,\h) -- (0.42,\h) -- cycle;
+  \node[align=center] at (0.72,-0.31) {four-square\\sheared grid};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.08, every node/.style={font=\scriptsize}]
+  \def\a{1.18}
+  \def\b{1.18}
+  \fill[black!3] (0,0) rectangle (\a,\b);
+  \draw[black!65, thick] (0,0) rectangle (\a,\b);
+  \foreach \x/\y in {0/0,\a/0,0/\b,\a/\b} {
+    \fill[green!12] ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
+    \draw[green!55!black] ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
+    \fill[green!55!black] (\x,\y) circle (1.6pt);
+  }
+  \node[align=center] at ({\a/2},{\b+0.33}) {corner construction};
+  \node[align=center] at ({\a/2},-0.33) {center bound excludes a fifth\\when \((a+1)(b+1)<5\)};
+\end{tikzpicture}
+\end{minipage}
+\caption{Two mechanisms for exact four-square values.  Strip values are built
+from sheared rows, while the near-square \(w,h\geq1\) region uses the four
+corners plus the global center bound.}
+\label{fig:four-square-patterns}
+\end{figure}
+
+\section{Atlas view}
+
+The generated atlas map highlights the current \(0.01\)-grid cells where the
+stored bounds prove \(\Nmax=4\).  If any orange cells are present, those are
+unresolved grid rectangles whose stored interval still contains \(4\); the
+caption gives the count.
+
+\input{build/figures/exact_nmax_4_region.tex}

@@ -1,4 +1,4 @@
-\chapter{Rotated Lattice Lower Bounds}
+\chapter{Construction Families}
 \label{ch:lattice-construction}
 
 \section{A basic lattice lemma}
@@ -20,6 +20,56 @@ touch side-to-side and have disjoint interiors.  Hence
 \[
   \Nmax(a,b)\ge \floor{\sqrt{a^2+b^2}}+1.
 \]
+The checked Lean version records the finite construction directly: if
+\(n\leq d=\sqrt{a^2+b^2}\), then the \(n+1\) centers
+\[
+  0,u,2u,\ldots,nu
+\]
+lie in the center rectangle and the corresponding open unit-square interiors
+are pairwise disjoint.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\scriptsize}]
+  \def\a{3.2}
+  \def\b{2.1}
+  \fill[black!3] (0,0) rectangle (\a,\b);
+  \draw[black!65, thick] (0,0) rectangle (\a,\b);
+  \draw[step=1, black!12, very thin] (0,0) grid (4,3);
+  \foreach \x in {0,1,2,3} {
+    \foreach \y in {0,1,2} {
+      \fill[blue!70!black] (\x,\y) circle (1.5pt);
+      \draw[blue!50!black] ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
+    }
+  }
+  \node at ({\a/2},-0.48) {integer grid centers};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\scriptsize}]
+  \def\a{3.2}
+  \def\b{2.1}
+  \fill[black!3] (0,0) rectangle (\a,\b);
+  \draw[black!65, thick] (0,0) rectangle (\a,\b);
+  \draw[blue!65!black, thick] (0,0) -- (\a,\b);
+  \foreach \t in {0,1,2,3} {
+    \pgfmathsetmacro{\x}{0.835*\t}
+    \pgfmathsetmacro{\y}{0.548*\t}
+    \draw[blue!55!black, rotate around={33:(\x,\y)}]
+      ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
+    \fill[blue!70!black] (\x,\y) circle (1.5pt);
+  }
+  \node at ({\a/2},-0.48) {unit steps along a diagonal};
+\end{tikzpicture}
+\end{minipage}
+\caption{The two baseline constructions.  Left: axis-parallel unit squares
+centered at integer grid points.  Right: a one-dimensional rotated lattice
+chain, with one square side parallel to the rectangle diagonal.}
+\label{fig:basic-axis-diagonal-constructions}
+\end{figure}
 
 For three squares there is a second small construction that is useful in
 rectangles which are moderately narrow but not extremely narrow.  Let
@@ -65,6 +115,53 @@ disjoint interiors, so
   \quad\Longrightarrow\quad
   \Nmax(r,h)\geq3.
 \]
+The checked Lean version verifies this explicit three-center configuration
+directly, with the nonnegative-width hypothesis \(r\geq0\) made explicit.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.18, every node/.style={font=\scriptsize}]
+  \def\s{0.97}
+  \def\h{1.30}
+  \fill[black!3] (0,0) rectangle (\s,\h);
+  \draw[black!65, thick] (0,0) rectangle (\s,\h);
+  \coordinate (A) at (0.05,0);
+  \coordinate (B) at (0.964,0.743);
+  \coordinate (C) at (0.011,1.293);
+  \draw[cyan!60!black, rotate around={60:(0.05,0)}] (-0.45,-0.5) rectangle (0.55,0.5);
+  \draw[cyan!60!black, rotate around={60:(0.964,0.743)}] (0.464,0.243) rectangle (1.464,1.243);
+  \draw[cyan!60!black, rotate around={60:(0.011,1.293)}] (-0.489,0.793) rectangle (0.511,1.793);
+  \foreach \p in {A,B,C} {
+    \fill[cyan!70!black] (\p) circle (1.6pt);
+  }
+  \draw[cyan!45!black, densely dashed, thin] (A) -- (B) -- (C);
+  \node[align=center] at ({\s/2},-0.95) {sheared three-center\\construction};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.08, every node/.style={font=\scriptsize}]
+  \def\r{0.72}
+  \def\h{1.60}
+  \fill[black!3] (0,0) rectangle (\r,\h);
+  \draw[black!65, thick] (0,0) rectangle (\r,\h);
+  \foreach \x/\y in {0/0.80,\r/0,\r/\h} {
+    \draw[blue!60!black, rotate around={45:(\x,\y)}]
+      ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
+    \fill[blue!70!black] (\x,\y) circle (1.6pt);
+  }
+  \draw[blue!45!black, densely dashed, thin] (0,0.80) -- (\r,0) -- (\r,\h) -- cycle;
+  \node[align=center] at ({\r/2},-1.00) {side-midpoint\\three-center pattern};
+\end{tikzpicture}
+\end{minipage}
+\caption{The two small three-square constructions used before the systematic
+families begin.  In both panels, all squares share the same side axes; the
+displayed center differences are separated by at least one unit in one of those
+axes.}
+\label{fig:three-square-seed-constructions}
+\end{figure}
 
 The same idea gives a longer alternating two-column chain.  The version below
 is deliberately not optimized over the orientation: the fixed \(45^\circ\)
@@ -126,7 +223,42 @@ and in the second case the same estimate holds for the projection onto \(v\):
 \]
 Thus every pair of centers is separated by at least one unit on one of the
 common square axes.  Their open unit-square interiors are therefore disjoint.
+The checked Lean version verifies this finite construction directly, writing
+\(1/\sqrt2\) as \(\sqrt2/2\).
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.04, every node/.style={font=\scriptsize}]
+  \def\w{0.58}
+  \def\t{0.84}
+  \def\h{4.2}
+  \fill[black!3] (0,0) rectangle (\w,\h);
+  \draw[black!65, thick] (0,0) rectangle (\w,\h);
+  \foreach \k in {0,1,2,3,4,5} {
+    \pgfmathtruncatemacro{\odd}{mod(\k,2)}
+    \ifnum\odd=0
+      \pgfmathsetmacro{\x}{0}
+    \else
+      \pgfmathsetmacro{\x}{\w}
+    \fi
+    \pgfmathsetmacro{\y}{\k*\t}
+    \draw[cyan!60!black, rotate around={45:(\x,\y)}]
+      ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
+    \fill[cyan!70!black] (\x,\y) circle (1.6pt);
+  }
+  \draw[cyan!70!black, thick]
+    (0,0) -- (\w,\t) -- (0,{2*\t}) -- (\w,{3*\t}) -- (0,{4*\t}) -- (\w,{5*\t});
+  \draw[<->] ({\w+0.18},0) -- ({\w+0.18},\t)
+    node[midway, right] {\(\tau(w)\)};
+  \node[align=center] at ({\w/2},-0.34) {alternating \(45^\circ\) chain};
+\end{tikzpicture}
+\caption{The alternating chain in Proposition~\ref{prop:alternating-45-chain}.
+Adjacent centers switch sides of the strip.  Odd gaps are separated by the
+horizontal step plus one vertical increment; even gaps use two or more vertical
+increments.}
+\label{fig:alternating-45-chain-construction}
+\end{figure}
 
 \begin{corollary}[Exact alternating-chain bands]
 \label{cor:exact-alternating-chain-band}
@@ -302,6 +434,55 @@ interiors.  The number of such squares is
 \]
 which proves the claimed lower bound.
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72, every node/.style={font=\scriptsize}]
+  \draw[step=1, black!15, very thin] (0,0) grid (6,5);
+  \draw[black!65, thick] (0,0) rectangle (6,5);
+  \foreach \x in {0,...,6} {
+    \foreach \y in {0,...,5} {
+      \pgfmathtruncatemacro{\parity}{mod(\x+\y,2)}
+      \ifnum\parity=0
+        \fill[blue!70!black] (\x,\y) circle (2.1pt);
+      \else
+        \fill[black!30] (\x,\y) circle (1.2pt);
+      \fi
+    }
+  }
+  \draw[->, blue!70!black, thick] (1,1) -- (2,2) node[midway, above left] {\((1,1)\)};
+  \draw[->, blue!70!black, thick] (1,1) -- (0,2) node[midway, above right] {\((-1,1)\)};
+  \node[align=center] at (3,-0.65) {\(D=2\): checkerboard coset};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72, every node/.style={font=\scriptsize}]
+  \draw[step=1, black!15, very thin] (0,0) grid (7,5);
+  \draw[black!65, thick] (0,0) rectangle (7,5);
+  \foreach \x in {0,...,7} {
+    \foreach \y in {0,...,5} {
+      \pgfmathtruncatemacro{\class}{mod(2*\x+\y,5)}
+      \ifnum\class=0
+        \fill[green!55!black] (\x,\y) circle (2.1pt);
+      \else
+        \fill[black!30] (\x,\y) circle (1.2pt);
+      \fi
+    }
+  }
+  \draw[->, green!55!black, thick] (1,3) -- (3,4) node[midway, above] {\((2,1)\)};
+  \draw[->, green!55!black, thick] (1,3) -- (0,5) node[midway, left] {\((-1,2)\)};
+  \node[align=center] at (3.5,-0.65) {\(D=5\): one sampled coset};
+\end{tikzpicture}
+\end{minipage}
+\caption{The integer-vector construction chooses one coset of
+\(L_w=\mathbb Z(p,q)+\mathbb Z(-q,p)\) inside a sampled integer grid.  After
+scaling by \(1/\sqrt D\), the highlighted points become centers in a translate
+of a rotated unit-square lattice.}
+\label{fig:integer-vector-cosets}
+\end{figure}
 
 \begin{corollary}[A family of explicit lower bounds]\label{cor:lattice-family}
 For every \(a,b>0\),
@@ -484,7 +665,43 @@ and
   =
   \frac{(q-1)(r-1)}{h}+\sqrt{(r-1)^2-h^2}.
 \]
+
+The checked Lean version proves the construction with shifted parameters:
+\(R+1\) rows and \(Q+1\) columns, width \(Q/s+R\sqrt{1-s^2}\), height
+\(Rs\), and cardinality \((R+1)(Q+1)\).
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.86, every node/.style={font=\scriptsize}]
+  \def\g{0.60}
+  \def\s{0.80}
+  \def\hinv{1.25}
+  \def\W{2.85}
+  \def\H{1.60}
+  \fill[black!3] (0,0) rectangle (\W,\H);
+  \draw[black!65, thick] (0,0) rectangle (\W,\H);
+  \foreach \k in {0,1,2} {
+    \foreach \m in {0,1,2} {
+      \pgfmathsetmacro{\x}{\k*\g+\m*\hinv}
+      \pgfmathsetmacro{\y}{\k*\s}
+      \draw[blue!55!black, rotate around={53:(\x,\y)}]
+        ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
+      \fill[blue!70!black] (\x,\y) circle (1.5pt);
+    }
+  }
+  \foreach \m in {0,1,2} {
+    \draw[blue!35, thick] ({\m*\hinv},0) -- ({2*\g+\m*\hinv},{2*\s});
+  }
+  \draw[->, blue!70!black, thick] (0,0) -- (\g,\s) node[midway, left] {\(u\)};
+  \draw[->, blue!70!black, thick] (0,0) -- (\hinv,0) node[midway, below] {\(H\)};
+  \node[align=center] at ({\W/2},-0.45) {a \(3\times3\) rectangular sheared grid};
+\end{tikzpicture}
+\caption{The rectangular sheared grid.  Each new row moves by the square-axis
+vector \(u=(\gamma,s)\), while each new column moves by the horizontal vector
+\(H=(1/s,0)\), whose projection on the other square axis has length \(1\).}
+\label{fig:rectangular-sheared-grid}
+\end{figure}
 
 \begin{proposition}[Layered square-axis rows]
 \label{prop:layered-square-axis-rows}
@@ -525,6 +742,9 @@ separated by at least one unit along one of the common side axes of the
 squares.  Therefore the corresponding open unit-square interiors are disjoint.
 All centres lie in \(\rect{W}{H}\), so the construction gives the claimed
 lower bound.
+The checked Lean version records this as a coordinate certificate with
+\(u=(c,s)\) and \(v=(-s,c)\): after an explicit bounding-box translation, the
+row/column separation calculation gives pairwise disjoint open unit squares.
 \end{proof}
 
 \begin{remark}
@@ -536,6 +756,34 @@ come from a single horizontal step; numerical witnesses often suggest more
 irregular row offsets that can later be mined into explicit instances of this
 proposition.
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\scriptsize}]
+  \def\c{0.89}
+  \def\s{0.45}
+  \def\vx{-0.45}
+  \def\vy{0.89}
+  \foreach \j/\alpha/\len in {0/-0.50/2,1/-1.00/3,2/-0.50/2} {
+    \foreach \k in {0,...,4} {
+      \ifnum\k<\len
+        \pgfmathsetmacro{\x}{(\alpha+\k)*\c+\j*\vx}
+        \pgfmathsetmacro{\y}{(\alpha+\k)*\s+\j*\vy}
+        \draw[green!55!black, rotate around={27:(\x,\y)}]
+          ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
+        \fill[green!60!black] (\x,\y) circle (1.5pt);
+      \fi
+    }
+  }
+  \draw[black!65, thick] (-1.35,-0.25) rectangle (1.35,2.35);
+  \node[align=center] at (0,-0.72) {layer lengths \(2,3,2\) in square-axis coordinates};
+\end{tikzpicture}
+\caption{Layered square-axis rows.  Centers in the same row are spaced by the
+\(u\)-axis; different rows are one unit apart in the \(v\)-axis.  The row
+offsets \(\alpha_j\) are free parameters chosen to shrink the enclosing
+axis-parallel rectangle.}
+\label{fig:layered-square-axis-rows}
+\end{figure}
 
 \begin{proposition}[Alternating-axis zigzag chains]
 \label{prop:alternating-axis-zigzag}
@@ -583,7 +831,48 @@ The definitions of \(A\) and \(B\) explain the construction: a rightward step
 \(v\)-projection \(1\).  The extra pairwise condition is needed because
 consecutive contacts alone do not automatically separate centers two or more
 steps apart.
+The checked Lean version uses closed-form coordinates for the finite chain,
+verifies the two step-projection identities, and proves disjointness from the
+displayed pairwise separation hypothesis.
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\scriptsize}]
+  \def\w{0.72}
+  \def\A{0.76}
+  \def\B{0.94}
+  \fill[black!3] (0,0) rectangle (\w,{2*\A+2*\B});
+  \draw[black!65, thick] (0,0) rectangle (\w,{2*\A+2*\B});
+  \draw[orange!70!black, rotate around={32:(0,0)}]
+    (-0.5,-0.5) rectangle (0.5,0.5);
+  \draw[orange!70!black, rotate around={32:(\w,\A)}]
+    ({\w-0.5},{\A-0.5}) rectangle ({\w+0.5},{\A+0.5});
+  \draw[orange!70!black, rotate around={32:(0,{\A+\B})}]
+    (-0.5,{\A+\B-0.5}) rectangle (0.5,{\A+\B+0.5});
+  \draw[orange!70!black, rotate around={32:(\w,{2*\A+\B})}]
+    ({\w-0.5},{2*\A+\B-0.5}) rectangle ({\w+0.5},{2*\A+\B+0.5});
+  \draw[orange!70!black, rotate around={32:(0,{2*\A+2*\B})}]
+    (-0.5,{2*\A+2*\B-0.5}) rectangle (0.5,{2*\A+2*\B+0.5});
+  \fill[orange!80!black] (0,0) circle (1.6pt);
+  \fill[orange!80!black] (\w,\A) circle (1.6pt);
+  \fill[orange!80!black] (0,{\A+\B}) circle (1.6pt);
+  \fill[orange!80!black] (\w,{2*\A+\B}) circle (1.6pt);
+  \fill[orange!80!black] (0,{2*\A+2*\B}) circle (1.6pt);
+  \draw[orange!85!black, thick]
+    (0,0) -- (\w,\A) -- (0,{\A+\B}) -- (\w,{2*\A+\B}) -- (0,{2*\A+2*\B});
+  \draw[->, orange!85!black, thick] (0,0) -- (\w,\A)
+    node[midway, right] {\((w,A)\)};
+  \draw[->, orange!85!black, thick] (\w,\A) -- (0,{\A+\B})
+    node[midway, left] {\((-w,B)\)};
+  \node[align=center] at ({\w/2},-0.42) {alternating-axis zigzag};
+\end{tikzpicture}
+\caption{An alternating-axis zigzag.  Rightward steps have \(u\)-projection
+\(1\); leftward steps have \(v\)-projection \(1\).  The separate pairwise check
+in Proposition~\ref{prop:alternating-axis-zigzag} rules out longer-range
+collisions.}
+\label{fig:alternating-axis-zigzag}
+\end{figure}
 
 The first atlas implementation of Proposition~\ref{prop:alternating-axis-zigzag}
 used only Pythagorean triples, so that \(r\) was an integer and all coordinates
@@ -621,6 +910,8 @@ The seven centres are \((\alpha_j+k)u+jv\), where \(0\leq j<3\) and
 \(4/\sqrt5\) and \(\sqrt5\), and
 Proposition~\ref{prop:layered-square-axis-rows} supplies the disjoint unit
 squares.
+The checked Lean version verifies this finite certificate directly, including
+the translated bounding boxes for both side orders.
 \end{proof}
 
 \begin{corollary}[Small \(45^\circ\) layered squares]
@@ -650,6 +941,8 @@ For each listed row profile \(q_0,\ldots,q_{r-1}\), center the row in its
 list of projected coordinates gives the displayed square side length in each
 case; Proposition~\ref{prop:layered-square-axis-rows} gives the disjoint unit
 squares.
+The checked Lean version verifies each of the four finite coordinate lists and
+the corresponding translated square bounding box.
 \end{proof}
 
 \begin{corollary}[Rational-offset layered rows]
@@ -734,10 +1027,72 @@ In particular, the following low-threshold examples hold:
 The general statement is exactly
 Proposition~\ref{prop:layered-square-axis-rows} with these row lengths,
 offsets, and square-axis directions.  The number of centers is
-\((r-2)m+e_0+e_1\).  The displayed examples are obtained by substituting the
-listed values of \(p,q,m,e_0,e_1,r\) and directly evaluating the endpoint
-coordinates \((\alpha_j+k)u+jv\).
+\((r-2)m+e_0+e_1\).  Every displayed example except the final
+\((2,4,5,4,2)\) row is obtained by substituting the listed values of
+\(p,q,m,e_0,e_1,r\) and directly evaluating the endpoint coordinates
+\((\alpha_j+k)u+jv\).  The final row is an additional direct finite
+certificate from Proposition~\ref{prop:layered-square-axis-rows}, with the
+listed row lengths, offsets, and direction.
+The checked Lean version verifies all displayed finite examples directly,
+including their translated bounding boxes and cardinalities.  It also packages
+the general rational-offset profile, including the optional integer shear, with
+an explicit bounding-box containment hypothesis.  For the unsheared profile,
+Lean now also checks the translated endpoint-coordinate formulas, the
+width-side interval bound, and the corresponding height and rectangle
+containment bounds under the endpoint-controlled hypotheses
+\[
+  pq(m-e_0)\leq p^2+q^2,\qquad pq(m-e_1)\leq p^2+q^2.
+\]
+It also packages those endpoint-controlled unsheared bounds as a full
+construction theorem with the displayed width and the endpoint-height
+numerator in place of a separate bounding-box hypothesis.
+The remaining unformalized part of this corollary is the unconditional/general
+endpoint-coordinate span calculation that turns the profile into displayed
+\(W,H\) values.
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.66, every node/.style={font=\scriptsize}]
+  \foreach \j/\len in {0/1,1/3,2/2} {
+    \pgfmathsetmacro{\left}{-(\len-1)/2}
+    \foreach \k in {0,...,4} {
+      \ifnum\k<\len
+        \pgfmathsetmacro{\x}{\left+\k}
+        \pgfmathsetmacro{\y}{\j}
+        \draw[blue!55!black] ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
+        \fill[blue!70!black] (\x,\y) circle (2pt);
+      \fi
+    }
+  }
+  \draw[black!65, thick] (-1.6,-0.6) rectangle (1.6,2.6);
+  \node[align=center] at (0,-1.05) {centered \(45^\circ\) profile\\\((1,3,2)\)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.66, every node/.style={font=\scriptsize}]
+  \foreach \j/\alpha/\len in {0/0/2,1/-0.67/3,2/-0.33/2} {
+    \foreach \k in {0,...,4} {
+      \ifnum\k<\len
+        \pgfmathsetmacro{\x}{\alpha+\k}
+        \pgfmathsetmacro{\y}{\j}
+        \draw[green!55!black] ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
+        \fill[green!60!black] (\x,\y) circle (2pt);
+      \fi
+    }
+  }
+  \draw[black!65, thick] (-1.25,-0.6) rectangle (2.55,2.6);
+  \node[align=center] at (0.65,-1.05) {rational-offset profile\\\((0,-2/3,-1/3)\)};
+\end{tikzpicture}
+\end{minipage}
+\caption{Layer profiles in square-axis coordinates.  Centered \(45^\circ\)
+profiles are symmetric, while the rational-offset family shifts the end-capped
+rows by exact fractions before rotating back to the ordinary \(x,y\) axes.}
+\label{fig:rational-offset-layered-profiles}
+\end{figure}
 
 \begin{corollary}[Four-square sheared grid]
 \label{prop:four-square-sheared-grid}
@@ -751,6 +1106,8 @@ two sides.
 
 \begin{proof}
 Apply Proposition~\ref{prop:rectangular-sheared-grid} with \(r=q=2\).
+The checked Lean version specializes the rectangular sheared-grid construction
+to the \(2\times2\) case and verifies containment in the enlarged rectangle.
 \end{proof}
 
 \begin{corollary}[Exact four-square sheared threshold]
@@ -786,6 +1143,15 @@ Lemma~\ref{lem:center-distance} gives
 because the horizontal distance between \(P_2\) and \(P_3\) is at most \(w\).
 Therefore the total vertical span is at least \(1/w+d\), proving the upper
 bound.
+The checked Lean version proves this ordered-center upper reduction
+conditionally on the quoted center-area input used in
+Theorem~\ref{thm:wide-three-square-sheared-threshold}; it derives the
+first-three vertical-span bound by translating the three centers to their own
+span rectangle, then combines it with the center-distance last-gap estimate.
+Lean now also checks the height-ordering case split for four arbitrary named
+centers and the finite-cardinality wrapper giving at most three centers under
+the same threshold, with the normalized central-square compact branch exposed as
+the remaining geometric input.
 
 The exact three-square band follows from the upper bound above and the
 three-square lower construction in
@@ -861,7 +1227,46 @@ If \(m<0\), then
 so the projection onto \(v\) has absolute value at least \(1\).  Thus every
 pair of centres is separated by at least one unit on one of the common side
 axes, and the corresponding open unit-square interiors are disjoint.
+
+The checked Lean version represents the centres by the finite index type
+\(\operatorname{Fin}(r+1)\sqcup\operatorname{Fin}(r)\), and verifies the
+rectangle containment, the common-orientation disjointness, and the cardinality
+\(2r+1\).
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.78, every node/.style={font=\scriptsize}]
+  \def\w{0.72}
+  \def\s{0.69}
+  \def\step{1.39}
+  \def\h{4.17}
+  \fill[black!3] (0,0) rectangle (\w,\h);
+  \draw[black!65, thick] (0,0) rectangle (\w,\h);
+  \foreach \k in {0,1,2,3} {
+    \pgfmathsetmacro{\y}{\k*\step}
+    \draw[purple!60!black, rotate around={44:(0,\y)}]
+      (-0.5,{\y-0.5}) rectangle (0.5,{\y+0.5});
+    \fill[purple!70!black] (0,\y) circle (1.6pt);
+  }
+  \foreach \k in {0,1,2} {
+    \pgfmathsetmacro{\y}{\s+\k*\step}
+    \draw[purple!60!black, rotate around={44:(\w,\y)}]
+      ({\w-0.5},{\y-0.5}) rectangle ({\w+0.5},{\y+0.5});
+    \fill[purple!70!black] (\w,\y) circle (1.6pt);
+  }
+  \draw[purple!75!black, thick]
+    (0,0) -- (\w,\s) -- (0,\step) -- (\w,{\s+\step}) --
+    (0,{2*\step}) -- (\w,{\s+2*\step}) -- (0,{3*\step});
+  \draw[<->] ({\w+0.16},0) -- ({\w+0.16},\step)
+    node[midway, right] {\(1/w\)};
+  \node[align=center] at ({\w/2},-0.45) {two columns with \(r+1\) left centers and \(r\) right centers};
+\end{tikzpicture}
+\caption{The two-column odd chain.  Same-column centers are separated by
+projection onto \(v\); cross-column centers are separated by either their
+matching \(u\)-projection or a whole \(v\)-axis step.}
+\label{fig:two-column-odd-chain}
+\end{figure}
 
 \begin{corollary}[Exact wide sheared strip bands]
 \label{cor:exact-wide-sheared-strip-bands}
@@ -898,6 +1303,10 @@ so Theorem~\ref{thm:wide-three-square-sheared-threshold} gives
 \[
   g_i+g_{i+1}\geq \frac1w.
 \]
+The checked Lean version now records both of these ordered-gap estimates: the
+single-gap lower bound follows from center-distance, and the consecutive-triple
+bound is conditional on the quoted center-area input used in
+Theorem~\ref{thm:wide-three-square-sheared-threshold}.
 Write \(c=1/w-2d\).  Because \(w\geq1/\sqrt2\), we have \(c\geq0\).  Setting
 \(u_i=g_i-d\), the inequalities above say \(u_i\geq0\) and
 \[
@@ -911,6 +1320,16 @@ shows that, with \(m-1\) gaps,
 \[
   \sum_i g_i\geq (m-1)d+\left\lfloor\frac{m-1}{2}\right\rfloor c.
 \]
+Lean now also checks the paired-gap summation in the two parity cases, the
+threshold-form simplifications used below, and the resulting contradiction
+form when the total span is below the relevant threshold.  It also checks
+Nat-indexed odd and even ordered upper-bound reductions obtained by feeding the
+ordered gap estimates into those contradiction lemmas.  The checked Lean
+version now removes the ordered-height input in the general finite case: an
+embedded subfamily of \(2r+1\) or \(2r+2\) centers is sorted by height, then the
+corresponding ordered bridge is applied to give the finite-cardinality upper
+bounds \(2r\) and \(2r+1\).  The fixed five- and six-center named wrappers are
+retained as special cases.
 If \(m=2r+1\), this lower bound is \(r/w=\tau_m\).  If \(m=2r+2\), it is
 \(r/w+d=\tau_m\).  Hence \(h<\tau_m\) forbids \(m\) centers.
 
@@ -923,6 +1342,9 @@ Proposition~\ref{prop:two-column-odd-chain} gives \(2r+1\) centers at height
 Proposition~\ref{prop:rectangular-sheared-grid} with two rows, \(r+1\)
 columns, and \(s=w\), then interchange the two sides; this gives \(2r+2\)
 centers at height \(r/w+d=\tau_{2r+2}\).
+The checked Lean construction side includes the two-corner \(n=2\) case, this
+side-interchanged sheared grid for the even thresholds, and the two-column
+odd-chain construction for the odd thresholds.
 \end{proof}
 
 \section{A five-square corner-centre construction}
@@ -987,6 +1409,9 @@ The last two inequalities also handle the half-diagonal differences after
 division by \(2\).  Hence every pair of squares is separated on one of the
 common axes, so the five squares have disjoint interiors and their centres lie
 in \(\rect{a}{b}\).
+The checked Lean version verifies this finite five-centre certificate directly,
+including the common orientation, rectangle containment, pairwise disjointness,
+and cardinality.
 \end{proof}
 
 \begin{proposition}[Tiled corner-centre construction]
@@ -1054,7 +1479,75 @@ value at least
 \]
 Thus every pair of centers is separated by at least one unit on one of the
 common side axes.  The corresponding open unit-square interiors are disjoint.
+The checked Lean version verifies this finite vertex--cell family with the same
+parameters, including the common orientation, rectangle containment, pairwise
+disjointness in all three vertex--vertex, vertex--cell, and cell--cell cases,
+and the cardinality \((m+1)(n+1)+mn\).
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.96, every node/.style={font=\scriptsize}]
+  \def\a{2.25}
+  \def\b{1.70}
+  \fill[black!3] (0,0) rectangle (\a,\b);
+  \draw[black!65, thick] (0,0) rectangle (\a,\b);
+  \draw[red!55!black, rotate around={38:(0,0)}] (-0.5,-0.5) rectangle (0.5,0.5);
+  \draw[red!55!black, rotate around={38:(\a,0)}] ({\a-0.5},-0.5) rectangle ({\a+0.5},0.5);
+  \draw[red!55!black, rotate around={38:(0,\b)}] (-0.5,{\b-0.5}) rectangle (0.5,{\b+0.5});
+  \draw[red!55!black, rotate around={38:(\a,\b)}] ({\a-0.5},{\b-0.5}) rectangle ({\a+0.5},{\b+0.5});
+  \draw[red!55!black, rotate around={38:(1.125,0.85)}] (0.625,0.35) rectangle (1.625,1.35);
+  \fill[red!70!black] (0,0) circle (1.6pt);
+  \fill[red!70!black] (\a,0) circle (1.6pt);
+  \fill[red!70!black] (0,\b) circle (1.6pt);
+  \fill[red!70!black] (\a,\b) circle (1.6pt);
+  \fill[red!70!black] (1.125,0.85) circle (1.6pt);
+  \draw[red!45!black, dashed] (0,0) -- (\a,\b);
+  \draw[red!45!black, dashed] (0,\b) -- (\a,0);
+  \node[align=center] at ({\a/2},-0.43) {four corners plus center};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.60, every node/.style={font=\scriptsize}]
+  \def\A{1.65}
+  \def\B{1.28}
+  \def\W{3.30}
+  \def\H{2.56}
+  \fill[black!3] (0,0) rectangle (\W,\H);
+  \draw[black!65, thick] (0,0) rectangle (\W,\H);
+  \draw[black!25, thin] (\A,0) -- (\A,\H);
+  \draw[black!25, thin] (0,\B) -- (\W,\B);
+  \draw[red!55!black, rotate around={38:(0,0)}] (-0.5,-0.5) rectangle (0.5,0.5);
+  \draw[red!55!black, rotate around={38:(\A,0)}] ({\A-0.5},-0.5) rectangle ({\A+0.5},0.5);
+  \draw[red!55!black, rotate around={38:(\W,0)}] ({\W-0.5},-0.5) rectangle ({\W+0.5},0.5);
+  \draw[red!55!black, rotate around={38:(0,\B)}] (-0.5,{\B-0.5}) rectangle (0.5,{\B+0.5});
+  \draw[red!55!black, rotate around={38:(\A,\B)}] ({\A-0.5},{\B-0.5}) rectangle ({\A+0.5},{\B+0.5});
+  \draw[red!55!black, rotate around={38:(\W,\B)}] ({\W-0.5},{\B-0.5}) rectangle ({\W+0.5},{\B+0.5});
+  \draw[red!55!black, rotate around={38:(0,\H)}] (-0.5,{\H-0.5}) rectangle (0.5,{\H+0.5});
+  \draw[red!55!black, rotate around={38:(\A,\H)}] ({\A-0.5},{\H-0.5}) rectangle ({\A+0.5},{\H+0.5});
+  \draw[red!55!black, rotate around={38:(\W,\H)}] ({\W-0.5},{\H-0.5}) rectangle ({\W+0.5},{\H+0.5});
+  \draw[red!55!black, rotate around={38:(0.825,0.64)}] (0.325,0.14) rectangle (1.325,1.14);
+  \draw[red!55!black, rotate around={38:(2.475,0.64)}] (1.975,0.14) rectangle (2.975,1.14);
+  \draw[red!55!black, rotate around={38:(0.825,1.92)}] (0.325,1.42) rectangle (1.325,2.42);
+  \draw[red!55!black, rotate around={38:(2.475,1.92)}] (1.975,1.42) rectangle (2.975,2.42);
+  \foreach \x/\y in {0/0,1.65/0,3.30/0,0/1.28,1.65/1.28,3.30/1.28,0/2.56,1.65/2.56,3.30/2.56} {
+    \fill[red!70!black] (\x,\y) circle (1.8pt);
+  }
+  \foreach \x/\y in {0.825/0.64,2.475/0.64,0.825/1.92,2.475/1.92} {
+    \fill[orange!85!black] (\x,\y) circle (1.8pt);
+  }
+  \node[align=center] at ({\W/2},-0.55) {\(2\times2\) tiled corner-centre pattern};
+\end{tikzpicture}
+\end{minipage}
+\caption{The corner-centre construction and its tiled version.  In each
+cell, the center square is separated from each corner square by a half-diagonal
+projection; the same projection estimates also separate centers in adjacent
+cells.}
+\label{fig:corner-center-tiled-constructions}
+\end{figure}
 
 \begin{corollary}[Six-square sheared grid]
 \label{prop:six-square-sheared-grid}
@@ -1071,6 +1564,8 @@ The same conclusion holds with the two sides interchanged.
 
 \begin{proof}
 Apply Proposition~\ref{prop:rectangular-sheared-grid} with \(r=3\) and \(q=2\).
+The checked Lean version specializes the rectangular sheared-grid construction
+with \(s=h/2\) and verifies the displayed width formula.
 \end{proof}
 
 \section{A sharper sampled-lattice variant}
@@ -1117,6 +1612,36 @@ The first statement follows from the same construction as in
 Theorem~\ref{thm:lattice-lower-bound}, but choosing a coset of largest actual
 intersection with \(G\).  The second statement is the pigeonhole principle.
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.68, every node/.style={font=\scriptsize}]
+  \draw[step=1, black!15, very thin] (0,0) grid (8,5);
+  \draw[black!65, thick] (0,0) rectangle (8,5);
+  \foreach \x in {0,...,8} {
+    \foreach \y in {0,...,5} {
+      \pgfmathtruncatemacro{\class}{mod(2*\x+\y,5)}
+      \ifnum\class=0
+        \fill[green!60!black] (\x,\y) circle (2.4pt);
+      \else
+        \ifnum\class=3
+          \fill[blue!60!black] (\x,\y) circle (1.8pt);
+        \else
+          \fill[black!28] (\x,\y) circle (1.0pt);
+        \fi
+      \fi
+    }
+  }
+  \draw[->, green!45!black, thick] (6.25,5.35) -- (5,5);
+  \node[green!45!black, align=center] at (6.75,5.62) {largest observed\\coset};
+  \node[blue!55!black, align=center] at (2.0,-0.70) {a different coset can be smaller\\inside the same finite window};
+\end{tikzpicture}
+\caption{The exact sampled-coset variant counts the largest actual coset
+intersection in the finite grid \(G\), rather than using only the average
+coset size.  The highlighted coset becomes a translated rotated square lattice
+after scaling by \(1/\sqrt D\).}
+\label{fig:exact-sampled-coset-count}
+\end{figure}
 
 \begin{remark}[Primitive versus nonprimitive vectors]
 The direction of the squares depends only on the normalized vector

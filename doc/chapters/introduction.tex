@@ -1,298 +1,46 @@
 \chapter{Introduction}
 
-\section{The center-constrained packing problem}
+This book studies how many interior-disjoint unit squares can be arranged when
+only their centers are required to lie in a prescribed rectangle.  The squares
+may be arbitrarily rotated, and different squares in the same packing may use
+different orientations.
 
-Throughout this document, a \emph{unit square} means a closed Euclidean square
-of side length \(1\), in an arbitrary orientation.  A family of unit squares is
-\emph{interior-disjoint} if no two of their interiors intersect.  Boundary
-contact is allowed.
+The early chapters set up the common language and reusable estimates.  The
+central object is the function \(\Nmax(a,b)\), the largest number of
+interior-disjoint unit squares whose centers lie in an \(a\times b\) rectangle.
+We also use the contained-packing function \(\Smax(a,b)\), because contained
+packings give useful lower bounds for \(\Nmax\) after adding boundary rows.
+The definitions and elementary comparison rules are collected in
+Chapter~\ref{ch:basic-framework}.
 
-For \(a,b\geq 0\), write
-\[
-  \rect{a}{b}=[0,a]\times[0,b]\subset \R^2
-\]
-for the closed axis-parallel center rectangle.  The squares themselves are not
-required to lie in \(\rect{a}{b}\); only their centers are constrained to lie
-there.
+The mathematical part of the book is now organized around the small exact
+values.  After the general framework, global upper bound, and constructive
+families, Chapter~\ref{ch:two-square-region} develops the three-center
+obstructions that prove \(\Nmax\leq2\), while
+Chapter~\ref{ch:three-square-region} develops the strip-counting arguments that
+control the next threshold.  Chapter~\ref{ch:four-square-region} then records
+the current exact four-square bands and the near-square corner construction.
 
-\begin{definition}[The extremal function]
-Let \(\Nmax(a,b)\) be the maximum cardinality of a finite interior-disjoint
-family of arbitrarily rotated unit squares whose centers lie in \(\rect{a}{b}\).
-\end{definition}
+The computational atlas is deliberately separated from the theorem chapters.
+Chapter~\ref{ch:computational-atlas} explains how the persistent grid atlases
+store lower and upper bounds, how one-off source updates enter the CSV files,
+and how the routine closure pass propagates only already-recorded information.
+Generated atlas heatmaps and witness galleries live there, while the preceding
+chapters state the reusable mathematical facts in ordinary theorem form.
 
-We will also use the contained-packing variant.
-
-\begin{definition}[Contained-square extremal function]
-Let \(\Smax(a,b)\) be the maximum cardinality of a finite interior-disjoint
-family of arbitrarily rotated unit squares that lie wholly inside
-\(\rect{a}{b}\).
-\end{definition}
-
-This is the more direct packing number for a rectangle.  It is tightly related
-to \(\Nmax\), because containing a unit square imposes a margin condition on
-its center.  Both functions are symmetric and monotone in the side lengths:
-\[
-  \Nmax(a,b)=\Nmax(b,a),\qquad
-  \Smax(a,b)=\Smax(b,a).
-\]
-Also \(\Smax(a,b)=0\) whenever at least one side length is \(<1\); in
-particular this holds when \(\max(a,b)<1\).  Unlike \(\Nmax\), the contained
-function is superadditive:
-\[
-  \Smax(a,b+c)\geq \Smax(a,b)+\Smax(a,c),
-\]
-and similarly in the first coordinate.
-
-The two functions obey the elementary comparison inequalities
-\[
-  \Smax(a,b)\leq \Nmax(a-1,b-1)
-\]
-when \(a,b\geq1\), since the center of a contained unit square is at least
-\(1/2\) from every edge.  Conversely,
-\[
-  \Smax(a,b)\geq \Nmax(a-\sqrt2,b-\sqrt2)
-\]
-when the right-hand side is interpreted only for nonnegative side lengths:
-a center at distance \(1/\sqrt2\) from each side leaves room for every possible
-orientation of a unit square.  Equivalently, after increasing both sides by
-\(\sqrt2\),
-\[
-  \Nmax(a,b)\leq \Smax(a+\sqrt2,b+\sqrt2).
-\]
-Trivially \(\Nmax(a,b)\geq\Smax(a,b)\).
-
-There is also a useful construction in the other direction.
-
-\begin{proposition}[Boundary-margin lower bound]\label{prop:boundary-margin}
-For \(a,b\geq1\),
-\[
-  \Nmax(a,b)\geq 2\floor{a}+2\floor{b}+\Smax(a-1,b-1).
-\]
-\end{proposition}
-
-\begin{proof}
-Put \(m=\floor{a}\) and \(n=\floor{b}\).  We first place
-\(2m+2n\) axis-parallel boundary squares.  Their centers are
-\[
-  (1,0),(2,0),\ldots,(m,0),
-\]
-on the bottom side,
-\[
-  (0,b),(1,b),\ldots,(m-1,b),
-\]
-on the top side,
-\[
-  (0,0),(0,1),\ldots,(0,n-1),
-\]
-on the left side, and
-\[
-  (a,1),(a,2),\ldots,(a,n),
-\]
-on the right side.  These four staggered rows contain \(m,m,n,n\) centers
-respectively, so the total is \(2m+2n\).
-
-The staggering at the corners is the point of the construction.  Two
-axis-parallel unit squares have disjoint interiors whenever their centers
-differ by at least \(1\) in at least one coordinate.  This is clear for centers
-on the same side, because consecutive centers are spaced by exactly \(1\).  It
-is also clear for opposite sides, since \(a,b\geq1\).  At adjacent sides the
-listed offsets guarantee the same conclusion: near the lower-left corner, for
-example, the centers \((0,0)\) and \((1,0)\) differ by \(1\) horizontally;
-near the upper-left corner, \((0,n-1)\) and \((0,b)\) differ by
-\[
-  b-(n-1)=1+(b-\floor b)\geq1,
-\]
-and the other two corners are identical after rotating the picture.
-
-Now take any contained packing counted by \(\Smax(a-1,b-1)\) and translate it
-into the inner rectangle
-\[
-  [1/2,a-1/2]\times[1/2,b-1/2].
-\]
-The interiors of the bottom boundary squares lie below the line \(y=1/2\),
-the top boundary squares lie above \(y=b-1/2\), and similarly for the left and
-right boundary squares.  Hence the boundary squares are interior-disjoint from
-the translated contained packing.  The union gives an admissible
-\(\Nmax(a,b)\) packing with
-\(2\floor{a}+2\floor{b}+\Smax(a-1,b-1)\) squares.
-\end{proof}
-
-\begin{proposition}[One-sided boundary lift]\label{prop:one-sided-boundary-lift}
-Let
-\[
-  \rho=\frac{1+\sqrt2}{2}.
-\]
-If \(b\geq\rho\), then
-\[
-  \Nmax(a,b)\geq \floor a+1+\Nmax(a,b-\rho).
-\]
-The same conclusion holds with the two coordinates interchanged.
-\end{proposition}
-
-\begin{proof}
-Place \(\floor a+1\) axis-parallel unit squares with centers
-\[
-  (0,0),(1,0),\ldots,(\floor a,0).
-\]
-These boundary squares have disjoint interiors, and their parts inside the
-rectangle lie at height at most \(1/2\).
-
-Now take any packing counted by \(\Nmax(a,b-\rho)\), and translate all its
-centers upward by \(\rho\).  Every unit square, regardless of rotation, lies
-inside the disk of radius \(\sqrt2/2\) around its center.  Therefore every
-translated square lies at height at least
-\[
-  \rho-\frac{\sqrt2}{2}=\frac12,
-\]
-so its interior is disjoint from the boundary row.  The translated centers lie
-in \(\rect{a}{b}\), and the translated packing remains internally
-interior-disjoint.  This gives the claimed lower bound.
-\end{proof}
-
-\begin{proposition}[Stacked boundary lift]\label{prop:stacked-boundary-lift}
-Let
-\[
-  \eta=\frac{\sqrt2-1}{2}.
-\]
-If \(r\) is a positive integer and \(b\geq r+\eta\), then
-\[
-  \Nmax(a,b)
-  \geq
-  r(\floor a+1)+\Nmax(a,b-r-\eta).
-\]
-The same conclusion holds with the two coordinates interchanged.
-\end{proposition}
-
-\begin{proof}
-Place \(r\) rows of axis-parallel unit squares with centers
-\[
-  (k,\ell),
-  \qquad
-  0\leq k\leq\floor a,\quad 0\leq\ell<r.
-\]
-These \(r(\floor a+1)\) boundary-row squares have disjoint interiors and lie
-at height at most \(r-1/2\).
-
-Now take any packing counted by \(\Nmax(a,b-r-\eta)\), and translate all its
-centers upward by \(r+\eta\).  Since every unit square lies inside its
-circumdisk of radius \(\sqrt2/2\), every translated square lies at height at
-least
-\[
-  r+\eta-\frac{\sqrt2}{2}=r-\frac12.
-\]
-Thus the translated packing is interior-disjoint from the boundary-row stack.
-The centers still lie in \(\rect{a}{b}\), giving the stated lower bound.
-\end{proof}
-
-\begin{proposition}[\(\sqrt2\)-separated sum]\label{prop:n-separated-sum}
-For all \(a,b,c\geq0\),
-\[
-  \Nmax(a+c+\sqrt2,b)\geq \Nmax(a,b)+\Nmax(c,b).
-\]
-The same conclusion holds with the two coordinates interchanged.
-\end{proposition}
-
-\begin{proof}
-Take packings counted by \(\Nmax(a,b)\) and \(\Nmax(c,b)\).  Translate the
-second packing horizontally by \(a+\sqrt2\).  The two center rectangles are
-then contained in
-\[
-  [0,a]\times[0,b],
-  \qquad
-  [a+\sqrt2,a+\sqrt2+c]\times[0,b].
-\]
-Every rotated unit square has horizontal half-width at most \(\sqrt2/2\),
-because it is contained in its circumdisk of radius \(\sqrt2/2\).  Thus every
-square from the left packing lies, horizontally, no farther right than
-\(a+\sqrt2/2\), while every square from the translated right packing lies no
-farther left than the same vertical line.  Their interiors are therefore
-disjoint from each other.  Internal disjointness inside the two original
-packings is unchanged by translation.
-\end{proof}
-
-\begin{figure}[htbp]
-\centering
-\begin{minipage}{0.58\textwidth}
-\centering
-\begin{tikzpicture}[scale=0.78, every node/.style={font=\scriptsize}]
-  \def\a{4.6}
-  \def\b{3.4}
-  \fill[green!10] (0.5,0.5) rectangle ({\a-0.5},{\b-0.5});
-  \draw[green!45!black, dashed, thick] (0.5,0.5) rectangle ({\a-0.5},{\b-0.5});
-  \foreach \x in {1,2,3,4} {
-    \fill[blue!9] ({\x-0.5},-0.5) rectangle ({\x+0.5},0.5);
-    \draw[blue!60!black] ({\x-0.5},-0.5) rectangle ({\x+0.5},0.5);
-    \fill[blue!60!black] (\x,0) circle (1.6pt);
-  }
-  \foreach \x in {0,1,2,3} {
-    \fill[blue!9] ({\x-0.5},{\b-0.5}) rectangle ({\x+0.5},{\b+0.5});
-    \draw[blue!60!black] ({\x-0.5},{\b-0.5}) rectangle ({\x+0.5},{\b+0.5});
-    \fill[blue!60!black] (\x,\b) circle (1.6pt);
-  }
-  \foreach \y in {0,1,2} {
-    \fill[red!9] (-0.5,{\y-0.5}) rectangle (0.5,{\y+0.5});
-    \draw[red!60!black] (-0.5,{\y-0.5}) rectangle (0.5,{\y+0.5});
-    \fill[red!60!black] (0,\y) circle (1.6pt);
-  }
-  \foreach \y in {1,2,3} {
-    \fill[red!9] ({\a-0.5},{\y-0.5}) rectangle ({\a+0.5},{\y+0.5});
-    \draw[red!60!black] ({\a-0.5},{\y-0.5}) rectangle ({\a+0.5},{\y+0.5});
-    \fill[red!60!black] (\a,\y) circle (1.6pt);
-  }
-  \draw[black, very thick] (0,0) rectangle (\a,\b);
-  \node[anchor=north west] at (0.5,{\b-0.55}) {\(\rect{a-1}{b-1}\) margin};
-  \node[anchor=south] at ({\a/2},\b) {\(\rect{a}{b}\)};
-\end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}{0.36\textwidth}
-\centering
-\begin{tikzpicture}[scale=1.05, every node/.style={font=\scriptsize}]
-  \fill[green!10] (0.5,0.5) rectangle (2.25,2.25);
-  \draw[green!45!black, dashed, thick] (0.5,0.5) rectangle (2.25,2.25);
-  \fill[blue!9] (0.5,-0.5) rectangle (1.5,0.5);
-  \draw[blue!60!black] (0.5,-0.5) rectangle (1.5,0.5);
-  \fill[red!9] (-0.5,-0.5) rectangle (0.5,0.5);
-  \draw[red!60!black] (-0.5,-0.5) rectangle (0.5,0.5);
-  \fill[blue!9] (-0.5,2.0) rectangle (0.5,3.0);
-  \draw[blue!60!black] (-0.5,2.0) rectangle (0.5,3.0);
-  \fill[red!9] (-0.5,0.5) rectangle (0.5,1.5);
-  \draw[red!60!black] (-0.5,0.5) rectangle (0.5,1.5);
-  \draw[black, very thick] (0,0) rectangle (2.25,2.5);
-  \fill[red!60!black] (0,0) circle (1.8pt) node[anchor=north east] {\((0,0)\)};
-  \fill[blue!60!black] (1,0) circle (1.8pt) node[anchor=north] {\((1,0)\)};
-  \fill[red!60!black] (0,1) circle (1.8pt) node[anchor=east] {\((0,n-1)\)};
-  \fill[blue!60!black] (0,2.5) circle (1.8pt) node[anchor=west] {\((0,b)\)};
-  \draw[<->] (0,-0.72) -- (1,-0.72) node[midway, below] {\(1\)};
-  \draw[<->] (-0.72,1) -- (-0.72,2.5) node[midway, left] {\(\geq1\)};
-\end{tikzpicture}
-\end{minipage}
-\caption{The boundary-margin construction.  Left: for \(a=4.6\) and
-\(b=3.4\), the construction places \(2\floor a+2\floor b=14\) boundary
-squares and leaves the dashed inner rectangle for a contained packing.  Right:
-the corner rows are staggered so adjacent-side boundary squares have one
-coordinate separation at least \(1\), even when the other coordinate agrees.}
-\label{fig:boundary-margin}
-\end{figure}
-
-The finiteness of \(\Nmax(a,b)\) follows from the center-bound theorem in
-Chapter~\ref{ch:center-bound}.  This book records several related facts about
-\(\Nmax(a,b)\):
-
+The current chapter order is therefore:
 \begin{itemize}
-\item Chapter~\ref{ch:center-bound} proves the general upper bound
-  \[
-    \Nmax(a,b)\leq (a+1)(b+1),
-  \]
-  and shows that it is sharp when \(a\) and \(b\) are nonnegative integers.
-\item Chapter~\ref{ch:three-squares} proves a small-width obstruction:
-  \[
-    0\leq s<1 \quad\Longrightarrow\quad \Nmax(1,s)\leq 2.
-  \]
-\item Chapter~\ref{ch:lattice-construction} gives constructive lower bounds
-  for \(\Nmax(a,b)\) from rotated square lattices and from a small
-  corner-centre construction.
-\item Chapter~\ref{ch:computational-atlas} describes the persistent
-  computational atlases for \(\Nmax\) and \(\Smax\), used to combine these
-  results with certified numerical witnesses and imported square-in-square
-  records on the \(0.01\)-grid in \(0\leq a,b\leq5\).
+\item Chapter~\ref{ch:basic-framework}: definitions, comparison inequalities,
+  and boundary constructions.
+\item Chapter~\ref{ch:center-bound}: the global score bound
+  \(\Nmax(a,b)\leq(a+1)(b+1)\).
+\item Chapter~\ref{ch:lattice-construction}: lattice, sheared-grid, zigzag,
+  and small explicit lower-bound constructions.
+\item Chapter~\ref{ch:two-square-region}: three-center obstructions and exact
+  \(\Nmax=2\) bands.
+\item Chapter~\ref{ch:three-square-region}: strip-counting obstructions and
+  exact \(\Nmax=3\) bands.
+\item Chapter~\ref{ch:four-square-region}: exact \(\Nmax=4\) bands.
+\item Chapter~\ref{ch:computational-atlas}: persisted atlas data, certified
+  witnesses, SAT obstructions, and generated reports.
 \end{itemize}

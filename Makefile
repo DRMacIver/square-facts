@@ -60,7 +60,7 @@ CELL_CHECK_ARGS ?= $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 CORNER_THREE_ARGS ?= --a 0.22 --b 1.98 --max-nodes 250000 --max-depth 65
 export PDFLATEX
 
-.PHONY: all pdf doc literature-sources python-env figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag sat-impossible line-sat-impossible line-sat-benchmark line-sat-hard-benchmark line-sat-solver-benchmark line-sat-refinement-benchmark line-sat-balanced-refinement-benchmark line-sat-pairwise-benchmark line-sat-rectangle-selection-benchmark line-sat-rectangle-budget-benchmark line-sat-known-upper-benchmark line-sat-atlas-gap-benchmark line-sat-a-lt1-gap-benchmark minizinc-impossible scip-center-opt cbc-center-opt sat-rotated-box-probe check-cell-packing corner-three-search rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable cegar-unavoidable random-search-campaign witness lean check clean
+.PHONY: all pdf doc literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag sat-impossible line-sat-impossible line-sat-benchmark line-sat-hard-benchmark line-sat-solver-benchmark line-sat-refinement-benchmark line-sat-balanced-refinement-benchmark line-sat-pairwise-benchmark line-sat-rectangle-selection-benchmark line-sat-rectangle-budget-benchmark line-sat-known-upper-benchmark line-sat-atlas-gap-benchmark line-sat-a-lt1-gap-benchmark minizinc-impossible scip-center-opt cbc-center-opt sat-rotated-box-probe check-cell-packing corner-three-search rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable cegar-unavoidable random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -73,6 +73,10 @@ literature-sources:
 
 python-env:
 	UV_CACHE_DIR=$(UV_CACHE_DIR) $(UV) sync
+
+configure-atlas-merge-driver:
+	git config merge.atlas-csv.name "Square Facts atlas CSV merge"
+	git config merge.atlas-csv.driver 'python3 scripts/merge_atlas_csv.py %O %A %B'
 
 figures: $(FIGURE_STAMP)
 
