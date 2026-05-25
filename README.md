@@ -474,6 +474,8 @@ SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_quadrati
 SquareFacts.ElementaryObstructions.cornerSupport_det_ge_one_of_weighted_threshold_disjunction
 SquareFacts.ElementaryObstructions.concave_quadratic_threshold_of_endpoints
 SquareFacts.ElementaryObstructions.actualSupport_threshold_expr_of_neg_pos_signs
+SquareFacts.ElementaryObstructions.ratio_bounds_of_neg_pos_signs
+SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds
 SquareFacts.ElementaryObstructions.axisRight_actualSupport_threshold_disjunction
 SquareFacts.ElementaryObstructions.axisUpper_actualSupport_threshold_disjunction
 SquareFacts.ElementaryObstructions.single_actualSupport_positive_part_bound_counterexample
@@ -987,5 +989,7 @@ reuse.
    bound `alpha / beta` between the corresponding orientation ratios.  Lean now
    checks this representative sign simplification and the concave-quadratic
    interpolation step that reduces an intermediate ratio to endpoint threshold
-   inequalities.  A direct raw `nlinarith` split is not the right remaining
-   proof target.
+   inequalities.  It also checks the nonzero-coordinate wrapper that turns
+   those endpoint threshold inequalities into the full squared-threshold
+   conclusion for this sign case.  A direct raw `nlinarith` split is not the
+   right remaining proof target.

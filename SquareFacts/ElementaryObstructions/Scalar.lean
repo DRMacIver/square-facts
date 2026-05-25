@@ -415,6 +415,70 @@ lemma actualSupport_threshold_expr_of_neg_pos_signs
   rw [hBabs, hCabs]
   ring
 
+/--
+Ratio bounds encoded by the representative northwest sign case.
+
+Away from the zero-coordinate endpoint cases, the sign conditions
+`β * s <= α * c` and `α * p <= β * q` say exactly that the separator ratio
+`α / β` lies between the two orientation ratios `s / c` and `q / p`.
+-/
+lemma ratio_bounds_of_neg_pos_signs
+    {α β c s p q : ℝ}
+    (hβpos : 0 < β) (hcpos : 0 < c) (hppos : 0 < p)
+    (hB : β * s ≤ α * c)
+    (hC : α * p ≤ β * q) :
+    s / c ≤ α / β ∧ α / β ≤ q / p := by
+  constructor
+  · rw [div_le_div_iff₀ hcpos hβpos]
+    nlinarith
+  · rw [div_le_div_iff₀ hβpos hppos]
+    nlinarith
+
+/--
+Representative northwest sign case reduced to endpoint threshold inequalities.
+
+In the nonzero-coordinate case, once the two endpoint ratios `s / c` and
+`q / p` satisfy the squared threshold, the whole interval between them follows
+from `concave_quadratic_threshold_of_endpoints`.
+-/
+lemma actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds
+    {α β c s p q : ℝ}
+    (hβpos : 0 < β) (hcpos : 0 < c) (hppos : 0 < p)
+    (hB : β * s ≤ α * c)
+    (hC : α * p ≤ β * q)
+    (hleft :
+      ((s / c) * (1 + p - q) + (1 - c + s)) ^ 2
+        ≤ 4 * (s / c) * ((1 + c + s) * (1 + p + q) - 4))
+    (hright :
+      ((q / p) * (1 + p - q) + (1 - c + s)) ^ 2
+        ≤ 4 * (q / p) * ((1 + c + s) * (1 + p + q) - 4)) :
+    (α * (1 + p - q) + β * (1 - c + s)) ^ 2
+      ≤ 4 * α * β * ((1 + c + s) * (1 + p + q) - 4) := by
+  let A : ℝ := 1 + p - q
+  let B : ℝ := 1 - c + s
+  let L : ℝ := (1 + c + s) * (1 + p + q) - 4
+  have hratio := ratio_bounds_of_neg_pos_signs
+    (α := α) (β := β) (c := c) (s := s) (p := p) (q := q)
+    hβpos hcpos hppos hB hC
+  have hendpoint :
+      ((α / β) * A + B) ^ 2 ≤ 4 * (α / β) * L :=
+    concave_quadratic_threshold_of_endpoints
+      (A := A) (B := B) (L := L)
+      (l := s / c) (r := q / p) (t := α / β)
+      (le_trans hratio.1 hratio.2) hratio.1 hratio.2
+      (by simpa [A, B, L] using hleft)
+      (by simpa [A, B, L] using hright)
+  have hscale := mul_le_mul_of_nonneg_left hendpoint (sq_nonneg β)
+  have hβne : β ≠ 0 := ne_of_gt hβpos
+  have hleft_scale :
+      β ^ 2 * (((α / β) * A + B) ^ 2) = (α * A + β * B) ^ 2 := by
+    field_simp [hβne]
+  have hright_scale :
+      β ^ 2 * (4 * (α / β) * L) = 4 * α * β * L := by
+    field_simp [hβne]
+  rw [hleft_scale, hright_scale] at hscale
+  simpa [A, B, L, mul_comm, mul_left_comm, mul_assoc] using hscale
+
 private lemma axisSupport_q_mul_one_add_sub_sq_le
     {p q : ℝ} (_hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
     (hcircle : p ^ 2 + q ^ 2 = 1) :
