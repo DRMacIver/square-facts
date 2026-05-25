@@ -425,6 +425,8 @@ SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centerAreaLemma
 SquareFacts.ElementaryObstructions.AxisAlignedCentralCompactBranch
 SquareFacts.ElementaryObstructions.UpperRightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.upperRightCentralCrossing_center_constraints
+SquareFacts.ElementaryObstructions.upperRightCentralCrossing_unitSeparator_northeast
+SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_upperRightCentralCrossing
 SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch
@@ -988,7 +990,9 @@ reuse.
    `x >= 1 / 2` and `0 <= y`.  In that representative Lean now also packages
    the scalar center constraints `1 <= x^2 + y^2 < 2`, the strict support-box
    inequalities, and the overhang bounds `2*x - 1 < |c| + |s|` and
-   `2*y - 1 < |c| + |s|`.
+   `2*y - 1 < |c| + |s|`.  It also proves the first contact-direction fact for
+   this representative: any unit support-function separator between the
+   normalized central square and the crossing square points northeast.
    The recovered
    `three_unit_squares_rectangle.tex` proof sketch follows this intended
    minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
@@ -1136,4 +1140,5 @@ reuse.
    reduction is now checked too: proving the upper-right-center representative
    `UpperRightCentralCrossingCompactBranch` suffices for the full center-area
    lemma, and Lean records the corresponding annular/support-box scalar
-   constraints for that upper-right center.
+   constraints and northeast central-square separator for that upper-right
+   center.

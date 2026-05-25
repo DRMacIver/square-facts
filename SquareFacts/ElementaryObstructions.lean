@@ -6142,6 +6142,53 @@ private lemma exists_nonneg_orientation_openUnitSquare_eq
       · rw [abs_of_nonpos hc_nonpos, abs_of_nonpos hs_nonpos]
 
 /--
+Choose a sign-normalized displayed orientation without changing the projected
+half-width in any linear direction.
+-/
+private lemma exists_nonneg_orientation_halfWidth_eq
+    (c s : ℝ)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    ∃ c' s' : ℝ,
+      0 ≤ c' ∧ 0 ≤ s' ∧ c' ^ 2 + s' ^ 2 = 1 ∧
+        c' + s' = |c| + |s| ∧
+        ∀ a b : ℝ,
+          |a * c' + b * s'| + |-(a * s') + b * c'| =
+            |a * c + b * s| + |-(a * s) + b * c| := by
+  by_cases hc0 : 0 ≤ c
+  · by_cases hs0 : 0 ≤ s
+    · refine ⟨c, s, hc0, hs0, hcircle, ?_, ?_⟩
+      · rw [abs_of_nonneg hc0, abs_of_nonneg hs0]
+      · intro a b
+        rfl
+    · have hs_nonpos : s ≤ 0 := le_of_not_ge hs0
+      refine ⟨-s, c, by linarith, hc0, ?_, ?_, ?_⟩
+      · nlinarith [hcircle]
+      · rw [abs_of_nonneg hc0, abs_of_nonpos hs_nonpos]
+        ring
+      · intro a b
+        have h₁ : a * (-s) + b * c = -(a * s) + b * c := by ring
+        have h₂ : -(a * c) + b * (-s) = -(a * c + b * s) := by ring
+        rw [h₁, h₂, abs_neg, add_comm]
+  · have hc_nonpos : c ≤ 0 := le_of_not_ge hc0
+    by_cases hs0 : 0 ≤ s
+    · refine ⟨s, -c, hs0, by linarith, ?_, ?_, ?_⟩
+      · nlinarith [hcircle]
+      · rw [abs_of_nonpos hc_nonpos, abs_of_nonneg hs0]
+        ring
+      · intro a b
+        have h₁ : a * s + b * (-c) = - (-(a * s) + b * c) := by ring
+        have h₂ : -(a * (-c)) + b * s = a * c + b * s := by ring
+        rw [h₁, h₂, abs_neg, add_comm]
+    · have hs_nonpos : s ≤ 0 := le_of_not_ge hs0
+      refine ⟨-c, -s, by linarith, by linarith, ?_, ?_, ?_⟩
+      · nlinarith [hcircle]
+      · rw [abs_of_nonpos hc_nonpos, abs_of_nonpos hs_nonpos]
+      · intro a b
+        have h₁ : a * (-c) + b * (-s) = -(a * c + b * s) := by ring
+        have h₂ : -(a * (-s)) + b * (-c) = - (-(a * s) + b * c) := by ring
+        rw [h₁, h₂, abs_neg, abs_neg]
+
+/--
 Choose one equivalent nonnegative displayed orientation simultaneously for two
 squares with the same displayed side directions.
 -/
@@ -17037,6 +17084,96 @@ def UpperRightCentralCrossingCompactBranch : Prop :=
     0 ≤ B.2 →
     (1 : ℝ) / 2 ≤ triangleArea ((0, 0) : Point) B C
 
+private lemma nonneg_orientation_supportTerm_southeast_bound
+    {A B c s : ℝ}
+    (_hA0 : 0 ≤ A) (hB0 : 0 ≤ B)
+    (hc0 : 0 ≤ c) (_hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    A * (c + s) ≤ B + |A * c - B * s| + (A * s + B * c) := by
+  have hc_le_one : c ≤ 1 := by
+    nlinarith [sq_nonneg s, sq_nonneg (1 - c)]
+  have hs_le_one : s ≤ 1 := by
+    nlinarith [sq_nonneg c, sq_nonneg (1 - s)]
+  by_cases hcase : B * s ≤ A * c
+  · have habs : |A * c - B * s| = A * c - B * s := by
+      rw [abs_of_nonneg]
+      linarith
+    rw [habs]
+    nlinarith [mul_nonneg hB0 (by linarith : 0 ≤ 1 + c - s)]
+  · have hlt : A * c < B * s := lt_of_not_ge hcase
+    have habs : |A * c - B * s| = B * s - A * c := by
+      rw [abs_of_neg (sub_neg.mpr hlt)]
+      ring
+    rw [habs]
+    have hs_le_one_add_c : s ≤ 1 + c := by linarith
+    nlinarith [mul_le_mul_of_nonneg_left hs_le_one_add_c hB0, hlt]
+
+private lemma nonneg_orientation_supportTerm_northwest_bound
+    {A B c s : ℝ}
+    (hA0 : 0 ≤ A) (_hB0 : 0 ≤ B)
+    (_hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    B * (c + s) - 2 * A ≤ |B * s - A * c| + (A * s + B * c) := by
+  have hc_le_one : c ≤ 1 := by
+    nlinarith [sq_nonneg s, sq_nonneg (1 - c)]
+  by_cases hcase : A * c ≤ B * s
+  · have habs : |B * s - A * c| = B * s - A * c := by
+      rw [abs_of_nonneg]
+      linarith
+    rw [habs]
+    nlinarith [mul_nonneg hA0 (by linarith : 0 ≤ 2 + s - c)]
+  · have hlt : B * s < A * c := lt_of_not_ge hcase
+    have habs : |B * s - A * c| = A * c - B * s := by
+      rw [abs_of_neg (sub_neg.mpr hlt)]
+      ring
+    rw [habs]
+    have htwo_c_le : 2 * c ≤ 2 + c + s := by linarith
+    nlinarith [mul_le_mul_of_nonneg_left htwo_c_le hA0, hlt]
+
+private lemma nonneg_orientation_halfWidth_southeast_box_le
+    {a b c s : ℝ}
+    (ha0 : 0 ≤ a) (hb0 : b ≤ 0)
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    a * ((1 : ℝ) + c + s) / 2 ≤
+      (|a| + |b|) / 2 + (|a * c + b * s| + |-(a * s) + b * c|) / 2 := by
+  have hB0 : 0 ≤ -b := by linarith
+  have hraw :=
+    nonneg_orientation_supportTerm_southeast_bound
+      (A := a) (B := -b) (c := c) (s := s)
+      ha0 hB0 hc0 hs0 hcircle
+  have hterm₂_nonneg : 0 ≤ a * s + (-b) * c := by positivity
+  have hsupport :
+      |a * c + b * s| + |-(a * s) + b * c| =
+        |a * c - (-b) * s| + (a * s + (-b) * c) := by
+    have h₁ : a * c + b * s = a * c - (-b) * s := by ring
+    have h₂ : -(a * s) + b * c = -(a * s + (-b) * c) := by ring
+    rw [h₁, h₂, abs_neg, abs_of_nonneg hterm₂_nonneg]
+  rw [hsupport, abs_of_nonneg ha0, abs_of_nonpos hb0]
+  nlinarith [hraw]
+
+private lemma nonneg_orientation_halfWidth_northwest_box_le
+    {a b c s : ℝ}
+    (ha0 : a ≤ 0) (hb0 : 0 ≤ b)
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s)
+    (hcircle : c ^ 2 + s ^ 2 = 1) :
+    a / 2 + b * ((1 : ℝ) + c + s) / 2 ≤
+      (|a| + |b|) / 2 + (|a * c + b * s| + |-(a * s) + b * c|) / 2 := by
+  have hA0 : 0 ≤ -a := by linarith
+  have hraw :=
+    nonneg_orientation_supportTerm_northwest_bound
+      (A := -a) (B := b) (c := c) (s := s)
+      hA0 hb0 hc0 hs0 hcircle
+  have hterm₂_nonneg : 0 ≤ (-a) * s + b * c := by positivity
+  have hsupport :
+      |a * c + b * s| + |-(a * s) + b * c| =
+        |b * s - (-a) * c| + ((-a) * s + b * c) := by
+    have h₁ : a * c + b * s = b * s - (-a) * c := by ring
+    have h₂ : -(a * s) + b * c = (-a) * s + b * c := by ring
+    rw [h₁, h₂, abs_of_nonneg hterm₂_nonneg]
+  rw [hsupport, abs_of_nonpos ha0, abs_of_nonneg hb0]
+  nlinarith [hraw]
+
 /--
 The scalar center constraints carried by the upper-right central-crossing
 representative.
@@ -17082,6 +17219,141 @@ lemma upperRightCentralCrossing_center_constraints
     nlinarith [hbox.2.2.1]
   exact ⟨hOBge_coord, hBsmall_coord, hB_right, hB_upper,
     hbox.1, hbox.2.1, hbox.2.2.1, hbox.2.2.2, hover_x, hover_y⟩
+
+/--
+In the upper-right central-crossing representative, any unit separating
+support direction between the normalized central square and the crossing square
+must point northeast.
+
+This is a formal contact-geometry consequence of central crossing: southeast
+or northwest separators would put the center beyond one of the sharp support
+thresholds, while southwest separators point away from the upper-right center.
+-/
+lemma upperRightCentralCrossing_unitSeparator_northeast
+    {B : Point} {cB sB a b : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hBcross : originCentralCrossing B cB sB)
+    (hB_right : (1 : ℝ) / 2 ≤ B.1)
+    (hB_upper : 0 ≤ B.2)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (hsep :
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2) :
+    0 < a ∧ 0 < b := by
+  obtain ⟨c, s, hc0, hs0, hcircle, hsum, hwidth_eq⟩ :=
+    exists_nonneg_orientation_halfWidth_eq cB sB hcircleB
+  have hbox := (originCentralCrossing_iff_center_inside_support_box hcircleB).1 hBcross
+  have hx_box : B.1 < ((1 : ℝ) + c + s) / 2 := by
+    nlinarith [hbox.1, hsum]
+  have hy_box : B.2 < ((1 : ℝ) + c + s) / 2 := by
+    nlinarith [hbox.2.2.1, hsum]
+  have hsep' :
+      (|a| + |b|) / 2
+          + (|a * c + b * s| + |-(a * s) + b * c|) / 2
+        ≤ a * B.1 + b * B.2 := by
+    simpa [hwidth_eq a b] using hsep
+  have hleft_pos :
+      0 <
+        (|a| + |b|) / 2
+          + (|a * c + b * s| + |-(a * s) + b * c|) / 2 := by
+    have hcentral : 0 ≤ (|a| + |b|) / 2 := by positivity
+    have hsupport :
+        0 < (|a * c + b * s| + |-(a * s) + b * c|) / 2 :=
+      linearFunctional_halfWidth_pos_of_unitDirection hunit hcircle
+    positivity
+  constructor
+  · by_contra hnot_a
+    have ha0 : a ≤ 0 := le_of_not_gt hnot_a
+    by_cases hb0 : b ≤ 0
+    · have hrhs_nonpos : a * B.1 + b * B.2 ≤ 0 := by
+        have hax : a * B.1 ≤ a * ((1 : ℝ) / 2) :=
+          mul_le_mul_of_nonpos_left hB_right ha0
+        have hay : a * ((1 : ℝ) / 2) ≤ 0 := by nlinarith
+        have hby : b * B.2 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hb0 hB_upper
+        linarith
+      have hleft_le_nonpos :
+          (|a| + |b|) / 2
+              + (|a * c + b * s| + |-(a * s) + b * c|) / 2 ≤ 0 :=
+        le_trans hsep' hrhs_nonpos
+      linarith
+    · have hbpos : 0 < b := lt_of_not_ge hb0
+      have hbox_le :
+          a / 2 + b * ((1 : ℝ) + c + s) / 2 ≤
+            (|a| + |b|) / 2
+              + (|a * c + b * s| + |-(a * s) + b * c|) / 2 :=
+        nonneg_orientation_halfWidth_northwest_box_le
+          ha0 (le_of_lt hbpos) hc0 hs0 hcircle
+      have hrhs_lt :
+          a * B.1 + b * B.2 <
+            a / 2 + b * ((1 : ℝ) + c + s) / 2 := by
+        have hax : a * B.1 ≤ a * ((1 : ℝ) / 2) :=
+          mul_le_mul_of_nonpos_left hB_right ha0
+        have hby : b * B.2 < b * (((1 : ℝ) + c + s) / 2) :=
+          mul_lt_mul_of_pos_left hy_box hbpos
+        nlinarith
+      linarith
+  · by_contra hnot_b
+    have hb0 : b ≤ 0 := le_of_not_gt hnot_b
+    by_cases hapos : 0 < a
+    · have ha0 : 0 ≤ a := le_of_lt hapos
+      have hbox_le :
+          a * ((1 : ℝ) + c + s) / 2 ≤
+            (|a| + |b|) / 2
+              + (|a * c + b * s| + |-(a * s) + b * c|) / 2 :=
+        nonneg_orientation_halfWidth_southeast_box_le
+          ha0 hb0 hc0 hs0 hcircle
+      have hrhs_lt :
+          a * B.1 + b * B.2 < a * ((1 : ℝ) + c + s) / 2 := by
+        have hax : a * B.1 < a * (((1 : ℝ) + c + s) / 2) :=
+          mul_lt_mul_of_pos_left hx_box hapos
+        have hby : b * B.2 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hb0 hB_upper
+        nlinarith
+      linarith
+    · have ha_nonpos : a ≤ 0 := le_of_not_gt hapos
+      have hrhs_nonpos : a * B.1 + b * B.2 ≤ 0 := by
+        have hax : a * B.1 ≤ a * ((1 : ℝ) / 2) :=
+          mul_le_mul_of_nonpos_left hB_right ha_nonpos
+        have hay : a * ((1 : ℝ) / 2) ≤ 0 := by nlinarith
+        have hby : b * B.2 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hb0 hB_upper
+        linarith
+      have hleft_le_nonpos :
+          (|a| + |b|) / 2
+              + (|a * c + b * s| + |-(a * s) + b * c|) / 2 ≤ 0 :=
+        le_trans hsep' hrhs_nonpos
+      linarith
+
+/--
+Disjointness from the normalized central square supplies a northeast unit
+support separator for the upper-right central-crossing representative.
+-/
+theorem exists_northeast_unitSeparator_of_upperRightCentralCrossing
+    {B : Point} {cB sB : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hOB : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB))
+    (hBcross : originCentralCrossing B cB sB)
+    (hB_right : (1 : ℝ) / 2 ≤ B.1)
+    (hB_upper : 0 ≤ B.2) :
+    ∃ a b : ℝ,
+      a ^ 2 + b ^ 2 = 1 ∧
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2 ∧
+      0 < a ∧ 0 < b := by
+  obtain ⟨a, b, hunit, hsep⟩ :=
+    exists_unitDirection_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare
+      (p := ((0, 0) : Point)) (q := B)
+      (c₁ := 1) (s₁ := 0) (c₂ := cB) (s₂ := sB)
+      (by norm_num) hcircleB hOB
+  have hsep' :
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2 := by
+    simpa using hsep
+  exact ⟨a, b, hunit, hsep',
+    upperRightCentralCrossing_unitSeparator_northeast
+      hcircleB hBcross hB_right hB_upper hunit hsep'⟩
 
 /--
 Representative right-half-plane central-crossing branch.

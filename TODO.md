@@ -139,7 +139,9 @@ squares to reduce this residual branch to the representative input
 central-crossing and its center satisfies `x >= 1 / 2` and `0 <= y`.  Lean now
 also packages the representative center constraints `1 <= x^2 + y^2 < 2`, the
 strict support box, and the right/upward overhang bounds
-`2*x - 1 < |c| + |s|` and `2*y - 1 < |c| + |s|`.
+`2*x - 1 < |c| + |s|` and `2*y - 1 < |c| + |s|`.  Lean also proves that any
+unit support-function separator between the normalized central square and this
+upper-right crossing square points northeast.
 Numerical testing did not find a counterexample to the center-area lemma, but
 the formal proof still needs a real argument for that case rather than a new
 assumed input.
@@ -302,6 +304,8 @@ used for the even wide-strip lower thresholds.
   then recovers the full quoted center-area lemma from that normalized branch.
 - `SquareFacts.ElementaryObstructions.UpperRightCentralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.upperRightCentralCrossing_center_constraints`,
+  `SquareFacts.ElementaryObstructions.upperRightCentralCrossing_unitSeparator_northeast`,
+  `SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_upperRightCentralCrossing`,
   `SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch`,
@@ -396,7 +400,10 @@ used for the even wide-strip lower thresholds.
   preserved by horizontal and vertical coordinate reflection, with the displayed
   orientation reflected accordingly.  The upper-right representative center
   lemma records the annular compact constraints, the strict support box, and the
-  coordinate overhang bounds available after the symmetry reduction.
+  coordinate overhang bounds available after the symmetry reduction.  The
+  corresponding separator lemma proves that every unit support-function
+  separator between the normalized central square and that upper-right crossing
+  square points northeast.
 - `SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides`
   and
   `SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides`:
