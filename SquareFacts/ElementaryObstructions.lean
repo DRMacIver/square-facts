@@ -2898,6 +2898,37 @@ local coordinate convention used by `lineLocalCoord_mem_openUnitSquare`.
 def signedLineOffset (p m u : Point) : ℝ :=
   (p.1 - m.1) * u.2 + (m.2 - p.2) * u.1
 
+/--
+Rewrite a point on the line `p + t u` in local coordinates centered at `m`.
+
+The perpendicular coordinate is the signed offset from `m` to the line, and the
+parallel coordinate is measured from the perpendicular foot parameter.
+-/
+lemma linePoint_eq_offsetFootCoord
+    {p m u : Point} {t : ℝ}
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1) :
+    ((p.1 + t * u.1, p.2 + t * u.2) : Point) =
+      ((m.1 + signedLineOffset p m u * u.2 +
+          (t - lineFootParameter p m u) * u.1,
+        m.2 - signedLineOffset p m u * u.1 +
+          (t - lineFootParameter p m u) * u.2) : Point) := by
+  unfold signedLineOffset lineFootParameter
+  ext
+  · ring_nf
+    have hp : p.1 * u.1 ^ 2 + p.1 * u.2 ^ 2 = p.1 := by
+      rw [← mul_add, hu, mul_one]
+    have hm : u.1 ^ 2 * m.1 + m.1 * u.2 ^ 2 = m.1 := by
+      rw [mul_comm (u.1 ^ 2) m.1, ← mul_add, hu, mul_one]
+    linarith
+  · ring_nf
+    have hp : p.2 * u.2 ^ 2 + p.2 * u.1 ^ 2 = p.2 := by
+      rw [show p.2 * u.2 ^ 2 + p.2 * u.1 ^ 2 =
+        p.2 * (u.1 ^ 2 + u.2 ^ 2) by ring, hu, mul_one]
+    have hm : u.2 ^ 2 * m.2 + m.2 * u.1 ^ 2 = m.2 := by
+      rw [show u.2 ^ 2 * m.2 + m.2 * u.1 ^ 2 =
+        m.2 * (u.1 ^ 2 + u.2 ^ 2) by ring, hu, mul_one]
+    linarith
+
 /-- Unit direction from `p` to `q`, normalized by an explicit endpoint distance. -/
 noncomputable def endpointDirection (p q : Point) (ell : ℝ) : Point :=
   ((q.1 - p.1) / ell, (q.2 - p.2) / ell)

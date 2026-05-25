@@ -148,6 +148,14 @@ the closed endpoint hypothesis
 arbitrary-orientation endpoint-distance consequence, including the corresponding
 endpoint-dot, middle-angle, ordered-rectangle, and area wrappers.  The offset
 statement remains strict at `|x| < 1/2` to match the open-square model.  Lean
+also checks the finite very-narrow short-offset assembly: once every middle
+center has a signed offset at most `(sqrt 2 - 1) / 2` from the endpoint line
+and its perpendicular foot lies on the endpoint segment, the closed
+short-offset chord package supplies the unordered middle line intervals needed
+for the finite interval-counting bridge.  The remaining exact very-narrow work
+is the theorem-level finite-family wrapper proving those per-middle hypotheses
+from the height ordering and rectangle geometry, then converting the resulting
+endpoint-distance bound into the final cardinality/floor statement.  Lean
 also checks Lemma
 `lem:wide-strip-obtuse-triple` in coordinate form and the upper-bound reduction
 in Theorem `thm:wide-three-square-sheared-threshold`, again with
@@ -825,14 +833,16 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.lineFootParameter_eq_offsetBase`,
   `SquareFacts.ElementaryObstructions.endpointDirection_sq`,
   `SquareFacts.ElementaryObstructions.endpointDirection_param`,
+  `SquareFacts.ElementaryObstructions.linePoint_eq_offsetFootCoord`,
   `SquareFacts.ElementaryObstructions.dotAt_leftEndpoint_eq_mul_lineFootParameter`,
   `SquareFacts.ElementaryObstructions.dotAt_rightEndpoint_eq_mul_lineFootParameter_complement`,
   and
   `SquareFacts.ElementaryObstructions.lineFootParameter_between_of_endpoint_dots`:
   checked the coordinate algebra identifying the normalized endpoint direction,
   the perpendicular foot, and signed offset of a middle center relative to an
-  endpoint line, and proved that the foot parameter lies between the endpoints
-  when the two endpoint dot products are nonnegative.
+  endpoint line, rewrites endpoint-line points in the corresponding offset-foot
+  local coordinates, and proved that the foot parameter lies between the
+  endpoints when the two endpoint dot products are nonnegative.
 - `SquareFacts.ElementaryObstructions.signedTwiceTriangleArea_eq_mul_signedLineOffset`,
   `SquareFacts.ElementaryObstructions.twiceTriangleArea_eq_mul_abs_signedLineOffset`,
   `SquareFacts.ElementaryObstructions.abs_signedLineOffset_lt_of_twiceTriangleArea_lt_mul`,
@@ -933,6 +943,7 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.WideStrip.disjoint_ordered_middle_unit_intervals_endpoint_distance_lower`,
   `SquareFacts.WideStrip.finite_middle_unit_intervals_endpoint_distance_lower`,
   `SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower`,
+  `SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower_of_shortOffset`,
   and `SquareFacts.WideStrip.nat_le_floor_add_one_of_pred_le`:
   checked the width-`tau` height-ordered triple endpoint-distance core used in
   Theorem `thm:exact-very-narrow-strip`.  This proves the determinant area
@@ -943,11 +954,16 @@ used for the even wide-strip lower thresholds.
   count, the ordering of disjoint intervals from sorted marked foot parameters,
   the finite sorting wrapper for unordered middle intervals, the finite
   line-parameter bridge from square disjointness and endpoint half-chords to
-  the `k + 1 <= ell` interval count, and the final `n - 1 <= D` to
+  the `k + 1 <= ell` interval count, the closed short-offset assembly that
+  constructs those middle intervals from per-square signed-offset and
+  foot-between hypotheses, and the final `n - 1 <= D` to
   `n <= floor(D) + 1` conversion.  The remaining Lean work for the theorem is
-  constructing the middle line intervals and their foot/length hypotheses from
-  the short-offset square-line intersections, not these local endpoint,
-  interval-ordering/counting, sorting, endpoint-half-chord, or floor steps.
+  the finite-family wrapper proving the per-middle signed-offset and
+  foot-between hypotheses from the height ordering and rectangle geometry, then
+  connecting the endpoint-distance bound to the final cardinality statement;
+  the local endpoint, interval-ordering/counting, sorting,
+  endpoint-half-chord, short-offset interval-construction, and floor steps are
+  checked.
 - `SquareFacts.ElementaryObstructions.horizontal_gap_le_rectangle_width`,
   `SquareFacts.ElementaryObstructions.vertical_gap_le_rectangle_height`,
   `SquareFacts.ElementaryObstructions.width_le_half_of_area_le_gap`,

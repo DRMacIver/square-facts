@@ -611,6 +611,7 @@ SquareFacts.ElementaryObstructions.offsetLineChord_withFootParameter_anyOrientat
 SquareFacts.ElementaryObstructions.lineFootParameter_eq_offsetBase
 SquareFacts.ElementaryObstructions.endpointDirection_sq
 SquareFacts.ElementaryObstructions.endpointDirection_param
+SquareFacts.ElementaryObstructions.linePoint_eq_offsetFootCoord
 SquareFacts.ElementaryObstructions.dotAt_leftEndpoint_eq_mul_lineFootParameter
 SquareFacts.ElementaryObstructions.dotAt_rightEndpoint_eq_mul_lineFootParameter_complement
 SquareFacts.ElementaryObstructions.lineFootParameter_between_of_endpoint_dots
@@ -711,6 +712,7 @@ SquareFacts.WideStrip.ordered_middle_unit_intervals_endpoint_distance_lower
 SquareFacts.WideStrip.disjoint_ordered_middle_unit_intervals_endpoint_distance_lower
 SquareFacts.WideStrip.finite_middle_unit_intervals_endpoint_distance_lower
 SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower
+SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower_of_shortOffset
 SquareFacts.WideStrip.no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_five_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
@@ -812,9 +814,11 @@ reuse.
    `n <= floor(D) + 1` conversion.  It now also checks the finite
    line-parameter bridge that turns a common endpoint line, pairwise square
    disjointness, endpoint half-chords, and unordered middle intervals into
-   `k + 1 <= ell`.  The remaining theorem-level work there is constructing
-   those middle line intervals and their foot/length hypotheses from the
-   short-offset square-line intersections.  The
+   `k + 1 <= ell`, and the closed short-offset assembly that constructs those
+   middle intervals from per-square signed-offset and foot-between hypotheses.
+   The remaining theorem-level work there is proving those hypotheses for the
+   height-ordered finite family and connecting the resulting endpoint-distance
+   bound to the final cardinality/floor statement.  The
    offset chord package remains strict
    where the open-square model requires it.  The
    construction chapter now has checked

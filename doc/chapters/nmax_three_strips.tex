@@ -354,9 +354,12 @@ interval-packing count used below, the ordering of disjoint intervals from
 sorted marked foot parameters, the finite sorting wrapper for unordered middle
 intervals, the finite line-parameter bridge that turns pairwise square
 disjointness and the endpoint half-chords into the count \(k+1\leq c\), and the
-final conversion from \(n-1\leq D\) to \(n\leq\floor D+1\).  The remaining
-theorem-level formalisation work is to construct the middle intervals and their
-foot/length hypotheses from the short-offset square-line intersections.
+closed short-offset assembly that constructs those middle intervals from
+per-square signed-offset and foot-between hypotheses.  It also checks the final
+conversion from \(n-1\leq D\) to \(n\leq\floor D+1\).  The remaining
+theorem-level formalisation work is to prove those per-middle hypotheses for
+the height-ordered finite family and connect the resulting endpoint-distance
+bound to the final cardinality statement.
 
 Intersect all \(n\) squares with the endpoint line.  The two endpoint squares
 contribute inward half-chords of length at least \(1/2\).  For each middle

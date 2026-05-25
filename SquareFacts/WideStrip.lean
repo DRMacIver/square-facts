@@ -8,6 +8,7 @@ namespace WideStrip
 open scoped BigOperators
 
 open RotatedSquare
+open ElementaryObstructions
 
 abbrev Point := RectangleScore.Point
 
@@ -349,6 +350,100 @@ lemma finite_middle_line_intervals_endpoint_distance_lower
   exact finite_middle_unit_intervals_endpoint_distance_lower
     (k := k) (ell := ell) (l := l) (u := r) (f := f)
     hell hleft hright hcontains hdisj hlen
+
+/--
+Finite very-narrow short-offset chord assembly.
+
+This removes the manual middle-interval hypotheses from
+`finite_middle_line_intervals_endpoint_distance_lower`: for each middle square,
+the closed short-offset chord package supplies an open unit parameter interval
+on the endpoint line, containing the perpendicular foot parameter.
+-/
+lemma finite_middle_line_intervals_endpoint_distance_lower_of_shortOffset
+    {k : ℕ} {p q u : Point} {ell cP sP cQ sQ : ℝ}
+    {m : Fin k → Point} {cM sM : Fin k → ℝ}
+    (hq : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point))
+    (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
+    (hell : 1 ≤ ell)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : ∀ i, cM i ^ 2 + sM i ^ 2 = 1)
+    (hPM : ∀ i,
+      Disjoint (openUnitSquare p cP sP) (openUnitSquare (m i) (cM i) (sM i)))
+    (hMQ : ∀ i,
+      Disjoint (openUnitSquare (m i) (cM i) (sM i)) (openUnitSquare q cQ sQ))
+    (hMM : Pairwise
+      (fun i j : Fin k =>
+        Disjoint (openUnitSquare (m i) (cM i) (sM i))
+          (openUnitSquare (m j) (cM j) (sM j))))
+    (hshort : ∀ i,
+      |ElementaryObstructions.signedLineOffset p (m i) u| ≤ (Real.sqrt 2 - 1) / 2)
+    (hfoot_between : ∀ i,
+      0 ≤ ElementaryObstructions.lineFootParameter p (m i) u ∧
+        ElementaryObstructions.lineFootParameter p (m i) u ≤ ell) :
+    (k : ℝ) + 1 ≤ ell := by
+  classical
+  let foot : Fin k → ℝ :=
+    fun i => ElementaryObstructions.lineFootParameter p (m i) u
+  have hchord : ∀ i, ∃ y : ℝ, |y| < (1 : ℝ) / 2 ∧
+      ∀ {t : ℝ}, |t| < (1 : ℝ) / 2 →
+        ((m i).1 +
+            ElementaryObstructions.signedLineOffset p (m i) u * u.2 +
+            (y + t) * u.1,
+          (m i).2 -
+            ElementaryObstructions.signedLineOffset p (m i) u * u.1 +
+            (y + t) * u.2) ∈ openUnitSquare (m i) (cM i) (sM i) := by
+    intro i
+    exact
+      shortOffsetLineChord_withFootParameter_anyOrientation_openUnitSquare_of_abs_le
+      (m := m i) (u := u) (c := cM i) (s := sM i)
+      hu (hcircleM i) (hshort i)
+  let y : Fin k → ℝ := fun i => Classical.choose (hchord i)
+  have hy : ∀ i, |y i| < (1 : ℝ) / 2 ∧
+      ∀ {t : ℝ}, |t| < (1 : ℝ) / 2 →
+        ((m i).1 +
+            ElementaryObstructions.signedLineOffset p (m i) u * u.2 +
+            (y i + t) * u.1,
+          (m i).2 -
+            ElementaryObstructions.signedLineOffset p (m i) u * u.1 +
+            (y i + t) * u.2) ∈ openUnitSquare (m i) (cM i) (sM i) := by
+    intro i
+    simpa [y] using Classical.choose_spec (hchord i)
+  let l : Fin k → ℝ := fun i => foot i + y i - (1 : ℝ) / 2
+  let r : Fin k → ℝ := fun i => foot i + y i + (1 : ℝ) / 2
+  have hmid : ∀ i {t : ℝ}, t ∈ Set.Ioo (l i) (r i) →
+      ((p.1 + t * u.1, p.2 + t * u.2) : Point) ∈
+        openUnitSquare (m i) (cM i) (sM i) := by
+    intro i t ht
+    have ht_abs : |t - foot i - y i| < (1 : ℝ) / 2 := by
+      rw [abs_lt]
+      constructor
+      · dsimp [l] at ht
+        linarith [ht.1]
+      · dsimp [r] at ht
+        linarith [ht.2]
+    have hmem := (hy i).2 (t := t - foot i - y i) ht_abs
+    rw [ElementaryObstructions.linePoint_eq_offsetFootCoord
+      (p := p) (m := m i) (u := u) (t := t) hu]
+    simpa [foot, add_comm, add_left_comm, add_assoc, sub_eq_add_neg] using hmem
+  have hcontains : ∀ i, l i < foot i ∧ foot i < r i := by
+    intro i
+    have hyi := (hy i).1
+    rw [abs_lt] at hyi
+    constructor <;> dsimp [l, r] <;> linarith
+  have hlen : ∀ i, 1 ≤ r i - l i := by
+    intro i
+    dsimp [l, r]
+    norm_num
+  exact finite_middle_line_intervals_endpoint_distance_lower
+    (k := k) (p := p) (q := q) (u := u) (ell := ell)
+    (cP := cP) (sP := sP) (cQ := cQ) (sQ := sQ)
+    (m := m) (cM := cM) (sM := sM) (l := l) (r := r) (f := foot)
+    hq hu hell hcircleP hcircleQ hPM hMQ hMM hmid hcontains
+    (by
+      intro i
+      simpa [foot] using hfoot_between i)
+    hlen
 
 /--
 Odd-cardinality ordered upper-bound bridge for
