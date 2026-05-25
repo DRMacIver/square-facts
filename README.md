@@ -427,6 +427,8 @@ SquareFacts.ElementaryObstructions.UpperRightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.upperRightCentralCrossing_center_constraints
 SquareFacts.ElementaryObstructions.upperRightCentralCrossing_unitSeparator_northeast
 SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_upperRightCentralCrossing
+SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_northeast_of_nonneg
+SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_originCentralCrossing_nonneg
 SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch
@@ -992,7 +994,10 @@ reuse.
    inequalities, and the overhang bounds `2*x - 1 < |c| + |s|` and
    `2*y - 1 < |c| + |s|`.  It also proves the first contact-direction fact for
    this representative: any unit support-function separator between the
-   normalized central square and the crossing square points northeast.
+   normalized central square and the crossing square points northeast.  This
+   separator-direction fact is now also checked for any central-crossing square
+   whose center lies in the closed first quadrant, using the four-case
+   outside-center split and coordinate swap.
    The recovered
    `three_unit_squares_rectangle.tex` proof sketch follows this intended
    minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
@@ -1141,4 +1146,7 @@ reuse.
    `UpperRightCentralCrossingCompactBranch` suffices for the full center-area
    lemma, and Lean records the corresponding annular/support-box scalar
    constraints and northeast central-square separator for that upper-right
-   center.
+   center.  The northeast separator statement is also generalized to any
+   central-crossing outside center in the closed first quadrant, so future
+   branches can use it when the large coordinate is vertical rather than
+   horizontal.

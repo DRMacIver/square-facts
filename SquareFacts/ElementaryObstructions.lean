@@ -17356,6 +17356,97 @@ theorem exists_northeast_unitSeparator_of_upperRightCentralCrossing
       hcircleB hBcross hB_right hB_upper hunit hsep'⟩
 
 /--
+First-quadrant central-crossing separator direction.
+
+If the crossing center lies in the closed first quadrant, then disjointness from
+the normalized central square forces it outside the central open square in
+either the right or upper coordinate.  The right case is the upper-right
+representative above; the upper case follows by swapping coordinates.
+-/
+lemma originCentralCrossing_unitSeparator_northeast_of_nonneg
+    {B : Point} {cB sB a b : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hBcross : originCentralCrossing B cB sB)
+    (hBoutside :
+      (1 : ℝ) / 2 ≤ B.1 ∨ B.1 ≤ -(1 : ℝ) / 2 ∨
+        (1 : ℝ) / 2 ≤ B.2 ∨ B.2 ≤ -(1 : ℝ) / 2)
+    (hB_x_nonneg : 0 ≤ B.1)
+    (hB_y_nonneg : 0 ≤ B.2)
+    (hunit : a ^ 2 + b ^ 2 = 1)
+    (hsep :
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2) :
+    0 < a ∧ 0 < b := by
+  rcases hBoutside with hright | hleft | habove | hbelow
+  · exact upperRightCentralCrossing_unitSeparator_northeast
+      hcircleB hBcross hright hB_y_nonneg hunit hsep
+  · exfalso
+    linarith
+  · let B' : Point := swapCoords B
+    have hcircleB' : sB ^ 2 + cB ^ 2 = 1 := by nlinarith [hcircleB]
+    have hBcross' : originCentralCrossing B' sB cB := by
+      simpa [B'] using originCentralCrossing_swapCoords hcircleB hBcross
+    have hunit' : b ^ 2 + a ^ 2 = 1 := by nlinarith [hunit]
+    have hsep' :
+        (|b| + |a|) / 2
+            + (|b * sB + a * cB| + |-(b * cB) + a * sB|) / 2
+          ≤ b * B'.1 + a * B'.2 := by
+      have hleft_eq :
+          (|b| + |a|) / 2
+              + (|b * sB + a * cB| + |-(b * cB) + a * sB|) / 2 =
+            (|a| + |b|) / 2
+              + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2 := by
+        have h₁ : b * sB + a * cB = a * cB + b * sB := by ring
+        have h₂ : -(b * cB) + a * sB = - (-(a * sB) + b * cB) := by ring
+        rw [h₁, h₂, abs_neg]
+        ring
+      have hrhs_eq : b * B'.1 + a * B'.2 = a * B.1 + b * B.2 := by
+        dsimp [B', swapCoords]
+        ring
+      rwa [hleft_eq, hrhs_eq]
+    have hsigns :=
+      upperRightCentralCrossing_unitSeparator_northeast
+        (B := B') (cB := sB) (sB := cB) (a := b) (b := a)
+        hcircleB' hBcross' habove hB_x_nonneg hunit' hsep'
+    exact ⟨hsigns.2, hsigns.1⟩
+  · exfalso
+    linarith
+
+/--
+Disjointness supplies a northeast unit support separator for any
+central-crossing square whose center lies in the closed first quadrant.
+-/
+theorem exists_northeast_unitSeparator_of_originCentralCrossing_nonneg
+    {B : Point} {cB sB : ℝ}
+    (hcircleB : cB ^ 2 + sB ^ 2 = 1)
+    (hOB : Disjoint (openUnitSquare ((0, 0) : Point) 1 0)
+      (openUnitSquare B cB sB))
+    (hBcross : originCentralCrossing B cB sB)
+    (hB_x_nonneg : 0 ≤ B.1)
+    (hB_y_nonneg : 0 ≤ B.2) :
+    ∃ a b : ℝ,
+      a ^ 2 + b ^ 2 = 1 ∧
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2 ∧
+      0 < a ∧ 0 < b := by
+  obtain ⟨a, b, hunit, hsep⟩ :=
+    exists_unitDirection_halfWidth_sum_le_center_projection_of_disjoint_openUnitSquare
+      (p := ((0, 0) : Point)) (q := B)
+      (c₁ := 1) (s₁ := 0) (c₂ := cB) (s₂ := sB)
+      (by norm_num) hcircleB hOB
+  have hsep' :
+      (|a| + |b|) / 2
+          + (|a * cB + b * sB| + |-(a * sB) + b * cB|) / 2
+        ≤ a * B.1 + b * B.2 := by
+    simpa using hsep
+  exact ⟨a, b, hunit, hsep',
+    originCentralCrossing_unitSeparator_northeast_of_nonneg
+      hcircleB hBcross (center_four_cases_of_disjoint_origin hOB)
+      hB_x_nonneg hB_y_nonneg hunit hsep'⟩
+
+/--
 Representative right-half-plane central-crossing branch.
 
 By reflection, coordinate swap, and interchange of the two outside squares,

@@ -100,7 +100,11 @@ together with the strict support-box inequalities above.
 It also proves that every unit support-function separator between the
 normalized central square and this upper-right crossing square points
 northeast; southeast or northwest separators would contradict the sharp support
-box, and southwest separators point away from the center.
+box, and southwest separators point away from the center.  The same northeast
+separator conclusion is now checked for any central-crossing square whose
+center lies in the closed first quadrant: if the outside-center split supplies
+the vertical coordinate instead of the horizontal one, Lean swaps coordinates
+and applies the same representative argument.
 It also packages the adjacent-side branches for arbitrarily rotated outside
 squares once the corresponding coordinate gap has been supplied; for the
 right/upper branch this gap is
