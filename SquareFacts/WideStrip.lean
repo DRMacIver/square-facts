@@ -48,6 +48,81 @@ lemma nat_le_floor_add_one_of_pred_le
       omega
 
 /--
+One-dimensional ordered interval packing.
+
+For `k` intervals `[l i, u i]` whose lengths are at least one, whose right
+endpoints stay below `U`, and whose consecutive intervals are ordered and
+non-overlapping, the ambient span from `L` to `U` has length at least `k`.
+This is the abstract counting step used in the exact very-narrow strip proof
+after the line-chord intervals have been sorted.
+-/
+lemma ordered_unit_interval_chain_card_le_span
+    {k : ℕ} {L U : ℝ} {l u : ℕ → ℝ}
+    (hLU : L ≤ U)
+    (hfirst : L ≤ l 0)
+    (hupper : ∀ i, i < k → u i ≤ U)
+    (hlen : ∀ i, i < k → 1 ≤ u i - l i)
+    (horder : ∀ i, i + 1 < k → u i ≤ l (i + 1)) :
+    (k : ℝ) ≤ U - L := by
+  induction k generalizing L l u with
+  | zero =>
+      norm_num
+      linarith
+  | succ k ih =>
+      cases k with
+      | zero =>
+          have hlen0 := hlen 0 (by omega)
+          have hupper0 := hupper 0 (by omega)
+          norm_num
+          linarith
+      | succ k =>
+          have hgap : 1 ≤ l 1 - l 0 := by
+            have hlen0 := hlen 0 (by omega)
+            have horder0 := horder 0 (by omega)
+            linarith
+          have hLU_rest : l 1 ≤ U := by
+            have hlen1 := hlen 1 (by omega)
+            have hupper1 := hupper 1 (by omega)
+            linarith
+          have hrest :
+              ((Nat.succ k : ℕ) : ℝ) ≤ U - l 1 := by
+            exact ih
+              (L := l 1)
+              (l := fun i => l (i + 1)) (u := fun i => u (i + 1))
+              hLU_rest (by rfl)
+              (fun i hi => hupper (i + 1) (by omega))
+              (fun i hi => hlen (i + 1) (by omega))
+              (fun i hi => by
+                simpa [Nat.add_assoc] using horder (i + 1) (by omega))
+          norm_num at hrest ⊢
+          linarith
+
+/--
+Endpoint-chord interval packing for the exact very-narrow strip proof.
+
+If the two endpoint squares reserve half-unit intervals at the two ends of a
+segment of length `ell`, and the `k` middle chord intervals of length at least
+one have been sorted between those endpoint half-chords, then `k + 1 ≤ ell`.
+-/
+lemma ordered_middle_unit_intervals_endpoint_distance_lower
+    {k : ℕ} {ell : ℝ} {l u : ℕ → ℝ}
+    (hell : 1 ≤ ell)
+    (hleft : (1 : ℝ) / 2 ≤ l 0)
+    (hright : ∀ i, i < k → u i ≤ ell - (1 : ℝ) / 2)
+    (hlen : ∀ i, i < k → 1 ≤ u i - l i)
+    (horder : ∀ i, i + 1 < k → u i ≤ l (i + 1)) :
+    (k : ℝ) + 1 ≤ ell := by
+  have hLU : (1 : ℝ) / 2 ≤ ell - (1 : ℝ) / 2 := by
+    linarith
+  have hpack :
+      (k : ℝ) ≤ (ell - (1 : ℝ) / 2) - (1 : ℝ) / 2 :=
+    ordered_unit_interval_chain_card_le_span
+      (k := k) (L := (1 : ℝ) / 2) (U := ell - (1 : ℝ) / 2)
+      (l := l) (u := u)
+      hLU hleft hright hlen horder
+  linarith
+
+/--
 Odd-cardinality ordered upper-bound bridge for
 Corollary `cor:exact-wide-sheared-strip-bands`.
 
