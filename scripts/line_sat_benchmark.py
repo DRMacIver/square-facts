@@ -208,6 +208,21 @@ VARIANTS: dict[str, tuple[str, ...]] = {
         "--rotated-projection-cuts",
         "--orientation-cell-cuts",
     ),
+    "promoted-kmtotalizer-expanded-rect250-rotated-min-orientation-lazy": (
+        "--pairwise-mode",
+        "lazy",
+        "--lazy-pairwise-cut-mode",
+        "expanded",
+        "--rectangle-cut-mode",
+        "promoted-cardinality",
+        "--cardinality-encoding",
+        "kmtotalizer",
+        "--max-rectangle-checks",
+        "250",
+        "--rotated-projection-cuts",
+        "--orientation-cell-cuts",
+        "--orientation-cell-minimize",
+    ),
     "promoted-kmtotalizer-expanded-rect250-rotated-expanded-orientation-lazy": (
         "--pairwise-mode",
         "lazy",
@@ -1473,6 +1488,9 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
         "orientation_cell_expansion_seconds": (
             f"{float(result.get('orientation_cell_expansion_seconds', 0.0)):.6f}"
         ),
+        "orientation_cell_minimization_seconds": (
+            f"{float(result.get('orientation_cell_minimization_seconds', 0.0)):.6f}"
+        ),
         "pairwise_scan_seconds": (
             f"{float(result.get('cegar_pairwise_scan_seconds', 0.0)):.6f}"
         ),
@@ -1669,6 +1687,23 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
             "",
         ),
         "orientation_cell_period": result.get("orientation_cell_period", ""),
+        "orientation_cell_minimize": result.get("orientation_cell_minimize", ""),
+        "orientation_cell_minimize_min_size": result.get(
+            "orientation_cell_minimize_min_size",
+            "",
+        ),
+        "orientation_cell_minimize_max_size": result.get(
+            "orientation_cell_minimize_max_size",
+            "",
+        ),
+        "orientation_cell_max_minimization_checks": result.get(
+            "orientation_cell_max_minimization_checks",
+            "",
+        ),
+        "orientation_cell_minimization_timeout_seconds": result.get(
+            "orientation_cell_minimization_timeout_seconds",
+            "",
+        ),
         "orientation_cell_expansion_timeout_seconds": result.get(
             "orientation_cell_expansion_timeout_seconds",
             "",
@@ -1678,6 +1713,10 @@ def result_row(result: dict[str, object]) -> dict[str, object]:
             "",
         ),
         "orientation_cell_checks": result.get("orientation_cell_checks", ""),
+        "orientation_cell_minimization_checks": result.get(
+            "orientation_cell_minimization_checks",
+            "",
+        ),
         "orientation_cell_expansion_checks": result.get(
             "orientation_cell_expansion_checks",
             "",

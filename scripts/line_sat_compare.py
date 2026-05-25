@@ -53,6 +53,8 @@ DISPLAY_COLUMNS = (
     "orientation_cell_status",
     "orientation_cell_nodes",
     "orientation_cell_seconds",
+    "orientation_cell_minimization_checks",
+    "orientation_cell_minimization_seconds",
     "orientation_cell_expansion_checks",
     "orientation_cell_expansion_seconds",
     "triple_area_cuts_added",
@@ -255,6 +257,7 @@ def display_value(row: dict[str, str], column: str) -> str:
         "elapsed_seconds",
         "corner_sat_seconds",
         "orientation_cell_seconds",
+        "orientation_cell_minimization_seconds",
         "orientation_cell_expansion_seconds",
     } and value:
         try:

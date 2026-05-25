@@ -2622,6 +2622,20 @@ grid as the first concrete target.
       interrupt the cheap-cut churn (`--orientation-cell-period`), but on the
       heavy replay a 120-iteration run with period 25 still hits the limit
       after 33 exact orientation cuts and spends about `84s` in Rust checks.
+      Minimizing exact orientation no-goods to separately certified square
+      subsets is a much better use of the checker.  The new
+      `--orientation-cell-minimize` mode tests smaller localized subsets after
+      a full orientation-cell infeasibility and learns the first subset that the
+      Rust checker also proves infeasible.  On the same heavy replay, the
+      120-iteration periodic run drops from about `85.5s` with 33 five-square
+      orientation cuts to about `27.9s` with 12 three-square orientation cuts;
+      the minimization checks themselves take only about `0.09s` total.  A
+      longer run with a `10s` primary orientation timeout reaches 450 iterations
+      in about `73.6s`, after 62 minimized orientation cuts, but still ends with
+      a SAT abstraction whose terminal orientation check times out and whose
+      square search remains near the corner-centre boundary
+      (`max_overlap ~= 9.9e-4`).  This is a useful inner-loop improvement, not
+      yet an atlas proof for `1.37 x 1.46`.
 16. Park unavoidable-set search for now, but keep the workflow available for
     later proof mining.  Current state:
 
