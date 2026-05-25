@@ -705,6 +705,9 @@ SquareFacts.ElementaryObstructions.sameOrientation_local_origin_dot
 SquareFacts.ElementaryObstructions.sameOrientation_local_dotAt_left
 SquareFacts.ElementaryObstructions.sameOrientation_local_dotAt_right
 SquareFacts.ElementaryObstructions.wideStrip_three_openUnitSquares_construction
+SquareFacts.WideStrip.NmaxLowerWitness
+SquareFacts.WideStrip.NmaxUpperBound
+SquareFacts.WideStrip.NmaxValue
 SquareFacts.WideStrip.nat_le_floor_add_one_of_pred_le
 SquareFacts.WideStrip.ordered_unit_interval_chain_card_le_span
 SquareFacts.WideStrip.right_endpoint_le_left_endpoint_of_disjoint_Ioo_of_ordered_points
@@ -717,6 +720,7 @@ SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower_of_sh
 SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower_of_orderedRectangleAndWidth_le_tau
 SquareFacts.WideStrip.finite_middle_cardinality_bound_of_orderedRectangleAndWidth_le_tau
 SquareFacts.WideStrip.card_le_floor_diag_add_one_of_openUnitSquare_centers_in_very_narrow_strip
+SquareFacts.WideStrip.nmaxValue_very_narrow_strip
 SquareFacts.WideStrip.no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_five_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
@@ -827,9 +831,11 @@ reuse.
    hypothetical overlarge subfamily by height, chooses the bottom/top endpoint
    centers, enumerates the middle centers between them, and feeds the induced
    order and pairwise-disjointness data into the selected-endpoints theorem.
-   The remaining bridge for the TeX equality statement is to connect this
-   finite-cardinality upper bound, and the already-checked construction
-   families, to the project-level `N_max` presentation.  The
+   The project-level `N_max` presentation for finite packings is now explicit
+   as `NmaxLowerWitness`, `NmaxUpperBound`, and `NmaxValue`; the full
+   very-narrow equality is checked as `nmaxValue_very_narrow_strip`, using the
+   diagonal-chain construction for the lower bound and the finite-cardinality
+   theorem for the upper bound.  The
    offset chord package remains strict
    where the open-square model requires it.  The
    construction chapter now has checked

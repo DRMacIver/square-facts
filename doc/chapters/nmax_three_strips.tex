@@ -362,9 +362,11 @@ outer finite-cardinality wrapper is also checked: Lean sorts a hypothetical
 overlarge finite subfamily by height, chooses the bottom/top endpoint centers,
 enumerates the middle centers, and feeds the induced order and
 pairwise-disjointness data into the checked selected-endpoints theorem.  The
-remaining formalisation bridge for the displayed equality is to connect this
-finite-cardinality upper bound, and the checked construction families, to the
-project-level \(\Nmax\) presentation.
+project-level finite-packing presentation of \(\Nmax\) is now also explicit in
+Lean, with separate lower-witness and upper-bound halves; the displayed
+very-narrow equality is checked in that presentation by combining the
+diagonal-chain construction, including the zero-diagonal one-square case, with
+the finite-cardinality upper bound.
 
 Intersect all \(n\) squares with the endpoint line.  The two endpoint squares
 contribute inward half-chords of length at least \(1/2\).  For each middle

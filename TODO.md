@@ -159,9 +159,11 @@ Lean now also checks the outer finite-cardinality wrapper: a hypothetical
 overlarge finite subfamily is sorted by height, the bottom/top centers are used
 as endpoints, the middle centers are enumerated between them, and the induced
 order and pairwise-disjointness data feed the selected-endpoints theorem.  The
-remaining exact very-narrow bridge is to connect this finite-cardinality upper
-bound, and the already-checked diagonal-chain construction families, to the
-project-level `N_max` equality statement.  Lean
+project-level finite-packing presentation of `N_max` is now explicit as
+`NmaxLowerWitness`, `NmaxUpperBound`, and `NmaxValue`, and the exact
+very-narrow equality is checked as `nmaxValue_very_narrow_strip`, using the
+diagonal-chain construction for the lower bound and the finite-cardinality
+theorem for the upper bound.  Lean
 also checks Lemma
 `lem:wide-strip-obtuse-triple` in coordinate form and the upper-bound reduction
 in Theorem `thm:wide-three-square-sheared-threshold`, again with
@@ -943,6 +945,9 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau`,
   `SquareFacts.ElementaryObstructions.shortOffsetData_of_orderedRectangleAndWidth_le_tau`,
   `SquareFacts.ElementaryObstructions.endpointDistance_bounds_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau`,
+  `SquareFacts.WideStrip.NmaxLowerWitness`,
+  `SquareFacts.WideStrip.NmaxUpperBound`,
+  `SquareFacts.WideStrip.NmaxValue`,
   `SquareFacts.WideStrip.ordered_unit_interval_chain_card_le_span`,
   `SquareFacts.WideStrip.right_endpoint_le_left_endpoint_of_disjoint_Ioo_of_ordered_points`,
   `SquareFacts.WideStrip.ordered_interval_endpoints_of_disjoint_Ioo_chain`,
@@ -954,6 +959,7 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower_of_orderedRectangleAndWidth_le_tau`,
   `SquareFacts.WideStrip.finite_middle_cardinality_bound_of_orderedRectangleAndWidth_le_tau`,
   `SquareFacts.WideStrip.card_le_floor_diag_add_one_of_openUnitSquare_centers_in_very_narrow_strip`,
+  `SquareFacts.WideStrip.nmaxValue_very_narrow_strip`,
   and `SquareFacts.WideStrip.nat_le_floor_add_one_of_pred_le`:
   checked the width-`tau` height-ordered triple endpoint-distance core used in
   Theorem `thm:exact-very-narrow-strip`.  This proves the determinant area
@@ -970,12 +976,13 @@ used for the even wide-strip lower thresholds.
   height-ordered rectangle geometry, and the selected-endpoints cardinality
   bound `k + 2 <= floor(sqrt(w^2+h^2)) + 1`, and the outer finite-cardinality
   wrapper that sorts a hypothetical overlarge finite subfamily by height and
-  applies the selected-endpoints theorem.  The remaining Lean work for the TeX
-  equality statement is connecting this finite-cardinality upper bound, and the
-  checked diagonal-chain construction families, to the project-level `N_max`
-  presentation; the local endpoint, interval-ordering/counting, sorting,
-  endpoint-half-chord, short-offset interval-construction, ordered-rectangle
-  geometry, finite-family upper bound, and floor steps are checked.
+  applies the selected-endpoints theorem.  It also introduces the project-level
+  finite-packing `N_max` presentation and proves the very-narrow equality in
+  that presentation, including the zero-diagonal one-square lower-bound case
+  and the positive-diagonal chain lower bound.  The local endpoint,
+  interval-ordering/counting, sorting, endpoint-half-chord, short-offset
+  interval-construction, ordered-rectangle geometry, finite-family upper bound,
+  lower construction, and floor steps are checked.
 - `SquareFacts.ElementaryObstructions.horizontal_gap_le_rectangle_width`,
   `SquareFacts.ElementaryObstructions.vertical_gap_le_rectangle_height`,
   `SquareFacts.ElementaryObstructions.width_le_half_of_area_le_gap`,

@@ -12,6 +12,39 @@ open ElementaryObstructions
 
 abbrev Point := RectangleScore.Point
 
+universe u
+
+/-- A concrete `N_max(w,h) >= n` witness by `n` rotated open unit squares. -/
+def NmaxLowerWitness (w h : ℝ) (n : ℕ) : Prop :=
+  ∃ center : Fin n → Point, ∃ cos sin : Fin n → ℝ,
+    (∀ i, center i ∈ RectangleScore.rectangle w h) ∧
+    (∀ i, (cos i) ^ 2 + (sin i) ^ 2 = 1) ∧
+    Pairwise
+      (fun i j =>
+        Disjoint (openUnitSquare (center i) (cos i) (sin i))
+          (openUnitSquare (center j) (cos j) (sin j)))
+
+/-- The finite-family upper-bound half of `N_max(w,h) <= n`. -/
+def NmaxUpperBound (w h : ℝ) (n : ℕ) : Prop :=
+  ∀ {ι : Type u} [Fintype ι],
+    ∀ center : ι → Point, ∀ cos sin : ι → ℝ,
+      (∀ i, center i ∈ RectangleScore.rectangle w h) →
+      (∀ i, (cos i) ^ 2 + (sin i) ^ 2 = 1) →
+      Pairwise
+        (fun i j =>
+          Disjoint (openUnitSquare (center i) (cos i) (sin i))
+            (openUnitSquare (center j) (cos j) (sin j))) →
+      Fintype.card ι ≤ n
+
+/--
+Project-level finite-packing presentation of `N_max(w,h) = n`.
+
+The lower half supplies an explicit packing of `n` rotated unit squares.  The
+upper half bounds every finite pairwise-disjoint family by `n`.
+-/
+def NmaxValue (w h : ℝ) (n : ℕ) : Prop :=
+  NmaxLowerWitness w h n ∧ NmaxUpperBound.{u} w h n
+
 private lemma width_ne_zero_of_wideStrip
     {w : ℝ} (hw : 1 / Real.sqrt 2 ≤ w) :
     w ≠ 0 := by
@@ -730,6 +763,70 @@ theorem card_le_floor_diag_add_one_of_openUnitSquare_centers_in_very_narrow_stri
       hPQ hPM hMQ hMM
   dsimp [k] at hbound
   omega
+
+/--
+Exact finite-packing value for the very-narrow strip theorem.
+
+This is the Lean `N_max` presentation of Theorem
+`thm:exact-very-narrow-strip`: the diagonal-chain construction gives the lower
+bound, and
+`card_le_floor_diag_add_one_of_openUnitSquare_centers_in_very_narrow_strip`
+gives the finite-family upper bound.
+-/
+theorem nmaxValue_very_narrow_strip
+    {w h : ℝ}
+    (hw0 : 0 ≤ w)
+    (hh0 : 0 ≤ h)
+    (hwtau : w ≤ (Real.sqrt 2 - 1) / 2) :
+    NmaxValue.{u} w h (⌊Real.sqrt (w ^ 2 + h ^ 2)⌋₊ + 1) := by
+  let d : ℝ := Real.sqrt (w ^ 2 + h ^ 2)
+  have hrad_nonneg : 0 ≤ w ^ 2 + h ^ 2 := by
+    nlinarith [sq_nonneg w, sq_nonneg h]
+  have hd_nonneg : 0 ≤ d := by
+    exact Real.sqrt_nonneg _
+  have hcircle : w ^ 2 + h ^ 2 = d ^ 2 := by
+    simpa [d] using (Real.sq_sqrt hrad_nonneg).symm
+  constructor
+  · by_cases hd0 : d = 0
+    · have hfloor : ⌊d⌋₊ = 0 := by
+        rw [hd0]
+        norm_num
+      refine ⟨fun _ : Fin (⌊Real.sqrt (w ^ 2 + h ^ 2)⌋₊ + 1) => ((0, 0) : Point),
+        fun _ => (1 : ℝ), fun _ => (0 : ℝ), ?_, ?_, ?_⟩
+      · intro i
+        change (0 : ℝ) ∈ Set.Icc 0 w ∧ (0 : ℝ) ∈ Set.Icc 0 h
+        exact ⟨⟨le_rfl, hw0⟩, ⟨le_rfl, hh0⟩⟩
+      · intro i
+        norm_num
+      · intro i j hij
+        have hsub : Subsingleton (Fin (⌊Real.sqrt (w ^ 2 + h ^ 2)⌋₊ + 1)) := by
+          have hfloor' : ⌊Real.sqrt (w ^ 2 + h ^ 2)⌋₊ = 0 := by
+            simpa [d] using hfloor
+          rw [hfloor']
+          constructor
+          intro a b
+          ext
+          omega
+        exact False.elim (hij (Subsingleton.elim i j))
+    · have hd_pos : 0 < d := lt_of_le_of_ne hd_nonneg (Ne.symm hd0)
+      have hfloor_le : (⌊d⌋₊ : ℝ) ≤ d := Nat.floor_le hd_nonneg
+      have hconstruct :=
+        LatticeConstructions.diagonalChain_openUnitSquares_construction
+          (n := ⌊d⌋₊) (a := w) (b := h) (d := d)
+          hw0 hh0 hd_pos hcircle hfloor_le
+      rcases hconstruct with ⟨hmem, hunit, hdisj, _hcard⟩
+      refine ⟨
+        LatticeConstructions.diagonalChainCenter ⌊d⌋₊ w h d,
+        fun _ => w / d, fun _ => h / d, ?_, ?_, ?_⟩
+      · simpa [d] using hmem
+      · intro i
+        simpa using hunit
+      · simpa using hdisj
+  · intro ι hι center cos sin hcenter hcircle' hdisj
+    exact
+      card_le_floor_diag_add_one_of_openUnitSquare_centers_in_very_narrow_strip
+        (ι := ι) (w := w) (h := h)
+        hw0 hh0 hwtau center cos sin hcenter hcircle' hdisj
 
 /--
 Odd-cardinality ordered upper-bound bridge for
