@@ -216,12 +216,13 @@ For the opposite interval sign case, Lean now checks both ratio endpoints under
 the exact positivity hypotheses needed by the disjunctive threshold argument.
 This qualification is necessary: without positivity, these endpoint
 inequalities are false, but those cases already fall into the
-nonpositive-threshold branch.
-Thus the branch is also checked in the original absolute-value actual-support
-expression, as the threshold disjunction consumed by the adjacent-corner
-determinant criterion.  The remaining scalar work is to prove the endpoint
-wrapper for the opposite interval and the endpoint threshold inequalities and
-wrappers for the two one-sided sign intervals; it is not a new assumed input.
+nonpositive-threshold branch.  Lean also checks the corresponding conditional
+concavity interpolation and packages the nonzero-coordinate opposite interval in
+the original absolute-value actual-support expression, as the threshold
+disjunction consumed by the adjacent-corner determinant criterion.  The
+remaining scalar work is to close the zero-coordinate boundary of that opposite
+interval and the endpoint threshold inequalities and wrappers for the two
+one-sided sign intervals; it is not a new assumed input.
 Lean also applies the earlier not-southeast observation to the natural finite-axis
 relative-separation threshold: if either outside square's southeast-oriented
 displayed second normal supplies the separating axis, then the determinant is

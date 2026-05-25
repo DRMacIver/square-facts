@@ -391,6 +391,159 @@ lemma concave_quadratic_threshold_of_endpoints
     dsimp [Q] at hQ_t
     nlinarith
 
+private lemma concave_quadratic_threshold_of_left_nonpos_right_endpoint
+    {A B L l r t : ℝ}
+    (hl0 : 0 ≤ l) (hlt : l ≤ t) (htr : t ≤ r)
+    (hleft_nonpos : l * A + B ≤ 0)
+    (htpos : 0 < t * A + B)
+    (hright : (r * A + B) ^ 2 ≤ 4 * r * L) :
+    (t * A + B) ^ 2 ≤ 4 * t * L := by
+  have hlt_strict : l < t := by
+    by_contra hnot
+    have ht_le_l : t ≤ l := le_of_not_gt hnot
+    have ht_eq : t = l := le_antisymm ht_le_l hlt
+    subst t
+    linarith
+  have ht0 : 0 ≤ t := le_trans hl0 hlt
+  have hrpos : 0 < r := by linarith
+  have hApos : 0 < A := by
+    have hdiff : 0 < (t - l) * A := by nlinarith
+    nlinarith
+  have hB_nonpos : B ≤ 0 := by
+    nlinarith [mul_nonneg hl0 (le_of_lt hApos)]
+  have hright_pos : 0 < r * A + B := by
+    have hdiff_nonneg : 0 ≤ (r - t) * A :=
+      mul_nonneg (sub_nonneg.mpr htr) (le_of_lt hApos)
+    nlinarith
+  have hnegB_le : -B ≤ t * A := by nlinarith
+  have hnegB_nonneg : 0 ≤ -B := by linarith
+  have htA_nonneg : 0 ≤ t * A := mul_nonneg ht0 (le_of_lt hApos)
+  have hB_sq_le_tA_sq : B ^ 2 ≤ (t * A) ^ 2 := by
+    have hsquare := (sq_le_sq₀ hnegB_nonneg htA_nonneg).2 hnegB_le
+    nlinarith
+  have ht_sq_le_rt : t ^ 2 ≤ r * t := by
+    nlinarith [mul_nonneg ht0 (sub_nonneg.mpr htr)]
+  have hB_sq_le : B ^ 2 ≤ A ^ 2 * r * t := by
+    have hmul := mul_le_mul_of_nonneg_left ht_sq_le_rt (sq_nonneg A)
+    nlinarith
+  have hweighted :
+      r * (t * A + B) ^ 2 ≤ t * (r * A + B) ^ 2 := by
+    have hidentity :
+        t * (r * A + B) ^ 2 - r * (t * A + B) ^ 2 =
+          (r - t) * (A ^ 2 * r * t - B ^ 2) := by
+      ring
+    have hprod : 0 ≤ (r - t) * (A ^ 2 * r * t - B ^ 2) :=
+      mul_nonneg (sub_nonneg.mpr htr) (sub_nonneg.mpr hB_sq_le)
+    nlinarith
+  have hright_mul :
+      t * (r * A + B) ^ 2 ≤ t * (4 * r * L) :=
+    mul_le_mul_of_nonneg_left hright ht0
+  have hmain :
+      r * (t * A + B) ^ 2 ≤ r * (4 * t * L) := by
+    nlinarith
+  exact le_of_mul_le_mul_left hmain hrpos
+
+private lemma concave_quadratic_threshold_of_left_endpoint_right_nonpos
+    {A B L l r t : ℝ}
+    (hl0 : 0 ≤ l) (hlt : l ≤ t) (htr : t ≤ r)
+    (hleft_pos : 0 < l * A + B)
+    (hright_nonpos : r * A + B ≤ 0)
+    (htpos : 0 < t * A + B)
+    (hleft : (l * A + B) ^ 2 ≤ 4 * l * L) :
+    (t * A + B) ^ 2 ≤ 4 * t * L := by
+  have htr_strict : t < r := by
+    by_contra hnot
+    have hr_le_t : r ≤ t := le_of_not_gt hnot
+    have hr_eq : r = t := le_antisymm hr_le_t htr
+    subst r
+    linarith
+  have ht0 : 0 ≤ t := le_trans hl0 hlt
+  have hlpos : 0 < l := by
+    by_contra hnot
+    have hl_nonpos : l ≤ 0 := le_of_not_gt hnot
+    have hl_eq : l = 0 := le_antisymm hl_nonpos hl0
+    subst l
+    have hBpos : 0 < B := by simpa using hleft_pos
+    have hsquare_pos : 0 < B ^ 2 := sq_pos_of_ne_zero (ne_of_gt hBpos)
+    nlinarith
+  have hAneg : A < 0 := by
+    have hdiff : (r - t) * A < 0 := by nlinarith
+    nlinarith
+  have htA_nonpos : t * A ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos ht0 (le_of_lt hAneg)
+  have hBpos : 0 < B := by nlinarith
+  have hneg_tA_nonneg : 0 ≤ -(t * A) := by nlinarith
+  have hneg_tA_le_B : -(t * A) ≤ B := by nlinarith
+  have htA_sq_le_B_sq : (t * A) ^ 2 ≤ B ^ 2 := by
+    have hsquare := (sq_le_sq₀ hneg_tA_nonneg (le_of_lt hBpos)).2 hneg_tA_le_B
+    nlinarith
+  have hlt_sq : A ^ 2 * l * t ≤ A ^ 2 * t ^ 2 := by
+    have hmul := mul_le_mul_of_nonneg_left hlt (mul_nonneg (sq_nonneg A) ht0)
+    nlinarith
+  have hlt_sq_le_B : A ^ 2 * l * t ≤ B ^ 2 := by
+    nlinarith
+  have hweighted :
+      l * (t * A + B) ^ 2 ≤ t * (l * A + B) ^ 2 := by
+    have hidentity :
+        t * (l * A + B) ^ 2 - l * (t * A + B) ^ 2 =
+          (t - l) * (B ^ 2 - A ^ 2 * l * t) := by
+      ring
+    have hprod : 0 ≤ (t - l) * (B ^ 2 - A ^ 2 * l * t) :=
+      mul_nonneg (sub_nonneg.mpr hlt) (sub_nonneg.mpr hlt_sq_le_B)
+    nlinarith
+  have hleft_mul :
+      t * (l * A + B) ^ 2 ≤ t * (4 * l * L) :=
+    mul_le_mul_of_nonneg_left hleft ht0
+  have hmain :
+      l * (t * A + B) ^ 2 ≤ l * (4 * t * L) := by
+    nlinarith
+  exact le_of_mul_le_mul_left hmain hlpos
+
+/--
+Concavity interpolation on the positive part of a linear threshold.
+
+For the reversed sign interval, the endpoint square inequalities are only true
+when the corresponding endpoint threshold is positive.  If one endpoint
+threshold is nonpositive, the zero of the linear threshold supplies the missing
+concavity endpoint, where the squared part vanishes.
+-/
+lemma concave_quadratic_threshold_of_conditional_endpoints
+    {A B L l r t : ℝ}
+    (hl0 : 0 ≤ l) (hlr : l ≤ r) (hlt : l ≤ t) (htr : t ≤ r)
+    (htpos : 0 < t * A + B)
+    (hl : 0 < l * A + B → (l * A + B) ^ 2 ≤ 4 * l * L)
+    (hr : 0 < r * A + B → (r * A + B) ^ 2 ≤ 4 * r * L) :
+    (t * A + B) ^ 2 ≤ 4 * t * L := by
+  by_cases hleft_pos : 0 < l * A + B
+  · by_cases hright_pos : 0 < r * A + B
+    · exact concave_quadratic_threshold_of_endpoints
+        hlr hlt htr (hl hleft_pos) (hr hright_pos)
+    · exact concave_quadratic_threshold_of_left_endpoint_right_nonpos
+        hl0 hlt htr hleft_pos (le_of_not_gt hright_pos) htpos (hl hleft_pos)
+  · by_cases hright_pos : 0 < r * A + B
+    · exact concave_quadratic_threshold_of_left_nonpos_right_endpoint
+        hl0 hlt htr (le_of_not_gt hleft_pos) htpos (hr hright_pos)
+    · have hleft_nonpos : l * A + B ≤ 0 := le_of_not_gt hleft_pos
+      have hright_nonpos : r * A + B ≤ 0 := le_of_not_gt hright_pos
+      have hrl_pos : 0 < r - l := by
+        by_contra hnot
+        have hr_le_l : r ≤ l := by linarith
+        have hr_eq : r = l := le_antisymm hr_le_l hlr
+        have ht_eq : t = l := le_antisymm (le_trans htr (by linarith)) hlt
+        subst t
+        linarith
+      have hinterp :
+          (r - l) * (t * A + B) =
+            (r - t) * (l * A + B) + (t - l) * (r * A + B) := by
+        ring
+      have hnonpos :
+          (r - l) * (t * A + B) ≤ 0 := by
+        rw [hinterp]
+        exact add_nonpos
+          (mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr htr) hleft_nonpos)
+          (mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hlt) hright_nonpos)
+      nlinarith [mul_pos hrl_pos htpos]
+
 /--
 Representative sign simplification for the northwest actual-support threshold.
 
@@ -1742,6 +1895,134 @@ lemma actualSupport_upper_endpoint_threshold_of_pos_neg_cross_ge_of_pos
     rw [hleft, hright]
     exact hscaled
   exact le_of_mul_le_mul_left hmul (sq_pos_of_ne_zero hc)
+
+/--
+Reversed representative northwest sign case in the positive-threshold,
+nonzero-coordinate regime.
+
+The sign hypotheses place `α / β` between `q / p` and `s / c`.  On this
+interval the endpoint inequalities are only valid on the positive part of the
+linear threshold, so the proof uses
+`concave_quadratic_threshold_of_conditional_endpoints` rather than the
+unconditional endpoint interpolation used by the representative interval.
+-/
+lemma actualSupport_threshold_sq_of_pos_neg_signs_cross_ge_of_pos
+    {α β c s p q : ℝ}
+    (hβpos : 0 < β) (hcpos : 0 < c) (hppos : 0 < p)
+    (hs0 : 0 ≤ s) (hq0 : 0 ≤ q)
+    (hcircle₁ : c ^ 2 + s ^ 2 = 1)
+    (hcircle₂ : p ^ 2 + q ^ 2 = 1)
+    (hB : α * c ≤ β * s)
+    (hC : β * q ≤ α * p)
+    (hpositive :
+      0 < α * (1 + 2 * c - p - q) + β * (1 - c - s + 2 * q)) :
+    (α * (1 + 2 * c - p - q) + β * (1 - c - s + 2 * q)) ^ 2
+      ≤ 4 * α * β * ((1 + c + s) * (1 + p + q) - 4) := by
+  let A : ℝ := 1 + 2 * c - p - q
+  let B : ℝ := 1 - c - s + 2 * q
+  let L : ℝ := (1 + c + s) * (1 + p + q) - 4
+  have hc0 : 0 ≤ c := le_of_lt hcpos
+  have hp0 : 0 ≤ p := le_of_lt hppos
+  have hβne : β ≠ 0 := ne_of_gt hβpos
+  have hratio := ratio_bounds_of_pos_neg_signs
+    (α := α) (β := β) (c := c) (s := s) (p := p) (q := q)
+    hβpos hcpos hppos hB hC
+  have horder : q * c ≤ s * p :=
+    orientation_cross_ge_of_pos_neg_signs hβpos hcpos hppos hB hC
+  have hl0 : 0 ≤ q / p := by
+    positivity
+  have htpos : 0 < (α / β) * A + B := by
+    have hmul := mul_pos hβpos hpositive
+    have hrewrite :
+        β * ((α / β) * A + B) =
+          α * (1 + 2 * c - p - q) + β * (1 - c - s + 2 * q) := by
+      dsimp [A, B]
+      field_simp [hβne]
+    nlinarith
+  have hendpoint :
+      ((α / β) * A + B) ^ 2 ≤ 4 * (α / β) * L := by
+    refine concave_quadratic_threshold_of_conditional_endpoints
+      (A := A) (B := B) (L := L)
+      (l := q / p) (r := s / c) (t := α / β)
+      hl0 (le_trans hratio.1 hratio.2) hratio.1 hratio.2 htpos ?_ ?_
+    · intro hpos
+      simpa [A, B, L] using
+        actualSupport_lower_endpoint_threshold_of_pos_neg_cross_ge_of_pos
+          hc0 hs0 hppos hq0 hcircle₁ hcircle₂ horder hpos
+    · intro hpos
+      simpa [A, B, L] using
+        actualSupport_upper_endpoint_threshold_of_pos_neg_cross_ge_of_pos
+          hcpos hs0 hp0 hq0 hcircle₁ hcircle₂ horder hpos
+  have hscale := mul_le_mul_of_nonneg_left hendpoint (sq_nonneg β)
+  have hleft_scale :
+      β ^ 2 * (((α / β) * A + B) ^ 2) =
+        (α * (1 + 2 * c - p - q) + β * (1 - c - s + 2 * q)) ^ 2 := by
+    dsimp [A, B]
+    field_simp [hβne]
+  have hright_scale :
+      β ^ 2 * (4 * (α / β) * L) =
+        4 * α * β * ((1 + c + s) * (1 + p + q) - 4) := by
+    dsimp [L]
+    field_simp [hβne]
+  rw [hleft_scale, hright_scale] at hscale
+  simpa [A, B, L, mul_comm, mul_left_comm, mul_assoc] using hscale
+
+/--
+Actual absolute-value disjunction for the reversed representative northwest
+sign interval, in the nonzero-coordinate regime.
+-/
+lemma actualSupport_threshold_disjunction_of_pos_neg_signs_cross_ge_of_pos
+    {α β c s p q : ℝ}
+    (hβpos : 0 < β) (hcpos : 0 < c) (hppos : 0 < p)
+    (hs0 : 0 ≤ s) (hq0 : 0 ≤ q)
+    (hcircle₁ : c ^ 2 + s ^ 2 = 1)
+    (hcircle₂ : p ^ 2 + q ^ 2 = 1)
+    (hB : α * c ≤ β * s)
+    (hC : β * q ≤ α * p) :
+    α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+        - ((|β * s - α * c| + α * s + β * c) / 2
+            + (|β * q - α * p| + α * q + β * p) / 2) ≤ 0 ∨
+      (α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+          - ((|β * s - α * c| + α * s + β * c) / 2
+              + (|β * q - α * p| + α * q + β * p) / 2)) ^ 2
+        ≤ 4 * α * β *
+          ((((1 : ℝ) + c + s) / 2) * (((1 : ℝ) + p + q) / 2) - 1) := by
+  by_cases hthreshold_nonpos :
+      α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+          - ((|β * s - α * c| + α * s + β * c) / 2
+              + (|β * q - α * p| + α * q + β * p) / 2) ≤ 0
+  · exact Or.inl hthreshold_nonpos
+  · refine Or.inr ?_
+    have hthreshold_pos :
+        0 <
+          α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+            - ((|β * s - α * c| + α * s + β * c) / 2
+                + (|β * q - α * p| + α * q + β * p) / 2) :=
+      lt_of_not_ge hthreshold_nonpos
+    have hexpr :=
+      actualSupport_threshold_expr_of_pos_neg_signs
+        (α := α) (β := β) (c := c) (s := s) (p := p) (q := q) hB hC
+    have hpositive :
+        0 < α * (1 + 2 * c - p - q) + β * (1 - c - s + 2 * q) := by
+      rw [hexpr] at hthreshold_pos
+      nlinarith
+    have hsimp :=
+      actualSupport_threshold_sq_of_pos_neg_signs_cross_ge_of_pos
+        (α := α) (β := β) (c := c) (s := s) (p := p) (q := q)
+        hβpos hcpos hppos hs0 hq0 hcircle₁ hcircle₂ hB hC hpositive
+    calc
+      (α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+            - ((|β * s - α * c| + α * s + β * c) / 2
+                + (|β * q - α * p| + α * q + β * p) / 2)) ^ 2
+          = ((α * (1 + 2 * c - p - q) + β * (1 - c - s + 2 * q)) / 2) ^ 2 := by
+        rw [hexpr]
+      _ = (α * (1 + 2 * c - p - q) + β * (1 - c - s + 2 * q)) ^ 2 / 4 := by
+        ring
+      _ ≤ (4 * α * β * ((1 + c + s) * (1 + p + q) - 4)) / 4 := by
+        exact div_le_div_of_nonneg_right hsimp (by norm_num)
+      _ = 4 * α * β *
+            ((((1 : ℝ) + c + s) / 2) * (((1 : ℝ) + p + q) / 2) - 1) := by
+        ring
 
 private lemma axisSupport_q_mul_one_add_sub_le
     {p q : ℝ} (_hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
