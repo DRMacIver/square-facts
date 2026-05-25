@@ -550,6 +550,40 @@ lemma ratio_bounds_of_pos_pos_signs
     nlinarith
 
 /--
+The representative northwest sign interval forces the corresponding
+first-quadrant orientation cross-order.
+-/
+lemma orientation_cross_le_of_neg_pos_signs
+    {α β c s p q : ℝ}
+    (hβpos : 0 < β) (hcpos : 0 < c) (hppos : 0 < p)
+    (hB : β * s ≤ α * c)
+    (hC : α * p ≤ β * q) :
+    p * s ≤ q * c := by
+  have hratio := ratio_bounds_of_neg_pos_signs
+    (α := α) (β := β) (c := c) (s := s) (p := p) (q := q)
+    hβpos hcpos hppos hB hC
+  have hratio_cross : s / c ≤ q / p := le_trans hratio.1 hratio.2
+  rw [div_le_div_iff₀ hcpos hppos] at hratio_cross
+  simpa [mul_comm, mul_left_comm, mul_assoc] using hratio_cross
+
+/--
+The reversed northwest sign interval forces the reverse first-quadrant
+orientation cross-order.
+-/
+lemma orientation_cross_ge_of_pos_neg_signs
+    {α β c s p q : ℝ}
+    (hβpos : 0 < β) (hcpos : 0 < c) (hppos : 0 < p)
+    (hB : α * c ≤ β * s)
+    (hC : β * q ≤ α * p) :
+    q * c ≤ s * p := by
+  have hratio := ratio_bounds_of_pos_neg_signs
+    (α := α) (β := β) (c := c) (s := s) (p := p) (q := q)
+    hβpos hcpos hppos hB hC
+  have hratio_cross : q / p ≤ s / c := le_trans hratio.1 hratio.2
+  rw [div_le_div_iff₀ hppos hcpos] at hratio_cross
+  simpa [mul_comm, mul_left_comm, mul_assoc] using hratio_cross
+
+/--
 Endpoint-coordinate order from the first-quadrant orientation cross-order.
 
 For nonnegative unit orientations `(c, s)` and `(p, q)`, the inequality
@@ -572,6 +606,30 @@ lemma endpoint_coordinate_order_of_cross_le
   have hs_sq_le_q_sq : s ^ 2 ≤ q ^ 2 := by nlinarith
   exact ⟨(sq_le_sq₀ hp0 hc0).1 hp_sq_le_c_sq,
     (sq_le_sq₀ hs0 hq0).1 hs_sq_le_q_sq⟩
+
+/--
+Endpoint-coordinate order from the reverse first-quadrant orientation
+cross-order.
+
+For nonnegative unit orientations `(c, s)` and `(p, q)`, the inequality
+`q * c <= s * p` says that the first orientation is counterclockwise from the
+second inside the first quadrant.  In coordinates this forces `c <= p` and
+`q <= s`.
+-/
+lemma endpoint_coordinate_order_of_cross_ge
+    {c s p q : ℝ}
+    (hc0 : 0 ≤ c) (hs0 : 0 ≤ s) (hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
+    (hcircle₁ : c ^ 2 + s ^ 2 = 1)
+    (hcircle₂ : p ^ 2 + q ^ 2 = 1)
+    (horder : q * c ≤ s * p) :
+    c ≤ p ∧ q ≤ s := by
+  have hmul_nonneg : 0 ≤ q * c := mul_nonneg hq0 hc0
+  have hsq_order : (q * c) ^ 2 ≤ (s * p) ^ 2 :=
+    (sq_le_sq₀ hmul_nonneg (mul_nonneg hs0 hp0)).2 horder
+  have hc_sq_le_p_sq : c ^ 2 ≤ p ^ 2 := by nlinarith
+  have hq_sq_le_s_sq : q ^ 2 ≤ s ^ 2 := by nlinarith
+  exact ⟨(sq_le_sq₀ hc0 hp0).1 hc_sq_le_p_sq,
+    (sq_le_sq₀ hq0 hs0).1 hq_sq_le_s_sq⟩
 
 /--
 The first-quadrant coordinates of a unit direction have sum at least `1`.
@@ -1072,13 +1130,8 @@ lemma actualSupport_threshold_sq_of_neg_pos_signs_cross_le
       ≤ 4 * α * β * ((1 + c + s) * (1 + p + q) - 4) := by
   have hp0 : 0 ≤ p := le_of_lt hppos
   have hc0 : 0 ≤ c := le_of_lt hcpos
-  have hratio := ratio_bounds_of_neg_pos_signs
-    (α := α) (β := β) (c := c) (s := s) (p := p) (q := q)
-    hβpos hcpos hppos hB hC
   have horder : p * s ≤ q * c := by
-    have hratio_cross : s / c ≤ q / p := le_trans hratio.1 hratio.2
-    rw [div_le_div_iff₀ hcpos hppos] at hratio_cross
-    simpa [mul_comm, mul_left_comm, mul_assoc] using hratio_cross
+    exact orientation_cross_le_of_neg_pos_signs hβpos hcpos hppos hB hC
   exact actualSupport_threshold_sq_of_neg_pos_signs_of_endpoint_thresholds
     (α := α) (β := β) (c := c) (s := s) (p := p) (q := q)
     hβpos hcpos hppos hB hC

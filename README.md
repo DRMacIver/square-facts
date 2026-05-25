@@ -481,7 +481,10 @@ SquareFacts.ElementaryObstructions.ratio_bounds_of_neg_pos_signs
 SquareFacts.ElementaryObstructions.ratio_bounds_of_neg_neg_signs
 SquareFacts.ElementaryObstructions.ratio_bounds_of_pos_neg_signs
 SquareFacts.ElementaryObstructions.ratio_bounds_of_pos_pos_signs
+SquareFacts.ElementaryObstructions.orientation_cross_le_of_neg_pos_signs
+SquareFacts.ElementaryObstructions.orientation_cross_ge_of_pos_neg_signs
 SquareFacts.ElementaryObstructions.endpoint_coordinate_order_of_cross_le
+SquareFacts.ElementaryObstructions.endpoint_coordinate_order_of_cross_ge
 SquareFacts.ElementaryObstructions.one_le_add_of_nonneg_unit
 SquareFacts.ElementaryObstructions.actualSupport_left_endpoint_threshold_of_same_orientation
 SquareFacts.ElementaryObstructions.actualSupport_right_endpoint_threshold_of_same_orientation
@@ -1011,7 +1014,9 @@ reuse.
    ratio lower, upper, or interval bounds.  For the representative interval
    case it also checks the concave-quadratic interpolation step that reduces an
    intermediate ratio to endpoint threshold inequalities.  It also checks the
-   endpoint-coordinate order forced by the orientation cross-inequality, both
+   orientation cross-order consequences of the two interval sign cases and the
+   endpoint-coordinate orders forced by both cross-order directions.  For the
+   representative interval it checks both
    same-orientation endpoint inequalities, the horizontal and vertical boundary
    inequalities for the left ratio endpoint, the full left endpoint inequality
    under that cross-order, the full right endpoint inequality under that
