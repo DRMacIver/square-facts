@@ -400,6 +400,34 @@ def parse_extra_lines(texts: Sequence[str], name: str) -> list[Fraction]:
     return values
 
 
+def load_extra_lines_from_results(paths: Sequence[Path]) -> tuple[list[Fraction], list[Fraction]]:
+    x_values: list[Fraction] = []
+    y_values: list[Fraction] = []
+    for path in paths:
+        try:
+            with path.open() as file:
+                payload = json.load(file)
+        except FileNotFoundError as error:
+            raise SystemExit(f"--extra-lines-from-result does not exist: {path}") from error
+        except json.JSONDecodeError as error:
+            raise SystemExit(f"--extra-lines-from-result is not valid JSON: {path}") from error
+        if not isinstance(payload, dict):
+            raise SystemExit(f"--extra-lines-from-result must contain a JSON object: {path}")
+        for key, target in (("x_lines", x_values), ("y_lines", y_values)):
+            raw_lines = payload.get(key)
+            if not isinstance(raw_lines, list):
+                raise SystemExit(
+                    f"--extra-lines-from-result {path} does not contain a {key} list"
+                )
+            for value in raw_lines:
+                if not isinstance(value, (str, int, float)):
+                    raise SystemExit(
+                        f"--extra-lines-from-result {path} has a non-scalar {key} entry"
+                    )
+                target.append(parse_fraction(str(value), f"{path}:{key}"))
+    return x_values, y_values
+
+
 def build_lines(
     *,
     a: Fraction,
@@ -4935,6 +4963,9 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         raise SystemExit("--rectangle-check-growth-factor must be at least 2")
     extra_x = parse_extra_lines(args.extra_x_line, "--extra-x-line")
     extra_y = parse_extra_lines(args.extra_y_line, "--extra-y-line")
+    replay_x, replay_y = load_extra_lines_from_results(args.extra_lines_from_result)
+    extra_x.extend(replay_x)
+    extra_y.extend(replay_y)
     if args.break_vertical_reflection:
         extra_y.append(b / 2)
     denominator = lcm(
@@ -6963,6 +6994,17 @@ def build_parser() -> argparse.ArgumentParser:
         action="append",
         default=[],
         help="extra horizontal line coordinate; may be repeated or comma-separated",
+    )
+    parser.add_argument(
+        "--extra-lines-from-result",
+        type=Path,
+        action="append",
+        default=[],
+        help=(
+            "reuse the x_lines and y_lines from a previous line-SAT JSON result; "
+            "useful for replaying a refined abstraction with stronger terminal "
+            "checks"
+        ),
     )
     parser.add_argument("--report-violations", type=int, default=5)
     parser.add_argument("--report-order-bounds", type=int, default=20)

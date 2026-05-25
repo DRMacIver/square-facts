@@ -2592,6 +2592,16 @@ grid as the first concrete target.
       proof route still has a real gap: the center-area lemma only applies to
       non-obtuse triples, so a small-area triple from the pigeonhole argument
       is not by itself a contradiction.
+      The refined-line replay option (`--extra-lines-from-result`) makes it
+      easy to reuse the 31-by-40 heavy survivor line set with stronger terminal
+      checks.  On that line set, the Rust orientation checker proves the tight
+      corner-centre survivor cell infeasible in about 19k nodes and exact
+      replay reaches orientation no-goods from iteration 75 onward, but a
+      100-iteration replay still leaves neighboring survivors after 23 exact
+      orientation cuts.  The existing expanded-orientation mode does not
+      generalize these boxes here (coverage stays 1), so this looks more like
+      a proof-mining signal for a reciprocal corner-centre obstruction than a
+      finished SAT-only proof path.
 16. Park unavoidable-set search for now, but keep the workflow available for
     later proof mining.  Current state:
 
