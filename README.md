@@ -716,6 +716,7 @@ SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower
 SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower_of_shortOffset
 SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower_of_orderedRectangleAndWidth_le_tau
 SquareFacts.WideStrip.finite_middle_cardinality_bound_of_orderedRectangleAndWidth_le_tau
+SquareFacts.WideStrip.card_le_floor_diag_add_one_of_openUnitSquare_centers_in_very_narrow_strip
 SquareFacts.WideStrip.no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_five_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
@@ -822,10 +823,13 @@ reuse.
    It now proves those per-middle hypotheses from the height-ordered rectangle
    geometry and packages the selected-endpoints cardinality bound
    `k + 2 <= floor(sqrt(w^2+h^2)) + 1`.  The remaining theorem-level work
-   there is the outer finite-family wrapper: choose the bottom/top endpoint
-   centers, enumerate the middle centers between them, and feed the induced
-   order and pairwise-disjointness data into the checked selected-endpoints
-   theorem.  The
+   there has also been checked at the finite-cardinality level: Lean sorts a
+   hypothetical overlarge subfamily by height, chooses the bottom/top endpoint
+   centers, enumerates the middle centers between them, and feeds the induced
+   order and pairwise-disjointness data into the selected-endpoints theorem.
+   The remaining bridge for the TeX equality statement is to connect this
+   finite-cardinality upper bound, and the already-checked construction
+   families, to the project-level `N_max` presentation.  The
    offset chord package remains strict
    where the open-square model requires it.  The
    construction chapter now has checked

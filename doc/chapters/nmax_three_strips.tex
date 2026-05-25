@@ -358,10 +358,13 @@ closed short-offset assembly that constructs those middle intervals from
 per-square signed-offset and foot-between hypotheses.  It now also proves those
 per-middle hypotheses from the height-ordered rectangle geometry and packages
 the selected-endpoints cardinality bound \(k+2\leq\floor D+1\).  The remaining
-theorem-level formalisation work is the outer finite-family wrapper: choose the
-bottom/top endpoint centers, enumerate the middle centers, and feed the induced
-order and pairwise-disjointness data into the checked selected-endpoints
-theorem.
+outer finite-cardinality wrapper is also checked: Lean sorts a hypothetical
+overlarge finite subfamily by height, chooses the bottom/top endpoint centers,
+enumerates the middle centers, and feeds the induced order and
+pairwise-disjointness data into the checked selected-endpoints theorem.  The
+remaining formalisation bridge for the displayed equality is to connect this
+finite-cardinality upper bound, and the checked construction families, to the
+project-level \(\Nmax\) presentation.
 
 Intersect all \(n\) squares with the endpoint line.  The two endpoint squares
 contribute inward half-chords of length at least \(1/2\).  For each middle

@@ -575,6 +575,163 @@ lemma finite_middle_cardinality_bound_of_orderedRectangleAndWidth_le_tau
     (n := k + 2) (D := Real.sqrt (w ^ 2 + h ^ 2)) hpred
 
 /--
+Finite bookkeeping wrapper for cardinality obstructions.
+
+If every embedding of `n + 1` distinct indices is impossible, then the finite
+family has cardinality at most `n`.
+-/
+private lemma card_le_of_no_succ_embedding
+    {ι : Type*} [Fintype ι] (n : ℕ)
+    (hno : ∀ _e : Fin (n + 1) ↪ ι, False) :
+    Fintype.card ι ≤ n := by
+  classical
+  by_contra hnot
+  have hsucc : n + 1 ≤ Fintype.card ι := by omega
+  have hcard : Fintype.card (Fin (n + 1)) ≤ Fintype.card ι := by
+    simpa using hsucc
+  exact hno (Classical.choice (Function.Embedding.nonempty_of_card_le hcard))
+
+/--
+Finite-cardinality upper bound for the exact very-narrow strip theorem.
+
+If `0 <= w <= (sqrt 2 - 1) / 2`, any finite pairwise-disjoint family of
+rotated unit-square interiors with centers in the `w × h` rectangle has at
+most `floor(sqrt(w^2+h^2)) + 1` members.  The proof sorts a hypothetical
+subfamily of one more center by height, takes the bottom and top centers as
+endpoints, and feeds the intervening centers to the selected-endpoints wrapper.
+-/
+theorem card_le_floor_diag_add_one_of_openUnitSquare_centers_in_very_narrow_strip
+    {ι : Type*} [Fintype ι] {w h : ℝ}
+    (hw0 : 0 ≤ w)
+    (hh0 : 0 ≤ h)
+    (hwtau : w ≤ (Real.sqrt 2 - 1) / 2)
+    (center : ι → Point) (cos sin : ι → ℝ)
+    (hcenter : ∀ i, center i ∈ RectangleScore.rectangle w h)
+    (hcircle : ∀ i, (cos i) ^ 2 + (sin i) ^ 2 = 1)
+    (hdisj :
+      Pairwise
+        (fun i j =>
+          Disjoint (openUnitSquare (center i) (cos i) (sin i))
+            (openUnitSquare (center j) (cos j) (sin j)))) :
+    Fintype.card ι ≤ ⌊Real.sqrt (w ^ 2 + h ^ 2)⌋₊ + 1 := by
+  classical
+  let k : ℕ := ⌊Real.sqrt (w ^ 2 + h ^ 2)⌋₊
+  change Fintype.card ι ≤ k + 1
+  refine card_le_of_no_succ_embedding (n := k + 1) ?_
+  intro e
+  let height : Fin (k + 1 + 1) → ℝ := fun j => (center (e j)).2
+  let σ : Equiv.Perm (Fin (k + 1 + 1)) := Tuple.sort height
+  let idx : Fin (k + 1 + 1) → ι := fun j => e (σ j)
+  let lo : Fin (k + 1 + 1) := ⟨0, by omega⟩
+  let hi : Fin (k + 1 + 1) := ⟨k + 1, by omega⟩
+  let mid : Fin k → Fin (k + 1 + 1) := fun i => ⟨i.1 + 1, by
+    have hi_lt := i.2
+    omega⟩
+  let p : Point := center (idx lo)
+  let q : Point := center (idx hi)
+  let m : Fin k → Point := fun i => center (idx (mid i))
+  let cM : Fin k → ℝ := fun i => cos (idx (mid i))
+  let sM : Fin k → ℝ := fun i => sin (idx (mid i))
+  have hmono : Monotone (height ∘ σ) := Tuple.monotone_sort height
+  have idx_ne {a b : Fin (k + 1 + 1)} (hab : a ≠ b) : idx a ≠ idx b := by
+    dsimp [idx]
+    intro heq
+    have hσ : σ a = σ b := e.injective heq
+    exact hab (Equiv.injective σ hσ)
+  have hlo_mid_ne : ∀ i, idx lo ≠ idx (mid i) := by
+    intro i
+    exact idx_ne (by
+      intro hfin
+      have hval := congrArg Fin.val hfin
+      dsimp [lo, mid] at hval
+      omega)
+  have hmid_hi_ne : ∀ i, idx (mid i) ≠ idx hi := by
+    intro i
+    exact idx_ne (by
+      intro hfin
+      have hval := congrArg Fin.val hfin
+      dsimp [mid, hi] at hval
+      have hi_lt := i.2
+      omega)
+  have hlo_hi_ne : idx lo ≠ idx hi := by
+    exact idx_ne (by
+      intro hfin
+      have hval := congrArg Fin.val hfin
+      dsimp [lo, hi] at hval
+      omega)
+  have hmid_ne : Pairwise (fun i j : Fin k => idx (mid i) ≠ idx (mid j)) := by
+    intro i j hij
+    exact idx_ne (by
+      intro hfin
+      apply hij
+      ext
+      have hval := congrArg Fin.val hfin
+      dsimp [mid] at hval
+      omega)
+  have hpm_order : ∀ i, p.2 ≤ (m i).2 := by
+    intro i
+    have hle_fin : lo ≤ mid i := by
+      rw [Fin.le_def]
+      dsimp [lo, mid]
+      omega
+    simpa [p, m, idx, lo, mid, height] using hmono hle_fin
+  have hmq_order : ∀ i, (m i).2 ≤ q.2 := by
+    intro i
+    have hle_fin : mid i ≤ hi := by
+      rw [Fin.le_def]
+      dsimp [mid, hi]
+      have hi_lt := i.2
+      omega
+    simpa [q, m, idx, hi, mid, height] using hmono hle_fin
+  let ell : ℝ := Real.sqrt (sqDistance p q)
+  have hPQ :
+      Disjoint (openUnitSquare p (cos (idx lo)) (sin (idx lo)))
+        (openUnitSquare q (cos (idx hi)) (sin (idx hi))) := by
+    simpa [p, q] using hdisj hlo_hi_ne
+  have hdist : sqDistance p q = ell ^ 2 := by
+    simpa [ell] using (Real.sq_sqrt (sqDistance_nonneg p q)).symm
+  have hell : 0 < ell := by
+    have hdist_ge : 1 ≤ sqDistance p q := by
+      simpa [p, q, sqDistance] using
+        center_sq_distance_ge_one_of_disjoint_openUnitSquare
+          (hcircle (idx lo)) (hcircle (idx hi)) hPQ
+    have hdist_pos : 0 < sqDistance p q := by linarith
+    simpa [ell] using Real.sqrt_pos.2 hdist_pos
+  have hPM : ∀ i,
+      Disjoint (openUnitSquare p (cos (idx lo)) (sin (idx lo)))
+        (openUnitSquare (m i) (cM i) (sM i)) := by
+    intro i
+    simpa [p, m, cM, sM] using hdisj (hlo_mid_ne i)
+  have hMQ : ∀ i,
+      Disjoint (openUnitSquare (m i) (cM i) (sM i))
+        (openUnitSquare q (cos (idx hi)) (sin (idx hi))) := by
+    intro i
+    simpa [q, m, cM, sM] using hdisj (hmid_hi_ne i)
+  have hMM : Pairwise
+      (fun i j : Fin k =>
+        Disjoint (openUnitSquare (m i) (cM i) (sM i))
+          (openUnitSquare (m j) (cM j) (sM j))) := by
+    intro i j hij
+    simpa [m, cM, sM] using hdisj (hmid_ne hij)
+  have hbound :
+      k + 2 ≤ ⌊Real.sqrt (w ^ 2 + h ^ 2)⌋₊ + 1 :=
+    finite_middle_cardinality_bound_of_orderedRectangleAndWidth_le_tau
+      (k := k) (w := w) (h := h) (ell := ell)
+      (cP := cos (idx lo)) (sP := sin (idx lo))
+      (cQ := cos (idx hi)) (sQ := sin (idx hi))
+      (p := p) (q := q) (m := m) (cM := cM) (sM := sM)
+      hw0 hh0 hwtau
+      (by simpa [p] using hcenter (idx lo))
+      (by simpa [q] using hcenter (idx hi))
+      (by intro i; simpa [m] using hcenter (idx (mid i)))
+      hpm_order hmq_order hell hdist
+      (hcircle (idx lo)) (hcircle (idx hi))
+      (by intro i; simpa [cM, sM] using hcircle (idx (mid i)))
+      hPQ hPM hMQ hMM
+  dsimp [k] at hbound
+  omega
+
+/--
 Odd-cardinality ordered upper-bound bridge for
 Corollary `cor:exact-wide-sheared-strip-bands`.
 
@@ -703,23 +860,6 @@ theorem no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
     LatticeConstructions.wideStripEvenGapThresholdContradiction
       (r := r) (w := w) (h := h) (d := Real.sqrt (1 - w ^ 2))
       (width_ne_zero_of_wideStrip hw) g hsum_le hlast hpair hh
-
-/--
-Finite bookkeeping wrapper for cardinality obstructions.
-
-If every embedding of `n + 1` distinct indices is impossible, then the finite
-family has cardinality at most `n`.
--/
-private lemma card_le_of_no_succ_embedding
-    {ι : Type*} [Fintype ι] (n : ℕ)
-    (hno : ∀ _e : Fin (n + 1) ↪ ι, False) :
-    Fintype.card ι ≤ n := by
-  classical
-  by_contra hnot
-  have hsucc : n + 1 ≤ Fintype.card ι := by omega
-  have hcard : Fintype.card (Fin (n + 1)) ≤ Fintype.card ι := by
-    simpa using hsucc
-  exact hno (Classical.choice (Function.Embedding.nonempty_of_card_le hcard))
 
 /--
 Unordered finite odd-cardinality bridge for
