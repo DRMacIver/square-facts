@@ -152,10 +152,13 @@ also checks the finite very-narrow short-offset assembly: once every middle
 center has a signed offset at most `(sqrt 2 - 1) / 2` from the endpoint line
 and its perpendicular foot lies on the endpoint segment, the closed
 short-offset chord package supplies the unordered middle line intervals needed
-for the finite interval-counting bridge.  The remaining exact very-narrow work
-is the theorem-level finite-family wrapper proving those per-middle hypotheses
-from the height ordering and rectangle geometry, then converting the resulting
-endpoint-distance bound into the final cardinality/floor statement.  Lean
+for the finite interval-counting bridge.  Lean now also proves those
+per-middle hypotheses from the height-ordered rectangle geometry and packages
+the selected-endpoints cardinality bound `k + 2 <= floor(sqrt(w^2+h^2)) + 1`.
+The remaining exact very-narrow work is the outer finite-family wrapper:
+choose the bottom/top endpoint centers, enumerate the middle centers between
+them, and feed the induced order and pairwise-disjointness data into the
+checked selected-endpoints theorem.  Lean
 also checks Lemma
 `lem:wide-strip-obtuse-triple` in coordinate form and the upper-bound reduction
 in Theorem `thm:wide-three-square-sheared-threshold`, again with
@@ -935,6 +938,7 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.triangleArea_le_width_mul_endpoint_vertical_gap_of_ordered_rectangle`,
   `SquareFacts.ElementaryObstructions.endpoint_vertical_gap_le_endpointDistance`,
   `SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau`,
+  `SquareFacts.ElementaryObstructions.shortOffsetData_of_orderedRectangleAndWidth_le_tau`,
   `SquareFacts.ElementaryObstructions.endpointDistance_bounds_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau`,
   `SquareFacts.WideStrip.ordered_unit_interval_chain_card_le_span`,
   `SquareFacts.WideStrip.right_endpoint_le_left_endpoint_of_disjoint_Ioo_of_ordered_points`,
@@ -944,6 +948,8 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.WideStrip.finite_middle_unit_intervals_endpoint_distance_lower`,
   `SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower`,
   `SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower_of_shortOffset`,
+  `SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower_of_orderedRectangleAndWidth_le_tau`,
+  `SquareFacts.WideStrip.finite_middle_cardinality_bound_of_orderedRectangleAndWidth_le_tau`,
   and `SquareFacts.WideStrip.nat_le_floor_add_one_of_pred_le`:
   checked the width-`tau` height-ordered triple endpoint-distance core used in
   Theorem `thm:exact-very-narrow-strip`.  This proves the determinant area
@@ -956,14 +962,15 @@ used for the even wide-strip lower thresholds.
   line-parameter bridge from square disjointness and endpoint half-chords to
   the `k + 1 <= ell` interval count, the closed short-offset assembly that
   constructs those middle intervals from per-square signed-offset and
-  foot-between hypotheses, and the final `n - 1 <= D` to
-  `n <= floor(D) + 1` conversion.  The remaining Lean work for the theorem is
-  the finite-family wrapper proving the per-middle signed-offset and
-  foot-between hypotheses from the height ordering and rectangle geometry, then
-  connecting the endpoint-distance bound to the final cardinality statement;
-  the local endpoint, interval-ordering/counting, sorting,
-  endpoint-half-chord, short-offset interval-construction, and floor steps are
-  checked.
+  foot-between hypotheses, the derivation of those hypotheses from the
+  height-ordered rectangle geometry, and the selected-endpoints cardinality
+  bound `k + 2 <= floor(sqrt(w^2+h^2)) + 1`.  The remaining Lean work for the
+  theorem is the outer finite-family wrapper that chooses the endpoint centers,
+  enumerates the middle centers, and transports the induced order and
+  pairwise-disjointness hypotheses into the selected-endpoints theorem; the
+  local endpoint, interval-ordering/counting, sorting, endpoint-half-chord,
+  short-offset interval-construction, ordered-rectangle geometry, and floor
+  steps are checked.
 - `SquareFacts.ElementaryObstructions.horizontal_gap_le_rectangle_width`,
   `SquareFacts.ElementaryObstructions.vertical_gap_le_rectangle_height`,
   `SquareFacts.ElementaryObstructions.width_le_half_of_area_le_gap`,

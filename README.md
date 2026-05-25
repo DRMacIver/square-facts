@@ -651,6 +651,7 @@ SquareFacts.ElementaryObstructions.triangleArea_le_width_mul_endpoint_vertical_g
 SquareFacts.ElementaryObstructions.endpoint_vertical_gap_le_endpointDistance
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndTriangleArea_le
 SquareFacts.ElementaryObstructions.endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau
+SquareFacts.ElementaryObstructions.shortOffsetData_of_orderedRectangleAndWidth_le_tau
 SquareFacts.ElementaryObstructions.endpointDistance_bounds_of_shortOffsetLineChord_fromOrderedRectangleAndWidth_le_tau
 SquareFacts.ElementaryObstructions.horizontal_gap_le_rectangle_width
 SquareFacts.ElementaryObstructions.vertical_gap_le_rectangle_height
@@ -713,6 +714,8 @@ SquareFacts.WideStrip.disjoint_ordered_middle_unit_intervals_endpoint_distance_l
 SquareFacts.WideStrip.finite_middle_unit_intervals_endpoint_distance_lower
 SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower
 SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower_of_shortOffset
+SquareFacts.WideStrip.finite_middle_line_intervals_endpoint_distance_lower_of_orderedRectangleAndWidth_le_tau
+SquareFacts.WideStrip.finite_middle_cardinality_bound_of_orderedRectangleAndWidth_le_tau
 SquareFacts.WideStrip.no_odd_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_even_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
 SquareFacts.WideStrip.no_five_ordered_openUnitSquare_centers_in_wide_strip_of_centerArea
@@ -816,9 +819,13 @@ reuse.
    disjointness, endpoint half-chords, and unordered middle intervals into
    `k + 1 <= ell`, and the closed short-offset assembly that constructs those
    middle intervals from per-square signed-offset and foot-between hypotheses.
-   The remaining theorem-level work there is proving those hypotheses for the
-   height-ordered finite family and connecting the resulting endpoint-distance
-   bound to the final cardinality/floor statement.  The
+   It now proves those per-middle hypotheses from the height-ordered rectangle
+   geometry and packages the selected-endpoints cardinality bound
+   `k + 2 <= floor(sqrt(w^2+h^2)) + 1`.  The remaining theorem-level work
+   there is the outer finite-family wrapper: choose the bottom/top endpoint
+   centers, enumerate the middle centers between them, and feed the induced
+   order and pairwise-disjointness data into the checked selected-endpoints
+   theorem.  The
    offset chord package remains strict
    where the open-square model requires it.  The
    construction chapter now has checked

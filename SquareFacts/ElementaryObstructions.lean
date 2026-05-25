@@ -5203,6 +5203,81 @@ lemma endpointDistance_lower_of_shortOffsetLineChord_fromOrderedRectangleAndWidt
     hcircleP hcircleQ hcircleM hPM hMQ harea
 
 /--
+Very-narrow ordered-rectangle short-offset data.
+
+For a height-ordered middle center in a rectangle of width at most
+`(sqrt 2 - 1) / 2`, the endpoint line sees that middle center at signed offset
+at most `(sqrt 2 - 1) / 2`, and the perpendicular foot parameter lies between
+the two endpoints.
+-/
+lemma shortOffsetData_of_orderedRectangleAndWidth_le_tau
+    {w h : ℝ} {p q m : Point} {ell cP sP cQ sQ cM sM : ℝ}
+    (hw0 : 0 ≤ w)
+    (hwtau : w ≤ (Real.sqrt 2 - 1) / 2)
+    (hp : p ∈ RectangleScore.rectangle w h)
+    (hm : m ∈ RectangleScore.rectangle w h)
+    (hq : q ∈ RectangleScore.rectangle w h)
+    (hpm_order : p.2 ≤ m.2)
+    (hmq_order : m.2 ≤ q.2)
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : cM ^ 2 + sM ^ 2 = 1)
+    (hPM : Disjoint (openUnitSquare p cP sP) (openUnitSquare m cM sM))
+    (hMQ : Disjoint (openUnitSquare m cM sM) (openUnitSquare q cQ sQ)) :
+    |signedLineOffset p m (endpointDirection p q ell)| ≤ (Real.sqrt 2 - 1) / 2 ∧
+      0 ≤ lineFootParameter p m (endpointDirection p q ell) ∧
+        lineFootParameter p m (endpointDirection p q ell) ≤ ell := by
+  let u : Point := endpointDirection p q ell
+  let τ : ℝ := (Real.sqrt 2 - 1) / 2
+  have hell_ne : ell ≠ 0 := ne_of_gt hell
+  have hu : u.1 ^ 2 + u.2 ^ 2 = 1 := by
+    simpa [u] using endpointDirection_sq (p := p) (q := q) (ell := ell) hdist hell_ne
+  have hqparam : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point) := by
+    simpa [u] using endpointDirection_param (p := p) (q := q) (ell := ell) hell_ne
+  have hw_half : w ≤ (1 : ℝ) / 2 :=
+    le_of_lt (lt_of_le_of_lt hwtau shortOffset_tau_lt_half)
+  have hdots :=
+    endpoint_dots_nonneg_of_ordered_rectangle_disjoint
+      (w := w) (h := h) (p := p) (m := m) (q := q)
+      (cP := cP) (sP := sP) (cM := cM) (sM := sM)
+      (cQ := cQ) (sQ := sQ)
+      hw0 hw_half hp hm hq hpm_order hmq_order
+      hcircleP hcircleM hcircleQ hPM hMQ
+  have hfoot :
+      0 ≤ lineFootParameter p m u ∧ lineFootParameter p m u ≤ ell :=
+    lineFootParameter_between_of_endpoint_dots
+      (p := p) (q := q) (m := m) (u := u) (ell := ell)
+      hqparam hu hell hdots.1 hdots.2
+  have hY_nonneg : 0 ≤ q.2 - p.2 := by
+    linarith
+  have hτ_nonneg : 0 ≤ τ := by
+    exact le_trans hw0 hwtau
+  have hY_le_ell : q.2 - p.2 ≤ ell :=
+    endpoint_vertical_gap_le_endpointDistance
+      (p := p) (q := q) (ell := ell) hell hdist (le_trans hpm_order hmq_order)
+  have harea_width :
+      triangleArea p q m ≤ w * (q.2 - p.2) / 2 :=
+    triangleArea_le_width_mul_endpoint_vertical_gap_of_ordered_rectangle
+      (w := w) (h := h) (p := p) (m := m) (q := q)
+      hp hm hq hpm_order hmq_order
+  have hmul : w * (q.2 - p.2) ≤ τ * ell :=
+    mul_le_mul hwtau hY_le_ell hY_nonneg hτ_nonneg
+  have harea : triangleArea p q m ≤ (ell * τ) / 2 := by
+    nlinarith
+  have hoff_raw :
+      |signedLineOffset p m (endpointDirection p q ell)| ≤ (ell * τ) / ell :=
+    abs_signedLineOffset_endpointDirection_le_of_triangleArea_le
+      (p := p) (q := q) (m := m) (ell := ell) (P := ell * τ)
+      hell harea
+  have hoff : |signedLineOffset p m (endpointDirection p q ell)| ≤ τ := by
+    have hdiv : (ell * τ) / ell = τ := by
+      field_simp [hell_ne]
+    simpa [hdiv] using hoff_raw
+  exact ⟨by simpa [τ] using hoff, by simpa [u] using hfoot⟩
+
+/--
 Very-narrow ordered-rectangle endpoint bounds.
 
 The local three-center obstruction gives the lower bound `2 <= ell`, while the

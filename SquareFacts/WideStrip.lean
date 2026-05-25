@@ -446,6 +446,135 @@ lemma finite_middle_line_intervals_endpoint_distance_lower_of_shortOffset
     hlen
 
 /--
+Finite very-narrow ordered-rectangle endpoint-line count.
+
+This is the finite version of the ordered-rectangle short-offset argument used
+in Theorem `thm:exact-very-narrow-strip`: after choosing the endpoint line, the
+rectangle geometry supplies the signed-offset and foot-between hypotheses for
+every middle square, and the finite short-offset assembly gives
+`(k : ℝ) + 1 <= ell`.
+-/
+lemma finite_middle_line_intervals_endpoint_distance_lower_of_orderedRectangleAndWidth_le_tau
+    {k : ℕ} {w h ell cP sP cQ sQ : ℝ}
+    {p q : Point} {m : Fin k → Point} {cM sM : Fin k → ℝ}
+    (hw0 : 0 ≤ w)
+    (hwtau : w ≤ (Real.sqrt 2 - 1) / 2)
+    (hp : p ∈ RectangleScore.rectangle w h)
+    (hq_rect : q ∈ RectangleScore.rectangle w h)
+    (hm : ∀ i, m i ∈ RectangleScore.rectangle w h)
+    (hpm_order : ∀ i, p.2 ≤ (m i).2)
+    (hmq_order : ∀ i, (m i).2 ≤ q.2)
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : ∀ i, cM i ^ 2 + sM i ^ 2 = 1)
+    (hPQ : Disjoint (openUnitSquare p cP sP) (openUnitSquare q cQ sQ))
+    (hPM : ∀ i,
+      Disjoint (openUnitSquare p cP sP) (openUnitSquare (m i) (cM i) (sM i)))
+    (hMQ : ∀ i,
+      Disjoint (openUnitSquare (m i) (cM i) (sM i)) (openUnitSquare q cQ sQ))
+    (hMM : Pairwise
+      (fun i j : Fin k =>
+        Disjoint (openUnitSquare (m i) (cM i) (sM i))
+          (openUnitSquare (m j) (cM j) (sM j)))) :
+    (k : ℝ) + 1 ≤ ell := by
+  let u : Point := endpointDirection p q ell
+  have hell_ne : ell ≠ 0 := ne_of_gt hell
+  have hu : u.1 ^ 2 + u.2 ^ 2 = 1 := by
+    simpa [u] using endpointDirection_sq (p := p) (q := q) (ell := ell) hdist hell_ne
+  have hqparam : q = ((p.1 + ell * u.1, p.2 + ell * u.2) : Point) := by
+    simpa [u] using endpointDirection_param (p := p) (q := q) (ell := ell) hell_ne
+  have hell_one : 1 ≤ ell := by
+    have hdist_ge : 1 ≤ sqDistance p q :=
+      center_sq_distance_ge_one_of_disjoint_openUnitSquare
+        hcircleP hcircleQ hPQ
+    have hsquares : (1 : ℝ) ^ 2 ≤ ell ^ 2 := by
+      nlinarith
+    exact (sq_le_sq₀ (by norm_num : (0 : ℝ) ≤ 1) (le_of_lt hell)).1 hsquares
+  have hshort :
+      ∀ i, |signedLineOffset p (m i) u| ≤ (Real.sqrt 2 - 1) / 2 := by
+    intro i
+    have hdata :=
+      shortOffsetData_of_orderedRectangleAndWidth_le_tau
+        (w := w) (h := h) (p := p) (q := q) (m := m i) (ell := ell)
+        (cP := cP) (sP := sP) (cQ := cQ) (sQ := sQ)
+        (cM := cM i) (sM := sM i)
+        hw0 hwtau hp (hm i) hq_rect (hpm_order i) (hmq_order i) hell hdist
+        hcircleP hcircleQ (hcircleM i) (hPM i) (hMQ i)
+    simpa [u] using hdata.1
+  have hfoot_between :
+      ∀ i, 0 ≤ lineFootParameter p (m i) u ∧
+        lineFootParameter p (m i) u ≤ ell := by
+    intro i
+    have hdata :=
+      shortOffsetData_of_orderedRectangleAndWidth_le_tau
+        (w := w) (h := h) (p := p) (q := q) (m := m i) (ell := ell)
+        (cP := cP) (sP := sP) (cQ := cQ) (sQ := sQ)
+        (cM := cM i) (sM := sM i)
+        hw0 hwtau hp (hm i) hq_rect (hpm_order i) (hmq_order i) hell hdist
+        hcircleP hcircleQ (hcircleM i) (hPM i) (hMQ i)
+    simpa [u] using hdata.2
+  exact finite_middle_line_intervals_endpoint_distance_lower_of_shortOffset
+    (k := k) (p := p) (q := q) (u := u) (ell := ell)
+    (cP := cP) (sP := sP) (cQ := cQ) (sQ := sQ)
+    (m := m) (cM := cM) (sM := sM)
+    hqparam hu hell_one hcircleP hcircleQ hcircleM hPM hMQ hMM
+    hshort hfoot_between
+
+/--
+Selected-endpoints cardinality bound for the exact very-narrow strip proof.
+
+For two chosen endpoint squares and `k` middle squares already known to be
+height-ordered between them, the finite endpoint-line count and the rectangle
+diagonal bound give the final `k + 2 <= floor(sqrt (w^2+h^2)) + 1` estimate.
+-/
+lemma finite_middle_cardinality_bound_of_orderedRectangleAndWidth_le_tau
+    {k : ℕ} {w h ell cP sP cQ sQ : ℝ}
+    {p q : Point} {m : Fin k → Point} {cM sM : Fin k → ℝ}
+    (hw0 : 0 ≤ w)
+    (hh0 : 0 ≤ h)
+    (hwtau : w ≤ (Real.sqrt 2 - 1) / 2)
+    (hp : p ∈ RectangleScore.rectangle w h)
+    (hq_rect : q ∈ RectangleScore.rectangle w h)
+    (hm : ∀ i, m i ∈ RectangleScore.rectangle w h)
+    (hpm_order : ∀ i, p.2 ≤ (m i).2)
+    (hmq_order : ∀ i, (m i).2 ≤ q.2)
+    (hell : 0 < ell)
+    (hdist : sqDistance p q = ell ^ 2)
+    (hcircleP : cP ^ 2 + sP ^ 2 = 1)
+    (hcircleQ : cQ ^ 2 + sQ ^ 2 = 1)
+    (hcircleM : ∀ i, cM i ^ 2 + sM i ^ 2 = 1)
+    (hPQ : Disjoint (openUnitSquare p cP sP) (openUnitSquare q cQ sQ))
+    (hPM : ∀ i,
+      Disjoint (openUnitSquare p cP sP) (openUnitSquare (m i) (cM i) (sM i)))
+    (hMQ : ∀ i,
+      Disjoint (openUnitSquare (m i) (cM i) (sM i)) (openUnitSquare q cQ sQ))
+    (hMM : Pairwise
+      (fun i j : Fin k =>
+        Disjoint (openUnitSquare (m i) (cM i) (sM i))
+          (openUnitSquare (m j) (cM j) (sM j)))) :
+    k + 2 ≤ ⌊Real.sqrt (w ^ 2 + h ^ 2)⌋₊ + 1 := by
+  have hcount :
+      (k : ℝ) + 1 ≤ ell :=
+    finite_middle_line_intervals_endpoint_distance_lower_of_orderedRectangleAndWidth_le_tau
+      (k := k) (w := w) (h := h) (ell := ell)
+      (cP := cP) (sP := sP) (cQ := cQ) (sQ := sQ)
+      (p := p) (q := q) (m := m) (cM := cM) (sM := sM)
+      hw0 hwtau hp hq_rect hm hpm_order hmq_order hell hdist
+      hcircleP hcircleQ hcircleM hPQ hPM hMQ hMM
+  have hdiag : ell ≤ Real.sqrt (w ^ 2 + h ^ 2) :=
+    endpointDistance_le_rectangle_diagonal
+      (a := w) (b := h) (p := p) (q := q) (ell := ell)
+      hw0 hh0 hp hq_rect (le_of_lt hell) hdist
+  have hpred :
+      ((k + 2 : ℕ) : ℝ) - 1 ≤ Real.sqrt (w ^ 2 + h ^ 2) := by
+    norm_num [Nat.cast_add] at ⊢
+    linarith
+  exact nat_le_floor_add_one_of_pred_le
+    (n := k + 2) (D := Real.sqrt (w ^ 2 + h ^ 2)) hpred
+
+/--
 Odd-cardinality ordered upper-bound bridge for
 Corollary `cor:exact-wide-sheared-strip-bands`.
 
