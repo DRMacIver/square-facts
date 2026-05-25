@@ -209,6 +209,14 @@ class RotatedProjectionViolation:
 
 
 @dataclass(frozen=True)
+class OrientationExpansionResult:
+    primary: tuple[CenterBox, ...]
+    certified: tuple[tuple[CenterBox, ...], ...]
+    checks: int
+    elapsed: float
+
+
+@dataclass(frozen=True)
 class OrderStripRule:
     left: int
     right: int
@@ -3179,8 +3187,9 @@ def expand_orientation_cell_cut_boxes(
     y_lines: Sequence[int],
     denominator: int,
     args: argparse.Namespace,
-) -> tuple[list[CenterBox], int, float]:
+) -> OrientationExpansionResult:
     current = list(boxes)
+    certified: list[tuple[CenterBox, ...]] = []
     checks = 0
     elapsed = 0.0
     seen = {center_interval_cut_key(current)}
@@ -3226,6 +3235,7 @@ def expand_orientation_cell_cut_boxes(
             checks += 1
             if check.status != "infeasible":
                 continue
+            certified.append(tuple(candidate))
             gain = candidate_coverage - current_coverage
             if best is None or (gain, candidate_coverage) > (
                 best[0],
@@ -3235,7 +3245,12 @@ def expand_orientation_cell_cut_boxes(
         if best is None:
             break
         current = best[1]
-    return current, checks, elapsed
+    return OrientationExpansionResult(
+        primary=tuple(current),
+        certified=tuple(certified),
+        checks=checks,
+        elapsed=elapsed,
+    )
 
 
 def rectangle_axis_intervals(
@@ -4971,11 +4986,12 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             "--orientation-cell-position-branch-weight must be a nonnegative finite value"
         )
     if (
-        args.orientation_cell_cut_mode == "expanded"
+        args.orientation_cell_cut_mode in {"expanded", "expanded-batch"}
         and not args.orientation_cell_cuts
     ):
         raise SystemExit(
-            "--orientation-cell-cut-mode=expanded requires --orientation-cell-cuts"
+            "--orientation-cell-cut-mode expanded modes require "
+            "--orientation-cell-cuts"
         )
     if args.orientation_cell_max_expansion_checks < 0:
         raise SystemExit("--orientation-cell-max-expansion-checks must be nonnegative")
@@ -5088,6 +5104,8 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     last_orientation_cell_check: OrientationCellCheck | None = None
     last_orientation_cell_base_boxes: list[CenterBox] = []
     last_orientation_cell_cut_boxes: list[CenterBox] = []
+    last_orientation_cell_certified_boxes: list[list[CenterBox]] = []
+    last_orientation_cell_cut_count = 0
     last_orientation_cell_expansion_checks = 0
     last_orientation_cell_expansion_seconds = 0.0
     refinement_candidate_history: dict[tuple[str, Fraction], RefinementCandidate] = {}
@@ -5998,23 +6016,36 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 ):
                     last_orientation_cell_base_boxes = list(last_boxes)
                     orientation_boxes = list(last_boxes)
+                    orientation_cut_candidates: list[list[CenterBox]] = [
+                        orientation_boxes
+                    ]
+                    certified_orientation_boxes: list[list[CenterBox]] = []
                     expansion_checks = 0
                     expansion_seconds = 0.0
                     if (
-                        args.orientation_cell_cut_mode == "expanded"
+                        args.orientation_cell_cut_mode
+                        in {"expanded", "expanded-batch"}
                         and args.orientation_cell_max_expansion_checks > 0
                     ):
-                        (
-                            orientation_boxes,
-                            expansion_checks,
-                            expansion_seconds,
-                        ) = expand_orientation_cell_cut_boxes(
+                        expansion = expand_orientation_cell_cut_boxes(
                             orientation_boxes,
                             x_lines=x_lines,
                             y_lines=y_lines,
                             denominator=denominator,
                             args=args,
                         )
+                        orientation_boxes = list(expansion.primary)
+                        certified_orientation_boxes = [
+                            list(boxes) for boxes in expansion.certified
+                        ]
+                        if args.orientation_cell_cut_mode == "expanded-batch":
+                            orientation_cut_candidates = (
+                                certified_orientation_boxes or [orientation_boxes]
+                            )
+                        else:
+                            orientation_cut_candidates = [orientation_boxes]
+                        expansion_checks = expansion.checks
+                        expansion_seconds = expansion.elapsed
                         orientation_cell_expansion_checks += expansion_checks
                         orientation_cell_expansion_seconds += expansion_seconds
                         if args.verbose and expansion_checks:
@@ -6028,25 +6059,38 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                                 f"{base_coverage}->"
                                 f"{orientation_cell_expansion_coverage(orientation_boxes)}"
                             )
-                    orientation_cut_key = center_interval_cut_key(orientation_boxes)
-                    if orientation_cut_key not in orientation_cell_cut_keys:
+                    added_orientation_cut_count = 0
+                    for candidate_boxes in orientation_cut_candidates:
+                        orientation_cut_key = center_interval_cut_key(candidate_boxes)
+                        if orientation_cut_key in orientation_cell_cut_keys:
+                            continue
                         orientation_cell_cut_keys.add(orientation_cut_key)
-                        added_orientation_cell = add_orientation_cell_cut(
+                        candidate_clause_count = add_orientation_cell_cut(
                             solver,
                             line_vars,
                             unit_values,
-                            orientation_boxes,
+                            candidate_boxes,
                         )
-                        if added_orientation_cell > 0:
-                            last_orientation_cell_cut_boxes = list(orientation_boxes)
-                            last_orientation_cell_expansion_checks = expansion_checks
-                            last_orientation_cell_expansion_seconds = expansion_seconds
-                            lazy_orientation_cell_cuts += 1
-                            if args.verbose:
-                                print(
-                                    f"iteration {cegar_iterations}: added "
-                                    "1 orientation-cell no-good"
-                                )
+                        if candidate_clause_count <= 0:
+                            continue
+                        added_orientation_cell += candidate_clause_count
+                        added_orientation_cut_count += 1
+                        last_orientation_cell_cut_boxes = list(candidate_boxes)
+                    if added_orientation_cut_count > 0:
+                        last_orientation_cell_certified_boxes = (
+                            certified_orientation_boxes
+                        )
+                        last_orientation_cell_cut_count = added_orientation_cut_count
+                        last_orientation_cell_expansion_checks = expansion_checks
+                        last_orientation_cell_expansion_seconds = expansion_seconds
+                        lazy_orientation_cell_cuts += added_orientation_cut_count
+                        if args.verbose:
+                            print(
+                                f"iteration {cegar_iterations}: added "
+                                f"{added_orientation_cut_count} "
+                                "orientation-cell no-good"
+                                + ("" if added_orientation_cut_count == 1 else "s")
+                            )
             if (
                 added_simple_clauses
                 + added_center_interval
@@ -6363,9 +6407,20 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 "cut_coverage": orientation_cell_expansion_coverage(
                     last_orientation_cell_cut_boxes
                 ),
+                "cut_count": last_orientation_cell_cut_count,
                 "expansion_checks": last_orientation_cell_expansion_checks,
                 "expansion_seconds": last_orientation_cell_expansion_seconds,
             }
+            if last_orientation_cell_certified_boxes:
+                result["last_orientation_cell_cut"]["certified_cut_boxes"] = [
+                    box_payload(
+                        boxes,
+                        x_lines=x_lines,
+                        y_lines=y_lines,
+                        denominator=denominator,
+                    )
+                    for boxes in last_orientation_cell_certified_boxes
+                ]
         if last_pairwise_violations:
             result["last_pairwise_violations"] = [
                 pairwise_violation_payload(
@@ -6860,12 +6915,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--orientation-cell-cut-mode",
-        choices=["exact", "expanded"],
+        choices=["exact", "expanded", "expanded-batch"],
         default="exact",
         help=(
             "exact cuts only the current orientation-infeasible line boxes; "
             "expanded greedily enlarges those boxes while the Rust checker "
-            "still proves orientation infeasibility"
+            "still proves orientation infeasibility; expanded-batch also adds "
+            "every certified speculative enlargement found during that "
+            "expansion budget"
         ),
     )
     parser.add_argument(

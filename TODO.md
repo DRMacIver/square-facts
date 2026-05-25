@@ -2608,8 +2608,13 @@ grid as the first concrete target.
       and tries smaller-span speculative enlargements first.  That improves
       the first expanded cut from coverage `1` to coverage `2` with one
       speculative check, but an eight-check run still only reaches coverage
-      `2`, so this should make proof mining easier rather than being a
-      finished SAT-only proof path.
+      `2`.  The `expanded-batch` mode adds every separately certified
+      speculative enlargement as its own sound no-good; on the first cut it
+      adds three orientation no-goods from eight expansion checks, but an
+      80-iteration replay still hits the iteration limit after eight
+      orientation cuts and spends about `72s` in speculative expansion checks.
+      Treat this as a proof-mining mode rather than a routine inner-loop
+      setting.
 16. Park unavoidable-set search for now, but keep the workflow available for
     later proof mining.  Current state:
 
