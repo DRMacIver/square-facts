@@ -130,6 +130,13 @@ actual projected half-width sum should satisfy the same disjunctive threshold
 already checked in the one-axis-aligned subcases.  Numerical testing did not
 find a counterexample, but a direct four-sign `nlinarith` split does not produce
 a certificate; this needs a real scalar proof rather than a new assumed input.
+The sign split is nevertheless informative.  For example, in the sign case
+`beta * s <= alpha * c` and `alpha * p <= beta * q`, the positive threshold
+expression simplifies to
+`(alpha * (1 + p - q) + beta * (1 - c + s)) / 2`; the two sign inequalities
+bound the ratio `alpha / beta` between `s / c` and `q / p` when the displayed
+coordinates are nonzero.  Thus the next proof attempt should treat this as a
+ratio/endpoint inequality, not as an unstructured polynomial certificate.
 Lean now also records that this cannot be reduced to independent one-square
 positive-part threshold bounds: the axis-aligned orientation with northwest
 weight `(1, 0)` is already a counterexample to that decomposition.

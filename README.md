@@ -976,3 +976,11 @@ reuse.
    is the remaining finite-axis/contact specialization needed to replace that
    arbitrary separating direction by one of the checked
    relative-projection, support-threshold, or half-width-ordered configurations.
+   The current scalar audit also identifies a better proof shape for the
+   northwest support calculation: after the four-sign split, representative
+   cases simplify to explicit ratio inequalities such as the
+   `beta * s <= alpha * c`, `alpha * p <= beta * q` case, where the threshold
+   expression becomes
+   `(alpha * (1 + p - q) + beta * (1 - c + s)) / 2` and the sign hypotheses
+   bound `alpha / beta` between the corresponding orientation ratios.  A direct
+   raw `nlinarith` split is not the right remaining proof target.

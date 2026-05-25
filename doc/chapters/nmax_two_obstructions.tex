@@ -186,6 +186,19 @@ and one-axis adjacent cases prove the centre-area lower bound.  In this
 normalized compact branch Lean now retains the two origin-distance
 hypotheses \( |AB|<\sqrt2 \) and \( |AC|<\sqrt2 \), matching the reduced
 case used in the proof rather than asking for a stronger statement.
+The scalar audit also gives a more precise shape for the remaining northwest
+support proof.  After splitting the two absolute values by sign, the support
+threshold is no longer an unstructured polynomial problem.  For instance, in
+the representative sign case
+\(\beta s\leq \alpha c\) and \(\alpha p\leq \beta q\), the positive threshold
+expression simplifies to
+\[
+  \frac{\alpha(1+p-q)+\beta(1-c+s)}{2},
+\]
+and the two sign inequalities bound the ratio \(\alpha/\beta\) between the
+corresponding orientation ratios (away from zero-coordinate endpoint cases).
+This is now the intended scalar route for that branch; it is not a new
+assumed input.
 Lean also applies the earlier not-southeast observation to the natural finite-axis
 relative-separation threshold: if either outside square's southeast-oriented
 displayed second normal supplies the separating axis, then the determinant is
