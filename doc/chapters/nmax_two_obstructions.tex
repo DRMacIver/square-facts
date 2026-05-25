@@ -135,7 +135,11 @@ the double-crossing branch, Lean also checks the southwest closed-quadrant
 placement of the second center: the annular lower bounds for both outside
 centers and non-obtuseness at the origin already imply \([OBC]\geq1/2\).  The
 remaining double-crossing input therefore excludes that southwest second-center
-case.
+case.  Lean also removes the low-right-band double-crossing subcase: if the
+first crossing center has height \(<1/2\) and the second center lies in the
+right central horizontal band, the inscribed-disk strengthening forces both
+centers to have \(x\geq1\), so the same-side-right determinant estimate closes
+the case.
 It also packages the adjacent-side branches for arbitrarily rotated outside
 squares once the corresponding coordinate gap has been supplied; for the
 right/upper branch this gap is

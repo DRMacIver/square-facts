@@ -430,6 +430,7 @@ SquareFacts.ElementaryObstructions.UpperRightCentralCrossingRightSideHighBranch
 SquareFacts.ElementaryObstructions.UpperRightCentralCrossingAboveSideBranch
 SquareFacts.ElementaryObstructions.UpperRightDoubleCentralCrossingBranch
 SquareFacts.ElementaryObstructions.UpperRightDoubleCentralCrossingNonSouthwestBranch
+SquareFacts.ElementaryObstructions.UpperRightDoubleCentralCrossingNoLowRightBandBranch
 SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_disjoint_origin_right_of_abs_second_lt_half
 SquareFacts.ElementaryObstructions.upperRightCentralCrossing_center_constraints
 SquareFacts.ElementaryObstructions.upperRightCentralCrossing_unitSeparator_northeast
@@ -446,13 +447,16 @@ SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_ope
 SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_below
 SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_southwest_center
 SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_right_low_center
+SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_double_low_right_band
 SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_remaining
 SquareFacts.ElementaryObstructions.upperRightCentralCrossingRightAboveSideBranch_of_rightHigh_or_above
 SquareFacts.ElementaryObstructions.upperRightCentralCrossingRemainingBranch_of_rightAboveSide_or_doubleCrossing
 SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_doubleCrossing
 SquareFacts.ElementaryObstructions.upperRightDoubleCentralCrossingBranch_of_nonSouthwest
+SquareFacts.ElementaryObstructions.upperRightDoubleCentralCrossingNonSouthwestBranch_of_noLowRightBand
 SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing
 SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
+SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing
 SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch
@@ -490,6 +494,10 @@ SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightHigh_or_
 SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
 SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
+SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing
+SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing
+SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing
+SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing
 SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
 SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
 SquareFacts.ElementaryObstructions.center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
@@ -1065,8 +1073,12 @@ reuse.
    Lean also discharges the
    southwest closed-quadrant placement of the second center: the two annular
    center-distance lower bounds and non-obtuseness at the origin force the
-   determinant-area bound.  Thus the double-crossing input is further narrowed
-   to `UpperRightDoubleCentralCrossingNonSouthwestBranch`.
+   determinant-area bound.  It then removes the double-crossing subcase where
+   the first crossing center is below height `1 / 2` and the second center is
+   in the right central horizontal band: the same inscribed-disk strengthening
+   forces both centers to have `x >= 1`, so the same-side-right determinant
+   estimate applies.  Thus the double-crossing input is further narrowed to
+   `UpperRightDoubleCentralCrossingNoLowRightBandBranch`.
    Lean also records rational scalar counterexamples showing
    that the corresponding right- and upper-side-supported placements cannot be
    proved from center annulus, center separation, and non-obtuseness alone;
@@ -1231,7 +1243,9 @@ reuse.
    `UpperRightCentralCrossingRightAboveSideBranch` and
    `UpperRightDoubleCentralCrossingBranch`, and then removes the southwest
    closed-quadrant second-center case from the latter, leaving
-   `UpperRightDoubleCentralCrossingNonSouthwestBranch`.  It also narrows the
+   `UpperRightDoubleCentralCrossingNonSouthwestBranch`.  It then removes the
+   low-right-band second-center subcase from that double-crossing branch, leaving
+   `UpperRightDoubleCentralCrossingNoLowRightBandBranch`.  It also narrows the
    right-supported part of the former: if the crossing center has `B.2 < 1/2`,
    then disjointness from the central square and the inscribed disk inside the
    crossing square force `1 <= B.1`, so the same-side-right estimate closes the

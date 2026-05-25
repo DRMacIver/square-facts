@@ -168,7 +168,12 @@ closed-quadrant subcase of this double-crossing branch: if the second center
 has both coordinates nonpositive, the two annular center-distance lower bounds
 and non-obtuseness at the origin force the determinant-area bound.  The
 double-crossing input is therefore narrowed to
-`UpperRightDoubleCentralCrossingNonSouthwestBranch`.
+`UpperRightDoubleCentralCrossingNonSouthwestBranch`.  Lean then removes the
+double-crossing subcase where the first crossing center has `B.2 < 1 / 2` and
+the second center lies in the right central horizontal band: the inscribed-disk
+strengthening forces both centers to have `x >= 1`, so the same-side-right
+determinant estimate closes the case.  The double-crossing input is therefore
+further narrowed to `UpperRightDoubleCentralCrossingNoLowRightBandBranch`.
 Lean also checks rational center-only
 counterexamples to the analogous shortcut for the second square on the right
 or upper side, so those remaining side-supported placements need genuine
@@ -341,6 +346,7 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.UpperRightCentralCrossingAboveSideBranch`,
   `SquareFacts.ElementaryObstructions.UpperRightDoubleCentralCrossingBranch`,
   `SquareFacts.ElementaryObstructions.UpperRightDoubleCentralCrossingNonSouthwestBranch`,
+  `SquareFacts.ElementaryObstructions.UpperRightDoubleCentralCrossingNoLowRightBandBranch`,
   `SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_disjoint_origin_right_of_abs_second_lt_half`,
   `SquareFacts.ElementaryObstructions.upperRightCentralCrossing_center_constraints`,
   `SquareFacts.ElementaryObstructions.upperRightCentralCrossing_unitSeparator_northeast`,
@@ -357,13 +363,16 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_below`,
   `SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_southwest_center`,
   `SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_right_low_center`,
+  `SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_double_low_right_band`,
   `SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_remaining`,
   `SquareFacts.ElementaryObstructions.upperRightCentralCrossingRightAboveSideBranch_of_rightHigh_or_above`,
   `SquareFacts.ElementaryObstructions.upperRightCentralCrossingRemainingBranch_of_rightAboveSide_or_doubleCrossing`,
   `SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_doubleCrossing`,
   `SquareFacts.ElementaryObstructions.upperRightDoubleCentralCrossingBranch_of_nonSouthwest`,
+  `SquareFacts.ElementaryObstructions.upperRightDoubleCentralCrossingNonSouthwestBranch_of_noLowRightBand`,
   `SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing`,
   `SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing`,
+  `SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing`,
   `SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch`,
   `SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch`,
@@ -398,8 +407,12 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing`,
   `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing`,
   `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing`,
+  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing`,
+  `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing`,
+  `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing`,
+  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing`,
   and
-  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing`:
+  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing`:
   name the exact residual branch after the arbitrary-orientation side-supported
   theorem.  The normalized compact branch is now equivalent to the case where
   at least one outside square is central-crossing, i.e. not side-supported
@@ -411,9 +424,10 @@ used for the even wide-strip lower thresholds.
   The remaining representative input is now explicitly split into side support
   for the second square versus double central crossing.  The side-supported
   branch is narrowed to the right-side high-center case and the above-side case
-  by discharging the right-side low-center case, and the double-crossing branch
-  is further narrowed by discharging the southwest closed-quadrant second-center
-  case.
+  by discharging the right-side low-center case.  The double-crossing branch is
+  further narrowed by discharging both the southwest closed-quadrant
+  second-center case and the low-right-band second-center case when the first
+  crossing center is below height `1 / 2`.
 - `SquareFacts.ElementaryObstructions.axisAlignedCentral_sideSupport_counterexample`:
   checks that arbitrary rotated outside squares disjoint from the normalized
   central square do not automatically lie beyond one of the four
