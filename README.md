@@ -489,6 +489,7 @@ SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_s
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le_of_nonneg_right
 SquareFacts.ElementaryObstructions.actualSupport_threshold_sq_of_neg_pos_signs_cross_le_nonneg
+SquareFacts.ElementaryObstructions.actualSupport_threshold_disjunction_of_neg_pos_signs_nonneg
 SquareFacts.ElementaryObstructions.axisRight_actualSupport_threshold_disjunction
 SquareFacts.ElementaryObstructions.axisUpper_actualSupport_threshold_disjunction
 SquareFacts.ElementaryObstructions.single_actualSupport_positive_part_bound_counterexample
@@ -1011,7 +1012,9 @@ reuse.
    into the full squared-threshold conclusion for this sign case.  The
    same-orientation subcase and the whole representative sign case, including
    the zero-coordinate orientation boundaries compatible with that sign pattern,
-   are now packaged all the way through that wrapper.  The remaining work for
-   the arbitrary-orientation support calculation is to transport this branch
-   across the other sign cases; a direct raw `nlinarith` split is not the right
-   remaining proof target.
+   are now packaged all the way through that wrapper.  Lean also rewrites this
+   branch back into the original absolute-value actual-support expression and
+   exposes the threshold disjunction in the form consumed by the adjacent-corner
+   determinant criterion.  The remaining work for the arbitrary-orientation
+   support calculation is to transport this branch across the other sign cases;
+   a direct raw `nlinarith` split is not the right remaining proof target.

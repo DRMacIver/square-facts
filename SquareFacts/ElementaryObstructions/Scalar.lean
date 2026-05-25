@@ -1060,6 +1060,50 @@ lemma actualSupport_threshold_sq_of_neg_pos_signs_cross_le_nonneg
     exact actualSupport_threshold_sq_of_neg_pos_signs_cross_le_of_nonneg_right
       hβpos hcpos hp0 hs0 hq0 hcircle₁ hcircle₂ hB hC
 
+/--
+Actual absolute-value disjunction for the representative northwest sign case.
+
+The preceding scalar theorem proves the squared threshold for the simplified
+positive-threshold numerator.  This wrapper rewrites the original actual support
+expression and rescales by the factor `1 / 2`, putting the branch in the
+disjunctive form consumed by the adjacent-corner determinant criterion.
+-/
+lemma actualSupport_threshold_disjunction_of_neg_pos_signs_nonneg
+    {α β c s p q : ℝ}
+    (hβpos : 0 < β) (hc0 : 0 ≤ c) (hp0 : 0 ≤ p)
+    (hs0 : 0 ≤ s) (hq0 : 0 ≤ q)
+    (hcircle₁ : c ^ 2 + s ^ 2 = 1)
+    (hcircle₂ : p ^ 2 + q ^ 2 = 1)
+    (hB : β * s ≤ α * c)
+    (hC : α * p ≤ β * q) :
+    α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+        - ((|β * s - α * c| + α * s + β * c) / 2
+            + (|β * q - α * p| + α * q + β * p) / 2) ≤ 0 ∨
+      (α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+          - ((|β * s - α * c| + α * s + β * c) / 2
+              + (|β * q - α * p| + α * q + β * p) / 2)) ^ 2
+        ≤ 4 * α * β *
+          ((((1 : ℝ) + c + s) / 2) * (((1 : ℝ) + p + q) / 2) - 1) := by
+  refine Or.inr ?_
+  have hexpr :=
+    actualSupport_threshold_expr_of_neg_pos_signs
+      (α := α) (β := β) (c := c) (s := s) (p := p) (q := q) hB hC
+  have hsimp :=
+    actualSupport_threshold_sq_of_neg_pos_signs_cross_le_nonneg
+      (α := α) (β := β) (c := c) (s := s) (p := p) (q := q)
+      hβpos hc0 hp0 hs0 hq0 hcircle₁ hcircle₂ hB hC
+  calc
+    (α * ((1 + c + s) / 2) + β * ((1 + p + q) / 2)
+          - ((|β * s - α * c| + α * s + β * c) / 2
+              + (|β * q - α * p| + α * q + β * p) / 2)) ^ 2
+        = ((α * (1 + p - q) + β * (1 - c + s)) / 2) ^ 2 := by rw [hexpr]
+    _ = (α * (1 + p - q) + β * (1 - c + s)) ^ 2 / 4 := by ring
+    _ ≤ (4 * α * β * ((1 + c + s) * (1 + p + q) - 4)) / 4 := by
+      exact div_le_div_of_nonneg_right hsimp (by norm_num)
+    _ = 4 * α * β *
+          ((((1 : ℝ) + c + s) / 2) * (((1 : ℝ) + p + q) / 2) - 1) := by
+      ring
+
 private lemma axisSupport_q_mul_one_add_sub_sq_le
     {p q : ℝ} (_hp0 : 0 ≤ p) (hq0 : 0 ≤ q)
     (hcircle : p ^ 2 + q ^ 2 = 1) :
