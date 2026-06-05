@@ -183,6 +183,11 @@ search includes containment margins in its objective and reports a candidate as
 valid only when the squares are both pairwise interior-disjoint and wholly
 inside the requested rectangle.
 
+Pass `--initial-witness path` to start the first annealing trial from a saved
+candidate or witness JSON.  This is useful for refining a near miss without
+relying on a special-purpose seed format; the usual lattice and random trials
+still run afterward if the initial arrangement does not already succeed.
+
 Search witnesses that matter should be written under `witnesses/candidates/`
 and committed.  Certified witnesses live under `witnesses/certificates/`; the
 certifier uses interval arithmetic to prove the saved centers are in the target

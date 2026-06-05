@@ -8,7 +8,7 @@ use anyhow::{bail, Context, Result};
 use clap::Parser;
 use rand::{Rng, SeedableRng};
 use rand_xoshiro::Xoshiro256PlusPlus;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 #[derive(Parser, Debug)]
 #[command(
@@ -41,13 +41,16 @@ struct Args {
     out: Option<PathBuf>,
 
     #[arg(long)]
+    initial_witness: Option<PathBuf>,
+
+    #[arg(long)]
     require_valid: bool,
 
     #[arg(long)]
     contained: bool,
 }
 
-#[derive(Clone, Copy, Debug, Serialize)]
+#[derive(Clone, Copy, Debug, Deserialize, Serialize)]
 struct Square {
     x: f64,
     y: f64,
@@ -65,6 +68,11 @@ impl Square {
 struct Arrangement {
     squares: Vec<Square>,
     source: String,
+}
+
+#[derive(Debug, Deserialize)]
+struct InitialWitnessFile {
+    squares: Vec<Square>,
 }
 
 #[derive(Clone, Copy, Debug, Serialize)]
@@ -251,6 +259,42 @@ fn random_square(args: &Args, rng: &mut impl Rng) -> Square {
     }
 }
 
+fn load_initial_witness(args: &Args) -> Result<Option<Arrangement>> {
+    let Some(path) = &args.initial_witness else {
+        return Ok(None);
+    };
+
+    let text = fs::read_to_string(path)
+        .with_context(|| format!("failed to read initial witness {}", path.display()))?;
+    let mut witness: InitialWitnessFile = serde_json::from_str(&text)
+        .with_context(|| format!("failed to parse initial witness {}", path.display()))?;
+    if witness.squares.len() < args.n {
+        bail!(
+            "initial witness {} has only {} squares, but --n is {}",
+            path.display(),
+            witness.squares.len(),
+            args.n
+        );
+    }
+    witness.squares.truncate(args.n);
+    for (index, square) in witness.squares.iter().enumerate() {
+        if !(0.0..=args.a).contains(&square.x) || !(0.0..=args.b).contains(&square.y) {
+            bail!(
+                "initial witness square {index} center ({:.12}, {:.12}) is outside [0,{:.12}] x [0,{:.12}]",
+                square.x,
+                square.y,
+                args.a,
+                args.b
+            );
+        }
+    }
+
+    Ok(Some(Arrangement {
+        squares: witness.squares,
+        source: format!("initial_witness:{}", path.display()),
+    }))
+}
+
 fn lattice_key(p: i32, q: i32, d: i32, x: i32, y: i32) -> (i32, i32) {
     (
         (p * x + q * y).rem_euclid(d),
@@ -360,16 +404,24 @@ fn initial_arrangement(args: &Args, rng: &mut impl Rng, lattice: &LatticeCandida
     }
 }
 
-fn anneal(args: &Args, lattice: &LatticeCandidate) -> Arrangement {
+fn anneal(
+    args: &Args,
+    lattice: &LatticeCandidate,
+    initial_witness: Option<Arrangement>,
+) -> Arrangement {
     let deadline = Instant::now() + Duration::from_secs_f64(args.seconds);
     let mut rng = Xoshiro256PlusPlus::seed_from_u64(args.seed);
-    let mut global_best = initial_arrangement(args, &mut rng, lattice);
+    let has_initial_witness = initial_witness.is_some();
+    let mut global_best =
+        initial_witness.unwrap_or_else(|| initial_arrangement(args, &mut rng, lattice));
     let mut global_score = score(args, &global_best.squares);
     let mut trial = 0_usize;
 
     while trial < args.trials && Instant::now() < deadline {
         let mut current = if trial == 0 {
             global_best.clone()
+        } else if trial == 1 && has_initial_witness {
+            initial_arrangement(args, &mut rng, lattice)
         } else {
             Arrangement {
                 squares: (0..args.n).map(|_| random_square(args, &mut rng)).collect(),
@@ -467,6 +519,7 @@ fn write_candidate(args: &Args, arrangement: &Arrangement, arrangement_score: Sc
 fn run() -> Result<()> {
     let args = Args::parse();
     validate_args(&args)?;
+    let initial_witness = load_initial_witness(&args)?;
 
     let lattice = best_lattice_candidate(&args);
     println!(
@@ -483,7 +536,7 @@ fn run() -> Result<()> {
             ),
         }
     } else {
-        anneal(&args, &lattice)
+        anneal(&args, &lattice, initial_witness)
     };
 
     let arrangement_score = score(&args, &arrangement.squares);
