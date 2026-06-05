@@ -6,7 +6,7 @@
 The preceding chapters give reusable mathematical ingredients: general upper
 bounds, small-width obstructions, and structured lattice lower bounds.  To map
 out \(\Nmax(a,b)\) and \(\Smax(a,b)\) experimentally on a fine grid, the
-project maintains persistent \emph{atlases} at mesh \(0.01\) for
+book uses persistent \emph{atlases} at mesh \(0.01\) for
 \[
   0\leq a,b\leq5.
 \]
@@ -16,10 +16,10 @@ For each grid point it stores two integers
 \]
 together with a short source tag for each bound; the \(\Smax\) atlas stores the
 same data for \(\Smax\).  The atlases are deliberately working objects: a row
-with \(L=U\) is a solved grid point, while a positive gap marks a target for
-either more mathematics or a better construction search.
+with \(L=U\) is a solved grid point, while a positive gap marks an open grid
+point where the stored lower and upper bounds do not yet meet.
 
-The current files are \texttt{atlas/bounds.csv} for \(\Nmax\) and
+The persisted files are \texttt{atlas/bounds.csv} for \(\Nmax\) and
 \texttt{atlas/s\_bounds.csv} for \(\Smax\).  They are not regenerated from
 scratch in the sense of forgetting past information.  The primary
 \texttt{make atlas} target is intentionally only a closure operation: it reads
@@ -42,8 +42,8 @@ comes from the axis-parallel grid of contained unit squares.  The area bound
 \[
   \Smax(a,b)\leq \floor{ab}
 \]
-is immediate because each square has area \(1\), and the implementation also
-records the stronger elementary fact \(\Smax(a,b)=0\) if one side is \(<1\).
+is immediate because each square has area \(1\), and the atlas also records the
+stronger elementary fact \(\Smax(a,b)=0\) if one side is \(<1\).
 
 \begin{proposition}[Area-floor equality from the grid]
 \label{prop:s-area-floor-grid-equality}
@@ -71,8 +71,8 @@ are contained in \(\rect{a}{b}\) and have disjoint interiors.  Hence
 \end{proof}
 
 The converse would say that the area bound is sharp only in these grid
-equality cases.  This is true for the present atlas, but the following two
-general obstructions are the reusable theorem-level parts currently available.
+equality cases.  The following two reusable obstructions explain many cases
+where the area bound is not sharp.
 
 \begin{proposition}[Nagamochi area-floor obstruction]
 \label{prop:nagamochi-area-floor-obstruction}
@@ -205,7 +205,7 @@ most \(h\), so the number of squares is at most
 \(rh/(\lambda_r(w)-\epsilon)\).  Letting \(\epsilon\downarrow0\) gives the
 claimed integer bound.  The same argument is used after swapping the two
 rectangle coordinates, so either side may serve as the spacing direction.
-The implementation also uses a small combined-line corollary.  Use one equally
+The atlas also uses a small combined-line corollary.  Use one equally
 spaced line family with spacing \(D_1\leq0.81\) and the perpendicular family
 with spacing \(D_2\leq0.99\).  A unit square contributes at least \(39/20\)
 total chord length to the two families.  Indeed, for
@@ -263,7 +263,7 @@ at the largest grid value \(t\) below \(s\).  Monotonicity then propagates that
 upper bound to all smaller rectangles.  Standalone literature lower bounds for
 thresholds are stored separately under
 \texttt{s\_witnesses/literature\_thresholds.csv} and enter the atlas in the
-same upper-bound-only way.  The current rows include Stromquist's
+same upper-bound-only way.  These rows include Stromquist's
 \(s(11),s(12)\geq 2+4/\sqrt5\), Friedman's lower bounds for \(s(13)\),
 \(s(19)\), \(s(20)\), and \(s(21)\), and Green's lower bounds for
 \(s(17)\), \(s(18)\), and \(s(22)\).  The same square-threshold sources also
@@ -283,22 +283,16 @@ in a given \(A\times B\) rectangle hits at least one point of a finite set
   \quad\Longrightarrow\quad
   \Smax(a,b)\leq |P|.
 \]
-The first tool for these certificates is deliberately modest: it supports the
-Friedman corner lemma as a named local check and has an interval-subdivision
-fallback for strict, numerically separated candidates.
-For proof discovery rather than final checking, the repository also contains a
-CEGAR-style workbench.  It samples a finite family of contained unit squares,
-generates candidate unavoidable points from centers, vertices, random interior
-points, and pairwise edge intersections, solves the finite hitting-set problem,
-and then feeds surviving candidates back to the interval checker.  The sampled
-finite problem is only a guide; the atlas imports a result only after the
-separate certificate checker succeeds.
+The certificate checker supports named local lemmas, such as Friedman's corner
+lemma, and an interval-subdivision fallback for strict, numerically separated
+candidates.  Discovery searches are only heuristic guides; an unavoidable-set
+bound enters the atlas only after a separate certificate check succeeds.
 
-\section{Theorem sources entered by one-off tools}
+\section{Opt-in theorem sources}
 
-This section is an implementation ledger.  The reusable mathematical statements
-are proved in the preceding chapters; the point here is to record which of
-those statements are converted into explicit atlas sources by opt-in commands.
+The reusable mathematical statements are proved in the preceding chapters; the
+point here is to record which of those statements are converted into explicit
+atlas source rows by opt-in commands.
 None of these conversions happen during the routine \texttt{make atlas}
 closure.
 
@@ -327,9 +321,9 @@ when every pair of points, one in each subrectangle, has distance less than
 \[
   \Nmax(a,b)\leq \alpha(G),
 \]
-where \(\alpha(G)\) is the graph independence number.  The implementation uses
-this only for selected small \(m,n\) where the exact independence computation
-improves the atlas.  Since these graphs come from rectangular grids and their
+where \(\alpha(G)\) is the graph independence number.  This is used only for
+selected small \(m,n\) where the exact independence computation improves the
+atlas.  Since these graphs come from rectangular grids and their
 edges have bounded horizontal range, the checker can compute \(\alpha(G)\) by
 a column-by-column transfer dynamic program over valid row masks; it falls
 back to the general bitset graph solver when that transfer state space is not
@@ -491,8 +485,8 @@ center in the new top strip and pushes all other centers down by
 
 \section{Targeted SAT obstructions}
 
-For selected hard cells the project also uses a finite SAT abstraction.  This
-is not part of the routine atlas closure: an UNSAT run is saved as a certificate
+Selected hard cells can also be attacked with a finite SAT abstraction.  This is
+not part of the routine atlas closure: an UNSAT run is saved as a certificate
 input and then read by the atlas as a trusted upper-bound source.  The
 mathematical rule behind such a certificate is as follows.
 
@@ -532,7 +526,7 @@ assignment.  If the SAT instance is UNSAT, no such packing exists.
 \end{proof}
 
 The SAT workbench also has a minimality shortcut, used only when justified by
-the current atlas.  For example, if
+persisted atlas bounds.  For example, if
 \[
   \Nmax(a-\varepsilon,b)<n,
 \]
@@ -548,7 +542,7 @@ If selected cells are contained in a rectangle after a common rigid rotation of
 the coordinate system, then rotating any realized packing by the same angle
 would give a packing in an axis-parallel rectangle with the corresponding
 projection spans.  Thus an upper bound for that projected rectangle also gives
-a sound lazy cardinality cut.  The implementation tests a finite list of
+a sound lazy cardinality cut.  The workbench tests a finite list of
 primitive integer directions and rounds the projection spans upward before
 querying the atlas.
 
@@ -589,28 +583,22 @@ total vertical rise larger than the available rise from \(C_1\) to \(C_k\),
 which is impossible.
 \end{proof}
 
-The implementation finds such chains in a surviving SAT model by dynamic
-programming over the selected cells.  The resulting clause simply forbids all
+A dynamic-programming pass finds such chains in a surviving SAT model over the
+selected cells.  The resulting clause simply forbids all
 cells in the chain from being occupied simultaneously.  In thin strips a single
-forbidden chain often has many horizontally shifted variants, so the tool can
+forbidden chain often has many horizontally shifted variants, so the workbench can
 also add a batch of clauses with the same row pattern and different columns;
 each batched clause is still an instance of
 Lemma~\ref{lem:ordered-chain-cell-obstruction}.
 
-There is also an experimental orientation-aware refinement.  For a surviving
-center-cell assignment, choose one distinguished corner of each rotated square,
-continuously over angles modulo \(\pi/2\).  A second finite SAT instance then
-chooses a grid cell for each distinguished corner.  Pairwise clauses are added
-only when interval projection bounds prove that every pair of squares
-consistent with the two center cells and two corner cells must overlap.  If
-this corner SAT instance is UNSAT, the center cells used in it form another
-sound lazy cut for the outer SAT problem.  If it is SAT, the corner assignment
-is kept only as a diagnostic seed for numerical search.  The implementation can
-also refine each selected center cell inside this second SAT instance; then an
-inner Boolean variable represents a joint choice of center subcell and
-privileged-corner cell.  This remains a sound over-approximation of actual
-square placements, but reduces the interval slack in the pairwise overlap
-tests at the cost of many more option pairs.
+There is also an orientation-aware refinement.  For a surviving center-cell
+assignment, choose one distinguished corner of each rotated square, continuously
+over angles modulo \(\pi/2\).  A second finite SAT instance then chooses a grid
+cell for each distinguished corner.  Pairwise clauses are added only when
+interval projection bounds prove that every pair of squares consistent with the
+two center cells and two corner cells must overlap.  If this corner SAT instance
+is UNSAT, the center cells used in it form another sound lazy cut for the outer
+SAT problem.
 
 The initial lower bounds include the axis-parallel integer grid, the diagonal
 chain construction, the three-square sheared-L and side-midpoint constructions,
@@ -627,13 +615,12 @@ the five-square corner-centre construction of
 Proposition~\ref{prop:five-square-corner-center}, its tiled version in
 Proposition~\ref{prop:tiled-corner-center}, the average rotated-lattice lower
 bound of Theorem~\ref{thm:lattice-lower-bound}, and the exact sampled-coset
-variant.  In the implementation these lattice searches are finite: the script
+variant.  As atlas sources these lattice searches are finite: the updater
 ranges over integer vectors \(w=(p,q)\) with \(D=p^2+q^2\)
 below configured cutoffs.  This produces rigorous lower bounds, but only from
 the vectors actually searched.  Similarly, the rectangular sheared-grid
 construction is applied only over the finite range \(2\leq r,q\leq12\), which
-is already more than enough to cover all improvements currently found on the
-\(0\leq a,b\leq5\) atlas.
+is enough for the improvements recorded on the \(0\leq a,b\leq5\) atlas.
 
 There is also an opt-in lower-bound updater for
 Proposition~\ref{prop:one-sided-boundary-lift}.  It uses the rounded-up margin
@@ -642,7 +629,7 @@ Proposition~\ref{prop:one-sided-boundary-lift}.  It uses the rounded-up margin
 \]
 on the atlas grid, so each application is conservative.  The update is kept
 outside the routine closure because it is a construction source: it imports new
-lower bounds from the current persisted \(\Nmax\) lower bounds before the
+lower bounds from the persisted \(\Nmax\) lower table before the
 ordinary consistency pass propagates them.
 
 The stacked variant, Proposition~\ref{prop:stacked-boundary-lift}, is handled
@@ -658,13 +645,13 @@ clearance.
 
 Another opt-in updater applies the separated-sum construction,
 Proposition~\ref{prop:n-separated-sum}.  On the \(0.01\)-grid the separating
-gap is rounded upward to \(\lceil100\sqrt2\rceil=142\).  The script performs a
-small max-plus convolution along rows and columns of the current \(\Nmax\)
+gap is rounded upward to \(\lceil100\sqrt2\rceil=142\).  The updater performs a
+small max-plus convolution along rows and columns of the persisted \(\Nmax\)
 lower table, iterating until this construction adds no further lower bounds.
 
-The target `make atlas-n-layered-rows` imports rational-offset instances of
+\texttt{make atlas-n-layered-rows} imports rational-offset instances of
 the end-capped family in Corollary~\ref{cor:rational-offset-layered-rows}.  The
-current updater enumerates \(2\leq m\leq8\), \(1\leq e_0,e_1\leq m\),
+updater enumerates \(2\leq m\leq8\), \(1\leq e_0,e_1\leq m\),
 \(3\leq r\leq9\), and primitive directions \(0\leq q\leq p\leq160\), ignoring
 profiles with more than \(36\) centers.  It also enumerates the row-sheared
 subfamily from the same corollary for \(0\leq q\leq p\leq120\) and
@@ -673,7 +660,7 @@ arithmetic in the appropriate quadratic field and rounds each bounding side
 upward to the atlas grid before the ordinary closure pass spreads the
 resulting witnesses by symmetry and monotonicity.
 
-The target `make atlas-n-axis-zigzag` imports the alternating-axis chain
+\texttt{make atlas-n-axis-zigzag} imports the alternating-axis chain
 construction of Proposition~\ref{prop:alternating-axis-zigzag}.  It enumerates
 Pythagorean directions with \(p,q\leq100\) and at most seven consecutive gaps.
 For each width on the atlas grid it computes the rational step heights
@@ -747,7 +734,7 @@ this proves
 \[
   \Smax(a,b)\geq n.
 \]
-The current atlas uses this for several rectangular variants of the
+The atlas uses this for several rectangular variants of the
 Stromquist ten-square packing.  These do not introduce a new upper-bound
 theorem, but they improve \(\Nmax\) through
 Proposition~\ref{prop:boundary-margin}: a certified contained packing in
@@ -756,7 +743,7 @@ larger center-packing witness in \(\rect{a}{b}\).
 
 \section{Consistency propagation}
 
-Given the current persisted rows, \texttt{make atlas} closes the atlases under
+Given the persisted rows, \texttt{make atlas} closes the atlases under
 several elementary consistency rules and performs no other bound calculation.
 Symmetry gives
 \[
@@ -789,19 +776,18 @@ then
 \[
   \Nmax(a,c)\geq L(a,b+c)-U(a,b).
 \]
-The implementation applies these rules with NumPy array operations until no
-entry changes.
+The closure pass applies these rules until no entry changes.
 
 For \(\Smax\), the analogous direct rule is superadditivity:
 \[
   \Smax(a,b+c)\geq \Smax(a,b)+\Smax(a,c),
 \]
-again with the same rule in the other coordinate.  The implementation uses this
+again with the same rule in the other coordinate.  The closure pass uses this
 both to push lower bounds upward and, dually, to improve upper bounds for a
 piece when an upper bound for the whole rectangle and a lower bound for the
 other piece are known.
 
-Finally, the propagation script applies the comparison rules between the two
+Finally, the closure pass applies the comparison rules between the two
 atlases:
 \[
   \Nmax(a,b)\geq \Smax(a,b),
@@ -824,7 +810,7 @@ further cross lower bound for \(a,b\geq1\):
 \[
   \Nmax(a,b)\geq 2\floor{a}+2\floor{b}+\Smax(a-1,b-1).
 \]
-The propagation script iterates the one-atlas and cross-atlas rules to a fixed
+The closure pass iterates the one-atlas and cross-atlas rules to a fixed
 point, then writes both merged atlases back to disk.
 
 \section{Generated figures}
