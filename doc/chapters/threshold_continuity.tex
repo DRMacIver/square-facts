@@ -1651,6 +1651,86 @@ Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing} now hold, so
 the packing is left-squeezable.
 \end{proof}
 
+\begin{proposition}[Horizontal-lock potential squeezing]
+\label{prop:horizontal-lock-potential-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+horizontal center span exactly \(a>0\).  Let \(L\) and \(R\) be the sets of
+left-exposed and right-exposed square indices, and let \(H\) be the
+horizontal-lock subgraph.  Suppose no connected component of \(H\) meets both
+\(L\) and \(R\).  Assign to each square a horizontal velocity
+\[
+  u_i=
+  \begin{cases}
+    1, & \text{the \(H\)-component of \(i\) meets \(L\)},\\
+    -1, & \text{the \(H\)-component of \(i\) meets \(R\)},\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+
+For every contact edge \(ij\) that is not horizontally locked, choose a tight
+separating side axis \(n_{ij}\) with \((n_{ij})_y\ne0\), oriented so that
+\[
+  (P_j-P_i)\cdot n_{ij}\geq0 .
+\]
+Build a directed weighted graph \(\Gamma\) on the square indices as follows.
+Writing \(n=n_{ij}\), put an edge \(i\to j\) if \(n_y>0\), and an edge
+\(j\to i\) if \(n_y<0\).  In either case give the edge weight
+\[
+  \alpha_{ij}=-\,\frac{(u_j-u_i)n_x}{|n_y|}.
+\]
+If every directed cycle in \(\Gamma\) has total weight at most \(0\), then the
+packing is left-squeezable.
+\end{proposition}
+
+\begin{proof}
+We first solve the vertical-velocity inequalities.  Add a new source vertex
+with a zero-weight edge to every square index, and let \(z_i\) be the maximum
+weight of a directed path from the source to \(i\).  Since \(\Gamma\) has no
+positive directed cycle, this maximum is finite and may be taken over simple
+paths.  Therefore every directed edge \(p\to q\) of weight \(\alpha\) satisfies
+\[
+  z_q-z_p\geq\alpha .
+\]
+
+Set
+\[
+  V_i=(u_i,z_i).
+\]
+The exposed-span condition in
+Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing} is automatic:
+every left-exposed square has horizontal velocity \(1\), and every
+right-exposed square has horizontal velocity \(-1\).
+
+For a horizontally locked contact, choose a tight horizontal separating axis.
+Both endpoints lie in the same \(H\)-component, so they have the same
+horizontal velocity; the first-order margin derivative on that horizontal
+axis is \(0\).
+
+Now consider a nonlocked contact \(ij\), and use its chosen nonhorizontal
+tight axis \(n=n_{ij}\).  If \(n_y>0\), the edge \(i\to j\) gives
+\[
+  z_j-z_i\geq-\frac{(u_j-u_i)n_x}{n_y},
+\]
+and hence
+\[
+  (V_j-V_i)\cdot n
+  =
+  (u_j-u_i)n_x+(z_j-z_i)n_y
+  \geq0 .
+\]
+If \(n_y<0\), the edge \(j\to i\) gives
+\[
+  z_i-z_j\geq\frac{(u_j-u_i)n_x}{n_y},
+\]
+which is the same inequality after multiplying by the negative number
+\(n_y\).  Thus every nonlocked contact also has a nonnegative first-order
+margin derivative on the chosen tight axis.
+
+For every noncontacting pair, choose any separating side axis with positive
+margin.  Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing} now
+applies and gives left-squeezability.
+\end{proof}
+
 \begin{corollary}[Jump-wall packings are contact braced]
 \label{cor:jump-wall-contact-braced}
 In the situation of Proposition~\ref{prop:jump-wall-obstruction}, for every
@@ -1680,6 +1760,26 @@ Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing}: if one
 packing on the jump wall satisfied any of them, it would be
 left-squeezable and would again give packings of height \(<c\) in rectangles
 with width just below \(a\).
+\end{proof}
+
+\begin{corollary}[Jump walls need lock spans or positive cycles]
+\label{cor:jump-wall-lock-span-or-positive-cycle}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  Let \(H\) be its
+horizontal-lock subgraph.  Then either some connected component of \(H\) meets
+both the left-exposed and right-exposed square sets, or, for every choice of
+one nonhorizontal tight separating axis on each nonlocked contact, the
+directed weighted graph of
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} contains a
+positive-weight directed cycle.
+\end{corollary}
+
+\begin{proof}
+If no horizontal-lock component met both exposed sides and some choice of
+nonhorizontal tight axes produced no positive directed cycle, then
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} would make the
+packing left-squeezable.  This contradicts the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
 \end{proof}
 
 \begin{corollary}[Jump-wall contact forests have horizontal locks]
@@ -2378,7 +2478,12 @@ part of this obstruction is a finite linear-programming check once the contact
 graph and transported side axes are fixed, and
 Proposition~\ref{prop:rotating-squeeze-farkas-certificate} turns each failed
 fixed-axis check into a finite stress certificate.
-Corollary~\ref{cor:jump-wall-forest-horizontal-lock} gives a further
+Corollary~\ref{cor:jump-wall-lock-span-or-positive-cycle} sharpens the
+contact-graph obstruction: either the horizontal-lock subgraph itself has a
+component meeting both exposed sides, or every way of choosing nonhorizontal
+tight axes on the remaining contacts produces a positive directed cycle in the
+vertical-velocity potential system.  The forest case has no such cycle
+available, so Corollary~\ref{cor:jump-wall-forest-horizontal-lock} gives a
 low-complexity reduction: if the relevant contact graph is a forest, then it
 must contain a path from the left-exposed side to the right-exposed side made
 entirely of horizontally locked contacts, meaning contacts for which all tight
