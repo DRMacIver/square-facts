@@ -20,13 +20,6 @@ touch side-to-side and have disjoint interiors.  Hence
 \[
   \Nmax(a,b)\ge \floor{\sqrt{a^2+b^2}}+1.
 \]
-The checked Lean version records the finite construction directly: if
-\(n\leq d=\sqrt{a^2+b^2}\), then the \(n+1\) centers
-\[
-  0,u,2u,\ldots,nu
-\]
-lie in the center rectangle and the corresponding open unit-square interiors
-are pairwise disjoint.
 
 \begin{figure}[htbp]
 \centering
@@ -115,8 +108,6 @@ disjoint interiors, so
   \quad\Longrightarrow\quad
   \Nmax(r,h)\geq3.
 \]
-The checked Lean version verifies this explicit three-center configuration
-directly, with the nonnegative-width hypothesis \(r\geq0\) made explicit.
 
 \begin{figure}[htbp]
 \centering
@@ -223,8 +214,6 @@ and in the second case the same estimate holds for the projection onto \(v\):
 \]
 Thus every pair of centers is separated by at least one unit on one of the
 common square axes.  Their open unit-square interiors are therefore disjoint.
-The checked Lean version verifies this finite construction directly, writing
-\(1/\sqrt2\) as \(\sqrt2/2\).
 \end{proof}
 
 \begin{figure}[htbp]
@@ -666,9 +655,6 @@ and
   \frac{(q-1)(r-1)}{h}+\sqrt{(r-1)^2-h^2}.
 \]
 
-The checked Lean version proves the construction with shifted parameters:
-\(R+1\) rows and \(Q+1\) columns, width \(Q/s+R\sqrt{1-s^2}\), height
-\(Rs\), and cardinality \((R+1)(Q+1)\).
 \end{proof}
 
 \begin{figure}[htbp]
@@ -742,9 +728,6 @@ separated by at least one unit along one of the common side axes of the
 squares.  Therefore the corresponding open unit-square interiors are disjoint.
 All centres lie in \(\rect{W}{H}\), so the construction gives the claimed
 lower bound.
-The checked Lean version records this as a coordinate certificate with
-\(u=(c,s)\) and \(v=(-s,c)\): after an explicit bounding-box translation, the
-row/column separation calculation gives pairwise disjoint open unit squares.
 \end{proof}
 
 \begin{remark}
@@ -752,9 +735,9 @@ Proposition~\ref{prop:layered-square-axis-rows} is deliberately stated in a
 coordinate-free form.  It lets each row have its own offset \(\alpha_j\), while
 keeping consecutive rows one unit apart in the \(v\)-coordinate.  The
 rectangular sheared grid above is the special case in which the row offsets
-come from a single horizontal step; numerical witnesses often suggest more
-irregular row offsets that can later be mined into explicit instances of this
-proposition.
+come from a single horizontal step.  Irregular row offsets can reduce the
+ordinary \(x,y\) bounding box while preserving the simple row/column separation
+in square-axis coordinates.
 \end{remark}
 
 \begin{figure}[htbp]
@@ -831,9 +814,6 @@ The definitions of \(A\) and \(B\) explain the construction: a rightward step
 \(v\)-projection \(1\).  The extra pairwise condition is needed because
 consecutive contacts alone do not automatically separate centers two or more
 steps apart.
-The checked Lean version uses closed-form coordinates for the finite chain,
-verifies the two step-projection identities, and proves disjointness from the
-displayed pairwise separation hypothesis.
 \end{proof}
 
 \begin{figure}[htbp]
@@ -874,14 +854,6 @@ collisions.}
 \label{fig:alternating-axis-zigzag}
 \end{figure}
 
-The first atlas implementation of Proposition~\ref{prop:alternating-axis-zigzag}
-used only Pythagorean triples, so that \(r\) was an integer and all coordinates
-were rational.  The construction itself does not require this.  The current
-non-Pythagorean importer represents each projected separation exactly in the
-quadratic field \(\mathbb Q(\sqrt{p^2+q^2})\), uses the displayed pairwise
-condition as the certificate check, and rounds the resulting height upward to
-the \(0.01\)-grid only after that exact check.
-
 \begin{corollary}[Seven-square layered rows]
 \label{cor:seven-square-layered-rows}
 \[
@@ -910,8 +882,6 @@ The seven centres are \((\alpha_j+k)u+jv\), where \(0\leq j<3\) and
 \(4/\sqrt5\) and \(\sqrt5\), and
 Proposition~\ref{prop:layered-square-axis-rows} supplies the disjoint unit
 squares.
-The checked Lean version verifies this finite certificate directly, including
-the translated bounding boxes for both side orders.
 \end{proof}
 
 \begin{corollary}[Small \(45^\circ\) layered squares]
@@ -941,8 +911,6 @@ For each listed row profile \(q_0,\ldots,q_{r-1}\), center the row in its
 list of projected coordinates gives the displayed square side length in each
 case; Proposition~\ref{prop:layered-square-axis-rows} gives the disjoint unit
 squares.
-The checked Lean version verifies each of the four finite coordinate lists and
-the corresponding translated square bounding box.
 \end{proof}
 
 \begin{corollary}[Rational-offset layered rows]
@@ -1031,24 +999,8 @@ offsets, and square-axis directions.  The number of centers is
 \((2,4,5,4,2)\) row is obtained by substituting the listed values of
 \(p,q,m,e_0,e_1,r\) and directly evaluating the endpoint coordinates
 \((\alpha_j+k)u+jv\).  The final row is an additional direct finite
-certificate from Proposition~\ref{prop:layered-square-axis-rows}, with the
+instance of Proposition~\ref{prop:layered-square-axis-rows}, with the
 listed row lengths, offsets, and direction.
-The checked Lean version verifies all displayed finite examples directly,
-including their translated bounding boxes and cardinalities.  It also packages
-the general rational-offset profile, including the optional integer shear, with
-an explicit bounding-box containment hypothesis.  For the unsheared profile,
-Lean now also checks the translated endpoint-coordinate formulas, the
-width-side interval bound, and the corresponding height and rectangle
-containment bounds under the endpoint-controlled hypotheses
-\[
-  pq(m-e_0)\leq p^2+q^2,\qquad pq(m-e_1)\leq p^2+q^2.
-\]
-It also packages those endpoint-controlled unsheared bounds as a full
-construction theorem with the displayed width and the endpoint-height
-numerator in place of a separate bounding-box hypothesis.
-The remaining unformalized part of this corollary is the unconditional/general
-endpoint-coordinate span calculation that turns the profile into displayed
-\(W,H\) values.
 \end{proof}
 
 \begin{figure}[htbp]
@@ -1106,8 +1058,6 @@ two sides.
 
 \begin{proof}
 Apply Proposition~\ref{prop:rectangular-sheared-grid} with \(r=q=2\).
-The checked Lean version specializes the rectangular sheared-grid construction
-to the \(2\times2\) case and verifies containment in the enlarged rectangle.
 \end{proof}
 
 \begin{corollary}[Exact four-square sheared threshold]
@@ -1143,16 +1093,6 @@ Corollary~\ref{cor:center-distance-vertical-gap} gives
 because the horizontal distance between \(P_2\) and \(P_3\) is at most \(w\).
 Therefore the total vertical span is at least \(1/w+d\), proving the upper
 bound.
-The checked Lean version proves this ordered-center upper reduction
-conditionally on the quoted center-area input used in
-Theorem~\ref{thm:wide-three-square-sheared-threshold}; it derives the
-first-three vertical-span bound by translating the three centers to their own
-span rectangle, then combines it with
-Corollary~\ref{cor:center-distance-vertical-gap} for the last gap.
-Lean now also checks the height-ordering case split for four arbitrary named
-centers and the finite-cardinality wrapper giving at most three centers under
-the same threshold, with the normalized central-square compact branch exposed as
-the remaining geometric input.
 
 The exact three-square band follows from the upper bound above and the
 three-square lower construction in
@@ -1228,11 +1168,6 @@ If \(m<0\), then
 so the projection onto \(v\) has absolute value at least \(1\).  Thus every
 pair of centres is separated by at least one unit on one of the common side
 axes, and the corresponding open unit-square interiors are disjoint.
-
-The checked Lean version represents the centres by the finite index type
-\(\operatorname{Fin}(r+1)\sqcup\operatorname{Fin}(r)\), and verifies the
-rectangle containment, the common-orientation disjointness, and the cardinality
-\(2r+1\).
 \end{proof}
 
 \begin{figure}[htbp]
@@ -1304,11 +1239,6 @@ so Theorem~\ref{thm:wide-three-square-sheared-threshold} gives
 \[
   g_i+g_{i+1}\geq \frac1w.
 \]
-The checked Lean version now records both of these ordered-gap estimates: the
-single-gap lower bound follows from
-Corollary~\ref{cor:center-distance-vertical-gap}, and the consecutive-triple
-bound is conditional on the quoted center-area input used in
-Theorem~\ref{thm:wide-three-square-sheared-threshold}.
 Write \(c=1/w-2d\).  Because \(w\geq1/\sqrt2\), we have \(c\geq0\).  Setting
 \(u_i=g_i-d\), the inequalities above say \(u_i\geq0\) and
 \[
@@ -1322,16 +1252,6 @@ shows that, with \(m-1\) gaps,
 \[
   \sum_i g_i\geq (m-1)d+\left\lfloor\frac{m-1}{2}\right\rfloor c.
 \]
-Lean now also checks the paired-gap summation in the two parity cases, the
-threshold-form simplifications used below, and the resulting contradiction
-form when the total span is below the relevant threshold.  It also checks
-Nat-indexed odd and even ordered upper-bound reductions obtained by feeding the
-ordered gap estimates into those contradiction lemmas.  The checked Lean
-version now removes the ordered-height input in the general finite case: an
-embedded subfamily of \(2r+1\) or \(2r+2\) centers is sorted by height, then the
-corresponding ordered bridge is applied to give the finite-cardinality upper
-bounds \(2r\) and \(2r+1\).  The fixed five- and six-center named wrappers are
-retained as special cases.
 If \(m=2r+1\), this lower bound is \(r/w=\tau_m\).  If \(m=2r+2\), it is
 \(r/w+d=\tau_m\).  Hence \(h<\tau_m\) forbids \(m\) centers.
 
@@ -1344,9 +1264,6 @@ Proposition~\ref{prop:two-column-odd-chain} gives \(2r+1\) centers at height
 Proposition~\ref{prop:rectangular-sheared-grid} with two rows, \(r+1\)
 columns, and \(s=w\), then interchange the two sides; this gives \(2r+2\)
 centers at height \(r/w+d=\tau_{2r+2}\).
-The checked Lean construction side includes the two-corner \(n=2\) case, this
-side-interchanged sheared grid for the even thresholds, and the two-column
-odd-chain construction for the odd thresholds.
 \end{proof}
 
 \section{A five-square corner-centre construction}
@@ -1411,9 +1328,6 @@ The last two inequalities also handle the half-diagonal differences after
 division by \(2\).  Hence every pair of squares is separated on one of the
 common axes, so the five squares have disjoint interiors and their centres lie
 in \(\rect{a}{b}\).
-The checked Lean version verifies this finite five-centre certificate directly,
-including the common orientation, rectangle containment, pairwise disjointness,
-and cardinality.
 \end{proof}
 
 \begin{proposition}[Tiled corner-centre construction]
@@ -1481,10 +1395,6 @@ value at least
 \]
 Thus every pair of centers is separated by at least one unit on one of the
 common side axes.  The corresponding open unit-square interiors are disjoint.
-The checked Lean version verifies this finite vertex--cell family with the same
-parameters, including the common orientation, rectangle containment, pairwise
-disjointness in all three vertex--vertex, vertex--cell, and cell--cell cases,
-and the cardinality \((m+1)(n+1)+mn\).
 \end{proof}
 
 \begin{figure}[htbp]
@@ -1566,8 +1476,6 @@ The same conclusion holds with the two sides interchanged.
 
 \begin{proof}
 Apply Proposition~\ref{prop:rectangular-sheared-grid} with \(r=3\) and \(q=2\).
-The checked Lean version specializes the rectangular sheared-grid construction
-with \(s=h/2\) and verifies the displayed width formula.
 \end{proof}
 
 \section{A sharper sampled-lattice variant}
