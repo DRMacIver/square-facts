@@ -709,14 +709,14 @@ orientations and the contact geometry together; they are not obtained by
 inscribing unit squares in a globally squeezed image of the old packing.
 \end{remark}
 
-\section{Integer-grid corners are not jumps}
+\section{Integer-grid patterns are not jumps}
 
 The first place one might look for a jump is an integer grid.  For example, six
 centers fit in a \(2\times1\) rectangle, and the axis-parallel grid itself
 cannot simply be squeezed horizontally.  The following construction shows that
-this apparent obstruction is not real: every rectangular integer grid has a
-nearby tilted version with slightly smaller width and only slightly larger
-height.
+this apparent obstruction is not real: every rectangular integer grid, and in
+fact every finite subset of one, has a nearby tilted version with slightly
+smaller width and only slightly larger height.
 
 \begin{proposition}[Tilted rectangular grids]
 \label{prop:tilted-rectangular-grids}
@@ -762,6 +762,70 @@ If \(n'\ne n\), then the projection onto \(v\) has absolute value
 \]
 because \(u\cdot v=0\) and \((0,1/c)\cdot v=1\).  Thus every pair is separated
 by at least one unit on a common square axis.
+\end{proof}
+
+\begin{proposition}[Tilted finite grid patterns]
+\label{prop:tilted-finite-grid-patterns}
+Let \(S\) be a finite subset of the integer rectangle
+\[
+  \{0,\ldots,q\}\times\{0,\ldots,r\},
+\]
+where \(q\geq1\) and \(r\geq0\).  Let \(0<c\leq1\), and put
+\[
+  s=\sqrt{1-c^2}.
+\]
+Then
+\[
+  \Nmax\left(qc,\frac r c+qs\right)\geq |S|.
+\]
+\end{proposition}
+
+\begin{proof}
+Use the same common square axes as in
+Proposition~\ref{prop:tilted-rectangular-grids},
+\[
+  u=(c,s),\qquad v=(-s,c),
+\]
+and place the point \((m,n)\in S\) at
+\[
+  P_{m,n}=\left(mc,\,ms+\frac n c\right).
+\]
+The horizontal span is at most \(qc\), and the vertical span is at most
+\[
+  qs+\frac r c.
+\]
+If \((m,n)\ne(m',n')\), then either \(n=n'\), in which case projection onto
+\(u\) separates the two centers by \(|m-m'|\geq1\), or \(n\ne n'\), in which
+case projection onto \(v\) separates them by \(|n-n'|\geq1\).  Thus the
+corresponding unit squares are interior-disjoint.
+\end{proof}
+
+\begin{corollary}[No finite grid-pattern jump from the left]
+\label{cor:no-finite-grid-pattern-jump-from-left}
+Let \(S\subset\mathbb Z^2\) be finite, with \(k=|S|\).  Suppose its horizontal
+and vertical spans are \(q\geq1\) and \(r\geq0\).  Then, for \(0<a\leq q\),
+\[
+  \mathcal T_k(a)
+  \leq
+  \frac{rq}{a}+q\sqrt{1-\frac{a^2}{q^2}}.
+\]
+Consequently
+\[
+  \limsup_{a\uparrow q}\mathcal T_k(a)\leq r.
+\]
+In particular, if this grid pattern realizes the threshold
+\(\mathcal T_k(q)=r\), then \(\mathcal T_k\) is continuous from the left at
+\(q\).
+\end{corollary}
+
+\begin{proof}
+Translate \(S\) so that it lies in
+\(\{0,\ldots,q\}\times\{0,\ldots,r\}\), and apply
+Proposition~\ref{prop:tilted-finite-grid-patterns} with \(c=a/q\).  The
+limsup statement follows by letting \(a\uparrow q\).  If
+\(\mathcal T_k(q)=r\), lower semicontinuity from
+Proposition~\ref{prop:threshold-right-continuity} supplies the matching lower
+bound for the left limit.
 \end{proof}
 
 \begin{corollary}[No grid jump from the left]
@@ -915,8 +979,8 @@ pieces.  More generally,
 Proposition~\ref{prop:threshold-semialgebraic-finiteness} shows
 that any jumps for fixed \(k\) form a finite set.  The exact strip formulas
 also rule out jumps while the fixed side lies in \([0,(\sqrt2-1)/2]\) or in
-\([1/\sqrt2,1]\).  Nor can a jump come merely from an integer grid, by
-Corollary~\ref{cor:no-grid-jump-from-left}.
+\([1/\sqrt2,1]\).  Nor can a jump come merely from a finite integer-grid
+pattern, by Corollary~\ref{cor:no-finite-grid-pattern-jump-from-left}.
 
 For larger \(k\), a discontinuity would therefore have to come from a genuinely
 critical-width packing, one that exists at width \(a\), is not explained by the
