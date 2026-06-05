@@ -1,0 +1,4 @@
+interface:
+  display_name: "Square Facts Orientation"
+  short_description: "Repo map and validation guardrails"
+  default_prompt: "Use $square-facts-orientation to orient yourself before making a nontrivial Square Facts repo change."

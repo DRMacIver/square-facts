@@ -1,0 +1,4 @@
+interface:
+  display_name: "Square Facts Research State"
+  short_description: "Open questions and exploratory research map"
+  default_prompt: "Use $square-facts-research-state to plan exploratory Square Facts research work."

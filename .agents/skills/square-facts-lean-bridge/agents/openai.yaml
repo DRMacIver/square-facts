@@ -1,0 +1,4 @@
+interface:
+  display_name: "Square Facts Lean Bridge"
+  short_description: "Lean module map and prose bridge workflow"
+  default_prompt: "Use $square-facts-lean-bridge to mine or connect Square Facts Lean proofs."

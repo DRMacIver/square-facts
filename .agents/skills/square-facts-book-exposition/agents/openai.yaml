@@ -1,0 +1,4 @@
+interface:
+  display_name: "Square Facts Book Exposition"
+  short_description: "TeX chapter and PDF workflow guidance"
+  default_prompt: "Use $square-facts-book-exposition to edit or review the Square Facts book exposition."

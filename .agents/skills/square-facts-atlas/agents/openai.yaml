@@ -1,0 +1,4 @@
+interface:
+  display_name: "Square Facts Atlas"
+  short_description: "Atlas CSV and bound-update guardrails"
+  default_prompt: "Use $square-facts-atlas before touching Square Facts atlas bounds or atlas scripts."
