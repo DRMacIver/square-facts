@@ -187,6 +187,55 @@ displayed formula.  The pieces agree at
 \(\xi,1/\sqrt2,\sqrt2,\eta\), and \(2\), so \(\mathcal T_3\) is continuous.
 \end{proof}
 
+\section{The local squeezing problem}
+
+The missing half of the continuity question can be isolated as a local
+deformation problem for one finite packing.
+
+\begin{definition}[Left-squeezable packing]
+\label{def:left-squeezable-packing}
+A \(k\)-packing with centers in \(R_{a,b}\) is \emph{left-squeezable} if, for
+every \(\varepsilon>0\), there is a \(\delta>0\) and a \(k\)-packing with
+centers in
+\[
+  R_{a-\delta,b+\varepsilon}.
+\]
+\end{definition}
+
+\begin{proposition}[Squeezing criterion for continuity]
+\label{prop:squeezing-criterion}
+Fix \(k\geq1\).  Suppose that, for every \(a\geq0\), at least one
+threshold-realizing \(k\)-packing in
+\[
+  R_{a,\mathcal T_k(a)}
+\]
+is left-squeezable.  Then \(\mathcal T_k\) is continuous.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:threshold-right-continuity}, it remains only to prove
+left continuity.  Fix \(a>0\), put \(b=\mathcal T_k(a)\), and choose a
+threshold-realizing packing in \(R_{a,b}\).  By the left-squeezability
+hypothesis, for every \(\varepsilon>0\) there is a \(\delta>0\) such that
+\[
+  \mathcal T_k(a-\delta)\leq b+\varepsilon.
+\]
+Since \(\mathcal T_k\) is nonincreasing, the same upper bound holds for every
+\(x\in(a-\delta,a]\).  Hence
+\[
+  \limsup_{x\uparrow a}\mathcal T_k(x)\leq b+\varepsilon.
+\]
+Letting \(\varepsilon\to0\) and using lower semicontinuity gives
+\[
+  \lim_{x\uparrow a}\mathcal T_k(x)=b.
+\]
+\end{proof}
+
+Thus a counterexample would need more than a single awkward drawing.  At a jump
+point \(a\), every threshold-realizing component at height \(\mathcal T_k(a)\)
+would have to fail this local squeezing property; otherwise
+Proposition~\ref{prop:squeezing-criterion} would remove the jump.
+
 \section{Integer-grid corners are not jumps}
 
 The first place one might look for a jump is an integer grid.  For example, six
@@ -271,10 +320,12 @@ whenever \(b<r-1\).  Hence \(\mathcal T_{qr}(q-1)=r-1\).
 \section{What remains open}
 
 Proposition~\ref{prop:threshold-right-continuity} reduces the general
-continuity question to left continuity.  The first thresholds do not show any
-jump: \(\mathcal T_1,\mathcal T_2,\mathcal T_3\) are continuous, and the
-explicit formulas above have only finitely many smooth pieces.  Nor can a jump
-come merely from an integer grid, by
+continuity question to left continuity, and
+Proposition~\ref{prop:squeezing-criterion} reduces that to a concrete local
+deformation problem for threshold-realizing packings.  The first thresholds do
+not show any jump: \(\mathcal T_1,\mathcal T_2,\mathcal T_3\) are continuous,
+and the explicit formulas above have only finitely many smooth pieces.  Nor can
+a jump come merely from an integer grid, by
 Corollary~\ref{cor:no-grid-jump-from-left}.
 
 For larger \(k\), a discontinuity would therefore have to come from a genuinely
