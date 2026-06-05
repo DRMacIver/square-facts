@@ -667,6 +667,46 @@ Proposition~\ref{prop:all-k-exact-strip-thresholds} is strictly decreasing on
 the shelf.
 \end{proof}
 
+\begin{corollary}[Jump shelves stay below the diagonal envelope]
+\label{cor:jump-shelf-diagonal-envelope}
+Let \(k\geq2\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
+Put
+\[
+  b=\mathcal T_k(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Then
+\[
+  b<c\leq\sqrt{(k-1)^2-a^2}.
+\]
+In particular, any jump must have strict diagonal slack:
+\[
+  \mathcal T_k(a)<\sqrt{(k-1)^2-a^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:symmetric-shelf-at-jump},
+\[
+  \mathcal T_k(y)=a\qquad(b\leq y<c).
+\]
+The diagonal-chain construction gives, for \(0\leq y\leq k-1\),
+\[
+  \mathcal T_k(y)\leq\sqrt{(k-1)^2-y^2}.
+\]
+Also \(\mathcal T_k(y)=0\) for \(y\geq k-1\), by placing \(k\) centers in one
+horizontal row.  Since \(a>0\), every \(y\in[b,c)\) must therefore satisfy
+\[
+  a\leq\sqrt{(k-1)^2-y^2}.
+\]
+Letting \(y\uparrow c\) gives
+\[
+  a^2+c^2\leq(k-1)^2,
+\]
+which is the claimed bound on \(c\).  The strict slack follows from \(b<c\).
+\end{proof}
+
 \begin{definition}[Contact graph]
 \label{def:threshold-contact-graph}
 The \emph{contact graph} of a finite square packing has one vertex for each
@@ -1957,8 +1997,11 @@ also rule out jumps while the fixed side lies in \([0,(\sqrt2-1)/2]\) or in
 \([1/\sqrt2,1]\).  By
 Corollary~\ref{cor:no-jump-with-exact-strip-threshold-height}, they also rule
 out jumps whose threshold height lies in the strict exact-strip ranges
-\([0,(\sqrt2-1)/2)\) or \([1/\sqrt2,1)\).  Nor can a jump come merely from a
-finite tilted grid pattern, by
+\([0,(\sqrt2-1)/2)\) or \([1/\sqrt2,1)\).  The same shelf argument, combined
+with the elementary diagonal-chain construction, shows in
+Corollary~\ref{cor:jump-shelf-diagonal-envelope} that a jump must lie strictly
+below the diagonal-chain threshold envelope.  Nor can a jump come merely from
+a finite tilted grid pattern, by
 Corollary~\ref{cor:no-finite-grid-pattern-jump-from-left}.
 More generally,
 Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} rules out any
@@ -1994,6 +2037,11 @@ Proposition~\ref{prop:symmetric-shelf-at-jump} adds a symmetric constraint:
 if \(b=\mathcal T_k(a)\) and
 \(c=\lim_{x\uparrow a}\mathcal T_k(x)>b\), then
 \(\mathcal T_k(y)=a\) throughout the whole interval \(b\leq y<c\).
+Moreover Corollary~\ref{cor:jump-shelf-diagonal-envelope} forces
+\[
+  c\leq\sqrt{(k-1)^2-a^2},
+\]
+so the jump interval cannot cross the elementary diagonal-chain envelope.
 In particular, every
 packing along the whole jump wall of
 Proposition~\ref{prop:jump-wall-obstruction} would have to be horizontally
