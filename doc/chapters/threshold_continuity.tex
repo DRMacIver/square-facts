@@ -2126,6 +2126,53 @@ fixed path remains incident to a square with a horizontal side axis throughout
 \(I\).
 \end{proof}
 
+\begin{corollary}[Analytic branches have fixed positive potential cycles]
+\label{cor:analytic-jump-wall-branch-positive-cycle}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, let
+\(J\subset(b,c)\) be a compact interval with nonempty interior.  After a
+further finite refinement of the analytic branches from
+Corollary~\ref{cor:analytic-jump-wall-branch-obstruction-type}, the following
+holds on each open interval \(I\).  Either a fixed horizontal-lock component
+meets both exposed sides throughout \(I\), or else, for every fixed choice of
+one nonhorizontal tight transported side axis on each nonlocked contact, the
+associated directed weighted graph of
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} has one directed
+cycle whose total weight is positive for every \(t\in I\).
+\end{corollary}
+
+\begin{proof}
+The previous corollary already refines the branch so that the contact graph,
+horizontal-lock subgraph, exposed label sets, and side-axis margin sign
+patterns are constant.  Refine further by the zero sets of the vertical
+components of the finitely many transported side axes.  Then, on each
+remaining open interval, the admissible nonhorizontal tight axes for each
+nonlocked contact form a fixed finite set, and each such axis has vertical
+component bounded away from zero.
+
+Fix one of the finitely many admissible axis choices.  The \(H\)-component
+labels \(L\), \(R\), and \(0\) are constant on the interval unless a
+horizontal-lock component already meets both exposed sides.  In the remaining
+case the horizontal velocities \(u_i\in\{1,-1,0\}\), the orientations of the
+directed potential edges, and the set of directed cycles are all fixed
+combinatorial data.  Each edge weight
+\[
+  -\,\frac{(u_j-u_i)n_x(t)}{|n_y(t)|}
+\]
+is a one-variable semialgebraic analytic function of \(t\).  Hence the total
+weight of each directed cycle is also semialgebraic analytic.  Refining the
+interval by the zero sets of these finitely many cycle-weight functions makes
+the sign of every directed cycle weight constant.
+
+Now suppose no horizontal-lock component meets both exposed sides on such an
+interval.  For each parameter value \(t\),
+Corollary~\ref{cor:jump-wall-lock-span-or-positive-cycle} says that the
+directed graph for the fixed axis choice has a positive-weight directed
+cycle.  Since the signs of all cycle weights are constant on the interval, one
+of those positive cycles can be chosen once and remains positive for every
+\(t\in I\).  Repeating this finite refinement simultaneously for all
+admissible axis choices proves the claim.
+\end{proof}
+
 \begin{proposition}[Fixed-orientation affine squeezing]
 \label{prop:fixed-orientation-affine-squeezing}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -2776,6 +2823,10 @@ tests.  Corollary~\ref{cor:analytic-jump-wall-branch-obstruction-type} then
 refines each branch further so that the relevant obstruction type is constant:
 either a horizontal-lock component spans the exposed sides throughout the
 branch, or one fixed exposure-active nonlocked cycle persists throughout it.
+Corollary~\ref{cor:analytic-jump-wall-branch-positive-cycle} sharpens the
+second alternative: after another finite refinement, every fixed choice of
+nonhorizontal tight axes on the nonlocked contacts has a directed potential
+cycle whose total weight stays positive along the whole branch.
 Proposition~\ref{prop:symmetric-shelf-at-jump} adds a symmetric constraint:
 if \(b=\mathcal T_k(a)\) and
 \(c=\lim_{x\uparrow a}\mathcal T_k(x)>b\), then
@@ -2855,6 +2906,11 @@ side axes are horizontal.  In particular, by
 Corollary~\ref{cor:jump-wall-forest-axis-parallel-square}, the locked
 left-to-right path can be chosen so that every edge is incident to a square
 whose side is parallel to the horizontal side of the enclosing rectangle.
+On an analytic branch with no such span,
+Corollary~\ref{cor:analytic-jump-wall-branch-positive-cycle} makes the
+remaining obstruction finite in a sharper sense: for every admissible fixed
+choice of nonhorizontal tight axes on the nonlocked contacts, one directed
+potential cycle has positive total weight throughout the branch.
 
 The companion diagnostic script
 \texttt{scripts/search\_threshold\_contact\_trees.py} searches simple random

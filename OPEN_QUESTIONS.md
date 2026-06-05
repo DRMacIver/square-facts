@@ -87,12 +87,15 @@ squeezing tests.  It must also contain a non-rising contact: a contact for
 which every tight separating axis fails to open under the vertical-stretch
 squeeze.  Its horizontal-lock subgraph must either span from the left-exposed
 side to the right-exposed side, or the remaining nonlocked contacts must force
-a positive cycle in the vertical-velocity potential system.  In particular,
-without a horizontal-lock span, the nonlocked contacts must contain a cycle
-crossing the `L`/`R`/`0` exposure labels of the horizontal-lock components; in
-the forest case this reduces to a left-to-right horizontal-lock path, with
-every locked edge incident to an axis-parallel square.  A jump point must also
-beat the
+a positive cycle in the vertical-velocity potential system.  On a refined
+analytic branch with no horizontal-lock span, this is a fixed finite
+obstruction: for every fixed choice of nonhorizontal tight axes on the
+nonlocked contacts, one directed potential cycle has positive total weight
+throughout the branch.  In particular, without a horizontal-lock span, the
+nonlocked contacts must contain a cycle crossing the `L`/`R`/`0` exposure
+labels of the horizontal-lock components; in the forest case this reduces to a
+left-to-right horizontal-lock path, with every locked edge incident to an
+axis-parallel square.  A jump point must also beat the
 integer-grid capacity of the floored rectangle:
 `k > (floor(a) + 1)(floor(T_k(a)) + 1)`, and the global center bound must
 exceed that floored-grid capacity by at least one.  Equivalently, writing
@@ -122,8 +125,7 @@ Concrete subquestions:
   higher-order squeeze?
 - Can the fixed contact-type branch reduction be turned into a finite-order
   squeeze on each remaining obstruction type, especially the two cases of a
-  spanning horizontal-lock component or a persistent exposure-active nonlocked
-  cycle?
+  spanning horizontal-lock component or a persistent positive potential cycle?
 
 Useful next artifacts would be a geometric interpretation of the Farkas stress
 certificates produced by `scripts/threshold_squeeze_lp.py`, a library of
