@@ -86,6 +86,9 @@ Useful next artifacts would be a geometric interpretation of the Farkas stress
 certificates produced by `scripts/threshold_squeeze_lp.py`, a library of
 second-order squeeze lemmas for common false obstructions, and a reproducible
 search report for small contact graphs that survive the current LP filter.
+LP obstruction alone is deliberately not treated as a candidate jump: horizontal
+rows and finite integer grids already fail the first-order test, but the
+tilted-grid construction in the book squeezes them by a higher-order motion.
 The opt-in diagnostic `scripts/search_threshold_contact_trees.py` is a first
 piece of that report: with
 `--trials 2500 --k-min 5 --k-max 9 --seed 20260606`, it found 2,420
@@ -93,7 +96,10 @@ jump-wall-shaped support views of random valid contact trees, all of which were
 `rotating-all-active-squeezable`.  With
 `--trials 1200 --k-min 5 --k-max 9 --seed 20260607 --double-contact-probability 0.55`,
 it found 1,968 jump-wall-shaped support views from components allowing
-double-contact placements, again all `rotating-all-active-squeezable`.
+double-contact placements, again all `rotating-all-active-squeezable`.  A
+larger pure-tree run with
+`--trials 10000 --k-min 5 --k-max 12 --seed 20260608` found 10,128
+jump-wall-shaped support views, all `rotating-all-active-squeezable`.
 
 ## Fractional Center-Packing Deficit
 

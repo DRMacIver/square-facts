@@ -1012,6 +1012,17 @@ found, the script can also print numerical Farkas multipliers for the
 corresponding stress certificate.
 \end{remark}
 
+\begin{remark}[First-order stress is not a jump]
+\label{rem:first-order-stress-not-jump}
+A failed rotating LP is only a first-order obstruction.  It should not be read
+as evidence for a discontinuity unless the corresponding packing also resists
+higher-order motions.  Ordinary horizontal rows and rectangular integer grids
+already fail the first-order rotating test: to decrease their width one has to
+tilt the pattern, and the width decrease is quadratic in the tilt angle.  The
+tilted-grid construction in Proposition~\ref{prop:tilted-finite-grid-patterns}
+is exactly the higher-order motion that removes these false obstructions.
+\end{remark}
+
 \begin{proposition}[Infinitesimal fixed-orientation squeezing]
 \label{prop:infinitesimal-fixed-orientation-squeezing}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
