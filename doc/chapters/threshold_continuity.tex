@@ -280,6 +280,22 @@ The case \(\max R<\min L\) is the same, using a sufficiently small negative
 rotation.
 \end{proof}
 
+\begin{remark}[Why a global affine squeeze is not enough]
+\label{rem:affine-squeeze-obstruction}
+One tempting strategy is to apply a near-identity affine map that contracts the
+horizontal coordinate, expands the vertical coordinate slightly, and then
+replace each affine image of a square by a unit square contained inside it.
+This cannot be the whole argument.  If one of the original squares is
+axis-parallel, then any affine map whose first coordinate is a strict horizontal
+contraction sends it to a parallelogram of horizontal span \(<1\).  No unit
+square in any orientation has horizontal span \(<1\).  Thus such a parallelogram
+cannot contain a unit square.
+
+The tilted-grid examples above avoid this obstruction by changing the square
+orientations and the contact geometry together; they are not obtained by
+inscribing unit squares in a globally squeezed image of the old packing.
+\end{remark}
+
 \section{Integer-grid corners are not jumps}
 
 The first place one might look for a jump is an integer grid.  For example, six
