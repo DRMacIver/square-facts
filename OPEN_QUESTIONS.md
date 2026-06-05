@@ -71,7 +71,10 @@ the diagonal-chain envelope `c <= sqrt((k - 1)^2 - a^2)`.  It must also stay
 below every construction envelope coming from the alternating-chain, odd
 two-column, and tiled corner-center families; more generally, any continuous
 lower-bound envelope for `k` centers immediately gives such a shelf
-obstruction.  That spanning component must fail the finite-order pathwise,
+obstruction.  Stacked boundary rows and separated sums give recursive versions
+of this obstruction, turning lower-count threshold information into necessary
+conditions for a higher-count shelf.  That spanning component must fail the
+finite-order pathwise,
 linear rotating, and fixed-orientation infinitesimal squeezing tests.  If its
 contact graph is a forest, its horizontal-lock subgraph must contain a path
 from the left-exposed side to the right-exposed side, and every edge of that

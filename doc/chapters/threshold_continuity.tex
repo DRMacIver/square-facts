@@ -827,6 +827,83 @@ inequality is only the simplest scalar shadow of a stronger finite counting
 obstruction.
 \end{remark}
 
+\begin{corollary}[Recursive lower-bound operations obstruct jump shelves]
+\label{cor:recursive-lower-bound-operations-obstruct-shelves}
+Let \(k\geq2\), and suppose that \(\mathcal T_k\) has a left jump at
+\(a>0\).  Put
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x),
+  \qquad
+  Q=\lceil a\rceil,
+  \qquad
+  P=\lceil c\rceil,
+  \qquad
+  \eta=\frac{\sqrt2-1}{2}.
+\]
+Then every positive integer \(r\) with \(rQ<k\) satisfies
+\[
+  c\leq r+\eta
+  +\liminf_{x\uparrow a}\mathcal T_{k-rQ}(x).
+\]
+Moreover, for every \(1\leq \ell<k\) and every \(u,v\geq0\) with
+\[
+  u+v+\sqrt2<a,
+\]
+one has
+\[
+  c\leq
+  \max\{\mathcal T_\ell(u),\,\mathcal T_{k-\ell}(v)\}.
+\]
+The coordinate-interchanged obstructions also hold: every positive integer
+\(r\) with \(rP<k\) satisfies
+\[
+  a\leq r+\eta
+  +\liminf_{y\uparrow c}\mathcal T_{k-rP}(y),
+\]
+and, for every \(1\leq \ell<k\) and every \(s,t\geq0\) with
+\[
+  s+t+\sqrt2<c,
+\]
+one has
+\[
+  a\leq
+  \max\{\mathcal T_\ell(s),\,\mathcal T_{k-\ell}(t)\}.
+\]
+\end{corollary}
+
+\begin{proof}
+For the first assertion, take \(x<a\) close enough to \(a\) that
+\[
+  \floor x+1=Q.
+\]
+The stacked boundary lift, Proposition~\ref{prop:stacked-boundary-lift}, gives
+\[
+  \Nmax\left(x,r+\eta+\mathcal T_{k-rQ}(x)\right)
+  \geq
+  rQ+(k-rQ)=k .
+\]
+The lower-envelope obstruction,
+Proposition~\ref{prop:lower-envelope-jump-obstruction}, applied to this
+one-sided envelope gives the displayed liminf inequality.
+
+For the second assertion, put
+\[
+  h=\max\{\mathcal T_\ell(u),\,\mathcal T_{k-\ell}(v)\}.
+\]
+If \(h<c\), then the \(\sqrt2\)-separated sum,
+Proposition~\ref{prop:n-separated-sum}, gives
+\[
+  \Nmax(u+v+\sqrt2,h)\geq \ell+(k-\ell)=k .
+\]
+This contradicts the lower-left exclusion in
+Proposition~\ref{prop:symmetric-shelf-at-jump}, since
+\(u+v+\sqrt2<a\) and \(h<c\).  Hence \(h\geq c\).
+
+The two remaining assertions are the same arguments with the two rectangle
+coordinates interchanged, using the symmetry
+\(\Nmax(x,y)=\Nmax(y,x)\) and the same lower-left exclusion.
+\end{proof}
+
 \begin{corollary}[Construction envelopes for jump shelves]
 \label{cor:construction-envelopes-for-jump-shelves}
 Let \(k\geq2\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
@@ -2279,6 +2356,9 @@ integer-grid condition
 Corollary~\ref{cor:construction-envelopes-for-jump-shelves} adds further
 envelope restrictions coming from the alternating-chain, odd two-column, and
 tiled corner-center construction families.
+Corollary~\ref{cor:recursive-lower-bound-operations-obstruct-shelves} gives a
+recursive version of the same idea: stacked boundary rows and separated sums
+turn lower-count thresholds into additional shelf obstructions.
 Moreover Corollary~\ref{cor:jump-shelf-diagonal-envelope} forces
 \[
   c\leq\sqrt{(k-1)^2-a^2},
