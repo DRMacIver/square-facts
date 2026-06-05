@@ -833,22 +833,49 @@ integer, this is equivalent to the product inequality above.  The case
 Corollary~\ref{cor:left-limit-grid-capacity-needed-for-jump}.
 \end{proof}
 
-\begin{remark}[Exact sampled-lattice version]
-The same argument can use the exact coset count from
-Proposition~\ref{prop:exact-coset-count-lower-bound}.  With
+\begin{corollary}[Exact sampled-lattice capacity needed for a jump]
+\label{cor:left-limit-exact-sampled-lattice-capacity-needed-for-jump}
+Let \(k\geq1\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
+Put
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Let \(w=(p,q)\ne(0,0)\) be an integer vector, set
+\[
+  D=p^2+q^2,
+\]
+and put
 \[
   m=\left\lceil a\sqrt D\right\rceil-1,
   \qquad
-  n=\left\lceil c\sqrt D\right\rceil-1,
+  n=\left\lceil c\sqrt D\right\rceil-1.
 \]
-the largest coset of \(L_w\) in
+Then every coset of \(L_w\) in the finite grid rectangle
 \[
-  \{0,\ldots,m\}\times\{0,\ldots,n\}
+  G=\{0,\ldots,m\}\times\{0,\ldots,n\}
 \]
-must contain at most \(k-1\) points.  Thus the preceding average coset
-inequality is only the simplest scalar shadow of a stronger finite counting
-obstruction.
-\end{remark}
+contains at most \(k-1\) points.
+\end{corollary}
+
+\begin{proof}
+Choose \(x<a\) and \(y<c\), both close enough to \(a\) and \(c\), so that
+\[
+  \floor{x\sqrt D}=m,
+  \qquad
+  \floor{y\sqrt D}=n .
+\]
+If some coset of \(L_w\) contained \(k\) points of \(G\), then
+Proposition~\ref{prop:exact-coset-count-lower-bound}, applied with these
+values of \(x,y\), would give
+\[
+  \Nmax(x,y)\geq k,
+\]
+contradicting the lower-left exclusion in
+Proposition~\ref{prop:symmetric-shelf-at-jump}.
+\end{proof}
+
+Thus the preceding average coset inequality is only the simplest scalar shadow
+of a stronger finite counting obstruction.
 
 \begin{corollary}[Recursive lower-bound operations obstruct jump shelves]
 \label{cor:recursive-lower-bound-operations-obstruct-shelves}
@@ -2650,6 +2677,9 @@ integer-grid condition
 \[
   k>\lceil a\rceil\,\lceil c\rceil .
 \]
+Corollary~\ref{cor:left-limit-exact-sampled-lattice-capacity-needed-for-jump}
+strengthens this by replacing the average coset count with the largest actual
+coset in each sampled finite grid.
 Corollary~\ref{cor:construction-envelopes-for-jump-shelves} adds further
 envelope restrictions coming from the alternating-chain, odd two-column, and
 tiled corner-center construction families.

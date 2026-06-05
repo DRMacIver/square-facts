@@ -10,7 +10,7 @@ obstructions proved in the book:
 * the diagonal position forced by the symmetric shelf;
 * the need for some threshold height ``b < c`` not already removed by the
   center-bound/grid-capacity no-jump criterion;
-* integer-grid and rotated-lattice lower-left capacity;
+* integer-grid, rotated-lattice, and exact sampled-coset lower-left capacity;
 * diagonal-chain, alternating-chain, odd two-column, tiled corner-center, and
   rectangular sheared-grid construction envelopes.
 * catalogued finite layered-row construction points.
@@ -29,6 +29,7 @@ import random
 from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
+from functools import lru_cache
 
 
 TAU = (math.sqrt(2.0) - 1.0) / 2.0
@@ -47,6 +48,13 @@ class ConstructionPoint:
     height: float
     count: int
     source: str
+
+
+@dataclass(frozen=True)
+class LatticeVector:
+    p: int
+    q: int
+    d: int
 
 
 def explicit_construction_points() -> list[ConstructionPoint]:
@@ -78,6 +86,18 @@ def explicit_construction_points() -> list[ConstructionPoint]:
         ConstructionPoint(79.0 / (16.0 * root2), 41.0 / (8.0 * root2), 17, "rational-offset-layered-rows"),
     ]
     return points
+
+
+def lattice_vectors(max_d: int) -> list[LatticeVector]:
+    limit = math.isqrt(max_d) + 1
+    vectors: list[LatticeVector] = []
+    for p in range(0, limit + 1):
+        for q in range(0, limit + 1):
+            d = p * p + q * q
+            if d == 0 or d > max_d:
+                continue
+            vectors.append(LatticeVector(p, q, d))
+    return vectors
 
 
 def represented_square_sums(max_d: int) -> list[int]:
@@ -165,6 +185,37 @@ def violates_rotated_lattice(
     return False
 
 
+@lru_cache(maxsize=None)
+def max_sampled_coset_count(p: int, q: int, m: int, n: int) -> int:
+    d = p * p + q * q
+    counts: Counter[tuple[int, int]] = Counter()
+    for x in range(m + 1):
+        for y in range(n + 1):
+            # A difference lies in L_w exactly when both coordinates of
+            # A^{-1}(x,y) have numerator divisible by d.
+            key = ((p * x + q * y) % d, (-q * x + p * y) % d)
+            counts[key] += 1
+    return max(counts.values(), default=0)
+
+
+def violates_exact_sampled_lattice(
+    a: float,
+    c: float,
+    k: int,
+    vectors: Iterable[LatticeVector],
+    tolerance: float,
+) -> bool:
+    for vector in vectors:
+        root = math.sqrt(vector.d)
+        m = math.ceil(a * root - tolerance) - 1
+        n = math.ceil(c * root - tolerance) - 1
+        if m < 0 or n < 0:
+            continue
+        if max_sampled_coset_count(vector.p, vector.q, m, n) >= k:
+            return True
+    return False
+
+
 def violates_tiled_corner_center(
     a: float, c: float, k: int, tolerance: float
 ) -> bool:
@@ -229,6 +280,7 @@ def rejection_reason(
     point: ShelfPoint,
     k: int,
     square_sums: list[int],
+    exact_lattice_vectors: list[LatticeVector],
     construction_points: list[ConstructionPoint],
     tolerance: float,
 ) -> str:
@@ -260,6 +312,8 @@ def rejection_reason(
 
     if violates_rotated_lattice(a, c, k, square_sums, tolerance):
         return "rotated-lattice-lower-left"
+    if violates_exact_sampled_lattice(a, c, k, exact_lattice_vectors, tolerance):
+        return "exact-sampled-lattice-lower-left"
     if violates_tiled_corner_center(a, c, k, tolerance):
         return "tiled-corner-center-envelope"
     if violates_sheared_grid(a, c, k, tolerance):
@@ -352,6 +406,12 @@ def parse_args() -> argparse.Namespace:
         help="Check rotated-lattice obstructions for D up to this value.",
     )
     parser.add_argument(
+        "--exact-coset-d-max",
+        type=int,
+        default=40,
+        help="Check exact sampled-coset obstructions for vectors with D up to this value; use 0 to disable.",
+    )
+    parser.add_argument(
         "--max-examples",
         type=int,
         default=4,
@@ -364,6 +424,11 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     square_sums = represented_square_sums(args.rotated_d_max)
+    exact_lattice_vectors = (
+        lattice_vectors(args.exact_coset_d_max)
+        if args.exact_coset_d_max > 0
+        else []
+    )
     construction_points = explicit_construction_points()
     rng = random.Random(args.seed)
 
@@ -377,7 +442,12 @@ def main() -> None:
 
         for point in points:
             reason = rejection_reason(
-                point, k, square_sums, construction_points, args.tolerance
+                point,
+                k,
+                square_sums,
+                exact_lattice_vectors,
+                construction_points,
+                args.tolerance,
             )
             reasons[reason] += 1
             if reason == "survives":

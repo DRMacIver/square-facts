@@ -67,12 +67,14 @@ flat shelf `T_k(y) = a` for every `b <= y < c`, while the open lower-left box
 either `a <= b` or `c <= a`.  In particular the shelf cannot cross the
 exact-strip ranges, and every rotated-lattice capacity must satisfy
 `ceil(a sqrt(D)) ceil(c sqrt(D)) <= D(k - 1)` for `D = p^2 + q^2`; the
-integer-grid case is `k > ceil(a) ceil(c)`.  The whole shelf must stay under
-the diagonal-chain envelope `c <= sqrt((k - 1)^2 - a^2)`.  It must also stay
-below every construction envelope coming from the alternating-chain, odd
-two-column, tiled corner-center, and rectangular sheared-grid families; more
-generally, any continuous lower-bound envelope for `k` centers immediately
-gives such a shelf obstruction.  Stacked boundary rows and separated sums give
+integer-grid case is `k > ceil(a) ceil(c)`.  The exact sampled-coset variant
+also bounds the largest actual coset in each finite sampled lattice window.
+The whole shelf must stay under the diagonal-chain envelope
+`c <= sqrt((k - 1)^2 - a^2)`.  It must also stay below every construction
+envelope coming from the alternating-chain, odd two-column, tiled corner-center,
+and rectangular sheared-grid families; more generally, any continuous
+lower-bound envelope for `k` centers immediately gives such a shelf
+obstruction.  Stacked boundary rows and separated sums give
 recursive versions of this obstruction, turning lower-count threshold
 information into necessary conditions for a higher-count shelf.  That spanning
 component must fail the
@@ -122,10 +124,10 @@ search report for small contact graphs that survive the current LP filter.
 The scalar companion `scripts/threshold_jump_shelf_scan.py` now records the
 lower-left shelf scan separately from the contact-graph search.  Its default
 sampled run applies the exact-strip, center-bound, rotated-lattice,
-diagonal-chain, alternating-chain, odd two-column, tiled corner-center, and
-rectangular sheared-grid obstructions, together with the diagonal shelf
-position and the catalogued finite layered-row construction points, to possible
-`(a,c)` shelf corners.  The
+exact sampled-coset, diagonal-chain, alternating-chain, odd two-column,
+tiled corner-center, and rectangular sheared-grid obstructions, together with
+the diagonal shelf position and the catalogued finite layered-row construction
+points, to possible `(a,c)` shelf corners.  The
 survivors should be read as a to-do list for sharper lower envelopes or local
 squeezing, not as candidate discontinuities.
 LP obstruction alone is deliberately not treated as a candidate jump: horizontal
