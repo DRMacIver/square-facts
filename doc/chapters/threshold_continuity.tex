@@ -777,6 +777,44 @@ quantity \(D_\ell\).  Subtracting the two support-radius derivatives from the
 projection derivative gives the stated formula.
 \end{proof}
 
+\begin{proposition}[The rotating squeeze test is finite linear programming]
+\label{prop:rotating-squeeze-linear-program}
+Fix a packing whose horizontal center span is \(a\).  For each contacting pair,
+choose one transported side axis as in
+Corollary~\ref{cor:linear-rotating-squeezing}.  Then the existence of a linear
+rotating squeeze for this fixed choice of axes is equivalent to feasibility of
+a finite system of linear strict inequalities in the center velocities, angular
+velocities, and finitely many auxiliary variables.
+
+Consequently, for a fixed packing, failure of the linear rotating squeezing
+test can be certified by checking finitely many linear programs, one for each
+choice of transported side axis on each contacting pair.
+\end{proposition}
+
+\begin{proof}
+The strict exposed-span condition is already linear:
+\[
+  \dot x_j<\dot x_i\qquad(i\in L,\ j\in R).
+\]
+For each chosen contacting pair, Lemma~\ref{lem:transported-axis-derivative}
+expresses \(m'_{ij}(0+)\) as a linear expression except for terms of the form
+\(|\zeta|\), where \(\zeta\) is linear in the angular velocities.  Replace each
+such term by an auxiliary variable \(t\) and impose the two linear inequalities
+\[
+  t\geq \zeta,\qquad t\geq-\zeta .
+\]
+The requirement \(m'_{ij}(0+)>0\) is then a strict linear inequality in the
+original variables and these auxiliaries.
+
+Conversely, any feasible values of the auxiliary variables can be decreased,
+if necessary, to \(t=|\zeta|\) without violating the displayed inequalities or
+decreasing any margin derivative.  Thus the auxiliary linear system is
+feasible exactly when the derivative inequalities in
+Corollary~\ref{cor:linear-rotating-squeezing} are feasible for the chosen
+transported axes.  There are only four possible transported side axes for each
+pair of squares, so only finitely many axis choices have to be tested.
+\end{proof}
+
 \begin{proposition}[Infinitesimal fixed-orientation squeezing]
 \label{prop:infinitesimal-fixed-orientation-squeezing}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -1267,4 +1305,7 @@ braced in a strict sense: the exposed vertical ranges on the left and right
 must overlap with positive length, the packing must contain actual square
 contacts, and even the pathwise first-order, linear rotating, and
 infinitesimal fixed-orientation squeezing tests must fail.  No such example is
-presently isolated in the results proved in this book.
+presently isolated in the results proved in this book; by
+Proposition~\ref{prop:rotating-squeeze-linear-program}, the linear rotating
+part of this obstruction is a finite linear-programming check once the contact
+graph and transported side axes are fixed.
