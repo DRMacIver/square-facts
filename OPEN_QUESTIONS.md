@@ -64,9 +64,9 @@ must contain a contact-graph component meeting both exposed sides.  That
 spanning component must fail the finite-order pathwise, linear rotating, and
 fixed-orientation infinitesimal squeezing tests.  If its contact graph is a
 forest, its horizontal-lock subgraph must contain a path from the left-exposed
-side to the right-exposed side; in particular a forest-type jump wall must
-contain an axis-parallel square.  A jump point must also beat the integer-grid
-capacity of the floored rectangle:
+side to the right-exposed side, and every edge of that locked path must be
+incident to an axis-parallel square.  A jump point must also beat the
+integer-grid capacity of the floored rectangle:
 `k > (floor(a) + 1)(floor(T_k(a)) + 1)`, and the global center bound must
 exceed that floored-grid capacity by at least one.  Equivalently, writing
 `a = q + alpha` and `T_k(a) = r + beta`, with fractional parts

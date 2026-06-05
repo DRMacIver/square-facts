@@ -1162,6 +1162,20 @@ separating side axis for the pair has zero vertical component.  The
 horizontally locked contact edges.
 \end{definition}
 
+\begin{lemma}[Horizontal locks are axis-parallel contacts]
+\label{lem:horizontal-lock-axis-parallel-contact}
+Every horizontally locked contact is incident to a square with a horizontal
+side axis.
+\end{lemma}
+
+\begin{proof}
+For two contacting squares, the separating-axis theorem gives at least one
+tight separating side axis, and every such axis is a side axis of one of the
+two squares.  If the contact is horizontally locked, each tight separating
+side axis has zero vertical component.  Thus a tight separating axis is
+horizontal, and the square that supplies it has a horizontal side axis.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -1267,19 +1281,21 @@ forest, a connected component of the horizontal-lock subgraph contains a path
 between any two of its vertices.
 \end{proof}
 
-\begin{corollary}[Forest jump walls contain an axis-parallel square]
+\begin{corollary}[Forest jump-wall locked paths are axis-covered]
 \label{cor:jump-wall-forest-axis-parallel-square}
 In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
 \(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  If its contact graph is a
-forest, then at least one square in the packing has a horizontal side axis.
+forest, then there is a path from the left-exposed side to the right-exposed
+side such that every edge of the path is incident to a square with a
+horizontal side axis.  In particular, at least one square in the packing has a
+horizontal side axis.
 \end{corollary}
 
 \begin{proof}
-By Corollary~\ref{cor:jump-wall-forest-horizontal-lock}, some contacting pair
-has no tight separating side axis with nonzero vertical component.  Choose any
-tight separating side axis for that pair.  It must be horizontal, and every
-separating side axis is a side axis of one of the two contacting squares.
-Thus one of those squares has a horizontal side axis.
+By Corollary~\ref{cor:jump-wall-forest-horizontal-lock}, there is a
+left-to-right path made entirely of horizontally locked contacts.  Apply
+Lemma~\ref{lem:horizontal-lock-axis-parallel-contact} to each edge of this
+path.
 \end{proof}
 
 \begin{proposition}[Fixed-orientation affine squeezing]
@@ -1910,9 +1926,9 @@ low-complexity reduction: if the relevant contact graph is a forest, then it
 must contain a path from the left-exposed side to the right-exposed side made
 entirely of horizontally locked contacts, meaning contacts for which all tight
 separating side axes are horizontal.  In particular, by
-Corollary~\ref{cor:jump-wall-forest-axis-parallel-square}, a forest-type jump
-wall must contain at least one square whose side is parallel to the horizontal
-side of the enclosing rectangle.
+Corollary~\ref{cor:jump-wall-forest-axis-parallel-square}, the locked
+left-to-right path can be chosen so that every edge is incident to a square
+whose side is parallel to the horizontal side of the enclosing rectangle.
 
 The companion diagnostic script
 \texttt{scripts/search\_threshold\_contact\_trees.py} searches simple random
