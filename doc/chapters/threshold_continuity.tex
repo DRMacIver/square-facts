@@ -1,0 +1,199 @@
+\chapter{Threshold Functions and Continuity}
+\label{ch:threshold-continuity}
+
+\section{The one-variable threshold}
+
+For \(k\geq1\) and \(a\geq0\), define
+\[
+  \mathcal T_k(a)=\min\{b\geq0:\Nmax(a,b)\geq k\}.
+\]
+This is the same threshold question as the strip functions used earlier, but
+with one side of the rectangle fixed in advance.  We use the calligraphic
+letter in this chapter to avoid confusing \(\mathcal T_k\) with the strip
+functions \(T_3,T_4\) of Definition~\ref{def:three-square-thresholds}.
+
+The minimum exists.  Indeed, \(k\) axis-parallel unit squares with centers
+\[
+  (0,0),(0,1),\ldots,(0,k-1)
+\]
+are interior-disjoint, so \(\mathcal T_k(a)\leq k-1\) for every \(a\).
+On the other hand \(b\geq0\), and the feasible set is closed by the compactness
+argument below.
+
+\begin{proposition}[Compactness and right continuity]
+\label{prop:threshold-right-continuity}
+For each \(k\geq1\), the function \(\mathcal T_k\) is nonincreasing, lower
+semicontinuous, and continuous from the right:
+\[
+  \lim_{x\downarrow a}\mathcal T_k(x)=\mathcal T_k(a)
+  \qquad(a\geq0).
+\]
+\end{proposition}
+
+\begin{proof}
+Monotonicity is immediate: increasing the width only enlarges the center
+rectangle.
+
+We next prove the compactness statement.  A labelled \(k\)-packing consists of
+\(k\) centers and \(k\) orientations.  The orientation of a square lives in a
+circle modulo rotation by \(\pi/2\), hence in a compact space.  Suppose
+\((a_n,b_n)\to(a,b)\) and \(\Nmax(a_n,b_n)\geq k\).  Choose a labelled
+\(k\)-packing in each rectangle.  After passing to a subsequence, every center
+and every orientation converges.  The limiting centers lie in
+\([0,a]\times[0,b]\).
+
+It remains only to check that the limiting squares are still interior-disjoint.
+If two limiting squares had overlapping interiors, then a small open disk would
+lie in the intersection of those two interiors.  The two corresponding squares
+in the approximating sequence would then also overlap in their interiors for
+all large \(n\), a contradiction.  Thus the limit is again a valid
+\(k\)-packing, and the set
+\[
+  A_k=\{(a,b):\Nmax(a,b)\geq k\}
+\]
+is closed.
+
+Now let \(a_n\to a\), and put \(L=\liminf_n\mathcal T_k(a_n)\).  Passing to a
+subsequence, we may assume \(\mathcal T_k(a_n)\to L\).  Since the minimum is
+attained, \((a_n,\mathcal T_k(a_n))\in A_k\).  The closedness of \(A_k\) gives
+\((a,L)\in A_k\), so
+\[
+  \mathcal T_k(a)\leq L=\liminf_n\mathcal T_k(a_n).
+\]
+This is lower semicontinuity.
+
+Finally take \(x\downarrow a\).  By monotonicity,
+\(\mathcal T_k(x)\leq\mathcal T_k(a)\), while lower semicontinuity gives the
+opposite inequality in the limit.  Hence the right limit exists and equals
+\(\mathcal T_k(a)\).
+\end{proof}
+
+Thus compactness rules out upward jumps.  Since \(\mathcal T_k\) is
+nonincreasing, any discontinuity would have to be a downward jump from the
+left:
+\[
+  \lim_{x\uparrow a}\mathcal T_k(x)>\mathcal T_k(a).
+\]
+Equivalently, a discontinuity would be a packing that first appears at a
+critical width and cannot be approximated, at almost the same height, in
+slightly narrower rectangles.  The compactness argument alone does not exclude
+this kind of jump.
+
+\section{The first thresholds}
+
+The first three thresholds are continuous, and in fact piecewise smooth with
+finitely many pieces.
+
+\begin{proposition}[The first two thresholds]
+\label{prop:first-two-global-thresholds}
+For every \(a\geq0\),
+\[
+  \mathcal T_1(a)=0,
+\]
+and
+\[
+  \mathcal T_2(a)=
+  \begin{cases}
+    \sqrt{1-a^2}, & 0\leq a\leq1,\\
+    0, & a\geq1.
+  \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+One center fits in the degenerate rectangle \(R_{a,0}\), so
+\(\mathcal T_1(a)=0\).
+
+For two centers, Lemma~\ref{lem:center-distance} gives the lower bound.  If
+\(0\leq a\leq1\) and two centers lie in \(R_{a,b}\), then their distance is at
+most \(\sqrt{a^2+b^2}\), so \(b\geq\sqrt{1-a^2}\).  Equality is attained by
+the diagonal-chain construction with the two centers at opposite corners of
+the \(a\times\sqrt{1-a^2}\) rectangle.  If \(a\geq1\), two centers at
+\((0,0)\) and \((1,0)\) give two touching axis-parallel unit squares in
+height \(0\).
+\end{proof}
+
+\begin{proposition}[The three-center threshold]
+\label{prop:global-three-threshold}
+Let
+\[
+  \xi=\frac{4\sqrt2-2\sqrt3}{5},
+  \qquad
+  \eta=\sqrt{4-\xi^2}=2\sqrt2-2\xi .
+\]
+Then
+\[
+  \mathcal T_3(a)=
+  \begin{cases}
+    \sqrt{4-a^2}, & 0\leq a\leq\xi,\\
+    2\sqrt2-2a, & \xi\leq a\leq1/\sqrt2,\\
+    1/a, & 1/\sqrt2\leq a\leq\sqrt2,\\
+    \sqrt2-a/2, & \sqrt2\leq a\leq\eta,\\
+    \sqrt{4-a^2}, & \eta\leq a\leq2,\\
+    0, & a\geq2.
+  \end{cases}
+\]
+In particular, \(\mathcal T_3\) is continuous.
+\end{proposition}
+
+\begin{proof}
+Let \(F\) denote the strip threshold \(T_3\) from
+Definition~\ref{def:three-square-thresholds}, extended by \(F(1)=1\):
+\[
+F(w)=
+\begin{cases}
+  \sqrt{4-w^2}, & 0\leq w\leq\xi,\\
+  2\sqrt2-2w, & \xi\leq w\leq1/\sqrt2,\\
+  1/w, & 1/\sqrt2\leq w\leq1.
+\end{cases}
+\]
+This function is continuous and strictly decreasing from \(2\) to \(1\).
+
+For \(0\leq w<1\), Theorem~\ref{thm:two-square-region} and the construction
+halves used in Theorem~\ref{thm:complete-three-square-region} say precisely
+that a \(w\times h\) strip contains three centers if and only if
+\[
+  h\geq F(w).
+\]
+For \(w\geq1\), the four corner centers already give at least four centers.
+
+If \(0\leq a\leq1\), then \(F(a)\geq1\geq a\).  Thus the first height at which
+three centers fit in an \(a\times b\) rectangle is
+\[
+  \mathcal T_3(a)=F(a).
+\]
+If \(1\leq a\leq2\), then the threshold height is the smallest
+\(0\leq b\leq1\) with \(F(b)\leq a\), namely
+\[
+  \mathcal T_3(a)=F^{-1}(a).
+\]
+Finally, if \(a\geq2\), the three centers
+\[
+  (0,0),\quad(1,0),\quad(2,0)
+\]
+give three touching axis-parallel unit squares in height \(0\).
+
+Writing out the inverse of \(F\) gives
+\[
+F^{-1}(a)=
+\begin{cases}
+  1/a, & 1\leq a\leq\sqrt2,\\
+  \sqrt2-a/2, & \sqrt2\leq a\leq\eta,\\
+  \sqrt{4-a^2}, & \eta\leq a\leq2.
+\end{cases}
+\]
+Combining this with \(\mathcal T_3(a)=F(a)\) on \(0\leq a\leq1\) gives the
+displayed formula.  The pieces agree at
+\(\xi,1/\sqrt2,\sqrt2,\eta\), and \(2\), so \(\mathcal T_3\) is continuous.
+\end{proof}
+
+\section{What remains open}
+
+Proposition~\ref{prop:threshold-right-continuity} reduces the general
+continuity question to left continuity.  The first thresholds do not show any
+jump: \(\mathcal T_1,\mathcal T_2,\mathcal T_3\) are continuous, and the
+explicit formulas above have only finitely many smooth pieces.  For larger
+\(k\), a discontinuity would have to come from a genuinely critical-width
+packing, one that exists at width \(a\) but forces a positive height increase
+under every small decrease of the width.  No such example is presently isolated
+in the results proved in this book.
