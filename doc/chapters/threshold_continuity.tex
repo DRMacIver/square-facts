@@ -652,6 +652,55 @@ packing.  Its centers lie, after translation, in some
 with \(\delta>0\), proving left-squeezability.
 \end{proof}
 
+\begin{corollary}[Linear rotating squeezing]
+\label{cor:linear-rotating-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+\(a>0\), and let \(Q_i\) be the corresponding unit squares.  Suppose its
+horizontal center span is exactly \(a\), and define
+\[
+  L=\{i:x_i=\min_j x_j\},
+  \qquad
+  R=\{i:x_i=\max_j x_j\}.
+\]
+Choose a center velocity \(V_i=(\dot x_i,\dot y_i)\) and an angular velocity
+\(\omega_i\) for each square.  Suppose that
+\[
+  \max_{j\in R}\dot x_j<\min_{i\in L}\dot x_i.
+\]
+For each pair \(i\ne j\), choose one of the four side axes of \(Q_i\) or
+\(Q_j\).  Put \(P_\ell(t)=P_\ell+tV_\ell\).  Let \(Q_\ell(t)\) be the square
+obtained from \(Q_\ell\) by moving its center to \(P_\ell(t)\) and rotating it
+through angle \(t\omega_\ell\), and let \(n_{ij}(t)\) be the chosen side axis
+transported with its square and
+oriented so that
+\[
+  (P_j(t)-P_i(t))\cdot n_{ij}(t)\geq0
+\]
+for all sufficiently small \(t\geq0\).  Define \(m_{ij}(t)\) from these moving
+squares and this moving axis as in
+Proposition~\ref{prop:pathwise-first-order-squeezing}.  If, for every pair,
+either \(m_{ij}(0)>0\), or
+\[
+  m_{ij}(0)=0
+  \qquad\text{and}\qquad
+  m'_{ij}(0)>0,
+\]
+then the packing is left-squeezable.
+\end{corollary}
+
+\begin{proof}
+The moving centers and squares give \(C^1\) paths.  The exposed-velocity
+inequality implies that the horizontal center span is \(<a\) to first order.
+Indeed, for all sufficiently small \(t\), the rightmost moving centers come
+from \(R\) and the leftmost moving centers come from \(L\), so the derivative
+of the horizontal span at \(0\) is
+\[
+  \max_{j\in R}\dot x_j-\min_{i\in L}\dot x_i<0 .
+\]
+All remaining hypotheses are exactly those of
+Proposition~\ref{prop:pathwise-first-order-squeezing}.
+\end{proof}
+
 \begin{proposition}[Infinitesimal fixed-orientation squeezing]
 \label{prop:infinitesimal-fixed-orientation-squeezing}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -1140,6 +1189,6 @@ packing along the whole jump wall of
 Proposition~\ref{prop:jump-wall-obstruction} would have to be horizontally
 braced in a strict sense: the exposed vertical ranges on the left and right
 must overlap with positive length, the packing must contain actual square
-contacts, and even the pathwise first-order and infinitesimal
-fixed-orientation squeezing tests must fail.  No such example is presently
-isolated in the results proved in this book.
+contacts, and even the pathwise first-order, linear rotating, and
+infinitesimal fixed-orientation squeezing tests must fail.  No such example is
+presently isolated in the results proved in this book.
