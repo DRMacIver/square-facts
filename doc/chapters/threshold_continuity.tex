@@ -2638,6 +2638,14 @@ Moreover Corollary~\ref{cor:jump-shelf-diagonal-envelope} forces
   c\leq\sqrt{(k-1)^2-a^2},
 \]
 so the jump interval cannot cross the elementary diagonal-chain envelope.
+The companion scalar diagnostic
+\texttt{scripts/threshold\_jump\_shelf\_scan.py} samples possible pairs
+\((a,c)\) against these lower-left and construction-envelope obstructions,
+including the necessary existence of a threshold height \(b<c\) that is not
+already removed by the center-bound/grid-capacity criterion.  Its surviving
+sampled points are not candidate jumps; they mark the places where scalar
+construction envelopes alone still leave work for sharper strip theory or
+local squeezing.
 In particular, every
 packing along the whole jump wall of
 Proposition~\ref{prop:jump-wall-obstruction} would have to be horizontally

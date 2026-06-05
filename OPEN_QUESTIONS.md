@@ -118,6 +118,13 @@ Useful next artifacts would be a geometric interpretation of the Farkas stress
 certificates produced by `scripts/threshold_squeeze_lp.py`, a library of
 second-order squeeze lemmas for common false obstructions, and a reproducible
 search report for small contact graphs that survive the current LP filter.
+The scalar companion `scripts/threshold_jump_shelf_scan.py` now records the
+lower-left shelf scan separately from the contact-graph search.  Its default
+sampled run applies the exact-strip, center-bound, rotated-lattice,
+diagonal-chain, alternating-chain, odd two-column, tiled corner-center, and
+rectangular sheared-grid obstructions to possible `(a,c)` shelf corners.  The
+survivors should be read as a to-do list for sharper lower envelopes or local
+squeezing, not as candidate discontinuities.
 LP obstruction alone is deliberately not treated as a candidate jump: horizontal
 rows and finite integer grids already fail the first-order test, but the
 tilted-grid construction in the book squeezes them by a higher-order motion.
