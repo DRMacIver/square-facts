@@ -164,9 +164,7 @@ fn interval(low: f64, high: f64) -> Result<Interval> {
     }
     let low = next_down(low);
     let high = next_up(high);
-    format!("[{low:.17}, {high:.17}]")
-        .parse::<Interval>()
-        .with_context(|| format!("failed to parse interval [{low}, {high}]"))
+    Ok(Interval::try_from((low, high))?)
 }
 
 fn dot(u: (Interval, Interval), v: (Interval, Interval)) -> Interval {
