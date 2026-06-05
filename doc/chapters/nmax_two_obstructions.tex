@@ -349,8 +349,13 @@ Every unit square has support radius at least \(1/2\) in every direction, so
 \[
   |(P-O)\cdot u| < h_Q(u)+h_{Q'}(u)
 \]
-for every \(u\).  Thus no line can strictly separate \(Q\) and \(Q'\),
-contradicting interior-disjointness.
+for every \(u\).  But two convex bodies with disjoint interiors have a
+separating line for their interiors, so for some unit direction \(u\) one must
+have
+\[
+  |(P-O)\cdot u|\geq h_Q(u)+h_{Q'}(u).
+\]
+The strict inequalities above rule this out.
 \end{proof}
 
 \begin{lemma}[Vertical chord of a rounded square]
