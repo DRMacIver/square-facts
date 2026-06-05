@@ -468,6 +468,79 @@ Apply Proposition~\ref{prop:tilted-rectangular-grids} with
 whenever \(b<r-1\).  Hence \(\mathcal T_{qr}(q-1)=r-1\).
 \end{proof}
 
+\section{A width-two stress test}
+
+There is a simple reason to be suspicious of width \(2\).  Seven centers can
+already be placed at width \(2\) with height strictly below \(2\), by combining
+a boundary row with a four-center sheared grid.
+
+\begin{proposition}[Seven centers at width two below height two]
+\label{prop:seven-at-width-two-below-two}
+Let \(\mu\in(0,1)\) be the unique solution of
+\[
+  \frac1\mu+\sqrt{1-\mu^2}=2 .
+\]
+Then
+\[
+  \mathcal T_7(2)\leq\frac{1+\sqrt2}{2}+\mu<2 .
+\]
+\end{proposition}
+
+\begin{proof}
+The function
+\[
+  h\mapsto\frac1h+\sqrt{1-h^2}
+\]
+is strictly decreasing on \((0,1)\), so the solution \(\mu\) is unique.  By
+Corollary~\ref{prop:four-square-sheared-grid}, the equality
+\[
+  \frac1\mu+\sqrt{1-\mu^2}=2
+\]
+gives a four-center packing in \(R_{2,\mu}\).
+
+Now apply the one-sided boundary lift,
+Proposition~\ref{prop:one-sided-boundary-lift}, with
+\[
+  \rho=\frac{1+\sqrt2}{2}.
+\]
+The bottom boundary row contributes the three centers
+\[
+  (0,0),\quad(1,0),\quad(2,0),
+\]
+and the shifted four-center packing contributes four more centers above it.
+Thus
+\[
+  \Nmax(2,\rho+\mu)\geq 3+4=7.
+\]
+
+It remains to see that this height is \(<2\).  At \(h=3/4\),
+\[
+  \frac1h+\sqrt{1-h^2}
+  =
+  \frac43+\frac{\sqrt7}{4}
+  <2,
+\]
+because \(\sqrt7<8/3\).  Since the displayed function is decreasing and equals
+\(2\) at \(h=\mu\), we have \(\mu<3/4\).  Also
+\[
+  \frac{1+\sqrt2}{2}<\frac54,
+\]
+so \(\rho+\mu<5/4+3/4=2\).
+\end{proof}
+
+This proposition is not yet a discontinuity proof.  It gives a strict upper
+bound on \(\mathcal T_7(2)\), but a jump at \(2\) would require a one-sided
+upper obstruction for slightly narrower rectangles.  A statement of the form
+\[
+  a<2,\quad b<2
+  \qquad\Longrightarrow\qquad
+  \Nmax(a,b)\leq6
+\]
+would be strong enough when combined with a height-\(2\) seven-center
+construction just to the left of width \(2\).  The atlas contains a certified
+lower witness at \(1.97\times2.00\), but no continuous upper theorem of this
+kind is proved in the present text.
+
 \section{What remains open}
 
 Proposition~\ref{prop:threshold-right-continuity} reduces the general
@@ -477,7 +550,7 @@ deformation problem for threshold-realizing packings.  The first thresholds do
 not show any jump: \(\mathcal T_1,\mathcal T_2,\mathcal T_3\) are continuous,
 and the explicit formulas above have only finitely many smooth pieces.  The
 exact strip formulas also rule out jumps while the fixed side lies in
-\([0,(\sqrt2-1)/2]\) or in \([1/\sqrt2,1)\).  Nor can a jump come merely from
+\([0,(\sqrt2-1)/2]\) or in \([1/\sqrt2,1]\).  Nor can a jump come merely from
 an integer grid, by
 Corollary~\ref{cor:no-grid-jump-from-left}.
 
