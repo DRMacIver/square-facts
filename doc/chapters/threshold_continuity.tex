@@ -439,6 +439,56 @@ The case \(\max R\leq\min L\) is the same, using a sufficiently small negative
 rotation.
 \end{proof}
 
+\begin{proposition}[Jump walls]
+\label{prop:jump-wall-obstruction}
+Fix \(k\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).  Put
+\[
+  b=\mathcal T_k(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_k(x),
+\]
+so that \(b<c\).  Then for every \(y\in[b,c)\), every \(k\)-packing in
+\(R_{a,y}\) has horizontal center span exactly \(a\).
+
+Moreover, if
+\[
+  L=\{y(P):x(P)=x_-\},\qquad
+  R=\{y(P):x(P)=x_+\}
+\]
+are the exposed vertical ranges of such a packing, then neither range is
+weakly separated from the other:
+\[
+  \max L>\min R
+  \qquad\text{and}\qquad
+  \max R>\min L.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix \(y\in[b,c)\).  Since \(y\geq b\), every threshold-realizing packing in
+\(R_{a,b}\) is also a packing in \(R_{a,y}\), so such packings exist.  Since
+\(y<c\), the definition of the left limit gives an \(\eta>0\) such that
+\[
+  \mathcal T_k(x)>y\qquad(a-\eta<x<a).
+\]
+Thus no \(k\)-packing exists in any \(R_{x,y}\) with \(a-\eta<x<a\).
+
+If a packing in \(R_{a,y}\) had horizontal center span \(<a\), then after a
+horizontal translation it would lie in \(R_{a-\delta,y}\) for some
+\(\delta>0\).  Decreasing \(\delta\) if necessary gives
+\(a-\eta<a-\delta<a\), contradicting the preceding paragraph.  Thus every
+such packing has horizontal span exactly \(a\).
+
+Now take one such packing and form its exposed ranges \(L\) and \(R\).  If
+they were weakly separated, Proposition~\ref{prop:rotation-squeezing} would
+give, for every sufficiently small \(\varepsilon>0\), a packing in
+\(R_{a-\delta,y+\varepsilon}\) for some \(\delta>0\).  Choosing
+\(\varepsilon<c-y\), and then widening the produced rectangle if necessary so
+that its width lies just below \(a\), contradicts the same left-limit
+exclusion, now with \(y+\varepsilon<c\).  Therefore neither weak separation can
+hold.
+\end{proof}
+
 \begin{proposition}[Fixed-orientation affine squeezing]
 \label{prop:fixed-orientation-affine-squeezing}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -771,7 +821,8 @@ For larger \(k\), a discontinuity would therefore have to come from a genuinely
 critical-width packing, one that exists at width \(a\), is not explained by the
 rotation-squeezing or tilted-grid deformations above, and forces a positive
 height increase under every small decrease of the width.  In particular, every
-threshold-realizing packing at such a point would have to be horizontally
+packing along the whole jump wall of
+Proposition~\ref{prop:jump-wall-obstruction} would have to be horizontally
 braced in a strict sense: the exposed vertical ranges on the left and right
 must overlap with positive length.  No such example is presently isolated in
 the results proved in this book.
