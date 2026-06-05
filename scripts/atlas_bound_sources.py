@@ -207,6 +207,11 @@ FOUR_STRIP_INTERVAL_CERTIFICATES = (
     (51, 270),
     (52, 267),
 )
+TARGETED_CELL_COVER_CERTIFICATES = (
+    # Uniform cell-cover certificates that are useful but too expensive to add
+    # to the general small-cell-cover partition sweep.
+    (152, 159, 12, 13, 5),
+)
 
 
 @dataclass(frozen=True)
@@ -1399,6 +1404,36 @@ def small_cell_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None
     return bound, f"cell_cover:{columns}x{rows}"
 
 
+def targeted_cell_cover_bound(i: int, j: int, scale: int) -> tuple[int, str] | None:
+    if scale != 100:
+        return None
+
+    for (
+        a_index,
+        b_index,
+        columns,
+        rows,
+        certified_upper,
+    ) in TARGETED_CELL_COVER_CERTIFICATES:
+        if (i, j) == (a_index, b_index):
+            pass
+        elif (i, j) == (b_index, a_index):
+            columns, rows = rows, columns
+        else:
+            continue
+
+        bound = cell_cover_bound(i, j, scale, columns, rows)
+        if bound > certified_upper:
+            raise SystemExit(
+                "targeted cell-cover certificate failed: "
+                f"{i}x{j} with {columns}x{rows} gives {bound}, "
+                f"expected <= {certified_upper}"
+            )
+        return bound, f"cell_cover:{columns}x{rows}"
+
+    return None
+
+
 def upper_bound(
     i: int, j: int, scale: int, *, include_cell_cover: bool = False
 ) -> tuple[int, str]:
@@ -1559,6 +1594,11 @@ def upper_bound(
                 upper = forbidden_count - 1
                 source = "middle_line_offset_chord_strip"
                 break
+
+    if include_cell_cover and upper > 5:
+        targeted_cell_cover = targeted_cell_cover_bound(i, j, scale)
+        if targeted_cell_cover is not None and targeted_cell_cover[0] < upper:
+            upper, source = targeted_cell_cover
 
     if include_cell_cover and upper > 5:
         cell_cover = small_cell_cover_bound(i, j, scale)

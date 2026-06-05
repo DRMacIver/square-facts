@@ -76310,7 +76310,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.52,1.56,152,156,5,5,0,"lattice_average:D=2,w=(1,1)",cell_cover:8x10
 1.52,1.57,152,157,5,5,0,"lattice_average:D=2,w=(1,1)",cell_cover:10x8
 1.52,1.58,152,158,5,5,0,"lattice_average:D=2,w=(1,1)",cell_cover:10x8
-1.52,1.59,152,159,5,6,1,"lattice_average:D=2,w=(1,1)",center_bound
+1.52,1.59,152,159,5,5,0,"lattice_average:D=2,w=(1,1)",cell_cover:12x13
 1.52,1.60,152,160,5,6,1,"lattice_average:D=2,w=(1,1)",center_bound
 1.52,1.61,152,161,5,6,1,"lattice_average:D=2,w=(1,1)",center_bound
 1.52,1.62,152,162,5,6,1,"lattice_average:D=2,w=(1,1)",center_bound
@@ -79810,7 +79810,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.59,1.49,159,149,5,5,0,"lattice_average:D=2,w=(1,1)",cell_cover:8x10
 1.59,1.50,159,150,5,5,0,"lattice_average:D=2,w=(1,1)",cell_cover:8x10
 1.59,1.51,159,151,5,5,0,"lattice_average:D=2,w=(1,1)",cell_cover:8x10
-1.59,1.52,159,152,5,6,1,"lattice_average:D=2,w=(1,1)",center_bound
+1.59,1.52,159,152,5,5,0,"lattice_average:D=2,w=(1,1)",cell_cover:13x12
 1.59,1.53,159,153,5,6,1,"lattice_average:D=2,w=(1,1)",center_bound
 1.59,1.54,159,154,5,6,1,"lattice_average:D=2,w=(1,1)",center_bound
 1.59,1.55,159,155,5,6,1,"lattice_average:D=2,w=(1,1)",center_bound
