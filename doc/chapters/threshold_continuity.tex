@@ -203,7 +203,7 @@ For \(k\geq2\) and \(0\leq a\leq\tau\),
 \[
   \mathcal T_k(a)=\sqrt{(k-1)^2-a^2}.
 \]
-For \(1/\sqrt2\leq a<1\), the thresholds are
+For \(1/\sqrt2\leq a\leq1\), the thresholds are
 \[
   \mathcal T_{2r+1}(a)=\frac r a\qquad(r\geq0),
 \]
@@ -212,7 +212,7 @@ and
   \mathcal T_{2r+2}(a)=\frac r a+\sqrt{1-a^2}\qquad(r\geq0).
 \]
 In particular, for every fixed \(k\), \(\mathcal T_k\) is continuous on
-\([0,\tau]\) and on \([1/\sqrt2,1)\).
+\([0,\tau]\) and on \([1/\sqrt2,1]\).
 \end{proposition}
 
 \begin{proof}
@@ -243,6 +243,19 @@ and says that
 \]
 Therefore the first height at which at least \(k\) centers fit is exactly
 \(\sigma_k\), which is the asserted formula.
+
+It remains only to include the endpoint \(a=1\).  The lower bounds at
+\[
+  \mathcal T_{2r+1}(1)\leq r,\qquad
+  \mathcal T_{2r+2}(1)\leq r
+\]
+come from the axis-parallel grid with two columns and \(r+1\) rows.  Conversely,
+if \(h<r\), then Corollary~\ref{cor:unit-width-slab} gives
+\[
+  \Nmax(1,h)\leq2(\floor h+1)\leq2r.
+\]
+This excludes \(2r+1\) and \(2r+2\) centers below height \(r\), proving the
+same formulas at \(a=1\).
 \end{proof}
 
 These exact strip ranges remove another large class of potential jumps.  A
