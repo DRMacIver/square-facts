@@ -89,7 +89,10 @@ The opt-in diagnostic `scripts/search_threshold_contact_trees.py` is a first
 piece of that report: with
 `--trials 2500 --k-min 5 --k-max 9 --seed 20260606`, it found 2,420
 jump-wall-shaped support views of random valid contact trees, all of which were
-`rotating-all-active-squeezable`.
+`rotating-all-active-squeezable`.  With
+`--trials 1200 --k-min 5 --k-max 9 --seed 20260607 --double-contact-probability 0.55`,
+it found 1,968 jump-wall-shaped support views from components allowing
+double-contact placements, again all `rotating-all-active-squeezable`.
 
 ## Fractional Center-Packing Deficit
 

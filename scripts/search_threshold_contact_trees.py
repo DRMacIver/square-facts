@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Search random contact-tree packings for threshold-jump obstructions.
+"""Search random contact-component packings for threshold-jump obstructions.
 
 This is a diagnostic companion to ``threshold_squeeze_lp.py``.  It generates
-random square packings whose contact graph is built as a tree, rotates each
-packing to support directions where multiple centers can be exposed, filters
-for the jump-wall shape from Chapter ``threshold_continuity``, and applies the
-linear rotating-squeeze test.
+random square packings whose contact graph is built as a tree, optionally adds
+some double-contact placements to create cycles, rotates each packing to
+support directions where multiple centers can be exposed, filters for the
+jump-wall shape from Chapter ``threshold_continuity``, and applies the linear
+rotating-squeeze test.
 
 The script is exploratory only: it does not import witnesses, update atlas
 CSVs, or participate in atlas closure.
@@ -88,6 +89,125 @@ def random_contact_tree(square_count: int, rng: random.Random) -> Packing:
                 theta,
             )
         )
+    return normalize(specs)
+
+
+def side_directions(
+    parent_square: Square, child_square: Square
+) -> list[tuple[float, float]]:
+    directions: list[tuple[float, float]] = []
+    for transported in (parent_square, child_square):
+        for axis in transported.axes:
+            directions.append((float(axis[0]), float(axis[1])))
+            directions.append((float(-axis[0]), float(-axis[1])))
+    return directions
+
+
+def solve_two_by_two(
+    n1: tuple[float, float], b1: float, n2: tuple[float, float], b2: float
+) -> tuple[float, float] | None:
+    determinant = n1[0] * n2[1] - n1[1] * n2[0]
+    if abs(determinant) < 1e-4:
+        return None
+    return (
+        (b1 * n2[1] - n1[1] * b2) / determinant,
+        (n1[0] * b2 - b1 * n2[0]) / determinant,
+    )
+
+
+def one_contact_square(
+    specs: list[tuple[float, float, float]],
+    rng: random.Random,
+    tangential_limit: float,
+) -> tuple[float, float, float]:
+    parent = rng.randrange(len(specs))
+    parent_square = Square(*specs[parent])
+    theta = rng.uniform(0.0, math.pi / 2.0)
+    child_square = Square(0.0, 0.0, theta)
+
+    transported = parent_square if rng.random() < 0.5 else child_square
+    axis = transported.axes[rng.randrange(2)]
+    if rng.random() < 0.5:
+        axis = -axis
+    tangent = (-axis[1], axis[0])
+
+    distance = support_radius(parent_square, axis) + support_radius(
+        child_square, axis
+    )
+    tangential_offset = rng.uniform(-tangential_limit, tangential_limit)
+    parent_x, parent_y, _ = specs[parent]
+    return (
+        parent_x + distance * axis[0] + tangential_offset * tangent[0],
+        parent_y + distance * axis[1] + tangential_offset * tangent[1],
+        theta,
+    )
+
+
+def two_contact_square(
+    specs: list[tuple[float, float, float]],
+    rng: random.Random,
+    attempts: int,
+    validity_tolerance: float,
+) -> tuple[float, float, float] | None:
+    if len(specs) < 2:
+        return None
+
+    for _ in range(attempts):
+        i, j = rng.sample(range(len(specs)), 2)
+        first = Square(*specs[i])
+        second = Square(*specs[j])
+        theta = rng.uniform(0.0, math.pi / 2.0)
+        child = Square(0.0, 0.0, theta)
+
+        n1 = rng.choice(side_directions(first, child))
+        n2 = rng.choice(side_directions(second, child))
+        for sign1 in (-1.0, 1.0):
+            for sign2 in (-1.0, 1.0):
+                b1 = (
+                    first.x * n1[0]
+                    + first.y * n1[1]
+                    + sign1 * (support_radius(first, n1) + support_radius(child, n1))
+                )
+                b2 = (
+                    second.x * n2[0]
+                    + second.y * n2[1]
+                    + sign2
+                    * (support_radius(second, n2) + support_radius(child, n2))
+                )
+                solution = solve_two_by_two(n1, b1, n2, b2)
+                if solution is None:
+                    continue
+                candidate = (solution[0], solution[1], theta)
+                if is_valid_packing(normalize([*specs, candidate]), validity_tolerance):
+                    return candidate
+    return None
+
+
+def random_contact_component(
+    square_count: int,
+    rng: random.Random,
+    double_contact_probability: float,
+    double_contact_attempts: int,
+    tangential_limit: float,
+    validity_tolerance: float = 1e-6,
+) -> Packing | None:
+    specs: list[tuple[float, float, float]] = [
+        (0.0, 0.0, rng.uniform(0.0, math.pi / 2.0))
+    ]
+    for _ in range(1, square_count):
+        candidate: tuple[float, float, float] | None = None
+        if (
+            double_contact_probability > 0.0
+            and rng.random() < double_contact_probability
+        ):
+            candidate = two_contact_square(
+                specs, rng, double_contact_attempts, validity_tolerance
+            )
+        if candidate is None:
+            candidate = one_contact_square(specs, rng, tangential_limit)
+        specs.append(candidate)
+        if not is_valid_packing(normalize(specs), validity_tolerance):
+            return None
     return normalize(specs)
 
 
@@ -185,6 +305,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--k-max", type=int, default=9)
     parser.add_argument("--contact-tolerance", type=float, default=1e-7)
     parser.add_argument("--validity-tolerance", type=float, default=1e-7)
+    parser.add_argument(
+        "--double-contact-probability",
+        type=float,
+        default=0.0,
+        help=(
+            "Probability of trying to place a new square tangent to two existing "
+            "squares before falling back to a tree edge."
+        ),
+    )
+    parser.add_argument("--double-contact-attempts", type=int, default=30)
+    parser.add_argument("--tangential-offset", type=float, default=0.05)
     parser.add_argument("--slack-tolerance", type=float, default=1e-8)
     parser.add_argument("--max-axis-choices", type=int, default=50_000)
     parser.add_argument("--max-obstructions", type=int, default=3)
@@ -203,9 +334,21 @@ def main() -> None:
 
     for square_count in range(args.k_min, args.k_max + 1):
         for _ in range(args.trials):
-            packing = random_contact_tree(square_count, rng)
-            if not is_valid_packing(packing, args.validity_tolerance):
-                continue
+            if args.double_contact_probability <= 0.0:
+                packing = random_contact_tree(square_count, rng)
+                if not is_valid_packing(packing, args.validity_tolerance):
+                    continue
+            else:
+                packing = random_contact_component(
+                    square_count,
+                    rng,
+                    args.double_contact_probability,
+                    args.double_contact_attempts,
+                    args.tangential_offset,
+                    args.validity_tolerance,
+                )
+                if packing is None:
+                    continue
             valid_count += 1
             for candidate in jump_wall_candidates(
                 packing, args.contact_tolerance, args.max_axis_choices
@@ -257,7 +400,7 @@ def main() -> None:
             break
 
     print("summary:")
-    print(f"  valid_contact_trees: {valid_count}")
+    print(f"  valid_contact_components: {valid_count}")
     print(f"  jump_wall_candidates: {candidate_count}")
     for status, count in sorted(summary.items()):
         print(f"  {status}: {count}")
