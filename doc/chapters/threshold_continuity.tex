@@ -1009,6 +1009,66 @@ Letting \(y\uparrow c\) gives
 which is the claimed bound on \(c\).  The strict slack follows from \(b<c\).
 \end{proof}
 
+\begin{corollary}[Sheared-grid envelopes for jump shelves]
+\label{cor:sheared-grid-envelopes-for-jump-shelves}
+Let \(k\geq1\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
+Put
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Let \(r,q\geq2\) be integers with \(rq\geq k\).  If \(c\leq r-1\), then
+\[
+  a\leq
+  \frac{(q-1)(r-1)}{c}+\sqrt{(r-1)^2-c^2}.
+\]
+If \(c>r-1\), then
+\[
+  a\leq q-1.
+\]
+The coordinate-interchanged inequalities also hold: if \(a\leq r-1\), then
+\[
+  c\leq
+  \frac{(q-1)(r-1)}{a}+\sqrt{(r-1)^2-a^2},
+\]
+while if \(a>r-1\), then
+\[
+  c\leq q-1.
+\]
+\end{corollary}
+
+\begin{proof}
+We prove the first pair of inequalities; the second pair follows by
+interchanging the two rectangle coordinates, using the symmetric form of
+Proposition~\ref{prop:rectangular-sheared-grid}.
+
+Write
+\[
+  F(h)=\frac{(q-1)(r-1)}{h}+\sqrt{(r-1)^2-h^2}
+  \qquad(0<h\leq r-1).
+\]
+By Proposition~\ref{prop:rectangular-sheared-grid},
+\[
+  \Nmax(F(h),h)\geq rq\geq k.
+\]
+By Proposition~\ref{prop:symmetric-shelf-at-jump}, the open lower-left box
+\[
+  0\leq x<a,\qquad 0\leq y<c
+\]
+is \(k\)-free.
+
+If \(c\leq r-1\) and \(a>F(c)\), then by continuity of \(F\) there is an
+\(h<c\), arbitrarily close to \(c\), such that \(F(h)<a\).  This gives a
+\(k\)-packing in the forbidden lower-left box, a contradiction.  Therefore
+\(a\leq F(c)\).
+
+If \(c>r-1\) and \(a>q-1\), take \(h=r-1\).  Then
+\[
+  F(r-1)=q-1<a
+\]
+and \(h<c\), again contradicting the lower-left exclusion.  Thus
+\(a\leq q-1\).
+\end{proof}
+
 \begin{definition}[Contact graph]
 \label{def:threshold-contact-graph}
 The \emph{contact graph} of a finite square packing has one vertex for each
@@ -2567,6 +2627,9 @@ integer-grid condition
 Corollary~\ref{cor:construction-envelopes-for-jump-shelves} adds further
 envelope restrictions coming from the alternating-chain, odd two-column, and
 tiled corner-center construction families.
+Corollary~\ref{cor:sheared-grid-envelopes-for-jump-shelves} adds the
+rectangular sheared-grid family, which is especially restrictive near the
+narrow transition just above \((\sqrt2-1)/2\).
 Corollary~\ref{cor:recursive-lower-bound-operations-obstruct-shelves} gives a
 recursive version of the same idea: stacked boundary rows and separated sums
 turn lower-count thresholds into additional shelf obstructions.

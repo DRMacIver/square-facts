@@ -69,11 +69,12 @@ exact-strip ranges, and every rotated-lattice capacity must satisfy
 integer-grid case is `k > ceil(a) ceil(c)`.  The whole shelf must stay under
 the diagonal-chain envelope `c <= sqrt((k - 1)^2 - a^2)`.  It must also stay
 below every construction envelope coming from the alternating-chain, odd
-two-column, and tiled corner-center families; more generally, any continuous
-lower-bound envelope for `k` centers immediately gives such a shelf
-obstruction.  Stacked boundary rows and separated sums give recursive versions
-of this obstruction, turning lower-count threshold information into necessary
-conditions for a higher-count shelf.  That spanning component must fail the
+two-column, tiled corner-center, and rectangular sheared-grid families; more
+generally, any continuous lower-bound envelope for `k` centers immediately
+gives such a shelf obstruction.  Stacked boundary rows and separated sums give
+recursive versions of this obstruction, turning lower-count threshold
+information into necessary conditions for a higher-count shelf.  That spanning
+component must fail the
 finite-order pathwise, linear rotating, and fixed-orientation infinitesimal
 squeezing tests.  It must also contain a non-rising contact: a contact for
 which every tight separating axis fails to open under the vertical-stretch
