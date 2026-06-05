@@ -23,7 +23,7 @@ Every unit square contains the open disk of radius \(1/2\) about its center.
 Therefore a unit square disjoint from \(S_A\) must have its center outside the
 rounded square
 \[
-  E=[-1/2,1/2]^2+B(0,1/2).
+  \mathcal E=[-1/2,1/2]^2+B(0,1/2).
 \]
 The same disk observation gives the center separation
 \[
@@ -32,12 +32,12 @@ The same disk observation gives the center separation
 Thus every genuine strict counterexample also satisfies the relaxed
 center-only hypotheses
 \[
-  B,C\notin \operatorname{int}E,\qquad |B-C|\geq1,\qquad
+  B,C\notin \operatorname{int}\mathcal E,\qquad |B-C|\geq1,\qquad
   \triangle 0BC\text{ non-obtuse},\qquad [0BC]<\frac12 .
 \]
 The relaxed problem is not strong enough to prove the theorem, but it localizes
-every strict counterexample to one corner of \(E\).  The rest of the proof then
-uses the orientations of the actual moving squares.
+every strict counterexample to one corner of \(\mathcal E\).  The rest of the
+proof then uses the orientations of the actual moving squares.
 
 \section{The Relaxed Center Problem}
 
@@ -47,14 +47,105 @@ Let
   \beta=\arctan 2=\frac\pi2-\alpha .
 \]
 The ray from the origin with angle in \([-\alpha,\alpha]\) first meets the
-right side of \(E\).  Angles in \([\alpha,\beta]\) first meet the northeast
-corner arc, and angles in \([\beta,\pi-\beta]\) first meet the top side.
-Rotating by multiples of \(\pi/2\) gives eight boundary features:
+east side of \(\mathcal E\).  Angles in \([\alpha,\beta]\) first meet the
+northeast corner arc, and angles in \([\beta,\pi-\beta]\) first meet the north
+side.  Rotating by multiples of \(\pi/2\) gives eight boundary features:
 \[
-  R,NE,T,NW,L,SW,B,SE.
+  \mathrm{E},\mathrm{NE},\mathrm{N},\mathrm{NW},
+  \mathrm{W},\mathrm{SW},\mathrm{S},\mathrm{SE}.
 \]
 If a ray hits a shared endpoint, we assign it to whichever adjacent feature is
 more convenient.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.25, font=\small]
+  \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
+  \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
+  \draw[blue!65!black, thick]
+    (-.5,-1) -- (.5,-1)
+    arc[start angle=-90,end angle=0,radius=.5]
+    -- (1,.5)
+    arc[start angle=0,end angle=90,radius=.5]
+    -- (-.5,1)
+    arc[start angle=90,end angle=180,radius=.5]
+    -- (-1,-.5)
+    arc[start angle=180,end angle=270,radius=.5];
+  \node[blue!65!black] at (1.28,0) {\(\mathrm{E}\)};
+  \node[blue!65!black] at (1.18,1.18) {\(\mathrm{NE}\)};
+  \node[blue!65!black] at (0,1.28) {\(\mathrm{N}\)};
+  \node[blue!65!black] at (-1.18,1.18) {\(\mathrm{NW}\)};
+  \node[blue!65!black] at (-1.28,0) {\(\mathrm{W}\)};
+  \node[blue!65!black] at (-1.18,-1.18) {\(\mathrm{SW}\)};
+  \node[blue!65!black] at (0,-1.28) {\(\mathrm{S}\)};
+  \node[blue!65!black] at (1.18,-1.18) {\(\mathrm{SE}\)};
+  \fill (0,0) circle (.018) node[below right] {\(0\)};
+  \node[gray!70] at (0,-.72) {\(S_A\)};
+\end{tikzpicture}
+\caption{Compass labels for the eight boundary features of the rounded
+exclusion region \(\mathcal E\).  The single-letter labels
+\(\mathrm{E},\mathrm{N},\mathrm{W},\mathrm{S}\) are side features; the
+two-letter labels are corner arcs.}
+\label{fig:ca-boundary-labels}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05, font=\small]
+  \def\roundedE{
+    \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
+    \draw[gray!60] (-.5,-.5) rectangle (.5,.5);
+    \draw[blue!65!black, thick]
+      (-.5,-1) -- (.5,-1)
+      arc[start angle=-90,end angle=0,radius=.5]
+      -- (1,.5)
+      arc[start angle=0,end angle=90,radius=.5]
+      -- (-.5,1)
+      arc[start angle=90,end angle=180,radius=.5]
+      -- (-1,-.5)
+      arc[start angle=180,end angle=270,radius=.5];
+    \fill (0,0) circle (.025);
+  }
+  \begin{scope}[shift={(-4.2,1.7)}]
+    \roundedE
+    \draw[->, red!70!black, thick] (0,0) -- (.25,1.45);
+    \draw[->, red!70!black, thick] (0,0) -- (-.35,1.35);
+    \draw[dashed, red!70!black] (-.8,1) -- (.8,1);
+    \node at (0,-1.35) {same side};
+    \node[red!70!black] at (.95,1.12) {\(\mathrm{N}\)};
+  \end{scope}
+  \begin{scope}[shift={(0,1.7)}]
+    \roundedE
+    \draw[->, red!70!black, thick] (0,0) -- (.95,1.2);
+    \draw[->, red!70!black, thick] (0,0) -- (1.25,.85);
+    \draw[dashed, red!70!black] (.5,.5) -- (1.12,1.12);
+    \node at (0,-1.35) {same corner};
+    \node[red!70!black] at (1.25,1.1) {\(\mathrm{NE}\)};
+  \end{scope}
+  \begin{scope}[shift={(4.2,1.7)}]
+    \roundedE
+    \draw[->, red!70!black, thick] (0,0) -- (.95,1.2);
+    \draw[->, red!70!black, thick] (0,0) -- (-.95,1.2);
+    \node at (0,-1.35) {two corners};
+    \node[red!70!black] at (.95,1.15) {\(\mathrm{NE}\)};
+    \node[red!70!black] at (-.95,1.15) {\(\mathrm{NW}\)};
+  \end{scope}
+  \begin{scope}[shift={(0,-1.85)}]
+    \roundedE
+    \fill[green!15] (0,0) -- (1.45,.25) arc[start angle=10,end angle=78,radius=1.47] -- cycle;
+    \draw[->, green!45!black, thick] (0,0) -- (1.45,.25);
+    \draw[->, green!45!black, thick] (0,0) -- (.35,1.45);
+    \node[green!45!black] at (1.25,.2) {\(\mathrm{E}\)};
+    \node[green!45!black] at (1.05,1.0) {\(\mathrm{NE}\)};
+    \node[green!45!black] at (.15,1.25) {\(\mathrm{N}\)};
+    \node at (0,-1.35) {remaining local block};
+  \end{scope}
+\end{tikzpicture}
+\caption{The relaxed feature classification.  Same-side, same-corner, and
+same-adjacent-corner cases already force area at least \(1/2\); only one
+side--corner--side block around a corner remains.}
+\label{fig:ca-relaxed-cases}
+\end{figure}
 
 \begin{lemma}[Projection form of non-obtuseness]\label{lem:ca-projection}
 Let \(A=0\).  If \(\triangle 0BC\) is non-obtuse, then the orthogonal
@@ -75,13 +166,13 @@ formula.
 \begin{proposition}[Relaxed localization]\label{prop:ca-relaxed-local}
 Assume
 \[
-  B,C\notin\operatorname{int}E,\qquad |B-C|\ge1,\qquad
+  B,C\notin\operatorname{int}\mathcal E,\qquad |B-C|\ge1,\qquad
   \triangle 0BC \text{ non-obtuse},\qquad [0BC]<\frac12 .
 \]
 Then, after rotating and possibly interchanging \(B,C\), the two rays
 \(\R_{\ge0}B\) and \(\R_{\ge0}C\) lie in the side--corner--side block
 \[
-  R\quad --\quad NE\quad --\quad T
+  \mathrm{E}\quad --\quad \mathrm{NE}\quad --\quad \mathrm{N}
 \]
 and \(\det(B,C)>0\).  They cannot be in the same straight side, the same
 curved corner, or the two curved corners adjacent to a common straight side.
@@ -90,14 +181,14 @@ curved corner, or the two curved corners adjacent to a common straight side.
 \begin{proof}
 We rule out all nonlocal feature pairs.
 
-If both rays first hit the same straight side, say the top side, then \(B\)
+If both rays first hit the same straight side, say the north side, then \(B\)
 and \(C\) both lie in the half-plane \(y\ge1\).  The segment \(BC\) also lies
 in this half-plane.  By Lemma~\ref{lem:ca-projection}, the foot from \(0\) to
 the line \(BC\) lies on the segment \(BC\), so \(d(0,BC)\ge1\).  Since
 \(|B-C|\ge1\), this gives \([0BC]\ge1/2\), impossible.
 
-If both rays first hit the same curved corner, take it to be \(NE\).  Every
-point on either ray outside \(E\) satisfies
+If both rays first hit the same curved corner, take it to be \(\mathrm{NE}\).
+Every point on either ray outside \(\mathcal E\) satisfies
 \[
   x\ge\frac12,\qquad y\ge\frac12,\qquad x+y\ge\frac32.
 \]
@@ -106,7 +197,7 @@ because \(x^2+y^2\ge (x+y)^2/2\).  The foot from \(0\) to \(BC\) again lies
 on the segment \(BC\), giving \([0BC]\ge1/2\).
 
 If the two rays hit the two curved corners adjacent to a common side, take
-them to be \(NE\) and \(NW\).  Write
+them to be \(\mathrm{NE}\) and \(\mathrm{NW}\).  Write
 \[
   B=(x,y),\qquad C=(-u,v),
 \]
@@ -128,13 +219,14 @@ Finally, if the two feature intervals are not contained in one
 side--corner--side block and are not the two curved corners adjacent to a
 common side, their angular separation is at least \(\pi/2\).  Strict
 separation greater than \(\pi/2\) contradicts non-obtuseness at \(A=0\).  In
-the equality case the rays are perpendicular, and each first reaches \(E\) at
-distance at least \(1\); the area is then at least \(1/2\).
+the equality case the rays are perpendicular, and each first reaches
+\(\mathcal E\) at distance at least \(1\); the area is then at least \(1/2\).
 
-Thus only one side--corner--side block remains.  Rotate it to \(R,NE,T\).
-The determinant cannot vanish in a strict bad case: coincident rays are
-same-feature cases, and opposite rays were ruled out above.  Interchanging
-\(B,C\) if necessary gives \(\det(B,C)>0\).
+Thus only one side--corner--side block remains.  Rotate it to
+\(\mathrm{E},\mathrm{NE},\mathrm{N}\).  The determinant cannot vanish in a
+strict bad case: coincident rays are same-feature cases, and opposite rays
+were ruled out above.  Interchanging \(B,C\) if necessary gives
+\(\det(B,C)>0\).
 \end{proof}
 
 \begin{remark}[Why the relaxed problem is insufficient]
@@ -143,7 +235,7 @@ The remaining local relaxed region is genuinely bad.  Let
   B=(1,a),\qquad C=(a,1),\qquad
   a=1-\frac1{\sqrt2}.
 \]
-Then \(B\) lies on the right side direction, \(C\) lies on the top side
+Then \(B\) lies on the east side direction, \(C\) lies on the north side
 direction, \(|B-C|=1\), and
 \[
   [0BC]=\frac12(1-a^2)<\frac12.
@@ -155,16 +247,16 @@ therefore use the orientations and disjointness of the actual squares.
 \section{From Ray-Local to Coordinate-Local}
 
 The ray-local conclusion still has a small gap: a center whose ray hits the
-right side of \(E\) may lie on the lower half of that side direction, away
-from the northeast corner.  The actual-square proof rules out this wrong-half
-side/corner case before entering the final local argument.
+east side of \(\mathcal E\) may lie on the lower half of that side direction,
+away from the northeast corner.  The actual-square proof rules out this
+wrong-half side/corner case before entering the final local argument.
 
-The northeast coordinate-local block consists of points in the right side
+The northeast coordinate-local block consists of points in the east side
 strip
 \[
   x\ge1,\qquad 0\le y\le\frac12,
 \]
-the top side strip
+the north side strip
 \[
   0\le x\le\frac12,\qquad y\ge1,
 \]
@@ -173,6 +265,46 @@ and the northeast corner region
   x\ge\frac12,\qquad y\ge\frac12,\qquad
   \left(x-\frac12\right)^2+\left(y-\frac12\right)^2\ge\frac14.
 \]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.45, font=\small]
+  \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
+  \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
+  \draw[blue!65!black, thick]
+    (-.5,-1) -- (.5,-1)
+    arc[start angle=-90,end angle=0,radius=.5]
+    -- (1,.5)
+    arc[start angle=0,end angle=90,radius=.5]
+    -- (-.5,1)
+    arc[start angle=90,end angle=180,radius=.5]
+    -- (-1,-.5)
+    arc[start angle=180,end angle=270,radius=.5];
+  \fill[green!12] (1,0) rectangle (1.55,.5);
+  \fill[green!12] (0,1) rectangle (.5,1.55);
+  \draw[green!45!black, thick] (1,0) -- (1,.5);
+  \draw[green!45!black, thick] (0,1) -- (.5,1);
+  \draw[green!45!black, thick] (.5,.5) arc[start angle=0,end angle=90,radius=.5];
+  \fill[red!12] (1,-.5) rectangle (1.55,0);
+  \draw[red!70!black, thick] (1,-.5) -- (1,0);
+  \coordinate (B) at (1.22,-.22);
+  \coordinate (C) at (.88,.98);
+  \coordinate (M) at (1.05,.38);
+  \draw[->, red!70!black, thick] (0,0) -- (B);
+  \draw[->, green!45!black, thick] (0,0) -- (C);
+  \draw[dashed] (B) -- (C);
+  \fill (B) circle (.025) node[right] {\(B\)};
+  \fill (C) circle (.025) node[above] {\(C\)};
+  \fill (M) circle (.018) node[right] {\(M\)};
+  \node[green!45!black, align=center] at (.15,1.35) {coordinate-local\\ strip};
+  \node[red!70!black, align=center] at (1.72,-.22) {wrong half\\ of side};
+  \node[blue!65!black] at (-.35,-.75) {\(\mathcal E\)};
+\end{tikzpicture}
+\caption{The ray-local conclusion still allows a side-feature center on the
+wrong half of the side.  Lemma~\ref{lem:ca-wrong-half} is the actual-square
+step that excludes this before the coordinate-local proof begins.}
+\label{fig:ca-wrong-half-region}
+\end{figure}
 
 \begin{lemma}[Wrong-half side/corner sharpening]\label{lem:ca-wrong-half}
 There is no strict counterexample in the following wrong-half configuration:
@@ -280,6 +412,35 @@ between \(S_B\) and \(S_C\) is the \(w\)-side of \(S_B\).  If
   \sigma\ge
   \frac12+\frac12\left(|cs-ar|+as+cr\right).          \tag{3}
 \]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.05, font=\small]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (1.35,1.05);
+  \coordinate (M) at (.675,.525);
+  \draw[rotate around={24:(B)}, fill=red!10, draw=red!70!black, thick]
+    (-.5,-.5) rectangle (.5,.5);
+  \begin{scope}[shift={(1.35,1.05)}, rotate=-18]
+    \draw[fill=green!10, draw=green!45!black, thick] (-.5,-.5) rectangle (.5,.5);
+  \end{scope}
+  \draw[dashed, thick] (B) -- (C);
+  \fill (B) circle (.025) node[below left] {\(B\)};
+  \fill (C) circle (.025) node[above right] {\(C\)};
+  \fill (M) circle (.02) node[above left] {\(M\)};
+  \draw[->, red!70!black, thick] (B) -- (-.38,.9) node[left] {\(w\)};
+  \draw[red!70!black, thick] (-.55,.52) -- (.95,1.20);
+  \node[red!70!black, align=center] at (-.6,-.75) {\(S_B\) excludes \(M\)\\
+    through its \(w\)-side};
+  \draw[->, green!45!black, thick] (C) -- (1.82,.74) node[right] {\((r,s)\)};
+  \node[green!45!black, align=center] at (1.95,1.55) {full width of \(S_C\)\\
+    in the \(w\)-direction};
+\end{tikzpicture}
+\caption{In the wrong-half side-square branch, midpoint exclusion by \(S_B\)
+and absence of a corner-square midpoint witness force full separation by the
+\(w\)-side of \(S_B\).  This is the source of the extra support term in (3).}
+\label{fig:ca-wrong-half-separation}
+\end{figure}
 
 It remains to check the two possible clearances of \(S_B\) from \(S_A\).
 The vertical clearance branch is
@@ -465,6 +626,33 @@ Lemma~\ref{lem:ca-wrong-half}, every strict counterexample is, up to symmetry,
 in the coordinate-local northeast block with positive determinant.  We now
 show that this block is impossible.
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.1, font=\small]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (2.1,.55);
+  \coordinate (M) at (1.05,.275);
+  \begin{scope}[shift={(0,0)}, rotate=16]
+    \draw[fill=red!10, draw=red!70!black, thick] (-.5,-.5) rectangle (.5,.5);
+  \end{scope}
+  \begin{scope}[shift={(2.1,.55)}, rotate=-12]
+    \draw[fill=green!10, draw=green!45!black, thick] (-.5,-.5) rectangle (.5,.5);
+  \end{scope}
+  \draw[dashed] (B) -- (C);
+  \draw[red!70!black, thick] (.52,-.33) -- (.82,.77);
+  \draw[->, red!70!black, thick] (B) -- (.7,.18) node[below] {\(n\)};
+  \fill (B) circle (.025) node[below left] {\(B\)};
+  \fill (C) circle (.025) node[above right] {\(C\)};
+  \fill (M) circle (.02) node[above] {\(M\)};
+  \node[align=center] at (1.0,-.85)
+    {a separating side of one square\\ pushes \(M\) outside that square};
+\end{tikzpicture}
+\caption{The midpoint obstruction.  A separating side-normal of one moving
+square gives a unit of center separation in that direction, so the midpoint is
+outside that same square through the side facing the other center.}
+\label{fig:ca-midpoint-obstruction}
+\end{figure}
+
 \begin{lemma}[Midpoint obstruction]\label{lem:ca-midpoint}
 Let \(S_B,S_C\) be interior-disjoint unit squares with centers \(B,C\), and
 let \(M=(B+C)/2\).  Then one of the two squares excludes \(M\) through a side
@@ -493,7 +681,7 @@ symmetric.
 
 \subsection{Two Adjacent Side Strips}
 
-First suppose the moving centers lie in the right and top side strips adjacent
+First suppose the moving centers lie in the east and north side strips adjacent
 to the northeast corner \(O=(1/2,1/2)\).  Write
 \[
   B=O+(p,-r),\qquad C=O+(-s,q),
@@ -508,6 +696,40 @@ In a strict counterexample \(0<D<1\).  The identities
    =\left(\frac12+q\right)X+\left(\frac12-s\right)Y
 \]
 imply \(X<1\) and \(Y<1\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.15, font=\small]
+  \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
+  \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
+  \coordinate (O) at (.5,.5);
+  \coordinate (B) at (1.25,.18);
+  \coordinate (C) at (.18,1.28);
+  \coordinate (M) at (.715,.73);
+  \begin{scope}[shift={(1.25,.18)}, rotate=20]
+    \draw[fill=red!10, draw=red!70!black, thick] (-.5,-.5) rectangle (.5,.5);
+  \end{scope}
+  \begin{scope}[shift={(.18,1.28)}, rotate=-18]
+    \draw[fill=green!10, draw=green!45!black, thick] (-.5,-.5) rectangle (.5,.5);
+  \end{scope}
+  \draw[dashed] (B) -- (C);
+  \draw[dotted] (O) -- (B);
+  \draw[dotted] (O) -- (C);
+  \draw[->, blue!65!black] (B) -- (.18,.18) node[midway, below] {\(X\)};
+  \draw[->, blue!65!black] (.18,.18) -- (C) node[midway, left] {\(Y\)};
+  \fill (O) circle (.018) node[below left] {\(O\)};
+  \fill (B) circle (.025) node[right] {\(B\)};
+  \fill (C) circle (.025) node[above] {\(C\)};
+  \fill (M) circle (.02) node[above right] {\(M\)};
+  \draw[->, red!70!black, thick] (B) -- (.83,.95) node[left] {\(w\)};
+  \node[align=center] at (1.7,1.25) {the proof shows \(M\)\\
+    lies inside both squares};
+\end{tikzpicture}
+\caption{The adjacent side-strip case.  Strict area gives \(X<1\) and
+\(Y<1\); the clearance alternatives for each moving square then force the
+midpoint \(M\) into both interiors, contradicting the midpoint obstruction.}
+\label{fig:ca-adjacent-side-strips}
+\end{figure}
 
 We analyze \(S_B\); the statement for \(S_C\) is the reflection across
 \(x=y\).  Let the side normals of \(S_B\) be
@@ -673,7 +895,7 @@ It remains to handle the mixed side/corner case.  Write
   X=\beta-\gamma,\qquad Y=\zeta-\eta,\qquad
   D=\det(B,C).
 \]
-Here \(B\) is in the right side strip and \(C\) is in the northeast corner
+Here \(B\) is in the east side strip and \(C\) is in the northeast corner
 region:
 \[
   \beta\ge1,\qquad 0\le\eta\le\frac12,\qquad
@@ -691,6 +913,48 @@ With \(D>0\), these imply \(X,Y\ge0\).  Also
 \[
   D=\zeta X+\gamma Y=\eta X+\beta Y.
 \]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.05, font=\small]
+  \begin{scope}
+    \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
+    \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
+    \draw[blue!65!black, thick] (.5,.5) arc[start angle=180,end angle=90,radius=.5];
+    \coordinate (B) at (1.28,.25);
+    \coordinate (C) at (.88,1.28);
+    \coordinate (M) at (1.08,.765);
+    \begin{scope}[shift={(1.28,.25)}, rotate=14]
+      \draw[fill=red!10, draw=red!70!black, thick] (-.5,-.5) rectangle (.5,.5);
+    \end{scope}
+    \begin{scope}[shift={(.88,1.28)}, rotate=-22]
+      \draw[fill=green!10, draw=green!45!black, thick] (-.5,-.5) rectangle (.5,.5);
+    \end{scope}
+    \draw[dashed] (B) -- (C);
+    \draw[->, blue!65!black] (B) -- (.88,.25) node[midway, below] {\(X\)};
+    \draw[->, blue!65!black] (.88,.25) -- (C) node[midway, left] {\(Y\)};
+    \fill (B) circle (.025) node[right] {\(B\)};
+    \fill (C) circle (.025) node[above] {\(C\)};
+    \fill (M) circle (.02) node[right] {\(M\)};
+    \node at (.2,-.75) {mixed side/corner};
+  \end{scope}
+  \begin{scope}[shift={(3.4,0)}]
+    \draw[->] (0,0) -- (1.25,0) node[right] {\(X\)};
+    \draw[->] (0,0) -- (0,1.35) node[above] {\(Y\)};
+    \draw[blue!65!black, thick] (1,0) arc[start angle=0,end angle=90,radius=1];
+    \draw[red!70!black, thick] (0,1) -- (1,.5);
+    \fill[red!12] (0,1) -- plot[domain=90:53.2,samples=20] ({cos(\x)},{sin(\x)})
+      -- (.6,.8) -- cycle;
+    \draw[dashed] (.6,0) -- (.6,1.05) node[above] {\(3/5\)};
+    \draw[dashed] (0,.8) -- (1.05,.8) node[right] {\(4/5\)};
+    \node[align=center] at (.65,-.35) {narrow strip for\\ \(C-B=(-X,Y)\)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The mixed side/corner case.  The rounded-corner support inequality
+and the unit center separation confine the displacement to the narrow region
+\(X<3/5\), \(Y>4/5\), and \(X/2+Y\ge1\).}
+\label{fig:ca-mixed-narrow}
+\end{figure}
 
 \begin{lemma}[Mixed narrow strip]\label{lem:ca-mixed-narrow}
 In a strict mixed counterexample,
@@ -733,6 +997,51 @@ If \(\gamma\ge1\), then (16) gives
 when \(Y>0\), while \(Y=0\) is incompatible with (16) and
 \(X^2+Y^2\ge1\).
 \end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.9, font=\small]
+  \begin{scope}[shift={(-1.7,0)}]
+    \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
+    \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
+    \coordinate (C) at (.95,1.02);
+    \coordinate (B) at (1.55,.22);
+    \coordinate (M) at (1.25,.62);
+    \begin{scope}[shift={(.95,1.02)}, rotate=-22]
+      \draw[fill=green!10, draw=green!45!black, thick] (-.5,-.5) rectangle (.5,.5);
+      \draw[green!45!black, thick] (-.5,.5) -- (.5,.5);
+    \end{scope}
+    \draw[dashed] (B) -- (C);
+    \fill (B) circle (.023) node[right] {\(B\)};
+    \fill (C) circle (.023) node[above] {\(C\)};
+    \fill (M) circle (.018) node[right] {\(M\)};
+    \draw[->, green!45!black, thick] (C) -- (1.55,.78) node[right] {\((c,-a)\)};
+    \draw[->, green!45!black, thick] (C) -- (1.22,1.62) node[above] {\((a,c)\)};
+    \node[align=center] at (.45,-.9) {oblique clearance plus\\ midpoint support};
+  \end{scope}
+  \begin{scope}[shift={(2.2,0)}]
+    \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
+    \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
+    \coordinate (C) at (.9,1.1);
+    \coordinate (B) at (1.55,.28);
+    \coordinate (M) at (1.225,.69);
+    \begin{scope}[shift={(.9,1.1)}, rotate=12]
+      \draw[fill=green!10, draw=green!45!black, thick] (-.5,-.5) rectangle (.5,.5);
+    \end{scope}
+    \draw[dashed] (B) -- (C);
+    \draw[green!45!black, thick] (.35,1.28) -- (1.45,1.28);
+    \draw[->, green!45!black, thick] (C) -- (.9,1.75) node[above] {horizontal};
+    \fill (B) circle (.023) node[right] {\(B\)};
+    \fill (C) circle (.023) node[below left] {\(C\)};
+    \fill (M) circle (.018) node[right] {\(M\)};
+    \node[align=center] at (.45,-.9) {horizontal clearance plus\\ midpoint support};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two ways the corner square could both avoid \(S_A\) and try to
+exclude the midpoint.  Either oblique corner support or horizontal support,
+combined with the midpoint-support inequality, already forces \(D\ge1\).}
+\label{fig:ca-corner-supports}
+\end{figure}
 
 \begin{lemma}[Corner double support]\label{lem:ca-corner-double}
 Assume the mixed narrow-strip inequalities.  Let \(0\le a\le c\),
@@ -894,6 +1203,46 @@ clearance alternatives for \(S_B\) against \(S_A\) are
   \qquad\text{or}\qquad
   \beta c+\eta a\ge h,\qquad h=\frac{1+a+c}{2}.      \tag{19}
 \]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.95, font=\small]
+  \begin{scope}[shift={(-1.75,0)}]
+    \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
+    \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
+    \coordinate (B) at (1.18,.22);
+    \coordinate (C) at (.82,1.25);
+    \begin{scope}[shift={(1.18,.22)}, rotate=16]
+      \draw[fill=red!10, draw=red!70!black, thick] (-.5,-.5) rectangle (.5,.5);
+    \end{scope}
+    \draw[red!70!black, thick] (.68,-.45) -- (.68,.85);
+    \draw[->, red!70!black, thick] (B) -- (1.82,.22) node[right] {vertical};
+    \draw[dashed] (B) -- (C);
+    \fill (B) circle (.023) node[right] {\(B\)};
+    \fill (C) circle (.023) node[above] {\(C\)};
+    \node[align=center] at (.3,-.95) {vertical clearance\\ \(\beta\ge h\)};
+  \end{scope}
+  \begin{scope}[shift={(2.1,0)}]
+    \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
+    \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
+    \coordinate (B) at (1.18,.22);
+    \coordinate (C) at (.82,1.25);
+    \begin{scope}[shift={(1.18,.22)}, rotate=28]
+      \draw[fill=red!10, draw=red!70!black, thick] (-.5,-.5) rectangle (.5,.5);
+    \end{scope}
+    \draw[red!70!black, thick] (.50,-.03) -- (1.33,-.92);
+    \draw[->, red!70!black, thick] (B) -- (1.72,.52) node[right] {\(u=(c,a)\)};
+    \draw[dashed] (B) -- (C);
+    \fill (B) circle (.023) node[right] {\(B\)};
+    \fill (C) circle (.023) node[above] {\(C\)};
+    \node[align=center] at (.3,-.95) {oblique clearance\\ \(\beta c+\eta a\ge h\)};
+  \end{scope}
+\end{tikzpicture}
+\caption{After the corner square is ruled out as the midpoint witness, the
+side square must exclude \(M\).  The only remaining ways for that side square
+to avoid \(S_A\) are the vertical and oblique clearances in (19).}
+\label{fig:ca-side-clearances}
+\end{figure}
 
 \begin{lemma}[Mixed oblique-contact estimate]\label{lem:ca-mixed-oblique}
 Under the strict mixed hypotheses, (18), and the oblique alternative
