@@ -99,11 +99,38 @@ class SqueezeResult:
     path: Path | None = None
 
 
+@dataclass(frozen=True)
+class CertificateReport:
+    choices: tuple[AxisChoice, ...]
+    system: LinearSystem
+    certificate: np.ndarray
+
+    @property
+    def active_terms(self) -> list[tuple[str, float]]:
+        terms = [
+            (label, float(weight))
+            for label, weight in zip(self.system.labels, self.certificate, strict=True)
+            if abs(weight) > 1e-8
+        ]
+        return sorted(terms, key=lambda term: (-abs(term[1]), term[0]))
+
+    @property
+    def balance_residual(self) -> float:
+        if not self.system.rows:
+            return 0.0
+        return float(np.max(np.abs(self.certificate @ np.array(self.system.rows))))
+
+    @property
+    def bound_pairing(self) -> float:
+        return float(self.certificate @ np.array(self.system.bounds))
+
+
 class LinearSystem:
     def __init__(self, variable_count: int) -> None:
         self.variable_count = variable_count
         self.rows: list[np.ndarray] = []
         self.bounds: list[float] = []
+        self.labels: list[str] = []
         self.variable_bounds: list[tuple[float | None, float | None]] = [
             (None, None)
         ] * variable_count
@@ -116,11 +143,12 @@ class LinearSystem:
             row.resize(self.variable_count, refcheck=False)
         return index
 
-    def add_le(self, coefficients: np.ndarray, bound: float) -> None:
+    def add_le(self, coefficients: np.ndarray, bound: float, label: str = "") -> None:
         if coefficients.shape != (self.variable_count,):
             raise ValueError("coefficient vector has the wrong size")
         self.rows.append(coefficients.copy())
         self.bounds.append(bound)
+        self.labels.append(label)
 
     def feasible(self) -> bool:
         objective = np.zeros(self.variable_count)
@@ -270,6 +298,7 @@ def rho_coefficients(
     system: LinearSystem,
     z_value: float,
     zeta: np.ndarray,
+    label: str,
 ) -> np.ndarray:
     coefficients = np.zeros(system.variable_count)
     coefficients[: zeta.shape[0]] = zeta
@@ -282,11 +311,11 @@ def rho_coefficients(
 
     positive = padded_zeta.copy()
     positive[aux] = -1.0
-    system.add_le(positive, 0.0)
+    system.add_le(positive, 0.0, f"abs:{label}:t>=zeta")
 
     negative = -padded_zeta
     negative[aux] = -1.0
-    system.add_le(negative, 0.0)
+    system.add_le(negative, 0.0, f"abs:{label}:t>=-zeta")
 
     absolute_value = np.zeros(system.variable_count)
     absolute_value[aux] = 1.0
@@ -299,9 +328,12 @@ def support_derivative_coefficients(
     square_index: int,
     transported_square: int,
     direction: np.ndarray,
+    label: str,
 ) -> np.ndarray:
     result = np.zeros(system.variable_count)
-    for side_axis in packing.squares[square_index].axes:
+    for side_label, side_axis in zip(
+        ("u", "v"), packing.squares[square_index].axes, strict=True
+    ):
         z_value = float(side_axis @ direction)
         zeta = zeta_coefficients(
             len(packing.squares),
@@ -310,7 +342,9 @@ def support_derivative_coefficients(
             side_axis,
             direction,
         )
-        rho = rho_coefficients(system, z_value, zeta)
+        rho = rho_coefficients(
+            system, z_value, zeta, f"{label}:square{square_index}{side_label}"
+        )
         if rho.shape[0] < system.variable_count:
             rho = np.pad(rho, (0, system.variable_count - rho.shape[0]))
         if result.shape[0] < system.variable_count:
@@ -340,13 +374,13 @@ def add_rotating_margin_constraint(
 
     for square_index in (i, j):
         derivative = support_derivative_coefficients(
-            system, packing, square_index, transported_square, direction
+            system, packing, square_index, transported_square, direction, choice.label
         )
         if margin.shape[0] < system.variable_count:
             margin = np.pad(margin, (0, system.variable_count - margin.shape[0]))
         margin -= derivative
 
-    system.add_le(-margin, -1.0)
+    system.add_le(-margin, -1.0, f"open:{choice.label}")
 
 
 def linear_rotating_choice_system(
@@ -362,7 +396,7 @@ def linear_rotating_choice_system(
             row = np.zeros(system.variable_count)
             row[vx(right)] = 1.0
             row[vx(left)] = -1.0
-            system.add_le(row, -1.0)
+            system.add_le(row, -1.0, f"span:{left}>{right}")
 
     for choice in choices:
         add_rotating_margin_constraint(system, packing, choice)
@@ -411,6 +445,34 @@ def has_linear_rotating_squeeze(
         if linear_rotating_choice_feasible(packing, choices):
             return ("rotating-squeezable", len(contact_lists), checked)
     return ("lp-obstruction", len(contact_lists), checked)
+
+
+def obstruction_certificate_reports(
+    packing: Packing,
+    contact_tolerance: float,
+    max_axis_choices: int,
+    limit: int,
+) -> list[CertificateReport]:
+    contact_lists = contact_choice_lists(packing, contact_tolerance)
+    if not contact_lists:
+        return []
+
+    choice_count = math.prod(len(choices) for choices in contact_lists)
+    if choice_count > max_axis_choices:
+        return []
+
+    reports: list[CertificateReport] = []
+    for choices in itertools.product(*contact_lists):
+        system = linear_rotating_choice_system(packing, choices)
+        if system.feasible():
+            return []
+        certificate = system.farkas_certificate()
+        if certificate is None:
+            continue
+        reports.append(CertificateReport(tuple(choices), system, certificate))
+        if len(reports) >= limit:
+            break
+    return reports
 
 
 def analyze_packing(
@@ -475,6 +537,23 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Skip the sufficient check that opens every near-active axis at once.",
     )
+    parser.add_argument(
+        "--show-certificates",
+        action="store_true",
+        help="For lp-obstruction witnesses, print numerical Farkas certificate terms.",
+    )
+    parser.add_argument(
+        "--certificate-limit",
+        type=int,
+        default=1,
+        help="Maximum number of fixed-axis obstruction certificates to print per witness.",
+    )
+    parser.add_argument(
+        "--certificate-term-limit",
+        type=int,
+        default=12,
+        help="Maximum number of nonzero certificate terms to print for each certificate.",
+    )
     return parser.parse_args()
 
 
@@ -496,6 +575,24 @@ def main() -> None:
                 f"{path}: {result.status} "
                 f"contacts={result.contacts} choices_checked={result.choices_checked}"
             )
+        if args.show_certificates and result.status == "lp-obstruction":
+            reports = obstruction_certificate_reports(
+                packing,
+                contact_tolerance=args.contact_tolerance,
+                max_axis_choices=args.max_axis_choices,
+                limit=args.certificate_limit,
+            )
+            for index, report in enumerate(reports, start=1):
+                labels = ", ".join(choice.label for choice in report.choices)
+                print(f"  certificate {index}: choices={labels}")
+                print(
+                    f"    residual={report.balance_residual:.3g} "
+                    f"bound_pairing={report.bound_pairing:.12g}"
+                )
+                for label, weight in report.active_terms[
+                    : args.certificate_term_limit
+                ]:
+                    print(f"    {weight:.12g}  {label}")
 
     counts = Counter(result.status for result in results)
     print("summary:")

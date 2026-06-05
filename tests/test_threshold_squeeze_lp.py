@@ -11,6 +11,7 @@ from threshold_squeeze_lp import (
     contact_choice_lists,
     linear_rotating_choice_certificate,
     linear_rotating_choice_system,
+    obstruction_certificate_reports,
 )
 
 
@@ -55,6 +56,33 @@ def test_horizontal_touching_pair_has_farkas_certificate() -> None:
     assert min(certificate) >= -1e-9
     assert abs(certificate @ system.rows).max() <= 1e-8
     assert certificate @ system.bounds <= -1.0 + 1e-8
+    assert any(label.startswith("span:") for label in system.labels)
+    assert any(label.startswith("open:") for label in system.labels)
+
+
+def test_obstruction_certificate_report_labels_active_terms() -> None:
+    packing = Packing(
+        1.0,
+        0.0,
+        (
+            Square(0.0, 0.0, 0.0),
+            Square(1.0, 0.0, 0.0),
+        ),
+    )
+
+    reports = obstruction_certificate_reports(
+        packing,
+        contact_tolerance=1e-9,
+        max_axis_choices=100,
+        limit=1,
+    )
+
+    assert len(reports) == 1
+    assert reports[0].balance_residual <= 1e-8
+    assert reports[0].bound_pairing <= -1.0 + 1e-8
+    labels = [label for label, _ in reports[0].active_terms]
+    assert any(label.startswith("span:") for label in labels)
+    assert any(label.startswith("open:") for label in labels)
 
 
 def test_tilted_touching_pair_has_linear_rotating_squeeze() -> None:
