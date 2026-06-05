@@ -37,9 +37,9 @@ Read `OPEN_QUESTIONS.md` for details. Current themes:
 
 ## Investigation Workflow
 
-- Start from a concrete artifact: atlas gap, witness, theorem chapter, Lean module, SAT survivor, or open-question paragraph.
+- Start from a concrete artifact: atlas gap, witness, theorem chapter, Lean module, certificate, or open-question paragraph.
 - Search the repo for existing machinery before inventing a new path.
-- Separate evidence types: theorem, checked Lean, certificate, numerical search, SAT abstraction, heuristic plot, and informal conjecture.
+- Separate evidence types: theorem, checked Lean, certificate, numerical search, heuristic plot, and informal conjecture.
 - Prefer small experiments that identify structure over broad campaigns with hard-to-read outputs.
 - When proposing a new bound family, state whether it is a lower construction, upper obstruction, transfer rule, or source import.
 

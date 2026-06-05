@@ -219,7 +219,6 @@ class BoundSourceConfig:
     s_atlas_path: Path
     cert_dir: Path
     sat_cert_dir: Path
-    s_sat_cert_dir: Path
     s_witness_manifest: Path
     s_thresholds_path: Path
     s_cert_dir: Path
@@ -2036,61 +2035,6 @@ def read_sat_upper_certificates(
         add_sat_upper(sat_uppers, (a_index, b_index), upper, source)
 
     return sat_uppers
-
-
-def read_s_sat_upper_certificates(
-    config: BoundSourceConfig,
-) -> dict[tuple[int, int], tuple[int, str]]:
-    uppers: dict[tuple[int, int], tuple[int, str]] = {}
-    if not config.s_sat_cert_dir.exists():
-        return uppers
-
-    for path in sorted(config.s_sat_cert_dir.glob("*.json")):
-        with path.open() as file:
-            certificate = json.load(file, parse_float=Decimal)
-
-        if certificate.get("status") != "unsat":
-            raise SystemExit(f"{path}: S SAT certificate status is not unsat")
-        if certificate.get("reason") == "atlas_full_rectangle":
-            raise SystemExit(
-                f"{path}: refusing circular S SAT certificate from full-atlas upper bound"
-            )
-        container = certificate.get("orientation_container")
-        if not isinstance(container, dict):
-            raise SystemExit(
-                f"{path}: S SAT certificates must record orientation_container"
-            )
-        if fraction_value(container.get("x_offset", "0")) != Fraction(1, 2):
-            raise SystemExit(f"{path}: expected x_offset=1/2 for S SAT certificate")
-        if fraction_value(container.get("y_offset", "0")) != Fraction(1, 2):
-            raise SystemExit(f"{path}: expected y_offset=1/2 for S SAT certificate")
-
-        container_a = fraction_value(container["a"])
-        container_b = fraction_value(container["b"])
-        center_a = fraction_value(certificate["a"])
-        center_b = fraction_value(certificate["b"])
-        if center_a + 1 != container_a or center_b + 1 != container_b:
-            raise SystemExit(
-                f"{path}: center rectangle plus 1 must equal orientation_container"
-            )
-
-        a_index = exact_scaled_index(container["a"], config.scale, path, "container.a")
-        b_index = exact_scaled_index(container["b"], config.scale, path, "container.b")
-        if a_index > config.max_index or b_index > config.max_index:
-            continue
-
-        target_n = int(certificate["n"])
-        if target_n <= 0:
-            raise SystemExit(f"{path}: target n must be positive")
-        upper = target_n - 1
-        recorded_upper = certificate.get("target_upper_bound")
-        if recorded_upper is not None and int(recorded_upper) != upper:
-            raise SystemExit(f"{path}: target_upper_bound does not equal n - 1")
-        source = f"s_sat_certificate:{path.name}"
-        for key in {(a_index, b_index), (b_index, a_index)}:
-            add_sat_upper(uppers, key, upper, source)
-
-    return uppers
 
 
 def floor_scaled(value: Decimal, scale: int) -> int:

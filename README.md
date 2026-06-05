@@ -106,8 +106,6 @@ make atlas-n-layered-rows  # import rational-offset layered-row N lower bounds, 
 make atlas-n-axis-zigzag  # import alternating-axis zigzag N lower bounds, then propagate
 make atlas-direct  # one-off cheap direct theorem/formula bounds, then propagate
 make atlas-enrich  # one-off expensive direct bound families, then propagate
-make sat-impossible  # targeted SAT abstraction for one hard upper-bound cell
-make check-cell-packing  # interval-check a saved SAT cell model with rotations
 make packing-search  # searches for an explicit construction candidate
 make tighten-packing  # shrinks the saved candidate's center rectangle
 make certify-packing  # interval-certifies the default saved candidate
@@ -127,7 +125,7 @@ packings (`atlas/bounds.csv`, for `N_max`) and contained packings
 rows under consistency.  This is a hard boundary: the normal `make atlas` path
 must remain pure consistency propagation within and between `N_max` and
 `S_max`.  It must not import new certificates or witnesses, recompute direct
-formula bounds, run SAT/search/certification tools, scan literature inputs, or
+formula bounds, run search or certification tools, scan literature inputs, or
 perform expensive bound-family calculations.  The test is semantic rather than
 performance-based: even a cheap operation that discovers, imports, or
 recomputes a bound belongs outside `make atlas`.  During `make atlas`, bounds
@@ -185,12 +183,6 @@ search includes containment margins in its objective and reports a candidate as
 valid only when the squares are both pairwise interior-disjoint and wholly
 inside the requested rectangle.
 
-The search can also start from the numerical centers saved in a SAT survivor:
-
-```bash
-make packing-search SEARCH_ARGS="--a 1.99 --b 1.20 --n 6 --seconds 30 --sat-seed sat/survivors/1p99x1p20-n6-grid0p05.json --out build/search/1.99x1.20-n6-from-sat.json"
-```
-
 Search witnesses that matter should be written under `witnesses/candidates/`
 and committed.  Certified witnesses live under `witnesses/certificates/`; the
 certifier uses interval arithmetic to prove the saved centers are in the target
@@ -233,78 +225,10 @@ modes build a set by repeatedly sampling an uncovered square and adding a point
 to it.  The `delete` mode starts with a dense random set, optionally augmented
 by a small deterministic anchor grid, and greedily deletes points while a fixed
 large sample of contained unit squares is still hit.
-The `cegar-unavoidable` target runs a more structured workbench.  It samples a
-finite family of contained unit squares, generates candidate points from
-centers, vertices, random interior points, and pairwise edge intersections,
-solves the resulting hitting-set problem with PySAT, then validates by fresh
-sampling and optionally by `certify-unavoidable`.
-
-The `sat-impossible` target runs a deliberately targeted SAT abstraction for
-one rectangle and one target cardinality.  It is meant as an impossibility
-workbench for selected hard cells, not as part of the routine atlas update.  It
-partitions the center rectangle into a grid, uses one Boolean variable per
-cell, forces exactly `N` occupied cells, adds all pairwise cell incompatibility
-clauses whose farthest possible center distance is still less than `1`, and
-then lazily adds cuts from atlas upper bounds on bounding boxes of selected
-cells.  It also lazily cuts selected triples using two geometric obstructions:
-the three-square center-area obstruction, and a distance-squeeze check that
-derives necessary coordinate bounds from two distance requirements and cuts the
-triple when those bounds are incompatible.  When a model survives those cheaper
-cuts, the ordered-chain pass looks for vertically ordered chains whose
-necessary center-to-center rises already exceed the available height.  It can
-also add many horizontally shifted chain clauses in one batch, which is useful
-for thin-strip models that otherwise move from one near-identical chain to the
-next.  The tool can also run an exact interval branch-and-bound check over the
-selected cells and cut the whole model if the center-distance constraints are
-inconsistent.  For surviving `sat` models, it runs a numerical
-center-feasibility search as a diagnostic; this is not used as a proof, but it
-helps distinguish genuinely center-feasible abstractions from likely spurious
-cell choices.  Long runs, including blocking orientation-checker subprocesses,
-report progress to stderr every 15 seconds by default; pass
-`--progress-interval 0` to silence this or another positive number to change
-the cadence.
-Pass `--rotated-box-cuts` to also query atlas upper bounds for conservative
-rotated bounding rectangles around selected cell subsets.  The candidate
-orientations are primitive integer directions with bounded components, and
-the projected side lengths are rounded upward before the atlas lookup.  This
-is a center-only lazy cut: it can rule out a selected cell pattern using a
-better-fitting rotated rectangle, but it does not run during atlas
-propagation.  To sample current gaps and compare these cuts against the
-axis-aligned-only version, run:
-
-```bash
-make sat-rotated-box-probe SAT_ROTATED_PROBE_ARGS="--trials 8 --grid 0.05 --max-iterations 100 --timeout-seconds 30"
-```
-
-The probe writes paired JSON results under `build/sat/rotated-box-probe/`; it
-does not create atlas inputs or certificates.
-
-For thin-strip cases where centers are feasible but the actual square
-orientations appear impossible, add `--orientation-cell-cuts`.  This calls the
-Rust `check-cell-packing` interval checker on surviving SAT cell models.  The
-checker branches over the center coordinates inside the selected cells and over
-the square rotation angles, cutting a cell model only when interval arithmetic
-proves that no assignment of rotated unit squares can realize it.  This option
-is substantially slower and should only be used for targeted certificate
-generation.  The checker and SAT workbench both expose a position-branch weight
-for proof-mining these cases; smaller values prioritize angle refinement, while
-larger values prioritize splitting center-coordinate intervals.  The checker
-also uses a vertical line-intersection pruning pass: when all selected center
-boxes lie in a strip of width at most `1`, any actual packing gives disjoint
-vertical chord intervals on the middle line, and interval bounds on those
-chords can rule out a whole angle/position box.
-For contained-packing proof mining, run the same SAT workbench on the shrunken
-center rectangle and pass `--orientation-container A,B
---orientation-container-offset 0.5,0.5` together with
-`--orientation-cell-cuts`; this makes the orientation checker also enforce that
-the realized unit squares fit inside the original `A x B` rectangle.
-The `make s-area-floor-targets` report includes the corresponding shrunken
-center rectangle columns and `sat_target_n` for each open `S_max` area-floor
-cell.
-When `--save-classified` is used with `--orientation-container`, non-circular
-`unsat` results are saved under `s_witnesses/sat_certificates/` and imported as
-`S_max` upper bounds by `make atlas-sources`; center-only `N_max` certificates
-remain under `sat/certificates/`.
+Some current `N_max` atlas rows still cite historical SAT-derived JSON files
+under `sat/certificates/`.  Those files are retained as provenance for the
+persisted rows; the solver and survivor workflow that produced them is no
+longer part of the repository.
 There is also a targeted three-square diagnostic for the proposed two-corner
 reduction:
 
@@ -334,53 +258,6 @@ continuous-region proof work; it does not read or update atlas inputs.
 ```bash
 cargo build --release --bin certify-four-strip
 target/release/certify-four-strip --width 0.24 --height 2.99 --max-nodes-per-case 1000000 --max-depth 90
-```
-
-Pass `--orientation-cell-translate-cuts` to the SAT workbench to cut every
-uniform grid translation of an orientation-infeasible selected-cell pattern.
-Pass `--orientation-row-sweep-cuts` to try a narrower family cut: after an
-exact orientation-cell infeasibility, it broadens one selected cell to the
-whole horizontal grid row while keeping the other selected cells fixed, then
-adds a cardinality cut if that row-sweep family is interval-certified
-infeasible.  Use `--orientation-family-position-branch-weight` to tune the
-broadened family checks separately from exact cell checks, and
-`--orientation-row-sweep-max-cuts-per-model` to allow more than one row-family
-cut from the same exact survivor.  Add
-`--orientation-row-sweep-edge-pair-cuts` to try the paired top/bottom edge-row
-family before the single-row sweep families.
-Pass `--orientation-box-cuts` to try a broader follow-up check that widens
-non-edge cells across their row and adds a cardinality cut when that whole
-row/edge box family is interval-certified infeasible.
-The cheaper `--corner-sat-cuts` option adds a finite privileged-corner SAT
-check before the interval orientation checker.  For each selected center cell it
-chooses exactly one grid cell for a distinguished square corner, adds pairwise
-corner-placement incompatibility clauses when interval projection bounds prove
-the corresponding two squares must overlap, and cuts the outer SAT model if the
-corner SAT is UNSAT.  A SAT corner assignment is not a packing certificate, but
-it is recorded with a corner-seeded local-search attempt for later inspection.
-Use `--corner-center-subdivisions k` to refine each selected center cell into a
-`k x k` grid inside this inner SAT layer, so each inner variable represents a
-joint center-subcell and corner-cell choice.  This can make the corner
-abstraction much sharper, but the pairwise option checks grow quickly.
-Override `SAT_ARGS` to choose the instance:
-
-```bash
-make sat-impossible SAT_ARGS="--a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box --out build/sat/1p96x2p00-n7.json"
-```
-
-A reported `unsat` result is an obstruction relative to the trusted atlas
-bounds and the SAT solver result; this first tool does not emit an independent
-proof log.  To make an upper bound persistent, write the `unsat` JSON output to
-`sat/certificates/` and commit it.  The atlas updater reads those committed SAT
-certificates as trusted upper-bound inputs; it does not run SAT itself.  A
-reported `sat` result writes the surviving occupied cells, which should be
-treated as a concrete geometric follow-up question rather than a packing
-witness.  Add `--save-classified` to save non-circular `unsat` runs directly
-under `sat/certificates/` and surviving `sat` placements under
-`sat/survivors/`:
-
-```bash
-make sat-impossible SAT_ARGS="--a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box --out build/sat/1p96x2p00-n7.json --save-classified"
 ```
 
 ```bash

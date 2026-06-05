@@ -2,8 +2,8 @@
 """Propagate persistent grids of known bounds for N_max(a,b) and S_max(a,b).
 
 Hard boundary: this command is only the atlas closure pass.  It must not grow
-explicit bound sources, certificate/witness imports, SAT/search/certification
-work, literature processing, or expensive direct-bound scans.
+explicit bound sources, certificate/witness imports, search/certification work,
+literature processing, or expensive direct-bound scans.
 
 The boundary is semantic rather than performance-based.  A fast direct bound,
 cheap source import, or convenient certificate scan is still not consistency
@@ -18,9 +18,9 @@ tools, after which this script can be run to close the atlases under the
 consistency rules.
 
 The rows may have been seeded from center bounds, explicit witnesses,
-literature facts, SAT certificates, or analytic theorems.  This script treats
-those rows as the trusted input and only applies same-atlas and cross-atlas
-consistency propagation.
+literature facts, legacy certificates, or analytic theorems.  This script
+treats those rows as the trusted input and only applies same-atlas and
+cross-atlas consistency propagation.
 """
 
 from __future__ import annotations

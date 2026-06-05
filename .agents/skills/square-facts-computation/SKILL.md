@@ -1,11 +1,11 @@
 ---
 name: square-facts-computation
-description: Computational workflow guidance for Square Facts witnesses, certificates, SAT abstractions, unavoidable sets, Rust packing search tools, random campaigns, generated search artifacts, and promotion of computational outputs into atlas source updates.
+description: Computational workflow guidance for Square Facts witnesses, certificates, unavoidable sets, Rust packing search tools, random campaigns, generated search artifacts, and promotion of computational outputs into atlas source updates.
 ---
 
 # Square Facts Computation
 
-Use this for search, certification, SAT, and witness work. Keep exploratory artifacts separate from committed sources until they are worth preserving.
+Use this for search, certification, unavoidable-set, and witness work. Keep exploratory artifacts separate from committed sources until they are worth preserving.
 
 ## Tool Map
 
@@ -16,9 +16,7 @@ Use this for search, certification, SAT, and witness work. Keep exploratory arti
 - `make certify-contained-packing`: certify an `S_max` contained witness.
 - `make certify-unavoidable`: certify a contained-packing unavoidable point set.
 - `make random-search-campaign`: sample high-gap atlas cells and try witnesses.
-- `make sat-impossible`: run a targeted SAT abstraction.
-- `make check-cell-packing`: interval-check a saved SAT cell model with rotations.
-- `make greedy-unavoidable` and `make cegar-unavoidable`: generate unavoidable-set candidates.
+- `make greedy-unavoidable`: generate unavoidable-set candidates.
 
 ## Artifact Conventions
 
@@ -27,8 +25,8 @@ Use this for search, certification, SAT, and witness work. Keep exploratory arti
 - `s_witnesses/candidates/`: committed contained-packing candidates.
 - `s_witnesses/certificates/`: committed contained-packing certificates.
 - `witnesses/campaigns/`: campaign progress logs.
-- `sat/survivors/`: SAT survivors that may seed search.
-- `sat/certificates/` and `sat/proof_summaries/`: SAT upper-bound artifacts.
+- `s_witnesses/unavoidable/`: committed unavoidable-set certificates for `S_max` upper bounds.
+- `sat/certificates/`: legacy SAT-derived `N_max` upper-bound provenance cited by existing atlas rows; not an active workflow.
 - `build/`: scratch and generated outputs; do not commit.
 
 ## Search To Source Flow
@@ -43,18 +41,6 @@ make atlas-sources
 ```
 
 For `S_max`, pass `--contained` in search, tighten, and certification paths, and place committed artifacts under `s_witnesses/`.
-
-## SAT And Survivors
-
-- Treat SAT output as an abstraction until checked or promoted.
-- Use survivors to seed geometric search when appropriate:
-
-```bash
-make packing-search SEARCH_ARGS="--a A --b B --n N --seconds S --sat-seed sat/survivors/file.json --out build/search/from-sat.json"
-```
-
-- Prefer proof summaries and compact certificates over unstructured solver logs.
-- When a SAT cut suggests a reusable inequality, move the result toward a theorem, script test, or documented source path.
 
 ## Promotion Rules
 

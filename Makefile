@@ -38,14 +38,10 @@ CERTIFY_TIGHTENED_ARGS ?= $(TIGHTENED_WITNESS) --cert-out $(TIGHTENED_CERTIFICAT
 CERTIFY_UNAVOIDABLE_ARGS ?= s_witnesses/unavoidable_inputs/2x2-one-point.json --cert-out $(UNAVOIDABLE_CERTIFICATE)
 SEARCH_CAMPAIGN_ARGS ?= --trials 100 --search-seconds 2 --tighten-seconds 1
 GREEDY_UNAVOIDABLE_ARGS ?= --mode all --trials 10 --write-candidates
-CEGAR_UNAVOIDABLE_ARGS ?= --rect 2,2 --trials 3 --write-candidates
-SAT_ARGS ?= --a 1.96 --b 2.00 --n 7 --grid 0.05 --cut-mode box --out $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
-SAT_ROTATED_PROBE_ARGS ?= --trials 8 --grid 0.05 --max-iterations 100 --timeout-seconds 30
-CELL_CHECK_ARGS ?= $(BUILD_DIR)/sat/1p96x2p00-n7-grid0p05.json
 CORNER_THREE_ARGS ?= --a 0.22 --b 1.98 --max-nodes 250000 --max-depth 65
 export PDFLATEX
 
-.PHONY: all pdf doc literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag sat-impossible sat-rotated-box-probe check-cell-packing corner-three-search rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable cegar-unavoidable random-search-campaign witness lean check clean
+.PHONY: all pdf doc literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag corner-three-search rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -212,23 +208,6 @@ atlas-enrich:
 		--bound-families
 	$(MAKE) atlas
 
-sat-impossible:
-	@if [ ! -x "$(PYTHON)" ]; then \
-		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
-		exit 1; \
-	fi
-	$(PYTHON) scripts/sat_impossible.py $(SAT_ARGS)
-
-sat-rotated-box-probe:
-	@if [ ! -x "$(PYTHON)" ]; then \
-		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
-		exit 1; \
-	fi
-	$(PYTHON) scripts/probe_rotated_box_cuts.py $(SAT_ROTATED_PROBE_ARGS)
-
-check-cell-packing:
-	$(CARGO) run --release --package square-packing-tools --bin check-cell-packing -- $(CELL_CHECK_ARGS)
-
 corner-three-search:
 	$(CARGO) run --release --package square-packing-tools --bin corner-three-search -- $(CORNER_THREE_ARGS)
 
@@ -256,13 +235,6 @@ greedy-unavoidable:
 		exit 1; \
 	fi
 	$(PYTHON) scripts/greedy_unavoidable.py $(GREEDY_UNAVOIDABLE_ARGS)
-
-cegar-unavoidable:
-	@if [ ! -x "$(PYTHON)" ]; then \
-		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
-		exit 1; \
-	fi
-	$(PYTHON) scripts/cegar_unavoidable.py $(CEGAR_UNAVOIDABLE_ARGS)
 
 random-search-campaign: rust
 	@if [ ! -x "$(PYTHON)" ]; then \

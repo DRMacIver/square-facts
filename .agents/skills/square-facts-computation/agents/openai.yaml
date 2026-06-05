@@ -1,4 +1,4 @@
 interface:
   display_name: "Square Facts Computation"
-  short_description: "Witness, SAT, certificate, and search workflows"
-  default_prompt: "Use $square-facts-computation for Square Facts search, witness, certificate, or SAT work."
+  short_description: "Witness, certificate, and search workflows"
+  default_prompt: "Use $square-facts-computation for Square Facts search, witness, certificate, or unavoidable-set work."

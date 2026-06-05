@@ -26,9 +26,9 @@ than replacing the atlas from scratch.  The routine \texttt{make atlas} target
 then performs only consistency closure.  It reads the persisted CSV rows,
 applies symmetry, monotonicity, subadditivity or superadditivity, and the
 \(\Nmax\)--\(\Smax\) comparison rules, and writes the fixed point.  Witnesses,
-certificates, SAT obstructions, literature thresholds, and direct theorem
-families must first be entered by explicit source steps; once a bound is in the
-CSV, closure may propagate it but never rediscover it.
+certificates, legacy SAT certificates, literature thresholds, and direct
+theorem families must first be entered by explicit source steps; once a bound
+is in the CSV, closure may propagate it but never rediscover it.
 
 \section{The contained-square atlas}
 
@@ -464,11 +464,12 @@ other side by one grid step either changes nothing, or leaves at most one
 center in the new top strip and pushes all other centers down by
 \(\sqrt{1-w^2}\).
 
-\section{Targeted SAT obstructions}
+\section{Legacy SAT certificate sources}
 
-Selected hard cells can also be attacked with a finite SAT abstraction.  This is
-not part of the routine atlas closure: an UNSAT run is saved as a certificate
-input and then read by the atlas as a trusted upper-bound source.  The
+Some current atlas rows cite historical finite SAT abstractions as trusted
+upper-bound sources.  The solver workflow is no longer part of the active
+computational toolchain, but the certificate rule remains recorded here because
+the persisted atlas names those legacy JSON files as provenance.  The
 mathematical rule behind such a certificate is as follows.
 
 \begin{proposition}[Soundness of the SAT cell obstruction]
@@ -569,14 +570,14 @@ chain from being occupied simultaneously.  In thin strips a single forbidden
 chain often has horizontally shifted variants; each shifted clause is still an
 instance of Lemma~\ref{lem:ordered-chain-cell-obstruction}.
 
-There is also an orientation-aware refinement.  For a surviving center-cell
-assignment, choose one distinguished corner of each rotated square, continuously
-over angles modulo \(\pi/2\).  A second finite SAT instance then chooses a grid
-cell for each distinguished corner.  Pairwise clauses are added only when
-interval projection bounds prove that every pair of squares consistent with the
-two center cells and two corner cells must overlap.  If this corner SAT instance
-is UNSAT, the center cells used in it form another sound lazy cut for the outer
-SAT problem.
+Some historical certificates used an orientation-aware refinement.  For a
+surviving center-cell assignment, choose one distinguished corner of each
+rotated square, continuously over angles modulo \(\pi/2\).  A second finite SAT
+instance then chooses a grid cell for each distinguished corner.  Pairwise
+clauses are added only when interval projection bounds prove that every pair of
+squares consistent with the two center cells and two corner cells must overlap.
+If this corner SAT instance is UNSAT, the center cells used in it form another
+sound lazy cut for the outer SAT problem.
 
 \section{Construction lower-bound sources}
 

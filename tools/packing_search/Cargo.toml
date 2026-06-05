@@ -21,10 +21,6 @@ name = "tighten-packing"
 path = "src/bin/tighten-packing.rs"
 
 [[bin]]
-name = "check-cell-packing"
-path = "src/bin/check-cell-packing.rs"
-
-[[bin]]
 name = "corner-three-search"
 path = "src/bin/corner-three-search.rs"
 

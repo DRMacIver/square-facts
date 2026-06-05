@@ -2,9 +2,9 @@
 """Numerically mine the four-square alternating-edge threshold.
 
 This is a diagnostic/proof-mining script, not an atlas source.  It studies the
-finite-dimensional relaxation suggested by the LRLR/RLRL SAT proof summaries:
-four centers with consecutive horizontal displacements +w,-w,+w, and arbitrary
-square orientations.
+finite-dimensional relaxation behind the extracted LRLR/RLRL alternating-side
+pattern: four centers with consecutive horizontal displacements +w,-w,+w, and
+arbitrary square orientations.
 
 For fixed orientations alpha,beta and horizontal displacement dx, pair_gap is
 the exact minimum vertical displacement y >= 0 for which the two unit squares

@@ -10,7 +10,7 @@ Use this as the first-pass repo map. Keep it light: read only the local files ne
 ## Nonnegotiable Constraints
 
 - Preserve the atlas boundary in `AGENTS.md`: `make atlas` and `scripts/bounds_atlas.py` must remain pure closure over persisted `atlas/bounds.csv` and `atlas/s_bounds.csv`.
-- Do not add imports, searches, certificates, direct formulas, theorem recomputation, SAT work, or witness scans to routine atlas closure.
+- Do not add imports, searches, certificates, direct formulas, theorem recomputation, solver work, or witness scans to routine atlas closure.
 - Put non-closure bound updates behind explicit opt-in paths such as `atlas-sources`, `atlas-lowers`, `atlas-direct`, `atlas-enrich`, or a clearly named one-off target.
 - Commit intended repository changes in small coherent chunks before handing work back. Leave unrelated dirty work alone.
 
@@ -26,7 +26,7 @@ Use this as the first-pass repo map. Keep it light: read only the local files ne
 - `scripts/bounds_atlas.py`: pure atlas closure.
 - `scripts/update_atlas_bounds.py` and `scripts/atlas_bound_sources.py`: opt-in bound imports and direct bound families.
 - `witnesses/` and `s_witnesses/`: committed candidates, certificates, campaign results, and contained-packing artifacts.
-- `sat/`: SAT certificates, proof summaries, and survivors.
+- `sat/certificates/`: legacy SAT-derived upper-bound provenance cited by existing `N_max` atlas rows.
 - `tools/packing_search/`: Rust search and certification binaries.
 - `OPEN_QUESTIONS.md`: current exploratory agenda and scope.
 

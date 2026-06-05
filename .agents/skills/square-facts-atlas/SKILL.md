@@ -27,7 +27,7 @@ Forbidden in atlas closure:
 
 - explicit theorem or formula recomputation;
 - witness or certificate import;
-- SAT solving, search, tightening, certification, or lattice scans;
+- solver work, search, tightening, certification, or lattice scans;
 - literature import;
 - discovery of new bounds from anything other than already persisted CSV rows.
 
