@@ -1587,6 +1587,49 @@ Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} now applies.
 The equivalent necessary condition is just the contrapositive.
 \end{proof}
 
+\begin{corollary}[Fractional excess needed for a jump]
+\label{cor:fractional-excess-needed-for-jump}
+Let \(a>0\), put \(b=\mathcal T_k(a)\), and write
+\[
+  a=q+\alpha,\qquad b=r+\beta,
+\]
+where \(q,r\) are nonnegative integers and \(0\leq\alpha,\beta<1\).  If
+\[
+  \alpha(r+1)+\beta(q+1)+\alpha\beta<1,
+\]
+then \(\mathcal T_k\) is continuous at \(a\).  Equivalently, any discontinuity
+must satisfy
+\[
+  \alpha(r+1)+\beta(q+1)+\alpha\beta\geq1.
+\]
+In particular, if \(a\) is an integer, then any discontinuity at \(a\) must
+have
+\[
+  \{\mathcal T_k(a)\}\geq\frac1{a+1},
+\]
+and if \(\mathcal T_k(a)\) is an integer, then any discontinuity at \(a\) must
+have
+\[
+  \{a\}\geq\frac1{\mathcal T_k(a)+1}.
+\]
+\end{corollary}
+
+\begin{proof}
+The identity
+\[
+  (a+1)(b+1)
+  =
+  (q+1)(r+1)+\alpha(r+1)+\beta(q+1)+\alpha\beta
+\]
+turns Corollary~\ref{cor:center-bound-excess-needed-for-jump} into the first
+two assertions.  If \(a\) is an integer, then \(\alpha=0\), \(q=a\), and the
+necessary inequality becomes
+\[
+  \beta(a+1)\geq1.
+\]
+The case where \(b=\mathcal T_k(a)\) is an integer is symmetric.
+\end{proof}
+
 \begin{corollary}[Axis-parallel threshold packings are not jumps]
 \label{cor:axis-parallel-threshold-packings-not-jumps}
 Let \(a>0\), put \(b=\mathcal T_k(a)\), and suppose some
@@ -1804,6 +1847,16 @@ of the floored rectangle:
 By Corollary~\ref{cor:center-bound-excess-needed-for-jump}, a jump must
 therefore have at least one full center of excess in the global center bound
 over this floored grid capacity.
+Equivalently, by
+Corollary~\ref{cor:fractional-excess-needed-for-jump}, if
+\[
+  a=q+\alpha,\qquad \mathcal T_k(a)=r+\beta
+  \qquad(0\leq\alpha,\beta<1),
+\]
+then a jump must satisfy
+\[
+  \alpha(r+1)+\beta(q+1)+\alpha\beta\geq1.
+\]
 As a consequence,
 Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} excludes
 threshold packings whose squares are all axis-parallel.
