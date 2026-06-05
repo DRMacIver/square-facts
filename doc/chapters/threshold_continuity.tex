@@ -470,19 +470,36 @@ whenever \(b<r-1\).  Hence \(\mathcal T_{qr}(q-1)=r-1\).
 
 \section{A width-two stress test}
 
-There is a simple reason to be suspicious of width \(2\).  Seven centers can
-already be placed at width \(2\) with height strictly below \(2\), by combining
-a boundary row with a four-center sheared grid.
+There is a simple reason to be suspicious of width \(2\).  Seven centers fit
+there with height strictly below \(2\), by combining a boundary row with a
+four-center sheared grid.  This construction does \emph{not} by itself create
+a jump, however: the boundary row can be tilted and approached from the left.
 
-\begin{proposition}[Seven centers at width two below height two]
+\begin{proposition}[A left family near width two]
 \label{prop:seven-at-width-two-below-two}
-Let \(\mu\in(0,1)\) be the unique solution of
+For \(1<a\leq2\), let
 \[
-  \frac1\mu+\sqrt{1-\mu^2}=2 .
+  s(a)=\sqrt{1-\frac{a^2}{4}},
+\]
+and let \(\nu(a)\in(0,1)\) be the unique solution of
+\[
+  \frac1{\nu(a)}+\sqrt{1-\nu(a)^2}=a .
+\]
+Put
+\[
+  H(a)=
+  2s(a)+\frac{a/2+s(a)}2
+  +\frac{\nu(a)+\sqrt{1-\nu(a)^2}}2+\nu(a).
 \]
 Then
 \[
-  \mathcal T_7(2)\leq\frac{1+\sqrt2}{2}+\mu<2 .
+  \mathcal T_7(a)\leq H(a)\qquad(1<a\leq2).
+\]
+In particular,
+\[
+  \limsup_{a\uparrow2}\mathcal T_7(a)
+  \leq
+  H(2)<2 .
 \]
 \end{proposition}
 
@@ -491,55 +508,78 @@ The function
 \[
   h\mapsto\frac1h+\sqrt{1-h^2}
 \]
-is strictly decreasing on \((0,1)\), so the solution \(\mu\) is unique.  By
-Corollary~\ref{prop:four-square-sheared-grid}, the equality
-\[
-  \frac1\mu+\sqrt{1-\mu^2}=2
-\]
-gives a four-center packing in \(R_{2,\mu}\).
+is strictly decreasing on \((0,1)\), so \(\nu(a)\) is well-defined for
+\(a>1\).
 
-Now apply the one-sided boundary lift,
-Proposition~\ref{prop:one-sided-boundary-lift}, with
+First place three centers in a tilted chain
 \[
-  \rho=\frac{1+\sqrt2}{2}.
+  (0,0),\quad (a/2,s(a)),\quad (a,2s(a)).
 \]
-The bottom boundary row contributes the three centers
+The common square axes are
 \[
-  (0,0),\quad(1,0),\quad(2,0),
+  u=(a/2,s(a)),\qquad v=(-s(a),a/2),
 \]
-and the shifted four-center packing contributes four more centers above it.
-Thus
+which are orthonormal.  Consecutive centers differ by \(u\), so these three
+unit squares have disjoint interiors.  Their horizontal span is \(a\), and
+their vertical span is \(2s(a)\).  Their vertical half-width is
 \[
-  \Nmax(2,\rho+\mu)\geq 3+4=7.
+  \frac{a/2+s(a)}2 .
 \]
 
-It remains to see that this height is \(<2\).  At \(h=3/4\),
+By Corollary~\ref{prop:four-square-sheared-grid}, the equality
+\[
+  \frac1{\nu(a)}+\sqrt{1-\nu(a)^2}=a
+\]
+gives a four-center packing in \(R_{a,\nu(a)}\).  The sheared-grid construction
+used there has square axes
+\[
+  \left(\sqrt{1-\nu(a)^2},\nu(a)\right),
+  \qquad
+  \left(-\nu(a),\sqrt{1-\nu(a)^2}\right),
+\]
+so its vertical half-width is
+\[
+  \frac{\nu(a)+\sqrt{1-\nu(a)^2}}2 .
+\]
+Shift this four-center packing upward until the bottom of every upper square
+touches, or lies above, the top of every square in the tilted three-chain.
+The required shift is the sum of the lower chain's top center height
+\(2s(a)\), the lower vertical half-width, and the upper vertical half-width.
+The resulting seven centers lie in \(R_{a,H(a)}\), proving
+\(\mathcal T_7(a)\leq H(a)\).
+
+It remains only to check the strict height bound at \(a=2\).  Write
+\(\mu=\nu(2)\) and \(\gamma=\sqrt{1-\mu^2}\).  Then
+\[
+  H(2)=\frac12+\frac{3\mu}{2}+\frac\gamma2 .
+\]
+At \(h=3/4\),
 \[
   \frac1h+\sqrt{1-h^2}
   =
   \frac43+\frac{\sqrt7}{4}
   <2,
 \]
-because \(\sqrt7<8/3\).  Since the displayed function is decreasing and equals
-\(2\) at \(h=\mu\), we have \(\mu<3/4\).  Also
+because \(\sqrt7<8/3\).  Since the displayed function is decreasing, this
+gives \(\mu<3/4\).  Also
 \[
-  \frac{1+\sqrt2}{2}<\frac54,
+  \frac{3}{\sqrt5}+\frac23>2,
 \]
-so \(\rho+\mu<5/4+3/4=2\).
+because \(81>80\), so the same monotonicity gives \(\mu>\sqrt5/3\), and hence
+\(\gamma<2/3\).  Therefore
+\[
+  H(2)<\frac12+\frac{9}{8}+\frac13=\frac{47}{24}<2.
+\]
+
+Finally, as \(a\uparrow2\), we have \(s(a)\to0\) and
+\(\nu(a)\to\nu(2)\), so \(H(a)\to H(2)\).  This proves the asserted
+\(\limsup\) bound.
 \end{proof}
 
-This proposition is not yet a discontinuity proof.  It gives a strict upper
-bound on \(\mathcal T_7(2)\), but a jump at \(2\) would require a one-sided
-upper obstruction for slightly narrower rectangles.  A statement of the form
-\[
-  a<2,\quad b<2
-  \qquad\Longrightarrow\qquad
-  \Nmax(a,b)\leq6
-\]
-would be strong enough when combined with a height-\(2\) seven-center
-construction just to the left of width \(2\).  The atlas contains a certified
-lower witness at \(1.97\times2.00\), but no continuous upper theorem of this
-kind is proved in the present text.
+Thus this particular seven-center mechanism is left-squeezable after all.  A
+counterexample near width \(2\), if one exists, would have to use a still lower
+threshold-realizing packing at width \(2\) that is not approximated by this
+family or by another local deformation.
 
 \section{What remains open}
 
