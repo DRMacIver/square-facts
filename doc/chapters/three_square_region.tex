@@ -165,12 +165,9 @@ with common height
 \]
 Thus the lower transition interval may be split, for proof purposes, into a
 diagonal-controlled part below this width and an alternating-controlled part
-above it.  The command
-\[
-  \texttt{scripts/analyze\_four\_strip\_axis\_cases.py --branch-crossover}
-\]
-prints this calculation; it is a diagnostic calculation and does not read or
-modify atlas inputs.
+above it.  The exact comparison in the proposition is the Sturm-sequence
+statement; the decimal values are only a guide to the shape of the two
+branches.
 \end{remark}
 
 \begin{theorem}[Complete three-square region]
@@ -278,42 +275,25 @@ Corollary~\ref{prop:four-square-sheared-grid} gives four squares whenever
 \(h\geq T_4(w)\).  Hence \(T_3(w)\leq h<T_4(w)\).
 \end{proof}
 
-\begin{remark}[Complete-region target]
-With the notation of Definition~\ref{def:three-square-thresholds}, the expected
-complete statement is the following iff, proved in
-Theorem~\ref{thm:complete-three-square-region}:
-\[
-  \Nmax(a,b)=3
-  \quad\Longleftrightarrow\quad
-  w<1\ \text{ and }\ T_3(w)\leq h<T_4(w),
-\]
-where \(w=\min(a,b)\) and \(h=\max(a,b)\).
-This matches the current atlas rows.  Proposition~\ref{prop:four-center-transition-constructions}
-proves the construction half of the middle \(Z_4\) branch, and
-Corollary~\ref{cor:lower-transition-upper-bound} proves the matching upper
-bound in the remaining lower transition range
+\begin{remark}[Proof roadmap for the complete region]
+\label{rem:transition-upper-bound-target}
+The complete-region theorem is proved at the end of the chapter, after the
+lower and upper threshold ingredients have been established.  The only part not
+covered by Theorem~\ref{thm:three-square-region-outside-transition} is the
+lower transition strip
 \[
   \frac{\sqrt2-1}{2}<w<\frac12.
 \]
+In that strip, the required upper bound is that every four-center packing in a
+\(w\times h\) rectangle has height at least \(Z_4(w)\).  The finite-axis
+reductions below turn that geometric assertion into scalar inequalities over a
+small list of branch and side-vertex patterns; the final result is
+Corollary~\ref{cor:lower-transition-upper-bound}.  The matching construction
+half of the \(Z_4\) threshold is
+Proposition~\ref{prop:four-center-transition-constructions}.
 \end{remark}
 
-\begin{remark}[Transition upper-bound target]
-\label{rem:transition-upper-bound-target}
-The last upper-bound ingredient for the complete \(\Nmax=3\) characterization
-is the following lower-transition statement: for every
-\[
-  \frac{\sqrt2-1}{2}<w<\frac12
-\]
-and every \(h<Z_4(w)\), no four interior-disjoint unit squares have centers in
-a \(w\times h\) rectangle.  Equivalently, every four-center packing in this
-lower transition-width strip has height at least \(Z_4(w)\).
-Corollary~\ref{cor:lower-transition-upper-bound} proves this statement.  The
-lower endpoint is already covered by the neighboring diagonal threshold, and
-Corollary~\ref{cor:algebraic-wide-transition-criterion} covers the interval
-\(1/2\leq w<1/\sqrt2\).
-\end{remark}
-
-\begin{proposition}[Finite-axis form of the transition target]
+\begin{proposition}[Finite-axis lower-transition reduction]
 \label{prop:four-strip-finite-axis-reduction}
 Fix \(0\leq w<1\).  For angles
 \(\theta_0,\ldots,\theta_3\in[0,\pi/2]\), put
@@ -389,12 +369,11 @@ Hence no such four-center packing can lie in a rectangle of height \(h<H\).
 
 \begin{remark}
 Proposition~\ref{prop:four-strip-finite-axis-reduction} is the continuous
-version of the reduction used by the interval program
-\texttt{certify-four-strip}: fixed branch choices and side vertices leave only
-the four square-axis angles.  The remaining analytic task for
-Remark~\ref{rem:transition-upper-bound-target} is to prove the corresponding
-finite scalar inequality with \(H=Z_4(w)\) throughout the lower transition
-range \((\sqrt2-1)/2<w<1/2\).
+reduction behind the lower-transition upper bound.  Once the branch choices and
+side vertices are fixed, only the four square-axis angles remain.  The rest of
+the chapter proves the corresponding finite scalar inequalities with
+\(H=Z_4(w)\) throughout the range
+\((\sqrt2-1)/2<w<1/2\).
 \end{remark}
 
 \begin{proposition}[Sharp finite-axis equality families]
@@ -421,7 +400,7 @@ then
 \]
 Thus the two scalar branches appearing in \(Z_4(w)\) are not artifacts of the
 construction: they are exactly the equality families of the finite-axis upper
-target.
+bound.
 \end{proposition}
 
 \begin{proof}
@@ -3079,7 +3058,7 @@ by interchanging the two square axes.
 
 \begin{remark}
 Lemma~\ref{lem:principal-gamma-greater-beta-width-monotonicity} proves the first
-part of the expected one-dimensional picture: for each fixed \(q\), the induced
+part of the one-dimensional picture: for each fixed \(q\), the induced
 width
 \[
   \frac{N_-(t,q)}{\sqrt{1+t^2}}
@@ -3088,13 +3067,13 @@ strictly decreases in \(t\), so there is at most one crossing of the transition
 line \(w=(\sqrt2-1)/2\).  The sign assertion used in
 Proposition~\ref{prop:principal-gamma-greater-beta-transition-sign-criterion}
 is proved in Lemma~\ref{lem:principal-gamma-greater-beta-transition-sign-assertion}.
-Its proof gives the stronger envelope statement suggested by diagnostics:
-points with induced width above
+Its proof gives the stronger envelope statement that points with induced width
+above
 \((\sqrt2-1)/2\) satisfy
 \[
   F_-(t,q)\leq F_-(0,q)<0 .
 \]
-The final strict inequality here is now
+The final strict inequality is
 Lemma~\ref{lem:principal-gamma-greater-beta-initial-sign}.  By
 Lemma~\ref{lem:principal-gamma-greater-beta-envelope-cubic}, the remaining
 upper-envelope assertion is the concrete cubic inequality
@@ -3104,8 +3083,8 @@ upper-envelope assertion is the concrete cubic inequality
 on the interval before that unique crossing.  The equivalent coefficient form
 in Lemma~\ref{lem:principal-gamma-greater-beta-envelope-cubic-simplified}
 separates the negative linear part from the two higher-order terms.
-Diagnostics suggest the sharper contrapositive route: prove that \(P_-(t,q)>0\)
-already forces
+
+The proof uses the contrapositive route: \(P_-(t,q)>0\) already forces
 \[
   \frac{N_-(t,q)}{\sqrt{1+t^2}}
   \leq
@@ -3115,12 +3094,11 @@ already forces
 The displayed constant is the \(q\to0\) limit at the first positive root
 \(t=\sqrt5-1\) of the cubic, and the final strict comparison is
 Lemma~\ref{lem:principal-gamma-greater-beta-limiting-root-width}.
-After the transition numerator bound
-Lemma~\ref{lem:principal-gamma-greater-beta-transition-t-bound}, it would even
-suffice to prove this kind of width bound only under the additional restriction
-\(t\leq6/5\).
+The transition numerator bound
+Lemma~\ref{lem:principal-gamma-greater-beta-transition-t-bound} restricts the
+needed range to \(t\leq6/5\).
 Lemma~\ref{lem:principal-gamma-greater-beta-tangent-coordinate-target} rewrites
-that proof-relevant slab in the coordinates \(x=\tan q\), replacing the
+that slab in the coordinates \(x=\tan q\), replacing the
 trigonometric functions by the single radical \(d^{3/2}=(1+x^2)^{3/2}\).
 Lemma~\ref{lem:principal-gamma-greater-beta-tangent-negativity} proves the
 useful sign fact \(M<0\) throughout the \(K>0\) part of that slab, and
@@ -3356,23 +3334,9 @@ claim.
 \end{proof}
 
 \begin{remark}
-The diagnostic mode
-\[
-  \texttt{analyze\_four\_strip\_axis\_cases.py --same-surface-eliminated-roots}
-\]
-uses Lemma~\ref{lem:principal-same-surface-stationarity} by solving the second
-stationarity equation for \(w\) and substituting into the first, as in
-Lemma~\ref{lem:principal-same-surface-eliminated-equations}.  Its current scans
-find off-diagonal smooth stationary points only at widths well below the
-transition interval
-\[
-  \frac{\sqrt2-1}{2}<w<\frac1{\sqrt2}.
-\]
-This is diagnostic evidence, not a proof: the remaining analytic task for the
-sharp same-candidate surface is to prove that every off-diagonal smooth
-stationary point either has \(w\leq(\sqrt2-1)/2\) or has value at least
-\(Z_4(w)\).  The diagonal cusp is exactly the alternating scalar branch already
-present in \(Z_4\).
+The critical-point criterion concerns only off-diagonal smooth points.  The
+diagonal cusp is not a missing case: it is exactly the alternating scalar branch
+already present in \(Z_4\).
 \end{remark}
 
 \begin{proposition}[Common-angle finite-axis formula]
@@ -3398,7 +3362,7 @@ Then the finite-axis lower bound is
   +
   \frac{3-k+w\beta s}{c}.
 \]
-Consequently the equal-orientation part of the transition upper target reduces
+Consequently the equal-orientation part of the transition upper bound reduces
 to the finite list of triples \((k,\alpha,\beta)\) arising from the eight
 choices of \(I\) and the sixteen side vertices.
 \end{proposition}
@@ -3798,9 +3762,9 @@ subfaces already covered above.  Hence the displayed diagonal-branch lower
 bound holds on every endpoint face.
 \end{proof}
 
-\begin{proposition}[Reduced finite-axis transition target]
+\begin{proposition}[Reduced finite-axis transition reduction]
 \label{prop:reduced-finite-axis-transition-target}
-To prove the transition upper-bound target of
+For the lower-transition upper bound described in
 Remark~\ref{rem:transition-upper-bound-target}, it is enough to prove the
 finite-axis inequality
 \[
@@ -3818,7 +3782,7 @@ constant.
 
 \begin{proof}
 Proposition~\ref{prop:four-strip-finite-axis-reduction} reduces the transition
-upper-bound target to the finite-axis inequality for all branch, side-vertex,
+upper bound to the finite-axis inequality for all branch, side-vertex,
 and angle choices.  If all four angles are equal and lie in the open interval,
 Proposition~\ref{prop:four-strip-common-angle-lower-bound} gives the
 inequality.  If all four angles are endpoints, then
@@ -3826,16 +3790,16 @@ Proposition~\ref{prop:four-strip-axis-endpoint-lower-bound} gives it.  If the
 side vertex is constant, Proposition~\ref{prop:four-strip-constant-side-lower-bound}
 gives it.  The remaining choices are exactly those with at least two distinct
 angles, at least one interior angle, and a nonconstant side vertex, which is the
-stated reduced target.
+stated residual case.
 \end{proof}
 
-\begin{proposition}[Lower reduced finite-axis transition target]
+\begin{proposition}[Lower finite-axis transition reduction]
 \label{prop:lower-reduced-finite-axis-transition-target}
 For widths
 \[
   \frac{\sqrt2-1}{2}<w<\frac12,
 \]
-to prove the transition upper-bound target of
+for the lower-transition upper bound described in
 Remark~\ref{rem:transition-upper-bound-target}, it is enough to prove the
 finite-axis inequality
 \[
@@ -3855,13 +3819,13 @@ remaining mixed endpoint face.  The residual data are exactly those stated in
 the proposition.
 \end{proof}
 
-\begin{proposition}[Lower reduced target after correct-axis branches]
+\begin{proposition}[Lower residual reduction after correct-axis branches]
 \label{prop:lower-reduced-target-after-correct-axis}
 For widths
 \[
   \frac{\sqrt2-1}{2}<w<\frac12,
 \]
-to prove the transition upper-bound target of
+for the lower-transition upper bound described in
 Remark~\ref{rem:transition-upper-bound-target}, it is enough to prove the
 finite-axis inequality
 \[
@@ -3919,10 +3883,7 @@ same after replacing \(\theta\) by \(\pi/2-\theta\).
 
 It remains to check the mixed cases \(k=1,2\).  Enumerating the triples
 \((k,\alpha,\beta)\) arising from the eight branch-axis choices and the
-sixteen side vertices gives the finite list displayed by the diagnostic command
-\[
-  \texttt{scripts/analyze\_four\_strip\_axis\_cases.py --common-angle-forms}.
-\]
+sixteen side vertices gives a finite list of common-angle expressions.
 The only two mixed triples whose common-angle expression can fall below the
 diagonal branch for some \(w\leq1/2\) are
 \[
@@ -4037,13 +3998,13 @@ Thus the finite-axis inequality holds in all cases, and the claimed
 four-center exclusion follows.
 \end{proof}
 
-\begin{proposition}[Wide reduced finite-axis transition target]
+\begin{proposition}[Wide finite-axis transition reduction]
 \label{prop:wide-reduced-finite-axis-transition-target}
 For widths
 \[
   \frac12\leq w<\frac1{\sqrt2},
 \]
-to prove the transition upper-bound target of
+for the lower-transition upper bound described in
 Remark~\ref{rem:transition-upper-bound-target}, it is enough to prove the
 finite-axis inequality
 \[
