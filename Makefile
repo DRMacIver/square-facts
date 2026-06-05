@@ -294,7 +294,7 @@ lean:
 	fi
 
 check: lean pdf rust
-	@if rg -n "sorry|admit|axiom" SquareFacts; then \
+	@if rg -n "sorry|admit|axiom" SquareFacts CenterAreaLemma CenterAreaLemma.lean; then \
 		echo "Lean placeholder scan found matches."; \
 		exit 1; \
 	else \

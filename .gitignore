@@ -5,3 +5,4 @@ __pycache__/
 *.py[cod]
 /target/
 /tools/packing_search/target/
+/center-area-lemma/
