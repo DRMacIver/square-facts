@@ -643,6 +643,30 @@ would give \(\Nmax(t,y)\geq k\) for some \(t\in(a-\eta,a)\), contradicting the
 displayed inequality.
 \end{proof}
 
+\begin{proposition}[Lower envelopes cannot cross a jump shelf]
+\label{prop:lower-envelope-jump-obstruction}
+Fix \(k\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).  Put
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Let \(E\) be a set of widths with \(a\) as a left accumulation point, and let
+\(F\colon E\to[0,\infty)\) satisfy
+\[
+  \Nmax(x,F(x))\geq k\qquad(x\in E,\ x<a).
+\]
+Then
+\[
+  c\leq \liminf_{\substack{x\uparrow a\\x\in E}} F(x).
+\]
+In particular, if \(F\) has a left limit \(F(a-)\), then \(c\leq F(a-)\).
+\end{proposition}
+
+\begin{proof}
+If the displayed inequality failed, there would be some \(x\in E\) with
+\(x<a\) and \(F(x)<c\).  This contradicts the lower-left exclusion in
+Proposition~\ref{prop:symmetric-shelf-at-jump}.
+\end{proof}
+
 \begin{corollary}[Jump shelves avoid exact-strip ranges]
 \label{cor:no-jump-with-exact-strip-threshold-height}
 Let \(k\geq2\), let
@@ -760,9 +784,9 @@ one has
 \end{corollary}
 
 \begin{proof}
-Use the lower-left exclusion in
-Proposition~\ref{prop:symmetric-shelf-at-jump}: no rectangle
-\(R_{x,y}\) with \(0\leq x<a\) and \(0\leq y<c\) can contain \(k\) centers.
+These are all direct uses of
+Proposition~\ref{prop:lower-envelope-jump-obstruction}.  We spell out the
+three envelopes.
 
 For the first assertion, put
 \[
