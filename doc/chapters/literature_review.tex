@@ -87,6 +87,35 @@ translated packing in their interiors.  The resulting square has side \(t+1\)
 and contains \(n+2\floor t+1\) unit squares.
 \end{proof}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.82, every node/.style={font=\scriptsize}]
+  \def\T{4.2}
+  \fill[black!3] (0,0) rectangle (\T,\T);
+  \fill[cyan!8] (1,1) rectangle (\T,\T);
+  \draw[black!65, thick] (0,0) rectangle (\T,\T);
+  \draw[black!55, dashed] (1,1) rectangle (\T,\T);
+  \foreach \y in {0,1,2,3} {
+    \fill[blue!12] (0,\y) rectangle (1,{\y+1});
+    \draw[blue!65!black] (0,\y) rectangle (1,{\y+1});
+  }
+  \foreach \x in {1,2,3} {
+    \fill[blue!12] (\x,0) rectangle ({\x+1},1);
+    \draw[blue!65!black] (\x,0) rectangle ({\x+1},1);
+  }
+  \node at (2.6,2.65) {old \(t\times t\) packing};
+  \node[anchor=north] at (2.1,-0.12) {new bottom row};
+  \node[rotate=90, anchor=south] at (-0.12,2) {new side column};
+  \draw[<->] (0,\T+0.22) -- (\T,\T+0.22)
+    node[midway, above] {\(t+1\)};
+\end{tikzpicture}
+\caption{The L-extension construction.  Translate the old \(t\times t\)
+packing into the upper-right corner and fill the remaining unit-width L with
+\(\floor t+1\) squares in the side column and \(\floor t\) more in the bottom
+row.}
+\label{fig:l-extension}
+\end{figure}
+
 \section{Unavoidable Sets}
 
 Friedman, Kearney--Shiu, and Stromquist all use the same core lower-bound
@@ -336,28 +365,21 @@ the matching upper bound \(s(m^2)\leq m\), so all three values are equal to
 
 \section{Numerical constructions from Gensane--Ryckelynck}
 
-Gensane and Ryckelynck give the most directly relevant numerical viewpoint
-for dense contained-square constructions.  They work in the bounding square
-\([-L,L]^2\).  A small square is represented by its center, orientation, and
-half-diagonal \(c\), so its side length is \(c\sqrt2\).  If a configuration
-\(C\) of \(n\) centers can be inflated to half-diagonal \(\omega(C)\) before
-the first square--square or square--boundary contact, then maximizing
-\(\omega(C)\) is equivalent to minimizing the enclosing square:
+Gensane and Ryckelynck give directly usable contained-square constructions.
+They work in the bounding square \([-L,L]^2\).  A small square is represented
+by its center, orientation, and half-diagonal \(c\), so its side length is
+\(c\sqrt2\).  If a configuration \(C\) of \(n\) centers inflates to
+half-diagonal \(\omega(C)\), then minimizing the enclosing square is the same
+as maximizing \(\omega(C)\):
 \[
   \omega(C)=\frac{\sqrt2\,L}{s(n)}
 \]
 at a global optimum.  For \(L=1\), this is the rescaling statement that packing
 unit squares in side \(s(n)\) is equivalent to packing squares of side
-\(2/s(n)\) in \([-1,1]^2\).
-
-The paper also records contact graphs for its configurations.  The graph is not
-a complete invariant of a packing, but it is useful evidence about rigidity:
-isolated squares and disconnected contact graphs signal remaining degrees of
-freedom, while highly constrained graphs point to locally jammed candidates.
-For this book, the role of these numerical constructions is narrower.  A
-reported configuration becomes an atlas lower-bound source only after an
-independent interval certificate proves containment and pairwise
-interior-disjointness.
+\(2/s(n)\) in \([-1,1]^2\).  This book uses the resulting configurations only
+through their geometric consequence: after the listed coordinates are checked
+for containment and pairwise interior-disjointness, they give lower bounds for
+\(\Smax\).
 
 The paper reports several numerical improvements or confirmations:
 \[
@@ -375,15 +397,6 @@ The \(n=37\) entry is historically useful but is not the best bound recorded
 in the later Friedman survey, which lists a smaller Cantrell packing.  The
 \(n=29\) construction is more relevant here: Friedman's later table still
 records the Gensane--Ryckelynck packing as the best known source there.
-
-For \(n=11\), the authors describe an algebraic model for the five central
-tilted squares.  The cosine of the common tilt angle is a root of an
-irreducible degree-eight polynomial over \(\mathbb{Q}(\sqrt2)\), obtained by
-eliminating the coordinates and contact equations.  For \(n=17\), a similar
-contact model gives a four-equation polynomial system in the sines and cosines
-of two distinct tilted angles.  For \(n=29\) and \(n=37\), they explicitly say
-the contact models are too complex for the same exact treatment and rely on
-sufficient numerical verification.
 
 \section{Implications for the Atlas}
 
