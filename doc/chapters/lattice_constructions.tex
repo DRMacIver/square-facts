@@ -3,6 +3,39 @@
 
 \section{A basic lattice lemma}
 
+For orthonormal vectors \(u,v\in\R^2\), let
+\[
+  Q(c;u,v)=\left\{c+s u+t v:
+    -\frac12\leq s\leq \frac12,\ -\frac12\leq t\leq \frac12\right\}
+\]
+be the closed unit square centered at \(c\) with side directions \(u\) and
+\(v\).
+
+\begin{lemma}[Unit-square lattice]\label{lem:lattice-disjoint}
+Let \(u,v\in\R^2\) be orthonormal vectors, and let
+\[
+  \Lambda=\Z u+\Z v.
+\]
+If \(C\) is any subset of a translate \(t+\Lambda\), then the family of unit
+squares
+\[
+  \{Q(c;u,v):c\in C\}
+\]
+has pairwise disjoint interiors.
+\end{lemma}
+
+\begin{proof}
+Use the orthonormal coordinate system whose coordinate axes are \(u\) and
+\(v\).  In these coordinates, the translate \(t+\Lambda\) becomes a translate
+of the integer lattice \(\Z^2\), and the squares \(Q(c;u,v)\) become
+axis-parallel unit squares centered at points of that translated integer
+lattice.  Two distinct such centers differ by a nonzero vector
+\((m,n)\in\Z^2\).  If the two corresponding open unit squares had nonempty
+intersection, then one would need simultaneously \(|m|<1\) and \(|n|<1\),
+which is impossible unless \((m,n)=(0,0)\).  Hence distinct squares have
+disjoint interiors.
+\end{proof}
+
 The elementary axis-parallel construction places centers at the integer grid
 points in \(\rect{a}{b}\), giving
 \[
@@ -37,7 +70,7 @@ touch side-to-side and have disjoint interiors.  Hence
       \draw[blue!50!black] ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
     }
   }
-  \node at ({\a/2},-0.48) {integer grid centers};
+  \node at ({\a/2},-0.78) {integer grid centers};
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}{0.46\textwidth}
@@ -55,7 +88,7 @@ touch side-to-side and have disjoint interiors.  Hence
       ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
     \fill[blue!70!black] (\x,\y) circle (1.5pt);
   }
-  \node at ({\a/2},-0.48) {unit steps along a diagonal};
+  \node at ({\a/2},-0.78) {unit steps along a diagonal};
 \end{tikzpicture}
 \end{minipage}
 \caption{The two baseline constructions.  Left: axis-parallel unit squares
@@ -289,41 +322,8 @@ force
 contrary to the hypothesis.  Hence \(\Nmax(w,h)\leq n\).
 \end{proof}
 
-This chapter records systematic rotated-lattice improvements of these lower
-bounds.
-
-For orthonormal vectors \(u,v\in\R^2\), let
-\[
-  Q(c;u,v)=\left\{c+s u+t v:
-    -\frac12\leq s\leq \frac12,\ -\frac12\leq t\leq \frac12\right\}
-\]
-be the closed unit square centered at \(c\) with side directions \(u\) and
-\(v\).
-
-\begin{lemma}[Unit-square lattice]\label{lem:lattice-disjoint}
-Let \(u,v\in\R^2\) be orthonormal vectors, and let
-\[
-  \Lambda=\Z u+\Z v.
-\]
-If \(C\) is any subset of a translate \(t+\Lambda\), then the family of unit
-squares
-\[
-  \{Q(c;u,v):c\in C\}
-\]
-has pairwise disjoint interiors.
-\end{lemma}
-
-\begin{proof}
-Use the orthonormal coordinate system whose coordinate axes are \(u\) and
-\(v\).  In these coordinates, the translate \(t+\Lambda\) becomes a translate
-of the integer lattice \(\Z^2\), and the squares \(Q(c;u,v)\) become
-axis-parallel unit squares centered at points of that translated integer
-lattice.  Two distinct such centers differ by a nonzero vector
-\((m,n)\in\Z^2\).  If the two corresponding open unit squares had nonempty
-intersection, then one would need simultaneously \(|m|<1\) and \(|n|<1\),
-which is impossible unless \((m,n)=(0,0)\).  Hence distinct squares have
-disjoint interiors.
-\end{proof}
+The rest of this chapter records systematic rotated-lattice improvements of
+these lower bounds.
 
 \section{The integer-vector construction}
 
