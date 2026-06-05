@@ -124,7 +124,8 @@ lower-left shelf scan separately from the contact-graph search.  Its default
 sampled run applies the exact-strip, center-bound, rotated-lattice,
 diagonal-chain, alternating-chain, odd two-column, tiled corner-center, and
 rectangular sheared-grid obstructions, together with the diagonal shelf
-position, to possible `(a,c)` shelf corners.  The
+position and the catalogued finite layered-row construction points, to possible
+`(a,c)` shelf corners.  The
 survivors should be read as a to-do list for sharper lower envelopes or local
 squeezing, not as candidate discontinuities.
 LP obstruction alone is deliberately not treated as a candidate jump: horizontal

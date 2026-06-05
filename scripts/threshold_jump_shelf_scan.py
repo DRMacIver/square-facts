@@ -13,6 +13,7 @@ obstructions proved in the book:
 * integer-grid and rotated-lattice lower-left capacity;
 * diagonal-chain, alternating-chain, odd two-column, tiled corner-center, and
   rectangular sheared-grid construction envelopes.
+* catalogued finite layered-row construction points.
 
 The script is deliberately not an atlas source step.  It does not import
 witnesses, update CSVs, certify bounds, or participate in atlas closure.
@@ -38,6 +39,45 @@ WIDE_STRIP_START = 1.0 / math.sqrt(2.0)
 class ShelfPoint:
     a: float
     c: float
+
+
+@dataclass(frozen=True)
+class ConstructionPoint:
+    width: float
+    height: float
+    count: int
+    source: str
+
+
+def explicit_construction_points() -> list[ConstructionPoint]:
+    """Catalogued finite lower-bound points from lattice_constructions.tex."""
+
+    root2 = math.sqrt(2.0)
+    root5 = math.sqrt(5.0)
+    points = [
+        ConstructionPoint(4.0 / root5, root5, 7, "seven-square-layered-rows"),
+        ConstructionPoint(5.0 / (2.0 * root2), 5.0 / (2.0 * root2), 6, "small-45-layered-square"),
+        ConstructionPoint(7.0 / (2.0 * root2), 7.0 / (2.0 * root2), 10, "small-45-layered-square"),
+        ConstructionPoint(11.0 / (2.0 * root2), 11.0 / (2.0 * root2), 21, "small-45-layered-square"),
+        ConstructionPoint(13.0 / (2.0 * root2), 13.0 / (2.0 * root2), 28, "small-45-layered-square"),
+        ConstructionPoint(6.0 / math.sqrt(10.0), 20.0 / (3.0 * math.sqrt(10.0)), 7, "rational-offset-layered-rows"),
+        ConstructionPoint(10.0 / math.sqrt(29.0), 58.0 / (5.0 * math.sqrt(29.0)), 7, "rational-offset-layered-rows"),
+        ConstructionPoint(6.0 / math.sqrt(13.0), 26.0 / (3.0 * math.sqrt(13.0)), 7, "rational-offset-layered-rows"),
+        ConstructionPoint(10.0 / math.sqrt(34.0), 68.0 / (5.0 * math.sqrt(34.0)), 7, "rational-offset-layered-rows"),
+        ConstructionPoint(10.0 / math.sqrt(26.0), 57.0 / (5.0 * math.sqrt(26.0)), 8, "rational-offset-layered-rows"),
+        ConstructionPoint(8.0 / math.sqrt(17.0), 19.0 / (2.0 * math.sqrt(17.0)), 8, "rational-offset-layered-rows"),
+        ConstructionPoint(6.0 / math.sqrt(10.0), math.sqrt(10.0), 10, "rational-offset-layered-rows"),
+        ConstructionPoint(10.0 / math.sqrt(29.0), 87.0 / (5.0 * math.sqrt(29.0)), 10, "rational-offset-layered-rows"),
+        ConstructionPoint(4.0 / root5, 15.0 / (2.0 * root5), 10, "rational-offset-layered-rows"),
+        ConstructionPoint(10.0 / math.sqrt(34.0), 102.0 / (5.0 * math.sqrt(34.0)), 10, "rational-offset-layered-rows"),
+        ConstructionPoint(6.0 / math.sqrt(13.0), math.sqrt(13.0), 10, "rational-offset-layered-rows"),
+        ConstructionPoint(10.0 / math.sqrt(41.0), 123.0 / (5.0 * math.sqrt(41.0)), 10, "rational-offset-layered-rows"),
+        ConstructionPoint(8.0 / 5.0, 15.0 / 4.0, 10, "rational-offset-layered-rows"),
+        ConstructionPoint(6.0 / root5, 13.0 / (2.0 * root5), 12, "rational-offset-layered-rows"),
+        ConstructionPoint(15.0 / math.sqrt(29.0), 77.0 / (5.0 * math.sqrt(29.0)), 12, "rational-offset-layered-rows"),
+        ConstructionPoint(79.0 / (16.0 * root2), 41.0 / (8.0 * root2), 17, "rational-offset-layered-rows"),
+    ]
+    return points
 
 
 def represented_square_sums(max_d: int) -> list[int]:
@@ -168,10 +208,28 @@ def violates_sheared_grid(a: float, c: float, k: int, tolerance: float) -> bool:
     return False
 
 
+def violates_explicit_construction_point(
+    a: float,
+    c: float,
+    k: int,
+    construction_points: Iterable[ConstructionPoint],
+    tolerance: float,
+) -> bool:
+    for point in construction_points:
+        if point.count < k:
+            continue
+        if point.width < a - tolerance and point.height < c - tolerance:
+            return True
+        if point.height < a - tolerance and point.width < c - tolerance:
+            return True
+    return False
+
+
 def rejection_reason(
     point: ShelfPoint,
     k: int,
     square_sums: list[int],
+    construction_points: list[ConstructionPoint],
     tolerance: float,
 ) -> str:
     a = point.a
@@ -206,6 +264,8 @@ def rejection_reason(
         return "tiled-corner-center-envelope"
     if violates_sheared_grid(a, c, k, tolerance):
         return "rectangular-sheared-grid-envelope"
+    if violates_explicit_construction_point(a, c, k, construction_points, tolerance):
+        return "explicit-construction-point"
 
     return "survives"
 
@@ -304,6 +364,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     square_sums = represented_square_sums(args.rotated_d_max)
+    construction_points = explicit_construction_points()
     rng = random.Random(args.seed)
 
     for k in range(args.k_min, args.k_max + 1):
@@ -315,7 +376,9 @@ def main() -> None:
             points = deterministic_points(k, args.samples, args.max_side)
 
         for point in points:
-            reason = rejection_reason(point, k, square_sums, args.tolerance)
+            reason = rejection_reason(
+                point, k, square_sums, construction_points, args.tolerance
+            )
             reasons[reason] += 1
             if reason == "survives":
                 survivors.append(point)
