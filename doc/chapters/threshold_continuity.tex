@@ -757,6 +757,76 @@ If the right-hand side were at least \(k\), this would contradict the
 lower-left exclusion in Proposition~\ref{prop:symmetric-shelf-at-jump}.
 \end{proof}
 
+\begin{corollary}[Rotated-lattice capacity needed for a jump]
+\label{cor:left-limit-rotated-lattice-capacity-needed-for-jump}
+Let \(k\geq1\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
+Put
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Then, for every nonzero integer vector \(w=(p,q)\), with
+\[
+  D=p^2+q^2,
+\]
+one has
+\[
+  \left\lceil a\sqrt D\right\rceil
+  \left\lceil c\sqrt D\right\rceil
+  \leq D(k-1).
+\]
+Equivalently,
+\[
+  \left\lceil
+  \frac{
+    \left\lceil a\sqrt D\right\rceil
+    \left\lceil c\sqrt D\right\rceil
+  }{D}
+  \right\rceil<k .
+\]
+\end{corollary}
+
+\begin{proof}
+Fix \(w\) and \(D\).  Choose \(x<a\) and \(y<c\), both close enough to \(a\)
+and \(c\), so that
+\[
+  \floor{x\sqrt D}+1=\left\lceil a\sqrt D\right\rceil,
+  \qquad
+  \floor{y\sqrt D}+1=\left\lceil c\sqrt D\right\rceil .
+\]
+The rotated lattice lower bound, Theorem~\ref{thm:lattice-lower-bound}, gives
+\[
+  \Nmax(x,y)\geq
+  \left\lceil
+  \frac{
+    \left\lceil a\sqrt D\right\rceil
+    \left\lceil c\sqrt D\right\rceil
+  }{D}
+  \right\rceil .
+\]
+The lower-left exclusion in Proposition~\ref{prop:symmetric-shelf-at-jump}
+therefore forces the displayed lower bound to be \(<k\).  Since it is an
+integer, this is equivalent to the product inequality above.  The case
+\(D=1\) recovers
+Corollary~\ref{cor:left-limit-grid-capacity-needed-for-jump}.
+\end{proof}
+
+\begin{remark}[Exact sampled-lattice version]
+The same argument can use the exact coset count from
+Proposition~\ref{prop:exact-coset-count-lower-bound}.  With
+\[
+  m=\left\lceil a\sqrt D\right\rceil-1,
+  \qquad
+  n=\left\lceil c\sqrt D\right\rceil-1,
+\]
+the largest coset of \(L_w\) in
+\[
+  \{0,\ldots,m\}\times\{0,\ldots,n\}
+\]
+must contain at most \(k-1\) points.  Thus the preceding average coset
+inequality is only the simplest scalar shadow of a stronger finite counting
+obstruction.
+\end{remark}
+
 \begin{corollary}[Construction envelopes for jump shelves]
 \label{cor:construction-envelopes-for-jump-shelves}
 Let \(k\geq2\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
@@ -2194,8 +2264,15 @@ if \(b=\mathcal T_k(a)\) and
 \(c=\lim_{x\uparrow a}\mathcal T_k(x)>b\), then
 \(\mathcal T_k(y)=a\) throughout the whole interval \(b\leq y<c\).
 The open lower-left box below \((a,c)\) must be \(k\)-free; in particular,
-Corollary~\ref{cor:left-limit-grid-capacity-needed-for-jump} gives the scalar
-condition
+Corollary~\ref{cor:left-limit-rotated-lattice-capacity-needed-for-jump} gives
+the rotated-lattice scalar conditions
+\[
+  \left\lceil a\sqrt D\right\rceil
+  \left\lceil c\sqrt D\right\rceil
+  \leq D(k-1)
+\]
+for every \(D=p^2+q^2\) with \((p,q)\ne(0,0)\).  The case \(D=1\) is the
+integer-grid condition
 \[
   k>\lceil a\rceil\,\lceil c\rceil .
 \]

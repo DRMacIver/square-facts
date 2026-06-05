@@ -64,17 +64,19 @@ must contain a contact-graph component meeting both exposed sides.  Symmetry
 also forces a jump at `a` with `b = T_k(a)` and left limit `c > b` to create a
 flat shelf `T_k(y) = a` for every `b <= y < c`, while the open lower-left box
 `x < a, y < c` remains `k`-free.  In particular the shelf cannot cross the
-exact-strip ranges, the left-limit grid capacity must satisfy
-`k > ceil(a) ceil(c)`, and the whole shelf must stay under the diagonal-chain
-envelope `c <= sqrt((k - 1)^2 - a^2)`.  It must also stay below every
-construction envelope coming from the alternating-chain, odd two-column, and
-tiled corner-center families; more generally, any continuous lower-bound
-envelope for `k` centers immediately gives such a shelf obstruction.  That
-spanning component must fail the finite-order pathwise, linear rotating, and
-fixed-orientation infinitesimal squeezing tests.  If its contact graph is a
-forest, its horizontal-lock subgraph must contain a path from the left-exposed
-side to the right-exposed side, and every edge of that locked path must be
-incident to an axis-parallel square.  A jump point must also beat the
+exact-strip ranges, and every rotated-lattice capacity must satisfy
+`ceil(a sqrt(D)) ceil(c sqrt(D)) <= D(k - 1)` for `D = p^2 + q^2`; the
+integer-grid case is `k > ceil(a) ceil(c)`.  The whole shelf must stay under
+the diagonal-chain envelope `c <= sqrt((k - 1)^2 - a^2)`.  It must also stay
+below every construction envelope coming from the alternating-chain, odd
+two-column, and tiled corner-center families; more generally, any continuous
+lower-bound envelope for `k` centers immediately gives such a shelf
+obstruction.  That spanning component must fail the finite-order pathwise,
+linear rotating, and fixed-orientation infinitesimal squeezing tests.  If its
+contact graph is a forest, its horizontal-lock subgraph must contain a path
+from the left-exposed side to the right-exposed side, and every edge of that
+locked path must be incident to an axis-parallel square.  A jump point must
+also beat the
 integer-grid capacity of the floored rectangle:
 `k > (floor(a) + 1)(floor(T_k(a)) + 1)`, and the global center bound must
 exceed that floored-grid capacity by at least one.  Equivalently, writing
