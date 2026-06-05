@@ -53,12 +53,11 @@ See `TODO.md` for current follow-up tasks and verification commands.
   wide-strip obtuse-triple obstruction.
 - `SquareFacts/ElementaryObstructions/Scalar.lean` contains small reusable
   scalar endpoint lemmas split out of the elementary-obstruction development.
-  It currently packages the weighted northwest corner endpoint used to localize
-  the remaining center-area adjacent-contact branch.
-- `three_unit_squares_rectangle.tex` is a recovered standalone proof sketch for
-  the three-square thin-rectangle result.  It is now marked as a sketch rather
-  than as a proof: the formalisation audit has exposed the same unresolved
-  center-area compact-branch gaps recorded in the book chapter.
+  It currently packages weighted endpoint inequalities used by the elementary
+  obstruction work.
+- `three_unit_squares_rectangle.tex` is a standalone reduction from the quoted
+  center-area lemma to the three-square thin-rectangle result.  The proof of the
+  center-area lemma itself is pending and is not included there.
 - `SquareFacts/LatticeConstructions.lean` contains checked lower-bound
   constructions from the lattice-construction chapter, starting with the
   diagonal chain, side-midpoint three-center seed, alternating 45-degree chain,
@@ -313,9 +312,13 @@ and interval-checking the orientation variables.  The current direct atlas
 source records certified rows from `0.24 x 2.99` through `0.52 x 2.67` as
 `four_strip_interval:*` bounds.  The binary also has an experimental `--count`
 option for larger ordered chains, but those larger-count checks are not yet an
-atlas source.  Use `--progress-every` for long larger-count runs, and use
-`--only-vertex` plus `--only-branches` to isolate a hard case reported in the
-JSON summary.
+atlas source.  Use `--progress-every` for long larger-count runs.  Use
+`--start-case` and `--case-limit` to resume or shard the global case order
+without repeating the already-certified prefix, and use `--only-vertex` plus
+`--only-branches` to isolate a hard case reported in the JSON summary.  The
+diagnostic `scripts/analyze_four_strip_axis_cases.py --branch-crossover` prints
+the scalar diagonal/alternating crossover used to split the remaining
+continuous-region proof work; it does not read or update atlas inputs.
 
 ```bash
 cargo build --release --bin certify-four-strip
@@ -423,81 +426,8 @@ SquareFacts.ElementaryObstructions.CenterAreaCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaLemma_of_compactBranch
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centerAreaLemma
 SquareFacts.ElementaryObstructions.AxisAlignedCentralCompactBranch
-SquareFacts.ElementaryObstructions.UpperRightCentralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.UpperRightCentralCrossingRemainingBranch
-SquareFacts.ElementaryObstructions.UpperRightCentralCrossingRightAboveSideBranch
-SquareFacts.ElementaryObstructions.UpperRightCentralCrossingRightSideHighBranch
-SquareFacts.ElementaryObstructions.UpperRightCentralCrossingAboveSideBranch
-SquareFacts.ElementaryObstructions.UpperRightDoubleCentralCrossingBranch
-SquareFacts.ElementaryObstructions.UpperRightDoubleCentralCrossingNonSouthwestBranch
-SquareFacts.ElementaryObstructions.UpperRightDoubleCentralCrossingNoLowRightBandBranch
-SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_disjoint_origin_right_of_abs_second_lt_half
-SquareFacts.ElementaryObstructions.upperRightCentralCrossing_center_constraints
-SquareFacts.ElementaryObstructions.upperRightCentralCrossing_unitSeparator_northeast
-SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_upperRightCentralCrossing
-SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_northeast_of_nonneg
-SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_originCentralCrossing_nonneg
-SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_northwest_of_nonpos_nonneg
-SquareFacts.ElementaryObstructions.exists_northwest_unitSeparator_of_originCentralCrossing_nonpos_nonneg
-SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_southeast_of_nonneg_nonpos
-SquareFacts.ElementaryObstructions.exists_southeast_unitSeparator_of_originCentralCrossing_nonneg_nonpos
-SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_southwest_of_nonpos_nonpos
-SquareFacts.ElementaryObstructions.exists_southwest_unitSeparator_of_originCentralCrossing_nonpos_nonpos
-SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_left
-SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_below
-SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_southwest_center
-SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_right_low_center
-SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_double_low_right_band
-SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_remaining
-SquareFacts.ElementaryObstructions.upperRightCentralCrossingRightAboveSideBranch_of_rightHigh_or_above
-SquareFacts.ElementaryObstructions.upperRightCentralCrossingRemainingBranch_of_rightAboveSide_or_doubleCrossing
-SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_doubleCrossing
-SquareFacts.ElementaryObstructions.upperRightDoubleCentralCrossingBranch_of_nonSouthwest
-SquareFacts.ElementaryObstructions.upperRightDoubleCentralCrossingNonSouthwestBranch_of_noLowRightBand
-SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing
-SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
-SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing
-SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_axisAlignedCentralCompactBranch
 SquareFacts.ElementaryObstructions.centerAreaLemma_of_axisAlignedCentralCompactBranch
-SquareFacts.ElementaryObstructions.rightCentralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.firstCentralCrossingCompactBranch_of_rightCentralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_firstCentralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightCentralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_centralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_axisAlignedCentralCompactBranch
-SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_iff_centralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.centerAreaLemma_of_centralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightCentralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightCentralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightCentralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_upperRightCentralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_upperRightCentralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.centerAreaLemma_of_upperRightCentralCrossingCompactBranch
-SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_upperRightCentralCrossingRemainingBranch
-SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_upperRightCentralCrossingRemainingBranch
-SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_upperRightCentralCrossingRemainingBranch
-SquareFacts.ElementaryObstructions.centerAreaLemma_of_upperRightCentralCrossingRemainingBranch
-SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightAboveSide_or_doubleCrossing
-SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightAboveSide_or_doubleCrossing
-SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightAboveSide_or_doubleCrossing
-SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightAboveSide_or_doubleCrossing
-SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing
-SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing
-SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing
-SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightAboveSide_or_nonSouthwestDoubleCrossing
-SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
-SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
-SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
-SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing
-SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing
-SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing
-SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing
-SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing
 SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned
 SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned
 SquareFacts.ElementaryObstructions.center_secondCoord_ge_one_of_openUnitSquare_above_of_axisAligned
@@ -1011,246 +941,6 @@ reuse.
    finite-cardinality wrapper is now checked as well.  Apart from these checked
    chord, offset-chord, four-square upper, and exact wide-strip upper pieces,
    the rational-offset unconditional/general height/full bounding-box span
-   calculation and the arbitrary-orientation compact branch of the quoted
-   center-area lemma remain TeX-only.  Lean now
-   reduces that compact branch to the normalized case with the chosen central
-   square axis-aligned at the origin and the two outside squares still allowed
-   arbitrary orientations, retaining the two origin-distance `< 2` hypotheses
-   from the actual compact branch rather than asking for a stronger normalized
-   statement.  It also checks that arbitrary disjoint rotated outside squares do
-   not automatically lie beyond one side-supporting line of the normalized
-   central square, so the remaining compact branch still needs a real
-   contact/sliding or direct rotated-contact estimate.  Lean now also proves
-   the converse to the sharp side-support bounds: lying beyond a side is
-   equivalent to the corresponding center coordinate being at least the
-   projected half-width `(|c| + |s|) / 2` past that supporting line.  Thus the
-   central-crossing alternative is formalized as a strict box condition on the
-   outside center relative to these four sharp support thresholds.  Lean now
-   also names the remaining normalized compact branch:
-   `CentralCrossingCompactBranch` is the case where at least one outside square
-   is central-crossing, and it proves that this branch is equivalent to the full
-   normalized central compact branch because the side-supported complement is
-   already checked.  Lean further unpacks central crossing as genuine projection
-   crossing of all four supporting lines, and combines it with disjointness from
-   the normalized central square to place the center in the strict support box
-   but outside the central open square; Lean packages the latter as the four
-   explicit coordinate cases `x >= 1 / 2`, `x <= -1 / 2`, `y >= 1 / 2`, or
-   `y <= -1 / 2`.  Lean then uses reflection, coordinate swap, and interchange
-   of the two outside squares to reduce this residual branch to
-   `UpperRightCentralCrossingCompactBranch`: the representative case where the
-   first outside square is central-crossing and its center satisfies
-   `x >= 1 / 2` and `0 <= y`.  In that representative Lean now also packages
-   the scalar center constraints `1 <= x^2 + y^2 < 2`, the strict support-box
-   inequalities, and the overhang bounds `2*x - 1 < |c| + |s|` and
-   `2*y - 1 < |c| + |s|`.  It also proves the first contact-direction fact for
-   this representative: any unit support-function separator between the
-   normalized central square and the crossing square points northeast.  This
-   separator-direction fact is now also checked in all four closed quadrants:
-   northeast for nonnegative coordinates, northwest for `x <= 0 <= y`,
-   southeast for `y <= 0 <= x`, and southwest for nonpositive coordinates.
-   Each non-first-quadrant form is obtained by reflecting the first-quadrant
-   theorem, so the formal proof does not add a new geometric assumption.
-   In the same upper-right representative, Lean now also discharges the
-   side-supported subcases where the second outside square lies beyond the left
-   or lower side of the normalized central square: the compact annulus for the
-   crossing center and non-obtuseness at the origin already force the
-   determinant-area bound.  The remaining upper-right work is therefore still
-   real, but it no longer includes those two side-supported positions for the
-   second square.  Lean now names this narrowed input as
-   `UpperRightCentralCrossingRemainingBranch` and proves that it suffices for
-   the old upper-right representative, hence for the full center-area lemma.
-   It further splits that narrowed input into two explicit residual targets:
-   `UpperRightCentralCrossingRightAboveSideBranch`, where the second square is
-   side-supported on the right or above, and
-   `UpperRightDoubleCentralCrossingBranch`, where both outside squares are
-   central-crossing.  Lean now also discharges the right-supported subcase in
-   which the upper-right crossing center still has `B.2 < 1 / 2`: an
-   inscribed-disk argument forces `1 <= B.1`, and the checked same-side-right
-   determinant estimate applies.  The side-supported residual is therefore
-   narrowed to `UpperRightCentralCrossingRightSideHighBranch`, where the
-   second square is right-supported and `1 / 2 <= B.2`, together with
-   `UpperRightCentralCrossingAboveSideBranch`.  In the double-crossing branch,
-   Lean also discharges the
-   southwest closed-quadrant placement of the second center: the two annular
-   center-distance lower bounds and non-obtuseness at the origin force the
-   determinant-area bound.  It then removes the double-crossing subcase where
-   the first crossing center is below height `1 / 2` and the second center is
-   in the right central horizontal band: the same inscribed-disk strengthening
-   forces both centers to have `x >= 1`, so the same-side-right determinant
-   estimate applies.  Thus the double-crossing input is further narrowed to
-   `UpperRightDoubleCentralCrossingNoLowRightBandBranch`.
-   Lean also records rational scalar counterexamples showing
-   that the corresponding right- and upper-side-supported placements cannot be
-   proved from center annulus, center separation, and non-obtuseness alone;
-   those cases must use more of the actual square disjointness or contact
-   geometry.
-   The recovered
-   `three_unit_squares_rectangle.tex` proof sketch follows this intended
-   minimal-counterexample and sliding-to-a-corner route, but its side-neighbour
-   classification and monotone-sliding determinant steps are not yet justified
-   by the formal proof.  The normalized
-   fully axis-aligned compact center-area branch is checked by classifying the
-   two outside squares into
-   supporting-side cases, and the full common-orientation center-area special
-   case is checked: the metric branch handles large center distances, while the
-   compact branch translates the central square to the origin and transports to
-   the axis-aligned branch in shared local coordinates.  For the center-area
-   lemma, the
-   adjacent-side coordinate gap currently used by the checked extremal branch
-   is only a sufficient endpoint of the intended sliding/replacement argument;
-   Lean now checks a concrete counterexample showing it is not a direct
-   consequence of arbitrary rotated adjacent-side disjointness.  In the compact
-   right/upper adjacent branch, Lean now also checks that determinant failure
-   alone forces the right-to-upper center displacement to point up and left,
-   using the origin-distance bounds rather than a local separating-axis
-   hypothesis.  It also now checks the full same-orientation adjacent-side
-   subcase in all four reflected positions: the right/upper representative
-   branch sign-normalizes an
-   arbitrary common displayed orientation and splits the common local-coordinate
-   separation into its four signed cases, while the other adjacent positions
-   are derived by coordinate reflections.  Some of those cases require the
-   absolute-determinant form because the signed determinant need not be
-   positive.  It now also checks the arbitrary-orientation right/upper subcase
-   where separation occurs along one of the right square's displayed axes and
-   the right square's displayed half-width is no larger than the upper square's
-   displayed vertical half-width, plus the coordinate-transposed companion
-   where separation occurs along one of the upper square's displayed axes under
-   the opposite half-width ordering.  All four signed local-coordinate branches
-   are strengthened further and packaged by chosen square: if the separation
-   reaches the chosen square's own support threshold, no half-width ordering is
-   needed.  It also checks that the natural relative-orientation projected
-   half-width threshold is sufficient for disjointness, and bridges that
-   threshold to these packages when the projected half-width dominates the chosen
-   square's central support half-width.  Coordinate reflections now give both
-   this relative-projection bridge and the half-width-ordered displayed-axis
-   packages for the left/upper, right/lower, and left/lower adjacent side
-   positions as well.  Lean also checks the generic
-   separating-line step: open rotated squares are convex, so mathlib's
-   Hahn-Banach separation theorem gives a strict separating continuous linear
-   functional for any two disjoint open rotated squares.  It also checks the
-   support-function consequence of such a separator: in the separator's
-   nonzero direction, the center displacement is at least the sum of the two
-   projected half-widths.  This is also packaged directly from disjointness by
-   expanding the abstract linear functional into nonzero scalar coordinate
-   coefficients, and then normalized to a unit direction.  In the compact
-   right/upper determinant-failure branch, the normalized separator is also
-   constrained: it cannot lie in the closed southeast quadrant.  Lean now also
-   checks that northeast- and southwest-pointing unit separators already force
-   the determinant bound, using the universal `>= 1` lower bound on the sum of
-   two projected unit-square half-widths.  Consequently, under determinant
-   failure in the sign-normalized right/upper adjacent branch, any supplied unit
-   separator must point northwest; this is also packaged directly from
-   disjointness as an existential northwest-separator theorem.  Lean also
-   isolates the corresponding northwest endpoint: if such a northwest unit
-   direction sees the up-left center displacement at least as far as it sees the
-   corner vector `(-1, 1)`, then the determinant is already at least `1`.  This
-   has now been sharpened to the exact quadratic threshold obtained from the
-   determinant sublevel hyperbola
-   `(H - X) * (K - Y) = H * K - 1`, again packaged at point level for the
-   right/upper branch.  The threshold statement has no separate nonnegativity
-   side condition: if the threshold expression is negative, determinant failure
-   is already contradictory; this negative-threshold branch is now packaged
-   separately as well.  Lean now also packages the point-level disjunctive
-   criterion: the northwest support calculation is exactly the disjunction
-   between this negative branch and the squared quadratic threshold.  This is
-   also specialized to the actual projected half-width sum of the two outside
-   squares, removing the abstract support parameter from the point-level
-   statement.  Lean now proves this actual-support disjunction for
-   arbitrary nonnegative displayed orientations and wires it into the
-   right/upper adjacent branch with a supplied northwest separator.  Combining
-   this with the disjointness-supplied northwest-separator theorem discharges
-   the compact right/upper adjacent subcase from mutual disjointness for
-   arbitrary outside orientations, including the corresponding triangle-area
-   lower-bound form.  Coordinate reflections give the same arbitrary-orientation
-   result for the other three adjacent side positions.  Consequently, Lean now
-   also proves the side-supported normalized compact branch for arbitrary
-   outside orientations whenever both outside squares are supplied with actual
-   supporting sides of the normalized central square: the proof combines the
-   checked same-side, opposite-side, and adjacent-side branches.
-   The finite-axis results use this to discharge the natural subcase where
-   either outside square's southeast-oriented displayed second normal supplies
-   the separator: in
-   that case the determinant is already at least `1`.  In the right/upper
-   representative, Lean also checks both signs of each outside square's displayed
-   first-normal threshold, by specializing the northeast and southwest
-   unit-separator theorems.  Coordinate-reflected adjacent positions are no
-   longer part of this particular finite-axis gap: Lean now proves the
-   corresponding first-normal and southeast-oriented second-normal triangle-area
-   forms for the left/upper, right/lower, and left/lower side choices, with the
-   reflected sign convention on the chosen displayed normal.  The remaining
-   finite-axis gap
-   is the remaining finite-axis/contact specialization needed to replace that
-   arbitrary separating direction by one of the checked
-   relative-projection, support-threshold, or half-width-ordered configurations.
-   The current scalar audit also identifies a better proof shape for the
-   northwest support calculation: after the four-sign split, representative
-   cases simplify to explicit ratio inequalities such as the
-   `beta * s <= alpha * c`, `alpha * p <= beta * q` case, where the threshold
-   expression becomes
-   `(alpha * (1 + p - q) + beta * (1 - c + s)) / 2` and the sign hypotheses
-   bound `alpha / beta` between the corresponding orientation ratios.  Lean now
-   checks all four absolute-value sign simplifications and the corresponding
-   ratio lower, upper, or interval bounds.  For the representative interval
-   case it also checks the concave-quadratic interpolation step that reduces an
-   intermediate ratio to endpoint threshold inequalities.  It also checks the
-   orientation cross-order consequences of the two interval sign cases and the
-   endpoint-coordinate orders forced by both cross-order directions.  For the
-   representative interval it checks both
-   same-orientation endpoint inequalities, the horizontal and vertical boundary
-   inequalities for the left ratio endpoint, the full left endpoint inequality
-   under that cross-order, the full right endpoint inequality under that
-   cross-order, and the nonzero-coordinate wrapper that turns the two endpoint
-   threshold inequalities into the full squared-threshold conclusion for this
-   sign case.  The same-orientation subcase and the whole representative sign
-   case, including the zero-coordinate orientation boundaries compatible with
-   that sign pattern, are now packaged all the way through that wrapper.  Lean
-   also proves both ratio endpoints for the opposite interval sign case under
-   the precise positivity hypotheses needed by the disjunctive threshold proof;
-   without those positivity hypotheses these endpoint inequalities are false,
-   but the false cases are already in the nonpositive-threshold branch.  Lean
-   now has the corresponding conditional concavity bridge and packages the
-   whole opposite interval, including the zero-coordinate boundary, through the
-   original absolute-value threshold disjunction.  For the double-negative
-   one-sided sign interval, Lean checks the decreasing-threshold ray from the
-   relevant lower endpoint to the zero of the threshold and packages the full
-   nonnegative-coordinate absolute-value disjunction.  For the double-positive
-   one-sided sign interval, Lean checks the increasing-threshold ray from the
-   zero of the threshold to the relevant upper endpoint and packages the full
-   nonnegative-coordinate absolute-value disjunction under the ambient
-   nonnegative-weight hypothesis `0 <= α` needed by the axis boundary cases.
-   The four absolute-value sign branches of the scalar support split are now
-   checked and connected to the adjacent-contact center-area argument through
-   the arbitrary-orientation side-supported branch.  Lean packages the remaining
-   compact center-area work as `CentralCrossingCompactBranch`: after the
-   side-supported theorem, this is equivalent to proving the normalized compact
-   branch, and it is the case where at least one outside square fails the four
-   sharp center-coordinate support inequalities.  The central-crossing outside
-   center is now also known to lie outside the central open square, packaged as
-   the four coordinate half-plane cases, so future arguments can branch on
-   which side of the central closed square contains the center.  The symmetry
-   reduction is now checked too: proving the upper-right-center representative
-   `UpperRightCentralCrossingCompactBranch` suffices for the full center-area
-   lemma, and Lean records the corresponding annular/support-box scalar
-   constraints and northeast central-square separator for that upper-right
-   center.  The separator statement is now generalized by reflection to all
-   four closed quadrants, giving the expected northeast, northwest, southeast,
-   or southwest sign pattern for the unit support separator.  The left- and
-   lower-side-supported placements of the second outside square in this
-   representative are also checked directly by determinant estimates, leaving
-   the formally named `UpperRightCentralCrossingRemainingBranch`: the
-   right/upper side-supported placements and the genuinely central-crossing
-   second-square cases.  Lean now records this as the disjunction of
-   `UpperRightCentralCrossingRightAboveSideBranch` and
-   `UpperRightDoubleCentralCrossingBranch`, and then removes the southwest
-   closed-quadrant second-center case from the latter, leaving
-   `UpperRightDoubleCentralCrossingNonSouthwestBranch`.  It then removes the
-   low-right-band second-center subcase from that double-crossing branch, leaving
-   `UpperRightDoubleCentralCrossingNoLowRightBandBranch`.  It also narrows the
-   right-supported part of the former: if the crossing center has `B.2 < 1/2`,
-   then disjointness from the central square and the inscribed disk inside the
-   crossing square force `1 <= B.1`, so the same-side-right estimate closes the
-   case.  The side-supported frontier is now the high-right branch
-   `UpperRightCentralCrossingRightSideHighBranch` and the above-side branch
-   `UpperRightCentralCrossingAboveSideBranch`.  Lean also checks that
-   a center-only scalar proof of those right/upper placements is false, via
-   explicit rational center configurations with area `< 1 / 2`.
+   calculation and the proof of the quoted center-area lemma remain pending.
+   Lean keeps the downstream obstruction theorems conditional on the named
+   center-area input and records only the stable reductions around that input.

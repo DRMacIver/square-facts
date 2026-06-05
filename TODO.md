@@ -22,166 +22,17 @@ Lean formalization has also started on the later TeX obstruction chapters.  In
 `doc/chapters/nmax_two_obstructions.tex`, the center-distance lemma is checked
 in squared-coordinate form, the rectangle diagonal distance estimate is checked
 without square roots, and the triangle-in-rectangle estimate is checked in
-explicit determinant-area form.  The metric branch of the restored
-center-area proof is also checked: a non-obtuse triangle with all side lengths
-at least `1` and one squared side length at least `2` has area at least
-`1 / 2`.  This has also been wrapped for actual pairwise-disjoint
-`openUnitSquare` hypotheses, so the remaining center-area gap is exactly the
-all-squared-side-lengths-`< 2` arbitrary-orientation square-contact branch; Lean
-now records this as the explicit `CenterAreaCompactBranch` and proves it
-equivalent to the full quoted center-area lemma using the checked metric branch.
-Lean also reduces this compact branch to the normalized branch where the chosen
-central square is axis-aligned at the origin and the two outside squares retain
-arbitrary orientations, while retaining the two origin-distance `< 2` bounds
-from the actual compact branch.  The normalized fully axis-aligned compact
-branch is now checked: disjointness from the central axis-aligned square
-classifies each outside square by supporting side, and the same-side,
-opposite-side, and adjacent-side theorems cover every pair of side choices.  The
-full common-orientation center-area special case is also checked: the metric branch
-handles large center distances, while the compact branch translates the central
-square to the origin and then uses shared local coordinates to transport the
-three common-orientation squares to the axis-aligned branch, preserving
-disjointness, squared distances, non-obtuseness, and center-triangle area.  The
-final axis-aligned extremal corner determinant calculation for that branch is
-checked in horizontal- and vertical-gap forms and is packaged as a
-`triangleArea >= 1/2` bound.  For
-arbitrarily rotated outside squares already known to lie beyond adjacent sides
-of a normalized central square, Lean checks that these coordinate bounds plus
-the corresponding explicit corner coordinate gap imply the same area bound.
-For actual axis-aligned outside squares, Lean also checks that their
-disjointness gives the right/upper coordinate gap.  Lean now checks a concrete
-counterexample showing that arbitrary rotated outside squares disjoint from the
-normalized central square need not lie beyond any one of the four
-side-supporting lines: a \(45\)-degree square centered at `(7/8, 7/8)` is
-disjoint from the central open square, has squared center distance `< 2`, and
-crosses the right and upper supporting lines while its center rules out the
-left and lower alternatives.  Lean also checks a
-concrete counterexample showing that this coordinate gap is not a direct
-consequence of rotated adjacent-side disjointness: a pair of \(45\)-degree
-outside squares with centers `(1/2 + sqrt 2 / 2, 1/4)` and
-`(1/4, 1/2 + sqrt 2 / 2)` is disjoint and lies beyond the right/upper
-supporting sides, but both coordinate gaps are `1/4 + sqrt 2 / 2 < 1`.  The
-recovered `three_unit_squares_rectangle.tex` proof sketch follows the intended
-minimal-counterexample and sliding-to-a-corner route, but it still contains
-exactly the steps Lean has not justified: the side-neighbour classification
-requires an additional contact or replacement argument, and the monotone
-sliding step still has to prove preservation of disjointness and non-increase
-of the determinant.  Do not count that recovered sketch as a proof of
-`lem:center-area` until those steps are either formalized or replaced by a
-cited theorem.  The opposite-side normalized branch is also checked: actual
-rotated outside squares
-beyond opposite horizontal or vertical supporting sides have squared center
-distance at least `4`, so they cannot occur in the all-distances-`< 2` branch.
-The same-supporting-side coordinate branch is also checked: if two outside
-centers are both beyond the same side, have mutual squared distance at least
-`1`, and the endpoint angles are non-obtuse, then the center-triangle area is
-at least `1 / 2`.  This is also packaged for actual rotated outside squares
-beyond any one of the four supporting sides of a normalized central square.
-For the compact right/upper adjacent branch, Lean now also checks that if the
-origin determinant is below `1`, then the right-to-upper center displacement
-already points up and left; this uses only the side-support bounds, the compact
-origin-distance bounds, and non-obtuseness at the origin, not a local
-separating-axis hypothesis.
-For the arbitrary-orientation right/upper adjacent branch, Lean now also checks
-the subcases where separation occurs along one outside square's displayed axes
-and that square has the smaller relevant displayed half-width: right-square
-axes under the right-horizontal/upper-vertical half-width ordering, and the
-coordinate-transposed upper-square-axis companion under the opposite ordering.
-For all four signed local-coordinate branches, Lean now checks and packages the
-stronger statement where the separation reaches the chosen square's own support
-threshold, without any half-width ordering.  It also bridges the natural
-relative-orientation projection threshold to these support-threshold packages
-when the projected half-width dominates the chosen square's central support
-half-width.  Lean also checks two separating-line facts for arbitrary rotated
-open squares: such a projected half-width separation is sufficient for
-disjointness, and, independently, convexity plus mathlib's Hahn-Banach
-separation theorem gives a strict separating continuous linear functional for
-any two disjoint open rotated squares.  Lean also checks the support-function
-consequence of a strict separating line: the projected center displacement in
-that line's nonzero normal direction is at least the sum of the two projected
-half-widths.  This has also been packaged directly from disjointness by
-expanding the abstract linear functional into nonzero scalar coordinate
-coefficients, and then normalized to a unit direction.  In the compact
-right/upper determinant-failure branch, Lean further combines the up-left
-displacement sign with strict positivity of projected half-widths to show that
-any unit separator obtained from disjointness cannot lie in the closed
-southeast quadrant (`0 <= a` and `b <= 0`).
-Lean now also applies this to the natural finite-axis relative-separation
-threshold: if either outside square's southeast-oriented displayed second
-normal separates the two outside squares in the compact right/upper branch,
-then the determinant is already at least `1`, so the center-area bound follows
-for that signed subcase.  The right/upper representative also has both signs
-of each outside square's displayed first-normal finite-axis threshold checked:
-each sign is just one of the northeast or southwest unit-separator cases.
-Coordinate reflections now carry these first-normal triangle-area conclusions
-to the left/upper, right/lower, and left/lower adjacent side positions, matching
-the already-reflected southeast-oriented second-normal forms.
-The arbitrary northwest support-threshold calculation is now checked directly:
-with both outside orientations sign-normalized and a northwest unit separator
-supplied by disjointness, the actual projected half-width sum satisfies the
-disjunctive threshold.  Lean wires this into the arbitrary-orientation
-right/upper adjacent branch, reflects it to the other adjacent side positions,
-and packages the resulting arbitrary-orientation side-supported compact branch.
-The remaining center-area work is therefore the central-crossing case, where an
-outside rotated square fails all four sharp side-support inequalities for the
-normalized central square.  Lean now names this exact residual normalized branch
-as `CentralCrossingCompactBranch` and proves it equivalent to the full
-normalized central compact branch, using the already checked side-supported
-theorem for the complementary case.
-It also proves that central crossing really means projection crossing of all
-four supporting lines, and that a central-crossing square disjoint from the
-normalized central square has its center in the strict support box but outside
-the central open square, packaged as the four coordinate cases
-`x >= 1 / 2`, `x <= -1 / 2`, `y >= 1 / 2`, or `y <= -1 / 2`.
-Lean now uses reflection, coordinate swap, and interchange of the two outside
-squares to reduce this residual branch to the representative input
-`UpperRightCentralCrossingCompactBranch`: the first outside square is
-central-crossing and its center satisfies `x >= 1 / 2` and `0 <= y`.  Lean now
-also packages the representative center constraints `1 <= x^2 + y^2 < 2`, the
-strict support box, and the right/upward overhang bounds
-`2*x - 1 < |c| + |s|` and `2*y - 1 < |c| + |s|`.  Lean also proves that any
-unit support-function separator between the normalized central square and this
-upper-right crossing square points northeast.  The separator-direction lemma is
-now generalized to all four closed quadrants by reflection: northeast,
-northwest, southeast, or southwest according to the signs of the crossing
-center, with existential separator versions packaged directly from
-disjointness.  In this same upper-right representative, Lean now also checks
-the side-supported subcases where the second outside square lies beyond the
-left or lower side of the normalized central square.  In each case the compact
-annulus for the crossing center and non-obtuseness at the origin force the
-determinant-area bound directly.  Lean now names the actual remaining
-upper-right input as `UpperRightCentralCrossingRemainingBranch`, explicitly
-excluding those left/below second-square cases, and proves that this narrower
-branch implies the old upper-right representative and hence the full
-center-area lemma.  Lean further splits that remaining input into
-`UpperRightCentralCrossingRightAboveSideBranch`, where the second square is
-side-supported on the right or above, and
-`UpperRightDoubleCentralCrossingBranch`, where both outside squares are
-central-crossing.  Lean now also checks the right-supported subcase in which
-the upper-right crossing center still has `B.2 < 1 / 2`: the inscribed disk in
-the crossing square forces `1 <= B.1`, and the same-side-right determinant
-estimate applies.  The side-supported residual is therefore narrowed to
-`UpperRightCentralCrossingRightSideHighBranch`, where the second square is
-right-supported and `1 / 2 <= B.2`, together with
-`UpperRightCentralCrossingAboveSideBranch`.  Lean also checks the southwest
-closed-quadrant subcase of this double-crossing branch: if the second center
-has both coordinates nonpositive, the two annular center-distance lower bounds
-and non-obtuseness at the origin force the determinant-area bound.  The
-double-crossing input is therefore narrowed to
-`UpperRightDoubleCentralCrossingNonSouthwestBranch`.  Lean then removes the
-double-crossing subcase where the first crossing center has `B.2 < 1 / 2` and
-the second center lies in the right central horizontal band: the inscribed-disk
-strengthening forces both centers to have `x >= 1`, so the same-side-right
-determinant estimate closes the case.  The double-crossing input is therefore
-further narrowed to `UpperRightDoubleCentralCrossingNoLowRightBandBranch`.
-Lean also checks rational center-only
-counterexamples to the analogous shortcut for the second square on the right
-or upper side, so those remaining side-supported placements need genuine
-square-disjointness or contact information rather than just the scalar center
-constraints.
-Numerical testing did not find a counterexample to the center-area lemma, but
-the formal proof still needs a real argument for that case rather than a new
-assumed input.
+explicit determinant-area form.  The metric branch of the quoted center-area
+lemma is checked: a non-obtuse triangle with all side lengths at least `1` and
+one squared side length at least `2` has area at least `1 / 2`.  Lean records
+the remaining all-squared-side-lengths-`< 2` case as
+`CenterAreaCompactBranch` and proves it equivalent to the full quoted
+center-area lemma using that checked metric branch.
+
+The actual proof of the center-area lemma is pending and will be imported from
+the separate proof effort when available.  Downstream Lean theorems should be
+read as conditional on the named center-area input, not as a proof of that
+input.
 The sign split is nevertheless informative.  For example, in the sign case
 `beta * s <= alpha * c` and `alpha * p <= beta * q`, the positive threshold
 expression simplifies to
@@ -317,9 +168,9 @@ used for the even wide-strip lower thresholds.
   checked the conversion between the determinant twice-area normalization and
   the ordinary triangle area used in the prose proofs.
 - `SquareFacts.ElementaryObstructions.triangleArea_ge_half_of_nonobtuse_sqDistance_ge_one_of_sqDistance_ge_two`:
-  checked the metric branch of the restored center-area proof: once a
-  non-obtuse center triangle has all sides at least `1` and one side at least
-  `sqrt 2`, its area is at least `1 / 2`.
+  checked the metric branch of the quoted center-area input: once a non-obtuse
+  center triangle has all sides at least `1` and one side at least `sqrt 2`, its
+  area is at least `1 / 2`.
 - `SquareFacts.ElementaryObstructions.centerArea_metricBranch_of_sqDistance_ge_two`:
   applies that metric branch to actual pairwise-disjoint rotated open unit
   squares.  The only remaining center-area case is the one where all three
@@ -339,101 +190,11 @@ used for the even wide-strip lower thresholds.
   squares still have arbitrary orientations.  The normalized branch now keeps
   the two origin-distance `< 2` hypotheses from the actual compact branch,
   then recovers the full quoted center-area lemma from that normalized branch.
-- `SquareFacts.ElementaryObstructions.UpperRightCentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.UpperRightCentralCrossingRemainingBranch`,
-  `SquareFacts.ElementaryObstructions.UpperRightCentralCrossingRightAboveSideBranch`,
-  `SquareFacts.ElementaryObstructions.UpperRightCentralCrossingRightSideHighBranch`,
-  `SquareFacts.ElementaryObstructions.UpperRightCentralCrossingAboveSideBranch`,
-  `SquareFacts.ElementaryObstructions.UpperRightDoubleCentralCrossingBranch`,
-  `SquareFacts.ElementaryObstructions.UpperRightDoubleCentralCrossingNonSouthwestBranch`,
-  `SquareFacts.ElementaryObstructions.UpperRightDoubleCentralCrossingNoLowRightBandBranch`,
-  `SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_disjoint_origin_right_of_abs_second_lt_half`,
-  `SquareFacts.ElementaryObstructions.upperRightCentralCrossing_center_constraints`,
-  `SquareFacts.ElementaryObstructions.upperRightCentralCrossing_unitSeparator_northeast`,
-  `SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_upperRightCentralCrossing`,
-  `SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_northeast_of_nonneg`,
-  `SquareFacts.ElementaryObstructions.exists_northeast_unitSeparator_of_originCentralCrossing_nonneg`,
-  `SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_northwest_of_nonpos_nonneg`,
-  `SquareFacts.ElementaryObstructions.exists_northwest_unitSeparator_of_originCentralCrossing_nonpos_nonneg`,
-  `SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_southeast_of_nonneg_nonpos`,
-  `SquareFacts.ElementaryObstructions.exists_southeast_unitSeparator_of_originCentralCrossing_nonneg_nonpos`,
-  `SquareFacts.ElementaryObstructions.originCentralCrossing_unitSeparator_southwest_of_nonpos_nonpos`,
-  `SquareFacts.ElementaryObstructions.exists_southwest_unitSeparator_of_originCentralCrossing_nonpos_nonpos`,
-  `SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_left`,
-  `SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_below`,
-  `SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_southwest_center`,
-  `SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_openUnitSquare_right_low_center`,
-  `SquareFacts.ElementaryObstructions.upperRight_center_triangleArea_ge_half_of_double_low_right_band`,
-  `SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_remaining`,
-  `SquareFacts.ElementaryObstructions.upperRightCentralCrossingRightAboveSideBranch_of_rightHigh_or_above`,
-  `SquareFacts.ElementaryObstructions.upperRightCentralCrossingRemainingBranch_of_rightAboveSide_or_doubleCrossing`,
-  `SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_doubleCrossing`,
-  `SquareFacts.ElementaryObstructions.upperRightDoubleCentralCrossingBranch_of_nonSouthwest`,
-  `SquareFacts.ElementaryObstructions.upperRightDoubleCentralCrossingNonSouthwestBranch_of_noLowRightBand`,
-  `SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing`,
-  `SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing`,
-  `SquareFacts.ElementaryObstructions.upperRightCentralCrossingCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing`,
-  `SquareFacts.ElementaryObstructions.RightCentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.FirstCentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.CentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.rightCentralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.firstCentralCrossingCompactBranch_of_rightCentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_firstCentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightCentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_centralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_axisAlignedCentralCompactBranch`,
-  `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_iff_centralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_centralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightCentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightCentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightCentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_upperRightCentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_upperRightCentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_upperRightCentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_upperRightCentralCrossingCompactBranch`,
-  `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_upperRightCentralCrossingRemainingBranch`,
-  `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_upperRightCentralCrossingRemainingBranch`,
-  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_upperRightCentralCrossingRemainingBranch`,
-  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_upperRightCentralCrossingRemainingBranch`,
-  `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightAboveSide_or_doubleCrossing`,
-  `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightAboveSide_or_doubleCrossing`,
-  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightAboveSide_or_doubleCrossing`,
-  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightAboveSide_or_doubleCrossing`,
-  `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing`,
-  `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing`,
-  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightAboveSide_or_nonSouthwestDoubleCrossing`,
-  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightAboveSide_or_nonSouthwestDoubleCrossing`,
-  `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing`,
-  `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing`,
-  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing`,
-  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightHigh_or_above_or_nonSouthwestDoubleCrossing`,
-  `SquareFacts.ElementaryObstructions.centralCrossingCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing`,
-  `SquareFacts.ElementaryObstructions.axisAlignedCentralCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing`,
-  `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing`,
-  and
-  `SquareFacts.ElementaryObstructions.centerAreaLemma_of_rightHigh_or_above_or_noLowRightBandDoubleCrossing`:
-  name the exact residual branch after the arbitrary-orientation side-supported
-  theorem.  The normalized compact branch is now equivalent to the case where
-  at least one outside square is central-crossing, i.e. not side-supported
-  relative to the normalized central square.  Lean further reduces this
-  residual branch by symmetry to the representative case where the first
-  outside square is central-crossing and its center satisfies `x >= 1 / 2` and
-  `0 <= y`, then narrows that representative by removing the already checked
-  cases where the second outside square is side-supported on the left or below.
-  The remaining representative input is now explicitly split into side support
-  for the second square versus double central crossing.  The side-supported
-  branch is narrowed to the right-side high-center case and the above-side case
-  by discharging the right-side low-center case.  The double-crossing branch is
-  further narrowed by discharging both the southwest closed-quadrant
-  second-center case and the low-right-band second-center case when the first
-  crossing center is below height `1 / 2`.
 - `SquareFacts.ElementaryObstructions.axisAlignedCentral_sideSupport_counterexample`:
   checks that arbitrary rotated outside squares disjoint from the normalized
   central square do not automatically lie beyond one of the four
-  side-supporting lines.  This rules out replacing the remaining compact branch
-  by the axis-aligned side-classification argument without an additional
-  contact/sliding or direct rotated-contact estimate.
+  side-supporting lines.  This is retained as a guardrail around the quoted
+  center-area input.
 - `SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned`
   and
   `SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned`,
@@ -518,7 +279,7 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides`
   and
   `SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides`:
-  check the normalized opposite-side branch of the restored center-area proof:
+  check a normalized opposite-side estimate around the quoted center-area input:
   actual rotated outside squares beyond opposite supporting sides have squared
   center distance at least `4`.
 - `SquareFacts.ElementaryObstructions.sameSideRight_triangleArea_ge_half`,
@@ -526,7 +287,7 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.sameSideAbove_triangleArea_ge_half`,
   and
   `SquareFacts.ElementaryObstructions.sameSideBelow_triangleArea_ge_half`:
-  checks the same-supporting-side branch of the restored center-area proof in
+  checks the same-supporting-side estimate around the quoted center-area input in
   coordinates: if two centers both lie beyond the same supporting side, their
   mutual distance is at least `1`, and the two endpoint angles are non-obtuse,
   then the center-triangle area is at least `1 / 2`.
@@ -627,8 +388,7 @@ used for the even wide-strip lower thresholds.
   require a comparison with the upper square's displayed half-width.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_strongSep`:
   packages the four strengthened right-square-axis branches into the single
-  disjunctive support-threshold endpoint needed by a future adjacent-contact
-  sliding/replacement proof.
+  disjunctive support-threshold endpoint used by the adjacent-side estimates.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_relativeSep`:
   bridges the natural right-square-axis separating-axis threshold, using the
   upper square's projected half-width in the right square's displayed axes, to
@@ -643,8 +403,7 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.adjacentRightAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le`:
   packages the preceding arbitrary-orientation right-square-axis branches for
   the case where the right square's displayed half-width is at most the upper
-  square's displayed vertical half-width.  This narrows the remaining
-  adjacent-contact work to the complementary axis and half-width choices.
+  square's displayed vertical half-width.
 - `SquareFacts.ElementaryObstructions.adjacentLeftAbove_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le`,
   `SquareFacts.ElementaryObstructions.adjacentRightBelow_triangleArea_ge_half_of_rightOrientation_sep_of_halfWidth_le`,
   and
@@ -2214,31 +1973,522 @@ grid as the first concrete target.
     stronger diagnostic but is not yet a faster certificate path by itself.
     The ordered-strip interval certifier is the more promising next route:
     `certify-four-strip --count 5 --width 0.43 --height 3.91` proves continuous
-    separating-axis branches for five ordered centers.  With a 5k node cap it
-    reached case `288/8192`; with a 50k cap it reached `1394/8192`; with a 200k
-    cap it reached `2629/8192`.  The new `--only-vertex`, `--only-branches`,
-    and `--progress-every` options make those hard cases reproducible.  Two
-    isolated hard branches certified at `147335` and `917219` nodes, so the
-    count-5 strip proof looks viable but needs either a large full run or a
-    stronger interval lower bound before it can become an atlas source.  The
-    next proof-mining target is therefore to finish this count-5 strip
-    certificate or turn its hardest branch families into a sharper hand
-    theorem.
+    separating-axis branches for five ordered centers.  A fresh low-cap audit
+    with `--max-nodes-per-case 5000` reaches case `288/8192`; the first
+    unknown branch
+    `RP,RP,LP,LA` at vertex `10000` certifies in `10317` nodes when isolated.
+    Raising the full pass to `--max-nodes-per-case 20000` reaches case
+    `557/8192`; the next unknown branch `LA,RP,RA,LA` at vertex `01000`
+    certifies in `40939` nodes when isolated.  Raising the full pass further to
+    `--max-nodes-per-case 50000` reaches case `1394/8192`; the next unknown
+    branch `LP,LA,RP,LP` at vertex `10100` certifies in `147335` nodes when
+    isolated.  The certifier now has `--start-case` and `--case-limit`, so
+    long count-5 runs can resume or shard the global case order without
+    repeating the certified prefix; for example, `--start-case 288
+    --case-limit 1` reproduces the `RP,RP,LP,LA` / `10000` branch, while
+    `--start-case 1394 --case-limit 1` reproduces the `LP,LA,RP,LP` /
+    `10100` branch.  The `--only-vertex`, `--only-branches`, and
+    `--progress-every` options make these hard cases reproducible.  A resumed
+    pass from `--start-case 1394` with
+    `--max-nodes-per-case 200000` reaches case `2629/8192`; the next unknown
+    branch `LA,LP,LA,LP` at vertex `01010` certifies in `917219` nodes when
+    isolated.  A subsequent sharded run
+    `--start-case 2629 --case-limit 500 --max-nodes-per-case 1000000`
+    certifies the whole case range `2629..3128`; the hardest cases in this
+    shard all have vertex `01010`, with maximum `1519433` nodes and depth
+    `42`.  The next shard, `--start-case 3129 --case-limit 250`, certifies
+    `3129..3378` with maximum `58015` nodes and depth `27`.  The subsequent
+    shard, `--start-case 3379 --case-limit 500`, certifies `3379..3878` with
+    maximum `195269` nodes and depth `29`.  The following shard,
+    `--start-case 3879 --case-limit 500`, certifies `3879..4378`, with maximum
+    `63203` nodes and depth `26`.  Thus the count-5 strip proof is technically
+    viable, but it is the wrong main route to a readable region theorem: even a
+    completed certificate for `0.43 x 3.91` would close only one five-center
+    strip frontier row and would not address the separate near-square
+    `N_max=4` frontier.  Treat the count-5 certifier as diagnostic evidence,
+    not as the primary route to the complete characterization.
 
-    The diagnostic script `scripts/analyze_four_zigzag_threshold.py` is still
-    useful for understanding the likely closed-form threshold.  For strip
-    width `w`, write `c=cos(theta)`, `s=sin(theta)`,
-    `A=(1-wc)/s`, and `B=(1-ws)/c`; the same-orientation alternating-axis
-    construction has four-center heights `2A+B` and `A+2B`.  The numerical
-    threshold `T_4(w)=min_theta min(2A+B,A+2B)` tracks the certified rows
-    closely, with the diagonal branch winning around `w=0.21` and the
-    alternating-axis branch winning around `0.42 <= w <= 0.52`.  The endpoint
-    envelope in the diagnostic is now computed by finite stationary candidates
-    rather than a black-box scalar optimizer; this exposed small nonsmooth
-    misses in the old optimizer while preserving the common-orientation
-    minimum on the tested widths.  A clean symbolic proof of the closed-form
-    threshold remains desirable, but it is no longer blocking these atlas
-    cells.
+    The diagnostic script `scripts/analyze_four_zigzag_threshold.py` remains
+    useful for checking candidate four-center thresholds, but the attempted
+    endpoint-reduction proof route has not produced a clean argument.  The
+    current `N_max=3` complete-region theorem is the iff
+    `N_max(w,h)=3` iff `w < 1` and `T_3(w) <= h < T_4(w)`, where `T_3(w)` is
+    the completed two-square/three-square threshold and `T_4(w)` splices
+    `sqrt(9-w^2)`, the transition expression
+    `min_theta min((3-w cos theta)/sin theta,
+    2(1-w cos theta)/sin theta + (1-w sin theta)/cos theta)`, and
+    `1/w + sqrt(1-w^2)`.  This theorem is recorded as
+    `thm:complete-three-square-region` and has zero mismatches against the
+    current exact `0.01` atlas rows.  Theorem
+    `thm:three-square-region-outside-transition` now records the unconditional
+    iff part already proved outside the lower transition strip: for
+    `w <= (sqrt(2)-1)/2` and for `1/2 <= w < 1`, the exact condition is
+    already `T_3(w) <= h < T_4(w)`.  The transition construction half is now
+    written explicitly in Proposition `prop:four-center-transition-constructions`: the
+    two displayed branches give same-orientation four-center zigzags in the
+    strip.  The lower transition upper bound `h < Z_4(w) => N_max(w,h) <= 3`
+    for `(sqrt(2)-1)/2 < w < 1/2` is now proved as
+    `cor:lower-transition-upper-bound`; together with the already proved
+    diagonal, alternating-chain, and wide sheared pieces, this proves the
+    complete iff.  Proposition
+    `prop:scalar-transition-branches` records the scalar form of the two
+    transition branches: the first branch is
+    `sqrt(9-w^2)`, while the second branch has stationary equation
+    `w(2 cos(theta)^2 - sin(theta)^2) = 2 cos(theta)^3 - sin(theta)^3`, or
+    equivalently the one-parameter `(W(t),H(t))` formula in the chapter.
+    Proposition `prop:four-strip-finite-axis-reduction` now records the
+    geometric reduction used by the `certify-four-strip` interval code: after
+    ordering four centers by height, each adjacent pair chooses one of four
+    separating square axes, and for fixed branch choices the total vertical
+    lower bound is affine in the side coordinates, so only the 16 side-vertex
+    cases remain.  Thus the missing transition upper bound can be attacked as
+    the finite scalar inequality `G_0 + G_1 + G_2 >= Z_4(w)` over branch
+    choices, side vertices, and four square-axis angles.
+    Proposition `prop:four-strip-finite-axis-equality-families` now checks the
+    two exact sharp families inside this finite scalar problem: common angles
+    and all-axis branches with endpoint vertex `0...1` give
+    `(3-w cos(theta))/sin(theta)`, while common angles, side vertex `0101`, and
+    branch pattern axis/perp/axis give
+    `2(1-w cos(theta))/sin(theta) + (1-w sin(theta))/cos(theta)`.  The missing
+    proof is therefore not to discover the two branches, but to prove no other
+    branch/vertex/angle case dips below their infimum; this is now supplied by
+    the lower principal/correct-axis reductions and the residual diagonal
+    certificate `prop:lower-residual-diagonal-certificate`.
+    Proposition `prop:four-strip-common-angle-formula` now gives the exact
+    equal-orientation collapse: for `k` gaps using the common `u` axis and net
+    side movements `alpha`, `beta` on the `u` and `v` gaps, the lower bound is
+    `(k - w alpha cos(theta))/sin(theta) +
+    (3-k + w beta sin(theta))/cos(theta)`.  The script option
+    `--common-angle-forms` prints the resulting 24 distinct triples, so the
+    equal-orientation subproblem is a finite one-variable inequality family.
+    The companion option `--classify-common-angle-forms` minimizes those 24
+    one-variable forms for selected widths.  On representative transition
+    widths, the only zero-gap triples are the diagonal endpoint pair
+    `(k,alpha,beta)=(3,1,0)` and `(0,0,-1)`, and the alternating pair
+    `(2,2,-1)` and `(1,1,-2)`.  All other common-angle triples have visible
+    slack.  Proposition `prop:four-strip-common-angle-lower-bound` now closes
+    this equal-orientation subproblem without numerical input: the `k=0,3`
+    cases pointwise dominate the diagonal branch (possibly after swapping the
+    square axes), while the `k=1,2` cases pointwise dominate the alternating
+    branch (again up to axis swap).  The remaining transition upper-bound work
+    is therefore genuinely about unequal orientations in the finite-axis
+    scalar problem.
+    The diagnostic option `--compare-full-common` compares the full four-angle
+    optimization for each branch/vertex case with the common-angle restriction.
+    At `w=0.45`, sorting by `--sort-by full-gap` shows that the only cases
+    reaching the `Z_4` threshold are still the common-angle equality families
+    already covered by the proposition.  The same full-gap audit at `w=0.60`
+    again has only the common-angle equality families at the threshold: the
+    `0101` axis/perp/axis family at common angle about `0.8248`, and the
+    axis-swapped `1010` family at common angle about `0.7460`.  Sorting by
+    improvement shows that some slack common-angle cases improve substantially
+    by moving angles to endpoint values `0` or `pi/2`, but those
+    endpoint-improved values still sit at height `3`, above the transition
+    threshold.  Proposition
+    `prop:four-strip-axis-endpoint-lower-bound` now proves the clean all-axis
+    endpoint version of this observation: if every angle is `0` or `pi/2`, then
+    every finite adjacent branch contributes exactly `1`, so the total lower
+    bound is `3 >= Z_4(w)`.  This leaves the interior unequal-angle cases, plus
+    mixed endpoint/interior boundary cases, as the remaining finite-axis scalar
+    problem.  Proposition `prop:four-strip-constant-side-lower-bound` also
+    removes the two constant side vertices `0000` and `1111`: in those cases all
+    horizontal steps vanish, each adjacent support sum is at least `1`, and
+    every finite gap contributes at least `1`, so the total is again at least
+    `3 >= Z_4(w)`.  Proposition
+    `prop:reduced-finite-axis-transition-target` now states the residual target
+    with all three reductions applied: at least two distinct angles, at least one
+    interior angle, and a nonconstant side vertex.
+    Lemma `lem:four-strip-one-gap-lower-bounds` records the sharp independent
+    one-gap estimate: a zero horizontal step contributes at least `rho_i`, while
+    a unit side step contributes at least `sqrt(rho_i^2 - w^2)`.  This estimate
+    is useful bookkeeping for the boundary cases, but by itself it is too weak
+    near the narrow end of the transition because it ignores branch correlations
+    across adjacent gaps.
+    Corollary `cor:four-strip-side-change-count-lower-bound` packages the
+    resulting side-change count bound: if the side vertex changes in `m` of the
+    three adjacent gaps, then the finite-axis lower bound is at least
+    `(3-m)+m*sqrt(1-w^2)`.  This gives immediate slack for many wide-transition
+    side patterns, but it does not close the narrow end or the alternating
+    `0101`/`1010` patterns.
+    Corollary `cor:four-strip-side-change-count-transition-reduction` records
+    the exact way this count bound can be used in the transition proof: whenever
+    `Z_4(w) <= (3-m)+m*sqrt(1-w^2)`, every side vertex with `m` changes is
+    already closed.  This is a subrange reduction hook, not a replacement for
+    the remaining correlated branch/angle argument.
+    Corollary `cor:four-strip-wide-side-change-transition-reduction` makes one
+    explicit clean use of this hook: for `1/2 <= w <= 1/sqrt(2)`, every
+    side-vertex pattern with at most two changes is already closed.  The sharp
+    comparison is Lemma `lem:half-width-transition-comparisons`, which evaluates
+    the alternating branch at `cos(theta)=7/sqrt(113)` and
+    `sin(theta)=8/sqrt(113)` to prove both `Z_4(w) <= 1+2*sqrt(1-w^2)` and
+    `Z_4(w) <= sqrt(5-4*w^2)/2+2*sqrt(1-w^2)` throughout
+    `1/2 <= w <= 1/sqrt(2)`.  Therefore
+    Proposition `prop:wide-reduced-finite-axis-transition-target` reduces the
+    wide transition subrange `1/2 <= w < 1/sqrt(2)` to the alternating side
+    vertices `0101` and `1010`, excluding the all-equal angle cases already
+    handled by the common-angle proposition.  Proposition
+    `prop:four-strip-wide-alternating-wrong-axis-bound` now also closes every
+    wrong-axis branch pattern for these alternating vertices in the same wide
+    range: for `0101` the residual branch family is only
+    `{LA,RA} x {LP,RP} x {LA,RA}`, and for `1010` it is only
+    `{LP,RP} x {LA,RA} x {LP,RP}`.  Proposition
+    `prop:conditional-wide-correct-axis-branch-bound` then reduces this whole
+    correct-axis residual family to the same endpoint-minimized principal
+    two-angle inequality, allowing the middle `RP`/`LA` alternatives by swapping
+    the two middle variables.  Consequently
+    `prop:conditional-wide-transition-upper-bound` reduces the full wide
+    transition upper bound `1/2 <= w < 1/sqrt(2)` to the `beta < gamma` half
+    of the off-diagonal critical-point hypothesis for the sharp same/same
+    surface, and `prop:principal-gamma-greater-beta-transition-sign-criterion`
+    now proves that remaining hypothesis is vacuous.  Consequently
+    `cor:algebraic-wide-transition-criterion` gives the wide transition upper
+    bound unconditionally.
+    Lemma `lem:principal-alternating-endpoint-reduction` now reduces the sharp
+    principal alternating branch itself.  For side vertex `0101` and branch
+    pattern `u_0, v_1, u_3`, the two endpoint angles can be minimized out
+    independently.  The one-endpoint minimum has only the finite candidates
+    `alpha = beta`, `alpha = pi/2`, and the two stationary equations
+    `cos(alpha) = 2w - cos(beta) - sin(beta)` on `alpha <= beta` and
+    `cos(alpha) = 2w - cos(beta) + sin(beta)` on `alpha >= beta`.  Thus this
+    sharp four-angle branch is reduced to a two-angle finite-candidate
+    inequality; the `1010` principal branch follows by axis swap.  Corollary
+    `cor:principal-alternating-candidate-surfaces` now spells this out as a
+    finite list of two-angle candidate-surface inequalities.  The next analytic
+    target is to prove those candidate surfaces are bounded below by `Z_4(w)`.
+    The diagnostic script now has
+    `--principal-endpoint-reduction` for this reduced target.  On sampled
+    widths, the reduced branch has a slack endpoint-face minimum `3` while the
+    diagonal branch controls `Z_4` (`w = 0.21, 0.30, 0.35, 0.40`), and switches
+    to the equal-middle-angle same-endpoint candidate exactly when the
+    alternating branch controls (`w = 0.45, 0.50, 0.60, 0.65, 0.70` in the
+    scan).  This suggests the two-angle proof should split according to whether
+    the endpoint-face value `3` already dominates `Z_4(w)` or the same-candidate
+    stationary branch is active.  The companion diagnostic mode
+    `--principal-candidate-pairs` minimizes each finite endpoint-candidate
+    source pair separately.  At `w = 0.5` and `w = 0.6`, only the `same/same`
+    surface reaches `Z_4`; the nearest mixed `stationary_ge/same`,
+    `same/stationary_ge`, and `stationary_ge/stationary_ge` surfaces have
+    visible positive slack.  At `w = 0.4`, the endpoint-face surfaces
+    `pi_over_2/same` and `pi_over_2/pi_over_2` attain the reduced branch value
+    `3`, still above the diagonal-controlled `Z_4`.  This makes the next proof
+    target a finite list of candidate-surface inequalities rather than a
+    nonsmooth lower-envelope inequality.  Use `--source-pair same/same` or, for
+    example, `--source-pair stationary_ge/same` with
+    `--principal-candidate-pairs` to inspect one surface at a time.  A wider
+    asymmetric surface scan at widths `0.21, 0.30, 0.40, 0.50, 0.60, 0.70`
+    keeps the same picture.  The closest `stationary_ge/same` sampled gap is
+    about `0.1036` at `w = 0.40`; the closest `same/stationary_ge` sampled gap
+    is about `0.1044` at `w = 0.40`; and `stationary_ge/stationary_ge` remains
+    at least about `0.1453` above `Z_4` on this scan.  The endpoint-face
+    surfaces `pi_over_2/same` and `same/pi_over_2` either minimize at the easy
+    value `3` near the narrow end or stay much farther above `Z_4` near the
+    wide end.  This reinforces that the `same/same` surface is the only
+    candidate surface currently behaving like an equality family; the other
+    finite endpoint-candidate surfaces should be handled by slack inequalities.
+    The scalar diagonal/alternating crossover is now reproducible with
+    `scripts/analyze_four_strip_axis_cases.py --branch-crossover`.  It solves
+    `7 t^6 - 3 t^4 + 3 t^3 - 9 t^2 + 3 t + 1 = 0` on the relevant stationary
+    branch, giving `t = 0.856303225931932`,
+    `w = 0.416456756667495`, and common height
+    `2.970953343596293`.  Thus the lower transition proof can be split more
+    concretely into a diagonal-controlled subrange below this width and an
+    alternating-controlled subrange above it.  Fresh targeted scans agree with
+    this split: at `w = 0.40`, the `same/same` principal surface has value about
+    `3.01833412445`, while the endpoint-face candidate has value `3`, both above
+    the diagonal target `2.97321374946`; at `w = 0.45`, the `same/same` surface
+    attains the active alternating target `2.87423801082`.
+    Lemma `lem:principal-endpoint-face-wide-bound` now proves the wide-subrange
+    part of this endpoint-face story: for `1/2 <= w <= 1/sqrt(2)`, every
+    principal candidate surface with `alpha = pi/2` or `delta = pi/2` is bounded
+    below by `1 + 2*sqrt(1-w^2)`, hence by `Z_4(w)`.  The proof is just the
+    independent estimates `E_w >= sqrt(1-w^2)`, middle gap
+    `>= sqrt(1-w^2)`, and the extra `pi/2` endpoint contribution `>= 1`.
+    Lemma `lem:principal-stationary-le-starts-at-half` also removes the
+    `stationary_le` endpoint source from the lower part of the transition range:
+    such a candidate can exist only when `w >= 1/2`, and at `w = 1/2` it is just
+    the degenerate endpoint `alpha = beta = pi/2`.  The diagnostic scans agree:
+    `stationary_le/same`, `same/stationary_le`, and
+    `stationary_le/stationary_le` are infeasible at sampled widths up to `0.5`,
+    while at `0.6` and `0.7` they have substantial slack.
+    Lemma `lem:principal-stationary-ge-identities` records the useful exact
+    shape of the remaining upper-stationary endpoint source: existence forces
+    `cos(beta) - sin(beta) <= 2w <= 2*cos(beta) - sin(beta)`, and the endpoint
+    contribution collapses to
+    `(sin(alpha) + sin(beta) + cos(beta)) / 2`.  In particular, once
+    `w >= 1/2`, such a source must have `beta < pi/4`; moreover the contribution
+    is at least `sqrt(5 - 4*w^2) / 2`.  Lemma
+    `lem:principal-stationary-ge-wide-bound` uses this lower bound plus two
+    generic `sqrt(1-w^2)` gap bounds to close every principal candidate surface
+    containing a `stationary_ge` endpoint source for
+    `1/2 <= w <= 1/sqrt(2)`.
+    The lower-stationary source now has the analogous value identity
+    `(sin(alpha) + sin(beta) - cos(beta)) / 2` and the same lower bound
+    `sqrt(5 - 4*w^2) / 2`; Lemma
+    `lem:principal-stationary-le-wide-bound` closes every wide principal
+    candidate surface containing a `stationary_le` endpoint source.  Together
+    with `lem:principal-endpoint-face-wide-bound`, Corollary
+    `cor:wide-principal-branch-same-surface-reduction` reduces the whole wide
+    principal branch to the `same/same` surface.  Lemma
+    `lem:principal-same-surface-wide-boundary-reduction` then closes the
+    diagonal and endpoint boundary of that surface.  Proposition
+    `prop:principal-same-surface-critical-point-reduction` and Corollary
+    `cor:wide-principal-branch-critical-point-reduction` now package the
+    compactness step: the wide principal branch is closed once every
+    off-diagonal smooth interior critical point
+    `0 < beta,gamma < pi/2`, `beta != gamma`, has value at least `Z_4(w)`.
+    Proposition `prop:conditional-wide-principal-branch-bound` records the
+    resulting conditional finite-axis inequality for both the `0101` principal
+    branch and its axis-swapped `1010` companion.
+    Proposition `prop:lower-principal-branch-residual-reduction` now gives the
+    matching lower-transition reduction for
+    `(sqrt(2)-1)/2 < w < 1/2`: because `stationary_le` candidates do not exist
+    there, and the off-diagonal `same/same` critical points are already excluded
+    for every `w > (sqrt(2)-1)/2`, the principal alternating branch is reduced
+    to candidate surfaces with at least one residual endpoint source, namely
+    `pi_over_2` or `stationary_ge`.  Thus the lower principal branch no longer
+    needs a new argument for the active `same/same` equality family; the
+    remaining principal-branch proof targets are the endpoint-face and
+    upper-stationary source-pair inequalities.  Lemma
+    `lem:lower-principal-double-endpoint-face-bound` now closes the double
+    endpoint-face source pair `pi_over_2/pi_over_2` for `w <= 1/2` by reducing
+    the middle angle to the endpoints `0`, `beta`, and `pi/2`, where elementary
+    inequalities give total height at least `3 >= Z_4(w)`.  The remaining
+    lower-principal residual endpoint-face targets therefore have exactly one
+    `pi_over_2` endpoint, or at least one `stationary_ge` endpoint.  Lemma
+    `lem:lower-principal-left-endpoint-face-bound` now closes the left
+    endpoint-face source pair `pi_over_2/same`, together with its axis-swapped
+    `1010` companion: the boundary and diagonal cases are elementary, and the
+    two open half-angle triangles have nonnegative Bernstein certificates after
+    clearing denominators.  Lemma
+    `lem:lower-principal-right-endpoint-face-bound` now closes the right
+    endpoint-face source pair `same/pi_over_2`: its `gamma` dependence is
+    bounded below by the diagonal value, and the diagonal reduces to the same
+    one-variable inequality `u^3 - 5*u^2 + 3*u + 3 >= 0` on
+    `1 <= u <= sqrt(2)`.  Lemma
+    `lem:lower-principal-endpoint-face-stationary-ge-bound` now closes the two
+    endpoint-face/upper-stationary mixed pairs, using the stationary endpoint
+    lower bound `sqrt(5 - 4*w^2)/2 >= 1` for `w <= 1/2` and a two-term lower
+    bound of `2`.  Lemma `lem:lower-principal-same-stationary-ge-bound` closes
+    `same/stationary_ge` by reducing the non-stationary terms to
+    `2*sqrt(2) - 2*w` and comparing with the diagonal or the `theta = pi/4`
+    alternating test branch.  Lemma
+    `lem:lower-principal-double-stationary-ge-bound` closes
+    `stationary_ge/stationary_ge` from the crude lower bound
+    `sqrt(5 - 4*w^2) + sqrt(1 - w^2)`, split at `w = 17/40`.  Lemma
+    `lem:lower-principal-same-surface-bound` now packages the lower-transition
+    `same/same` surface as a standalone bound.  Lemma
+    `lem:lower-principal-stationary-ge-same-critical-values` now closes the
+    final off-diagonal critical-point check for the source pair
+    `stationary_ge/same`: the `beta > gamma` side is incompatible with the
+    nondegenerate upper-stationary endpoint domain, while the `beta < gamma`
+    side is handled by the tangent-coordinate Bernstein certificate showing
+    that a nonnegative beta-slope point on the gamma-stationary locus already
+    has value at least `3`.  Lemma
+    `lem:lower-principal-stationary-ge-same-critical-reduction` then closes the
+    full `stationary_ge/same` surface from the boundary, diagonal, and
+    critical-value bounds.  The diagnostic mode
+    `--stationary-ge-same-critical` now uses the exact smooth-piece gradient for
+    this target.  Proposition
+    `prop:lower-alternating-correct-axis-branch-bound` now lifts the lower
+    principal branch proof to every alternating correct-axis branch pattern:
+    for `0101`, all branch words in
+    `{LA,RA} x {LP,RP} x {LA,RA}` reduce to the endpoint-minimized principal
+    two-angle expression, and the `1010` family follows by axis swap.  Thus
+    `prop:lower-reduced-target-after-correct-axis` removes those correct-axis
+    alternating families from the remaining lower-transition residual.
+    Lemma
+    `lem:principal-same-surface-cotangent-form` rewrites the sharp `same/same`
+    surface in cotangent variables \(x=\cot\beta\), \(y=\cot\gamma\).  The
+    absolute value has become the two cases `x >= y` and `y >= x`, and on the
+    diagonal `x = y` the surface is exactly the alternating scalar branch in
+    `Z_4`.  The next hand-proof target for the sharp surface is therefore to
+    show this two-piece cotangent expression has no lower off-diagonal critical
+    value.  The diagnostic script now has `--same-surface-critical`, which
+    numerically solves the two interior stationarity equations at fixed widths
+    for this `same/same` surface.  On sampled widths `0.22, 0.30, 0.40, 0.45,
+    0.50, 0.55, 0.60, 0.65, 0.705`, it finds no off-diagonal smooth critical
+    point; below the alternating-dominant range the diagonal cusp has slack
+    above the diagonal branch of `Z_4`, while inside that range it realizes the
+    alternating branch.  The companion mode `--same-surface-eliminated-roots`
+    eliminates `w` from the two smooth stationarity equations and searches the
+    resulting off-diagonal stationary curve as `w` varies.  A grid-120 scan does
+    find off-diagonal stationary points, but only at small widths, with the
+    lowest sampled value about `3.7943` at `w = 0.1288`, already far above
+    `Z_4`.  A denser grid-240 scan reports `21` roots, with maximum induced
+    width about `0.13844`, minimum stationary value about `3.76719`, and minimum
+    gap to `Z_4` about `0.7704`.  A grid-320 scan reports `29` roots, maximum
+    induced width about `0.14551`, minimum value about `3.74717`, minimum gap
+    about `0.7507`, and `transition_roots=0` for
+    `w > (sqrt(2)-1)/2`.  The analytic target is therefore not to prove that all
+    stationary equations force `x = y`, but to prove that every off-diagonal
+    stationary point has value safely above the transition threshold, probably
+    by showing it lies in a small-width/slack regime.  Lemma
+    `lem:principal-same-surface-stationarity` records the exact smooth
+    stationarity equations away from the diagonal, using
+    `q = |gamma - beta|`, `sigma = sign(gamma - beta)`,
+    `r = (1 + cos q + sin q) / 2`, and
+    `p = (cos q - sin q) / 2`.  Lemma
+    `lem:principal-same-surface-eliminated-equations` now gives the explicit
+    eliminated equations in the variables `t = tan(beta)` and
+    `q = |gamma - beta|`, separately for `gamma > beta` and `beta > gamma`.
+    Lemmas `lem:principal-beta-greater-gamma-wide-angle-exclusion` and
+    `lem:principal-beta-greater-gamma-narrow-angle-exclusion` now exclude the
+    whole `beta > gamma` branch for `w < 1`; Proposition
+    `prop:principal-beta-greater-gamma-exclusion` packages this as a one-sided
+    exclusion for the sharp same/same surface.  The remaining off-diagonal
+    critical-point work was therefore only the `gamma > beta` eliminated branch,
+    isolated in Proposition
+    `prop:principal-gamma-greater-beta-transition-sign-criterion`.  In the
+    notation of Lemma `lem:principal-same-surface-eliminated-equations`, set
+    `N_- = C - t*S - ((C-S)/2)*(t*C+S)^2` and
+    `F_- = (1-t^2)*N_- - 1 - ((C-S)/2)*t^2 + ((1+C+S)/2)*t^3`.  Lemma
+    `lem:principal-gamma-greater-beta-transition-sign-assertion` now proves that
+    `N_- / sqrt(1+t^2) > (sqrt(2)-1)/2` implies `F_- < 0` on the restricted
+    domain `0 < t < min(cot(q), 6/5)`.  Lemma
+    `lem:principal-gamma-greater-beta-transition-t-bound` proves that this
+    restriction loses no transition case.  Lemma
+    `lem:principal-gamma-greater-beta-width-monotonicity` now proves that, for
+    fixed `q`, the induced width is strictly decreasing in `t`; hence there is at
+    most one crossing of the transition line.  Lemma
+    `lem:principal-gamma-greater-beta-initial-sign` proves the endpoint sign
+    `F_-(0,q) < 0`.  The proof follows the stronger envelope route
+    recorded in the TeX remark: while the induced width is above
+    `(sqrt(2)-1)/2` one has `F_-(t,q) <= F_-(0,q)`.  Lemma
+    `lem:principal-gamma-greater-beta-envelope-cubic` rewrites that last
+    envelope as the explicit cubic inequality `P_-(t,q) <= 0`.  The diagnostic
+    command
+    `scripts/analyze_four_strip_axis_cases.py --gamma-gt-beta-transition-sign`
+    scans exactly this sign target; at `--critical-grid 360` it finds
+    no violations, with largest sampled transition residual about `-1.90e-05`
+    and largest sampled cubic value `P_-(t,q)` about `-0.00871`.
+    The companion command
+    `scripts/analyze_four_strip_axis_cases.py --gamma-gt-beta-envelope-roots`
+    scans the sharper contrapositive route.  At `--critical-grid 1000`, the
+    largest sampled positive width with `P_-(t,q) > 0` is about `0.13708`, and
+    the largest sampled width at a cubic root is about `0.14781`, approaching
+    the `q -> 0` limit
+    `(sqrt(5)-2) / sqrt(7 - 2*sqrt(5)) = 0.14848...`.  Lemma
+    `lem:principal-gamma-greater-beta-limiting-root-width` proves that this
+    limiting constant is still well below `(sqrt(2)-1)/2`.  A plausible final
+    proof is therefore to show that `P_-(t,q) > 0` implies
+    `N_- / sqrt(1+t^2) <= (sqrt(5)-2) / sqrt(7 - 2*sqrt(5))`.
+    In the proof-relevant subcase supplied by
+    `lem:principal-gamma-greater-beta-transition-t-bound`, namely `t <= 6/5`,
+    the same grid-1000 scan reports a still smaller maximum positive width,
+    about `0.12665`.  Thus the final proof only needs this width comparison in
+    the `t <= 6/5` slab.
+    Lemma `lem:principal-gamma-greater-beta-envelope-cubic-simplified` records
+    the useful equivalent coefficient form, with the negative linear part
+    factored as `-(1+C^2-C*S)*(S+C*t)`.  Lemma
+    `lem:principal-gamma-greater-beta-tangent-coordinate-target` rewrites the
+    proof-relevant slab in the coordinates `x = tan(q)`, `d = 1 + x^2`: with
+    `K = 2*d*(1-t*x) - (1-x)*(t+x)^2` and
+    `M = (1-x)*t^3 + (1+5*x-x^2+3*x^3)*t^2 - 2*(x+t)*(x^2-x+2)`, it reduces the
+    sign assertion to
+    `K > (sqrt(2)-1)*d^(3/2)*sqrt(1+t^2) => M + d^(3/2)*t^2 <= 0` for
+    `x > 0` and `0 < t < min(1/x, 6/5)`.  The diagnostic command
+    `scripts/analyze_four_strip_axis_cases.py --gamma-gt-beta-tangent-target`
+    scans exactly this normalized target; at `--critical-grid 360` it finds no
+    violations, maximum tangent/trigonometric identity errors at roundoff
+    (`width` about `2.2e-16`, `P` about `7.7e-12`), and largest sampled target
+    value about `-0.0307`.
+    Lemma `lem:principal-gamma-greater-beta-tangent-negativity` now proves a
+    useful auxiliary sign fact in these coordinates: if `K > 0` and
+    `0 < t < 1/x`, then the decomposition `M = -t*K + R` has `R < 0`, so
+    `M < 0`.  Lemma
+    `lem:principal-gamma-greater-beta-polynomial-target` proves the polynomial
+    inequality
+    `4*(1+t^2)*M^2 - 25*K^2*t^4 >= 0` on
+    `x > 0`, `0 < t < min(1/x, 6/5)`, `K > 0`.
+    The same `--gamma-gt-beta-tangent-target --critical-grid 360` diagnostic
+    reports this polynomial margin too: over all sampled `K > 0` slab rows the
+    minimum margin is about `7.5e-16`, attained at the expected limiting boundary
+    `x = 1`, `t = 1`; over transition-width rows the minimum sampled margin is
+    about `0.00377`.
+    A direct shortcut via a lower bound on
+    `t` is false for all positive-width `P_-(t,q) > 0` points: scans find
+    low-width roots near `q = 0.91`, `t = 0.775`, so the proof needs a genuine
+    width comparison rather than just a root-location comparison in `t`.
+    Corollary `cor:algebraic-wide-transition-criterion` now wires this proved
+    scalar sign target directly into the geometry and proves the whole wide
+    transition upper bound `1/2 <= w < 1/sqrt(2)`.
+    The diagnostic script now has `--residual-vertices`, which omits the
+    constant side vertices already covered by
+    `prop:four-strip-constant-side-lower-bound`.  This keeps exploratory scans
+    aligned with the stated residual finite-axis target; it is diagnostic only
+    and does not read or update atlas inputs.
+    The diagnostic option `--analyze-endpoint-pattern` fixes selected angles at
+    endpoints and optimizes the remaining angles.  At `w=0.45`, the sampled
+    one-endpoint faces `0xxx`, `1xxx`, `x0xx`, and `xx0x` all minimize by
+    pushing the remaining free angles to the same endpoint, giving total height
+    `3`.  Proposition `prop:four-strip-lower-endpoint-angle-boundary` now
+    closes this boundary family throughout `0 <= w <= 1/2`: after fixing any
+    one endpoint angle, the inequality `G_0+G_1+G_2 >= sqrt(9-w^2)` is checked
+    by finite half-angle Bernstein certificates over the remaining angles,
+    branch words, and side vertices.  Therefore
+    `prop:lower-reduced-finite-axis-transition-target` removes every mixed
+    endpoint face from the lower transition proof, leaving only all-interior,
+    not-all-equal, nonconstant side-vertex data.
+    The companion `--summarize-endpoint-patterns --endpoint-count N` mode now
+    summarizes the best case over all endpoint patterns with `N` fixed
+    endpoint angles.  For `N=4` at `w=0.45`, all 16 endpoint assignments report
+    best value `3`, matching `prop:four-strip-axis-endpoint-lower-bound`.
+    For `N=3`, the boundary remains safely separated from `Z_4`: at `w=0.45`
+    all 32 three-endpoint faces again minimize at the all-endpoint value `3`,
+    while at `w=0.60` some faces with the single free angle at an outside
+    endpoint improve to about `2.9899`, still with gap about `0.55` above
+    `Z_4(0.60)`.  Thus three-endpoint boundary faces appear to be a slack
+    boundary family, not a source of the transition equality cases.
+    For `N=2`, the same pattern persists.  At `w=0.45`, all 24 two-endpoint
+    faces again minimize at the all-endpoint value `3`.  At `w=0.60`, the
+    nearest two-endpoint faces have value about `2.9104`, still with gap about
+    `0.47` above `Z_4(0.60)`.  The mixed endpoint boundary therefore appears
+    uniformly slack in these audits; the equality cases remain the common-angle
+    interior families.
+    A tempting local endpoint proof is false: an endpoint angle adjacent to an
+    almost-vertical neighbor can make a single finite-axis gap smaller than
+    `1`.  For example, with `w=1/sqrt(2)`, left angle `0`, right sine `0.99`,
+    and the right-square axis branch on a rightward side step, the local gap is
+    about `0.97554`.  Mixed endpoint faces therefore need a paired or global
+    boundary estimate, not a per-adjacent-gap peeling argument.
+    A paired endpoint peeling argument is also too weak: a coarse two-gap scan
+    with the middle angle fixed at `0` found a branch/vertex configuration
+    `LA,RP` on side vertices `010`, with neighboring angles about `1.1388` and
+    `0.4320`, whose two-gap lower bound is only about `1.9102`.  Thus the
+    mixed endpoint boundary proof appears to require the full three-gap
+    expression, not independent one-gap or two-gap endpoint estimates.
+    The diagnostic `scripts/analyze_four_strip_axis_cases.py` now numerically
+    minimizes this finite-axis scalar expression.  Full scans at representative
+    widths found the expected tight families: at `w=0.25` and `w=0.35`, the
+    minimum equals the diagonal branch `sqrt(9-w^2)` with all four angles equal
+    to `acos(w/3)` and all three adjacent gaps using square axes; at `w=0.45`
+    and `w=0.60`, the minimum equals the alternating branch with side vertex
+    `0101` or `1010`, all four angles equal, and branch pattern axis/perp/axis
+    or its axis-swapped version.  The common-angle scan mode confirms these
+    variants are just the two displayed equality families under
+    `theta <-> pi/2 - theta` and side-vertex reversal.  This suggests the
+    remaining proof can split into a slack elimination for all non-tight
+    branch/vertex cases plus a one-angle calculation for these two equality
+    families.
+    The standalone diagnostic `scripts/audit_three_region_target.py` compares
+    this iff target against exact current atlas rows without modifying atlas
+    inputs; with `--samples 1000 --tolerance 1e-8` it checks 110276 exact rows,
+    skips 809 numerically boundary-adjacent rows, and finds zero mismatches.
+    Import or replace the remaining upper-bound proof when available.
+
+    The analogous strip target for `N_max=4` is `T_4(w) <= h < T_5(w)`.
+    Splicing `sqrt(16-w^2)` in the very-narrow range, `2/w` in the proved wide
+    range, and the common-orientation alternating five-center transition
+    threshold in between matches every exact strip row up to numerical boundary
+    leakage, and predicts exactly the currently unresolved strip rows with
+    stored bounds `4..5`.  In the non-strip part, however, the complete
+    `N_max=4` boundary is not yet identified.  Inside `[1,2) x [1,2)`, the
+    naive four-corner/no-corner-centre-five candidate predicts all current
+    unresolved `4..5` rows, but it is already too weak as a full theorem target:
+    layered-row and witness sources prove `N_max=5` in some rectangles below
+    the corner-centre hyperbola, for example around `1.10 x 1.98`.  The
+    near-square five-center threshold therefore needs a separate structural
+    analysis before the `N_max=4` iff theorem can be stated.
     The old lexicographically first `N_max` gaps `0.15 x 1.99`,
     `0.15 x 2.99`, `0.15 x 3.99`, `0.21 x 1.98`, and `0.21 x 2.98` are now
     explained by endpoint-line chord obstructions rather than by isolated SAT
