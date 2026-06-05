@@ -184,6 +184,14 @@ reports `lp-obstruction`, `potential-cycle-horizontal-lock-span`,
 `non-rising-contact`, and `affine-obstruction`.  This is a deliberate false
 obstruction, not a candidate jump, because the packing is axis-parallel and is
 covered by the tilted-grid/grid-capacity no-jump argument.
+The mixed variant
+`--mixed-horizontal-lock-probes --trials 1000 --k-min 7 --k-max 12 --seed 20260616 --candidate-limit 300 --max-obstructions 0`
+replaces the exact row by an alternating row of axis-parallel and tilted
+squares.  It diagnosed 300 jump-wall-shaped candidates, all
+`rotating-all-active-squeezable`, and all 300 had an actual horizontal-lock
+span.  All 300 were still
+`vertical-stretch-non-rising-contact` and `affine-obstruction`, so this run
+separates the useful rotating test from the weaker fixed-orientation filters.
 A saved-witness run
 `scripts/threshold_squeeze_lp.py witnesses/candidates --summary-only --show-potential-cycle --show-vertical-stretch --show-affine --contact-tolerance 1e-4 --slack-tolerance 1e-6 --max-axis-choices 1000000`
 found no LP obstruction: 64 witnesses had width slack, 9 had no near contacts,

@@ -3089,6 +3089,25 @@ test for the remaining higher-order issue: horizontal-lock spans can defeat
 the first-order filters even when tilted-grid or other higher-order motions
 remove the apparent obstruction.
 
+The variant \texttt{--mixed-horizontal-lock-probes} replaces the exact
+axis-parallel row by an alternating row of axis-parallel and tilted squares,
+still with horizontal-lock contacts along the spanning row.  In the bounded
+run
+\[
+\begin{gathered}
+\texttt{--mixed-horizontal-lock-probes --trials 1000}\\
+\texttt{--k-min 7 --k-max 12 --seed 20260616}\\
+\texttt{--candidate-limit 300 --max-obstructions 0}
+\end{gathered}
+\]
+the script diagnosed \(300\) jump-wall-shaped candidates.  All \(300\) were
+all-active rotating-squeezable, even though all \(300\) were affine
+obstructions and had a non-rising contact for the weaker fixed-orientation
+tests.  The horizontal-lock diagnostic reported a spanning horizontal-lock
+component in all \(300\) cases.  Thus a mixed horizontal-lock span is not, by
+itself, a plausible jump mechanism; it still has to evade the stronger
+rotating-squeeze deformation.
+
 The saved witness candidates in \texttt{witnesses/candidates} also give no
 current obstruction to the local criteria: running
 \texttt{scripts/threshold\_squeeze\_lp.py} on that directory with

@@ -9,6 +9,9 @@ jump-wall shape from Chapter ``threshold_continuity``, and applies both the
 linear rotating-squeeze test, the fixed-orientation affine and vertical-stretch
 tests, and the horizontal-lock potential-cycle test.
 
+It also has targeted exact and mixed horizontal-lock probe modes for testing
+the spanning-lock obstruction branch.
+
 The script is exploratory only: it does not import witnesses, update atlas
 CSVs, or participate in atlas closure.
 """
@@ -272,6 +275,78 @@ def random_horizontal_lock_probe(
     return packing
 
 
+def bounding_half_width(theta: float) -> float:
+    return 0.5 * (abs(math.cos(theta)) + abs(math.sin(theta)))
+
+
+def random_mixed_horizontal_lock_probe(
+    square_count: int,
+    rng: random.Random,
+    row_length: int | None,
+    row_max: int,
+    tilt_min: float,
+    tilt_max: float,
+    vertical_jitter: float,
+    tangential_limit: float,
+    validity_tolerance: float,
+    attachment_attempts: int,
+) -> Packing | None:
+    if square_count < 5:
+        return None
+
+    if row_length is None:
+        row_limit = max(3, min(row_max, square_count - 2))
+        odd_lengths = [length for length in range(3, row_limit + 1) if length % 2 == 1]
+        if not odd_lengths:
+            return None
+        row_length = rng.choice(odd_lengths)
+    if not 3 <= row_length <= square_count - 2 or row_length % 2 == 0:
+        return None
+
+    specs: list[tuple[float, float, float]] = [(0.0, 0.0, 0.0)]
+    x = 0.0
+    y = 0.0
+    previous_theta = 0.0
+    for index in range(1, row_length):
+        theta = 0.0
+        if index % 2 == 1:
+            theta = rng.uniform(tilt_min, tilt_max)
+        x += bounding_half_width(previous_theta) + bounding_half_width(theta)
+        y += rng.uniform(-vertical_jitter, vertical_jitter)
+        specs.append((x, y, theta))
+        previous_theta = theta
+
+    # Left endpoint attachments force exposed vertical overlap with the row.
+    specs.extend([(0.0, 1.0, 0.0), (0.0, -1.0, 0.0)])
+    if len(specs) + 2 <= square_count:
+        row_end_x, row_end_y, _ = specs[row_length - 1]
+        specs.extend(
+            [
+                (row_end_x, row_end_y + 1.0, 0.0),
+                (row_end_x, row_end_y - 1.0, 0.0),
+            ]
+        )
+
+    if len(specs) > square_count:
+        specs = specs[:square_count]
+
+    while len(specs) < square_count:
+        for _ in range(attachment_attempts):
+            candidate = one_contact_square(specs, rng, tangential_limit)
+            if is_valid_packing(
+                normalize([*specs, candidate]), validity_tolerance
+            ):
+                specs.append(candidate)
+                break
+        else:
+            return None
+
+    packing = normalize(specs)
+    if not is_valid_packing(packing, validity_tolerance):
+        return None
+    return packing
+
+
 def rotate_packing(packing: Packing, angle: float) -> Packing:
     cosine = math.cos(angle)
     sine = math.sin(angle)
@@ -399,6 +474,14 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "--mixed-horizontal-lock-probes",
+        action="store_true",
+        help=(
+            "Generate horizontal-lock row probes whose spanning row alternates "
+            "axis-parallel and tilted squares."
+        ),
+    )
+    parser.add_argument(
         "--horizontal-lock-row-max",
         type=int,
         default=5,
@@ -412,6 +495,24 @@ def parse_args() -> argparse.Namespace:
             "Use a fixed initial row length for --horizontal-lock-probes; "
             "0 chooses one randomly up to --horizontal-lock-row-max."
         ),
+    )
+    parser.add_argument(
+        "--mixed-lock-tilt-min",
+        type=float,
+        default=0.15,
+        help="Minimum tilt angle in radians for mixed horizontal-lock row probes.",
+    )
+    parser.add_argument(
+        "--mixed-lock-tilt-max",
+        type=float,
+        default=0.75,
+        help="Maximum tilt angle in radians for mixed horizontal-lock row probes.",
+    )
+    parser.add_argument(
+        "--mixed-lock-vertical-jitter",
+        type=float,
+        default=0.03,
+        help="Maximum stepwise vertical jitter for mixed horizontal-lock rows.",
     )
     parser.add_argument(
         "--horizontal-lock-attachment-attempts",
@@ -442,6 +543,15 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    if args.horizontal_lock_probes and args.mixed_horizontal_lock_probes:
+        raise SystemExit(
+            "Choose only one of --horizontal-lock-probes and "
+            "--mixed-horizontal-lock-probes."
+        )
+    if not (
+        0.0 <= args.mixed_lock_tilt_min <= args.mixed_lock_tilt_max <= math.pi / 2.0
+    ):
+        raise SystemExit("Mixed horizontal-lock tilt bounds must lie in [0, pi/2].")
     rng = random.Random(args.seed)
     summary: Counter[str] = Counter()
     potential_summary: Counter[str] = Counter()
@@ -463,7 +573,22 @@ def main() -> None:
 
     for square_count in range(args.k_min, args.k_max + 1):
         for _ in range(args.trials):
-            if args.horizontal_lock_probes:
+            if args.mixed_horizontal_lock_probes:
+                packing = random_mixed_horizontal_lock_probe(
+                    square_count,
+                    rng,
+                    args.horizontal_lock_row_length or None,
+                    args.horizontal_lock_row_max,
+                    args.mixed_lock_tilt_min,
+                    args.mixed_lock_tilt_max,
+                    args.mixed_lock_vertical_jitter,
+                    args.tangential_offset,
+                    args.validity_tolerance,
+                    args.horizontal_lock_attachment_attempts,
+                )
+                if packing is None:
+                    continue
+            elif args.horizontal_lock_probes:
                 packing = random_horizontal_lock_probe(
                     square_count,
                     rng,
@@ -491,7 +616,7 @@ def main() -> None:
                 if packing is None:
                     continue
             valid_count += 1
-            if args.horizontal_lock_probes:
+            if args.horizontal_lock_probes or args.mixed_horizontal_lock_probes:
                 candidates = horizontal_lock_candidates(
                     packing, args.contact_tolerance, args.max_axis_choices
                 )
