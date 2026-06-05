@@ -211,6 +211,77 @@ These are the continuous exact bands proved in this chapter.  The atlas view at
 the end of the chapter may contain additional resolved grid cells, but those
 cells are not used here as continuous-region theorems.
 
+\section{How three centers appear}
+
+For \(w=\min(a,b)<1\), the first three-center constructions are strip
+constructions.  In very narrow rectangles the diagonal chain is optimal for a
+long initial range.  In wider strips, three centers appear either as an
+alternating \(45^\circ\) chain or as the two-column sheared construction from
+Proposition~\ref{prop:two-column-odd-chain}.
+
+The exact-bands theorem above is assembled from the obstruction chapter and the
+construction chapter.  It is deliberately stated in terms of continuous bands
+proved here; the atlas figure at the end of the chapter may show additional
+resolved grid cells, but those sampled facts are not used as continuous-region
+theorems.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.44\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.2, every node/.style={font=\scriptsize}]
+  \def\w{0.78}
+  \def\s{0.63}
+  \def\h{1.28}
+  \fill[black!3] (0,0) rectangle (\w,\h);
+  \draw[black!65, thick] (0,0) rectangle (\w,\h);
+  \draw[blue!65!black, rotate around={39:(0,0)}] (-0.5,-0.5) rectangle (0.5,0.5);
+  \draw[blue!65!black, rotate around={39:(\w,\s)}] ({\w-0.5},{\s-0.5}) rectangle ({\w+0.5},{\s+0.5});
+  \draw[blue!65!black, rotate around={39:(0,\h)}] (-0.5,{\h-0.5}) rectangle (0.5,{\h+0.5});
+  \foreach \p in {(0,0),(\w,\s),(0,\h)} {
+    \fill[blue!70!black] \p circle (1.6pt);
+  }
+  \draw[blue!70!black, thick] (0,0) -- (\w,\s) -- (0,\h);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.15, every node/.style={font=\scriptsize}]
+  \def\w{0.58}
+  \def\gap{0.84}
+  \def\h{1.68}
+  \fill[black!3] (0,0) rectangle (\w,\h);
+  \draw[black!65, thick] (0,0) rectangle (\w,\h);
+  \foreach \x/\y in {0/0,\w/\gap,0/\h} {
+    \draw[cyan!65!black, rotate around={45:(\x,\y)}] ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
+    \fill[cyan!70!black] (\x,\y) circle (1.6pt);
+  }
+  \draw[cyan!70!black, thick] (0,0) -- (\w,\gap) -- (0,\h);
+  \draw[<->] ({\w+0.18},0) -- ({\w+0.18},\gap)
+    node[midway, right] {\(\lambda(w)\)};
+  \draw[<->] ({\w+0.18},\gap) -- ({\w+0.18},\h)
+    node[midway, right] {\(\lambda(w)\)};
+\end{tikzpicture}
+\end{minipage}
+\caption{Two standard ways three centers first enter a strip.  Left: the
+wide-strip two-column construction.  Right: the alternating \(45^\circ\) chain,
+where consecutive centers switch sides of the strip.}
+\label{fig:three-square-patterns}
+\end{figure}
+
+\input{doc/chapters/nmax_three_strips}
+
+\section{Exact three-square bands}
+
+\begin{proof}[Proof of Theorem~\ref{thm:three-square-exact-bands}]
+The first case is Theorem~\ref{thm:exact-very-narrow-strip}.  The second is
+Corollary~\ref{cor:exact-axis-chain-band} with \(n=3\).  The third is
+Corollary~\ref{cor:exact-alternating-chain-band} with \(n=3\).  The fourth is
+Corollary~\ref{cor:exact-wide-sheared-strip-bands} in the band
+\(\tau_3\leq h<\tau_4\), where
+\(\tau_3=1/w\) and \(\tau_4=1/w+d(w)\).
+\end{proof}
+
 \begin{theorem}[Proved three-square region outside the lower transition strip]
 \label{thm:three-square-region-outside-transition}
 Let
@@ -4142,78 +4213,6 @@ Proposition~\ref{prop:four-center-transition-constructions}, and for
 \(1/\sqrt2\leq w<1\) by Corollary~\ref{prop:four-square-sheared-grid}.  This
 contradicts \(\Nmax(a,b)=3\), so \(h<T_4(w)\).
 \end{proof}
-
-\section{How three centers appear}
-
-For \(w=\min(a,b)<1\), the first three-center constructions are strip
-constructions.  In very narrow rectangles the diagonal chain is optimal for a
-long initial range.  In wider strips, three centers appear either as an
-alternating \(45^\circ\) chain or as the two-column sheared construction from
-Proposition~\ref{prop:two-column-odd-chain}.
-
-The exact-bands theorem at the beginning of the chapter is assembled from the
-obstruction chapter and the construction chapter.  It is deliberately stated in
-terms of continuous bands proved here; the atlas figure below may show
-additional resolved grid cells, but those sampled facts are not used as
-continuous-region theorems.
-
-\input{doc/chapters/nmax_three_strips}
-
-\section{Exact three-square bands}
-
-\begin{proof}[Proof of Theorem~\ref{thm:three-square-exact-bands}]
-The first case is Theorem~\ref{thm:exact-very-narrow-strip}.  The second is
-Corollary~\ref{cor:exact-axis-chain-band} with \(n=3\).  The third is
-Corollary~\ref{cor:exact-alternating-chain-band} with \(n=3\).  The fourth is
-Corollary~\ref{cor:exact-wide-sheared-strip-bands} in the band
-\(\tau_3\leq h<\tau_4\), where
-\(\tau_3=1/w\) and \(\tau_4=1/w+d(w)\).
-\end{proof}
-
-\begin{figure}[htbp]
-\centering
-\begin{minipage}{0.44\textwidth}
-\centering
-\begin{tikzpicture}[scale=1.2, every node/.style={font=\scriptsize}]
-  \def\w{0.78}
-  \def\s{0.63}
-  \def\h{1.28}
-  \fill[black!3] (0,0) rectangle (\w,\h);
-  \draw[black!65, thick] (0,0) rectangle (\w,\h);
-  \draw[blue!65!black, rotate around={39:(0,0)}] (-0.5,-0.5) rectangle (0.5,0.5);
-  \draw[blue!65!black, rotate around={39:(\w,\s)}] ({\w-0.5},{\s-0.5}) rectangle ({\w+0.5},{\s+0.5});
-  \draw[blue!65!black, rotate around={39:(0,\h)}] (-0.5,{\h-0.5}) rectangle (0.5,{\h+0.5});
-  \foreach \p in {(0,0),(\w,\s),(0,\h)} {
-    \fill[blue!70!black] \p circle (1.6pt);
-  }
-  \draw[blue!70!black, thick] (0,0) -- (\w,\s) -- (0,\h);
-  \node[anchor=north west] at (0,\h) {two-column chain};
-\end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}{0.48\textwidth}
-\centering
-\begin{tikzpicture}[scale=1.15, every node/.style={font=\scriptsize}]
-  \def\w{0.58}
-  \def\gap{0.84}
-  \def\h{1.68}
-  \fill[black!3] (0,0) rectangle (\w,\h);
-  \draw[black!65, thick] (0,0) rectangle (\w,\h);
-  \foreach \x/\y in {0/0,\w/\gap,0/\h} {
-    \draw[cyan!65!black, rotate around={45:(\x,\y)}] ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
-    \fill[cyan!70!black] (\x,\y) circle (1.6pt);
-  }
-  \draw[cyan!70!black, thick] (0,0) -- (\w,\gap) -- (0,\h);
-  \draw[<->] ({\w+0.18},0) -- ({\w+0.18},\gap)
-    node[midway, right] {\(\lambda(w)\)};
-  \draw[<->] ({\w+0.18},\gap) -- ({\w+0.18},\h)
-    node[midway, right] {\(\lambda(w)\)};
-\end{tikzpicture}
-\end{minipage}
-\caption{Two standard ways three centers first enter a strip.  Left: the
-wide-strip two-column construction.  Right: the alternating \(45^\circ\) chain,
-where consecutive centers switch sides of the strip.}
-\label{fig:three-square-patterns}
-\end{figure}
 
 \section{Atlas view}
 
