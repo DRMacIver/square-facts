@@ -2617,9 +2617,16 @@ one of these random obstructions that survives either the all-active
 rotating-squeeze test or the horizontal-lock potential-cycle test.  For
 example, the deterministic runs with seeds \(20260610\) and \(20260611\)
 reported \(972\) and \(862\) jump-wall-shaped candidates respectively, all
-potential-cycle squeezable and all all-active rotating-squeezable.  The forest
-corollary explains why generic nonhorizontal contact trees should be easy to
-squeeze.
+potential-cycle squeezable and all all-active rotating-squeezable.  The newer
+fixed-orientation filters are weaker on these samples, which is useful
+diagnostic information: in the pure-tree run, \(934\) candidates were
+vertical-stretch squeezable, \(38\) had a non-rising contact, \(2\) more were
+affine-all-active squeezable, and \(36\) remained affine obstructions.  In the
+double-contact run, the corresponding counts were \(756\), \(106\), \(6\), and
+\(100\).  Thus the affine obstruction is still only a first-order local
+signal here; every such candidate in these runs was removed by the stronger
+rotating-squeeze test.  The forest corollary explains why generic
+nonhorizontal contact trees should be easy to squeeze.
 
 The saved witness candidates in \texttt{witnesses/candidates} also give no
 current obstruction to the local criteria: running

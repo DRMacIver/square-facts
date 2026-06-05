@@ -80,11 +80,11 @@ which every tight separating axis fails to open under the vertical-stretch
 squeeze.  Its horizontal-lock subgraph must either span from the left-exposed
 side to the right-exposed side, or the remaining nonlocked contacts must force
 a positive cycle in the vertical-velocity potential system.  In particular,
-without a
-horizontal-lock span, the nonlocked contacts must contain a cycle crossing the
-`L`/`R`/`0` exposure labels of the horizontal-lock components; in the forest
-case this reduces to a left-to-right horizontal-lock path, with every locked
-edge incident to an axis-parallel square.  A jump point must also beat the
+without a horizontal-lock span, the nonlocked contacts must contain a cycle
+crossing the `L`/`R`/`0` exposure labels of the horizontal-lock components; in
+the forest case this reduces to a left-to-right horizontal-lock path, with
+every locked edge incident to an axis-parallel square.  A jump point must also
+beat the
 integer-grid capacity of the floored rectangle:
 `k > (floor(a) + 1)(floor(T_k(a)) + 1)`, and the global center bound must
 exceed that floored-grid capacity by at least one.  Equivalently, writing
@@ -137,7 +137,13 @@ deterministic run
 jump-wall-shaped candidates, all `rotating-all-active-squeezable` and all
 `potential-cycle-squeezable`; the double-contact run
 `--trials 500 --k-min 5 --k-max 9 --seed 20260611 --double-contact-probability 0.55`
-found 862 candidates with the same two statuses.
+found 862 candidates with the same two statuses.  With the newer
+fixed-orientation filters, the pure-tree run had 934
+`vertical-stretch-squeezable`, 38 `non-rising-contact`, 934
+`affine-vertical-stretch-squeezable`, 2 `affine-all-active-squeezable`, and 36
+`affine-obstruction` candidates.  The double-contact run had the corresponding
+counts 756, 106, 756, 6, and 100.  All affine obstructions in these two runs
+were still `rotating-all-active-squeezable`.
 A saved-witness run
 `scripts/threshold_squeeze_lp.py witnesses/candidates --summary-only --show-potential-cycle --show-vertical-stretch --show-affine --contact-tolerance 1e-4 --slack-tolerance 1e-6 --max-axis-choices 1000000`
 found no LP obstruction: 64 witnesses had width slack, 9 had no near contacts,
