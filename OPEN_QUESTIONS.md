@@ -59,8 +59,9 @@ principle, semialgebraic finiteness of the jump set for each fixed `k`, exact
 continuity for `k <= 4`, two all-`k` exact strip ranges, and several local
 squeezing criteria.  A counterexample is now forced into a narrow shape: it
 must have a genuine left jump, every packing along the jump wall must have full
-horizontal span with overlapping exposed vertical ranges, and the relevant
-contact graph must fail the finite-order pathwise, linear rotating, and
+horizontal span with overlapping exposed vertical ranges, and each such packing
+must contain a contact-graph component meeting both exposed sides.  That
+spanning component must fail the finite-order pathwise, linear rotating, and
 fixed-orientation infinitesimal squeezing tests.  The diagnostic script
 `scripts/threshold_squeeze_lp.py` implements the finite LP check for the linear
 rotating test on saved witness files.
@@ -74,8 +75,9 @@ Concrete subquestions:
 - Which first-order obstructions are false obstructions of the same kind as
   horizontal rows and finite grids, where a quadratic or tilted deformation
   removes the apparent jump?
-- Can targeted contact-graph searches find a realizable packing that fails the
-  LP obstruction and is not explained by a known higher-order squeeze?
+- Can targeted searches for left-to-right contact components find a realizable
+  packing that fails the LP obstruction and is not explained by a known
+  higher-order squeeze?
 
 Useful next artifacts would be a geometric interpretation of the Farkas stress
 certificates produced by `scripts/threshold_squeeze_lp.py`, a library of
