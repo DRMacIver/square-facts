@@ -187,13 +187,98 @@ displayed formula.  The pieces agree at
 \(\xi,1/\sqrt2,\sqrt2,\eta\), and \(2\), so \(\mathcal T_3\) is continuous.
 \end{proof}
 
+\section{Integer-grid corners are not jumps}
+
+The first place one might look for a jump is an integer grid.  For example, six
+centers fit in a \(2\times1\) rectangle, and the axis-parallel grid itself
+cannot simply be squeezed horizontally.  The following construction shows that
+this apparent obstruction is not real: every rectangular integer grid has a
+nearby tilted version with slightly smaller width and only slightly larger
+height.
+
+\begin{proposition}[Tilted rectangular grids]
+\label{prop:tilted-rectangular-grids}
+Let \(q,r\geq2\), let \(0<c\leq1\), and put
+\[
+  s=\sqrt{1-c^2}.
+\]
+Then
+\[
+  \Nmax\left((q-1)c,\frac{r-1}{c}+(q-1)s\right)\geq qr.
+\]
+\end{proposition}
+
+\begin{proof}
+Use the common square axes
+\[
+  u=(c,s),\qquad v=(-s,c),
+\]
+and place centers at
+\[
+  P_{m,n}=\left(mc,\,ms+\frac n c\right),
+  \qquad
+  0\leq m<q,\quad 0\leq n<r .
+\]
+The horizontal span is \((q-1)c\), and the vertical span is
+\((q-1)s+(r-1)/c\).
+
+It remains to check disjointness.  The difference between two centers is
+\[
+  P_{m',n'}-P_{m,n}
+  =
+  (m'-m)u+(n'-n)\left(0,\frac1c\right).
+\]
+If \(n'=n\), then \(m'\ne m\), and the projection onto \(u\) has absolute value
+\[
+  |m'-m|\geq1.
+\]
+If \(n'\ne n\), then the projection onto \(v\) has absolute value
+\[
+  \left|(n'-n)\left(0,\frac1c\right)\cdot v\right|
+  =
+  |n'-n|\geq1,
+\]
+because \(u\cdot v=0\) and \((0,1/c)\cdot v=1\).  Thus every pair is separated
+by at least one unit on a common square axis.
+\end{proof}
+
+\begin{corollary}[No grid jump from the left]
+\label{cor:no-grid-jump-from-left}
+Let \(q,r\geq2\).  For \(0<a\leq q-1\),
+\[
+  \mathcal T_{qr}(a)
+  \leq
+  \frac{(r-1)(q-1)}{a}
+  +(q-1)\sqrt{1-\frac{a^2}{(q-1)^2}}.
+\]
+In particular,
+\[
+  \limsup_{a\uparrow q-1}\mathcal T_{qr}(a)\leq r-1
+  =\mathcal T_{qr}(q-1).
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:tilted-rectangular-grids} with
+\(c=a/(q-1)\).  At \(a=q-1\), the ordinary \(q\times r\) integer grid gives
+\(\mathcal T_{qr}(q-1)\leq r-1\), while the center bound gives
+\[
+  \Nmax(q-1,b)\leq q(b+1)<qr
+\]
+whenever \(b<r-1\).  Hence \(\mathcal T_{qr}(q-1)=r-1\).
+\end{proof}
+
 \section{What remains open}
 
 Proposition~\ref{prop:threshold-right-continuity} reduces the general
 continuity question to left continuity.  The first thresholds do not show any
 jump: \(\mathcal T_1,\mathcal T_2,\mathcal T_3\) are continuous, and the
-explicit formulas above have only finitely many smooth pieces.  For larger
-\(k\), a discontinuity would have to come from a genuinely critical-width
-packing, one that exists at width \(a\) but forces a positive height increase
-under every small decrease of the width.  No such example is presently isolated
-in the results proved in this book.
+explicit formulas above have only finitely many smooth pieces.  Nor can a jump
+come merely from an integer grid, by
+Corollary~\ref{cor:no-grid-jump-from-left}.
+
+For larger \(k\), a discontinuity would therefore have to come from a genuinely
+critical-width packing, one that exists at width \(a\), is not explained by the
+tilted-grid deformation above, and forces a positive height increase under
+every small decrease of the width.  No such example is presently isolated in
+the results proved in this book.
