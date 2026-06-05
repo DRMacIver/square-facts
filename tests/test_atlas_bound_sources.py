@@ -61,6 +61,48 @@ def test_one_three_one_d250_layered_row_threshold() -> None:
     assert layered_row_threshold(construction, 100) == (5, 114, 187)
 
 
+def test_one_three_one_strip_layered_row_thresholds() -> None:
+    expected = {
+        "layered_rows:1-3-1:D18097:den76": (
+            LayeredRowConstruction(
+                "layered_rows:1-3-1:D18097:den76",
+                (1, 3, 1),
+                (76, 111),
+                76,
+                (0, -41, 70),
+            ),
+            (5, 113, 189),
+        ),
+        "layered_rows:1-3-1:D1994:den25": (
+            LayeredRowConstruction(
+                "layered_rows:1-3-1:D1994:den25",
+                (1, 3, 1),
+                (25, 37),
+                25,
+                (0, -13, 24),
+            ),
+            (5, 112, 192),
+        ),
+        "layered_rows:1-3-1:D13:den2": (
+            LayeredRowConstruction(
+                "layered_rows:1-3-1:D13:den2",
+                (1, 3, 1),
+                (2, 3),
+                2,
+                (0, -1, 2),
+            ),
+            (5, 111, 195),
+        ),
+    }
+    constructions = {
+        construction.source: construction for construction in LAYERED_ROW_CONSTRUCTIONS
+    }
+
+    for source, (construction, threshold) in expected.items():
+        assert constructions[source] == construction
+        assert layered_row_threshold(construction, 100) == threshold
+
+
 def test_targeted_cell_cover_certificates() -> None:
     for a_index, b_index, columns, rows, upper in TARGETED_CELL_COVER_CERTIFICATES:
         assert targeted_cell_cover_bound(a_index, b_index, 100) == (
