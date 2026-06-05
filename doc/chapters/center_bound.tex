@@ -29,6 +29,52 @@ For a unit square \(Q\) and a rectangle \(R\), define
 Here \(Q\cap\partial R\) is measured by one-dimensional length along the four
 sides of \(R\).
 
+The weights are chosen so that the total score of a packing is easy to count.
+Area inside \(R\) has full weight, a trace along an edge of \(R\) has half
+weight, and a corner of \(R\) covered by a square has quarter weight.  These
+edge and corner terms compensate for the parts of a square that have been
+clipped away by the rectangle boundary.  The difficult local point is that a
+unit square whose center remains in \(R\) always keeps at least one unit of this
+weighted mass.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.25, every node/.style={font=\scriptsize}]
+  \def\a{3.45}
+  \def\b{2.15}
+  \fill[black!3] (0,0) rectangle (\a,\b);
+  \draw[black!65, thick] (0,0) rectangle (\a,\b);
+
+  \begin{scope}
+    \clip (0,0) rectangle (\a,\b);
+    \fill[blue!14, rotate around={28:(0.42,0.36)}]
+      (-0.08,-0.14) rectangle (0.92,0.86);
+  \end{scope}
+  \draw[blue!65!black, thick, rotate around={28:(0.42,0.36)}]
+    (-0.08,-0.14) rectangle (0.92,0.86);
+
+  \begin{scope}
+    \clip[rotate around={28:(0.42,0.36)}]
+      (-0.08,-0.14) rectangle (0.92,0.86);
+    \draw[red!70!black, line width=2pt] (0,0) rectangle (\a,\b);
+  \end{scope}
+  \draw[black!65, thick] (0,0) rectangle (\a,\b);
+
+  \fill[blue!70!black] (0.42,0.36) circle (1.5pt)
+    node[anchor=south west] {center};
+  \fill[red!70!black] (0,0) circle (1.8pt)
+    node[anchor=north east] {\(\frac14\)};
+  \node[blue!65!black] at (1.05,0.95) {\(Q\)};
+  \node[anchor=south east] at (\a,\b) {\(R\)};
+  \node[align=left, anchor=west] at (1.35,0.55)
+    {blue: area term\\red: boundary/corner terms};
+\end{tikzpicture}
+\caption{The rectangle score for one square.  The portion of \(Q\) inside
+\(R\) contributes area, the red boundary traces contribute with weight
+\(1/2\), and a covered rectangle corner contributes with weight \(1/4\).}
+\label{fig:rectangle-score}
+\end{figure}
+
 \begin{lemma}[One-square score]\label{lem:one-square-score}
 If \(Q\) is a unit square whose center lies in \(R\), then
 \[
