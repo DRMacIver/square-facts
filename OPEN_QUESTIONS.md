@@ -77,10 +77,10 @@ Concrete subquestions:
 - Can targeted contact-graph searches find a realizable packing that fails the
   LP obstruction and is not explained by a known higher-order squeeze?
 
-Useful next artifacts would be a Farkas-dual stress formulation of
-Proposition `rotating-squeeze-linear-program`, a library of second-order
-squeeze lemmas for common false obstructions, and a reproducible search report
-for small contact graphs that survive the current LP filter.
+Useful next artifacts would be a geometric interpretation of the Farkas stress
+certificates produced by `scripts/threshold_squeeze_lp.py`, a library of
+second-order squeeze lemmas for common false obstructions, and a reproducible
+search report for small contact graphs that survive the current LP filter.
 
 ## Fractional Center-Packing Deficit
 

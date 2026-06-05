@@ -1298,6 +1298,38 @@ Proposition~\ref{prop:threshold-right-continuity} supplies the matching lower
 bound for the left limit.
 \end{proof}
 
+\begin{corollary}[No jump at the zero-height endpoint]
+\label{cor:no-zero-height-endpoint-jump}
+For every \(k\geq1\), the threshold \(\mathcal T_k\) is continuous at
+\(a=k-1\).  More explicitly, for \(k\geq2\) and \(0<a\leq k-1\),
+\[
+  \mathcal T_k(a)
+  \leq
+  (k-1)\sqrt{1-\frac{a^2}{(k-1)^2}},
+\]
+and therefore
+\[
+  \lim_{a\uparrow k-1}\mathcal T_k(a)=0=\mathcal T_k(k-1).
+\]
+\end{corollary}
+
+\begin{proof}
+The case \(k=1\) is immediate from
+Proposition~\ref{prop:first-two-global-thresholds}.  For \(k\geq2\), apply
+Corollary~\ref{cor:no-finite-grid-pattern-jump-from-left} to the row
+\[
+  S=\{0,1,\ldots,k-1\}\times\{0\},
+\]
+which has horizontal span \(q=k-1\) and vertical span \(r=0\).  This gives the
+displayed upper bound.  The right-hand side tends to \(0\) as
+\(a\uparrow k-1\), while \(\mathcal T_k\geq0\).  Finally,
+\(\mathcal T_k(k-1)=0\), because \(k\) centers at
+\[
+  (0,0),(1,0),\ldots,(k-1,0)
+\]
+are realized by touching axis-parallel unit squares.
+\end{proof}
+
 \begin{corollary}[No grid jump from the left]
 \label{cor:no-grid-jump-from-left}
 Let \(q,r\geq2\).  For \(0<a\leq q-1\),
