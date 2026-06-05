@@ -815,6 +815,79 @@ transported axes.  There are only four possible transported side axes for each
 pair of squares, so only finitely many axis choices have to be tested.
 \end{proof}
 
+\begin{proposition}[Farkas certificates for rotating obstructions]
+\label{prop:rotating-squeeze-farkas-certificate}
+Fix a packing whose horizontal center span is \(a\), and choose one
+zero-margin transported side axis for each contacting pair.  Form the linear
+system from Proposition~\ref{prop:rotating-squeeze-linear-program}, but
+normalize the strict inequalities as
+\[
+  \dot x_i-\dot x_j\geq1 \qquad(i\in L,\ j\in R)
+\]
+and
+\[
+  m'_{ij}(0+)\geq1
+\]
+for the chosen contacting pairs.  Write the resulting finite system as
+\[
+  Gz\geq h,
+\]
+where \(z\) consists of the center velocities, angular velocities, and
+auxiliary absolute-value variables.  The entries of \(h\) are \(1\) for the
+displayed exposed-span and contact-opening inequalities, and \(0\) for the
+auxiliary inequalities \(t\geq\zeta\) and \(t\geq-\zeta\).
+
+Then this fixed choice of transported axes fails the linear rotating squeezing
+test if and only if there is a vector \(\lambda\geq0\) such that
+\[
+  \lambda^T G=0,
+  \qquad
+  \lambda^T h>0.
+\]
+Thus a failed fixed-axis rotating squeeze has a finite nonnegative dual
+certificate: a positive combination of the required exposed contractions and
+contact openings is balanced exactly by the auxiliary absolute-value
+constraints.
+\end{proposition}
+
+\begin{proof}
+The unnormalized rotating squeeze inequalities are homogeneous in the velocity
+and auxiliary variables.  If all required exposed contractions and contact
+openings are strict, then scaling all variables by a sufficiently large
+positive constant makes every strict inequality at least \(1\).  Conversely,
+the normalized system plainly implies the original strict inequalities.
+Therefore failure of the fixed-axis rotating squeeze test is exactly
+infeasibility of \(Gz\geq h\).
+
+The displayed alternative is the standard Farkas lemma for a finite system of
+linear inequalities.  If such a \(\lambda\) exists, then any putative solution
+would give
+\[
+  0=(\lambda^T G)z=\lambda^T(Gz)\geq \lambda^T h>0,
+\]
+a contradiction.  Conversely, Farkas' lemma supplies such a nonnegative
+multiplier whenever \(Gz\geq h\) is infeasible.
+\end{proof}
+
+\begin{corollary}[Jump walls carry rotating stress certificates]
+\label{cor:jump-wall-rotating-stress}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  For every choice of one
+zero-margin transported side axis on each contacting pair, the normalized
+linear rotating squeeze system has a Farkas certificate of the kind described
+in Proposition~\ref{prop:rotating-squeeze-farkas-certificate}.
+\end{corollary}
+
+\begin{proof}
+If some fixed choice of transported axes had no such certificate, then
+Proposition~\ref{prop:rotating-squeeze-farkas-certificate} would make the
+normalized linear system feasible.  By
+Proposition~\ref{prop:rotating-squeeze-linear-program} and
+Corollary~\ref{cor:linear-rotating-squeezing}, the packing would be
+left-squeezable.  This contradicts the same left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
+\end{proof}
+
 \begin{remark}[Diagnostic implementation]
 The repository includes a companion diagnostic script,
 \texttt{scripts/threshold\_squeeze\_lp.py}, which applies this finite LP check
@@ -1316,4 +1389,6 @@ infinitesimal fixed-orientation squeezing tests must fail.  No such example is
 presently isolated in the results proved in this book; by
 Proposition~\ref{prop:rotating-squeeze-linear-program}, the linear rotating
 part of this obstruction is a finite linear-programming check once the contact
-graph and transported side axes are fixed.
+graph and transported side axes are fixed, and
+Proposition~\ref{prop:rotating-squeeze-farkas-certificate} turns each failed
+fixed-axis check into a finite stress certificate.
