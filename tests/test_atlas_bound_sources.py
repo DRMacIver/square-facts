@@ -3,15 +3,29 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from atlas_bound_sources import targeted_cell_cover_bound, upper_bound
+from atlas_bound_sources import (
+    TARGETED_CELL_COVER_CERTIFICATES,
+    targeted_cell_cover_bound,
+    upper_bound,
+)
 
 
-def test_targeted_cell_cover_certificate() -> None:
-    assert targeted_cell_cover_bound(152, 159, 100) == (5, "cell_cover:12x13")
-    assert targeted_cell_cover_bound(159, 152, 100) == (5, "cell_cover:13x12")
-    assert upper_bound(152, 159, 100, include_cell_cover=True) == (
+def test_targeted_cell_cover_certificates() -> None:
+    for a_index, b_index, columns, rows, upper in TARGETED_CELL_COVER_CERTIFICATES:
+        assert targeted_cell_cover_bound(a_index, b_index, 100) == (
+            upper,
+            f"cell_cover:{columns}x{rows}",
+        )
+        assert targeted_cell_cover_bound(b_index, a_index, 100) == (
+            upper,
+            f"cell_cover:{rows}x{columns}",
+        )
+
+
+def test_targeted_cell_cover_updates_upper_bound() -> None:
+    assert upper_bound(118, 196, 100, include_cell_cover=True) == (
         5,
-        "cell_cover:12x13",
+        "cell_cover:6x22",
     )
 
 
