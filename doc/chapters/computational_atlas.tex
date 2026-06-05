@@ -4,9 +4,9 @@
 \section{Purpose of the atlas}
 
 The preceding chapters give reusable mathematical ingredients: general upper
-bounds, small-width obstructions, and structured lattice lower bounds.  To map
-out \(\Nmax(a,b)\) and \(\Smax(a,b)\) experimentally on a fine grid, the
-book uses persistent \emph{atlases} at mesh \(0.01\) for
+bounds, small-width obstructions, and structured lattice lower bounds.  This
+chapter records how their finite grid consequences are organized.  The book
+uses persistent \emph{atlases} at mesh \(0.01\) for
 \[
   0\leq a,b\leq5.
 \]
@@ -20,21 +20,22 @@ with \(L=U\) is a solved grid point, while a positive gap marks an open grid
 point where the stored lower and upper bounds do not yet meet.
 
 The persisted files are \texttt{atlas/bounds.csv} for \(\Nmax\) and
-\texttt{atlas/s\_bounds.csv} for \(\Smax\).  They are not regenerated from
-scratch in the sense of forgetting past information.  The primary
-\texttt{make atlas} target is intentionally only a closure operation: it reads
-the persisted CSV rows, applies consistency propagation, and writes the
-resulting fixed point.  It does not search for witnesses, import certificates,
-run SAT searches, certify packings, process literature inputs, scan lattices,
-or recompute analytic bound families.  Separate one-off commands merge such
-external or direct information into the CSVs, always replacing a bound only
-when the new value is strictly stronger; after that, \texttt{make atlas}
-performs only the consistency closure.
+\texttt{atlas/s\_bounds.csv} for \(\Smax\).  They are ledgers rather than
+transient outputs: later improvements are merged into the existing rows rather
+than replacing the atlas from scratch.  The routine \texttt{make atlas} target
+then performs only consistency closure.  It reads the persisted CSV rows,
+applies symmetry, monotonicity, subadditivity or superadditivity, and the
+\(\Nmax\)--\(\Smax\) comparison rules, and writes the fixed point.  Witnesses,
+certificates, SAT obstructions, literature thresholds, and direct theorem
+families must first be entered by explicit source steps; once a bound is in the
+CSV, closure may propagate it but never rediscover it.
 
 \section{The contained-square atlas}
 
-The basic one-off \(\Smax\) updates enter the two elementary area bounds.  The
-lower bound
+\subsection{Area bounds}
+
+The contained-square atlas starts with two elementary area facts.  The lower
+bound
 \[
   \Smax(a,b)\geq \floor{a}\floor{b}
 \]
@@ -105,6 +106,16 @@ The hypothesis \(x+y>z\) makes this limit strictly smaller than
 \(\floor{ab}\).  Since \(\Smax(a,b)\) is an integer, the claimed upper bound
 follows.
 \end{proof}
+
+When this theorem is converted to grid rows, integer endpoints use one-sided
+limits.  For example, a rectangle of side \(A=3\) is handled by parameters
+\(\alpha>3\), so \(\ceil\alpha=4\) in the limiting expression.  If \(A<2\),
+the theorem parameter \(\alpha=2\) is already admissible, and similarly for the
+other side.  Whenever the limiting expression gives a strict inequality
+\(\Smax(A,B)<F\), the recorded integer upper bound is
+\(\Smax(A,B)\leq \ceil F-1\).
+
+\subsection{Line-intersection obstructions}
 
 The atlas also records a multi-line strip bound.  Let \(r\geq1\) be an
 integer.  If
@@ -227,66 +238,42 @@ After moving terms and squaring the positive sides this becomes the quartic
   -\left(\frac{99}{100}-c\right)^2\geq0,
 \]
 which is decreasing on this interval and is still positive at \(c=0.99\).
-They can also enter Nagamochi's rectangle theorem.  In the atlas convention,
-for a grid rectangle with side lengths \(A,B\), choose theorem parameters
-\(\alpha>A\), \(\beta>B\), with \(\alpha,\beta\geq2\), and apply
-\[
-  \Smax(A,B)
-  \leq
-  \left\lfloor
-    \alpha\beta-(\alpha+1-\ceil\alpha)-(\beta+1-\ceil\beta)
-  \right\rfloor
-\]
-in the limit as \(\alpha\downarrow A\), \(\beta\downarrow B\).  At integer
-side lengths this is a one-sided limit: for example \(A=3\) uses
-\(\ceil\alpha=4\), because the theorem applies to rectangles of side strictly
-less than the parameter, not to the parameter itself.  If \(A<2\), the
-parameter \(\alpha=2\) is already admissible, and similarly for \(B<2\).  When
-both limiting parameters are actually attained, the theorem's strict inequality
-is used as an integer bound: \(\Smax(A,B)<F\) gives
-\(\Smax(A,B)\leq \ceil F-1\).
 
-The source-bound importer reads the square-in-square records from
+\subsection{Threshold and finite-set sources}
+
+Published square-in-square information enters in two directions.  A packing of
+\(n\) unit squares in an \(s\times s\) square gives the lower bound
+\(\Smax(s,s)\geq n\), rounded upward when \(s\) is not itself a grid value.  A
+proved threshold lower bound \(s(n)\geq s_0\) gives the upper-bound consequence
 \[
-  \texttt{https://kingbird.myphotos.cc/packing/squares\_in\_squares.html}
+  t<s_0 \quad\Longrightarrow\quad \Smax(t,t)\leq n-1
 \]
-for all entries with side length at most \(5\).  The imported manifest and
-corresponding SVG witness files are committed under \texttt{s\_witnesses/}.
-Each row gives a lower bound \(\Smax(s,s)\geq n\), rounded upward to the
-\(0.01\)-grid when the side length \(s\) is not itself a grid point.  If the
-source marks the entry as proved, the atlas also records the threshold upper
-bound
-\[
-  t<s \quad\Longrightarrow\quad \Smax(t,t)\leq n-1
-\]
-at the largest grid value \(t\) below \(s\).  Monotonicity then propagates that
-upper bound to all smaller rectangles.  Standalone literature lower bounds for
-thresholds are stored separately under
-\texttt{s\_witnesses/literature\_thresholds.csv} and enter the atlas in the
-same upper-bound-only way.  These rows include Stromquist's
+at the largest grid value \(t\) below \(s_0\).  Monotonicity then propagates
+the upper bound to all smaller rectangles.  The committed threshold table
+includes Stromquist's
 \(s(11),s(12)\geq 2+4/\sqrt5\), Friedman's lower bounds for \(s(13)\),
 \(s(19)\), \(s(20)\), and \(s(21)\), and Green's lower bounds for
 \(s(17)\), \(s(18)\), and \(s(22)\).  The same square-threshold sources also
-give direct \(\Nmax\) source bounds before any \(\sqrt2\)-margin grid rounding:
+give direct \(\Nmax\) upper bounds before any \(\sqrt2\)-margin grid rounding:
 \[
-  a+\sqrt2<s,\quad b+\sqrt2<s
+  a+\sqrt2<s_0,\quad b+\sqrt2<s_0
   \quad\Longrightarrow\quad
   \Nmax(a,b)\leq n-1.
 \]
 
-The source-bound importer can also read committed unavoidable-set certificates
-for \(\Smax\).  Such a certificate proves that every unit square wholly contained
-in a given \(A\times B\) rectangle hits at least one point of a finite set
-\(P\).  By Lemma~\ref{lem:rectangular-unavoidable}, this gives
+A finite hitting set gives another contained-packing upper bound.  Suppose that
+every unit square wholly contained in an \(A\times B\) rectangle meets at least
+one point of a finite set \(P\).  By
+Lemma~\ref{lem:rectangular-unavoidable}, this gives
 \[
   a<A,\quad b<B
   \quad\Longrightarrow\quad
   \Smax(a,b)\leq |P|.
 \]
-The certificate checker supports named local lemmas, such as Friedman's corner
-lemma, and an interval-subdivision fallback for strict, numerically separated
-candidates.  Discovery searches are only heuristic guides; an unavoidable-set
-bound enters the atlas only after a separate certificate check succeeds.
+The committed certificates may use local lemmas, such as Friedman's corner
+lemma, or interval subdivision for strict inequalities.  A finite set enters
+the atlas only through such a check; an exploratory search by itself has no
+mathematical standing.
 
 \section{Opt-in theorem sources}
 
@@ -296,7 +283,7 @@ atlas source rows by opt-in commands.
 None of these conversions happen during the routine \texttt{make atlas}
 closure.
 
-The direct theorem import can enter integer versions of the theorems above.  The
+The direct theorem rows include integer versions of the theorems above.  The
 center-bound theorem gives
 \[
   U(a,b)\leq \floor{(a+1)(b+1)}.
@@ -593,13 +580,15 @@ SAT problem.
 
 \section{Construction lower-bound sources}
 
-The lower atlas also receives values from the construction theorems in
-Chapter~\ref{ch:lattice-construction}.  Each such import is opt-in because it
-adds new lower-bound information to the persisted CSVs.  The routine pattern is:
-choose a finite parameter set for a proved construction family, verify the
-resulting center coordinates and pairwise separations, round the required side
-lengths upward to the \(0.01\)-grid, and then let ordinary atlas closure spread
-the recorded witness by symmetry and monotonicity.
+The construction theorems in Chapter~\ref{ch:lattice-construction} give lower
+atlas rows after their parameters are specialized.  A finite instance consists
+of explicit centers and orientations whose pairwise separating-axis margins are
+nonnegative.  If its center spans are \(w,h\), then the grid atlas records
+\[
+  \Nmax(\lceil w\rceil_{0.01},\lceil h\rceil_{0.01})\geq n,
+\]
+where \(\lceil\cdot\rceil_{0.01}\) denotes rounding upward to the next grid
+value.  Symmetry and monotonicity are then left to the ordinary closure pass.
 
 The baseline construction sources include the axis-parallel integer grid, the
 diagonal chain, the three-square sheared-L and side-midpoint constructions, the
@@ -617,8 +606,8 @@ Theorem~\ref{thm:lattice-lower-bound} and its sampled-coset refinement.  The
 atlas records only the finite instances actually verified for the table; the
 general construction theorems remain the reusable mathematical statements.
 
-The boundary-lift constructions are handled in the same source-import layer.
-For Proposition~\ref{prop:one-sided-boundary-lift}, the atlas uses the
+Boundary-lift rows use the same lower-bound principle.  For
+Proposition~\ref{prop:one-sided-boundary-lift}, the atlas uses the
 conservative grid margin
 \[
   \left\lceil 100\cdot\frac{1+\sqrt2}{2}\right\rceil=121.
@@ -640,13 +629,13 @@ the \(0.01\)-grid the separating gap is rounded upward to
 construction combines existing lower bounds for separated subrectangles and can
 be iterated until it adds no further rows.
 
-Finally, several rational construction families are imported by exact finite
-enumeration.  The end-capped rational-offset rows of
+Finally, several rational construction families have exact finite
+enumerations.  The end-capped rational-offset rows of
 Corollary~\ref{cor:rational-offset-layered-rows} and the alternating-axis
 zigzag construction of Proposition~\ref{prop:alternating-axis-zigzag} have
-coordinates in explicit quadratic or rational fields.  Their importers evaluate
-those coordinates exactly, check the required pairwise separations, and round
-the resulting bounding boxes upward before recording the lower-bound rows.
+coordinates in explicit quadratic or rational fields, so their finite
+instances can be checked exactly before their bounding boxes are rounded
+upward.
 
 \section{Certified witnesses and subset boxes}
 
@@ -677,24 +666,22 @@ Translating the subset places those same squares with centers in
 \[
   \Nmax(w(S),h(S))\geq |S|.
 \]
-On the \(0.01\)-grid the importer rounds \(w(S)\) and \(h(S)\) upward before
-updating the lower bound, which preserves the implication.  It is enough to
+On the \(0.01\)-grid the two spans are rounded upward before the lower-bound
+row is recorded, which preserves the implication.  It is enough to
 consider subset boxes whose sides pass through witness center coordinates,
 since every axis-parallel bounding box of a finite subset has that form.
 
-There is a slightly richer one-off variant.  A certified packing remains
-certified after applying a common rigid rotation to every center and every
-square.  Thus, for any unit vector \(u\) and its perpendicular \(v\), the
-projection spans
+The same subset implication holds after a common rigid rotation of all centers
+and all squares.  Thus, for any unit vector \(u\) and its perpendicular \(v\),
+the projection spans
 \[
   \max_{i\in S} p_i\cdot u-\min_{i\in S}p_i\cdot u,
   \qquad
   \max_{i\in S} p_i\cdot v-\min_{i\in S}p_i\cdot v
 \]
-also define a valid center rectangle for the subset \(S\).  The rotated-witness
-import uses a small fixed list of rational directions for \(u\), rounds the two
-projection spans upward, and records any new lower bounds before the ordinary
-consistency closure.
+also define a valid center rectangle for the subset \(S\).  The atlas records a
+finite set of such rotated subset boxes for rational directions, again with
+both spans rounded upward.
 
 The same certificate format is also used for contained-square witnesses for
 \(\Smax\), with one extra interval check.  In contained mode the certifier
@@ -794,12 +781,12 @@ point, then writes both merged atlases back to disk.
 
 \section{Generated figures}
 
-The figures in this section are generated during the PDF build by the book
-figure script.  The heatmaps are read from \texttt{atlas/bounds.csv} and
-\texttt{atlas/s\_bounds.csv}; the witness gallery is read from the certified
-tightened \(\Nmax\) witness JSON files and their interval certificates, omitting
-raw search outputs and untightened candidates.  Thus the diagrams below are
-part of the build output rather than hand-maintained illustrations.
+The heatmaps below visualize the current rows of \texttt{atlas/bounds.csv} and
+\texttt{atlas/s\_bounds.csv}.  The witness gallery shows only certified,
+tightened \(\Nmax\) witnesses together with their interval certificates; raw
+candidates are omitted.  The figures are generated from these committed data
+sources during the PDF build, so the diagrams stay synchronized with the atlas
+they summarize.
 
 \input{build/figures/atlas_figures.tex}
 
