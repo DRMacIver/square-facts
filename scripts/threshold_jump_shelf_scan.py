@@ -7,6 +7,7 @@ samples possible pairs ``(a, c)``, where ``c`` is the left limit of
 obstructions proved in the book:
 
 * exact strip ranges;
+* the diagonal position forced by the symmetric shelf;
 * the need for some threshold height ``b < c`` not already removed by the
   center-bound/grid-capacity no-jump criterion;
 * integer-grid and rotated-lattice lower-left capacity;
@@ -80,6 +81,8 @@ def has_possible_threshold_height(
         return False
 
     low, high = interval
+    if c > a + tolerance:
+        low = max(low, a)
     if low >= high - tolerance:
         return False
 

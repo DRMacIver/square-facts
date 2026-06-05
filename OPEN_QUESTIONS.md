@@ -63,7 +63,8 @@ horizontal span with overlapping exposed vertical ranges, and each such packing
 must contain a contact-graph component meeting both exposed sides.  Symmetry
 also forces a jump at `a` with `b = T_k(a)` and left limit `c > b` to create a
 flat shelf `T_k(y) = a` for every `b <= y < c`, while the open lower-left box
-`x < a, y < c` remains `k`-free.  In particular the shelf cannot cross the
+`x < a, y < c` remains `k`-free.  That shelf cannot straddle the diagonal:
+either `a <= b` or `c <= a`.  In particular the shelf cannot cross the
 exact-strip ranges, and every rotated-lattice capacity must satisfy
 `ceil(a sqrt(D)) ceil(c sqrt(D)) <= D(k - 1)` for `D = p^2 + q^2`; the
 integer-grid case is `k > ceil(a) ceil(c)`.  The whole shelf must stay under
@@ -122,7 +123,8 @@ The scalar companion `scripts/threshold_jump_shelf_scan.py` now records the
 lower-left shelf scan separately from the contact-graph search.  Its default
 sampled run applies the exact-strip, center-bound, rotated-lattice,
 diagonal-chain, alternating-chain, odd two-column, tiled corner-center, and
-rectangular sheared-grid obstructions to possible `(a,c)` shelf corners.  The
+rectangular sheared-grid obstructions, together with the diagonal shelf
+position, to possible `(a,c)` shelf corners.  The
 survivors should be read as a to-do list for sharper lower envelopes or local
 squeezing, not as candidate discontinuities.
 LP obstruction alone is deliberately not treated as a candidate jump: horizontal
