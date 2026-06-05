@@ -1,0 +1,16 @@
+{
+  "witness": "witnesses/candidates/small-1p76x1p78-n6-tight.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "contained": false,
+  "scale": 100,
+  "a": "1.76",
+  "b": "1.78",
+  "a_index": 176,
+  "b_index": 178,
+  "n": 6,
+  "source": "anneal:trial=0,iterations=1453623;tighten_input=build/search/non_sat_1p76x1p79_n6_seeded_s2026060612.json;tighten:mode=Centers,objective=Area,limits=(1.760000,1.780000),seconds=60.000,iterations=220156114,grid=(1.760000,1.780000)",
+  "square_count": 6,
+  "pair_count": 15,
+  "min_margin_lower": 0.0009559008288263504
+}

@@ -1811,6 +1811,17 @@ grid as the first concrete target.
     behavior need theorem-level analysis rather than more finite Boolean cell
     abstraction.
 
+    The certified `1.76 x 1.78`, `n=6` witness is not an isolated motif: in
+    common square-axis coordinates it is a same-orientation three-row
+    `1-3-2` layered construction.  The useful extra degree of freedom is a
+    continuous tilt and row-offset squeeze away from the symmetric `45`-degree
+    `1-3-2` layout, trading height for width.  Existing rational layered-row
+    imports already catch nearby cells such as `1.75 x 1.79`, so at the
+    `0.01` mesh this continuous family presently seems to explain one missing
+    threshold cell rather than a broad new unresolved band.  A future direct
+    source should treat this as a continuous optimized layered-row family, not
+    as a one-off search artifact.
+
 16. Park unavoidable-set search for now, but keep the workflow available for
     later proof mining.  Current state:
 
