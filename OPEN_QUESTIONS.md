@@ -66,7 +66,9 @@ flat shelf `T_k(y) = a` for every `b <= y < c`, while the open lower-left box
 `x < a, y < c` remains `k`-free.  In particular the shelf cannot cross the
 exact-strip ranges, the left-limit grid capacity must satisfy
 `k > ceil(a) ceil(c)`, and the whole shelf must stay under the diagonal-chain
-envelope `c <= sqrt((k - 1)^2 - a^2)`.  That
+envelope `c <= sqrt((k - 1)^2 - a^2)`.  It must also stay below every
+construction envelope coming from the alternating-chain, odd two-column, and
+tiled corner-center families.  That
 spanning component must fail the finite-order pathwise, linear rotating, and
 fixed-orientation infinitesimal squeezing tests.  If its contact graph is a
 forest, its horizontal-lock subgraph must contain a path from the left-exposed
