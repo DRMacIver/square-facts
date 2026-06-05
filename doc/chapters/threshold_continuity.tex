@@ -1189,6 +1189,21 @@ packing left-squeezable.  This contradicts the left-limit exclusion used in
 Proposition~\ref{prop:jump-wall-obstruction}.
 \end{proof}
 
+\begin{corollary}[Forest jump walls contain an axis-parallel square]
+\label{cor:jump-wall-forest-axis-parallel-square}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  If its contact graph is a
+forest, then at least one square in the packing has a horizontal side axis.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:jump-wall-forest-horizontal-lock}, some contacting pair
+has no tight separating side axis with nonzero vertical component.  Choose any
+tight separating side axis for that pair.  It must be horizontal, and every
+separating side axis is a side axis of one of the two contacting squares.
+Thus one of those squares has a horizontal side axis.
+\end{proof}
+
 \begin{proposition}[Fixed-orientation affine squeezing]
 \label{prop:fixed-orientation-affine-squeezing}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -1613,7 +1628,10 @@ fixed-axis check into a finite stress certificate.
 Corollary~\ref{cor:jump-wall-forest-horizontal-lock} gives a further
 low-complexity reduction: if the relevant contact graph is a forest, then it
 must contain a horizontally locked contact, meaning a contact pair for which
-all tight separating side axes are horizontal.
+all tight separating side axes are horizontal.  In particular, by
+Corollary~\ref{cor:jump-wall-forest-axis-parallel-square}, a forest-type jump
+wall must contain at least one square whose side is parallel to the horizontal
+side of the enclosing rectangle.
 
 The companion diagnostic script
 \texttt{scripts/search\_threshold\_contact\_trees.py} searches simple random

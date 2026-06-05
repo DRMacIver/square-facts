@@ -64,7 +64,8 @@ must contain a contact-graph component meeting both exposed sides.  That
 spanning component must fail the finite-order pathwise, linear rotating, and
 fixed-orientation infinitesimal squeezing tests.  If its contact graph is a
 forest, it must also contain a horizontally locked contact, meaning a contact
-with no nonhorizontal tight separating side-axis choice.  The diagnostic script
+with no nonhorizontal tight separating side-axis choice; in particular a
+forest-type jump wall must contain an axis-parallel square.  The diagnostic script
 `scripts/threshold_squeeze_lp.py` implements the finite LP check for the linear
 rotating test on saved witness files.
 
