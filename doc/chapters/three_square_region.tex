@@ -170,6 +170,60 @@ statement; the decimal values are only a guide to the shape of the two
 branches.
 \end{remark}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=8.2cm,y=1.45cm,every node/.style={font=\scriptsize}]
+  \pgfmathsetmacro{\xiw}{(4*sqrt(2)-2*sqrt(3))/5}
+  \pgfmathsetmacro{\tauw}{(sqrt(2)-1)/2}
+  \pgfmathsetmacro{\rootw}{1/sqrt(2)}
+  \pgfmathsetmacro{\tstar}{0.8563032259}
+  \pgfmathsetmacro{\wstar}{0.4164567567}
+
+  \fill[orange!10] (\tauw,0.88) rectangle (0.5,3.08);
+  \node[orange!65!black,align=center] at (0.355,3.0) {lower\\transition};
+
+  \draw[black!12] (0,1) -- (1.02,1);
+  \draw[black!12] (0,2) -- (1.02,2);
+  \draw[black!12] (0,3) -- (1.02,3);
+  \draw[->,black!65] (0,0.88) -- (1.06,0.88) node[right] {\(w\)};
+  \draw[->,black!65] (0,0.88) -- (0,3.18) node[above] {\(h\)};
+  \foreach \y in {1,2,3} {
+    \draw[black!45] (-0.008,\y) -- (0.008,\y);
+    \node[left] at (0,\y) {\(\y\)};
+  }
+  \draw[black!45] (0,0.86) -- (0,0.90);
+  \draw[black!45] (0.5,0.86) -- (0.5,0.90);
+  \draw[black!45] (\rootw,0.86) -- (\rootw,0.90);
+  \draw[black!45] (1,0.86) -- (1,0.90);
+  \node[below] at (0,0.88) {\(0\)};
+  \node[below] at (0.5,0.88) {\(\frac12\)};
+  \node[below] at (\rootw,0.88) {\(\frac1{\sqrt2}\)};
+  \node[below] at (1,0.88) {\(1\)};
+
+  \draw[blue!70!black,line width=0.8pt]
+    plot[domain=0:\xiw,samples=35] (\x,{sqrt(4-\x*\x)})
+    plot[domain=\xiw:\rootw,samples=35] (\x,{2*sqrt(2)-2*\x})
+    plot[domain=\rootw:1,samples=35] (\x,{1/\x});
+
+  \draw[green!45!black,line width=0.8pt]
+    plot[domain=0:\wstar,samples=45] (\x,{sqrt(9-\x*\x)});
+  \draw[green!45!black,line width=0.8pt]
+    plot[domain=\tstar:1,samples=70]
+      ({(2*\x*\x*\x-1)/(sqrt(1+\x*\x)*(2*\x*\x-1))},
+       {(2*\x*\x*\x+3*\x-2)/(sqrt(1+\x*\x)*(2*\x*\x-1))})
+    plot[domain=\rootw:1,samples=35] (\x,{1/\x+sqrt(1-\x*\x)});
+
+  \node[blue!70!black,anchor=west] at (0.08,1.75) {\(T_3\)};
+  \node[green!45!black,anchor=west] at (0.72,2.28) {\(T_4\)};
+  \node[black!55,align=center] at (0.72,1.48) {\(\Nmax=3\)\\between curves};
+\end{tikzpicture}
+\caption{The strip thresholds for three center-packed squares.  The lower
+curve \(T_3\) is where three centers first fit; the upper curve \(T_4\) is where
+four centers first fit.  The shaded interval is the lower transition strip
+handled by the finite-axis reductions later in the chapter.}
+\label{fig:three-square-thresholds}
+\end{figure}
+
 \begin{theorem}[Complete three-square region]
 \label{thm:complete-three-square-region}
 For arbitrary \(a,b\geq0\),
