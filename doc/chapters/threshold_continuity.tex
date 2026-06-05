@@ -3069,7 +3069,10 @@ nonhorizontal contact trees should be easy to squeeze.
 The same script also has a targeted \texttt{--horizontal-lock-probes} mode for
 the complementary low-codimension case.  It starts with an exact horizontal
 row and endpoint attachments, so that the horizontal-lock subgraph can span
-between the exposed sides.  The canonical deterministic probe
+between the exposed sides.  For broader runs in this mode, the
+\texttt{--candidate-limit} option keeps the diagnostic bounded; the probes are
+designed to create many first-order false obstructions before the final
+summary.  The canonical deterministic probe
 \[
 \begin{gathered}
 \texttt{--horizontal-lock-probes --horizontal-lock-row-length 3}\\

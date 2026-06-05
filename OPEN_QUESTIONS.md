@@ -175,7 +175,9 @@ fixed-orientation filters, the pure-tree run had 934
 counts 756, 106, 756, 6, and 100.  All affine obstructions in these two runs
 were still `rotating-all-active-squeezable`.
 The same script now has a targeted `--horizontal-lock-probes` mode for exact
-horizontal-lock spans.  The canonical probe
+horizontal-lock spans.  Broader runs should usually use the
+`--candidate-limit` option, because the probe generator deliberately creates
+many first-order false obstructions.  The canonical probe
 `--horizontal-lock-probes --horizontal-lock-row-length 3 --trials 1 --k-min 5 --k-max 5 --seed 20260612 --max-obstructions 1`
 constructs a five-square axis-parallel tree in a `2 x 2` center rectangle and
 reports `lp-obstruction`, `potential-cycle-horizontal-lock-span`,

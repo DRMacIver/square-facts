@@ -427,6 +427,15 @@ def parse_args() -> argparse.Namespace:
         default=3,
         help="Maximum LP obstructions to print in detail; use 0 for summaries only.",
     )
+    parser.add_argument(
+        "--candidate-limit",
+        type=int,
+        default=0,
+        help=(
+            "Stop after this many jump-wall candidates have been diagnosed; "
+            "0 means no limit."
+        ),
+    )
     parser.add_argument("--certificate-limit", type=int, default=1)
     return parser.parse_args()
 
@@ -445,6 +454,12 @@ def main() -> None:
     obstruction_count = 0
     valid_count = 0
     candidate_count = 0
+
+    def reached_obstruction_limit() -> bool:
+        return args.max_obstructions > 0 and obstruction_count >= args.max_obstructions
+
+    def reached_candidate_limit() -> bool:
+        return args.candidate_limit > 0 and candidate_count >= args.candidate_limit
 
     for square_count in range(args.k_min, args.k_max + 1):
         for _ in range(args.trials):
@@ -521,6 +536,8 @@ def main() -> None:
                 summary[result.status] += 1
                 examples.setdefault(result.status, (square_count, candidate))
                 if result.status != "lp-obstruction" or args.max_obstructions == 0:
+                    if reached_candidate_limit():
+                        break
                     continue
 
                 obstruction_count += 1
@@ -550,11 +567,11 @@ def main() -> None:
                     )
                     for label, weight in report.active_terms[:20]:
                         print(f"    {weight:9.5f} {label}")
-                if obstruction_count >= args.max_obstructions:
+                if reached_obstruction_limit() or reached_candidate_limit():
                     break
-            if args.max_obstructions > 0 and obstruction_count >= args.max_obstructions:
+            if reached_obstruction_limit() or reached_candidate_limit():
                 break
-        if args.max_obstructions > 0 and obstruction_count >= args.max_obstructions:
+        if reached_obstruction_limit() or reached_candidate_limit():
             break
 
     print("summary:")
