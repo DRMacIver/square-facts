@@ -626,7 +626,7 @@ Assume that, for every pair, either \(m_{ij}(0)>0\), or
 \[
   m_{ij}(0)=0
   \qquad\text{and}\qquad
-  m'_{ij}(0)>0 .
+  m'_{ij}(0+)>0 .
 \]
 Then the original packing is left-squeezable.
 \end{proposition}
@@ -639,7 +639,7 @@ sufficiently small positive \(t\).
 
 It remains to check disjointness.  Fix a pair \(i,j\).  If \(m_{ij}(0)>0\),
 then \(m_{ij}(t)>0\) for all sufficiently small \(t\) by continuity.  If
-\(m_{ij}(0)=0\) and \(m'_{ij}(0)>0\), then again \(m_{ij}(t)>0\) for all
+\(m_{ij}(0)=0\) and \(m'_{ij}(0+)>0\), then again \(m_{ij}(t)>0\) for all
 sufficiently small positive \(t\).  Since there are only finitely many pairs,
 one positive \(t\) works for every pair.
 
@@ -683,7 +683,7 @@ either \(m_{ij}(0)>0\), or
 \[
   m_{ij}(0)=0
   \qquad\text{and}\qquad
-  m'_{ij}(0)>0,
+  m'_{ij}(0+)>0,
 \]
 then the packing is left-squeezable.
 \end{corollary}
@@ -699,6 +699,82 @@ of the horizontal span at \(0\) is
 \]
 All remaining hypotheses are exactly those of
 Proposition~\ref{prop:pathwise-first-order-squeezing}.
+\end{proof}
+
+\begin{lemma}[Transported-axis derivative]
+\label{lem:transported-axis-derivative}
+Use the notation of Corollary~\ref{cor:linear-rotating-squeezing}.  Let
+\[
+  J(x,y)=(-y,x).
+\]
+Suppose the chosen axis for the pair \(i,j\) is transported with \(Q_r\), and
+write \(n=n_{ij}(0)\).  Thus
+\[
+  n'(0)=\omega_rJn .
+\]
+For real numbers \(z,\zeta\), put
+\[
+  \rho(z,\zeta)=
+  \begin{cases}
+    \operatorname{sign}(z)\zeta, & z\ne0,\\
+    |\zeta|, & z=0.
+  \end{cases}
+\]
+If \(u_\ell,v_\ell\) are the initial side axes of \(Q_\ell\), define
+\[
+  D_\ell
+  =
+  \frac12\rho\!\left(
+    u_\ell\cdot n,\,
+    \omega_\ell Ju_\ell\cdot n+\omega_r u_\ell\cdot Jn
+  \right)
+  +
+  \frac12\rho\!\left(
+    v_\ell\cdot n,\,
+    \omega_\ell Jv_\ell\cdot n+\omega_r v_\ell\cdot Jn
+  \right).
+\]
+Then the right derivative of the transported-axis margin is
+\[
+  m'_{ij}(0+)
+  =
+  (V_j-V_i)\cdot n
+  +\omega_r(P_j-P_i)\cdot Jn
+  -D_i-D_j .
+\]
+\end{lemma}
+
+\begin{proof}
+For the projection term,
+\[
+  \frac{d}{dt}\bigg|_{0+}
+  (P_j(t)-P_i(t))\cdot n(t)
+  =
+  (V_j-V_i)\cdot n+\omega_r(P_j-P_i)\cdot Jn .
+\]
+
+For the support radius of \(Q_\ell(t)\), write its moving side axes as
+\[
+  u_\ell(t),\qquad v_\ell(t).
+\]
+Then
+\[
+  u'_\ell(0)=\omega_\ell Ju_\ell,\qquad
+  v'_\ell(0)=\omega_\ell Jv_\ell,
+\]
+and
+\[
+  h_\ell(t,n(t))
+  =
+  \frac12\left(
+    |u_\ell(t)\cdot n(t)|+
+    |v_\ell(t)\cdot n(t)|
+  \right).
+\]
+The right derivative of \(|z+t\zeta+o(t)|\) at \(0\) is
+\(\rho(z,\zeta)\).  Applying this to the two displayed dot products gives the
+quantity \(D_\ell\).  Subtracting the two support-radius derivatives from the
+projection derivative gives the stated formula.
 \end{proof}
 
 \begin{proposition}[Infinitesimal fixed-orientation squeezing]
