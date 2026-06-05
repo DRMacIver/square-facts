@@ -96,7 +96,6 @@ Since \(\Nmax(w,h)\) is an integer and is at least \(4\), it is exactly \(4\).
     \fill[blue!70!black] (\x,\y) circle (1.6pt);
   }
   \draw[blue!70!black, thick] (0,0) -- (\g,0) -- (\a,\h) -- (0.42,\h) -- cycle;
-  \node[align=center] at (0.72,-0.31) {four-square\\sheared grid};
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}{0.48\textwidth}
@@ -111,13 +110,12 @@ Since \(\Nmax(w,h)\) is an integer and is at least \(4\), it is exactly \(4\).
     \draw[green!55!black] ({\x-0.5},{\y-0.5}) rectangle ({\x+0.5},{\y+0.5});
     \fill[green!55!black] (\x,\y) circle (1.6pt);
   }
-  \node[align=center] at ({\a/2},{\b+0.33}) {corner construction};
-  \node[align=center] at ({\a/2},-0.33) {center bound excludes a fifth\\when \((a+1)(b+1)<5\)};
 \end{tikzpicture}
 \end{minipage}
-\caption{Two mechanisms for exact four-square values.  Strip values are built
-from sheared rows, while the near-square \(w,h\geq1\) region uses the four
-corners plus the global center bound.}
+\caption{Two mechanisms for exact four-square values.  Left: strip values are
+built from sheared rows.  Right: for \(w,h\geq1\), the four corner centers give
+the lower bound and the global center bound excludes a fifth under
+\((w+1)(h+1)<5\).}
 \label{fig:four-square-patterns}
 \end{figure}
 
