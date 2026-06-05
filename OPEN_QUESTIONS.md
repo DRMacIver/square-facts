@@ -1,0 +1,179 @@
+# Open Questions
+
+This file records exploratory research questions that are in scope for this
+project.  The emphasis is the small and medium rectangle regime for unit-square
+packings, especially the interaction between exact low-count theorems,
+certified computation, and the persistent `N_max`/`S_max` atlases.
+
+## Scope Notes
+
+The center-area obstruction is a critical dependency, but its proof is being
+developed in a separate project.  When that proof is ready, importing it and
+integrating the downstream consequences will be a major project phase.  Until
+then, the open questions below treat the center-area input as external rather
+than as active work in this repository.
+
+Asymptotic wasted-space questions for very large square-in-square packings are
+out of scope here.  Classical `s(n)` results remain useful as small-regime
+sources for `S_max` and `N_max`, but this repository is not trying to resolve
+the large-`n` asymptotic theory.
+
+The atlas boundary still applies.  Any work below that discovers, imports,
+searches for, certifies, or recomputes bounds belongs behind an explicit
+opt-in source step, not in routine `make atlas` closure.
+
+## Thin-Strip Phase Diagram
+
+Determine the exact behavior of `N_max(w,h)` in thin and moderately thin
+rectangles.
+
+The current exact `N_max = 2`, `N_max = 3`, and `N_max = 4` regions suggest a
+larger strip-counting theory.  The recurring ingredients are ordered centers,
+vertical or oblique chord intervals, parity effects, alternating chains,
+two-column constructions, and sheared-grid lower bounds.  The main question is
+whether these ingredients assemble into a usable exact formula or finite family
+of threshold bands.
+
+Concrete subquestions:
+
+- For fixed small width `w`, what is the exact step function
+  `h -> N_max(w,h)`?
+- Are the observed odd/even and ordered-center strip obstructions the first
+  cases of a uniform theorem?
+- Which lower-bound patterns are actually extremal in each width range:
+  diagonal chains, alternating `45`-degree chains, two-column chains, sheared
+  grids, or mixed motifs?
+- Can the experimental larger-count `certify-four-strip` branches be turned
+  into theorem families rather than isolated certificates?
+
+Useful next artifacts would be conjectural threshold plots, a table of exact
+candidate formulas by width band, and proof templates that separate the
+ordering, chord, and scalar-inequality components.
+
+## Fractional Center-Packing Deficit
+
+Understand how far `N_max(a,b)` can fall below the global score bound when
+`a` and `b` are not integers.
+
+At integer side lengths the score bound is sharp:
+`N_max(a,b) = (a + 1)(b + 1)`.  Away from integer sides, the atlas still has
+large gaps, especially near the upper-right corner of the current `0 <= a,b <=
+5` grid.  This points to a structural small-regime question: what controls the
+deficit from the score bound in fractional rectangles?
+
+Concrete subquestions:
+
+- For small `a,b`, when is the score bound sharp after taking the integer
+  floor, and when is there a forced deficit?
+- Are near-integer rectangles governed mostly by boundary-row constructions,
+  contained-packing transfer, or genuinely center-only phenomena?
+- Can one-sided boundary rows, stacked boundary rows, separated sums, and
+  layered-row constructions be organized into a coherent lower-bound theory?
+- What new upper-bound principle would close the largest remaining atlas gaps
+  without relying only on cell-by-cell SAT certificates?
+
+This question is deliberately small-regime and atlas-facing.  It is separate
+from the large-`n` wasted-space asymptotics for square-in-square packings.
+
+## Area-Floor Rigidity for Contained Packings
+
+Characterize when the elementary area upper bound for `S_max(a,b)` is sharp.
+
+The basic lower bound gives `S_max(a,b) >= floor(a) floor(b)`, while the area
+bound gives `S_max(a,b) <= floor(ab)`.  Grid equality explains one sharpness
+case, and Nagamochi-style area-floor obstructions plus line-intersection
+obstructions explain many failures.  The open question is whether these
+principles are shadows of a cleaner rigidity theorem.
+
+Concrete subquestions:
+
+- Is there a practical characterization of the rectangles with
+  `S_max(a,b) = floor(ab)` in the small atlas range?
+- Beyond the known grid-equality cases, are there sporadic sharp area-floor
+  packings, or do all sharp cases come from a finite list of mechanisms?
+- Can multi-line chord estimates be made systematic enough to close broad
+  families of area-floor targets?
+- How should square-in-square threshold data be combined with rectangular
+  obstructions without turning the atlas into an unstructured ledger of
+  special cases?
+
+A useful short-term target is to keep improving the `s-area-floor-targets`
+workflow until it suggests conjectural region descriptions, not just isolated
+open cells.
+
+## Sharper Transfer Between `S_max` and `N_max`
+
+Find stronger ways to move information between contained packings and
+center-constrained packings.
+
+The current `sqrt(2)` margin comparison is robust but blunt: a center packing
+in an `a x b` rectangle fits into a contained packing after adding a
+`sqrt(2)` margin in each direction.  Many actual configurations have smaller
+orientation-dependent projection boxes, and some SAT work already explores
+rotated box cuts.  The open question is whether this can become a theorem
+family rather than a computational patch.
+
+Concrete subquestions:
+
+- Can support-function or projected-width data give an orientation-aware
+  comparison between `N_max` and `S_max`?
+- Are there useful transfer rules for classes of packings, such as common
+  orientation, bounded angle range, ordered strips, or lattice motifs?
+- Can rotated bounding rectangles be certified in a way that produces reusable
+  atlas source bounds rather than one-off SAT cuts?
+- Is there a local-to-global transfer principle that uses contained-packing
+  obstructions on selected subfamilies of centers?
+
+This is one of the most promising bridges between the geometric theorem
+chapters and the computational atlas.
+
+## Classification of Lower-Bound Motifs
+
+Classify the construction patterns that are responsible for good small-regime
+lower bounds.
+
+The repository already contains many recurring motifs: integer grids, diagonal
+chains, side-midpoint seeds, alternating `45`-degree chains, alternating-axis
+zigzags, layered rows, rational-offset rows, sheared grids, two-column chains,
+and corner-center constructions.  The open question is whether near-optimal
+small-regime packings are generated by a finite grammar of such motifs, or
+whether new mixed-orientation contact graphs keep appearing.
+
+Concrete subquestions:
+
+- Which motifs explain the lower bound on each open atlas frontier?
+- Can search output be clustered by contact graph, orientation pattern, or
+  lattice coordinates to identify genuinely new constructions?
+- Are the rational-offset and sheared-grid families instances of a more
+  general parametric construction?
+- Can every strong witness be tightened into a small exact certificate over
+  rational or quadratic coordinates?
+
+The desired output is not just a larger witness library.  The goal is a
+taxonomy that suggests theorem statements and reduces duplicate search effort.
+
+## Proof-Producing Computation
+
+Turn computational obstruction work into small, checkable mathematical
+artifacts.
+
+The SAT and interval tools already locate hard cells, certify many
+infeasibility statements, and expose useful survivors.  The open question is
+how to make these results more portable and explanatory: independent proof
+logs, compact certificates, theorem-family mining, and eventually Lean-facing
+interfaces where appropriate.
+
+Concrete subquestions:
+
+- What is the smallest trusted certificate format for SAT-derived upper
+  bounds?
+- Which interval-checker cuts correspond to reusable geometric lemmas?
+- Can survivors be automatically promoted into geometric follow-up questions:
+  exact search, witness tightening, rotated-box analysis, or obstruction
+  conjectures?
+- How much of the certificate stack can be checked without trusting the search
+  procedure that found it?
+
+This question is partly engineering, but the mathematical payoff is important:
+the best outcome is computation that produces new reusable inequalities rather
+than only closing individual grid cells.
