@@ -79,10 +79,78 @@ critical width and cannot be approximated, at almost the same height, in
 slightly narrower rectangles.  The compactness argument alone does not exclude
 this kind of jump.
 
+\begin{proposition}[Semialgebraic finiteness]
+\label{prop:threshold-semialgebraic-finiteness}
+For each fixed \(k\), the feasible set
+\[
+  A_k=\{(a,b):\Nmax(a,b)\geq k\}
+\]
+is semialgebraic.  Consequently \(\mathcal T_k\) is a semialgebraic function:
+its graph has a finite partition into points and real-analytic arcs.  In
+particular, \(\mathcal T_k\) has only finitely many discontinuities.
+\end{proposition}
+
+\begin{proof}
+Use labelled centers \(P_i=(x_i,y_i)\) and write the side axes of the \(i\)-th
+square as
+\[
+  u_i=(c_i,s_i),\qquad v_i=(-s_i,c_i),
+\]
+with \(c_i^2+s_i^2=1\).  The conditions \(0\leq x_i\leq a\) and
+\(0\leq y_i\leq b\) are polynomial inequalities.
+
+It remains to express pairwise disjointness semialgebraically.  For a unit
+direction \(n\), let
+\[
+  h_i(n)=\frac12\bigl(|u_i\cdot n|+|v_i\cdot n|\bigr)
+\]
+be the support radius of the \(i\)-th square in direction \(n\).  Two squares
+are interior-disjoint if and only if one of the four side axes
+\[
+  n\in\{u_i,v_i,u_j,v_j\}
+\]
+separates them:
+\[
+  |(P_j-P_i)\cdot n|\geq h_i(n)+h_j(n).
+\]
+This is a finite Boolean combination of polynomial inequalities; the absolute
+values can be removed by splitting into sign cases.  Thus the set of all
+labelled \(k\)-packings, in the variables
+\[
+  a,b,x_i,y_i,c_i,s_i,
+\]
+is semialgebraic.  Its projection to the \((a,b)\)-plane is \(A_k\), so
+Tarski--Seidenberg projection gives that \(A_k\) is semialgebraic.
+
+Since \(A_k\) is upward closed in the second coordinate,
+\[
+  \mathcal T_k(a)\leq b\qquad\Longleftrightarrow\qquad (a,b)\in A_k.
+\]
+Equivalently,
+\[
+  b=\mathcal T_k(a)
+  \qquad\Longleftrightarrow\qquad
+  (a,b)\in A_k
+  \quad\text{and}\quad
+  \forall c<b,\ (a,c)\notin A_k.
+\]
+Another application of Tarski--Seidenberg therefore shows that the graph of
+\(\mathcal T_k\) is semialgebraic.
+
+By semialgebraic cell decomposition, this graph is a finite union of points
+and graphs of continuous semialgebraic functions on intervals; after refining
+the decomposition, those interval pieces are real analytic.  Since
+\(\mathcal T_k(a)=0\) for \(a\geq k-1\), only finitely many pieces are needed
+on the whole half-line.  A discontinuity can occur only at an endpoint of one
+of these intervals, so there are only finitely many of them.
+\end{proof}
+
 \section{The first thresholds}
 
-The first three thresholds are continuous, and in fact piecewise smooth with
-finitely many pieces.
+The first three thresholds are continuous.
+Proposition~\ref{prop:threshold-semialgebraic-finiteness} explains why one
+should expect finite piecewise formulas for every fixed \(k\), but for
+\(k=1,2,3\) the pieces can be written down explicitly.
 
 \begin{proposition}[The first two thresholds]
 \label{prop:first-two-global-thresholds}
@@ -671,10 +739,11 @@ continuity question to left continuity, and
 Proposition~\ref{prop:squeezing-criterion} reduces that to a concrete local
 deformation problem for threshold-realizing packings.  The first thresholds do
 not show any jump: \(\mathcal T_1,\mathcal T_2,\mathcal T_3\) are continuous,
-and the explicit formulas above have only finitely many smooth pieces.  The
-exact strip formulas also rule out jumps while the fixed side lies in
-\([0,(\sqrt2-1)/2]\) or in \([1/\sqrt2,1]\).  Nor can a jump come merely from
-an integer grid, by
+and the explicit formulas above have only finitely many smooth pieces.  More
+generally, Proposition~\ref{prop:threshold-semialgebraic-finiteness} shows
+that any jumps for fixed \(k\) form a finite set.  The exact strip formulas
+also rule out jumps while the fixed side lies in \([0,(\sqrt2-1)/2]\) or in
+\([1/\sqrt2,1]\).  Nor can a jump come merely from an integer grid, by
 Corollary~\ref{cor:no-grid-jump-from-left}.
 
 For larger \(k\), a discontinuity would therefore have to come from a genuinely
