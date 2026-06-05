@@ -1089,6 +1089,60 @@ This gives a packing in \(R_{a-\delta,b+\varepsilon}\) for some
 \(\delta>0\).
 \end{proof}
 
+\begin{corollary}[Nonhorizontal contact forests squeeze]
+\label{cor:nonhorizontal-contact-forest-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+\(a>0\).  Suppose its contact graph is a forest.  Suppose also that, for every
+contacting pair \(i,j\), there is a tight separating side axis \(n_{ij}\) of
+one of the two squares, oriented so that
+\[
+  (P_j-P_i)\cdot n_{ij}\geq0,
+\]
+whose vertical component is nonzero:
+\[
+  (n_{ij})_y\ne0.
+\]
+Then the packing is left-squeezable.
+\end{corollary}
+
+\begin{proof}
+If the horizontal center span is already \(<a\), there is nothing to prove, so
+assume it is exactly \(a\).  We shall apply
+Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing} with
+velocities of the form
+\[
+  V_i=(-x_i,z_i).
+\]
+The exposed-span condition is automatic for these horizontal velocities:
+if \(x_-<x_+\), then
+\[
+  \max_{j:x_j=x_+}(-x_j)=-x_+
+  <
+  -x_-=\min_{i:x_i=x_-}(-x_i).
+\]
+
+It remains to choose the vertical velocities \(z_i\).  Root each connected
+component of the contact forest.  Suppose \(i\) has already been assigned and
+\(j\) is an unassigned neighbor in the rooted forest.  For the chosen tight
+axis \(n=n_{ij}\), write \(P_j-P_i=(\Delta x,\Delta y)\).  Since \(n_y\ne0\),
+we can choose \(z_j\) so that
+\[
+  (V_j-V_i)\cdot n
+  =
+  -\Delta x\,n_x+(z_j-z_i)n_y
+  >0.
+\]
+Proceeding away from the roots assigns all \(z_i\), with no compatibility
+condition to check because the contact graph is a forest.
+
+For every contacting pair, use its chosen tight axis.  The displayed strict
+inequality gives the nonnegative first-order margin condition required by
+Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing}.  For every
+noncontacting pair, choose any separating side axis with positive margin,
+which exists because the two compact square boundaries do not meet.  The
+proposition now gives left-squeezability.
+\end{proof}
+
 \begin{corollary}[Jump-wall packings are contact braced]
 \label{cor:jump-wall-contact-braced}
 In the situation of Proposition~\ref{prop:jump-wall-obstruction}, for every
@@ -1118,6 +1172,21 @@ Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing}: if one
 packing on the jump wall satisfied any of them, it would be
 left-squeezable and would again give packings of height \(<c\) in rectangles
 with width just below \(a\).
+\end{proof}
+
+\begin{corollary}[Jump-wall contact forests have horizontal locks]
+\label{cor:jump-wall-forest-horizontal-lock}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  If its contact graph is a
+forest, then some contacting pair has no tight separating side axis with
+nonzero vertical component.
+\end{corollary}
+
+\begin{proof}
+If every contacting pair had a nonhorizontal tight separating side axis, then
+Corollary~\ref{cor:nonhorizontal-contact-forest-squeezing} would make the
+packing left-squeezable.  This contradicts the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
 \end{proof}
 
 \begin{proposition}[Fixed-orientation affine squeezing]
@@ -1541,10 +1610,16 @@ part of this obstruction is a finite linear-programming check once the contact
 graph and transported side axes are fixed, and
 Proposition~\ref{prop:rotating-squeeze-farkas-certificate} turns each failed
 fixed-axis check into a finite stress certificate.
+Corollary~\ref{cor:jump-wall-forest-horizontal-lock} gives a further
+low-complexity reduction: if the relevant contact graph is a forest, then it
+must contain a horizontally locked contact, meaning a contact pair for which
+all tight separating side axes are horizontal.
 
 The companion diagnostic script
 \texttt{scripts/search\_threshold\_contact\_trees.py} searches one especially
 simple class of possible spanning components: random contact trees viewed from
 support directions where the exposed vertical ranges can overlap.  It is only
 experimental evidence, but in the current repository it has not produced a
-contact-tree obstruction that survives the all-active rotating-squeeze test.
+contact-tree obstruction that survives the all-active rotating-squeeze test;
+the forest corollary explains why generic nonhorizontal contact trees should
+be easy to squeeze.
