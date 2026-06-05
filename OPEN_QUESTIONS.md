@@ -67,11 +67,12 @@ forest, its horizontal-lock subgraph must contain a path from the left-exposed
 side to the right-exposed side; in particular a forest-type jump wall must
 contain an axis-parallel square.  A jump point must also beat the integer-grid
 capacity of the floored rectangle:
-`k > (floor(a) + 1)(floor(T_k(a)) + 1)`.  In particular, a threshold packing in
-which all squares are axis-parallel is ruled out, because it can be replaced
-by a finite integer-grid pattern and then tilted from the left.  The diagnostic
-script `scripts/threshold_squeeze_lp.py` implements the finite LP check for
-the linear rotating test on saved witness files.
+`k > (floor(a) + 1)(floor(T_k(a)) + 1)`, and the global center bound must
+exceed that floored-grid capacity by at least one.  In particular, a threshold
+packing in which all squares are axis-parallel is ruled out, because it can be
+replaced by a finite integer-grid pattern and then tilted from the left.  The
+diagnostic script `scripts/threshold_squeeze_lp.py` implements the finite LP
+check for the linear rotating test on saved witness files.
 
 Concrete subquestions:
 

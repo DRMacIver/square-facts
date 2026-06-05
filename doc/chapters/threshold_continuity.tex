@@ -1556,6 +1556,37 @@ gives the reverse inequality for the left limit, so \(\mathcal T_k\) is
 continuous at \(a\).
 \end{proof}
 
+\begin{corollary}[Center-bound excess needed for a jump]
+\label{cor:center-bound-excess-needed-for-jump}
+Let \(a>0\), put \(b=\mathcal T_k(a)\), and write
+\[
+  q=\floor a,\qquad r=\floor b .
+\]
+If
+\[
+  (a+1)(b+1)<(q+1)(r+1)+1,
+\]
+then \(\mathcal T_k\) is continuous at \(a\).  Equivalently, any discontinuity
+must satisfy
+\[
+  (a+1)(\mathcal T_k(a)+1)\geq
+  (\floor a+1)(\floor{\mathcal T_k(a)}+1)+1 .
+\]
+\end{corollary}
+
+\begin{proof}
+Since \(k\) centers fit in \(R_{a,b}\), the center-bound theorem gives
+\[
+  k\leq(a+1)(b+1).
+\]
+The strict displayed hypothesis and integrality of \(k\) imply
+\[
+  k\leq(q+1)(r+1).
+\]
+Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} now applies.
+The equivalent necessary condition is just the contrapositive.
+\end{proof}
+
 \begin{corollary}[Axis-parallel threshold packings are not jumps]
 \label{cor:axis-parallel-threshold-packings-not-jumps}
 Let \(a>0\), put \(b=\mathcal T_k(a)\), and suppose some
@@ -1770,6 +1801,9 @@ of the floored rectangle:
 \[
   k\leq(\floor a+1)(\floor{\mathcal T_k(a)}+1).
 \]
+By Corollary~\ref{cor:center-bound-excess-needed-for-jump}, a jump must
+therefore have at least one full center of excess in the global center bound
+over this floored grid capacity.
 As a consequence,
 Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} excludes
 threshold packings whose squares are all axis-parallel.
