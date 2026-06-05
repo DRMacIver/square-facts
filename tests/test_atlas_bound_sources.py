@@ -29,6 +29,22 @@ def test_one_three_two_d25_layered_row_threshold() -> None:
     assert layered_row_threshold(construction, 100) == (6, 172, 181)
 
 
+def test_one_three_one_d1465_layered_row_threshold() -> None:
+    construction = next(
+        construction
+        for construction in LAYERED_ROW_CONSTRUCTIONS
+        if construction.source == "layered_rows:1-3-1:D1465:den23"
+    )
+    assert construction == LayeredRowConstruction(
+        "layered_rows:1-3-1:D1465:den23",
+        (1, 3, 1),
+        (21, 32),
+        23,
+        (0, -11, 24),
+    )
+    assert layered_row_threshold(construction, 100) == (5, 110, 197)
+
+
 def test_targeted_cell_cover_certificates() -> None:
     for a_index, b_index, columns, rows, upper in TARGETED_CELL_COVER_CERTIFICATES:
         assert targeted_cell_cover_bound(a_index, b_index, 100) == (
