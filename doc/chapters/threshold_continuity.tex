@@ -187,6 +187,75 @@ displayed formula.  The pieces agree at
 \(\xi,1/\sqrt2,\sqrt2,\eta\), and \(2\), so \(\mathcal T_3\) is continuous.
 \end{proof}
 
+\section{Two exact all-\texorpdfstring{\(k\)}{k} strip ranges}
+
+The preceding proposition gives a complete formula for \(k=3\).  Two strip
+theorems proved earlier give complete formulas for every \(k\), but only on
+two ranges of the fixed side.
+
+\begin{proposition}[All thresholds in the exact strip ranges]
+\label{prop:all-k-exact-strip-thresholds}
+Let
+\[
+  \tau=\frac{\sqrt2-1}{2}.
+\]
+For \(k\geq2\) and \(0\leq a\leq\tau\),
+\[
+  \mathcal T_k(a)=\sqrt{(k-1)^2-a^2}.
+\]
+For \(1/\sqrt2\leq a<1\), the thresholds are
+\[
+  \mathcal T_{2r+1}(a)=\frac r a\qquad(r\geq0),
+\]
+and
+\[
+  \mathcal T_{2r+2}(a)=\frac r a+\sqrt{1-a^2}\qquad(r\geq0).
+\]
+In particular, for every fixed \(k\), \(\mathcal T_k\) is continuous on
+\([0,\tau]\) and on \([1/\sqrt2,1)\).
+\end{proposition}
+
+\begin{proof}
+The case \(k=1\) is already covered by
+Proposition~\ref{prop:first-two-global-thresholds}, so begin with \(k\geq2\).
+For \(0\leq a\leq\tau\), Theorem~\ref{thm:exact-very-narrow-strip} gives
+\[
+  \Nmax(a,b)=\floor{\sqrt{a^2+b^2}}+1
+\]
+for every \(b\geq0\).  Thus \(\Nmax(a,b)\geq k\) if and only if
+\(\sqrt{a^2+b^2}\geq k-1\), and the displayed formula follows.
+
+Now suppose \(1/\sqrt2\leq a<1\), and put
+\[
+  d=\sqrt{1-a^2}.
+\]
+Corollary~\ref{cor:exact-wide-sheared-strip-bands} defines the exact strip
+thresholds
+\[
+  \sigma_{2r+1}=\frac r a,\qquad
+  \sigma_{2r+2}=\frac r a+d,
+\]
+and says that
+\[
+  \sigma_n\leq b<\sigma_{n+1}
+  \quad\Longrightarrow\quad
+  \Nmax(a,b)=n.
+\]
+Therefore the first height at which at least \(k\) centers fit is exactly
+\(\sigma_k\), which is the asserted formula.
+\end{proof}
+
+These exact strip ranges remove another large class of potential jumps.  A
+discontinuity, if one exists, cannot occur with the fixed side in either of
+these intervals.  The unresolved strip gap
+\[
+  \frac{\sqrt2-1}{2}<a<\frac1{\sqrt2}
+\]
+is already visible in the four-center threshold \(T_4\) from
+Definition~\ref{def:three-square-thresholds}; outside the strip regime, both
+sides of the rectangle may be at least \(1\), and different mechanisms can
+compete.
+
 \section{The local squeezing problem}
 
 The missing half of the continuity question can be isolated as a local
