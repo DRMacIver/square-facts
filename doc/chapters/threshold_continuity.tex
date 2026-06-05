@@ -1751,6 +1751,32 @@ positive directed cycles.
 Proposition~\ref{prop:horizontal-lock-potential-squeezing} therefore applies.
 \end{proof}
 
+\begin{corollary}[Exposure-inactive nonlocked cycles squeeze]
+\label{cor:exposure-inactive-nonlocked-cycles-squeeze}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+horizontal center span exactly \(a>0\).  Let \(H\) be the horizontal-lock
+subgraph, and suppose no connected component of \(H\) meets both the
+left-exposed and right-exposed square sets.  Give each \(H\)-component the
+label \(L\), \(R\), or \(0\) according as it meets the left-exposed set, meets
+the right-exposed set, or meets neither.
+
+Suppose every cycle in the graph of non-horizontally locked contact edges lies
+entirely inside the union of \(H\)-components with a single one of these
+labels.  Then the packing is left-squeezable.
+\end{corollary}
+
+\begin{proof}
+For each nonlocked contact choose a nonhorizontal tight separating side axis,
+and form the directed weighted graph \(\Gamma\) from
+Proposition~\ref{prop:horizontal-lock-potential-squeezing}.  Along any
+directed cycle of \(\Gamma\), the underlying nonlocked contact edges form an
+undirected cycle.  By hypothesis, all vertices on that undirected cycle have
+the same horizontal velocity \(u\in\{1,-1,0\}\).  Thus every edge on the
+directed cycle has \(u_j-u_i=0\), and hence weight \(0\).  Therefore
+\(\Gamma\) has no positive directed cycle.  The potential-squeezing proposition
+applies.
+\end{proof}
+
 \begin{corollary}[Jump-wall packings are contact braced]
 \label{cor:jump-wall-contact-braced}
 In the situation of Proposition~\ref{prop:jump-wall-obstruction}, for every
@@ -1817,6 +1843,22 @@ contact graph were a forest, then
 Corollary~\ref{cor:nonlocked-contact-forest-squeezing} would make the packing
 left-squeezable.  This contradicts the left-limit exclusion used in
 Proposition~\ref{prop:jump-wall-obstruction}.
+\end{proof}
+
+\begin{corollary}[Jump walls need exposure-active nonlocked cycles]
+\label{cor:jump-wall-exposure-active-nonlocked-cycle}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  Let \(H\) be its
+horizontal-lock subgraph.  Then either some connected component of \(H\) meets
+both the left-exposed and right-exposed square sets, or the graph of
+non-horizontally locked contact edges contains a cycle whose vertices do not
+all lie in \(H\)-components of the same label \(L\), \(R\), or \(0\).
+\end{corollary}
+
+\begin{proof}
+This is the contrapositive of
+Corollary~\ref{cor:exposure-inactive-nonlocked-cycles-squeeze}, using the same
+left-limit exclusion as in Proposition~\ref{prop:jump-wall-obstruction}.
 \end{proof}
 
 \begin{corollary}[Jump-wall contact forests have horizontal locks]
@@ -2520,9 +2562,10 @@ contact-graph obstruction: either the horizontal-lock subgraph itself has a
 component meeting both exposed sides, or every way of choosing nonhorizontal
 tight axes on the remaining contacts produces a positive directed cycle in the
 vertical-velocity potential system.  In particular,
-Corollary~\ref{cor:jump-wall-nonlocked-cycle} shows that, if there is no
-horizontal-lock span, the nonlocked contacts themselves must contain a cycle.
-The forest case has no such cycle available, so
+Corollary~\ref{cor:jump-wall-exposure-active-nonlocked-cycle} shows that, if
+there is no horizontal-lock span, the nonlocked contacts themselves must
+contain a cycle that crosses the \(L/R/0\) exposure labels of the
+horizontal-lock components.  The forest case has no such cycle available, so
 Corollary~\ref{cor:jump-wall-forest-horizontal-lock} gives a low-complexity
 reduction: if the relevant contact graph is a forest, then it must contain a
 path from the left-exposed side to the right-exposed side made entirely of
