@@ -371,6 +371,89 @@ The case \(\max R\leq\min L\) is the same, using a sufficiently small negative
 rotation.
 \end{proof}
 
+\begin{proposition}[Fixed-orientation stretch squeezing]
+\label{prop:fixed-orientation-stretch-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+\(a>0\).  For a square \(Q_i\) with side axes \(u_i,v_i\), write
+\[
+  h_i(n)=\frac12\bigl(|u_i\cdot n|+|v_i\cdot n|\bigr)
+\]
+for its support radius in the unit direction \(n\).
+
+Suppose that there is a number \(\alpha\geq0\) such that, for every pair
+\(i\ne j\), one can choose a side axis \(n\) of \(Q_i\) or \(Q_j\), oriented so
+that
+\[
+  (P_j-P_i)\cdot n\geq0,
+\]
+with the following property.  Either the pair has positive margin on this
+axis,
+\[
+  (P_j-P_i)\cdot n>h_i(n)+h_j(n),
+\]
+or it is exactly tight on this axis and
+\[
+  -(x_j-x_i)n_x+\alpha (y_j-y_i)n_y\geq0 .
+\]
+Then the packing is left-squeezable.
+\end{proposition}
+
+\begin{proof}
+If the horizontal span of the centers is already \(<a\), the conclusion follows
+as in Proposition~\ref{prop:rotation-squeezing}.  Thus assume the center span
+is \(a\).
+
+For small \(t>0\), transform the centers by
+\[
+  (x,y)\mapsto ((1-t)x,(1+\alpha t)y),
+\]
+and keep all square orientations fixed.  The transformed horizontal span is
+\((1-t)a<a\).  After translating vertically, the transformed vertical span is
+at most \((1+\alpha t)b\), which is \(<b+\varepsilon\) for all sufficiently
+small \(t\).
+
+It remains to preserve disjointness.  Fix a pair \(i,j\), and use the axis
+\(n\) chosen in the hypothesis.  The sum \(h_i(n)+h_j(n)\) is unchanged,
+because the square orientations are unchanged.  The margin on this axis becomes
+\[
+  (P_j-P_i)\cdot n-h_i(n)-h_j(n)
+  +t\bigl(-(x_j-x_i)n_x+\alpha (y_j-y_i)n_y\bigr).
+\]
+If the original margin was positive, it remains positive for all sufficiently
+small \(t\).  If the original margin was zero, the displayed first-order
+condition makes the margin nondecreasing at \(t=0\), hence nonnegative for all
+sufficiently small \(t\).  Since there are only finitely many pairs, one small
+\(t\) works for every pair.
+
+Each pair of transformed squares is therefore separated by one of its
+side-axis separating lines, so the transformed family is again an
+interior-disjoint packing.  This gives a packing in
+\(R_{a-\delta,b+\varepsilon}\) for some \(\delta>0\).
+\end{proof}
+
+\begin{corollary}[Contacts that rise under vertical stretch]
+\label{cor:positive-vertical-contact-squeezing}
+In the setting of Proposition~\ref{prop:fixed-orientation-stretch-squeezing},
+suppose that, for every pair \(i\ne j\), either some side axis of \(Q_i\) or
+\(Q_j\) separates the pair with positive margin, or else some separating side
+axis \(n\), oriented with \((P_j-P_i)\cdot n\geq0\), is tight and satisfies
+\[
+  (y_j-y_i)n_y>0.
+\]
+Then the packing is left-squeezable.
+\end{corollary}
+
+\begin{proof}
+Choose \(\alpha\) larger than
+\[
+  \frac{(x_j-x_i)n_x}{(y_j-y_i)n_y}
+\]
+for each of the finitely many zero-margin axes supplied by the hypothesis for
+which this ratio is positive, and choose a positive-margin separating side axis
+for every remaining pair.  The hypotheses of
+Proposition~\ref{prop:fixed-orientation-stretch-squeezing} then hold.
+\end{proof}
+
 \begin{remark}[Why a global affine squeeze is not enough]
 \label{rem:affine-squeeze-obstruction}
 One tempting strategy is to apply a near-identity affine map that contracts the
