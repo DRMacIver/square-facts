@@ -57300,7 +57300,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.14,1.84,114,184,4,5,1,axis_grid,"subadditive_x:36+78,184"
 1.14,1.85,114,185,4,5,1,axis_grid,"subadditive_x:36+78,185"
 1.14,1.86,114,186,4,5,1,axis_grid,"subadditive_x:36+78,186"
-1.14,1.87,114,187,4,5,1,axis_grid,cell_cover:4x8
+1.14,1.87,114,187,5,5,0,layered_rows:1-3-1:D250:den9,cell_cover:4x8
 1.14,1.88,114,188,5,5,0,"layered_sheared_ends:m=3,e0=1,e1=1,rows=3,D=1241,w=(29,20),s=-4",cell_cover:4x8
 1.14,1.89,114,189,5,5,0,"layered_sheared_ends:m=3,e0=1,e1=1,rows=3,D=1801,w=(35,24),s=-5",cell_cover:4x8
 1.14,1.90,114,190,5,5,0,"layered_sheared_ends:m=3,e0=1,e1=1,rows=3,D=250,w=(13,9),s=-2",cell_cover:4x8
@@ -93800,7 +93800,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.87,1.11,187,111,4,5,1,axis_grid,"symmetry:111,187"
 1.87,1.12,187,112,4,5,1,axis_grid,subadditive_y:35+*
 1.87,1.13,187,113,4,5,1,axis_grid,"symmetry:113,187"
-1.87,1.14,187,114,4,5,1,axis_grid,cell_cover:8x4
+1.87,1.14,187,114,5,5,0,layered_rows:1-3-1:D250:den9,cell_cover:8x4
 1.87,1.15,187,115,5,5,0,"layered_sheared_ends:m=3,e0=1,e1=1,rows=3,D=1402,w=(31,21),s=-4",cell_cover:8x4
 1.87,1.16,187,116,5,5,0,"symmetry:116,187",cell_cover:8x4
 1.87,1.17,187,117,5,5,0,monotone_lower,cell_cover:8x4
