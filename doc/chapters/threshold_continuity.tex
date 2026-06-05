@@ -589,6 +589,34 @@ exclusion, now with \(y+\varepsilon<c\).  Therefore neither weak separation can
 hold.
 \end{proof}
 
+\begin{corollary}[Jump-wall packings are contact braced]
+\label{cor:jump-wall-contact-braced}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, for every
+\(y\in[b,c)\), every \(k\)-packing in \(R_{a,y}\) has at least one contacting
+pair of squares, meaning a pair whose boundaries meet.  Moreover, no such
+packing satisfies the fixed-orientation affine squeezing criterion of
+Proposition~\ref{prop:fixed-orientation-affine-squeezing}.
+\end{corollary}
+
+\begin{proof}
+Suppose first that a packing in \(R_{a,y}\) has no contacting pair.  Then each
+pair of compact squares has positive distance.  Equivalently, for every pair
+one can choose a separating side axis with positive margin.  Compress all
+center \(x\)-coordinates by a factor \(1-t\), leaving the \(y\)-coordinates and
+the square orientations fixed.  For each chosen pair-axis, the margin varies
+continuously in \(t\) and is positive at \(t=0\), so all margins remain
+nonnegative for all sufficiently small \(t>0\).  The compressed centers lie in
+a rectangle of width strictly less than \(a\) and the same height \(y\),
+contradicting the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
+
+The second assertion is immediate from
+Proposition~\ref{prop:fixed-orientation-affine-squeezing}: if one packing on
+the jump wall satisfied that criterion, it would be left-squeezable and would
+again give packings of height \(<c\) in rectangles with width just below
+\(a\).
+\end{proof}
+
 \begin{proposition}[Fixed-orientation affine squeezing]
 \label{prop:fixed-orientation-affine-squeezing}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -811,19 +839,24 @@ and vertical spans are \(q\geq1\) and \(r\geq0\).  Then, for \(0<a\leq q\),
 \]
 Consequently
 \[
-  \limsup_{a\uparrow q}\mathcal T_k(a)\leq r.
+  \limsup_{a\uparrow a_0}\mathcal T_k(a)
+  \leq
+  \frac{rq}{a_0}+q\sqrt{1-\frac{a_0^2}{q^2}}
+  \qquad(0<a_0\leq q).
 \]
-In particular, if this grid pattern realizes the threshold
-\(\mathcal T_k(q)=r\), then \(\mathcal T_k\) is continuous from the left at
-\(q\).
+In particular, if the tilted pattern at \(a_0\) realizes the threshold value on
+the right-hand side, then \(\mathcal T_k\) is continuous from the left at
+\(a_0\).  The untilted case \(a_0=q\) says that, if the original grid pattern
+realizes \(\mathcal T_k(q)=r\), then there is no left jump at \(q\).
 \end{corollary}
 
 \begin{proof}
 Translate \(S\) so that it lies in
 \(\{0,\ldots,q\}\times\{0,\ldots,r\}\), and apply
 Proposition~\ref{prop:tilted-finite-grid-patterns} with \(c=a/q\).  The
-limsup statement follows by letting \(a\uparrow q\).  If
-\(\mathcal T_k(q)=r\), lower semicontinuity from
+limsup statement follows by letting \(a\uparrow a_0\), because the displayed
+upper-bound function is continuous on \((0,q]\).  If equality holds at
+\(a_0\), lower semicontinuity from
 Proposition~\ref{prop:threshold-right-continuity} supplies the matching lower
 bound for the left limit.
 \end{proof}
@@ -979,7 +1012,7 @@ pieces.  More generally,
 Proposition~\ref{prop:threshold-semialgebraic-finiteness} shows
 that any jumps for fixed \(k\) form a finite set.  The exact strip formulas
 also rule out jumps while the fixed side lies in \([0,(\sqrt2-1)/2]\) or in
-\([1/\sqrt2,1]\).  Nor can a jump come merely from a finite integer-grid
+\([1/\sqrt2,1]\).  Nor can a jump come merely from a finite tilted grid
 pattern, by Corollary~\ref{cor:no-finite-grid-pattern-jump-from-left}.
 
 For larger \(k\), a discontinuity would therefore have to come from a genuinely
@@ -989,5 +1022,6 @@ height increase under every small decrease of the width.  In particular, every
 packing along the whole jump wall of
 Proposition~\ref{prop:jump-wall-obstruction} would have to be horizontally
 braced in a strict sense: the exposed vertical ranges on the left and right
-must overlap with positive length.  No such example is presently isolated in
-the results proved in this book.
+must overlap with positive length, the packing must contain actual square
+contacts, and the fixed-orientation affine squeezing test must fail.  No such
+example is presently isolated in the results proved in this book.
