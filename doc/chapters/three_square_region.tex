@@ -276,7 +276,7 @@ Corollary~\ref{prop:four-square-sheared-grid} gives four squares whenever
 \end{proof}
 
 \begin{remark}[Proof roadmap for the complete region]
-\label{rem:transition-upper-bound-target}
+\label{rem:transition-upper-bound-roadmap}
 The complete-region theorem is proved at the end of the chapter, after the
 lower and upper threshold ingredients have been established.  The only part not
 covered by Theorem~\ref{thm:three-square-region-outside-transition} is the
@@ -1759,8 +1759,8 @@ and
 \]
 \end{proof}
 
-\begin{lemma}[Tangent-coordinate form of the sign target]
-\label{lem:principal-gamma-greater-beta-tangent-coordinate-target}
+\begin{lemma}[Tangent-coordinate form of the sign criterion]
+\label{lem:principal-gamma-greater-beta-tangent-coordinate-criterion}
 To prove the algebraic sign assertion in
 Proposition~\ref{prop:principal-gamma-greater-beta-transition-sign-criterion},
 it is enough to prove the following two-variable inequality.  Let
@@ -1936,10 +1936,10 @@ They are all negative, so \(P(v)<0\) for \(0<v<1\).  Hence \(R<0\) in the
 remaining case as well.
 \end{proof}
 
-\begin{lemma}[Polynomial target in tangent coordinates]
-\label{lem:principal-gamma-greater-beta-polynomial-target}
+\begin{lemma}[Polynomial criterion in tangent coordinates]
+\label{lem:principal-gamma-greater-beta-polynomial-criterion}
 With \(x,t,K,M\) as in
-Lemma~\ref{lem:principal-gamma-greater-beta-tangent-coordinate-target}, whenever
+Lemma~\ref{lem:principal-gamma-greater-beta-tangent-coordinate-criterion}, whenever
 \[
   x>0,\qquad 0<t<\min\left\{\frac1x,\frac65\right\},\qquad K>0,
 \]
@@ -2043,7 +2043,7 @@ then
 
 \begin{proof}
 Set \(x=\tan q=S/C\) and \(d=1+x^2\), and let \(K,M\) be the tangent-coordinate
-polynomials from Lemma~\ref{lem:principal-gamma-greater-beta-tangent-coordinate-target}.
+polynomials from Lemma~\ref{lem:principal-gamma-greater-beta-tangent-coordinate-criterion}.
 As in that lemma,
 \[
   N_-(t,q)=\frac{K}{2d^{3/2}}
@@ -2058,7 +2058,7 @@ The width hypothesis is equivalent to
 \]
 so in particular \(K>0\).  Lemma~\ref{lem:principal-gamma-greater-beta-tangent-negativity}
 gives \(M<0\), and
-Lemma~\ref{lem:principal-gamma-greater-beta-polynomial-target} gives
+Lemma~\ref{lem:principal-gamma-greater-beta-polynomial-criterion} gives
 \[
   4(1+t^2)M^2-25K^2t^4\geq0 .
 \]
@@ -2652,7 +2652,7 @@ nonnegative under \(B\geq0\), the cleared numerator is a polynomial in
 where the second bound follows from
 Lemma~\ref{lem:principal-gamma-greater-beta-transition-t-bound}, its
 Bernstein expansion on the analogous four-box subdivision used for
-Lemma~\ref{lem:principal-gamma-greater-beta-polynomial-target} has only
+Lemma~\ref{lem:principal-gamma-greater-beta-polynomial-criterion} has only
 nonnegative coefficients.  The side conditions \(N/D<1/2\), \(0<X<1\), and
 \(B\geq0\) are used only to discard positive denominator factors and to justify
 the squaring signs.  This proves the stated implication.
@@ -3097,12 +3097,12 @@ Lemma~\ref{lem:principal-gamma-greater-beta-limiting-root-width}.
 The transition numerator bound
 Lemma~\ref{lem:principal-gamma-greater-beta-transition-t-bound} restricts the
 needed range to \(t\leq6/5\).
-Lemma~\ref{lem:principal-gamma-greater-beta-tangent-coordinate-target} rewrites
+Lemma~\ref{lem:principal-gamma-greater-beta-tangent-coordinate-criterion} rewrites
 that slab in the coordinates \(x=\tan q\), replacing the
 trigonometric functions by the single radical \(d^{3/2}=(1+x^2)^{3/2}\).
 Lemma~\ref{lem:principal-gamma-greater-beta-tangent-negativity} proves the
 useful sign fact \(M<0\) throughout the \(K>0\) part of that slab, and
-Lemma~\ref{lem:principal-gamma-greater-beta-polynomial-target} proves the
+Lemma~\ref{lem:principal-gamma-greater-beta-polynomial-criterion} proves the
 single polynomial inequality
 \[
   4(1+t^2)M^2-25K^2t^4\geq0 .
@@ -3304,7 +3304,7 @@ a \(w\times h\) rectangle.
 \begin{proof}
 By Proposition~\ref{prop:four-strip-finite-axis-reduction}, it is enough to
 prove the finite-axis inequality \(G_0+G_1+G_2\geq Z_4(w)\).  By
-Proposition~\ref{prop:wide-reduced-finite-axis-transition-target}, in the wide
+Proposition~\ref{prop:wide-reduced-finite-axis-transition-reduction}, in the wide
 range it remains only to consider the two alternating side vertices with the
 displayed correct-axis branch families.  Proposition~\ref{prop:four-strip-wide-alternating-wrong-axis-bound}
 has already removed every wrong-axis branch pattern, and
@@ -3763,9 +3763,9 @@ bound holds on every endpoint face.
 \end{proof}
 
 \begin{proposition}[Reduced finite-axis transition reduction]
-\label{prop:reduced-finite-axis-transition-target}
+\label{prop:reduced-finite-axis-transition-reduction}
 For the lower-transition upper bound described in
-Remark~\ref{rem:transition-upper-bound-target}, it is enough to prove the
+Remark~\ref{rem:transition-upper-bound-roadmap}, it is enough to prove the
 finite-axis inequality
 \[
   G_0+G_1+G_2\geq Z_4(w)
@@ -3794,13 +3794,13 @@ stated residual case.
 \end{proof}
 
 \begin{proposition}[Lower finite-axis transition reduction]
-\label{prop:lower-reduced-finite-axis-transition-target}
+\label{prop:lower-reduced-finite-axis-transition-reduction}
 For widths
 \[
   \frac{\sqrt2-1}{2}<w<\frac12,
 \]
 for the lower-transition upper bound described in
-Remark~\ref{rem:transition-upper-bound-target}, it is enough to prove the
+Remark~\ref{rem:transition-upper-bound-roadmap}, it is enough to prove the
 finite-axis inequality
 \[
   G_0+G_1+G_2\geq Z_4(w)
@@ -3811,7 +3811,7 @@ are not all equal, and the side vertex is not constant.
 \end{proposition}
 
 \begin{proof}
-Proposition~\ref{prop:reduced-finite-axis-transition-target} already removes
+Proposition~\ref{prop:reduced-finite-axis-transition-reduction} already removes
 the all-equal interior case, the all-endpoint case, and the constant side
 vertices.  In the present range,
 Proposition~\ref{prop:four-strip-lower-endpoint-angle-boundary} removes every
@@ -3820,20 +3820,20 @@ the proposition.
 \end{proof}
 
 \begin{proposition}[Lower residual reduction after correct-axis branches]
-\label{prop:lower-reduced-target-after-correct-axis}
+\label{prop:lower-reduced-after-correct-axis}
 For widths
 \[
   \frac{\sqrt2-1}{2}<w<\frac12,
 \]
 for the lower-transition upper bound described in
-Remark~\ref{rem:transition-upper-bound-target}, it is enough to prove the
+Remark~\ref{rem:transition-upper-bound-roadmap}, it is enough to prove the
 finite-axis inequality
 \[
   G_0+G_1+G_2\geq Z_4(w)
 \]
 from Proposition~\ref{prop:four-strip-finite-axis-reduction} only for data
 satisfying the residual conditions from
-Proposition~\ref{prop:lower-reduced-finite-axis-transition-target}, and
+Proposition~\ref{prop:lower-reduced-finite-axis-transition-reduction}, and
 additionally satisfying the following branch restriction: if the side vertex is
 \(0101\), the branch word is not in
 \[
@@ -3847,7 +3847,7 @@ and if the side vertex is \(1010\), the branch word is not in
 
 \begin{proof}
 This is
-Proposition~\ref{prop:lower-reduced-finite-axis-transition-target} together
+Proposition~\ref{prop:lower-reduced-finite-axis-transition-reduction} together
 with Proposition~\ref{prop:lower-alternating-correct-axis-branch-bound}, which
 closes precisely the two displayed alternating correct-axis families.
 \end{proof}
@@ -3857,7 +3857,7 @@ closes precisely the two displayed alternating correct-axis families.
 In the common-angle situation of
 Proposition~\ref{prop:four-strip-common-angle-formula}, suppose the side vertex
 and branch word satisfy the branch restriction from
-Proposition~\ref{prop:lower-reduced-target-after-correct-axis}.  Then, for
+Proposition~\ref{prop:lower-reduced-after-correct-axis}.  Then, for
 \[
   0\leq w\leq\frac12,
 \]
@@ -3913,7 +3913,7 @@ For widths
   \frac{\sqrt2-1}{2}<w<\frac12,
 \]
 every finite-axis datum satisfying the residual conditions from
-Proposition~\ref{prop:lower-reduced-target-after-correct-axis} also satisfies
+Proposition~\ref{prop:lower-reduced-after-correct-axis} also satisfies
 \[
   G_0+G_1+G_2\geq\sqrt{9-w^2}.
 \]
@@ -3983,7 +3983,7 @@ a \(w\times h\) rectangle.
 \begin{proof}
 By Proposition~\ref{prop:four-strip-finite-axis-reduction}, it is enough to
 prove \(G_0+G_1+G_2\geq Z_4(w)\) for every finite-axis datum.  By
-Proposition~\ref{prop:lower-reduced-target-after-correct-axis}, all previously
+Proposition~\ref{prop:lower-reduced-after-correct-axis}, all previously
 handled cases may be discarded.  On the remaining residual,
 Proposition~\ref{prop:lower-residual-diagonal-certificate} gives
 \[
@@ -3999,13 +3999,13 @@ four-center exclusion follows.
 \end{proof}
 
 \begin{proposition}[Wide finite-axis transition reduction]
-\label{prop:wide-reduced-finite-axis-transition-target}
+\label{prop:wide-reduced-finite-axis-transition-reduction}
 For widths
 \[
   \frac12\leq w<\frac1{\sqrt2},
 \]
 for the lower-transition upper bound described in
-Remark~\ref{rem:transition-upper-bound-target}, it is enough to prove the
+Remark~\ref{rem:transition-upper-bound-roadmap}, it is enough to prove the
 finite-axis inequality
 \[
   G_0+G_1+G_2\geq Z_4(w)
@@ -4025,7 +4025,7 @@ for \(1010\).
 \end{proposition}
 
 \begin{proof}
-By Proposition~\ref{prop:reduced-finite-axis-transition-target}, it remains
+By Proposition~\ref{prop:reduced-finite-axis-transition-reduction}, it remains
 only to handle nonconstant side vertices, not-all-equal angle choices, and angle
 choices with at least one interior angle.  A binary side vertex with three
 changes is exactly \(0101\) or \(1010\).  Every other nonconstant side vertex
