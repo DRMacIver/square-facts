@@ -89,9 +89,17 @@ Translate the picture so that the center of \(Q\) is the origin, and let
   \qquad
   \alpha,\beta,\gamma,\delta\geq 0.
 \]
-The score can be written as the product-measure mass of \(Q\), where on an
-interval \([u,v]\) we use ordinary length in the interior and put an atom of
-mass \(1/2\) at each endpoint.  Thus
+First assume that the sides of \(R\) are in general position with respect to
+\(Q\): no side of \(R\) is tangent to a side of \(Q\), and no vertex of \(R\)
+lies on \(\partial Q\).  The general case follows by moving each side of \(R\)
+outward by an arbitrarily small, generic amount and then letting these
+perturbations tend to \(0\); the limiting score of the perturbed rectangles is
+no larger than \(\sigma_R(Q)\), because the only lost terms are boundary pieces
+already counted by the original score.
+
+In the general-position case the score is exactly the following product-measure
+mass.  On an interval \([u,v]\), take ordinary length in the interior and put an
+atom of mass \(1/2\) at each endpoint.  Then
 \[
   \sigma_R(Q)
   =
@@ -147,6 +155,10 @@ Applying the same argument in the four quadrants and summing gives
 \section{Proof of the bound}
 
 \begin{proof}[Proof of Theorem~\ref{thm:center-bound}]
+If one of \(a,b\) is zero, all centers lie on a line segment of length
+\(\max(a,b)\).  Lemma~\ref{lem:center-distance} then gives at most
+\(\floor{\max(a,b)}+1\leq(a+1)(b+1)\) centers.  Thus assume \(a,b>0\).
+
 Let the packed squares be \(Q_1,\dots,Q_N\), with centers in an \(a\) by \(b\)
 rectangle \(R\).  By Lemma~\ref{lem:one-square-score},
 \[
