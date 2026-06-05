@@ -1,0 +1,465 @@
+#!/usr/bin/env python3
+"""Linear-programming check for the rotating threshold-squeeze test.
+
+This is a diagnostic tool for Chapter ``threshold_continuity``.  It checks the
+finite LP obstruction from Proposition ``rotating-squeeze-linear-program`` for
+one saved ``N_max`` witness, or for a directory of witnesses.  It does not
+import bounds, update atlas CSV files, or participate in atlas closure.
+"""
+
+from __future__ import annotations
+
+import argparse
+import itertools
+import json
+import math
+from collections import Counter
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+from scipy.optimize import linprog
+
+
+ZERO_TOLERANCE = 1e-9
+
+
+@dataclass(frozen=True)
+class Square:
+    x: float
+    y: float
+    theta: float
+
+    @property
+    def point(self) -> np.ndarray:
+        return np.array([self.x, self.y], dtype=float)
+
+    @property
+    def axes(self) -> tuple[np.ndarray, np.ndarray]:
+        c = math.cos(self.theta)
+        s = math.sin(self.theta)
+        return (
+            np.array([c, s], dtype=float),
+            np.array([-s, c], dtype=float),
+        )
+
+
+@dataclass(frozen=True)
+class Packing:
+    width: float
+    height: float
+    squares: tuple[Square, ...]
+    path: Path | None = None
+
+    @property
+    def horizontal_span(self) -> float:
+        xs = [square.x for square in self.squares]
+        return max(xs) - min(xs)
+
+    @property
+    def exposed_left(self) -> list[int]:
+        min_x = min(square.x for square in self.squares)
+        return [
+            index
+            for index, square in enumerate(self.squares)
+            if abs(square.x - min_x) <= ZERO_TOLERANCE
+        ]
+
+    @property
+    def exposed_right(self) -> list[int]:
+        max_x = max(square.x for square in self.squares)
+        return [
+            index
+            for index, square in enumerate(self.squares)
+            if abs(square.x - max_x) <= ZERO_TOLERANCE
+        ]
+
+
+@dataclass(frozen=True)
+class AxisChoice:
+    pair: tuple[int, int]
+    transported_square: int
+    axis_index: int
+    direction: np.ndarray
+    margin: float
+
+    @property
+    def label(self) -> str:
+        i, j = self.pair
+        axis = "u" if self.axis_index == 0 else "v"
+        return f"{i}-{j}:{self.transported_square}{axis}"
+
+
+@dataclass(frozen=True)
+class SqueezeResult:
+    status: str
+    contacts: int
+    choices_checked: int
+    path: Path | None = None
+
+
+class LinearSystem:
+    def __init__(self, variable_count: int) -> None:
+        self.variable_count = variable_count
+        self.rows: list[np.ndarray] = []
+        self.bounds: list[float] = []
+        self.variable_bounds: list[tuple[float | None, float | None]] = [
+            (None, None)
+        ] * variable_count
+
+    def add_variable(self, lower: float | None = None) -> int:
+        index = self.variable_count
+        self.variable_count += 1
+        self.variable_bounds.append((lower, None))
+        for row in self.rows:
+            row.resize(self.variable_count, refcheck=False)
+        return index
+
+    def add_le(self, coefficients: np.ndarray, bound: float) -> None:
+        if coefficients.shape != (self.variable_count,):
+            raise ValueError("coefficient vector has the wrong size")
+        self.rows.append(coefficients.copy())
+        self.bounds.append(bound)
+
+    def feasible(self) -> bool:
+        objective = np.zeros(self.variable_count)
+        result = linprog(
+            objective,
+            A_ub=np.array(self.rows) if self.rows else None,
+            b_ub=np.array(self.bounds) if self.bounds else None,
+            bounds=self.variable_bounds,
+            method="highs",
+        )
+        return bool(result.success)
+
+
+def load_packing(path: Path) -> Packing:
+    with path.open() as file:
+        raw = json.load(file)
+    squares = tuple(
+        Square(float(square["x"]), float(square["y"]), float(square["theta"]))
+        for square in raw["squares"]
+    )
+    return Packing(float(raw["a"]), float(raw["b"]), squares, path)
+
+
+def support_radius(square: Square, direction: np.ndarray) -> float:
+    u, v = square.axes
+    return 0.5 * (abs(float(u @ direction)) + abs(float(v @ direction)))
+
+
+def oriented_axis_margin(
+    packing: Packing, i: int, j: int, transported_square: int, axis_index: int
+) -> AxisChoice:
+    square = packing.squares[transported_square]
+    direction = square.axes[axis_index].copy()
+    delta = packing.squares[j].point - packing.squares[i].point
+    if float(delta @ direction) < 0:
+        direction = -direction
+    margin = (
+        float(delta @ direction)
+        - support_radius(packing.squares[i], direction)
+        - support_radius(packing.squares[j], direction)
+    )
+    return AxisChoice((i, j), transported_square, axis_index, direction, margin)
+
+
+def pair_axis_choices(packing: Packing, i: int, j: int) -> list[AxisChoice]:
+    return [
+        oriented_axis_margin(packing, i, j, transported_square, axis_index)
+        for transported_square in (i, j)
+        for axis_index in (0, 1)
+    ]
+
+
+def active_contact_choices(
+    packing: Packing, i: int, j: int, contact_tolerance: float
+) -> list[AxisChoice]:
+    choices = pair_axis_choices(packing, i, j)
+    best_margin = max(choice.margin for choice in choices)
+    if best_margin > contact_tolerance:
+        return []
+    return [
+        choice
+        for choice in choices
+        if choice.margin >= best_margin - contact_tolerance
+    ]
+
+
+def contact_choice_lists(
+    packing: Packing, contact_tolerance: float
+) -> list[list[AxisChoice]]:
+    contacts: list[list[AxisChoice]] = []
+    for i, j in itertools.combinations(range(len(packing.squares)), 2):
+        choices = active_contact_choices(packing, i, j, contact_tolerance)
+        if choices:
+            contacts.append(choices)
+    return contacts
+
+
+def vx(index: int) -> int:
+    return 3 * index
+
+
+def vy(index: int) -> int:
+    return 3 * index + 1
+
+
+def omega(index: int) -> int:
+    return 3 * index + 2
+
+
+def vector_coeff(index: int, direction: np.ndarray, square_count: int) -> np.ndarray:
+    coefficients = np.zeros(3 * square_count)
+    coefficients[vx(index)] = direction[0]
+    coefficients[vy(index)] = direction[1]
+    return coefficients
+
+
+def angular_coeff(index: int, coefficient: float, square_count: int) -> np.ndarray:
+    coefficients = np.zeros(3 * square_count)
+    coefficients[omega(index)] = coefficient
+    return coefficients
+
+
+def j_turn(vector: np.ndarray) -> np.ndarray:
+    return np.array([-vector[1], vector[0]], dtype=float)
+
+
+def zeta_coefficients(
+    square_count: int,
+    square_index: int,
+    transported_square: int,
+    side_axis: np.ndarray,
+    direction: np.ndarray,
+) -> np.ndarray:
+    coefficients = np.zeros(3 * square_count)
+    coefficients[omega(square_index)] += float(j_turn(side_axis) @ direction)
+    coefficients[omega(transported_square)] += float(side_axis @ j_turn(direction))
+    return coefficients
+
+
+def rho_coefficients(
+    system: LinearSystem,
+    z_value: float,
+    zeta: np.ndarray,
+) -> np.ndarray:
+    coefficients = np.zeros(system.variable_count)
+    coefficients[: zeta.shape[0]] = zeta
+    if abs(z_value) > ZERO_TOLERANCE:
+        return math.copysign(1.0, z_value) * coefficients
+
+    aux = system.add_variable(lower=0.0)
+    padded_zeta = np.zeros(system.variable_count)
+    padded_zeta[: zeta.shape[0]] = zeta
+
+    positive = padded_zeta.copy()
+    positive[aux] = -1.0
+    system.add_le(positive, 0.0)
+
+    negative = -padded_zeta
+    negative[aux] = -1.0
+    system.add_le(negative, 0.0)
+
+    absolute_value = np.zeros(system.variable_count)
+    absolute_value[aux] = 1.0
+    return absolute_value
+
+
+def support_derivative_coefficients(
+    system: LinearSystem,
+    packing: Packing,
+    square_index: int,
+    transported_square: int,
+    direction: np.ndarray,
+) -> np.ndarray:
+    result = np.zeros(system.variable_count)
+    for side_axis in packing.squares[square_index].axes:
+        z_value = float(side_axis @ direction)
+        zeta = zeta_coefficients(
+            len(packing.squares),
+            square_index,
+            transported_square,
+            side_axis,
+            direction,
+        )
+        rho = rho_coefficients(system, z_value, zeta)
+        if rho.shape[0] < system.variable_count:
+            rho = np.pad(rho, (0, system.variable_count - rho.shape[0]))
+        if result.shape[0] < system.variable_count:
+            result = np.pad(result, (0, system.variable_count - result.shape[0]))
+        result += 0.5 * rho
+    return result
+
+
+def add_rotating_margin_constraint(
+    system: LinearSystem, packing: Packing, choice: AxisChoice
+) -> None:
+    i, j = choice.pair
+    square_count = len(packing.squares)
+    direction = choice.direction
+    transported_square = choice.transported_square
+    delta = packing.squares[j].point - packing.squares[i].point
+
+    margin = (
+        vector_coeff(j, direction, square_count)
+        - vector_coeff(i, direction, square_count)
+        + angular_coeff(
+            transported_square, float(delta @ j_turn(direction)), square_count
+        )
+    )
+    if margin.shape[0] < system.variable_count:
+        margin = np.pad(margin, (0, system.variable_count - margin.shape[0]))
+
+    for square_index in (i, j):
+        derivative = support_derivative_coefficients(
+            system, packing, square_index, transported_square, direction
+        )
+        if margin.shape[0] < system.variable_count:
+            margin = np.pad(margin, (0, system.variable_count - margin.shape[0]))
+        margin -= derivative
+
+    system.add_le(-margin, -1.0)
+
+
+def linear_rotating_choice_feasible(
+    packing: Packing, choices: Sequence[AxisChoice]
+) -> bool:
+    square_count = len(packing.squares)
+    system = LinearSystem(3 * square_count)
+
+    for left in packing.exposed_left:
+        for right in packing.exposed_right:
+            if left == right:
+                continue
+            row = np.zeros(system.variable_count)
+            row[vx(right)] = 1.0
+            row[vx(left)] = -1.0
+            system.add_le(row, -1.0)
+
+    for choice in choices:
+        add_rotating_margin_constraint(system, packing, choice)
+
+    return system.feasible()
+
+
+def has_linear_rotating_squeeze(
+    packing: Packing,
+    contact_tolerance: float,
+    max_axis_choices: int,
+    try_all_active: bool = True,
+) -> tuple[str, int, int]:
+    contact_lists = contact_choice_lists(packing, contact_tolerance)
+    if not contact_lists:
+        return ("no-near-contacts", 0, 0)
+
+    if try_all_active:
+        all_choices = [choice for choices in contact_lists for choice in choices]
+        if linear_rotating_choice_feasible(packing, all_choices):
+            return ("rotating-all-active-squeezable", len(contact_lists), 0)
+
+    choice_count = math.prod(len(choices) for choices in contact_lists)
+    if choice_count > max_axis_choices:
+        return ("too-many-axis-choices", len(contact_lists), 0)
+
+    checked = 0
+    for choices in itertools.product(*contact_lists):
+        checked += 1
+        if linear_rotating_choice_feasible(packing, choices):
+            return ("rotating-squeezable", len(contact_lists), checked)
+    return ("lp-obstruction", len(contact_lists), checked)
+
+
+def analyze_packing(
+    packing: Packing,
+    contact_tolerance: float,
+    slack_tolerance: float,
+    max_axis_choices: int,
+    try_all_active: bool = True,
+) -> SqueezeResult:
+    if packing.horizontal_span < packing.width - slack_tolerance:
+        return SqueezeResult("slack-width", 0, 0, packing.path)
+
+    status, contacts, checked = has_linear_rotating_squeeze(
+        packing, contact_tolerance, max_axis_choices, try_all_active
+    )
+    return SqueezeResult(status, contacts, checked, packing.path)
+
+
+def input_paths(paths: Iterable[Path]) -> list[Path]:
+    result: list[Path] = []
+    for path in paths:
+        if path.is_dir():
+            result.extend(sorted(path.glob("*.json")))
+        else:
+            result.append(path)
+    return result
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "paths",
+        nargs="+",
+        type=Path,
+        help="Witness JSON files or directories of witness JSON files.",
+    )
+    parser.add_argument(
+        "--contact-tolerance",
+        type=float,
+        default=2e-3,
+        help="Treat pairs with best separating margin at most this value as contacts.",
+    )
+    parser.add_argument(
+        "--slack-tolerance",
+        type=float,
+        default=2e-4,
+        help="Treat a packing as trivially squeezable if its span misses the recorded width by this much.",
+    )
+    parser.add_argument(
+        "--max-axis-choices",
+        type=int,
+        default=10000,
+        help="Maximum number of transported-axis combinations to enumerate for one witness.",
+    )
+    parser.add_argument(
+        "--summary-only",
+        action="store_true",
+        help="Only print the final status counts.",
+    )
+    parser.add_argument(
+        "--no-all-active",
+        action="store_true",
+        help="Skip the sufficient check that opens every near-active axis at once.",
+    )
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    results: list[SqueezeResult] = []
+    for path in input_paths(args.paths):
+        packing = load_packing(path)
+        result = analyze_packing(
+            packing,
+            contact_tolerance=args.contact_tolerance,
+            slack_tolerance=args.slack_tolerance,
+            max_axis_choices=args.max_axis_choices,
+            try_all_active=not args.no_all_active,
+        )
+        results.append(result)
+        if not args.summary_only:
+            print(
+                f"{path}: {result.status} "
+                f"contacts={result.contacts} choices_checked={result.choices_checked}"
+            )
+
+    counts = Counter(result.status for result in results)
+    print("summary:")
+    for status, count in sorted(counts.items()):
+        print(f"  {status}: {count}")
+
+
+if __name__ == "__main__":
+    main()

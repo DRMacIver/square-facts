@@ -815,6 +815,14 @@ transported axes.  There are only four possible transported side axes for each
 pair of squares, so only finitely many axis choices have to be tested.
 \end{proof}
 
+\begin{remark}[Diagnostic implementation]
+The repository includes a companion diagnostic script,
+\texttt{scripts/threshold\_squeeze\_lp.py}, which applies this finite LP check
+to saved witness files.  Its output is computational evidence about particular
+packings, not a substitute for the local squeezing hypothesis in
+Proposition~\ref{prop:squeezing-criterion}.
+\end{remark}
+
 \begin{proposition}[Infinitesimal fixed-orientation squeezing]
 \label{prop:infinitesimal-fixed-orientation-squeezing}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
