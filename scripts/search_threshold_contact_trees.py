@@ -224,6 +224,53 @@ def random_contact_component(
     return normalize(specs)
 
 
+def random_horizontal_lock_probe(
+    square_count: int,
+    rng: random.Random,
+    row_length: int | None,
+    row_max: int,
+    tangential_limit: float,
+    validity_tolerance: float,
+    attachment_attempts: int,
+) -> Packing | None:
+    if square_count < 5:
+        return None
+
+    if row_length is None:
+        row_length = rng.randint(2, max(2, min(row_max, square_count - 2)))
+    if not 2 <= row_length <= square_count - 2:
+        return None
+    row_end = float(row_length - 1)
+    specs: list[tuple[float, float, float]] = [
+        (float(index), 0.0, 0.0) for index in range(row_length)
+    ]
+
+    # Two vertical endpoint attachments force the exposed vertical ranges to
+    # overlap, while the horizontal row gives an exact horizontal-lock span.
+    specs.extend([(0.0, 1.0, 0.0), (0.0, -1.0, 0.0)])
+    if len(specs) + 2 <= square_count:
+        specs.extend([(row_end, 1.0, 0.0), (row_end, -1.0, 0.0)])
+
+    if len(specs) > square_count:
+        specs = specs[:square_count]
+
+    while len(specs) < square_count:
+        for _ in range(attachment_attempts):
+            candidate = one_contact_square(specs, rng, tangential_limit)
+            if is_valid_packing(
+                normalize([*specs, candidate]), validity_tolerance
+            ):
+                specs.append(candidate)
+                break
+        else:
+            return None
+
+    packing = normalize(specs)
+    if not is_valid_packing(packing, validity_tolerance):
+        return None
+    return packing
+
+
 def rotate_packing(packing: Packing, angle: float) -> Packing:
     cosine = math.cos(angle)
     sine = math.sin(angle)
@@ -310,6 +357,19 @@ def jump_wall_candidates(
     return candidates
 
 
+def horizontal_lock_candidates(
+    packing: Packing, contact_tolerance: float, max_axis_choices: int
+) -> list[Candidate]:
+    if not exposed_ranges_overlap(packing):
+        return []
+    spans, contacts, axis_choices = contact_component_spans(
+        packing, contact_tolerance
+    )
+    if spans and axis_choices <= max_axis_choices:
+        return [Candidate(packing, contacts, axis_choices)]
+    return []
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=20260606)
@@ -329,9 +389,43 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--double-contact-attempts", type=int, default=30)
     parser.add_argument("--tangential-offset", type=float, default=0.05)
+    parser.add_argument(
+        "--horizontal-lock-probes",
+        action="store_true",
+        help=(
+            "Generate exact horizontal-lock row probes instead of generic "
+            "contact components."
+        ),
+    )
+    parser.add_argument(
+        "--horizontal-lock-row-max",
+        type=int,
+        default=5,
+        help="Maximum initial row length for --horizontal-lock-probes.",
+    )
+    parser.add_argument(
+        "--horizontal-lock-row-length",
+        type=int,
+        default=0,
+        help=(
+            "Use a fixed initial row length for --horizontal-lock-probes; "
+            "0 chooses one randomly up to --horizontal-lock-row-max."
+        ),
+    )
+    parser.add_argument(
+        "--horizontal-lock-attachment-attempts",
+        type=int,
+        default=100,
+        help="Attempts per random branch attachment for horizontal-lock probes.",
+    )
     parser.add_argument("--slack-tolerance", type=float, default=1e-8)
     parser.add_argument("--max-axis-choices", type=int, default=50_000)
-    parser.add_argument("--max-obstructions", type=int, default=3)
+    parser.add_argument(
+        "--max-obstructions",
+        type=int,
+        default=3,
+        help="Maximum LP obstructions to print in detail; use 0 for summaries only.",
+    )
     parser.add_argument("--certificate-limit", type=int, default=1)
     return parser.parse_args()
 
@@ -353,7 +447,19 @@ def main() -> None:
 
     for square_count in range(args.k_min, args.k_max + 1):
         for _ in range(args.trials):
-            if args.double_contact_probability <= 0.0:
+            if args.horizontal_lock_probes:
+                packing = random_horizontal_lock_probe(
+                    square_count,
+                    rng,
+                    args.horizontal_lock_row_length or None,
+                    args.horizontal_lock_row_max,
+                    args.tangential_offset,
+                    args.validity_tolerance,
+                    args.horizontal_lock_attachment_attempts,
+                )
+                if packing is None:
+                    continue
+            elif args.double_contact_probability <= 0.0:
                 packing = random_contact_tree(square_count, rng)
                 if not is_valid_packing(packing, args.validity_tolerance):
                     continue
@@ -369,9 +475,15 @@ def main() -> None:
                 if packing is None:
                     continue
             valid_count += 1
-            for candidate in jump_wall_candidates(
-                packing, args.contact_tolerance, args.max_axis_choices
-            ):
+            if args.horizontal_lock_probes:
+                candidates = horizontal_lock_candidates(
+                    packing, args.contact_tolerance, args.max_axis_choices
+                )
+            else:
+                candidates = jump_wall_candidates(
+                    packing, args.contact_tolerance, args.max_axis_choices
+                )
+            for candidate in candidates:
                 candidate_count += 1
                 potential = potential_cycle_result(
                     candidate.packing,
@@ -407,7 +519,7 @@ def main() -> None:
                 )
                 summary[result.status] += 1
                 examples.setdefault(result.status, (square_count, candidate))
-                if result.status != "lp-obstruction":
+                if result.status != "lp-obstruction" or args.max_obstructions == 0:
                     continue
 
                 obstruction_count += 1
@@ -439,9 +551,9 @@ def main() -> None:
                         print(f"    {weight:9.5f} {label}")
                 if obstruction_count >= args.max_obstructions:
                     break
-            if obstruction_count >= args.max_obstructions:
+            if args.max_obstructions > 0 and obstruction_count >= args.max_obstructions:
                 break
-        if obstruction_count >= args.max_obstructions:
+        if args.max_obstructions > 0 and obstruction_count >= args.max_obstructions:
             break
 
     print("summary:")

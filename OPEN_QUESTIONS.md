@@ -144,6 +144,14 @@ fixed-orientation filters, the pure-tree run had 934
 `affine-obstruction` candidates.  The double-contact run had the corresponding
 counts 756, 106, 756, 6, and 100.  All affine obstructions in these two runs
 were still `rotating-all-active-squeezable`.
+The same script now has a targeted `--horizontal-lock-probes` mode for exact
+horizontal-lock spans.  The canonical probe
+`--horizontal-lock-probes --horizontal-lock-row-length 3 --trials 1 --k-min 5 --k-max 5 --seed 20260612 --max-obstructions 1`
+constructs a five-square axis-parallel tree in a `2 x 2` center rectangle and
+reports `lp-obstruction`, `potential-cycle-horizontal-lock-span`,
+`non-rising-contact`, and `affine-obstruction`.  This is a deliberate false
+obstruction, not a candidate jump, because the packing is axis-parallel and is
+covered by the tilted-grid/grid-capacity no-jump argument.
 A saved-witness run
 `scripts/threshold_squeeze_lp.py witnesses/candidates --summary-only --show-potential-cycle --show-vertical-stretch --show-affine --contact-tolerance 1e-4 --slack-tolerance 1e-6 --max-axis-choices 1000000`
 found no LP obstruction: 64 witnesses had width slack, 9 had no near contacts,

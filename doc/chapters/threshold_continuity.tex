@@ -2628,6 +2628,26 @@ signal here; every such candidate in these runs was removed by the stronger
 rotating-squeeze test.  The forest corollary explains why generic
 nonhorizontal contact trees should be easy to squeeze.
 
+The same script also has a targeted \texttt{--horizontal-lock-probes} mode for
+the complementary low-codimension case.  It starts with an exact horizontal
+row and endpoint attachments, so that the horizontal-lock subgraph can span
+between the exposed sides.  The canonical deterministic probe
+\[
+\begin{gathered}
+\texttt{--horizontal-lock-probes --horizontal-lock-row-length 3}\\
+\texttt{--trials 1 --k-min 5 --k-max 5 --seed 20260612}
+\end{gathered}
+\]
+constructs a five-square axis-parallel tree in a \(2\times2\) center
+rectangle.  The diagnostic correctly reports a linear rotating LP obstruction,
+a horizontal-lock span, a non-rising contact, and an affine obstruction.  This
+is not evidence for a jump: the packing is entirely axis-parallel, and
+Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} rules out a
+threshold jump from such a realization.  Rather, it is a compact regression
+test for the remaining higher-order issue: horizontal-lock spans can defeat
+the first-order filters even when tilted-grid or other higher-order motions
+remove the apparent obstruction.
+
 The saved witness candidates in \texttt{witnesses/candidates} also give no
 current obstruction to the local criteria: running
 \texttt{scripts/threshold\_squeeze\_lp.py} on that directory with
