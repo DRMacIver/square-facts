@@ -1652,6 +1652,31 @@ Hence
 Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} now applies.
 \end{proof}
 
+\begin{corollary}[Integer rectangular-grid capacity points]
+\label{cor:integer-rectangular-grid-capacity-points}
+For all integers \(q\geq1\) and \(r\geq0\),
+\[
+  \mathcal T_{(q+1)(r+1)}(q)=r,
+\]
+and this threshold is continuous at \(q\).
+\end{corollary}
+
+\begin{proof}
+The axis-parallel \((q+1)\times(r+1)\) center grid in \(R_{q,r}\) gives
+\[
+  \mathcal T_{(q+1)(r+1)}(q)\leq r.
+\]
+If \(b<r\), then the center-bound theorem gives
+\[
+  \Nmax(q,b)\leq(q+1)(b+1)<(q+1)(r+1),
+\]
+so the threshold is exactly \(r\).  Continuity at \(q\) follows from
+Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps}, since
+\[
+  (q+1)(r+1)=(\floor q+1)(\floor r+1).
+\]
+\end{proof}
+
 \begin{corollary}[No jump at the zero-height endpoint]
 \label{cor:no-zero-height-endpoint-jump}
 For every \(k\geq1\), the threshold \(\mathcal T_k\) is continuous at
@@ -1859,7 +1884,9 @@ then a jump must satisfy
 \]
 As a consequence,
 Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} excludes
-threshold packings whose squares are all axis-parallel.
+threshold packings whose squares are all axis-parallel, and
+Corollary~\ref{cor:integer-rectangular-grid-capacity-points} settles every
+exact integer rectangular-grid capacity point.
 
 For larger \(k\), a discontinuity would therefore have to come from a genuinely
 critical-width packing, one that exists at width \(a\), is not explained by the
