@@ -1500,15 +1500,16 @@ Proposition~\ref{prop:threshold-right-continuity} supplies the matching lower
 bound for the left limit.
 \end{proof}
 
-\begin{proposition}[Axis-parallel packings are not jump witnesses]
-\label{prop:axis-parallel-packings-not-jumps}
-Let \(a>0\).  Suppose \(R_{a,b}\) contains \(k\) centers realized by
-interior-disjoint axis-parallel unit squares.  Then that \(k\)-packing is
-left-squeezable.  Consequently, if
+\begin{proposition}[Grid-capacity threshold points are not jumps]
+\label{prop:grid-capacity-threshold-points-not-jumps}
+Let \(a>0\), and put
 \[
   b=\mathcal T_k(a)
 \]
-and some threshold-realizing \(k\)-packing in \(R_{a,b}\) is axis-parallel,
+for some \(k\geq1\).  If
+\[
+  k\leq(\floor a+1)(\floor b+1),
+\]
 then \(\mathcal T_k\) is continuous at \(a\).
 \end{proposition}
 
@@ -1517,34 +1518,23 @@ Write
 \[
   q=\floor a,\qquad r=\floor b .
 \]
-First note the elementary grid-cell bound for axis-parallel squares.  Divide
-\([0,a]\) into \(q+1\) half-open intervals of length at most \(1\), using the
-singleton \(\{q\}\) as the last interval when \(a=q\); do the same for
-\([0,b]\).  If two centers lay in the same resulting rectangle, their
-horizontal and vertical coordinate differences would both be \(<1\), so the
-corresponding axis-parallel unit squares would have overlapping interiors.
-Hence
-\[
-  k\leq(q+1)(r+1).
-\]
-
 Choose a \(k\)-point subset \(S\) of the integer grid
 \[
   \{0,\ldots,q\}\times\{0,\ldots,r\}.
 \]
-If \(k=1\), one center has horizontal span \(0<a\), so the packing is already
-realized in a strictly narrower rectangle.  Thus assume \(k\geq2\).  If
-\(q\geq1\), choose \(S\) to include \((0,0)\) and \((q,0)\), so that its
-horizontal span is \(q\); this is possible because the grid has at least \(k\)
-points.
+This is possible by the displayed inequality.  If \(k=1\), one center has
+horizontal span \(0<a\), so \(\mathcal T_1\) is continuous at \(a\).  Thus
+assume \(k\geq2\).  If \(q\geq1\), choose \(S\) to include \((0,0)\) and
+\((q,0)\), so that its horizontal span is \(q\); this is possible because the
+grid has at least \(k\) points.
 If \(q=0\), then all points of \(S\) may be placed in one vertical column.  Its
-horizontal span is \(0<a\) and its vertical span is at most \(r\leq b\), so the
-packing is already realized in a strictly narrower rectangle.
+horizontal span is \(0<a\) and its vertical span is at most \(r\leq b\), so
+\(\mathcal T_k(x)\leq b\) for some \(x<a\).
 
 Now suppose \(q\geq1\).  If \(a>q\), the same integer-grid packing has
 horizontal span at most \(q<a\) and vertical span at most \(r\leq b\), again
-giving a strictly narrower rectangle.  It remains only to treat the integral
-case \(a=q\).  Apply
+giving \(\mathcal T_k(x)\leq b\) for some \(x<a\).  It remains only to treat
+the integral case \(a=q\).  Apply
 Corollary~\ref{cor:no-finite-grid-pattern-jump-from-left} to \(S\).  For
 \(x<q\) sufficiently close to \(q\), it gives a \(k\)-packing in a rectangle
 of width \(x\) and height
@@ -1556,10 +1546,36 @@ which tends to \(r\leq b\) as \(x\uparrow q\).  Thus, for every
 \[
   R_{x,b+\varepsilon}.
 \]
-This is exactly left-squeezability.
 
-The final continuity statement follows from
-Proposition~\ref{prop:squeezing-criterion}.
+In every case, monotonicity then gives
+\[
+  \limsup_{x\uparrow a}\mathcal T_k(x)\leq b.
+\]
+Lower semicontinuity from Proposition~\ref{prop:threshold-right-continuity}
+gives the reverse inequality for the left limit, so \(\mathcal T_k\) is
+continuous at \(a\).
+\end{proof}
+
+\begin{corollary}[Axis-parallel threshold packings are not jumps]
+\label{cor:axis-parallel-threshold-packings-not-jumps}
+Let \(a>0\), put \(b=\mathcal T_k(a)\), and suppose some
+threshold-realizing \(k\)-packing in \(R_{a,b}\) is realized by
+interior-disjoint axis-parallel unit squares.  Then \(\mathcal T_k\) is
+continuous at \(a\).
+\end{corollary}
+
+\begin{proof}
+Write \(q=\floor a\) and \(r=\floor b\).  Divide \([0,a]\) into \(q+1\)
+half-open intervals of length at most \(1\), using the singleton \(\{q\}\) as
+the last interval when \(a=q\); do the same for \([0,b]\).  If two centers of
+the axis-parallel packing lay in the same resulting rectangle, their
+horizontal and vertical coordinate differences would both be \(<1\), so the
+corresponding axis-parallel unit squares would have overlapping interiors.
+Hence
+\[
+  k\leq(q+1)(r+1).
+\]
+Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} now applies.
 \end{proof}
 
 \begin{corollary}[No jump at the zero-height endpoint]
@@ -1747,10 +1763,16 @@ that any jumps for fixed \(k\) form a finite set.  The exact strip formulas
 also rule out jumps while the fixed side lies in \([0,(\sqrt2-1)/2]\) or in
 \([1/\sqrt2,1]\).  Nor can a jump come merely from a finite tilted grid
 pattern, by Corollary~\ref{cor:no-finite-grid-pattern-jump-from-left}.
-More generally, Proposition~\ref{prop:axis-parallel-packings-not-jumps} rules
-out any threshold packing whose squares are all axis-parallel: such a packing
-can be replaced by a finite integer-grid pattern of no larger integral spans,
-and that grid pattern tilts away from the left.
+More generally,
+Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} rules out any
+threshold point whose value is already explained by the integer-grid capacity
+of the floored rectangle:
+\[
+  k\leq(\floor a+1)(\floor{\mathcal T_k(a)}+1).
+\]
+As a consequence,
+Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} excludes
+threshold packings whose squares are all axis-parallel.
 
 For larger \(k\), a discontinuity would therefore have to come from a genuinely
 critical-width packing, one that exists at width \(a\), is not explained by the

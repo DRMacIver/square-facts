@@ -65,9 +65,11 @@ spanning component must fail the finite-order pathwise, linear rotating, and
 fixed-orientation infinitesimal squeezing tests.  If its contact graph is a
 forest, its horizontal-lock subgraph must contain a path from the left-exposed
 side to the right-exposed side; in particular a forest-type jump wall must
-contain an axis-parallel square.  However, a threshold packing in which all
-squares are axis-parallel is also ruled out, because it can be replaced by a
-finite integer-grid pattern and then tilted from the left.  The diagnostic
+contain an axis-parallel square.  A jump point must also beat the integer-grid
+capacity of the floored rectangle:
+`k > (floor(a) + 1)(floor(T_k(a)) + 1)`.  In particular, a threshold packing in
+which all squares are axis-parallel is ruled out, because it can be replaced
+by a finite integer-grid pattern and then tilted from the left.  The diagnostic
 script `scripts/threshold_squeeze_lp.py` implements the finite LP check for
 the linear rotating test on saved witness files.
 
