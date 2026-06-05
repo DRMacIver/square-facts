@@ -78,9 +78,11 @@ finite-order pathwise, linear rotating, and fixed-orientation infinitesimal
 squeezing tests.  Its
 horizontal-lock subgraph must either span from the left-exposed side to the
 right-exposed side, or the remaining nonlocked contacts must force a positive
-cycle in the vertical-velocity potential system; in the forest case this
-reduces to a left-to-right horizontal-lock path, with every locked edge
-incident to an axis-parallel square.  A jump point must also beat the
+cycle in the vertical-velocity potential system.  In particular, without a
+horizontal-lock span, the nonlocked contacts must contain a cycle; in the
+forest case this reduces to a left-to-right horizontal-lock path, with every
+locked edge incident to an axis-parallel square.  A jump point must also beat
+the
 integer-grid capacity of the floored rectangle:
 `k > (floor(a) + 1)(floor(T_k(a)) + 1)`, and the global center bound must
 exceed that floored-grid capacity by at least one.  Equivalently, writing

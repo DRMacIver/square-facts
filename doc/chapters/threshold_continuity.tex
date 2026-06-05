@@ -1731,6 +1731,26 @@ margin.  Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing} now
 applies and gives left-squeezability.
 \end{proof}
 
+\begin{corollary}[Nonlocked contact forests squeeze]
+\label{cor:nonlocked-contact-forest-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+horizontal center span exactly \(a>0\).  Let \(H\) be the horizontal-lock
+subgraph, and suppose no connected component of \(H\) meets both the
+left-exposed and right-exposed square sets.  If the graph consisting of the
+non-horizontally locked contact edges is a forest, then the packing is
+left-squeezable.
+\end{corollary}
+
+\begin{proof}
+For each nonlocked contact choose a nonhorizontal tight separating side axis.
+The directed weighted graph in
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} is obtained by
+orienting these same nonlocked contact edges.  Since their underlying graph is
+a forest, the directed graph has no directed cycles, and in particular has no
+positive directed cycles.
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} therefore applies.
+\end{proof}
+
 \begin{corollary}[Jump-wall packings are contact braced]
 \label{cor:jump-wall-contact-braced}
 In the situation of Proposition~\ref{prop:jump-wall-obstruction}, for every
@@ -1779,6 +1799,23 @@ If no horizontal-lock component met both exposed sides and some choice of
 nonhorizontal tight axes produced no positive directed cycle, then
 Proposition~\ref{prop:horizontal-lock-potential-squeezing} would make the
 packing left-squeezable.  This contradicts the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
+\end{proof}
+
+\begin{corollary}[Jump walls need lock spans or nonlocked cycles]
+\label{cor:jump-wall-nonlocked-cycle}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  Let \(H\) be its
+horizontal-lock subgraph.  Then either some connected component of \(H\) meets
+both the left-exposed and right-exposed square sets, or the graph consisting
+of the non-horizontally locked contact edges contains a cycle.
+\end{corollary}
+
+\begin{proof}
+If no horizontal-lock component met both exposed sides and the nonlocked
+contact graph were a forest, then
+Corollary~\ref{cor:nonlocked-contact-forest-squeezing} would make the packing
+left-squeezable.  This contradicts the left-limit exclusion used in
 Proposition~\ref{prop:jump-wall-obstruction}.
 \end{proof}
 
@@ -2482,12 +2519,15 @@ Corollary~\ref{cor:jump-wall-lock-span-or-positive-cycle} sharpens the
 contact-graph obstruction: either the horizontal-lock subgraph itself has a
 component meeting both exposed sides, or every way of choosing nonhorizontal
 tight axes on the remaining contacts produces a positive directed cycle in the
-vertical-velocity potential system.  The forest case has no such cycle
-available, so Corollary~\ref{cor:jump-wall-forest-horizontal-lock} gives a
-low-complexity reduction: if the relevant contact graph is a forest, then it
-must contain a path from the left-exposed side to the right-exposed side made
-entirely of horizontally locked contacts, meaning contacts for which all tight
-separating side axes are horizontal.  In particular, by
+vertical-velocity potential system.  In particular,
+Corollary~\ref{cor:jump-wall-nonlocked-cycle} shows that, if there is no
+horizontal-lock span, the nonlocked contacts themselves must contain a cycle.
+The forest case has no such cycle available, so
+Corollary~\ref{cor:jump-wall-forest-horizontal-lock} gives a low-complexity
+reduction: if the relevant contact graph is a forest, then it must contain a
+path from the left-exposed side to the right-exposed side made entirely of
+horizontally locked contacts, meaning contacts for which all tight separating
+side axes are horizontal.  In particular, by
 Corollary~\ref{cor:jump-wall-forest-axis-parallel-square}, the locked
 left-to-right path can be chosen so that every edge is incident to a square
 whose side is parallel to the horizontal side of the enclosing rectangle.
