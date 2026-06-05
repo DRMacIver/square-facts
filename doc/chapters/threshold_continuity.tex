@@ -2071,6 +2071,61 @@ Lemma~\ref{lem:horizontal-lock-axis-parallel-contact} to each edge of this
 path.
 \end{proof}
 
+\begin{corollary}[Analytic jump-wall branches have fixed obstruction type]
+\label{cor:analytic-jump-wall-branch-obstruction-type}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, let
+\(J\subset(b,c)\) be a compact interval with nonempty interior.  After
+refining the partition and analytic branches from
+Proposition~\ref{prop:semialgebraic-jump-wall-branches}, each open interval
+\(I\) in the partition has constant contact graph, constant horizontal-lock
+subgraph, and constant left- and right-exposed label sets.  On each such
+interval, one of the following finite obstruction types can be chosen and then
+kept fixed:
+\begin{enumerate}
+\item a horizontal-lock component meets both exposed sides for every
+\(t\in I\);
+\item the non-horizontally locked contact graph contains one fixed cycle
+which is exposure-active for every \(t\in I\).
+\end{enumerate}
+If the fixed contact graph on \(I\) is a forest, then the first alternative
+holds, and there is one fixed left-to-right path of horizontally locked
+contacts throughout \(I\).  Every edge of this path is incident, throughout
+\(I\), to a square with a horizontal side axis.
+\end{corollary}
+
+\begin{proof}
+Start with the analytic packing branches supplied by
+Proposition~\ref{prop:semialgebraic-jump-wall-branches}.  For each labelled
+pair of squares and each transported side axis, the corresponding separating
+margin is a one-variable semialgebraic analytic function along a branch.  The
+conditions that a pair is in contact, that a contact is horizontally locked,
+that a side axis is horizontal, and that a fixed finite graph cycle is
+exposure-active are therefore controlled by finitely many one-variable
+semialgebraic equality and inequality predicates.  Refining the base interval
+by the zero sets of these predicates makes the contact graph, horizontal-lock
+subgraph, exposed label sets, and the truth of each possible
+exposure-active-cycle assertion constant on every remaining open interval.
+
+For each parameter value \(t\), Corollary~\ref{cor:jump-wall-exposure-active-nonlocked-cycle}
+applied to the corresponding packing says that either a horizontal-lock
+component meets both exposed sides, or the non-horizontally locked contact
+graph contains an exposure-active cycle.  After the finite refinement above,
+these are constant finite alternatives on each open interval.  If the second
+alternative holds anywhere on the interval, the fixed graph data allow one
+particular exposure-active cycle to be chosen on the whole interval; otherwise
+the first alternative holds throughout.
+
+When the fixed contact graph is a forest, the nonlocked contact graph has no
+cycle, so the preceding alternative forces a horizontal-lock component meeting
+both exposed sides throughout \(I\).  Since the horizontal-lock subgraph is
+also fixed on \(I\), choose once and for all a path in that component from a
+left-exposed label to a right-exposed label.  Finally,
+Corollary~\ref{cor:jump-wall-forest-axis-parallel-square} and the refined
+constant side-axis-horizontality predicates imply that every edge of this
+fixed path remains incident to a square with a horizontal side axis throughout
+\(I\).
+\end{proof}
+
 \begin{proposition}[Fixed-orientation affine squeezing]
 \label{prop:fixed-orientation-affine-squeezing}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -2717,7 +2772,10 @@ subinterval of the resulting jump wall,
 Proposition~\ref{prop:semialgebraic-jump-wall-branches} reduces this to
 finitely many labelled real-analytic packing branches, after refining by the
 finite exposed-set and side-axis margin patterns used by the local squeezing
-tests.
+tests.  Corollary~\ref{cor:analytic-jump-wall-branch-obstruction-type} then
+refines each branch further so that the relevant obstruction type is constant:
+either a horizontal-lock component spans the exposed sides throughout the
+branch, or one fixed exposure-active nonlocked cycle persists throughout it.
 Proposition~\ref{prop:symmetric-shelf-at-jump} adds a symmetric constraint:
 if \(b=\mathcal T_k(a)\) and
 \(c=\lim_{x\uparrow a}\mathcal T_k(x)>b\), then

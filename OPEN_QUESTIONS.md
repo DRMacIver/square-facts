@@ -120,9 +120,10 @@ Concrete subquestions:
 - Can targeted searches for left-to-right contact components find a realizable
   packing that fails the LP obstruction and is not explained by a known
   higher-order squeeze?
-- Can the real-analytic branch reduction be combined with contact-type
-  stratification to prove that every jump-wall branch has a finite-order
-  left squeeze?
+- Can the fixed contact-type branch reduction be turned into a finite-order
+  squeeze on each remaining obstruction type, especially the two cases of a
+  spanning horizontal-lock component or a persistent exposure-active nonlocked
+  cycle?
 
 Useful next artifacts would be a geometric interpretation of the Farkas stress
 certificates produced by `scripts/threshold_squeeze_lp.py`, a library of
