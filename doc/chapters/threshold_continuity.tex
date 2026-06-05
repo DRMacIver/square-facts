@@ -236,6 +236,50 @@ point \(a\), every threshold-realizing component at height \(\mathcal T_k(a)\)
 would have to fail this local squeezing property; otherwise
 Proposition~\ref{prop:squeezing-criterion} would remove the jump.
 
+\begin{proposition}[Rotation squeezing]
+\label{prop:rotation-squeezing}
+Let a finite packing have center set \(C\subset R_{a,b}\).  Write
+\[
+  x_-=\min_{P\in C}x(P),\qquad x_+=\max_{P\in C}x(P),
+\]
+and let
+\[
+  L=\{y(P):x(P)=x_-\},\qquad
+  R=\{y(P):x(P)=x_+\}.
+\]
+If either \(x_+-x_-<a\), or the two vertical ranges \(L\) and \(R\) are
+disjoint, then the packing is left-squeezable.
+\end{proposition}
+
+\begin{proof}
+If \(x_+-x_-<a\), translate the packing horizontally so its centers lie in a
+rectangle of width \(x_+-x_-\).  Then it also lies in \(R_{a-\delta,b}\) for
+some \(\delta>0\), and there is nothing to prove.
+
+Now suppose \(x_+-x_-=a>0\) and the ranges \(L,R\) are disjoint.  Rotating the
+entire packing preserves disjointness of the unit squares.  It is therefore
+enough to check that one small rotation decreases the horizontal span of the
+center set.
+
+For a rotation through angle \(\theta\), the new horizontal coordinate is
+\[
+  x_\theta=x\cos\theta-y\sin\theta.
+\]
+Assume first that \(\max L<\min R\).  For all sufficiently small positive
+\(\theta\), the rightmost rotated centers come from the original rightmost set,
+and the leftmost rotated centers come from the original leftmost set.  Hence
+the right derivative at \(0\) of the horizontal span is
+\[
+  -\min R+\max L<0.
+\]
+Thus a sufficiently small positive rotation decreases the width.  Its vertical
+span tends to the original vertical span as \(\theta\to0\), so the height
+increase can be made \(<\varepsilon\).
+
+The case \(\max R<\min L\) is the same, using a sufficiently small negative
+rotation.
+\end{proof}
+
 \section{Integer-grid corners are not jumps}
 
 The first place one might look for a jump is an integer grid.  For example, six
@@ -330,6 +374,9 @@ Corollary~\ref{cor:no-grid-jump-from-left}.
 
 For larger \(k\), a discontinuity would therefore have to come from a genuinely
 critical-width packing, one that exists at width \(a\), is not explained by the
-tilted-grid deformation above, and forces a positive height increase under
-every small decrease of the width.  No such example is presently isolated in
-the results proved in this book.
+rotation-squeezing or tilted-grid deformations above, and forces a positive
+height increase under every small decrease of the width.  In particular, every
+threshold-realizing packing at such a point would have to be horizontally
+braced: its leftmost and rightmost centers must occur at overlapping vertical
+levels.  No such example is presently isolated in the results proved in this
+book.
