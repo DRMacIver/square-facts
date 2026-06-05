@@ -1378,6 +1378,89 @@ axes of the two moving squares, and the centers lie in a translate of
 \(R_{a-\delta,b+\varepsilon}\) for some \(\delta>0\).
 \end{proof}
 
+\begin{proposition}[Finite-order squeezing is complete at continuity points]
+\label{prop:finite-order-squeezing-completeness}
+Fix \(k\geq1\) and \(a>0\), and put \(b=\mathcal T_k(a)\).  Then
+\(\mathcal T_k\) is continuous at \(a\) if and only if there is a
+threshold-realizing \(k\)-packing in \(R_{a,b}\) with one of the following two
+properties:
+\begin{enumerate}
+\item its horizontal center span is strictly smaller than \(a\);
+\item its horizontal center span is exactly \(a\), and it satisfies the
+finite-order pathwise squeezing criterion of
+Proposition~\ref{prop:finite-order-pathwise-squeezing}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First suppose such a packing exists.  In the first case, after translating the
+centers horizontally it lies in \(R_{a-\delta,b}\) for some \(\delta>0\), and
+there is no left jump at \(a\).  In the second case,
+Proposition~\ref{prop:finite-order-pathwise-squeezing} makes the packing
+left-squeezable.  The pointwise proof used in
+Proposition~\ref{prop:squeezing-criterion} then gives
+\[
+  \limsup_{x\uparrow a}\mathcal T_k(x)\leq b,
+\]
+while lower semicontinuity from
+Proposition~\ref{prop:threshold-right-continuity} gives the reverse
+inequality.  Hence \(\mathcal T_k\) is continuous at \(a\).
+
+Conversely suppose that \(\mathcal T_k\) is continuous at \(a\).  Choose
+widths \(a_n<a\) with \(a_n\uparrow a\), and choose heights \(b_n\to b\) such
+that \(\Nmax(a_n,b_n)\geq k\).  Consider the semialgebraic set of labelled
+packing data
+\[
+  (u,v,P_1,\ldots,P_k,c_1,s_1,\ldots,c_k,s_k)
+\]
+where \(0\leq u\leq a\), \(0\leq v\leq b+1\), each center \(P_i\) lies in
+\(R_{u,v}\), each \((c_i,s_i)\) is a unit orientation vector, and the
+corresponding unit squares are interior-disjoint.  The chosen packings show
+that the part of this set with \(u<a\) has points accumulating over
+\((a,b)\).  Compactness gives an accumulating threshold-realizing packing over
+\((a,b)\), and the semialgebraic curve selection theorem, followed by the
+usual Puiseux reparameterization, gives a real-analytic path of labelled
+packings
+\[
+  (u(t),v(t),P_i(t),Q_i(t))\qquad(0\leq t<\eta)
+\]
+with \(u(0)=a\), \(v(0)=b\), \(u(t)<a\) for \(t>0\), and \(v(t)\to b\).
+
+Let \(W(t)\) be the horizontal span of the moving centers.  If
+\(W(0)<a\), the limiting packing has the first property.  Otherwise
+\(W(0)=a\).  Refining the interval by the finitely many comparisons among the
+analytic functions \(x_i(t)\), and reparameterizing once more if necessary,
+we may assume that \(W(t)\) is analytic at \(0\).  Since
+\[
+  W(t)\leq u(t)<a=W(0)\qquad(t>0),
+\]
+its first nonzero term has negative coefficient.  Thus, for some positive
+integer \(q\) and some \(\lambda>0\),
+\[
+  W(t)\leq a-\lambda t^q+o(t^q).
+\]
+
+It remains to verify the pairwise margin hypotheses.  For each pair of labels,
+at each sufficiently small positive \(t\), at least one of the four
+transported side axes separates the two moving squares.  There are only
+finitely many choices, and their margin sign patterns are semialgebraic along
+the path, so after another finite refinement one fixed transported axis can be
+chosen for each pair.  Orient it so that
+\[
+  (P_j(t)-P_i(t))\cdot n_{ij}(t)\geq0
+\]
+for small \(t\).  The corresponding margin \(m_{ij}(t)\) is analytic after
+the same kind of reparameterization and is nonnegative for all sufficiently
+small positive \(t\).  Hence either \(m_{ij}(0)>0\), or \(m_{ij}\) is
+identically zero near \(0\), or its first nonzero term is
+\[
+  \mu_{ij}t^{q_{ij}}
+\]
+with \(\mu_{ij}>0\).  Taking \(r\) at least as large as all the finitely many
+orders that occur, the limiting packing satisfies
+Proposition~\ref{prop:finite-order-pathwise-squeezing}.
+\end{proof}
+
 \begin{corollary}[Jump walls fail finite-order squeezing]
 \label{cor:jump-wall-finite-order-obstruction}
 In the situation of Proposition~\ref{prop:jump-wall-obstruction}, no packing
@@ -2809,10 +2892,15 @@ family or by another local deformation.
 Proposition~\ref{prop:threshold-right-continuity} reduces the general
 continuity question to left continuity, and
 Proposition~\ref{prop:squeezing-criterion} reduces that to a concrete local
-deformation problem for threshold-realizing packings.  The first thresholds do
-not show any jump: \(\mathcal T_1,\mathcal T_2,\mathcal T_3,\mathcal T_4\) are
-continuous, and the explicit formulas above have only finitely many smooth
-pieces.  More generally,
+deformation problem for threshold-realizing packings.  This reduction is
+complete at the finite-order level:
+Proposition~\ref{prop:finite-order-squeezing-completeness} says that
+continuity at \(a\) is equivalent to the existence of a threshold-realizing
+packing with horizontal slack or a finite-order pathwise squeeze.  The first
+thresholds do not show any jump:
+\(\mathcal T_1,\mathcal T_2,\mathcal T_3,\mathcal T_4\) are continuous, and
+the explicit formulas above have only finitely many smooth pieces.  More
+generally,
 Proposition~\ref{prop:threshold-semialgebraic-finiteness} shows
 that any jumps for fixed \(k\) form a finite set.  The exact strip formulas
 also rule out jumps while the fixed side lies in \([0,(\sqrt2-1)/2]\) or in

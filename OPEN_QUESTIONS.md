@@ -57,10 +57,13 @@ Resolve whether the one-variable threshold functions
 Chapter `threshold_continuity` proves the compactness/right-continuity
 principle, semialgebraic finiteness of the jump set for each fixed `k`, exact
 continuity for `k <= 4`, two all-`k` exact strip ranges, and several local
-squeezing criteria.  A counterexample is now forced into a narrow shape: it
-must have a genuine left jump, every packing along the jump wall must have full
-horizontal span with overlapping exposed vertical ranges, and each such packing
-must contain a contact-graph component meeting both exposed sides.  On compact
+squeezing criteria.  The finite-order local problem is complete in the
+following sense: continuity at a point is equivalent to the existence of one
+threshold-realizing packing with horizontal slack or a finite-order pathwise
+squeeze.  A counterexample is now forced into a narrow shape: it must have a
+genuine left jump, every packing along the jump wall must have full horizontal
+span with overlapping exposed vertical ranges, and each such packing must
+contain a contact-graph component meeting both exposed sides.  On compact
 subintervals of the jump wall, semialgebraic selection reduces the wall to
 finitely many labelled real-analytic packing branches after refining by the
 finite exposed-set and side-axis margin patterns used by the local squeezing
@@ -117,8 +120,8 @@ fixed-orientation affine-squeeze filter.
 
 Concrete subquestions:
 
-- Is every threshold-realizing packing left-squeezable, perhaps after allowing
-  higher-order motions rather than only infinitesimal ones?
+- Does every threshold point admit at least one threshold-realizing packing
+  with horizontal slack or a finite-order pathwise squeeze?
 - Can failure of the rotating-squeeze LP be converted, via Farkas duality, into
   a useful contact-stress certificate for possible jump walls?
 - Which first-order obstructions are false obstructions of the same kind as
