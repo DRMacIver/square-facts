@@ -589,6 +589,49 @@ exclusion, now with \(y+\varepsilon<c\).  Therefore neither weak separation can
 hold.
 \end{proof}
 
+\begin{definition}[Contact graph]
+\label{def:threshold-contact-graph}
+The \emph{contact graph} of a finite square packing has one vertex for each
+square, and an edge between two vertices exactly when the corresponding square
+boundaries meet.
+\end{definition}
+
+\begin{proposition}[Contact-component squeezing]
+\label{prop:contact-component-squeezing}
+Let a finite packing have centers in \(R_{a,b}\), with horizontal center span
+exactly \(a>0\).  Let \(L\) and \(R\) be the sets of left-exposed and
+right-exposed square indices.  If no connected component of the contact graph
+meets both \(L\) and \(R\), then the packing is left-squeezable.
+\end{proposition}
+
+\begin{proof}
+Let the connected components of the contact graph be \(C\).  For each
+component choose a horizontal velocity
+\[
+  \nu_C=
+  \begin{cases}
+    1, & C\cap L\ne\emptyset,\\
+    -1, & C\cap R\ne\emptyset,\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+The hypothesis makes this well-defined: no component is assigned both
+velocities.  Move every square in \(C\) rigidly by \(t\nu_C(1,0)\), keeping its
+orientation fixed.
+
+Contacts inside one component are preserved exactly.  If two squares lie in
+different components, their boundaries do not meet at \(t=0\); since the
+squares are compact and there are only finitely many inter-component pairs,
+all such pairs remain disjoint for all sufficiently small \(t>0\).
+
+It remains to check the span.  Every left-exposed component moves right, and
+every right-exposed component moves left.  All non-exposed centers have
+positive horizontal distance from the corresponding exposed side, so for
+sufficiently small \(t\) no non-exposed center can overtake an exposed one.
+Thus the horizontal center span is \(<a\) for small positive \(t\).  The
+vertical span is unchanged.  Hence the packing is left-squeezable.
+\end{proof}
+
 \begin{proposition}[Pathwise first-order squeezing]
 \label{prop:pathwise-first-order-squeezing}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -1049,8 +1092,9 @@ This gives a packing in \(R_{a-\delta,b+\varepsilon}\) for some
 \begin{corollary}[Jump-wall packings are contact braced]
 \label{cor:jump-wall-contact-braced}
 In the situation of Proposition~\ref{prop:jump-wall-obstruction}, for every
-\(y\in[b,c)\), every \(k\)-packing in \(R_{a,y}\) has at least one contacting
-pair of squares, meaning a pair whose boundaries meet.  Moreover, no such
+\(y\in[b,c)\), every \(k\)-packing in \(R_{a,y}\) has a contact-graph
+component meeting both its left-exposed and right-exposed square sets.  In
+particular it has at least one contacting pair of squares.  Moreover, no such
 packing satisfies the finite-order pathwise squeezing test of
 Proposition~\ref{prop:finite-order-pathwise-squeezing}, the pathwise
 first-order squeezing test of
@@ -1060,16 +1104,12 @@ Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing}.
 \end{corollary}
 
 \begin{proof}
-Suppose first that a packing in \(R_{a,y}\) has no contacting pair.  Then each
-pair of compact squares has positive distance.  Equivalently, for every pair
-one can choose a separating side axis with positive margin.  Compress all
-center \(x\)-coordinates by a factor \(1-t\), leaving the \(y\)-coordinates and
-the square orientations fixed.  For each chosen pair-axis, the margin varies
-continuously in \(t\) and is positive at \(t=0\), so all margins remain
-nonnegative for all sufficiently small \(t>0\).  The compressed centers lie in
-a rectangle of width strictly less than \(a\) and the same height \(y\),
-contradicting the left-limit exclusion used in
-Proposition~\ref{prop:jump-wall-obstruction}.
+If a packing in \(R_{a,y}\) had no contact-graph component meeting both
+exposed sides, Proposition~\ref{prop:contact-component-squeezing} would make
+it left-squeezable.  This contradicts the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.  The existence of a contacting
+pair follows because \(a>0\), so a component meeting both exposed sides cannot
+consist of a single square.
 
 The assertions about these squeezing criteria are immediate from
 Proposition~\ref{prop:finite-order-pathwise-squeezing},
