@@ -53805,7 +53805,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.07,1.96,107,196,4,5,1,axis_grid,cell_cover:6x10
 1.07,1.97,107,197,4,5,1,axis_grid,cell_cover:7x10
 1.07,1.98,107,198,4,5,1,axis_grid,cell_cover:8x12
-1.07,1.99,107,199,4,5,1,axis_grid,monotone_upper
+1.07,1.99,107,199,5,5,0,certified_witness:small-1p07x1p99-n5-tight.cert.json,monotone_upper
 1.07,2.00,107,200,6,6,0,axis_grid,center_bound
 1.07,2.01,107,201,6,6,0,axis_grid,center_bound
 1.07,2.02,107,202,6,6,0,axis_grid,center_bound
@@ -54306,7 +54306,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.08,1.96,108,196,4,5,1,axis_grid,cell_cover:6x10
 1.08,1.97,108,197,4,5,1,axis_grid,cell_cover:7x12
 1.08,1.98,108,198,4,5,1,axis_grid,cell_cover:8x14
-1.08,1.99,108,199,4,5,1,axis_grid,monotone_upper
+1.08,1.99,108,199,5,5,0,monotone_lower,monotone_upper
 1.08,2.00,108,200,6,6,0,axis_grid,center_bound
 1.08,2.01,108,201,6,6,0,axis_grid,center_bound
 1.08,2.02,108,202,6,6,0,axis_grid,center_bound
@@ -54807,7 +54807,7 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.09,1.96,109,196,4,5,1,axis_grid,cell_cover:6x10
 1.09,1.97,109,197,4,5,1,axis_grid,cell_cover:7x12
 1.09,1.98,109,198,4,5,1,axis_grid,cell_cover:8x14
-1.09,1.99,109,199,4,5,1,axis_grid,"symmetry:199,109"
+1.09,1.99,109,199,5,5,0,monotone_lower,"symmetry:199,109"
 1.09,2.00,109,200,6,6,0,axis_grid,center_bound
 1.09,2.01,109,201,6,6,0,axis_grid,center_bound
 1.09,2.02,109,202,6,6,0,axis_grid,center_bound
@@ -99805,9 +99805,9 @@ a,b,a_index,b_index,lower,upper,gap,lower_source,upper_source
 1.99,1.04,199,104,4,5,1,axis_grid,monotone_upper
 1.99,1.05,199,105,4,5,1,axis_grid,monotone_upper
 1.99,1.06,199,106,4,5,1,axis_grid,monotone_upper
-1.99,1.07,199,107,4,5,1,axis_grid,monotone_upper
-1.99,1.08,199,108,4,5,1,axis_grid,monotone_upper
-1.99,1.09,199,109,4,5,1,axis_grid,sat_certificate:1p99x1p09-n6-grid0p05.json
+1.99,1.07,199,107,5,5,0,certified_witness:small-1p07x1p99-n5-tight.cert.json,monotone_upper
+1.99,1.08,199,108,5,5,0,monotone_lower,monotone_upper
+1.99,1.09,199,109,5,5,0,monotone_lower,sat_certificate:1p99x1p09-n6-grid0p05.json
 1.99,1.10,199,110,5,6,1,"symmetry:110,199",center_bound
 1.99,1.11,199,111,5,6,1,monotone_lower,center_bound
 1.99,1.12,199,112,5,6,1,monotone_lower,center_bound
