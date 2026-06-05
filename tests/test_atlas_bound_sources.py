@@ -4,10 +4,29 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from atlas_bound_sources import (
+    LAYERED_ROW_CONSTRUCTIONS,
     TARGETED_CELL_COVER_CERTIFICATES,
+    LayeredRowConstruction,
+    layered_row_threshold,
     targeted_cell_cover_bound,
     upper_bound,
 )
+
+
+def test_one_three_two_d25_layered_row_threshold() -> None:
+    construction = next(
+        construction
+        for construction in LAYERED_ROW_CONSTRUCTIONS
+        if construction.source == "layered_rows:1-3-2:D25:den20"
+    )
+    assert construction == LayeredRowConstruction(
+        "layered_rows:1-3-2:D25:den20",
+        (1, 3, 2),
+        (4, 3),
+        20,
+        (0, -26, -13),
+    )
+    assert layered_row_threshold(construction, 100) == (6, 172, 181)
 
 
 def test_targeted_cell_cover_certificates() -> None:

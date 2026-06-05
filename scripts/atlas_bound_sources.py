@@ -135,6 +135,13 @@ LAYERED_ROW_CONSTRUCTIONS = (
         (0, -1, 2, 5),
     ),
     LayeredRowConstruction(
+        "layered_rows:1-3-2:D25:den20",
+        (1, 3, 2),
+        (4, 3),
+        20,
+        (0, -26, -13),
+    ),
+    LayeredRowConstruction(
         "layered_rows:2-4-4-2:D5",
         (2, 4, 4, 2),
         (2, 1),
