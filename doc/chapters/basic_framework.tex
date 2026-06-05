@@ -44,6 +44,45 @@ function is superadditive:
 \]
 and similarly in the first coordinate.
 
+\section{Elementary separation estimates}
+
+\begin{lemma}[Center-distance lemma]\label{lem:center-distance}
+If two unit squares have disjoint interiors, then the distance between their
+centers is at least \(1\).
+\end{lemma}
+
+\begin{proof}
+Each unit square contains the closed disk of radius \(1/2\) centered at its
+center.  If two centers were at distance less than \(1\), the corresponding
+open disks of radius \(1/2\) would overlap, forcing the two square interiors to
+overlap.  Hence the center distance is at least \(1\).
+The checked Lean version records the same assertion in squared-coordinate form.
+\end{proof}
+
+\begin{corollary}[Vertical gap from center distance]
+\label{cor:center-distance-vertical-gap}
+Let two interior-disjoint unit squares have centers \(P,Q\).  If
+\[
+  |x(P)-x(Q)|\leq w\leq1,
+\]
+then
+\[
+  |y(P)-y(Q)|\geq\sqrt{1-w^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:center-distance} gives
+\[
+  (x(P)-x(Q))^2+(y(P)-y(Q))^2\geq1.
+\]
+Since \(|x(P)-x(Q)|\leq w\), this implies
+\[
+  (y(P)-y(Q))^2\geq1-w^2.
+\]
+Taking square roots gives the claim.
+\end{proof}
+
 \section{Comparing center and contained packings}
 
 The two functions obey the elementary comparison inequalities

@@ -1136,7 +1136,7 @@ Suppose four interior-disjoint unit squares have centers
 \]
 ordered by height.  By Theorem~\ref{thm:wide-three-square-sheared-threshold},
 the first three centers have vertical span at least \(1/w\).  Also
-Lemma~\ref{lem:center-distance} gives
+Corollary~\ref{cor:center-distance-vertical-gap} gives
 \[
   y(P_3)-y(P_2)\geq d,
 \]
@@ -1147,7 +1147,8 @@ The checked Lean version proves this ordered-center upper reduction
 conditionally on the quoted center-area input used in
 Theorem~\ref{thm:wide-three-square-sheared-threshold}; it derives the
 first-three vertical-span bound by translating the three centers to their own
-span rectangle, then combines it with the center-distance last-gap estimate.
+span rectangle, then combines it with
+Corollary~\ref{cor:center-distance-vertical-gap} for the last gap.
 Lean now also checks the height-ordering case split for four arbitrary named
 centers and the finite-cardinality wrapper giving at most three centers under
 the same threshold, with the normalized central-square compact branch exposed as
@@ -1294,7 +1295,7 @@ We first prove the upper bounds.  Suppose \(m\) centers are arranged in a
   P_0,\ldots,P_{m-1}.
 \]
 Put \(g_i=y(P_{i+1})-y(P_i)\).  Since the horizontal separation of two centers
-is at most \(w\), Lemma~\ref{lem:center-distance} gives
+is at most \(w\), Corollary~\ref{cor:center-distance-vertical-gap} gives
 \[
   g_i\geq d.
 \]
@@ -1304,7 +1305,8 @@ so Theorem~\ref{thm:wide-three-square-sheared-threshold} gives
   g_i+g_{i+1}\geq \frac1w.
 \]
 The checked Lean version now records both of these ordered-gap estimates: the
-single-gap lower bound follows from center-distance, and the consecutive-triple
+single-gap lower bound follows from
+Corollary~\ref{cor:center-distance-vertical-gap}, and the consecutive-triple
 bound is conditional on the quoted center-area input used in
 Theorem~\ref{thm:wide-three-square-sheared-threshold}.
 Write \(c=1/w-2d\).  Because \(w\geq1/\sqrt2\), we have \(c\geq0\).  Setting

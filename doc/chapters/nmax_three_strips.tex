@@ -18,9 +18,9 @@ in a \(w\times h\) rectangle, ordered by their \(y\)-coordinates:
 \[
   y_1\leq y_2\leq\cdots\leq y_n.
 \]
-Every pair of centers is at distance at least \(1\).  The horizontal
-separation between any two centers is at most \(w\), so each consecutive pair
-satisfies
+By Lemma~\ref{lem:center-distance}, every pair of
+centers is at distance at least \(1\).  The horizontal separation between any
+two centers is at most \(w\), so each consecutive pair satisfies
 \[
   y_{i+1}-y_i\geq\sqrt{1-w^2}=d.
 \]
@@ -156,8 +156,8 @@ height:
 \[
   y_0\leq y_1\leq\cdots\leq y_m.
 \]
-By Lemma~\ref{lem:center-distance}, each consecutive pair has vertical
-separation at least \(d\).  Hence
+By Lemma~\ref{lem:center-distance}, each
+consecutive pair has vertical separation at least \(d\).  Hence
 \[
   Y:=y_m-y_0\geq md.
 \]
@@ -321,7 +321,7 @@ and let
 \[
   c=|P_{n-1}-P_0|,\qquad Y=y_1-y_0 .
 \]
-The center-distance lemma gives
+Lemma~\ref{lem:center-distance} gives
 \[
   y_{i+1}-y_i\geq d:=\sqrt{1-w^2}
 \]
