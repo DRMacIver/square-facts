@@ -382,7 +382,7 @@ theorem fixed_disjoint_ordered_ne_corner_frame_has_clearance
     right
     have hdot_ge :
         H ≤ inner ℝ (S_C.center - S_A.center) eC := by
-      rw [← hwidth_eC] 
+      rw [← hwidth_eC]
       simpa [abs_of_nonneg hdot_eC_nonneg] using hsep_eC
     rw [hcoord_eC] at hdot_ge
     dsimp [H, γ, ζ] at hdot_ge ⊢
