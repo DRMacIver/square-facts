@@ -39,3 +39,12 @@ Before editing atlas-related build logic, check this boundary first. A fast
 direct bound is still a direct bound; a cheap source import is still a source
 import; a useful certificate scan is still a certificate scan. None of those
 belong in the routine atlas build.
+
+## Commit Discipline
+
+When making repository changes, commit your work in small, well-contained chunks
+as you go. Each commit should have a coherent purpose, and unrelated edits
+should be split rather than bundled together.
+
+Do not stop with uncommitted work in the tree. Before handing work back, either
+commit every intended change or explicitly state why committing is impossible.
