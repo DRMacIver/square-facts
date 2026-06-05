@@ -589,6 +589,69 @@ exclusion, now with \(y+\varepsilon<c\).  Therefore neither weak separation can
 hold.
 \end{proof}
 
+\begin{proposition}[Pathwise first-order squeezing]
+\label{prop:pathwise-first-order-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+\(a>0\).  Suppose its horizontal center span is exactly \(a\).  Suppose also
+that there are \(C^1\) paths of centers \(P_i(t)\) and unit squares
+\(Q_i(t)\), defined for \(0\leq t<\eta\), such that \(Q_i(t)\) has
+center \(P_i(t)\) and the initial values are the given packing.
+
+Let
+\[
+  W(t)=\max_i x_i(t)-\min_i x_i(t)
+\]
+be the horizontal span of the moving centers.  Assume that
+\[
+  W(t)\leq a-\lambda t+o(t)
+  \qquad(t\downarrow0)
+\]
+for some \(\lambda>0\).
+
+For every pair \(i\ne j\), assume that one can choose a \(C^1\) unit vector
+\(n_{ij}(t)\) such that, for each \(t\), the vector \(n_{ij}(t)\) is a side
+axis of \(Q_i(t)\) or \(Q_j(t)\), oriented so that
+\[
+  (P_j(t)-P_i(t))\cdot n_{ij}(t)\geq0
+\]
+for all sufficiently small \(t\geq0\).  Let
+\[
+  m_{ij}(t)
+  =
+  (P_j(t)-P_i(t))\cdot n_{ij}(t)
+  -h_i(t,n_{ij}(t))-h_j(t,n_{ij}(t)),
+\]
+where \(h_i(t,n)\) is the support radius of \(Q_i(t)\) in direction \(n\).
+Assume that, for every pair, either \(m_{ij}(0)>0\), or
+\[
+  m_{ij}(0)=0
+  \qquad\text{and}\qquad
+  m'_{ij}(0)>0 .
+\]
+Then the original packing is left-squeezable.
+\end{proposition}
+
+\begin{proof}
+The vertical span of the moving centers is continuous at \(t=0\), so after a
+vertical translation it is \(<b+\varepsilon\) for all sufficiently small
+positive \(t\).  The displayed estimate for \(W(t)\) gives \(W(t)<a\) for all
+sufficiently small positive \(t\).
+
+It remains to check disjointness.  Fix a pair \(i,j\).  If \(m_{ij}(0)>0\),
+then \(m_{ij}(t)>0\) for all sufficiently small \(t\) by continuity.  If
+\(m_{ij}(0)=0\) and \(m'_{ij}(0)>0\), then again \(m_{ij}(t)>0\) for all
+sufficiently small positive \(t\).  Since there are only finitely many pairs,
+one positive \(t\) works for every pair.
+
+For that \(t\), every pair is separated by one of the side-axis directions of
+the two moving squares.  Hence the moving family is an interior-disjoint
+packing.  Its centers lie, after translation, in some
+\[
+  R_{a-\delta,b+\varepsilon}
+\]
+with \(\delta>0\), proving left-squeezability.
+\end{proof}
+
 \begin{proposition}[Infinitesimal fixed-orientation squeezing]
 \label{prop:infinitesimal-fixed-orientation-squeezing}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -671,7 +734,9 @@ This gives a packing in \(R_{a-\delta,b+\varepsilon}\) for some
 In the situation of Proposition~\ref{prop:jump-wall-obstruction}, for every
 \(y\in[b,c)\), every \(k\)-packing in \(R_{a,y}\) has at least one contacting
 pair of squares, meaning a pair whose boundaries meet.  Moreover, no such
-packing satisfies the infinitesimal fixed-orientation squeezing criterion of
+packing satisfies the pathwise first-order squeezing test of
+Proposition~\ref{prop:pathwise-first-order-squeezing}, nor the infinitesimal
+fixed-orientation squeezing criterion of
 Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing}.
 \end{corollary}
 
@@ -687,11 +752,12 @@ a rectangle of width strictly less than \(a\) and the same height \(y\),
 contradicting the left-limit exclusion used in
 Proposition~\ref{prop:jump-wall-obstruction}.
 
-The second assertion is immediate from
+The assertions about the two squeezing criteria are immediate from
+Proposition~\ref{prop:pathwise-first-order-squeezing} and
 Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing}: if one
-packing on the jump wall satisfied that criterion, it would be left-squeezable
-and would again give packings of height \(<c\) in rectangles with width just
-below \(a\).
+packing on the jump wall satisfied either criterion, it would be
+left-squeezable and would again give packings of height \(<c\) in rectangles
+with width just below \(a\).
 \end{proof}
 
 \begin{proposition}[Fixed-orientation affine squeezing]
@@ -1074,6 +1140,6 @@ packing along the whole jump wall of
 Proposition~\ref{prop:jump-wall-obstruction} would have to be horizontally
 braced in a strict sense: the exposed vertical ranges on the left and right
 must overlap with positive length, the packing must contain actual square
-contacts, and even the infinitesimal fixed-orientation squeezing test must
-fail.  No such example is presently isolated in the results proved in this
-book.
+contacts, and even the pathwise first-order and infinitesimal
+fixed-orientation squeezing tests must fail.  No such example is presently
+isolated in the results proved in this book.
