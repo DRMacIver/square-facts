@@ -589,6 +589,84 @@ exclusion, now with \(y+\varepsilon<c\).  Therefore neither weak separation can
 hold.
 \end{proof}
 
+\begin{proposition}[Symmetric shelves at jumps]
+\label{prop:symmetric-shelf-at-jump}
+Fix \(k\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).  Put
+\[
+  b=\mathcal T_k(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_k(x),
+\]
+so that \(b<c\).  Then
+\[
+  \mathcal T_k(y)=a\qquad(b\leq y<c).
+\]
+In particular,
+\[
+  \mathcal T_k(\mathcal T_k(a))=a.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix \(y\in[b,c)\).  Since \(y\geq b=\mathcal T_k(a)\), we have
+\((a,y)\in A_k\).  By the symmetry
+\(\Nmax(u,v)=\Nmax(v,u)\), this gives \((y,a)\in A_k\), and hence
+\[
+  \mathcal T_k(y)\leq a.
+\]
+If this inequality were strict, choose \(x<a\) with
+\[
+  \mathcal T_k(y)<x<a
+\]
+and also close enough to \(a\) that
+\[
+  \mathcal T_k(x)>y .
+\]
+The latter is possible because \(y<c=\lim_{t\uparrow a}\mathcal T_k(t)\).
+But \(\mathcal T_k(y)<x\) gives \((y,x)\in A_k\), so symmetry gives
+\((x,y)\in A_k\), contradicting \(\mathcal T_k(x)>y\).  Therefore
+\(\mathcal T_k(y)=a\).
+\end{proof}
+
+\begin{corollary}[No jump with exact-strip threshold height]
+\label{cor:no-jump-with-exact-strip-threshold-height}
+Let \(k\geq2\), let
+\[
+  \tau=\frac{\sqrt2-1}{2},
+\]
+and put \(b=\mathcal T_k(a)\).  If
+\[
+  0\leq b<\tau
+  \qquad\text{or}\qquad
+  \frac1{\sqrt2}\leq b<1,
+\]
+then \(\mathcal T_k\) is continuous at \(a\).
+\end{corollary}
+
+\begin{proof}
+Suppose, to the contrary, that \(\mathcal T_k\) has a left jump at \(a\), and
+put \(c=\lim_{x\uparrow a}\mathcal T_k(x)\).  By
+Proposition~\ref{prop:symmetric-shelf-at-jump},
+\[
+  \mathcal T_k(y)=a\qquad(b\leq y<c).
+\]
+
+If \(0\leq b<\tau\), choose \(y\) with \(b<y<\min(c,\tau)\).  The exact
+very-narrow formula from
+Proposition~\ref{prop:all-k-exact-strip-thresholds} gives
+\[
+  \mathcal T_k(t)=\sqrt{(k-1)^2-t^2}\qquad(0\leq t\leq\tau),
+\]
+which is strictly decreasing for \(k\geq2\).  Thus
+\(\mathcal T_k(y)<\mathcal T_k(b)\), contradicting the shelf.
+
+If \(1/\sqrt2\leq b<1\), choose \(y\) with \(b<y<\min(c,1)\).  For each fixed
+\(k\geq2\), the corresponding formula in
+Proposition~\ref{prop:all-k-exact-strip-thresholds} is strictly decreasing on
+\([1/\sqrt2,1]\).  Again \(\mathcal T_k(y)<\mathcal T_k(b)\), contradicting
+the shelf.
+\end{proof}
+
 \begin{definition}[Contact graph]
 \label{def:threshold-contact-graph}
 The \emph{contact graph} of a finite square packing has one vertex for each
@@ -1876,8 +1954,12 @@ pieces.  More generally,
 Proposition~\ref{prop:threshold-semialgebraic-finiteness} shows
 that any jumps for fixed \(k\) form a finite set.  The exact strip formulas
 also rule out jumps while the fixed side lies in \([0,(\sqrt2-1)/2]\) or in
-\([1/\sqrt2,1]\).  Nor can a jump come merely from a finite tilted grid
-pattern, by Corollary~\ref{cor:no-finite-grid-pattern-jump-from-left}.
+\([1/\sqrt2,1]\).  By
+Corollary~\ref{cor:no-jump-with-exact-strip-threshold-height}, they also rule
+out jumps whose threshold height lies in the strict exact-strip ranges
+\([0,(\sqrt2-1)/2)\) or \([1/\sqrt2,1)\).  Nor can a jump come merely from a
+finite tilted grid pattern, by
+Corollary~\ref{cor:no-finite-grid-pattern-jump-from-left}.
 More generally,
 Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} rules out any
 threshold point whose value is already explained by the integer-grid capacity
@@ -1907,7 +1989,12 @@ exact integer rectangular-grid capacity point.
 For larger \(k\), a discontinuity would therefore have to come from a genuinely
 critical-width packing, one that exists at width \(a\), is not explained by the
 rotation-squeezing or tilted-grid deformations above, and forces a positive
-height increase under every small decrease of the width.  In particular, every
+height increase under every small decrease of the width.
+Proposition~\ref{prop:symmetric-shelf-at-jump} adds a symmetric constraint:
+if \(b=\mathcal T_k(a)\) and
+\(c=\lim_{x\uparrow a}\mathcal T_k(x)>b\), then
+\(\mathcal T_k(y)=a\) throughout the whole interval \(b\leq y<c\).
+In particular, every
 packing along the whole jump wall of
 Proposition~\ref{prop:jump-wall-obstruction} would have to be horizontally
 braced in a strict sense: the exposed vertical ranges on the left and right

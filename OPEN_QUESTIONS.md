@@ -60,7 +60,11 @@ continuity for `k <= 4`, two all-`k` exact strip ranges, and several local
 squeezing criteria.  A counterexample is now forced into a narrow shape: it
 must have a genuine left jump, every packing along the jump wall must have full
 horizontal span with overlapping exposed vertical ranges, and each such packing
-must contain a contact-graph component meeting both exposed sides.  That
+must contain a contact-graph component meeting both exposed sides.  Symmetry
+also forces a jump at `a` with `b = T_k(a)` and left limit `c > b` to create a
+flat shelf `T_k(y) = a` for every `b <= y < c`; in particular the threshold
+height cannot lie in the strict exact-strip ranges
+`[0, (sqrt(2)-1)/2)` or `[1/sqrt(2), 1)`.  That
 spanning component must fail the finite-order pathwise, linear rotating, and
 fixed-orientation infinitesimal squeezing tests.  If its contact graph is a
 forest, its horizontal-lock subgraph must contain a path from the left-exposed
