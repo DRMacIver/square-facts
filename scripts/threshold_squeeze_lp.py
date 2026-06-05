@@ -100,6 +100,14 @@ class SqueezeResult:
 
 
 @dataclass(frozen=True)
+class PotentialCycleResult:
+    status: str
+    locked_contacts: int
+    nonlocked_contacts: int
+    choices_checked: int
+
+
+@dataclass(frozen=True)
 class CertificateReport:
     choices: tuple[AxisChoice, ...]
     system: LinearSystem
@@ -250,6 +258,124 @@ def contact_choice_lists(
         if choices:
             contacts.append(choices)
     return contacts
+
+
+def has_positive_cycle(
+    vertex_count: int, edges: Sequence[tuple[int, int, float]], tolerance: float
+) -> bool:
+    distance = [0.0] * vertex_count
+    for _ in range(vertex_count):
+        changed = False
+        for source, target, weight in edges:
+            candidate = distance[source] + weight
+            if candidate > distance[target] + tolerance:
+                distance[target] = candidate
+                changed = True
+        if not changed:
+            return False
+    return True
+
+
+def potential_cycle_result(
+    packing: Packing,
+    contact_tolerance: float,
+    max_axis_choices: int,
+    axis_tolerance: float = 1e-9,
+    cycle_tolerance: float = 1e-9,
+) -> PotentialCycleResult:
+    contact_lists = contact_choice_lists(packing, contact_tolerance)
+    if not contact_lists:
+        return PotentialCycleResult("no-near-contacts", 0, 0, 0)
+
+    square_count = len(packing.squares)
+    parent = list(range(square_count))
+
+    def find(index: int) -> int:
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    def union(i: int, j: int) -> None:
+        root_i = find(i)
+        root_j = find(j)
+        if root_i != root_j:
+            parent[root_j] = root_i
+
+    locked_contacts = 0
+    nonlocked_contacts: list[list[AxisChoice]] = []
+    for choices in contact_lists:
+        i, j = choices[0].pair
+        if all(abs(choice.direction[1]) <= axis_tolerance for choice in choices):
+            locked_contacts += 1
+            union(i, j)
+        else:
+            active_nonhorizontal = [
+                choice
+                for choice in choices
+                if abs(choice.direction[1]) > axis_tolerance
+            ]
+            nonlocked_contacts.append(active_nonhorizontal)
+
+    left_roots = {find(index) for index in packing.exposed_left}
+    right_roots = {find(index) for index in packing.exposed_right}
+    if left_roots & right_roots:
+        return PotentialCycleResult(
+            "horizontal-lock-span", locked_contacts, len(nonlocked_contacts), 0
+        )
+
+    root_touches_left = {find(index) for index in packing.exposed_left}
+    root_touches_right = {find(index) for index in packing.exposed_right}
+    horizontal_velocity = [0.0] * square_count
+    for index in range(square_count):
+        root = find(index)
+        if root in root_touches_left:
+            horizontal_velocity[index] = 1.0
+        elif root in root_touches_right:
+            horizontal_velocity[index] = -1.0
+
+    if not nonlocked_contacts:
+        return PotentialCycleResult(
+            "squeezable", locked_contacts, len(nonlocked_contacts), 0
+        )
+
+    choice_count = math.prod(len(choices) for choices in nonlocked_contacts)
+    if choice_count > max_axis_choices:
+        return PotentialCycleResult(
+            "too-many-potential-axis-choices",
+            locked_contacts,
+            len(nonlocked_contacts),
+            0,
+        )
+
+    checked = 0
+    for choices in itertools.product(*nonlocked_contacts):
+        checked += 1
+        edges: list[tuple[int, int, float]] = []
+        for choice in choices:
+            i, j = choice.pair
+            nx = float(choice.direction[0])
+            ny = float(choice.direction[1])
+            delta_u = horizontal_velocity[j] - horizontal_velocity[i]
+            weight = -(delta_u * nx) / abs(ny)
+            if ny > 0:
+                edges.append((i, j, weight))
+            else:
+                edges.append((j, i, weight))
+        if not has_positive_cycle(square_count, edges, cycle_tolerance):
+            return PotentialCycleResult(
+                "squeezable",
+                locked_contacts,
+                len(nonlocked_contacts),
+                checked,
+            )
+
+    return PotentialCycleResult(
+        "positive-cycle-obstruction",
+        locked_contacts,
+        len(nonlocked_contacts),
+        checked,
+    )
 
 
 def vx(index: int) -> int:

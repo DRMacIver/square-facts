@@ -123,6 +123,13 @@ double-contact placements, again all `rotating-all-active-squeezable`.  A
 larger pure-tree run with
 `--trials 10000 --k-min 5 --k-max 12 --seed 20260608` found 10,128
 jump-wall-shaped support views, all `rotating-all-active-squeezable`.
+After adding the horizontal-lock potential-cycle diagnostic, the smaller
+deterministic run
+`--trials 1000 --k-min 5 --k-max 9 --seed 20260610` found 972
+jump-wall-shaped candidates, all `rotating-all-active-squeezable` and all
+`potential-cycle-squeezable`; the double-contact run
+`--trials 500 --k-min 5 --k-max 9 --seed 20260611 --double-contact-probability 0.55`
+found 862 candidates with the same two statuses.
 
 ## Fractional Center-Packing Deficit
 

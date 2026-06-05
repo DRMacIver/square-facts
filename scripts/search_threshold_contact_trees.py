@@ -5,8 +5,8 @@ This is a diagnostic companion to ``threshold_squeeze_lp.py``.  It generates
 random square packings whose contact graph is built as a tree, optionally adds
 some double-contact placements to create cycles, rotates each packing to
 support directions where multiple centers can be exposed, filters for the
-jump-wall shape from Chapter ``threshold_continuity``, and applies the linear
-rotating-squeeze test.
+jump-wall shape from Chapter ``threshold_continuity``, and applies both the
+linear rotating-squeeze test and the horizontal-lock potential-cycle test.
 
 The script is exploratory only: it does not import witnesses, update atlas
 CSVs, or participate in atlas closure.
@@ -27,6 +27,7 @@ from threshold_squeeze_lp import (
     contact_choice_lists,
     obstruction_certificate_reports,
     pair_axis_choices,
+    potential_cycle_result,
     support_radius,
 )
 
@@ -327,7 +328,9 @@ def main() -> None:
     args = parse_args()
     rng = random.Random(args.seed)
     summary: Counter[str] = Counter()
+    potential_summary: Counter[str] = Counter()
     examples: dict[str, tuple[int, Candidate]] = {}
+    potential_examples: dict[str, tuple[int, Candidate]] = {}
     obstruction_count = 0
     valid_count = 0
     candidate_count = 0
@@ -354,6 +357,15 @@ def main() -> None:
                 packing, args.contact_tolerance, args.max_axis_choices
             ):
                 candidate_count += 1
+                potential = potential_cycle_result(
+                    candidate.packing,
+                    args.contact_tolerance,
+                    args.max_axis_choices,
+                )
+                potential_summary[potential.status] += 1
+                potential_examples.setdefault(
+                    potential.status, (square_count, candidate)
+                )
                 result = analyze_packing(
                     candidate.packing,
                     args.contact_tolerance,
@@ -404,9 +416,21 @@ def main() -> None:
     print(f"  jump_wall_candidates: {candidate_count}")
     for status, count in sorted(summary.items()):
         print(f"  {status}: {count}")
+    for status, count in sorted(potential_summary.items()):
+        print(f"  potential-cycle-{status}: {count}")
     for status, (square_count, candidate) in sorted(examples.items()):
         print(
             f"  example {status}: k={square_count} "
+            f"width={candidate.packing.width:.6g} "
+            f"height={candidate.packing.height:.6g} "
+            f"left={candidate.packing.exposed_left} "
+            f"right={candidate.packing.exposed_right} "
+            f"contacts={candidate.contacts} "
+            f"axis_choices={candidate.axis_choices}"
+        )
+    for status, (square_count, candidate) in sorted(potential_examples.items()):
+        print(
+            f"  example potential-cycle-{status}: k={square_count} "
             f"width={candidate.packing.width:.6g} "
             f"height={candidate.packing.height:.6g} "
             f"left={candidate.packing.exposed_left} "
