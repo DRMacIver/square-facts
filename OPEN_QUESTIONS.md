@@ -49,6 +49,39 @@ Useful next artifacts would be conjectural threshold plots, a table of exact
 candidate formulas by width band, and proof templates that separate the
 ordering, chord, and scalar-inequality components.
 
+## Threshold Continuity and Jump Obstructions
+
+Resolve whether the one-variable threshold functions
+`T_k(a) = min {b : N_max(a,b) >= k}` are continuous for every `k`.
+
+Chapter `threshold_continuity` proves the compactness/right-continuity
+principle, semialgebraic finiteness of the jump set for each fixed `k`, exact
+continuity for `k <= 4`, two all-`k` exact strip ranges, and several local
+squeezing criteria.  A counterexample is now forced into a narrow shape: it
+must have a genuine left jump, every packing along the jump wall must have full
+horizontal span with overlapping exposed vertical ranges, and the relevant
+contact graph must fail the pathwise, linear rotating, and fixed-orientation
+infinitesimal squeezing tests.  The diagnostic script
+`scripts/threshold_squeeze_lp.py` implements the finite LP check for the linear
+rotating test on saved witness files.
+
+Concrete subquestions:
+
+- Is every threshold-realizing packing left-squeezable, perhaps after allowing
+  higher-order motions rather than only infinitesimal ones?
+- Can failure of the rotating-squeeze LP be converted, via Farkas duality, into
+  a useful contact-stress certificate for possible jump walls?
+- Which first-order obstructions are false obstructions of the same kind as
+  horizontal rows and finite grids, where a quadratic or tilted deformation
+  removes the apparent jump?
+- Can targeted contact-graph searches find a realizable packing that fails the
+  LP obstruction and is not explained by a known higher-order squeeze?
+
+Useful next artifacts would be a Farkas-dual stress formulation of
+Proposition `rotating-squeeze-linear-program`, a library of second-order
+squeeze lemmas for common false obstructions, and a reproducible search report
+for small contact graphs that survive the current LP filter.
+
 ## Fractional Center-Packing Deficit
 
 Understand how far `N_max(a,b)` can fall below the global score bound when
