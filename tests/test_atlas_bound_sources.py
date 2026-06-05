@@ -93,6 +93,36 @@ def test_one_three_one_strip_layered_row_thresholds() -> None:
             ),
             (5, 111, 195),
         ),
+        "layered_rows:1-3-1:D5245:den42": (
+            LayeredRowConstruction(
+                "layered_rows:1-3-1:D5245:den42",
+                (1, 3, 1),
+                (42, 59),
+                42,
+                (0, -25, 34),
+            ),
+            (5, 116, 182),
+        ),
+        "layered_rows:1-3-1:D949:den18": (
+            LayeredRowConstruction(
+                "layered_rows:1-3-1:D949:den18",
+                (1, 3, 1),
+                (18, 25),
+                18,
+                (0, -11, 14),
+            ),
+            (5, 117, 180),
+        ),
+        "layered_rows:1-3-1:D41:den4": (
+            LayeredRowConstruction(
+                "layered_rows:1-3-1:D41:den4",
+                (1, 3, 1),
+                (4, 5),
+                4,
+                (0, -3, 2),
+            ),
+            (5, 125, 164),
+        ),
     }
     constructions = {
         construction.source: construction for construction in LAYERED_ROW_CONSTRUCTIONS

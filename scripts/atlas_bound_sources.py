@@ -177,6 +177,27 @@ LAYERED_ROW_CONSTRUCTIONS = (
         (0, -1, 2),
     ),
     LayeredRowConstruction(
+        "layered_rows:1-3-1:D5245:den42",
+        (1, 3, 1),
+        (42, 59),
+        42,
+        (0, -25, 34),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:1-3-1:D949:den18",
+        (1, 3, 1),
+        (18, 25),
+        18,
+        (0, -11, 14),
+    ),
+    LayeredRowConstruction(
+        "layered_rows:1-3-1:D41:den4",
+        (1, 3, 1),
+        (4, 5),
+        4,
+        (0, -3, 2),
+    ),
+    LayeredRowConstruction(
         "layered_rows:2-4-4-2:D5",
         (2, 4, 4, 2),
         (2, 1),
