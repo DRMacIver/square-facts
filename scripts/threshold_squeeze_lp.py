@@ -669,6 +669,11 @@ def parse_args() -> argparse.Namespace:
         help="For lp-obstruction witnesses, print numerical Farkas certificate terms.",
     )
     parser.add_argument(
+        "--show-potential-cycle",
+        action="store_true",
+        help="Also print the horizontal-lock potential-cycle diagnostic status.",
+    )
+    parser.add_argument(
         "--certificate-limit",
         type=int,
         default=1,
@@ -686,6 +691,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     results: list[SqueezeResult] = []
+    potential_results: list[PotentialCycleResult] = []
     for path in input_paths(args.paths):
         packing = load_packing(path)
         result = analyze_packing(
@@ -696,10 +702,25 @@ def main() -> None:
             try_all_active=not args.no_all_active,
         )
         results.append(result)
+        potential = None
+        if args.show_potential_cycle:
+            potential = potential_cycle_result(
+                packing,
+                contact_tolerance=args.contact_tolerance,
+                max_axis_choices=args.max_axis_choices,
+            )
+            potential_results.append(potential)
         if not args.summary_only:
+            potential_suffix = ""
+            if potential is not None:
+                potential_suffix = (
+                    f" potential_cycle={potential.status}"
+                    f" potential_choices_checked={potential.choices_checked}"
+                )
             print(
                 f"{path}: {result.status} "
                 f"contacts={result.contacts} choices_checked={result.choices_checked}"
+                f"{potential_suffix}"
             )
         if args.show_certificates and result.status == "lp-obstruction":
             reports = obstruction_certificate_reports(
@@ -724,6 +745,11 @@ def main() -> None:
     print("summary:")
     for status, count in sorted(counts.items()):
         print(f"  {status}: {count}")
+    if potential_results:
+        potential_counts = Counter(result.status for result in potential_results)
+        print("potential-cycle summary:")
+        for status, count in sorted(potential_counts.items()):
+            print(f"  {status}: {count}")
 
 
 if __name__ == "__main__":

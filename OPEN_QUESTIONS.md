@@ -92,7 +92,9 @@ exceed that floored-grid capacity by at least one.  Equivalently, writing
 packing in which all squares are axis-parallel is ruled out, because it can be
 replaced by a finite integer-grid pattern and then tilted from the left.  The
 diagnostic script `scripts/threshold_squeeze_lp.py` implements the finite LP
-check for the linear rotating test on saved witness files.
+check for the linear rotating test on saved witness files; with
+`--show-potential-cycle` it also reports the horizontal-lock potential-cycle
+filter.
 
 Concrete subquestions:
 
@@ -132,6 +134,12 @@ jump-wall-shaped candidates, all `rotating-all-active-squeezable` and all
 `potential-cycle-squeezable`; the double-contact run
 `--trials 500 --k-min 5 --k-max 9 --seed 20260611 --double-contact-probability 0.55`
 found 862 candidates with the same two statuses.
+A saved-witness run
+`scripts/threshold_squeeze_lp.py witnesses/candidates --summary-only --show-potential-cycle --contact-tolerance 1e-4 --slack-tolerance 1e-6 --max-axis-choices 1000000`
+found no LP obstruction: 64 witnesses had width slack, 9 had no near contacts,
+and 7 were `rotating-all-active-squeezable`.  The potential-cycle summary was
+37 `squeezable`, 39 `no-near-contacts`, and 4
+`too-many-potential-axis-choices`.
 
 ## Fractional Center-Packing Deficit
 

@@ -1425,11 +1425,13 @@ Proposition~\ref{prop:jump-wall-obstruction}.
 \begin{remark}[Diagnostic implementation]
 The repository includes a companion diagnostic script,
 \texttt{scripts/threshold\_squeeze\_lp.py}, which applies this finite LP check
-to saved witness files.  Its output is computational evidence about particular
-packings, not a substitute for the local squeezing hypothesis in
-Proposition~\ref{prop:squeezing-criterion}.  When a fixed-axis obstruction is
-found, the script can also print numerical Farkas multipliers for the
-corresponding stress certificate.
+to saved witness files.  With \texttt{--show-potential-cycle}, it also reports
+the horizontal-lock potential-cycle diagnostic from
+Proposition~\ref{prop:horizontal-lock-potential-squeezing}.  Its output is
+computational evidence about particular packings, not a substitute for the
+local squeezing hypothesis in Proposition~\ref{prop:squeezing-criterion}.
+When a fixed-axis obstruction is found, the script can also print numerical
+Farkas multipliers for the corresponding stress certificate.
 \end{remark}
 
 \begin{remark}[First-order stress is not a jump]
@@ -2588,3 +2590,13 @@ reported \(972\) and \(862\) jump-wall-shaped candidates respectively, all
 potential-cycle squeezable and all all-active rotating-squeezable.  The forest
 corollary explains why generic nonhorizontal contact trees should be easy to
 squeeze.
+
+The saved witness candidates in \texttt{witnesses/candidates} also give no
+current obstruction to the local criteria: running
+\texttt{scripts/threshold\_squeeze\_lp.py} on that directory with
+\texttt{--show-potential-cycle} and contact tolerance \(10^{-4}\) found \(64\)
+witnesses with width slack, \(9\) with no near contacts, and \(7\)
+all-active rotating-squeezable witnesses.  In the potential-cycle diagnostic,
+\(37\) were potential-cycle squeezable, \(39\) had no near contacts, and the
+remaining \(4\) exceeded the active-axis enumeration cap rather than producing
+an obstruction.
