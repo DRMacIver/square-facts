@@ -23,6 +23,7 @@ from dataclasses import dataclass
 
 from threshold_squeeze_lp import (
     Packing,
+    PotentialCycleResult,
     Square,
     affine_squeeze_result,
     analyze_packing,
@@ -438,7 +439,7 @@ def main() -> None:
     vertical_summary: Counter[str] = Counter()
     affine_summary: Counter[str] = Counter()
     examples: dict[str, tuple[int, Candidate]] = {}
-    potential_examples: dict[str, tuple[int, Candidate]] = {}
+    potential_examples: dict[str, tuple[int, Candidate, PotentialCycleResult]] = {}
     vertical_examples: dict[str, tuple[int, Candidate]] = {}
     affine_examples: dict[str, tuple[int, Candidate]] = {}
     obstruction_count = 0
@@ -492,7 +493,7 @@ def main() -> None:
                 )
                 potential_summary[potential.status] += 1
                 potential_examples.setdefault(
-                    potential.status, (square_count, candidate)
+                    potential.status, (square_count, candidate, potential)
                 )
                 vertical = vertical_stretch_result(
                     candidate.packing,
@@ -577,7 +578,11 @@ def main() -> None:
             f"contacts={candidate.contacts} "
             f"axis_choices={candidate.axis_choices}"
         )
-    for status, (square_count, candidate) in sorted(potential_examples.items()):
+    for status, (
+        square_count,
+        candidate,
+        potential,
+    ) in sorted(potential_examples.items()):
         print(
             f"  example {diagnostic_status('potential-cycle', status)}: "
             f"k={square_count} "
@@ -588,6 +593,17 @@ def main() -> None:
             f"contacts={candidate.contacts} "
             f"axis_choices={candidate.axis_choices}"
         )
+        if potential.axis_choice_labels:
+            labels = ", ".join(potential.axis_choice_labels)
+            print(f"    potential axis choices: {labels}")
+            if potential.positive_cycle:
+                cycle = " -> ".join(map(str, potential.positive_cycle))
+                print(
+                    "    positive potential cycle: "
+                    f"{cycle} weight={potential.positive_cycle_weight:.12g}"
+                )
+            else:
+                print("    potential squeeze axis choices have no positive cycle")
     for status, (square_count, candidate) in sorted(vertical_examples.items()):
         print(
             f"  example {diagnostic_status('vertical-stretch', status)}: "

@@ -107,6 +107,9 @@ class PotentialCycleResult:
     locked_contacts: int
     nonlocked_contacts: int
     choices_checked: int
+    axis_choice_labels: tuple[str, ...] = ()
+    positive_cycle: tuple[int, ...] = ()
+    positive_cycle_weight: float | None = None
 
 
 @dataclass(frozen=True)
@@ -279,17 +282,61 @@ def contact_choice_lists(
 def has_positive_cycle(
     vertex_count: int, edges: Sequence[tuple[int, int, float]], tolerance: float
 ) -> bool:
+    return find_positive_cycle(vertex_count, edges, tolerance) is not None
+
+
+def find_positive_cycle(
+    vertex_count: int, edges: Sequence[tuple[int, int, float]], tolerance: float
+) -> tuple[tuple[int, ...], float] | None:
     distance = [0.0] * vertex_count
+    predecessor: list[tuple[int, int] | None] = [None] * vertex_count
+    updated_vertex: int | None = None
     for _ in range(vertex_count):
-        changed = False
-        for source, target, weight in edges:
+        updated_vertex = None
+        for edge_index, (source, target, weight) in enumerate(edges):
             candidate = distance[source] + weight
             if candidate > distance[target] + tolerance:
                 distance[target] = candidate
-                changed = True
-        if not changed:
-            return False
-    return True
+                predecessor[target] = (source, edge_index)
+                updated_vertex = target
+        if updated_vertex is None:
+            return None
+
+    cycle_vertex = updated_vertex
+    for _ in range(vertex_count):
+        previous = predecessor[cycle_vertex]
+        if previous is None:
+            return None
+        cycle_vertex = previous[0]
+
+    edge_indices_reversed: list[int] = []
+    current = cycle_vertex
+    for _ in range(vertex_count + 1):
+        previous = predecessor[current]
+        if previous is None:
+            return None
+        source, edge_index = previous
+        edge_indices_reversed.append(edge_index)
+        current = source
+        if current == cycle_vertex:
+            break
+    else:
+        return None
+
+    edge_indices = tuple(reversed(edge_indices_reversed))
+    if not edge_indices:
+        return None
+    vertices = [edges[edge_indices[0]][0]]
+    total_weight = 0.0
+    for edge_index in edge_indices:
+        source, target, weight = edges[edge_index]
+        if vertices[-1] != source:
+            return None
+        vertices.append(target)
+        total_weight += weight
+    if vertices[0] != vertices[-1]:
+        return None
+    return tuple(vertices), total_weight
 
 
 def potential_cycle_result(
@@ -365,6 +412,9 @@ def potential_cycle_result(
         )
 
     checked = 0
+    first_positive_labels: tuple[str, ...] = ()
+    first_positive_cycle: tuple[int, ...] = ()
+    first_positive_weight: float | None = None
     for choices in itertools.product(*nonlocked_contacts):
         checked += 1
         edges: list[tuple[int, int, float]] = []
@@ -378,19 +428,27 @@ def potential_cycle_result(
                 edges.append((i, j, weight))
             else:
                 edges.append((j, i, weight))
-        if not has_positive_cycle(square_count, edges, cycle_tolerance):
+        positive_cycle = find_positive_cycle(square_count, edges, cycle_tolerance)
+        if positive_cycle is None:
             return PotentialCycleResult(
                 "squeezable",
                 locked_contacts,
                 len(nonlocked_contacts),
                 checked,
+                tuple(choice.label for choice in choices),
             )
+        if not first_positive_labels:
+            first_positive_labels = tuple(choice.label for choice in choices)
+            first_positive_cycle, first_positive_weight = positive_cycle
 
     return PotentialCycleResult(
         "positive-cycle-obstruction",
         locked_contacts,
         len(nonlocked_contacts),
         checked,
+        first_positive_labels,
+        first_positive_cycle,
+        first_positive_weight,
     )
 
 
@@ -811,6 +869,14 @@ def parse_args() -> argparse.Namespace:
         help="Also print the horizontal-lock potential-cycle diagnostic status.",
     )
     parser.add_argument(
+        "--show-potential-cycle-details",
+        action="store_true",
+        help=(
+            "With the potential-cycle diagnostic, print one concrete "
+            "transported-axis choice and positive directed cycle when available."
+        ),
+    )
+    parser.add_argument(
         "--show-vertical-stretch",
         action="store_true",
         help="Also print the fixed-orientation vertical-stretch diagnostic status.",
@@ -852,7 +918,7 @@ def main() -> None:
         )
         results.append(result)
         potential = None
-        if args.show_potential_cycle:
+        if args.show_potential_cycle or args.show_potential_cycle_details:
             potential = potential_cycle_result(
                 packing,
                 contact_tolerance=args.contact_tolerance,
@@ -901,6 +967,21 @@ def main() -> None:
                 f"contacts={result.contacts} choices_checked={result.choices_checked}"
                 f"{potential_suffix}{vertical_suffix}{affine_suffix}"
             )
+            if (
+                args.show_potential_cycle_details
+                and potential is not None
+                and potential.axis_choice_labels
+            ):
+                labels = ", ".join(potential.axis_choice_labels)
+                print(f"  potential axis choices: {labels}")
+                if potential.positive_cycle:
+                    cycle = " -> ".join(map(str, potential.positive_cycle))
+                    print(
+                        "  positive potential cycle: "
+                        f"{cycle} weight={potential.positive_cycle_weight:.12g}"
+                    )
+                else:
+                    print("  potential squeeze axis choices have no positive cycle")
         if args.show_certificates and result.status == "lp-obstruction":
             reports = obstruction_certificate_reports(
                 packing,

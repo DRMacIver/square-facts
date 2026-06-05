@@ -1593,9 +1593,11 @@ The repository includes a companion diagnostic script,
 \texttt{scripts/threshold\_squeeze\_lp.py}, which applies this finite LP check
 to saved witness files.  With \texttt{--show-potential-cycle}, it also reports
 the horizontal-lock potential-cycle diagnostic from
-Proposition~\ref{prop:horizontal-lock-potential-squeezing}.  With
-\texttt{--show-vertical-stretch}, it reports the fixed-orientation
-vertical-stretch test from
+Proposition~\ref{prop:horizontal-lock-potential-squeezing}; with
+\texttt{--show-potential-cycle-details}, it prints one concrete fixed
+transported-axis choice and positive directed cycle when the diagnostic finds
+such an obstruction.  With \texttt{--show-vertical-stretch}, it reports the
+fixed-orientation vertical-stretch test from
 Corollary~\ref{cor:positive-vertical-contact-squeezing}; with
 \texttt{--show-affine}, it reports the two-parameter fixed-orientation affine
 test from Proposition~\ref{prop:fixed-orientation-affine-squeezing}.  Its

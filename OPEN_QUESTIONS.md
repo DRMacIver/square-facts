@@ -107,8 +107,10 @@ replaced by a finite integer-grid pattern and then tilted from the left.  The
 diagnostic script `scripts/threshold_squeeze_lp.py` implements the finite LP
 check for the linear rotating test on saved witness files; with
 `--show-potential-cycle` it also reports the horizontal-lock potential-cycle
-filter, and with `--show-vertical-stretch` it reports the fixed-orientation
-vertical-stretch filter.  With `--show-affine` it reports the two-parameter
+filter.  The companion `--show-potential-cycle-details` flag prints one fixed
+transported-axis choice and positive directed cycle when that obstruction is
+available.  With `--show-vertical-stretch` it reports the fixed-orientation
+vertical-stretch filter, and with `--show-affine` it reports the two-parameter
 fixed-orientation affine-squeeze filter.
 
 Concrete subquestions:
