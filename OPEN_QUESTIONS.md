@@ -83,6 +83,11 @@ Useful next artifacts would be a geometric interpretation of the Farkas stress
 certificates produced by `scripts/threshold_squeeze_lp.py`, a library of
 second-order squeeze lemmas for common false obstructions, and a reproducible
 search report for small contact graphs that survive the current LP filter.
+The opt-in diagnostic `scripts/search_threshold_contact_trees.py` is a first
+piece of that report: with
+`--trials 2500 --k-min 5 --k-max 9 --seed 20260606`, it found 2,420
+jump-wall-shaped support views of random valid contact trees, all of which were
+`rotating-all-active-squeezable`.
 
 ## Fractional Center-Packing Deficit
 

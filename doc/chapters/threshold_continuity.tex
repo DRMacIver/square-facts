@@ -1531,12 +1531,20 @@ height increase under every small decrease of the width.  In particular, every
 packing along the whole jump wall of
 Proposition~\ref{prop:jump-wall-obstruction} would have to be horizontally
 braced in a strict sense: the exposed vertical ranges on the left and right
-must overlap with positive length, the packing must contain actual square
-contacts, and even the finite-order pathwise, pathwise first-order, linear
-rotating, and infinitesimal fixed-orientation squeezing tests must fail.  No
-such example is presently isolated in the results proved in this book; by
+must overlap with positive length, and some contact-graph component must span
+from the left-exposed squares to the right-exposed squares.  Even then the
+finite-order pathwise, pathwise first-order, linear rotating, and infinitesimal
+fixed-orientation squeezing tests must fail.  No such example is presently
+isolated in the results proved in this book; by
 Proposition~\ref{prop:rotating-squeeze-linear-program}, the linear rotating
 part of this obstruction is a finite linear-programming check once the contact
 graph and transported side axes are fixed, and
 Proposition~\ref{prop:rotating-squeeze-farkas-certificate} turns each failed
 fixed-axis check into a finite stress certificate.
+
+The companion diagnostic script
+\texttt{scripts/search\_threshold\_contact\_trees.py} searches one especially
+simple class of possible spanning components: random contact trees viewed from
+support directions where the exposed vertical ranges can overlap.  It is only
+experimental evidence, but in the current repository it has not produced a
+contact-tree obstruction that survives the all-active rotating-squeeze test.
