@@ -1427,7 +1427,10 @@ The repository includes a companion diagnostic script,
 \texttt{scripts/threshold\_squeeze\_lp.py}, which applies this finite LP check
 to saved witness files.  With \texttt{--show-potential-cycle}, it also reports
 the horizontal-lock potential-cycle diagnostic from
-Proposition~\ref{prop:horizontal-lock-potential-squeezing}.  Its output is
+Proposition~\ref{prop:horizontal-lock-potential-squeezing}.  With
+\texttt{--show-vertical-stretch}, it reports the fixed-orientation
+vertical-stretch test from
+Corollary~\ref{cor:positive-vertical-contact-squeezing}.  Its output is
 computational evidence about particular packings, not a substitute for the
 local squeezing hypothesis in Proposition~\ref{prop:squeezing-criterion}.
 When a fixed-axis obstruction is found, the script can also print numerical
@@ -1975,6 +1978,30 @@ for every remaining pair.  Taking \(\beta=0\), the exposed-span condition in
 Proposition~\ref{prop:fixed-orientation-affine-squeezing} is automatic unless
 the horizontal span is already \(<a\).  The hypotheses of that proposition then
 hold.
+\end{proof}
+
+\begin{corollary}[Jump walls contain a non-rising contact]
+\label{cor:jump-wall-non-rising-contact}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  Then there is a contacting
+pair \(i,j\) such that every tight separating side axis \(n\), oriented so
+that
+\[
+  (P_j-P_i)\cdot n\geq0,
+\]
+satisfies
+\[
+  (y_j-y_i)n_y\leq0 .
+\]
+\end{corollary}
+
+\begin{proof}
+If every contacting pair had a tight separating side axis with
+\((y_j-y_i)n_y>0\), then every noncontacting pair would have a separating side
+axis with positive margin and
+Corollary~\ref{cor:positive-vertical-contact-squeezing} would make the packing
+left-squeezable.  This contradicts the same left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
 \end{proof}
 
 \begin{remark}[Why a global affine squeeze is not enough]
@@ -2599,4 +2626,7 @@ witnesses with width slack, \(9\) with no near contacts, and \(7\)
 all-active rotating-squeezable witnesses.  In the potential-cycle diagnostic,
 \(37\) were potential-cycle squeezable, \(39\) had no near contacts, and the
 remaining \(4\) exceeded the active-axis enumeration cap rather than producing
-an obstruction.
+an obstruction.  With \texttt{--show-vertical-stretch}, the same run found
+\(64\) witnesses with width slack, \(9\) with no near contacts, \(6\)
+vertical-stretch squeezable witnesses, and \(1\) witness with a non-rising
+contact; that remaining witness was still all-active rotating-squeezable.

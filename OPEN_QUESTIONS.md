@@ -75,10 +75,12 @@ obstruction.  Stacked boundary rows and separated sums give recursive versions
 of this obstruction, turning lower-count threshold information into necessary
 conditions for a higher-count shelf.  That spanning component must fail the
 finite-order pathwise, linear rotating, and fixed-orientation infinitesimal
-squeezing tests.  Its
-horizontal-lock subgraph must either span from the left-exposed side to the
-right-exposed side, or the remaining nonlocked contacts must force a positive
-cycle in the vertical-velocity potential system.  In particular, without a
+squeezing tests.  It must also contain a non-rising contact: a contact for
+which every tight separating axis fails to open under the vertical-stretch
+squeeze.  Its horizontal-lock subgraph must either span from the left-exposed
+side to the right-exposed side, or the remaining nonlocked contacts must force
+a positive cycle in the vertical-velocity potential system.  In particular,
+without a
 horizontal-lock span, the nonlocked contacts must contain a cycle crossing the
 `L`/`R`/`0` exposure labels of the horizontal-lock components; in the forest
 case this reduces to a left-to-right horizontal-lock path, with every locked
@@ -94,7 +96,8 @@ replaced by a finite integer-grid pattern and then tilted from the left.  The
 diagnostic script `scripts/threshold_squeeze_lp.py` implements the finite LP
 check for the linear rotating test on saved witness files; with
 `--show-potential-cycle` it also reports the horizontal-lock potential-cycle
-filter.
+filter, and with `--show-vertical-stretch` it reports the fixed-orientation
+vertical-stretch filter.
 
 Concrete subquestions:
 
@@ -135,11 +138,14 @@ jump-wall-shaped candidates, all `rotating-all-active-squeezable` and all
 `--trials 500 --k-min 5 --k-max 9 --seed 20260611 --double-contact-probability 0.55`
 found 862 candidates with the same two statuses.
 A saved-witness run
-`scripts/threshold_squeeze_lp.py witnesses/candidates --summary-only --show-potential-cycle --contact-tolerance 1e-4 --slack-tolerance 1e-6 --max-axis-choices 1000000`
+`scripts/threshold_squeeze_lp.py witnesses/candidates --summary-only --show-potential-cycle --show-vertical-stretch --contact-tolerance 1e-4 --slack-tolerance 1e-6 --max-axis-choices 1000000`
 found no LP obstruction: 64 witnesses had width slack, 9 had no near contacts,
 and 7 were `rotating-all-active-squeezable`.  The potential-cycle summary was
 37 `squeezable`, 39 `no-near-contacts`, and 4
-`too-many-potential-axis-choices`.
+`too-many-potential-axis-choices`.  The vertical-stretch summary was 64
+`slack-width`, 9 `no-near-contacts`, 6 `vertical-stretch-squeezable`, and 1
+`non-rising-contact`; that survivor was still
+`rotating-all-active-squeezable`.
 
 ## Fractional Center-Packing Deficit
 

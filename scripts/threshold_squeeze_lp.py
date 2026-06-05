@@ -108,6 +108,13 @@ class PotentialCycleResult:
 
 
 @dataclass(frozen=True)
+class VerticalStretchResult:
+    status: str
+    contacts: int
+    failing_contacts: int
+
+
+@dataclass(frozen=True)
 class CertificateReport:
     choices: tuple[AxisChoice, ...]
     system: LinearSystem
@@ -376,6 +383,35 @@ def potential_cycle_result(
         len(nonlocked_contacts),
         checked,
     )
+
+
+def vertical_stretch_result(
+    packing: Packing,
+    contact_tolerance: float,
+    slack_tolerance: float,
+    axis_tolerance: float = 1e-9,
+) -> VerticalStretchResult:
+    if packing.horizontal_span < packing.width - slack_tolerance:
+        return VerticalStretchResult("slack-width", 0, 0)
+
+    contact_lists = contact_choice_lists(packing, contact_tolerance)
+    if not contact_lists:
+        return VerticalStretchResult("no-near-contacts", 0, 0)
+
+    failing_contacts = 0
+    for choices in contact_lists:
+        i, j = choices[0].pair
+        dy = packing.squares[j].y - packing.squares[i].y
+        if not any(
+            dy * float(choice.direction[1]) > axis_tolerance for choice in choices
+        ):
+            failing_contacts += 1
+
+    if failing_contacts == 0:
+        status = "vertical-stretch-squeezable"
+    else:
+        status = "non-rising-contact"
+    return VerticalStretchResult(status, len(contact_lists), failing_contacts)
 
 
 def vx(index: int) -> int:
@@ -674,6 +710,11 @@ def parse_args() -> argparse.Namespace:
         help="Also print the horizontal-lock potential-cycle diagnostic status.",
     )
     parser.add_argument(
+        "--show-vertical-stretch",
+        action="store_true",
+        help="Also print the fixed-orientation vertical-stretch diagnostic status.",
+    )
+    parser.add_argument(
         "--certificate-limit",
         type=int,
         default=1,
@@ -692,6 +733,7 @@ def main() -> None:
     args = parse_args()
     results: list[SqueezeResult] = []
     potential_results: list[PotentialCycleResult] = []
+    vertical_results: list[VerticalStretchResult] = []
     for path in input_paths(args.paths):
         packing = load_packing(path)
         result = analyze_packing(
@@ -710,6 +752,14 @@ def main() -> None:
                 max_axis_choices=args.max_axis_choices,
             )
             potential_results.append(potential)
+        vertical = None
+        if args.show_vertical_stretch:
+            vertical = vertical_stretch_result(
+                packing,
+                contact_tolerance=args.contact_tolerance,
+                slack_tolerance=args.slack_tolerance,
+            )
+            vertical_results.append(vertical)
         if not args.summary_only:
             potential_suffix = ""
             if potential is not None:
@@ -717,10 +767,16 @@ def main() -> None:
                     f" potential_cycle={potential.status}"
                     f" potential_choices_checked={potential.choices_checked}"
                 )
+            vertical_suffix = ""
+            if vertical is not None:
+                vertical_suffix = (
+                    f" vertical_stretch={vertical.status}"
+                    f" vertical_failing_contacts={vertical.failing_contacts}"
+                )
             print(
                 f"{path}: {result.status} "
                 f"contacts={result.contacts} choices_checked={result.choices_checked}"
-                f"{potential_suffix}"
+                f"{potential_suffix}{vertical_suffix}"
             )
         if args.show_certificates and result.status == "lp-obstruction":
             reports = obstruction_certificate_reports(
@@ -749,6 +805,11 @@ def main() -> None:
         potential_counts = Counter(result.status for result in potential_results)
         print("potential-cycle summary:")
         for status, count in sorted(potential_counts.items()):
+            print(f"  {status}: {count}")
+    if vertical_results:
+        vertical_counts = Counter(result.status for result in vertical_results)
+        print("vertical-stretch summary:")
+        for status, count in sorted(vertical_counts.items()):
             print(f"  {status}: {count}")
 
 
