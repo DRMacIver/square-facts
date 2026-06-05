@@ -95,8 +95,8 @@ Lemma~\ref{lem:offset-square-chord}, since the line is at distance at most
 \[
   \min\{1,\sqrt2-2(w/2)\}=\lambda(w).
 \]
-For \(w\leq\sqrt2-1\), this recovers the length-\(1\) estimate used in the
-first atlas implementation of this rule.
+For \(w\leq\sqrt2-1\), this says that every such middle-line chord has
+length at least \(1\).
 
 Second, because each square contains the closed disk of radius \(1/2\) centered
 at its center, the chord of \(L\) through the square reaches at least
@@ -345,28 +345,6 @@ The triangle with vertices \(P_0,P_i,P_{n-1}\) lies in a rectangle of width
 \[
   r_i=\frac{2[P_0P_iP_{n-1}]}{c}\leq\frac{wY}{c}\leq w\leq\tau .
 \]
-Lean checks this local ordered-triple step: the determinant area is bounded by
-\(w(y_{n-1}-y_0)/2\), the endpoint vertical gap is bounded by the endpoint
-distance, and the resulting closed short-offset hypothesis gives endpoint
-distance at least \(2\) for the three-center obstruction.  Lean also checks the
-endpoint upper bound by the rectangle diagonal, the ordered one-dimensional
-interval-packing count used below, the ordering of disjoint intervals from
-sorted marked foot parameters, the finite sorting wrapper for unordered middle
-intervals, the finite line-parameter bridge that turns pairwise square
-disjointness and the endpoint half-chords into the count \(k+1\leq c\), and the
-closed short-offset assembly that constructs those middle intervals from
-per-square signed-offset and foot-between hypotheses.  It now also proves those
-per-middle hypotheses from the height-ordered rectangle geometry and packages
-the selected-endpoints cardinality bound \(k+2\leq\floor D+1\).  The remaining
-outer finite-cardinality wrapper is also checked: Lean sorts a hypothetical
-overlarge finite subfamily by height, chooses the bottom/top endpoint centers,
-enumerates the middle centers, and feeds the induced order and
-pairwise-disjointness data into the checked selected-endpoints theorem.  The
-project-level finite-packing presentation of \(\Nmax\) is now also explicit in
-Lean, with separate lower-witness and upper-bound halves; the displayed
-very-narrow equality is checked in that presentation by combining the
-diagonal-chain construction, including the zero-diagonal one-square case, with
-the finite-cardinality upper bound.
 
 Intersect all \(n\) squares with the endpoint line.  The two endpoint squares
 contribute inward half-chords of length at least \(1/2\).  For each middle
