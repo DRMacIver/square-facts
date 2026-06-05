@@ -1,6 +1,29 @@
 \chapter{The \texorpdfstring{\(\Nmax=2\)}{Nmax=2} Region}
 \label{ch:two-square-region}
 
+\begin{theorem}[Two-square region]\label{thm:two-square-region}
+Let
+\[
+  w=\min(a,b),\qquad h=\max(a,b),
+\]
+and define
+\[
+  \xi=\frac{4\sqrt2-2\sqrt3}{5},\qquad
+  D=\sqrt{w^2+h^2}.
+\]
+Then \(\Nmax(a,b)=2\) if and only if \(w<1\), \(D\geq1\), and one of the
+following three alternatives holds:
+\begin{enumerate}
+\item \(0\leq w\leq\xi\) and \(D<2\).
+\item \(\xi<w\leq1/\sqrt2\) and \(h+2w<2\sqrt2\).
+\item \(1/\sqrt2<w<1\) and \(h<1/w\).
+\end{enumerate}
+\end{theorem}
+
+This is the continuous theorem-level characterization proved in this chapter.
+The atlas view at the end of the chapter gives the corresponding sampled
+\(0.01\)-grid picture.
+
 \section{Normal form}
 
 By symmetry we usually write
@@ -14,62 +37,79 @@ description:
   \quad\Longleftrightarrow\quad
   \sqrt{w^2+h^2}<1.
 \]
-The upper bound is Lemma~\ref{lem:center-distance}; the lower bound for two
-squares when the diagonal has length at least \(1\) is the diagonal-chain
-construction from Chapter~\ref{ch:lattice-construction}.
+The upper bound is Lemma~\ref{lem:center-distance};
+the lower bound for two squares when the diagonal has length at least \(1\) is
+the diagonal-chain construction from Chapter~\ref{ch:lattice-construction}.
 
 The next step is to exclude three centers.  A full all-real characterization of
 the \(\Nmax=2\) region is exactly the same as a full threshold theorem for
-three centers.  The theorem-level exact regions currently proved in this book
-are the bands below; the generated atlas view at the end of the chapter shows
-the corresponding resolved grid picture.
+three centers.  Theorem~\ref{thm:two-square-region} records the resulting
+threshold.
 
 \input{doc/chapters/nmax_two_obstructions}
 
-\section{Exact two-square bands}
+\section{Proof of the two-square region}
 
-Let
+\begin{proof}[Proof of Theorem~\ref{thm:two-square-region}]
+First assume one of the three alternatives in the theorem.  The condition
+\(D\geq1\) gives two squares by the diagonal-chain construction.
+
+In the first alternative, Corollary~\ref{cor:exact-first-diagonal-threshold}
+gives
 \[
-  \tau=\frac{\sqrt2-1}{2},\qquad
-  d(w)=\sqrt{1-w^2},\qquad
-  \lambda(w)=\sqrt2-w.
+  \Nmax(w,h)=\floor D+1=2.
 \]
-
-\begin{proposition}[Two-square exact bands]\label{prop:two-square-exact-bands}
-Let \(0\leq w\leq h\).  In each of the following cases,
+In the second alternative, the number \(\xi\) is defined so that
 \[
-  \Nmax(w,h)=2.
+  \sqrt{4-\xi^2}=2\sqrt2-2\xi .
 \]
-\begin{enumerate}
-\item \(w\leq\tau\) and \(1\leq\sqrt{w^2+h^2}<2\).
-\item \(0\leq w<1\) and \(1\leq h<2d(w)\).
-\item \(\sqrt2-1\leq w\leq1/\sqrt2\) and
-  \(d(w)\leq h<d(w)+\lambda(w)\).
-\item \(1/\sqrt2\leq w<1\) and \(d(w)\leq h<1/w\).
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-In the first case, Theorem~\ref{thm:exact-very-narrow-strip} gives
-\(\Nmax(w,h)=\floor{\sqrt{w^2+h^2}}+1=2\).
-
-In the second case, Corollary~\ref{cor:exact-axis-chain-band} with \(n=2\)
-gives the exact value.
-
-For the third case, the diagonal-chain construction gives two centers once
-\(h\geq d(w)\).  The middle-line chord obstruction,
-Theorem~\ref{thm:middle-line-chord-strip}, gives
+For \(\xi\leq w\leq1/\sqrt2\), the line \(2\sqrt2-2w\) lies below the
+circle \(\sqrt{4-w^2}\): after squaring, this is
 \[
-  \Nmax(w,h)
-  \leq
-  \left\lfloor\frac{h-d(w)}{\lambda(w)}\right\rfloor+2
-  \leq2
+  (2\sqrt2-2w)^2\leq4-w^2,
 \]
-when \(h<d(w)+\lambda(w)\).
+or equivalently
+\[
+  5w^2-8\sqrt2\,w+4\leq0,
+\]
+whose smaller root is \(\xi\) and whose larger root is bigger than
+\(1/\sqrt2\).  Hence \(h+2w<2\sqrt2\) implies
+\[
+  w^2+h^2<4.
+\]
+The narrow three-square obstruction,
+Theorem~\ref{thm:narrow-three-square-obstruction}, gives \(\Nmax(w,h)\leq2\).
+Together with the diagonal-chain lower bound, this gives equality.  In the
+third alternative, the wide three-square sheared threshold,
+Theorem~\ref{thm:wide-three-square-sheared-threshold}, gives the same upper
+bound, and the diagonal-chain lower bound again gives equality.
 
-The final case is Corollary~\ref{cor:exact-wide-sheared-strip-bands} in the
-band \(\tau_2\leq h<\tau_3\), where
-\(\tau_2=d(w)\) and \(\tau_3=1/w\).
+Conversely, assume \(\Nmax(w,h)=2\).  If \(D<1\), then
+Lemma~\ref{lem:center-distance} rules out two
+centers, so \(D\geq1\).  If
+\(w\geq1\), the four corner centers of the \(w\times h\) rectangle give four
+interior-disjoint axis-parallel unit squares, contradicting \(\Nmax(w,h)=2\).
+Thus \(w<1\).
+
+It remains to locate the upper boundary.  If \(w\leq\xi\) and \(D\geq2\),
+the diagonal-chain construction gives at least three squares, a contradiction.
+Thus \(D<2\), which is the first alternative.
+
+Suppose next that \(\xi<w\leq1/\sqrt2\).  If \(h+2w\geq2\sqrt2\), then
+\[
+  h\geq 2\sqrt2-2w\geq\sqrt2
+  \quad\text{and}\quad
+  w+\frac h2\geq\sqrt2 .
+\]
+The side-midpoint three-center construction from
+Chapter~\ref{ch:lattice-construction} places three disjoint unit squares in
+the \(w\times h\) rectangle, again a contradiction.  Therefore
+\(h+2w<2\sqrt2\), which is the second alternative.
+
+Finally suppose \(1/\sqrt2<w<1\).  If \(h\geq1/w\), the three-center sheared
+construction at the beginning of Chapter~\ref{ch:lattice-construction} places
+three disjoint unit squares in the \(w\times h\) rectangle.  Hence \(h<1/w\),
+which is the third alternative.
 \end{proof}
 
 \begin{figure}[htbp]

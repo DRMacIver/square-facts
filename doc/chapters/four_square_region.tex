@@ -1,6 +1,58 @@
 \chapter{The \texorpdfstring{\(\Nmax=4\)}{Nmax=4} Region}
 \label{ch:four-square-region}
 
+\begin{theorem}[Four-square exact bands]\label{thm:four-square-exact-bands}
+Let
+\[
+  w=\min(a,b),\qquad h=\max(a,b),
+\]
+and define
+\[
+  \tau=\frac{\sqrt2-1}{2},\qquad
+  d(w)=\sqrt{1-w^2},\qquad
+  \lambda(w)=\sqrt2-w.
+\]
+In each of the following cases,
+\[
+  \Nmax(a,b)=\Nmax(w,h)=4.
+\]
+\begin{enumerate}
+\item \(w\leq\tau\) and \(3\leq\sqrt{w^2+h^2}<4\).
+\item \(0\leq w<1\) and \(3\leq h<4d(w)\).
+\item \(\sqrt2-1\leq w\leq1/\sqrt2\) and
+  \(3\lambda(w)\leq h<d(w)+3\lambda(w)\).
+\item \(1/\sqrt2\leq w<1\) and
+  \(1/w+d(w)\leq h<2/w\).
+\item \(w\geq1\) and \((w+1)(h+1)<5\).
+\end{enumerate}
+\end{theorem}
+
+These are the continuous exact bands proved in this chapter.  The atlas view at
+the end of the chapter may contain additional resolved grid cells, but those
+cells are not used here as continuous-region theorems.
+
+\begin{remark}[Complete-region target]
+A complete iff statement for \(\Nmax=4\) should have two parts.  In strips
+\(w<1\), it should be the band
+\[
+  T_4(w)\leq h<T_5(w),
+\]
+where \(T_4\) is the four-center threshold discussed in
+Chapter~\ref{ch:three-square-region}, and \(T_5\) is the corresponding
+five-center threshold.  The proved wide-strip formula gives
+\(T_5(w)=2/w\) for \(1/\sqrt2\leq w<1\), while the very narrow diagonal theorem
+gives \(T_5(w)=\sqrt{16-w^2}\) for \(w\leq(\sqrt2-1)/2\).  The transition
+five-center threshold is still only a proof-mining target.
+
+For \(w,h\geq1\), the four-corner lower bound is immediate, but the current
+atlas still has unresolved \(4\)-versus-\(5\) cells near the upper edge of the
+\([1,2)\times[1,2)\) square.  The corner-centre construction gives one
+five-square threshold, but existing layered and witness lower sources already
+prove five squares in some rectangles below that hyperbola.  Thus the
+near-square part of the complete \(\Nmax=4\) characterization is not yet
+identified.
+\end{remark}
+
 \section{First sources of four-square exactness}
 
 There are two qualitatively different ways that \(\Nmax(a,b)=4\) first
@@ -12,30 +64,7 @@ near the unit square.
 
 \section{Exact four-square bands}
 
-Let
-\[
-  \tau=\frac{\sqrt2-1}{2},\qquad
-  d(w)=\sqrt{1-w^2},\qquad
-  \lambda(w)=\sqrt2-w.
-\]
-
-\begin{proposition}[Four-square exact bands]\label{prop:four-square-exact-bands}
-Let \(0\leq w\leq h\).  In each of the following cases,
-\[
-  \Nmax(w,h)=4.
-\]
-\begin{enumerate}
-\item \(w\leq\tau\) and \(3\leq\sqrt{w^2+h^2}<4\).
-\item \(0\leq w<1\) and \(3\leq h<4d(w)\).
-\item \(\sqrt2-1\leq w\leq1/\sqrt2\) and
-  \(3\lambda(w)\leq h<d(w)+3\lambda(w)\).
-\item \(1/\sqrt2\leq w<1\) and
-  \(1/w+d(w)\leq h<2/w\).
-\item \(w\geq1\) and \((w+1)(h+1)<5\).
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:four-square-exact-bands}]
 The first four cases are respectively
 Theorem~\ref{thm:exact-very-narrow-strip},
 Corollary~\ref{cor:exact-axis-chain-band},
