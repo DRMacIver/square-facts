@@ -4,7 +4,14 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from threshold_squeeze_lp import Packing, Square, analyze_packing
+from threshold_squeeze_lp import (
+    Packing,
+    Square,
+    analyze_packing,
+    contact_choice_lists,
+    linear_rotating_choice_certificate,
+    linear_rotating_choice_system,
+)
 
 
 def test_horizontal_touching_pair_is_first_order_obstruction() -> None:
@@ -27,6 +34,27 @@ def test_horizontal_touching_pair_is_first_order_obstruction() -> None:
     assert result.status == "lp-obstruction"
     assert result.contacts == 1
     assert result.choices_checked == 2
+
+
+def test_horizontal_touching_pair_has_farkas_certificate() -> None:
+    packing = Packing(
+        1.0,
+        0.0,
+        (
+            Square(0.0, 0.0, 0.0),
+            Square(1.0, 0.0, 0.0),
+        ),
+    )
+    choices = (contact_choice_lists(packing, contact_tolerance=1e-9)[0][0],)
+    system = linear_rotating_choice_system(packing, choices)
+
+    certificate = linear_rotating_choice_certificate(packing, choices)
+
+    assert certificate is not None
+    assert certificate.shape == (len(system.rows),)
+    assert min(certificate) >= -1e-9
+    assert abs(certificate @ system.rows).max() <= 1e-8
+    assert certificate @ system.bounds <= -1.0 + 1e-8
 
 
 def test_tilted_touching_pair_has_linear_rotating_squeeze() -> None:

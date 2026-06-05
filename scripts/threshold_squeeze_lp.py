@@ -133,6 +133,32 @@ class LinearSystem:
         )
         return bool(result.success)
 
+    def farkas_certificate(self) -> np.ndarray | None:
+        """Return multipliers certifying infeasibility, if one is found.
+
+        The stored system is ``A x <= b``.  A Farkas certificate is a vector
+        ``lambda >= 0`` with ``lambda^T A = 0`` and ``lambda^T b < 0``.  We
+        normalize the last inequality to ``lambda^T b <= -1``.
+        """
+
+        if not self.rows:
+            return None
+        rows = np.array(self.rows)
+        bounds = np.array(self.bounds)
+        objective = np.zeros(len(self.rows))
+        result = linprog(
+            objective,
+            A_ub=np.array([bounds]),
+            b_ub=np.array([-1.0]),
+            A_eq=rows.T,
+            b_eq=np.zeros(self.variable_count),
+            bounds=[(0.0, None)] * len(self.rows),
+            method="highs",
+        )
+        if not result.success:
+            return None
+        return np.array(result.x, dtype=float)
+
 
 def load_packing(path: Path) -> Packing:
     with path.open() as file:
@@ -323,9 +349,9 @@ def add_rotating_margin_constraint(
     system.add_le(-margin, -1.0)
 
 
-def linear_rotating_choice_feasible(
+def linear_rotating_choice_system(
     packing: Packing, choices: Sequence[AxisChoice]
-) -> bool:
+) -> LinearSystem:
     square_count = len(packing.squares)
     system = LinearSystem(3 * square_count)
 
@@ -341,7 +367,23 @@ def linear_rotating_choice_feasible(
     for choice in choices:
         add_rotating_margin_constraint(system, packing, choice)
 
+    return system
+
+
+def linear_rotating_choice_feasible(
+    packing: Packing, choices: Sequence[AxisChoice]
+) -> bool:
+    system = linear_rotating_choice_system(packing, choices)
     return system.feasible()
+
+
+def linear_rotating_choice_certificate(
+    packing: Packing, choices: Sequence[AxisChoice]
+) -> np.ndarray | None:
+    system = linear_rotating_choice_system(packing, choices)
+    if system.feasible():
+        return None
+    return system.farkas_certificate()
 
 
 def has_linear_rotating_squeeze(
