@@ -49,6 +49,14 @@ struct Args {
 
     #[arg(long, default_value_t = 0)]
     progress_every: usize,
+
+    /// One-based global case index to start from after applying any filters.
+    #[arg(long, default_value_t = 1)]
+    start_case: usize,
+
+    /// Maximum number of cases to attempt after applying --start-case.
+    #[arg(long)]
+    case_limit: Option<usize>,
 }
 
 #[derive(Clone, Debug)]
@@ -95,7 +103,10 @@ struct CertificateSummary {
     width: f64,
     height: f64,
     status: CaseStatus,
+    start_case: usize,
+    last_case: usize,
     cases: usize,
+    total_cases: usize,
     total_nodes: usize,
     max_case_nodes: usize,
     max_depth_seen: usize,
@@ -420,6 +431,12 @@ fn run() -> Result<()> {
     if args.height <= 0.0 {
         bail!("--height must be positive");
     }
+    if args.start_case == 0 {
+        bail!("--start-case is one-based and must be positive");
+    }
+    if args.case_limit == Some(0) {
+        bail!("--case-limit must be positive when supplied");
+    }
 
     let branches = if let Some(text) = args.only_branches.as_deref() {
         vec![parse_branch_filter(text, args.count)?]
@@ -432,18 +449,38 @@ fn run() -> Result<()> {
         all_vertices(args.count)
     };
     let total_cases = branches.len() * vertices.len();
+    if args.start_case > total_cases {
+        bail!(
+            "--start-case {} is past the total case count {}",
+            args.start_case,
+            total_cases
+        );
+    }
+    let last_case = args
+        .case_limit
+        .map(|limit| args.start_case.saturating_add(limit).saturating_sub(1))
+        .unwrap_or(total_cases)
+        .min(total_cases);
     let mut cases = Vec::new();
     let mut status = CaseStatus::Certified;
     let mut total_nodes = 0usize;
     let mut max_case_nodes = 0usize;
     let mut max_depth_seen = 0usize;
     let mut attempted_cases = 0usize;
+    let mut visited_cases = 0usize;
     for vertex in vertices {
         for branches in &branches {
+            visited_cases += 1;
+            if visited_cases < args.start_case {
+                continue;
+            }
+            if visited_cases > last_case {
+                break;
+            }
             attempted_cases += 1;
-            if args.progress_every > 0 && attempted_cases % args.progress_every == 0 {
+            if args.progress_every > 0 && visited_cases % args.progress_every == 0 {
                 eprintln!(
-                    "case {attempted_cases}/{total_cases}: vertex={:?} branches={:?}",
+                    "case {visited_cases}/{total_cases}: vertex={:?} branches={:?}",
                     vertex, branches
                 );
             }
@@ -465,6 +502,9 @@ fn run() -> Result<()> {
             }
             cases.push(case);
         }
+        if visited_cases > last_case {
+            break;
+        }
         if status != CaseStatus::Certified {
             break;
         }
@@ -477,11 +517,14 @@ fn run() -> Result<()> {
         width: args.width,
         height: args.height,
         status,
+        start_case: args.start_case,
+        last_case,
         cases: if status == CaseStatus::Certified {
-            total_cases
+            attempted_cases
         } else {
             attempted_cases
         },
+        total_cases,
         total_nodes,
         max_case_nodes,
         max_depth_seen,
