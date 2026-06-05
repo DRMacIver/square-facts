@@ -8,10 +8,10 @@ See `TODO.md` for current follow-up tasks and verification commands.
 
 - `doc/square_packing_book.tex` is the main exposition.  It is split into
   chapter files under `doc/chapters/` and includes the basic framework,
-  center-bound theorem, construction families, exact small-value chapters for
-  \(\Nmax=2,3,4\), the computational atlas, and a literature review.  The
-  three-center obstructions and thin-strip arguments are included inside the
-  \(\Nmax=2\) and \(\Nmax=3\) chapters rather than as a standalone chapter.
+  center-bound theorem, construction families, the center-area lemma, exact
+  small-value chapters for \(\Nmax=2,3,4\), the computational atlas, and a
+  literature review.  The three-center obstructions and thin-strip arguments
+  are included inside the \(\Nmax=2\) and \(\Nmax=3\) chapters.
 - `SquareFacts/Basic.lean` contains the checked Lean formalization of the
   finite score bookkeeping lemma used by the note, plus the integer grid
   cardinality for the sharpness construction.
@@ -44,20 +44,31 @@ See `TODO.md` for current follow-up tasks and verification commands.
   squared-distance bound, the determinant-area bound for triangles in
   rectangles, the coordinate non-obtuse criterion, and the checked reduction of
   the `1 x s`, area-diameter, and diagonal-sensitive obstructions to the
-  quoted center-area lemma and a checked reduction of that lemma to its compact
+  center-area lemma and a checked reduction of that lemma to its compact
   all-distances-`< sqrt 2` branch, plus a checked counterexample showing that
   the adjacent-side coordinate gap is not forced directly by rotated
   disjointness.  It also contains checked scalar inequalities used
   by the short-offset and offset square chord lemmas, the ordered-rectangle
   offset chord contradiction, and coordinate span and scalar ingredients for the
   wide-strip obtuse-triple obstruction.
+- `CenterAreaLemma.lean` and `CenterAreaLemma/` are the imported completed Lean
+  proof of the center-area lemma.  The public theorem is
+  `CenterAreaLemma.center_area_lemma`, with the normalized proof assembled in
+  `CenterAreaLemma.Basic`.
+- `SquareFacts/CenterAreaBridge.lean` connects the imported closed-carrier
+  `EuclideanSpace ℝ (Fin 2)` theorem to the existing `SquareFacts`
+  open-square API, proving
+  `SquareFacts.ElementaryObstructions.centerAreaLemma_from_imported`,
+  `centerAreaCompactBranch_from_imported`, and
+  `axisAlignedCentralCompactBranch_from_imported`.
 - `SquareFacts/ElementaryObstructions/Scalar.lean` contains small reusable
   scalar endpoint lemmas split out of the elementary-obstruction development.
   It currently packages weighted endpoint inequalities used by the elementary
   obstruction work.
 - `three_unit_squares_rectangle.tex` is a standalone reduction from the quoted
   center-area lemma to the three-square thin-rectangle result.  The proof of the
-  center-area lemma itself is pending and is not included there.
+  center-area lemma is now included in the main book via the imported Lean
+  library.
 - `SquareFacts/LatticeConstructions.lean` contains checked lower-bound
   constructions from the lattice-construction chapter, starting with the
   diagonal chain, side-midpoint three-center seed, alternating 45-degree chain,
@@ -876,7 +887,7 @@ reuse.
 3. Continue formalizing `doc/chapters/nmax_two_obstructions.tex`; the
    elementary coordinate estimates and the reduction of the `1 x s` obstruction
    and the area-diameter, diagonal-sensitive, and wide-strip sheared-threshold
-   upper obstructions to the center-area input are checked.  The
+   upper obstructions to the center-area theorem are checked.  The
    diagonal-sensitive reduction is stated in squared-coordinate form without a
    separate diagonal-domain hypothesis; its squared obtuse estimate is vacuous
    outside that range.  The `r = 1` two-column construction used for the
@@ -941,6 +952,6 @@ reuse.
    finite-cardinality wrapper is now checked as well.  Apart from these checked
    chord, offset-chord, four-square upper, and exact wide-strip upper pieces,
    the rational-offset unconditional/general height/full bounding-box span
-   calculation and the proof of the quoted center-area lemma remain pending.
-   Lean keeps the downstream obstruction theorems conditional on the named
-   center-area input and records only the stable reductions around that input.
+   calculation remains pending.  The imported `CenterAreaLemma` library now
+   supplies the center-area theorem, and `SquareFacts.CenterAreaBridge` connects
+   it to the existing downstream obstruction API.

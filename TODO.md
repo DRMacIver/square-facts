@@ -22,17 +22,21 @@ Lean formalization has also started on the later TeX obstruction chapters.  In
 `doc/chapters/nmax_two_obstructions.tex`, the center-distance lemma is checked
 in squared-coordinate form, the rectangle diagonal distance estimate is checked
 without square roots, and the triangle-in-rectangle estimate is checked in
-explicit determinant-area form.  The metric branch of the quoted center-area
+explicit determinant-area form.  The metric branch of the center-area
 lemma is checked: a non-obtuse triangle with all side lengths at least `1` and
 one squared side length at least `2` has area at least `1 / 2`.  Lean records
-the remaining all-squared-side-lengths-`< 2` case as
+the compact all-squared-side-lengths-`< 2` case as
 `CenterAreaCompactBranch` and proves it equivalent to the full quoted
 center-area lemma using that checked metric branch.
 
-The actual proof of the center-area lemma is pending and will be imported from
-the separate proof effort when available.  Downstream Lean theorems should be
-read as conditional on the named center-area input, not as a proof of that
-input.
+The actual proof of the center-area lemma is now imported as the
+`CenterAreaLemma` Lean library.  Its public theorem is
+`CenterAreaLemma.center_area_lemma`; the book chapter
+`doc/chapters/center_area_lemma.tex` records the proof roadmap and the main
+formal theorem names.  `SquareFacts.CenterAreaBridge` connects that theorem to
+the existing open-square obstruction API as
+`centerAreaLemma_from_imported`, `centerAreaCompactBranch_from_imported`, and
+`axisAlignedCentralCompactBranch_from_imported`.
 The sign split is nevertheless informative.  For example, in the sign case
 `beta * s <= alpha * c` and `alpha * p <= beta * q`, the positive threshold
 expression simplifies to
@@ -168,13 +172,13 @@ used for the even wide-strip lower thresholds.
   checked the conversion between the determinant twice-area normalization and
   the ordinary triangle area used in the prose proofs.
 - `SquareFacts.ElementaryObstructions.triangleArea_ge_half_of_nonobtuse_sqDistance_ge_one_of_sqDistance_ge_two`:
-  checked the metric branch of the quoted center-area input: once a non-obtuse
+  checked the metric branch of the center-area theorem: once a non-obtuse
   center triangle has all sides at least `1` and one side at least `sqrt 2`, its
   area is at least `1 / 2`.
 - `SquareFacts.ElementaryObstructions.centerArea_metricBranch_of_sqDistance_ge_two`:
   applies that metric branch to actual pairwise-disjoint rotated open unit
-  squares.  The only remaining center-area case is the one where all three
-  squared side lengths are `< 2`.
+  squares.  The complementary compact branch is now supplied by the imported
+  `CenterAreaLemma` proof.
 - `SquareFacts.ElementaryObstructions.CenterAreaCompactBranch`,
   `SquareFacts.ElementaryObstructions.centerAreaLemma_of_compactBranch`, and
   `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_centerAreaLemma`:
@@ -185,16 +189,16 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.centerAreaCompactBranch_of_axisAlignedCentralCompactBranch`,
   together with
   `SquareFacts.ElementaryObstructions.centerAreaLemma_of_axisAlignedCentralCompactBranch`:
-  reduce the remaining compact branch to the normalized case where the central
+  reduce the compact branch to the normalized case where the central
   square is the axis-aligned unit square at the origin, while the two outside
   squares still have arbitrary orientations.  The normalized branch now keeps
   the two origin-distance `< 2` hypotheses from the actual compact branch,
-  then recovers the full quoted center-area lemma from that normalized branch.
+  then recovers the full center-area lemma from that normalized branch.
 - `SquareFacts.ElementaryObstructions.axisAlignedCentral_sideSupport_counterexample`:
   checks that arbitrary rotated outside squares disjoint from the normalized
   central square do not automatically lie beyond one of the four
-  side-supporting lines.  This is retained as a guardrail around the quoted
-  center-area input.
+  side-supporting lines.  This is retained as a guardrail around center-area
+  reductions.
 - `SquareFacts.ElementaryObstructions.center_firstCoord_ge_one_of_openUnitSquare_right_of_axisAligned`
   and
   `SquareFacts.ElementaryObstructions.center_firstCoord_le_neg_one_of_openUnitSquare_left_of_axisAligned`,
@@ -279,7 +283,7 @@ used for the even wide-strip lower thresholds.
 - `SquareFacts.ElementaryObstructions.oppositeHorizontal_sqDistance_ge_four_of_openUnitSquare_sides`
   and
   `SquareFacts.ElementaryObstructions.oppositeVertical_sqDistance_ge_four_of_openUnitSquare_sides`:
-  check a normalized opposite-side estimate around the quoted center-area input:
+  check a normalized opposite-side estimate around the center-area input:
   actual rotated outside squares beyond opposite supporting sides have squared
   center distance at least `4`.
 - `SquareFacts.ElementaryObstructions.sameSideRight_triangleArea_ge_half`,
@@ -287,7 +291,7 @@ used for the even wide-strip lower thresholds.
   `SquareFacts.ElementaryObstructions.sameSideAbove_triangleArea_ge_half`,
   and
   `SquareFacts.ElementaryObstructions.sameSideBelow_triangleArea_ge_half`:
-  checks the same-supporting-side estimate around the quoted center-area input in
+  checks the same-supporting-side estimate around the center-area input in
   coordinates: if two centers both lie beyond the same supporting side, their
   mutual distance is at least `1`, and the two endpoint angles are non-obtuse,
   then the center-triangle area is at least `1 / 2`.
@@ -1366,13 +1370,12 @@ used for the even wide-strip lower thresholds.
 3. Consider adding a short public API section or examples showing how to apply
    `CenterBound.card_le_of_rotated_unit_square_centers`.
 4. Continue formalizing named results in the TeX chapters.  For
-   `doc/chapters/nmax_two_obstructions.tex`, the next natural dependency is a
-   proof or cited theorem replacement for the quoted center-area Lemma
-   `lem:center-area`; the first three-center obstruction and the area-diameter
-   and diagonal-sensitive obstructions, plus the upper-bound half of the
-   wide-strip sheared threshold, are already checked conditionally on that
-   input.  The `r = 1` construction half of the wide-strip threshold is also
-   checked.  The central and both off-central vertical chord line sections are
+   `doc/chapters/nmax_two_obstructions.tex`, the first three-center obstruction
+   and the area-diameter and diagonal-sensitive obstructions, plus the
+   upper-bound half of the wide-strip sheared threshold, are already checked
+   around the center-area input.  The `r = 1` construction half of the
+   wide-strip threshold is also checked.  The central and both off-central
+   vertical chord line sections are
    now checked, and the normalized vertical open-square forms of
    Lemmas `lem:short-offset-square-chord` and `lem:offset-square-chord` are
    packaged, including the strict middle-foot open-square fact and transport

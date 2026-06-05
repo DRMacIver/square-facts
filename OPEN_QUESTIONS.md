@@ -7,11 +7,10 @@ certified computation, and the persistent `N_max`/`S_max` atlases.
 
 ## Scope Notes
 
-The center-area obstruction is a critical dependency, but its proof is being
-developed in a separate project.  When that proof is ready, importing it and
-integrating the downstream consequences will be a major project phase.  Until
-then, the open questions below treat the center-area input as external rather
-than as active work in this repository.
+The center-area obstruction has been imported from the completed
+`CenterAreaLemma` Lean project and is no longer listed as an open question.
+Remaining questions should treat it as an available geometric theorem, while
+still keeping any downstream atlas updates behind explicit opt-in source steps.
 
 Asymptotic wasted-space questions for very large square-in-square packings are
 out of scope here.  Classical `s(n)` results remain useful as small-regime

@@ -1,0 +1,256 @@
+\chapter{The Center-Area Lemma}
+\label{ch:center-area-lemma}
+
+This chapter records the proof of the geometric input used by the first
+three-center obstructions.  The statement concerns actual unit squares, not
+only their centers: the squares may be rotated independently, their interiors
+are pairwise disjoint, and the triangle of centers is assumed non-obtuse.
+
+\begin{lemma}[Center-area lemma]\label{lem:center-area}
+Let \(S_A,S_B,S_C\) be three pairwise interior-disjoint unit squares with
+centers \(A,B,C\).  If \(\triangle ABC\) is non-obtuse, then
+\[
+  [ABC]\geq \frac12 .
+\]
+\end{lemma}
+
+The Lean proof is the library \texttt{CenterAreaLemma}, imported into this
+repository.
+Its final theorem is
+\[
+  \texttt{CenterAreaLemma.center\_area\_lemma}.
+\]
+The public proof entry point first proves the normalized theorem
+\[
+  \texttt{center\_area\_lemma\_axis\_aligned\_A\_normalized\_from\_exposition}
+\]
+and then removes the normalization by an affine isometry.  The main proof
+below follows that formal structure rather than the shorter informal proof,
+because the formalization exposed several case splits that are easy to hide in
+prose.
+
+\section{Normalization and the Relaxed Problem}
+
+Apply a rigid motion so that \(A=0\) and \(S_A\) is the axis-aligned unit
+square
+\[
+  [-1/2,1/2]^2.
+\]
+The Lean proof represents a unit square as a closed carrier set together with
+its center and two orthonormal side normals.  Interior-disjointness is stated
+for the interiors of those closed carriers.
+
+The fixed square gives a center-exclusion region
+\[
+  E=[-1/2,1/2]^2+B(0,1/2),
+\]
+the rounded square obtained by adding a radius \(1/2\) disk to the fixed
+square.  Every unit square contains the open disk of radius \(1/2\) around its
+center, so a square disjoint from \(S_A\) has its center outside
+\(\operatorname{int}E\).  The same disk argument gives the basic center
+separation
+\[
+  |B-C|\geq1.
+\]
+These facts are formalized in \texttt{CenterAreaLemma.Geometry}, in particular
+through the center-exclusion and center-distance lemmas used by the localizer.
+
+Now forget the orientations of \(S_B\) and \(S_C\).  The relaxed hypotheses are
+\[
+  B,C\notin\operatorname{int}E,\qquad |B-C|\geq1,\qquad
+  \triangle 0BC\ \text{non-obtuse},\qquad [0BC]<1/2.
+\]
+The relaxed problem is not empty, but it localizes every strict counterexample.
+The boundary of \(E\) has eight features: four straight sides and four rounded
+corner arcs.  A ray from the origin first meets one of these features.  The
+same-side, same-corner, adjacent-corners-on-one-side, and opposite-feature
+cases all force area at least \(1/2\).  What remains is a single
+side--corner--side block around one corner.
+
+Lean theorem
+\[
+  \texttt{relaxed\_strict\_bad\_pair\_localizes\_to\_ray\_corner\_block}
+\]
+proves this ray-feature localization.  It is still weaker than the final local
+coordinate block: a center on a side ray can lie on the wrong half of that side.
+The actual-square orientations are needed to remove those wrong-half cases.
+The theorem
+\[
+  \texttt{actual\_strict\_bad\_pair\_localizes\_to\_corner\_block}
+\]
+is the formal bridge from the relaxed ray block to the coordinate-local block.
+
+\section{The Local Corner Theorem}
+
+After rotations, reflections, and possibly swapping \(B\) and \(C\), the
+remaining strict bad configuration lies near the northeast corner of the fixed
+square, with positive determinant:
+\[
+  \det(B,C)>0,\qquad [0BC]<1/2.
+\]
+The local theorem says that this cannot happen.  In Lean this is
+\[
+  \texttt{local\_ne\_block\_no\_strict\_counterexample},
+\]
+with symmetry wrappers in \texttt{CenterAreaLemma.Traps.LocalSymmetry}.
+
+The proof is organized around the midpoint
+\[
+  M=\frac{B+C}{2}.
+\]
+For two disjoint unit squares, a separating-axis argument shows that one of
+the squares must exclude \(M\) through the side facing the other center.  This
+is the formal theorem
+\[
+  \texttt{midpoint\_obstruction}.
+\]
+The local proof then shows that, in every strict corner-block case, this
+required midpoint exclusion is impossible or already forces the area to be at
+least \(1/2\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.7cm] (start)
+    at (0,0) {localized\\corner block};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.2cm] (side)
+    at (-3.6,-1.6) {two adjacent\\side-strip centers};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.2cm] (mixed)
+    at (3.6,-1.6) {one side strip\\one corner cap};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm] (mid)
+    at (-3.6,-3.2) {\(M\) lies inside\\both moving squares};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.4cm] (contact)
+    at (3.6,-3.2) {midpoint exclusion\\plus contact split};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.0cm] (done)
+    at (0,-4.9) {no strict\\counterexample};
+  \draw[->] (start) -- (side);
+  \draw[->] (start) -- (mixed);
+  \draw[->] (side) -- (mid);
+  \draw[->] (mid) -- (done);
+  \draw[->] (mixed) -- (contact);
+  \draw[->] (contact) -- (done);
+\end{tikzpicture}
+\caption{The local proof after relaxed localization.  The adjacent side-strip
+case contradicts the midpoint obstruction directly; the mixed side/corner case
+uses the midpoint obstruction to force a contact pattern whose scalar
+certificates give area at least \(1/2\).}
+\label{fig:center-area-local-flow}
+\end{figure}
+
+\section{Adjacent Side Strips}
+
+First suppose both moving centers lie in the two side strips adjacent to the
+chosen corner.  Write
+\[
+  B=(1/2+p,1/2-r),\qquad C=(1/2-s,1/2+q),
+\]
+with \(p,q\geq1/2\) and \(0\leq r,s\leq1/2\).  Put
+\[
+  \Delta_x=p+s,\qquad \Delta_y=q+r,\qquad
+  D=\det(B,C).
+\]
+Strictness gives \(0<D<1\).  The determinant identities
+\[
+  D=(1/2-r)\Delta_x+(1/2+p)\Delta_y
+   =(1/2+q)\Delta_x+(1/2-s)\Delta_y
+\]
+imply \(\Delta_x<1\) and \(\Delta_y<1\).
+
+The formal proof then analyzes an arbitrary orientation of the right-side
+square.  If its side normals are ordered as
+\[
+  u=(c,a),\qquad w=(-a,c),\qquad 0\leq a\leq c,\qquad a^2+c^2=1,
+\]
+then avoiding the fixed square occurs through either vertical clearance or an
+oblique side.  The scalar theorem
+\[
+  \texttt{adjacent\_straight\_side\_midpoint\_inside\_B\_algebra}
+\]
+packages the required algebra: under the strict bad inequalities, every such
+orientation contains \(M\) in the interior of the right-side square.  The
+reflected statement gives the same conclusion for the top-side square.  Thus
+\(M\) lies in both moving square interiors, contradicting
+\texttt{midpoint\_obstruction}.
+
+\section{Mixed Side and Corner}
+
+The remaining local case has one center in a side strip and the other in the
+corner cap.  The informal proof can make this look like a single trap, but the
+Lean proof splits it much more finely.  The reason is that the midpoint
+obstruction tells us only that one of the two squares excludes \(M\); the proof
+must show that each possible excluding square and each possible clearance
+pattern is incompatible with strict area.
+
+The corner square is handled first.  Its support estimates show that, if it is
+the square excluding \(M\), then either the center has already gone far enough
+around the corner to force \(2[0BC]\geq1\), or the assumed clearance from
+\(S_A\) is impossible.  In Lean these estimates are distributed across the
+mixed corner and support files
+\[
+\begin{array}{l}
+\texttt{CenterAreaLemma/Algebra/Mixed/},\\
+\texttt{CenterAreaLemma/Traps/MixedSideCornerSupport.lean}.
+\end{array}
+\]
+
+Once the corner square cannot be the midpoint witness, the side square must be.
+The side-square analysis then divides into ordered-normal, steep-normal,
+oblique-contact, vertical-contact, small-vertical, large-vertical, and
+wrong-half subcases.  The proof files make these branches explicit:
+\[
+\begin{array}{ll}
+\texttt{LocalWrongHalf} & \text{wrong-half side/corner reductions},\\
+\texttt{LocalSteep},\ \texttt{LocalOblique},\ \texttt{LocalVertical}
+  & \text{contact-orientation branches},\\
+\texttt{LocalLargeVertical*}
+  & \text{large vertical displacement branches},\\
+\texttt{MixedSideCorner},\ \texttt{MixedContact}
+  & \text{final mixed side/corner assembly}.
+\end{array}
+\]
+Many of the terminal leaves are polynomial or rational inequalities.  The Lean
+files keep them as named scalar certificates rather than as prose calculations;
+for example, the two certificate files
+\[
+\begin{array}{l}
+\texttt{LargeVerticalNWSESecondMarginCert},\\
+\texttt{WrongHalfVerticalPositiveWidth}
+\end{array}
+\]
+contain expanded nonnegativity certificates that are not apparent in the
+shorter exposition.
+
+The assembled theorem is
+\[
+  \texttt{mixed\_side\_corner\_trap},
+\]
+together with reflected and opposite-orientation variants.  These discharge
+the mixed side/corner branch and complete the local theorem.
+
+\section{Completion}
+
+The final formal proof has the following shape.
+\[
+\begin{array}{rcl}
+\text{strict counterexample}
+&\Longrightarrow&
+\text{relaxed ray-local corner block}\\
+&\Longrightarrow&
+\text{actual coordinate-local corner block}\\
+&\Longrightarrow&
+\text{contradiction by the local corner theorem.}
+\end{array}
+\]
+This is exactly the proof of
+\texttt{center\_area\_lemma\_axis\_aligned\_A\_normalized\_from\_exposition}
+in \texttt{CenterAreaLemma.Basic}.
+
+The theorem
+\texttt{center\_area\_lemma\_from\_axis\_aligned\_normalized} removes the normalization.
+It takes the side-normal witnesses for \(S_A\), applies the affine isometry
+\texttt{squareNormalizer}, transports interior-disjointness by
+\texttt{affine\_image\_pairwiseInteriorDisjoint}, transports non-obtuseness by
+distance invariance, and preserves area by
+\texttt{triangleArea\_affine\_isometry}.  The public theorem
+\texttt{center\_area\_lemma} is the resulting coordinate-free statement, which
+is Lemma~\ref{lem:center-area}.

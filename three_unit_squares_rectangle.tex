@@ -24,8 +24,9 @@
 This file records the short reduction from the centre-area lemma to the claim
 that three pairwise disjoint unit squares, allowed arbitrary rotations, cannot
 have their centres contained in a rectangle of side lengths $1$ and $s<1$.
-The centre-area lemma is quoted here; an actual proof of that lemma is pending
-and will be imported separately when available.
+The centre-area lemma is proved in the main book chapter
+\emph{The Center-Area Lemma}; this standalone note records only the short
+rectangle reduction.
 \end{abstract}
 
 \section{Conventions and statement of the problem}
@@ -58,9 +59,9 @@ metric estimates.  Section~\ref{sec:centre-area} states the quoted centre-area
 input.  Section~\ref{sec:rectangle} applies it to the rectangle problem.
 
 \begin{remark}[Formalisation status]
-Lean keeps the downstream rectangle reduction conditional on
-Lemma~\ref{lem:centre-area}.  A complete proof of that geometric input is
-pending and will be imported separately when available.
+The geometric input is now supplied by the imported \texttt{CenterAreaLemma} Lean
+library.  This standalone note keeps Lemma~\ref{lem:centre-area} as a local
+statement so the rectangle reduction can be read independently.
 \end{remark}
 
 \section{Elementary metric estimates}\label{sec:metric}
@@ -126,8 +127,8 @@ $A,B,C$.  If $\triangle ABC$ is non-obtuse, then
 \end{lemma}
 
 \begin{remark}
-The actual proof of Lemma~\ref{lem:centre-area} is pending and will be imported
-separately when available.
+The main book chapter \emph{The Center-Area Lemma} gives the proof roadmap and
+records the corresponding Lean theorem names.
 \end{remark}
 
 \section{Application to the rectangle}\label{sec:rectangle}
