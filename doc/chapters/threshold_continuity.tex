@@ -746,6 +746,45 @@ If the displayed inequality failed, there would be some \(x\in E\) with
 Proposition~\ref{prop:symmetric-shelf-at-jump}.
 \end{proof}
 
+\begin{corollary}[Left-approaching constructions forbid jumps]
+\label{cor:left-approaching-constructions-no-jump}
+Fix \(k\), let \(a>0\), and put \(b=\mathcal T_k(a)\).  Suppose there are
+widths \(x_n<a\) and heights \(y_n\) such that
+\[
+  x_n\to a,\qquad y_n\to b,\qquad \Nmax(x_n,y_n)\geq k .
+\]
+Then \(\mathcal T_k\) is continuous at \(a\).
+
+More generally, let \(E\) be a set of widths with \(a\) as a left accumulation
+point, and let \(F\colon E\to[0,\infty)\) satisfy
+\[
+  \Nmax(x,F(x))\geq k\qquad(x\in E,\ x<a).
+\]
+If
+\[
+  \liminf_{\substack{x\uparrow a\\x\in E}}F(x)\leq\mathcal T_k(a),
+\]
+then \(\mathcal T_k\) is continuous at \(a\).
+\end{corollary}
+
+\begin{proof}
+The sequence statement follows from the general statement by passing to a
+subsequence with distinct widths converging to \(a\), and defining
+\(F(x_{n_j})=y_{n_j}\).  We prove the general statement.
+If \(\mathcal T_k\) had a left jump at \(a\), and
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x),
+\]
+then \(c>\mathcal T_k(a)\).  But
+Proposition~\ref{prop:lower-envelope-jump-obstruction} would give
+\[
+  c\leq\liminf_{\substack{x\uparrow a\\x\in E}}F(x)\leq\mathcal T_k(a),
+\]
+a contradiction.  Thus there is no left jump at \(a\).  Together with the
+right continuity from Proposition~\ref{prop:threshold-right-continuity}, this
+is continuity at \(a\).
+\end{proof}
+
 \begin{corollary}[Jump shelves avoid exact-strip ranges]
 \label{cor:no-jump-with-exact-strip-threshold-height}
 Let \(k\geq2\), let
@@ -2782,7 +2821,11 @@ Corollary~\ref{cor:no-jump-with-exact-strip-threshold-height}, a jump shelf
 also cannot cross those exact-strip ranges: necessarily
 \(\mathcal T_k(a)\geq(\sqrt2-1)/2\), and either the left limit is at most
 \(1/\sqrt2\) or the threshold height is at least \(1\).  The same shelf
-argument, combined with the elementary diagonal-chain construction, shows in
+argument gives the constructive equality test in
+Corollary~\ref{cor:left-approaching-constructions-no-jump}: if a known family
+of \(k\)-packings approaches \((a,\mathcal T_k(a))\) from widths below \(a\),
+then there is no jump at \(a\).  Combined with the elementary diagonal-chain
+construction, the shelf argument shows in
 Corollary~\ref{cor:jump-shelf-diagonal-envelope} that a jump must lie strictly
 below the diagonal-chain threshold envelope.  Nor can a jump come merely from
 a finite tilted grid pattern, by

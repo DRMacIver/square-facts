@@ -78,7 +78,9 @@ The whole shelf must stay under the diagonal-chain envelope
 envelope coming from the alternating-chain, odd two-column, tiled corner-center,
 and rectangular sheared-grid families; more generally, any continuous
 lower-bound envelope for `k` centers immediately gives such a shelf
-obstruction.  Stacked boundary rows and separated sums give
+obstruction.  In the limiting equality case this becomes a direct no-jump
+criterion: any construction family that approaches `(a, T_k(a))` from the left
+proves left-continuity at `a`.  Stacked boundary rows and separated sums give
 recursive versions of this obstruction, turning lower-count threshold
 information into necessary conditions for a higher-count shelf.  That spanning
 component must fail the
