@@ -589,13 +589,90 @@ exclusion, now with \(y+\varepsilon<c\).  Therefore neither weak separation can
 hold.
 \end{proof}
 
+\begin{proposition}[Infinitesimal fixed-orientation squeezing]
+\label{prop:infinitesimal-fixed-orientation-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+\(a>0\).  Keep the square orientations fixed.  For a square \(Q_i\) with side
+axes \(u_i,v_i\), write
+\[
+  h_i(n)=\frac12\bigl(|u_i\cdot n|+|v_i\cdot n|\bigr)
+\]
+for its support radius in the unit direction \(n\).
+
+Let
+\[
+  x_-=\min_i x_i,\qquad x_+=\max_i x_i,
+\]
+and put
+\[
+  L=\{i:x_i=x_-\},\qquad R=\{i:x_i=x_+\}.
+\]
+If \(x_+-x_-<a\), then the packing is left-squeezable.  Otherwise suppose
+that \(x_+-x_-=a\), and that there are velocity vectors
+\[
+  V_i=(\dot x_i,\dot y_i)
+\]
+such that
+\[
+  \max_{j\in R}\dot x_j<\min_{i\in L}\dot x_i.
+\]
+Assume also that, for every pair \(i\ne j\), one can choose a side axis \(n\)
+of \(Q_i\) or \(Q_j\), oriented so that
+\[
+  (P_j-P_i)\cdot n\geq0,
+\]
+with the following property.  Either the pair has positive margin on this
+axis,
+\[
+  (P_j-P_i)\cdot n>h_i(n)+h_j(n),
+\]
+or it is exactly tight on this axis and
+\[
+  (V_j-V_i)\cdot n\geq0 .
+\]
+Then the packing is left-squeezable.
+\end{proposition}
+
+\begin{proof}
+If the horizontal span of the centers is already \(<a\), the conclusion follows
+as in Proposition~\ref{prop:rotation-squeezing}.  Thus assume \(x_+-x_-=a\).
+
+For small \(t>0\), move the centers linearly to
+\[
+  P_i(t)=P_i+tV_i,
+\]
+and keep all square orientations fixed.  The transformed horizontal span is
+less than \(a\) for all sufficiently small \(t>0\): the rightmost transformed
+centers come from \(R\), the leftmost transformed centers come from \(L\), and
+the displayed strict inequality is exactly the right derivative of the span at
+\(t=0\).  The vertical span changes continuously, so it is \(<b+\varepsilon\)
+for all sufficiently small \(t\).
+
+It remains to preserve disjointness.  Fix a pair \(i,j\), and use the axis
+\(n\) chosen in the hypothesis.  The support radii in direction \(n\) are
+unchanged.  The margin on this axis becomes
+\[
+  (P_j-P_i)\cdot n-h_i(n)-h_j(n)
+  +t(V_j-V_i)\cdot n .
+\]
+If the original margin was positive, it remains positive for all sufficiently
+small \(t\).  If the original margin was zero, the displayed first-order
+condition makes the margin nonnegative for every \(t\geq0\).  Since there are
+only finitely many pairs, one small \(t\) works for every pair.
+
+Each pair of moved squares is therefore separated by one of its side-axis
+separating lines, so the moved family is again an interior-disjoint packing.
+This gives a packing in \(R_{a-\delta,b+\varepsilon}\) for some
+\(\delta>0\).
+\end{proof}
+
 \begin{corollary}[Jump-wall packings are contact braced]
 \label{cor:jump-wall-contact-braced}
 In the situation of Proposition~\ref{prop:jump-wall-obstruction}, for every
 \(y\in[b,c)\), every \(k\)-packing in \(R_{a,y}\) has at least one contacting
 pair of squares, meaning a pair whose boundaries meet.  Moreover, no such
-packing satisfies the fixed-orientation affine squeezing criterion of
-Proposition~\ref{prop:fixed-orientation-affine-squeezing}.
+packing satisfies the infinitesimal fixed-orientation squeezing criterion of
+Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing}.
 \end{corollary}
 
 \begin{proof}
@@ -611,10 +688,10 @@ contradicting the left-limit exclusion used in
 Proposition~\ref{prop:jump-wall-obstruction}.
 
 The second assertion is immediate from
-Proposition~\ref{prop:fixed-orientation-affine-squeezing}: if one packing on
-the jump wall satisfied that criterion, it would be left-squeezable and would
-again give packings of height \(<c\) in rectangles with width just below
-\(a\).
+Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing}: if one
+packing on the jump wall satisfied that criterion, it would be left-squeezable
+and would again give packings of height \(<c\) in rectangles with width just
+below \(a\).
 \end{proof}
 
 \begin{proposition}[Fixed-orientation affine squeezing]
@@ -661,39 +738,13 @@ Then the packing is left-squeezable.
 \end{proposition}
 
 \begin{proof}
-If the horizontal span of the centers is already \(<a\), the conclusion follows
-as in Proposition~\ref{prop:rotation-squeezing}.  Thus assume \(x_+-x_-=a\).
-
-For small \(t>0\), transform the centers by
+Apply Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing} with
+the velocity field
 \[
-  (x,y)\mapsto (x+t(-x+\beta y),(1+\alpha t)y),
+  V_i=(-x_i+\beta y_i,\alpha y_i).
 \]
-and keep all square orientations fixed.  The transformed horizontal span is
-less than \(a\) for all sufficiently small \(t>0\): the rightmost transformed
-centers come from \(R\), the leftmost transformed centers come from \(L\), and
-the displayed strict inequality is exactly the right derivative of the span at
-\(t=0\).  After translating vertically, the transformed vertical span is at
-most \((1+\alpha t)b\), which is \(<b+\varepsilon\) for all sufficiently small
-\(t\).
-
-It remains to preserve disjointness.  Fix a pair \(i,j\), and use the axis
-\(n\) chosen in the hypothesis.  The sum \(h_i(n)+h_j(n)\) is unchanged,
-because the square orientations are unchanged.  The margin on this axis becomes
-\[
-  (P_j-P_i)\cdot n-h_i(n)-h_j(n)
-  +t\Bigl(\bigl(-(x_j-x_i)+\beta(y_j-y_i)\bigr)n_x
-  +\alpha (y_j-y_i)n_y\Bigr).
-\]
-If the original margin was positive, it remains positive for all sufficiently
-small \(t\).  If the original margin was zero, the displayed first-order
-condition makes the margin nondecreasing at \(t=0\), hence nonnegative for all
-sufficiently small \(t\).  Since there are only finitely many pairs, one small
-\(t\) works for every pair.
-
-Each pair of transformed squares is therefore separated by one of its
-side-axis separating lines, so the transformed family is again an
-interior-disjoint packing.  This gives a packing in
-\(R_{a-\delta,b+\varepsilon}\) for some \(\delta>0\).
+The exposed-span inequality and the pairwise inequalities in the present
+statement are exactly the hypotheses of that proposition for these velocities.
 \end{proof}
 
 \begin{corollary}[Contacts that rise under vertical stretch]
@@ -1023,5 +1074,6 @@ packing along the whole jump wall of
 Proposition~\ref{prop:jump-wall-obstruction} would have to be horizontally
 braced in a strict sense: the exposed vertical ranges on the left and right
 must overlap with positive length, the packing must contain actual square
-contacts, and the fixed-orientation affine squeezing test must fail.  No such
-example is presently isolated in the results proved in this book.
+contacts, and even the infinitesimal fixed-orientation squeezing test must
+fail.  No such example is presently isolated in the results proved in this
+book.
