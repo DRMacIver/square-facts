@@ -97,7 +97,8 @@ diagnostic script `scripts/threshold_squeeze_lp.py` implements the finite LP
 check for the linear rotating test on saved witness files; with
 `--show-potential-cycle` it also reports the horizontal-lock potential-cycle
 filter, and with `--show-vertical-stretch` it reports the fixed-orientation
-vertical-stretch filter.
+vertical-stretch filter.  With `--show-affine` it reports the two-parameter
+fixed-orientation affine-squeeze filter.
 
 Concrete subquestions:
 
@@ -138,14 +139,16 @@ jump-wall-shaped candidates, all `rotating-all-active-squeezable` and all
 `--trials 500 --k-min 5 --k-max 9 --seed 20260611 --double-contact-probability 0.55`
 found 862 candidates with the same two statuses.
 A saved-witness run
-`scripts/threshold_squeeze_lp.py witnesses/candidates --summary-only --show-potential-cycle --show-vertical-stretch --contact-tolerance 1e-4 --slack-tolerance 1e-6 --max-axis-choices 1000000`
+`scripts/threshold_squeeze_lp.py witnesses/candidates --summary-only --show-potential-cycle --show-vertical-stretch --show-affine --contact-tolerance 1e-4 --slack-tolerance 1e-6 --max-axis-choices 1000000`
 found no LP obstruction: 64 witnesses had width slack, 9 had no near contacts,
 and 7 were `rotating-all-active-squeezable`.  The potential-cycle summary was
 37 `squeezable`, 39 `no-near-contacts`, and 4
 `too-many-potential-axis-choices`.  The vertical-stretch summary was 64
 `slack-width`, 9 `no-near-contacts`, 6 `vertical-stretch-squeezable`, and 1
 `non-rising-contact`; that survivor was still
-`rotating-all-active-squeezable`.
+`rotating-all-active-squeezable`.  The affine summary was 64 `slack-width`,
+9 `no-near-contacts`, 6 `affine-vertical-stretch-squeezable`, and 1
+`too-many-affine-axis-choices`.
 
 ## Fractional Center-Packing Deficit
 

@@ -1430,11 +1430,14 @@ the horizontal-lock potential-cycle diagnostic from
 Proposition~\ref{prop:horizontal-lock-potential-squeezing}.  With
 \texttt{--show-vertical-stretch}, it reports the fixed-orientation
 vertical-stretch test from
-Corollary~\ref{cor:positive-vertical-contact-squeezing}.  Its output is
-computational evidence about particular packings, not a substitute for the
-local squeezing hypothesis in Proposition~\ref{prop:squeezing-criterion}.
-When a fixed-axis obstruction is found, the script can also print numerical
-Farkas multipliers for the corresponding stress certificate.
+Corollary~\ref{cor:positive-vertical-contact-squeezing}; with
+\texttt{--show-affine}, it reports the two-parameter fixed-orientation affine
+test from Proposition~\ref{prop:fixed-orientation-affine-squeezing}.  Its
+output is computational evidence about particular packings, not a substitute
+for the local squeezing hypothesis in
+Proposition~\ref{prop:squeezing-criterion}.  When a fixed-axis obstruction is
+found, the script can also print numerical Farkas multipliers for the
+corresponding stress certificate.
 \end{remark}
 
 \begin{remark}[First-order stress is not a jump]
@@ -2629,4 +2632,7 @@ remaining \(4\) exceeded the active-axis enumeration cap rather than producing
 an obstruction.  With \texttt{--show-vertical-stretch}, the same run found
 \(64\) witnesses with width slack, \(9\) with no near contacts, \(6\)
 vertical-stretch squeezable witnesses, and \(1\) witness with a non-rising
-contact; that remaining witness was still all-active rotating-squeezable.
+contact.  With \texttt{--show-affine}, the same \(6\) were also classified as
+affine-vertical-stretch squeezable, and the remaining non-rising-contact
+witness exceeded the affine active-axis enumeration cap.  It was still
+all-active rotating-squeezable.

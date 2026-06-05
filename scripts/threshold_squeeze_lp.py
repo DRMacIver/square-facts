@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Linear-programming check for the rotating threshold-squeeze test.
+"""Linear-programming checks for threshold-squeeze tests.
 
 This is a diagnostic tool for Chapter ``threshold_continuity``.  It checks the
 finite LP obstruction from Proposition ``rotating-squeeze-linear-program`` for
-one saved ``N_max`` witness, or for a directory of witnesses.  It does not
-import bounds, update atlas CSV files, or participate in atlas closure.
+one saved ``N_max`` witness, or for a directory of witnesses.  It can also
+report the fixed-orientation affine and vertical-stretch squeeze tests, and the
+horizontal-lock potential-cycle diagnostic.  It does not import bounds, update
+atlas CSV files, or participate in atlas closure.
 """
 
 from __future__ import annotations
@@ -112,6 +114,13 @@ class VerticalStretchResult:
     status: str
     contacts: int
     failing_contacts: int
+
+
+@dataclass(frozen=True)
+class AffineResult:
+    status: str
+    contacts: int
+    choices_checked: int
 
 
 @dataclass(frozen=True)
@@ -412,6 +421,98 @@ def vertical_stretch_result(
     else:
         status = "non-rising-contact"
     return VerticalStretchResult(status, len(contact_lists), failing_contacts)
+
+
+def affine_choice_feasible(
+    packing: Packing,
+    choices: Sequence[AxisChoice],
+    exposure_tolerance: float,
+) -> bool:
+    # Variables are alpha, beta, gamma.  Here gamma is the exposed-span
+    # contraction margin, so a positive optimum gives the strict exposed
+    # inequality in the affine-squeezing proposition.
+    rows: list[list[float]] = []
+    bounds: list[float] = []
+
+    for left in packing.exposed_left:
+        left_square = packing.squares[left]
+        for right in packing.exposed_right:
+            if left == right:
+                continue
+            right_square = packing.squares[right]
+            rows.append([0.0, right_square.y - left_square.y, 1.0])
+            bounds.append(right_square.x - left_square.x)
+
+    for choice in choices:
+        i, j = choice.pair
+        delta = packing.squares[j].point - packing.squares[i].point
+        dx = float(delta[0])
+        dy = float(delta[1])
+        nx = float(choice.direction[0])
+        ny = float(choice.direction[1])
+        rows.append([-dy * ny, -dy * nx, 0.0])
+        bounds.append(-dx * nx)
+
+    result = linprog(
+        np.array([0.0, 0.0, -1.0]),
+        A_ub=np.array(rows) if rows else None,
+        b_ub=np.array(bounds) if bounds else None,
+        bounds=[(0.0, None), (None, None), (0.0, None)],
+        method="highs",
+    )
+    if result.status == 3:
+        return True
+    if not result.success:
+        return False
+    return bool(result.x[2] > exposure_tolerance)
+
+
+def affine_squeeze_result(
+    packing: Packing,
+    contact_tolerance: float,
+    slack_tolerance: float,
+    max_axis_choices: int,
+    axis_tolerance: float = 1e-9,
+    exposure_tolerance: float = 1e-9,
+    try_all_active: bool = True,
+) -> AffineResult:
+    if packing.horizontal_span < packing.width - slack_tolerance:
+        return AffineResult("slack-width", 0, 0)
+
+    contact_lists = contact_choice_lists(packing, contact_tolerance)
+    if not contact_lists:
+        return AffineResult("no-near-contacts", 0, 0)
+
+    vertical_stretch_contacts = 0
+    for choices in contact_lists:
+        i, j = choices[0].pair
+        dy = packing.squares[j].y - packing.squares[i].y
+        if any(
+            dy * float(choice.direction[1]) > axis_tolerance for choice in choices
+        ):
+            vertical_stretch_contacts += 1
+    if vertical_stretch_contacts == len(contact_lists):
+        return AffineResult(
+            "affine-vertical-stretch-squeezable", len(contact_lists), 0
+        )
+
+    if try_all_active:
+        all_choices = [choice for choices in contact_lists for choice in choices]
+        if affine_choice_feasible(packing, all_choices, exposure_tolerance):
+            return AffineResult(
+                "affine-all-active-squeezable", len(contact_lists), 0
+            )
+
+    choice_count = math.prod(len(choices) for choices in contact_lists)
+    if choice_count > max_axis_choices:
+        return AffineResult("too-many-affine-axis-choices", len(contact_lists), 0)
+
+    checked = 0
+    for choices in itertools.product(*contact_lists):
+        checked += 1
+        if affine_choice_feasible(packing, choices, exposure_tolerance):
+            return AffineResult("affine-squeezable", len(contact_lists), checked)
+    return AffineResult("affine-obstruction", len(contact_lists), checked)
 
 
 def vx(index: int) -> int:
@@ -715,6 +816,11 @@ def parse_args() -> argparse.Namespace:
         help="Also print the fixed-orientation vertical-stretch diagnostic status.",
     )
     parser.add_argument(
+        "--show-affine",
+        action="store_true",
+        help="Also print the fixed-orientation affine-squeeze diagnostic status.",
+    )
+    parser.add_argument(
         "--certificate-limit",
         type=int,
         default=1,
@@ -734,6 +840,7 @@ def main() -> None:
     results: list[SqueezeResult] = []
     potential_results: list[PotentialCycleResult] = []
     vertical_results: list[VerticalStretchResult] = []
+    affine_results: list[AffineResult] = []
     for path in input_paths(args.paths):
         packing = load_packing(path)
         result = analyze_packing(
@@ -760,6 +867,16 @@ def main() -> None:
                 slack_tolerance=args.slack_tolerance,
             )
             vertical_results.append(vertical)
+        affine = None
+        if args.show_affine:
+            affine = affine_squeeze_result(
+                packing,
+                contact_tolerance=args.contact_tolerance,
+                slack_tolerance=args.slack_tolerance,
+                max_axis_choices=args.max_axis_choices,
+                try_all_active=not args.no_all_active,
+            )
+            affine_results.append(affine)
         if not args.summary_only:
             potential_suffix = ""
             if potential is not None:
@@ -773,10 +890,16 @@ def main() -> None:
                     f" vertical_stretch={vertical.status}"
                     f" vertical_failing_contacts={vertical.failing_contacts}"
                 )
+            affine_suffix = ""
+            if affine is not None:
+                affine_suffix = (
+                    f" affine={affine.status}"
+                    f" affine_choices_checked={affine.choices_checked}"
+                )
             print(
                 f"{path}: {result.status} "
                 f"contacts={result.contacts} choices_checked={result.choices_checked}"
-                f"{potential_suffix}{vertical_suffix}"
+                f"{potential_suffix}{vertical_suffix}{affine_suffix}"
             )
         if args.show_certificates and result.status == "lp-obstruction":
             reports = obstruction_certificate_reports(
@@ -810,6 +933,11 @@ def main() -> None:
         vertical_counts = Counter(result.status for result in vertical_results)
         print("vertical-stretch summary:")
         for status, count in sorted(vertical_counts.items()):
+            print(f"  {status}: {count}")
+    if affine_results:
+        affine_counts = Counter(result.status for result in affine_results)
+        print("affine summary:")
+        for status, count in sorted(affine_counts.items()):
             print(f"  {status}: {count}")
 
 
