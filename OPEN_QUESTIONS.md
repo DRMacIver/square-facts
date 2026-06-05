@@ -60,7 +60,11 @@ continuity for `k <= 4`, two all-`k` exact strip ranges, and several local
 squeezing criteria.  A counterexample is now forced into a narrow shape: it
 must have a genuine left jump, every packing along the jump wall must have full
 horizontal span with overlapping exposed vertical ranges, and each such packing
-must contain a contact-graph component meeting both exposed sides.  Symmetry
+must contain a contact-graph component meeting both exposed sides.  On compact
+subintervals of the jump wall, semialgebraic selection reduces the wall to
+finitely many labelled real-analytic packing branches after refining by the
+finite exposed-set and side-axis margin patterns used by the local squeezing
+tests.  Symmetry
 also forces a jump at `a` with `b = T_k(a)` and left limit `c > b` to create a
 flat shelf `T_k(y) = a` for every `b <= y < c`, while the open lower-left box
 `x < a, y < c` remains `k`-free.  That shelf cannot straddle the diagonal:
@@ -116,6 +120,9 @@ Concrete subquestions:
 - Can targeted searches for left-to-right contact components find a realizable
   packing that fails the LP obstruction and is not explained by a known
   higher-order squeeze?
+- Can the real-analytic branch reduction be combined with contact-type
+  stratification to prove that every jump-wall branch has a finite-order
+  left squeeze?
 
 Useful next artifacts would be a geometric interpretation of the Farkas stress
 certificates produced by `scripts/threshold_squeeze_lp.py`, a library of

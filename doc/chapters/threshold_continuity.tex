@@ -589,6 +589,62 @@ exclusion, now with \(y+\varepsilon<c\).  Therefore neither weak separation can
 hold.
 \end{proof}
 
+\begin{proposition}[Semialgebraic jump-wall branches]
+\label{prop:semialgebraic-jump-wall-branches}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, let
+\(J\subset(b,c)\) be a compact interval with nonempty interior.  Then \(J\)
+has a finite partition into points and open intervals such that, on each open
+interval \(I\) in the partition, there is a labelled real-analytic family of
+\(k\)-packings
+\[
+  P_i(t)=(x_i(t),y_i(t)),\qquad Q_i(t)\qquad(1\leq i\leq k,\ t\in I),
+\]
+with centers in \(R_{a,t}\), normalized by
+\[
+  \min_i x_i(t)=0,\qquad \max_i x_i(t)=a,\qquad \min_i y_i(t)=0.
+\]
+After refining the partition, the label sets of left-exposed and right-exposed
+squares are constant on each open interval, and the sign pattern of every
+side-axis margin used in the finite local squeezing tests is constant there.
+\end{proposition}
+
+\begin{proof}
+Use labelled centers \(P_i=(x_i,y_i)\) and orientation variables
+\((c_i,s_i)\), as in
+Proposition~\ref{prop:threshold-semialgebraic-finiteness}.  Let \(X\) be the
+set of all tuples \((t,P_i,c_i,s_i)\) with \(t\in J\) such that the oriented
+unit squares are interior-disjoint, their centers lie in \(R_{a,t}\), and
+\[
+  c_i^2+s_i^2=1,\qquad
+  \min_i x_i=0,\qquad
+  \max_i x_i=a,\qquad
+  \min_i y_i=0.
+\]
+This is a semialgebraic set; the minimum and maximum conditions are finite
+Boolean combinations of polynomial equalities and inequalities.
+
+For every \(t\in J\), Proposition~\ref{prop:jump-wall-obstruction} gives a
+\(k\)-packing in \(R_{a,t}\) with horizontal span exactly \(a\).  Translating
+it horizontally and then vertically downward gives a point of \(X\) over
+\(t\).  Hence the projection \(X\to J\) is onto.
+
+By semialgebraic cell decomposition, or equivalently by the semialgebraic
+selection theorem followed by analytic cell refinement, \(J\) can be
+partitioned into finitely many points and open intervals so that over each
+open interval there is a real-analytic semialgebraic section of this
+projection.  This section is the asserted labelled packing family.
+
+It remains only to make the finite combinatorial data constant.  There are
+only finitely many predicates of the forms \(x_i=0\), \(x_i=a\), and
+``the side-axis margin for the labelled pair \(i,j\) and one of the four
+transported side axes is zero, positive, or negative''.  Along the analytic
+semialgebraic section, each such predicate is controlled by a one-variable
+semialgebraic function.  Its zero set is a finite union of points and
+intervals.  Refining the base partition by these finitely many zero sets makes
+all the corresponding sign and equality patterns constant on each remaining
+open interval.
+\end{proof}
+
 \begin{proposition}[Symmetric shelves at jumps]
 \label{prop:symmetric-shelf-at-jump}
 Fix \(k\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).  Put
@@ -2656,7 +2712,12 @@ exact integer rectangular-grid capacity point.
 For larger \(k\), a discontinuity would therefore have to come from a genuinely
 critical-width packing, one that exists at width \(a\), is not explained by the
 rotation-squeezing or tilted-grid deformations above, and forces a positive
-height increase under every small decrease of the width.
+height increase under every small decrease of the width.  On every compact
+subinterval of the resulting jump wall,
+Proposition~\ref{prop:semialgebraic-jump-wall-branches} reduces this to
+finitely many labelled real-analytic packing branches, after refining by the
+finite exposed-set and side-axis margin patterns used by the local squeezing
+tests.
 Proposition~\ref{prop:symmetric-shelf-at-jump} adds a symmetric constraint:
 if \(b=\mathcal T_k(a)\) and
 \(c=\lim_{x\uparrow a}\mathcal T_k(x)>b\), then
