@@ -296,12 +296,12 @@ atlas source rows by opt-in commands.
 None of these conversions happen during the routine \texttt{make atlas}
 closure.
 
-The direct-bound updater can enter integer versions of the theorems above.  The
+The direct theorem import can enter integer versions of the theorems above.  The
 center-bound theorem gives
 \[
   U(a,b)\leq \floor{(a+1)(b+1)}.
 \]
-The same updater can enter a diameter-cover bound.  If \(\rect{a}{b}\) is
+The same source layer can enter a diameter-cover bound.  If \(\rect{a}{b}\) is
 covered by \(m n\) subrectangles of side lengths \(a/m\) and \(b/n\), and each
 such subrectangle has diameter less than \(1\), then each subrectangle
 contains at most one center.  Thus
@@ -310,7 +310,7 @@ contains at most one center.  Thus
   \quad\Longrightarrow\quad
   \Nmax(a,b)\leq mn.
 \]
-The small-rectangle direct-bound pass also has a finite refinement of this idea.
+A finite graph refinement gives a sharper version for selected small grids.
 Partition
 \(\rect{a}{b}\) into an \(m\times n\) grid of subrectangles of side lengths
 \(a/m\) and \(b/n\), each of diameter less than \(1\).  Make a graph whose
@@ -323,11 +323,7 @@ when every pair of points, one in each subrectangle, has distance less than
 \]
 where \(\alpha(G)\) is the graph independence number.  This is used only for
 selected small \(m,n\) where the exact independence computation improves the
-atlas.  Since these graphs come from rectangular grids and their
-edges have bounded horizontal range, the checker can compute \(\alpha(G)\) by
-a column-by-column transfer dynamic program over valid row masks; it falls
-back to the general bitset graph solver when that transfer state space is not
-small.
+atlas.
 Lemma~\ref{lem:center-distance} gives the diameter
 obstruction
 \[
@@ -371,7 +367,7 @@ Theorem~\ref{thm:small-area-chord-three}, gives the complementary direct rule
 \]
 The offset chord refinement, Theorem~\ref{thm:offset-chord-three}, improves
 this near the boundary by using the actual chord length at the middle square's
-offset from the endpoint line.  In the direct updater it is applied with
+offset from the endpoint line.  On the atlas grid it is applied with
 \(w=\min(a,b)\), \(h=\max(a,b)\), \(D=\sqrt{a^2+b^2}\), \(P=ab\), and
 \(d=\sqrt{1-w^2}\).
 The narrow three-square obstruction,
@@ -409,7 +405,7 @@ also gives
 \]
 When this upper bound meets the vertical axis-chain lower construction, it gives
 the exact bands recorded in Corollary~\ref{cor:exact-axis-chain-band}.
-For strips of width at most \(1\), the direct-bound updater can also use the
+For strips of width at most \(1\), the source layer can also use the
 middle-line chord obstruction, Theorem~\ref{thm:middle-line-chord-strip}.  If
 \(w=\min(a,b)\leq1\), \(h=\max(a,b)\), \(d=\sqrt{1-w^2}\), and
 \(\lambda(w)=\min\{1,\sqrt2-w\}\), then
@@ -420,7 +416,7 @@ middle-line chord obstruction, Theorem~\ref{thm:middle-line-chord-strip}.  If
 Together with the alternating \(45^\circ\) chain lower bound, this gives the
 exact moderate-width bands of
 Corollary~\ref{cor:exact-alternating-chain-band}.
-For \(1/\sqrt2\leq w<1\), the direct updater also uses the exact wide sheared
+For \(1/\sqrt2\leq w<1\), the atlas also uses the exact wide sheared
 strip bands of Corollary~\ref{cor:exact-wide-sheared-strip-bands}.  With
 \(d=\sqrt{1-w^2}\), the thresholds are
 \[
@@ -431,15 +427,14 @@ Thus \(h<\tau_m\) gives the direct upper bound
 \[
   \Nmax(w,h)\leq m-1.
 \]
-The four-square strip certifier gives a complementary interval-certified direct
+The four-square strip certificate gives a complementary interval-certified
 source in the transition range just below the alternating-axis zigzag lower
-construction.  The proof orders four centers by height.  For each adjacent
-pair, the separating-axis theorem gives one of four possible side-axis
-inequalities; after the three branch choices are fixed, the resulting lower
-bound for the total vertical span is affine in the four \(x\)-coordinates, so
-it is enough to check the \(16\) side vertices.  The remaining four orientation
-variables are checked by interval branch-and-bound.  The binary
-\texttt{certify-four-strip} certifies the following maximal grid rows:
+construction.  The argument orders four centers by height and combines
+separating-axis inequalities for adjacent pairs.  After the branch choices are
+fixed, the lower bound for total vertical span is affine in the four
+\(x\)-coordinates, so the endpoint cases can be checked finitely; the remaining
+orientation variables are checked by interval subdivision.  The certified
+maximal grid rows are:
 \[
 \begin{array}{c|cccccccccccccc}
 w & .24&.34&.41&.42&.43&.44&.45&.46&.47&.48&.49&.50&.51&.52\\
@@ -448,9 +443,8 @@ h & 2.99&2.98&2.97&2.96&2.93&2.90&2.87&2.84&2.81&2.78&2.75&2.72&2.70&2.67 .
 \end{array}
 \]
 Thus every grid rectangle with width at most one of the displayed \(w\)'s and
-height at most the corresponding \(h\) has \(\Nmax\leq3\).  The direct updater
-records these as \texttt{four\_strip\_interval} sources and then lets ordinary
-atlas monotonicity propagate them.
+height at most the corresponding \(h\) has \(\Nmax\leq3\).  These rows are then
+propagated by ordinary atlas monotonicity.
 The chord strip obstruction, Theorem~\ref{thm:chord-strip}, gives one more
 thin-strip rule.  With \(D=\sqrt{w^2+h^2}\), \(P=wh\),
 \(d=\sqrt{1-w^2}\), and an integer \(m\geq2\),
@@ -477,7 +471,7 @@ Theorem~\ref{thm:exact-very-narrow-strip}, gives the direct value
   \quad\Longrightarrow\quad
   \Nmax(w,h)=\floor{\sqrt{w^2+h^2}}+1.
 \]
-The direct-bound updater also applies the grid-step version of
+The source layer also applies the grid-step version of
 Theorem~\ref{thm:top-strip-recursion}: for a side \(w<1\), increasing the
 other side by one grid step either changes nothing, or leaves at most one
 center in the new top strip and pushes all other centers down by
@@ -525,7 +519,7 @@ geometric obstruction.  Therefore every real packing would give a satisfying
 assignment.  If the SAT instance is UNSAT, no such packing exists.
 \end{proof}
 
-The SAT workbench also has a minimality shortcut, used only when justified by
+A useful certificate shortcut applies only when justified by
 persisted atlas bounds.  For example, if
 \[
   \Nmax(a-\varepsilon,b)<n,
@@ -542,9 +536,9 @@ If selected cells are contained in a rectangle after a common rigid rotation of
 the coordinate system, then rotating any realized packing by the same angle
 would give a packing in an axis-parallel rectangle with the corresponding
 projection spans.  Thus an upper bound for that projected rectangle also gives
-a sound lazy cardinality cut.  The workbench tests a finite list of
-primitive integer directions and rounds the projection spans upward before
-querying the atlas.
+a sound cardinality cut.  A finite list of primitive integer directions
+therefore gives a finite family of such cuts; each projection span is rounded
+upward before the atlas is queried.
 
 Another useful lazy cut is a finite, model-specific version of the ordered
 strip obstruction.
@@ -583,13 +577,10 @@ total vertical rise larger than the available rise from \(C_1\) to \(C_k\),
 which is impossible.
 \end{proof}
 
-A dynamic-programming pass finds such chains in a surviving SAT model over the
-selected cells.  The resulting clause simply forbids all
-cells in the chain from being occupied simultaneously.  In thin strips a single
-forbidden chain often has many horizontally shifted variants, so the workbench can
-also add a batch of clauses with the same row pattern and different columns;
-each batched clause is still an instance of
-Lemma~\ref{lem:ordered-chain-cell-obstruction}.
+Any certified chain of this form gives a clause forbidding all cells in the
+chain from being occupied simultaneously.  In thin strips a single forbidden
+chain often has horizontally shifted variants; each shifted clause is still an
+instance of Lemma~\ref{lem:ordered-chain-cell-obstruction}.
 
 There is also an orientation-aware refinement.  For a surviving center-cell
 assignment, choose one distinguished corner of each rotated square, continuously
@@ -600,83 +591,71 @@ two center cells and two corner cells must overlap.  If this corner SAT instance
 is UNSAT, the center cells used in it form another sound lazy cut for the outer
 SAT problem.
 
-The initial lower bounds include the axis-parallel integer grid, the diagonal
-chain construction, the three-square sheared-L and side-midpoint constructions,
-the alternating \(45^\circ\) chain of
-Proposition~\ref{prop:alternating-45-chain},
-the rectangular sheared-grid construction of
-Proposition~\ref{prop:rectangular-sheared-grid},
-the two-column odd chain of Proposition~\ref{prop:two-column-odd-chain},
-the seven-square layered-row construction of
-Corollary~\ref{cor:seven-square-layered-rows},
-the small \(45^\circ\) layered-square thresholds of
-Corollary~\ref{cor:small-45-layered-squares},
-the five-square corner-centre construction of
-Proposition~\ref{prop:five-square-corner-center}, its tiled version in
-Proposition~\ref{prop:tiled-corner-center}, the average rotated-lattice lower
-bound of Theorem~\ref{thm:lattice-lower-bound}, and the exact sampled-coset
-variant.  As atlas sources these lattice searches are finite: the updater
-ranges over integer vectors \(w=(p,q)\) with \(D=p^2+q^2\)
-below configured cutoffs.  This produces rigorous lower bounds, but only from
-the vectors actually searched.  Similarly, the rectangular sheared-grid
-construction is applied only over the finite range \(2\leq r,q\leq12\), which
-is enough for the improvements recorded on the \(0\leq a,b\leq5\) atlas.
+\section{Construction lower-bound sources}
 
-There is also an opt-in lower-bound updater for
-Proposition~\ref{prop:one-sided-boundary-lift}.  It uses the rounded-up margin
+The lower atlas also receives values from the construction theorems in
+Chapter~\ref{ch:lattice-construction}.  Each such import is opt-in because it
+adds new lower-bound information to the persisted CSVs.  The routine pattern is:
+choose a finite parameter set for a proved construction family, verify the
+resulting center coordinates and pairwise separations, round the required side
+lengths upward to the \(0.01\)-grid, and then let ordinary atlas closure spread
+the recorded witness by symmetry and monotonicity.
+
+The baseline construction sources include the axis-parallel integer grid, the
+diagonal chain, the three-square sheared-L and side-midpoint constructions, the
+alternating \(45^\circ\) chain
+(Proposition~\ref{prop:alternating-45-chain}), the rectangular sheared-grid
+construction (Proposition~\ref{prop:rectangular-sheared-grid}), the two-column
+odd chain (Proposition~\ref{prop:two-column-odd-chain}), the layered-row and
+layered-square families
+(Corollaries~\ref{cor:seven-square-layered-rows}
+and~\ref{cor:small-45-layered-squares}), the five-square corner-centre
+construction and its tiled version
+(Propositions~\ref{prop:five-square-corner-center}
+and~\ref{prop:tiled-corner-center}), and the rotated-lattice constructions from
+Theorem~\ref{thm:lattice-lower-bound} and its sampled-coset refinement.  The
+atlas records only the finite instances actually verified for the table; the
+general construction theorems remain the reusable mathematical statements.
+
+The boundary-lift constructions are handled in the same source-import layer.
+For Proposition~\ref{prop:one-sided-boundary-lift}, the atlas uses the
+conservative grid margin
 \[
-  \left\lceil 100\cdot\frac{1+\sqrt2}{2}\right\rceil=121
+  \left\lceil 100\cdot\frac{1+\sqrt2}{2}\right\rceil=121.
 \]
-on the atlas grid, so each application is conservative.  The update is kept
-outside the routine closure because it is a construction source: it imports new
-lower bounds from the persisted \(\Nmax\) lower table before the
-ordinary consistency pass propagates them.
-
-The stacked variant, Proposition~\ref{prop:stacked-boundary-lift}, is handled
-by a separate opt-in updater.  On the \(0.01\)-grid the extra clearance above a
-stack of boundary rows is rounded upward to
+For the stacked variant, Proposition~\ref{prop:stacked-boundary-lift}, the
+extra clearance above a stack of boundary rows is rounded upward to
 \[
   \left\lceil 100\cdot\frac{\sqrt2-1}{2}\right\rceil=21.
 \]
-Thus \(r\) rows consume \(100r+21\) grid units before the shifted residual
-\(\Nmax\) packing starts.  This is stronger than applying the one-sided lift
-\(r\) times, because only the final arbitrary packing needs the circumradius
-clearance.
+Thus \(r\) boundary rows consume \(100r+21\) grid units before the shifted
+residual \(\Nmax\) packing starts.  This is stronger than applying the
+one-sided lift \(r\) times, because only the final arbitrary packing needs the
+circumradius clearance.
 
-Another opt-in updater applies the separated-sum construction,
-Proposition~\ref{prop:n-separated-sum}.  On the \(0.01\)-grid the separating
-gap is rounded upward to \(\lceil100\sqrt2\rceil=142\).  The updater performs a
-small max-plus convolution along rows and columns of the persisted \(\Nmax\)
-lower table, iterating until this construction adds no further lower bounds.
+The separated-sum construction,
+Proposition~\ref{prop:n-separated-sum}, gives another lower-bound source.  On
+the \(0.01\)-grid the separating gap is rounded upward to
+\(\lceil100\sqrt2\rceil=142\).  Once this conservative gap is fixed, the
+construction combines existing lower bounds for separated subrectangles and can
+be iterated until it adds no further rows.
 
-\texttt{make atlas-n-layered-rows} imports rational-offset instances of
-the end-capped family in Corollary~\ref{cor:rational-offset-layered-rows}.  The
-updater enumerates \(2\leq m\leq8\), \(1\leq e_0,e_1\leq m\),
-\(3\leq r\leq9\), and primitive directions \(0\leq q\leq p\leq160\), ignoring
-profiles with more than \(36\) centers.  It also enumerates the row-sheared
-subfamily from the same corollary for \(0\leq q\leq p\leq120\) and
-\(-8\leq s\leq-1\).  It evaluates the finite endpoint coordinates using integer
-arithmetic in the appropriate quadratic field and rounds each bounding side
-upward to the atlas grid before the ordinary closure pass spreads the
-resulting witnesses by symmetry and monotonicity.
-
-\texttt{make atlas-n-axis-zigzag} imports the alternating-axis chain
-construction of Proposition~\ref{prop:alternating-axis-zigzag}.  It enumerates
-Pythagorean directions with \(p,q\leq100\) and at most seven consecutive gaps.
-For each width on the atlas grid it computes the rational step heights
-\((r-pw)/q\) and \((r-qw)/p\), checks every pair of centers exactly in the two
-square-axis coordinates, and rounds the resulting coordinate spans upward
-before the ordinary closure pass propagates the witnesses.
+Finally, several rational construction families are imported by exact finite
+enumeration.  The end-capped rational-offset rows of
+Corollary~\ref{cor:rational-offset-layered-rows} and the alternating-axis
+zigzag construction of Proposition~\ref{prop:alternating-axis-zigzag} have
+coordinates in explicit quadratic or rational fields.  Their importers evaluate
+those coordinates exactly, check the required pairwise separations, and round
+the resulting bounding boxes upward before recording the lower-bound rows.
 
 \section{Certified witnesses and subset boxes}
 
-The atlas also reads saved numerical witnesses.  A witness is a list
+The atlas also reads saved certified numerical witnesses.  A witness is a list
 \[
   (x_i,y_i,\theta_i)_{i=1}^n
 \]
-representing centers and rotations of \(n\) unit squares.  The Rust search tool
-tries to find such arrangements, and the certifier promotes a candidate only
-after interval arithmetic verifies two facts:
+representing centers and rotations of \(n\) unit squares.  A candidate is
+accepted only after interval arithmetic verifies two facts:
 
 \begin{itemize}
 \item every center lies in the claimed rectangle \(\rect{a}{b}\);
@@ -698,7 +677,7 @@ Translating the subset places those same squares with centers in
 \[
   \Nmax(w(S),h(S))\geq |S|.
 \]
-On the \(0.01\)-grid the script rounds \(w(S)\) and \(h(S)\) upward before
+On the \(0.01\)-grid the importer rounds \(w(S)\) and \(h(S)\) upward before
 updating the lower bound, which preserves the implication.  It is enough to
 consider subset boxes whose sides pass through witness center coordinates,
 since every axis-parallel bounding box of a finite subset has that form.
@@ -712,10 +691,10 @@ projection spans
   \qquad
   \max_{i\in S} p_i\cdot v-\min_{i\in S}p_i\cdot v
 \]
-also define a valid center rectangle for the subset \(S\).  The
-\texttt{atlas-rotated-witnesses} update uses a small fixed list of rational
-directions for \(u\), rounds the two projection spans upward, and records any
-new lower bounds before the ordinary consistency closure.
+also define a valid center rectangle for the subset \(S\).  The rotated-witness
+import uses a small fixed list of rational directions for \(u\), rounds the two
+projection spans upward, and records any new lower bounds before the ordinary
+consistency closure.
 
 The same certificate format is also used for contained-square witnesses for
 \(\Smax\), with one extra interval check.  In contained mode the certifier
