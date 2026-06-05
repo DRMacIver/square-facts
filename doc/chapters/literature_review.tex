@@ -23,8 +23,7 @@ squares.  It records the history of the problem, upper and lower bounds for
 The most relevant cited papers for this book are Kearney--Shiu's
 duality proof of \(s(6)=s(7)=3\), Stromquist's proof that
 \(s(10)=3+1/\sqrt2\), Nagamochi's systematic rectangle lower bound, and
-Gensane--Ryckelynck's inflation algorithm for finding dense numerical
-packings.
+Gensane--Ryckelynck's inflation framework for dense numerical packings.
 
 \section{Sources Used}
 
@@ -335,59 +334,32 @@ the matching upper bound \(s(m^2)\leq m\), so all three values are equal to
 \(m\).
 \end{proof}
 
-\section{Inflation Search and Contact Graphs}
+\section{Numerical constructions from Gensane--Ryckelynck}
 
-Gensane and Ryckelynck give the most directly relevant computational viewpoint
-for finding contained square packings.  They work in the bounding square
-\([-L,L]^2\), and represent a small square by its center \((a,b)\), angle
-\(\theta\), and half-diagonal \(c\).  Thus its side length is \(c\sqrt2\).
-For a configuration \(C\), two quantities matter.
-
-\begin{itemize}
-\item \(\psi(C)\) is the first half-diagonal at which some pair of squares
-  would meet under simultaneous inflation about their centers.
-\item \(\phi(C)\) is the first half-diagonal at which some square would hit
-  the boundary of \([-L,L]^2\).
-\end{itemize}
-
-They define the maximal inflation
+Gensane and Ryckelynck give the most directly relevant numerical viewpoint
+for dense contained-square constructions.  They work in the bounding square
+\([-L,L]^2\).  A small square is represented by its center, orientation, and
+half-diagonal \(c\), so its side length is \(c\sqrt2\).  If a configuration
+\(C\) of \(n\) centers can be inflated to half-diagonal \(\omega(C)\) before
+the first square--square or square--boundary contact, then maximizing
+\(\omega(C)\) is equivalent to minimizing the enclosing square:
 \[
-  \omega(C)=\min\{\psi(C),\phi(C)\}.
+  \omega(C)=\frac{\sqrt2\,L}{s(n)}
 \]
-Inflating every square in \(C\) from its current half-diagonal to
-\(\omega(C)\) preserves admissibility and makes at least one contact active.
-Conversely, if \(C\) globally maximizes \(\omega\), then
-\[
-  \omega(C)=\frac{\sqrt2\,L}{s(n)}.
-\]
-For \(L=1\), this is just the rescaling statement that a packing of unit
-squares in a square of side \(s(n)\) is the same as a packing of squares of
-side \(2/s(n)\), hence half-diagonal \(\sqrt2/s(n)\), in \([-1,1]^2\).
+at a global optimum.  For \(L=1\), this is the rescaling statement that packing
+unit squares in side \(s(n)\) is equivalent to packing squares of side
+\(2/s(n)\) in \([-1,1]^2\).
 
-The paper also attaches a contact graph to a configuration.  One part of the
-bipartition consists of square centers; the other consists of active contact
-points, either square--square contacts or square--boundary contacts.  Edges
-join a center to the contact points on its square.  This graph is not a full
-homotopy invariant, but it records useful first-order structure: isolated
-squares and disconnected contact graphs identify degrees of freedom, while
-highly constrained graphs suggest a locally jammed candidate.
+The paper also records contact graphs for its configurations.  The graph is not
+a complete invariant of a packing, but it is useful evidence about rigidity:
+isolated squares and disconnected contact graphs signal remaining degrees of
+freedom, while highly constrained graphs point to locally jammed candidates.
+For this book, the role of these numerical constructions is narrower.  A
+reported configuration becomes an atlas lower-bound source only after an
+independent interval certificate proves containment and pairwise
+interior-disjointness.
 
-Their search algorithm is a billiard-style stochastic walk on configurations.
-It repeatedly proposes random translations and rotations of individual
-squares, accepts moves that remain admissible at the current scale, and
-inflates when the current configuration allows it.  The step size is adapted:
-successful inflation increases the move scale, while failure decreases it.
-A second pass deliberately perturbs a jammed configuration and reruns the
-inflation walk, keeping the perturbation only if it improves \(\omega\).
-
-This distinction matters for the atlas.  Gensane--Ryckelynck use the method to
-produce and study dense numerical packings; here a numerical configuration is
-used as a lower-bound source only after an independent interval check proves
-containment and pairwise interior-disjointness.
-
-\section{Computational Upper Bounds from Gensane--Ryckelynck}
-
-The paper reports several numerical improvements or confirmations.
+The paper reports several numerical improvements or confirmations:
 \[
 \begin{array}{c|c|l}
   n & \text{reported upper bound for }s(n) & \text{comment}\\
