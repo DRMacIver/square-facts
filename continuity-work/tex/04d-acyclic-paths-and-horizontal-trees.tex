@@ -421,6 +421,40 @@ edge-covering argument to that edge.  Some decomposed path contains the edge,
 and therefore contains both of its endpoint vertices \(s\) and \(r_{t,q}\).
 \end{proof}
 
+\begin{corollary}[Stressed path couplings create flow-network events]
+\label{cor:stressed-path-couplings-create-flow-network-events}
+In the stressed-edge subcase of
+Corollary~\ref{cor:stressed-attachments-are-flow-path-couplings}, write
+\[
+  v=r_{t,q}
+\]
+for the path vertex touched by the off-path square \(Q_s\).  Let \(P_u\) be a
+decomposed monotone path that uses the stressed attachment edge between
+\(s\) and \(v\).  Then at least one of the following alternatives holds.
+\begin{enumerate}
+\item \(v\) is an endpoint of \(P_u\), and hence carries positive exposed
+  load on the corresponding side.
+\item \(P_u\) shares with \(P_t\) a stressed path edge incident to \(v\).
+\item Besides the stressed attachment edge and the stressed path edges of
+  \(P_t\) incident to \(v\), the positive-flow support contains another
+  stressed edge incident to \(v\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If \(v\) is an endpoint of \(P_u\), then the first alternative holds because
+every decomposed path starts at a left-exposed vertex with positive
+\(\alpha\)-load and ends at a right-exposed vertex with positive
+\(\beta\)-load.
+
+Otherwise \(v\) is an internal vertex of \(P_u\).  Since \(P_u\) uses the
+attachment edge at \(v\), it also uses one other stressed edge incident to
+\(v\), on the other side of \(v\) along the directed path.  If this other edge
+is one of the path edges of \(P_t\) incident to \(v\), then the second
+alternative holds.  If not, then that other edge is the additional stressed
+edge asserted in the third alternative.
+\end{proof}
+
 \begin{corollary}[Acyclic stress paths are signed projection-touching chains]
 \label{cor:acyclic-stress-paths-signed-projection-touching}
 In the situation of

@@ -33,6 +33,7 @@ Primary labels:
 - `cor:monotone-flow-nonconsecutive-contacts-impossible`
 - `cor:inactive-horizontal-flow-paths-need-external-interaction`
 - `cor:stressed-attachments-are-flow-path-couplings`
+- `cor:stressed-path-couplings-create-flow-network-events`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -77,6 +78,10 @@ monotone source-to-sink flow path in the same decomposition.  If the
 attachment contact itself is stressed, some decomposed path uses that edge.
 Thus the stressed part of this case is no longer an arbitrary local
 attachment: it is a coupling between monotone flow paths.
+The stressed-edge subcase is further localized by
+`cor:stressed-path-couplings-create-flow-network-events`: at the touched path
+vertex there is an exposed endpoint of the second path, a shared adjacent
+stressed edge, or a genuinely additional incident stressed edge.
 
 Target theorem shape:
 
@@ -91,7 +96,8 @@ Useful local data to extract:
 - whether the attached square belongs to a different stressed component;
 - whether the attached contact component meets an exposed side;
 - if the square lies in the same component, whether the two coupled flow paths
-  split before the attachment, merge after it, or share a longer interval.
+  split before the attachment, merge after it, share a longer interval, or
+  meet at an exposed-load endpoint.
 
 The genuinely passive residue is now sharper: the attached square is outside
 the all-horizontal component, or the touching contact is unstressed and not
@@ -167,9 +173,11 @@ coefficient-extreme zigzag problem already being narrowed.
    concrete active margin that can be added to the stress support.
 
 2. **Path-Path Coupling Compression Lemma.**  If an attachment couples two
-   monotone flow paths in the same all-horizontal component, the split/merge
-   interval between the two paths either carries a smaller all-horizontal
-   obstruction or gives a simultaneous squeeze of both paths.
+   monotone flow paths in the same all-horizontal component, first reduce the
+   local coupling to an exposed endpoint, a shared interval, or a true branch
+   vertex.  Then show that the split/merge interval between the two paths
+   either carries a smaller all-horizontal obstruction or gives a simultaneous
+   squeeze of both paths.
 
 3. **Minimal Off-Path Spanning Lemma.**  In a minimal all-horizontal
    obstruction, an off-path spanning component blocking a decomposed path must

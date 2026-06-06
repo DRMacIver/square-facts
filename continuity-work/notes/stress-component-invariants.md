@@ -218,6 +218,10 @@ Horizontal-span branch:
   it lies on another monotone source-to-sink path in the same decomposition;
   if the attachment contact is stressed, one decomposed path uses that contact
   edge.
+- `cor:stressed-path-couplings-create-flow-network-events` localizes that
+  stressed-edge subcase at the touched path vertex: the second path has an
+  exposed endpoint there, shares an adjacent stressed edge with the first
+  path, or creates a genuinely additional incident stressed edge.
 
 ## Next Targets
 
@@ -251,7 +255,8 @@ Horizontal-span branch:
    interactions can block the existing signed-path squeezing arguments.
    The remaining external interactions are now explicit: passive path
    attachments, path-path couplings inside an all-horizontal component, and
-   off-path spanning components.
+   off-path spanning components.  The stressed path-path coupling case now
+   splits into exposed-endpoint, shared-interval, and true-branch events.
 3. Compare the explicit forbidden span bands against the exact strip and
    lattice ranges already known in the continuity notes.
 4. Revisit single-source tree spans with the stronger permission to discard

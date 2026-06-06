@@ -74,7 +74,10 @@ monotone chain squeeze promotes to a global left squeeze, and nonconsecutive
 contacts between vertices of the path are impossible.  If an attachment square
 lies in the same all-horizontal stress component, it belongs to another
 monotone source-to-sink path in the same flow decomposition, so the stressed
-attachment case is a path-path coupling rather than a free local contact.
+attachment case is a path-path coupling rather than a free local contact.  If
+the attachment contact is stressed, the touched path vertex is either an
+exposed endpoint of the second path, lies on a shared adjacent stressed edge,
+or is a true flow-network branch.
 
 The likely next theorem should attack the remaining contact-interaction cases:
 passive attachments touching the path, path-path couplings, or separate
