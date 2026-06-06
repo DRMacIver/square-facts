@@ -1,0 +1,459 @@
+\chapter{Threshold Functions and Continuity}
+\label{ch:threshold-continuity}
+
+\section{The one-variable threshold}
+
+For \(k\geq1\) and \(a\geq0\), define
+\[
+  \mathcal T_k(a)=\min\{b\geq0:\Nmax(a,b)\geq k\}.
+\]
+This is the same threshold question as the strip functions used earlier, but
+with one side of the rectangle fixed in advance.  We use the calligraphic
+letter in this chapter to avoid confusing \(\mathcal T_k\) with the strip
+functions \(T_3,T_4\) of Definition~\ref{def:three-square-thresholds}.
+
+The minimum exists.  Indeed, \(k\) axis-parallel unit squares with centers
+\[
+  (0,0),(0,1),\ldots,(0,k-1)
+\]
+are interior-disjoint, so \(\mathcal T_k(a)\leq k-1\) for every \(a\).
+On the other hand \(b\geq0\), and the feasible set is closed by the compactness
+argument below.
+
+\begin{proposition}[Compactness and right continuity]
+\label{prop:threshold-right-continuity}
+For each \(k\geq1\), the function \(\mathcal T_k\) is nonincreasing, lower
+semicontinuous, and continuous from the right:
+\[
+  \lim_{x\downarrow a}\mathcal T_k(x)=\mathcal T_k(a)
+  \qquad(a\geq0).
+\]
+\end{proposition}
+
+\begin{proof}
+Monotonicity is immediate: increasing the width only enlarges the center
+rectangle.
+
+We next prove the compactness statement.  A labelled \(k\)-packing consists of
+\(k\) centers and \(k\) orientations.  The orientation of a square lives in a
+circle modulo rotation by \(\pi/2\), hence in a compact space.  Suppose
+\((a_n,b_n)\to(a,b)\) and \(\Nmax(a_n,b_n)\geq k\).  Choose a labelled
+\(k\)-packing in each rectangle.  After passing to a subsequence, every center
+and every orientation converges.  The limiting centers lie in
+\([0,a]\times[0,b]\).
+
+It remains only to check that the limiting squares are still interior-disjoint.
+If two limiting squares had overlapping interiors, then a small open disk would
+lie in the intersection of those two interiors.  The two corresponding squares
+in the approximating sequence would then also overlap in their interiors for
+all large \(n\), a contradiction.  Thus the limit is again a valid
+\(k\)-packing, and the set
+\[
+  A_k=\{(a,b):\Nmax(a,b)\geq k\}
+\]
+is closed.
+
+Now let \(a_n\to a\), and put \(L=\liminf_n\mathcal T_k(a_n)\).  Passing to a
+subsequence, we may assume \(\mathcal T_k(a_n)\to L\).  Since the minimum is
+attained, \((a_n,\mathcal T_k(a_n))\in A_k\).  The closedness of \(A_k\) gives
+\((a,L)\in A_k\), so
+\[
+  \mathcal T_k(a)\leq L=\liminf_n\mathcal T_k(a_n).
+\]
+This is lower semicontinuity.
+
+Finally take \(x\downarrow a\).  By monotonicity,
+\(\mathcal T_k(x)\leq\mathcal T_k(a)\), while lower semicontinuity gives the
+opposite inequality in the limit.  Hence the right limit exists and equals
+\(\mathcal T_k(a)\).
+\end{proof}
+
+Thus compactness rules out upward jumps.  Since \(\mathcal T_k\) is
+nonincreasing, any discontinuity would have to be a downward jump from the
+left:
+\[
+  \lim_{x\uparrow a}\mathcal T_k(x)>\mathcal T_k(a).
+\]
+Equivalently, a discontinuity would be a packing that first appears at a
+critical width and cannot be approximated, at almost the same height, in
+slightly narrower rectangles.  The compactness argument alone does not exclude
+this kind of jump.
+
+\begin{proposition}[Semialgebraic finiteness]
+\label{prop:threshold-semialgebraic-finiteness}
+For each fixed \(k\), the feasible set
+\[
+  A_k=\{(a,b):\Nmax(a,b)\geq k\}
+\]
+is semialgebraic.  Consequently \(\mathcal T_k\) is a semialgebraic function:
+its graph has a finite partition into points and real-analytic arcs.  In
+particular, \(\mathcal T_k\) has only finitely many discontinuities.
+\end{proposition}
+
+\begin{proof}
+Use labelled centers \(P_i=(x_i,y_i)\) and write the side axes of the \(i\)-th
+square as
+\[
+  u_i=(c_i,s_i),\qquad v_i=(-s_i,c_i),
+\]
+with \(c_i^2+s_i^2=1\).  The conditions \(0\leq x_i\leq a\) and
+\(0\leq y_i\leq b\) are polynomial inequalities.
+
+It remains to express pairwise disjointness semialgebraically.  For a unit
+direction \(n\), let
+\[
+  h_i(n)=\frac12\bigl(|u_i\cdot n|+|v_i\cdot n|\bigr)
+\]
+be the support radius of the \(i\)-th square in direction \(n\).  Two squares
+are interior-disjoint if and only if one of the four side axes
+\[
+  n\in\{u_i,v_i,u_j,v_j\}
+\]
+separates them:
+\[
+  |(P_j-P_i)\cdot n|\geq h_i(n)+h_j(n).
+\]
+This is a finite Boolean combination of polynomial inequalities; the absolute
+values can be removed by splitting into sign cases.  Thus the set of all
+labelled \(k\)-packings, in the variables
+\[
+  a,b,x_i,y_i,c_i,s_i,
+\]
+is semialgebraic.  Its projection to the \((a,b)\)-plane is \(A_k\), so
+Tarski--Seidenberg projection gives that \(A_k\) is semialgebraic.
+
+Since \(A_k\) is upward closed in the second coordinate,
+\[
+  \mathcal T_k(a)\leq b\qquad\Longleftrightarrow\qquad (a,b)\in A_k.
+\]
+Equivalently,
+\[
+  b=\mathcal T_k(a)
+  \qquad\Longleftrightarrow\qquad
+  (a,b)\in A_k
+  \quad\text{and}\quad
+  \forall c<b,\ (a,c)\notin A_k.
+\]
+Another application of Tarski--Seidenberg therefore shows that the graph of
+\(\mathcal T_k\) is semialgebraic.
+
+By semialgebraic cell decomposition, this graph is a finite union of points
+and graphs of continuous semialgebraic functions on intervals; after refining
+the decomposition, those interval pieces are real analytic.  Since
+\(\mathcal T_k(a)=0\) for \(a\geq k-1\), only finitely many pieces are needed
+on the whole half-line.  A discontinuity can occur only at an endpoint of one
+of these intervals, so there are only finitely many of them.
+\end{proof}
+
+\begin{proposition}[Algebraic threshold branches]
+\label{prop:threshold-algebraic-branches}
+For each fixed \(k\), the graph of \(\mathcal T_k\) has a finite partition
+into points and open real-analytic arcs such that, on each open arc, there is a
+nonzero polynomial
+\[
+  P(A,B)\in\mathbb Q[A,B]
+\]
+with
+\[
+  P(a,\mathcal T_k(a))=0
+\]
+throughout that arc.
+\end{proposition}
+
+\begin{proof}
+The proof of Proposition~\ref{prop:threshold-semialgebraic-finiteness}
+expresses the graph of \(\mathcal T_k\) by a first-order formula over the
+ordered field of the reals with rational coefficients.  Cylindrical algebraic
+decomposition applied to this formula partitions the \((A,B)\)-plane into
+finitely many cells adapted to the graph.  The one-dimensional cells are either
+vertical points over a fixed \(A\)-coordinate or graphs of continuous
+semialgebraic functions on open intervals.  Refining the decomposition if
+necessary, each non-vertical one-dimensional cell is a real-analytic graph and
+is contained in a section of one of the projection polynomials used by the
+decomposition.  Those projection polynomials have rational coefficients.  Thus
+each analytic threshold arc lies in the zero set of some nonzero
+\(P(A,B)\in\mathbb Q[A,B]\).
+\end{proof}
+
+\begin{lemma}[Isolated semialgebraic points are algebraic]
+\label{lem:isolated-semialgebraic-points-algebraic}
+Let \(F\subset \mathbb R\) be a subfield, and let
+\(S\subseteq\mathbb R\) be a one-variable semialgebraic set defined over
+\(F\).  If \(b\) is an isolated point of \(S\), or a one-sided endpoint of
+\(S\), then \(b\) is algebraic over \(F\).
+\end{lemma}
+
+\begin{proof}
+By quantifier elimination, membership in \(S\) is given by a finite Boolean
+combination of polynomial equalities and strict inequalities with coefficients
+in \(F\).  If \(b\) were transcendental over \(F\), then no nonzero polynomial
+over \(F\) could vanish at \(b\).  The finitely many nonzero polynomials
+appearing in the formula would therefore all keep the same sign on some
+neighbourhood of \(b\).  Thus the truth value of the formula would be constant
+on that neighbourhood, contradicting the assertion that \(b\) is an isolated
+point or a one-sided endpoint of \(S\).  Hence some nonzero polynomial over
+\(F\) vanishes at \(b\).
+\end{proof}
+
+\begin{lemma}[Semialgebraic sets have algebraic points]
+\label{lem:semialgebraic-sets-have-algebraic-points}
+Let \(F\subset\mathbb R\) be a subfield, and let
+\(S\subseteq\mathbb R^n\) be a nonempty semialgebraic set defined over \(F\).
+Then \(S\) contains a point all of whose coordinates are algebraic over \(F\).
+\end{lemma}
+
+\begin{proof}
+We argue by induction on \(n\).  For \(n=1\), quantifier elimination and the
+usual one-dimensional form of semialgebraic sets write \(S\) as a finite union
+of points and intervals whose finite endpoints are algebraic over \(F\).  A
+nonempty point component already gives the claim.  A nonempty interval also
+contains a point algebraic over \(F\): take the midpoint of two finite
+algebraic endpoints, or an algebraic endpoint plus or minus \(1\), or \(0\)
+in the case of the whole line.
+
+For the induction step, project \(S\) to its first \(n-1\) coordinates.  The
+projection is a nonempty semialgebraic set over \(F\), so by induction it
+contains a point \(x\) whose coordinates are algebraic over \(F\).  The fibre
+of \(S\) over \(x\) is a nonempty one-variable semialgebraic set over the
+field \(F(x)\).  By the one-dimensional case, it contains a point algebraic
+over \(F(x)\), and hence algebraic over \(F\).
+\end{proof}
+
+\begin{corollary}[Algebraic jump data]
+\label{cor:threshold-jump-data-algebraic}
+For each fixed \(k\), if \(\mathcal T_k\) has a left jump at \(a\), then the
+three numbers
+\[
+  a,\qquad \mathcal T_k(a),\qquad \lim_{x\uparrow a}\mathcal T_k(x)
+\]
+are real algebraic.
+\end{corollary}
+
+\begin{proof}
+Use a cylindrical algebraic decomposition of the \((A,B)\)-plane, over
+\(\mathbb Q\), adapted to the graph of \(\mathcal T_k\), as in the proof of
+Proposition~\ref{prop:threshold-algebraic-branches}.  A discontinuity can
+occur only over an endpoint of one of the open base intervals in this
+decomposition, or over a zero-dimensional base cell.  Such \(A\)-coordinates
+are roots of the one-variable projection polynomials of the decomposition, so
+the jump abscissa \(a\) is algebraic.
+
+The graph is a function, so the point \((a,\mathcal T_k(a))\) is a
+zero-dimensional section over the algebraic base point \(A=a\); its
+\(B\)-coordinate is therefore algebraic.  The left limit is a one-sided
+endpoint of the vertical fibre at \(A=a\) of the semialgebraic closure of the
+graph cell approaching from the left.  This fibre is a one-variable
+semialgebraic set over \(\mathbb Q(a)\), so
+Lemma~\ref{lem:isolated-semialgebraic-points-algebraic} shows that the limiting
+\(B\)-coordinate is algebraic over \(\mathbb Q(a)\), and hence algebraic over
+\(\mathbb Q\).
+\end{proof}
+
+\begin{corollary}[Algebraic flat interval data]
+\label{cor:threshold-flat-interval-data-algebraic}
+For each fixed \(k\), there are only finitely many maximal intervals of
+positive length on which \(\mathcal T_k\) is constant and positive.  If
+\(\mathcal T_k(a)=A>0\) throughout such an interval with endpoints \(u<v\),
+then \(u\), \(v\), and \(A\) are real algebraic.
+\end{corollary}
+
+\begin{proof}
+Use a cylindrical algebraic decomposition of the \((a,b)\)-plane over
+\(\mathbb Q\), adapted to the graph of \(\mathcal T_k\), as in
+Proposition~\ref{prop:threshold-algebraic-branches}.  The graph is a finite
+union of zero-dimensional cells and one-dimensional cells.  Hence only
+finitely many one-dimensional cells can be horizontal, and the maximal
+positive flat intervals are obtained by joining finitely many adjacent
+horizontal cells with the same height.
+
+The endpoints of the base intervals in the decomposition are roots of the
+one-variable projection polynomials, so they are algebraic.  It remains only
+to check the constant height.  A horizontal one-dimensional cell lies in the
+zero set of one of the rational projection-section polynomials
+\[
+  P(a,b)\in\mathbb Q[a,b]\setminus\{0\}.
+\]
+If the cell has height \(A\), then \(P(a,A)=0\) for every \(a\) in a
+nonempty open interval.  Thus \(P(X,A)\) is the zero polynomial in \(X\).
+Writing \(P(X,Y)=\sum_i q_i(Y)X^i\), at least one coefficient polynomial
+\(q_i\) is nonzero, and \(q_i(A)=0\).  Therefore \(A\) is algebraic.
+\end{proof}
+
+\begin{corollary}[Transcendental widths are continuity points]
+\label{cor:transcendental-widths-continuity}
+For each fixed \(k\), the function \(\mathcal T_k\) is continuous at every
+transcendental value of \(a\).
+\end{corollary}
+
+\begin{proof}
+At \(a=0\), Proposition~\ref{prop:threshold-right-continuity} gives
+right-continuity, which is continuity relative to the half-line domain.  For
+\(a>0\), the same proposition shows that any discontinuity must be a left
+jump.  By Corollary~\ref{cor:threshold-jump-data-algebraic}, the width of any
+left jump is algebraic.  Hence no transcendental \(a\) can be a discontinuity.
+\end{proof}
+
+\begin{corollary}[Only countably many widths can be bad]
+\label{cor:countably-many-bad-widths}
+The set
+\[
+  \{a\geq0:\text{ for some }k,\ \mathcal T_k\text{ is discontinuous at }a\}
+\]
+is a countable subset of the real algebraic numbers.  In particular, for every
+transcendental \(a\), all functions \(\mathcal T_k\) are continuous at \(a\)
+simultaneously, and the same simultaneous continuity holds for Lebesgue-almost
+every \(a\geq0\).
+\end{corollary}
+
+\begin{proof}
+For each fixed \(k\), Proposition~\ref{prop:threshold-semialgebraic-finiteness}
+shows that \(\mathcal T_k\) has only finitely many discontinuities, and
+Corollary~\ref{cor:threshold-jump-data-algebraic} shows that their widths are
+algebraic.  Taking the union over \(k\geq1\) gives a countable union of finite
+sets, all contained in the countable set of real algebraic numbers.  Countable
+sets have Lebesgue measure zero, giving the final assertion.
+\end{proof}
+
+\begin{proposition}[Fixed active types have algebraic height branches]
+\label{prop:fixed-active-type-algebraic-heights}
+Fix \(k\), and fix a refined active type: a labelled contact graph, the
+separating side axis and support-sign data for each active contact, the
+specified strict inequalities for inactive pairwise separations, and the
+specified rectangle sides on which center coordinates are exposed.  Let
+\[
+  E_\tau\subseteq \mathbb R^2
+\]
+be the set of pairs \((A,B)\) for which there is a labelled packing in
+\(R_{A,B}\) realizing this active type.  The lower boundary of the closure
+\(\overline{E_\tau}\) has a finite partition into points and open
+real-analytic arcs, and each open arc lies on a rational algebraic curve
+\[
+  P(A,B)=0,\qquad P\in\mathbb Q[A,B]\setminus\{0\}.
+\]
+Consequently, if \(a\) is algebraic and \(b\) is an isolated locally minimal
+height for this active type at width \(a\), then \(b\) is algebraic.  For
+arbitrary \(a\), such a \(b\) is algebraic over \(\mathbb Q(a)\).
+\end{proposition}
+
+\begin{proof}
+Use the labelled center and orientation variables
+\[
+  x_i,y_i,c_i,s_i\qquad(1\leq i\leq k)
+\]
+with \(c_i^2+s_i^2=1\).  For the fixed active type, every active contact is
+one of the finitely many side-axis separation equalities with all absolute
+value signs already resolved by the prescribed support signs.  Hence it is a
+polynomial equation with rational coefficients.  The specified boundary
+exposures are equations of the forms \(x_i=0\), \(x_i=A\), \(y_i=0\), or
+\(y_i=B\), and containment and inactive separation conditions are polynomial
+inequalities after the same finite sign refinement.  Thus the realization set
+in the variables
+\[
+  A,B,x_i,y_i,c_i,s_i
+\]
+is semialgebraic over \(\mathbb Q\).
+
+Projecting to the \((A,B)\)-plane shows that \(E_\tau\) is semialgebraic.
+The closure \(\overline{E_\tau}\) is semialgebraic, and the graph of its lower
+boundary is semialgebraic because
+\[
+  B=\min\{Y:(A,Y)\in \overline{E_\tau}\}
+\]
+can be expressed by the first-order condition
+\[
+  (A,B)\in \overline{E_\tau}\quad\text{and}\quad
+  \forall Y<B,\ (A,Y)\notin \overline{E_\tau}.
+\]
+Cylindrical algebraic decomposition of this graph gives a finite partition
+into points and one-dimensional cells.  After refining the one-dimensional
+cells, each is a real-analytic graph contained in a section of one of the
+projection polynomials of the decomposition, so it lies on a nonzero
+polynomial curve \(P(A,B)=0\) with rational coefficients.
+
+Now fix \(A=a\).  The fibre
+\[
+  \{Y:(a,Y)\in \overline{E_\tau}\}
+\]
+is a one-variable semialgebraic set over \(\mathbb Q(a)\).  If \(b\) is an
+isolated locally minimal height for the active type at this width, then \(b\)
+is an isolated point or a one-sided endpoint of this fibre.  By
+Lemma~\ref{lem:isolated-semialgebraic-points-algebraic}, \(b\) is algebraic
+over \(\mathbb Q(a)\).  If \(a\) is real algebraic, then \(\mathbb Q(a)\) is
+an algebraic extension of \(\mathbb Q\), so \(b\) is real algebraic.
+\end{proof}
+
+\begin{corollary}[Fixed contact graphs have algebraic optimal heights]
+\label{cor:fixed-contact-graph-algebraic-height}
+Fix \(k\), and fix a labelled contact graph \(G\) on the \(k\) squares.  Let
+\(E_G\subseteq\mathbb R^2\) be either of the following graph-realization sets:
+the set of \((A,B)\) for which some packing in \(R_{A,B}\) has all contacts of
+\(G\), or the set of \((A,B)\) for which some packing has exactly contact graph
+\(G\).  The lower boundary of \(\overline{E_G}\) has a finite partition into
+points and open real-analytic arcs, and each open arc lies on a rational
+algebraic curve
+\[
+  P(A,B)=0,\qquad P\in\mathbb Q[A,B]\setminus\{0\}.
+\]
+
+For a fixed width \(a\), suppose the graph-realization fibre
+\[
+  S_{G,a}=\{B\geq0:(a,B)\in E_G\}
+\]
+is nonempty and has finite infimum \(b\).  Then \(b\) is algebraic over
+\(\mathbb Q(a)\).  In particular, if \(a\) is algebraic, then \(b\) is
+algebraic over \(\mathbb Q\).  For the exact-graph convention, this is a
+statement about the infimum; the infimum may be attained only by a limiting
+packing with extra contacts.
+\end{corollary}
+
+\begin{proof}
+A graph condition is obtained by taking the finite union of the refined active
+types compatible with that graph condition.  Equivalently, one may write the
+contact and noncontact requirements directly as a finite Boolean combination
+of the same polynomial equalities and inequalities used in
+Proposition~\ref{prop:fixed-active-type-algebraic-heights}, after splitting
+the finitely many support signs.  Thus \(E_G\) is semialgebraic over
+\(\mathbb Q\).  Its closure is semialgebraic, and the lower boundary of that
+closure is described by the first-order condition
+\[
+  (A,B)\in \overline{E_G}\quad\text{and}\quad
+  \forall Y<B,\ (A,Y)\notin \overline{E_G}.
+\]
+Cylindrical algebraic decomposition gives the asserted finite algebraic
+arc decomposition.
+
+For the fixed-width statement, the fibre \(S_{G,a}\) is a one-variable
+semialgebraic set over \(\mathbb Q(a)\).  Its finite infimum is a one-sided
+endpoint of this semialgebraic set, so
+Lemma~\ref{lem:isolated-semialgebraic-points-algebraic} shows that it is
+algebraic over \(\mathbb Q(a)\).  If \(a\) is algebraic, this is an algebraic
+extension of \(\mathbb Q\).
+\end{proof}
+
+\begin{remark}[Contact graphs versus active types]
+\label{rem:contact-graphs-active-types}
+Proposition~\ref{prop:threshold-algebraic-branches} is the rectangle analogue
+of the polynomial-root computations used in square-in-square packing, but only
+after the combinatorics have been refined enough.  A bare contact graph does
+not specify which side axis separates a contacting pair, which support signs
+occur, which contacts are accidentally double, or which center coordinates are
+exposed to the rectangle boundary.  Once those choices are fixed, the active
+equalities are polynomial equations in
+\[
+  x_i,y_i,c_i,s_i,A,B,\qquad c_i^2+s_i^2=1,
+\]
+and the remaining noncontact and exposure conditions are polynomial
+inequalities.  Eliminating the internal variables gives algebraic boundary
+branches \(P(A,B)=0\) for that refined active type.  For a fixed algebraic
+width \(A=a\), every isolated optimum on such a branch has algebraic height,
+as in Proposition~\ref{prop:fixed-active-type-algebraic-heights}.  If one
+insists on fixing only the bare contact graph, the same conclusion holds only
+after taking the finite union over all compatible active types.
+
+This algebraicity is a reduction, not a continuity proof.  A left jump would
+still be a finite algebraic event: a branch realizes \((a,b)\), while the open
+lower-left rectangle below the left limit remains \(k\)-free.  The remaining
+geometric task is to show that every such algebraic jump-wall branch can be
+squeezed, or else to extract a genuine contact-bracing counterexample.
+\end{remark}
+

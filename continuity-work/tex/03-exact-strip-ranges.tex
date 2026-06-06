@@ -1,0 +1,230 @@
+\section{Two exact all-\texorpdfstring{\(k\)}{k} strip ranges}
+
+The propositions above give complete formulas for \(k\leq4\).  Two strip
+theorems proved earlier give complete formulas for every \(k\), but only on
+two ranges of the fixed side.
+
+\begin{proposition}[All thresholds in the exact strip ranges]
+\label{prop:all-k-exact-strip-thresholds}
+Let
+\[
+  \tau=\frac{\sqrt2-1}{2}.
+\]
+For \(k\geq2\) and \(0\leq a\leq\tau\),
+\[
+  \mathcal T_k(a)=\sqrt{(k-1)^2-a^2}.
+\]
+For \(1/\sqrt2\leq a\leq1\), the thresholds are
+\[
+  \mathcal T_{2r+1}(a)=\frac r a\qquad(r\geq0),
+\]
+and
+\[
+  \mathcal T_{2r+2}(a)=\frac r a+\sqrt{1-a^2}\qquad(r\geq0).
+\]
+In particular, for every fixed \(k\), \(\mathcal T_k\) is continuous on
+\([0,\tau]\) and on \([1/\sqrt2,1]\).
+\end{proposition}
+
+\begin{proof}
+The case \(k=1\) is already covered by
+Proposition~\ref{prop:first-two-global-thresholds}, so begin with \(k\geq2\).
+For \(0\leq a\leq\tau\), Theorem~\ref{thm:exact-very-narrow-strip} gives
+\[
+  \Nmax(a,b)=\floor{\sqrt{a^2+b^2}}+1
+\]
+for every \(b\geq0\).  Thus \(\Nmax(a,b)\geq k\) if and only if
+\(\sqrt{a^2+b^2}\geq k-1\), and the displayed formula follows.
+
+Now suppose \(1/\sqrt2\leq a<1\), and put
+\[
+  d=\sqrt{1-a^2}.
+\]
+Corollary~\ref{cor:exact-wide-sheared-strip-bands} defines the exact strip
+thresholds
+\[
+  \sigma_{2r+1}=\frac r a,\qquad
+  \sigma_{2r+2}=\frac r a+d,
+\]
+and says that
+\[
+  \sigma_n\leq b<\sigma_{n+1}
+  \quad\Longrightarrow\quad
+  \Nmax(a,b)=n.
+\]
+Therefore the first height at which at least \(k\) centers fit is exactly
+\(\sigma_k\), which is the asserted formula.
+
+It remains only to include the endpoint \(a=1\).  The lower bounds at
+\[
+  \mathcal T_{2r+1}(1)\leq r,\qquad
+  \mathcal T_{2r+2}(1)\leq r
+\]
+come from the axis-parallel grid with two columns and \(r+1\) rows.  Conversely,
+if \(h<r\), then Corollary~\ref{cor:unit-width-slab} gives
+\[
+  \Nmax(1,h)\leq2(\floor h+1)\leq2r.
+\]
+This excludes \(2r+1\) and \(2r+2\) centers below height \(r\), proving the
+same formulas at \(a=1\).
+\end{proof}
+
+These exact strip ranges remove another large class of potential jumps.  A
+discontinuity, if one exists, cannot occur with the fixed side in either of
+these intervals.  The unresolved strip gap
+\[
+  \frac{\sqrt2-1}{2}<a<\frac1{\sqrt2}
+\]
+is already visible in the four-center threshold \(T_4\) from
+Definition~\ref{def:three-square-thresholds}; outside the strip regime, both
+sides of the rectangle may be at least \(1\), and different mechanisms can
+compete.
+
+\begin{proposition}[Center-distance strip lower bound]
+\label{prop:center-distance-strip-threshold-lower-bound}
+For \(k\geq1\) and \(0\leq a<1\),
+\[
+  \mathcal T_k(a)\geq (k-1)\sqrt{1-a^2}.
+\]
+Consequently, if \(\mathcal T_k\) has a left jump at \(a<1\), and
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x),
+\]
+then
+\[
+  c>(k-1)\sqrt{1-a^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(k\) centers lie in \(R_{a,b}\), with \(a<1\).  By
+Lemma~\ref{lem:center-distance}, the distance between any two distinct
+centers is at least \(1\).  Since the horizontal distance between any two
+centers is at most \(a\), their vertical distance is at least
+\[
+  \sqrt{1-a^2}.
+\]
+Order the centers by height.  The \(k-1\) consecutive vertical gaps in this
+ordering are all at least \(\sqrt{1-a^2}\), so
+\[
+  b\geq(k-1)\sqrt{1-a^2}.
+\]
+Taking the infimum over feasible heights gives the threshold lower bound.
+If there is a left jump at \(a\), then
+\[
+  c>\mathcal T_k(a)\geq(k-1)\sqrt{1-a^2},
+\]
+which proves the final assertion.
+\end{proof}
+
+\begin{proposition}[Ordered block lower bounds]
+\label{prop:ordered-block-threshold-lower-bound}
+Fix \(M\geq2\).  For \(n\geq0\), define \(L_n(a)\) by
+\[
+  L_0(a)=0,
+\]
+and, for \(n\geq1\),
+\[
+  L_n(a)=
+  \max_{1\leq r\leq \min(M-1,n)}
+  \bigl(L_{n-r}(a)+\mathcal T_{r+1}(a)\bigr).
+\]
+Then, for every \(k\geq1\),
+\[
+  \mathcal T_k(a)\geq L_{k-1}(a).
+\]
+\end{proposition}
+
+\begin{proof}
+Consider a \(k\)-packing in \(R_{a,b}\), and order its centers by increasing
+height.  Let
+\[
+  g_i=y_{i+1}-y_i\qquad(1\leq i<k)
+\]
+be the consecutive vertical gaps in this order.  If a block of \(r\)
+consecutive gaps is chosen, then the \(r+1\) centers at its endpoints and
+inside it form an \((r+1)\)-packing in a rectangle of width \(a\) and height
+equal to the sum of those \(r\) gaps.  Hence that sum is at least
+\(\mathcal T_{r+1}(a)\).
+
+Partition the \(k-1\) gaps into consecutive blocks, each of length at most
+\(M-1\).  Summing the preceding inequality over the blocks gives a lower bound
+on \(b\).  The displayed recurrence is exactly the best lower bound obtained
+from such a partition, so \(b\geq L_{k-1}(a)\).  Taking the minimum over all
+feasible heights proves the claim.
+\end{proof}
+
+\begin{corollary}[Binary split lower bound]
+\label{cor:binary-split-threshold-lower-bound}
+For \(0\leq a<1\), \(k\geq2\), and \(1\leq i<k\),
+\[
+  \mathcal T_k(a)
+  \geq
+  \mathcal T_i(a)+\sqrt{1-a^2}+\mathcal T_{k-i}(a).
+\]
+In particular,
+\[
+  \mathcal T_k(a)
+  \geq
+  \mathcal T_{k-1}(a)+\sqrt{1-a^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Let \(k\) centers lie in \(R_{a,b}\), ordered by increasing height.  The first
+\(i\) centers have height span at least \(\mathcal T_i(a)\), and the last
+\(k-i\) centers have height span at least \(\mathcal T_{k-i}(a)\).  Since
+\(a<1\), the vertical gap between the \(i\)-th and \((i+1)\)-st centers is at
+least \(\sqrt{1-a^2}\).  Therefore
+\[
+  b\geq
+  \mathcal T_i(a)+\sqrt{1-a^2}+\mathcal T_{k-i}(a).
+\]
+Taking the infimum over feasible \(b\) proves the first assertion.  The
+second is the case \(i=1\), using \(\mathcal T_1(a)=0\).
+\end{proof}
+
+\begin{proposition}[Endpoint-line chord lower bound]
+\label{prop:endpoint-chord-threshold-lower-bound}
+Let \(k\geq3\), let \(0<a<1\), put
+\[
+  m=k-1,\qquad d=\sqrt{1-a^2},\qquad
+  \tau=\frac{\sqrt2-1}{2},
+\]
+and, for \(h\geq0\), put
+\[
+  D(h)=\sqrt{a^2+h^2},\qquad P(h)=ah.
+\]
+Suppose \(H\geq0\) has the following property: for every \(0\leq h<H\), at
+least one of the following two sets of inequalities holds:
+\[
+  D(h)<m,\qquad P(h)\leq m\tau d,
+\]
+or
+\[
+\begin{gathered}
+  D(h)<m,\qquad \frac{P(h)}{D(h)}\geq\tau,\qquad
+  P(h)\leq \frac{md}{2},\qquad
+  m^2d^2\geq2(m-1)P(h),\\
+  D(h)+\frac{2(m-1)P(h)}{D(h)}
+  <1+(m-1)\sqrt2 .
+\end{gathered}
+\]
+Then
+\[
+  \mathcal T_k(a)\geq H.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix \(0\leq h<H\).  If the first displayed pair of inequalities holds, then
+Corollary~\ref{cor:short-offset-chord-strip}, with \(w=a\), gives
+\[
+  \Nmax(a,h)\leq m=k-1.
+\]
+If the second displayed set of inequalities holds, then
+Theorem~\ref{thm:chord-strip} gives the same conclusion.  Thus no height
+\(h<H\) can contain \(k\) centers in width \(a\).  Taking the infimum over
+all feasible heights gives \(\mathcal T_k(a)\geq H\).
+\end{proof}
+

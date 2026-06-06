@@ -1,0 +1,414 @@
+\section{Integer-grid patterns are not jumps}
+
+The first place one might look for a jump is an integer grid.  For example, six
+centers fit in a \(2\times1\) rectangle, and the axis-parallel grid itself
+cannot simply be squeezed horizontally.  The following construction shows that
+this apparent obstruction is not real: every rectangular integer grid, and in
+fact every finite subset of one, has a nearby tilted version with slightly
+smaller width and only slightly larger height.
+
+\begin{proposition}[Tilted rectangular grids]
+\label{prop:tilted-rectangular-grids}
+Let \(q,r\geq2\), let \(0<c\leq1\), and put
+\[
+  s=\sqrt{1-c^2}.
+\]
+Then
+\[
+  \Nmax\left((q-1)c,\frac{r-1}{c}+(q-1)s\right)\geq qr.
+\]
+\end{proposition}
+
+\begin{proof}
+Use the common square axes
+\[
+  u=(c,s),\qquad v=(-s,c),
+\]
+and place centers at
+\[
+  P_{m,n}=\left(mc,\,ms+\frac n c\right),
+  \qquad
+  0\leq m<q,\quad 0\leq n<r .
+\]
+The horizontal span is \((q-1)c\), and the vertical span is
+\((q-1)s+(r-1)/c\).
+
+It remains to check disjointness.  The difference between two centers is
+\[
+  P_{m',n'}-P_{m,n}
+  =
+  (m'-m)u+(n'-n)\left(0,\frac1c\right).
+\]
+If \(n'=n\), then \(m'\ne m\), and the projection onto \(u\) has absolute value
+\[
+  |m'-m|\geq1.
+\]
+If \(n'\ne n\), then the projection onto \(v\) has absolute value
+\[
+  \left|(n'-n)\left(0,\frac1c\right)\cdot v\right|
+  =
+  |n'-n|\geq1,
+\]
+because \(u\cdot v=0\) and \((0,1/c)\cdot v=1\).  Thus every pair is separated
+by at least one unit on a common square axis.
+\end{proof}
+
+\begin{proposition}[Tilted finite grid patterns]
+\label{prop:tilted-finite-grid-patterns}
+Let \(S\) be a finite subset of the integer rectangle
+\[
+  \{0,\ldots,q\}\times\{0,\ldots,r\},
+\]
+where \(q\geq1\) and \(r\geq0\).  Let \(0<c\leq1\), and put
+\[
+  s=\sqrt{1-c^2}.
+\]
+Then
+\[
+  \Nmax\left(qc,\frac r c+qs\right)\geq |S|.
+\]
+\end{proposition}
+
+\begin{proof}
+Use the same common square axes as in
+Proposition~\ref{prop:tilted-rectangular-grids},
+\[
+  u=(c,s),\qquad v=(-s,c),
+\]
+and place the point \((m,n)\in S\) at
+\[
+  P_{m,n}=\left(mc,\,ms+\frac n c\right).
+\]
+The horizontal span is at most \(qc\), and the vertical span is at most
+\[
+  qs+\frac r c.
+\]
+If \((m,n)\ne(m',n')\), then either \(n=n'\), in which case projection onto
+\(u\) separates the two centers by \(|m-m'|\geq1\), or \(n\ne n'\), in which
+case projection onto \(v\) separates them by \(|n-n'|\geq1\).  Thus the
+corresponding unit squares are interior-disjoint.
+\end{proof}
+
+\begin{corollary}[No finite grid-pattern jump from the left]
+\label{cor:no-finite-grid-pattern-jump-from-left}
+Let \(S\subset\mathbb Z^2\) be finite, with \(k=|S|\).  Suppose its horizontal
+and vertical spans are \(q\geq1\) and \(r\geq0\).  Then, for \(0<a\leq q\),
+\[
+  \mathcal T_k(a)
+  \leq
+  \frac{rq}{a}+q\sqrt{1-\frac{a^2}{q^2}}.
+\]
+Consequently
+\[
+  \limsup_{a\uparrow a_0}\mathcal T_k(a)
+  \leq
+  \frac{rq}{a_0}+q\sqrt{1-\frac{a_0^2}{q^2}}
+  \qquad(0<a_0\leq q).
+\]
+In particular, if the tilted pattern at \(a_0\) realizes the threshold value on
+the right-hand side, then \(\mathcal T_k\) is continuous from the left at
+\(a_0\).  The untilted case \(a_0=q\) says that, if the original grid pattern
+realizes \(\mathcal T_k(q)=r\), then there is no left jump at \(q\).
+\end{corollary}
+
+\begin{proof}
+Translate \(S\) so that it lies in
+\(\{0,\ldots,q\}\times\{0,\ldots,r\}\), and apply
+Proposition~\ref{prop:tilted-finite-grid-patterns} with \(c=a/q\).  The
+limsup statement follows by letting \(a\uparrow a_0\), because the displayed
+upper-bound function is continuous on \((0,q]\).  If equality holds at
+\(a_0\), lower semicontinuity from
+Proposition~\ref{prop:threshold-right-continuity} supplies the matching lower
+bound for the left limit.
+\end{proof}
+
+\begin{proposition}[Grid-capacity threshold points are not jumps]
+\label{prop:grid-capacity-threshold-points-not-jumps}
+Let \(a>0\), and put
+\[
+  b=\mathcal T_k(a)
+\]
+for some \(k\geq1\).  If
+\[
+  k\leq(\floor a+1)(\floor b+1),
+\]
+then \(\mathcal T_k\) is continuous at \(a\).
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+  q=\floor a,\qquad r=\floor b .
+\]
+Choose a \(k\)-point subset \(S\) of the integer grid
+\[
+  \{0,\ldots,q\}\times\{0,\ldots,r\}.
+\]
+This is possible by the displayed inequality.  If \(k=1\), one center has
+horizontal span \(0<a\), so \(\mathcal T_1\) is continuous at \(a\).  Thus
+assume \(k\geq2\).  If \(q\geq1\), choose \(S\) to include \((0,0)\) and
+\((q,0)\), so that its horizontal span is \(q\); this is possible because the
+grid has at least \(k\) points.
+If \(q=0\), then all points of \(S\) may be placed in one vertical column.  Its
+horizontal span is \(0<a\) and its vertical span is at most \(r\leq b\), so
+\(\mathcal T_k(x)\leq b\) for some \(x<a\).
+
+Now suppose \(q\geq1\).  If \(a>q\), the same integer-grid packing has
+horizontal span at most \(q<a\) and vertical span at most \(r\leq b\), again
+giving \(\mathcal T_k(x)\leq b\) for some \(x<a\).  It remains only to treat
+the integral case \(a=q\).  Apply
+Corollary~\ref{cor:no-finite-grid-pattern-jump-from-left} to \(S\).  For
+\(x<q\) sufficiently close to \(q\), it gives a \(k\)-packing in a rectangle
+of width \(x\) and height
+\[
+  \frac{rq}{x}+q\sqrt{1-\frac{x^2}{q^2}},
+\]
+which tends to \(r\leq b\) as \(x\uparrow q\).  Thus, for every
+\(\varepsilon>0\), a sufficiently close \(x<q=a\) gives a packing in
+\[
+  R_{x,b+\varepsilon}.
+\]
+
+In every case, monotonicity then gives
+\[
+  \limsup_{x\uparrow a}\mathcal T_k(x)\leq b.
+\]
+Lower semicontinuity from Proposition~\ref{prop:threshold-right-continuity}
+gives the reverse inequality for the left limit, so \(\mathcal T_k\) is
+continuous at \(a\).
+\end{proof}
+
+\begin{corollary}[Center-bound excess needed for a jump]
+\label{cor:center-bound-excess-needed-for-jump}
+Let \(a>0\), put \(b=\mathcal T_k(a)\), and write
+\[
+  q=\floor a,\qquad r=\floor b .
+\]
+If
+\[
+  (a+1)(b+1)<(q+1)(r+1)+1,
+\]
+then \(\mathcal T_k\) is continuous at \(a\).  Equivalently, any discontinuity
+must satisfy
+\[
+  (a+1)(\mathcal T_k(a)+1)\geq
+  (\floor a+1)(\floor{\mathcal T_k(a)}+1)+1 .
+\]
+\end{corollary}
+
+\begin{proof}
+Since \(k\) centers fit in \(R_{a,b}\), the center-bound theorem gives
+\[
+  k\leq(a+1)(b+1).
+\]
+The strict displayed hypothesis and integrality of \(k\) imply
+\[
+  k\leq(q+1)(r+1).
+\]
+Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} now applies.
+The equivalent necessary condition is just the contrapositive.
+\end{proof}
+
+\begin{corollary}[Fractional excess needed for a jump]
+\label{cor:fractional-excess-needed-for-jump}
+Let \(a>0\), put \(b=\mathcal T_k(a)\), and write
+\[
+  a=q+\alpha,\qquad b=r+\beta,
+\]
+where \(q,r\) are nonnegative integers and \(0\leq\alpha,\beta<1\).  If
+\[
+  \alpha(r+1)+\beta(q+1)+\alpha\beta<1,
+\]
+then \(\mathcal T_k\) is continuous at \(a\).  Equivalently, any discontinuity
+must satisfy
+\[
+  \alpha(r+1)+\beta(q+1)+\alpha\beta\geq1.
+\]
+In particular, if \(a\) is an integer, then any discontinuity at \(a\) must
+have
+\[
+  \{\mathcal T_k(a)\}\geq\frac1{a+1},
+\]
+and if \(\mathcal T_k(a)\) is an integer, then any discontinuity at \(a\) must
+have
+\[
+  \{a\}\geq\frac1{\mathcal T_k(a)+1}.
+\]
+\end{corollary}
+
+\begin{proof}
+The identity
+\[
+  (a+1)(b+1)
+  =
+  (q+1)(r+1)+\alpha(r+1)+\beta(q+1)+\alpha\beta
+\]
+turns Corollary~\ref{cor:center-bound-excess-needed-for-jump} into the first
+two assertions.  If \(a\) is an integer, then \(\alpha=0\), \(q=a\), and the
+necessary inequality becomes
+\[
+  \beta(a+1)\geq1.
+\]
+The case where \(b=\mathcal T_k(a)\) is an integer is symmetric.
+\end{proof}
+
+\begin{corollary}[Axis-parallel threshold packings are not jumps]
+\label{cor:axis-parallel-threshold-packings-not-jumps}
+Let \(a>0\), put \(b=\mathcal T_k(a)\), and suppose some
+threshold-realizing \(k\)-packing in \(R_{a,b}\) is realized by
+interior-disjoint axis-parallel unit squares.  Then \(\mathcal T_k\) is
+continuous at \(a\).
+\end{corollary}
+
+\begin{proof}
+Write \(q=\floor a\) and \(r=\floor b\).  Divide \([0,a]\) into \(q+1\)
+half-open intervals of length at most \(1\), using the singleton \(\{q\}\) as
+the last interval when \(a=q\); do the same for \([0,b]\).  If two centers of
+the axis-parallel packing lay in the same resulting rectangle, their
+horizontal and vertical coordinate differences would both be \(<1\), so the
+corresponding axis-parallel unit squares would have overlapping interiors.
+Hence
+\[
+  k\leq(q+1)(r+1).
+\]
+Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} now applies.
+\end{proof}
+
+\begin{corollary}[Axis-parallel inactive minimizers do not exist]
+\label{cor:axis-parallel-inactive-minimizers-impossible}
+Let a \(k\)-packing be realized by interior-disjoint axis-parallel unit
+squares.  Suppose its horizontal center span is \(A>0\), its vertical center
+span is \(B<Y\), and its horizontal span is minimal among all \(k\)-packings
+with vertical center span at most \(Y\).  This is impossible.
+\end{corollary}
+
+\begin{proof}
+Translate the centers into \(R_{A,B}\), and write
+\[
+  q=\floor A,\qquad r=\floor B .
+\]
+Partition \([0,A]\) and \([0,B]\) as in the proof of
+Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps}.  Since the
+squares are axis-parallel, at most one center lies in each product cell, so
+\[
+  k\leq(q+1)(r+1).
+\]
+Choose a \(k\)-point subset \(S\) of the integer rectangle
+\[
+  \{0,\ldots,q\}\times\{0,\ldots,r\}.
+\]
+
+If \(q<A\), the corresponding axis-parallel grid packing has horizontal span
+at most \(q<A\) and vertical span at most \(r\leq B<Y\), contradicting the
+minimality of \(A\).
+
+It remains to consider the case \(q=A\).  Since \(A>0\), we have \(q\geq1\).
+Apply Proposition~\ref{prop:tilted-finite-grid-patterns} to \(S\).  For
+\(c<1\) sufficiently close to \(1\), it gives a packing with horizontal span
+at most \(qc<A\) and vertical span at most
+\[
+  \frac r c+q\sqrt{1-c^2}.
+\]
+This last quantity tends to \(r\leq B<Y\) as \(c\uparrow1\), so for \(c\)
+close enough to \(1\) it is still \(<Y\).  This again contradicts the
+minimality of \(A\).
+\end{proof}
+
+\begin{corollary}[Algebraic obstructions are not axis-parallel]
+\label{cor:algebraic-obstructions-not-axis-parallel}
+If \(\mathcal T_k\) is discontinuous, then the algebraic inactive-minimizer
+witness in
+Corollary~\ref{cor:algebraic-local-obstruction-normal-form} can be chosen so
+that its squares are not all axis-parallel.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:algebraic-local-obstruction-normal-form} gives an
+algebraic inactive width minimizer.  If all of its squares were axis-parallel,
+Corollary~\ref{cor:axis-parallel-inactive-minimizers-impossible} would give a
+contradiction.
+\end{proof}
+
+\begin{corollary}[Integer rectangular-grid capacity points]
+\label{cor:integer-rectangular-grid-capacity-points}
+For all integers \(q\geq1\) and \(r\geq0\),
+\[
+  \mathcal T_{(q+1)(r+1)}(q)=r,
+\]
+and this threshold is continuous at \(q\).
+\end{corollary}
+
+\begin{proof}
+The axis-parallel \((q+1)\times(r+1)\) center grid in \(R_{q,r}\) gives
+\[
+  \mathcal T_{(q+1)(r+1)}(q)\leq r.
+\]
+If \(b<r\), then the center-bound theorem gives
+\[
+  \Nmax(q,b)\leq(q+1)(b+1)<(q+1)(r+1),
+\]
+so the threshold is exactly \(r\).  Continuity at \(q\) follows from
+Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps}, since
+\[
+  (q+1)(r+1)=(\floor q+1)(\floor r+1).
+\]
+\end{proof}
+
+\begin{corollary}[No jump at the zero-height endpoint]
+\label{cor:no-zero-height-endpoint-jump}
+For every \(k\geq1\), the threshold \(\mathcal T_k\) is continuous at
+\(a=k-1\).  More explicitly, for \(k\geq2\) and \(0<a\leq k-1\),
+\[
+  \mathcal T_k(a)
+  \leq
+  (k-1)\sqrt{1-\frac{a^2}{(k-1)^2}},
+\]
+and therefore
+\[
+  \lim_{a\uparrow k-1}\mathcal T_k(a)=0=\mathcal T_k(k-1).
+\]
+\end{corollary}
+
+\begin{proof}
+The case \(k=1\) is immediate from
+Proposition~\ref{prop:first-two-global-thresholds}.  For \(k\geq2\), apply
+Corollary~\ref{cor:no-finite-grid-pattern-jump-from-left} to the row
+\[
+  S=\{0,1,\ldots,k-1\}\times\{0\},
+\]
+which has horizontal span \(q=k-1\) and vertical span \(r=0\).  This gives the
+displayed upper bound.  The right-hand side tends to \(0\) as
+\(a\uparrow k-1\), while \(\mathcal T_k\geq0\).  Finally,
+\(\mathcal T_k(k-1)=0\), because \(k\) centers at
+\[
+  (0,0),(1,0),\ldots,(k-1,0)
+\]
+are realized by touching axis-parallel unit squares.
+\end{proof}
+
+\begin{corollary}[No grid jump from the left]
+\label{cor:no-grid-jump-from-left}
+Let \(q,r\geq2\).  For \(0<a\leq q-1\),
+\[
+  \mathcal T_{qr}(a)
+  \leq
+  \frac{(r-1)(q-1)}{a}
+  +(q-1)\sqrt{1-\frac{a^2}{(q-1)^2}}.
+\]
+In particular,
+\[
+  \limsup_{a\uparrow q-1}\mathcal T_{qr}(a)\leq r-1
+  =\mathcal T_{qr}(q-1).
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:tilted-rectangular-grids} with
+\(c=a/(q-1)\).  At \(a=q-1\), the ordinary \(q\times r\) integer grid gives
+\(\mathcal T_{qr}(q-1)\leq r-1\), while the center bound gives
+\[
+  \Nmax(q-1,b)\leq q(b+1)<qr
+\]
+whenever \(b<r-1\).  Hence \(\mathcal T_{qr}(q-1)=r-1\).
+\end{proof}
+

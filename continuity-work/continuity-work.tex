@@ -1,0 +1,56 @@
+\documentclass[11pt,oneside]{book}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Nmax}{N_{\max}}
+\newcommand{\Smax}{S_{\max}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\rect}[2]{R_{#1,#2}}
+
+\title{Continuity Work Notes}
+\author{Square Facts}
+\date{}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\frontmatter
+\maketitle
+\tableofcontents
+
+\clearpage
+\hypersetup{pageanchor=true}
+\mainmatter
+
+\input{continuity-work/tex/01-threshold-basics}
+\input{continuity-work/tex/02-first-thresholds}
+\input{continuity-work/tex/03-exact-strip-ranges}
+\input{continuity-work/tex/04-local-squeezing}
+\input{continuity-work/tex/05-grid-patterns-not-jumps}
+\input{continuity-work/tex/06-width-two-stress-test}
+\input{continuity-work/tex/07-open-problems-and-directions}
+
+\end{document}

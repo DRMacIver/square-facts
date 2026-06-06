@@ -1,0 +1,1173 @@
+\section{What remains open}
+
+Proposition~\ref{prop:threshold-right-continuity} reduces the general
+continuity question to left continuity, and
+Proposition~\ref{prop:squeezing-criterion} reduces that to a concrete local
+deformation problem for threshold-realizing packings.  This reduction is
+complete at the finite-order level:
+Proposition~\ref{prop:finite-order-squeezing-completeness} says that
+continuity at \(a\) is equivalent to the existence of a threshold-realizing
+packing with horizontal slack or a finite-order pathwise squeeze.  The
+variational formulation is also exact:
+Corollary~\ref{cor:equivalent-discontinuity-forms} says that, for fixed \(k\),
+discontinuity, a positive flat interval of \(\mathcal T_k\), and a
+positive-width inactive width minimizer are equivalent obstructions.  The first
+thresholds do not show any jump:
+\(\mathcal T_1,\mathcal T_2,\mathcal T_3,\mathcal T_4\) are continuous, and
+the explicit formulas above have only finitely many smooth pieces.  More
+generally,
+Proposition~\ref{prop:threshold-semialgebraic-finiteness} shows
+that any jumps for fixed \(k\) form a finite set.  The algebraic refinement in
+Proposition~\ref{prop:threshold-algebraic-branches} and
+Corollary~\ref{cor:threshold-jump-data-algebraic} shows that any remaining jump
+would be an algebraic event: the threshold graph lies on finitely many
+algebraic arcs, and the jump width, jump height, and left limit would all be
+real algebraic numbers.  Positive flat intervals are likewise finite algebraic
+features by Corollary~\ref{cor:threshold-flat-interval-data-algebraic}: for
+fixed \(k\), their endpoints and constant threshold value are real algebraic.
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} strengthens this
+from scalar data to packing data: if a discontinuity exists, then there is an
+inactive width-minimizer witness whose center coordinates and orientation
+coordinates are all real algebraic, and it comes with algebraic shelf data
+\(B<Y\) satisfying \(\mathcal T_k(B)=\mathcal T_k(Y)\).  After applying the
+local reductions to that same witness,
+Corollary~\ref{cor:algebraic-local-obstruction-normal-form} gives a single
+normal form for any counterexample: an algebraic inactive minimizer that is
+horizontally braced, whose unused height interval avoids the exact strip
+ranges, fails the finite-order squeeze tests, and satisfies the local
+obstruction trichotomy.  The shelf data can also be chosen to satisfy the
+rotated-lattice lower-left capacity restrictions of
+Corollary~\ref{cor:algebraic-shelf-rotated-lattice-capacity} and the
+construction-envelope restrictions of
+Corollary~\ref{cor:algebraic-shelf-construction-envelopes}; indeed, by
+Corollary~\ref{cor:algebraic-shelves-inherit-lower-envelopes}, the same
+algebraic shelf lies strictly below every left-approaching lower-bound
+envelope at the jump width.
+In particular,
+Corollary~\ref{cor:countably-many-bad-widths} shows that the widths at which
+any threshold function can jump form a countable algebraic set, and every
+transcendental width, indeed almost every width, is settled for all \(k\)
+simultaneously.  The exact strip formulas also rule out jumps while the fixed
+side lies in
+\([0,(\sqrt2-1)/2]\) or in \([1/\sqrt2,1]\).  By
+Corollary~\ref{cor:no-jump-with-exact-strip-threshold-height}, a jump shelf
+also cannot cross those exact-strip ranges: necessarily
+\(\mathcal T_k(a)\geq(\sqrt2-1)/2\), and either the left limit is at most
+\(1/\sqrt2\) or the threshold height is at least \(1\).  More generally,
+Corollary~\ref{cor:inactive-minimizer-exact-strip-height-exclusion} gives the
+same exclusion for the unused height interval of any positive-width inactive
+minimizer.  The same shelf
+argument gives the constructive equality test in
+Corollary~\ref{cor:left-approaching-constructions-no-jump}: if a known family
+of \(k\)-packings approaches \((a,\mathcal T_k(a))\) from widths below \(a\),
+then there is no jump at \(a\).  Combined with the elementary diagonal-chain
+construction, the shelf argument shows in
+Corollary~\ref{cor:jump-shelf-diagonal-envelope} that a jump must lie strictly
+below the diagonal-chain threshold envelope.  Nor can a jump come merely from
+a finite tilted grid pattern, by
+Corollary~\ref{cor:no-finite-grid-pattern-jump-from-left}.
+More generally,
+Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} rules out any
+threshold point whose value is already explained by the integer-grid capacity
+of the floored rectangle:
+\[
+  k\leq(\floor a+1)(\floor{\mathcal T_k(a)}+1).
+\]
+By Corollary~\ref{cor:center-bound-excess-needed-for-jump}, a jump must
+therefore have at least one full center of excess in the global center bound
+over this floored grid capacity.
+Equivalently, by
+Corollary~\ref{cor:fractional-excess-needed-for-jump}, if
+\[
+  a=q+\alpha,\qquad \mathcal T_k(a)=r+\beta
+  \qquad(0\leq\alpha,\beta<1),
+\]
+then a jump must satisfy
+\[
+  \alpha(r+1)+\beta(q+1)+\alpha\beta\geq1.
+\]
+As a consequence,
+Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} excludes
+threshold packings whose squares are all axis-parallel, while
+Corollary~\ref{cor:axis-parallel-inactive-minimizers-impossible} gives the
+stronger variational statement that an inactive width minimizer cannot be
+entirely axis-parallel.  Thus, by
+Corollary~\ref{cor:algebraic-obstructions-not-axis-parallel}, the algebraic
+normal-form obstruction also has to include at least one genuinely tilted
+square.
+Corollary~\ref{cor:integer-rectangular-grid-capacity-points} settles every
+exact integer rectangular-grid capacity point.
+
+\subsection{Promising directions}
+
+The reductions above suggest several ways of attacking the remaining
+continuity problem without committing to a full contact-graph atlas.  The most
+promising targets are structural: they try to rule out the inactive-minimizer
+normal form itself, rather than to classify all possible small examples.
+Here is the current working list, in roughly decreasing order of expected
+payoff.
+
+There are also several more speculative leads worth keeping visible.  These
+are not yet proof strategies, but each points to a possible way of replacing
+contact-graph enumeration by a reusable invariant.
+
+\begin{itemize}
+\item
+\textbf{Algebraic branch certificates.}
+For a fixed qualitative contact type, support pattern, and width \(a\), the
+height-minimizing rectangle problem should be a semialgebraic optimization
+problem.  On any zero-dimensional or regular branch, the optimal height ought
+to satisfy polynomial equations obtained by eliminating centers, orientations,
+and multipliers; Proposition~\ref{prop:fixed-active-type-algebraic-heights}
+and Corollary~\ref{cor:fixed-contact-graph-algebraic-height} give this
+algebraic-height reduction, while
+Corollary~\ref{cor:finite-stress-certificates-algebraic} says the associated
+finite stress multipliers can also be chosen algebraically at a discontinuity
+witness.  The useful question is therefore not whether algebraic certificates
+exist, but whether their discriminants and resultants can detect jump walls or
+inactive minimizers without enumerating the whole branch atlas.
+
+\item
+\textbf{A dual certificate for height slack.}
+The inactive-minimizer formulation suggests a min-width primal problem with a
+height cap that has zero multiplier.  A stronger dual statement might say that
+any horizontal-load certificate with zero height load either decomposes into
+one of the cyclic/span-stress alternatives already isolated here, or can be
+converted directly into a width-decreasing perturbation.  This would make the
+duality theorem itself the main obstruction, rather than the contact graph.
+
+\item
+\textbf{Generic perturbation away from singularity.}
+The current finite-cover argument has to handle singular active charts.  It may
+be better to prove that a genuine inactive minimizer can be approximated, or
+replaced at the same width and smaller unused height, by a regular one unless
+it already contains an explicit cyclic singular stress.  That would turn
+singular charts from cases into a compactness boundary phenomenon.
+
+\item
+\textbf{Stress topology instead of contact topology.}
+A contact graph may be large and unhelpful, while the positive stress support
+is forced to transmit one unit of horizontal load.  A promising invariant is
+therefore the topology of the stressed subgraph: bridges, cyclic cores,
+circulations, exposed leaves, and signed projection walks.  The hope is that
+only this smaller stressed object needs classification.
+
+\item
+\textbf{Robustify the disk squeeze.}
+The disk-center squeeze shows that center distances alone cannot create a
+jump.  A possible route is to start with that disk squeeze and ask which square
+orientation constraints fail to lift.  If every failure produces one of the
+finite stress certificates, this would give a conceptually clean derivation of
+the obstruction trichotomy.
+
+\item
+\textbf{Search for minimal bad stresses, not minimal bad packings.}
+Computation should try to minimize the stressed obstruction after quotienting
+by translations, rotations, exposed-side choices, and unstressed contacts.
+Small impossible stress motifs would be much more reusable than small packing
+instances.  Conversely, a feasible minimal stress motif would give a focused
+target for exact algebraic reconstruction.
+
+\item
+\textbf{Use first-jump symmetry as a rigidity amplifier.}
+At a first discontinuity, the symmetric shelf forces both a horizontal and a
+vertical interpretation of the same flat interval.  Combining the two inactive
+minimizer structures might force simultaneous horizontal and vertical stress
+certificates, producing stronger angular equations than either direction gives
+alone.
+\end{itemize}
+
+\begin{enumerate}
+\item
+\textbf{Turn the finite stress obstruction into a contradiction.}
+Corollary~\ref{cor:discontinuity-finite-stress-obstruction} is the cleanest
+target: every discontinuity gives an algebraic inactive minimizer, and every
+side-axis chart in a finite local cover carries one of three certificates:
+pure internal singular stress, tilted stressed cycle, or horizontal
+selected-axis spanning stress.  The most direct route to continuity is
+therefore to prove that none of these certificates is compatible with
+positive-width inactivity.  This is made precise in
+Corollary~\ref{cor:finite-branchwise-obstruction-continuity-criterion}.
+
+\item
+\textbf{Understand singular stresses rather than enumerate singular charts.}
+The irregular alternative is the least geometric part of the current
+trichotomy.  Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress}
+already converts every singular stress with positive exposed load into the
+same normalized span-stress patterns that occur in the regular case.  What
+remains is the pure internal singularity: a finite nonnegative dependence
+among active separations and support-sign constraints, with no left or right
+support load.  Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}
+shows that if such a singularity uses any separation margin, then every
+positive separation edge lies on a cycle, and
+Corollary~\ref{cor:forest-side-axis-chart-obstruction-reduction} removes even
+that possibility on forest charts.  A useful next theorem would convert the
+remaining support-sign-only or cyclic internal singularity into either a
+genuine squeeze or an impossible local degeneracy.
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons} reduces the
+positive-separation part further: after suppressing degree-two transmitters,
+one is left either with an unbranched common-axis cycle or with a branching
+core of minimum degree \(3\).
+Corollary~\ref{cor:rank-one-pure-singular-supports-unbranched} says that
+rank-one support components always fall on the first side of this split, so
+branching pure singular obstructions must contain at least two independent
+cycles.
+Corollary~\ref{cor:pure-singular-cycle-rank-branch-excess} makes this precise:
+the extra cycle rank is exactly half the total branch excess of the contracted
+skeleton.
+Corollary~\ref{cor:rank-two-pure-singular-branch-core} then isolates the first
+branching target: a rank-two pure singular branch core is only a theta core or
+a figure-eight core.
+Corollary~\ref{cor:pure-singular-branch-vertices-equilibrate} then turns that
+target into a local force problem: theta cores require matched triple
+equilibria at the two branch vertices, while figure-eight cores require one
+four-half-edge equilibrium at the shared branch vertex.
+Corollary~\ref{cor:pure-singular-branch-skeleton-cycle-rank-size} records the
+corresponding size control: after suppressing transmitters, a rank-\(\rho\)
+branch core has only \(O(\rho)\) vertices and edges.
+The simple-cycle subcase is already quite constrained:
+Corollary~\ref{cor:pure-singular-simple-triangles-impossible} removes lengths
+\(3\) and \(5\), while
+Corollary~\ref{cor:pure-singular-odd-cycles-sign-count-balanced} says the first
+odd survivor, length \(7\), must carry a \(3\)-against-\(4\) signed projection
+balance with large minority lengths.
+For acyclic side-axis choices, support signs can be chosen regularly by
+Lemma~\ref{lem:support-sign-branches-can-be-regular}, so the singular branch
+disappears and the only remaining obstruction is horizontal span stress; this
+is the content of
+Corollary~\ref{cor:forest-side-axis-alternatives-force-horizontal-spans}.
+Equivalently, such an acyclic branch must contain a left-to-right path of
+active contacts with horizontal selected axes, by
+Corollary~\ref{cor:acyclic-side-axis-alternatives-force-horizontal-selected-paths}.
+By
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching}, this path
+also satisfies signed horizontal projection-touching equations.  This connects
+the variational obstruction directly to the later coefficient tests for signed
+horizontal paths; the remaining issue is not the path geometry itself, but
+whether other contacts attached to the path obstruct the corresponding
+squeeze.
+In the isolated case,
+Corollary~\ref{cor:isolated-acyclic-stress-paths-squeezed-or-extreme} says
+precisely what can survive: positive path coefficients must sit at horizontal
+support minimum \(1/2\), and negative coefficients at the diagonal maximum
+\(1/\sqrt2\).
+For a discontinuity witness this is no longer merely an isolated-chain fact:
+Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme} rules out
+the coefficient-squeezable case whenever the acyclic stress path is isolated
+and globally spanning in the full packing.
+Corollary~\ref{cor:inactive-isolated-acyclic-stress-paths-backtrack} removes
+the monotone isolated case entirely, using the projection-touching chain
+squeeze.  Thus an acyclic horizontal stress obstruction must either interact
+with additional contacts off the path or contain a horizontal backtrack.
+The sign sequence of an isolated survivor is also constrained by
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-extreme}: it
+starts and ends with forward steps, and any backtracking run longer than one
+edge forces a diagonal square at an interior vertex.
+By
+Corollary~\ref{cor:isolated-acyclic-stress-path-walk-stays-inside}, the
+corresponding signed edge-length walk must stay between the two exposed sides
+throughout.  This makes the remaining isolated acyclic obstruction a bounded
+one-dimensional zigzag with endpoint support constraints, rather than an
+arbitrary path.
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-paid} adds that
+each negative run has to be no longer than the net progress already made and
+the net progress still remaining.
+The shortest isolated zigzag is almost degenerate by
+Corollary~\ref{cor:shortest-isolated-stress-zigzags-axis-minimal}: its sign
+sequence is \(+,-,+\), its full span is \(1\), and all four path vertices have
+horizontal support radius \(1/2\).
+Corollary~\ref{cor:four-edge-isolated-stress-zigzags-impossible} removes the
+next length, so an isolated acyclic horizontal obstruction must either be this
+degenerate three-edge pattern, have at least five edges, or fail isolation by
+interacting with additional contacts.
+
+\item
+\textbf{Exploit the tilted-cycle circulation.}
+Tilted stressed contacts carry a vertical circulation, so they cannot appear
+as isolated bridges or leaves.  This suggests a local obstruction theorem for
+tilted cycles: angular stationarity, unit-square support geometry, and
+positive vertical circulation may force a deformation or an impossible sign
+pattern.
+
+\item
+\textbf{Exploit the horizontal-span alternative as a one-dimensional load
+path.}
+When the stressed spanning component has only horizontal selected axes, the
+stress behaves like horizontal cut flux through a tree or cyclic core.  The
+promising question is whether such a load path can exist while all vertical
+constraints remain inactive, especially once exposed leaves and free vertices
+are forced into axis-or-diagonal configurations.  In the tree case,
+Corollary~\ref{cor:horizontal-tree-stresses-load-branch-skeleton} makes the
+right reduced object explicit: first contract load-free degree-two runs, then
+study the exposed-load and branch skeleton.  By
+Corollary~\ref{cor:horizontal-tree-skeletons-carry-signed-cut-flow}, this
+skeleton is a signed cut-flow object: every edge is paid for by a nonzero
+left-minus-right load imbalance.  Equivalently,
+Corollary~\ref{cor:horizontal-tree-skeletons-kirchhoff-balance} turns it into
+a nonzero Kirchhoff flow with divergence equal to exposed load, and
+Corollary~\ref{cor:horizontal-tree-skeleton-leaves-carry-exposed-load} makes
+the skeleton leaves genuine exposed-load endpoints, with the endpoint flow
+sign fixed by
+Corollary~\ref{cor:horizontal-tree-skeleton-leaf-flow-signs}.  Orienting
+edges by positive flow, as in
+Corollary~\ref{cor:horizontal-tree-skeleton-positive-flow-orientation}, turns
+the same skeleton into a directed source-to-sink object: every edge separates a
+net left-loaded tail side from a net right-loaded head side.  Finally,
+Corollary~\ref{cor:horizontal-tree-skeleton-edges-on-load-paths} extracts the
+usable one-dimensional object from that directed tree: every skeleton edge is
+contained in a directed load path from positive exposed load to negative
+exposed load.  The weighted path decomposition in
+Corollary~\ref{cor:horizontal-tree-skeleton-flow-path-decomposition} goes one
+step further: branch skeletons can be treated as positive sums of such
+source-to-sink paths.  This suggests attacking horizontal tree obstructions by
+path deformation or path compression, rather than by enumerating possible
+branch skeletons.
+Corollary~\ref{cor:horizontal-tree-skeleton-branching-needs-branching-load}
+sharpens the same point: tree branching is impossible unless the exposed load
+itself has at least two sources or at least two sinks in the reduced skeleton.
+In the complementary single-source single-sink case,
+Corollary~\ref{cor:horizontal-tree-single-source-sink-one-edge} collapses the
+reduced skeleton to one edge, bringing the obstruction back to the horizontal
+path-squeezing tests.
+Corollary~\ref{cor:inactive-single-source-tree-stresses-zigzag-extreme} makes
+that reduction explicit for inactive minimizers: an isolated single-source
+tree path must be coefficient-extreme and backtracking.
+Corollary~\ref{cor:inactive-single-source-tree-stress-residual-alternatives}
+then identifies the remaining nonisolated obstructions as repeated exposed
+vertices, path attachments, or a separate off-path spanning contact component.
+The repeated exposed-vertex case itself contains a balanced side-return
+excursion by
+Corollary~\ref{cor:single-source-tree-repeated-side-balanced-excursion}.
+
+\item
+\textbf{Look for a global unjamming deformation.}
+Instead of following individual contact graphs, try to use the unused vertical
+height directly: expand slightly upward, rotate or translate tilted squares,
+and decrease horizontal span.  A successful theorem would probably imply the
+finite-order squeeze condition without discovering the squeeze by case
+analysis.
+
+\item
+\textbf{Use analytic branches only for identities, not for atlas chasing.}
+Semialgebraicity reduces a hypothetical jump wall to finitely many analytic
+branches after fixing exposed sets, side axes, and obstruction type.  The
+promising use of this is to differentiate branch equations and stress
+certificates until an invariant becomes impossible; the less promising use is
+to enumerate all branches point by point.
+
+\item
+\textbf{Use first-discontinuity recursion as a scalar amplifier.}
+If \(k\) is minimal with a jump, all lower thresholds are continuous.  That
+should make shelf and lower-left capacity obstructions sharper than they are
+in isolation, especially when combined with separated sums, block splits, and
+known exact small thresholds.
+
+\item
+\textbf{Use computation only to extract repeated certificates.}
+Numerical or LP searches should be aimed at finding recurring stress supports,
+sign patterns, and scalar survivor bands that suggest general lemmas.  A
+large catalogue of \(k=5\) contact cases would be evidence-gathering, not a
+credible proof strategy by itself.
+\end{enumerate}
+
+The rest of this subsection expands these items.  The common theme is that a
+counterexample should be treated as a variational equilibrium first and as a
+contact graph only second.
+
+\begin{enumerate}
+\item
+\textbf{A KKT/Farkas theorem for inactive minimizers.}
+Fix \(k\) and a height cap \(Y\), and minimize the horizontal span among
+\(k\)-packings whose vertical span is at most \(Y\).  At a positive-width
+inactive minimizer the height constraint has slack, so the active constraints
+are the left and right supports and the touching constraints between squares.
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress} gives the first
+formal version of this idea: in every smooth active chart there is either a
+normalized span stress balancing the two exposed sides, or an abnormal
+certificate supported on singular active constraints.  Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}
+removes the abnormal alternative in any regular smooth active chart.  The
+remaining irregular alternative is also finite:
+Proposition~\ref{prop:irregular-active-chart-singular-stress} turns it into a
+singular stress certificate.  Positive-load singular stresses reduce to the
+same span-stress alternatives, and pure internal singular stresses have cyclic
+separation support.  Thus the desired next theorem would say that the
+remaining support-sign-only or cyclic internal singularity already gives a
+squeeze, and that no normalized span stress can occur unless the packing falls
+into one of the already excluded axis-parallel or locally squeezable regimes.
+Proposition~\ref{prop:normalized-span-stress-force-balance} and
+Corollary~\ref{cor:normalized-span-stress-cut-balance} give the geometric form
+of that target: a normalized contact-force equilibrium transmitting one unit
+of horizontal load across every separating cut.  By
+Corollary~\ref{cor:normalized-span-stress-spanning-component}, the positive
+stress support contains a left-to-right contact component, and
+Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} forces leaves of
+that support to carry horizontal contact forces.  More sharply,
+Corollary~\ref{cor:tilted-stress-vertical-circulation} says that the tilted
+part of the stress is a vertical circulation, so tilted stressed edges occur
+only in tilted stress cycles.
+Corollary~\ref{cor:span-stress-bridges-horizontal} says that every stressed
+bridge is horizontal cut flux, so every tilted stressed edge belongs to a
+stress cycle.
+Corollary~\ref{cor:span-stress-cycle-core-reduction} packages the graph-level
+consequence: outside the cyclic core, a normalized span stress is just
+horizontal cut flux through trees; inside the cyclic core, the tilted part is
+vertical circulation.
+Corollary~\ref{cor:span-stress-tilted-cycle-or-horizontal-span} then reduces
+the left-to-right part of any normalized span stress to two possibilities: a
+tilted stressed cycle, or a spanning stress component whose selected stressed
+axes are all horizontal.
+Corollary~\ref{cor:regular-inactive-tilted-cycle-or-horizontal-span} is the
+corresponding necessary condition for regular inactive-minimizer charts.
+Together with
+Proposition~\ref{prop:irregular-active-chart-singular-stress} and
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}, this gives the
+finite trichotomy of
+Corollary~\ref{cor:discontinuity-finite-stress-obstruction}: a discontinuity
+must produce an algebraic inactive minimizer whose side-axis charts carry a
+pure internal singular stress, a tilted stressed cycle, or a horizontal
+selected-axis spanning stress.  Singular stresses with positive exposed load
+are not a separate case, by
+Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress}; pure
+internal singular stresses have cyclic separation support by
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.
+The side-axis chart family is finite by
+Lemma~\ref{lem:side-axis-charts-finite-local-cover}, so a proof of continuity
+can aim at ruling out these three finite branchwise certificates.
+Equivalently, by
+Corollary~\ref{cor:normalized-span-stress-cycle-or-horizontal-leaf}, a stressed
+span either contains a cyclic core or is a tree span whose stressed edges are
+all horizontal; in the acyclic case,
+Corollary~\ref{cor:acyclic-span-stress-leaves-exposed-horizontal} also says
+all leaves are exposed.  The angular stationarity condition,
+Proposition~\ref{prop:normalized-span-stress-angular-stationarity}, sharpens
+this further: a free stressed leaf must be angularly critical for its unique
+stressed margin, and
+Proposition~\ref{prop:free-stressed-leaf-explicit-angular-form} turns this
+into a support-point alignment condition at a horizontal leaf.  In the
+leaf-supplied case,
+Corollary~\ref{cor:leaf-supplied-free-horizontal-leaves-aligned-support} makes
+the alignment literal; in the neighbour-supplied case,
+Corollary~\ref{cor:neighbour-supplied-free-horizontal-leaves-diagonal} even
+forces a diagonal leaf square.  Equivalently,
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} says that a free
+acyclic stressed span can have only these two kinds of exposed horizontal
+leaves.  If the whole stress support is a forest,
+Corollary~\ref{cor:forest-span-stresses-constrained-spanning-trees} promotes
+this to a constrained left-to-right stressed tree.  The flux identity
+Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} then gives a
+component-level invariant for such trees: each edge transmits exactly the
+exposed left-minus-right load of one side of the cut, and the full vector
+identity forces every stressed edge of the tree to be horizontal, with
+multiplier equal to the absolute support imbalance across that edge cut.
+Angular stationarity then constrains all free vertices of such a tree, not just
+the leaves: each is either horizontally axis-parallel or diagonal.
+Finally,
+Corollary~\ref{cor:regular-inactive-forest-stress-constrained-tree} records the
+same condition directly for regular inactive-minimizer charts, and
+Corollary~\ref{cor:regular-inactive-free-forest-axis-or-diagonal-tree} gives
+the sharpened all-free-vertex form.  This is the
+cleanest possible endpoint for the current approach: contact data would appear
+only as the support of a stress, plus a few local force and angular
+stationarity equations, not as cases to be enumerated.
+
+\item
+\textbf{A geometric stress obstruction.}
+The existing rotating-squeeze and support-linear alternatives already turn a
+failed local squeeze into a positive-cycle or stress certificate.  A natural
+next theorem would interpret those certificates directly in the geometry of
+unit-square contacts.  For example, one can try to prove that a horizontal
+span-minimizing stress has incompatible signs on tilted contacts, or that its
+support function forces a vertical extremal contact.  The new angular equation
+suggests an even more local version: at an exposed leaf, the unique stressed
+horizontal contact must also be stationary under rotation unless an active
+support-sign constraint supplies the missing angular multiplier.  This would
+strengthen the current trichotomy from ``every counterexample carries one of
+these certificates'' to ``none of these certificates can occur in an inactive
+minimizer.''  The advantage is that it attacks the variational obstruction as
+a single equilibrium statement.
+
+\item
+\textbf{A global unjamming deformation.}
+Instead of starting from the active graph, try to use the unused vertical
+height directly.  The goal would be a coordinated deformation that expands the
+packing slightly in the vertical direction, rotates the tilted squares, and
+strictly decreases horizontal span while preserving all pairwise disjointness.
+The finite-order squeezing theorem shows that any successful version can be
+localized to a finite Taylor expansion, but the proof need not be found by
+enumerating those expansions.  A useful intermediate statement would be:
+every non-axis-parallel inactive minimizer has some tilted square from which a
+width-decreasing perturbation can be propagated through contacts without
+forcing a height increase all the way to the cap \(Y\).
+
+\item
+\textbf{Analytic branch identities.}
+If a jump wall exists, then after finite semialgebraic refinement it contains
+real-analytic branches with fixed exposed sets, fixed active side axes, and a
+fixed obstruction type.  Along such a branch, differentiating the active
+constraints and any associated stress certificate may give identities that are
+too rigid to hold on an interval.  This would use the finite-branch machinery
+for what it is good at: reducing a continuum problem to analytic identities,
+without enumerating all contact graphs at a single point.
+
+\item
+\textbf{First-discontinuity recursion.}
+Assume \(k\) is the least value for which \(\mathcal T_k\) is discontinuous.
+Then lower-count thresholds are continuous and the recursive shelf
+obstructions become exact rather than one-sided.  The current recursive
+corollary records only the stacked-boundary part of this idea.  A promising
+extension is to build a closed family of lower-bound operations from exact
+lower thresholds, including separated sums and endpoint-line chord bounds, and
+prove that a first jump shelf cannot survive those operations.  This is still
+scalar, but it is not specific to \(k=5\).
+
+\item
+\textbf{Envelope completeness near tiled and half-tiled motifs.}
+The scalar scans show that many surviving shelf points sit just below the
+tiled corner-center or half-tiled corner-center construction envelopes.  This
+suggests looking for a theorem that these envelopes are not merely lower
+constructions but local lower envelopes for the corresponding forbidden
+lower-left boxes.  Such a theorem would not by itself prove continuity, but it
+could remove the broad-broad survivor families and leave only the genuinely
+local squeezing problem.
+
+\item
+\textbf{Computation as a source of stress patterns, not as an atlas chase.}
+The existing LP and strip-certificate scripts are most useful as theorem
+generators.  They can be run on survivor bands to extract repeated stress
+supports, endpoint-support patterns, or branch cases that remain hard after
+the scalar filters.  The intended output should be a small geometric lemma or
+certificate schema that applies to an analytic branch or to every inactive
+minimizer with a given qualitative feature, not a growing catalogue of
+individual contact graphs.
+\end{enumerate}
+
+On present evidence there is no strong reason to expect the first
+counterexample, if any exists, to occur at \(k=5\).  The five-center analysis
+is useful because it is the smallest unresolved threshold and because its
+survivor regimes are easy to name, but it should be treated as a diagnostic
+laboratory rather than as the main proof strategy.  The central target remains
+Conjecture~\ref{conj:no-inactive-width-minimizers}: a positive-width inactive
+width minimizer should not exist.
+
+For larger \(k\), a discontinuity would therefore have to come from a genuinely
+critical-width packing, one that exists at width \(a\), is not explained by the
+rotation-squeezing or tilted-grid deformations above, and forces a positive
+height increase under every small decrease of the width.  On every compact
+subinterval of the resulting jump wall,
+Proposition~\ref{prop:semialgebraic-jump-wall-branches} reduces this to
+finitely many labelled real-analytic packing branches, after refining by the
+finite exposed-set and side-axis margin patterns used by the local squeezing
+tests.  Corollary~\ref{cor:analytic-jump-wall-branch-obstruction-type} then
+refines each branch further so that the relevant obstruction type is constant:
+either a horizontal-lock component spans the exposed sides throughout the
+branch, or one fixed exposure-active nonlocked cycle persists throughout it.
+Corollary~\ref{cor:analytic-jump-wall-branch-positive-cycle} sharpens the
+second alternative: after another finite refinement, every fixed choice of
+nonhorizontal tight axes on the nonlocked contacts has a directed potential
+cycle whose total weight stays positive along the whole branch.
+Proposition~\ref{prop:symmetric-shelf-at-jump} adds a symmetric constraint:
+if \(b=\mathcal T_k(a)\) and
+\(c=\lim_{x\uparrow a}\mathcal T_k(x)>b\), then
+\(\mathcal T_k(y)=a\) throughout the whole interval \(b\leq y<c\).
+Corollary~\ref{cor:jump-shelf-one-side-of-diagonal} further says that this
+shelf cannot straddle the diagonal: either it starts at or above \(a\), or it
+ends at or below \(a\).
+The open lower-left box below \((a,c)\) must be \(k\)-free; in particular,
+Corollary~\ref{cor:left-limit-rotated-lattice-capacity-needed-for-jump} gives
+the rotated-lattice scalar conditions
+\[
+  \left\lceil a\sqrt D\right\rceil
+  \left\lceil c\sqrt D\right\rceil
+  \leq D(k-1)
+\]
+for every \(D=p^2+q^2\) with \((p,q)\ne(0,0)\).  The case \(D=1\) is the
+integer-grid condition
+\[
+  k>\lceil a\rceil\,\lceil c\rceil .
+\]
+Combining this lower-left obstruction with the center-bound theorem at the
+actual threshold point gives the sharper shelf-size requirement
+\[
+  (a+1)(b+1)\geq1+\lceil a\rceil\,\lceil c\rceil,
+  \qquad b=\mathcal T_k(a).
+\]
+Equivalently, replacing \(\lceil c\sqrt D\rceil\) by the forced lower bound
+\(\floor{b\sqrt D}+1\) gives a pointwise rotated-lattice excess test involving
+only \(a\) and \(b\).
+Corollary~\ref{cor:left-limit-exact-sampled-lattice-capacity-needed-for-jump}
+strengthens this average coset count to an exact sampled-coset obstruction,
+and Corollary~\ref{cor:pointwise-exact-sampled-lattice-obstruction} gives the
+corresponding pointwise version at the threshold height.
+For thin fixed sides, Proposition~\ref{prop:center-distance-strip-threshold-lower-bound}
+adds the elementary but useful necessary condition
+\[
+  c>(k-1)\sqrt{1-a^2}\qquad(a<1),
+\]
+because all center pairs are at distance at least \(1\).
+Proposition~\ref{prop:ordered-block-threshold-lower-bound} strengthens this
+kind of lower-bound test by sorting centers by height and applying the known
+small thresholds to consecutive blocks; the scalar scan uses the exact
+\(\mathcal T_2,\mathcal T_3,\mathcal T_4\) formulas this way.
+Corollary~\ref{cor:binary-split-threshold-lower-bound} records the corresponding
+all-\(k\) binary recurrence: in a strip of width \(a<1\), splitting the
+height-ordered centers into two nonempty groups costs an additional gap of
+\(\sqrt{1-a^2}\).
+The middle-line chord obstruction, Theorem~\ref{thm:middle-line-chord-strip},
+adds another strip lower bound:
+\[
+  c> \sqrt{1-a^2}+(k-2)\min\{1,\sqrt2-a\}
+  \qquad(0\leq a<1).
+\]
+Proposition~\ref{prop:endpoint-chord-threshold-lower-bound} also lets the
+endpoint-line chord theorem certify an initial height interval below
+\(\mathcal T_k(a)\); this is most relevant in the narrow transition just to
+the right of \(\tau=(\sqrt2-1)/2\).
+Corollary~\ref{cor:construction-envelopes-for-jump-shelves} adds further
+envelope restrictions coming from the alternating-chain, odd two-column,
+tiled corner-center, and half-tiled corner-center construction families.
+Corollary~\ref{cor:sheared-grid-envelopes-for-jump-shelves} adds the
+rectangular sheared-grid family, which is especially restrictive near the
+narrow transition just above \((\sqrt2-1)/2\).
+The diagnostic also applies a bounded subset of the alternating-axis zigzag
+chains from Proposition~\ref{prop:alternating-axis-zigzag}; by default it
+checks \(1\leq p,q\leq20\) and up to four more gaps than the requested
+threshold count requires, in both orientations of the rectangle.
+Corollary~\ref{cor:recursive-lower-bound-operations-obstruct-shelves} gives a
+recursive version of the same idea: stacked boundary rows and separated sums
+turn lower-count thresholds into additional shelf obstructions.
+For a least-cardinality discontinuous threshold,
+Corollary~\ref{cor:first-discontinuous-threshold-closed-recursion} closes the
+stacked-boundary part of this recursion, replacing the one-sided liminf terms
+by actual lower-count threshold values.
+Moreover Corollary~\ref{cor:jump-shelf-diagonal-envelope} forces
+\[
+  c\leq\sqrt{(k-1)^2-a^2},
+\]
+so the jump interval cannot cross the elementary diagonal-chain envelope.
+The companion scalar diagnostic
+\texttt{scripts/threshold\_jump\_shelf\_scan.py} samples possible pairs
+\((a,c)\) against these lower-left and construction-envelope obstructions,
+including the necessary existence of a threshold height \(b<c\) that is not
+already removed by the pointwise center-bound, grid-capacity, and
+rotated-lattice excess criteria, or by the ordered small-block, middle-line
+chord, and endpoint-line chord lower bounds, both at width \(a\) and along the
+symmetric shelf where
+\(\mathcal T_k(y)=a\).  It also applies
+the stacked-boundary part of
+Corollary~\ref{cor:recursive-lower-bound-operations-obstruct-shelves} by
+feeding the exact small thresholds
+\(\mathcal T_1,\ldots,\mathcal T_4\), and then the same construction upper
+envelopes, into lower-count thresholds; the separated-sum part is available
+as an opt-in sampled filter.  The script also applies the catalogued finite
+layered-row examples from
+Chapter~\ref{ch:lattice-construction} as point obstructions, and can
+optionally generate bounded same-orientation layered-row profiles of the same
+kind: a single known \(k\)-packing at \((u,v)\) forbids every hypothetical
+shelf corner with \(u<a\) and \(v<c\).  Its surviving sampled points are not
+candidate jumps; they mark the places where scalar construction envelopes alone
+still leave work for sharper strip theory or local squeezing.  The script can
+also, as an explicit read-only diagnostic, use the persisted \(N_{\max}\) atlas
+lower-bound ledger as additional point obstructions.  This is useful for
+separating missing continuous envelopes from already-known isolated lower-bound
+points, but it is not part of atlas closure and is not a substitute for a
+geometric no-jump theorem.  In the
+deterministic run
+\[
+\begin{gathered}
+\texttt{--k-min 5 --k-max 16 --samples 80}\\
+\texttt{--max-examples 0 --reason-limit 0},
+\end{gathered}
+\]
+the endpoint-line chord lower bound accounts for between \(9676\) and
+\(11{,}425\) rejections for each fixed \(k\), the middle-line chord lower
+bound accounts for between \(1375\) and \(2460\) more, the ordered
+small-block lower bound accounts for between \(2107\) and \(3995\) more, and
+the half-tiled corner-center filter accounts for \(2514\) rejections after
+the earlier tiled and lattice filters, including \(418\) at \(k=9\).  The
+bounded alternating-axis zigzag filter, applied in both orientations, adds
+\(1157\) more rejections, including \(299\) at \(k=5\), \(290\) at \(k=7\),
+and \(266\) at \(k=9\).  The recursive stacked-boundary filter accounts for
+\(116\) additional rejections after the earlier scalar filters.
+The same run still leaves sampled survivors for every \(5\leq k\leq16\),
+ranging from \(146\) survivors at \(k=5\) to \(456\) at \(k=16\).
+The survivor-profile summary groups these points by exact-strip band, diagonal
+side, and floor box.  In this run, the low counts \(5\leq k\leq9\) still have
+survivors touching the thin transition band
+\(\tau<a<1/\sqrt2\) or \(\tau<c<1/\sqrt2\); for instance, at \(k=5\) the
+two largest displayed profiles have \(45\) points each: one with \(a\) broad,
+\(c\) in the thin transition, \(c<a\), and
+\((\floor a,\floor c)=(3,0)\), and the symmetric one with floor box
+\((0,3)\).  For \(k=5\), this is not just a feature of the sampled grid:
+Corollary~\ref{cor:five-center-jump-shelf-regimes} proves that any genuine
+five-center jump must either lie in one of these transition/broad regimes or
+else have both shelf coordinates in \((1,2]\).  By contrast,
+for \(12\leq k\leq16\), all sampled survivors in this run are broad-broad
+profiles, with both sides \(>1\).
+The tiled-profile summary then asks, for each surviving point, which
+minimal-cardinality tiled corner-center envelope is closest.  It gives a
+strikingly simple list.  All \(k=5\) survivors are closest to the five-center
+\((m,n)=(1,1)\) corner-center ellipse.  For \(6\leq k\leq8\), the nearest
+minimal tiled patterns are \((1,2)\) and \((2,1)\), both carrying \(8\)
+centers; for \(9\leq k\leq11\), they are \((1,3)\) and \((3,1)\), carrying
+\(11\) centers.  The \(k=12\) and \(k=13\) survivors are all closest to the
+\((2,2)\) tiled pattern carrying \(13\) centers.  For \(k=14\), the nearest
+patterns are \((1,4)\) and \((4,1)\), and for \(k=15,16\) they are
+\((1,5)\) and \((5,1)\).  Thus the scalar survivors are not scattered across
+many unrelated construction families: they sit just on the safe side of the
+smallest tiled corner-center pattern that could supply the requested number of
+centers.
+The analogous half-tiled profile is more varied but points in the same
+direction.  At \(k=5\), the closest minimal half-tiled envelopes are the
+thin parity strips \((I,J)=(4,1)\) and \((1,4)\), together with the balanced
+\((2,2)\) half-tile.  At \(k=13\), the dominant closest half-tiled profile is
+the balanced \((4,4)\) pattern carrying \(13\) centers, with the long strips
+\((1,12)\) and \((12,1)\) accounting for the remaining displayed profiles.
+At \(k=16\), the closest half-tiled profiles are mainly \((3,7)\) and
+\((7,3)\).  Thus the half-tiled diagnostic does not scatter the survivors
+either: it turns them into a short list of parity-grid envelopes that are just
+missed by the current scalar inequalities.
+The nearest-envelope profile gives a coarser but useful proof target.  It
+compares each survivor with the endpoint-height, symmetric endpoint-height,
+diagonal-chain, tiled corner-center, and half-tiled corner-center inequalities.
+The scales in this comparison are mixed, so the output is only a prioritizing
+diagnostic; nevertheless the pattern is stable.  In the same deterministic
+run, the nearest scalar envelope for most survivors is half-tiled
+corner-center, including all \(k=12\) and \(k=15\) survivors and \(424\) of
+the \(456\) survivors at \(k=16\).  At \(k=5\), however, the symmetric zigzag
+filter makes the diagonal-chain side dominant: before atlas lower points are
+added, \(82\) survivors are nearest to the diagonal-chain envelope and \(52\)
+to half-tiled corner-center; after atlas lower points are added, the
+remaining \(130\) samples split mainly into \(82\) diagonal-chain-nearest and
+\(38\) half-tiled-nearest points.  Thus the smallest unresolved case already
+divides into two precise subproblems: sharpen the now-dominant
+transition-strip diagonal-chain obstruction for five centers, and sharpen the
+smaller parity-grid corner-center envelope near its half-tiled boundary.
+Adding
+\[
+\texttt{--atlas-lower-points atlas/bounds.csv}
+\]
+to the same command reduces these survivor counts to the range \(130\) through
+\(446\), with the lower end at \(k=5\) and the upper end at \(k=16\); it still
+leaves sampled survivors for every tested \(k\).  The atlas-lower profile
+shows that the remaining \(k=5\) samples split into \(90\) broad/thin
+transition points and \(40\) broad-broad points.  After the symmetric zigzag
+filter, the largest \(k=5\) broad/thin profiles remain at \(45\) samples in
+each orientation, while the broad-broad \((1,1)\) profiles drop from \(28\) to
+\(20\) samples in each orientation.  For larger \(k\), however, the
+dominant surviving profiles remain broad-broad floor boxes, so the next scalar
+gap is not just a missing isolated atlas point near the thin transition.
+
+The \(k=5\) broad/thin survivor band has a more concrete computational route.
+The experimental count-five mode of
+\texttt{target/release/certify-four-strip} tries to prove strip upper bounds
+\(\Nmax(w,h)\leq4\) by enumerating the same finite branch/vertex cases used in
+the four-center strip certificates.  For the representative survivor
+\((w,h)=(0.43,3.93)\), the resumable shard wrapper
+\texttt{scripts/run\_strip\_cert\_shards.py} has cached contiguous certified
+coverage through global case \(2980\) out of \(8192\).  The hardest certified
+cases so far all have vertex pattern \(\texttt{01010}\).  The largest
+single-case node counts in the contiguous prefix are \(7{,}187{,}599\) at
+case \(2765\), \(4{,}963{,}105\) at case \(2797\), \(4{,}404{,}045\) at case
+\(2757\), \(4{,}345{,}601\) at case \(2767\), \(3{,}868{,}639\) at case
+\(2637\), \(3{,}037{,}957\) at case \(2799\), and \(2{,}963{,}823\) at case
+\(2789\).  A later single-case-shard continuation certified cases
+\(2817\) through \(2980\); its largest new case used \(176{,}103\) nodes at
+case \(2888\).  The current first uncovered case is \(2981\).
+These JSON shards are not book-level proof and are not atlas sources, but
+they make the next computational target precise: turn the transition-strip
+survivor into a reusable count-five certificate theorem, or isolate the
+geometric feature that makes these branch cases hard.
+In particular, every
+packing along the whole jump wall of
+Proposition~\ref{prop:jump-wall-obstruction} would have to be horizontally
+braced in a strict sense: the exposed vertical ranges on the left and right
+must overlap with positive length, and some contact-graph component must span
+from the left-exposed squares to the right-exposed squares.  Even then the
+finite-order pathwise, pathwise first-order, linear rotating, and infinitesimal
+fixed-orientation squeezing tests must fail.  No such example is presently
+isolated in the results proved in this book; by
+Proposition~\ref{prop:rotating-squeeze-linear-program}, the linear rotating
+part of this obstruction is a finite linear-programming check once the contact
+graph and transported side axes are fixed, and
+Proposition~\ref{prop:rotating-squeeze-farkas-certificate} turns each failed
+fixed-axis check into a finite stress certificate.
+At the actual threshold corner \((a,b)\), when \(b>0\), there is one more
+ordinary contact-bracing requirement:
+Proposition~\ref{prop:threshold-packings-vertically-braced} says that every
+threshold-realizing packing must also have a contact-graph component spanning
+from its bottom-exposed squares to its top-exposed squares.  Thus a
+positive-height jump corner must be braced in both coordinate directions,
+although the horizontal and vertical spanning components need not be the same.
+Corollary~\ref{cor:jump-wall-lock-span-or-positive-cycle} sharpens the
+contact-graph obstruction: either the horizontal-lock subgraph itself has a
+component meeting both exposed sides, or every way of choosing nonhorizontal
+tight axes on the remaining contacts produces a positive directed cycle in the
+vertical-velocity potential system.  Thus, by
+Corollary~\ref{cor:jump-wall-directed-potential-cycle}, it is already
+necessary that every such axis choice produce a directed potential cycle.  In
+particular,
+Corollary~\ref{cor:jump-wall-exposure-active-nonlocked-cycle} shows that, if
+there is no horizontal-lock span, the nonlocked contacts themselves must
+contain a cycle that crosses the \(L/R/0\) exposure labels of the
+horizontal-lock components.  The forest case has no such cycle available, so
+Corollary~\ref{cor:jump-wall-forest-horizontal-lock} gives a low-complexity
+reduction: if the relevant contact graph is a forest, then it must contain a
+path from the left-exposed side to the right-exposed side made entirely of
+horizontally locked contacts, meaning contacts for which all tight separating
+side axes are horizontal.  In particular, by
+Corollary~\ref{cor:jump-wall-forest-axis-parallel-square}, the locked
+left-to-right path can be chosen so that every edge is incident to a square
+whose side is parallel to the horizontal side of the enclosing rectangle.
+At a positive-height threshold corner,
+Corollary~\ref{cor:positive-height-forest-jump-corner-spanning-paths} adds
+that the same forest must also contain a bottom-to-top contact path.
+On an analytic branch with no such span,
+Corollary~\ref{cor:analytic-jump-wall-branch-positive-cycle} makes the
+remaining obstruction finite in a sharper sense: for every admissible fixed
+choice of nonhorizontal tight axes on the nonlocked contacts, one directed
+potential cycle has positive total weight throughout the branch.
+
+The companion diagnostic script
+\texttt{scripts/search\_threshold\_contact\_trees.py} searches simple random
+models for possible spanning components: contact trees, and optionally
+components built with double-contact placements that create cycles, viewed
+from support directions where the exposed vertical ranges can overlap.  It is
+only experimental evidence, but in the current repository it has not produced
+one of these random obstructions that survives either the all-active
+rotating-squeeze test or the horizontal-lock potential-cycle test.  For
+example, the deterministic runs with seeds \(20260610\) and \(20260611\)
+reported \(972\) and \(862\) jump-wall-shaped candidates respectively, all
+potential-cycle squeezable and all all-active rotating-squeezable.  The newer
+fixed-orientation filters are weaker on these samples, which is useful
+diagnostic information: in the pure-tree run, \(934\) candidates were
+vertical-stretch squeezable, \(38\) had a non-rising contact, \(2\) more were
+affine-all-active squeezable, and \(36\) remained affine obstructions.  In the
+double-contact run, the corresponding counts were \(756\), \(106\), \(6\), and
+\(100\).  Thus the affine obstruction is still only a first-order local
+signal here; every such candidate in these runs was removed by the stronger
+rotating-squeeze test.  The forest corollary explains why generic
+nonhorizontal contact trees should be easy to squeeze.  The horizontal-lock
+topology summary is consistent with this explanation: in both of these runs,
+all candidates had no horizontal-lock contacts.  The floored-grid scalar
+filter ruled out \(914\) of the \(972\) pure-tree candidates and \(828\) of the
+\(862\) double-contact candidates as possible threshold jumps; the remaining
+\(58\) and \(34\) candidates had enough grid-capacity excess to pass this
+basic scalar test, but were still all-active rotating-squeezable and
+potential-cycle squeezable.  The ordinary contact-bracing summary also
+separates possible positive-height threshold corners from mere horizontal
+jump-wall support views: in the pure-tree run, \(78\) of the \(972\)
+candidates were horizontally braced but not vertically braced, while \(894\)
+had the same contact component spanning both directions; in the double-contact
+run, the corresponding counts were \(694\) horizontal-only and \(168\)
+spanning both directions.
+The script's \texttt{threshold-profile} summary applies these necessary tests
+in order.  In the pure-tree run above, the \(972\) candidates split into
+\(914\) grid-capacity no-jump cases, \(8\) grid-capacity-excess but
+not-two-direction-braced cases, and \(50\) two-direction-braced cases that are
+vertical-stretch squeezable.  In the double-contact run the corresponding
+profile is \(828,10,24\).  In the larger pure-tree run with seed \(20260608\),
+\(10{,}128\) jump-wall-shaped candidates split into \(9514\) grid-capacity
+no-jump cases, \(68\) not-two-direction-braced cases, \(544\)
+vertical-stretch squeezable cases, and \(2\) further cases removed by the
+potential-cycle squeeze.  Thus none of these random contact-component samples
+survives the combined threshold-corner profile.
+
+There is also a targeted \texttt{--nonlocked-cycle-probes} mode for the
+other branch of
+Corollary~\ref{cor:jump-wall-exposure-active-nonlocked-cycle}.  It first
+builds a genuine unicyclic contact component with no horizontally locked
+contacts, then optionally adds random one-contact attachments.  A cycle-size
+option controls the number of squares on the initial cycle.  With the default
+triangular cycle, the minimal run
+\[
+\begin{gathered}
+\texttt{--nonlocked-cycle-probes --trials 100 --k-min 3 --k-max 3}\\
+\texttt{--seed 17 --candidate-limit 20 --max-axis-choices 100000}\\
+\texttt{--max-obstructions 0}
+\end{gathered}
+\]
+found \(20\) jump-wall-shaped candidates.  All \(20\) had
+\texttt{lock-topology-no-locks}, were all-active rotating-squeezable, and
+were \texttt{potential-cycle-squeezable}.  In fact, the all-choice potential
+profile found an acyclic fixed nonhorizontal axis choice in all \(20\) cases.
+The threshold-corner profile split them into \(9\) grid-capacity no-jump cases
+and \(11\) cases removed by the vertical-stretch squeeze.  A larger attachment
+run
+\[
+\begin{gathered}
+\texttt{--nonlocked-cycle-probes --trials 500 --k-min 5 --k-max 10}\\
+\texttt{--seed 20260703 --candidate-limit 200 --max-axis-choices 200000}\\
+\texttt{--max-obstructions 0}
+\end{gathered}
+\]
+again found only no-lock support views: all \(200\) candidates were
+all-active rotating-squeezable and potential-cycle squeezable, and all \(200\)
+had at least one acyclic fixed axis choice.  Its profile was \(192\)
+grid-capacity no-jump cases, \(4\) horizontally braced but not
+two-direction-braced cases, and \(4\) vertical-stretch squeezable cases.  Thus
+a bare triangular nonlocked contact cycle, even with generic attachments in
+this model, has not yet forced every fixed axis choice to contain a directed
+potential cycle, let alone the persistent positive-cycle obstruction required
+for a jump without a horizontal-lock span.
+
+The next unicyclic base size behaves the same way in this diagnostic.  The
+minimal four-cycle run
+\[
+\begin{gathered}
+\texttt{--nonlocked-cycle-probes --nonlocked-cycle-size 4}\\
+\texttt{--trials 100 --k-min 4 --k-max 4 --seed 2157}\\
+\texttt{--candidate-limit 20 --max-axis-choices 100000}\\
+\texttt{--max-obstructions 0}
+\end{gathered}
+\]
+found \(8\) jump-wall-shaped candidates, all with no locks, all-active
+rotating squeezes, potential-cycle squeezes, and an acyclic fixed axis choice;
+all \(8\) were already \texttt{grid-capacity-no-jump}.  With
+one-contact attachments,
+\[
+\begin{gathered}
+\texttt{--nonlocked-cycle-probes --nonlocked-cycle-size 4}\\
+\texttt{--trials 800 --k-min 5 --k-max 10 --seed 20260704}\\
+\texttt{--candidate-limit 200 --max-axis-choices 200000}\\
+\texttt{--max-obstructions 0}
+\end{gathered}
+\]
+again all \(200\) candidates had no locks and were all-active
+rotating-squeezable and potential-cycle squeezable; all \(200\) also had an
+acyclic fixed axis choice.  The threshold-corner profile split them into
+\(198\) grid-capacity no-jump cases and \(2\) further cases removed by the
+potential-cycle squeeze.
+
+The same fixed-choice acyclicity persisted in broader checks.  With
+\[
+\begin{gathered}
+\texttt{--double-contact-probability 1.0 --double-contact-attempts 300}\\
+\texttt{--trials 5000 --k-min 6 --k-max 14 --seed 20260710}\\
+\texttt{--candidate-limit 500 --max-axis-choices 500000}\\
+\texttt{--max-obstructions 0}
+\end{gathered}
+\]
+the script collected \(500\) random double-contact candidates, all with at
+least one acyclic fixed axis choice.  It also checked a five-cycle unicyclic
+base run
+\[
+\begin{gathered}
+\texttt{--nonlocked-cycle-probes --nonlocked-cycle-size 5}\\
+\texttt{--trials 500 --k-min 6 --k-max 12 --seed 20260711}\\
+\texttt{--candidate-limit 200 --max-axis-choices 200000}\\
+\texttt{--max-obstructions 0}
+\end{gathered}
+\]
+which found \(64\) jump-wall-shaped candidates, again all with an acyclic
+fixed axis choice.  These are still diagnostic samples, not a proof, but they
+sharpen the target: a genuine no-lock jump mechanism must force every fixed
+axis choice to contain a directed potential cycle before the sign of such a
+cycle can become a positive-weight obstruction.
+
+The same script also has a targeted \texttt{--horizontal-lock-probes} mode for
+the complementary low-codimension case.  It starts with an exact horizontal
+row and endpoint attachments, so that the horizontal-lock subgraph can span
+between the exposed sides.  For broader runs in this mode, the
+\texttt{--candidate-limit} and \texttt{--candidate-axis-choice-limit} options
+keep the diagnostic bounded; the probes are designed to create many
+first-order false obstructions before the final summary.  The option
+\texttt{--preserve-lock-row-support} rejects random branch attachments that
+would become the new horizontal support.  The canonical deterministic probe
+\[
+\begin{gathered}
+\texttt{--horizontal-lock-probes --horizontal-lock-row-length 3}\\
+\texttt{--trials 1 --k-min 5 --k-max 5 --seed 20260612}
+\end{gathered}
+\]
+constructs a five-square axis-parallel tree in a \(2\times2\) center
+rectangle.  The diagnostic correctly reports a linear rotating LP obstruction,
+a horizontal-lock span, a non-rising contact, and an affine obstruction.  This
+is not evidence for a jump: the packing is entirely axis-parallel, and
+Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} rules out a
+threshold jump from such a realization.  Rather, it is a compact regression
+test for the remaining higher-order issue: horizontal-lock spans can defeat
+the first-order filters even when tilted-grid or other higher-order motions
+remove the apparent obstruction.
+
+Support-preserving branch attachments expose another way in which first-order
+tests can overstate the danger.  With
+\[
+\begin{gathered}
+\texttt{--horizontal-lock-probes --horizontal-lock-row-length 3}\\
+\texttt{--preserve-lock-row-support --k-min 8 --k-max 11}\\
+\texttt{--seed 20260620 --candidate-limit 80}\\
+\texttt{--candidate-axis-choice-limit 0 --max-axis-choices 0}
+\end{gathered}
+\]
+and fixed-axis enumeration disabled, the script collected \(80\) jump-wall
+shaped horizontal-lock candidates, all with a non-rising contact and all too
+large for fixed-axis enumeration under that cap.  The topology summary
+classified all \(80\) spanning horizontal-lock components as all-axis paths,
+and the scalar summary classified all \(80\) candidates as
+\texttt{grid-capacity-no-jump}.  The signed path diagnostic classifies the
+underlying locked rows as coefficient-extreme, exactly as expected for
+axis-parallel rows.  A full fixed-axis check of the first \(k=8\)
+candidate gives an LP obstruction, but the stress certificate uses only the
+underlying axis-parallel locked row.  The support-linear diagnostic gives the
+same interpretation in the locked-graph language: the normalized
+support-linear system is infeasible, and
+Proposition~\ref{prop:support-linear-lock-stress-certificate} turns that
+failure into a finite certificate supported on the row's fixed-axis
+constraints, locked-edge equations, and exposed contraction.  This is still a
+false threshold obstruction: at width \(2\) and height \(3.196\ldots\), the
+floored grid
+capacity is \(12\), so
+Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} would already
+rule out a jump for \(8\) centers at such a threshold point.
+
+The branching probe variant starts from a four-square all-axis locked
+component in which one square is horizontally locked to three neighbours:
+\[
+\begin{gathered}
+\texttt{--branching-horizontal-lock-probes}\\
+\texttt{--preserve-lock-row-support --k-min 5 --k-max 10}\\
+\texttt{--seed 20260633 --candidate-limit 80}\\
+\texttt{--candidate-axis-choice-limit 0 --max-axis-choices 1000}\\
+\texttt{--max-obstructions 0}.
+\end{gathered}
+\]
+In this bounded run the script collected \(80\) jump-wall-shaped candidates.
+All \(80\) had topology
+\texttt{lock-topology-spanning-lock-branching-tree}; the path diagnostic
+correctly classified them as \texttt{lock-path-not-simple-path}, and the
+support-linear diagnostic classified them as
+\texttt{support-linear-lock-obstruction}, with a finite certificate supported
+on the underlying all-axis branch.  All \(80\) were nevertheless
+\texttt{grid-capacity-no-jump}.  Thus a simple all-axis branching lock is also
+a controlled false obstruction: it can defeat the support-linear graph test,
+but not the scalar threshold-corner filters already proved above.
+
+The cyclic probe variant starts instead from a four-square horizontal-lock
+cycle and then adds support-preserving attachments:
+\[
+\begin{gathered}
+\texttt{--cyclic-horizontal-lock-probes}\\
+\texttt{--preserve-lock-row-support --k-min 7 --k-max 8}\\
+\texttt{--seed 20260623 --candidate-limit 20}\\
+\texttt{--max-axis-choices 1000 --max-obstructions 0}.
+\end{gathered}
+\]
+All \(20\) candidates in this bounded run had a spanning cyclic
+horizontal-lock component and were first-order obstructions for the rotating,
+vertical-stretch, and affine tests.  The support-linear graph diagnostic
+classifies these examples as \texttt{support-linear-lock-nonisolated}: the
+locked cycle is not isolated from the other contacts in the same component.
+Again, however, all \(20\) were \texttt{grid-capacity-no-jump}.  Thus all-axis
+cyclic locks are useful regression examples for the diagnostics, but not
+plausible jump mechanisms by the scalar threshold-corner tests already proved
+above.
+
+The variant \texttt{--mixed-horizontal-lock-probes} replaces the exact
+axis-parallel row by an alternating row of axis-parallel and tilted squares,
+still with horizontal-lock contacts along the spanning row.  In the bounded
+run
+\[
+\begin{gathered}
+\texttt{--mixed-horizontal-lock-probes --trials 1000}\\
+\texttt{--k-min 7 --k-max 12 --seed 20260616}\\
+\texttt{--candidate-limit 300 --max-obstructions 0}
+\end{gathered}
+\]
+the script diagnosed \(300\) jump-wall-shaped candidates.  All \(300\) were
+all-active rotating-squeezable, even though all \(300\) were affine
+obstructions and had a non-rising contact for the weaker fixed-orientation
+tests.  The horizontal-lock diagnostic reported a spanning horizontal-lock
+component in all \(300\) cases; the topology summary classified all \(300\)
+as mixed spanning paths, and the scalar summary classified all \(300\) as
+\texttt{grid-capacity-no-jump}.  With the signed path diagnostic, all \(300\)
+spanning paths are also \texttt{coefficient-squeezable}; with the
+support-linear graph diagnostic, all \(300\) are
+\texttt{support-linear-lock-squeezable}.  Thus a mixed
+horizontal-lock span is not, by itself, a plausible jump mechanism; it still
+has to evade the stronger rotating-squeeze deformation and the basic scalar
+shelf filters.  This is
+consistent with
+Proposition~\ref{prop:mixed-horizontal-lock-triple-squeezes} and
+Propositions~\ref{prop:no-minimal-mixed-horizontal-lock-cycle},
+\ref{prop:alternating-horizontal-lock-chain-squeezes},
+and~\ref{prop:projection-touching-chain-squeezes}.  The smallest mixed locked
+path is squeezable; the smallest alternating mixed locked cycle cannot occur;
+and every isolated alternating horizontal-lock chain with a tilted square, or
+more generally every isolated monotone projection-touching chain, is already a
+finite-order false obstruction.  The exact support-linear path criterion,
+Proposition~\ref{prop:exact-support-linear-path-criterion}, is the path case
+of the more general support-linear graph criterion,
+Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}.  It
+shows exactly when a signed locked path is removed by the support-linear LP.
+Thus a remaining isolated locked-component obstruction has to make that graph
+system infeasible.  By
+Proposition~\ref{prop:support-linear-lock-stress-certificate}, such a failure
+has a finite support-linear stress certificate; in the path case,
+Corollary~\ref{cor:path-shaped-support-linear-obstructions} says that
+positive coefficients must occur only at horizontal-axis squares, while
+negative coefficients can occur only at horizontal-axis or maximal-support
+squares.  If the path also survives the more flexible geometric coefficient
+test, Corollary~\ref{cor:surviving-signed-lock-paths-extreme} removes the
+horizontal-axis option for negative coefficients, leaving only maximal
+horizontal support.  Moreover,
+Corollary~\ref{cor:support-linear-spanning-components-promote} promotes the
+support-linear graph squeeze from isolated spanning locked components to the
+whole packing; by
+Corollary~\ref{cor:jump-wall-needs-support-linear-obstruction}, a jump wall
+therefore needs a left-to-right component that has a non-horizontal contact or
+is support-linear infeasible.  In the latter case,
+Corollary~\ref{cor:jump-wall-mixed-or-support-linear-stress} turns the
+obstruction into a finite support-linear stress certificate, so the residual
+local problem has two explicit branches: mixed-contact geometry, or a finite
+stress on a pure horizontally locked component.  Combining this with the
+horizontal-lock potential criterion gives the sharper trichotomy in
+Corollary~\ref{cor:jump-wall-local-obstruction-trichotomy}: finite stress on a
+pure locked spanning component, persistent positive potential cycles when
+there is no horizontal-lock span, or coexistence of a horizontal-lock span with
+a left-to-right mixed contact component.  The branch version,
+Corollary~\ref{cor:analytic-jump-wall-branch-local-trichotomy}, makes these
+alternatives fixed after finite semialgebraic refinement of an analytic
+jump-wall branch.  In the pure locked branch,
+Corollary~\ref{cor:pure-lock-branch-analytic-stress} further selects the
+support-linear stress analytically with fixed support.  For path-shaped pure
+locked branches,
+Corollary~\ref{cor:path-pure-lock-branch-endpoint-support} turns this into a
+fixed endpoint-support condition along the branch, and recovers the stronger
+coefficient-extreme condition whenever the isolated path squeeze promotes to
+the whole packing.  Finally,
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes} promotes the
+coefficient squeeze from the isolated chain to the whole packing when the path
+supplies a left-exposed and a right-exposed square, has no closed contact with
+the other squares, and every remaining contact component fails to span from
+the left side to the right side.  Thus
+Corollary~\ref{cor:jump-wall-isolated-lock-paths-coefficient-extreme} forces
+any such isolated jump-wall lock path to be coefficient-extreme.  The
+multi-chain version,
+Corollary~\ref{cor:disjoint-spanning-path-squeezes-promote}, further shows
+that a jump wall cannot have all of its left-to-right contact components be
+disjoint isolated coefficient-squeezable paths; by
+Corollary~\ref{cor:jump-wall-needs-nonsqueezable-spanning-component}, at least
+one spanning component must contain an attachment, a cycle, or a genuinely
+nonsqueezable path obstruction.  The variational formulation satisfies the
+same isolated-path restrictions:
+Corollaries~\ref{cor:inactive-width-minimizer-no-isolated-coefficient-squeezable-lock-path}
+and~\ref{cor:inactive-width-minimizer-isolated-lock-paths-coefficient-extreme}
+show that an inactive width minimizer cannot contain an isolated globally
+spanning coefficient-squeezable lock path, and that any isolated spanning lock
+path it does contain must be coefficient-extreme.
+
+The saved witness candidates in \texttt{witnesses/candidates} also give no
+current obstruction to the local criteria: running
+\texttt{scripts/threshold\_squeeze\_lp.py} on that directory with
+\texttt{--show-potential-cycle} and contact tolerance \(10^{-4}\) found \(64\)
+witnesses with width slack, \(9\) with no near contacts, and \(7\)
+all-active rotating-squeezable witnesses.  In the potential-cycle diagnostic,
+\(37\) were potential-cycle squeezable, \(39\) had no near contacts, and the
+remaining \(4\) exceeded the active-axis enumeration cap rather than producing
+an obstruction.  With \texttt{--show-vertical-stretch}, the same run found
+\(64\) witnesses with width slack, \(9\) with no near contacts, \(6\)
+vertical-stretch squeezable witnesses, and \(1\) witness with a non-rising
+contact.  With \texttt{--show-affine}, the same \(6\) were also classified as
+affine-vertical-stretch squeezable, and the remaining non-rising-contact
+witness exceeded the affine active-axis enumeration cap.  It was still
+all-active rotating-squeezable.
