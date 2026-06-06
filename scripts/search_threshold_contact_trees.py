@@ -1362,6 +1362,26 @@ def support_linear_component_result(
     )
 
 
+def support_linear_certificate_signature(
+    terms: tuple[tuple[str, float], ...],
+) -> str:
+    """Return an index-free profile of a support-linear Farkas certificate."""
+    if not terms:
+        return "none"
+    counts: Counter[str] = Counter()
+    for label, _weight in terms:
+        pieces = label.split()
+        if not pieces:
+            category = "unknown"
+        elif pieces[0] in {"axis-fixed", "edge"} and len(pieces) >= 3:
+            direction = {"<=": "le", ">=": "ge"}.get(pieces[2], pieces[2])
+            category = f"{pieces[0]}-{direction}"
+        else:
+            category = pieces[0]
+        counts[category] += 1
+    return ",".join(f"{category}:{counts[category]}" for category in sorted(counts))
+
+
 def support_linear_component_system(
     packing: Packing,
     vertices: tuple[int, ...],
@@ -1653,6 +1673,7 @@ def main() -> None:
     lock_topology_summary: Counter[str] = Counter()
     lock_path_summary: Counter[str] = Counter()
     support_linear_summary: Counter[str] = Counter()
+    support_linear_certificate_summary: Counter[str] = Counter()
     contact_brace_summary: Counter[str] = Counter()
     threshold_profile_summary: Counter[str] = Counter()
     grid_capacity_summary: Counter[str] = Counter()
@@ -1812,6 +1833,12 @@ def main() -> None:
                     args.contact_tolerance,
                 )
                 support_linear_summary[support_linear.status] += 1
+                if support_linear.certificate_terms:
+                    support_linear_certificate_summary[
+                        support_linear_certificate_signature(
+                            support_linear.certificate_terms
+                        )
+                    ] += 1
                 support_linear_examples.setdefault(
                     support_linear.status,
                     (square_count, candidate, support_linear),
@@ -1950,6 +1977,8 @@ def main() -> None:
         print(f"  lock-path-{status}: {count}")
     for status, count in sorted(support_linear_summary.items()):
         print(f"  support-linear-lock-{status}: {count}")
+    for signature, count in sorted(support_linear_certificate_summary.items()):
+        print(f"  support-linear-certificate-profile-{signature}: {count}")
     for status, count in sorted(contact_brace_summary.items()):
         print(f"  contact-brace-{status}: {count}")
     for status, count in sorted(threshold_profile_summary.items()):

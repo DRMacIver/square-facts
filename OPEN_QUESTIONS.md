@@ -208,6 +208,21 @@ a genuinely new local rigidity mechanism.  In the latter case the certificate,
 together with the algebraic active-type branch reduction, would be a much
 smaller object to search for than a full contact atlas.
 
+The diagnostic script now reports index-free support-linear certificate
+profiles.  In two bounded support-preserving all-axis lock probes, the simple
+path and branching cases produced the same profile:
+`axis-fixed-ge:3,contract:1,edge-ge:2`.  The commands
+`--branching-horizontal-lock-probes --preserve-lock-row-support --k-min 5
+--k-max 10 --seed 20260633 --candidate-limit 20 --candidate-axis-choice-limit
+0 --max-axis-choices 1000 --max-obstructions 0` and
+`--horizontal-lock-probes --horizontal-lock-row-length 3
+--preserve-lock-row-support --k-min 8 --k-max 11 --seed 20260620
+--candidate-limit 20 --candidate-axis-choice-limit 0 --max-axis-choices 0
+--max-obstructions 0` both gave this profile on all \(20\) collected
+support-linear obstructions.  This is evidence that the all-axis row and
+all-axis branch are manifestations of the same small dual obstruction, rather
+than independent cases.
+
 A jump point must also beat the
 integer-grid capacity of the floored rectangle:
 `k > (floor(a) + 1)(floor(T_k(a)) + 1)`, and the global center bound must
