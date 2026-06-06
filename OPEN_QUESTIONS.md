@@ -174,6 +174,20 @@ diagnostic for saved witness files, using actual center span rather than the
 declared rounded rectangle dimensions when setting the height cap.  Its output
 belongs under `build/` and should be treated as exploratory evidence only, not
 as a witness import or atlas source step.
+A full short pass over all \(80\) committed `witnesses/candidates/*.json` with
+`--epsilon 1e-5 --seconds 1 --seed 20260609 --scale 1000000 --summary-only`
+squeezed \(69\) witnesses and left \(11\) short-run non-squeezed cases.  Rerunning
+those \(11\) with `--seconds 4` and seeds `20260608`, `20260610`, and
+`20260611` squeezed \(8\) more.  A deeper rerun of the remaining three with
+`--seconds 10`, seeds `20260612..20260614`, and caps `10^-5` and `10^-4`
+squeezed `small-0p35x1p97-n3-tight.json`, leaving only
+`small-0p98x1p23-n4-tight.json` and `small-1p42x1p96-n6-tight.json` unsqueezed
+by this optimizer probe.  These last two are not local obstruction candidates:
+`threshold_squeeze_lp.py --show-potential-cycle --show-vertical-stretch
+--show-affine` classifies the former as rotating-all-active, vertical-stretch,
+and affine squeezable, and the latter as having width slack.  Thus none of the
+committed witnesses currently gives numerical evidence for an inactive width
+minimizer.
 
 The finite-order local problem is complete in the
 following sense: continuity at a point is equivalent to the existence of one
