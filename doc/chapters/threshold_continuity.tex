@@ -1354,6 +1354,57 @@ fixed-orientation criteria.  This contradicts
 Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
 \end{proof}
 
+\begin{corollary}[Inactive width minimizers have local obstruction profile]
+\label{cor:inactive-width-minimizer-local-obstruction-profile}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, write
+the square centers as \(P_i=(x_i,y_i)\).  The following all hold.
+\begin{enumerate}
+\item There is a contacting pair \(i,j\) such that every tight separating side
+axis \(n\), oriented so that
+\[
+  (P_j-P_i)\cdot n\geq0,
+\]
+satisfies
+\[
+  (y_j-y_i)n_y\leq0 .
+\]
+\item For every choice of one zero-margin transported side axis on each
+contacting pair, the normalized linear rotating squeeze system has a Farkas
+certificate of the kind described in
+Proposition~\ref{prop:rotating-squeeze-farkas-certificate}.
+\item Either the horizontal-lock subgraph has a connected component meeting
+both the left-exposed and right-exposed square sets, or, for every choice of
+one nonhorizontal tight separating side axis on each non-horizontally locked
+contact, the directed potential graph of
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} has a positive
+directed cycle.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For the first assertion, suppose every contacting pair had a tight separating
+side axis with \((y_j-y_i)n_y>0\).  Every noncontacting pair has some
+positive-margin separating side axis, so
+Corollary~\ref{cor:positive-vertical-contact-squeezing} would make the packing
+left-squeezable, contradicting
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+
+For the second assertion, if some fixed transported-axis choice had no Farkas
+certificate, Proposition~\ref{prop:rotating-squeeze-farkas-certificate} would
+make the corresponding normalized rotating squeeze system feasible.  Then
+Proposition~\ref{prop:rotating-squeeze-linear-program} and
+Corollary~\ref{cor:linear-rotating-squeezing} would make the packing
+left-squeezable, again a contradiction.
+
+For the final assertion, suppose no horizontal-lock component meets both
+exposed sides.  If some admissible choice of one nonhorizontal tight axis on
+each nonlocked contact produced no positive directed cycle, then
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} would make the
+packing left-squeezable.  Thus every such axis choice must produce a positive
+directed cycle.
+\end{proof}
+
 This variational principle is weaker than
 Conjecture~\ref{conj:global-center-span-squeeze}, which asks every finite
 packing to be locally replaceable by a narrower one.  The variational form is
