@@ -175,7 +175,11 @@ left-only, right-only, or interior component carrying nonpositive
 corridor-work.  The planar convex-hull refinement
 `prop:one-component-blocker-duals-three-contact-support` further compresses
 this to at most three blocker contacts, recorded as
-`cor:external-blocker-duals-three-contact-core`.
+`cor:external-blocker-duals-three-contact-core`.  The conic refinement
+`prop:three-contact-blocker-cores-balanced` and
+`cor:external-blocker-cores-two-contact-or-balanced` says that a genuine
+three-contact core is only needed in the balanced case
+\(\sum\lambda_b(A_b,c_b)=(0,0)\); otherwise two contacts suffice.
 
 Target theorem shape:
 
@@ -209,7 +213,10 @@ Useful local data to extract:
   right-only, or interior-balanced;
 - which one, two, or three contacts form the compressed external blocker
   core, and how their \((A_b,c_b)\) points sit relative to the allowed
-  component cone.
+  component cone;
+- in the three-contact branch, whether the positive balanced circuit can be
+  interpreted as a local stress that forces an off-path spanning component or
+  a simultaneous inward move.
 
 The genuinely passive residue is now sharper: the attached square is outside
 the all-horizontal component, or the touching contact is unstressed and not

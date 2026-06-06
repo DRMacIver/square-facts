@@ -249,6 +249,44 @@ on at most three blocker contacts, and the condition \(p\in H_D\) is exactly
 the displayed component dual condition.
 \end{proof}
 
+\begin{proposition}[Three-contact blocker cores are balanced]
+\label{prop:three-contact-blocker-cores-balanced}
+In the setting of
+Proposition~\ref{prop:one-component-blocker-duals-three-contact-support},
+either there is a one-component dual certificate supported on at most two
+blocker contacts, or there are three blocker contacts
+\(b_1,b_2,b_3\in\mathcal B_D\) and positive multipliers
+\(\lambda_1,\lambda_2,\lambda_3\) such that
+\[
+  \sum_{i=1}^3 \lambda_i(A_{b_i},c_{b_i})=(0,0).
+\]
+In the second case the component dual inequalities hold with equality.
+\end{proposition}
+
+\begin{proof}
+By
+Proposition~\ref{prop:one-component-blocker-duals-three-contact-support},
+choose a one-component dual certificate supported on at most three contacts,
+and among such certificates choose one with inclusion-minimal support.  Write
+\[
+  q=\sum_b\lambda_b(A_b,c_b).
+\]
+Then \(q\) lies in the appropriate component cone \(H_D\) from the proof of
+Proposition~\ref{prop:one-component-blocker-duals-three-contact-support}.
+
+If \(q\ne0\), planar conic Caratheodory gives a representation of \(q\) as a
+nonnegative combination of at most two of the vectors \((A_b,c_b)\).  Since
+the same vector \(q\) still lies in \(H_D\), these coefficients give a
+one-component dual certificate supported on at most two contacts.
+
+It remains to consider \(q=0\).  If the chosen support has size at most two,
+we are already in the first alternative.  Otherwise its support has exactly
+three contacts.  Minimality of the support implies that all three
+coefficients are positive; otherwise a zero coefficient could be deleted.
+The displayed equality is precisely \(q=0\), and the component dual
+inequalities hold with equality because both coordinates of \(q\) vanish.
+\end{proof}
+
 \begin{corollary}[External blocker duals have a three-contact core]
 \label{cor:external-blocker-duals-three-contact-core}
 In the branch-free corridor residual of
@@ -264,6 +302,25 @@ Corollary~\ref{cor:one-component-zero-time-blocker-obstruction} to choose a
 dual certificate supported on contacts to one component \(D\).  Then apply
 Proposition~\ref{prop:one-component-blocker-duals-three-contact-support} to
 that one-component certificate.
+\end{proof}
+
+\begin{corollary}[External blocker cores are two-contact or balanced]
+\label{cor:external-blocker-cores-two-contact-or-balanced}
+In the branch-free corridor residual of
+Corollary~\ref{cor:external-blockers-zero-time-dual-obstruction}, if the
+zero-time blocker test is infeasible, then there is a single off-corridor
+contact component \(D\) for which one of the following holds.
+\begin{enumerate}
+\item There is a nonzero dual certificate supported on at most two current
+external blocker contacts incident to \(D\).
+\item There are three current external blocker contacts incident to \(D\) and
+positive multipliers whose weighted \((A_b,c_b)\)-sum is \((0,0)\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Combine Corollary~\ref{cor:one-component-zero-time-blocker-obstruction} with
+Proposition~\ref{prop:three-contact-blocker-cores-balanced}.
 \end{proof}
 
 \begin{proposition}[Opened external blockers promote a corridor squeeze]
@@ -341,7 +398,9 @@ Corollary~\ref{cor:external-blockers-zero-time-dual-obstruction} must hold,
 and it may be chosen in the one-component form of
 Corollary~\ref{cor:one-component-zero-time-blocker-obstruction}, with the
 three-contact core of
-Corollary~\ref{cor:external-blocker-duals-three-contact-core}.
+Corollary~\ref{cor:external-blocker-duals-three-contact-core}, and with the
+two-contact-or-balanced refinement of
+Corollary~\ref{cor:external-blocker-cores-two-contact-or-balanced}.
 \end{corollary}
 
 \begin{proof}

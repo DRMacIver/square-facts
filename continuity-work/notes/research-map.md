@@ -97,7 +97,9 @@ zero-time Farkas obstruction is supported on blocker contacts to a single
 off-corridor contact component.  Thus the next external-blocker question is
 one-component geometry, not simultaneous motion of many obstacles.  Moreover
 that one-component certificate can be compressed to at most three blocker
-contacts, giving a bounded local core for the external branch.
+contacts, giving a bounded local core for the external branch; the true
+three-contact case is a balanced \((A_b,c_b)\)-circuit, while all nonzero
+cores reduce to at most two contacts.
 
 ### 4. Tilted Cycles
 
