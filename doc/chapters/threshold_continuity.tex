@@ -2441,6 +2441,43 @@ Since \(C^\ast\) is nonempty, this integer is at least \(2\), contradicting
 \(\rho(C)=1\).
 \end{proof}
 
+\begin{corollary}[Pure singular cycle rank is branch excess]
+\label{cor:pure-singular-cycle-rank-branch-excess}
+In the branch-skeleton alternative of
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}, the cycle rank of
+the original component \(C\) satisfies
+\[
+  \rho(C)
+  =
+  1+\frac12\sum_{v\in V(C^\ast)}\bigl(\deg_{C^\ast}(v)-2\bigr),
+\]
+where \(C^\ast\) is the branch skeleton, and loops, if present in the quotient,
+are counted twice in the degree.  Equivalently, the only contribution to cycle
+rank beyond the first cycle is the total excess degree at the genuine branch
+vertices.
+\end{corollary}
+
+\begin{proof}
+Contracting degree-two paths preserves the cycle rank, so
+\[
+  \rho(C)=\rho(C^\ast)=|E(C^\ast)|-|V(C^\ast)|+1.
+\]
+By the handshaking identity,
+\[
+  2|E(C^\ast)|=\sum_{v\in V(C^\ast)}\deg_{C^\ast}(v),
+\]
+with loops counted twice.  Therefore
+\[
+  \rho(C^\ast)
+  =
+  1+\frac12
+  \left(
+    \sum_{v\in V(C^\ast)}\deg_{C^\ast}(v)-2|V(C^\ast)|
+  \right),
+\]
+which is the displayed formula.
+\end{proof}
+
 \begin{corollary}[Pure singular branch skeletons are controlled by cycle rank]
 \label{cor:pure-singular-branch-skeleton-cycle-rank-size}
 In the branch-skeleton alternative of
@@ -4151,6 +4188,9 @@ branch skeleton of minimum degree \(3\).
 Corollary~\ref{cor:rank-one-pure-singular-supports-unbranched} adds that a
 rank-one pure singular support is necessarily in the unbranched case; genuine
 branch skeletons carry at least two independent cycles.
+Corollary~\ref{cor:pure-singular-cycle-rank-branch-excess} gives the exact
+accounting identity: the cycle rank is one plus half the total branch excess
+\(\sum(\deg-2)\) in the skeleton.
 Corollary~\ref{cor:pure-singular-branch-skeleton-cycle-rank-size} then makes
 cycle rank the remaining size parameter: a branch skeleton of rank \(\rho\)
 has at most \(2\rho-2\) branch vertices and \(3\rho-3\) skeleton edges.
@@ -9514,6 +9554,9 @@ Corollary~\ref{cor:rank-one-pure-singular-supports-unbranched} says that
 rank-one support components always fall on the first side of this split, so
 branching pure singular obstructions must contain at least two independent
 cycles.
+Corollary~\ref{cor:pure-singular-cycle-rank-branch-excess} makes this precise:
+the extra cycle rank is exactly half the total branch excess of the contracted
+skeleton.
 Corollary~\ref{cor:pure-singular-branch-skeleton-cycle-rank-size} records the
 corresponding size control: after suppressing transmitters, a rank-\(\rho\)
 branch core has only \(O(\rho)\) vertices and edges.
