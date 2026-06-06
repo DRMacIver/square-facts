@@ -819,3 +819,45 @@ edge of such a path belongs to the positive-flow support of \(C\), has
 horizontal selected side axis, and is a horizontal projection-touching
 contact.
 \end{proof}
+
+\begin{corollary}[Same-component residuals have six-vertex local models]
+\label{cor:same-component-residuals-have-six-vertex-local-models}
+In the same-component branch-free residual of
+Corollary~\ref{cor:same-component-residuals-cross-path-contacts}, the
+cross-path obstruction is contained in the union of two bounded monotone
+subpaths:
+\[
+  r_{q-1}\to r_q\to r_{q+1}
+\]
+on the branch-free corridor \(P_t\), and
+\[
+  s_i\to s_{i+1}\to\cdots\to s_j,\qquad j-i\leq2,
+\]
+on the edge-disjoint blocker path \(P_u\).  This local model has at most six
+vertices and at most four positive-flow horizontal projection-touching path
+edges.  The cross-contact itself is an unstressed contact between \(Q_{r_q}\)
+and a square whose vertex lies in the second subpath, and every square of
+\(P_u\) meeting \(Q_{r_q}\) is represented in the second subpath.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:same-component-residuals-cross-path-contacts}, the
+cross-contact meets an internal corridor square \(Q_{r_q}\), so \(0<q<m\) and
+the two adjacent corridor edges \(r_{q-1}\to r_q\) and
+\(r_q\to r_{q+1}\) are present in \(P_t\).  Since \(P_t\) is a decomposed
+monotone path, these two edges are positive-flow horizontal
+projection-touching edges by
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}.
+
+Corollary~\ref{cor:cross-path-residuals-are-bounded-local-couplings} supplies
+the consecutive subpath \(s_i,\ldots,s_j\) of \(P_u\), with \(j-i\leq2\),
+containing the \(P_u\)-endpoint of the cross-contact and every vertex of
+\(P_u\) whose square meets \(Q_{r_q}\).  Its path edges are also positive-flow
+horizontal projection-touching edges by the same corollary.  The touching pair
+from
+Corollary~\ref{cor:same-component-residuals-cross-path-contacts} is not a
+stressed edge of \(C\), so the cross-contact is unstressed.  Counting the
+three corridor vertices and at most three blocker-path vertices gives at most
+six vertices, and counting the two corridor edges and at most two blocker-path
+edges gives at most four positive-flow path edges.
+\end{proof}

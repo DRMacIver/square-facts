@@ -45,6 +45,7 @@ Primary labels:
 - `cor:cross-path-blockers-horizontally-local`
 - `cor:cross-path-residuals-have-bounded-interaction-blocks`
 - `cor:cross-path-residuals-are-bounded-local-couplings`
+- `cor:same-component-residuals-have-six-vertex-local-models`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -140,6 +141,12 @@ The packaged form
 feed into later compression arguments: only a subpath with at most two
 positive-flow edges of the second path is locally coupled to the chosen
 corridor square.
+Finally,
+`cor:same-component-residuals-have-six-vertex-local-models` adds the two
+adjacent corridor edges around the touched internal square, producing a
+bounded two-path local model with at most six vertices and at most four
+positive-flow path edges.  The remaining cross-path blocker is therefore a
+finite local geometry problem, not an unbounded path interaction.
 
 Target theorem shape:
 
