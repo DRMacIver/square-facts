@@ -86,6 +86,20 @@ pairwise distance `1`, but they cannot be centers of three interior-disjoint
 unit squares because the three edge directions are not contained in two
 perpendicular grid directions.
 
+A related three-square perimeter strengthening remains open and should not be
+treated as established.  The tempting claim is that if three
+interior-disjoint unit squares have centers `A,B,C`, then
+`|A-B| + |B-C| + |C-A| >= 1 + sqrt(5)`, which would strengthen the unit
+equilateral obstruction.  A previously considered proof tried to fix one
+square and relax the other two centers to points outside its rounded extension
+`Q + B(0,1/2)`, with mutual distance at least `1`.  That relaxed statement is
+false: for the axis-aligned unit square centered at the origin, the points
+`B = (1,a)` and `C = (a,1)` with `a = 1 - 1/sqrt(2)` lie outside the rounded
+extension and satisfy `|B-C| = 1`, but
+`|B| + |C| + |B-C| = 1 + 2 sqrt(1+a^2) < 1 + sqrt(5)`.  Any valid proof of the
+perimeter claim therefore has to use actual square-orientation constraints, or
+else the claim itself needs a counterexample.
+
 There is a weaker variational target that is still sufficient.  If a left jump
 exists at `a`, with `b = T_k(a)` and left limit `c > b`, then for every
 `b < y < c` the threshold packing at `(a,b)` is a global minimizer of horizontal
