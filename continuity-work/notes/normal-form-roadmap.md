@@ -179,6 +179,10 @@ clearance direction after a small perturbation.  Combined with
 squeeze constructions can treat support signs as artificial constraints to be
 kept weakly feasible, not as geometric contacts requiring their own strict
 opening argument.
+The finite-path analogue
+`lem:support-sign-regularity-strictifies-finite-clearance-paths` gives the
+same rule when the squeeze is a small path rather than a first-order vector,
+which is the form needed for projection-chain and first-blocker arguments.
 
 The continuity theorem follows if these two support-sign-regular certificates
 can be ruled out uniformly for all `k`.

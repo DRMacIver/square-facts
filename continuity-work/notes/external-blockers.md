@@ -103,6 +103,11 @@ u_D <= 0            for right-only components.
 If this system is feasible, the current external blocker contacts open for
 small positive time.  Then the ordinary compactness argument applies: all
 previously separated pairs remain separated until a first new contact time.
+In a support-sign-regular chart, support-sign inequalities do not need to
+drive the zero-time test.  It is enough for the corridor/component motion to
+strictly open the real blocker margins while keeping support signs weakly
+feasible; `lem:support-sign-regularity-strictifies-finite-clearance-paths`
+then perturbs the path to an honest local squeeze.
 
 If this system is infeasible, Farkas gives a nonnegative dual certificate
 supported only on current external blocker contacts and the one-sided

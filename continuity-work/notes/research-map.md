@@ -17,7 +17,10 @@ support-sign regular side-axis charts,
 `lem:support-sign-regularity-strictifies-clearance-directions` lets future
 primal squeeze arguments focus on the real span and separation clearances:
 support-sign inequalities only have to be kept nonclosing before being
-strictified by the regularity vector.  In
+strictified by the regularity vector.  The finite-path version
+`lem:support-sign-regularity-strictifies-finite-clearance-paths` gives the
+same rule for corridor and first-blocker squeezes that are not purely
+first-order.  In
 the dual direction, `cor:support-sign-regular-chart-primal-dual-normal-form`
 is the local endpoint: every support-sign-regular side-axis chart has either
 a clearance-improving direction or one of the two span-stress normal forms.

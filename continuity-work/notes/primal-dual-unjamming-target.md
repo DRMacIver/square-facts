@@ -64,6 +64,10 @@ not close active support signs can be perturbed by the support-sign regularity
 vector into a full clearance-improving direction.  This is useful for future
 squeeze constructions because support signs are chart smoothness data, not
 geometric contacts.
+The finite-path version is
+`lem:support-sign-regularity-strictifies-finite-clearance-paths`: a path that
+strictly opens the real active clearances and keeps active support signs
+weakly feasible can also be perturbed to an honest local squeeze.
 
 The corresponding local endpoint is
 `cor:support-sign-regular-chart-primal-dual-normal-form`: a support-sign

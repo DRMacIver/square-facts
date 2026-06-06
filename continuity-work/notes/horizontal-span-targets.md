@@ -161,6 +161,12 @@ minimality arguments rather than by a local contact atlas.  The first step
 there is now a zero-time blocker test: existing external contacts must be
 opened by the corridor squeeze plus one-sided component translations, or a
 Farkas dual gives a smaller external-blocker stress certificate.
+For any support-sign-regular chart used in such a corridor squeeze, support
+signs should be treated as weak feasibility constraints:
+`lem:support-sign-regularity-strictifies-finite-clearance-paths` says that a
+finite squeeze path which strictly opens the real span and separation
+clearances and keeps support signs nonnegative can be perturbed into an honest
+local squeeze.
 The TeX labels are `prop:zero-time-blocker-translation-alternative` and
 `cor:external-blockers-zero-time-dual-obstruction`.  The feasible branch is
 removed by `prop:opened-external-blockers-promote-corridor-squeeze`, so a

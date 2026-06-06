@@ -32,3 +32,41 @@ because \(d\sigma(\nu)\geq0\) and \(d\sigma(\eta)>0\).  Thus \(\nu_t\) is a
 clearance-improving direction.  The final sentence is exactly
 Proposition~\ref{prop:clearance-directions-give-local-squeezes}.
 \end{proof}
+
+\begin{lemma}[Support-sign regularity strictifies finite clearance paths]
+\label{lem:support-sign-regularity-strictifies-finite-clearance-paths}
+Let a finite packing be represented in a support-sign regular side-axis chart,
+with horizontal center span \(A>0\) and vertical center span \(B\).  Suppose
+there is a chart-coordinate path \(z(t)\), defined for arbitrarily small
+positive \(t\), starting at the packing, such that
+\[
+  w(z(t))<A,
+\]
+the vertical center span of \(z(t)\) tends to \(B\), every active chart
+clearance that is not a support-sign inequality is positive at \(z(t)\), and
+every active support-sign inequality is nonnegative at \(z(t)\).  Then the
+packing has a local center-span squeeze.
+\end{lemma}
+
+\begin{proof}
+Let \(\eta\) be the support-sign regularity vector.  Fix a sufficiently small
+positive \(t\).  At \(z(t)\), the finitely many non-support-sign active
+clearances are positive, and \(w(z(t))<A\).  By continuity, these strict
+inequalities remain true after replacing \(z(t)\) by
+\[
+  z(t)+\tau\eta
+\]
+for all sufficiently small \(\tau>0\).  The vertical center span also remains
+arbitrarily close to \(B\) when both \(t\) and \(\tau\) are small.
+
+For an active support-sign inequality \(\sigma\), support-sign regularity gives
+\(d\sigma(\eta)>0\) at the original packing.  After shrinking \(t\), the
+directional derivative of \(\sigma\) in the direction \(\eta\) is still
+positive at \(z(t)\).  Since \(\sigma(z(t))\geq0\), taking any sufficiently
+small positive \(\tau\) makes \(\sigma(z(t)+\tau\eta)>0\).  With \(\tau\)
+chosen small enough for all finitely many strict non-support-sign inequalities
+as well, the perturbed point is chart-feasible, has horizontal center span
+strictly less than \(A\), and has vertical center span at most
+\(B+\varepsilon\) for any prescribed \(\varepsilon>0\).  This is a local
+center-span squeeze.
+\end{proof}
