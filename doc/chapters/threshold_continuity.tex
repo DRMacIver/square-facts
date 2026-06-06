@@ -1286,6 +1286,21 @@ among all \(k\)-packings with vertical span at most \(Y\).  This contradicts
 Conjecture~\ref{conj:no-inactive-width-minimizers}.
 \end{proof}
 
+\begin{proposition}[Inactive width minimizers are not left-squeezable]
+\label{prop:inactive-width-minimizers-not-left-squeezable}
+Let a \(k\)-packing have horizontal center span \(A>0\) and vertical center
+span \(B<Y\).  Suppose \(A\) is minimal among all horizontal center spans of
+\(k\)-packings with vertical center span at most \(Y\).  Then this packing is
+not left-squeezable in its center bounding rectangle.
+\end{proposition}
+
+\begin{proof}
+If it were left-squeezable, choose \(\varepsilon>0\) with \(B+\varepsilon<Y\).
+The definition would give a \(k\)-packing with horizontal center span
+strictly less than \(A\) and vertical center span at most
+\(B+\varepsilon<Y\), contradicting the minimality of \(A\).
+\end{proof}
+
 \begin{proposition}[Inactive width minimizers are horizontally braced]
 \label{prop:inactive-width-minimizers-horizontally-braced}
 Let a \(k\)-packing have horizontal center span \(A>0\) and vertical center
@@ -1302,23 +1317,41 @@ be the exposed vertical ranges of the packing.  Then
   \qquad\text{and}\qquad
   \max R>\min L.
 \]
-Moreover, some connected component of its contact graph meets both the
-left-exposed and right-exposed square sets.
+Moreover, in the graph whose edges are the contacting pairs of squares, some
+connected component meets both the left-exposed and right-exposed square sets.
 \end{proposition}
 
 \begin{proof}
-Choose \(\varepsilon>0\) with \(B+\varepsilon<Y\).  If the exposed ranges were
-weakly separated, Proposition~\ref{prop:rotation-squeezing} would make the
-packing left-squeezable.  Thus there would be a \(k\)-packing of horizontal
-center span \(<A\) and vertical center span \(<B+\varepsilon<Y\), contradicting
-the minimality of \(A\).  This proves the two strict inequalities between the
-exposed ranges.
+If the exposed ranges were weakly separated,
+Proposition~\ref{prop:rotation-squeezing} would make the packing
+left-squeezable.  This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.  Hence
+the two strict inequalities between the exposed ranges hold.
 
 If no contact component met both exposed sides, then
 Proposition~\ref{prop:contact-component-squeezing} would again make the
-packing left-squeezable.  Using the same \(\varepsilon\) gives a packing with
-vertical center span still below \(Y\) and horizontal span strictly smaller
-than \(A\), another contradiction.
+packing left-squeezable, contradicting
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
+\begin{corollary}[Inactive width minimizers fail finite-order squeezing]
+\label{cor:inactive-width-minimizers-fail-finite-order-squeezing}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, the
+packing does not satisfy the finite-order pathwise squeezing criterion of
+Proposition~\ref{prop:finite-order-pathwise-squeezing}.  In particular it
+does not satisfy the pathwise first-order squeezing test of
+Proposition~\ref{prop:pathwise-first-order-squeezing}, the linear rotating
+squeeze test of Corollary~\ref{cor:linear-rotating-squeezing}, or the
+infinitesimal fixed-orientation squeezing criterion of
+Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing}.
+\end{corollary}
+
+\begin{proof}
+Each listed criterion concludes that the packing is left-squeezable: directly
+for the finite-order, pathwise first-order, linear rotating, and
+fixed-orientation criteria.  This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
 \end{proof}
 
 This variational principle is weaker than

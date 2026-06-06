@@ -111,8 +111,11 @@ looks like a more focused unjamming statement than the full global squeeze
 conjecture.  The chapter now records the first structural consequence: any
 such inactive width minimizer must already be horizontally braced, with
 overlapping exposed vertical ranges and a contact component meeting both
-left-exposed and right-exposed squares.  It is nevertheless only sufficient,
-not equivalent: a continuous positive flat interval of `T_k` would also create
+left-exposed and right-exposed squares.  More generally, inactive width
+minimizers are not left-squeezable, so they must fail the finite-order
+pathwise, pathwise first-order, linear rotating, and fixed-orientation
+infinitesimal squeeze criteria.  It is nevertheless only sufficient, not
+equivalent: a continuous positive flat interval of `T_k` would also create
 inactive minimizers.  A numerical or exact inactive-minimizer candidate should
 therefore be separated into the flat-segment question and the stronger
 one-sided lower-left exclusion needed for an actual jump.
