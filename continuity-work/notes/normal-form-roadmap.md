@@ -330,7 +330,7 @@ remaining horizontal-span cases.
   rigidity literature is read more carefully.
 - `pure-singular-targets.md`: list the low-rank core equations and the exact
   scalar identities needed to rule them out.  This now exists; the theta-core
-  matched-equilibrium lemma is proved, and the leading target is now the
-  theta endpoint-frame compatibility problem.
+  matched-equilibrium and endpoint-sign lemmas are proved, and the leading
+  target is now the theta path-projection compatibility problem.
 - `horizontal-span-targets.md`: separate tree, cyclic-core, and attachment
   cases, with a proposed squeeze target for each.

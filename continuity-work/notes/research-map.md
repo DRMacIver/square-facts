@@ -45,7 +45,8 @@ The focused target list is in `pure-singular-targets.md`.
 The three-force part of the theta target is now separated: the endpoint
 equilibrium triples are congruent for fixed path coefficients, so the
 remaining theta question is whether three transmitted paths can realize one
-branch displacement between two congruent endpoint frames.
+branch displacement between a fixed signed endpoint frame and its global
+reversal or copy.
 
 ### 3. Horizontal Span Stresses
 

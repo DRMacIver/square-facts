@@ -165,6 +165,7 @@ Primary labels:
 - `cor:pure-singular-branch-vertices-equilibrate`
 - `lem:weighted-three-direction-equilibria-rigid`
 - `cor:theta-branch-equilibria-congruent`
+- `cor:theta-endpoint-signs-global`
 
 Concrete equations:
 
@@ -175,15 +176,22 @@ epsilon_a c_a n_a + epsilon_b c_b n_b + epsilon_c c_c n_c = 0.
 ```
 
 At branch vertex `v`, the same coefficients appear, but the first selected
-axis on each of the three paths may be a different unoriented line:
+axis on each path is the same unoriented line transmitted from `u` along that
+path.  A priori the signed endpoint direction may flip independently on each
+path:
 
 ```tex
-epsilon'_a c_a n'_a + epsilon'_b c_b n'_b + epsilon'_c c_c n'_c = 0.
+delta_a epsilon_a c_a n_a
++ delta_b epsilon_b c_b n_b
++ delta_c epsilon_c c_c n_c
+= 0.
 ```
 
 Along each path, degree-two transmission fixes its internal coefficient and
 selected-axis line, so each path has a signed projection-touching balance
 between the two branch vertices in that path's selected direction.
+The endpoint sign corollary proves that the apparent independent flips are
+not real: `delta_a = delta_b = delta_c`.
 
 Concrete next lemmas:
 
@@ -191,11 +199,12 @@ Concrete next lemmas:
    The matched triple equilibrium statement is now proved:
    `lem:weighted-three-direction-equilibria-rigid` and
    `cor:theta-branch-equilibria-congruent` show that the two signed endpoint
-   triples are congruent once the three path coefficients are fixed.  This is
-   weaker than ruling out theta cores: the second endpoint may still be
-   rotated or reflected relative to the first.  The next question is whether
-   the three degree-two transmitted paths can realize one common
-   branch-to-branch displacement under such a relative orthogonal transform.
+   triples are congruent once the three path coefficients are fixed.
+   `cor:theta-endpoint-signs-global` strengthens this using path-axis
+   transmission: the endpoint triples agree up to one global reversal.  The
+   next question is whether the three degree-two transmitted paths can
+   realize one common branch-to-branch displacement under this fixed-line
+   endpoint frame.
 
 2. **Theta path-projection incompatibility.**
    With congruent branch triples established, each of the three paths imposes
@@ -213,8 +222,8 @@ Useful computation:
 Set up a symbolic/numeric theta-core feasibility problem using only:
 
 - three positive coefficients;
-- one triple-equilibrium direction triple and one relative orthogonal
-  transform for the other endpoint;
+- one triple-equilibrium direction triple;
+- one global endpoint sign, not three independent path signs;
 - three path projection lengths in `[path_length, path_length/sqrt(2)]` after
   expanding each path;
 - equality of the resulting branch-to-branch displacement vector.
@@ -318,9 +327,10 @@ singular circuits.
 
 ## Proposed Next Work
 
-1. Analyze theta endpoint-frame compatibility: with two congruent signed
-   equilibrium triples and three transmitted path axes, decide whether the
-   three path projection equations can all produce one branch displacement.
+1. Analyze theta endpoint-frame compatibility: with one signed equilibrium
+   triple, one global endpoint sign, and three transmitted path axes, decide
+   whether the three path projection equations can all produce one branch
+   displacement.
 2. Build a small scalar script for odd common-axis cycle sign counts and
    support-radius averages.
 3. Classify the four-half-edge figure-eight equilibrium algebraically.
@@ -329,4 +339,4 @@ singular circuits.
 
 The best first target is still the theta-core compatibility problem: it is
 local, rank-two, and independent of the full packing size `k`, but the purely
-three-force equilibrium part is now separated out.
+three-force and endpoint-sign parts are now separated out.
