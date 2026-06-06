@@ -1843,6 +1843,15 @@ algebraic, and real algebraic numbers \(A>0\) and \(0\leq B<Y\), such that:
 span at most \(B<Y\);
 \item \(\mathcal T_k(B)=\mathcal T_k(Y)=A\), and after swapping the two
 coordinates the packing is threshold-realizing in \(R_{B,A}\);
+\item if \(k\geq2\), then
+\[
+  B\geq\frac{\sqrt2-1}{2},
+  \qquad
+  \text{and either}\qquad
+  Y\leq\frac1{\sqrt2}
+  \quad\text{or}\quad
+  B\geq1;
+\]
 \item \(A\) is minimal among all horizontal center spans of \(k\)-packings
 with vertical center span at most \(Y\);
 \item the packing is horizontally braced: its left-exposed and right-exposed
@@ -1858,7 +1867,9 @@ Corollary~\ref{cor:inactive-width-minimizer-local-obstruction-trichotomy}.
 
 \begin{proof}
 Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} gives an algebraic
-inactive width minimizer with data \(A,B,Y\).  Apply
+inactive width minimizer with data \(A,B,Y\).  When \(k\geq2\), the displayed
+height exclusion is
+Corollary~\ref{cor:inactive-minimizer-exact-strip-height-exclusion}.  Apply
 Proposition~\ref{prop:inactive-width-minimizers-horizontally-braced},
 Corollary~\ref{cor:inactive-width-minimizers-fail-finite-order-squeezing}, and
 Corollary~\ref{cor:inactive-width-minimizer-local-obstruction-trichotomy} to
@@ -5582,6 +5593,21 @@ close enough to \(1\) it is still \(<Y\).  This again contradicts the
 minimality of \(A\).
 \end{proof}
 
+\begin{corollary}[Algebraic obstructions are not axis-parallel]
+\label{cor:algebraic-obstructions-not-axis-parallel}
+If \(\mathcal T_k\) is discontinuous, then the algebraic inactive-minimizer
+witness in
+Corollary~\ref{cor:algebraic-local-obstruction-normal-form} can be chosen so
+that its squares are not all axis-parallel.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:algebraic-local-obstruction-normal-form} gives an
+algebraic inactive width minimizer.  If all of its squares were axis-parallel,
+Corollary~\ref{cor:axis-parallel-inactive-minimizers-impossible} would give a
+contradiction.
+\end{proof}
+
 \begin{corollary}[Integer rectangular-grid capacity points]
 \label{cor:integer-rectangular-grid-capacity-points}
 For all integers \(q\geq1\) and \(r\geq0\),
@@ -5813,8 +5839,9 @@ coordinates are all real algebraic, and it comes with algebraic shelf data
 local reductions to that same witness,
 Corollary~\ref{cor:algebraic-local-obstruction-normal-form} gives a single
 normal form for any counterexample: an algebraic inactive minimizer that is
-horizontally braced, fails the finite-order squeeze tests, and satisfies the
-local obstruction trichotomy.
+horizontally braced, whose unused height interval avoids the exact strip
+ranges, fails the finite-order squeeze tests, and satisfies the local
+obstruction trichotomy.
 In particular,
 Corollary~\ref{cor:countably-many-bad-widths} shows that the widths at which
 any threshold function can jump form a countable algebraic set, and every
@@ -5863,7 +5890,10 @@ Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} excludes
 threshold packings whose squares are all axis-parallel, while
 Corollary~\ref{cor:axis-parallel-inactive-minimizers-impossible} gives the
 stronger variational statement that an inactive width minimizer cannot be
-entirely axis-parallel.
+entirely axis-parallel.  Thus, by
+Corollary~\ref{cor:algebraic-obstructions-not-axis-parallel}, the algebraic
+normal-form obstruction also has to include at least one genuinely tilted
+square.
 Corollary~\ref{cor:integer-rectangular-grid-capacity-points} settles every
 exact integer rectangular-grid capacity point.
 
