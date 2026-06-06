@@ -2453,6 +2453,38 @@ Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} applied to the same tree
 component \(C\).
 \end{proof}
 
+\begin{corollary}[Free forest span stresses have axis-or-diagonal spanning trees]
+\label{cor:free-forest-span-stresses-axis-or-diagonal-tree}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, suppose the
+stress support graph is a forest, and suppose every vertex incident to a
+stressed edge is free in the sense of
+Corollary~\ref{cor:free-vertices-acyclic-stresses-axis-or-diagonal}.  Then at
+least one connected component of the stress support graph is a tree meeting
+both exposed sides with positive total support multiplier on each side, every
+stressed edge of this tree has horizontal side axis, and every vertex of this
+tree is either horizontally axis-parallel or diagonal.  Its leaves also satisfy
+the two leaf alternatives of
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy}: support-point
+alignment at a leaf-supplied horizontal axis, or a diagonal leaf at a
+neighbour-supplied horizontal axis.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:normalized-span-stress-spanning-component}, choose a stress
+support component \(C\) meeting both exposed sides with positive total support
+multiplier on each side.  Since the stress support graph is a forest, \(C\) is
+a tree.  Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} gives horizontal
+side axis on every stressed edge of \(C\).  The freeness hypothesis lets us
+apply
+Corollary~\ref{cor:free-vertices-acyclic-stresses-axis-or-diagonal} to every
+vertex of \(C\), giving the axis-or-diagonal vertex conclusion.  The leaves of
+\(C\) are free as well, so
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} gives the stated
+leaf alternatives.
+\end{proof}
+
 \begin{corollary}[Regular inactive forest stresses have constrained spanning trees]
 \label{cor:regular-inactive-forest-stress-constrained-tree}
 In the situation of
@@ -2478,6 +2510,36 @@ side-axis margin hypothesis, this stress satisfies the force-balance setting of
 Proposition~\ref{prop:normalized-span-stress-force-balance}.  The result is
 therefore exactly
 Corollary~\ref{cor:forest-span-stresses-constrained-spanning-trees} applied to
+that normalized stress.
+\end{proof}
+
+\begin{corollary}[Regular inactive free forest stresses have axis-or-diagonal trees]
+\label{cor:regular-inactive-free-forest-axis-or-diagonal-tree}
+In the situation of
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress}, suppose the
+chosen smooth active chart is regular and every active separation constraint
+is a side-axis margin as in
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  Take a
+normalized KKT stress given by
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.  If its stress
+support graph is a forest, and every vertex incident to a stressed edge is
+free in the sense of
+Corollary~\ref{cor:free-vertices-acyclic-stresses-axis-or-diagonal}, then the
+packing contains a stressed tree meeting both exposed sides with positive
+total support multiplier on each side.  Every stressed edge of this tree has
+horizontal side axis, every vertex of this tree is either horizontally
+axis-parallel or diagonal, and its leaves satisfy the support-alignment or
+diagonal alternatives of
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy}.
+\end{corollary}
+
+\begin{proof}
+Regularity gives a normalized KKT span stress by
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.  With the stated
+side-axis margin hypothesis, this stress satisfies the force-balance setting of
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  The result is
+therefore exactly
+Corollary~\ref{cor:free-forest-span-stresses-axis-or-diagonal-tree} applied to
 that normalized stress.
 \end{proof}
 
@@ -2508,10 +2570,16 @@ leaf or a diagonal leaf, according to which endpoint supplies the selected
 horizontal axis.  In particular,
 Corollary~\ref{cor:forest-span-stresses-constrained-spanning-trees} says that
 a free forest stress must contain a left-to-right tree with only these
-constrained exposed leaves.  By
+constrained exposed leaves.  If every stressed vertex is free, then
+Corollary~\ref{cor:free-forest-span-stresses-axis-or-diagonal-tree} further
+forces every vertex of the spanning tree to be horizontally axis-parallel or
+diagonal.  By
 Corollary~\ref{cor:regular-inactive-forest-stress-constrained-tree}, the same
 tree is a necessary feature of any regular inactive-minimizer chart whose
 normalized stress support is a free forest.
+Corollary~\ref{cor:regular-inactive-free-forest-axis-or-diagonal-tree} records
+the corresponding all-free-vertex normal form for regular inactive-minimizer
+charts.
 
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
@@ -7231,7 +7299,9 @@ Angular stationarity then constrains all free vertices of such a tree, not just
 the leaves: each is either horizontally axis-parallel or diagonal.
 Finally,
 Corollary~\ref{cor:regular-inactive-forest-stress-constrained-tree} records the
-same condition directly for regular inactive-minimizer charts.  This is the
+same condition directly for regular inactive-minimizer charts, and
+Corollary~\ref{cor:regular-inactive-free-forest-axis-or-diagonal-tree} gives
+the sharpened all-free-vertex form.  This is the
 cleanest possible endpoint for the current approach: contact data would appear
 only as the support of a stress, plus a few local force and angular
 stationarity equations, not as cases to be enumerated.
