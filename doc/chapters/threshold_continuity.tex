@@ -2310,6 +2310,34 @@ Corollary~\ref{cor:neighbour-supplied-free-horizontal-leaves-diagonal} gives
 the maximal support-radius conclusion in the second alternative.
 \end{proof}
 
+\begin{corollary}[Forest span stresses have constrained spanning trees]
+\label{cor:forest-span-stresses-constrained-spanning-trees}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, suppose the
+stress support graph is a forest, and suppose every leaf of this forest is
+free, in the sense of
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy}.  Then at least
+one connected component of the stress support graph is a tree meeting both
+the left-exposed and right-exposed square sets, with positive total support
+multiplier on each side.  Every leaf of this tree is an exposed horizontal
+leaf satisfying one of the two alternatives of
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy}: either
+support-point alignment at a leaf-supplied horizontal axis, or a diagonal leaf
+at a neighbour-supplied horizontal axis.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:normalized-span-stress-spanning-component}, some connected
+component \(C\) of the stress support graph meets both exposed sides and has
+positive total support multiplier on each side.  Since the stress support graph
+is a forest, \(C\) is acyclic.  The freeness assumption on leaves of the whole
+forest applies to leaves of \(C\), because a connected component has no
+positive-stress edge to its complement.  Therefore
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} applies to \(C\),
+giving the stated leaf constraints.
+\end{proof}
+
 The cut balance is often the most useful form of a normalized span stress.  It
 shows that any set carrying net left exposure must transmit that horizontal
 load through active separating axes crossing the cut.  The positive-stress
@@ -2324,7 +2352,10 @@ just force-balanced by a horizontal side axis.
 Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} packages the result
 for acyclic stress components: every free leaf is either a support-alignment
 leaf or a diagonal leaf, according to which endpoint supplies the selected
-horizontal axis.
+horizontal axis.  In particular,
+Corollary~\ref{cor:forest-span-stresses-constrained-spanning-trees} says that
+a free forest stress must contain a left-to-right tree with only these
+constrained exposed leaves.
 
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
@@ -7031,9 +7062,12 @@ Corollary~\ref{cor:neighbour-supplied-free-horizontal-leaves-diagonal} even
 forces a diagonal leaf square.  Equivalently,
 Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} says that a free
 acyclic stressed span can have only these two kinds of exposed horizontal
-leaves.  This is the cleanest possible endpoint for the current approach:
-contact data would appear only as the support of a stress, plus a few local
-force and angular stationarity equations, not as cases to be enumerated.
+leaves.  If the whole stress support is a forest,
+Corollary~\ref{cor:forest-span-stresses-constrained-spanning-trees} promotes
+this to a constrained left-to-right stressed tree.  This is the cleanest
+possible endpoint for the current approach: contact data would appear only as
+the support of a stress, plus a few local force and angular stationarity
+equations, not as cases to be enumerated.
 
 \item
 \textbf{A geometric stress obstruction.}
