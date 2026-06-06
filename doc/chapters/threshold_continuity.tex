@@ -1280,6 +1280,59 @@ possible horizontal span, even though the displayed packing does not use the
 full height cap \(y\).
 \end{proof}
 
+\begin{proposition}[Inactive minimizers are flat threshold intervals]
+\label{prop:inactive-minimizers-flat-threshold-intervals}
+Fix \(k\).  Let \(Y>0\), and suppose that a \(k\)-packing has horizontal
+center span \(A>0\), vertical center span \(B<Y\), and minimal horizontal
+center span among all \(k\)-packings with vertical center span at most \(Y\).
+Then
+\[
+  \mathcal T_k(t)=A\qquad(B\leq t\leq Y).
+\]
+Conversely, if
+\[
+  \mathcal T_k(t)=A>0\qquad(B\leq t\leq Y)
+\]
+for some \(B<Y\), then there is a \(k\)-packing whose horizontal center span
+is exactly \(A\), whose vertical center span is at most \(B<Y\), and whose
+horizontal center span is minimal among all \(k\)-packings with vertical
+center span at most \(Y\).
+\end{proposition}
+
+\begin{proof}
+First suppose that the inactive minimizer exists.  The minimal possible
+horizontal span under the height cap \(Y\) is exactly \(\mathcal T_k(Y)\):
+indeed, by symmetry,
+\[
+  \Nmax(x,Y)\geq k
+  \qquad\Longleftrightarrow\qquad
+  \Nmax(Y,x)\geq k .
+\]
+Thus \(A=\mathcal T_k(Y)\).  The displayed packing also fits, after
+translation, in \(R_{A,B}\), so symmetry gives
+\[
+  \Nmax(B,A)\geq k,
+\]
+and hence \(\mathcal T_k(B)\leq A\).  Since \(\mathcal T_k\) is
+nonincreasing and \(B<Y\),
+\[
+  \mathcal T_k(B)\geq \mathcal T_k(t)\geq \mathcal T_k(Y)=A
+  \qquad(B\leq t\leq Y).
+\]
+Therefore \(\mathcal T_k(t)=A\) throughout the interval.
+
+Conversely suppose that \(\mathcal T_k\) is constant with value \(A>0\) on
+\([B,Y]\).  Since the minimum defining \(\mathcal T_k(B)\) is attained, there
+is a \(k\)-packing in \(R_{B,A}\).  Reflecting across the diagonal gives a
+\(k\)-packing in \(R_{A,B}\).  Its horizontal span cannot be less than \(A\),
+for then, after swapping the coordinates back, we would have
+\(\mathcal T_k(B)<A\).  Hence its horizontal span is exactly \(A\), while its
+vertical span is at most \(B<Y\).  The same symmetry argument as above shows
+that the least possible horizontal span under height cap \(Y\) is
+\(\mathcal T_k(Y)=A\), so this packing is a global minimizer for that
+height-capped width problem.
+\end{proof}
+
 \begin{conjecture}[No positive-width inactive width minimizers]
 \label{conj:no-inactive-width-minimizers}
 Fix \(k\geq1\) and \(Y>0\).  Among all \(k\)-packings whose vertical center
@@ -1596,12 +1649,14 @@ packing to be locally replaceable by a narrower one.  The variational form is
 often a better target for contradiction: a jump would not merely produce an
 awkward packing, but an inactive constrained minimizer.
 
-This variational principle is only a sufficient route to continuity, not an
-equivalent reformulation.  A positive flat interval of a continuous threshold
-function would also create inactive width minimizers.  Thus a counterexample to
-the variational principle should first be interpreted as a possible flat-segment
-phenomenon; it becomes evidence for a discontinuity only if it comes with the
-one-sided lower-left exclusion of
+By Proposition~\ref{prop:inactive-minimizers-flat-threshold-intervals}, this
+variational principle is exactly the assertion that no \(\mathcal T_k\) has a
+nondegenerate flat interval at a positive value.  It is therefore only a
+sufficient route to continuity, not an equivalent reformulation: a positive
+flat interval of a continuous threshold function would also create inactive
+width minimizers.  Thus a counterexample to the variational principle should
+first be interpreted as a possible flat-segment phenomenon; it becomes evidence
+for a discontinuity only if it comes with the one-sided lower-left exclusion of
 Proposition~\ref{prop:symmetric-shelf-at-jump}.
 
 \begin{corollary}[Jump shelves do not straddle the diagonal]
