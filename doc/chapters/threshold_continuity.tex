@@ -2119,6 +2119,35 @@ that component the displayed equality gives positive right-support multiplier
 as well, so it meets both exposed sides.
 \end{proof}
 
+\begin{corollary}[Span stresses have tilted cycles or horizontal spans]
+\label{cor:span-stress-tilted-cycle-or-horizontal-span}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, at least one of
+the following alternatives holds.
+\begin{enumerate}
+\item A stress-support component meeting both exposed sides contains a cycle
+all of whose edges have tilted selected side axes.
+\item A stress-support component meeting both exposed sides has positive total
+support multiplier on each side and every stressed edge in that component has
+horizontal selected side axis.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:normalized-span-stress-spanning-component}, choose a
+stress-support component \(C\) meeting both exposed sides with positive total
+support multiplier on each side.  If \(C\) has no stressed edge with tilted
+selected side axis, then every stressed edge of \(C\) has horizontal selected
+side axis, giving the second alternative.
+
+Otherwise \(C\) contains a stressed edge \(e\) with tilted selected side axis.
+For this edge \(\phi_e=\mu_e(n_e)_y\ne0\).  By
+Corollary~\ref{cor:tilted-stress-vertical-circulation}, \(e\) lies on a cycle
+made entirely of edges with \(\phi\ne0\).  This cycle is contained in the same
+stress-support component \(C\), and all of its selected side axes are tilted.
+\end{proof}
+
 \begin{corollary}[Tree stress edges are horizontal cut fluxes]
 \label{cor:tree-stress-edges-carry-cut-flux}
 In the situation of
@@ -2675,6 +2704,13 @@ Corollary~\ref{cor:span-stress-cycle-core-reduction} packages this as a
 cycle-core reduction: the non-cyclic part of a normalized span stress is a
 forest of horizontal cut-flux edges, while the nonhorizontal part is confined
 to tilted circulation cycles.
+Together with
+Corollary~\ref{cor:normalized-span-stress-spanning-component}, this gives the
+coarser but useful dichotomy of
+Corollary~\ref{cor:span-stress-tilted-cycle-or-horizontal-span}: a normalized
+span stress has either a tilted stressed cycle in a left-to-right stress
+component, or a left-to-right stress component whose selected stressed axes are
+all horizontal.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -7402,7 +7438,11 @@ stress cycle.
 Corollary~\ref{cor:span-stress-cycle-core-reduction} packages the graph-level
 consequence: outside the cyclic core, a normalized span stress is just
 horizontal cut flux through trees; inside the cyclic core, the tilted part is
-vertical circulation.  Equivalently, by
+vertical circulation.
+Corollary~\ref{cor:span-stress-tilted-cycle-or-horizontal-span} then reduces
+the left-to-right part of any normalized span stress to two possibilities: a
+tilted stressed cycle, or a spanning stress component whose selected stressed
+axes are all horizontal.  Equivalently, by
 Corollary~\ref{cor:normalized-span-stress-cycle-or-horizontal-leaf}, a stressed
 span either contains a cyclic core or is a tree span whose stressed edges are
 all horizontal; in the acyclic case,
