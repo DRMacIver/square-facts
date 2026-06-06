@@ -2881,9 +2881,14 @@ Let
 Suppose there are real numbers \(\eta_i\) and \(\xi_i\) such that:
 \begin{enumerate}
 \item \(\eta_i=0\) whenever \(Q_i\) has a horizontal side axis;
-\item for every other \(i\), the value \(h_i+t\eta_i\) lies in
-  \([1/2,1/\sqrt2]\) for all sufficiently small
-  \(t>0\);
+\item for every other \(i\), the support-endpoint condition holds:
+  \[
+    h_i=\frac12\Longrightarrow \eta_i\geq0,
+    \qquad
+    h_i=\frac1{\sqrt2}\Longrightarrow \eta_i\leq0;
+  \]
+  if \(1/2<h_i<1/\sqrt2\), there is no support-endpoint constraint on
+  \(\eta_i\);
 \item for every oriented edge \(i\to j\) of \(H\),
   \[
     \xi_j-\xi_i=\eta_i+\eta_j;
@@ -2903,9 +2908,10 @@ horizontal support radius
 \[
   h_i(t)=h_i+t\eta_i
 \]
-for all sufficiently small \(t>0\); this is possible because the horizontal
+for all sufficiently small \(t>0\).  This is possible because the horizontal
 support radius of a unit square ranges continuously over
-\([1/2,1/\sqrt2]\).  Move the centers to
+\([1/2,1/\sqrt2]\), and the support-endpoint condition is exactly the
+first-order condition for staying in that interval.  Move the centers to
 \[
   P_i(t)=(x_i+t\xi_i,y_i).
 \]
@@ -3045,8 +3051,18 @@ equations
 \[
   \xi_j-\xi_i=\eta_i+\eta_j
 \]
-for every oriented edge \(i\to j\), the same support-endpoint constraints on
-the \(\eta_i\), and the normalized exposed-contraction inequalities
+for every oriented edge \(i\to j\), the support constraints
+\[
+  \eta_i=0\quad\text{if \(Q_i\) has a horizontal side axis},
+\]
+\[
+  \eta_i\geq0\quad\text{if \(Q_i\) has no horizontal side axis and }
+  h_i=\frac12,
+  \qquad
+  \eta_i\leq0\quad\text{if }h_i=\frac1{\sqrt2},
+\]
+with no support constraint when \(1/2<h_i<1/\sqrt2\), and the normalized
+exposed-contraction inequalities
 \[
   \xi_j-\xi_i\leq -1
   \qquad(i\in L,\ j\in R).
@@ -3059,7 +3075,7 @@ two opposite inequalities there are nonnegative multipliers, not all zero, so
 that the corresponding nonnegative linear combination has zero variable part
 and a strictly negative constant term.  Equivalently, every support-linear
 obstruction has a finite Farkas certificate supported on the locked-edge
-equations, the support-endpoint constraints, and the exposed-contraction
+equations, the support constraints, and the exposed-contraction
 inequalities.
 \end{proposition}
 
@@ -3107,8 +3123,8 @@ sets contains a non-horizontally locked contact.
 \item Some contact component meeting both exposed sets consists entirely of
 horizontally locked contacts, and its normalized support-linear system is
 infeasible.  In particular, that component carries a finite support-linear
-Farkas certificate supported on its locked-edge equations, support-endpoint
-constraints, and exposed-contraction inequalities.
+Farkas certificate supported on its locked-edge equations, support constraints,
+and exposed-contraction inequalities.
 \end{enumerate}
 \end{corollary}
 
@@ -3226,7 +3242,7 @@ normalized contraction condition is
 \]
 The system is homogeneous except for this normalization, so it is feasible if
 and only if there are support-radius velocities \(\eta_q\), obeying the
-support-endpoint constraints of
+support constraints of
 Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}, with
 \[
   \sum_{q=0}^m c_q\eta_q<0.
