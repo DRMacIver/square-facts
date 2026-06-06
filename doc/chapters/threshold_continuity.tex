@@ -2569,6 +2569,80 @@ smaller than \(k\), so
 This gives the two displayed closed recursive obstructions.
 \end{proof}
 
+\begin{corollary}[Five-center jump shelves have two scalar regimes]
+\label{cor:five-center-jump-shelf-regimes}
+Suppose that \(\mathcal T_5\) has a left jump at \(a>0\), and put
+\[
+  b=\mathcal T_5(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_5(x),
+  \qquad
+  \tau=\frac{\sqrt2-1}{2}.
+\]
+Then one of the following alternatives holds:
+\begin{enumerate}
+\item \(1<a\leq2\) and \(1<c\leq2\);
+\item \(\tau<a<1/\sqrt2\) and \(2\sqrt2<c\leq4\);
+\item \(\tau<c\leq1/\sqrt2\) and \(2\sqrt2\leq a\leq4\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The exact strip ranges
+Proposition~\ref{prop:all-k-exact-strip-thresholds} exclude a jump with
+\[
+  a\in[0,\tau]\cup[1/\sqrt2,1].
+\]
+Hence
+\[
+  \tau<a<1/\sqrt2
+  \qquad\text{or}\qquad
+  a>1.
+\]
+The shelf-height exclusion,
+Corollary~\ref{cor:no-jump-with-exact-strip-threshold-height}, gives
+\[
+  b\geq\tau
+  \qquad\text{and}\qquad
+  c\leq1/\sqrt2\quad\text{or}\quad b\geq1.
+\]
+Since \(b<c\), this implies \(c>\tau\), and if \(c\leq1\), then necessarily
+\[
+  c\leq1/\sqrt2.
+\]
+Thus \(c\in(\tau,1/\sqrt2]\) or \(c>1\).
+
+The \(D=1\) case of
+Corollary~\ref{cor:left-limit-rotated-lattice-capacity-needed-for-jump} gives
+\[
+  \lceil a\rceil\lceil c\rceil\leq4.
+\]
+If \(a>1\) and \(c>1\), then both ceilings are at least \(2\), so both are
+exactly \(2\).  This gives the first alternative.
+
+Suppose next that \(\tau<a<1/\sqrt2\).  The center-distance strip lower bound,
+Proposition~\ref{prop:center-distance-strip-threshold-lower-bound}, gives
+\[
+  c>4\sqrt{1-a^2}>2\sqrt2 .
+\]
+Since \(\lceil a\rceil=1\), the displayed integer-grid inequality gives
+\(\lceil c\rceil\leq4\), hence \(c\leq4\).  This is the second alternative.
+
+It remains to consider \(a>1\) and \(c\in(\tau,1/\sqrt2]\).  By
+Proposition~\ref{prop:symmetric-shelf-at-jump},
+\[
+  \mathcal T_5(y)=a\qquad(b\leq y<c),
+\]
+and monotonicity gives \(\mathcal T_5(c)\leq a\).  Applying
+Proposition~\ref{prop:center-distance-strip-threshold-lower-bound} at width
+\(c<1\) gives
+\[
+  a\geq \mathcal T_5(c)\geq4\sqrt{1-c^2}\geq2\sqrt2 .
+\]
+Finally, \(\lceil c\rceil=1\), so the integer-grid inequality gives
+\(\lceil a\rceil\leq4\), hence \(a\leq4\).  This is the third alternative.
+\end{proof}
+
 \begin{corollary}[Construction envelopes for jump shelves]
 \label{cor:construction-envelopes-for-jump-shelves}
 Let \(k\geq2\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
@@ -6255,7 +6329,10 @@ survivors touching the thin transition band
 two largest displayed profiles have \(45\) points each: one with \(a\) broad,
 \(c\) in the thin transition, \(c<a\), and
 \((\floor a,\floor c)=(3,0)\), and the symmetric one with floor box
-\((0,3)\).  By contrast,
+\((0,3)\).  For \(k=5\), this is not just a feature of the sampled grid:
+Corollary~\ref{cor:five-center-jump-shelf-regimes} proves that any genuine
+five-center jump must either lie in one of these transition/broad regimes or
+else have both shelf coordinates in \((1,2]\).  By contrast,
 for \(12\leq k\leq16\), all sampled survivors in this run are broad-broad
 profiles, with both sides \(>1\).
 The tiled-profile summary then asks, for each surviving point, which
