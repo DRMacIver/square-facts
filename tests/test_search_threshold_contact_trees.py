@@ -17,6 +17,7 @@ from search_threshold_contact_trees import (
     horizontal_lock_candidates,
     horizontal_lock_topology,
     jump_wall_candidates,
+    potential_graph_shape,
     random_branching_horizontal_lock_probe,
     random_cyclic_horizontal_lock_probe,
     random_mixed_horizontal_lock_probe,
@@ -126,6 +127,10 @@ def test_nonlocked_cycle_probe_has_potential_squeezable_support_views() -> None:
     }
     assert {result.status for result in potential_results} == {"squeezable"}
     assert {result.locked_contacts for result in potential_results} == {0}
+    assert {
+        potential_graph_shape(candidate.packing, 1e-7, 1000).status
+        for candidate in candidates
+    } == {"acyclic-squeeze"}
 
 
 def test_nonlocked_four_cycle_probe_has_potential_squeezable_support_views() -> None:
@@ -163,6 +168,10 @@ def test_nonlocked_four_cycle_probe_has_potential_squeezable_support_views() -> 
     }
     assert {result.status for result in potential_results} == {"squeezable"}
     assert {result.locked_contacts for result in potential_results} == {0}
+    assert {
+        potential_graph_shape(candidate.packing, 1e-7, 1000).status
+        for candidate in candidates
+    } == {"acyclic-squeeze"}
 
 
 def test_mixed_horizontal_lock_probe_is_support_linearly_squeezable() -> None:

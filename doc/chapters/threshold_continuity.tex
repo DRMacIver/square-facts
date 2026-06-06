@@ -4076,9 +4076,11 @@ triangular cycle, the minimal run
 \]
 found \(20\) jump-wall-shaped candidates.  All \(20\) had
 \texttt{lock-topology-no-locks}, were all-active rotating-squeezable, and
-were \texttt{potential-cycle-squeezable}.  The threshold-corner profile split
-them into \(9\) grid-capacity no-jump cases and \(11\) cases removed by the
-vertical-stretch squeeze.  A larger attachment run
+were \texttt{potential-cycle-squeezable}.  In fact, the refined potential
+graph diagnostic found an acyclic directed potential graph in all \(20\)
+cases.  The threshold-corner profile split them into \(9\) grid-capacity
+no-jump cases and \(11\) cases removed by the vertical-stretch squeeze.  A
+larger attachment run
 \[
 \begin{gathered}
 \texttt{--nonlocked-cycle-probes --trials 500 --k-min 5 --k-max 10}\\
@@ -4087,12 +4089,13 @@ vertical-stretch squeeze.  A larger attachment run
 \end{gathered}
 \]
 again found only no-lock support views: all \(200\) candidates were
-all-active rotating-squeezable and potential-cycle squeezable.  Its profile
-was \(192\) grid-capacity no-jump cases, \(4\) horizontally braced but not
-two-direction-braced cases, and \(4\) vertical-stretch squeezable cases.  Thus
-a bare triangular nonlocked contact cycle, even with generic attachments in
-this model, has not yet produced the persistent positive-cycle obstruction
-required for a jump without a horizontal-lock span.
+all-active rotating-squeezable and potential-cycle squeezable, again with
+acyclic directed potential graphs.  Its profile was \(192\) grid-capacity
+no-jump cases, \(4\) horizontally braced but not two-direction-braced cases,
+and \(4\) vertical-stretch squeezable cases.  Thus a bare triangular
+nonlocked contact cycle, even with generic attachments in this model, has not
+yet produced even a directed potential cycle, let alone the persistent
+positive-cycle obstruction required for a jump without a horizontal-lock span.
 
 The next unicyclic base size behaves the same way in this diagnostic.  The
 minimal four-cycle run
@@ -4105,8 +4108,9 @@ minimal four-cycle run
 \end{gathered}
 \]
 found \(8\) jump-wall-shaped candidates, all with no locks, all-active
-rotating squeezes, and potential-cycle squeezes; all \(8\) were already
-\texttt{grid-capacity-no-jump}.  With one-contact attachments,
+rotating squeezes, potential-cycle squeezes, and acyclic directed potential
+graphs; all \(8\) were already \texttt{grid-capacity-no-jump}.  With
+one-contact attachments,
 \[
 \begin{gathered}
 \texttt{--nonlocked-cycle-probes --nonlocked-cycle-size 4}\\
@@ -4116,9 +4120,10 @@ rotating squeezes, and potential-cycle squeezes; all \(8\) were already
 \end{gathered}
 \]
 again all \(200\) candidates had no locks and were all-active
-rotating-squeezable and potential-cycle squeezable.  The threshold-corner
-profile split them into \(198\) grid-capacity no-jump cases and \(2\) further
-cases removed by the potential-cycle squeeze.
+rotating-squeezable and potential-cycle squeezable; all \(200\) also had
+acyclic directed potential graphs.  The threshold-corner profile split them
+into \(198\) grid-capacity no-jump cases and \(2\) further cases removed by
+the potential-cycle squeeze.
 
 The same script also has a targeted \texttt{--horizontal-lock-probes} mode for
 the complementary low-codimension case.  It starts with an exact horizontal

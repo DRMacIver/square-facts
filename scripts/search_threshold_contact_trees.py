@@ -17,8 +17,8 @@ locked component's horizontal support where applicable.  The summary also
 reports the topology of any horizontal-lock components, the signed-path
 coefficient test for simple spanning lock paths, the support-linear
 locked-graph squeeze test, ordinary left-right and bottom-top contact
-bracing, and the basic floored-grid capacity necessary condition for a
-threshold jump.
+bracing, the directed-potential graph shape behind potential squeezes, and
+the basic floored-grid capacity necessary condition for a threshold jump.
 
 The script is exploratory only: it does not import witnesses, update atlas
 CSVs, or participate in atlas closure.  When the support-linear locked-graph
@@ -29,6 +29,7 @@ certificate for the normalized support-linear LP.
 from __future__ import annotations
 
 import argparse
+import itertools
 import math
 import random
 from collections import Counter
@@ -44,6 +45,7 @@ from threshold_squeeze_lp import (
     affine_squeeze_result,
     analyze_packing,
     contact_choice_lists,
+    find_positive_cycle,
     obstruction_certificate_reports,
     pair_axis_choices,
     potential_cycle_result,
@@ -102,6 +104,13 @@ class ContactBrace:
     horizontal_components: int
     vertical_components: int
     two_direction_components: int
+
+
+@dataclass(frozen=True)
+class PotentialGraphShape:
+    status: str
+    choices_checked: int
+    axis_choice_labels: tuple[str, ...] = ()
 
 
 def diagnostic_status(prefix: str, status: str) -> str:
@@ -742,6 +751,116 @@ def contact_component_brace(
         len(vertical_roots),
         len(two_direction_roots),
     )
+
+
+def directed_cycle_exists(
+    vertex_count: int,
+    edges: list[tuple[int, int, float]],
+) -> bool:
+    outgoing: list[list[int]] = [[] for _ in range(vertex_count)]
+    indegree = [0] * vertex_count
+    for source, target, _ in edges:
+        outgoing[source].append(target)
+        indegree[target] += 1
+
+    stack = [index for index, degree in enumerate(indegree) if degree == 0]
+    seen = 0
+    while stack:
+        vertex = stack.pop()
+        seen += 1
+        for target in outgoing[vertex]:
+            indegree[target] -= 1
+            if indegree[target] == 0:
+                stack.append(target)
+    return seen < vertex_count
+
+
+def potential_graph_shape(
+    packing: Packing,
+    contact_tolerance: float,
+    max_axis_choices: int,
+    axis_tolerance: float = 1e-9,
+    cycle_tolerance: float = 1e-9,
+) -> PotentialGraphShape:
+    contact_lists = contact_choice_lists(packing, contact_tolerance)
+    if not contact_lists:
+        return PotentialGraphShape("no-near-contacts", 0)
+
+    square_count = len(packing.squares)
+    parent = list(range(square_count))
+
+    def find(index: int) -> int:
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    def union(i: int, j: int) -> None:
+        root_i = find(i)
+        root_j = find(j)
+        if root_i != root_j:
+            parent[root_j] = root_i
+
+    nonlocked_contacts = []
+    for choices in contact_lists:
+        i, j = choices[0].pair
+        if all(abs(choice.direction[1]) <= axis_tolerance for choice in choices):
+            union(i, j)
+        else:
+            active_nonhorizontal = [
+                choice
+                for choice in choices
+                if abs(choice.direction[1]) > axis_tolerance
+            ]
+            nonlocked_contacts.append(active_nonhorizontal)
+
+    left_roots = {find(index) for index in packing.exposed_left}
+    right_roots = {find(index) for index in packing.exposed_right}
+    if left_roots & right_roots:
+        return PotentialGraphShape("horizontal-lock-span", 0)
+
+    if not nonlocked_contacts:
+        return PotentialGraphShape("no-nonlocked-contacts-squeeze", 0)
+
+    choice_count = math.prod(len(choices) for choices in nonlocked_contacts)
+    if choice_count > max_axis_choices:
+        return PotentialGraphShape("too-many-axis-choices", 0)
+
+    horizontal_velocity = [0.0] * square_count
+    for index in range(square_count):
+        root = find(index)
+        if root in left_roots:
+            horizontal_velocity[index] = 1.0
+        elif root in right_roots:
+            horizontal_velocity[index] = -1.0
+
+    checked = 0
+    for choices in itertools.product(*nonlocked_contacts):
+        checked += 1
+        edges: list[tuple[int, int, float]] = []
+        for choice in choices:
+            i, j = choice.pair
+            nx = float(choice.direction[0])
+            ny = float(choice.direction[1])
+            delta_u = horizontal_velocity[j] - horizontal_velocity[i]
+            weight = -(delta_u * nx) / abs(ny)
+            if ny > 0:
+                edges.append((i, j, weight))
+            else:
+                edges.append((j, i, weight))
+        if find_positive_cycle(square_count, edges, cycle_tolerance) is None:
+            status = (
+                "nonpositive-cycle-squeeze"
+                if directed_cycle_exists(square_count, edges)
+                else "acyclic-squeeze"
+            )
+            return PotentialGraphShape(
+                status,
+                checked,
+                tuple(choice.label for choice in choices),
+            )
+
+    return PotentialGraphShape("positive-cycle-obstruction", checked)
 
 
 def threshold_corner_profile(
@@ -1403,6 +1522,7 @@ def main() -> None:
     rng = random.Random(args.seed)
     summary: Counter[str] = Counter()
     potential_summary: Counter[str] = Counter()
+    potential_graph_summary: Counter[str] = Counter()
     vertical_summary: Counter[str] = Counter()
     affine_summary: Counter[str] = Counter()
     lock_topology_summary: Counter[str] = Counter()
@@ -1413,6 +1533,9 @@ def main() -> None:
     grid_capacity_summary: Counter[str] = Counter()
     examples: dict[str, tuple[int, Candidate]] = {}
     potential_examples: dict[str, tuple[int, Candidate, PotentialCycleResult]] = {}
+    potential_graph_examples: dict[
+        str, tuple[int, Candidate, PotentialGraphShape]
+    ] = {}
     vertical_examples: dict[str, tuple[int, Candidate]] = {}
     affine_examples: dict[str, tuple[int, Candidate]] = {}
     lock_topology_examples: dict[str, tuple[int, Candidate, LockTopology]] = {}
@@ -1582,6 +1705,16 @@ def main() -> None:
                 potential_examples.setdefault(
                     potential.status, (square_count, candidate, potential)
                 )
+                potential_shape = potential_graph_shape(
+                    candidate.packing,
+                    args.contact_tolerance,
+                    args.max_axis_choices,
+                )
+                potential_graph_summary[potential_shape.status] += 1
+                potential_graph_examples.setdefault(
+                    potential_shape.status,
+                    (square_count, candidate, potential_shape),
+                )
                 vertical = vertical_stretch_result(
                     candidate.packing,
                     args.contact_tolerance,
@@ -1665,6 +1798,8 @@ def main() -> None:
         print(f"  {status}: {count}")
     for status, count in sorted(potential_summary.items()):
         print(f"  {diagnostic_status('potential-cycle', status)}: {count}")
+    for status, count in sorted(potential_graph_summary.items()):
+        print(f"  potential-graph-{status}: {count}")
     for status, count in sorted(vertical_summary.items()):
         print(f"  {diagnostic_status('vertical-stretch', status)}: {count}")
     for status, count in sorted(affine_summary.items()):
@@ -1717,6 +1852,25 @@ def main() -> None:
                 )
             else:
                 print("    potential squeeze axis choices have no positive cycle")
+    for status, (
+        square_count,
+        candidate,
+        potential_shape,
+    ) in sorted(potential_graph_examples.items()):
+        print(
+            f"  example potential-graph-{status}: "
+            f"k={square_count} "
+            f"width={candidate.packing.width:.6g} "
+            f"height={candidate.packing.height:.6g} "
+            f"left={candidate.packing.exposed_left} "
+            f"right={candidate.packing.exposed_right} "
+            f"contacts={candidate.contacts} "
+            f"axis_choices={candidate.axis_choices} "
+            f"choices_checked={potential_shape.choices_checked}"
+        )
+        if potential_shape.axis_choice_labels:
+            labels = ", ".join(potential_shape.axis_choice_labels)
+            print(f"    potential graph axis choices: {labels}")
     for status, (square_count, candidate) in sorted(vertical_examples.items()):
         print(
             f"  example {diagnostic_status('vertical-stretch', status)}: "
