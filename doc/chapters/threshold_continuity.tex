@@ -2585,6 +2585,26 @@ Then one of the following alternatives holds:
 \item \(\tau<a<1/\sqrt2\) and \(2\sqrt2<c\leq4\);
 \item \(\tau<c\leq1/\sqrt2\) and \(2\sqrt2\leq a\leq4\).
 \end{enumerate}
+Moreover, in the first alternative
+\[
+  \frac1{a^2}+\frac1{c^2}\geq1.
+\]
+In the second alternative,
+\[
+  c\leq\min\left\{4,\,\frac2a,\,4(\sqrt2-a)\right\},
+\]
+and, if \(a>1/2\), then
+\[
+  c\leq\frac2{\sqrt{1-\frac1{4a^2}}}.
+\]
+In the third alternative,
+\[
+  a\leq\min\left\{4,\,\frac2c,\,4(\sqrt2-c)\right\},
+\]
+and, if \(c>1/2\), then
+\[
+  a\leq\frac2{\sqrt{1-\frac1{4c^2}}}.
+\]
 \end{corollary}
 
 \begin{proof}
@@ -2641,6 +2661,24 @@ Proposition~\ref{prop:center-distance-strip-threshold-lower-bound} at width
 \]
 Finally, \(\lceil c\rceil=1\), so the integer-grid inequality gives
 \(\lceil a\rceil\leq4\), hence \(a\leq4\).  This is the third alternative.
+
+It remains only to record the sharper envelope inequalities in each
+alternative.  The first is the tiled corner-center inequality from
+Corollary~\ref{cor:construction-envelopes-for-jump-shelves}, with
+\(m=n=1\).  In the second alternative, the bounds \(c\leq4\),
+\[
+  c\leq\frac2a,
+  \qquad
+  c\leq4(\sqrt2-a)
+\]
+come respectively from the integer-grid part above, the odd two-column
+inequality with \(r=2\), and the alternating-chain inequality.  The half-tiled
+inequality with \(I=1\) and \(J=4\) gives
+\[
+  \frac1{4a^2}+\frac4{c^2}\geq1.
+\]
+When \(a>1/2\), solving this for \(c\) gives the displayed extra bound.  The
+third alternative is the same argument with the two coordinates interchanged.
 \end{proof}
 
 \begin{corollary}[Construction envelopes for jump shelves]
