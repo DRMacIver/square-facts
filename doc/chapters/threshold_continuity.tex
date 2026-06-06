@@ -6284,6 +6284,105 @@ square.
 Corollary~\ref{cor:integer-rectangular-grid-capacity-points} settles every
 exact integer rectangular-grid capacity point.
 
+\subsection{Promising directions}
+
+The reductions above suggest several ways of attacking the remaining
+continuity problem without committing to a full contact-graph atlas.  The most
+promising targets are structural: they try to rule out the inactive-minimizer
+normal form itself, rather than to classify all possible small examples.
+
+\begin{enumerate}
+\item
+\textbf{A KKT/Farkas theorem for inactive minimizers.}
+Fix \(k\) and a height cap \(Y\), and minimize the horizontal span among
+\(k\)-packings whose vertical span is at most \(Y\).  At a positive-width
+inactive minimizer the height constraint has slack, so the active constraints
+are the left and right supports and the touching constraints between squares.
+The semialgebraic compactness and algebraicity results make it plausible that
+one can choose a minimal active set and write first-order optimality as a
+finite multiplier certificate.  The desired theorem would say that no such
+certificate can exist unless either the vertical span constraint is active or
+the packing falls into one of the already excluded axis-parallel or locally
+squeezable regimes.  This is the cleanest possible endpoint for the current
+approach: contact data would appear only as the support of a stress, not as
+cases to be enumerated.
+
+\item
+\textbf{A geometric stress obstruction.}
+The existing rotating-squeeze and support-linear alternatives already turn a
+failed local squeeze into a positive-cycle or stress certificate.  A natural
+next theorem would interpret those certificates directly in the geometry of
+unit-square contacts.  For example, one can try to prove that a horizontal
+span-minimizing stress has incompatible signs on tilted contacts, or that its
+support function forces a vertical extremal contact.  This would strengthen
+the current trichotomy from ``every counterexample carries one of these
+certificates'' to ``none of these certificates can occur in an inactive
+minimizer.''  The advantage is that it attacks the variational obstruction as
+a single equilibrium statement.
+
+\item
+\textbf{A global unjamming deformation.}
+Instead of starting from the active graph, try to use the unused vertical
+height directly.  The goal would be a coordinated deformation that expands the
+packing slightly in the vertical direction, rotates the tilted squares, and
+strictly decreases horizontal span while preserving all pairwise disjointness.
+The finite-order squeezing theorem shows that any successful version can be
+localized to a finite Taylor expansion, but the proof need not be found by
+enumerating those expansions.  A useful intermediate statement would be:
+every non-axis-parallel inactive minimizer has some tilted square from which a
+width-decreasing perturbation can be propagated through contacts without
+forcing a height increase all the way to the cap \(Y\).
+
+\item
+\textbf{Analytic branch identities.}
+If a jump wall exists, then after finite semialgebraic refinement it contains
+real-analytic branches with fixed exposed sets, fixed active side axes, and a
+fixed obstruction type.  Along such a branch, differentiating the active
+constraints and any associated stress certificate may give identities that are
+too rigid to hold on an interval.  This would use the finite-branch machinery
+for what it is good at: reducing a continuum problem to analytic identities,
+without enumerating all contact graphs at a single point.
+
+\item
+\textbf{First-discontinuity recursion.}
+Assume \(k\) is the least value for which \(\mathcal T_k\) is discontinuous.
+Then lower-count thresholds are continuous and the recursive shelf
+obstructions become exact rather than one-sided.  The current recursive
+corollary records only the stacked-boundary part of this idea.  A promising
+extension is to build a closed family of lower-bound operations from exact
+lower thresholds, including separated sums and endpoint-line chord bounds, and
+prove that a first jump shelf cannot survive those operations.  This is still
+scalar, but it is not specific to \(k=5\).
+
+\item
+\textbf{Envelope completeness near tiled and half-tiled motifs.}
+The scalar scans show that many surviving shelf points sit just below the
+tiled corner-center or half-tiled corner-center construction envelopes.  This
+suggests looking for a theorem that these envelopes are not merely lower
+constructions but local lower envelopes for the corresponding forbidden
+lower-left boxes.  Such a theorem would not by itself prove continuity, but it
+could remove the broad-broad survivor families and leave only the genuinely
+local squeezing problem.
+
+\item
+\textbf{Computation as a source of stress patterns, not as an atlas chase.}
+The existing LP and strip-certificate scripts are most useful as theorem
+generators.  They can be run on survivor bands to extract repeated stress
+supports, endpoint-support patterns, or branch cases that remain hard after
+the scalar filters.  The intended output should be a small geometric lemma or
+certificate schema that applies to an analytic branch or to every inactive
+minimizer with a given qualitative feature, not a growing catalogue of
+individual contact graphs.
+\end{enumerate}
+
+On present evidence there is no strong reason to expect the first
+counterexample, if any exists, to occur at \(k=5\).  The five-center analysis
+is useful because it is the smallest unresolved threshold and because its
+survivor regimes are easy to name, but it should be treated as a diagnostic
+laboratory rather than as the main proof strategy.  The central target remains
+Conjecture~\ref{conj:no-inactive-width-minimizers}: a positive-width inactive
+width minimizer should not exist.
+
 For larger \(k\), a discontinuity would therefore have to come from a genuinely
 critical-width packing, one that exists at width \(a\), is not explained by the
 rotation-squeezing or tilted-grid deformations above, and forces a positive
