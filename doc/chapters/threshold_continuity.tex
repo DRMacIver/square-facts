@@ -1534,15 +1534,21 @@ with vertical center span at most \(Y\).
 \end{corollary}
 
 \begin{proof}
-By Corollary~\ref{cor:equivalent-discontinuity-forms}, a discontinuity gives
-a nondegenerate flat interval at a positive value.  Choose a nonempty open
-subinterval of such a flat interval whose endpoints \(u<v\) and constant
-height \(A>0\) are real algebraic; this is possible by
-Corollary~\ref{cor:threshold-flat-interval-data-algebraic}.  Choose real
-algebraic numbers
+By Proposition~\ref{prop:threshold-right-continuity}, a discontinuity is a
+left jump.  Let \(A\) be the jump width, let \(b=\mathcal T_k(A)\), and let
 \[
-  u<B<Y<v .
+  c=\lim_{x\uparrow A}\mathcal T_k(x).
 \]
+Then \(0\leq b<c\).  By
+Corollary~\ref{cor:threshold-jump-data-algebraic}, the numbers \(A,b,c\) are
+real algebraic.  Choose real algebraic numbers
+\[
+  b<B<Y<c .
+\]
+This is possible because the real algebraic numbers are dense in
+\(\mathbb R\).  Proposition~\ref{prop:symmetric-shelf-at-jump} gives
+\(\mathcal T_k(B)=A\).
+
 Since \(\mathcal T_k(B)=A\), the set of labelled \(k\)-packings in
 \(R_{B,A}\), written in center variables and orientation variables
 \((c_i,s_i)\), is a nonempty semialgebraic set over the real algebraic
