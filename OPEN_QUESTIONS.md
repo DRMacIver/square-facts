@@ -535,6 +535,11 @@ five-cycle unicyclic run
 `--nonlocked-cycle-probes --nonlocked-cycle-size 5 --trials 500 --k-min 6 --k-max 12 --seed 20260711 --candidate-limit 200 --max-axis-choices 200000 --max-obstructions 0`
 found 64 candidates, again all `potential-choice-some-acyclic-squeeze` and all
 grid-capacity no-jump.
+A small fresh four-cycle rerun
+`--nonlocked-cycle-probes --nonlocked-cycle-size 4 --trials 80 --k-min 5 --k-max 10 --seed 20260642 --candidate-limit 30 --candidate-axis-choice-limit 0 --max-axis-choices 1000 --max-obstructions 0`
+found 20 candidates; all were rotating-all-active-squeezable,
+potential-cycle-squeezable, `potential-choice-some-acyclic-squeeze`, and
+grid-capacity no-jump.
 The same script now has a targeted `--horizontal-lock-probes` mode for exact
 horizontal-lock spans.  Broader runs should usually use the
 `--candidate-limit` option, because the probe generator deliberately creates
@@ -568,6 +573,10 @@ reports `support-linear-lock-obstruction` with a finite certificate on the
 underlying all-axis branch.  All 80 were still
 `scalar-grid-capacity-no-jump`, so simple all-axis branching locks are also
 controlled false obstructions under the current threshold-corner filters.
+A smaller rerun with seed 20260641 and candidate limit 30 gave the same
+profile: all 30 branching-lock candidates were rotating-squeezable,
+support-linear lock obstructions with the same certificate profile, and
+`scalar-grid-capacity-no-jump`.
 The cyclic variant
 `--cyclic-horizontal-lock-probes --preserve-lock-row-support --trials 30 --k-min 7 --k-max 8 --seed 20260623 --candidate-limit 20 --max-axis-choices 1000 --max-obstructions 0`
 starts from a four-square horizontal-lock cycle rather than a row.  It
