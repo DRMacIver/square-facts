@@ -2982,6 +2982,36 @@ Lemma~\ref{lem:horizontal-lock-axis-parallel-contact} to each edge of this
 path.
 \end{proof}
 
+\begin{corollary}[Positive-height forest jump corners have two spanning paths]
+\label{cor:positive-height-forest-jump-corner-spanning-paths}
+Fix \(k\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).  Put
+\[
+  b=\mathcal T_k(a),
+\]
+and assume \(b>0\).  Let a threshold-realizing \(k\)-packing in \(R_{a,b}\)
+have contact graph a forest.  Then:
+\begin{enumerate}
+\item its horizontal-lock subgraph contains a path from the left-exposed
+  square set to the right-exposed square set;
+\item its contact graph contains a path from the bottom-exposed square set to
+  the top-exposed square set.
+\end{enumerate}
+In particular, the forest has a horizontally locked path in the jump direction
+and an ordinary bracing path in the threshold-height direction.
+\end{corollary}
+
+\begin{proof}
+The first assertion is exactly
+Corollary~\ref{cor:jump-wall-forest-horizontal-lock}, applied to the
+threshold-realizing packing at the jump-wall height \(y=b\).
+
+For the second assertion, use
+Proposition~\ref{prop:threshold-packings-vertically-braced}: since \(b>0\),
+some contact-graph component meets the bottom-exposed and top-exposed square
+sets.  In a forest there is a unique path between any two vertices in the same
+connected component, so this component contains a bottom-to-top contact path.
+\end{proof}
+
 \begin{corollary}[Analytic jump-wall branches have fixed obstruction type]
 \label{cor:analytic-jump-wall-branch-obstruction-type}
 In the situation of Proposition~\ref{prop:jump-wall-obstruction}, let
@@ -3976,6 +4006,9 @@ side axes are horizontal.  In particular, by
 Corollary~\ref{cor:jump-wall-forest-axis-parallel-square}, the locked
 left-to-right path can be chosen so that every edge is incident to a square
 whose side is parallel to the horizontal side of the enclosing rectangle.
+At a positive-height threshold corner,
+Corollary~\ref{cor:positive-height-forest-jump-corner-spanning-paths} adds
+that the same forest must also contain a bottom-to-top contact path.
 On an analytic branch with no such span,
 Corollary~\ref{cor:analytic-jump-wall-branch-positive-cycle} makes the
 remaining obstruction finite in a sharper sense: for every admissible fixed

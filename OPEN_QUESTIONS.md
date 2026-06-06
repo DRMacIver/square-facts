@@ -103,12 +103,15 @@ throughout the branch.  In particular, without a horizontal-lock span, the
 nonlocked contacts must contain a cycle crossing the `L`/`R`/`0` exposure
 labels of the horizontal-lock components; in the forest case this reduces to a
 left-to-right horizontal-lock path, with every locked edge incident to an
-axis-parallel square.  Isolated monotone projection-touching chains are now
-false obstructions: a tilted square can be rotated to reduce its horizontal
-support radius while preserving the chain, while an all-axis chain can be
-squeezed by a small rigid rotation.  More generally, an isolated signed
-horizontal-lock path squeezes whenever a support-radius perturbation with
-nonzero endpoint coefficient can reduce the endpoint span.  Thus a remaining
+axis-parallel square.  At a positive-height threshold corner with contact graph
+a forest, the same packing must also contain an ordinary contact path from
+bottom-exposed to top-exposed squares.  Isolated monotone
+projection-touching chains are now false obstructions: a tilted square can be
+rotated to reduce its horizontal support radius while preserving the chain,
+while an all-axis chain can be squeezed by a small rigid rotation.  More
+generally, an isolated signed horizontal-lock path squeezes whenever a
+support-radius perturbation with nonzero endpoint coefficient can reduce the
+endpoint span.  Thus a remaining
 horizontal-lock obstruction must first fail the support-linear graph squeeze
 on its locked component.  Such a failure now has a finite support-linear
 Farkas certificate; in the path case this means backtracking coefficient
