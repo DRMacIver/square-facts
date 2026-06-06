@@ -2615,6 +2615,16 @@ or
 \[
   b<c\leq a\quad\text{and}\quad c\leq\sqrt2 .
 \]
+Also, in the first alternative \(a<2\) and
+\[
+  (a+1)(b+1)\geq5,
+  \qquad\text{so}\qquad
+  b\geq\frac5{a+1}-1.
+\]
+In the third alternative \(a<4\) and
+\[
+  (a+1)(b+1)\geq\floor a+2.
+\]
 \end{corollary}
 
 \begin{proof}
@@ -2711,6 +2721,29 @@ inequality
 \]
 forces \(a<\sqrt2\).  If \(c\leq a\), the same inequality forces
 \(c\leq\sqrt2\).
+
+Finally apply the pointwise grid-capacity obstruction at the threshold point
+\((a,b)\).  In the first alternative, \(b<2\).  If \(a=2\), then
+\[
+  5\leq(\floor a+1)(\floor b+1),
+\]
+so Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} would rule
+out the jump.  Hence \(a<2\).  Now \(\floor a=\floor b=1\), and
+Corollary~\ref{cor:center-bound-excess-needed-for-jump} gives
+\[
+  (a+1)(b+1)\geq5.
+\]
+Solving for \(b\) gives the displayed lower bound.
+
+In the third alternative, \(b<1\).  If \(a=4\), then again
+\[
+  5\leq(\floor a+1)(\floor b+1),
+\]
+so the grid-capacity criterion rules out a jump.  Hence \(a<4\).  Since
+\(\floor b=0\), the center-bound excess condition gives
+\[
+  (a+1)(b+1)\geq(\floor a+1)(0+1)+1=\floor a+2.
+\]
 \end{proof}
 
 \begin{corollary}[Construction envelopes for jump shelves]
