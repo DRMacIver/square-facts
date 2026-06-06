@@ -60,6 +60,11 @@ class Packing:
         return max(xs) - min(xs)
 
     @property
+    def vertical_span(self) -> float:
+        ys = [square.y for square in self.squares]
+        return max(ys) - min(ys)
+
+    @property
     def exposed_left(self) -> list[int]:
         min_x = min(square.x for square in self.squares)
         return [
@@ -75,6 +80,24 @@ class Packing:
             index
             for index, square in enumerate(self.squares)
             if abs(square.x - max_x) <= ZERO_TOLERANCE
+        ]
+
+    @property
+    def exposed_bottom(self) -> list[int]:
+        min_y = min(square.y for square in self.squares)
+        return [
+            index
+            for index, square in enumerate(self.squares)
+            if abs(square.y - min_y) <= ZERO_TOLERANCE
+        ]
+
+    @property
+    def exposed_top(self) -> list[int]:
+        max_y = max(square.y for square in self.squares)
+        return [
+            index
+            for index, square in enumerate(self.squares)
+            if abs(square.y - max_y) <= ZERO_TOLERANCE
         ]
 
 

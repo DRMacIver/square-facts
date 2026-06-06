@@ -63,11 +63,14 @@ threshold-realizing packing with horizontal slack or a finite-order pathwise
 squeeze.  A counterexample is now forced into a narrow shape: it must have a
 genuine left jump, every packing along the jump wall must have full horizontal
 span with overlapping exposed vertical ranges, and each such packing must
-contain a contact-graph component meeting both exposed sides.  On compact
-subintervals of the jump wall, semialgebraic selection reduces the wall to
-finitely many labelled real-analytic packing branches after refining by the
-finite exposed-set and side-axis margin patterns used by the local squeezing
-tests.  Symmetry
+contain a contact-graph component meeting both exposed sides.  At a
+positive-height threshold corner, every threshold-realizing packing must also
+have a contact-graph component meeting its bottom-exposed and top-exposed
+squares, so a positive-height jump corner is contact-braced in both coordinate
+directions.  On compact subintervals of the jump wall, semialgebraic selection
+reduces the wall to finitely many labelled real-analytic packing branches
+after refining by the finite exposed-set and side-axis margin patterns used by
+the local squeezing tests.  Symmetry
 also forces a jump at `a` with `b = T_k(a)` and left limit `c > b` to create a
 flat shelf `T_k(y) = a` for every `b <= y < c`, while the open lower-left box
 `x < a, y < c` remains `k`-free.  That shelf cannot straddle the diagonal:
@@ -224,6 +227,11 @@ floored-grid scalar filter found 914/972 and 828/862
 `scalar-grid-capacity-no-jump` candidates respectively; the 58 and 34
 grid-capacity-excess candidates that remain were still removed by the rotating
 and potential-cycle tests.
+The ordinary contact-bracing summary further separates positive-height
+threshold-corner candidates from horizontal support views: in the pure-tree
+run, 78/972 were `contact-brace-horizontal-only` and 894/972 were
+`contact-brace-same-component-two-direction`; in the double-contact run, the
+corresponding counts were 694/862 and 168/862.
 The same script now has a targeted `--horizontal-lock-probes` mode for exact
 horizontal-lock spans.  Broader runs should usually use the
 `--candidate-limit` option, because the probe generator deliberately creates

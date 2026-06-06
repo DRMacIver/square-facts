@@ -13,8 +13,9 @@ It also has targeted exact and mixed horizontal-lock probe modes for testing
 the spanning-lock obstruction branch.  Their random branch attachments can be
 restricted to preserve the initial locked row's horizontal support.  The
 summary also reports the topology of any horizontal-lock components, the
-signed-path coefficient test for simple spanning lock paths, and the basic
-floored-grid capacity necessary condition for a threshold jump.
+signed-path coefficient test for simple spanning lock paths, ordinary
+left-right and bottom-top contact bracing, and the basic floored-grid capacity
+necessary condition for a threshold jump.
 
 The script is exploratory only: it does not import witnesses, update atlas
 CSVs, or participate in atlas closure.
@@ -66,6 +67,14 @@ class LockPathCoefficient:
     path: tuple[int, ...] = ()
     coefficients: tuple[int, ...] = ()
     support_radii: tuple[float, ...] = ()
+
+
+@dataclass(frozen=True)
+class ContactBrace:
+    status: str
+    horizontal_components: int
+    vertical_components: int
+    two_direction_components: int
 
 
 def diagnostic_status(prefix: str, status: str) -> str:
@@ -475,6 +484,55 @@ def horizontal_locked_edges(
     return locked_edges
 
 
+def contact_component_brace(
+    packing: Packing,
+    contact_tolerance: float,
+) -> ContactBrace:
+    square_count = len(packing.squares)
+    parent = list(range(square_count))
+
+    def find(index: int) -> int:
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    def union(i: int, j: int) -> None:
+        root_i = find(i)
+        root_j = find(j)
+        if root_i != root_j:
+            parent[root_j] = root_i
+
+    for choices in contact_choice_lists(packing, contact_tolerance):
+        union(*choices[0].pair)
+
+    left_roots = {find(index) for index in packing.exposed_left}
+    right_roots = {find(index) for index in packing.exposed_right}
+    bottom_roots = {find(index) for index in packing.exposed_bottom}
+    top_roots = {find(index) for index in packing.exposed_top}
+    horizontal_roots = left_roots & right_roots
+    vertical_roots = bottom_roots & top_roots
+    two_direction_roots = horizontal_roots & vertical_roots
+
+    if not horizontal_roots and not vertical_roots:
+        status = "unbraced"
+    elif not horizontal_roots:
+        status = "vertical-only"
+    elif not vertical_roots:
+        status = "horizontal-only"
+    elif two_direction_roots:
+        status = "same-component-two-direction"
+    else:
+        status = "separate-horizontal-vertical"
+
+    return ContactBrace(
+        status,
+        len(horizontal_roots),
+        len(vertical_roots),
+        len(two_direction_roots),
+    )
+
+
 def horizontal_lock_topology(
     packing: Packing,
     contact_tolerance: float,
@@ -853,6 +911,7 @@ def main() -> None:
     affine_summary: Counter[str] = Counter()
     lock_topology_summary: Counter[str] = Counter()
     lock_path_summary: Counter[str] = Counter()
+    contact_brace_summary: Counter[str] = Counter()
     grid_capacity_summary: Counter[str] = Counter()
     examples: dict[str, tuple[int, Candidate]] = {}
     potential_examples: dict[str, tuple[int, Candidate, PotentialCycleResult]] = {}
@@ -860,6 +919,7 @@ def main() -> None:
     affine_examples: dict[str, tuple[int, Candidate]] = {}
     lock_topology_examples: dict[str, tuple[int, Candidate, LockTopology]] = {}
     lock_path_examples: dict[str, tuple[int, Candidate, LockPathCoefficient]] = {}
+    contact_brace_examples: dict[str, tuple[int, Candidate, ContactBrace]] = {}
     grid_capacity_examples: dict[str, tuple[int, Candidate]] = {}
     obstruction_count = 0
     valid_count = 0
@@ -955,6 +1015,14 @@ def main() -> None:
                 lock_path_examples.setdefault(
                     lock_path.status, (square_count, candidate, lock_path)
                 )
+                contact_brace = contact_component_brace(
+                    candidate.packing,
+                    args.contact_tolerance,
+                )
+                contact_brace_summary[contact_brace.status] += 1
+                contact_brace_examples.setdefault(
+                    contact_brace.status, (square_count, candidate, contact_brace)
+                )
                 potential = potential_cycle_result(
                     candidate.packing,
                     args.contact_tolerance,
@@ -1043,6 +1111,8 @@ def main() -> None:
         print(f"  lock-topology-{status}: {count}")
     for status, count in sorted(lock_path_summary.items()):
         print(f"  lock-path-{status}: {count}")
+    for status, count in sorted(contact_brace_summary.items()):
+        print(f"  contact-brace-{status}: {count}")
     for status, count in sorted(grid_capacity_summary.items()):
         print(f"  scalar-{status}: {count}")
     for status, (square_count, candidate) in sorted(examples.items()):
@@ -1140,6 +1210,24 @@ def main() -> None:
             f"path={lock_path.path} "
             f"coefficients={lock_path.coefficients} "
             f"support_radii={tuple(round(value, 6) for value in lock_path.support_radii)}"
+        )
+    for status, (
+        square_count,
+        candidate,
+        contact_brace,
+    ) in sorted(contact_brace_examples.items()):
+        print(
+            f"  example contact-brace-{status}: "
+            f"k={square_count} "
+            f"width={candidate.packing.width:.6g} "
+            f"height={candidate.packing.height:.6g} "
+            f"left={candidate.packing.exposed_left} "
+            f"right={candidate.packing.exposed_right} "
+            f"bottom={candidate.packing.exposed_bottom} "
+            f"top={candidate.packing.exposed_top} "
+            f"horizontal_components={contact_brace.horizontal_components} "
+            f"vertical_components={contact_brace.vertical_components} "
+            f"two_direction_components={contact_brace.two_direction_components}"
         )
     for status, (square_count, candidate) in sorted(grid_capacity_examples.items()):
         capacity = (math.floor(candidate.packing.width) + 1) * (

@@ -1405,6 +1405,50 @@ Thus the horizontal center span is \(<a\) for small positive \(t\).  The
 vertical span is unchanged.  Hence the packing is left-squeezable.
 \end{proof}
 
+\begin{proposition}[Threshold packings are vertically braced]
+\label{prop:threshold-packings-vertically-braced}
+Fix \(k\geq1\) and \(a\geq0\), and put \(b=\mathcal T_k(a)\).  Suppose
+\(b>0\), and let a threshold-realizing \(k\)-packing have centers in
+\(R_{a,b}\).  Then its vertical center span is exactly \(b\).  Moreover, if
+\[
+  B=\{i:y_i=\min_j y_j\},
+  \qquad
+  U=\{i:y_i=\max_j y_j\}
+\]
+are the bottom-exposed and top-exposed square indices, then some connected
+component of the contact graph meets both \(B\) and \(U\).
+\end{proposition}
+
+\begin{proof}
+If the vertical center span were \(<b\), then after a vertical translation the
+same packing would lie in \(R_{a,b-\delta}\) for some \(\delta>0\).  This
+would contradict the definition of \(b=\mathcal T_k(a)\).  Thus the vertical
+span is exactly \(b\).
+
+Now suppose no contact-graph component meets both \(B\) and \(U\).  For each
+component \(C\), choose a vertical velocity
+\[
+  \nu_C=
+  \begin{cases}
+    1, & C\cap B\ne\emptyset,\\
+    -1, & C\cap U\ne\emptyset,\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+The hypothesis makes this well-defined.  Move every square in \(C\) rigidly by
+\(t\nu_C(0,1)\), keeping its orientation fixed.
+
+Contacts inside one component are preserved exactly.  Different components are
+separated at \(t=0\), so all inter-component pairs remain disjoint for all
+sufficiently small \(t>0\).  Every bottom-exposed component moves upward, and
+every top-exposed component moves downward; non-exposed centers have positive
+distance from the corresponding exposed level, so for sufficiently small
+\(t\) no non-exposed center becomes newly extreme.  Hence the vertical span
+strictly decreases, while the horizontal span is unchanged.  This produces a
+\(k\)-packing in \(R_{a,b-\delta}\) for some \(\delta>0\), again
+contradicting the definition of \(b\).
+\end{proof}
+
 \begin{proposition}[Pathwise first-order squeezing]
 \label{prop:pathwise-first-order-squeezing}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -3587,6 +3631,13 @@ part of this obstruction is a finite linear-programming check once the contact
 graph and transported side axes are fixed, and
 Proposition~\ref{prop:rotating-squeeze-farkas-certificate} turns each failed
 fixed-axis check into a finite stress certificate.
+At the actual threshold corner \((a,b)\), when \(b>0\), there is one more
+ordinary contact-bracing requirement:
+Proposition~\ref{prop:threshold-packings-vertically-braced} says that every
+threshold-realizing packing must also have a contact-graph component spanning
+from its bottom-exposed squares to its top-exposed squares.  Thus a
+positive-height jump corner must be braced in both coordinate directions,
+although the horizontal and vertical spanning components need not be the same.
 Corollary~\ref{cor:jump-wall-lock-span-or-positive-cycle} sharpens the
 contact-graph obstruction: either the horizontal-lock subgraph itself has a
 component meeting both exposed sides, or every way of choosing nonhorizontal
@@ -3636,7 +3687,13 @@ filter ruled out \(914\) of the \(972\) pure-tree candidates and \(828\) of the
 \(862\) double-contact candidates as possible threshold jumps; the remaining
 \(58\) and \(34\) candidates had enough grid-capacity excess to pass this
 basic scalar test, but were still all-active rotating-squeezable and
-potential-cycle squeezable.
+potential-cycle squeezable.  The ordinary contact-bracing summary also
+separates possible positive-height threshold corners from mere horizontal
+jump-wall support views: in the pure-tree run, \(78\) of the \(972\)
+candidates were horizontally braced but not vertically braced, while \(894\)
+had the same contact component spanning both directions; in the double-contact
+run, the corresponding counts were \(694\) horizontal-only and \(168\)
+spanning both directions.
 
 The same script also has a targeted \texttt{--horizontal-lock-probes} mode for
 the complementary low-codimension case.  It starts with an exact horizontal
