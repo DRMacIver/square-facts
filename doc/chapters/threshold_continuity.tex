@@ -2527,6 +2527,35 @@ that graph is a forest.  Apply
 Corollary~\ref{cor:sign-regular-forest-charts-force-horizontal-spans}.
 \end{proof}
 
+\begin{corollary}[Acyclic side-axis alternatives force horizontal selected paths]
+\label{cor:acyclic-side-axis-alternatives-force-horizontal-selected-paths}
+Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
+minimizer be chosen as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Fix a compatible
+choice of side-axis separation alternative for each active pair at this
+packing, and suppose the graph of active chosen separation margins is a
+forest.  Then, after a compatible support-sign refinement, there is a path in
+the active chosen separation graph from a left-exposed square to a
+right-exposed square such that every edge on the path has horizontal selected
+side axis and positive stress multiplier for either a normalized KKT span
+stress or a positive-load normalized singular stress.  In particular, every
+edge of this path is incident to a square with a horizontal side axis.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:forest-side-axis-alternatives-force-horizontal-spans}, after
+choosing compatible support-sign branches there is a horizontal selected-axis
+spanning stress component \(C\).  This component is connected, meets both
+exposed sides, and every stressed edge in it has horizontal selected side
+axis.  Choose any path in \(C\) from a vertex in \(L\) to a vertex in \(R\).
+Every edge on this path has positive stress multiplier by definition of the
+stress-support component and has horizontal selected side axis by the
+corollary just cited.  A selected side axis is a side axis of one endpoint
+square, so a horizontal selected side axis makes that endpoint square have a
+horizontal side axis.
+\end{proof}
+
 \begin{corollary}[Tree stress edges are horizontal cut fluxes]
 \label{cor:tree-stress-edges-carry-cut-flux}
 In the situation of
@@ -3119,6 +3148,11 @@ Corollary~\ref{cor:forest-side-axis-alternatives-force-horizontal-spans}, any
 acyclic choice of side-axis separation alternatives at a discontinuity witness
 can be refined so that the only surviving obstruction is horizontal span
 stress.
+Corollary~\ref{cor:acyclic-side-axis-alternatives-force-horizontal-selected-paths}
+turns this stress into a concrete left-to-right path of active contacts whose
+selected side axes are horizontal; this is weaker than horizontal locking, but
+it already forces every edge of the path to be incident to a square with a
+horizontal side axis.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -7845,6 +7879,9 @@ Lemma~\ref{lem:support-sign-branches-can-be-regular}, so the singular branch
 disappears and the only remaining obstruction is horizontal span stress; this
 is the content of
 Corollary~\ref{cor:forest-side-axis-alternatives-force-horizontal-spans}.
+Equivalently, such an acyclic branch must contain a left-to-right path of
+active contacts with horizontal selected axes, by
+Corollary~\ref{cor:acyclic-side-axis-alternatives-force-horizontal-selected-paths}.
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
