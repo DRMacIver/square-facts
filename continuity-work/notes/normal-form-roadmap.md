@@ -265,6 +265,10 @@ What is known:
   selected axes, and no outside angular compensation at side-crossing
   normal-turning vertices, then at least two such vertices must satisfy the
   isolated torque-arm opposition condition;
+- `cor:clean-tilted-cycles-torque-gated-ratio-inversion` packages the current
+  clean survivor normal form: the side-to-side `|t|/ell` ratio inversion must
+  be crossed through side transitions, and every such transition is an
+  isolated torque-opposition vertex;
 - no directed tilted cycle has one constant upward selected axis throughout;
   hence every such cycle has at least two normal-turning vertices where
   adjacent cycle edges use distinct upward selected axes;
@@ -305,6 +309,7 @@ Primary labels:
 - `cor:tilted-cycles-have-transition-indices`
 - `cor:no-tangential-transitions-one-sign-tangency`
 - `cor:clean-tilted-cycles-repeated-torque-opposition`
+- `cor:clean-tilted-cycles-torque-gated-ratio-inversion`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -359,8 +364,9 @@ axes lean against it.  The side-split version
 two strict side classes, and
 `cor:one-sign-tangency-side-ratio-inversion` forces a corresponding
 side-to-side inversion of the ratios `|t|/ell`.  A promising next lemma is to
-show that repeated isolated torque opposition cannot transport this ratio
-inversion around all side-crossing vertices unless there is a vertical
+show that the torque-gated normal form
+`cor:clean-tilted-cycles-torque-gated-ratio-inversion` cannot transport this
+ratio inversion around all side-crossing vertices unless there is a vertical
 selected axis, a tangential transition, or an off-cycle/support-sign angular
 compensation term.
 

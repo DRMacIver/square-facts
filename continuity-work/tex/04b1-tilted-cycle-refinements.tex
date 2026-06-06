@@ -483,3 +483,56 @@ the two incident cycle margins are angularly balanced by themselves.  Hence
 Corollary~\ref{cor:isolated-normal-turning-torque-opposition} applies at
 \(r_q\), giving the claimed torque-arm opposition.
 \end{proof}
+
+\begin{corollary}[Clean tilted cycles have torque-gated ratio inversion]
+\label{cor:clean-tilted-cycles-torque-gated-ratio-inversion}
+In the situation of
+Corollary~\ref{cor:clean-tilted-cycles-repeated-torque-opposition}, let
+\(\varepsilon\in\{-1,1\}\) be the strict tangential sign from
+Corollary~\ref{cor:no-tangential-transitions-one-sign-tangency}, and put
+\[
+  I_+=\{q:\varepsilon(m_q)_x>0\},
+  \qquad
+  I_-=\{q:\varepsilon(m_q)_x<0\}.
+\]
+Then there are indices \(q_+\in I_+\) and \(q_-\in I_-\) such that
+\[
+  \frac{|t_{q_-}|}{\ell_{q_-}}
+  >
+  \frac{|t_{q_+}|}{\ell_{q_+}} .
+\]
+Moreover, every side-transition index \(q\), i.e. every index with
+\[
+  \varepsilon(m_{q-1})_x\,\varepsilon(m_q)_x<0,
+\]
+is a normal-turning vertex \(r_q\) at which the isolated torque-arm opposition
+conclusion of
+Corollary~\ref{cor:isolated-normal-turning-torque-opposition} holds.  In
+particular, every cyclic passage from the edge \(q_+\) to the edge \(q_-\)
+crosses at least one such torque-gated side transition.
+\end{corollary}
+
+\begin{proof}
+The absence of tangential transitions gives one strict tangential sign by
+Corollary~\ref{cor:no-tangential-transitions-one-sign-tangency}.  Because no
+selected axis is vertical, the side classes \(I_+\) and \(I_-\) are exactly
+the two strict horizontal side classes.  The ratio inversion is therefore
+Corollary~\ref{cor:one-sign-tangency-side-ratio-inversion}.
+
+Now let \(q\) be a side-transition index.  Since no selected axis is vertical,
+the displayed inequality implies
+\[
+  (m_{q-1})_x(m_q)_x<0,
+\]
+so \(m_{q-1}\ne m_q\).  Thus \(r_q\) is a normal-turning vertex whose incident
+selected axes lean to opposite horizontal sides.  The clean-cycle hypothesis
+rules out outside angular compensation at such a vertex.  Applying
+Corollary~\ref{cor:normal-turning-vertices-need-angular-compensation} and then
+Corollary~\ref{cor:isolated-normal-turning-torque-opposition} gives the
+claimed isolated torque-arm opposition.
+
+Finally, \(q_+\) and \(q_-\) lie in opposite strict side classes.  Along either
+cyclic traversal from edge \(q_+\) to edge \(q_-\), the side class must change
+at least once, and the preceding paragraph says that each such side change is
+torque-gated.
+\end{proof}

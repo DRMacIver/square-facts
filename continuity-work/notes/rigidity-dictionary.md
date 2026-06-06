@@ -173,11 +173,11 @@ side-crossing axes.  In this one-sign regime,
 to opposite sides; `cor:one-sign-tangency-side-split-bias` expresses this as
 opposite winning side classes for the two weights, and
 `cor:one-sign-tangency-side-ratio-inversion` forces a side-to-side inversion
-of `|t|/ell` ratios.  The clean-cycle packaging
-`cor:clean-tilted-cycles-repeated-torque-opposition` then says that if
-vertical selected axes and outside angular compensation are also absent, the
-surviving side-crossing vertices must repeatedly realize the isolated
-torque-opposition pattern.
+of `|t|/ell` ratios.  The clean-cycle packaging culminates in
+`cor:clean-tilted-cycles-torque-gated-ratio-inversion`: if vertical selected
+axes and outside angular compensation are also absent, the ratio inversion has
+to cross side transitions that all realize the isolated torque-opposition
+pattern.
 
 ### Contacts are one-sided
 

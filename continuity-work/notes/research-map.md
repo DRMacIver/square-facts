@@ -114,8 +114,10 @@ side classes; in particular, the `|t|`-winning side contains an edge with
 larger `|t|/ell` than some edge on the `ell`-winning side.  In the clean
 survivor case with no vertical selected axes and no outside angular
 compensation at side-crossing vertices, there must be at least two repeated
-isolated torque-opposition vertices.  The current local alternative is
-explicit: either the two incident cycle margins
+isolated torque-opposition vertices; more precisely, any cyclic passage
+between the two sides of the ratio inversion must cross a torque-gated side
+transition.  The current local alternative is explicit: either the two
+incident cycle margins
 balance angularly by themselves, or off-cycle stressed margins/support-sign
 terms compensate.  The angular derivatives are now identified with tangential
 support offsets on a fixed support-sign branch, so the isolated two-edge case
