@@ -110,11 +110,14 @@ allowed height.  Conversely, any positive-width inactive minimizer gives a
 positive flat interval of `T_k`, and symmetry turns that flat interval into a
 left jump at its height.  Thus continuity is equivalent to ruling out
 positive-width inactive minimizers of horizontal span under a height cap.  This
-looks like the right focused unjamming statement.  The chapter records that
-inactive width minimizers are exactly positive flat intervals of the threshold
-function after swapping the rectangle coordinates.  For fixed `k`, these
-positive flat intervals are finite algebraic features: their endpoints and
-constant threshold value are real algebraic.
+looks like the right focused unjamming statement.  The chapter also records a
+small order-theoretic warning: closed symmetric upward-closed semialgebraic
+sets can have exactly this flat-interval/jump behaviour, so the remaining
+argument must use unit-square geometry, not just compactness, symmetry, or
+semialgebraicity.  Inactive width minimizers are exactly positive flat
+intervals of the threshold function after swapping the rectangle coordinates.
+For fixed `k`, these positive flat intervals are finite algebraic features:
+their endpoints and constant threshold value are real algebraic.
 Consequently their unused height interval must avoid the exact strictly
 decreasing strip ranges: its lower endpoint is at least `(sqrt(2)-1)/2`, and
 either its upper endpoint is at most `1/sqrt(2)` or its lower endpoint is at

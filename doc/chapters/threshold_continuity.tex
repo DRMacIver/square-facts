@@ -1777,6 +1777,29 @@ but it is not weaker than continuity: by
 Corollary~\ref{cor:inactive-minimizer-exclusion-equivalent-continuity}, ruling
 out positive-width inactive minimizers is equivalent to ruling out jumps.
 
+\begin{remark}[Order-theoretic symmetry is not enough]
+\label{rem:abstract-symmetric-thresholds-can-jump}
+The preceding symmetry arguments do not, by themselves, prove continuity.
+There are closed, symmetric, upward-closed semialgebraic sets whose threshold
+functions jump.  For example, let
+\[
+  A=\{(x,y):x\geq1\}\cup\{(x,y):y\geq1\}\subseteq[0,\infty)^2 .
+\]
+Then \(A\) is closed, symmetric, and upward closed, and its threshold function
+is
+\[
+  T(x)=
+  \begin{cases}
+    1, & 0\leq x<1,\\
+    0, & x\geq1.
+  \end{cases}
+\]
+This has exactly the flat-interval/jump behaviour described above.  Thus the
+remaining work cannot be a purely formal consequence of compactness,
+monotonicity, symmetry, or semialgebraicity; it has to use the geometry of
+unit-square packings.
+\end{remark}
+
 \begin{corollary}[Jump shelves do not straddle the diagonal]
 \label{cor:jump-shelf-one-side-of-diagonal}
 In the situation of Proposition~\ref{prop:symmetric-shelf-at-jump}, either
