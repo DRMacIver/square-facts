@@ -68,6 +68,16 @@ left- and right-support coefficients vanish.  The dot-with-centers identity
 now shows that such a pure internal stress has no separation support; after a
 support-sign regular chart choice it is impossible.
 
+For normalized span stresses, the same dot-with-centers bookkeeping gives
+`cor:normalized-span-stress-virtual-work`:
+
+```tex
+w = \sum_e \mu_e\bigl(h_i(n_e) + h_j(n_e)\bigr).
+```
+
+Thus the two remaining stress branches must account for the entire horizontal
+center span through stressed active side-axis lengths.
+
 Primary labels:
 
 - `lem:side-axis-charts-finite-local-cover`
@@ -75,6 +85,7 @@ Primary labels:
 - `cor:regular-inactive-minimizer-kkt-stress`
 - `prop:irregular-active-chart-singular-stress`
 - `cor:singular-stress-positive-load-reduces-to-span-stress`
+- `cor:normalized-span-stress-virtual-work`
 - `cor:finite-stress-certificates-algebraic`
 
 Source file:

@@ -331,6 +331,52 @@ support multipliers is exactly
 Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.
 \end{proof}
 
+\begin{corollary}[Normalized span stresses satisfy virtual work]
+\label{cor:normalized-span-stress-virtual-work}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, the width of the
+center bounding rectangle satisfies
+\[
+  w=\sum_e\mu_e\bigl(h_{i(e)}(n_e)+h_{j(e)}(n_e)\bigr),
+\]
+where the sum is over all active side-axis margins.
+\end{corollary}
+
+\begin{proof}
+Dot the force-balance equation of
+Proposition~\ref{prop:normalized-span-stress-force-balance} at vertex \(r\)
+with \(P_r\), and sum over all square labels \(r\).  The exposed support
+terms contribute
+\[
+  \sum_r(\beta_r-\alpha_r)x_r
+  =
+  \sum_{r\in R}\beta_r(\ell+w)-\sum_{r\in L}\alpha_r\ell
+  =
+  w,
+\]
+using the normalization
+\(\sum_{r\in L}\alpha_r=\sum_{r\in R}\beta_r=1\).  An active margin \(e\)
+contributes
+\[
+  \mu_e P_{i(e)}\cdot n_e-\mu_e P_{j(e)}\cdot n_e
+  =
+  -\mu_e(P_{j(e)}-P_{i(e)})\cdot n_e .
+\]
+Since \(e\) is active,
+\[
+  (P_{j(e)}-P_{i(e)})\cdot n_e
+  =
+  h_{i(e)}(n_e)+h_{j(e)}(n_e).
+\]
+The summed force-balance equation is therefore
+\[
+  0
+  =
+  w-\sum_e\mu_e\bigl(h_{i(e)}(n_e)+h_{j(e)}(n_e)\bigr),
+\]
+which is the claimed identity.
+\end{proof}
+
 \begin{corollary}[Tilted stress is a vertical circulation]
 \label{cor:tilted-stress-vertical-circulation}
 In the situation of
@@ -636,4 +682,3 @@ Corollaries~\ref{cor:tilted-stress-vertical-circulation},
 \ref{cor:span-stress-tilted-cycle-or-horizontal-span} use only these
 force-balance and normalization identities, so they apply verbatim.
 \end{proof}
-
