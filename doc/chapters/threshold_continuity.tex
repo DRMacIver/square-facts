@@ -2034,6 +2034,70 @@ The displayed signed formula is therefore exactly the cut-balance identity for
 \(e\) lies in \(U\).
 \end{proof}
 
+\begin{corollary}[Stressed trees contain nonvertical support paths]
+\label{cor:stressed-trees-contain-nonvertical-support-paths}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(C\) be a
+tree component of the stress support graph with positive total left support
+and positive total right support.  Then \(C\) contains a path from a vertex
+with \(\alpha_r>0\) to a vertex with \(\beta_s>0\) such that every stressed
+edge on the path has nonzero horizontal component:
+\[
+  (n_e)_x\ne0 .
+\]
+Equivalently, no stressed side axis on this path is vertical.
+\end{corollary}
+
+\begin{proof}
+Put
+\[
+  \gamma_r=\alpha_r-\beta_r .
+\]
+By Corollary~\ref{cor:normalized-span-stress-spanning-component},
+\(\sum_{r\in C}\gamma_r=0\).  Since \(C\) has positive total left and right
+support, some \(\gamma_r\) is positive and some \(\gamma_s\) is negative.
+
+Delete from \(C\) every edge \(e\) such that, after deleting \(e\), one of the
+two resulting subtrees has total \(\gamma\)-weight \(0\).  Because the total
+\(\gamma\)-weight of \(C\) is \(0\), this is equivalent to saying that both
+resulting subtrees have total \(\gamma\)-weight \(0\).  Let \(H\) be the
+remaining subgraph.
+
+Every edge of \(H\) has nonzero \(\gamma\)-weight on each side of its cut.
+Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} therefore gives
+\(\mu_e |(n_e)_x|>0\) for every edge \(e\) of \(H\).  Since \(e\) is a stressed
+edge, \(\mu_e>0\), and hence \((n_e)_x\ne0\).
+
+It remains to see that some connected component of \(H\) contains both a
+positive and a negative \(\gamma\)-vertex.  Let \(D\) be a connected component
+of \(H\) containing an edge.  Any edge of \(C\) leaving \(D\) was deleted, so
+the subtree attached across that deleted edge has total \(\gamma\)-weight
+\(0\).  The component of \(C\) obtained from \(D\) by adding all such attached
+deleted subtrees is separated from the rest of \(C\) by deleted zero-weight
+cuts; hence it has total \(\gamma\)-weight \(0\).  Removing the attached
+zero-weight subtrees shows that
+\[
+  \sum_{r\in D}\gamma_r=0 .
+\]
+
+The graph \(H\) is nonempty: if every edge of \(C\) were deleted, then taking
+a leaf of the tree \(C\) would give a zero \(\gamma\)-weight leaf.  The
+component \(C\) has at least two vertices, because it has both positive left
+support and positive right support, while the left- and right-exposed sets are
+disjoint.  Thus
+Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} applies to the
+chosen leaf and gives a nonzero exposed support multiplier, a contradiction.
+Choose a nontrivial component \(D\) of \(H\).  Since its total
+\(\gamma\)-weight is \(0\), and it contains an edge whose cut has nonzero
+\(\gamma\)-weight, \(D\) contains both a positive and a negative
+\(\gamma\)-vertex.  A path between such vertices lies entirely in \(D\), and
+all its edges have nonzero horizontal component.
+
+Finally, \(\gamma_r>0\) implies \(\alpha_r>0\), and \(\gamma_s<0\) implies
+\(\beta_s>0\), because the left and right exposed support multipliers are
+nonnegative.
+\end{proof}
+
 \begin{corollary}[Leaves of stressed components are horizontally supported]
 \label{cor:normalized-span-stress-leaf-horizontal}
 In the situation of
@@ -2359,7 +2423,9 @@ multiplier on each side.  Every leaf of this tree is an exposed horizontal
 leaf satisfying one of the two alternatives of
 Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy}: either
 support-point alignment at a leaf-supplied horizontal axis, or a diagonal leaf
-at a neighbour-supplied horizontal axis.
+at a neighbour-supplied horizontal axis.  Moreover this tree contains a path
+from a left-supported vertex to a right-supported vertex such that no stressed
+side axis on the path is vertical.
 \end{corollary}
 
 \begin{proof}
@@ -2372,6 +2438,9 @@ forest applies to leaves of \(C\), because a connected component has no
 positive-stress edge to its complement.  Therefore
 Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} applies to \(C\),
 giving the stated leaf constraints.
+The nonvertical support path is then
+Corollary~\ref{cor:stressed-trees-contain-nonvertical-support-paths} applied to
+the same tree component \(C\).
 \end{proof}
 
 \begin{corollary}[Regular inactive forest stresses have constrained spanning trees]
@@ -2389,7 +2458,9 @@ packing contains a stressed tree meeting both exposed sides, with positive
 total support multiplier on each side, whose leaves are all constrained
 exposed horizontal leaves: each leaf is either a support-alignment leaf or a
 diagonal leaf, according to which endpoint supplies the selected horizontal
-axis.
+axis.  This tree also contains a path from a left-supported vertex to a
+right-supported vertex such that no stressed side axis on the path is
+vertical.
 \end{corollary}
 
 \begin{proof}
@@ -2413,7 +2484,9 @@ horizontal flux cannot pass through the available tilted or locked contacts.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, so vertical-axis edges can occur only
-across balanced subtrees.
+across balanced subtrees.  After deleting those balanced decorations,
+Corollary~\ref{cor:stressed-trees-contain-nonvertical-support-paths} leaves a
+left-to-right support path whose stressed axes are all nonvertical.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.
@@ -7139,7 +7212,9 @@ this to a constrained left-to-right stressed tree.  The flux identity
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} then gives a
 component-level invariant for such trees: each edge transmits exactly the
 exposed left-minus-right load of one side of the cut, and vertical-axis edges
-can only sit over balanced subtrees.  Finally,
+can only sit over balanced subtrees.  Hence
+Corollary~\ref{cor:stressed-trees-contain-nonvertical-support-paths} extracts a
+left-to-right support path with no vertical stressed axes.  Finally,
 Corollary~\ref{cor:regular-inactive-forest-stress-constrained-tree} records the
 same condition directly for regular inactive-minimizer charts.  This is the
 cleanest possible endpoint for the current approach: contact data would appear
