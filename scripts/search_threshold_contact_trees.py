@@ -19,7 +19,9 @@ bottom-top contact bracing, and the basic floored-grid capacity necessary
 condition for a threshold jump.
 
 The script is exploratory only: it does not import witnesses, update atlas
-CSVs, or participate in atlas closure.
+CSVs, or participate in atlas closure.  When the support-linear locked-graph
+test fails on an isolated component, the summary prints a small Farkas
+certificate for the normalized support-linear LP.
 """
 
 from __future__ import annotations
@@ -30,9 +32,10 @@ import random
 from collections import Counter
 from dataclasses import dataclass
 
-from scipy.optimize import linprog
+import numpy as np
 
 from threshold_squeeze_lp import (
+    LinearSystem,
     Packing,
     PotentialCycleResult,
     Square,
@@ -78,6 +81,17 @@ class SupportLinearLock:
     vertices: tuple[int, ...] = ()
     locked_edges: tuple[tuple[int, int], ...] = ()
     support_radii: tuple[float, ...] = ()
+    certificate_terms: tuple[tuple[str, float], ...] = ()
+    certificate_balance_residual: float | None = None
+    certificate_bound_pairing: float | None = None
+
+
+@dataclass(frozen=True)
+class SupportLinearComponentResult:
+    feasible: bool
+    certificate_terms: tuple[tuple[str, float], ...] = ()
+    certificate_balance_residual: float | None = None
+    certificate_bound_pairing: float | None = None
 
 
 @dataclass(frozen=True)
@@ -866,6 +880,7 @@ def support_linear_lock_result(
         return SupportLinearLock("no-spanning-lock")
 
     saw_nonisolated = False
+    first_obstruction: SupportLinearLock | None = None
     for root in spanning_roots:
         vertices = tuple(index for index in range(square_count) if find(index) == root)
         vertex_set = set(vertices)
@@ -889,18 +904,31 @@ def support_linear_lock_result(
             saw_nonisolated = True
             continue
 
-        if support_linear_component_feasible(
+        component_result = support_linear_component_result(
             packing, vertices, component_edges, axis_tolerance
-        ):
+        )
+        if component_result.feasible:
             return SupportLinearLock(
                 "squeezable",
                 vertices,
                 component_edges,
                 tuple(horizontal_support_radius(packing.squares[i]) for i in vertices),
             )
+        if first_obstruction is None:
+            first_obstruction = SupportLinearLock(
+                "obstruction",
+                vertices,
+                component_edges,
+                tuple(horizontal_support_radius(packing.squares[i]) for i in vertices),
+                component_result.certificate_terms,
+                component_result.certificate_balance_residual,
+                component_result.certificate_bound_pairing,
+            )
 
     if saw_nonisolated:
         return SupportLinearLock("nonisolated")
+    if first_obstruction is not None:
+        return first_obstruction
     return SupportLinearLock("obstruction")
 
 
@@ -910,20 +938,71 @@ def support_linear_component_feasible(
     locked_edges: tuple[tuple[int, int], ...],
     axis_tolerance: float,
 ) -> bool:
+    return support_linear_component_result(
+        packing, vertices, locked_edges, axis_tolerance
+    ).feasible
+
+
+def support_linear_component_result(
+    packing: Packing,
+    vertices: tuple[int, ...],
+    locked_edges: tuple[tuple[int, int], ...],
+    axis_tolerance: float,
+) -> SupportLinearComponentResult:
+    system = support_linear_component_system(
+        packing, vertices, locked_edges, axis_tolerance
+    )
+    if system.feasible():
+        return SupportLinearComponentResult(True)
+
+    certificate = system.farkas_certificate()
+    if certificate is None:
+        return SupportLinearComponentResult(False)
+    rows = np.array(system.rows)
+    bounds = np.array(system.bounds)
+    terms = tuple(
+        sorted(
+            (
+                (label, float(weight))
+                for label, weight in zip(system.labels, certificate, strict=True)
+                if abs(weight) > 1e-8
+            ),
+            key=lambda term: (-abs(term[1]), term[0]),
+        )
+    )
+    balance_residual = (
+        0.0 if not len(rows) else float(np.max(np.abs(certificate @ rows)))
+    )
+    bound_pairing = float(certificate @ bounds)
+    return SupportLinearComponentResult(
+        False,
+        terms,
+        balance_residual,
+        bound_pairing,
+    )
+
+
+def support_linear_component_system(
+    packing: Packing,
+    vertices: tuple[int, ...],
+    locked_edges: tuple[tuple[int, int], ...],
+    axis_tolerance: float,
+) -> LinearSystem:
     vertex_index = {vertex: index for index, vertex in enumerate(vertices)}
     count = len(vertices)
     eta_offset = 0
     xi_offset = count
     variable_count = 2 * count
 
-    equalities: list[list[float]] = []
-    equality_bounds: list[float] = []
-    inequalities: list[list[float]] = []
-    inequality_bounds: list[float] = []
+    system = LinearSystem(variable_count)
     root2_support = 1.0 / math.sqrt(2.0)
 
-    def row() -> list[float]:
-        return [0.0] * variable_count
+    def row() -> np.ndarray:
+        return np.zeros(variable_count)
+
+    def add_equality(coefficients: np.ndarray, label: str) -> None:
+        system.add_le(coefficients, 0.0, f"{label} <=")
+        system.add_le(-coefficients, 0.0, f"{label} >=")
 
     for local, vertex in enumerate(vertices):
         square = packing.squares[vertex]
@@ -931,18 +1010,15 @@ def support_linear_component_feasible(
         if has_horizontal_axis(square, axis_tolerance):
             equation = row()
             equation[eta_offset + local] = 1.0
-            equalities.append(equation)
-            equality_bounds.append(0.0)
+            add_equality(equation, f"axis-fixed {vertex}")
         elif support <= 0.5 + axis_tolerance:
             inequality = row()
             inequality[eta_offset + local] = -1.0
-            inequalities.append(inequality)
-            inequality_bounds.append(0.0)
+            system.add_le(inequality, 0.0, f"eta-min {vertex}")
         elif support >= root2_support - axis_tolerance:
             inequality = row()
             inequality[eta_offset + local] = 1.0
-            inequalities.append(inequality)
-            inequality_bounds.append(0.0)
+            system.add_le(inequality, 0.0, f"eta-max {vertex}")
 
     for i, j in locked_edges:
         if packing.squares[i].x <= packing.squares[j].x:
@@ -956,8 +1032,7 @@ def support_linear_component_feasible(
         equation[xi_offset + left_local] = -1.0
         equation[eta_offset + left_local] = -1.0
         equation[eta_offset + right_local] = -1.0
-        equalities.append(equation)
-        equality_bounds.append(0.0)
+        add_equality(equation, f"edge {left}->{right}")
 
     xs = [packing.squares[vertex].x for vertex in vertices]
     min_x = min(xs)
@@ -973,19 +1048,9 @@ def support_linear_component_feasible(
             inequality = row()
             inequality[xi_offset + vertex_index[right]] = 1.0
             inequality[xi_offset + vertex_index[left]] = -1.0
-            inequalities.append(inequality)
-            inequality_bounds.append(-1.0)
+            system.add_le(inequality, -1.0, f"contract {left}->{right}")
 
-    result = linprog(
-        [0.0] * variable_count,
-        A_ub=inequalities or None,
-        b_ub=inequality_bounds or None,
-        A_eq=equalities or None,
-        b_eq=equality_bounds or None,
-        bounds=[(None, None)] * variable_count,
-        method="highs",
-    )
-    return bool(result.success)
+    return system
 
 
 def grid_capacity_status(square_count: int, packing: Packing) -> str:
@@ -1529,6 +1594,19 @@ def main() -> None:
         candidate,
         support_linear,
     ) in sorted(support_linear_examples.items()):
+        certificate_details = ""
+        if support_linear.certificate_bound_pairing is not None:
+            rounded_terms = tuple(
+                (label, round(weight, 6))
+                for label, weight in support_linear.certificate_terms[:8]
+            )
+            certificate_details = (
+                f" certificate_bound_pairing="
+                f"{support_linear.certificate_bound_pairing:.6g}"
+                f" certificate_residual="
+                f"{support_linear.certificate_balance_residual:.3g}"
+                f" certificate_terms={rounded_terms}"
+            )
         print(
             f"  example support-linear-lock-{status}: "
             f"k={square_count} "
@@ -1541,6 +1619,7 @@ def main() -> None:
             f"vertices={support_linear.vertices} "
             f"locked_edges={support_linear.locked_edges} "
             f"support_radii={tuple(round(value, 6) for value in support_linear.support_radii)}"
+            f"{certificate_details}"
         )
     for status, (
         square_count,

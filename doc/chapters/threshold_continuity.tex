@@ -2509,6 +2509,71 @@ width, proving left-squeezability in the component's center bounding
 rectangle.
 \end{proof}
 
+The support-linear test is itself a finite linear feasibility problem.  Thus a
+locked component that survives it carries a finite dual certificate, just as a
+failed rotating LP carries the stress certificate of
+Proposition~\ref{prop:rotating-squeeze-farkas-certificate}.
+
+\begin{proposition}[Support-linear lock stress certificates]
+\label{prop:support-linear-lock-stress-certificate}
+Use the notation and hypotheses of
+Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}.  Form
+the normalized support-linear system with variables \(\eta_i,\xi_i\), the edge
+equations
+\[
+  \xi_j-\xi_i=\eta_i+\eta_j
+\]
+for every oriented edge \(i\to j\), the same support-endpoint constraints on
+the \(\eta_i\), and the normalized exposed-contraction inequalities
+\[
+  \xi_j-\xi_i\leq -1
+  \qquad(i\in L,\ j\in R).
+\]
+Then the support-linear squeezing criterion succeeds if and only if this
+normalized system is feasible.
+
+If the normalized system is infeasible, then after each equality is written as
+two opposite inequalities there are nonnegative multipliers, not all zero, so
+that the corresponding nonnegative linear combination has zero variable part
+and a strictly negative constant term.  Equivalently, every support-linear
+obstruction has a finite Farkas certificate supported on the locked-edge
+equations, the support-endpoint constraints, and the exposed-contraction
+inequalities.
+\end{proposition}
+
+\begin{proof}
+The unnormalized support-linear criterion is homogeneous in the velocities
+\(\eta_i,\xi_i\), except for the strict exposed-contraction inequality.  If
+\[
+  \max_{j\in R}\xi_j<\min_{i\in L}\xi_i ,
+\]
+then the contraction margin
+\[
+  \gamma=\min_{i\in L}\xi_i-\max_{j\in R}\xi_j
+\]
+is positive, and scaling all velocities by \(1/\gamma\) gives
+\[
+  \xi_j-\xi_i\leq -1
+  \qquad(i\in L,\ j\in R).
+\]
+Conversely, the normalized inequalities plainly imply the strict contraction
+required in
+Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}.  Thus
+success of the support-linear criterion is exactly feasibility of the
+normalized finite linear system.
+
+When this finite system is infeasible, write its equalities as pairs of
+opposite inequalities and apply Farkas' lemma to the resulting system
+\(Az\leq d\).  Infeasibility is equivalent to the existence of
+\(\lambda\geq0\) with
+\[
+  \lambda^TA=0,
+  \qquad
+  \lambda^Td<0.
+\]
+This is precisely the stated finite stress certificate.
+\end{proof}
+
 The next proposition is the path case written out explicitly: the graph
 compatibility equations can then be solved by summing support-radius changes
 along the path.
@@ -4006,8 +4071,14 @@ and the scalar summary classified all \(80\) candidates as
 underlying locked rows as coefficient-extreme, exactly as expected for
 axis-parallel rows.  A full fixed-axis check of the first \(k=8\)
 candidate gives an LP obstruction, but the stress certificate uses only the
-underlying axis-parallel locked row.  This is still a false threshold
-obstruction: at width \(2\) and height \(3.196\ldots\), the floored grid
+underlying axis-parallel locked row.  The support-linear diagnostic gives the
+same interpretation in the locked-graph language: the normalized
+support-linear system is infeasible, and
+Proposition~\ref{prop:support-linear-lock-stress-certificate} turns that
+failure into a finite certificate supported on the row's fixed-axis
+constraints, locked-edge equations, and exposed contraction.  This is still a
+false threshold obstruction: at width \(2\) and height \(3.196\ldots\), the
+floored grid
 capacity is \(12\), so
 Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} would already
 rule out a jump for \(8\) centers at such a threshold point.
@@ -4069,8 +4140,11 @@ Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, is the
 path case of the more general support-linear graph criterion,
 Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}.  Thus a
 remaining isolated locked-component obstruction has to make that graph system
-infeasible, or hide every useful support-radius change behind coefficient
-cancellation or a one-sided support-radius endpoint.  Corollary~\ref{cor:surviving-signed-lock-paths-extreme}
+infeasible.  By
+Proposition~\ref{prop:support-linear-lock-stress-certificate}, such a failure
+has a finite support-linear stress certificate; in the path case this appears
+as coefficient cancellation, coefficient-extreme support radii, or attachments
+that block the isolated-chain motions.  Corollary~\ref{cor:surviving-signed-lock-paths-extreme}
 makes the path endpoint statement explicit: positive-coefficient vertices must
 be axis-parallel in the horizontal direction, and negative-coefficient
 vertices must have maximal horizontal support radius.

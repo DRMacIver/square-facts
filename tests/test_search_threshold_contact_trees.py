@@ -51,9 +51,13 @@ def test_axis_parallel_lock_row_is_support_linear_obstruction() -> None:
         ),
     )
 
-    assert support_linear_lock_result(packing, contact_tolerance=1e-7).status == (
-        "obstruction"
-    )
+    result = support_linear_lock_result(packing, contact_tolerance=1e-7)
+    assert result.status == "obstruction"
+    assert result.certificate_bound_pairing is not None
+    assert result.certificate_bound_pairing < -0.5
+    assert result.certificate_balance_residual is not None
+    assert result.certificate_balance_residual < 1e-7
+    assert any(label.startswith("contract ") for label, _ in result.certificate_terms)
 
 
 def test_mixed_horizontal_lock_probe_is_support_linearly_squeezable() -> None:
