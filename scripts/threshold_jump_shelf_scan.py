@@ -11,6 +11,7 @@ obstructions proved in the book:
 * the center-distance height lower bound in strips of width below one;
 * ordered small-block lower bounds from the exact thresholds for ``k <= 4``;
 * the middle-line chord strip lower bound;
+* the endpoint-line chord strip lower bound;
 * the need for some threshold height ``b < c`` not already removed by the
   center-bound/grid-capacity no-jump criterion;
 * integer-grid, rotated-lattice, and exact sampled-coset lower-left capacity;
@@ -321,6 +322,55 @@ def middle_line_chord_height_lower_bound(width: float, k: int) -> float:
     return disk_gap + (k - 2) * chord_length
 
 
+def endpoint_chord_height_lower_bound(width: float, k: int) -> float:
+    """Conservative lower bound from the endpoint-line chord obstruction."""
+
+    if k <= 2 or width <= 0.0 or width >= 1.0:
+        return 0.0
+
+    m = k - 1
+    d = math.sqrt(max(0.0, 1.0 - width * width))
+    diagonal_top = math.sqrt(max(0.0, m * m - width * width))
+
+    if width <= TAU:
+        return diagonal_top
+
+    short_offset_top = min(diagonal_top, m * TAU * d / width)
+
+    full_start = TAU * width / math.sqrt(max(0.0, width * width - TAU * TAU))
+    full_top = min(
+        diagonal_top,
+        m * d / (2.0 * width),
+        m * m * d * d / (2.0 * (m - 1) * width),
+    )
+    if full_start > full_top or full_start > short_offset_top:
+        return short_offset_top
+
+    target = 1.0 + (m - 1) * math.sqrt(2.0)
+
+    def chord_expression(height: float) -> float:
+        diagonal = math.sqrt(width * width + height * height)
+        return diagonal + 2.0 * (m - 1) * width * height / diagonal
+
+    if chord_expression(full_start) >= target:
+        return short_offset_top
+
+    if chord_expression(full_top) < target:
+        full_certified_top = full_top
+    else:
+        low = full_start
+        high = full_top
+        for _ in range(80):
+            mid = (low + high) / 2.0
+            if chord_expression(mid) < target:
+                low = mid
+            else:
+                high = mid
+        full_certified_top = low
+
+    return max(short_offset_top, full_certified_top)
+
+
 def ordered_small_block_height_lower_bound(width: float, k: int) -> float:
     gaps = k - 1
     if gaps <= 0:
@@ -342,6 +392,7 @@ def shelf_height_lower_bound(width: float, k: int) -> float:
     return max(
         center_distance_height_lower_bound(width, k),
         middle_line_chord_height_lower_bound(width, k),
+        endpoint_chord_height_lower_bound(width, k),
         ordered_small_block_height_lower_bound(width, k),
     )
 
@@ -761,6 +812,8 @@ def rejection_reason(
         return "fixed-side-exact-strip-range"
     if possible_shelf_height_interval(c, tolerance) is None:
         return "shelf-height-exact-strip-range"
+    if c <= endpoint_chord_height_lower_bound(a, k) + tolerance:
+        return "endpoint-chord-height-lower-bound"
     if c <= middle_line_chord_height_lower_bound(a, k) + tolerance:
         return "middle-line-chord-height-lower-bound"
     if c <= ordered_small_block_height_lower_bound(a, k) + tolerance:

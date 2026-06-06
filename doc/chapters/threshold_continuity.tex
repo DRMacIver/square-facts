@@ -511,6 +511,50 @@ from such a partition, so \(b\geq L_{k-1}(a)\).  Taking the minimum over all
 feasible heights proves the claim.
 \end{proof}
 
+\begin{proposition}[Endpoint-line chord lower bound]
+\label{prop:endpoint-chord-threshold-lower-bound}
+Let \(k\geq3\), let \(0<a<1\), put
+\[
+  m=k-1,\qquad d=\sqrt{1-a^2},\qquad
+  \tau=\frac{\sqrt2-1}{2},
+\]
+and, for \(h\geq0\), put
+\[
+  D(h)=\sqrt{a^2+h^2},\qquad P(h)=ah.
+\]
+Suppose \(H\geq0\) has the following property: for every \(0\leq h<H\), at
+least one of the following two sets of inequalities holds:
+\[
+  D(h)<m,\qquad P(h)\leq m\tau d,
+\]
+or
+\[
+\begin{gathered}
+  D(h)<m,\qquad \frac{P(h)}{D(h)}\geq\tau,\qquad
+  P(h)\leq \frac{md}{2},\qquad
+  m^2d^2\geq2(m-1)P(h),\\
+  D(h)+\frac{2(m-1)P(h)}{D(h)}
+  <1+(m-1)\sqrt2 .
+\end{gathered}
+\]
+Then
+\[
+  \mathcal T_k(a)\geq H.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix \(0\leq h<H\).  If the first displayed pair of inequalities holds, then
+Corollary~\ref{cor:short-offset-chord-strip}, with \(w=a\), gives
+\[
+  \Nmax(a,h)\leq m=k-1.
+\]
+If the second displayed set of inequalities holds, then
+Theorem~\ref{thm:chord-strip} gives the same conclusion.  Thus no height
+\(h<H\) can contain \(k\) centers in width \(a\).  Taking the infimum over
+all feasible heights gives \(\mathcal T_k(a)\geq H\).
+\end{proof}
+
 \section{The local squeezing problem}
 
 The missing half of the continuity question can be isolated as a local
@@ -3420,6 +3464,10 @@ adds another strip lower bound:
   c> \sqrt{1-a^2}+(k-2)\min\{1,\sqrt2-a\}
   \qquad(0\leq a<1).
 \]
+Proposition~\ref{prop:endpoint-chord-threshold-lower-bound} also lets the
+endpoint-line chord theorem certify an initial height interval below
+\(\mathcal T_k(a)\); this is most relevant in the narrow transition just to
+the right of \(\tau=(\sqrt2-1)/2\).
 Corollary~\ref{cor:left-limit-exact-sampled-lattice-capacity-needed-for-jump}
 strengthens this by replacing the average coset count with the largest actual
 coset in each sampled finite grid.
@@ -3442,8 +3490,9 @@ The companion scalar diagnostic
 \((a,c)\) against these lower-left and construction-envelope obstructions,
 including the necessary existence of a threshold height \(b<c\) that is not
 already removed by the center-bound/grid-capacity criterion or by the
-ordered small-block and middle-line chord lower bounds, both at width \(a\)
-and along the symmetric shelf where \(\mathcal T_k(y)=a\).  It also applies
+ordered small-block, middle-line chord, and endpoint-line chord lower bounds,
+both at width \(a\) and along the symmetric shelf where
+\(\mathcal T_k(y)=a\).  It also applies
 the stacked-boundary part of
 Corollary~\ref{cor:recursive-lower-bound-operations-obstruct-shelves} by
 feeding the exact small thresholds
@@ -3464,11 +3513,13 @@ deterministic run
 \texttt{--max-examples 0 --reason-limit 0},
 \end{gathered}
 \]
-the middle-line chord lower bound accounts for between \(11{,}982\) and
-\(12{,}800\) rejections for each fixed \(k\), the ordered small-block lower
-bound accounts for between \(2107\) and \(3995\) more, and the recursive
-stacked-boundary filter accounts for \(896\) additional rejections after the
-earlier scalar filters, including \(262\) at \(k=7\) and \(218\) at \(k=9\).
+the endpoint-line chord lower bound accounts for between \(9676\) and
+\(11{,}425\) rejections for each fixed \(k\), the middle-line chord lower
+bound accounts for between \(1375\) and \(2460\) more, the ordered
+small-block lower bound accounts for between \(2107\) and \(3995\) more, and
+the recursive stacked-boundary filter accounts for \(896\) additional
+rejections after the earlier scalar filters, including \(262\) at \(k=7\) and
+\(218\) at \(k=9\).
 The same run still leaves sampled survivors for every \(5\leq k\leq16\),
 ranging from \(264\) survivors at \(k=12\) to \(546\) at \(k=5\).
 In particular, every
