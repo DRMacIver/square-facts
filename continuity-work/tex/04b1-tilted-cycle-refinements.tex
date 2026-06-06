@@ -147,6 +147,65 @@ The case \(t_q\leq0\) is symmetric.  Downward tangency gives an edge with
 forces some \((m_p)_x<0\).
 \end{proof}
 
+\begin{corollary}[One-sign tangency has opposite weighted side biases]
+\label{cor:one-sign-tangency-opposite-weighted-side-biases}
+In the situation of
+Corollary~\ref{cor:directed-tilted-cycles-tangential-closure}, suppose that
+the tangential coefficients have one strict sign.  Let
+\(\varepsilon\in\{-1,1\}\) be defined by
+\[
+  t_q=\varepsilon |t_q|
+  \qquad\text{for every \(q\)}.
+\]
+Then the \(\ell\)-weighted and \(|t|\)-weighted horizontal biases of the
+upward selected axes point to opposite horizontal sides:
+\[
+  \varepsilon\sum_q\ell_q(m_q)_x
+  =
+  \sum_q |t_q|(m_q)_y
+  >0,
+\]
+while
+\[
+  -\varepsilon\sum_q |t_q|(m_q)_x
+  =
+  \sum_q\ell_q(m_q)_y
+  \geq
+  \sum_q(m_q)_y
+  >0 .
+\]
+In particular, the positive \(\ell\)-weighted horizontal bias has sign
+\(\varepsilon\), whereas the positive \(|t|\)-weighted horizontal bias has
+sign \(-\varepsilon\).
+\end{corollary}
+
+\begin{proof}
+The second scalar identity from
+Corollary~\ref{cor:directed-tilted-cycles-tangential-closure} gives
+\[
+  \sum_q\ell_q(m_q)_x
+  =
+  \sum_qt_q(m_q)_y
+  =
+  \varepsilon\sum_q |t_q|(m_q)_y.
+\]
+Multiplying by \(\varepsilon\) gives the first displayed identity, and it is
+strictly positive because every \((m_q)_y>0\) and the tangential coefficients
+are not all zero.
+
+The first scalar identity gives
+\[
+  \varepsilon\sum_q |t_q|(m_q)_x
+  =
+  \sum_qt_q(m_q)_x
+  =
+  -\sum_q\ell_q(m_q)_y.
+\]
+Multiplying by \(-\varepsilon\) gives the second displayed identity.  Since
+\(\ell_q\geq1\) and \((m_q)_y>0\) for every \(q\), its right hand side is at
+least \(\sum_q(m_q)_y>0\).
+\end{proof}
+
 \begin{corollary}[Tilted cycles have side or sign variation]
 \label{cor:tilted-cycles-side-or-sign-variation}
 In the situation of

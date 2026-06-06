@@ -235,6 +235,11 @@ What is known:
 - conversely, if all tangential coefficients have one weak sign, then
   `cor:one-sign-tangency-forces-two-sided-axes` says the upward selected axes
   must lean to both horizontal sides;
+- `cor:one-sign-tangency-opposite-weighted-side-biases` sharpens this:
+  in a one-strict-sign tangency cycle, the `ell`-weighted horizontal bias of
+  the selected axes and the `|t|`-weighted horizontal bias point to opposite
+  sides, with the `|t|` bias quantitatively dominating the upward normal
+  contribution;
 - equivalently for later use,
   `cor:tilted-cycles-side-or-sign-variation` packages this as a dichotomy:
   every directed tilted cycle has either tangential sign variation or
@@ -285,6 +290,7 @@ Primary labels:
 - `cor:directed-tilted-cycles-downward-tangency`
 - `cor:one-sided-tilted-cycles-tangential-sign-change`
 - `cor:one-sign-tangency-forces-two-sided-axes`
+- `cor:one-sign-tangency-opposite-weighted-side-biases`
 - `cor:tilted-cycles-side-or-sign-variation`
 - `cor:tilted-cycles-have-transition-indices`
 - `cor:no-tangential-transitions-one-sign-tangency`
@@ -334,10 +340,14 @@ coefficients are globally constrained by cycle closure.  After
 `cor:clean-tilted-cycles-repeated-torque-opposition`, the remaining clean
 cycle survivor has one strict tangential sign, selected axes crossing the
 vertical side at least twice, and repeated isolated torque opposition at those
-side-crossing normal-turning vertices.  A promising next lemma is to show that
-this repeated opposition is incompatible with the one-sign tangential-closure
-and downward-tangency identities unless there is a vertical selected axis, a
-tangential transition, or an off-cycle/support-sign angular compensation term.
+side-crossing normal-turning vertices.  The one-sign case also has opposite
+weighted side biases by
+`cor:one-sign-tangency-opposite-weighted-side-biases`: the `ell`-weighted
+selected axes lean with the tangential sign, while the `|t|`-weighted selected
+axes lean against it.  A promising next lemma is to show that repeated
+isolated torque opposition cannot transport this bias reversal around all
+side-crossing vertices unless there is a vertical selected axis, a tangential
+transition, or an off-cycle/support-sign angular compensation term.
 
 ## Horizontal Selected-Axis Spans
 

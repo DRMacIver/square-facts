@@ -167,7 +167,10 @@ side-or-sign variation dichotomy, and
 transition indices around the cycle.  If tangential transitions are absent,
 `cor:no-tangential-transitions-one-sign-tangency` forces all tangential
 coefficients to have one strict sign, so the variation is carried by
-side-crossing axes.  The clean-cycle packaging
+side-crossing axes.  In this one-sign regime,
+`cor:one-sign-tangency-opposite-weighted-side-biases` says that the
+`ell`-weighted and `|t|`-weighted horizontal biases of the selected axes point
+to opposite sides.  The clean-cycle packaging
 `cor:clean-tilted-cycles-repeated-torque-opposition` then says that if
 vertical selected axes and outside angular compensation are also absent, the
 surviving side-crossing vertices must repeatedly realize the isolated
