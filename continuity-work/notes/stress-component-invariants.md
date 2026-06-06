@@ -67,6 +67,9 @@ Horizontal-span branch:
   `m` contacts has
   `m <= w <= (1/2 + 1/sqrt(2)) m`, giving immediate forbidden width bands for
   all-horizontal components;
+- `cor:all-horizontal-flow-forbidden-width-bands` makes these bands explicit:
+  if `c = 1/2 + 1/sqrt(2)`, then all-horizontal unit-load components are
+  impossible for `w` in `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, or `(4c,5)`;
 - `cor:inactive-horizontal-flow-paths-need-interaction` says that in an
   inactive minimizer every such monotone path must have visible contact
   interaction: a nonconsecutive path contact, an attachment touching the path,
@@ -81,7 +84,7 @@ Horizontal-span branch:
    interactions can block the existing signed-path squeezing arguments.
    The remaining interactions are now explicit: nonconsecutive path contacts,
    path attachments, and off-path spanning components.
-3. Compare width windows for possible contact counts against the exact strip
-   and lattice ranges already known in the continuity notes.
+3. Compare the explicit forbidden span bands against the exact strip and
+   lattice ranges already known in the continuity notes.
 4. Revisit single-source tree spans with the stronger permission to discard
    unrelated components after renormalizing the chosen component.

@@ -248,6 +248,47 @@ If the integer interval is empty, no decomposed path can exist, and hence no
 all-horizontal unit-load stress component can exist.
 \end{proof}
 
+\begin{corollary}[Explicit horizontal-flow forbidden bands]
+\label{cor:all-horizontal-flow-forbidden-width-bands}
+Put
+\[
+  c=\frac12+\frac1{\sqrt2}.
+\]
+A positive-width inactive minimizer whose horizontal center span \(w\) lies in
+one of the open intervals
+\[
+  (0,1),\qquad
+  (c,2),\qquad
+  (2c,3),\qquad
+  (3c,4),\qquad
+  (4c,5)
+\]
+cannot have an all-horizontal unit-load stress component.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:all-horizontal-flow-path-contact-count}, an
+all-horizontal unit-load component requires an integer \(m\geq1\) with
+\[
+  m\leq w\leq cm.
+\]
+Let \(n=\lfloor w\rfloor\).  Such an integer exists only if
+\[
+  \left\lceil\frac{w}{c}\right\rceil\leq n,
+\]
+or equivalently \(w/c\leq n\), since \(n\) is an integer.  Thus no such
+integer can exist when \(w>cn\).  Intersecting this condition with
+\(n\leq w<n+1\) gives the open interval \((cn,n+1)\).
+
+This interval is nonempty exactly when \(cn<n+1\), that is when
+\[
+  n<\frac1{c-1}=2+2\sqrt2 .
+\]
+Hence \(n=0,1,2,3,4\) are the only possibilities, giving precisely the five
+displayed intervals.  In each of them the integer interval in
+Corollary~\ref{cor:all-horizontal-flow-path-contact-count} is empty.
+\end{proof}
+
 \begin{corollary}[Monotone flow paths need visible interaction]
 \label{cor:inactive-horizontal-flow-paths-need-interaction}
 Let a packing be a positive-width inactive width minimizer as in

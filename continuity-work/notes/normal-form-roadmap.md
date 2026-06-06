@@ -288,12 +288,18 @@ weight `1`.  Each such path with `m` contacts also satisfies the width window
 decomposition must visibly interact with the rest of the packing in an
 inactive minimizer: a nonconsecutive path contact, an attachment touching the
 path, or an off-path component spanning both exposed sides.
+Writing `c = 1/2 + 1/sqrt(2)`, the integer contact-count condition is empty
+in the explicit span intervals
+`(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by
+`cor:all-horizontal-flow-forbidden-width-bands`, those widths cannot support
+an all-horizontal unit-load branch at all.
 
 Primary labels:
 
 - `cor:all-horizontal-stress-components-monotone-flow`
 - `cor:all-horizontal-unit-components-path-decomposition`
 - `cor:all-horizontal-flow-path-contact-count`
+- `cor:all-horizontal-flow-forbidden-width-bands`
 - `cor:inactive-horizontal-flow-paths-need-interaction`
 - `cor:tree-stress-edges-carry-cut-flux`
 - `cor:load-free-degree-two-tree-vertices-transmit-one-flux`
@@ -329,9 +335,8 @@ Remaining proof gaps:
 - handle the visible interactions forced on monotone horizontal source-to-sink
   paths: nonconsecutive path contacts, path attachments, and off-path spanning
   components;
-- exploit the width windows
-  `m <= w <= (1/2 + 1/sqrt(2)) m` to rule out all-horizontal branches in
-  width bands where no integer contact count is possible;
+- compare the explicit forbidden all-horizontal span bands with the exact
+  small-width strip regimes and any possible first-jump widths;
 - handle branching tree skeletons with multiple exposed loads;
 - turn balanced side-return excursions into squeezes or contradictions;
 - handle path attachments and off-path spanning components without starting a
