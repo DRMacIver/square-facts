@@ -1871,6 +1871,43 @@ Because \(\lceil c\rceil\geq c\), the right-hand side is strictly larger than
 \(\lceil a\rceil c\), which gives the final bound on \(c\).
 \end{proof}
 
+\begin{corollary}[Pointwise rotated-lattice excess needed for a jump]
+\label{cor:pointwise-rotated-lattice-excess-needed-for-jump}
+Let \(a>0\), put \(b=\mathcal T_k(a)\), and suppose that \(\mathcal T_k\) has
+a left jump at \(a\).  Then, for every nonzero integer vector \(w=(p,q)\),
+with
+\[
+  D=p^2+q^2,
+\]
+one has
+\[
+  (a+1)(b+1)
+  \geq
+  1+
+  \left\lceil
+  \frac{
+    \left\lceil a\sqrt D\right\rceil
+    \left(\left\lfloor b\sqrt D\right\rfloor+1\right)
+  }{D}
+  \right\rceil .
+\]
+\end{corollary}
+
+\begin{proof}
+Let
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Since the jump is a left jump, \(c>b\).  Therefore
+\[
+  \left\lceil c\sqrt D\right\rceil
+  \geq
+  \left\lfloor b\sqrt D\right\rfloor+1 .
+\]
+The result follows by monotonicity from
+Corollary~\ref{cor:left-limit-lattice-excess-needed-for-jump}.
+\end{proof}
+
 \begin{corollary}[Exact sampled-lattice capacity needed for a jump]
 \label{cor:left-limit-exact-sampled-lattice-capacity-needed-for-jump}
 Let \(k\geq1\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
@@ -5310,6 +5347,9 @@ actual threshold point gives the sharper shelf-size requirement
   (a+1)(b+1)\geq1+\lceil a\rceil\,\lceil c\rceil,
   \qquad b=\mathcal T_k(a).
 \]
+Equivalently, replacing \(\lceil c\sqrt D\rceil\) by the forced lower bound
+\(\floor{b\sqrt D}+1\) gives a pointwise rotated-lattice excess test involving
+only \(a\) and \(b\).
 For thin fixed sides, Proposition~\ref{prop:center-distance-strip-threshold-lower-bound}
 adds the elementary but useful necessary condition
 \[

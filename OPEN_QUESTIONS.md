@@ -319,9 +319,12 @@ replaced by a finite integer-grid pattern and then tilted from the left.  There
 is now also a left-limit version: if `b = T_k(a)` and
 `c = lim_{x -> a-} T_k(x) > b`, then any jump must satisfy
 `(a + 1)(b + 1) >= 1 + ceil(a) ceil(c)`, and more generally the same
-one-unit excess over each rotated-lattice lower-left capacity.  The diagnostic
-script `scripts/threshold_squeeze_lp.py` implements the finite LP check for
-the linear rotating test on saved witness files; with
+one-unit excess over each rotated-lattice lower-left capacity.  Eliminating
+the unknown `c` gives the pointwise necessary condition
+`(a + 1)(b + 1) >= 1 + ceil(ceil(a sqrt(D)) (floor(b sqrt(D)) + 1) / D)` for
+every `D = p^2 + q^2`.  The diagnostic script
+`scripts/threshold_squeeze_lp.py` implements the finite LP check for the
+linear rotating test on saved witness files; with
 `--show-potential-cycle` it also reports the horizontal-lock potential-cycle
 filter.  The companion `--show-potential-cycle-details` flag prints one fixed
 transported-axis choice and positive directed cycle when that obstruction is
