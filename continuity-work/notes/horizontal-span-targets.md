@@ -42,6 +42,7 @@ Primary labels:
 - `cor:endpoint-clean-corridors-external-or-edge-disjoint-blockers`
 - `cor:branch-free-corridor-residual-trichotomy`
 - `cor:same-component-residuals-cross-path-contacts`
+- `cor:cross-path-blockers-horizontally-local`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -123,6 +124,10 @@ If the first three cases are excluded,
 an unstressed cross-contact from an internal vertex of the branch-free corridor
 to a vertex on another edge-disjoint monotone source-to-sink path in the same
 horizontal stress component.
+The first geometric restriction on that object is
+`cor:cross-path-blockers-horizontally-local`: a fixed corridor square can meet
+at most three vertices of the second monotone path, all lying in the horizontal
+window of radius `sqrt(2)` around the corridor square.
 
 Target theorem shape:
 

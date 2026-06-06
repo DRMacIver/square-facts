@@ -705,3 +705,43 @@ path, \(s\) is not a vertex of \(P_t\).  The fourth alternative also states
 that \(Q_s\) meets \(Q_{r_q}\) and that this touching pair is not a stressed
 edge of \(C\).  These are exactly the listed conclusions.
 \end{proof}
+
+\begin{corollary}[Cross-path blockers are horizontally local]
+\label{cor:cross-path-blockers-horizontally-local}
+In the situation of
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, fix a
+square \(Q_r\) and a decomposed monotone path
+\[
+  P_u:s_0\to s_1\to\cdots\to s_n .
+\]
+At most three vertices \(s_p\) of \(P_u\) can have \(Q_{s_p}\) meeting
+\(Q_r\).  More precisely, every such vertex satisfies
+\[
+  |x_{s_p}-x_r|\leq\sqrt2,
+\]
+and the vertices of \(P_u\) satisfying this inequality form a consecutive
+block of length at most \(3\).
+\end{corollary}
+
+\begin{proof}
+If \(Q_{s_p}\) meets \(Q_r\), then the two closed unit squares have
+intersecting circumscribed disks of radius \(\sqrt2/2\).  Hence their centers
+are at distance at most \(\sqrt2\), and in particular
+\[
+  |x_{s_p}-x_r|\leq\sqrt2 .
+\]
+
+Along the decomposed monotone path, every edge is a horizontal
+projection-touching contact.  Therefore
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities} gives
+\[
+  x_{s_{p+1}}-x_{s_p}\geq1
+  \qquad(0\leq p<n).
+\]
+The vertices satisfying \(|x_{s_p}-x_r|\leq\sqrt2\) form a consecutive block
+because the \(x\)-coordinates along the path are strictly increasing.  If this
+block contained four vertices, its first and last vertices would have
+horizontal separation at least \(3\).  But they both lie in the interval
+\([x_r-\sqrt2,x_r+\sqrt2]\), whose length is \(2\sqrt2<3\).  This
+contradiction proves the claimed bound.
+\end{proof}
