@@ -56,12 +56,71 @@ projection-chain squeeze, the component `D` should be translated as a rigid
 body using the same inward rule as in
 `cor:isolated-spanning-path-squeeze-promotes`: left-side components move
 right, right-side components move left, and interior components initially stay
-put.  If this cannot be done while preserving disjointness, the first failure
-is a new contact involving `D`.
+put.  The immediate subtlety is that an external blocker is already tangent to
+the corridor at time zero.  Thus the first task is not to look for a first new
+contact; it is to decide whether the existing corridor--external contacts can
+be opened to first order by the corridor squeeze plus allowed component
+translations.
+
+## Zero-Time Blocker Test
+
+Fix the local corridor squeeze as a path of moving corridor squares
+`Q_{r_i}(t)`, with center velocities `V_{r_i}` and angular velocities
+`omega_{r_i}` at `t=0`.  For each off-corridor contact component `D`, allow a
+horizontal translation velocity
+
+```text
+u_D e_x.
+```
+
+The exposed-side status imposes only sign restrictions:
+
+```text
+D meets left only:   u_D >= 0,
+D meets right only:  u_D <= 0,
+D interior:          u_D free.
+```
+
+For every active external blocker contact between an internal corridor square
+`Q_{r_q}` and a square `Q_s` in `D`, choose a smooth side-axis margin in a
+compatible support-sign chart.  Its right derivative has the form
+
+```text
+M'_{q,s}(0+) = A_{q,s} + u_D (e_x . n_{q,s}),
+```
+
+where `A_{q,s}` is determined by the chosen corridor squeeze, the selected
+axis transport, and the fixed geometry of `Q_s`; the blocker component is only
+translated, so its own angular terms vanish.  The zero-time blocker test is
+the finite linear feasibility problem
+
+```text
+M'_{q,s}(0+) > 0     for every current corridor--external blocker,
+u_D >= 0            for left-only components,
+u_D <= 0            for right-only components.
+```
+
+If this system is feasible, the current external blocker contacts open for
+small positive time.  Then the ordinary compactness argument applies: all
+previously separated pairs remain separated until a first new contact time.
+
+If this system is infeasible, Farkas gives a nonnegative dual certificate
+supported only on current external blocker contacts and the one-sided
+translation inequalities.  This is the external-blocker analogue of the
+rotating-squeeze dual certificates: it is a stress-like obstruction coupling
+the corridor squeeze to one-sided contact components.  This dual object is
+probably the right thing to analyze before any local contact classification.
+
+Useful target:
+
+> In the branch-free corridor residual, infeasibility of the zero-time blocker
+> test either forces an off-path spanning contact component or produces a
+> smaller horizontal-load obstruction carried by the external contact
+> components.
 
 ## First-Blocker Formulation
 
-The clean target is:
+After the zero-time blocker test succeeds, the clean target is:
 
 > Start the monotone projection-chain squeeze of the branch-free corridor and
 > translate every off-corridor contact component inward according to its
@@ -72,7 +131,7 @@ The clean target is:
 > joins the corridor to an off-corridor component, or creates an off-path
 > component spanning both exposed sides.
 
-The point is that each outcome is recursive:
+The point is that each positive-time outcome is recursive:
 
 - joining two off-corridor components reduces the number of off-corridor
   contact components available for a minimal counterexample;
@@ -81,16 +140,18 @@ The point is that each outcome is recursive:
 - creating an off-path spanning component sends the argument to the
   off-path-spanning branch.
 
-This suggests choosing a counterexample minimal in the tuple
+The zero-time obstruction and positive-time recursion suggest choosing a
+counterexample minimal in the tuple
 
 ```text
 (number of off-corridor contact components,
+ rank/size of the zero-time blocker dual certificate,
  number of external internal blocker contacts,
  total vertices outside the selected all-horizontal component).
 ```
 
 The exact tuple may need adjustment, but it should measure contact components,
-not contact graphs.
+linear blocker certificates, and residual contacts, not contact graphs.
 
 ## Off-Path Spanning Component
 
@@ -124,16 +185,21 @@ Useful questions:
 
 ## Immediate Proof Target
 
-The next statement worth trying in TeX is a first-blocker lemma, not a
-classification theorem:
+The next statement worth trying in TeX is a zero-time blocker lemma, followed
+by a first-blocker lemma.  The zero-time statement should be:
 
 > Under the branch-free corridor hypotheses, if an external internal blocker
-> is the only residual obstruction and no off-path component spans, then the
-> corridor squeeze plus inward component translations has a first new contact.
-> That first contact either reduces the number of off-corridor components in a
-> minimal counterexample or creates one of the already named residual
-> alternatives.
+> is the only residual obstruction and no off-path component spans, then
+> either the zero-time blocker test is feasible, or its Farkas dual is a
+> smaller stress-like obstruction supported on external contact components.
+
+Once the zero-time test is feasible, the positive-time statement should be:
+
+> The corridor squeeze plus allowed component translations has a first new
+> contact.  That first contact either reduces the number of off-corridor
+> components in a minimal counterexample or creates one of the already named
+> residual alternatives.
 
 This would not finish the horizontal branch, but it would move the external
-blocker case into a minimal-recursion framework and keep it separate from the
-finite same-component local model.
+blocker case into a linear-dual/minimal-recursion framework and keep it
+separate from the finite same-component local model.

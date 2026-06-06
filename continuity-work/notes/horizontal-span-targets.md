@@ -157,7 +157,10 @@ The ported finite model, including the `0`, `1`, and `2` blocker-edge
 branches, is isolated in `cross-path-local-models.md`.
 The complementary external-blocker and off-path-spanning branches are isolated
 in `external-blockers.md`; these should be attacked by first-contact and
-minimality arguments rather than by a local contact atlas.
+minimality arguments rather than by a local contact atlas.  The first step
+there is now a zero-time blocker test: existing external contacts must be
+opened by the corridor squeeze plus one-sided component translations, or a
+Farkas dual gives a smaller external-blocker stress certificate.
 
 Target theorem shape:
 
