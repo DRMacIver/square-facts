@@ -1810,6 +1810,67 @@ integer, this is equivalent to the product inequality above.  The case
 Corollary~\ref{cor:left-limit-grid-capacity-needed-for-jump}.
 \end{proof}
 
+\begin{corollary}[Left-limit lattice excess needed for a jump]
+\label{cor:left-limit-lattice-excess-needed-for-jump}
+Let \(k\geq1\), and suppose that \(\mathcal T_k\) has a left jump at
+\(a>0\).  Put
+\[
+  b=\mathcal T_k(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Then, for every nonzero integer vector \(w=(p,q)\), with
+\[
+  D=p^2+q^2,
+\]
+one has
+\[
+  (a+1)(b+1)
+  \geq
+  1+
+  \left\lceil
+  \frac{
+    \left\lceil a\sqrt D\right\rceil
+    \left\lceil c\sqrt D\right\rceil
+  }{D}
+  \right\rceil .
+\]
+In particular,
+\[
+  (a+1)(b+1)\geq 1+\lceil a\rceil\,\lceil c\rceil,
+\]
+and hence
+\[
+  c<\frac{(a+1)(b+1)}{\lceil a\rceil}.
+\]
+\end{corollary}
+
+\begin{proof}
+The center-bound theorem applied to the threshold-realizing packing in
+\(R_{a,b}\) gives
+\[
+  k\leq(a+1)(b+1).
+\]
+On the other hand, Corollary~\ref{cor:left-limit-rotated-lattice-capacity-needed-for-jump}
+gives
+\[
+  \left\lceil
+  \frac{
+    \left\lceil a\sqrt D\right\rceil
+    \left\lceil c\sqrt D\right\rceil
+  }{D}
+  \right\rceil
+  <k .
+\]
+Since the left-hand side is an integer, it is at most \(k-1\), giving the
+displayed excess inequality.  The case \(D=1\) gives
+\[
+  (a+1)(b+1)\geq 1+\lceil a\rceil\,\lceil c\rceil .
+\]
+Because \(\lceil c\rceil\geq c\), the right-hand side is strictly larger than
+\(\lceil a\rceil c\), which gives the final bound on \(c\).
+\end{proof}
+
 \begin{corollary}[Exact sampled-lattice capacity needed for a jump]
 \label{cor:left-limit-exact-sampled-lattice-capacity-needed-for-jump}
 Let \(k\geq1\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
@@ -5242,6 +5303,12 @@ for every \(D=p^2+q^2\) with \((p,q)\ne(0,0)\).  The case \(D=1\) is the
 integer-grid condition
 \[
   k>\lceil a\rceil\,\lceil c\rceil .
+\]
+Combining this lower-left obstruction with the center-bound theorem at the
+actual threshold point gives the sharper shelf-size requirement
+\[
+  (a+1)(b+1)\geq1+\lceil a\rceil\,\lceil c\rceil,
+  \qquad b=\mathcal T_k(a).
 \]
 For thin fixed sides, Proposition~\ref{prop:center-distance-strip-threshold-lower-bound}
 adds the elementary but useful necessary condition

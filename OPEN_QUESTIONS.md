@@ -315,9 +315,13 @@ exceed that floored-grid capacity by at least one.  Equivalently, writing
 `0 <= alpha,beta < 1`, a jump must satisfy
 `alpha(r + 1) + beta(q + 1) + alpha beta >= 1`.  In particular, a threshold
 packing in which all squares are axis-parallel is ruled out, because it can be
-replaced by a finite integer-grid pattern and then tilted from the left.  The
-diagnostic script `scripts/threshold_squeeze_lp.py` implements the finite LP
-check for the linear rotating test on saved witness files; with
+replaced by a finite integer-grid pattern and then tilted from the left.  There
+is now also a left-limit version: if `b = T_k(a)` and
+`c = lim_{x -> a-} T_k(x) > b`, then any jump must satisfy
+`(a + 1)(b + 1) >= 1 + ceil(a) ceil(c)`, and more generally the same
+one-unit excess over each rotated-lattice lower-left capacity.  The diagnostic
+script `scripts/threshold_squeeze_lp.py` implements the finite LP check for
+the linear rotating test on saved witness files; with
 `--show-potential-cycle` it also reports the horizontal-lock potential-cycle
 filter.  The companion `--show-potential-cycle-details` flag prints one fixed
 transported-axis choice and positive directed cycle when that obstruction is
