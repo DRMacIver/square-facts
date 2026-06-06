@@ -312,6 +312,9 @@ What is known:
   small-edge subcase: if there is no large support-constrained gate and no
   two distinct small transition-adjacent edges, then the singleton small edge
   is adjacent to the only two side transitions of the cycle;
+- `cor:singleton-small-branch-pins-ratio-inversion` combines this side-word
+  normal form with the side-to-side ratio inversion: the unique side-class
+  edge is forced to be one of the two ratio-inversion witnesses;
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -369,6 +372,7 @@ Primary labels:
 - `cor:repeated-small-gates-two-edges-or-one-edge-excursion`
 - `cor:one-edge-excursions-isolated-side-runs`
 - `cor:singleton-small-branch-two-side-transitions`
+- `cor:singleton-small-branch-pins-ratio-inversion`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -470,6 +474,11 @@ a small isolated one-edge run in the cyclic word of horizontal side classes.
 Moreover, `cor:singleton-small-branch-two-side-transitions` shows that in the
 true singleton-small branch this one edge accounts for the only two side
 transitions in the cycle.
+The ratio inversion is then pinned by
+`cor:singleton-small-branch-pins-ratio-inversion`: if the singleton edge lies
+on the \(|t|\)-winning side, it is the high-ratio witness despite
+\(|t_p|/\ell_p\leq1/\sqrt2\); if it lies on the \(\ell\)-winning side, some
+edge in the long complementary side run has a strictly larger ratio.
 Both subbranches must use contact realization, placement, or component
 coupling rather than more scalar closure.
 

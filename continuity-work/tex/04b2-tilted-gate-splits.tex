@@ -124,6 +124,60 @@ along the complementary cyclic run from \(p+1\) to \(p-1\).  Hence every
 index \(q\ne p\) has \(s_q=-s_p\).
 \end{proof}
 
+\begin{corollary}[Singleton-small branches pin one side of the ratio inversion]
+\label{cor:singleton-small-branch-pins-ratio-inversion}
+In the situation and notation of
+Corollary~\ref{cor:singleton-small-branch-two-side-transitions}, let
+\[
+  I_+=\{q:\varepsilon(m_q)_x>0\},
+  \qquad
+  I_-=\{q:\varepsilon(m_q)_x<0\}.
+\]
+Then exactly one of \(I_+\) and \(I_-\) is the singleton set \(\{p\}\).
+Moreover,
+\[
+  \frac{|t_p|}{\ell_p}\leq\frac1{\sqrt2}.
+\]
+If \(p\in I_-\), then there is an index \(q\in I_+\) such that
+\[
+  \frac{|t_q|}{\ell_q}
+  <
+  \frac{|t_p|}{\ell_p}
+  \leq
+  \frac1{\sqrt2}.
+\]
+If \(p\in I_+\), then there is an index \(q\in I_-\) such that
+\[
+  \frac{|t_q|}{\ell_q}
+  >
+  \frac{|t_p|}{\ell_p}.
+\]
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:singleton-small-branch-two-side-transitions}, all indices
+except \(p\) have the same sign of \(\varepsilon(m_q)_x\), and \(p\) has the
+opposite sign.  Hence exactly one of \(I_+\) and \(I_-\) is \(\{p\}\).  Also
+\(\ell_p\geq1\) and \(|t_p|\leq1/\sqrt2\), so
+\[
+  \frac{|t_p|}{\ell_p}\leq\frac1{\sqrt2}.
+\]
+
+The clean tilted-cycle ratio inversion gives indices \(q_+\in I_+\) and
+\(q_-\in I_-\) with
+\[
+  \frac{|t_{q_-}|}{\ell_{q_-}}
+  >
+  \frac{|t_{q_+}|}{\ell_{q_+}}
+\]
+by
+Corollary~\ref{cor:clean-tilted-cycles-torque-gated-ratio-inversion}.  If
+\(p\in I_-\), then \(I_-=\{p\}\), so \(q_-=p\), and \(q=q_+\) has the first
+displayed strict inequality.  If \(p\in I_+\), then \(I_+=\{p\}\), so
+\(q_+=p\), and \(q=q_-\) has the second displayed strict inequality.
+\end{proof}
+
 \begin{corollary}[One-edge excursions are isolated side runs]
 \label{cor:one-edge-excursions-isolated-side-runs}
 In the third alternative of

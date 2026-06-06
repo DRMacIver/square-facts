@@ -131,6 +131,8 @@ Tilted-cycle branch:
   singleton-small branch: if no large support-constrained gate and no two
   distinct small transition-adjacent edges occur, then that singleton small
   edge is adjacent to the only two side transitions;
+- `cor:singleton-small-branch-pins-ratio-inversion` says that this singleton
+  edge is also forced to be one of the ratio-inversion witnesses;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
@@ -210,7 +212,9 @@ Horizontal-span branch:
    support-constrained large gate, or repeated small gates.  The repeated
    small branch now further splits into two distinct small edges or a one-edge
    side excursion, and the true singleton-small branch has exactly two side
-   transitions around that isolated one-edge side run.
+   transitions around that isolated one-edge side run.  In that true
+   singleton branch, the side-to-side ratio inversion is pinned to the
+   singleton edge on one side and a complementary-run edge on the other.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

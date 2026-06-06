@@ -160,7 +160,10 @@ one small edge is a one-edge excursion into the opposite horizontal side
 between consecutive side-transition vertices.  Equivalently, that one-edge
 excursion is an isolated one-edge run in the cyclic side-class word.  If this
 is the true singleton-small branch rather than merely one local witness, then
-those two adjacent vertices are the only side transitions of the cycle.
+those two adjacent vertices are the only side transitions of the cycle.  The
+ratio inversion is then pinned to the singleton edge: it is either the
+small high-ratio witness on the \(|t|\)-winning side, or the low-ratio witness
+beaten by an edge in the complementary side run.
 
 ### 5. Dual Height-Slack Certificate
 
