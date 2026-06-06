@@ -2478,6 +2478,56 @@ with loops counted twice.  Therefore
 which is the displayed formula.
 \end{proof}
 
+\begin{corollary}[Rank-two pure singular branch cores are theta or figure-eight]
+\label{cor:rank-two-pure-singular-branch-core}
+In the branch-skeleton alternative of
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}, suppose the
+branch skeleton \(C^\ast\) has cycle rank \(2\).  Then its branch excess is
+\[
+  \sum_{v\in V(C^\ast)}\bigl(\deg_{C^\ast}(v)-2\bigr)=2.
+\]
+Consequently exactly one of the following alternatives holds.
+\begin{enumerate}
+\item \(C^\ast\) has two vertices, both of degree \(3\), joined by three
+  parallel skeleton edges.  Expanding the skeleton edges in \(C\), the
+  positive separation support contains a theta core: three internally
+  degree-two paths between the same two branch vertices.
+\item \(C^\ast\) has one vertex of degree \(4\), necessarily represented by
+  two loop edges in the quotient.  Expanding the loop edges in \(C\), the
+  positive separation support contains a figure-eight core: two degree-two
+  cycles meeting at one branch vertex.
+\end{enumerate}
+Thus the first genuinely branched pure-singular case is not an arbitrary
+branched graph: it is a two-cycle theta or figure-eight core, with each
+skeleton edge carrying one common singular coefficient and one common
+unoriented selected-axis direction along its expanded path.
+\end{corollary}
+
+\begin{proof}
+The branch-excess identity
+Corollary~\ref{cor:pure-singular-cycle-rank-branch-excess} gives
+\[
+  2
+  =
+  \sum_{v\in V(C^\ast)}\bigl(\deg_{C^\ast}(v)-2\bigr).
+\]
+Every skeleton vertex has degree at least \(3\).  Hence the only possible
+degree multisets are \(\{3,3\}\) and \(\{4\}\).
+
+If the degree multiset is \(\{3,3\}\), then the handshaking identity gives
+\(|E(C^\ast)|=3\).  A connected graph with two vertices and three edges, with
+both vertices of degree \(3\), consists of three parallel edges between the two
+vertices.  Expanding each skeleton edge gives three internally degree-two
+paths in the original component \(C\).
+
+If the degree multiset is \(\{4\}\), then the handshaking identity gives
+\(|E(C^\ast)|=2\).  With one vertex, both edges are loops, each contributing
+two to the degree.  Expanding the two skeleton loops gives two degree-two
+cycles meeting at the single branch vertex.  The final coefficient and
+selected-axis assertion is part of
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}.
+\end{proof}
+
 \begin{corollary}[Pure singular branch skeletons are controlled by cycle rank]
 \label{cor:pure-singular-branch-skeleton-cycle-rank-size}
 In the branch-skeleton alternative of
@@ -4191,6 +4241,9 @@ branch skeletons carry at least two independent cycles.
 Corollary~\ref{cor:pure-singular-cycle-rank-branch-excess} gives the exact
 accounting identity: the cycle rank is one plus half the total branch excess
 \(\sum(\deg-2)\) in the skeleton.
+Corollary~\ref{cor:rank-two-pure-singular-branch-core} identifies the first
+branched case: rank \(2\) means either a theta core or a figure-eight core,
+with degree-two paths already suppressed.
 Corollary~\ref{cor:pure-singular-branch-skeleton-cycle-rank-size} then makes
 cycle rank the remaining size parameter: a branch skeleton of rank \(\rho\)
 has at most \(2\rho-2\) branch vertices and \(3\rho-3\) skeleton edges.
@@ -9557,6 +9610,9 @@ cycles.
 Corollary~\ref{cor:pure-singular-cycle-rank-branch-excess} makes this precise:
 the extra cycle rank is exactly half the total branch excess of the contracted
 skeleton.
+Corollary~\ref{cor:rank-two-pure-singular-branch-core} then isolates the first
+branching target: a rank-two pure singular branch core is only a theta core or
+a figure-eight core.
 Corollary~\ref{cor:pure-singular-branch-skeleton-cycle-rank-size} records the
 corresponding size control: after suppressing transmitters, a rank-\(\rho\)
 branch core has only \(O(\rho)\) vertices and edges.
