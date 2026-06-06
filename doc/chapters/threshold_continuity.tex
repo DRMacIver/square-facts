@@ -1992,14 +1992,42 @@ particular \((n_e)_y=0\).  The two side-specific descriptions are the same
 equation with the sign determined by whether \(r=i(e)\) or \(r=j(e)\).
 \end{proof}
 
+\begin{corollary}[Stressed spans have cycles or horizontal boundary leaves]
+\label{cor:normalized-span-stress-cycle-or-horizontal-leaf}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, there is a
+stress-support component meeting both exposed sides with positive total support
+multiplier on each side.  Every such component satisfies at least one of the
+following alternatives.
+\begin{enumerate}
+\item It contains a cycle.
+\item It has a leaf \(r\) with positive exposed support multiplier, and the
+unique stressed edge incident to \(r\) has horizontal side axis.
+\end{enumerate}
+In particular, if every stressed side axis in such a component has nonzero
+vertical component, then the component contains a cycle.
+\end{corollary}
+
+\begin{proof}
+The existence of a stress-support component meeting both exposed sides follows
+from Corollary~\ref{cor:normalized-span-stress-spanning-component}.  Fix such
+a component \(C\).  If \(C\) contains a cycle, we are in the first alternative.
+Otherwise \(C\) is a finite tree.  Since it meets both exposed sides, it has
+at least two vertices, and hence it has a leaf.  Apply
+Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} to that leaf.  This
+gives the second alternative.  The final assertion is the contrapositive of
+the second alternative.
+\end{proof}
+
 The cut balance is often the most useful form of a normalized span stress.  It
 shows that any set carrying net left exposure must transmit that horizontal
 load through active separating axes crossing the cut.  The positive-stress
 support therefore contains a genuine left-to-right contact component, and any
-leaf of such a stressed component can transmit stress only through a horizontal
-axis.  A future no-stress argument can therefore look for geometric reasons
-why the necessary horizontal flux cannot pass through the available tilted or
-locked contacts.
+acyclic stressed span must have a boundary leaf that transmits stress only
+through a horizontal axis.  Equivalently, a stressed span with no horizontal
+boundary leaf must contain a cycle.  A future no-stress argument can therefore
+look for geometric reasons why the necessary horizontal flux cannot pass
+through the available tilted or locked contacts.
 
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
@@ -6689,9 +6717,11 @@ of horizontal load across every separating cut.  By
 Corollary~\ref{cor:normalized-span-stress-spanning-component}, the positive
 stress support contains a left-to-right contact component, and
 Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} forces leaves of
-that support to carry horizontal contact forces.  This is the cleanest possible
-endpoint for the current approach: contact data would appear only as the
-support of a stress, not as cases to be enumerated.
+that support to carry horizontal contact forces.  Equivalently, by
+Corollary~\ref{cor:normalized-span-stress-cycle-or-horizontal-leaf}, a stressed
+span either contains a cycle or has a horizontal boundary leaf.  This is the
+cleanest possible endpoint for the current approach: contact data would appear
+only as the support of a stress, not as cases to be enumerated.
 
 \item
 \textbf{A geometric stress obstruction.}
