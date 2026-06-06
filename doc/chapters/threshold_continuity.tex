@@ -4068,6 +4068,62 @@ of those positive cycles can be chosen once and remains positive for every
 admissible axis choices proves the claim.
 \end{proof}
 
+\begin{corollary}[Analytic jump-wall branches have fixed local trichotomy]
+\label{cor:analytic-jump-wall-branch-local-trichotomy}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, let
+\(J\subset(b,c)\) be a compact interval with nonempty interior.  After a
+finite refinement of the analytic branches from
+Proposition~\ref{prop:semialgebraic-jump-wall-branches}, each open interval
+\(I\) has constant contact graph, constant horizontal-lock subgraph, constant
+left- and right-exposed label sets, and one of the following obstruction
+types can be chosen and kept fixed on all of \(I\):
+\begin{enumerate}
+\item one labelled contact component meets both exposed sides, consists
+entirely of horizontally locked contacts, and its normalized support-linear
+system is infeasible for every \(t\in I\);
+\item no horizontal-lock component meets both exposed sides, and for every
+fixed admissible choice of one nonhorizontal tight transported side axis on
+each nonlocked contact, one fixed directed cycle in the potential graph has
+positive total weight for every \(t\in I\);
+\item one labelled horizontal-lock component meets both exposed sides, and one
+labelled contact component meeting both exposed sides contains a fixed
+non-horizontally locked contact for every \(t\in I\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Start from the analytic branch refinement used in
+Corollaries~\ref{cor:analytic-jump-wall-branch-obstruction-type}
+and~\ref{cor:analytic-jump-wall-branch-positive-cycle}.  Thus the contact
+graph, horizontal-lock subgraph, exposed label sets, admissible nonhorizontal
+tight transported axes, and signs of all directed potential-cycle weights are
+constant on each open interval after refinement.
+
+For each fixed labelled contact component whose contacts are all horizontally
+locked and which meets both exposed sides, the normalized support-linear
+system is a finite linear system whose coefficients are semialgebraic analytic
+functions of \(t\).  Feasibility of such a parametric linear system is a
+semialgebraic predicate in \(t\), by projection of the variables
+\(\eta_i,\xi_i\).  Refining the interval once more by the finitely many
+boundary points of these semialgebraic predicates makes, for every such
+component, support-linear feasibility or infeasibility constant on each open
+interval.
+
+Now apply the pointwise trichotomy
+Corollary~\ref{cor:jump-wall-local-obstruction-trichotomy} at each parameter
+value.  Since all labelled finite alternatives listed above have been made
+constant on the refined interval, if the first alternative occurs anywhere,
+the same labelled pure locked component is support-linear infeasible
+throughout \(I\).  If the first alternative never occurs and no
+horizontal-lock component spans, the fixed-positive-cycle conclusion is
+exactly
+Corollary~\ref{cor:analytic-jump-wall-branch-positive-cycle}.  Finally, if a
+horizontal-lock component spans and the first alternative does not occur, the
+pointwise trichotomy forces a left-to-right mixed contact component; the
+constant contact and horizontal-lock data allow one fixed non-horizontally
+locked contact in such a component to be chosen throughout \(I\).
+\end{proof}
+
 \begin{proposition}[Fixed-orientation affine squeezing]
 \label{prop:fixed-orientation-affine-squeezing}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -5279,7 +5335,10 @@ horizontal-lock potential criterion gives the sharper trichotomy in
 Corollary~\ref{cor:jump-wall-local-obstruction-trichotomy}: finite stress on a
 pure locked spanning component, persistent positive potential cycles when
 there is no horizontal-lock span, or coexistence of a horizontal-lock span with
-a left-to-right mixed contact component.  Finally,
+a left-to-right mixed contact component.  The branch version,
+Corollary~\ref{cor:analytic-jump-wall-branch-local-trichotomy}, makes these
+alternatives fixed after finite semialgebraic refinement of an analytic
+jump-wall branch.  Finally,
 Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes} promotes the
 coefficient squeeze from the isolated chain to the whole packing when the path
 supplies a left-exposed and a right-exposed square, has no closed contact with
