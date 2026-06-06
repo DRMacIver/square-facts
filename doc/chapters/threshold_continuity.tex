@@ -1973,6 +1973,47 @@ the vector identity.  Taking \(x\)-components gives the displayed scalar
 identity.
 \end{proof}
 
+\begin{corollary}[Stress bridges are horizontal cut fluxes]
+\label{cor:span-stress-bridges-horizontal}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(e\) be a
+bridge of the graph whose edges are the active contact margins with
+\(\mu_e>0\).  Remove \(e\), and let \(U\) be the vertex set of one of the two
+resulting components.  Then
+\[
+  \left(\sum_{r\in U\cap L}\alpha_r-\sum_{r\in U\cap R}\beta_r\right)e_x
+  =
+  \pm\mu_e n_e .
+\]
+Consequently \(n_e\) is horizontal, both sides of the bridge have nonzero
+left-minus-right support imbalance, and
+\[
+  \mu_e=
+  \left|
+    \sum_{r\in U\cap L}\alpha_r-\sum_{r\in U\cap R}\beta_r
+  \right| .
+\]
+In particular, every stressed edge whose selected side axis is tilted lies on
+a cycle of the same \(\mu>0\) support graph.
+\end{corollary}
+
+\begin{proof}
+Since \(e\) is a bridge of the \(\mu>0\) support graph, it is the only
+positive-stress edge crossing the cut from \(U\) to its complement.  Apply
+Corollary~\ref{cor:normalized-span-stress-cut-balance} to this \(U\).  All
+internal positive-stress edges cancel, and all other crossing edges have zero
+stress multiplier.  Depending on whether \(e\) is oriented from \(U\) to its
+complement or in the opposite direction, the right hand side is
+\(\mu_e n_e\) or \(-\mu_e n_e\).
+
+The left hand side is horizontal.  Since \(\mu_e>0\), the selected axis
+\(n_e\) must therefore be horizontal.  The displayed equality also shows that
+the left-minus-right support imbalance of \(U\) is nonzero, and comparing
+lengths gives the formula for \(\mu_e\).  If a tilted stressed edge were not
+on a cycle, it would be a bridge of the \(\mu>0\) support graph, which we have
+just shown is impossible.
+\end{proof}
+
 \begin{corollary}[Span stresses have stressed spanning components]
 \label{cor:normalized-span-stress-spanning-component}
 In the situation of
@@ -2548,10 +2589,14 @@ shows that any set carrying net left exposure must transmit that horizontal
 load through active separating axes crossing the cut.  The positive-stress
 support therefore contains a genuine left-to-right contact component, and any
 acyclic stressed component has only horizontal stressed edges and exposed
-leaves.  Equivalently, a stressed span with a tilted stressed edge or a hidden
-leaf must contain a cycle.  A future no-stress argument can therefore look for
+leaves.  More locally,
+Corollary~\ref{cor:span-stress-bridges-horizontal} says that every bridge of
+the positive stress support is already a horizontal cut flux; tilted stressed
+edges cannot be dangling constraints and must lie on stress cycles.
+Equivalently, a stressed span with a tilted stressed edge or a hidden leaf must
+contain a cyclic core.  A future no-stress argument can therefore look for
 geometric reasons why the necessary horizontal flux cannot pass through the
-available tilted or locked contacts.
+available tilted cycles or locked contacts.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -7269,10 +7314,13 @@ of horizontal load across every separating cut.  By
 Corollary~\ref{cor:normalized-span-stress-spanning-component}, the positive
 stress support contains a left-to-right contact component, and
 Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} forces leaves of
-that support to carry horizontal contact forces.  Equivalently, by
+that support to carry horizontal contact forces.  More sharply,
+Corollary~\ref{cor:span-stress-bridges-horizontal} says that every stressed
+bridge is horizontal cut flux, so every tilted stressed edge belongs to a
+stress cycle.  Equivalently, by
 Corollary~\ref{cor:normalized-span-stress-cycle-or-horizontal-leaf}, a stressed
-span either contains a cycle or is a tree span whose stressed edges are all
-horizontal; in the acyclic case,
+span either contains a cyclic core or is a tree span whose stressed edges are
+all horizontal; in the acyclic case,
 Corollary~\ref{cor:acyclic-span-stress-leaves-exposed-horizontal} also says
 all leaves are exposed.  The angular stationarity condition,
 Proposition~\ref{prop:normalized-span-stress-angular-stationarity}, sharpens
