@@ -3694,6 +3694,17 @@ candidates were horizontally braced but not vertically braced, while \(894\)
 had the same contact component spanning both directions; in the double-contact
 run, the corresponding counts were \(694\) horizontal-only and \(168\)
 spanning both directions.
+The script's \texttt{threshold-profile} summary applies these necessary tests
+in order.  In the pure-tree run above, the \(972\) candidates split into
+\(914\) grid-capacity no-jump cases, \(8\) grid-capacity-excess but
+not-two-direction-braced cases, and \(50\) two-direction-braced cases that are
+vertical-stretch squeezable.  In the double-contact run the corresponding
+profile is \(828,10,24\).  In the larger pure-tree run with seed \(20260608\),
+\(10{,}128\) jump-wall-shaped candidates split into \(9514\) grid-capacity
+no-jump cases, \(68\) not-two-direction-braced cases, \(544\)
+vertical-stretch squeezable cases, and \(2\) further cases removed by the
+potential-cycle squeeze.  Thus none of these random contact-component samples
+survives the combined threshold-corner profile.
 
 The same script also has a targeted \texttt{--horizontal-lock-probes} mode for
 the complementary low-codimension case.  It starts with an exact horizontal

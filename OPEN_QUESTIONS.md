@@ -232,6 +232,16 @@ threshold-corner candidates from horizontal support views: in the pure-tree
 run, 78/972 were `contact-brace-horizontal-only` and 894/972 were
 `contact-brace-same-component-two-direction`; in the double-contact run, the
 corresponding counts were 694/862 and 168/862.
+The threshold-profile cross-filter applies the grid-capacity,
+two-direction-bracing, vertical-stretch, potential-cycle, and rotating tests
+in order.  In the pure-tree run the profile was 914 grid-capacity no-jump
+cases, 8 not-two-direction-braced cases, and 50 vertical-stretch squeezable
+cases; in the double-contact run it was 828, 10, and 24 respectively.  In the
+larger pure-tree run with `--trials 10000 --k-min 5 --k-max 12 --seed
+20260608`, the profile was 9514 grid-capacity no-jump cases, 68
+not-two-direction-braced cases, 544 vertical-stretch squeezable cases, and 2
+potential-cycle squeezable cases.  No sampled random contact-component support
+view survived the combined profile.
 The same script now has a targeted `--horizontal-lock-probes` mode for exact
 horizontal-lock spans.  Broader runs should usually use the
 `--candidate-limit` option, because the probe generator deliberately creates

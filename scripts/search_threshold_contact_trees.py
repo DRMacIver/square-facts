@@ -533,6 +533,29 @@ def contact_component_brace(
     )
 
 
+def threshold_corner_profile(
+    grid_status: str,
+    contact_brace: ContactBrace,
+    potential: PotentialCycleResult,
+    vertical: str,
+    rotating: str,
+) -> str:
+    if grid_status == "grid-capacity-no-jump":
+        return "grid-capacity-no-jump"
+    if (
+        contact_brace.horizontal_components == 0
+        or contact_brace.vertical_components == 0
+    ):
+        return f"not-two-direction-braced-{contact_brace.status}"
+    if vertical == "vertical-stretch-squeezable":
+        return "vertical-stretch-squeezable"
+    if potential.status == "squeezable":
+        return "potential-cycle-squeezable"
+    if rotating != "lp-obstruction":
+        return rotating
+    return "survives-current-filters"
+
+
 def horizontal_lock_topology(
     packing: Packing,
     contact_tolerance: float,
@@ -912,6 +935,7 @@ def main() -> None:
     lock_topology_summary: Counter[str] = Counter()
     lock_path_summary: Counter[str] = Counter()
     contact_brace_summary: Counter[str] = Counter()
+    threshold_profile_summary: Counter[str] = Counter()
     grid_capacity_summary: Counter[str] = Counter()
     examples: dict[str, tuple[int, Candidate]] = {}
     potential_examples: dict[str, tuple[int, Candidate, PotentialCycleResult]] = {}
@@ -920,6 +944,7 @@ def main() -> None:
     lock_topology_examples: dict[str, tuple[int, Candidate, LockTopology]] = {}
     lock_path_examples: dict[str, tuple[int, Candidate, LockPathCoefficient]] = {}
     contact_brace_examples: dict[str, tuple[int, Candidate, ContactBrace]] = {}
+    threshold_profile_examples: dict[str, tuple[int, Candidate]] = {}
     grid_capacity_examples: dict[str, tuple[int, Candidate]] = {}
     obstruction_count = 0
     valid_count = 0
@@ -1057,6 +1082,17 @@ def main() -> None:
                 )
                 summary[result.status] += 1
                 examples.setdefault(result.status, (square_count, candidate))
+                threshold_profile = threshold_corner_profile(
+                    grid_status,
+                    contact_brace,
+                    potential,
+                    vertical.status,
+                    result.status,
+                )
+                threshold_profile_summary[threshold_profile] += 1
+                threshold_profile_examples.setdefault(
+                    threshold_profile, (square_count, candidate)
+                )
                 if result.status != "lp-obstruction" or args.max_obstructions == 0:
                     if reached_candidate_limit():
                         break
@@ -1113,6 +1149,8 @@ def main() -> None:
         print(f"  lock-path-{status}: {count}")
     for status, count in sorted(contact_brace_summary.items()):
         print(f"  contact-brace-{status}: {count}")
+    for status, count in sorted(threshold_profile_summary.items()):
+        print(f"  threshold-profile-{status}: {count}")
     for status, count in sorted(grid_capacity_summary.items()):
         print(f"  scalar-{status}: {count}")
     for status, (square_count, candidate) in sorted(examples.items()):
@@ -1228,6 +1266,19 @@ def main() -> None:
             f"horizontal_components={contact_brace.horizontal_components} "
             f"vertical_components={contact_brace.vertical_components} "
             f"two_direction_components={contact_brace.two_direction_components}"
+        )
+    for status, (square_count, candidate) in sorted(threshold_profile_examples.items()):
+        print(
+            f"  example threshold-profile-{status}: "
+            f"k={square_count} "
+            f"width={candidate.packing.width:.6g} "
+            f"height={candidate.packing.height:.6g} "
+            f"left={candidate.packing.exposed_left} "
+            f"right={candidate.packing.exposed_right} "
+            f"bottom={candidate.packing.exposed_bottom} "
+            f"top={candidate.packing.exposed_top} "
+            f"contacts={candidate.contacts} "
+            f"axis_choices={candidate.axis_choices}"
         )
     for status, (square_count, candidate) in sorted(grid_capacity_examples.items()):
         capacity = (math.floor(candidate.packing.width) + 1) * (
