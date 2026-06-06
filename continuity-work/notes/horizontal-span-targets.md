@@ -38,6 +38,7 @@ Primary labels:
 - `cor:branch-free-flow-corridors-path-unique`
 - `cor:branch-free-inactive-corridors-need-passive-or-endpoint-blockers`
 - `cor:endpoint-clean-branch-free-corridors-have-unstressed-internal-blockers`
+- `cor:same-component-passive-blockers-ride-edge-disjoint-paths`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -102,6 +103,9 @@ unstressed internal blocker, or an off-path spanning component.
 If the endpoints are clean and there is no off-path spanning component, then
 `cor:endpoint-clean-branch-free-corridors-have-unstressed-internal-blockers`
 leaves exactly one obstruction: an unstressed internal contact.
+If that blocker lies in the same all-horizontal stress component, then
+`cor:same-component-passive-blockers-ride-edge-disjoint-paths` puts it on
+another monotone flow path that shares no stressed edge with the corridor.
 
 Target theorem shape:
 
@@ -127,7 +131,9 @@ Useful local data to extract:
   spanning component;
 - for an endpoint-clean branch-free corridor with no off-path spanning
   component, the first unstressed internal contact under the projection-chain
-  squeeze.
+  squeeze;
+- whether that unstressed blocker is outside the all-horizontal component, or
+  lies on an edge-disjoint monotone flow path in the same component.
 
 The genuinely passive residue is now sharper: the attached square is outside
 the all-horizontal component, or the touching contact is unstressed and not
@@ -213,7 +219,9 @@ coefficient-extreme zigzag problem already being narrowed.
    already unique and should be treated as isolated-chain candidates whose
    only residual blockers are endpoint contacts, unstressed internal contacts,
    or off-path spanning components.  Once endpoints and off-path spanning are
-   excluded, the target becomes a pure unstressed-first-blocker problem.
+   excluded, the target becomes a pure unstressed-first-blocker problem,
+   split into outside-component blockers and passive contacts with
+   edge-disjoint flow paths.
 
 3. **Minimal Off-Path Spanning Lemma.**  In a minimal all-horizontal
    obstruction, an off-path spanning component blocking a decomposed path must

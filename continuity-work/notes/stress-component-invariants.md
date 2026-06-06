@@ -236,6 +236,9 @@ Horizontal-span branch:
 - `cor:endpoint-clean-branch-free-corridors-have-unstressed-internal-blockers`
   isolates the endpoint-clean/no-spanning residue as a pure unstressed
   internal blocker.
+- `cor:same-component-passive-blockers-ride-edge-disjoint-paths` says a
+  same-component passive internal blocker rides on another monotone flow path
+  that shares no stressed edge with the branch-free corridor.
 
 ## Next Targets
 
@@ -276,7 +279,8 @@ Horizontal-span branch:
    minimizer, a branch-free corridor's remaining blockers are endpoint
    contacts, unstressed internal contacts, or off-path spanning components;
    after excluding endpoint and spanning alternatives, only an unstressed
-   internal contact remains.
+   internal contact remains.  Same-component passive blockers are carried by
+   edge-disjoint monotone flow paths.
 3. Compare the explicit forbidden span bands against the exact strip and
    lattice ranges already known in the continuity notes.
 4. Revisit single-source tree spans with the stronger permission to discard

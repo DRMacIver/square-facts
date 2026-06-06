@@ -599,6 +599,30 @@ Corollary~\ref{cor:branch-free-inactive-corridors-need-passive-or-endpoint-block
 after the endpoint-attachment and off-path-spanning alternatives are excluded.
 \end{proof}
 
+\begin{corollary}[Same-component passive blockers ride edge-disjoint paths]
+\label{cor:same-component-passive-blockers-ride-edge-disjoint-paths}
+In the situation of
+Corollary~\ref{cor:endpoint-clean-branch-free-corridors-have-unstressed-internal-blockers},
+let \(Q_s\) be an off-path square meeting an internal path square
+\(Q_{r_q}\), \(0<q<m\), with the touching pair not a stressed edge of \(C\).
+If \(s\) is a vertex of the same all-horizontal stress component \(C\), then
+some decomposed monotone path \(P_u\) contains \(s\), and \(P_u\) shares no
+stressed edge with \(P_t\).
+\end{corollary}
+
+\begin{proof}
+Since \(s\) is a vertex of the stress-support component \(C\), it is incident
+to at least one stressed edge.  By the edge-covering identity in
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, some
+decomposed path \(P_u\) contains that edge, and hence contains \(s\).
+
+If \(P_u\) shared a stressed edge with \(P_t\), then
+Corollary~\ref{cor:branch-free-flow-corridors-path-unique} would imply that
+\(P_u\) has the same directed edge set as \(P_t\).  But \(s\) is not a vertex
+of \(P_t\), a contradiction.  Hence \(P_u\) and \(P_t\) are edge-disjoint in
+the positive-flow support.
+\end{proof}
+
 \begin{corollary}[Acyclic stress paths are signed projection-touching chains]
 \label{cor:acyclic-stress-paths-signed-projection-touching}
 In the situation of

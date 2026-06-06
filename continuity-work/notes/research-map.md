@@ -84,7 +84,9 @@ load-free degree-two corridor, the sharing path is forced to be the same
 corridor.  For an inactive branch-free corridor, the remaining blocker is
 therefore an endpoint contact, an unstressed internal contact, or an off-path
 spanning component.  If the endpoints are clean and no off-path component
-spans, this becomes a pure unstressed internal blocker problem.
+spans, this becomes a pure unstressed internal blocker problem.  A
+same-component blocker is still structured: it lies on another monotone flow
+path that is edge-disjoint from the branch-free corridor.
 
 The likely next theorem should attack the remaining contact-interaction cases:
 passive attachments touching the path, path-path couplings, or separate
