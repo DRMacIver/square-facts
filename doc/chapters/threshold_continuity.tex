@@ -3429,6 +3429,67 @@ each skeleton edge expands to a path of horizontal selected-axis stressed
 contacts in the original tree \(C\).
 \end{proof}
 
+\begin{corollary}[Horizontal tree skeleton flows decompose into load paths]
+\label{cor:horizontal-tree-skeleton-flow-path-decomposition}
+In the positive-flow orientation of
+Corollary~\ref{cor:horizontal-tree-skeleton-positive-flow-orientation}, put
+\[
+  \Lambda_v=\sum_{r\in R_v}\lambda_r
+\]
+at each skeleton vertex \(v\).  There is a finite collection \(\mathcal P\)
+of directed paths in \(C^\ast\), with positive weights \(c_P>0\), such that
+each path \(P\in\mathcal P\) starts at a vertex \(s(P)\) with
+\(\Lambda_{s(P)}>0\), ends at a vertex \(t(P)\) with
+\(\Lambda_{t(P)}<0\), and
+\[
+  F_E=\sum_{\substack{P\in\mathcal P\\ E\in P}} c_P
+\]
+for every skeleton edge \(E\).  Thus the entire horizontal tree stress is a
+positive superposition of directed load paths from net left-loaded skeleton
+vertices to net right-loaded skeleton vertices.
+\end{corollary}
+
+\begin{proof}
+We prove the standard finite flow decomposition in the present notation.
+Keep a residual positive flow \(f_E\) on a subgraph of the positively oriented
+skeleton, initially \(f_E=F_E\), and let the residual divergence at \(v\) be
+\[
+  \Delta_v=\sum_{E:v\to w} f_E-\sum_{E:u\to v}f_E .
+\]
+Initially \(\Delta_v=\Lambda_v\) by
+Corollary~\ref{cor:horizontal-tree-skeletons-kirchhoff-balance}.
+
+If some residual edge remains, then some vertex has positive residual
+divergence: otherwise the total residual divergence would force every vertex
+to have zero residual divergence, which is impossible in a nonempty directed
+forest.  Choose such a vertex and follow outgoing residual edges until no
+outgoing residual edge remains.  The skeleton is a tree, so the directed walk
+cannot repeat a vertex and is a directed path.  Its terminal vertex has
+negative residual divergence, because it has incoming positive residual flow
+and no outgoing residual flow.
+
+Subtract from every edge of this path the positive amount
+\[
+  c=\min\left(
+    \{\Delta_{v_0},-\Delta_{v_m}\}
+    \cup
+    \{f_E:E\text{ lies on the path}\}
+  \right),
+\]
+where \(v_0\) and \(v_m\) are the initial and terminal vertices of the path.
+Record the path with weight \(c\), delete any edge whose residual flow becomes
+zero, and update the two endpoint divergences.  No residual divergence changes
+sign: the initial divergence is reduced by \(c\), the terminal divergence is
+increased by \(c\), and the internal divergences are unchanged.  Therefore
+each recorded path starts at a vertex with original \(\Lambda>0\) and ends at
+a vertex with original \(\Lambda<0\).
+
+At each step either a residual edge is deleted or the number of nonzero
+residual divergences decreases.  Hence the process terminates.  When it
+terminates no residual edge remains, and summing the recorded path
+contributions gives the displayed identity for every original skeleton edge.
+\end{proof}
+
 \begin{corollary}[Free stressed leaves are angularly critical]
 \label{cor:free-stressed-leaf-angular-critical}
 In the situation of
@@ -4053,6 +4114,9 @@ Corollary~\ref{cor:horizontal-tree-skeleton-edges-on-load-paths} then removes
 the remaining tree-shape freedom at the edge level: every skeleton edge lies
 on a directed path from a positive-load skeleton vertex to a negative-load
 skeleton vertex.
+Corollary~\ref{cor:horizontal-tree-skeleton-flow-path-decomposition} gives the
+corresponding weighted version: the whole skeleton flow is a positive
+superposition of such directed load paths.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.  More generally,
@@ -9370,9 +9434,12 @@ net left-loaded tail side from a net right-loaded head side.  Finally,
 Corollary~\ref{cor:horizontal-tree-skeleton-edges-on-load-paths} extracts the
 usable one-dimensional object from that directed tree: every skeleton edge is
 contained in a directed load path from positive exposed load to negative
-exposed load.  This suggests attacking horizontal tree obstructions by path
-deformation or path compression, rather than by enumerating possible branch
-skeletons.
+exposed load.  The weighted path decomposition in
+Corollary~\ref{cor:horizontal-tree-skeleton-flow-path-decomposition} goes one
+step further: branch skeletons can be treated as positive sums of such
+source-to-sink paths.  This suggests attacking horizontal tree obstructions by
+path deformation or path compression, rather than by enumerating possible
+branch skeletons.
 
 \item
 \textbf{Look for a global unjamming deformation.}
