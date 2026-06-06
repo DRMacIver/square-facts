@@ -239,6 +239,72 @@ sets, all contained in the countable set of real algebraic numbers.  Countable
 sets have Lebesgue measure zero, giving the final assertion.
 \end{proof}
 
+\begin{proposition}[Fixed active types have algebraic height branches]
+\label{prop:fixed-active-type-algebraic-heights}
+Fix \(k\), and fix a refined active type: a labelled contact graph, the
+separating side axis and support-sign data for each active contact, the
+specified strict inequalities for inactive pairwise separations, and the
+specified rectangle sides on which center coordinates are exposed.  Let
+\[
+  E_\tau\subseteq \mathbb R^2
+\]
+be the set of pairs \((A,B)\) for which there is a labelled packing in
+\(R_{A,B}\) realizing this active type.  The lower boundary of the closure
+\(\overline{E_\tau}\) has a finite partition into points and open
+real-analytic arcs, and each open arc lies on a rational algebraic curve
+\[
+  P(A,B)=0,\qquad P\in\mathbb Q[A,B]\setminus\{0\}.
+\]
+Consequently, if \(a\) is algebraic and \(b\) is an isolated locally minimal
+height for this active type at width \(a\), then \(b\) is algebraic.  For
+arbitrary \(a\), such a \(b\) is algebraic over \(\mathbb Q(a)\).
+\end{proposition}
+
+\begin{proof}
+Use the labelled center and orientation variables
+\[
+  x_i,y_i,c_i,s_i\qquad(1\leq i\leq k)
+\]
+with \(c_i^2+s_i^2=1\).  For the fixed active type, every active contact is
+one of the finitely many side-axis separation equalities with all absolute
+value signs already resolved by the prescribed support signs.  Hence it is a
+polynomial equation with rational coefficients.  The specified boundary
+exposures are equations of the forms \(x_i=0\), \(x_i=A\), \(y_i=0\), or
+\(y_i=B\), and containment and inactive separation conditions are polynomial
+inequalities after the same finite sign refinement.  Thus the realization set
+in the variables
+\[
+  A,B,x_i,y_i,c_i,s_i
+\]
+is semialgebraic over \(\mathbb Q\).
+
+Projecting to the \((A,B)\)-plane shows that \(E_\tau\) is semialgebraic.
+The closure \(\overline{E_\tau}\) is semialgebraic, and the graph of its lower
+boundary is semialgebraic because
+\[
+  B=\min\{Y:(A,Y)\in \overline{E_\tau}\}
+\]
+can be expressed by the first-order condition
+\[
+  (A,B)\in \overline{E_\tau}\quad\text{and}\quad
+  \forall Y<B,\ (A,Y)\notin \overline{E_\tau}.
+\]
+Cylindrical algebraic decomposition of this graph gives a finite partition
+into points and one-dimensional cells.  After refining the one-dimensional
+cells, each is a real-analytic graph contained in a section of one of the
+projection polynomials of the decomposition, so it lies on a nonzero
+polynomial curve \(P(A,B)=0\) with rational coefficients.
+
+If \(A=a\) is fixed and \(b\) is an isolated locally minimal height, then the
+cell decomposition places \((a,b)\) either on one of these algebraic arcs or
+in a zero-dimensional section over \(A=a\).  In the arc case, substituting
+\(A=a\) into the corresponding section polynomial gives a nonzero polynomial
+over \(\mathbb Q(a)\) with root \(b\).  In the zero-dimensional case, the CAD
+section polynomial over \(A=a\) gives the same conclusion.  Hence \(b\) is
+algebraic over \(\mathbb Q(a)\), and is real algebraic when \(a\) is real
+algebraic.
+\end{proof}
+
 \begin{remark}[Contact graphs versus active types]
 \label{rem:contact-graphs-active-types}
 Proposition~\ref{prop:threshold-algebraic-branches} is the rectangle analogue
@@ -254,7 +320,10 @@ equalities are polynomial equations in
 and the remaining noncontact and exposure conditions are polynomial
 inequalities.  Eliminating the internal variables gives algebraic boundary
 branches \(P(A,B)=0\) for that refined active type.  For a fixed algebraic
-width \(A=a\), every isolated optimum on such a branch has algebraic height.
+width \(A=a\), every isolated optimum on such a branch has algebraic height,
+as in Proposition~\ref{prop:fixed-active-type-algebraic-heights}.  If one
+insists on fixing only the bare contact graph, the same conclusion holds only
+after taking the finite union over all compatible active types.
 
 This algebraicity is a reduction, not a continuity proof.  A left jump would
 still be a finite algebraic event: a branch realizes \((a,b)\), while the open
