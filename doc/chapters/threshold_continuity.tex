@@ -3221,7 +3221,14 @@ double-contact run, the corresponding counts were \(756\), \(106\), \(6\), and
 \(100\).  Thus the affine obstruction is still only a first-order local
 signal here; every such candidate in these runs was removed by the stronger
 rotating-squeeze test.  The forest corollary explains why generic
-nonhorizontal contact trees should be easy to squeeze.
+nonhorizontal contact trees should be easy to squeeze.  The horizontal-lock
+topology summary is consistent with this explanation: in both of these runs,
+all candidates had no horizontal-lock contacts.  The floored-grid scalar
+filter ruled out \(914\) of the \(972\) pure-tree candidates and \(828\) of the
+\(862\) double-contact candidates as possible threshold jumps; the remaining
+\(58\) and \(34\) candidates had enough grid-capacity excess to pass this
+basic scalar test, but were still all-active rotating-squeezable and
+potential-cycle squeezable.
 
 The same script also has a targeted \texttt{--horizontal-lock-probes} mode for
 the complementary low-codimension case.  It starts with an exact horizontal
@@ -3260,11 +3267,14 @@ tests can overstate the danger.  With
 \]
 and fixed-axis enumeration disabled, the script collected \(80\) jump-wall
 shaped horizontal-lock candidates, all with a non-rising contact and all too
-large for fixed-axis enumeration under that cap.  A full fixed-axis check of
-the first \(k=8\) candidate gives an LP obstruction, but the stress certificate
-uses only the underlying axis-parallel locked row.  This is still a false
-threshold obstruction: at width \(2\) and height \(3.196\ldots\), the floored
-grid capacity is \(12\), so
+large for fixed-axis enumeration under that cap.  The topology summary
+classified all \(80\) spanning horizontal-lock components as all-axis paths,
+and the scalar summary classified all \(80\) candidates as
+\texttt{grid-capacity-no-jump}.  A full fixed-axis check of the first \(k=8\)
+candidate gives an LP obstruction, but the stress certificate uses only the
+underlying axis-parallel locked row.  This is still a false threshold
+obstruction: at width \(2\) and height \(3.196\ldots\), the floored grid
+capacity is \(12\), so
 Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} would already
 rule out a jump for \(8\) centers at such a threshold point.
 
@@ -3283,9 +3293,12 @@ the script diagnosed \(300\) jump-wall-shaped candidates.  All \(300\) were
 all-active rotating-squeezable, even though all \(300\) were affine
 obstructions and had a non-rising contact for the weaker fixed-orientation
 tests.  The horizontal-lock diagnostic reported a spanning horizontal-lock
-component in all \(300\) cases.  Thus a mixed horizontal-lock span is not, by
+component in all \(300\) cases; the topology summary classified all \(300\)
+as mixed spanning paths, and the scalar summary classified all \(300\) as
+\texttt{grid-capacity-no-jump}.  Thus a mixed horizontal-lock span is not, by
 itself, a plausible jump mechanism; it still has to evade the stronger
-rotating-squeeze deformation.  This is consistent with
+rotating-squeeze deformation and the basic scalar shelf filters.  This is
+consistent with
 Proposition~\ref{prop:mixed-horizontal-lock-triple-squeezes} and
 Proposition~\ref{prop:alternating-horizontal-lock-chain-squeezes}: the
 smallest mixed locked path, and more generally every isolated alternating

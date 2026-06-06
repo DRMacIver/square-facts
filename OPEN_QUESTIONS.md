@@ -173,7 +173,12 @@ fixed-orientation filters, the pure-tree run had 934
 `affine-vertical-stretch-squeezable`, 2 `affine-all-active-squeezable`, and 36
 `affine-obstruction` candidates.  The double-contact run had the corresponding
 counts 756, 106, 756, 6, and 100.  All affine obstructions in these two runs
-were still `rotating-all-active-squeezable`.
+were still `rotating-all-active-squeezable`.  The added lock-topology summary
+found `lock-topology-no-locks` for all candidates in these same two runs.  The
+floored-grid scalar filter found 914/972 and 828/862
+`scalar-grid-capacity-no-jump` candidates respectively; the 58 and 34
+grid-capacity-excess candidates that remain were still removed by the rotating
+and potential-cycle tests.
 The same script now has a targeted `--horizontal-lock-probes` mode for exact
 horizontal-lock spans.  Broader runs should usually use the
 `--candidate-limit` option, because the probe generator deliberately creates
@@ -188,8 +193,10 @@ The support-preserving exact-lock branch run
 `--horizontal-lock-probes --horizontal-lock-row-length 3 --preserve-lock-row-support --trials 300 --k-min 8 --k-max 11 --seed 20260620 --candidate-limit 80 --candidate-axis-choice-limit 0 --max-axis-choices 0`
 collected 80 jump-wall-shaped candidates, all with a horizontal-lock span and a
 non-rising contact; with fixed-axis enumeration disabled they report
-`too-many-axis-choices`.  A full check of the first `k = 8` candidate gives an
-LP obstruction, but its stress certificate only uses the underlying
+`too-many-axis-choices`.  The new summaries classify all 80 as
+`lock-topology-spanning-lock-axis-path` and
+`scalar-grid-capacity-no-jump`.  A full check of the first `k = 8` candidate
+gives an LP obstruction, but its stress certificate only uses the underlying
 axis-parallel locked row, and the floored grid capacity at its dimensions is
 already 12, so it is not threshold-jump evidence.
 The mixed variant
@@ -198,8 +205,10 @@ replaces the exact row by an alternating row of axis-parallel and tilted
 squares.  It diagnosed 300 jump-wall-shaped candidates, all
 `rotating-all-active-squeezable`, and all 300 had an actual horizontal-lock
 span.  All 300 were still
-`vertical-stretch-non-rising-contact` and `affine-obstruction`, so this run
-separates the useful rotating test from the weaker fixed-orientation filters.
+`vertical-stretch-non-rising-contact` and `affine-obstruction`; the new
+summaries classify all 300 as `lock-topology-spanning-lock-mixed-path` and
+`scalar-grid-capacity-no-jump`, so this run separates the useful rotating test
+from the weaker fixed-orientation filters.
 The book now also proves that the basic three-square mixed horizontal-lock
 path, and more generally every isolated alternating horizontal-lock chain with
 a tilted square, is a finite-order false obstruction.  A real jump would need a

@@ -11,7 +11,9 @@ tests, and the horizontal-lock potential-cycle test.
 
 It also has targeted exact and mixed horizontal-lock probe modes for testing
 the spanning-lock obstruction branch.  Their random branch attachments can be
-restricted to preserve the initial locked row's horizontal support.
+restricted to preserve the initial locked row's horizontal support.  The
+summary also reports the topology of any horizontal-lock components and the
+basic floored-grid capacity necessary condition for a threshold jump.
 
 The script is exploratory only: it does not import witnesses, update atlas
 CSVs, or participate in atlas closure.
@@ -45,6 +47,16 @@ class Candidate:
     packing: Packing
     contacts: int
     axis_choices: int
+
+
+@dataclass(frozen=True)
+class LockTopology:
+    status: str
+    locked_contacts: int
+    spanning_components: int
+    spanning_sizes: tuple[int, ...] = ()
+    spanning_edges: tuple[int, ...] = ()
+    spanning_tilted_squares: tuple[int, ...] = ()
 
 
 def diagnostic_status(prefix: str, status: str) -> str:
@@ -431,6 +443,113 @@ def axis_choice_count_allowed(axis_choices: int, limit: int) -> bool:
     return limit <= 0 or axis_choices <= limit
 
 
+def has_horizontal_axis(square: Square, axis_tolerance: float) -> bool:
+    return any(abs(float(axis[1])) <= axis_tolerance for axis in square.axes)
+
+
+def horizontal_lock_topology(
+    packing: Packing,
+    contact_tolerance: float,
+    axis_tolerance: float = 1e-9,
+) -> LockTopology:
+    contact_lists = contact_choice_lists(packing, contact_tolerance)
+    square_count = len(packing.squares)
+    parent = list(range(square_count))
+
+    def find(index: int) -> int:
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    def union(i: int, j: int) -> None:
+        root_i = find(i)
+        root_j = find(j)
+        if root_i != root_j:
+            parent[root_j] = root_i
+
+    locked_edges: list[tuple[int, int]] = []
+    for choices in contact_lists:
+        if all(
+            abs(float(choice.direction[1])) <= axis_tolerance
+            for choice in choices
+        ):
+            i, j = choices[0].pair
+            locked_edges.append((i, j))
+            union(i, j)
+
+    if not locked_edges:
+        return LockTopology("no-locks", 0, 0)
+
+    vertices_by_root: dict[int, set[int]] = {}
+    for index in range(square_count):
+        vertices_by_root.setdefault(find(index), set()).add(index)
+
+    edge_count_by_root: Counter[int] = Counter()
+    degrees_by_root: dict[int, Counter[int]] = {}
+    for i, j in locked_edges:
+        root = find(i)
+        edge_count_by_root[root] += 1
+        degrees = degrees_by_root.setdefault(root, Counter())
+        degrees[i] += 1
+        degrees[j] += 1
+
+    left_roots = {find(index) for index in packing.exposed_left}
+    right_roots = {find(index) for index in packing.exposed_right}
+    spanning_roots = sorted(left_roots & right_roots)
+    if not spanning_roots:
+        return LockTopology("no-spanning-lock", len(locked_edges), 0)
+
+    sizes: list[int] = []
+    edges: list[int] = []
+    tilted_counts: list[int] = []
+    has_cycle = False
+    has_branch = False
+    has_tilted = False
+    for root in spanning_roots:
+        vertices = vertices_by_root[root]
+        edge_count = edge_count_by_root[root]
+        cycle_rank = edge_count - len(vertices) + 1
+        degrees = degrees_by_root.get(root, Counter())
+        tilted_count = sum(
+            not has_horizontal_axis(packing.squares[index], axis_tolerance)
+            for index in vertices
+        )
+        sizes.append(len(vertices))
+        edges.append(edge_count)
+        tilted_counts.append(tilted_count)
+        has_cycle = has_cycle or cycle_rank > 0
+        has_branch = has_branch or any(degree > 2 for degree in degrees.values())
+        has_tilted = has_tilted or tilted_count > 0
+
+    if has_cycle:
+        status = "spanning-lock-cyclic"
+    elif has_branch:
+        status = "spanning-lock-branching-tree"
+    elif has_tilted:
+        status = "spanning-lock-mixed-path"
+    else:
+        status = "spanning-lock-axis-path"
+    if len(spanning_roots) > 1:
+        status = f"multiple-{status}"
+
+    return LockTopology(
+        status,
+        len(locked_edges),
+        len(spanning_roots),
+        tuple(sizes),
+        tuple(edges),
+        tuple(tilted_counts),
+    )
+
+
+def grid_capacity_status(square_count: int, packing: Packing) -> str:
+    capacity = (math.floor(packing.width) + 1) * (math.floor(packing.height) + 1)
+    if square_count <= capacity:
+        return "grid-capacity-no-jump"
+    return "grid-capacity-excess"
+
+
 def jump_wall_candidates(
     packing: Packing, contact_tolerance: float, max_axis_choices: int
 ) -> list[Candidate]:
@@ -589,10 +708,14 @@ def main() -> None:
     potential_summary: Counter[str] = Counter()
     vertical_summary: Counter[str] = Counter()
     affine_summary: Counter[str] = Counter()
+    lock_topology_summary: Counter[str] = Counter()
+    grid_capacity_summary: Counter[str] = Counter()
     examples: dict[str, tuple[int, Candidate]] = {}
     potential_examples: dict[str, tuple[int, Candidate, PotentialCycleResult]] = {}
     vertical_examples: dict[str, tuple[int, Candidate]] = {}
     affine_examples: dict[str, tuple[int, Candidate]] = {}
+    lock_topology_examples: dict[str, tuple[int, Candidate, LockTopology]] = {}
+    grid_capacity_examples: dict[str, tuple[int, Candidate]] = {}
     obstruction_count = 0
     valid_count = 0
     candidate_count = 0
@@ -666,6 +789,19 @@ def main() -> None:
                 )
             for candidate in candidates:
                 candidate_count += 1
+                grid_status = grid_capacity_status(square_count, candidate.packing)
+                grid_capacity_summary[grid_status] += 1
+                grid_capacity_examples.setdefault(
+                    grid_status, (square_count, candidate)
+                )
+                lock_topology = horizontal_lock_topology(
+                    candidate.packing,
+                    args.contact_tolerance,
+                )
+                lock_topology_summary[lock_topology.status] += 1
+                lock_topology_examples.setdefault(
+                    lock_topology.status, (square_count, candidate, lock_topology)
+                )
                 potential = potential_cycle_result(
                     candidate.packing,
                     args.contact_tolerance,
@@ -750,6 +886,10 @@ def main() -> None:
         print(f"  {diagnostic_status('vertical-stretch', status)}: {count}")
     for status, count in sorted(affine_summary.items()):
         print(f"  {diagnostic_status('affine', status)}: {count}")
+    for status, count in sorted(lock_topology_summary.items()):
+        print(f"  lock-topology-{status}: {count}")
+    for status, count in sorted(grid_capacity_summary.items()):
+        print(f"  scalar-{status}: {count}")
     for status, (square_count, candidate) in sorted(examples.items()):
         print(
             f"  example {status}: k={square_count} "
@@ -803,6 +943,41 @@ def main() -> None:
             f"k={square_count} "
             f"width={candidate.packing.width:.6g} "
             f"height={candidate.packing.height:.6g} "
+            f"left={candidate.packing.exposed_left} "
+            f"right={candidate.packing.exposed_right} "
+            f"contacts={candidate.contacts} "
+            f"axis_choices={candidate.axis_choices}"
+        )
+    for status, (
+        square_count,
+        candidate,
+        lock_topology,
+    ) in sorted(lock_topology_examples.items()):
+        print(
+            f"  example lock-topology-{status}: "
+            f"k={square_count} "
+            f"width={candidate.packing.width:.6g} "
+            f"height={candidate.packing.height:.6g} "
+            f"left={candidate.packing.exposed_left} "
+            f"right={candidate.packing.exposed_right} "
+            f"contacts={candidate.contacts} "
+            f"axis_choices={candidate.axis_choices} "
+            f"locked_contacts={lock_topology.locked_contacts} "
+            f"spanning_components={lock_topology.spanning_components} "
+            f"spanning_sizes={lock_topology.spanning_sizes} "
+            f"spanning_edges={lock_topology.spanning_edges} "
+            f"spanning_tilted_squares={lock_topology.spanning_tilted_squares}"
+        )
+    for status, (square_count, candidate) in sorted(grid_capacity_examples.items()):
+        capacity = (math.floor(candidate.packing.width) + 1) * (
+            math.floor(candidate.packing.height) + 1
+        )
+        print(
+            f"  example scalar-{status}: "
+            f"k={square_count} "
+            f"width={candidate.packing.width:.6g} "
+            f"height={candidate.packing.height:.6g} "
+            f"floor_capacity={capacity} "
             f"left={candidate.packing.exposed_left} "
             f"right={candidate.packing.exposed_right} "
             f"contacts={candidate.contacts} "
