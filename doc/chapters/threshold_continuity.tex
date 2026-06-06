@@ -3326,6 +3326,29 @@ packing left-squeezable.  This contradicts the left-limit exclusion used in
 Proposition~\ref{prop:jump-wall-obstruction}.
 \end{proof}
 
+\begin{corollary}[Isolated jump-wall lock paths are coefficient-extreme]
+\label{cor:jump-wall-isolated-lock-paths-coefficient-extreme}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, suppose a
+jump-wall packing in \(R_{a,y}\), \(b\leq y<c\), contains an isolated globally
+spanning chain in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}.  Then, with the
+coefficients \(c_q\) of that chain,
+\[
+  c_q>0\Longrightarrow h_q=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q=\frac1{\sqrt2}.
+\]
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:jump-wall-no-isolated-coefficient-squeezable-lock-path},
+the coefficient condition of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} cannot
+hold for the chain.  The conclusion is therefore exactly
+Corollary~\ref{cor:surviving-signed-lock-paths-extreme}.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
