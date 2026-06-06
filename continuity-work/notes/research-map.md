@@ -89,9 +89,11 @@ projected length between `1` and `sqrt(2)` in its own upward selected axis.
 Such a cycle cannot use one constant upward selected axis throughout, so it
 has at least two normal-turning vertices where adjacent cycle edges use
 distinct upward selected axes.  A promising target is therefore an
-angular-stationarity contradiction at these normal-turning vertices, or a
-deformation theorem that squeezes every such cycle unless it feeds a
-horizontal span obstruction.
+angular-stationarity contradiction at these normal-turning vertices.  The
+current local alternative is explicit: either the two incident cycle margins
+balance angularly by themselves, or off-cycle stressed margins/support-sign
+terms compensate.  The second case is a natural place to look for a horizontal
+span feed, while the first is the isolated two-edge angular-balance target.
 
 ### 5. Dual Height-Slack Certificate
 

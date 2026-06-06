@@ -54,6 +54,9 @@ Tilted-cycle branch:
 - `cor:directed-tilted-cycles-normal-turning` says the upward selected axis
   cannot be constant around the cycle, so every directed tilted cycle has at
   least two normal-turning vertices;
+- `cor:normal-turning-vertices-need-angular-compensation` says each such
+  vertex is either locally balanced by its two incident cycle margins or needs
+  angular compensation from off-cycle stressed margins/support-sign terms;
 - the component still has to transport one unit of horizontal load across the
   full center width while its tilted part carries these directed vertical-flux
   cycles.
@@ -92,8 +95,8 @@ Horizontal-span branch:
 
 1. Prove that a directed vertical-flux cycle either violates angular
    stationarity at a normal-turning vertex, using its upward-normal edge
-   equations, or admits a width-decreasing angular perturbation unless it
-   feeds a horizontal span obstruction.
+   equations, or show that the required off-cycle/support-sign angular
+   compensation feeds a horizontal span obstruction.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

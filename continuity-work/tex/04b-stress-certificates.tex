@@ -571,6 +571,66 @@ incident to \(Q_r\) is independent of \(q_r\), so only stressed margins incident
 to \(Q_r\) remain.
 \end{proof}
 
+\begin{corollary}[Normal-turning vertices need angular compensation]
+\label{cor:normal-turning-vertices-need-angular-compensation}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-angular-stationarity}, let
+\[
+  r_0\to r_1\to\cdots\to r_{m-1}\to r_0
+\]
+be a directed tilted cycle from
+Corollary~\ref{cor:tilted-vertical-flux-cycle-decomposition}.  Let
+\(e_q\) denote the active side-axis margin on the edge
+\(r_q\to r_{q+1}\), with indices read modulo \(m\).  Suppose \(r_q\) is a
+normal-turning vertex of this directed cycle, so that the adjacent upward
+selected axes in
+Corollary~\ref{cor:directed-tilted-cycles-normal-turning} satisfy
+\[
+  m_{q-1}\ne m_q .
+\]
+Then at least one of the following holds.
+\begin{enumerate}
+\item The two cycle margins are angularly balanced at \(Q_{r_q}\):
+\[
+  \mu_{e_{q-1}}\frac{\partial g_{e_{q-1}}}{\partial q_{r_q}}
+  +
+  \mu_{e_q}\frac{\partial g_{e_q}}{\partial q_{r_q}}
+  =0 .
+\]
+\item The vertex \(r_q\) has angular compensation from outside these two
+cycle edges:
+\[
+\begin{aligned}
+  0={}&
+  \mu_{e_{q-1}}\frac{\partial g_{e_{q-1}}}{\partial q_{r_q}}
+  +
+  \mu_{e_q}\frac{\partial g_{e_q}}{\partial q_{r_q}}\\
+  &+
+  \sum_{\substack{e\sim r_q\\ e\ne e_{q-1},e_q}}
+    \mu_e\frac{\partial g_e}{\partial q_{r_q}}
+  +
+  \sum_s\mu_s\frac{\partial g_s}{\partial q_{r_q}},
+\end{aligned}
+\]
+and the final two sums are not both zero.
+\end{enumerate}
+In particular, if no active support-sign inequality with nonzero multiplier
+depends on \(q_{r_q}\), and no stressed off-cycle side-axis margin incident
+to \(r_q\) has nonzero \(q_{r_q}\)-derivative, then the first alternative
+must hold.
+\end{corollary}
+
+\begin{proof}
+Apply
+Proposition~\ref{prop:normalized-span-stress-angular-stationarity} at the
+orientation coordinate \(q_{r_q}\), and separate the two cycle-edge terms
+from all other active side-axis and support-sign terms.  If the two cycle-edge
+terms sum to zero, the first alternative holds.  If they do not, the remaining
+terms must have nonzero total in order for angular stationarity to hold, and
+the second alternative holds.  The final assertion is the contrapositive of
+the second alternative.
+\end{proof}
+
 \begin{corollary}[Span-stress cut balance]
 \label{cor:normalized-span-stress-cut-balance}
 In the situation of

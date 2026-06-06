@@ -222,6 +222,9 @@ What is known:
 - no directed tilted cycle has one constant upward selected axis throughout;
   hence every such cycle has at least two normal-turning vertices where
   adjacent cycle edges use distinct upward selected axes;
+- at each normal-turning vertex, either the two incident cycle margins are
+  angularly balanced by themselves or the vertex receives angular
+  compensation from off-cycle stressed margins or active support-sign terms;
 - every tilted stressed bridge is impossible, so tilted stressed edges live in
   cyclic cores;
 - every nontrivial stress-support component carries positive exposed load on
@@ -235,6 +238,7 @@ Primary labels:
 - `cor:tilted-vertical-flux-cycle-decomposition`
 - `cor:directed-tilted-cycles-upward-normals`
 - `cor:directed-tilted-cycles-normal-turning`
+- `cor:normal-turning-vertices-need-angular-compensation`
 - `cor:span-stress-bridges-horizontal`
 - `cor:span-stress-cycle-core-reduction`
 - `cor:span-stress-tilted-cycle-or-horizontal-span`
@@ -251,9 +255,11 @@ Use angular stationarity plus vertical circulation.  The desired statement is
 not a contact-graph classification; it should be a directed-cycle obstruction
 for the decomposed vertical-flux cycles, using their upward-normal contact
 equalities and the forced normal-turning vertices as the places where angular
-stationarity must balance distinct incident axes.  The relevant outside
-language may be prestress stability or second-order rigidity for tensegrity
-frameworks.
+stationarity must balance distinct incident axes.  The next local obstruction
+is to rule out isolated two-edge angular balance at such a vertex, or else to
+show that the required off-cycle/support-sign compensation feeds a horizontal
+span obstruction.  The relevant outside language may be prestress stability or
+second-order rigidity for tensegrity frameworks.
 
 ## Horizontal Selected-Axis Spans
 
