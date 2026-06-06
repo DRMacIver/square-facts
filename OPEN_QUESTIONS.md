@@ -77,7 +77,11 @@ center span among all `k`-packings with vertical span at most `y`, but it uses
 strictly less than the allowed height.  Thus continuity follows from ruling out
 positive-width inactive minimizers of horizontal span under a height cap.  This
 looks like a more focused unjamming statement than the full global squeeze
-conjecture.
+conjecture.  It is nevertheless only sufficient, not equivalent: a continuous
+positive flat interval of `T_k` would also create inactive minimizers.  A
+numerical or exact inactive-minimizer candidate should therefore be separated
+into the flat-segment question and the stronger one-sided lower-left exclusion
+needed for an actual jump.
 
 As a direct probe of this formulation, the existing `target/release/tighten-packing`
 tool can be run with `--objective width --max-b HEIGHT_PLUS_EPS` on saved
@@ -86,9 +90,14 @@ witnesses or generated contact probes.  A small run with height cap
 horizontal-lock/nonlocked-cycle probes, with no failures; for the committed
 five-square witness `small-1p48x1p36-n5-tight.json`, the same width objective
 still found smaller widths with height allowances `10^-3`, `10^-4`, and
-`10^-5`.  This is only heuristic evidence, but it supports looking for a
-second-order or replacement-packing proof before returning to contact-branch
-enumeration.
+`10^-5`.  A follow-up tiny-cap run on nineteen cases, including committed
+witnesses and generated lock/cycle probes, initially left two short-run
+failures; rerunning those with four seeds found a smaller width for the
+seven-square witness `small-1p97x2p00-n7-tight.json` even at height allowance
+`10^-5`, and a much smaller but still positive squeeze for the generated
+branching-lock probe.  This is only heuristic evidence, but it supports looking
+for a second-order or replacement-packing proof before returning to
+contact-branch enumeration.
 
 The finite-order local problem is complete in the
 following sense: continuity at a point is equivalent to the existence of one
