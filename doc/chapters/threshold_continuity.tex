@@ -225,6 +225,36 @@ Lemma~\ref{lem:isolated-semialgebraic-points-algebraic} shows that the limiting
 \(\mathbb Q\).
 \end{proof}
 
+\begin{corollary}[Algebraic flat interval data]
+\label{cor:threshold-flat-interval-data-algebraic}
+For each fixed \(k\), there are only finitely many maximal intervals of
+positive length on which \(\mathcal T_k\) is constant and positive.  If
+\(\mathcal T_k(a)=A>0\) throughout such an interval with endpoints \(u<v\),
+then \(u\), \(v\), and \(A\) are real algebraic.
+\end{corollary}
+
+\begin{proof}
+Use a cylindrical algebraic decomposition of the \((a,b)\)-plane over
+\(\mathbb Q\), adapted to the graph of \(\mathcal T_k\), as in
+Proposition~\ref{prop:threshold-algebraic-branches}.  The graph is a finite
+union of zero-dimensional cells and one-dimensional cells.  Hence only
+finitely many one-dimensional cells can be horizontal, and the maximal
+positive flat intervals are obtained by joining finitely many adjacent
+horizontal cells with the same height.
+
+The endpoints of the base intervals in the decomposition are roots of the
+one-variable projection polynomials, so they are algebraic.  It remains only
+to check the constant height.  A horizontal one-dimensional cell lies in the
+zero set of one of the rational projection-section polynomials
+\[
+  P(a,b)\in\mathbb Q[a,b]\setminus\{0\}.
+\]
+If the cell has height \(A\), then \(P(a,A)=0\) for every \(a\) in a
+nonempty open interval.  Thus \(P(X,A)\) is the zero polynomial in \(X\).
+Writing \(P(X,Y)=\sum_i q_i(Y)X^i\), at least one coefficient polynomial
+\(q_i\) is nonzero, and \(q_i(A)=0\).  Therefore \(A\) is algebraic.
+\end{proof}
+
 \begin{corollary}[Transcendental widths are continuity points]
 \label{cor:transcendental-widths-continuity}
 For each fixed \(k\), the function \(\mathcal T_k\) is continuous at every
@@ -5421,7 +5451,10 @@ Proposition~\ref{prop:threshold-algebraic-branches} and
 Corollary~\ref{cor:threshold-jump-data-algebraic} shows that any remaining jump
 would be an algebraic event: the threshold graph lies on finitely many
 algebraic arcs, and the jump width, jump height, and left limit would all be
-real algebraic numbers.  In particular,
+real algebraic numbers.  Positive flat intervals are likewise finite algebraic
+features by Corollary~\ref{cor:threshold-flat-interval-data-algebraic}: for
+fixed \(k\), their endpoints and constant threshold value are real algebraic.
+In particular,
 Corollary~\ref{cor:countably-many-bad-widths} shows that the widths at which
 any threshold function can jump form a countable algebraic set, and every
 transcendental width, indeed almost every width, is settled for all \(k\)

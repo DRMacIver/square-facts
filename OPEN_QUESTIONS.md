@@ -110,14 +110,16 @@ positive-width inactive minimizers of horizontal span under a height cap.  This
 looks like a more focused unjamming statement than the full global squeeze
 conjecture.  The chapter now records that inactive width minimizers are exactly
 positive flat intervals of the threshold function after swapping the rectangle
-coordinates.  Consequently their unused height interval must avoid the exact
-strictly-decreasing strip ranges: its lower endpoint is at least
-`(sqrt(2)-1)/2`, and either its upper endpoint is at most `1/sqrt(2)` or its
-lower endpoint is at least `1`.  Any such inactive width minimizer must also be
-horizontally braced, with overlapping exposed vertical ranges and a contact
-component meeting both left-exposed and right-exposed squares.  More generally,
-inactive width minimizers are not left-squeezable, so they must fail the
-finite-order pathwise, pathwise first-order, linear rotating, and
+coordinates.  For fixed `k`, these positive flat intervals are finite algebraic
+features: their endpoints and constant threshold value are real algebraic.
+Consequently their unused height interval must avoid the exact strictly
+decreasing strip ranges: its lower endpoint is at least `(sqrt(2)-1)/2`, and
+either its upper endpoint is at most `1/sqrt(2)` or its lower endpoint is at
+least `1`.  Any such inactive width minimizer must also be horizontally
+braced, with overlapping exposed vertical ranges and a contact component
+meeting both left-exposed and right-exposed squares.  More generally, inactive
+width minimizers are not left-squeezable, so they must fail the finite-order
+pathwise, pathwise first-order, linear rotating, and
 fixed-orientation infinitesimal squeeze criteria.  They also inherit the
 jump-wall local obstruction profile: a non-rising contact, rotating-stress
 certificates for all fixed transported-axis choices, and either a spanning
