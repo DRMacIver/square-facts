@@ -1663,6 +1663,57 @@ describes one smooth branch of the finite semialgebraic local model obtained
 by choosing separating side axes and support signs.  This is exactly the level
 at which the later rotating and support-linear tests work.
 
+\begin{lemma}[Side-axis charts form a finite local cover]
+\label{lem:side-axis-charts-finite-local-cover}
+Every labelled packing has a finite family of smooth active charts through it
+with the following properties.
+\begin{enumerate}
+\item Every active separation constraint in every chart is a side-axis margin
+of the form used in
+Proposition~\ref{prop:normalized-span-stress-force-balance}, with fixed
+support signs making the margin \(C^1\) on the chart.
+\item After restricting to a sufficiently small neighbourhood of the original
+packing, every nearby labelled packing lies in at least one chart in the
+family.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each pair of labelled squares, interior-disjointness is equivalent to the
+finite side-axis disjunction
+\[
+  (P_j-P_i)\cdot n\geq h_i(n)+h_j(n)
+\]
+after choosing one of the side axes of one of the two squares and orienting it
+from \(Q_i\) toward \(Q_j\).  The support radii contain only finitely many
+absolute values,
+\[
+  h_q(n)=\frac12\bigl(|u_q\cdot n|+|v_q\cdot n|\bigr),
+\]
+so each chosen side-axis inequality has finitely many smooth sign branches.
+On a branch, the absolute values are replaced by signed linear forms, and the
+corresponding support-sign inequalities are included among the chart
+inequalities.
+
+Take all finite choices of, for each pair of square labels, a separating
+side-axis alternative and a compatible support-sign branch whose side-axis
+margin and sign inequalities hold at the original packing.  There are only
+finitely many such choices.  Each choice gives a smooth active chart: any
+point satisfying the chosen side-axis margins and support-sign inequalities
+satisfies one valid separating inequality for every pair of squares, and hence
+represents an interior-disjoint packing.
+
+Conversely, any sufficiently nearby packing is interior-disjoint, so for each
+pair of its squares at least one side-axis separation alternative holds.  Pick
+one such alternative for each pair, and choose support signs according to that
+nearby packing.  If a selected support dot product is nonzero at the original
+packing, its sign is unchanged in a sufficiently small neighbourhood; if it is
+zero at the original packing, either sign branch is compatible with the
+original packing.  Thus the nearby packing lies in one of the finitely many
+charts listed above, after shrinking the neighbourhood once for the finitely
+many nonzero sign conditions.
+\end{proof}
+
 \begin{proposition}[Inactive minimizers have Fritz John span stresses]
 \label{prop:inactive-minimizer-fritz-john-stress}
 Let a labelled \(k\)-packing have horizontal center span \(A>0\), vertical
@@ -2182,8 +2233,10 @@ positive-width inactive width minimizer as in
 Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Fix any smooth
 active chart at this packing in which every active separation constraint is a
 side-axis margin as in
-Proposition~\ref{prop:normalized-span-stress-force-balance}.  Then at least
-one of the following alternatives holds.
+Proposition~\ref{prop:normalized-span-stress-force-balance}; by
+Lemma~\ref{lem:side-axis-charts-finite-local-cover}, such charts may be taken
+from a finite local cover of the packing space near the witness.  Then at
+least one of the following alternatives holds.
 \begin{enumerate}
 \item The chart is irregular and carries a finite singular stress certificate
 supported on its active left-support, right-support, separation, and
@@ -2781,6 +2834,9 @@ Corollary~\ref{cor:discontinuity-finite-stress-obstruction}: any discontinuity
 has an algebraic inactive-minimizer witness, and every side-axis chart at that
 witness is forced into a finite singular stress, a tilted stressed cycle, or a
 horizontal selected-axis spanning stress.
+Lemma~\ref{lem:side-axis-charts-finite-local-cover} ensures that these
+side-axis charts can be taken from a finite local cover, so this is a finite
+branchwise obstruction rather than an additional global choice.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -7523,6 +7579,9 @@ Corollary~\ref{cor:discontinuity-finite-stress-obstruction}: a discontinuity
 must produce an algebraic inactive minimizer whose side-axis charts carry a
 singular stress, a tilted stressed cycle, or a horizontal selected-axis
 spanning stress.
+The side-axis chart family is finite by
+Lemma~\ref{lem:side-axis-charts-finite-local-cover}, so a proof of continuity
+can aim at ruling out these three finite branchwise certificates.
 Equivalently, by
 Corollary~\ref{cor:normalized-span-stress-cycle-or-horizontal-leaf}, a stressed
 span either contains a cyclic core or is a tree span whose stressed edges are
