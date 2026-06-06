@@ -2019,15 +2019,31 @@ gives the second alternative.  The final assertion is the contrapositive of
 the second alternative.
 \end{proof}
 
+\begin{corollary}[Acyclic stressed spans have only exposed horizontal leaves]
+\label{cor:acyclic-span-stress-leaves-exposed-horizontal}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(C\) be an
+acyclic connected component of the stress support graph.  Then every leaf of
+\(C\) has positive exposed support multiplier on exactly one side, and its
+unique incident stressed edge has horizontal side axis.
+\end{corollary}
+
+\begin{proof}
+Every leaf of \(C\) is a leaf of the whole stress support graph, because no
+positive-stress edge crosses from \(C\) to its complement.  The assertion is
+therefore exactly
+Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} applied to each
+leaf of \(C\).
+\end{proof}
+
 The cut balance is often the most useful form of a normalized span stress.  It
 shows that any set carrying net left exposure must transmit that horizontal
 load through active separating axes crossing the cut.  The positive-stress
 support therefore contains a genuine left-to-right contact component, and any
-acyclic stressed span must have a boundary leaf that transmits stress only
-through a horizontal axis.  Equivalently, a stressed span with no horizontal
-boundary leaf must contain a cycle.  A future no-stress argument can therefore
-look for geometric reasons why the necessary horizontal flux cannot pass
-through the available tilted or locked contacts.
+acyclic stressed component has only exposed horizontal leaves.  Equivalently,
+a stressed span with a hidden or tilted leaf must contain a cycle.  A future
+no-stress argument can therefore look for geometric reasons why the necessary
+horizontal flux cannot pass through the available tilted or locked contacts.
 
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
@@ -6719,9 +6735,11 @@ stress support contains a left-to-right contact component, and
 Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} forces leaves of
 that support to carry horizontal contact forces.  Equivalently, by
 Corollary~\ref{cor:normalized-span-stress-cycle-or-horizontal-leaf}, a stressed
-span either contains a cycle or has a horizontal boundary leaf.  This is the
-cleanest possible endpoint for the current approach: contact data would appear
-only as the support of a stress, not as cases to be enumerated.
+span either contains a cycle or has a horizontal boundary leaf; in the acyclic
+case, Corollary~\ref{cor:acyclic-span-stress-leaves-exposed-horizontal} says
+all leaves are exposed horizontal leaves.  This is the cleanest possible
+endpoint for the current approach: contact data would appear only as the
+support of a stress, not as cases to be enumerated.
 
 \item
 \textbf{A geometric stress obstruction.}
