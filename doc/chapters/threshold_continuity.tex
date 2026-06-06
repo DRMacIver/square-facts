@@ -3290,6 +3290,9 @@ Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-extreme} then
 records the sign-run cost of this zigzagging: consecutive forward steps force
 minimal horizontal support at the middle vertex, while consecutive backward
 steps force a diagonal middle vertex.
+Corollary~\ref{cor:isolated-acyclic-stress-path-walk-stays-inside} adds the
+exposed-side constraint: the signed edge lengths form a one-dimensional walk
+from the left side to the right side which never leaves the exposed interval.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -6786,6 +6789,53 @@ forces maximal horizontal support radius there.  The final assertion is the
 contrapositive.
 \end{proof}
 
+\begin{corollary}[Isolated stress-path walks stay inside the exposed interval]
+\label{cor:isolated-acyclic-stress-path-walk-stays-inside}
+In the situation of
+Corollary~\ref{cor:inactive-isolated-acyclic-stress-paths-backtrack}, write
+\[
+  \ell_q=h_{i_q}^x+h_{i_{q+1}}^x
+  \qquad(0\leq q<m)
+\]
+for the horizontal projection-touching length of the \(q\)-th path edge, and
+put
+\[
+  S_0=0,\qquad
+  S_r=\sum_{q=0}^{r-1}\epsilon_q\ell_q
+  \qquad(1\leq r\leq m).
+\]
+Then
+\[
+  S_r=x_{i_r}-x_{i_0}
+\]
+for every \(r\), and therefore
+\[
+  0\leq S_r\leq S_m
+  \qquad(0\leq r\leq m).
+\]
+Moreover \(S_m\) is the full horizontal center span of the packing.  Thus the
+signed projection lengths of any isolated globally spanning acyclic stress
+path form a positive one-dimensional walk from \(0\) to the full span which
+never leaves the exposed interval.
+\end{corollary}
+
+\begin{proof}
+The identity for \(S_r\) is obtained by summing the signed projection-touching
+equations from
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching} along the
+path.  Since \(i_0\) is left-exposed, every center satisfies
+\[
+  x_i\geq x_{i_0},
+\]
+so \(S_r=x_{i_r}-x_{i_0}\geq0\).  Since \(i_m\) is right-exposed, every center
+satisfies
+\[
+  x_i\leq x_{i_m},
+\]
+so \(S_r\leq x_{i_m}-x_{i_0}=S_m\).  The same equality says that \(S_m\) is
+the full horizontal center span.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -8242,6 +8292,12 @@ The sign sequence of an isolated survivor is also constrained by
 Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-extreme}: it
 starts and ends with forward steps, and any backtracking run longer than one
 edge forces a diagonal square at an interior vertex.
+By
+Corollary~\ref{cor:isolated-acyclic-stress-path-walk-stays-inside}, the
+corresponding signed edge-length walk must stay between the two exposed sides
+throughout.  This makes the remaining isolated acyclic obstruction a bounded
+one-dimensional zigzag with endpoint support constraints, rather than an
+arbitrary path.
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
