@@ -733,6 +733,39 @@ at the level of center distances alone.  It must come from the simultaneous
 orientation and contact constraints needed to realize the squeezed center set
 by unit squares.
 
+\begin{proposition}[A unit equilateral triangle is not a square-center pattern]
+\label{prop:unit-equilateral-not-square-centers}
+No three interior-disjoint unit squares can have their centers at the vertices
+of an equilateral triangle of side length \(1\).
+\end{proposition}
+
+\begin{proof}
+First note what happens for two unit squares whose centers \(P_i,P_j\) are
+exactly distance \(1\) apart.  If the squares are interior-disjoint, then some
+side axis \(n\) of one of the two squares separates them:
+\[
+  |(P_j-P_i)\cdot n|\geq h_i(n)+h_j(n),
+\]
+where \(h_i(n)\) and \(h_j(n)\) are the support radii in direction \(n\).  For
+any unit square and any unit direction \(n\), the support radius is at least
+\(1/2\), with equality only when \(n\) is one of the square's side-axis
+directions.  Since \(|P_j-P_i|=1\), all inequalities must be equalities.  Thus
+\(n\) is parallel to \(P_j-P_i\), and it is a side-axis direction for both
+squares.
+
+Now suppose three unit squares had centers at the vertices of a unit
+equilateral triangle.  At any one vertex, the two incident center directions
+make an angle of \(\pi/3\).  By the preceding paragraph, both directions would
+have to be side-axis directions of the square centered at that vertex.  But the
+two side-axis directions of a square are perpendicular, not separated by
+\(\pi/3\).  This contradiction proves the claim.
+\end{proof}
+
+Thus Proposition~\ref{prop:unit-separated-center-squeeze} is not a theorem about
+all possible square-center patterns.  It removes purely metric obstructions,
+but a lift back to square packings must also preserve, or replace, the
+orientation compatibility encoded by unit-distance contacts.
+
 There is also a simple trap here.  One might hope to stretch the center
 configuration vertically and then compress it horizontally, keeping all
 orientations fixed.  Vertical stretching alone is not monotone for arbitrary

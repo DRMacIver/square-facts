@@ -77,6 +77,11 @@ contraction plus an `O(sqrt(t))` vertical perturbation.  Consequently any
 counterexample to the square-packing squeeze conjecture must use simultaneous
 square-orientation compatibility; it cannot be detected from the inscribed
 radius-`1/2` disks alone.
+The chapter also records the smallest warning example: the three vertices of a
+unit equilateral triangle are pairwise distance `1`, but they cannot be centers
+of three interior-disjoint unit squares.  A unit-distance square contact forces
+the joining direction to be a side-axis direction for both squares, and one
+square cannot support two such directions at `60` degrees.
 
 There is a weaker variational target that is still sufficient.  If a left jump
 exists at `a`, with `b = T_k(a)` and left limit `c > b`, then for every
