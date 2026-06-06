@@ -733,16 +733,28 @@ at the level of center distances alone.  It must come from the simultaneous
 orientation and contact constraints needed to realize the squeezed center set
 by unit squares.
 
-\begin{proposition}[A unit equilateral triangle is not a square-center pattern]
-\label{prop:unit-equilateral-not-square-centers}
-No three interior-disjoint unit squares can have their centers at the vertices
-of an equilateral triangle of side length \(1\).
+\begin{proposition}[Unit-distance contacts form grid patterns]
+\label{prop:unit-distance-contact-grid-pattern}
+Let \(Q_1,\ldots,Q_m\) be an interior-disjoint packing of unit squares, with
+centers \(P_i\).  Form the graph whose edges are the pairs \(i,j\) with
+\[
+  |P_j-P_i|=1 .
+\]
+For each connected component of this graph there are perpendicular unit vectors
+\(u,v\) such that every edge vector in the component is one of
+\[
+  \pm u,\qquad \pm v .
+\]
+Consequently, after choosing one vertex \(i_0\) in the component, every center
+in that component lies in
+\[
+  P_{i_0}+\mathbb Z u+\mathbb Z v .
+\]
 \end{proposition}
 
 \begin{proof}
-First note what happens for two unit squares whose centers \(P_i,P_j\) are
-exactly distance \(1\) apart.  If the squares are interior-disjoint, then some
-side axis \(n\) of one of the two squares separates them:
+First consider one edge \(i,j\).  If the two squares are interior-disjoint, then
+some side axis \(n\) of one of the two squares separates them:
 \[
   |(P_j-P_i)\cdot n|\geq h_i(n)+h_j(n),
 \]
@@ -753,18 +765,41 @@ directions.  Since \(|P_j-P_i|=1\), all inequalities must be equalities.  Thus
 \(n\) is parallel to \(P_j-P_i\), and it is a side-axis direction for both
 squares.
 
-Now suppose three unit squares had centers at the vertices of a unit
-equilateral triangle.  At any one vertex, the two incident center directions
-make an angle of \(\pi/3\).  By the preceding paragraph, both directions would
-have to be side-axis directions of the square centered at that vertex.  But the
-two side-axis directions of a square are perpendicular, not separated by
-\(\pi/3\).  This contradiction proves the claim.
+Now fix one connected component and one square \(Q_{i_0}\) in it.  Let \(u,v\)
+be the two side-axis directions of \(Q_{i_0}\).  Along any unit-distance edge,
+the edge direction is a side-axis direction for both endpoint squares, by the
+previous paragraph.  Therefore, if one endpoint has side-axis directions
+\(\pm u,\pm v\), so does the other.  Propagating along paths from \(i_0\), every
+square in the component has the same two unoriented side-axis directions, and
+each edge vector is one of \(\pm u,\pm v\).
+
+The lattice containment follows by summing these edge vectors along a path from
+\(i_0\) to the chosen vertex.
+\end{proof}
+
+\begin{corollary}[A unit equilateral triangle is not a square-center pattern]
+\label{cor:unit-equilateral-not-square-centers}
+No three interior-disjoint unit squares can have their centers at the vertices
+of an equilateral triangle of side length \(1\).
+\end{corollary}
+
+\begin{proof}
+If such a packing existed, its unit-distance graph would be a triangle.  By
+Proposition~\ref{prop:unit-distance-contact-grid-pattern}, the three edge
+directions in this connected component would all have to lie in two
+perpendicular directions.  But the edge directions of an equilateral triangle
+use three directions, separated by angles of \(\pi/3\).  This contradiction
+proves the claim.
 \end{proof}
 
 Thus Proposition~\ref{prop:unit-separated-center-squeeze} is not a theorem about
 all possible square-center patterns.  It removes purely metric obstructions,
 but a lift back to square packings must also preserve, or replace, the
-orientation compatibility encoded by unit-distance contacts.
+orientation compatibility encoded by unit-distance contacts.  In particular,
+the square-compatible unit-distance components are exactly the kind of finite
+grid patterns squeezed later in
+Proposition~\ref{prop:tilted-finite-grid-patterns}; non-grid metric patterns are
+not square-center patterns in the first place.
 
 There is also a simple trap here.  One might hope to stretch the center
 configuration vertically and then compress it horizontally, keeping all
