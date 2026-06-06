@@ -3191,6 +3191,48 @@ multiplier \(\mu_e\) is the common multiplier \(\mu_E\) on the skeleton edge.
 Since \(\mu_E>0\), the displayed signed cut sum is nonzero.
 \end{proof}
 
+\begin{corollary}[Horizontal tree skeleton leaves carry exposed load]
+\label{cor:horizontal-tree-skeleton-leaves-carry-exposed-load}
+In the situation of
+Corollary~\ref{cor:horizontal-tree-skeletons-carry-signed-cut-flow}, let
+\(v\) be a leaf of the skeleton \(C^\ast\), represented by a vertex \(r\) of
+the original tree component \(C\).  Then \(r\) is a leaf of \(C\), has
+positive exposed support multiplier on exactly one side, and
+\[
+  \lambda_r=\alpha_r-\beta_r\ne0 .
+\]
+If \(E\) is the unique skeleton edge incident to \(v\), then
+\[
+  \mu_E=|\lambda_r|.
+\]
+Thus a skeleton leaf is not a load-free endpoint or a branch artifact: it is
+an actual exposed-load square, and the adjacent skeleton flux is exactly the
+amount of exposed load at that square.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:horizontal-tree-stresses-load-branch-skeleton}, a skeleton
+vertex is represented by a vertex of \(C\) with exposed support load or by a
+branch vertex of degree at least \(3\) in \(C\).  A branch vertex of degree at
+least \(3\) gives at least three incident skeleton edges, so it cannot
+represent a leaf of \(C^\ast\).  A degree-two exposed-load vertex gives two
+incident skeleton edges.  Hence a skeleton leaf is represented by a leaf of
+\(C\).
+
+Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} says that this leaf
+has positive exposed support multiplier on exactly one side.  Therefore
+\(\lambda_r=\alpha_r-\beta_r\) is nonzero.  Finally, remove the unique
+skeleton edge \(E\).  The component of \(C^\ast\) containing \(v\) corresponds
+to the singleton vertex set \(\{r\}\) in \(C\), since \(r\) is already a leaf
+of \(C\).  Applying
+Corollary~\ref{cor:horizontal-tree-skeletons-carry-signed-cut-flow} to this
+side gives
+\[
+  \mu_E=|\lambda_r|.
+\]
+\end{proof}
+
 \begin{corollary}[Free stressed leaves are angularly critical]
 \label{cor:free-stressed-leaf-angular-critical}
 In the situation of
@@ -3795,6 +3837,10 @@ has only exposed-load vertices and branch vertices.
 Corollary~\ref{cor:horizontal-tree-skeletons-carry-signed-cut-flow} then makes
 the skeleton scalar: its edge multipliers are exactly the nonzero signed
 left-minus-right load imbalances across skeleton cuts.
+Corollary~\ref{cor:horizontal-tree-skeleton-leaves-carry-exposed-load} pins
+down the endpoints of that reduced tree: every skeleton leaf is an actual
+exposed-load leaf of the original stressed tree, and its adjacent skeleton
+flux equals the magnitude of that exposed load.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.  More generally,
@@ -9098,7 +9144,9 @@ right reduced object explicit: first contract load-free degree-two runs, then
 study the exposed-load and branch skeleton.  By
 Corollary~\ref{cor:horizontal-tree-skeletons-carry-signed-cut-flow}, this
 skeleton is a signed cut-flow object: every edge is paid for by a nonzero
-left-minus-right load imbalance.
+left-minus-right load imbalance, and
+Corollary~\ref{cor:horizontal-tree-skeleton-leaves-carry-exposed-load} makes
+the skeleton leaves genuine exposed-load endpoints.
 
 \item
 \textbf{Look for a global unjamming deformation.}
