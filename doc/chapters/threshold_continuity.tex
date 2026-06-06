@@ -2049,6 +2049,42 @@ on a cycle, it would be a bridge of the \(\mu>0\) support graph, which we have
 just shown is impossible.
 \end{proof}
 
+\begin{corollary}[Span stresses split into horizontal trees and cyclic cores]
+\label{cor:span-stress-cycle-core-reduction}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(G\) be the
+graph whose edges are the active contact margins with \(\mu_e>0\), and let
+\(G_{\mathrm{cyc}}\) be the subgraph of \(G\) whose edges lie on at least one
+cycle of \(G\).  Every edge of \(G\setminus G_{\mathrm{cyc}}\) has horizontal
+selected side axis and is a cut-flux edge in the sense of
+Corollary~\ref{cor:span-stress-bridges-horizontal}.  Hence every stressed edge
+with tilted selected side axis lies in \(G_{\mathrm{cyc}}\).
+
+More specifically, if
+\[
+  \phi_e=\mu_e(n_e)_y,
+\]
+then the tilted-stress subgraph \(\{e:\phi_e\ne0\}\) is a union of cyclic
+blocks: each of its edges lies on a cycle made entirely of tilted stressed
+edges.  If \(G_{\mathrm{cyc}}\) is empty, then every stress-support component
+is a tree whose stressed edges are all horizontal and whose leaves have
+positive exposed support multiplier.
+\end{corollary}
+
+\begin{proof}
+In a finite graph, an edge lies on no cycle if and only if it is a bridge.
+Thus every edge of \(G\setminus G_{\mathrm{cyc}}\) is covered by
+Corollary~\ref{cor:span-stress-bridges-horizontal}, giving the horizontal
+cut-flux conclusion and excluding tilted selected axes off \(G_{\mathrm{cyc}}\).
+
+The assertion about the subgraph \(\{e:\phi_e\ne0\}\) is exactly
+Corollary~\ref{cor:tilted-stress-vertical-circulation}.  Finally, if
+\(G_{\mathrm{cyc}}\) is empty, then \(G\) is a forest, so each connected
+component is acyclic.  Apply
+Corollary~\ref{cor:acyclic-span-stress-leaves-exposed-horizontal} to each
+component.
+\end{proof}
+
 \begin{corollary}[Span stresses have stressed spanning components]
 \label{cor:normalized-span-stress-spanning-component}
 In the situation of
@@ -2635,6 +2671,10 @@ tilted stressed edge or a hidden leaf must contain a cyclic core.  A future
 no-stress argument can therefore look for geometric reasons why the necessary
 horizontal flux cannot pass through the available tilted cycles or locked
 contacts.
+Corollary~\ref{cor:span-stress-cycle-core-reduction} packages this as a
+cycle-core reduction: the non-cyclic part of a normalized span stress is a
+forest of horizontal cut-flux edges, while the nonhorizontal part is confined
+to tilted circulation cycles.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -7358,7 +7398,11 @@ part of the stress is a vertical circulation, so tilted stressed edges occur
 only in tilted stress cycles.
 Corollary~\ref{cor:span-stress-bridges-horizontal} says that every stressed
 bridge is horizontal cut flux, so every tilted stressed edge belongs to a
-stress cycle.  Equivalently, by
+stress cycle.
+Corollary~\ref{cor:span-stress-cycle-core-reduction} packages the graph-level
+consequence: outside the cyclic core, a normalized span stress is just
+horizontal cut flux through trees; inside the cyclic core, the tilted part is
+vertical circulation.  Equivalently, by
 Corollary~\ref{cor:normalized-span-stress-cycle-or-horizontal-leaf}, a stressed
 span either contains a cyclic core or is a tree span whose stressed edges are
 all horizontal; in the acyclic case,
