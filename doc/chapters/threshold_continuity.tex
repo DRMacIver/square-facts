@@ -1628,6 +1628,125 @@ identifies positive flat intervals with positive-width inactive width
 minimizers, giving the equivalence with the third assertion.
 \end{proof}
 
+\begin{definition}[Smooth active chart for a packing]
+\label{def:smooth-active-packing-chart}
+Fix a labelled packing with centers \(P_i=(x_i,y_i)\), and write its
+horizontal span as \(A>0\).  A \emph{smooth active chart} at this packing
+consists of local \(C^1\) coordinates \(z\) for the centers and orientations,
+together with two additional variables \(\ell,w\), and finitely many \(C^1\)
+inequality functions
+\[
+  g_s(\ell,w,z)\geq0\qquad(s\in S),
+\]
+with the following properties near the given packing.
+\begin{enumerate}
+\item The given packing is represented by
+\[
+  \ell=\min_i x_i,\qquad w=A.
+\]
+\item The inequalities
+\[
+  x_i-\ell\geq0,\qquad \ell+w-x_i\geq0
+\]
+are included separately, so that \(w\) is an upper bound for the horizontal
+center span.
+\item Every nearby point satisfying these span inequalities and all
+\(g_s\geq0\) represents an interior-disjoint packing.  The functions
+\(g_s\) may include chosen side-axis separation margins for square pairs and
+the support-sign inequalities needed to make those margins smooth in the
+chosen orientation coordinates.
+\end{enumerate}
+\end{definition}
+
+Thus a smooth active chart is not meant to describe all nearby packings.  It
+describes one smooth branch of the finite semialgebraic local model obtained
+by choosing separating side axes and support signs.  This is exactly the level
+at which the later rotating and support-linear tests work.
+
+\begin{proposition}[Inactive minimizers have Fritz John span stresses]
+\label{prop:inactive-minimizer-fritz-john-stress}
+Let a labelled \(k\)-packing have horizontal center span \(A>0\), vertical
+center span \(B<Y\), and minimal horizontal center span among all
+\(k\)-packings with vertical center span at most \(Y\).  Fix a smooth active
+chart at this packing.  After shrinking the chart, suppose every point in it
+has vertical center span \(<Y\).  Then there are nonnegative multipliers
+\[
+  \lambda_0,\quad \alpha_i,\quad \beta_i,\quad \mu_s
+  \qquad(1\leq i\leq k,\ s\in S),
+\]
+not all zero, such that
+\[
+\begin{aligned}
+  0={}&
+  \lambda_0\,dw
+  -\sum_i\alpha_i\,d(x_i-\ell)
+  -\sum_i\beta_i\,d(\ell+w-x_i)
+  -\sum_{s\in S}\mu_s\,dg_s
+\end{aligned}
+\]
+at the given packing, and complementary slackness holds:
+\[
+  \alpha_i(x_i-\ell)=0,\qquad
+  \beta_i(\ell+w-x_i)=0,\qquad
+  \mu_s g_s=0 .
+\]
+Consequently, if
+\[
+  L=\{i:x_i=\min_jx_j\},\qquad
+  R=\{i:x_i=\max_jx_j\},
+\]
+then
+\[
+  \sum_{i\in L}\alpha_i=\sum_{j\in R}\beta_j=\lambda_0 .
+\]
+In particular, either \(\lambda_0>0\), in which case the multipliers can be
+normalized so that the total left support and total right support are both
+\(1\), or \(\lambda_0=0\), in which case the chart has an abnormal
+certificate supported entirely on active separation and support-sign
+constraints.
+\end{proposition}
+
+\begin{proof}
+Because the original packing has vertical span \(B<Y\), the vertical span
+remains \(<Y\) throughout a sufficiently small neighbourhood in the chart.
+Every chart-feasible point is therefore an admissible competitor for the
+height-capped minimization problem.  Since the given packing is globally
+minimal for horizontal span under that height cap, the point
+\((\ell,w,z)\) is a local minimizer of the smooth finite-dimensional problem
+\[
+  \text{minimize }w
+\]
+subject to
+\[
+  x_i-\ell\geq0,\qquad \ell+w-x_i\geq0,\qquad g_s\geq0 .
+\]
+The Fritz John multiplier rule for a finite \(C^1\) inequality-constrained
+problem gives nonnegative multipliers, not all zero, satisfying the displayed
+stationarity equation and complementary slackness.
+
+It remains only to read off the coefficients of the auxiliary span variables.
+The coefficient of \(d\ell\) in the stationarity equation is
+\[
+  \sum_i\alpha_i-\sum_i\beta_i,
+\]
+so the total left and right span multipliers are equal.  The coefficient of
+\(dw\) is
+\[
+  \lambda_0-\sum_i\beta_i,
+\]
+so \(\sum_i\beta_i=\lambda_0\).  Complementary slackness removes all
+non-exposed indices from these sums: \(\alpha_i=0\) unless \(i\in L\), and
+\(\beta_i=0\) unless \(i\in R\).  This gives the displayed equality.
+\end{proof}
+
+This proposition is the variational counterpart of the more explicit Farkas
+certificates below.  It says that a positive-width inactive minimizer cannot
+merely be rigid in an informal sense: in every smooth active branch it carries
+either a normalized stress balancing the two exposed sides, or an abnormal
+certificate caused by singular active constraints.  A non-enumerative proof of
+Conjecture~\ref{conj:no-inactive-width-minimizers} could therefore aim to
+rule out these two alternatives geometrically.
+
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
 Let a \(k\)-packing have horizontal center span \(A>0\) and vertical center
@@ -6298,14 +6417,14 @@ Fix \(k\) and a height cap \(Y\), and minimize the horizontal span among
 \(k\)-packings whose vertical span is at most \(Y\).  At a positive-width
 inactive minimizer the height constraint has slack, so the active constraints
 are the left and right supports and the touching constraints between squares.
-The semialgebraic compactness and algebraicity results make it plausible that
-one can choose a minimal active set and write first-order optimality as a
-finite multiplier certificate.  The desired theorem would say that no such
-certificate can exist unless either the vertical span constraint is active or
-the packing falls into one of the already excluded axis-parallel or locally
-squeezable regimes.  This is the cleanest possible endpoint for the current
-approach: contact data would appear only as the support of a stress, not as
-cases to be enumerated.
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress} gives the first
+formal version of this idea: in every smooth active chart there is either a
+normalized span stress balancing the two exposed sides, or an abnormal
+certificate supported on singular active constraints.  The desired next theorem
+would say that neither alternative can occur unless the packing falls into one
+of the already excluded axis-parallel or locally squeezable regimes.  This is
+the cleanest possible endpoint for the current approach: contact data would
+appear only as the support of a stress, not as cases to be enumerated.
 
 \item
 \textbf{A geometric stress obstruction.}
