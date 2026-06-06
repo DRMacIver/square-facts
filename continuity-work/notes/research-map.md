@@ -110,8 +110,9 @@ one-sign regime the selected-axis biases split: the `ell`-weighted horizontal
 bias points with the tangential sign, while the `|t|`-weighted horizontal bias
 points against it.  Equivalently, after splitting selected axes by horizontal
 side, the `ell`-weighted and `|t|`-weighted projection winners are opposite
-side classes.  In the clean survivor case with no vertical selected axes and
-no outside angular
+side classes; in particular, the `|t|`-winning side contains an edge with
+larger `|t|/ell` than some edge on the `ell`-winning side.  In the clean
+survivor case with no vertical selected axes and no outside angular
 compensation at side-crossing vertices, there must be at least two repeated
 isolated torque-opposition vertices.  The current local alternative is
 explicit: either the two incident cycle margins

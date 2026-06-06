@@ -72,6 +72,9 @@ Tilted-cycle branch:
   splitting the selected axes by horizontal side relative to the tangential
   sign: the `ell`-weighted and `|t|`-weighted projection winners are opposite
   side classes;
+- `cor:one-sign-tangency-side-ratio-inversion` converts that side split into
+  a ratio statement: the `|t|`-winning side contains an edge with larger
+  `|t|/ell` than some edge on the `ell`-winning side;
 - `cor:tilted-cycles-side-or-sign-variation` packages these one-sided
   obstructions as a dichotomy: every directed tilted cycle has either
   tangential sign variation or selected axes leaning to both horizontal sides;
@@ -154,8 +157,8 @@ Horizontal-span branch:
    remaining difficulty is transported-normal torque arms with free tangential
    center offsets.  After subtracting the bounded support corrections, these
    offsets are constrained by the tangential-closure identity, the
-   downward-tangency imbalance, the one-sign side-split bias reversal, and the
-   clean-cycle repeated torque-opposition normal form; they should either
+   downward-tangency imbalance, the one-sign side-to-side ratio inversion, and
+   the clean-cycle repeated torque-opposition normal form; they should either
    force a tangential transition, a vertical selected axis, an
    off-cycle/support-sign angular compensation term, or feed a horizontal span
    obstruction.

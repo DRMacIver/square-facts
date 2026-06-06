@@ -244,6 +244,10 @@ What is known:
   selected axes into the two horizontal sides relative to the tangential sign:
   one side wins the `ell`-weighted projection, while the opposite side wins
   the `|t|`-weighted projection;
+- `cor:one-sign-tangency-side-ratio-inversion` turns this into a side-to-side
+  ratio inversion: some edge on the `|t|`-winning side has larger
+  tangential-to-normal ratio `|t|/ell` than some edge on the `ell`-winning
+  side;
 - equivalently for later use,
   `cor:tilted-cycles-side-or-sign-variation` packages this as a dichotomy:
   every directed tilted cycle has either tangential sign variation or
@@ -296,6 +300,7 @@ Primary labels:
 - `cor:one-sign-tangency-forces-two-sided-axes`
 - `cor:one-sign-tangency-opposite-weighted-side-biases`
 - `cor:one-sign-tangency-side-split-bias`
+- `cor:one-sign-tangency-side-ratio-inversion`
 - `cor:tilted-cycles-side-or-sign-variation`
 - `cor:tilted-cycles-have-transition-indices`
 - `cor:no-tangential-transitions-one-sign-tangency`
@@ -351,10 +356,13 @@ weighted side biases by
 selected axes lean with the tangential sign, while the `|t|`-weighted selected
 axes lean against it.  The side-split version
 `cor:one-sign-tangency-side-split-bias` says this as a competition between the
-two strict side classes.  A promising next lemma is to show that repeated
-isolated torque opposition cannot transport this side-split bias reversal
-around all side-crossing vertices unless there is a vertical selected axis, a
-tangential transition, or an off-cycle/support-sign angular compensation term.
+two strict side classes, and
+`cor:one-sign-tangency-side-ratio-inversion` forces a corresponding
+side-to-side inversion of the ratios `|t|/ell`.  A promising next lemma is to
+show that repeated isolated torque opposition cannot transport this ratio
+inversion around all side-crossing vertices unless there is a vertical
+selected axis, a tangential transition, or an off-cycle/support-sign angular
+compensation term.
 
 ## Horizontal Selected-Axis Spans
 

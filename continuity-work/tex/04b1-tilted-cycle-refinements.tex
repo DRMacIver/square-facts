@@ -269,6 +269,56 @@ Since both displayed differences are strictly positive, the positive and
 negative side classes must both be nonempty.
 \end{proof}
 
+\begin{corollary}[One-sign tangency has side-to-side ratio inversion]
+\label{cor:one-sign-tangency-side-ratio-inversion}
+In the situation of
+Corollary~\ref{cor:one-sign-tangency-side-split-bias}, there are indices
+\[
+  q_+\in I_+,\qquad q_-\in I_-,
+\]
+such that
+\[
+  \frac{|t_{q_-}|}{\ell_{q_-}}
+  >
+  \frac{|t_{q_+}|}{\ell_{q_+}} .
+\]
+Thus some edge on the \(|t|\)-winning side has a larger tangential-to-normal
+ratio than some edge on the \(\ell\)-winning side.
+\end{corollary}
+
+\begin{proof}
+Put
+\[
+  A_\pm=\sum_{q\in I_\pm}\ell_q |(m_q)_x|,
+  \qquad
+  B_\pm=\sum_{q\in I_\pm}|t_q| |(m_q)_x|.
+\]
+Corollary~\ref{cor:one-sign-tangency-side-split-bias} gives
+\[
+  A_+>A_-,
+  \qquad
+  B_->B_+ .
+\]
+Suppose, for contradiction, that every ratio on \(I_-\) is at most every
+ratio on \(I_+\).  Let
+\[
+  r=\min_{q\in I_+}\frac{|t_q|}{\ell_q}.
+\]
+The tangential coefficients have one strict sign, so \(r>0\).  By the
+contrary assumption,
+\[
+  B_-\leq r A_-,
+  \qquad
+  B_+\geq r A_+ .
+\]
+Since \(A_+>A_-\), this gives
+\[
+  B_+ \geq rA_+ > rA_- \geq B_-,
+\]
+contradicting \(B_->B_+\).  Hence some \(I_-\)-edge has larger
+\(|t|/\ell\) ratio than some \(I_+\)-edge.
+\end{proof}
+
 \begin{corollary}[Tilted cycles have side or sign variation]
 \label{cor:tilted-cycles-side-or-sign-variation}
 In the situation of
