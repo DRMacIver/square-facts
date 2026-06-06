@@ -2205,6 +2205,68 @@ made entirely of edges with \(\phi\ne0\).  This cycle is contained in the same
 stress-support component \(C\), and all of its selected side axes are tilted.
 \end{proof}
 
+\begin{corollary}[Singular stresses with exposed load reduce to span stresses]
+\label{cor:singular-stress-positive-load-reduces-to-span-stress}
+Let a side-axis smooth active chart carry a finite singular stress certificate
+as in Proposition~\ref{prop:irregular-active-chart-singular-stress}.  Write
+the left-support, right-support, and side-axis separation coefficients as
+\(a_i,b_j,c_e\), and put
+\[
+  \tau=\sum_{i:x_i=\ell}a_i .
+\]
+Then
+\[
+  \tau=\sum_{j:x_j=\ell+w}b_j .
+\]
+If \(\tau=0\), all left- and right-support coefficients vanish, so the
+certificate is supported only on active separations and active support-sign
+constraints.  If \(\tau>0\), then after dividing all coefficients by
+\(\tau\), the separation coefficients satisfy the same normalized force
+balance and exposed-support normalization as a normalized span stress.
+Consequently at least one of the following alternatives holds for this
+normalized singular stress.
+\begin{enumerate}
+\item A stress-support component meeting both exposed sides contains a cycle
+all of whose edges have tilted selected side axes.
+\item A stress-support component meeting both exposed sides has positive total
+support multiplier on each side and every stressed edge in that component has
+horizontal selected side axis.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The coefficient of \(d\ell\) in the singular-stress identity is
+\[
+  -\sum_{i:x_i=\ell}a_i+\sum_{j:x_j=\ell+w}b_j ,
+\]
+so the two support totals are equal.  If this common total is \(0\), then all
+left- and right-support coefficients vanish because they are nonnegative.
+
+Now suppose \(\tau>0\), and divide the singular stress by \(\tau\).  The
+coefficient of the center differential \(dP_r\) in
+\[
+  \sum_i a_i\,d(x_i-\ell)
+  +\sum_j b_j\,d(\ell+w-x_j)
+  +\sum_e c_e\,dg_e
+  +\sum_s c_s\,dg_s
+  =0
+\]
+is
+\[
+  (a_r-b_r)e_x
+  -\sum_{e:i(e)=r}c_e n_e
+  +\sum_{e:j(e)=r}c_e n_e .
+\]
+Multiplying by \(-1\) gives exactly the force-balance equation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, with
+\(\alpha_r=a_r/\tau\), \(\beta_r=b_r/\tau\), and \(\mu_e=c_e/\tau\).  The
+support totals are normalized to \(1\).  The proofs of
+Corollaries~\ref{cor:tilted-stress-vertical-circulation},
+\ref{cor:normalized-span-stress-spanning-component}, and
+\ref{cor:span-stress-tilted-cycle-or-horizontal-span} use only these
+force-balance and normalization identities, so they apply verbatim.
+\end{proof}
+
 \begin{corollary}[Regular inactive minimizers have tilted cycles or horizontal spans]
 \label{cor:regular-inactive-tilted-cycle-or-horizontal-span}
 In the situation of
@@ -2245,28 +2307,30 @@ from a finite local cover of the packing space near the witness.  Then at
 least one of the following alternatives holds.
 \begin{enumerate}
 \item The chart is irregular and carries a finite singular stress certificate
-supported on its active left-support, right-support, separation, and
-support-sign constraints, as in
-Proposition~\ref{prop:irregular-active-chart-singular-stress}.
-\item The chart is regular and its normalized KKT span stress has a
-stress-support component meeting both exposed sides and containing a cycle all
-of whose edges have tilted selected side axes.
-\item The chart is regular and its normalized KKT span stress has a
-stress-support component meeting both exposed sides, with positive total
-support multiplier on each side, such that every stressed edge in that
-component has horizontal selected side axis.
+whose left- and right-support coefficients all vanish; equivalently, the
+certificate is supported only on active separations and active support-sign
+constraints.
+\item The chart carries either a normalized KKT span stress or a positive-load
+normalized singular stress whose stress-support component meets both exposed
+sides and contains a cycle all of whose edges have tilted selected side axes.
+\item The chart carries either a normalized KKT span stress or a positive-load
+normalized singular stress whose stress-support component meets both exposed
+sides, with positive total support multiplier on each side, such that every
+stressed edge in that component has horizontal selected side axis.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
 The algebraic inactive minimizer is supplied by
 Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Now fix a smooth
-active chart of the stated kind.  If the chart is irregular, the first
-alternative is exactly
-Proposition~\ref{prop:irregular-active-chart-singular-stress}.  If the chart
-is regular, then
+active chart of the stated kind.  If the chart is regular, then
 Corollary~\ref{cor:regular-inactive-tilted-cycle-or-horizontal-span} gives the
-second or third alternative.
+second or third alternative.  If the chart is irregular,
+Proposition~\ref{prop:irregular-active-chart-singular-stress} gives a finite
+singular stress.  If its exposed support total is zero, the first alternative
+holds.  If its exposed support total is positive,
+Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress} gives
+the second or third alternative.
 \end{proof}
 
 \begin{corollary}[Finite branchwise obstruction criterion for continuity]
@@ -2277,15 +2341,15 @@ Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}, and for every
 side-axis smooth active chart in the finite local cover supplied by
 Lemma~\ref{lem:side-axis-charts-finite-local-cover}.
 \begin{enumerate}
-\item No such chart carries a finite singular stress certificate supported on
-its active left-support, right-support, separation, and support-sign
-constraints.
-\item No regular such chart has a normalized KKT span stress with a
-stress-support component meeting both exposed sides and containing a tilted
-selected-axis cycle.
-\item No regular such chart has a normalized KKT span stress with a
-stress-support component meeting both exposed sides, positive total support
-multiplier on each side, and only horizontal selected axes.
+\item No irregular such chart carries a finite singular stress certificate
+whose left- and right-support coefficients all vanish.
+\item No such chart carries a normalized KKT span stress or positive-load
+normalized singular stress with a stress-support component meeting both
+exposed sides and containing a tilted selected-axis cycle.
+\item No such chart carries a normalized KKT span stress or positive-load
+normalized singular stress with a stress-support component meeting both
+exposed sides, positive total support multiplier on each side, and only
+horizontal selected axes.
 \end{enumerate}
 Then \(\mathcal T_k\) is continuous.  Consequently the full continuity
 conjecture follows if these three exclusions can be proved uniformly for all
@@ -2869,8 +2933,10 @@ side-axis margins.
 Combining this with the irregular-chart singular stress alternative gives
 Corollary~\ref{cor:discontinuity-finite-stress-obstruction}: any discontinuity
 has an algebraic inactive-minimizer witness, and every side-axis chart at that
-witness is forced into a finite singular stress, a tilted stressed cycle, or a
-horizontal selected-axis spanning stress.
+witness is forced into a pure internal singular stress, a tilted stressed
+cycle, or a horizontal selected-axis spanning stress.  Positive-load singular
+stresses have already been normalized into the last two alternatives by
+Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress}.
 Lemma~\ref{lem:side-axis-charts-finite-local-cover} ensures that these
 side-axis charts can be taken from a finite local cover, so this is a finite
 branchwise obstruction rather than an additional global choice.
@@ -7574,18 +7640,22 @@ payoff.
 Corollary~\ref{cor:discontinuity-finite-stress-obstruction} is the cleanest
 target: every discontinuity gives an algebraic inactive minimizer, and every
 side-axis chart in a finite local cover carries one of three certificates:
-singular stress, tilted stressed cycle, or horizontal selected-axis spanning
-stress.  The most direct route to continuity is therefore to prove that none
-of these certificates is compatible with positive-width inactivity.  This is
-made precise in
+pure internal singular stress, tilted stressed cycle, or horizontal
+selected-axis spanning stress.  The most direct route to continuity is
+therefore to prove that none of these certificates is compatible with
+positive-width inactivity.  This is made precise in
 Corollary~\ref{cor:finite-branchwise-obstruction-continuity-criterion}.
 
 \item
 \textbf{Understand singular stresses rather than enumerate singular charts.}
 The irregular alternative is the least geometric part of the current
-trichotomy.  A useful next theorem would convert any singular stress in a
-side-axis chart into either a genuine squeeze or one of the same normalized
-span-stress patterns that occur in the regular case.
+trichotomy.  Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress}
+already converts every singular stress with positive exposed load into the
+same normalized span-stress patterns that occur in the regular case.  What
+remains is the pure internal singularity: a finite nonnegative dependence
+among active separations and support-sign constraints, with no left or right
+support load.  A useful next theorem would convert that internal singularity
+into either a genuine squeeze or an impossible local degeneracy.
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
@@ -7687,8 +7757,10 @@ Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}, this gives the
 finite trichotomy of
 Corollary~\ref{cor:discontinuity-finite-stress-obstruction}: a discontinuity
 must produce an algebraic inactive minimizer whose side-axis charts carry a
-singular stress, a tilted stressed cycle, or a horizontal selected-axis
-spanning stress.
+pure internal singular stress, a tilted stressed cycle, or a horizontal
+selected-axis spanning stress.  Singular stresses with positive exposed load
+are not a separate case, by
+Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress}.
 The side-axis chart family is finite by
 Lemma~\ref{lem:side-axis-charts-finite-local-cover}, so a proof of continuity
 can aim at ruling out these three finite branchwise certificates.
