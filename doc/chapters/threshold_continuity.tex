@@ -1976,6 +1976,81 @@ is \(1+2h(t)<1+2h(0)\), while the vertical center span stays \(0\).  This
 gives the required left squeeze.
 \end{proof}
 
+\begin{proposition}[Alternating horizontal-lock chains squeeze]
+\label{prop:alternating-horizontal-lock-chain-squeezes}
+Let \(m\geq1\).  For \(0\leq i\leq m\), choose an angle
+\(\theta_i\in[0,\pi/2]\), and write
+\[
+  h_i=\frac{\cos\theta_i+\sin\theta_i}{2}.
+\]
+Assume that at least one \(\theta_i\) lies in \((0,\pi/2)\), and that no two
+consecutive angles both lie in \((0,\pi/2)\).  Place centers on a horizontal
+line by
+\[
+  P_0=(0,0),\qquad
+  P_{i+1}-P_i=(h_i+h_{i+1},0)\quad(0\leq i<m),
+\]
+and give the \(i\)-th square side axes
+\[
+  (\cos\theta_i,\sin\theta_i),\qquad(-\sin\theta_i,\cos\theta_i).
+\]
+Then the adjacent contacts form a horizontal-lock chain from the first center
+to the last, but the chain packing is left-squeezable.
+\end{proposition}
+
+\begin{proof}
+For adjacent squares, the horizontal support radii are \(h_i\) and \(h_{i+1}\),
+so the horizontal axis separates them with zero margin.  Since no two
+consecutive angles are both genuinely tilted, one of the two adjacent squares
+is axis-parallel.  The horizontal axis is therefore a side axis of one of the
+two squares.
+
+We check that no nonhorizontal side axis is tight.  If both squares are
+axis-parallel, the only other side axis is vertical, and the centers have the
+same vertical coordinate, so the vertical projection is \(0\) while the
+vertical support-radius sum is \(1\).  If exactly one square is tilted, let
+\(n\) be one of its two side axes.  The projection of the center difference
+onto \(n\) is
+\[
+  (h_i+h_{i+1})|n_x|,
+\]
+whereas the support-radius sum in direction \(n\) is \(h_i+h_{i+1}\).  Since
+the tilted square has \(|n_x|<1\), this nonhorizontal side axis is not tight.
+Thus every adjacent contact is horizontally locked.
+
+Nonadjacent pairs are also disjoint.  If \(j\geq i+2\), then the horizontal
+distance from \(P_i\) to \(P_j\) is
+\[
+  h_i+h_j+2\sum_{i<r<j}h_r,
+\]
+which is strictly larger than the horizontal support-radius sum \(h_i+h_j\).
+
+Now choose an index \(q\) with \(0<\theta_q<\pi/2\).  For small \(t\geq0\),
+put
+\[
+  \theta_q(t)=
+  \begin{cases}
+    \theta_q-t, & \theta_q<\pi/4,\\
+    \theta_q+t, & \theta_q\geq\pi/4,
+  \end{cases}
+\]
+and keep all other angles fixed.  Let \(h_q(t)\) be the corresponding
+horizontal support radius.  Then \(h_q(t)<h_q\) for every sufficiently small
+positive \(t\); the decrease is quadratic when \(\theta_q=\pi/4\) and linear
+otherwise.
+
+Rebuild the centers from the same recurrence using the perturbed support
+radii.  The adjacent contacts remain separated by the horizontal axis with
+zero margin, and the nonadjacent horizontal margins remain positive for small
+\(t\).  The vertical center span remains \(0\).  The total horizontal span is
+\[
+  h_0+h_m+2\sum_{0<r<m}h_r,
+\]
+so decreasing \(h_q\) decreases this span, with coefficient \(1\) if \(q\) is
+an endpoint and coefficient \(2\) otherwise.  Hence the chain is
+left-squeezable.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -3189,8 +3264,11 @@ tests.  The horizontal-lock diagnostic reported a spanning horizontal-lock
 component in all \(300\) cases.  Thus a mixed horizontal-lock span is not, by
 itself, a plausible jump mechanism; it still has to evade the stronger
 rotating-squeeze deformation.  This is consistent with
-Proposition~\ref{prop:mixed-horizontal-lock-triple-squeezes}: the smallest
-mixed locked path is already a finite-order false obstruction.
+Proposition~\ref{prop:mixed-horizontal-lock-triple-squeezes} and
+Proposition~\ref{prop:alternating-horizontal-lock-chain-squeezes}: the
+smallest mixed locked path, and more generally every isolated alternating
+horizontal-lock chain with a tilted square, is already a finite-order false
+obstruction.
 
 The saved witness candidates in \texttt{witnesses/candidates} also give no
 current obstruction to the local criteria: running
