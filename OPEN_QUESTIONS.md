@@ -155,14 +155,15 @@ The scalar companion `scripts/threshold_jump_shelf_scan.py` now records the
 lower-left shelf scan separately from the contact-graph search.  Its default
 sampled run applies the exact-strip, center-bound, rotated-lattice,
 exact sampled-coset, diagonal-chain, alternating-chain, odd two-column,
-tiled corner-center, rectangular sheared-grid, and bounded alternating-axis
-zigzag obstructions, together with the diagonal shelf position, exact small
-thresholds for `k <= 4` inside the recursive filters, the ordered small-block
-lower bound from the exact thresholds for `k <= 4`, the middle-line chord
-strip lower bound, and the endpoint-line chord strip lower bound at the
-threshold point and along the symmetric shelf, the recursive stacked-boundary
-obstruction, and the catalogued finite layered-row construction points, to
-possible `(a,c)` shelf corners.  The bounded zigzag filter checks
+tiled corner-center, half-tiled corner-center, rectangular sheared-grid, and
+bounded alternating-axis zigzag obstructions, together with the diagonal shelf
+position, exact small thresholds for `k <= 4` inside the recursive filters,
+the ordered small-block lower bound from the exact thresholds for `k <= 4`,
+the middle-line chord strip lower bound, and the endpoint-line chord strip
+lower bound at the threshold point and along the symmetric shelf, the
+recursive stacked-boundary obstruction, and the catalogued finite layered-row
+construction points, to possible `(a,c)` shelf corners.  The bounded zigzag
+filter checks
 `1 <= p,q <= 20` and up to four extra gaps by default.  The opt-in
 `--atlas-lower-points atlas/bounds.csv` filter reads the persisted `N_max`
 atlas lower bounds as additional point obstructions; this is a read-only
@@ -212,6 +213,13 @@ between `(1,5)` and `(5,1)`.  This makes a sharper next proof target:
 understand whether the tiled corner-center envelope can be strengthened, or
 combined with the shelf/contact constraints, near its minimal pattern for the
 requested `k`.
+The corresponding half-tiled profile output gives a second short list rather
+than a diffuse set: at `k = 5` the closest minimal half-tiled profiles are
+`(I,J) = (4,1)`, `(2,2)`, and `(1,4)`; at `k = 13` they are mainly the
+balanced `(4,4)` profile plus the long strips `(1,12)` and `(12,1)`; and at
+`k = 16` they are mainly `(3,7)` and `(7,3)`.  This suggests looking for a
+strengthening of the parity-grid envelope or a contact/shelf argument tied to
+these few near-miss half-tiled patterns.
 Adding `--atlas-lower-points atlas/bounds.csv` to the same run lowers the
 survivor range to 156 through 446, with survivors still present for every
 tested `k`.  The profile makes the remaining gaps more precise: the largest

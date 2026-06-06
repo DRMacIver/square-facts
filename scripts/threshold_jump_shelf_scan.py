@@ -26,7 +26,8 @@ obstructions proved in the book:
 * recursive stacked-boundary rows, with an optional sampled separated-sum
   filter.
 * survivor profiles by side band, diagonal side, and floor box.
-* nearest minimal-count tiled corner-center profiles for surviving samples.
+* nearest minimal-count tiled and half-tiled corner-center profiles for
+  surviving samples.
 
 The script is deliberately not an atlas source step.  It does not import
 witnesses, update CSVs, certify bounds, or participate in atlas closure.
@@ -1164,7 +1165,8 @@ def survivor_tiled_profile(point: ShelfPoint, k: int) -> str:
         for n in range(1, limit + 1)
         if tiled_corner_count(m, n) >= k
     )
-    best: tuple[float, int, int] | None = None
+    best_margin = -math.inf
+    best_pair: tuple[int, int] | None = None
     for m in range(1, limit + 1):
         for n in range(1, limit + 1):
             if tiled_corner_count(m, n) != min_count:
@@ -1172,12 +1174,37 @@ def survivor_tiled_profile(point: ShelfPoint, k: int) -> str:
             margin = 1.0 - (m * m) / (point.a * point.a) - (
                 n * n
             ) / (point.c * point.c)
-            candidate = (margin, m, n)
-            if best is None or candidate < best:
-                best = candidate
-    assert best is not None
-    _, m, n = best
+            if best_pair is None or margin > best_margin:
+                best_margin = margin
+                best_pair = (m, n)
+    assert best_pair is not None
+    m, n = best_pair
     return f"m={m} n={n} count={min_count}"
+
+
+def survivor_half_tiled_profile(point: ShelfPoint, k: int) -> str:
+    limit = max(1, 2 * k)
+    min_count = min(
+        half_tiled_corner_count(horizontal_steps, vertical_steps)
+        for horizontal_steps in range(1, limit + 1)
+        for vertical_steps in range(1, limit + 1)
+        if half_tiled_corner_count(horizontal_steps, vertical_steps) >= k
+    )
+    best_margin = -math.inf
+    best_pair: tuple[int, int] | None = None
+    for horizontal_steps in range(1, limit + 1):
+        for vertical_steps in range(1, limit + 1):
+            if half_tiled_corner_count(horizontal_steps, vertical_steps) != min_count:
+                continue
+            margin = 1.0 - (horizontal_steps / (2.0 * point.a)) ** 2 - (
+                vertical_steps / (2.0 * point.c)
+            ) ** 2
+            if best_pair is None or margin > best_margin:
+                best_margin = margin
+                best_pair = (horizontal_steps, vertical_steps)
+    assert best_pair is not None
+    horizontal_steps, vertical_steps = best_pair
+    return f"I={horizontal_steps} J={vertical_steps} count={min_count}"
 
 
 def limited_counter_items(
@@ -1253,6 +1280,15 @@ def parse_args() -> argparse.Namespace:
         default=6,
         help=(
             "Number of nearest minimal-count tiled corner-center profiles "
+            "to print per k; use 0 for all profiles."
+        ),
+    )
+    parser.add_argument(
+        "--survivor-half-tiled-profile-limit",
+        type=int,
+        default=6,
+        help=(
+            "Number of nearest minimal-count half-tiled corner-center profiles "
             "to print per k; use 0 for all profiles."
         ),
     )
@@ -1428,6 +1464,16 @@ def main() -> None:
             print(f"  survivor-tiled-profile {profile}: {count}")
         if tiled_remainder:
             print(f"  survivor-tiled-profile other: {tiled_remainder}")
+        half_tiled_profiles = Counter(
+            survivor_half_tiled_profile(point, k) for point in survivors
+        )
+        half_tiled_items, half_tiled_remainder = limited_counter_items(
+            half_tiled_profiles, args.survivor_half_tiled_profile_limit
+        )
+        for profile, count in half_tiled_items:
+            print(f"  survivor-half-tiled-profile {profile}: {count}")
+        if half_tiled_remainder:
+            print(f"  survivor-half-tiled-profile other: {half_tiled_remainder}")
         reason_items = reasons.most_common()
         if args.reason_limit > 0:
             reason_items = reason_items[: args.reason_limit]
