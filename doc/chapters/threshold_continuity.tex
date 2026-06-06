@@ -3286,6 +3286,10 @@ even simpler geometric consequence in the same isolated setting: such a path
 cannot run monotonically from left to right.  It must backtrack in horizontal
 coordinate, so any surviving acyclic stress path has either attached
 interference or a genuinely zigzagging signed projection pattern.
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-extreme} then
+records the sign-run cost of this zigzagging: consecutive forward steps force
+minimal horizontal support at the middle vertex, while consecutive backward
+steps force a diagonal middle vertex.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -6721,6 +6725,67 @@ If the sequence is not strictly increasing and has no equal adjacent values,
 some adjacent step must be a decrease.
 \end{proof}
 
+\begin{corollary}[Backtracking runs force diagonal vertices]
+\label{cor:isolated-acyclic-stress-backtracking-runs-extreme}
+In the situation of
+Corollary~\ref{cor:inactive-isolated-acyclic-stress-paths-backtrack}, let
+\(\epsilon_q\in\{-1,1\}\) be the signs in the signed projection-touching
+equations along the isolated acyclic stress path:
+\[
+  x_{i_{q+1}}-x_{i_q}
+  =
+  \epsilon_q\bigl(h_{i_q}^x+h_{i_{q+1}}^x\bigr).
+\]
+Then
+\[
+  \epsilon_0=\epsilon_{m-1}=1,
+\]
+and some \(\epsilon_q\) is negative.  Moreover, for every interior vertex
+\(i_q\) with \(0<q<m\),
+\[
+  \epsilon_{q-1}=\epsilon_q=1
+  \quad\Longrightarrow\quad
+  h_{i_q}^x=\frac12,
+\]
+while
+\[
+  \epsilon_{q-1}=\epsilon_q=-1
+  \quad\Longrightarrow\quad
+  h_{i_q}^x=\frac1{\sqrt2}.
+\]
+Consequently every maximal run of negative signs is bracketed by positive
+signs, and any such run of length at least \(2\) contains an interior path
+vertex with maximal horizontal support radius \(1/\sqrt2\).  If no interior
+vertex of the path has maximal horizontal support radius, then every
+backtracking run is a single edge.
+\end{corollary}
+
+\begin{proof}
+Since \(i_0\) is left-exposed, no center has smaller \(x\)-coordinate than
+\(x_{i_0}\).  Adjacent centers on the path cannot have equal \(x\)-coordinate
+by Lemma~\ref{lem:horizontal-selected-margins-projection-equalities}.  Hence
+\(x_{i_1}>x_{i_0}\), so \(\epsilon_0=1\).  The same argument at the
+right-exposed endpoint gives \(x_{i_m}>x_{i_{m-1}}\), hence
+\(\epsilon_{m-1}=1\).  Corollary~\ref{cor:inactive-isolated-acyclic-stress-paths-backtrack}
+gives at least one negative sign.
+
+For an interior vertex, the signed path coefficient is
+\[
+  c_q=\epsilon_{q-1}+\epsilon_q .
+\]
+If the two adjacent signs are both positive, then \(c_q=2>0\), so
+Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme} gives
+\(h_{i_q}^x=1/2\).  If the two adjacent signs are both negative, then
+\(c_q=-2<0\), and the same corollary gives
+\(h_{i_q}^x=1/\sqrt2\).
+
+Because the sign sequence begins and ends with \(+1\), every maximal negative
+run is bracketed by positive signs.  A negative run of length at least \(2\)
+has an interior vertex between two negative edges, so the previous paragraph
+forces maximal horizontal support radius there.  The final assertion is the
+contrapositive.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -8173,6 +8238,10 @@ Corollary~\ref{cor:inactive-isolated-acyclic-stress-paths-backtrack} removes
 the monotone isolated case entirely, using the projection-touching chain
 squeeze.  Thus an acyclic horizontal stress obstruction must either interact
 with additional contacts off the path or contain a horizontal backtrack.
+The sign sequence of an isolated survivor is also constrained by
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-extreme}: it
+starts and ends with forward steps, and any backtracking run longer than one
+edge forces a diagonal square at an interior vertex.
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
