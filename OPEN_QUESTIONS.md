@@ -124,11 +124,14 @@ or carry a finite support-linear stress certificate.  Equivalently, inactive
 width minimizers now satisfy the same pointwise local obstruction trichotomy
 as jump-wall packings: pure locked finite stress, no lock span but persistent
 positive potential cycles, or coexistence of a lock span with a mixed
-left-to-right contact component.  It is nevertheless only sufficient, not
-equivalent: a continuous positive flat interval of `T_k` would also create
-inactive minimizers.  A numerical or exact inactive-minimizer candidate should
-therefore be separated into the flat-segment question and the stronger
-one-sided lower-left exclusion needed for an actual jump.
+left-to-right contact component.  In the forest case this collapses further:
+an inactive minimizer must contain a left-to-right horizontal-lock path, and
+each edge on that path is incident to a square with a horizontal side axis.  It
+is nevertheless only sufficient, not equivalent: a continuous positive flat
+interval of `T_k` would also create inactive minimizers.  A numerical or exact
+inactive-minimizer candidate should therefore be separated into the
+flat-segment question and the stronger one-sided lower-left exclusion needed
+for an actual jump.
 
 As a direct probe of this formulation, the existing `target/release/tighten-packing`
 tool can be run with `--objective width --max-b HEIGHT_PLUS_EPS` on saved

@@ -1491,6 +1491,82 @@ the already found spanning horizontal-lock component, this is the third
 alternative.
 \end{proof}
 
+\begin{corollary}[Inactive minimizers need lock spans or nonlocked cycles]
+\label{cor:inactive-width-minimizer-nonlocked-cycle}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, regard
+the packing as lying in its center bounding rectangle, and let \(H\) be its
+horizontal-lock subgraph.  Then either some connected component of \(H\) meets
+both the left-exposed and right-exposed square sets, or the graph consisting
+of the non-horizontally locked contact edges contains a cycle.
+\end{corollary}
+
+\begin{proof}
+The horizontal center span is exactly \(A>0\).  If no horizontal-lock component
+met both exposed sides and the nonlocked contact graph were a forest, then
+Corollary~\ref{cor:nonlocked-contact-forest-squeezing} would make the packing
+left-squeezable in its center bounding rectangle.  This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
+\begin{corollary}[Inactive minimizers need exposure-active nonlocked cycles]
+\label{cor:inactive-width-minimizer-exposure-active-nonlocked-cycle}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, regard
+the packing as lying in its center bounding rectangle, and let \(H\) be its
+horizontal-lock subgraph.  Then either some connected component of \(H\) meets
+both the left-exposed and right-exposed square sets, or the graph of
+non-horizontally locked contact edges contains a cycle whose vertices do not
+all lie in \(H\)-components of the same label \(L\), \(R\), or \(0\), where
+the label records whether the \(H\)-component meets the left-exposed set, the
+right-exposed set, or neither.
+\end{corollary}
+
+\begin{proof}
+If no horizontal-lock component met both exposed sides and every nonlocked
+cycle lay inside \(H\)-components with one common label, then
+Corollary~\ref{cor:exposure-inactive-nonlocked-cycles-squeeze} would make the
+packing left-squeezable.  This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
+\begin{corollary}[Inactive minimizer contact forests have horizontal locks]
+\label{cor:inactive-width-minimizer-forest-horizontal-lock}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, if the
+contact graph is a forest, then some connected component of its
+horizontal-lock subgraph meets both the left-exposed and right-exposed square
+sets.  In particular, there is a path from the left-exposed side to the
+right-exposed side made entirely of horizontally locked contacts.
+\end{corollary}
+
+\begin{proof}
+If no horizontal-lock component met both exposed sides, then
+Corollary~\ref{cor:horizontal-lock-forest-reduction}, applied in the center
+bounding rectangle, would make the packing left-squeezable.  This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.  Since
+the contact graph is a forest, a connected component of the horizontal-lock
+subgraph contains a path between any two of its vertices.
+\end{proof}
+
+\begin{corollary}[Forest inactive-minimizer locked paths are axis-covered]
+\label{cor:inactive-width-minimizer-forest-axis-parallel-square}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, if the
+contact graph is a forest, then there is a path from the left-exposed side to
+the right-exposed side such that every edge of the path is incident to a
+square with a horizontal side axis.  In particular, at least one square in the
+packing has a horizontal side axis.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:inactive-width-minimizer-forest-horizontal-lock}, there is
+a left-to-right path made entirely of horizontally locked contacts.  Apply
+Lemma~\ref{lem:horizontal-lock-axis-parallel-contact} to each edge of this
+path.
+\end{proof}
+
 This variational principle is weaker than
 Conjecture~\ref{conj:global-center-span-squeeze}, which asks every finite
 packing to be locally replaceable by a narrower one.  The variational form is
