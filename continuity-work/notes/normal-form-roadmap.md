@@ -232,6 +232,9 @@ What is known:
 - if all upward selected axes lean weakly to one horizontal side, then
   `cor:one-sided-tilted-cycles-tangential-sign-change` says the tangential
   coefficients must take both signs;
+- conversely, if all tangential coefficients have one weak sign, then
+  `cor:one-sign-tangency-forces-two-sided-axes` says the upward selected axes
+  must lean to both horizontal sides;
 - no directed tilted cycle has one constant upward selected axis throughout;
   hence every such cycle has at least two normal-turning vertices where
   adjacent cycle edges use distinct upward selected axes;
@@ -264,6 +267,7 @@ Primary labels:
 - `cor:directed-tilted-cycles-tangential-closure`
 - `cor:directed-tilted-cycles-downward-tangency`
 - `cor:one-sided-tilted-cycles-tangential-sign-change`
+- `cor:one-sign-tangency-forces-two-sided-axes`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -305,10 +309,10 @@ center offset of the contact, up to a bounded support correction.  The
 transported terms are the hard case, but
 `cor:directed-tilted-cycles-tangential-closure` shows that the same tangential
 coefficients are globally constrained by cycle closure.  A promising next
-lemma would use the stronger downward-tangency imbalance and the one-sided
-sign-change obstruction to show that global cancellation of those tangential
-offsets around a directed tilted cycle forces either a repeated/degenerate
-axis pattern or an off-cycle compensating contact.
+lemma would use the stronger downward-tangency imbalance and the two
+one-sided obstruction corollaries to show that global cancellation of those
+tangential offsets around a directed tilted cycle forces either a
+repeated/degenerate axis pattern or an off-cycle compensating contact.
 
 ## Horizontal Selected-Axis Spans
 

@@ -157,7 +157,10 @@ closure law for those center offsets, and
 vertical imbalance: the tilted cycle must spend downward tangential motion to
 cancel its strict upward normal contribution.  When the upward selected axes
 lean to one horizontal side, `cor:one-sided-tilted-cycles-tangential-sign-change`
-also forces the tangential coefficients to take both signs.
+also forces the tangential coefficients to take both signs; when the
+tangential coefficients have one weak sign,
+`cor:one-sign-tangency-forces-two-sided-axes` forces the axes to lean to both
+horizontal sides.
 
 ### Contacts are one-sided
 

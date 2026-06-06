@@ -103,3 +103,46 @@ an edge with \(t_q(m_q)_x<0\), hence \((m_q)_x<0\) and \(t_q>0\).  The same
 scalar identity now has strictly negative right hand side, so because every
 \((m_p)_y>0\), some \(t_p<0\).
 \end{proof}
+
+\begin{corollary}[One-sign tangency forces axes on both sides]
+\label{cor:one-sign-tangency-forces-two-sided-axes}
+In the situation of
+Corollary~\ref{cor:directed-tilted-cycles-tangential-closure}, suppose that
+the tangential coefficients all have the same weak sign.
+\begin{enumerate}
+\item If \(t_q\geq0\) for every \(q\), then some upward selected axis has
+positive \(x\)-component and some upward selected axis has negative
+\(x\)-component.
+\item If \(t_q\leq0\) for every \(q\), then some upward selected axis has
+positive \(x\)-component and some upward selected axis has negative
+\(x\)-component.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Assume first that \(t_q\geq0\) for every \(q\).  The coefficients are not all
+zero by
+Corollary~\ref{cor:directed-tilted-cycles-tangential-closure}.  The
+downward-tangency corollary gives an edge with \(t_q(m_q)_x<0\), so
+\((m_q)_x<0\).
+
+Since every \((m_p)_y>0\) and at least one \(t_p\) is positive,
+\[
+  \sum_p t_p(m_p)_y>0.
+\]
+The second scalar identity from
+Corollary~\ref{cor:directed-tilted-cycles-tangential-closure} gives
+\[
+  \sum_p\ell_p(m_p)_x=\sum_p t_p(m_p)_y>0.
+\]
+Because every \(\ell_p>0\), this strict positivity forces some
+\((m_p)_x>0\).  Thus the upward selected axes lean to both sides of the
+vertical.
+
+The case \(t_q\leq0\) is symmetric.  Downward tangency gives an edge with
+\((m_q)_x>0\), while
+\[
+  \sum_p\ell_p(m_p)_x=\sum_p t_p(m_p)_y<0
+\]
+forces some \((m_p)_x<0\).
+\end{proof}
