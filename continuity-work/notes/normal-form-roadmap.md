@@ -723,6 +723,10 @@ every height in the open jump shelf has a left neighbourhood in which the
 capacity is exactly `k-1`.  The equivalent wall formulation is
 `cor:first-jump-one-center-capacity-birth`: at each shelf height, the capacity
 jumps from exactly `k-1` just left of the wall to at least `k` at the wall.
+Since the first four thresholds are continuous,
+`cor:minimal-discontinuities-higher-count-capacity-births` packages any global
+counterexample as a least-cardinality one with `k >= 5` and the same
+one-center-birth behaviour.
 
 This converts the first-jump branch into a saturated-lower-count problem.  A
 possible next target is to compare a \(k\)-packing on the shelf wall with the

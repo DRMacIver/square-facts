@@ -218,7 +218,10 @@ height in the open shelf has a left collar of rectangles with capacity exactly
 left it is a saturated \((k-1)\)-packing regime.  Equivalently,
 `cor:first-jump-one-center-capacity-birth` says each shelf height sees the
 capacity jump from exactly `k-1` just left of the wall to at least `k` at the
-wall.
+wall.  Since `\mathcal T_1,\ldots,\mathcal T_4` are continuous,
+`cor:minimal-discontinuities-higher-count-capacity-births` says any global
+counterexample can be chosen with `k >= 5` and with this one-center birth
+normal form.
 
 ## Anti-Direction
 

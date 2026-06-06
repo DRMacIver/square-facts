@@ -803,3 +803,28 @@ Equivalently, \(\Nmax(a,y)\geq k\).  The exact \((k-1)\)-capacity statement
 on a left neighbourhood of \(a\) is precisely the final assertion of
 Corollary~\ref{cor:first-jump-exact-lower-count-collars}.
 \end{proof}
+
+\begin{corollary}[Minimal discontinuities are higher-count capacity births]
+\label{cor:minimal-discontinuities-higher-count-capacity-births}
+If some threshold function \(\mathcal T_k\) is discontinuous, then there is a
+least such \(k\).  This least \(k\) satisfies \(k\geq5\).  Moreover, if
+\(\mathcal T_k\) has a left jump at \(a>0\), with
+\[
+  b=\mathcal T_k(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_k(x),
+\]
+then every \(y\in(b,c)\) has a left neighbourhood on which the capacity is
+exactly \(k-1\), while \(\Nmax(a,y)\geq k\).
+\end{corollary}
+
+\begin{proof}
+If some \(\mathcal T_k\) is discontinuous, choose the least such \(k\).  The
+continuity of \(\mathcal T_1,\mathcal T_2,\mathcal T_3,\mathcal T_4\) follows
+from Proposition~\ref{prop:first-two-global-thresholds},
+Proposition~\ref{prop:global-three-threshold}, and
+Proposition~\ref{prop:global-four-threshold}, so \(k\geq5\).  By minimality,
+\(\mathcal T_j\) is continuous for every \(j<k\).  The final assertion is
+therefore exactly
+Corollary~\ref{cor:first-jump-one-center-capacity-birth}.
+\end{proof}
