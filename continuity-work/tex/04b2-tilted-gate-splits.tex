@@ -60,6 +60,70 @@ conditions are exactly
 and \(|t_p|\leq1/\sqrt2\) by construction.  This is the third alternative.
 \end{proof}
 
+\begin{corollary}[The singleton-small branch has exactly two side transitions]
+\label{cor:singleton-small-branch-two-side-transitions}
+In the situation of
+Corollary~\ref{cor:clean-tilted-cycles-torque-gated-ratio-inversion}, suppose
+that the large support-gate alternative does not occur: no side-transition
+index has two adjacent tangential coefficients larger than \(1/\sqrt2\) and
+satisfies one of the two support-offset alternatives in
+Corollary~\ref{cor:clean-side-transitions-small-or-support-constrained}.
+Suppose also that there are not two distinct cycle-edge indices adjacent to
+side-transition vertices with tangential coefficients of absolute value at
+most \(1/\sqrt2\).
+
+Then there is a unique cycle-edge index \(p\), adjacent to a side-transition
+vertex, such that
+\[
+  |t_p|\leq \frac1{\sqrt2}.
+\]
+The complete set of side-transition indices is
+\[
+  \{p,p+1\}
+\]
+modulo the cycle length.  In particular, if
+\[
+  s_q=\operatorname{sign}\bigl(\varepsilon(m_q)_x\bigr),
+\]
+then
+\[
+  s_p=-s_q
+  \qquad\text{for every }q\ne p .
+\]
+Thus the complementary branch is not an arbitrary repeated-small pattern: it
+is a single small selected-axis edge forming the only excursion into its
+horizontal side class.
+\end{corollary}
+
+\begin{proof}
+Let \(S\) be the set of cycle-edge indices \(p\) such that \(p\) is adjacent
+to a side-transition vertex and \(|t_p|\leq1/\sqrt2\).  The side classes are
+both nonempty by
+Corollary~\ref{cor:no-tangential-transitions-one-sign-tangency}, and there
+are no vertical selected axes in the clean-cycle hypotheses.  Hence there are
+at least two side-transition indices.
+
+At any side-transition index, the first alternative of
+Corollary~\ref{cor:clean-side-transitions-small-or-support-constrained} must
+hold, because the two large support-offset alternatives are ruled out by
+hypothesis.  Thus every side-transition vertex is adjacent to an index in
+\(S\), so \(S\) is nonempty.  The second hypothesis says that \(S\) cannot
+contain two distinct indices.  Hence \(S=\{p\}\) for a unique \(p\).
+
+If \(q\) is any side-transition index, then one of \(q-1\) or \(q\) lies in
+\(S=\{p\}\).  Therefore \(q=p\) or \(q=p+1\).  Since there are at least two
+side-transition indices, both \(p\) and \(p+1\) are side-transition indices.
+This proves that the complete set of side-transition indices is
+\(\{p,p+1\}\).
+
+The sign statement follows because the cyclic side-class word changes sign
+exactly at the transitions \(p\) and \(p+1\).  The transition at \(p\) gives
+\(s_{p-1}=-s_p\), and the transition at \(p+1\) gives
+\(s_{p+1}=-s_p\).  Since there are no other transitions, the sign is constant
+along the complementary cyclic run from \(p+1\) to \(p-1\).  Hence every
+index \(q\ne p\) has \(s_q=-s_p\).
+\end{proof}
+
 \begin{corollary}[One-edge excursions are isolated side runs]
 \label{cor:one-edge-excursions-isolated-side-runs}
 In the third alternative of

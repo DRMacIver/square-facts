@@ -308,6 +308,10 @@ What is known:
 - `cor:one-edge-excursions-isolated-side-runs` records the side-word
   consequence of the latter case: the small edge is an isolated one-edge run
   in the cyclic word of horizontal side classes;
+- `cor:singleton-small-branch-two-side-transitions` globalizes the singleton
+  small-edge subcase: if there is no large support-constrained gate and no
+  two distinct small transition-adjacent edges, then the singleton small edge
+  is adjacent to the only two side transitions of the cycle;
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -364,6 +368,7 @@ Primary labels:
 - `cor:clean-tilted-cycles-large-support-or-repeated-small-gates`
 - `cor:repeated-small-gates-two-edges-or-one-edge-excursion`
 - `cor:one-edge-excursions-isolated-side-runs`
+- `cor:singleton-small-branch-two-side-transitions`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -462,6 +467,9 @@ distinct small tangency edges have to be placed around side transitions, or a
 single small edge is a one-edge excursion into the opposite horizontal side.
 By `cor:one-edge-excursions-isolated-side-runs`, the latter case is exactly
 a small isolated one-edge run in the cyclic word of horizontal side classes.
+Moreover, `cor:singleton-small-branch-two-side-transitions` shows that in the
+true singleton-small branch this one edge accounts for the only two side
+transitions in the cycle.
 Both subbranches must use contact realization, placement, or component
 coupling rather than more scalar closure.
 
