@@ -39,6 +39,7 @@ Primary labels:
 - `cor:branch-free-inactive-corridors-need-passive-or-endpoint-blockers`
 - `cor:endpoint-clean-branch-free-corridors-have-unstressed-internal-blockers`
 - `cor:same-component-passive-blockers-ride-edge-disjoint-paths`
+- `cor:endpoint-clean-corridors-external-or-edge-disjoint-blockers`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -106,6 +107,11 @@ leaves exactly one obstruction: an unstressed internal contact.
 If that blocker lies in the same all-horizontal stress component, then
 `cor:same-component-passive-blockers-ride-edge-disjoint-paths` puts it on
 another monotone flow path that shares no stressed edge with the corridor.
+Equivalently,
+`cor:endpoint-clean-corridors-external-or-edge-disjoint-blockers` packages the
+endpoint-clean branch-free residual as exactly two cases: an external blocker
+outside the horizontal stress component, or an unstressed contact to an
+edge-disjoint monotone path in the same component.
 
 Target theorem shape:
 
