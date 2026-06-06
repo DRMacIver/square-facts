@@ -158,6 +158,17 @@ seven-square witness `small-1p97x2p00-n7-tight.json` even at height allowance
 branching-lock probe.  This is only heuristic evidence, but it supports looking
 for a second-order or replacement-packing proof before returning to
 contact-branch enumeration.
+When using `--max-b` for tiny height caps, the optimizer's grid scale matters:
+the cap is rounded up to the chosen grid.  A fine-grid rerun with
+`--scale 1000000`, `--objective width`, height cap `raw_height + 10^-5`, and
+seed `20260608` squeezed all six representative committed witnesses tested:
+`small-1p48x1p36-n5-tight.json`, `small-1p47x1p37-n5-tight.json`,
+`small-1p97x2p00-n7-tight.json`, `small-1p76x1p78-n6-tight.json`,
+`small-1p31x1p98-n6-tight.json`, and `thin-0p82x4p94-n9-tight.json`.  The
+width decreases ranged from about `0.0014` to `0.0146`, with valid outputs
+inside the fine height caps.  This does not certify the absence of inactive
+minimizers, but it is a useful sanity check that the committed witnesses are
+not even numerically close to the variational obstruction.
 
 The finite-order local problem is complete in the
 following sense: continuity at a point is equivalent to the existence of one
