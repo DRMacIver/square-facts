@@ -502,7 +502,14 @@ and `affine-obstruction`, with topology
 all 20 as `support-linear-lock-nonisolated`, because the locked cycle has
 additional contacts inside the same component.  All 20 were nevertheless
 `scalar-grid-capacity-no-jump`, so these all-axis cyclic locks are another
-controlled false obstruction rather than candidate jumps.
+controlled false obstruction rather than candidate jumps.  Varying the cyclic
+vertical step gives the same conclusion in two bounded checks:
+`--cyclic-lock-vertical-step 0.8 --preserve-lock-row-support --trials 40 --k-min 7 --k-max 9 --seed 20260713 --candidate-limit 20 --max-axis-choices 1000 --max-obstructions 0`
+and
+`--cyclic-lock-vertical-step 0.95 --preserve-lock-row-support --trials 40 --k-min 7 --k-max 9 --seed 20260714 --candidate-limit 20 --max-axis-choices 1000 --max-obstructions 0`
+each produced 20 jump-wall-shaped candidates, all with the same cyclic
+horizontal-lock span, LP/affine/vertical-stretch obstruction statuses, and
+all 40 were still `scalar-grid-capacity-no-jump`.
 The mixed variant
 `--mixed-horizontal-lock-probes --trials 1000 --k-min 7 --k-max 12 --seed 20260616 --candidate-limit 300 --max-obstructions 0`
 replaces the exact row by an alternating row of axis-parallel and tilted
