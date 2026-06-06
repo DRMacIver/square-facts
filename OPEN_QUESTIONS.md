@@ -523,6 +523,22 @@ corner-center ellipse.  The Lean `WideStrip` bridge confirms the exact
 five-center wide-strip threshold for `1/sqrt(2) <= w < 1`, so the broad/thin
 survivors are not a missing citation to the wide-strip theorem; they point to
 a new transition-strip argument for five centers.
+The current theorem-level scalar reduction is sharper than this sampled
+description.  Any five-center jump, with `b = T_5(a)` and left limit `c`, must
+lie in one of three regimes: broad-broad with `1 < a < 2`,
+`1 <= b < c <= 2`, `1/a^2 + 1/c^2 >= 1`, and center-bound excess
+`(a + 1)(b + 1) >= 5`; transition/broad with
+`tau < a < 1/sqrt(2)`, `4 sqrt(1 - a^2) <= b < c <= 4`, and the odd
+two-column, alternating-chain, and half-tiled upper envelopes on `c`; or the
+coordinate-opposite broad/transition regime with `tau <= b < c <= 1/sqrt(2)`,
+`2 sqrt(2) <= a < 4`, and the corresponding upper envelopes on `a`.  The
+transition/broad regime also has the strict ordering `a < b < c`, while the
+broad/transition regime has `b < c < a`; in the broad-broad case the shelf
+lies on one side of the diagonal and the smaller side of that ordering is at
+most `sqrt(2)`.  These restrictions still leave real work: the scalar
+envelopes are consistent throughout the transition strip, so closing `k = 5`
+requires either a new five-center transition-strip theorem or a local
+squeezing argument for the remaining broad-broad corner-center regime.
 The existing `certify-four-strip` binary gives a plausible rigorous
 computational route for this transition-strip subproblem via its experimental
 `--count 5` mode, which attempts to prove `N_max(w,h) <= 4`.  A representative
