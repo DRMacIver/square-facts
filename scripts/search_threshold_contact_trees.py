@@ -9,14 +9,14 @@ jump-wall shape from Chapter ``threshold_continuity``, and applies both the
 linear rotating-squeeze test, the fixed-orientation affine and vertical-stretch
 tests, and the horizontal-lock potential-cycle test.
 
-It also has targeted exact, mixed, and cyclic horizontal-lock probe modes for
-testing the spanning-lock obstruction branch.  Their random branch attachments
-can be restricted to preserve the initial locked component's horizontal
-support.  The summary also reports the topology of any horizontal-lock
-components, the signed-path coefficient test for simple spanning lock paths,
-the support-linear locked-graph squeeze test, ordinary left-right and
-bottom-top contact bracing, and the basic floored-grid capacity necessary
-condition for a threshold jump.
+It also has targeted exact, mixed, cyclic, and branching horizontal-lock probe
+modes for testing the spanning-lock obstruction branch.  Their random branch
+attachments can be restricted to preserve the initial locked component's
+horizontal support.  The summary also reports the topology of any
+horizontal-lock components, the signed-path coefficient test for simple
+spanning lock paths, the support-linear locked-graph squeeze test, ordinary
+left-right and bottom-top contact bracing, and the basic floored-grid capacity
+necessary condition for a threshold jump.
 
 The script is exploratory only: it does not import witnesses, update atlas
 CSVs, or participate in atlas closure.  When the support-linear locked-graph
@@ -446,6 +446,48 @@ def random_cyclic_horizontal_lock_probe(
         for _ in range(attachment_attempts):
             candidate = one_contact_square(specs, rng, tangential_limit)
             if preserve_cycle_support and not left_x <= candidate[0] <= right_x:
+                continue
+            if is_valid_packing(
+                normalize([*specs, candidate]), validity_tolerance
+            ):
+                specs.append(candidate)
+                break
+        else:
+            return None
+
+    packing = normalize(specs)
+    if not is_valid_packing(packing, validity_tolerance):
+        return None
+    return packing
+
+
+def random_branching_horizontal_lock_probe(
+    square_count: int,
+    rng: random.Random,
+    tangential_limit: float,
+    validity_tolerance: float,
+    attachment_attempts: int,
+    preserve_branch_support: bool = False,
+) -> Packing | None:
+    if square_count < 4:
+        return None
+
+    # The central square is horizontally locked to one left neighbour and two
+    # right neighbours.  The right contacts are vertically separated, so the
+    # locked component is an isolated branching tree rather than a path.
+    left_x = -1.0
+    right_x = 1.0
+    specs: list[tuple[float, float, float]] = [
+        (0.0, 0.0, 0.0),
+        (left_x, 0.0, 0.0),
+        (right_x, 0.6, 0.0),
+        (right_x, -0.6, 0.0),
+    ]
+
+    while len(specs) < square_count:
+        for _ in range(attachment_attempts):
+            candidate = one_contact_square(specs, rng, tangential_limit)
+            if preserve_branch_support and not left_x <= candidate[0] <= right_x:
                 continue
             if is_valid_packing(
                 normalize([*specs, candidate]), validity_tolerance
@@ -1133,6 +1175,14 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "--branching-horizontal-lock-probes",
+        action="store_true",
+        help=(
+            "Generate probes from a four-square branching horizontal-lock "
+            "component."
+        ),
+    )
+    parser.add_argument(
         "--horizontal-lock-row-max",
         type=int,
         default=5,
@@ -1227,6 +1277,7 @@ def main() -> None:
             args.horizontal_lock_probes,
             args.mixed_horizontal_lock_probes,
             args.cyclic_horizontal_lock_probes,
+            args.branching_horizontal_lock_probes,
         )
     )
     if probe_modes > 1:
@@ -1288,6 +1339,17 @@ def main() -> None:
                 )
                 if packing is None:
                     continue
+            elif args.branching_horizontal_lock_probes:
+                packing = random_branching_horizontal_lock_probe(
+                    square_count,
+                    rng,
+                    args.tangential_offset,
+                    args.validity_tolerance,
+                    args.horizontal_lock_attachment_attempts,
+                    args.preserve_lock_row_support,
+                )
+                if packing is None:
+                    continue
             elif args.mixed_horizontal_lock_probes:
                 packing = random_mixed_horizontal_lock_probe(
                     square_count,
@@ -1337,6 +1399,7 @@ def main() -> None:
                 args.horizontal_lock_probes
                 or args.mixed_horizontal_lock_probes
                 or args.cyclic_horizontal_lock_probes
+                or args.branching_horizontal_lock_probes
             ):
                 candidates = horizontal_lock_candidates(
                     packing, args.contact_tolerance, candidate_axis_choice_limit

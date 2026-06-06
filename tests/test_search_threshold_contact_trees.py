@@ -10,6 +10,7 @@ from search_threshold_contact_trees import (
     grid_capacity_status,
     horizontal_lock_candidates,
     horizontal_lock_topology,
+    random_branching_horizontal_lock_probe,
     random_mixed_horizontal_lock_probe,
     random_cyclic_horizontal_lock_probe,
     support_linear_lock_result,
@@ -58,6 +59,29 @@ def test_axis_parallel_lock_row_is_support_linear_obstruction() -> None:
     assert result.certificate_balance_residual is not None
     assert result.certificate_balance_residual < 1e-7
     assert any(label.startswith("contract ") for label, _ in result.certificate_terms)
+
+
+def test_branching_horizontal_lock_probe_has_spanning_lock_tree() -> None:
+    packing = random_branching_horizontal_lock_probe(
+        4,
+        random.Random(20260632),
+        tangential_limit=0.05,
+        validity_tolerance=1e-7,
+        attachment_attempts=100,
+    )
+
+    assert packing is not None
+    candidates = horizontal_lock_candidates(
+        packing, contact_tolerance=1e-7, max_axis_choices=1000
+    )
+    assert len(candidates) == 1
+    assert horizontal_lock_topology(packing, contact_tolerance=1e-7).status == (
+        "spanning-lock-branching-tree"
+    )
+    assert support_linear_lock_result(packing, contact_tolerance=1e-7).status == (
+        "obstruction"
+    )
+    assert grid_capacity_status(4, packing) == "grid-capacity-no-jump"
 
 
 def test_mixed_horizontal_lock_probe_is_support_linearly_squeezable() -> None:

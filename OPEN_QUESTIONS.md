@@ -362,6 +362,18 @@ underlying locked rows as `lock-path-coefficient-extreme`.  A full check of
 the first `k = 8` candidate gives an LP obstruction, but its stress certificate
 only uses the underlying axis-parallel locked row, and the floored grid
 capacity at its dimensions is already 12, so it is not threshold-jump evidence.
+The branching variant
+`--branching-horizontal-lock-probes --preserve-lock-row-support --trials 200 --k-min 5 --k-max 10 --seed 20260633 --candidate-limit 80 --candidate-axis-choice-limit 0 --max-axis-choices 1000 --max-obstructions 0`
+starts from a four-square all-axis branching locked component.  It diagnosed
+80 jump-wall-shaped candidates, all `rotating-squeezable`,
+`potential-cycle-horizontal-lock-span`, `vertical-stretch-non-rising-contact`,
+and `affine-obstruction`, with topology
+`lock-topology-spanning-lock-branching-tree`.  The path diagnostic correctly
+reports `lock-path-not-simple-path`, while the support-linear diagnostic
+reports `support-linear-lock-obstruction` with a finite certificate on the
+underlying all-axis branch.  All 80 were still
+`scalar-grid-capacity-no-jump`, so simple all-axis branching locks are also
+controlled false obstructions under the current threshold-corner filters.
 The cyclic variant
 `--cyclic-horizontal-lock-probes --preserve-lock-row-support --trials 30 --k-min 7 --k-max 8 --seed 20260623 --candidate-limit 20 --max-axis-choices 1000 --max-obstructions 0`
 starts from a four-square horizontal-lock cycle rather than a row.  It

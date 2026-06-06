@@ -4083,6 +4083,28 @@ capacity is \(12\), so
 Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} would already
 rule out a jump for \(8\) centers at such a threshold point.
 
+The branching probe variant starts from a four-square all-axis locked
+component in which one square is horizontally locked to three neighbours:
+\[
+\begin{gathered}
+\texttt{--branching-horizontal-lock-probes}\\
+\texttt{--preserve-lock-row-support --k-min 5 --k-max 10}\\
+\texttt{--seed 20260633 --candidate-limit 80}\\
+\texttt{--candidate-axis-choice-limit 0 --max-axis-choices 1000}\\
+\texttt{--max-obstructions 0}.
+\end{gathered}
+\]
+In this bounded run the script collected \(80\) jump-wall-shaped candidates.
+All \(80\) had topology
+\texttt{lock-topology-spanning-lock-branching-tree}; the path diagnostic
+correctly classified them as \texttt{lock-path-not-simple-path}, and the
+support-linear diagnostic classified them as
+\texttt{support-linear-lock-obstruction}, with a finite certificate supported
+on the underlying all-axis branch.  All \(80\) were nevertheless
+\texttt{grid-capacity-no-jump}.  Thus a simple all-axis branching lock is also
+a controlled false obstruction: it can defeat the support-linear graph test,
+but not the scalar threshold-corner filters already proved above.
+
 The cyclic probe variant starts instead from a four-square horizontal-lock
 cycle and then adds support-preserving attachments:
 \[
