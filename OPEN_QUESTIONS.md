@@ -223,6 +223,18 @@ balanced `(4,4)` profile plus the long strips `(1,12)` and `(12,1)`; and at
 `k = 16` they are mainly `(3,7)` and `(7,3)`.  This suggests looking for a
 strengthening of the parity-grid envelope or a contact/shelf argument tied to
 these few near-miss half-tiled patterns.
+The scanner also has a nearest-scalar-envelope profile.  It compares survivor
+slacks against the endpoint-height, symmetric endpoint-height, diagonal-chain,
+tiled corner-center, and half-tiled corner-center inequalities.  The slack
+units are mixed, so this is only a prioritization diagnostic, but it is useful:
+in the no-atlas deterministic run, most survivors are nearest to the half-tiled
+corner-center envelope, including all `k = 12` and `k = 15` survivors and
+424/456 survivors at `k = 16`.  At `k = 5`, the no-atlas split is 279
+half-tiled-nearest and 93 diagonal-nearest; with atlas lower points, the
+remaining 156 samples are mainly 83 diagonal-nearest and 62 half-tiled-nearest.
+This separates the smallest unresolved case into two concrete subproblems:
+sharpen the five-center transition-strip diagonal obstruction, and sharpen the
+parity-grid corner-center envelope near its half-tiled boundary.
 For `k = 5`, the optional atlas-lower scan leaves only 156 sampled survivors.
 They split into broad/thin points near the five-center transition strip just
 below `1/sqrt(2)` and broad/broad points near the five-square corner-center

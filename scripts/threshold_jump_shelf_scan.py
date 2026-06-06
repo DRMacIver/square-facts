@@ -28,6 +28,7 @@ obstructions proved in the book:
 * survivor profiles by side band, diagonal side, and floor box.
 * nearest minimal-count tiled and half-tiled corner-center profiles for
   surviving samples.
+* nearest scalar-envelope profiles for surviving samples.
 
 The script is deliberately not an atlas source step.  It does not import
 witnesses, update CSVs, certify bounds, or participate in atlas closure.
@@ -1207,6 +1208,66 @@ def survivor_half_tiled_profile(point: ShelfPoint, k: int) -> str:
     return f"I={horizontal_steps} J={vertical_steps} count={min_count}"
 
 
+def tiled_corner_deficit(point: ShelfPoint, k: int) -> float:
+    limit = math.isqrt(k) + 4
+    return min(
+        (m * m) / (point.a * point.a) + (n * n) / (point.c * point.c) - 1.0
+        for m in range(1, limit + 1)
+        for n in range(1, limit + 1)
+        if tiled_corner_count(m, n) >= k
+    )
+
+
+def half_tiled_corner_deficit(point: ShelfPoint, k: int) -> float:
+    limit = max(1, 2 * k)
+    return min(
+        (horizontal_steps / (2.0 * point.a)) ** 2
+        + (vertical_steps / (2.0 * point.c)) ** 2
+        - 1.0
+        for horizontal_steps in range(1, limit + 1)
+        for vertical_steps in range(1, limit + 1)
+        if half_tiled_corner_count(horizontal_steps, vertical_steps) >= k
+    )
+
+
+def survivor_nearest_scalar_envelope_profile(
+    point: ShelfPoint, k: int, tolerance: float
+) -> str:
+    """Return the closest scalar envelope that did not reject this survivor.
+
+    The slacks mix height units and dimensionless ellipse deficits, so this is
+    only a prioritization diagnostic.  It is still useful for grouping sampled
+    survivors by the proof family whose inequality is closest to becoming
+    decisive.
+    """
+
+    candidates = [
+        (
+            "endpoint-height",
+            point.c - endpoint_chord_height_lower_bound(point.a, k),
+        ),
+        (
+            "symmetric-endpoint-height",
+            point.a - endpoint_chord_height_lower_bound(point.c, k),
+        ),
+        (
+            "diagonal-chain",
+            (k - 1) * (k - 1) - point.a * point.a - point.c * point.c,
+        ),
+        ("tiled-corner-center", tiled_corner_deficit(point, k)),
+        ("half-tiled-corner-center", half_tiled_corner_deficit(point, k)),
+    ]
+    surviving_candidates = [
+        (abs(slack), label)
+        for label, slack in candidates
+        if slack >= -tolerance
+    ]
+    if not surviving_candidates:
+        return "numerical-boundary"
+    _, label = min(surviving_candidates)
+    return label
+
+
 def limited_counter_items(
     counter: Counter[str], limit: int
 ) -> tuple[list[tuple[str, int]], int]:
@@ -1290,6 +1351,15 @@ def parse_args() -> argparse.Namespace:
         help=(
             "Number of nearest minimal-count half-tiled corner-center profiles "
             "to print per k; use 0 for all profiles."
+        ),
+    )
+    parser.add_argument(
+        "--survivor-nearest-envelope-limit",
+        type=int,
+        default=6,
+        help=(
+            "Number of nearest scalar-envelope survivor profiles to print per "
+            "k; use 0 for all profiles."
         ),
     )
     parser.add_argument(
@@ -1474,6 +1544,17 @@ def main() -> None:
             print(f"  survivor-half-tiled-profile {profile}: {count}")
         if half_tiled_remainder:
             print(f"  survivor-half-tiled-profile other: {half_tiled_remainder}")
+        nearest_envelope_profiles = Counter(
+            survivor_nearest_scalar_envelope_profile(point, k, args.tolerance)
+            for point in survivors
+        )
+        nearest_envelope_items, nearest_envelope_remainder = limited_counter_items(
+            nearest_envelope_profiles, args.survivor_nearest_envelope_limit
+        )
+        for profile, count in nearest_envelope_items:
+            print(f"  survivor-nearest-envelope {profile}: {count}")
+        if nearest_envelope_remainder:
+            print(f"  survivor-nearest-envelope other: {nearest_envelope_remainder}")
         reason_items = reasons.most_common()
         if args.reason_limit > 0:
             reason_items = reason_items[: args.reason_limit]
