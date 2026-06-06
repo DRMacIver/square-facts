@@ -53,3 +53,10 @@ Use this directory as the active scratchpad for continuity work.  When a result
 stabilizes, promote it back into the main book in a smaller, curated form.
 Until then, prefer adding local Markdown notes here over expanding the main
 chapter.
+
+## Working Notes
+
+- `notes/research-map.md`: current proof-strategy map.
+- `notes/open-questions.md`: local open questions and abandoned leads.
+- `notes/splitting-plan.md`: next TeX module split.
+- `notes/literature-leads.md`: targeted literature pass and citation leads.
