@@ -30,6 +30,114 @@ The best leads are adjacent:
 The most promising follow-up is to recast the current horizontal/tilted stress
 trichotomy as a tensegrity-style prestress or second-order rigidity statement.
 
+## Eighth Pass: Rectangle Literature and Rigidity/Jamming Cross-Checks
+
+Search date: 2026-06-06.
+
+This pass looked for material that might either replace the current
+horizontal-stress proof search or justify a smaller finite reduction.  It did
+not find a direct continuity theorem for the functions `T_k(a)`, nor a theorem
+that a bare contact graph determines a polynomial branch in the rotated
+unit-square-in-rectangle setting.
+
+### Useful confirmations
+
+1. The exact square-in-square catalogues strongly support the algebraic-branch
+   picture after enough active data is fixed.  Ellsworth's current catalogue
+   records many known side lengths as polynomial roots, including the
+   17-square packing as a degree-18 root and several newer high-degree
+   examples.  This is good evidence for the active-type statement, but still
+   not a continuity theorem.
+
+2. Nagamochi's rectangle theorem is directly adjacent to `N_max(a,b)`: it gives
+   a global upper count for unit squares in rectangles just below prescribed
+   dimensions.  Its proof style is a score/global-obstruction argument, not a
+   local branch-wall argument, so it is useful context rather than an obvious
+   tool for left-continuity.
+
+3. Hougardy's proof for Moser's square-packing problem is a warning sign for
+   brute-force case splitting.  It reduces an axis-parallel variable-square
+   packing theorem to finitely many checked rectangle-packing cases, but the
+   paper explicitly describes millions of cases and substantial engineering
+   even for a very different problem.  This reinforces the decision not to
+   solve continuity by contact-atlas enumeration.
+
+4. Neuwohner's finite reduction for Moser's problem is another useful boundary
+   marker: finite reductions are possible in some axis-parallel square-packing
+   problems, but the mechanism depends on variable side lengths and area
+   tails.  It does not obviously transfer to fixed unit squares with rotations
+   and a width parameter.
+
+5. Connelly--Whiteley and Connelly--Gortler--Theran remain the best conceptual
+   leads.  Their framework treats fixed-contact packing spaces, self-stress,
+   infinitesimal rigidity, prestress stability, and second-order obstruction as
+   the central objects.  That vocabulary matches our current stress
+   certificates much better than a contact graph catalogue does.
+
+6. Donev--Torquato--Stillinger--Connelly's jamming algorithm is also close in
+   spirit: unjamming is tested by a linear program over contact constraints,
+   and a failed primal motion has a dual stress interpretation.  This suggests
+   a concrete rewrite target for our local squeezing certificates: present
+   them as a finite-dimensional primal/dual motion-stress pair.
+
+7. Semialgebraic optimization literature supports only a generic statement:
+   typical active-type optima have finitely many critical points, active
+   manifolds, strict complementarity, and second-order behavior.  The
+   continuity problem is precisely about nongeneric branch walls, so this
+   literature can organize the reduction but cannot by itself rule out jumps.
+
+8. Recent hardness work for packing unit squares into simple polygons is not
+   about rectangles, but it is a useful caution: even very constrained packing
+   questions can encode large combinatorial complexity.  This is another
+   reason to keep the proof structural and stress-based.
+
+### Consequence for the continuity project
+
+The literature points toward the following division:
+
+- State a compact fixed-active-type semialgebraic lemma, including the
+  polynomial-branch corollary for isolated regular optima, but do not lean on
+  it for the geometric contradiction.
+- Recast the current KKT/span-stress material as a tensegrity/jamming-style
+  primal-dual certificate.  The target formulation should say: either there is
+  a left-squeezing motion, or a balanced self-stress blocks all such first-order
+  motions and must fall into the horizontal/tilted normal forms.
+- Treat finite case reduction as a fallback for tiny survivor motifs only.
+  Hougardy-style generation plus a small verifier could be useful for checking
+  a bounded residual pattern, but it should not become the main proof strategy.
+
+### Sources checked
+
+- David Ellsworth, "Squares in Squares", based on Erich Friedman's catalogue.
+  Current page records known side lengths, polynomial-root data, rigidity flags,
+  and SVG source data for many packings.
+  <https://kingbird.myphotos.cc/packing/squares_in_squares.html>
+- Hiroshi Nagamochi, "Packing Unit Squares in a Rectangle", Electronic Journal
+  of Combinatorics 12(1), R37 (2005).
+  <https://www.combinatorics.org/ojs/index.php/eljc/article/view/v12i1r37>
+- Stefan Hougardy, "On Packing Squares into a Rectangle", Computational
+  Geometry 44 (2011), 456--463.
+  <https://www.or.uni-bonn.de/~hougardy/paper/SquarePacking.pdf>
+- Meike Neuwohner, "Reducing Moser's Square Packing Problem to a Bounded Number
+  of Squares", arXiv:2103.06597.
+  <https://arxiv.org/abs/2103.06597>
+- Robert Connelly and Walter Whiteley, "The Stability of Tensegrity
+  Frameworks", International Journal of Space Structures 7(2), 1992.
+  <https://journals.sagepub.com/doi/10.1177/026635119200700208>
+- Robert Connelly, Steven J. Gortler, and Louis Theran, "Rigidity for sticky
+  disks", arXiv:1809.02006.
+  <https://arxiv.org/abs/1809.02006>
+- Aleksandar Donev, Salvatore Torquato, Frank H. Stillinger, and Robert
+  Connelly, "A Linear Programming Algorithm to Test for Jamming in Hard-Sphere
+  Packings", arXiv:cond-mat/0208502.
+  <https://arxiv.org/abs/cond-mat/0208502>
+- D. Drusvyatskiy, A. D. Ioffe, and A. S. Lewis, "Generic Minimizing Behavior in
+  Semialgebraic Optimization", SIAM Journal on Optimization 26(1), 2016.
+  <https://epubs.siam.org/doi/10.1137/15M1020770>
+- Mikkel Abrahamsen and Jack Stade, "Hardness of Packing, Covering and
+  Partitioning Simple Polygons with Unit Squares", FOCS 2024.
+  <https://ieee-focs.org/FOCS-2024-Papers/pdfs/FOCS2024-1oojWxXs5YAKfs3z3lBRMF/167400b355/167400b355.pdf>
+
 ## Seventh Pass: Fixed Contact Graphs, Algebraic Branches, and Rigidity
 
 Search date: 2026-06-06.
