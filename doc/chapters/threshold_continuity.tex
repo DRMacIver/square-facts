@@ -2304,6 +2304,42 @@ impossible because \(c_e>0\) and \(n_e\) is a unit vector.  Hence \(H\) has no
 bridges, and every edge of a finite bridgeless graph lies on a cycle.
 \end{proof}
 
+\begin{corollary}[Degree-two pure singular components have parallel axes]
+\label{cor:degree-two-pure-singular-components-parallel}
+In the situation of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}, let \(C\) be a
+connected component of the positive separation support \(H\).  Suppose every
+vertex of \(C\) has degree \(2\) in \(C\).  Then all selected side axes on the
+edges of \(C\) are parallel as unoriented lines, and all positive singular
+coefficients on the edges of \(C\) are equal.
+
+In particular, if one edge of \(C\) has horizontal selected side axis, then
+every edge of \(C\) has horizontal selected side axis; if one edge has tilted
+selected side axis, then all edges of \(C\) have tilted selected side axes in
+one common unoriented direction.
+\end{corollary}
+
+\begin{proof}
+At a vertex \(r\) of \(C\), exactly two positive-coefficient separation edges
+of \(H\) are incident to \(r\); call them \(e\) and \(f\).  The center
+coefficient equation in the proof of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic} therefore has the
+form
+\[
+  \sigma_e c_e n_e+\sigma_f c_f n_f=0,
+  \qquad \sigma_e,\sigma_f\in\{-1,1\}.
+\]
+Here \(c_e,c_f>0\) and \(n_e,n_f\) are unit vectors.  Hence
+\[
+  c_e n_e=\pm c_f n_f,
+\]
+so \(c_e=c_f\) and the two selected side axes are parallel as unoriented
+lines.  Since \(C\) is connected, propagating this conclusion from vertex to
+vertex gives a common coefficient and a common unoriented selected axis on
+all edges of \(C\).  The final assertion is just the horizontal/tilted
+specialization of this common-axis conclusion.
+\end{proof}
+
 \begin{corollary}[Regular inactive minimizers have tilted cycles or horizontal spans]
 \label{cor:regular-inactive-tilted-cycle-or-horizontal-span}
 In the situation of
@@ -3396,6 +3432,12 @@ Corollary~\ref{cor:support-sign-regular-side-axis-trichotomy} packages this as
 a support-sign regular trichotomy for arbitrary side-axis alternatives: a
 discontinuity witness must present a nonempty pure-singular separation cycle,
 a tilted stress cycle, or a horizontal selected-axis spanning stress.
+Corollary~\ref{cor:degree-two-pure-singular-components-parallel} gives a first
+rigidity statement for the pure-singular cycle alternative: an unbranched
+positive separation component has one common selected-axis direction and one
+common coefficient, so any more complicated pure-singular obstruction must
+come from a branching cyclic core or from the remaining angular/support-sign
+constraints.
 In the forest case this immediately removes the pure-singular branch:
 Corollary~\ref{cor:sign-regular-forest-charts-force-horizontal-spans} says
 that, after a support-sign regular refinement, a forest side-axis chart can
