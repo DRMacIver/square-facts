@@ -3371,6 +3371,64 @@ If the edge is oriented toward \(v\), then \(F_E=-\lambda_r>0\), so
 same two identities and the positivity of the chosen \(F_E\).
 \end{proof}
 
+\begin{corollary}[Every skeleton edge lies on a directed load path]
+\label{cor:horizontal-tree-skeleton-edges-on-load-paths}
+In the positive-flow orientation of
+Corollary~\ref{cor:horizontal-tree-skeleton-positive-flow-orientation}, put
+\[
+  \Lambda_v=\sum_{r\in R_v}\lambda_r
+\]
+at each skeleton vertex \(v\).  Then every skeleton edge lies on a directed
+path
+\[
+  v_0\to v_1\to\cdots\to v_m
+\]
+such that
+\[
+  \Lambda_{v_0}>0,
+  \qquad
+  \Lambda_{v_m}<0.
+\]
+Thus every horizontal tree skeleton edge is part of a load path running from a
+net left-loaded skeleton vertex to a net right-loaded skeleton vertex.  After
+expanding the skeleton edges back to their contracted paths in \(C\), the same
+statement gives a horizontal selected-axis contact path in the original
+stressed tree.
+\end{corollary}
+
+\begin{proof}
+Fix a skeleton edge \(E:u\to v\) in the positive-flow orientation.  Starting
+with \(E\), extend the directed path backward as long as the current initial
+vertex has an incoming edge, and extend it forward as long as the current
+terminal vertex has an outgoing edge.  Because the skeleton is a tree, this
+process cannot repeat a vertex and therefore stops.
+
+Let \(v_0\) be the initial vertex of the maximal directed path.  It has no
+incoming edge and at least one outgoing edge, namely the first edge of the
+path.  The Kirchhoff balance from
+Corollary~\ref{cor:horizontal-tree-skeletons-kirchhoff-balance} therefore
+gives
+\[
+  \Lambda_{v_0}
+  =
+  \sum_{E:v_0\to w}F_E
+  >0,
+\]
+since all edge flows are positive in the chosen orientation.  Similarly, the
+terminal vertex \(v_m\) has at least one incoming edge and no outgoing edge,
+so
+\[
+  \Lambda_{v_m}
+  =
+  -\sum_{E:w\to v_m}F_E
+  <0.
+\]
+The final assertion follows from
+Corollary~\ref{cor:horizontal-tree-stresses-load-branch-skeleton}, because
+each skeleton edge expands to a path of horizontal selected-axis stressed
+contacts in the original tree \(C\).
+\end{proof}
+
 \begin{corollary}[Free stressed leaves are angularly critical]
 \label{cor:free-stressed-leaf-angular-critical}
 In the situation of
@@ -3991,6 +4049,10 @@ Equivalently,
 Corollary~\ref{cor:horizontal-tree-skeleton-positive-flow-orientation} orients
 the skeleton by positive flow, so every skeleton edge points from a net
 left-loaded side of the tree to a net right-loaded side.
+Corollary~\ref{cor:horizontal-tree-skeleton-edges-on-load-paths} then removes
+the remaining tree-shape freedom at the edge level: every skeleton edge lies
+on a directed path from a positive-load skeleton vertex to a negative-load
+skeleton vertex.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.  More generally,
@@ -9304,7 +9366,13 @@ Corollary~\ref{cor:horizontal-tree-skeleton-leaf-flow-signs}.  Orienting
 edges by positive flow, as in
 Corollary~\ref{cor:horizontal-tree-skeleton-positive-flow-orientation}, turns
 the same skeleton into a directed source-to-sink object: every edge separates a
-net left-loaded tail side from a net right-loaded head side.
+net left-loaded tail side from a net right-loaded head side.  Finally,
+Corollary~\ref{cor:horizontal-tree-skeleton-edges-on-load-paths} extracts the
+usable one-dimensional object from that directed tree: every skeleton edge is
+contained in a directed load path from positive exposed load to negative
+exposed load.  This suggests attacking horizontal tree obstructions by path
+deformation or path compression, rather than by enumerating possible branch
+skeletons.
 
 \item
 \textbf{Look for a global unjamming deformation.}
