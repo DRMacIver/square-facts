@@ -30,6 +30,109 @@ The best leads are adjacent:
 The most promising follow-up is to recast the current horizontal/tilted stress
 trichotomy as a tensegrity-style prestress or second-order rigidity statement.
 
+## Seventh Pass: Fixed Contact Graphs, Algebraic Branches, and Rigidity
+
+Search date: 2026-06-06.
+
+This pass followed up the question of whether the square-in-square
+"polynomial root from a contact pattern" phenomenon has a rectangle analogue.
+The answer still appears to be yes in the active-type sense, but not in a way
+that by itself proves continuity.
+
+### Main takeaways
+
+1. For a fixed finite active type and a fixed width `a`, the minimum height is
+   governed by a semialgebraic feasibility problem.  Therefore isolated regular
+   branch optima satisfy some polynomial relation `P(a,b)=0`.  If `a` is
+   algebraic, the corresponding isolated branch height is algebraic.  For
+   transcendental `a`, the honest statement is algebraicity over `Q(a)`.
+
+2. A bare contact graph is not quite enough data.  For rotated squares one must
+   also record which side-axis/contact chart realizes each contact, which
+   boundary supports are active, orientation/sign choices, and which
+   inequalities are being treated as active at the branch wall.
+
+3. The square-packing literature gives strong evidence for exact algebraic
+   branch behavior after patterns are fixed, but it does not provide a
+   continuity theorem for threshold functions.  Friedman and the modern
+   Ellsworth catalogue record many exact values or polynomial-root side
+   lengths, while Kearney--Shiu, Stromquist, Nagamochi, and Bentz give useful
+   lower-bound methods for specific square-in-square cases.
+
+4. The more promising structural import is still rigidity language rather than
+   contact enumeration.  Connelly--Gortler--Theran's "sticky disk" work is not
+   about squares, but its setup is very close in spirit: fix a contact graph,
+   study the local space of packings, and use stress/rigidity structure to
+   understand allowed motions.  This supports treating our span-stress
+   certificates as the central object, rather than treating the contact graph
+   atlas as the central object.
+
+### Consequence for the continuity project
+
+The literature supports the following division of labor.
+
+- Use real algebraic geometry only for finiteness, branch stratification, and
+  the claim that an isolated active-type optimum lies on an algebraic branch.
+- Do not expect the algebraic-branch theorem to rule out jumps: a finite
+  semialgebraic lower envelope can still fail left-continuity.
+- Keep the proof focused on the geometric missing step: an inactive width
+  minimizer at a branch wall must admit a left squeeze, or else its KKT/stress
+  certificate must fall into one of the horizontal or tilted obstruction
+  families already isolated in the notes.
+
+### Sources checked
+
+- David Ellsworth, "Squares in Squares", based on Erich Friedman's original
+  catalogue.  This explicitly marks known degree-at-least-three polynomial
+  roots for square-in-square side lengths and gives SVG source data for
+  individual packings.
+  <https://kingbird.myphotos.cc/packing/squares_in_squares.html>
+- Erich Friedman, "Packing Unit Squares in Squares: A Survey and New Results",
+  Electronic Journal of Combinatorics DS7.  This is still the best compact
+  entry point for exact square-in-square results, diagonal-strip motifs, and
+  lower-bound methods.
+  <https://www.combinatorics.org/files/Surveys/ds7/ds7v5-2009/ds7-2009.html>
+- Michael J. Kearney and Peter Shiu, "Efficient Packing of Unit Squares in a
+  Square", Electronic Journal of Combinatorics 9(1), R14 (2002).  Useful for
+  the duality/lower-bound viewpoint around `s(6)=s(7)=3`.
+  <https://www.combinatorics.org/ojs/index.php/eljc/article/view/v9i1r14>
+- Walter Stromquist, "Packing 10 or 11 Unit Squares in a Square", Electronic
+  Journal of Combinatorics 10(1), R8 (2003).  Useful because it isolates the
+  first case where non-45-degree behavior is forced under a natural restricted
+  comparison.
+  <https://www.combinatorics.org/ojs/index.php/eljc/article/view/v10i1r8>
+- Hiroshi Nagamochi, "Packing Unit Squares in a Rectangle", Electronic Journal
+  of Combinatorics 12(1), R37 (2005).  Global rectangle obstruction, not a
+  local continuity theorem, but directly adjacent to our `N_max(a,b)` setting.
+  <https://www.combinatorics.org/ojs/index.php/eljc/article/view/v12i1r37>
+- Wolfram Bentz, "Optimal Packings of 13 and 46 Unit Squares in a Square",
+  Electronic Journal of Combinatorics 17(1), R126 (2010).  Useful for
+  unavoidable-set and restricted-movement lemmas rather than for continuity.
+  <https://www.combinatorics.org/ojs/index.php/eljc/article/download/v17i1r126/pdf/>
+- Baris Altunkaynak, "An Algebraic Approach to Rectangle Packing Problems",
+  arXiv:math/0403194.  Direct precedent for translating packing geometry into
+  polynomial equations.
+  <https://arxiv.org/abs/math/0403194>
+- Adam L. Buchsbaum, Emden R. Gansner, Cecilia M. Procopiuc, and Suresh
+  Venkatasubramanian, "Rectangular Layouts and Contact Graphs",
+  arXiv:cs/0611107.  Cautionary adjacent result: fixed contact graph area
+  optimization for isothetic rectangle layouts is already NP-hard.
+  <https://arxiv.org/abs/cs/0611107>
+- Saugata Basu, "Algorithms in Real Algebraic Geometry: A Survey",
+  arXiv:1409.1534.  Citation path for quantifier elimination, semialgebraic
+  projection, and stratification.
+  <https://arxiv.org/abs/1409.1534>
+- Zhiheng Liu, "On Continuity Properties for Infinite Rectangle Packing",
+  arXiv:1705.02443.  Parallel-rectangle continuity result; useful mainly as a
+  boundary marker because our rotated-square center-threshold setting lacks
+  its structure.
+  <https://arxiv.org/abs/1705.02443>
+- Robert Connelly, Steven J. Gortler, and Louis Theran, "Rigidity for sticky
+  disks", arXiv:1809.02006 / Proc. R. Soc. A (2019).  Useful language for
+  fixed-contact spaces, stresses, and jamming; not directly applicable to
+  rotated squares.
+  <https://arxiv.org/abs/1809.02006>
+
 ## Sixth Pass: Targeted Web Search After Algebraic Branch Question
 
 Search date: 2026-06-06.
