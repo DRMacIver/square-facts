@@ -54,6 +54,11 @@ The focused status note is in `pure-singular-targets.md`.
 A horizontal selected-axis spanning stress behaves like a one-dimensional load
 transport problem.  The reduced tree skeleton carries signed cut flow, and
 branching requires branching exposed load.
+For a connected all-horizontal component, the situation is stronger than just
+the tree case: orienting every stressed edge by increasing horizontal
+coordinate gives a nonnegative acyclic flow, and every edge lies on a monotone
+source-to-sink path.  Thus horizontal cyclic cores should be attacked as
+path-splitting/path-merging networks rather than as independent circulations.
 
 The likely next theorem should attack the remaining nonisolated cases:
 repeated exposed-side returns, attachments touching the path, or separate

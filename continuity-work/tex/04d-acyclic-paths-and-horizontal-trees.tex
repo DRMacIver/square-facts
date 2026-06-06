@@ -61,6 +61,64 @@ Every unit square has horizontal support radius in
 \([1/2,1/\sqrt2]\), giving the stated bounds.
 \end{proof}
 
+\begin{corollary}[All-horizontal stress components are monotone flows]
+\label{cor:all-horizontal-stress-components-monotone-flow}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(C\) be a
+stress-support component in which every stressed edge has horizontal selected
+side axis.  Orient each stressed edge of \(C\) from the endpoint with smaller
+horizontal coordinate to the endpoint with larger horizontal coordinate, and
+put flow \(f_e=\mu_e\) on that oriented edge.  Then this oriented graph is
+acyclic, and at each vertex \(r\in C\),
+\[
+  \sum_{e:r\to s} f_e-\sum_{e:s\to r}f_e=\alpha_r-\beta_r .
+\]
+Consequently every stressed edge of \(C\) lies on a directed path from a
+vertex with \(\alpha_r>0\) to a vertex with \(\beta_r>0\).  If \(C\) has been
+renormalized as in
+Corollary~\ref{cor:nontrivial-span-stress-components-renormalize}, these paths
+carry a unit-load decomposition from the left-exposed side to the right-exposed
+side.
+\end{corollary}
+
+\begin{proof}
+For a stressed edge \(e\), write its original side-axis orientation as
+\(i(e)\to j(e)\), so that \(n_e=\sigma_e e_x\) with \(\sigma_e=\pm1\).
+Since \(e\) is active and horizontal,
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities} gives
+\[
+  \sigma_e(x_{j(e)}-x_{i(e)})
+  =
+  h_{i(e)}(n_e)+h_{j(e)}(n_e)>0 .
+\]
+Thus the direction \(n_e\) points from smaller \(x\)-coordinate to larger
+\(x\)-coordinate.  Reorienting the edge in this increasing-\(x\) direction
+therefore gives a nonnegative flow \(f_e=\mu_e\).  Taking the \(x\)-component
+of the force-balance equation at \(r\) gives exactly
+\[
+  \sum_{e:r\to s} f_e-\sum_{e:s\to r}f_e=\alpha_r-\beta_r .
+\]
+Every directed edge strictly increases the \(x\)-coordinate, so no directed
+cycle is possible.
+
+Let \(e=u\to v\) be an edge with \(f_e>0\).  Starting from \(u\), move
+backwards along an incoming positive-flow edge whenever the current vertex has
+\(\alpha=0\).  Such an incoming edge exists: if \(\alpha_r=0\) and some
+positive-flow edge leaves \(r\), the displayed balance forces the total
+incoming flow at \(r\) to be positive.  Since \(x\) strictly decreases along
+this backward walk, it must terminate at a vertex with \(\alpha>0\).  Similarly
+starting from \(v\), move forwards along an outgoing positive-flow edge
+whenever the current vertex has \(\beta=0\).  The displayed balance forces
+such an outgoing edge to exist, and the increasing \(x\)-coordinate makes the
+walk terminate at a vertex with \(\beta>0\).  Concatenating the backward walk,
+the edge \(e\), and the forward walk gives the claimed directed path.
+
+After the component renormalization, the total left and right exposed loads of
+\(C\) are both \(1\).  The preceding path-support statement is the support
+version of the standard finite acyclic flow decomposition into directed
+source-to-sink paths.
+\end{proof}
+
 \begin{corollary}[Acyclic stress paths are signed projection-touching chains]
 \label{cor:acyclic-stress-paths-signed-projection-touching}
 In the situation of
@@ -1307,6 +1365,10 @@ turns this stress into a concrete left-to-right path of active contacts whose
 selected side axes are horizontal; this is weaker than horizontal locking, but
 it already forces every edge of the path to be incident to a square with a
 horizontal side axis.
+Corollary~\ref{cor:all-horizontal-stress-components-monotone-flow} gives the
+corresponding cyclic-component replacement: an all-horizontal stress component
+is an acyclic increasing-\(x\) flow, so every stressed edge lies on a monotone
+source-to-sink path.
 Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching} records the
 corresponding scalar consequence: the same path is a signed chain of
 horizontal projection-touching contacts, so the later signed-path squeezing
@@ -1424,4 +1486,3 @@ normalized stress support is a free forest.
 Corollary~\ref{cor:regular-inactive-free-forest-axis-or-diagonal-tree} records
 the corresponding all-free-vertex normal form for regular inactive-minimizer
 charts.
-

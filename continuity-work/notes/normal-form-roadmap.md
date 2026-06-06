@@ -259,8 +259,18 @@ For tree stress components:
 - branching requires branching exposed load;
 - a single-source single-sink tree collapses to one constant-flux path.
 
+Before imposing a tree hypothesis, all-horizontal connected components already
+have a useful directed-flow structure.  By
+`cor:all-horizontal-stress-components-monotone-flow`, orienting each stressed
+edge by increasing horizontal coordinate gives a nonnegative acyclic flow, and
+every stressed edge lies on a directed path from positive left exposed load to
+positive right exposed load.  Thus cyclic all-horizontal cores are not
+load-free circulations; they are split/merge networks of monotone
+source-to-sink paths.
+
 Primary labels:
 
+- `cor:all-horizontal-stress-components-monotone-flow`
 - `cor:tree-stress-edges-carry-cut-flux`
 - `cor:load-free-degree-two-tree-vertices-transmit-one-flux`
 - `cor:horizontal-tree-stresses-load-branch-skeleton`
@@ -292,7 +302,8 @@ Primary labels:
 
 Remaining proof gaps:
 
-- handle horizontal cyclic cores, not only trees;
+- handle split/merge interactions between monotone horizontal source-to-sink
+  paths, not only trees;
 - handle branching tree skeletons with multiple exposed loads;
 - turn balanced side-return excursions into squeezes or contradictions;
 - handle path attachments and off-path spanning components without starting a
@@ -347,8 +358,9 @@ remaining horizontal-span cases.
 3. **Compress horizontal span stresses.**
    For trees, reduce branching flows to source-to-sink paths and prove that
    every path residual either squeezes or splits into a smaller obstruction.
-   For cyclic horizontal cores, look for a circulation-plus-path decomposition
-   analogous to the tilted-cycle case.
+   For cyclic horizontal cores, use the monotone-flow reduction: there is no
+   horizontal circulation in the increasing-\(x\) orientation, only path
+   splitting and merging.
 
 4. **Use computation only on stress motifs.**
    Search should target coefficient-extreme zigzags, horizontal stress

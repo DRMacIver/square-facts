@@ -54,15 +54,18 @@ Horizontal-span branch:
   components after renormalization;
 - tree reductions can focus on one connected component without tracking
   unrelated stressed components;
-- a cyclic horizontal core should be decomposed into a unit-load path part and
-  any residual horizontal circulation, if such a decomposition exists.
+- `cor:all-horizontal-stress-components-monotone-flow` turns any connected
+  all-horizontal component, even with undirected cycles, into a nonnegative
+  acyclic flow after orienting each edge by increasing horizontal coordinate;
+- every horizontal stressed edge lies on a monotone directed source-to-sink
+  path from left exposed load to right exposed load.
 
 ## Next Targets
 
 1. Prove a connected tilted component either has a horizontal cut-flux
    left-to-right subpath or admits a width-decreasing angular perturbation.
-2. Prove a connected all-horizontal component decomposes into source-to-sink
-   paths plus load-free horizontal cycles, then rule out or absorb the
-   load-free cycles using the component virtual-work identity.
+2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
+   source-to-sink path decompositions, then identify which path interactions
+   can block the existing signed-path squeezing arguments.
 3. Revisit single-source tree spans with the stronger permission to discard
    unrelated components after renormalizing the chosen component.
