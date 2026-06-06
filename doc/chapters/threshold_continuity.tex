@@ -2446,6 +2446,63 @@ have all coefficients equal to \(0\), contradicting the definition of a
 singular stress certificate.
 \end{proof}
 
+\begin{definition}[Support-sign regular side-axis chart]
+\label{def:support-sign-regular-side-axis-chart}
+A side-axis smooth active chart is \emph{support-sign regular} at the packing
+if there is a tangent vector \(\eta\) in the chart coordinates such that
+\[
+  dg_s(\eta)>0
+\]
+for every active support-sign inequality \(g_s\geq0\) in the chart.
+\end{definition}
+
+\begin{lemma}[Support-sign branches can be chosen regular]
+\label{lem:support-sign-branches-can-be-regular}
+Fix the side-axis alternatives used in a side-axis chart through a packing,
+and consider the finitely many support-sign dot products needed to make the
+selected margins smooth.  After omitting any dot product that is locally
+identically zero on the chosen side-axis alternative, there is a compatible
+choice of support signs for which the resulting chart is support-sign regular.
+\end{lemma}
+
+\begin{proof}
+The remaining support-sign dot products are finitely many \(C^1\) functions
+of the orientation coordinates, and each vanishes at the packing only if
+either sign branch is compatible there.  For these functions, a zero with
+zero differential can occur only when the relevant side axis and support axis
+are the two perpendicular axes of the same square, in which case the dot
+product is locally identically zero and has already been omitted.  Thus the
+differentials of the remaining vanishing support-sign dot products are
+nonzero linear forms.  Choose a tangent vector \(\eta\) outside the finite
+union of their kernels.  For each vanishing support-sign dot product, choose
+the sign branch for which the derivative on \(\eta\) is positive.  For each
+nonvanishing support-sign dot product, the compatible sign is already fixed
+and its inequality is inactive at the packing.  Thus every active support-sign
+inequality in the resulting branch increases on \(\eta\).
+\end{proof}
+
+\begin{corollary}[Sign-regular forest charts force horizontal spans]
+\label{cor:sign-regular-forest-charts-force-horizontal-spans}
+In the situation of
+Corollary~\ref{cor:forest-side-axis-chart-obstruction-reduction}, suppose the
+chosen forest side-axis chart is support-sign regular.  Then the chart carries
+either a normalized KKT span stress or a positive-load normalized singular
+stress whose stress-support component meets both exposed sides, has positive
+total support multiplier on each side, and every stressed edge in that
+component has horizontal selected side axis.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:forest-side-axis-chart-obstruction-reduction}, the only
+other possibility is a singular stress supported only on active support-sign
+constraints.  Evaluating that singular-stress identity on the support-sign
+regularity vector \(\eta\) gives a strictly positive number, because the
+coefficients are nonnegative and not all zero, while the identity itself
+evaluates to \(0\).  This contradiction rules out the support-sign-only
+alternative.
+\end{proof}
+
 \begin{corollary}[Tree stress edges are horizontal cut fluxes]
 \label{cor:tree-stress-edges-carry-cut-flux}
 In the situation of
@@ -3028,6 +3085,11 @@ Corollary~\ref{cor:forest-side-axis-chart-obstruction-reduction} records the
 acyclic consequence: in a forest side-axis chart, the singular obstruction is
 support-sign-only, and if there are no active support-sign constraints then
 the only remaining obstruction is a horizontal selected-axis spanning stress.
+Lemma~\ref{lem:support-sign-branches-can-be-regular} and
+Corollary~\ref{cor:sign-regular-forest-charts-force-horizontal-spans} show how
+to remove this chart artifact: after a support-sign regular refinement, a
+forest side-axis chart can only contribute through a horizontal selected-axis
+spanning stress.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -7749,6 +7811,9 @@ Corollary~\ref{cor:forest-side-axis-chart-obstruction-reduction} removes even
 that possibility on forest charts.  A useful next theorem would convert the
 remaining support-sign-only or cyclic internal singularity into either a
 genuine squeeze or an impossible local degeneracy.
+For acyclic side-axis choices, support signs can be chosen regularly by
+Lemma~\ref{lem:support-sign-branches-can-be-regular}, so the singular branch
+disappears and the only remaining obstruction is horizontal span stress.
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
