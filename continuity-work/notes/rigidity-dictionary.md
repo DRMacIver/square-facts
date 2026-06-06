@@ -164,7 +164,11 @@ horizontal sides.  The packaged label
 `cor:tilted-cycles-side-or-sign-variation` records the resulting
 side-or-sign variation dichotomy, and
 `cor:tilted-cycles-have-transition-indices` localizes the variation to
-transition indices around the cycle.
+transition indices around the cycle.  The clean-cycle packaging
+`cor:clean-tilted-cycles-repeated-torque-opposition` says that if tangential
+transitions, vertical selected axes, and outside angular compensation are all
+absent, then the surviving side-crossing vertices must repeatedly realize the
+isolated torque-opposition pattern.
 
 ### Contacts are one-sided
 

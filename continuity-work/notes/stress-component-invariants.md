@@ -71,6 +71,11 @@ Tilted-cycle branch:
   least twice around the cycle, giving either tangential sign transitions or
   horizontal-side transitions of selected axes; the latter are normal-turning
   vertices unless a vertical selected axis is incident;
+- `cor:clean-tilted-cycles-repeated-torque-opposition` isolates the clean
+  survivor: if tangential transitions, vertical selected axes, and outside
+  angular compensation are all absent at the relevant side-crossing vertices,
+  then at least two side-crossing normal-turning vertices must balance by
+  isolated torque-arm opposition;
 - `cor:directed-tilted-cycles-normal-turning` says the upward selected axis
   cannot be constant around the cycle, so every directed tilted cycle has at
   least two normal-turning vertices;
@@ -137,10 +142,10 @@ Horizontal-span branch:
    remaining difficulty is transported-normal torque arms with free tangential
    center offsets.  After subtracting the bounded support corrections, these
    offsets are constrained by the tangential-closure identity, the
-   downward-tangency imbalance, and the side/sign transition indices; they
-   should either force an
-   off-cycle/support-sign angular compensation term or feed a horizontal span
-   obstruction.
+   downward-tangency imbalance, and the clean-cycle repeated torque-opposition
+   normal form; they should either force a tangential transition, a vertical
+   selected axis, an off-cycle/support-sign angular compensation term, or feed
+   a horizontal span obstruction.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

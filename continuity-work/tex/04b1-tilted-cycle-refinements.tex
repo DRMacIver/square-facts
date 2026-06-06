@@ -216,3 +216,56 @@ inequality.  Hence either one incident selected axis is vertical, or
 \(m_{q-1}\ne m_q\).  The latter is exactly the normal-turning condition at
 the vertex \(r_q\).
 \end{proof}
+
+\begin{corollary}[Clean tilted cycles have repeated torque opposition]
+\label{cor:clean-tilted-cycles-repeated-torque-opposition}
+In the situation of
+Corollary~\ref{cor:directed-tilted-cycles-tangential-closure}, suppose that
+the following three clean-cycle conditions hold.
+\begin{enumerate}
+\item There is no tangential transition index \(q\) for which
+\[
+  t_{q-1}t_q\leq0
+\]
+and \(t_{q-1},t_q\) are not both zero.
+\item No upward selected axis is vertical: \((m_q)_x\ne0\) for every \(q\).
+\item At every normal-turning vertex whose incident selected axes lean to
+opposite horizontal sides, the outside angular-compensation alternative in
+Corollary~\ref{cor:normal-turning-vertices-need-angular-compensation} does
+not occur.
+\end{enumerate}
+Then there are at least two indices \(q\), read modulo \(m\), such that
+\[
+  (m_{q-1})_x(m_q)_x<0,
+  \qquad
+  m_{q-1}\ne m_q,
+\]
+and at each such vertex \(r_q\) the isolated torque-arm opposition conclusion
+of Corollary~\ref{cor:isolated-normal-turning-torque-opposition} holds for
+the two incident cycle margins.  In particular, the corresponding incident
+torque arms either both vanish or are nonzero with opposite signs.
+\end{corollary}
+
+\begin{proof}
+Because there are no tangential transition indices, the first alternative of
+Corollary~\ref{cor:tilted-cycles-have-transition-indices} cannot hold.
+Therefore the second alternative gives at least two indices \(q\) with
+\[
+  (m_{q-1})_x(m_q)_x\leq0
+\]
+and not both incident \(x\)-components zero.  Since no selected axis is
+vertical, both incident \(x\)-components are nonzero, so the inequality is
+strict:
+\[
+  (m_{q-1})_x(m_q)_x<0.
+\]
+In particular \(m_{q-1}\ne m_q\), and \(r_q\) is a normal-turning vertex of
+the directed cycle.
+
+At each of these side-crossing normal-turning vertices, apply
+Corollary~\ref{cor:normal-turning-vertices-need-angular-compensation}.  The
+third clean-cycle condition rules out the outside compensation alternative, so
+the two incident cycle margins are angularly balanced by themselves.  Hence
+Corollary~\ref{cor:isolated-normal-turning-torque-opposition} applies at
+\(r_q\), giving the claimed torque-arm opposition.
+\end{proof}

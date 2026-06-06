@@ -243,6 +243,11 @@ What is known:
   cyclic transition indices: either tangential sign transitions, or
   horizontal-side transitions of selected axes, the latter being
   normal-turning vertices unless a vertical selected axis is incident;
+- `cor:clean-tilted-cycles-repeated-torque-opposition` packages the clean
+  survivor case: if there are no tangential transition indices, no vertical
+  selected axes, and no outside angular compensation at side-crossing
+  normal-turning vertices, then at least two such vertices must satisfy the
+  isolated torque-arm opposition condition;
 - no directed tilted cycle has one constant upward selected axis throughout;
   hence every such cycle has at least two normal-turning vertices where
   adjacent cycle edges use distinct upward selected axes;
@@ -278,6 +283,7 @@ Primary labels:
 - `cor:one-sign-tangency-forces-two-sided-axes`
 - `cor:tilted-cycles-side-or-sign-variation`
 - `cor:tilted-cycles-have-transition-indices`
+- `cor:clean-tilted-cycles-repeated-torque-opposition`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -318,11 +324,13 @@ support offsets, while transported-normal torque arms contain the tangential
 center offset of the contact, up to a bounded support correction.  The
 transported terms are the hard case, but
 `cor:directed-tilted-cycles-tangential-closure` shows that the same tangential
-coefficients are globally constrained by cycle closure.  A promising next
-lemma would use the stronger downward-tangency imbalance and the transition
-indices from the side-or-sign variation dichotomy to show that global
-cancellation of those tangential offsets around a directed tilted cycle forces
-either a repeated/degenerate axis pattern or an off-cycle compensating contact.
+coefficients are globally constrained by cycle closure.  After
+`cor:clean-tilted-cycles-repeated-torque-opposition`, the remaining clean
+cycle survivor must arrange repeated isolated torque opposition at
+side-crossing normal-turning vertices.  A promising next lemma is to show that
+this repeated opposition is incompatible with the tangential-closure and
+downward-tangency identities unless there is a vertical selected axis, a
+tangential transition, or an off-cycle/support-sign angular compensation term.
 
 ## Horizontal Selected-Axis Spans
 
