@@ -108,30 +108,34 @@ center span among all `k`-packings with vertical span at most `y`, but it uses
 strictly less than the allowed height.  Thus continuity follows from ruling out
 positive-width inactive minimizers of horizontal span under a height cap.  This
 looks like a more focused unjamming statement than the full global squeeze
-conjecture.  The chapter now records the first structural consequence: any
-such inactive width minimizer must already be horizontally braced, with
-overlapping exposed vertical ranges and a contact component meeting both
-left-exposed and right-exposed squares.  More generally, inactive width
-minimizers are not left-squeezable, so they must fail the finite-order
-pathwise, pathwise first-order, linear rotating, and fixed-orientation
-infinitesimal squeeze criteria.  They also inherit the jump-wall local
-obstruction profile: a non-rising contact, rotating-stress certificates for
-all fixed transported-axis choices, and either a spanning horizontal-lock
-component or persistent positive potential cycles for every nonlocked-axis
-choice.  The support-linear promotion machinery also applies: at least one
-left-to-right component must either contain a non-horizontally locked contact
-or carry a finite support-linear stress certificate.  Equivalently, inactive
-width minimizers now satisfy the same pointwise local obstruction trichotomy
-as jump-wall packings: pure locked finite stress, no lock span but persistent
-positive potential cycles, or coexistence of a lock span with a mixed
-left-to-right contact component.  In the forest case this collapses further:
-an inactive minimizer must contain a left-to-right horizontal-lock path, and
-each edge on that path is incident to a square with a horizontal side axis.  It
-is nevertheless only sufficient, not equivalent: a continuous positive flat
-interval of `T_k` would also create inactive minimizers.  A numerical or exact
-inactive-minimizer candidate should therefore be separated into the
-flat-segment question and the stronger one-sided lower-left exclusion needed
-for an actual jump.
+conjecture.  The chapter now records that inactive width minimizers are exactly
+positive flat intervals of the threshold function after swapping the rectangle
+coordinates.  Consequently their unused height interval must avoid the exact
+strictly-decreasing strip ranges: its lower endpoint is at least
+`(sqrt(2)-1)/2`, and either its upper endpoint is at most `1/sqrt(2)` or its
+lower endpoint is at least `1`.  Any such inactive width minimizer must also be
+horizontally braced, with overlapping exposed vertical ranges and a contact
+component meeting both left-exposed and right-exposed squares.  More generally,
+inactive width minimizers are not left-squeezable, so they must fail the
+finite-order pathwise, pathwise first-order, linear rotating, and
+fixed-orientation infinitesimal squeeze criteria.  They also inherit the
+jump-wall local obstruction profile: a non-rising contact, rotating-stress
+certificates for all fixed transported-axis choices, and either a spanning
+horizontal-lock component or persistent positive potential cycles for every
+nonlocked-axis choice.  The support-linear promotion machinery also applies:
+at least one left-to-right component must either contain a non-horizontally
+locked contact or carry a finite support-linear stress certificate.
+Equivalently, inactive width minimizers now satisfy the same pointwise local
+obstruction trichotomy as jump-wall packings: pure locked finite stress, no
+lock span but persistent positive potential cycles, or coexistence of a lock
+span with a mixed left-to-right contact component.  In the forest case this
+collapses further: an inactive minimizer must contain a left-to-right
+horizontal-lock path, and each edge on that path is incident to a square with a
+horizontal side axis.  It is nevertheless only sufficient, not equivalent: a
+continuous positive flat interval of `T_k` would be an inactive minimizer but
+not a discontinuity.  A numerical or exact inactive-minimizer candidate should
+therefore be separated into the flat-segment question and the stronger
+one-sided lower-left exclusion needed for an actual jump.
 
 As a direct probe of this formulation, the existing `target/release/tighten-packing`
 tool can be run with `--objective width --max-b HEIGHT_PLUS_EPS` on saved

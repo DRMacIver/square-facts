@@ -1333,6 +1333,54 @@ that the least possible horizontal span under height cap \(Y\) is
 height-capped width problem.
 \end{proof}
 
+\begin{corollary}[Inactive minimizers avoid exact strip height ranges]
+\label{cor:inactive-minimizer-exact-strip-height-exclusion}
+Let \(k\geq2\).  Suppose a \(k\)-packing has horizontal center span \(A>0\),
+vertical center span \(B<Y\), and minimal horizontal center span among all
+\(k\)-packings with vertical center span at most \(Y\).  Then
+\[
+  B\geq \tau=\frac{\sqrt2-1}{2},
+\]
+and either
+\[
+  Y\leq \frac1{\sqrt2}
+  \qquad\text{or}\qquad
+  B\geq1 .
+\]
+In particular, no such inactive minimizer can have
+\[
+  0\leq B<\tau
+  \qquad\text{or}\qquad
+  \frac1{\sqrt2}\leq B<1 .
+\]
+\end{corollary}
+
+\begin{proof}
+By
+Proposition~\ref{prop:inactive-minimizers-flat-threshold-intervals},
+\[
+  \mathcal T_k(t)=A\qquad(B\leq t\leq Y).
+\]
+On the exact very-narrow range,
+Proposition~\ref{prop:all-k-exact-strip-thresholds} gives
+\[
+  \mathcal T_k(t)=\sqrt{(k-1)^2-t^2}\qquad(0\leq t\leq\tau),
+\]
+which is strictly decreasing.  Since \(B<Y\), the flat interval cannot contain
+two distinct points of \([0,\tau]\).  Hence \(B\geq\tau\).
+
+The same proposition gives a strictly decreasing formula for each fixed
+\(k\geq2\) on \([1/\sqrt2,1]\).  Therefore the flat interval cannot contain
+two distinct points of this range either.  Equivalently, it must lie entirely
+to one side of the interval, except possibly for an endpoint:
+\[
+  Y\leq\frac1{\sqrt2}
+  \qquad\text{or}\qquad
+  B\geq1 .
+\]
+The final assertion is the contrapositive of these necessary conditions.
+\end{proof}
+
 \begin{conjecture}[No positive-width inactive width minimizers]
 \label{conj:no-inactive-width-minimizers}
 Fix \(k\geq1\) and \(Y>0\).  Among all \(k\)-packings whose vertical center
@@ -5383,7 +5431,10 @@ side lies in
 Corollary~\ref{cor:no-jump-with-exact-strip-threshold-height}, a jump shelf
 also cannot cross those exact-strip ranges: necessarily
 \(\mathcal T_k(a)\geq(\sqrt2-1)/2\), and either the left limit is at most
-\(1/\sqrt2\) or the threshold height is at least \(1\).  The same shelf
+\(1/\sqrt2\) or the threshold height is at least \(1\).  More generally,
+Corollary~\ref{cor:inactive-minimizer-exact-strip-height-exclusion} gives the
+same exclusion for the unused height interval of any positive-width inactive
+minimizer.  The same shelf
 argument gives the constructive equality test in
 Corollary~\ref{cor:left-approaching-constructions-no-jump}: if a known family
 of \(k\)-packings approaches \((a,\mathcal T_k(a))\) from widths below \(a\),
