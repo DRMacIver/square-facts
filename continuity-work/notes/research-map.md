@@ -226,6 +226,13 @@ normal form.  The wall packing itself is also braced:
 open shelf height has full horizontal span, overlapping exposed vertical
 ranges in both directions, and exact \((k-1)\)-capacity immediately to the
 left.
+This now combines with the support-sign regular stress dichotomy:
+`cor:minimal-bad-thresholds-saturated-stress-birth-witnesses` packages any
+global counterexample as an algebraic inactive minimizer with two algebraic
+shelf heights `B<Y`, exact `(k-1)` collars immediately left of the wall at
+both heights, and a regularized chart carrying either a tilted selected-axis
+cycle or an all-horizontal spanning stress component.  This is the current
+best normal form for a minimal bad threshold.
 
 ## Anti-Direction
 

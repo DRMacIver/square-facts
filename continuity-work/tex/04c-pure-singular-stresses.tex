@@ -1042,6 +1042,81 @@ Corollary~\ref{cor:sign-regular-pure-singular-stresses-use-cycles}, because
 the chart is support-sign regular.
 \end{proof}
 
+\begin{corollary}[Minimal bad thresholds have saturated stress-birth witnesses]
+\label{cor:minimal-bad-thresholds-saturated-stress-birth-witnesses}
+If some threshold function is discontinuous, let \(k\) be the least such
+index.  Then \(k\geq5\), and there are real algebraic numbers
+\[
+  A>0,\qquad b<B<Y<c,
+\]
+and a labelled algebraic \(k\)-packing \(P\) with the following properties.
+\begin{enumerate}
+\item \(\mathcal T_k\) has a left jump at \(A\), with
+\[
+  b=\mathcal T_k(A),
+  \qquad
+  c=\lim_{x\uparrow A}\mathcal T_k(x).
+\]
+\item The packing \(P\) has horizontal center span exactly \(A\), vertical
+center span at most \(B<Y\), and is a global minimizer of horizontal center
+span among all \(k\)-packings with vertical center span at most \(Y\).
+\item The shelf heights \(B\) and \(Y\) satisfy
+\[
+  \mathcal T_k(B)=\mathcal T_k(Y)=A,
+\]
+and the reflected packing is threshold-realizing in \(R_{B,A}\).
+\item For each \(t\in\{B,Y\}\), there is an \(\eta_t>0\) such that
+\[
+  \Nmax(x,t)=k-1\qquad(A-\eta_t<x<A),
+  \qquad
+  \Nmax(A,t)\geq k.
+\]
+\item For every compatible side-axis separation alternative at \(P\), one can
+choose compatible support-sign branches so that the resulting smooth active
+chart is support-sign regular and carries one of the two stress alternatives
+from Corollary~\ref{cor:support-sign-regular-side-axis-trichotomy}: either a
+tilted selected-axis cycle in a component meeting both exposed sides, or an
+all-horizontal selected-axis stress component meeting both exposed sides with
+positive total support multiplier on each side.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Since \(k\) is minimal among discontinuous thresholds,
+Corollary~\ref{cor:minimal-discontinuities-higher-count-capacity-births}
+gives \(k\geq5\).  Choose a left jump of \(\mathcal T_k\), and write its data
+as \(A,b,c\).  By
+Corollary~\ref{cor:threshold-jump-data-algebraic}, these numbers are real
+algebraic.  Choose real algebraic \(B,Y\) with \(b<B<Y<c\).
+
+Proposition~\ref{prop:symmetric-shelf-at-jump} gives
+\[
+  \mathcal T_k(B)=\mathcal T_k(Y)=A.
+\]
+Since \(\mathcal T_k(B)=A\), the set of labelled \(k\)-packings in
+\(R_{B,A}\), written in center variables and orientation variables, is a
+nonempty semialgebraic set over the real algebraic numbers.  By
+Lemma~\ref{lem:semialgebraic-sets-have-algebraic-points}, it contains a
+packing \(Q\) all of whose center and orientation coordinates are real
+algebraic.  Reflect \(Q\) across the diagonal, and call the reflected packing
+\(P\).  Then \(P\) has vertical center span at most \(B<Y\), horizontal center
+span at most \(A\), and real algebraic data.
+
+Because \(\mathcal T_k(Y)=A\), symmetry says that the least possible
+horizontal center span among all \(k\)-packings with vertical center span at
+most \(Y\) is \(A\).  Therefore \(P\) has horizontal span exactly \(A\), and
+it is a global minimizer under the height cap \(Y\).  Reflecting back gives
+the original packing \(Q\), which is threshold-realizing in \(R_{B,A}\).
+
+Since \(B,Y\in(b,c)\), the one-center capacity-birth statement of
+Corollary~\ref{cor:first-jump-one-center-capacity-birth} gives the exact
+\((k-1)\)-capacity collars and the wall capacity inequalities for
+\(t=B,Y\).  Finally,
+Corollary~\ref{cor:support-sign-regular-side-axis-trichotomy} applies to
+\(P\) for each compatible side-axis separation alternative, giving the stated
+stress alternative after choosing support signs regularly.
+\end{proof}
+
 \begin{corollary}[Forbidden span bands force tilted cycles]
 \label{cor:forbidden-span-bands-force-tilted-cycles}
 Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive

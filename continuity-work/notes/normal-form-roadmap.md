@@ -730,6 +730,13 @@ one-center-birth behaviour.  The wall witnesses are additionally braced:
 `cor:first-jump-wall-packings-braced-births` combines the birth formulation
 with the jump-wall obstruction, so every shelf-height wall packing has full
 horizontal span and exposed vertical ranges crossing in both directions.
+The stress side is now packaged in
+`cor:minimal-bad-thresholds-saturated-stress-birth-witnesses`: a minimal
+counterexample has an algebraic inactive-minimizer witness at algebraic shelf
+heights `B<Y`, exact `(k-1)` capacity collars immediately to the left at both
+heights, and, after support-sign regularization of any compatible side-axis
+choice, one of the two surviving stress topologies: a tilted selected-axis
+cycle or an all-horizontal selected-axis spanning component.
 
 This converts the first-jump branch into a saturated-lower-count problem.  A
 possible next target is to compare a \(k\)-packing on the shelf wall with the
