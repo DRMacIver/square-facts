@@ -1961,13 +1961,45 @@ that component the displayed equality gives positive right-support multiplier
 as well, so it meets both exposed sides.
 \end{proof}
 
+\begin{corollary}[Leaves of stressed components are horizontally supported]
+\label{cor:normalized-span-stress-leaf-horizontal}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(r\) be a
+leaf of the stress support graph, and let \(e\) be the unique stressed edge
+incident to \(r\).  Then \(r\) has positive exposed support multiplier on
+exactly one side, and the stressed side axis \(n_e\) is horizontal:
+\[
+  (n_e)_y=0 .
+\]
+More precisely, if \(r\in L\) then \(\alpha_r>0\), \(\beta_r=0\), and the
+force transmitted by \(e\) balances \(\alpha_r e_x\); if \(r\in R\), then
+\(\beta_r>0\), \(\alpha_r=0\), and the force transmitted by \(e\) balances
+\(-\beta_r e_x\).
+\end{corollary}
+
+\begin{proof}
+Only one stressed edge is incident to \(r\).  Thus the force-balance equation
+from Proposition~\ref{prop:normalized-span-stress-force-balance} has the form
+\[
+  (\beta_r-\alpha_r)e_x\pm\mu_e n_e=0,
+\]
+where \(\mu_e>0\).  If \(\alpha_r=\beta_r=0\), this equation would force
+\(\mu_e n_e=0\), impossible.  Hence \(r\) has a nonzero exposed support
+multiplier.  Since the horizontal span is positive, the left- and right-exposed
+sets are disjoint, so exactly one of \(\alpha_r,\beta_r\) can be nonzero.
+The displayed equation then says that \(n_e\) is parallel to \(e_x\), and in
+particular \((n_e)_y=0\).  The two side-specific descriptions are the same
+equation with the sign determined by whether \(r=i(e)\) or \(r=j(e)\).
+\end{proof}
+
 The cut balance is often the most useful form of a normalized span stress.  It
 shows that any set carrying net left exposure must transmit that horizontal
 load through active separating axes crossing the cut.  The positive-stress
-support therefore contains a genuine left-to-right contact component.  A
-future no-stress argument can therefore look for geometric reasons why the
-necessary horizontal flux cannot pass through the available tilted or locked
-contacts.
+support therefore contains a genuine left-to-right contact component, and any
+leaf of such a stressed component can transmit stress only through a horizontal
+axis.  A future no-stress argument can therefore look for geometric reasons
+why the necessary horizontal flux cannot pass through the available tilted or
+locked contacts.
 
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
@@ -6655,9 +6687,11 @@ Corollary~\ref{cor:normalized-span-stress-cut-balance} give the geometric form
 of that target: a normalized contact-force equilibrium transmitting one unit
 of horizontal load across every separating cut.  By
 Corollary~\ref{cor:normalized-span-stress-spanning-component}, the positive
-stress support contains a left-to-right contact component.  This is the
-cleanest possible endpoint for the current approach: contact data would appear
-only as the support of a stress, not as cases to be enumerated.
+stress support contains a left-to-right contact component, and
+Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} forces leaves of
+that support to carry horizontal contact forces.  This is the cleanest possible
+endpoint for the current approach: contact data would appear only as the
+support of a stress, not as cases to be enumerated.
 
 \item
 \textbf{A geometric stress obstruction.}
