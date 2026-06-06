@@ -81,6 +81,8 @@ chapter.
 ## Working Notes
 
 - `notes/research-map.md`: current proof-strategy map.
+- `notes/normal-form-roadmap.md`: detailed chain of reductions and remaining
+  obstruction families.
 - `notes/open-questions.md`: local open questions and abandoned leads.
 - `notes/splitting-plan.md`: next TeX module split.
 - `notes/literature-leads.md`: targeted literature pass and citation leads.

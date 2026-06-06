@@ -1,0 +1,334 @@
+# Normal-Form Roadmap
+
+This note collects the proof reductions that are currently spread across the
+split LaTeX files.  It is a working map, not a finished proof.  The purpose is
+to make clear what has already been reduced to finite stress obstructions and
+what still has to be ruled out.
+
+## Target
+
+For each `k`, prove that `\mathcal T_k` is continuous.
+
+The present strategy is equivalent to proving:
+
+> There are no positive-width inactive width minimizers.
+
+In local notation, an inactive width minimizer is a `k`-packing with horizontal
+center span `A > 0` and vertical center span `< Y`, where `A` is globally
+minimal among all `k`-packings with vertical span at most `Y`.
+
+Primary labels:
+
+- `conj:no-inactive-width-minimizers`
+- `cor:inactive-minimizer-exclusion-equivalent-continuity`
+- `cor:equivalent-discontinuity-forms`
+
+Source file:
+
+- `tex/04a-squeezing-and-inactive-minimizers.tex`
+
+## Scalar And Algebraic Reduction
+
+A discontinuity is forced to be a left jump, and a left jump is equivalent to
+a positive flat interval.  Such a flat interval gives an inactive minimizer.
+Conversely, any positive-width inactive minimizer gives a positive flat
+interval and hence a jump.
+
+The same reduction can be made algebraic:
+
+- the jump width, jump value, and left limit are real algebraic;
+- the inactive minimizer can be chosen with algebraic center and orientation
+  coordinates;
+- the shelf data `B < Y` can be chosen algebraic with
+  `\mathcal T_k(B) = \mathcal T_k(Y) = A`.
+
+Primary labels:
+
+- `cor:threshold-jump-data-algebraic`
+- `cor:threshold-flat-interval-data-algebraic`
+- `prop:jump-inactive-width-minimizer`
+- `prop:inactive-minimizers-flat-threshold-intervals`
+- `cor:algebraic-inactive-minimizer-witnesses`
+
+Consequence: a counterexample is not a transcendental or limiting pathology.
+It is a finite algebraic event with a globally minimal slack-height packing.
+
+## Variational Stress Reduction
+
+At an inactive minimizer, minimize horizontal span with a slack vertical height
+cap.  In any fixed smooth side-axis active chart, Fritz John/KKT gives one of
+two finite dual certificates:
+
+1. a normalized span stress, if the chart is regular;
+2. a finite singular stress, if the chart is irregular.
+
+Positive exposed-load singular stresses normalize to the same span-stress
+picture.  The only genuinely separate singular case is pure internal: all
+left- and right-support coefficients vanish.
+
+Primary labels:
+
+- `lem:side-axis-charts-finite-local-cover`
+- `prop:inactive-minimizer-fritz-john-stress`
+- `cor:regular-inactive-minimizer-kkt-stress`
+- `prop:irregular-active-chart-singular-stress`
+- `cor:singular-stress-positive-load-reduces-to-span-stress`
+- `cor:finite-stress-certificates-algebraic`
+
+Source file:
+
+- `tex/04b-stress-certificates.tex`
+
+## Three Branchwise Obstructions
+
+The current cleanest normal form is:
+
+> If `\mathcal T_k` is discontinuous, then there is an algebraic inactive
+> minimizer such that every compatible side-axis chart in a finite local cover
+> carries at least one of three finite stress certificates.
+
+The three certificates are:
+
+1. **Pure internal singular stress.**
+   The chart is irregular.  The singular stress has no exposed support load,
+   and its positive separation support is empty or cyclic.
+
+2. **Tilted stressed cycle.**
+   A normalized span stress or positive-load normalized singular stress has a
+   stress component meeting both exposed sides and containing a cycle whose
+   selected side axes are all tilted.
+
+3. **Horizontal selected-axis span.**
+   A normalized span stress or positive-load normalized singular stress has a
+   component meeting both exposed sides, with positive total support multiplier
+   on each side, and every stressed edge in that component has horizontal
+   selected side axis.
+
+Primary labels:
+
+- `cor:regular-inactive-tilted-cycle-or-horizontal-span`
+- `cor:discontinuity-finite-stress-obstruction`
+- `cor:finite-branchwise-obstruction-continuity-criterion`
+- `cor:support-sign-regular-side-axis-trichotomy`
+
+Source file:
+
+- `tex/04c-pure-singular-stresses.tex`
+
+The continuity theorem follows if these three certificates can be ruled out
+uniformly for all `k`.
+
+## Pure Internal Singular Stress
+
+What is known:
+
+- if a pure internal singular stress uses separation margins, every positive
+  separation edge lies on a cycle;
+- degree-two vertices transmit one coefficient and one common unoriented
+  selected-axis direction;
+- after suppressing degree-two transmitters, every genuine branch vertex has
+  degree at least `3`;
+- rank-one components are unbranched;
+- rank-two branch skeletons are only theta cores or figure-eight cores;
+- branch vertices carry positive planar equilibria;
+- simple odd cycles have signed projection-balance restrictions, and short odd
+  cycles of lengths `3` and `5` are impossible.
+
+Primary labels:
+
+- `cor:pure-internal-singular-stresses-cyclic`
+- `cor:degree-two-pure-singular-vertices-transmit`
+- `cor:degree-two-pure-singular-components-parallel`
+- `cor:pure-singular-supports-branch-skeletons`
+- `cor:rank-one-pure-singular-supports-unbranched`
+- `cor:pure-singular-cycle-rank-branch-excess`
+- `cor:rank-two-pure-singular-branch-core`
+- `cor:pure-singular-branch-vertices-equilibrate`
+- `cor:pure-singular-simple-triangles-impossible`
+- `cor:pure-singular-odd-cycles-sign-count-balanced`
+
+Remaining proof gap:
+
+Rule out pure internal singular stresses in inactive minimizers, or show that
+they produce a width-decreasing perturbation.  The most concrete local targets
+are:
+
+- support-sign-only singular stresses;
+- unbranched common-axis cycles;
+- rank-two theta and figure-eight branch cores.
+
+Likely next theorem shape:
+
+> A pure internal singular stress either has a lower-order local squeeze or
+> contains a low-rank equilibrium core satisfying an impossible support-radius
+> identity.
+
+## Tilted Stressed Cycles
+
+What is known:
+
+- tilted stressed edges carry vertical circulation;
+- every tilted stressed bridge is impossible, so tilted stressed edges live in
+  cyclic cores;
+- a span stress meeting both exposed sides either has a tilted cycle or a
+  horizontal selected-axis spanning component.
+
+Primary labels:
+
+- `cor:tilted-stress-vertical-circulation`
+- `cor:span-stress-bridges-horizontal`
+- `cor:span-stress-cycle-core-reduction`
+- `cor:span-stress-tilted-cycle-or-horizontal-span`
+
+Remaining proof gap:
+
+Rule out a positive tilted selected-axis cycle in an inactive minimizer, or
+show that such a cycle can be locally unjammed unless it feeds a horizontal
+span obstruction.
+
+Promising route:
+
+Use angular stationarity plus vertical circulation.  The desired statement is
+not a contact-graph classification; it should be a cycle-level obstruction.
+The relevant outside language may be prestress stability or second-order
+rigidity for tensegrity frameworks.
+
+## Horizontal Selected-Axis Spans
+
+Forest charts already force the obstruction into a horizontal selected-axis
+path:
+
+- acyclic side-axis alternatives force a left-to-right path with horizontal
+  selected margins;
+- such a path satisfies signed horizontal projection-touching equations;
+- isolated acyclic paths are either squeezable or coefficient-extreme;
+- isolated monotone paths cannot survive in inactive minimizers, so isolated
+  survivors must backtrack.
+
+Primary labels:
+
+- `cor:forest-side-axis-alternatives-force-horizontal-spans`
+- `cor:acyclic-side-axis-alternatives-force-horizontal-selected-paths`
+- `lem:horizontal-selected-margins-projection-equalities`
+- `cor:acyclic-stress-paths-signed-projection-touching`
+- `cor:inactive-acyclic-stress-paths-isolated-extreme`
+- `cor:inactive-isolated-acyclic-stress-paths-backtrack`
+
+For tree stress components:
+
+- every tree edge is horizontal cut flux;
+- load-free degree-two vertices transmit one flux;
+- the reduced load-and-branch skeleton is a signed Kirchhoff flow;
+- every skeleton edge lies on a directed source-to-sink load path;
+- branching requires branching exposed load;
+- a single-source single-sink tree collapses to one constant-flux path.
+
+Primary labels:
+
+- `cor:tree-stress-edges-carry-cut-flux`
+- `cor:load-free-degree-two-tree-vertices-transmit-one-flux`
+- `cor:horizontal-tree-stresses-load-branch-skeleton`
+- `cor:horizontal-tree-skeletons-kirchhoff-balance`
+- `cor:horizontal-tree-skeleton-edges-on-load-paths`
+- `cor:horizontal-tree-skeleton-flow-path-decomposition`
+- `cor:horizontal-tree-skeleton-branching-needs-branching-load`
+- `cor:horizontal-tree-single-source-sink-one-edge`
+
+For single-source tree spans, the residual alternatives are explicit:
+
+1. a repeated exposed-side vertex on the path;
+2. an off-path square touches the path;
+3. an off-path contact component spans both exposed sides;
+4. the path is coefficient-extreme and backtracking.
+
+The first alternative contains a balanced side-return excursion.
+
+Primary labels:
+
+- `cor:inactive-single-source-tree-stresses-zigzag-extreme`
+- `cor:inactive-single-source-tree-stress-residual-alternatives`
+- `cor:single-source-tree-repeated-side-balanced-excursion`
+- `cor:isolated-acyclic-stress-backtracking-runs-extreme`
+- `cor:isolated-acyclic-stress-path-walk-stays-inside`
+- `cor:isolated-acyclic-stress-backtracking-runs-paid`
+- `cor:shortest-isolated-stress-zigzags-axis-minimal`
+- `cor:four-edge-isolated-stress-zigzags-impossible`
+
+Remaining proof gaps:
+
+- handle horizontal cyclic cores, not only trees;
+- handle branching tree skeletons with multiple exposed loads;
+- turn balanced side-return excursions into squeezes or contradictions;
+- handle path attachments and off-path spanning components without starting a
+  contact-graph atlas;
+- finish the coefficient-extreme backtracking zigzag classification or replace
+  it by a general unjamming theorem.
+
+## Contact-Level Local Obstructions
+
+The inactive minimizer is also constrained directly as a packing, independent
+of the KKT chart:
+
+- it is not left-squeezable;
+- it is horizontally braced;
+- it fails the finite-order pathwise, first-order, rotating, and
+  fixed-orientation squeeze tests;
+- it has a local contact obstruction trichotomy: support-linear locked
+  stress, nonlocked positive potential cycle, or mixed locked/nonlocked
+  spanning structure;
+- it has an algebraic local obstruction normal form combining these facts.
+
+Primary labels:
+
+- `prop:inactive-width-minimizers-not-left-squeezable`
+- `prop:inactive-width-minimizers-horizontally-braced`
+- `cor:inactive-width-minimizers-fail-finite-order-squeezing`
+- `cor:inactive-width-minimizer-local-obstruction-profile`
+- `cor:inactive-width-minimizer-local-obstruction-trichotomy`
+- `cor:algebraic-local-obstruction-normal-form`
+
+Source file:
+
+- `tex/04e-inactive-obstructions-and-shelves.tex`
+
+This contact-level trichotomy is useful diagnostically, but it is not yet the
+main proof route.  It is more likely to supply local replacements for the
+remaining horizontal-span cases.
+
+## Current Best Attack Order
+
+1. **Import rigidity language.**
+   Build a precise dictionary between side-axis active charts and tensegrity
+   frameworks with objective load.  The hoped-for theorem is a second-order or
+   prestress-stability statement that turns a zero-height-load width minimum
+   into either a squeeze or one of the already isolated stress motifs.
+
+2. **Finish pure singular low-rank cores.**
+   The rank-two theta/figure-eight alternatives are small enough to be attacked
+   as local force-equilibrium problems.  A contradiction here would remove the
+   most abstract branch of the trichotomy.
+
+3. **Prove a tilted-cycle obstruction.**
+   Use vertical circulation and angular stationarity.  A successful cycle
+   theorem would remove the second branch without enumerating contact graphs.
+
+4. **Compress horizontal span stresses.**
+   For trees, reduce branching flows to source-to-sink paths and prove that
+   every path residual either squeezes or splits into a smaller obstruction.
+   For cyclic horizontal cores, look for a circulation-plus-path decomposition
+   analogous to the tilted-cycle case.
+
+5. **Use computation only on stress motifs.**
+   Search should target the low-rank pure singular cores, coefficient-extreme
+   zigzags, and tilted-cycle stationarity equations.  A catalogue of `k = 5`
+   packings is not the right artifact.
+
+## Practical Next Artifacts
+
+- `rigidity-dictionary.md`: translate active-chart/KKT terms into tensegrity
+  and jamming terms.
+- `pure-singular-targets.md`: list the low-rank core equations and the exact
+  scalar identities needed to rule them out.
+- `horizontal-span-targets.md`: separate tree, cyclic-core, and attachment
+  cases, with a proposed squeeze target for each.
+

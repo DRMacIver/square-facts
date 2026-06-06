@@ -16,6 +16,9 @@ obstruction:
 This is the useful normal form.  The goal is to rule out these stress
 certificates as variational equilibria, not to enumerate contact graphs.
 
+For the detailed proof chain and the current remaining gaps, see
+`normal-form-roadmap.md`.
+
 ## Best Directions
 
 ### 1. Stress Topology
@@ -82,5 +85,5 @@ to become a proof of the general theorem.
 The former monolithic `tex/04-local-squeezing.tex` is now a wrapper around
 smaller proof-order modules `04a` through `04i`.  The next organizational work
 is conceptual rather than mechanical: each module should get a short dependency
-summary and the normal-form statements should be collected into a roadmap so
-the proof strategy is visible without reading every lemma.
+summary.  The main normal-form chain is now collected in
+`normal-form-roadmap.md`.
