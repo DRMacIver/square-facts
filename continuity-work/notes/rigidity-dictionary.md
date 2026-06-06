@@ -405,3 +405,9 @@ language for this statement:
 
 This is why the next proof work should focus on finite-order stress survival,
 not on enumerating contact graphs.
+
+The focused target statement is factored out into
+`primal-dual-unjamming-target.md`.  That note separates the first-order
+primal/dual facts already proved in the TeX from the missing finite-order
+upgrade: every genuine no-squeeze certificate should reduce to a tilted
+selected-axis cycle or an all-horizontal selected-axis span component.

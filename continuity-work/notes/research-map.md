@@ -199,7 +199,11 @@ produces a width-decreasing
 perturbation.
 
 The working translation to rigidity and jamming language is in
-`rigidity-dictionary.md`.
+`rigidity-dictionary.md`.  The more concrete local target is now separated in
+`primal-dual-unjamming-target.md`: prove that, in a smooth side-axis chart,
+failure of a finite-order width-decreasing motion can be represented by one of
+the already isolated dual normal forms, namely a tilted selected-axis cycle or
+an all-horizontal selected-axis span component.
 
 ### 6. First-Jump Symmetry
 

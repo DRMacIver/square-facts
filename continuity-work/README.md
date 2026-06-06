@@ -87,6 +87,9 @@ chapter.
   obstruction families.
 - `notes/rigidity-dictionary.md`: translation between the current
   active-chart/KKT setup and rigidity, tensegrity, and jamming language.
+- `notes/primal-dual-unjamming-target.md`: compact target theorem for turning
+  local no-squeeze certificates into tilted-cycle or horizontal-flow normal
+  forms.
 - `notes/pure-singular-targets.md`: status note for the pure internal
   singular-stress branch, now closed after support-sign regularization.
 - `notes/tilted-cycle-relaxed-models.md`: relaxed scalar examples showing
