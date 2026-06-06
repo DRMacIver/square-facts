@@ -2220,6 +2220,57 @@ integer, this is equivalent to the product inequality above.  The case
 Corollary~\ref{cor:left-limit-grid-capacity-needed-for-jump}.
 \end{proof}
 
+\begin{corollary}[Algebraic shelf data obey rotated-lattice capacity]
+\label{cor:algebraic-shelf-rotated-lattice-capacity}
+If \(\mathcal T_k\) is discontinuous, then the algebraic data
+\[
+  A>0,\qquad 0\leq B<Y,\qquad \mathcal T_k(B)=\mathcal T_k(Y)=A
+\]
+from Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} can be chosen
+so that, for every nonzero integer vector \(w=(p,q)\), with
+\[
+  D=p^2+q^2,
+\]
+one has
+\[
+  \left\lceil A\sqrt D\right\rceil
+  \left\lceil Y\sqrt D\right\rceil
+  \leq D(k-1).
+\]
+In particular,
+\[
+  k>\lceil A\rceil\,\lceil Y\rceil .
+\]
+\end{corollary}
+
+\begin{proof}
+Let \(A\) be the jump width and let
+\[
+  c=\lim_{x\uparrow A}\mathcal T_k(x).
+\]
+The proof of
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} chooses algebraic
+\(B,Y\) with
+\[
+  \mathcal T_k(A)<B<Y<c .
+\]
+For every nonzero \(w\), Corollary~\ref{cor:left-limit-rotated-lattice-capacity-needed-for-jump}
+gives
+\[
+  \left\lceil A\sqrt D\right\rceil
+  \left\lceil c\sqrt D\right\rceil
+  \leq D(k-1).
+\]
+Since \(Y<c\), we have
+\[
+  \left\lceil Y\sqrt D\right\rceil
+  \leq
+  \left\lceil c\sqrt D\right\rceil ,
+\]
+so the displayed inequality with \(Y\) follows.  Taking \(D=1\) gives
+\(\lceil A\rceil\lceil Y\rceil\leq k-1\), which is the final assertion.
+\end{proof}
+
 \begin{corollary}[Left-limit lattice excess needed for a jump]
 \label{cor:left-limit-lattice-excess-needed-for-jump}
 Let \(k\geq1\), and suppose that \(\mathcal T_k\) has a left jump at
@@ -5841,7 +5892,9 @@ Corollary~\ref{cor:algebraic-local-obstruction-normal-form} gives a single
 normal form for any counterexample: an algebraic inactive minimizer that is
 horizontally braced, whose unused height interval avoids the exact strip
 ranges, fails the finite-order squeeze tests, and satisfies the local
-obstruction trichotomy.
+obstruction trichotomy.  The shelf data can also be chosen to satisfy the
+rotated-lattice lower-left capacity restrictions of
+Corollary~\ref{cor:algebraic-shelf-rotated-lattice-capacity}.
 In particular,
 Corollary~\ref{cor:countably-many-bad-widths} shows that the widths at which
 any threshold function can jump form a countable algebraic set, and every
