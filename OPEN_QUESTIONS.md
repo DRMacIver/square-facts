@@ -107,8 +107,10 @@ squeezed by a small rigid rotation.  More generally, an isolated signed
 horizontal-lock path squeezes whenever a support-radius perturbation with
 nonzero endpoint coefficient can reduce the endpoint span.  Thus a remaining
 horizontal-lock path obstruction must use backtracking coefficient
-cancellation, endpoint support-radius extremality, or branch/cycle attachments
-to block these isolated-chain motions.  A jump point must also beat the
+cancellation, coefficient-extreme support radii, or branch/cycle attachments
+to block these isolated-chain motions: positive-coefficient path vertices must
+be horizontally axis-parallel, and negative-coefficient vertices must have
+maximal horizontal support.  A jump point must also beat the
 integer-grid capacity of the floored rectangle:
 `k > (floor(a) + 1)(floor(T_k(a)) + 1)`, and the global center bound must
 exceed that floored-grid capacity by at least one.  Equivalently, writing

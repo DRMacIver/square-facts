@@ -2219,6 +2219,31 @@ same height and strictly smaller width, proving left-squeezability in its
 center bounding rectangle.
 \end{proof}
 
+\begin{corollary}[Surviving signed paths are coefficient-extreme]
+\label{cor:surviving-signed-lock-paths-extreme}
+Let an isolated signed horizontal-lock path satisfy the hypotheses of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, and
+suppose it is not removed by that proposition.  Then every vertex with positive
+coefficient has minimal horizontal support radius, and every vertex with
+negative coefficient has maximal horizontal support radius:
+\[
+  c_q>0\Longrightarrow h_q=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q=\frac1{\sqrt2}.
+\]
+In particular, the exposed endpoint squares have horizontal support radius
+\(1/2\).
+\end{corollary}
+
+\begin{proof}
+This is the contrapositive of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.  If
+some \(c_q>0\) had \(h_q>1/2\), or some \(c_q<0\) had
+\(h_q<1/\sqrt2\), the path would be left-squeezable.  For the endpoints,
+the signs adjacent to the exposed endpoints are positive, because \(x_0\) is
+the unique leftmost center and \(x_m\) is the unique rightmost center.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -3494,7 +3519,10 @@ already finite-order false obstructions.  The signed path coefficient test,
 Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, covers
 some backtracking isolated paths as well: a remaining isolated path obstruction
 has to hide any support-radius change behind coefficient cancellation or a
-one-sided support-radius endpoint.
+one-sided support-radius endpoint.  Corollary~\ref{cor:surviving-signed-lock-paths-extreme}
+makes this endpoint statement explicit: positive-coefficient vertices must be
+axis-parallel in the horizontal direction, and negative-coefficient vertices
+must have maximal horizontal support radius.
 
 The saved witness candidates in \texttt{witnesses/candidates} also give no
 current obstruction to the local criteria: running
