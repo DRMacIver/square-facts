@@ -266,11 +266,16 @@ edge by increasing horizontal coordinate gives a nonnegative acyclic flow, and
 every stressed edge lies on a directed path from positive left exposed load to
 positive right exposed load.  Thus cyclic all-horizontal cores are not
 load-free circulations; they are split/merge networks of monotone
-source-to-sink paths.
+source-to-sink paths.  By
+`cor:all-horizontal-unit-components-path-decomposition`, after unit-load
+renormalization the entire component is a positive weighted superposition of
+such monotone boundary-to-boundary projection-touching paths, with total path
+weight `1`.
 
 Primary labels:
 
 - `cor:all-horizontal-stress-components-monotone-flow`
+- `cor:all-horizontal-unit-components-path-decomposition`
 - `cor:tree-stress-edges-carry-cut-flux`
 - `cor:load-free-degree-two-tree-vertices-transmit-one-flux`
 - `cor:horizontal-tree-stresses-load-branch-skeleton`
@@ -303,7 +308,7 @@ Primary labels:
 Remaining proof gaps:
 
 - handle split/merge interactions between monotone horizontal source-to-sink
-  paths, not only trees;
+  path decompositions, not only trees;
 - handle branching tree skeletons with multiple exposed loads;
 - turn balanced side-return excursions into squeezes or contradictions;
 - handle path attachments and off-path spanning components without starting a
@@ -360,7 +365,7 @@ remaining horizontal-span cases.
    every path residual either squeezes or splits into a smaller obstruction.
    For cyclic horizontal cores, use the monotone-flow reduction: there is no
    horizontal circulation in the increasing-\(x\) orientation, only path
-   splitting and merging.
+   splitting and merging in a weighted source-to-sink path decomposition.
 
 4. **Use computation only on stress motifs.**
    Search should target coefficient-extreme zigzags, horizontal stress

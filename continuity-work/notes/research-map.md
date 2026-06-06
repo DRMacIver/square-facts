@@ -57,8 +57,10 @@ branching requires branching exposed load.
 For a connected all-horizontal component, the situation is stronger than just
 the tree case: orienting every stressed edge by increasing horizontal
 coordinate gives a nonnegative acyclic flow, and every edge lies on a monotone
-source-to-sink path.  Thus horizontal cyclic cores should be attacked as
-path-splitting/path-merging networks rather than as independent circulations.
+source-to-sink path.  After unit-load renormalization, the whole component is
+a weighted superposition of monotone boundary-to-boundary paths.  Thus
+horizontal cyclic cores should be attacked as path-splitting/path-merging
+networks rather than as independent circulations.
 
 The likely next theorem should attack the remaining nonisolated cases:
 repeated exposed-side returns, attachments touching the path, or separate

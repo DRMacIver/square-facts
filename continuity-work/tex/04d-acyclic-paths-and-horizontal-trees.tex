@@ -119,6 +119,87 @@ version of the standard finite acyclic flow decomposition into directed
 source-to-sink paths.
 \end{proof}
 
+\begin{corollary}[All-horizontal unit components decompose into monotone paths]
+\label{cor:all-horizontal-unit-components-path-decomposition}
+In the situation of
+Corollary~\ref{cor:all-horizontal-stress-components-monotone-flow}, suppose
+\(w>0\) and \(C\) has been renormalized as in
+Corollary~\ref{cor:nontrivial-span-stress-components-renormalize}.  Then there
+are finitely many directed paths
+\[
+  P_t:r_{t,0}\to r_{t,1}\to\cdots\to r_{t,m_t}
+\]
+in \(C\), and positive weights \(\gamma_t>0\), such that:
+\begin{enumerate}
+\item \(r_{t,0}\) is left-exposed with \(\alpha_{r_{t,0}}>0\), and
+  \(r_{t,m_t}\) is right-exposed with \(\beta_{r_{t,m_t}}>0\);
+\item the paths are monotone in horizontal coordinate:
+  \[
+    \ell=x_{r_{t,0}}<x_{r_{t,1}}<\cdots<x_{r_{t,m_t}}=\ell+w;
+  \]
+\item every edge of every path is a horizontal projection-touching contact,
+  and the total horizontal length of each path is exactly \(w\);
+\item the component flow is the weighted path superposition:
+  \[
+    f_e=\sum_{t:e\in P_t}\gamma_t
+  \]
+  for every stressed edge \(e\) of \(C\);
+\item \(\sum_t\gamma_t=1\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:all-horizontal-stress-components-monotone-flow}, the
+increasing-\(x\) orientation gives a finite acyclic nonnegative flow with
+divergence \(d_r=\alpha_r-\beta_r\) at \(r\).  We use the standard finite
+residual-flow decomposition.  Maintain a residual flow and its residual
+divergence \(d_r\), initially the displayed one.  While a positive-flow edge
+remains, some vertex has positive residual divergence.  Start at such a
+vertex and follow outgoing positive-flow edges until no such edge is
+available.  This process terminates because the directed graph is acyclic.
+The terminal vertex has negative residual divergence: otherwise its positive
+incoming flow and nonnegative residual divergence would force a positive
+outgoing flow.
+
+Because \(w>0\), no square is both left- and right-exposed.  The only vertices
+with positive initial divergence are left-exposed vertices with
+\(\alpha_r>0\), and the only vertices with negative initial divergence are
+right-exposed vertices with \(\beta_r>0\).  The residual update below only
+reduces positive divergence at chosen initial vertices and negative divergence
+at chosen terminal vertices, so every recorded path starts at such a left
+vertex and ends at such a right vertex.
+
+Let \(\gamma\) be the minimum of the residual flow on the chosen path, the
+positive residual divergence at its initial vertex, and the negative of the
+residual divergence at its terminal vertex.  Record the path with weight
+\(\gamma\), subtract \(\gamma\) from every edge of the path, subtract
+\(\gamma\) from the residual divergence at the initial vertex, add
+\(\gamma\) to the residual divergence at the terminal vertex, and delete
+zero-flow edges.  Acyclicity is preserved, and each step deletes a positive
+edge or exhausts a nonzero residual divergence.  Since there are finitely many
+edges and vertices, the process terminates.  Termination can only occur with
+zero residual flow, and the recorded paths then give the displayed
+edge-superposition identity.
+
+All directed edges strictly increase horizontal coordinate, so each recorded
+path is simple and horizontally monotone.  Its initial vertex is left-exposed
+and its terminal vertex is right-exposed, giving the displayed coordinate
+chain.  Lemma~\ref{lem:horizontal-selected-margins-projection-equalities}
+applies to every edge on the path, and summing the positive horizontal
+increments along the path gives
+\[
+  \sum_{q=0}^{m_t-1}(x_{r_{t,q+1}}-x_{r_{t,q}})
+  =
+  x_{r_{t,m_t}}-x_{r_{t,0}}
+  =
+  w.
+\]
+Finally, the total source divergence of the renormalized component is
+\(\sum_{r\in C\cap L}\alpha_r=1\), and the decomposition removes exactly
+\(\gamma_t\) units of source divergence for each recorded path.  Hence
+\(\sum_t\gamma_t=1\).
+\end{proof}
+
 \begin{corollary}[Acyclic stress paths are signed projection-touching chains]
 \label{cor:acyclic-stress-paths-signed-projection-touching}
 In the situation of
@@ -1369,6 +1450,9 @@ Corollary~\ref{cor:all-horizontal-stress-components-monotone-flow} gives the
 corresponding cyclic-component replacement: an all-horizontal stress component
 is an acyclic increasing-\(x\) flow, so every stressed edge lies on a monotone
 source-to-sink path.
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}
+strengthens this after unit-load renormalization to a weighted decomposition
+into monotone boundary-to-boundary paths.
 Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching} records the
 corresponding scalar consequence: the same path is a signed chain of
 horizontal projection-touching contacts, so the later signed-path squeezing
