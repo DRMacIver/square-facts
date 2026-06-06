@@ -145,6 +145,60 @@ on the whole half-line.  A discontinuity can occur only at an endpoint of one
 of these intervals, so there are only finitely many of them.
 \end{proof}
 
+\begin{proposition}[Algebraic threshold branches]
+\label{prop:threshold-algebraic-branches}
+For each fixed \(k\), the graph of \(\mathcal T_k\) has a finite partition
+into points and open real-analytic arcs such that, on each open arc, there is a
+nonzero polynomial
+\[
+  P(A,B)\in\mathbb Q[A,B]
+\]
+with
+\[
+  P(a,\mathcal T_k(a))=0
+\]
+throughout that arc.
+\end{proposition}
+
+\begin{proof}
+The proof of Proposition~\ref{prop:threshold-semialgebraic-finiteness}
+expresses the graph of \(\mathcal T_k\) by a first-order formula over the
+ordered field of the reals with rational coefficients.  Cylindrical algebraic
+decomposition applied to this formula partitions the \((A,B)\)-plane into
+finitely many cells adapted to the graph.  The one-dimensional cells are either
+vertical points over a fixed \(A\)-coordinate or graphs of continuous
+semialgebraic functions on open intervals.  Refining the decomposition if
+necessary, each non-vertical one-dimensional cell is a real-analytic graph and
+is contained in a section of one of the projection polynomials used by the
+decomposition.  Those projection polynomials have rational coefficients.  Thus
+each analytic threshold arc lies in the zero set of some nonzero
+\(P(A,B)\in\mathbb Q[A,B]\).
+\end{proof}
+
+\begin{remark}[Contact graphs versus active types]
+\label{rem:contact-graphs-active-types}
+Proposition~\ref{prop:threshold-algebraic-branches} is the rectangle analogue
+of the polynomial-root computations used in square-in-square packing, but only
+after the combinatorics have been refined enough.  A bare contact graph does
+not specify which side axis separates a contacting pair, which support signs
+occur, which contacts are accidentally double, or which center coordinates are
+exposed to the rectangle boundary.  Once those choices are fixed, the active
+equalities are polynomial equations in
+\[
+  x_i,y_i,c_i,s_i,A,B,\qquad c_i^2+s_i^2=1,
+\]
+and the remaining noncontact and exposure conditions are polynomial
+inequalities.  Eliminating the internal variables gives algebraic boundary
+branches \(P(A,B)=0\) for that refined active type.  For a fixed algebraic
+width \(A=a\), every isolated optimum on such a branch has algebraic height.
+
+This algebraicity is a reduction, not a continuity proof.  A left jump would
+still be a finite algebraic event: a branch realizes \((a,b)\), while the open
+lower-left rectangle below the left limit remains \(k\)-free.  The remaining
+geometric task is to show that every such algebraic jump-wall branch can be
+squeezed, or else to extract a genuine contact-bracing counterexample.
+\end{remark}
+
 \section{The first thresholds}
 
 The first four thresholds are continuous.
