@@ -145,6 +145,10 @@ Tilted-cycle branch:
   horizontal-lean geometry: either the two complementary transition-adjacent
   edges have total horizontal lean below \(1\), or the whole complementary run
   has total horizontal lean below \(\sqrt2\);
+- `cor:singleton-small-branch-subdiagonal-complementary-axis` records the
+  resulting local target for cycles of length at least three: some
+  complementary selected axis is closer to vertical than a diagonal side
+  axis;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
@@ -229,7 +233,8 @@ Horizontal-span branch:
    singleton edge on one side and a complementary-run edge on the other.  The
    side-bias inequalities now give the quantitative form of the same split,
    force one uniformly small complementary-run projection, and finally force
-   a shallow complementary side run in horizontal-lean terms.
+   a shallow complementary side run in horizontal-lean terms.  In cycles of
+   length at least three this produces a complementary subdiagonal axis.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

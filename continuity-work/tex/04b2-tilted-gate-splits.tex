@@ -340,6 +340,39 @@ Since \(\ell_q\geq1\) for every \(q\), while \(\ell_p\leq\sqrt2\) and
 This is the second alternative.
 \end{proof}
 
+\begin{corollary}[Singleton-small branches have a subdiagonal complementary axis]
+\label{cor:singleton-small-branch-subdiagonal-complementary-axis}
+In the situation and notation of
+Corollary~\ref{cor:singleton-small-branch-shallow-complementary-lean}, suppose
+that the directed cycle has length at least \(3\).  Then there is a
+complementary edge \(q\ne p\) such that
+\[
+  X_q<\frac1{\sqrt2}.
+\]
+Equivalently, one complementary selected axis is closer to vertical than a
+diagonal side axis.
+\end{corollary}
+
+\begin{proof}
+If the first alternative of
+Corollary~\ref{cor:singleton-small-branch-shallow-complementary-lean} holds,
+then \(p-1\) and \(p+1\) are distinct complementary indices because the cycle
+has length at least \(3\).  If both had \(X_q\geq1/\sqrt2\), then
+\[
+  \sum_{q\in E}X_q\geq \sqrt2>1,
+\]
+contrary to the first alternative.  Thus one of these two complementary
+transition-adjacent edges has \(X_q<1/\sqrt2\).
+
+If the second alternative holds, then the complementary run has at least two
+edges.  If every complementary edge had \(X_q\geq1/\sqrt2\), then
+\[
+  \sum_{q\ne p}X_q\geq\sqrt2,
+\]
+contrary to the second alternative.  Hence some complementary edge has
+\(X_q<1/\sqrt2\).
+\end{proof}
+
 \begin{corollary}[One-edge excursions are isolated side runs]
 \label{cor:one-edge-excursions-isolated-side-runs}
 In the third alternative of

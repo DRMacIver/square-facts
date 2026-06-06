@@ -329,6 +329,10 @@ What is known:
   bound into side-axis geometry: either the two transition-adjacent
   complementary edges have total horizontal lean \(<1\), or the whole
   complementary run has total horizontal lean \(<\sqrt2\);
+- `cor:singleton-small-branch-subdiagonal-complementary-axis` extracts the
+  first contact-realization hook from this: for a cycle of length at least
+  three, some complementary selected axis is closer to vertical than a
+  diagonal side axis;
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -390,6 +394,7 @@ Primary labels:
 - `cor:singleton-small-branch-side-bias-inequalities`
 - `cor:singleton-small-branch-small-complementary-run`
 - `cor:singleton-small-branch-shallow-complementary-lean`
+- `cor:singleton-small-branch-subdiagonal-complementary-axis`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -513,6 +518,12 @@ horizontal lean \(<1\), or the whole complementary side run has total
 horizontal lean \(<\sqrt2\).  This is a plausible entry point for a contact
 realization argument, because it says the long side run is forced close to
 vertical in aggregate.
+The immediate local consequence is
+`cor:singleton-small-branch-subdiagonal-complementary-axis`: for a cycle of
+length at least three, some complementary selected axis is closer to vertical
+than a diagonal side axis.  The next geometric question is whether a singleton
+side excursion can pass through two torque-gated side transitions while the
+complementary run contains such a subdiagonal axis.
 Both subbranches must use contact realization, placement, or component
 coupling rather than more scalar closure.
 
