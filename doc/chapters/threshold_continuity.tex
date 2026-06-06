@@ -3029,6 +3029,39 @@ the scalar multiplying \(e_x\) is nonzero.  Taking norms of the displayed
 vector identity gives the formula for \(\mu_e\).
 \end{proof}
 
+\begin{corollary}[Load-free degree-two tree vertices transmit one flux]
+\label{cor:load-free-degree-two-tree-vertices-transmit-one-flux}
+In the situation of
+Corollary~\ref{cor:tree-stress-edges-carry-cut-flux}, let \(r\) be a vertex
+of the tree component \(C\) with degree \(2\) in \(C\).  Suppose \(r\) has no
+exposed support load:
+\[
+  \alpha_r=\beta_r=0 .
+\]
+If \(e\) and \(f\) are the two stressed edges of \(C\) incident to \(r\), then
+\[
+  \mu_e=\mu_f .
+\]
+Moreover the two edge forces at \(r\) point in opposite horizontal directions.
+Consequently every maximal path in \(C\) whose internal vertices have degree
+\(2\) and no exposed support load carries a single constant horizontal flux.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:tree-stress-edges-carry-cut-flux}, both \(e\) and \(f\)
+have horizontal side axes.  In the force-balance equation at \(r\), the
+exposed support term vanishes by hypothesis and all stressed edges except
+\(e\) and \(f\) are absent.  Thus the equation has the form
+\[
+  \sigma_e\mu_e e_x+\sigma_f\mu_f e_x=0,
+  \qquad \sigma_e,\sigma_f\in\{-1,1\},
+\]
+after orienting the horizontal selected axes as \(\pm e_x\).  Since
+\(\mu_e,\mu_f>0\), the two signs are opposite and the two multipliers are
+equal.  Iterating this equality along a maximal path whose internal vertices
+all satisfy the same hypotheses gives the constant-flux assertion.
+\end{proof}
+
 \begin{corollary}[Leaves of stressed components are horizontally supported]
 \label{cor:normalized-span-stress-leaf-horizontal}
 In the situation of
@@ -3654,6 +3687,10 @@ support load of one side of the cut, and the full vector identity forces the
 edge axis itself to be horizontal.  Thus a tree stress has no independent edge
 weights: once the exposed support multipliers are fixed, each edge multiplier
 is the absolute support imbalance across its cut.
+Corollary~\ref{cor:load-free-degree-two-tree-vertices-transmit-one-flux}
+sharpens this along paths: a degree-two tree vertex with no exposed support
+load is only a through-junction, and maximal runs of such vertices carry a
+single constant horizontal flux.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.  More generally,
@@ -8951,7 +8988,10 @@ When the stressed spanning component has only horizontal selected axes, the
 stress behaves like horizontal cut flux through a tree or cyclic core.  The
 promising question is whether such a load path can exist while all vertical
 constraints remain inactive, especially once exposed leaves and free vertices
-are forced into axis-or-diagonal configurations.
+are forced into axis-or-diagonal configurations.  In the tree case,
+Corollary~\ref{cor:load-free-degree-two-tree-vertices-transmit-one-flux}
+suggests contracting load-free degree-two runs first and studying only exposed
+load vertices and branch points.
 
 \item
 \textbf{Look for a global unjamming deformation.}
