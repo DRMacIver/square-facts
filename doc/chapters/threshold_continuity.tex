@@ -1904,6 +1904,43 @@ support multipliers is exactly
 Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.
 \end{proof}
 
+\begin{proposition}[Normalized span stresses are angularly stationary]
+\label{prop:normalized-span-stress-angular-stationarity}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(q_r\) be
+an orientation coordinate for the square \(Q_r\) in the chosen smooth active
+chart.  Write the active side-axis margins as \(g_e\), and write the remaining
+active chart inequalities, such as active support-sign constraints, as
+\(g_s\).  Then
+\[
+  \sum_e \mu_e\frac{\partial g_e}{\partial q_r}
+  +
+  \sum_s \mu_s\frac{\partial g_s}{\partial q_r}
+  =0
+\]
+at the packing, where terms with zero multiplier may be omitted.  In
+particular, if no remaining active chart inequality with nonzero multiplier
+depends on \(q_r\), then the stressed margins incident to \(Q_r\) satisfy
+\[
+  \sum_{e\sim r}\mu_e\frac{\partial g_e}{\partial q_r}=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Evaluate the normalized stationarity equation from
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress} on the coordinate
+vector \(\partial/\partial q_r\).  The objective \(w\) and the left- and
+right-support inequalities \(x_i-\ell\) and \(\ell+w-x_i\) do not depend on
+the orientation coordinate \(q_r\).  Thus only the active side-axis margins and
+the remaining active chart inequalities contribute.  Multiplying the resulting
+identity by \(-1\) gives the displayed formula.
+
+For the final assertion, discard all remaining active chart inequalities whose
+multipliers vanish or whose \(q_r\)-derivatives vanish.  A side-axis margin not
+incident to \(Q_r\) is independent of \(q_r\), so only stressed margins incident
+to \(Q_r\) remain.
+\end{proof}
+
 \begin{corollary}[Span-stress cut balance]
 \label{cor:normalized-span-stress-cut-balance}
 In the situation of
@@ -1992,6 +2029,34 @@ particular \((n_e)_y=0\).  The two side-specific descriptions are the same
 equation with the sign determined by whether \(r=i(e)\) or \(r=j(e)\).
 \end{proof}
 
+\begin{corollary}[Free stressed leaves are angularly critical]
+\label{cor:free-stressed-leaf-angular-critical}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(r\) be a
+leaf of the stress support graph, and let \(e\) be its unique incident stressed
+edge.  Let \(q_r\) be an orientation coordinate for \(Q_r\).  If no remaining
+active chart inequality with nonzero multiplier depends on \(q_r\), then
+\[
+  \frac{\partial g_e}{\partial q_r}=0
+\]
+at the packing.
+\end{corollary}
+
+\begin{proof}
+By
+Proposition~\ref{prop:normalized-span-stress-angular-stationarity}, the
+incident stressed margins satisfy
+\[
+  \sum_{e'\sim r}\mu_{e'}\frac{\partial g_{e'}}{\partial q_r}=0 .
+\]
+Since \(r\) is a leaf of the stress support graph, the only incident edge with
+positive multiplier is \(e\).  Thus
+\[
+  \mu_e\frac{\partial g_e}{\partial q_r}=0 .
+\]
+Because \(e\) is stressed, \(\mu_e>0\), and the displayed derivative vanishes.
+\end{proof}
+
 \begin{corollary}[Stressed spans have cycles or horizontal boundary leaves]
 \label{cor:normalized-span-stress-cycle-or-horizontal-leaf}
 In the situation of
@@ -2044,6 +2109,9 @@ acyclic stressed component has only exposed horizontal leaves.  Equivalently,
 a stressed span with a hidden or tilted leaf must contain a cycle.  A future
 no-stress argument can therefore look for geometric reasons why the necessary
 horizontal flux cannot pass through the available tilted or locked contacts.
+The angular stationarity identity adds a second local test at leaves: a free
+stressed leaf must be angularly critical for its unique stressed contact, not
+just force-balanced by a horizontal side axis.
 
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
@@ -6737,9 +6805,13 @@ that support to carry horizontal contact forces.  Equivalently, by
 Corollary~\ref{cor:normalized-span-stress-cycle-or-horizontal-leaf}, a stressed
 span either contains a cycle or has a horizontal boundary leaf; in the acyclic
 case, Corollary~\ref{cor:acyclic-span-stress-leaves-exposed-horizontal} says
-all leaves are exposed horizontal leaves.  This is the cleanest possible
-endpoint for the current approach: contact data would appear only as the
-support of a stress, not as cases to be enumerated.
+all leaves are exposed horizontal leaves.  The angular stationarity condition,
+Proposition~\ref{prop:normalized-span-stress-angular-stationarity}, sharpens
+this further: a free stressed leaf must be angularly critical for its unique
+stressed margin.  This is the cleanest possible endpoint for the current
+approach: contact data would appear only as the support of a stress, plus a
+few local force and angular stationarity equations, not as cases to be
+enumerated.
 
 \item
 \textbf{A geometric stress obstruction.}
@@ -6748,9 +6820,12 @@ failed local squeeze into a positive-cycle or stress certificate.  A natural
 next theorem would interpret those certificates directly in the geometry of
 unit-square contacts.  For example, one can try to prove that a horizontal
 span-minimizing stress has incompatible signs on tilted contacts, or that its
-support function forces a vertical extremal contact.  This would strengthen
-the current trichotomy from ``every counterexample carries one of these
-certificates'' to ``none of these certificates can occur in an inactive
+support function forces a vertical extremal contact.  The new angular equation
+suggests an even more local version: at an exposed leaf, the unique stressed
+horizontal contact must also be stationary under rotation unless an active
+support-sign constraint supplies the missing angular multiplier.  This would
+strengthen the current trichotomy from ``every counterexample carries one of
+these certificates'' to ``none of these certificates can occur in an inactive
 minimizer.''  The advantage is that it attacks the variational obstruction as
 a single equilibrium statement.
 
