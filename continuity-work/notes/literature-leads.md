@@ -27,6 +27,141 @@ The best leads are adjacent:
 The most promising follow-up is to recast the current horizontal/tilted stress
 trichotomy as a tensegrity-style prestress or second-order rigidity statement.
 
+## Third Pass: Literature Search for Continuity Strategy
+
+Search date: 2026-06-06.
+
+No paper found in this pass appears to state a continuity theorem for the
+center-rectangle thresholds.  The search was still useful because it separated
+three outside threads:
+
+- exact unit-square-in-square catalogues and surveys;
+- confined hard-square close-packing phase diagrams;
+- rigidity, tensegrity, and jamming papers using stress certificates.
+
+### Exact square packing catalogues
+
+Friedman's survey frames the classical square-in-square problem as determining
+the smallest side length `s(n)` and records exact lower-bound proofs and
+pattern-driven constructions for small `n`.  It also notes that methods for
+circle packings did not directly transfer to squares, which is a useful
+warning against expecting a black-box contact-graph theorem.
+
+David Ellsworth's interactive catalogue is useful as a modern computational
+companion: it records alternative packings, continuous rearrangement classes,
+and many side lengths as exact expressions or polynomial roots.  This is
+evidence for the branchwise algebraic picture, not for continuity.
+
+Continuity implication: these sources support the current active-type
+algebraic reduction.  They do not make contact-graph chasing more attractive;
+if anything, the number of alternative rigid/rearrangement classes reinforces
+that a proof should classify stresses or obstructions, not full atlases.
+
+Sources:
+
+- Erich Friedman, "Packing Unit Squares in Squares: A Survey and New
+  Results", Electronic Journal of Combinatorics DS7.
+  <https://www.combinatorics.org/files/Surveys/ds7/ds7v5-2009/ds7-2009.html>
+- David Ellsworth, "Squares in Squares: Older / Alternative Packings".
+  <https://kingbird.myphotos.cc/packing/squares_in_squares__compared.html>
+
+### Confined hard squares
+
+Bautista-Carbajal--Gurin--Varga--Odriozola study hard squares in slit
+confinement and give a close-packing phase diagram for slit height below
+`4.5`.  Their close-packing structures are named in a physics vocabulary, but
+geometrically the relevant motifs are exactly the ones we keep seeing:
+parallel rows, tilted `n`-square stacks, and row-plus-tilted hybrid structures.
+They give explicit transition formulas such as
+`H_c(n)=n-1+sqrt(2n-1)/n` for the competition between `(n-1)` parallel rows
+and tilted `n`-stack structures.
+
+Continuity implication: this is not our finite-`k` threshold problem, and it
+is density/thermodynamic rather than exact center-threshold optimization.
+Still, it is a useful independent sanity check for the horizontal/tilted
+dichotomy.  It suggests that strip-width regimes may naturally split into
+parallel-flow and tilted-stack phases, which matches the current
+all-horizontal forbidden-band work.
+
+Source:
+
+- Gustavo Bautista-Carbajal, Peter Gurin, Szabolcs Varga, and Gerardo
+  Odriozola, "Phase diagram of hard squares in slit confinement",
+  Scientific Reports 8, 8886 (2018).
+  <https://www.nature.com/articles/s41598-018-26922-3>
+
+### Rigidity, tensegrity, and jamming
+
+The best conceptual match remains rigidity/jamming rather than packing
+catalogues.  Connelly--Gortler--Theran's sticky-disk paper explicitly studies
+fixed contact graphs, smooth realization spaces, rigidity, and jamming through
+framework and stress language.  The objects are disks with generic radii, not
+oriented unit squares, so the theorems do not transfer directly, but the proof
+architecture is close to what the continuity project is already doing.
+
+The jamming literature also treats allowed motions by linearized contact
+constraints and uses stress/Farkas alternatives to certify absence of
+first-order unjamming.  This is the right analogy for our normalized span
+stress certificates.  The main adaptation is that square contacts are
+nonsmooth until a side-axis chart is fixed, and orientations add angular
+stationarity conditions.
+
+Continuity implication: a promising next reading task is not "find a theorem
+to cite", but "translate the current obstruction into tensegrity terms."  In
+particular:
+
+- selected side-axis contacts behave like struts;
+- left/right exposed loads are external loads or support reactions;
+- normalized span stresses are equilibrium stresses for horizontal span;
+- the remaining tilted-cycle branch is a prestress/second-order obstruction
+  with angular balance at normal-turning vertices.
+
+Sources:
+
+- Connelly, Gortler, and Theran, "Rigidity for sticky disks".
+  <https://arxiv.org/abs/1809.02006>
+- Donev, Torquato, Stillinger, and Connelly, "Jamming in hard sphere and disk
+  packings".
+  <https://arxiv.org/abs/cond-mat/0208502>
+
+### Semialgebraic methods and contact-layout complexity
+
+The real-algebraic searches confirmed that the chapter's current
+Tarski-Seidenberg/semialgebraic branch arguments are standard.  Basu's survey
+is a useful citation path for quantifier elimination, cylindrical
+decomposition, and semialgebraic algorithms.  This is good cleanup material,
+but it is unlikely to provide the missing geometric contradiction.
+
+Rectangular contact-layout papers are also a cautionary tale: for isothetic
+rectangles, optimizing area for a given contact graph is already NP-hard.
+That does not contradict finite-`k` algebraicity, but it is further evidence
+that "fix the graph and optimize" is not a workable general proof strategy.
+
+Sources:
+
+- Saugata Basu, "Algorithms in Real Algebraic Geometry: A Survey".
+  <https://arxiv.org/abs/1409.1534>
+- Adam L. Buchsbaum, Emden R. Gansner, Cecilia M. Procopiuc, and Suresh
+  Venkatasubramanian, "Rectangular Layouts and Contact Graphs".
+  <https://arxiv.org/abs/cs/0611107>
+
+### Updated strategy from this pass
+
+This literature pass strengthens the case for the current proof strategy:
+
+1. keep the semialgebraic algebraicity material as a branch-control lemma;
+2. do not try to enumerate contact graphs or active types;
+3. develop a jamming/tensegrity dictionary for side-axis charts;
+4. attack the remaining obstruction as a stress-support classification:
+   horizontal unit-load flow components versus tilted vertical-flux cycles.
+
+The most useful immediate follow-up is to read the tensegrity/prestress
+stability sources looking for a second-order statement that matches
+`cor:isolated-normal-turning-balance-opposite-signs`: isolated same-sign
+normal turning cannot be stationary, so every surviving tilted cycle must
+either have zero/opposite local angular derivatives or export angular load to
+off-cycle/support constraints.
+
 ## Second Pass: Fixed Contact Graphs and Rectangular Parameters
 
 Search date: 2026-06-06.
@@ -124,7 +259,7 @@ that the stress analysis still has to rule out.
 
 Source:
 [Erich Friedman, "Packing Unit Squares in Squares: A Survey and New Results"](
-https://erich-friedman.github.io/papers/squares/squares.html).
+https://www.combinatorics.org/files/Surveys/ds7/ds7v5-2009/ds7-2009.html).
 
 This is still the best orientation source for square-in-square exact results
 and computational methods.  It is useful for historical context and examples

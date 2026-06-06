@@ -631,6 +631,34 @@ the second alternative holds.  The final assertion is the contrapositive of
 the second alternative.
 \end{proof}
 
+\begin{corollary}[Isolated normal-turning balance has opposite signs]
+\label{cor:isolated-normal-turning-balance-opposite-signs}
+In the first alternative of
+Corollary~\ref{cor:normal-turning-vertices-need-angular-compensation}, put
+\[
+  A_-=\frac{\partial g_{e_{q-1}}}{\partial q_{r_q}},
+  \qquad
+  A_+=\frac{\partial g_{e_q}}{\partial q_{r_q}} .
+\]
+Then either \(A_-=A_+=0\), or \(A_-\) and \(A_+\) are nonzero with opposite
+signs.  Equivalently, an isolated normal-turning vertex whose two incident
+cycle-margin angular derivatives have the same strict sign cannot satisfy
+angular stationarity without outside angular compensation.
+\end{corollary}
+
+\begin{proof}
+In the first alternative of
+Corollary~\ref{cor:normal-turning-vertices-need-angular-compensation},
+\[
+  \mu_{e_{q-1}}A_-+\mu_{e_q}A_+=0 .
+\]
+Both multipliers are positive because the two edges lie in the positive
+stress support.  If \(A_-\) and \(A_+\) had the same strict sign, the left
+hand side would have that sign and could not vanish.  If one derivative is
+zero, the displayed equation forces the other to be zero.  The only remaining
+possibility is that both are nonzero with opposite signs.
+\end{proof}
+
 \begin{corollary}[Span-stress cut balance]
 \label{cor:normalized-span-stress-cut-balance}
 In the situation of

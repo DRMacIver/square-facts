@@ -225,6 +225,8 @@ What is known:
 - at each normal-turning vertex, either the two incident cycle margins are
   angularly balanced by themselves or the vertex receives angular
   compensation from off-cycle stressed margins or active support-sign terms;
+- in the isolated two-edge angular-balance case, the two angular derivatives
+  must either both vanish or have opposite signs;
 - every tilted stressed bridge is impossible, so tilted stressed edges live in
   cyclic cores;
 - every nontrivial stress-support component carries positive exposed load on
@@ -239,6 +241,7 @@ Primary labels:
 - `cor:directed-tilted-cycles-upward-normals`
 - `cor:directed-tilted-cycles-normal-turning`
 - `cor:normal-turning-vertices-need-angular-compensation`
+- `cor:isolated-normal-turning-balance-opposite-signs`
 - `cor:span-stress-bridges-horizontal`
 - `cor:span-stress-cycle-core-reduction`
 - `cor:span-stress-tilted-cycle-or-horizontal-span`
@@ -256,10 +259,12 @@ not a contact-graph classification; it should be a directed-cycle obstruction
 for the decomposed vertical-flux cycles, using their upward-normal contact
 equalities and the forced normal-turning vertices as the places where angular
 stationarity must balance distinct incident axes.  The next local obstruction
-is to rule out isolated two-edge angular balance at such a vertex, or else to
-show that the required off-cycle/support-sign compensation feeds a horizontal
-span obstruction.  The relevant outside language may be prestress stability or
-second-order rigidity for tensegrity frameworks.
+is to sharpen the isolated two-edge angular-balance alternative: after
+`cor:isolated-normal-turning-balance-opposite-signs`, such a vertex can only
+survive if the two incident angular derivatives are both zero or have opposite
+signs.  Otherwise the required off-cycle/support-sign compensation should feed
+a horizontal span obstruction.  The relevant outside language may be prestress
+stability or second-order rigidity for tensegrity frameworks.
 
 ## Horizontal Selected-Axis Spans
 
