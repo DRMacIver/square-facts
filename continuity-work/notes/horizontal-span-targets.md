@@ -36,6 +36,7 @@ Primary labels:
 - `cor:stressed-path-couplings-create-flow-network-events`
 - `cor:shared-flow-path-intervals-end-at-load-or-branches`
 - `cor:branch-free-flow-corridors-path-unique`
+- `cor:branch-free-inactive-corridors-need-passive-or-endpoint-blockers`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -93,6 +94,10 @@ Consequently `cor:branch-free-flow-corridors-path-unique` says that a
 load-free degree-two corridor is path-unique: any decomposed path sharing a
 stressed edge with it is the same corridor, and no stressed off-path
 attachment can touch its interior.
+For an inactive minimizer, this gives
+`cor:branch-free-inactive-corridors-need-passive-or-endpoint-blockers`: a
+branch-free corridor still needs an endpoint attachment, a passive or
+unstressed internal blocker, or an off-path spanning component.
 
 Target theorem shape:
 
@@ -112,7 +117,10 @@ Useful local data to extract:
 - for a shared interval, the two endpoint events: exposed load or true
   positive-flow branching;
 - whether the chosen path has a load-free degree-two interior, in which case
-  stressed path-path coupling has already collapsed to path equality.
+  stressed path-path coupling has already collapsed to path equality;
+- for a branch-free inactive corridor, whether the remaining blocker is at an
+  endpoint, is an unstressed internal contact, or belongs to an off-path
+  spanning component.
 
 The genuinely passive residue is now sharper: the attached square is outside
 the all-horizontal component, or the touching contact is unstressed and not
@@ -195,7 +203,9 @@ coefficient-extreme zigzag problem already being narrowed.
    interval between the two paths either passes through one of those endpoint
    events, carries a smaller all-horizontal obstruction, or gives a
    simultaneous squeeze of both paths.  Branch-free degree-two corridors are
-   already unique and should be treated as isolated-chain candidates.
+   already unique and should be treated as isolated-chain candidates whose
+   only residual blockers are endpoint contacts, unstressed internal contacts,
+   or off-path spanning components.
 
 3. **Minimal Off-Path Spanning Lemma.**  In a minimal all-horizontal
    obstruction, an off-path spanning component blocking a decomposed path must

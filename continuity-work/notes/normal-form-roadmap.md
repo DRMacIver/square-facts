@@ -598,7 +598,10 @@ or genuine positive-flow branch vertices.  Consequently
 `cor:branch-free-flow-corridors-path-unique` removes the branch-free
 degree-two corridor case: any decomposed path sharing a stressed edge with
 such a corridor is the same corridor, and no stressed off-path attachment can
-touch its interior.
+touch its interior.  In an inactive minimizer,
+`cor:branch-free-inactive-corridors-need-passive-or-endpoint-blockers` then
+leaves only endpoint attachments, passive or unstressed internal blockers, or
+off-path spanning components for such corridors.
 Writing `c = 1/2 + 1/sqrt(2)`, the integer contact-count condition is empty
 in the explicit span intervals
 `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by
@@ -622,6 +625,7 @@ Primary labels:
 - `cor:stressed-path-couplings-create-flow-network-events`
 - `cor:shared-flow-path-intervals-end-at-load-or-branches`
 - `cor:branch-free-flow-corridors-path-unique`
+- `cor:branch-free-inactive-corridors-need-passive-or-endpoint-blockers`
 - `cor:tree-stress-edges-carry-cut-flux`
 - `cor:load-free-degree-two-tree-vertices-transmit-one-flux`
 - `cor:horizontal-tree-stresses-load-branch-skeleton`

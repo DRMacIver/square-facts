@@ -543,6 +543,45 @@ would be a third incident stressed edge there unless it were already one of
 the two path edges.  This contradicts the degree-two hypothesis.
 \end{proof}
 
+\begin{corollary}[Branch-free inactive corridors need passive or endpoint blockers]
+\label{cor:branch-free-inactive-corridors-need-passive-or-endpoint-blockers}
+Let a packing be a positive-width inactive width minimizer as in
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, and let
+\[
+  P_t:r_0\to r_1\to\cdots\to r_m
+\]
+be one of the monotone boundary-to-boundary paths in a renormalized
+all-horizontal stress component \(C\).  Suppose that every internal vertex
+\(r_q\), \(0<q<m\), has no exposed load and is incident to exactly two
+stressed edges in the positive-flow support of \(C\).  Then at least one of
+the following alternatives holds.
+\begin{enumerate}
+\item A closed square outside the path meets one of the endpoint squares
+  \(Q_{r_0}\) or \(Q_{r_m}\).
+\item A closed square outside the path meets an internal path square
+  \(Q_{r_q}\), \(0<q<m\), and that touching pair is not a stressed edge of
+  \(C\).
+\item A connected component of the contact graph induced by the off-path
+  squares meets both the left-exposed and right-exposed sets of the whole
+  packing.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:inactive-horizontal-flow-paths-need-external-interaction},
+either a path square meets a closed square outside the path, or an off-path
+contact component spans the two exposed sides.  The latter is the third
+alternative here.
+
+It remains to treat the attachment case.  If the touched path square is an
+endpoint, the first alternative holds.  If it is an internal square \(Q_{r_q}\)
+and the touching pair is not a stressed edge of \(C\), the second alternative
+holds.  The only remaining possibility would be a stressed edge of \(C\) from
+an off-path square to an internal vertex \(r_q\).  This is ruled out by
+Corollary~\ref{cor:branch-free-flow-corridors-path-unique}.
+\end{proof}
+
 \begin{corollary}[Acyclic stress paths are signed projection-touching chains]
 \label{cor:acyclic-stress-paths-signed-projection-touching}
 In the situation of

@@ -81,7 +81,9 @@ or is a true flow-network branch.  Shared adjacent edges extend to maximal
 common directed intervals whose endpoints are exposed-load vertices or true
 positive-flow branches.  If the shared interval lies in a branch-free,
 load-free degree-two corridor, the sharing path is forced to be the same
-corridor.
+corridor.  For an inactive branch-free corridor, the remaining blocker is
+therefore an endpoint contact, an unstressed internal contact, or an off-path
+spanning component.
 
 The likely next theorem should attack the remaining contact-interaction cases:
 passive attachments touching the path, path-path couplings, or separate

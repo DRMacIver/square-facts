@@ -229,6 +229,10 @@ Horizontal-span branch:
   has load-free degree-two internal vertices, then any path sharing a stressed
   edge with it is the same path, and no stressed off-path attachment touches
   its interior.
+- `cor:branch-free-inactive-corridors-need-passive-or-endpoint-blockers` adds
+  the inactive-minimizer consequence: such a corridor still needs an endpoint
+  attachment, an unstressed internal blocker, or an off-path spanning
+  component.
 
 ## Next Targets
 
@@ -265,7 +269,9 @@ Horizontal-span branch:
    off-path spanning components.  The stressed path-path coupling case now
    splits into exposed-endpoint, shared-interval, and true-branch events; the
    shared intervals have exposed-load or true-branch endpoints, and
-   branch-free degree-two corridors are path-unique.
+   branch-free degree-two corridors are path-unique.  In an inactive
+   minimizer, a branch-free corridor's remaining blockers are endpoint
+   contacts, unstressed internal contacts, or off-path spanning components.
 3. Compare the explicit forbidden span bands against the exact strip and
    lattice ranges already known in the continuity notes.
 4. Revisit single-source tree spans with the stronger permission to discard
