@@ -2267,6 +2267,43 @@ Corollaries~\ref{cor:tilted-stress-vertical-circulation},
 force-balance and normalization identities, so they apply verbatim.
 \end{proof}
 
+\begin{corollary}[Pure internal singular stresses are cyclic]
+\label{cor:pure-internal-singular-stresses-cyclic}
+Let a side-axis smooth active chart carry a finite singular stress certificate
+as in Proposition~\ref{prop:irregular-active-chart-singular-stress}, and
+suppose all of its left- and right-support coefficients vanish.  Let \(H\) be
+the graph whose edges are the active side-axis separation margins with
+positive singular-stress coefficient.  Then every edge of \(H\) lies on a
+cycle in \(H\).  Equivalently, the positive separation part of a pure internal
+singular stress is either empty or has no bridge edges.
+\end{corollary}
+
+\begin{proof}
+Write \(c_e\) for the coefficient of the active side-axis margin
+\[
+  g_e=(P_{j(e)}-P_{i(e)})\cdot n_e
+      -h_{i(e)}(n_e)-h_{j(e)}(n_e).
+\]
+Since support-sign constraints have no center component, the coefficient of
+the center differential \(dP_r\) in the singular-stress identity gives
+\[
+  -\sum_{e:i(e)=r}c_e n_e+\sum_{e:j(e)=r}c_e n_e=0
+  \qquad\text{for every square }r.
+\]
+Sum this identity over the vertices in any set \(U\).  All internal terms
+cancel, leaving
+\[
+  -\sum_{\substack{e:i(e)\in U\\ j(e)\notin U}}c_e n_e
+  +\sum_{\substack{e:i(e)\notin U\\ j(e)\in U}}c_e n_e
+  =0 .
+\]
+If a positive-stress edge \(e\) were a bridge of \(H\), take \(U\) to be one
+of the two components of \(H\setminus e\).  All other crossing edges have
+coefficient \(0\), so the displayed cut identity becomes \(\pm c_e n_e=0\),
+impossible because \(c_e>0\) and \(n_e\) is a unit vector.  Hence \(H\) has no
+bridges, and every edge of a finite bridgeless graph lies on a cycle.
+\end{proof}
+
 \begin{corollary}[Regular inactive minimizers have tilted cycles or horizontal spans]
 \label{cor:regular-inactive-tilted-cycle-or-horizontal-span}
 In the situation of
@@ -2309,7 +2346,9 @@ least one of the following alternatives holds.
 \item The chart is irregular and carries a finite singular stress certificate
 whose left- and right-support coefficients all vanish; equivalently, the
 certificate is supported only on active separations and active support-sign
-constraints.
+constraints.  Its positive separation support is either empty or cyclic, in
+the sense of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.
 \item The chart carries either a normalized KKT span stress or a positive-load
 normalized singular stress whose stress-support component meets both exposed
 sides and contains a cycle all of whose edges have tilted selected side axes.
@@ -2328,7 +2367,9 @@ Corollary~\ref{cor:regular-inactive-tilted-cycle-or-horizontal-span} gives the
 second or third alternative.  If the chart is irregular,
 Proposition~\ref{prop:irregular-active-chart-singular-stress} gives a finite
 singular stress.  If its exposed support total is zero, the first alternative
-holds.  If its exposed support total is positive,
+holds, with the cyclicity conclusion supplied by
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.  If its exposed
+support total is positive,
 Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress} gives
 the second or third alternative.
 \end{proof}
@@ -2342,7 +2383,9 @@ side-axis smooth active chart in the finite local cover supplied by
 Lemma~\ref{lem:side-axis-charts-finite-local-cover}.
 \begin{enumerate}
 \item No irregular such chart carries a finite singular stress certificate
-whose left- and right-support coefficients all vanish.
+whose left- and right-support coefficients all vanish and whose positive
+separation support is empty or cyclic as in
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.
 \item No such chart carries a normalized KKT span stress or positive-load
 normalized singular stress with a stress-support component meeting both
 exposed sides and containing a tilted selected-axis cycle.
@@ -2936,7 +2979,9 @@ has an algebraic inactive-minimizer witness, and every side-axis chart at that
 witness is forced into a pure internal singular stress, a tilted stressed
 cycle, or a horizontal selected-axis spanning stress.  Positive-load singular
 stresses have already been normalized into the last two alternatives by
-Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress}.
+Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress};
+the remaining pure internal singular stresses have cyclic separation support
+by Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.
 Lemma~\ref{lem:side-axis-charts-finite-local-cover} ensures that these
 side-axis charts can be taken from a finite local cover, so this is a finite
 branchwise obstruction rather than an additional global choice.
@@ -7654,8 +7699,11 @@ already converts every singular stress with positive exposed load into the
 same normalized span-stress patterns that occur in the regular case.  What
 remains is the pure internal singularity: a finite nonnegative dependence
 among active separations and support-sign constraints, with no left or right
-support load.  A useful next theorem would convert that internal singularity
-into either a genuine squeeze or an impossible local degeneracy.
+support load.  Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}
+shows that if such a singularity uses any separation margin, then every
+positive separation edge lies on a cycle.  A useful next theorem would convert
+that support-sign-only or cyclic internal singularity into either a genuine
+squeeze or an impossible local degeneracy.
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
@@ -7760,7 +7808,9 @@ must produce an algebraic inactive minimizer whose side-axis charts carry a
 pure internal singular stress, a tilted stressed cycle, or a horizontal
 selected-axis spanning stress.  Singular stresses with positive exposed load
 are not a separate case, by
-Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress}.
+Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress}; pure
+internal singular stresses have cyclic separation support by
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.
 The side-axis chart family is finite by
 Lemma~\ref{lem:side-axis-charts-finite-local-cover}, so a proof of continuity
 can aim at ruling out these three finite branchwise certificates.
