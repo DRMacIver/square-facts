@@ -2374,6 +2374,74 @@ Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress} gives
 the second or third alternative.
 \end{proof}
 
+\begin{corollary}[Finite stress certificates may be chosen algebraic]
+\label{cor:finite-stress-certificates-algebraic}
+In Corollary~\ref{cor:discontinuity-finite-stress-obstruction}, fix the
+algebraic inactive-minimizer witness and a compatible side-axis smooth active
+chart from the finite local cover.  Then the multiplier certificate in the
+resulting alternative may be chosen with all multipliers real algebraic.
+
+More explicitly, if the chart is regular, the normalized KKT span stress can
+be chosen with real algebraic left-support, right-support, separation, and
+support-sign multipliers.  If the chart is irregular, the singular stress
+certificate can be chosen with real algebraic coefficients, normalized so that
+the sum of all singular coefficients is \(1\).  In the positive exposed-load
+case, the normalized span-stress certificate obtained from this singular
+stress is again algebraic.
+\end{corollary}
+
+\begin{proof}
+Use the algebraic packing supplied by
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  In a fixed
+side-axis chart, all chosen support signs have already resolved the absolute
+values in the active margins and sign inequalities.  Therefore every active
+chart function has algebraic first derivative at the packing when written in
+the center coordinates and the standard angular tangent coordinates
+\[
+  \partial_{\theta_i}=-s_i\,\partial_{c_i}+c_i\,\partial_{s_i}
+\]
+on each orientation circle.  The coefficients \(c_i,s_i\) are algebraic, so
+these tangent-coordinate differentials have algebraic entries.
+
+If the chart is regular, the normalized KKT multipliers are the solutions of
+a finite linear system and finite weak inequalities with algebraic
+coefficients: the stationarity equation from
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress}, the
+nonnegativity inequalities, and the normalization
+\[
+  \lambda_0=1,\qquad
+  \sum_{i\in L}\alpha_i=\sum_{j\in R}\beta_j=1 .
+\]
+This semialgebraic set is nonempty by
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.  Applying
+Lemma~\ref{lem:semialgebraic-sets-have-algebraic-points}, with the real
+algebraic numbers as coefficient field, gives an algebraic choice of
+multipliers.
+
+If the chart is irregular, the singular coefficients satisfy the finite
+linear equation
+\[
+  \sum_{i:x_i=\ell} a_i\,d(x_i-\ell)
+  +\sum_{j:x_j=\ell+w} b_j\,d(\ell+w-x_j)
+  +\sum_{s:g_s=0} c_s\,dg_s=0,
+\]
+together with nonnegativity and the normalization that the sum of all
+coefficients is \(1\).  This is again a nonempty semialgebraic set over the
+real algebraic numbers, by
+Proposition~\ref{prop:irregular-active-chart-singular-stress}, so the same
+lemma gives an algebraic singular stress.
+
+Finally, in the positive exposed-load case the common exposed load
+\[
+  \tau=\sum_{i:x_i=\ell}a_i
+  =
+  \sum_{j:x_j=\ell+w}b_j
+\]
+is a positive algebraic number.  Dividing all singular coefficients by
+\(\tau\) gives the normalized algebraic span-stress certificate described in
+Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress}.
+\end{proof}
+
 \begin{corollary}[Finite branchwise obstruction criterion for continuity]
 \label{cor:finite-branchwise-obstruction-continuity-criterion}
 Fix \(k\).  Suppose that the following three exclusions hold for every
@@ -3249,6 +3317,10 @@ by Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.
 Lemma~\ref{lem:side-axis-charts-finite-local-cover} ensures that these
 side-axis charts can be taken from a finite local cover, so this is a finite
 branchwise obstruction rather than an additional global choice.
+Corollary~\ref{cor:finite-stress-certificates-algebraic} sharpens the
+normal form: once the inactive minimizer is chosen with algebraic data, the
+finite KKT or singular-stress multipliers in each chart may also be chosen
+algebraic.
 Corollary~\ref{cor:forest-side-axis-chart-obstruction-reduction} records the
 acyclic consequence: in a forest side-axis chart, the singular obstruction is
 support-sign-only, and if there are no active support-sign constraints then
@@ -8374,8 +8446,13 @@ For a fixed qualitative contact type, support pattern, and width \(a\), the
 height-minimizing rectangle problem should be a semialgebraic optimization
 problem.  On any zero-dimensional or regular branch, the optimal height ought
 to satisfy polynomial equations obtained by eliminating centers, orientations,
-and multipliers.  The useful question is not merely whether such a polynomial
-exists, but whether its discriminants and resultants can detect jump walls or
+and multipliers; Proposition~\ref{prop:fixed-active-type-algebraic-heights}
+and Corollary~\ref{cor:fixed-contact-graph-algebraic-height} give this
+algebraic-height reduction, while
+Corollary~\ref{cor:finite-stress-certificates-algebraic} says the associated
+finite stress multipliers can also be chosen algebraically at a discontinuity
+witness.  The useful question is therefore not whether algebraic certificates
+exist, but whether their discriminants and resultants can detect jump walls or
 inactive minimizers without enumerating the whole branch atlas.
 
 \item
