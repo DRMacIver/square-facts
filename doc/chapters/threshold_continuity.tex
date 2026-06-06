@@ -175,6 +175,35 @@ each analytic threshold arc lies in the zero set of some nonzero
 \(P(A,B)\in\mathbb Q[A,B]\).
 \end{proof}
 
+\begin{corollary}[Algebraic jump data]
+\label{cor:threshold-jump-data-algebraic}
+For each fixed \(k\), if \(\mathcal T_k\) has a left jump at \(a\), then the
+three numbers
+\[
+  a,\qquad \mathcal T_k(a),\qquad \lim_{x\uparrow a}\mathcal T_k(x)
+\]
+are real algebraic.
+\end{corollary}
+
+\begin{proof}
+Use a cylindrical algebraic decomposition of the \((A,B)\)-plane, over
+\(\mathbb Q\), adapted to the graph of \(\mathcal T_k\), as in the proof of
+Proposition~\ref{prop:threshold-algebraic-branches}.  A discontinuity can
+occur only over an endpoint of one of the open base intervals in this
+decomposition, or over a zero-dimensional base cell.  Such \(A\)-coordinates
+are roots of the one-variable projection polynomials of the decomposition, so
+the jump abscissa \(a\) is algebraic.
+
+The graph is a function, so the point \((a,\mathcal T_k(a))\) is a
+zero-dimensional section over the algebraic base point \(A=a\); its
+\(B\)-coordinate is therefore algebraic.  The left limit is the
+\(B\)-coordinate of a boundary point in the closure of the graph cell
+approaching \(A=a\) from the left.  Equivalently, after substituting the
+algebraic value \(A=a\) into the relevant algebraic section polynomial, the
+possible limiting \(B\)-coordinates are roots of a nonzero polynomial over
+\(\mathbb Q(a)\).  Hence the left limit is algebraic as well.
+\end{proof}
+
 \begin{remark}[Contact graphs versus active types]
 \label{rem:contact-graphs-active-types}
 Proposition~\ref{prop:threshold-algebraic-branches} is the rectangle analogue
@@ -4030,9 +4059,13 @@ thresholds do not show any jump:
 the explicit formulas above have only finitely many smooth pieces.  More
 generally,
 Proposition~\ref{prop:threshold-semialgebraic-finiteness} shows
-that any jumps for fixed \(k\) form a finite set.  The exact strip formulas
-also rule out jumps while the fixed side lies in \([0,(\sqrt2-1)/2]\) or in
-\([1/\sqrt2,1]\).  By
+that any jumps for fixed \(k\) form a finite set.  The algebraic refinement in
+Proposition~\ref{prop:threshold-algebraic-branches} and
+Corollary~\ref{cor:threshold-jump-data-algebraic} shows that any remaining jump
+would be an algebraic event: the threshold graph lies on finitely many
+algebraic arcs, and the jump width, jump height, and left limit would all be
+real algebraic numbers.  The exact strip formulas also rule out jumps while the
+fixed side lies in \([0,(\sqrt2-1)/2]\) or in \([1/\sqrt2,1]\).  By
 Corollary~\ref{cor:no-jump-with-exact-strip-threshold-height}, a jump shelf
 also cannot cross those exact-strip ranges: necessarily
 \(\mathcal T_k(a)\geq(\sqrt2-1)/2\), and either the left limit is at most
