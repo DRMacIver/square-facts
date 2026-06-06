@@ -3853,6 +3853,23 @@ capacity is \(12\), so
 Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} would already
 rule out a jump for \(8\) centers at such a threshold point.
 
+The cyclic probe variant starts instead from a four-square horizontal-lock
+cycle and then adds support-preserving attachments:
+\[
+\begin{gathered}
+\texttt{--cyclic-horizontal-lock-probes}\\
+\texttt{--preserve-lock-row-support --k-min 7 --k-max 8}\\
+\texttt{--seed 20260623 --candidate-limit 20}\\
+\texttt{--max-axis-choices 1000 --max-obstructions 0}.
+\end{gathered}
+\]
+All \(20\) candidates in this bounded run had a spanning cyclic
+horizontal-lock component and were first-order obstructions for the rotating,
+vertical-stretch, and affine tests.  Again, however, all \(20\) were
+\texttt{grid-capacity-no-jump}.  Thus all-axis cyclic locks are useful
+regression examples for the diagnostics, but not plausible jump mechanisms by
+the scalar threshold-corner tests already proved above.
+
 The variant \texttt{--mixed-horizontal-lock-probes} replaces the exact
 axis-parallel row by an alternating row of axis-parallel and tilted squares,
 still with horizontal-lock contacts along the spanning row.  In the bounded

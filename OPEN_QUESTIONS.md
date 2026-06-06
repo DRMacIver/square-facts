@@ -360,6 +360,15 @@ underlying locked rows as `lock-path-coefficient-extreme`.  A full check of
 the first `k = 8` candidate gives an LP obstruction, but its stress certificate
 only uses the underlying axis-parallel locked row, and the floored grid
 capacity at its dimensions is already 12, so it is not threshold-jump evidence.
+The cyclic variant
+`--cyclic-horizontal-lock-probes --preserve-lock-row-support --trials 30 --k-min 7 --k-max 8 --seed 20260623 --candidate-limit 20 --max-axis-choices 1000 --max-obstructions 0`
+starts from a four-square horizontal-lock cycle rather than a row.  It
+diagnosed 20 jump-wall-shaped candidates, all `lp-obstruction`,
+`potential-cycle-horizontal-lock-span`, `vertical-stretch-non-rising-contact`,
+and `affine-obstruction`, with topology
+`lock-topology-spanning-lock-cyclic`.  All 20 were nevertheless
+`scalar-grid-capacity-no-jump`, so these all-axis cyclic locks are another
+controlled false obstruction rather than candidate jumps.
 The mixed variant
 `--mixed-horizontal-lock-probes --trials 1000 --k-min 7 --k-max 12 --seed 20260616 --candidate-limit 300 --max-obstructions 0`
 replaces the exact row by an alternating row of axis-parallel and tilted

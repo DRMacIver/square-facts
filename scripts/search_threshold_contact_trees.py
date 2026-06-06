@@ -9,13 +9,13 @@ jump-wall shape from Chapter ``threshold_continuity``, and applies both the
 linear rotating-squeeze test, the fixed-orientation affine and vertical-stretch
 tests, and the horizontal-lock potential-cycle test.
 
-It also has targeted exact and mixed horizontal-lock probe modes for testing
-the spanning-lock obstruction branch.  Their random branch attachments can be
-restricted to preserve the initial locked row's horizontal support.  The
-summary also reports the topology of any horizontal-lock components, the
-signed-path coefficient test for simple spanning lock paths, ordinary
-left-right and bottom-top contact bracing, and the basic floored-grid capacity
-necessary condition for a threshold jump.
+It also has targeted exact, mixed, and cyclic horizontal-lock probe modes for
+testing the spanning-lock obstruction branch.  Their random branch attachments
+can be restricted to preserve the initial locked component's horizontal
+support.  The summary also reports the topology of any horizontal-lock
+components, the signed-path coefficient test for simple spanning lock paths,
+ordinary left-right and bottom-top contact bracing, and the basic floored-grid
+capacity necessary condition for a threshold jump.
 
 The script is exploratory only: it does not import witnesses, update atlas
 CSVs, or participate in atlas closure.
@@ -372,6 +372,55 @@ def random_mixed_horizontal_lock_probe(
                 preserve_row_support
                 and not 0.0 <= candidate[0] <= specs[row_length - 1][0]
             ):
+                continue
+            if is_valid_packing(
+                normalize([*specs, candidate]), validity_tolerance
+            ):
+                specs.append(candidate)
+                break
+        else:
+            return None
+
+    packing = normalize(specs)
+    if not is_valid_packing(packing, validity_tolerance):
+        return None
+    return packing
+
+
+def random_cyclic_horizontal_lock_probe(
+    square_count: int,
+    rng: random.Random,
+    vertical_step: float,
+    tangential_limit: float,
+    validity_tolerance: float,
+    attachment_attempts: int,
+    preserve_cycle_support: bool = False,
+) -> Packing | None:
+    if square_count < 4:
+        return None
+    if not 0.5 <= vertical_step < 1.0:
+        return None
+
+    left_x = -1.0
+    right_x = 1.0
+    specs: list[tuple[float, float, float]] = [
+        (0.0, 0.0, 0.0),
+        (right_x, vertical_step, 0.0),
+        (0.0, 2.0 * vertical_step, 0.0),
+        (left_x, vertical_step, 0.0),
+    ]
+    if square_count >= 6:
+        specs.extend(
+            [
+                (left_x, vertical_step + 1.0, 0.0),
+                (left_x, vertical_step - 1.0, 0.0),
+            ]
+        )
+
+    while len(specs) < square_count:
+        for _ in range(attachment_attempts):
+            candidate = one_contact_square(specs, rng, tangential_limit)
+            if preserve_cycle_support and not left_x <= candidate[0] <= right_x:
                 continue
             if is_valid_packing(
                 normalize([*specs, candidate]), validity_tolerance
@@ -839,6 +888,14 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "--cyclic-horizontal-lock-probes",
+        action="store_true",
+        help=(
+            "Generate probes from a four-square cyclic horizontal-lock "
+            "component."
+        ),
+    )
+    parser.add_argument(
         "--horizontal-lock-row-max",
         type=int,
         default=5,
@@ -870,6 +927,15 @@ def parse_args() -> argparse.Namespace:
         type=float,
         default=0.03,
         help="Maximum stepwise vertical jitter for mixed horizontal-lock rows.",
+    )
+    parser.add_argument(
+        "--cyclic-lock-vertical-step",
+        type=float,
+        default=0.6,
+        help=(
+            "Vertical offset between consecutive contacts in cyclic "
+            "horizontal-lock probes; must lie in [0.5, 1)."
+        ),
     )
     parser.add_argument(
         "--horizontal-lock-attachment-attempts",
@@ -918,15 +984,22 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    if args.horizontal_lock_probes and args.mixed_horizontal_lock_probes:
-        raise SystemExit(
-            "Choose only one of --horizontal-lock-probes and "
-            "--mixed-horizontal-lock-probes."
+    probe_modes = sum(
+        int(enabled)
+        for enabled in (
+            args.horizontal_lock_probes,
+            args.mixed_horizontal_lock_probes,
+            args.cyclic_horizontal_lock_probes,
         )
+    )
+    if probe_modes > 1:
+        raise SystemExit("Choose at most one horizontal-lock probe mode.")
     if not (
         0.0 <= args.mixed_lock_tilt_min <= args.mixed_lock_tilt_max <= math.pi / 2.0
     ):
         raise SystemExit("Mixed horizontal-lock tilt bounds must lie in [0, pi/2].")
+    if not 0.5 <= args.cyclic_lock_vertical_step < 1.0:
+        raise SystemExit("--cyclic-lock-vertical-step must lie in [0.5, 1).")
     rng = random.Random(args.seed)
     summary: Counter[str] = Counter()
     potential_summary: Counter[str] = Counter()
@@ -964,7 +1037,19 @@ def main() -> None:
 
     for square_count in range(args.k_min, args.k_max + 1):
         for _ in range(args.trials):
-            if args.mixed_horizontal_lock_probes:
+            if args.cyclic_horizontal_lock_probes:
+                packing = random_cyclic_horizontal_lock_probe(
+                    square_count,
+                    rng,
+                    args.cyclic_lock_vertical_step,
+                    args.tangential_offset,
+                    args.validity_tolerance,
+                    args.horizontal_lock_attachment_attempts,
+                    args.preserve_lock_row_support,
+                )
+                if packing is None:
+                    continue
+            elif args.mixed_horizontal_lock_probes:
                 packing = random_mixed_horizontal_lock_probe(
                     square_count,
                     rng,
@@ -1009,7 +1094,11 @@ def main() -> None:
                 if packing is None:
                     continue
             valid_count += 1
-            if args.horizontal_lock_probes or args.mixed_horizontal_lock_probes:
+            if (
+                args.horizontal_lock_probes
+                or args.mixed_horizontal_lock_probes
+                or args.cyclic_horizontal_lock_probes
+            ):
                 candidates = horizontal_lock_candidates(
                     packing, args.contact_tolerance, candidate_axis_choice_limit
                 )
