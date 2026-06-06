@@ -2189,6 +2189,82 @@ is \(1+2h(t)<1+2h(0)\), while the vertical center span stays \(0\).  This
 gives the required left squeeze.
 \end{proof}
 
+\begin{proposition}[No minimal mixed horizontal-lock cycle]
+\label{prop:no-minimal-mixed-horizontal-lock-cycle}
+Let \(Q_0,Q_1,Q_2,Q_3\) be four unit squares.  Suppose \(Q_1\) and \(Q_3\)
+are axis-parallel, while \(Q_0\) and \(Q_2\) have the same horizontal support
+radius \(h>1/2\).  Put
+\[
+  S=h+\frac12,
+\]
+and suppose their centers have the form
+\[
+  P_0=(0,0),\qquad
+  P_1=(S,d),\qquad
+  P_2=(0,2d),\qquad
+  P_3=(-S,d)
+\]
+with \(d>0\).  Then these four squares cannot form a valid packing in which
+all four consecutive pairs
+\[
+  Q_0Q_1,\quad Q_1Q_2,\quad Q_2Q_3,\quad Q_3Q_0
+\]
+are horizontally locked contacts.
+\end{proposition}
+
+\begin{proof}
+Write the side axes of \(Q_0\), after reflecting the picture if necessary, so
+that one of them has the form
+\[
+  u=(\cos\theta,\sin\theta),
+  \qquad 0<\theta\leq\frac\pi4 .
+\]
+Let \(c=\cos\theta\), \(s=\sin\theta\).  Then
+\[
+  h=\frac{c+s}{2},
+  \qquad S=\frac{1+c+s}{2}.
+\]
+
+Since \(Q_0\) is horizontally locked to the two axis-parallel squares
+\(Q_1\) and \(Q_3\), no nonhorizontal side axis may give a positive separating
+margin for the relevant pair.  For one of these two neighbours, the projection
+onto a suitable orientation of the axis \(u\) is
+\[
+  Sc+ds .
+\]
+The support-radius sum in the same direction is \(S\): the tilted square has
+radius \(1/2\) along its own side axis, and the axis-parallel square has
+radius \(h\).  Hence horizontal locking forces
+\[
+  Sc+ds\leq S,
+\]
+and therefore
+\[
+  d\leq S\frac{1-c}{s}.
+\]
+But
+\[
+  S\frac{1-c}{s}
+  =
+  \frac{(1+c+s)(1-c)}{2s}
+  =
+  \frac{s+1-c}{2}
+  \leq\frac12,
+\]
+because \(s\leq c\).  Thus \(d\leq1/2\).
+
+If \(d<1/2\), then the centers of \(Q_0\) and \(Q_2\) are less than one unit
+apart.  Their inscribed open disks of radius \(1/2\) overlap, so the square
+interiors overlap.  It remains only to consider the equality case.  Equality
+above requires \(s=c\), so \(\theta=\pi/4\) and \(h=1/\sqrt2\).  The centers
+of \(Q_0\) and \(Q_2\) are then exactly one unit apart vertically, while both
+squares have diagonal side axes.  Projecting the center difference onto either
+diagonal side axis gives \(1/\sqrt2\), but the support-radius sum in that
+axis is \(1\).  Thus no side axis separates \(Q_0\) from \(Q_2\), so their
+interiors overlap by the separating-axis criterion.  This contradiction
+proves the claim.
+\end{proof}
+
 \begin{proposition}[Alternating horizontal-lock chains squeeze]
 \label{prop:alternating-horizontal-lock-chain-squeezes}
 Let \(m\geq1\).  For \(0\leq i\leq m\), choose an angle
@@ -3894,11 +3970,13 @@ has to evade the stronger rotating-squeeze deformation and the basic scalar
 shelf filters.  This is
 consistent with
 Proposition~\ref{prop:mixed-horizontal-lock-triple-squeezes} and
-Propositions~\ref{prop:alternating-horizontal-lock-chain-squeezes}
-and~\ref{prop:projection-touching-chain-squeezes}: the smallest mixed locked
-path, every isolated alternating horizontal-lock chain with a tilted square,
-and more generally every isolated monotone projection-touching chain are
-already finite-order false obstructions.  The signed path coefficient test,
+Propositions~\ref{prop:no-minimal-mixed-horizontal-lock-cycle},
+\ref{prop:alternating-horizontal-lock-chain-squeezes},
+and~\ref{prop:projection-touching-chain-squeezes}.  The smallest mixed locked
+path is squeezable; the smallest alternating mixed locked cycle cannot occur;
+and every isolated alternating horizontal-lock chain with a tilted square, or
+more generally every isolated monotone projection-touching chain, is already a
+finite-order false obstruction.  The signed path coefficient test,
 Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, covers
 some backtracking isolated paths as well: a remaining isolated path obstruction
 has to hide any support-radius change behind coefficient cancellation or a

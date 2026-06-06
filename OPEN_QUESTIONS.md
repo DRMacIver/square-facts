@@ -381,10 +381,11 @@ summaries classify all 300 as `lock-topology-spanning-lock-mixed-path` and
 300 as `scalar-grid-capacity-no-jump`, so this run separates the useful
 rotating and signed-path tests from the weaker fixed-orientation filters.
 The book now also proves that the basic three-square mixed horizontal-lock
-path, every isolated monotone projection-touching chain, and every isolated
-signed horizontal-lock path with a reducible nonzero endpoint coefficient are
-finite-order false obstructions.  A real jump would need a larger
-compatibility obstruction than a single locked row.
+path is squeezable, the smallest alternating mixed horizontal-lock cycle is
+impossible, and every isolated monotone projection-touching chain or isolated
+signed horizontal-lock path with a reducible nonzero endpoint coefficient is a
+finite-order false obstruction.  A real jump would need a larger
+compatibility obstruction than a single locked row or the minimal mixed cycle.
 A saved-witness run
 `scripts/threshold_squeeze_lp.py witnesses/candidates --summary-only --show-potential-cycle --show-vertical-stretch --show-affine --contact-tolerance 1e-4 --slack-tolerance 1e-6 --max-axis-choices 1000000`
 found no LP obstruction: 64 witnesses had width slack, 9 had no near contacts,
