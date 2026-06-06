@@ -3135,6 +3135,62 @@ quotient vertex is represented by a vertex with exposed support load or by a
 branch vertex of degree at least \(3\).
 \end{proof}
 
+\begin{corollary}[Horizontal tree skeletons carry signed cut flow]
+\label{cor:horizontal-tree-skeletons-carry-signed-cut-flow}
+In the situation of
+Corollary~\ref{cor:horizontal-tree-stresses-load-branch-skeleton}, put
+\[
+  \lambda_r=\alpha_r-\beta_r
+\]
+on each vertex \(r\) of the tree component \(C\).  Then
+\[
+  \sum_{r\in C}\lambda_r=0 .
+\]
+For an edge \(E\) of the skeleton \(C^\ast\), remove \(E\) and let \(W\) be
+one of the two resulting vertex sets of \(C^\ast\).  Let \(\widetilde W\) be
+the corresponding vertex set of \(C\), including the internal vertices of
+contracted paths whose two skeleton endpoints lie in \(W\).  If \(\mu_E\)
+denotes the common multiplier on the original stressed edges represented by
+\(E\), then
+\[
+  \mu_E=\left|\sum_{r\in\widetilde W}\lambda_r\right| .
+\]
+In particular every skeleton edge separates nonzero signed exposed load.
+\end{corollary}
+
+\begin{proof}
+Sum the force-balance equation from
+Proposition~\ref{prop:normalized-span-stress-force-balance} over all vertices
+of the stress component \(C\).  All stressed internal edge forces cancel, and
+there are no stressed edges from \(C\) to another stress component.  Hence
+\[
+  \left(\sum_{r\in C}\beta_r-\sum_{r\in C}\alpha_r\right)e_x=0,
+\]
+which gives \(\sum_{r\in C}\lambda_r=0\).
+
+The skeleton edge \(E\) represents a path in \(C\).  Choose any original
+stressed edge \(e\) on that path.  Removing \(e\) separates \(C\) into two
+components.  After choosing the side corresponding to \(W\), its vertex set
+differs from \(\widetilde W\) only by internal vertices of the contracted path
+represented by \(E\).  All such vertices have degree \(2\) in \(C\) and no
+exposed support load, so they have \(\lambda_r=0\).  Therefore
+Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} gives
+\[
+  \mu_e
+  =
+  \left|
+    \sum_{r\in\widetilde W\cap L}\alpha_r
+    -
+    \sum_{r\in\widetilde W\cap R}\beta_r
+  \right|
+  =
+  \left|\sum_{r\in\widetilde W}\lambda_r\right| .
+\]
+By Corollary~\ref{cor:horizontal-tree-stresses-load-branch-skeleton}, the
+multiplier \(\mu_e\) is the common multiplier \(\mu_E\) on the skeleton edge.
+Since \(\mu_E>0\), the displayed signed cut sum is nonzero.
+\end{proof}
+
 \begin{corollary}[Free stressed leaves are angularly critical]
 \label{cor:free-stressed-leaf-angular-critical}
 In the situation of
@@ -3736,6 +3792,9 @@ single constant horizontal flux.
 Corollary~\ref{cor:horizontal-tree-stresses-load-branch-skeleton} packages the
 global consequence: after contracting those runs, the remaining tree skeleton
 has only exposed-load vertices and branch vertices.
+Corollary~\ref{cor:horizontal-tree-skeletons-carry-signed-cut-flow} then makes
+the skeleton scalar: its edge multipliers are exactly the nonzero signed
+left-minus-right load imbalances across skeleton cuts.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.  More generally,
@@ -9036,7 +9095,10 @@ constraints remain inactive, especially once exposed leaves and free vertices
 are forced into axis-or-diagonal configurations.  In the tree case,
 Corollary~\ref{cor:horizontal-tree-stresses-load-branch-skeleton} makes the
 right reduced object explicit: first contract load-free degree-two runs, then
-study the exposed-load and branch skeleton.
+study the exposed-load and branch skeleton.  By
+Corollary~\ref{cor:horizontal-tree-skeletons-carry-signed-cut-flow}, this
+skeleton is a signed cut-flow object: every edge is paid for by a nonzero
+left-minus-right load imbalance.
 
 \item
 \textbf{Look for a global unjamming deformation.}
