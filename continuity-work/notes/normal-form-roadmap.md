@@ -591,6 +591,10 @@ The stressed-edge subcase is graph-theoretically local:
 `cor:stressed-path-couplings-create-flow-network-events` says the touched
 path vertex is an exposed endpoint of the second path, lies on a shared
 adjacent stressed edge, or has a genuinely additional incident stressed edge.
+When the shared-edge alternative occurs,
+`cor:shared-flow-path-intervals-end-at-load-or-branches` enlarges it to a
+maximal common directed interval whose two endpoints are exposed-load vertices
+or genuine positive-flow branch vertices.
 Writing `c = 1/2 + 1/sqrt(2)`, the integer contact-count condition is empty
 in the explicit span intervals
 `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by
@@ -612,6 +616,7 @@ Primary labels:
 - `cor:inactive-horizontal-flow-paths-need-external-interaction`
 - `cor:stressed-attachments-are-flow-path-couplings`
 - `cor:stressed-path-couplings-create-flow-network-events`
+- `cor:shared-flow-path-intervals-end-at-load-or-branches`
 - `cor:tree-stress-edges-carry-cut-flux`
 - `cor:load-free-degree-two-tree-vertices-transmit-one-flux`
 - `cor:horizontal-tree-stresses-load-branch-skeleton`

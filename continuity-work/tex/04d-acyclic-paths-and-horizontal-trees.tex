@@ -455,6 +455,49 @@ alternative holds.  If not, then that other edge is the additional stressed
 edge asserted in the third alternative.
 \end{proof}
 
+\begin{corollary}[Shared flow-path intervals end at load or branches]
+\label{cor:shared-flow-path-intervals-end-at-load-or-branches}
+In the situation of
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, let
+\(P_t\) and \(P_u\) be two decomposed monotone paths that share at least one
+stressed edge.  Choose a maximal nonempty common directed edge interval
+\[
+  z_0\to z_1\to\cdots\to z_\ell
+  \qquad(\ell\geq1)
+\]
+contained in both paths.  Then each endpoint \(z_0,z_\ell\) satisfies one of
+the following alternatives.
+\begin{enumerate}
+\item It is an endpoint of \(P_t\) or \(P_u\), and hence carries positive
+  exposed load on the corresponding side of that path.
+\item The positive-flow support contains at least three distinct stressed
+  edges incident to it.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+We prove the assertion for the left endpoint \(z_0\); the right endpoint is
+the same argument with directions reversed.  If \(z_0\) is the initial vertex
+of \(P_t\) or \(P_u\), then it is a left-exposed source with positive
+\(\alpha\)-load by
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, so the
+first alternative holds.
+
+Otherwise both paths have incoming stressed edges immediately before \(z_0\).
+These two incoming edges cannot be the same edge: if they were, the displayed
+common interval would extend one edge farther to the left, contradicting
+maximality.  Thus \(z_0\) is incident to two distinct incoming positive-flow
+edges, one from each path, and also to the common outgoing edge
+\(z_0\to z_1\).  These are three distinct stressed edges in the positive-flow
+support, giving the second alternative.
+
+For \(z_\ell\), if it is the terminal vertex of one of the two paths, it is a
+right-exposed sink with positive \(\beta\)-load.  Otherwise the two outgoing
+edges after \(z_\ell\) are distinct by maximality, and together with the
+common incoming edge \(z_{\ell-1}\to z_\ell\) give three incident stressed
+edges.
+\end{proof}
+
 \begin{corollary}[Acyclic stress paths are signed projection-touching chains]
 \label{cor:acyclic-stress-paths-signed-projection-touching}
 In the situation of
