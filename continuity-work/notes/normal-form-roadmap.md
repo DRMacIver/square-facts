@@ -269,6 +269,12 @@ What is known:
   clean survivor normal form: the side-to-side `|t|/ell` ratio inversion must
   be crossed through side transitions, and every such transition is an
   isolated torque-opposition vertex;
+- relaxed one-sign scalar tilted cycles satisfying the closure, downward
+  tangency, side-split, and ratio-inversion identities do exist; see
+  `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
+  another scalar closure identity alone, and must use contact realization,
+  transport choices, angular stationarity, or compensation into another
+  stress component;
 - no directed tilted cycle has one constant upward selected axis throughout;
   hence every such cycle has at least two normal-turning vertices where
   adjacent cycle edges use distinct upward selected axes;
@@ -363,12 +369,14 @@ axes lean against it.  The side-split version
 `cor:one-sign-tangency-side-split-bias` says this as a competition between the
 two strict side classes, and
 `cor:one-sign-tangency-side-ratio-inversion` forces a corresponding
-side-to-side inversion of the ratios `|t|/ell`.  A promising next lemma is to
-show that the torque-gated normal form
-`cor:clean-tilted-cycles-torque-gated-ratio-inversion` cannot transport this
-ratio inversion around all side-crossing vertices unless there is a vertical
-selected axis, a tangential transition, or an off-cycle/support-sign angular
-compensation term.
+side-to-side inversion of the ratios `|t|/ell`.  The relaxed scalar model
+shows that this ratio inversion can be transported around a closed cycle if
+we forget the square-contact and angular data.  A promising next lemma must
+therefore be sharper: the torque-gated normal form should be combined with
+transport choices and bounded support offsets to show that every attempted
+clean transport either violates isolated torque opposition or requires an
+off-cycle/support-sign angular compensation term.  Such compensation is the
+natural candidate for feeding a horizontal span obstruction.
 
 ## Horizontal Selected-Axis Spans
 

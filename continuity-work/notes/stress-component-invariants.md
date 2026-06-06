@@ -94,6 +94,10 @@ Tilted-cycle branch:
 - `cor:clean-tilted-cycles-torque-gated-ratio-inversion` combines the clean
   hypotheses with the ratio inversion: the edges witnessing the side-to-side
   `|t|/ell` inversion are separated by torque-gated side transitions;
+- relaxed one-sign scalar tilted cycles satisfying these closure and
+  ratio-inversion identities exist, so the obstruction must be ruled out
+  using contact-realization, transport-choice, support-offset, or compensation
+  data that the scalar model forgets;
 - `cor:directed-tilted-cycles-normal-turning` says the upward selected axis
   cannot be constant around the cycle, so every directed tilted cycle has at
   least two normal-turning vertices;
@@ -152,19 +156,11 @@ Horizontal-span branch:
 ## Next Targets
 
 1. Prove that a directed vertical-flux cycle either violates angular
-   stationarity at a normal-turning vertex, using its upward-normal edge
-   equations, the tangential-offset formula, and the zero/opposite-sign
-   restriction for isolated two-edge balance.  Equivalently, show that the
-   explicit incident torque arms cannot oppose at every forced normal-turning
-   vertex.  The fixed-normal arms are now bounded support offsets, so the main
-   remaining difficulty is transported-normal torque arms with free tangential
-   center offsets.  After subtracting the bounded support corrections, these
-   offsets are constrained by the tangential-closure identity, the
-   downward-tangency imbalance and the clean-cycle torque-gated ratio-inversion
-   normal form; they should either force a tangential transition, a vertical
-   selected axis, an
-   off-cycle/support-sign angular compensation term, or feed a horizontal span
-   obstruction.
+   stationarity at a normal-turning vertex, or else exports angular
+   compensation to another obstruction.  The relaxed scalar model shows that
+   closure, downward tangency, and ratio inversion alone are insufficient, so
+   the next lemma must use transport choices, bounded support offsets, and
+   component coupling at torque-gated side transitions.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

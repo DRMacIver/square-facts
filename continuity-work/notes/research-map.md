@@ -128,7 +128,13 @@ else force the compensation branch.  Same-sign normal turning is already
 forced into compensation, which is the natural place to look for a horizontal
 span feed.  Fixed-normal torque arms are bounded support offsets; the remaining
 hard subcase is when transported selected normals bring in free tangential
-center offsets, with only bounded support-vector corrections.
+center offsets, with only bounded support-vector corrections.  A relaxed
+scalar model check shows why this extra geometric information is necessary:
+one-sign upward-normal cycles satisfying closure, downward tangency, side
+splitting, and ratio inversion exist even with no vertical selected axis.  See
+`tilted-cycle-relaxed-models.md`.  Therefore the proof should now focus on
+transport/support geometry at torque-gated side transitions, not on more
+scalar cycle identities.
 
 ### 5. Dual Height-Slack Certificate
 
