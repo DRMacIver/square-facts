@@ -3781,6 +3781,46 @@ terminates no residual edge remains, and summing the recorded path
 contributions gives the displayed identity for every original skeleton edge.
 \end{proof}
 
+\begin{corollary}[Branching tree skeletons need branching exposed load]
+\label{cor:horizontal-tree-skeleton-branching-needs-branching-load}
+In the situation of
+Corollary~\ref{cor:horizontal-tree-skeletons-carry-signed-cut-flow}, put
+\[
+  \Lambda_v=\sum_{r\in R_v}(\alpha_r-\beta_r)
+\]
+at each skeleton vertex \(v\).  Suppose there is exactly one skeleton vertex
+\(s\) with \(\Lambda_s>0\) and exactly one skeleton vertex \(t\) with
+\(\Lambda_t<0\).  Then \(C^\ast\) is the simple path from \(s\) to \(t\), and
+every skeleton edge has the same multiplier.
+
+Consequently, if a horizontal tree skeleton is genuinely branched, then either
+it has at least two positive-load skeleton vertices or it has at least two
+negative-load skeleton vertices.  In original packing terms, a branched
+horizontal tree stress cannot be powered by a single net left-loaded endpoint
+and a single net right-loaded endpoint; exposed load must split or merge at
+the skeleton level.
+\end{corollary}
+
+\begin{proof}
+Let \(E\) be any skeleton edge, and remove it from the tree \(C^\ast\).  By
+Corollary~\ref{cor:horizontal-tree-skeletons-carry-signed-cut-flow}, each of
+the two resulting components has nonzero total \(\Lambda\)-load, since the
+absolute value of either cut load is the positive multiplier \(\mu_E\).
+
+If an edge \(E\) did not lie on the unique simple path from \(s\) to \(t\),
+then one of the two components of \(C^\ast\setminus E\) would contain neither
+\(s\) nor \(t\).  All vertices in that component have \(\Lambda=0\), so its
+cut load would be \(0\), a contradiction.  Hence every skeleton edge lies on
+the unique path from \(s\) to \(t\), and the tree is exactly that path.
+
+For any edge on this path, one side of the cut contains exactly one of \(s,t\).
+Since the total \(\Lambda\)-load is \(0\), the two nonzero loads have equal
+magnitude.  The cut-flow formula therefore gives this same magnitude for
+every edge multiplier.  The final assertion is the contrapositive of the path
+conclusion, together with the fact that
+\(\sum_v\Lambda_v=0\), so positive and negative load vertices both exist.
+\end{proof}
+
 \begin{corollary}[Free stressed leaves are angularly critical]
 \label{cor:free-stressed-leaf-angular-critical}
 In the situation of
@@ -4431,6 +4471,11 @@ skeleton vertex.
 Corollary~\ref{cor:horizontal-tree-skeleton-flow-path-decomposition} gives the
 corresponding weighted version: the whole skeleton flow is a positive
 superposition of such directed load paths.
+Corollary~\ref{cor:horizontal-tree-skeleton-branching-needs-branching-load}
+then removes a large false source of branching: if there is only one net
+left-loaded skeleton vertex and one net right-loaded skeleton vertex, the
+skeleton is just their simple path with constant flux.  Genuine tree branching
+therefore requires exposed load to split or merge at the skeleton level.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.  More generally,
@@ -9775,6 +9820,9 @@ step further: branch skeletons can be treated as positive sums of such
 source-to-sink paths.  This suggests attacking horizontal tree obstructions by
 path deformation or path compression, rather than by enumerating possible
 branch skeletons.
+Corollary~\ref{cor:horizontal-tree-skeleton-branching-needs-branching-load}
+sharpens the same point: tree branching is impossible unless the exposed load
+itself has at least two sources or at least two sinks in the reduced skeleton.
 
 \item
 \textbf{Look for a global unjamming deformation.}
