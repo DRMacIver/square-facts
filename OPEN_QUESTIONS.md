@@ -161,6 +161,12 @@ threshold point and along the symmetric shelf, the recursive stacked-boundary
 obstruction, and the catalogued finite layered-row construction points, to
 possible `(a,c)` shelf corners.  The bounded zigzag filter checks
 `1 <= p,q <= 20` and up to four extra gaps by default.  The opt-in
+`--atlas-lower-points atlas/bounds.csv` filter reads the persisted `N_max`
+atlas lower bounds as additional point obstructions; this is a read-only
+diagnostic, not an atlas closure or source-update step.  It separates shelf
+points already contradicted by committed lower-bound data from points that
+still need a continuous construction envelope or local squeezing argument.
+The opt-in
 `--recursive-separated-samples` filter samples the
 separated-sum obstruction but did not introduce a `recursive-separated-sum`
 rejection in the bounded run
@@ -181,6 +187,11 @@ range is unchanged: sampled survivors remain for every `5 <= k <= 16`,
 ranging from 264 at `k = 12` to 546 at `k = 5`.  The survivors should be read
 as a to-do list for sharper lower
 envelopes or local squeezing, not as candidate discontinuities.
+Adding `--atlas-lower-points atlas/bounds.csv` to the same run lowers the
+survivor range to 160 through 450, with survivors still present for every
+tested `k`; the unchanged and barely changed cells are concentrated in the
+narrow strip and large-side regimes where the atlas ledger does not supply a
+strict lower-left point.
 LP obstruction alone is deliberately not treated as a candidate jump: horizontal
 rows and finite integer grids already fail the first-order test, but the
 tilted-grid construction in the book squeezes them by a higher-order motion.

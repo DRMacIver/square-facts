@@ -21,6 +21,7 @@ obstructions proved in the book:
 * exact global thresholds for ``k <= 4`` inside recursive filters;
 * catalogued finite layered-row construction points.
 * optional generated bounded layered-row construction points.
+* optional read-only persisted atlas lower points.
 * recursive stacked-boundary rows, with an optional sampled separated-sum
   filter.
 
@@ -33,6 +34,7 @@ the current scalar obstructions do not yet explain continuity.
 from __future__ import annotations
 
 import argparse
+import csv
 import itertools
 import math
 import random
@@ -40,6 +42,7 @@ from collections import Counter
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from functools import lru_cache
+from pathlib import Path
 
 
 TAU = (math.sqrt(2.0) - 1.0) / 2.0
@@ -67,6 +70,14 @@ class LatticeVector:
     p: int
     q: int
     d: int
+
+
+@dataclass(frozen=True)
+class AtlasLowerPrefix:
+    scale: int
+    max_i: int
+    max_j: int
+    prefix: list[list[int]]
 
 
 def explicit_construction_points() -> list[ConstructionPoint]:
@@ -244,6 +255,68 @@ def represented_square_sums(max_d: int) -> list[int]:
             if 0 < d <= max_d:
                 values.add(d)
     return sorted(values)
+
+
+def read_atlas_lower_prefix(path: Path, scale: int) -> AtlasLowerPrefix:
+    """Read persisted atlas lower bounds into a lower-left prefix maximum."""
+
+    if scale <= 0:
+        raise ValueError("atlas scale must be positive")
+
+    rows: list[tuple[int, int, int]] = []
+    with path.open(newline="") as handle:
+        for raw in csv.DictReader(handle):
+            a_index = int(raw["a_index"])
+            b_index = int(raw["b_index"])
+            lower = int(raw["lower"])
+            rows.append((a_index, b_index, lower))
+
+    if not rows:
+        return AtlasLowerPrefix(scale, -1, -1, [])
+
+    max_i = max(row[0] for row in rows)
+    max_j = max(row[1] for row in rows)
+    lower = [[0] * (max_j + 1) for _ in range(max_i + 1)]
+    for a_index, b_index, value in rows:
+        lower[a_index][b_index] = max(lower[a_index][b_index], value)
+
+    prefix = [[0] * (max_j + 1) for _ in range(max_i + 1)]
+    for i in range(max_i + 1):
+        row_max = 0
+        previous = prefix[i - 1] if i > 0 else None
+        for j in range(max_j + 1):
+            row_max = max(row_max, lower[i][j])
+            prefix[i][j] = max(row_max, previous[j] if previous is not None else 0)
+
+    return AtlasLowerPrefix(scale, max_i, max_j, prefix)
+
+
+def strict_atlas_index(
+    side: float, scale: int, max_index: int, tolerance: float
+) -> int:
+    return min(max_index, math.floor((side - tolerance) * scale))
+
+
+def violates_atlas_lower_point(
+    a: float,
+    c: float,
+    k: int,
+    atlas_lower_prefix: AtlasLowerPrefix | None,
+    tolerance: float,
+) -> bool:
+    if atlas_lower_prefix is None or atlas_lower_prefix.max_i < 0:
+        return False
+
+    a_index = strict_atlas_index(
+        a, atlas_lower_prefix.scale, atlas_lower_prefix.max_i, tolerance
+    )
+    c_index = strict_atlas_index(
+        c, atlas_lower_prefix.scale, atlas_lower_prefix.max_j, tolerance
+    )
+    if a_index < 0 or c_index < 0:
+        return False
+
+    return atlas_lower_prefix.prefix[a_index][c_index] >= k
 
 
 def in_fixed_side_exact_range(a: float, tolerance: float) -> bool:
@@ -880,6 +953,7 @@ def rejection_reason(
     construction_points: list[ConstructionPoint],
     axis_zigzag_direction_max: int,
     axis_zigzag_extra_gaps: int,
+    atlas_lower_prefix: AtlasLowerPrefix | None,
     use_recursive_stacked: bool,
     recursive_separated_samples: int,
     tolerance: float,
@@ -937,6 +1011,8 @@ def rejection_reason(
         tolerance,
     ):
         return "alternating-axis-zigzag-envelope"
+    if violates_atlas_lower_point(a, c, k, atlas_lower_prefix, tolerance):
+        return "atlas-lower-point"
     if use_recursive_stacked and violates_recursive_stacked_boundary(
         a, c, k, construction_points, tolerance
     ):
@@ -1119,6 +1195,21 @@ def parse_args() -> argparse.Namespace:
             "than k-1."
         ),
     )
+    parser.add_argument(
+        "--atlas-lower-points",
+        type=Path,
+        default=None,
+        help=(
+            "Optional path to a persisted N_max atlas CSV.  When set, use its "
+            "lower bounds as read-only point obstructions for sampled shelves."
+        ),
+    )
+    parser.add_argument(
+        "--atlas-lower-scale",
+        type=int,
+        default=100,
+        help="Grid scale for --atlas-lower-points.",
+    )
     parser.add_argument("--tolerance", type=float, default=1.0e-12)
     return parser.parse_args()
 
@@ -1144,6 +1235,11 @@ def main() -> None:
     construction_points = pareto_construction_points(
         construction_points, args.tolerance
     )
+    atlas_lower_prefix = (
+        read_atlas_lower_prefix(args.atlas_lower_points, args.atlas_lower_scale)
+        if args.atlas_lower_points is not None
+        else None
+    )
     rng = random.Random(args.seed)
 
     for k in range(args.k_min, args.k_max + 1):
@@ -1163,6 +1259,7 @@ def main() -> None:
                 construction_points,
                 args.axis_zigzag_direction_max,
                 args.axis_zigzag_extra_gaps,
+                atlas_lower_prefix,
                 not args.no_recursive_stacked,
                 args.recursive_separated_samples,
                 args.tolerance,

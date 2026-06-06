@@ -3543,7 +3543,12 @@ optionally generate bounded same-orientation layered-row profiles of the same
 kind: a single known \(k\)-packing at \((u,v)\) forbids every hypothetical
 shelf corner with \(u<a\) and \(v<c\).  Its surviving sampled points are not
 candidate jumps; they mark the places where scalar construction envelopes alone
-still leave work for sharper strip theory or local squeezing.  In the
+still leave work for sharper strip theory or local squeezing.  The script can
+also, as an explicit read-only diagnostic, use the persisted \(N_{\max}\) atlas
+lower-bound ledger as additional point obstructions.  This is useful for
+separating missing continuous envelopes from already-known isolated lower-bound
+points, but it is not part of atlas closure and is not a substitute for a
+geometric no-jump theorem.  In the
 deterministic run
 \[
 \begin{gathered}
@@ -3561,6 +3566,13 @@ after the earlier scalar filters, including \(262\) at \(k=7\) and \(218\) at
 \(k=9\).
 The same run still leaves sampled survivors for every \(5\leq k\leq16\),
 ranging from \(264\) survivors at \(k=12\) to \(546\) at \(k=5\).
+Adding
+\[
+\texttt{--atlas-lower-points atlas/bounds.csv}
+\]
+to the same command reduces these survivor counts to the range \(160\) through
+\(450\), with the lower end at \(k=5\) and the upper end at \(k=16\); it still
+leaves sampled survivors for every tested \(k\).
 In particular, every
 packing along the whole jump wall of
 Proposition~\ref{prop:jump-wall-obstruction} would have to be horizontally
