@@ -1706,12 +1706,18 @@ represents an interior-disjoint packing.
 Conversely, any sufficiently nearby packing is interior-disjoint, so for each
 pair of its squares at least one side-axis separation alternative holds.  Pick
 one such alternative for each pair, and choose support signs according to that
-nearby packing.  If a selected support dot product is nonzero at the original
-packing, its sign is unchanged in a sufficiently small neighbourhood; if it is
-zero at the original packing, either sign branch is compatible with the
-original packing.  Thus the nearby packing lies in one of the finitely many
-charts listed above, after shrinking the neighbourhood once for the finitely
-many nonzero sign conditions.
+nearby packing.  If the corresponding signed side-axis margin were negative
+at the original packing, continuity would keep it negative throughout some
+neighbourhood of the original packing, contradicting the choice of that
+alternative at the nearby packing.  After shrinking the neighbourhood for the
+finitely many alternatives whose original margin is negative, every selected
+margin is therefore also nonnegative at the original packing.  The support
+signs are handled similarly: if a selected support dot product is nonzero at
+the original packing, its sign is unchanged in a sufficiently small
+neighbourhood; if it is zero at the original packing, either sign branch is
+compatible with the original packing.  Thus the nearby packing lies in one of
+the finitely many charts listed above, after shrinking the neighbourhood once
+for the finitely many negative margins and nonzero sign conditions.
 \end{proof}
 
 \begin{proposition}[Inactive minimizers have Fritz John span stresses]
@@ -2261,6 +2267,37 @@ Proposition~\ref{prop:irregular-active-chart-singular-stress}.  If the chart
 is regular, then
 Corollary~\ref{cor:regular-inactive-tilted-cycle-or-horizontal-span} gives the
 second or third alternative.
+\end{proof}
+
+\begin{corollary}[Finite branchwise obstruction criterion for continuity]
+\label{cor:finite-branchwise-obstruction-continuity-criterion}
+Fix \(k\).  Suppose that the following three exclusions hold for every
+algebraic positive-width inactive width minimizer for \(k\) as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}, and for every
+side-axis smooth active chart in the finite local cover supplied by
+Lemma~\ref{lem:side-axis-charts-finite-local-cover}.
+\begin{enumerate}
+\item No such chart carries a finite singular stress certificate supported on
+its active left-support, right-support, separation, and support-sign
+constraints.
+\item No regular such chart has a normalized KKT span stress with a
+stress-support component meeting both exposed sides and containing a tilted
+selected-axis cycle.
+\item No regular such chart has a normalized KKT span stress with a
+stress-support component meeting both exposed sides, positive total support
+multiplier on each side, and only horizontal selected axes.
+\end{enumerate}
+Then \(\mathcal T_k\) is continuous.  Consequently the full continuity
+conjecture follows if these three exclusions can be proved uniformly for all
+\(k\).
+\end{corollary}
+
+\begin{proof}
+If \(\mathcal T_k\) were discontinuous, then
+Corollary~\ref{cor:discontinuity-finite-stress-obstruction} would give an
+algebraic positive-width inactive minimizer and would force every side-axis
+chart in the finite local cover at that witness to satisfy at least one of the
+three listed alternatives.  This contradicts the assumed exclusions.
 \end{proof}
 
 \begin{corollary}[Tree stress edges are horizontal cut fluxes]
@@ -7539,7 +7576,9 @@ target: every discontinuity gives an algebraic inactive minimizer, and every
 side-axis chart in a finite local cover carries one of three certificates:
 singular stress, tilted stressed cycle, or horizontal selected-axis spanning
 stress.  The most direct route to continuity is therefore to prove that none
-of these certificates is compatible with positive-width inactivity.
+of these certificates is compatible with positive-width inactivity.  This is
+made precise in
+Corollary~\ref{cor:finite-branchwise-obstruction-continuity-criterion}.
 
 \item
 \textbf{Understand singular stresses rather than enumerate singular charts.}
