@@ -477,14 +477,16 @@ certified successfully:
 4,823 nodes in one case, and depth 19; `--start-case 1025 --case-limit 128`
 certified with 1,019,696 total nodes, maximum 69,571 nodes in one case, and
 depth 27.  A larger resumed campaign with the helper below has now cached
-contiguous certified coverage through global case `2816` for this same
+contiguous certified coverage through global case `2980` for this same
 `(w,h) = (0.43,3.93)` target.  The hardest certified cases so far all have
 vertex pattern `01010`; the largest single-case node counts in the prefix are
 7,187,599 at case `2765`, 4,963,105 at `2797`, 4,404,045 at `2757`,
 4,345,601 at `2767`, 3,868,639 at `2637`, 3,037,957 at `2799`, and
-2,963,823 at `2789`.  The current first uncovered case is `2817`.  This is
-not yet a proof or atlas source, but it suggests that a sharded count-five
-strip-certificate campaign, with special
+2,963,823 at `2789`.  A later single-case-shard continuation certified cases
+`2817` through `2980`; its largest new case used 176,103 nodes at case `2888`.
+The current first uncovered case is `2981`.  This is not yet a proof or atlas
+source, but it suggests that a sharded count-five strip-certificate campaign,
+with special
 handling for a small number of hard branch/vertex cases, could turn the
 broad/thin survivor band into rigorous upper-bound evidence.  The helper
 `scripts/run_strip_cert_shards.py` wraps this binary in resumable JSON shards;
