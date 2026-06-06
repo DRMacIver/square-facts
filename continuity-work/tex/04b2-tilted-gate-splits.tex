@@ -1,0 +1,61 @@
+\begin{corollary}[Repeated small gates contain two small edges or a one-edge excursion]
+\label{cor:repeated-small-gates-two-edges-or-one-edge-excursion}
+In the situation of
+Corollary~\ref{cor:clean-tilted-cycles-torque-gated-ratio-inversion}, at
+least one of the following alternatives holds.
+\begin{enumerate}
+\item There is a side-transition index whose two adjacent tangential
+coefficients are both larger than \(1/\sqrt2\), and this large side
+transition satisfies one of the two support-offset alternatives in
+Corollary~\ref{cor:clean-side-transitions-small-or-support-constrained}.
+\item There are two distinct cycle-edge indices \(p_1\ne p_2\), each adjacent
+to a side-transition vertex, such that
+\[
+  |t_{p_1}|\leq\frac1{\sqrt2},
+  \qquad
+  |t_{p_2}|\leq\frac1{\sqrt2}.
+\]
+\item There is a cycle-edge index \(p\) such that
+\[
+  |t_p|\leq\frac1{\sqrt2}
+\]
+and both adjacent vertices \(r_p\) and \(r_{p+1}\) are side-transition
+vertices.  Equivalently, writing \(\varepsilon\) for the common tangential
+sign, the edge \(p\) is a one-edge excursion into the opposite horizontal
+side:
+\[
+  \varepsilon(m_{p-1})_x\,\varepsilon(m_p)_x<0,
+  \qquad
+  \varepsilon(m_p)_x\,\varepsilon(m_{p+1})_x<0.
+\]
+\end{enumerate}
+All indices are read modulo the cycle length.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:clean-tilted-cycles-large-support-or-repeated-small-gates},
+either the first alternative here holds, or there are at least two
+side-transition indices \(q\) such that
+\[
+  \min\{|t_{q-1}|,|t_q|\}\leq\frac1{\sqrt2}.
+\]
+Assume the first alternative does not hold.  For each such side transition
+choose one adjacent edge index \(\sigma(q)\in\{q-1,q\}\) with
+\[
+  |t_{\sigma(q)}|\leq\frac1{\sqrt2}.
+\]
+If two chosen indices are distinct, the second alternative holds.
+
+It remains to consider the case where two distinct side-transition indices
+choose the same edge index \(p\).  The edge \(p\) is adjacent only to the two
+transition vertices \(r_p\) and \(r_{p+1}\).  Hence the two distinct
+side-transition indices must be \(p\) and \(p+1\).  Their side-transition
+conditions are exactly
+\[
+  \varepsilon(m_{p-1})_x\,\varepsilon(m_p)_x<0,
+  \qquad
+  \varepsilon(m_p)_x\,\varepsilon(m_{p+1})_x<0,
+\]
+and \(|t_p|\leq1/\sqrt2\) by construction.  This is the third alternative.
+\end{proof}

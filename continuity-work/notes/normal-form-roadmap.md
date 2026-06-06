@@ -301,6 +301,10 @@ What is known:
   this around the cycle: every clean tilted cycle either has a
   support-constrained large side gate, or has at least two side-transition
   indices adjacent to a small tangency;
+- `cor:repeated-small-gates-two-edges-or-one-edge-excursion` refines the
+  repeated-small branch: either there are two distinct small tangency edges
+  adjacent to side transitions, or a single small edge is a one-edge excursion
+  between two consecutive side-transition vertices;
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -355,6 +359,7 @@ Primary labels:
 - `cor:double-exported-side-transitions-support-offset-opposition`
 - `cor:clean-side-transitions-small-or-support-constrained`
 - `cor:clean-tilted-cycles-large-support-or-repeated-small-gates`
+- `cor:repeated-small-gates-two-edges-or-one-edge-excursion`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -447,8 +452,12 @@ recorded by
 `cor:clean-tilted-cycles-large-support-or-repeated-small-gates`: either a
 clean tilted cycle has a support-constrained large side gate, or it has at
 least two small-adjacent side-transition indices.  The repeated-small branch
-must use contact realization, placement, or component coupling rather than
-more scalar closure.
+now has a first internal split by
+`cor:repeated-small-gates-two-edges-or-one-edge-excursion`: either two
+distinct small tangency edges have to be placed around side transitions, or a
+single small edge is a one-edge excursion into the opposite horizontal side.
+Both subbranches must use contact realization, placement, or component
+coupling rather than more scalar closure.
 
 ## Horizontal Selected-Axis Spans
 

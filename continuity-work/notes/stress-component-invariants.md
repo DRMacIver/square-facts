@@ -121,6 +121,10 @@ Tilted-cycle branch:
   the local branch: every clean tilted cycle either has a support-constrained
   large side transition, or has at least two side-transition indices adjacent
   to small tangencies;
+- `cor:repeated-small-gates-two-edges-or-one-edge-excursion` splits the
+  repeated-small alternative into two distinct small tangency edges, or a
+  single small tangency edge forming a one-edge excursion between consecutive
+  side-transition vertices;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
@@ -197,7 +201,9 @@ Horizontal-span branch:
    oppose in sign unless both incident normals are support-diagonal directions
    for the turning square.  The relaxed scalar witness shows that every side
    transition can be small-adjacent, so the cycle-level split is now:
-   support-constrained large gate, or at least two small-adjacent side gates.
+   support-constrained large gate, or repeated small gates.  The repeated
+   small branch now further splits into two distinct small edges or a one-edge
+   side excursion.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

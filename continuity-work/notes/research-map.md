@@ -154,7 +154,10 @@ witness also shows that large gates are not forced: every side transition can
 have one small adjacent tangency.  Thus the clean branch now splits into
 large support-constrained gates versus a repeated-small-gate placement
 problem; in the latter branch at least two side-transition indices are
-adjacent to small tangencies.
+adjacent to small tangencies.  The repeated-small branch has a first
+combinatorial refinement: either two distinct small tangency edges occur, or
+one small edge is a one-edge excursion into the opposite horizontal side
+between consecutive side-transition vertices.
 
 ### 5. Dual Height-Slack Certificate
 
