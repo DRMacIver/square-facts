@@ -120,10 +120,13 @@ all fixed transported-axis choices, and either a spanning horizontal-lock
 component or persistent positive potential cycles for every nonlocked-axis
 choice.  The support-linear promotion machinery also applies: at least one
 left-to-right component must either contain a non-horizontally locked contact
-or carry a finite support-linear stress certificate.  It is nevertheless only
-sufficient, not equivalent: a continuous positive flat interval of `T_k` would
-also create inactive minimizers.  A numerical or exact inactive-minimizer
-candidate should
+or carry a finite support-linear stress certificate.  Equivalently, inactive
+width minimizers now satisfy the same pointwise local obstruction trichotomy
+as jump-wall packings: pure locked finite stress, no lock span but persistent
+positive potential cycles, or coexistence of a lock span with a mixed
+left-to-right contact component.  It is nevertheless only sufficient, not
+equivalent: a continuous positive flat interval of `T_k` would also create
+inactive minimizers.  A numerical or exact inactive-minimizer candidate should
 therefore be separated into the flat-segment question and the stronger
 one-sided lower-left exclusion needed for an actual jump.
 

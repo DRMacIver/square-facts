@@ -1455,6 +1455,42 @@ assertion is
 Proposition~\ref{prop:support-linear-lock-stress-certificate}.
 \end{proof}
 
+\begin{corollary}[Inactive width minimizer local obstruction trichotomy]
+\label{cor:inactive-width-minimizer-local-obstruction-trichotomy}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, let
+\(H\) be the horizontal-lock subgraph.  Then at least one of the following
+holds.
+\begin{enumerate}
+\item Some contact component meeting both the left-exposed and right-exposed
+sets consists entirely of horizontally locked contacts and carries a finite
+support-linear Farkas certificate.
+\item No connected component of \(H\) meets both exposed sets, and for every
+choice of one nonhorizontal tight separating axis on each nonlocked contact,
+the directed weighted graph of
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} contains a
+positive-weight directed cycle.
+\item Some connected component of \(H\) meets both exposed sets, and some
+contact component meeting both exposed sets contains a non-horizontally locked
+contact.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If no connected component of \(H\) meets both exposed sets, then
+Corollary~\ref{cor:inactive-width-minimizer-local-obstruction-profile} gives
+the second alternative.  Otherwise a horizontal-lock component spans the
+exposed sides.
+
+Now apply
+Corollary~\ref{cor:inactive-width-minimizer-mixed-or-support-linear-stress}.
+If its support-linear-stress alternative holds, then the first alternative
+holds here.  If not, its mixed-contact alternative gives a left-to-right
+contact component containing a non-horizontally locked contact; together with
+the already found spanning horizontal-lock component, this is the third
+alternative.
+\end{proof}
+
 This variational principle is weaker than
 Conjecture~\ref{conj:global-center-span-squeeze}, which asks every finite
 packing to be locally replaceable by a narrower one.  The variational form is
