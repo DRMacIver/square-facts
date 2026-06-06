@@ -1363,6 +1363,36 @@ that the least possible horizontal span under height cap \(Y\) is
 height-capped width problem.
 \end{proof}
 
+\begin{corollary}[Positive flat intervals force jumps]
+\label{cor:positive-flat-intervals-force-jumps}
+Fix \(k\).  Suppose that
+\[
+  \mathcal T_k(t)=A>0\qquad(B\leq t\leq Y)
+\]
+with \(B<Y\).  Then \(\mathcal T_k\) has a left jump at \(A\).  More
+precisely,
+\[
+  \mathcal T_k(A)\leq B
+  \qquad\text{and}\qquad
+  \lim_{x\uparrow A}\mathcal T_k(x)\geq Y.
+\]
+\end{corollary}
+
+\begin{proof}
+Since \(\mathcal T_k(B)=A\), the point \((B,A)\) is feasible.  By symmetry of
+\(\Nmax\), the point \((A,B)\) is feasible, so \(\mathcal T_k(A)\leq B\).
+
+Now take any \(x<A\) and any \(t\in[B,Y]\).  Since \(\mathcal T_k(t)=A\), the
+point \((t,x)\) is infeasible.  Symmetry gives that \((x,t)\) is infeasible.
+Thus \(\mathcal T_k(x)>t\) for every \(t\in[B,Y]\), and in particular
+\(\mathcal T_k(x)>Y\).  Taking \(x\uparrow A\) gives
+\[
+  \lim_{x\uparrow A}\mathcal T_k(x)\geq Y.
+\]
+Since \(B<Y\), this left limit is strictly larger than
+\(\mathcal T_k(A)\), proving the jump.
+\end{proof}
+
 \begin{corollary}[Inactive minimizers avoid exact strip height ranges]
 \label{cor:inactive-minimizer-exact-strip-height-exclusion}
 Let \(k\geq2\).  Suppose a \(k\)-packing has horizontal center span \(A>0\),
@@ -1418,14 +1448,17 @@ span is at most \(Y\), no global minimizer of horizontal center span has
 positive horizontal span and vertical center span strictly less than \(Y\).
 \end{conjecture}
 
-\begin{corollary}[Inactive-minimizer exclusion implies continuity]
-\label{cor:inactive-minimizer-exclusion-implies-continuity}
-If Conjecture~\ref{conj:no-inactive-width-minimizers} holds for every \(k\),
-then every threshold function \(\mathcal T_k\) is continuous.
+\begin{corollary}[Inactive-minimizer exclusion is equivalent to continuity]
+\label{cor:inactive-minimizer-exclusion-equivalent-continuity}
+For a fixed \(k\), the function \(\mathcal T_k\) is continuous if and only if
+Conjecture~\ref{conj:no-inactive-width-minimizers} holds for this \(k\).  Hence
+all threshold functions are continuous if and only if
+Conjecture~\ref{conj:no-inactive-width-minimizers} holds for every \(k\).
 \end{corollary}
 
 \begin{proof}
-Suppose instead that \(\mathcal T_k\) has a discontinuity.  By
+First suppose that Conjecture~\ref{conj:no-inactive-width-minimizers} holds for
+this \(k\).  If \(\mathcal T_k\) were discontinuous, then by
 Proposition~\ref{prop:threshold-right-continuity}, it is a left jump at some
 \(a>0\).  Put
 \[
@@ -1438,6 +1471,13 @@ produces a \(k\)-packing with horizontal center span exactly \(a>0\), vertical
 center span strictly less than \(Y\), and globally minimal horizontal span
 among all \(k\)-packings with vertical span at most \(Y\).  This contradicts
 Conjecture~\ref{conj:no-inactive-width-minimizers}.
+
+Conversely suppose that Conjecture~\ref{conj:no-inactive-width-minimizers}
+fails for this \(k\).  Then there is a positive-width inactive minimizer, so
+Proposition~\ref{prop:inactive-minimizers-flat-threshold-intervals} gives a
+positive flat interval of \(\mathcal T_k\).  By
+Corollary~\ref{cor:positive-flat-intervals-force-jumps}, this flat interval
+forces a left jump.  Hence \(\mathcal T_k\) is not continuous.
 \end{proof}
 
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
@@ -1729,13 +1769,13 @@ awkward packing, but an inactive constrained minimizer.
 
 By Proposition~\ref{prop:inactive-minimizers-flat-threshold-intervals}, this
 variational principle is exactly the assertion that no \(\mathcal T_k\) has a
-nondegenerate flat interval at a positive value.  It is therefore only a
-sufficient route to continuity, not an equivalent reformulation: a positive
-flat interval of a continuous threshold function would also create inactive
-width minimizers.  Thus a counterexample to the variational principle should
-first be interpreted as a possible flat-segment phenomenon; it becomes evidence
-for a discontinuity only if it comes with the one-sided lower-left exclusion of
-Proposition~\ref{prop:symmetric-shelf-at-jump}.
+nondegenerate flat interval at a positive value.  By
+Corollary~\ref{cor:positive-flat-intervals-force-jumps}, such a flat interval
+already forces a left jump, at the height of the flat interval.  Thus the
+inactive-minimizer formulation is weaker than the global squeeze conjecture,
+but it is not weaker than continuity: by
+Corollary~\ref{cor:inactive-minimizer-exclusion-equivalent-continuity}, ruling
+out positive-width inactive minimizers is equivalent to ruling out jumps.
 
 \begin{corollary}[Jump shelves do not straddle the diagonal]
 \label{cor:jump-shelf-one-side-of-diagonal}

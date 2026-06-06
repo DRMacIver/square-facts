@@ -100,18 +100,21 @@ extension and satisfy `|B-C| = 1`, but
 perimeter claim therefore has to use actual square-orientation constraints, or
 else the claim itself needs a counterexample.
 
-There is a weaker variational target that is still sufficient, now isolated in
-the chapter as Conjecture `conj:no-inactive-width-minimizers`.  If a left jump
-exists at `a`, with `b = T_k(a)` and left limit `c > b`, then for every
-`b < y < c` the threshold packing at `(a,b)` is a global minimizer of horizontal
-center span among all `k`-packings with vertical span at most `y`, but it uses
-strictly less than the allowed height.  Thus continuity follows from ruling out
+There is a weaker variational target than the full global squeeze conjecture,
+now isolated in the chapter as Conjecture
+`conj:no-inactive-width-minimizers`.  If a left jump exists at `a`, with
+`b = T_k(a)` and left limit `c > b`, then for every `b < y < c` the threshold
+packing at `(a,b)` is a global minimizer of horizontal center span among all
+`k`-packings with vertical span at most `y`, but it uses strictly less than the
+allowed height.  Conversely, any positive-width inactive minimizer gives a
+positive flat interval of `T_k`, and symmetry turns that flat interval into a
+left jump at its height.  Thus continuity is equivalent to ruling out
 positive-width inactive minimizers of horizontal span under a height cap.  This
-looks like a more focused unjamming statement than the full global squeeze
-conjecture.  The chapter now records that inactive width minimizers are exactly
-positive flat intervals of the threshold function after swapping the rectangle
-coordinates.  For fixed `k`, these positive flat intervals are finite algebraic
-features: their endpoints and constant threshold value are real algebraic.
+looks like the right focused unjamming statement.  The chapter records that
+inactive width minimizers are exactly positive flat intervals of the threshold
+function after swapping the rectangle coordinates.  For fixed `k`, these
+positive flat intervals are finite algebraic features: their endpoints and
+constant threshold value are real algebraic.
 Consequently their unused height interval must avoid the exact strictly
 decreasing strip ranges: its lower endpoint is at least `(sqrt(2)-1)/2`, and
 either its upper endpoint is at most `1/sqrt(2)` or its lower endpoint is at
@@ -133,11 +136,9 @@ lock span but persistent positive potential cycles, or coexistence of a lock
 span with a mixed left-to-right contact component.  In the forest case this
 collapses further: an inactive minimizer must contain a left-to-right
 horizontal-lock path, and each edge on that path is incident to a square with a
-horizontal side axis.  It is nevertheless only sufficient, not equivalent: a
-continuous positive flat interval of `T_k` would be an inactive minimizer but
-not a discontinuity.  A numerical or exact inactive-minimizer candidate should
-therefore be separated into the flat-segment question and the stronger
-one-sided lower-left exclusion needed for an actual jump.
+horizontal side axis.  A numerical or exact inactive-minimizer candidate would
+therefore be a genuine counterexample to continuity, not merely a separate flat
+segment phenomenon.
 
 As a direct probe of this formulation, the existing `target/release/tighten-packing`
 tool can be run with `--objective width --max-b HEIGHT_PLUS_EPS` on saved
