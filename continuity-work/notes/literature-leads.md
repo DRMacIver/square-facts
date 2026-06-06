@@ -995,3 +995,45 @@ semialgebraic optimization Fritz John KKT active constraints
 
 The working hypothesis after this pass is that rigidity/jamming literature is
 more relevant to the continuity proof than additional square-packing catalogues.
+
+## Follow-up Search: 2026-06-06
+
+The follow-up search checked whether the fixed-contact-graph polynomial-root
+phenomenon from square-in-square packing has a ready-made rectangle analogue,
+or whether there is an existing continuity theorem for parametric packing
+thresholds.  I did not find a direct continuity theorem for these
+center-rectangle thresholds.
+
+Confirmed useful sources:
+
+- Erich Friedman, "Packing Unit Squares in Squares: A Survey and New Results":
+  <https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS7>.
+  This remains the cleanest citation for the exact square-in-square context in
+  which side lengths are often given as algebraic numbers or polynomial roots.
+- Michael J. Kearney and Peter Shiu, "Efficient Packing of Unit Squares in a
+  Square": <https://www.combinatorics.org/ojs/index.php/eljc/article/view/v9i1r14>.
+  Useful as a nearby exact-packing reference, not as a continuity tool.
+- "An Algebraic Approach to Rectangle Packing Problems":
+  <https://arxiv.org/abs/math/0403194>.  This supports the idea that rectangle
+  packing constraints can be encoded algebraically, but it does not address our
+  moving-width threshold question.
+- Basu, "Algorithms in Real Algebraic Geometry: A Survey":
+  <https://arxiv.org/abs/1409.1534>.  Good citation support for quantifier
+  elimination, semialgebraic projection, and finite stratification.
+- Connelly--Whiteley, "Second-Order Rigidity and Prestress Stability for
+  Tensegrity Frameworks":
+  <https://connellytensegrity.com/pdf/10.1137_S0895480192229236.pdf>.
+  This is still the most relevant rigidity source for stress-plus-flex
+  certificates.
+- Donev--Torquato--Stillinger--Connelly, "A Linear Programming Algorithm to
+  Test for Jamming in Hard-Sphere Packings":
+  <https://arxiv.org/abs/cond-mat/0208502>.  This remains the best model for
+  treating a failed squeeze as an LP/Farkas certificate rather than as a contact
+  graph enumeration problem.
+
+Bottom line: the literature supports the branch algebraicity answer already in
+Section 1 and the fixed-active-type correction to the contact-graph question.
+It does not seem to remove the main geometric burden.  The next proof work
+should keep using semialgebraicity only to reduce to finitely many analytic
+wall branches, then use rigidity/jamming language to classify or rule out the
+stress certificates on those branches.
