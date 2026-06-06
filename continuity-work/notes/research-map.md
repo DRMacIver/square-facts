@@ -41,6 +41,7 @@ and rank-two branch cores are only theta or figure-eight cores.
 The next useful target is a local equilibrium obstruction for these low-rank
 cores, especially theta cores with matched triple equilibria and figure-eight
 cores with one four-half-edge equilibrium.
+The focused target list is in `pure-singular-targets.md`.
 
 ### 3. Horizontal Span Stresses
 

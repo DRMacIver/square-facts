@@ -85,6 +85,8 @@ chapter.
   obstruction families.
 - `notes/rigidity-dictionary.md`: translation between the current
   active-chart/KKT setup and rigidity, tensegrity, and jamming language.
+- `notes/pure-singular-targets.md`: focused target list for the pure internal
+  singular-stress obstruction branch.
 - `notes/open-questions.md`: local open questions and abandoned leads.
 - `notes/splitting-plan.md`: next TeX module split.
 - `notes/literature-leads.md`: targeted literature pass and citation leads.
