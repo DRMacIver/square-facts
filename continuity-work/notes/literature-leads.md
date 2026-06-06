@@ -27,6 +27,105 @@ The best leads are adjacent:
 The most promising follow-up is to recast the current horizontal/tilted stress
 trichotomy as a tensegrity-style prestress or second-order rigidity statement.
 
+## Fifth Pass: Algebraic Branches for Rectangles
+
+Search date: 2026-06-06.
+
+This pass was prompted by the question:
+
+> If a contact graph is fixed, and the rectangle width `a` is fixed, is the
+> minimum height for packings with that graph a root of a polynomial?
+
+### Short answer
+
+Yes after the usual correction: the fixed object should be a finite
+**active type**, not just an abstract contact graph.  The active type records
+which side-axis chart is used for each square-square or square-boundary
+contact, which non-overlap/support inequalities are active, and the relevant
+orientation/sign choices.  Once that data is fixed, the realization problem is
+a finite semialgebraic feasibility problem in the centers, rotation variables,
+and height.
+
+For a fixed active type `A`, introduce variables
+
+- center coordinates `(x_i,y_i)`;
+- rotation coordinates `(c_i,s_i)` with `c_i^2+s_i^2=1`;
+- the enclosing height `b`;
+- any auxiliary variables needed to encode chosen feature/contact witnesses.
+
+Contacts and supports become polynomial equalities; non-overlap, containment,
+and chart-validity conditions become polynomial inequalities.  Therefore the
+set of `(a,b)` for which `A` is realizable is semialgebraic by
+Tarski-Seidenberg projection.  Consequently, after stratifying:
+
+- each branchwise minimum-height function is semialgebraic;
+- on one-dimensional regular strata it is algebraic/Nash, so it satisfies
+  some nonzero relation `P(a,b)=0`;
+- for algebraic fixed width `a`, any isolated optimal branch height `b` is
+  algebraic;
+- for transcendental `a`, the honest statement is algebraicity over `Q(a)`,
+  equivalently a polynomial relation `P(a,b)=0`, not necessarily a polynomial
+  in `b` over `Q` alone.
+
+The contact graph by itself is too coarse.  It may hide several different
+side choices, boundary supports, tangency features, and inequality-sign
+patterns.  Those hidden finite choices are exactly the branch switches that
+matter for continuity.
+
+### What the search found
+
+The closest rectangle-packing literature does not seem to state this exact
+claim for rotated unit squares in a center-constrained rectangle, but it
+strongly supports the algebraic/semialgebraic framing.
+
+- Altunkaynak explicitly describes converting rectangle-packing geometry into
+  polynomial equations.  This is not our exact model, but it is a useful
+  precedent for the algebraization step.
+  Source: Baris Altunkaynak, "An Algebraic Approach to Rectangle Packing
+  Problems".
+  <https://arxiv.org/abs/math/0403194>
+- Lipovetsky--Lipovetsky's dissection model for optimal rectangle packing
+  expresses packing width and height by max-plus/semi-ring polynomials attached
+  to finite dissection data.  This is for axis-aligned rectangle embeddings,
+  not rotated unit-square center packings, but it is another example where
+  finite combinatorial packing data gives algebraic height/width formulae.
+  Source: Alexander Lipovetsky and Evgeny Lipovetsky, "A dissection method for
+  the optimal rectangle packing problem. Part I".
+  <https://www.researchgate.net/publication/381045230_A_dissection_method_for_the_optimal_rectangle_packing_problem_Part_I_Basic_definitions_and_properties>
+- Buchsbaum--Gansner--Procopiuc--Venkatasubramanian show that optimizing area
+  for isothetic rectangular layouts with a prescribed contact graph is already
+  NP-hard.  This is a caution, not a contradiction: finite-branch algebraicity
+  can hold even when the family of branches is computationally unpleasant.
+  Source: "Rectangular Layouts and Contact Graphs".
+  <https://arxiv.org/abs/cs/0611107>
+- Friedman's square-in-square survey is still the cleanest context for exact
+  unit-square packing values and contact-pattern-driven examples.  It records
+  exact small cases and warns that circle-packing computational methods do not
+  directly generalize to squares.
+  Source: Erich Friedman, "Packing Unit Squares in Squares: A Survey and New
+  Results".
+  <https://www.combinatorics.org/files/Surveys/ds7/ds7v1-1998.pdf>
+- Basu's survey is a good citation path for the underlying real-algebraic
+  facts: effective quantifier elimination, semialgebraic projection, and
+  stratification.
+  Source: Saugata Basu, "Algorithms in Real Algebraic Geometry: A Survey".
+  <https://arxiv.org/abs/1409.1534>
+
+### Continuity implication
+
+This is useful, but it does not prove continuity.  It rules out wild behavior:
+for fixed `k`, any threshold graph over a bounded parameter window is governed
+by finitely many semialgebraic branches after refining to active types.  A jump
+would have to be a finite branch-switch or limiting-active-type event.
+
+The missing geometric statement is still the same one as in the local notes:
+every would-be inactive width minimizer at such a branch wall must admit a
+left squeeze, or else its stress certificate must fall into one of the
+remaining horizontal/tilted obstruction families.  In particular, this search
+does not make contact-graph enumeration attractive; it mainly justifies
+treating active branches as algebraic objects while continuing the stress
+analysis.
+
 ## Fourth Pass: Continuity, Triviality, and Stress Tests
 
 Search date: 2026-06-06.
