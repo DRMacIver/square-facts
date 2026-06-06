@@ -2340,6 +2340,72 @@ all edges of \(C\).  The final assertion is just the horizontal/tilted
 specialization of this common-axis conclusion.
 \end{proof}
 
+\begin{corollary}[Pure singular simple cycles are signed projection-balanced]
+\label{cor:pure-singular-simple-cycles-signed-balance}
+In the situation of
+Corollary~\ref{cor:degree-two-pure-singular-components-parallel}, suppose
+\(C\) is a simple cycle
+\[
+  i_0,i_1,\ldots,i_{m-1},i_0 .
+\]
+Let \(n\) be a unit vector in the common unoriented selected-axis direction,
+and write
+\[
+  h_i^n=h_i(n)
+\]
+for the support radius of \(Q_i\) in that direction.  Then there are signs
+\(\epsilon_q\in\{-1,1\}\), indexed cyclically, such that
+\[
+  (P_{i_{q+1}}-P_{i_q})\cdot n
+  =
+  \epsilon_q\bigl(h_{i_q}^n+h_{i_{q+1}}^n\bigr)
+  \qquad(0\leq q<m),
+\]
+and hence
+\[
+  \sum_{q=0}^{m-1}
+  \epsilon_q\bigl(h_{i_q}^n+h_{i_{q+1}}^n\bigr)
+  =0 .
+\]
+Thus the total positive selected-axis projection length around the cycle is
+equal to the total negative selected-axis projection length.  In particular,
+the signs \(\epsilon_q\) are not all equal.  If all vertices of the cycle have
+the same support radius in the direction \(n\), then the cycle length \(m\) is
+even.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:degree-two-pure-singular-components-parallel}, every
+selected side axis on \(C\) is \(\pm n\).  For the edge between \(i_q\) and
+\(i_{q+1}\), the active side-axis margin is therefore
+\[
+  (P_{j(e)}-P_{i(e)})\cdot n_e
+  =
+  h_{i_q}(n_e)+h_{i_{q+1}}(n_e).
+\]
+Since support radii are even in the axis direction, this is
+\[
+  h_{i_q}^n+h_{i_{q+1}}^n.
+\]
+Comparing the orientation of \(n_e\) and of the edge traversal
+\(i_q\to i_{q+1}\) gives the displayed sign \(\epsilon_q\).
+
+Summing the displayed projection equations around the closed cycle gives
+\[
+  \sum_{q=0}^{m-1}(P_{i_{q+1}}-P_{i_q})\cdot n=0,
+\]
+and therefore the signed balance equation.  All summands
+\(h_{i_q}^n+h_{i_{q+1}}^n\) are positive, so the signs cannot all be equal.
+If all \(h_i^n\) on the cycle are equal to \(h\), then every summand has
+length \(2h\).  The signed balance becomes
+\[
+  2h\sum_q\epsilon_q=0.
+\]
+Since \(h>0\), the number of positive signs equals the number of negative
+signs, so \(m\) is even.
+\end{proof}
+
 \begin{corollary}[Regular inactive minimizers have tilted cycles or horizontal spans]
 \label{cor:regular-inactive-tilted-cycle-or-horizontal-span}
 In the situation of
@@ -3438,6 +3504,10 @@ positive separation component has one common selected-axis direction and one
 common coefficient, so any more complicated pure-singular obstruction must
 come from a branching cyclic core or from the remaining angular/support-sign
 constraints.
+For a simple cycle,
+Corollary~\ref{cor:pure-singular-simple-cycles-signed-balance} turns this into
+a closed signed projection-length balance; in particular, a common-support
+simple cycle must have even length.
 In the forest case this immediately removes the pure-singular branch:
 Corollary~\ref{cor:sign-regular-forest-charts-force-horizontal-spans} says
 that, after a support-sign regular refinement, a forest side-axis chart can
