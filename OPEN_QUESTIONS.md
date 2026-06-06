@@ -169,6 +169,11 @@ width decreases ranged from about `0.0014` to `0.0146`, with valid outputs
 inside the fine height caps.  This does not certify the absence of inactive
 minimizers, but it is a useful sanity check that the committed witnesses are
 not even numerically close to the variational obstruction.
+The opt-in helper `scripts/probe_inactive_width_minimizers.py` now wraps this
+diagnostic for saved witness files, using actual center span rather than the
+declared rounded rectangle dimensions when setting the height cap.  Its output
+belongs under `build/` and should be treated as exploratory evidence only, not
+as a witness import or atlas source step.
 
 The finite-order local problem is complete in the
 following sense: continuity at a point is equivalent to the existence of one
