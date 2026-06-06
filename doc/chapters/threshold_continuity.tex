@@ -2572,6 +2572,45 @@ Corollary~\ref{cor:pure-internal-singular-stresses-cyclic} says that every
 positive separation edge lies on a cycle in the positive separation support.
 \end{proof}
 
+\begin{corollary}[Support-sign regular side-axis alternatives have only three
+stress types]
+\label{cor:support-sign-regular-side-axis-trichotomy}
+Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
+minimizer be chosen as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Fix a compatible
+choice of side-axis separation alternative for each active pair at this
+packing.  Then there is a compatible choice of support-sign branches for these
+side-axis alternatives such that the resulting smooth active chart satisfies
+at least one of the following alternatives.
+\begin{enumerate}
+\item It carries a finite pure internal singular stress whose positive
+separation support is nonempty and cyclic.
+\item It carries either a normalized KKT span stress or a positive-load
+normalized singular stress whose stress-support component meets both exposed
+sides and contains a cycle all of whose edges have tilted selected side axes.
+\item It carries either a normalized KKT span stress or a positive-load
+normalized singular stress whose stress-support component meets both exposed
+sides, with positive total support multiplier on each side, such that every
+stressed edge in that component has horizontal selected side axis.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Choose support signs using
+Lemma~\ref{lem:support-sign-branches-can-be-regular}, omitting locally
+identically zero sign dot products from the chart.  The resulting chart is
+support-sign regular and has the prescribed side-axis separation alternatives.
+
+Apply
+Corollary~\ref{cor:discontinuity-finite-stress-obstruction} to this chart.
+The second and third alternatives there are exactly the second and third
+alternatives here.  In the first alternative there is a pure internal singular
+stress.  Because the chart is support-sign regular,
+Corollary~\ref{cor:sign-regular-pure-singular-stresses-use-cycles} upgrades
+its positive separation support from ``empty or cyclic'' to nonempty and
+cyclic.
+\end{proof}
+
 \begin{corollary}[Sign-regular forest charts force horizontal spans]
 \label{cor:sign-regular-forest-charts-force-horizontal-spans}
 In the situation of
@@ -3353,6 +3392,10 @@ Corollary~\ref{cor:sign-regular-pure-singular-stresses-use-cycles} show that
 after a support-sign regular refinement even the general pure-singular branch
 must contain an actual cyclic separation support; the empty separation-support
 case is only a nonregular support-sign artifact.
+Corollary~\ref{cor:support-sign-regular-side-axis-trichotomy} packages this as
+a support-sign regular trichotomy for arbitrary side-axis alternatives: a
+discontinuity witness must present a nonempty pure-singular separation cycle,
+a tilted stress cycle, or a horizontal selected-axis spanning stress.
 In the forest case this immediately removes the pure-singular branch:
 Corollary~\ref{cor:sign-regular-forest-charts-force-horizontal-spans} says
 that, after a support-sign regular refinement, a forest side-axis chart can
