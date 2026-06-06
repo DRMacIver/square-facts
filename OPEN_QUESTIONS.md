@@ -258,24 +258,25 @@ certified successfully:
 `--start-case 1 --case-limit 128` certified with 206,480 total nodes, maximum
 4,823 nodes in one case, and depth 19; `--start-case 1025 --case-limit 128`
 certified with 1,019,696 total nodes, maximum 69,571 nodes in one case, and
-depth 27.  A larger resumed campaign with the helper below has now certified
-the contiguous case range `1..2560` for this same `(w,h) = (0.43,3.93)`
-target.  With `--max-nodes-per-case 500000 --max-depth 90`, the next shard
-`2561..2688` stopped after 69 cases at `UnknownMaxNodes`; its first hard case
-is global case `2629`, with vertex `01010`, branches `LA,LP,LA,LP`, and
-remaining lower bound about `3.912855`.  The isolated hard case certified with
-`--max-nodes-per-case 2000000 --max-depth 100` using 2,399,683 nodes and depth
-49, but rerunning the whole shard with a higher budget was still too long for
-an interactive run.  This is not yet a proof or atlas source, but it suggests
-that a sharded count-five strip-certificate campaign, with special handling
-for a small number of hard branch/vertex cases, could turn the broad/thin
-survivor band into rigorous upper-bound evidence.  The helper
+depth 27.  A larger resumed campaign with the helper below has now cached
+contiguous certified coverage through global case `2638` for this same
+`(w,h) = (0.43,3.93)` target.  The hard cases `2629`, `2631`, and `2637`
+certified in isolated high-budget retries using respectively 2,399,683,
+1,263,325, and 3,868,639 nodes, with maximum depths 49, 49, and 51.  The
+current first uncovered case is `2639`, with vertex `01010`, branches
+`RA,RP,LA,LP`, and remaining lower bound about `3.913786` at the
+500,000-node shard cap.  This is not yet a proof or atlas source, but it
+suggests that a sharded count-five strip-certificate campaign, with special
+handling for a small number of hard branch/vertex cases, could turn the
+broad/thin survivor band into rigorous upper-bound evidence.  The helper
 `scripts/run_strip_cert_shards.py` wraps this binary in resumable JSON shards;
 for example,
 `python3 scripts/run_strip_cert_shards.py --count 5 --width 0.43 --height 3.93 --shard-size 128 --max-nodes-per-case 50000 --max-depth 80`
 writes shard files and a summary under `build/strip_cert_shards/`.  When a
 shard stops at a non-certified case, the summary records the hard global case,
-the vertex and branch filters, and retry arguments for the isolated case.
+the certified prefix before that case, the vertex and branch filters, retry
+arguments for the isolated case, and merged coverage intervals from all
+matching shard JSON files already present in the output directory.
 Adding `--atlas-lower-points atlas/bounds.csv` to the same run lowers the
 survivor range to 130 through 446, with survivors still present for every
 tested `k`.  The profile makes the remaining gaps more precise: after the

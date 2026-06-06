@@ -95,6 +95,13 @@ def unknown_shard_record(
     }
     if isinstance(data.get("cases"), int):
         record["stopped_case"] = start_case + int(data["cases"]) - 1
+        prefix_count = max(0, int(data["cases"]) - 1)
+        if prefix_count > 0:
+            record["certified_prefix"] = {
+                "start_case": start_case,
+                "last_case": start_case + prefix_count - 1,
+                "cases": prefix_count,
+            }
 
     unknown = first_unknown_case(data)
     if unknown is not None:
@@ -122,6 +129,17 @@ def unknown_shard_record(
     return record
 
 
+def matching_summary(data: dict[str, Any], args: argparse.Namespace) -> bool:
+    if data.get("count") != args.count:
+        return False
+    try:
+        width = float(data["width"])
+        height = float(data["height"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return abs(width - args.width) <= 1.0e-12 and abs(height - args.height) <= 1.0e-12
+
+
 def certified_json(
     path: Path, args: argparse.Namespace, start_case: int, case_limit: int
 ) -> dict[str, Any] | None:
@@ -133,20 +151,84 @@ def certified_json(
         return None
     if data.get("status") != "Certified":
         return None
-    if data.get("count") != args.count:
-        return None
-    try:
-        width = float(data["width"])
-        height = float(data["height"])
-    except (KeyError, TypeError, ValueError):
-        return None
-    if abs(width - args.width) > 1.0e-12 or abs(height - args.height) > 1.0e-12:
+    if not matching_summary(data, args):
         return None
     if data.get("start_case") != start_case:
         return None
     if data.get("cases") != case_limit:
         return None
     return data
+
+
+def read_json(path: Path) -> dict[str, Any] | None:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def certified_interval_from_summary(data: dict[str, Any]) -> tuple[int, int] | None:
+    try:
+        start_case = int(data["start_case"])
+        case_count = int(data["cases"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if case_count <= 0:
+        return None
+    if data.get("status") == "Certified":
+        return (start_case, start_case + case_count - 1)
+    prefix_count = case_count - 1
+    if prefix_count <= 0:
+        return None
+    return (start_case, start_case + prefix_count - 1)
+
+
+def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    merged: list[tuple[int, int]] = []
+    for start, end in sorted(intervals):
+        if not merged or start > merged[-1][1] + 1:
+            merged.append((start, end))
+        else:
+            old_start, old_end = merged[-1]
+            merged[-1] = (old_start, max(old_end, end))
+    return merged
+
+
+def coverage_from_existing_shards(args: argparse.Namespace) -> dict[str, Any]:
+    intervals: list[tuple[int, int]] = []
+    shard_files = 0
+    unknown_files = 0
+    for path in sorted(args.out_dir.glob("cases_*.json")):
+        data = read_json(path)
+        if data is None or not matching_summary(data, args):
+            continue
+        shard_files += 1
+        if data.get("status") != "Certified":
+            unknown_files += 1
+        interval = certified_interval_from_summary(data)
+        if interval is not None:
+            intervals.append(interval)
+
+    merged = merge_intervals(intervals)
+    certified_cases = sum(end - start + 1 for start, end in merged)
+    first_uncovered = 1
+    for start, end in merged:
+        if first_uncovered < start:
+            break
+        first_uncovered = max(first_uncovered, end + 1)
+    if first_uncovered > total_case_count(args.count):
+        first_uncovered = None
+
+    return {
+        "shard_files": shard_files,
+        "unknown_shard_files": unknown_files,
+        "certified_cases": certified_cases,
+        "intervals": [
+            {"start_case": start, "last_case": end, "cases": end - start + 1}
+            for start, end in merged
+        ],
+        "first_uncovered_case": first_uncovered,
+    }
 
 
 def run_shard(args: argparse.Namespace, start_case: int, case_limit: int) -> dict[str, Any]:
@@ -236,6 +318,7 @@ def summarize_shards(
         "max_case_nodes": max_case_nodes,
         "max_depth_seen": max_depth_seen,
         "hardest_cases": hardest_cases,
+        "coverage": coverage_from_existing_shards(args),
     }
 
 
@@ -347,6 +430,8 @@ def main() -> None:
     print(
         "summary: "
         f"certified_cases={summary['certified_cases']}/{summary['total_cases']} "
+        f"coverage_cases={summary['coverage']['certified_cases']}/{summary['total_cases']} "
+        f"first_uncovered={summary['coverage']['first_uncovered_case']} "
         f"shards={summary['shards']} max_case_nodes={summary['max_case_nodes']} "
         f"max_depth={summary['max_depth_seen']} out={summary_path}",
         flush=True,
