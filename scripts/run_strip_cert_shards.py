@@ -19,6 +19,17 @@ from pathlib import Path
 from typing import Any
 
 
+BRANCH_ORDER = ("LeftAxis", "LeftPerp", "RightAxis", "RightPerp")
+BRANCH_CODES = {
+    "LeftAxis": "LA",
+    "LeftPerp": "LP",
+    "RightAxis": "RA",
+    "RightPerp": "RP",
+}
+
+
+# These encodings mirror certify-four-strip: vertices are little-endian binary
+# vectors, and branch choices are little-endian base-4 digits.
 def safe_decimal(value: float) -> str:
     return f"{value:.12g}".replace("-", "m").replace(".", "p")
 
@@ -27,9 +38,88 @@ def total_case_count(count: int) -> int:
     return (4 ** (count - 1)) * (2**count)
 
 
+def branch_count(count: int) -> int:
+    return 4 ** (count - 1)
+
+
 def shard_path(out_dir: Path, start_case: int, case_limit: int) -> Path:
     end_case = start_case + case_limit - 1
     return out_dir / f"cases_{start_case:06d}_{end_case:06d}.json"
+
+
+def vertex_filter(vertex: list[int]) -> str:
+    return "".join(str(value) for value in vertex)
+
+
+def branch_filter(branches: list[str]) -> str:
+    return ",".join(BRANCH_CODES[branch] for branch in branches)
+
+
+def vertex_index(vertex: list[int]) -> int:
+    return sum(value << index for index, value in enumerate(vertex))
+
+
+def branch_index(branches: list[str]) -> int:
+    encoded = 0
+    multiplier = 1
+    for branch in branches:
+        encoded += BRANCH_ORDER.index(branch) * multiplier
+        multiplier *= len(BRANCH_ORDER)
+    return encoded
+
+
+def global_case_index(count: int, vertex: list[int], branches: list[str]) -> int:
+    return vertex_index(vertex) * branch_count(count) + branch_index(branches) + 1
+
+
+def first_unknown_case(summary: dict[str, Any]) -> dict[str, Any] | None:
+    for case in summary.get("hardest_cases", []):
+        if case.get("status") != "Certified":
+            return case
+    return None
+
+
+def unknown_shard_record(
+    args: argparse.Namespace,
+    data: dict[str, Any],
+    start_case: int,
+    case_limit: int,
+    path: Path,
+) -> dict[str, Any]:
+    record: dict[str, Any] = {
+        "start_case": start_case,
+        "case_limit": case_limit,
+        "attempted_cases": data.get("cases"),
+        "status": data.get("status"),
+        "path": str(path),
+    }
+    if isinstance(data.get("cases"), int):
+        record["stopped_case"] = start_case + int(data["cases"]) - 1
+
+    unknown = first_unknown_case(data)
+    if unknown is not None:
+        vertex = unknown.get("vertex")
+        branches = unknown.get("branches")
+        if isinstance(vertex, list) and isinstance(branches, list):
+            record["hard_vertex"] = vertex
+            record["hard_branches"] = branches
+            record["hard_vertex_filter"] = vertex_filter(vertex)
+            record["hard_branch_filter"] = branch_filter(branches)
+            record["hard_global_case"] = global_case_index(args.count, vertex, branches)
+            record["hard_case_retry_args"] = [
+                "--count",
+                str(args.count),
+                "--width",
+                f"{args.width:.17g}",
+                "--height",
+                f"{args.height:.17g}",
+                "--only-vertex",
+                record["hard_vertex_filter"],
+                "--only-branches",
+                record["hard_branch_filter"],
+            ]
+            record["hard_case"] = unknown
+    return record
 
 
 def certified_json(
@@ -245,12 +335,7 @@ def main() -> None:
         )
         if status != "Certified":
             unknown_shards.append(
-                {
-                    "start_case": start_case,
-                    "case_limit": case_limit,
-                    "status": status,
-                    "path": str(path),
-                }
+                unknown_shard_record(args, data, start_case, case_limit, path)
             )
             if not args.continue_on_unknown:
                 break

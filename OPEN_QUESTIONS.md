@@ -262,8 +262,8 @@ depth 27.  A larger resumed campaign with the helper below has now certified
 the contiguous case range `1..2560` for this same `(w,h) = (0.43,3.93)`
 target.  With `--max-nodes-per-case 500000 --max-depth 90`, the next shard
 `2561..2688` stopped after 69 cases at `UnknownMaxNodes`; its first hard case
-has vertex `01010`, branches `LA,LP,LA,LP`, and remaining lower bound about
-`3.912855`.  The isolated hard case certified with
+is global case `2629`, with vertex `01010`, branches `LA,LP,LA,LP`, and
+remaining lower bound about `3.912855`.  The isolated hard case certified with
 `--max-nodes-per-case 2000000 --max-depth 100` using 2,399,683 nodes and depth
 49, but rerunning the whole shard with a higher budget was still too long for
 an interactive run.  This is not yet a proof or atlas source, but it suggests
@@ -273,7 +273,9 @@ survivor band into rigorous upper-bound evidence.  The helper
 `scripts/run_strip_cert_shards.py` wraps this binary in resumable JSON shards;
 for example,
 `python3 scripts/run_strip_cert_shards.py --count 5 --width 0.43 --height 3.93 --shard-size 128 --max-nodes-per-case 50000 --max-depth 80`
-writes shard files and a summary under `build/strip_cert_shards/`.
+writes shard files and a summary under `build/strip_cert_shards/`.  When a
+shard stops at a non-certified case, the summary records the hard global case,
+the vertex and branch filters, and retry arguments for the isolated case.
 Adding `--atlas-lower-points atlas/bounds.csv` to the same run lowers the
 survivor range to 130 through 446, with survivors still present for every
 tested `k`.  The profile makes the remaining gaps more precise: after the
