@@ -202,3 +202,93 @@ one-contact alternative.  The trichotomy of
 Corollary~\ref{cor:external-blocker-core-trichotomy} then leaves only the
 balanced three-contact alternative.
 \end{proof}
+
+\begin{definition}[Balanced-triple determinants]
+\label{def:balanced-triple-determinants}
+For an external blocker contact \(b\), write
+\[
+  v_b=(A_b,(n_b)_x)\in\mathbb R^2 .
+\]
+For two such vectors write
+\[
+  [v_b,v_{b'}]=A_b(n_{b'})_x-(n_b)_xA_{b'} .
+\]
+For an ordered triple \(b_1,b_2,b_3\), put
+\[
+  D_1=[v_{b_2},v_{b_3}],\qquad
+  D_2=[v_{b_3},v_{b_1}],\qquad
+  D_3=[v_{b_1},v_{b_2}].
+\]
+\end{definition}
+
+\begin{proposition}[Genuine balanced triples have one cyclic determinant sign]
+\label{prop:genuine-balanced-triples-determinant-sign}
+Let \(b_1,b_2,b_3\) be three external blocker contacts incident to one
+off-corridor component, and write \(v_i=v_{b_i}\).  Suppose there are
+positive multipliers \(\lambda_i>0\) with
+\[
+  \lambda_1v_1+\lambda_2v_2+\lambda_3v_3=0,
+\]
+and suppose no two of the three contacts already support a positive
+zero-sum subcertificate
+\[
+  \alpha v_i+\beta v_j=0,\qquad \alpha,\beta>0 .
+\]
+Then the three vectors are noncollinear, and for the ordered triple
+\((b_1,b_2,b_3)\) the determinants \(D_1,D_2,D_3\) from
+Definition~\ref{def:balanced-triple-determinants} are all nonzero and have
+the same sign.
+
+Conversely, if \(D_1,D_2,D_3\) are all positive, or all negative, then the
+three contacts carry a positive balanced circuit:
+\[
+  \mu_1v_1+\mu_2v_2+\mu_3v_3=0
+\]
+for some \(\mu_i>0\).
+\end{proposition}
+
+\begin{proof}
+First suppose the positive balanced relation exists.  If the three vectors
+were collinear, then the relation could not use vectors from only one open
+ray through the origin.  Hence two of the vectors would lie on opposite rays,
+and those two would already support a positive zero-sum relation, contrary to
+the hypothesis.  Thus the vectors are noncollinear.
+
+The standard planar identity
+\[
+  [v_2,v_3]v_1+[v_3,v_1]v_2+[v_1,v_2]v_3=0
+\]
+gives another linear dependence among the noncollinear triple.  Since the
+space of linear dependences among three noncollinear vectors in
+\(\mathbb R^2\) is one-dimensional, the coefficient vector
+\((D_1,D_2,D_3)\) is a nonzero scalar multiple of
+\((\lambda_1,\lambda_2,\lambda_3)\).  The \(\lambda_i\) are all positive, so
+the \(D_i\) are all nonzero and have one common sign.
+
+Conversely, the displayed identity itself gives a linear relation.  If the
+three determinants have one common sign, multiply the relation by \(1\) or
+\(-1\) so that all three coefficients are positive.
+\end{proof}
+
+\begin{corollary}[Balanced external cores are determinant triples]
+\label{cor:balanced-external-cores-determinant-triples}
+In the setting of
+Corollary~\ref{cor:clean-external-residuals-need-zero-time-dual-obstruction},
+fix the corridor squeeze and the compatible side-axis charts.  If the clean
+external obstruction is a balanced three-contact core and no pair inside that
+core supports a positive zero-sum subcertificate, then its three contacts pass
+the determinant-sign test of
+Proposition~\ref{prop:genuine-balanced-triples-determinant-sign}.  In
+particular, if no three contacts incident to one off-corridor component have
+balanced-triple determinants with one common nonzero sign, then every
+balanced three-contact core contains a two-contact zero-sum subcertificate.
+\end{corollary}
+
+\begin{proof}
+Apply
+Proposition~\ref{prop:genuine-balanced-triples-determinant-sign} to the three
+vectors \(v_b=(A_b,(n_b)_x)\) supplied by the balanced alternative of
+Corollary~\ref{cor:external-blocker-core-trichotomy}.  The final sentence is
+the contrapositive of the first assertion, with the collinear case accounted
+for by the two-contact zero-sum alternative in the proposition.
+\end{proof}

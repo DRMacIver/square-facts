@@ -285,6 +285,13 @@ contacts \(b_+,b_-\), with \((n_{b_+})_x>0>(n_{b_-})_x\), the gate is
 `Delta = (n_{b_+})_x A_{b_-} - (n_{b_-})_x A_{b_+} <= 0`, together with the
 side-specific work signs.  If no such pair exists, the external branch is
 forced to the balanced three-contact circuit.
+The balanced branch is now also a finite determinant test:
+`def:balanced-triple-determinants`,
+`prop:genuine-balanced-triples-determinant-sign`, and
+`cor:balanced-external-cores-determinant-triples` say that a genuine balanced
+triple has the three cyclic determinants all nonzero with one common sign.
+If a balanced triple is collinear instead, or fails this test, then it hides a
+two-contact zero-sum subcertificate.
 
 A remaining positive-time statement may still be useful in less clean
 branches:

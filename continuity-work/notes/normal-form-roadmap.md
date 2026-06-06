@@ -652,6 +652,10 @@ The second filter is
 must be an opposite-normal pair satisfying the side-specific work signs and
 the determinant inequality
 `(n_{b_+})_x A_{b_-} - (n_{b_-})_x A_{b_+} <= 0`.
+The final balanced filter is
+`prop:genuine-balanced-triples-determinant-sign`: a genuine balanced
+three-contact circuit has three cyclic determinants with one common nonzero
+sign; a collinear balance hides a two-contact zero-sum subcertificate.
 Writing `c = 1/2 + 1/sqrt(2)`, the integer contact-count condition is empty
 in the explicit span intervals
 `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by

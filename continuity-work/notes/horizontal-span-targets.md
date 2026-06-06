@@ -204,6 +204,11 @@ The mixed two-contact branch is filtered by
 `cor:no-determinant-gate-no-mixed-two-contact-core`: an opposite-normal pair
 must satisfy the side-specific work signs and
 `\Delta=(n_{b_+})_xA_{b_-}-(n_{b_-})_xA_{b_+}\le 0`.
+The balanced three-contact branch is filtered by
+`prop:genuine-balanced-triples-determinant-sign` and
+`cor:balanced-external-cores-determinant-triples`: a genuine triple has all
+three cyclic determinants nonzero with one common sign; otherwise it contains
+a two-contact zero-sum subcertificate.
 
 Target theorem shape:
 
@@ -248,7 +253,9 @@ Useful local data to extract:
   one-contact alternative by `cor:no-bad-normal-work-no-one-contact-core`;
 - in the three-contact branch, whether the positive balanced circuit can be
   interpreted as a local stress that forces an off-path spanning component or
-  a simultaneous inward move.
+  a simultaneous inward move, after first applying
+  `prop:genuine-balanced-triples-determinant-sign` to remove hidden
+  two-contact subcertificates.
 
 The genuinely passive residue is now sharper: the attached square is outside
 the all-horizontal component, or the touching contact is unstressed and not

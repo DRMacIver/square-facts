@@ -113,7 +113,9 @@ first concrete target: make every bad-normal contact have positive selected
 work, then the external obstruction must be at least two-contact.  The
 mixed-pair determinant gate
 `prop:mixed-two-contact-cores-determinant-gate` gives the next target before
-the balanced three-contact case.
+the balanced three-contact case, and
+`prop:genuine-balanced-triples-determinant-sign` turns that final case into a
+cyclic determinant-sign test.
 
 ### 4. Tilted Cycles
 
