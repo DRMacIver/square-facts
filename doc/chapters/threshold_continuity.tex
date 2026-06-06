@@ -2528,6 +2528,61 @@ selected-axis assertion is part of
 Corollary~\ref{cor:pure-singular-supports-branch-skeletons}.
 \end{proof}
 
+\begin{corollary}[Pure singular branch vertices carry positive equilibria]
+\label{cor:pure-singular-branch-vertices-equilibrate}
+In the branch-skeleton alternative of
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}, let \(r\) be a
+vertex of the branch skeleton \(C^\ast\).  For each incident skeleton
+half-edge \(h\) at \(r\), with loops counted twice, let \(e_h\) be the first
+edge of the expanded path in \(C\) incident to \(r\), let \(c_h>0\) be the
+common singular coefficient on that skeleton edge, and let \(n_h\) be the
+selected side-axis unit vector on \(e_h\).  Then there are signs
+\(\epsilon_h\in\{-1,1\}\) such that
+\[
+  \sum_{h\ni r}\epsilon_h c_h n_h=0 .
+\]
+Equivalently, the signed selected-axis directions \(\epsilon_h n_h\) at a
+branch vertex carry a positive planar equilibrium.
+
+In particular, a degree-three branch vertex has three pairwise distinct
+unoriented selected-axis lines, and the origin lies in the interior of the
+triangle spanned by the three signed unit vectors \(\epsilon_h n_h\).  Thus a
+rank-two theta core carries a matched triple equilibrium at each of its two
+branch vertices, with the same three path coefficients appearing at both
+ends.  A rank-two figure-eight core carries one four-half-edge equilibrium at
+its central branch vertex, with the two half-edges of each loop carrying the
+same loop coefficient.
+\end{corollary}
+
+\begin{proof}
+At the original square \(r\), the center component of the pure singular
+identity is
+\[
+  -\sum_{e:i(e)=r}c_e n_e+\sum_{e:j(e)=r}c_e n_e=0 ,
+\]
+as in the proof of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.  The positive
+terms in this equation are exactly the positive separation edges of \(C\)
+incident to \(r\); after suppressing degree-two paths, these are the first
+edges \(e_h\) of the incident skeleton half-edges.  Absorbing the incidence
+orientation into signs gives the displayed equilibrium.  The convex-hull
+formulation is the same equation after dividing by \(\sum_h c_h\).
+
+If there are exactly three incident half-edges and two of the unoriented
+selected-axis lines were the same, the displayed equation would be a positive
+linear combination of vectors lying on one line together with a nonzero
+positive multiple of a vector off that line.  Resolving into the two
+independent directions would force the off-line coefficient to vanish, a
+contradiction.  Hence the three unoriented lines are pairwise distinct.  Since
+all three coefficients are positive, the normalized equation writes the origin
+as a convex combination using all three vertices of a nondegenerate triangle,
+so the origin lies in its interior.  The theta and figure-eight statements are
+then the rank-two alternatives from
+Corollary~\ref{cor:rank-two-pure-singular-branch-core}, together with the
+constant-coefficient assertion along each expanded skeleton edge from
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}.
+\end{proof}
+
 \begin{corollary}[Pure singular branch skeletons are controlled by cycle rank]
 \label{cor:pure-singular-branch-skeleton-cycle-rank-size}
 In the branch-skeleton alternative of
@@ -4244,6 +4299,9 @@ accounting identity: the cycle rank is one plus half the total branch excess
 Corollary~\ref{cor:rank-two-pure-singular-branch-core} identifies the first
 branched case: rank \(2\) means either a theta core or a figure-eight core,
 with degree-two paths already suppressed.
+Corollary~\ref{cor:pure-singular-branch-vertices-equilibrate} adds the local
+geometry at the remaining branch vertices: each such vertex carries a positive
+planar equilibrium of the incident selected-axis directions.
 Corollary~\ref{cor:pure-singular-branch-skeleton-cycle-rank-size} then makes
 cycle rank the remaining size parameter: a branch skeleton of rank \(\rho\)
 has at most \(2\rho-2\) branch vertices and \(3\rho-3\) skeleton edges.
@@ -9613,6 +9671,10 @@ skeleton.
 Corollary~\ref{cor:rank-two-pure-singular-branch-core} then isolates the first
 branching target: a rank-two pure singular branch core is only a theta core or
 a figure-eight core.
+Corollary~\ref{cor:pure-singular-branch-vertices-equilibrate} then turns that
+target into a local force problem: theta cores require matched triple
+equilibria at the two branch vertices, while figure-eight cores require one
+four-half-edge equilibrium at the shared branch vertex.
 Corollary~\ref{cor:pure-singular-branch-skeleton-cycle-rank-size} records the
 corresponding size control: after suppressing transmitters, a rank-\(\rho\)
 branch core has only \(O(\rho)\) vertices and edges.
