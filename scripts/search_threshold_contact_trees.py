@@ -113,6 +113,18 @@ class PotentialGraphShape:
     axis_choice_labels: tuple[str, ...] = ()
 
 
+@dataclass(frozen=True)
+class PotentialChoiceProfile:
+    status: str
+    choices_checked: int
+    acyclic_choices: int = 0
+    nonpositive_cycle_choices: int = 0
+    positive_cycle_choices: int = 0
+    first_acyclic_labels: tuple[str, ...] = ()
+    first_nonpositive_cycle_labels: tuple[str, ...] = ()
+    first_positive_cycle_labels: tuple[str, ...] = ()
+
+
 def diagnostic_status(prefix: str, status: str) -> str:
     if status.startswith(f"{prefix}-"):
         return status
@@ -863,6 +875,118 @@ def potential_graph_shape(
     return PotentialGraphShape("positive-cycle-obstruction", checked)
 
 
+def potential_choice_profile(
+    packing: Packing,
+    contact_tolerance: float,
+    max_axis_choices: int,
+    axis_tolerance: float = 1e-9,
+    cycle_tolerance: float = 1e-9,
+) -> PotentialChoiceProfile:
+    contact_lists = contact_choice_lists(packing, contact_tolerance)
+    if not contact_lists:
+        return PotentialChoiceProfile("no-near-contacts", 0)
+
+    square_count = len(packing.squares)
+    parent = list(range(square_count))
+
+    def find(index: int) -> int:
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    def union(i: int, j: int) -> None:
+        root_i = find(i)
+        root_j = find(j)
+        if root_i != root_j:
+            parent[root_j] = root_i
+
+    nonlocked_contacts = []
+    for choices in contact_lists:
+        i, j = choices[0].pair
+        if all(abs(choice.direction[1]) <= axis_tolerance for choice in choices):
+            union(i, j)
+        else:
+            active_nonhorizontal = [
+                choice
+                for choice in choices
+                if abs(choice.direction[1]) > axis_tolerance
+            ]
+            nonlocked_contacts.append(active_nonhorizontal)
+
+    left_roots = {find(index) for index in packing.exposed_left}
+    right_roots = {find(index) for index in packing.exposed_right}
+    if left_roots & right_roots:
+        return PotentialChoiceProfile("horizontal-lock-span", 0)
+
+    if not nonlocked_contacts:
+        return PotentialChoiceProfile("no-nonlocked-contacts-squeeze", 0)
+
+    choice_count = math.prod(len(choices) for choices in nonlocked_contacts)
+    if choice_count > max_axis_choices:
+        return PotentialChoiceProfile("too-many-axis-choices", 0)
+
+    horizontal_velocity = [0.0] * square_count
+    for index in range(square_count):
+        root = find(index)
+        if root in left_roots:
+            horizontal_velocity[index] = 1.0
+        elif root in right_roots:
+            horizontal_velocity[index] = -1.0
+
+    acyclic_choices = 0
+    nonpositive_cycle_choices = 0
+    positive_cycle_choices = 0
+    first_acyclic_labels: tuple[str, ...] = ()
+    first_nonpositive_cycle_labels: tuple[str, ...] = ()
+    first_positive_cycle_labels: tuple[str, ...] = ()
+    for choices in itertools.product(*nonlocked_contacts):
+        edges: list[tuple[int, int, float]] = []
+        for choice in choices:
+            i, j = choice.pair
+            nx = float(choice.direction[0])
+            ny = float(choice.direction[1])
+            delta_u = horizontal_velocity[j] - horizontal_velocity[i]
+            weight = -(delta_u * nx) / abs(ny)
+            if ny > 0:
+                edges.append((i, j, weight))
+            else:
+                edges.append((j, i, weight))
+
+        labels = tuple(choice.label for choice in choices)
+        if not directed_cycle_exists(square_count, edges):
+            acyclic_choices += 1
+            if not first_acyclic_labels:
+                first_acyclic_labels = labels
+            continue
+        if find_positive_cycle(square_count, edges, cycle_tolerance) is None:
+            nonpositive_cycle_choices += 1
+            if not first_nonpositive_cycle_labels:
+                first_nonpositive_cycle_labels = labels
+        else:
+            positive_cycle_choices += 1
+            if not first_positive_cycle_labels:
+                first_positive_cycle_labels = labels
+
+    if acyclic_choices:
+        status = "some-acyclic-squeeze"
+    elif nonpositive_cycle_choices:
+        status = "some-nonpositive-cycle-squeeze"
+    else:
+        status = "positive-cycle-obstruction"
+
+    return PotentialChoiceProfile(
+        status,
+        choice_count,
+        acyclic_choices,
+        nonpositive_cycle_choices,
+        positive_cycle_choices,
+        first_acyclic_labels,
+        first_nonpositive_cycle_labels,
+        first_positive_cycle_labels,
+    )
+
+
 def threshold_corner_profile(
     grid_status: str,
     contact_brace: ContactBrace,
@@ -1523,6 +1647,7 @@ def main() -> None:
     summary: Counter[str] = Counter()
     potential_summary: Counter[str] = Counter()
     potential_graph_summary: Counter[str] = Counter()
+    potential_choice_summary: Counter[str] = Counter()
     vertical_summary: Counter[str] = Counter()
     affine_summary: Counter[str] = Counter()
     lock_topology_summary: Counter[str] = Counter()
@@ -1535,6 +1660,9 @@ def main() -> None:
     potential_examples: dict[str, tuple[int, Candidate, PotentialCycleResult]] = {}
     potential_graph_examples: dict[
         str, tuple[int, Candidate, PotentialGraphShape]
+    ] = {}
+    potential_choice_examples: dict[
+        str, tuple[int, Candidate, PotentialChoiceProfile]
     ] = {}
     vertical_examples: dict[str, tuple[int, Candidate]] = {}
     affine_examples: dict[str, tuple[int, Candidate]] = {}
@@ -1715,6 +1843,16 @@ def main() -> None:
                     potential_shape.status,
                     (square_count, candidate, potential_shape),
                 )
+                potential_profile = potential_choice_profile(
+                    candidate.packing,
+                    args.contact_tolerance,
+                    args.max_axis_choices,
+                )
+                potential_choice_summary[potential_profile.status] += 1
+                potential_choice_examples.setdefault(
+                    potential_profile.status,
+                    (square_count, candidate, potential_profile),
+                )
                 vertical = vertical_stretch_result(
                     candidate.packing,
                     args.contact_tolerance,
@@ -1800,6 +1938,8 @@ def main() -> None:
         print(f"  {diagnostic_status('potential-cycle', status)}: {count}")
     for status, count in sorted(potential_graph_summary.items()):
         print(f"  potential-graph-{status}: {count}")
+    for status, count in sorted(potential_choice_summary.items()):
+        print(f"  potential-choice-{status}: {count}")
     for status, count in sorted(vertical_summary.items()):
         print(f"  {diagnostic_status('vertical-stretch', status)}: {count}")
     for status, count in sorted(affine_summary.items()):
@@ -1871,6 +2011,37 @@ def main() -> None:
         if potential_shape.axis_choice_labels:
             labels = ", ".join(potential_shape.axis_choice_labels)
             print(f"    potential graph axis choices: {labels}")
+    for status, (
+        square_count,
+        candidate,
+        potential_profile,
+    ) in sorted(potential_choice_examples.items()):
+        print(
+            f"  example potential-choice-{status}: "
+            f"k={square_count} "
+            f"width={candidate.packing.width:.6g} "
+            f"height={candidate.packing.height:.6g} "
+            f"left={candidate.packing.exposed_left} "
+            f"right={candidate.packing.exposed_right} "
+            f"contacts={candidate.contacts} "
+            f"axis_choices={candidate.axis_choices} "
+            f"choices_checked={potential_profile.choices_checked} "
+            f"acyclic={potential_profile.acyclic_choices} "
+            "nonpositive_cycles="
+            f"{potential_profile.nonpositive_cycle_choices} "
+            f"positive_cycles={potential_profile.positive_cycle_choices}"
+        )
+        if potential_profile.first_acyclic_labels:
+            labels = ", ".join(potential_profile.first_acyclic_labels)
+            print(f"    first acyclic axis choices: {labels}")
+        if potential_profile.first_nonpositive_cycle_labels:
+            labels = ", ".join(
+                potential_profile.first_nonpositive_cycle_labels
+            )
+            print(f"    first nonpositive-cycle axis choices: {labels}")
+        if potential_profile.first_positive_cycle_labels:
+            labels = ", ".join(potential_profile.first_positive_cycle_labels)
+            print(f"    first positive-cycle axis choices: {labels}")
     for status, (square_count, candidate) in sorted(vertical_examples.items()):
         print(
             f"  example {diagnostic_status('vertical-stretch', status)}: "

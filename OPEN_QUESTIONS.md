@@ -352,34 +352,34 @@ larger unicyclic no-lock bases.  With its default triangular base,
 starts from a genuine three-square contact cycle with no horizontal locks.  It
 found 20 jump-wall-shaped candidates, all `lock-topology-no-locks`,
 `rotating-all-active-squeezable`, `potential-cycle-squeezable`, and
-`potential-graph-acyclic-squeeze`; the threshold profile split them into 9
-grid-capacity no-jump cases and 11 vertical-stretch squeezable cases.  The
+`potential-choice-some-acyclic-squeeze`; the threshold profile split them into
+9 grid-capacity no-jump cases and 11 vertical-stretch squeezable cases.  The
 larger attachment run
 `--nonlocked-cycle-probes --trials 500 --k-min 5 --k-max 10 --seed 20260703 --candidate-limit 200 --max-axis-choices 200000 --max-obstructions 0`
 found 200 candidates, again all no-lock, rotating-squeezable, and
-potential-cycle squeezable, and all `potential-graph-acyclic-squeeze`; the
+potential-cycle squeezable, and all `potential-choice-some-acyclic-squeeze`; the
 profile was 192 grid-capacity no-jump, 4 not-two-direction-braced, and 4
 vertical-stretch squeezable.
 The minimal four-cycle run
 `--nonlocked-cycle-probes --nonlocked-cycle-size 4 --trials 100 --k-min 4 --k-max 4 --seed 2157 --candidate-limit 20 --max-axis-choices 100000 --max-obstructions 0`
 found 8 candidates, all no-lock, rotating-squeezable,
-potential-cycle-squeezable, `potential-graph-acyclic-squeeze`, and
+potential-cycle-squeezable, `potential-choice-some-acyclic-squeeze`, and
 grid-capacity no-jump.  The four-cycle attachment run
 `--nonlocked-cycle-probes --nonlocked-cycle-size 4 --trials 800 --k-min 5 --k-max 10 --seed 20260704 --candidate-limit 200 --max-axis-choices 200000 --max-obstructions 0`
 found 200 candidates, again all no-lock, rotating-squeezable, and
-potential-cycle-squeezable, and all `potential-graph-acyclic-squeeze`; the
+potential-cycle-squeezable, and all `potential-choice-some-acyclic-squeeze`; the
 threshold profile was 198 grid-capacity no-jump and 2 potential-cycle
 squeezable.  A remaining positive-cycle obstruction, if it exists, is
 therefore more structured than a bare triangular or four-cycle nonlocked
-component with generic one-contact attachments: these samples do not even
-create directed potential cycles.
+component with generic one-contact attachments: these samples did not force
+directed potential cycles for every fixed nonhorizontal axis choice.
 The broader classified run
 `--double-contact-probability 1.0 --double-contact-attempts 300 --trials 5000 --k-min 6 --k-max 14 --seed 20260710 --candidate-limit 500 --max-axis-choices 500000 --max-obstructions 0`
-likewise found 500 candidates, all `potential-graph-acyclic-squeeze`; only 4
-passed grid capacity, and all 4 were vertical-stretch squeezable.  The
+likewise found 500 candidates, all `potential-choice-some-acyclic-squeeze`;
+only 4 passed grid capacity, and all 4 were vertical-stretch squeezable.  The
 five-cycle unicyclic run
 `--nonlocked-cycle-probes --nonlocked-cycle-size 5 --trials 500 --k-min 6 --k-max 12 --seed 20260711 --candidate-limit 200 --max-axis-choices 200000 --max-obstructions 0`
-found 64 candidates, again all `potential-graph-acyclic-squeeze` and all
+found 64 candidates, again all `potential-choice-some-acyclic-squeeze` and all
 grid-capacity no-jump.
 The same script now has a targeted `--horizontal-lock-probes` mode for exact
 horizontal-lock spans.  Broader runs should usually use the

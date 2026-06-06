@@ -4097,11 +4097,11 @@ triangular cycle, the minimal run
 \]
 found \(20\) jump-wall-shaped candidates.  All \(20\) had
 \texttt{lock-topology-no-locks}, were all-active rotating-squeezable, and
-were \texttt{potential-cycle-squeezable}.  In fact, the refined potential
-graph diagnostic found an acyclic directed potential graph in all \(20\)
-cases.  The threshold-corner profile split them into \(9\) grid-capacity
-no-jump cases and \(11\) cases removed by the vertical-stretch squeeze.  A
-larger attachment run
+were \texttt{potential-cycle-squeezable}.  In fact, the all-choice potential
+profile found an acyclic fixed nonhorizontal axis choice in all \(20\) cases.
+The threshold-corner profile split them into \(9\) grid-capacity no-jump cases
+and \(11\) cases removed by the vertical-stretch squeeze.  A larger attachment
+run
 \[
 \begin{gathered}
 \texttt{--nonlocked-cycle-probes --trials 500 --k-min 5 --k-max 10}\\
@@ -4110,13 +4110,14 @@ larger attachment run
 \end{gathered}
 \]
 again found only no-lock support views: all \(200\) candidates were
-all-active rotating-squeezable and potential-cycle squeezable, again with
-acyclic directed potential graphs.  Its profile was \(192\) grid-capacity
-no-jump cases, \(4\) horizontally braced but not two-direction-braced cases,
-and \(4\) vertical-stretch squeezable cases.  Thus a bare triangular
-nonlocked contact cycle, even with generic attachments in this model, has not
-yet produced even a directed potential cycle, let alone the persistent
-positive-cycle obstruction required for a jump without a horizontal-lock span.
+all-active rotating-squeezable and potential-cycle squeezable, and all \(200\)
+had at least one acyclic fixed axis choice.  Its profile was \(192\)
+grid-capacity no-jump cases, \(4\) horizontally braced but not
+two-direction-braced cases, and \(4\) vertical-stretch squeezable cases.  Thus
+a bare triangular nonlocked contact cycle, even with generic attachments in
+this model, has not yet forced every fixed axis choice to contain a directed
+potential cycle, let alone the persistent positive-cycle obstruction required
+for a jump without a horizontal-lock span.
 
 The next unicyclic base size behaves the same way in this diagnostic.  The
 minimal four-cycle run
@@ -4129,8 +4130,8 @@ minimal four-cycle run
 \end{gathered}
 \]
 found \(8\) jump-wall-shaped candidates, all with no locks, all-active
-rotating squeezes, potential-cycle squeezes, and acyclic directed potential
-graphs; all \(8\) were already \texttt{grid-capacity-no-jump}.  With
+rotating squeezes, potential-cycle squeezes, and an acyclic fixed axis choice;
+all \(8\) were already \texttt{grid-capacity-no-jump}.  With
 one-contact attachments,
 \[
 \begin{gathered}
@@ -4141,12 +4142,12 @@ one-contact attachments,
 \end{gathered}
 \]
 again all \(200\) candidates had no locks and were all-active
-rotating-squeezable and potential-cycle squeezable; all \(200\) also had
-acyclic directed potential graphs.  The threshold-corner profile split them
-into \(198\) grid-capacity no-jump cases and \(2\) further cases removed by
-the potential-cycle squeeze.
+rotating-squeezable and potential-cycle squeezable; all \(200\) also had an
+acyclic fixed axis choice.  The threshold-corner profile split them into
+\(198\) grid-capacity no-jump cases and \(2\) further cases removed by the
+potential-cycle squeeze.
 
-The same directed-acyclic pattern persisted in broader checks.  With
+The same fixed-choice acyclicity persisted in broader checks.  With
 \[
 \begin{gathered}
 \texttt{--double-contact-probability 1.0 --double-contact-attempts 300}\\
@@ -4155,8 +4156,8 @@ The same directed-acyclic pattern persisted in broader checks.  With
 \texttt{--max-obstructions 0}
 \end{gathered}
 \]
-the script collected \(500\) random double-contact candidates, all with
-acyclic directed potential graphs.  It also checked a five-cycle unicyclic
+the script collected \(500\) random double-contact candidates, all with at
+least one acyclic fixed axis choice.  It also checked a five-cycle unicyclic
 base run
 \[
 \begin{gathered}
@@ -4166,11 +4167,11 @@ base run
 \texttt{--max-obstructions 0}
 \end{gathered}
 \]
-which found \(64\) jump-wall-shaped candidates, again all with acyclic
-directed potential graphs.  These are still diagnostic samples, not a proof,
-but they sharpen the target: a genuine no-lock jump mechanism must force a
-directed potential cycle before the sign of that cycle can even become a
-positive-weight obstruction.
+which found \(64\) jump-wall-shaped candidates, again all with an acyclic
+fixed axis choice.  These are still diagnostic samples, not a proof, but they
+sharpen the target: a genuine no-lock jump mechanism must force every fixed
+axis choice to contain a directed potential cycle before the sign of such a
+cycle can become a positive-weight obstruction.
 
 The same script also has a targeted \texttt{--horizontal-lock-probes} mode for
 the complementary low-codimension case.  It starts with an exact horizontal
