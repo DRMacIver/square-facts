@@ -6,6 +6,7 @@ from types import SimpleNamespace
 sys.path.append(str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from run_strip_cert_shards import (
+    apply_resume_from_coverage,
     certified_interval_from_summary,
     coverage_from_existing_shards,
     merge_intervals,
@@ -78,3 +79,37 @@ def test_coverage_from_existing_shards_merges_matching_prefixes(tmp_path: Path) 
         {"start_case": 200, "last_case": 200, "cases": 1},
     ]
     assert coverage["first_uncovered_case"] == 134
+
+
+def test_apply_resume_from_coverage_sets_first_uncovered_case(tmp_path: Path) -> None:
+    write_shard(tmp_path / "cases_000001_000128.json", start_case=1, cases=128)
+    write_shard(tmp_path / "cases_000129_000256.json", start_case=129, cases=10)
+    args = SimpleNamespace(
+        count=5,
+        width=0.43,
+        height=3.93,
+        out_dir=tmp_path,
+        start_case=1,
+        last_case=8192,
+        resume_from_coverage=True,
+    )
+
+    assert apply_resume_from_coverage(args)
+    assert args.start_case == 139
+
+
+def test_apply_resume_from_coverage_reports_no_work_past_last_case(
+    tmp_path: Path,
+) -> None:
+    write_shard(tmp_path / "cases_000001_000128.json", start_case=1, cases=128)
+    args = SimpleNamespace(
+        count=5,
+        width=0.43,
+        height=3.93,
+        out_dir=tmp_path,
+        start_case=1,
+        last_case=100,
+        resume_from_coverage=True,
+    )
+
+    assert not apply_resume_from_coverage(args)

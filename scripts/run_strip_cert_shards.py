@@ -322,6 +322,38 @@ def summarize_shards(
     }
 
 
+def apply_resume_from_coverage(args: argparse.Namespace) -> bool:
+    """Move ``start_case`` to the first uncovered case, if any remains."""
+
+    if not args.resume_from_coverage:
+        return True
+    coverage = coverage_from_existing_shards(args)
+    first_uncovered = coverage["first_uncovered_case"]
+    if first_uncovered is None:
+        return False
+    args.start_case = int(first_uncovered)
+    return args.start_case <= args.last_case
+
+
+def write_summary(
+    args: argparse.Namespace,
+    shard_summaries: list[dict[str, Any]],
+    unknown_shards: list[dict[str, Any]],
+) -> None:
+    summary = summarize_shards(args, shard_summaries, unknown_shards)
+    summary_path = args.out_dir / "summary.json"
+    summary_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+    print(
+        "summary: "
+        f"certified_cases={summary['certified_cases']}/{summary['total_cases']} "
+        f"coverage_cases={summary['coverage']['certified_cases']}/{summary['total_cases']} "
+        f"first_uncovered={summary['coverage']['first_uncovered_case']} "
+        f"shards={summary['shards']} max_case_nodes={summary['max_case_nodes']} "
+        f"max_depth={summary['max_depth_seen']} out={summary_path}",
+        flush=True,
+    )
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Run certify-four-strip in resumable JSON shards."
@@ -367,6 +399,14 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Continue after a shard returns a non-certified status.",
     )
+    parser.add_argument(
+        "--resume-from-coverage",
+        action="store_true",
+        help=(
+            "Start at the first uncovered global case from existing matching "
+            "shard JSONs in --out-dir, ignoring --start-case."
+        ),
+    )
     return parser.parse_args()
 
 
@@ -377,13 +417,11 @@ def main() -> None:
     total_cases = total_case_count(args.count)
     if args.shard_size <= 0:
         raise SystemExit("--shard-size must be positive")
-    if args.start_case < 1 or args.start_case > total_cases:
-        raise SystemExit(f"--start-case must lie in [1, {total_cases}]")
 
     if args.last_case is None:
         args.last_case = total_cases
-    if args.last_case < args.start_case or args.last_case > total_cases:
-        raise SystemExit(f"--last-case must lie in [{args.start_case}, {total_cases}]")
+    if args.last_case < 1 or args.last_case > total_cases:
+        raise SystemExit(f"--last-case must lie in [1, {total_cases}]")
     if not args.binary.exists():
         raise SystemExit(f"binary not found: {args.binary}")
 
@@ -394,6 +432,14 @@ def main() -> None:
             / f"count{args.count}_w{safe_decimal(args.width)}_h{safe_decimal(args.height)}"
         )
     args.out_dir.mkdir(parents=True, exist_ok=True)
+
+    if not apply_resume_from_coverage(args):
+        write_summary(args, [], [])
+        return
+    if args.start_case < 1 or args.start_case > total_cases:
+        raise SystemExit(f"--start-case must lie in [1, {total_cases}]")
+    if args.last_case < args.start_case:
+        raise SystemExit(f"--last-case must lie in [{args.start_case}, {total_cases}]")
 
     shard_summaries: list[dict[str, Any]] = []
     unknown_shards: list[dict[str, Any]] = []
@@ -424,18 +470,7 @@ def main() -> None:
                 break
         start_case += case_limit
 
-    summary = summarize_shards(args, shard_summaries, unknown_shards)
-    summary_path = args.out_dir / "summary.json"
-    summary_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
-    print(
-        "summary: "
-        f"certified_cases={summary['certified_cases']}/{summary['total_cases']} "
-        f"coverage_cases={summary['coverage']['certified_cases']}/{summary['total_cases']} "
-        f"first_uncovered={summary['coverage']['first_uncovered_case']} "
-        f"shards={summary['shards']} max_case_nodes={summary['max_case_nodes']} "
-        f"max_depth={summary['max_depth_seen']} out={summary_path}",
-        flush=True,
-    )
+    write_summary(args, shard_summaries, unknown_shards)
 
 
 if __name__ == "__main__":

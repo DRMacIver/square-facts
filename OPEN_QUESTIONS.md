@@ -266,19 +266,19 @@ certified successfully:
 4,823 nodes in one case, and depth 19; `--start-case 1025 --case-limit 128`
 certified with 1,019,696 total nodes, maximum 69,571 nodes in one case, and
 depth 27.  A larger resumed campaign with the helper below has now cached
-contiguous certified coverage through global case `2767` for this same
-`(w,h) = (0.43,3.93)` target.  The hard cases `2629`, `2631`, `2637`, `2639`,
-`2757`, `2759`, `2765`, and `2767` certified in isolated high-budget retries
-using respectively 2,399,683, 1,263,325, 3,868,639, 2,448,573, 4,404,045,
-2,293,563, 7,187,599, and 4,345,601 nodes; all have vertex pattern `01010`.
-The current first uncovered case is `2768`.  This is not yet a proof or atlas
-source, but it
-suggests that a sharded count-five strip-certificate campaign, with special
+contiguous certified coverage through global case `2816` for this same
+`(w,h) = (0.43,3.93)` target.  The hardest certified cases so far all have
+vertex pattern `01010`; the largest single-case node counts in the prefix are
+7,187,599 at case `2765`, 4,963,105 at `2797`, 4,404,045 at `2757`,
+4,345,601 at `2767`, 3,868,639 at `2637`, 3,037,957 at `2799`, and
+2,963,823 at `2789`.  The current first uncovered case is `2817`.  This is
+not yet a proof or atlas source, but it suggests that a sharded count-five
+strip-certificate campaign, with special
 handling for a small number of hard branch/vertex cases, could turn the
 broad/thin survivor band into rigorous upper-bound evidence.  The helper
 `scripts/run_strip_cert_shards.py` wraps this binary in resumable JSON shards;
 for example,
-`python3 scripts/run_strip_cert_shards.py --count 5 --width 0.43 --height 3.93 --shard-size 128 --max-nodes-per-case 50000 --max-depth 80`
+`python3 scripts/run_strip_cert_shards.py --count 5 --width 0.43 --height 3.93 --resume-from-coverage --shard-size 1 --max-shards 32 --max-nodes-per-case 5000000 --max-depth 90 --continue-on-unknown`
 writes shard files and a summary under `build/strip_cert_shards/`.  When a
 shard stops at a non-certified case, the summary records the hard global case,
 the certified prefix before that case, the vertex and branch filters, retry
