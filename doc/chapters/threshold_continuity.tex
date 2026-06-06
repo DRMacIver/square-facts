@@ -3233,6 +3233,43 @@ the signs adjacent to the exposed endpoints are positive, because \(x_0\) is
 the unique leftmost center and \(x_m\) is the unique rightmost center.
 \end{proof}
 
+\begin{corollary}[Path-shaped support-linear obstructions]
+\label{cor:path-shaped-support-linear-obstructions}
+In the setting of
+Proposition~\ref{prop:exact-support-linear-path-criterion}, suppose the
+normalized support-linear system for the path is infeasible.  Then
+\[
+  c_q>0\Longrightarrow h_q=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q\in\left\{\frac12,\frac1{\sqrt2}\right\}.
+\]
+If the same path is not removed by the geometric coefficient test of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, then
+the stronger conclusion holds:
+\[
+  c_q>0\Longrightarrow h_q=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q=\frac1{\sqrt2}.
+\]
+\end{corollary}
+
+\begin{proof}
+The first assertion is the contrapositive of
+Proposition~\ref{prop:exact-support-linear-path-criterion}.  If
+\(c_q>0\), support-linear infeasibility rules out \(h_q>1/2\), so
+\(h_q=1/2\).  If \(c_q<0\), support-linear infeasibility rules out
+\[
+  \frac12<h_q<\frac1{\sqrt2},
+\]
+leaving only the two endpoints of the possible support-radius interval.
+
+For the second assertion, use
+Corollary~\ref{cor:surviving-signed-lock-paths-extreme}, which is the
+contrapositive of the geometric coefficient test.  It removes the
+\(c_q<0,\ h_q=1/2\) endpoint by allowing an axis-parallel square to rotate
+away from the horizontal-support minimum.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
