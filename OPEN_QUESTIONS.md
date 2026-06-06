@@ -188,11 +188,15 @@ support-radius perturbation with nonzero endpoint coefficient can reduce the
 endpoint span.  Thus a remaining
 horizontal-lock obstruction must first fail the support-linear graph squeeze
 on its locked component.  Such a failure now has a finite support-linear
-Farkas certificate; in the path case this means backtracking coefficient
-cancellation, coefficient-extreme support radii, or branch/cycle attachments
-that block the isolated-chain motions.  Positive-coefficient path vertices
-must be horizontally axis-parallel, and negative-coefficient vertices must
-have maximal horizontal support.
+Farkas certificate.  In the path case the support-linear LP is now exactly
+classified: positive coefficients can fail only at horizontally axis-parallel
+squares, while negative coefficients can fail only at horizontal-axis or
+maximal-support squares.  If the same path also survives the more flexible
+geometric coefficient squeeze, the negative-coefficient horizontal-axis
+endpoint is removed, so negative coefficients must have maximal horizontal
+support.  Any remaining path or tree obstruction therefore has to be either an
+attachment/cycle compatibility obstruction or a higher-order false obstruction
+that is invisible to the support-linear LP.
 
 The current proof strategy should therefore not be to enumerate contact graphs
 one at a time.  The forest/simple-path subcase already shows why this would

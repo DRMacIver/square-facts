@@ -4902,19 +4902,22 @@ and~\ref{prop:projection-touching-chain-squeezes}.  The smallest mixed locked
 path is squeezable; the smallest alternating mixed locked cycle cannot occur;
 and every isolated alternating horizontal-lock chain with a tilted square, or
 more generally every isolated monotone projection-touching chain, is already a
-finite-order false obstruction.  The signed path coefficient test,
-Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, is the
-path case of the more general support-linear graph criterion,
-Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}.  Thus a
-remaining isolated locked-component obstruction has to make that graph system
-infeasible.  By
+finite-order false obstruction.  The exact support-linear path criterion,
+Proposition~\ref{prop:exact-support-linear-path-criterion}, is the path case
+of the more general support-linear graph criterion,
+Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}.  It
+shows exactly when a signed locked path is removed by the support-linear LP.
+Thus a remaining isolated locked-component obstruction has to make that graph
+system infeasible.  By
 Proposition~\ref{prop:support-linear-lock-stress-certificate}, such a failure
-has a finite support-linear stress certificate; in the path case this appears
-as coefficient cancellation, coefficient-extreme support radii, or attachments
-that block the isolated-chain motions.  Corollary~\ref{cor:surviving-signed-lock-paths-extreme}
-makes the path endpoint statement explicit: positive-coefficient vertices must
-be axis-parallel in the horizontal direction, and negative-coefficient
-vertices must have maximal horizontal support radius.
+has a finite support-linear stress certificate; in the path case,
+Corollary~\ref{cor:path-shaped-support-linear-obstructions} says that
+positive coefficients must occur only at horizontal-axis squares, while
+negative coefficients can occur only at horizontal-axis or maximal-support
+squares.  If the path also survives the more flexible geometric coefficient
+test, Corollary~\ref{cor:surviving-signed-lock-paths-extreme} removes the
+horizontal-axis option for negative coefficients, leaving only maximal
+horizontal support.
 
 The saved witness candidates in \texttt{witnesses/candidates} also give no
 current obstruction to the local criteria: running
