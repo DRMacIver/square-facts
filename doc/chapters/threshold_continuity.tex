@@ -2606,6 +2606,15 @@ and, if \(c>1/2\), then
 \[
   a\leq\frac2{\sqrt{1-\frac1{4c^2}}}.
 \]
+The second alternative satisfies \(a<b<c\), and the third satisfies
+\(b<c<a\).  In the first alternative, either
+\[
+  a\leq b<c\quad\text{and}\quad a<\sqrt2,
+\]
+or
+\[
+  b<c\leq a\quad\text{and}\quad c\leq\sqrt2 .
+\]
 \end{corollary}
 
 \begin{proof}
@@ -2683,6 +2692,25 @@ inequality with \(I=1\) and \(J=4\) gives
 \]
 When \(a>1/2\), solving this for \(c\) gives the displayed extra bound.  The
 third alternative is the same argument with the two coordinates interchanged.
+
+It remains to locate the shelf relative to the diagonal.  In the second
+alternative the displayed center-distance lower bound gives
+\[
+  b\geq4\sqrt{1-a^2}>2\sqrt2>a,
+\]
+so \(a<b<c\).  In the third alternative,
+\[
+  a\geq2\sqrt2>1/\sqrt2\geq c,
+\]
+so \(b<c<a\).  In the first alternative,
+Corollary~\ref{cor:jump-shelf-one-side-of-diagonal} says that either
+\(a\leq b\) or \(c\leq a\).  If \(a\leq b\), then \(a<c\), and the ellipse
+inequality
+\[
+  \frac1{a^2}+\frac1{c^2}\geq1
+\]
+forces \(a<\sqrt2\).  If \(c\leq a\), the same inequality forces
+\(c\leq\sqrt2\).
 \end{proof}
 
 \begin{corollary}[Construction envelopes for jump shelves]
