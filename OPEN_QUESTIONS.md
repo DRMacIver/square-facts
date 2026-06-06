@@ -216,7 +216,9 @@ potential cycle for every nonhorizontal-axis choice, or coexistence of a
 horizontal-lock span with a left-to-right mixed contact component.  On each
 analytic jump-wall branch, after finite refinement, these same alternatives can
 be made with fixed labelled components, fixed admissible axis choices, and
-fixed positive potential cycles.
+fixed positive potential cycles.  In the pure locked branch, the Farkas
+multipliers themselves can be selected semialgebraically and analytically with
+fixed support after further finite refinement.
 
 There is one useful promotion from isolated chains to whole packings: if an
 isolated signed locked path supplies a left-exposed and a right-exposed square,

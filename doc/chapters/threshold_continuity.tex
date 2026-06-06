@@ -4124,6 +4124,55 @@ constant contact and horizontal-lock data allow one fixed non-horizontally
 locked contact in such a component to be chosen throughout \(I\).
 \end{proof}
 
+\begin{corollary}[Pure-lock branch stresses can be fixed analytically]
+\label{cor:pure-lock-branch-analytic-stress}
+In the situation of
+Corollary~\ref{cor:analytic-jump-wall-branch-local-trichotomy}, suppose an
+open interval \(I\) is in the first obstruction type: one fixed labelled
+contact component meets both exposed sides, consists entirely of horizontally
+locked contacts, and has infeasible normalized support-linear system for every
+\(t\in I\).  After a further finite refinement of \(I\), there is on each
+remaining open interval a real-analytic semialgebraic choice of Farkas
+multipliers for this normalized system.  The set of inequalities and doubled
+equalities receiving positive multipliers can also be kept fixed on that
+interval.
+\end{corollary}
+
+\begin{proof}
+Write the normalized support-linear system for the fixed labelled component as
+\[
+  A(t)z\leq d(t),
+\]
+after replacing each equality by the two opposite inequalities.  The entries
+of \(A(t)\) and \(d(t)\) are semialgebraic analytic functions on \(I\).  By
+Proposition~\ref{prop:support-linear-lock-stress-certificate}, for every
+\(t\in I\) there is a Farkas multiplier vector \(\lambda\geq0\) with
+\[
+  \lambda^TA(t)=0,
+  \qquad
+  \lambda^Td(t)<0.
+\]
+Normalize it by \(\sum_r\lambda_r=1\).  Thus the set of pairs
+\[
+  (t,\lambda)
+\]
+satisfying
+\[
+  \lambda_r\geq0,\qquad
+  \sum_r\lambda_r=1,\qquad
+  \lambda^TA(t)=0,\qquad
+  \lambda^Td(t)<0
+\]
+is semialgebraic and projects onto all of \(I\).
+
+The semialgebraic selection theorem, followed by analytic cell refinement,
+gives a real-analytic semialgebraic choice \(\lambda(t)\) after partitioning
+\(I\) into finitely many points and open intervals.  Finally refine by the
+zero sets of the finitely many component functions \(\lambda_r(t)\).  On each
+remaining open interval each multiplier is either identically zero or
+strictly positive, so the support of the stress certificate is fixed.
+\end{proof}
+
 \begin{proposition}[Fixed-orientation affine squeezing]
 \label{prop:fixed-orientation-affine-squeezing}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -5338,7 +5387,9 @@ there is no horizontal-lock span, or coexistence of a horizontal-lock span with
 a left-to-right mixed contact component.  The branch version,
 Corollary~\ref{cor:analytic-jump-wall-branch-local-trichotomy}, makes these
 alternatives fixed after finite semialgebraic refinement of an analytic
-jump-wall branch.  Finally,
+jump-wall branch.  In the pure locked branch,
+Corollary~\ref{cor:pure-lock-branch-analytic-stress} further selects the
+support-linear stress analytically with fixed support.  Finally,
 Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes} promotes the
 coefficient squeeze from the isolated chain to the whole packing when the path
 supplies a left-exposed and a right-exposed square, has no closed contact with
