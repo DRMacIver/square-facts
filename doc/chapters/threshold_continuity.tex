@@ -4533,6 +4533,10 @@ Corollary~\ref{cor:inactive-single-source-tree-stress-residual-alternatives}
 spells out what non-isolation can mean in this setting: a repeated exposed
 side on the path, an attachment touching the path, or a separate off-path
 left-to-right contact component.
+Corollary~\ref{cor:single-source-tree-repeated-side-balanced-excursion} then
+turns the repeated-side alternative into a balanced side-return excursion:
+the path must leave an exposed side and come back with equal total forward and
+backtracking projection length.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.  More generally,
@@ -8072,6 +8076,78 @@ the coefficient-extreme support-radius alternatives and the interior
 backtracking edge, which is the fourth alternative.
 \end{proof}
 
+\begin{corollary}[Repeated exposed vertices contain balanced side excursions]
+\label{cor:single-source-tree-repeated-side-balanced-excursion}
+In the situation of
+Corollary~\ref{cor:inactive-single-source-tree-stress-residual-alternatives},
+suppose the repeated exposed-side alternative occurs.  Then the expanded path
+contains a subpath
+\[
+  i_p,i_{p+1},\ldots,i_q
+  \qquad(p<q)
+\]
+whose endpoints lie on the same exposed side and whose internal vertices, if
+any, lie strictly between the two exposed sides.  More precisely, either
+\[
+  x_{i_p}=x_{i_q}=x_{i_0}
+  \quad\text{and}\quad
+  x_{i_r}>x_{i_0}\quad(p<r<q),
+\]
+or
+\[
+  x_{i_p}=x_{i_q}=x_{i_m}
+  \quad\text{and}\quad
+  x_{i_r}<x_{i_m}\quad(p<r<q).
+\]
+Writing
+\[
+  x_{i_{r+1}}-x_{i_r}
+  =
+  \epsilon_r\ell_r,
+  \qquad
+  \ell_r=h_{i_r}^x+h_{i_{r+1}}^x>0,
+  \qquad
+  \epsilon_r\in\{-1,1\},
+\]
+on this subpath, the positive and negative projection lengths balance:
+\[
+  \sum_{\substack{p\leq r<q\\ \epsilon_r=1}}\ell_r
+  =
+  \sum_{\substack{p\leq r<q\\ \epsilon_r=-1}}\ell_r .
+\]
+Thus a repeated exposed vertex is a genuine side-return excursion: it leaves
+an exposed side, returns to the same side, and must contain both forward and
+backtracking horizontal steps.
+\end{corollary}
+
+\begin{proof}
+Assume first that \(x_{i_q}=x_{i_0}\) for some \(q>0\).  Choose two
+consecutive visits \(p<q\) to the left-exposed coordinate along the path, so
+\[
+  x_{i_p}=x_{i_q}=x_{i_0}
+\]
+and no intermediate vertex has this \(x\)-coordinate.  Since \(i_0\) is
+left-exposed, every center has \(x\)-coordinate at least \(x_{i_0}\).  Hence
+the intermediate vertices have \(x_{i_r}>x_{i_0}\).
+
+The right-exposed case is identical: choose consecutive visits to the
+right-exposed coordinate, and use that every center has \(x\)-coordinate at
+most \(x_{i_m}\).
+
+The projection-touching equations give
+\[
+  x_{i_q}-x_{i_p}
+  =
+  \sum_{r=p}^{q-1}\epsilon_r\ell_r .
+\]
+The endpoints have the same \(x\)-coordinate, so the sum is \(0\), which is
+exactly the displayed equality between the positive and negative parts.  The
+first and last vertices of the subpath are distinct path vertices, and
+adjacent vertices cannot have equal \(x\)-coordinate by
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities}.  Hence the
+subpath has at least one positive and at least one negative step.
+\end{proof}
+
 \begin{corollary}[Backtracking runs force diagonal vertices]
 \label{cor:isolated-acyclic-stress-backtracking-runs-extreme}
 In the situation of
@@ -10000,6 +10076,9 @@ tree path must be coefficient-extreme and backtracking.
 Corollary~\ref{cor:inactive-single-source-tree-stress-residual-alternatives}
 then identifies the remaining nonisolated obstructions as repeated exposed
 vertices, path attachments, or a separate off-path spanning contact component.
+The repeated exposed-vertex case itself contains a balanced side-return
+excursion by
+Corollary~\ref{cor:single-source-tree-repeated-side-balanced-excursion}.
 
 \item
 \textbf{Look for a global unjamming deformation.}
