@@ -92,10 +92,12 @@ distinct upward selected axes.  A promising target is therefore an
 angular-stationarity contradiction at these normal-turning vertices.  The
 current local alternative is explicit: either the two incident cycle margins
 balance angularly by themselves, or off-cycle stressed margins/support-sign
-terms compensate.  The isolated two-edge case is now sign-restricted: the two
-incident angular derivatives must both vanish or have opposite signs.  Thus
-same-sign normal turning is forced into the compensation branch, which is the
-natural place to look for a horizontal span feed.
+terms compensate.  The angular derivatives are now identified with tangential
+support offsets on a fixed support-sign branch, so the isolated two-edge case
+is sign-restricted in geometric terms: the two torque arms must both vanish or
+have opposite signs.  Thus same-sign normal turning is forced into the
+compensation branch, which is the natural place to look for a horizontal span
+feed.
 
 ### 5. Dual Height-Slack Certificate
 

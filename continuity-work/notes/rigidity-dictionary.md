@@ -133,6 +133,19 @@ Implication: standard bar-joint rigidity statements will not apply directly.
 The correct analogue is a body framework or tensegrity framework with
 configuration-dependent constraint covectors.
 
+The local angular covectors now have an explicit geometric interpretation.
+`lem:side-axis-margin-angular-derivative` says that, on a fixed support-sign
+branch, rotating one endpoint of a side-axis margin differentiates the margin
+by a tangential support offset.  If the selected normal is fixed, the
+derivative is `rho_r(n) . Jn`; if the selected normal is transported with the
+rotating square, the derivative is `(P_s-P_r-rho_s(n)) . Jn`, with the
+obvious endpoint convention.
+
+Rigidity reading: the angular stationarity equation is a torque-balance
+equation.  The tilted-cycle normal-turning obstruction is therefore not just
+an abstract sign condition; isolated balance requires the two incident torque
+arms at a turning square to vanish or point with opposite signs.
+
 ### Contacts are one-sided
 
 Interior-disjointness is expressed by inequalities, not equalities.  Active

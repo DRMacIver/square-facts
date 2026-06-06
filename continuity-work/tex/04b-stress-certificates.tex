@@ -534,6 +534,92 @@ between the incoming edge \(r_{q-1}\to r_q\) and the outgoing edge
 \(r_q\to r_{q+1}\).
 \end{proof}
 
+\begin{lemma}[Angular derivative of a side-axis margin]
+\label{lem:side-axis-margin-angular-derivative}
+Let
+\[
+  g=(P_j-P_i)\cdot n-h_i(n)-h_j(n)
+\]
+be an active side-axis margin in a smooth active chart, on a fixed support-sign
+branch.  Let \(J(x,y)=(-y,x)\).  For \(r=i,j\), write \(u_r,v_r\) for the side
+axes of \(Q_r\), and let
+\[
+  \rho_r(n)=\frac12(\sigma_{r,u}u_r+\sigma_{r,v}v_r)
+\]
+be the signed support vector on the chosen branch, so that
+\[
+  h_r(n)=\rho_r(n)\cdot n
+\]
+for the directions considered in the chart.
+
+If \(n\) is fixed while \(Q_i\) rotates, then
+\[
+  \frac{\partial g}{\partial q_i}
+  =
+  \rho_i(n)\cdot Jn .
+\]
+Similarly, if \(n\) is fixed while \(Q_j\) rotates, then
+\[
+  \frac{\partial g}{\partial q_j}
+  =
+  \rho_j(n)\cdot Jn .
+\]
+
+If instead \(n\) is transported as a side axis of \(Q_i\), so that
+\(\partial n/\partial q_i=Jn\), then
+\[
+  \frac{\partial g}{\partial q_i}
+  =
+  (P_j-P_i-\rho_j(n))\cdot Jn .
+\]
+If \(n\) is transported as a side axis of \(Q_j\), then
+\[
+  \frac{\partial g}{\partial q_j}
+  =
+  (P_j-P_i-\rho_i(n))\cdot Jn .
+\]
+\end{lemma}
+
+\begin{proof}
+On the chosen support-sign branch,
+\[
+  h_r(n)=\frac12(\sigma_{r,u}u_r+\sigma_{r,v}v_r)\cdot n
+  =\rho_r(n)\cdot n .
+\]
+When \(Q_r\) rotates with angular coordinate \(q_r\), its support vector
+satisfies
+\[
+  \frac{\partial \rho_r(n)}{\partial q_r}=J\rho_r(n).
+\]
+If \(n\) is fixed, the only \(q_i\)-dependent term in \(g\) is
+\(-h_i(n)\), and therefore
+\[
+  \frac{\partial g}{\partial q_i}
+  =-(J\rho_i(n))\cdot n
+  =
+  \rho_i(n)\cdot Jn .
+\]
+The formula for fixed \(n\) and rotation of \(Q_j\) is identical.
+
+Now suppose \(n\) is transported as a side axis of \(Q_i\).  Then
+\(\partial n/\partial q_i=Jn\), and the self-support term \(h_i(n)\) is
+identically \(1/2\), because \(n\) remains a side-axis direction of \(Q_i\).
+Thus
+\[
+\begin{aligned}
+  \frac{\partial g}{\partial q_i}
+  &=(P_j-P_i)\cdot Jn-\rho_j(n)\cdot Jn\\
+  &=(P_j-P_i-\rho_j(n))\cdot Jn .
+\end{aligned}
+\]
+The case where \(n\) is transported as a side axis of \(Q_j\) is the same,
+with \(i\) and \(j\) interchanged in the support term that is not transported:
+\[
+  \frac{\partial g}{\partial q_j}
+  =(P_j-P_i-\rho_i(n))\cdot Jn .
+\]
+\end{proof}
+
 \begin{proposition}[Normalized span stresses are angularly stationary]
 \label{prop:normalized-span-stress-angular-stationarity}
 In the situation of

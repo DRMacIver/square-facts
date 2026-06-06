@@ -57,6 +57,9 @@ Tilted-cycle branch:
 - `cor:normal-turning-vertices-need-angular-compensation` says each such
   vertex is either locally balanced by its two incident cycle margins or needs
   angular compensation from off-cycle stressed margins/support-sign terms;
+- `lem:side-axis-margin-angular-derivative` converts the angular derivatives
+  in that stationarity equation into tangential support offsets on the chosen
+  support-sign branch;
 - `cor:isolated-normal-turning-balance-opposite-signs` sharpens the local
   two-edge case: without outside angular compensation, the two incident
   angular derivatives must both vanish or have opposite signs;
@@ -98,9 +101,10 @@ Horizontal-span branch:
 
 1. Prove that a directed vertical-flux cycle either violates angular
    stationarity at a normal-turning vertex, using its upward-normal edge
-   equations and the zero/opposite-sign restriction for isolated two-edge
-   balance, or show that the required off-cycle/support-sign angular
-   compensation feeds a horizontal span obstruction.
+   equations, the tangential-offset formula, and the zero/opposite-sign
+   restriction for isolated two-edge balance, or show that the required
+   off-cycle/support-sign angular compensation feeds a horizontal span
+   obstruction.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.
