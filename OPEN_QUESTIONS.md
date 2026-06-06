@@ -360,12 +360,12 @@ second-order squeeze lemmas for common false obstructions, and a reproducible
 search report for small contact graphs that survive the current LP filter.
 The scalar companion `scripts/threshold_jump_shelf_scan.py` now records the
 lower-left shelf scan separately from the contact-graph search.  Its default
-sampled run applies the exact-strip, center-bound, rotated-lattice,
-exact sampled-coset, diagonal-chain, alternating-chain, odd two-column,
-tiled corner-center, half-tiled corner-center, rectangular sheared-grid, and
-bounded alternating-axis zigzag obstructions in both rectangle orientations,
-together with the diagonal shelf position, exact small thresholds for `k <= 4`
-inside the recursive filters,
+sampled run applies the exact-strip, center-bound, pointwise rotated-lattice
+excess, rotated-lattice lower-left, exact sampled-coset, diagonal-chain,
+alternating-chain, odd two-column, tiled corner-center, half-tiled
+corner-center, rectangular sheared-grid, and bounded alternating-axis zigzag
+obstructions in both rectangle orientations, together with the diagonal shelf
+position, exact small thresholds for `k <= 4` inside the recursive filters,
 the ordered small-block lower bound from the exact thresholds for `k <= 4`,
 the middle-line chord strip lower bound, and the endpoint-line chord strip
 lower bound at the threshold point and along the symmetric shelf, the
@@ -378,6 +378,13 @@ atlas lower bounds as additional point obstructions; this is a read-only
 diagnostic, not an atlas closure or source-update step.  It separates shelf
 points already contradicted by committed lower-bound data from points that
 still need a continuous construction envelope or local squeezing argument.
+After adding the pointwise rotated-lattice excess filter, the bounded command
+`--k-min 5 --k-max 10 --samples 24 --max-side 5 --rotated-d-max 80
+--exact-coset-d-max 20 --max-examples 2 --reason-limit 8` ran successfully.
+The new rejection reason `no-threshold-b-survives-pointwise-tests` accounted
+for many sampled shelf corners in every tested count, from \(500\) of \(2304\)
+samples at \(k=10\) to \(695\) of \(2304\) samples at \(k=6\), while leaving a
+small survivor set for the other scalar envelopes to profile.
 The half-tiled corner-center construction extends the tiled corner-center
 envelope to parity-matching half-grid subrectangles; it is now a direct scalar
 filter and is also available to the recursive stacked-boundary helper.

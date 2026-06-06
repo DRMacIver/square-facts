@@ -13,7 +13,7 @@ obstructions proved in the book:
 * the middle-line chord strip lower bound;
 * the endpoint-line chord strip lower bound;
 * the need for some threshold height ``b < c`` not already removed by the
-  center-bound/grid-capacity no-jump criterion;
+  pointwise center-bound, grid-capacity, and rotated-lattice excess criteria;
 * integer-grid, rotated-lattice, and exact sampled-coset lower-left capacity;
 * diagonal-chain, alternating-chain, odd two-column, tiled corner-center,
   half-tiled corner-center, and rectangular sheared-grid construction
@@ -346,7 +346,11 @@ def possible_shelf_height_interval(
 
 
 def has_possible_threshold_height(
-    a: float, c: float, k: int, tolerance: float
+    a: float,
+    c: float,
+    k: int,
+    square_sums: Iterable[int],
+    tolerance: float,
 ) -> bool:
     """Check whether some b<c survives the threshold-point no-jump tests."""
 
@@ -382,7 +386,15 @@ def has_possible_threshold_height(
         fractional_excess_sup = (
             alpha * (r + 1) + beta_sup * (q + 1) + alpha * beta_sup
         )
-        if fractional_excess_sup >= 1.0 - tolerance:
+        if fractional_excess_sup < 1.0 - tolerance:
+            continue
+        if has_pointwise_rotated_lattice_excess(
+            a,
+            lower,
+            upper,
+            square_sums,
+            tolerance,
+        ):
             return True
 
     return False
@@ -488,6 +500,52 @@ def violates_rotated_lattice(
             > d * (k - 1)
         ):
             return True
+    return False
+
+
+def has_pointwise_rotated_lattice_excess(
+    a: float,
+    lower: float,
+    upper: float,
+    square_sums: Iterable[int],
+    tolerance: float,
+) -> bool:
+    """Check whether some b in (lower, upper) can pass the pointwise excess test."""
+
+    if lower >= upper - tolerance:
+        return False
+
+    breakpoints = {lower, upper}
+    for d in square_sums:
+        root = math.sqrt(d)
+        first = max(0, math.floor(lower * root - tolerance))
+        last = max(first, math.ceil(upper * root + tolerance))
+        for value in range(first, last + 1):
+            breakpoint = value / root
+            if lower + tolerance < breakpoint < upper - tolerance:
+                breakpoints.add(breakpoint)
+
+    ordered = sorted(breakpoints)
+    for lo, hi in zip(ordered, ordered[1:], strict=True):
+        if lo >= hi - tolerance:
+            continue
+        probe = math.nextafter(hi, lo)
+        if probe <= lo:
+            probe = (lo + hi) / 2.0
+
+        lhs = (a + 1.0) * (probe + 1.0)
+        passes = True
+        for d in square_sums:
+            root = math.sqrt(d)
+            horizontal = math.ceil(a * root - tolerance)
+            vertical = math.floor(probe * root - tolerance) + 1
+            required = 1 + math.ceil((horizontal * vertical) / d - tolerance)
+            if lhs + tolerance < required:
+                passes = False
+                break
+        if passes:
+            return True
+
     return False
 
 
@@ -1045,8 +1103,8 @@ def rejection_reason(
         return "ordered-small-block-height-lower-bound"
     if c <= center_distance_height_lower_bound(a, k) + tolerance:
         return "center-distance-height-lower-bound"
-    if not has_possible_threshold_height(a, c, k, tolerance):
-        return "no-threshold-b-survives-center-tests"
+    if not has_possible_threshold_height(a, c, k, square_sums, tolerance):
+        return "no-threshold-b-survives-pointwise-tests"
     if (a + 1.0) * (c + 1.0) <= k + tolerance:
         return "center-bound-below-left-limit"
     if math.ceil(a - tolerance) * math.ceil(c - tolerance) > k - 1:
