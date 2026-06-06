@@ -93,7 +93,10 @@ angular-stationarity contradiction at these normal-turning vertices.  The
 same directed-cycle decomposition also gives tangential coefficients whose
 closure is forced by the positive upward projections, so transported torque
 arms are tied to a global cycle identity rather than being independent local
-parameters.  The
+parameters.  In fact the tangential coefficients have a forced
+counter-horizontal imbalance: some edge has tangential motion opposing the
+horizontal component of its upward normal, and the total tangential size is
+bounded below by the upward normal contribution.  The
 current local alternative is explicit: either the two incident cycle margins
 balance angularly by themselves, or off-cycle stressed margins/support-sign
 terms compensate.  The angular derivatives are now identified with tangential

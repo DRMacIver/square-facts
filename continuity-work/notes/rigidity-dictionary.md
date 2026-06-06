@@ -152,7 +152,10 @@ tensegrity-like lever arms that still carry free tangential geometry.  The
 label `cor:transported-torque-arms-tangential-offsets` records that split as
 "center offset minus bounded support correction."  The cycle identity
 `cor:directed-tilted-cycles-tangential-closure` is the corresponding global
-closure law for those center offsets.
+closure law for those center offsets, and
+`cor:directed-tilted-cycles-counter-horizontal-tangency` strengthens it to a
+signed imbalance: the tilted cycle must spend tangential motion to cancel its
+strict upward normal contribution.
 
 ### Contacts are one-sided
 
