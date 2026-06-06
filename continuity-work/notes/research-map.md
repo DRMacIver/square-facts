@@ -100,7 +100,8 @@ that one-component certificate can be compressed to at most three blocker
 contacts, giving a bounded local core for the external branch; the true
 three-contact case is a balanced \((A_b,c_b)\)-circuit, while all nonzero
 cores reduce to at most two contacts, and genuine two-contact cores have
-opposite component-translation roles.
+opposite component-translation roles.  The endpoint is packaged as
+`cor:external-blocker-core-trichotomy`.
 
 ### 4. Tilted Cycles
 

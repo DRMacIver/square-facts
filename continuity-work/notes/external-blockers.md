@@ -134,6 +134,9 @@ unless a single contact already carries the dual, an interior component uses
 opposite \(c\)-signs, a left-only component pairs a nonpositive-work
 positive-\(c\) contact with a positive-work negative-\(c\) contact, and a
 right-only component has the reversed \(c\)-signs.
+The packaged endpoint is `cor:external-blocker-core-trichotomy`: after the
+clean zero-time test fails, the remaining core is exactly one-contact,
+mixed-two-contact, or balanced-three-contact.
 
 The promotion step is also now TeX-level:
 `prop:opened-external-blockers-promote-corridor-squeeze` says that, once the
@@ -143,6 +146,8 @@ component translations gives a left squeeze; consequently
 external branch of an inactive minimizer must carry the one-component
 zero-time dual certificate, with at most three blocker contacts after the
 Caratheodory compression, and with any genuine three-contact core balanced.
+Equivalently, it carries one of the three explicit scalar cores in
+`cor:external-blocker-core-trichotomy`.
 
 Useful target:
 
@@ -237,10 +242,10 @@ three blocker contacts by
 `cor:external-blocker-duals-three-contact-core`, and finally split by
 `prop:three-contact-blocker-cores-balanced` and
 `cor:external-blocker-cores-two-contact-or-balanced`.  The next local question
-is therefore geometric: can a single left-only/right-only/interior contact
-component carry either a one-contact certificate, a mixed two-contact
-certificate as in `prop:two-contact-blocker-cores-mixed`, or a balanced
-three-contact circuit without either spanning off-path or admitting an inward
+is therefore geometric and can now cite
+`cor:external-blocker-core-trichotomy`: can a single
+left-only/right-only/interior contact component carry one of those three
+scalar cores without either spanning off-path or admitting an inward
 translation/squeeze?
 
 A remaining positive-time statement may still be useful in less clean

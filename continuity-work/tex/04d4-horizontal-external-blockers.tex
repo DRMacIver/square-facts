@@ -384,6 +384,42 @@ positive.  This gives the displayed left-only form.
 The right-only case is the same argument with all \(c\)-inequalities reversed.
 \end{proof}
 
+\begin{corollary}[External blocker core trichotomy]
+\label{cor:external-blocker-core-trichotomy}
+In the branch-free corridor residual of
+Corollary~\ref{cor:external-blockers-zero-time-dual-obstruction}, if the
+zero-time blocker test is infeasible, then there is a single off-corridor
+contact component \(D\) for which one of the following holds.
+\begin{enumerate}
+\item There is a current external blocker contact \(b\) incident to \(D\)
+such that \(A_b\leq0\) and
+\[
+  c_b
+  \begin{cases}
+    \leq0, & D \text{ left-only},\\
+    \geq0, & D \text{ right-only},\\
+    =0, & D \text{ interior}.
+  \end{cases}
+\]
+\item There is a genuine mixed two-contact core as described in
+Proposition~\ref{prop:two-contact-blocker-cores-mixed}.
+\item There are three current external blocker contacts incident to \(D\) and
+positive multipliers whose weighted \((A_b,c_b)\)-sum is \((0,0)\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Use
+Corollary~\ref{cor:external-blocker-cores-two-contact-or-balanced}.  If its
+balanced three-contact alternative holds, then we are in the third case.  If
+it gives a certificate supported on at most two contacts, apply
+Proposition~\ref{prop:two-contact-blocker-cores-mixed}.  The mixed
+two-contact alternative gives the second case.  Otherwise there is a
+one-contact certificate.  For a single contact \(b\), the one-component dual
+inequalities reduce exactly to \(A_b\leq0\) and the displayed component sign
+condition on \(c_b\).
+\end{proof}
+
 \begin{proposition}[Opened external blockers promote a corridor squeeze]
 \label{prop:opened-external-blockers-promote-corridor-squeeze}
 Let a finite packing have centers in \(R_{a,b}\), with horizontal center span
@@ -463,7 +499,9 @@ Corollary~\ref{cor:external-blocker-duals-three-contact-core}, and with the
 two-contact-or-balanced refinement of
 Corollary~\ref{cor:external-blocker-cores-two-contact-or-balanced}.  In the
 two-contact case it also satisfies the mixed-sign description of
-Proposition~\ref{prop:two-contact-blocker-cores-mixed}.
+Proposition~\ref{prop:two-contact-blocker-cores-mixed}; equivalently it
+satisfies the trichotomy of
+Corollary~\ref{cor:external-blocker-core-trichotomy}.
 \end{corollary}
 
 \begin{proof}

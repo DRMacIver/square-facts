@@ -183,7 +183,9 @@ three-contact core is only needed in the balanced case
 `prop:two-contact-blocker-cores-mixed` classifies the genuine two-contact
 case: after excluding a one-contact certificate, the two contacts must have
 opposite \(c\)-roles, with the work-nonpositive contact using the forbidden
-translation sign for a one-sided component.
+translation sign for a one-sided component.  The final packaged statement is
+`cor:external-blocker-core-trichotomy`, which reduces the clean external
+branch to one-contact, mixed-two-contact, or balanced-three-contact cores.
 
 Target theorem shape:
 
