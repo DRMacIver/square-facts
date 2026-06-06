@@ -4024,10 +4024,13 @@ cycle and then adds support-preserving attachments:
 \]
 All \(20\) candidates in this bounded run had a spanning cyclic
 horizontal-lock component and were first-order obstructions for the rotating,
-vertical-stretch, and affine tests.  Again, however, all \(20\) were
-\texttt{grid-capacity-no-jump}.  Thus all-axis cyclic locks are useful
-regression examples for the diagnostics, but not plausible jump mechanisms by
-the scalar threshold-corner tests already proved above.
+vertical-stretch, and affine tests.  The support-linear graph diagnostic
+classifies these examples as \texttt{support-linear-lock-nonisolated}: the
+locked cycle is not isolated from the other contacts in the same component.
+Again, however, all \(20\) were \texttt{grid-capacity-no-jump}.  Thus all-axis
+cyclic locks are useful regression examples for the diagnostics, but not
+plausible jump mechanisms by the scalar threshold-corner tests already proved
+above.
 
 The variant \texttt{--mixed-horizontal-lock-probes} replaces the exact
 axis-parallel row by an alternating row of axis-parallel and tilted squares,
@@ -4047,7 +4050,9 @@ tests.  The horizontal-lock diagnostic reported a spanning horizontal-lock
 component in all \(300\) cases; the topology summary classified all \(300\)
 as mixed spanning paths, and the scalar summary classified all \(300\) as
 \texttt{grid-capacity-no-jump}.  With the signed path diagnostic, all \(300\)
-spanning paths are also \texttt{coefficient-squeezable}.  Thus a mixed
+spanning paths are also \texttt{coefficient-squeezable}; with the
+support-linear graph diagnostic, all \(300\) are
+\texttt{support-linear-lock-squeezable}.  Thus a mixed
 horizontal-lock span is not, by itself, a plausible jump mechanism; it still
 has to evade the stronger rotating-squeeze deformation and the basic scalar
 shelf filters.  This is

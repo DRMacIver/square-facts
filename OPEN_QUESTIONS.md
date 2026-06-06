@@ -367,7 +367,9 @@ starts from a four-square horizontal-lock cycle rather than a row.  It
 diagnosed 20 jump-wall-shaped candidates, all `lp-obstruction`,
 `potential-cycle-horizontal-lock-span`, `vertical-stretch-non-rising-contact`,
 and `affine-obstruction`, with topology
-`lock-topology-spanning-lock-cyclic`.  All 20 were nevertheless
+`lock-topology-spanning-lock-cyclic`.  The support-linear diagnostic reports
+all 20 as `support-linear-lock-nonisolated`, because the locked cycle has
+additional contacts inside the same component.  All 20 were nevertheless
 `scalar-grid-capacity-no-jump`, so these all-axis cyclic locks are another
 controlled false obstruction rather than candidate jumps.
 The mixed variant
@@ -378,9 +380,11 @@ squares.  It diagnosed 300 jump-wall-shaped candidates, all
 span.  All 300 were still
 `vertical-stretch-non-rising-contact` and `affine-obstruction`; the new
 summaries classify all 300 as `lock-topology-spanning-lock-mixed-path` and
-`lock-path-coefficient-squeezable`, while the scalar summary classifies all
-300 as `scalar-grid-capacity-no-jump`, so this run separates the useful
-rotating and signed-path tests from the weaker fixed-orientation filters.
+`lock-path-coefficient-squeezable`, and the support-linear diagnostic
+classifies them as `support-linear-lock-squeezable`.  The scalar summary
+classifies all 300 as `scalar-grid-capacity-no-jump`, so this run separates
+the useful rotating, signed-path, and support-linear tests from the weaker
+fixed-orientation filters.
 The book now also proves that the basic three-square mixed horizontal-lock
 path is squeezable, the smallest alternating mixed horizontal-lock cycle is
 impossible, and every isolated monotone projection-touching chain or isolated

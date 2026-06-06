@@ -14,8 +14,9 @@ testing the spanning-lock obstruction branch.  Their random branch attachments
 can be restricted to preserve the initial locked component's horizontal
 support.  The summary also reports the topology of any horizontal-lock
 components, the signed-path coefficient test for simple spanning lock paths,
-ordinary left-right and bottom-top contact bracing, and the basic floored-grid
-capacity necessary condition for a threshold jump.
+the support-linear locked-graph squeeze test, ordinary left-right and
+bottom-top contact bracing, and the basic floored-grid capacity necessary
+condition for a threshold jump.
 
 The script is exploratory only: it does not import witnesses, update atlas
 CSVs, or participate in atlas closure.
@@ -28,6 +29,8 @@ import math
 import random
 from collections import Counter
 from dataclasses import dataclass
+
+from scipy.optimize import linprog
 
 from threshold_squeeze_lp import (
     Packing,
@@ -66,6 +69,14 @@ class LockPathCoefficient:
     status: str
     path: tuple[int, ...] = ()
     coefficients: tuple[int, ...] = ()
+    support_radii: tuple[float, ...] = ()
+
+
+@dataclass(frozen=True)
+class SupportLinearLock:
+    status: str
+    vertices: tuple[int, ...] = ()
+    locked_edges: tuple[tuple[int, int], ...] = ()
     support_radii: tuple[float, ...] = ()
 
 
@@ -586,6 +597,7 @@ def threshold_corner_profile(
     grid_status: str,
     contact_brace: ContactBrace,
     potential: PotentialCycleResult,
+    support_linear: SupportLinearLock,
     vertical: str,
     rotating: str,
 ) -> str:
@@ -596,6 +608,8 @@ def threshold_corner_profile(
         or contact_brace.vertical_components == 0
     ):
         return f"not-two-direction-braced-{contact_brace.status}"
+    if support_linear.status == "squeezable":
+        return "support-linear-lock-squeezable"
     if vertical == "vertical-stretch-squeezable":
         return "vertical-stretch-squeezable"
     if potential.status == "squeezable":
@@ -816,6 +830,164 @@ def spanning_lock_path_coefficient(
     )
 
 
+def support_linear_lock_result(
+    packing: Packing,
+    contact_tolerance: float,
+    axis_tolerance: float = 1e-9,
+) -> SupportLinearLock:
+    locked_edges = horizontal_locked_edges(
+        packing, contact_tolerance, axis_tolerance
+    )
+    if not locked_edges:
+        return SupportLinearLock("no-locks")
+
+    square_count = len(packing.squares)
+    parent = list(range(square_count))
+
+    def find(index: int) -> int:
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    def union(i: int, j: int) -> None:
+        root_i = find(i)
+        root_j = find(j)
+        if root_i != root_j:
+            parent[root_j] = root_i
+
+    for i, j in locked_edges:
+        union(i, j)
+
+    left_roots = {find(index) for index in packing.exposed_left}
+    right_roots = {find(index) for index in packing.exposed_right}
+    spanning_roots = sorted(left_roots & right_roots)
+    if not spanning_roots:
+        return SupportLinearLock("no-spanning-lock")
+
+    saw_nonisolated = False
+    for root in spanning_roots:
+        vertices = tuple(index for index in range(square_count) if find(index) == root)
+        vertex_set = set(vertices)
+        component_edges = tuple(
+            (i, j) for i, j in locked_edges if i in vertex_set and j in vertex_set
+        )
+        edge_set = {frozenset(edge) for edge in component_edges}
+        isolated = True
+        for offset, i in enumerate(vertices):
+            for j in vertices[offset + 1 :]:
+                if frozenset((i, j)) in edge_set:
+                    continue
+                if max(choice.margin for choice in pair_axis_choices(packing, i, j)) <= (
+                    contact_tolerance
+                ):
+                    isolated = False
+                    break
+            if not isolated:
+                break
+        if not isolated:
+            saw_nonisolated = True
+            continue
+
+        if support_linear_component_feasible(
+            packing, vertices, component_edges, axis_tolerance
+        ):
+            return SupportLinearLock(
+                "squeezable",
+                vertices,
+                component_edges,
+                tuple(horizontal_support_radius(packing.squares[i]) for i in vertices),
+            )
+
+    if saw_nonisolated:
+        return SupportLinearLock("nonisolated")
+    return SupportLinearLock("obstruction")
+
+
+def support_linear_component_feasible(
+    packing: Packing,
+    vertices: tuple[int, ...],
+    locked_edges: tuple[tuple[int, int], ...],
+    axis_tolerance: float,
+) -> bool:
+    vertex_index = {vertex: index for index, vertex in enumerate(vertices)}
+    count = len(vertices)
+    eta_offset = 0
+    xi_offset = count
+    variable_count = 2 * count
+
+    equalities: list[list[float]] = []
+    equality_bounds: list[float] = []
+    inequalities: list[list[float]] = []
+    inequality_bounds: list[float] = []
+    root2_support = 1.0 / math.sqrt(2.0)
+
+    def row() -> list[float]:
+        return [0.0] * variable_count
+
+    for local, vertex in enumerate(vertices):
+        square = packing.squares[vertex]
+        support = horizontal_support_radius(square)
+        if has_horizontal_axis(square, axis_tolerance):
+            equation = row()
+            equation[eta_offset + local] = 1.0
+            equalities.append(equation)
+            equality_bounds.append(0.0)
+        elif support <= 0.5 + axis_tolerance:
+            inequality = row()
+            inequality[eta_offset + local] = -1.0
+            inequalities.append(inequality)
+            inequality_bounds.append(0.0)
+        elif support >= root2_support - axis_tolerance:
+            inequality = row()
+            inequality[eta_offset + local] = 1.0
+            inequalities.append(inequality)
+            inequality_bounds.append(0.0)
+
+    for i, j in locked_edges:
+        if packing.squares[i].x <= packing.squares[j].x:
+            left, right = i, j
+        else:
+            left, right = j, i
+        left_local = vertex_index[left]
+        right_local = vertex_index[right]
+        equation = row()
+        equation[xi_offset + right_local] = 1.0
+        equation[xi_offset + left_local] = -1.0
+        equation[eta_offset + left_local] = -1.0
+        equation[eta_offset + right_local] = -1.0
+        equalities.append(equation)
+        equality_bounds.append(0.0)
+
+    xs = [packing.squares[vertex].x for vertex in vertices]
+    min_x = min(xs)
+    max_x = max(xs)
+    left_vertices = [
+        vertex for vertex in vertices if abs(packing.squares[vertex].x - min_x) <= 1e-9
+    ]
+    right_vertices = [
+        vertex for vertex in vertices if abs(packing.squares[vertex].x - max_x) <= 1e-9
+    ]
+    for left in left_vertices:
+        for right in right_vertices:
+            inequality = row()
+            inequality[xi_offset + vertex_index[right]] = 1.0
+            inequality[xi_offset + vertex_index[left]] = -1.0
+            inequalities.append(inequality)
+            inequality_bounds.append(-1.0)
+
+    result = linprog(
+        [0.0] * variable_count,
+        A_ub=inequalities or None,
+        b_ub=inequality_bounds or None,
+        A_eq=equalities or None,
+        b_eq=equality_bounds or None,
+        bounds=[(None, None)] * variable_count,
+        method="highs",
+    )
+    return bool(result.success)
+
+
 def grid_capacity_status(square_count: int, packing: Packing) -> str:
     capacity = (math.floor(packing.width) + 1) * (math.floor(packing.height) + 1)
     if square_count <= capacity:
@@ -1007,6 +1179,7 @@ def main() -> None:
     affine_summary: Counter[str] = Counter()
     lock_topology_summary: Counter[str] = Counter()
     lock_path_summary: Counter[str] = Counter()
+    support_linear_summary: Counter[str] = Counter()
     contact_brace_summary: Counter[str] = Counter()
     threshold_profile_summary: Counter[str] = Counter()
     grid_capacity_summary: Counter[str] = Counter()
@@ -1016,6 +1189,7 @@ def main() -> None:
     affine_examples: dict[str, tuple[int, Candidate]] = {}
     lock_topology_examples: dict[str, tuple[int, Candidate, LockTopology]] = {}
     lock_path_examples: dict[str, tuple[int, Candidate, LockPathCoefficient]] = {}
+    support_linear_examples: dict[str, tuple[int, Candidate, SupportLinearLock]] = {}
     contact_brace_examples: dict[str, tuple[int, Candidate, ContactBrace]] = {}
     threshold_profile_examples: dict[str, tuple[int, Candidate]] = {}
     grid_capacity_examples: dict[str, tuple[int, Candidate]] = {}
@@ -1129,6 +1303,15 @@ def main() -> None:
                 lock_path_examples.setdefault(
                     lock_path.status, (square_count, candidate, lock_path)
                 )
+                support_linear = support_linear_lock_result(
+                    candidate.packing,
+                    args.contact_tolerance,
+                )
+                support_linear_summary[support_linear.status] += 1
+                support_linear_examples.setdefault(
+                    support_linear.status,
+                    (square_count, candidate, support_linear),
+                )
                 contact_brace = contact_component_brace(
                     candidate.packing,
                     args.contact_tolerance,
@@ -1175,6 +1358,7 @@ def main() -> None:
                     grid_status,
                     contact_brace,
                     potential,
+                    support_linear,
                     vertical.status,
                     result.status,
                 )
@@ -1236,6 +1420,8 @@ def main() -> None:
         print(f"  lock-topology-{status}: {count}")
     for status, count in sorted(lock_path_summary.items()):
         print(f"  lock-path-{status}: {count}")
+    for status, count in sorted(support_linear_summary.items()):
+        print(f"  support-linear-lock-{status}: {count}")
     for status, count in sorted(contact_brace_summary.items()):
         print(f"  contact-brace-{status}: {count}")
     for status, count in sorted(threshold_profile_summary.items()):
@@ -1337,6 +1523,24 @@ def main() -> None:
             f"path={lock_path.path} "
             f"coefficients={lock_path.coefficients} "
             f"support_radii={tuple(round(value, 6) for value in lock_path.support_radii)}"
+        )
+    for status, (
+        square_count,
+        candidate,
+        support_linear,
+    ) in sorted(support_linear_examples.items()):
+        print(
+            f"  example support-linear-lock-{status}: "
+            f"k={square_count} "
+            f"width={candidate.packing.width:.6g} "
+            f"height={candidate.packing.height:.6g} "
+            f"left={candidate.packing.exposed_left} "
+            f"right={candidate.packing.exposed_right} "
+            f"contacts={candidate.contacts} "
+            f"axis_choices={candidate.axis_choices} "
+            f"vertices={support_linear.vertices} "
+            f"locked_edges={support_linear.locked_edges} "
+            f"support_radii={tuple(round(value, 6) for value in support_linear.support_radii)}"
         )
     for status, (
         square_count,

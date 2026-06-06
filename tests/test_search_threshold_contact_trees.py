@@ -4,11 +4,15 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "scripts"))
 
+from threshold_squeeze_lp import Packing, Square
+
 from search_threshold_contact_trees import (
     grid_capacity_status,
     horizontal_lock_candidates,
     horizontal_lock_topology,
+    random_mixed_horizontal_lock_probe,
     random_cyclic_horizontal_lock_probe,
+    support_linear_lock_result,
 )
 
 
@@ -30,4 +34,46 @@ def test_cyclic_horizontal_lock_probe_has_spanning_lock_cycle() -> None:
     assert horizontal_lock_topology(packing, contact_tolerance=1e-7).status == (
         "spanning-lock-cyclic"
     )
+    assert support_linear_lock_result(packing, contact_tolerance=1e-7).status == (
+        "nonisolated"
+    )
     assert grid_capacity_status(6, packing) == "grid-capacity-no-jump"
+
+
+def test_axis_parallel_lock_row_is_support_linear_obstruction() -> None:
+    packing = Packing(
+        2.0,
+        0.0,
+        (
+            Square(0.0, 0.0, 0.0),
+            Square(1.0, 0.0, 0.0),
+            Square(2.0, 0.0, 0.0),
+        ),
+    )
+
+    assert support_linear_lock_result(packing, contact_tolerance=1e-7).status == (
+        "obstruction"
+    )
+
+
+def test_mixed_horizontal_lock_probe_is_support_linearly_squeezable() -> None:
+    packing = random_mixed_horizontal_lock_probe(
+        7,
+        random.Random(20260616),
+        row_length=5,
+        row_max=5,
+        tilt_min=0.15,
+        tilt_max=0.75,
+        vertical_jitter=0.03,
+        tangential_limit=0.05,
+        validity_tolerance=1e-7,
+        attachment_attempts=100,
+    )
+
+    assert packing is not None
+    assert horizontal_lock_topology(packing, contact_tolerance=1e-7).status == (
+        "spanning-lock-mixed-path"
+    )
+    assert support_linear_lock_result(packing, contact_tolerance=1e-7).status == (
+        "squeezable"
+    )
