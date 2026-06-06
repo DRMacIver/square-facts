@@ -4529,6 +4529,10 @@ Corollary~\ref{cor:inactive-single-source-tree-stresses-zigzag-extreme} then
 connects this back to inactive minimizers: if such a single-source path is
 isolated, it must already be one of the coefficient-extreme backtracking
 zigzags from the path analysis.
+Corollary~\ref{cor:inactive-single-source-tree-stress-residual-alternatives}
+spells out what non-isolation can mean in this setting: a repeated exposed
+side on the path, an attachment touching the path, or a separate off-path
+left-to-right contact component.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.  More generally,
@@ -8019,6 +8023,55 @@ Corollary~\ref{cor:inactive-isolated-acyclic-stress-paths-backtrack} gives the
 interior backtracking edge.
 \end{proof}
 
+\begin{corollary}[Single-source tree stresses have explicit residual alternatives]
+\label{cor:inactive-single-source-tree-stress-residual-alternatives}
+In the situation of
+Corollary~\ref{cor:inactive-single-source-tree-stresses-zigzag-extreme}, write
+the expanded constant-flux path as
+\[
+  i_0,i_1,\ldots,i_m,
+\]
+where \(i_0\) is left-exposed and \(i_m\) is right-exposed.  Then at least one
+of the following alternatives holds.
+\begin{enumerate}
+\item The path has an additional exposed-side vertex:
+  \(x_{i_q}=x_{i_0}\) for some \(q>0\), or
+  \(x_{i_q}=x_{i_m}\) for some \(q<m\).
+\item Some closed square on the path meets a closed square not on the path.
+\item A connected component of the contact graph induced by the off-path
+  squares meets both the left-exposed and right-exposed sets of the whole
+  packing.
+\item The path is coefficient-extreme and backtracking:
+  \[
+    c_q>0\Longrightarrow h_q^x=\frac12,
+    \qquad
+    c_q<0\Longrightarrow h_q^x=\frac1{\sqrt2},
+  \]
+  and \(x_{i_{q+1}}<x_{i_q}\) for some \(0<q<m\).
+\end{enumerate}
+Thus a single-source horizontal tree obstruction which is not already one of
+the known isolated zigzags must have visible contact interference: an exposed
+side repeats on the path, an attachment touches the path, or an off-path
+component spans the exposed sides.
+\end{corollary}
+
+\begin{proof}
+If the first alternative fails, then \(i_0\) and \(i_m\) are respectively the
+unique leftmost and unique rightmost centers of the path.  Because the active
+chosen separation graph is a forest, no two nonconsecutive vertices of the
+expanded path can be in contact: such a contact would add an edge between two
+vertices already connected by the path, forming a cycle.  Hence the path is an
+isolated chain of closed squares unless some closed square on the path meets a
+closed square outside the path, which is exactly the second alternative.
+
+If the first three alternatives all fail, then the path is an isolated
+globally spanning chain in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}.  Applying
+Corollary~\ref{cor:inactive-single-source-tree-stresses-zigzag-extreme} gives
+the coefficient-extreme support-radius alternatives and the interior
+backtracking edge, which is the fourth alternative.
+\end{proof}
+
 \begin{corollary}[Backtracking runs force diagonal vertices]
 \label{cor:isolated-acyclic-stress-backtracking-runs-extreme}
 In the situation of
@@ -9944,6 +9997,9 @@ path-squeezing tests.
 Corollary~\ref{cor:inactive-single-source-tree-stresses-zigzag-extreme} makes
 that reduction explicit for inactive minimizers: an isolated single-source
 tree path must be coefficient-extreme and backtracking.
+Corollary~\ref{cor:inactive-single-source-tree-stress-residual-alternatives}
+then identifies the remaining nonisolated obstructions as repeated exposed
+vertices, path attachments, or a separate off-path spanning contact component.
 
 \item
 \textbf{Look for a global unjamming deformation.}
