@@ -40,6 +40,7 @@ Primary labels:
 - `cor:endpoint-clean-branch-free-corridors-have-unstressed-internal-blockers`
 - `cor:same-component-passive-blockers-ride-edge-disjoint-paths`
 - `cor:endpoint-clean-corridors-external-or-edge-disjoint-blockers`
+- `cor:branch-free-corridor-residual-trichotomy`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -112,6 +113,10 @@ Equivalently,
 endpoint-clean branch-free residual as exactly two cases: an external blocker
 outside the horizontal stress component, or an unstressed contact to an
 edge-disjoint monotone path in the same component.
+For later use, `cor:branch-free-corridor-residual-trichotomy` folds the
+endpoint-clean hypotheses back into a single four-way statement: endpoint
+blocker, off-path spanning component, external internal blocker, or
+edge-disjoint same-component blocker path.
 
 Target theorem shape:
 
