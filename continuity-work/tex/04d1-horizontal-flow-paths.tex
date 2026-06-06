@@ -677,3 +677,31 @@ Corollary~\ref{cor:endpoint-clean-corridors-external-or-edge-disjoint-blockers}
 are satisfied, and its two alternatives give the third and fourth alternatives
 here.
 \end{proof}
+
+\begin{corollary}[Same-component residuals are cross-path contacts]
+\label{cor:same-component-residuals-cross-path-contacts}
+In the situation of
+Corollary~\ref{cor:branch-free-corridor-residual-trichotomy}, suppose the
+first three alternatives there do not hold.  Then there is a decomposed
+monotone path \(P_u\) in the same all-horizontal stress component \(C\) such
+that:
+\begin{enumerate}
+\item \(P_u\) shares no stressed edge with \(P_t\);
+\item some vertex \(s\) of \(P_u\) is not a vertex of \(P_t\);
+\item \(Q_s\) meets an internal path square \(Q_{r_q}\), \(0<q<m\);
+\item the touching pair \(Q_s,Q_{r_q}\) is not a stressed edge of \(C\).
+\end{enumerate}
+Thus the same-component branch-free residual is an unstressed cross-contact
+between two edge-disjoint monotone source-to-sink flow paths.
+\end{corollary}
+
+\begin{proof}
+With the first three alternatives of
+Corollary~\ref{cor:branch-free-corridor-residual-trichotomy} excluded, the
+fourth alternative must hold.  It gives an internal vertex \(r_q\), an
+off-path square \(Q_s\), and a decomposed monotone path \(P_u\) through \(s\)
+which shares no stressed edge with \(P_t\).  Since \(Q_s\) is off the original
+path, \(s\) is not a vertex of \(P_t\).  The fourth alternative also states
+that \(Q_s\) meets \(Q_{r_q}\) and that this touching pair is not a stressed
+edge of \(C\).  These are exactly the listed conclusions.
+\end{proof}

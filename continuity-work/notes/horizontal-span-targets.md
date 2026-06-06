@@ -41,6 +41,7 @@ Primary labels:
 - `cor:same-component-passive-blockers-ride-edge-disjoint-paths`
 - `cor:endpoint-clean-corridors-external-or-edge-disjoint-blockers`
 - `cor:branch-free-corridor-residual-trichotomy`
+- `cor:same-component-residuals-cross-path-contacts`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -117,6 +118,11 @@ For later use, `cor:branch-free-corridor-residual-trichotomy` folds the
 endpoint-clean hypotheses back into a single four-way statement: endpoint
 blocker, off-path spanning component, external internal blocker, or
 edge-disjoint same-component blocker path.
+If the first three cases are excluded,
+`cor:same-component-residuals-cross-path-contacts` names the remaining object:
+an unstressed cross-contact from an internal vertex of the branch-free corridor
+to a vertex on another edge-disjoint monotone source-to-sink path in the same
+horizontal stress component.
 
 Target theorem shape:
 
