@@ -2715,6 +2715,52 @@ for every eligible pair \(m,n\).  Since \(Y<c\), replacing \(c\) by \(Y\)
 strictly increases the second term.  The half-tiled inequality is identical.
 \end{proof}
 
+\begin{corollary}[Algebraic shelves inherit lower envelopes]
+\label{cor:algebraic-shelves-inherit-lower-envelopes}
+If \(k\geq1\) and \(\mathcal T_k\) is discontinuous, then the algebraic data
+\[
+  A>0,\qquad 0\leq B<Y,\qquad \mathcal T_k(B)=\mathcal T_k(Y)=A
+\]
+from Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} can be chosen
+so that the following universal envelope condition holds.
+Whenever \(E\subseteq[0,\infty)\) has \(A\) as a left accumulation point and
+\[
+  F\colon E\to[0,\infty)
+\]
+satisfies
+\[
+  \Nmax(x,F(x))\geq k\qquad(x\in E,\ x<A),
+\]
+one has
+\[
+  Y<
+  \liminf_{\substack{x\uparrow A\\x\in E}}F(x).
+\]
+In particular, if such an envelope has a left limit at \(A\), then
+\[
+  Y<F(A-).
+\]
+\end{corollary}
+
+\begin{proof}
+Let \(A\) be the jump width and let
+\[
+  c=\lim_{x\uparrow A}\mathcal T_k(x).
+\]
+As in Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}, choose the
+algebraic shelf data with
+\[
+  \mathcal T_k(A)<B<Y<c .
+\]
+Proposition~\ref{prop:lower-envelope-jump-obstruction} gives
+\[
+  c\leq
+  \liminf_{\substack{x\uparrow A\\x\in E}}F(x)
+\]
+for every such lower envelope.  Since \(Y<c\), the displayed strict
+inequality follows.
+\end{proof}
+
 \begin{corollary}[Sheared-grid envelopes for jump shelves]
 \label{cor:sheared-grid-envelopes-for-jump-shelves}
 Let \(k\geq1\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
@@ -5959,7 +6005,10 @@ obstruction trichotomy.  The shelf data can also be chosen to satisfy the
 rotated-lattice lower-left capacity restrictions of
 Corollary~\ref{cor:algebraic-shelf-rotated-lattice-capacity} and the
 construction-envelope restrictions of
-Corollary~\ref{cor:algebraic-shelf-construction-envelopes}.
+Corollary~\ref{cor:algebraic-shelf-construction-envelopes}; indeed, by
+Corollary~\ref{cor:algebraic-shelves-inherit-lower-envelopes}, the same
+algebraic shelf lies strictly below every left-approaching lower-bound
+envelope at the jump width.
 In particular,
 Corollary~\ref{cor:countably-many-bad-widths} shows that the widths at which
 any threshold function can jump form a countable algebraic set, and every
