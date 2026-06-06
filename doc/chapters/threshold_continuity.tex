@@ -2913,6 +2913,24 @@ packing left-squeezable.  This contradicts the left-limit exclusion used in
 Proposition~\ref{prop:jump-wall-obstruction}.
 \end{proof}
 
+\begin{corollary}[Jump walls need directed potential cycles]
+\label{cor:jump-wall-directed-potential-cycle}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  Let \(H\) be its
+horizontal-lock subgraph.  Then either some connected component of \(H\) meets
+both the left-exposed and right-exposed square sets, or, for every choice of
+one nonhorizontal tight separating axis on each nonlocked contact, the
+directed graph of
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} contains a
+directed cycle.
+\end{corollary}
+
+\begin{proof}
+This follows immediately from
+Corollary~\ref{cor:jump-wall-lock-span-or-positive-cycle}, since a
+positive-weight directed cycle is in particular a directed cycle.
+\end{proof}
+
 \begin{corollary}[Jump walls need lock spans or nonlocked cycles]
 \label{cor:jump-wall-nonlocked-cycle}
 In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
@@ -3993,7 +4011,10 @@ Corollary~\ref{cor:jump-wall-lock-span-or-positive-cycle} sharpens the
 contact-graph obstruction: either the horizontal-lock subgraph itself has a
 component meeting both exposed sides, or every way of choosing nonhorizontal
 tight axes on the remaining contacts produces a positive directed cycle in the
-vertical-velocity potential system.  In particular,
+vertical-velocity potential system.  Thus, by
+Corollary~\ref{cor:jump-wall-directed-potential-cycle}, it is already
+necessary that every such axis choice produce a directed potential cycle.  In
+particular,
 Corollary~\ref{cor:jump-wall-exposure-active-nonlocked-cycle} shows that, if
 there is no horizontal-lock span, the nonlocked contacts themselves must
 contain a cycle that crosses the \(L/R/0\) exposure labels of the
@@ -4124,6 +4145,32 @@ rotating-squeezable and potential-cycle squeezable; all \(200\) also had
 acyclic directed potential graphs.  The threshold-corner profile split them
 into \(198\) grid-capacity no-jump cases and \(2\) further cases removed by
 the potential-cycle squeeze.
+
+The same directed-acyclic pattern persisted in broader checks.  With
+\[
+\begin{gathered}
+\texttt{--double-contact-probability 1.0 --double-contact-attempts 300}\\
+\texttt{--trials 5000 --k-min 6 --k-max 14 --seed 20260710}\\
+\texttt{--candidate-limit 500 --max-axis-choices 500000}\\
+\texttt{--max-obstructions 0}
+\end{gathered}
+\]
+the script collected \(500\) random double-contact candidates, all with
+acyclic directed potential graphs.  It also checked a five-cycle unicyclic
+base run
+\[
+\begin{gathered}
+\texttt{--nonlocked-cycle-probes --nonlocked-cycle-size 5}\\
+\texttt{--trials 500 --k-min 6 --k-max 12 --seed 20260711}\\
+\texttt{--candidate-limit 200 --max-axis-choices 200000}\\
+\texttt{--max-obstructions 0}
+\end{gathered}
+\]
+which found \(64\) jump-wall-shaped candidates, again all with acyclic
+directed potential graphs.  These are still diagnostic samples, not a proof,
+but they sharpen the target: a genuine no-lock jump mechanism must force a
+directed potential cycle before the sign of that cycle can even become a
+positive-weight obstruction.
 
 The same script also has a targeted \texttt{--horizontal-lock-probes} mode for
 the complementary low-codimension case.  It starts with an exact horizontal

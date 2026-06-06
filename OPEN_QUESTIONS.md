@@ -99,13 +99,15 @@ a positive cycle in the vertical-velocity potential system.  On a refined
 analytic branch with no horizontal-lock span, this is a fixed finite
 obstruction: for every fixed choice of nonhorizontal tight axes on the
 nonlocked contacts, one directed potential cycle has positive total weight
-throughout the branch.  In particular, without a horizontal-lock span, the
-nonlocked contacts must contain a cycle crossing the `L`/`R`/`0` exposure
-labels of the horizontal-lock components; in the forest case this reduces to a
-left-to-right horizontal-lock path, with every locked edge incident to an
-axis-parallel square.  At a positive-height threshold corner with contact graph
-a forest, the same packing must also contain an ordinary contact path from
-bottom-exposed to top-exposed squares.  Isolated monotone
+throughout the branch.  In particular, without a horizontal-lock span, every
+fixed choice of nonhorizontal tight axes on the nonlocked contacts must first
+produce a directed potential cycle, so the nonlocked contacts must contain a
+cycle crossing the `L`/`R`/`0` exposure labels of the horizontal-lock
+components; in the forest case this reduces to a left-to-right horizontal-lock
+path, with every locked edge incident to an axis-parallel square.  At a
+positive-height threshold corner with contact graph a forest, the same packing
+must also contain an ordinary contact path from bottom-exposed to top-exposed
+squares.  Isolated monotone
 projection-touching chains are now false obstructions: a tilted square can be
 rotated to reduce its horizontal support radius while preserving the chain,
 while an all-axis chain can be squeezed by a small rigid rotation.  More
@@ -371,6 +373,14 @@ squeezable.  A remaining positive-cycle obstruction, if it exists, is
 therefore more structured than a bare triangular or four-cycle nonlocked
 component with generic one-contact attachments: these samples do not even
 create directed potential cycles.
+The broader classified run
+`--double-contact-probability 1.0 --double-contact-attempts 300 --trials 5000 --k-min 6 --k-max 14 --seed 20260710 --candidate-limit 500 --max-axis-choices 500000 --max-obstructions 0`
+likewise found 500 candidates, all `potential-graph-acyclic-squeeze`; only 4
+passed grid capacity, and all 4 were vertical-stretch squeezable.  The
+five-cycle unicyclic run
+`--nonlocked-cycle-probes --nonlocked-cycle-size 5 --trials 500 --k-min 6 --k-max 12 --seed 20260711 --candidate-limit 200 --max-axis-choices 200000 --max-obstructions 0`
+found 64 candidates, again all `potential-graph-acyclic-squeeze` and all
+grid-capacity no-jump.
 The same script now has a targeted `--horizontal-lock-probes` mode for exact
 horizontal-lock spans.  Broader runs should usually use the
 `--candidate-limit` option, because the probe generator deliberately creates
