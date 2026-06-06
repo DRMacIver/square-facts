@@ -1,0 +1,34 @@
+\begin{lemma}[Support-sign regularity strictifies clearance directions]
+\label{lem:support-sign-regularity-strictifies-clearance-directions}
+Let a finite packing be represented in a support-sign regular side-axis chart.
+Suppose there is a tangent vector \(\nu\) such that
+\[
+  dw(\nu)<0,
+\]
+every active chart clearance that is not a support-sign inequality has
+positive derivative on \(\nu\), and every active support-sign inequality has
+nonnegative derivative on \(\nu\).  Then the chart has a clearance-improving
+direction in the sense of
+Definition~\ref{def:local-clearance-critical-chart}.  Consequently the
+packing has a local center-span squeeze, as in
+Proposition~\ref{prop:clearance-directions-give-local-squeezes}.
+\end{lemma}
+
+\begin{proof}
+Let \(\eta\) be the support-sign regularity vector.  For every active
+support-sign inequality \(\sigma\), we have \(d\sigma(\eta)>0\).  Since there
+are only finitely many active non-support-sign clearances and each has
+positive derivative on \(\nu\), the vector
+\[
+  \nu_t=\nu+t\eta
+\]
+still gives positive derivative on all of them for all sufficiently small
+\(t>0\).  Also \(dw(\nu_t)<0\) for all sufficiently small \(t>0\).  Finally,
+for every active support-sign inequality \(\sigma\),
+\[
+  d\sigma(\nu_t)=d\sigma(\nu)+t\,d\sigma(\eta)>0
+\]
+because \(d\sigma(\nu)\geq0\) and \(d\sigma(\eta)>0\).  Thus \(\nu_t\) is a
+clearance-improving direction.  The final sentence is exactly
+Proposition~\ref{prop:clearance-directions-give-local-squeezes}.
+\end{proof}

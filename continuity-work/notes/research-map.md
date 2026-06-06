@@ -13,6 +13,11 @@ minimizer is a clearance-critical point of the finite active-chart clearance
 minimum.  A clearance-improving direction is already a genuine center-span
 squeeze, while failure of such a direction lets Gordan duality recover the
 same multiplier balance as the Fritz John/KKT stress certificate.  In
+support-sign regular side-axis charts,
+`lem:support-sign-regularity-strictifies-clearance-directions` lets future
+primal squeeze arguments focus on the real span and separation clearances:
+support-sign inequalities only have to be kept nonclosing before being
+strictified by the regularity vector.  In
 arbitrary charts there can be a
 support-sign-only singular stress, but after choosing support signs regularly
 the active alternatives are:

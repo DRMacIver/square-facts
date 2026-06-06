@@ -160,6 +160,16 @@ Source file:
 
 - `tex/04c-pure-singular-stresses.tex`
 
+The primal side is now slightly sharper.  In a support-sign regular chart,
+`lem:support-sign-regularity-strictifies-clearance-directions` says that a
+direction decreasing `w`, strictly opening all active non-support-sign
+clearances, and not closing active support signs already gives a full
+clearance direction after a small perturbation.  Combined with
+`prop:clearance-directions-give-local-squeezes`, this means future local
+squeeze constructions can treat support signs as artificial constraints to be
+kept weakly feasible, not as geometric contacts requiring their own strict
+opening argument.
+
 The continuity theorem follows if these two support-sign-regular certificates
 can be ruled out uniformly for all `k`.
 

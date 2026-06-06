@@ -34,6 +34,8 @@ and annotated without making the main book chapter larger.
   directed tilted-cycle branch of the span-stress obstruction.
 - `tex/04c-pure-singular-stresses.tex`: pure internal singular stresses,
   branch skeletons, low-rank cores, and forest chart reductions.
+- `tex/04c1-support-sign-clearance.tex`: support-sign regularity as a way to
+  strictify clearance directions without treating sign branches as contacts.
 - `tex/04d-acyclic-paths-and-horizontal-trees.tex`: acyclic selected paths,
   horizontal tree stresses, skeleton flows, exposed leaves, and constrained
   spanning trees, plus the zero-time external-blocker translation test.

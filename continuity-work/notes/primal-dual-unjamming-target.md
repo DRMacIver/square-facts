@@ -56,6 +56,15 @@ opening all active clearances already gives a genuine center-span squeeze.
 The remaining statements say that inactive minimizers have no such direction,
 so Gordan duality produces the balanced stress certificate.
 
+For support-sign regular side-axis charts, the artificial support-sign
+constraints can be handled separately:
+`lem:support-sign-regularity-strictifies-clearance-directions` says that a
+direction which strictly opens all non-support-sign active clearances and does
+not close active support signs can be perturbed by the support-sign regularity
+vector into a full clearance-improving direction.  This is useful for future
+squeeze constructions because support signs are chart smoothness data, not
+geometric contacts.
+
 ## What Is Already Proved
 
 The following pieces already form the first-order primal/dual theorem.
