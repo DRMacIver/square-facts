@@ -4282,6 +4282,70 @@ hold for the chain.  The conclusion is therefore exactly
 Corollary~\ref{cor:surviving-signed-lock-paths-extreme}.
 \end{proof}
 
+\begin{corollary}[Inactive minimizers need a nonsqueezable spanning component]
+\label{cor:inactive-width-minimizer-needs-nonsqueezable-spanning-component}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, at
+least one contact component meeting the left-exposed and right-exposed square
+sets is not an isolated globally spanning chain satisfying the coefficient
+condition of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:inactive-width-minimizers-horizontally-braced}, some
+contact component meets both exposed sides.  If every such component were an
+isolated globally spanning chain satisfying the coefficient condition, select
+one such chain from each left-to-right component.  Every remaining contact
+component misses at least one exposed side, so
+Corollary~\ref{cor:disjoint-spanning-path-squeezes-promote} would make the
+whole packing left-squeezable in its center bounding rectangle.  This
+contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
+\begin{corollary}[Inactive minimizers have no isolated coefficient-squeezable
+lock path]
+\label{cor:inactive-width-minimizer-no-isolated-coefficient-squeezable-lock-path}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, the
+packing contains no isolated globally spanning chain, in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}, satisfying the
+coefficient condition of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.
+\end{corollary}
+
+\begin{proof}
+If such a chain existed, then
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes} would make the
+packing left-squeezable in its center bounding rectangle.  This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
+\begin{corollary}[Isolated inactive-minimizer lock paths are
+coefficient-extreme]
+\label{cor:inactive-width-minimizer-isolated-lock-paths-coefficient-extreme}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, suppose
+the packing contains an isolated globally spanning chain in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}.  Then, with the
+coefficients \(c_q\) of that chain,
+\[
+  c_q>0\Longrightarrow h_q=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q=\frac1{\sqrt2}.
+\]
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:inactive-width-minimizer-no-isolated-coefficient-squeezable-lock-path},
+the coefficient condition of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} cannot
+hold for the chain.  The conclusion is therefore exactly
+Corollary~\ref{cor:surviving-signed-lock-paths-extreme}.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -6226,7 +6290,13 @@ that a jump wall cannot have all of its left-to-right contact components be
 disjoint isolated coefficient-squeezable paths; by
 Corollary~\ref{cor:jump-wall-needs-nonsqueezable-spanning-component}, at least
 one spanning component must contain an attachment, a cycle, or a genuinely
-nonsqueezable path obstruction.
+nonsqueezable path obstruction.  The variational formulation satisfies the
+same isolated-path restrictions:
+Corollaries~\ref{cor:inactive-width-minimizer-no-isolated-coefficient-squeezable-lock-path}
+and~\ref{cor:inactive-width-minimizer-isolated-lock-paths-coefficient-extreme}
+show that an inactive width minimizer cannot contain an isolated globally
+spanning coefficient-squeezable lock path, and that any isolated spanning lock
+path it does contain must be coefficient-extreme.
 
 The saved witness candidates in \texttt{witnesses/candidates} also give no
 current obstruction to the local criteria: running
