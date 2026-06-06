@@ -2652,6 +2652,69 @@ Letting \(y\uparrow c\) gives
 which is the claimed bound on \(c\).  The strict slack follows from \(b<c\).
 \end{proof}
 
+\begin{corollary}[Algebraic shelves obey construction envelopes]
+\label{cor:algebraic-shelf-construction-envelopes}
+If \(k\geq2\) and \(\mathcal T_k\) is discontinuous, then the algebraic data
+\[
+  A>0,\qquad 0\leq B<Y,\qquad \mathcal T_k(B)=\mathcal T_k(Y)=A
+\]
+from Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} can be chosen
+so that:
+\[
+  Y<\sqrt{(k-1)^2-A^2},
+\]
+\[
+  Y\leq
+  (k-1)\max\left\{\frac1{\sqrt2},\,\sqrt2-A\right\},
+\]
+and, if \(k=2r+1\) is odd and \(A\leq1\), then
+\[
+  Y\leq\frac r A .
+\]
+Moreover, for every pair of positive integers \(m,n\) with
+\[
+  (m+1)(n+1)+mn\geq k,
+\]
+one has
+\[
+  \frac{m^2}{A^2}+\frac{n^2}{Y^2}>1,
+\]
+and, for every pair of positive integers \(I,J\) with
+\[
+  \left(\floor{I/2}+1\right)\left(\floor{J/2}+1\right)
+  +\ceil{I/2}\ceil{J/2}\geq k,
+\]
+one has
+\[
+  \frac{I^2}{4A^2}+\frac{J^2}{4Y^2}>1.
+\]
+\end{corollary}
+
+\begin{proof}
+Let \(A\) be the jump width and let
+\[
+  c=\lim_{x\uparrow A}\mathcal T_k(x).
+\]
+The proof of
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} chooses algebraic
+\(B,Y\) with
+\[
+  \mathcal T_k(A)<B<Y<c .
+\]
+The diagonal inequality follows from
+Corollary~\ref{cor:jump-shelf-diagonal-envelope}, since \(Y<c\).  The next two
+upper bounds follow from
+Corollary~\ref{cor:construction-envelopes-for-jump-shelves}, again using
+\(Y<c\).
+
+For the tiled corner-center inequalities, the same corollary gives
+\[
+  \frac{m^2}{A^2}+\frac{n^2}{c^2}\geq1
+\]
+for every eligible pair \(m,n\).  Since \(Y<c\), replacing \(c\) by \(Y\)
+strictly increases the second term.  The half-tiled inequality is identical.
+\end{proof}
+
 \begin{corollary}[Sheared-grid envelopes for jump shelves]
 \label{cor:sheared-grid-envelopes-for-jump-shelves}
 Let \(k\geq1\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
@@ -5894,7 +5957,9 @@ horizontally braced, whose unused height interval avoids the exact strip
 ranges, fails the finite-order squeeze tests, and satisfies the local
 obstruction trichotomy.  The shelf data can also be chosen to satisfy the
 rotated-lattice lower-left capacity restrictions of
-Corollary~\ref{cor:algebraic-shelf-rotated-lattice-capacity}.
+Corollary~\ref{cor:algebraic-shelf-rotated-lattice-capacity} and the
+construction-envelope restrictions of
+Corollary~\ref{cor:algebraic-shelf-construction-envelopes}.
 In particular,
 Corollary~\ref{cor:countably-many-bad-widths} shows that the widths at which
 any threshold function can jump form a countable algebraic set, and every
