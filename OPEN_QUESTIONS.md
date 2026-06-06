@@ -192,7 +192,23 @@ Farkas certificate; in the path case this means backtracking coefficient
 cancellation, coefficient-extreme support radii, or branch/cycle attachments
 that block the isolated-chain motions.  Positive-coefficient path vertices
 must be horizontally axis-parallel, and negative-coefficient vertices must
-have maximal horizontal support.  A jump point must also beat the
+have maximal horizontal support.
+
+The current proof strategy should therefore not be to enumerate contact graphs
+one at a time.  The forest/simple-path subcase already shows why this would
+become another atlas-chasing problem: a left-to-right locked path and a
+bottom-to-top bracing path can coexist in one contact path, and the isolated
+chain squeeze lemmas do not automatically become whole-packing squeezes once
+attachments or other exposed components are present.  The more promising
+target is a structural theorem about the certificates themselves.  Either a
+support-linear stress on a locked path/tree should force a recognizable
+higher-order false obstruction, such as an axis-parallel row/branch/cycle that
+is removed by a tilted-grid or replacement-packing argument, or it should give
+a genuinely new local rigidity mechanism.  In the latter case the certificate,
+together with the algebraic active-type branch reduction, would be a much
+smaller object to search for than a full contact atlas.
+
+A jump point must also beat the
 integer-grid capacity of the floored rectangle:
 `k > (floor(a) + 1)(floor(T_k(a)) + 1)`, and the global center bound must
 exceed that floored-grid capacity by at least one.  Equivalently, writing
