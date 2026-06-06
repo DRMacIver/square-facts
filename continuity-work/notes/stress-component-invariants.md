@@ -70,6 +70,9 @@ Horizontal-span branch:
 - `cor:all-horizontal-flow-forbidden-width-bands` makes these bands explicit:
   if `c = 1/2 + 1/sqrt(2)`, then all-horizontal unit-load components are
   impossible for `w` in `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, or `(4c,5)`;
+- `cor:forbidden-span-bands-force-tilted-cycles` feeds this back into the
+  support-sign-regular obstruction trichotomy: in those span bands, a
+  discontinuity obstruction must use the tilted-cycle branch;
 - `cor:inactive-horizontal-flow-paths-need-interaction` says that in an
   inactive minimizer every such monotone path must have visible contact
   interaction: a nonconsecutive path contact, an attachment touching the path,

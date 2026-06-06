@@ -66,6 +66,8 @@ Each path with `m` contacts also has a narrow width window
 all-horizontal branch before any contact-interaction analysis.  Explicitly,
 with `c = 1/2 + 1/sqrt(2)`, the all-horizontal branch is impossible for
 center spans in `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`.
+So in those center-span bands, any support-sign-regular discontinuity
+obstruction must be a tilted selected-axis cycle.
 Every monotone path in such a decomposition must visibly interact with the
 rest of the packing in an inactive minimizer: otherwise the isolated monotone
 chain squeeze promotes to a global left squeeze.

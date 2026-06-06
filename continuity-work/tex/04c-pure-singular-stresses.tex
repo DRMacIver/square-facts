@@ -1042,6 +1042,46 @@ Corollary~\ref{cor:sign-regular-pure-singular-stresses-use-cycles}, because
 the chart is support-sign regular.
 \end{proof}
 
+\begin{corollary}[Forbidden span bands force tilted cycles]
+\label{cor:forbidden-span-bands-force-tilted-cycles}
+Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
+minimizer be chosen as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Let \(w>0\) be
+its horizontal center span, and put
+\[
+  \kappa=\frac12+\frac1{\sqrt2}.
+\]
+If
+\[
+  w\in
+  (0,1)\cup(\kappa,2)\cup(2\kappa,3)\cup(3\kappa,4)\cup(4\kappa,5),
+\]
+then, for every compatible choice of side-axis separation alternative, there
+is a compatible support-sign regular chart carrying either a normalized KKT
+span stress or a positive-load normalized singular stress whose
+stress-support component meets both exposed sides and contains a cycle all of
+whose edges have tilted selected side axes.
+\end{corollary}
+
+\begin{proof}
+Fix the side-axis separation alternatives and choose support-sign branches as
+in Corollary~\ref{cor:support-sign-regular-side-axis-trichotomy}.  That
+corollary gives either a tilted selected-axis cycle, which is the desired
+conclusion, or an all-horizontal stress-support component meeting both
+exposed sides with positive total support multiplier on each side.
+
+In the KKT case, Corollary~\ref{cor:nontrivial-span-stress-components-renormalize}
+renormalizes this component to unit exposed load.  In the singular case,
+Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress}
+first reduces the positive-load singular stress to the same normalized span
+stress form and also gives the unit-load renormalization of each nontrivial
+component.  Thus the all-horizontal alternative would produce an
+all-horizontal unit-load stress component at horizontal span \(w\).
+This contradicts
+Corollary~\ref{cor:all-horizontal-flow-forbidden-width-bands}.  Hence the
+tilted-cycle alternative is forced.
+\end{proof}
+
 \begin{corollary}[Support-sign regular obstruction criterion for continuity]
 \label{cor:support-sign-regular-obstruction-continuity-criterion}
 Fix \(k\).  Suppose that the following two exclusions hold for every

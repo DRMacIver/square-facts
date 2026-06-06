@@ -153,6 +153,7 @@ Primary labels:
 - `cor:discontinuity-finite-stress-obstruction`
 - `cor:finite-branchwise-obstruction-continuity-criterion`
 - `cor:support-sign-regular-side-axis-trichotomy`
+- `cor:forbidden-span-bands-force-tilted-cycles`
 - `cor:support-sign-regular-obstruction-continuity-criterion`
 
 Source file:
@@ -293,6 +294,10 @@ in the explicit span intervals
 `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by
 `cor:all-horizontal-flow-forbidden-width-bands`, those widths cannot support
 an all-horizontal unit-load branch at all.
+Consequently, by `cor:forbidden-span-bands-force-tilted-cycles`, if a
+discontinuity has inactive-minimizer center span in one of those bands, every
+support-sign-regular obstruction chart is forced into the tilted-cycle
+alternative.
 
 Primary labels:
 
