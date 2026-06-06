@@ -177,7 +177,10 @@ The opt-in
 `--recursive-separated-samples` filter samples the
 separated-sum obstruction but did not introduce a `recursive-separated-sum`
 rejection in the bounded run
-`--k-min 5 --k-max 12 --samples 30 --recursive-separated-samples 8`.  With
+`--k-min 5 --k-max 12 --samples 30 --recursive-separated-samples 8`; the
+larger run
+`--k-min 5 --k-max 16 --samples 80 --recursive-separated-samples 12`
+likewise produced no separated-sum rejections.  With
 the generated layered-row point sampler enabled, the bounded run with
 `--k-min 5 --k-max 12 --samples 30`, `--layered-row-max-count 12`,
 `--layered-row-max-rows 4`, `--layered-row-max-length 5`,
@@ -220,6 +223,13 @@ balanced `(4,4)` profile plus the long strips `(1,12)` and `(12,1)`; and at
 `k = 16` they are mainly `(3,7)` and `(7,3)`.  This suggests looking for a
 strengthening of the parity-grid envelope or a contact/shelf argument tied to
 these few near-miss half-tiled patterns.
+For `k = 5`, the optional atlas-lower scan leaves only 156 sampled survivors.
+They split into broad/thin points near the five-center transition strip just
+below `1/sqrt(2)` and broad/broad points near the five-square corner-center
+ellipse.  The Lean `WideStrip` bridge confirms the exact five-center
+wide-strip threshold for `1/sqrt(2) <= w < 1`, so the broad/thin survivors are
+not a missing citation to the wide-strip theorem; they point to a new
+transition-strip argument for five centers.
 Adding `--atlas-lower-points atlas/bounds.csv` to the same run lowers the
 survivor range to 156 through 446, with survivors still present for every
 tested `k`.  The profile makes the remaining gaps more precise: the largest
@@ -241,6 +251,12 @@ double-contact placements, again all `rotating-all-active-squeezable`.  A
 larger pure-tree run with
 `--trials 10000 --k-min 5 --k-max 12 --seed 20260608` found 10,128
 jump-wall-shaped support views, all `rotating-all-active-squeezable`.
+A focused `k = 5` run
+`--trials 2000 --k-min 5 --k-max 5 --seed 20260621 --candidate-limit 80 --max-obstructions 0`
+again found 80 jump-wall-shaped candidates, all
+`rotating-all-active-squeezable` and all `potential-cycle-squeezable`; 74 were
+already `threshold-profile-grid-capacity-no-jump`, with the remaining six
+split between the two-direction bracing and vertical-stretch filters.
 After adding the horizontal-lock potential-cycle diagnostic, the smaller
 deterministic run
 `--trials 1000 --k-min 5 --k-max 9 --seed 20260610` found 972
