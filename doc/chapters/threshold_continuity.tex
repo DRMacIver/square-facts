@@ -2156,6 +2156,41 @@ When \(n_e\) is horizontal this is exactly stationarity of the horizontal
 support radius in the chosen support-sign branch.
 \end{proof}
 
+\begin{corollary}[Neighbour-supplied free horizontal leaves are diagonal]
+\label{cor:neighbour-supplied-free-horizontal-leaves-diagonal}
+In the situation of
+Corollary~\ref{cor:free-stressed-leaf-angular-critical}, suppose the unique
+stressed edge \(e\) incident to the leaf \(r\) has horizontal side axis, and
+suppose this side axis is transported with the other endpoint, not with the
+leaf.  Then \(Q_r\) has maximal horizontal support radius \(1/\sqrt2\).
+Equivalently, \(Q_r\) has a corner on the horizontal line through its center,
+or the same thing, its side axes make angles \(\pm\pi/4\) with the horizontal.
+\end{corollary}
+
+\begin{proof}
+By
+Proposition~\ref{prop:free-stressed-leaf-explicit-angular-form}, the leaf's
+horizontal support radius is stationary in the chosen support-sign branch.
+Writing the selected corner vector of the leaf as
+\[
+  p=\frac12(\sigma u+\tau v),
+  \qquad \sigma,\tau\in\{-1,1\},
+\]
+this stationarity condition for the horizontal support function is
+\[
+  p_y=0.
+\]
+For a unit square, this implies
+\[
+  |p_x|=|p|=\frac1{\sqrt2},
+\]
+because the two perpendicular unit vectors \(\sigma u\) and \(\tau v\) have
+sum of length \(\sqrt2\).  Hence the horizontal support radius is
+\(1/\sqrt2\).  This is the maximum possible horizontal support radius of a
+unit square, and it occurs exactly when the side axes are diagonal, at angles
+\(\pm\pi/4\) to the horizontal.
+\end{proof}
+
 \begin{corollary}[Stressed spans have cycles or horizontal boundary leaves]
 \label{cor:normalized-span-stress-cycle-or-horizontal-leaf}
 In the situation of
@@ -2212,7 +2247,10 @@ The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.
 Proposition~\ref{prop:free-stressed-leaf-explicit-angular-form} spells this
-out as a concrete support-point condition at a horizontal leaf.
+out as a concrete support-point condition at a horizontal leaf.  When the
+neighbour supplies the horizontal axis, this already forces the leaf square to
+be diagonal by
+Corollary~\ref{cor:neighbour-supplied-free-horizontal-leaves-diagonal}.
 
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
@@ -6911,10 +6949,13 @@ Proposition~\ref{prop:normalized-span-stress-angular-stationarity}, sharpens
 this further: a free stressed leaf must be angularly critical for its unique
 stressed margin, and
 Proposition~\ref{prop:free-stressed-leaf-explicit-angular-form} turns this
-into a support-point alignment condition at a horizontal leaf.  This is the
-cleanest possible endpoint for the current approach: contact data would appear
-only as the support of a stress, plus a few local force and angular
-stationarity equations, not as cases to be enumerated.
+into a support-point alignment condition at a horizontal leaf; in the
+neighbour-supplied case,
+Corollary~\ref{cor:neighbour-supplied-free-horizontal-leaves-diagonal} even
+forces a diagonal leaf square.  This is the cleanest possible endpoint for the
+current approach: contact data would appear only as the support of a stress,
+plus a few local force and angular stationarity equations, not as cases to be
+enumerated.
 
 \item
 \textbf{A geometric stress obstruction.}
