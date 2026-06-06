@@ -203,15 +203,20 @@ isolated signed locked path supplies a left-exposed and a right-exposed square,
 and every remaining nonpath contact component fails to span from the left side
 to the right side, then a coefficient squeeze of the path squeezes the whole
 packing.  Consequently a jump-wall packing can contain such an isolated
-globally spanning path only in the coefficient-extreme case.
+globally spanning path only in the coefficient-extreme case.  More generally,
+if all left-to-right contact components are disjoint isolated signed paths
+removed by the coefficient squeeze, then squeezing all of them at once squeezes
+the whole packing.  Thus any jump-wall packing must contain at least one
+left-to-right spanning component that is not of this isolated
+coefficient-squeezable path type.
 
 The current proof strategy should therefore not be to enumerate contact graphs
 one at a time.  The forest/simple-path subcase already shows why this would
 become another atlas-chasing problem: a left-to-right locked path and a
 bottom-to-top bracing path can coexist in one contact path, and the isolated
 chain squeeze lemmas still do not automatically become whole-packing squeezes
-once attachments or other left-to-right spanning components are present.  The
-more promising target is a structural theorem about the
+once attachments or a nonsqueezable left-to-right spanning component is
+present.  The more promising target is a structural theorem about the
 certificates themselves.  Either a support-linear stress on a locked path/tree
 should force a recognizable higher-order false obstruction, such as an
 axis-parallel row/branch/cycle that is removed by a tilted-grid or

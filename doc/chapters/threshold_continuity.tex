@@ -3331,6 +3331,96 @@ strictly smaller than \(a\).  Its vertical center span is unchanged, so the
 packing is left-squeezable.
 \end{proof}
 
+\begin{corollary}[Disjoint spanning path squeezes promote]
+\label{cor:disjoint-spanning-path-squeezes-promote}
+Let a finite packing have centers in \(R_{a,b}\), with horizontal center span
+exactly \(a>0\).  Let \(L\) and \(R\) be the left-exposed and right-exposed
+square indices.  Suppose there is a nonempty finite collection of
+vertex-disjoint labelled chains
+\[
+  Q^\alpha_0,\ldots,Q^\alpha_{m_\alpha}
+  \qquad(\alpha\in I)
+\]
+such that each chain satisfies the hypotheses of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, has
+\(Q^\alpha_0\in L\) and \(Q^\alpha_{m_\alpha}\in R\), and satisfies the
+coefficient condition of that proposition.  Suppose also that every closed
+square on any selected chain is disjoint from every closed square not on that
+same chain, and that no connected component of the contact graph induced by
+the squares outside all selected chains meets both \(L\) and \(R\).  Then the
+whole packing is left-squeezable.
+\end{corollary}
+
+\begin{proof}
+Apply the deformation from
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} to each
+selected chain.  For each \(\alpha\), choose a sufficiently small instance of
+the deformation so that \(Q^\alpha_0\) is fixed, the vertical coordinates of
+the chain are unchanged, and the right endpoint \(Q^\alpha_{m_\alpha}\) moves
+left by some amount \(\eta_\alpha>0\).
+
+Let \(S\) be the union of the selected chain vertices.  For every connected
+component \(C\) of the contact graph induced by the nonselected vertices,
+choose the same inward horizontal translation rule as before:
+\[
+  \nu_C=
+  \begin{cases}
+    1, & C\cap L\ne\emptyset,\\
+    -1, & C\cap R\ne\emptyset,\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+The hypothesis makes this well-defined.  Translate every square in \(C\) by
+\(\tau\nu_C(1,0)\), where
+\[
+  0<\tau<\min_{\alpha\in I}\eta_\alpha
+\]
+is chosen sufficiently small.
+
+Each selected chain remains a valid subpacking by
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.  The
+selected chains are pairwise closed-disjoint and are closed-disjoint from all
+nonselected squares at \(t=0\).  Distinct nonselected contact components are
+also closed-disjoint.  Since there are only finitely many pairs, taking the
+chain deformations and \(\tau\) sufficiently small preserves
+interior-disjointness between different selected chains and between selected
+and nonselected squares; contacts inside nonselected components are preserved
+exactly by rigid translation.
+
+Every selected chain keeps its left endpoint on the old left side and moves
+its right endpoint strictly inside the old right side.  Every nonselected
+component meeting \(L\) moves right, every nonselected component meeting \(R\)
+moves left, and components meeting neither side have positive horizontal
+margin from both sides.  Thus the deformed packing has horizontal center span
+strictly smaller than \(a\).  The vertical center span is unchanged, so the
+packing is left-squeezable.
+\end{proof}
+
+\begin{corollary}[Jump walls need a nonsqueezable spanning component]
+\label{cor:jump-wall-needs-nonsqueezable-spanning-component}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, a jump-wall
+packing in \(R_{a,y}\), \(b\leq y<c\), has a contact component meeting both
+the left-exposed and right-exposed sets.  Moreover, at least one such component
+is not an isolated globally spanning chain satisfying the coefficient
+condition of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.
+\end{corollary}
+
+\begin{proof}
+If no contact component met both exposed sides, then
+Proposition~\ref{prop:contact-component-squeezing} would make the packing
+left-squeezable, contradicting the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
+
+Now suppose every left-to-right contact component were an isolated globally
+spanning chain satisfying the coefficient condition.  Select one such chain
+from each left-to-right component.  Every remaining contact component misses
+at least one of the two exposed sides, so
+Corollary~\ref{cor:disjoint-spanning-path-squeezes-promote} would make the
+packing left-squeezable.  This contradicts the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
+\end{proof}
+
 \begin{corollary}[Jump walls have no isolated coefficient-squeezable lock path]
 \label{cor:jump-wall-no-isolated-coefficient-squeezable-lock-path}
 In the situation of Proposition~\ref{prop:jump-wall-obstruction}, no
@@ -5025,7 +5115,14 @@ supplies a left-exposed and a right-exposed square, has no closed contact with
 the other squares, and every remaining contact component fails to span from
 the left side to the right side.  Thus
 Corollary~\ref{cor:jump-wall-isolated-lock-paths-coefficient-extreme} forces
-any such isolated jump-wall lock path to be coefficient-extreme.
+any such isolated jump-wall lock path to be coefficient-extreme.  The
+multi-chain version,
+Corollary~\ref{cor:disjoint-spanning-path-squeezes-promote}, further shows
+that a jump wall cannot have all of its left-to-right contact components be
+disjoint isolated coefficient-squeezable paths; by
+Corollary~\ref{cor:jump-wall-needs-nonsqueezable-spanning-component}, at least
+one spanning component must contain an attachment, a cycle, or a genuinely
+nonsqueezable path obstruction.
 
 The saved witness candidates in \texttt{witnesses/candidates} also give no
 current obstruction to the local criteria: running
