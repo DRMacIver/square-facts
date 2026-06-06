@@ -332,6 +332,47 @@ contradicting
 Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
 \end{proof}
 
+\begin{corollary}[Nonconsecutive monotone path contacts are tilted]
+\label{cor:monotone-flow-nonconsecutive-contacts-tilted}
+In the situation of
+Corollary~\ref{cor:inactive-horizontal-flow-paths-need-interaction}, suppose
+that two nonconsecutive path squares \(Q_{r_i}\) and \(Q_{r_j}\), with
+\(j\geq i+2\), have intersecting closures.  Then no tight separating side
+axis for this pair is horizontal.  Equivalently, any side-axis contact
+witness for this nonconsecutive contact uses a selected axis with nonzero
+vertical component.
+\end{corollary}
+
+\begin{proof}
+Along the monotone flow path, every edge is a horizontal projection-touching
+contact.  Therefore
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities} gives
+\[
+  x_{r_{q+1}}-x_{r_q}\geq1
+  \qquad(i\leq q<j).
+\]
+Since \(j\geq i+2\),
+\[
+  x_{r_j}-x_{r_i}
+  =
+  \sum_{q=i}^{j-1}(x_{r_{q+1}}-x_{r_q})
+  \geq 2.
+\]
+
+If the nonconsecutive contact had a tight horizontal separating side axis,
+then the same projection-equality lemma applied to that contact would give
+\[
+  |x_{r_j}-x_{r_i}|
+  =
+  h_{r_i}^x+h_{r_j}^x
+  \leq
+  \frac12+\frac1{\sqrt2}
+  <2,
+\]
+contradicting the previous inequality.  Hence every tight side-axis witness
+for this contact is nonhorizontal.
+\end{proof}
+
 \begin{corollary}[Acyclic stress paths are signed projection-touching chains]
 \label{cor:acyclic-stress-paths-signed-projection-touching}
 In the situation of

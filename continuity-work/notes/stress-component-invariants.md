@@ -207,6 +207,9 @@ Horizontal-span branch:
   inactive minimizer every such monotone path must have visible contact
   interaction: a nonconsecutive path contact, an attachment touching the path,
   or an off-path component spanning the exposed sides.
+- `cor:monotone-flow-nonconsecutive-contacts-tilted` removes the horizontal
+  subcase of the first interaction: any nonconsecutive contact on a monotone
+  all-horizontal flow path must use a nonhorizontal selected side axis.
 
 ## Next Targets
 

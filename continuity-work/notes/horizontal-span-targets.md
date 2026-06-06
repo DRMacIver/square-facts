@@ -30,6 +30,7 @@ Primary labels:
 - `cor:all-horizontal-flow-path-contact-count`
 - `cor:all-horizontal-flow-forbidden-width-bands`
 - `cor:inactive-horizontal-flow-paths-need-interaction`
+- `cor:monotone-flow-nonconsecutive-contacts-tilted`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -66,6 +67,10 @@ Two nonconsecutive squares on the same monotone flow path have intersecting
 closures.  Because the path itself is strictly increasing in horizontal
 coordinate and every path edge is a horizontal projection-touching contact,
 this creates a chord across a monotone horizontal chain.
+The first useful filter is now proved:
+`cor:monotone-flow-nonconsecutive-contacts-tilted` says that such a chord
+cannot be horizontal.  Any nonconsecutive path contact is therefore a tilted
+contact feed into the rest of the obstruction.
 
 Target theorem shape:
 
@@ -76,14 +81,14 @@ Target theorem shape:
 Useful local data to extract:
 
 - the horizontal span between the two chord endpoints;
-- whether the chord contact has a horizontal selected axis;
-- whether the chord plus the path segment creates a horizontal-lock cycle;
+- which tilted side-axis chart realizes the chord contact;
+- whether the chord plus the path segment creates a mixed horizontal/tilted
+  cycle;
 - whether the chord crosses a support-radius extremal vertex on the path.
 
 This should not be attacked by enumerating all possible path chords.  The
-first useful split is whether the chord has a horizontal selected axis.  If it
-does, it adds another increasing edge or a back edge to the one-dimensional
-flow picture.  If it does not, it is a natural source of a tilted normal.
+proved filter above removes the horizontal-chord subcase, so the remaining
+question is how the tilted chord couples to the all-horizontal flow balance.
 
 ### Path Attachment
 

@@ -575,6 +575,12 @@ weight `1`.  Each such path with `m` contacts also satisfies the width window
 decomposition must visibly interact with the rest of the packing in an
 inactive minimizer: a nonconsecutive path contact, an attachment touching the
 path, or an off-path component spanning both exposed sides.
+The first interaction case is already tilted:
+`cor:monotone-flow-nonconsecutive-contacts-tilted` says a nonconsecutive
+contact on a monotone all-horizontal flow path cannot have a horizontal tight
+side axis, because two path edges force horizontal separation at least \(2\),
+whereas any horizontal square contact has horizontal separation at most
+\(1/2+1/\sqrt2\).
 Writing `c = 1/2 + 1/sqrt(2)`, the integer contact-count condition is empty
 in the explicit span intervals
 `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by
@@ -592,6 +598,7 @@ Primary labels:
 - `cor:all-horizontal-flow-path-contact-count`
 - `cor:all-horizontal-flow-forbidden-width-bands`
 - `cor:inactive-horizontal-flow-paths-need-interaction`
+- `cor:monotone-flow-nonconsecutive-contacts-tilted`
 - `cor:tree-stress-edges-carry-cut-flux`
 - `cor:load-free-degree-two-tree-vertices-transmit-one-flux`
 - `cor:horizontal-tree-stresses-load-branch-skeleton`
