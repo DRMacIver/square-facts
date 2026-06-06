@@ -1243,3 +1243,118 @@ The literature now points to a stable division of labor:
   <https://arxiv.org/abs/2004.07558>.
 - Hiroshi Nagamochi, "Packing Unit Squares in a Rectangle":
   <https://www.combinatorics.org/ojs/index.php/eljc/article/download/v12i1r37/pdf>.
+
+## Third Follow-up Web Search: 2026-06-06
+
+This was a fresh check after the question of whether more web searching would
+help.  I searched for direct continuity statements, fixed-contact polynomial
+branch results, semialgebraic value-function theorems, and rigidity/jamming
+analogues.
+
+Searches run:
+
+```text
+square packing contact graph polynomial root exact 17 squares
+unit squares in square 17 squares polynomial root contact graph
+rectangle packing contact graph algebraic polynomial optimization fixed graph
+parametric semialgebraic optimization value function continuity packing
+"Generic properties" semialgebraic optimization value function KKT Fritz John
+"Semialgebraic" "value function" "Holder continuity" optimization
+"Hardt triviality" semialgebraic optimization value function
+"semialgebraic set-valued maps" Holder continuity
+jamming rigidity contact graph packing convex bodies infinitesimal motions
+"tensegrity" "packing" "contact graph" "rigidity"
+"collectively jammed" packing contact graph rigidity framework
+"rigidity" "square packing" contact graph
+"continuity" "unit squares" "rectangle" packing threshold
+"N_max" square packing rectangle continuity
+"smallest rectangle" "unit squares" packing continuity
+"Packing Unit Squares in a Rectangle" Nagamochi
+```
+
+### Result of the pass
+
+No direct continuity theorem for the center-threshold functions turned up.  In
+particular, searches for continuity of unit-square-in-rectangle thresholds only
+returned Nagamochi-style global bounds, exact square-in-square catalogues, and
+general packing-complexity papers.  That makes it unlikely that there is a
+standard named theorem we are missing.
+
+The literature does support the current split of the problem:
+
+1. **Algebraic branch control.**  Altunkaynak is a useful citation for the
+   broad principle that rectangle-packing constraints can be encoded as
+   polynomial systems.  Friedman/Ellsworth-style exact square-in-square
+   catalogues give concrete examples where selected active equations lead to
+   algebraic side lengths.  This supports the chapter's fixed-active-type
+   semialgebraic lemma, but it does not prove left-continuity.
+
+2. **Bare contact graphs are too coarse.**  Buchsbaum--Gansner--Procopiuc--
+   Venkatasubramanian show that even isothetic rectangle layouts with a given
+   contact graph have nontrivial and NP-hard area optimization.  This is not
+   our rotated congruent-square problem, but it is a good warning citation:
+   a graph alone is not the right finite datum for exact branch chasing.
+
+3. **Generic semialgebraic optimization is cleanup, not the missing proof.**
+   Drusvyatskiy--Ioffe--Lewis give a clean generic picture: finite critical
+   points, active manifolds, strict complementarity, and second-order
+   conditions for typical semialgebraic problems.  Daniilidis--Pang and
+   Lee--Pham give complementary tame set-valued-map continuity language.  These
+   sources justify saying that regular pieces behave well, while also making
+   clear that nongeneric branch walls need separate geometry.
+
+4. **Rigidity/jamming remains the closest proof analogue.**  Connelly--Gortler--
+   Theran's sticky-disk work explicitly studies fixed contact graphs, smooth
+   packing spaces, stresses, rigidity, and jamming motions.  The objects are
+   disks rather than squares, but the language is much closer to the current
+   Farkas/stress certificates than contact-graph enumeration is.
+
+5. **Complexity results support pessimism about atlas chasing.**  The
+   Abrahamsen--Miltzow--Seiferth existential-real completeness framework is
+   for broader two-dimensional packing families, not identical unit squares in
+   a rectangle.  Still, it is useful background for why an exact finite
+   contact-pattern enumeration strategy should be treated as a last resort.
+
+### What to do with this
+
+Use the sources as citations and guardrails, not as a replacement proof.  The
+continuity proof still appears to need the local squeeze/stress argument:
+reduce to a finite semialgebraic wall branch, pass to a Farkas certificate, and
+then rule out the surviving stress core geometrically.
+
+The most promising citation upgrade in the current text would be a short
+paragraph in the semialgebraic section saying:
+
+> The external literature supports this only as a branch-control statement.
+> Exact square-packing catalogues show algebraic side lengths after active
+> equations have been selected; semialgebraic optimization gives generic
+> analytic active manifolds; rigidity and jamming theory explain why a failed
+> local motion should be witnessed by a stress.  None of these statements
+> rules out a one-sided jump without the square-specific geometric squeeze.
+
+### Sources checked or rechecked in this pass
+
+- Baris Altunkaynak, "An Algebraic Approach to Rectangle Packing Problems":
+  <https://arxiv.org/abs/math/0403194>.
+- Erich Friedman, "Packing Unit Squares in Squares: A Survey and New Results":
+  <https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS7>.
+- Hiroshi Nagamochi, "Packing Unit Squares in a Rectangle":
+  <https://www.combinatorics.org/ojs/index.php/eljc/article/view/v12i1r37>.
+- Adam L. Buchsbaum, Emden R. Gansner, Cecilia M. Procopiuc, and Suresh
+  Venkatasubramanian, "Rectangular Layouts and Contact Graphs":
+  <https://arxiv.org/abs/cs/0611107>.
+- D. Drusvyatskiy, A. D. Ioffe, and A. S. Lewis, "Generic minimizing behavior
+  in semi-algebraic optimization":
+  <https://arxiv.org/abs/1504.07694>.
+- Aris Daniilidis and C. H. Jeffrey Pang, "Continuity of set-valued maps
+  revisited in the light of tame geometry":
+  <https://arxiv.org/abs/0905.0373>.
+- Jae Hyoung Lee and Tien-Son Pham, "Openness, Holder metric regularity and
+  Holder continuity properties of semialgebraic set-valued maps":
+  <https://arxiv.org/abs/2004.02188>.
+- Robert Connelly, Steven J. Gortler, and Louis Theran, "Rigidity for sticky
+  disks":
+  <https://arxiv.org/abs/1809.02006>.
+- Mikkel Abrahamsen, Tillmann Miltzow, and Nadja Seiferth, "Framework for
+  Existential Real-Completeness of Two-Dimensional Packing Problems":
+  <https://arxiv.org/abs/2004.07558>.
