@@ -95,9 +95,11 @@ balance angularly by themselves, or off-cycle stressed margins/support-sign
 terms compensate.  The angular derivatives are now identified with tangential
 support offsets on a fixed support-sign branch, so the isolated two-edge case
 is sign-restricted in geometric terms: the two torque arms must both vanish or
-have opposite signs.  Thus same-sign normal turning is forced into the
-compensation branch, which is the natural place to look for a horizontal span
-feed.
+have opposite signs.  The current target is therefore to rule out global
+opposition of these explicit torque arms around a directed tilted cycle, or
+else force the compensation branch.  Same-sign normal turning is already
+forced into compensation, which is the natural place to look for a horizontal
+span feed.
 
 ### 5. Dual Height-Slack Certificate
 

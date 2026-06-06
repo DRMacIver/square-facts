@@ -63,6 +63,10 @@ Tilted-cycle branch:
 - `cor:isolated-normal-turning-balance-opposite-signs` sharpens the local
   two-edge case: without outside angular compensation, the two incident
   angular derivatives must both vanish or have opposite signs;
+- `cor:isolated-normal-turning-torque-opposition` rewrites the same isolated
+  case as cancellation of two explicit incident torque arms, split according
+  to whether the selected normal is transported by the turning square or by
+  its neighbour;
 - the component still has to transport one unit of horizontal load across the
   full center width while its tilted part carries these directed vertical-flux
   cycles.
@@ -102,9 +106,10 @@ Horizontal-span branch:
 1. Prove that a directed vertical-flux cycle either violates angular
    stationarity at a normal-turning vertex, using its upward-normal edge
    equations, the tangential-offset formula, and the zero/opposite-sign
-   restriction for isolated two-edge balance, or show that the required
-   off-cycle/support-sign angular compensation feeds a horizontal span
-   obstruction.
+   restriction for isolated two-edge balance.  Equivalently, show that the
+   explicit incident torque arms cannot oppose at every forced normal-turning
+   vertex unless the required off-cycle/support-sign angular compensation feeds
+   a horizontal span obstruction.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

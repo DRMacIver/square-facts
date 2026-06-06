@@ -144,7 +144,9 @@ obvious endpoint convention.
 Rigidity reading: the angular stationarity equation is a torque-balance
 equation.  The tilted-cycle normal-turning obstruction is therefore not just
 an abstract sign condition; isolated balance requires the two incident torque
-arms at a turning square to vanish or point with opposite signs.
+arms at a turning square to vanish or point with opposite signs.  The TeX
+label `cor:isolated-normal-turning-torque-opposition` records this as a local
+torque-opposition condition.
 
 ### Contacts are one-sided
 

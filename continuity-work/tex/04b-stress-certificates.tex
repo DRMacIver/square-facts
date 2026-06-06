@@ -745,6 +745,64 @@ zero, the displayed equation forces the other to be zero.  The only remaining
 possibility is that both are nonzero with opposite signs.
 \end{proof}
 
+\begin{corollary}[Isolated normal-turning balance is torque-arm opposition]
+\label{cor:isolated-normal-turning-torque-opposition}
+In the first alternative of
+Corollary~\ref{cor:normal-turning-vertices-need-angular-compensation}, put
+\[
+  r=r_q,\qquad s_-=r_{q-1},\qquad s_+=r_{q+1},
+\]
+and
+\[
+  \Delta_- = P_r-P_{s_-},\qquad
+  \Delta_+ = P_{s_+}-P_r .
+\]
+Let \(m_-=m_{q-1}\) and \(m_+=m_q\) be the two upward selected normals of the
+directed tilted cycle.  On the chosen support-sign branch, define
+\[
+  \tau_\pm=
+  \begin{cases}
+    (\Delta_\pm-\rho_{s_\pm}(m_\pm))\cdot Jm_\pm,
+      &\text{if the selected normal \(m_\pm\) is transported with \(Q_r\),}\\
+    \rho_r(m_\pm)\cdot Jm_\pm,
+      &\text{otherwise.}
+  \end{cases}
+\]
+Then
+\[
+  \mu_{e_{q-1}}\tau_-+\mu_{e_q}\tau_+=0.
+\]
+Consequently either \(\tau_-=\tau_+=0\), or \(\tau_-\) and \(\tau_+\) are
+nonzero with opposite signs.  Thus an isolated normal-turning vertex can
+balance angularly only by cancelling the two incident torque arms.
+\end{corollary}
+
+\begin{proof}
+Rewrite the two incident active margins using the directed cycle orientations:
+\[
+  (P_r-P_{s_-})\cdot m_- -h_{s_-}(m_-)-h_r(m_-),
+  \qquad
+  (P_{s_+}-P_r)\cdot m_+ -h_r(m_+)-h_{s_+}(m_+).
+\]
+These are the same active side-axis margins as \(g_{e_{q-1}}\) and \(g_{e_q}\),
+possibly after reversing both the selected normal and the labelled endpoint
+order.  By Lemma~\ref{lem:side-axis-margin-angular-derivative}, their
+derivatives with respect to the angular coordinate of \(Q_r\) are precisely
+\(\tau_-\) and \(\tau_+\): if the selected normal is transported with \(Q_r\),
+the transported-normal formula applies, and otherwise \(m_\pm\) is fixed while
+\(Q_r\) rotates.
+
+The first alternative of
+Corollary~\ref{cor:normal-turning-vertices-need-angular-compensation} is
+therefore
+\[
+  \mu_{e_{q-1}}\tau_-+\mu_{e_q}\tau_+=0.
+\]
+The two multipliers are positive, since the two cycle edges lie in the
+positive stress support.  The final assertion follows exactly as in
+Corollary~\ref{cor:isolated-normal-turning-balance-opposite-signs}.
+\end{proof}
+
 \begin{corollary}[Span-stress cut balance]
 \label{cor:normalized-span-stress-cut-balance}
 In the situation of
