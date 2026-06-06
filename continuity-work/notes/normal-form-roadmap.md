@@ -621,7 +621,10 @@ certificate can be chosen support-minimal, and then
 `cor:one-component-zero-time-blocker-obstruction` localize it to contacts
 with one off-corridor contact component.  The clean external branch is
 therefore a one-component obstruction, not a simultaneous multi-obstacle
-atlas.
+atlas.  A planar Caratheodory argument then gives
+`prop:one-component-blocker-duals-three-contact-support` and
+`cor:external-blocker-duals-three-contact-core`: the one-component
+obstruction can be represented using at most three current blocker contacts.
 Writing `c = 1/2 + 1/sqrt(2)`, the integer contact-count condition is empty
 in the explicit span intervals
 `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by

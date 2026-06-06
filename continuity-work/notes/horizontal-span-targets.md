@@ -172,7 +172,10 @@ The support-minimal dual is now localized by
 may be taken on contacts to one off-corridor contact component.  Thus the
 external branch has been reduced from "several moving obstacles" to a single
 left-only, right-only, or interior component carrying nonpositive
-corridor-work.
+corridor-work.  The planar convex-hull refinement
+`prop:one-component-blocker-duals-three-contact-support` further compresses
+this to at most three blocker contacts, recorded as
+`cor:external-blocker-duals-three-contact-core`.
 
 Target theorem shape:
 
@@ -203,7 +206,10 @@ Useful local data to extract:
   lies on an edge-disjoint monotone flow path in the same component.
 - in the external case, which single off-corridor component carries the
   zero-time dual, and whether its component sign condition is left-only,
-  right-only, or interior-balanced.
+  right-only, or interior-balanced;
+- which one, two, or three contacts form the compressed external blocker
+  core, and how their \((A_b,c_b)\) points sit relative to the allowed
+  component cone.
 
 The genuinely passive residue is now sharper: the attached square is outside
 the all-horizontal component, or the touching contact is unstressed and not

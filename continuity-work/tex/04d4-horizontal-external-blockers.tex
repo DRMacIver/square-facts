@@ -199,6 +199,73 @@ dual certificate supplied by
 Corollary~\ref{cor:external-blockers-zero-time-dual-obstruction}.
 \end{proof}
 
+\begin{proposition}[One-component blocker duals have three-contact support]
+\label{prop:one-component-blocker-duals-three-contact-support}
+Let \(D\) be a single off-corridor component, and let
+\(\mathcal B_D\) be the blocker contacts incident to \(D\), with data
+\((A_b,c_b)\).  Suppose there are nonnegative multipliers \(\lambda_b\), not
+all zero, supported on \(\mathcal B_D\), such that
+\[
+  \sum_{b\in\mathcal B_D}\lambda_bA_b\leq0
+\]
+and
+\[
+  \sum_{b\in\mathcal B_D}\lambda_b c_b
+  \begin{cases}
+    \leq 0, & D \text{ left-only},\\
+    \geq 0, & D \text{ right-only},\\
+    =0, & D \text{ interior}.
+  \end{cases}
+\]
+Then such multipliers may be chosen with support of size at most \(3\).
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  s=\sum_{b\in\mathcal B_D}\lambda_b>0.
+\]
+After dividing by \(s\), the point
+\[
+  p=\sum_{b\in\mathcal B_D}\frac{\lambda_b}{s}(A_b,c_b)
+\]
+lies in the convex hull of the finite set
+\[
+  X=\{(A_b,c_b):b\in\mathcal B_D\}\subseteq\mathbb R^2.
+\]
+It also lies in the closed convex set
+\[
+  H_D=
+  \begin{cases}
+    \{(x,y):x\leq0,\ y\leq0\}, & D \text{ left-only},\\
+    \{(x,y):x\leq0,\ y\geq0\}, & D \text{ right-only},\\
+    \{(x,y):x\leq0,\ y=0\}, & D \text{ interior}.
+  \end{cases}
+\]
+By Caratheodory's theorem in the plane, the same point \(p\) is a convex
+combination of at most three points of \(X\).  Multiplying those convex
+coefficients by any positive scalar gives nonnegative multipliers supported
+on at most three blocker contacts, and the condition \(p\in H_D\) is exactly
+the displayed component dual condition.
+\end{proof}
+
+\begin{corollary}[External blocker duals have a three-contact core]
+\label{cor:external-blocker-duals-three-contact-core}
+In the branch-free corridor residual of
+Corollary~\ref{cor:external-blockers-zero-time-dual-obstruction}, if the
+zero-time blocker test is infeasible, then there is a single off-corridor
+contact component \(D\) and a nonzero dual certificate supported on at most
+three current external blocker contacts incident to \(D\).
+\end{corollary}
+
+\begin{proof}
+First use
+Corollary~\ref{cor:one-component-zero-time-blocker-obstruction} to choose a
+dual certificate supported on contacts to one component \(D\).  Then apply
+Proposition~\ref{prop:one-component-blocker-duals-three-contact-support} to
+that one-component certificate.
+\end{proof}
+
 \begin{proposition}[Opened external blockers promote a corridor squeeze]
 \label{prop:opened-external-blockers-promote-corridor-squeeze}
 Let a finite packing have centers in \(R_{a,b}\), with horizontal center span
@@ -272,7 +339,9 @@ Then the zero-time blocker test for the remaining external blocker contacts
 cannot be feasible.  Consequently the dual alternative in
 Corollary~\ref{cor:external-blockers-zero-time-dual-obstruction} must hold,
 and it may be chosen in the one-component form of
-Corollary~\ref{cor:one-component-zero-time-blocker-obstruction}.
+Corollary~\ref{cor:one-component-zero-time-blocker-obstruction}, with the
+three-contact core of
+Corollary~\ref{cor:external-blocker-duals-three-contact-core}.
 \end{corollary}
 
 \begin{proof}

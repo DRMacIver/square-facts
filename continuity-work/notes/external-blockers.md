@@ -120,7 +120,11 @@ zero-time dual certificate is supported on blocker contacts incident to one
 off-corridor contact component.  Thus the clean external branch does not have
 to analyze several external components simultaneously.  It can first study a
 single left-only, right-only, or interior component satisfying
-`cor:one-component-zero-time-blocker-obstruction`.
+`cor:one-component-zero-time-blocker-obstruction`.  The next linear
+compression is also TeX-level:
+`prop:one-component-blocker-duals-three-contact-support` and
+`cor:external-blocker-duals-three-contact-core` show that this one-component
+certificate can be chosen on at most three current blocker contacts.
 
 The promotion step is also now TeX-level:
 `prop:opened-external-blockers-promote-corridor-squeeze` says that, once the
@@ -128,14 +132,15 @@ current external contacts open to first order, a small corridor squeeze plus
 component translations gives a left squeeze; consequently
 `cor:clean-external-residuals-need-zero-time-dual-obstruction` says the clean
 external branch of an inactive minimizer must carry the one-component
-zero-time dual certificate.
+zero-time dual certificate, with at most three blocker contacts after the
+Caratheodory compression.
 
 Useful target:
 
 > In the branch-free corridor residual, infeasibility of the zero-time blocker
 > test either forces an off-path spanning contact component or produces a
-> smaller horizontal-load obstruction carried by one external contact
-> component.
+> smaller horizontal-load obstruction carried by at most three contacts with
+> one external contact component.
 
 ## First-Blocker Formulation
 
@@ -216,10 +221,13 @@ The feasible zero-time branch is now handled by
 `prop:opened-external-blockers-promote-corridor-squeeze`.  The infeasible
 zero-time branch is localized to one off-corridor component by
 `prop:minimal-zero-time-blocker-duals-one-component` and
-`cor:one-component-zero-time-blocker-obstruction`.  The next local question is
+`cor:one-component-zero-time-blocker-obstruction`, then compressed to at most
+three blocker contacts by
+`prop:one-component-blocker-duals-three-contact-support` and
+`cor:external-blocker-duals-three-contact-core`.  The next local question is
 therefore geometric: can a single left-only/right-only/interior contact
-component carry such a nonpositive corridor-work certificate without either
-spanning off-path or admitting an inward translation/squeeze?
+component carry such a nonpositive three-contact corridor-work certificate
+without either spanning off-path or admitting an inward translation/squeeze?
 
 A remaining positive-time statement may still be useful in less clean
 branches:

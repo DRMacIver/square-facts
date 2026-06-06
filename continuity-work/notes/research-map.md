@@ -95,7 +95,9 @@ repeated exposed-side returns contain a balanced side-return excursion.  The
 external-blocker branch has one new simplification: a support-minimal
 zero-time Farkas obstruction is supported on blocker contacts to a single
 off-corridor contact component.  Thus the next external-blocker question is
-one-component geometry, not simultaneous motion of many obstacles.
+one-component geometry, not simultaneous motion of many obstacles.  Moreover
+that one-component certificate can be compressed to at most three blocker
+contacts, giving a bounded local core for the external branch.
 
 ### 4. Tilted Cycles
 
