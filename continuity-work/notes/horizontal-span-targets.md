@@ -161,6 +161,8 @@ minimality arguments rather than by a local contact atlas.  The first step
 there is now a zero-time blocker test: existing external contacts must be
 opened by the corridor squeeze plus one-sided component translations, or a
 Farkas dual gives a smaller external-blocker stress certificate.
+The TeX labels are `prop:zero-time-blocker-translation-alternative` and
+`cor:external-blockers-zero-time-dual-obstruction`.
 
 Target theorem shape:
 

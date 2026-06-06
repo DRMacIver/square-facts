@@ -47,6 +47,9 @@ into the following proof-order submodules:
 - `04d3-free-leaves-and-forest-spans.tex`: angular tests for free stressed
   leaves, axis-or-diagonal free vertices, constrained leaves, and forest span
   tree normal forms.
+- `04d4-horizontal-external-blockers.tex`: zero-time external blocker
+  translation LP, including the Farkas dual obstruction for existing
+  corridor--external contacts.
 
 ### `04e-inactive-obstructions-and-shelves.tex`
 

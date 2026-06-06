@@ -111,6 +111,10 @@ rotating-squeeze dual certificates: it is a stress-like obstruction coupling
 the corridor squeeze to one-sided contact components.  This dual object is
 probably the right thing to analyze before any local contact classification.
 
+This linear alternative is now stated in TeX as
+`prop:zero-time-blocker-translation-alternative`, with the branch-free
+corridor application in `cor:external-blockers-zero-time-dual-obstruction`.
+
 Useful target:
 
 > In the branch-free corridor residual, infeasibility of the zero-time blocker

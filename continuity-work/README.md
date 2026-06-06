@@ -33,7 +33,7 @@ and annotated without making the main book chapter larger.
   branch skeletons, low-rank cores, and forest chart reductions.
 - `tex/04d-acyclic-paths-and-horizontal-trees.tex`: acyclic selected paths,
   horizontal tree stresses, skeleton flows, exposed leaves, and constrained
-  spanning trees.
+  spanning trees, plus the zero-time external-blocker translation test.
 - `tex/04e-inactive-obstructions-and-shelves.tex`: inactive local obstruction
   normal forms, jump shelves, lattice/excess tests, and construction
   envelopes.

@@ -1,0 +1,121 @@
+\begin{proposition}[Zero-time blocker translation alternative]
+\label{prop:zero-time-blocker-translation-alternative}
+Let \(\mathcal D\) be a finite set of off-corridor contact components, each
+marked as left-only, right-only, or interior.  Let \(K\subseteq\mathbb R^{\mathcal D}\)
+be the cone of allowed horizontal translation velocities:
+\[
+  u_D\geq0 \text{ for left-only }D,\qquad
+  u_D\leq0 \text{ for right-only }D,
+\]
+with no sign restriction for interior \(D\).
+Let \(\mathcal B\) be a finite set of active blocker contacts.  Each
+\(b\in\mathcal B\) is incident to one component \(D(b)\in\mathcal D\), and is
+assigned real numbers \(A_b\) and \(c_b\).  Think of
+\[
+  A_b+c_b u_{D(b)}
+\]
+as the first derivative of the chosen blocker margin when the corridor is
+given its fixed squeeze velocity and component \(D(b)\) is translated with
+horizontal velocity \(u_{D(b)}\).
+
+Exactly one of the following alternatives holds.
+\begin{enumerate}
+\item There is \(u\in K\) such that
+  \[
+    A_b+c_bu_{D(b)}>0
+    \qquad(b\in\mathcal B).
+  \]
+\item There are nonnegative multipliers \(\lambda_b\), not all zero, such
+  that
+  \[
+    \sum_{b\in\mathcal B}\lambda_bA_b\leq0,
+  \]
+  and, for each component \(D\),
+  \[
+    \sum_{b:D(b)=D}\lambda_b c_b
+    \begin{cases}
+      \leq 0, & D \text{ left-only},\\
+      \geq 0, & D \text{ right-only},\\
+      =0, & D \text{ interior}.
+    \end{cases}
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let \(C:\mathbb R^{\mathcal D}\to\mathbb R^{\mathcal B}\) be the linear map
+\[
+  (Cu)_b=c_bu_{D(b)},
+\]
+and write \(A=(A_b)_{b\in\mathcal B}\).  The first alternative is the strict
+feasibility of
+\[
+  Cu+A>0,\qquad u\in K.
+\]
+By the finite-dimensional strict Farkas alternative for a cone, this fails
+if and only if there is a nonzero vector
+\(\lambda\in\mathbb R_{\geq0}^{\mathcal B}\) such that
+\[
+  C^T\lambda\in K^\circ,
+  \qquad
+  \lambda\cdot A\leq0,
+\]
+where
+\[
+  K^\circ=\{v:v\cdot u\leq0\text{ for every }u\in K\}
+\]
+is the polar cone.  The polar cone conditions are exactly the displayed
+component inequalities: for a left-only component \(u_D\geq0\), so the
+\(D\)-coordinate of \(C^T\lambda\) is \(\leq0\); for a right-only component
+\(u_D\leq0\), it is \(\geq0\); and for an interior component, where \(u_D\)
+is unrestricted, it is \(0\).
+
+The two alternatives are incompatible.  If \(u\in K\) makes every
+\(A_b+c_bu_{D(b)}\) positive and such a nonzero \(\lambda\geq0\) existed,
+then
+\[
+  0<
+  \sum_b\lambda_b(A_b+c_bu_{D(b)})
+  =
+  \lambda\cdot A+(C^T\lambda)\cdot u
+  \leq0,
+\]
+because \(C^T\lambda\in K^\circ\).
+\end{proof}
+
+\begin{corollary}[External blockers have a zero-time dual obstruction]
+\label{cor:external-blockers-zero-time-dual-obstruction}
+In the branch-free corridor residual of
+Corollary~\ref{cor:branch-free-corridor-residual-trichotomy}, suppose the
+endpoint-blocker alternative and off-path-spanning alternative are excluded,
+and consider only the external internal blocker contacts of the third
+alternative.  Fix a first-order corridor squeeze and a compatible smooth
+side-axis chart for these external contacts.  For each off-corridor contact
+component \(D\), allow only a horizontal translation velocity, with sign
+restriction determined by whether \(D\) meets the left exposed side only, the
+right exposed side only, or neither side.
+
+Then either all current external blocker margins can be made strictly
+increasing to first order by choosing these component translations, or there
+is a nonzero nonnegative multiplier certificate supported on the current
+external blocker contacts and the one-sided component-translation restrictions
+as in Proposition~\ref{prop:zero-time-blocker-translation-alternative}.
+\end{corollary}
+
+\begin{proof}
+For each active external blocker contact \(b\), write the right derivative of
+the chosen smooth side-axis margin in the form
+\[
+  A_b+c_bu_{D(b)}.
+\]
+Here \(A_b\) is the derivative coming from the fixed corridor squeeze and the
+chosen chart, while \(c_b\) is the horizontal component of the selected margin
+covector acting on the rigid translation of the off-corridor component.  The
+off-path-spanning alternative is excluded, so no off-corridor contact
+component meets both exposed sides.  Hence each component has exactly one of
+the three allowed translation types: left-only, right-only, or interior.
+
+Applying
+Proposition~\ref{prop:zero-time-blocker-translation-alternative} to these
+linearized external blocker margins gives the stated dichotomy.
+\end{proof}
