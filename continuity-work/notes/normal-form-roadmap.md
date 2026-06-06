@@ -720,7 +720,9 @@ functions are continuous.  The shelf argument now gives a sharper local
 capacity statement:
 `cor:first-jump-exact-lower-count-collars` says that, at a first \(k\)-jump,
 every height in the open jump shelf has a left neighbourhood in which the
-capacity is exactly `k-1`.
+capacity is exactly `k-1`.  The equivalent wall formulation is
+`cor:first-jump-one-center-capacity-birth`: at each shelf height, the capacity
+jumps from exactly `k-1` just left of the wall to at least `k` at the wall.
 
 This converts the first-jump branch into a saturated-lower-count problem.  A
 possible next target is to compare a \(k\)-packing on the shelf wall with the

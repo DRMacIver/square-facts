@@ -215,7 +215,10 @@ The first concrete form is
 `cor:first-jump-exact-lower-count-collars`: for a first \(k\)-jump, every
 height in the open shelf has a left collar of rectangles with capacity exactly
 `k-1`.  Thus a first jump is not just a \(k\)-obstruction; immediately to its
-left it is a saturated \((k-1)\)-packing regime.
+left it is a saturated \((k-1)\)-packing regime.  Equivalently,
+`cor:first-jump-one-center-capacity-birth` says each shelf height sees the
+capacity jump from exactly `k-1` just left of the wall to at least `k` at the
+wall.
 
 ## Anti-Direction
 

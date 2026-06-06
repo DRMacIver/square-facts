@@ -771,3 +771,35 @@ Finally, the threshold-realizing \(k\)-packing in \(R_{a,b}\) is also a
 \((k-1)\)-packing, so \(\mathcal T_{k-1}(a)\leq b\).  Hence every
 \(y\in(b,c)\) lies in \((\mathcal T_{k-1}(a),c)\).
 \end{proof}
+
+\begin{corollary}[First jumps are one-center capacity births]
+\label{cor:first-jump-one-center-capacity-birth}
+Let \(k\geq2\), and suppose that \(\mathcal T_j\) is continuous for every
+\(j<k\).  If \(\mathcal T_k\) has a left jump at \(a>0\), put
+\[
+  b=\mathcal T_k(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Then, for every \(y\in(b,c)\), there is an \(\eta>0\) such that
+\[
+  \Nmax(a,y)\geq k
+  \qquad\text{but}\qquad
+  \Nmax(x,y)=k-1
+  \quad(a-\eta<x<a).
+\]
+Thus a first discontinuity can be viewed, at each height in its open shelf, as
+the birth of exactly one additional square center at the vertical wall
+\(x=a\).
+\end{corollary}
+
+\begin{proof}
+For \(y\in(b,c)\), the shelf equality in
+Proposition~\ref{prop:symmetric-shelf-at-jump} gives
+\[
+  \mathcal T_k(y)=a.
+\]
+Equivalently, \(\Nmax(a,y)\geq k\).  The exact \((k-1)\)-capacity statement
+on a left neighbourhood of \(a\) is precisely the final assertion of
+Corollary~\ref{cor:first-jump-exact-lower-count-collars}.
+\end{proof}
