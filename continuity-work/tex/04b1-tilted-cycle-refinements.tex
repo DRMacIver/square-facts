@@ -626,3 +626,38 @@ force outside angular compensation at \(r_q\), a contradiction.  Therefore at
 least one of the two adjacent tangential coefficients has absolute value at
 most \(1/\sqrt2\).
 \end{proof}
+
+\begin{corollary}[Clean large side transitions export transport]
+\label{cor:clean-large-side-transitions-export-transport}
+In the situation of
+Corollary~\ref{cor:clean-tilted-cycles-torque-gated-ratio-inversion}, let
+\(q\) be a side-transition index:
+\[
+  \varepsilon(m_{q-1})_x\,\varepsilon(m_q)_x<0 .
+\]
+If
+\[
+  |t_{q-1}|>\frac1{\sqrt2}
+  \qquad\text{and}\qquad
+  |t_q|>\frac1{\sqrt2},
+\]
+then at least one of the two incident selected normals \(m_{q-1}\) and
+\(m_q\) is not transported with the turning square \(Q_{r_q}\).  Since each
+chosen side-axis normal is transported with one of the two endpoint squares,
+at least one incident side-axis choice is transported with the corresponding
+neighbouring square \(Q_{r_{q-1}}\) or \(Q_{r_{q+1}}\).
+\end{corollary}
+
+\begin{proof}
+If both incident selected normals were transported with \(Q_{r_q}\), then
+Corollary~\ref{cor:clean-transported-side-transitions-small-tangency} would
+give
+\[
+  \min\{|t_{q-1}|,|t_q|\}\leq \frac1{\sqrt2},
+\]
+contrary to the displayed large-tangency hypothesis.  Thus at least one
+incident selected normal is not transported with \(Q_{r_q}\).  The final
+sentence follows from the side-axis chart convention in
+Lemma~\ref{lem:side-axis-charts-finite-local-cover}: each selected separating
+axis is a side axis of one of the two endpoint squares.
+\end{proof}

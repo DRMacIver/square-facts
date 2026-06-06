@@ -101,6 +101,10 @@ Tilted-cycle branch:
 - `cor:clean-transported-side-transitions-small-tangency` says that, in the
   clean survivor, every side transition with double transport by the turning
   square has a small adjacent tangency;
+- `cor:clean-large-side-transitions-export-transport` rewrites the same
+  constraint in the useful contrapositive form: a clean side transition with
+  both adjacent tangencies larger than `1/sqrt(2)` must transport at least one
+  incident selected axis with the neighbouring endpoint;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
@@ -170,7 +174,8 @@ Horizontal-span branch:
    component coupling at torque-gated side transitions.  The current transport
    filter says that clean double-transport side transitions require a small
    adjacent tangency, so the next subcase is the complementary restricted
-   transport pattern at large-tangency gates.
+   transport pattern at large-tangency gates: the selected axis must be
+   exported to a neighbouring endpoint on at least one side of the gate.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

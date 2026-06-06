@@ -278,6 +278,11 @@ What is known:
   the clean survivor: every torque-gated side transition with both normals
   transported by the turning square has at least one adjacent tangential
   coefficient of size at most `1/sqrt(2)`;
+- `cor:clean-large-side-transitions-export-transport` is the contrapositive
+  form needed for cycle-level bookkeeping: every clean side transition whose
+  two adjacent tangencies are both larger than `1/sqrt(2)` must transport at
+  least one incident selected axis with the corresponding neighbouring square,
+  not with the turning square;
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -327,6 +332,7 @@ Primary labels:
 - `cor:clean-tilted-cycles-torque-gated-ratio-inversion`
 - `cor:large-transported-tangencies-force-compensation`
 - `cor:clean-transported-side-transitions-small-tangency`
+- `cor:clean-large-side-transitions-export-transport`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -394,7 +400,12 @@ side-transition is transported on both incident edges by the turning square,
 then one adjacent tangential coefficient is at most `1/sqrt(2)`.  Thus any
 clean cycle whose torque-gated side transitions are all adjacent to large
 tangencies must avoid double transport at those gates, forcing a restricted
-transport pattern.
+transport pattern.  Equivalently, by
+`cor:clean-large-side-transitions-export-transport`, such large gates export
+at least one incident selected axis to a neighbouring endpoint.  The next
+cycle-level question is whether these exported transport choices can be
+arranged around every large gate without creating a tangential transition,
+vertical axis, or outside angular compensation.
 
 ## Horizontal Selected-Axis Spans
 

@@ -139,7 +139,11 @@ incident normals at a normal-turning vertex are transported by the turning
 square and both adjacent same-sign tangencies are larger than `1/sqrt(2)`,
 then outside angular compensation is forced.  Hence a clean side transition
 with double transport has a small adjacent tangency, and any large-tangency
-clean gate must use a restricted transport pattern.
+clean gate must use a restricted transport pattern: at least one incident
+selected axis is transported with the neighbouring endpoint.  The next
+cycle-level question is whether these exported transport choices can be
+arranged around every large gate without creating a tangential transition,
+vertical axis, or outside angular compensation.
 
 ### 5. Dual Height-Slack Certificate
 
