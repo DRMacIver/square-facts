@@ -2026,7 +2026,15 @@ support graph has horizontal side axis:
   (n_e)_y=0 .
 \]
 Moreover the two subtrees separated by \(e\) have nonzero left-minus-right
-support imbalance.
+support imbalance, and the multiplier on \(e\) is exactly the absolute
+imbalance:
+\[
+  \mu_e
+  =
+  \left|
+  \sum_{r\in U\cap L}\alpha_r-\sum_{r\in U\cap R}\beta_r
+  \right| .
+\]
 \end{corollary}
 
 \begin{proof}
@@ -2038,7 +2046,8 @@ positive-stress edges internal to \(U\) cancel in the cut-balance identity.
 The displayed signed formula is therefore exactly the cut-balance identity for
 \(U\).  Since \(\mu_e>0\) and \(n_e\) is a unit vector, the right hand side is
 nonzero.  It is equal to a scalar multiple of \(e_x\), so \((n_e)_y=0\), and
-the scalar multiplying \(e_x\) is nonzero.
+the scalar multiplying \(e_x\) is nonzero.  Taking norms of the displayed
+vector identity gives the formula for \(\mu_e\).
 \end{proof}
 
 \begin{corollary}[Leaves of stressed components are horizontally supported]
@@ -2430,7 +2439,9 @@ available tilted or locked contacts.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
-edge axis itself to be horizontal.
+edge axis itself to be horizontal.  Thus a tree stress has no independent edge
+weights: once the exposed support multipliers are fixed, each edge multiplier
+is the absolute support imbalance across its cut.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.
@@ -7157,7 +7168,9 @@ this to a constrained left-to-right stressed tree.  The flux identity
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} then gives a
 component-level invariant for such trees: each edge transmits exactly the
 exposed left-minus-right load of one side of the cut, and the full vector
-identity forces every stressed edge of the tree to be horizontal.  Finally,
+identity forces every stressed edge of the tree to be horizontal, with
+multiplier equal to the absolute support imbalance across that edge cut.
+Finally,
 Corollary~\ref{cor:regular-inactive-forest-stress-constrained-tree} records the
 same condition directly for regular inactive-minimizer charts.  This is the
 cleanest possible endpoint for the current approach: contact data would appear
