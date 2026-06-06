@@ -67,6 +67,10 @@ Tilted-cycle branch:
 - `cor:tilted-cycles-side-or-sign-variation` packages these one-sided
   obstructions as a dichotomy: every directed tilted cycle has either
   tangential sign variation or selected axes leaning to both horizontal sides;
+- `cor:tilted-cycles-have-transition-indices` localizes this variation at
+  least twice around the cycle, giving either tangential sign transitions or
+  horizontal-side transitions of selected axes; the latter are normal-turning
+  vertices unless a vertical selected axis is incident;
 - `cor:directed-tilted-cycles-normal-turning` says the upward selected axis
   cannot be constant around the cycle, so every directed tilted cycle has at
   least two normal-turning vertices;
@@ -133,7 +137,7 @@ Horizontal-span branch:
    remaining difficulty is transported-normal torque arms with free tangential
    center offsets.  After subtracting the bounded support corrections, these
    offsets are constrained by the tangential-closure identity, the
-   downward-tangency imbalance, and the side-or-sign variation dichotomy; they
+   downward-tangency imbalance, and the side/sign transition indices; they
    should either force an
    off-cycle/support-sign angular compensation term or feed a horizontal span
    obstruction.

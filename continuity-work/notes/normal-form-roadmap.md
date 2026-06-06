@@ -239,6 +239,10 @@ What is known:
   `cor:tilted-cycles-side-or-sign-variation` packages this as a dichotomy:
   every directed tilted cycle has either tangential sign variation or
   selected axes leaning to both horizontal sides;
+- `cor:tilted-cycles-have-transition-indices` turns this into at least two
+  cyclic transition indices: either tangential sign transitions, or
+  horizontal-side transitions of selected axes, the latter being
+  normal-turning vertices unless a vertical selected axis is incident;
 - no directed tilted cycle has one constant upward selected axis throughout;
   hence every such cycle has at least two normal-turning vertices where
   adjacent cycle edges use distinct upward selected axes;
@@ -273,6 +277,7 @@ Primary labels:
 - `cor:one-sided-tilted-cycles-tangential-sign-change`
 - `cor:one-sign-tangency-forces-two-sided-axes`
 - `cor:tilted-cycles-side-or-sign-variation`
+- `cor:tilted-cycles-have-transition-indices`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -314,10 +319,10 @@ center offset of the contact, up to a bounded support correction.  The
 transported terms are the hard case, but
 `cor:directed-tilted-cycles-tangential-closure` shows that the same tangential
 coefficients are globally constrained by cycle closure.  A promising next
-lemma would use the stronger downward-tangency imbalance and the packaged
-side-or-sign variation dichotomy to show that global cancellation of those
-tangential offsets around a directed tilted cycle forces either a
-repeated/degenerate axis pattern or an off-cycle compensating contact.
+lemma would use the stronger downward-tangency imbalance and the transition
+indices from the side-or-sign variation dichotomy to show that global
+cancellation of those tangential offsets around a directed tilted cycle forces
+either a repeated/degenerate axis pattern or an off-cycle compensating contact.
 
 ## Horizontal Selected-Axis Spans
 

@@ -101,7 +101,9 @@ horizontal side, then those tangential coefficients must also change sign; and
 if the tangential coefficients have one weak sign, the axes must lean to both
 horizontal sides.  Thus every directed tilted cycle has a packaged
 side-or-sign variation: either tangential signs vary, or selected axes lean
-to both horizontal sides.  The
+to both horizontal sides.  This variation occurs at transition indices around
+the cycle, and selected-axis side transitions are normal-turning vertices
+unless a vertical selected axis is incident.  The
 current local alternative is explicit: either the two incident cycle margins
 balance angularly by themselves, or off-cycle stressed margins/support-sign
 terms compensate.  The angular derivatives are now identified with tangential

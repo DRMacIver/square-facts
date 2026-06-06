@@ -167,3 +167,52 @@ every \(q\), or \(t_q\leq0\) for every \(q\).  In that case
 Corollary~\ref{cor:one-sign-tangency-forces-two-sided-axes} gives the second
 alternative.
 \end{proof}
+
+\begin{corollary}[Tilted cycles have transition indices]
+\label{cor:tilted-cycles-have-transition-indices}
+In the situation of
+Corollary~\ref{cor:directed-tilted-cycles-tangential-closure}, at least one of
+the following holds.
+\begin{enumerate}
+\item There are at least two indices \(q\), read modulo \(m\), such that
+\[
+  t_{q-1}t_q\leq0
+\]
+and \(t_{q-1},t_q\) are not both zero.
+\item There are at least two indices \(q\), read modulo \(m\), such that
+\[
+  (m_{q-1})_x(m_q)_x\leq0
+\]
+and \((m_{q-1})_x,(m_q)_x\) are not both zero.  At each such index, either
+\(m_{q-1}\ne m_q\), so \(r_q\) is a normal-turning vertex of the directed
+cycle, or one of the two incident selected axes is vertical.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:tilted-cycles-side-or-sign-variation}, either the
+tangential coefficients take both strict signs, or the \(x\)-components of the
+upward selected axes take both strict signs.
+
+We use the same elementary cyclic fact in both cases: if a finite cyclic
+sequence of real numbers has at least one positive term and at least one
+negative term, then at least two adjacent pairs cross or touch zero with one
+nonzero endpoint.  Indeed, begin at a positive term and move cyclically until
+the first negative term; the adjacent pair where the sequence first leaves the
+nonnegative side has product at most zero and is not the pair \(0,0\).  Moving
+on from that negative term until the sequence next reaches a positive term
+gives a second such adjacent pair.
+
+Apply this cyclic fact to the sequence \(t_0,\ldots,t_{m-1}\) in the first
+case, and to the sequence
+\((m_0)_x,\ldots,(m_{m-1})_x\) in the second case.  This gives the displayed
+transition indices.
+
+For an axis-transition index, if neither incident selected axis is vertical
+and \(m_{q-1}=m_q\), then their \(x\)-components are equal and nonzero, so
+their product is positive.  This contradicts the displayed transition
+inequality.  Hence either one incident selected axis is vertical, or
+\(m_{q-1}\ne m_q\).  The latter is exactly the normal-turning condition at
+the vertex \(r_q\).
+\end{proof}

@@ -162,7 +162,9 @@ tangential coefficients have one weak sign,
 `cor:one-sign-tangency-forces-two-sided-axes` forces the axes to lean to both
 horizontal sides.  The packaged label
 `cor:tilted-cycles-side-or-sign-variation` records the resulting
-side-or-sign variation dichotomy.
+side-or-sign variation dichotomy, and
+`cor:tilted-cycles-have-transition-indices` localizes the variation to
+transition indices around the cycle.
 
 ### Contacts are one-sided
 
