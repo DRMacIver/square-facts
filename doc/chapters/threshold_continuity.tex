@@ -175,6 +175,26 @@ each analytic threshold arc lies in the zero set of some nonzero
 \(P(A,B)\in\mathbb Q[A,B]\).
 \end{proof}
 
+\begin{lemma}[Isolated semialgebraic points are algebraic]
+\label{lem:isolated-semialgebraic-points-algebraic}
+Let \(F\subset \mathbb R\) be a subfield, and let
+\(S\subseteq\mathbb R\) be a one-variable semialgebraic set defined over
+\(F\).  If \(b\) is an isolated point of \(S\), or a one-sided endpoint of
+\(S\), then \(b\) is algebraic over \(F\).
+\end{lemma}
+
+\begin{proof}
+By quantifier elimination, membership in \(S\) is given by a finite Boolean
+combination of polynomial equalities and strict inequalities with coefficients
+in \(F\).  If \(b\) were transcendental over \(F\), then no nonzero polynomial
+over \(F\) could vanish at \(b\).  The finitely many nonzero polynomials
+appearing in the formula would therefore all keep the same sign on some
+neighbourhood of \(b\).  Thus the truth value of the formula would be constant
+on that neighbourhood, contradicting the assertion that \(b\) is an isolated
+point or a one-sided endpoint of \(S\).  Hence some nonzero polynomial over
+\(F\) vanishes at \(b\).
+\end{proof}
+
 \begin{corollary}[Algebraic jump data]
 \label{cor:threshold-jump-data-algebraic}
 For each fixed \(k\), if \(\mathcal T_k\) has a left jump at \(a\), then the
@@ -196,12 +216,13 @@ the jump abscissa \(a\) is algebraic.
 
 The graph is a function, so the point \((a,\mathcal T_k(a))\) is a
 zero-dimensional section over the algebraic base point \(A=a\); its
-\(B\)-coordinate is therefore algebraic.  The left limit is the
-\(B\)-coordinate of a boundary point in the closure of the graph cell
-approaching \(A=a\) from the left.  Equivalently, after substituting the
-algebraic value \(A=a\) into the relevant algebraic section polynomial, the
-possible limiting \(B\)-coordinates are roots of a nonzero polynomial over
-\(\mathbb Q(a)\).  Hence the left limit is algebraic as well.
+\(B\)-coordinate is therefore algebraic.  The left limit is a one-sided
+endpoint of the vertical fibre at \(A=a\) of the semialgebraic closure of the
+graph cell approaching from the left.  This fibre is a one-variable
+semialgebraic set over \(\mathbb Q(a)\), so
+Lemma~\ref{lem:isolated-semialgebraic-points-algebraic} shows that the limiting
+\(B\)-coordinate is algebraic over \(\mathbb Q(a)\), and hence algebraic over
+\(\mathbb Q\).
 \end{proof}
 
 \begin{corollary}[Transcendental widths are continuity points]
@@ -295,14 +316,16 @@ cells, each is a real-analytic graph contained in a section of one of the
 projection polynomials of the decomposition, so it lies on a nonzero
 polynomial curve \(P(A,B)=0\) with rational coefficients.
 
-If \(A=a\) is fixed and \(b\) is an isolated locally minimal height, then the
-cell decomposition places \((a,b)\) either on one of these algebraic arcs or
-in a zero-dimensional section over \(A=a\).  In the arc case, substituting
-\(A=a\) into the corresponding section polynomial gives a nonzero polynomial
-over \(\mathbb Q(a)\) with root \(b\).  In the zero-dimensional case, the CAD
-section polynomial over \(A=a\) gives the same conclusion.  Hence \(b\) is
-algebraic over \(\mathbb Q(a)\), and is real algebraic when \(a\) is real
-algebraic.
+Now fix \(A=a\).  The fibre
+\[
+  \{Y:(a,Y)\in \overline{E_\tau}\}
+\]
+is a one-variable semialgebraic set over \(\mathbb Q(a)\).  If \(b\) is an
+isolated locally minimal height for the active type at this width, then \(b\)
+is an isolated point or a one-sided endpoint of this fibre.  By
+Lemma~\ref{lem:isolated-semialgebraic-points-algebraic}, \(b\) is algebraic
+over \(\mathbb Q(a)\).  If \(a\) is real algebraic, then \(\mathbb Q(a)\) is
+an algebraic extension of \(\mathbb Q\), so \(b\) is real algebraic.
 \end{proof}
 
 \begin{remark}[Contact graphs versus active types]
