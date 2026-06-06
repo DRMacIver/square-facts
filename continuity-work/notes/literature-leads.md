@@ -27,6 +27,168 @@ The best leads are adjacent:
 The most promising follow-up is to recast the current horizontal/tilted stress
 trichotomy as a tensegrity-style prestress or second-order rigidity statement.
 
+## Fourth Pass: Continuity, Triviality, and Stress Tests
+
+Search date: 2026-06-06.
+
+This pass looked for a theorem that would turn the existing compactness and
+semialgebraic structure into continuity of `T_k`.  I did not find one.  The
+better conclusion is that the standard theorems isolate exactly the missing
+geometric input.
+
+### Parametric optimization
+
+Berge-type maximum theorems say that value functions are continuous when the
+objective is continuous and the feasible-set correspondence is continuous, in
+the upper- and lower-hemicontinuous sense.  In our setting compactness gives
+the easy half: limiting feasible configurations stay feasible at the limiting
+width/height, which is the right-continuity argument already in the chapter.
+The hard half is lower hemicontinuity from the left: can every width-`a`
+threshold packing be approximated by nearby width-`a' < a` threshold packings
+without increasing height?  That is precisely the left-squeezing problem.
+
+Continuity implication: citing a maximum theorem will not prove the result, but
+it gives a clean conceptual restatement.  A jump at `a` is exactly a failure of
+the feasible packing correspondence to be lower hemicontinuous from the left at
+height `T_k(a)`.
+
+Source:
+
+- Eugene A. Feinberg, Pavlo O. Kasyanov, and David N. Kraemer, "Continuity of
+  Parametric Optima for Possibly Discontinuous Functions and Noncompact
+  Decision Sets", arXiv:2109.06299.
+  <https://arxiv.org/abs/2109.06299>
+
+### Semialgebraic triviality
+
+The semialgebraic literature is useful for finiteness, not for the missing
+inequality.  Hardt triviality says that a semialgebraic family has finitely many
+definably trivial fiber types over a finite partition of parameter space.  Basu
+and Vorobjov's discussion is a convenient reference point: after partitioning,
+fibers over each piece are definably homeomorphic.  Drusvyatskiy--Ioffe--Lewis
+also give a useful generic-optimization warning: typical semialgebraic
+optimization problems have analytic active manifolds, strict complementarity,
+and second-order conditions.  Our possible jumps are therefore nongeneric
+boundary events, which fits the stress-certificate approach.
+
+Continuity implication: this supports the finite branch/wall picture and the
+piecewise algebraic statements.  It still cannot rule out a jump, because a
+semialgebraic lower envelope can be right-continuous and have a finite upward
+jump.  The theorem to prove remains geometric: the relevant wall fibers must
+have a left squeeze.
+
+Sources:
+
+- Saugata Basu and Nicolai Vorobjov, "On the Number of Homotopy Types of
+  Fibres of a Definable Map", arXiv:math/0605517.
+  <https://www.math.purdue.edu/~sbasu/definable.pdf>
+- Saugata Basu, "Algorithms in Real Algebraic Geometry: A Survey",
+  arXiv:1409.1534.
+  <https://arxiv.org/abs/1409.1534>
+- Dmitriy Drusvyatskiy, Adrian S. Lewis, and Alexander D. Ioffe, "Generic
+  Minimizing Behavior in Semialgebraic Optimization", SIAM Journal on
+  Optimization 25(2), 1164--1194 (2015).
+  <https://epubs.siam.org/doi/10.1137/15M1020770>
+
+### Rigidity and jamming
+
+The rigidity/jamming literature remains the best match for the current proof
+shape.  Connelly--Whiteley define prestress stability and second-order rigidity
+for tensegrity frameworks, with stress tests combining self-stresses and
+first-order flexes.  Power gives a modern finite-framework proof path in which
+prestress stability implies continuous rigidity.  Donev--Torquato--Stillinger--
+Connelly formulate jamming tests as linear programs over contact networks,
+which is very close to the finite-order squeeze LPs in the continuity notes.
+
+The translation is not literal.  Our contacts are side-axis inequalities for
+rotating squares, with boundary support reactions and angular stationarity.
+Still, the dictionary is strong:
+
+- selected side-axis contacts are struts;
+- support-sign terms are external supports/reactions;
+- normalized span stresses are equilibrium stresses with a horizontal load;
+- the remaining tilted-cycle branch looks like a second-order/prestress
+  obstruction carried by angular torque at normal-turning vertices.
+
+Continuity implication: a promising next task is to formulate an explicit
+"no prestress-stable span obstruction" lemma in the side-axis chart.  The
+stress component already gives the equilibrium certificate.  What is missing is
+a second-order sign calculation showing that every support-sign-regular tilted
+cycle either admits a left squeeze or exports load to a horizontal/span
+obstruction already covered by the path analysis.
+
+Sources:
+
+- Robert Connelly and Walter Whiteley, "Second-Order Rigidity and Prestress
+  Stability for Tensegrity Frameworks", SIAM Journal on Discrete Mathematics
+  9(3), 453--491 (1996).
+  <https://pi.math.cornell.edu/~connelly/pdf/10.1137_S0895480192229236.pdf>
+- Stephen Power, "Equilibrium stresses and rigidity for infinite tensegrities
+  and frameworks", arXiv:2207.14369.
+  <https://arxiv.org/abs/2207.14369>
+- Aleksandar Donev, Salvatore Torquato, Frank H. Stillinger, and Robert
+  Connelly, "A Linear Programming Algorithm to Test for Jamming in Hard-Sphere
+  Packings", arXiv:cond-mat/0208502.
+  <https://arxiv.org/abs/cond-mat/0208502>
+- Robert Connelly, Steven J. Gortler, and Louis Theran, "Rigidity for sticky
+  disks", arXiv:1809.02006.
+  <https://arxiv.org/abs/1809.02006>
+
+### Square-packing-specific leads
+
+Nagamochi's rectangle paper is directly about unit squares in rectangles, but
+it gives global counting upper bounds rather than local continuity.  It may be
+useful for exact strip ranges and endpoint sanity checks.
+
+Dewar's contact-count paper is about homothetic square packings with various
+side lengths and includes generic contact-count phenomena.  It is mostly a
+cautionary lead for us: equal unit squares are deliberately nongeneric, so
+generic sparse-contact conclusions should not be expected to transfer.
+
+The hard-square slit-confinement paper is not our finite center-threshold
+problem, but it is a striking external confirmation of the horizontal/tilted
+phase split.  The close-packing phases are parallel rows, tilted stacked
+structures, and row/tilt hybrids.  The paper also explicitly warns that if only
+centres are confined and orientations are unrestricted, tilted structures
+destabilize parallel phases; that is much closer to our center-rectangle model
+than ordinary container packing is.
+
+Sources:
+
+- Hiroshi Nagamochi, "Packing Unit Squares in a Rectangle", Electronic Journal
+  of Combinatorics 12(1), R37 (2005).
+  <https://www.combinatorics.org/ojs/index.php/eljc/article/view/v12i1r37>
+- Sean Dewar, "How many contacts can exist between oriented squares of various
+  sizes?", arXiv:2210.10422.
+  <https://arxiv.org/abs/2210.10422>
+- Gustavo Bautista-Carbajal, Peter Gurin, Szabolcs Varga, and Gerardo
+  Odriozola, "Phase diagram of hard squares in slit confinement", Scientific
+  Reports 8, 8886 (2018).
+  <https://www.nature.com/articles/s41598-018-26922-3>
+
+### Updated strategy from this pass
+
+The outside literature strengthens, rather than replaces, the current local
+program:
+
+1. Rephrase the continuity theorem as lower hemicontinuity of the feasible
+   packing correspondence from the left.
+2. Use Hardt/semialgebraic triviality only to justify finite branch/wall
+   reductions; do not expect it to rule out jumps.
+3. Continue translating the stress certificates into tensegrity language,
+   especially second-order/prestress tests on the remaining tilted-cycle branch.
+4. Treat exact square-packing catalogues and confined-square phase diagrams as
+   motif checks, not as proof engines.
+
+The most concrete next lemma suggested by this pass is:
+
+> A support-sign-regular tilted vertical-flux cycle cannot be a prestress-stable
+> obstruction to decreasing width unless its second-order angular load is
+> exported through an all-horizontal span component.
+
+This is close to the current torque-opposition and tangential-closure
+corollaries, and it avoids enumerating contact graphs.
+
 ## Third Pass: Literature Search for Continuity Strategy
 
 Search date: 2026-06-06.
