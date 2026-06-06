@@ -2148,6 +2148,33 @@ made entirely of edges with \(\phi\ne0\).  This cycle is contained in the same
 stress-support component \(C\), and all of its selected side axes are tilted.
 \end{proof}
 
+\begin{corollary}[Regular inactive minimizers have tilted cycles or horizontal spans]
+\label{cor:regular-inactive-tilted-cycle-or-horizontal-span}
+In the situation of
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress}, suppose the
+chosen smooth active chart is regular and every active separation constraint
+is a side-axis margin as in
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  Then, for the
+normalized KKT stress supplied by
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}, at least one of the
+following alternatives holds.
+\begin{enumerate}
+\item A stress-support component meeting both exposed sides contains a cycle
+all of whose edges have tilted selected side axes.
+\item A stress-support component meeting both exposed sides has positive total
+support multiplier on each side and every stressed edge in that component has
+horizontal selected side axis.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Regularity gives a normalized KKT span stress by
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.  With the stated
+side-axis margin hypothesis, this stress satisfies the force-balance setting of
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  Apply
+Corollary~\ref{cor:span-stress-tilted-cycle-or-horizontal-span}.
+\end{proof}
+
 \begin{corollary}[Tree stress edges are horizontal cut fluxes]
 \label{cor:tree-stress-edges-carry-cut-flux}
 In the situation of
@@ -2711,6 +2738,9 @@ Corollary~\ref{cor:span-stress-tilted-cycle-or-horizontal-span}: a normalized
 span stress has either a tilted stressed cycle in a left-to-right stress
 component, or a left-to-right stress component whose selected stressed axes are
 all horizontal.
+Corollary~\ref{cor:regular-inactive-tilted-cycle-or-horizontal-span} records
+the same dichotomy directly for regular inactive-minimizer charts with
+side-axis margins.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -7442,7 +7472,10 @@ vertical circulation.
 Corollary~\ref{cor:span-stress-tilted-cycle-or-horizontal-span} then reduces
 the left-to-right part of any normalized span stress to two possibilities: a
 tilted stressed cycle, or a spanning stress component whose selected stressed
-axes are all horizontal.  Equivalently, by
+axes are all horizontal.
+Corollary~\ref{cor:regular-inactive-tilted-cycle-or-horizontal-span} is the
+corresponding necessary condition for regular inactive-minimizer charts.
+Equivalently, by
 Corollary~\ref{cor:normalized-span-stress-cycle-or-horizontal-leaf}, a stressed
 span either contains a cyclic core or is a tree span whose stressed edges are
 all horizontal; in the acyclic case,
