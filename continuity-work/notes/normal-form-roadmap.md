@@ -655,7 +655,8 @@ the determinant inequality
 The final balanced filter is
 `prop:genuine-balanced-triples-determinant-sign`: a genuine balanced
 three-contact circuit has three cyclic determinants with one common nonzero
-sign; a collinear balance hides a two-contact zero-sum subcertificate.
+sign; a collinear balance hides a two-contact zero-sum subcertificate.  The
+combined endpoint is `cor:finite-external-core-checklist`.
 Writing `c = 1/2 + 1/sqrt(2)`, the integer contact-count condition is empty
 in the explicit span intervals
 `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by

@@ -209,6 +209,7 @@ The balanced three-contact branch is filtered by
 `cor:balanced-external-cores-determinant-triples`: a genuine triple has all
 three cyclic determinants nonzero with one common sign; otherwise it contains
 a two-contact zero-sum subcertificate.
+These filters are packaged as `cor:finite-external-core-checklist`.
 
 Target theorem shape:
 

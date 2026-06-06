@@ -115,7 +115,8 @@ mixed-pair determinant gate
 `prop:mixed-two-contact-cores-determinant-gate` gives the next target before
 the balanced three-contact case, and
 `prop:genuine-balanced-triples-determinant-sign` turns that final case into a
-cyclic determinant-sign test.
+cyclic determinant-sign test.  These filters are now packaged as
+`cor:finite-external-core-checklist`.
 
 ### 4. Tilted Cycles
 

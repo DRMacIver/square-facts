@@ -292,3 +292,62 @@ Corollary~\ref{cor:external-blocker-core-trichotomy}.  The final sentence is
 the contrapositive of the first assertion, with the collinear case accounted
 for by the two-contact zero-sum alternative in the proposition.
 \end{proof}
+
+\begin{corollary}[Finite external core checklist]
+\label{cor:finite-external-core-checklist}
+In the setting of
+Corollary~\ref{cor:clean-external-residuals-need-zero-time-dual-obstruction},
+fix the corridor squeeze and the compatible side-axis charts.  Then there is
+a single off-corridor contact component \(D\) for which at least one of the
+following explicit normal-work patterns occurs.
+\begin{enumerate}
+\item There is a one-contact candidate as in
+Definition~\ref{def:one-contact-compatible-external-blockers}.
+\item There is an opposite-normal pair \(b_+,b_-\) incident to \(D\), with
+\[
+  (n_{b_+})_x>0,\qquad (n_{b_-})_x<0,
+\]
+which satisfies
+\[
+  \Delta(b_+,b_-)\leq0
+\]
+and the following side-specific work signs:
+\[
+\begin{array}{c|c}
+D \text{ type} & \text{required work signs}\\
+\hline
+\text{interior} & \text{none beyond the determinant gate}\\
+\text{left-only} & A_{b_+}\leq0,\quad A_{b_-}>0\\
+\text{right-only} & A_{b_-}\leq0,\quad A_{b_+}>0 .
+\end{array}
+\]
+\item There are three contacts \(b_1,b_2,b_3\) incident to \(D\).  Their
+balanced-triple determinants \(D_1,D_2,D_3\), as defined in
+Definition~\ref{def:balanced-triple-determinants}, are all nonzero and have
+one common sign.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:clean-external-residuals-need-zero-time-dual-obstruction}
+and
+Corollary~\ref{cor:external-blocker-core-trichotomy}, the clean external
+branch carries a one-contact core, a genuine mixed two-contact core, or a
+balanced three-contact core on one component \(D\).
+
+In the one-contact case,
+Corollary~\ref{cor:one-contact-external-cores-explicit} gives the first
+alternative.  In the genuine mixed two-contact case,
+Proposition~\ref{prop:mixed-two-contact-cores-determinant-gate} gives the
+second alternative, including the side-specific work signs.
+
+It remains to handle the balanced three-contact case.  If no pair inside the
+balanced core supports a positive zero-sum subcertificate, then
+Corollary~\ref{cor:balanced-external-cores-determinant-triples} gives the
+third alternative.  If such a two-contact zero-sum subcertificate exists,
+then Proposition~\ref{prop:two-contact-blocker-cores-mixed} applies to it:
+either it contains a one-contact certificate, giving the first alternative,
+or it is a genuine mixed two-contact core, giving the second alternative by
+Proposition~\ref{prop:mixed-two-contact-cores-determinant-gate}.
+\end{proof}

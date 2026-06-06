@@ -292,6 +292,10 @@ The balanced branch is now also a finite determinant test:
 triple has the three cyclic determinants all nonzero with one common sign.
 If a balanced triple is collinear instead, or fails this test, then it hides a
 two-contact zero-sum subcertificate.
+The packaged endpoint is `cor:finite-external-core-checklist`: in the clean
+external branch, one of exactly three finite normal-work patterns must occur:
+a one-contact bad-normal candidate, a determinant-gated opposite-normal pair,
+or a genuine balanced determinant triple.
 
 A remaining positive-time statement may still be useful in less clean
 branches:
