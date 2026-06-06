@@ -58,6 +58,9 @@ Tilted-cycle branch:
   signed vertical imbalance: some tangential displacement must have negative
   vertical component, and the total tangential size is bounded below by the
   total upward normal contribution;
+- `cor:one-sided-tilted-cycles-tangential-sign-change` adds that if the
+  upward selected axes all lean weakly to the same horizontal side, then the
+  tangential coefficients must change sign;
 - `cor:directed-tilted-cycles-normal-turning` says the upward selected axis
   cannot be constant around the cycle, so every directed tilted cycle has at
   least two normal-turning vertices;
@@ -123,8 +126,9 @@ Horizontal-span branch:
    vertex.  The fixed-normal arms are now bounded support offsets, so the main
    remaining difficulty is transported-normal torque arms with free tangential
    center offsets.  After subtracting the bounded support corrections, these
-   offsets are constrained by the tangential-closure identity and the
-   downward-tangency imbalance; they should either force an
+   offsets are constrained by the tangential-closure identity, the
+   downward-tangency imbalance, and the one-sided sign-change obstruction;
+   they should either force an
    off-cycle/support-sign angular compensation term or feed a horizontal span
    obstruction.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by

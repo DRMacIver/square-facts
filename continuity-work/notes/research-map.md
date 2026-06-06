@@ -96,7 +96,8 @@ arms are tied to a global cycle identity rather than being independent local
 parameters.  In fact the tangential coefficients have a forced downward
 imbalance: some edge has tangential displacement with negative vertical
 component, and the total tangential size is bounded below by the upward normal
-contribution.  The
+contribution.  If the upward selected axes all lean weakly to the same
+horizontal side, then those tangential coefficients must also change sign.  The
 current local alternative is explicit: either the two incident cycle margins
 balance angularly by themselves, or off-cycle stressed margins/support-sign
 terms compensate.  The angular derivatives are now identified with tangential

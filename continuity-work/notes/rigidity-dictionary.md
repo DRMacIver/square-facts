@@ -155,7 +155,9 @@ label `cor:transported-torque-arms-tangential-offsets` records that split as
 closure law for those center offsets, and
 `cor:directed-tilted-cycles-downward-tangency` strengthens it to a signed
 vertical imbalance: the tilted cycle must spend downward tangential motion to
-cancel its strict upward normal contribution.
+cancel its strict upward normal contribution.  When the upward selected axes
+lean to one horizontal side, `cor:one-sided-tilted-cycles-tangential-sign-change`
+also forces the tangential coefficients to take both signs.
 
 ### Contacts are one-sided
 

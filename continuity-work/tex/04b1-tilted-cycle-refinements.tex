@@ -65,3 +65,41 @@ Finally,
 The remaining inequalities follow from \(\ell_q\geq1\) and averaging over
 the \(m\) cycle edges.
 \end{proof}
+
+\begin{corollary}[One-sided tilted cycles need tangential sign changes]
+\label{cor:one-sided-tilted-cycles-tangential-sign-change}
+In the situation of
+Corollary~\ref{cor:directed-tilted-cycles-tangential-closure}, suppose that
+the upward selected axes all lean weakly to the same horizontal side.
+\begin{enumerate}
+\item If \((m_q)_x\geq0\) for every \(q\), then some tangential coefficient is
+positive and some tangential coefficient is negative.
+\item If \((m_q)_x\leq0\) for every \(q\), then some tangential coefficient is
+positive and some tangential coefficient is negative.
+\end{enumerate}
+More precisely, in the first case there is an edge with \(t_q<0\) and
+\((m_q)_x>0\), and another edge with \(t_p>0\).  In the second case there is
+an edge with \(t_q>0\) and \((m_q)_x<0\), and another edge with \(t_p<0\).
+\end{corollary}
+
+\begin{proof}
+Assume first that \((m_q)_x\geq0\) for every \(q\).  By
+Corollary~\ref{cor:directed-tilted-cycles-downward-tangency}, some edge
+satisfies \(t_q(m_q)_x<0\).  Since \((m_q)_x\geq0\), this edge has
+\((m_q)_x>0\) and \(t_q<0\).
+
+The second scalar identity from
+Corollary~\ref{cor:directed-tilted-cycles-tangential-closure} gives
+\[
+  \sum_p t_p(m_p)_y=\sum_p\ell_p(m_p)_x .
+\]
+The right hand side is positive: all summands are nonnegative, and the edge
+just found has \(\ell_q(m_q)_x>0\).  Since every \((m_p)_y>0\), the weighted
+sum on the left can be positive only if some \(t_p>0\).  Thus both signs
+occur.
+
+The case \((m_q)_x\leq0\) is symmetric.  The downward-tangency corollary gives
+an edge with \(t_q(m_q)_x<0\), hence \((m_q)_x<0\) and \(t_q>0\).  The same
+scalar identity now has strictly negative right hand side, so because every
+\((m_p)_y>0\), some \(t_p<0\).
+\end{proof}
