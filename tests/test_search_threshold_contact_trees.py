@@ -12,6 +12,7 @@ from threshold_squeeze_lp import (
 )
 
 from search_threshold_contact_trees import (
+    contact_cycle_core_size,
     grid_capacity_status,
     horizontal_lock_candidates,
     horizontal_lock_topology,
@@ -94,6 +95,7 @@ def test_branching_horizontal_lock_probe_has_spanning_lock_tree() -> None:
 def test_nonlocked_cycle_probe_has_potential_squeezable_support_views() -> None:
     packing = random_nonlocked_cycle_probe(
         3,
+        3,
         random.Random(17),
         tangential_limit=0.05,
         validity_tolerance=1e-7,
@@ -104,6 +106,43 @@ def test_nonlocked_cycle_probe_has_potential_squeezable_support_views() -> None:
 
     assert packing is not None
     assert len(contact_choice_lists(packing, contact_tolerance=1e-7)) == 3
+    assert (
+        horizontal_lock_topology(
+            packing, contact_tolerance=1e-7
+        ).locked_contacts
+        == 0
+    )
+    candidates = jump_wall_candidates(
+        packing, contact_tolerance=1e-7, max_axis_choices=1000
+    )
+    assert candidates
+    potential_results = {
+        potential_cycle_result(
+            candidate.packing,
+            contact_tolerance=1e-7,
+            max_axis_choices=1000,
+        )
+        for candidate in candidates
+    }
+    assert {result.status for result in potential_results} == {"squeezable"}
+    assert {result.locked_contacts for result in potential_results} == {0}
+
+
+def test_nonlocked_four_cycle_probe_has_potential_squeezable_support_views() -> None:
+    packing = random_nonlocked_cycle_probe(
+        4,
+        4,
+        random.Random(2157),
+        tangential_limit=0.05,
+        validity_tolerance=1e-7,
+        contact_tolerance=1e-7,
+        cycle_attempts=200,
+        attachment_attempts=100,
+    )
+
+    assert packing is not None
+    assert len(contact_choice_lists(packing, contact_tolerance=1e-7)) == 4
+    assert contact_cycle_core_size(packing, contact_tolerance=1e-7) == 4
     assert (
         horizontal_lock_topology(
             packing, contact_tolerance=1e-7

@@ -10,7 +10,7 @@ linear rotating-squeeze test, the fixed-orientation affine and vertical-stretch
 tests, and the horizontal-lock potential-cycle test.
 
 It also has targeted exact, mixed, cyclic, and branching horizontal-lock probe
-modes for testing the spanning-lock obstruction branch, plus a triangular
+modes for testing the spanning-lock obstruction branch, plus a unicyclic
 nonlocked-cycle probe mode for the complementary potential-cycle branch.
 Their random branch attachments can be restricted to preserve the initial
 locked component's horizontal support where applicable.  The summary also
@@ -505,8 +505,41 @@ def random_branching_horizontal_lock_probe(
     return packing
 
 
+def contact_pairs(
+    packing: Packing,
+    contact_tolerance: float,
+) -> list[tuple[int, int]]:
+    return [
+        choices[0].pair
+        for choices in contact_choice_lists(packing, contact_tolerance)
+    ]
+
+
+def contact_cycle_core_size(
+    packing: Packing,
+    contact_tolerance: float,
+) -> int:
+    pairs = contact_pairs(packing, contact_tolerance)
+    adjacency: list[set[int]] = [set() for _ in packing.squares]
+    for i, j in pairs:
+        adjacency[i].add(j)
+        adjacency[j].add(i)
+
+    core = set(range(len(packing.squares)))
+    changed = True
+    while changed:
+        changed = False
+        for index in list(core):
+            degree = sum(1 for neighbor in adjacency[index] if neighbor in core)
+            if degree <= 1:
+                core.remove(index)
+                changed = True
+    return len(core)
+
+
 def random_nonlocked_cycle_probe(
     square_count: int,
+    cycle_size: int,
     rng: random.Random,
     tangential_limit: float,
     validity_tolerance: float,
@@ -514,15 +547,16 @@ def random_nonlocked_cycle_probe(
     cycle_attempts: int,
     attachment_attempts: int,
 ) -> Packing | None:
-    if square_count < 3:
+    if cycle_size < 3 or square_count < cycle_size:
         return None
 
     specs: list[tuple[float, float, float]] | None = None
+    double_contact_probability = 1.0 if cycle_size == 3 else 0.5
     for _ in range(cycle_attempts):
         base = random_contact_component(
-            3,
+            cycle_size,
             rng,
-            1.0,
+            double_contact_probability,
             cycle_attempts,
             tangential_limit,
             validity_tolerance,
@@ -533,7 +567,12 @@ def random_nonlocked_cycle_probe(
         lock_count = horizontal_lock_topology(
             base, contact_tolerance
         ).locked_contacts
-        if contact_count == 3 and lock_count == 0:
+        core_size = contact_cycle_core_size(base, contact_tolerance)
+        if (
+            contact_count == cycle_size
+            and lock_count == 0
+            and core_size == cycle_size
+        ):
             specs = [
                 (square.x, square.y, square.theta)
                 for square in base.squares
@@ -1242,9 +1281,15 @@ def parse_args() -> argparse.Namespace:
         "--nonlocked-cycle-probes",
         action="store_true",
         help=(
-            "Generate probes from a three-square non-horizontally locked "
-            "contact cycle."
+            "Generate probes from a non-horizontally locked unicyclic "
+            "contact component."
         ),
+    )
+    parser.add_argument(
+        "--nonlocked-cycle-size",
+        type=int,
+        default=3,
+        help="Number of squares in the initial nonlocked contact cycle.",
     )
     parser.add_argument(
         "--horizontal-lock-row-max",
@@ -1347,6 +1392,8 @@ def main() -> None:
     )
     if probe_modes > 1:
         raise SystemExit("Choose at most one targeted probe mode.")
+    if args.nonlocked_cycle_probes and args.nonlocked_cycle_size < 3:
+        raise SystemExit("--nonlocked-cycle-size must be at least 3.")
     if not (
         0.0 <= args.mixed_lock_tilt_min <= args.mixed_lock_tilt_max <= math.pi / 2.0
     ):
@@ -1418,6 +1465,7 @@ def main() -> None:
             elif args.nonlocked_cycle_probes:
                 packing = random_nonlocked_cycle_probe(
                     square_count,
+                    args.nonlocked_cycle_size,
                     rng,
                     args.tangential_offset,
                     args.validity_tolerance,
