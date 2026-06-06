@@ -32,6 +32,7 @@ Primary labels:
 - `cor:inactive-horizontal-flow-paths-need-interaction`
 - `cor:monotone-flow-nonconsecutive-contacts-impossible`
 - `cor:inactive-horizontal-flow-paths-need-external-interaction`
+- `cor:stressed-attachments-are-flow-path-couplings`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -70,27 +71,34 @@ external interaction cases.
 ### Path Attachment
 
 A closed square on the monotone path meets a closed square outside the path.
-This is the likely place where the weighted path decomposition hides a
-branching flow or a coupled tilted cycle.
+By `cor:stressed-attachments-are-flow-path-couplings`, if the attached square
+belongs to the same all-horizontal stress component, then it lies on another
+monotone source-to-sink flow path in the same decomposition.  If the
+attachment contact itself is stressed, some decomposed path uses that edge.
+Thus the stressed part of this case is no longer an arbitrary local
+attachment: it is a coupling between monotone flow paths.
 
 Target theorem shape:
 
-> A path attachment either can be translated with an off-path component during
-> the projection-chain squeeze, or it supplies an additional stress edge that
-> lies on another source-to-sink path sharing a path vertex or interval.
+> A path attachment either is passive relative to the all-horizontal stress
+> component and can be translated away during the projection-chain squeeze, or
+> it is a coupling between two monotone flow paths that forces a smaller
+> split/merge obstruction.
 
 Useful local data to extract:
 
-- whether the attached square belongs to the same all-horizontal stress
-  component;
-- whether the attachment contact itself is stressed;
 - whether the attachment contact has a horizontal selected axis;
-- whether the attached component meets an exposed side.
+- whether the attached square belongs to a different stressed component;
+- whether the attached contact component meets an exposed side;
+- if the square lies in the same component, whether the two coupled flow paths
+  split before the attachment, merge after it, or share a longer interval.
 
-If the attachment is not stressed and does not meet an exposed side, it should
-behave like a passive obstacle with positive slack after a sufficiently small
-path squeeze, unless it is exactly the first contact blocking the squeeze.
-That "first blocker" formulation may be the right way to avoid case analysis.
+The genuinely passive residue is now sharper: the attached square is outside
+the all-horizontal component, or the touching contact is unstressed and not
+explained by a path-path coupling.  Such a square should behave like a
+translateable obstacle with positive slack after a sufficiently small path
+squeeze, unless it is exactly the first contact blocking the squeeze.  That
+"first blocker" formulation may be the right way to avoid case analysis.
 
 ### Off-Path Spanning Component
 
@@ -158,15 +166,16 @@ coefficient-extreme zigzag problem already being narrowed.
    attachment or an off-path spanning component in the sense above, with a
    concrete active margin that can be added to the stress support.
 
-2. **Tilted Attachment Feed Lemma.**  A nonhorizontal selected-axis attachment
-   to an all-horizontal flow path either gives angular freedom for the path
-   squeeze or creates a tilted stressed cycle when combined with the KKT
-   balance at the attachment vertex.
+2. **Path-Path Coupling Compression Lemma.**  If an attachment couples two
+   monotone flow paths in the same all-horizontal component, the split/merge
+   interval between the two paths either carries a smaller all-horizontal
+   obstruction or gives a simultaneous squeeze of both paths.
 
 3. **Minimal Off-Path Spanning Lemma.**  In a minimal all-horizontal
    obstruction, an off-path spanning component blocking a decomposed path must
    itself carry unit horizontal load.  Otherwise the chosen path squeeze and a
    small translation of the off-path component should reduce the total span.
 
-The first and fourth targets look most likely to replace contact enumeration
-with a compactness/minimality argument.
+The first and third targets look most likely to replace contact enumeration
+with a compactness/minimality argument; the second should be treated as a
+network-flow compression problem rather than as local atlas chasing.

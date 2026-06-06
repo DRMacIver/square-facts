@@ -213,6 +213,11 @@ Horizontal-span branch:
 - `cor:inactive-horizontal-flow-paths-need-external-interaction` therefore
   says every such path must have a path attachment or an off-path component
   spanning the exposed sides.
+- `cor:stressed-attachments-are-flow-path-couplings` refines the attachment
+  case: if the attached square is in the same all-horizontal stress component,
+  it lies on another monotone source-to-sink path in the same decomposition;
+  if the attachment contact is stressed, one decomposed path uses that contact
+  edge.
 
 ## Next Targets
 
@@ -244,7 +249,8 @@ Horizontal-span branch:
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.
-   The remaining external interactions are now explicit: path attachments and
+   The remaining external interactions are now explicit: passive path
+   attachments, path-path couplings inside an all-horizontal component, and
    off-path spanning components.
 3. Compare the explicit forbidden span bands against the exact strip and
    lattice ranges already known in the continuity notes.

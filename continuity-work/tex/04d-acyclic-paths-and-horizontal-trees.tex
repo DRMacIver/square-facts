@@ -384,6 +384,43 @@ here holds.  The first possibility is ruled out by
 Corollary~\ref{cor:monotone-flow-nonconsecutive-contacts-impossible}.
 \end{proof}
 
+\begin{corollary}[Stressed attachments are flow-path couplings]
+\label{cor:stressed-attachments-are-flow-path-couplings}
+In the situation of
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, fix one
+path in the chosen decomposition,
+\[
+  P_t:r_{t,0}\to r_{t,1}\to\cdots\to r_{t,m_t}.
+\]
+Suppose a closed square \(Q_s\), with \(s\notin\{r_{t,0},\ldots,r_{t,m_t}\}\),
+meets a closed square \(Q_{r_{t,q}}\) on this path.
+If \(s\) is a vertex of the same all-horizontal stress component \(C\), then
+some path \(P_u\) in the same flow decomposition, with \(u\ne t\), contains
+\(s\).  Thus the attachment couples \(P_t\) to another monotone
+left-to-right flow path.  If the contact between \(Q_s\) and \(Q_{r_{t,q}}\)
+is itself a stressed edge of \(C\), then some path \(P_u\) in the same
+decomposition contains both \(s\) and \(r_{t,q}\), and uses that edge.
+\end{corollary}
+
+\begin{proof}
+The decomposition in
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition} covers
+every positive-flow edge:
+\[
+  f_e=\sum_{v:e\in P_v}\gamma_v,
+  \qquad \gamma_v>0.
+\]
+Since \(s\) is a vertex of the stress-support component \(C\), it is incident
+to at least one stressed edge \(e\) of \(C\), and this edge has positive flow.
+The displayed identity therefore implies that some decomposed path \(P_u\)
+contains \(e\), hence contains \(s\).  Because \(s\) is not a vertex of
+\(P_t\), this path is not \(P_t\).
+
+If the attachment contact itself is a stressed edge, apply the same
+edge-covering argument to that edge.  Some decomposed path contains the edge,
+and therefore contains both of its endpoint vertices \(s\) and \(r_{t,q}\).
+\end{proof}
+
 \begin{corollary}[Acyclic stress paths are signed projection-touching chains]
 \label{cor:acyclic-stress-paths-signed-projection-touching}
 In the situation of

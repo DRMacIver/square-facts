@@ -68,15 +68,18 @@ with `c = 1/2 + 1/sqrt(2)`, the all-horizontal branch is impossible for
 center spans in `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`.
 So in those center-span bands, any support-sign-regular discontinuity
 obstruction must be a tilted selected-axis cycle.
-Every monotone path in such a decomposition must visibly interact with the
-rest of the packing in an inactive minimizer: otherwise the isolated monotone
-chain squeeze promotes to a global left squeeze.
+Every monotone path in such a decomposition must visibly interact externally
+with the rest of the packing in an inactive minimizer: otherwise the isolated
+monotone chain squeeze promotes to a global left squeeze, and nonconsecutive
+contacts between vertices of the path are impossible.  If an attachment square
+lies in the same all-horizontal stress component, it belongs to another
+monotone source-to-sink path in the same flow decomposition, so the stressed
+attachment case is a path-path coupling rather than a free local contact.
 
 The likely next theorem should attack the remaining contact-interaction cases:
-nonconsecutive contacts between vertices of a monotone path, attachments
-touching the path, or separate off-path spanning components.  In the older
-single-source tree residual, repeated exposed-side returns contain a balanced
-side-return excursion.
+passive attachments touching the path, path-path couplings, or separate
+off-path spanning components.  In the older single-source tree residual,
+repeated exposed-side returns contain a balanced side-return excursion.
 
 ### 4. Tilted Cycles
 

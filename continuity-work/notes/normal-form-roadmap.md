@@ -582,7 +582,11 @@ separation at least \(2\), while intersecting closed unit squares have centers
 at distance at most \(\sqrt2\).  Hence
 `cor:inactive-horizontal-flow-paths-need-external-interaction` says every
 monotone flow path must interact externally, either through a path attachment
-or through an off-path component spanning the exposed sides.
+or through an off-path component spanning the exposed sides.  Moreover
+`cor:stressed-attachments-are-flow-path-couplings` says that an attachment to
+a square in the same all-horizontal stress component is really a coupling to
+another monotone source-to-sink flow path in the same decomposition; if the
+attachment contact is stressed, one of the decomposed paths uses that edge.
 Writing `c = 1/2 + 1/sqrt(2)`, the integer contact-count condition is empty
 in the explicit span intervals
 `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by
@@ -602,6 +606,7 @@ Primary labels:
 - `cor:inactive-horizontal-flow-paths-need-interaction`
 - `cor:monotone-flow-nonconsecutive-contacts-impossible`
 - `cor:inactive-horizontal-flow-paths-need-external-interaction`
+- `cor:stressed-attachments-are-flow-path-couplings`
 - `cor:tree-stress-edges-carry-cut-flux`
 - `cor:load-free-degree-two-tree-vertices-transmit-one-flux`
 - `cor:horizontal-tree-stresses-load-branch-skeleton`
@@ -634,20 +639,21 @@ Primary labels:
 Remaining proof gaps:
 
 - handle the external interactions forced on monotone horizontal source-to-sink
-  paths: path attachments and off-path spanning components;
+  paths: passive path attachments, path-path couplings, and off-path spanning
+  components;
 - compare the explicit forbidden all-horizontal span bands with the exact
   small-width strip regimes and any possible first-jump widths;
 - handle branching tree skeletons with multiple exposed loads;
 - turn balanced side-return excursions into squeezes or contradictions;
-- handle path attachments and off-path spanning components without starting a
-  contact-graph atlas;
+- handle passive path attachments and off-path spanning components without
+  starting a contact-graph atlas;
 - finish the coefficient-extreme backtracking zigzag classification or replace
   it by a general unjamming theorem.
 
 The focused working note `horizontal-span-targets.md` now separates these
 remaining horizontal cases into monotone path interactions, tree residuals,
-and three concrete next-lemma shapes: first blocker, tilted attachment feed,
-and minimal off-path spanning.
+and three concrete next-lemma shapes: first blocker, path-path coupling
+compression, and minimal off-path spanning.
 
 ## Contact-Level Local Obstructions
 
