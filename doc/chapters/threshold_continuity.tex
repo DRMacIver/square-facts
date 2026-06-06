@@ -1524,13 +1524,18 @@ positive horizontal span and vertical center span strictly less than \(Y\).
 \label{cor:algebraic-inactive-minimizer-witnesses}
 If \(\mathcal T_k\) is discontinuous, then there are real algebraic numbers
 \[
-  A>0,\qquad Y>0
+  A>0,\qquad 0\leq B<Y
 \]
 and a labelled \(k\)-packing whose center coordinates and orientation
 coordinates \(c_i,s_i\) are all real algebraic, such that the packing has
-horizontal center span exactly \(A\), vertical center span strictly less than
-\(Y\), and horizontal center span \(A\) is minimal among all \(k\)-packings
-with vertical center span at most \(Y\).
+horizontal center span exactly \(A\), vertical center span at most \(B<Y\),
+and horizontal center span \(A\) is minimal among all \(k\)-packings with
+vertical center span at most \(Y\).  Moreover
+\[
+  \mathcal T_k(B)=\mathcal T_k(Y)=A,
+\]
+and, after swapping the two coordinates, this packing is a
+threshold-realizing packing in \(R_{B,A}\).
 \end{corollary}
 
 \begin{proof}
@@ -1564,6 +1569,10 @@ It remains to check the minimality of the horizontal span.  Since
 among all \(k\)-packings with vertical span at most \(Y\) is \(A\).  The
 reflected packing has horizontal span at most \(A\), so its horizontal span is
 exactly \(A\), and it is an inactive width minimizer with algebraic data.
+The displayed equalities \(\mathcal T_k(B)=\mathcal T_k(Y)=A\) are the shelf
+equalities from Proposition~\ref{prop:symmetric-shelf-at-jump}.  Swapping the
+reflected packing back gives the original algebraic packing in \(R_{B,A}\),
+so it is threshold-realizing at width \(B\).
 \end{proof}
 
 \begin{corollary}[Inactive-minimizer exclusion is equivalent to continuity]
@@ -1828,10 +1837,12 @@ alternative.
 \label{cor:algebraic-local-obstruction-normal-form}
 If \(\mathcal T_k\) is discontinuous, then there is a labelled \(k\)-packing
 with all center coordinates and orientation coordinates \(c_i,s_i\) real
-algebraic, and real algebraic numbers \(A>0\) and \(Y>0\), such that:
+algebraic, and real algebraic numbers \(A>0\) and \(0\leq B<Y\), such that:
 \begin{enumerate}
 \item the packing has horizontal center span exactly \(A\) and vertical center
-span strictly less than \(Y\);
+span at most \(B<Y\);
+\item \(\mathcal T_k(B)=\mathcal T_k(Y)=A\), and after swapping the two
+coordinates the packing is threshold-realizing in \(R_{B,A}\);
 \item \(A\) is minimal among all horizontal center spans of \(k\)-packings
 with vertical center span at most \(Y\);
 \item the packing is horizontally braced: its left-exposed and right-exposed
@@ -1847,7 +1858,7 @@ Corollary~\ref{cor:inactive-width-minimizer-local-obstruction-trichotomy}.
 
 \begin{proof}
 Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} gives an algebraic
-inactive width minimizer with data \(A,Y\).  Apply
+inactive width minimizer with data \(A,B,Y\).  Apply
 Proposition~\ref{prop:inactive-width-minimizers-horizontally-braced},
 Corollary~\ref{cor:inactive-width-minimizers-fail-finite-order-squeezing}, and
 Corollary~\ref{cor:inactive-width-minimizer-local-obstruction-trichotomy} to
@@ -5797,8 +5808,9 @@ fixed \(k\), their endpoints and constant threshold value are real algebraic.
 Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} strengthens this
 from scalar data to packing data: if a discontinuity exists, then there is an
 inactive width-minimizer witness whose center coordinates and orientation
-coordinates are all real algebraic.  After applying the local reductions to
-that same witness,
+coordinates are all real algebraic, and it comes with algebraic shelf data
+\(B<Y\) satisfying \(\mathcal T_k(B)=\mathcal T_k(Y)\).  After applying the
+local reductions to that same witness,
 Corollary~\ref{cor:algebraic-local-obstruction-normal-form} gives a single
 normal form for any counterexample: an algebraic inactive minimizer that is
 horizontally braced, fails the finite-order squeeze tests, and satisfies the
