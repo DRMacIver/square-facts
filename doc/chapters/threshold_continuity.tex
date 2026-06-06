@@ -2624,6 +2624,53 @@ Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} to the
 resulting signed projection-touching chain.
 \end{proof}
 
+\begin{corollary}[Isolated acyclic stress paths are squeezed or extreme]
+\label{cor:isolated-acyclic-stress-paths-squeezed-or-extreme}
+In the situation of
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching}, suppose a
+subpath
+\[
+  i_p,i_{p+1},\ldots,i_q
+\]
+is isolated as a chain of closed squares, and that \(x_{i_p}\) and \(x_{i_q}\)
+are respectively the unique leftmost and unique rightmost centers of this
+subchain.  Let \(\epsilon_r\) be the signs in the projection-touching
+equations on this subpath, and define the signed path coefficients as in
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}:
+\[
+  c_p=\epsilon_p,\qquad
+  c_q=\epsilon_{q-1},\qquad
+  c_r=\epsilon_{r-1}+\epsilon_r\quad(p<r<q).
+\]
+Then either this subchain is left-squeezable in its own center bounding
+rectangle, or
+\[
+  c_r>0\Longrightarrow h_{i_r}^x=\frac12,
+  \qquad
+  c_r<0\Longrightarrow h_{i_r}^x=\frac1{\sqrt2}
+\]
+for every \(p\leq r\leq q\).  In particular, any unsqueezed such subpath has
+endpoint squares with horizontal support radius \(1/2\).
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching}, the
+subpath satisfies the signed horizontal projection-touching equations required
+by
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.  The
+isolation and exposed-endpoint hypotheses in the present statement are exactly
+the remaining hypotheses of that proposition for the subchain.  If the
+coefficient condition of the proposition holds, the subchain is
+left-squeezable in its center bounding rectangle.  If it does not hold, the
+contrapositive recorded in
+Corollary~\ref{cor:surviving-signed-lock-paths-extreme} gives the displayed
+extreme-support alternatives.  Finally, because \(x_{i_p}\) and \(x_{i_q}\)
+are the unique exposed endpoints of the subchain, the first and last signs are
+positive, so the endpoint coefficients are positive and the endpoint support
+radii are \(1/2\).
+\end{proof}
+
 \begin{corollary}[Tree stress edges are horizontal cut fluxes]
 \label{cor:tree-stress-edges-carry-cut-flux}
 In the situation of
@@ -3225,6 +3272,10 @@ Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching} records the
 corresponding scalar consequence: the same path is a signed chain of
 horizontal projection-touching contacts, so the later signed-path squeezing
 tests apply whenever the surrounding contacts do not interfere.
+Corollary~\ref{cor:isolated-acyclic-stress-paths-squeezed-or-extreme} packages
+the clean isolated case: such a stress path either squeezes as a chain, or all
+of its signed coefficients are supported at endpoint values of the horizontal
+support radius.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -7961,6 +8012,11 @@ the variational obstruction directly to the later coefficient tests for signed
 horizontal paths; the remaining issue is not the path geometry itself, but
 whether other contacts attached to the path obstruct the corresponding
 squeeze.
+In the isolated case,
+Corollary~\ref{cor:isolated-acyclic-stress-paths-squeezed-or-extreme} says
+precisely what can survive: positive path coefficients must sit at horizontal
+support minimum \(1/2\), and negative coefficients at the diagonal maximum
+\(1/\sqrt2\).
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
