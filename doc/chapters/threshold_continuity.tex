@@ -3276,6 +3276,11 @@ Corollary~\ref{cor:isolated-acyclic-stress-paths-squeezed-or-extreme} packages
 the clean isolated case: such a stress path either squeezes as a chain, or all
 of its signed coefficients are supported at endpoint values of the horizontal
 support radius.
+Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme} promotes
+this from an isolated subchain statement to the inactive-minimizer setting:
+an isolated globally spanning acyclic stress path in a discontinuity witness
+must already be coefficient-extreme, because otherwise it would squeeze the
+whole packing.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -6573,6 +6578,46 @@ hold for the chain.  The conclusion is therefore exactly
 Corollary~\ref{cor:surviving-signed-lock-paths-extreme}.
 \end{proof}
 
+\begin{corollary}[Isolated acyclic stress paths in inactive minimizers are
+coefficient-extreme]
+\label{cor:inactive-acyclic-stress-paths-isolated-extreme}
+Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
+minimizer be chosen as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Fix a compatible
+choice of side-axis separation alternative for each active pair at this
+packing, suppose the graph of active chosen separation margins is a forest,
+and take the left-to-right stress path supplied by
+Corollary~\ref{cor:acyclic-side-axis-alternatives-force-horizontal-selected-paths}.
+If this path, with its signed projection-touching equations from
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching}, is an
+isolated globally spanning chain in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}, then its signed
+coefficients satisfy
+\[
+  c_q>0\Longrightarrow h_q=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q=\frac1{\sqrt2}.
+\]
+Thus any isolated acyclic horizontal stress path that survives in a
+discontinuity witness is forced to alternate only through endpoint values of
+the horizontal support radius.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching}, the
+stress path satisfies the signed projection-touching equations required by
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.  If
+the coefficient condition of that proposition held, then
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes} would make the
+whole inactive minimizer left-squeezable in its center bounding rectangle.
+This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.  Hence
+the coefficient condition fails, and
+Corollary~\ref{cor:surviving-signed-lock-paths-extreme} gives the displayed
+endpoint support-radius alternatives.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -8017,6 +8062,10 @@ Corollary~\ref{cor:isolated-acyclic-stress-paths-squeezed-or-extreme} says
 precisely what can survive: positive path coefficients must sit at horizontal
 support minimum \(1/2\), and negative coefficients at the diagonal maximum
 \(1/\sqrt2\).
+For a discontinuity witness this is no longer merely an isolated-chain fact:
+Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme} rules out
+the coefficient-squeezable case whenever the acyclic stress path is isolated
+and globally spanning in the full packing.
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
