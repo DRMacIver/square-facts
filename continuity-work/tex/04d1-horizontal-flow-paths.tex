@@ -745,3 +745,35 @@ horizontal separation at least \(3\).  But they both lie in the interval
 \([x_r-\sqrt2,x_r+\sqrt2]\), whose length is \(2\sqrt2<3\).  This
 contradiction proves the claimed bound.
 \end{proof}
+
+\begin{corollary}[Cross-path residuals have bounded interaction blocks]
+\label{cor:cross-path-residuals-have-bounded-interaction-blocks}
+In the situation of
+Corollary~\ref{cor:same-component-residuals-cross-path-contacts}, let
+\[
+  P_u:s_0\to s_1\to\cdots\to s_n
+\]
+be the edge-disjoint decomposed path supplied there, and let \(Q_{r_q}\) be
+the internal square of \(P_t\) touched by the off-path square on \(P_u\).
+Then there is a consecutive block
+\[
+  s_i,s_{i+1},\ldots,s_j
+\]
+of vertices of \(P_u\), with \(j-i+1\leq3\), such that every vertex \(s_p\)
+of \(P_u\) whose square \(Q_{s_p}\) meets \(Q_{r_q}\) lies in this block.
+The block contains the cross-contact vertex supplied by
+Corollary~\ref{cor:same-component-residuals-cross-path-contacts}.
+\end{corollary}
+
+\begin{proof}
+Apply Corollary~\ref{cor:cross-path-blockers-horizontally-local} to the fixed
+square \(Q_{r_q}\) and the decomposed monotone path \(P_u\).  The vertices of
+\(P_u\) whose squares meet \(Q_{r_q}\) are contained in the consecutive block
+of vertices satisfying
+\[
+  |x_{s_p}-x_{r_q}|\leq\sqrt2,
+\]
+and this block has length at most \(3\).  The cross-contact vertex supplied by
+Corollary~\ref{cor:same-component-residuals-cross-path-contacts} is one of
+these vertices, so it lies in the block.
+\end{proof}

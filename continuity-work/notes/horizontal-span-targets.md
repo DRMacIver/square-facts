@@ -43,6 +43,7 @@ Primary labels:
 - `cor:branch-free-corridor-residual-trichotomy`
 - `cor:same-component-residuals-cross-path-contacts`
 - `cor:cross-path-blockers-horizontally-local`
+- `cor:cross-path-residuals-have-bounded-interaction-blocks`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -128,6 +129,11 @@ The first geometric restriction on that object is
 `cor:cross-path-blockers-horizontally-local`: a fixed corridor square can meet
 at most three vertices of the second monotone path, all lying in the horizontal
 window of radius `sqrt(2)` around the corridor square.
+Specialized back to the residual case,
+`cor:cross-path-residuals-have-bounded-interaction-blocks` turns this into a
+bounded interaction block: the relevant edge-disjoint path has a consecutive
+block of at most three vertices containing every possible contact with the
+chosen corridor square.
 
 Target theorem shape:
 
