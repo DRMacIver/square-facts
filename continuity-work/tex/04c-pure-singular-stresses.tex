@@ -1,0 +1,866 @@
+\begin{corollary}[Pure internal singular stresses are cyclic]
+\label{cor:pure-internal-singular-stresses-cyclic}
+Let a side-axis smooth active chart carry a finite singular stress certificate
+as in Proposition~\ref{prop:irregular-active-chart-singular-stress}, and
+suppose all of its left- and right-support coefficients vanish.  Let \(H\) be
+the graph whose edges are the active side-axis separation margins with
+positive singular-stress coefficient.  Then every edge of \(H\) lies on a
+cycle in \(H\).  Equivalently, the positive separation part of a pure internal
+singular stress is either empty or has no bridge edges.
+\end{corollary}
+
+\begin{proof}
+Write \(c_e\) for the coefficient of the active side-axis margin
+\[
+  g_e=(P_{j(e)}-P_{i(e)})\cdot n_e
+      -h_{i(e)}(n_e)-h_{j(e)}(n_e).
+\]
+Since support-sign constraints have no center component, the coefficient of
+the center differential \(dP_r\) in the singular-stress identity gives
+\[
+  -\sum_{e:i(e)=r}c_e n_e+\sum_{e:j(e)=r}c_e n_e=0
+  \qquad\text{for every square }r.
+\]
+Sum this identity over the vertices in any set \(U\).  All internal terms
+cancel, leaving
+\[
+  -\sum_{\substack{e:i(e)\in U\\ j(e)\notin U}}c_e n_e
+  +\sum_{\substack{e:i(e)\notin U\\ j(e)\in U}}c_e n_e
+  =0 .
+\]
+If a positive-stress edge \(e\) were a bridge of \(H\), take \(U\) to be one
+of the two components of \(H\setminus e\).  All other crossing edges have
+coefficient \(0\), so the displayed cut identity becomes \(\pm c_e n_e=0\),
+impossible because \(c_e>0\) and \(n_e\) is a unit vector.  Hence \(H\) has no
+bridges, and every edge of a finite bridgeless graph lies on a cycle.
+\end{proof}
+
+\begin{corollary}[Degree-two pure singular vertices transmit one coefficient]
+\label{cor:degree-two-pure-singular-vertices-transmit}
+In the situation of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}, let \(r\) be a
+vertex of the positive separation support \(H\) with degree \(2\) in \(H\).
+If \(e\) and \(f\) are the two positive-coefficient separation edges incident
+to \(r\), then
+\[
+  c_e=c_f,
+\]
+and the selected side axes \(n_e,n_f\) are parallel as unoriented lines.
+Consequently every maximal path in \(H\) whose internal vertices have degree
+\(2\) carries one common singular coefficient and one common unoriented
+selected-axis direction.
+\end{corollary}
+
+\begin{proof}
+At \(r\), the center coefficient equation from the proof of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic} has only the two
+incident positive-coefficient separation terms:
+\[
+  \sigma_e c_e n_e+\sigma_f c_f n_f=0,
+  \qquad \sigma_e,\sigma_f\in\{-1,1\}.
+\]
+Here \(c_e,c_f>0\), and \(n_e,n_f\) are unit vectors.  Hence
+\[
+  c_e n_e=\pm c_f n_f,
+\]
+so \(c_e=c_f\) and the two selected axes are parallel as unoriented lines.
+Iterating this local conclusion along a maximal degree-two path gives the
+constant-coefficient and common-axis assertion.
+\end{proof}
+
+\begin{corollary}[Degree-two pure singular components have parallel axes]
+\label{cor:degree-two-pure-singular-components-parallel}
+In the situation of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}, let \(C\) be a
+connected component of the positive separation support \(H\).  Suppose every
+vertex of \(C\) has degree \(2\) in \(C\).  Then all selected side axes on the
+edges of \(C\) are parallel as unoriented lines, and all positive singular
+coefficients on the edges of \(C\) are equal.
+
+In particular, if one edge of \(C\) has horizontal selected side axis, then
+every edge of \(C\) has horizontal selected side axis; if one edge has tilted
+selected side axis, then all edges of \(C\) have tilted selected side axes in
+one common unoriented direction.
+\end{corollary}
+
+\begin{proof}
+Apply
+Corollary~\ref{cor:degree-two-pure-singular-vertices-transmit} at every
+vertex of \(C\).  Since \(C\) is connected, propagating the local conclusion
+from vertex to vertex gives a common coefficient and a common unoriented
+selected axis on all edges of \(C\).  The final assertion is just the
+horizontal/tilted specialization of this common-axis conclusion.
+\end{proof}
+
+\begin{corollary}[Pure singular supports have branch skeletons]
+\label{cor:pure-singular-supports-branch-skeletons}
+In the situation of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}, let \(C\) be a
+connected component of the positive separation support \(H\).  Then exactly
+one of the following alternatives holds.
+\begin{enumerate}
+\item Every vertex of \(C\) has degree \(2\).  In this case all edges of
+  \(C\) have one common singular coefficient and one common unoriented
+  selected-axis direction.
+\item Contract every maximal path whose internal vertices have degree \(2\)
+  in \(C\).  The resulting quotient \(C^\ast\) has no leaves and no
+  degree-two vertices; hence every vertex of \(C^\ast\) has degree at least
+  \(3\).  Each edge of \(C^\ast\) represents a path in \(C\) whose edges carry
+  one common singular coefficient and one common unoriented selected-axis
+  direction.
+\end{enumerate}
+Thus a pure internal singular separation support is either an unbranched
+common-axis cycle component, already governed by
+Corollary~\ref{cor:pure-singular-simple-cycles-signed-balance} in the simple
+cycle case, or it has a genuine branch skeleton of minimum degree \(3\).
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}, the component
+\(C\) has no bridge edges.  In particular it has no leaves.  If every vertex
+has degree \(2\), then
+Corollary~\ref{cor:degree-two-pure-singular-components-parallel} gives the
+first alternative.
+
+Otherwise contract the maximal paths whose internal vertices have degree
+\(2\).  The vertices not absorbed into the interiors of these contracted paths
+are precisely the vertices of \(C\) whose degree is not \(2\).  Since \(C\) has
+no leaves, each such vertex has degree at least \(3\), and this is its degree
+in the quotient \(C^\ast\), counted with the incident contracted paths.  Hence
+every quotient vertex has degree at least \(3\).  Finally,
+Corollary~\ref{cor:degree-two-pure-singular-vertices-transmit} gives the
+constant coefficient and common selected-axis direction along each contracted
+path.
+\end{proof}
+
+\begin{corollary}[Rank-one pure singular supports are unbranched]
+\label{cor:rank-one-pure-singular-supports-unbranched}
+In the situation of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}, let \(C\) be a
+connected component of the positive separation support \(H\), and write
+\[
+  \rho(C)=|E(C)|-|V(C)|+1
+\]
+for its cycle rank.  If \(\rho(C)=1\), then every vertex of \(C\) has degree
+\(2\).  Consequently all edges of \(C\) have one common singular coefficient
+and one common unoriented selected-axis direction.
+
+Equivalently, any pure singular support component with a genuine branch
+skeleton has cycle rank at least \(2\).
+\end{corollary}
+
+\begin{proof}
+Apply Corollary~\ref{cor:pure-singular-supports-branch-skeletons}.  If \(C\)
+is in the unbranched alternative, the conclusion is exactly
+Corollary~\ref{cor:degree-two-pure-singular-components-parallel}.  Otherwise
+let \(C^\ast\) be the branch skeleton.  Contracting degree-two paths does not
+change cycle rank, so \(\rho(C^\ast)=\rho(C)\).  Every vertex of \(C^\ast\)
+has degree at least \(3\).  Hence
+\[
+  2|E(C^\ast)|=\sum_{v\in V(C^\ast)}\deg(v)\geq3|V(C^\ast)|.
+\]
+Therefore
+\[
+  \rho(C^\ast)
+  =
+  |E(C^\ast)|-|V(C^\ast)|+1
+  \geq
+  \frac12|V(C^\ast)|+1.
+\]
+Since \(C^\ast\) is nonempty, this integer is at least \(2\), contradicting
+\(\rho(C)=1\).  Thus the branch-skeleton alternative cannot occur when
+\(\rho(C)=1\).
+\end{proof}
+
+\begin{corollary}[Pure singular cycle rank is branch excess]
+\label{cor:pure-singular-cycle-rank-branch-excess}
+In the branch-skeleton alternative of
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}, the cycle rank of
+the original component \(C\) satisfies
+\[
+  \rho(C)
+  =
+  1+\frac12\sum_{v\in V(C^\ast)}\bigl(\deg_{C^\ast}(v)-2\bigr),
+\]
+where \(C^\ast\) is the branch skeleton, and loops, if present in the quotient,
+are counted twice in the degree.  Equivalently, the only contribution to cycle
+rank beyond the first cycle is the total excess degree at the genuine branch
+vertices.
+\end{corollary}
+
+\begin{proof}
+Contracting degree-two paths preserves the cycle rank, so
+\[
+  \rho(C)=\rho(C^\ast)=|E(C^\ast)|-|V(C^\ast)|+1.
+\]
+By the handshaking identity,
+\[
+  2|E(C^\ast)|=\sum_{v\in V(C^\ast)}\deg_{C^\ast}(v),
+\]
+with loops counted twice.  Therefore
+\[
+  \rho(C^\ast)
+  =
+  1+\frac12
+  \left(
+    \sum_{v\in V(C^\ast)}\deg_{C^\ast}(v)-2|V(C^\ast)|
+  \right),
+\]
+which is the displayed formula.
+\end{proof}
+
+\begin{corollary}[Rank-two pure singular branch cores are theta or figure-eight]
+\label{cor:rank-two-pure-singular-branch-core}
+In the branch-skeleton alternative of
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}, suppose the
+branch skeleton \(C^\ast\) has cycle rank \(2\).  Then its branch excess is
+\[
+  \sum_{v\in V(C^\ast)}\bigl(\deg_{C^\ast}(v)-2\bigr)=2.
+\]
+Consequently exactly one of the following alternatives holds.
+\begin{enumerate}
+\item \(C^\ast\) has two vertices, both of degree \(3\), joined by three
+  parallel skeleton edges.  Expanding the skeleton edges in \(C\), the
+  positive separation support contains a theta core: three internally
+  degree-two paths between the same two branch vertices.
+\item \(C^\ast\) has one vertex of degree \(4\), necessarily represented by
+  two loop edges in the quotient.  Expanding the loop edges in \(C\), the
+  positive separation support contains a figure-eight core: two degree-two
+  cycles meeting at one branch vertex.
+\end{enumerate}
+Thus the first genuinely branched pure-singular case is not an arbitrary
+branched graph: it is a two-cycle theta or figure-eight core, with each
+skeleton edge carrying one common singular coefficient and one common
+unoriented selected-axis direction along its expanded path.
+\end{corollary}
+
+\begin{proof}
+The branch-excess identity
+Corollary~\ref{cor:pure-singular-cycle-rank-branch-excess} gives
+\[
+  2
+  =
+  \sum_{v\in V(C^\ast)}\bigl(\deg_{C^\ast}(v)-2\bigr).
+\]
+Every skeleton vertex has degree at least \(3\).  Hence the only possible
+degree multisets are \(\{3,3\}\) and \(\{4\}\).
+
+If the degree multiset is \(\{3,3\}\), then the handshaking identity gives
+\(|E(C^\ast)|=3\).  A connected graph with two vertices and three edges, with
+both vertices of degree \(3\), consists of three parallel edges between the two
+vertices.  Expanding each skeleton edge gives three internally degree-two
+paths in the original component \(C\).
+
+If the degree multiset is \(\{4\}\), then the handshaking identity gives
+\(|E(C^\ast)|=2\).  With one vertex, both edges are loops, each contributing
+two to the degree.  Expanding the two skeleton loops gives two degree-two
+cycles meeting at the single branch vertex.  The final coefficient and
+selected-axis assertion is part of
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}.
+\end{proof}
+
+\begin{corollary}[Pure singular branch vertices carry positive equilibria]
+\label{cor:pure-singular-branch-vertices-equilibrate}
+In the branch-skeleton alternative of
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}, let \(r\) be a
+vertex of the branch skeleton \(C^\ast\).  For each incident skeleton
+half-edge \(h\) at \(r\), with loops counted twice, let \(e_h\) be the first
+edge of the expanded path in \(C\) incident to \(r\), let \(c_h>0\) be the
+common singular coefficient on that skeleton edge, and let \(n_h\) be the
+selected side-axis unit vector on \(e_h\).  Then there are signs
+\(\epsilon_h\in\{-1,1\}\) such that
+\[
+  \sum_{h\ni r}\epsilon_h c_h n_h=0 .
+\]
+Equivalently, the signed selected-axis directions \(\epsilon_h n_h\) at a
+branch vertex carry a positive planar equilibrium.
+
+In particular, a degree-three branch vertex has three pairwise distinct
+unoriented selected-axis lines, and the origin lies in the interior of the
+triangle spanned by the three signed unit vectors \(\epsilon_h n_h\).  Thus a
+rank-two theta core carries a matched triple equilibrium at each of its two
+branch vertices, with the same three path coefficients appearing at both
+ends.  A rank-two figure-eight core carries one four-half-edge equilibrium at
+its central branch vertex, with the two half-edges of each loop carrying the
+same loop coefficient.
+\end{corollary}
+
+\begin{proof}
+At the original square \(r\), the center component of the pure singular
+identity is
+\[
+  -\sum_{e:i(e)=r}c_e n_e+\sum_{e:j(e)=r}c_e n_e=0 ,
+\]
+as in the proof of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.  The positive
+terms in this equation are exactly the positive separation edges of \(C\)
+incident to \(r\); after suppressing degree-two paths, these are the first
+edges \(e_h\) of the incident skeleton half-edges.  Absorbing the incidence
+orientation into signs gives the displayed equilibrium.  The convex-hull
+formulation is the same equation after dividing by \(\sum_h c_h\).
+
+If there are exactly three incident half-edges and two of the unoriented
+selected-axis lines were the same, the displayed equation would be a positive
+linear combination of vectors lying on one line together with a nonzero
+positive multiple of a vector off that line.  Resolving into the two
+independent directions would force the off-line coefficient to vanish, a
+contradiction.  Hence the three unoriented lines are pairwise distinct.  Since
+all three coefficients are positive, the normalized equation writes the origin
+as a convex combination using all three vertices of a nondegenerate triangle,
+so the origin lies in its interior.  The theta and figure-eight statements are
+then the rank-two alternatives from
+Corollary~\ref{cor:rank-two-pure-singular-branch-core}, together with the
+constant-coefficient assertion along each expanded skeleton edge from
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}.
+\end{proof}
+
+\begin{corollary}[Pure singular branch skeletons are controlled by cycle rank]
+\label{cor:pure-singular-branch-skeleton-cycle-rank-size}
+In the branch-skeleton alternative of
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}, let
+\[
+  \rho=|E(C^\ast)|-|V(C^\ast)|+1
+\]
+be the cycle rank of the skeleton.  Then \(\rho\geq2\), and
+\[
+  |V(C^\ast)|\leq2\rho-2,
+  \qquad
+  |E(C^\ast)|\leq3\rho-3.
+\]
+Thus, after degree-two transmitters have been suppressed, the size of a pure
+singular branch core is bounded linearly by its cycle rank.
+\end{corollary}
+
+\begin{proof}
+The inequality \(\rho\geq2\) is
+Corollary~\ref{cor:rank-one-pure-singular-supports-unbranched}.  Every vertex
+of \(C^\ast\) has degree at least \(3\), by
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}.  Therefore the
+handshaking identity gives
+\[
+  2|E(C^\ast)|
+  =
+  \sum_{v\in V(C^\ast)}\deg(v)
+  \geq
+  3|V(C^\ast)|.
+\]
+Since \(\rho=|E(C^\ast)|-|V(C^\ast)|+1\), we have
+\[
+  |E(C^\ast)|=|V(C^\ast)|+\rho-1.
+\]
+Substituting this in the handshaking inequality gives
+\[
+  2|V(C^\ast)|+2\rho-2\geq3|V(C^\ast)|,
+\]
+so \(|V(C^\ast)|\leq2\rho-2\).  The edge bound follows from
+\[
+  |E(C^\ast)|
+  =
+  |V(C^\ast)|+\rho-1
+  \leq
+  3\rho-3.
+\]
+\end{proof}
+
+\begin{corollary}[Pure singular simple cycles are signed projection-balanced]
+\label{cor:pure-singular-simple-cycles-signed-balance}
+In the situation of
+Corollary~\ref{cor:degree-two-pure-singular-components-parallel}, suppose
+\(C\) is a simple cycle
+\[
+  i_0,i_1,\ldots,i_{m-1},i_0 .
+\]
+Let \(n\) be a unit vector in the common unoriented selected-axis direction,
+and write
+\[
+  h_i^n=h_i(n)
+\]
+for the support radius of \(Q_i\) in that direction.  Then there are signs
+\(\epsilon_q\in\{-1,1\}\), indexed cyclically, such that
+\[
+  (P_{i_{q+1}}-P_{i_q})\cdot n
+  =
+  \epsilon_q\bigl(h_{i_q}^n+h_{i_{q+1}}^n\bigr)
+  \qquad(0\leq q<m),
+\]
+and hence
+\[
+  \sum_{q=0}^{m-1}
+  \epsilon_q\bigl(h_{i_q}^n+h_{i_{q+1}}^n\bigr)
+  =0 .
+\]
+Thus the total positive selected-axis projection length around the cycle is
+equal to the total negative selected-axis projection length.  In particular,
+the signs \(\epsilon_q\) are not all equal.  If all vertices of the cycle have
+the same support radius in the direction \(n\), then the cycle length \(m\) is
+even.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:degree-two-pure-singular-components-parallel}, every
+selected side axis on \(C\) is \(\pm n\).  For the edge between \(i_q\) and
+\(i_{q+1}\), the active side-axis margin is therefore
+\[
+  (P_{j(e)}-P_{i(e)})\cdot n_e
+  =
+  h_{i_q}(n_e)+h_{i_{q+1}}(n_e).
+\]
+Since support radii are even in the axis direction, this is
+\[
+  h_{i_q}^n+h_{i_{q+1}}^n.
+\]
+Comparing the orientation of \(n_e\) and of the edge traversal
+\(i_q\to i_{q+1}\) gives the displayed sign \(\epsilon_q\).
+
+Summing the displayed projection equations around the closed cycle gives
+\[
+  \sum_{q=0}^{m-1}(P_{i_{q+1}}-P_{i_q})\cdot n=0,
+\]
+and therefore the signed balance equation.  All summands
+\(h_{i_q}^n+h_{i_{q+1}}^n\) are positive, so the signs cannot all be equal.
+If all \(h_i^n\) on the cycle are equal to \(h\), then every summand has
+length \(2h\).  The signed balance becomes
+\[
+  2h\sum_q\epsilon_q=0.
+\]
+Since \(h>0\), the number of positive signs equals the number of negative
+signs, so \(m\) is even.
+\end{proof}
+
+\begin{corollary}[Pure singular simple cycles are not short odd cycles]
+\label{cor:pure-singular-simple-triangles-impossible}
+In the situation of
+Corollary~\ref{cor:pure-singular-simple-cycles-signed-balance}, the simple
+cycle \(C\) cannot have length \(3\) or \(5\).  Equivalently, if \(C\) has
+odd length, then its length is at least \(7\).
+\end{corollary}
+
+\begin{proof}
+For every vertex on the cycle, the support radius in the direction \(n\)
+satisfies
+\[
+  \frac12\leq h_i^n\leq\frac1{\sqrt2}.
+\]
+Thus each selected-axis projection length
+\[
+  \ell_q=h_{i_q}^n+h_{i_{q+1}}^n
+\]
+satisfies
+\[
+  1\leq\ell_q\leq\sqrt2 .
+\]
+
+Suppose \(m=2r+1\) is odd.  In the signed balance from
+Corollary~\ref{cor:pure-singular-simple-cycles-signed-balance}, move the terms
+with one sign to the other side.  Let \(p\) be the number of terms on the
+smaller side, so \(p\leq r\); the other side has \(m-p\geq r+1\) terms.  The
+smaller side is at most \(p\sqrt2\leq r\sqrt2\), while the larger side is at
+least \(m-p\geq r+1\).  Equality is therefore impossible whenever
+\[
+  r\sqrt2 < r+1 .
+\]
+This holds for \(r=1\) and \(r=2\), excluding cycle lengths \(3\) and \(5\).
+\end{proof}
+
+\begin{corollary}[Odd pure singular simple cycles have nearly balanced signs]
+\label{cor:pure-singular-odd-cycles-sign-count-balanced}
+In the situation of
+Corollary~\ref{cor:pure-singular-simple-cycles-signed-balance}, suppose the
+simple cycle \(C\) has odd length \(m\).  Let \(p\) be the smaller of the
+numbers of positive and negative signs in the signed balance.  Then
+\[
+  m-p\leq p\sqrt2,
+\]
+and hence
+\[
+  p\geq \left\lceil m(\sqrt2-1)\right\rceil .
+\]
+Moreover, the average selected-axis projection length on the minority-sign
+side is at least \((m-p)/p\).  In particular, a length \(7\) survivor must have
+a \(3\)-against-\(4\) sign split, and the three minority-sign lengths have
+average at least \(4/3\).
+\end{corollary}
+
+\begin{proof}
+Use the notation
+\[
+  \ell_q=h_{i_q}^n+h_{i_{q+1}}^n
+\]
+from the proof of
+Corollary~\ref{cor:pure-singular-simple-triangles-impossible}.  Each
+\(\ell_q\) lies in \([1,\sqrt2]\), and the signed balance says that the sum of
+the positive-sign lengths equals the sum of the negative-sign lengths.  Put
+the smaller sign class on the left.  Its sum is at most \(p\sqrt2\), while the
+other sign class has \(m-p\) terms and therefore has sum at least \(m-p\).
+The two sums are equal, so \(m-p\leq p\sqrt2\).  Rearranging gives
+\[
+  p\geq \frac{m}{1+\sqrt2}=m(\sqrt2-1),
+\]
+and \(p\) is an integer.
+
+The same equality of sums gives
+\[
+  \frac1p\sum_{\text{minority sign}}\ell_q
+  =
+  \frac1p\sum_{\text{majority sign}}\ell_q
+  \geq \frac{m-p}{p}.
+\]
+For \(m=7\), the smaller sign count is at most \(3\), while the displayed
+integer lower bound gives \(p\geq3\).  Thus \(p=3\), and the minority average
+is at least \(4/3\).
+\end{proof}
+
+\begin{corollary}[Regular inactive minimizers have tilted cycles or horizontal spans]
+\label{cor:regular-inactive-tilted-cycle-or-horizontal-span}
+In the situation of
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress}, suppose the
+chosen smooth active chart is regular and every active separation constraint
+is a side-axis margin as in
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  Then, for the
+normalized KKT stress supplied by
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}, at least one of the
+following alternatives holds.
+\begin{enumerate}
+\item A stress-support component meeting both exposed sides contains a cycle
+all of whose edges have tilted selected side axes.
+\item A stress-support component meeting both exposed sides has positive total
+support multiplier on each side and every stressed edge in that component has
+horizontal selected side axis.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Regularity gives a normalized KKT span stress by
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.  With the stated
+side-axis margin hypothesis, this stress satisfies the force-balance setting of
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  Apply
+Corollary~\ref{cor:span-stress-tilted-cycle-or-horizontal-span}.
+\end{proof}
+
+\begin{corollary}[Discontinuities force finite stress obstructions]
+\label{cor:discontinuity-finite-stress-obstruction}
+If \(\mathcal T_k\) is discontinuous, then there is an algebraic
+positive-width inactive width minimizer as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Fix any smooth
+active chart at this packing in which every active separation constraint is a
+side-axis margin as in
+Proposition~\ref{prop:normalized-span-stress-force-balance}; by
+Lemma~\ref{lem:side-axis-charts-finite-local-cover}, such charts may be taken
+from a finite local cover of the packing space near the witness.  Then at
+least one of the following alternatives holds.
+\begin{enumerate}
+\item The chart is irregular and carries a finite singular stress certificate
+whose left- and right-support coefficients all vanish; equivalently, the
+certificate is supported only on active separations and active support-sign
+constraints.  Its positive separation support is either empty or cyclic, in
+the sense of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.
+\item The chart carries either a normalized KKT span stress or a positive-load
+normalized singular stress whose stress-support component meets both exposed
+sides and contains a cycle all of whose edges have tilted selected side axes.
+\item The chart carries either a normalized KKT span stress or a positive-load
+normalized singular stress whose stress-support component meets both exposed
+sides, with positive total support multiplier on each side, such that every
+stressed edge in that component has horizontal selected side axis.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The algebraic inactive minimizer is supplied by
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Now fix a smooth
+active chart of the stated kind.  If the chart is regular, then
+Corollary~\ref{cor:regular-inactive-tilted-cycle-or-horizontal-span} gives the
+second or third alternative.  If the chart is irregular,
+Proposition~\ref{prop:irregular-active-chart-singular-stress} gives a finite
+singular stress.  If its exposed support total is zero, the first alternative
+holds, with the cyclicity conclusion supplied by
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.  If its exposed
+support total is positive,
+Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress} gives
+the second or third alternative.
+\end{proof}
+
+\begin{corollary}[Finite stress certificates may be chosen algebraic]
+\label{cor:finite-stress-certificates-algebraic}
+In Corollary~\ref{cor:discontinuity-finite-stress-obstruction}, fix the
+algebraic inactive-minimizer witness and a compatible side-axis smooth active
+chart from the finite local cover.  Then the multiplier certificate in the
+resulting alternative may be chosen with all multipliers real algebraic.
+
+More explicitly, if the chart is regular, the normalized KKT span stress can
+be chosen with real algebraic left-support, right-support, separation, and
+support-sign multipliers.  If the chart is irregular, the singular stress
+certificate can be chosen with real algebraic coefficients, normalized so that
+the sum of all singular coefficients is \(1\).  In the positive exposed-load
+case, the normalized span-stress certificate obtained from this singular
+stress is again algebraic.
+\end{corollary}
+
+\begin{proof}
+Use the algebraic packing supplied by
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  In a fixed
+side-axis chart, all chosen support signs have already resolved the absolute
+values in the active margins and sign inequalities.  Therefore every active
+chart function has algebraic first derivative at the packing when written in
+the center coordinates and the standard angular tangent coordinates
+\[
+  \partial_{\theta_i}=-s_i\,\partial_{c_i}+c_i\,\partial_{s_i}
+\]
+on each orientation circle.  The coefficients \(c_i,s_i\) are algebraic, so
+these tangent-coordinate differentials have algebraic entries.
+
+If the chart is regular, the normalized KKT multipliers are the solutions of
+a finite linear system and finite weak inequalities with algebraic
+coefficients: the stationarity equation from
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress}, the
+nonnegativity inequalities, and the normalization
+\[
+  \lambda_0=1,\qquad
+  \sum_{i\in L}\alpha_i=\sum_{j\in R}\beta_j=1 .
+\]
+This semialgebraic set is nonempty by
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.  Applying
+Lemma~\ref{lem:semialgebraic-sets-have-algebraic-points}, with the real
+algebraic numbers as coefficient field, gives an algebraic choice of
+multipliers.
+
+If the chart is irregular, the singular coefficients satisfy the finite
+linear equation
+\[
+  \sum_{i:x_i=\ell} a_i\,d(x_i-\ell)
+  +\sum_{j:x_j=\ell+w} b_j\,d(\ell+w-x_j)
+  +\sum_{s:g_s=0} c_s\,dg_s=0,
+\]
+together with nonnegativity and the normalization that the sum of all
+coefficients is \(1\).  This is again a nonempty semialgebraic set over the
+real algebraic numbers, by
+Proposition~\ref{prop:irregular-active-chart-singular-stress}, so the same
+lemma gives an algebraic singular stress.
+
+Finally, in the positive exposed-load case the common exposed load
+\[
+  \tau=\sum_{i:x_i=\ell}a_i
+  =
+  \sum_{j:x_j=\ell+w}b_j
+\]
+is a positive algebraic number.  Dividing all singular coefficients by
+\(\tau\) gives the normalized algebraic span-stress certificate described in
+Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress}.
+\end{proof}
+
+\begin{corollary}[Finite branchwise obstruction criterion for continuity]
+\label{cor:finite-branchwise-obstruction-continuity-criterion}
+Fix \(k\).  Suppose that the following three exclusions hold for every
+algebraic positive-width inactive width minimizer for \(k\) as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}, and for every
+side-axis smooth active chart in the finite local cover supplied by
+Lemma~\ref{lem:side-axis-charts-finite-local-cover}.
+\begin{enumerate}
+\item No irregular such chart carries a finite singular stress certificate
+whose left- and right-support coefficients all vanish and whose positive
+separation support is empty or cyclic as in
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.
+\item No such chart carries a normalized KKT span stress or positive-load
+normalized singular stress with a stress-support component meeting both
+exposed sides and containing a tilted selected-axis cycle.
+\item No such chart carries a normalized KKT span stress or positive-load
+normalized singular stress with a stress-support component meeting both
+exposed sides, positive total support multiplier on each side, and only
+horizontal selected axes.
+\end{enumerate}
+Then \(\mathcal T_k\) is continuous.  Consequently the full continuity
+conjecture follows if these three exclusions can be proved uniformly for all
+\(k\).
+\end{corollary}
+
+\begin{proof}
+If \(\mathcal T_k\) were discontinuous, then
+Corollary~\ref{cor:discontinuity-finite-stress-obstruction} would give an
+algebraic positive-width inactive minimizer and would force every side-axis
+chart in the finite local cover at that witness to satisfy at least one of the
+three listed alternatives.  This contradicts the assumed exclusions.
+\end{proof}
+
+\begin{corollary}[Forest side-axis charts reduce to support signs or horizontal spans]
+\label{cor:forest-side-axis-chart-obstruction-reduction}
+Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
+minimizer be chosen as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Fix a side-axis
+smooth active chart from the finite local cover of
+Lemma~\ref{lem:side-axis-charts-finite-local-cover}.  If the graph of active
+side-axis separation margins in this chart is a forest, then at least one of
+the following alternatives holds.
+\begin{enumerate}
+\item The chart is irregular and carries a finite singular stress certificate
+supported only on active support-sign constraints.
+\item The chart carries either a normalized KKT span stress or a positive-load
+normalized singular stress whose stress-support component meets both exposed
+sides, has positive total support multiplier on each side, and every stressed
+edge in that component has horizontal selected side axis.
+\end{enumerate}
+In particular, if such a forest chart has no active support-sign constraints,
+then only the horizontal selected-axis spanning alternative can occur.
+\end{corollary}
+
+\begin{proof}
+Apply Corollary~\ref{cor:discontinuity-finite-stress-obstruction} to the
+chosen chart.  In the first alternative there is a pure internal singular
+stress.  Its positive separation support is a subgraph of the active
+separation graph, hence a forest.  By
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}, every positive
+separation edge would have to lie on a cycle, so there are no positive
+separation coefficients.  The left- and right-support coefficients already
+vanish in this alternative, leaving only active support-sign constraints.
+
+The tilted-cycle alternative cannot occur because a tilted selected-axis cycle
+is in particular a cycle in the active separation graph.  The only remaining
+possibility is therefore the horizontal selected-axis spanning alternative.
+If there are no active support-sign constraints, the first alternative would
+have all coefficients equal to \(0\), contradicting the definition of a
+singular stress certificate.
+\end{proof}
+
+\begin{definition}[Support-sign regular side-axis chart]
+\label{def:support-sign-regular-side-axis-chart}
+A side-axis smooth active chart is \emph{support-sign regular} at the packing
+if there is a tangent vector \(\eta\) in the chart coordinates such that
+\[
+  dg_s(\eta)>0
+\]
+for every active support-sign inequality \(g_s\geq0\) in the chart.
+\end{definition}
+
+\begin{lemma}[Support-sign branches can be chosen regular]
+\label{lem:support-sign-branches-can-be-regular}
+Fix the side-axis alternatives used in a side-axis chart through a packing,
+and consider the finitely many support-sign dot products needed to make the
+selected margins smooth.  After omitting any dot product that is locally
+identically zero on the chosen side-axis alternative, there is a compatible
+choice of support signs for which the resulting chart is support-sign regular.
+\end{lemma}
+
+\begin{proof}
+The remaining support-sign dot products are finitely many \(C^1\) functions
+of the orientation coordinates, and each vanishes at the packing only if
+either sign branch is compatible there.  For these functions, a zero with
+zero differential can occur only when the relevant side axis and support axis
+are the two perpendicular axes of the same square, in which case the dot
+product is locally identically zero and has already been omitted.  Thus the
+differentials of the remaining vanishing support-sign dot products are
+nonzero linear forms.  Choose a tangent vector \(\eta\) outside the finite
+union of their kernels.  For each vanishing support-sign dot product, choose
+the sign branch for which the derivative on \(\eta\) is positive.  For each
+nonvanishing support-sign dot product, the compatible sign is already fixed
+and its inequality is inactive at the packing.  Thus every active support-sign
+inequality in the resulting branch increases on \(\eta\).
+\end{proof}
+
+\begin{corollary}[Sign-regular pure singular stresses use cycles]
+\label{cor:sign-regular-pure-singular-stresses-use-cycles}
+Let a support-sign regular side-axis chart carry a finite singular stress
+certificate as in
+Proposition~\ref{prop:irregular-active-chart-singular-stress}, and suppose
+all left- and right-support coefficients vanish.  Then the positive
+separation support of this singular stress is nonempty, and every one of its
+edges lies on a cycle.
+\end{corollary}
+
+\begin{proof}
+If every separation coefficient vanished, then the singular-stress identity
+would be supported only on active support-sign inequalities.  Evaluating that
+identity on the support-sign regularity vector \(\eta\) gives a strictly
+positive number, because the support-sign coefficients are nonnegative and
+not all zero, while the identity itself evaluates to \(0\).  Hence at least
+one separation coefficient is positive.
+
+Since the support coefficients vanish, the singular stress is pure internal.
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic} says that every
+positive separation edge lies on a cycle in the positive separation support.
+\end{proof}
+
+\begin{corollary}[Support-sign regular side-axis alternatives have only three
+stress types]
+\label{cor:support-sign-regular-side-axis-trichotomy}
+Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
+minimizer be chosen as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Fix a compatible
+choice of side-axis separation alternative for each active pair at this
+packing.  Then there is a compatible choice of support-sign branches for these
+side-axis alternatives such that the resulting smooth active chart satisfies
+at least one of the following alternatives.
+\begin{enumerate}
+\item It carries a finite pure internal singular stress whose positive
+separation support is nonempty and cyclic.
+\item It carries either a normalized KKT span stress or a positive-load
+normalized singular stress whose stress-support component meets both exposed
+sides and contains a cycle all of whose edges have tilted selected side axes.
+\item It carries either a normalized KKT span stress or a positive-load
+normalized singular stress whose stress-support component meets both exposed
+sides, with positive total support multiplier on each side, such that every
+stressed edge in that component has horizontal selected side axis.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Choose support signs using
+Lemma~\ref{lem:support-sign-branches-can-be-regular}, omitting locally
+identically zero sign dot products from the chart.  The resulting chart is
+support-sign regular and has the prescribed side-axis separation alternatives.
+
+Apply
+Corollary~\ref{cor:discontinuity-finite-stress-obstruction} to this chart.
+The second and third alternatives there are exactly the second and third
+alternatives here.  In the first alternative there is a pure internal singular
+stress.  Because the chart is support-sign regular,
+Corollary~\ref{cor:sign-regular-pure-singular-stresses-use-cycles} upgrades
+its positive separation support from ``empty or cyclic'' to nonempty and
+cyclic.
+\end{proof}
+
+\begin{corollary}[Sign-regular forest charts force horizontal spans]
+\label{cor:sign-regular-forest-charts-force-horizontal-spans}
+In the situation of
+Corollary~\ref{cor:forest-side-axis-chart-obstruction-reduction}, suppose the
+chosen forest side-axis chart is support-sign regular.  Then the chart carries
+either a normalized KKT span stress or a positive-load normalized singular
+stress whose stress-support component meets both exposed sides, has positive
+total support multiplier on each side, and every stressed edge in that
+component has horizontal selected side axis.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:forest-side-axis-chart-obstruction-reduction}, the only
+other possibility is a singular stress supported only on active support-sign
+constraints.  Evaluating that singular-stress identity on the support-sign
+regularity vector \(\eta\) gives a strictly positive number, because the
+coefficients are nonnegative and not all zero, while the identity itself
+evaluates to \(0\).  This contradiction rules out the support-sign-only
+alternative.
+\end{proof}
+
+\begin{corollary}[Forest side-axis alternatives force horizontal spans]
+\label{cor:forest-side-axis-alternatives-force-horizontal-spans}
+Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
+minimizer be chosen as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Fix a compatible
+choice of side-axis separation alternative for each active pair at this
+packing, and suppose the graph of active chosen separation margins is a
+forest.  Then there is a compatible choice of support-sign branches for these
+side-axis alternatives such that the resulting smooth active chart carries
+either a normalized KKT span stress or a positive-load normalized singular
+stress whose stress-support component meets both exposed sides, has positive
+total support multiplier on each side, and every stressed edge in that
+component has horizontal selected side axis.
+\end{corollary}
+
+\begin{proof}
+Choose support signs using
+Lemma~\ref{lem:support-sign-branches-can-be-regular}, omitting locally
+identically zero sign dot products from the chart.  The resulting chart is
+support-sign regular and has the same active side-axis separation graph, hence
+that graph is a forest.  Apply
+Corollary~\ref{cor:sign-regular-forest-charts-force-horizontal-spans}.
+\end{proof}
+

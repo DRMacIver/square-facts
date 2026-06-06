@@ -77,16 +77,10 @@ Do not chase `k = 5` contact atlases unless a small case is being used to
 extract a reusable stress motif.  A large contact-graph catalogue is unlikely
 to become a proof of the general theorem.
 
-## Next TeX Split
+## Current TeX Organization
 
-The file `tex/04-local-squeezing.tex` should be divided into:
-
-1. local squeezing and inactive minimizers;
-2. KKT/Farkas stress certificates;
-3. pure singular stresses;
-4. horizontal tree stresses;
-5. path and zigzag squeeze tests;
-6. shelf and construction-envelope obstructions;
-7. lock-graph and potential-squeezing material.
-
-That split should happen before adding much more proof text.
+The former monolithic `tex/04-local-squeezing.tex` is now a wrapper around
+smaller proof-order modules `04a` through `04i`.  The next organizational work
+is conceptual rather than mechanical: each module should get a short dependency
+summary and the normal-form statements should be collected into a roadmap so
+the proof strategy is visible without reading every lemma.

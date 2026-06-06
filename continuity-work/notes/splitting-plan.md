@@ -1,10 +1,11 @@
 # Splitting Plan
 
-The first split in `tex/` follows the old book chapter's top-level sections.
-The main remaining problem is that `tex/04-local-squeezing.tex` is still a
-monolith.
+The first split in `tex/` followed the old book chapter's top-level sections.
+The second split made `tex/04-local-squeezing.tex` a wrapper around smaller
+files.  The local-squeezing material is now divided into proof-order modules,
+each under about 1500 lines.
 
-## Proposed Local-Squeezing Modules
+## Current Local-Squeezing Modules
 
 ### `04a-squeezing-and-inactive-minimizers.tex`
 
@@ -24,29 +25,53 @@ Pure internal singular stresses, cyclic support, degree-two transmission,
 branch skeletons, rank-one unbranched components, rank-two theta and
 figure-eight cores, and simple-cycle sign balances.
 
-### `04d-horizontal-tree-stresses.tex`
+### `04d-acyclic-paths-and-horizontal-trees.tex`
 
-Horizontal cut flux, load-free degree-two transmission, load-and-branch
-skeletons, Kirchhoff flow, leaf signs, source-to-sink paths, path
-decomposition, single-source collapse, and residual alternatives.
+Acyclic selected paths, projection equalities, horizontal cut flux, load-free
+degree-two transmission, load-and-branch skeletons, Kirchhoff flow, leaf signs,
+source-to-sink paths, path decomposition, single-source collapse, constrained
+leaves, and forest span trees.
 
-### `04e-path-zigzag-tests.tex`
+### `04e-inactive-obstructions-and-shelves.tex`
 
-Projection-touching chains, support-linear path tests, coefficient extremes,
-isolated acyclic stress paths, backtracking, side-return excursions, and the
-short zigzag exclusions.
+Inactive local obstruction profiles, algebraic normal forms, jump shelves,
+exact-strip exclusions, lattice capacity, rotated-lattice excess, diagonal
+envelopes, recursive lower-bound operations, and first-discontinuity recursion.
 
-### `04f-shelf-and-envelope-obstructions.tex`
+### `04f-contact-squeezing-and-rotations.tex`
 
-Jump shelves, exact-strip exclusions, left-approaching constructions, lattice
-capacity, rotated-lattice excess, diagonal-chain envelopes, recursive
-lower-bound operations, and first-discontinuity recursion.
+Contact graphs, contact-component squeezing, vertical bracing, pathwise
+finite-order squeezing, rotating squeeze tests, Farkas certificates for
+rotating obstructions, and fixed-orientation squeezing.
 
-### `04g-locks-and-potential-squeezing.tex`
+### `04g-horizontal-locks-and-support-linear.tex`
 
-Contact graphs, pathwise finite-order squeezing, rotating squeeze tests,
-horizontal locks, support-linear obstructions, potential squeezing, nonlocked
-cycles, analytic jump-wall branches, and affine squeezing.
+Horizontal locks, mixed-lock triples, no minimal mixed-lock cycle,
+alternating-lock chains, projection-touching chains, support-linear graph
+squeezing, and support-linear stress certificates.
+
+### `04h-signed-paths-and-zigzags.tex`
+
+Exact support-linear path criterion, signed path coefficient tests,
+coefficient-extreme survivors, path-shaped support-linear obstructions,
+isolated and disjoint spanning path promotion, inactive path obstructions,
+backtracking, balanced side-return excursions, and short zigzag exclusions.
+
+### `04i-potential-branches-and-affine-squeezing.tex`
+
+Horizontal-lock forest reduction, potential squeezing, nonlocked-cycle
+squeezes, contact bracing, positive potential cycles, analytic jump-wall
+branch refinements, pure-lock analytic stresses, endpoint support, and affine
+squeezing.
+
+## Next Organization Targets
+
+- Pull the high-level normal-form statements out of the proof-order modules
+  into a short roadmap file, without duplicating proofs.
+- Add dependency summaries at the top of each `04*` module once the proof
+  direction stabilizes.
+- Decide whether the shelf/construction-envelope material should eventually
+  move out of local squeezing into its own top-level `05-*` sequence.
 
 ## Promotion Rule
 

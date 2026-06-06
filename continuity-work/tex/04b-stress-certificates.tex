@@ -1,0 +1,639 @@
+\begin{definition}[Smooth active chart for a packing]
+\label{def:smooth-active-packing-chart}
+Fix a labelled packing with centers \(P_i=(x_i,y_i)\), and write its
+horizontal span as \(A>0\).  A \emph{smooth active chart} at this packing
+consists of local \(C^1\) coordinates \(z\) for the centers and orientations,
+together with two additional variables \(\ell,w\), and finitely many \(C^1\)
+inequality functions
+\[
+  g_s(\ell,w,z)\geq0\qquad(s\in S),
+\]
+with the following properties near the given packing.
+\begin{enumerate}
+\item The given packing is represented by
+\[
+  \ell=\min_i x_i,\qquad w=A.
+\]
+\item The inequalities
+\[
+  x_i-\ell\geq0,\qquad \ell+w-x_i\geq0
+\]
+are included separately, so that \(w\) is an upper bound for the horizontal
+center span.
+\item Every nearby point satisfying these span inequalities and all
+\(g_s\geq0\) represents an interior-disjoint packing.  The functions
+\(g_s\) may include chosen side-axis separation margins for square pairs and
+the support-sign inequalities needed to make those margins smooth in the
+chosen orientation coordinates.
+\end{enumerate}
+\end{definition}
+
+Thus a smooth active chart is not meant to describe all nearby packings.  It
+describes one smooth branch of the finite semialgebraic local model obtained
+by choosing separating side axes and support signs.  This is exactly the level
+at which the later rotating and support-linear tests work.
+
+\begin{lemma}[Side-axis charts form a finite local cover]
+\label{lem:side-axis-charts-finite-local-cover}
+Every labelled packing has a finite family of smooth active charts through it
+with the following properties.
+\begin{enumerate}
+\item Every active separation constraint in every chart is a side-axis margin
+of the form used in
+Proposition~\ref{prop:normalized-span-stress-force-balance}, with fixed
+support signs making the margin \(C^1\) on the chart.
+\item After restricting to a sufficiently small neighbourhood of the original
+packing, every nearby labelled packing lies in at least one chart in the
+family.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each pair of labelled squares, interior-disjointness is equivalent to the
+finite side-axis disjunction
+\[
+  (P_j-P_i)\cdot n\geq h_i(n)+h_j(n)
+\]
+after choosing one of the side axes of one of the two squares and orienting it
+from \(Q_i\) toward \(Q_j\).  The support radii contain only finitely many
+absolute values,
+\[
+  h_q(n)=\frac12\bigl(|u_q\cdot n|+|v_q\cdot n|\bigr),
+\]
+so each chosen side-axis inequality has finitely many smooth sign branches.
+On a branch, the absolute values are replaced by signed linear forms, and the
+corresponding support-sign inequalities are included among the chart
+inequalities.
+
+Take all finite choices of, for each pair of square labels, a separating
+side-axis alternative and a compatible support-sign branch whose side-axis
+margin and sign inequalities hold at the original packing.  There are only
+finitely many such choices.  Each choice gives a smooth active chart: any
+point satisfying the chosen side-axis margins and support-sign inequalities
+satisfies one valid separating inequality for every pair of squares, and hence
+represents an interior-disjoint packing.
+
+Conversely, any sufficiently nearby packing is interior-disjoint, so for each
+pair of its squares at least one side-axis separation alternative holds.  Pick
+one such alternative for each pair, and choose support signs according to that
+nearby packing.  If the corresponding signed side-axis margin were negative
+at the original packing, continuity would keep it negative throughout some
+neighbourhood of the original packing, contradicting the choice of that
+alternative at the nearby packing.  After shrinking the neighbourhood for the
+finitely many alternatives whose original margin is negative, every selected
+margin is therefore also nonnegative at the original packing.  The support
+signs are handled similarly: if a selected support dot product is nonzero at
+the original packing, its sign is unchanged in a sufficiently small
+neighbourhood; if it is zero at the original packing, either sign branch is
+compatible with the original packing.  Thus the nearby packing lies in one of
+the finitely many charts listed above, after shrinking the neighbourhood once
+for the finitely many negative margins and nonzero sign conditions.
+\end{proof}
+
+\begin{proposition}[Inactive minimizers have Fritz John span stresses]
+\label{prop:inactive-minimizer-fritz-john-stress}
+Let a labelled \(k\)-packing have horizontal center span \(A>0\), vertical
+center span \(B<Y\), and minimal horizontal center span among all
+\(k\)-packings with vertical center span at most \(Y\).  Fix a smooth active
+chart at this packing.  After shrinking the chart, suppose every point in it
+has vertical center span \(<Y\).  Then there are nonnegative multipliers
+\[
+  \lambda_0,\quad \alpha_i,\quad \beta_i,\quad \mu_s
+  \qquad(1\leq i\leq k,\ s\in S),
+\]
+not all zero, such that
+\[
+\begin{aligned}
+  0={}&
+  \lambda_0\,dw
+  -\sum_i\alpha_i\,d(x_i-\ell)
+  -\sum_i\beta_i\,d(\ell+w-x_i)
+  -\sum_{s\in S}\mu_s\,dg_s
+\end{aligned}
+\]
+at the given packing, and complementary slackness holds:
+\[
+  \alpha_i(x_i-\ell)=0,\qquad
+  \beta_i(\ell+w-x_i)=0,\qquad
+  \mu_s g_s=0 .
+\]
+Consequently, if
+\[
+  L=\{i:x_i=\min_jx_j\},\qquad
+  R=\{i:x_i=\max_jx_j\},
+\]
+then
+\[
+  \sum_{i\in L}\alpha_i=\sum_{j\in R}\beta_j=\lambda_0 .
+\]
+In particular, either \(\lambda_0>0\), in which case the multipliers can be
+normalized so that the total left support and total right support are both
+\(1\), or \(\lambda_0=0\), in which case the chart has an abnormal
+certificate supported entirely on active separation and support-sign
+constraints.
+\end{proposition}
+
+\begin{proof}
+Because the original packing has vertical span \(B<Y\), the vertical span
+remains \(<Y\) throughout a sufficiently small neighbourhood in the chart.
+Every chart-feasible point is therefore an admissible competitor for the
+height-capped minimization problem.  Since the given packing is globally
+minimal for horizontal span under that height cap, the point
+\((\ell,w,z)\) is a local minimizer of the smooth finite-dimensional problem
+\[
+  \text{minimize }w
+\]
+subject to
+\[
+  x_i-\ell\geq0,\qquad \ell+w-x_i\geq0,\qquad g_s\geq0 .
+\]
+The Fritz John multiplier rule for a finite \(C^1\) inequality-constrained
+problem gives nonnegative multipliers, not all zero, satisfying the displayed
+stationarity equation and complementary slackness.
+
+It remains only to read off the coefficients of the auxiliary span variables.
+The coefficient of \(d\ell\) in the stationarity equation is
+\[
+  \sum_i\alpha_i-\sum_i\beta_i,
+\]
+so the total left and right span multipliers are equal.  The coefficient of
+\(dw\) is
+\[
+  \lambda_0-\sum_i\beta_i,
+\]
+so \(\sum_i\beta_i=\lambda_0\).  Complementary slackness removes all
+non-exposed indices from these sums: \(\alpha_i=0\) unless \(i\in L\), and
+\(\beta_i=0\) unless \(i\in R\).  This gives the displayed equality.
+\end{proof}
+
+This proposition is the variational counterpart of the more explicit Farkas
+certificates below.  It says that a positive-width inactive minimizer cannot
+merely be rigid in an informal sense: in every smooth active branch it carries
+either a normalized stress balancing the two exposed sides, or an abnormal
+certificate caused by singular active constraints.  A non-enumerative proof of
+Conjecture~\ref{conj:no-inactive-width-minimizers} could therefore aim to
+rule out these two alternatives geometrically.
+
+\begin{definition}[Regular smooth active chart]
+\label{def:regular-smooth-active-packing-chart}
+A smooth active chart is \emph{regular} at the represented packing if there is
+a tangent vector \(\nu\) in the chart coordinates such that every active chart
+inequality increases to first order:
+\[
+  d(x_i-\ell)(\nu)>0
+  \quad\text{whenever }x_i=\ell,
+\]
+\[
+  d(\ell+w-x_i)(\nu)>0
+  \quad\text{whenever }x_i=\ell+w,
+\]
+and
+\[
+  dg_s(\nu)>0
+  \quad\text{whenever }g_s=0 .
+\]
+\end{definition}
+
+\begin{corollary}[Regular inactive minimizers have normalized KKT stresses]
+\label{cor:regular-inactive-minimizer-kkt-stress}
+In the situation of
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress}, suppose the
+chosen smooth active chart is regular at the packing.  Then the abnormal
+alternative cannot occur: one may choose the multipliers so that
+\[
+  \lambda_0=1,\qquad
+  \sum_{i\in L}\alpha_i=\sum_{j\in R}\beta_j=1.
+\]
+Thus a regular inactive minimizer carries a normalized span stress in that
+chart.
+\end{corollary}
+
+\begin{proof}
+Let \(\nu\) be the regularity direction.  If \(\lambda_0=0\), then evaluating
+the stationarity equation from
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress} on \(\nu\) gives
+\[
+  0=
+  -\sum_i\alpha_i\,d(x_i-\ell)(\nu)
+  -\sum_i\beta_i\,d(\ell+w-x_i)(\nu)
+  -\sum_{s\in S}\mu_s\,dg_s(\nu).
+\]
+By complementary slackness, only active inequalities can have nonzero
+multipliers.  For each active inequality the corresponding derivative on
+\(\nu\) is strictly positive, and all multipliers are nonnegative.  Since the
+multipliers are not all zero and \(\lambda_0=0\), the right-hand side is
+strictly negative, a contradiction.  Hence \(\lambda_0>0\).  Dividing all
+multipliers by \(\lambda_0\) and using the exposed-support equality from
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress} gives the stated
+normalization.
+\end{proof}
+
+Thus the abnormal branch of the Fritz John alternative can occur only when
+this chart-regularity condition fails.  A proof of continuity can try either
+to show that inactive minimizers always admit a regular smooth active chart and
+then rule out normalized span stresses, or to show directly that any failure
+of regularity supplies one of the finite-order squeezes already excluded
+above.
+
+\begin{proposition}[Irregular charts have finite singular stresses]
+\label{prop:irregular-active-chart-singular-stress}
+Fix a smooth active chart at a packing.  The chart is irregular at the packing
+if and only if there are nonnegative coefficients, not all zero, supported on
+the active chart inequalities such that
+\[
+  \sum_{i:x_i=\ell} a_i\,d(x_i-\ell)
+  +\sum_{j:x_j=\ell+w} b_j\,d(\ell+w-x_j)
+  +\sum_{s:g_s=0} c_s\,dg_s=0 .
+\]
+Thus failure of regularity is itself a finite singular stress certificate,
+supported on the active left-support, right-support, separation, and
+support-sign constraints of that chart.
+\end{proposition}
+
+\begin{proof}
+Let \(D_1,\ldots,D_m\) be the finite list of differentials of active chart
+inequalities at the packing:
+\[
+  d(x_i-\ell),\qquad d(\ell+w-x_i),\qquad dg_s.
+\]
+Regularity is exactly the existence of a tangent vector \(\nu\) such that
+\[
+  D_q(\nu)>0\qquad(1\leq q\leq m).
+\]
+By Gordan's theorem for finite systems of strict linear inequalities, exactly
+one of the following two alternatives holds: either such a vector \(\nu\)
+exists, or there are coefficients \(\rho_q\geq0\), not all zero, with
+\[
+  \sum_q\rho_qD_q=0 .
+\]
+Writing the coefficients \(\rho_q\) as \(a_i,b_j,c_s\) gives the displayed
+certificate.  Conversely, the displayed certificate immediately rules out a
+regularity direction, because evaluating it on a vector that made every active
+inequality strictly increase would give a strictly positive number on the
+left-hand side and \(0\) on the right-hand side.
+\end{proof}
+
+Consequently the variational obstruction has two finite dual forms in each
+smooth active chart.  In a regular chart it is a normalized span stress.  In an
+irregular chart it is a singular stress with no objective term.  The remaining
+geometric problem is to show that neither finite stress can occur for a
+positive-width inactive minimizer, except in cases already removed by the
+squeezing criteria.
+
+\begin{proposition}[Normalized span stresses balance contact forces]
+\label{prop:normalized-span-stress-force-balance}
+Assume the situation of
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.  Suppose, moreover,
+that each active separation constraint in the chosen chart is a side-axis
+margin
+\[
+  g_e=(P_{j(e)}-P_{i(e)})\cdot n_e
+  -h_{i(e)}(n_e)-h_{j(e)}(n_e),
+\]
+where the unit side axis \(n_e\) is oriented from \(i(e)\) to \(j(e)\).  Let
+\(\mu_e\) be the normalized KKT multiplier on this margin, and let
+\(\alpha_i,\beta_i\) be the normalized left- and right-support multipliers.
+Then, for every square \(r\),
+\[
+  (\beta_r-\alpha_r)e_x
+  +\sum_{e:i(e)=r}\mu_e n_e
+  -\sum_{e:j(e)=r}\mu_e n_e
+  =0,
+\]
+where \(\alpha_r=0\) unless \(r\) is left-exposed and \(\beta_r=0\) unless
+\(r\) is right-exposed.  Also
+\[
+  \sum_{i\in L}\alpha_i=\sum_{j\in R}\beta_j=1 .
+\]
+Equivalently, the active contact forces form a self-stress balancing one unit
+of horizontal load applied to the exposed sides.
+\end{proposition}
+
+\begin{proof}
+Use the normalized stationarity equation from
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress}, with
+\(\lambda_0=1\).  The support inequalities contribute
+\[
+  -\alpha_r e_x+\beta_r e_x
+\]
+to the coefficient of the center differential \(dP_r\).  For an active margin
+\(e\), the center part of \(dg_e\) is
+\[
+  -n_e\cdot dP_{i(e)}+n_e\cdot dP_{j(e)} .
+\]
+Since the stationarity equation contains \(-\mu_e\,dg_e\), this margin
+contributes \(+\mu_e n_e\) to the coefficient of \(dP_{i(e)}\) and
+\(-\mu_e n_e\) to the coefficient of \(dP_{j(e)}\).  The remaining chart
+constraints, such as support-sign constraints, have no center component.
+Collecting the coefficient of each independent center differential \(dP_r\)
+gives the displayed force-balance equation.  The normalization of the exposed
+support multipliers is exactly
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.
+\end{proof}
+
+\begin{corollary}[Tilted stress is a vertical circulation]
+\label{cor:tilted-stress-vertical-circulation}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, put
+\[
+  \phi_e=\mu_e(n_e)_y
+\]
+on each active side-axis margin \(e\).  Then \(\phi\) is a circulation on the
+oriented active-margin graph:
+\[
+  \sum_{e:i(e)=r}\phi_e-\sum_{e:j(e)=r}\phi_e=0
+  \qquad\text{for every square }r.
+\]
+Consequently the subgraph of edges with \(\phi_e\ne0\) has no leaves or
+bridges.  In particular, every stressed edge with tilted selected side axis
+lies on a cycle made entirely of stressed edges with tilted selected side
+axes.
+\end{corollary}
+
+\begin{proof}
+Take the \(y\)-component of the force-balance equation from
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  The exposed
+support term \((\beta_r-\alpha_r)e_x\) has zero \(y\)-component, so what
+remains is exactly the displayed circulation identity.
+
+Let \(H\) be the subgraph of edges with \(\phi_e\ne0\).  If \(H\) had a leaf
+\(r\), the circulation identity at \(r\) would contain exactly one nonzero
+term, a contradiction.  If \(H\) had a bridge \(e\), remove it and sum the
+circulation identity over one of the two resulting components.  All internal
+terms cancel, leaving \(\pm\phi_e=0\), again a contradiction.  Hence no edge
+of \(H\) is a bridge of \(H\), so every edge of \(H\) lies on a cycle in
+\(H\).  The edges of \(H\) are exactly the stressed active margins whose
+selected side axis has nonzero vertical component.
+\end{proof}
+
+\begin{proposition}[Normalized span stresses are angularly stationary]
+\label{prop:normalized-span-stress-angular-stationarity}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(q_r\) be
+an orientation coordinate for the square \(Q_r\) in the chosen smooth active
+chart.  Write the active side-axis margins as \(g_e\), and write the remaining
+active chart inequalities, such as active support-sign constraints, as
+\(g_s\).  Then
+\[
+  \sum_e \mu_e\frac{\partial g_e}{\partial q_r}
+  +
+  \sum_s \mu_s\frac{\partial g_s}{\partial q_r}
+  =0
+\]
+at the packing, where terms with zero multiplier may be omitted.  In
+particular, if no remaining active chart inequality with nonzero multiplier
+depends on \(q_r\), then the stressed margins incident to \(Q_r\) satisfy
+\[
+  \sum_{e\sim r}\mu_e\frac{\partial g_e}{\partial q_r}=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Evaluate the normalized stationarity equation from
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress} on the coordinate
+vector \(\partial/\partial q_r\).  The objective \(w\) and the left- and
+right-support inequalities \(x_i-\ell\) and \(\ell+w-x_i\) do not depend on
+the orientation coordinate \(q_r\).  Thus only the active side-axis margins and
+the remaining active chart inequalities contribute.  Multiplying the resulting
+identity by \(-1\) gives the displayed formula.
+
+For the final assertion, discard all remaining active chart inequalities whose
+multipliers vanish or whose \(q_r\)-derivatives vanish.  A side-axis margin not
+incident to \(Q_r\) is independent of \(q_r\), so only stressed margins incident
+to \(Q_r\) remain.
+\end{proof}
+
+\begin{corollary}[Span-stress cut balance]
+\label{cor:normalized-span-stress-cut-balance}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, for every set
+of square labels \(U\),
+\[
+  \left(\sum_{r\in U\cap L}\alpha_r-\sum_{r\in U\cap R}\beta_r\right)e_x
+  =
+  \sum_{\substack{e:i(e)\in U\\ j(e)\notin U}}\mu_e n_e
+  -
+  \sum_{\substack{e:i(e)\notin U\\ j(e)\in U}}\mu_e n_e .
+\]
+In particular,
+\[
+  \sum_{r\in U\cap L}\alpha_r-\sum_{r\in U\cap R}\beta_r
+  =
+  \sum_{\substack{e:i(e)\in U\\ j(e)\notin U}}\mu_e(n_e)_x
+  -
+  \sum_{\substack{e:i(e)\notin U\\ j(e)\in U}}\mu_e(n_e)_x .
+\]
+\end{corollary}
+
+\begin{proof}
+Sum the force-balance equation from
+Proposition~\ref{prop:normalized-span-stress-force-balance} over
+\(r\in U\).  Every internal contact with both endpoints in \(U\) appears once
+with \(+\mu_e n_e\) and once with \(-\mu_e n_e\), so the internal
+contributions cancel.  The remaining terms are exactly the boundary terms in
+the vector identity.  Taking \(x\)-components gives the displayed scalar
+identity.
+\end{proof}
+
+\begin{corollary}[Stress bridges are horizontal cut fluxes]
+\label{cor:span-stress-bridges-horizontal}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(e\) be a
+bridge of the graph whose edges are the active contact margins with
+\(\mu_e>0\).  Remove \(e\), and let \(U\) be the vertex set of one of the two
+resulting components.  Then
+\[
+  \left(\sum_{r\in U\cap L}\alpha_r-\sum_{r\in U\cap R}\beta_r\right)e_x
+  =
+  \pm\mu_e n_e .
+\]
+Consequently \(n_e\) is horizontal, both sides of the bridge have nonzero
+left-minus-right support imbalance, and
+\[
+  \mu_e=
+  \left|
+    \sum_{r\in U\cap L}\alpha_r-\sum_{r\in U\cap R}\beta_r
+  \right| .
+\]
+In particular, every stressed edge whose selected side axis is tilted lies on
+a cycle of the same \(\mu>0\) support graph.
+\end{corollary}
+
+\begin{proof}
+Since \(e\) is a bridge of the \(\mu>0\) support graph, it is the only
+positive-stress edge crossing the cut from \(U\) to its complement.  Apply
+Corollary~\ref{cor:normalized-span-stress-cut-balance} to this \(U\).  All
+internal positive-stress edges cancel, and all other crossing edges have zero
+stress multiplier.  Depending on whether \(e\) is oriented from \(U\) to its
+complement or in the opposite direction, the right hand side is
+\(\mu_e n_e\) or \(-\mu_e n_e\).
+
+The left hand side is horizontal.  Since \(\mu_e>0\), the selected axis
+\(n_e\) must therefore be horizontal.  The displayed equality also shows that
+the left-minus-right support imbalance of \(U\) is nonzero, and comparing
+lengths gives the formula for \(\mu_e\).  If a tilted stressed edge were not
+on a cycle, it would be a bridge of the \(\mu>0\) support graph, which we have
+just shown is impossible.
+\end{proof}
+
+\begin{corollary}[Span stresses split into horizontal trees and cyclic cores]
+\label{cor:span-stress-cycle-core-reduction}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(G\) be the
+graph whose edges are the active contact margins with \(\mu_e>0\), and let
+\(G_{\mathrm{cyc}}\) be the subgraph of \(G\) whose edges lie on at least one
+cycle of \(G\).  Every edge of \(G\setminus G_{\mathrm{cyc}}\) has horizontal
+selected side axis and is a cut-flux edge in the sense of
+Corollary~\ref{cor:span-stress-bridges-horizontal}.  Hence every stressed edge
+with tilted selected side axis lies in \(G_{\mathrm{cyc}}\).
+
+More specifically, if
+\[
+  \phi_e=\mu_e(n_e)_y,
+\]
+then the tilted-stress subgraph \(\{e:\phi_e\ne0\}\) is a union of cyclic
+blocks: each of its edges lies on a cycle made entirely of tilted stressed
+edges.  If \(G_{\mathrm{cyc}}\) is empty, then every stress-support component
+is a tree whose stressed edges are all horizontal and whose leaves have
+positive exposed support multiplier.
+\end{corollary}
+
+\begin{proof}
+In a finite graph, an edge lies on no cycle if and only if it is a bridge.
+Thus every edge of \(G\setminus G_{\mathrm{cyc}}\) is covered by
+Corollary~\ref{cor:span-stress-bridges-horizontal}, giving the horizontal
+cut-flux conclusion and excluding tilted selected axes off \(G_{\mathrm{cyc}}\).
+
+The assertion about the subgraph \(\{e:\phi_e\ne0\}\) is exactly
+Corollary~\ref{cor:tilted-stress-vertical-circulation}.  Finally, if
+\(G_{\mathrm{cyc}}\) is empty, then \(G\) is a forest, so each connected
+component is acyclic.  Apply
+Corollary~\ref{cor:acyclic-span-stress-leaves-exposed-horizontal} to each
+component.
+\end{proof}
+
+\begin{corollary}[Span stresses have stressed spanning components]
+\label{cor:normalized-span-stress-spanning-component}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, form the
+\emph{stress support graph} whose vertices are the square labels and whose
+edges are exactly the active contact margins with \(\mu_e>0\).  If \(C\) is
+any connected component of this graph, then
+\[
+  \sum_{r\in C\cap L}\alpha_r
+  =
+  \sum_{r\in C\cap R}\beta_r .
+\]
+Consequently at least one stress-support component meets both the left-exposed
+and right-exposed square sets, with positive total support multiplier on each
+side.
+\end{corollary}
+
+\begin{proof}
+Apply Corollary~\ref{cor:normalized-span-stress-cut-balance} with
+\(U=C\).  No edge with positive multiplier crosses from \(C\) to its
+complement, by definition of connected component in the stress support graph.
+Every edge with zero multiplier contributes \(0\) to the cut balance.  Hence
+the right-hand side of the cut-balance identity vanishes, giving the displayed
+equality for \(C\).
+
+Finally,
+\[
+  \sum_{i\in L}\alpha_i=1.
+\]
+Thus some stress-support component has positive left-support multiplier.  For
+that component the displayed equality gives positive right-support multiplier
+as well, so it meets both exposed sides.
+\end{proof}
+
+\begin{corollary}[Span stresses have tilted cycles or horizontal spans]
+\label{cor:span-stress-tilted-cycle-or-horizontal-span}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, at least one of
+the following alternatives holds.
+\begin{enumerate}
+\item A stress-support component meeting both exposed sides contains a cycle
+all of whose edges have tilted selected side axes.
+\item A stress-support component meeting both exposed sides has positive total
+support multiplier on each side and every stressed edge in that component has
+horizontal selected side axis.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:normalized-span-stress-spanning-component}, choose a
+stress-support component \(C\) meeting both exposed sides with positive total
+support multiplier on each side.  If \(C\) has no stressed edge with tilted
+selected side axis, then every stressed edge of \(C\) has horizontal selected
+side axis, giving the second alternative.
+
+Otherwise \(C\) contains a stressed edge \(e\) with tilted selected side axis.
+For this edge \(\phi_e=\mu_e(n_e)_y\ne0\).  By
+Corollary~\ref{cor:tilted-stress-vertical-circulation}, \(e\) lies on a cycle
+made entirely of edges with \(\phi\ne0\).  This cycle is contained in the same
+stress-support component \(C\), and all of its selected side axes are tilted.
+\end{proof}
+
+\begin{corollary}[Singular stresses with exposed load reduce to span stresses]
+\label{cor:singular-stress-positive-load-reduces-to-span-stress}
+Let a side-axis smooth active chart carry a finite singular stress certificate
+as in Proposition~\ref{prop:irregular-active-chart-singular-stress}.  Write
+the left-support, right-support, and side-axis separation coefficients as
+\(a_i,b_j,c_e\), and put
+\[
+  \tau=\sum_{i:x_i=\ell}a_i .
+\]
+Then
+\[
+  \tau=\sum_{j:x_j=\ell+w}b_j .
+\]
+If \(\tau=0\), all left- and right-support coefficients vanish, so the
+certificate is supported only on active separations and active support-sign
+constraints.  If \(\tau>0\), then after dividing all coefficients by
+\(\tau\), the separation coefficients satisfy the same normalized force
+balance and exposed-support normalization as a normalized span stress.
+Consequently at least one of the following alternatives holds for this
+normalized singular stress.
+\begin{enumerate}
+\item A stress-support component meeting both exposed sides contains a cycle
+all of whose edges have tilted selected side axes.
+\item A stress-support component meeting both exposed sides has positive total
+support multiplier on each side and every stressed edge in that component has
+horizontal selected side axis.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The coefficient of \(d\ell\) in the singular-stress identity is
+\[
+  -\sum_{i:x_i=\ell}a_i+\sum_{j:x_j=\ell+w}b_j ,
+\]
+so the two support totals are equal.  If this common total is \(0\), then all
+left- and right-support coefficients vanish because they are nonnegative.
+
+Now suppose \(\tau>0\), and divide the singular stress by \(\tau\).  The
+coefficient of the center differential \(dP_r\) in
+\[
+  \sum_i a_i\,d(x_i-\ell)
+  +\sum_j b_j\,d(\ell+w-x_j)
+  +\sum_e c_e\,dg_e
+  +\sum_s c_s\,dg_s
+  =0
+\]
+is
+\[
+  (a_r-b_r)e_x
+  -\sum_{e:i(e)=r}c_e n_e
+  +\sum_{e:j(e)=r}c_e n_e .
+\]
+Multiplying by \(-1\) gives exactly the force-balance equation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, with
+\(\alpha_r=a_r/\tau\), \(\beta_r=b_r/\tau\), and \(\mu_e=c_e/\tau\).  The
+support totals are normalized to \(1\).  The proofs of
+Corollaries~\ref{cor:tilted-stress-vertical-circulation},
+\ref{cor:normalized-span-stress-spanning-component}, and
+\ref{cor:span-stress-tilted-cycle-or-horizontal-span} use only these
+force-balance and normalization identities, so they apply verbatim.
+\end{proof}
+

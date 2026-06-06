@@ -1,0 +1,1047 @@
+\begin{proposition}[Exact support-linear path criterion]
+\label{prop:exact-support-linear-path-criterion}
+Let \(Q_0,\ldots,Q_m\) be an isolated chain of unit squares, meaning that
+consecutive squares may touch but nonconsecutive closed squares are disjoint.
+Let \(P_i=(x_i,y_i)\) be the centers, and let \(h_i\) be the horizontal support
+radius of \(Q_i\).  Suppose that consecutive horizontal projections just
+touch:
+\[
+  x_{i+1}-x_i=\epsilon_i(h_i+h_{i+1}),
+  \qquad \epsilon_i\in\{-1,1\}
+  \qquad(0\leq i<m).
+\]
+Suppose moreover that these consecutive pairs are horizontally locked
+contacts, so that the path graph satisfies the edge hypotheses of
+Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}.
+Assume also that \(x_0\) is the unique leftmost center and \(x_m\) is the
+unique rightmost center of the chain.  Define
+\[
+  c_0=\epsilon_0,\qquad
+  c_m=\epsilon_{m-1},\qquad
+  c_q=\epsilon_{q-1}+\epsilon_q\quad(0<q<m).
+\]
+For the path graph on these vertices, the normalized support-linear system of
+Proposition~\ref{prop:support-linear-lock-stress-certificate} is feasible if
+and only if, for some \(q\), either
+\[
+  c_q>0\quad\text{and}\quad h_q>\frac12,
+\]
+or
+\[
+  c_q<0\quad\text{and}\quad \frac12<h_q<\frac1{\sqrt2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(\eta_i,\xi_i\) be the support-linear variables.  For the edge between
+\(Q_i\) and \(Q_{i+1}\), the support-linear edge equation is oriented from
+smaller \(x\)-coordinate to larger \(x\)-coordinate.  Therefore it is
+equivalent to
+\[
+  \xi_{i+1}-\xi_i=\epsilon_i(\eta_i+\eta_{i+1}).
+\]
+Summing along the path gives
+\[
+  \xi_m-\xi_0=\sum_{q=0}^m c_q\eta_q.
+\]
+Since \(Q_0\) and \(Q_m\) are the unique leftmost and rightmost vertices, the
+normalized contraction condition is
+\[
+  \xi_m-\xi_0\leq -1.
+\]
+The system is homogeneous except for this normalization, so it is feasible if
+and only if there are support-radius velocities \(\eta_q\), obeying the
+support constraints of
+Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}, with
+\[
+  \sum_{q=0}^m c_q\eta_q<0.
+\]
+
+If \(c_q>0\) and \(h_q>1/2\), choose \(\eta_q<0\) and all other \(\eta\)'s
+zero.  This is allowed whether \(h_q\) is interior or equal to
+\(1/\sqrt2\).  If \(c_q<0\) and \(1/2<h_q<1/\sqrt2\), choose
+\(\eta_q>0\) and all other \(\eta\)'s zero.  In either case the displayed sum
+is negative, and scaling gives the normalized contraction inequality.
+
+Conversely, if the displayed sum is negative, then some term
+\(c_q\eta_q\) is negative.  If \(c_q>0\), this requires \(\eta_q<0\), which is
+possible only when the horizontal support radius can be decreased, i.e. when
+\(h_q>1/2\).  If \(c_q<0\), it requires \(\eta_q>0\), which is possible in
+the support-linear system only for a non-axis square whose horizontal support
+radius is not already maximal.  Since a unit square has horizontal support
+radius \(1/2\) exactly when it has a horizontal side axis, this means
+\(1/2<h_q<1/\sqrt2\).  These are exactly the two alternatives above.
+\end{proof}
+
+The next proposition is the more flexible geometric path case.  It allows
+axis-parallel squares to rotate away from the horizontal-support endpoint, so
+it can squeeze some paths that the support-linear graph test deliberately
+leaves as first-order obstructions.
+
+\begin{proposition}[Signed horizontal-lock path coefficient test]
+\label{prop:signed-horizontal-lock-path-coefficient-squeeze}
+Let \(Q_0,\ldots,Q_m\) be an isolated chain of unit squares, meaning that
+consecutive squares may touch but nonconsecutive closed squares are disjoint.
+Let \(P_i=(x_i,y_i)\) be the centers, and let \(h_i\) be the horizontal support
+radius of \(Q_i\).  Suppose that consecutive horizontal projections just touch:
+there are signs \(\epsilon_i\in\{-1,1\}\) such that
+\[
+  x_{i+1}-x_i=\epsilon_i(h_i+h_{i+1})
+  \qquad(0\leq i<m).
+\]
+Assume also that \(x_0\) is the unique leftmost center and \(x_m\) is the
+unique rightmost center of the chain.
+
+Define coefficients
+\[
+  c_0=\epsilon_0,\qquad
+  c_m=\epsilon_{m-1},\qquad
+  c_q=\epsilon_{q-1}+\epsilon_q\quad(0<q<m).
+\]
+If, for some \(q\), either
+\[
+  c_q>0\quad\text{and}\quad h_q>\frac12,
+\]
+or
+\[
+  c_q<0\quad\text{and}\quad h_q<\frac1{\sqrt2},
+\]
+then the chain is left-squeezable in its center bounding rectangle.
+\end{proposition}
+
+\begin{proof}
+The horizontal support radius of a unit square can be varied locally inside
+the interval \([1/2,1/\sqrt2]\).  More explicitly, after replacing the angle
+by an equivalent one, it has the form
+\[
+  h(\theta)=\frac{\cos\theta+\sin\theta}{2},
+  \qquad 0\leq\theta\leq\pi/4,
+\]
+which is strictly increasing on this interval.
+
+Choose \(q\) as in the hypothesis.  If \(c_q>0\), perturb the orientation of
+\(Q_q\) so that its horizontal support radius decreases.  If \(c_q<0\),
+perturb it so that its horizontal support radius increases.  In both cases we
+obtain support radii \(h_i(t)\), with only \(h_q(t)\) varying, such that
+\[
+  c_q\bigl(h_q(t)-h_q\bigr)<0
+  \qquad(t>0\text{ small}).
+\]
+
+Keep the vertical coordinates fixed and rebuild the horizontal coordinates by
+the same signed recurrence:
+\[
+  x_0(t)=x_0,\qquad
+  x_{i+1}(t)-x_i(t)=\epsilon_i\bigl(h_i(t)+h_{i+1}(t)\bigr).
+\]
+Consecutive horizontal projections still just touch, so consecutive square
+interiors remain disjoint.  Nonconsecutive closed squares were disjoint at
+\(t=0\), and only a small continuous perturbation has been made, so all
+nonconsecutive pairs remain disjoint for sufficiently small \(t>0\).
+
+By uniqueness of the leftmost and rightmost centers, \(P_0(t)\) and \(P_m(t)\)
+remain the exposed centers for all sufficiently small \(t\).  Their horizontal
+separation is
+\[
+  x_m(t)-x_0(t)
+  =
+  \sum_{i=0}^{m-1}\epsilon_i\bigl(h_i(t)+h_{i+1}(t)\bigr),
+\]
+so the change in this separation is exactly
+\[
+  c_q\bigl(h_q(t)-h_q\bigr)<0.
+\]
+The vertical center span is unchanged.  Thus the chain admits packings of the
+same height and strictly smaller width, proving left-squeezability in its
+center bounding rectangle.
+\end{proof}
+
+\begin{corollary}[Surviving signed paths are coefficient-extreme]
+\label{cor:surviving-signed-lock-paths-extreme}
+Let an isolated signed horizontal-lock path satisfy the hypotheses of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, and
+suppose it is not removed by that proposition.  Then every vertex with positive
+coefficient has minimal horizontal support radius, and every vertex with
+negative coefficient has maximal horizontal support radius:
+\[
+  c_q>0\Longrightarrow h_q=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q=\frac1{\sqrt2}.
+\]
+In particular, the exposed endpoint squares have horizontal support radius
+\(1/2\).
+\end{corollary}
+
+\begin{proof}
+This is the contrapositive of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.  If
+some \(c_q>0\) had \(h_q>1/2\), or some \(c_q<0\) had
+\(h_q<1/\sqrt2\), the path would be left-squeezable.  For the endpoints,
+the signs adjacent to the exposed endpoints are positive, because \(x_0\) is
+the unique leftmost center and \(x_m\) is the unique rightmost center.
+\end{proof}
+
+\begin{corollary}[Path-shaped support-linear obstructions]
+\label{cor:path-shaped-support-linear-obstructions}
+In the setting of
+Proposition~\ref{prop:exact-support-linear-path-criterion}, suppose the
+normalized support-linear system for the path is infeasible.  Then
+\[
+  c_q>0\Longrightarrow h_q=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q\in\left\{\frac12,\frac1{\sqrt2}\right\}.
+\]
+If the same path is not removed by the geometric coefficient test of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, then
+the stronger conclusion holds:
+\[
+  c_q>0\Longrightarrow h_q=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q=\frac1{\sqrt2}.
+\]
+\end{corollary}
+
+\begin{proof}
+The first assertion is the contrapositive of
+Proposition~\ref{prop:exact-support-linear-path-criterion}.  If
+\(c_q>0\), support-linear infeasibility rules out \(h_q>1/2\), so
+\(h_q=1/2\).  If \(c_q<0\), support-linear infeasibility rules out
+\[
+  \frac12<h_q<\frac1{\sqrt2},
+\]
+leaving only the two endpoints of the possible support-radius interval.
+
+For the second assertion, use
+Corollary~\ref{cor:surviving-signed-lock-paths-extreme}, which is the
+contrapositive of the geometric coefficient test.  It removes the
+\(c_q<0,\ h_q=1/2\) endpoint by allowing an axis-parallel square to rotate
+away from the horizontal-support minimum.
+\end{proof}
+
+\begin{corollary}[Isolated spanning path squeezes promote]
+\label{cor:isolated-spanning-path-squeeze-promotes}
+Let a finite packing have centers in \(R_{a,b}\), with horizontal center span
+exactly \(a>0\).  Suppose it contains a labelled chain
+\[
+  Q_0,\ldots,Q_m
+\]
+satisfying the hypotheses of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.  Let
+\(L\) and \(R\) be the left-exposed and right-exposed square indices of the
+whole packing.  Assume \(Q_0\in L\) and \(Q_m\in R\).  Suppose also that every
+closed square on this chain is disjoint from every closed square not on the
+chain, and that no connected component of the contact graph induced by the
+nonchain squares meets both \(L\) and \(R\).
+If the coefficient condition in
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} holds,
+then the whole packing is left-squeezable.
+\end{corollary}
+
+\begin{proof}
+Use the deformation constructed in the proof of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} on the
+chain.  This keeps \(Q_0\) fixed, keeps the vertical coordinates of the chain
+fixed, and decreases the chain's horizontal center span.  Choose one
+sufficiently small instance of this deformation, and write the decrease in the
+right endpoint coordinate as \(\eta>0\).
+
+Now treat the nonchain contact components as in
+Proposition~\ref{prop:contact-component-squeezing}.  For each connected
+component \(C\) of the contact graph induced by the nonchain squares, assign a
+horizontal translation
+\[
+  \nu_C=
+  \begin{cases}
+    1, & C\cap L\ne\emptyset,\\
+    -1, & C\cap R\ne\emptyset,\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+The hypothesis makes this well-defined.  Translate every square in \(C\) by
+\(\tau\nu_C(1,0)\), with \(0<\tau<\eta\) chosen sufficiently small.
+
+Contacts inside each nonchain component are preserved exactly by the rigid
+translation.  Distinct nonchain components are closed-disjoint at \(t=0\), and
+every chain square is closed-disjoint from every nonchain square at \(t=0\).
+Since there are only finitely many such pairs, the chain deformation and the
+component translations preserve interior-disjointness for sufficiently small
+choices.
+
+It remains to check the horizontal span.  The chain still has left endpoint
+\(Q_0\) at the old left side and has right endpoint strictly to the left of
+the old right side.  Every nonchain component meeting \(L\) moves right, every
+nonchain component meeting \(R\) moves left, and every component meeting
+neither side has positive horizontal margin from both sides.  Choosing
+\(\tau\) and the chain deformation sufficiently small keeps all nonchain
+centers strictly between the old exposed sides except for those moved inward
+from an exposed side.  Hence the whole packing has horizontal center span
+strictly smaller than \(a\).  Its vertical center span is unchanged, so the
+packing is left-squeezable.
+\end{proof}
+
+\begin{corollary}[Disjoint spanning path squeezes promote]
+\label{cor:disjoint-spanning-path-squeezes-promote}
+Let a finite packing have centers in \(R_{a,b}\), with horizontal center span
+exactly \(a>0\).  Let \(L\) and \(R\) be the left-exposed and right-exposed
+square indices.  Suppose there is a nonempty finite collection of
+vertex-disjoint labelled chains
+\[
+  Q^\alpha_0,\ldots,Q^\alpha_{m_\alpha}
+  \qquad(\alpha\in I)
+\]
+such that each chain satisfies the hypotheses of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, has
+\(Q^\alpha_0\in L\) and \(Q^\alpha_{m_\alpha}\in R\), and satisfies the
+coefficient condition of that proposition.  Suppose also that every closed
+square on any selected chain is disjoint from every closed square not on that
+same chain, and that no connected component of the contact graph induced by
+the squares outside all selected chains meets both \(L\) and \(R\).  Then the
+whole packing is left-squeezable.
+\end{corollary}
+
+\begin{proof}
+Apply the deformation from
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} to each
+selected chain.  For each \(\alpha\), choose a sufficiently small instance of
+the deformation so that \(Q^\alpha_0\) is fixed, the vertical coordinates of
+the chain are unchanged, and the right endpoint \(Q^\alpha_{m_\alpha}\) moves
+left by some amount \(\eta_\alpha>0\).
+
+Let \(S\) be the union of the selected chain vertices.  For every connected
+component \(C\) of the contact graph induced by the nonselected vertices,
+choose the same inward horizontal translation rule as before:
+\[
+  \nu_C=
+  \begin{cases}
+    1, & C\cap L\ne\emptyset,\\
+    -1, & C\cap R\ne\emptyset,\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+The hypothesis makes this well-defined.  Translate every square in \(C\) by
+\(\tau\nu_C(1,0)\), where
+\[
+  0<\tau<\min_{\alpha\in I}\eta_\alpha
+\]
+is chosen sufficiently small.
+
+Each selected chain remains a valid subpacking by
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.  The
+selected chains are pairwise closed-disjoint and are closed-disjoint from all
+nonselected squares at \(t=0\).  Distinct nonselected contact components are
+also closed-disjoint.  Since there are only finitely many pairs, taking the
+chain deformations and \(\tau\) sufficiently small preserves
+interior-disjointness between different selected chains and between selected
+and nonselected squares; contacts inside nonselected components are preserved
+exactly by rigid translation.
+
+Every selected chain keeps its left endpoint on the old left side and moves
+its right endpoint strictly inside the old right side.  Every nonselected
+component meeting \(L\) moves right, every nonselected component meeting \(R\)
+moves left, and components meeting neither side have positive horizontal
+margin from both sides.  Thus the deformed packing has horizontal center span
+strictly smaller than \(a\).  The vertical center span is unchanged, so the
+packing is left-squeezable.
+\end{proof}
+
+\begin{corollary}[Jump walls need a nonsqueezable spanning component]
+\label{cor:jump-wall-needs-nonsqueezable-spanning-component}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, a jump-wall
+packing in \(R_{a,y}\), \(b\leq y<c\), has a contact component meeting both
+the left-exposed and right-exposed sets.  Moreover, at least one such component
+is not an isolated globally spanning chain satisfying the coefficient
+condition of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.
+\end{corollary}
+
+\begin{proof}
+If no contact component met both exposed sides, then
+Proposition~\ref{prop:contact-component-squeezing} would make the packing
+left-squeezable, contradicting the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
+
+Now suppose every left-to-right contact component were an isolated globally
+spanning chain satisfying the coefficient condition.  Select one such chain
+from each left-to-right component.  Every remaining contact component misses
+at least one of the two exposed sides, so
+Corollary~\ref{cor:disjoint-spanning-path-squeezes-promote} would make the
+packing left-squeezable.  This contradicts the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
+\end{proof}
+
+\begin{corollary}[Jump walls have no isolated coefficient-squeezable lock path]
+\label{cor:jump-wall-no-isolated-coefficient-squeezable-lock-path}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, no
+jump-wall packing in \(R_{a,y}\), \(b\leq y<c\), contains an isolated
+globally spanning chain, in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}, satisfying the
+coefficient condition of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.
+\end{corollary}
+
+\begin{proof}
+If such a chain existed, then
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes} would make the
+packing left-squeezable.  This contradicts the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
+\end{proof}
+
+\begin{corollary}[Isolated jump-wall lock paths are coefficient-extreme]
+\label{cor:jump-wall-isolated-lock-paths-coefficient-extreme}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, suppose a
+jump-wall packing in \(R_{a,y}\), \(b\leq y<c\), contains an isolated globally
+spanning chain in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}.  Then, with the
+coefficients \(c_q\) of that chain,
+\[
+  c_q>0\Longrightarrow h_q=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q=\frac1{\sqrt2}.
+\]
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:jump-wall-no-isolated-coefficient-squeezable-lock-path},
+the coefficient condition of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} cannot
+hold for the chain.  The conclusion is therefore exactly
+Corollary~\ref{cor:surviving-signed-lock-paths-extreme}.
+\end{proof}
+
+\begin{corollary}[Inactive minimizers need a nonsqueezable spanning component]
+\label{cor:inactive-width-minimizer-needs-nonsqueezable-spanning-component}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, at
+least one contact component meeting the left-exposed and right-exposed square
+sets is not an isolated globally spanning chain satisfying the coefficient
+condition of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:inactive-width-minimizers-horizontally-braced}, some
+contact component meets both exposed sides.  If every such component were an
+isolated globally spanning chain satisfying the coefficient condition, select
+one such chain from each left-to-right component.  Every remaining contact
+component misses at least one exposed side, so
+Corollary~\ref{cor:disjoint-spanning-path-squeezes-promote} would make the
+whole packing left-squeezable in its center bounding rectangle.  This
+contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
+\begin{corollary}[Inactive minimizers have no isolated coefficient-squeezable
+lock path]
+\label{cor:inactive-width-minimizer-no-isolated-coefficient-squeezable-lock-path}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, the
+packing contains no isolated globally spanning chain, in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}, satisfying the
+coefficient condition of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.
+\end{corollary}
+
+\begin{proof}
+If such a chain existed, then
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes} would make the
+packing left-squeezable in its center bounding rectangle.  This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
+\begin{corollary}[Isolated inactive-minimizer lock paths are
+coefficient-extreme]
+\label{cor:inactive-width-minimizer-isolated-lock-paths-coefficient-extreme}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, suppose
+the packing contains an isolated globally spanning chain in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}.  Then, with the
+coefficients \(c_q\) of that chain,
+\[
+  c_q>0\Longrightarrow h_q=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q=\frac1{\sqrt2}.
+\]
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:inactive-width-minimizer-no-isolated-coefficient-squeezable-lock-path},
+the coefficient condition of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} cannot
+hold for the chain.  The conclusion is therefore exactly
+Corollary~\ref{cor:surviving-signed-lock-paths-extreme}.
+\end{proof}
+
+\begin{corollary}[Isolated acyclic stress paths in inactive minimizers are
+coefficient-extreme]
+\label{cor:inactive-acyclic-stress-paths-isolated-extreme}
+Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
+minimizer be chosen as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Fix a compatible
+choice of side-axis separation alternative for each active pair at this
+packing, suppose the graph of active chosen separation margins is a forest,
+and take the left-to-right stress path supplied by
+Corollary~\ref{cor:acyclic-side-axis-alternatives-force-horizontal-selected-paths}.
+If this path, with its signed projection-touching equations from
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching}, is an
+isolated globally spanning chain in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}, then its signed
+coefficients satisfy
+\[
+  c_q>0\Longrightarrow h_q=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q=\frac1{\sqrt2}.
+\]
+Thus any isolated acyclic horizontal stress path that survives in a
+discontinuity witness is forced to alternate only through endpoint values of
+the horizontal support radius.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching}, the
+stress path satisfies the signed projection-touching equations required by
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.  If
+the coefficient condition of that proposition held, then
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes} would make the
+whole inactive minimizer left-squeezable in its center bounding rectangle.
+This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.  Hence
+the coefficient condition fails, and
+Corollary~\ref{cor:surviving-signed-lock-paths-extreme} gives the displayed
+endpoint support-radius alternatives.
+\end{proof}
+
+\begin{corollary}[Isolated acyclic stress paths must backtrack]
+\label{cor:inactive-isolated-acyclic-stress-paths-backtrack}
+In the situation of
+Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme}, suppose
+the acyclic stress path is an isolated globally spanning chain in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}.  Write it as
+\[
+  i_0,i_1,\ldots,i_m,
+\]
+with \(i_0\) left-exposed and \(i_m\) right-exposed.  Then the center
+\(x\)-coordinates along the path are not strictly increasing:
+\[
+  x_{i_0}<x_{i_1}<\cdots<x_{i_m}
+\]
+is impossible.  Equivalently, such an isolated stress path must have an
+interior backtracking edge:
+\[
+  x_{i_{q+1}}<x_{i_q}
+\]
+for some \(0<q<m\).
+\end{corollary}
+
+\begin{proof}
+If the \(x\)-coordinates along the path were strictly increasing, then the
+signed projection-touching equations from
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching} would have
+all signs positive:
+\[
+  x_{i_{q+1}}-x_{i_q}=h_{i_q}^x+h_{i_{q+1}}^x .
+\]
+The hypotheses of
+Corollary~\ref{cor:isolated-monotone-projection-chain-promotes} would
+therefore hold, so the whole inactive minimizer would be left-squeezable.
+This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+
+Finally, adjacent \(x\)-coordinates on the stress path cannot be equal,
+because
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities} gives
+\[
+  |x_{i_{q+1}}-x_{i_q}|=h_{i_q}^x+h_{i_{q+1}}^x\geq1 .
+\]
+Since \(i_0\) is left-exposed and \(i_m\) is right-exposed, \(x_{i_0}<x_{i_m}\).
+If the sequence is not strictly increasing and has no equal adjacent values,
+some adjacent step must be a decrease.
+\end{proof}
+
+\begin{corollary}[Single-source isolated tree stresses are zigzag-extreme]
+\label{cor:inactive-single-source-tree-stresses-zigzag-extreme}
+Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
+minimizer be chosen as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Fix a compatible
+choice of side-axis separation alternative for each active pair at this
+packing, and suppose the graph of active chosen separation margins is a
+forest.  After a compatible support-sign refinement, take a horizontal
+selected-axis spanning stress component \(C\) supplied by
+Corollary~\ref{cor:forest-side-axis-alternatives-force-horizontal-spans}.
+Form its load-and-branch skeleton \(C^\ast\), as in
+Corollary~\ref{cor:horizontal-tree-stresses-load-branch-skeleton}, and put
+\[
+  \Lambda_v=\sum_{r\in R_v}(\alpha_r-\beta_r)
+\]
+at each skeleton vertex.  Suppose \(C^\ast\) has exactly one vertex \(s\) with
+\(\Lambda_s>0\) and exactly one vertex \(t\) with \(\Lambda_t<0\).
+
+Then \(C\) is a single constant-flux horizontal selected-axis path from a
+left-exposed square to a right-exposed square.  If this expanded path is an
+isolated globally spanning chain in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}, then its signed
+projection-touching coefficients satisfy
+\[
+  c_q>0\Longrightarrow h_q^x=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q^x=\frac1{\sqrt2},
+\]
+and the path has an interior horizontal backtracking edge.  Thus an isolated
+single-source horizontal tree obstruction is not a new tree phenomenon: it is
+one of the already constrained zigzag path obstructions.
+\end{corollary}
+
+\begin{proof}
+Since the active chosen separation graph is a forest, the stress component
+\(C\) is a tree.  The hypotheses on the skeleton loads allow us to apply
+Corollary~\ref{cor:horizontal-tree-single-source-sink-one-edge}.  Hence the
+reduced skeleton consists of a single edge, and expanding this edge gives one
+horizontal selected-axis path in \(C\), with every internal vertex load-free
+of degree \(2\) and with one common stress multiplier.
+
+By
+Corollary~\ref{cor:horizontal-tree-skeleton-leaves-carry-exposed-load}, the
+two skeleton endpoints are actual exposed-load leaves of \(C\).  The endpoint
+with positive \(\Lambda\) is left-exposed and the endpoint with negative
+\(\Lambda\) is right-exposed, by
+Corollary~\ref{cor:horizontal-tree-skeleton-positive-flow-orientation}.  Thus
+the expanded path is a left-to-right horizontal selected-axis stress path of
+the kind used in
+Corollary~\ref{cor:acyclic-side-axis-alternatives-force-horizontal-selected-paths},
+and
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching} gives its
+signed horizontal projection-touching equations.
+
+If this path is isolated globally spanning, then
+Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme} gives the
+coefficient-extreme support-radius alternatives, and
+Corollary~\ref{cor:inactive-isolated-acyclic-stress-paths-backtrack} gives the
+interior backtracking edge.
+\end{proof}
+
+\begin{corollary}[Single-source tree stresses have explicit residual alternatives]
+\label{cor:inactive-single-source-tree-stress-residual-alternatives}
+In the situation of
+Corollary~\ref{cor:inactive-single-source-tree-stresses-zigzag-extreme}, write
+the expanded constant-flux path as
+\[
+  i_0,i_1,\ldots,i_m,
+\]
+where \(i_0\) is left-exposed and \(i_m\) is right-exposed.  Then at least one
+of the following alternatives holds.
+\begin{enumerate}
+\item The path has an additional exposed-side vertex:
+  \(x_{i_q}=x_{i_0}\) for some \(q>0\), or
+  \(x_{i_q}=x_{i_m}\) for some \(q<m\).
+\item Some closed square on the path meets a closed square not on the path.
+\item A connected component of the contact graph induced by the off-path
+  squares meets both the left-exposed and right-exposed sets of the whole
+  packing.
+\item The path is coefficient-extreme and backtracking:
+  \[
+    c_q>0\Longrightarrow h_q^x=\frac12,
+    \qquad
+    c_q<0\Longrightarrow h_q^x=\frac1{\sqrt2},
+  \]
+  and \(x_{i_{q+1}}<x_{i_q}\) for some \(0<q<m\).
+\end{enumerate}
+Thus a single-source horizontal tree obstruction which is not already one of
+the known isolated zigzags must have visible contact interference: an exposed
+side repeats on the path, an attachment touches the path, or an off-path
+component spans the exposed sides.
+\end{corollary}
+
+\begin{proof}
+If the first alternative fails, then \(i_0\) and \(i_m\) are respectively the
+unique leftmost and unique rightmost centers of the path.  Because the active
+chosen separation graph is a forest, no two nonconsecutive vertices of the
+expanded path can be in contact: such a contact would add an edge between two
+vertices already connected by the path, forming a cycle.  Hence the path is an
+isolated chain of closed squares unless some closed square on the path meets a
+closed square outside the path, which is exactly the second alternative.
+
+If the first three alternatives all fail, then the path is an isolated
+globally spanning chain in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}.  Applying
+Corollary~\ref{cor:inactive-single-source-tree-stresses-zigzag-extreme} gives
+the coefficient-extreme support-radius alternatives and the interior
+backtracking edge, which is the fourth alternative.
+\end{proof}
+
+\begin{corollary}[Repeated exposed vertices contain balanced side excursions]
+\label{cor:single-source-tree-repeated-side-balanced-excursion}
+In the situation of
+Corollary~\ref{cor:inactive-single-source-tree-stress-residual-alternatives},
+suppose the repeated exposed-side alternative occurs.  Then the expanded path
+contains a subpath
+\[
+  i_p,i_{p+1},\ldots,i_q
+  \qquad(p<q)
+\]
+whose endpoints lie on the same exposed side and whose internal vertices, if
+any, lie strictly between the two exposed sides.  More precisely, either
+\[
+  x_{i_p}=x_{i_q}=x_{i_0}
+  \quad\text{and}\quad
+  x_{i_r}>x_{i_0}\quad(p<r<q),
+\]
+or
+\[
+  x_{i_p}=x_{i_q}=x_{i_m}
+  \quad\text{and}\quad
+  x_{i_r}<x_{i_m}\quad(p<r<q).
+\]
+Writing
+\[
+  x_{i_{r+1}}-x_{i_r}
+  =
+  \epsilon_r\ell_r,
+  \qquad
+  \ell_r=h_{i_r}^x+h_{i_{r+1}}^x>0,
+  \qquad
+  \epsilon_r\in\{-1,1\},
+\]
+on this subpath, the positive and negative projection lengths balance:
+\[
+  \sum_{\substack{p\leq r<q\\ \epsilon_r=1}}\ell_r
+  =
+  \sum_{\substack{p\leq r<q\\ \epsilon_r=-1}}\ell_r .
+\]
+Thus a repeated exposed vertex is a genuine side-return excursion: it leaves
+an exposed side, returns to the same side, and must contain both forward and
+backtracking horizontal steps.
+\end{corollary}
+
+\begin{proof}
+Assume first that \(x_{i_q}=x_{i_0}\) for some \(q>0\).  Choose two
+consecutive visits \(p<q\) to the left-exposed coordinate along the path, so
+\[
+  x_{i_p}=x_{i_q}=x_{i_0}
+\]
+and no intermediate vertex has this \(x\)-coordinate.  Since \(i_0\) is
+left-exposed, every center has \(x\)-coordinate at least \(x_{i_0}\).  Hence
+the intermediate vertices have \(x_{i_r}>x_{i_0}\).
+
+The right-exposed case is identical: choose consecutive visits to the
+right-exposed coordinate, and use that every center has \(x\)-coordinate at
+most \(x_{i_m}\).
+
+The projection-touching equations give
+\[
+  x_{i_q}-x_{i_p}
+  =
+  \sum_{r=p}^{q-1}\epsilon_r\ell_r .
+\]
+The endpoints have the same \(x\)-coordinate, so the sum is \(0\), which is
+exactly the displayed equality between the positive and negative parts.  The
+first and last vertices of the subpath are distinct path vertices, and
+adjacent vertices cannot have equal \(x\)-coordinate by
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities}.  Hence the
+subpath has at least one positive and at least one negative step.
+\end{proof}
+
+\begin{corollary}[Backtracking runs force diagonal vertices]
+\label{cor:isolated-acyclic-stress-backtracking-runs-extreme}
+In the situation of
+Corollary~\ref{cor:inactive-isolated-acyclic-stress-paths-backtrack}, let
+\(\epsilon_q\in\{-1,1\}\) be the signs in the signed projection-touching
+equations along the isolated acyclic stress path:
+\[
+  x_{i_{q+1}}-x_{i_q}
+  =
+  \epsilon_q\bigl(h_{i_q}^x+h_{i_{q+1}}^x\bigr).
+\]
+Then
+\[
+  \epsilon_0=\epsilon_{m-1}=1,
+\]
+and some \(\epsilon_q\) is negative.  Moreover, for every interior vertex
+\(i_q\) with \(0<q<m\),
+\[
+  \epsilon_{q-1}=\epsilon_q=1
+  \quad\Longrightarrow\quad
+  h_{i_q}^x=\frac12,
+\]
+while
+\[
+  \epsilon_{q-1}=\epsilon_q=-1
+  \quad\Longrightarrow\quad
+  h_{i_q}^x=\frac1{\sqrt2}.
+\]
+Consequently every maximal run of negative signs is bracketed by positive
+signs, and any such run of length at least \(2\) contains an interior path
+vertex with maximal horizontal support radius \(1/\sqrt2\).  If no interior
+vertex of the path has maximal horizontal support radius, then every
+backtracking run is a single edge.
+\end{corollary}
+
+\begin{proof}
+Since \(i_0\) is left-exposed, no center has smaller \(x\)-coordinate than
+\(x_{i_0}\).  Adjacent centers on the path cannot have equal \(x\)-coordinate
+by Lemma~\ref{lem:horizontal-selected-margins-projection-equalities}.  Hence
+\(x_{i_1}>x_{i_0}\), so \(\epsilon_0=1\).  The same argument at the
+right-exposed endpoint gives \(x_{i_m}>x_{i_{m-1}}\), hence
+\(\epsilon_{m-1}=1\).  Corollary~\ref{cor:inactive-isolated-acyclic-stress-paths-backtrack}
+gives at least one negative sign.
+
+For an interior vertex, the signed path coefficient is
+\[
+  c_q=\epsilon_{q-1}+\epsilon_q .
+\]
+If the two adjacent signs are both positive, then \(c_q=2>0\), so
+Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme} gives
+\(h_{i_q}^x=1/2\).  If the two adjacent signs are both negative, then
+\(c_q=-2<0\), and the same corollary gives
+\(h_{i_q}^x=1/\sqrt2\).
+
+Because the sign sequence begins and ends with \(+1\), every maximal negative
+run is bracketed by positive signs.  A negative run of length at least \(2\)
+has an interior vertex between two negative edges, so the previous paragraph
+forces maximal horizontal support radius there.  The final assertion is the
+contrapositive.
+\end{proof}
+
+\begin{corollary}[Isolated stress-path walks stay inside the exposed interval]
+\label{cor:isolated-acyclic-stress-path-walk-stays-inside}
+In the situation of
+Corollary~\ref{cor:inactive-isolated-acyclic-stress-paths-backtrack}, write
+\[
+  \ell_q=h_{i_q}^x+h_{i_{q+1}}^x
+  \qquad(0\leq q<m)
+\]
+for the horizontal projection-touching length of the \(q\)-th path edge, and
+put
+\[
+  S_0=0,\qquad
+  S_r=\sum_{q=0}^{r-1}\epsilon_q\ell_q
+  \qquad(1\leq r\leq m).
+\]
+Then
+\[
+  S_r=x_{i_r}-x_{i_0}
+\]
+for every \(r\), and therefore
+\[
+  0\leq S_r\leq S_m
+  \qquad(0\leq r\leq m).
+\]
+Moreover \(S_m\) is the full horizontal center span of the packing.  Thus the
+signed projection lengths of any isolated globally spanning acyclic stress
+path form a positive one-dimensional walk from \(0\) to the full span which
+never leaves the exposed interval.
+\end{corollary}
+
+\begin{proof}
+The identity for \(S_r\) is obtained by summing the signed projection-touching
+equations from
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching} along the
+path.  Since \(i_0\) is left-exposed, every center satisfies
+\[
+  x_i\geq x_{i_0},
+\]
+so \(S_r=x_{i_r}-x_{i_0}\geq0\).  Since \(i_m\) is right-exposed, every center
+satisfies
+\[
+  x_i\leq x_{i_m},
+\]
+so \(S_r\leq x_{i_m}-x_{i_0}=S_m\).  The same equality says that \(S_m\) is
+the full horizontal center span.
+\end{proof}
+
+\begin{corollary}[Backtracking runs are paid for on both sides]
+\label{cor:isolated-acyclic-stress-backtracking-runs-paid}
+In the situation and notation of
+Corollary~\ref{cor:isolated-acyclic-stress-path-walk-stays-inside}, let
+\[
+  p,p+1,\ldots,r
+\]
+be a maximal run of negative signs:
+\[
+  \epsilon_p=\epsilon_{p+1}=\cdots=\epsilon_r=-1 .
+\]
+Put
+\[
+  N=\sum_{q=p}^r\ell_q .
+\]
+Then
+\[
+  N\leq S_p
+  \qquad\text{and}\qquad
+  N\leq S_m-S_{r+1}.
+\]
+Equivalently, the total horizontal length of the backtracking run is at most
+the net signed progress made before the run and also at most the net signed
+progress remaining after the run.  In particular, an isolated acyclic stress
+path has at least three edges, and if it has exactly one backtracking run then
+that run is no longer than the total forward projection length on either side
+of it.
+\end{corollary}
+
+\begin{proof}
+Since the signs from \(p\) through \(r\) are all negative,
+\[
+  S_{r+1}=S_p-N .
+\]
+Corollary~\ref{cor:isolated-acyclic-stress-path-walk-stays-inside} gives
+\[
+  0\leq S_{r+1},
+\]
+so \(N\leq S_p\).  The same corollary also gives \(S_p\leq S_m\).  Subtracting
+the displayed equality from \(S_p\leq S_m\) gives
+\[
+  N=S_p-S_{r+1}\leq S_m-S_{r+1}.
+\]
+
+The first and last signs are positive by
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-extreme}, while
+some sign is negative.  Hence there are at least three edges.  If there is
+exactly one backtracking run, then all signs before it and all signs after it
+are positive, so \(S_p\) and \(S_m-S_{r+1}\) are exactly the total forward
+projection lengths on the two sides of the run.
+\end{proof}
+
+\begin{corollary}[Shortest isolated stress zigzags are two-column axis-minimal]
+\label{cor:shortest-isolated-stress-zigzags-axis-minimal}
+In the situation of
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-paid}, suppose
+the isolated acyclic stress path has exactly three edges:
+\[
+  i_0,i_1,i_2,i_3 .
+\]
+Then its sign sequence is
+\[
+  +,-,+,
+\]
+and every vertex on the path has minimal horizontal support radius:
+\[
+  h_{i_0}^x=h_{i_1}^x=h_{i_2}^x=h_{i_3}^x=\frac12 .
+\]
+Consequently every edge length is \(1\), the full horizontal center span is
+\(1\), and the path alternates between the two exposed vertical sides:
+\[
+  x_{i_0}=x_{i_2},\qquad x_{i_1}=x_{i_3}=x_{i_0}+1 .
+\]
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-extreme}, the
+first and last signs are positive and some sign is negative.  With exactly
+three edges, the sign sequence is therefore \(+,-,+\).
+
+The endpoint signed coefficients are positive, so
+Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme} gives
+\[
+  h_{i_0}^x=h_{i_3}^x=\frac12 .
+\]
+For the single negative run, the notation of
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-paid} gives
+\[
+  N=\ell_1,\qquad S_p=\ell_0,\qquad S_m-S_{r+1}=\ell_2 .
+\]
+Hence
+\[
+  \ell_1\leq\ell_0,
+  \qquad
+  \ell_1\leq\ell_2 .
+\]
+Writing out the edge lengths,
+\[
+  h_{i_1}^x+h_{i_2}^x
+  \leq
+  h_{i_0}^x+h_{i_1}^x
+  =
+  \frac12+h_{i_1}^x
+\]
+forces \(h_{i_2}^x\leq1/2\), hence \(h_{i_2}^x=1/2\).  Similarly
+\[
+  h_{i_1}^x+h_{i_2}^x
+  \leq
+  h_{i_2}^x+h_{i_3}^x
+  =
+  h_{i_2}^x+\frac12
+\]
+forces \(h_{i_1}^x=1/2\).
+
+Thus all three edge lengths are \(1\).  The signed walk is
+\[
+  0,\ 1,\ 0,\ 1,
+\]
+so the full horizontal span is \(1\) and the displayed equalities of
+\(x\)-coordinates follow.
+\end{proof}
+
+\begin{corollary}[Four-edge isolated stress zigzags do not occur]
+\label{cor:four-edge-isolated-stress-zigzags-impossible}
+In the situation of
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-paid}, an
+isolated acyclic stress path cannot have exactly four edges.  Hence an
+isolated acyclic stress path has either exactly three edges, in which case it
+has the two-column axis-minimal form of
+Corollary~\ref{cor:shortest-isolated-stress-zigzags-axis-minimal}, or at least
+five edges.
+\end{corollary}
+
+\begin{proof}
+Write the four-edge path as
+\[
+  i_0,i_1,i_2,i_3,i_4
+\]
+and let \(\epsilon_0,\epsilon_1,\epsilon_2,\epsilon_3\) be its signs.  By
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-extreme}, the
+first and last signs are positive and at least one sign is negative.  Thus the
+only possible sign sequences are
+\[
+  +,-,+,+,\qquad +,+,-,+,\qquad +,-,-,+ .
+\]
+
+First suppose the sign sequence is \(+,-,+,+\).  The unique negative run has
+length one, so
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-paid} gives
+\[
+  \ell_1\leq S_1=\ell_0 .
+\]
+The left endpoint has \(h_{i_0}^x=1/2\) by
+Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme}, so this
+inequality says
+\[
+  h_{i_1}^x+h_{i_2}^x
+  \leq
+  \frac12+h_{i_1}^x .
+\]
+Hence \(h_{i_2}^x=1/2\), and in fact \(\ell_1=\ell_0\).  Therefore
+\[
+  S_2=\ell_0-\ell_1=0,
+\]
+so \(x_{i_2}=x_{i_0}\), contradicting the unique-leftmost endpoint hypothesis
+for the isolated globally spanning chain.
+
+The sign sequence \(+,+,-,+\) is symmetric.  The payment inequality on the
+right side gives \(\ell_2\leq\ell_3\).  Since the right endpoint has
+\(h_{i_4}^x=1/2\), this forces \(h_{i_2}^x=1/2\), hence
+\(\ell_2=\ell_3\).  Consequently
+\[
+  S_2=S_4,
+\]
+so \(x_{i_2}=x_{i_4}\), contradicting the unique-rightmost endpoint
+hypothesis.
+
+It remains to consider \(+,-,-,+\).  The unique negative run has total length
+\[
+  N=\ell_1+\ell_2 .
+\]
+Every edge length is at least \(1\) by
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities}, so
+\(N\geq2\).  But the payment inequality gives
+\[
+  N\leq S_1=\ell_0,
+\]
+while
+\[
+  \ell_0=h_{i_0}^x+h_{i_1}^x\leq \frac12+\frac1{\sqrt2}<2.
+\]
+This contradiction excludes the last sign sequence.
+\end{proof}
+

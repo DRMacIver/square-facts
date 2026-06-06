@@ -1,0 +1,1413 @@
+\begin{proposition}[Inactive width minimizers are not left-squeezable]
+\label{prop:inactive-width-minimizers-not-left-squeezable}
+Let a \(k\)-packing have horizontal center span \(A>0\) and vertical center
+span \(B<Y\).  Suppose \(A\) is minimal among all horizontal center spans of
+\(k\)-packings with vertical center span at most \(Y\).  Then this packing is
+not left-squeezable in its center bounding rectangle.
+\end{proposition}
+
+\begin{proof}
+If it were left-squeezable, choose \(\varepsilon>0\) with \(B+\varepsilon<Y\).
+The definition would give a \(k\)-packing with horizontal center span
+strictly less than \(A\) and vertical center span at most
+\(B+\varepsilon<Y\), contradicting the minimality of \(A\).
+\end{proof}
+
+\begin{proposition}[Inactive width minimizers are horizontally braced]
+\label{prop:inactive-width-minimizers-horizontally-braced}
+Let a \(k\)-packing have horizontal center span \(A>0\) and vertical center
+span \(B<Y\).  Suppose \(A\) is minimal among all horizontal center spans of
+\(k\)-packings with vertical center span at most \(Y\).  Let
+\[
+  L=\{y(P):x(P)=x_-\},
+  \qquad
+  R=\{y(P):x(P)=x_+\}
+\]
+be the exposed vertical ranges of the packing.  Then
+\[
+  \max L>\min R
+  \qquad\text{and}\qquad
+  \max R>\min L.
+\]
+Moreover, in the graph whose edges are the contacting pairs of squares, some
+connected component meets both the left-exposed and right-exposed square sets.
+\end{proposition}
+
+\begin{proof}
+If the exposed ranges were weakly separated,
+Proposition~\ref{prop:rotation-squeezing} would make the packing
+left-squeezable.  This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.  Hence
+the two strict inequalities between the exposed ranges hold.
+
+If no contact component met both exposed sides, then
+Proposition~\ref{prop:contact-component-squeezing} would again make the
+packing left-squeezable, contradicting
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
+\begin{corollary}[Inactive width minimizers fail finite-order squeezing]
+\label{cor:inactive-width-minimizers-fail-finite-order-squeezing}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, the
+packing does not satisfy the finite-order pathwise squeezing criterion of
+Proposition~\ref{prop:finite-order-pathwise-squeezing}.  In particular it
+does not satisfy the pathwise first-order squeezing test of
+Proposition~\ref{prop:pathwise-first-order-squeezing}, the linear rotating
+squeeze test of Corollary~\ref{cor:linear-rotating-squeezing}, or the
+infinitesimal fixed-orientation squeezing criterion of
+Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing}.
+\end{corollary}
+
+\begin{proof}
+Each listed criterion concludes that the packing is left-squeezable: directly
+for the finite-order, pathwise first-order, linear rotating, and
+fixed-orientation criteria.  This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
+\begin{corollary}[Inactive width minimizers have local obstruction profile]
+\label{cor:inactive-width-minimizer-local-obstruction-profile}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, write
+the square centers as \(P_i=(x_i,y_i)\).  The following all hold.
+\begin{enumerate}
+\item There is a contacting pair \(i,j\) such that every tight separating side
+axis \(n\), oriented so that
+\[
+  (P_j-P_i)\cdot n\geq0,
+\]
+satisfies
+\[
+  (y_j-y_i)n_y\leq0 .
+\]
+\item For every choice of one zero-margin transported side axis on each
+contacting pair, the normalized linear rotating squeeze system has a Farkas
+certificate of the kind described in
+Proposition~\ref{prop:rotating-squeeze-farkas-certificate}.
+\item Either the horizontal-lock subgraph has a connected component meeting
+both the left-exposed and right-exposed square sets, or, for every choice of
+one nonhorizontal tight separating side axis on each non-horizontally locked
+contact, the directed potential graph of
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} has a positive
+directed cycle.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For the first assertion, suppose every contacting pair had a tight separating
+side axis with \((y_j-y_i)n_y>0\).  Every noncontacting pair has some
+positive-margin separating side axis, so
+Corollary~\ref{cor:positive-vertical-contact-squeezing} would make the packing
+left-squeezable, contradicting
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+
+For the second assertion, if some fixed transported-axis choice had no Farkas
+certificate, Proposition~\ref{prop:rotating-squeeze-farkas-certificate} would
+make the corresponding normalized rotating squeeze system feasible.  Then
+Proposition~\ref{prop:rotating-squeeze-linear-program} and
+Corollary~\ref{cor:linear-rotating-squeezing} would make the packing
+left-squeezable, again a contradiction.
+
+For the final assertion, suppose no horizontal-lock component meets both
+exposed sides.  If some admissible choice of one nonhorizontal tight axis on
+each nonlocked contact produced no positive directed cycle, then
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} would make the
+packing left-squeezable.  Thus every such axis choice must produce a positive
+directed cycle.
+\end{proof}
+
+\begin{corollary}[Inactive width minimizers need a support-linear obstruction]
+\label{cor:inactive-width-minimizer-needs-support-linear-obstruction}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, at least
+one contact component meeting both the left-exposed and right-exposed square
+sets is not a horizontally locked contact component satisfying the
+support-linear squeezing criterion from
+Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:inactive-width-minimizers-horizontally-braced}, some
+contact component meets both exposed sides.  Suppose every such component were
+horizontally locked and satisfied the support-linear squeezing criterion, with
+its full vertex set taken as the selected set.  Select all left-to-right
+contact components.  Different contact components are closed-disjoint, and
+every remaining contact component misses at least one exposed side.  Therefore
+Corollary~\ref{cor:support-linear-spanning-components-promote} would make the
+whole packing left-squeezable, contradicting
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
+\begin{corollary}[Inactive width minimizers have mixed contacts or stresses]
+\label{cor:inactive-width-minimizer-mixed-or-support-linear-stress}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, at least
+one of the following holds.
+\begin{enumerate}
+\item Some contact component meeting both the left-exposed and right-exposed
+sets contains a non-horizontally locked contact.
+\item Some contact component meeting both exposed sets consists entirely of
+horizontally locked contacts, and its normalized support-linear system is
+infeasible.  In particular, that component carries a finite support-linear
+Farkas certificate supported on its locked-edge equations, support constraints,
+and exposed-contraction inequalities.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:inactive-width-minimizer-needs-support-linear-obstruction},
+some left-to-right contact component is not a horizontally locked component
+satisfying the support-linear squeezing criterion.  If it contains a
+non-horizontally locked contact, the first alternative holds.  Otherwise all
+contacts in the component are horizontally locked, so the failure is
+infeasibility of the normalized support-linear system.  The certificate
+assertion is
+Proposition~\ref{prop:support-linear-lock-stress-certificate}.
+\end{proof}
+
+\begin{corollary}[Inactive width minimizer local obstruction trichotomy]
+\label{cor:inactive-width-minimizer-local-obstruction-trichotomy}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, let
+\(H\) be the horizontal-lock subgraph.  Then at least one of the following
+holds.
+\begin{enumerate}
+\item Some contact component meeting both the left-exposed and right-exposed
+sets consists entirely of horizontally locked contacts and carries a finite
+support-linear Farkas certificate.
+\item No connected component of \(H\) meets both exposed sets, and for every
+choice of one nonhorizontal tight separating axis on each nonlocked contact,
+the directed weighted graph of
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} contains a
+positive-weight directed cycle.
+\item Some connected component of \(H\) meets both exposed sets, and some
+contact component meeting both exposed sets contains a non-horizontally locked
+contact.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If no connected component of \(H\) meets both exposed sets, then
+Corollary~\ref{cor:inactive-width-minimizer-local-obstruction-profile} gives
+the second alternative.  Otherwise a horizontal-lock component spans the
+exposed sides.
+
+Now apply
+Corollary~\ref{cor:inactive-width-minimizer-mixed-or-support-linear-stress}.
+If its support-linear-stress alternative holds, then the first alternative
+holds here.  If not, its mixed-contact alternative gives a left-to-right
+contact component containing a non-horizontally locked contact; together with
+the already found spanning horizontal-lock component, this is the third
+alternative.
+\end{proof}
+
+\begin{corollary}[Algebraic local obstruction normal form]
+\label{cor:algebraic-local-obstruction-normal-form}
+If \(\mathcal T_k\) is discontinuous, then there is a labelled \(k\)-packing
+with all center coordinates and orientation coordinates \(c_i,s_i\) real
+algebraic, and real algebraic numbers \(A>0\) and \(0\leq B<Y\), such that:
+\begin{enumerate}
+\item the packing has horizontal center span exactly \(A\) and vertical center
+span at most \(B<Y\);
+\item \(\mathcal T_k(B)=\mathcal T_k(Y)=A\), and after swapping the two
+coordinates the packing is threshold-realizing in \(R_{B,A}\);
+\item if \(k\geq2\), then
+\[
+  B\geq\frac{\sqrt2-1}{2},
+  \qquad
+  \text{and either}\qquad
+  Y\leq\frac1{\sqrt2}
+  \quad\text{or}\quad
+  B\geq1;
+\]
+\item \(A\) is minimal among all horizontal center spans of \(k\)-packings
+with vertical center span at most \(Y\);
+\item the packing is horizontally braced: its left-exposed and right-exposed
+vertical ranges overlap in both directions, and some contact component meets
+both exposed sides;
+\item the packing fails every finite-order pathwise squeeze, and in
+particular fails the pathwise first-order, linear rotating, and
+fixed-orientation infinitesimal squeeze tests;
+\item its contact graph satisfies the local obstruction trichotomy of
+Corollary~\ref{cor:inactive-width-minimizer-local-obstruction-trichotomy}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} gives an algebraic
+inactive width minimizer with data \(A,B,Y\).  When \(k\geq2\), the displayed
+height exclusion is
+Corollary~\ref{cor:inactive-minimizer-exact-strip-height-exclusion}.  Apply
+Proposition~\ref{prop:inactive-width-minimizers-horizontally-braced},
+Corollary~\ref{cor:inactive-width-minimizers-fail-finite-order-squeezing}, and
+Corollary~\ref{cor:inactive-width-minimizer-local-obstruction-trichotomy} to
+that same packing.
+\end{proof}
+
+\begin{corollary}[Inactive minimizers need lock spans or nonlocked cycles]
+\label{cor:inactive-width-minimizer-nonlocked-cycle}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, regard
+the packing as lying in its center bounding rectangle, and let \(H\) be its
+horizontal-lock subgraph.  Then either some connected component of \(H\) meets
+both the left-exposed and right-exposed square sets, or the graph consisting
+of the non-horizontally locked contact edges contains a cycle.
+\end{corollary}
+
+\begin{proof}
+The horizontal center span is exactly \(A>0\).  If no horizontal-lock component
+met both exposed sides and the nonlocked contact graph were a forest, then
+Corollary~\ref{cor:nonlocked-contact-forest-squeezing} would make the packing
+left-squeezable in its center bounding rectangle.  This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
+\begin{corollary}[Inactive minimizers need exposure-active nonlocked cycles]
+\label{cor:inactive-width-minimizer-exposure-active-nonlocked-cycle}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, regard
+the packing as lying in its center bounding rectangle, and let \(H\) be its
+horizontal-lock subgraph.  Then either some connected component of \(H\) meets
+both the left-exposed and right-exposed square sets, or the graph of
+non-horizontally locked contact edges contains a cycle whose vertices do not
+all lie in \(H\)-components of the same label \(L\), \(R\), or \(0\), where
+the label records whether the \(H\)-component meets the left-exposed set, the
+right-exposed set, or neither.
+\end{corollary}
+
+\begin{proof}
+If no horizontal-lock component met both exposed sides and every nonlocked
+cycle lay inside \(H\)-components with one common label, then
+Corollary~\ref{cor:exposure-inactive-nonlocked-cycles-squeeze} would make the
+packing left-squeezable.  This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
+\begin{corollary}[Inactive minimizer contact forests have horizontal locks]
+\label{cor:inactive-width-minimizer-forest-horizontal-lock}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, if the
+contact graph is a forest, then some connected component of its
+horizontal-lock subgraph meets both the left-exposed and right-exposed square
+sets.  In particular, there is a path from the left-exposed side to the
+right-exposed side made entirely of horizontally locked contacts.
+\end{corollary}
+
+\begin{proof}
+If no horizontal-lock component met both exposed sides, then
+Corollary~\ref{cor:horizontal-lock-forest-reduction}, applied in the center
+bounding rectangle, would make the packing left-squeezable.  This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.  Since
+the contact graph is a forest, a connected component of the horizontal-lock
+subgraph contains a path between any two of its vertices.
+\end{proof}
+
+\begin{corollary}[Forest inactive-minimizer locked paths are axis-covered]
+\label{cor:inactive-width-minimizer-forest-axis-parallel-square}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, if the
+contact graph is a forest, then there is a path from the left-exposed side to
+the right-exposed side such that every edge of the path is incident to a
+square with a horizontal side axis.  In particular, at least one square in the
+packing has a horizontal side axis.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:inactive-width-minimizer-forest-horizontal-lock}, there is
+a left-to-right path made entirely of horizontally locked contacts.  Apply
+Lemma~\ref{lem:horizontal-lock-axis-parallel-contact} to each edge of this
+path.
+\end{proof}
+
+This variational principle is weaker than
+Conjecture~\ref{conj:global-center-span-squeeze}, which asks every finite
+packing to be locally replaceable by a narrower one.  The variational form is
+often a better target for contradiction: a jump would not merely produce an
+awkward packing, but an inactive constrained minimizer.
+
+By Proposition~\ref{prop:inactive-minimizers-flat-threshold-intervals}, this
+variational principle is exactly the assertion that no \(\mathcal T_k\) has a
+nondegenerate flat interval at a positive value.  By
+Corollary~\ref{cor:positive-flat-intervals-force-jumps}, such a flat interval
+already forces a left jump, at the height of the flat interval.  Thus the
+inactive-minimizer formulation is weaker than the global squeeze conjecture,
+but it is not weaker than continuity: by
+Corollary~\ref{cor:inactive-minimizer-exclusion-equivalent-continuity}, ruling
+out positive-width inactive minimizers is equivalent to ruling out jumps.
+
+\begin{remark}[Order-theoretic symmetry is not enough]
+\label{rem:abstract-symmetric-thresholds-can-jump}
+The preceding symmetry arguments do not, by themselves, prove continuity.
+There are closed, symmetric, upward-closed semialgebraic sets whose threshold
+functions jump.  For example, let
+\[
+  A=\{(x,y):x\geq1\}\cup\{(x,y):y\geq1\}\subseteq[0,\infty)^2 .
+\]
+Then \(A\) is closed, symmetric, and upward closed, and its threshold function
+is
+\[
+  T(x)=
+  \begin{cases}
+    1, & 0\leq x<1,\\
+    0, & x\geq1.
+  \end{cases}
+\]
+This has exactly the flat-interval/jump behaviour described above.  Thus the
+remaining work cannot be a purely formal consequence of compactness,
+monotonicity, symmetry, or semialgebraicity; it has to use the geometry of
+unit-square packings.
+\end{remark}
+
+\begin{corollary}[Jump shelves do not straddle the diagonal]
+\label{cor:jump-shelf-one-side-of-diagonal}
+In the situation of Proposition~\ref{prop:symmetric-shelf-at-jump}, either
+\[
+  a\leq b
+  \qquad\text{or}\qquad
+  c\leq a.
+\]
+Equivalently, the half-open shelf interval \([b,c)\) lies entirely on one side
+of the diagonal point \(a\).
+\end{corollary}
+
+\begin{proof}
+If instead \(b<a<c\), then \(a\in[b,c)\).  Applying
+Proposition~\ref{prop:symmetric-shelf-at-jump} with \(y=a\) gives
+\[
+  \mathcal T_k(a)=a.
+\]
+But \(b=\mathcal T_k(a)\) and \(b<a\), a contradiction.  Thus the strict
+alternative \(b<a<c\) is impossible, which is exactly the displayed
+dichotomy.
+\end{proof}
+
+\begin{proposition}[Lower envelopes cannot cross a jump shelf]
+\label{prop:lower-envelope-jump-obstruction}
+Fix \(k\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).  Put
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Let \(E\) be a set of widths with \(a\) as a left accumulation point, and let
+\(F\colon E\to[0,\infty)\) satisfy
+\[
+  \Nmax(x,F(x))\geq k\qquad(x\in E,\ x<a).
+\]
+Then
+\[
+  c\leq \liminf_{\substack{x\uparrow a\\x\in E}} F(x).
+\]
+In particular, if \(F\) has a left limit \(F(a-)\), then \(c\leq F(a-)\).
+\end{proposition}
+
+\begin{proof}
+If the displayed inequality failed, there would be some \(x\in E\) with
+\(x<a\) and \(F(x)<c\).  This contradicts the lower-left exclusion in
+Proposition~\ref{prop:symmetric-shelf-at-jump}.
+\end{proof}
+
+\begin{corollary}[Left-approaching constructions forbid jumps]
+\label{cor:left-approaching-constructions-no-jump}
+Fix \(k\), let \(a>0\), and put \(b=\mathcal T_k(a)\).  Suppose there are
+widths \(x_n<a\) and heights \(y_n\) such that
+\[
+  x_n\to a,\qquad y_n\to b,\qquad \Nmax(x_n,y_n)\geq k .
+\]
+Then \(\mathcal T_k\) is continuous at \(a\).
+
+More generally, let \(E\) be a set of widths with \(a\) as a left accumulation
+point, and let \(F\colon E\to[0,\infty)\) satisfy
+\[
+  \Nmax(x,F(x))\geq k\qquad(x\in E,\ x<a).
+\]
+If
+\[
+  \liminf_{\substack{x\uparrow a\\x\in E}}F(x)\leq\mathcal T_k(a),
+\]
+then \(\mathcal T_k\) is continuous at \(a\).
+\end{corollary}
+
+\begin{proof}
+The sequence statement follows from the general statement by passing to a
+subsequence with distinct widths converging to \(a\), and defining
+\(F(x_{n_j})=y_{n_j}\).  We prove the general statement.
+If \(\mathcal T_k\) had a left jump at \(a\), and
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x),
+\]
+then \(c>\mathcal T_k(a)\).  But
+Proposition~\ref{prop:lower-envelope-jump-obstruction} would give
+\[
+  c\leq\liminf_{\substack{x\uparrow a\\x\in E}}F(x)\leq\mathcal T_k(a),
+\]
+a contradiction.  Thus there is no left jump at \(a\).  Together with the
+right continuity from Proposition~\ref{prop:threshold-right-continuity}, this
+is continuity at \(a\).
+\end{proof}
+
+\begin{corollary}[Jump shelves avoid exact-strip ranges]
+\label{cor:no-jump-with-exact-strip-threshold-height}
+Let \(k\geq2\), let
+\[
+  \tau=\frac{\sqrt2-1}{2},
+\]
+and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).  Put
+\[
+  b=\mathcal T_k(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Then
+\[
+  b\geq\tau,
+  \qquad\text{and}\qquad
+  c\leq\frac1{\sqrt2}\quad\text{or}\quad b\geq1.
+\]
+Equivalently, no jump shelf contains a nondegenerate subinterval of either
+\[
+  [0,\tau]\qquad\text{or}\qquad[1/\sqrt2,1].
+\]
+In particular, if \(b=\mathcal T_k(a)\) satisfies
+\[
+  0\leq b<\tau
+  \qquad\text{or}\qquad
+  \frac1{\sqrt2}\leq b<1,
+\]
+then \(\mathcal T_k\) is continuous at \(a\).
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:symmetric-shelf-at-jump},
+\[
+  \mathcal T_k(y)=a\qquad(b\leq y<c).
+\]
+
+The exact very-narrow formula from
+Proposition~\ref{prop:all-k-exact-strip-thresholds} gives
+\[
+  \mathcal T_k(t)=\sqrt{(k-1)^2-t^2}\qquad(0\leq t\leq\tau),
+\]
+which is strictly decreasing for \(k\geq2\).  Therefore the shelf cannot
+contain two distinct points of \([0,\tau]\).  Since \(c>b\), this forces
+\(b\geq\tau\).
+
+For each fixed \(k\geq2\), the corresponding formula in
+Proposition~\ref{prop:all-k-exact-strip-thresholds} is strictly decreasing on
+\([1/\sqrt2,1]\).  Therefore the shelf cannot contain two distinct points of
+that interval.  This is exactly the alternative
+\[
+  c\leq\frac1{\sqrt2}\quad\text{or}\quad b\geq1.
+\]
+The final continuity criterion is the contrapositive of these necessary
+conditions.
+\end{proof}
+
+\begin{corollary}[Left-limit grid capacity needed for a jump]
+\label{cor:left-limit-grid-capacity-needed-for-jump}
+Let \(k\geq1\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
+Put
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Then
+\[
+  k>\lceil a\rceil\,\lceil c\rceil .
+\]
+\end{corollary}
+
+\begin{proof}
+For \(t>0\), one can choose \(s<t\) arbitrarily close to \(t\) with
+\[
+  \floor s+1=\lceil t\rceil .
+\]
+Choose \(x<a\) and \(y<c\) with
+\[
+  \floor x+1=\lceil a\rceil,
+  \qquad
+  \floor y+1=\lceil c\rceil .
+\]
+The axis-parallel integer grid gives
+\[
+  \Nmax(x,y)\geq(\floor x+1)(\floor y+1)
+  =\lceil a\rceil\,\lceil c\rceil .
+\]
+If the right-hand side were at least \(k\), this would contradict the
+lower-left exclusion in Proposition~\ref{prop:symmetric-shelf-at-jump}.
+\end{proof}
+
+\begin{corollary}[Rotated-lattice capacity needed for a jump]
+\label{cor:left-limit-rotated-lattice-capacity-needed-for-jump}
+Let \(k\geq1\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
+Put
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Then, for every nonzero integer vector \(w=(p,q)\), with
+\[
+  D=p^2+q^2,
+\]
+one has
+\[
+  \left\lceil a\sqrt D\right\rceil
+  \left\lceil c\sqrt D\right\rceil
+  \leq D(k-1).
+\]
+Equivalently,
+\[
+  \left\lceil
+  \frac{
+    \left\lceil a\sqrt D\right\rceil
+    \left\lceil c\sqrt D\right\rceil
+  }{D}
+  \right\rceil<k .
+\]
+\end{corollary}
+
+\begin{proof}
+Fix \(w\) and \(D\).  Choose \(x<a\) and \(y<c\), both close enough to \(a\)
+and \(c\), so that
+\[
+  \floor{x\sqrt D}+1=\left\lceil a\sqrt D\right\rceil,
+  \qquad
+  \floor{y\sqrt D}+1=\left\lceil c\sqrt D\right\rceil .
+\]
+The rotated lattice lower bound, Theorem~\ref{thm:lattice-lower-bound}, gives
+\[
+  \Nmax(x,y)\geq
+  \left\lceil
+  \frac{
+    \left\lceil a\sqrt D\right\rceil
+    \left\lceil c\sqrt D\right\rceil
+  }{D}
+  \right\rceil .
+\]
+The lower-left exclusion in Proposition~\ref{prop:symmetric-shelf-at-jump}
+therefore forces the displayed lower bound to be \(<k\).  Since it is an
+integer, this is equivalent to the product inequality above.  The case
+\(D=1\) recovers
+Corollary~\ref{cor:left-limit-grid-capacity-needed-for-jump}.
+\end{proof}
+
+\begin{corollary}[Algebraic shelf data obey rotated-lattice capacity]
+\label{cor:algebraic-shelf-rotated-lattice-capacity}
+If \(\mathcal T_k\) is discontinuous, then the algebraic data
+\[
+  A>0,\qquad 0\leq B<Y,\qquad \mathcal T_k(B)=\mathcal T_k(Y)=A
+\]
+from Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} can be chosen
+so that, for every nonzero integer vector \(w=(p,q)\), with
+\[
+  D=p^2+q^2,
+\]
+one has
+\[
+  \left\lceil A\sqrt D\right\rceil
+  \left\lceil Y\sqrt D\right\rceil
+  \leq D(k-1).
+\]
+In particular,
+\[
+  k>\lceil A\rceil\,\lceil Y\rceil .
+\]
+\end{corollary}
+
+\begin{proof}
+Let \(A\) be the jump width and let
+\[
+  c=\lim_{x\uparrow A}\mathcal T_k(x).
+\]
+The proof of
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} chooses algebraic
+\(B,Y\) with
+\[
+  \mathcal T_k(A)<B<Y<c .
+\]
+For every nonzero \(w\), Corollary~\ref{cor:left-limit-rotated-lattice-capacity-needed-for-jump}
+gives
+\[
+  \left\lceil A\sqrt D\right\rceil
+  \left\lceil c\sqrt D\right\rceil
+  \leq D(k-1).
+\]
+Since \(Y<c\), we have
+\[
+  \left\lceil Y\sqrt D\right\rceil
+  \leq
+  \left\lceil c\sqrt D\right\rceil ,
+\]
+so the displayed inequality with \(Y\) follows.  Taking \(D=1\) gives
+\(\lceil A\rceil\lceil Y\rceil\leq k-1\), which is the final assertion.
+\end{proof}
+
+\begin{corollary}[Left-limit lattice excess needed for a jump]
+\label{cor:left-limit-lattice-excess-needed-for-jump}
+Let \(k\geq1\), and suppose that \(\mathcal T_k\) has a left jump at
+\(a>0\).  Put
+\[
+  b=\mathcal T_k(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Then, for every nonzero integer vector \(w=(p,q)\), with
+\[
+  D=p^2+q^2,
+\]
+one has
+\[
+  (a+1)(b+1)
+  \geq
+  1+
+  \left\lceil
+  \frac{
+    \left\lceil a\sqrt D\right\rceil
+    \left\lceil c\sqrt D\right\rceil
+  }{D}
+  \right\rceil .
+\]
+In particular,
+\[
+  (a+1)(b+1)\geq 1+\lceil a\rceil\,\lceil c\rceil,
+\]
+and hence
+\[
+  c<\frac{(a+1)(b+1)}{\lceil a\rceil}.
+\]
+\end{corollary}
+
+\begin{proof}
+The center-bound theorem applied to the threshold-realizing packing in
+\(R_{a,b}\) gives
+\[
+  k\leq(a+1)(b+1).
+\]
+On the other hand, Corollary~\ref{cor:left-limit-rotated-lattice-capacity-needed-for-jump}
+gives
+\[
+  \left\lceil
+  \frac{
+    \left\lceil a\sqrt D\right\rceil
+    \left\lceil c\sqrt D\right\rceil
+  }{D}
+  \right\rceil
+  <k .
+\]
+Since the left-hand side is an integer, it is at most \(k-1\), giving the
+displayed excess inequality.  The case \(D=1\) gives
+\[
+  (a+1)(b+1)\geq 1+\lceil a\rceil\,\lceil c\rceil .
+\]
+Because \(\lceil c\rceil\geq c\), the right-hand side is strictly larger than
+\(\lceil a\rceil c\), which gives the final bound on \(c\).
+\end{proof}
+
+\begin{corollary}[Pointwise rotated-lattice excess needed for a jump]
+\label{cor:pointwise-rotated-lattice-excess-needed-for-jump}
+Let \(a>0\), put \(b=\mathcal T_k(a)\), and suppose that \(\mathcal T_k\) has
+a left jump at \(a\).  Then, for every nonzero integer vector \(w=(p,q)\),
+with
+\[
+  D=p^2+q^2,
+\]
+one has
+\[
+  (a+1)(b+1)
+  \geq
+  1+
+  \left\lceil
+  \frac{
+    \left\lceil a\sqrt D\right\rceil
+    \left(\left\lfloor b\sqrt D\right\rfloor+1\right)
+  }{D}
+  \right\rceil .
+\]
+\end{corollary}
+
+\begin{proof}
+Let
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Since the jump is a left jump, \(c>b\).  Therefore
+\[
+  \left\lceil c\sqrt D\right\rceil
+  \geq
+  \left\lfloor b\sqrt D\right\rfloor+1 .
+\]
+The result follows by monotonicity from
+Corollary~\ref{cor:left-limit-lattice-excess-needed-for-jump}.
+\end{proof}
+
+\begin{corollary}[Exact sampled-lattice capacity needed for a jump]
+\label{cor:left-limit-exact-sampled-lattice-capacity-needed-for-jump}
+Let \(k\geq1\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
+Put
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Let \(w=(p,q)\ne(0,0)\) be an integer vector, set
+\[
+  D=p^2+q^2,
+\]
+and put
+\[
+  m=\left\lceil a\sqrt D\right\rceil-1,
+  \qquad
+  n=\left\lceil c\sqrt D\right\rceil-1.
+\]
+Then every coset of \(L_w\) in the finite grid rectangle
+\[
+  G=\{0,\ldots,m\}\times\{0,\ldots,n\}
+\]
+contains at most \(k-1\) points.
+\end{corollary}
+
+\begin{proof}
+Choose \(x<a\) and \(y<c\), both close enough to \(a\) and \(c\), so that
+\[
+  \floor{x\sqrt D}=m,
+  \qquad
+  \floor{y\sqrt D}=n .
+\]
+If some coset of \(L_w\) contained \(k\) points of \(G\), then
+Proposition~\ref{prop:exact-coset-count-lower-bound}, applied with these
+values of \(x,y\), would give
+\[
+  \Nmax(x,y)\geq k,
+\]
+contradicting the lower-left exclusion in
+Proposition~\ref{prop:symmetric-shelf-at-jump}.
+\end{proof}
+
+\begin{corollary}[Pointwise exact sampled-lattice obstruction]
+\label{cor:pointwise-exact-sampled-lattice-obstruction}
+Let \(a>0\), put \(b=\mathcal T_k(a)\), and suppose that \(\mathcal T_k\) has
+a left jump at \(a\).  Let \(w=(p,q)\ne(0,0)\) be an integer vector, set
+\[
+  D=p^2+q^2,
+\]
+and put
+\[
+  m=\left\lceil a\sqrt D\right\rceil-1,
+  \qquad
+  n=\left\lfloor b\sqrt D\right\rfloor .
+\]
+Then every coset of \(L_w\) in the finite grid rectangle
+\[
+  G=\{0,\ldots,m\}\times\{0,\ldots,n\}
+\]
+contains at most \(k-1\) points.
+\end{corollary}
+
+\begin{proof}
+Let
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Since \(c>b\), we have
+\[
+  \left\lceil c\sqrt D\right\rceil-1
+  \geq
+  \left\lfloor b\sqrt D\right\rfloor=n .
+\]
+Thus the rectangle \(G\) here is contained in the finite grid rectangle from
+Corollary~\ref{cor:left-limit-exact-sampled-lattice-capacity-needed-for-jump}.
+Every coset therefore contains at most \(k-1\) of its points.
+\end{proof}
+
+Thus the preceding average coset inequality is only the simplest scalar shadow
+of a stronger finite counting obstruction.
+
+\begin{corollary}[Recursive lower-bound operations obstruct jump shelves]
+\label{cor:recursive-lower-bound-operations-obstruct-shelves}
+Let \(k\geq2\), and suppose that \(\mathcal T_k\) has a left jump at
+\(a>0\).  Put
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x),
+  \qquad
+  Q=\lceil a\rceil,
+  \qquad
+  P=\lceil c\rceil,
+  \qquad
+  \eta=\frac{\sqrt2-1}{2}.
+\]
+Then every positive integer \(r\) with \(rQ<k\) satisfies
+\[
+  c\leq r+\eta
+  +\liminf_{x\uparrow a}\mathcal T_{k-rQ}(x).
+\]
+Moreover, for every \(1\leq \ell<k\) and every \(u,v\geq0\) with
+\[
+  u+v+\sqrt2<a,
+\]
+one has
+\[
+  c\leq
+  \max\{\mathcal T_\ell(u),\,\mathcal T_{k-\ell}(v)\}.
+\]
+The coordinate-interchanged obstructions also hold: every positive integer
+\(r\) with \(rP<k\) satisfies
+\[
+  a\leq r+\eta
+  +\liminf_{y\uparrow c}\mathcal T_{k-rP}(y),
+\]
+and, for every \(1\leq \ell<k\) and every \(s,t\geq0\) with
+\[
+  s+t+\sqrt2<c,
+\]
+one has
+\[
+  a\leq
+  \max\{\mathcal T_\ell(s),\,\mathcal T_{k-\ell}(t)\}.
+\]
+\end{corollary}
+
+\begin{proof}
+For the first assertion, take \(x<a\) close enough to \(a\) that
+\[
+  \floor x+1=Q.
+\]
+The stacked boundary lift, Proposition~\ref{prop:stacked-boundary-lift}, gives
+\[
+  \Nmax\left(x,r+\eta+\mathcal T_{k-rQ}(x)\right)
+  \geq
+  rQ+(k-rQ)=k .
+\]
+The lower-envelope obstruction,
+Proposition~\ref{prop:lower-envelope-jump-obstruction}, applied to this
+one-sided envelope gives the displayed liminf inequality.
+
+For the second assertion, put
+\[
+  h=\max\{\mathcal T_\ell(u),\,\mathcal T_{k-\ell}(v)\}.
+\]
+If \(h<c\), then the \(\sqrt2\)-separated sum,
+Proposition~\ref{prop:n-separated-sum}, gives
+\[
+  \Nmax(u+v+\sqrt2,h)\geq \ell+(k-\ell)=k .
+\]
+This contradicts the lower-left exclusion in
+Proposition~\ref{prop:symmetric-shelf-at-jump}, since
+\(u+v+\sqrt2<a\) and \(h<c\).  Hence \(h\geq c\).
+
+The two remaining assertions are the same arguments with the two rectangle
+coordinates interchanged, using the symmetry
+\(\Nmax(x,y)=\Nmax(y,x)\) and the same lower-left exclusion.
+\end{proof}
+
+\begin{corollary}[First discontinuous thresholds obey closed recursion]
+\label{cor:first-discontinuous-threshold-closed-recursion}
+Suppose \(k\) is the least positive integer for which \(\mathcal T_k\) is
+discontinuous, and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
+Put
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x),
+  \qquad
+  Q=\lceil a\rceil,
+  \qquad
+  P=\lceil c\rceil,
+  \qquad
+  \eta=\frac{\sqrt2-1}{2}.
+\]
+Then \(k\geq5\).  Moreover, every positive integer \(r\) with \(rQ<k\)
+satisfies
+\[
+  c\leq r+\eta+\mathcal T_{k-rQ}(a),
+\]
+and every positive integer \(r\) with \(rP<k\) satisfies
+\[
+  a\leq r+\eta+\mathcal T_{k-rP}(c).
+\]
+\end{corollary}
+
+\begin{proof}
+The inequality \(k\geq5\) follows from the continuity of
+\(\mathcal T_1,\mathcal T_2,\mathcal T_3,\mathcal T_4\).  If \(j<k\), then
+the minimality of \(k\) says that \(\mathcal T_j\) is continuous everywhere.
+Apply
+Corollary~\ref{cor:recursive-lower-bound-operations-obstruct-shelves}.  In the
+first recursive inequality, \(j=k-rQ\) is positive and smaller than \(k\), so
+\[
+  \liminf_{x\uparrow a}\mathcal T_j(x)=\mathcal T_j(a).
+\]
+In the coordinate-interchanged inequality, \(j=k-rP\) is again positive and
+smaller than \(k\), so
+\[
+  \liminf_{y\uparrow c}\mathcal T_j(y)=\mathcal T_j(c).
+\]
+This gives the two displayed closed recursive obstructions.
+\end{proof}
+
+\begin{corollary}[Five-center jump shelves have two scalar regimes]
+\label{cor:five-center-jump-shelf-regimes}
+Suppose that \(\mathcal T_5\) has a left jump at \(a>0\), and put
+\[
+  b=\mathcal T_5(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_5(x),
+  \qquad
+  \tau=\frac{\sqrt2-1}{2}.
+\]
+Then one of the following alternatives holds:
+\begin{enumerate}
+\item \(1<a\leq2\) and \(1\leq b<c\leq2\);
+\item \(\tau<a<1/\sqrt2\) and
+  \(4\sqrt{1-a^2}\leq b<c\leq4\);
+\item \(\tau\leq b<c\leq1/\sqrt2\) and \(2\sqrt2\leq a\leq4\).
+\end{enumerate}
+Moreover, in the first alternative
+\[
+  \frac1{a^2}+\frac1{c^2}\geq1.
+\]
+In the second alternative,
+\[
+  c\leq\min\left\{4,\,\frac2a,\,4(\sqrt2-a)\right\},
+\]
+and, if \(a>1/2\), then
+\[
+  c\leq\frac2{\sqrt{1-\frac1{4a^2}}}.
+\]
+In the third alternative,
+\[
+  a\leq\min\left\{4,\,\frac2c,\,4(\sqrt2-c)\right\},
+\]
+and, if \(c>1/2\), then
+\[
+  a\leq\frac2{\sqrt{1-\frac1{4c^2}}}.
+\]
+The second alternative satisfies \(a<b<c\), and the third satisfies
+\(b<c<a\).  In the first alternative, either
+\[
+  a\leq b<c\quad\text{and}\quad a<\sqrt2,
+\]
+or
+\[
+  b<c\leq a\quad\text{and}\quad c\leq\sqrt2 .
+\]
+Also, in the first alternative \(a<2\) and
+\[
+  (a+1)(b+1)\geq5,
+  \qquad\text{so}\qquad
+  b\geq\frac5{a+1}-1.
+\]
+In the third alternative \(a<4\) and
+\[
+  (a+1)(b+1)\geq\floor a+2.
+\]
+\end{corollary}
+
+\begin{proof}
+The exact strip ranges
+Proposition~\ref{prop:all-k-exact-strip-thresholds} exclude a jump with
+\[
+  a\in[0,\tau]\cup[1/\sqrt2,1].
+\]
+Hence
+\[
+  \tau<a<1/\sqrt2
+  \qquad\text{or}\qquad
+  a>1.
+\]
+The shelf-height exclusion,
+Corollary~\ref{cor:no-jump-with-exact-strip-threshold-height}, gives
+\[
+  b\geq\tau
+  \qquad\text{and}\qquad
+  c\leq1/\sqrt2\quad\text{or}\quad b\geq1.
+\]
+Since \(b<c\), this implies \(c>\tau\), and if \(c\leq1\), then necessarily
+\[
+  c\leq1/\sqrt2.
+\]
+Thus \(c\in(\tau,1/\sqrt2]\) or \(c>1\).
+
+The \(D=1\) case of
+Corollary~\ref{cor:left-limit-rotated-lattice-capacity-needed-for-jump} gives
+\[
+  \lceil a\rceil\lceil c\rceil\leq4.
+\]
+If \(a>1\) and \(c>1\), then both ceilings are at least \(2\), so both are
+exactly \(2\).  Since \(c>1\), the shelf-height exclusion above forces
+\(b\geq1\).  This gives the first alternative.
+
+Suppose next that \(\tau<a<1/\sqrt2\).  The center-distance strip lower bound,
+Proposition~\ref{prop:center-distance-strip-threshold-lower-bound}, gives
+\[
+  b=\mathcal T_5(a)\geq4\sqrt{1-a^2},
+  \qquad
+  c>4\sqrt{1-a^2}>2\sqrt2 .
+\]
+Since \(\lceil a\rceil=1\), the displayed integer-grid inequality gives
+\(\lceil c\rceil\leq4\), hence \(c\leq4\).  This is the second alternative.
+
+It remains to consider \(a>1\) and \(c\in(\tau,1/\sqrt2]\).  By
+Proposition~\ref{prop:symmetric-shelf-at-jump},
+\[
+  \mathcal T_5(y)=a\qquad(b\leq y<c),
+\]
+and monotonicity gives \(\mathcal T_5(c)\leq a\).  Applying
+Proposition~\ref{prop:center-distance-strip-threshold-lower-bound} at width
+\(c<1\) gives
+\[
+  a\geq \mathcal T_5(c)\geq4\sqrt{1-c^2}\geq2\sqrt2 .
+\]
+Finally, \(\lceil c\rceil=1\), so the integer-grid inequality gives
+\(\lceil a\rceil\leq4\), hence \(a\leq4\).  This is the third alternative.
+
+It remains only to record the sharper envelope inequalities in each
+alternative.  The first is the tiled corner-center inequality from
+Corollary~\ref{cor:construction-envelopes-for-jump-shelves}, with
+\(m=n=1\).  In the second alternative, the bounds \(c\leq4\),
+\[
+  c\leq\frac2a,
+  \qquad
+  c\leq4(\sqrt2-a)
+\]
+come respectively from the integer-grid part above, the odd two-column
+inequality with \(r=2\), and the alternating-chain inequality.  The half-tiled
+inequality with \(I=1\) and \(J=4\) gives
+\[
+  \frac1{4a^2}+\frac4{c^2}\geq1.
+\]
+When \(a>1/2\), solving this for \(c\) gives the displayed extra bound.  The
+third alternative is the same argument with the two coordinates interchanged.
+
+It remains to locate the shelf relative to the diagonal.  In the second
+alternative the displayed center-distance lower bound gives
+\[
+  b\geq4\sqrt{1-a^2}>2\sqrt2>a,
+\]
+so \(a<b<c\).  In the third alternative,
+\[
+  a\geq2\sqrt2>1/\sqrt2\geq c,
+\]
+so \(b<c<a\).  In the first alternative,
+Corollary~\ref{cor:jump-shelf-one-side-of-diagonal} says that either
+\(a\leq b\) or \(c\leq a\).  If \(a\leq b\), then \(a<c\), and the ellipse
+inequality
+\[
+  \frac1{a^2}+\frac1{c^2}\geq1
+\]
+forces \(a<\sqrt2\).  If \(c\leq a\), the same inequality forces
+\(c\leq\sqrt2\).
+
+Finally apply the pointwise grid-capacity obstruction at the threshold point
+\((a,b)\).  In the first alternative, \(b<2\).  If \(a=2\), then
+\[
+  5\leq(\floor a+1)(\floor b+1),
+\]
+so Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} would rule
+out the jump.  Hence \(a<2\).  Now \(\floor a=\floor b=1\), and
+Corollary~\ref{cor:center-bound-excess-needed-for-jump} gives
+\[
+  (a+1)(b+1)\geq5.
+\]
+Solving for \(b\) gives the displayed lower bound.
+
+In the third alternative, \(b<1\).  If \(a=4\), then again
+\[
+  5\leq(\floor a+1)(\floor b+1),
+\]
+so the grid-capacity criterion rules out a jump.  Hence \(a<4\).  Since
+\(\floor b=0\), the center-bound excess condition gives
+\[
+  (a+1)(b+1)\geq(\floor a+1)(0+1)+1=\floor a+2.
+\]
+\end{proof}
+
+\begin{corollary}[Construction envelopes for jump shelves]
+\label{cor:construction-envelopes-for-jump-shelves}
+Let \(k\geq2\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
+Put
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Then the following necessary conditions hold.
+\[
+  c\leq
+  (k-1)\max\left\{\frac1{\sqrt2},\,\sqrt2-a\right\}.
+\]
+If \(k=2r+1\) is odd and \(a\leq1\), then
+\[
+  c\leq\frac r a .
+\]
+Finally, for every pair of positive integers \(m,n\) with
+\[
+  (m+1)(n+1)+mn\geq k,
+\]
+one has
+\[
+  \frac{m^2}{a^2}+\frac{n^2}{c^2}\geq1.
+\]
+More generally, for every pair of positive integers \(I,J\) with
+\[
+  \left(\floor{I/2}+1\right)\left(\floor{J/2}+1\right)
+  +\ceil{I/2}\ceil{J/2}\geq k,
+\]
+one has
+\[
+  \frac{I^2}{4a^2}+\frac{J^2}{4c^2}\geq1.
+\]
+\end{corollary}
+
+\begin{proof}
+These are all direct uses of
+Proposition~\ref{prop:lower-envelope-jump-obstruction}.  We spell out the
+three envelopes.
+
+For the first assertion, put
+\[
+  \theta(t)=\max\left\{\frac1{\sqrt2},\,\sqrt2-t\right\}.
+\]
+If \(c>(k-1)\theta(a)\), then by continuity of \(\theta\) we may choose
+\(x<a\) close enough to \(a\) that \((k-1)\theta(x)<c\).  Choose
+\[
+  (k-1)\theta(x)\leq y<c.
+\]
+Proposition~\ref{prop:alternating-45-chain} gives
+\(\Nmax(x,y)\geq k\), contradicting the lower-left exclusion.
+
+For the odd two-column assertion, suppose \(k=2r+1\), \(a\leq1\), and
+\(c>r/a\).  Choose \(x<a\) close enough to \(a\) that \(0<x\leq1\) and
+\(r/x<c\), then choose \(r/x\leq y<c\).
+Proposition~\ref{prop:two-column-odd-chain} gives
+\(\Nmax(x,y)\geq2r+1=k\), again a contradiction.
+
+For the tiled corner-center assertion, suppose instead that, for some
+positive integers \(m,n\) with \((m+1)(n+1)+mn\geq k\),
+\[
+  \frac{m^2}{a^2}+\frac{n^2}{c^2}<1.
+\]
+By continuity, choose \(x<a\) and \(y<c\) close enough to \(a,c\) that
+\[
+  \frac{m^2}{x^2}+\frac{n^2}{y^2}\leq1.
+\]
+Proposition~\ref{prop:tiled-corner-center} gives
+\[
+  \Nmax(x,y)\geq(m+1)(n+1)+mn\geq k,
+\]
+contradicting the same lower-left exclusion.
+
+The half-tiled assertion is identical.  If
+\[
+  \frac{I^2}{4a^2}+\frac{J^2}{4c^2}<1
+\]
+for some \(I,J\) whose half-tiled count is at least \(k\), choose
+\(x<a\) and \(y<c\) close enough to \(a,c\) that
+\[
+  \frac{I^2}{4x^2}+\frac{J^2}{4y^2}\leq1.
+\]
+Proposition~\ref{prop:half-tiled-corner-center} gives
+\(\Nmax(x,y)\geq k\), again contradicting the lower-left exclusion.
+\end{proof}
+
+\begin{corollary}[Jump shelves stay below the diagonal envelope]
+\label{cor:jump-shelf-diagonal-envelope}
+Let \(k\geq2\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
+Put
+\[
+  b=\mathcal T_k(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Then
+\[
+  b<c\leq\sqrt{(k-1)^2-a^2}.
+\]
+In particular, any jump must have strict diagonal slack:
+\[
+  \mathcal T_k(a)<\sqrt{(k-1)^2-a^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:symmetric-shelf-at-jump},
+\[
+  \mathcal T_k(y)=a\qquad(b\leq y<c).
+\]
+The diagonal-chain construction gives, for \(0\leq y\leq k-1\),
+\[
+  \mathcal T_k(y)\leq\sqrt{(k-1)^2-y^2}.
+\]
+Also \(\mathcal T_k(y)=0\) for \(y\geq k-1\), by placing \(k\) centers in one
+horizontal row.  Since \(a>0\), every \(y\in[b,c)\) must therefore satisfy
+\[
+  a\leq\sqrt{(k-1)^2-y^2}.
+\]
+Letting \(y\uparrow c\) gives
+\[
+  a^2+c^2\leq(k-1)^2,
+\]
+which is the claimed bound on \(c\).  The strict slack follows from \(b<c\).
+\end{proof}
+
+\begin{corollary}[Algebraic shelves obey construction envelopes]
+\label{cor:algebraic-shelf-construction-envelopes}
+If \(k\geq2\) and \(\mathcal T_k\) is discontinuous, then the algebraic data
+\[
+  A>0,\qquad 0\leq B<Y,\qquad \mathcal T_k(B)=\mathcal T_k(Y)=A
+\]
+from Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} can be chosen
+so that:
+\[
+  Y<\sqrt{(k-1)^2-A^2},
+\]
+\[
+  Y\leq
+  (k-1)\max\left\{\frac1{\sqrt2},\,\sqrt2-A\right\},
+\]
+and, if \(k=2r+1\) is odd and \(A\leq1\), then
+\[
+  Y\leq\frac r A .
+\]
+Moreover, for every pair of positive integers \(m,n\) with
+\[
+  (m+1)(n+1)+mn\geq k,
+\]
+one has
+\[
+  \frac{m^2}{A^2}+\frac{n^2}{Y^2}>1,
+\]
+and, for every pair of positive integers \(I,J\) with
+\[
+  \left(\floor{I/2}+1\right)\left(\floor{J/2}+1\right)
+  +\ceil{I/2}\ceil{J/2}\geq k,
+\]
+one has
+\[
+  \frac{I^2}{4A^2}+\frac{J^2}{4Y^2}>1.
+\]
+\end{corollary}
+
+\begin{proof}
+Let \(A\) be the jump width and let
+\[
+  c=\lim_{x\uparrow A}\mathcal T_k(x).
+\]
+The proof of
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} chooses algebraic
+\(B,Y\) with
+\[
+  \mathcal T_k(A)<B<Y<c .
+\]
+The diagonal inequality follows from
+Corollary~\ref{cor:jump-shelf-diagonal-envelope}, since \(Y<c\).  The next two
+upper bounds follow from
+Corollary~\ref{cor:construction-envelopes-for-jump-shelves}, again using
+\(Y<c\).
+
+For the tiled corner-center inequalities, the same corollary gives
+\[
+  \frac{m^2}{A^2}+\frac{n^2}{c^2}\geq1
+\]
+for every eligible pair \(m,n\).  Since \(Y<c\), replacing \(c\) by \(Y\)
+strictly increases the second term.  The half-tiled inequality is identical.
+\end{proof}
+
+\begin{corollary}[Algebraic shelves inherit lower envelopes]
+\label{cor:algebraic-shelves-inherit-lower-envelopes}
+If \(k\geq1\) and \(\mathcal T_k\) is discontinuous, then the algebraic data
+\[
+  A>0,\qquad 0\leq B<Y,\qquad \mathcal T_k(B)=\mathcal T_k(Y)=A
+\]
+from Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} can be chosen
+so that the following universal envelope condition holds.
+Whenever \(E\subseteq[0,\infty)\) has \(A\) as a left accumulation point and
+\[
+  F\colon E\to[0,\infty)
+\]
+satisfies
+\[
+  \Nmax(x,F(x))\geq k\qquad(x\in E,\ x<A),
+\]
+one has
+\[
+  Y<
+  \liminf_{\substack{x\uparrow A\\x\in E}}F(x).
+\]
+In particular, if such an envelope has a left limit at \(A\), then
+\[
+  Y<F(A-).
+\]
+\end{corollary}
+
+\begin{proof}
+Let \(A\) be the jump width and let
+\[
+  c=\lim_{x\uparrow A}\mathcal T_k(x).
+\]
+As in Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}, choose the
+algebraic shelf data with
+\[
+  \mathcal T_k(A)<B<Y<c .
+\]
+Proposition~\ref{prop:lower-envelope-jump-obstruction} gives
+\[
+  c\leq
+  \liminf_{\substack{x\uparrow A\\x\in E}}F(x)
+\]
+for every such lower envelope.  Since \(Y<c\), the displayed strict
+inequality follows.
+\end{proof}
+
+\begin{corollary}[Sheared-grid envelopes for jump shelves]
+\label{cor:sheared-grid-envelopes-for-jump-shelves}
+Let \(k\geq1\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
+Put
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Let \(r,q\geq2\) be integers with \(rq\geq k\).  If \(c\leq r-1\), then
+\[
+  a\leq
+  \frac{(q-1)(r-1)}{c}+\sqrt{(r-1)^2-c^2}.
+\]
+If \(c>r-1\), then
+\[
+  a\leq q-1.
+\]
+The coordinate-interchanged inequalities also hold: if \(a\leq r-1\), then
+\[
+  c\leq
+  \frac{(q-1)(r-1)}{a}+\sqrt{(r-1)^2-a^2},
+\]
+while if \(a>r-1\), then
+\[
+  c\leq q-1.
+\]
+\end{corollary}
+
+\begin{proof}
+We prove the first pair of inequalities; the second pair follows by
+interchanging the two rectangle coordinates, using the symmetric form of
+Proposition~\ref{prop:rectangular-sheared-grid}.
+
+Write
+\[
+  F(h)=\frac{(q-1)(r-1)}{h}+\sqrt{(r-1)^2-h^2}
+  \qquad(0<h\leq r-1).
+\]
+By Proposition~\ref{prop:rectangular-sheared-grid},
+\[
+  \Nmax(F(h),h)\geq rq\geq k.
+\]
+By Proposition~\ref{prop:symmetric-shelf-at-jump}, the open lower-left box
+\[
+  0\leq x<a,\qquad 0\leq y<c
+\]
+is \(k\)-free.
+
+If \(c\leq r-1\) and \(a>F(c)\), then by continuity of \(F\) there is an
+\(h<c\), arbitrarily close to \(c\), such that \(F(h)<a\).  This gives a
+\(k\)-packing in the forbidden lower-left box, a contradiction.  Therefore
+\(a\leq F(c)\).
+
+If \(c>r-1\) and \(a>q-1\), take \(h=r-1\).  Then
+\[
+  F(r-1)=q-1<a
+\]
+and \(h<c\), again contradicting the lower-left exclusion.  Thus
+\(a\leq q-1\).
+\end{proof}
+

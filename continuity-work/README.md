@@ -21,8 +21,32 @@ and annotated without making the main book chapter larger.
 - `tex/02-first-thresholds.tex`: exact continuity for the first thresholds.
 - `tex/03-exact-strip-ranges.tex`: exact all-threshold strip ranges and block
   lower bounds.
-- `tex/04-local-squeezing.tex`: the main variational and squeezing material.
-  This is still too large and should be the next target for finer splitting.
+- `tex/04-local-squeezing.tex`: wrapper for the local variational and
+  squeezing material.
+- `tex/04a-squeezing-and-inactive-minimizers.tex`: left squeezing, jump
+  walls, shelves, inactive width minimizers, and algebraic witnesses.
+- `tex/04b-stress-certificates.tex`: side-axis charts, Fritz John/KKT
+  stresses, normalized span stresses, and exposed-load singular stresses.
+- `tex/04c-pure-singular-stresses.tex`: pure internal singular stresses,
+  branch skeletons, low-rank cores, and forest chart reductions.
+- `tex/04d-acyclic-paths-and-horizontal-trees.tex`: acyclic selected paths,
+  horizontal tree stresses, skeleton flows, exposed leaves, and constrained
+  spanning trees.
+- `tex/04e-inactive-obstructions-and-shelves.tex`: inactive local obstruction
+  normal forms, jump shelves, lattice/excess tests, and construction
+  envelopes.
+- `tex/04f-contact-squeezing-and-rotations.tex`: contact components,
+  finite-order pathwise squeezing, rotating squeeze LPs, and fixed-orientation
+  squeezing.
+- `tex/04g-horizontal-locks-and-support-linear.tex`: horizontal locks,
+  mixed-lock squeezes, projection-touching chains, and support-linear lock
+  certificates.
+- `tex/04h-signed-paths-and-zigzags.tex`: signed lock-path coefficient tests,
+  isolated spanning path promotion, inactive path obstructions, and short
+  zigzag exclusions.
+- `tex/04i-potential-branches-and-affine-squeezing.tex`: potential squeezing,
+  analytic jump-wall branch structure, pure-lock branch stresses, and affine
+  squeezing.
 - `tex/05-grid-patterns-not-jumps.tex`: integer-grid and axis-parallel
   exclusions.
 - `tex/06-width-two-stress-test.tex`: the width-two left-family test.

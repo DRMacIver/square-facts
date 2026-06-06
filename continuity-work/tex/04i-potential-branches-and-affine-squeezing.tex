@@ -1,0 +1,761 @@
+\begin{corollary}[Horizontal-lock forest reduction]
+\label{cor:horizontal-lock-forest-reduction}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+\(a>0\), and suppose its contact graph is a forest.  Let \(L\) and \(R\) be
+the sets of left-exposed and right-exposed square indices.  If no connected
+component of the horizontal-lock subgraph meets both \(L\) and \(R\), then the
+packing is left-squeezable.
+\end{corollary}
+
+\begin{proof}
+If the horizontal center span is already \(<a\), there is nothing to prove, so
+assume it is exactly \(a\).  Give each component \(C\) of the horizontal-lock
+subgraph a horizontal velocity
+\[
+  u_C=
+  \begin{cases}
+    1, & C\cap L\ne\emptyset,\\
+    -1, & C\cap R\ne\emptyset,\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+The hypothesis makes this well-defined.  For a square \(i\) in \(C\), put
+\[
+  V_i=(u_C,z_i),
+\]
+where the vertical velocities \(z_i\) will be chosen below.  The exposed-span
+condition in Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing}
+is automatic, because every left-exposed square has horizontal velocity \(1\)
+and every right-exposed square has horizontal velocity \(-1\).
+
+For a horizontally locked contact, choose any tight separating side axis.
+This axis is horizontal, and both endpoints have the same horizontal velocity,
+so the first-order margin derivative on that axis is \(0\), regardless of the
+vertical velocities.
+
+It remains to handle the other contacts.  For each contact that is not
+horizontally locked, choose a tight separating side axis \(n\) with
+\(n_y\ne0\).  The subgraph of the contact forest formed by these nonlocked
+contacts is again a forest.  Root each of its connected components.  If \(i\)
+has already been assigned a vertical velocity and \(j\) is an unassigned
+neighbor, then the inequality
+\[
+  (V_j-V_i)\cdot n\geq0
+\]
+is a one-sided linear constraint on \(z_j\) with nonzero coefficient \(n_y\).
+Choose \(z_j\) to satisfy it strictly.  Proceeding away from the roots assigns
+all vertical velocities needed for nonlocked contacts, with no compatibility
+condition to check because this graph is a forest.
+
+For every noncontacting pair, choose any separating side axis with positive
+margin.  The hypotheses of
+Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing} now hold, so
+the packing is left-squeezable.
+\end{proof}
+
+\begin{proposition}[Horizontal-lock potential squeezing]
+\label{prop:horizontal-lock-potential-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+horizontal center span exactly \(a>0\).  Let \(L\) and \(R\) be the sets of
+left-exposed and right-exposed square indices, and let \(H\) be the
+horizontal-lock subgraph.  Suppose no connected component of \(H\) meets both
+\(L\) and \(R\).  Assign to each square a horizontal velocity
+\[
+  u_i=
+  \begin{cases}
+    1, & \text{the \(H\)-component of \(i\) meets \(L\)},\\
+    -1, & \text{the \(H\)-component of \(i\) meets \(R\)},\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+
+For every contact edge \(ij\) that is not horizontally locked, choose a tight
+separating side axis \(n_{ij}\) with \((n_{ij})_y\ne0\), oriented so that
+\[
+  (P_j-P_i)\cdot n_{ij}\geq0 .
+\]
+Build a directed weighted graph \(\Gamma\) on the square indices as follows.
+Writing \(n=n_{ij}\), put an edge \(i\to j\) if \(n_y>0\), and an edge
+\(j\to i\) if \(n_y<0\).  In either case give the edge weight
+\[
+  \alpha_{ij}=-\,\frac{(u_j-u_i)n_x}{|n_y|}.
+\]
+If every directed cycle in \(\Gamma\) has total weight at most \(0\), then the
+packing is left-squeezable.
+\end{proposition}
+
+\begin{proof}
+We first solve the vertical-velocity inequalities.  Add a new source vertex
+with a zero-weight edge to every square index, and let \(z_i\) be the maximum
+weight of a directed path from the source to \(i\).  Since \(\Gamma\) has no
+positive directed cycle, this maximum is finite and may be taken over simple
+paths.  Therefore every directed edge \(p\to q\) of weight \(\alpha\) satisfies
+\[
+  z_q-z_p\geq\alpha .
+\]
+
+Set
+\[
+  V_i=(u_i,z_i).
+\]
+The exposed-span condition in
+Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing} is automatic:
+every left-exposed square has horizontal velocity \(1\), and every
+right-exposed square has horizontal velocity \(-1\).
+
+For a horizontally locked contact, choose a tight horizontal separating axis.
+Both endpoints lie in the same \(H\)-component, so they have the same
+horizontal velocity; the first-order margin derivative on that horizontal
+axis is \(0\).
+
+Now consider a nonlocked contact \(ij\), and use its chosen nonhorizontal
+tight axis \(n=n_{ij}\).  If \(n_y>0\), the edge \(i\to j\) gives
+\[
+  z_j-z_i\geq-\frac{(u_j-u_i)n_x}{n_y},
+\]
+and hence
+\[
+  (V_j-V_i)\cdot n
+  =
+  (u_j-u_i)n_x+(z_j-z_i)n_y
+  \geq0 .
+\]
+If \(n_y<0\), the edge \(j\to i\) gives
+\[
+  z_i-z_j\geq\frac{(u_j-u_i)n_x}{n_y},
+\]
+which is the same inequality after multiplying by the negative number
+\(n_y\).  Thus every nonlocked contact also has a nonnegative first-order
+margin derivative on the chosen tight axis.
+
+For every noncontacting pair, choose any separating side axis with positive
+margin.  Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing} now
+applies and gives left-squeezability.
+\end{proof}
+
+\begin{corollary}[Nonlocked contact forests squeeze]
+\label{cor:nonlocked-contact-forest-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+horizontal center span exactly \(a>0\).  Let \(H\) be the horizontal-lock
+subgraph, and suppose no connected component of \(H\) meets both the
+left-exposed and right-exposed square sets.  If the graph consisting of the
+non-horizontally locked contact edges is a forest, then the packing is
+left-squeezable.
+\end{corollary}
+
+\begin{proof}
+For each nonlocked contact choose a nonhorizontal tight separating side axis.
+The directed weighted graph in
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} is obtained by
+orienting these same nonlocked contact edges.  Since their underlying graph is
+a forest, the directed graph has no directed cycles, and in particular has no
+positive directed cycles.
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} therefore applies.
+\end{proof}
+
+\begin{corollary}[Exposure-inactive nonlocked cycles squeeze]
+\label{cor:exposure-inactive-nonlocked-cycles-squeeze}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+horizontal center span exactly \(a>0\).  Let \(H\) be the horizontal-lock
+subgraph, and suppose no connected component of \(H\) meets both the
+left-exposed and right-exposed square sets.  Give each \(H\)-component the
+label \(L\), \(R\), or \(0\) according as it meets the left-exposed set, meets
+the right-exposed set, or meets neither.
+
+Suppose every cycle in the graph of non-horizontally locked contact edges lies
+entirely inside the union of \(H\)-components with a single one of these
+labels.  Then the packing is left-squeezable.
+\end{corollary}
+
+\begin{proof}
+For each nonlocked contact choose a nonhorizontal tight separating side axis,
+and form the directed weighted graph \(\Gamma\) from
+Proposition~\ref{prop:horizontal-lock-potential-squeezing}.  Along any
+directed cycle of \(\Gamma\), the underlying nonlocked contact edges form an
+undirected cycle.  By hypothesis, all vertices on that undirected cycle have
+the same horizontal velocity \(u\in\{1,-1,0\}\).  Thus every edge on the
+directed cycle has \(u_j-u_i=0\), and hence weight \(0\).  Therefore
+\(\Gamma\) has no positive directed cycle.  The potential-squeezing proposition
+applies.
+\end{proof}
+
+\begin{corollary}[Jump-wall packings are contact braced]
+\label{cor:jump-wall-contact-braced}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, for every
+\(y\in[b,c)\), every \(k\)-packing in \(R_{a,y}\) has a contact-graph
+component meeting both its left-exposed and right-exposed square sets.  In
+particular it has at least one contacting pair of squares.  Moreover, no such
+packing satisfies the finite-order pathwise squeezing test of
+Proposition~\ref{prop:finite-order-pathwise-squeezing}, the pathwise
+first-order squeezing test of
+Proposition~\ref{prop:pathwise-first-order-squeezing}, or the infinitesimal
+fixed-orientation squeezing criterion of
+Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing}.
+\end{corollary}
+
+\begin{proof}
+If a packing in \(R_{a,y}\) had no contact-graph component meeting both
+exposed sides, Proposition~\ref{prop:contact-component-squeezing} would make
+it left-squeezable.  This contradicts the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.  The existence of a contacting
+pair follows because \(a>0\), so a component meeting both exposed sides cannot
+consist of a single square.
+
+The assertions about these squeezing criteria are immediate from
+Proposition~\ref{prop:finite-order-pathwise-squeezing},
+Proposition~\ref{prop:pathwise-first-order-squeezing}, and
+Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing}: if one
+packing on the jump wall satisfied any of them, it would be
+left-squeezable and would again give packings of height \(<c\) in rectangles
+with width just below \(a\).
+\end{proof}
+
+\begin{corollary}[Jump walls need lock spans or positive cycles]
+\label{cor:jump-wall-lock-span-or-positive-cycle}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  Let \(H\) be its
+horizontal-lock subgraph.  Then either some connected component of \(H\) meets
+both the left-exposed and right-exposed square sets, or, for every choice of
+one nonhorizontal tight separating axis on each nonlocked contact, the
+directed weighted graph of
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} contains a
+positive-weight directed cycle.
+\end{corollary}
+
+\begin{proof}
+If no horizontal-lock component met both exposed sides and some choice of
+nonhorizontal tight axes produced no positive directed cycle, then
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} would make the
+packing left-squeezable.  This contradicts the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
+\end{proof}
+
+\begin{corollary}[Jump-wall local obstruction trichotomy]
+\label{cor:jump-wall-local-obstruction-trichotomy}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  Let \(H\) be its
+horizontal-lock subgraph.  Then at least one of the following holds.
+\begin{enumerate}
+\item Some contact component meeting both the left-exposed and right-exposed
+sets consists entirely of horizontally locked contacts and carries a finite
+support-linear Farkas certificate.
+\item No connected component of \(H\) meets both exposed sets, and for every
+choice of one nonhorizontal tight separating axis on each nonlocked contact,
+the directed weighted graph of
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} contains a
+positive-weight directed cycle.
+\item Some connected component of \(H\) meets both exposed sets, and some
+contact component meeting both exposed sets contains a non-horizontally locked
+contact.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If no connected component of \(H\) meets both exposed sets, then
+Corollary~\ref{cor:jump-wall-lock-span-or-positive-cycle} gives the second
+alternative.  Otherwise a horizontal-lock component spans the exposed sides.
+
+Now apply
+Corollary~\ref{cor:jump-wall-mixed-or-support-linear-stress}.  If its
+support-linear-stress alternative holds, then we are in the first case here.
+If not, its mixed-contact alternative gives a left-to-right contact component
+containing a non-horizontally locked contact; together with the already found
+spanning horizontal-lock component, this is the third case.
+\end{proof}
+
+\begin{corollary}[Jump walls need directed potential cycles]
+\label{cor:jump-wall-directed-potential-cycle}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  Let \(H\) be its
+horizontal-lock subgraph.  Then either some connected component of \(H\) meets
+both the left-exposed and right-exposed square sets, or, for every choice of
+one nonhorizontal tight separating axis on each nonlocked contact, the
+directed graph of
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} contains a
+directed cycle.
+\end{corollary}
+
+\begin{proof}
+This follows immediately from
+Corollary~\ref{cor:jump-wall-lock-span-or-positive-cycle}, since a
+positive-weight directed cycle is in particular a directed cycle.
+\end{proof}
+
+\begin{corollary}[Jump walls need lock spans or nonlocked cycles]
+\label{cor:jump-wall-nonlocked-cycle}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  Let \(H\) be its
+horizontal-lock subgraph.  Then either some connected component of \(H\) meets
+both the left-exposed and right-exposed square sets, or the graph consisting
+of the non-horizontally locked contact edges contains a cycle.
+\end{corollary}
+
+\begin{proof}
+If no horizontal-lock component met both exposed sides and the nonlocked
+contact graph were a forest, then
+Corollary~\ref{cor:nonlocked-contact-forest-squeezing} would make the packing
+left-squeezable.  This contradicts the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
+\end{proof}
+
+\begin{corollary}[Jump walls need exposure-active nonlocked cycles]
+\label{cor:jump-wall-exposure-active-nonlocked-cycle}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  Let \(H\) be its
+horizontal-lock subgraph.  Then either some connected component of \(H\) meets
+both the left-exposed and right-exposed square sets, or the graph of
+non-horizontally locked contact edges contains a cycle whose vertices do not
+all lie in \(H\)-components of the same label \(L\), \(R\), or \(0\).
+\end{corollary}
+
+\begin{proof}
+This is the contrapositive of
+Corollary~\ref{cor:exposure-inactive-nonlocked-cycles-squeeze}, using the same
+left-limit exclusion as in Proposition~\ref{prop:jump-wall-obstruction}.
+\end{proof}
+
+\begin{corollary}[Jump-wall contact forests have horizontal locks]
+\label{cor:jump-wall-forest-horizontal-lock}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  If its contact graph is a
+forest, then some connected component of its horizontal-lock subgraph meets
+both the left-exposed and right-exposed square sets.  In particular, there is
+a path from the left-exposed side to the right-exposed side made entirely of
+horizontally locked contacts.
+\end{corollary}
+
+\begin{proof}
+If no horizontal-lock component met both exposed sides, then
+Corollary~\ref{cor:horizontal-lock-forest-reduction} would make the packing
+left-squeezable.  This contradicts the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.  Since the contact graph is a
+forest, a connected component of the horizontal-lock subgraph contains a path
+between any two of its vertices.
+\end{proof}
+
+\begin{corollary}[Forest jump-wall locked paths are axis-covered]
+\label{cor:jump-wall-forest-axis-parallel-square}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  If its contact graph is a
+forest, then there is a path from the left-exposed side to the right-exposed
+side such that every edge of the path is incident to a square with a
+horizontal side axis.  In particular, at least one square in the packing has a
+horizontal side axis.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:jump-wall-forest-horizontal-lock}, there is a
+left-to-right path made entirely of horizontally locked contacts.  Apply
+Lemma~\ref{lem:horizontal-lock-axis-parallel-contact} to each edge of this
+path.
+\end{proof}
+
+\begin{corollary}[Positive-height forest jump corners have two spanning paths]
+\label{cor:positive-height-forest-jump-corner-spanning-paths}
+Fix \(k\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).  Put
+\[
+  b=\mathcal T_k(a),
+\]
+and assume \(b>0\).  Let a threshold-realizing \(k\)-packing in \(R_{a,b}\)
+have contact graph a forest.  Then:
+\begin{enumerate}
+\item its horizontal-lock subgraph contains a path from the left-exposed
+  square set to the right-exposed square set;
+\item its contact graph contains a path from the bottom-exposed square set to
+  the top-exposed square set.
+\end{enumerate}
+In particular, the forest has a horizontally locked path in the jump direction
+and an ordinary bracing path in the threshold-height direction.
+\end{corollary}
+
+\begin{proof}
+The first assertion is exactly
+Corollary~\ref{cor:jump-wall-forest-horizontal-lock}, applied to the
+threshold-realizing packing at the jump-wall height \(y=b\).
+
+For the second assertion, use
+Proposition~\ref{prop:threshold-packings-vertically-braced}: since \(b>0\),
+some contact-graph component meets the bottom-exposed and top-exposed square
+sets.  In a forest there is a unique path between any two vertices in the same
+connected component, so this component contains a bottom-to-top contact path.
+\end{proof}
+
+\begin{corollary}[Analytic jump-wall branches have fixed obstruction type]
+\label{cor:analytic-jump-wall-branch-obstruction-type}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, let
+\(J\subset(b,c)\) be a compact interval with nonempty interior.  After
+refining the partition and analytic branches from
+Proposition~\ref{prop:semialgebraic-jump-wall-branches}, each open interval
+\(I\) in the partition has constant contact graph, constant horizontal-lock
+subgraph, and constant left- and right-exposed label sets.  On each such
+interval, one of the following finite obstruction types can be chosen and then
+kept fixed:
+\begin{enumerate}
+\item a horizontal-lock component meets both exposed sides for every
+\(t\in I\);
+\item the non-horizontally locked contact graph contains one fixed cycle
+which is exposure-active for every \(t\in I\).
+\end{enumerate}
+If the fixed contact graph on \(I\) is a forest, then the first alternative
+holds, and there is one fixed left-to-right path of horizontally locked
+contacts throughout \(I\).  Every edge of this path is incident, throughout
+\(I\), to a square with a horizontal side axis.
+\end{corollary}
+
+\begin{proof}
+Start with the analytic packing branches supplied by
+Proposition~\ref{prop:semialgebraic-jump-wall-branches}.  For each labelled
+pair of squares and each transported side axis, the corresponding separating
+margin is a one-variable semialgebraic analytic function along a branch.  The
+conditions that a pair is in contact, that a contact is horizontally locked,
+that a side axis is horizontal, and that a fixed finite graph cycle is
+exposure-active are therefore controlled by finitely many one-variable
+semialgebraic equality and inequality predicates.  Refining the base interval
+by the zero sets of these predicates makes the contact graph, horizontal-lock
+subgraph, exposed label sets, and the truth of each possible
+exposure-active-cycle assertion constant on every remaining open interval.
+
+For each parameter value \(t\), Corollary~\ref{cor:jump-wall-exposure-active-nonlocked-cycle}
+applied to the corresponding packing says that either a horizontal-lock
+component meets both exposed sides, or the non-horizontally locked contact
+graph contains an exposure-active cycle.  After the finite refinement above,
+these are constant finite alternatives on each open interval.  If the second
+alternative holds anywhere on the interval, the fixed graph data allow one
+particular exposure-active cycle to be chosen on the whole interval; otherwise
+the first alternative holds throughout.
+
+When the fixed contact graph is a forest, the nonlocked contact graph has no
+cycle, so the preceding alternative forces a horizontal-lock component meeting
+both exposed sides throughout \(I\).  Since the horizontal-lock subgraph is
+also fixed on \(I\), choose once and for all a path in that component from a
+left-exposed label to a right-exposed label.  Finally,
+Corollary~\ref{cor:jump-wall-forest-axis-parallel-square} and the refined
+constant side-axis-horizontality predicates imply that every edge of this
+fixed path remains incident to a square with a horizontal side axis throughout
+\(I\).
+\end{proof}
+
+\begin{corollary}[Analytic branches have fixed positive potential cycles]
+\label{cor:analytic-jump-wall-branch-positive-cycle}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, let
+\(J\subset(b,c)\) be a compact interval with nonempty interior.  After a
+further finite refinement of the analytic branches from
+Corollary~\ref{cor:analytic-jump-wall-branch-obstruction-type}, the following
+holds on each open interval \(I\).  Either a fixed horizontal-lock component
+meets both exposed sides throughout \(I\), or else, for every fixed choice of
+one nonhorizontal tight transported side axis on each nonlocked contact, the
+associated directed weighted graph of
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} has one directed
+cycle whose total weight is positive for every \(t\in I\).
+\end{corollary}
+
+\begin{proof}
+The previous corollary already refines the branch so that the contact graph,
+horizontal-lock subgraph, exposed label sets, and side-axis margin sign
+patterns are constant.  Refine further by the zero sets of the vertical
+components of the finitely many transported side axes.  Then, on each
+remaining open interval, the admissible nonhorizontal tight axes for each
+nonlocked contact form a fixed finite set, and each such axis has vertical
+component bounded away from zero.
+
+Fix one of the finitely many admissible axis choices.  The \(H\)-component
+labels \(L\), \(R\), and \(0\) are constant on the interval unless a
+horizontal-lock component already meets both exposed sides.  In the remaining
+case the horizontal velocities \(u_i\in\{1,-1,0\}\), the orientations of the
+directed potential edges, and the set of directed cycles are all fixed
+combinatorial data.  Each edge weight
+\[
+  -\,\frac{(u_j-u_i)n_x(t)}{|n_y(t)|}
+\]
+is a one-variable semialgebraic analytic function of \(t\).  Hence the total
+weight of each directed cycle is also semialgebraic analytic.  Refining the
+interval by the zero sets of these finitely many cycle-weight functions makes
+the sign of every directed cycle weight constant.
+
+Now suppose no horizontal-lock component meets both exposed sides on such an
+interval.  For each parameter value \(t\),
+Corollary~\ref{cor:jump-wall-lock-span-or-positive-cycle} says that the
+directed graph for the fixed axis choice has a positive-weight directed
+cycle.  Since the signs of all cycle weights are constant on the interval, one
+of those positive cycles can be chosen once and remains positive for every
+\(t\in I\).  Repeating this finite refinement simultaneously for all
+admissible axis choices proves the claim.
+\end{proof}
+
+\begin{corollary}[Analytic jump-wall branches have fixed local trichotomy]
+\label{cor:analytic-jump-wall-branch-local-trichotomy}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, let
+\(J\subset(b,c)\) be a compact interval with nonempty interior.  After a
+finite refinement of the analytic branches from
+Proposition~\ref{prop:semialgebraic-jump-wall-branches}, each open interval
+\(I\) has constant contact graph, constant horizontal-lock subgraph, constant
+left- and right-exposed label sets, and one of the following obstruction
+types can be chosen and kept fixed on all of \(I\):
+\begin{enumerate}
+\item one labelled contact component meets both exposed sides, consists
+entirely of horizontally locked contacts, and its normalized support-linear
+system is infeasible for every \(t\in I\);
+\item no horizontal-lock component meets both exposed sides, and for every
+fixed admissible choice of one nonhorizontal tight transported side axis on
+each nonlocked contact, one fixed directed cycle in the potential graph has
+positive total weight for every \(t\in I\);
+\item one labelled horizontal-lock component meets both exposed sides, and one
+labelled contact component meeting both exposed sides contains a fixed
+non-horizontally locked contact for every \(t\in I\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Start from the analytic branch refinement used in
+Corollaries~\ref{cor:analytic-jump-wall-branch-obstruction-type}
+and~\ref{cor:analytic-jump-wall-branch-positive-cycle}.  Thus the contact
+graph, horizontal-lock subgraph, exposed label sets, admissible nonhorizontal
+tight transported axes, and signs of all directed potential-cycle weights are
+constant on each open interval after refinement.
+
+For each fixed labelled contact component whose contacts are all horizontally
+locked and which meets both exposed sides, the normalized support-linear
+system is a finite linear system whose coefficients are semialgebraic analytic
+functions of \(t\).  Feasibility of such a parametric linear system is a
+semialgebraic predicate in \(t\), by projection of the variables
+\(\eta_i,\xi_i\).  Refining the interval once more by the finitely many
+boundary points of these semialgebraic predicates makes, for every such
+component, support-linear feasibility or infeasibility constant on each open
+interval.
+
+Now apply the pointwise trichotomy
+Corollary~\ref{cor:jump-wall-local-obstruction-trichotomy} at each parameter
+value.  Since all labelled finite alternatives listed above have been made
+constant on the refined interval, if the first alternative occurs anywhere,
+the same labelled pure locked component is support-linear infeasible
+throughout \(I\).  If the first alternative never occurs and no
+horizontal-lock component spans, the fixed-positive-cycle conclusion is
+exactly
+Corollary~\ref{cor:analytic-jump-wall-branch-positive-cycle}.  Finally, if a
+horizontal-lock component spans and the first alternative does not occur, the
+pointwise trichotomy forces a left-to-right mixed contact component; the
+constant contact and horizontal-lock data allow one fixed non-horizontally
+locked contact in such a component to be chosen throughout \(I\).
+\end{proof}
+
+\begin{corollary}[Pure-lock branch stresses can be fixed analytically]
+\label{cor:pure-lock-branch-analytic-stress}
+In the situation of
+Corollary~\ref{cor:analytic-jump-wall-branch-local-trichotomy}, suppose an
+open interval \(I\) is in the first obstruction type: one fixed labelled
+contact component meets both exposed sides, consists entirely of horizontally
+locked contacts, and has infeasible normalized support-linear system for every
+\(t\in I\).  After a further finite refinement of \(I\), there is on each
+remaining open interval a real-analytic semialgebraic choice of Farkas
+multipliers for this normalized system.  The set of inequalities and doubled
+equalities receiving positive multipliers can also be kept fixed on that
+interval.
+\end{corollary}
+
+\begin{proof}
+Write the normalized support-linear system for the fixed labelled component as
+\[
+  A(t)z\leq d(t),
+\]
+after replacing each equality by the two opposite inequalities.  The entries
+of \(A(t)\) and \(d(t)\) are semialgebraic analytic functions on \(I\).  By
+Proposition~\ref{prop:support-linear-lock-stress-certificate}, for every
+\(t\in I\) there is a Farkas multiplier vector \(\lambda\geq0\) with
+\[
+  \lambda^TA(t)=0,
+  \qquad
+  \lambda^Td(t)<0.
+\]
+Normalize it by \(\sum_r\lambda_r=1\).  Thus the set of pairs
+\[
+  (t,\lambda)
+\]
+satisfying
+\[
+  \lambda_r\geq0,\qquad
+  \sum_r\lambda_r=1,\qquad
+  \lambda^TA(t)=0,\qquad
+  \lambda^Td(t)<0
+\]
+is semialgebraic and projects onto all of \(I\).
+
+The semialgebraic selection theorem, followed by analytic cell refinement,
+gives a real-analytic semialgebraic choice \(\lambda(t)\) after partitioning
+\(I\) into finitely many points and open intervals.  Finally refine by the
+zero sets of the finitely many component functions \(\lambda_r(t)\).  On each
+remaining open interval each multiplier is either identically zero or
+strictly positive, so the support of the stress certificate is fixed.
+\end{proof}
+
+\begin{corollary}[Path-shaped pure-lock branches have endpoint support]
+\label{cor:path-pure-lock-branch-endpoint-support}
+In the situation of
+Corollary~\ref{cor:analytic-jump-wall-branch-local-trichotomy}, suppose an
+open interval \(I\) is in the first obstruction type and that the fixed pure
+locked component is a simple labelled path
+\[
+  Q_0,\ldots,Q_m .
+\]
+Assume that, for every \(t\in I\), this path satisfies the hypotheses of
+Proposition~\ref{prop:exact-support-linear-path-criterion}, with \(Q_0\)
+left-exposed and \(Q_m\) right-exposed in the whole packing.  After perhaps
+reversing the path and after a further finite refinement of \(I\), the signs
+\(\epsilon_i\) and hence the coefficients \(c_q\) are fixed on each remaining
+open interval.  On such an interval, for every \(t\),
+\[
+  c_q>0\Longrightarrow h_q(t)=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q(t)\in\left\{\frac12,\frac1{\sqrt2}\right\}.
+\]
+If, in addition, the same path satisfies the promotion hypotheses of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes} throughout the
+interval, then the stronger coefficient-extreme conclusion holds for every
+\(t\):
+\[
+  c_q>0\Longrightarrow h_q(t)=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q(t)=\frac1{\sqrt2}.
+\]
+\end{corollary}
+
+\begin{proof}
+The horizontal-lock signs
+\(\epsilon_i=\operatorname{sgn}(x_{i+1}(t)-x_i(t))\) cannot change without a
+zero of \(x_{i+1}(t)-x_i(t)\), and a horizontal-lock contact has positive
+horizontal support separation.  Thus the signs are locally constant; a finite
+analytic refinement fixes them on each open interval.  The normalized
+support-linear system for the displayed component is infeasible throughout
+\(I\), because this is the fixed first obstruction type.  Applying
+Corollary~\ref{cor:path-shaped-support-linear-obstructions} at each parameter
+value gives the endpoint-support conclusion.
+
+For the stronger conclusion, the promotion hypotheses put the path in the
+sense of Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}.  Hence
+Corollary~\ref{cor:jump-wall-no-isolated-coefficient-squeezable-lock-path}
+rules out the coefficient condition of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} at
+every parameter value.  The first part has already shown that
+\(c_q>0\) forces \(h_q(t)=1/2\), and that \(c_q<0\) leaves only the two
+endpoint values.  The endpoint \(h_q(t)=1/2\) would satisfy the negative
+coefficient condition \(c_q<0,\ h_q(t)<1/\sqrt2\), so it is impossible.
+Thus \(c_q<0\) forces \(h_q(t)=1/\sqrt2\).
+\end{proof}
+
+\begin{proposition}[Fixed-orientation affine squeezing]
+\label{prop:fixed-orientation-affine-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+\(a>0\).  For a square \(Q_i\) with side axes \(u_i,v_i\), write
+\[
+  h_i(n)=\frac12\bigl(|u_i\cdot n|+|v_i\cdot n|\bigr)
+\]
+for its support radius in the unit direction \(n\).
+
+Let
+\[
+  x_-=\min_i x_i,\qquad x_+=\max_i x_i,
+\]
+and put
+\[
+  L=\{i:x_i=x_-\},\qquad R=\{i:x_i=x_+\}.
+\]
+If \(x_+-x_-<a\), then the packing is left-squeezable.  Otherwise suppose
+that \(x_+-x_-=a\), and that there are numbers \(\alpha\geq0\) and
+\(\beta\in\R\) such that
+\[
+  \max_{j\in R}(-x_j+\beta y_j)
+  <
+  \min_{i\in L}(-x_i+\beta y_i).
+\]
+Assume also that, for every pair \(i\ne j\), one can choose a side axis \(n\)
+of \(Q_i\) or \(Q_j\), oriented so that
+\[
+  (P_j-P_i)\cdot n\geq0,
+\]
+with the following property.  Either the pair has positive margin on this
+axis,
+\[
+  (P_j-P_i)\cdot n>h_i(n)+h_j(n),
+\]
+or it is exactly tight on this axis and
+\[
+  \bigl(-(x_j-x_i)+\beta(y_j-y_i)\bigr)n_x
+  +\alpha (y_j-y_i)n_y\geq0 .
+\]
+Then the packing is left-squeezable.
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing} with
+the velocity field
+\[
+  V_i=(-x_i+\beta y_i,\alpha y_i).
+\]
+The exposed-span inequality and the pairwise inequalities in the present
+statement are exactly the hypotheses of that proposition for these velocities.
+\end{proof}
+
+\begin{corollary}[Contacts that rise under vertical stretch]
+\label{cor:positive-vertical-contact-squeezing}
+In the setting of Proposition~\ref{prop:fixed-orientation-affine-squeezing},
+suppose that, for every pair \(i\ne j\), either some side axis of \(Q_i\) or
+\(Q_j\) separates the pair with positive margin, or else some separating side
+axis \(n\), oriented with \((P_j-P_i)\cdot n\geq0\), is tight and satisfies
+\[
+  (y_j-y_i)n_y>0.
+\]
+Then the packing is left-squeezable.
+\end{corollary}
+
+\begin{proof}
+Choose \(\alpha\) larger than
+\[
+  \frac{(x_j-x_i)n_x}{(y_j-y_i)n_y}
+\]
+for each of the finitely many zero-margin axes supplied by the hypothesis for
+which this ratio is positive, and choose a positive-margin separating side axis
+for every remaining pair.  Taking \(\beta=0\), the exposed-span condition in
+Proposition~\ref{prop:fixed-orientation-affine-squeezing} is automatic unless
+the horizontal span is already \(<a\).  The hypotheses of that proposition then
+hold.
+\end{proof}
+
+\begin{corollary}[Jump walls contain a non-rising contact]
+\label{cor:jump-wall-non-rising-contact}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  Then there is a contacting
+pair \(i,j\) such that every tight separating side axis \(n\), oriented so
+that
+\[
+  (P_j-P_i)\cdot n\geq0,
+\]
+satisfies
+\[
+  (y_j-y_i)n_y\leq0 .
+\]
+\end{corollary}
+
+\begin{proof}
+If every contacting pair had a tight separating side axis with
+\((y_j-y_i)n_y>0\), then every noncontacting pair would have a separating side
+axis with positive margin and
+Corollary~\ref{cor:positive-vertical-contact-squeezing} would make the packing
+left-squeezable.  This contradicts the same left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
+\end{proof}
+
+\begin{remark}[Why a global affine squeeze is not enough]
+\label{rem:affine-squeeze-obstruction}
+One tempting strategy is to apply a near-identity affine map that contracts the
+horizontal coordinate, expands the vertical coordinate slightly, and then
+replace each affine image of a square by a unit square contained inside it.
+This cannot be the whole argument.  If one of the original squares is
+axis-parallel, then any affine map whose first coordinate is a strict horizontal
+contraction sends it to a parallelogram of horizontal span \(<1\).  No unit
+square in any orientation has horizontal span \(<1\).  Thus such a parallelogram
+cannot contain a unit square.
+
+The tilted-grid examples above avoid this obstruction by changing the square
+orientations and the contact geometry together; they are not obtained by
+inscribing unit squares in a globally squeezed image of the old packing.
+\end{remark}
+

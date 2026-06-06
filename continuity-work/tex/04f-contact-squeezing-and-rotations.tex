@@ -1,0 +1,702 @@
+\begin{definition}[Contact graph]
+\label{def:threshold-contact-graph}
+The \emph{contact graph} of a finite square packing has one vertex for each
+square, and an edge between two vertices exactly when the corresponding square
+boundaries meet.
+\end{definition}
+
+\begin{proposition}[Contact-component squeezing]
+\label{prop:contact-component-squeezing}
+Let a finite packing have centers in \(R_{a,b}\), with horizontal center span
+exactly \(a>0\).  Let \(L\) and \(R\) be the sets of left-exposed and
+right-exposed square indices.  If no connected component of the contact graph
+meets both \(L\) and \(R\), then the packing is left-squeezable.
+\end{proposition}
+
+\begin{proof}
+Let the connected components of the contact graph be \(C\).  For each
+component choose a horizontal velocity
+\[
+  \nu_C=
+  \begin{cases}
+    1, & C\cap L\ne\emptyset,\\
+    -1, & C\cap R\ne\emptyset,\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+The hypothesis makes this well-defined: no component is assigned both
+velocities.  Move every square in \(C\) rigidly by \(t\nu_C(1,0)\), keeping its
+orientation fixed.
+
+Contacts inside one component are preserved exactly.  If two squares lie in
+different components, their boundaries do not meet at \(t=0\); since the
+squares are compact and there are only finitely many inter-component pairs,
+all such pairs remain disjoint for all sufficiently small \(t>0\).
+
+It remains to check the span.  Every left-exposed component moves right, and
+every right-exposed component moves left.  All non-exposed centers have
+positive horizontal distance from the corresponding exposed side, so for
+sufficiently small \(t\) no non-exposed center can overtake an exposed one.
+Thus the horizontal center span is \(<a\) for small positive \(t\).  The
+vertical span is unchanged.  Hence the packing is left-squeezable.
+\end{proof}
+
+\begin{proposition}[Threshold packings are vertically braced]
+\label{prop:threshold-packings-vertically-braced}
+Fix \(k\geq1\) and \(a\geq0\), and put \(b=\mathcal T_k(a)\).  Suppose
+\(b>0\), and let a threshold-realizing \(k\)-packing have centers in
+\(R_{a,b}\).  Then its vertical center span is exactly \(b\).  Moreover, if
+\[
+  B=\{i:y_i=\min_j y_j\},
+  \qquad
+  U=\{i:y_i=\max_j y_j\}
+\]
+are the bottom-exposed and top-exposed square indices, then some connected
+component of the contact graph meets both \(B\) and \(U\).
+\end{proposition}
+
+\begin{proof}
+If the vertical center span were \(<b\), then after a vertical translation the
+same packing would lie in \(R_{a,b-\delta}\) for some \(\delta>0\).  This
+would contradict the definition of \(b=\mathcal T_k(a)\).  Thus the vertical
+span is exactly \(b\).
+
+Now suppose no contact-graph component meets both \(B\) and \(U\).  For each
+component \(C\), choose a vertical velocity
+\[
+  \nu_C=
+  \begin{cases}
+    1, & C\cap B\ne\emptyset,\\
+    -1, & C\cap U\ne\emptyset,\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+The hypothesis makes this well-defined.  Move every square in \(C\) rigidly by
+\(t\nu_C(0,1)\), keeping its orientation fixed.
+
+Contacts inside one component are preserved exactly.  Different components are
+separated at \(t=0\), so all inter-component pairs remain disjoint for all
+sufficiently small \(t>0\).  Every bottom-exposed component moves upward, and
+every top-exposed component moves downward; non-exposed centers have positive
+distance from the corresponding exposed level, so for sufficiently small
+\(t\) no non-exposed center becomes newly extreme.  Hence the vertical span
+strictly decreases, while the horizontal span is unchanged.  This produces a
+\(k\)-packing in \(R_{a,b-\delta}\) for some \(\delta>0\), again
+contradicting the definition of \(b\).
+\end{proof}
+
+\begin{proposition}[Pathwise first-order squeezing]
+\label{prop:pathwise-first-order-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+\(a>0\).  Suppose its horizontal center span is exactly \(a\).  Suppose also
+that there are \(C^1\) paths of centers \(P_i(t)\) and unit squares
+\(Q_i(t)\), defined for \(0\leq t<\eta\), such that \(Q_i(t)\) has
+center \(P_i(t)\) and the initial values are the given packing.
+
+Let
+\[
+  W(t)=\max_i x_i(t)-\min_i x_i(t)
+\]
+be the horizontal span of the moving centers.  Assume that
+\[
+  W(t)\leq a-\lambda t+o(t)
+  \qquad(t\downarrow0)
+\]
+for some \(\lambda>0\).
+
+For every pair \(i\ne j\), assume that one can choose a \(C^1\) unit vector
+\(n_{ij}(t)\) such that, for each \(t\), the vector \(n_{ij}(t)\) is a side
+axis of \(Q_i(t)\) or \(Q_j(t)\), oriented so that
+\[
+  (P_j(t)-P_i(t))\cdot n_{ij}(t)\geq0
+\]
+for all sufficiently small \(t\geq0\).  Let
+\[
+  m_{ij}(t)
+  =
+  (P_j(t)-P_i(t))\cdot n_{ij}(t)
+  -h_i(t,n_{ij}(t))-h_j(t,n_{ij}(t)),
+\]
+where \(h_i(t,n)\) is the support radius of \(Q_i(t)\) in direction \(n\).
+Assume that, for every pair, either \(m_{ij}(0)>0\), or
+\[
+  m_{ij}(0)=0
+  \qquad\text{and}\qquad
+  m'_{ij}(0+)>0 .
+\]
+Then the original packing is left-squeezable.
+\end{proposition}
+
+\begin{proof}
+The vertical span of the moving centers is continuous at \(t=0\), so after a
+vertical translation it is \(<b+\varepsilon\) for all sufficiently small
+positive \(t\).  The displayed estimate for \(W(t)\) gives \(W(t)<a\) for all
+sufficiently small positive \(t\).
+
+It remains to check disjointness.  Fix a pair \(i,j\).  If \(m_{ij}(0)>0\),
+then \(m_{ij}(t)>0\) for all sufficiently small \(t\) by continuity.  If
+\(m_{ij}(0)=0\) and \(m'_{ij}(0+)>0\), then again \(m_{ij}(t)>0\) for all
+sufficiently small positive \(t\).  Since there are only finitely many pairs,
+one positive \(t\) works for every pair.
+
+For that \(t\), every pair is separated by one of the side-axis directions of
+the two moving squares.  Hence the moving family is an interior-disjoint
+packing.  Its centers lie, after translation, in some
+\[
+  R_{a-\delta,b+\varepsilon}
+\]
+with \(\delta>0\), proving left-squeezability.
+\end{proof}
+
+\begin{proposition}[Finite-order pathwise squeezing]
+\label{prop:finite-order-pathwise-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+\(a>0\).  Suppose its horizontal center span is exactly \(a\).  Suppose there
+are \(C^r\) paths of centers \(P_i(t)\) and unit squares \(Q_i(t)\), defined
+for \(0\leq t<\eta\), such that \(Q_i(t)\) has center \(P_i(t)\) and the
+initial values are the given packing.
+
+Let
+\[
+  W(t)=\max_i x_i(t)-\min_i x_i(t).
+\]
+Assume that, for some positive integer \(q\) and some \(\lambda>0\),
+\[
+  W(t)\leq a-\lambda t^q+o(t^q)
+  \qquad(t\downarrow0).
+\]
+
+For every pair \(i\ne j\), assume that one can choose a \(C^r\) unit vector
+\(n_{ij}(t)\) such that, for each \(t\), the vector \(n_{ij}(t)\) is a side
+axis of \(Q_i(t)\) or \(Q_j(t)\), oriented so that
+\[
+  (P_j(t)-P_i(t))\cdot n_{ij}(t)\geq0
+\]
+for all sufficiently small \(t\geq0\).  Define \(m_{ij}(t)\) as in
+Proposition~\ref{prop:pathwise-first-order-squeezing}.  Assume that, for each
+pair, at least one of the following holds:
+\[
+  m_{ij}(0)>0,
+\]
+or \(m_{ij}(t)=0\) for all sufficiently small \(t\geq0\), or there are a
+positive integer \(q_{ij}\leq r\) and a number \(\mu_{ij}>0\) such that
+\[
+  m_{ij}(t)=\mu_{ij}t^{q_{ij}}+o(t^{q_{ij}})
+  \qquad(t\downarrow0).
+\]
+Then the original packing is left-squeezable.
+\end{proposition}
+
+\begin{proof}
+The displayed estimate for \(W(t)\) gives \(W(t)<a\) for all sufficiently
+small positive \(t\).  The vertical span of the moving centers is continuous
+at \(t=0\), so after a vertical translation it is \(<b+\varepsilon\) for all
+sufficiently small positive \(t\).
+
+It remains only to check pairwise disjointness.  If \(m_{ij}(0)>0\), then
+\(m_{ij}(t)>0\) for small \(t\) by continuity.  If \(m_{ij}(t)\) is identically
+zero near \(0\), it is nonnegative.  In the remaining case,
+\[
+  m_{ij}(t)=\mu_{ij}t^{q_{ij}}+o(t^{q_{ij}})
+\]
+with \(\mu_{ij}>0\), so \(m_{ij}(t)>0\) for all sufficiently small positive
+\(t\).  Since there are only finitely many pairs, one positive \(t\) works for
+all pairs.  At that value of \(t\), every pair is separated by one of the side
+axes of the two moving squares, and the centers lie in a translate of
+\(R_{a-\delta,b+\varepsilon}\) for some \(\delta>0\).
+\end{proof}
+
+\begin{proposition}[Finite-order squeezing is complete at continuity points]
+\label{prop:finite-order-squeezing-completeness}
+Fix \(k\geq1\) and \(a>0\), and put \(b=\mathcal T_k(a)\).  Then
+\(\mathcal T_k\) is continuous at \(a\) if and only if there is a
+threshold-realizing \(k\)-packing in \(R_{a,b}\) with one of the following two
+properties:
+\begin{enumerate}
+\item its horizontal center span is strictly smaller than \(a\);
+\item its horizontal center span is exactly \(a\), and it satisfies the
+finite-order pathwise squeezing criterion of
+Proposition~\ref{prop:finite-order-pathwise-squeezing}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First suppose such a packing exists.  In the first case, after translating the
+centers horizontally it lies in \(R_{a-\delta,b}\) for some \(\delta>0\), and
+there is no left jump at \(a\).  In the second case,
+Proposition~\ref{prop:finite-order-pathwise-squeezing} makes the packing
+left-squeezable.  The pointwise proof used in
+Proposition~\ref{prop:squeezing-criterion} then gives
+\[
+  \limsup_{x\uparrow a}\mathcal T_k(x)\leq b,
+\]
+while lower semicontinuity from
+Proposition~\ref{prop:threshold-right-continuity} gives the reverse
+inequality.  Hence \(\mathcal T_k\) is continuous at \(a\).
+
+Conversely suppose that \(\mathcal T_k\) is continuous at \(a\).  Choose
+widths \(a_n<a\) with \(a_n\uparrow a\), and choose heights \(b_n\to b\) such
+that \(\Nmax(a_n,b_n)\geq k\).  Consider the semialgebraic set of labelled
+packing data
+\[
+  (u,v,P_1,\ldots,P_k,c_1,s_1,\ldots,c_k,s_k)
+\]
+where \(0\leq u\leq a\), \(0\leq v\leq b+1\), each center \(P_i\) lies in
+\(R_{u,v}\), each \((c_i,s_i)\) is a unit orientation vector, and the
+corresponding unit squares are interior-disjoint.  The chosen packings show
+that the part of this set with \(u<a\) has points accumulating over
+\((a,b)\).  Compactness gives an accumulating threshold-realizing packing over
+\((a,b)\), and the semialgebraic curve selection theorem, followed by the
+usual Puiseux reparameterization, gives a real-analytic path of labelled
+packings
+\[
+  (u(t),v(t),P_i(t),Q_i(t))\qquad(0\leq t<\eta)
+\]
+with \(u(0)=a\), \(v(0)=b\), \(u(t)<a\) for \(t>0\), and \(v(t)\to b\).
+
+Let \(W(t)\) be the horizontal span of the moving centers.  If
+\(W(0)<a\), the limiting packing has the first property.  Otherwise
+\(W(0)=a\).  Refining the interval by the finitely many comparisons among the
+analytic functions \(x_i(t)\), and reparameterizing once more if necessary,
+we may assume that \(W(t)\) is analytic at \(0\).  Since
+\[
+  W(t)\leq u(t)<a=W(0)\qquad(t>0),
+\]
+its first nonzero term has negative coefficient.  Thus, for some positive
+integer \(q\) and some \(\lambda>0\),
+\[
+  W(t)\leq a-\lambda t^q+o(t^q).
+\]
+
+It remains to verify the pairwise margin hypotheses.  For each pair of labels,
+at each sufficiently small positive \(t\), at least one of the four
+transported side axes separates the two moving squares.  There are only
+finitely many choices, and their margin sign patterns are semialgebraic along
+the path, so after another finite refinement one fixed transported axis can be
+chosen for each pair.  Orient it so that
+\[
+  (P_j(t)-P_i(t))\cdot n_{ij}(t)\geq0
+\]
+for small \(t\).  The corresponding margin \(m_{ij}(t)\) is analytic after
+the same kind of reparameterization and is nonnegative for all sufficiently
+small positive \(t\).  Hence either \(m_{ij}(0)>0\), or \(m_{ij}\) is
+identically zero near \(0\), or its first nonzero term is
+\[
+  \mu_{ij}t^{q_{ij}}
+\]
+with \(\mu_{ij}>0\).  Taking \(r\) at least as large as all the finitely many
+orders that occur, the limiting packing satisfies
+Proposition~\ref{prop:finite-order-pathwise-squeezing}.
+\end{proof}
+
+\begin{corollary}[Jump walls fail finite-order squeezing]
+\label{cor:jump-wall-finite-order-obstruction}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, no packing
+in any \(R_{a,y}\) with \(b\leq y<c\) satisfies the finite-order pathwise
+squeezing criterion of
+Proposition~\ref{prop:finite-order-pathwise-squeezing}.
+\end{corollary}
+
+\begin{proof}
+Such a packing would be left-squeezable, contradicting the left-limit
+exclusion used in Proposition~\ref{prop:jump-wall-obstruction}.
+\end{proof}
+
+\begin{corollary}[Linear rotating squeezing]
+\label{cor:linear-rotating-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+\(a>0\), and let \(Q_i\) be the corresponding unit squares.  Suppose its
+horizontal center span is exactly \(a\), and define
+\[
+  L=\{i:x_i=\min_j x_j\},
+  \qquad
+  R=\{i:x_i=\max_j x_j\}.
+\]
+Choose a center velocity \(V_i=(\dot x_i,\dot y_i)\) and an angular velocity
+\(\omega_i\) for each square.  Suppose that
+\[
+  \max_{j\in R}\dot x_j<\min_{i\in L}\dot x_i.
+\]
+For each pair \(i\ne j\), choose one of the four side axes of \(Q_i\) or
+\(Q_j\).  Put \(P_\ell(t)=P_\ell+tV_\ell\).  Let \(Q_\ell(t)\) be the square
+obtained from \(Q_\ell\) by moving its center to \(P_\ell(t)\) and rotating it
+through angle \(t\omega_\ell\), and let \(n_{ij}(t)\) be the chosen side axis
+transported with its square and
+oriented so that
+\[
+  (P_j(t)-P_i(t))\cdot n_{ij}(t)\geq0
+\]
+for all sufficiently small \(t\geq0\).  Define \(m_{ij}(t)\) from these moving
+squares and this moving axis as in
+Proposition~\ref{prop:pathwise-first-order-squeezing}.  If, for every pair,
+either \(m_{ij}(0)>0\), or
+\[
+  m_{ij}(0)=0
+  \qquad\text{and}\qquad
+  m'_{ij}(0+)>0,
+\]
+then the packing is left-squeezable.
+\end{corollary}
+
+\begin{proof}
+The moving centers and squares give \(C^1\) paths.  The exposed-velocity
+inequality implies that the horizontal center span is \(<a\) to first order.
+Indeed, for all sufficiently small \(t\), the rightmost moving centers come
+from \(R\) and the leftmost moving centers come from \(L\), so the derivative
+of the horizontal span at \(0\) is
+\[
+  \max_{j\in R}\dot x_j-\min_{i\in L}\dot x_i<0 .
+\]
+All remaining hypotheses are exactly those of
+Proposition~\ref{prop:pathwise-first-order-squeezing}.
+\end{proof}
+
+\begin{lemma}[Transported-axis derivative]
+\label{lem:transported-axis-derivative}
+Use the notation of Corollary~\ref{cor:linear-rotating-squeezing}.  Let
+\[
+  J(x,y)=(-y,x).
+\]
+Suppose the chosen axis for the pair \(i,j\) is transported with \(Q_r\), and
+write \(n=n_{ij}(0)\).  Thus
+\[
+  n'(0)=\omega_rJn .
+\]
+For real numbers \(z,\zeta\), put
+\[
+  \rho(z,\zeta)=
+  \begin{cases}
+    \operatorname{sign}(z)\zeta, & z\ne0,\\
+    |\zeta|, & z=0.
+  \end{cases}
+\]
+If \(u_\ell,v_\ell\) are the initial side axes of \(Q_\ell\), define
+\[
+  D_\ell
+  =
+  \frac12\rho\!\left(
+    u_\ell\cdot n,\,
+    \omega_\ell Ju_\ell\cdot n+\omega_r u_\ell\cdot Jn
+  \right)
+  +
+  \frac12\rho\!\left(
+    v_\ell\cdot n,\,
+    \omega_\ell Jv_\ell\cdot n+\omega_r v_\ell\cdot Jn
+  \right).
+\]
+Then the right derivative of the transported-axis margin is
+\[
+  m'_{ij}(0+)
+  =
+  (V_j-V_i)\cdot n
+  +\omega_r(P_j-P_i)\cdot Jn
+  -D_i-D_j .
+\]
+\end{lemma}
+
+\begin{proof}
+For the projection term,
+\[
+  \frac{d}{dt}\bigg|_{0+}
+  (P_j(t)-P_i(t))\cdot n(t)
+  =
+  (V_j-V_i)\cdot n+\omega_r(P_j-P_i)\cdot Jn .
+\]
+
+For the support radius of \(Q_\ell(t)\), write its moving side axes as
+\[
+  u_\ell(t),\qquad v_\ell(t).
+\]
+Then
+\[
+  u'_\ell(0)=\omega_\ell Ju_\ell,\qquad
+  v'_\ell(0)=\omega_\ell Jv_\ell,
+\]
+and
+\[
+  h_\ell(t,n(t))
+  =
+  \frac12\left(
+    |u_\ell(t)\cdot n(t)|+
+    |v_\ell(t)\cdot n(t)|
+  \right).
+\]
+The right derivative of \(|z+t\zeta+o(t)|\) at \(0\) is
+\(\rho(z,\zeta)\).  Applying this to the two displayed dot products gives the
+quantity \(D_\ell\).  Subtracting the two support-radius derivatives from the
+projection derivative gives the stated formula.
+\end{proof}
+
+\begin{proposition}[The rotating squeeze test is finite linear programming]
+\label{prop:rotating-squeeze-linear-program}
+Fix a packing whose horizontal center span is \(a\).  For each contacting pair,
+choose one transported side axis as in
+Corollary~\ref{cor:linear-rotating-squeezing}.  Then the existence of a linear
+rotating squeeze for this fixed choice of axes is equivalent to feasibility of
+a finite system of linear strict inequalities in the center velocities, angular
+velocities, and finitely many auxiliary variables.
+
+Consequently, for a fixed packing, failure of the linear rotating squeezing
+test can be certified by checking finitely many linear programs, one for each
+choice of transported side axis on each contacting pair.
+\end{proposition}
+
+\begin{proof}
+The strict exposed-span condition is already linear:
+\[
+  \dot x_j<\dot x_i\qquad(i\in L,\ j\in R).
+\]
+For each chosen contacting pair, Lemma~\ref{lem:transported-axis-derivative}
+expresses \(m'_{ij}(0+)\) as a linear expression except for terms of the form
+\(|\zeta|\), where \(\zeta\) is linear in the angular velocities.  Replace each
+such term by an auxiliary variable \(t\) and impose the two linear inequalities
+\[
+  t\geq \zeta,\qquad t\geq-\zeta .
+\]
+The requirement \(m'_{ij}(0+)>0\) is then a strict linear inequality in the
+original variables and these auxiliaries.
+
+Conversely, any feasible values of the auxiliary variables can be decreased,
+if necessary, to \(t=|\zeta|\) without violating the displayed inequalities or
+decreasing any margin derivative.  Thus the auxiliary linear system is
+feasible exactly when the derivative inequalities in
+Corollary~\ref{cor:linear-rotating-squeezing} are feasible for the chosen
+transported axes.  There are only four possible transported side axes for each
+pair of squares, so only finitely many axis choices have to be tested.
+\end{proof}
+
+\begin{proposition}[Farkas certificates for rotating obstructions]
+\label{prop:rotating-squeeze-farkas-certificate}
+Fix a packing whose horizontal center span is \(a\), and choose one
+zero-margin transported side axis for each contacting pair.  Form the linear
+system from Proposition~\ref{prop:rotating-squeeze-linear-program}, but
+normalize the strict inequalities as
+\[
+  \dot x_i-\dot x_j\geq1 \qquad(i\in L,\ j\in R)
+\]
+and
+\[
+  m'_{ij}(0+)\geq1
+\]
+for the chosen contacting pairs.  Write the resulting finite system as
+\[
+  Gz\geq h,
+\]
+where \(z\) consists of the center velocities, angular velocities, and
+auxiliary absolute-value variables.  The entries of \(h\) are \(1\) for the
+displayed exposed-span and contact-opening inequalities, and \(0\) for the
+auxiliary inequalities \(t\geq\zeta\) and \(t\geq-\zeta\).
+
+Then this fixed choice of transported axes fails the linear rotating squeezing
+test if and only if there is a vector \(\lambda\geq0\) such that
+\[
+  \lambda^T G=0,
+  \qquad
+  \lambda^T h>0.
+\]
+Thus a failed fixed-axis rotating squeeze has a finite nonnegative dual
+certificate: a positive combination of the required exposed contractions and
+contact openings is balanced exactly by the auxiliary absolute-value
+constraints.
+\end{proposition}
+
+\begin{proof}
+The unnormalized rotating squeeze inequalities are homogeneous in the velocity
+and auxiliary variables.  If all required exposed contractions and contact
+openings are strict, then scaling all variables by a sufficiently large
+positive constant makes every strict inequality at least \(1\).  Conversely,
+the normalized system plainly implies the original strict inequalities.
+Therefore failure of the fixed-axis rotating squeeze test is exactly
+infeasibility of \(Gz\geq h\).
+
+The displayed alternative is the standard Farkas lemma for a finite system of
+linear inequalities.  If such a \(\lambda\) exists, then any putative solution
+would give
+\[
+  0=(\lambda^T G)z=\lambda^T(Gz)\geq \lambda^T h>0,
+\]
+a contradiction.  Conversely, Farkas' lemma supplies such a nonnegative
+multiplier whenever \(Gz\geq h\) is infeasible.
+\end{proof}
+
+\begin{corollary}[Jump walls carry rotating stress certificates]
+\label{cor:jump-wall-rotating-stress}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  For every choice of one
+zero-margin transported side axis on each contacting pair, the normalized
+linear rotating squeeze system has a Farkas certificate of the kind described
+in Proposition~\ref{prop:rotating-squeeze-farkas-certificate}.
+\end{corollary}
+
+\begin{proof}
+If some fixed choice of transported axes had no such certificate, then
+Proposition~\ref{prop:rotating-squeeze-farkas-certificate} would make the
+normalized linear system feasible.  By
+Proposition~\ref{prop:rotating-squeeze-linear-program} and
+Corollary~\ref{cor:linear-rotating-squeezing}, the packing would be
+left-squeezable.  This contradicts the same left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
+\end{proof}
+
+\begin{remark}[Diagnostic implementation]
+The repository includes a companion diagnostic script,
+\texttt{scripts/threshold\_squeeze\_lp.py}, which applies this finite LP check
+to saved witness files.  With \texttt{--show-potential-cycle}, it also reports
+the horizontal-lock potential-cycle diagnostic from
+Proposition~\ref{prop:horizontal-lock-potential-squeezing}; with
+\texttt{--show-potential-cycle-details}, it prints one concrete fixed
+transported-axis choice and positive directed cycle when the diagnostic finds
+such an obstruction.  With \texttt{--show-vertical-stretch}, it reports the
+fixed-orientation vertical-stretch test from
+Corollary~\ref{cor:positive-vertical-contact-squeezing}; with
+\texttt{--show-affine}, it reports the two-parameter fixed-orientation affine
+test from Proposition~\ref{prop:fixed-orientation-affine-squeezing}.  Its
+output is computational evidence about particular packings, not a substitute
+for the local squeezing hypothesis in
+Proposition~\ref{prop:squeezing-criterion}.  When a fixed-axis obstruction is
+found, the script can also print numerical Farkas multipliers for the
+corresponding stress certificate.
+\end{remark}
+
+\begin{remark}[First-order stress is not a jump]
+\label{rem:first-order-stress-not-jump}
+A failed rotating LP is only a first-order obstruction.  It should not be read
+as evidence for a discontinuity unless the corresponding packing also resists
+higher-order motions.  Ordinary horizontal rows and rectangular integer grids
+already fail the first-order rotating test: to decrease their width one has to
+tilt the pattern, and the width decrease is quadratic in the tilt angle.  The
+tilted-grid construction in Proposition~\ref{prop:tilted-finite-grid-patterns}
+is exactly the higher-order motion that removes these false obstructions.
+\end{remark}
+
+\begin{proposition}[Infinitesimal fixed-orientation squeezing]
+\label{prop:infinitesimal-fixed-orientation-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+\(a>0\).  Keep the square orientations fixed.  For a square \(Q_i\) with side
+axes \(u_i,v_i\), write
+\[
+  h_i(n)=\frac12\bigl(|u_i\cdot n|+|v_i\cdot n|\bigr)
+\]
+for its support radius in the unit direction \(n\).
+
+Let
+\[
+  x_-=\min_i x_i,\qquad x_+=\max_i x_i,
+\]
+and put
+\[
+  L=\{i:x_i=x_-\},\qquad R=\{i:x_i=x_+\}.
+\]
+If \(x_+-x_-<a\), then the packing is left-squeezable.  Otherwise suppose
+that \(x_+-x_-=a\), and that there are velocity vectors
+\[
+  V_i=(\dot x_i,\dot y_i)
+\]
+such that
+\[
+  \max_{j\in R}\dot x_j<\min_{i\in L}\dot x_i.
+\]
+Assume also that, for every pair \(i\ne j\), one can choose a side axis \(n\)
+of \(Q_i\) or \(Q_j\), oriented so that
+\[
+  (P_j-P_i)\cdot n\geq0,
+\]
+with the following property.  Either the pair has positive margin on this
+axis,
+\[
+  (P_j-P_i)\cdot n>h_i(n)+h_j(n),
+\]
+or it is exactly tight on this axis and
+\[
+  (V_j-V_i)\cdot n\geq0 .
+\]
+Then the packing is left-squeezable.
+\end{proposition}
+
+\begin{proof}
+If the horizontal span of the centers is already \(<a\), the conclusion follows
+as in Proposition~\ref{prop:rotation-squeezing}.  Thus assume \(x_+-x_-=a\).
+
+For small \(t>0\), move the centers linearly to
+\[
+  P_i(t)=P_i+tV_i,
+\]
+and keep all square orientations fixed.  The transformed horizontal span is
+less than \(a\) for all sufficiently small \(t>0\): the rightmost transformed
+centers come from \(R\), the leftmost transformed centers come from \(L\), and
+the displayed strict inequality is exactly the right derivative of the span at
+\(t=0\).  The vertical span changes continuously, so it is \(<b+\varepsilon\)
+for all sufficiently small \(t\).
+
+It remains to preserve disjointness.  Fix a pair \(i,j\), and use the axis
+\(n\) chosen in the hypothesis.  The support radii in direction \(n\) are
+unchanged.  The margin on this axis becomes
+\[
+  (P_j-P_i)\cdot n-h_i(n)-h_j(n)
+  +t(V_j-V_i)\cdot n .
+\]
+If the original margin was positive, it remains positive for all sufficiently
+small \(t\).  If the original margin was zero, the displayed first-order
+condition makes the margin nonnegative for every \(t\geq0\).  Since there are
+only finitely many pairs, one small \(t\) works for every pair.
+
+Each pair of moved squares is therefore separated by one of its side-axis
+separating lines, so the moved family is again an interior-disjoint packing.
+This gives a packing in \(R_{a-\delta,b+\varepsilon}\) for some
+\(\delta>0\).
+\end{proof}
+
+\begin{corollary}[Nonhorizontal contact forests squeeze]
+\label{cor:nonhorizontal-contact-forest-squeezing}
+Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
+\(a>0\).  Suppose its contact graph is a forest.  Suppose also that, for every
+contacting pair \(i,j\), there is a tight separating side axis \(n_{ij}\) of
+one of the two squares, oriented so that
+\[
+  (P_j-P_i)\cdot n_{ij}\geq0,
+\]
+whose vertical component is nonzero:
+\[
+  (n_{ij})_y\ne0.
+\]
+Then the packing is left-squeezable.
+\end{corollary}
+
+\begin{proof}
+If the horizontal center span is already \(<a\), there is nothing to prove, so
+assume it is exactly \(a\).  We shall apply
+Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing} with
+velocities of the form
+\[
+  V_i=(-x_i,z_i).
+\]
+The exposed-span condition is automatic for these horizontal velocities:
+if \(x_-<x_+\), then
+\[
+  \max_{j:x_j=x_+}(-x_j)=-x_+
+  <
+  -x_-=\min_{i:x_i=x_-}(-x_i).
+\]
+
+It remains to choose the vertical velocities \(z_i\).  Root each connected
+component of the contact forest.  Suppose \(i\) has already been assigned and
+\(j\) is an unassigned neighbor in the rooted forest.  For the chosen tight
+axis \(n=n_{ij}\), write \(P_j-P_i=(\Delta x,\Delta y)\).  Since \(n_y\ne0\),
+we can choose \(z_j\) so that
+\[
+  (V_j-V_i)\cdot n
+  =
+  -\Delta x\,n_x+(z_j-z_i)n_y
+  >0.
+\]
+Proceeding away from the roots assigns all \(z_i\), with no compatibility
+condition to check because the contact graph is a forest.
+
+For every contacting pair, use its chosen tight axis.  The displayed strict
+inequality gives the nonnegative first-order margin condition required by
+Proposition~\ref{prop:infinitesimal-fixed-orientation-squeezing}.  For every
+noncontacting pair, choose any separating side axis with positive margin,
+which exists because the two compact square boundaries do not meet.  The
+proposition now gives left-squeezability.
+\end{proof}
+
