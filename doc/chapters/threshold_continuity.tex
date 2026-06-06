@@ -1853,6 +1853,86 @@ geometric problem is to show that neither finite stress can occur for a
 positive-width inactive minimizer, except in cases already removed by the
 squeezing criteria.
 
+\begin{proposition}[Normalized span stresses balance contact forces]
+\label{prop:normalized-span-stress-force-balance}
+Assume the situation of
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.  Suppose, moreover,
+that each active separation constraint in the chosen chart is a side-axis
+margin
+\[
+  g_e=(P_{j(e)}-P_{i(e)})\cdot n_e
+  -h_{i(e)}(n_e)-h_{j(e)}(n_e),
+\]
+where the unit side axis \(n_e\) is oriented from \(i(e)\) to \(j(e)\).  Let
+\(\mu_e\) be the normalized KKT multiplier on this margin, and let
+\(\alpha_i,\beta_i\) be the normalized left- and right-support multipliers.
+Then, for every square \(r\),
+\[
+  (\beta_r-\alpha_r)e_x
+  +\sum_{e:i(e)=r}\mu_e n_e
+  -\sum_{e:j(e)=r}\mu_e n_e
+  =0,
+\]
+where \(\alpha_r=0\) unless \(r\) is left-exposed and \(\beta_r=0\) unless
+\(r\) is right-exposed.  Also
+\[
+  \sum_{i\in L}\alpha_i=\sum_{j\in R}\beta_j=1 .
+\]
+Equivalently, the active contact forces form a self-stress balancing one unit
+of horizontal load applied to the exposed sides.
+\end{proposition}
+
+\begin{proof}
+Use the normalized stationarity equation from
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress}, with
+\(\lambda_0=1\).  The support inequalities contribute
+\[
+  -\alpha_r e_x+\beta_r e_x
+\]
+to the coefficient of the center differential \(dP_r\).  For an active margin
+\(e\), the center part of \(dg_e\) is
+\[
+  -n_e\cdot dP_{i(e)}+n_e\cdot dP_{j(e)} .
+\]
+Since the stationarity equation contains \(-\mu_e\,dg_e\), this margin
+contributes \(+\mu_e n_e\) to the coefficient of \(dP_{i(e)}\) and
+\(-\mu_e n_e\) to the coefficient of \(dP_{j(e)}\).  The remaining chart
+constraints, such as support-sign constraints, have no center component.
+Collecting the coefficient of each independent center differential \(dP_r\)
+gives the displayed force-balance equation.  The normalization of the exposed
+support multipliers is exactly
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.
+\end{proof}
+
+\begin{corollary}[Span-stress cut balance]
+\label{cor:normalized-span-stress-cut-balance}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, for every set
+of square labels \(U\),
+\[
+  \sum_{r\in U\cap L}\alpha_r-\sum_{r\in U\cap R}\beta_r
+  =
+  \sum_{\substack{e:i(e)\in U\\ j(e)\notin U}}\mu_e(n_e)_x
+  -
+  \sum_{\substack{e:i(e)\notin U\\ j(e)\in U}}\mu_e(n_e)_x .
+\]
+\end{corollary}
+
+\begin{proof}
+Sum the \(x\)-components of the force-balance equation from
+Proposition~\ref{prop:normalized-span-stress-force-balance} over
+\(r\in U\).  Every internal contact with both endpoints in \(U\) appears once
+with \(+\mu_e(n_e)_x\) and once with \(-\mu_e(n_e)_x\), so the internal
+contributions cancel.  The remaining terms are exactly the boundary terms
+displayed above.
+\end{proof}
+
+The cut balance is often the most useful form of a normalized span stress.  It
+shows that any set carrying net left exposure must transmit that horizontal
+load through active separating axes crossing the cut.  A future no-stress
+argument can therefore look for geometric reasons why the necessary horizontal
+flux cannot pass through the available tilted or locked contacts.
+
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
 Let a \(k\)-packing have horizontal center span \(A>0\) and vertical center
@@ -6533,7 +6613,11 @@ Proposition~\ref{prop:irregular-active-chart-singular-stress} turns it into a
 singular stress certificate.  The desired next theorem would say that every
 such singular stress already gives a squeeze, and that no normalized span
 stress can occur unless the packing falls into one of the already excluded
-axis-parallel or locally squeezable regimes.  This is the cleanest possible
+axis-parallel or locally squeezable regimes.
+Proposition~\ref{prop:normalized-span-stress-force-balance} and
+Corollary~\ref{cor:normalized-span-stress-cut-balance} give the geometric form
+of that target: a normalized contact-force equilibrium transmitting one unit
+of horizontal load across every separating cut.  This is the cleanest possible
 endpoint for the current approach: contact data would appear only as the
 support of a stress, not as cases to be enumerated.
 
