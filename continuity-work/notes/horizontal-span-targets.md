@@ -30,7 +30,8 @@ Primary labels:
 - `cor:all-horizontal-flow-path-contact-count`
 - `cor:all-horizontal-flow-forbidden-width-bands`
 - `cor:inactive-horizontal-flow-paths-need-interaction`
-- `cor:monotone-flow-nonconsecutive-contacts-tilted`
+- `cor:monotone-flow-nonconsecutive-contacts-impossible`
+- `cor:inactive-horizontal-flow-paths-need-external-interaction`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -59,36 +60,12 @@ horizontal branch is already gone.
 
 By `cor:inactive-horizontal-flow-paths-need-interaction`, every monotone path
 in the flow decomposition must pay for survival by at least one visible
-interaction.  There are three cases.
-
-### Nonconsecutive Path Contact
-
-Two nonconsecutive squares on the same monotone flow path have intersecting
-closures.  Because the path itself is strictly increasing in horizontal
-coordinate and every path edge is a horizontal projection-touching contact,
-this creates a chord across a monotone horizontal chain.
-The first useful filter is now proved:
-`cor:monotone-flow-nonconsecutive-contacts-tilted` says that such a chord
-cannot be horizontal.  Any nonconsecutive path contact is therefore a tilted
-contact feed into the rest of the obstruction.
-
-Target theorem shape:
-
-> A monotone projection-touching chain with a nonconsecutive contact either
-> has a smaller isolated subchain that satisfies a signed coefficient squeeze,
-> or contains a local cycle that feeds a tilted selected-axis obstruction.
-
-Useful local data to extract:
-
-- the horizontal span between the two chord endpoints;
-- which tilted side-axis chart realizes the chord contact;
-- whether the chord plus the path segment creates a mixed horizontal/tilted
-  cycle;
-- whether the chord crosses a support-radius extremal vertex on the path.
-
-This should not be attacked by enumerating all possible path chords.  The
-proved filter above removes the horizontal-chord subcase, so the remaining
-question is how the tilted chord couples to the all-horizontal flow balance.
+interaction.  The apparent nonconsecutive path-contact case is impossible:
+`cor:monotone-flow-nonconsecutive-contacts-impossible` says two path edges
+already force horizontal separation at least `2`, while intersecting closed
+unit squares have center distance at most `sqrt(2)`.  Consequently
+`cor:inactive-horizontal-flow-paths-need-external-interaction` leaves only two
+external interaction cases.
 
 ### Path Attachment
 
@@ -181,17 +158,12 @@ coefficient-extreme zigzag problem already being narrowed.
    attachment or an off-path spanning component in the sense above, with a
    concrete active margin that can be added to the stress support.
 
-2. **Horizontal Chord Lemma.**  A nonconsecutive horizontal selected-axis chord
-   in a monotone projection-touching path creates either a smaller monotone
-   source-to-sink subpath or a coefficient-extreme backtracking loop after
-   deleting the chord interval.
-
-3. **Tilted Attachment Feed Lemma.**  A nonhorizontal selected-axis attachment
+2. **Tilted Attachment Feed Lemma.**  A nonhorizontal selected-axis attachment
    to an all-horizontal flow path either gives angular freedom for the path
    squeeze or creates a tilted stressed cycle when combined with the KKT
    balance at the attachment vertex.
 
-4. **Minimal Off-Path Spanning Lemma.**  In a minimal all-horizontal
+3. **Minimal Off-Path Spanning Lemma.**  In a minimal all-horizontal
    obstruction, an off-path spanning component blocking a decomposed path must
    itself carry unit horizontal load.  Otherwise the chosen path squeeze and a
    small translation of the off-path component should reduce the total span.

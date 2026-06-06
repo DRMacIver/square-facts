@@ -575,12 +575,14 @@ weight `1`.  Each such path with `m` contacts also satisfies the width window
 decomposition must visibly interact with the rest of the packing in an
 inactive minimizer: a nonconsecutive path contact, an attachment touching the
 path, or an off-path component spanning both exposed sides.
-The first interaction case is already tilted:
-`cor:monotone-flow-nonconsecutive-contacts-tilted` says a nonconsecutive
-contact on a monotone all-horizontal flow path cannot have a horizontal tight
-side axis, because two path edges force horizontal separation at least \(2\),
-whereas any horizontal square contact has horizontal separation at most
-\(1/2+1/\sqrt2\).
+The first interaction case is impossible:
+`cor:monotone-flow-nonconsecutive-contacts-impossible` says nonconsecutive
+path squares are closed-disjoint, because two path edges force horizontal
+separation at least \(2\), while intersecting closed unit squares have centers
+at distance at most \(\sqrt2\).  Hence
+`cor:inactive-horizontal-flow-paths-need-external-interaction` says every
+monotone flow path must interact externally, either through a path attachment
+or through an off-path component spanning the exposed sides.
 Writing `c = 1/2 + 1/sqrt(2)`, the integer contact-count condition is empty
 in the explicit span intervals
 `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by
@@ -598,7 +600,8 @@ Primary labels:
 - `cor:all-horizontal-flow-path-contact-count`
 - `cor:all-horizontal-flow-forbidden-width-bands`
 - `cor:inactive-horizontal-flow-paths-need-interaction`
-- `cor:monotone-flow-nonconsecutive-contacts-tilted`
+- `cor:monotone-flow-nonconsecutive-contacts-impossible`
+- `cor:inactive-horizontal-flow-paths-need-external-interaction`
 - `cor:tree-stress-edges-carry-cut-flux`
 - `cor:load-free-degree-two-tree-vertices-transmit-one-flux`
 - `cor:horizontal-tree-stresses-load-branch-skeleton`
@@ -630,9 +633,8 @@ Primary labels:
 
 Remaining proof gaps:
 
-- handle the visible interactions forced on monotone horizontal source-to-sink
-  paths: nonconsecutive path contacts, path attachments, and off-path spanning
-  components;
+- handle the external interactions forced on monotone horizontal source-to-sink
+  paths: path attachments and off-path spanning components;
 - compare the explicit forbidden all-horizontal span bands with the exact
   small-width strip regimes and any possible first-jump widths;
 - handle branching tree skeletons with multiple exposed loads;
@@ -644,8 +646,8 @@ Remaining proof gaps:
 
 The focused working note `horizontal-span-targets.md` now separates these
 remaining horizontal cases into monotone path interactions, tree residuals,
-and four concrete next-lemma shapes: first blocker, horizontal chord, tilted
-attachment feed, and minimal off-path spanning.
+and three concrete next-lemma shapes: first blocker, tilted attachment feed,
+and minimal off-path spanning.
 
 ## Contact-Level Local Obstructions
 

@@ -207,9 +207,12 @@ Horizontal-span branch:
   inactive minimizer every such monotone path must have visible contact
   interaction: a nonconsecutive path contact, an attachment touching the path,
   or an off-path component spanning the exposed sides.
-- `cor:monotone-flow-nonconsecutive-contacts-tilted` removes the horizontal
-  subcase of the first interaction: any nonconsecutive contact on a monotone
-  all-horizontal flow path must use a nonhorizontal selected side axis.
+- `cor:monotone-flow-nonconsecutive-contacts-impossible` removes the first
+  interaction: nonconsecutive squares on a monotone all-horizontal flow path
+  are automatically closed-disjoint;
+- `cor:inactive-horizontal-flow-paths-need-external-interaction` therefore
+  says every such path must have a path attachment or an off-path component
+  spanning the exposed sides.
 
 ## Next Targets
 
@@ -241,8 +244,8 @@ Horizontal-span branch:
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.
-   The remaining interactions are now explicit: nonconsecutive path contacts,
-   path attachments, and off-path spanning components.
+   The remaining external interactions are now explicit: path attachments and
+   off-path spanning components.
 3. Compare the explicit forbidden span bands against the exact strip and
    lattice ranges already known in the continuity notes.
 4. Revisit single-source tree spans with the stronger permission to discard

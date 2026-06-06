@@ -332,15 +332,12 @@ contradicting
 Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
 \end{proof}
 
-\begin{corollary}[Nonconsecutive monotone path contacts are tilted]
-\label{cor:monotone-flow-nonconsecutive-contacts-tilted}
+\begin{corollary}[Nonconsecutive monotone path contacts cannot occur]
+\label{cor:monotone-flow-nonconsecutive-contacts-impossible}
 In the situation of
 Corollary~\ref{cor:inactive-horizontal-flow-paths-need-interaction}, suppose
-that two nonconsecutive path squares \(Q_{r_i}\) and \(Q_{r_j}\), with
-\(j\geq i+2\), have intersecting closures.  Then no tight separating side
-axis for this pair is horizontal.  Equivalently, any side-axis contact
-witness for this nonconsecutive contact uses a selected axis with nonzero
-vertical component.
+that \(Q_{r_i}\) and \(Q_{r_j}\) are two nonconsecutive path squares, so that
+\(j\geq i+2\).  Then their closed squares are disjoint.
 \end{corollary}
 
 \begin{proof}
@@ -359,18 +356,32 @@ Since \(j\geq i+2\),
   \geq 2.
 \]
 
-If the nonconsecutive contact had a tight horizontal separating side axis,
-then the same projection-equality lemma applied to that contact would give
-\[
-  |x_{r_j}-x_{r_i}|
-  =
-  h_{r_i}^x+h_{r_j}^x
-  \leq
-  \frac12+\frac1{\sqrt2}
-  <2,
-\]
-contradicting the previous inequality.  Hence every tight side-axis witness
-for this contact is nonhorizontal.
+Each closed unit square is contained in the closed disk of radius
+\(\sqrt2/2\) about its center.  If the two closed squares intersected, their
+centers would therefore be at distance at most \(\sqrt2\).  But their
+horizontal separation alone is at least \(2>\sqrt2\), a contradiction.
+Hence their closed squares are disjoint.
+\end{proof}
+
+\begin{corollary}[Monotone flow paths need external interaction]
+\label{cor:inactive-horizontal-flow-paths-need-external-interaction}
+In the situation of
+Corollary~\ref{cor:inactive-horizontal-flow-paths-need-interaction}, at least
+one of the following alternatives holds.
+\begin{enumerate}
+\item A closed square on the monotone path meets a closed square not on the
+path.
+\item A connected component of the contact graph induced by the off-path
+squares meets both the left-exposed and right-exposed sets of the whole
+packing.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:inactive-horizontal-flow-paths-need-interaction}, either
+there is a nonconsecutive path contact, or one of the two alternatives listed
+here holds.  The first possibility is ruled out by
+Corollary~\ref{cor:monotone-flow-nonconsecutive-contacts-impossible}.
 \end{proof}
 
 \begin{corollary}[Acyclic stress paths are signed projection-touching chains]
