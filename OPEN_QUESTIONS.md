@@ -100,12 +100,12 @@ throughout the branch.  In particular, without a horizontal-lock span, the
 nonlocked contacts must contain a cycle crossing the `L`/`R`/`0` exposure
 labels of the horizontal-lock components; in the forest case this reduces to a
 left-to-right horizontal-lock path, with every locked edge incident to an
-axis-parallel square.  Isolated monotone projection-touching chains with any
-non-axis-parallel square are now false obstructions: their tilted square can be
-rotated to reduce its horizontal support radius while preserving the chain.
-Thus a remaining horizontal-lock path obstruction must either be all-axis at
-the projection-chain level, or use branches/cycles/attachments to block this
-support-radius motion.  A jump point must also beat the
+axis-parallel square.  Isolated monotone projection-touching chains are now
+false obstructions: a tilted square can be rotated to reduce its horizontal
+support radius while preserving the chain, while an all-axis chain can be
+squeezed by a small rigid rotation.  Thus a remaining horizontal-lock path
+obstruction must use branches/cycles/attachments to block these isolated-chain
+motions.  A jump point must also beat the
 integer-grid capacity of the floored rectangle:
 `k > (floor(a) + 1)(floor(T_k(a)) + 1)`, and the global center bound must
 exceed that floored-grid capacity by at least one.  Equivalently, writing

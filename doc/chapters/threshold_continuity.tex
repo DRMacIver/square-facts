@@ -2051,7 +2051,7 @@ an endpoint and coefficient \(2\) otherwise.  Hence the chain is
 left-squeezable.
 \end{proof}
 
-\begin{proposition}[Projection-touching chains with a tilted square squeeze]
+\begin{proposition}[Projection-touching chains squeeze]
 \label{prop:projection-touching-chain-squeezes}
 Let \(m\geq1\), and let \(Q_0,\ldots,Q_m\) be a chain of unit squares with
 centers \(P_i=(x_i,y_i)\).  Let \(h_i\) be the horizontal support radius of
@@ -2064,11 +2064,12 @@ and that consecutive horizontal projections just touch:
 \[
   x_{i+1}-x_i=h_i+h_{i+1}\qquad(0\leq i<m).
 \]
-If \(h_q>1/2\) for at least one index \(q\), then this chain packing is
-left-squeezable in its center bounding rectangle.
+Then this chain packing is left-squeezable in its center bounding rectangle.
 \end{proposition}
 
 \begin{proof}
+First suppose \(h_q>1/2\) for some index \(q\).  This means that \(Q_q\) is
+not axis-parallel.
 Choose an angle parameter \(\theta_q\in(0,\pi/2)\) for the square \(Q_q\), so
 that
 \[
@@ -2114,6 +2115,25 @@ which is strictly smaller for small positive \(t\), because \(h_q(t)<h_q\) and
 the coefficient of \(h_q(t)\) in this expression is either \(1\) or \(2\).
 This gives packings in rectangles of the same height and strictly smaller
 width, so the chain is left-squeezable in its center bounding rectangle.
+
+It remains to handle the case \(h_i=1/2\) for every \(i\).  Then all squares
+are axis-parallel, and the touching-projection recurrence gives
+\[
+  x_i=x_0+i\qquad(0\leq i\leq m).
+\]
+Rotate the entire chain rigidly through a small angle \(\theta\).  Disjointness
+is preserved exactly.  For all sufficiently small \(\theta\), the leftmost
+rotated center is still the image of \(P_0\), and the rightmost rotated center
+is still the image of \(P_m\), because the endpoint horizontal gaps are
+positive at \(\theta=0\).  The rotated horizontal span is therefore
+\[
+  m\cos\theta-(y_m-y_0)\sin\theta .
+\]
+Choose the sign of \(\theta\) so that \((y_m-y_0)\sin\theta\geq0\).  If
+\(y_m\ne y_0\), this decreases the span to first order; if \(y_m=y_0\), the
+span is \(m\cos\theta<m\).  The vertical center span changes continuously, so
+it can be kept below any prescribed enlargement of the original height.
+Thus the all-axis case is left-squeezable as well.
 \end{proof}
 
 The proposition is deliberately an isolated-chain statement.  Branches or
@@ -3391,8 +3411,8 @@ Proposition~\ref{prop:mixed-horizontal-lock-triple-squeezes} and
 Propositions~\ref{prop:alternating-horizontal-lock-chain-squeezes}
 and~\ref{prop:projection-touching-chain-squeezes}: the smallest mixed locked
 path, every isolated alternating horizontal-lock chain with a tilted square,
-and more generally every isolated monotone projection-touching chain with a
-non-axis-parallel square are already finite-order false obstructions.
+and more generally every isolated monotone projection-touching chain are
+already finite-order false obstructions.
 
 The saved witness candidates in \texttt{witnesses/candidates} also give no
 current obstruction to the local criteria: running
