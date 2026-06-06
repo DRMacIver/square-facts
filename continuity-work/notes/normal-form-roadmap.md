@@ -713,6 +713,21 @@ This contact-level trichotomy is useful diagnostically, but it is not yet the
 main proof route.  It is more likely to supply local replacements for the
 remaining horizontal-span cases.
 
+## First-Jump Collars
+
+If \(k\) is the first threshold with a discontinuity, then all lower threshold
+functions are continuous.  The shelf argument now gives a sharper local
+capacity statement:
+`cor:first-jump-exact-lower-count-collars` says that, at a first \(k\)-jump,
+every height in the open jump shelf has a left neighbourhood in which the
+capacity is exactly `k-1`.
+
+This converts the first-jump branch into a saturated-lower-count problem.  A
+possible next target is to compare a \(k\)-packing on the shelf wall with the
+nearby exact \((k-1)\)-packing collars: if the missing square can be inserted
+or traded along a continuous lower-threshold family, the first jump is ruled
+out.
+
 ## Current Best Attack Order
 
 1. **Import rigidity language.**

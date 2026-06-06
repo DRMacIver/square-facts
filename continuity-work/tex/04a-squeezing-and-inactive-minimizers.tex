@@ -729,3 +729,45 @@ identifies positive flat intervals with positive-width inactive width
 minimizers, giving the equivalence with the third assertion.
 \end{proof}
 
+\begin{corollary}[First jumps have exact lower-count collars]
+\label{cor:first-jump-exact-lower-count-collars}
+Let \(k\geq2\), and suppose that \(\mathcal T_j\) is continuous for every
+\(j<k\).  If \(\mathcal T_k\) has a left jump at \(a>0\), put
+\[
+  b=\mathcal T_k(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Then, for every
+\[
+  y\in(\mathcal T_{k-1}(a),c),
+\]
+there is an \(\eta>0\) such that
+\[
+  \Nmax(x,y)=k-1
+  \qquad(a-\eta<x<a).
+\]
+In particular this conclusion holds for every \(y\in(b,c)\).
+\end{corollary}
+
+\begin{proof}
+Fix \(y\in(\mathcal T_{k-1}(a),c)\).  Since \(\mathcal T_{k-1}\) is
+continuous at \(a\), after decreasing \(\eta>0\) if necessary we have
+\[
+  \mathcal T_{k-1}(x)<y
+  \qquad(a-\eta<x<a).
+\]
+Thus \(\Nmax(x,y)\geq k-1\) on this left neighbourhood.  On the other hand
+\(y<c\), so the lower-left exclusion in
+Proposition~\ref{prop:symmetric-shelf-at-jump} gives
+\[
+  \Nmax(x,y)<k
+  \qquad(0\leq x<a).
+\]
+Since \(\Nmax(x,y)\) is integer-valued, the two inequalities give
+\(\Nmax(x,y)=k-1\) for \(a-\eta<x<a\).
+
+Finally, the threshold-realizing \(k\)-packing in \(R_{a,b}\) is also a
+\((k-1)\)-packing, so \(\mathcal T_{k-1}(a)\leq b\).  Hence every
+\(y\in(b,c)\) lies in \((\mathcal T_{k-1}(a),c)\).
+\end{proof}

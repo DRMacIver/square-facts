@@ -211,6 +211,11 @@ If `k` is the first discontinuous threshold, all lower thresholds are
 continuous.  The symmetric shelf should then give both horizontal and vertical
 inactive-minimizer structures.  Combining the two may force simultaneous
 stress certificates that are stronger than either direction alone.
+The first concrete form is
+`cor:first-jump-exact-lower-count-collars`: for a first \(k\)-jump, every
+height in the open shelf has a left collar of rectangles with capacity exactly
+`k-1`.  Thus a first jump is not just a \(k\)-obstruction; immediately to its
+left it is a saturated \((k-1)\)-packing regime.
 
 ## Anti-Direction
 
