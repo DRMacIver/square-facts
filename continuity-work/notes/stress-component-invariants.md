@@ -70,6 +70,8 @@ Tilted-cycle branch:
   case as cancellation of two explicit incident torque arms, split according
   to whether the selected normal is transported by the turning square or by
   its neighbour;
+- `cor:transported-torque-arms-tangential-offsets` identifies the transported
+  arms as tangential center offsets minus bounded support-vector corrections;
 - the component still has to transport one unit of horizontal load across the
   full center width while its tilted part carries these directed vertical-flux
   cycles.
@@ -113,8 +115,9 @@ Horizontal-span branch:
    explicit incident torque arms cannot oppose at every forced normal-turning
    vertex.  The fixed-normal arms are now bounded support offsets, so the main
    remaining difficulty is transported-normal torque arms with free tangential
-   center offsets; these should either force an off-cycle/support-sign angular
-   compensation term or feed a horizontal span obstruction.
+   center offsets.  After subtracting the bounded support corrections, these
+   offsets should either force an off-cycle/support-sign angular compensation
+   term or feed a horizontal span obstruction.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

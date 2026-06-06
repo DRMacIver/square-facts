@@ -148,7 +148,9 @@ arms at a turning square to vanish or point with opposite signs.  The TeX
 label `cor:isolated-normal-turning-torque-opposition` records this as a local
 torque-opposition condition.  The fixed-normal arms are bounded by
 `lem:tangential-support-offset-bound`; transported-normal arms are the
-tensegrity-like lever arms that still carry free tangential geometry.
+tensegrity-like lever arms that still carry free tangential geometry.  The
+label `cor:transported-torque-arms-tangential-offsets` records that split as
+"center offset minus bounded support correction."
 
 ### Contacts are one-sided
 

@@ -101,7 +101,7 @@ else force the compensation branch.  Same-sign normal turning is already
 forced into compensation, which is the natural place to look for a horizontal
 span feed.  Fixed-normal torque arms are bounded support offsets; the remaining
 hard subcase is when transported selected normals bring in free tangential
-center offsets.
+center offsets, with only bounded support-vector corrections.
 
 ### 5. Dual Height-Slack Certificate
 

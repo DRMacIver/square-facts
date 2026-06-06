@@ -234,6 +234,8 @@ What is known:
   must either both vanish or have opposite signs;
 - equivalently, `cor:isolated-normal-turning-torque-opposition` rewrites the
   isolated case as cancellation of two explicit incident torque arms;
+- `cor:transported-torque-arms-tangential-offsets` separates a transported
+  torque arm into a tangential center offset and a bounded support correction;
 - every tilted stressed bridge is impossible, so tilted stressed edges live in
   cyclic cores;
 - every nontrivial stress-support component carries positive exposed load on
@@ -252,6 +254,7 @@ Primary labels:
 - `cor:normal-turning-vertices-need-angular-compensation`
 - `cor:isolated-normal-turning-balance-opposite-signs`
 - `cor:isolated-normal-turning-torque-opposition`
+- `cor:transported-torque-arms-tangential-offsets`
 - `cor:span-stress-bridges-horizontal`
 - `cor:span-stress-cycle-core-reduction`
 - `cor:span-stress-tilted-cycle-or-horizontal-span`
@@ -282,10 +285,11 @@ prestress stability or second-order rigidity for tensegrity frameworks.
 
 The local split is now clearer: fixed-normal torque arms are uniformly bounded
 support offsets, while transported-normal torque arms contain the tangential
-center offset of the contact.  The transported terms are the hard case; a
-promising next lemma would show that global cancellation of those tangential
-offsets around a directed tilted cycle forces either a repeated/degenerate
-axis pattern or an off-cycle compensating contact.
+center offset of the contact, up to a bounded support correction.  The
+transported terms are the hard case; a promising next lemma would show that
+global cancellation of those tangential offsets around a directed tilted cycle
+forces either a repeated/degenerate axis pattern or an off-cycle compensating
+contact.
 
 ## Horizontal Selected-Axis Spans
 
