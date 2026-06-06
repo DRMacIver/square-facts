@@ -1808,6 +1808,51 @@ then rule out normalized span stresses, or to show directly that any failure
 of regularity supplies one of the finite-order squeezes already excluded
 above.
 
+\begin{proposition}[Irregular charts have finite singular stresses]
+\label{prop:irregular-active-chart-singular-stress}
+Fix a smooth active chart at a packing.  The chart is irregular at the packing
+if and only if there are nonnegative coefficients, not all zero, supported on
+the active chart inequalities such that
+\[
+  \sum_{i:x_i=\ell} a_i\,d(x_i-\ell)
+  +\sum_{j:x_j=\ell+w} b_j\,d(\ell+w-x_j)
+  +\sum_{s:g_s=0} c_s\,dg_s=0 .
+\]
+Thus failure of regularity is itself a finite singular stress certificate,
+supported on the active left-support, right-support, separation, and
+support-sign constraints of that chart.
+\end{proposition}
+
+\begin{proof}
+Let \(D_1,\ldots,D_m\) be the finite list of differentials of active chart
+inequalities at the packing:
+\[
+  d(x_i-\ell),\qquad d(\ell+w-x_i),\qquad dg_s.
+\]
+Regularity is exactly the existence of a tangent vector \(\nu\) such that
+\[
+  D_q(\nu)>0\qquad(1\leq q\leq m).
+\]
+By Gordan's theorem for finite systems of strict linear inequalities, exactly
+one of the following two alternatives holds: either such a vector \(\nu\)
+exists, or there are coefficients \(\rho_q\geq0\), not all zero, with
+\[
+  \sum_q\rho_qD_q=0 .
+\]
+Writing the coefficients \(\rho_q\) as \(a_i,b_j,c_s\) gives the displayed
+certificate.  Conversely, the displayed certificate immediately rules out a
+regularity direction, because evaluating it on a vector that made every active
+inequality strictly increase would give a strictly positive number on the
+left-hand side and \(0\) on the right-hand side.
+\end{proof}
+
+Consequently the variational obstruction has two finite dual forms in each
+smooth active chart.  In a regular chart it is a normalized span stress.  In an
+irregular chart it is a singular stress with no objective term.  The remaining
+geometric problem is to show that neither finite stress can occur for a
+positive-width inactive minimizer, except in cases already removed by the
+squeezing criteria.
+
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
 Let a \(k\)-packing have horizontal center span \(A>0\) and vertical center
@@ -6483,11 +6528,14 @@ formal version of this idea: in every smooth active chart there is either a
 normalized span stress balancing the two exposed sides, or an abnormal
 certificate supported on singular active constraints.  Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}
 removes the abnormal alternative in any regular smooth active chart.  The
-desired next theorem would say that every failure of regularity already gives a
-squeeze, and that no normalized span stress can occur unless the packing falls
-into one of the already excluded axis-parallel or locally squeezable regimes.
-This is the cleanest possible endpoint for the current approach: contact data
-would appear only as the support of a stress, not as cases to be enumerated.
+remaining irregular alternative is also finite:
+Proposition~\ref{prop:irregular-active-chart-singular-stress} turns it into a
+singular stress certificate.  The desired next theorem would say that every
+such singular stress already gives a squeeze, and that no normalized span
+stress can occur unless the packing falls into one of the already excluded
+axis-parallel or locally squeezable regimes.  This is the cleanest possible
+endpoint for the current approach: contact data would appear only as the
+support of a stress, not as cases to be enumerated.
 
 \item
 \textbf{A geometric stress obstruction.}
