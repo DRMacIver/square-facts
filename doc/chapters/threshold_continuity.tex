@@ -1257,9 +1257,36 @@ possible horizontal span, even though the displayed packing does not use the
 full height cap \(y\).
 \end{proof}
 
-Thus continuity would follow from the following weaker variational principle:
-no positive-width packing can be a global minimizer of horizontal center span
-under a height cap that it does not use.  This is weaker than
+\begin{conjecture}[No positive-width inactive width minimizers]
+\label{conj:no-inactive-width-minimizers}
+Fix \(k\geq1\) and \(Y>0\).  Among all \(k\)-packings whose vertical center
+span is at most \(Y\), no global minimizer of horizontal center span has
+positive horizontal span and vertical center span strictly less than \(Y\).
+\end{conjecture}
+
+\begin{corollary}[Inactive-minimizer exclusion implies continuity]
+\label{cor:inactive-minimizer-exclusion-implies-continuity}
+If Conjecture~\ref{conj:no-inactive-width-minimizers} holds for every \(k\),
+then every threshold function \(\mathcal T_k\) is continuous.
+\end{corollary}
+
+\begin{proof}
+Suppose instead that \(\mathcal T_k\) has a discontinuity.  By
+Proposition~\ref{prop:threshold-right-continuity}, it is a left jump at some
+\(a>0\).  Put
+\[
+  b=\mathcal T_k(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_k(x),
+\]
+so \(b<c\), and choose \(Y\in(b,c)\).  Proposition~\ref{prop:jump-inactive-width-minimizer}
+produces a \(k\)-packing with horizontal center span exactly \(a>0\), vertical
+center span strictly less than \(Y\), and globally minimal horizontal span
+among all \(k\)-packings with vertical span at most \(Y\).  This contradicts
+Conjecture~\ref{conj:no-inactive-width-minimizers}.
+\end{proof}
+
+This variational principle is weaker than
 Conjecture~\ref{conj:global-center-span-squeeze}, which asks every finite
 packing to be locally replaceable by a narrower one.  The variational form is
 often a better target for contradiction: a jump would not merely produce an

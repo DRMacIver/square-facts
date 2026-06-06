@@ -100,7 +100,8 @@ extension and satisfy `|B-C| = 1`, but
 perimeter claim therefore has to use actual square-orientation constraints, or
 else the claim itself needs a counterexample.
 
-There is a weaker variational target that is still sufficient.  If a left jump
+There is a weaker variational target that is still sufficient, now isolated in
+the chapter as Conjecture `conj:no-inactive-width-minimizers`.  If a left jump
 exists at `a`, with `b = T_k(a)` and left limit `c > b`, then for every
 `b < y < c` the threshold packing at `(a,b)` is a global minimizer of horizontal
 center span among all `k`-packings with vertical span at most `y`, but it uses
