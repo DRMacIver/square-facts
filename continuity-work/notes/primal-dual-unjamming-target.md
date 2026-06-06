@@ -73,6 +73,22 @@ support-sign regularization:
 - all-horizontal selected-axis span components become monotone source-to-sink
   flow networks.
 
+The exact TeX bridge is:
+
+- `cor:span-stress-tilted-cycle-or-horizontal-span`: every normalized span
+  stress already has a left-to-right stress component with a tilted stressed
+  cycle, or a left-to-right stress component whose stressed selected axes are
+  all horizontal;
+- `cor:singular-stress-positive-load-reduces-to-span-stress`: every singular
+  stress with exposed load reduces to the same normalized span-stress
+  dichotomy;
+- `cor:support-sign-regular-side-axis-trichotomy`: after support-sign regular
+  refinement, a discontinuity witness must present a nonempty pure-singular
+  separation cycle, a tilted stress cycle, or a horizontal selected-axis span;
+- `cor:support-sign-regular-obstruction-continuity-criterion`: excluding the
+  tilted-cycle and all-horizontal span alternatives for every algebraic
+  inactive minimizer proves continuity for the fixed `k`.
+
 The missing upgrade is not another KKT theorem.  It is a finite-order
 unjamming theorem saying that every first-order dual certificate outside those
 two stress topologies is fake.
