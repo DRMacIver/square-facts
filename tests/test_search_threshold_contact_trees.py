@@ -4,15 +4,22 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from threshold_squeeze_lp import Packing, Square
+from threshold_squeeze_lp import (
+    Packing,
+    Square,
+    contact_choice_lists,
+    potential_cycle_result,
+)
 
 from search_threshold_contact_trees import (
     grid_capacity_status,
     horizontal_lock_candidates,
     horizontal_lock_topology,
+    jump_wall_candidates,
     random_branching_horizontal_lock_probe,
-    random_mixed_horizontal_lock_probe,
     random_cyclic_horizontal_lock_probe,
+    random_mixed_horizontal_lock_probe,
+    random_nonlocked_cycle_probe,
     support_linear_lock_result,
 )
 
@@ -82,6 +89,41 @@ def test_branching_horizontal_lock_probe_has_spanning_lock_tree() -> None:
         "obstruction"
     )
     assert grid_capacity_status(4, packing) == "grid-capacity-no-jump"
+
+
+def test_nonlocked_cycle_probe_has_potential_squeezable_support_views() -> None:
+    packing = random_nonlocked_cycle_probe(
+        3,
+        random.Random(17),
+        tangential_limit=0.05,
+        validity_tolerance=1e-7,
+        contact_tolerance=1e-7,
+        cycle_attempts=200,
+        attachment_attempts=100,
+    )
+
+    assert packing is not None
+    assert len(contact_choice_lists(packing, contact_tolerance=1e-7)) == 3
+    assert (
+        horizontal_lock_topology(
+            packing, contact_tolerance=1e-7
+        ).locked_contacts
+        == 0
+    )
+    candidates = jump_wall_candidates(
+        packing, contact_tolerance=1e-7, max_axis_choices=1000
+    )
+    assert candidates
+    potential_results = {
+        potential_cycle_result(
+            candidate.packing,
+            contact_tolerance=1e-7,
+            max_axis_choices=1000,
+        )
+        for candidate in candidates
+    }
+    assert {result.status for result in potential_results} == {"squeezable"}
+    assert {result.locked_contacts for result in potential_results} == {0}
 
 
 def test_mixed_horizontal_lock_probe_is_support_linearly_squeezable() -> None:

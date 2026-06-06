@@ -344,6 +344,19 @@ larger pure-tree run with `--trials 10000 --k-min 5 --k-max 12 --seed
 not-two-direction-braced cases, 544 vertical-stretch squeezable cases, and 2
 potential-cycle squeezable cases.  No sampled random contact-component support
 view survived the combined profile.
+The targeted nonlocked-cycle probe
+`--nonlocked-cycle-probes --trials 100 --k-min 3 --k-max 3 --seed 17 --candidate-limit 20 --max-axis-choices 100000 --max-obstructions 0`
+starts from a genuine three-square contact cycle with no horizontal locks.  It
+found 20 jump-wall-shaped candidates, all `lock-topology-no-locks`,
+`rotating-all-active-squeezable`, and `potential-cycle-squeezable`; the
+threshold profile split them into 9 grid-capacity no-jump cases and 11
+vertical-stretch squeezable cases.  The larger attachment run
+`--nonlocked-cycle-probes --trials 500 --k-min 5 --k-max 10 --seed 20260703 --candidate-limit 200 --max-axis-choices 200000 --max-obstructions 0`
+found 200 candidates, again all no-lock, rotating-squeezable, and
+potential-cycle squeezable; the profile was 192 grid-capacity no-jump, 4
+not-two-direction-braced, and 4 vertical-stretch squeezable.  A remaining
+positive-cycle obstruction, if it exists, is therefore more structured than a
+bare triangular nonlocked cycle with generic one-contact attachments.
 The same script now has a targeted `--horizontal-lock-probes` mode for exact
 horizontal-lock spans.  Broader runs should usually use the
 `--candidate-limit` option, because the probe generator deliberately creates

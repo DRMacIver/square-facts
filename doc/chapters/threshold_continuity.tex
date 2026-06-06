@@ -4060,6 +4060,39 @@ vertical-stretch squeezable cases, and \(2\) further cases removed by the
 potential-cycle squeeze.  Thus none of these random contact-component samples
 survives the combined threshold-corner profile.
 
+There is also a targeted \texttt{--nonlocked-cycle-probes} mode for the
+other branch of
+Corollary~\ref{cor:jump-wall-exposure-active-nonlocked-cycle}.  It first
+builds a genuine three-square contact cycle with no horizontally locked
+contacts, then optionally adds random one-contact attachments.  The minimal
+run
+\[
+\begin{gathered}
+\texttt{--nonlocked-cycle-probes --trials 100 --k-min 3 --k-max 3}\\
+\texttt{--seed 17 --candidate-limit 20 --max-axis-choices 100000}\\
+\texttt{--max-obstructions 0}
+\end{gathered}
+\]
+found \(20\) jump-wall-shaped candidates.  All \(20\) had
+\texttt{lock-topology-no-locks}, were all-active rotating-squeezable, and
+were \texttt{potential-cycle-squeezable}.  The threshold-corner profile split
+them into \(9\) grid-capacity no-jump cases and \(11\) cases removed by the
+vertical-stretch squeeze.  A larger attachment run
+\[
+\begin{gathered}
+\texttt{--nonlocked-cycle-probes --trials 500 --k-min 5 --k-max 10}\\
+\texttt{--seed 20260703 --candidate-limit 200 --max-axis-choices 200000}\\
+\texttt{--max-obstructions 0}
+\end{gathered}
+\]
+again found only no-lock support views: all \(200\) candidates were
+all-active rotating-squeezable and potential-cycle squeezable.  Its profile
+was \(192\) grid-capacity no-jump cases, \(4\) horizontally braced but not
+two-direction-braced cases, and \(4\) vertical-stretch squeezable cases.  Thus
+a bare nonlocked contact cycle, even with generic attachments in this model,
+has not yet produced the persistent positive-cycle obstruction required for a
+jump without a horizontal-lock span.
+
 The same script also has a targeted \texttt{--horizontal-lock-probes} mode for
 the complementary low-codimension case.  It starts with an exact horizontal
 row and endpoint attachments, so that the horizontal-lock subgraph can span

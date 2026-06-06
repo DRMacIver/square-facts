@@ -10,13 +10,15 @@ linear rotating-squeeze test, the fixed-orientation affine and vertical-stretch
 tests, and the horizontal-lock potential-cycle test.
 
 It also has targeted exact, mixed, cyclic, and branching horizontal-lock probe
-modes for testing the spanning-lock obstruction branch.  Their random branch
-attachments can be restricted to preserve the initial locked component's
-horizontal support.  The summary also reports the topology of any
-horizontal-lock components, the signed-path coefficient test for simple
-spanning lock paths, the support-linear locked-graph squeeze test, ordinary
-left-right and bottom-top contact bracing, and the basic floored-grid capacity
-necessary condition for a threshold jump.
+modes for testing the spanning-lock obstruction branch, plus a triangular
+nonlocked-cycle probe mode for the complementary potential-cycle branch.
+Their random branch attachments can be restricted to preserve the initial
+locked component's horizontal support where applicable.  The summary also
+reports the topology of any horizontal-lock components, the signed-path
+coefficient test for simple spanning lock paths, the support-linear
+locked-graph squeeze test, ordinary left-right and bottom-top contact
+bracing, and the basic floored-grid capacity necessary condition for a
+threshold jump.
 
 The script is exploratory only: it does not import witnesses, update atlas
 CSVs, or participate in atlas closure.  When the support-linear locked-graph
@@ -489,6 +491,60 @@ def random_branching_horizontal_lock_probe(
             candidate = one_contact_square(specs, rng, tangential_limit)
             if preserve_branch_support and not left_x <= candidate[0] <= right_x:
                 continue
+            if is_valid_packing(
+                normalize([*specs, candidate]), validity_tolerance
+            ):
+                specs.append(candidate)
+                break
+        else:
+            return None
+
+    packing = normalize(specs)
+    if not is_valid_packing(packing, validity_tolerance):
+        return None
+    return packing
+
+
+def random_nonlocked_cycle_probe(
+    square_count: int,
+    rng: random.Random,
+    tangential_limit: float,
+    validity_tolerance: float,
+    contact_tolerance: float,
+    cycle_attempts: int,
+    attachment_attempts: int,
+) -> Packing | None:
+    if square_count < 3:
+        return None
+
+    specs: list[tuple[float, float, float]] | None = None
+    for _ in range(cycle_attempts):
+        base = random_contact_component(
+            3,
+            rng,
+            1.0,
+            cycle_attempts,
+            tangential_limit,
+            validity_tolerance,
+        )
+        if base is None:
+            continue
+        contact_count = len(contact_choice_lists(base, contact_tolerance))
+        lock_count = horizontal_lock_topology(
+            base, contact_tolerance
+        ).locked_contacts
+        if contact_count == 3 and lock_count == 0:
+            specs = [
+                (square.x, square.y, square.theta)
+                for square in base.squares
+            ]
+            break
+    if specs is None:
+        return None
+
+    while len(specs) < square_count:
+        for _ in range(attachment_attempts):
+            candidate = one_contact_square(specs, rng, tangential_limit)
             if is_valid_packing(
                 normalize([*specs, candidate]), validity_tolerance
             ):
@@ -1183,6 +1239,14 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "--nonlocked-cycle-probes",
+        action="store_true",
+        help=(
+            "Generate probes from a three-square non-horizontally locked "
+            "contact cycle."
+        ),
+    )
+    parser.add_argument(
         "--horizontal-lock-row-max",
         type=int,
         default=5,
@@ -1278,10 +1342,11 @@ def main() -> None:
             args.mixed_horizontal_lock_probes,
             args.cyclic_horizontal_lock_probes,
             args.branching_horizontal_lock_probes,
+            args.nonlocked_cycle_probes,
         )
     )
     if probe_modes > 1:
-        raise SystemExit("Choose at most one horizontal-lock probe mode.")
+        raise SystemExit("Choose at most one targeted probe mode.")
     if not (
         0.0 <= args.mixed_lock_tilt_min <= args.mixed_lock_tilt_max <= math.pi / 2.0
     ):
@@ -1347,6 +1412,18 @@ def main() -> None:
                     args.validity_tolerance,
                     args.horizontal_lock_attachment_attempts,
                     args.preserve_lock_row_support,
+                )
+                if packing is None:
+                    continue
+            elif args.nonlocked_cycle_probes:
+                packing = random_nonlocked_cycle_probe(
+                    square_count,
+                    rng,
+                    args.tangential_offset,
+                    args.validity_tolerance,
+                    args.contact_tolerance,
+                    args.double_contact_attempts,
+                    args.horizontal_lock_attachment_attempts,
                 )
                 if packing is None:
                     continue
