@@ -726,7 +726,10 @@ jumps from exactly `k-1` just left of the wall to at least `k` at the wall.
 Since the first four thresholds are continuous,
 `cor:minimal-discontinuities-higher-count-capacity-births` packages any global
 counterexample as a least-cardinality one with `k >= 5` and the same
-one-center-birth behaviour.
+one-center-birth behaviour.  The wall witnesses are additionally braced:
+`cor:first-jump-wall-packings-braced-births` combines the birth formulation
+with the jump-wall obstruction, so every shelf-height wall packing has full
+horizontal span and exposed vertical ranges crossing in both directions.
 
 This converts the first-jump branch into a saturated-lower-count problem.  A
 possible next target is to compare a \(k\)-packing on the shelf wall with the

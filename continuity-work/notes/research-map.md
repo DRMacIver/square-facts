@@ -221,7 +221,11 @@ capacity jump from exactly `k-1` just left of the wall to at least `k` at the
 wall.  Since `\mathcal T_1,\ldots,\mathcal T_4` are continuous,
 `cor:minimal-discontinuities-higher-count-capacity-births` says any global
 counterexample can be chosen with `k >= 5` and with this one-center birth
-normal form.
+normal form.  The wall packing itself is also braced:
+`cor:first-jump-wall-packings-braced-births` says every \(k\)-packing at an
+open shelf height has full horizontal span, overlapping exposed vertical
+ranges in both directions, and exact \((k-1)\)-capacity immediately to the
+left.
 
 ## Anti-Direction
 

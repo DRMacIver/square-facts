@@ -804,6 +804,38 @@ on a left neighbourhood of \(a\) is precisely the final assertion of
 Corollary~\ref{cor:first-jump-exact-lower-count-collars}.
 \end{proof}
 
+\begin{corollary}[First-jump wall packings are braced births]
+\label{cor:first-jump-wall-packings-braced-births}
+Let \(k\geq2\), and suppose that \(\mathcal T_j\) is continuous for every
+\(j<k\).  If \(\mathcal T_k\) has a left jump at \(a>0\), put
+\[
+  b=\mathcal T_k(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Fix \(y\in(b,c)\), and let a \(k\)-packing have centers in \(R_{a,y}\).  Then
+this packing has horizontal center span exactly \(a\).  If \(L\) and \(R\)
+are its left- and right-exposed vertical ranges, then
+\[
+  \max L>\min R
+  \qquad\text{and}\qquad
+  \max R>\min L.
+\]
+Moreover there is an \(\eta>0\) such that
+\[
+  \Nmax(x,y)=k-1
+  \qquad(a-\eta<x<a).
+\]
+\end{corollary}
+
+\begin{proof}
+Since \(y\in(b,c)\), Proposition~\ref{prop:jump-wall-obstruction} applies to
+the given packing in \(R_{a,y}\).  It gives horizontal center span exactly
+\(a\) and the two strict exposed-range inequalities.  The exact
+\((k-1)\)-capacity collar is the final assertion of
+Corollary~\ref{cor:first-jump-exact-lower-count-collars}.
+\end{proof}
+
 \begin{corollary}[Minimal discontinuities are higher-count capacity births]
 \label{cor:minimal-discontinuities-higher-count-capacity-births}
 If some threshold function \(\mathcal T_k\) is discontinuous, then there is a
