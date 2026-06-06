@@ -787,11 +787,15 @@ whose left- and right-support coefficients all vanish; equivalently, the
 certificate is supported only on active support-sign constraints.
 \item The chart carries either a normalized KKT span stress or a positive-load
 normalized singular stress whose stress-support component meets both exposed
-sides and contains a cycle all of whose edges have tilted selected side axes.
+sides and contains a cycle all of whose edges have tilted selected side axes;
+after component renormalization this may be viewed as a connected unit-load
+stress component.
 \item The chart carries either a normalized KKT span stress or a positive-load
 normalized singular stress whose stress-support component meets both exposed
 sides, with positive total support multiplier on each side, such that every
-stressed edge in that component has horizontal selected side axis.
+stressed edge in that component has horizontal selected side axis; after
+component renormalization this may be viewed as a connected unit-load stress
+component.
 \end{enumerate}
 \end{corollary}
 
@@ -1050,11 +1054,13 @@ Lemma~\ref{lem:support-sign-branches-can-be-regular}.
 \begin{enumerate}
 \item No such chart carries a normalized KKT span stress or positive-load
 normalized singular stress with a stress-support component meeting both
-exposed sides and containing a tilted selected-axis cycle.
+exposed sides and containing a tilted selected-axis cycle.  Equivalently, no
+connected unit-load renormalized stress component has such a cycle.
 \item No such chart carries a normalized KKT span stress or positive-load
 normalized singular stress with a stress-support component meeting both
 exposed sides, positive total support multiplier on each side, and only
-horizontal selected axes.
+horizontal selected axes.  Equivalently, no connected unit-load renormalized
+stress component has only horizontal selected axes.
 \end{enumerate}
 Then \(\mathcal T_k\) is continuous.
 \end{corollary}

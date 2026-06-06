@@ -84,7 +84,9 @@ positive-width component carries positive exposed load on both sides and has
 its own component virtual-work identity.  Hence
 `cor:nontrivial-span-stress-components-renormalize` lets the remaining tilted
 and horizontal branches be studied one connected stress component at a time,
-with unit left and right exposed load.
+with unit left and right exposed load.  The same reduction applies to
+positive-load singular stresses after the normalization in
+`cor:singular-stress-positive-load-reduces-to-span-stress`.
 
 Primary labels:
 
@@ -124,13 +126,15 @@ The two remaining certificates are:
 1. **Tilted stressed cycle.**
    A normalized span stress or positive-load normalized singular stress has a
    stress component meeting both exposed sides and containing a cycle whose
-   selected side axes are all tilted.
+   selected side axes are all tilted.  The component may be renormalized to
+   unit exposed load.
 
 2. **Horizontal selected-axis span.**
    A normalized span stress or positive-load normalized singular stress has a
    component meeting both exposed sides, with positive total support multiplier
    on each side, and every stressed edge in that component has horizontal
-   selected side axis.
+   selected side axis.  The component may be renormalized to unit exposed
+   load.
 
 Primary labels:
 

@@ -7,7 +7,8 @@ tilted-cycle and horizontal-span branches to connected stress supports.
 ## Formal Invariants
 
 Let \(C\) be a connected component of the positive stress-support graph in a
-normalized span stress.  Write
+normalized span stress.  The same statements apply to a positive-load singular
+stress after dividing by its exposed-load total.  Write
 
 ```tex
 \lambda_C = \sum_{r \in C \cap L} \alpha_r
@@ -28,10 +29,14 @@ Consequences:
 - every nontrivial positive-stress component meets both exposed sides;
 - after dividing all component multipliers by `\lambda_C`, the component is a
   unit-load normalized force-balance system on its own vertices;
-- tilted cycles cannot live in load-free components.
+- tilted cycles cannot live in load-free components;
+- positive-load singular stresses have the same connected-component
+  reduction after normalization.
 
 The TeX labels are `cor:normalized-span-stress-spanning-component` and
-`cor:nontrivial-span-stress-components-renormalize`.
+`cor:nontrivial-span-stress-components-renormalize`; positive-load singular
+stresses inherit them through
+`cor:singular-stress-positive-load-reduces-to-span-stress`.
 
 ## Use In The Remaining Branches
 
