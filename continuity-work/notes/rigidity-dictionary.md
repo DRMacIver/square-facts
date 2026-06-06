@@ -213,6 +213,30 @@ Implication: a self-stress only matters if it obstructs all finite-order
 width-decreasing motions, or if it can be converted into one of the finite
 normal-form stress motifs.
 
+### Min-type Morse theory is the closest topology analogue
+
+The hard-sphere configuration-space literature studies a tautological
+clearance function: the minimum of all pairwise and boundary clearances.
+Topology changes as particle radius varies are detected by mechanically
+balanced critical configurations for this nonsmooth minimum.
+
+The local continuity problem has the same formal shape after fixing a
+side-axis chart, except that the parameter is horizontal span rather than
+particle radius:
+
+- the active side-axis margins and support inequalities are the clearance
+  functions;
+- trying to decrease `w` is a one-sided motion in parameter space;
+- a failed first-order decrease gives a nonnegative balancing certificate;
+- the Fritz John/KKT stress is the mechanical-balance condition.
+
+This gives a useful dictionary, not a black-box proof.  Min-type Morse theory
+predicts balanced stresses at feasibility walls, but it does not say that
+slack-height walls disappear.  The continuity proof still has to use square
+support geometry to show that every such balanced wall either admits a
+finite-order width squeeze or falls into the tilted-cycle/horizontal-span
+normal forms.
+
 ## Candidate Prestress-Stability Formulation
 
 A standard prestress-stability theorem often has the following shape:

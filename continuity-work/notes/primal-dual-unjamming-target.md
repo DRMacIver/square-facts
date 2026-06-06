@@ -33,6 +33,15 @@ with total left and right exposed load equal to `1`.  In an irregular chart,
 `prop:irregular-active-chart-singular-stress` gives an abnormal singular
 stress supported on active constraints and with no objective term.
 
+The min-type Morse literature suggests a compact alternate packaging: take
+the minimum of all active chart clearances together with the signed span
+clearance for decreasing `w`.  A branch wall is then a nonsmooth critical
+point of this local clearance minimum, and the multiplier stress is the
+mechanical-balance certificate.  This is vocabulary rather than a proof: the
+remaining work is still to show that slack-height balanced critical points are
+fake obstructions unless they contain one of the tilted or horizontal normal
+forms.
+
 ## What Is Already Proved
 
 The following pieces already form the first-order primal/dual theorem.

@@ -30,6 +30,86 @@ The best leads are adjacent:
 The most promising follow-up is to recast the current horizontal/tilted stress
 trichotomy as a tensegrity-style prestress or second-order rigidity statement.
 
+## Tenth Pass: Hard-Particle Configuration Spaces and Min-Type Morse Theory
+
+Search date: 2026-06-06.
+
+This pass looked for topology-of-configuration-space work where the parameter
+is particle size or container size.  The useful discovery is not a continuity
+theorem for `T_k`, but a close conceptual analogue of the stress certificates
+already appearing in the local squeezing proof.
+
+### Useful confirmations
+
+1. Baryshnikov--Bubenik--Kahle develop a min-type Morse theory for hard
+   spheres in a bounded region.  Their tautological function is the minimum of
+   boundary and pairwise clearance functions, and the sublevel/superlevel
+   changes are governed by mechanically balanced configurations.  This is very
+   close to our branch-wall picture: a critical width should be detected by a
+   finite family of active clearance functions and a nonnegative balancing
+   stress.
+
+2. The same paper is useful as a warning about the correct level of
+   abstraction.  The critical object is not a contact graph by itself, but a
+   balanced active set for a nonsmooth min function.  That matches the current
+   decision to classify stresses, exposed loads, and selected axes rather than
+   drawings.
+
+3. Alpert--Bauer--Kahle--MacPherson--Spendlove study ordered configuration
+   spaces of hard squares in a `p x q` rectangle and replace the continuous
+   space by a homotopy-equivalent cubical cell complex.  Their squares are
+   axis-parallel and contained in the rectangle, so the model is not our
+   rotated-square center-threshold problem.  Still, it is a strong signal that
+   hard-square configuration spaces can have useful finite cell models when
+   the geometry has enough axis structure.
+
+4. Alpert--Kahle--MacPherson's disk-in-strip work and later related topology
+   papers organize hard-particle behavior into parameter regimes.  This is
+   probably not directly reusable for the proof, but it gives language for why
+   `T_k` discontinuities would be branch-wall events in a tame family rather
+   than isolated numerical accidents.
+
+5. Ericok--Ganesan--Mason use a Morse-theoretic search for critical hard-sphere
+   configurations and observe many critical configurations near phase-change
+   behavior.  This reinforces the computational warning: searching critical
+   configurations can become large quickly.  If computation enters this
+   continuity project, it should search stress motifs or balanced cores, not
+   raw configurations.
+
+### Consequence for the continuity project
+
+There is a promising expository and proof-organization move:
+
+- Define a local "tautological clearance" function for a fixed active
+  side-axis chart, with the span objective included as one distinguished
+  clearance.  A one-sided jump wall should correspond to a min-type critical
+  point relative to decreasing width.  The existing Fritz John/KKT
+  certificates are exactly the mechanical-balance condition for that
+  nonsmooth critical point.
+
+This probably does not prove continuity by itself.  Min-type Morse theory
+explains why balanced stresses mark topology or feasibility changes; our
+problem is to prove that the balanced stresses compatible with slack height
+are fake obstructions, or else fall into the finite tilted/horizontal motifs
+now being eliminated.  The best immediate use is therefore vocabulary and
+normal-form discipline, not a black-box theorem.
+
+### Sources checked
+
+- Yuliy Baryshnikov, Peter Bubenik, and Matthew Kahle, "Min-type Morse theory
+  for configuration spaces of hard spheres", arXiv:1108.3061.
+  <https://arxiv.org/abs/1108.3061>
+- Hannah Alpert, Ulrich Bauer, Matthew Kahle, Robert MacPherson, and Kelly
+  Spendlove, "Homology of configuration spaces of hard squares in a
+  rectangle", arXiv:2010.14480.
+  <https://arxiv.org/abs/2010.14480>
+- Hannah Alpert, Matthew Kahle, and Robert MacPherson, "Configuration spaces
+  of disks in an infinite strip", arXiv:1908.04241.
+  <https://arxiv.org/abs/1908.04241>
+- O. B. Ericok, K. Ganesan, and J. K. Mason, "Configuration spaces of hard
+  spheres", arXiv:2106.10315.
+  <https://arxiv.org/abs/2106.10315>
+
 ## Ninth Pass: Polynomial Branches and Parametric Continuity
 
 Search date: 2026-06-06.
