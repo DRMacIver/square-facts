@@ -2141,6 +2141,84 @@ cycles attached to such a chain can impose compatibility conditions on the
 same support-radius changes; those are the conditions measured below by the
 horizontal-lock potential graph.
 
+\begin{proposition}[Signed horizontal-lock path coefficient test]
+\label{prop:signed-horizontal-lock-path-coefficient-squeeze}
+Let \(Q_0,\ldots,Q_m\) be an isolated chain of unit squares, meaning that
+consecutive squares may touch but nonconsecutive closed squares are disjoint.
+Let \(P_i=(x_i,y_i)\) be the centers, and let \(h_i\) be the horizontal support
+radius of \(Q_i\).  Suppose that consecutive horizontal projections just touch:
+there are signs \(\epsilon_i\in\{-1,1\}\) such that
+\[
+  x_{i+1}-x_i=\epsilon_i(h_i+h_{i+1})
+  \qquad(0\leq i<m).
+\]
+Assume also that \(x_0\) is the unique leftmost center and \(x_m\) is the
+unique rightmost center of the chain.
+
+Define coefficients
+\[
+  c_0=\epsilon_0,\qquad
+  c_m=\epsilon_{m-1},\qquad
+  c_q=\epsilon_{q-1}+\epsilon_q\quad(0<q<m).
+\]
+If, for some \(q\), either
+\[
+  c_q>0\quad\text{and}\quad h_q>\frac12,
+\]
+or
+\[
+  c_q<0\quad\text{and}\quad h_q<\frac1{\sqrt2},
+\]
+then the chain is left-squeezable in its center bounding rectangle.
+\end{proposition}
+
+\begin{proof}
+The horizontal support radius of a unit square can be varied locally inside
+the interval \([1/2,1/\sqrt2]\).  More explicitly, after replacing the angle
+by an equivalent one, it has the form
+\[
+  h(\theta)=\frac{\cos\theta+\sin\theta}{2},
+  \qquad 0\leq\theta\leq\pi/4,
+\]
+which is strictly increasing on this interval.
+
+Choose \(q\) as in the hypothesis.  If \(c_q>0\), perturb the orientation of
+\(Q_q\) so that its horizontal support radius decreases.  If \(c_q<0\),
+perturb it so that its horizontal support radius increases.  In both cases we
+obtain support radii \(h_i(t)\), with only \(h_q(t)\) varying, such that
+\[
+  c_q\bigl(h_q(t)-h_q\bigr)<0
+  \qquad(t>0\text{ small}).
+\]
+
+Keep the vertical coordinates fixed and rebuild the horizontal coordinates by
+the same signed recurrence:
+\[
+  x_0(t)=x_0,\qquad
+  x_{i+1}(t)-x_i(t)=\epsilon_i\bigl(h_i(t)+h_{i+1}(t)\bigr).
+\]
+Consecutive horizontal projections still just touch, so consecutive square
+interiors remain disjoint.  Nonconsecutive closed squares were disjoint at
+\(t=0\), and only a small continuous perturbation has been made, so all
+nonconsecutive pairs remain disjoint for sufficiently small \(t>0\).
+
+By uniqueness of the leftmost and rightmost centers, \(P_0(t)\) and \(P_m(t)\)
+remain the exposed centers for all sufficiently small \(t\).  Their horizontal
+separation is
+\[
+  x_m(t)-x_0(t)
+  =
+  \sum_{i=0}^{m-1}\epsilon_i\bigl(h_i(t)+h_{i+1}(t)\bigr),
+\]
+so the change in this separation is exactly
+\[
+  c_q\bigl(h_q(t)-h_q\bigr)<0.
+\]
+The vertical center span is unchanged.  Thus the chain admits packings of the
+same height and strictly smaller width, proving left-squeezability in its
+center bounding rectangle.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -3412,7 +3490,11 @@ Propositions~\ref{prop:alternating-horizontal-lock-chain-squeezes}
 and~\ref{prop:projection-touching-chain-squeezes}: the smallest mixed locked
 path, every isolated alternating horizontal-lock chain with a tilted square,
 and more generally every isolated monotone projection-touching chain are
-already finite-order false obstructions.
+already finite-order false obstructions.  The signed path coefficient test,
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, covers
+some backtracking isolated paths as well: a remaining isolated path obstruction
+has to hide any support-radius change behind coefficient cancellation or a
+one-sided support-radius endpoint.
 
 The saved witness candidates in \texttt{witnesses/candidates} also give no
 current obstruction to the local criteria: running

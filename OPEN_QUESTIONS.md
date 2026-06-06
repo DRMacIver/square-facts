@@ -103,9 +103,12 @@ left-to-right horizontal-lock path, with every locked edge incident to an
 axis-parallel square.  Isolated monotone projection-touching chains are now
 false obstructions: a tilted square can be rotated to reduce its horizontal
 support radius while preserving the chain, while an all-axis chain can be
-squeezed by a small rigid rotation.  Thus a remaining horizontal-lock path
-obstruction must use branches/cycles/attachments to block these isolated-chain
-motions.  A jump point must also beat the
+squeezed by a small rigid rotation.  More generally, an isolated signed
+horizontal-lock path squeezes whenever a support-radius perturbation with
+nonzero endpoint coefficient can reduce the endpoint span.  Thus a remaining
+horizontal-lock path obstruction must use backtracking coefficient
+cancellation, endpoint support-radius extremality, or branch/cycle attachments
+to block these isolated-chain motions.  A jump point must also beat the
 integer-grid capacity of the floored rectangle:
 `k > (floor(a) + 1)(floor(T_k(a)) + 1)`, and the global center bound must
 exceed that floored-grid capacity by at least one.  Equivalently, writing
@@ -228,9 +231,10 @@ summaries classify all 300 as `lock-topology-spanning-lock-mixed-path` and
 `scalar-grid-capacity-no-jump`, so this run separates the useful rotating test
 from the weaker fixed-orientation filters.
 The book now also proves that the basic three-square mixed horizontal-lock
-path, and more generally every isolated alternating horizontal-lock chain with
-a tilted square, is a finite-order false obstruction.  A real jump would need a
-larger compatibility obstruction than a single tilted square in a locked row.
+path, every isolated monotone projection-touching chain, and every isolated
+signed horizontal-lock path with a reducible nonzero endpoint coefficient are
+finite-order false obstructions.  A real jump would need a larger
+compatibility obstruction than a single locked row.
 A saved-witness run
 `scripts/threshold_squeeze_lp.py witnesses/candidates --summary-only --show-potential-cycle --show-vertical-stretch --show-affine --contact-tolerance 1e-4 --slack-tolerance 1e-6 --max-axis-choices 1000000`
 found no LP obstruction: 64 witnesses had width slack, 9 had no near contacts,
