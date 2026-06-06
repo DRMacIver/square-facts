@@ -314,6 +314,68 @@ constant-coefficient assertion along each expanded skeleton edge from
 Corollary~\ref{cor:pure-singular-supports-branch-skeletons}.
 \end{proof}
 
+\begin{lemma}[Weighted three-direction equilibria are rigid]
+\label{lem:weighted-three-direction-equilibria-rigid}
+Let \(c_1,c_2,c_3>0\), and let \(u_1,u_2,u_3\) be unit vectors in the plane
+such that
+\[
+  c_1u_1+c_2u_2+c_3u_3=0.
+\]
+Suppose \(u_1,u_2,u_3\) are not all collinear.  Then, for
+\(\{i,j,k\}=\{1,2,3\}\),
+\[
+  u_i\cdot u_j
+  =
+  \frac{c_k^2-c_i^2-c_j^2}{2c_ic_j}.
+\]
+Consequently the labelled triple \(u_1,u_2,u_3\) is determined by the three
+coefficients \(c_1,c_2,c_3\) up to a common orthogonal transformation of the
+plane.
+\end{lemma}
+
+\begin{proof}
+Rearrange the equilibrium equation as
+\[
+  c_iu_i+c_ju_j=-c_ku_k.
+\]
+Taking squared norms gives
+\[
+  c_i^2+c_j^2+2c_ic_j(u_i\cdot u_j)=c_k^2,
+\]
+which is the displayed formula.  Thus the Gram matrix of the labelled triple
+is determined by the coefficients.  Because the vectors are not all
+collinear, they span the plane.  Any other labelled triple with the same
+coefficients and satisfying the same noncollinearity hypothesis has the same
+Gram matrix, so the linear map sending two independent vectors of the first
+triple to the corresponding two vectors of the second triple preserves all
+inner products on a spanning set.  It therefore extends to an orthogonal
+transformation carrying the whole first triple to the second.
+\end{proof}
+
+\begin{corollary}[Theta branch equilibria are congruent]
+\label{cor:theta-branch-equilibria-congruent}
+In a rank-two pure singular theta core, let \(c_1,c_2,c_3\) be the three
+positive path coefficients.  At each of the two branch vertices, choose the
+signs supplied by
+Corollary~\ref{cor:pure-singular-branch-vertices-equilibrate}, so that the
+three signed selected-axis unit vectors form a positive equilibrium with
+coefficients \(c_1,c_2,c_3\).  Then the two signed triples are congruent:
+there is an orthogonal transformation of the plane carrying the signed
+selected-axis triple at one branch vertex to the corresponding signed triple
+at the other.
+
+Equivalently, the three path coefficients determine all labelled pairwise
+angles between the signed incident directions at either branch vertex.
+\end{corollary}
+
+\begin{proof}
+At a degree-three branch vertex, the signed selected-axis directions are not
+collinear by
+Corollary~\ref{cor:pure-singular-branch-vertices-equilibrate}.  Apply
+Lemma~\ref{lem:weighted-three-direction-equilibria-rigid} to the two branch
+equilibria, using the same labelled path coefficients \(c_1,c_2,c_3\).
+\end{proof}
+
 \begin{corollary}[Pure singular branch skeletons are controlled by cycle rank]
 \label{cor:pure-singular-branch-skeleton-cycle-rank-size}
 In the branch-skeleton alternative of
@@ -863,4 +925,3 @@ support-sign regular and has the same active side-axis separation graph, hence
 that graph is a forest.  Apply
 Corollary~\ref{cor:sign-regular-forest-charts-force-horizontal-spans}.
 \end{proof}
-

@@ -42,6 +42,10 @@ The next useful target is a local equilibrium obstruction for these low-rank
 cores, especially theta cores with matched triple equilibria and figure-eight
 cores with one four-half-edge equilibrium.
 The focused target list is in `pure-singular-targets.md`.
+The three-force part of the theta target is now separated: the endpoint
+equilibrium triples are congruent for fixed path coefficients, so the
+remaining theta question is whether three transmitted paths can realize one
+branch displacement between two congruent endpoint frames.
 
 ### 3. Horizontal Span Stresses
 

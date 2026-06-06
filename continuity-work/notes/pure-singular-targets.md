@@ -163,6 +163,8 @@ Primary labels:
 
 - `cor:rank-two-pure-singular-branch-core`
 - `cor:pure-singular-branch-vertices-equilibrate`
+- `lem:weighted-three-direction-equilibria-rigid`
+- `cor:theta-branch-equilibria-congruent`
 
 Concrete equations:
 
@@ -185,16 +187,19 @@ between the two branch vertices in that path's selected direction.
 
 Concrete next lemmas:
 
-1. **Matched triple equilibrium rigidity.**
-   In the plane, a positive equilibrium of three unit directions determines
-   the three directions up to a common rotation/reflection once the three
-   coefficients are fixed.  If true in the needed form, the two branch
-   equilibria in a theta core are matched triangles.  That may force the path
-   endpoint selected-axis directions to be the same triangle at both ends.
+1. **Endpoint-frame compatibility.**
+   The matched triple equilibrium statement is now proved:
+   `lem:weighted-three-direction-equilibria-rigid` and
+   `cor:theta-branch-equilibria-congruent` show that the two signed endpoint
+   triples are congruent once the three path coefficients are fixed.  This is
+   weaker than ruling out theta cores: the second endpoint may still be
+   rotated or reflected relative to the first.  The next question is whether
+   the three degree-two transmitted paths can realize one common
+   branch-to-branch displacement under such a relative orthogonal transform.
 
 2. **Theta path-projection incompatibility.**
-   Assuming matched triple equilibria, each of the three paths imposes a
-   displacement projection between the same two branch centers.  Three
+   With congruent branch triples established, each of the three paths imposes
+   a displacement projection between the same two branch centers.  Three
    independent selected directions may overdetermine the branch displacement,
    unless the path projection sums satisfy a special linear relation.
 
@@ -208,7 +213,8 @@ Useful computation:
 Set up a symbolic/numeric theta-core feasibility problem using only:
 
 - three positive coefficients;
-- two triple-equilibrium direction triples;
+- one triple-equilibrium direction triple and one relative orthogonal
+  transform for the other endpoint;
 - three path projection lengths in `[path_length, path_length/sqrt(2)]` after
   expanding each path;
 - equality of the resulting branch-to-branch displacement vector.
@@ -312,13 +318,15 @@ singular circuits.
 
 ## Proposed Next Work
 
-1. Prove or disprove the matched triple equilibrium rigidity statement for
-   theta cores.
+1. Analyze theta endpoint-frame compatibility: with two congruent signed
+   equilibrium triples and three transmitted path axes, decide whether the
+   three path projection equations can all produce one branch displacement.
 2. Build a small scalar script for odd common-axis cycle sign counts and
    support-radius averages.
 3. Classify the four-half-edge figure-eight equilibrium algebraically.
 4. Investigate whether branch skeletons contain meaningful rank-two subcores
    with inherited positive equilibrium data.
 
-The best first target is the theta-core equilibrium problem: it is local,
-rank-two, and independent of the full packing size `k`.
+The best first target is still the theta-core compatibility problem: it is
+local, rank-two, and independent of the full packing size `k`, but the purely
+three-force equilibrium part is now separated out.
