@@ -103,8 +103,10 @@ horizontal sides.  Thus every directed tilted cycle has a packaged
 side-or-sign variation: either tangential signs vary, or selected axes lean
 to both horizontal sides.  This variation occurs at transition indices around
 the cycle, and selected-axis side transitions are normal-turning vertices
-unless a vertical selected axis is incident.  In the clean survivor case with
-no tangential transitions, no vertical selected axes, and no outside angular
+unless a vertical selected axis is incident.  If tangential transitions are
+absent entirely, the tangential coefficients have one strict sign, so the
+remaining variation is forced into side-crossing selected axes.  In the clean
+survivor case with no vertical selected axes and no outside angular
 compensation at side-crossing vertices, there must be at least two repeated
 isolated torque-opposition vertices.  The current local alternative is
 explicit: either the two incident cycle margins

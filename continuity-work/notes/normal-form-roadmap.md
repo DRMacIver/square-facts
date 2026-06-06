@@ -243,6 +243,10 @@ What is known:
   cyclic transition indices: either tangential sign transitions, or
   horizontal-side transitions of selected axes, the latter being
   normal-turning vertices unless a vertical selected axis is incident;
+- `cor:no-tangential-transitions-one-sign-tangency` records the useful
+  contrapositive normal form: if the tangential transition alternative is
+  absent, then all tangential coefficients have one strict sign, so the
+  selected axes must lean to both horizontal sides;
 - `cor:clean-tilted-cycles-repeated-torque-opposition` packages the clean
   survivor case: if there are no tangential transition indices, no vertical
   selected axes, and no outside angular compensation at side-crossing
@@ -283,6 +287,7 @@ Primary labels:
 - `cor:one-sign-tangency-forces-two-sided-axes`
 - `cor:tilted-cycles-side-or-sign-variation`
 - `cor:tilted-cycles-have-transition-indices`
+- `cor:no-tangential-transitions-one-sign-tangency`
 - `cor:clean-tilted-cycles-repeated-torque-opposition`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
@@ -325,11 +330,13 @@ center offset of the contact, up to a bounded support correction.  The
 transported terms are the hard case, but
 `cor:directed-tilted-cycles-tangential-closure` shows that the same tangential
 coefficients are globally constrained by cycle closure.  After
+`cor:no-tangential-transitions-one-sign-tangency` and
 `cor:clean-tilted-cycles-repeated-torque-opposition`, the remaining clean
-cycle survivor must arrange repeated isolated torque opposition at
+cycle survivor has one strict tangential sign, selected axes crossing the
+vertical side at least twice, and repeated isolated torque opposition at those
 side-crossing normal-turning vertices.  A promising next lemma is to show that
-this repeated opposition is incompatible with the tangential-closure and
-downward-tangency identities unless there is a vertical selected axis, a
+this repeated opposition is incompatible with the one-sign tangential-closure
+and downward-tangency identities unless there is a vertical selected axis, a
 tangential transition, or an off-cycle/support-sign angular compensation term.
 
 ## Horizontal Selected-Axis Spans

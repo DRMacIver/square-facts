@@ -217,6 +217,53 @@ inequality.  Hence either one incident selected axis is vertical, or
 the vertex \(r_q\).
 \end{proof}
 
+\begin{corollary}[No tangential transitions force one-sign tangency]
+\label{cor:no-tangential-transitions-one-sign-tangency}
+In the situation of
+Corollary~\ref{cor:directed-tilted-cycles-tangential-closure}, suppose there
+is no tangential transition index \(q\) for which
+\[
+  t_{q-1}t_q\leq0
+\]
+and \(t_{q-1},t_q\) are not both zero.  Then either
+\[
+  t_q>0\quad\text{for every \(q\)}
+  \qquad\text{or}\qquad
+  t_q<0\quad\text{for every \(q\)}.
+\]
+Consequently the upward selected axes lean to both horizontal sides: there
+are indices \(p,q\) with
+\[
+  (m_p)_x>0,\qquad (m_q)_x<0.
+\]
+If, in addition, no upward selected axis is vertical, then there are at least
+two indices \(q\), read modulo \(m\), such that
+\[
+  (m_{q-1})_x(m_q)_x<0 .
+\]
+\end{corollary}
+
+\begin{proof}
+The tangential coefficients are not all zero by
+Corollary~\ref{cor:directed-tilted-cycles-tangential-closure}.  If some
+\(t_q=0\), then moving cyclically from \(q\) eventually reaches a nonzero
+coefficient.  The first adjacent pair where the sequence leaves zero has one
+zero endpoint and one nonzero endpoint, hence is a forbidden tangential
+transition.  Thus no \(t_q\) is zero.
+
+If the nonzero coefficients had both signs, the elementary cyclic argument
+from the proof of Corollary~\ref{cor:tilted-cycles-have-transition-indices}
+would give at least two forbidden tangential transition indices.  Hence all
+\(t_q\) have the same strict sign.
+
+Now apply
+Corollary~\ref{cor:one-sign-tangency-forces-two-sided-axes}: the upward
+selected axes lean to both horizontal sides.  If no selected axis is vertical,
+the cyclic sequence \((m_q)_x\) has both signs and no zero terms, so it must
+cross sign at least twice around the cycle.  Those sign crossings are exactly
+indices with \((m_{q-1})_x(m_q)_x<0\).
+\end{proof}
+
 \begin{corollary}[Clean tilted cycles have repeated torque opposition]
 \label{cor:clean-tilted-cycles-repeated-torque-opposition}
 In the situation of
@@ -247,15 +294,10 @@ torque arms either both vanish or are nonzero with opposite signs.
 \end{corollary}
 
 \begin{proof}
-Because there are no tangential transition indices, the first alternative of
-Corollary~\ref{cor:tilted-cycles-have-transition-indices} cannot hold.
-Therefore the second alternative gives at least two indices \(q\) with
-\[
-  (m_{q-1})_x(m_q)_x\leq0
-\]
-and not both incident \(x\)-components zero.  Since no selected axis is
-vertical, both incident \(x\)-components are nonzero, so the inequality is
-strict:
+By
+Corollary~\ref{cor:no-tangential-transitions-one-sign-tangency} and the
+assumption that no selected axis is vertical, there are at least two indices
+\(q\) such that
 \[
   (m_{q-1})_x(m_q)_x<0.
 \]
