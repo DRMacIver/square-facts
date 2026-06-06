@@ -2441,6 +2441,54 @@ Since \(C^\ast\) is nonempty, this integer is at least \(2\), contradicting
 \(\rho(C)=1\).
 \end{proof}
 
+\begin{corollary}[Pure singular branch skeletons are controlled by cycle rank]
+\label{cor:pure-singular-branch-skeleton-cycle-rank-size}
+In the branch-skeleton alternative of
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}, let
+\[
+  \rho=|E(C^\ast)|-|V(C^\ast)|+1
+\]
+be the cycle rank of the skeleton.  Then \(\rho\geq2\), and
+\[
+  |V(C^\ast)|\leq2\rho-2,
+  \qquad
+  |E(C^\ast)|\leq3\rho-3.
+\]
+Thus, after degree-two transmitters have been suppressed, the size of a pure
+singular branch core is bounded linearly by its cycle rank.
+\end{corollary}
+
+\begin{proof}
+The inequality \(\rho\geq2\) is
+Corollary~\ref{cor:rank-one-pure-singular-supports-unbranched}.  Every vertex
+of \(C^\ast\) has degree at least \(3\), by
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}.  Therefore the
+handshaking identity gives
+\[
+  2|E(C^\ast)|
+  =
+  \sum_{v\in V(C^\ast)}\deg(v)
+  \geq
+  3|V(C^\ast)|.
+\]
+Since \(\rho=|E(C^\ast)|-|V(C^\ast)|+1\), we have
+\[
+  |E(C^\ast)|=|V(C^\ast)|+\rho-1.
+\]
+Substituting this in the handshaking inequality gives
+\[
+  2|V(C^\ast)|+2\rho-2\geq3|V(C^\ast)|,
+\]
+so \(|V(C^\ast)|\leq2\rho-2\).  The edge bound follows from
+\[
+  |E(C^\ast)|
+  =
+  |V(C^\ast)|+\rho-1
+  \leq
+  3\rho-3.
+\]
+\end{proof}
+
 \begin{corollary}[Pure singular simple cycles are signed projection-balanced]
 \label{cor:pure-singular-simple-cycles-signed-balance}
 In the situation of
@@ -4103,6 +4151,9 @@ branch skeleton of minimum degree \(3\).
 Corollary~\ref{cor:rank-one-pure-singular-supports-unbranched} adds that a
 rank-one pure singular support is necessarily in the unbranched case; genuine
 branch skeletons carry at least two independent cycles.
+Corollary~\ref{cor:pure-singular-branch-skeleton-cycle-rank-size} then makes
+cycle rank the remaining size parameter: a branch skeleton of rank \(\rho\)
+has at most \(2\rho-2\) branch vertices and \(3\rho-3\) skeleton edges.
 Lemma~\ref{lem:side-axis-charts-finite-local-cover} ensures that these
 side-axis charts can be taken from a finite local cover, so this is a finite
 branchwise obstruction rather than an additional global choice.
@@ -9463,6 +9514,9 @@ Corollary~\ref{cor:rank-one-pure-singular-supports-unbranched} says that
 rank-one support components always fall on the first side of this split, so
 branching pure singular obstructions must contain at least two independent
 cycles.
+Corollary~\ref{cor:pure-singular-branch-skeleton-cycle-rank-size} records the
+corresponding size control: after suppressing transmitters, a rank-\(\rho\)
+branch core has only \(O(\rho)\) vertices and edges.
 The simple-cycle subcase is already quite constrained:
 Corollary~\ref{cor:pure-singular-simple-triangles-impossible} removes lengths
 \(3\) and \(5\), while
