@@ -437,6 +437,43 @@ Definition~\ref{def:three-square-thresholds}; outside the strip regime, both
 sides of the rectangle may be at least \(1\), and different mechanisms can
 compete.
 
+\begin{proposition}[Center-distance strip lower bound]
+\label{prop:center-distance-strip-threshold-lower-bound}
+For \(k\geq1\) and \(0\leq a<1\),
+\[
+  \mathcal T_k(a)\geq (k-1)\sqrt{1-a^2}.
+\]
+Consequently, if \(\mathcal T_k\) has a left jump at \(a<1\), and
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x),
+\]
+then
+\[
+  c>(k-1)\sqrt{1-a^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(k\) centers lie in \(R_{a,b}\), with \(a<1\).  By
+Lemma~\ref{lem:center-distance}, the distance between any two distinct
+centers is at least \(1\).  Since the horizontal distance between any two
+centers is at most \(a\), their vertical distance is at least
+\[
+  \sqrt{1-a^2}.
+\]
+Order the centers by height.  The \(k-1\) consecutive vertical gaps in this
+ordering are all at least \(\sqrt{1-a^2}\), so
+\[
+  b\geq(k-1)\sqrt{1-a^2}.
+\]
+Taking the infimum over feasible heights gives the threshold lower bound.
+If there is a left jump at \(a\), then
+\[
+  c>\mathcal T_k(a)\geq(k-1)\sqrt{1-a^2},
+\]
+which proves the final assertion.
+\end{proof}
+
 \section{The local squeezing problem}
 
 The missing half of the continuity question can be isolated as a local
@@ -3330,6 +3367,12 @@ integer-grid condition
 \[
   k>\lceil a\rceil\,\lceil c\rceil .
 \]
+For thin fixed sides, Proposition~\ref{prop:center-distance-strip-threshold-lower-bound}
+adds the elementary but useful necessary condition
+\[
+  c>(k-1)\sqrt{1-a^2}\qquad(a<1),
+\]
+because all center pairs are at distance at least \(1\).
 Corollary~\ref{cor:left-limit-exact-sampled-lattice-capacity-needed-for-jump}
 strengthens this by replacing the average coset count with the largest actual
 coset in each sampled finite grid.
@@ -3351,7 +3394,8 @@ The companion scalar diagnostic
 \texttt{scripts/threshold\_jump\_shelf\_scan.py} samples possible pairs
 \((a,c)\) against these lower-left and construction-envelope obstructions,
 including the necessary existence of a threshold height \(b<c\) that is not
-already removed by the center-bound/grid-capacity criterion.  It also applies
+already removed by the center-bound/grid-capacity criterion or by the
+center-distance strip lower bound.  It also applies
 the stacked-boundary part of
 Corollary~\ref{cor:recursive-lower-bound-operations-obstruct-shelves} by
 feeding the exact small thresholds
@@ -3372,10 +3416,12 @@ deterministic run
 \texttt{--max-examples 0 --reason-limit 0},
 \end{gathered}
 \]
-the recursive stacked-boundary filter accounts for \(896\) additional
-rejections after the earlier scalar filters, including \(262\) at \(k=7\) and
-\(218\) at \(k=9\); the same run still leaves sampled survivors for every
-\(5\leq k\leq16\).
+the center-distance strip lower bound accounts for between \(11{,}726\) and
+\(12{,}800\) rejections for each fixed \(k\), and the recursive
+stacked-boundary filter accounts for \(896\) additional rejections after the
+earlier scalar filters, including \(262\) at \(k=7\) and \(218\) at \(k=9\).
+The same run still leaves sampled survivors for every \(5\leq k\leq16\),
+ranging from \(422\) survivors at \(k=15\) to \(3518\) at \(k=5\).
 In particular, every
 packing along the whole jump wall of
 Proposition~\ref{prop:jump-wall-obstruction} would have to be horizontally

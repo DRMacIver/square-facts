@@ -8,6 +8,7 @@ obstructions proved in the book:
 
 * exact strip ranges;
 * the diagonal position forced by the symmetric shelf;
+* the center-distance height lower bound in strips of width below one;
 * the need for some threshold height ``b < c`` not already removed by the
   center-bound/grid-capacity no-jump criterion;
 * integer-grid, rotated-lattice, and exact sampled-coset lower-left capacity;
@@ -273,6 +274,7 @@ def has_possible_threshold_height(
     low, high = interval
     if c > a + tolerance:
         low = max(low, a)
+    low = max(low, center_distance_height_lower_bound(a, k))
     if low >= high - tolerance:
         return False
 
@@ -299,6 +301,12 @@ def has_possible_threshold_height(
             return True
 
     return False
+
+
+def center_distance_height_lower_bound(width: float, k: int) -> float:
+    if k <= 1 or width >= 1.0:
+        return 0.0
+    return (k - 1) * math.sqrt(max(0.0, 1.0 - width * width))
 
 
 def violates_rotated_lattice(
@@ -716,6 +724,8 @@ def rejection_reason(
         return "fixed-side-exact-strip-range"
     if possible_shelf_height_interval(c, tolerance) is None:
         return "shelf-height-exact-strip-range"
+    if c <= center_distance_height_lower_bound(a, k) + tolerance:
+        return "center-distance-height-lower-bound"
     if not has_possible_threshold_height(a, c, k, tolerance):
         return "no-threshold-b-survives-center-tests"
     if (a + 1.0) * (c + 1.0) <= k + tolerance:
