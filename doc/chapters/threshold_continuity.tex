@@ -7528,6 +7528,77 @@ The reductions above suggest several ways of attacking the remaining
 continuity problem without committing to a full contact-graph atlas.  The most
 promising targets are structural: they try to rule out the inactive-minimizer
 normal form itself, rather than to classify all possible small examples.
+Here is the current working list, in roughly decreasing order of expected
+payoff.
+
+\begin{enumerate}
+\item
+\textbf{Turn the finite stress obstruction into a contradiction.}
+Corollary~\ref{cor:discontinuity-finite-stress-obstruction} is the cleanest
+target: every discontinuity gives an algebraic inactive minimizer, and every
+side-axis chart in a finite local cover carries one of three certificates:
+singular stress, tilted stressed cycle, or horizontal selected-axis spanning
+stress.  The most direct route to continuity is therefore to prove that none
+of these certificates is compatible with positive-width inactivity.
+
+\item
+\textbf{Understand singular stresses rather than enumerate singular charts.}
+The irregular alternative is the least geometric part of the current
+trichotomy.  A useful next theorem would convert any singular stress in a
+side-axis chart into either a genuine squeeze or one of the same normalized
+span-stress patterns that occur in the regular case.
+
+\item
+\textbf{Exploit the tilted-cycle circulation.}
+Tilted stressed contacts carry a vertical circulation, so they cannot appear
+as isolated bridges or leaves.  This suggests a local obstruction theorem for
+tilted cycles: angular stationarity, unit-square support geometry, and
+positive vertical circulation may force a deformation or an impossible sign
+pattern.
+
+\item
+\textbf{Exploit the horizontal-span alternative as a one-dimensional load
+path.}
+When the stressed spanning component has only horizontal selected axes, the
+stress behaves like horizontal cut flux through a tree or cyclic core.  The
+promising question is whether such a load path can exist while all vertical
+constraints remain inactive, especially once exposed leaves and free vertices
+are forced into axis-or-diagonal configurations.
+
+\item
+\textbf{Look for a global unjamming deformation.}
+Instead of following individual contact graphs, try to use the unused vertical
+height directly: expand slightly upward, rotate or translate tilted squares,
+and decrease horizontal span.  A successful theorem would probably imply the
+finite-order squeeze condition without discovering the squeeze by case
+analysis.
+
+\item
+\textbf{Use analytic branches only for identities, not for atlas chasing.}
+Semialgebraicity reduces a hypothetical jump wall to finitely many analytic
+branches after fixing exposed sets, side axes, and obstruction type.  The
+promising use of this is to differentiate branch equations and stress
+certificates until an invariant becomes impossible; the less promising use is
+to enumerate all branches point by point.
+
+\item
+\textbf{Use first-discontinuity recursion as a scalar amplifier.}
+If \(k\) is minimal with a jump, all lower thresholds are continuous.  That
+should make shelf and lower-left capacity obstructions sharper than they are
+in isolation, especially when combined with separated sums, block splits, and
+known exact small thresholds.
+
+\item
+\textbf{Use computation only to extract repeated certificates.}
+Numerical or LP searches should be aimed at finding recurring stress supports,
+sign patterns, and scalar survivor bands that suggest general lemmas.  A
+large catalogue of \(k=5\) contact cases would be evidence-gathering, not a
+credible proof strategy by itself.
+\end{enumerate}
+
+The rest of this subsection expands these items.  The common theme is that a
+counterexample should be treated as a variational equilibrium first and as a
+contact graph only second.
 
 \begin{enumerate}
 \item
