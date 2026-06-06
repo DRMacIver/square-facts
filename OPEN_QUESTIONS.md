@@ -199,18 +199,19 @@ attachment/cycle compatibility obstruction or a higher-order false obstruction
 that is invisible to the support-linear LP.
 
 There is one useful promotion from isolated chains to whole packings: if an
-isolated signed locked path has the unique global leftmost and rightmost
-centers, then a coefficient squeeze of the path squeezes the whole packing.
-Consequently a jump-wall packing can contain such an isolated globally
-spanning path only in the coefficient-extreme case.
+isolated signed locked path supplies a left-exposed and a right-exposed square,
+and every remaining nonpath contact component fails to span from the left side
+to the right side, then a coefficient squeeze of the path squeezes the whole
+packing.  Consequently a jump-wall packing can contain such an isolated
+globally spanning path only in the coefficient-extreme case.
 
 The current proof strategy should therefore not be to enumerate contact graphs
 one at a time.  The forest/simple-path subcase already shows why this would
 become another atlas-chasing problem: a left-to-right locked path and a
 bottom-to-top bracing path can coexist in one contact path, and the isolated
 chain squeeze lemmas still do not automatically become whole-packing squeezes
-once attachments, nonunique exposed centers, or other exposed components are
-present.  The more promising target is a structural theorem about the
+once attachments or other left-to-right spanning components are present.  The
+more promising target is a structural theorem about the
 certificates themselves.  Either a support-linear stress on a locked path/tree
 should force a recognizable higher-order false obstruction, such as an
 axis-parallel row/branch/cycle that is removed by a tilted-grid or

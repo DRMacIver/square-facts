@@ -3278,10 +3278,12 @@ exactly \(a>0\).  Suppose it contains a labelled chain
   Q_0,\ldots,Q_m
 \]
 satisfying the hypotheses of
-Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, where
-\(Q_0\) is the unique leftmost square of the whole packing and \(Q_m\) is the
-unique rightmost square of the whole packing.  Suppose also that every closed
-square on this chain is disjoint from every closed square not on the chain.
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.  Let
+\(L\) and \(R\) be the left-exposed and right-exposed square indices of the
+whole packing.  Assume \(Q_0\in L\) and \(Q_m\in R\).  Suppose also that every
+closed square on this chain is disjoint from every closed square not on the
+chain, and that no connected component of the contact graph induced by the
+nonchain squares meets both \(L\) and \(R\).
 If the coefficient condition in
 Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} holds,
 then the whole packing is left-squeezable.
@@ -3290,23 +3292,43 @@ then the whole packing is left-squeezable.
 \begin{proof}
 Use the deformation constructed in the proof of
 Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} on the
-chain, and keep every other square fixed.  The chain remains a valid
-subpacking and its horizontal center span decreases; its vertical center span
-is unchanged.
+chain.  This keeps \(Q_0\) fixed, keeps the vertical coordinates of the chain
+fixed, and decreases the chain's horizontal center span.  Choose one
+sufficiently small instance of this deformation, and write the decrease in the
+right endpoint coordinate as \(\eta>0\).
 
-Since each path square is closed-disjoint from each nonpath square at
-\(t=0\), all path--nonpath pairs remain interior-disjoint for sufficiently
-small positive \(t\).  Pairs of nonpath squares are unchanged.  Thus the
-deformed family is still a valid packing.
+Now treat the nonchain contact components as in
+Proposition~\ref{prop:contact-component-squeezing}.  For each connected
+component \(C\) of the contact graph induced by the nonchain squares, assign a
+horizontal translation
+\[
+  \nu_C=
+  \begin{cases}
+    1, & C\cap L\ne\emptyset,\\
+    -1, & C\cap R\ne\emptyset,\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+The hypothesis makes this well-defined.  Translate every square in \(C\) by
+\(\tau\nu_C(1,0)\), with \(0<\tau<\eta\) chosen sufficiently small.
 
-The uniqueness of the global leftmost and rightmost centers gives a positive
-horizontal gap between the exposed path endpoints and every nonpath center.
-For sufficiently small positive \(t\), no nonpath center becomes newly
-leftmost or rightmost, and the path endpoints remain the exposed endpoints of
-the deformed chain.  Since their separation has decreased from \(a\), the
-horizontal center span of the whole packing is \(<a\).  The vertical span
-changes continuously and is unchanged on the path, so this gives
-left-squeezability.
+Contacts inside each nonchain component are preserved exactly by the rigid
+translation.  Distinct nonchain components are closed-disjoint at \(t=0\), and
+every chain square is closed-disjoint from every nonchain square at \(t=0\).
+Since there are only finitely many such pairs, the chain deformation and the
+component translations preserve interior-disjointness for sufficiently small
+choices.
+
+It remains to check the horizontal span.  The chain still has left endpoint
+\(Q_0\) at the old left side and has right endpoint strictly to the left of
+the old right side.  Every nonchain component meeting \(L\) moves right, every
+nonchain component meeting \(R\) moves left, and every component meeting
+neither side has positive horizontal margin from both sides.  Choosing
+\(\tau\) and the chain deformation sufficiently small keeps all nonchain
+centers strictly between the old exposed sides except for those moved inward
+from an exposed side.  Hence the whole packing has horizontal center span
+strictly smaller than \(a\).  Its vertical center span is unchanged, so the
+packing is left-squeezable.
 \end{proof}
 
 \begin{corollary}[Jump walls have no isolated coefficient-squeezable lock path]
@@ -4999,8 +5021,9 @@ horizontal-axis option for negative coefficients, leaving only maximal
 horizontal support.  Finally,
 Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes} promotes the
 coefficient squeeze from the isolated chain to the whole packing when the path
-has the unique global leftmost and rightmost centers and no closed contact
-with the other squares.  Thus
+supplies a left-exposed and a right-exposed square, has no closed contact with
+the other squares, and every remaining contact component fails to span from
+the left side to the right side.  Thus
 Corollary~\ref{cor:jump-wall-isolated-lock-paths-coefficient-extreme} forces
 any such isolated jump-wall lock path to be coefficient-extreme.
 
