@@ -288,6 +288,11 @@ What is known:
   incident selected axis is exported to a neighbouring endpoint, then the
   fixed-normal support offset on the exported edge has sign opposite to the
   common tangential sign;
+- `cor:double-exported-side-transitions-support-offset-opposition` finishes
+  the local large-gate transport taxonomy: if both incident selected axes are
+  exported, then the two fixed-normal support offsets at the turning square
+  either both vanish, forcing both normals into chosen support-diagonal
+  directions, or have opposite signs;
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -339,6 +344,7 @@ Primary labels:
 - `cor:clean-transported-side-transitions-small-tangency`
 - `cor:clean-large-side-transitions-export-transport`
 - `cor:mixed-large-side-transitions-exported-support-sign`
+- `cor:double-exported-side-transitions-support-offset-opposition`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -414,9 +420,15 @@ forced support-offset signs can be arranged around every large gate without
 creating a tangential transition, vertical axis, or outside angular
 compensation.  The mixed-transport case is now constrained by
 `cor:mixed-large-side-transitions-exported-support-sign`; the remaining
-hardest local subcase is a large clean side gate where both incident selected
-axes are exported to their neighbouring endpoints, so both torque arms at the
-turning square are bounded fixed-normal support offsets.
+double-export subcase is constrained by
+`cor:double-exported-side-transitions-support-offset-opposition`.  Thus every
+large clean side gate is now in one of three local forms:
+
+1. double transport by the turning square is impossible;
+2. mixed export forces the exported support offset to have sign opposite to
+   the common tangential sign;
+3. double export forces opposite fixed-normal support offsets, unless both
+   incident normals are support-diagonal directions for the turning square.
 
 ## Horizontal Selected-Axis Spans
 

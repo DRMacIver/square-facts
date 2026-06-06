@@ -711,3 +711,49 @@ is not transported with \(Q_{r_q}\), that other arm is the fixed-normal term
   \varepsilon\,\rho_{r_q}(m_q)\cdot Jm_q<0 .
 \]
 \end{proof}
+
+\begin{corollary}[Double-exported side transitions have support-offset opposition]
+\label{cor:double-exported-side-transitions-support-offset-opposition}
+In the situation of
+Corollary~\ref{cor:clean-large-side-transitions-export-transport}, suppose
+that neither incident selected normal \(m_{q-1}\) nor \(m_q\) is transported
+with the turning square \(Q_{r_q}\).  Put
+\[
+  B_-=\rho_{r_q}(m_{q-1})\cdot Jm_{q-1},
+  \qquad
+  B_+=\rho_{r_q}(m_q)\cdot Jm_q .
+\]
+Then either \(B_-=B_+=0\), or \(B_-\) and \(B_+\) are nonzero with opposite
+signs.  In the zero case, each incident selected normal is parallel to the
+chosen support vector of \(Q_{r_q}\) for that normal, so both normals point in
+support-diagonal directions of the turning square on the chosen support-sign
+branches.
+\end{corollary}
+
+\begin{proof}
+The clean side-transition hypothesis rules out outside angular compensation
+at \(r_q\).  Hence
+Corollary~\ref{cor:isolated-normal-turning-torque-opposition} applies.  Since
+neither selected normal is transported with \(Q_{r_q}\), the two incident
+torque arms are precisely
+\[
+  \tau_- = B_-,
+  \qquad
+  \tau_+ = B_+ .
+\]
+The torque-opposition corollary therefore gives either \(B_-=B_+=0\), or
+nonzero opposite signs.
+
+If \(B_\pm=0\), then
+\[
+  \rho_{r_q}(m_\pm)\cdot Jm_\pm=0.
+\]
+The support vector \(\rho_{r_q}(m_\pm)\) is nonzero.  Thus it is parallel to
+\(m_\pm\).  Since the chosen support-sign branch satisfies
+\[
+  \rho_{r_q}(m_\pm)\cdot m_\pm=h_{r_q}(m_\pm)>0,
+\]
+the parallel direction is the positive support-vector direction.  These
+directions are exactly the corner-support, or support-diagonal, directions of
+the turning square on the chosen branches.
+\end{proof}

@@ -146,7 +146,10 @@ arranged around every large gate without creating a tangential transition,
 vertical axis, or outside angular compensation.  In the mixed case, where
 exactly one incident axis is exported, the exported fixed-normal support
 offset has sign opposite to the common tangential sign.  Thus large clean
-gates now impose support-sign data, not only endpoint-transport data.
+gates now impose support-sign data, not only endpoint-transport data.  In the
+double-export case, the two fixed-normal support offsets must either oppose in
+sign or vanish together, and the zero case forces both selected normals into
+support-diagonal directions of the turning square.
 
 ### 5. Dual Height-Slack Certificate
 

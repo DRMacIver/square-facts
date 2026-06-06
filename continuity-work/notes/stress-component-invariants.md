@@ -109,6 +109,10 @@ Tilted-cycle branch:
   large clean side transition exports exactly one incident selected axis, then
   the fixed-normal support offset on that exported edge has sign opposite to
   the common tangential sign;
+- `cor:double-exported-side-transitions-support-offset-opposition` says that
+  if both incident axes are exported, then the two fixed-normal support
+  offsets at the turning square either both vanish, forcing support-diagonal
+  incident normals, or have opposite signs;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
@@ -181,8 +185,9 @@ Horizontal-span branch:
    transport pattern at large-tangency gates: the selected axis must be
    exported to a neighbouring endpoint on at least one side of the gate.  In
    the mixed case, the exported support offset now has a forced sign; in the
-   double-export case, both incident torque arms are bounded fixed-normal
-   support offsets.
+   double-export case, the two bounded fixed-normal support offsets must
+   oppose in sign unless both incident normals are support-diagonal directions
+   for the turning square.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.
