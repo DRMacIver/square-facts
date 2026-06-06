@@ -2581,9 +2581,10 @@ Suppose that \(\mathcal T_5\) has a left jump at \(a>0\), and put
 \]
 Then one of the following alternatives holds:
 \begin{enumerate}
-\item \(1<a\leq2\) and \(1<c\leq2\);
-\item \(\tau<a<1/\sqrt2\) and \(2\sqrt2<c\leq4\);
-\item \(\tau<c\leq1/\sqrt2\) and \(2\sqrt2\leq a\leq4\).
+\item \(1<a\leq2\) and \(1\leq b<c\leq2\);
+\item \(\tau<a<1/\sqrt2\) and
+  \(4\sqrt{1-a^2}\leq b<c\leq4\);
+\item \(\tau\leq b<c\leq1/\sqrt2\) and \(2\sqrt2\leq a\leq4\).
 \end{enumerate}
 Moreover, in the first alternative
 \[
@@ -2638,11 +2639,14 @@ Corollary~\ref{cor:left-limit-rotated-lattice-capacity-needed-for-jump} gives
   \lceil a\rceil\lceil c\rceil\leq4.
 \]
 If \(a>1\) and \(c>1\), then both ceilings are at least \(2\), so both are
-exactly \(2\).  This gives the first alternative.
+exactly \(2\).  Since \(c>1\), the shelf-height exclusion above forces
+\(b\geq1\).  This gives the first alternative.
 
 Suppose next that \(\tau<a<1/\sqrt2\).  The center-distance strip lower bound,
 Proposition~\ref{prop:center-distance-strip-threshold-lower-bound}, gives
 \[
+  b=\mathcal T_5(a)\geq4\sqrt{1-a^2},
+  \qquad
   c>4\sqrt{1-a^2}>2\sqrt2 .
 \]
 Since \(\lceil a\rceil=1\), the displayed integer-grid inequality gives
