@@ -2407,6 +2407,45 @@ chart in the finite local cover at that witness to satisfy at least one of the
 three listed alternatives.  This contradicts the assumed exclusions.
 \end{proof}
 
+\begin{corollary}[Forest side-axis charts reduce to support signs or horizontal spans]
+\label{cor:forest-side-axis-chart-obstruction-reduction}
+Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
+minimizer be chosen as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Fix a side-axis
+smooth active chart from the finite local cover of
+Lemma~\ref{lem:side-axis-charts-finite-local-cover}.  If the graph of active
+side-axis separation margins in this chart is a forest, then at least one of
+the following alternatives holds.
+\begin{enumerate}
+\item The chart is irregular and carries a finite singular stress certificate
+supported only on active support-sign constraints.
+\item The chart carries either a normalized KKT span stress or a positive-load
+normalized singular stress whose stress-support component meets both exposed
+sides, has positive total support multiplier on each side, and every stressed
+edge in that component has horizontal selected side axis.
+\end{enumerate}
+In particular, if such a forest chart has no active support-sign constraints,
+then only the horizontal selected-axis spanning alternative can occur.
+\end{corollary}
+
+\begin{proof}
+Apply Corollary~\ref{cor:discontinuity-finite-stress-obstruction} to the
+chosen chart.  In the first alternative there is a pure internal singular
+stress.  Its positive separation support is a subgraph of the active
+separation graph, hence a forest.  By
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}, every positive
+separation edge would have to lie on a cycle, so there are no positive
+separation coefficients.  The left- and right-support coefficients already
+vanish in this alternative, leaving only active support-sign constraints.
+
+The tilted-cycle alternative cannot occur because a tilted selected-axis cycle
+is in particular a cycle in the active separation graph.  The only remaining
+possibility is therefore the horizontal selected-axis spanning alternative.
+If there are no active support-sign constraints, the first alternative would
+have all coefficients equal to \(0\), contradicting the definition of a
+singular stress certificate.
+\end{proof}
+
 \begin{corollary}[Tree stress edges are horizontal cut fluxes]
 \label{cor:tree-stress-edges-carry-cut-flux}
 In the situation of
@@ -2985,6 +3024,10 @@ by Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.
 Lemma~\ref{lem:side-axis-charts-finite-local-cover} ensures that these
 side-axis charts can be taken from a finite local cover, so this is a finite
 branchwise obstruction rather than an additional global choice.
+Corollary~\ref{cor:forest-side-axis-chart-obstruction-reduction} records the
+acyclic consequence: in a forest side-axis chart, the singular obstruction is
+support-sign-only, and if there are no active support-sign constraints then
+the only remaining obstruction is a horizontal selected-axis spanning stress.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -7701,9 +7744,11 @@ remains is the pure internal singularity: a finite nonnegative dependence
 among active separations and support-sign constraints, with no left or right
 support load.  Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}
 shows that if such a singularity uses any separation margin, then every
-positive separation edge lies on a cycle.  A useful next theorem would convert
-that support-sign-only or cyclic internal singularity into either a genuine
-squeeze or an impossible local degeneracy.
+positive separation edge lies on a cycle, and
+Corollary~\ref{cor:forest-side-axis-chart-obstruction-reduction} removes even
+that possibility on forest charts.  A useful next theorem would convert the
+remaining support-sign-only or cyclic internal singularity into either a
+genuine squeeze or an impossible local degeneracy.
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
@@ -7771,10 +7816,12 @@ certificate supported on singular active constraints.  Corollary~\ref{cor:regula
 removes the abnormal alternative in any regular smooth active chart.  The
 remaining irregular alternative is also finite:
 Proposition~\ref{prop:irregular-active-chart-singular-stress} turns it into a
-singular stress certificate.  The desired next theorem would say that every
-such singular stress already gives a squeeze, and that no normalized span
-stress can occur unless the packing falls into one of the already excluded
-axis-parallel or locally squeezable regimes.
+singular stress certificate.  Positive-load singular stresses reduce to the
+same span-stress alternatives, and pure internal singular stresses have cyclic
+separation support.  Thus the desired next theorem would say that the
+remaining support-sign-only or cyclic internal singularity already gives a
+squeeze, and that no normalized span stress can occur unless the packing falls
+into one of the already excluded axis-parallel or locally squeezable regimes.
 Proposition~\ref{prop:normalized-span-stress-force-balance} and
 Corollary~\ref{cor:normalized-span-stress-cut-balance} give the geometric form
 of that target: a normalized contact-force equilibrium transmitting one unit
