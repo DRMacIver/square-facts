@@ -2051,6 +2051,76 @@ an endpoint and coefficient \(2\) otherwise.  Hence the chain is
 left-squeezable.
 \end{proof}
 
+\begin{proposition}[Projection-touching chains with a tilted square squeeze]
+\label{prop:projection-touching-chain-squeezes}
+Let \(m\geq1\), and let \(Q_0,\ldots,Q_m\) be a chain of unit squares with
+centers \(P_i=(x_i,y_i)\).  Let \(h_i\) be the horizontal support radius of
+\(Q_i\), so that the horizontal projection of \(Q_i\) is an interval of radius
+\(h_i\) about \(x_i\).  Suppose that
+\[
+  x_0<x_1<\cdots<x_m
+\]
+and that consecutive horizontal projections just touch:
+\[
+  x_{i+1}-x_i=h_i+h_{i+1}\qquad(0\leq i<m).
+\]
+If \(h_q>1/2\) for at least one index \(q\), then this chain packing is
+left-squeezable in its center bounding rectangle.
+\end{proposition}
+
+\begin{proof}
+Choose an angle parameter \(\theta_q\in(0,\pi/2)\) for the square \(Q_q\), so
+that
+\[
+  h_q=\frac{\cos\theta_q+\sin\theta_q}{2}.
+\]
+For small \(t\geq0\), put
+\[
+  \theta_q(t)=
+  \begin{cases}
+    \theta_q-t, & \theta_q<\pi/4,\\
+    \theta_q+t, & \theta_q\geq\pi/4,
+  \end{cases}
+\]
+and let \(h_q(t)\) be the corresponding horizontal support radius.  Then
+\(h_q(t)<h_q\) for every sufficiently small positive \(t\); the decrease is
+quadratic only in the case \(\theta_q=\pi/4\).  Keep every other square
+orientation fixed, and write \(h_i(t)=h_i\) for \(i\ne q\).
+
+Now keep all vertical coordinates fixed and rebuild the horizontal coordinates
+from the same touching-projection recurrence:
+\[
+  x_0(t)=x_0,\qquad
+  x_{i+1}(t)-x_i(t)=h_i(t)+h_{i+1}(t).
+\]
+For adjacent squares, the horizontal projections just touch.  For
+\(j\geq i+2\), the horizontal projection margin is
+\[
+  x_j(t)-x_i(t)-h_i(t)-h_j(t)
+  =
+  2\sum_{i<r<j} h_r(t)>0.
+\]
+Thus the horizontal projections of any two nonadjacent squares have disjoint
+interiors, while adjacent projections have disjoint interiors by construction.
+Hence all square interiors remain disjoint.
+
+The vertical center span is unchanged.  The horizontal center span is
+\[
+  x_m(t)-x_0(t)
+  =
+  h_0(t)+h_m(t)+2\sum_{0<r<m}h_r(t),
+\]
+which is strictly smaller for small positive \(t\), because \(h_q(t)<h_q\) and
+the coefficient of \(h_q(t)\) in this expression is either \(1\) or \(2\).
+This gives packings in rectangles of the same height and strictly smaller
+width, so the chain is left-squeezable in its center bounding rectangle.
+\end{proof}
+
+The proposition is deliberately an isolated-chain statement.  Branches or
+cycles attached to such a chain can impose compatibility conditions on the
+same support-radius changes; those are the conditions measured below by the
+horizontal-lock potential graph.
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -3318,10 +3388,11 @@ itself, a plausible jump mechanism; it still has to evade the stronger
 rotating-squeeze deformation and the basic scalar shelf filters.  This is
 consistent with
 Proposition~\ref{prop:mixed-horizontal-lock-triple-squeezes} and
-Proposition~\ref{prop:alternating-horizontal-lock-chain-squeezes}: the
-smallest mixed locked path, and more generally every isolated alternating
-horizontal-lock chain with a tilted square, is already a finite-order false
-obstruction.
+Propositions~\ref{prop:alternating-horizontal-lock-chain-squeezes}
+and~\ref{prop:projection-touching-chain-squeezes}: the smallest mixed locked
+path, every isolated alternating horizontal-lock chain with a tilted square,
+and more generally every isolated monotone projection-touching chain with a
+non-axis-parallel square are already finite-order false obstructions.
 
 The saved witness candidates in \texttt{witnesses/candidates} also give no
 current obstruction to the local criteria: running
