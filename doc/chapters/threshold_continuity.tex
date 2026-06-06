@@ -3270,6 +3270,62 @@ contrapositive of the geometric coefficient test.  It removes the
 away from the horizontal-support minimum.
 \end{proof}
 
+\begin{corollary}[Isolated spanning path squeezes promote]
+\label{cor:isolated-spanning-path-squeeze-promotes}
+Let a finite packing have centers in \(R_{a,b}\), with horizontal center span
+exactly \(a>0\).  Suppose it contains a labelled chain
+\[
+  Q_0,\ldots,Q_m
+\]
+satisfying the hypotheses of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, where
+\(Q_0\) is the unique leftmost square of the whole packing and \(Q_m\) is the
+unique rightmost square of the whole packing.  Suppose also that every closed
+square on this chain is disjoint from every closed square not on the chain.
+If the coefficient condition in
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} holds,
+then the whole packing is left-squeezable.
+\end{corollary}
+
+\begin{proof}
+Use the deformation constructed in the proof of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} on the
+chain, and keep every other square fixed.  The chain remains a valid
+subpacking and its horizontal center span decreases; its vertical center span
+is unchanged.
+
+Since each path square is closed-disjoint from each nonpath square at
+\(t=0\), all path--nonpath pairs remain interior-disjoint for sufficiently
+small positive \(t\).  Pairs of nonpath squares are unchanged.  Thus the
+deformed family is still a valid packing.
+
+The uniqueness of the global leftmost and rightmost centers gives a positive
+horizontal gap between the exposed path endpoints and every nonpath center.
+For sufficiently small positive \(t\), no nonpath center becomes newly
+leftmost or rightmost, and the path endpoints remain the exposed endpoints of
+the deformed chain.  Since their separation has decreased from \(a\), the
+horizontal center span of the whole packing is \(<a\).  The vertical span
+changes continuously and is unchanged on the path, so this gives
+left-squeezability.
+\end{proof}
+
+\begin{corollary}[Jump walls have no isolated coefficient-squeezable lock path]
+\label{cor:jump-wall-no-isolated-coefficient-squeezable-lock-path}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, no
+jump-wall packing in \(R_{a,y}\), \(b\leq y<c\), contains an isolated
+globally spanning chain, in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}, satisfying the
+coefficient condition of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}.
+\end{corollary}
+
+\begin{proof}
+If such a chain existed, then
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes} would make the
+packing left-squeezable.  This contradicts the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
