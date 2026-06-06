@@ -10,6 +10,7 @@ obstructions proved in the book:
 * the diagonal position forced by the symmetric shelf;
 * the center-distance height lower bound in strips of width below one;
 * ordered small-block lower bounds from the exact thresholds for ``k <= 4``;
+* the middle-line chord strip lower bound;
 * the need for some threshold height ``b < c`` not already removed by the
   center-bound/grid-capacity no-jump criterion;
 * integer-grid, rotated-lattice, and exact sampled-coset lower-left capacity;
@@ -275,7 +276,7 @@ def has_possible_threshold_height(
     low, high = interval
     if c > a + tolerance:
         low = max(low, a)
-    low = max(low, ordered_small_block_height_lower_bound(a, k))
+    low = max(low, shelf_height_lower_bound(a, k))
     if low >= high - tolerance:
         return False
 
@@ -293,7 +294,7 @@ def has_possible_threshold_height(
         upper = min(high, float(r + 1))
         if lower >= upper - tolerance:
             continue
-        if ordered_small_block_height_lower_bound(upper, k) > a + tolerance:
+        if shelf_height_lower_bound(upper, k) > a + tolerance:
             continue
 
         beta_sup = upper - r
@@ -312,6 +313,14 @@ def center_distance_height_lower_bound(width: float, k: int) -> float:
     return (k - 1) * math.sqrt(max(0.0, 1.0 - width * width))
 
 
+def middle_line_chord_height_lower_bound(width: float, k: int) -> float:
+    if k <= 1 or width >= 1.0:
+        return 0.0
+    disk_gap = math.sqrt(max(0.0, 1.0 - width * width))
+    chord_length = min(1.0, math.sqrt(2.0) - width)
+    return disk_gap + (k - 2) * chord_length
+
+
 def ordered_small_block_height_lower_bound(width: float, k: int) -> float:
     gaps = k - 1
     if gaps <= 0:
@@ -327,6 +336,14 @@ def ordered_small_block_height_lower_bound(width: float, k: int) -> float:
             for block_gaps in range(1, min(3, index) + 1)
         )
     return best[gaps]
+
+
+def shelf_height_lower_bound(width: float, k: int) -> float:
+    return max(
+        center_distance_height_lower_bound(width, k),
+        middle_line_chord_height_lower_bound(width, k),
+        ordered_small_block_height_lower_bound(width, k),
+    )
 
 
 def violates_rotated_lattice(
@@ -744,6 +761,8 @@ def rejection_reason(
         return "fixed-side-exact-strip-range"
     if possible_shelf_height_interval(c, tolerance) is None:
         return "shelf-height-exact-strip-range"
+    if c <= middle_line_chord_height_lower_bound(a, k) + tolerance:
+        return "middle-line-chord-height-lower-bound"
     if c <= ordered_small_block_height_lower_bound(a, k) + tolerance:
         return "ordered-small-block-height-lower-bound"
     if c <= center_distance_height_lower_bound(a, k) + tolerance:

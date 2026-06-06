@@ -3414,6 +3414,12 @@ Proposition~\ref{prop:ordered-block-threshold-lower-bound} strengthens this
 kind of lower-bound test by sorting centers by height and applying the known
 small thresholds to consecutive blocks; the scalar scan uses the exact
 \(\mathcal T_2,\mathcal T_3,\mathcal T_4\) formulas this way.
+The middle-line chord obstruction, Theorem~\ref{thm:middle-line-chord-strip},
+adds another strip lower bound:
+\[
+  c> \sqrt{1-a^2}+(k-2)\min\{1,\sqrt2-a\}
+  \qquad(0\leq a<1).
+\]
 Corollary~\ref{cor:left-limit-exact-sampled-lattice-capacity-needed-for-jump}
 strengthens this by replacing the average coset count with the largest actual
 coset in each sampled finite grid.
@@ -3436,8 +3442,8 @@ The companion scalar diagnostic
 \((a,c)\) against these lower-left and construction-envelope obstructions,
 including the necessary existence of a threshold height \(b<c\) that is not
 already removed by the center-bound/grid-capacity criterion or by the
-ordered small-block lower bound, both at width \(a\) and along the symmetric
-shelf where \(\mathcal T_k(y)=a\).  It also applies
+ordered small-block and middle-line chord lower bounds, both at width \(a\)
+and along the symmetric shelf where \(\mathcal T_k(y)=a\).  It also applies
 the stacked-boundary part of
 Corollary~\ref{cor:recursive-lower-bound-operations-obstruct-shelves} by
 feeding the exact small thresholds
@@ -3458,8 +3464,9 @@ deterministic run
 \texttt{--max-examples 0 --reason-limit 0},
 \end{gathered}
 \]
-the ordered small-block lower bound accounts for between \(14{,}240\) and
-\(15{,}977\) rejections for each fixed \(k\), and the recursive
+the middle-line chord lower bound accounts for between \(11{,}982\) and
+\(12{,}800\) rejections for each fixed \(k\), the ordered small-block lower
+bound accounts for between \(2107\) and \(3995\) more, and the recursive
 stacked-boundary filter accounts for \(896\) additional rejections after the
 earlier scalar filters, including \(262\) at \(k=7\) and \(218\) at \(k=9\).
 The same run still leaves sampled survivors for every \(5\leq k\leq16\),

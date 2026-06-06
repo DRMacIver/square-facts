@@ -155,9 +155,10 @@ exact sampled-coset, diagonal-chain, alternating-chain, odd two-column,
 tiled corner-center, and rectangular sheared-grid obstructions, together with
 the diagonal shelf position, exact small thresholds for `k <= 4` inside the
 recursive filters, the ordered small-block lower bound from the exact
-thresholds for `k <= 4` at the threshold point and along the symmetric shelf,
-the recursive stacked-boundary obstruction, and the catalogued finite
-layered-row construction points, to possible `(a,c)` shelf corners.  The opt-in
+thresholds for `k <= 4`, the middle-line chord strip lower bound at the
+threshold point and along the symmetric shelf, the recursive stacked-boundary
+obstruction, and the catalogued finite layered-row construction points, to
+possible `(a,c)` shelf corners.  The opt-in
 `--recursive-separated-samples` filter samples the
 separated-sum obstruction but did not introduce a `recursive-separated-sum`
 rejection in the bounded run
@@ -168,8 +169,9 @@ the generated layered-row point sampler enabled, the bounded run with
 `--layered-row-angle-samples 12`, and `--layered-row-offset-denominator 3`
 produced no additional rejections beyond the current filters.  With
 `--k-min 5 --k-max 16 --samples 80 --max-examples 0 --reason-limit 0`, the
-ordered small-block lower bound accounts for between 14,240 and 15,977
-rejections for each fixed `k`, and the stacked-boundary filter accounts for
+middle-line chord lower bound accounts for between 11,982 and 12,800
+rejections for each fixed `k`, the ordered small-block lower bound accounts
+for between 2107 and 3995 more, and the stacked-boundary filter accounts for
 896 additional rejections after the earlier scalar filters.  Sampled survivors
 remain for every `5 <= k <= 16`, ranging from 264 at `k = 12` to 546 at
 `k = 5`.  The survivors should be read as a to-do list for sharper lower
