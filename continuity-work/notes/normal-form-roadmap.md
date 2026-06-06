@@ -326,9 +326,9 @@ remaining horizontal-span cases.
 ## Practical Next Artifacts
 
 - `rigidity-dictionary.md`: translate active-chart/KKT terms into tensegrity
-  and jamming terms.
+  and jamming terms.  This now exists and should be refined as the relevant
+  rigidity literature is read more carefully.
 - `pure-singular-targets.md`: list the low-rank core equations and the exact
   scalar identities needed to rule them out.
 - `horizontal-span-targets.md`: separate tree, cyclic-core, and attachment
   cases, with a proposed squeeze target for each.
-

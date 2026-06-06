@@ -67,6 +67,9 @@ A stronger dual theorem might say that every zero-height-load certificate
 either reduces to the trichotomy above or directly produces a width-decreasing
 perturbation.
 
+The working translation to rigidity and jamming language is in
+`rigidity-dictionary.md`.
+
 ### 6. First-Jump Symmetry
 
 If `k` is the first discontinuous threshold, all lower thresholds are
