@@ -2304,6 +2304,39 @@ impossible because \(c_e>0\) and \(n_e\) is a unit vector.  Hence \(H\) has no
 bridges, and every edge of a finite bridgeless graph lies on a cycle.
 \end{proof}
 
+\begin{corollary}[Degree-two pure singular vertices transmit one coefficient]
+\label{cor:degree-two-pure-singular-vertices-transmit}
+In the situation of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}, let \(r\) be a
+vertex of the positive separation support \(H\) with degree \(2\) in \(H\).
+If \(e\) and \(f\) are the two positive-coefficient separation edges incident
+to \(r\), then
+\[
+  c_e=c_f,
+\]
+and the selected side axes \(n_e,n_f\) are parallel as unoriented lines.
+Consequently every maximal path in \(H\) whose internal vertices have degree
+\(2\) carries one common singular coefficient and one common unoriented
+selected-axis direction.
+\end{corollary}
+
+\begin{proof}
+At \(r\), the center coefficient equation from the proof of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic} has only the two
+incident positive-coefficient separation terms:
+\[
+  \sigma_e c_e n_e+\sigma_f c_f n_f=0,
+  \qquad \sigma_e,\sigma_f\in\{-1,1\}.
+\]
+Here \(c_e,c_f>0\), and \(n_e,n_f\) are unit vectors.  Hence
+\[
+  c_e n_e=\pm c_f n_f,
+\]
+so \(c_e=c_f\) and the two selected axes are parallel as unoriented lines.
+Iterating this local conclusion along a maximal degree-two path gives the
+constant-coefficient and common-axis assertion.
+\end{proof}
+
 \begin{corollary}[Degree-two pure singular components have parallel axes]
 \label{cor:degree-two-pure-singular-components-parallel}
 In the situation of
@@ -2320,24 +2353,53 @@ one common unoriented direction.
 \end{corollary}
 
 \begin{proof}
-At a vertex \(r\) of \(C\), exactly two positive-coefficient separation edges
-of \(H\) are incident to \(r\); call them \(e\) and \(f\).  The center
-coefficient equation in the proof of
-Corollary~\ref{cor:pure-internal-singular-stresses-cyclic} therefore has the
-form
-\[
-  \sigma_e c_e n_e+\sigma_f c_f n_f=0,
-  \qquad \sigma_e,\sigma_f\in\{-1,1\}.
-\]
-Here \(c_e,c_f>0\) and \(n_e,n_f\) are unit vectors.  Hence
-\[
-  c_e n_e=\pm c_f n_f,
-\]
-so \(c_e=c_f\) and the two selected side axes are parallel as unoriented
-lines.  Since \(C\) is connected, propagating this conclusion from vertex to
-vertex gives a common coefficient and a common unoriented selected axis on
-all edges of \(C\).  The final assertion is just the horizontal/tilted
-specialization of this common-axis conclusion.
+Apply
+Corollary~\ref{cor:degree-two-pure-singular-vertices-transmit} at every
+vertex of \(C\).  Since \(C\) is connected, propagating the local conclusion
+from vertex to vertex gives a common coefficient and a common unoriented
+selected axis on all edges of \(C\).  The final assertion is just the
+horizontal/tilted specialization of this common-axis conclusion.
+\end{proof}
+
+\begin{corollary}[Pure singular supports have branch skeletons]
+\label{cor:pure-singular-supports-branch-skeletons}
+In the situation of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}, let \(C\) be a
+connected component of the positive separation support \(H\).  Then exactly
+one of the following alternatives holds.
+\begin{enumerate}
+\item Every vertex of \(C\) has degree \(2\).  In this case all edges of
+  \(C\) have one common singular coefficient and one common unoriented
+  selected-axis direction.
+\item Contract every maximal path whose internal vertices have degree \(2\)
+  in \(C\).  The resulting quotient \(C^\ast\) has no leaves and no
+  degree-two vertices; hence every vertex of \(C^\ast\) has degree at least
+  \(3\).  Each edge of \(C^\ast\) represents a path in \(C\) whose edges carry
+  one common singular coefficient and one common unoriented selected-axis
+  direction.
+\end{enumerate}
+Thus a pure internal singular separation support is either an unbranched
+common-axis cycle component, already governed by
+Corollary~\ref{cor:pure-singular-simple-cycles-signed-balance} in the simple
+cycle case, or it has a genuine branch skeleton of minimum degree \(3\).
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}, the component
+\(C\) has no bridge edges.  In particular it has no leaves.  If every vertex
+has degree \(2\), then
+Corollary~\ref{cor:degree-two-pure-singular-components-parallel} gives the
+first alternative.
+
+Otherwise contract the maximal paths whose internal vertices have degree
+\(2\).  The vertices not absorbed into the interiors of these contracted paths
+are precisely the vertices of \(C\) whose degree is not \(2\).  Since \(C\) has
+no leaves, each such vertex has degree at least \(3\), and this is its degree
+in the quotient \(C^\ast\), counted with the incident contracted paths.  Hence
+every quotient vertex has degree at least \(3\).  Finally,
+Corollary~\ref{cor:degree-two-pure-singular-vertices-transmit} gives the
+constant coefficient and common selected-axis direction along each contracted
+path.
 \end{proof}
 
 \begin{corollary}[Pure singular simple cycles are signed projection-balanced]
@@ -3991,6 +4053,14 @@ stresses have already been normalized into the last two alternatives by
 Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress};
 the remaining pure internal singular stresses have cyclic separation support
 by Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.
+The degree-two part of such a support is not an independent source of
+complexity:
+Corollary~\ref{cor:degree-two-pure-singular-vertices-transmit} says that a
+degree-two pure singular vertex merely transmits one coefficient and one
+unoriented selected-axis direction, and
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons} contracts those
+runs to leave either a common-axis unbranched cycle component or a genuine
+branch skeleton of minimum degree \(3\).
 Lemma~\ref{lem:side-axis-charts-finite-local-cover} ensures that these
 side-axis charts can be taken from a finite local cover, so this is a finite
 branchwise obstruction rather than an additional global choice.
@@ -9343,6 +9413,10 @@ Corollary~\ref{cor:forest-side-axis-chart-obstruction-reduction} removes even
 that possibility on forest charts.  A useful next theorem would convert the
 remaining support-sign-only or cyclic internal singularity into either a
 genuine squeeze or an impossible local degeneracy.
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons} reduces the
+positive-separation part further: after suppressing degree-two transmitters,
+one is left either with an unbranched common-axis cycle or with a branching
+core of minimum degree \(3\).
 The simple-cycle subcase is already quite constrained:
 Corollary~\ref{cor:pure-singular-simple-triangles-impossible} removes lengths
 \(3\) and \(5\), while
