@@ -37,6 +37,10 @@ interval and hence a jump.
 The same reduction can be made algebraic:
 
 - the jump width, jump value, and left limit are real algebraic;
+- fixed active types have semialgebraic realization regions, and their lower
+  height boundaries are piecewise algebraic;
+- bare contact graphs inherit the same algebraic-height statement only after
+  taking a finite union over compatible active types;
 - the inactive minimizer can be chosen with algebraic center and orientation
   coordinates;
 - the shelf data `B < Y` can be chosen algebraic with
@@ -46,12 +50,19 @@ Primary labels:
 
 - `cor:threshold-jump-data-algebraic`
 - `cor:threshold-flat-interval-data-algebraic`
+- `prop:fixed-active-type-algebraic-heights`
+- `cor:fixed-contact-graph-algebraic-height`
+- `rem:contact-graphs-active-types`
 - `prop:jump-inactive-width-minimizer`
 - `prop:inactive-minimizers-flat-threshold-intervals`
 - `cor:algebraic-inactive-minimizer-witnesses`
 
 Consequence: a counterexample is not a transcendental or limiting pathology.
 It is a finite algebraic event with a globally minimal slack-height packing.
+The polynomial-root analogy from square-in-square work is therefore useful
+only after refining from a contact graph to an active type: side-axis choices,
+support signs, accidental extra contacts, and exposed boundary coordinates
+are part of the finite algebraic branch data.
 
 ## Variational Stress Reduction
 

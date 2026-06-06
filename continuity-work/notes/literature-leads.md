@@ -108,13 +108,15 @@ branch switches live.
   vocabulary remains relevant.
   Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC6405455/>.
 
-Next useful follow-up:
+Status in the notes:
 
-Write a short proposition in `tex/01-threshold-basics.tex` stating the
-active-type semialgebraicity/algebraic-branch fact.  It should avoid claiming
-that a single abstract contact graph determines one polynomial.  The right
-object is a finite family of active charts whose projected lower envelope gives
-the branch.
+This has been incorporated into `tex/01-threshold-basics.tex` as
+`prop:fixed-active-type-algebraic-heights`,
+`cor:fixed-contact-graph-algebraic-height`, and
+`rem:contact-graphs-active-types`.  The remaining useful follow-up is not to
+enumerate the resulting branches, but to ask whether their discriminants or
+limiting active-type changes can identify the finite inactive-minimizer walls
+that the stress analysis still has to rule out.
 
 ## Exact Unit-Square Packing
 
