@@ -195,6 +195,10 @@ normal-direction statement in the `(A_b, (n_b)_x)` plane.  The companion
 formula `lem:external-blocker-corridor-work-formula` expands `A_b` into
 selected center work and selected angular work, giving the next geometric
 quantity to control.
+The one-contact part is now filtered by
+`cor:one-contact-external-cores-explicit` and
+`cor:no-bad-normal-work-no-one-contact-core`: only bad-normal contacts with
+nonpositive selected-square work can support a one-contact core.
 
 Target theorem shape:
 
@@ -232,6 +236,9 @@ Useful local data to extract:
 - in the two-contact branch, which contact supplies nonpositive corridor work
   and which supplies the component-translation sign compensation, using
   `lem:external-blocker-corridor-work-formula` to interpret the work term;
+- before the two-contact branch, whether the selected corridor squeeze makes
+  all one-contact-compatible bad-normal work positive, which would remove the
+  one-contact alternative by `cor:no-bad-normal-work-no-one-contact-core`;
 - in the three-contact branch, whether the positive balanced circuit can be
   interpreted as a local stress that forces an off-path spanning component or
   a simultaneous inward move.

@@ -107,7 +107,10 @@ coefficient with the horizontal component of the blocker normal, so the next
 external-blocker attack can talk about one, two, or three contact normals
 rather than abstract `c_b` signs.  The paired formula
 `lem:external-blocker-corridor-work-formula` similarly expands the
-nonpositive `A_b` condition into selected center and angular work.
+nonpositive `A_b` condition into selected center and angular work.  The
+one-contact filter `cor:no-bad-normal-work-no-one-contact-core` records the
+first concrete target: make every bad-normal contact have positive selected
+work, then the external obstruction must be at least two-contact.
 
 ### 4. Tilted Cycles
 

@@ -1,0 +1,79 @@
+\begin{definition}[One-contact-compatible external blockers]
+\label{def:one-contact-compatible-external-blockers}
+Work in the normal-coordinate setting of
+Corollary~\ref{cor:external-blocker-cores-normal-coordinates}.  An external
+blocker contact \(b\) incident to an off-corridor component \(D\) is
+\emph{one-contact-compatible} if its oriented separating normal \(n_b\)
+satisfies
+\[
+  (n_b)_x
+  \begin{cases}
+    \leq0, & D \text{ left-only},\\
+    \geq0, & D \text{ right-only},\\
+    =0, & D \text{ interior}.
+  \end{cases}
+\]
+It is a \emph{one-contact candidate} for the chosen corridor squeeze if, in
+addition, \(A_b\leq0\).
+\end{definition}
+
+\begin{corollary}[One-contact external cores are explicit bad-normal contacts]
+\label{cor:one-contact-external-cores-explicit}
+In the setting of
+Corollary~\ref{cor:clean-external-residuals-need-zero-time-dual-obstruction},
+suppose the trichotomy of
+Corollary~\ref{cor:external-blocker-cores-normal-coordinates} falls into the
+one-contact alternative.  Then the corresponding blocker is a one-contact
+candidate in the sense of
+Definition~\ref{def:one-contact-compatible-external-blockers}.  More
+explicitly, if the blocker joins a selected corridor square \(Q_r\) to an
+off-corridor square \(Q_s\), then its oriented normal \(n_b\) has the
+component sign displayed in
+Definition~\ref{def:one-contact-compatible-external-blockers}, and the
+selected-square work inequality \(A_b\leq0\) is one of the following two
+explicit inequalities.
+\begin{enumerate}
+\item If \(n_b\) is fixed during the selected-square motion, then
+\[
+  -V_r\cdot n_b+\omega_r\,\rho_r(n_b)\cdot Jn_b\leq0 .
+\]
+\item If \(n_b\) is transported as a side axis of the selected corridor
+square, then
+\[
+  -V_r\cdot n_b
+  +\omega_r\,(P_s-P_r-\rho_s(n_b))\cdot Jn_b
+  \leq0 .
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The one-contact alternative in
+Corollary~\ref{cor:external-blocker-core-trichotomy} is exactly
+\(A_b\leq0\) together with the displayed component sign condition on \(c_b\).
+Corollary~\ref{cor:external-blocker-cores-normal-coordinates} replaces
+\(c_b\) by \((n_b)_x\), giving
+Definition~\ref{def:one-contact-compatible-external-blockers}.  The two
+displayed formulas for \(A_b\) are precisely
+Lemma~\ref{lem:external-blocker-corridor-work-formula}.
+\end{proof}
+
+\begin{corollary}[No bad-normal work, no one-contact external core]
+\label{cor:no-bad-normal-work-no-one-contact-core}
+In the setting of
+Corollary~\ref{cor:clean-external-residuals-need-zero-time-dual-obstruction},
+fix the corridor squeeze and the compatible side-axis charts.  If every
+one-contact-compatible external blocker contact has \(A_b>0\), then the clean
+external obstruction cannot be a one-contact core.  Consequently the
+trichotomy of
+Corollary~\ref{cor:external-blocker-core-trichotomy} leaves only a genuine
+mixed two-contact core or a balanced three-contact core.
+\end{corollary}
+
+\begin{proof}
+A one-contact core would be a one-contact candidate by
+Corollary~\ref{cor:one-contact-external-cores-explicit}; this contradicts the
+assumption that all one-contact-compatible blocker contacts have \(A_b>0\).
+The remaining alternatives are exactly the second and third alternatives in
+Corollary~\ref{cor:external-blocker-core-trichotomy}.
+\end{proof}

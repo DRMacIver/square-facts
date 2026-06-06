@@ -269,6 +269,14 @@ three-contact core is a positive balanced circuit in the
 The next geometric attack should use the explicit `A_b` formula to compare
 the blocker normal with the projection-chain squeeze velocity and with the
 angular direction of the selected corridor square.
+This first reduction is now isolated in
+`def:one-contact-compatible-external-blockers`,
+`cor:one-contact-external-cores-explicit`, and
+`cor:no-bad-normal-work-no-one-contact-core`: after substituting the normal
+and corridor-work formulas, a one-contact core is exactly a bad-normal contact
+whose selected-square work is nonpositive.  If the chosen corridor squeeze
+makes all such bad-normal work positive, the clean external branch is forced
+into the mixed two-contact or balanced three-contact alternatives.
 
 A remaining positive-time statement may still be useful in less clean
 branches:

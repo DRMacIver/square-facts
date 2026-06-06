@@ -642,6 +642,11 @@ the `(A_b, (n_b)_x)` plane.  The companion
 `lem:external-blocker-corridor-work-formula` expands `A_b` into selected
 center velocity and selected angular terms, so the remaining external-blocker
 problem is now an explicit local normal/velocity calculation.
+The first filter is
+`cor:no-bad-normal-work-no-one-contact-core`: once the chosen corridor squeeze
+opens every one-contact-compatible bad-normal contact by positive
+selected-square work, the one-contact alternative is gone and only mixed
+two-contact or balanced three-contact external cores remain.
 Writing `c = 1/2 + 1/sqrt(2)`, the integer contact-count condition is empty
 in the explicit span intervals
 `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by
