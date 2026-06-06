@@ -3696,6 +3696,24 @@ each orientation, while the broad-broad \((1,1)\) profiles drop from \(28\) to
 \(20\) samples in each orientation.  For larger \(k\), however, the
 dominant surviving profiles remain broad-broad floor boxes, so the next scalar
 gap is not just a missing isolated atlas point near the thin transition.
+
+The \(k=5\) broad/thin survivor band has a more concrete computational route.
+The experimental count-five mode of
+\texttt{target/release/certify-four-strip} tries to prove strip upper bounds
+\(\Nmax(w,h)\leq4\) by enumerating the same finite branch/vertex cases used in
+the four-center strip certificates.  For the representative survivor
+\((w,h)=(0.43,3.93)\), the resumable shard wrapper
+\texttt{scripts/run\_strip\_cert\_shards.py} has cached contiguous certified
+coverage through global case \(2638\) out of \(8192\).  Three hard cases in
+that prefix, \(2629\), \(2631\), and \(2637\), certified only after isolated
+high-budget retries, using respectively \(2{,}399{,}683\), \(1{,}263{,}325\),
+and \(3{,}868{,}639\) search nodes.  The current first uncovered case is
+\(2639\), with vertex pattern \(\texttt{01010}\), branch pattern
+\(\texttt{RA,RP,LA,LP}\), and remaining lower bound about \(3.913786\) at the
+\(500{,}000\)-node shard cap.  These JSON shards are not book-level proof and
+are not atlas sources, but they make the next computational target precise:
+turn the transition-strip survivor into a reusable count-five certificate
+theorem, or isolate the geometric feature that makes these branch cases hard.
 In particular, every
 packing along the whole jump wall of
 Proposition~\ref{prop:jump-wall-obstruction} would have to be horizontally
