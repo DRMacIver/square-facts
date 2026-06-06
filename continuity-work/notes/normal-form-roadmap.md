@@ -305,6 +305,9 @@ What is known:
   repeated-small branch: either there are two distinct small tangency edges
   adjacent to side transitions, or a single small edge is a one-edge excursion
   between two consecutive side-transition vertices;
+- `cor:one-edge-excursions-isolated-side-runs` records the side-word
+  consequence of the latter case: the small edge is an isolated one-edge run
+  in the cyclic word of horizontal side classes;
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -360,6 +363,7 @@ Primary labels:
 - `cor:clean-side-transitions-small-or-support-constrained`
 - `cor:clean-tilted-cycles-large-support-or-repeated-small-gates`
 - `cor:repeated-small-gates-two-edges-or-one-edge-excursion`
+- `cor:one-edge-excursions-isolated-side-runs`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -456,6 +460,8 @@ now has a first internal split by
 `cor:repeated-small-gates-two-edges-or-one-edge-excursion`: either two
 distinct small tangency edges have to be placed around side transitions, or a
 single small edge is a one-edge excursion into the opposite horizontal side.
+By `cor:one-edge-excursions-isolated-side-runs`, the latter case is exactly
+a small isolated one-edge run in the cyclic word of horizontal side classes.
 Both subbranches must use contact realization, placement, or component
 coupling rather than more scalar closure.
 

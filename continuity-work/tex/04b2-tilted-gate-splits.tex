@@ -59,3 +59,38 @@ conditions are exactly
 \]
 and \(|t_p|\leq1/\sqrt2\) by construction.  This is the third alternative.
 \end{proof}
+
+\begin{corollary}[One-edge excursions are isolated side runs]
+\label{cor:one-edge-excursions-isolated-side-runs}
+In the third alternative of
+Corollary~\ref{cor:repeated-small-gates-two-edges-or-one-edge-excursion}, set
+\[
+  s_q=\operatorname{sign}\bigl(\varepsilon(m_q)_x\bigr)\in\{-1,1\}.
+\]
+Then
+\[
+  s_{p-1}=s_{p+1}=-s_p .
+\]
+Thus the small edge \(p\) is an isolated one-edge run in the cyclic word of
+horizontal side classes.  Equivalently, the two adjacent selected axes
+\(m_{p-1}\) and \(m_{p+1}\) lean to the same horizontal side relative to the
+common tangential sign, while \(m_p\) leans to the opposite side.
+\end{corollary}
+
+\begin{proof}
+The side-transition conditions in the third alternative are
+\[
+  \varepsilon(m_{p-1})_x\,\varepsilon(m_p)_x<0,
+  \qquad
+  \varepsilon(m_p)_x\,\varepsilon(m_{p+1})_x<0.
+\]
+Since the clean-cycle hypotheses exclude vertical selected axes, each
+\(s_q\) is either \(1\) or \(-1\).  The two displayed inequalities say
+\[
+  s_{p-1}s_p<0,
+  \qquad
+  s_ps_{p+1}<0,
+\]
+so \(s_{p-1}=-s_p\) and \(s_{p+1}=-s_p\).  Hence
+\(s_{p-1}=s_{p+1}=-s_p\), as claimed.
+\end{proof}

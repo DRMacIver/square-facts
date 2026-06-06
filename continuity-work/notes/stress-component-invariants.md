@@ -125,6 +125,8 @@ Tilted-cycle branch:
   repeated-small alternative into two distinct small tangency edges, or a
   single small tangency edge forming a one-edge excursion between consecutive
   side-transition vertices;
+- `cor:one-edge-excursions-isolated-side-runs` rewrites the one-edge
+  excursion as an isolated one-edge run in the cyclic side-class word;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
@@ -203,7 +205,7 @@ Horizontal-span branch:
    transition can be small-adjacent, so the cycle-level split is now:
    support-constrained large gate, or repeated small gates.  The repeated
    small branch now further splits into two distinct small edges or a one-edge
-   side excursion.
+   side excursion, and the latter is an isolated one-edge side run.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

@@ -157,7 +157,8 @@ problem; in the latter branch at least two side-transition indices are
 adjacent to small tangencies.  The repeated-small branch has a first
 combinatorial refinement: either two distinct small tangency edges occur, or
 one small edge is a one-edge excursion into the opposite horizontal side
-between consecutive side-transition vertices.
+between consecutive side-transition vertices.  Equivalently, that one-edge
+excursion is an isolated one-edge run in the cyclic side-class word.
 
 ### 5. Dual Height-Slack Certificate
 
