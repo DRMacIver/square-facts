@@ -269,6 +269,15 @@ What is known:
   clean survivor normal form: the side-to-side `|t|/ell` ratio inversion must
   be crossed through side transitions, and every such transition is an
   isolated torque-opposition vertex;
+- `cor:large-transported-tangencies-force-compensation` is the first explicit
+  transport-choice filter: if both incident selected normals at a
+  normal-turning vertex are transported by the turning square and both
+  adjacent tangential coefficients are larger than `1/sqrt(2)` in the common
+  sign, then outside angular compensation is forced;
+- `cor:clean-transported-side-transitions-small-tangency` specializes this to
+  the clean survivor: every torque-gated side transition with both normals
+  transported by the turning square has at least one adjacent tangential
+  coefficient of size at most `1/sqrt(2)`;
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -316,6 +325,8 @@ Primary labels:
 - `cor:no-tangential-transitions-one-sign-tangency`
 - `cor:clean-tilted-cycles-repeated-torque-opposition`
 - `cor:clean-tilted-cycles-torque-gated-ratio-inversion`
+- `cor:large-transported-tangencies-force-compensation`
+- `cor:clean-transported-side-transitions-small-tangency`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -376,7 +387,14 @@ therefore be sharper: the torque-gated normal form should be combined with
 transport choices and bounded support offsets to show that every attempted
 clean transport either violates isolated torque opposition or requires an
 off-cycle/support-sign angular compensation term.  Such compensation is the
-natural candidate for feeding a horizontal span obstruction.
+natural candidate for feeding a horizontal span obstruction.  The first
+concrete version is now
+`cor:clean-transported-side-transitions-small-tangency`: if a clean
+side-transition is transported on both incident edges by the turning square,
+then one adjacent tangential coefficient is at most `1/sqrt(2)`.  Thus any
+clean cycle whose torque-gated side transitions are all adjacent to large
+tangencies must avoid double transport at those gates, forcing a restricted
+transport pattern.
 
 ## Horizontal Selected-Axis Spans
 

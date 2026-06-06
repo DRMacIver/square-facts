@@ -536,3 +536,93 @@ cyclic traversal from edge \(q_+\) to edge \(q_-\), the side class must change
 at least once, and the preceding paragraph says that each such side change is
 torque-gated.
 \end{proof}
+
+\begin{corollary}[Large transported tangencies force angular compensation]
+\label{cor:large-transported-tangencies-force-compensation}
+In the situation of
+Corollary~\ref{cor:directed-tilted-cycles-tangential-closure}, assume also
+that the directed cycle lies in a normalized span-stress chart, so that
+Corollary~\ref{cor:normal-turning-vertices-need-angular-compensation} applies
+at its normal-turning vertices.  Let \(q\) be a normal-turning vertex of the
+directed cycle, and suppose that the adjacent tangential coefficients
+\(t_{q-1}\) and \(t_q\) have the same strict sign.  Let
+\(\varepsilon\in\{-1,1\}\) be this sign, so that
+\[
+  t_{q-1}=\varepsilon |t_{q-1}|,
+  \qquad
+  t_q=\varepsilon |t_q|.
+\]
+Suppose moreover that both incident selected normals \(m_{q-1}\) and \(m_q\)
+are transported with the turning square \(Q_{r_q}\) in their corresponding
+active side-axis margins.  If
+\[
+  |t_{q-1}|>\frac1{\sqrt2}
+  \qquad\text{and}\qquad
+  |t_q|>\frac1{\sqrt2},
+\]
+then the outside angular-compensation alternative in
+Corollary~\ref{cor:normal-turning-vertices-need-angular-compensation} occurs
+at \(r_q\).
+\end{corollary}
+
+\begin{proof}
+Suppose, for contradiction, that the outside angular-compensation alternative
+does not occur.  Then the two incident cycle margins are angularly balanced
+at \(Q_{r_q}\), so
+Corollary~\ref{cor:isolated-normal-turning-torque-opposition} applies.
+
+For the incoming and outgoing cycle edges, write the corresponding torque
+arms as \(\tau_-\) and \(\tau_+\).  Because both selected normals are
+transported with \(Q_{r_q}\),
+Corollary~\ref{cor:transported-torque-arms-tangential-offsets} gives
+\[
+  \tau_- = t_{q-1}-S_-,
+  \qquad
+  \tau_+ = t_q-S_+,
+  \qquad
+  |S_-|,|S_+|\leq \frac1{\sqrt2}.
+\]
+Hence
+\[
+  \varepsilon\tau_-
+  =
+  |t_{q-1}|-\varepsilon S_-
+  \geq
+  |t_{q-1}|-|S_-|
+  >0,
+\]
+and similarly \(\varepsilon\tau_+>0\).  Thus the two incident torque arms
+have the same strict sign.  This contradicts
+Corollary~\ref{cor:isolated-normal-turning-torque-opposition}, which says
+that isolated angular balance forces the two torque arms either both to
+vanish or to have opposite signs.
+\end{proof}
+
+\begin{corollary}[Clean transported side transitions have a small tangency]
+\label{cor:clean-transported-side-transitions-small-tangency}
+In the situation of
+Corollary~\ref{cor:clean-tilted-cycles-torque-gated-ratio-inversion}, let
+\(q\) be a side-transition index:
+\[
+  \varepsilon(m_{q-1})_x\,\varepsilon(m_q)_x<0 .
+\]
+If both incident selected normals \(m_{q-1}\) and \(m_q\) are transported with
+the turning square \(Q_{r_q}\), then
+\[
+  \min\{|t_{q-1}|,|t_q|\}\leq \frac1{\sqrt2}.
+\]
+\end{corollary}
+
+\begin{proof}
+The clean-cycle hypotheses give one strict tangential sign by
+Corollary~\ref{cor:no-tangential-transitions-one-sign-tangency}.  At a
+side-transition index, the clean-cycle hypotheses also rule out the outside
+angular-compensation alternative, and
+Corollary~\ref{cor:clean-tilted-cycles-torque-gated-ratio-inversion} says that
+\(r_q\) is a normal-turning vertex.  If both adjacent tangential coefficients
+had absolute value greater than \(1/\sqrt2\), then
+Corollary~\ref{cor:large-transported-tangencies-force-compensation} would
+force outside angular compensation at \(r_q\), a contradiction.  Therefore at
+least one of the two adjacent tangential coefficients has absolute value at
+most \(1/\sqrt2\).
+\end{proof}

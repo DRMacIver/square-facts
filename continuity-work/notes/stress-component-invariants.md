@@ -94,6 +94,13 @@ Tilted-cycle branch:
 - `cor:clean-tilted-cycles-torque-gated-ratio-inversion` combines the clean
   hypotheses with the ratio inversion: the edges witnessing the side-to-side
   `|t|/ell` inversion are separated by torque-gated side transitions;
+- `cor:large-transported-tangencies-force-compensation` adds a transport
+  filter: a normal-turning vertex with same-sign adjacent tangencies larger
+  than `1/sqrt(2)` cannot be isolated if both incident selected normals are
+  transported by the turning square;
+- `cor:clean-transported-side-transitions-small-tangency` says that, in the
+  clean survivor, every side transition with double transport by the turning
+  square has a small adjacent tangency;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
@@ -160,7 +167,10 @@ Horizontal-span branch:
    compensation to another obstruction.  The relaxed scalar model shows that
    closure, downward tangency, and ratio inversion alone are insufficient, so
    the next lemma must use transport choices, bounded support offsets, and
-   component coupling at torque-gated side transitions.
+   component coupling at torque-gated side transitions.  The current transport
+   filter says that clean double-transport side transitions require a small
+   adjacent tangency, so the next subcase is the complementary restricted
+   transport pattern at large-tangency gates.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

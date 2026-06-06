@@ -134,7 +134,12 @@ one-sign upward-normal cycles satisfying closure, downward tangency, side
 splitting, and ratio inversion exist even with no vertical selected axis.  See
 `tilted-cycle-relaxed-models.md`.  Therefore the proof should now focus on
 transport/support geometry at torque-gated side transitions, not on more
-scalar cycle identities.
+scalar cycle identities.  The first such filter is now available: if both
+incident normals at a normal-turning vertex are transported by the turning
+square and both adjacent same-sign tangencies are larger than `1/sqrt(2)`,
+then outside angular compensation is forced.  Hence a clean side transition
+with double transport has a small adjacent tangency, and any large-tangency
+clean gate must use a restricted transport pattern.
 
 ### 5. Dual Height-Slack Certificate
 
