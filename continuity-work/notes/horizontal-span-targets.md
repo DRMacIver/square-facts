@@ -155,6 +155,9 @@ corridor square.  Thus the residual has uniformly bounded horizontal diameter
 `2 sqrt(2)`.
 The ported finite model, including the `0`, `1`, and `2` blocker-edge
 branches, is isolated in `cross-path-local-models.md`.
+The complementary external-blocker and off-path-spanning branches are isolated
+in `external-blockers.md`; these should be attacked by first-contact and
+minimality arguments rather than by a local contact atlas.
 
 Target theorem shape:
 

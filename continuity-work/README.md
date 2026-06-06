@@ -102,6 +102,8 @@ chapter.
   tree residuals, and suggested next lemmas.
 - `notes/cross-path-local-models.md`: finite window-local model for the
   same-component branch-free cross-path residual.
+- `notes/external-blockers.md`: first-blocker/minimality strategy for
+  external blockers and off-path spanning components in the horizontal branch.
 - `notes/open-questions.md`: local open questions and abandoned leads.
 - `notes/splitting-plan.md`: next TeX module split.
 - `notes/literature-leads.md`: targeted literature pass and citation leads.

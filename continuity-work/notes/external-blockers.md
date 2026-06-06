@@ -1,0 +1,139 @@
+# External Blockers
+
+This note isolates the part of the all-horizontal branch that is not covered
+by the same-component cross-path local model.  The goal is to avoid treating an
+external blocker as the start of a new contact atlas.  It should instead be a
+first-blocker or minimality problem.
+
+## Source Reduction
+
+The branch-free corridor residual is summarized by
+`cor:branch-free-corridor-residual-trichotomy`.  For a branch-free monotone
+flow corridor
+
+```text
+r_0 -> r_1 -> ... -> r_m
+```
+
+in a renormalized all-horizontal component, at least one of four alternatives
+holds:
+
+1. an endpoint blocker touches `Q_{r_0}` or `Q_{r_m}`;
+2. an off-path contact component spans the two exposed sides;
+3. an internal blocker `Q_s` touches some `Q_{r_q}` and `s` is outside the
+   all-horizontal stress component;
+4. an internal blocker lies on an edge-disjoint monotone path in the same
+   all-horizontal stress component.
+
+The fourth alternative is now localized by
+`cor:same-component-residuals-have-six-vertex-local-models` and
+`cor:six-vertex-residual-models-one-horizontal-window`; see
+`cross-path-local-models.md`.  This note concerns the second and third
+alternatives.
+
+## External Internal Blocker
+
+Assume the endpoint blocker and off-path spanning alternatives are excluded,
+but the external-blocker alternative remains.  Then there is an internal
+corridor vertex `r_q` and a square `Q_s` outside the all-horizontal stress
+component such that
+
+```text
+Q_s meets Q_{r_q},
+0 < q < m.
+```
+
+The blocker lies in some contact component `D` of the off-corridor packing.
+Since the off-path spanning alternative is excluded, `D` does not meet both
+exposed sides of the whole packing.  Thus `D` is one-sided or interior:
+
+- `D` meets the left exposed side but not the right;
+- `D` meets the right exposed side but not the left;
+- `D` meets neither exposed side.
+
+This is the useful replacement for a local atlas.  During the corridor
+projection-chain squeeze, the component `D` should be translated as a rigid
+body using the same inward rule as in
+`cor:isolated-spanning-path-squeeze-promotes`: left-side components move
+right, right-side components move left, and interior components initially stay
+put.  If this cannot be done while preserving disjointness, the first failure
+is a new contact involving `D`.
+
+## First-Blocker Formulation
+
+The clean target is:
+
+> Start the monotone projection-chain squeeze of the branch-free corridor and
+> translate every off-corridor contact component inward according to its
+> exposed-side status.  Let `t_0` be the first time at which a previously
+> disjoint pair of closed squares becomes tangent.  If `t_0=0`, the original
+> obstruction is already an active blocker.  If `t_0>0`, then the new contact
+> either joins two off-corridor components into a larger one-sided component,
+> joins the corridor to an off-corridor component, or creates an off-path
+> component spanning both exposed sides.
+
+The point is that each outcome is recursive:
+
+- joining two off-corridor components reduces the number of off-corridor
+  contact components available for a minimal counterexample;
+- joining the corridor to an off-corridor component gives a new explicit
+  path attachment, now with a known first-contact margin;
+- creating an off-path spanning component sends the argument to the
+  off-path-spanning branch.
+
+This suggests choosing a counterexample minimal in the tuple
+
+```text
+(number of off-corridor contact components,
+ number of external internal blocker contacts,
+ total vertices outside the selected all-horizontal component).
+```
+
+The exact tuple may need adjustment, but it should measure contact components,
+not contact graphs.
+
+## Off-Path Spanning Component
+
+The off-path spanning alternative is not local.  It says that after removing
+the selected corridor path, some contact component `D` of the remaining
+squares still meets both exposed sides.
+
+The likely theorem is:
+
+> In a minimal all-horizontal obstruction, a blocking off-path spanning
+> component carries its own horizontal stress certificate after restriction,
+> or it can be moved inward simultaneously with the corridor squeeze.
+
+This would turn the off-path spanning branch into recursion on a smaller
+spanning structure.  It is close in spirit to the component virtual-work
+identity `cor:normalized-span-stress-spanning-component`, but differs in an
+important way: `D` is a contact component of the packing, not necessarily a
+stress-support component.
+
+Useful questions:
+
+- Does `D` contain a full left-to-right stress-support component after running
+  the inactive-minimizer KKT argument with the selected corridor vertices
+  frozen or removed?
+- If not, can `D` be translated inward as a rigid contact component while the
+  corridor is squeezed?
+- If several off-path components span, can one select a minimal spanning
+  component whose exterior contacts are all one-sided first blockers?
+- Can the first-discontinuity collar condition force the off-path spanning
+  component to realize exactly `k-1` capacity just to the left of the wall?
+
+## Immediate Proof Target
+
+The next statement worth trying in TeX is a first-blocker lemma, not a
+classification theorem:
+
+> Under the branch-free corridor hypotheses, if an external internal blocker
+> is the only residual obstruction and no off-path component spans, then the
+> corridor squeeze plus inward component translations has a first new contact.
+> That first contact either reduces the number of off-corridor components in a
+> minimal counterexample or creates one of the already named residual
+> alternatives.
+
+This would not finish the horizontal branch, but it would move the external
+blocker case into a minimal-recursion framework and keep it separate from the
+finite same-component local model.
