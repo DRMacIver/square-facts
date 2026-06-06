@@ -192,6 +192,9 @@ squares.  It diagnosed 300 jump-wall-shaped candidates, all
 span.  All 300 were still
 `vertical-stretch-non-rising-contact` and `affine-obstruction`, so this run
 separates the useful rotating test from the weaker fixed-orientation filters.
+The book now also proves that the basic three-square mixed horizontal-lock
+path is a finite-order false obstruction, so a real jump would need a larger
+compatibility obstruction than a single tilted square in a locked row.
 A saved-witness run
 `scripts/threshold_squeeze_lp.py witnesses/candidates --summary-only --show-potential-cycle --show-vertical-stretch --show-affine --contact-tolerance 1e-4 --slack-tolerance 1e-6 --max-axis-choices 1000000`
 found no LP obstruction: 64 witnesses had width slack, 9 had no near contacts,

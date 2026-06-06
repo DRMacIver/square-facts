@@ -1894,6 +1894,88 @@ side axis has zero vertical component.  Thus a tight separating axis is
 horizontal, and the square that supplies it has a horizontal side axis.
 \end{proof}
 
+\begin{proposition}[A mixed horizontal-lock triple squeezes]
+\label{prop:mixed-horizontal-lock-triple-squeezes}
+Let \(0<\theta<\pi/2\), and put
+\[
+  h(\theta)=\frac{\cos\theta+\sin\theta}{2}.
+\]
+Consider three unit squares with centers
+\[
+  P_0=(0,0),\qquad
+  P_1=\left(\frac12+h(\theta),0\right),\qquad
+  P_2=\left(1+2h(\theta),0\right).
+\]
+Let the first and third squares be axis-parallel, and let the middle square
+have side axes
+\[
+  (\cos\theta,\sin\theta),\qquad(-\sin\theta,\cos\theta).
+\]
+Then the two adjacent contacts are horizontally locked and form a left-to-right
+horizontal-lock path.  Nevertheless this three-square packing is
+left-squeezable.
+\end{proposition}
+
+\begin{proof}
+The horizontal support radius of the middle square is \(h(\theta)\), while the
+horizontal support radius of each axis-parallel endpoint square is \(1/2\).
+Thus the horizontal axis separates the first two squares and the last two
+squares with zero margin, and it separates the first and third squares with
+positive margin.
+
+We next check that the adjacent contacts are horizontally locked.  For the
+first two squares, the only possible nonhorizontal tight axes would be the two
+side axes of the middle square.  If \(n\) is one of these axes, then
+\(|n_x|<1\), and the projection of \(P_1-P_0\) onto \(n\) is
+\[
+  \left(\frac12+h(\theta)\right)|n_x|.
+\]
+The support-radius sum in the same direction is
+\[
+  \frac12+\frac{|n_x|+|n_y|}{2}.
+\]
+Since \(h(\theta)=(\cos\theta+\sin\theta)/2\) and \(n\) is one of the two
+middle-square side axes, the support-radius sum is equal to
+\(1/2+h(\theta)\).  The difference between the support-radius sum and the
+projection is therefore
+\[
+  \left(\frac12+h(\theta)\right)(1-|n_x|)>0.
+\]
+Hence no nonhorizontal side axis is tight.  The same argument applies to the
+last two squares.  Therefore both adjacent contacts are horizontally locked.
+
+It remains to squeeze the chain.  Let
+\[
+  \sigma=
+  \begin{cases}
+    -1, & \theta<\pi/4,\\
+    1, & \theta\geq\pi/4,
+  \end{cases}
+\]
+and put \(\theta(t)=\theta+\sigma t\) for small \(t\geq0\).  Define
+\[
+  h(t)=\frac{\cos\theta(t)+\sin\theta(t)}2
+\]
+and move the centers to
+\[
+  P_0(t)=(0,0),\qquad
+  P_1(t)=\left(\frac12+h(t),0\right),\qquad
+  P_2(t)=\left(1+2h(t),0\right),
+\]
+keeping the endpoint squares axis-parallel and giving the middle square angle
+\(\theta(t)\).
+
+For small positive \(t\), we have \(h(t)<h(0)\).  This is first order unless
+\(\theta=\pi/4\), in which case
+\[
+  h(t)=h(0)-\frac{\sqrt2}{4}t^2+O(t^4).
+\]
+The adjacent pairs remain exactly separated by the horizontal axis, and the
+endpoint pair retains positive horizontal margin.  The horizontal center span
+is \(1+2h(t)<1+2h(0)\), while the vertical center span stays \(0\).  This
+gives the required left squeeze.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -3106,7 +3188,9 @@ obstructions and had a non-rising contact for the weaker fixed-orientation
 tests.  The horizontal-lock diagnostic reported a spanning horizontal-lock
 component in all \(300\) cases.  Thus a mixed horizontal-lock span is not, by
 itself, a plausible jump mechanism; it still has to evade the stronger
-rotating-squeeze deformation.
+rotating-squeeze deformation.  This is consistent with
+Proposition~\ref{prop:mixed-horizontal-lock-triple-squeezes}: the smallest
+mixed locked path is already a finite-order false obstruction.
 
 The saved witness candidates in \texttt{witnesses/candidates} also give no
 current obstruction to the local criteria: running
