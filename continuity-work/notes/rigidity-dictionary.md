@@ -146,7 +146,9 @@ equation.  The tilted-cycle normal-turning obstruction is therefore not just
 an abstract sign condition; isolated balance requires the two incident torque
 arms at a turning square to vanish or point with opposite signs.  The TeX
 label `cor:isolated-normal-turning-torque-opposition` records this as a local
-torque-opposition condition.
+torque-opposition condition.  The fixed-normal arms are bounded by
+`lem:tangential-support-offset-bound`; transported-normal arms are the
+tensegrity-like lever arms that still carry free tangential geometry.
 
 ### Contacts are one-sided
 

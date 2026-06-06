@@ -227,6 +227,9 @@ What is known:
   compensation from off-cycle stressed margins or active support-sign terms;
 - `lem:side-axis-margin-angular-derivative` identifies each incident angular
   derivative as a tangential support offset on the chosen support-sign branch;
+- `lem:tangential-support-offset-bound` bounds the fixed-normal angular terms
+  by the half-diagonal, with the sharper value `1/2` when the fixed normal is
+  a side axis of the turning square;
 - in the isolated two-edge angular-balance case, the two angular derivatives
   must either both vanish or have opposite signs;
 - equivalently, `cor:isolated-normal-turning-torque-opposition` rewrites the
@@ -245,6 +248,7 @@ Primary labels:
 - `cor:directed-tilted-cycles-upward-normals`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
+- `lem:tangential-support-offset-bound`
 - `cor:normal-turning-vertices-need-angular-compensation`
 - `cor:isolated-normal-turning-balance-opposite-signs`
 - `cor:isolated-normal-turning-torque-opposition`
@@ -275,6 +279,13 @@ opposition at all forced normal-turning vertices unless some off-cycle or
 support-sign term supplies angular compensation.  That compensation should
 then feed a horizontal span obstruction.  The relevant outside language may be
 prestress stability or second-order rigidity for tensegrity frameworks.
+
+The local split is now clearer: fixed-normal torque arms are uniformly bounded
+support offsets, while transported-normal torque arms contain the tangential
+center offset of the contact.  The transported terms are the hard case; a
+promising next lemma would show that global cancellation of those tangential
+offsets around a directed tilted cycle forces either a repeated/degenerate
+axis pattern or an off-cycle compensating contact.
 
 ## Horizontal Selected-Axis Spans
 

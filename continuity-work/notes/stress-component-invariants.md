@@ -60,6 +60,9 @@ Tilted-cycle branch:
 - `lem:side-axis-margin-angular-derivative` converts the angular derivatives
   in that stationarity equation into tangential support offsets on the chosen
   support-sign branch;
+- `lem:tangential-support-offset-bound` shows fixed-normal angular derivatives
+  are uniformly bounded support offsets; only transported-normal torque arms
+  carry unrestricted tangential center offsets;
 - `cor:isolated-normal-turning-balance-opposite-signs` sharpens the local
   two-edge case: without outside angular compensation, the two incident
   angular derivatives must both vanish or have opposite signs;
@@ -108,8 +111,10 @@ Horizontal-span branch:
    equations, the tangential-offset formula, and the zero/opposite-sign
    restriction for isolated two-edge balance.  Equivalently, show that the
    explicit incident torque arms cannot oppose at every forced normal-turning
-   vertex unless the required off-cycle/support-sign angular compensation feeds
-   a horizontal span obstruction.
+   vertex.  The fixed-normal arms are now bounded support offsets, so the main
+   remaining difficulty is transported-normal torque arms with free tangential
+   center offsets; these should either force an off-cycle/support-sign angular
+   compensation term or feed a horizontal span obstruction.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

@@ -620,6 +620,45 @@ with \(i\) and \(j\) interchanged in the support term that is not transported:
 \]
 \end{proof}
 
+\begin{lemma}[Tangential support offsets are bounded]
+\label{lem:tangential-support-offset-bound}
+In the notation of Lemma~\ref{lem:side-axis-margin-angular-derivative}, for
+every unit direction \(n\),
+\[
+  \left|\rho_r(n)\cdot Jn\right|\leq \frac1{\sqrt2}.
+\]
+If \(n\) is a side-axis direction of \(Q_r\), then on every support-sign
+branch
+\[
+  \left|\rho_r(n)\cdot Jn\right|=\frac12 .
+\]
+Consequently, every fixed-normal angular derivative in
+Lemma~\ref{lem:side-axis-margin-angular-derivative} has absolute value at
+most \(1/\sqrt2\), and has absolute value \(1/2\) when the fixed normal is a
+side-axis direction of the rotating square.
+\end{lemma}
+
+\begin{proof}
+The branch support vector is
+\[
+  \rho_r(n)=\frac12(\sigma_{r,u}u_r+\sigma_{r,v}v_r),
+  \qquad \sigma_{r,u},\sigma_{r,v}\in\{-1,1\},
+\]
+so \(|\rho_r(n)|=1/\sqrt2\).  Since \(Jn\) is a unit vector, Cauchy's
+inequality gives
+\[
+  \left|\rho_r(n)\cdot Jn\right|\leq |\rho_r(n)|=\frac1{\sqrt2}.
+\]
+If \(n\) is a side-axis direction of \(Q_r\), then \(Jn\) is the other
+side-axis direction up to sign.  Exactly one of \(u_r,v_r\) is parallel to
+\(Jn\), and the other is perpendicular to \(Jn\), so
+\[
+  \left|\rho_r(n)\cdot Jn\right|=\frac12 .
+\]
+The final assertion is the fixed-normal part of
+Lemma~\ref{lem:side-axis-margin-angular-derivative}.
+\end{proof}
+
 \begin{proposition}[Normalized span stresses are angularly stationary]
 \label{prop:normalized-span-stress-angular-stationarity}
 In the situation of
