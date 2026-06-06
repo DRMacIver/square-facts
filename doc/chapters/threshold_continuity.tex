@@ -3292,6 +3292,44 @@ side gives
 \]
 \end{proof}
 
+\begin{corollary}[Skeleton leaf flow signs are exposed-side signs]
+\label{cor:horizontal-tree-skeleton-leaf-flow-signs}
+In the situation of
+Corollary~\ref{cor:horizontal-tree-skeletons-kirchhoff-balance}, let \(v\) be
+a leaf of \(C^\ast\), represented by a leaf \(r\) of \(C\), and let \(E\) be
+the unique skeleton edge incident to \(v\).  If \(E\) is oriented away from
+\(v\), then
+\[
+  F_E=\lambda_r.
+\]
+If \(E\) is oriented toward \(v\), then
+\[
+  F_E=-\lambda_r.
+\]
+In particular, for an edge oriented away from a skeleton leaf, the outgoing
+flow is positive at a left-exposed leaf and negative at a right-exposed leaf.
+\end{corollary}
+
+\begin{proof}
+At a leaf, the Kirchhoff balance from
+Corollary~\ref{cor:horizontal-tree-skeletons-kirchhoff-balance} has only one
+incident edge.  If the edge is oriented away from \(v\), the balance reads
+\[
+  F_E=\sum_{s\in R_v}\lambda_s.
+\]
+By
+Corollary~\ref{cor:horizontal-tree-skeleton-leaves-carry-exposed-load}, the
+skeleton leaf is represented by the single original leaf \(r\), so
+\(R_v=\{r\}\), and \(F_E=\lambda_r\).  If the edge is oriented toward \(v\),
+the balance reads instead
+\[
+  -F_E=\lambda_r.
+\]
+Finally, a left-exposed leaf has \(\lambda_r=\alpha_r>0\), while a
+right-exposed leaf has \(\lambda_r=-\beta_r<0\), again by
+Corollary~\ref{cor:horizontal-tree-skeleton-leaves-carry-exposed-load}.
+\end{proof}
+
 \begin{corollary}[Free stressed leaves are angularly critical]
 \label{cor:free-stressed-leaf-angular-critical}
 In the situation of
@@ -3905,6 +3943,9 @@ Corollary~\ref{cor:horizontal-tree-skeleton-leaves-carry-exposed-load} pins
 down the endpoints of that reduced tree: every skeleton leaf is an actual
 exposed-load leaf of the original stressed tree, and its adjacent skeleton
 flux equals the magnitude of that exposed load.
+Corollary~\ref{cor:horizontal-tree-skeleton-leaf-flow-signs} records the
+orientation-sensitive version: flow directed away from a left leaf is
+positive, while flow directed away from a right leaf is negative.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.  More generally,
@@ -9212,7 +9253,9 @@ left-minus-right load imbalance.  Equivalently,
 Corollary~\ref{cor:horizontal-tree-skeletons-kirchhoff-balance} turns it into
 a nonzero Kirchhoff flow with divergence equal to exposed load, and
 Corollary~\ref{cor:horizontal-tree-skeleton-leaves-carry-exposed-load} makes
-the skeleton leaves genuine exposed-load endpoints.
+the skeleton leaves genuine exposed-load endpoints, with the endpoint flow
+sign fixed by
+Corollary~\ref{cor:horizontal-tree-skeleton-leaf-flow-signs}.
 
 \item
 \textbf{Look for a global unjamming deformation.}
