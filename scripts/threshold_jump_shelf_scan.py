@@ -24,6 +24,7 @@ obstructions proved in the book:
 * optional read-only persisted atlas lower points.
 * recursive stacked-boundary rows, with an optional sampled separated-sum
   filter.
+* survivor profiles by side band, diagonal side, and floor box.
 
 The script is deliberately not an atlas source step.  It does not import
 witnesses, update CSVs, certify bounds, or participate in atlas closure.
@@ -1077,6 +1078,42 @@ def summarize_survivors(survivors: list[ShelfPoint]) -> str:
     )
 
 
+def side_band(value: float, tolerance: float) -> str:
+    if value <= TAU + tolerance:
+        return "exact-thin"
+    if value < WIDE_STRIP_START - tolerance:
+        return "thin-transition"
+    if value <= 1.0 + tolerance:
+        return "exact-wide"
+    return "broad"
+
+
+def survivor_profile(point: ShelfPoint, tolerance: float) -> str:
+    if point.a + tolerance < point.c:
+        diagonal_side = "a<c"
+    elif point.c + tolerance < point.a:
+        diagonal_side = "c<a"
+    else:
+        diagonal_side = "diagonal"
+    return (
+        f"a={side_band(point.a, tolerance)} "
+        f"c={side_band(point.c, tolerance)} "
+        f"{diagonal_side} "
+        f"floors=({math.floor(point.a)},{math.floor(point.c)})"
+    )
+
+
+def limited_counter_items(
+    counter: Counter[str], limit: int
+) -> tuple[list[tuple[str, int]], int]:
+    items = sorted(counter.items(), key=lambda item: (-item[1], item[0]))
+    if limit <= 0 or len(items) <= limit:
+        return items, 0
+    shown = items[:limit]
+    remainder = sum(count for _, count in items[limit:])
+    return shown, remainder
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--k-min", type=int, default=5)
@@ -1123,6 +1160,15 @@ def parse_args() -> argparse.Namespace:
         type=int,
         default=5,
         help="Number of rejection reasons to print per k; use 0 for all reasons.",
+    )
+    parser.add_argument(
+        "--survivor-profile-limit",
+        type=int,
+        default=6,
+        help=(
+            "Number of survivor band/floor profiles to print per k; "
+            "use 0 for all profiles."
+        ),
     )
     parser.add_argument(
         "--no-recursive-stacked",
@@ -1276,6 +1322,16 @@ def main() -> None:
         if survivors and args.max_examples > 0:
             for point in survivors[: args.max_examples]:
                 print(f"  example a={point.a:.9g} c={point.c:.9g}")
+        profiles = Counter(
+            survivor_profile(point, args.tolerance) for point in survivors
+        )
+        profile_items, profile_remainder = limited_counter_items(
+            profiles, args.survivor_profile_limit
+        )
+        for profile, count in profile_items:
+            print(f"  survivor-profile {profile}: {count}")
+        if profile_remainder:
+            print(f"  survivor-profile other: {profile_remainder}")
         reason_items = reasons.most_common()
         if args.reason_limit > 0:
             reason_items = reason_items[: args.reason_limit]

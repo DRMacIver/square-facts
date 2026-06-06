@@ -3610,13 +3610,26 @@ after the earlier scalar filters, including \(262\) at \(k=7\) and \(218\) at
 \(k=9\).
 The same run still leaves sampled survivors for every \(5\leq k\leq16\),
 ranging from \(264\) survivors at \(k=12\) to \(546\) at \(k=5\).
+The survivor-profile summary groups these points by exact-strip band, diagonal
+side, and floor box.  In this run, the low counts \(5\leq k\leq9\) still have
+survivors touching the thin transition band
+\(\tau<a<1/\sqrt2\) or \(\tau<c<1/\sqrt2\); for instance, at \(k=5\) the
+largest displayed profile has \(431\) points with \(a\) broad, \(c\) in the
+thin transition, \(c<a\), and \((\floor a,\floor c)=(3,0)\).  By contrast,
+for \(12\leq k\leq16\), all sampled survivors in this run are broad-broad
+profiles, with both sides \(>1\).
 Adding
 \[
 \texttt{--atlas-lower-points atlas/bounds.csv}
 \]
 to the same command reduces these survivor counts to the range \(160\) through
 \(450\), with the lower end at \(k=5\) and the upper end at \(k=16\); it still
-leaves sampled survivors for every tested \(k\).
+leaves sampled survivors for every tested \(k\).  The atlas-lower profile
+shows that many of the \(k=5\) broad/thin samples are already contradicted by
+committed lower-bound points: the largest \(k=5\) broad/thin profile drops
+from \(431\) to \(69\) sampled points.  For larger \(k\), however, the
+dominant surviving profiles remain broad-broad floor boxes, so the next scalar
+gap is not just a missing isolated atlas point near the thin transition.
 In particular, every
 packing along the whole jump wall of
 Proposition~\ref{prop:jump-wall-obstruction} would have to be horizontally

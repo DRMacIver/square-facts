@@ -190,11 +190,20 @@ range is unchanged: sampled survivors remain for every `5 <= k <= 16`,
 ranging from 264 at `k = 12` to 546 at `k = 5`.  The survivors should be read
 as a to-do list for sharper lower
 envelopes or local squeezing, not as candidate discontinuities.
+The survivor-profile output groups survivors by exact-strip band, diagonal
+side, and floor box.  In the same run, the remaining scalar gaps split into
+two visible regimes: for `5 <= k <= 9`, survivors still touch the thin
+transition band `tau < side < 1/sqrt(2)`, while for `12 <= k <= 16` all
+sampled survivors are broad-broad profiles with both sides greater than `1`.
+At `k = 5`, the largest displayed profile has 431 points with `a` broad, `c`
+in the thin transition, `c < a`, and floor box `(3,0)`.
 Adding `--atlas-lower-points atlas/bounds.csv` to the same run lowers the
 survivor range to 160 through 450, with survivors still present for every
-tested `k`; the unchanged and barely changed cells are concentrated in the
-narrow strip and large-side regimes where the atlas ledger does not supply a
-strict lower-left point.
+tested `k`.  The profile makes the remaining gaps more precise: the largest
+`k = 5` broad/thin profile drops from 431 to 69 with atlas lower points, but
+for larger `k` the dominant survivor profiles remain broad-broad floor boxes
+where isolated atlas lower points have less explanatory power than a missing
+continuous construction envelope or a sharper recursive obstruction.
 LP obstruction alone is deliberately not treated as a candidate jump: horizontal
 rows and finite integer grids already fail the first-order test, but the
 tilted-grid construction in the book squeezes them by a higher-order motion.
