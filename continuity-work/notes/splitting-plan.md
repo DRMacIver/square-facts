@@ -2,8 +2,10 @@
 
 The first split in `tex/` followed the old book chapter's top-level sections.
 The second split made `tex/04-local-squeezing.tex` a wrapper around smaller
-files.  The local-squeezing material is now divided into proof-order modules,
-each under about 1500 lines.
+files.  The local-squeezing material is now divided into proof-order modules.
+Some modules have grown past the original rough 1500-line target; new
+specialized refinements should go into follow-on files rather than making the
+large proof-order files larger.
 
 ## Current Local-Squeezing Modules
 
@@ -18,6 +20,12 @@ between discontinuities and inactive minimizers.
 Smooth active charts, side-axis finite covers, Fritz John/KKT stresses,
 singular stresses, normalized span stresses, force balance, angular
 stationarity, and the finite obstruction trichotomy.
+
+### `04b1-tilted-cycle-refinements.tex`
+
+Small consequences and refinements for the directed tilted-cycle branch,
+beginning with the downward tangential-motion consequence of tangential
+closure.
 
 ### `04c-pure-singular-stresses.tex`
 

@@ -27,6 +27,8 @@ and annotated without making the main book chapter larger.
   walls, shelves, inactive width minimizers, and algebraic witnesses.
 - `tex/04b-stress-certificates.tex`: side-axis charts, Fritz John/KKT
   stresses, normalized span stresses, and exposed-load singular stresses.
+- `tex/04b1-tilted-cycle-refinements.tex`: focused refinements for the
+  directed tilted-cycle branch of the span-stress obstruction.
 - `tex/04c-pure-singular-stresses.tex`: pure internal singular stresses,
   branch skeletons, low-rank cores, and forest chart reductions.
 - `tex/04d-acyclic-paths-and-horizontal-trees.tex`: acyclic selected paths,

@@ -224,10 +224,11 @@ What is known:
   these coefficients are not all zero and must close the upward normal
   displacement of the cycle;
 - more sharply,
-  `cor:directed-tilted-cycles-counter-horizontal-tangency` says the
-  tangential coefficients have a forced negative horizontal imbalance:
-  some edge has `t_q (m_q)_x < 0`, and the total tangential size is at least
-  the total upward normal contribution;
+  `cor:directed-tilted-cycles-downward-tangency` says the tangential
+  coefficients have a forced negative vertical imbalance: some edge has
+  `t_q (m_q)_x < 0`, so its tangential displacement has negative vertical
+  component, and the total tangential size is at least the total upward normal
+  contribution;
 - no directed tilted cycle has one constant upward selected axis throughout;
   hence every such cycle has at least two normal-turning vertices where
   adjacent cycle edges use distinct upward selected axes;
@@ -258,7 +259,7 @@ Primary labels:
 - `cor:tilted-vertical-flux-cycle-decomposition`
 - `cor:directed-tilted-cycles-upward-normals`
 - `cor:directed-tilted-cycles-tangential-closure`
-- `cor:directed-tilted-cycles-counter-horizontal-tangency`
+- `cor:directed-tilted-cycles-downward-tangency`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -300,10 +301,9 @@ center offset of the contact, up to a bounded support correction.  The
 transported terms are the hard case, but
 `cor:directed-tilted-cycles-tangential-closure` shows that the same tangential
 coefficients are globally constrained by cycle closure.  A promising next
-lemma would use the stronger counter-horizontal tangency imbalance to show
-that global cancellation of those tangential offsets around a directed tilted
-cycle forces either a repeated/degenerate axis pattern or an off-cycle
-compensating contact.
+lemma would use the stronger downward-tangency imbalance to show that global
+cancellation of those tangential offsets around a directed tilted cycle forces
+either a repeated/degenerate axis pattern or an off-cycle compensating contact.
 
 ## Horizontal Selected-Axis Spans
 
