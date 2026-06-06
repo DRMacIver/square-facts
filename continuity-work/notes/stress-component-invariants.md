@@ -233,6 +233,9 @@ Horizontal-span branch:
   the inactive-minimizer consequence: such a corridor still needs an endpoint
   attachment, an unstressed internal blocker, or an off-path spanning
   component.
+- `cor:endpoint-clean-branch-free-corridors-have-unstressed-internal-blockers`
+  isolates the endpoint-clean/no-spanning residue as a pure unstressed
+  internal blocker.
 
 ## Next Targets
 
@@ -271,7 +274,9 @@ Horizontal-span branch:
    shared intervals have exposed-load or true-branch endpoints, and
    branch-free degree-two corridors are path-unique.  In an inactive
    minimizer, a branch-free corridor's remaining blockers are endpoint
-   contacts, unstressed internal contacts, or off-path spanning components.
+   contacts, unstressed internal contacts, or off-path spanning components;
+   after excluding endpoint and spanning alternatives, only an unstressed
+   internal contact remains.
 3. Compare the explicit forbidden span bands against the exact strip and
    lattice ranges already known in the continuity notes.
 4. Revisit single-source tree spans with the stronger permission to discard
