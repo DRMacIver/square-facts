@@ -3645,6 +3645,9 @@ In the shortest possible case,
 Corollary~\ref{cor:shortest-isolated-stress-zigzags-axis-minimal} collapses
 the zigzag to a two-column pattern with every path square at minimal
 horizontal support radius.
+Corollary~\ref{cor:four-edge-isolated-stress-zigzags-impossible} then removes
+the next nominal path length entirely: an isolated acyclic stress path has
+either this three-edge two-column form or at least five edges.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -7311,6 +7314,78 @@ so the full horizontal span is \(1\) and the displayed equalities of
 \(x\)-coordinates follow.
 \end{proof}
 
+\begin{corollary}[Four-edge isolated stress zigzags do not occur]
+\label{cor:four-edge-isolated-stress-zigzags-impossible}
+In the situation of
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-paid}, an
+isolated acyclic stress path cannot have exactly four edges.  Hence an
+isolated acyclic stress path has either exactly three edges, in which case it
+has the two-column axis-minimal form of
+Corollary~\ref{cor:shortest-isolated-stress-zigzags-axis-minimal}, or at least
+five edges.
+\end{corollary}
+
+\begin{proof}
+Write the four-edge path as
+\[
+  i_0,i_1,i_2,i_3,i_4
+\]
+and let \(\epsilon_0,\epsilon_1,\epsilon_2,\epsilon_3\) be its signs.  By
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-extreme}, the
+first and last signs are positive and at least one sign is negative.  Thus the
+only possible sign sequences are
+\[
+  +,-,+,+,\qquad +,+,-,+,\qquad +,-,-,+ .
+\]
+
+First suppose the sign sequence is \(+,-,+,+\).  The unique negative run has
+length one, so
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-paid} gives
+\[
+  \ell_1\leq S_1=\ell_0 .
+\]
+The left endpoint has \(h_{i_0}^x=1/2\) by
+Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme}, so this
+inequality says
+\[
+  h_{i_1}^x+h_{i_2}^x
+  \leq
+  \frac12+h_{i_1}^x .
+\]
+Hence \(h_{i_2}^x=1/2\), and in fact \(\ell_1=\ell_0\).  Therefore
+\[
+  S_2=\ell_0-\ell_1=0,
+\]
+so \(x_{i_2}=x_{i_0}\), contradicting the unique-leftmost endpoint hypothesis
+for the isolated globally spanning chain.
+
+The sign sequence \(+,+,-,+\) is symmetric.  The payment inequality on the
+right side gives \(\ell_2\leq\ell_3\).  Since the right endpoint has
+\(h_{i_4}^x=1/2\), this forces \(h_{i_2}^x=1/2\), hence
+\(\ell_2=\ell_3\).  Consequently
+\[
+  S_2=S_4,
+\]
+so \(x_{i_2}=x_{i_4}\), contradicting the unique-rightmost endpoint
+hypothesis.
+
+It remains to consider \(+,-,-,+\).  The unique negative run has total length
+\[
+  N=\ell_1+\ell_2 .
+\]
+Every edge length is at least \(1\) by
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities}, so
+\(N\geq2\).  But the payment inequality gives
+\[
+  N\leq S_1=\ell_0,
+\]
+while
+\[
+  \ell_0=h_{i_0}^x+h_{i_1}^x\leq \frac12+\frac1{\sqrt2}<2.
+\]
+This contradiction excludes the last sign sequence.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -8856,6 +8931,10 @@ The shortest isolated zigzag is almost degenerate by
 Corollary~\ref{cor:shortest-isolated-stress-zigzags-axis-minimal}: its sign
 sequence is \(+,-,+\), its full span is \(1\), and all four path vertices have
 horizontal support radius \(1/2\).
+Corollary~\ref{cor:four-edge-isolated-stress-zigzags-impossible} removes the
+next length, so an isolated acyclic horizontal obstruction must either be this
+degenerate three-edge pattern, have at least five edges, or fail isolation by
+interacting with additional contacts.
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
