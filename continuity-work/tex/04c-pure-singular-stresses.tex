@@ -426,6 +426,82 @@ Corollary~\ref{cor:pure-singular-branch-vertices-equilibrate}.  Since
 \(\delta_2=\delta_3\).  Setting \(\delta=\delta_3\) proves the claim.
 \end{proof}
 
+\begin{corollary}[Pure singular theta cores are impossible]
+\label{cor:pure-singular-theta-cores-impossible}
+The theta alternative in
+Corollary~\ref{cor:rank-two-pure-singular-branch-core} cannot occur.
+\end{corollary}
+
+\begin{proof}
+Suppose a rank-two pure singular theta core has branch vertices \(a\) and
+\(b\).  Label the three expanded paths by \(q=1,2,3\), and write the
+\(q\)-th path as
+\[
+  i^q_0=a,\ i^q_1,\ldots,\ i^q_{m_q}=b .
+\]
+Let \(c_q>0\) be the common singular coefficient on this path, and let
+\(u_q\) be the signed selected-axis unit vector contributed by the first edge
+of the path to the center-balance equation at \(a\).  By
+Corollary~\ref{cor:pure-singular-branch-vertices-equilibrate},
+\[
+  \sum_{q=1}^3 c_q u_q=0 .
+\]
+
+For an edge of the \(q\)-th path from \(i^q_r\) to \(i^q_{r+1}\), let \(f_r\)
+be the signed selected-axis unit vector contributed by that edge to the
+center-balance equation at its initial vertex \(i^q_r\).  Thus
+\(f_0=u_q\).  At an internal degree-two vertex, the two incident force
+contributions cancel.  Since the same edge contributes opposite signed
+vectors at its two endpoints, this cancellation gives \(f_r=f_{r-1}\) for
+every \(r\).  Hence \(f_r=u_q\) along the whole path.
+
+Now use the active side-axis equality on the edge
+\((i^q_r,i^q_{r+1})\).  If \(L_r\) denotes
+\[
+  h_{i^q_r}(f_r)+h_{i^q_{r+1}}(f_r),
+\]
+then \(L_r>0\).  The vector \(f_r\) is the signed differential contribution
+at the initial endpoint of the edge, so the selected margin normal points
+oppositely to \(f_r\) when the edge is traversed from \(i^q_r\) to
+\(i^q_{r+1}\).  Therefore the active equality says
+\[
+  (P_{i^q_{r+1}}-P_{i^q_r})\cdot f_r=-L_r .
+\]
+Since \(f_r=u_q\), summing over \(r\) gives
+\[
+  (P_b-P_a)\cdot u_q
+  =
+  -\sum_{r=0}^{m_q-1}L_r
+  <0
+  \qquad(q=1,2,3).
+\]
+Taking the dot product of
+\(\sum_q c_q u_q=0\) with \(P_b-P_a\) therefore gives
+\[
+  0
+  =
+  \sum_{q=1}^3 c_q (P_b-P_a)\cdot u_q
+  <0,
+\]
+because all \(c_q\) are positive.  This contradiction rules out the theta
+core.
+\end{proof}
+
+\begin{corollary}[Rank-two pure singular branch cores are figure-eight cores]
+\label{cor:rank-two-pure-singular-branch-cores-figure-eight}
+In the branch-skeleton alternative of
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons}, suppose the
+branch skeleton has cycle rank \(2\).  Then the theta alternative is
+impossible, so the branch core is a figure-eight core: two degree-two cycles
+meeting at one branch vertex.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:rank-two-pure-singular-branch-core} gives only the theta
+and figure-eight alternatives.  The theta alternative is excluded by
+Corollary~\ref{cor:pure-singular-theta-cores-impossible}.
+\end{proof}
+
 \begin{corollary}[Pure singular branch skeletons are controlled by cycle rank]
 \label{cor:pure-singular-branch-skeleton-cycle-rank-size}
 In the branch-skeleton alternative of

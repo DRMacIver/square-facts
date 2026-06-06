@@ -213,7 +213,8 @@ Current structure:
 - every positive separation edge lies on a cycle;
 - degree-two vertices transmit coefficient and selected-axis direction;
 - rank-one components are unbranched;
-- rank-two branch cores are theta or figure-eight.
+- rank-two branch cores are initially theta or figure-eight, and theta cores
+  are ruled out by path projection against the branch equilibrium.
 
 Possible imported idea:
 
@@ -328,7 +329,6 @@ Treat pure internal singular stresses as circuits of active constraint
 normals.  Try to prove that every minimal pure singular circuit has either:
 
 - an unbranched common-axis cycle;
-- a theta core;
 - a figure-eight core;
 - a support-sign-only circuit.
 

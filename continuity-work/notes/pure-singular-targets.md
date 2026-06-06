@@ -166,6 +166,8 @@ Primary labels:
 - `lem:weighted-three-direction-equilibria-rigid`
 - `cor:theta-branch-equilibria-congruent`
 - `cor:theta-endpoint-signs-global`
+- `cor:pure-singular-theta-cores-impossible`
+- `cor:rank-two-pure-singular-branch-cores-figure-eight`
 
 Concrete equations:
 
@@ -192,43 +194,22 @@ selected-axis line, so each path has a signed projection-touching balance
 between the two branch vertices in that path's selected direction.
 The endpoint sign corollary proves that the apparent independent flips are
 not real: `delta_a = delta_b = delta_c`.
+The path-projection corollary then proves more: each path gives the same
+branch displacement a strictly negative projection against one vector in the
+positive equilibrium at `u`, which contradicts the equilibrium after dotting
+with the branch displacement.  Therefore theta cores cannot occur.
 
-Concrete next lemmas:
+Status:
 
-1. **Endpoint-frame compatibility.**
-   The matched triple equilibrium statement is now proved:
-   `lem:weighted-three-direction-equilibria-rigid` and
-   `cor:theta-branch-equilibria-congruent` show that the two signed endpoint
-   triples are congruent once the three path coefficients are fixed.
-   `cor:theta-endpoint-signs-global` strengthens this using path-axis
-   transmission: the endpoint triples agree up to one global reversal.  The
-   next question is whether the three degree-two transmitted paths can
-   realize one common branch-to-branch displacement under this fixed-line
-   endpoint frame.
-
-2. **Theta path-projection incompatibility.**
-   With congruent branch triples established, each of the three paths imposes
-   a displacement projection between the same two branch centers.  Three
-   independent selected directions may overdetermine the branch displacement,
-   unless the path projection sums satisfy a special linear relation.
-
-3. **Theta squeeze target.**
-   If the special linear relation holds, use it to define a local flex that
-   moves the two branch vertices toward each other while adjusting the three
-   paths by their degree-two transmission directions.
+- theta cores are ruled out by `cor:pure-singular-theta-cores-impossible`;
+- a rank-two branched pure singular core is therefore necessarily a
+  figure-eight core.
 
 Useful computation:
 
-Set up a symbolic/numeric theta-core feasibility problem using only:
-
-- three positive coefficients;
-- one triple-equilibrium direction triple;
-- one global endpoint sign, not three independent path signs;
-- three path projection lengths in `[path_length, path_length/sqrt(2)]` after
-  expanding each path;
-- equality of the resulting branch-to-branch displacement vector.
-
-This is much smaller than a packing contact-graph search.
+No theta-core feasibility computation is currently needed.  The useful
+computational analogue has shifted to the figure-eight four-half-edge
+equilibrium problem.
 
 ## Target C: Rank-Two Figure-Eight Cores
 
@@ -316,8 +297,8 @@ A plausible staged proof is:
 1. support-sign regularity removes support-sign-only stresses;
 2. unbranched common-axis cycles squeeze or contain an impossible signed
    balance;
-3. rank-two theta and figure-eight cores are impossible by local equilibrium
-   and projection constraints;
+3. theta cores are impossible by local equilibrium and projection constraints,
+   and rank-two branched cores therefore reduce to the figure-eight case;
 4. higher-rank branch skeletons contain a rank-one or rank-two obstruction
    inherited by a subcore.
 
@@ -327,16 +308,12 @@ singular circuits.
 
 ## Proposed Next Work
 
-1. Analyze theta endpoint-frame compatibility: with one signed equilibrium
-   triple, one global endpoint sign, and three transmitted path axes, decide
-   whether the three path projection equations can all produce one branch
-   displacement.
+1. Classify the four-half-edge figure-eight equilibrium algebraically.
 2. Build a small scalar script for odd common-axis cycle sign counts and
    support-radius averages.
-3. Classify the four-half-edge figure-eight equilibrium algebraically.
-4. Investigate whether branch skeletons contain meaningful rank-two subcores
+3. Investigate whether branch skeletons contain meaningful rank-two subcores
    with inherited positive equilibrium data.
 
-The best first target is still the theta-core compatibility problem: it is
-local, rank-two, and independent of the full packing size `k`, but the purely
-three-force and endpoint-sign parts are now separated out.
+The best first target is now the figure-eight compatibility problem: it is
+the only remaining rank-two branch core, and it is still local and independent
+of the full packing size `k`.

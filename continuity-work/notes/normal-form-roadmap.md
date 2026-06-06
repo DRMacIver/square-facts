@@ -129,7 +129,9 @@ What is known:
 - after suppressing degree-two transmitters, every genuine branch vertex has
   degree at least `3`;
 - rank-one components are unbranched;
-- rank-two branch skeletons are only theta cores or figure-eight cores;
+- rank-two branch skeletons are initially only theta cores or figure-eight
+  cores, and the theta alternative is ruled out by a path-projection
+  contradiction;
 - branch vertices carry positive planar equilibria;
 - simple odd cycles have signed projection-balance restrictions, and short odd
   cycles of lengths `3` and `5` are impossible.
@@ -144,6 +146,8 @@ Primary labels:
 - `cor:pure-singular-cycle-rank-branch-excess`
 - `cor:rank-two-pure-singular-branch-core`
 - `cor:pure-singular-branch-vertices-equilibrate`
+- `cor:pure-singular-theta-cores-impossible`
+- `cor:rank-two-pure-singular-branch-cores-figure-eight`
 - `cor:pure-singular-simple-triangles-impossible`
 - `cor:pure-singular-odd-cycles-sign-count-balanced`
 
@@ -155,7 +159,7 @@ are:
 
 - support-sign-only singular stresses;
 - unbranched common-axis cycles;
-- rank-two theta and figure-eight branch cores.
+- rank-two figure-eight branch cores.
 
 Likely next theorem shape:
 
@@ -304,9 +308,10 @@ remaining horizontal-span cases.
    into either a squeeze or one of the already isolated stress motifs.
 
 2. **Finish pure singular low-rank cores.**
-   The rank-two theta/figure-eight alternatives are small enough to be attacked
-   as local force-equilibrium problems.  A contradiction here would remove the
-   most abstract branch of the trichotomy.
+   The theta alternative is ruled out.  The remaining rank-two figure-eight
+   alternative is small enough to attack as a local four-half-edge
+   force-equilibrium problem.  A contradiction here would remove the most
+   abstract branch of the trichotomy.
 
 3. **Prove a tilted-cycle obstruction.**
    Use vertical circulation and angular stationarity.  A successful cycle
@@ -329,8 +334,8 @@ remaining horizontal-span cases.
   and jamming terms.  This now exists and should be refined as the relevant
   rigidity literature is read more carefully.
 - `pure-singular-targets.md`: list the low-rank core equations and the exact
-  scalar identities needed to rule them out.  This now exists; the theta-core
-  matched-equilibrium and endpoint-sign lemmas are proved, and the leading
-  target is now the theta path-projection compatibility problem.
+  scalar identities needed to rule them out.  This now exists; theta cores
+  are ruled out, and the leading target is now the rank-two figure-eight
+  compatibility problem.
 - `horizontal-span-targets.md`: separate tree, cyclic-core, and attachment
   cases, with a proposed squeeze target for each.

@@ -35,18 +35,17 @@ backtracking zigzags.
 ### 2. Pure Singular Cores
 
 Pure internal singular stresses are cyclic when they use separation margins.
-After suppressing degree-two transmitters, rank-one components are unbranched,
-and rank-two branch cores are only theta or figure-eight cores.
+After suppressing degree-two transmitters, rank-one components are unbranched.
+Rank-two branch cores were initially only theta or figure-eight cores; the
+theta alternative is now ruled out, so only figure-eight cores remain at rank
+two.
 
-The next useful target is a local equilibrium obstruction for these low-rank
-cores, especially theta cores with matched triple equilibria and figure-eight
+The next useful target is a local equilibrium obstruction for figure-eight
 cores with one four-half-edge equilibrium.
 The focused target list is in `pure-singular-targets.md`.
-The three-force part of the theta target is now separated: the endpoint
-equilibrium triples are congruent for fixed path coefficients, so the
-remaining theta question is whether three transmitted paths can realize one
-branch displacement between a fixed signed endpoint frame and its global
-reversal or copy.
+The theta target was removed by a path-projection contradiction: each
+transmitted path makes the common branch displacement have negative projection
+against one vector in a positive branch equilibrium.
 
 ### 3. Horizontal Span Stresses
 
