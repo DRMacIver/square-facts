@@ -154,9 +154,10 @@ sampled run applies the exact-strip, center-bound, rotated-lattice,
 exact sampled-coset, diagonal-chain, alternating-chain, odd two-column,
 tiled corner-center, and rectangular sheared-grid obstructions, together with
 the diagonal shelf position, exact small thresholds for `k <= 4` inside the
-recursive filters, the center-distance strip lower bound, the recursive
-stacked-boundary obstruction, and the catalogued finite layered-row
-construction points, to possible `(a,c)` shelf corners.  The opt-in
+recursive filters, the ordered small-block lower bound from the exact
+thresholds for `k <= 4`, the recursive stacked-boundary obstruction, and the
+catalogued finite layered-row construction points, to possible `(a,c)` shelf
+corners.  The opt-in
 `--recursive-separated-samples` filter samples the
 separated-sum obstruction but did not introduce a `recursive-separated-sum`
 rejection in the bounded run
@@ -167,11 +168,11 @@ the generated layered-row point sampler enabled, the bounded run with
 `--layered-row-angle-samples 12`, and `--layered-row-offset-denominator 3`
 produced no additional rejections beyond the current filters.  With
 `--k-min 5 --k-max 16 --samples 80 --max-examples 0 --reason-limit 0`, the
-center-distance strip lower bound accounts for between 11,726 and 12,800
+ordered small-block lower bound accounts for between 14,240 and 15,977
 rejections for each fixed `k`, and the stacked-boundary filter accounts for
 896 additional rejections after the earlier scalar filters.  Sampled survivors
-remain for every `5 <= k <= 16`, ranging from 422 at `k = 15` to 3518 at
-`k = 5`.  The survivors should be read as a to-do list for sharper lower
+remain for every `5 <= k <= 16`, ranging from 417 at `k = 15` to 2598 at
+`k = 7`.  The survivors should be read as a to-do list for sharper lower
 envelopes or local squeezing, not as candidate discontinuities.
 LP obstruction alone is deliberately not treated as a candidate jump: horizontal
 rows and finite integer grids already fail the first-order test, but the
