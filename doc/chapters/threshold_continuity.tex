@@ -2406,6 +2406,40 @@ Since \(h>0\), the number of positive signs equals the number of negative
 signs, so \(m\) is even.
 \end{proof}
 
+\begin{corollary}[Pure singular simple triangles do not occur]
+\label{cor:pure-singular-simple-triangles-impossible}
+In the situation of
+Corollary~\ref{cor:pure-singular-simple-cycles-signed-balance}, the simple
+cycle \(C\) cannot have length \(3\).
+\end{corollary}
+
+\begin{proof}
+For every vertex on the cycle, the support radius in the direction \(n\)
+satisfies
+\[
+  \frac12\leq h_i^n\leq\frac1{\sqrt2}.
+\]
+Thus each selected-axis projection length
+\[
+  \ell_q=h_{i_q}^n+h_{i_{q+1}}^n
+\]
+satisfies
+\[
+  1\leq\ell_q\leq\sqrt2 .
+\]
+
+If \(m=3\), the signed balance from
+Corollary~\ref{cor:pure-singular-simple-cycles-signed-balance} has three
+nonzero positive lengths with signs not all equal.  Hence, after moving the
+unique term with the minority sign to the other side, it would force one
+length to equal the sum of the other two:
+\[
+  \ell_r=\ell_s+\ell_t .
+\]
+But the right hand side is at least \(2\), while the left hand side is at most
+\(\sqrt2\), a contradiction.
+\end{proof}
+
 \begin{corollary}[Regular inactive minimizers have tilted cycles or horizontal spans]
 \label{cor:regular-inactive-tilted-cycle-or-horizontal-span}
 In the situation of
@@ -3508,6 +3542,9 @@ For a simple cycle,
 Corollary~\ref{cor:pure-singular-simple-cycles-signed-balance} turns this into
 a closed signed projection-length balance; in particular, a common-support
 simple cycle must have even length.
+Corollary~\ref{cor:pure-singular-simple-triangles-impossible} gives the first
+uniform exclusion from that balance: a pure-singular simple triangular support
+cannot occur.
 In the forest case this immediately removes the pure-singular branch:
 Corollary~\ref{cor:sign-regular-forest-charts-force-horizontal-spans} says
 that, after a support-sign regular refinement, a forest side-axis chart can
