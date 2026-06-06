@@ -2034,70 +2034,6 @@ The displayed signed formula is therefore exactly the cut-balance identity for
 \(e\) lies in \(U\).
 \end{proof}
 
-\begin{corollary}[Stressed trees contain nonvertical support paths]
-\label{cor:stressed-trees-contain-nonvertical-support-paths}
-In the situation of
-Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(C\) be a
-tree component of the stress support graph with positive total left support
-and positive total right support.  Then \(C\) contains a path from a vertex
-with \(\alpha_r>0\) to a vertex with \(\beta_s>0\) such that every stressed
-edge on the path has nonzero horizontal component:
-\[
-  (n_e)_x\ne0 .
-\]
-Equivalently, no stressed side axis on this path is vertical.
-\end{corollary}
-
-\begin{proof}
-Put
-\[
-  \gamma_r=\alpha_r-\beta_r .
-\]
-By Corollary~\ref{cor:normalized-span-stress-spanning-component},
-\(\sum_{r\in C}\gamma_r=0\).  Since \(C\) has positive total left and right
-support, some \(\gamma_r\) is positive and some \(\gamma_s\) is negative.
-
-Delete from \(C\) every edge \(e\) such that, after deleting \(e\), one of the
-two resulting subtrees has total \(\gamma\)-weight \(0\).  Because the total
-\(\gamma\)-weight of \(C\) is \(0\), this is equivalent to saying that both
-resulting subtrees have total \(\gamma\)-weight \(0\).  Let \(H\) be the
-remaining subgraph.
-
-Every edge of \(H\) has nonzero \(\gamma\)-weight on each side of its cut.
-Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} therefore gives
-\(\mu_e |(n_e)_x|>0\) for every edge \(e\) of \(H\).  Since \(e\) is a stressed
-edge, \(\mu_e>0\), and hence \((n_e)_x\ne0\).
-
-It remains to see that some connected component of \(H\) contains both a
-positive and a negative \(\gamma\)-vertex.  Let \(D\) be a connected component
-of \(H\) containing an edge.  Any edge of \(C\) leaving \(D\) was deleted, so
-the subtree attached across that deleted edge has total \(\gamma\)-weight
-\(0\).  The component of \(C\) obtained from \(D\) by adding all such attached
-deleted subtrees is separated from the rest of \(C\) by deleted zero-weight
-cuts; hence it has total \(\gamma\)-weight \(0\).  Removing the attached
-zero-weight subtrees shows that
-\[
-  \sum_{r\in D}\gamma_r=0 .
-\]
-
-The graph \(H\) is nonempty: if every edge of \(C\) were deleted, then taking
-a leaf of the tree \(C\) would give a zero \(\gamma\)-weight leaf.  The
-component \(C\) has at least two vertices, because it has both positive left
-support and positive right support, while the left- and right-exposed sets are
-disjoint.  Thus
-Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} applies to the
-chosen leaf and gives a nonzero exposed support multiplier, a contradiction.
-Choose a nontrivial component \(D\) of \(H\).  Since its total
-\(\gamma\)-weight is \(0\), and it contains an edge whose cut has nonzero
-\(\gamma\)-weight, \(D\) contains both a positive and a negative
-\(\gamma\)-vertex.  A path between such vertices lies entirely in \(D\), and
-all its edges have nonzero horizontal component.
-
-Finally, \(\gamma_r>0\) implies \(\alpha_r>0\), and \(\gamma_s<0\) implies
-\(\beta_s>0\), because the left and right exposed support multipliers are
-nonnegative.
-\end{proof}
-
 \begin{corollary}[Leaves of stressed components are horizontally supported]
 \label{cor:normalized-span-stress-leaf-horizontal}
 In the situation of
@@ -2127,6 +2063,74 @@ sets are disjoint, so exactly one of \(\alpha_r,\beta_r\) can be nonzero.
 The displayed equation then says that \(n_e\) is parallel to \(e_x\), and in
 particular \((n_e)_y=0\).  The two side-specific descriptions are the same
 equation with the sign determined by whether \(r=i(e)\) or \(r=j(e)\).
+\end{proof}
+
+\begin{corollary}[Stressed trees contain nonvertical support paths]
+\label{cor:stressed-trees-contain-nonvertical-support-paths}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(C\) be a
+tree component of the stress support graph with positive total left support
+and positive total right support.  Then \(C\) contains a path from a vertex
+with \(\alpha_r>0\) to a vertex with \(\beta_s>0\) such that every stressed
+edge on the path has nonzero horizontal component:
+\[
+  (n_e)_x\ne0 .
+\]
+Equivalently, no stressed side axis on this path is vertical.
+\end{corollary}
+
+\begin{proof}
+Put
+\[
+  \gamma_r=\alpha_r-\beta_r .
+\]
+By Corollary~\ref{cor:normalized-span-stress-spanning-component},
+\(\sum_{r\in C}\gamma_r=0\).  Since \(C\) has positive total left and right
+support, some \(\gamma_r\) is positive and some \(\gamma_s\) is negative.
+
+Delete from \(C\) every edge whose two complementary subtrees both have total
+\(\gamma\)-weight \(0\); this is the same as saying that either one does,
+because the total \(\gamma\)-weight of \(C\) is \(0\).  Let \(H\) be the
+remaining subgraph.
+
+Every edge of \(H\) has nonzero \(\gamma\)-weight on each side of its cut.
+Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} therefore gives
+\(\mu_e |(n_e)_x|>0\) for every edge \(e\) of \(H\).  Since \(e\) is a stressed
+edge, \(\mu_e>0\), and hence \((n_e)_x\ne0\).
+
+The graph \(H\) is nonempty.  Indeed, if every edge of \(C\) were deleted,
+then the edge incident to any leaf of \(C\) would cut off a single vertex of
+zero \(\gamma\)-weight.  The component \(C\) has at least two vertices,
+because it has both positive left support and positive right support, while
+the left- and right-exposed sets are disjoint.  Thus
+Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} applies to that
+leaf and gives a nonzero exposed support multiplier, a contradiction.
+
+Let \(D\) be a nontrivial connected component of \(H\).  Every edge of \(C\)
+leaving \(D\) was deleted.  Removing such an edge separates \(C\) into two
+subtrees of total \(\gamma\)-weight \(0\); in particular, the subtree outside
+\(D\) across that edge has total \(\gamma\)-weight \(0\).  These outside
+subtrees are pairwise disjoint and cover \(C\setminus D\), so
+\[
+  \sum_{r\in D}\gamma_r
+  =
+  \sum_{r\in C}\gamma_r-\sum_{r\in C\setminus D}\gamma_r
+  =
+  0 .
+\]
+Since \(D\) has an edge and every edge of \(D\) survived the deletion, some
+edge of \(D\) cuts \(C\) into two subtrees of nonzero \(\gamma\)-weight.  The
+deleted subtrees attached to either side of that edge have total
+\(\gamma\)-weight \(0\), so at least one side inside \(D\) itself has nonzero
+total \(\gamma\)-weight.  Therefore not all vertices of \(D\) have
+\(\gamma\)-weight \(0\).  Together with
+\(\sum_{r\in D}\gamma_r=0\), this implies that \(D\) contains both a positive
+and a negative \(\gamma\)-vertex.  A path between such vertices lies entirely
+in \(D\), and all its edges have nonzero horizontal component.
+
+Finally, \(\gamma_r>0\) implies \(\alpha_r>0\), and \(\gamma_s<0\) implies
+\(\beta_s>0\), because the left and right exposed support multipliers are
+nonnegative.
 \end{proof}
 
 \begin{corollary}[Free stressed leaves are angularly critical]
