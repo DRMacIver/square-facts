@@ -78,6 +78,14 @@ w = \sum_e \mu_e\bigl(h_i(n_e) + h_j(n_e)\bigr).
 Thus the two remaining stress branches must account for the entire horizontal
 center span through stressed active side-axis lengths.
 
+The identity also localizes to each stress-support component:
+`cor:normalized-span-stress-spanning-component` says every nontrivial
+positive-width component carries positive exposed load on both sides and has
+its own component virtual-work identity.  Hence
+`cor:nontrivial-span-stress-components-renormalize` lets the remaining tilted
+and horizontal branches be studied one connected stress component at a time,
+with unit left and right exposed load.
+
 Primary labels:
 
 - `lem:side-axis-charts-finite-local-cover`
@@ -86,6 +94,8 @@ Primary labels:
 - `prop:irregular-active-chart-singular-stress`
 - `cor:singular-stress-positive-load-reduces-to-span-stress`
 - `cor:normalized-span-stress-virtual-work`
+- `cor:normalized-span-stress-spanning-component`
+- `cor:nontrivial-span-stress-components-renormalize`
 - `cor:finite-stress-certificates-algebraic`
 
 Source file:
@@ -190,6 +200,8 @@ What is known:
 - tilted stressed edges carry vertical circulation;
 - every tilted stressed bridge is impossible, so tilted stressed edges live in
   cyclic cores;
+- every nontrivial stress-support component carries positive exposed load on
+  both sides and can be renormalized to unit exposed load;
 - a span stress meeting both exposed sides either has a tilted cycle or a
   horizontal selected-axis spanning component.
 

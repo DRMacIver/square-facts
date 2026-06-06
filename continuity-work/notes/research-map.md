@@ -16,6 +16,10 @@ are:
 
 This is the useful normal form.  The goal is to rule out these stress
 certificates as variational equilibria, not to enumerate contact graphs.
+The component virtual-work identity further shows that every nontrivial
+positive-stress component carries positive exposed load on both sides and can
+be renormalized to unit load, so the remaining analysis can be connected
+component by connected component.
 
 For the detailed proof chain and the current remaining gaps, see
 `normal-form-roadmap.md`.
@@ -32,6 +36,10 @@ This is currently the strongest organizing principle.  The horizontal-tree
 material already shows that single-source single-sink tree stresses collapse
 to a constant-flux path, and isolated survivors must be coefficient-extreme
 backtracking zigzags.
+
+The new component invariant strengthens this: load-free positive-stress
+components cannot occur in a positive-width span stress.  See
+`stress-component-invariants.md`.
 
 ### 2. Pure Singular Branch
 

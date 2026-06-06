@@ -558,21 +558,35 @@ Corollary~\ref{cor:acyclic-span-stress-leaves-exposed-horizontal} to each
 component.
 \end{proof}
 
-\begin{corollary}[Span stresses have stressed spanning components]
+\begin{corollary}[Span stress components carry exposed load]
 \label{cor:normalized-span-stress-spanning-component}
 In the situation of
 Proposition~\ref{prop:normalized-span-stress-force-balance}, form the
 \emph{stress support graph} whose vertices are the square labels and whose
 edges are exactly the active contact margins with \(\mu_e>0\).  If \(C\) is
-any connected component of this graph, then
+any connected component of this graph, put
+\[
+  \lambda_C=\sum_{r\in C\cap L}\alpha_r .
+\]
+Then
 \[
   \sum_{r\in C\cap L}\alpha_r
   =
-  \sum_{r\in C\cap R}\beta_r .
+  \sum_{r\in C\cap R}\beta_r
+  =
+  \lambda_C
 \]
-Consequently at least one stress-support component meets both the left-exposed
-and right-exposed square sets, with positive total support multiplier on each
-side.
+and the component satisfies the virtual-work identity
+\[
+  \lambda_C w
+  =
+  \sum_{e\in E(C)}\mu_e
+    \bigl(h_{i(e)}(n_e)+h_{j(e)}(n_e)\bigr).
+\]
+Consequently, if \(w>0\), every component containing a stressed edge meets
+both the left-exposed and right-exposed square sets, with positive total
+support multiplier on each side.  In particular at least one such component
+exists.
 \end{corollary}
 
 \begin{proof}
@@ -583,13 +597,95 @@ Every edge with zero multiplier contributes \(0\) to the cut balance.  Hence
 the right-hand side of the cut-balance identity vanishes, giving the displayed
 equality for \(C\).
 
-Finally,
+Now dot the force-balance equation of
+Proposition~\ref{prop:normalized-span-stress-force-balance} at each vertex
+\(r\in C\) with \(P_r\), and sum over \(r\in C\).  The exposed support terms
+contribute
+\[
+  \sum_{r\in C\cap R}\beta_r(\ell+w)
+  -
+  \sum_{r\in C\cap L}\alpha_r\ell
+  =
+  \lambda_C w .
+\]
+Every internal edge of \(C\) contributes
+\[
+  -\mu_e(P_{j(e)}-P_{i(e)})\cdot n_e
+  =
+  -\mu_e\bigl(h_{i(e)}(n_e)+h_{j(e)}(n_e)\bigr),
+\]
+because the edge is active.  No positive-stress edge crosses from \(C\) to
+its complement, and zero-stress crossing edges contribute nothing.  The
+summed equation is therefore
+\[
+  0
+  =
+  \lambda_Cw
+  -
+  \sum_{e\in E(C)}\mu_e
+    \bigl(h_{i(e)}(n_e)+h_{j(e)}(n_e)\bigr),
+\]
+which gives the component virtual-work identity.
+
+If \(C\) contains a stressed edge, then the right-hand side of the
+virtual-work identity is positive: the multiplier on that edge is positive
+and a unit square has positive support radius in every direction.  Thus, when
+\(w>0\), \(\lambda_C>0\).  The component therefore has positive exposed load
+on both sides.  Finally,
 \[
   \sum_{i\in L}\alpha_i=1.
 \]
-Thus some stress-support component has positive left-support multiplier.  For
-that component the displayed equality gives positive right-support multiplier
-as well, so it meets both exposed sides.
+Choose a component \(C\) with positive left-support multiplier, which exists
+because the total left-support multiplier is \(1\).  The first displayed
+identity gives \(\lambda_C>0\) on the right side as well.  If \(C\) had no
+stressed edge, then it would be a single isolated vertex carrying both
+positive left and positive right support multiplier, forcing that square to
+be both left- and right-exposed.  This is impossible when \(w>0\).  Hence at
+least one component with a stressed edge exists, and the previous paragraph
+shows that every such component carries positive exposed load on both sides.
+\end{proof}
+
+\begin{corollary}[Nontrivial stress components renormalize]
+\label{cor:nontrivial-span-stress-components-renormalize}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, assume \(w>0\).
+Let \(C\) be a stress-support component containing at least one stressed edge,
+and let \(\lambda_C\) be its exposed-load total from
+Corollary~\ref{cor:normalized-span-stress-spanning-component}.  Define
+\[
+  \alpha^C_r=\frac{\alpha_r}{\lambda_C},\qquad
+  \beta^C_r=\frac{\beta_r}{\lambda_C},\qquad
+  \mu^C_e=\frac{\mu_e}{\lambda_C}
+\]
+for \(r\in C\) and \(e\in E(C)\).  Then the restricted data satisfy the same
+normalized force-balance equations on \(C\), with total left and right exposed
+load both equal to \(1\):
+\[
+  \sum_{r\in C\cap L}\alpha^C_r
+  =
+  \sum_{r\in C\cap R}\beta^C_r
+  =
+  1 .
+\]
+Moreover
+\[
+  w
+  =
+  \sum_{e\in E(C)}\mu^C_e
+    \bigl(h_{i(e)}(n_e)+h_{j(e)}(n_e)\bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:normalized-span-stress-spanning-component},
+\(\lambda_C>0\).  For a vertex \(r\in C\), the original force-balance
+equation contains no positive-stress edge from \(r\) to a vertex outside
+\(C\), by the definition of stress-support component.  Zero-stress edges have
+zero coefficient.  Hence the force-balance equation restricted to the
+vertices and edges of \(C\) is already closed.  Dividing its support and edge
+multipliers by \(\lambda_C\) gives the normalized force-balance equations and
+unit exposed-load totals.  Dividing the component virtual-work identity by
+\(\lambda_C\) gives the final displayed equation.
 \end{proof}
 
 \begin{corollary}[Span stresses have tilted cycles or horizontal spans]

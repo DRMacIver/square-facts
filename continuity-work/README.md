@@ -87,6 +87,8 @@ chapter.
   active-chart/KKT setup and rigidity, tensegrity, and jamming language.
 - `notes/pure-singular-targets.md`: status note for the pure internal
   singular-stress branch, now closed after support-sign regularization.
+- `notes/stress-component-invariants.md`: component-level span-stress
+  virtual-work and renormalization consequences.
 - `notes/open-questions.md`: local open questions and abandoned leads.
 - `notes/splitting-plan.md`: next TeX module split.
 - `notes/literature-leads.md`: targeted literature pass and citation leads.
