@@ -446,6 +446,62 @@ removed only by a cycle containing it, every original positive-weight edge
 lies on one of the directed cycles.
 \end{proof}
 
+\begin{corollary}[Directed tilted cycles have upward selected normals]
+\label{cor:directed-tilted-cycles-upward-normals}
+Let
+\[
+  r_0\to r_1\to\cdots\to r_{m-1}\to r_0
+\]
+be one of the directed simple cycles in
+Corollary~\ref{cor:tilted-vertical-flux-cycle-decomposition}, with indices
+read modulo \(m\).  For each cycle edge there is a selected side axis
+\(m_q\) such that
+\[
+  (m_q)_y>0
+\]
+and
+\[
+  (P_{r_{q+1}}-P_{r_q})\cdot m_q
+  =
+  h_{r_q}(m_q)+h_{r_{q+1}}(m_q).
+\]
+In particular,
+\[
+  1
+  \leq
+  (P_{r_{q+1}}-P_{r_q})\cdot m_q
+  \leq
+  \sqrt2
+\]
+for every \(q\), while
+\[
+  \sum_{q=0}^{m-1}(P_{r_{q+1}}-P_{r_q})=0 .
+\]
+\end{corollary}
+
+\begin{proof}
+The original active margin on an edge \(e\) is oriented as \(i(e)\to j(e)\)
+with selected side axis \(n_e\), and satisfies
+\[
+  (P_{j(e)}-P_{i(e)})\cdot n_e
+  =
+  h_{i(e)}(n_e)+h_{j(e)}(n_e).
+\]
+If \(\phi_e=\mu_e(n_e)_y>0\), the directed-flux orientation keeps this
+orientation; set \(m_q=n_e\).  If \(\phi_e<0\), the directed-flux orientation
+reverses the edge; set \(m_q=-n_e\).  In both cases \((m_q)_y>0\), and the
+displayed active-margin equality is preserved because support radii satisfy
+\(h_r(-n)=h_r(n)\).
+
+For any unit square and any unit direction \(n\),
+\[
+  \frac12\leq h_r(n)\leq\frac1{\sqrt2}.
+\]
+The inequality for the projected cycle edge follows by adding the two endpoint
+support radii.  The final displayed identity is just the telescoping sum of
+center displacements around the directed cycle.
+\end{proof}
+
 \begin{proposition}[Normalized span stresses are angularly stationary]
 \label{prop:normalized-span-stress-angular-stationarity}
 In the situation of

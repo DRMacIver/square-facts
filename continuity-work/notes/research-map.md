@@ -83,10 +83,12 @@ side-return excursion.
 Tilted stressed edges carry vertical circulation, so they cannot be isolated
 bridges or leaves.  More strongly, after orienting each tilted stressed edge by
 the sign of its vertical flux, the tilted subgraph is a nonnegative circulation
-and decomposes into directed simple cycles.  A promising target is therefore an
-angular-stationarity contradiction for one of these directed vertical-flux
-cycles, or a deformation theorem that squeezes every such cycle unless it feeds
-a horizontal span obstruction.
+and decomposes into directed simple cycles.  Each such cycle can be written
+with upward selected side axes on every edge, and every cycle edge has
+projected length between `1` and `sqrt(2)` in its own upward selected axis.
+A promising target is therefore an angular-stationarity contradiction for one
+of these directed vertical-flux cycles, or a deformation theorem that squeezes
+every such cycle unless it feeds a horizontal span obstruction.
 
 ### 5. Dual Height-Slack Certificate
 

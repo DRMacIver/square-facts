@@ -216,6 +216,9 @@ What is known:
 - tilted stressed edges carry vertical circulation;
 - after orienting each tilted stressed edge by the sign of its vertical flux,
   the tilted subgraph decomposes into positive weighted directed cycles;
+- each directed tilted cycle has upward selected side axes on all cycle edges,
+  and every edge has positive projected length between `1` and `sqrt(2)` in
+  its own upward selected axis;
 - every tilted stressed bridge is impossible, so tilted stressed edges live in
   cyclic cores;
 - every nontrivial stress-support component carries positive exposed load on
@@ -227,6 +230,7 @@ Primary labels:
 
 - `cor:tilted-stress-vertical-circulation`
 - `cor:tilted-vertical-flux-cycle-decomposition`
+- `cor:directed-tilted-cycles-upward-normals`
 - `cor:span-stress-bridges-horizontal`
 - `cor:span-stress-cycle-core-reduction`
 - `cor:span-stress-tilted-cycle-or-horizontal-span`
@@ -241,7 +245,8 @@ Promising route:
 
 Use angular stationarity plus vertical circulation.  The desired statement is
 not a contact-graph classification; it should be a directed-cycle obstruction
-for the decomposed vertical-flux cycles.  The relevant outside language may be
+for the decomposed vertical-flux cycles, using their upward-normal contact
+equalities and angular stationarity.  The relevant outside language may be
 prestress stability or second-order rigidity for tensegrity frameworks.
 
 ## Horizontal Selected-Axis Spans
