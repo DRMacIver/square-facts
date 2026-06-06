@@ -79,7 +79,9 @@ the attachment contact is stressed, the touched path vertex is either an
 exposed endpoint of the second path, lies on a shared adjacent stressed edge,
 or is a true flow-network branch.  Shared adjacent edges extend to maximal
 common directed intervals whose endpoints are exposed-load vertices or true
-positive-flow branches.
+positive-flow branches.  If the shared interval lies in a branch-free,
+load-free degree-two corridor, the sharing path is forced to be the same
+corridor.
 
 The likely next theorem should attack the remaining contact-interaction cases:
 passive attachments touching the path, path-path couplings, or separate

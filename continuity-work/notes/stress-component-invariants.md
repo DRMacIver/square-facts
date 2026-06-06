@@ -225,6 +225,10 @@ Horizontal-span branch:
 - `cor:shared-flow-path-intervals-end-at-load-or-branches` enlarges a shared
   adjacent edge to a maximal common directed interval whose endpoints are
   exposed-load vertices or true positive-flow branch vertices.
+- `cor:branch-free-flow-corridors-path-unique` says that if a decomposed path
+  has load-free degree-two internal vertices, then any path sharing a stressed
+  edge with it is the same path, and no stressed off-path attachment touches
+  its interior.
 
 ## Next Targets
 
@@ -260,7 +264,8 @@ Horizontal-span branch:
    attachments, path-path couplings inside an all-horizontal component, and
    off-path spanning components.  The stressed path-path coupling case now
    splits into exposed-endpoint, shared-interval, and true-branch events; the
-   shared intervals have exposed-load or true-branch endpoints.
+   shared intervals have exposed-load or true-branch endpoints, and
+   branch-free degree-two corridors are path-unique.
 3. Compare the explicit forbidden span bands against the exact strip and
    lattice ranges already known in the continuity notes.
 4. Revisit single-source tree spans with the stronger permission to discard

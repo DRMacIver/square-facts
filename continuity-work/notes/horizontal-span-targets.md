@@ -35,6 +35,7 @@ Primary labels:
 - `cor:stressed-attachments-are-flow-path-couplings`
 - `cor:stressed-path-couplings-create-flow-network-events`
 - `cor:shared-flow-path-intervals-end-at-load-or-branches`
+- `cor:branch-free-flow-corridors-path-unique`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -88,6 +89,10 @@ interval, and
 `cor:shared-flow-path-intervals-end-at-load-or-branches` says that both ends
 of such an interval are exposed-load vertices or genuine positive-flow branch
 vertices.
+Consequently `cor:branch-free-flow-corridors-path-unique` says that a
+load-free degree-two corridor is path-unique: any decomposed path sharing a
+stressed edge with it is the same corridor, and no stressed off-path
+attachment can touch its interior.
 
 Target theorem shape:
 
@@ -105,7 +110,9 @@ Useful local data to extract:
   split before the attachment, merge after it, share a longer interval, or
   meet at an exposed-load endpoint;
 - for a shared interval, the two endpoint events: exposed load or true
-  positive-flow branching.
+  positive-flow branching;
+- whether the chosen path has a load-free degree-two interior, in which case
+  stressed path-path coupling has already collapsed to path equality.
 
 The genuinely passive residue is now sharper: the attached square is outside
 the all-horizontal component, or the touching contact is unstressed and not
@@ -185,8 +192,10 @@ coefficient-extreme zigzag problem already being narrowed.
    local coupling to an exposed endpoint, a shared interval, or a true branch
    vertex.  Then enlarge any shared edge to a maximal shared interval whose
    endpoints are exposed load or true branches, and show that the split/merge
-   interval between the two paths either carries a smaller all-horizontal
-   obstruction or gives a simultaneous squeeze of both paths.
+   interval between the two paths either passes through one of those endpoint
+   events, carries a smaller all-horizontal obstruction, or gives a
+   simultaneous squeeze of both paths.  Branch-free degree-two corridors are
+   already unique and should be treated as isolated-chain candidates.
 
 3. **Minimal Off-Path Spanning Lemma.**  In a minimal all-horizontal
    obstruction, an off-path spanning component blocking a decomposed path must

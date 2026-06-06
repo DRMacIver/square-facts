@@ -498,6 +498,51 @@ common incoming edge \(z_{\ell-1}\to z_\ell\) give three incident stressed
 edges.
 \end{proof}
 
+\begin{corollary}[Branch-free flow corridors are path-unique]
+\label{cor:branch-free-flow-corridors-path-unique}
+In the situation of
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, let
+\[
+  P_t:r_0\to r_1\to\cdots\to r_m
+\]
+be one of the decomposed monotone paths.  Suppose that every internal vertex
+\(r_q\), \(0<q<m\), has no exposed load,
+\[
+  \alpha_{r_q}=\beta_{r_q}=0,
+\]
+and is incident to exactly two stressed edges in the positive-flow support of
+the all-horizontal component.  If another decomposed path \(P_u\) shares a
+stressed edge with \(P_t\), then \(P_u\) has the same directed edge set as
+\(P_t\).  In particular, no stressed off-path attachment edge of the same
+all-horizontal component can touch an internal vertex of \(P_t\).
+\end{corollary}
+
+\begin{proof}
+Let
+\[
+  z_0\to z_1\to\cdots\to z_\ell
+\]
+be a maximal common directed edge interval contained in \(P_t\) and \(P_u\).
+By
+Corollary~\ref{cor:shared-flow-path-intervals-end-at-load-or-branches}, the
+left endpoint \(z_0\) is either an exposed-load endpoint of one of the two
+paths or has at least three incident stressed edges in the positive-flow
+support.  If \(z_0\) were an internal vertex of \(P_t\), both alternatives
+would contradict the hypotheses on the internal vertices of \(P_t\).  Hence
+\(z_0=r_0\).  The same argument at the right endpoint gives \(z_\ell=r_m\).
+Thus the whole path \(P_t\) is contained in \(P_u\).
+
+Since \(r_0\) is left-exposed for the whole component, no directed edge can
+enter \(r_0\) in the increasing-\(x\) orientation.  Similarly, since \(r_m\)
+is right-exposed, no directed edge can leave \(r_m\).  Therefore \(P_u\) has
+no extra edge before or after the common interval, and its directed edge set
+is exactly that of \(P_t\).
+
+If a stressed off-path attachment edge touched an internal vertex \(r_q\), it
+would be a third incident stressed edge there unless it were already one of
+the two path edges.  This contradicts the degree-two hypothesis.
+\end{proof}
+
 \begin{corollary}[Acyclic stress paths are signed projection-touching chains]
 \label{cor:acyclic-stress-paths-signed-projection-touching}
 In the situation of
