@@ -65,12 +65,14 @@ vector into a full clearance-improving direction.  This is useful for future
 squeeze constructions because support signs are chart smoothness data, not
 geometric contacts.
 
-The corresponding dual endpoint is
-`cor:support-sign-regular-inactive-chart-normal-form`: a support-sign-regular
-side-axis chart at a positive-width inactive minimizer already carries one of
-the two remaining stress normal forms, tilted-cycle or all-horizontal span.
-Thus the support-sign-regular local problem is now a clean primal/dual
-dichotomy: find a real-clearance squeeze, or eliminate those two stress forms.
+The corresponding local endpoint is
+`cor:support-sign-regular-chart-primal-dual-normal-form`: a support-sign
+regular side-axis chart either has a clearance-improving primal direction, or
+it carries one of the two remaining span-stress normal forms.  The inactive
+version, `cor:support-sign-regular-inactive-chart-normal-form`, just removes
+the primal alternative by minimality.  Thus the support-sign-regular local
+problem is now a clean primal/dual dichotomy: find a real-clearance squeeze,
+or eliminate tilted-cycle and all-horizontal span stresses.
 
 ## What Is Already Proved
 

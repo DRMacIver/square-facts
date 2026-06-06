@@ -18,10 +18,12 @@ support-sign regular side-axis charts,
 primal squeeze arguments focus on the real span and separation clearances:
 support-sign inequalities only have to be kept nonclosing before being
 strictified by the regularity vector.  In
-the dual direction,
-`cor:support-sign-regular-inactive-chart-normal-form` is the local endpoint:
-an inactive minimizer in such a chart carries one of the two remaining stress
-normal forms.  In
+the dual direction, `cor:support-sign-regular-chart-primal-dual-normal-form`
+is the local endpoint: every support-sign-regular side-axis chart has either
+a clearance-improving direction or one of the two span-stress normal forms.
+For inactive minimizers,
+`cor:support-sign-regular-inactive-chart-normal-form` removes the primal
+alternative by minimality.  In
 arbitrary charts there can be a
 support-sign-only singular stress, but after choosing support signs regularly
 the active alternatives are:

@@ -1,3 +1,64 @@
+\begin{corollary}[Support-sign regular charts have a primal-dual normal form]
+\label{cor:support-sign-regular-chart-primal-dual-normal-form}
+Let a finite packing with horizontal center span \(A>0\) be represented in a
+support-sign regular side-axis smooth active chart, and suppose every active
+separation constraint in the chart is a side-axis margin as in
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  Then at least
+one of the following alternatives holds.
+\begin{enumerate}
+\item The chart has a clearance-improving direction in the sense of
+Definition~\ref{def:local-clearance-critical-chart}; consequently the packing
+has a local center-span squeeze by
+Proposition~\ref{prop:clearance-directions-give-local-squeezes}.
+\item The chart carries a normalized span stress whose stress-support
+component meets both exposed sides and contains a cycle all of whose edges
+have tilted selected side axes.
+\item The chart carries a normalized span stress whose stress-support
+component meets both exposed sides, with positive total support multiplier on
+each side, such that every stressed edge in that component has horizontal
+selected side axis.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If the first alternative fails, the chart is locally clearance-critical.
+Corollary~\ref{cor:clearance-critical-chart-multiplier-balance} gives a
+nonnegative multiplier balance
+\[
+  \lambda\,dw-\sum_\phi\rho_\phi\,d\phi=0
+\]
+over the active chart clearances, not all coefficients zero.  Write the
+coefficients of the active left-support, right-support, side-axis separation,
+and support-sign inequalities as
+\[
+  \alpha_i,\qquad \beta_i,\qquad \mu_e,\qquad \gamma_s .
+\]
+The coefficient of \(dw\) gives
+\[
+  \lambda=\sum_i\beta_i,
+\]
+and the coefficient of \(d\ell\) gives
+\[
+  \sum_i\alpha_i=\sum_i\beta_i.
+\]
+Thus the total left- and right-support coefficients both equal \(\lambda\).
+
+If \(\lambda=0\), then all support coefficients vanish.  The multiplier
+balance is then a pure internal singular stress certificate.  By
+Corollary~\ref{cor:pure-internal-singular-stresses-no-separation}, every
+separation coefficient vanishes.  Since the coefficients are not all zero,
+some support-sign coefficient remains positive.  Evaluating the balance on
+the support-sign regularity vector gives a strict sign contradiction.  Hence
+\(\lambda>0\).
+
+After dividing by \(\lambda\), the center-coordinate part of the balance is
+exactly the normalized span-stress force balance, with unit left and right
+exposed loads; equivalently, it is a normalized KKT span stress for this
+active chart.  Therefore the proof of
+Corollary~\ref{cor:span-stress-tilted-cycle-or-horizontal-span} applies
+verbatim, giving the second or third alternative.
+\end{proof}
+
 \begin{corollary}[Support-sign regular inactive charts have two stress forms]
 \label{cor:support-sign-regular-inactive-chart-normal-form}
 Let a labelled \(k\)-packing have horizontal center span \(A>0\), vertical
@@ -19,17 +80,11 @@ stressed edge in that component has horizontal selected side axis.
 \end{corollary}
 
 \begin{proof}
-If the chart is regular, then
-Corollary~\ref{cor:regular-inactive-tilted-cycle-or-horizontal-span} gives
-one of the two alternatives.
-
-Suppose instead that the chart is irregular.  By
-Proposition~\ref{prop:irregular-active-chart-singular-stress}, it carries a
-finite singular stress certificate.  If all left- and right-support
-coefficients vanish, then
-Corollary~\ref{cor:sign-regular-pure-singular-stresses-use-cycles} gives a
-contradiction, because the chart is support-sign regular.  Thus the singular
-stress has positive exposed load, and
-Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress}
-gives one of the two alternatives.
+Apply
+Corollary~\ref{cor:support-sign-regular-chart-primal-dual-normal-form}.  Its
+first alternative would give, by
+Proposition~\ref{prop:clearance-directions-give-local-squeezes} with
+\(\varepsilon=Y-B\), an admissible packing with vertical center span at most
+\(Y\) and horizontal center span strictly smaller than \(A\), contradicting
+the assumed minimality.  Hence one of the two stress alternatives holds.
 \end{proof}
