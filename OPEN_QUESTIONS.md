@@ -247,6 +247,20 @@ corner-center ellipse.  The Lean `WideStrip` bridge confirms the exact
 five-center wide-strip threshold for `1/sqrt(2) <= w < 1`, so the broad/thin
 survivors are not a missing citation to the wide-strip theorem; they point to
 a new transition-strip argument for five centers.
+The existing `certify-four-strip` binary gives a plausible rigorous
+computational route for this transition-strip subproblem via its experimental
+`--count 5` mode, which attempts to prove `N_max(w,h) <= 4`.  A representative
+unresolved-scale check,
+`target/release/certify-four-strip --count 5 --width 0.43 --height 3.93 --max-nodes-per-case 50000 --max-depth 80 --json`,
+progressed through 1024 of 8192 branch/vertex cases before being stopped as
+too long for an interactive run.  Two 128-case shards of the same target
+certified successfully:
+`--start-case 1 --case-limit 128` certified with 206,480 total nodes, maximum
+4,823 nodes in one case, and depth 19; `--start-case 1025 --case-limit 128`
+certified with 1,019,696 total nodes, maximum 69,571 nodes in one case, and
+depth 27.  This is not yet a proof or atlas source, but it suggests that a
+sharded count-five strip-certificate campaign could turn the broad/thin
+survivor band into rigorous upper-bound evidence.
 Adding `--atlas-lower-points atlas/bounds.csv` to the same run lowers the
 survivor range to 130 through 446, with survivors still present for every
 tested `k`.  The profile makes the remaining gaps more precise: after the
