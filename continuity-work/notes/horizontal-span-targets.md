@@ -179,7 +179,11 @@ this to at most three blocker contacts, recorded as
 `prop:three-contact-blocker-cores-balanced` and
 `cor:external-blocker-cores-two-contact-or-balanced` says that a genuine
 three-contact core is only needed in the balanced case
-\(\sum\lambda_b(A_b,c_b)=(0,0)\); otherwise two contacts suffice.
+\(\sum\lambda_b(A_b,c_b)=(0,0)\); otherwise two contacts suffice.  Finally
+`prop:two-contact-blocker-cores-mixed` classifies the genuine two-contact
+case: after excluding a one-contact certificate, the two contacts must have
+opposite \(c\)-roles, with the work-nonpositive contact using the forbidden
+translation sign for a one-sided component.
 
 Target theorem shape:
 
@@ -214,6 +218,8 @@ Useful local data to extract:
 - which one, two, or three contacts form the compressed external blocker
   core, and how their \((A_b,c_b)\) points sit relative to the allowed
   component cone;
+- in the two-contact branch, which contact supplies nonpositive corridor work
+  and which supplies the component-translation sign compensation;
 - in the three-contact branch, whether the positive balanced circuit can be
   interpreted as a local stress that forces an off-path spanning component or
   a simultaneous inward move.

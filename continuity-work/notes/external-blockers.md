@@ -128,7 +128,12 @@ certificate can be chosen on at most three current blocker contacts.  The
 sharper refinement is `prop:three-contact-blocker-cores-balanced` and
 `cor:external-blocker-cores-two-contact-or-balanced`: either two contacts
 already carry the dual, or the three-contact core is a positive balanced
-circuit with total \((A_b,c_b)\)-sum equal to \((0,0)\).
+circuit with total \((A_b,c_b)\)-sum equal to \((0,0)\).  The two-contact
+case is also scalar-classified by `prop:two-contact-blocker-cores-mixed`:
+unless a single contact already carries the dual, an interior component uses
+opposite \(c\)-signs, a left-only component pairs a nonpositive-work
+positive-\(c\) contact with a positive-work negative-\(c\) contact, and a
+right-only component has the reversed \(c\)-signs.
 
 The promotion step is also now TeX-level:
 `prop:opened-external-blockers-promote-corridor-squeeze` says that, once the
@@ -143,8 +148,9 @@ Useful target:
 
 > In the branch-free corridor residual, infeasibility of the zero-time blocker
 > test either forces an off-path spanning contact component or produces a
-> smaller horizontal-load obstruction carried by either at most two contacts
-> with one external contact component, or by a balanced three-contact circuit.
+> smaller horizontal-load obstruction carried by one contact, by a mixed
+> two-contact pair with one external contact component, or by a balanced
+> three-contact circuit.
 
 ## First-Blocker Formulation
 
@@ -232,9 +238,10 @@ three blocker contacts by
 `prop:three-contact-blocker-cores-balanced` and
 `cor:external-blocker-cores-two-contact-or-balanced`.  The next local question
 is therefore geometric: can a single left-only/right-only/interior contact
-component carry either a two-contact nonpositive corridor-work certificate or
-a balanced three-contact circuit without either spanning off-path or admitting
-an inward translation/squeeze?
+component carry either a one-contact certificate, a mixed two-contact
+certificate as in `prop:two-contact-blocker-cores-mixed`, or a balanced
+three-contact circuit without either spanning off-path or admitting an inward
+translation/squeeze?
 
 A remaining positive-time statement may still be useful in less clean
 branches:

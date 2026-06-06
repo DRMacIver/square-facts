@@ -629,6 +629,9 @@ The conic refinement `prop:three-contact-blocker-cores-balanced` and
 `cor:external-blocker-cores-two-contact-or-balanced` says more: either two
 contacts suffice, or the three-contact core is a positive balanced circuit in
 the \((A_b,c_b)\)-plane.
+The remaining two-contact branch is scalar:
+`prop:two-contact-blocker-cores-mixed` says that, unless one contact already
+certifies the obstruction, the two contacts have opposite translation roles.
 Writing `c = 1/2 + 1/sqrt(2)`, the integer contact-count condition is empty
 in the explicit span intervals
 `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by

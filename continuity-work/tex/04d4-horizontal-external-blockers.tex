@@ -323,6 +323,67 @@ Combine Corollary~\ref{cor:one-component-zero-time-blocker-obstruction} with
 Proposition~\ref{prop:three-contact-blocker-cores-balanced}.
 \end{proof}
 
+\begin{proposition}[Two-contact blocker cores are mixed]
+\label{prop:two-contact-blocker-cores-mixed}
+Let \(D\) be a single off-corridor component.  Suppose there is a
+one-component dual certificate supported on at most two blocker contacts
+incident to \(D\).  Then either there is a one-contact dual certificate, or
+there are two contacts \(b_1,b_2\) and positive multipliers
+\(\lambda_1,\lambda_2\) giving a dual certificate with one of the following
+forms.
+\begin{enumerate}
+\item If \(D\) is interior, then \(c_{b_1}\) and \(c_{b_2}\) are nonzero and
+have opposite signs, and
+\[
+  \lambda_1c_{b_1}+\lambda_2c_{b_2}=0,\qquad
+  \lambda_1A_{b_1}+\lambda_2A_{b_2}\leq0.
+\]
+\item If \(D\) is left-only, then after relabelling
+\[
+  A_{b_1}\leq0,\quad c_{b_1}>0,\qquad
+  A_{b_2}>0,\quad c_{b_2}<0,
+\]
+and
+\[
+  \lambda_1A_{b_1}+\lambda_2A_{b_2}\leq0,\qquad
+  \lambda_1c_{b_1}+\lambda_2c_{b_2}\leq0.
+\]
+\item If \(D\) is right-only, then after relabelling
+\[
+  A_{b_1}\leq0,\quad c_{b_1}<0,\qquad
+  A_{b_2}>0,\quad c_{b_2}>0,
+\]
+and
+\[
+  \lambda_1A_{b_1}+\lambda_2A_{b_2}\leq0,\qquad
+  \lambda_1c_{b_1}+\lambda_2c_{b_2}\geq0.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If there is a certificate supported on a single contact, we are in the first
+alternative.  Otherwise choose a certificate supported on exactly two contacts
+and with both multipliers positive.
+
+For an interior component the \(c\)-sum of the certificate is zero.  If one of
+the two \(c\)-coefficients were zero, then the other would also be zero, and
+the nonpositive \(A\)-sum would force one contact to have \(A_b\leq0\).  That
+contact alone would be a one-contact certificate, contrary to the present
+case.  Hence the two \(c\)-coefficients are nonzero and have opposite signs.
+
+Now suppose \(D\) is left-only.  Since the weighted \(A\)-sum is nonpositive,
+at least one contact has \(A_b\leq0\).  Such a contact cannot have
+\(c_b\leq0\), since then it would alone give a one-contact certificate for a
+left-only component.  Thus one contact has \(A_b\leq0\) and \(c_b>0\).  The
+weighted \(c\)-sum is nevertheless nonpositive, so the other contact must
+have \(c_b<0\).  This other contact cannot have \(A_b\leq0\), again because
+that would be a one-contact left-only certificate.  Hence its \(A\)-value is
+positive.  This gives the displayed left-only form.
+
+The right-only case is the same argument with all \(c\)-inequalities reversed.
+\end{proof}
+
 \begin{proposition}[Opened external blockers promote a corridor squeeze]
 \label{prop:opened-external-blockers-promote-corridor-squeeze}
 Let a finite packing have centers in \(R_{a,b}\), with horizontal center span
@@ -400,7 +461,9 @@ Corollary~\ref{cor:one-component-zero-time-blocker-obstruction}, with the
 three-contact core of
 Corollary~\ref{cor:external-blocker-duals-three-contact-core}, and with the
 two-contact-or-balanced refinement of
-Corollary~\ref{cor:external-blocker-cores-two-contact-or-balanced}.
+Corollary~\ref{cor:external-blocker-cores-two-contact-or-balanced}.  In the
+two-contact case it also satisfies the mixed-sign description of
+Proposition~\ref{prop:two-contact-blocker-cores-mixed}.
 \end{corollary}
 
 \begin{proof}
