@@ -197,6 +197,16 @@ transition band `tau < side < 1/sqrt(2)`, while for `12 <= k <= 16` all
 sampled survivors are broad-broad profiles with both sides greater than `1`.
 At `k = 5`, the largest displayed profile has 431 points with `a` broad, `c`
 in the thin transition, `c < a`, and floor box `(3,0)`.
+The nearest minimal-count tiled-profile output is even more structured: all
+`k = 5` survivors are closest to the `(1,1)` five-center corner-center
+ellipse; `k = 6..8` are split between `(1,2)` and `(2,1)` eight-center
+patterns; `k = 9..11` are split between `(1,3)` and `(3,1)` eleven-center
+patterns; `k = 12,13` are all closest to the `(2,2)` thirteen-center pattern;
+`k = 14` is split between `(1,4)` and `(4,1)`; and `k = 15,16` is split
+between `(1,5)` and `(5,1)`.  This makes a sharper next proof target:
+understand whether the tiled corner-center envelope can be strengthened, or
+combined with the shelf/contact constraints, near its minimal pattern for the
+requested `k`.
 Adding `--atlas-lower-points atlas/bounds.csv` to the same run lowers the
 survivor range to 160 through 450, with survivors still present for every
 tested `k`.  The profile makes the remaining gaps more precise: the largest
