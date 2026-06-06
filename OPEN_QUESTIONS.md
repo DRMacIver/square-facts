@@ -184,6 +184,14 @@ reports `lp-obstruction`, `potential-cycle-horizontal-lock-span`,
 `non-rising-contact`, and `affine-obstruction`.  This is a deliberate false
 obstruction, not a candidate jump, because the packing is axis-parallel and is
 covered by the tilted-grid/grid-capacity no-jump argument.
+The support-preserving exact-lock branch run
+`--horizontal-lock-probes --horizontal-lock-row-length 3 --preserve-lock-row-support --trials 300 --k-min 8 --k-max 11 --seed 20260620 --candidate-limit 80 --candidate-axis-choice-limit 0 --max-axis-choices 0`
+collected 80 jump-wall-shaped candidates, all with a horizontal-lock span and a
+non-rising contact; with fixed-axis enumeration disabled they report
+`too-many-axis-choices`.  A full check of the first `k = 8` candidate gives an
+LP obstruction, but its stress certificate only uses the underlying
+axis-parallel locked row, and the floored grid capacity at its dimensions is
+already 12, so it is not threshold-jump evidence.
 The mixed variant
 `--mixed-horizontal-lock-probes --trials 1000 --k-min 7 --k-max 12 --seed 20260616 --candidate-limit 300 --max-obstructions 0`
 replaces the exact row by an alternating row of axis-parallel and tilted

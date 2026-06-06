@@ -10,7 +10,8 @@ linear rotating-squeeze test, the fixed-orientation affine and vertical-stretch
 tests, and the horizontal-lock potential-cycle test.
 
 It also has targeted exact and mixed horizontal-lock probe modes for testing
-the spanning-lock obstruction branch.
+the spanning-lock obstruction branch.  Their random branch attachments can be
+restricted to preserve the initial locked row's horizontal support.
 
 The script is exploratory only: it does not import witnesses, update atlas
 CSVs, or participate in atlas closure.
@@ -236,6 +237,7 @@ def random_horizontal_lock_probe(
     tangential_limit: float,
     validity_tolerance: float,
     attachment_attempts: int,
+    preserve_row_support: bool = False,
 ) -> Packing | None:
     if square_count < 5:
         return None
@@ -261,6 +263,8 @@ def random_horizontal_lock_probe(
     while len(specs) < square_count:
         for _ in range(attachment_attempts):
             candidate = one_contact_square(specs, rng, tangential_limit)
+            if preserve_row_support and not 0.0 <= candidate[0] <= row_end:
+                continue
             if is_valid_packing(
                 normalize([*specs, candidate]), validity_tolerance
             ):
@@ -290,6 +294,7 @@ def random_mixed_horizontal_lock_probe(
     tangential_limit: float,
     validity_tolerance: float,
     attachment_attempts: int,
+    preserve_row_support: bool = False,
 ) -> Packing | None:
     if square_count < 5:
         return None
@@ -333,6 +338,11 @@ def random_mixed_horizontal_lock_probe(
     while len(specs) < square_count:
         for _ in range(attachment_attempts):
             candidate = one_contact_square(specs, rng, tangential_limit)
+            if (
+                preserve_row_support
+                and not 0.0 <= candidate[0] <= specs[row_length - 1][0]
+            ):
+                continue
             if is_valid_packing(
                 normalize([*specs, candidate]), validity_tolerance
             ):
@@ -417,6 +427,10 @@ def contact_component_spans(
     return bool(left_roots & right_roots), len(contact_lists), axis_choices
 
 
+def axis_choice_count_allowed(axis_choices: int, limit: int) -> bool:
+    return limit <= 0 or axis_choices <= limit
+
+
 def jump_wall_candidates(
     packing: Packing, contact_tolerance: float, max_axis_choices: int
 ) -> list[Candidate]:
@@ -428,7 +442,7 @@ def jump_wall_candidates(
         spans, contacts, axis_choices = contact_component_spans(
             rotated, contact_tolerance
         )
-        if spans and axis_choices <= max_axis_choices:
+        if spans and axis_choice_count_allowed(axis_choices, max_axis_choices):
             candidates.append(Candidate(rotated, contacts, axis_choices))
     return candidates
 
@@ -441,7 +455,7 @@ def horizontal_lock_candidates(
     spans, contacts, axis_choices = contact_component_spans(
         packing, contact_tolerance
     )
-    if spans and axis_choices <= max_axis_choices:
+    if spans and axis_choice_count_allowed(axis_choices, max_axis_choices):
         return [Candidate(packing, contacts, axis_choices)]
     return []
 
@@ -520,8 +534,26 @@ def parse_args() -> argparse.Namespace:
         default=100,
         help="Attempts per random branch attachment for horizontal-lock probes.",
     )
+    parser.add_argument(
+        "--preserve-lock-row-support",
+        action="store_true",
+        help=(
+            "For horizontal-lock probe modes, reject random attachments whose "
+            "center would extend the initial locked row's horizontal support."
+        ),
+    )
     parser.add_argument("--slack-tolerance", type=float, default=1e-8)
     parser.add_argument("--max-axis-choices", type=int, default=50_000)
+    parser.add_argument(
+        "--candidate-axis-choice-limit",
+        type=int,
+        default=-1,
+        help=(
+            "Maximum active-axis combinations allowed for collecting a "
+            "jump-wall candidate before diagnostics; negative uses "
+            "--max-axis-choices and 0 means no collection limit."
+        ),
+    )
     parser.add_argument(
         "--max-obstructions",
         type=int,
@@ -571,6 +603,12 @@ def main() -> None:
     def reached_candidate_limit() -> bool:
         return args.candidate_limit > 0 and candidate_count >= args.candidate_limit
 
+    candidate_axis_choice_limit = (
+        args.max_axis_choices
+        if args.candidate_axis_choice_limit < 0
+        else args.candidate_axis_choice_limit
+    )
+
     for square_count in range(args.k_min, args.k_max + 1):
         for _ in range(args.trials):
             if args.mixed_horizontal_lock_probes:
@@ -585,6 +623,7 @@ def main() -> None:
                     args.tangential_offset,
                     args.validity_tolerance,
                     args.horizontal_lock_attachment_attempts,
+                    args.preserve_lock_row_support,
                 )
                 if packing is None:
                     continue
@@ -597,6 +636,7 @@ def main() -> None:
                     args.tangential_offset,
                     args.validity_tolerance,
                     args.horizontal_lock_attachment_attempts,
+                    args.preserve_lock_row_support,
                 )
                 if packing is None:
                     continue
@@ -618,11 +658,11 @@ def main() -> None:
             valid_count += 1
             if args.horizontal_lock_probes or args.mixed_horizontal_lock_probes:
                 candidates = horizontal_lock_candidates(
-                    packing, args.contact_tolerance, args.max_axis_choices
+                    packing, args.contact_tolerance, candidate_axis_choice_limit
                 )
             else:
                 candidates = jump_wall_candidates(
-                    packing, args.contact_tolerance, args.max_axis_choices
+                    packing, args.contact_tolerance, candidate_axis_choice_limit
                 )
             for candidate in candidates:
                 candidate_count += 1
