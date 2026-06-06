@@ -137,6 +137,12 @@ right-only component has the reversed \(c\)-signs.
 The packaged endpoint is `cor:external-blocker-core-trichotomy`: after the
 clean zero-time test fails, the remaining core is exactly one-contact,
 mixed-two-contact, or balanced-three-contact.
+The coefficient signs are now geometric rather than abstract:
+`lem:external-translation-coefficients-normal-components` identifies
+`c_b` with the horizontal component of the side-axis normal oriented from the
+corridor square toward the off-corridor component, and
+`cor:external-blocker-cores-normal-coordinates` rewrites the trichotomy in the
+`(A_b, (n_b)_x)` plane.
 
 The promotion step is also now TeX-level:
 `prop:opened-external-blockers-promote-corridor-squeeze` says that, once the
@@ -147,7 +153,8 @@ external branch of an inactive minimizer must carry the one-component
 zero-time dual certificate, with at most three blocker contacts after the
 Caratheodory compression, and with any genuine three-contact core balanced.
 Equivalently, it carries one of the three explicit scalar cores in
-`cor:external-blocker-core-trichotomy`.
+`cor:external-blocker-core-trichotomy`, or one of the corresponding
+normal-direction cores in `cor:external-blocker-cores-normal-coordinates`.
 
 Useful target:
 
@@ -243,10 +250,15 @@ three blocker contacts by
 `prop:three-contact-blocker-cores-balanced` and
 `cor:external-blocker-cores-two-contact-or-balanced`.  The next local question
 is therefore geometric and can now cite
-`cor:external-blocker-core-trichotomy`: can a single
+`cor:external-blocker-cores-normal-coordinates`: can a single
 left-only/right-only/interior contact component carry one of those three
-scalar cores without either spanning off-path or admitting an inward
-translation/squeeze?
+normal-direction cores without either spanning off-path or admitting an inward
+translation/squeeze?  In concrete terms, a one-contact core needs a
+nonpositive corridor-work contact whose normal points the wrong way for the
+component's allowed inward translation; a two-contact core needs one such
+work-nonpositive normal and a compensating opposite normal; and a genuine
+three-contact core is a positive balanced circuit in the
+`(A_b, (n_b)_x)` plane.
 
 A remaining positive-time statement may still be useful in less clean
 branches:

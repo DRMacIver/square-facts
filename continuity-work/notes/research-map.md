@@ -101,7 +101,11 @@ contacts, giving a bounded local core for the external branch; the true
 three-contact case is a balanced \((A_b,c_b)\)-circuit, while all nonzero
 cores reduce to at most two contacts, and genuine two-contact cores have
 opposite component-translation roles.  The endpoint is packaged as
-`cor:external-blocker-core-trichotomy`.
+`cor:external-blocker-core-trichotomy`.  The new normal-coordinate form
+`cor:external-blocker-cores-normal-coordinates` identifies the translation
+coefficient with the horizontal component of the blocker normal, so the next
+external-blocker attack can talk about one, two, or three contact normals
+rather than abstract `c_b` signs.
 
 ### 4. Tilted Cycles
 

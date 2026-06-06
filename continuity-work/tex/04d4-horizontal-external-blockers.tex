@@ -133,6 +133,44 @@ proper nonempty subset of the support of \(\lambda\).  This contradicts the
 choice of \(\lambda\).
 \end{proof}
 
+\begin{lemma}[External translation coefficients are normal components]
+\label{lem:external-translation-coefficients-normal-components}
+Let \(r\) be a selected corridor square and let \(s\) be a square in an
+off-corridor contact component \(D\).  Consider an active side-axis margin
+\[
+  g=(P_s-P_r)\cdot n-h_r(n)-h_s(n)
+\]
+in a smooth support-sign chart, oriented from the selected square toward the
+off-corridor square.  Suppose the selected square follows a fixed smooth
+motion, while the component \(D\) is translated rigidly by \(u_De_x\) and its
+orientations are kept fixed.  If
+\[
+  g'(0+)=A+c\,u_D
+\]
+is the resulting right derivative, then
+\[
+  c=n_x .
+\]
+Thus the sign of \(c\) records whether the chosen separating normal points
+right, left, or vertically from the corridor square toward the off-corridor
+component.  If a chart writes the same contact with a different endpoint
+order, first reorient the separating normal from the corridor endpoint to the
+off-corridor endpoint before reading this sign.
+\end{lemma}
+
+\begin{proof}
+Only the center-difference term depends on the rigid translation velocity of
+the off-corridor component.  The support radii are independent of center
+translation, and the chosen side-axis \(n(t)\) is determined by the fixed
+orientation chart, not by the scalar translation velocity \(u_D\).  Hence the
+\(u_D\)-coefficient in the derivative is
+\[
+  (e_x\cdot n(0))u_D .
+\]
+This gives \(c=n_x\) for the displayed orientation.  Reversing the endpoint
+order is harmless after this reorientation convention.
+\end{proof}
+
 \begin{corollary}[External blockers have a zero-time dual obstruction]
 \label{cor:external-blockers-zero-time-dual-obstruction}
 In the branch-free corridor residual of
@@ -160,7 +198,10 @@ the chosen smooth side-axis margin in the form
 \]
 Here \(A_b\) is the derivative coming from the fixed corridor squeeze and the
 chosen chart, while \(c_b\) is the horizontal component of the selected margin
-covector acting on the rigid translation of the off-corridor component.  The
+covector acting on the rigid translation of the off-corridor component; with
+the orientation from the corridor square toward the off-corridor component,
+Lemma~\ref{lem:external-translation-coefficients-normal-components} says that
+\(c_b\) is exactly the horizontal component of the separating normal.  The
 off-path-spanning alternative is excluded, so no off-corridor contact
 component meets both exposed sides.  Hence each component has exactly one of
 the three allowed translation types: left-only, right-only, or interior.
@@ -420,6 +461,34 @@ inequalities reduce exactly to \(A_b\leq0\) and the displayed component sign
 condition on \(c_b\).
 \end{proof}
 
+\begin{corollary}[External blocker cores in normal coordinates]
+\label{cor:external-blocker-cores-normal-coordinates}
+In the setting of
+Corollary~\ref{cor:external-blocker-core-trichotomy}, orient each blocker
+margin from the selected corridor square toward the off-corridor component
+and write \(n_b\) for its separating normal.  Then the trichotomy of
+Corollary~\ref{cor:external-blocker-core-trichotomy} may be read with
+\[
+  c_b=(n_b)_x .
+\]
+In particular, a one-contact core has \(A_b\leq0\) and a nonpositive,
+nonnegative, or zero horizontal normal component according as the component is
+left-only, right-only, or interior.  A genuine mixed two-contact core uses
+opposite horizontal normal directions in the interior case, and the
+corresponding one-sided mixed signs in the left-only and right-only cases.  A
+balanced three-contact core is a positive circuit in the
+\((A_b,(n_b)_x)\)-plane.
+\end{corollary}
+
+\begin{proof}
+Apply
+Lemma~\ref{lem:external-translation-coefficients-normal-components} to every
+blocker contact in the core.  The scalar alternatives in
+Corollary~\ref{cor:external-blocker-core-trichotomy} and
+Proposition~\ref{prop:two-contact-blocker-cores-mixed} are unchanged after
+substituting \(c_b=(n_b)_x\).
+\end{proof}
+
 \begin{proposition}[Opened external blockers promote a corridor squeeze]
 \label{prop:opened-external-blockers-promote-corridor-squeeze}
 Let a finite packing have centers in \(R_{a,b}\), with horizontal center span
@@ -501,7 +570,9 @@ Corollary~\ref{cor:external-blocker-cores-two-contact-or-balanced}.  In the
 two-contact case it also satisfies the mixed-sign description of
 Proposition~\ref{prop:two-contact-blocker-cores-mixed}; equivalently it
 satisfies the trichotomy of
-Corollary~\ref{cor:external-blocker-core-trichotomy}.
+Corollary~\ref{cor:external-blocker-core-trichotomy}, or the normal-coordinate
+form of
+Corollary~\ref{cor:external-blocker-cores-normal-coordinates}.
 \end{corollary}
 
 \begin{proof}
