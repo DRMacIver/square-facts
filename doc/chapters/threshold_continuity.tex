@@ -1904,6 +1904,41 @@ support multipliers is exactly
 Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.
 \end{proof}
 
+\begin{corollary}[Tilted stress is a vertical circulation]
+\label{cor:tilted-stress-vertical-circulation}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, put
+\[
+  \phi_e=\mu_e(n_e)_y
+\]
+on each active side-axis margin \(e\).  Then \(\phi\) is a circulation on the
+oriented active-margin graph:
+\[
+  \sum_{e:i(e)=r}\phi_e-\sum_{e:j(e)=r}\phi_e=0
+  \qquad\text{for every square }r.
+\]
+Consequently the subgraph of edges with \(\phi_e\ne0\) has no leaves or
+bridges.  In particular, every stressed edge with tilted selected side axis
+lies on a cycle made entirely of stressed edges with tilted selected side
+axes.
+\end{corollary}
+
+\begin{proof}
+Take the \(y\)-component of the force-balance equation from
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  The exposed
+support term \((\beta_r-\alpha_r)e_x\) has zero \(y\)-component, so what
+remains is exactly the displayed circulation identity.
+
+Let \(H\) be the subgraph of edges with \(\phi_e\ne0\).  If \(H\) had a leaf
+\(r\), the circulation identity at \(r\) would contain exactly one nonzero
+term, a contradiction.  If \(H\) had a bridge \(e\), remove it and sum the
+circulation identity over one of the two resulting components.  All internal
+terms cancel, leaving \(\pm\phi_e=0\), again a contradiction.  Hence no edge
+of \(H\) is a bridge of \(H\), so every edge of \(H\) lies on a cycle in
+\(H\).  The edges of \(H\) are exactly the stressed active margins whose
+selected side axis has nonzero vertical component.
+\end{proof}
+
 \begin{proposition}[Normalized span stresses are angularly stationary]
 \label{prop:normalized-span-stress-angular-stationarity}
 In the situation of
@@ -2589,14 +2624,17 @@ shows that any set carrying net left exposure must transmit that horizontal
 load through active separating axes crossing the cut.  The positive-stress
 support therefore contains a genuine left-to-right contact component, and any
 acyclic stressed component has only horizontal stressed edges and exposed
-leaves.  More locally,
+leaves.  Orthogonally, the \(y\)-components of the same force balance give
+Corollary~\ref{cor:tilted-stress-vertical-circulation}: tilted stress is a
+vertical circulation, so tilted stressed edges occur only in tilted stress
+cycles.  More locally,
 Corollary~\ref{cor:span-stress-bridges-horizontal} says that every bridge of
 the positive stress support is already a horizontal cut flux; tilted stressed
-edges cannot be dangling constraints and must lie on stress cycles.
-Equivalently, a stressed span with a tilted stressed edge or a hidden leaf must
-contain a cyclic core.  A future no-stress argument can therefore look for
-geometric reasons why the necessary horizontal flux cannot pass through the
-available tilted cycles or locked contacts.
+edges cannot be dangling constraints.  Equivalently, a stressed span with a
+tilted stressed edge or a hidden leaf must contain a cyclic core.  A future
+no-stress argument can therefore look for geometric reasons why the necessary
+horizontal flux cannot pass through the available tilted cycles or locked
+contacts.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -7315,6 +7353,9 @@ Corollary~\ref{cor:normalized-span-stress-spanning-component}, the positive
 stress support contains a left-to-right contact component, and
 Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} forces leaves of
 that support to carry horizontal contact forces.  More sharply,
+Corollary~\ref{cor:tilted-stress-vertical-circulation} says that the tilted
+part of the stress is a vertical circulation, so tilted stressed edges occur
+only in tilted stress cycles.
 Corollary~\ref{cor:span-stress-bridges-horizontal} says that every stressed
 bridge is horizontal cut flux, so every tilted stressed edge belongs to a
 stress cycle.  Equivalently, by
