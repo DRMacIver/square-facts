@@ -200,6 +200,54 @@ Finally, the total source divergence of the renormalized component is
 \(\sum_t\gamma_t=1\).
 \end{proof}
 
+\begin{corollary}[Horizontal flow paths have bounded contact count]
+\label{cor:all-horizontal-flow-path-contact-count}
+In the situation of
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, let
+\[
+  P_t:r_{t,0}\to r_{t,1}\to\cdots\to r_{t,m_t}
+\]
+be one of the decomposed monotone paths.  Then
+\[
+  m_t
+  \leq
+  w
+  \leq
+  \left(\frac12+\frac1{\sqrt2}\right)m_t .
+\]
+Equivalently,
+\[
+  \left\lceil\frac{w}{\frac12+\frac1{\sqrt2}}\right\rceil
+  \leq
+  m_t
+  \leq
+  \lfloor w\rfloor .
+\]
+In particular, a positive-width inactive minimizer with
+\[
+  \left\lceil\frac{w}{\frac12+\frac1{\sqrt2}}\right\rceil>\lfloor w\rfloor
+\]
+cannot have an all-horizontal unit-load stress component.
+\end{corollary}
+
+\begin{proof}
+For each edge of the path,
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities} gives
+\[
+  1
+  \leq
+  x_{r_{t,q+1}}-x_{r_{t,q}}
+  \leq
+  \frac12+\frac1{\sqrt2}.
+\]
+Summing over the \(m_t\) edges and using
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, which
+says that the total horizontal length of the path is \(w\), gives the first
+displayed inequality.  The integer form follows because \(m_t\) is an integer.
+If the integer interval is empty, no decomposed path can exist, and hence no
+all-horizontal unit-load stress component can exist.
+\end{proof}
+
 \begin{corollary}[Monotone flow paths need visible interaction]
 \label{cor:inactive-horizontal-flow-paths-need-interaction}
 Let a packing be a positive-width inactive width minimizer as in

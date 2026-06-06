@@ -61,6 +61,9 @@ source-to-sink path.  After unit-load renormalization, the whole component is
 a weighted superposition of monotone boundary-to-boundary paths.  Thus
 horizontal cyclic cores should be attacked as path-splitting/path-merging
 networks rather than as independent circulations.
+Each path with `m` contacts also has a narrow width window
+`m <= w <= (1/2 + 1/sqrt(2)) m`, so some width bands rule out the
+all-horizontal branch before any contact-interaction analysis.
 Every monotone path in such a decomposition must visibly interact with the
 rest of the packing in an inactive minimizer: otherwise the isolated monotone
 chain squeeze promotes to a global left squeeze.

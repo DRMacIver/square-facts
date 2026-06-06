@@ -63,6 +63,10 @@ Horizontal-span branch:
   weighted decomposition of any unit-load all-horizontal component into
   monotone boundary-to-boundary projection-touching paths, with total path
   weight `1`;
+- `cor:all-horizontal-flow-path-contact-count` says each decomposed path with
+  `m` contacts has
+  `m <= w <= (1/2 + 1/sqrt(2)) m`, giving immediate forbidden width bands for
+  all-horizontal components;
 - `cor:inactive-horizontal-flow-paths-need-interaction` says that in an
   inactive minimizer every such monotone path must have visible contact
   interaction: a nonconsecutive path contact, an attachment touching the path,
@@ -77,5 +81,7 @@ Horizontal-span branch:
    interactions can block the existing signed-path squeezing arguments.
    The remaining interactions are now explicit: nonconsecutive path contacts,
    path attachments, and off-path spanning components.
-3. Revisit single-source tree spans with the stronger permission to discard
+3. Compare width windows for possible contact counts against the exact strip
+   and lattice ranges already known in the continuity notes.
+4. Revisit single-source tree spans with the stronger permission to discard
    unrelated components after renormalizing the chosen component.
