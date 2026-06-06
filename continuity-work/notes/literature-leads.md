@@ -121,9 +121,8 @@ Connection to our work:
 - translate left/right support loads and contact inequalities into a
   tensegrity framework with bars/cables/struts;
 - compare normalized span stresses with equilibrium stresses;
-- check whether the horizontal tree, tilted cycle, and pure singular cases are
-  recognizable as prestress-stable substructures or as failures of prestress
-  stability;
+- check whether the horizontal tree and tilted cycle cases are recognizable
+  as prestress-stable substructures or as failures of prestress stability;
 - look for a second-order criterion that rules out zero-height-load
   horizontal width minima.
 
@@ -195,8 +194,6 @@ reconstructed exactly.  This should not be the next step.
 
 Use only for focused questions such as:
 
-- can a rank-two pure singular theta core satisfy the local equilibrium
-  equations?
 - can a coefficient-extreme five-edge horizontal zigzag be completed by
   attachments?
 - can a tilted stress cycle satisfy angular stationarity with slack height?

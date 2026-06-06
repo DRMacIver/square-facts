@@ -18,8 +18,8 @@ Known structural facts:
 - A discontinuity is equivalent to a positive flat interval and to a
   positive-width inactive width minimizer.
 - Any discontinuity has an algebraic inactive-minimizer witness.
-- Every branchwise obstruction is forced into pure internal singular stress,
-  tilted stressed cycle, or horizontal selected-axis spanning stress.
+- After support-sign regularization, every branchwise obstruction is forced
+  into a tilted stressed cycle or a horizontal selected-axis spanning stress.
 
 ## Center-Triangle Perimeter Lead
 

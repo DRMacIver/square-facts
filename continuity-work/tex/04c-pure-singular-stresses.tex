@@ -35,6 +35,50 @@ impossible because \(c_e>0\) and \(n_e\) is a unit vector.  Hence \(H\) has no
 bridges, and every edge of a finite bridgeless graph lies on a cycle.
 \end{proof}
 
+\begin{corollary}[Pure internal singular stresses have no separation support]
+\label{cor:pure-internal-singular-stresses-no-separation}
+Let a side-axis smooth active chart carry a finite singular stress certificate
+as in Proposition~\ref{prop:irregular-active-chart-singular-stress}, and
+suppose all of its left- and right-support coefficients vanish.  Then every
+active side-axis separation margin has singular-stress coefficient \(0\).
+Equivalently, the positive separation support of a pure internal singular
+stress is empty.
+\end{corollary}
+
+\begin{proof}
+Write \(c_e\geq0\) for the coefficient of the active side-axis margin
+\[
+  g_e=(P_{j(e)}-P_{i(e)})\cdot n_e
+      -h_{i(e)}(n_e)-h_{j(e)}(n_e).
+\]
+As in the proof of
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}, the center
+component of the pure singular identity gives
+\[
+  -\sum_{e:i(e)=r}c_e n_e+\sum_{e:j(e)=r}c_e n_e=0
+  \qquad\text{for every square }r.
+\]
+Dot this identity with \(P_r\) and sum over all vertices \(r\).  The
+contribution of one separation edge \(e\) is
+\[
+  c_e(P_{j(e)}-P_{i(e)})\cdot n_e.
+\]
+Since \(e\) is active,
+\[
+  (P_{j(e)}-P_{i(e)})\cdot n_e
+  =
+  h_{i(e)}(n_e)+h_{j(e)}(n_e)>0 .
+\]
+Therefore the summed identity is
+\[
+  0
+  =
+  \sum_e c_e\bigl(h_{i(e)}(n_e)+h_{j(e)}(n_e)\bigr),
+\]
+a sum of nonnegative terms.  Each support radius is positive, so every
+\(c_e\) must be \(0\).
+\end{proof}
+
 \begin{corollary}[Degree-two pure singular vertices transmit one coefficient]
 \label{cor:degree-two-pure-singular-vertices-transmit}
 In the situation of
@@ -740,10 +784,7 @@ least one of the following alternatives holds.
 \begin{enumerate}
 \item The chart is irregular and carries a finite singular stress certificate
 whose left- and right-support coefficients all vanish; equivalently, the
-certificate is supported only on active separations and active support-sign
-constraints.  Its positive separation support is either empty or cyclic, in
-the sense of
-Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.
+certificate is supported only on active support-sign constraints.
 \item The chart carries either a normalized KKT span stress or a positive-load
 normalized singular stress whose stress-support component meets both exposed
 sides and contains a cycle all of whose edges have tilted selected side axes.
@@ -762,9 +803,9 @@ Corollary~\ref{cor:regular-inactive-tilted-cycle-or-horizontal-span} gives the
 second or third alternative.  If the chart is irregular,
 Proposition~\ref{prop:irregular-active-chart-singular-stress} gives a finite
 singular stress.  If its exposed support total is zero, the first alternative
-holds, with the cyclicity conclusion supplied by
-Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.  If its exposed
-support total is positive,
+holds, because
+Corollary~\ref{cor:pure-internal-singular-stresses-no-separation} makes every
+separation coefficient vanish.  If its exposed support total is positive,
 Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress} gives
 the second or third alternative.
 \end{proof}
@@ -846,9 +887,8 @@ side-axis smooth active chart in the finite local cover supplied by
 Lemma~\ref{lem:side-axis-charts-finite-local-cover}.
 \begin{enumerate}
 \item No irregular such chart carries a finite singular stress certificate
-whose left- and right-support coefficients all vanish and whose positive
-separation support is empty or cyclic as in
-Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.
+whose left- and right-support coefficients all vanish and whose separation
+coefficients all vanish.
 \item No such chart carries a normalized KKT span stress or positive-load
 normalized singular stress with a stress-support component meeting both
 exposed sides and containing a tilted selected-axis cycle.
@@ -894,12 +934,11 @@ then only the horizontal selected-axis spanning alternative can occur.
 \begin{proof}
 Apply Corollary~\ref{cor:discontinuity-finite-stress-obstruction} to the
 chosen chart.  In the first alternative there is a pure internal singular
-stress.  Its positive separation support is a subgraph of the active
-separation graph, hence a forest.  By
-Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}, every positive
-separation edge would have to lie on a cycle, so there are no positive
-separation coefficients.  The left- and right-support coefficients already
-vanish in this alternative, leaving only active support-sign constraints.
+stress.  By
+Corollary~\ref{cor:pure-internal-singular-stresses-no-separation}, there are
+no positive separation coefficients.  The left- and right-support coefficients
+already vanish in this alternative, leaving only active support-sign
+constraints.
 
 The tilted-cycle alternative cannot occur because a tilted selected-axis cycle
 is in particular a cycle in the active separation graph.  The only remaining
@@ -944,30 +983,27 @@ and its inequality is inactive at the packing.  Thus every active support-sign
 inequality in the resulting branch increases on \(\eta\).
 \end{proof}
 
-\begin{corollary}[Sign-regular pure singular stresses use cycles]
+\begin{corollary}[Sign-regular charts have no pure singular stresses]
 \label{cor:sign-regular-pure-singular-stresses-use-cycles}
 Let a support-sign regular side-axis chart carry a finite singular stress
 certificate as in
 Proposition~\ref{prop:irregular-active-chart-singular-stress}, and suppose
-all left- and right-support coefficients vanish.  Then the positive
-separation support of this singular stress is nonempty, and every one of its
-edges lies on a cycle.
+all left- and right-support coefficients vanish.  This is impossible.
 \end{corollary}
 
 \begin{proof}
-If every separation coefficient vanished, then the singular-stress identity
-would be supported only on active support-sign inequalities.  Evaluating that
-identity on the support-sign regularity vector \(\eta\) gives a strictly
-positive number, because the support-sign coefficients are nonnegative and
-not all zero, while the identity itself evaluates to \(0\).  Hence at least
-one separation coefficient is positive.
-
-Since the support coefficients vanish, the singular stress is pure internal.
-Corollary~\ref{cor:pure-internal-singular-stresses-cyclic} says that every
-positive separation edge lies on a cycle in the positive separation support.
+Since the support coefficients vanish, the singular stress is pure internal,
+so
+Corollary~\ref{cor:pure-internal-singular-stresses-no-separation} makes every
+separation coefficient vanish.  The singular-stress identity is therefore
+supported only on active support-sign inequalities.  Evaluating that identity
+on the support-sign regularity vector \(\eta\) gives a strictly positive
+number, because the support-sign coefficients are nonnegative and not all
+zero, while the identity itself evaluates to \(0\).  This contradiction proves
+the claim.
 \end{proof}
 
-\begin{corollary}[Support-sign regular side-axis alternatives have only three
+\begin{corollary}[Support-sign regular side-axis alternatives have only two
 stress types]
 \label{cor:support-sign-regular-side-axis-trichotomy}
 Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
@@ -978,8 +1014,6 @@ packing.  Then there is a compatible choice of support-sign branches for these
 side-axis alternatives such that the resulting smooth active chart satisfies
 at least one of the following alternatives.
 \begin{enumerate}
-\item It carries a finite pure internal singular stress whose positive
-separation support is nonempty and cyclic.
 \item It carries either a normalized KKT span stress or a positive-load
 normalized singular stress whose stress-support component meets both exposed
 sides and contains a cycle all of whose edges have tilted selected side axes.
@@ -998,12 +1032,39 @@ support-sign regular and has the prescribed side-axis separation alternatives.
 
 Apply
 Corollary~\ref{cor:discontinuity-finite-stress-obstruction} to this chart.
-The second and third alternatives there are exactly the second and third
-alternatives here.  In the first alternative there is a pure internal singular
-stress.  Because the chart is support-sign regular,
-Corollary~\ref{cor:sign-regular-pure-singular-stresses-use-cycles} upgrades
-its positive separation support from ``empty or cyclic'' to nonempty and
-cyclic.
+The second and third alternatives there are exactly the two alternatives
+here.  The first alternative there is excluded by
+Corollary~\ref{cor:sign-regular-pure-singular-stresses-use-cycles}, because
+the chart is support-sign regular.
+\end{proof}
+
+\begin{corollary}[Support-sign regular obstruction criterion for continuity]
+\label{cor:support-sign-regular-obstruction-continuity-criterion}
+Fix \(k\).  Suppose that the following two exclusions hold for every
+algebraic positive-width inactive width minimizer for \(k\) as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}, for every
+compatible side-axis separation alternative in the finite local cover supplied
+by Lemma~\ref{lem:side-axis-charts-finite-local-cover}, and after choosing
+support-sign branches regularly as in
+Lemma~\ref{lem:support-sign-branches-can-be-regular}.
+\begin{enumerate}
+\item No such chart carries a normalized KKT span stress or positive-load
+normalized singular stress with a stress-support component meeting both
+exposed sides and containing a tilted selected-axis cycle.
+\item No such chart carries a normalized KKT span stress or positive-load
+normalized singular stress with a stress-support component meeting both
+exposed sides, positive total support multiplier on each side, and only
+horizontal selected axes.
+\end{enumerate}
+Then \(\mathcal T_k\) is continuous.
+\end{corollary}
+
+\begin{proof}
+If \(\mathcal T_k\) were discontinuous, then
+Corollary~\ref{cor:support-sign-regular-side-axis-trichotomy} would give an
+algebraic positive-width inactive minimizer, a compatible support-sign regular
+side-axis chart, and one of the two listed span-stress alternatives.  This
+contradicts the assumed exclusions.
 \end{proof}
 
 \begin{corollary}[Sign-regular forest charts force horizontal spans]

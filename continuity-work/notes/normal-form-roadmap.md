@@ -64,7 +64,9 @@ two finite dual certificates:
 
 Positive exposed-load singular stresses normalize to the same span-stress
 picture.  The only genuinely separate singular case is pure internal: all
-left- and right-support coefficients vanish.
+left- and right-support coefficients vanish.  The dot-with-centers identity
+now shows that such a pure internal stress has no separation support; after a
+support-sign regular chart choice it is impossible.
 
 Primary labels:
 
@@ -79,26 +81,31 @@ Source file:
 
 - `tex/04b-stress-certificates.tex`
 
-## Three Branchwise Obstructions
+## Branchwise Obstructions
 
 The current cleanest normal form is:
 
 > If `\mathcal T_k` is discontinuous, then there is an algebraic inactive
-> minimizer such that every compatible side-axis chart in a finite local cover
-> carries at least one of three finite stress certificates.
+> minimizer such that every compatible support-sign-regular side-axis chart in
+> a finite local cover carries at least one of two finite span-stress
+> certificates.
 
-The three certificates are:
+Before support-sign regularization, there is also a diagnostic singular
+alternative:
 
-1. **Pure internal singular stress.**
-   The chart is irregular.  The singular stress has no exposed support load,
-   and its positive separation support is empty or cyclic.
+- **Support-sign-only singular stress.**
+  The chart is irregular and the singular stress has no exposed support load.
+  By `cor:pure-internal-singular-stresses-no-separation`, all separation
+  coefficients vanish.  Support-sign regularity excludes this case.
 
-2. **Tilted stressed cycle.**
+The two remaining certificates are:
+
+1. **Tilted stressed cycle.**
    A normalized span stress or positive-load normalized singular stress has a
    stress component meeting both exposed sides and containing a cycle whose
    selected side axes are all tilted.
 
-3. **Horizontal selected-axis span.**
+2. **Horizontal selected-axis span.**
    A normalized span stress or positive-load normalized singular stress has a
    component meeting both exposed sides, with positive total support multiplier
    on each side, and every stressed edge in that component has horizontal
@@ -110,24 +117,25 @@ Primary labels:
 - `cor:discontinuity-finite-stress-obstruction`
 - `cor:finite-branchwise-obstruction-continuity-criterion`
 - `cor:support-sign-regular-side-axis-trichotomy`
+- `cor:support-sign-regular-obstruction-continuity-criterion`
 
 Source file:
 
 - `tex/04c-pure-singular-stresses.tex`
 
-The continuity theorem follows if these three certificates can be ruled out
-uniformly for all `k`.
+The continuity theorem follows if these two support-sign-regular certificates
+can be ruled out uniformly for all `k`.
 
 ## Pure Internal Singular Stress
 
 What is known:
 
-- if a pure internal singular stress uses separation margins, every positive
-  separation edge lies on a cycle;
+- a pure internal singular stress has no positive separation support, by the
+  dot-with-centers virtual-work identity;
 - degree-two vertices transmit one coefficient and one common unoriented
-  selected-axis direction;
+  selected-axis direction in the now-vacuous positive-separation diagnostic;
 - after suppressing degree-two transmitters, every genuine branch vertex has
-  degree at least `3`;
+  degree at least `3` in that diagnostic;
 - rank-one components are unbranched;
 - rank-two branch skeletons are initially only theta cores or figure-eight
   cores, and the theta alternative is ruled out by a path-projection
@@ -139,6 +147,7 @@ What is known:
 Primary labels:
 
 - `cor:pure-internal-singular-stresses-cyclic`
+- `cor:pure-internal-singular-stresses-no-separation`
 - `cor:degree-two-pure-singular-vertices-transmit`
 - `cor:degree-two-pure-singular-components-parallel`
 - `cor:pure-singular-supports-branch-skeletons`
@@ -153,19 +162,15 @@ Primary labels:
 
 Remaining proof gap:
 
-Rule out pure internal singular stresses in inactive minimizers, or show that
-they produce a width-decreasing perturbation.  The most concrete local targets
-are:
-
-- support-sign-only singular stresses;
-- unbranched common-axis cycles;
-- rank-two figure-eight branch cores.
+There is no remaining pure-separation proof gap.  Support-sign-only singular
+stresses remain only as a chart-choice issue, and
+`cor:sign-regular-pure-singular-stresses-use-cycles` now excludes them after
+support-sign regularization.
 
 Likely next theorem shape:
 
-> A pure internal singular stress either has a lower-order local squeeze or
-> contains a low-rank equilibrium core satisfying an impossible support-radius
-> identity.
+> A support-sign regular branchwise obstruction is either a tilted selected-axis
+> cycle or a horizontal selected-axis span.
 
 ## Tilted Stressed Cycles
 
@@ -307,35 +312,29 @@ remaining horizontal-span cases.
    prestress-stability statement that turns a zero-height-load width minimum
    into either a squeeze or one of the already isolated stress motifs.
 
-2. **Finish pure singular low-rank cores.**
-   The theta alternative is ruled out.  The remaining rank-two figure-eight
-   alternative is small enough to attack as a local four-half-edge
-   force-equilibrium problem.  A contradiction here would remove the most
-   abstract branch of the trichotomy.
-
-3. **Prove a tilted-cycle obstruction.**
+2. **Prove a tilted-cycle obstruction.**
    Use vertical circulation and angular stationarity.  A successful cycle
-   theorem would remove the second branch without enumerating contact graphs.
+   theorem would remove one of the two remaining branches without enumerating
+   contact graphs.
 
-4. **Compress horizontal span stresses.**
+3. **Compress horizontal span stresses.**
    For trees, reduce branching flows to source-to-sink paths and prove that
    every path residual either squeezes or splits into a smaller obstruction.
    For cyclic horizontal cores, look for a circulation-plus-path decomposition
    analogous to the tilted-cycle case.
 
-5. **Use computation only on stress motifs.**
-   Search should target the low-rank pure singular cores, coefficient-extreme
-   zigzags, and tilted-cycle stationarity equations.  A catalogue of `k = 5`
-   packings is not the right artifact.
+4. **Use computation only on stress motifs.**
+   Search should target coefficient-extreme zigzags, horizontal stress
+   decompositions, and tilted-cycle stationarity equations.  A catalogue of
+   `k = 5` packings is not the right artifact.
 
 ## Practical Next Artifacts
 
 - `rigidity-dictionary.md`: translate active-chart/KKT terms into tensegrity
   and jamming terms.  This now exists and should be refined as the relevant
   rigidity literature is read more carefully.
-- `pure-singular-targets.md`: list the low-rank core equations and the exact
-  scalar identities needed to rule them out.  This now exists; theta cores
-  are ruled out, and the leading target is now the rank-two figure-eight
-  compatibility problem.
+- `pure-singular-targets.md`: status note recording that the pure internal
+  separation branch is closed by the dot-with-centers identity and that the
+  support-sign-only residue is removed by support-sign regularization.
 - `horizontal-span-targets.md`: separate tree, cyclic-core, and attachment
   cases, with a proposed squeeze target for each.

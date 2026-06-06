@@ -1,8 +1,10 @@
-# Pure Singular Targets
+# Pure Singular Status
 
 This note isolates the pure internal singular-stress branch of the continuity
-normal form.  The aim is to turn "rule out pure singular stresses" into a
-small list of concrete local problems.
+normal form.  The main conclusion is now simple: a pure internal singular
+stress cannot put positive coefficient on any active side-axis separation
+margin.  After a support-sign regular chart choice, the pure singular branch
+disappears entirely.
 
 ## What Counts As Pure Singular
 
@@ -29,7 +31,38 @@ Primary labels:
 
 - `prop:irregular-active-chart-singular-stress`
 - `cor:pure-internal-singular-stresses-cyclic`
+- `cor:pure-internal-singular-stresses-no-separation`
 - `cor:sign-regular-pure-singular-stresses-use-cycles`
+- `cor:support-sign-regular-obstruction-continuity-criterion`
+
+## Global Virtual-Work Identity
+
+The decisive observation is to dot the center-balance equation at each square
+with that square's center and sum over all squares.  For an active side-axis
+margin
+
+```tex
+g_e = (P_j - P_i) . n_e - h_i(n_e) - h_j(n_e),
+```
+
+the contribution is
+
+```tex
+c_e (P_j - P_i) . n_e
+= c_e (h_i(n_e) + h_j(n_e)).
+```
+
+This is strictly positive whenever `c_e > 0`.  Since the summed
+center-balance equation is zero, every separation coefficient must vanish.
+
+Consequences:
+
+- pure internal singular stresses are support-sign-only;
+- all cyclic, unbranched, theta, figure-eight, and higher-rank positive
+  separation supports are vacuous in the pure internal branch;
+- the earlier graph reductions remain useful as diagnostics for why the old
+  low-rank case analysis looked plausible, but they are no longer proof
+  targets.
 
 ## Immediate Reductions
 
@@ -41,10 +74,13 @@ regularity vector makes every active support-sign differential positive.
 
 Consequences:
 
-- after choosing support signs regularly, pure singular stresses must use at
-  least one separation edge;
-- in a forest side-axis chart, support-sign regularity removes the pure
-  singular alternative entirely, forcing horizontal selected-axis span stress.
+- pure internal singular stresses have no separation support by
+  `cor:pure-internal-singular-stresses-no-separation`;
+- if a support-sign regular chart had a pure internal singular stress, it
+  would be support-sign-only, and evaluating on the regularity vector would
+  contradict the singular identity;
+- therefore support-sign regular side-axis charts have only the tilted-cycle
+  and horizontal-span stress alternatives.
 
 Primary labels:
 
@@ -54,266 +90,46 @@ Primary labels:
 - `cor:sign-regular-forest-charts-force-horizontal-spans`
 - `cor:forest-side-axis-alternatives-force-horizontal-spans`
 
-Target:
+Status:
 
 No further support-sign-only theorem seems needed in the sign-regular branch.
 The remaining use of support-sign-only stresses is diagnostic: if such a
 stress appears, the chart choice was not support-sign regular or included
 locally identically zero sign constraints.
 
-## Positive Separation Support
+## Retired Separation-Support Targets
 
-Let `H` be the graph of active side-axis separation margins with positive
-singular coefficient.
+The following labels still exist in the TeX and record useful intermediate
+structure, but they are now vacuous for pure internal singular stresses:
 
-Already proved:
-
-- every edge of `H` lies on a cycle;
-- no positive-coefficient edge is a bridge;
-- every degree-two vertex transmits a single coefficient and a single
-  unoriented selected-axis direction;
-- a connected degree-two component has one common coefficient and one common
-  unoriented selected-axis direction;
-- any connected component is either an unbranched common-axis cycle component
-  or has a branch skeleton of minimum degree `3`.
-
-Primary labels:
-
-- `cor:pure-internal-singular-stresses-cyclic`
 - `cor:degree-two-pure-singular-vertices-transmit`
 - `cor:degree-two-pure-singular-components-parallel`
 - `cor:pure-singular-supports-branch-skeletons`
-
-Interpretation:
-
-The pure-singular branch is already a circuit problem.  After suppressing
-degree-two transmitters, the only data are:
-
-- a finite branch skeleton;
-- one positive coefficient per skeleton edge;
-- one unoriented selected-axis line per skeleton edge;
-- positive planar equilibrium at every branch vertex.
-
-## Target A: Unbranched Common-Axis Cycles
-
-In the unbranched case, all selected axes are parallel and all coefficients
-are equal.  For a simple cycle, projecting around the common selected-axis
-direction gives a signed balance:
-
-```tex
-sum_q epsilon_q (h_{i_q}^n + h_{i_{q+1}}^n) = 0.
-```
-
-Known consequences:
-
-- the signs are not all equal;
-- if all support radii on the cycle are equal, the cycle length is even;
-- odd cycles of length `3` and `5` are impossible;
-- a length `7` survivor must have a `3`-against-`4` sign split, and the three
-  minority lengths have average at least `4/3`.
-
-Primary labels:
-
+- `cor:rank-one-pure-singular-supports-unbranched`
+- `cor:rank-two-pure-singular-branch-core`
+- `cor:pure-singular-branch-vertices-equilibrate`
 - `cor:pure-singular-simple-cycles-signed-balance`
 - `cor:pure-singular-simple-triangles-impossible`
 - `cor:pure-singular-odd-cycles-sign-count-balanced`
-
-Concrete next lemmas:
-
-1. **Even common-axis cycle squeeze.**
-   Show that an even unbranched common-axis cycle either has an alternating
-   signed projection structure that can be sheared/squeezed, or contains a
-   smaller pure-singular subcycle.
-
-2. **Length-seven odd cycle obstruction.**
-   Use `1/2 <= h_i^n <= 1/sqrt(2)` and the `3`-against-`4` balance to force
-   at least one support radius close to `1/sqrt(2)`.  Then test whether the
-   required diagonal orientations can be compatible around the cycle.
-
-3. **Minority-length amplification.**
-   Generalize the length-seven calculation: for any odd survivor, the minority
-   sign class must carry unusually large projection lengths.  Try to convert
-   this into a diagonal-vertex count that contradicts cycle closure or angular
-   stationarity.
-
-Useful computation:
-
-Search over sign patterns and support-radius intervals only, not full
-packings.  For each odd length `m`, enumerate feasible sign counts and the
-minimum required minority average.  This is a scalar feasibility filter, not a
-packing search.
-
-## Target B: Rank-Two Theta Cores
-
-A rank-two branch skeleton with two degree-three vertices is a theta core:
-three internally degree-two paths between the same two branch vertices.
-
-Known structure:
-
-- each of the three paths has one common coefficient and one common selected
-  axis along the path;
-- at each branch vertex the same three positive coefficients appear in a
-  positive planar equilibrium;
-- the three unoriented selected-axis lines at a degree-three branch vertex are
-  pairwise distinct;
-- the origin lies in the interior of the triangle spanned by the signed unit
-  vectors at each branch vertex.
-
-Primary labels:
-
-- `cor:rank-two-pure-singular-branch-core`
-- `cor:pure-singular-branch-vertices-equilibrate`
-- `lem:weighted-three-direction-equilibria-rigid`
-- `cor:theta-branch-equilibria-congruent`
-- `cor:theta-endpoint-signs-global`
 - `cor:pure-singular-theta-cores-impossible`
 - `cor:rank-two-pure-singular-branch-cores-figure-eight`
 
-Concrete equations:
+They are worth keeping for two reasons:
 
-At branch vertex `u`, there are signs and unit vectors
+- they document why the earlier low-rank case analysis was internally
+  consistent;
+- variants may be useful later for non-pure span stresses, where exposed
+  support loads prevent the dot-with-centers contradiction.
 
-```tex
-epsilon_a c_a n_a + epsilon_b c_b n_b + epsilon_c c_c n_c = 0.
-```
+## Current Consequence For Continuity Work
 
-At branch vertex `v`, the same coefficients appear, but the first selected
-axis on each path is the same unoriented line transmitted from `u` along that
-path.  A priori the signed endpoint direction may flip independently on each
-path:
+After support-sign regularization, the finite branchwise obstruction no
+longer has a pure internal singular alternative.  The remaining obstruction
+types are:
 
-```tex
-delta_a epsilon_a c_a n_a
-+ delta_b epsilon_b c_b n_b
-+ delta_c epsilon_c c_c n_c
-= 0.
-```
+1. tilted selected-axis cycles in a normalized span stress;
+2. horizontal selected-axis spanning stresses.
 
-Along each path, degree-two transmission fixes its internal coefficient and
-selected-axis line, so each path has a signed projection-touching balance
-between the two branch vertices in that path's selected direction.
-The endpoint sign corollary proves that the apparent independent flips are
-not real: `delta_a = delta_b = delta_c`.
-The path-projection corollary then proves more: each path gives the same
-branch displacement a strictly negative projection against one vector in the
-positive equilibrium at `u`, which contradicts the equilibrium after dotting
-with the branch displacement.  Therefore theta cores cannot occur.
-
-Status:
-
-- theta cores are ruled out by `cor:pure-singular-theta-cores-impossible`;
-- a rank-two branched pure singular core is therefore necessarily a
-  figure-eight core.
-
-Useful computation:
-
-No theta-core feasibility computation is currently needed.  The useful
-computational analogue has shifted to the figure-eight four-half-edge
-equilibrium problem.
-
-## Target C: Rank-Two Figure-Eight Cores
-
-A rank-two branch skeleton with one degree-four vertex is a figure-eight core:
-two degree-two cycles meeting at one branch vertex.
-
-Known structure:
-
-- each loop has one common coefficient and one common selected-axis direction
-  along each degree-two segment represented by the skeleton loop;
-- at the shared branch vertex there is a four-half-edge positive equilibrium;
-- the two half-edges of each loop carry the same loop coefficient.
-
-Primary labels:
-
-- `cor:rank-two-pure-singular-branch-core`
-- `cor:pure-singular-branch-vertices-equilibrate`
-
-Concrete next lemmas:
-
-1. **Figure-eight splits into two cycle balances.**
-   Each loop should inherit an unbranched common-axis cycle balance after
-   expanding the loop.  If both loops can be treated independently, the
-   figure-eight reduces to Target A plus a four-vector branch equilibrium.
-
-2. **Four-half-edge equilibrium classification.**
-   Classify positive equilibria of four signed unit vectors where opposite
-   loop half-edges have equal coefficients in pairs.  Either the equilibrium
-   decomposes into two opposite pairs, or it contains a genuine crossing
-   quadrilateral.
-
-3. **Degenerate opposite-pair squeeze.**
-   If the branch equilibrium decomposes into two opposite pairs, then the
-   figure-eight may be two independent cycles touching at one vertex.  Try to
-   separate or rotate one loop to produce a local squeeze or reduce to a
-   smaller unbranched cycle obstruction.
-
-Useful computation:
-
-Enumerate the coefficient ratio `c_1/c_2` and four signed unit directions
-modulo rotation for the branch equilibrium.  The goal is not to find a packing;
-it is to classify which equilibrium types are possible before adding path
-closure constraints.
-
-## Target D: Higher-Rank Branch Skeletons
-
-Higher cycle rank is controlled:
-
-```tex
-|V(C^*)| <= 2 rho - 2,
-|E(C^*)| <= 3 rho - 3.
-```
-
-Primary label:
-
-- `cor:pure-singular-branch-skeleton-cycle-rank-size`
-
-Current status:
-
-Do not attack higher-rank skeletons directly yet.  First handle rank one and
-rank two.  If rank-two cores are impossible by a local argument, then every
-higher-rank branch skeleton contains a smaller theta or figure-eight-like
-minor only if that local argument is minor-closed.  It probably is not
-automatically minor-closed, so this needs care.
-
-Concrete next lemma:
-
-> Any branch skeleton of cycle rank at least `2` contains a rank-two
-> theta/figure-eight subcore whose inherited coefficients still satisfy the
-> needed local equilibrium equations.
-
-This is a graph-and-flow inheritance question, not a packing question.  It is
-probably false without choosing the right notion of subcore, so test it before
-using it.
-
-## What Would Finish This Branch
-
-The pure-singular branch is removed if we can prove:
-
-> In a support-sign regular side-axis chart at an inactive minimizer, no pure
-> internal singular stress with nonempty positive separation support exists.
-
-A plausible staged proof is:
-
-1. support-sign regularity removes support-sign-only stresses;
-2. unbranched common-axis cycles squeeze or contain an impossible signed
-   balance;
-3. theta cores are impossible by local equilibrium and projection constraints,
-   and rank-two branched cores therefore reduce to the figure-eight case;
-4. higher-rank branch skeletons contain a rank-one or rank-two obstruction
-   inherited by a subcore.
-
-Step 4 is currently the weakest part.  If inheritance fails, the alternate
-route is to use a general second-order prestress/unjamming theorem for pure
-singular circuits.
-
-## Proposed Next Work
-
-1. Classify the four-half-edge figure-eight equilibrium algebraically.
-2. Build a small scalar script for odd common-axis cycle sign counts and
-   support-radius averages.
-3. Investigate whether branch skeletons contain meaningful rank-two subcores
-   with inherited positive equilibrium data.
-
-The best first target is now the figure-eight compatibility problem: it is
-the only remaining rank-two branch core, and it is still local and independent
-of the full packing size `k`.
+The next useful work should move to those two branches.  The pure-singular
+branch should only re-enter as a diagnostic for a bad support-sign chart
+choice or for locally identically zero sign constraints that were not removed.

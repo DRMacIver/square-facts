@@ -7,11 +7,12 @@ width minimizers.  A discontinuity for some fixed `k` is equivalent to a flat
 threshold interval and to an inactive minimizer with unused height.
 
 At such a witness, the finite side-axis chart argument gives a branchwise
-obstruction:
+obstruction.  In arbitrary charts there can be a support-sign-only singular
+stress, but after choosing support signs regularly the active alternatives
+are:
 
-1. a pure internal singular stress;
-2. a tilted stressed cycle;
-3. a horizontal selected-axis spanning stress.
+1. a tilted stressed cycle;
+2. a horizontal selected-axis spanning stress.
 
 This is the useful normal form.  The goal is to rule out these stress
 certificates as variational equilibria, not to enumerate contact graphs.
@@ -32,20 +33,13 @@ material already shows that single-source single-sink tree stresses collapse
 to a constant-flux path, and isolated survivors must be coefficient-extreme
 backtracking zigzags.
 
-### 2. Pure Singular Cores
+### 2. Pure Singular Branch
 
-Pure internal singular stresses are cyclic when they use separation margins.
-After suppressing degree-two transmitters, rank-one components are unbranched.
-Rank-two branch cores were initially only theta or figure-eight cores; the
-theta alternative is now ruled out, so only figure-eight cores remain at rank
-two.
-
-The next useful target is a local equilibrium obstruction for figure-eight
-cores with one four-half-edge equilibrium.
-The focused target list is in `pure-singular-targets.md`.
-The theta target was removed by a path-projection contradiction: each
-transmitted path makes the common branch displacement have negative projection
-against one vector in a positive branch equilibrium.
+Pure internal singular stresses cannot use separation margins: dotting the
+center-balance equations with the centers makes every positive separation
+coefficient contribute a positive amount.  Thus pure internal singular
+stresses are support-sign-only, and support-sign regularity removes them.
+The focused status note is in `pure-singular-targets.md`.
 
 ### 3. Horizontal Span Stresses
 
@@ -69,7 +63,8 @@ cycle unless it feeds a horizontal span obstruction.
 
 The inactive-minimizer problem is a width minimization with a slack height cap.
 A stronger dual theorem might say that every zero-height-load certificate
-either reduces to the trichotomy above or directly produces a width-decreasing
+either reduces to the two support-sign-regular branches above or directly
+produces a width-decreasing
 perturbation.
 
 The working translation to rigidity and jamming language is in

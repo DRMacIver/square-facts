@@ -68,8 +68,8 @@ the packing.
 If the chart is irregular, the abnormal case `\lambda_0 = 0` is possible.  In
 rigidity language, this is not an equilibrium under external load; it is a
 linear dependence among active constraint normals.  In the current proof this
-becomes the pure singular branch unless it has exposed support load and can be
-renormalized to a span stress.
+is either support-sign-only after the dot-with-centers identity, or it has
+exposed support load and can be renormalized to a span stress.
 
 ### First-order unjamming tests
 
@@ -107,7 +107,7 @@ Rigidity reading:
 
 - tilted cycles are the cyclic prestress part;
 - horizontal trees are load-transfer paths;
-- pure singular supports are self-stress circuits without external load.
+- pure singular separation supports are ruled out by virtual work.
 
 Primary TeX labels:
 
@@ -195,37 +195,35 @@ The desired contradiction would be:
 - the KKT stress says the packing is first-order width-stable in this active
   chart;
 - slack height and square support geometry force a second-order or
-  finite-order width-decreasing flex unless the stress has pure singular,
-  tilted-cycle, or horizontal-span topology;
+  finite-order width-decreasing flex unless the stress has tilted-cycle or
+  horizontal-span topology;
 - the remaining topologies are then ruled out by separate scalar/graph
   arguments.
 
-## How The Three Obstructions Look In Rigidity Language
+## How The Remaining Obstructions Look In Rigidity Language
 
 ### Pure internal singular stress
 
 Rigidity name:
 
-- self-stress circuit with no external load.
+- self-stress circuit with no external load, but only in support-sign
+  directions.
 
 Current structure:
 
-- every positive separation edge lies on a cycle;
-- degree-two vertices transmit coefficient and selected-axis direction;
-- rank-one components are unbranched;
-- rank-two branch cores are initially theta or figure-eight, and theta cores
-  are ruled out by path projection against the branch equilibrium.
+- the dot-with-centers identity rules out every positive side-axis separation
+  coefficient;
+- support-sign regularity rules out the remaining support-sign-only singular
+  identities.
 
 Possible imported idea:
 
-- circuits of the constraint-normal matroid;
-- prestress kernels and second-order flexes along singular strata.
+- circuits of the constraint-normal matroid, now mainly as a chart-quality
+  diagnostic.
 
 Concrete target:
 
-Prove that a pure internal singular circuit either corresponds to a removable
-singular chart choice, or contains a low-rank equilibrium core that violates
-square support-radius geometry.
+No active pure-singular target remains after support-sign regularization.
 
 ### Tilted stressed cycle
 
@@ -323,19 +321,7 @@ Possible statement:
 
 This is currently only a target, not a theorem.
 
-### 3. Stress-support matroid circuit lemma
-
-Treat pure internal singular stresses as circuits of active constraint
-normals.  Try to prove that every minimal pure singular circuit has either:
-
-- an unbranched common-axis cycle;
-- a figure-eight core;
-- a support-sign-only circuit.
-
-Most of this is already in the TeX for separation supports, but the
-constraint-normal formulation may clarify support-sign-only singularities.
-
-### 4. Loaded force-chain compression lemma
+### 3. Loaded force-chain compression lemma
 
 For horizontal selected-axis spans, prove that any nonbranching load path is
 either squeezed or coefficient-extreme/backtracking, and that any branching
@@ -368,8 +354,8 @@ language for this statement:
 
 > A first-order horizontal-load stress is only a genuine continuity obstruction
 > if it survives finite-order unjamming; the surviving stresses should have
-> one of the pure singular, tilted-cycle, or horizontal force-chain forms
-> already isolated in the TeX.
+> one of the tilted-cycle or horizontal force-chain forms already isolated in
+> the TeX.
 
 This is why the next proof work should focus on finite-order stress survival,
 not on enumerating contact graphs.
