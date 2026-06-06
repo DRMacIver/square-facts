@@ -1927,11 +1927,47 @@ contributions cancel.  The remaining terms are exactly the boundary terms
 displayed above.
 \end{proof}
 
+\begin{corollary}[Span stresses have stressed spanning components]
+\label{cor:normalized-span-stress-spanning-component}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, form the
+\emph{stress support graph} whose vertices are the square labels and whose
+edges are exactly the active contact margins with \(\mu_e>0\).  If \(C\) is
+any connected component of this graph, then
+\[
+  \sum_{r\in C\cap L}\alpha_r
+  =
+  \sum_{r\in C\cap R}\beta_r .
+\]
+Consequently at least one stress-support component meets both the left-exposed
+and right-exposed square sets, with positive total support multiplier on each
+side.
+\end{corollary}
+
+\begin{proof}
+Apply Corollary~\ref{cor:normalized-span-stress-cut-balance} with
+\(U=C\).  No edge with positive multiplier crosses from \(C\) to its
+complement, by definition of connected component in the stress support graph.
+Every edge with zero multiplier contributes \(0\) to the cut balance.  Hence
+the right-hand side of the cut-balance identity vanishes, giving the displayed
+equality for \(C\).
+
+Finally,
+\[
+  \sum_{i\in L}\alpha_i=1.
+\]
+Thus some stress-support component has positive left-support multiplier.  For
+that component the displayed equality gives positive right-support multiplier
+as well, so it meets both exposed sides.
+\end{proof}
+
 The cut balance is often the most useful form of a normalized span stress.  It
 shows that any set carrying net left exposure must transmit that horizontal
-load through active separating axes crossing the cut.  A future no-stress
-argument can therefore look for geometric reasons why the necessary horizontal
-flux cannot pass through the available tilted or locked contacts.
+load through active separating axes crossing the cut.  The positive-stress
+support therefore contains a genuine left-to-right contact component.  A
+future no-stress argument can therefore look for geometric reasons why the
+necessary horizontal flux cannot pass through the available tilted or locked
+contacts.
 
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
@@ -6617,9 +6653,11 @@ axis-parallel or locally squeezable regimes.
 Proposition~\ref{prop:normalized-span-stress-force-balance} and
 Corollary~\ref{cor:normalized-span-stress-cut-balance} give the geometric form
 of that target: a normalized contact-force equilibrium transmitting one unit
-of horizontal load across every separating cut.  This is the cleanest possible
-endpoint for the current approach: contact data would appear only as the
-support of a stress, not as cases to be enumerated.
+of horizontal load across every separating cut.  By
+Corollary~\ref{cor:normalized-span-stress-spanning-component}, the positive
+stress support contains a left-to-right contact component.  This is the
+cleanest possible endpoint for the current approach: contact data would appear
+only as the support of a stress, not as cases to be enumerated.
 
 \item
 \textbf{A geometric stress obstruction.}
