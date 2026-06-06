@@ -59,6 +59,22 @@ tangency analysis.  In particular, the contradiction cannot come merely from
 the closure equations, downward tangency, side transitions, or ratio
 inversion.
 
+It also shows that large side-transition gates are not forced by the scalar
+identities.  With positive tangential sign, the side transitions occur between
+the negative-axis edge `0` and the two nonnegative-axis edges `1` and `2`.
+Their adjacent tangency pairs are
+
+```text
+(t_2,t_0)=(0.1013702026, 1.2646691655)
+(t_0,t_1)=(1.2646691655, 0.0858660496)
+```
+
+so each side transition has one small adjacent tangency.  In the current TeX
+language, this witness lies entirely in the "small side-transition" branch of
+`cor:clean-side-transitions-small-or-support-constrained`.  Therefore the
+large-gate transport taxonomy is a conditional obstruction, not a scalar
+existence theorem for large gates.
+
 ## Implication For The Proof
 
 The remaining tilted-cycle argument has to use data absent from the relaxed
@@ -81,9 +97,11 @@ model.  The promising places are now sharply constrained:
 So the next useful theorem should not be another scalar cycle identity.  It
 should either:
 
-1. convert torque-gated side transitions into a constraint on transport
-   choices and support offsets, or
-2. show that the required outside angular compensation feeds a horizontal
+1. deal with the small-side-transition branch by using contact realization or
+   a global count/placement argument;
+2. convert large torque-gated side transitions into constraints on transport
+   choices and support offsets; or
+3. show that the required outside angular compensation feeds a horizontal
    span component or another obstruction already covered by the horizontal
    analysis.
 

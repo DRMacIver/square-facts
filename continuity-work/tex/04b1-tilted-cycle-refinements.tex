@@ -757,3 +757,41 @@ the parallel direction is the positive support-vector direction.  These
 directions are exactly the corner-support, or support-diagonal, directions of
 the turning square on the chosen branches.
 \end{proof}
+
+\begin{corollary}[Clean side transitions are small or support-constrained]
+\label{cor:clean-side-transitions-small-or-support-constrained}
+In the situation of
+Corollary~\ref{cor:clean-tilted-cycles-torque-gated-ratio-inversion}, let
+\(q\) be a side-transition index:
+\[
+  \varepsilon(m_{q-1})_x\,\varepsilon(m_q)_x<0 .
+\]
+Then at least one of the following alternatives holds.
+\begin{enumerate}
+\item The side transition is adjacent to a small tangency:
+\[
+  \min\{|t_{q-1}|,|t_q|\}\leq\frac1{\sqrt2}.
+\]
+\item The side transition is large, and exactly one incident selected normal
+is exported to its neighbouring endpoint.  In this case the exported
+fixed-normal support offset has sign opposite to \(\varepsilon\), as in
+Corollary~\ref{cor:mixed-large-side-transitions-exported-support-sign}.
+\item The side transition is large, and both incident selected normals are
+exported to their neighbouring endpoints.  In this case the two fixed-normal
+support offsets at the turning square either both vanish, forcing both
+incident normals into chosen support-diagonal directions, or have opposite
+signs, as in
+Corollary~\ref{cor:double-exported-side-transitions-support-offset-opposition}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If the first alternative fails, then both adjacent tangential coefficients are
+larger than \(1/\sqrt2\).  By
+Corollary~\ref{cor:clean-large-side-transitions-export-transport}, at least
+one incident selected normal is exported to a neighbouring endpoint.  If
+exactly one is exported, apply
+Corollary~\ref{cor:mixed-large-side-transitions-exported-support-sign}.  If
+both are exported, apply
+Corollary~\ref{cor:double-exported-side-transitions-support-offset-opposition}.
+\end{proof}

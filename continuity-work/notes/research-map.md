@@ -149,7 +149,10 @@ offset has sign opposite to the common tangential sign.  Thus large clean
 gates now impose support-sign data, not only endpoint-transport data.  In the
 double-export case, the two fixed-normal support offsets must either oppose in
 sign or vanish together, and the zero case forces both selected normals into
-support-diagonal directions of the turning square.
+support-diagonal directions of the turning square.  The relaxed scalar
+witness also shows that large gates are not forced: every side transition can
+have one small adjacent tangency.  Thus the clean branch now splits into
+large support-constrained gates versus an all-small-gate placement problem.
 
 ### 5. Dual Height-Slack Certificate
 

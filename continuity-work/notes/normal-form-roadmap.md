@@ -293,6 +293,10 @@ What is known:
   exported, then the two fixed-normal support offsets at the turning square
   either both vanish, forcing both normals into chosen support-diagonal
   directions, or have opposite signs;
+- `cor:clean-side-transitions-small-or-support-constrained` packages the
+  current clean side-transition normal form: each side transition either has
+  a small adjacent tangency, or is large and satisfies one of the mixed- or
+  double-export support-offset constraints;
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -345,6 +349,7 @@ Primary labels:
 - `cor:clean-large-side-transitions-export-transport`
 - `cor:mixed-large-side-transitions-exported-support-sign`
 - `cor:double-exported-side-transitions-support-offset-opposition`
+- `cor:clean-side-transitions-small-or-support-constrained`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -429,6 +434,14 @@ large clean side gate is now in one of three local forms:
    the common tangential sign;
 3. double export forces opposite fixed-normal support offsets, unless both
    incident normals are support-diagonal directions for the turning square.
+
+The relaxed scalar witness in `tilted-cycle-relaxed-models.md` also shows that
+large gates are not forced by the scalar identities: all side transitions can
+have one small adjacent tangency.  Thus the next split is genuine.  Either a
+clean tilted cycle has a large side gate, where the transport/support taxonomy
+applies, or every side gate is small-adjacent, where the remaining proof must
+use contact realization, placement, or component coupling rather than more
+scalar closure.
 
 ## Horizontal Selected-Axis Spans
 

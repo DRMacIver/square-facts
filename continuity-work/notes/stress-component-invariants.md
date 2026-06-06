@@ -113,6 +113,10 @@ Tilted-cycle branch:
   if both incident axes are exported, then the two fixed-normal support
   offsets at the turning square either both vanish, forcing support-diagonal
   incident normals, or have opposite signs;
+- `cor:clean-side-transitions-small-or-support-constrained` packages the
+  clean side-transition branch: each side transition either has a small
+  adjacent tangency, or is large and falls into the mixed/double-export
+  support-offset alternatives;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
@@ -187,7 +191,9 @@ Horizontal-span branch:
    the mixed case, the exported support offset now has a forced sign; in the
    double-export case, the two bounded fixed-normal support offsets must
    oppose in sign unless both incident normals are support-diagonal directions
-   for the turning square.
+   for the turning square.  The relaxed scalar witness shows that every side
+   transition can be small-adjacent, so this is a real remaining branch rather
+   than a degenerate case.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.
