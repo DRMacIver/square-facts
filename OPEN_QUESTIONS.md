@@ -316,6 +316,14 @@ failed the grid-capacity necessary condition.  These are only bounded negative
 diagnostics, but they support treating the all-axis lock stress and the
 nonlocked-cycle branch as separate filters rather than as a promising combined
 counterexample mechanism.
+A later five-cycle no-lock probe,
+`--nonlocked-cycle-probes --nonlocked-cycle-size 5 --trials 1200 --k-min 6
+--k-max 12 --seed 20260606 --candidate-limit 120 --max-axis-choices 300000
+--max-obstructions 0`, found \(66\) jump-wall-shaped candidates.  All \(66\)
+were rotating-all-active-squeezable, potential-cycle-squeezable, and
+potential-graph-acyclic-squeezable, and all \(66\) failed both the threshold
+profile and scalar grid-capacity jump tests.  This adds a second five-cycle
+sample with no evidence for the persistent positive-potential-cycle branch.
 
 A jump point must also beat the
 integer-grid capacity of the floored rectangle:
@@ -399,6 +407,16 @@ sampled-coset filters, the bounded command `--k-min 5 --k-max 10 --samples 24
 corners in every tested count, from \(525\) of \(2304\) samples at \(k=10\) to
 \(695\) of \(2304\) samples at \(k=6\), while leaving a small survivor set for
 the other scalar envelopes to profile.
+A small random shelf scan with
+`--k-min 5 --k-max 8 --random-samples 2000 --seed 20260606 --max-side 5
+--rotated-d-max 65 --exact-coset-d-max 65 --recursive-separated-samples 8
+--layered-row-max-count 8 --layered-row-max-rows 3
+--layered-row-max-length 5 --layered-row-angle-samples 16
+--axis-zigzag-direction-max 4` left \(9,18,25,23\) sampled survivors for
+\(k=5,6,7,8\), respectively.  The nearest-envelope summaries again put the
+survivors near the diagonal-chain, tiled corner-center, half-tiled
+corner-center, and endpoint-height envelopes, with no new broad survivor
+regime.
 The half-tiled corner-center construction extends the tiled corner-center
 envelope to parity-matching half-grid subrectangles; it is now a direct scalar
 filter and is also available to the recursive stacked-boundary helper.
