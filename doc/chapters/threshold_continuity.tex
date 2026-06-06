@@ -658,6 +658,81 @@ not preserve the old contact graph, the old orientations, or even the old center
 order; preserving those data is a useful diagnostic, but it should not be
 confused with the global question.
 
+\begin{proposition}[Unit-separated center sets squeeze]
+\label{prop:unit-separated-center-squeeze}
+Let \(P_1,\ldots,P_m\) be finitely many points in the plane, with pairwise
+distances at least \(1\).  Suppose their horizontal span is \(a>0\) and their
+vertical span is \(b\).  For every \(\varepsilon>0\), there are points
+\(Q_1,\ldots,Q_m\), again with pairwise distances at least \(1\), whose
+horizontal span is strictly less than \(a\) and whose vertical span is at most
+\(b+\varepsilon\).
+\end{proposition}
+
+\begin{proof}
+Write \(P_i=(x_i,y_i)\), and put
+\[
+  \Delta x_{ij}=x_j-x_i,\qquad \Delta y_{ij}=y_j-y_i .
+\]
+Let \(E\) be the finite set of pairs \(i<j\) at distance exactly \(1\).  If
+\(E\) is empty, then a sufficiently small horizontal contraction already
+preserves all distances, so assume \(E\ne\emptyset\).
+
+Choose \(L>0\) so large that, for every \(\{i,j\}\in E\) with
+\(\Delta y_{ij}\ne0\),
+\[
+  L(\Delta y_{ij})^2+\Delta x_{ij}\Delta y_{ij}>0 .
+\]
+This is possible because there are only finitely many tight pairs.  Define
+\[
+  z_i=L y_i+x_i .
+\]
+Then, for every tight pair with \(\Delta y_{ij}\ne0\),
+\[
+  \Delta y_{ij}(z_j-z_i)>0,
+\]
+while for every tight pair with \(\Delta y_{ij}=0\) we have
+\[
+  z_j-z_i=\Delta x_{ij}\ne0 .
+\]
+Choose \(C>0\) large enough that, for every tight horizontal pair,
+\[
+  C^2(z_j-z_i)^2>2(\Delta x_{ij})^2 .
+\]
+If there is no tight horizontal pair, take any \(C>0\).  For \(t>0\), set
+\[
+  Q_i(t)=\bigl((1-t)x_i,\; y_i+C\sqrt t\,z_i\bigr).
+\]
+For a tight pair \(i,j\), the squared distance between the corresponding
+points becomes
+\[
+  ((1-t)\Delta x_{ij})^2+
+  (\Delta y_{ij}+C\sqrt t\,(z_j-z_i))^2 .
+\]
+Subtracting the original squared distance \(1\), this equals
+\[
+  (-2t+t^2)(\Delta x_{ij})^2
+  +2C\sqrt t\,\Delta y_{ij}(z_j-z_i)
+  +C^2t(z_j-z_i)^2 .
+\]
+If \(\Delta y_{ij}\ne0\), the \(\sqrt t\)-term is positive and dominates the
+terms of order \(t\).  If \(\Delta y_{ij}=0\), the choice of \(C\) makes the
+coefficient of \(t\) positive.  Hence all tight distances become at least
+\(1\) for sufficiently small \(t>0\).  Pairs that were not tight remain at
+distance \(>1\) by continuity, after decreasing \(t\) if necessary.
+
+The horizontal span of the points \(Q_i(t)\) is \((1-t)a<a\).  Their vertical
+span tends to \(b\) as \(t\downarrow0\), because the extra term has size
+\(O(\sqrt t)\).  Taking \(t\) still smaller gives vertical span at most
+\(b+\varepsilon\).
+\end{proof}
+
+Every square packing has a unit-separated center set, since each unit square
+contains the radius-\(1/2\) disk about its center.  Thus the obstruction in
+Conjecture~\ref{conj:global-center-span-squeeze}, if one exists, is not visible
+at the level of center distances alone.  It must come from the simultaneous
+orientation and contact constraints needed to realize the squeezed center set
+by unit squares.
+
 There is also a simple trap here.  One might hope to stretch the center
 configuration vertically and then compress it horizontally, keeping all
 orientations fixed.  Vertical stretching alone is not monotone for arbitrary

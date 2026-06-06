@@ -70,6 +70,14 @@ orientations are fixed.  Thus a proof must allow rotations, contact changes, or
 a replacement construction rather than relying on fixed-orientation affine
 monotonicity.
 
+The disk-center analogue is solved in the chapter: every finite set of centers
+with mutual Euclidean distances at least `1` can be squeezed to smaller
+horizontal span with arbitrarily small vertical-span increase, by a horizontal
+contraction plus an `O(sqrt(t))` vertical perturbation.  Consequently any
+counterexample to the square-packing squeeze conjecture must use simultaneous
+square-orientation compatibility; it cannot be detected from the inscribed
+radius-`1/2` disks alone.
+
 There is a weaker variational target that is still sufficient.  If a left jump
 exists at `a`, with `b = T_k(a)` and left limit `c > b`, then for every
 `b < y < c` the threshold packing at `(a,b)` is a global minimizer of horizontal
