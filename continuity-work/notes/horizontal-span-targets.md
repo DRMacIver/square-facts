@@ -153,6 +153,8 @@ The follow-up
 model in the same horizontal window of radius `sqrt(2)` around the touched
 corridor square.  Thus the residual has uniformly bounded horizontal diameter
 `2 sqrt(2)`.
+The ported finite model, including the `0`, `1`, and `2` blocker-edge
+branches, is isolated in `cross-path-local-models.md`.
 
 Target theorem shape:
 
