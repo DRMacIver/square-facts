@@ -1998,6 +1998,42 @@ that component the displayed equality gives positive right-support multiplier
 as well, so it meets both exposed sides.
 \end{proof}
 
+\begin{corollary}[Tree stress edges carry cut flux]
+\label{cor:tree-stress-edges-carry-cut-flux}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(C\) be a
+tree component of the stress support graph, and let \(e\) be an edge of \(C\).
+Deleting \(e\) splits \(C\) into two vertex sets \(U\) and \(V\).  If
+\(i(e)\in U\) and \(j(e)\in V\), then
+\[
+  \sum_{r\in U\cap L}\alpha_r-\sum_{r\in U\cap R}\beta_r
+  =
+  \mu_e(n_e)_x .
+\]
+If instead \(j(e)\in U\) and \(i(e)\in V\), the right hand side is
+\(-\mu_e(n_e)_x\).  In particular,
+\[
+  \left|
+  \sum_{r\in U\cap L}\alpha_r-\sum_{r\in U\cap R}\beta_r
+  \right|
+  =
+  \mu_e |(n_e)_x| .
+\]
+Thus a tree edge whose side axis is vertical can only separate two subtrees
+with equal total left and right support multipliers.
+\end{corollary}
+
+\begin{proof}
+Apply Corollary~\ref{cor:normalized-span-stress-cut-balance} to the vertex set
+\(U\).  Since \(C\) is a tree component of the positive stress support, the
+only positive-stress edge crossing from \(U\) to its complement is \(e\).  All
+other active margins crossing the cut have multiplier \(0\), and all
+positive-stress edges internal to \(U\) cancel in the cut-balance identity.
+The displayed signed formula is therefore exactly the cut-balance identity for
+\(U\), and the absolute-value form follows by forgetting which endpoint of
+\(e\) lies in \(U\).
+\end{proof}
+
 \begin{corollary}[Leaves of stressed components are horizontally supported]
 \label{cor:normalized-span-stress-leaf-horizontal}
 In the situation of
@@ -2374,6 +2410,10 @@ acyclic stressed component has only exposed horizontal leaves.  Equivalently,
 a stressed span with a hidden or tilted leaf must contain a cycle.  A future
 no-stress argument can therefore look for geometric reasons why the necessary
 horizontal flux cannot pass through the available tilted or locked contacts.
+Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
+forest case: every stressed tree edge carries exactly the left-minus-right
+support load of one side of the cut, so vertical-axis edges can occur only
+across balanced subtrees.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.
@@ -7095,7 +7135,11 @@ Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} says that a free
 acyclic stressed span can have only these two kinds of exposed horizontal
 leaves.  If the whole stress support is a forest,
 Corollary~\ref{cor:forest-span-stresses-constrained-spanning-trees} promotes
-this to a constrained left-to-right stressed tree, and
+this to a constrained left-to-right stressed tree.  The flux identity
+Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} then gives a
+component-level invariant for such trees: each edge transmits exactly the
+exposed left-minus-right load of one side of the cut, and vertical-axis edges
+can only sit over balanced subtrees.  Finally,
 Corollary~\ref{cor:regular-inactive-forest-stress-constrained-tree} records the
 same condition directly for regular inactive-minimizer charts.  This is the
 cleanest possible endpoint for the current approach: contact data would appear
