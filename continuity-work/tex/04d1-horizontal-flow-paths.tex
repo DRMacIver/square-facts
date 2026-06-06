@@ -777,3 +777,45 @@ and this block has length at most \(3\).  The cross-contact vertex supplied by
 Corollary~\ref{cor:same-component-residuals-cross-path-contacts} is one of
 these vertices, so it lies in the block.
 \end{proof}
+
+\begin{corollary}[Cross-path residuals are bounded local couplings]
+\label{cor:cross-path-residuals-are-bounded-local-couplings}
+In the situation of
+Corollary~\ref{cor:cross-path-residuals-have-bounded-interaction-blocks}, the
+same-component residual is localized to a subpath of \(P_u\) with at most two
+path edges.  More precisely, there are indices \(i\leq j\) with
+\[
+  j-i\leq2
+\]
+such that every vertex of \(P_u\) whose square meets \(Q_{r_q}\) is one of
+\[
+  s_i,s_{i+1},\ldots,s_j .
+\]
+Each edge of the subpath
+\[
+  s_i\to s_{i+1}\to\cdots\to s_j
+\]
+is a positive-flow horizontal projection-touching edge of the all-horizontal
+stress component \(C\), and the cross-contact supplied by
+Corollary~\ref{cor:same-component-residuals-cross-path-contacts} has its
+\(P_u\)-endpoint in this subpath.
+\end{corollary}
+
+\begin{proof}
+The block supplied by
+Corollary~\ref{cor:cross-path-residuals-have-bounded-interaction-blocks} has
+at most three vertices, so if it is written
+\[
+  s_i,s_{i+1},\ldots,s_j,
+\]
+then \(j-i+1\leq3\), equivalently \(j-i\leq2\).  By the same corollary, every
+vertex of \(P_u\) whose square meets \(Q_{r_q}\) lies in this block, and the
+particular cross-contact vertex also lies in it.
+
+The edges of the displayed subpath are edges of the decomposed monotone path
+\(P_u\).  By
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, every
+edge of such a path belongs to the positive-flow support of \(C\), has
+horizontal selected side axis, and is a horizontal projection-touching
+contact.
+\end{proof}

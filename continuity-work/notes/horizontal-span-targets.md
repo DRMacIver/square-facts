@@ -44,6 +44,7 @@ Primary labels:
 - `cor:same-component-residuals-cross-path-contacts`
 - `cor:cross-path-blockers-horizontally-local`
 - `cor:cross-path-residuals-have-bounded-interaction-blocks`
+- `cor:cross-path-residuals-are-bounded-local-couplings`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -134,6 +135,11 @@ Specialized back to the residual case,
 bounded interaction block: the relevant edge-disjoint path has a consecutive
 block of at most three vertices containing every possible contact with the
 chosen corridor square.
+The packaged form
+`cor:cross-path-residuals-are-bounded-local-couplings` records the object to
+feed into later compression arguments: only a subpath with at most two
+positive-flow edges of the second path is locally coupled to the chosen
+corridor square.
 
 Target theorem shape:
 
