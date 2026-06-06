@@ -2441,6 +2441,54 @@ least \(m-p\geq r+1\).  Equality is therefore impossible whenever
 This holds for \(r=1\) and \(r=2\), excluding cycle lengths \(3\) and \(5\).
 \end{proof}
 
+\begin{corollary}[Odd pure singular simple cycles have nearly balanced signs]
+\label{cor:pure-singular-odd-cycles-sign-count-balanced}
+In the situation of
+Corollary~\ref{cor:pure-singular-simple-cycles-signed-balance}, suppose the
+simple cycle \(C\) has odd length \(m\).  Let \(p\) be the smaller of the
+numbers of positive and negative signs in the signed balance.  Then
+\[
+  m-p\leq p\sqrt2,
+\]
+and hence
+\[
+  p\geq \left\lceil m(\sqrt2-1)\right\rceil .
+\]
+Moreover, the average selected-axis projection length on the minority-sign
+side is at least \((m-p)/p\).  In particular, a length \(7\) survivor must have
+a \(3\)-against-\(4\) sign split, and the three minority-sign lengths have
+average at least \(4/3\).
+\end{corollary}
+
+\begin{proof}
+Use the notation
+\[
+  \ell_q=h_{i_q}^n+h_{i_{q+1}}^n
+\]
+from the proof of
+Corollary~\ref{cor:pure-singular-simple-triangles-impossible}.  Each
+\(\ell_q\) lies in \([1,\sqrt2]\), and the signed balance says that the sum of
+the positive-sign lengths equals the sum of the negative-sign lengths.  Put
+the smaller sign class on the left.  Its sum is at most \(p\sqrt2\), while the
+other sign class has \(m-p\) terms and therefore has sum at least \(m-p\).
+The two sums are equal, so \(m-p\leq p\sqrt2\).  Rearranging gives
+\[
+  p\geq \frac{m}{1+\sqrt2}=m(\sqrt2-1),
+\]
+and \(p\) is an integer.
+
+The same equality of sums gives
+\[
+  \frac1p\sum_{\text{minority sign}}\ell_q
+  =
+  \frac1p\sum_{\text{majority sign}}\ell_q
+  \geq \frac{m-p}{p}.
+\]
+For \(m=7\), the smaller sign count is at most \(3\), while the displayed
+integer lower bound gives \(p\geq3\).  Thus \(p=3\), and the minority average
+is at least \(4/3\).
+\end{proof}
+
 \begin{corollary}[Regular inactive minimizers have tilted cycles or horizontal spans]
 \label{cor:regular-inactive-tilted-cycle-or-horizontal-span}
 In the situation of
@@ -3547,6 +3595,10 @@ Corollary~\ref{cor:pure-singular-simple-triangles-impossible} gives the first
 uniform exclusion from that balance: pure-singular simple support cannot have
 length \(3\) or \(5\), so any odd unbranched pure-singular cycle has length at
 least \(7\).
+Corollary~\ref{cor:pure-singular-odd-cycles-sign-count-balanced} records the
+surviving scalar obstruction for odd simple cycles: the minority sign class
+must be large, and a length \(7\) survivor is forced into a \(3\)-against-\(4\)
+split with average minority projection length at least \(4/3\).
 In the forest case this immediately removes the pure-singular branch:
 Corollary~\ref{cor:sign-regular-forest-charts-force-horizontal-spans} says
 that, after a support-sign regular refinement, a forest side-axis chart can
@@ -8753,6 +8805,12 @@ Corollary~\ref{cor:forest-side-axis-chart-obstruction-reduction} removes even
 that possibility on forest charts.  A useful next theorem would convert the
 remaining support-sign-only or cyclic internal singularity into either a
 genuine squeeze or an impossible local degeneracy.
+The simple-cycle subcase is already quite constrained:
+Corollary~\ref{cor:pure-singular-simple-triangles-impossible} removes lengths
+\(3\) and \(5\), while
+Corollary~\ref{cor:pure-singular-odd-cycles-sign-count-balanced} says the first
+odd survivor, length \(7\), must carry a \(3\)-against-\(4\) signed projection
+balance with large minority lengths.
 For acyclic side-axis choices, support signs can be chosen regularly by
 Lemma~\ref{lem:support-sign-branches-can-be-regular}, so the singular branch
 disappears and the only remaining obstruction is horizontal span stress; this
