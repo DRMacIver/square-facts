@@ -2275,6 +2275,41 @@ Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} applied to each
 leaf of \(C\).
 \end{proof}
 
+\begin{corollary}[Free acyclic stressed spans have constrained leaves]
+\label{cor:free-acyclic-span-stress-leaf-dichotomy}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(C\) be an
+acyclic connected component of the stress support graph.  Suppose every leaf
+\(r\) of \(C\) is free, in the following sense: no remaining active chart
+inequality with nonzero multiplier depends on an orientation coordinate of
+\(Q_r\).  Then every leaf \(r\) of \(C\) has positive exposed support
+multiplier on exactly one side, its unique incident stressed edge has
+horizontal side axis, and one of the following chart-level alternatives holds.
+\begin{enumerate}
+\item The selected horizontal axis is transported with \(Q_r\), and the other
+endpoint's selected support point facing \(Q_r\) lies on the horizontal line
+through \(P_r\).
+\item The selected horizontal axis is transported with the other endpoint, and
+\(Q_r\) has maximal horizontal support radius \(1/\sqrt2\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let \(r\) be a leaf of \(C\).  By
+Corollary~\ref{cor:acyclic-span-stress-leaves-exposed-horizontal}, \(r\) has
+positive exposed support multiplier on exactly one side, and its unique
+incident stressed edge has horizontal side axis.  Since \(r\) is free,
+Corollary~\ref{cor:free-stressed-leaf-angular-critical} applies to this leaf.
+
+The selected horizontal side axis in the chart is transported with one of the
+two endpoint squares.  If it is transported with \(Q_r\), then
+Corollary~\ref{cor:leaf-supplied-free-horizontal-leaves-aligned-support} gives
+the support-point alignment in the first alternative.  If it is transported
+with the other endpoint, then
+Corollary~\ref{cor:neighbour-supplied-free-horizontal-leaves-diagonal} gives
+the maximal support-radius conclusion in the second alternative.
+\end{proof}
+
 The cut balance is often the most useful form of a normalized span stress.  It
 shows that any set carrying net left exposure must transmit that horizontal
 load through active separating axes crossing the cut.  The positive-stress
@@ -2286,14 +2321,10 @@ horizontal flux cannot pass through the available tilted or locked contacts.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.
-Proposition~\ref{prop:free-stressed-leaf-explicit-angular-form} spells this
-out as a concrete support-point condition at a horizontal leaf.  If the leaf
-supplies the horizontal axis, then
-Corollary~\ref{cor:leaf-supplied-free-horizontal-leaves-aligned-support} forces
-the neighbour's selected support point to be level with the leaf center.  When
-the neighbour supplies the horizontal axis, this already forces the leaf square
-to be diagonal by
-Corollary~\ref{cor:neighbour-supplied-free-horizontal-leaves-diagonal}.
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} packages the result
+for acyclic stress components: every free leaf is either a support-alignment
+leaf or a diagonal leaf, according to which endpoint supplies the selected
+horizontal axis.
 
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
@@ -6997,10 +7028,12 @@ leaf-supplied case,
 Corollary~\ref{cor:leaf-supplied-free-horizontal-leaves-aligned-support} makes
 the alignment literal; in the neighbour-supplied case,
 Corollary~\ref{cor:neighbour-supplied-free-horizontal-leaves-diagonal} even
-forces a diagonal leaf square.  This is the cleanest possible endpoint for the
-current approach: contact data would appear only as the support of a stress,
-plus a few local force and angular stationarity equations, not as cases to be
-enumerated.
+forces a diagonal leaf square.  Equivalently,
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} says that a free
+acyclic stressed span can have only these two kinds of exposed horizontal
+leaves.  This is the cleanest possible endpoint for the current approach:
+contact data would appear only as the support of a stress, plus a few local
+force and angular stationarity equations, not as cases to be enumerated.
 
 \item
 \textbf{A geometric stress obstruction.}
