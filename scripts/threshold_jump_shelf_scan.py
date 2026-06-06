@@ -13,6 +13,7 @@ obstructions proved in the book:
 * integer-grid, rotated-lattice, and exact sampled-coset lower-left capacity;
 * diagonal-chain, alternating-chain, odd two-column, tiled corner-center, and
   rectangular sheared-grid construction envelopes.
+* exact global thresholds for ``k <= 4`` inside recursive filters;
 * catalogued finite layered-row construction points.
 * recursive stacked-boundary rows, with an optional sampled separated-sum
   filter.
@@ -29,13 +30,15 @@ import argparse
 import math
 import random
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from functools import lru_cache
 
 
 TAU = (math.sqrt(2.0) - 1.0) / 2.0
 WIDE_STRIP_START = 1.0 / math.sqrt(2.0)
+XI = (4.0 * math.sqrt(2.0) - 2.0 * math.sqrt(3.0)) / 5.0
+ETA = 2.0 * math.sqrt(2.0) - 2.0 * XI
 
 
 @dataclass(frozen=True)
@@ -278,6 +281,119 @@ def violates_explicit_construction_point(
     return False
 
 
+def strip_three_threshold(width: float) -> float:
+    if width <= XI:
+        return math.sqrt(max(0.0, 4.0 - width * width))
+    if width <= WIDE_STRIP_START:
+        return 2.0 * math.sqrt(2.0) - 2.0 * width
+    return 1.0 / width
+
+
+def transition_branch_height(width: float, theta: float) -> float:
+    cosine = math.cos(theta)
+    sine = math.sin(theta)
+    return (
+        2.0 * (1.0 - width * cosine) / sine
+        + (1.0 - width * sine) / cosine
+    )
+
+
+def golden_minimum(
+    func: Callable[[float], float], low: float, high: float, iterations: int = 100
+) -> float:
+    inv_phi = (math.sqrt(5.0) - 1.0) / 2.0
+    left = high - inv_phi * (high - low)
+    right = low + inv_phi * (high - low)
+    f_left = func(left)
+    f_right = func(right)
+    for _ in range(iterations):
+        if f_left <= f_right:
+            high = right
+            right = left
+            f_right = f_left
+            left = high - inv_phi * (high - low)
+            f_left = func(left)
+        else:
+            low = left
+            left = right
+            f_left = f_right
+            right = low + inv_phi * (high - low)
+            f_right = func(right)
+    return min(f_left, f_right)
+
+
+@lru_cache(maxsize=None)
+def transition_four_threshold(width: float, samples: int = 96) -> float:
+    eps = 1e-10
+    values = [math.inf]
+    for index in range(1, samples):
+        theta = (math.pi / 2.0) * index / samples
+        values.append(transition_branch_height(width, theta))
+    values.append(math.inf)
+
+    best = min(values)
+    for index in range(1, samples):
+        if values[index] <= values[index - 1] and values[index] <= values[index + 1]:
+            low_index = max(1, index - 1)
+            high_index = min(samples - 1, index + 1)
+            low = max(eps, (math.pi / 2.0) * low_index / samples)
+            high = min(math.pi / 2.0 - eps, (math.pi / 2.0) * high_index / samples)
+            best = min(
+                best,
+                golden_minimum(
+                    lambda theta: transition_branch_height(width, theta), low, high
+                ),
+            )
+    return best
+
+
+@lru_cache(maxsize=None)
+def strip_four_threshold(width: float) -> float:
+    if width <= TAU:
+        return math.sqrt(max(0.0, 9.0 - width * width))
+    if width < WIDE_STRIP_START:
+        return min(
+            math.sqrt(max(0.0, 9.0 - width * width)),
+            transition_four_threshold(width),
+        )
+    return 1.0 / width + math.sqrt(max(0.0, 1.0 - width * width))
+
+
+def exact_small_threshold(count: int, width: float) -> float | None:
+    if count <= 1:
+        return 0.0
+    if count == 2:
+        if width >= 1.0:
+            return 0.0
+        return math.sqrt(max(0.0, 1.0 - width * width))
+    if count == 3:
+        if width >= 2.0:
+            return 0.0
+        if width <= 1.0:
+            return strip_three_threshold(width)
+        if width <= math.sqrt(2.0):
+            return 1.0 / width
+        if width <= ETA:
+            return math.sqrt(2.0) - width / 2.0
+        return math.sqrt(max(0.0, 4.0 - width * width))
+    if count == 4:
+        if width >= 3.0:
+            return 0.0
+        if width <= 1.0:
+            return strip_four_threshold(width)
+
+        low = 0.0
+        high = 1.0
+        for _ in range(80):
+            mid = (low + high) / 2.0
+            if strip_four_threshold(mid) > width:
+                low = mid
+            else:
+                high = mid
+        return high
+    return None
+
+
 @lru_cache(maxsize=None)
 def sheared_grid_upper_bound(width: float, count: int, tolerance: float) -> float:
     best = math.inf
@@ -330,8 +446,9 @@ def _construction_upper_bound_cached(
     construction_points: tuple[ConstructionPoint, ...],
     tolerance: float,
 ) -> float:
-    if count <= 1:
-        return 0.0
+    exact = exact_small_threshold(count, width)
+    if exact is not None:
+        return exact
     if width >= count - 1 - tolerance:
         return 0.0
 

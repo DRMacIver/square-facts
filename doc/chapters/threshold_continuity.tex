@@ -3161,9 +3161,11 @@ including the necessary existence of a threshold height \(b<c\) that is not
 already removed by the center-bound/grid-capacity criterion.  It also applies
 the stacked-boundary part of
 Corollary~\ref{cor:recursive-lower-bound-operations-obstruct-shelves} by
-feeding the same construction upper envelopes into lower-count thresholds;
-the separated-sum part is available as an opt-in sampled filter.  The script
-also applies the catalogued finite layered-row examples from
+feeding the exact small thresholds
+\(\mathcal T_1,\ldots,\mathcal T_4\), and then the same construction upper
+envelopes, into lower-count thresholds; the separated-sum part is available
+as an opt-in sampled filter.  The script also applies the catalogued finite
+layered-row examples from
 Chapter~\ref{ch:lattice-construction} as point obstructions: a single known
 \(k\)-packing at \((u,v)\) forbids every hypothetical shelf corner with
 \(u<a\) and \(v<c\).  Its surviving sampled points are not candidate jumps;
@@ -3175,7 +3177,7 @@ work for sharper strip theory or local squeezing.  In the deterministic run
 \texttt{--max-examples 0 --reason-limit 0},
 \end{gathered}
 \]
-the recursive stacked-boundary filter accounts for \(895\) additional
+the recursive stacked-boundary filter accounts for \(896\) additional
 rejections after the earlier scalar filters, including \(262\) at \(k=7\) and
 \(218\) at \(k=9\); the same run still leaves sampled survivors for every
 \(5\leq k\leq16\).
