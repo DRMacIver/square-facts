@@ -30,6 +30,110 @@ The best leads are adjacent:
 The most promising follow-up is to recast the current horizontal/tilted stress
 trichotomy as a tensegrity-style prestress or second-order rigidity statement.
 
+## Ninth Pass: Polynomial Branches and Parametric Continuity
+
+Search date: 2026-06-06.
+
+This pass followed up the specific "polynomial root for a fixed contact
+pattern" question, with an eye toward rectangles of fixed width.  The search
+did not find a published theorem in exactly our language: fixed-width,
+rotatable unit-square center packings in rectangles, with a specified active
+contact chart.  It did find enough adjacent material to make the local
+statement safe as a semialgebraic branch lemma, while also confirming that this
+is not by itself a continuity proof.
+
+### Useful confirmations
+
+1. Altunkaynak explicitly phrases rectangle packing as an algebraic problem:
+   converting geometric packing constraints into polynomial equations.  This
+   is aimed at rectangle-packing/perfect-packing problems rather than our
+   rotated congruent-square threshold functions, but it supports the general
+   modeling principle: once the active incidence data and orientation charts
+   are fixed, all constraints are algebraic.
+
+2. The current Ellsworth/Friedman square-in-square catalogue is the best
+   concrete evidence for the phenomenon the question pointed at.  It records
+   polynomial-root side lengths whenever known, including \(s(11)\) as a
+   degree-8 root, \(s(17)\) as a degree-18 root, and newer examples with much
+   higher degree.  This is evidence for "fixed active type gives an algebraic
+   branch", not for "bare contact graph is sufficient".
+
+3. The catalogue's rigidity page is also conceptually useful: it distinguishes
+   rigid, semi-rigid, alternative, and continuously reachable rearrangements.
+   That distinction matches our concern that a contact graph can support a
+   positive-dimensional packing space, so an optimum can occur at an endpoint
+   or singular point rather than being determined by contact equations alone.
+
+4. Semialgebraic optimization and set-valued map literature gives the right
+   language for what our fixed-chart lemma should say: projected feasible sets
+   are semialgebraic, value functions are tame/piecewise analytic after
+   stratification, regular isolated optima satisfy KKT and polynomial
+   elimination relations, and nongeneric branch walls are where continuity has
+   to be proved geometrically.  Berge-style maximum theorems are useful
+   background, but their lower-hemicontinuity hypothesis on feasible
+   correspondences is essentially the missing squeeze statement in our
+   problem.
+
+5. Liu's "continuity properties for infinite rectangle packing" and Martin's
+   compactness theorems are nearby but not directly applicable.  They concern
+   parallel or infinite packing limits.  They are useful boundary markers for
+   compactness arguments, not substitutes for left-continuity of
+   \(\mathcal T_k\).
+
+### Consequence for the continuity project
+
+There is probably a clean theorem worth stating in the working text:
+
+- Fix \(k\), a finite side-axis/boundary active chart, and a width \(a\).
+  The set of feasible heights \(b\) for that chart is semialgebraic in
+  \((a,b)\).  At an isolated regular local optimum, \(a\) and \(b\) satisfy a
+  nonzero polynomial relation over \(\mathbb Q\), after any algebraic constants
+  introduced by the chosen chart are eliminated.  Equivalently, for fixed
+  algebraic \(a\), the isolated branch height is algebraic; for symbolic
+  \(a\), it is algebraic over \(\mathbb Q(a)\).
+
+This theorem should be treated as bookkeeping.  It can explain finite
+piecewise-algebraic behavior away from singularities and branch changes, but a
+finite semialgebraic lower envelope can still have one-sided jumps.  The actual
+continuity proof still has to rule out inactive branch walls by producing a
+left squeeze or an impossible stress certificate.
+
+### Sources checked
+
+- Baris Altunkaynak, "An Algebraic Approach to Rectangle Packing Problems",
+  arXiv:math/0403194.
+  <https://arxiv.org/abs/math/0403194>
+- David Ellsworth, "Squares in Squares", based on Erich Friedman's catalogue.
+  <https://kingbird.myphotos.cc/packing/squares_in_squares.html>
+- David Ellsworth, "Squares in Squares: Rigid packings".
+  <https://kingbird.myphotos.cc/packing/squares_in_squares__rigid.html>
+- David Ellsworth, "Analytic Minimization of Underdetermined Nonlinear
+  Systems".
+  <https://kingbird.myphotos.cc/packing/squares_in_squares__analytic_minimization.html>
+- Hiroshi Nagamochi, "Packing Unit Squares in a Rectangle", Electronic Journal
+  of Combinatorics 12(1), R37 (2005).
+  <https://www.combinatorics.org/ojs/index.php/eljc/article/view/v12i1r37>
+- Walter Stromquist, "Packing 10 or 11 Unit Squares in a Square", Electronic
+  Journal of Combinatorics 10(1), R8 (2003).
+  <https://www.combinatorics.org/ojs/index.php/eljc/article/view/v10i1r8>
+- Zhiheng Liu, "On Continuity Properties for Infinite Rectangle Packing",
+  arXiv:1705.02443.
+  <https://arxiv.org/abs/1705.02443>
+- Greg Martin, "Compactness Theorems for Geometric Packings", Journal of
+  Combinatorial Theory, Series A 97(2), 225--238 (2002).
+  <https://arxiv.org/abs/math/0005054>
+- Jae Hyoung Lee and Tien-Son Pham, "Openness, Holder metric regularity and
+  Holder continuity properties of semialgebraic set-valued maps",
+  arXiv:2004.02188.
+  <https://arxiv.org/abs/2004.02188>
+- Eugene A. Feinberg, Pavlo O. Kasyanov, and David N. Kraemer, "Continuity of
+  Parametric Optima for Possibly Discontinuous Functions and Noncompact
+  Decision Sets", arXiv:2109.06299.
+  <https://arxiv.org/abs/2109.06299>
+- Gue Myung Lee and Tien-Son Pham, "Stability and Genericity for
+  Semi-Algebraic Compact Programs".
+  <https://optimization-online.org/wp-content/uploads/2015/06/4958.pdf>
+
 ## Eighth Pass: Rectangle Literature and Rigidity/Jamming Cross-Checks
 
 Search date: 2026-06-06.
