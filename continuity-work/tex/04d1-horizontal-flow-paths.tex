@@ -861,3 +861,35 @@ three corridor vertices and at most three blocker-path vertices gives at most
 six vertices, and counting the two corridor edges and at most two blocker-path
 edges gives at most four positive-flow path edges.
 \end{proof}
+
+\begin{corollary}[Six-vertex residual models lie in one horizontal window]
+\label{cor:six-vertex-residual-models-one-horizontal-window}
+In the local model of
+Corollary~\ref{cor:same-component-residuals-have-six-vertex-local-models},
+every vertex represented in either bounded subpath has horizontal coordinate
+in
+\[
+  [x_{r_q}-\sqrt2,\ x_{r_q}+\sqrt2].
+\]
+Thus the same-component branch-free residual is contained in a two-path
+subconfiguration of horizontal diameter at most \(2\sqrt2\).
+\end{corollary}
+
+\begin{proof}
+The blocker-path vertices lie in this interval by
+Corollary~\ref{cor:cross-path-residuals-have-bounded-interaction-blocks}.
+It remains to check the two corridor neighbours of \(r_q\).  Consecutive
+vertices of the decomposed path \(P_t\) are horizontal projection-touching, so
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities} gives
+\[
+  x_{r_q}-x_{r_{q-1}}\leq \frac12+\frac1{\sqrt2},
+  \qquad
+  x_{r_{q+1}}-x_{r_q}\leq \frac12+\frac1{\sqrt2}.
+\]
+Since
+\[
+  \frac12+\frac1{\sqrt2}<\sqrt2,
+\]
+both \(r_{q-1}\) and \(r_{q+1}\) also lie in the displayed window.  The
+diameter bound follows immediately.
+\end{proof}

@@ -46,6 +46,7 @@ Primary labels:
 - `cor:cross-path-residuals-have-bounded-interaction-blocks`
 - `cor:cross-path-residuals-are-bounded-local-couplings`
 - `cor:same-component-residuals-have-six-vertex-local-models`
+- `cor:six-vertex-residual-models-one-horizontal-window`
 - `cor:isolated-monotone-projection-chain-promotes`
 - `prop:inactive-width-minimizers-not-left-squeezable`
 
@@ -147,6 +148,11 @@ adjacent corridor edges around the touched internal square, producing a
 bounded two-path local model with at most six vertices and at most four
 positive-flow path edges.  The remaining cross-path blocker is therefore a
 finite local geometry problem, not an unbounded path interaction.
+The follow-up
+`cor:six-vertex-residual-models-one-horizontal-window` puts the whole local
+model in the same horizontal window of radius `sqrt(2)` around the touched
+corridor square.  Thus the residual has uniformly bounded horizontal diameter
+`2 sqrt(2)`.
 
 Target theorem shape:
 
