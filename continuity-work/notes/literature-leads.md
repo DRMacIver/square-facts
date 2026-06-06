@@ -1141,3 +1141,105 @@ It does not seem to remove the main geometric burden.  The next proof work
 should keep using semialgebraicity only to reduce to finitely many analytic
 wall branches, then use rigidity/jamming language to classify or rule out the
 stress certificates on those branches.
+
+## Second Follow-up Web Search: 2026-06-06
+
+This search was prompted by the question of whether more literature searching
+would help the continuity project.  The answer is yes for orientation and
+citations, but probably not because a theorem already solves our continuity
+problem.
+
+Searches run:
+
+```text
+"contact graph" "square packing" polynomial root
+"packing" "unit squares" rectangle "contact graph"
+"rectangle packing" algebraic "polynomial" "contact"
+"packing squares" "rigidity" "contact graph"
+site:arxiv.org square packing contact graph rigidity
+"semialgebraic" "value function" optimization piecewise analytic
+"parametric semialgebraic optimization" "value function"
+"Berge maximum theorem" "semialgebraic"
+"minimal area" "congruent squares" packing rectangle rotation
+"Framework for exists R-Completeness" "Two-Dimensional Packing Problems"
+```
+
+### New or sharpened leads
+
+1. Anchored rectangle packing is a good cautionary analogue.
+   Balas and Toth study locally maximal axis-parallel anchored rectangle
+   packings and count them through augmented contact graphs.  The useful point
+   for us is not the anchoring model itself, but the phenomenon that maximal
+   packings can form plateaus and that the right finite datum is an augmented
+   contact type, not a bare graph.  This reinforces the current choice to work
+   with active side-axis charts, port data, and stress supports rather than
+   trying to enumerate contact graphs alone.
+
+2. Ellsworth's analytic-minimization notes give the closest match to the
+   "17 squares as a polynomial root" workflow.  The method is exactly the
+   active-equation viewpoint: choose variables such as the enclosing side and
+   tilt parameters, impose selected contact equations, and add singular
+   Jacobian or derivative equations when the natural contact equations leave a
+   positive-dimensional curve.  This is strong evidence for the local
+   polynomial-branch statement, but it also shows why "fixed graph" is too weak:
+   the active equations, degrees of freedom, and endpoint/singularity choices
+   matter.
+
+3. Generic semialgebraic optimization gives a clean citation for the safe
+   branch theorem.  Lee--Pham prove generic analyticity of the optimizer and
+   value function under regularity, unique active manifold, and second-order
+   growth hypotheses.  This is a good external source for the sentence
+   "regular isolated branches are analytic/algebraic after refinement", but the
+   hypotheses are exactly what can fail at a jump wall.
+
+4. Existential-real hardness for two-dimensional packing is useful background
+   pessimism.  Abrahamsen--Miltzow--Seiferth show many two-dimensional packing
+   problems with rotations are complete for the existential theory of the
+   reals.  Their objects are polygonal pieces rather than identical unit
+   squares in a rectangle, so this is not a theorem about our problem.  It does
+   support the judgement that a broad exact contact-atlas strategy is unlikely
+   to be pleasant.
+
+5. Nagamochi remains the main adjacent rectangle theorem for unit squares.
+   The theorem is global and score/unavoidable-set based, not a branch-wall
+   continuity result.  It is more likely to help with shelf obstructions or
+   transfer lemmas than with the current same-component residual stress problem.
+
+### Updated interpretation
+
+The literature now points to a stable division of labor:
+
+- Use semialgebraic geometry for finiteness, algebraicity, branch selection,
+  and generic analytic language.
+- Use rigidity and jamming for the actual obstruction: either a left squeeze
+  exists, or a stress certificate blocks it.
+- Use anchored rectangle packing as a warning example when explaining why a
+  bare contact graph is not the right finite object.
+- Use exact square-in-square catalogues only to motivate polynomial branch
+  behavior and to cite examples, not as a model for the continuity proof.
+
+### Sources checked in this pass
+
+- Kevin Balas and Csaba D. Toth, "On the number of anchored rectangle packings
+  for a planar point set", Theoretical Computer Science 654 (2016), 143--154:
+  <https://www.sciencedirect.com/science/article/pii/S0304397516001973>.
+- David Ellsworth, "Squares in Squares":
+  <https://kingbird.myphotos.cc/packing/squares_in_squares.html>.
+- David Ellsworth, "Analytic Minimization of Underdetermined Nonlinear
+  Systems":
+  <https://kingbird.myphotos.cc/packing/squares_in_squares__analytic_minimization.html>.
+- Robert Connelly, Steven J. Gortler, and Louis Theran, "Rigidity for sticky
+  disks":
+  <https://theran.lt/papers/j018-sticky.html>.
+- Aleksandar Donev, Salvatore Torquato, Frank H. Stillinger, and Robert
+  Connelly, "A Linear Programming Algorithm to Test for Jamming in Hard-Sphere
+  Packings":
+  <https://arxiv.org/abs/cond-mat/0208502>.
+- Gue Myung Lee and Tien-Son Pham, "Generic properties for semialgebraic
+  programs":
+  <https://optimization-online.org/2015/06/4957/>.
+- Mikkel Abrahamsen, Tillmann Miltzow, and Nadja Seiferth, "Framework for
+  Existential Real-Completeness of Two-Dimensional Packing Problems":
+  <https://arxiv.org/abs/2004.07558>.
+- Hiroshi Nagamochi, "Packing Unit Squares in a Rectangle":
+  <https://www.combinatorics.org/ojs/index.php/eljc/article/download/v12i1r37/pdf>.
