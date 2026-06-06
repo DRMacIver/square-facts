@@ -260,7 +260,11 @@ certified successfully:
 certified with 1,019,696 total nodes, maximum 69,571 nodes in one case, and
 depth 27.  This is not yet a proof or atlas source, but it suggests that a
 sharded count-five strip-certificate campaign could turn the broad/thin
-survivor band into rigorous upper-bound evidence.
+survivor band into rigorous upper-bound evidence.  The helper
+`scripts/run_strip_cert_shards.py` wraps this binary in resumable JSON shards;
+for example,
+`python3 scripts/run_strip_cert_shards.py --count 5 --width 0.43 --height 3.93 --shard-size 128 --max-nodes-per-case 50000 --max-depth 80`
+writes shard files and a summary under `build/strip_cert_shards/`.
 Adding `--atlas-lower-points atlas/bounds.csv` to the same run lowers the
 survivor range to 130 through 446, with survivors still present for every
 tested `k`.  The profile makes the remaining gaps more precise: after the
