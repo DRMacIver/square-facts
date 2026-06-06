@@ -1949,6 +1949,42 @@ contradicting the lower-left exclusion in
 Proposition~\ref{prop:symmetric-shelf-at-jump}.
 \end{proof}
 
+\begin{corollary}[Pointwise exact sampled-lattice obstruction]
+\label{cor:pointwise-exact-sampled-lattice-obstruction}
+Let \(a>0\), put \(b=\mathcal T_k(a)\), and suppose that \(\mathcal T_k\) has
+a left jump at \(a\).  Let \(w=(p,q)\ne(0,0)\) be an integer vector, set
+\[
+  D=p^2+q^2,
+\]
+and put
+\[
+  m=\left\lceil a\sqrt D\right\rceil-1,
+  \qquad
+  n=\left\lfloor b\sqrt D\right\rfloor .
+\]
+Then every coset of \(L_w\) in the finite grid rectangle
+\[
+  G=\{0,\ldots,m\}\times\{0,\ldots,n\}
+\]
+contains at most \(k-1\) points.
+\end{corollary}
+
+\begin{proof}
+Let
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Since \(c>b\), we have
+\[
+  \left\lceil c\sqrt D\right\rceil-1
+  \geq
+  \left\lfloor b\sqrt D\right\rfloor=n .
+\]
+Thus the rectangle \(G\) here is contained in the finite grid rectangle from
+Corollary~\ref{cor:left-limit-exact-sampled-lattice-capacity-needed-for-jump}.
+Every coset therefore contains at most \(k-1\) of its points.
+\end{proof}
+
 Thus the preceding average coset inequality is only the simplest scalar shadow
 of a stronger finite counting obstruction.
 
@@ -5350,6 +5386,10 @@ actual threshold point gives the sharper shelf-size requirement
 Equivalently, replacing \(\lceil c\sqrt D\rceil\) by the forced lower bound
 \(\floor{b\sqrt D}+1\) gives a pointwise rotated-lattice excess test involving
 only \(a\) and \(b\).
+Corollary~\ref{cor:left-limit-exact-sampled-lattice-capacity-needed-for-jump}
+strengthens this average coset count to an exact sampled-coset obstruction,
+and Corollary~\ref{cor:pointwise-exact-sampled-lattice-obstruction} gives the
+corresponding pointwise version at the threshold height.
 For thin fixed sides, Proposition~\ref{prop:center-distance-strip-threshold-lower-bound}
 adds the elementary but useful necessary condition
 \[
@@ -5374,9 +5414,6 @@ Proposition~\ref{prop:endpoint-chord-threshold-lower-bound} also lets the
 endpoint-line chord theorem certify an initial height interval below
 \(\mathcal T_k(a)\); this is most relevant in the narrow transition just to
 the right of \(\tau=(\sqrt2-1)/2\).
-Corollary~\ref{cor:left-limit-exact-sampled-lattice-capacity-needed-for-jump}
-strengthens this by replacing the average coset count with the largest actual
-coset in each sampled finite grid.
 Corollary~\ref{cor:construction-envelopes-for-jump-shelves} adds further
 envelope restrictions coming from the alternating-chain, odd two-column,
 tiled corner-center, and half-tiled corner-center construction families.

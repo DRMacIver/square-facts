@@ -13,7 +13,8 @@ obstructions proved in the book:
 * the middle-line chord strip lower bound;
 * the endpoint-line chord strip lower bound;
 * the need for some threshold height ``b < c`` not already removed by the
-  pointwise center-bound, grid-capacity, and rotated-lattice excess criteria;
+  pointwise center-bound, grid-capacity, rotated-lattice excess, and exact
+  sampled-coset criteria;
 * integer-grid, rotated-lattice, and exact sampled-coset lower-left capacity;
 * diagonal-chain, alternating-chain, odd two-column, tiled corner-center,
   half-tiled corner-center, and rectangular sheared-grid construction
@@ -350,6 +351,7 @@ def has_possible_threshold_height(
     c: float,
     k: int,
     square_sums: Iterable[int],
+    exact_lattice_vectors: Iterable[LatticeVector],
     tolerance: float,
 ) -> bool:
     """Check whether some b<c survives the threshold-point no-jump tests."""
@@ -364,6 +366,9 @@ def has_possible_threshold_height(
     low = max(low, shelf_height_lower_bound(a, k))
     if low >= high - tolerance:
         return False
+
+    square_sums = list(square_sums)
+    exact_lattice_vectors = list(exact_lattice_vectors)
 
     q = math.floor(a)
     alpha = a - q
@@ -388,14 +393,22 @@ def has_possible_threshold_height(
         )
         if fractional_excess_sup < 1.0 - tolerance:
             continue
-        if has_pointwise_rotated_lattice_excess(
+        probes = pointwise_rotated_lattice_excess_probes(
             a,
             lower,
             upper,
             square_sums,
             tolerance,
-        ):
-            return True
+        )
+        for probe in probes:
+            if passes_pointwise_exact_sampled_lattice(
+                a,
+                probe,
+                k,
+                exact_lattice_vectors,
+                tolerance,
+            ):
+                return True
 
     return False
 
@@ -503,17 +516,17 @@ def violates_rotated_lattice(
     return False
 
 
-def has_pointwise_rotated_lattice_excess(
+def pointwise_rotated_lattice_excess_probes(
     a: float,
     lower: float,
     upper: float,
     square_sums: Iterable[int],
     tolerance: float,
-) -> bool:
-    """Check whether some b in (lower, upper) can pass the pointwise excess test."""
+) -> Iterable[float]:
+    """Yield probe heights in (lower, upper) passing the pointwise excess test."""
 
     if lower >= upper - tolerance:
-        return False
+        return
 
     breakpoints = {lower, upper}
     for d in square_sums:
@@ -526,7 +539,7 @@ def has_pointwise_rotated_lattice_excess(
                 breakpoints.add(breakpoint)
 
     ordered = sorted(breakpoints)
-    for lo, hi in zip(ordered, ordered[1:], strict=True):
+    for lo, hi in zip(ordered, ordered[1:]):
         if lo >= hi - tolerance:
             continue
         probe = math.nextafter(hi, lo)
@@ -544,9 +557,7 @@ def has_pointwise_rotated_lattice_excess(
                 passes = False
                 break
         if passes:
-            return True
-
-    return False
+            yield probe
 
 
 @lru_cache(maxsize=None)
@@ -560,6 +571,24 @@ def max_sampled_coset_count(p: int, q: int, m: int, n: int) -> int:
             key = ((p * x + q * y) % d, (-q * x + p * y) % d)
             counts[key] += 1
     return max(counts.values(), default=0)
+
+
+def passes_pointwise_exact_sampled_lattice(
+    a: float,
+    b: float,
+    k: int,
+    vectors: Iterable[LatticeVector],
+    tolerance: float,
+) -> bool:
+    for vector in vectors:
+        root = math.sqrt(vector.d)
+        m = math.ceil(a * root - tolerance) - 1
+        n = math.floor(b * root - tolerance)
+        if m < 0 or n < 0:
+            continue
+        if max_sampled_coset_count(vector.p, vector.q, m, n) >= k:
+            return False
+    return True
 
 
 def violates_exact_sampled_lattice(
@@ -1103,7 +1132,14 @@ def rejection_reason(
         return "ordered-small-block-height-lower-bound"
     if c <= center_distance_height_lower_bound(a, k) + tolerance:
         return "center-distance-height-lower-bound"
-    if not has_possible_threshold_height(a, c, k, square_sums, tolerance):
+    if not has_possible_threshold_height(
+        a,
+        c,
+        k,
+        square_sums,
+        exact_lattice_vectors,
+        tolerance,
+    ):
         return "no-threshold-b-survives-pointwise-tests"
     if (a + 1.0) * (c + 1.0) <= k + tolerance:
         return "center-bound-below-left-limit"
