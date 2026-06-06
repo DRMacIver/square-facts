@@ -5319,6 +5319,46 @@ Hence
 Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} now applies.
 \end{proof}
 
+\begin{corollary}[Axis-parallel inactive minimizers do not exist]
+\label{cor:axis-parallel-inactive-minimizers-impossible}
+Let a \(k\)-packing be realized by interior-disjoint axis-parallel unit
+squares.  Suppose its horizontal center span is \(A>0\), its vertical center
+span is \(B<Y\), and its horizontal span is minimal among all \(k\)-packings
+with vertical center span at most \(Y\).  This is impossible.
+\end{corollary}
+
+\begin{proof}
+Translate the centers into \(R_{A,B}\), and write
+\[
+  q=\floor A,\qquad r=\floor B .
+\]
+Partition \([0,A]\) and \([0,B]\) as in the proof of
+Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps}.  Since the
+squares are axis-parallel, at most one center lies in each product cell, so
+\[
+  k\leq(q+1)(r+1).
+\]
+Choose a \(k\)-point subset \(S\) of the integer rectangle
+\[
+  \{0,\ldots,q\}\times\{0,\ldots,r\}.
+\]
+
+If \(q<A\), the corresponding axis-parallel grid packing has horizontal span
+at most \(q<A\) and vertical span at most \(r\leq B<Y\), contradicting the
+minimality of \(A\).
+
+It remains to consider the case \(q=A\).  Since \(A>0\), we have \(q\geq1\).
+Apply Proposition~\ref{prop:tilted-finite-grid-patterns} to \(S\).  For
+\(c<1\) sufficiently close to \(1\), it gives a packing with horizontal span
+at most \(qc<A\) and vertical span at most
+\[
+  \frac r c+q\sqrt{1-c^2}.
+\]
+This last quantity tends to \(r\leq B<Y\) as \(c\uparrow1\), so for \(c\)
+close enough to \(1\) it is still \(<Y\).  This again contradicts the
+minimality of \(A\).
+\end{proof}
+
 \begin{corollary}[Integer rectangular-grid capacity points]
 \label{cor:integer-rectangular-grid-capacity-points}
 For all integers \(q\geq1\) and \(r\geq0\),
@@ -5587,7 +5627,10 @@ then a jump must satisfy
 \]
 As a consequence,
 Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} excludes
-threshold packings whose squares are all axis-parallel, and
+threshold packings whose squares are all axis-parallel, while
+Corollary~\ref{cor:axis-parallel-inactive-minimizers-impossible} gives the
+stronger variational statement that an inactive width minimizer cannot be
+entirely axis-parallel.
 Corollary~\ref{cor:integer-rectangular-grid-capacity-points} settles every
 exact integer rectangular-grid capacity point.
 
