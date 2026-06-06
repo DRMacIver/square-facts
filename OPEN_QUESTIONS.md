@@ -156,8 +156,9 @@ lower-left shelf scan separately from the contact-graph search.  Its default
 sampled run applies the exact-strip, center-bound, rotated-lattice,
 exact sampled-coset, diagonal-chain, alternating-chain, odd two-column,
 tiled corner-center, half-tiled corner-center, rectangular sheared-grid, and
-bounded alternating-axis zigzag obstructions, together with the diagonal shelf
-position, exact small thresholds for `k <= 4` inside the recursive filters,
+bounded alternating-axis zigzag obstructions in both rectangle orientations,
+together with the diagonal shelf position, exact small thresholds for `k <= 4`
+inside the recursive filters,
 the ordered small-block lower bound from the exact thresholds for `k <= 4`,
 the middle-line chord strip lower bound, and the endpoint-line chord strip
 lower bound at the threshold point and along the symmetric shelf, the
@@ -192,11 +193,12 @@ rejections for each fixed `k`, the middle-line chord lower bound accounts for
 between 1375 and 2460 more, the ordered small-block lower bound accounts for
 between 2107 and 3995 more, and the half-tiled corner-center filter accounts
 for 2514 rejections after the earlier tiled and lattice filters, including
-418 at `k = 9`.  The bounded alternating-axis zigzag filter adds 9 more
-rejections, and the stacked-boundary filter accounts for 451 additional
-rejections after the earlier scalar filters.  At this resolution, sampled
-survivors remain for every `5 <= k <= 16`, ranging from 244 at `k = 12` to
-456 at `k = 16`.  The survivors should be read
+418 at `k = 9`.  The bounded alternating-axis zigzag filter, now applied in
+both orientations, adds 1157 more rejections, including 299 at `k = 5`, 290
+at `k = 7`, and 266 at `k = 9`.  The stacked-boundary filter accounts for
+116 additional rejections after the earlier scalar filters.  At this
+resolution, sampled survivors remain for every `5 <= k <= 16`, ranging from
+146 at `k = 5` to 456 at `k = 16`.  The survivors should be read
 as a to-do list for sharper lower
 envelopes or local squeezing, not as candidate discontinuities.
 The survivor-profile output groups survivors by exact-strip band, diagonal
@@ -204,8 +206,9 @@ side, and floor box.  In the same run, the remaining scalar gaps split into
 two visible regimes: for `5 <= k <= 9`, survivors still touch the thin
 transition band `tau < side < 1/sqrt(2)`, while for `12 <= k <= 16` all
 sampled survivors are broad-broad profiles with both sides greater than `1`.
-At `k = 5`, the largest displayed profile has 286 points with `a` broad, `c`
-in the thin transition, `c < a`, and floor box `(3,0)`.
+At `k = 5`, the two largest displayed profiles have 45 points each: one with
+`a` broad, `c` in the thin transition, `c < a`, and floor box `(3,0)`, and
+the symmetric one with floor box `(0,3)`.
 The nearest minimal-count tiled-profile output is even more structured: all
 `k = 5` survivors are closest to the `(1,1)` five-center corner-center
 ellipse; `k = 6..8` are split between `(1,2)` and `(2,1)` eight-center
@@ -229,26 +232,30 @@ tiled corner-center, and half-tiled corner-center inequalities.  The slack
 units are mixed, so this is only a prioritization diagnostic, but it is useful:
 in the no-atlas deterministic run, most survivors are nearest to the half-tiled
 corner-center envelope, including all `k = 12` and `k = 15` survivors and
-424/456 survivors at `k = 16`.  At `k = 5`, the no-atlas split is 279
-half-tiled-nearest and 93 diagonal-nearest; with atlas lower points, the
-remaining 156 samples are mainly 83 diagonal-nearest and 62 half-tiled-nearest.
+424/456 survivors at `k = 16`.  At `k = 5`, however, the symmetric zigzag
+filter makes the diagonal-chain side dominant: the no-atlas split is 82
+diagonal-nearest and 52 half-tiled-nearest; with atlas lower points, the
+remaining 130 samples are mainly 82 diagonal-nearest and 38 half-tiled-nearest.
 This separates the smallest unresolved case into two concrete subproblems:
-sharpen the five-center transition-strip diagonal obstruction, and sharpen the
-parity-grid corner-center envelope near its half-tiled boundary.
-For `k = 5`, the optional atlas-lower scan leaves only 156 sampled survivors.
-They split into broad/thin points near the five-center transition strip just
-below `1/sqrt(2)` and broad/broad points near the five-square corner-center
-ellipse.  The Lean `WideStrip` bridge confirms the exact five-center
-wide-strip threshold for `1/sqrt(2) <= w < 1`, so the broad/thin survivors are
-not a missing citation to the wide-strip theorem; they point to a new
-transition-strip argument for five centers.
+sharpen the now-dominant five-center transition-strip diagonal obstruction,
+and sharpen the smaller parity-grid corner-center envelope near its half-tiled
+boundary.
+For `k = 5`, the optional atlas-lower scan leaves only 130 sampled survivors.
+They split into 90 broad/thin points near the five-center transition strip
+just below `1/sqrt(2)` and 40 broad/broad points near the five-square
+corner-center ellipse.  The Lean `WideStrip` bridge confirms the exact
+five-center wide-strip threshold for `1/sqrt(2) <= w < 1`, so the broad/thin
+survivors are not a missing citation to the wide-strip theorem; they point to
+a new transition-strip argument for five centers.
 Adding `--atlas-lower-points atlas/bounds.csv` to the same run lowers the
-survivor range to 156 through 446, with survivors still present for every
-tested `k`.  The profile makes the remaining gaps more precise: the largest
-`k = 5` broad/thin profile drops from 286 to 69 with atlas lower points, but
-for larger `k` the dominant survivor profiles remain broad-broad floor boxes
-where isolated atlas lower points have less explanatory power than a missing
-continuous construction envelope or a sharper recursive obstruction.
+survivor range to 130 through 446, with survivors still present for every
+tested `k`.  The profile makes the remaining gaps more precise: after the
+symmetric zigzag filter the largest `k = 5` broad/thin profiles remain at 45
+samples in each orientation, while the broad-broad `(1,1)` profiles drop from
+28 to 20 samples in each orientation with atlas lower points.  For larger `k`
+the dominant survivor profiles remain broad-broad floor boxes where isolated
+atlas lower points have less explanatory power than a missing continuous
+construction envelope or a sharper recursive obstruction.
 LP obstruction alone is deliberately not treated as a candidate jump: horizontal
 rows and finite integer grids already fail the first-order test, but the
 tilted-grid construction in the book squeezes them by a higher-order motion.

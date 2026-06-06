@@ -18,7 +18,8 @@ obstructions proved in the book:
 * diagonal-chain, alternating-chain, odd two-column, tiled corner-center,
   half-tiled corner-center, and rectangular sheared-grid construction
   envelopes.
-* bounded alternating-axis zigzag construction envelopes.
+* bounded alternating-axis zigzag construction envelopes, in either rectangle
+  orientation.
 * exact global thresholds for ``k <= 4`` inside recursive filters;
 * catalogued finite layered-row construction points.
 * optional generated bounded layered-row construction points.
@@ -687,6 +688,21 @@ def violates_axis_zigzag(
     return False
 
 
+def violates_axis_zigzag_either_orientation(
+    a: float,
+    c: float,
+    k: int,
+    direction_max: int,
+    extra_gaps: int,
+    tolerance: float,
+) -> bool:
+    # A construction in the transposed rectangle also obstructs a shelf, by
+    # symmetry of N_max.
+    return violates_axis_zigzag(
+        a, c, k, direction_max, extra_gaps, tolerance
+    ) or violates_axis_zigzag(c, a, k, direction_max, extra_gaps, tolerance)
+
+
 def strip_three_threshold(width: float) -> float:
     if width <= XI:
         return math.sqrt(max(0.0, 4.0 - width * width))
@@ -1058,7 +1074,7 @@ def rejection_reason(
         return "rectangular-sheared-grid-envelope"
     if violates_explicit_construction_point(a, c, k, construction_points, tolerance):
         return "explicit-construction-point"
-    if violates_axis_zigzag(
+    if violates_axis_zigzag_either_orientation(
         a,
         c,
         k,

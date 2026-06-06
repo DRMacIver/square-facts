@@ -3579,7 +3579,7 @@ narrow transition just above \((\sqrt2-1)/2\).
 The diagnostic also applies a bounded subset of the alternating-axis zigzag
 chains from Proposition~\ref{prop:alternating-axis-zigzag}; by default it
 checks \(1\leq p,q\leq20\) and up to four more gaps than the requested
-threshold count requires.
+threshold count requires, in both orientations of the rectangle.
 Corollary~\ref{cor:recursive-lower-bound-operations-obstruct-shelves} gives a
 recursive version of the same idea: stacked boundary rows and separated sums
 turn lower-count thresholds into additional shelf obstructions.
@@ -3627,18 +3627,20 @@ bound accounts for between \(1375\) and \(2460\) more, the ordered
 small-block lower bound accounts for between \(2107\) and \(3995\) more, and
 the half-tiled corner-center filter accounts for \(2514\) rejections after
 the earlier tiled and lattice filters, including \(418\) at \(k=9\).  The
-bounded alternating-axis zigzag filter adds \(9\) more rejections, and the
-recursive stacked-boundary filter accounts for \(451\) additional rejections
-after the earlier scalar filters, including \(159\) at \(k=7\) and \(139\) at
-\(k=9\).
+bounded alternating-axis zigzag filter, applied in both orientations, adds
+\(1157\) more rejections, including \(299\) at \(k=5\), \(290\) at \(k=7\),
+and \(266\) at \(k=9\).  The recursive stacked-boundary filter accounts for
+\(116\) additional rejections after the earlier scalar filters.
 The same run still leaves sampled survivors for every \(5\leq k\leq16\),
-ranging from \(244\) survivors at \(k=12\) to \(456\) at \(k=16\).
+ranging from \(146\) survivors at \(k=5\) to \(456\) at \(k=16\).
 The survivor-profile summary groups these points by exact-strip band, diagonal
 side, and floor box.  In this run, the low counts \(5\leq k\leq9\) still have
 survivors touching the thin transition band
 \(\tau<a<1/\sqrt2\) or \(\tau<c<1/\sqrt2\); for instance, at \(k=5\) the
-largest displayed profile has \(286\) points with \(a\) broad, \(c\) in the
-thin transition, \(c<a\), and \((\floor a,\floor c)=(3,0)\).  By contrast,
+two largest displayed profiles have \(45\) points each: one with \(a\) broad,
+\(c\) in the thin transition, \(c<a\), and
+\((\floor a,\floor c)=(3,0)\), and the symmetric one with floor box
+\((0,3)\).  By contrast,
 for \(12\leq k\leq16\), all sampled survivors in this run are broad-broad
 profiles, with both sides \(>1\).
 The tiled-profile summary then asks, for each surviving point, which
@@ -3671,25 +3673,27 @@ The scales in this comparison are mixed, so the output is only a prioritizing
 diagnostic; nevertheless the pattern is stable.  In the same deterministic
 run, the nearest scalar envelope for most survivors is half-tiled
 corner-center, including all \(k=12\) and \(k=15\) survivors and \(424\) of
-the \(456\) survivors at \(k=16\).  At \(k=5\), before atlas lower points are
-added, \(279\) survivors are nearest to half-tiled corner-center and \(93\) to
-the diagonal-chain envelope; after atlas lower points are added, the remaining
-\(156\) samples split mainly into \(83\) diagonal-chain-nearest and \(62\)
-half-tiled-nearest points.  Thus the smallest unresolved case already divides
-into two precise subproblems: sharpen the transition-strip diagonal-chain
-obstruction for five centers, and sharpen the parity-grid corner-center
-envelope near its half-tiled boundary.
+the \(456\) survivors at \(k=16\).  At \(k=5\), however, the symmetric zigzag
+filter makes the diagonal-chain side dominant: before atlas lower points are
+added, \(82\) survivors are nearest to the diagonal-chain envelope and \(52\)
+to half-tiled corner-center; after atlas lower points are added, the
+remaining \(130\) samples split mainly into \(82\) diagonal-chain-nearest and
+\(38\) half-tiled-nearest points.  Thus the smallest unresolved case already
+divides into two precise subproblems: sharpen the now-dominant
+transition-strip diagonal-chain obstruction for five centers, and sharpen the
+smaller parity-grid corner-center envelope near its half-tiled boundary.
 Adding
 \[
 \texttt{--atlas-lower-points atlas/bounds.csv}
 \]
-to the same command reduces these survivor counts to the range \(156\) through
+to the same command reduces these survivor counts to the range \(130\) through
 \(446\), with the lower end at \(k=5\) and the upper end at \(k=16\); it still
 leaves sampled survivors for every tested \(k\).  The atlas-lower profile
-shows that some of the remaining \(k=5\) broad/thin samples are already
-contradicted by committed lower-bound points: the largest \(k=5\) broad/thin
-profile drops from \(286\) to \(69\) sampled points.  For larger \(k\),
-however, the
+shows that the remaining \(k=5\) samples split into \(90\) broad/thin
+transition points and \(40\) broad-broad points.  After the symmetric zigzag
+filter, the largest \(k=5\) broad/thin profiles remain at \(45\) samples in
+each orientation, while the broad-broad \((1,1)\) profiles drop from \(28\) to
+\(20\) samples in each orientation.  For larger \(k\), however, the
 dominant surviving profiles remain broad-broad floor boxes, so the next scalar
 gap is not just a missing isolated atlas point near the thin transition.
 In particular, every
