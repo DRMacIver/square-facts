@@ -203,7 +203,12 @@ locked components: if every left-to-right isolated locked component satisfies
 the support-linear graph squeeze, and all other contact components fail to
 span left-to-right, then the whole packing is left-squeezable.  Thus a
 jump-wall packing must contain a left-to-right component that either has a
-non-horizontal contact or is support-linear infeasible.
+non-horizontal contact or is support-linear infeasible.  In the pure locked
+case the infeasibility is finite: the component carries a support-linear
+Farkas certificate supported on locked-edge equations, support-endpoint
+constraints, and exposed-contraction inequalities.  The remaining local
+obstruction has therefore split into a mixed-contact geometry problem and a
+finite support-linear-stress problem.
 
 There is one useful promotion from isolated chains to whole packings: if an
 isolated signed locked path supplies a left-exposed and a right-exposed square,

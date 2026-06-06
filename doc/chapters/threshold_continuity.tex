@@ -3096,6 +3096,33 @@ opposite inequalities and apply Farkas' lemma to the resulting system
 This is precisely the stated finite stress certificate.
 \end{proof}
 
+\begin{corollary}[Jump walls have mixed contacts or support-linear stresses]
+\label{cor:jump-wall-mixed-or-support-linear-stress}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  Then at least one of the
+following holds.
+\begin{enumerate}
+\item Some contact component meeting both the left-exposed and right-exposed
+sets contains a non-horizontally locked contact.
+\item Some contact component meeting both exposed sets consists entirely of
+horizontally locked contacts, and its normalized support-linear system is
+infeasible.  In particular, that component carries a finite support-linear
+Farkas certificate supported on its locked-edge equations, support-endpoint
+constraints, and exposed-contraction inequalities.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:jump-wall-needs-support-linear-obstruction}, some
+left-to-right contact component is not a horizontally locked contact component
+satisfying the support-linear squeezing criterion.  If it contains a
+non-horizontally locked contact, the first alternative holds.  Otherwise all
+of its contacts are horizontally locked, and the only possible failure is
+infeasibility of the normalized support-linear system.  The certificate
+assertion is exactly
+Proposition~\ref{prop:support-linear-lock-stress-certificate}.
+\end{proof}
+
 \begin{proposition}[All-axis locked spans are formal support-linear obstructions]
 \label{prop:all-axis-locked-span-support-linear-obstruction}
 Use the notation and hypotheses of
@@ -5210,7 +5237,11 @@ support-linear graph squeeze from isolated spanning locked components to the
 whole packing; by
 Corollary~\ref{cor:jump-wall-needs-support-linear-obstruction}, a jump wall
 therefore needs a left-to-right component that has a non-horizontal contact or
-is support-linear infeasible.  Finally,
+is support-linear infeasible.  In the latter case,
+Corollary~\ref{cor:jump-wall-mixed-or-support-linear-stress} turns the
+obstruction into a finite support-linear stress certificate, so the residual
+local problem has two explicit branches: mixed-contact geometry, or a finite
+stress on a pure horizontally locked component.  Finally,
 Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes} promotes the
 coefficient squeeze from the isolated chain to the whole packing when the path
 supplies a left-exposed and a right-exposed square, has no closed contact with
