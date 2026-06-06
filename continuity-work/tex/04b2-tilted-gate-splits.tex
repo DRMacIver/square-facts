@@ -178,6 +178,73 @@ displayed strict inequality.  If \(p\in I_+\), then \(I_+=\{p\}\), so
 \(q_+=p\), and \(q=q_-\) has the second displayed strict inequality.
 \end{proof}
 
+\begin{corollary}[Singleton-small branches have pinned side-bias inequalities]
+\label{cor:singleton-small-branch-side-bias-inequalities}
+In the situation and notation of
+Corollary~\ref{cor:singleton-small-branch-pins-ratio-inversion}, put
+\[
+  X_q=|(m_q)_x|.
+\]
+If \(p\in I_-\), then
+\[
+  \sum_{q\ne p}|t_q|X_q
+  <
+  |t_p|X_p
+  \leq
+  \frac1{\sqrt2}X_p
+  \leq
+  \frac1{\sqrt2},
+\]
+and
+\[
+  \sum_{q\ne p}\ell_q X_q
+  >
+  \ell_p X_p .
+\]
+If \(p\in I_+\), then
+\[
+  \ell_p X_p
+  >
+  \sum_{q\ne p}\ell_q X_q,
+\]
+and
+\[
+  \sum_{q\ne p}|t_q|X_q
+  >
+  |t_p|X_p .
+\]
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:singleton-small-branch-two-side-transitions}, one of the
+two side classes is the singleton \(\{p\}\), and the other side class is its
+complement.  The side-split identities of
+Corollary~\ref{cor:one-sign-tangency-side-split-bias} say that the \(I_+\)
+side wins the \(\ell\)-weighted horizontal projection, while the \(I_-\)
+side wins the \(|t|\)-weighted horizontal projection:
+\[
+  \sum_{q\in I_+}\ell_q X_q
+  >
+  \sum_{q\in I_-}\ell_q X_q,
+  \qquad
+  \sum_{q\in I_-}|t_q|X_q
+  >
+  \sum_{q\in I_+}|t_q|X_q.
+\]
+
+If \(p\in I_-\), then \(I_-=\{p\}\) and \(I_+\) is the complement, giving
+\[
+  |t_p|X_p>\sum_{q\ne p}|t_q|X_q,
+  \qquad
+  \sum_{q\ne p}\ell_q X_q>\ell_p X_p.
+\]
+Since \(|t_p|\leq1/\sqrt2\) and \(X_p\leq1\), the displayed chain follows.
+
+If \(p\in I_+\), then \(I_+=\{p\}\) and \(I_-\) is the complement, giving
+the two displayed inequalities in the second case.
+\end{proof}
+
 \begin{corollary}[One-edge excursions are isolated side runs]
 \label{cor:one-edge-excursions-isolated-side-runs}
 In the third alternative of

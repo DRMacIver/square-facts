@@ -133,6 +133,10 @@ Tilted-cycle branch:
   edge is adjacent to the only two side transitions;
 - `cor:singleton-small-branch-pins-ratio-inversion` says that this singleton
   edge is also forced to be one of the ratio-inversion witnesses;
+- `cor:singleton-small-branch-side-bias-inequalities` converts the same
+  singleton branch into quantitative side-bias constraints: the singleton
+  edge either controls the complementary \(|t|\)-weighted projection, or its
+  \(\ell\)-weighted projection dominates the complementary run;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
@@ -214,7 +218,8 @@ Horizontal-span branch:
    side excursion, and the true singleton-small branch has exactly two side
    transitions around that isolated one-edge side run.  In that true
    singleton branch, the side-to-side ratio inversion is pinned to the
-   singleton edge on one side and a complementary-run edge on the other.
+   singleton edge on one side and a complementary-run edge on the other.  The
+   side-bias inequalities now give the quantitative form of the same split.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

@@ -163,7 +163,10 @@ is the true singleton-small branch rather than merely one local witness, then
 those two adjacent vertices are the only side transitions of the cycle.  The
 ratio inversion is then pinned to the singleton edge: it is either the
 small high-ratio witness on the \(|t|\)-winning side, or the low-ratio witness
-beaten by an edge in the complementary side run.
+beaten by an edge in the complementary side run.  In side-bias form, either
+that small edge controls the whole complementary \(|t|\)-weighted horizontal
+projection, or its \(\ell\)-weighted projection dominates the whole
+complementary side run.
 
 ### 5. Dual Height-Slack Certificate
 

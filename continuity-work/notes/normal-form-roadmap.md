@@ -315,6 +315,12 @@ What is known:
 - `cor:singleton-small-branch-pins-ratio-inversion` combines this side-word
   normal form with the side-to-side ratio inversion: the unique side-class
   edge is forced to be one of the two ratio-inversion witnesses;
+- `cor:singleton-small-branch-side-bias-inequalities` records the corresponding
+  quantitative side-bias split: if the singleton edge is on the \(|t|\)-winner
+  side, it bounds the whole complementary \(|t|\)-weighted horizontal
+  projection by at most \(1/\sqrt2\); if it is on the \(\ell\)-winner side,
+  its \(\ell\)-weighted horizontal projection dominates the whole
+  complementary run;
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -373,6 +379,7 @@ Primary labels:
 - `cor:one-edge-excursions-isolated-side-runs`
 - `cor:singleton-small-branch-two-side-transitions`
 - `cor:singleton-small-branch-pins-ratio-inversion`
+- `cor:singleton-small-branch-side-bias-inequalities`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -479,6 +486,11 @@ The ratio inversion is then pinned by
 on the \(|t|\)-winning side, it is the high-ratio witness despite
 \(|t_p|/\ell_p\leq1/\sqrt2\); if it lies on the \(\ell\)-winning side, some
 edge in the long complementary side run has a strictly larger ratio.
+The side-bias form in
+`cor:singleton-small-branch-side-bias-inequalities` is probably the most useful
+next target: either a single small edge controls the whole complementary
+\(|t|\)-weighted horizontal projection, or a single edge's \(\ell\)-weighted
+horizontal projection dominates the whole complementary side run.
 Both subbranches must use contact realization, placement, or component
 coupling rather than more scalar closure.
 
