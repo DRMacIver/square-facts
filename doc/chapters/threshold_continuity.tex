@@ -2526,6 +2526,49 @@ coordinates interchanged, using the symmetry
 \(\Nmax(x,y)=\Nmax(y,x)\) and the same lower-left exclusion.
 \end{proof}
 
+\begin{corollary}[First discontinuous thresholds obey closed recursion]
+\label{cor:first-discontinuous-threshold-closed-recursion}
+Suppose \(k\) is the least positive integer for which \(\mathcal T_k\) is
+discontinuous, and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
+Put
+\[
+  c=\lim_{x\uparrow a}\mathcal T_k(x),
+  \qquad
+  Q=\lceil a\rceil,
+  \qquad
+  P=\lceil c\rceil,
+  \qquad
+  \eta=\frac{\sqrt2-1}{2}.
+\]
+Then \(k\geq5\).  Moreover, every positive integer \(r\) with \(rQ<k\)
+satisfies
+\[
+  c\leq r+\eta+\mathcal T_{k-rQ}(a),
+\]
+and every positive integer \(r\) with \(rP<k\) satisfies
+\[
+  a\leq r+\eta+\mathcal T_{k-rP}(c).
+\]
+\end{corollary}
+
+\begin{proof}
+The inequality \(k\geq5\) follows from the continuity of
+\(\mathcal T_1,\mathcal T_2,\mathcal T_3,\mathcal T_4\).  If \(j<k\), then
+the minimality of \(k\) says that \(\mathcal T_j\) is continuous everywhere.
+Apply
+Corollary~\ref{cor:recursive-lower-bound-operations-obstruct-shelves}.  In the
+first recursive inequality, \(j=k-rQ\) is positive and smaller than \(k\), so
+\[
+  \liminf_{x\uparrow a}\mathcal T_j(x)=\mathcal T_j(a).
+\]
+In the coordinate-interchanged inequality, \(j=k-rP\) is again positive and
+smaller than \(k\), so
+\[
+  \liminf_{y\uparrow c}\mathcal T_j(y)=\mathcal T_j(c).
+\]
+This gives the two displayed closed recursive obstructions.
+\end{proof}
+
 \begin{corollary}[Construction envelopes for jump shelves]
 \label{cor:construction-envelopes-for-jump-shelves}
 Let \(k\geq2\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).
@@ -6150,6 +6193,10 @@ threshold count requires, in both orientations of the rectangle.
 Corollary~\ref{cor:recursive-lower-bound-operations-obstruct-shelves} gives a
 recursive version of the same idea: stacked boundary rows and separated sums
 turn lower-count thresholds into additional shelf obstructions.
+For a least-cardinality discontinuous threshold,
+Corollary~\ref{cor:first-discontinuous-threshold-closed-recursion} closes the
+stacked-boundary part of this recursion, replacing the one-sided liminf terms
+by actual lower-count threshold values.
 Moreover Corollary~\ref{cor:jump-shelf-diagonal-envelope} forces
 \[
   c\leq\sqrt{(k-1)^2-a^2},
