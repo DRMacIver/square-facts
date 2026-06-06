@@ -1747,6 +1747,67 @@ certificate caused by singular active constraints.  A non-enumerative proof of
 Conjecture~\ref{conj:no-inactive-width-minimizers} could therefore aim to
 rule out these two alternatives geometrically.
 
+\begin{definition}[Regular smooth active chart]
+\label{def:regular-smooth-active-packing-chart}
+A smooth active chart is \emph{regular} at the represented packing if there is
+a tangent vector \(\nu\) in the chart coordinates such that every active chart
+inequality increases to first order:
+\[
+  d(x_i-\ell)(\nu)>0
+  \quad\text{whenever }x_i=\ell,
+\]
+\[
+  d(\ell+w-x_i)(\nu)>0
+  \quad\text{whenever }x_i=\ell+w,
+\]
+and
+\[
+  dg_s(\nu)>0
+  \quad\text{whenever }g_s=0 .
+\]
+\end{definition}
+
+\begin{corollary}[Regular inactive minimizers have normalized KKT stresses]
+\label{cor:regular-inactive-minimizer-kkt-stress}
+In the situation of
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress}, suppose the
+chosen smooth active chart is regular at the packing.  Then the abnormal
+alternative cannot occur: one may choose the multipliers so that
+\[
+  \lambda_0=1,\qquad
+  \sum_{i\in L}\alpha_i=\sum_{j\in R}\beta_j=1.
+\]
+Thus a regular inactive minimizer carries a normalized span stress in that
+chart.
+\end{corollary}
+
+\begin{proof}
+Let \(\nu\) be the regularity direction.  If \(\lambda_0=0\), then evaluating
+the stationarity equation from
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress} on \(\nu\) gives
+\[
+  0=
+  -\sum_i\alpha_i\,d(x_i-\ell)(\nu)
+  -\sum_i\beta_i\,d(\ell+w-x_i)(\nu)
+  -\sum_{s\in S}\mu_s\,dg_s(\nu).
+\]
+By complementary slackness, only active inequalities can have nonzero
+multipliers.  For each active inequality the corresponding derivative on
+\(\nu\) is strictly positive, and all multipliers are nonnegative.  Since the
+multipliers are not all zero and \(\lambda_0=0\), the right-hand side is
+strictly negative, a contradiction.  Hence \(\lambda_0>0\).  Dividing all
+multipliers by \(\lambda_0\) and using the exposed-support equality from
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress} gives the stated
+normalization.
+\end{proof}
+
+Thus the abnormal branch of the Fritz John alternative can occur only when
+this chart-regularity condition fails.  A proof of continuity can try either
+to show that inactive minimizers always admit a regular smooth active chart and
+then rule out normalized span stresses, or to show directly that any failure
+of regularity supplies one of the finite-order squeezes already excluded
+above.
+
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
 Let a \(k\)-packing have horizontal center span \(A>0\) and vertical center
@@ -6420,11 +6481,13 @@ are the left and right supports and the touching constraints between squares.
 Proposition~\ref{prop:inactive-minimizer-fritz-john-stress} gives the first
 formal version of this idea: in every smooth active chart there is either a
 normalized span stress balancing the two exposed sides, or an abnormal
-certificate supported on singular active constraints.  The desired next theorem
-would say that neither alternative can occur unless the packing falls into one
-of the already excluded axis-parallel or locally squeezable regimes.  This is
-the cleanest possible endpoint for the current approach: contact data would
-appear only as the support of a stress, not as cases to be enumerated.
+certificate supported on singular active constraints.  Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}
+removes the abnormal alternative in any regular smooth active chart.  The
+desired next theorem would say that every failure of regularity already gives a
+squeeze, and that no normalized span stress can occur unless the packing falls
+into one of the already excluded axis-parallel or locally squeezable regimes.
+This is the cleanest possible endpoint for the current approach: contact data
+would appear only as the support of a stress, not as cases to be enumerated.
 
 \item
 \textbf{A geometric stress obstruction.}
