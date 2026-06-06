@@ -258,8 +258,17 @@ certified successfully:
 `--start-case 1 --case-limit 128` certified with 206,480 total nodes, maximum
 4,823 nodes in one case, and depth 19; `--start-case 1025 --case-limit 128`
 certified with 1,019,696 total nodes, maximum 69,571 nodes in one case, and
-depth 27.  This is not yet a proof or atlas source, but it suggests that a
-sharded count-five strip-certificate campaign could turn the broad/thin
+depth 27.  A larger resumed campaign with the helper below has now certified
+the contiguous case range `1..2560` for this same `(w,h) = (0.43,3.93)`
+target.  With `--max-nodes-per-case 500000 --max-depth 90`, the next shard
+`2561..2688` stopped after 69 cases at `UnknownMaxNodes`; its first hard case
+has vertex `01010`, branches `LA,LP,LA,LP`, and remaining lower bound about
+`3.912855`.  The isolated hard case certified with
+`--max-nodes-per-case 2000000 --max-depth 100` using 2,399,683 nodes and depth
+49, but rerunning the whole shard with a higher budget was still too long for
+an interactive run.  This is not yet a proof or atlas source, but it suggests
+that a sharded count-five strip-certificate campaign, with special handling
+for a small number of hard branch/vertex cases, could turn the broad/thin
 survivor band into rigorous upper-bound evidence.  The helper
 `scripts/run_strip_cert_shards.py` wraps this binary in resumable JSON shards;
 for example,

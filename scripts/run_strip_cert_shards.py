@@ -240,7 +240,8 @@ def main() -> None:
         status = data.get("status")
         print(
             f"{path.name}: {status} cases={data.get('cases')} "
-            f"nodes={data.get('total_nodes')} max_case_nodes={data.get('max_case_nodes')}"
+            f"nodes={data.get('total_nodes')} max_case_nodes={data.get('max_case_nodes')}",
+            flush=True,
         )
         if status != "Certified":
             unknown_shards.append(
@@ -262,7 +263,8 @@ def main() -> None:
         "summary: "
         f"certified_cases={summary['certified_cases']}/{summary['total_cases']} "
         f"shards={summary['shards']} max_case_nodes={summary['max_case_nodes']} "
-        f"max_depth={summary['max_depth_seen']} out={summary_path}"
+        f"max_depth={summary['max_depth_seen']} out={summary_path}",
+        flush=True,
     )
 
 
