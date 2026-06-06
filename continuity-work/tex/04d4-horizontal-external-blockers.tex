@@ -119,3 +119,96 @@ Applying
 Proposition~\ref{prop:zero-time-blocker-translation-alternative} to these
 linearized external blocker margins gives the stated dichotomy.
 \end{proof}
+
+\begin{proposition}[Opened external blockers promote a corridor squeeze]
+\label{prop:opened-external-blockers-promote-corridor-squeeze}
+Let a finite packing have centers in \(R_{a,b}\), with horizontal center span
+exactly \(a>0\).  Let \(L\) and \(R\) be the left- and right-exposed square
+indices.  Let \(S\) be a set of selected square indices containing a
+left-exposed square and a right-exposed square.  Suppose the selected
+subpacking has a \(C^1\) deformation for \(0\leq t<\eta\) which starts at the
+given packing, remains an interior-disjoint subpacking for all small \(t\),
+has vertical center span tending to its original value, and has the following
+horizontal behavior: for all sufficiently small positive \(t\), no selected
+center lies left of the old left exposed line, and every selected center which
+was right-exposed at \(t=0\) lies strictly left of the old right exposed line.
+
+Let the contact components induced by the unselected squares be denoted by
+\(\mathcal D\).  Suppose no component of \(\mathcal D\) meets both \(L\) and
+\(R\).  For each component \(D\in\mathcal D\), choose a horizontal velocity
+\(u_D\) such that
+\[
+  u_D\geq0 \text{ if }D\cap L\ne\emptyset,\qquad
+  u_D\leq0 \text{ if }D\cap R\ne\emptyset.
+\]
+Move every unselected square in \(D\) rigidly by \(tu_De_x\).
+
+Assume that for every pair consisting of one selected square and one
+unselected square whose closed squares meet at \(t=0\), there is a compatible
+smooth separating side-axis margin for the combined motion whose right
+derivative at \(0\) is strictly positive.  Then the original packing is
+left-squeezable.
+\end{proposition}
+
+\begin{proof}
+For pairs of selected squares, disjointness is preserved by the selected
+subpacking deformation.  For pairs of unselected squares in the same component
+\(D\), disjointness is preserved exactly by the rigid translation of \(D\).
+For pairs of unselected squares in different components, the closed squares
+are disjoint at \(t=0\); compactness and finiteness imply that they remain
+interior-disjoint for all sufficiently small \(t>0\).
+
+Now consider a pair with one selected and one unselected square.  If their
+closed squares are disjoint at \(t=0\), they remain interior-disjoint for all
+sufficiently small \(t\) by continuity.  If their closed squares meet at
+\(t=0\), the chosen smooth side-axis margin has value \(0\) and strictly
+positive right derivative, so it is positive for all sufficiently small
+positive \(t\).  Since there are finitely many such pairs, one small positive
+\(t\) makes the whole moving family an interior-disjoint packing.
+
+It remains to check the horizontal span.  The selected right-exposed centers
+have moved strictly inside the old right side, and no selected center has
+moved left of the old left side.  An unselected component meeting \(L\) moves
+right, and an unselected component meeting \(R\) moves left.  An unselected
+component meeting neither exposed side has positive horizontal margin from
+both old exposed lines, so for sufficiently small \(t\) it cannot become
+newly exposed, regardless of the sign of \(u_D\).  Thus the horizontal center
+span is strictly smaller than \(a\) for all sufficiently small positive
+\(t\).  The vertical center span changes continuously, and therefore can be
+kept below \(b+\varepsilon\) for any prescribed \(\varepsilon>0\).  This is
+exactly left-squeezability.
+\end{proof}
+
+\begin{corollary}[Clean external residuals need zero-time dual obstruction]
+\label{cor:clean-external-residuals-need-zero-time-dual-obstruction}
+Let a packing be a positive-width inactive width minimizer as in
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.  In the
+branch-free corridor residual of
+Corollary~\ref{cor:branch-free-corridor-residual-trichotomy}, suppose the
+endpoint-blocker alternative, the off-path-spanning alternative, and the
+same-component cross-path alternative are all excluded.  Fix a first-order
+corridor squeeze which satisfies the selected-subpacking hypotheses of
+Proposition~\ref{prop:opened-external-blockers-promote-corridor-squeeze}.
+Then the zero-time blocker test for the remaining external blocker contacts
+cannot be feasible.  Consequently the dual alternative in
+Corollary~\ref{cor:external-blockers-zero-time-dual-obstruction} must hold.
+\end{corollary}
+
+\begin{proof}
+With the endpoint and off-path-spanning alternatives excluded, every
+off-corridor contact component is left-only, right-only, or interior.  With the
+same-component cross-path alternative excluded, the only residual contacts
+between the selected branch-free corridor and off-corridor squares are
+external blocker contacts.
+
+If the zero-time blocker test were feasible, choose the component translation
+velocities supplied by it.  The current external blocker margins would then
+increase strictly to first order.  Applying
+Proposition~\ref{prop:opened-external-blockers-promote-corridor-squeeze}
+would make the inactive minimizer left-squeezable in its center bounding
+rectangle, contradicting
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.  Hence
+the zero-time blocker test is infeasible, and
+Corollary~\ref{cor:external-blockers-zero-time-dual-obstruction} gives the
+claimed nonnegative dual obstruction.
+\end{proof}

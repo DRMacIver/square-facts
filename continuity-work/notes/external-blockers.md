@@ -114,6 +114,13 @@ probably the right thing to analyze before any local contact classification.
 This linear alternative is now stated in TeX as
 `prop:zero-time-blocker-translation-alternative`, with the branch-free
 corridor application in `cor:external-blockers-zero-time-dual-obstruction`.
+The promotion step is also now TeX-level:
+`prop:opened-external-blockers-promote-corridor-squeeze` says that, once the
+current external contacts open to first order, a small corridor squeeze plus
+component translations gives a left squeeze; consequently
+`cor:clean-external-residuals-need-zero-time-dual-obstruction` says the clean
+external branch of an inactive minimizer must carry the zero-time dual
+certificate.
 
 Useful target:
 
@@ -197,7 +204,9 @@ by a first-blocker lemma.  The zero-time statement should be:
 > either the zero-time blocker test is feasible, or its Farkas dual is a
 > smaller stress-like obstruction supported on external contact components.
 
-Once the zero-time test is feasible, the positive-time statement should be:
+The feasible zero-time branch is now handled by
+`prop:opened-external-blockers-promote-corridor-squeeze`.  A remaining
+positive-time statement may still be useful in less clean branches:
 
 > The corridor squeeze plus allowed component translations has a first new
 > contact.  That first contact either reduces the number of off-corridor

@@ -608,6 +608,14 @@ leaves a single residual obstruction: an unstressed internal blocker.  If that
 blocker lies in the same all-horizontal stress component, then
 `cor:same-component-passive-blockers-ride-edge-disjoint-paths` places it on a
 second monotone flow path that shares no stressed edge with the corridor.
+The complementary clean external-blocker branch now has its own dual
+obstruction:
+`cor:clean-external-residuals-need-zero-time-dual-obstruction` says that, if
+endpoint blockers, off-path spanning components, and same-component cross-path
+blockers are all excluded, then the current external blocker contacts cannot
+be opened by one-sided component translations during a corridor squeeze; a
+zero-time Farkas certificate must appear instead.  The promotion step is
+`prop:opened-external-blockers-promote-corridor-squeeze`.
 Writing `c = 1/2 + 1/sqrt(2)`, the integer contact-count condition is empty
 in the explicit span intervals
 `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by

@@ -162,7 +162,10 @@ there is now a zero-time blocker test: existing external contacts must be
 opened by the corridor squeeze plus one-sided component translations, or a
 Farkas dual gives a smaller external-blocker stress certificate.
 The TeX labels are `prop:zero-time-blocker-translation-alternative` and
-`cor:external-blockers-zero-time-dual-obstruction`.
+`cor:external-blockers-zero-time-dual-obstruction`.  The feasible branch is
+removed by `prop:opened-external-blockers-promote-corridor-squeeze`, so a
+clean external residual in an inactive minimizer must satisfy
+`cor:clean-external-residuals-need-zero-time-dual-obstruction`.
 
 Target theorem shape:
 
