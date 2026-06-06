@@ -1480,6 +1480,27 @@ Corollary~\ref{cor:positive-flat-intervals-force-jumps}, this flat interval
 forces a left jump.  Hence \(\mathcal T_k\) is not continuous.
 \end{proof}
 
+\begin{corollary}[Equivalent forms of a discontinuity]
+\label{cor:equivalent-discontinuity-forms}
+For fixed \(k\), the following are equivalent.
+\begin{enumerate}
+\item \(\mathcal T_k\) is discontinuous.
+\item \(\mathcal T_k\) has a nondegenerate flat interval at a positive value.
+\item There is a positive-width inactive width minimizer for \(k\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:threshold-right-continuity}, any discontinuity is a
+left jump.  Proposition~\ref{prop:symmetric-shelf-at-jump} turns a left jump
+into a positive flat interval, and
+Corollary~\ref{cor:positive-flat-intervals-force-jumps} turns any positive
+flat interval back into a left jump.  Thus the first two assertions are
+equivalent.  Proposition~\ref{prop:inactive-minimizers-flat-threshold-intervals}
+identifies positive flat intervals with positive-width inactive width
+minimizers, giving the equivalence with the third assertion.
+\end{proof}
+
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
 Let a \(k\)-packing have horizontal center span \(A>0\) and vertical center
@@ -5503,7 +5524,11 @@ deformation problem for threshold-realizing packings.  This reduction is
 complete at the finite-order level:
 Proposition~\ref{prop:finite-order-squeezing-completeness} says that
 continuity at \(a\) is equivalent to the existence of a threshold-realizing
-packing with horizontal slack or a finite-order pathwise squeeze.  The first
+packing with horizontal slack or a finite-order pathwise squeeze.  The
+variational formulation is also exact:
+Corollary~\ref{cor:equivalent-discontinuity-forms} says that, for fixed \(k\),
+discontinuity, a positive flat interval of \(\mathcal T_k\), and a
+positive-width inactive width minimizer are equivalent obstructions.  The first
 thresholds do not show any jump:
 \(\mathcal T_1,\mathcal T_2,\mathcal T_3,\mathcal T_4\) are continuous, and
 the explicit formulas above have only finitely many smooth pieces.  More
