@@ -218,6 +218,25 @@ jump.  By Corollary~\ref{cor:threshold-jump-data-algebraic}, the width of any
 left jump is algebraic.  Hence no transcendental \(a\) can be a discontinuity.
 \end{proof}
 
+\begin{corollary}[Only countably many widths can be bad]
+\label{cor:countably-many-bad-widths}
+The set
+\[
+  \{a\geq0:\text{ for some }k,\ \mathcal T_k\text{ is discontinuous at }a\}
+\]
+is a countable subset of the real algebraic numbers.  In particular, for every
+transcendental \(a\), all functions \(\mathcal T_k\) are continuous at \(a\)
+simultaneously.
+\end{corollary}
+
+\begin{proof}
+For each fixed \(k\), Proposition~\ref{prop:threshold-semialgebraic-finiteness}
+shows that \(\mathcal T_k\) has only finitely many discontinuities, and
+Corollary~\ref{cor:threshold-jump-data-algebraic} shows that their widths are
+algebraic.  Taking the union over \(k\geq1\) gives a countable union of finite
+sets, all contained in the countable set of real algebraic numbers.
+\end{proof}
+
 \begin{remark}[Contact graphs versus active types]
 \label{rem:contact-graphs-active-types}
 Proposition~\ref{prop:threshold-algebraic-branches} is the rectangle analogue
@@ -4079,9 +4098,11 @@ Corollary~\ref{cor:threshold-jump-data-algebraic} shows that any remaining jump
 would be an algebraic event: the threshold graph lies on finitely many
 algebraic arcs, and the jump width, jump height, and left limit would all be
 real algebraic numbers.  In particular,
-Corollary~\ref{cor:transcendental-widths-continuity} settles every
-transcendental width.  The exact strip formulas also rule out jumps while the
-fixed side lies in \([0,(\sqrt2-1)/2]\) or in \([1/\sqrt2,1]\).  By
+Corollary~\ref{cor:countably-many-bad-widths} shows that the widths at which
+any threshold function can jump form a countable algebraic set, and every
+transcendental width is settled for all \(k\) simultaneously.  The exact strip
+formulas also rule out jumps while the fixed side lies in
+\([0,(\sqrt2-1)/2]\) or in \([1/\sqrt2,1]\).  By
 Corollary~\ref{cor:no-jump-with-exact-strip-threshold-height}, a jump shelf
 also cannot cross those exact-strip ranges: necessarily
 \(\mathcal T_k(a)\geq(\sqrt2-1)/2\), and either the left limit is at most
