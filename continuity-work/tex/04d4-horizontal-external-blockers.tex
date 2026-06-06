@@ -171,6 +171,52 @@ This gives \(c=n_x\) for the displayed orientation.  Reversing the endpoint
 order is harmless after this reorientation convention.
 \end{proof}
 
+\begin{lemma}[External blocker corridor-work formula]
+\label{lem:external-blocker-corridor-work-formula}
+In the notation of
+Lemma~\ref{lem:external-translation-coefficients-normal-components}, let the
+selected square have center velocity \(V_r\) and angular velocity \(\omega_r\)
+at time \(0\).  Let
+\[
+  \rho_q(n)=\frac12(\sigma_{q,u}u_q+\sigma_{q,v}v_q)
+\]
+denote the signed support vector of \(Q_q\) on the chosen support-sign
+branch, as in
+Lemma~\ref{lem:side-axis-margin-angular-derivative}.  Write
+\[
+  g'(0+)=A+c\,u_D .
+\]
+Then \(c=n_x\), and \(A\) is given as follows.
+\begin{enumerate}
+\item If \(n\) is fixed during the selected-square motion, for example because
+it is the chosen side axis of the off-corridor square, then
+\[
+  A=-V_r\cdot n+\omega_r\,\rho_r(n)\cdot Jn .
+\]
+\item If \(n\) is transported as a side axis of the selected corridor square,
+then
+\[
+  A=-V_r\cdot n+\omega_r\,(P_s-P_r-\rho_s(n))\cdot Jn .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The center-translation part of the derivative is
+\[
+  (u_De_x-V_r)\cdot n,
+\]
+so the \(u_D\)-coefficient is \(n_x\), as in
+Lemma~\ref{lem:external-translation-coefficients-normal-components}, and the
+selected center velocity contributes \(-V_r\cdot n\) to \(A\).  The remaining
+part of \(A\) is the angular derivative with respect to \(q_r\), multiplied
+by \(\omega_r\).  If \(n\) is fixed, the fixed-normal formula in
+Lemma~\ref{lem:side-axis-margin-angular-derivative} gives
+\(\rho_r(n)\cdot Jn\).  If \(n\) is transported as a side axis of \(Q_r\), the
+transported-normal formula gives
+\((P_s-P_r-\rho_s(n))\cdot Jn\).
+\end{proof}
+
 \begin{corollary}[External blockers have a zero-time dual obstruction]
 \label{cor:external-blockers-zero-time-dual-obstruction}
 In the branch-free corridor residual of
@@ -201,7 +247,9 @@ chosen chart, while \(c_b\) is the horizontal component of the selected margin
 covector acting on the rigid translation of the off-corridor component; with
 the orientation from the corridor square toward the off-corridor component,
 Lemma~\ref{lem:external-translation-coefficients-normal-components} says that
-\(c_b\) is exactly the horizontal component of the separating normal.  The
+\(c_b\) is exactly the horizontal component of the separating normal, while
+Lemma~\ref{lem:external-blocker-corridor-work-formula} gives the corresponding
+selected-square contribution to \(A_b\).  The
 off-path-spanning alternative is excluded, so no off-corridor contact
 component meets both exposed sides.  Hence each component has exactly one of
 the three allowed translation types: left-only, right-only, or interior.

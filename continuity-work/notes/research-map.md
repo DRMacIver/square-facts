@@ -105,7 +105,9 @@ opposite component-translation roles.  The endpoint is packaged as
 `cor:external-blocker-cores-normal-coordinates` identifies the translation
 coefficient with the horizontal component of the blocker normal, so the next
 external-blocker attack can talk about one, two, or three contact normals
-rather than abstract `c_b` signs.
+rather than abstract `c_b` signs.  The paired formula
+`lem:external-blocker-corridor-work-formula` similarly expands the
+nonpositive `A_b` condition into selected center and angular work.
 
 ### 4. Tilted Cycles
 

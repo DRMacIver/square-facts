@@ -143,6 +143,13 @@ The coefficient signs are now geometric rather than abstract:
 corridor square toward the off-corridor component, and
 `cor:external-blocker-cores-normal-coordinates` rewrites the trichotomy in the
 `(A_b, (n_b)_x)` plane.
+The remaining coefficient is also explicit:
+`lem:external-blocker-corridor-work-formula` expresses `A_b` as selected
+center work plus the selected square's angular margin derivative.  If the
+blocker normal is fixed by the off-corridor square, then
+`A_b = -V_r . n_b + omega_r rho_r(n_b) . J n_b`; if the blocker normal is
+transported with the selected corridor square, then
+`A_b = -V_r . n_b + omega_r (P_s - P_r - rho_s(n_b)) . J n_b`.
 
 The promotion step is also now TeX-level:
 `prop:opened-external-blockers-promote-corridor-squeeze` says that, once the
@@ -259,6 +266,9 @@ component's allowed inward translation; a two-contact core needs one such
 work-nonpositive normal and a compensating opposite normal; and a genuine
 three-contact core is a positive balanced circuit in the
 `(A_b, (n_b)_x)` plane.
+The next geometric attack should use the explicit `A_b` formula to compare
+the blocker normal with the projection-chain squeeze velocity and with the
+angular direction of the selected corridor square.
 
 A remaining positive-time statement may still be useful in less clean
 branches:

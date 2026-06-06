@@ -638,7 +638,10 @@ The translation coefficient in this endpoint is concrete:
 `c_b = (n_b)_x` after orienting each blocker normal from the corridor square
 toward the off-corridor component, and
 `cor:external-blocker-cores-normal-coordinates` records the same endpoint in
-the `(A_b, (n_b)_x)` plane.
+the `(A_b, (n_b)_x)` plane.  The companion
+`lem:external-blocker-corridor-work-formula` expands `A_b` into selected
+center velocity and selected angular terms, so the remaining external-blocker
+problem is now an explicit local normal/velocity calculation.
 Writing `c = 1/2 + 1/sqrt(2)`, the integer contact-count condition is empty
 in the explicit span intervals
 `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by

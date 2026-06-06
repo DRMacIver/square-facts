@@ -191,7 +191,10 @@ The coefficient `c_b` in these cores has also been geometricized:
 blocker margin oriented from the corridor square toward the off-corridor
 component, `c_b = (n_b)_x`.  Thus
 `cor:external-blocker-cores-normal-coordinates` lets this branch be read as a
-normal-direction statement in the `(A_b, (n_b)_x)` plane.
+normal-direction statement in the `(A_b, (n_b)_x)` plane.  The companion
+formula `lem:external-blocker-corridor-work-formula` expands `A_b` into
+selected center work and selected angular work, giving the next geometric
+quantity to control.
 
 Target theorem shape:
 
@@ -227,7 +230,8 @@ Useful local data to extract:
   core, and how their \((A_b,(n_b)_x)\) points sit relative to the allowed
   component cone;
 - in the two-contact branch, which contact supplies nonpositive corridor work
-  and which supplies the component-translation sign compensation;
+  and which supplies the component-translation sign compensation, using
+  `lem:external-blocker-corridor-work-formula` to interpret the work term;
 - in the three-contact branch, whether the positive balanced circuit can be
   interpreted as a local stress that forces an off-path spanning component or
   a simultaneous inward move.
