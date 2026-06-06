@@ -245,6 +245,39 @@ If \(p\in I_+\), then \(I_+=\{p\}\) and \(I_-\) is the complement, giving
 the two displayed inequalities in the second case.
 \end{proof}
 
+\begin{corollary}[Singleton-small branches have a small complementary run]
+\label{cor:singleton-small-branch-small-complementary-run}
+In the situation and notation of
+Corollary~\ref{cor:singleton-small-branch-side-bias-inequalities}, at least
+one of the following alternatives holds.
+\begin{enumerate}
+\item The complementary run has small \(|t|\)-weighted horizontal projection:
+\[
+  \sum_{q\ne p}|t_q|X_q<\frac1{\sqrt2}.
+\]
+\item The complementary run has bounded \(\ell\)-weighted horizontal
+projection:
+\[
+  \sum_{q\ne p}\ell_q X_q<\sqrt2.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If \(p\in I_-\), then the first alternative is exactly the first inequality
+chain in
+Corollary~\ref{cor:singleton-small-branch-side-bias-inequalities}.
+
+If \(p\in I_+\), then
+Corollary~\ref{cor:singleton-small-branch-side-bias-inequalities} gives
+\[
+  \sum_{q\ne p}\ell_qX_q<\ell_pX_p.
+\]
+By
+Corollary~\ref{cor:directed-tilted-cycles-tangential-closure},
+\(\ell_p\leq\sqrt2\), and \(X_p\leq1\).  Hence the second alternative holds.
+\end{proof}
+
 \begin{corollary}[One-edge excursions are isolated side runs]
 \label{cor:one-edge-excursions-isolated-side-runs}
 In the third alternative of

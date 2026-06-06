@@ -166,7 +166,10 @@ small high-ratio witness on the \(|t|\)-winning side, or the low-ratio witness
 beaten by an edge in the complementary side run.  In side-bias form, either
 that small edge controls the whole complementary \(|t|\)-weighted horizontal
 projection, or its \(\ell\)-weighted projection dominates the whole
-complementary side run.
+complementary side run.  Equivalently, one projection of the complementary
+side run is uniformly small: below \(1/\sqrt2\) in the \(|t|\)-weighted
+horizontal projection, or below \(\sqrt2\) in the \(\ell\)-weighted
+horizontal projection.
 
 ### 5. Dual Height-Slack Certificate
 

@@ -321,6 +321,10 @@ What is known:
   projection by at most \(1/\sqrt2\); if it is on the \(\ell\)-winner side,
   its \(\ell\)-weighted horizontal projection dominates the whole
   complementary run;
+- `cor:singleton-small-branch-small-complementary-run` strips this to a
+  compact target: the complementary side run has either
+  \(|t|\)-weighted horizontal projection below \(1/\sqrt2\), or
+  \(\ell\)-weighted horizontal projection below \(\sqrt2\);
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -380,6 +384,7 @@ Primary labels:
 - `cor:singleton-small-branch-two-side-transitions`
 - `cor:singleton-small-branch-pins-ratio-inversion`
 - `cor:singleton-small-branch-side-bias-inequalities`
+- `cor:singleton-small-branch-small-complementary-run`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -491,6 +496,11 @@ The side-bias form in
 next target: either a single small edge controls the whole complementary
 \(|t|\)-weighted horizontal projection, or a single edge's \(\ell\)-weighted
 horizontal projection dominates the whole complementary side run.
+The compact form is
+`cor:singleton-small-branch-small-complementary-run`: in the singleton branch,
+one of the two complementary-run projections is uniformly small
+\((<1/\sqrt2\) in the \(|t|\)-weight, or \(<\sqrt2\) in the
+\(\ell\)-weight).
 Both subbranches must use contact realization, placement, or component
 coupling rather than more scalar closure.
 
