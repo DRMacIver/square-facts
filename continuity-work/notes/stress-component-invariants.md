@@ -45,8 +45,12 @@ Tilted-cycle branch:
 - it is enough to study a connected stress component with unit exposed load;
 - any tilted cycle belongs to such a component, not to a disposable internal
   self-stress;
+- `cor:tilted-vertical-flux-cycle-decomposition` orients the tilted stressed
+  edges by the sign of `\mu_e (n_e)_y` and decomposes the resulting
+  nonnegative circulation into directed simple cycles;
 - the component still has to transport one unit of horizontal load across the
-  full center width while its tilted part carries vertical circulation.
+  full center width while its tilted part carries these directed vertical-flux
+  cycles.
 
 Horizontal-span branch:
 
@@ -80,8 +84,9 @@ Horizontal-span branch:
 
 ## Next Targets
 
-1. Prove a connected tilted component either has a horizontal cut-flux
-   left-to-right subpath or admits a width-decreasing angular perturbation.
+1. Prove that a directed vertical-flux cycle either violates angular
+   stationarity or admits a width-decreasing angular perturbation, unless it
+   feeds a horizontal span obstruction.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

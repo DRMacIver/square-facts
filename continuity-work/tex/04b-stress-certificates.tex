@@ -412,6 +412,40 @@ of \(H\) is a bridge of \(H\), so every edge of \(H\) lies on a cycle in
 selected side axis has nonzero vertical component.
 \end{proof}
 
+\begin{corollary}[Tilted vertical flux decomposes into directed cycles]
+\label{cor:tilted-vertical-flux-cycle-decomposition}
+In the situation of
+Corollary~\ref{cor:tilted-stress-vertical-circulation}, form a directed graph
+on the tilted stressed edges as follows.  If \(\phi_e>0\), keep the original
+orientation \(i(e)\to j(e)\); if \(\phi_e<0\), reverse it.  Give the resulting
+directed edge weight \(|\phi_e|\).  Then this is a nonnegative circulation.
+Consequently it is a positive weighted sum of directed simple cycles.  In
+particular, every tilted stressed edge lies on a directed cycle along which
+the signed vertical flux is consistently oriented.
+\end{corollary}
+
+\begin{proof}
+The circulation identity
+\[
+  \sum_{e:i(e)=r}\phi_e-\sum_{e:j(e)=r}\phi_e=0
+\]
+from Corollary~\ref{cor:tilted-stress-vertical-circulation} is unchanged if
+each negative-\(\phi_e\) edge is reversed and assigned weight
+\(|\phi_e|\).  Thus, at every vertex, the total outgoing weight equals the
+total incoming weight.
+
+We use the standard finite circulation decomposition.  If any positive-weight
+edge remains, follow outgoing positive-weight edges from one of its endpoints.
+Because the graph is finite and every vertex reached with positive incoming
+weight has positive outgoing weight, the walk eventually repeats a vertex and
+therefore contains a directed simple cycle.  Subtract the minimum edge weight
+on that cycle.  This preserves nonnegativity and the circulation equations,
+and it removes at least one positive-weight edge.  Repeating finitely many
+times gives the asserted weighted cycle decomposition.  Since an edge is
+removed only by a cycle containing it, every original positive-weight edge
+lies on one of the directed cycles.
+\end{proof}
+
 \begin{proposition}[Normalized span stresses are angularly stationary]
 \label{prop:normalized-span-stress-angular-stationarity}
 In the situation of

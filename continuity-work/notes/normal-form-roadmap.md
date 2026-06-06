@@ -214,6 +214,8 @@ Likely next theorem shape:
 What is known:
 
 - tilted stressed edges carry vertical circulation;
+- after orienting each tilted stressed edge by the sign of its vertical flux,
+  the tilted subgraph decomposes into positive weighted directed cycles;
 - every tilted stressed bridge is impossible, so tilted stressed edges live in
   cyclic cores;
 - every nontrivial stress-support component carries positive exposed load on
@@ -224,6 +226,7 @@ What is known:
 Primary labels:
 
 - `cor:tilted-stress-vertical-circulation`
+- `cor:tilted-vertical-flux-cycle-decomposition`
 - `cor:span-stress-bridges-horizontal`
 - `cor:span-stress-cycle-core-reduction`
 - `cor:span-stress-tilted-cycle-or-horizontal-span`
@@ -237,9 +240,9 @@ span obstruction.
 Promising route:
 
 Use angular stationarity plus vertical circulation.  The desired statement is
-not a contact-graph classification; it should be a cycle-level obstruction.
-The relevant outside language may be prestress stability or second-order
-rigidity for tensegrity frameworks.
+not a contact-graph classification; it should be a directed-cycle obstruction
+for the decomposed vertical-flux cycles.  The relevant outside language may be
+prestress stability or second-order rigidity for tensegrity frameworks.
 
 ## Horizontal Selected-Axis Spans
 
