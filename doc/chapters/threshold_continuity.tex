@@ -2332,6 +2332,60 @@ Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} applied to each
 leaf gives the exposed-support assertion.
 \end{proof}
 
+\begin{corollary}[Free vertices of acyclic stresses are axis-parallel or diagonal]
+\label{cor:free-vertices-acyclic-stresses-axis-or-diagonal}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(C\) be an
+acyclic connected component of the stress support graph, and let \(r\) be a
+vertex of \(C\) incident to at least one stressed edge.  Suppose \(r\) is free:
+no remaining active chart inequality with nonzero multiplier depends on an
+orientation coordinate of \(Q_r\).  Then either \(Q_r\) has a horizontal side
+axis, or \(Q_r\) has maximal horizontal support radius \(1/\sqrt2\).
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:acyclic-span-stress-leaves-exposed-horizontal}, every
+stressed edge incident to \(r\) has horizontal side axis.  If \(Q_r\) itself
+has a horizontal side axis, we are done.  Otherwise none of these horizontal
+axes is supplied by \(Q_r\), so each incident stressed axis is supplied by the
+other endpoint and is independent of the orientation coordinate \(q_r\).
+
+Since \(r\) is free, Proposition~\ref{prop:normalized-span-stress-angular-stationarity}
+gives
+\[
+  \sum_{e\sim r}\mu_e\frac{\partial g_e}{\partial q_r}=0 .
+\]
+For each incident stressed edge, differentiating the margin with respect to
+\(q_r\) differentiates only the support radius of \(Q_r\) in a horizontal
+direction:
+\[
+  \frac{\partial g_e}{\partial q_r}
+  =
+  -\frac{\partial}{\partial q_r}h_r(e_x),
+\]
+where we use \(h_r(-e_x)=h_r(e_x)\).  Hence
+\[
+  -\left(\sum_{e\sim r}\mu_e\right)
+  \frac{\partial}{\partial q_r}h_r(e_x)=0 .
+\]
+The sum of multipliers is positive because \(r\) is incident to at least one
+stressed edge.  Thus the horizontal support radius of \(Q_r\) is stationary in
+the chosen support-sign branch.
+
+As in the proof of
+Corollary~\ref{cor:neighbour-supplied-free-horizontal-leaves-diagonal}, write
+the selected horizontal support vector as
+\[
+  p=\frac12(\sigma u+\tau v),
+  \qquad \sigma,\tau\in\{-1,1\}.
+\]
+Stationarity gives \(p_y=0\), and therefore
+\[
+  |p_x|=|p|=\frac1{\sqrt2}.
+\]
+Thus \(Q_r\) has maximal horizontal support radius.
+\end{proof}
+
 \begin{corollary}[Free acyclic stressed spans have constrained leaves]
 \label{cor:free-acyclic-span-stress-leaf-dichotomy}
 In the situation of
@@ -2444,7 +2498,10 @@ weights: once the exposed support multipliers are fixed, each edge multiplier
 is the absolute support imbalance across its cut.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
-just force-balanced by a horizontal side axis.
+just force-balanced by a horizontal side axis.  More generally,
+Corollary~\ref{cor:free-vertices-acyclic-stresses-axis-or-diagonal} says that
+any free vertex of an acyclic stressed component is either horizontally
+axis-parallel or diagonal.
 Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} packages the result
 for acyclic stress components: every free leaf is either a support-alignment
 leaf or a diagonal leaf, according to which endpoint supplies the selected
@@ -7170,6 +7227,8 @@ component-level invariant for such trees: each edge transmits exactly the
 exposed left-minus-right load of one side of the cut, and the full vector
 identity forces every stressed edge of the tree to be horizontal, with
 multiplier equal to the absolute support imbalance across that edge cut.
+Angular stationarity then constrains all free vertices of such a tree, not just
+the leaves: each is either horizontally axis-parallel or diagonal.
 Finally,
 Corollary~\ref{cor:regular-inactive-forest-stress-constrained-tree} records the
 same condition directly for regular inactive-minimizer charts.  This is the
