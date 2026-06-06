@@ -46,9 +46,15 @@ The TeX packaging is now:
 
 - `def:active-chart-clearances`
 - `def:local-clearance-critical-chart`
+- `prop:clearance-directions-give-local-squeezes`
 - `prop:inactive-minimizers-clearance-critical`
 - `cor:clearance-critical-chart-multiplier-balance`
 - `rem:min-type-clearance-role`
+
+The first proposition is the primal half: a direction decreasing `w` and
+opening all active clearances already gives a genuine center-span squeeze.
+The remaining statements say that inactive minimizers have no such direction,
+so Gordan duality produces the balanced stress certificate.
 
 ## What Is Already Proved
 

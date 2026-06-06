@@ -238,8 +238,10 @@ finite-order width squeeze or falls into the tilted-cycle/horizontal-span
 normal forms.
 
 The local TeX package `04b0-min-type-clearance.tex` records this explicitly:
+`prop:clearance-directions-give-local-squeezes` says a clearance-improving
+primal direction gives a genuine center-span squeeze,
 `prop:inactive-minimizers-clearance-critical` says inactive minimizers are
-clearance-critical in every smooth active chart, and
+therefore clearance-critical in every smooth active chart, and
 `cor:clearance-critical-chart-multiplier-balance` recovers the multiplier
 balance from elementary Gordan duality.
 

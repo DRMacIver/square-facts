@@ -39,6 +39,37 @@ packing if there is no tangent vector \(\nu\) such that
 \]
 \end{definition}
 
+\begin{proposition}[Clearance directions give local center-span squeezes]
+\label{prop:clearance-directions-give-local-squeezes}
+Let a finite packing have horizontal center span \(A>0\) and vertical center
+span \(B\), and let it be represented in a smooth active chart.  Suppose there
+is a tangent vector \(\nu\) such that
+\[
+  dw(\nu)<0
+  \quad\text{and}\quad
+  d\phi(\nu)>0
+  \quad\text{for every active chart clearance }\phi .
+\]
+Then, for every \(\varepsilon>0\), there is a packing of the same labelled
+squares whose horizontal center span is strictly smaller than \(A\) and whose
+vertical center span is at most \(B+\varepsilon\).
+\end{proposition}
+
+\begin{proof}
+Follow the \(C^1\) curve \((\ell,w,z)+t\nu\) in the chart coordinates.  Every
+active chart inequality has positive first derivative on this curve, so it is
+positive for all sufficiently small \(t>0\).  Every inactive chart inequality
+is already positive at \(t=0\), and remains positive after shrinking \(t\).
+Thus the chart represents an interior-disjoint packing for all sufficiently
+small positive \(t\).
+
+Since \(dw(\nu)<0\), we have \(w(t)<A\) for all sufficiently small \(t>0\).
+The span inequalities in the chart make \(w(t)\) an upper bound for the
+horizontal center span.  The vertical center span is continuous in the chart
+coordinates and equals \(B\) at \(t=0\), so taking \(t>0\) still smaller makes
+it at most \(B+\varepsilon\).
+\end{proof}
+
 \begin{proposition}[Inactive minimizers are clearance-critical]
 \label{prop:inactive-minimizers-clearance-critical}
 Let a labelled \(k\)-packing have horizontal center span \(A>0\), vertical
@@ -49,20 +80,11 @@ center span \(<Y\).  Then the chart is locally clearance-critical.
 \end{proposition}
 
 \begin{proof}
-Suppose there were a tangent vector \(\nu\) with
-\[
-  dw(\nu)<0
-  \quad\text{and}\quad
-  d\phi(\nu)>0
-\]
-for every active chart clearance \(\phi\).  Along the \(C^1\) curve
-\((\ell,w,z)+t\nu\), every active chart inequality is positive for all
-sufficiently small \(t>0\).  Every inactive chart inequality was already
-positive at \(t=0\), so after shrinking \(t\) it remains positive as well.
-The span inequalities and all \(g_s\geq0\) are therefore satisfied, while
-\(w\) is smaller than \(A\).  Since the whole small chart still has vertical
-center span \(<Y\), this gives an admissible competitor with smaller
-horizontal span, contradicting the assumed minimality.
+If the chart were not locally clearance-critical, then
+Proposition~\ref{prop:clearance-directions-give-local-squeezes}, applied with
+\(\varepsilon=Y-B\), would give an admissible packing with vertical center
+span at most \(Y\) and horizontal center span strictly smaller than \(A\).
+This contradicts the assumed minimality of \(A\) under the height cap \(Y\).
 \end{proof}
 
 \begin{corollary}[Clearance-critical charts carry multiplier balances]

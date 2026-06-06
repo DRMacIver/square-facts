@@ -28,7 +28,8 @@ and annotated without making the main book chapter larger.
 - `tex/04b-stress-certificates.tex`: side-axis charts, Fritz John/KKT
   stresses, normalized span stresses, and exposed-load singular stresses.
 - `tex/04b0-min-type-clearance.tex`: local tautological-clearance viewpoint
-  relating failed squeezes to min-type criticality and multiplier balances.
+  relating clearance-improving directions, min-type criticality, and
+  multiplier balances.
 - `tex/04b1-tilted-cycle-refinements.tex`: focused refinements for the
   directed tilted-cycle branch of the span-stress obstruction.
 - `tex/04c-pure-singular-stresses.tex`: pure internal singular stresses,
