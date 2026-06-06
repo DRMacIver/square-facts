@@ -152,14 +152,15 @@ The scalar companion `scripts/threshold_jump_shelf_scan.py` now records the
 lower-left shelf scan separately from the contact-graph search.  Its default
 sampled run applies the exact-strip, center-bound, rotated-lattice,
 exact sampled-coset, diagonal-chain, alternating-chain, odd two-column,
-tiled corner-center, and rectangular sheared-grid obstructions, together with
-the diagonal shelf position, exact small thresholds for `k <= 4` inside the
-recursive filters, the ordered small-block lower bound from the exact
-thresholds for `k <= 4`, the middle-line chord strip lower bound, and the
-endpoint-line chord strip lower bound at the threshold point and along the
-symmetric shelf, the recursive stacked-boundary obstruction, and the
-catalogued finite layered-row construction points, to possible `(a,c)` shelf
-corners.  The opt-in
+tiled corner-center, rectangular sheared-grid, and bounded alternating-axis
+zigzag obstructions, together with the diagonal shelf position, exact small
+thresholds for `k <= 4` inside the recursive filters, the ordered small-block
+lower bound from the exact thresholds for `k <= 4`, the middle-line chord
+strip lower bound, and the endpoint-line chord strip lower bound at the
+threshold point and along the symmetric shelf, the recursive stacked-boundary
+obstruction, and the catalogued finite layered-row construction points, to
+possible `(a,c)` shelf corners.  The bounded zigzag filter checks
+`1 <= p,q <= 20` and up to four extra gaps by default.  The opt-in
 `--recursive-separated-samples` filter samples the
 separated-sum obstruction but did not introduce a `recursive-separated-sum`
 rejection in the bounded run
@@ -173,11 +174,12 @@ produced no additional rejections beyond the current filters.  With
 endpoint-line chord lower bound accounts for between 9676 and 11,425
 rejections for each fixed `k`, the middle-line chord lower bound accounts for
 between 1375 and 2460 more, the ordered small-block lower bound accounts for
-between 2107 and 3995 more, and the stacked-boundary filter accounts for 896
-additional rejections after the earlier scalar filters.  At this resolution
-the survivor range is unchanged: sampled survivors remain for every
-`5 <= k <= 16`, ranging from 264 at `k = 12` to 546 at `k = 5`.  The survivors
-should be read as a to-do list for sharper lower
+between 2107 and 3995 more, the bounded alternating-axis zigzag filter adds 9
+more rejections, and the stacked-boundary filter accounts for 896 additional
+rejections after the earlier scalar filters.  At this resolution the survivor
+range is unchanged: sampled survivors remain for every `5 <= k <= 16`,
+ranging from 264 at `k = 12` to 546 at `k = 5`.  The survivors should be read
+as a to-do list for sharper lower
 envelopes or local squeezing, not as candidate discontinuities.
 LP obstruction alone is deliberately not treated as a candidate jump: horizontal
 rows and finite integer grids already fail the first-order test, but the

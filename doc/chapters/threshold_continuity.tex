@@ -3511,6 +3511,10 @@ tiled corner-center construction families.
 Corollary~\ref{cor:sheared-grid-envelopes-for-jump-shelves} adds the
 rectangular sheared-grid family, which is especially restrictive near the
 narrow transition just above \((\sqrt2-1)/2\).
+The diagnostic also applies a bounded subset of the alternating-axis zigzag
+chains from Proposition~\ref{prop:alternating-axis-zigzag}; by default it
+checks \(1\leq p,q\leq20\) and up to four more gaps than the requested
+threshold count requires.
 Corollary~\ref{cor:recursive-lower-bound-operations-obstruct-shelves} gives a
 recursive version of the same idea: stacked boundary rows and separated sums
 turn lower-count thresholds into additional shelf obstructions.
@@ -3550,10 +3554,11 @@ deterministic run
 the endpoint-line chord lower bound accounts for between \(9676\) and
 \(11{,}425\) rejections for each fixed \(k\), the middle-line chord lower
 bound accounts for between \(1375\) and \(2460\) more, the ordered
-small-block lower bound accounts for between \(2107\) and \(3995\) more, and
-the recursive stacked-boundary filter accounts for \(896\) additional
-rejections after the earlier scalar filters, including \(262\) at \(k=7\) and
-\(218\) at \(k=9\).
+small-block lower bound accounts for between \(2107\) and \(3995\) more, the
+bounded alternating-axis zigzag filter adds \(9\) more rejections, and the
+recursive stacked-boundary filter accounts for \(896\) additional rejections
+after the earlier scalar filters, including \(262\) at \(k=7\) and \(218\) at
+\(k=9\).
 The same run still leaves sampled survivors for every \(5\leq k\leq16\),
 ranging from \(264\) survivors at \(k=12\) to \(546\) at \(k=5\).
 In particular, every

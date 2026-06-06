@@ -17,6 +17,7 @@ obstructions proved in the book:
 * integer-grid, rotated-lattice, and exact sampled-coset lower-left capacity;
 * diagonal-chain, alternating-chain, odd two-column, tiled corner-center, and
   rectangular sheared-grid construction envelopes.
+* bounded alternating-axis zigzag construction envelopes.
 * exact global thresholds for ``k <= 4`` inside recursive filters;
 * catalogued finite layered-row construction points.
 * optional generated bounded layered-row construction points.
@@ -502,6 +503,84 @@ def violates_explicit_construction_point(
     return False
 
 
+def axis_zigzag_points(
+    width: float, gaps: int, p: int, q: int
+) -> list[tuple[float, float]] | None:
+    root = math.hypot(p, q)
+    plus_gap = (root - p * width) / q
+    minus_gap = (root - q * width) / p
+    if plus_gap < 0.0 or minus_gap < 0.0:
+        return None
+
+    points = [(0.0, 0.0)]
+    x = 0.0
+    y = 0.0
+    for step in range(gaps):
+        if step % 2 == 0:
+            x += width
+            y += plus_gap
+        else:
+            x -= width
+            y += minus_gap
+        points.append((x, y))
+    return points
+
+
+def axis_zigzag_is_separated(
+    points: list[tuple[float, float]],
+    p: int,
+    q: int,
+    tolerance: float,
+) -> bool:
+    root = math.hypot(p, q)
+    for first in range(len(points)):
+        x0, y0 = points[first]
+        for second in range(first + 1, len(points)):
+            x1, y1 = points[second]
+            dx = x1 - x0
+            dy = y1 - y0
+            if (
+                abs(p * dx + q * dy) >= root - tolerance
+                or abs(-q * dx + p * dy) >= root - tolerance
+            ):
+                continue
+            return False
+    return True
+
+
+def violates_axis_zigzag(
+    a: float,
+    c: float,
+    k: int,
+    direction_max: int,
+    extra_gaps: int,
+    tolerance: float,
+) -> bool:
+    if direction_max <= 0 or extra_gaps < 0 or k <= 1:
+        return False
+
+    width = a - max(1.0e-9, 10.0 * tolerance)
+    if width <= 0.0:
+        return False
+
+    for gaps in range(k - 1, k + extra_gaps):
+        for p in range(1, direction_max + 1):
+            for q in range(1, direction_max + 1):
+                if math.gcd(p, q) != 1:
+                    continue
+                points = axis_zigzag_points(width, gaps, p, q)
+                if points is None:
+                    continue
+                if not axis_zigzag_is_separated(points, p, q, 1.0e-10):
+                    continue
+                y_values = [point[1] for point in points]
+                height = max(y_values) - min(y_values)
+                if height < c - tolerance:
+                    return True
+
+    return False
+
+
 def strip_three_threshold(width: float) -> float:
     if width <= XI:
         return math.sqrt(max(0.0, 4.0 - width * width))
@@ -799,6 +878,8 @@ def rejection_reason(
     square_sums: list[int],
     exact_lattice_vectors: list[LatticeVector],
     construction_points: list[ConstructionPoint],
+    axis_zigzag_direction_max: int,
+    axis_zigzag_extra_gaps: int,
     use_recursive_stacked: bool,
     recursive_separated_samples: int,
     tolerance: float,
@@ -847,6 +928,15 @@ def rejection_reason(
         return "rectangular-sheared-grid-envelope"
     if violates_explicit_construction_point(a, c, k, construction_points, tolerance):
         return "explicit-construction-point"
+    if violates_axis_zigzag(
+        a,
+        c,
+        k,
+        axis_zigzag_direction_max,
+        axis_zigzag_extra_gaps,
+        tolerance,
+    ):
+        return "alternating-axis-zigzag-envelope"
     if use_recursive_stacked and violates_recursive_stacked_boundary(
         a, c, k, construction_points, tolerance
     ):
@@ -1011,6 +1101,24 @@ def parse_args() -> argparse.Namespace:
             "with the first row fixed at offset 0; otherwise use centered rows."
         ),
     )
+    parser.add_argument(
+        "--axis-zigzag-direction-max",
+        type=int,
+        default=20,
+        help=(
+            "Maximum p and q for bounded alternating-axis zigzag construction "
+            "envelopes; 0 disables this filter."
+        ),
+    )
+    parser.add_argument(
+        "--axis-zigzag-extra-gaps",
+        type=int,
+        default=4,
+        help=(
+            "Also test alternating-axis zigzag chains with this many more gaps "
+            "than k-1."
+        ),
+    )
     parser.add_argument("--tolerance", type=float, default=1.0e-12)
     return parser.parse_args()
 
@@ -1053,6 +1161,8 @@ def main() -> None:
                 square_sums,
                 exact_lattice_vectors,
                 construction_points,
+                args.axis_zigzag_direction_max,
+                args.axis_zigzag_extra_gaps,
                 not args.no_recursive_stacked,
                 args.recursive_separated_samples,
                 args.tolerance,
