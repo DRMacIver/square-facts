@@ -635,6 +635,11 @@ Remaining proof gaps:
 - finish the coefficient-extreme backtracking zigzag classification or replace
   it by a general unjamming theorem.
 
+The focused working note `horizontal-span-targets.md` now separates these
+remaining horizontal cases into monotone path interactions, tree residuals,
+and four concrete next-lemma shapes: first blocker, horizontal chord, tilted
+attachment feed, and minimal off-path spanning.
+
 ## Contact-Level Local Obstructions
 
 The inactive minimizer is also constrained directly as a packing, independent
@@ -702,4 +707,4 @@ remaining horizontal-span cases.
   separation branch is closed by the dot-with-centers identity and that the
   support-sign-only residue is removed by support-sign regularization.
 - `horizontal-span-targets.md`: separate tree, cyclic-core, and attachment
-  cases, with a proposed squeeze target for each.
+  cases, with proposed non-atlas squeeze or reduction targets for each.
