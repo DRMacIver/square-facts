@@ -3281,6 +3281,11 @@ this from an isolated subchain statement to the inactive-minimizer setting:
 an isolated globally spanning acyclic stress path in a discontinuity witness
 must already be coefficient-extreme, because otherwise it would squeeze the
 whole packing.
+Corollary~\ref{cor:inactive-isolated-acyclic-stress-paths-backtrack} gives an
+even simpler geometric consequence in the same isolated setting: such a path
+cannot run monotonically from left to right.  It must backtrack in horizontal
+coordinate, so any surviving acyclic stress path has either attached
+interference or a genuinely zigzagging signed projection pattern.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -5765,6 +5770,57 @@ it can be kept below any prescribed enlargement of the original height.
 Thus the all-axis case is left-squeezable as well.
 \end{proof}
 
+\begin{corollary}[Isolated monotone projection chains promote]
+\label{cor:isolated-monotone-projection-chain-promotes}
+Let a finite packing have centers in \(R_{a,b}\), with horizontal center span
+exactly \(a>0\).  Suppose it contains a labelled chain
+\[
+  Q_0,\ldots,Q_m
+\]
+with horizontal support radii \(h_i\), such that
+\[
+  x_0<x_1<\cdots<x_m,
+  \qquad
+  x_{i+1}-x_i=h_i+h_{i+1}\quad(0\leq i<m).
+\]
+Let \(L\) and \(R\) be the left-exposed and right-exposed square indices of
+the whole packing, and assume \(Q_0\in L\) and \(Q_m\in R\).  Suppose also
+that every closed square on this chain is disjoint from every closed square
+not on the chain, and that no connected component of the contact graph induced
+by the nonchain squares meets both \(L\) and \(R\).  Then the whole packing is
+left-squeezable.
+\end{corollary}
+
+\begin{proof}
+Use the local deformation constructed in the proof of
+Proposition~\ref{prop:projection-touching-chain-squeezes}.  In the non-all-axis
+case this keeps the vertical coordinates fixed, keeps \(Q_0\) fixed, and moves
+the right endpoint \(Q_m\) left.  In the all-axis case, use a sufficiently
+small rigid rotation of the chain and then translate the deformed chain so
+that its leftmost center is back on the old left side.  In both cases the
+chain deformation is arbitrarily small, has vertical center span at most
+\(b+\varepsilon\) for any prescribed \(\varepsilon>0\), and moves the chain's
+rightmost center strictly inside the old right side.
+
+Now translate the nonchain contact components exactly as in the proof of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}: components
+meeting \(L\) move slightly right, components meeting \(R\) move slightly
+left, and components meeting neither exposed side are fixed.  The hypothesis
+that no nonchain component meets both exposed sides makes this assignment
+well-defined.
+
+The chain is closed-disjoint from every nonchain square at the original
+packing, and distinct nonchain components are closed-disjoint from each other.
+Because the chain deformation and component translations are arbitrarily
+small, all these disjointness relations remain interior-disjoint for a common
+small choice.  The chain's right side lies strictly inside the old right side,
+nonchain components on exposed sides move inward, and components meeting
+neither exposed side have positive horizontal margin from both old exposed
+sides.  Thus the whole packing has horizontal center span strictly less than
+\(a\), while its vertical center span is at most \(b+\varepsilon\).  Since
+\(\varepsilon>0\) was arbitrary, the packing is left-squeezable.
+\end{proof}
+
 The proposition is deliberately an isolated-chain statement.  Branches or
 cycles attached to such a chain can impose compatibility conditions on the
 same support-radius changes; those are the conditions measured below by the
@@ -6616,6 +6672,53 @@ Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.  Hence
 the coefficient condition fails, and
 Corollary~\ref{cor:surviving-signed-lock-paths-extreme} gives the displayed
 endpoint support-radius alternatives.
+\end{proof}
+
+\begin{corollary}[Isolated acyclic stress paths must backtrack]
+\label{cor:inactive-isolated-acyclic-stress-paths-backtrack}
+In the situation of
+Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme}, suppose
+the acyclic stress path is an isolated globally spanning chain in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}.  Write it as
+\[
+  i_0,i_1,\ldots,i_m,
+\]
+with \(i_0\) left-exposed and \(i_m\) right-exposed.  Then the center
+\(x\)-coordinates along the path are not strictly increasing:
+\[
+  x_{i_0}<x_{i_1}<\cdots<x_{i_m}
+\]
+is impossible.  Equivalently, such an isolated stress path must have an
+interior backtracking edge:
+\[
+  x_{i_{q+1}}<x_{i_q}
+\]
+for some \(0<q<m\).
+\end{corollary}
+
+\begin{proof}
+If the \(x\)-coordinates along the path were strictly increasing, then the
+signed projection-touching equations from
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching} would have
+all signs positive:
+\[
+  x_{i_{q+1}}-x_{i_q}=h_{i_q}^x+h_{i_{q+1}}^x .
+\]
+The hypotheses of
+Corollary~\ref{cor:isolated-monotone-projection-chain-promotes} would
+therefore hold, so the whole inactive minimizer would be left-squeezable.
+This contradicts
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+
+Finally, adjacent \(x\)-coordinates on the stress path cannot be equal,
+because
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities} gives
+\[
+  |x_{i_{q+1}}-x_{i_q}|=h_{i_q}^x+h_{i_{q+1}}^x\geq1 .
+\]
+Since \(i_0\) is left-exposed and \(i_m\) is right-exposed, \(x_{i_0}<x_{i_m}\).
+If the sequence is not strictly increasing and has no equal adjacent values,
+some adjacent step must be a decrease.
 \end{proof}
 
 \begin{corollary}[Horizontal-lock forest reduction]
@@ -8066,6 +8169,10 @@ For a discontinuity witness this is no longer merely an isolated-chain fact:
 Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme} rules out
 the coefficient-squeezable case whenever the acyclic stress path is isolated
 and globally spanning in the full packing.
+Corollary~\ref{cor:inactive-isolated-acyclic-stress-paths-backtrack} removes
+the monotone isolated case entirely, using the projection-touching chain
+squeeze.  Thus an acyclic horizontal stress obstruction must either interact
+with additional contacts off the path or contain a horizontal backtrack.
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
