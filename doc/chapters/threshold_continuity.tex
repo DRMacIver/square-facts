@@ -2503,6 +2503,30 @@ evaluates to \(0\).  This contradiction rules out the support-sign-only
 alternative.
 \end{proof}
 
+\begin{corollary}[Forest side-axis alternatives force horizontal spans]
+\label{cor:forest-side-axis-alternatives-force-horizontal-spans}
+Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
+minimizer be chosen as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Fix a compatible
+choice of side-axis separation alternative for each active pair at this
+packing, and suppose the graph of active chosen separation margins is a
+forest.  Then there is a compatible choice of support-sign branches for these
+side-axis alternatives such that the resulting smooth active chart carries
+either a normalized KKT span stress or a positive-load normalized singular
+stress whose stress-support component meets both exposed sides, has positive
+total support multiplier on each side, and every stressed edge in that
+component has horizontal selected side axis.
+\end{corollary}
+
+\begin{proof}
+Choose support signs using
+Lemma~\ref{lem:support-sign-branches-can-be-regular}, omitting locally
+identically zero sign dot products from the chart.  The resulting chart is
+support-sign regular and has the same active side-axis separation graph, hence
+that graph is a forest.  Apply
+Corollary~\ref{cor:sign-regular-forest-charts-force-horizontal-spans}.
+\end{proof}
+
 \begin{corollary}[Tree stress edges are horizontal cut fluxes]
 \label{cor:tree-stress-edges-carry-cut-flux}
 In the situation of
@@ -3090,6 +3114,11 @@ Corollary~\ref{cor:sign-regular-forest-charts-force-horizontal-spans} show how
 to remove this chart artifact: after a support-sign regular refinement, a
 forest side-axis chart can only contribute through a horizontal selected-axis
 spanning stress.
+Equivalently, by
+Corollary~\ref{cor:forest-side-axis-alternatives-force-horizontal-spans}, any
+acyclic choice of side-axis separation alternatives at a discontinuity witness
+can be refined so that the only surviving obstruction is horizontal span
+stress.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -7813,7 +7842,9 @@ remaining support-sign-only or cyclic internal singularity into either a
 genuine squeeze or an impossible local degeneracy.
 For acyclic side-axis choices, support signs can be chosen regularly by
 Lemma~\ref{lem:support-sign-branches-can-be-regular}, so the singular branch
-disappears and the only remaining obstruction is horizontal span stress.
+disappears and the only remaining obstruction is horizontal span stress; this
+is the content of
+Corollary~\ref{cor:forest-side-axis-alternatives-force-horizontal-spans}.
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
