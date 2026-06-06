@@ -1824,6 +1824,36 @@ the already found spanning horizontal-lock component, this is the third
 alternative.
 \end{proof}
 
+\begin{corollary}[Algebraic local obstruction normal form]
+\label{cor:algebraic-local-obstruction-normal-form}
+If \(\mathcal T_k\) is discontinuous, then there is a labelled \(k\)-packing
+with all center coordinates and orientation coordinates \(c_i,s_i\) real
+algebraic, and real algebraic numbers \(A>0\) and \(Y>0\), such that:
+\begin{enumerate}
+\item the packing has horizontal center span exactly \(A\) and vertical center
+span strictly less than \(Y\);
+\item \(A\) is minimal among all horizontal center spans of \(k\)-packings
+with vertical center span at most \(Y\);
+\item the packing is horizontally braced: its left-exposed and right-exposed
+vertical ranges overlap in both directions, and some contact component meets
+both exposed sides;
+\item the packing fails every finite-order pathwise squeeze, and in
+particular fails the pathwise first-order, linear rotating, and
+fixed-orientation infinitesimal squeeze tests;
+\item its contact graph satisfies the local obstruction trichotomy of
+Corollary~\ref{cor:inactive-width-minimizer-local-obstruction-trichotomy}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} gives an algebraic
+inactive width minimizer with data \(A,Y\).  Apply
+Proposition~\ref{prop:inactive-width-minimizers-horizontally-braced},
+Corollary~\ref{cor:inactive-width-minimizers-fail-finite-order-squeezing}, and
+Corollary~\ref{cor:inactive-width-minimizer-local-obstruction-trichotomy} to
+that same packing.
+\end{proof}
+
 \begin{corollary}[Inactive minimizers need lock spans or nonlocked cycles]
 \label{cor:inactive-width-minimizer-nonlocked-cycle}
 In the situation of
@@ -5767,7 +5797,12 @@ fixed \(k\), their endpoints and constant threshold value are real algebraic.
 Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} strengthens this
 from scalar data to packing data: if a discontinuity exists, then there is an
 inactive width-minimizer witness whose center coordinates and orientation
-coordinates are all real algebraic.
+coordinates are all real algebraic.  After applying the local reductions to
+that same witness,
+Corollary~\ref{cor:algebraic-local-obstruction-normal-form} gives a single
+normal form for any counterexample: an algebraic inactive minimizer that is
+horizontally braced, fails the finite-order squeeze tests, and satisfies the
+local obstruction trichotomy.
 In particular,
 Corollary~\ref{cor:countably-many-bad-widths} shows that the widths at which
 any threshold function can jump form a countable algebraic set, and every
