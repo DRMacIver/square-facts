@@ -2338,6 +2338,34 @@ Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} applies to \(C\),
 giving the stated leaf constraints.
 \end{proof}
 
+\begin{corollary}[Regular inactive forest stresses have constrained spanning trees]
+\label{cor:regular-inactive-forest-stress-constrained-tree}
+In the situation of
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress}, suppose the
+chosen smooth active chart is regular and every active separation constraint
+is a side-axis margin as in
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  Take a
+normalized KKT stress given by
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.  If its stress
+support graph is a forest, and every leaf of this forest is free in the sense
+of Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy}, then the
+packing contains a stressed tree meeting both exposed sides, with positive
+total support multiplier on each side, whose leaves are all constrained
+exposed horizontal leaves: each leaf is either a support-alignment leaf or a
+diagonal leaf, according to which endpoint supplies the selected horizontal
+axis.
+\end{corollary}
+
+\begin{proof}
+Regularity gives a normalized KKT span stress by
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.  With the stated
+side-axis margin hypothesis, this stress satisfies the force-balance setting of
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  The result is
+therefore exactly
+Corollary~\ref{cor:forest-span-stresses-constrained-spanning-trees} applied to
+that normalized stress.
+\end{proof}
+
 The cut balance is often the most useful form of a normalized span stress.  It
 shows that any set carrying net left exposure must transmit that horizontal
 load through active separating axes crossing the cut.  The positive-stress
@@ -2355,7 +2383,10 @@ leaf or a diagonal leaf, according to which endpoint supplies the selected
 horizontal axis.  In particular,
 Corollary~\ref{cor:forest-span-stresses-constrained-spanning-trees} says that
 a free forest stress must contain a left-to-right tree with only these
-constrained exposed leaves.
+constrained exposed leaves.  By
+Corollary~\ref{cor:regular-inactive-forest-stress-constrained-tree}, the same
+tree is a necessary feature of any regular inactive-minimizer chart whose
+normalized stress support is a free forest.
 
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
@@ -7064,10 +7095,12 @@ Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} says that a free
 acyclic stressed span can have only these two kinds of exposed horizontal
 leaves.  If the whole stress support is a forest,
 Corollary~\ref{cor:forest-span-stresses-constrained-spanning-trees} promotes
-this to a constrained left-to-right stressed tree.  This is the cleanest
-possible endpoint for the current approach: contact data would appear only as
-the support of a stress, plus a few local force and angular stationarity
-equations, not as cases to be enumerated.
+this to a constrained left-to-right stressed tree, and
+Corollary~\ref{cor:regular-inactive-forest-stress-constrained-tree} records the
+same condition directly for regular inactive-minimizer charts.  This is the
+cleanest possible endpoint for the current approach: contact data would appear
+only as the support of a stress, plus a few local force and angular
+stationarity equations, not as cases to be enumerated.
 
 \item
 \textbf{A geometric stress obstruction.}
