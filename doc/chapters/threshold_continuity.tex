@@ -3000,6 +3000,56 @@ opposite inequalities and apply Farkas' lemma to the resulting system
 This is precisely the stated finite stress certificate.
 \end{proof}
 
+\begin{proposition}[All-axis locked spans are formal support-linear obstructions]
+\label{prop:all-axis-locked-span-support-linear-obstruction}
+Use the notation and hypotheses of
+Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}.  Suppose
+that \(H\) contains a path
+\[
+  i_0,i_1,\ldots,i_m
+\]
+with \(i_0\in L\), \(i_m\in R\), and such that every square
+\(Q_{i_q}\) on the path has a horizontal side axis.  Then the normalized
+support-linear system from
+Proposition~\ref{prop:support-linear-lock-stress-certificate} is infeasible.
+\end{proposition}
+
+\begin{proof}
+For every vertex on the displayed path, the axis-fixed constraint gives
+\[
+  \eta_{i_q}=0 .
+\]
+For each path edge \(i_qi_{q+1}\), the support-linear edge equation has the
+form
+\[
+  \xi_j-\xi_i=\eta_i+\eta_j
+\]
+after orienting the edge from smaller \(x\)-coordinate to larger
+\(x\)-coordinate.  Since both endpoint \(\eta\)'s are zero, this equation
+forces \(\xi_{i_q}=\xi_{i_{q+1}}\), regardless of which direction the edge was
+oriented.  Hence
+\[
+  \xi_{i_m}=\xi_{i_0}.
+\]
+But the normalized contraction inequalities include
+\[
+  \xi_{i_m}-\xi_{i_0}\leq -1,
+\]
+because \(i_0\in L\) and \(i_m\in R\).  This contradiction proves
+infeasibility.
+\end{proof}
+
+Thus an all-axis locked row, or an all-axis locked branch containing a
+left-to-right path, fails the support-linear test for a purely formal reason:
+the test is first-order in horizontal support radii, while every square on the
+path has support radius fixed at the endpoint \(1/2\).  This is why such
+examples produce small support-linear stress certificates.  It is not by
+itself evidence for a threshold jump; isolated all-axis chains are removed by
+the higher-order rotation in
+Proposition~\ref{prop:projection-touching-chain-squeezes}, and all-axis
+threshold packings are ruled out by
+Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps}.
+
 The next proposition is the path case written out explicitly: the graph
 compatibility equations can then be solved by summing support-radius changes
 along the path.
