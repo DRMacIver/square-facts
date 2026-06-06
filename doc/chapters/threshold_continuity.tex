@@ -3293,6 +3293,9 @@ steps force a diagonal middle vertex.
 Corollary~\ref{cor:isolated-acyclic-stress-path-walk-stays-inside} adds the
 exposed-side constraint: the signed edge lengths form a one-dimensional walk
 from the left side to the right side which never leaves the exposed interval.
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-paid} records the
+corresponding budget rule: every backtracking run must be paid for by net
+forward progress both before and after it.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -6836,6 +6839,58 @@ so \(S_r\leq x_{i_m}-x_{i_0}=S_m\).  The same equality says that \(S_m\) is
 the full horizontal center span.
 \end{proof}
 
+\begin{corollary}[Backtracking runs are paid for on both sides]
+\label{cor:isolated-acyclic-stress-backtracking-runs-paid}
+In the situation and notation of
+Corollary~\ref{cor:isolated-acyclic-stress-path-walk-stays-inside}, let
+\[
+  p,p+1,\ldots,r
+\]
+be a maximal run of negative signs:
+\[
+  \epsilon_p=\epsilon_{p+1}=\cdots=\epsilon_r=-1 .
+\]
+Put
+\[
+  N=\sum_{q=p}^r\ell_q .
+\]
+Then
+\[
+  N\leq S_p
+  \qquad\text{and}\qquad
+  N\leq S_m-S_{r+1}.
+\]
+Equivalently, the total horizontal length of the backtracking run is at most
+the net signed progress made before the run and also at most the net signed
+progress remaining after the run.  In particular, an isolated acyclic stress
+path has at least three edges, and if it has exactly one backtracking run then
+that run is no longer than the total forward projection length on either side
+of it.
+\end{corollary}
+
+\begin{proof}
+Since the signs from \(p\) through \(r\) are all negative,
+\[
+  S_{r+1}=S_p-N .
+\]
+Corollary~\ref{cor:isolated-acyclic-stress-path-walk-stays-inside} gives
+\[
+  0\leq S_{r+1},
+\]
+so \(N\leq S_p\).  The same corollary also gives \(S_p\leq S_m\).  Subtracting
+the displayed equality from \(S_p\leq S_m\) gives
+\[
+  N=S_p-S_{r+1}\leq S_m-S_{r+1}.
+\]
+
+The first and last signs are positive by
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-extreme}, while
+some sign is negative.  Hence there are at least three edges.  If there is
+exactly one backtracking run, then all signs before it and all signs after it
+are positive, so \(S_p\) and \(S_m-S_{r+1}\) are exactly the total forward
+projection lengths on the two sides of the run.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -8298,6 +8353,9 @@ corresponding signed edge-length walk must stay between the two exposed sides
 throughout.  This makes the remaining isolated acyclic obstruction a bounded
 one-dimensional zigzag with endpoint support constraints, rather than an
 arbitrary path.
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-paid} adds that
+each negative run has to be no longer than the net progress already made and
+the net progress still remaining.
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
