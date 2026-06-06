@@ -150,7 +150,9 @@ torque-opposition condition.  The fixed-normal arms are bounded by
 `lem:tangential-support-offset-bound`; transported-normal arms are the
 tensegrity-like lever arms that still carry free tangential geometry.  The
 label `cor:transported-torque-arms-tangential-offsets` records that split as
-"center offset minus bounded support correction."
+"center offset minus bounded support correction."  The cycle identity
+`cor:directed-tilted-cycles-tangential-closure` is the corresponding global
+closure law for those center offsets.
 
 ### Contacts are one-sided
 

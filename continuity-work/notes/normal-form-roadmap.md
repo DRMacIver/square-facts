@@ -219,6 +219,10 @@ What is known:
 - each directed tilted cycle has upward selected side axes on all cycle edges,
   and every edge has positive projected length between `1` and `sqrt(2)` in
   its own upward selected axis;
+- decomposing each directed edge in its own upward basis gives tangential
+  coefficients `t_q`; `cor:directed-tilted-cycles-tangential-closure` says
+  these coefficients are not all zero and must close the upward normal
+  displacement of the cycle;
 - no directed tilted cycle has one constant upward selected axis throughout;
   hence every such cycle has at least two normal-turning vertices where
   adjacent cycle edges use distinct upward selected axes;
@@ -248,6 +252,7 @@ Primary labels:
 - `cor:tilted-stress-vertical-circulation`
 - `cor:tilted-vertical-flux-cycle-decomposition`
 - `cor:directed-tilted-cycles-upward-normals`
+- `cor:directed-tilted-cycles-tangential-closure`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -286,10 +291,12 @@ prestress stability or second-order rigidity for tensegrity frameworks.
 The local split is now clearer: fixed-normal torque arms are uniformly bounded
 support offsets, while transported-normal torque arms contain the tangential
 center offset of the contact, up to a bounded support correction.  The
-transported terms are the hard case; a promising next lemma would show that
-global cancellation of those tangential offsets around a directed tilted cycle
-forces either a repeated/degenerate axis pattern or an off-cycle compensating
-contact.
+transported terms are the hard case, but
+`cor:directed-tilted-cycles-tangential-closure` shows that the same tangential
+coefficients are globally constrained by cycle closure.  A promising next
+lemma would show that global cancellation of those tangential offsets around a
+directed tilted cycle forces either a repeated/degenerate axis pattern or an
+off-cycle compensating contact.
 
 ## Horizontal Selected-Axis Spans
 

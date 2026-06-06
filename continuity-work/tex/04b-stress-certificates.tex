@@ -502,6 +502,70 @@ support radii.  The final displayed identity is just the telescoping sum of
 center displacements around the directed cycle.
 \end{proof}
 
+\begin{corollary}[Directed tilted cycles need tangential closure]
+\label{cor:directed-tilted-cycles-tangential-closure}
+In the situation of
+Corollary~\ref{cor:directed-tilted-cycles-upward-normals}, write
+\[
+  \Delta_q=P_{r_{q+1}}-P_{r_q},
+  \qquad
+  \ell_q=\Delta_q\cdot m_q,
+  \qquad
+  t_q=\Delta_q\cdot Jm_q ,
+\]
+where \(J(x,y)=(-y,x)\).  Then
+\[
+  1\leq \ell_q\leq\sqrt2
+\]
+for every \(q\), and
+\[
+  \sum_{q=0}^{m-1}\left(\ell_q m_q+t_qJm_q\right)=0 .
+\]
+Equivalently,
+\[
+  \sum_{q=0}^{m-1}t_q(m_q)_x
+  =
+  -\sum_{q=0}^{m-1}\ell_q(m_q)_y
+  <0
+\]
+and
+\[
+  \sum_{q=0}^{m-1}t_q(m_q)_y
+  =
+  \sum_{q=0}^{m-1}\ell_q(m_q)_x .
+\]
+In particular, the tangential coefficients \(t_q\) are not all zero.
+\end{corollary}
+
+\begin{proof}
+For each \(q\), the ordered pair \(m_q,Jm_q\) is an orthonormal basis of the
+plane, so
+\[
+  \Delta_q=(\Delta_q\cdot m_q)m_q+(\Delta_q\cdot Jm_q)Jm_q
+  =\ell_qm_q+t_qJm_q .
+\]
+The bounds on \(\ell_q\) are exactly
+Corollary~\ref{cor:directed-tilted-cycles-upward-normals}.  Summing the basis
+decompositions and using \(\sum_q\Delta_q=0\) gives the vector identity.
+
+Since \(Jm_q=(-(m_q)_y,(m_q)_x)\), the \(y\)-component of the vector identity
+is
+\[
+  \sum_q\ell_q(m_q)_y+\sum_qt_q(m_q)_x=0,
+\]
+and the \(x\)-component is
+\[
+  \sum_q\ell_q(m_q)_x-\sum_qt_q(m_q)_y=0.
+\]
+These are the two displayed scalar identities.  Finally,
+\(\ell_q\geq1\) and \((m_q)_y>0\) for every \(q\), so
+\[
+  -\sum_q\ell_q(m_q)_y<0.
+\]
+If every \(t_q\) were zero, the first scalar identity would contradict this
+strict negativity.
+\end{proof}
+
 \begin{corollary}[Directed tilted cycles have normal-turning vertices]
 \label{cor:directed-tilted-cycles-normal-turning}
 In the situation of

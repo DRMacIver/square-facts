@@ -90,6 +90,10 @@ Such a cycle cannot use one constant upward selected axis throughout, so it
 has at least two normal-turning vertices where adjacent cycle edges use
 distinct upward selected axes.  A promising target is therefore an
 angular-stationarity contradiction at these normal-turning vertices.  The
+same directed-cycle decomposition also gives tangential coefficients whose
+closure is forced by the positive upward projections, so transported torque
+arms are tied to a global cycle identity rather than being independent local
+parameters.  The
 current local alternative is explicit: either the two incident cycle margins
 balance angularly by themselves, or off-cycle stressed margins/support-sign
 terms compensate.  The angular derivatives are now identified with tangential

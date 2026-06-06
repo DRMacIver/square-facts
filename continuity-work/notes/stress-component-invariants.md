@@ -51,6 +51,9 @@ Tilted-cycle branch:
 - `cor:directed-tilted-cycles-upward-normals` rewrites each such directed
   cycle with upward selected side axes and projected edge lengths in
   `[1, sqrt(2)]`;
+- `cor:directed-tilted-cycles-tangential-closure` decomposes each edge into
+  upward-normal and tangential coefficients and shows the tangential
+  coefficients must close a strictly positive upward contribution;
 - `cor:directed-tilted-cycles-normal-turning` says the upward selected axis
   cannot be constant around the cycle, so every directed tilted cycle has at
   least two normal-turning vertices;
@@ -116,8 +119,9 @@ Horizontal-span branch:
    vertex.  The fixed-normal arms are now bounded support offsets, so the main
    remaining difficulty is transported-normal torque arms with free tangential
    center offsets.  After subtracting the bounded support corrections, these
-   offsets should either force an off-cycle/support-sign angular compensation
-   term or feed a horizontal span obstruction.
+   offsets are constrained by the tangential-closure identity; they should
+   either force an off-cycle/support-sign angular compensation term or feed a
+   horizontal span obstruction.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.
