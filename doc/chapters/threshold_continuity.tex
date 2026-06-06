@@ -4525,6 +4525,10 @@ Corollary~\ref{cor:horizontal-tree-single-source-sink-one-edge} sharpens the
 single-source single-sink case further: after the load-free degree-two
 contractions, even that simple path is one skeleton edge, so the original
 stress component is a single constant-flux horizontal selected-axis path.
+Corollary~\ref{cor:inactive-single-source-tree-stresses-zigzag-extreme} then
+connects this back to inactive minimizers: if such a single-source path is
+isolated, it must already be one of the coefficient-extreme backtracking
+zigzags from the path analysis.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.  More generally,
@@ -7954,6 +7958,67 @@ If the sequence is not strictly increasing and has no equal adjacent values,
 some adjacent step must be a decrease.
 \end{proof}
 
+\begin{corollary}[Single-source isolated tree stresses are zigzag-extreme]
+\label{cor:inactive-single-source-tree-stresses-zigzag-extreme}
+Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
+minimizer be chosen as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Fix a compatible
+choice of side-axis separation alternative for each active pair at this
+packing, and suppose the graph of active chosen separation margins is a
+forest.  After a compatible support-sign refinement, take a horizontal
+selected-axis spanning stress component \(C\) supplied by
+Corollary~\ref{cor:forest-side-axis-alternatives-force-horizontal-spans}.
+Form its load-and-branch skeleton \(C^\ast\), as in
+Corollary~\ref{cor:horizontal-tree-stresses-load-branch-skeleton}, and put
+\[
+  \Lambda_v=\sum_{r\in R_v}(\alpha_r-\beta_r)
+\]
+at each skeleton vertex.  Suppose \(C^\ast\) has exactly one vertex \(s\) with
+\(\Lambda_s>0\) and exactly one vertex \(t\) with \(\Lambda_t<0\).
+
+Then \(C\) is a single constant-flux horizontal selected-axis path from a
+left-exposed square to a right-exposed square.  If this expanded path is an
+isolated globally spanning chain in the sense of
+Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes}, then its signed
+projection-touching coefficients satisfy
+\[
+  c_q>0\Longrightarrow h_q^x=\frac12,
+  \qquad
+  c_q<0\Longrightarrow h_q^x=\frac1{\sqrt2},
+\]
+and the path has an interior horizontal backtracking edge.  Thus an isolated
+single-source horizontal tree obstruction is not a new tree phenomenon: it is
+one of the already constrained zigzag path obstructions.
+\end{corollary}
+
+\begin{proof}
+Since the active chosen separation graph is a forest, the stress component
+\(C\) is a tree.  The hypotheses on the skeleton loads allow us to apply
+Corollary~\ref{cor:horizontal-tree-single-source-sink-one-edge}.  Hence the
+reduced skeleton consists of a single edge, and expanding this edge gives one
+horizontal selected-axis path in \(C\), with every internal vertex load-free
+of degree \(2\) and with one common stress multiplier.
+
+By
+Corollary~\ref{cor:horizontal-tree-skeleton-leaves-carry-exposed-load}, the
+two skeleton endpoints are actual exposed-load leaves of \(C\).  The endpoint
+with positive \(\Lambda\) is left-exposed and the endpoint with negative
+\(\Lambda\) is right-exposed, by
+Corollary~\ref{cor:horizontal-tree-skeleton-positive-flow-orientation}.  Thus
+the expanded path is a left-to-right horizontal selected-axis stress path of
+the kind used in
+Corollary~\ref{cor:acyclic-side-axis-alternatives-force-horizontal-selected-paths},
+and
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching} gives its
+signed horizontal projection-touching equations.
+
+If this path is isolated globally spanning, then
+Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme} gives the
+coefficient-extreme support-radius alternatives, and
+Corollary~\ref{cor:inactive-isolated-acyclic-stress-paths-backtrack} gives the
+interior backtracking edge.
+\end{proof}
+
 \begin{corollary}[Backtracking runs force diagonal vertices]
 \label{cor:isolated-acyclic-stress-backtracking-runs-extreme}
 In the situation of
@@ -9876,6 +9941,9 @@ In the complementary single-source single-sink case,
 Corollary~\ref{cor:horizontal-tree-single-source-sink-one-edge} collapses the
 reduced skeleton to one edge, bringing the obstruction back to the horizontal
 path-squeezing tests.
+Corollary~\ref{cor:inactive-single-source-tree-stresses-zigzag-extreme} makes
+that reduction explicit for inactive minimizers: an isolated single-source
+tree path must be coefficient-extreme and backtracking.
 
 \item
 \textbf{Look for a global unjamming deformation.}
