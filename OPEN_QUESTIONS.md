@@ -288,6 +288,25 @@ support-linear obstructions.  This is evidence that the all-axis row and
 all-axis branch are manifestations of the same small dual obstruction, rather
 than independent cases.
 
+Two fresh bounded probes after the inactive-minimizer forest reduction gave no
+new obstruction type.  The support-preserving locked-row command
+`--horizontal-lock-probes --horizontal-lock-row-length 3
+--preserve-lock-row-support --trials 200 --k-min 6 --k-max 10 --seed 20260661
+--candidate-limit 30 --candidate-axis-choice-limit 0 --max-axis-choices 1000
+--max-obstructions 0` collected \(30\) jump-wall-shaped candidates; all \(30\)
+had a spanning all-axis locked path, were coefficient-extreme, had the same
+`axis-fixed-ge:3,contract:1,edge-ge:2` support-linear profile, and failed the
+grid-capacity necessary condition for a jump.  The complementary
+`--nonlocked-cycle-probes --nonlocked-cycle-size 4 --trials 300 --k-min 6
+--k-max 10 --seed 20260662 --candidate-limit 30
+--candidate-axis-choice-limit 0 --max-axis-choices 1000 --max-obstructions 0`
+run collected \(30\) candidates with no horizontal locks; all \(30\) were
+removed by the rotating and horizontal-lock-potential tests, and again all
+failed the grid-capacity necessary condition.  These are only bounded negative
+diagnostics, but they support treating the all-axis lock stress and the
+nonlocked-cycle branch as separate filters rather than as a promising combined
+counterexample mechanism.
+
 A jump point must also beat the
 integer-grid capacity of the floored rectangle:
 `k > (floor(a) + 1)(floor(T_k(a)) + 1)`, and the global center bound must
