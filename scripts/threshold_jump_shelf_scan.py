@@ -15,6 +15,7 @@ obstructions proved in the book:
   rectangular sheared-grid construction envelopes.
 * exact global thresholds for ``k <= 4`` inside recursive filters;
 * catalogued finite layered-row construction points.
+* optional generated bounded layered-row construction points.
 * recursive stacked-boundary rows, with an optional sampled separated-sum
   filter.
 
@@ -27,6 +28,7 @@ the current scalar obstructions do not yet explain continuity.
 from __future__ import annotations
 
 import argparse
+import itertools
 import math
 import random
 from collections import Counter
@@ -91,6 +93,129 @@ def explicit_construction_points() -> list[ConstructionPoint]:
         ConstructionPoint(79.0 / (16.0 * root2), 41.0 / (8.0 * root2), 17, "rational-offset-layered-rows"),
     ]
     return points
+
+
+def pareto_construction_points(
+    points: Iterable[ConstructionPoint],
+    tolerance: float,
+) -> list[ConstructionPoint]:
+    deduped: dict[tuple[int, int, int], ConstructionPoint] = {}
+    for point in points:
+        width = min(point.width, point.height)
+        height = max(point.width, point.height)
+        key = (point.count, round(width, 12), round(height, 12))
+        deduped.setdefault(
+            key, ConstructionPoint(width, height, point.count, point.source)
+        )
+
+    by_count: dict[int, list[ConstructionPoint]] = {}
+    for point in deduped.values():
+        by_count.setdefault(point.count, []).append(point)
+
+    frontier: list[ConstructionPoint] = []
+    for count, count_points in by_count.items():
+        best_height = math.inf
+        for point in sorted(count_points, key=lambda item: (item.width, item.height)):
+            if point.height < best_height - tolerance:
+                frontier.append(point)
+                best_height = point.height
+    return frontier
+
+
+def centered_offsets(lengths: tuple[int, ...]) -> tuple[float, ...]:
+    return tuple(-(length - 1) / 2.0 for length in lengths)
+
+
+def sampled_offsets(
+    lengths: tuple[int, ...], denominator: int
+) -> Iterable[tuple[float, ...]]:
+    if denominator <= 0 or len(lengths) == 1:
+        yield centered_offsets(lengths)
+        return
+
+    values = [index / denominator for index in range(1 - denominator, denominator)]
+    for tail in itertools.product(values, repeat=len(lengths) - 1):
+        yield (0.0, *tail)
+
+
+def all_row_lengths(
+    rows: int, max_row_length: int, max_count: int
+) -> Iterable[tuple[int, ...]]:
+    lengths = [1] * rows
+
+    def backtrack(index: int, total: int) -> Iterable[tuple[int, ...]]:
+        if index == rows:
+            if total <= max_count:
+                yield tuple(lengths)
+            return
+        remaining = rows - index - 1
+        limit = min(max_row_length, max_count - total - remaining)
+        for length in range(1, limit + 1):
+            lengths[index] = length
+            yield from backtrack(index + 1, total + length)
+
+    yield from backtrack(0, 0)
+
+
+def profile_dimensions(
+    lengths: tuple[int, ...],
+    offsets: tuple[float, ...],
+    angle: float,
+) -> tuple[float, float]:
+    cosine = math.cos(angle)
+    sine = math.sin(angle)
+    points: list[tuple[float, float]] = []
+    for row, (length, offset) in enumerate(zip(lengths, offsets, strict=True)):
+        for column in range(length):
+            x_square_axis = offset + column
+            y_square_axis = float(row)
+            points.append(
+                (
+                    x_square_axis * cosine - y_square_axis * sine,
+                    x_square_axis * sine + y_square_axis * cosine,
+                )
+            )
+    xs = [point[0] for point in points]
+    ys = [point[1] for point in points]
+    return max(xs) - min(xs), max(ys) - min(ys)
+
+
+def generated_layered_row_points(
+    max_count: int,
+    max_rows: int,
+    max_row_length: int,
+    angle_samples: int,
+    offset_denominator: int,
+) -> list[ConstructionPoint]:
+    if max_count <= 0 or max_rows <= 0 or max_row_length <= 0 or angle_samples <= 0:
+        return []
+
+    points: list[ConstructionPoint] = []
+    seen: set[tuple[int, int, int]] = set()
+    for rows in range(1, max_rows + 1):
+        for lengths in all_row_lengths(rows, max_row_length, max_count):
+            count = sum(lengths)
+            if count < 2:
+                continue
+            for offsets in sampled_offsets(lengths, offset_denominator):
+                for index in range(angle_samples + 1):
+                    angle = (math.pi / 2.0) * index / angle_samples
+                    width, height = profile_dimensions(lengths, offsets, angle)
+                    if width > height:
+                        width, height = height, width
+                    key = (count, round(width, 12), round(height, 12))
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    points.append(
+                        ConstructionPoint(
+                            width,
+                            height,
+                            count,
+                            "generated-layered-rows",
+                        )
+                    )
+    return pareto_construction_points(points, 1e-12)
 
 
 def lattice_vectors(max_d: int) -> list[LatticeVector]:
@@ -743,6 +868,45 @@ def parse_args() -> argparse.Namespace:
             "separated-sum obstruction; 0 disables the sampled filter."
         ),
     )
+    parser.add_argument(
+        "--layered-row-max-count",
+        type=int,
+        default=0,
+        help=(
+            "Generate bounded layered-row construction points up to this "
+            "many centers; 0 disables generated layered points."
+        ),
+    )
+    parser.add_argument(
+        "--layered-row-max-rows",
+        type=int,
+        default=5,
+        help="Maximum number of rows for generated layered-row points.",
+    )
+    parser.add_argument(
+        "--layered-row-max-length",
+        type=int,
+        default=6,
+        help="Maximum row length for generated layered-row points.",
+    )
+    parser.add_argument(
+        "--layered-row-angle-samples",
+        type=int,
+        default=24,
+        help=(
+            "Number of equal angle intervals in [0, pi/2] for generated "
+            "layered-row points."
+        ),
+    )
+    parser.add_argument(
+        "--layered-row-offset-denominator",
+        type=int,
+        default=0,
+        help=(
+            "If positive, sample row offsets from multiples of this reciprocal "
+            "with the first row fixed at offset 0; otherwise use centered rows."
+        ),
+    )
     parser.add_argument("--tolerance", type=float, default=1.0e-12)
     return parser.parse_args()
 
@@ -755,7 +919,19 @@ def main() -> None:
         if args.exact_coset_d_max > 0
         else []
     )
-    construction_points = explicit_construction_points()
+    construction_points = [
+        *explicit_construction_points(),
+        *generated_layered_row_points(
+            args.layered_row_max_count,
+            args.layered_row_max_rows,
+            args.layered_row_max_length,
+            args.layered_row_angle_samples,
+            args.layered_row_offset_denominator,
+        ),
+    ]
+    construction_points = pareto_construction_points(
+        construction_points, args.tolerance
+    )
     rng = random.Random(args.seed)
 
     for k in range(args.k_min, args.k_max + 1):

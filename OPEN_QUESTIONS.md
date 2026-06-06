@@ -150,6 +150,11 @@ corners.  The opt-in `--recursive-separated-samples` filter samples the
 separated-sum obstruction but did not introduce a `recursive-separated-sum`
 rejection in the bounded run
 `--k-min 5 --k-max 12 --samples 30 --recursive-separated-samples 8`.  With
+the generated layered-row point sampler enabled, the bounded run with
+`--k-min 5 --k-max 12 --samples 30`, `--layered-row-max-count 12`,
+`--layered-row-max-rows 4`, `--layered-row-max-length 5`,
+`--layered-row-angle-samples 12`, and `--layered-row-offset-denominator 3`
+produced no additional rejections beyond the current filters.  With
 `--k-min 5 --k-max 16 --samples 80 --max-examples 0 --reason-limit 0`, the
 stacked-boundary filter accounts for 896 additional rejections after the
 earlier scalar filters; sampled survivors remain for every `5 <= k <= 16`.  The
