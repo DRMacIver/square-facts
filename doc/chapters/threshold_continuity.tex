@@ -2935,6 +2935,102 @@ width, proving left-squeezability in the component's center bounding
 rectangle.
 \end{proof}
 
+\begin{corollary}[Support-linear spanning components promote]
+\label{cor:support-linear-spanning-components-promote}
+Let a finite packing have centers in \(R_{a,b}\), with horizontal center span
+exactly \(a>0\).  Let \(L\) and \(R\) be the left-exposed and right-exposed
+square indices of the whole packing.  Suppose there is a nonempty finite
+collection of pairwise disjoint vertex sets \(I_\alpha\) such that each
+subpacking \(I_\alpha\) meets both \(L\) and \(R\).  For each \(\alpha\),
+suppose there is a connected graph \(H_\alpha\) on \(I_\alpha\) satisfying the
+hypotheses of
+Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}, and
+that the support-linear squeezing criterion of that proposition succeeds for
+\(H_\alpha\).  Suppose also that every closed square in any \(I_\alpha\) is
+disjoint from every closed square outside that same \(I_\alpha\), and that no
+connected component of the contact graph induced by the squares outside
+\(\bigcup_\alpha I_\alpha\) meets both \(L\) and \(R\).  Then the whole
+packing is left-squeezable.
+\end{corollary}
+
+\begin{proof}
+For each selected set \(I_\alpha\), use the support-linear deformation from
+Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}.  Add a
+constant horizontal velocity to all centers in \(I_\alpha\) so that the minimum
+velocity among the left-exposed vertices of the subpacking is \(0\).  This
+does not affect any edge equation or support-radius variation.  Since
+\(I_\alpha\) meets both global exposed sides, the left-exposed vertices of the
+subpacking lie in \(L\), and the right-exposed vertices lie in \(R\).  The
+strict exposed-contraction inequality therefore makes every right-exposed
+vertex of \(I_\alpha\) move left to first order, while no left-exposed vertex
+of \(I_\alpha\) moves left.
+
+Choose a sufficiently small positive instance of all these deformations.
+Write \(\eta_\alpha>0\) for the amount by which the right side of the
+subpacking \(I_\alpha\) has moved inside the old right side, and put
+\[
+  \eta=\min_\alpha \eta_\alpha>0.
+\]
+
+Now move the remaining contact components inward.  For each connected
+component \(C\) of the contact graph induced by the nonselected vertices,
+choose
+\[
+  \nu_C=
+  \begin{cases}
+    1, & C\cap L\ne\emptyset,\\
+    -1, & C\cap R\ne\emptyset,\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+The hypothesis makes this well-defined.  Translate every square in \(C\) by
+\(\tau\nu_C(1,0)\), with \(0<\tau<\eta\) chosen sufficiently small.
+
+Each selected subpacking remains valid by
+Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}.
+Selected subpackings are pairwise closed-disjoint and closed-disjoint from all
+nonselected squares at \(t=0\).  Distinct nonselected contact components are
+also closed-disjoint.  Since there are only finitely many pairs, sufficiently
+small deformations and translations preserve all these disjointness
+relations; contacts inside nonselected components are preserved exactly by
+rigid translation.
+
+Every selected subpacking has moved its right side strictly inside the old
+right side and has not moved any left-exposed vertex left of the old left
+side.  The selected vertices that are not exposed in their selected subpacking
+have positive horizontal margin from both old sides, so for sufficiently small
+deformations they cannot become new extremes.  Every nonselected component
+meeting \(L\) moves right, every nonselected component meeting \(R\) moves
+left, and components meeting neither side have positive horizontal margin from
+both sides.  Hence the whole packing has horizontal center span strictly
+smaller than \(a\).  The vertical center span is unchanged, so the packing is
+left-squeezable.
+\end{proof}
+
+\begin{corollary}[Jump walls need a non-support-linear spanning component]
+\label{cor:jump-wall-needs-support-linear-obstruction}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, a jump-wall
+packing in \(R_{a,y}\), \(b\leq y<c\), has a contact component meeting both
+the left-exposed and right-exposed sets.  Moreover, at least one such component
+is not a horizontally locked contact component satisfying the support-linear
+squeezing criterion from
+Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}.
+\end{corollary}
+
+\begin{proof}
+If no contact component met both exposed sides, then
+Proposition~\ref{prop:contact-component-squeezing} would make the packing
+left-squeezable, contradicting the left-limit exclusion used in
+Proposition~\ref{prop:jump-wall-obstruction}.
+
+Now suppose every left-to-right contact component were horizontally locked and
+satisfied the support-linear squeezing criterion, with its full vertex set
+taken as the selected set.  Select all such left-to-right components.  Every
+remaining contact component misses at least one exposed side, so
+Corollary~\ref{cor:support-linear-spanning-components-promote} would make the
+packing left-squeezable.  This again contradicts the left-limit exclusion.
+\end{proof}
+
 The support-linear test is itself a finite linear feasibility problem.  Thus a
 locked component that survives it carries a finite dual certificate, just as a
 failed rotating LP carries the stress certificate of
@@ -5108,7 +5204,13 @@ negative coefficients can occur only at horizontal-axis or maximal-support
 squares.  If the path also survives the more flexible geometric coefficient
 test, Corollary~\ref{cor:surviving-signed-lock-paths-extreme} removes the
 horizontal-axis option for negative coefficients, leaving only maximal
-horizontal support.  Finally,
+horizontal support.  Moreover,
+Corollary~\ref{cor:support-linear-spanning-components-promote} promotes the
+support-linear graph squeeze from isolated spanning locked components to the
+whole packing; by
+Corollary~\ref{cor:jump-wall-needs-support-linear-obstruction}, a jump wall
+therefore needs a left-to-right component that has a non-horizontal contact or
+is support-linear infeasible.  Finally,
 Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes} promotes the
 coefficient squeeze from the isolated chain to the whole packing when the path
 supplies a left-exposed and a right-exposed square, has no closed contact with

@@ -198,6 +198,13 @@ support.  Any remaining path or tree obstruction therefore has to be either an
 attachment/cycle compatibility obstruction or a higher-order false obstruction
 that is invisible to the support-linear LP.
 
+The same promotion has also been pushed up from paths to whole horizontally
+locked components: if every left-to-right isolated locked component satisfies
+the support-linear graph squeeze, and all other contact components fail to
+span left-to-right, then the whole packing is left-squeezable.  Thus a
+jump-wall packing must contain a left-to-right component that either has a
+non-horizontal contact or is support-linear infeasible.
+
 There is one useful promotion from isolated chains to whole packings: if an
 isolated signed locked path supplies a left-exposed and a right-exposed square,
 and every remaining nonpath contact component fails to span from the left side
