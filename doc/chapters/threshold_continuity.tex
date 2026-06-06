@@ -1405,6 +1405,56 @@ packing left-squeezable.  Thus every such axis choice must produce a positive
 directed cycle.
 \end{proof}
 
+\begin{corollary}[Inactive width minimizers need a support-linear obstruction]
+\label{cor:inactive-width-minimizer-needs-support-linear-obstruction}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, at least
+one contact component meeting both the left-exposed and right-exposed square
+sets is not a horizontally locked contact component satisfying the
+support-linear squeezing criterion from
+Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:inactive-width-minimizers-horizontally-braced}, some
+contact component meets both exposed sides.  Suppose every such component were
+horizontally locked and satisfied the support-linear squeezing criterion, with
+its full vertex set taken as the selected set.  Select all left-to-right
+contact components.  Different contact components are closed-disjoint, and
+every remaining contact component misses at least one exposed side.  Therefore
+Corollary~\ref{cor:support-linear-spanning-components-promote} would make the
+whole packing left-squeezable, contradicting
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
+\begin{corollary}[Inactive width minimizers have mixed contacts or stresses]
+\label{cor:inactive-width-minimizer-mixed-or-support-linear-stress}
+In the situation of
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, at least
+one of the following holds.
+\begin{enumerate}
+\item Some contact component meeting both the left-exposed and right-exposed
+sets contains a non-horizontally locked contact.
+\item Some contact component meeting both exposed sets consists entirely of
+horizontally locked contacts, and its normalized support-linear system is
+infeasible.  In particular, that component carries a finite support-linear
+Farkas certificate supported on its locked-edge equations, support constraints,
+and exposed-contraction inequalities.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:inactive-width-minimizer-needs-support-linear-obstruction},
+some left-to-right contact component is not a horizontally locked component
+satisfying the support-linear squeezing criterion.  If it contains a
+non-horizontally locked contact, the first alternative holds.  Otherwise all
+contacts in the component are horizontally locked, so the failure is
+infeasibility of the normalized support-linear system.  The certificate
+assertion is
+Proposition~\ref{prop:support-linear-lock-stress-certificate}.
+\end{proof}
+
 This variational principle is weaker than
 Conjecture~\ref{conj:global-center-span-squeeze}, which asks every finite
 packing to be locally replaceable by a narrower one.  The variational form is

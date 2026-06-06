@@ -118,9 +118,12 @@ infinitesimal squeeze criteria.  They also inherit the jump-wall local
 obstruction profile: a non-rising contact, rotating-stress certificates for
 all fixed transported-axis choices, and either a spanning horizontal-lock
 component or persistent positive potential cycles for every nonlocked-axis
-choice.  It is nevertheless only sufficient, not equivalent: a continuous
-positive flat interval of `T_k` would also create inactive minimizers.  A
-numerical or exact inactive-minimizer candidate should
+choice.  The support-linear promotion machinery also applies: at least one
+left-to-right component must either contain a non-horizontally locked contact
+or carry a finite support-linear stress certificate.  It is nevertheless only
+sufficient, not equivalent: a continuous positive flat interval of `T_k` would
+also create inactive minimizers.  A numerical or exact inactive-minimizer
+candidate should
 therefore be separated into the flat-segment question and the stronger
 one-sided lower-left exclusion needed for an actual jump.
 
