@@ -2430,6 +2430,89 @@ cycles attached to such a chain can impose compatibility conditions on the
 same support-radius changes; those are the conditions measured below by the
 horizontal-lock potential graph.
 
+\begin{proposition}[Support-linear horizontal-lock graph squeezing]
+\label{prop:support-linear-horizontal-lock-graph-squeezing}
+Let \(Q_i\) be a finite connected subpacking, indexed by a set \(I\), and
+write \(P_i=(x_i,y_i)\).  Let \(h_i\) be the horizontal support radius of
+\(Q_i\).  Suppose a connected graph \(H\) on \(I\) has the following
+properties.
+\begin{enumerate}
+\item Each edge of \(H\) is a horizontally locked contact.
+\item If \(ij\) is not an edge of \(H\), then the closed squares \(Q_i\) and
+  \(Q_j\) are disjoint.
+\end{enumerate}
+Orient each edge \(ij\) from the smaller \(x\)-coordinate to the larger one,
+so that
+\[
+  x_j-x_i=h_i+h_j .
+\]
+Let
+\[
+  L=\{i\in I:x_i=\min_{r\in I}x_r\},
+  \qquad
+  R=\{i\in I:x_i=\max_{r\in I}x_r\}.
+\]
+Suppose there are real numbers \(\eta_i\) and \(\xi_i\) such that:
+\begin{enumerate}
+\item \(\eta_i=0\) whenever \(Q_i\) has a horizontal side axis;
+\item for every other \(i\), the value \(h_i+t\eta_i\) lies in
+  \([1/2,1/\sqrt2]\) for all sufficiently small
+  \(t>0\);
+\item for every oriented edge \(i\to j\) of \(H\),
+  \[
+    \xi_j-\xi_i=\eta_i+\eta_j;
+  \]
+\item the exposed horizontal velocities contract the component:
+  \[
+    \max_{j\in R}\xi_j<\min_{i\in L}\xi_i .
+  \]
+\end{enumerate}
+Then this subpacking is left-squeezable in its own center bounding rectangle.
+\end{proposition}
+
+\begin{proof}
+For every square with a horizontal side axis, keep the square fixed in
+orientation.  For every remaining square, choose an orientation with
+horizontal support radius
+\[
+  h_i(t)=h_i+t\eta_i
+\]
+for all sufficiently small \(t>0\); this is possible because the horizontal
+support radius of a unit square ranges continuously over
+\([1/2,1/\sqrt2]\).  Move the centers to
+\[
+  P_i(t)=(x_i+t\xi_i,y_i).
+\]
+
+For an oriented edge \(i\to j\), the edge equation gives
+\[
+  x_j(t)-x_i(t)
+  =
+  h_i(t)+h_j(t).
+\]
+The horizontal axis is still a side axis of at least one of the two endpoint
+squares, because every horizontally locked contact is incident to a square
+with a horizontal side axis, and such squares have not been rotated.  Hence
+the two edge squares remain separated by the horizontal axis with zero
+margin.
+
+Every nonedge pair of closed squares was disjoint at \(t=0\), and only a
+small continuous perturbation has been made, so all nonedge pairs remain
+interior-disjoint for sufficiently small \(t>0\).  Thus the perturbed squares
+still form a valid packing.
+
+The vertical center span is unchanged.  The displayed strict inequality for
+the exposed velocities implies that, for all sufficiently small positive
+\(t\), the horizontal center span is strictly smaller than its value at
+\(t=0\).  This gives packings in the same height and in strictly smaller
+width, proving left-squeezability in the component's center bounding
+rectangle.
+\end{proof}
+
+The next proposition is the path case written out explicitly: the graph
+compatibility equations can then be solved by summing support-radius changes
+along the path.
+
 \begin{proposition}[Signed horizontal-lock path coefficient test]
 \label{prop:signed-horizontal-lock-path-coefficient-squeeze}
 Let \(Q_0,\ldots,Q_m\) be an isolated chain of unit squares, meaning that
@@ -3977,13 +4060,15 @@ path is squeezable; the smallest alternating mixed locked cycle cannot occur;
 and every isolated alternating horizontal-lock chain with a tilted square, or
 more generally every isolated monotone projection-touching chain, is already a
 finite-order false obstruction.  The signed path coefficient test,
-Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, covers
-some backtracking isolated paths as well: a remaining isolated path obstruction
-has to hide any support-radius change behind coefficient cancellation or a
-one-sided support-radius endpoint.  Corollary~\ref{cor:surviving-signed-lock-paths-extreme}
-makes this endpoint statement explicit: positive-coefficient vertices must be
-axis-parallel in the horizontal direction, and negative-coefficient vertices
-must have maximal horizontal support radius.
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, is the
+path case of the more general support-linear graph criterion,
+Proposition~\ref{prop:support-linear-horizontal-lock-graph-squeezing}.  Thus a
+remaining isolated locked-component obstruction has to make that graph system
+infeasible, or hide every useful support-radius change behind coefficient
+cancellation or a one-sided support-radius endpoint.  Corollary~\ref{cor:surviving-signed-lock-paths-extreme}
+makes the path endpoint statement explicit: positive-coefficient vertices must
+be axis-parallel in the horizontal direction, and negative-coefficient
+vertices must have maximal horizontal support radius.
 
 The saved witness candidates in \texttt{witnesses/candidates} also give no
 current obstruction to the local criteria: running

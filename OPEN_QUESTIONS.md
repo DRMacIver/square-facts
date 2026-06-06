@@ -109,11 +109,12 @@ support radius while preserving the chain, while an all-axis chain can be
 squeezed by a small rigid rotation.  More generally, an isolated signed
 horizontal-lock path squeezes whenever a support-radius perturbation with
 nonzero endpoint coefficient can reduce the endpoint span.  Thus a remaining
-horizontal-lock path obstruction must use backtracking coefficient
+horizontal-lock obstruction must first fail the support-linear graph squeeze
+on its locked component; in the path case this means backtracking coefficient
 cancellation, coefficient-extreme support radii, or branch/cycle attachments
-to block these isolated-chain motions: positive-coefficient path vertices must
-be horizontally axis-parallel, and negative-coefficient vertices must have
-maximal horizontal support.  A jump point must also beat the
+that block the isolated-chain motions.  Positive-coefficient path vertices
+must be horizontally axis-parallel, and negative-coefficient vertices must
+have maximal horizontal support.  A jump point must also beat the
 integer-grid capacity of the floored rectangle:
 `k > (floor(a) + 1)(floor(T_k(a)) + 1)`, and the global center bound must
 exceed that floored-grid capacity by at least one.  Equivalently, writing
@@ -384,8 +385,12 @@ The book now also proves that the basic three-square mixed horizontal-lock
 path is squeezable, the smallest alternating mixed horizontal-lock cycle is
 impossible, and every isolated monotone projection-touching chain or isolated
 signed horizontal-lock path with a reducible nonzero endpoint coefficient is a
-finite-order false obstruction.  A real jump would need a larger
-compatibility obstruction than a single locked row or the minimal mixed cycle.
+finite-order false obstruction.  More generally, the support-linear
+horizontal-lock graph criterion now turns a feasible support-radius velocity
+system on an isolated locked component into an explicit left squeeze.  A real
+jump would need a larger compatibility obstruction than a single locked row or
+the minimal mixed cycle, and it must make this support-linear graph system
+fail.
 A saved-witness run
 `scripts/threshold_squeeze_lp.py witnesses/candidates --summary-only --show-potential-cycle --show-vertical-stretch --show-affine --contact-tolerance 1e-4 --slack-tolerance 1e-6 --max-axis-choices 1000000`
 found no LP obstruction: 64 witnesses had width slack, 9 had no near contacts,
