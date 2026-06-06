@@ -208,7 +208,12 @@ case the infeasibility is finite: the component carries a support-linear
 Farkas certificate supported on locked-edge equations, support-endpoint
 constraints, and exposed-contraction inequalities.  The remaining local
 obstruction has therefore split into a mixed-contact geometry problem and a
-finite support-linear-stress problem.
+finite support-linear-stress problem.  Combining this with the horizontal-lock
+potential criterion gives a sharper
+three-way local obstruction: a pure locked spanning component with a finite
+support-linear stress, no horizontal-lock span but a persistent positive
+potential cycle for every nonhorizontal-axis choice, or coexistence of a
+horizontal-lock span with a left-to-right mixed contact component.
 
 There is one useful promotion from isolated chains to whole packings: if an
 isolated signed locked path supplies a left-exposed and a right-exposed square,

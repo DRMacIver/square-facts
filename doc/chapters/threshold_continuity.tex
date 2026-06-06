@@ -3816,6 +3816,39 @@ packing left-squeezable.  This contradicts the left-limit exclusion used in
 Proposition~\ref{prop:jump-wall-obstruction}.
 \end{proof}
 
+\begin{corollary}[Jump-wall local obstruction trichotomy]
+\label{cor:jump-wall-local-obstruction-trichotomy}
+In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
+\(y\in[b,c)\) and a \(k\)-packing in \(R_{a,y}\).  Let \(H\) be its
+horizontal-lock subgraph.  Then at least one of the following holds.
+\begin{enumerate}
+\item Some contact component meeting both the left-exposed and right-exposed
+sets consists entirely of horizontally locked contacts and carries a finite
+support-linear Farkas certificate.
+\item No connected component of \(H\) meets both exposed sets, and for every
+choice of one nonhorizontal tight separating axis on each nonlocked contact,
+the directed weighted graph of
+Proposition~\ref{prop:horizontal-lock-potential-squeezing} contains a
+positive-weight directed cycle.
+\item Some connected component of \(H\) meets both exposed sets, and some
+contact component meeting both exposed sets contains a non-horizontally locked
+contact.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If no connected component of \(H\) meets both exposed sets, then
+Corollary~\ref{cor:jump-wall-lock-span-or-positive-cycle} gives the second
+alternative.  Otherwise a horizontal-lock component spans the exposed sides.
+
+Now apply
+Corollary~\ref{cor:jump-wall-mixed-or-support-linear-stress}.  If its
+support-linear-stress alternative holds, then we are in the first case here.
+If not, its mixed-contact alternative gives a left-to-right contact component
+containing a non-horizontally locked contact; together with the already found
+spanning horizontal-lock component, this is the third case.
+\end{proof}
+
 \begin{corollary}[Jump walls need directed potential cycles]
 \label{cor:jump-wall-directed-potential-cycle}
 In the situation of Proposition~\ref{prop:jump-wall-obstruction}, fix
@@ -5241,7 +5274,12 @@ is support-linear infeasible.  In the latter case,
 Corollary~\ref{cor:jump-wall-mixed-or-support-linear-stress} turns the
 obstruction into a finite support-linear stress certificate, so the residual
 local problem has two explicit branches: mixed-contact geometry, or a finite
-stress on a pure horizontally locked component.  Finally,
+stress on a pure horizontally locked component.  Combining this with the
+horizontal-lock potential criterion gives the sharper trichotomy in
+Corollary~\ref{cor:jump-wall-local-obstruction-trichotomy}: finite stress on a
+pure locked spanning component, persistent positive potential cycles when
+there is no horizontal-lock span, or coexistence of a horizontal-lock span with
+a left-to-right mixed contact component.  Finally,
 Corollary~\ref{cor:isolated-spanning-path-squeeze-promotes} promotes the
 coefficient squeeze from the isolated chain to the whole packing when the path
 supplies a left-exposed and a right-exposed square, has no closed contact with
