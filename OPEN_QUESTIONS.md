@@ -155,9 +155,9 @@ exact sampled-coset, diagonal-chain, alternating-chain, odd two-column,
 tiled corner-center, and rectangular sheared-grid obstructions, together with
 the diagonal shelf position, exact small thresholds for `k <= 4` inside the
 recursive filters, the ordered small-block lower bound from the exact
-thresholds for `k <= 4`, the recursive stacked-boundary obstruction, and the
-catalogued finite layered-row construction points, to possible `(a,c)` shelf
-corners.  The opt-in
+thresholds for `k <= 4` at the threshold point and along the symmetric shelf,
+the recursive stacked-boundary obstruction, and the catalogued finite
+layered-row construction points, to possible `(a,c)` shelf corners.  The opt-in
 `--recursive-separated-samples` filter samples the
 separated-sum obstruction but did not introduce a `recursive-separated-sum`
 rejection in the bounded run
@@ -171,8 +171,8 @@ produced no additional rejections beyond the current filters.  With
 ordered small-block lower bound accounts for between 14,240 and 15,977
 rejections for each fixed `k`, and the stacked-boundary filter accounts for
 896 additional rejections after the earlier scalar filters.  Sampled survivors
-remain for every `5 <= k <= 16`, ranging from 417 at `k = 15` to 2598 at
-`k = 7`.  The survivors should be read as a to-do list for sharper lower
+remain for every `5 <= k <= 16`, ranging from 264 at `k = 12` to 546 at
+`k = 5`.  The survivors should be read as a to-do list for sharper lower
 envelopes or local squeezing, not as candidate discontinuities.
 LP obstruction alone is deliberately not treated as a candidate jump: horizontal
 rows and finite integer grids already fail the first-order test, but the

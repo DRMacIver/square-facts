@@ -293,6 +293,8 @@ def has_possible_threshold_height(
         upper = min(high, float(r + 1))
         if lower >= upper - tolerance:
             continue
+        if ordered_small_block_height_lower_bound(upper, k) > a + tolerance:
+            continue
 
         beta_sup = upper - r
         fractional_excess_sup = (
