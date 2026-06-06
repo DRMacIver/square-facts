@@ -511,6 +511,36 @@ from such a partition, so \(b\geq L_{k-1}(a)\).  Taking the minimum over all
 feasible heights proves the claim.
 \end{proof}
 
+\begin{corollary}[Binary split lower bound]
+\label{cor:binary-split-threshold-lower-bound}
+For \(0\leq a<1\), \(k\geq2\), and \(1\leq i<k\),
+\[
+  \mathcal T_k(a)
+  \geq
+  \mathcal T_i(a)+\sqrt{1-a^2}+\mathcal T_{k-i}(a).
+\]
+In particular,
+\[
+  \mathcal T_k(a)
+  \geq
+  \mathcal T_{k-1}(a)+\sqrt{1-a^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Let \(k\) centers lie in \(R_{a,b}\), ordered by increasing height.  The first
+\(i\) centers have height span at least \(\mathcal T_i(a)\), and the last
+\(k-i\) centers have height span at least \(\mathcal T_{k-i}(a)\).  Since
+\(a<1\), the vertical gap between the \(i\)-th and \((i+1)\)-st centers is at
+least \(\sqrt{1-a^2}\).  Therefore
+\[
+  b\geq
+  \mathcal T_i(a)+\sqrt{1-a^2}+\mathcal T_{k-i}(a).
+\]
+Taking the infimum over feasible \(b\) proves the first assertion.  The
+second is the case \(i=1\), using \(\mathcal T_1(a)=0\).
+\end{proof}
+
 \begin{proposition}[Endpoint-line chord lower bound]
 \label{prop:endpoint-chord-threshold-lower-bound}
 Let \(k\geq3\), let \(0<a<1\), put
@@ -3458,6 +3488,10 @@ Proposition~\ref{prop:ordered-block-threshold-lower-bound} strengthens this
 kind of lower-bound test by sorting centers by height and applying the known
 small thresholds to consecutive blocks; the scalar scan uses the exact
 \(\mathcal T_2,\mathcal T_3,\mathcal T_4\) formulas this way.
+Corollary~\ref{cor:binary-split-threshold-lower-bound} records the corresponding
+all-\(k\) binary recurrence: in a strip of width \(a<1\), splitting the
+height-ordered centers into two nonempty groups costs an additional gap of
+\(\sqrt{1-a^2}\).
 The middle-line chord obstruction, Theorem~\ref{thm:middle-line-chord-strip},
 adds another strip lower bound:
 \[
