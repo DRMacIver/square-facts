@@ -21,11 +21,89 @@ The best leads are adjacent:
 4. semialgebraic optimization supplies standard compactness, stratification,
    and multiplier language, but probably not a geometric contradiction by
    itself;
-5. interval/validated-computation packing papers are useful only if we later
+5. continuity results for parallel or infinite rectangle packing are close
+   enough to cite as boundary markers, but their hypotheses do not cover
+   rotated unit-square center thresholds;
+6. interval/validated-computation packing papers are useful only if we later
    want exact certificates for small survivor motifs.
 
 The most promising follow-up is to recast the current horizontal/tilted stress
 trichotomy as a tensegrity-style prestress or second-order rigidity statement.
+
+## Sixth Pass: Targeted Web Search After Algebraic Branch Question
+
+Search date: 2026-06-06.
+
+This pass checked whether the algebraic-branch discussion had missed a known
+rectangle-parametric theorem, and whether the classical square-packing
+catalogues contain stronger fixed-contact statements than the current notes
+use.
+
+### What changed
+
+No direct theorem for the continuity of `\mathcal T_k` was found.  The new
+useful lead is Liu's short note on continuity properties for infinite
+rectangle packing.  It studies parallel rectangle packing, so it does not
+apply to our oriented unit squares or center-rectangle thresholds.  Still, it
+is worth citing as nearby literature with "continuity" in the title, because
+it marks a real boundary: the known continuity statements appear to require
+parallel rectangle structure that our problem deliberately lacks.
+
+The search also reinforced the active-type correction to the fixed-contact
+algebraicity claim.  Ellsworth's square-in-square catalogue records many exact
+side lengths as radicals or polynomial roots, including modern alternative
+packings and rearrangement classes.  This is evidence that rigid optimized
+patterns often live on algebraic branches, but it is not a theorem about a
+bare contact graph.  Friedman's survey likewise treats exact square-in-square
+values and pattern-driven lower/upper bounds, while Nagamochi's rectangle
+paper gives global counting obstructions for unit squares in rectangles rather
+than local branch continuity.
+
+### Updated answer to the user's question
+
+For our rectangle setting, the clean statement remains:
+
+> Fix a finite active type, including side-axis charts, boundary supports,
+> active non-overlap witnesses, and orientation/sign choices.  Then the set of
+> realizable `(a,b)` is semialgebraic.  Hence, after stratifying, each regular
+> one-dimensional minimum-height branch satisfies a polynomial relation
+> `P(a,b)=0`.
+
+For an algebraic width `a`, an isolated branch height is algebraic.  For a
+transcendental width, the right statement is algebraicity over `Q(a)`, not
+algebraicity over `Q`.  A contact graph alone is too coarse because it hides
+the finite choices where branch switching happens.
+
+### Continuity implication
+
+This web pass makes contact-graph enumeration look even less promising.  The
+external literature supports a finite semialgebraic/algebraic branch picture,
+but does not supply the missing left-squeezing theorem.  A jump would still
+have to occur at a finite branch wall carrying an inactive minimizer, so the
+current stress-normal-form program remains the live route:
+
+- use semialgebraicity only to reduce to branch walls and algebraic witnesses;
+- use the KKT/span-stress certificate to avoid enumerating active types;
+- finish by ruling out the horizontal and tilted support-sign-regular stress
+  obstructions.
+
+Sources checked in this pass:
+
+- Zhiheng Liu, "On Continuity Properties for Infinite Rectangle Packing",
+  arXiv:1705.02443.
+  <https://arxiv.org/abs/1705.02443>
+- David Ellsworth, "Squares in Squares: Older / Alternative Packings".
+  <https://kingbird.myphotos.cc/packing/squares_in_squares__compared.html>
+- Erich Friedman, "Packing Unit Squares in Squares: A Survey and New
+  Results", Electronic Journal of Combinatorics DS7.
+  <https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS7>
+- Hiroshi Nagamochi, "Packing Unit Squares in a Rectangle", Electronic Journal
+  of Combinatorics 12(1), R37 (2005).
+  <https://www.combinatorics.org/ojs/index.php/eljc/article/view/v12i1r37>
+- Baris Altunkaynak, "An Algebraic Approach to Rectangle Packing Problems".
+  <https://arxiv.org/abs/math/0403194>
+- Tarski-Seidenberg reference page used only for the projection reminder.
+  <https://planetmath.org/tarskiseidenbergtheorem>
 
 ## Fifth Pass: Algebraic Branches for Rectangles
 
