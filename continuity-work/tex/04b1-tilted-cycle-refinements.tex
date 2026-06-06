@@ -795,3 +795,41 @@ Corollary~\ref{cor:mixed-large-side-transitions-exported-support-sign}.  If
 both are exported, apply
 Corollary~\ref{cor:double-exported-side-transitions-support-offset-opposition}.
 \end{proof}
+
+\begin{corollary}[Clean tilted cycles have large support gates or repeated small gates]
+\label{cor:clean-tilted-cycles-large-support-or-repeated-small-gates}
+In the situation of
+Corollary~\ref{cor:clean-tilted-cycles-torque-gated-ratio-inversion}, at
+least one of the following alternatives holds.
+\begin{enumerate}
+\item There is a side-transition index whose two adjacent tangential
+coefficients are both larger than \(1/\sqrt2\), and this large side
+transition satisfies one of the two support-offset alternatives in
+Corollary~\ref{cor:clean-side-transitions-small-or-support-constrained}.
+\item There are at least two side-transition indices \(q\), read modulo \(m\),
+such that
+\[
+  \min\{|t_{q-1}|,|t_q|\}\leq\frac1{\sqrt2}.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:no-tangential-transitions-one-sign-tangency}, the clean
+cycle has one strict tangential sign and selected axes leaning to both
+horizontal sides.  Since no selected axis is vertical in the clean-cycle
+hypotheses, there are at least two side-transition indices.  This is the last
+assertion of
+Corollary~\ref{cor:no-tangential-transitions-one-sign-tangency}.
+
+If some side-transition index is not adjacent to a small tangency, then its
+two adjacent tangential coefficients are both larger than \(1/\sqrt2\).  The
+first alternative of
+Corollary~\ref{cor:clean-side-transitions-small-or-support-constrained} fails
+at that index, so one of its two support-offset alternatives holds.  This is
+the first displayed alternative here.
+
+Otherwise every side-transition index is adjacent to a small tangency.  Since
+there are at least two such indices, the second alternative holds.
+\end{proof}

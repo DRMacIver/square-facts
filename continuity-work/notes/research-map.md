@@ -152,7 +152,9 @@ sign or vanish together, and the zero case forces both selected normals into
 support-diagonal directions of the turning square.  The relaxed scalar
 witness also shows that large gates are not forced: every side transition can
 have one small adjacent tangency.  Thus the clean branch now splits into
-large support-constrained gates versus an all-small-gate placement problem.
+large support-constrained gates versus a repeated-small-gate placement
+problem; in the latter branch at least two side-transition indices are
+adjacent to small tangencies.
 
 ### 5. Dual Height-Slack Certificate
 

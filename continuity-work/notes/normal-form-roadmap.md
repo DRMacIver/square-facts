@@ -297,6 +297,10 @@ What is known:
   current clean side-transition normal form: each side transition either has
   a small adjacent tangency, or is large and satisfies one of the mixed- or
   double-export support-offset constraints;
+- `cor:clean-tilted-cycles-large-support-or-repeated-small-gates` globalizes
+  this around the cycle: every clean tilted cycle either has a
+  support-constrained large side gate, or has at least two side-transition
+  indices adjacent to a small tangency;
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -350,6 +354,7 @@ Primary labels:
 - `cor:mixed-large-side-transitions-exported-support-sign`
 - `cor:double-exported-side-transitions-support-offset-opposition`
 - `cor:clean-side-transitions-small-or-support-constrained`
+- `cor:clean-tilted-cycles-large-support-or-repeated-small-gates`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -437,11 +442,13 @@ large clean side gate is now in one of three local forms:
 
 The relaxed scalar witness in `tilted-cycle-relaxed-models.md` also shows that
 large gates are not forced by the scalar identities: all side transitions can
-have one small adjacent tangency.  Thus the next split is genuine.  Either a
-clean tilted cycle has a large side gate, where the transport/support taxonomy
-applies, or every side gate is small-adjacent, where the remaining proof must
-use contact realization, placement, or component coupling rather than more
-scalar closure.
+have one small adjacent tangency.  Thus the next split is genuine and is now
+recorded by
+`cor:clean-tilted-cycles-large-support-or-repeated-small-gates`: either a
+clean tilted cycle has a support-constrained large side gate, or it has at
+least two small-adjacent side-transition indices.  The repeated-small branch
+must use contact realization, placement, or component coupling rather than
+more scalar closure.
 
 ## Horizontal Selected-Axis Spans
 
