@@ -170,7 +170,8 @@ coefficients to have one strict sign, so the variation is carried by
 side-crossing axes.  In this one-sign regime,
 `cor:one-sign-tangency-opposite-weighted-side-biases` says that the
 `ell`-weighted and `|t|`-weighted horizontal biases of the selected axes point
-to opposite sides.  The clean-cycle packaging
+to opposite sides; `cor:one-sign-tangency-side-split-bias` expresses this as
+opposite winning side classes for the two weights.  The clean-cycle packaging
 `cor:clean-tilted-cycles-repeated-torque-opposition` then says that if
 vertical selected axes and outside angular compensation are also absent, the
 surviving side-crossing vertices must repeatedly realize the isolated

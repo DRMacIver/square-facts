@@ -206,6 +206,69 @@ Multiplying by \(-\varepsilon\) gives the second displayed identity.  Since
 least \(\sum_q(m_q)_y>0\).
 \end{proof}
 
+\begin{corollary}[One-sign tangency splits the selected sides]
+\label{cor:one-sign-tangency-side-split-bias}
+In the situation of
+Corollary~\ref{cor:one-sign-tangency-opposite-weighted-side-biases}, define
+\[
+  I_+=\{q:\varepsilon(m_q)_x>0\},
+  \qquad
+  I_-=\{q:\varepsilon(m_q)_x<0\}.
+\]
+Then both \(I_+\) and \(I_-\) are nonempty, and
+\[
+  \sum_{q\in I_+}\ell_q |(m_q)_x|
+  -
+  \sum_{q\in I_-}\ell_q |(m_q)_x|
+  =
+  \sum_q |t_q|(m_q)_y
+  >0,
+\]
+while
+\[
+  \sum_{q\in I_-}|t_q| |(m_q)_x|
+  -
+  \sum_{q\in I_+}|t_q| |(m_q)_x|
+  =
+  \sum_q \ell_q(m_q)_y
+  \geq
+  \sum_q(m_q)_y
+  >0 .
+\]
+Thus the side that wins the \(\ell\)-weighted horizontal projection is
+opposite to the side that wins the \(|t|\)-weighted horizontal projection.
+\end{corollary}
+
+\begin{proof}
+The first identity in
+Corollary~\ref{cor:one-sign-tangency-opposite-weighted-side-biases} is
+\[
+  \sum_q \ell_q\,\varepsilon(m_q)_x
+  =
+  \sum_q |t_q|(m_q)_y
+  >0 .
+\]
+Terms with \((m_q)_x=0\) vanish, and splitting the remaining terms according
+to the sign of \(\varepsilon(m_q)_x\) gives the first displayed side-split
+identity.
+
+The second identity in
+Corollary~\ref{cor:one-sign-tangency-opposite-weighted-side-biases} is
+\[
+  -\sum_q |t_q|\,\varepsilon(m_q)_x
+  =
+  \sum_q \ell_q(m_q)_y
+  \geq
+  \sum_q(m_q)_y
+  >0 .
+\]
+Again split the nonzero horizontal terms according to the sign of
+\(\varepsilon(m_q)_x\).  This gives the second side-split identity.
+
+Since both displayed differences are strictly positive, the positive and
+negative side classes must both be nonempty.
+\end{proof}
+
 \begin{corollary}[Tilted cycles have side or sign variation]
 \label{cor:tilted-cycles-side-or-sign-variation}
 In the situation of

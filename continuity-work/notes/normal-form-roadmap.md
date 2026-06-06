@@ -240,6 +240,10 @@ What is known:
   the selected axes and the `|t|`-weighted horizontal bias point to opposite
   sides, with the `|t|` bias quantitatively dominating the upward normal
   contribution;
+- `cor:one-sign-tangency-side-split-bias` rewrites the same fact by splitting
+  selected axes into the two horizontal sides relative to the tangential sign:
+  one side wins the `ell`-weighted projection, while the opposite side wins
+  the `|t|`-weighted projection;
 - equivalently for later use,
   `cor:tilted-cycles-side-or-sign-variation` packages this as a dichotomy:
   every directed tilted cycle has either tangential sign variation or
@@ -291,6 +295,7 @@ Primary labels:
 - `cor:one-sided-tilted-cycles-tangential-sign-change`
 - `cor:one-sign-tangency-forces-two-sided-axes`
 - `cor:one-sign-tangency-opposite-weighted-side-biases`
+- `cor:one-sign-tangency-side-split-bias`
 - `cor:tilted-cycles-side-or-sign-variation`
 - `cor:tilted-cycles-have-transition-indices`
 - `cor:no-tangential-transitions-one-sign-tangency`
@@ -344,10 +349,12 @@ side-crossing normal-turning vertices.  The one-sign case also has opposite
 weighted side biases by
 `cor:one-sign-tangency-opposite-weighted-side-biases`: the `ell`-weighted
 selected axes lean with the tangential sign, while the `|t|`-weighted selected
-axes lean against it.  A promising next lemma is to show that repeated
-isolated torque opposition cannot transport this bias reversal around all
-side-crossing vertices unless there is a vertical selected axis, a tangential
-transition, or an off-cycle/support-sign angular compensation term.
+axes lean against it.  The side-split version
+`cor:one-sign-tangency-side-split-bias` says this as a competition between the
+two strict side classes.  A promising next lemma is to show that repeated
+isolated torque opposition cannot transport this side-split bias reversal
+around all side-crossing vertices unless there is a vertical selected axis, a
+tangential transition, or an off-cycle/support-sign angular compensation term.
 
 ## Horizontal Selected-Axis Spans
 
