@@ -195,6 +195,30 @@ point or a one-sided endpoint of \(S\).  Hence some nonzero polynomial over
 \(F\) vanishes at \(b\).
 \end{proof}
 
+\begin{lemma}[Semialgebraic sets have algebraic points]
+\label{lem:semialgebraic-sets-have-algebraic-points}
+Let \(F\subset\mathbb R\) be a subfield, and let
+\(S\subseteq\mathbb R^n\) be a nonempty semialgebraic set defined over \(F\).
+Then \(S\) contains a point all of whose coordinates are algebraic over \(F\).
+\end{lemma}
+
+\begin{proof}
+We argue by induction on \(n\).  For \(n=1\), quantifier elimination and the
+usual one-dimensional form of semialgebraic sets write \(S\) as a finite union
+of points and intervals whose finite endpoints are algebraic over \(F\).  A
+nonempty point component already gives the claim.  A nonempty interval also
+contains a point algebraic over \(F\): take the midpoint of two finite
+algebraic endpoints, or an algebraic endpoint plus or minus \(1\), or \(0\)
+in the case of the whole line.
+
+For the induction step, project \(S\) to its first \(n-1\) coordinates.  The
+projection is a nonempty semialgebraic set over \(F\), so by induction it
+contains a point \(x\) whose coordinates are algebraic over \(F\).  The fibre
+of \(S\) over \(x\) is a nonempty one-variable semialgebraic set over the
+field \(F(x)\).  By the one-dimensional case, it contains a point algebraic
+over \(F(x)\), and hence algebraic over \(F\).
+\end{proof}
+
 \begin{corollary}[Algebraic jump data]
 \label{cor:threshold-jump-data-algebraic}
 For each fixed \(k\), if \(\mathcal T_k\) has a left jump at \(a\), then the
@@ -1495,6 +1519,46 @@ Fix \(k\geq1\) and \(Y>0\).  Among all \(k\)-packings whose vertical center
 span is at most \(Y\), no global minimizer of horizontal center span has
 positive horizontal span and vertical center span strictly less than \(Y\).
 \end{conjecture}
+
+\begin{corollary}[Algebraic inactive-minimizer witnesses]
+\label{cor:algebraic-inactive-minimizer-witnesses}
+If \(\mathcal T_k\) is discontinuous, then there are real algebraic numbers
+\[
+  A>0,\qquad Y>0
+\]
+and a labelled \(k\)-packing whose center coordinates and orientation
+coordinates \(c_i,s_i\) are all real algebraic, such that the packing has
+horizontal center span exactly \(A\), vertical center span strictly less than
+\(Y\), and horizontal center span \(A\) is minimal among all \(k\)-packings
+with vertical center span at most \(Y\).
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:equivalent-discontinuity-forms}, a discontinuity gives
+a nondegenerate flat interval at a positive value.  Choose a nonempty open
+subinterval of such a flat interval whose endpoints \(u<v\) and constant
+height \(A>0\) are real algebraic; this is possible by
+Corollary~\ref{cor:threshold-flat-interval-data-algebraic}.  Choose real
+algebraic numbers
+\[
+  u<B<Y<v .
+\]
+Since \(\mathcal T_k(B)=A\), the set of labelled \(k\)-packings in
+\(R_{B,A}\), written in center variables and orientation variables
+\((c_i,s_i)\), is a nonempty semialgebraic set over the real algebraic
+numbers.  By
+Lemma~\ref{lem:semialgebraic-sets-have-algebraic-points}, it contains a
+packing all of whose center and orientation coordinates are real algebraic.
+Reflect this packing across the diagonal.  The reflected packing has centers
+in \(R_{A,B}\), hence vertical center span at most \(B<Y\), and it still has
+real algebraic data.
+
+It remains to check the minimality of the horizontal span.  Since
+\(\mathcal T_k(Y)=A\), symmetry says that the least possible horizontal span
+among all \(k\)-packings with vertical span at most \(Y\) is \(A\).  The
+reflected packing has horizontal span at most \(A\), so its horizontal span is
+exactly \(A\), and it is an inactive width minimizer with algebraic data.
+\end{proof}
 
 \begin{corollary}[Inactive-minimizer exclusion is equivalent to continuity]
 \label{cor:inactive-minimizer-exclusion-equivalent-continuity}
@@ -5694,6 +5758,10 @@ algebraic arcs, and the jump width, jump height, and left limit would all be
 real algebraic numbers.  Positive flat intervals are likewise finite algebraic
 features by Corollary~\ref{cor:threshold-flat-interval-data-algebraic}: for
 fixed \(k\), their endpoints and constant threshold value are real algebraic.
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses} strengthens this
+from scalar data to packing data: if a discontinuity exists, then there is an
+inactive width-minimizer witness whose center coordinates and orientation
+coordinates are all real algebraic.
 In particular,
 Corollary~\ref{cor:countably-many-bad-widths} shows that the widths at which
 any threshold function can jump form a countable algebraic set, and every
