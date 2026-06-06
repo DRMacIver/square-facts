@@ -2556,6 +2556,74 @@ square, so a horizontal selected side axis makes that endpoint square have a
 horizontal side axis.
 \end{proof}
 
+\begin{lemma}[Horizontal selected margins are projection equalities]
+\label{lem:horizontal-selected-margins-projection-equalities}
+Let
+\[
+  g_e=(P_j-P_i)\cdot n_e-h_i(n_e)-h_j(n_e)
+\]
+be an active side-axis margin, and suppose that \(n_e\) is horizontal.  Write
+\(h_r^x=h_r(e_x)\) for the horizontal support radius of \(Q_r\).  Then
+\[
+  |x_j-x_i|=h_i^x+h_j^x .
+\]
+Moreover one endpoint square supplies the selected horizontal side axis, so
+that endpoint has horizontal support radius \(1/2\).  Consequently
+\[
+  1\leq |x_j-x_i|\leq \frac12+\frac1{\sqrt2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since \(n_e\) is horizontal, \(n_e=\pm e_x\).  The support radius is even in
+the direction, so \(h_r(n_e)=h_r(e_x)=h_r^x\).  The active equality \(g_e=0\)
+therefore gives
+\[
+  \pm(x_j-x_i)=h_i^x+h_j^x .
+\]
+The right hand side is positive, hence taking absolute values gives the
+displayed projection equality.
+
+The selected axis \(n_e\) is a side axis of one of the two endpoint squares.
+For that square the support radius in its own side-axis direction is \(1/2\).
+Every unit square has horizontal support radius in
+\([1/2,1/\sqrt2]\), giving the stated bounds.
+\end{proof}
+
+\begin{corollary}[Acyclic stress paths are signed projection-touching chains]
+\label{cor:acyclic-stress-paths-signed-projection-touching}
+In the situation of
+Corollary~\ref{cor:acyclic-side-axis-alternatives-force-horizontal-selected-paths},
+let
+\[
+  i_0,i_1,\ldots,i_m
+\]
+be the left-to-right path supplied there, and write \(h_i^x\) for the
+horizontal support radius of \(Q_i\).  Then for each \(0\leq q<m\) there is a
+sign \(\epsilon_q\in\{-1,1\}\) such that
+\[
+  x_{i_{q+1}}-x_{i_q}
+  =
+  \epsilon_q\bigl(h_{i_q}^x+h_{i_{q+1}}^x\bigr).
+\]
+Thus every edge of the stress path is a horizontal projection-touching contact.
+If a subpath also satisfies the isolation and exposed-endpoint hypotheses of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze}, then
+the signed coefficient test of that proposition applies to the subpath.
+\end{corollary}
+
+\begin{proof}
+Every edge of the path has horizontal selected side axis by
+Corollary~\ref{cor:acyclic-side-axis-alternatives-force-horizontal-selected-paths}.
+Apply
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities} to each
+edge.  The sign \(\epsilon_q\) records whether the next center lies to the
+right or to the left of the previous one.  The final sentence is just the
+specialization of
+Proposition~\ref{prop:signed-horizontal-lock-path-coefficient-squeeze} to the
+resulting signed projection-touching chain.
+\end{proof}
+
 \begin{corollary}[Tree stress edges are horizontal cut fluxes]
 \label{cor:tree-stress-edges-carry-cut-flux}
 In the situation of
@@ -3153,6 +3221,10 @@ turns this stress into a concrete left-to-right path of active contacts whose
 selected side axes are horizontal; this is weaker than horizontal locking, but
 it already forces every edge of the path to be incident to a square with a
 horizontal side axis.
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching} records the
+corresponding scalar consequence: the same path is a signed chain of
+horizontal projection-touching contacts, so the later signed-path squeezing
+tests apply whenever the surrounding contacts do not interfere.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -7882,6 +7954,13 @@ Corollary~\ref{cor:forest-side-axis-alternatives-force-horizontal-spans}.
 Equivalently, such an acyclic branch must contain a left-to-right path of
 active contacts with horizontal selected axes, by
 Corollary~\ref{cor:acyclic-side-axis-alternatives-force-horizontal-selected-paths}.
+By
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching}, this path
+also satisfies signed horizontal projection-touching equations.  This connects
+the variational obstruction directly to the later coefficient tests for signed
+horizontal paths; the remaining issue is not the path geometry itself, but
+whether other contacts attached to the path obstruct the corresponding
+squeeze.
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
