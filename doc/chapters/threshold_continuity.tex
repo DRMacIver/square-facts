@@ -634,6 +634,57 @@ point \(a\), every threshold-realizing component at height \(\mathcal T_k(a)\)
 would have to fail this local squeezing property; otherwise
 Proposition~\ref{prop:squeezing-criterion} would remove the jump.
 
+\begin{conjecture}[Global center-span squeeze]
+\label{conj:global-center-span-squeeze}
+Let a finite packing of unit squares have horizontal center span \(a>0\) and
+vertical center span \(b\).  For every \(\varepsilon>0\), there is a
+\(\delta>0\) and a packing of the same number of unit squares whose horizontal
+center span is at most \(a-\delta\) and whose vertical center span is at most
+\(b+\varepsilon\).
+\end{conjecture}
+
+This conjecture is stronger than what Proposition~\ref{prop:squeezing-criterion}
+needs, because it asks for every finite packing to be replaceable by a slightly
+narrower one, not just for one threshold-realizing packing at each threshold
+point.  If it holds, then all the threshold functions \(\mathcal T_k\) are
+continuous.  Conversely, a discontinuity would have to be witnessed by a
+packing that is horizontally incompressible in this center-span sense.
+
+The convention that \(R_{a,b}\) constrains centers, rather than the whole unit
+squares, is what makes the conjecture plausible: a left squeeze does not have
+to preserve any boundary clearance of the square bodies.  The remaining problem
+is entirely mutual non-overlap.  The replacement packing in the conjecture need
+not preserve the old contact graph, the old orientations, or even the old center
+order; preserving those data is a useful diagnostic, but it should not be
+confused with the global question.
+
+There is also a simple trap here.  One might hope to stretch the center
+configuration vertically and then compress it horizontally, keeping all
+orientations fixed.  Vertical stretching alone is not monotone for arbitrary
+oriented squares.  For example, take two squares with common side axes
+\[
+  u=\left(\frac{\sqrt3}{2},\frac12\right),
+  \qquad
+  v=\left(-\frac12,\frac{\sqrt3}{2}\right),
+\]
+and center difference
+\[
+  d=u-\frac45v .
+\]
+In the common \((u,v)\)-coordinates this has projections \(1\) and \(-4/5\), so
+the two squares are separated by the \(u\)-axis.  After applying the vertical
+stretch \(S(x,y)=(x,11y/10)\), the projections become
+\[
+  S(d)\cdot u=1+\frac{5-4\sqrt3}{200}<1,
+  \qquad
+  S(d)\cdot v=-\frac45+\frac{5\sqrt3-12}{200},
+\]
+whose second absolute value is still \(<1\).  Thus the two squares overlap if
+their orientations are kept fixed.  Any proof of
+Conjecture~\ref{conj:global-center-span-squeeze} must therefore use rotations,
+contact changes, or a more global replacement construction; a purely
+fixed-orientation affine monotonicity argument is not enough.
+
 \begin{proposition}[Rotation squeezing]
 \label{prop:rotation-squeezing}
 Let \(a>0\), and let a finite packing have center set \(C\subset R_{a,b}\).

@@ -57,7 +57,20 @@ Resolve whether the one-variable threshold functions
 Chapter `threshold_continuity` proves the compactness/right-continuity
 principle, semialgebraic finiteness of the jump set for each fixed `k`, exact
 continuity for `k <= 4`, two all-`k` exact strip ranges, and several local
-squeezing criteria.  The finite-order local problem is complete in the
+squeezing criteria.  The main clean route is now the global center-span squeeze
+conjecture: every finite packing with center spans `(a,b)` should be
+replaceable, for every `epsilon > 0`, by a packing of the same cardinality with
+center spans `(a - delta, b + epsilon)` for some `delta > 0`.  This is stronger
+than needed for continuity, but it is the right non-atlas-shaped target: a proof
+would settle all `T_k` at once, while a failure would identify a genuinely
+horizontally incompressible finite packing.  The center-rectangle convention
+removes boundary-clearance issues for the square bodies, but not mutual-contact
+issues; even vertical stretching of centers can create overlaps when square
+orientations are fixed.  Thus a proof must allow rotations, contact changes, or
+a replacement construction rather than relying on fixed-orientation affine
+monotonicity.
+
+The finite-order local problem is complete in the
 following sense: continuity at a point is equivalent to the existence of one
 threshold-realizing packing with horizontal slack or a finite-order pathwise
 squeeze.  A counterexample is now forced into a narrow shape: it must have a
@@ -140,6 +153,9 @@ fixed-orientation affine-squeeze filter.
 
 Concrete subquestions:
 
+- Is the global center-span squeeze conjecture true?  If it is false, what is
+  the smallest horizontally incompressible packing, and can it be promoted to an
+  actual discontinuity of some `T_k`?
 - Does every threshold point admit at least one threshold-realizing packing
   with horizontal slack or a finite-order pathwise squeeze?
 - Can failure of the rotating-squeeze LP be converted, via Farkas duality, into
