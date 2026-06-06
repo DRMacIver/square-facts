@@ -218,10 +218,11 @@ collected 80 jump-wall-shaped candidates, all with a horizontal-lock span and a
 non-rising contact; with fixed-axis enumeration disabled they report
 `too-many-axis-choices`.  The new summaries classify all 80 as
 `lock-topology-spanning-lock-axis-path` and
-`scalar-grid-capacity-no-jump`.  A full check of the first `k = 8` candidate
-gives an LP obstruction, but its stress certificate only uses the underlying
-axis-parallel locked row, and the floored grid capacity at its dimensions is
-already 12, so it is not threshold-jump evidence.
+`scalar-grid-capacity-no-jump`; the signed path diagnostic classifies the
+underlying locked rows as `lock-path-coefficient-extreme`.  A full check of
+the first `k = 8` candidate gives an LP obstruction, but its stress certificate
+only uses the underlying axis-parallel locked row, and the floored grid
+capacity at its dimensions is already 12, so it is not threshold-jump evidence.
 The mixed variant
 `--mixed-horizontal-lock-probes --trials 1000 --k-min 7 --k-max 12 --seed 20260616 --candidate-limit 300 --max-obstructions 0`
 replaces the exact row by an alternating row of axis-parallel and tilted
@@ -230,8 +231,9 @@ squares.  It diagnosed 300 jump-wall-shaped candidates, all
 span.  All 300 were still
 `vertical-stretch-non-rising-contact` and `affine-obstruction`; the new
 summaries classify all 300 as `lock-topology-spanning-lock-mixed-path` and
-`scalar-grid-capacity-no-jump`, so this run separates the useful rotating test
-from the weaker fixed-orientation filters.
+`lock-path-coefficient-squeezable`, while the scalar summary classifies all
+300 as `scalar-grid-capacity-no-jump`, so this run separates the useful
+rotating and signed-path tests from the weaker fixed-orientation filters.
 The book now also proves that the basic three-square mixed horizontal-lock
 path, every isolated monotone projection-touching chain, and every isolated
 signed horizontal-lock path with a reducible nonzero endpoint coefficient are

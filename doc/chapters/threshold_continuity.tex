@@ -3481,7 +3481,9 @@ shaped horizontal-lock candidates, all with a non-rising contact and all too
 large for fixed-axis enumeration under that cap.  The topology summary
 classified all \(80\) spanning horizontal-lock components as all-axis paths,
 and the scalar summary classified all \(80\) candidates as
-\texttt{grid-capacity-no-jump}.  A full fixed-axis check of the first \(k=8\)
+\texttt{grid-capacity-no-jump}.  The signed path diagnostic classifies the
+underlying locked rows as coefficient-extreme, exactly as expected for
+axis-parallel rows.  A full fixed-axis check of the first \(k=8\)
 candidate gives an LP obstruction, but the stress certificate uses only the
 underlying axis-parallel locked row.  This is still a false threshold
 obstruction: at width \(2\) and height \(3.196\ldots\), the floored grid
@@ -3506,9 +3508,11 @@ obstructions and had a non-rising contact for the weaker fixed-orientation
 tests.  The horizontal-lock diagnostic reported a spanning horizontal-lock
 component in all \(300\) cases; the topology summary classified all \(300\)
 as mixed spanning paths, and the scalar summary classified all \(300\) as
-\texttt{grid-capacity-no-jump}.  Thus a mixed horizontal-lock span is not, by
-itself, a plausible jump mechanism; it still has to evade the stronger
-rotating-squeeze deformation and the basic scalar shelf filters.  This is
+\texttt{grid-capacity-no-jump}.  With the signed path diagnostic, all \(300\)
+spanning paths are also \texttt{coefficient-squeezable}.  Thus a mixed
+horizontal-lock span is not, by itself, a plausible jump mechanism; it still
+has to evade the stronger rotating-squeeze deformation and the basic scalar
+shelf filters.  This is
 consistent with
 Proposition~\ref{prop:mixed-horizontal-lock-triple-squeezes} and
 Propositions~\ref{prop:alternating-horizontal-lock-chain-squeezes}

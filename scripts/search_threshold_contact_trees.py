@@ -12,8 +12,9 @@ tests, and the horizontal-lock potential-cycle test.
 It also has targeted exact and mixed horizontal-lock probe modes for testing
 the spanning-lock obstruction branch.  Their random branch attachments can be
 restricted to preserve the initial locked row's horizontal support.  The
-summary also reports the topology of any horizontal-lock components and the
-basic floored-grid capacity necessary condition for a threshold jump.
+summary also reports the topology of any horizontal-lock components, the
+signed-path coefficient test for simple spanning lock paths, and the basic
+floored-grid capacity necessary condition for a threshold jump.
 
 The script is exploratory only: it does not import witnesses, update atlas
 CSVs, or participate in atlas closure.
@@ -57,6 +58,14 @@ class LockTopology:
     spanning_sizes: tuple[int, ...] = ()
     spanning_edges: tuple[int, ...] = ()
     spanning_tilted_squares: tuple[int, ...] = ()
+
+
+@dataclass(frozen=True)
+class LockPathCoefficient:
+    status: str
+    path: tuple[int, ...] = ()
+    coefficients: tuple[int, ...] = ()
+    support_radii: tuple[float, ...] = ()
 
 
 def diagnostic_status(prefix: str, status: str) -> str:
@@ -447,12 +456,30 @@ def has_horizontal_axis(square: Square, axis_tolerance: float) -> bool:
     return any(abs(float(axis[1])) <= axis_tolerance for axis in square.axes)
 
 
+def horizontal_support_radius(square: Square) -> float:
+    return 0.5 * (abs(float(square.axes[0][0])) + abs(float(square.axes[1][0])))
+
+
+def horizontal_locked_edges(
+    packing: Packing,
+    contact_tolerance: float,
+    axis_tolerance: float,
+) -> list[tuple[int, int]]:
+    locked_edges: list[tuple[int, int]] = []
+    for choices in contact_choice_lists(packing, contact_tolerance):
+        if all(
+            abs(float(choice.direction[1])) <= axis_tolerance
+            for choice in choices
+        ):
+            locked_edges.append(choices[0].pair)
+    return locked_edges
+
+
 def horizontal_lock_topology(
     packing: Packing,
     contact_tolerance: float,
     axis_tolerance: float = 1e-9,
 ) -> LockTopology:
-    contact_lists = contact_choice_lists(packing, contact_tolerance)
     square_count = len(packing.squares)
     parent = list(range(square_count))
 
@@ -468,15 +495,11 @@ def horizontal_lock_topology(
         if root_i != root_j:
             parent[root_j] = root_i
 
-    locked_edges: list[tuple[int, int]] = []
-    for choices in contact_lists:
-        if all(
-            abs(float(choice.direction[1])) <= axis_tolerance
-            for choice in choices
-        ):
-            i, j = choices[0].pair
-            locked_edges.append((i, j))
-            union(i, j)
+    locked_edges = horizontal_locked_edges(
+        packing, contact_tolerance, axis_tolerance
+    )
+    for i, j in locked_edges:
+        union(i, j)
 
     if not locked_edges:
         return LockTopology("no-locks", 0, 0)
@@ -540,6 +563,126 @@ def horizontal_lock_topology(
         tuple(sizes),
         tuple(edges),
         tuple(tilted_counts),
+    )
+
+
+def spanning_lock_path_coefficient(
+    packing: Packing,
+    contact_tolerance: float,
+    axis_tolerance: float = 1e-9,
+) -> LockPathCoefficient:
+    locked_edges = horizontal_locked_edges(
+        packing, contact_tolerance, axis_tolerance
+    )
+    if not locked_edges:
+        return LockPathCoefficient("no-locks")
+
+    square_count = len(packing.squares)
+    parent = list(range(square_count))
+
+    def find(index: int) -> int:
+        while parent[index] != index:
+            parent[index] = parent[parent[index]]
+            index = parent[index]
+        return index
+
+    def union(i: int, j: int) -> None:
+        root_i = find(i)
+        root_j = find(j)
+        if root_i != root_j:
+            parent[root_j] = root_i
+
+    for i, j in locked_edges:
+        union(i, j)
+
+    left_roots = {find(index) for index in packing.exposed_left}
+    right_roots = {find(index) for index in packing.exposed_right}
+    spanning_roots = sorted(left_roots & right_roots)
+    if not spanning_roots:
+        return LockPathCoefficient("no-spanning-lock")
+    if len(spanning_roots) > 1:
+        return LockPathCoefficient("multiple-spanning-locks")
+
+    root = spanning_roots[0]
+    vertices = [index for index in range(square_count) if find(index) == root]
+    adjacency: dict[int, list[int]] = {index: [] for index in vertices}
+    edge_count = 0
+    for i, j in locked_edges:
+        if find(i) != root:
+            continue
+        adjacency[i].append(j)
+        adjacency[j].append(i)
+        edge_count += 1
+
+    if edge_count != len(vertices) - 1:
+        return LockPathCoefficient("not-simple-path")
+    if any(len(neighbors) > 2 for neighbors in adjacency.values()):
+        return LockPathCoefficient("not-simple-path")
+
+    left_vertices = [index for index in vertices if index in packing.exposed_left]
+    right_vertices = [index for index in vertices if index in packing.exposed_right]
+    if len(left_vertices) != 1 or len(right_vertices) != 1:
+        return LockPathCoefficient("nonunique-exposed-path")
+    start = left_vertices[0]
+    end = right_vertices[0]
+    if start == end:
+        return LockPathCoefficient("degenerate-path")
+
+    path = [start]
+    previous: int | None = None
+    current = start
+    while current != end:
+        candidates = [
+            neighbor for neighbor in adjacency[current] if neighbor != previous
+        ]
+        if len(candidates) != 1:
+            return LockPathCoefficient("path-reconstruction-failed")
+        previous = current
+        current = candidates[0]
+        path.append(current)
+        if len(path) > len(vertices):
+            return LockPathCoefficient("path-reconstruction-failed")
+
+    if len(path) != len(vertices):
+        return LockPathCoefficient("not-simple-path")
+
+    epsilons: list[int] = []
+    for i, j in zip(path, path[1:]):
+        dx = packing.squares[j].x - packing.squares[i].x
+        if abs(dx) <= axis_tolerance:
+            return LockPathCoefficient("zero-horizontal-step", tuple(path))
+        epsilons.append(1 if dx > 0 else -1)
+
+    coefficients = [epsilons[0]]
+    for left, right in zip(epsilons, epsilons[1:]):
+        coefficients.append(left + right)
+    coefficients.append(epsilons[-1])
+    support_radii = [
+        horizontal_support_radius(packing.squares[index]) for index in path
+    ]
+
+    root2_support = 1.0 / math.sqrt(2.0)
+    for coefficient, support in zip(coefficients, support_radii, strict=True):
+        if coefficient > 0 and support > 0.5 + axis_tolerance:
+            return LockPathCoefficient(
+                "coefficient-squeezable",
+                tuple(path),
+                tuple(coefficients),
+                tuple(support_radii),
+            )
+        if coefficient < 0 and support < root2_support - axis_tolerance:
+            return LockPathCoefficient(
+                "coefficient-squeezable",
+                tuple(path),
+                tuple(coefficients),
+                tuple(support_radii),
+            )
+
+    return LockPathCoefficient(
+        "coefficient-extreme",
+        tuple(path),
+        tuple(coefficients),
+        tuple(support_radii),
     )
 
 
@@ -709,12 +852,14 @@ def main() -> None:
     vertical_summary: Counter[str] = Counter()
     affine_summary: Counter[str] = Counter()
     lock_topology_summary: Counter[str] = Counter()
+    lock_path_summary: Counter[str] = Counter()
     grid_capacity_summary: Counter[str] = Counter()
     examples: dict[str, tuple[int, Candidate]] = {}
     potential_examples: dict[str, tuple[int, Candidate, PotentialCycleResult]] = {}
     vertical_examples: dict[str, tuple[int, Candidate]] = {}
     affine_examples: dict[str, tuple[int, Candidate]] = {}
     lock_topology_examples: dict[str, tuple[int, Candidate, LockTopology]] = {}
+    lock_path_examples: dict[str, tuple[int, Candidate, LockPathCoefficient]] = {}
     grid_capacity_examples: dict[str, tuple[int, Candidate]] = {}
     obstruction_count = 0
     valid_count = 0
@@ -802,6 +947,14 @@ def main() -> None:
                 lock_topology_examples.setdefault(
                     lock_topology.status, (square_count, candidate, lock_topology)
                 )
+                lock_path = spanning_lock_path_coefficient(
+                    candidate.packing,
+                    args.contact_tolerance,
+                )
+                lock_path_summary[lock_path.status] += 1
+                lock_path_examples.setdefault(
+                    lock_path.status, (square_count, candidate, lock_path)
+                )
                 potential = potential_cycle_result(
                     candidate.packing,
                     args.contact_tolerance,
@@ -888,6 +1041,8 @@ def main() -> None:
         print(f"  {diagnostic_status('affine', status)}: {count}")
     for status, count in sorted(lock_topology_summary.items()):
         print(f"  lock-topology-{status}: {count}")
+    for status, count in sorted(lock_path_summary.items()):
+        print(f"  lock-path-{status}: {count}")
     for status, count in sorted(grid_capacity_summary.items()):
         print(f"  scalar-{status}: {count}")
     for status, (square_count, candidate) in sorted(examples.items()):
@@ -967,6 +1122,24 @@ def main() -> None:
             f"spanning_sizes={lock_topology.spanning_sizes} "
             f"spanning_edges={lock_topology.spanning_edges} "
             f"spanning_tilted_squares={lock_topology.spanning_tilted_squares}"
+        )
+    for status, (
+        square_count,
+        candidate,
+        lock_path,
+    ) in sorted(lock_path_examples.items()):
+        print(
+            f"  example lock-path-{status}: "
+            f"k={square_count} "
+            f"width={candidate.packing.width:.6g} "
+            f"height={candidate.packing.height:.6g} "
+            f"left={candidate.packing.exposed_left} "
+            f"right={candidate.packing.exposed_right} "
+            f"contacts={candidate.contacts} "
+            f"axis_choices={candidate.axis_choices} "
+            f"path={lock_path.path} "
+            f"coefficients={lock_path.coefficients} "
+            f"support_radii={tuple(round(value, 6) for value in lock_path.support_radii)}"
         )
     for status, (square_count, candidate) in sorted(grid_capacity_examples.items()):
         capacity = (math.floor(candidate.packing.width) + 1) * (
