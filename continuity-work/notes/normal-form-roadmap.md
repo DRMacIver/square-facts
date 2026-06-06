@@ -647,6 +647,11 @@ The first filter is
 opens every one-contact-compatible bad-normal contact by positive
 selected-square work, the one-contact alternative is gone and only mixed
 two-contact or balanced three-contact external cores remain.
+The second filter is
+`prop:mixed-two-contact-cores-determinant-gate`: a mixed two-contact core
+must be an opposite-normal pair satisfying the side-specific work signs and
+the determinant inequality
+`(n_{b_+})_x A_{b_-} - (n_{b_-})_x A_{b_+} <= 0`.
 Writing `c = 1/2 + 1/sqrt(2)`, the integer contact-count condition is empty
 in the explicit span intervals
 `(0,1)`, `(c,2)`, `(2c,3)`, `(3c,4)`, and `(4c,5)`; by

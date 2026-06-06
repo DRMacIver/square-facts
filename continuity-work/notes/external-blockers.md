@@ -266,9 +266,9 @@ component's allowed inward translation; a two-contact core needs one such
 work-nonpositive normal and a compensating opposite normal; and a genuine
 three-contact core is a positive balanced circuit in the
 `(A_b, (n_b)_x)` plane.
-The next geometric attack should use the explicit `A_b` formula to compare
-the blocker normal with the projection-chain squeeze velocity and with the
-angular direction of the selected corridor square.
+The next geometric attack should use the explicit `A_b` formula to eliminate
+bad-normal one-contact candidates and determinant-gated mixed pairs, leaving
+only balanced three-contact circuits.
 This first reduction is now isolated in
 `def:one-contact-compatible-external-blockers`,
 `cor:one-contact-external-cores-explicit`, and
@@ -277,6 +277,14 @@ and corridor-work formulas, a one-contact core is exactly a bad-normal contact
 whose selected-square work is nonpositive.  If the chosen corridor squeeze
 makes all such bad-normal work positive, the clean external branch is forced
 into the mixed two-contact or balanced three-contact alternatives.
+The mixed two-contact branch now has the analogous determinant filter in
+`def:mixed-pair-determinant`,
+`prop:mixed-two-contact-cores-determinant-gate`, and
+`cor:no-determinant-gate-no-mixed-two-contact-core`: for opposite-normal
+contacts \(b_+,b_-\), with \((n_{b_+})_x>0>(n_{b_-})_x\), the gate is
+`Delta = (n_{b_+})_x A_{b_-} - (n_{b_-})_x A_{b_+} <= 0`, together with the
+side-specific work signs.  If no such pair exists, the external branch is
+forced to the balanced three-contact circuit.
 
 A remaining positive-time statement may still be useful in less clean
 branches:

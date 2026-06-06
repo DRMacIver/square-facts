@@ -199,6 +199,11 @@ The one-contact part is now filtered by
 `cor:one-contact-external-cores-explicit` and
 `cor:no-bad-normal-work-no-one-contact-core`: only bad-normal contacts with
 nonpositive selected-square work can support a one-contact core.
+The mixed two-contact branch is filtered by
+`prop:mixed-two-contact-cores-determinant-gate` and
+`cor:no-determinant-gate-no-mixed-two-contact-core`: an opposite-normal pair
+must satisfy the side-specific work signs and
+`\Delta=(n_{b_+})_xA_{b_-}-(n_{b_-})_xA_{b_+}\le 0`.
 
 Target theorem shape:
 
@@ -235,7 +240,9 @@ Useful local data to extract:
   component cone;
 - in the two-contact branch, which contact supplies nonpositive corridor work
   and which supplies the component-translation sign compensation, using
-  `lem:external-blocker-corridor-work-formula` to interpret the work term;
+  `lem:external-blocker-corridor-work-formula` to interpret the work term and
+  `prop:mixed-two-contact-cores-determinant-gate` to check the multiplier
+  ratio;
 - before the two-contact branch, whether the selected corridor squeeze makes
   all one-contact-compatible bad-normal work positive, which would remove the
   one-contact alternative by `cor:no-bad-normal-work-no-one-contact-core`;

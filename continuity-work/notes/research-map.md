@@ -110,7 +110,10 @@ rather than abstract `c_b` signs.  The paired formula
 nonpositive `A_b` condition into selected center and angular work.  The
 one-contact filter `cor:no-bad-normal-work-no-one-contact-core` records the
 first concrete target: make every bad-normal contact have positive selected
-work, then the external obstruction must be at least two-contact.
+work, then the external obstruction must be at least two-contact.  The
+mixed-pair determinant gate
+`prop:mixed-two-contact-cores-determinant-gate` gives the next target before
+the balanced three-contact case.
 
 ### 4. Tilted Cycles
 

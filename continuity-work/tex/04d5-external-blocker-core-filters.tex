@@ -77,3 +77,128 @@ assumption that all one-contact-compatible blocker contacts have \(A_b>0\).
 The remaining alternatives are exactly the second and third alternatives in
 Corollary~\ref{cor:external-blocker-core-trichotomy}.
 \end{proof}
+
+\begin{definition}[Mixed-pair determinant]
+\label{def:mixed-pair-determinant}
+In the normal-coordinate setting of
+Corollary~\ref{cor:external-blocker-cores-normal-coordinates}, let
+\(b_+\) and \(b_-\) be two external blocker contacts incident to the same
+off-corridor component, with
+\[
+  (n_{b_+})_x>0,\qquad (n_{b_-})_x<0 .
+\]
+Their \emph{mixed-pair determinant} is
+\[
+  \Delta(b_+,b_-)
+  =
+  (n_{b_+})_x A_{b_-}-(n_{b_-})_x A_{b_+}.
+\]
+\end{definition}
+
+\begin{proposition}[Mixed two-contact cores pass a determinant gate]
+\label{prop:mixed-two-contact-cores-determinant-gate}
+In the setting of
+Corollary~\ref{cor:external-blocker-cores-normal-coordinates}, suppose a
+genuine mixed two-contact core is supported on contacts \(b_+\) and \(b_-\),
+where
+\[
+  (n_{b_+})_x>0,\qquad (n_{b_-})_x<0 .
+\]
+Then
+\[
+  \Delta(b_+,b_-)\leq0.
+\]
+More precisely:
+\begin{enumerate}
+\item If the off-corridor component is interior, this determinant condition
+is exactly the nonpositive \(A\)-work condition after the \(c\)-balance fixes
+the multiplier ratio.
+\item If the component is left-only, then a genuine mixed core has
+\[
+  A_{b_+}\leq0,\qquad A_{b_-}>0,
+\]
+and positive multipliers satisfying the left-only mixed inequalities exist
+if and only if \(\Delta(b_+,b_-)\leq0\).
+\item If the component is right-only, then a genuine mixed core has
+\[
+  A_{b_-}\leq0,\qquad A_{b_+}>0,
+\]
+and positive multipliers satisfying the right-only mixed inequalities exist
+if and only if \(\Delta(b_+,b_-)\leq0\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+  c_+=(n_{b_+})_x>0,\qquad c_-=(n_{b_-})_x<0,
+\]
+and \(A_+=A_{b_+}\), \(A_-=A_{b_-}\).
+
+For an interior component, the \(c\)-balance forces
+\[
+  \frac{\lambda_-}{\lambda_+}=\frac{c_+}{-c_-}.
+\]
+The \(A\)-work condition is therefore
+\[
+  A_+ + \frac{c_+}{-c_-} A_- \leq0.
+\]
+Multiplying by the positive number \(-c_-\) gives
+\[
+  c_+A_- - c_-A_+ \leq0,
+\]
+which is \(\Delta(b_+,b_-)\leq0\).
+
+For a left-only component,
+Proposition~\ref{prop:two-contact-blocker-cores-mixed} labels the genuine
+mixed core so that \(A_+\leq0,c_+>0\) and \(A_->0,c_-<0\).  Put
+\(t=\lambda_-/\lambda_+>0\).  The two inequalities are
+\[
+  A_+ + tA_-\leq0,\qquad c_+ + tc_-\leq0.
+\]
+Since \(A_->0\) and \(c_-<0\), such a positive \(t\) exists exactly when
+\[
+  \frac{c_+}{-c_-}\leq\frac{-A_+}{A_-},
+\]
+which is again \(c_+A_- - c_-A_+\leq0\).
+
+For a right-only component,
+Proposition~\ref{prop:two-contact-blocker-cores-mixed} gives
+\(A_-\leq0,c_-<0\) and \(A_+>0,c_+>0\).  Put
+\(t=\lambda_+/\lambda_->0\).  The two inequalities are
+\[
+  A_- + tA_+\leq0,\qquad c_- + tc_+\geq0.
+\]
+Since \(A_+>0\) and \(c_+>0\), such a positive \(t\) exists exactly when
+\[
+  \frac{-c_-}{c_+}\leq\frac{-A_-}{A_+},
+\]
+which is equivalent to \(c_+A_- - c_-A_+\leq0\).
+\end{proof}
+
+\begin{corollary}[No determinant gate, no mixed two-contact core]
+\label{cor:no-determinant-gate-no-mixed-two-contact-core}
+In the setting of
+Corollary~\ref{cor:clean-external-residuals-need-zero-time-dual-obstruction},
+fix the corridor squeeze and the compatible side-axis charts.  Suppose no
+opposite-normal pair of external blocker contacts incident to one
+off-corridor component satisfies the side-appropriate work signs from
+Proposition~\ref{prop:mixed-two-contact-cores-determinant-gate} together with
+\[
+  \Delta(b_+,b_-)\leq0.
+\]
+Then the clean external obstruction cannot be a genuine mixed two-contact
+core.  If, in addition, every one-contact-compatible external blocker contact
+has \(A_b>0\), then the clean external obstruction must be a balanced
+three-contact core.
+\end{corollary}
+
+\begin{proof}
+The first assertion is the contrapositive of
+Proposition~\ref{prop:mixed-two-contact-cores-determinant-gate}.  The second
+also uses
+Corollary~\ref{cor:no-bad-normal-work-no-one-contact-core}, which removes the
+one-contact alternative.  The trichotomy of
+Corollary~\ref{cor:external-blocker-core-trichotomy} then leaves only the
+balanced three-contact alternative.
+\end{proof}
