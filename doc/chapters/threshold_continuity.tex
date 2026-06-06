@@ -1286,6 +1286,41 @@ among all \(k\)-packings with vertical span at most \(Y\).  This contradicts
 Conjecture~\ref{conj:no-inactive-width-minimizers}.
 \end{proof}
 
+\begin{proposition}[Inactive width minimizers are horizontally braced]
+\label{prop:inactive-width-minimizers-horizontally-braced}
+Let a \(k\)-packing have horizontal center span \(A>0\) and vertical center
+span \(B<Y\).  Suppose \(A\) is minimal among all horizontal center spans of
+\(k\)-packings with vertical center span at most \(Y\).  Let
+\[
+  L=\{y(P):x(P)=x_-\},
+  \qquad
+  R=\{y(P):x(P)=x_+\}
+\]
+be the exposed vertical ranges of the packing.  Then
+\[
+  \max L>\min R
+  \qquad\text{and}\qquad
+  \max R>\min L.
+\]
+Moreover, some connected component of its contact graph meets both the
+left-exposed and right-exposed square sets.
+\end{proposition}
+
+\begin{proof}
+Choose \(\varepsilon>0\) with \(B+\varepsilon<Y\).  If the exposed ranges were
+weakly separated, Proposition~\ref{prop:rotation-squeezing} would make the
+packing left-squeezable.  Thus there would be a \(k\)-packing of horizontal
+center span \(<A\) and vertical center span \(<B+\varepsilon<Y\), contradicting
+the minimality of \(A\).  This proves the two strict inequalities between the
+exposed ranges.
+
+If no contact component met both exposed sides, then
+Proposition~\ref{prop:contact-component-squeezing} would again make the
+packing left-squeezable.  Using the same \(\varepsilon\) gives a packing with
+vertical center span still below \(Y\) and horizontal span strictly smaller
+than \(A\), another contradiction.
+\end{proof}
+
 This variational principle is weaker than
 Conjecture~\ref{conj:global-center-span-squeeze}, which asks every finite
 packing to be locally replaceable by a narrower one.  The variational form is

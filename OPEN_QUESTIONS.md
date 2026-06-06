@@ -108,11 +108,14 @@ center span among all `k`-packings with vertical span at most `y`, but it uses
 strictly less than the allowed height.  Thus continuity follows from ruling out
 positive-width inactive minimizers of horizontal span under a height cap.  This
 looks like a more focused unjamming statement than the full global squeeze
-conjecture.  It is nevertheless only sufficient, not equivalent: a continuous
-positive flat interval of `T_k` would also create inactive minimizers.  A
-numerical or exact inactive-minimizer candidate should therefore be separated
-into the flat-segment question and the stronger one-sided lower-left exclusion
-needed for an actual jump.
+conjecture.  The chapter now records the first structural consequence: any
+such inactive width minimizer must already be horizontally braced, with
+overlapping exposed vertical ranges and a contact component meeting both
+left-exposed and right-exposed squares.  It is nevertheless only sufficient,
+not equivalent: a continuous positive flat interval of `T_k` would also create
+inactive minimizers.  A numerical or exact inactive-minimizer candidate should
+therefore be separated into the flat-segment question and the stronger
+one-sided lower-left exclusion needed for an actual jump.
 
 As a direct probe of this formulation, the existing `target/release/tighten-packing`
 tool can be run with `--objective width --max-b HEIGHT_PLUS_EPS` on saved
