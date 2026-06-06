@@ -1,0 +1,624 @@
+\begin{corollary}[Acyclic side-axis alternatives force horizontal selected paths]
+\label{cor:acyclic-side-axis-alternatives-force-horizontal-selected-paths}
+Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
+minimizer be chosen as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Fix a compatible
+choice of side-axis separation alternative for each active pair at this
+packing, and suppose the graph of active chosen separation margins is a
+forest.  Then, after a compatible support-sign refinement, there is a path in
+the active chosen separation graph from a left-exposed square to a
+right-exposed square such that every edge on the path has horizontal selected
+side axis and positive stress multiplier for either a normalized KKT span
+stress or a positive-load normalized singular stress.  In particular, every
+edge of this path is incident to a square with a horizontal side axis.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:forest-side-axis-alternatives-force-horizontal-spans}, after
+choosing compatible support-sign branches there is a horizontal selected-axis
+spanning stress component \(C\).  This component is connected, meets both
+exposed sides, and every stressed edge in it has horizontal selected side
+axis.  Choose any path in \(C\) from a vertex in \(L\) to a vertex in \(R\).
+Every edge on this path has positive stress multiplier by definition of the
+stress-support component and has horizontal selected side axis by the
+corollary just cited.  A selected side axis is a side axis of one endpoint
+square, so a horizontal selected side axis makes that endpoint square have a
+horizontal side axis.
+\end{proof}
+
+\begin{lemma}[Horizontal selected margins are projection equalities]
+\label{lem:horizontal-selected-margins-projection-equalities}
+Let
+\[
+  g_e=(P_j-P_i)\cdot n_e-h_i(n_e)-h_j(n_e)
+\]
+be an active side-axis margin, and suppose that \(n_e\) is horizontal.  Write
+\(h_r^x=h_r(e_x)\) for the horizontal support radius of \(Q_r\).  Then
+\[
+  |x_j-x_i|=h_i^x+h_j^x .
+\]
+Moreover one endpoint square supplies the selected horizontal side axis, so
+that endpoint has horizontal support radius \(1/2\).  Consequently
+\[
+  1\leq |x_j-x_i|\leq \frac12+\frac1{\sqrt2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since \(n_e\) is horizontal, \(n_e=\pm e_x\).  The support radius is even in
+the direction, so \(h_r(n_e)=h_r(e_x)=h_r^x\).  The active equality \(g_e=0\)
+therefore gives
+\[
+  \pm(x_j-x_i)=h_i^x+h_j^x .
+\]
+The right hand side is positive, hence taking absolute values gives the
+displayed projection equality.
+
+The selected axis \(n_e\) is a side axis of one of the two endpoint squares.
+For that square the support radius in its own side-axis direction is \(1/2\).
+Every unit square has horizontal support radius in
+\([1/2,1/\sqrt2]\), giving the stated bounds.
+\end{proof}
+
+\begin{corollary}[All-horizontal stress components are monotone flows]
+\label{cor:all-horizontal-stress-components-monotone-flow}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(C\) be a
+stress-support component in which every stressed edge has horizontal selected
+side axis.  Orient each stressed edge of \(C\) from the endpoint with smaller
+horizontal coordinate to the endpoint with larger horizontal coordinate, and
+put flow \(f_e=\mu_e\) on that oriented edge.  Then this oriented graph is
+acyclic, and at each vertex \(r\in C\),
+\[
+  \sum_{e:r\to s} f_e-\sum_{e:s\to r}f_e=\alpha_r-\beta_r .
+\]
+Consequently every stressed edge of \(C\) lies on a directed path from a
+vertex with \(\alpha_r>0\) to a vertex with \(\beta_r>0\).  If \(C\) has been
+renormalized as in
+Corollary~\ref{cor:nontrivial-span-stress-components-renormalize}, these paths
+carry a unit-load decomposition from the left-exposed side to the right-exposed
+side.
+\end{corollary}
+
+\begin{proof}
+For a stressed edge \(e\), write its original side-axis orientation as
+\(i(e)\to j(e)\), so that \(n_e=\sigma_e e_x\) with \(\sigma_e=\pm1\).
+Since \(e\) is active and horizontal,
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities} gives
+\[
+  \sigma_e(x_{j(e)}-x_{i(e)})
+  =
+  h_{i(e)}(n_e)+h_{j(e)}(n_e)>0 .
+\]
+Thus the direction \(n_e\) points from smaller \(x\)-coordinate to larger
+\(x\)-coordinate.  Reorienting the edge in this increasing-\(x\) direction
+therefore gives a nonnegative flow \(f_e=\mu_e\).  Taking the \(x\)-component
+of the force-balance equation at \(r\) gives exactly
+\[
+  \sum_{e:r\to s} f_e-\sum_{e:s\to r}f_e=\alpha_r-\beta_r .
+\]
+Every directed edge strictly increases the \(x\)-coordinate, so no directed
+cycle is possible.
+
+Let \(e=u\to v\) be an edge with \(f_e>0\).  Starting from \(u\), move
+backwards along an incoming positive-flow edge whenever the current vertex has
+\(\alpha=0\).  Such an incoming edge exists: if \(\alpha_r=0\) and some
+positive-flow edge leaves \(r\), the displayed balance forces the total
+incoming flow at \(r\) to be positive.  Since \(x\) strictly decreases along
+this backward walk, it must terminate at a vertex with \(\alpha>0\).  Similarly
+starting from \(v\), move forwards along an outgoing positive-flow edge
+whenever the current vertex has \(\beta=0\).  The displayed balance forces
+such an outgoing edge to exist, and the increasing \(x\)-coordinate makes the
+walk terminate at a vertex with \(\beta>0\).  Concatenating the backward walk,
+the edge \(e\), and the forward walk gives the claimed directed path.
+
+After the component renormalization, the total left and right exposed loads of
+\(C\) are both \(1\).  The preceding path-support statement is the support
+version of the standard finite acyclic flow decomposition into directed
+source-to-sink paths.
+\end{proof}
+
+\begin{corollary}[All-horizontal unit components decompose into monotone paths]
+\label{cor:all-horizontal-unit-components-path-decomposition}
+In the situation of
+Corollary~\ref{cor:all-horizontal-stress-components-monotone-flow}, suppose
+\(w>0\) and \(C\) has been renormalized as in
+Corollary~\ref{cor:nontrivial-span-stress-components-renormalize}.  Then there
+are finitely many directed paths
+\[
+  P_t:r_{t,0}\to r_{t,1}\to\cdots\to r_{t,m_t}
+\]
+in \(C\), and positive weights \(\gamma_t>0\), such that:
+\begin{enumerate}
+\item \(r_{t,0}\) is left-exposed with \(\alpha_{r_{t,0}}>0\), and
+  \(r_{t,m_t}\) is right-exposed with \(\beta_{r_{t,m_t}}>0\);
+\item the paths are monotone in horizontal coordinate:
+  \[
+    \ell=x_{r_{t,0}}<x_{r_{t,1}}<\cdots<x_{r_{t,m_t}}=\ell+w;
+  \]
+\item every edge of every path is a horizontal projection-touching contact,
+  and the total horizontal length of each path is exactly \(w\);
+\item the component flow is the weighted path superposition:
+  \[
+    f_e=\sum_{t:e\in P_t}\gamma_t
+  \]
+  for every stressed edge \(e\) of \(C\);
+\item \(\sum_t\gamma_t=1\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:all-horizontal-stress-components-monotone-flow}, the
+increasing-\(x\) orientation gives a finite acyclic nonnegative flow with
+divergence \(d_r=\alpha_r-\beta_r\) at \(r\).  We use the standard finite
+residual-flow decomposition.  Maintain a residual flow and its residual
+divergence \(d_r\), initially the displayed one.  While a positive-flow edge
+remains, some vertex has positive residual divergence.  Start at such a
+vertex and follow outgoing positive-flow edges until no such edge is
+available.  This process terminates because the directed graph is acyclic.
+The terminal vertex has negative residual divergence: otherwise its positive
+incoming flow and nonnegative residual divergence would force a positive
+outgoing flow.
+
+Because \(w>0\), no square is both left- and right-exposed.  The only vertices
+with positive initial divergence are left-exposed vertices with
+\(\alpha_r>0\), and the only vertices with negative initial divergence are
+right-exposed vertices with \(\beta_r>0\).  The residual update below only
+reduces positive divergence at chosen initial vertices and negative divergence
+at chosen terminal vertices, so every recorded path starts at such a left
+vertex and ends at such a right vertex.
+
+Let \(\gamma\) be the minimum of the residual flow on the chosen path, the
+positive residual divergence at its initial vertex, and the negative of the
+residual divergence at its terminal vertex.  Record the path with weight
+\(\gamma\), subtract \(\gamma\) from every edge of the path, subtract
+\(\gamma\) from the residual divergence at the initial vertex, add
+\(\gamma\) to the residual divergence at the terminal vertex, and delete
+zero-flow edges.  Acyclicity is preserved, and each step deletes a positive
+edge or exhausts a nonzero residual divergence.  Since there are finitely many
+edges and vertices, the process terminates.  Termination can only occur with
+zero residual flow, and the recorded paths then give the displayed
+edge-superposition identity.
+
+All directed edges strictly increase horizontal coordinate, so each recorded
+path is simple and horizontally monotone.  Its initial vertex is left-exposed
+and its terminal vertex is right-exposed, giving the displayed coordinate
+chain.  Lemma~\ref{lem:horizontal-selected-margins-projection-equalities}
+applies to every edge on the path, and summing the positive horizontal
+increments along the path gives
+\[
+  \sum_{q=0}^{m_t-1}(x_{r_{t,q+1}}-x_{r_{t,q}})
+  =
+  x_{r_{t,m_t}}-x_{r_{t,0}}
+  =
+  w.
+\]
+Finally, the total source divergence of the renormalized component is
+\(\sum_{r\in C\cap L}\alpha_r=1\), and the decomposition removes exactly
+\(\gamma_t\) units of source divergence for each recorded path.  Hence
+\(\sum_t\gamma_t=1\).
+\end{proof}
+
+\begin{corollary}[Horizontal flow paths have bounded contact count]
+\label{cor:all-horizontal-flow-path-contact-count}
+In the situation of
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, let
+\[
+  P_t:r_{t,0}\to r_{t,1}\to\cdots\to r_{t,m_t}
+\]
+be one of the decomposed monotone paths.  Then
+\[
+  m_t
+  \leq
+  w
+  \leq
+  \left(\frac12+\frac1{\sqrt2}\right)m_t .
+\]
+Equivalently,
+\[
+  \left\lceil\frac{w}{\frac12+\frac1{\sqrt2}}\right\rceil
+  \leq
+  m_t
+  \leq
+  \lfloor w\rfloor .
+\]
+In particular, a positive-width inactive minimizer with
+\[
+  \left\lceil\frac{w}{\frac12+\frac1{\sqrt2}}\right\rceil>\lfloor w\rfloor
+\]
+cannot have an all-horizontal unit-load stress component.
+\end{corollary}
+
+\begin{proof}
+For each edge of the path,
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities} gives
+\[
+  1
+  \leq
+  x_{r_{t,q+1}}-x_{r_{t,q}}
+  \leq
+  \frac12+\frac1{\sqrt2}.
+\]
+Summing over the \(m_t\) edges and using
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, which
+says that the total horizontal length of the path is \(w\), gives the first
+displayed inequality.  The integer form follows because \(m_t\) is an integer.
+If the integer interval is empty, no decomposed path can exist, and hence no
+all-horizontal unit-load stress component can exist.
+\end{proof}
+
+\begin{corollary}[Explicit horizontal-flow forbidden bands]
+\label{cor:all-horizontal-flow-forbidden-width-bands}
+Put
+\[
+  c=\frac12+\frac1{\sqrt2}.
+\]
+A positive-width inactive minimizer whose horizontal center span \(w\) lies in
+one of the open intervals
+\[
+  (0,1),\qquad
+  (c,2),\qquad
+  (2c,3),\qquad
+  (3c,4),\qquad
+  (4c,5)
+\]
+cannot have an all-horizontal unit-load stress component.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:all-horizontal-flow-path-contact-count}, an
+all-horizontal unit-load component requires an integer \(m\geq1\) with
+\[
+  m\leq w\leq cm.
+\]
+Let \(n=\lfloor w\rfloor\).  Such an integer exists only if
+\[
+  \left\lceil\frac{w}{c}\right\rceil\leq n,
+\]
+or equivalently \(w/c\leq n\), since \(n\) is an integer.  Thus no such
+integer can exist when \(w>cn\).  Intersecting this condition with
+\(n\leq w<n+1\) gives the open interval \((cn,n+1)\).
+
+This interval is nonempty exactly when \(cn<n+1\), that is when
+\[
+  n<\frac1{c-1}=2+2\sqrt2 .
+\]
+Hence \(n=0,1,2,3,4\) are the only possibilities, giving precisely the five
+displayed intervals.  In each of them the integer interval in
+Corollary~\ref{cor:all-horizontal-flow-path-contact-count} is empty.
+\end{proof}
+
+\begin{corollary}[Monotone flow paths need visible interaction]
+\label{cor:inactive-horizontal-flow-paths-need-interaction}
+Let a packing be a positive-width inactive width minimizer as in
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.  Let
+\(C\) be a renormalized all-horizontal stress component satisfying the
+hypotheses of
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, and
+let
+\[
+  P:r_0\to r_1\to\cdots\to r_m
+\]
+be one of the monotone boundary-to-boundary paths in that decomposition.  Then
+at least one of the following alternatives holds.
+\begin{enumerate}
+\item Two nonconsecutive squares on the path have intersecting closures.
+\item A closed square on the path meets a closed square not on the path.
+\item A connected component of the contact graph induced by the off-path
+  squares meets both the left-exposed and right-exposed sets of the whole
+  packing.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Suppose none of the three alternatives holds.  Consecutive path squares are
+horizontal projection-touching by
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}.  The
+failure of the first alternative says that nonconsecutive path squares are
+closed-disjoint, and the failure of the second says that the chain is
+closed-disjoint from every off-path square.  The failure of the third says
+that no off-path contact component spans both exposed sides.
+
+The path is monotone from a left-exposed square to a right-exposed square, and
+every edge satisfies
+\[
+  x_{r_{q+1}}-x_{r_q}=h_{r_q}^x+h_{r_{q+1}}^x .
+\]
+Thus the hypotheses of
+Corollary~\ref{cor:isolated-monotone-projection-chain-promotes} hold for this
+chain in the whole packing.  The packing would therefore be left-squeezable,
+contradicting
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
+\begin{corollary}[Nonconsecutive monotone path contacts cannot occur]
+\label{cor:monotone-flow-nonconsecutive-contacts-impossible}
+In the situation of
+Corollary~\ref{cor:inactive-horizontal-flow-paths-need-interaction}, suppose
+that \(Q_{r_i}\) and \(Q_{r_j}\) are two nonconsecutive path squares, so that
+\(j\geq i+2\).  Then their closed squares are disjoint.
+\end{corollary}
+
+\begin{proof}
+Along the monotone flow path, every edge is a horizontal projection-touching
+contact.  Therefore
+Lemma~\ref{lem:horizontal-selected-margins-projection-equalities} gives
+\[
+  x_{r_{q+1}}-x_{r_q}\geq1
+  \qquad(i\leq q<j).
+\]
+Since \(j\geq i+2\),
+\[
+  x_{r_j}-x_{r_i}
+  =
+  \sum_{q=i}^{j-1}(x_{r_{q+1}}-x_{r_q})
+  \geq 2.
+\]
+
+Each closed unit square is contained in the closed disk of radius
+\(\sqrt2/2\) about its center.  If the two closed squares intersected, their
+centers would therefore be at distance at most \(\sqrt2\).  But their
+horizontal separation alone is at least \(2>\sqrt2\), a contradiction.
+Hence their closed squares are disjoint.
+\end{proof}
+
+\begin{corollary}[Monotone flow paths need external interaction]
+\label{cor:inactive-horizontal-flow-paths-need-external-interaction}
+In the situation of
+Corollary~\ref{cor:inactive-horizontal-flow-paths-need-interaction}, at least
+one of the following alternatives holds.
+\begin{enumerate}
+\item A closed square on the monotone path meets a closed square not on the
+path.
+\item A connected component of the contact graph induced by the off-path
+squares meets both the left-exposed and right-exposed sets of the whole
+packing.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:inactive-horizontal-flow-paths-need-interaction}, either
+there is a nonconsecutive path contact, or one of the two alternatives listed
+here holds.  The first possibility is ruled out by
+Corollary~\ref{cor:monotone-flow-nonconsecutive-contacts-impossible}.
+\end{proof}
+
+\begin{corollary}[Stressed attachments are flow-path couplings]
+\label{cor:stressed-attachments-are-flow-path-couplings}
+In the situation of
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, fix one
+path in the chosen decomposition,
+\[
+  P_t:r_{t,0}\to r_{t,1}\to\cdots\to r_{t,m_t}.
+\]
+Suppose a closed square \(Q_s\), with \(s\notin\{r_{t,0},\ldots,r_{t,m_t}\}\),
+meets a closed square \(Q_{r_{t,q}}\) on this path.
+If \(s\) is a vertex of the same all-horizontal stress component \(C\), then
+some path \(P_u\) in the same flow decomposition, with \(u\ne t\), contains
+\(s\).  Thus the attachment couples \(P_t\) to another monotone
+left-to-right flow path.  If the contact between \(Q_s\) and \(Q_{r_{t,q}}\)
+is itself a stressed edge of \(C\), then some path \(P_u\) in the same
+decomposition contains both \(s\) and \(r_{t,q}\), and uses that edge.
+\end{corollary}
+
+\begin{proof}
+The decomposition in
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition} covers
+every positive-flow edge:
+\[
+  f_e=\sum_{v:e\in P_v}\gamma_v,
+  \qquad \gamma_v>0.
+\]
+Since \(s\) is a vertex of the stress-support component \(C\), it is incident
+to at least one stressed edge \(e\) of \(C\), and this edge has positive flow.
+The displayed identity therefore implies that some decomposed path \(P_u\)
+contains \(e\), hence contains \(s\).  Because \(s\) is not a vertex of
+\(P_t\), this path is not \(P_t\).
+
+If the attachment contact itself is a stressed edge, apply the same
+edge-covering argument to that edge.  Some decomposed path contains the edge,
+and therefore contains both of its endpoint vertices \(s\) and \(r_{t,q}\).
+\end{proof}
+
+\begin{corollary}[Stressed path couplings create flow-network events]
+\label{cor:stressed-path-couplings-create-flow-network-events}
+In the stressed-edge subcase of
+Corollary~\ref{cor:stressed-attachments-are-flow-path-couplings}, write
+\[
+  v=r_{t,q}
+\]
+for the path vertex touched by the off-path square \(Q_s\).  Let \(P_u\) be a
+decomposed monotone path that uses the stressed attachment edge between
+\(s\) and \(v\).  Then at least one of the following alternatives holds.
+\begin{enumerate}
+\item \(v\) is an endpoint of \(P_u\), and hence carries positive exposed
+  load on the corresponding side.
+\item \(P_u\) shares with \(P_t\) a stressed path edge incident to \(v\).
+\item Besides the stressed attachment edge and the stressed path edges of
+  \(P_t\) incident to \(v\), the positive-flow support contains another
+  stressed edge incident to \(v\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If \(v\) is an endpoint of \(P_u\), then the first alternative holds because
+every decomposed path starts at a left-exposed vertex with positive
+\(\alpha\)-load and ends at a right-exposed vertex with positive
+\(\beta\)-load.
+
+Otherwise \(v\) is an internal vertex of \(P_u\).  Since \(P_u\) uses the
+attachment edge at \(v\), it also uses one other stressed edge incident to
+\(v\), on the other side of \(v\) along the directed path.  If this other edge
+is one of the path edges of \(P_t\) incident to \(v\), then the second
+alternative holds.  If not, then that other edge is the additional stressed
+edge asserted in the third alternative.
+\end{proof}
+
+\begin{corollary}[Shared flow-path intervals end at load or branches]
+\label{cor:shared-flow-path-intervals-end-at-load-or-branches}
+In the situation of
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, let
+\(P_t\) and \(P_u\) be two decomposed monotone paths that share at least one
+stressed edge.  Choose a maximal nonempty common directed edge interval
+\[
+  z_0\to z_1\to\cdots\to z_\ell
+  \qquad(\ell\geq1)
+\]
+contained in both paths.  Then each endpoint \(z_0,z_\ell\) satisfies one of
+the following alternatives.
+\begin{enumerate}
+\item It is an endpoint of \(P_t\) or \(P_u\), and hence carries positive
+  exposed load on the corresponding side of that path.
+\item The positive-flow support contains at least three distinct stressed
+  edges incident to it.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+We prove the assertion for the left endpoint \(z_0\); the right endpoint is
+the same argument with directions reversed.  If \(z_0\) is the initial vertex
+of \(P_t\) or \(P_u\), then it is a left-exposed source with positive
+\(\alpha\)-load by
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, so the
+first alternative holds.
+
+Otherwise both paths have incoming stressed edges immediately before \(z_0\).
+These two incoming edges cannot be the same edge: if they were, the displayed
+common interval would extend one edge farther to the left, contradicting
+maximality.  Thus \(z_0\) is incident to two distinct incoming positive-flow
+edges, one from each path, and also to the common outgoing edge
+\(z_0\to z_1\).  These are three distinct stressed edges in the positive-flow
+support, giving the second alternative.
+
+For \(z_\ell\), if it is the terminal vertex of one of the two paths, it is a
+right-exposed sink with positive \(\beta\)-load.  Otherwise the two outgoing
+edges after \(z_\ell\) are distinct by maximality, and together with the
+common incoming edge \(z_{\ell-1}\to z_\ell\) give three incident stressed
+edges.
+\end{proof}
+
+\begin{corollary}[Branch-free flow corridors are path-unique]
+\label{cor:branch-free-flow-corridors-path-unique}
+In the situation of
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, let
+\[
+  P_t:r_0\to r_1\to\cdots\to r_m
+\]
+be one of the decomposed monotone paths.  Suppose that every internal vertex
+\(r_q\), \(0<q<m\), has no exposed load,
+\[
+  \alpha_{r_q}=\beta_{r_q}=0,
+\]
+and is incident to exactly two stressed edges in the positive-flow support of
+the all-horizontal component.  If another decomposed path \(P_u\) shares a
+stressed edge with \(P_t\), then \(P_u\) has the same directed edge set as
+\(P_t\).  In particular, no stressed off-path attachment edge of the same
+all-horizontal component can touch an internal vertex of \(P_t\).
+\end{corollary}
+
+\begin{proof}
+Let
+\[
+  z_0\to z_1\to\cdots\to z_\ell
+\]
+be a maximal common directed edge interval contained in \(P_t\) and \(P_u\).
+By
+Corollary~\ref{cor:shared-flow-path-intervals-end-at-load-or-branches}, the
+left endpoint \(z_0\) is either an exposed-load endpoint of one of the two
+paths or has at least three incident stressed edges in the positive-flow
+support.  If \(z_0\) were an internal vertex of \(P_t\), both alternatives
+would contradict the hypotheses on the internal vertices of \(P_t\).  Hence
+\(z_0=r_0\).  The same argument at the right endpoint gives \(z_\ell=r_m\).
+Thus the whole path \(P_t\) is contained in \(P_u\).
+
+Since \(r_0\) is left-exposed for the whole component, no directed edge can
+enter \(r_0\) in the increasing-\(x\) orientation.  Similarly, since \(r_m\)
+is right-exposed, no directed edge can leave \(r_m\).  Therefore \(P_u\) has
+no extra edge before or after the common interval, and its directed edge set
+is exactly that of \(P_t\).
+
+If a stressed off-path attachment edge touched an internal vertex \(r_q\), it
+would be a third incident stressed edge there unless it were already one of
+the two path edges.  This contradicts the degree-two hypothesis.
+\end{proof}
+
+\begin{corollary}[Branch-free inactive corridors need passive or endpoint blockers]
+\label{cor:branch-free-inactive-corridors-need-passive-or-endpoint-blockers}
+Let a packing be a positive-width inactive width minimizer as in
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}, and let
+\[
+  P_t:r_0\to r_1\to\cdots\to r_m
+\]
+be one of the monotone boundary-to-boundary paths in a renormalized
+all-horizontal stress component \(C\).  Suppose that every internal vertex
+\(r_q\), \(0<q<m\), has no exposed load and is incident to exactly two
+stressed edges in the positive-flow support of \(C\).  Then at least one of
+the following alternatives holds.
+\begin{enumerate}
+\item A closed square outside the path meets one of the endpoint squares
+  \(Q_{r_0}\) or \(Q_{r_m}\).
+\item A closed square outside the path meets an internal path square
+  \(Q_{r_q}\), \(0<q<m\), and that touching pair is not a stressed edge of
+  \(C\).
+\item A connected component of the contact graph induced by the off-path
+  squares meets both the left-exposed and right-exposed sets of the whole
+  packing.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:inactive-horizontal-flow-paths-need-external-interaction},
+either a path square meets a closed square outside the path, or an off-path
+contact component spans the two exposed sides.  The latter is the third
+alternative here.
+
+It remains to treat the attachment case.  If the touched path square is an
+endpoint, the first alternative holds.  If it is an internal square \(Q_{r_q}\)
+and the touching pair is not a stressed edge of \(C\), the second alternative
+holds.  The only remaining possibility would be a stressed edge of \(C\) from
+an off-path square to an internal vertex \(r_q\).  This is ruled out by
+Corollary~\ref{cor:branch-free-flow-corridors-path-unique}.
+\end{proof}
+
+\begin{corollary}[Endpoint-clean branch-free corridors have unstressed internal blockers]
+\label{cor:endpoint-clean-branch-free-corridors-have-unstressed-internal-blockers}
+In the situation of
+Corollary~\ref{cor:branch-free-inactive-corridors-need-passive-or-endpoint-blockers},
+suppose no closed square outside the path meets either endpoint square
+\(Q_{r_0}\) or \(Q_{r_m}\), and suppose no connected component of the contact
+graph induced by the off-path squares meets both exposed sides.  Then some
+closed square outside the path meets an internal path square \(Q_{r_q}\),
+\(0<q<m\), and that touching pair is not a stressed edge of \(C\).
+\end{corollary}
+
+\begin{proof}
+This is exactly the remaining alternative in
+Corollary~\ref{cor:branch-free-inactive-corridors-need-passive-or-endpoint-blockers}
+after the endpoint-attachment and off-path-spanning alternatives are excluded.
+\end{proof}
+
+\begin{corollary}[Same-component passive blockers ride edge-disjoint paths]
+\label{cor:same-component-passive-blockers-ride-edge-disjoint-paths}
+In the situation of
+Corollary~\ref{cor:endpoint-clean-branch-free-corridors-have-unstressed-internal-blockers},
+let \(Q_s\) be an off-path square meeting an internal path square
+\(Q_{r_q}\), \(0<q<m\), with the touching pair not a stressed edge of \(C\).
+If \(s\) is a vertex of the same all-horizontal stress component \(C\), then
+some decomposed monotone path \(P_u\) contains \(s\), and \(P_u\) shares no
+stressed edge with \(P_t\).
+\end{corollary}
+
+\begin{proof}
+Since \(s\) is a vertex of the stress-support component \(C\), it is incident
+to at least one stressed edge.  By the edge-covering identity in
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, some
+decomposed path \(P_u\) contains that edge, and hence contains \(s\).
+
+If \(P_u\) shared a stressed edge with \(P_t\), then
+Corollary~\ref{cor:branch-free-flow-corridors-path-unique} would imply that
+\(P_u\) has the same directed edge set as \(P_t\).  But \(s\) is not a vertex
+of \(P_t\), a contradiction.  Hence \(P_u\) and \(P_t\) are edge-disjoint in
+the positive-flow support.
+\end{proof}

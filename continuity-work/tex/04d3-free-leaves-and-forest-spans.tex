@@ -1,0 +1,700 @@
+\begin{corollary}[Free stressed leaves are angularly critical]
+\label{cor:free-stressed-leaf-angular-critical}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(r\) be a
+leaf of the stress support graph, and let \(e\) be its unique incident stressed
+edge.  Let \(q_r\) be an orientation coordinate for \(Q_r\).  If no remaining
+active chart inequality with nonzero multiplier depends on \(q_r\), then
+\[
+  \frac{\partial g_e}{\partial q_r}=0
+\]
+at the packing.
+\end{corollary}
+
+\begin{proof}
+By
+Proposition~\ref{prop:normalized-span-stress-angular-stationarity}, the
+incident stressed margins satisfy
+\[
+  \sum_{e'\sim r}\mu_{e'}\frac{\partial g_{e'}}{\partial q_r}=0 .
+\]
+Since \(r\) is a leaf of the stress support graph, the only incident edge with
+positive multiplier is \(e\).  Thus
+\[
+  \mu_e\frac{\partial g_e}{\partial q_r}=0 .
+\]
+Because \(e\) is stressed, \(\mu_e>0\), and the displayed derivative vanishes.
+\end{proof}
+
+\begin{proposition}[Free stressed leaf margins have explicit angular form]
+\label{prop:free-stressed-leaf-explicit-angular-form}
+In the situation of
+Corollary~\ref{cor:free-stressed-leaf-angular-critical}, write the unique
+stressed margin incident to the leaf as
+\[
+  g_e=(P_j-P_i)\cdot n_e-h_i(n_e)-h_j(n_e),
+\]
+with \(r\in\{i,j\}\).  On the chosen support-sign branch, write
+\[
+  h_s(n_e)=p_s\cdot n_e
+\]
+for the support vector \(p_s\) of the endpoint \(s\) not supplying the moving
+axis; here \(p_s\) is one of the four corner vectors
+\[
+  \frac12(\pm u_s\pm v_s)
+\]
+relative to the center of \(Q_s\).
+
+If \(n_e\) is transported with the leaf square \(Q_r\), and
+\[
+  m_e=\frac{\partial n_e}{\partial q_r},
+\]
+then angular criticality gives
+\[
+  (P_j-P_i-p_j)\cdot m_e=0
+  \qquad\text{if }r=i,
+\]
+and
+\[
+  (P_j-P_i-p_i)\cdot m_e=0
+  \qquad\text{if }r=j.
+\]
+In particular, when the stressed axis is horizontal, this says that the
+opposite square's facing selected support point lies on the horizontal line
+through the leaf center.
+
+If instead \(n_e\) is transported with the other endpoint and is independent
+of \(q_r\), then angular criticality gives
+\[
+  \frac{\partial}{\partial q_r}h_r(n_e)=0 .
+\]
+Thus a free stressed leaf whose neighbour supplies the horizontal stressed
+axis must be stationary, in the chosen support-sign branch, for its horizontal
+support radius.
+\end{proposition}
+
+\begin{proof}
+First suppose \(r=i\) and the axis is transported with \(Q_i\).  Since
+\(n_e\) is then a side axis of \(Q_i\), the self-support term
+\(h_i(n_e)\) is constantly \(1/2\) as \(Q_i\) rotates.  Differentiating the
+margin with respect to \(q_i\) therefore gives
+\[
+  \frac{\partial g_e}{\partial q_i}
+  =
+  (P_j-P_i)\cdot m_e-p_j\cdot m_e
+  =
+  (P_j-P_i-p_j)\cdot m_e .
+\]
+Corollary~\ref{cor:free-stressed-leaf-angular-critical} sets this derivative
+equal to \(0\).
+
+The case \(r=j\) is identical: \(h_j(n_e)\) is the constant self-support term,
+while the other endpoint contributes
+\[
+  \frac{\partial g_e}{\partial q_j}
+  =
+  (P_j-P_i)\cdot m_e-p_i\cdot m_e
+  =
+  (P_j-P_i-p_i)\cdot m_e .
+\]
+
+If \(n_e\) is horizontal, then \(m_e\) is vertical, up to sign.  In the case
+\(r=i\), the selected support point of \(Q_j\) facing \(Q_i\) is
+\[
+  P_j-p_j,
+\]
+so \((P_j-P_i-p_j)\cdot m_e=0\) says that this point has the same vertical
+coordinate as \(P_i\).  In the case \(r=j\), the selected support point of
+\(Q_i\) facing \(Q_j\) is
+\[
+  P_i+p_i,
+\]
+and \((P_j-P_i-p_i)\cdot m_e=0\) says that this point has the same vertical
+coordinate as \(P_j\).
+
+Finally suppose the selected axis is transported with the other endpoint and
+is independent of \(q_r\).  The center term, the other endpoint's self-support
+term, and the axis \(n_e\) are then independent of \(q_r\).  The only
+\(q_r\)-dependent term in \(g_e\) is \(-h_r(n_e)\), so
+Corollary~\ref{cor:free-stressed-leaf-angular-critical} gives
+\[
+  0=\frac{\partial g_e}{\partial q_r}
+  =-\frac{\partial}{\partial q_r}h_r(n_e).
+\]
+When \(n_e\) is horizontal this is exactly stationarity of the horizontal
+support radius in the chosen support-sign branch.
+\end{proof}
+
+\begin{corollary}[Leaf-supplied free horizontal leaves have aligned support]
+\label{cor:leaf-supplied-free-horizontal-leaves-aligned-support}
+In the situation of
+Corollary~\ref{cor:free-stressed-leaf-angular-critical}, suppose the unique
+stressed edge \(e\) incident to the leaf \(r\) has horizontal side axis, and
+suppose this side axis is transported with the leaf square \(Q_r\).  Let
+\(s\) be the other endpoint of \(e\), and let \(p_s\) be the selected support
+vector of \(Q_s\) in the chosen support-sign branch for this horizontal
+margin.  Then the selected support point of \(Q_s\) facing \(Q_r\) lies on the
+horizontal line through \(P_r\).
+
+More explicitly, if \(r=i\) and \(s=j\), then
+\[
+  y(P_j-p_j)=y(P_i).
+\]
+If \(r=j\) and \(s=i\), then
+\[
+  y(P_i+p_i)=y(P_j).
+\]
+\end{corollary}
+
+\begin{proof}
+This is the horizontal-axis special case of
+Proposition~\ref{prop:free-stressed-leaf-explicit-angular-form}.  If
+\(r=i\), that proposition gives
+\[
+  (P_j-P_i-p_j)\cdot m_e=0,
+\]
+where \(m_e\) is perpendicular to the horizontal axis, hence vertical up to
+sign.  Therefore \(P_j-p_j\) and \(P_i\) have the same vertical coordinate.
+This is precisely the selected support point of \(Q_j\) facing \(Q_i\).
+
+The case \(r=j\) is the same.  The proposition gives
+\[
+  (P_j-P_i-p_i)\cdot m_e=0,
+\]
+and verticality of \(m_e\) says that \(P_i+p_i\) and \(P_j\) have the same
+vertical coordinate.
+\end{proof}
+
+\begin{corollary}[Neighbour-supplied free horizontal leaves are diagonal]
+\label{cor:neighbour-supplied-free-horizontal-leaves-diagonal}
+In the situation of
+Corollary~\ref{cor:free-stressed-leaf-angular-critical}, suppose the unique
+stressed edge \(e\) incident to the leaf \(r\) has horizontal side axis, and
+suppose this side axis is transported with the other endpoint, not with the
+leaf.  Then \(Q_r\) has maximal horizontal support radius \(1/\sqrt2\).
+Equivalently, \(Q_r\) has a corner on the horizontal line through its center,
+or the same thing, its side axes make angles \(\pm\pi/4\) with the horizontal.
+\end{corollary}
+
+\begin{proof}
+By
+Proposition~\ref{prop:free-stressed-leaf-explicit-angular-form}, the leaf's
+horizontal support radius is stationary in the chosen support-sign branch.
+Writing the selected corner vector of the leaf as
+\[
+  p=\frac12(\sigma u+\tau v),
+  \qquad \sigma,\tau\in\{-1,1\},
+\]
+this stationarity condition for the horizontal support function is
+\[
+  p_y=0.
+\]
+For a unit square, this implies
+\[
+  |p_x|=|p|=\frac1{\sqrt2},
+\]
+because the two perpendicular unit vectors \(\sigma u\) and \(\tau v\) have
+sum of length \(\sqrt2\).  Hence the horizontal support radius is
+\(1/\sqrt2\).  This is the maximum possible horizontal support radius of a
+unit square, and it occurs exactly when the side axes are diagonal, at angles
+\(\pm\pi/4\) to the horizontal.
+\end{proof}
+
+\begin{corollary}[Stressed spans have cycles or horizontal tree spans]
+\label{cor:normalized-span-stress-cycle-or-horizontal-leaf}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, there is a
+stress-support component meeting both exposed sides with positive total support
+multiplier on each side.  Every such component satisfies at least one of the
+following alternatives.
+\begin{enumerate}
+\item It contains a cycle.
+\item It is a tree whose every stressed edge has horizontal side axis, and
+whose leaves have positive exposed support multiplier.
+\end{enumerate}
+In particular, if such a component has any stressed side axis with nonzero
+vertical component, then it contains a cycle.
+\end{corollary}
+
+\begin{proof}
+The existence of a stress-support component meeting both exposed sides follows
+from Corollary~\ref{cor:normalized-span-stress-spanning-component}.  Fix such
+a component \(C\).  If \(C\) contains a cycle, we are in the first alternative.
+Otherwise \(C\) is a finite tree.  Apply
+Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} to get that every
+stressed edge of \(C\) has horizontal side axis.  Its leaves are leaves of the
+whole stress support graph, so
+Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} gives positive
+exposed support multiplier at each leaf.  This gives the second alternative.
+The final assertion is the contrapositive of the edge part of that
+alternative.
+\end{proof}
+
+\begin{corollary}[Acyclic stressed spans have horizontal edges and exposed leaves]
+\label{cor:acyclic-span-stress-leaves-exposed-horizontal}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(C\) be an
+acyclic connected component of the stress support graph.  Then every stressed
+edge of \(C\) has horizontal side axis.  Moreover every leaf of \(C\) has
+positive exposed support multiplier on exactly one side.
+\end{corollary}
+
+\begin{proof}
+The edge assertion is
+Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} applied to the tree
+component \(C\).
+Every leaf of \(C\) is a leaf of the whole stress support graph, because no
+positive-stress edge crosses from \(C\) to its complement.
+Corollary~\ref{cor:normalized-span-stress-leaf-horizontal} applied to each
+leaf gives the exposed-support assertion.
+\end{proof}
+
+\begin{corollary}[Free vertices of acyclic stresses are axis-parallel or diagonal]
+\label{cor:free-vertices-acyclic-stresses-axis-or-diagonal}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(C\) be an
+acyclic connected component of the stress support graph, and let \(r\) be a
+vertex of \(C\) incident to at least one stressed edge.  Suppose \(r\) is free:
+no remaining active chart inequality with nonzero multiplier depends on an
+orientation coordinate of \(Q_r\).  Then either \(Q_r\) has a horizontal side
+axis, or \(Q_r\) has maximal horizontal support radius \(1/\sqrt2\).
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:acyclic-span-stress-leaves-exposed-horizontal}, every
+stressed edge incident to \(r\) has horizontal side axis.  If \(Q_r\) itself
+has a horizontal side axis, we are done.  Otherwise none of these horizontal
+axes is supplied by \(Q_r\), so each incident stressed axis is supplied by the
+other endpoint and is independent of the orientation coordinate \(q_r\).
+
+Since \(r\) is free, Proposition~\ref{prop:normalized-span-stress-angular-stationarity}
+gives
+\[
+  \sum_{e\sim r}\mu_e\frac{\partial g_e}{\partial q_r}=0 .
+\]
+For each incident stressed edge, differentiating the margin with respect to
+\(q_r\) differentiates only the support radius of \(Q_r\) in a horizontal
+direction:
+\[
+  \frac{\partial g_e}{\partial q_r}
+  =
+  -\frac{\partial}{\partial q_r}h_r(e_x),
+\]
+where we use \(h_r(-e_x)=h_r(e_x)\).  Hence
+\[
+  -\left(\sum_{e\sim r}\mu_e\right)
+  \frac{\partial}{\partial q_r}h_r(e_x)=0 .
+\]
+The sum of multipliers is positive because \(r\) is incident to at least one
+stressed edge.  Thus the horizontal support radius of \(Q_r\) is stationary in
+the chosen support-sign branch.
+
+As in the proof of
+Corollary~\ref{cor:neighbour-supplied-free-horizontal-leaves-diagonal}, write
+the selected horizontal support vector as
+\[
+  p=\frac12(\sigma u+\tau v),
+  \qquad \sigma,\tau\in\{-1,1\}.
+\]
+Stationarity gives \(p_y=0\), and therefore
+\[
+  |p_x|=|p|=\frac1{\sqrt2}.
+\]
+Thus \(Q_r\) has maximal horizontal support radius.
+\end{proof}
+
+\begin{corollary}[Free acyclic stressed spans have constrained leaves]
+\label{cor:free-acyclic-span-stress-leaf-dichotomy}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, let \(C\) be an
+acyclic connected component of the stress support graph.  Suppose every leaf
+\(r\) of \(C\) is free, in the following sense: no remaining active chart
+inequality with nonzero multiplier depends on an orientation coordinate of
+\(Q_r\).  Then every leaf \(r\) of \(C\) has positive exposed support
+multiplier on exactly one side, its unique incident stressed edge has
+horizontal side axis, and one of the following chart-level alternatives holds.
+\begin{enumerate}
+\item The selected horizontal axis is transported with \(Q_r\), and the other
+endpoint's selected support point facing \(Q_r\) lies on the horizontal line
+through \(P_r\).
+\item The selected horizontal axis is transported with the other endpoint, and
+\(Q_r\) has maximal horizontal support radius \(1/\sqrt2\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let \(r\) be a leaf of \(C\).  By
+Corollary~\ref{cor:acyclic-span-stress-leaves-exposed-horizontal}, \(r\) has
+positive exposed support multiplier on exactly one side, and its unique
+incident stressed edge has horizontal side axis.  Since \(r\) is free,
+Corollary~\ref{cor:free-stressed-leaf-angular-critical} applies to this leaf.
+
+The selected horizontal side axis in the chart is transported with one of the
+two endpoint squares.  If it is transported with \(Q_r\), then
+Corollary~\ref{cor:leaf-supplied-free-horizontal-leaves-aligned-support} gives
+the support-point alignment in the first alternative.  If it is transported
+with the other endpoint, then
+Corollary~\ref{cor:neighbour-supplied-free-horizontal-leaves-diagonal} gives
+the maximal support-radius conclusion in the second alternative.
+\end{proof}
+
+\begin{corollary}[Forest span stresses have constrained spanning trees]
+\label{cor:forest-span-stresses-constrained-spanning-trees}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, suppose the
+stress support graph is a forest, and suppose every leaf of this forest is
+free, in the sense of
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy}.  Then at least
+one connected component of the stress support graph is a tree meeting both
+the left-exposed and right-exposed square sets, with positive total support
+multiplier on each side, and every stressed edge of this tree has horizontal
+side axis.  Every leaf of this tree is an exposed horizontal leaf satisfying
+one of the two alternatives of
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy}: either
+support-point alignment at a leaf-supplied horizontal axis, or a diagonal leaf
+at a neighbour-supplied horizontal axis.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:normalized-span-stress-spanning-component}, some connected
+component \(C\) of the stress support graph meets both exposed sides and has
+positive total support multiplier on each side.  Since the stress support graph
+is a forest, \(C\) is acyclic.  The freeness assumption on leaves of the whole
+forest applies to leaves of \(C\), because a connected component has no
+positive-stress edge to its complement.  Therefore
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} applies to \(C\),
+giving the stated leaf constraints.
+The horizontal-edge assertion is
+Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} applied to the same tree
+component \(C\).
+\end{proof}
+
+\begin{corollary}[Free forest span stresses have axis-or-diagonal spanning trees]
+\label{cor:free-forest-span-stresses-axis-or-diagonal-tree}
+In the situation of
+Proposition~\ref{prop:normalized-span-stress-force-balance}, suppose the
+stress support graph is a forest, and suppose every vertex incident to a
+stressed edge is free in the sense of
+Corollary~\ref{cor:free-vertices-acyclic-stresses-axis-or-diagonal}.  Then at
+least one connected component of the stress support graph is a tree meeting
+both exposed sides with positive total support multiplier on each side, every
+stressed edge of this tree has horizontal side axis, and every vertex of this
+tree is either horizontally axis-parallel or diagonal.  Its leaves also satisfy
+the two leaf alternatives of
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy}: support-point
+alignment at a leaf-supplied horizontal axis, or a diagonal leaf at a
+neighbour-supplied horizontal axis.
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:normalized-span-stress-spanning-component}, choose a stress
+support component \(C\) meeting both exposed sides with positive total support
+multiplier on each side.  Since the stress support graph is a forest, \(C\) is
+a tree.  Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} gives horizontal
+side axis on every stressed edge of \(C\).  The freeness hypothesis lets us
+apply
+Corollary~\ref{cor:free-vertices-acyclic-stresses-axis-or-diagonal} to every
+vertex of \(C\), giving the axis-or-diagonal vertex conclusion.  The leaves of
+\(C\) are free as well, so
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} gives the stated
+leaf alternatives.
+\end{proof}
+
+\begin{corollary}[Regular inactive forest stresses have constrained spanning trees]
+\label{cor:regular-inactive-forest-stress-constrained-tree}
+In the situation of
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress}, suppose the
+chosen smooth active chart is regular and every active separation constraint
+is a side-axis margin as in
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  Take a
+normalized KKT stress given by
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.  If its stress
+support graph is a forest, and every leaf of this forest is free in the sense
+of Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy}, then the
+packing contains a stressed tree meeting both exposed sides, with positive
+total support multiplier on each side, every stressed edge of this tree has
+horizontal side axis, and its leaves are all constrained exposed horizontal
+leaves: each leaf is either a support-alignment leaf or a diagonal leaf,
+according to which endpoint supplies the selected horizontal axis.
+\end{corollary}
+
+\begin{proof}
+Regularity gives a normalized KKT span stress by
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.  With the stated
+side-axis margin hypothesis, this stress satisfies the force-balance setting of
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  The result is
+therefore exactly
+Corollary~\ref{cor:forest-span-stresses-constrained-spanning-trees} applied to
+that normalized stress.
+\end{proof}
+
+\begin{corollary}[Regular inactive free forest stresses have axis-or-diagonal trees]
+\label{cor:regular-inactive-free-forest-axis-or-diagonal-tree}
+In the situation of
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress}, suppose the
+chosen smooth active chart is regular and every active separation constraint
+is a side-axis margin as in
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  Take a
+normalized KKT stress given by
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.  If its stress
+support graph is a forest, and every vertex incident to a stressed edge is
+free in the sense of
+Corollary~\ref{cor:free-vertices-acyclic-stresses-axis-or-diagonal}, then the
+packing contains a stressed tree meeting both exposed sides with positive
+total support multiplier on each side.  Every stressed edge of this tree has
+horizontal side axis, every vertex of this tree is either horizontally
+axis-parallel or diagonal, and its leaves satisfy the support-alignment or
+diagonal alternatives of
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy}.
+\end{corollary}
+
+\begin{proof}
+Regularity gives a normalized KKT span stress by
+Corollary~\ref{cor:regular-inactive-minimizer-kkt-stress}.  With the stated
+side-axis margin hypothesis, this stress satisfies the force-balance setting of
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  The result is
+therefore exactly
+Corollary~\ref{cor:free-forest-span-stresses-axis-or-diagonal-tree} applied to
+that normalized stress.
+\end{proof}
+
+The cut balance is often the most useful form of a normalized span stress.  It
+shows that any set carrying net left exposure must transmit that horizontal
+load through active separating axes crossing the cut.  The positive-stress
+support therefore contains a genuine left-to-right contact component, and any
+acyclic stressed component has only horizontal stressed edges and exposed
+leaves.  Orthogonally, the \(y\)-components of the same force balance give
+Corollary~\ref{cor:tilted-stress-vertical-circulation}: tilted stress is a
+vertical circulation, so tilted stressed edges occur only in tilted stress
+cycles.  More locally,
+Corollary~\ref{cor:span-stress-bridges-horizontal} says that every bridge of
+the positive stress support is already a horizontal cut flux; tilted stressed
+edges cannot be dangling constraints.  Equivalently, a stressed span with a
+tilted stressed edge or a hidden leaf must contain a cyclic core.  A future
+no-stress argument can therefore look for geometric reasons why the necessary
+horizontal flux cannot pass through the available tilted cycles or locked
+contacts.
+Corollary~\ref{cor:span-stress-cycle-core-reduction} packages this as a
+cycle-core reduction: the non-cyclic part of a normalized span stress is a
+forest of horizontal cut-flux edges, while the nonhorizontal part is confined
+to tilted circulation cycles.
+Together with
+Corollary~\ref{cor:normalized-span-stress-spanning-component}, this gives the
+coarser but useful dichotomy of
+Corollary~\ref{cor:span-stress-tilted-cycle-or-horizontal-span}: a normalized
+span stress has either a tilted stressed cycle in a left-to-right stress
+component, or a left-to-right stress component whose selected stressed axes are
+all horizontal.
+Corollary~\ref{cor:regular-inactive-tilted-cycle-or-horizontal-span} records
+the same dichotomy directly for regular inactive-minimizer charts with
+side-axis margins.
+Combining this with the irregular-chart singular stress alternative gives
+Corollary~\ref{cor:discontinuity-finite-stress-obstruction}: any discontinuity
+has an algebraic inactive-minimizer witness, and every side-axis chart at that
+witness is forced into a pure internal singular stress, a tilted stressed
+cycle, or a horizontal selected-axis spanning stress.  Positive-load singular
+stresses have already been normalized into the last two alternatives by
+Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress};
+the remaining pure internal singular stresses have cyclic separation support
+by Corollary~\ref{cor:pure-internal-singular-stresses-cyclic}.
+The degree-two part of such a support is not an independent source of
+complexity:
+Corollary~\ref{cor:degree-two-pure-singular-vertices-transmit} says that a
+degree-two pure singular vertex merely transmits one coefficient and one
+unoriented selected-axis direction, and
+Corollary~\ref{cor:pure-singular-supports-branch-skeletons} contracts those
+runs to leave either a common-axis unbranched cycle component or a genuine
+branch skeleton of minimum degree \(3\).
+Corollary~\ref{cor:rank-one-pure-singular-supports-unbranched} adds that a
+rank-one pure singular support is necessarily in the unbranched case; genuine
+branch skeletons carry at least two independent cycles.
+Corollary~\ref{cor:pure-singular-cycle-rank-branch-excess} gives the exact
+accounting identity: the cycle rank is one plus half the total branch excess
+\(\sum(\deg-2)\) in the skeleton.
+Corollary~\ref{cor:rank-two-pure-singular-branch-core} identifies the first
+branched case: rank \(2\) means either a theta core or a figure-eight core,
+with degree-two paths already suppressed.
+Corollary~\ref{cor:pure-singular-branch-vertices-equilibrate} adds the local
+geometry at the remaining branch vertices: each such vertex carries a positive
+planar equilibrium of the incident selected-axis directions.
+Corollary~\ref{cor:pure-singular-branch-skeleton-cycle-rank-size} then makes
+cycle rank the remaining size parameter: a branch skeleton of rank \(\rho\)
+has at most \(2\rho-2\) branch vertices and \(3\rho-3\) skeleton edges.
+Lemma~\ref{lem:side-axis-charts-finite-local-cover} ensures that these
+side-axis charts can be taken from a finite local cover, so this is a finite
+branchwise obstruction rather than an additional global choice.
+Corollary~\ref{cor:finite-stress-certificates-algebraic} sharpens the
+normal form: once the inactive minimizer is chosen with algebraic data, the
+finite KKT or singular-stress multipliers in each chart may also be chosen
+algebraic.
+Corollary~\ref{cor:forest-side-axis-chart-obstruction-reduction} records the
+acyclic consequence: in a forest side-axis chart, the singular obstruction is
+support-sign-only, and if there are no active support-sign constraints then
+the only remaining obstruction is a horizontal selected-axis spanning stress.
+Lemma~\ref{lem:support-sign-branches-can-be-regular} and
+Corollary~\ref{cor:sign-regular-pure-singular-stresses-use-cycles} show that
+after a support-sign regular refinement even the general pure-singular branch
+must contain an actual cyclic separation support; the empty separation-support
+case is only a nonregular support-sign artifact.
+Corollary~\ref{cor:support-sign-regular-side-axis-trichotomy} packages this as
+a support-sign regular trichotomy for arbitrary side-axis alternatives: a
+discontinuity witness must present a nonempty pure-singular separation cycle,
+a tilted stress cycle, or a horizontal selected-axis spanning stress.
+Corollary~\ref{cor:degree-two-pure-singular-components-parallel} gives a first
+rigidity statement for the pure-singular cycle alternative: an unbranched
+positive separation component has one common selected-axis direction and one
+common coefficient, so any more complicated pure-singular obstruction must
+come from a branching cyclic core or from the remaining angular/support-sign
+constraints.
+For a simple cycle,
+Corollary~\ref{cor:pure-singular-simple-cycles-signed-balance} turns this into
+a closed signed projection-length balance; in particular, a common-support
+simple cycle must have even length.
+Corollary~\ref{cor:pure-singular-simple-triangles-impossible} gives the first
+uniform exclusion from that balance: pure-singular simple support cannot have
+length \(3\) or \(5\), so any odd unbranched pure-singular cycle has length at
+least \(7\).
+Corollary~\ref{cor:pure-singular-odd-cycles-sign-count-balanced} records the
+surviving scalar obstruction for odd simple cycles: the minority sign class
+must be large, and a length \(7\) survivor is forced into a \(3\)-against-\(4\)
+split with average minority projection length at least \(4/3\).
+In the forest case this immediately removes the pure-singular branch:
+Corollary~\ref{cor:sign-regular-forest-charts-force-horizontal-spans} says
+that, after a support-sign regular refinement, a forest side-axis chart can
+only contribute through a horizontal selected-axis spanning stress.
+Equivalently, by
+Corollary~\ref{cor:forest-side-axis-alternatives-force-horizontal-spans}, any
+acyclic choice of side-axis separation alternatives at a discontinuity witness
+can be refined so that the only surviving obstruction is horizontal span
+stress.
+Corollary~\ref{cor:acyclic-side-axis-alternatives-force-horizontal-selected-paths}
+turns this stress into a concrete left-to-right path of active contacts whose
+selected side axes are horizontal; this is weaker than horizontal locking, but
+it already forces every edge of the path to be incident to a square with a
+horizontal side axis.
+Corollary~\ref{cor:all-horizontal-stress-components-monotone-flow} gives the
+corresponding cyclic-component replacement: an all-horizontal stress component
+is an acyclic increasing-\(x\) flow, so every stressed edge lies on a monotone
+source-to-sink path.
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}
+strengthens this after unit-load renormalization to a weighted decomposition
+into monotone boundary-to-boundary paths.
+Corollary~\ref{cor:acyclic-stress-paths-signed-projection-touching} records the
+corresponding scalar consequence: the same path is a signed chain of
+horizontal projection-touching contacts, so the later signed-path squeezing
+tests apply whenever the surrounding contacts do not interfere.
+Corollary~\ref{cor:isolated-acyclic-stress-paths-squeezed-or-extreme} packages
+the clean isolated case: such a stress path either squeezes as a chain, or all
+of its signed coefficients are supported at endpoint values of the horizontal
+support radius.
+Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme} promotes
+this from an isolated subchain statement to the inactive-minimizer setting:
+an isolated globally spanning acyclic stress path in a discontinuity witness
+must already be coefficient-extreme, because otherwise it would squeeze the
+whole packing.
+Corollary~\ref{cor:inactive-isolated-acyclic-stress-paths-backtrack} gives an
+even simpler geometric consequence in the same isolated setting: such a path
+cannot run monotonically from left to right.  It must backtrack in horizontal
+coordinate, so any surviving acyclic stress path has either attached
+interference or a genuinely zigzagging signed projection pattern.
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-extreme} then
+records the sign-run cost of this zigzagging: consecutive forward steps force
+minimal horizontal support at the middle vertex, while consecutive backward
+steps force a diagonal middle vertex.
+Corollary~\ref{cor:isolated-acyclic-stress-path-walk-stays-inside} adds the
+exposed-side constraint: the signed edge lengths form a one-dimensional walk
+from the left side to the right side which never leaves the exposed interval.
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-paid} records the
+corresponding budget rule: every backtracking run must be paid for by net
+forward progress both before and after it.
+In the shortest possible case,
+Corollary~\ref{cor:shortest-isolated-stress-zigzags-axis-minimal} collapses
+the zigzag to a two-column pattern with every path square at minimal
+horizontal support radius.
+Corollary~\ref{cor:four-edge-isolated-stress-zigzags-impossible} then removes
+the next nominal path length entirely: an isolated acyclic stress path has
+either this three-edge two-column form or at least five edges.
+Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
+forest case: every stressed tree edge carries exactly the left-minus-right
+support load of one side of the cut, and the full vector identity forces the
+edge axis itself to be horizontal.  Thus a tree stress has no independent edge
+weights: once the exposed support multipliers are fixed, each edge multiplier
+is the absolute support imbalance across its cut.
+Corollary~\ref{cor:load-free-degree-two-tree-vertices-transmit-one-flux}
+sharpens this along paths: a degree-two tree vertex with no exposed support
+load is only a through-junction, and maximal runs of such vertices carry a
+single constant horizontal flux.
+Corollary~\ref{cor:horizontal-tree-stresses-load-branch-skeleton} packages the
+global consequence: after contracting those runs, the remaining tree skeleton
+has only exposed-load vertices and branch vertices.
+Corollary~\ref{cor:horizontal-tree-skeletons-carry-signed-cut-flow} then makes
+the skeleton scalar: its edge multipliers are exactly the nonzero signed
+left-minus-right load imbalances across skeleton cuts.
+Equivalently,
+Corollary~\ref{cor:horizontal-tree-skeletons-kirchhoff-balance} says that,
+after orienting the skeleton edges, these signed cut imbalances form a
+nonzero signed flow whose divergence is the exposed load at each skeleton
+vertex.
+Corollary~\ref{cor:horizontal-tree-skeleton-leaves-carry-exposed-load} pins
+down the endpoints of that reduced tree: every skeleton leaf is an actual
+exposed-load leaf of the original stressed tree, and its adjacent skeleton
+flux equals the magnitude of that exposed load.
+Corollary~\ref{cor:horizontal-tree-skeleton-leaf-flow-signs} records the
+orientation-sensitive version: flow directed away from a left leaf is
+positive, while flow directed away from a right leaf is negative.
+Equivalently,
+Corollary~\ref{cor:horizontal-tree-skeleton-positive-flow-orientation} orients
+the skeleton by positive flow, so every skeleton edge points from a net
+left-loaded side of the tree to a net right-loaded side.
+Corollary~\ref{cor:horizontal-tree-skeleton-edges-on-load-paths} then removes
+the remaining tree-shape freedom at the edge level: every skeleton edge lies
+on a directed path from a positive-load skeleton vertex to a negative-load
+skeleton vertex.
+Corollary~\ref{cor:horizontal-tree-skeleton-flow-path-decomposition} gives the
+corresponding weighted version: the whole skeleton flow is a positive
+superposition of such directed load paths.
+Corollary~\ref{cor:horizontal-tree-skeleton-branching-needs-branching-load}
+then removes a large false source of branching: if there is only one net
+left-loaded skeleton vertex and one net right-loaded skeleton vertex, the
+skeleton is just their simple path with constant flux.  Genuine tree branching
+therefore requires exposed load to split or merge at the skeleton level.
+Corollary~\ref{cor:horizontal-tree-single-source-sink-one-edge} sharpens the
+single-source single-sink case further: after the load-free degree-two
+contractions, even that simple path is one skeleton edge, so the original
+stress component is a single constant-flux horizontal selected-axis path.
+Corollary~\ref{cor:inactive-single-source-tree-stresses-zigzag-extreme} then
+connects this back to inactive minimizers: if such a single-source path is
+isolated, it must already be one of the coefficient-extreme backtracking
+zigzags from the path analysis.
+Corollary~\ref{cor:inactive-single-source-tree-stress-residual-alternatives}
+spells out what non-isolation can mean in this setting: a repeated exposed
+side on the path, an attachment touching the path, or a separate off-path
+left-to-right contact component.
+Corollary~\ref{cor:single-source-tree-repeated-side-balanced-excursion} then
+turns the repeated-side alternative into a balanced side-return excursion:
+the path must leave an exposed side and come back with equal total forward and
+backtracking projection length.
+The angular stationarity identity adds a second local test at leaves: a free
+stressed leaf must be angularly critical for its unique stressed contact, not
+just force-balanced by a horizontal side axis.  More generally,
+Corollary~\ref{cor:free-vertices-acyclic-stresses-axis-or-diagonal} says that
+any free vertex of an acyclic stressed component is either horizontally
+axis-parallel or diagonal.
+Corollary~\ref{cor:free-acyclic-span-stress-leaf-dichotomy} packages the result
+for acyclic stress components: every free leaf is either a support-alignment
+leaf or a diagonal leaf, according to which endpoint supplies the selected
+horizontal axis.  In particular,
+Corollary~\ref{cor:forest-span-stresses-constrained-spanning-trees} says that
+a free forest stress must contain a left-to-right tree with only these
+constrained exposed leaves.  If every stressed vertex is free, then
+Corollary~\ref{cor:free-forest-span-stresses-axis-or-diagonal-tree} further
+forces every vertex of the spanning tree to be horizontally axis-parallel or
+diagonal.  By
+Corollary~\ref{cor:regular-inactive-forest-stress-constrained-tree}, the same
+tree is a necessary feature of any regular inactive-minimizer chart whose
+normalized stress support is a free forest.
+Corollary~\ref{cor:regular-inactive-free-forest-axis-or-diagonal-tree} records
+the corresponding all-free-vertex normal form for regular inactive-minimizer
+charts.

@@ -35,10 +35,18 @@ figure-eight cores, and simple-cycle sign balances.
 
 ### `04d-acyclic-paths-and-horizontal-trees.tex`
 
-Acyclic selected paths, projection equalities, horizontal cut flux, load-free
-degree-two transmission, load-and-branch skeletons, Kirchhoff flow, leaf signs,
-source-to-sink paths, path decomposition, single-source collapse, constrained
-leaves, and forest span trees.
+Wrapper for the acyclic and horizontal-flow material.  Its content is split
+into the following proof-order submodules:
+
+- `04d1-horizontal-flow-paths.tex`: acyclic side-axis path reductions,
+  horizontal selected projection equalities, all-horizontal monotone flow,
+  path decompositions, forbidden width bands, and path-interaction blockers.
+- `04d2-acyclic-tree-flows.tex`: signed projection chains, isolated acyclic
+  stress paths, horizontal tree cut flux, load-free degree-two transmission,
+  skeleton flow, path decomposition, and single-source collapse.
+- `04d3-free-leaves-and-forest-spans.tex`: angular tests for free stressed
+  leaves, axis-or-diagonal free vertices, constrained leaves, and forest span
+  tree normal forms.
 
 ### `04e-inactive-obstructions-and-shelves.tex`
 
