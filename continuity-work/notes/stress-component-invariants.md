@@ -51,6 +51,9 @@ Tilted-cycle branch:
 - `cor:directed-tilted-cycles-upward-normals` rewrites each such directed
   cycle with upward selected side axes and projected edge lengths in
   `[1, sqrt(2)]`;
+- `cor:directed-tilted-cycles-normal-turning` says the upward selected axis
+  cannot be constant around the cycle, so every directed tilted cycle has at
+  least two normal-turning vertices;
 - the component still has to transport one unit of horizontal load across the
   full center width while its tilted part carries these directed vertical-flux
   cycles.
@@ -88,9 +91,9 @@ Horizontal-span branch:
 ## Next Targets
 
 1. Prove that a directed vertical-flux cycle either violates angular
-   stationarity, using its upward-normal edge equations, or admits a
-   width-decreasing angular perturbation unless it feeds a horizontal span
-   obstruction.
+   stationarity at a normal-turning vertex, using its upward-normal edge
+   equations, or admits a width-decreasing angular perturbation unless it
+   feeds a horizontal span obstruction.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

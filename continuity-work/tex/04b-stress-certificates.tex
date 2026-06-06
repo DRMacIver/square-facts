@@ -502,6 +502,38 @@ support radii.  The final displayed identity is just the telescoping sum of
 center displacements around the directed cycle.
 \end{proof}
 
+\begin{corollary}[Directed tilted cycles have normal-turning vertices]
+\label{cor:directed-tilted-cycles-normal-turning}
+In the situation of
+Corollary~\ref{cor:directed-tilted-cycles-upward-normals}, the upward selected
+axes \(m_0,\ldots,m_{m-1}\) are not all equal.  Consequently there are at
+least two indices \(q\) for which
+\[
+  m_{q-1}\ne m_q
+\]
+with indices read modulo \(m\).  At each such index, the two cycle edges
+incident to the vertex \(r_q\) use distinct upward selected axes.
+\end{corollary}
+
+\begin{proof}
+If every \(m_q\) were equal to a single unit vector \(m\), then
+Corollary~\ref{cor:directed-tilted-cycles-upward-normals} would give
+\[
+  0
+  =
+  \left(\sum_{q=0}^{m-1}(P_{r_{q+1}}-P_{r_q})\right)\cdot m
+  =
+  \sum_{q=0}^{m-1}(P_{r_{q+1}}-P_{r_q})\cdot m_q .
+\]
+Each term in the final sum is at least \(1\), a contradiction.  Thus the
+cyclic sequence \(m_0,\ldots,m_{m-1}\) is not constant.  A nonconstant cyclic
+sequence has at least two change indices: after it leaves one value it must
+eventually return to that value, or change again before the cycle closes.
+The last assertion is just the definition of a change index at the vertex
+between the incoming edge \(r_{q-1}\to r_q\) and the outgoing edge
+\(r_q\to r_{q+1}\).
+\end{proof}
+
 \begin{proposition}[Normalized span stresses are angularly stationary]
 \label{prop:normalized-span-stress-angular-stationarity}
 In the situation of
