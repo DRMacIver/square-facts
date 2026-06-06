@@ -99,7 +99,9 @@ component, and the total tangential size is bounded below by the upward normal
 contribution.  If the upward selected axes all lean weakly to the same
 horizontal side, then those tangential coefficients must also change sign; and
 if the tangential coefficients have one weak sign, the axes must lean to both
-horizontal sides.  The
+horizontal sides.  Thus every directed tilted cycle has a packaged
+side-or-sign variation: either tangential signs vary, or selected axes lean
+to both horizontal sides.  The
 current local alternative is explicit: either the two incident cycle margins
 balance angularly by themselves, or off-cycle stressed margins/support-sign
 terms compensate.  The angular derivatives are now identified with tangential

@@ -160,7 +160,9 @@ lean to one horizontal side, `cor:one-sided-tilted-cycles-tangential-sign-change
 also forces the tangential coefficients to take both signs; when the
 tangential coefficients have one weak sign,
 `cor:one-sign-tangency-forces-two-sided-axes` forces the axes to lean to both
-horizontal sides.
+horizontal sides.  The packaged label
+`cor:tilted-cycles-side-or-sign-variation` records the resulting
+side-or-sign variation dichotomy.
 
 ### Contacts are one-sided
 

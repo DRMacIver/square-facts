@@ -64,6 +64,9 @@ Tilted-cycle branch:
 - `cor:one-sign-tangency-forces-two-sided-axes` gives the dual obstruction:
   if the tangential coefficients all have one weak sign, then the upward
   selected axes must lean to both horizontal sides;
+- `cor:tilted-cycles-side-or-sign-variation` packages these one-sided
+  obstructions as a dichotomy: every directed tilted cycle has either
+  tangential sign variation or selected axes leaning to both horizontal sides;
 - `cor:directed-tilted-cycles-normal-turning` says the upward selected axis
   cannot be constant around the cycle, so every directed tilted cycle has at
   least two normal-turning vertices;
@@ -130,8 +133,8 @@ Horizontal-span branch:
    remaining difficulty is transported-normal torque arms with free tangential
    center offsets.  After subtracting the bounded support corrections, these
    offsets are constrained by the tangential-closure identity, the
-   downward-tangency imbalance, and the two one-sided obstruction corollaries;
-   they should either force an
+   downward-tangency imbalance, and the side-or-sign variation dichotomy; they
+   should either force an
    off-cycle/support-sign angular compensation term or feed a horizontal span
    obstruction.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
