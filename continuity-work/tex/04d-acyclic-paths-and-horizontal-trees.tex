@@ -200,6 +200,49 @@ Finally, the total source divergence of the renormalized component is
 \(\sum_t\gamma_t=1\).
 \end{proof}
 
+\begin{corollary}[Monotone flow paths need visible interaction]
+\label{cor:inactive-horizontal-flow-paths-need-interaction}
+Let a packing be a positive-width inactive width minimizer as in
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.  Let
+\(C\) be a renormalized all-horizontal stress component satisfying the
+hypotheses of
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}, and
+let
+\[
+  P:r_0\to r_1\to\cdots\to r_m
+\]
+be one of the monotone boundary-to-boundary paths in that decomposition.  Then
+at least one of the following alternatives holds.
+\begin{enumerate}
+\item Two nonconsecutive squares on the path have intersecting closures.
+\item A closed square on the path meets a closed square not on the path.
+\item A connected component of the contact graph induced by the off-path
+  squares meets both the left-exposed and right-exposed sets of the whole
+  packing.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Suppose none of the three alternatives holds.  Consecutive path squares are
+horizontal projection-touching by
+Corollary~\ref{cor:all-horizontal-unit-components-path-decomposition}.  The
+failure of the first alternative says that nonconsecutive path squares are
+closed-disjoint, and the failure of the second says that the chain is
+closed-disjoint from every off-path square.  The failure of the third says
+that no off-path contact component spans both exposed sides.
+
+The path is monotone from a left-exposed square to a right-exposed square, and
+every edge satisfies
+\[
+  x_{r_{q+1}}-x_{r_q}=h_{r_q}^x+h_{r_{q+1}}^x .
+\]
+Thus the hypotheses of
+Corollary~\ref{cor:isolated-monotone-projection-chain-promotes} hold for this
+chain in the whole packing.  The packing would therefore be left-squeezable,
+contradicting
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.
+\end{proof}
+
 \begin{corollary}[Acyclic stress paths are signed projection-touching chains]
 \label{cor:acyclic-stress-paths-signed-projection-touching}
 In the situation of

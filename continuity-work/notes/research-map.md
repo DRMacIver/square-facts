@@ -61,11 +61,15 @@ source-to-sink path.  After unit-load renormalization, the whole component is
 a weighted superposition of monotone boundary-to-boundary paths.  Thus
 horizontal cyclic cores should be attacked as path-splitting/path-merging
 networks rather than as independent circulations.
+Every monotone path in such a decomposition must visibly interact with the
+rest of the packing in an inactive minimizer: otherwise the isolated monotone
+chain squeeze promotes to a global left squeeze.
 
-The likely next theorem should attack the remaining nonisolated cases:
-repeated exposed-side returns, attachments touching the path, or separate
-off-path spanning components.  Repeated exposed-side returns now contain a
-balanced side-return excursion.
+The likely next theorem should attack the remaining contact-interaction cases:
+nonconsecutive contacts between vertices of a monotone path, attachments
+touching the path, or separate off-path spanning components.  In the older
+single-source tree residual, repeated exposed-side returns contain a balanced
+side-return excursion.
 
 ### 4. Tilted Cycles
 

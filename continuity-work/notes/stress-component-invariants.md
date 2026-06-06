@@ -62,7 +62,11 @@ Horizontal-span branch:
 - `cor:all-horizontal-unit-components-path-decomposition` upgrades this to a
   weighted decomposition of any unit-load all-horizontal component into
   monotone boundary-to-boundary projection-touching paths, with total path
-  weight `1`.
+  weight `1`;
+- `cor:inactive-horizontal-flow-paths-need-interaction` says that in an
+  inactive minimizer every such monotone path must have visible contact
+  interaction: a nonconsecutive path contact, an attachment touching the path,
+  or an off-path component spanning the exposed sides.
 
 ## Next Targets
 
@@ -71,5 +75,7 @@ Horizontal-span branch:
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.
+   The remaining interactions are now explicit: nonconsecutive path contacts,
+   path attachments, and off-path spanning components.
 3. Revisit single-source tree spans with the stronger permission to discard
    unrelated components after renormalizing the chosen component.
