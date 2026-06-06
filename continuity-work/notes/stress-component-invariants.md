@@ -105,6 +105,10 @@ Tilted-cycle branch:
   constraint in the useful contrapositive form: a clean side transition with
   both adjacent tangencies larger than `1/sqrt(2)` must transport at least one
   incident selected axis with the neighbouring endpoint;
+- `cor:mixed-large-side-transitions-exported-support-sign` says that if a
+  large clean side transition exports exactly one incident selected axis, then
+  the fixed-normal support offset on that exported edge has sign opposite to
+  the common tangential sign;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
@@ -175,7 +179,10 @@ Horizontal-span branch:
    filter says that clean double-transport side transitions require a small
    adjacent tangency, so the next subcase is the complementary restricted
    transport pattern at large-tangency gates: the selected axis must be
-   exported to a neighbouring endpoint on at least one side of the gate.
+   exported to a neighbouring endpoint on at least one side of the gate.  In
+   the mixed case, the exported support offset now has a forced sign; in the
+   double-export case, both incident torque arms are bounded fixed-normal
+   support offsets.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

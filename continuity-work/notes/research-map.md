@@ -143,7 +143,10 @@ clean gate must use a restricted transport pattern: at least one incident
 selected axis is transported with the neighbouring endpoint.  The next
 cycle-level question is whether these exported transport choices can be
 arranged around every large gate without creating a tangential transition,
-vertical axis, or outside angular compensation.
+vertical axis, or outside angular compensation.  In the mixed case, where
+exactly one incident axis is exported, the exported fixed-normal support
+offset has sign opposite to the common tangential sign.  Thus large clean
+gates now impose support-sign data, not only endpoint-transport data.
 
 ### 5. Dual Height-Slack Certificate
 

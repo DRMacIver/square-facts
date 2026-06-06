@@ -283,6 +283,11 @@ What is known:
   two adjacent tangencies are both larger than `1/sqrt(2)` must transport at
   least one incident selected axis with the corresponding neighbouring square,
   not with the turning square;
+- `cor:mixed-large-side-transitions-exported-support-sign` converts the
+  mixed-transport large-gate case into support-sign data: if exactly one
+  incident selected axis is exported to a neighbouring endpoint, then the
+  fixed-normal support offset on the exported edge has sign opposite to the
+  common tangential sign;
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -333,6 +338,7 @@ Primary labels:
 - `cor:large-transported-tangencies-force-compensation`
 - `cor:clean-transported-side-transitions-small-tangency`
 - `cor:clean-large-side-transitions-export-transport`
+- `cor:mixed-large-side-transitions-exported-support-sign`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -403,9 +409,14 @@ tangencies must avoid double transport at those gates, forcing a restricted
 transport pattern.  Equivalently, by
 `cor:clean-large-side-transitions-export-transport`, such large gates export
 at least one incident selected axis to a neighbouring endpoint.  The next
-cycle-level question is whether these exported transport choices can be
-arranged around every large gate without creating a tangential transition,
-vertical axis, or outside angular compensation.
+cycle-level question is whether these exported transport choices and their
+forced support-offset signs can be arranged around every large gate without
+creating a tangential transition, vertical axis, or outside angular
+compensation.  The mixed-transport case is now constrained by
+`cor:mixed-large-side-transitions-exported-support-sign`; the remaining
+hardest local subcase is a large clean side gate where both incident selected
+axes are exported to their neighbouring endpoints, so both torque arms at the
+turning square are bounded fixed-normal support offsets.
 
 ## Horizontal Selected-Axis Spans
 

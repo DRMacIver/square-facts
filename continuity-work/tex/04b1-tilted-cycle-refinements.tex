@@ -661,3 +661,53 @@ sentence follows from the side-axis chart convention in
 Lemma~\ref{lem:side-axis-charts-finite-local-cover}: each selected separating
 axis is a side axis of one of the two endpoint squares.
 \end{proof}
+
+\begin{corollary}[Mixed large side transitions force exported support sign]
+\label{cor:mixed-large-side-transitions-exported-support-sign}
+In the situation of
+Corollary~\ref{cor:clean-large-side-transitions-export-transport}, suppose
+that exactly one of the two incident selected normals is transported with the
+turning square \(Q_{r_q}\).  Then the fixed-normal torque arm on the exported
+incident edge has sign opposite to the common tangential sign
+\(\varepsilon\).
+
+More explicitly, if \(m_{q-1}\) is transported with \(Q_{r_q}\) and \(m_q\)
+is not, then
+\[
+  \varepsilon\,\rho_{r_q}(m_q)\cdot Jm_q<0 .
+\]
+If \(m_q\) is transported with \(Q_{r_q}\) and \(m_{q-1}\) is not, then
+\[
+  \varepsilon\,\rho_{r_q}(m_{q-1})\cdot Jm_{q-1}<0 .
+\]
+\end{corollary}
+
+\begin{proof}
+Consider the first case; the second is symmetric.  Since \(m_{q-1}\) is
+transported with \(Q_{r_q}\), its incident torque arm is
+\[
+  \tau_- = t_{q-1}-S_-,
+  \qquad |S_-|\leq\frac1{\sqrt2},
+\]
+by Corollary~\ref{cor:transported-torque-arms-tangential-offsets}.  The
+large-tangency hypothesis gives \(|t_{q-1}|>1/\sqrt2\), and
+\(t_{q-1}\) has sign \(\varepsilon\), so
+\[
+  \varepsilon\tau_-
+  =
+  |t_{q-1}|-\varepsilon S_-
+  \geq
+  |t_{q-1}|-|S_-|
+  >0 .
+\]
+
+The clean side-transition hypothesis rules out outside angular compensation
+at \(r_q\), so
+Corollary~\ref{cor:isolated-normal-turning-torque-opposition} applies.  Hence
+the other incident torque arm is nonzero with opposite sign.  Because \(m_q\)
+is not transported with \(Q_{r_q}\), that other arm is the fixed-normal term
+\(\rho_{r_q}(m_q)\cdot Jm_q\).  Therefore
+\[
+  \varepsilon\,\rho_{r_q}(m_q)\cdot Jm_q<0 .
+\]
+\end{proof}
