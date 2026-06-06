@@ -141,6 +141,10 @@ Tilted-cycle branch:
   consequence: the complementary run has either \(|t|\)-weighted horizontal
   projection below \(1/\sqrt2\), or \(\ell\)-weighted horizontal projection
   below \(\sqrt2\);
+- `cor:singleton-small-branch-shallow-complementary-lean` converts this into
+  horizontal-lean geometry: either the two complementary transition-adjacent
+  edges have total horizontal lean below \(1\), or the whole complementary run
+  has total horizontal lean below \(\sqrt2\);
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
@@ -224,7 +228,8 @@ Horizontal-span branch:
    singleton branch, the side-to-side ratio inversion is pinned to the
    singleton edge on one side and a complementary-run edge on the other.  The
    side-bias inequalities now give the quantitative form of the same split,
-   and force one uniformly small complementary-run projection.
+   force one uniformly small complementary-run projection, and finally force
+   a shallow complementary side run in horizontal-lean terms.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

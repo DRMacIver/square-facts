@@ -169,7 +169,9 @@ projection, or its \(\ell\)-weighted projection dominates the whole
 complementary side run.  Equivalently, one projection of the complementary
 side run is uniformly small: below \(1/\sqrt2\) in the \(|t|\)-weighted
 horizontal projection, or below \(\sqrt2\) in the \(\ell\)-weighted
-horizontal projection.
+horizontal projection.  In horizontal-lean terms, either the two
+transition-adjacent complementary edges have total lean below \(1\), or the
+entire complementary side run has total lean below \(\sqrt2\).
 
 ### 5. Dual Height-Slack Certificate
 

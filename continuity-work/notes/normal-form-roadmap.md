@@ -325,6 +325,10 @@ What is known:
   compact target: the complementary side run has either
   \(|t|\)-weighted horizontal projection below \(1/\sqrt2\), or
   \(\ell\)-weighted horizontal projection below \(\sqrt2\);
+- `cor:singleton-small-branch-shallow-complementary-lean` turns the compact
+  bound into side-axis geometry: either the two transition-adjacent
+  complementary edges have total horizontal lean \(<1\), or the whole
+  complementary run has total horizontal lean \(<\sqrt2\);
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -385,6 +389,7 @@ Primary labels:
 - `cor:singleton-small-branch-pins-ratio-inversion`
 - `cor:singleton-small-branch-side-bias-inequalities`
 - `cor:singleton-small-branch-small-complementary-run`
+- `cor:singleton-small-branch-shallow-complementary-lean`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -501,6 +506,13 @@ The compact form is
 one of the two complementary-run projections is uniformly small
 \((<1/\sqrt2\) in the \(|t|\)-weight, or \(<\sqrt2\) in the
 \(\ell\)-weight).
+The latest geometric form is
+`cor:singleton-small-branch-shallow-complementary-lean`: either the two
+complementary edges adjacent to the singleton side excursion have total
+horizontal lean \(<1\), or the whole complementary side run has total
+horizontal lean \(<\sqrt2\).  This is a plausible entry point for a contact
+realization argument, because it says the long side run is forced close to
+vertical in aggregate.
 Both subbranches must use contact realization, placement, or component
 coupling rather than more scalar closure.
 

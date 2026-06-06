@@ -271,11 +271,73 @@ Corollary~\ref{cor:singleton-small-branch-side-bias-inequalities}.
 If \(p\in I_+\), then
 Corollary~\ref{cor:singleton-small-branch-side-bias-inequalities} gives
 \[
-  \sum_{q\ne p}\ell_qX_q<\ell_pX_p.
+  \sum_{q\ne p}\ell_q X_q<\ell_p X_p.
 \]
 By
 Corollary~\ref{cor:directed-tilted-cycles-tangential-closure},
 \(\ell_p\leq\sqrt2\), and \(X_p\leq1\).  Hence the second alternative holds.
+\end{proof}
+
+\begin{corollary}[Singleton-small branches force shallow complementary lean]
+\label{cor:singleton-small-branch-shallow-complementary-lean}
+In the situation and notation of
+Corollary~\ref{cor:singleton-small-branch-side-bias-inequalities}, let
+\[
+  E=\{p-1,p+1\}\setminus\{p\}
+\]
+be the set of complementary edges adjacent to the two side-transition
+vertices.  At least one of the following alternatives holds.
+\begin{enumerate}
+\item The complementary transition-adjacent edges have small total horizontal
+lean:
+\[
+  \sum_{q\in E}X_q<1.
+\]
+\item The whole complementary run has small total horizontal lean:
+\[
+  \sum_{q\ne p}X_q<\sqrt2.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If \(p\in I_-\), then
+Corollary~\ref{cor:singleton-small-branch-small-complementary-run} gives
+\[
+  \sum_{q\ne p}|t_q|X_q<\frac1{\sqrt2}.
+\]
+Every edge \(q\in E\) is adjacent to a side-transition vertex and is not the
+unique small edge \(p\).  By the defining uniqueness in
+Corollary~\ref{cor:singleton-small-branch-two-side-transitions}, each such
+edge has \(|t_q|>1/\sqrt2\).  Therefore
+\[
+  \frac1{\sqrt2}\sum_{q\in E}X_q
+  <
+  \sum_{q\in E}|t_q|X_q
+  \leq
+  \sum_{q\ne p}|t_q|X_q
+  <
+  \frac1{\sqrt2},
+\]
+which gives the first alternative.
+
+If \(p\in I_+\), then
+Corollary~\ref{cor:singleton-small-branch-side-bias-inequalities} gives
+\[
+  \sum_{q\ne p}\ell_q X_q<\ell_p X_p.
+\]
+Since \(\ell_q\geq1\) for every \(q\), while \(\ell_p\leq\sqrt2\) and
+\(X_p\leq1\), we get
+\[
+  \sum_{q\ne p}X_q
+  \leq
+  \sum_{q\ne p}\ell_q X_q
+  <
+  \ell_p X_p
+  \leq
+  \sqrt2.
+\]
+This is the second alternative.
 \end{proof}
 
 \begin{corollary}[One-edge excursions are isolated side runs]
