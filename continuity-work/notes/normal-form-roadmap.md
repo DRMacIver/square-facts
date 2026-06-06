@@ -124,6 +124,14 @@ The current cleanest normal form is:
 > a finite local cover carries at least one of two finite span-stress
 > certificates.
 
+The local version no longer needs the discontinuity hypothesis:
+`cor:support-sign-regular-inactive-chart-normal-form` says that any
+positive-width inactive minimizer in a support-sign-regular side-axis chart
+already carries either a tilted selected-axis cycle stress or an
+all-horizontal selected-axis spanning stress.  The discontinuity-specific
+corollaries now only supply algebraic witnesses and compatible
+support-sign-regular branches.
+
 Before support-sign regularization, there is also a diagnostic singular
 alternative:
 

@@ -1,0 +1,35 @@
+\begin{corollary}[Support-sign regular inactive charts have two stress forms]
+\label{cor:support-sign-regular-inactive-chart-normal-form}
+Let a labelled \(k\)-packing have horizontal center span \(A>0\), vertical
+center span \(B<Y\), and minimal horizontal center span among all
+\(k\)-packings with vertical center span at most \(Y\).  Fix a support-sign
+regular side-axis smooth active chart at this packing, and suppose every
+active separation constraint in the chart is a side-axis margin as in
+Proposition~\ref{prop:normalized-span-stress-force-balance}.  Then at least
+one of the following alternatives holds.
+\begin{enumerate}
+\item The chart carries either a normalized KKT span stress or a positive-load
+normalized singular stress whose stress-support component meets both exposed
+sides and contains a cycle all of whose edges have tilted selected side axes.
+\item The chart carries either a normalized KKT span stress or a positive-load
+normalized singular stress whose stress-support component meets both exposed
+sides, with positive total support multiplier on each side, such that every
+stressed edge in that component has horizontal selected side axis.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If the chart is regular, then
+Corollary~\ref{cor:regular-inactive-tilted-cycle-or-horizontal-span} gives
+one of the two alternatives.
+
+Suppose instead that the chart is irregular.  By
+Proposition~\ref{prop:irregular-active-chart-singular-stress}, it carries a
+finite singular stress certificate.  If all left- and right-support
+coefficients vanish, then
+Corollary~\ref{cor:sign-regular-pure-singular-stresses-use-cycles} gives a
+contradiction, because the chart is support-sign regular.  Thus the singular
+stress has positive exposed load, and
+Corollary~\ref{cor:singular-stress-positive-load-reduces-to-span-stress}
+gives one of the two alternatives.
+\end{proof}
