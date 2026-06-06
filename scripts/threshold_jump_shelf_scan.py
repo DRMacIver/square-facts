@@ -15,8 +15,9 @@ obstructions proved in the book:
 * the need for some threshold height ``b < c`` not already removed by the
   center-bound/grid-capacity no-jump criterion;
 * integer-grid, rotated-lattice, and exact sampled-coset lower-left capacity;
-* diagonal-chain, alternating-chain, odd two-column, tiled corner-center, and
-  rectangular sheared-grid construction envelopes.
+* diagonal-chain, alternating-chain, odd two-column, tiled corner-center,
+  half-tiled corner-center, and rectangular sheared-grid construction
+  envelopes.
 * bounded alternating-axis zigzag construction envelopes.
 * exact global thresholds for ``k <= 4`` inside recursive filters;
 * catalogued finite layered-row construction points.
@@ -518,6 +519,10 @@ def violates_exact_sampled_lattice(
     return False
 
 
+def tiled_corner_count(m: int, n: int) -> int:
+    return (m + 1) * (n + 1) + m * n
+
+
 def violates_tiled_corner_center(
     a: float, c: float, k: int, tolerance: float
 ) -> bool:
@@ -525,9 +530,33 @@ def violates_tiled_corner_center(
     for m in range(1, limit + 1):
         a_term = (m * m) / (a * a)
         for n in range(1, limit + 1):
-            if (m + 1) * (n + 1) + m * n < k:
+            if tiled_corner_count(m, n) < k:
                 continue
             if a_term + (n * n) / (c * c) < 1.0 - tolerance:
+                return True
+    return False
+
+
+def half_tiled_corner_count(horizontal_steps: int, vertical_steps: int) -> int:
+    even_horizontal = horizontal_steps // 2 + 1
+    odd_horizontal = (horizontal_steps + 1) // 2
+    even_vertical = vertical_steps // 2 + 1
+    odd_vertical = (vertical_steps + 1) // 2
+    return even_horizontal * even_vertical + odd_horizontal * odd_vertical
+
+
+def violates_half_tiled_corner_center(
+    a: float, c: float, k: int, tolerance: float
+) -> bool:
+    limit = max(1, 2 * k)
+    for horizontal_steps in range(1, limit + 1):
+        a_term = (horizontal_steps / (2.0 * a)) ** 2
+        if a_term >= 1.0 - tolerance:
+            continue
+        for vertical_steps in range(1, limit + 1):
+            if half_tiled_corner_count(horizontal_steps, vertical_steps) < k:
+                continue
+            if a_term + (vertical_steps / (2.0 * c)) ** 2 < 1.0 - tolerance:
                 return True
     return False
 
@@ -803,6 +832,26 @@ def sheared_grid_upper_bound(width: float, count: int, tolerance: float) -> floa
     return best
 
 
+@lru_cache(maxsize=None)
+def half_tiled_corner_upper_bound(
+    width: float, count: int, tolerance: float
+) -> float:
+    best = math.inf
+    limit = max(1, 2 * count)
+    for horizontal_steps in range(1, limit + 1):
+        horizontal_term = (horizontal_steps / (2.0 * width)) ** 2
+        if horizontal_term >= 1.0 - tolerance:
+            continue
+        denominator = math.sqrt(max(0.0, 1.0 - horizontal_term))
+        if denominator <= tolerance:
+            continue
+        for vertical_steps in range(1, limit + 1):
+            if half_tiled_corner_count(horizontal_steps, vertical_steps) < count:
+                continue
+            best = min(best, vertical_steps / (2.0 * denominator))
+    return best
+
+
 def construction_upper_bound(
     count: int,
     width: float,
@@ -859,6 +908,7 @@ def _construction_upper_bound_cached(
                 candidates.append(n / denominator)
 
     candidates.append(sheared_grid_upper_bound(width, count, tolerance))
+    candidates.append(half_tiled_corner_upper_bound(width, count, tolerance))
 
     for point in construction_points:
         if point.count < count:
@@ -1000,6 +1050,8 @@ def rejection_reason(
         return "exact-sampled-lattice-lower-left"
     if violates_tiled_corner_center(a, c, k, tolerance):
         return "tiled-corner-center-envelope"
+    if violates_half_tiled_corner_center(a, c, k, tolerance):
+        return "half-tiled-corner-center-envelope"
     if violates_sheared_grid(a, c, k, tolerance):
         return "rectangular-sheared-grid-envelope"
     if violates_explicit_construction_point(a, c, k, construction_points, tolerance):
@@ -1102,10 +1154,6 @@ def survivor_profile(point: ShelfPoint, tolerance: float) -> str:
         f"{diagonal_side} "
         f"floors=({math.floor(point.a)},{math.floor(point.c)})"
     )
-
-
-def tiled_corner_count(m: int, n: int) -> int:
-    return (m + 1) * (n + 1) + m * n
 
 
 def survivor_tiled_profile(point: ShelfPoint, k: int) -> str:

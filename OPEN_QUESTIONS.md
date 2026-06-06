@@ -169,6 +169,9 @@ atlas lower bounds as additional point obstructions; this is a read-only
 diagnostic, not an atlas closure or source-update step.  It separates shelf
 points already contradicted by committed lower-bound data from points that
 still need a continuous construction envelope or local squeezing argument.
+The half-tiled corner-center construction extends the tiled corner-center
+envelope to parity-matching half-grid subrectangles; it is now a direct scalar
+filter and is also available to the recursive stacked-boundary helper.
 The opt-in
 `--recursive-separated-samples` filter samples the
 separated-sum obstruction but did not introduce a `recursive-separated-sum`
@@ -183,11 +186,13 @@ produced no additional rejections beyond the current filters.  With
 endpoint-line chord lower bound accounts for between 9676 and 11,425
 rejections for each fixed `k`, the middle-line chord lower bound accounts for
 between 1375 and 2460 more, the ordered small-block lower bound accounts for
-between 2107 and 3995 more, the bounded alternating-axis zigzag filter adds 9
-more rejections, and the stacked-boundary filter accounts for 896 additional
-rejections after the earlier scalar filters.  At this resolution the survivor
-range is unchanged: sampled survivors remain for every `5 <= k <= 16`,
-ranging from 264 at `k = 12` to 546 at `k = 5`.  The survivors should be read
+between 2107 and 3995 more, and the half-tiled corner-center filter accounts
+for 2514 rejections after the earlier tiled and lattice filters, including
+418 at `k = 9`.  The bounded alternating-axis zigzag filter adds 9 more
+rejections, and the stacked-boundary filter accounts for 451 additional
+rejections after the earlier scalar filters.  At this resolution, sampled
+survivors remain for every `5 <= k <= 16`, ranging from 244 at `k = 12` to
+456 at `k = 16`.  The survivors should be read
 as a to-do list for sharper lower
 envelopes or local squeezing, not as candidate discontinuities.
 The survivor-profile output groups survivors by exact-strip band, diagonal
@@ -195,7 +200,7 @@ side, and floor box.  In the same run, the remaining scalar gaps split into
 two visible regimes: for `5 <= k <= 9`, survivors still touch the thin
 transition band `tau < side < 1/sqrt(2)`, while for `12 <= k <= 16` all
 sampled survivors are broad-broad profiles with both sides greater than `1`.
-At `k = 5`, the largest displayed profile has 431 points with `a` broad, `c`
+At `k = 5`, the largest displayed profile has 286 points with `a` broad, `c`
 in the thin transition, `c < a`, and floor box `(3,0)`.
 The nearest minimal-count tiled-profile output is even more structured: all
 `k = 5` survivors are closest to the `(1,1)` five-center corner-center
@@ -208,9 +213,9 @@ understand whether the tiled corner-center envelope can be strengthened, or
 combined with the shelf/contact constraints, near its minimal pattern for the
 requested `k`.
 Adding `--atlas-lower-points atlas/bounds.csv` to the same run lowers the
-survivor range to 160 through 450, with survivors still present for every
+survivor range to 156 through 446, with survivors still present for every
 tested `k`.  The profile makes the remaining gaps more precise: the largest
-`k = 5` broad/thin profile drops from 431 to 69 with atlas lower points, but
+`k = 5` broad/thin profile drops from 286 to 69 with atlas lower points, but
 for larger `k` the dominant survivor profiles remain broad-broad floor boxes
 where isolated atlas lower points have less explanatory power than a missing
 continuous construction envelope or a sharper recursive obstruction.

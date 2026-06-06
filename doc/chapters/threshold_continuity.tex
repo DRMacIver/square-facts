@@ -1221,6 +1221,15 @@ one has
 \[
   \frac{m^2}{a^2}+\frac{n^2}{c^2}\geq1.
 \]
+More generally, for every pair of positive integers \(I,J\) with
+\[
+  \left(\floor{I/2}+1\right)\left(\floor{J/2}+1\right)
+  +\ceil{I/2}\ceil{J/2}\geq k,
+\]
+one has
+\[
+  \frac{I^2}{4a^2}+\frac{J^2}{4c^2}\geq1.
+\]
 \end{corollary}
 
 \begin{proof}
@@ -1260,6 +1269,18 @@ Proposition~\ref{prop:tiled-corner-center} gives
   \Nmax(x,y)\geq(m+1)(n+1)+mn\geq k,
 \]
 contradicting the same lower-left exclusion.
+
+The half-tiled assertion is identical.  If
+\[
+  \frac{I^2}{4a^2}+\frac{J^2}{4c^2}<1
+\]
+for some \(I,J\) whose half-tiled count is at least \(k\), choose
+\(x<a\) and \(y<c\) close enough to \(a,c\) that
+\[
+  \frac{I^2}{4x^2}+\frac{J^2}{4y^2}\leq1.
+\]
+Proposition~\ref{prop:half-tiled-corner-center} gives
+\(\Nmax(x,y)\geq k\), again contradicting the lower-left exclusion.
 \end{proof}
 
 \begin{corollary}[Jump shelves stay below the diagonal envelope]
@@ -3550,8 +3571,8 @@ Corollary~\ref{cor:left-limit-exact-sampled-lattice-capacity-needed-for-jump}
 strengthens this by replacing the average coset count with the largest actual
 coset in each sampled finite grid.
 Corollary~\ref{cor:construction-envelopes-for-jump-shelves} adds further
-envelope restrictions coming from the alternating-chain, odd two-column, and
-tiled corner-center construction families.
+envelope restrictions coming from the alternating-chain, odd two-column,
+tiled corner-center, and half-tiled corner-center construction families.
 Corollary~\ref{cor:sheared-grid-envelopes-for-jump-shelves} adds the
 rectangular sheared-grid family, which is especially restrictive near the
 narrow transition just above \((\sqrt2-1)/2\).
@@ -3603,18 +3624,20 @@ deterministic run
 the endpoint-line chord lower bound accounts for between \(9676\) and
 \(11{,}425\) rejections for each fixed \(k\), the middle-line chord lower
 bound accounts for between \(1375\) and \(2460\) more, the ordered
-small-block lower bound accounts for between \(2107\) and \(3995\) more, the
+small-block lower bound accounts for between \(2107\) and \(3995\) more, and
+the half-tiled corner-center filter accounts for \(2514\) rejections after
+the earlier tiled and lattice filters, including \(418\) at \(k=9\).  The
 bounded alternating-axis zigzag filter adds \(9\) more rejections, and the
-recursive stacked-boundary filter accounts for \(896\) additional rejections
-after the earlier scalar filters, including \(262\) at \(k=7\) and \(218\) at
+recursive stacked-boundary filter accounts for \(451\) additional rejections
+after the earlier scalar filters, including \(159\) at \(k=7\) and \(139\) at
 \(k=9\).
 The same run still leaves sampled survivors for every \(5\leq k\leq16\),
-ranging from \(264\) survivors at \(k=12\) to \(546\) at \(k=5\).
+ranging from \(244\) survivors at \(k=12\) to \(456\) at \(k=16\).
 The survivor-profile summary groups these points by exact-strip band, diagonal
 side, and floor box.  In this run, the low counts \(5\leq k\leq9\) still have
 survivors touching the thin transition band
 \(\tau<a<1/\sqrt2\) or \(\tau<c<1/\sqrt2\); for instance, at \(k=5\) the
-largest displayed profile has \(431\) points with \(a\) broad, \(c\) in the
+largest displayed profile has \(286\) points with \(a\) broad, \(c\) in the
 thin transition, \(c<a\), and \((\floor a,\floor c)=(3,0)\).  By contrast,
 for \(12\leq k\leq16\), all sampled survivors in this run are broad-broad
 profiles, with both sides \(>1\).
@@ -3635,12 +3658,13 @@ Adding
 \[
 \texttt{--atlas-lower-points atlas/bounds.csv}
 \]
-to the same command reduces these survivor counts to the range \(160\) through
-\(450\), with the lower end at \(k=5\) and the upper end at \(k=16\); it still
+to the same command reduces these survivor counts to the range \(156\) through
+\(446\), with the lower end at \(k=5\) and the upper end at \(k=16\); it still
 leaves sampled survivors for every tested \(k\).  The atlas-lower profile
-shows that many of the \(k=5\) broad/thin samples are already contradicted by
-committed lower-bound points: the largest \(k=5\) broad/thin profile drops
-from \(431\) to \(69\) sampled points.  For larger \(k\), however, the
+shows that some of the remaining \(k=5\) broad/thin samples are already
+contradicted by committed lower-bound points: the largest \(k=5\) broad/thin
+profile drops from \(286\) to \(69\) sampled points.  For larger \(k\),
+however, the
 dominant surviving profiles remain broad-broad floor boxes, so the next scalar
 gap is not just a missing isolated atlas point near the thin transition.
 In particular, every

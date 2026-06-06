@@ -1397,6 +1397,53 @@ Thus every pair of centers is separated by at least one unit on one of the
 common side axes.  The corresponding open unit-square interiors are disjoint.
 \end{proof}
 
+\begin{proposition}[Half-tiled corner-centre construction]
+\label{prop:half-tiled-corner-center}
+Let \(I,J\geq1\) be integers, and put
+\[
+  E_I=\floor{I/2}+1,\qquad O_I=\ceil{I/2}.
+\]
+If \(a,b>0\) and
+\[
+  \frac{I^2}{4a^2}+\frac{J^2}{4b^2}\leq1,
+\]
+then
+\[
+  \Nmax(a,b)\geq E_I E_J+O_I O_J.
+\]
+\end{proposition}
+
+\begin{proof}
+Put \(A=2a/I\) and \(B=2b/J\).  The hypothesis is
+\[
+  \frac1{A^2}+\frac1{B^2}\leq1.
+\]
+Choose the same side directions \(u=(c,s)\) and \(v=(-s,c)\) as in
+Proposition~\ref{prop:tiled-corner-center}, with \(c=1/A\) and
+\(s\geq1/B\).
+
+Place centers at the half-grid points
+\[
+  \left(\frac{rA}{2},\frac{tB}{2}\right),
+  \qquad 0\leq r\leq I,\quad 0\leq t\leq J,
+\]
+for which \(r\) and \(t\) have the same parity.  There are \(E_I E_J\)
+even-even points and \(O_I O_J\) odd-odd points, and all centers lie in
+\(\rect{a}{b}\).
+
+The separation check is exactly the one in
+Proposition~\ref{prop:tiled-corner-center}.  A difference between two
+even-even points, or between two odd-odd points, has the form \((pA,qB)\) with
+\(p,q\in\mathbb Z\), not both zero.  A difference between an even-even point
+and an odd-odd point has the form
+\[
+  \left((p+\tfrac12)A,(q+\tfrac12)B\right)
+\]
+with \(p,q\in\mathbb Z\).  The integer and half-integer projection estimates
+from the tiled proof therefore separate every pair on one of the common side
+axes \(u,v\).
+\end{proof}
+
 \begin{figure}[htbp]
 \centering
 \begin{minipage}{0.45\textwidth}
