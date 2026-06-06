@@ -2057,6 +2057,105 @@ positive multiplier is \(e\).  Thus
 Because \(e\) is stressed, \(\mu_e>0\), and the displayed derivative vanishes.
 \end{proof}
 
+\begin{proposition}[Free stressed leaf margins have explicit angular form]
+\label{prop:free-stressed-leaf-explicit-angular-form}
+In the situation of
+Corollary~\ref{cor:free-stressed-leaf-angular-critical}, write the unique
+stressed margin incident to the leaf as
+\[
+  g_e=(P_j-P_i)\cdot n_e-h_i(n_e)-h_j(n_e),
+\]
+with \(r\in\{i,j\}\).  On the chosen support-sign branch, write
+\[
+  h_s(n_e)=p_s\cdot n_e
+\]
+for the support vector \(p_s\) of the endpoint \(s\) not supplying the moving
+axis; here \(p_s\) is one of the four corner vectors
+\[
+  \frac12(\pm u_s\pm v_s)
+\]
+relative to the center of \(Q_s\).
+
+If \(n_e\) is transported with the leaf square \(Q_r\), and
+\[
+  m_e=\frac{\partial n_e}{\partial q_r},
+\]
+then angular criticality gives
+\[
+  (P_j-P_i-p_j)\cdot m_e=0
+  \qquad\text{if }r=i,
+\]
+and
+\[
+  (P_j-P_i-p_i)\cdot m_e=0
+  \qquad\text{if }r=j.
+\]
+In particular, when the stressed axis is horizontal, this says that the
+opposite square's facing selected support point lies on the horizontal line
+through the leaf center.
+
+If instead \(n_e\) is transported with the other endpoint and is independent
+of \(q_r\), then angular criticality gives
+\[
+  \frac{\partial}{\partial q_r}h_r(n_e)=0 .
+\]
+Thus a free stressed leaf whose neighbour supplies the horizontal stressed
+axis must be stationary, in the chosen support-sign branch, for its horizontal
+support radius.
+\end{proposition}
+
+\begin{proof}
+First suppose \(r=i\) and the axis is transported with \(Q_i\).  Since
+\(n_e\) is then a side axis of \(Q_i\), the self-support term
+\(h_i(n_e)\) is constantly \(1/2\) as \(Q_i\) rotates.  Differentiating the
+margin with respect to \(q_i\) therefore gives
+\[
+  \frac{\partial g_e}{\partial q_i}
+  =
+  (P_j-P_i)\cdot m_e-p_j\cdot m_e
+  =
+  (P_j-P_i-p_j)\cdot m_e .
+\]
+Corollary~\ref{cor:free-stressed-leaf-angular-critical} sets this derivative
+equal to \(0\).
+
+The case \(r=j\) is identical: \(h_j(n_e)\) is the constant self-support term,
+while the other endpoint contributes
+\[
+  \frac{\partial g_e}{\partial q_j}
+  =
+  (P_j-P_i)\cdot m_e-p_i\cdot m_e
+  =
+  (P_j-P_i-p_i)\cdot m_e .
+\]
+
+If \(n_e\) is horizontal, then \(m_e\) is vertical, up to sign.  In the case
+\(r=i\), the selected support point of \(Q_j\) facing \(Q_i\) is
+\[
+  P_j-p_j,
+\]
+so \((P_j-P_i-p_j)\cdot m_e=0\) says that this point has the same vertical
+coordinate as \(P_i\).  In the case \(r=j\), the selected support point of
+\(Q_i\) facing \(Q_j\) is
+\[
+  P_i+p_i,
+\]
+and \((P_j-P_i-p_i)\cdot m_e=0\) says that this point has the same vertical
+coordinate as \(P_j\).
+
+Finally suppose the selected axis is transported with the other endpoint and
+is independent of \(q_r\).  The center term, the other endpoint's self-support
+term, and the axis \(n_e\) are then independent of \(q_r\).  The only
+\(q_r\)-dependent term in \(g_e\) is \(-h_r(n_e)\), so
+Corollary~\ref{cor:free-stressed-leaf-angular-critical} gives
+\[
+  0=\frac{\partial g_e}{\partial q_r}
+  =-\frac{\partial}{\partial q_r}h_r(n_e).
+\]
+When \(n_e\) is horizontal this is exactly stationarity of the horizontal
+support radius in the chosen support-sign branch.
+\end{proof}
+
 \begin{corollary}[Stressed spans have cycles or horizontal boundary leaves]
 \label{cor:normalized-span-stress-cycle-or-horizontal-leaf}
 In the situation of
@@ -2112,6 +2211,8 @@ horizontal flux cannot pass through the available tilted or locked contacts.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.
+Proposition~\ref{prop:free-stressed-leaf-explicit-angular-form} spells this
+out as a concrete support-point condition at a horizontal leaf.
 
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
 \label{prop:inactive-width-minimizers-not-left-squeezable}
@@ -6808,10 +6909,12 @@ case, Corollary~\ref{cor:acyclic-span-stress-leaves-exposed-horizontal} says
 all leaves are exposed horizontal leaves.  The angular stationarity condition,
 Proposition~\ref{prop:normalized-span-stress-angular-stationarity}, sharpens
 this further: a free stressed leaf must be angularly critical for its unique
-stressed margin.  This is the cleanest possible endpoint for the current
-approach: contact data would appear only as the support of a stress, plus a
-few local force and angular stationarity equations, not as cases to be
-enumerated.
+stressed margin, and
+Proposition~\ref{prop:free-stressed-leaf-explicit-angular-form} turns this
+into a support-point alignment condition at a horizontal leaf.  This is the
+cleanest possible endpoint for the current approach: contact data would appear
+only as the support of a stress, plus a few local force and angular
+stationarity equations, not as cases to be enumerated.
 
 \item
 \textbf{A geometric stress obstruction.}
