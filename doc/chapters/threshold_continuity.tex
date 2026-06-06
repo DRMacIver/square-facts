@@ -3191,6 +3191,65 @@ multiplier \(\mu_e\) is the common multiplier \(\mu_E\) on the skeleton edge.
 Since \(\mu_E>0\), the displayed signed cut sum is nonzero.
 \end{proof}
 
+\begin{corollary}[Horizontal tree skeletons satisfy Kirchhoff balance]
+\label{cor:horizontal-tree-skeletons-kirchhoff-balance}
+In the situation of
+Corollary~\ref{cor:horizontal-tree-skeletons-carry-signed-cut-flow}, choose an
+arbitrary orientation of each edge of the skeleton \(C^\ast\).  For an
+oriented skeleton edge \(E:u\to v\), remove \(E\), let \(W_E\) be the
+component of \(C^\ast\setminus E\) containing \(u\), and let
+\(\widetilde W_E\) be the corresponding vertex set of \(C\).  Define the
+signed skeleton flow
+\[
+  F_E=\sum_{r\in\widetilde W_E}\lambda_r .
+\]
+Then
+\[
+  |F_E|=\mu_E>0
+\]
+for every skeleton edge \(E\).  Moreover, if \(R_v\) is the set of original
+vertices of \(C\) represented by the skeleton vertex \(v\), then
+\[
+  \sum_{E:v\to w}F_E-\sum_{E:u\to v}F_E
+  =
+  \sum_{r\in R_v}\lambda_r .
+\]
+Thus the reduced horizontal tree stress is an ordinary nonzero signed flow on
+the skeleton, with divergence equal to the exposed load at each skeleton
+vertex.
+\end{corollary}
+
+\begin{proof}
+The identity \(|F_E|=\mu_E>0\) is exactly
+Corollary~\ref{cor:horizontal-tree-skeletons-carry-signed-cut-flow}, with the
+side chosen to be the tail side of the oriented edge.
+
+For the vertex balance, fix a skeleton vertex \(v\).  Removing each incident
+edge \(E\) separates off one component of \(C^\ast\setminus v\).  If \(E\) is
+oriented out of \(v\), then \(F_E\) is the total \(\lambda\)-load of the
+component containing \(v\) after removing \(E\), which is the complement of
+the component separated off through \(E\), up to internal vertices of the
+contracted path represented by \(E\).  Those internal vertices have zero
+\(\lambda\)-load.  Since the total \(\lambda\)-load of \(C\) is \(0\), this is
+minus the load of the separated component.  If \(E\) is oriented into \(v\),
+then \(F_E\) is directly the load of the separated component, again up to
+zero-load internal vertices.  Therefore
+\[
+  \sum_{E:v\to w}F_E-\sum_{E:u\to v}F_E
+  =
+  -\sum_{\text{components of }C^\ast\setminus v}
+    \sum_{r\in\widetilde W}\lambda_r ,
+\]
+where \(\widetilde W\) denotes the corresponding original vertex set for the
+component.  These component vertex sets, together with the original vertices
+represented by \(v\) and possibly zero-load internal vertices on incident
+contracted paths, partition \(C\).  Since the total \(\lambda\)-load on \(C\)
+is \(0\), the last display is exactly
+\[
+  \sum_{r\in R_v}\lambda_r .
+\]
+\end{proof}
+
 \begin{corollary}[Horizontal tree skeleton leaves carry exposed load]
 \label{cor:horizontal-tree-skeleton-leaves-carry-exposed-load}
 In the situation of
@@ -3837,6 +3896,11 @@ has only exposed-load vertices and branch vertices.
 Corollary~\ref{cor:horizontal-tree-skeletons-carry-signed-cut-flow} then makes
 the skeleton scalar: its edge multipliers are exactly the nonzero signed
 left-minus-right load imbalances across skeleton cuts.
+Equivalently,
+Corollary~\ref{cor:horizontal-tree-skeletons-kirchhoff-balance} says that,
+after orienting the skeleton edges, these signed cut imbalances form a
+nonzero signed flow whose divergence is the exposed load at each skeleton
+vertex.
 Corollary~\ref{cor:horizontal-tree-skeleton-leaves-carry-exposed-load} pins
 down the endpoints of that reduced tree: every skeleton leaf is an actual
 exposed-load leaf of the original stressed tree, and its adjacent skeleton
@@ -9144,7 +9208,9 @@ right reduced object explicit: first contract load-free degree-two runs, then
 study the exposed-load and branch skeleton.  By
 Corollary~\ref{cor:horizontal-tree-skeletons-carry-signed-cut-flow}, this
 skeleton is a signed cut-flow object: every edge is paid for by a nonzero
-left-minus-right load imbalance, and
+left-minus-right load imbalance.  Equivalently,
+Corollary~\ref{cor:horizontal-tree-skeletons-kirchhoff-balance} turns it into
+a nonzero Kirchhoff flow with divergence equal to exposed load, and
 Corollary~\ref{cor:horizontal-tree-skeleton-leaves-carry-exposed-load} makes
 the skeleton leaves genuine exposed-load endpoints.
 
