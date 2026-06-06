@@ -358,6 +358,54 @@ over \(\mathbb Q(a)\).  If \(a\) is real algebraic, then \(\mathbb Q(a)\) is
 an algebraic extension of \(\mathbb Q\), so \(b\) is real algebraic.
 \end{proof}
 
+\begin{corollary}[Fixed contact graphs have algebraic optimal heights]
+\label{cor:fixed-contact-graph-algebraic-height}
+Fix \(k\), and fix a labelled contact graph \(G\) on the \(k\) squares.  Let
+\(E_G\subseteq\mathbb R^2\) be either of the following graph-realization sets:
+the set of \((A,B)\) for which some packing in \(R_{A,B}\) has all contacts of
+\(G\), or the set of \((A,B)\) for which some packing has exactly contact graph
+\(G\).  The lower boundary of \(\overline{E_G}\) has a finite partition into
+points and open real-analytic arcs, and each open arc lies on a rational
+algebraic curve
+\[
+  P(A,B)=0,\qquad P\in\mathbb Q[A,B]\setminus\{0\}.
+\]
+
+For a fixed width \(a\), suppose the graph-realization fibre
+\[
+  S_{G,a}=\{B\geq0:(a,B)\in E_G\}
+\]
+is nonempty and has finite infimum \(b\).  Then \(b\) is algebraic over
+\(\mathbb Q(a)\).  In particular, if \(a\) is algebraic, then \(b\) is
+algebraic over \(\mathbb Q\).  For the exact-graph convention, this is a
+statement about the infimum; the infimum may be attained only by a limiting
+packing with extra contacts.
+\end{corollary}
+
+\begin{proof}
+A graph condition is obtained by taking the finite union of the refined active
+types compatible with that graph condition.  Equivalently, one may write the
+contact and noncontact requirements directly as a finite Boolean combination
+of the same polynomial equalities and inequalities used in
+Proposition~\ref{prop:fixed-active-type-algebraic-heights}, after splitting
+the finitely many support signs.  Thus \(E_G\) is semialgebraic over
+\(\mathbb Q\).  Its closure is semialgebraic, and the lower boundary of that
+closure is described by the first-order condition
+\[
+  (A,B)\in \overline{E_G}\quad\text{and}\quad
+  \forall Y<B,\ (A,Y)\notin \overline{E_G}.
+\]
+Cylindrical algebraic decomposition gives the asserted finite algebraic
+arc decomposition.
+
+For the fixed-width statement, the fibre \(S_{G,a}\) is a one-variable
+semialgebraic set over \(\mathbb Q(a)\).  Its finite infimum is a one-sided
+endpoint of this semialgebraic set, so
+Lemma~\ref{lem:isolated-semialgebraic-points-algebraic} shows that it is
+algebraic over \(\mathbb Q(a)\).  If \(a\) is algebraic, this is an algebraic
+extension of \(\mathbb Q\).
+\end{proof}
+
 \begin{remark}[Contact graphs versus active types]
 \label{rem:contact-graphs-active-types}
 Proposition~\ref{prop:threshold-algebraic-branches} is the rectangle analogue
