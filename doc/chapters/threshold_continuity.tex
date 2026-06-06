@@ -2549,6 +2549,29 @@ and its inequality is inactive at the packing.  Thus every active support-sign
 inequality in the resulting branch increases on \(\eta\).
 \end{proof}
 
+\begin{corollary}[Sign-regular pure singular stresses use cycles]
+\label{cor:sign-regular-pure-singular-stresses-use-cycles}
+Let a support-sign regular side-axis chart carry a finite singular stress
+certificate as in
+Proposition~\ref{prop:irregular-active-chart-singular-stress}, and suppose
+all left- and right-support coefficients vanish.  Then the positive
+separation support of this singular stress is nonempty, and every one of its
+edges lies on a cycle.
+\end{corollary}
+
+\begin{proof}
+If every separation coefficient vanished, then the singular-stress identity
+would be supported only on active support-sign inequalities.  Evaluating that
+identity on the support-sign regularity vector \(\eta\) gives a strictly
+positive number, because the support-sign coefficients are nonnegative and
+not all zero, while the identity itself evaluates to \(0\).  Hence at least
+one separation coefficient is positive.
+
+Since the support coefficients vanish, the singular stress is pure internal.
+Corollary~\ref{cor:pure-internal-singular-stresses-cyclic} says that every
+positive separation edge lies on a cycle in the positive separation support.
+\end{proof}
+
 \begin{corollary}[Sign-regular forest charts force horizontal spans]
 \label{cor:sign-regular-forest-charts-force-horizontal-spans}
 In the situation of
@@ -3326,10 +3349,14 @@ acyclic consequence: in a forest side-axis chart, the singular obstruction is
 support-sign-only, and if there are no active support-sign constraints then
 the only remaining obstruction is a horizontal selected-axis spanning stress.
 Lemma~\ref{lem:support-sign-branches-can-be-regular} and
-Corollary~\ref{cor:sign-regular-forest-charts-force-horizontal-spans} show how
-to remove this chart artifact: after a support-sign regular refinement, a
-forest side-axis chart can only contribute through a horizontal selected-axis
-spanning stress.
+Corollary~\ref{cor:sign-regular-pure-singular-stresses-use-cycles} show that
+after a support-sign regular refinement even the general pure-singular branch
+must contain an actual cyclic separation support; the empty separation-support
+case is only a nonregular support-sign artifact.
+In the forest case this immediately removes the pure-singular branch:
+Corollary~\ref{cor:sign-regular-forest-charts-force-horizontal-spans} says
+that, after a support-sign regular refinement, a forest side-axis chart can
+only contribute through a horizontal selected-axis spanning stress.
 Equivalently, by
 Corollary~\ref{cor:forest-side-axis-alternatives-force-horizontal-spans}, any
 acyclic choice of side-axis separation alternatives at a discontinuity witness
