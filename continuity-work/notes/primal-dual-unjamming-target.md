@@ -42,6 +42,14 @@ remaining work is still to show that slack-height balanced critical points are
 fake obstructions unless they contain one of the tilted or horizontal normal
 forms.
 
+The TeX packaging is now:
+
+- `def:active-chart-clearances`
+- `def:local-clearance-critical-chart`
+- `prop:inactive-minimizers-clearance-critical`
+- `cor:clearance-critical-chart-multiplier-balance`
+- `rem:min-type-clearance-role`
+
 ## What Is Already Proved
 
 The following pieces already form the first-order primal/dual theorem.

@@ -237,6 +237,12 @@ support geometry to show that every such balanced wall either admits a
 finite-order width squeeze or falls into the tilted-cycle/horizontal-span
 normal forms.
 
+The local TeX package `04b0-min-type-clearance.tex` records this explicitly:
+`prop:inactive-minimizers-clearance-critical` says inactive minimizers are
+clearance-critical in every smooth active chart, and
+`cor:clearance-critical-chart-multiplier-balance` recovers the multiplier
+balance from elementary Gordan duality.
+
 ## Candidate Prestress-Stability Formulation
 
 A standard prestress-stability theorem often has the following shape:

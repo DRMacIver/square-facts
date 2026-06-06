@@ -7,9 +7,13 @@ width minimizers.  A discontinuity for some fixed `k` is equivalent to a flat
 threshold interval and to an inactive minimizer with unused height.
 
 At such a witness, the finite side-axis chart argument gives a branchwise
-obstruction.  In arbitrary charts there can be a support-sign-only singular
-stress, but after choosing support signs regularly the active alternatives
-are:
+obstruction.  The min-type clearance package
+`04b0-min-type-clearance.tex` now records the local viewpoint: an inactive
+minimizer is a clearance-critical point of the finite active-chart clearance
+minimum, and Gordan duality recovers the same multiplier balance as the Fritz
+John/KKT stress certificate.  In arbitrary charts there can be a
+support-sign-only singular stress, but after choosing support signs regularly
+the active alternatives are:
 
 1. a tilted stressed cycle;
 2. a horizontal selected-axis spanning stress.

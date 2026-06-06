@@ -1,0 +1,115 @@
+\subsection{The min-type clearance viewpoint}
+
+The stress certificates above can be read as elementary min-type criticality
+statements.  This does not add a new obstruction, but it gives a compact
+language for the local branch wall: a failed squeeze is a mechanically
+balanced critical point of a nonsmooth clearance minimum.
+
+\begin{definition}[Active chart clearances]
+\label{def:active-chart-clearances}
+Fix a smooth active chart at a packing, with span variables \(\ell,w\) and
+chart inequalities \(g_s\geq0\).  The \emph{active chart clearances} at the
+packing are the functions, among
+\[
+  x_i-\ell,\qquad \ell+w-x_i,\qquad g_s,
+\]
+which vanish at the packing.  If the represented horizontal span is \(A\), the
+\emph{local squeezing clearance} is the finite min-type function
+\[
+  \Theta(\ell,w,z)=
+  \min\Bigl(\{A-w\}\cup\{\phi(\ell,w,z):\phi
+  \text{ is an active chart clearance}\}\Bigr).
+\]
+\end{definition}
+
+Thus increasing \(\Theta\) to first order means decreasing the width variable
+and opening every active chart inequality to first order.  Inactive chart
+inequalities are omitted because, after shrinking the chart, they remain
+positive automatically.
+
+\begin{definition}[Local clearance-critical chart]
+\label{def:local-clearance-critical-chart}
+A smooth active chart is \emph{locally clearance-critical} at the represented
+packing if there is no tangent vector \(\nu\) such that
+\[
+  dw(\nu)<0
+  \quad\text{and}\quad
+  d\phi(\nu)>0
+  \quad\text{for every active chart clearance }\phi .
+\]
+\end{definition}
+
+\begin{proposition}[Inactive minimizers are clearance-critical]
+\label{prop:inactive-minimizers-clearance-critical}
+Let a labelled \(k\)-packing have horizontal center span \(A>0\), vertical
+center span \(B<Y\), and minimal horizontal center span among all
+\(k\)-packings with vertical center span at most \(Y\).  Fix a smooth active
+chart at this packing and shrink it so that every point in it has vertical
+center span \(<Y\).  Then the chart is locally clearance-critical.
+\end{proposition}
+
+\begin{proof}
+Suppose there were a tangent vector \(\nu\) with
+\[
+  dw(\nu)<0
+  \quad\text{and}\quad
+  d\phi(\nu)>0
+\]
+for every active chart clearance \(\phi\).  Along the \(C^1\) curve
+\((\ell,w,z)+t\nu\), every active chart inequality is positive for all
+sufficiently small \(t>0\).  Every inactive chart inequality was already
+positive at \(t=0\), so after shrinking \(t\) it remains positive as well.
+The span inequalities and all \(g_s\geq0\) are therefore satisfied, while
+\(w\) is smaller than \(A\).  Since the whole small chart still has vertical
+center span \(<Y\), this gives an admissible competitor with smaller
+horizontal span, contradicting the assumed minimality.
+\end{proof}
+
+\begin{corollary}[Clearance-critical charts carry multiplier balances]
+\label{cor:clearance-critical-chart-multiplier-balance}
+If a smooth active chart is locally clearance-critical at a packing, then
+there are nonnegative coefficients, not all zero,
+\[
+  \lambda,\qquad \rho_\phi
+  \quad(\phi\text{ an active chart clearance}),
+\]
+such that
+\[
+  \lambda\,dw-\sum_\phi \rho_\phi\,d\phi=0
+\]
+at the packing.  In the inactive-minimizer setting of
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress}, this is exactly
+the active part of the Fritz John span-stress certificate.
+\end{corollary}
+
+\begin{proof}
+Apply Gordan's theorem to the finite list of covectors
+\[
+  -dw,\qquad d\phi
+\]
+where \(\phi\) ranges over the active chart clearances.  The strict system
+\[
+  -dw(\nu)>0,\qquad d\phi(\nu)>0\quad\text{for all }\phi
+\]
+has no solution precisely when a nonnegative linear combination of these
+covectors vanishes.  Writing the coefficient of \(-dw\) as \(\lambda\) gives
+the displayed equation.
+
+In the inactive-minimizer setting, complementary slackness simply extends
+\(\rho_\phi\) by zero to the inactive inequalities, and the displayed equation
+is the stationarity equation from
+Proposition~\ref{prop:inactive-minimizer-fritz-john-stress}.
+\end{proof}
+
+\begin{remark}[What the min-type language does and does not prove]
+\label{rem:min-type-clearance-role}
+This repackaging is useful because it separates two questions.  The general
+min-type or jamming principle says that branch walls should carry balanced
+active clearances.  The continuity problem asks for more: in the slack-height
+center-span setting, every such balance must either be a false finite-order
+obstruction or reduce to one of the two remaining normal forms in
+Corollary~\ref{cor:support-sign-regular-side-axis-trichotomy}, namely a tilted
+selected-axis cycle or a horizontal selected-axis span component.  Thus the
+min-type viewpoint supports the stress-based reduction, but it does not by
+itself rule out jumps.
+\end{remark}
