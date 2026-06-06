@@ -898,6 +898,43 @@ would give \(\Nmax(t,y)\geq k\) for some \(t\in(a-\eta,a)\), contradicting the
 displayed inequality.
 \end{proof}
 
+\begin{proposition}[Jumps give inactive width minimizers]
+\label{prop:jump-inactive-width-minimizer}
+Fix \(k\), and suppose that \(\mathcal T_k\) has a left jump at \(a>0\).  Put
+\[
+  b=\mathcal T_k(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_k(x),
+\]
+so that \(b<c\).  Then, for every \(y\in(b,c)\), there is a \(k\)-packing
+whose horizontal center span is exactly \(a\), whose vertical center span is
+strictly less than \(y\), and whose horizontal span is minimal among all
+\(k\)-packings with vertical center span at most \(y\).
+\end{proposition}
+
+\begin{proof}
+Choose a threshold-realizing \(k\)-packing in \(R_{a,b}\).  Since
+\(b<c\), Proposition~\ref{prop:jump-wall-obstruction}, applied at height
+\(b\), says that this packing has horizontal center span exactly \(a\).  Its
+vertical center span is at most \(b<y\).
+
+It remains to see that no smaller horizontal span is possible under the height
+cap \(y\).  If a \(k\)-packing had horizontal center span \(x<a\) and vertical
+center span at most \(y<c\), then after translation its centers would lie in
+some \(R_{x,y}\), contradicting the lower-left exclusion in
+Proposition~\ref{prop:symmetric-shelf-at-jump}.  Thus \(a\) is the minimum
+possible horizontal span, even though the displayed packing does not use the
+full height cap \(y\).
+\end{proof}
+
+Thus continuity would follow from the following weaker variational principle:
+no positive-width packing can be a global minimizer of horizontal center span
+under a height cap that it does not use.  This is weaker than
+Conjecture~\ref{conj:global-center-span-squeeze}, which asks every finite
+packing to be locally replaceable by a narrower one.  The variational form is
+often a better target for contradiction: a jump would not merely produce an
+awkward packing, but an inactive constrained minimizer.
+
 \begin{corollary}[Jump shelves do not straddle the diagonal]
 \label{cor:jump-shelf-one-side-of-diagonal}
 In the situation of Proposition~\ref{prop:symmetric-shelf-at-jump}, either

@@ -70,6 +70,26 @@ orientations are fixed.  Thus a proof must allow rotations, contact changes, or
 a replacement construction rather than relying on fixed-orientation affine
 monotonicity.
 
+There is a weaker variational target that is still sufficient.  If a left jump
+exists at `a`, with `b = T_k(a)` and left limit `c > b`, then for every
+`b < y < c` the threshold packing at `(a,b)` is a global minimizer of horizontal
+center span among all `k`-packings with vertical span at most `y`, but it uses
+strictly less than the allowed height.  Thus continuity follows from ruling out
+positive-width inactive minimizers of horizontal span under a height cap.  This
+looks like a more focused unjamming statement than the full global squeeze
+conjecture.
+
+As a direct probe of this formulation, the existing `target/release/tighten-packing`
+tool can be run with `--objective width --max-b HEIGHT_PLUS_EPS` on saved
+witnesses or generated contact probes.  A small run with height cap
+`raw_height + 0.01` squeezed five committed witnesses and nine generated
+horizontal-lock/nonlocked-cycle probes, with no failures; for the committed
+five-square witness `small-1p48x1p36-n5-tight.json`, the same width objective
+still found smaller widths with height allowances `10^-3`, `10^-4`, and
+`10^-5`.  This is only heuristic evidence, but it supports looking for a
+second-order or replacement-packing proof before returning to contact-branch
+enumeration.
+
 The finite-order local problem is complete in the
 following sense: continuity at a point is equivalent to the existence of one
 threshold-realizing packing with horizontal slack or a finite-order pathwise
@@ -156,6 +176,9 @@ Concrete subquestions:
 - Is the global center-span squeeze conjecture true?  If it is false, what is
   the smallest horizontally incompressible packing, and can it be promoted to an
   actual discontinuity of some `T_k`?
+- Can positive-width inactive minimizers of horizontal center span under a
+  height cap be ruled out directly, perhaps by a second-order unjamming or
+  replacement-packing argument?
 - Does every threshold point admit at least one threshold-realizing packing
   with horizontal slack or a finite-order pathwise squeeze?
 - Can failure of the rotating-squeeze LP be converted, via Farkas duality, into
