@@ -218,7 +218,13 @@ analytic jump-wall branch, after finite refinement, these same alternatives can
 be made with fixed labelled components, fixed admissible axis choices, and
 fixed positive potential cycles.  In the pure locked branch, the Farkas
 multipliers themselves can be selected semialgebraically and analytically with
-fixed support after further finite refinement.
+fixed support after further finite refinement.  If the pure locked component
+is a simple path, this already forces the path coefficients to sit at support
+endpoints throughout the branch: positive coefficients only at horizontal-axis
+squares, and negative coefficients only at horizontal-axis or maximal-support
+squares.  Under the isolated-promotion hypotheses, the negative-coefficient
+horizontal-axis option is also removed, so the whole branch is
+coefficient-extreme.
 
 There is one useful promotion from isolated chains to whole packings: if an
 isolated signed locked path supplies a left-exposed and a right-exposed square,
