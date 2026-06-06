@@ -91,7 +91,11 @@ path that is edge-disjoint from the branch-free corridor.
 The likely next theorem should attack the remaining contact-interaction cases:
 passive attachments touching the path, path-path couplings, or separate
 off-path spanning components.  In the older single-source tree residual,
-repeated exposed-side returns contain a balanced side-return excursion.
+repeated exposed-side returns contain a balanced side-return excursion.  The
+external-blocker branch has one new simplification: a support-minimal
+zero-time Farkas obstruction is supported on blocker contacts to a single
+off-corridor contact component.  Thus the next external-blocker question is
+one-component geometry, not simultaneous motion of many obstacles.
 
 ### 4. Tilted Cycles
 

@@ -166,6 +166,13 @@ The TeX labels are `prop:zero-time-blocker-translation-alternative` and
 removed by `prop:opened-external-blockers-promote-corridor-squeeze`, so a
 clean external residual in an inactive minimizer must satisfy
 `cor:clean-external-residuals-need-zero-time-dual-obstruction`.
+The support-minimal dual is now localized by
+`prop:minimal-zero-time-blocker-duals-one-component` and
+`cor:one-component-zero-time-blocker-obstruction`: all blocker multipliers
+may be taken on contacts to one off-corridor contact component.  Thus the
+external branch has been reduced from "several moving obstacles" to a single
+left-only, right-only, or interior component carrying nonpositive
+corridor-work.
 
 Target theorem shape:
 
@@ -194,6 +201,9 @@ Useful local data to extract:
   squeeze;
 - whether that unstressed blocker is outside the all-horizontal component, or
   lies on an edge-disjoint monotone flow path in the same component.
+- in the external case, which single off-corridor component carries the
+  zero-time dual, and whether its component sign condition is left-only,
+  right-only, or interior-balanced.
 
 The genuinely passive residue is now sharper: the attached square is outside
 the all-horizontal component, or the touching contact is unstressed and not

@@ -83,6 +83,56 @@ then
 because \(C^T\lambda\in K^\circ\).
 \end{proof}
 
+\begin{proposition}[Minimal zero-time blocker duals live on one component]
+\label{prop:minimal-zero-time-blocker-duals-one-component}
+In the setting of
+Proposition~\ref{prop:zero-time-blocker-translation-alternative}, suppose
+the dual alternative holds.  Among all dual certificates choose one whose
+support
+\[
+  \{b\in\mathcal B:\lambda_b>0\}
+\]
+is minimal under inclusion.  Then every blocker in this support is incident
+to the same off-corridor component \(D\in\mathcal D\).
+\end{proposition}
+
+\begin{proof}
+Let \(\lambda\) be such a support-minimal certificate, and for a component
+\(D\) write
+\[
+  \mathcal B_D=\{b\in\mathcal B:D(b)=D\}.
+\]
+If the support of \(\lambda\) met two different components, then for each
+component \(D\) meeting the support the restricted vector
+\[
+  \lambda^D_b=
+  \begin{cases}
+    \lambda_b, & b\in\mathcal B_D,\\
+    0, & b\notin\mathcal B_D
+  \end{cases}
+\]
+would be nonzero and would satisfy the same component polar inequalities.
+Indeed the inequalities in
+Proposition~\ref{prop:zero-time-blocker-translation-alternative} are
+componentwise, and all components other than \(D\) have zero restricted
+coefficient.
+
+The total \(A\)-work of \(\lambda\) is nonpositive:
+\[
+  \sum_b\lambda_bA_b\leq0.
+\]
+This total is the sum of the corresponding component contributions
+\[
+  W_D=\sum_{b\in\mathcal B_D}\lambda_bA_b.
+\]
+If every component meeting the support had \(W_D>0\), then the total
+\(\sum_D W_D\) would be positive, a contradiction.  Hence some component
+\(D\) meeting the support has \(W_D\leq0\).  The restricted vector
+\(\lambda^D\) is therefore itself a dual certificate, but its support is a
+proper nonempty subset of the support of \(\lambda\).  This contradicts the
+choice of \(\lambda\).
+\end{proof}
+
 \begin{corollary}[External blockers have a zero-time dual obstruction]
 \label{cor:external-blockers-zero-time-dual-obstruction}
 In the branch-free corridor residual of
@@ -118,6 +168,35 @@ the three allowed translation types: left-only, right-only, or interior.
 Applying
 Proposition~\ref{prop:zero-time-blocker-translation-alternative} to these
 linearized external blocker margins gives the stated dichotomy.
+\end{proof}
+
+\begin{corollary}[One-component zero-time blocker obstruction]
+\label{cor:one-component-zero-time-blocker-obstruction}
+In the branch-free corridor residual of
+Corollary~\ref{cor:external-blockers-zero-time-dual-obstruction}, if the
+zero-time blocker test is infeasible, then there is a single off-corridor
+contact component \(D\) and nonnegative multipliers \(\lambda_b\), not all
+zero, supported only on external blocker contacts incident to \(D\), such
+that
+\[
+  \sum_{b:D(b)=D}\lambda_bA_b\leq0
+\]
+and
+\[
+  \sum_{b:D(b)=D}\lambda_b c_b
+  \begin{cases}
+    \leq 0, & D \text{ left-only},\\
+    \geq 0, & D \text{ right-only},\\
+    =0, & D \text{ interior}.
+  \end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+Apply
+Proposition~\ref{prop:minimal-zero-time-blocker-duals-one-component} to the
+dual certificate supplied by
+Corollary~\ref{cor:external-blockers-zero-time-dual-obstruction}.
 \end{proof}
 
 \begin{proposition}[Opened external blockers promote a corridor squeeze]
@@ -191,7 +270,9 @@ corridor squeeze which satisfies the selected-subpacking hypotheses of
 Proposition~\ref{prop:opened-external-blockers-promote-corridor-squeeze}.
 Then the zero-time blocker test for the remaining external blocker contacts
 cannot be feasible.  Consequently the dual alternative in
-Corollary~\ref{cor:external-blockers-zero-time-dual-obstruction} must hold.
+Corollary~\ref{cor:external-blockers-zero-time-dual-obstruction} must hold,
+and it may be chosen in the one-component form of
+Corollary~\ref{cor:one-component-zero-time-blocker-obstruction}.
 \end{corollary}
 
 \begin{proof}

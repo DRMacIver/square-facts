@@ -114,20 +114,28 @@ probably the right thing to analyze before any local contact classification.
 This linear alternative is now stated in TeX as
 `prop:zero-time-blocker-translation-alternative`, with the branch-free
 corridor application in `cor:external-blockers-zero-time-dual-obstruction`.
+The useful linear refinement is
+`prop:minimal-zero-time-blocker-duals-one-component`: a support-minimal
+zero-time dual certificate is supported on blocker contacts incident to one
+off-corridor contact component.  Thus the clean external branch does not have
+to analyze several external components simultaneously.  It can first study a
+single left-only, right-only, or interior component satisfying
+`cor:one-component-zero-time-blocker-obstruction`.
+
 The promotion step is also now TeX-level:
 `prop:opened-external-blockers-promote-corridor-squeeze` says that, once the
 current external contacts open to first order, a small corridor squeeze plus
 component translations gives a left squeeze; consequently
 `cor:clean-external-residuals-need-zero-time-dual-obstruction` says the clean
-external branch of an inactive minimizer must carry the zero-time dual
-certificate.
+external branch of an inactive minimizer must carry the one-component
+zero-time dual certificate.
 
 Useful target:
 
 > In the branch-free corridor residual, infeasibility of the zero-time blocker
 > test either forces an off-path spanning contact component or produces a
-> smaller horizontal-load obstruction carried by the external contact
-> components.
+> smaller horizontal-load obstruction carried by one external contact
+> component.
 
 ## First-Blocker Formulation
 
@@ -205,8 +213,16 @@ by a first-blocker lemma.  The zero-time statement should be:
 > smaller stress-like obstruction supported on external contact components.
 
 The feasible zero-time branch is now handled by
-`prop:opened-external-blockers-promote-corridor-squeeze`.  A remaining
-positive-time statement may still be useful in less clean branches:
+`prop:opened-external-blockers-promote-corridor-squeeze`.  The infeasible
+zero-time branch is localized to one off-corridor component by
+`prop:minimal-zero-time-blocker-duals-one-component` and
+`cor:one-component-zero-time-blocker-obstruction`.  The next local question is
+therefore geometric: can a single left-only/right-only/interior contact
+component carry such a nonpositive corridor-work certificate without either
+spanning off-path or admitting an inward translation/squeeze?
+
+A remaining positive-time statement may still be useful in less clean
+branches:
 
 > The corridor squeeze plus allowed component translations has a first new
 > contact.  That first contact either reduces the number of off-corridor
