@@ -3093,6 +3093,48 @@ particular \((n_e)_y=0\).  The two side-specific descriptions are the same
 equation with the sign determined by whether \(r=i(e)\) or \(r=j(e)\).
 \end{proof}
 
+\begin{corollary}[Horizontal tree stresses have load-and-branch skeletons]
+\label{cor:horizontal-tree-stresses-load-branch-skeleton}
+In the situation of
+Corollary~\ref{cor:tree-stress-edges-carry-cut-flux}, form a quotient graph
+\(C^\ast\) from the tree component \(C\) by contracting every maximal path
+whose internal vertices have degree \(2\) in \(C\) and have no exposed support
+load:
+\[
+  \alpha_r=\beta_r=0 .
+\]
+Then \(C^\ast\) is a tree.  Each edge of \(C^\ast\) represents a path in \(C\)
+whose stressed edges all have horizontal selected side axis and carry one
+common stress multiplier.  Every vertex of \(C^\ast\) is represented by a
+vertex \(r\) of \(C\) satisfying at least one of the following alternatives:
+\[
+  \alpha_r+\beta_r>0,
+  \qquad\text{or}\qquad
+  \deg_C(r)\geq3 .
+\]
+Thus an acyclic horizontal span stress has no essential load-free degree-two
+vertices: after contraction, its remaining vertices are exposed-load vertices
+and branch vertices.
+\end{corollary}
+
+\begin{proof}
+Contracting paths in a tree cannot create a cycle, so \(C^\ast\) is still a
+tree.  By
+Corollary~\ref{cor:tree-stress-edges-carry-cut-flux}, every stressed edge of
+\(C\) has horizontal selected side axis.  By
+Corollary~\ref{cor:load-free-degree-two-tree-vertices-transmit-one-flux}, the
+multiplier is constant along each contracted path, giving the asserted common
+stress multiplier on the corresponding edge of \(C^\ast\).
+
+It remains only to identify the possible quotient vertices.  A vertex of
+\(C\) not absorbed into the interior of a contracted path is either a leaf of
+\(C\), has degree \(2\) and exposed support load, or has degree at least \(3\).
+Leaves have positive exposed support load by
+Corollary~\ref{cor:normalized-span-stress-leaf-horizontal}.  Therefore every
+quotient vertex is represented by a vertex with exposed support load or by a
+branch vertex of degree at least \(3\).
+\end{proof}
+
 \begin{corollary}[Free stressed leaves are angularly critical]
 \label{cor:free-stressed-leaf-angular-critical}
 In the situation of
@@ -3691,6 +3733,9 @@ Corollary~\ref{cor:load-free-degree-two-tree-vertices-transmit-one-flux}
 sharpens this along paths: a degree-two tree vertex with no exposed support
 load is only a through-junction, and maximal runs of such vertices carry a
 single constant horizontal flux.
+Corollary~\ref{cor:horizontal-tree-stresses-load-branch-skeleton} packages the
+global consequence: after contracting those runs, the remaining tree skeleton
+has only exposed-load vertices and branch vertices.
 The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.  More generally,
@@ -8989,9 +9034,9 @@ stress behaves like horizontal cut flux through a tree or cyclic core.  The
 promising question is whether such a load path can exist while all vertical
 constraints remain inactive, especially once exposed leaves and free vertices
 are forced into axis-or-diagonal configurations.  In the tree case,
-Corollary~\ref{cor:load-free-degree-two-tree-vertices-transmit-one-flux}
-suggests contracting load-free degree-two runs first and studying only exposed
-load vertices and branch points.
+Corollary~\ref{cor:horizontal-tree-stresses-load-branch-skeleton} makes the
+right reduced object explicit: first contract load-free degree-two runs, then
+study the exposed-load and branch skeleton.
 
 \item
 \textbf{Look for a global unjamming deformation.}
