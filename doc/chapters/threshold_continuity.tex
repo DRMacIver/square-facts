@@ -3296,6 +3296,10 @@ from the left side to the right side which never leaves the exposed interval.
 Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-paid} records the
 corresponding budget rule: every backtracking run must be paid for by net
 forward progress both before and after it.
+In the shortest possible case,
+Corollary~\ref{cor:shortest-isolated-stress-zigzags-axis-minimal} collapses
+the zigzag to a two-column pattern with every path square at minimal
+horizontal support radius.
 Corollary~\ref{cor:tree-stress-edges-carry-cut-flux} makes this literal in the
 forest case: every stressed tree edge carries exactly the left-minus-right
 support load of one side of the cut, and the full vector identity forces the
@@ -6891,6 +6895,77 @@ are positive, so \(S_p\) and \(S_m-S_{r+1}\) are exactly the total forward
 projection lengths on the two sides of the run.
 \end{proof}
 
+\begin{corollary}[Shortest isolated stress zigzags are two-column axis-minimal]
+\label{cor:shortest-isolated-stress-zigzags-axis-minimal}
+In the situation of
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-paid}, suppose
+the isolated acyclic stress path has exactly three edges:
+\[
+  i_0,i_1,i_2,i_3 .
+\]
+Then its sign sequence is
+\[
+  +,-,+,
+\]
+and every vertex on the path has minimal horizontal support radius:
+\[
+  h_{i_0}^x=h_{i_1}^x=h_{i_2}^x=h_{i_3}^x=\frac12 .
+\]
+Consequently every edge length is \(1\), the full horizontal center span is
+\(1\), and the path alternates between the two exposed vertical sides:
+\[
+  x_{i_0}=x_{i_2},\qquad x_{i_1}=x_{i_3}=x_{i_0}+1 .
+\]
+\end{corollary}
+
+\begin{proof}
+By
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-extreme}, the
+first and last signs are positive and some sign is negative.  With exactly
+three edges, the sign sequence is therefore \(+,-,+\).
+
+The endpoint signed coefficients are positive, so
+Corollary~\ref{cor:inactive-acyclic-stress-paths-isolated-extreme} gives
+\[
+  h_{i_0}^x=h_{i_3}^x=\frac12 .
+\]
+For the single negative run, the notation of
+Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-paid} gives
+\[
+  N=\ell_1,\qquad S_p=\ell_0,\qquad S_m-S_{r+1}=\ell_2 .
+\]
+Hence
+\[
+  \ell_1\leq\ell_0,
+  \qquad
+  \ell_1\leq\ell_2 .
+\]
+Writing out the edge lengths,
+\[
+  h_{i_1}^x+h_{i_2}^x
+  \leq
+  h_{i_0}^x+h_{i_1}^x
+  =
+  \frac12+h_{i_1}^x
+\]
+forces \(h_{i_2}^x\leq1/2\), hence \(h_{i_2}^x=1/2\).  Similarly
+\[
+  h_{i_1}^x+h_{i_2}^x
+  \leq
+  h_{i_2}^x+h_{i_3}^x
+  =
+  h_{i_2}^x+\frac12
+\]
+forces \(h_{i_1}^x=1/2\).
+
+Thus all three edge lengths are \(1\).  The signed walk is
+\[
+  0,\ 1,\ 0,\ 1,
+\]
+so the full horizontal span is \(1\) and the displayed equalities of
+\(x\)-coordinates follow.
+\end{proof}
+
 \begin{corollary}[Horizontal-lock forest reduction]
 \label{cor:horizontal-lock-forest-reduction}
 Let a finite packing have centers \(P_i=(x_i,y_i)\) in \(R_{a,b}\), with
@@ -8288,6 +8363,71 @@ normal form itself, rather than to classify all possible small examples.
 Here is the current working list, in roughly decreasing order of expected
 payoff.
 
+There are also several more speculative leads worth keeping visible.  These
+are not yet proof strategies, but each points to a possible way of replacing
+contact-graph enumeration by a reusable invariant.
+
+\begin{itemize}
+\item
+\textbf{Algebraic branch certificates.}
+For a fixed qualitative contact type, support pattern, and width \(a\), the
+height-minimizing rectangle problem should be a semialgebraic optimization
+problem.  On any zero-dimensional or regular branch, the optimal height ought
+to satisfy polynomial equations obtained by eliminating centers, orientations,
+and multipliers.  The useful question is not merely whether such a polynomial
+exists, but whether its discriminants and resultants can detect jump walls or
+inactive minimizers without enumerating the whole branch atlas.
+
+\item
+\textbf{A dual certificate for height slack.}
+The inactive-minimizer formulation suggests a min-width primal problem with a
+height cap that has zero multiplier.  A stronger dual statement might say that
+any horizontal-load certificate with zero height load either decomposes into
+one of the cyclic/span-stress alternatives already isolated here, or can be
+converted directly into a width-decreasing perturbation.  This would make the
+duality theorem itself the main obstruction, rather than the contact graph.
+
+\item
+\textbf{Generic perturbation away from singularity.}
+The current finite-cover argument has to handle singular active charts.  It may
+be better to prove that a genuine inactive minimizer can be approximated, or
+replaced at the same width and smaller unused height, by a regular one unless
+it already contains an explicit cyclic singular stress.  That would turn
+singular charts from cases into a compactness boundary phenomenon.
+
+\item
+\textbf{Stress topology instead of contact topology.}
+A contact graph may be large and unhelpful, while the positive stress support
+is forced to transmit one unit of horizontal load.  A promising invariant is
+therefore the topology of the stressed subgraph: bridges, cyclic cores,
+circulations, exposed leaves, and signed projection walks.  The hope is that
+only this smaller stressed object needs classification.
+
+\item
+\textbf{Robustify the disk squeeze.}
+The disk-center squeeze shows that center distances alone cannot create a
+jump.  A possible route is to start with that disk squeeze and ask which square
+orientation constraints fail to lift.  If every failure produces one of the
+finite stress certificates, this would give a conceptually clean derivation of
+the obstruction trichotomy.
+
+\item
+\textbf{Search for minimal bad stresses, not minimal bad packings.}
+Computation should try to minimize the stressed obstruction after quotienting
+by translations, rotations, exposed-side choices, and unstressed contacts.
+Small impossible stress motifs would be much more reusable than small packing
+instances.  Conversely, a feasible minimal stress motif would give a focused
+target for exact algebraic reconstruction.
+
+\item
+\textbf{Use first-jump symmetry as a rigidity amplifier.}
+At a first discontinuity, the symmetric shelf forces both a horizontal and a
+vertical interpretation of the same flat interval.  Combining the two inactive
+minimizer structures might force simultaneous horizontal and vertical stress
+certificates, producing stronger angular equations than either direction gives
+alone.
+\end{itemize}
+
 \begin{enumerate}
 \item
 \textbf{Turn the finite stress obstruction into a contradiction.}
@@ -8356,6 +8496,10 @@ arbitrary path.
 Corollary~\ref{cor:isolated-acyclic-stress-backtracking-runs-paid} adds that
 each negative run has to be no longer than the net progress already made and
 the net progress still remaining.
+The shortest isolated zigzag is almost degenerate by
+Corollary~\ref{cor:shortest-isolated-stress-zigzags-axis-minimal}: its sign
+sequence is \(+,-,+\), its full span is \(1\), and all four path vertices have
+horizontal support radius \(1/2\).
 
 \item
 \textbf{Exploit the tilted-cycle circulation.}
