@@ -2156,6 +2156,46 @@ When \(n_e\) is horizontal this is exactly stationarity of the horizontal
 support radius in the chosen support-sign branch.
 \end{proof}
 
+\begin{corollary}[Leaf-supplied free horizontal leaves have aligned support]
+\label{cor:leaf-supplied-free-horizontal-leaves-aligned-support}
+In the situation of
+Corollary~\ref{cor:free-stressed-leaf-angular-critical}, suppose the unique
+stressed edge \(e\) incident to the leaf \(r\) has horizontal side axis, and
+suppose this side axis is transported with the leaf square \(Q_r\).  Let
+\(s\) be the other endpoint of \(e\), and let \(p_s\) be the selected support
+vector of \(Q_s\) in the chosen support-sign branch for this horizontal
+margin.  Then the selected support point of \(Q_s\) facing \(Q_r\) lies on the
+horizontal line through \(P_r\).
+
+More explicitly, if \(r=i\) and \(s=j\), then
+\[
+  y(P_j-p_j)=y(P_i).
+\]
+If \(r=j\) and \(s=i\), then
+\[
+  y(P_i+p_i)=y(P_j).
+\]
+\end{corollary}
+
+\begin{proof}
+This is the horizontal-axis special case of
+Proposition~\ref{prop:free-stressed-leaf-explicit-angular-form}.  If
+\(r=i\), that proposition gives
+\[
+  (P_j-P_i-p_j)\cdot m_e=0,
+\]
+where \(m_e\) is perpendicular to the horizontal axis, hence vertical up to
+sign.  Therefore \(P_j-p_j\) and \(P_i\) have the same vertical coordinate.
+This is precisely the selected support point of \(Q_j\) facing \(Q_i\).
+
+The case \(r=j\) is the same.  The proposition gives
+\[
+  (P_j-P_i-p_i)\cdot m_e=0,
+\]
+and verticality of \(m_e\) says that \(P_i+p_i\) and \(P_j\) have the same
+vertical coordinate.
+\end{proof}
+
 \begin{corollary}[Neighbour-supplied free horizontal leaves are diagonal]
 \label{cor:neighbour-supplied-free-horizontal-leaves-diagonal}
 In the situation of
@@ -2247,9 +2287,12 @@ The angular stationarity identity adds a second local test at leaves: a free
 stressed leaf must be angularly critical for its unique stressed contact, not
 just force-balanced by a horizontal side axis.
 Proposition~\ref{prop:free-stressed-leaf-explicit-angular-form} spells this
-out as a concrete support-point condition at a horizontal leaf.  When the
-neighbour supplies the horizontal axis, this already forces the leaf square to
-be diagonal by
+out as a concrete support-point condition at a horizontal leaf.  If the leaf
+supplies the horizontal axis, then
+Corollary~\ref{cor:leaf-supplied-free-horizontal-leaves-aligned-support} forces
+the neighbour's selected support point to be level with the leaf center.  When
+the neighbour supplies the horizontal axis, this already forces the leaf square
+to be diagonal by
 Corollary~\ref{cor:neighbour-supplied-free-horizontal-leaves-diagonal}.
 
 \begin{proposition}[Inactive width minimizers are not left-squeezable]
@@ -6949,8 +6992,10 @@ Proposition~\ref{prop:normalized-span-stress-angular-stationarity}, sharpens
 this further: a free stressed leaf must be angularly critical for its unique
 stressed margin, and
 Proposition~\ref{prop:free-stressed-leaf-explicit-angular-form} turns this
-into a support-point alignment condition at a horizontal leaf; in the
-neighbour-supplied case,
+into a support-point alignment condition at a horizontal leaf.  In the
+leaf-supplied case,
+Corollary~\ref{cor:leaf-supplied-free-horizontal-leaves-aligned-support} makes
+the alignment literal; in the neighbour-supplied case,
 Corollary~\ref{cor:neighbour-supplied-free-horizontal-leaves-diagonal} even
 forces a diagonal leaf square.  This is the cleanest possible endpoint for the
 current approach: contact data would appear only as the support of a stress,
