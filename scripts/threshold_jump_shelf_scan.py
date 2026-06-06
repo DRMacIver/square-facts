@@ -14,6 +14,8 @@ obstructions proved in the book:
 * diagonal-chain, alternating-chain, odd two-column, tiled corner-center, and
   rectangular sheared-grid construction envelopes.
 * catalogued finite layered-row construction points.
+* recursive stacked-boundary rows, with an optional sampled separated-sum
+  filter.
 
 The script is deliberately not an atlas source step.  It does not import
 witnesses, update CSVs, certify bounds, or participate in atlas closure.
@@ -276,12 +278,191 @@ def violates_explicit_construction_point(
     return False
 
 
+@lru_cache(maxsize=None)
+def sheared_grid_upper_bound(width: float, count: int, tolerance: float) -> float:
+    best = math.inf
+    for rows in range(2, count + 2):
+        row_span = rows - 1
+        for columns in range(2, count + 2):
+            if rows * columns < count:
+                continue
+            column_span = columns - 1
+            if width + tolerance < column_span:
+                continue
+            if abs(width - column_span) <= tolerance:
+                best = min(best, float(row_span))
+                continue
+
+            low = 0.0
+            high = float(row_span)
+            for _ in range(80):
+                mid = (low + high) / 2.0
+                if mid <= 0.0:
+                    low = mid
+                    continue
+                required_width = (
+                    column_span * row_span / mid
+                    + math.sqrt(max(0.0, row_span * row_span - mid * mid))
+                )
+                if required_width > width:
+                    low = mid
+                else:
+                    high = mid
+            best = min(best, high)
+    return best
+
+
+def construction_upper_bound(
+    count: int,
+    width: float,
+    construction_points: Iterable[ConstructionPoint],
+    tolerance: float,
+) -> float:
+    return _construction_upper_bound_cached(
+        count, width, tuple(construction_points), tolerance
+    )
+
+
+@lru_cache(maxsize=None)
+def _construction_upper_bound_cached(
+    count: int,
+    width: float,
+    construction_points: tuple[ConstructionPoint, ...],
+    tolerance: float,
+) -> float:
+    if count <= 1:
+        return 0.0
+    if width >= count - 1 - tolerance:
+        return 0.0
+
+    candidates: list[float] = []
+
+    if width <= count - 1 + tolerance:
+        candidates.append(math.sqrt(max(0.0, (count - 1) ** 2 - width * width)))
+
+    candidates.append(
+        (count - 1) * max(1.0 / math.sqrt(2.0), math.sqrt(2.0) - width)
+    )
+
+    if WIDE_STRIP_START - tolerance <= width <= 1.0 + tolerance:
+        r = count // 2
+        if count % 2 == 1:
+            candidates.append(r / width)
+        else:
+            candidates.append(
+                (r - 1) / width + math.sqrt(max(0.0, 1.0 - width * width))
+            )
+    elif count % 2 == 1 and 0.0 < width <= 1.0 + tolerance:
+        candidates.append(((count - 1) // 2) / width)
+
+    limit = math.isqrt(count) + 4
+    for m in range(1, limit + 1):
+        if width <= m + tolerance:
+            continue
+        denominator = math.sqrt(max(0.0, 1.0 - (m / width) ** 2))
+        if denominator <= tolerance:
+            continue
+        for n in range(1, limit + 1):
+            if (m + 1) * (n + 1) + m * n >= count:
+                candidates.append(n / denominator)
+
+    candidates.append(sheared_grid_upper_bound(width, count, tolerance))
+
+    for point in construction_points:
+        if point.count < count:
+            continue
+        if point.width <= width + tolerance:
+            candidates.append(point.height)
+        if point.height <= width + tolerance:
+            candidates.append(point.width)
+
+    return min(candidates, default=math.inf)
+
+
+def violates_recursive_stacked_boundary(
+    a: float,
+    c: float,
+    k: int,
+    construction_points: list[ConstructionPoint],
+    tolerance: float,
+) -> bool:
+    eta = TAU
+    q = max(1, math.ceil(a - tolerance))
+    for rows in range(1, k):
+        remaining = k - rows * q
+        if remaining <= 0:
+            break
+        bound = rows + eta + construction_upper_bound(
+            remaining, a, construction_points, tolerance
+        )
+        if c > bound + tolerance:
+            return True
+
+    p = max(1, math.ceil(c - tolerance))
+    for columns in range(1, k):
+        remaining = k - columns * p
+        if remaining <= 0:
+            break
+        bound = columns + eta + construction_upper_bound(
+            remaining, c, construction_points, tolerance
+        )
+        if a > bound + tolerance:
+            return True
+
+    return False
+
+
+def separated_sum_samples(limit: float, samples: int) -> Iterable[tuple[float, float]]:
+    if samples <= 0 or limit <= 0.0:
+        return
+    for i in range(samples):
+        u = limit * (i + 0.5) / samples
+        remaining = limit - u
+        if remaining <= 0.0:
+            continue
+        for j in range(samples):
+            yield u, remaining * (j + 0.5) / samples
+
+
+def violates_recursive_separated_sum(
+    a: float,
+    c: float,
+    k: int,
+    construction_points: list[ConstructionPoint],
+    samples: int,
+    tolerance: float,
+) -> bool:
+    width_limit = a - math.sqrt(2.0)
+    for ell in range(1, k):
+        for u, v in separated_sum_samples(width_limit, samples):
+            height = max(
+                construction_upper_bound(ell, u, construction_points, tolerance),
+                construction_upper_bound(k - ell, v, construction_points, tolerance),
+            )
+            if height < c - tolerance:
+                return True
+
+    height_limit = c - math.sqrt(2.0)
+    for ell in range(1, k):
+        for s, t in separated_sum_samples(height_limit, samples):
+            width = max(
+                construction_upper_bound(ell, s, construction_points, tolerance),
+                construction_upper_bound(k - ell, t, construction_points, tolerance),
+            )
+            if width < a - tolerance:
+                return True
+
+    return False
+
+
 def rejection_reason(
     point: ShelfPoint,
     k: int,
     square_sums: list[int],
     exact_lattice_vectors: list[LatticeVector],
     construction_points: list[ConstructionPoint],
+    use_recursive_stacked: bool,
+    recursive_separated_samples: int,
     tolerance: float,
 ) -> str:
     a = point.a
@@ -320,6 +501,14 @@ def rejection_reason(
         return "rectangular-sheared-grid-envelope"
     if violates_explicit_construction_point(a, c, k, construction_points, tolerance):
         return "explicit-construction-point"
+    if use_recursive_stacked and violates_recursive_stacked_boundary(
+        a, c, k, construction_points, tolerance
+    ):
+        return "recursive-stacked-boundary"
+    if recursive_separated_samples > 0 and violates_recursive_separated_sum(
+        a, c, k, construction_points, recursive_separated_samples, tolerance
+    ):
+        return "recursive-separated-sum"
 
     return "survives"
 
@@ -417,6 +606,26 @@ def parse_args() -> argparse.Namespace:
         default=4,
         help="Number of surviving sampled points to print for each k.",
     )
+    parser.add_argument(
+        "--reason-limit",
+        type=int,
+        default=5,
+        help="Number of rejection reasons to print per k; use 0 for all reasons.",
+    )
+    parser.add_argument(
+        "--no-recursive-stacked",
+        action="store_true",
+        help="Disable the recursive stacked-boundary shelf obstruction.",
+    )
+    parser.add_argument(
+        "--recursive-separated-samples",
+        type=int,
+        default=0,
+        help=(
+            "Sample this many split points per side for the recursive "
+            "separated-sum obstruction; 0 disables the sampled filter."
+        ),
+    )
     parser.add_argument("--tolerance", type=float, default=1.0e-12)
     return parser.parse_args()
 
@@ -447,6 +656,8 @@ def main() -> None:
                 square_sums,
                 exact_lattice_vectors,
                 construction_points,
+                not args.no_recursive_stacked,
+                args.recursive_separated_samples,
                 args.tolerance,
             )
             reasons[reason] += 1
@@ -461,7 +672,10 @@ def main() -> None:
         if survivors and args.max_examples > 0:
             for point in survivors[: args.max_examples]:
                 print(f"  example a={point.a:.9g} c={point.c:.9g}")
-        for reason, count in reasons.most_common(5):
+        reason_items = reasons.most_common()
+        if args.reason_limit > 0:
+            reason_items = reason_items[: args.reason_limit]
+        for reason, count in reason_items:
             if reason == "survives":
                 continue
             print(f"  {reason}: {count}")

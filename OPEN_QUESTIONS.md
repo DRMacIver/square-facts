@@ -143,8 +143,14 @@ lower-left shelf scan separately from the contact-graph search.  Its default
 sampled run applies the exact-strip, center-bound, rotated-lattice,
 exact sampled-coset, diagonal-chain, alternating-chain, odd two-column,
 tiled corner-center, and rectangular sheared-grid obstructions, together with
-the diagonal shelf position and the catalogued finite layered-row construction
-points, to possible `(a,c)` shelf corners.  The
+the diagonal shelf position, the recursive stacked-boundary obstruction, and
+the catalogued finite layered-row construction points, to possible `(a,c)`
+shelf corners.  The opt-in `--recursive-separated-samples` filter samples the
+separated-sum obstruction but did not change the bounded run
+`--k-min 5 --k-max 12 --samples 30 --recursive-separated-samples 8`.  With
+`--k-min 5 --k-max 16 --samples 80 --max-examples 0 --reason-limit 0`, the
+stacked-boundary filter accounts for 895 additional rejections after the
+earlier scalar filters; sampled survivors remain for every `5 <= k <= 16`.  The
 survivors should be read as a to-do list for sharper lower envelopes or local
 squeezing, not as candidate discontinuities.
 LP obstruction alone is deliberately not treated as a candidate jump: horizontal
