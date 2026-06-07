@@ -547,6 +547,34 @@ This does not rule out a nonlinear path through a different intermediate
 family, but it makes the direct relabelled-chord neighborhood a poor candidate
 for three of the four partial-open cases, and still incomplete for rank 29.
 
+The same warm-start continuation probe used later for rank 36 also improves
+rank 29.  With early stopping after the first valid seed, the forward
+continuation reaches the old midpoint obstruction:
+
+```sh
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 29 --directions forward \
+  --seeds previous,blend-50,extrapolated,chord \
+  --stop-after-first-valid \
+  --fractions 0.1,0.2,0.3,0.4,0.5 \
+  --path-samples 21 --maxiter 500 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank29-forward-half-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank29-forward-half-witnesses.csv
+
+python3 continuity-work/scripts/probe_height_relaxed_paths.py \
+  --input-dir build/continuity-work/partial-open-bidirectional-continuation-rank29-forward-half-witnesses/rank29-forward \
+  --ranks 29 --samples 61 \
+  --output build/continuity-work/partial-open-bidirectional-continuation-rank29-forward-half-path-audit.csv
+```
+
+All five projected samples through fraction `0.5` are accepted, and the
+straight-line audit of the saved half-path has worst margin
+`-0.000000138789078674`, on the first segment at its endpoint.  This is
+effectively at the solver contact-tolerance scale, so the old rank 29 midpoint
+failure should be treated as a seed artifact rather than a structural
+obstruction.  A full forward run then stalled at fraction `0.6`, making the
+next localized rank 29 bottleneck the interval just beyond the midpoint.
+
 A per-fraction version of the independent projection probe was then run on the
 rank 36 near-miss:
 
