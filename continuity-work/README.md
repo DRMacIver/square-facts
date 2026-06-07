@@ -150,6 +150,10 @@ chapter.
 - `scripts/boundary_stack_residual_angle_lp_probe.py`: scans a common residual
   angle and solves independent-center LP charts, producing endpoint fits for
   three former boundary-stack local-only cases.
+- `scripts/boundary_stack_residual_angle_waypoint_path_probe.py`: builds
+  sequential LP waypoints for residual-angle endpoint fits, currently giving
+  converging path evidence for rank 16 and intermediate-chart failures for
+  ranks 4 and 5.
 - `scripts/boundary_stack_rank6_waypoint_path_probe.py`: builds sequential
   fixed-orientation LP waypoints for the rank 6 endpoint fit and audits the
   shrinking straight-segment overlap along the resulting path.

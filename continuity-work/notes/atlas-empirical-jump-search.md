@@ -537,6 +537,33 @@ remaining boundary-stack jump with no full left-endpoint fit from any tested
 model; even with a common residual-angle scan its best relaxed overlap is
 about `0.00971`.
 
+A residual-angle waypoint refinement tests this analogy for ranks 4, 5, and
+16:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_residual_angle_waypoint_path_probe.py \
+  --ranks 4,5,16 --segments 8,16,32,64,128 --samples 51 --write-waypoints
+```
+
+For rank 16 the same L1 waypoint method gives a steadily shrinking
+straight-segment overlap:
+
+```text
+segments  worst margin       n^2 overlap       log-log slope  worst pair  max span
+8         -2.00911370366e-4  0.0128583277034   --             12-15       3 x 4
+16        -5.84781866115e-5  0.0149704157726   -1.7805887346  12-15       3 x 4
+32        -1.86506730893e-5  0.0190982892434   -1.6486708773  12-15       3 x 4
+64        -6.66610155431e-6  0.0273043519664   -1.4843124959  12-15       3 x 4
+128       -2.66670228044e-6  0.0436912501627   -1.3217865297  12-15       3 x 4
+```
+
+This is the same pattern as rank 6: a fixed endpoint and a persistent
+single-pair chord error that decreases under waypoint refinement.  It is still
+not a sampled collision-free path.  For ranks 4 and 5, the same sequential
+waypoint LP fails already at the first intermediate waypoint for all tested
+segment counts, so their endpoint fits require a different intermediate chart
+or additional degrees of freedom.
+
 The rank 6 endpoint obstruction is concentrated in the path rather than the
 endpoint.  A sequential waypoint probe chooses fixed-orientation LP waypoints
 at evenly spaced boundary-tilt parameters, minimizing residual-center motion
