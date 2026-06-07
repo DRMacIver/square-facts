@@ -39,6 +39,12 @@ results do not provide the missing left squeeze.  Their openness or
 lower-continuity hypotheses are exactly the local squeezing assertion still
 to be proved geometrically.
 
+For a focused pass on semialgebraic tangency varieties, local minimizers, and
+critical-value finiteness, see
+`web-search-2026-06-07-tangency-critical-values.md`.  Its conclusion is that
+tangency theory may compress finite-order local-minimum bookkeeping, but it
+does not replace the square-specific elimination of stress normal forms.
+
 For the later broader reconnaissance pass, see
 `web-search-2026-06-07-related-literature-recon.md`.  Its most useful new
 lead is Ellsworth's analytic-minimization account of polynomial-root

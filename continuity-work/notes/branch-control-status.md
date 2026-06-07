@@ -57,6 +57,14 @@ theorems all require the relevant openness or lower-continuity condition at
 the wall.  For us that condition is not background; it is exactly the local
 squeeze statement.
 
+A later tangency-variety search,
+`web-search-2026-06-07-tangency-critical-values.md`, points to a possible
+bookkeeping improvement rather than a new proof route.  Semialgebraic local
+minimizer theory can describe nonsqueezable active-chart wall points as
+tangency branches of the width objective and can explain why critical values
+are finite.  It still leaves the same geometric obligation: eliminate the
+stress normal forms or turn them into a left squeeze.
+
 In the current text, a discontinuity has already been converted into the
 following equivalent forms:
 

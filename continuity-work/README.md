@@ -136,3 +136,6 @@ chapter.
 - `notes/web-search-2026-06-07-tame-selection.md`: focused literature search
   on semialgebraic set-valued continuity, metric regularity, Hardt
   triviality, and definable selection as possible black-box squeeze tools.
+- `notes/web-search-2026-06-07-tangency-critical-values.md`: focused
+  literature search on semialgebraic tangency varieties, local minimizers, and
+  critical-value finiteness as possible finite-order squeeze bookkeeping.
