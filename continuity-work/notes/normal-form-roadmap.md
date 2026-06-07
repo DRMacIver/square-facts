@@ -317,6 +317,12 @@ What is known:
   exported, then the two fixed-normal support offsets at the turning square
   either both vanish, forcing both normals into chosen support-diagonal
   directions, or have opposite signs;
+- `lem:support-offset-signs-diagonal-side-tests` and
+  `cor:large-side-gates-support-diagonal-tests` turn those support-offset
+  signs into support-diagonal geometry: a mixed-export large gate chooses a
+  side of the turning square's support diagonal for the exported normal,
+  while a double-export large gate puts the two exported normals on opposite
+  support-diagonal sides unless both are support-diagonal;
 - `cor:clean-side-transitions-small-or-support-constrained` packages the
   current clean side-transition normal form: each side transition either has
   a small adjacent tangency, or is large and satisfies one of the mixed- or
@@ -414,6 +420,8 @@ Primary labels:
 - `cor:clean-large-side-transitions-export-transport`
 - `cor:mixed-large-side-transitions-exported-support-sign`
 - `cor:double-exported-side-transitions-support-offset-opposition`
+- `lem:support-offset-signs-diagonal-side-tests`
+- `cor:large-side-gates-support-diagonal-tests`
 - `cor:clean-side-transitions-small-or-support-constrained`
 - `cor:clean-tilted-cycles-large-support-or-repeated-small-gates`
 - `cor:repeated-small-gates-two-edges-or-one-edge-excursion`
@@ -501,7 +509,12 @@ creating a tangential transition, vertical axis, or outside angular
 compensation.  The mixed-transport case is now constrained by
 `cor:mixed-large-side-transitions-exported-support-sign`; the remaining
 double-export subcase is constrained by
-`cor:double-exported-side-transitions-support-offset-opposition`.  Thus every
+`cor:double-exported-side-transitions-support-offset-opposition`.  The
+support-offset signs are now geometric by
+`cor:large-side-gates-support-diagonal-tests`: the mixed case chooses a side
+of the support diagonal for the exported normal, and the double-export case
+puts the two exported normals on opposite support-diagonal sides unless both
+are support-diagonal.  Thus every
 large clean side gate is now in one of three local forms:
 
 1. double transport by the turning square is impossible;

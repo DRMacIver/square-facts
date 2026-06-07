@@ -113,6 +113,9 @@ Tilted-cycle branch:
   if both incident axes are exported, then the two fixed-normal support
   offsets at the turning square either both vanish, forcing support-diagonal
   incident normals, or have opposite signs;
+- `lem:support-offset-signs-diagonal-side-tests` and
+  `cor:large-side-gates-support-diagonal-tests` reinterpret those offset
+  signs as side-of-support-diagonal conditions for the exported normals;
 - `cor:clean-side-transitions-small-or-support-constrained` packages the
   clean side-transition branch: each side transition either has a small
   adjacent tangency, or is large and falls into the mixed/double-export
@@ -255,7 +258,9 @@ Horizontal-span branch:
    the mixed case, the exported support offset now has a forced sign; in the
    double-export case, the two bounded fixed-normal support offsets must
    oppose in sign unless both incident normals are support-diagonal directions
-   for the turning square.  The relaxed scalar witness shows that every side
+   for the turning square.  Equivalently, a large gate imposes explicit
+   support-diagonal side tests at the turning square.  The relaxed scalar
+   witness shows that every side
    transition can be small-adjacent, so the cycle-level split is now:
    support-constrained large gate, or repeated small gates.  The repeated
    small branch now further splits into two distinct small edges or a one-edge

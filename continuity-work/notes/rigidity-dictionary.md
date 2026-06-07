@@ -139,7 +139,10 @@ branch, rotating one endpoint of a side-axis margin differentiates the margin
 by a tangential support offset.  If the selected normal is fixed, the
 derivative is `rho_r(n) . Jn`; if the selected normal is transported with the
 rotating square, the derivative is `(P_s-P_r-rho_s(n)) . Jn`, with the
-obvious endpoint convention.
+obvious endpoint convention.  The label
+`lem:support-offset-signs-diagonal-side-tests` further identifies the sign of
+the fixed-normal term with a side-of-support-diagonal test for the rotating
+square.
 
 Rigidity reading: the angular stationarity equation is a torque-balance
 equation.  The tilted-cycle normal-turning obstruction is therefore not just

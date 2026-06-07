@@ -723,6 +723,47 @@ The final assertion is the fixed-normal part of
 Lemma~\ref{lem:side-axis-margin-angular-derivative}.
 \end{proof}
 
+\begin{lemma}[Support-offset signs are diagonal-side tests]
+\label{lem:support-offset-signs-diagonal-side-tests}
+In the notation of Lemma~\ref{lem:side-axis-margin-angular-derivative}, let
+\(\rho=\rho_r(n)\) be the chosen support vector of \(Q_r\) for a unit
+direction \(n\).  Then
+\[
+  \rho\cdot Jn=0
+\]
+if and only if \(n\) is parallel to the chosen support diagonal \(\rho\).
+Moreover, for any sign \(\varepsilon\in\{-1,1\}\),
+\[
+  \varepsilon\,\rho\cdot Jn<0
+\]
+if and only if the rotated normal \(\varepsilon Jn\) has negative projection
+onto the chosen support diagonal:
+\[
+  \rho\cdot(\varepsilon Jn)<0 .
+\]
+Thus a prescribed sign of the fixed-normal angular derivative is exactly a
+choice of side of the support diagonal of the rotating square.
+\end{lemma}
+
+\begin{proof}
+The chosen support vector is nonzero:
+\[
+  \rho=\frac12(\sigma_{r,u}u_r+\sigma_{r,v}v_r).
+\]
+The equality \(\rho\cdot Jn=0\) says that \(\rho\) is orthogonal to \(Jn\),
+hence parallel to \(n\).  Conversely, if \(n\) is parallel to \(\rho\), then
+\(\rho\cdot Jn=0\).
+
+The strict sign statement is just the same scalar product after multiplying
+by \(\varepsilon\):
+\[
+  \varepsilon\,\rho\cdot Jn=\rho\cdot(\varepsilon Jn).
+\]
+Its sign records on which side of the line \(\mathbb R\rho\) the direction
+\(n\) lies, with the side labelled by the orientation convention \(J\) and the
+chosen sign \(\varepsilon\).
+\end{proof}
+
 \begin{proposition}[Normalized span stresses are angularly stationary]
 \label{prop:normalized-span-stress-angular-stationarity}
 In the situation of

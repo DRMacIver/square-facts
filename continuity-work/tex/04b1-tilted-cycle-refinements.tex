@@ -758,6 +758,47 @@ directions are exactly the corner-support, or support-diagonal, directions of
 the turning square on the chosen branches.
 \end{proof}
 
+\begin{corollary}[Large side gates are support-diagonal side tests]
+\label{cor:large-side-gates-support-diagonal-tests}
+In the situation of
+Corollary~\ref{cor:clean-large-side-transitions-export-transport}, let \(q\)
+be the large side-transition index, and keep the common tangential sign
+\(\varepsilon\).
+\begin{enumerate}
+\item If exactly one incident selected normal is exported to a neighbouring
+endpoint, say \(m_e\), then the rotated normal \(\varepsilon Jm_e\) has
+negative projection onto the chosen support diagonal of the turning square:
+\[
+  \rho_{r_q}(m_e)\cdot(\varepsilon Jm_e)<0 .
+\]
+\item If both incident selected normals are exported, then either both normals
+are support-diagonal directions of the turning square on the chosen
+support-sign branches, or the two rotated normals \(Jm_{q-1}\) and \(Jm_q\)
+have support-diagonal projections with opposite signs:
+\[
+  \bigl(\rho_{r_q}(m_{q-1})\cdot Jm_{q-1}\bigr)
+  \bigl(\rho_{r_q}(m_q)\cdot Jm_q\bigr)<0 .
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In the mixed-export case,
+Corollary~\ref{cor:mixed-large-side-transitions-exported-support-sign} says
+\[
+  \varepsilon\,\rho_{r_q}(m_e)\cdot Jm_e<0.
+\]
+Lemma~\ref{lem:support-offset-signs-diagonal-side-tests} rewrites this as the
+displayed support-diagonal side test.
+
+In the double-export case,
+Corollary~\ref{cor:double-exported-side-transitions-support-offset-opposition}
+says that the two fixed-normal support offsets either both vanish or have
+opposite signs.  If both vanish, the same corollary identifies both normals
+as support-diagonal directions.  If they do not vanish, their product is
+negative, giving the displayed sign test.
+\end{proof}
+
 \begin{corollary}[Clean side transitions are small or support-constrained]
 \label{cor:clean-side-transitions-small-or-support-constrained}
 In the situation of

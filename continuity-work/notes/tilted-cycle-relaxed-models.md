@@ -86,7 +86,8 @@ model.  The promising places are now sharply constrained:
 - **transport choices**: if a selected normal is transported by the turning
   square, the incident torque arm contains the tangential center offset
   `\pm t_q` up to a bounded support correction; if it is transported by the
-  neighbor, the arm is only a bounded fixed-normal support offset;
+  neighbor, the arm is only a bounded fixed-normal support offset, equivalently
+  a side-of-support-diagonal test at the turning square;
 - **angular stationarity**: clean side transitions require isolated
   torque-arm opposition, and same-sign angular arms force outside
   compensation;
