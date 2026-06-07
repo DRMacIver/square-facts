@@ -381,6 +381,10 @@ What is known:
 - `cor:triangular-singleton-residual-impossible` eliminates the named
   triangular residual by comparing the horizontal closure's upper bound on
   complementary tangential work with the vertical closure's lower demand;
+- `cor:singleton-near-verticality-adjacent-or-buried` localizes the resulting
+  near-verticality: either a transition-adjacent complementary edge has
+  \(X<1/2\), or the near-verticality is buried in an internal complementary
+  run with total horizontal lean \(<\sqrt2-1\);
 - `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
   cycle-level split: every clean tilted cycle of length at least three has
   either a support-constrained large side gate, two distinct small
@@ -603,7 +607,10 @@ while vertical closure demands more than one.  Thus the singleton-small branch
 now always contains a complementary selected axis with horizontal component
 \(<1/2\).  The next geometric question is whether such a near-vertical
 complementary axis can pass through the two torque-gated side transitions of a
-singleton side excursion.
+singleton side excursion.  The first post-residual split,
+`cor:singleton-near-verticality-adjacent-or-buried`, says that either the
+near-vertical axis is adjacent to one of those gates, or it lies in an
+internal complementary run whose total horizontal lean is \(<\sqrt2-1\).
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely

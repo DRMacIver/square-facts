@@ -170,6 +170,9 @@ Tilted-cycle branch:
 - `cor:triangular-singleton-residual-impossible` uses the two scalar closure
   identities to rule out that residual, so the singleton-small branch always
   has a complementary selected axis with horizontal component below \(1/2\);
+- `cor:singleton-near-verticality-adjacent-or-buried` splits that endpoint
+  into the transition-adjacent near-vertical gate and the buried case where an
+  internal complementary run has total horizontal lean below \(\sqrt2-1\);
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation

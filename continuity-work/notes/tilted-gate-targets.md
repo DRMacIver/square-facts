@@ -12,6 +12,7 @@ The relevant TeX package is now:
 - `cor:clean-tilted-cycles-large-support-or-repeated-small-gates`;
 - `cor:clean-tilted-cycles-three-gate-branches`;
 - `cor:triangular-singleton-residual-impossible`.
+- `cor:singleton-near-verticality-adjacent-or-buried`.
 
 In a clean one-sign tilted cycle of length at least three, at least one of the
 following occurs.
@@ -30,6 +31,17 @@ near-vertical complementary edge, is gone.  The contradiction is scalar:
 horizontal closure bounds complementary tangential work by \(<1\), while
 vertical closure requires \(>1\).
 
+The singleton endpoint has one further useful split.  Either the
+near-vertical complementary edge is adjacent to one of the two side-transition
+vertices, or it is buried in the internal complementary run.  In the buried
+case the singleton edge is on the \(\ell\)-winning side, the cycle has length
+at least four, and the whole internal run has total horizontal lean
+\[
+  \sum X_q < \sqrt2-1.
+\]
+This is much stronger than merely having one \(X_q<1/2\), but it is not a
+local side-transition statement.
+
 ## What This Means
 
 The branch is now genuinely geometric.  The relaxed scalar model still shows
@@ -38,9 +50,9 @@ survivors are no longer arbitrary:
 
 - two-small-edge survivors must place at least two small tangencies at
   side-transition vertices;
-- singleton survivors must route the two torque-gated side transitions around
-  one small edge and a complementary selected axis within \(30^\circ\) of
-  vertical.
+- singleton survivors either put a \(30^\circ\)-near-vertical axis directly
+  at one of the two side-transition gates, or contain an internal
+  complementary run whose total horizontal lean is \(<\sqrt2-1\).
 
 So the next contradiction should not be another global closure identity.  It
 should use contact realization, transport choices, or angular compensation at
@@ -48,15 +60,19 @@ the side-transition vertices.
 
 ## Near-Term Proof Targets
 
-1. **Near-vertical singleton gate.**  Show that a side transition adjacent to a
-   near-vertical complementary selected axis cannot be clean unless it exports
-   transport in a way that triggers the large-gate support tests or outside
-   angular compensation.
-2. **Two-small-edge placement.**  Prove that two distinct small
+1. **Adjacent near-vertical singleton gate.**  Show that a side transition
+   adjacent to a near-vertical complementary selected axis cannot be clean
+   unless it exports transport in a way that triggers the large-gate support
+   tests or outside angular compensation.
+2. **Buried near-vertical run.**  Use the bound
+   \(\sum_{q\in J}X_q<\sqrt2-1\) to prove that the internal complementary run
+   either has a pathwise squeeze or must pass its near-verticality back to a
+   side-transition-adjacent edge through contact realization constraints.
+3. **Two-small-edge placement.**  Prove that two distinct small
    transition-adjacent tangencies either force a singleton-style near-vertical
    local picture after passing to a subarc, or require two separated
    compensation vertices.
-3. **Compensation feed.**  If clean angular opposition fails at one of these
+4. **Compensation feed.**  If clean angular opposition fails at one of these
    gates, identify the outside stressed/contact terms as a horizontal-span
    feed or as another already-normalized stress component.
 
@@ -67,5 +83,7 @@ The most promising first TeX lemma is a local side-transition statement:
 > double transport by the turning square; hence the gate must export an
 > incident normal or use outside compensation.
 
-This would connect the new near-vertical endpoint back to the existing
-transport/support-sign machinery in `04b1`.
+This only attacks the adjacent branch.  The buried branch needs a different
+lemma: a complementary subrun whose total horizontal lean is \(<\sqrt2-1\)
+should either admit a direct local squeeze or force a nearby side-transition
+gate after contracting nearly vertical internal contacts.

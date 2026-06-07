@@ -248,7 +248,11 @@ now packaged as
 length at least three has a support-constrained large gate, two distinct small
 side-transition-adjacent tangencies, or a singleton-small excursion with a
 near-vertical complementary axis.  The focused target note is
-`tilted-gate-targets.md`.
+`tilted-gate-targets.md`.  The follow-up split
+`cor:singleton-near-verticality-adjacent-or-buried` is important: the
+near-vertical complementary axis is either adjacent to a side-transition gate,
+or lies in an internal complementary run whose total horizontal lean is
+\(<\sqrt2-1\).
 
 ### 5. Dual Height-Slack Certificate
 
