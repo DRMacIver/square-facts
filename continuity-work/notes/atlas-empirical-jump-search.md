@@ -547,6 +547,26 @@ This does not rule out a nonlinear path through a different intermediate
 family, but it makes the direct relabelled-chord neighborhood a poor candidate
 for three of the four partial-open cases, and still incomplete for rank 29.
 
+A per-fraction version of the independent projection probe was then run on the
+rank 36 near-miss:
+
+```sh
+python3 -u continuity-work/scripts/partial_open_projection_profile.py \
+  --ranks 36 \
+  --fractions 0.35,0.4,0.45,0.48,0.5,0.52,0.55,0.6 \
+  --path-samples 21 --maxiter 2000 \
+  --summary-csv build/continuity-work/partial-open-projection-profile-rank36-midband.csv
+```
+
+The accepted samples reach fraction `0.45`; the samples at `0.48`, `0.50`,
+`0.52`, `0.55`, and `0.60` are rejected.  The rejected margins range from
+`-0.000417199151299` to a best near-miss of `-0.00000238070528946`.  This
+supports the same conclusion as the midpoint run, but more locally: rank 36
+has a feasible-looking approach to the handoff, then a narrow unresolved
+obstruction near the midpoint of this particular relabelled chord.  It is
+positive evidence for a nearby nonlinear route, but not evidence of an actual
+continuous family across the jump.
+
 One possible weakness in the relabelled-chord diagnostics is that they use a
 single minimum-cost matching between the left construction and the reflected
 right endpoint.  The relabelling sensitivity probe varies the coordinate and

@@ -57,6 +57,7 @@ def partial_open_evidence(
     slsqp: dict[int, dict[str, str]],
     independent_projection: dict[int, dict[str, str]],
     relabel_sensitivity: dict[int, dict[str, str]],
+    projection_profile: dict[int, dict[str, str]],
 ) -> tuple[str, str, str]:
     envelope = envelopes.get(rank, {})
     relabel = relabelled.get(rank, {})
@@ -88,6 +89,15 @@ def partial_open_evidence(
             f"{independent['max_fraction']}; first failure "
             f"{independent.get('first_failure_fraction') or 'none'}; "
             f"worst margin {independent['worst_margin']}"
+        )
+    profile = projection_profile.get(rank)
+    if profile is not None:
+        failures.append(
+            "projection fraction profile "
+            f"last valid {profile['last_valid_fraction'] or 'none'}, "
+            f"first invalid {profile['first_invalid_fraction'] or 'none'}, "
+            f"best invalid margin {profile['best_invalid_margin'] or 'n/a'}, "
+            f"worst invalid margin {profile['worst_invalid_margin'] or 'n/a'}"
         )
     relabel = relabel_sensitivity.get(rank)
     if relabel is not None:
@@ -335,6 +345,49 @@ def best_independent_projections(root: Path) -> dict[int, dict[str, str]]:
     return result
 
 
+def best_projection_profiles(root: Path) -> dict[int, dict[str, str]]:
+    rows: list[dict[str, str]] = []
+    for path in root.glob("partial-open-projection-profile-rank*.csv"):
+        rows.extend(read_rows(path))
+    by_profile_rank: dict[int, list[dict[str, str]]] = {}
+    for row in rows:
+        if row.get("rank") and row.get("fraction"):
+            by_profile_rank.setdefault(int(row["rank"]), []).append(row)
+
+    result: dict[int, dict[str, str]] = {}
+    for rank, rank_rows in by_profile_rank.items():
+        rank_rows.sort(key=lambda row: float(row["fraction"]))
+        valid_rows = [row for row in rank_rows if row.get("status") == "valid"]
+        invalid_rows = [row for row in rank_rows if row.get("status") == "invalid"]
+        best_invalid = (
+            max(invalid_rows, key=lambda row: float(row["margin"]))
+            if invalid_rows
+            else None
+        )
+        worst_invalid = (
+            min(invalid_rows, key=lambda row: float(row["margin"]))
+            if invalid_rows
+            else None
+        )
+        result[rank] = {
+            "rank": str(rank),
+            "sample_count": str(len(rank_rows)),
+            "last_valid_fraction": (
+                valid_rows[-1]["fraction"] if valid_rows else ""
+            ),
+            "first_invalid_fraction": (
+                invalid_rows[0]["fraction"] if invalid_rows else ""
+            ),
+            "best_invalid_margin": (
+                best_invalid["margin"] if best_invalid is not None else ""
+            ),
+            "worst_invalid_margin": (
+                worst_invalid["margin"] if worst_invalid is not None else ""
+            ),
+        }
+    return result
+
+
 def best_relabel_sensitivity(root: Path) -> dict[int, dict[str, str]]:
     rows: list[dict[str, str]] = []
     for path in root.glob("partial-open-relabeling-sensitivity-rank*.csv"):
@@ -394,6 +447,7 @@ def main() -> None:
     relabelled = by_rank(root / "partial-open-relabelled-paths.csv")
     slsqp = by_rank(root / "partial-open-slsqp-projection-small-loose.csv")
     independent_projection = best_independent_projections(root)
+    projection_profile = best_projection_profiles(root)
     relabel_sensitivity = best_relabel_sensitivity(root)
     reachability = by_rank(root / "boundary-stack-residual-angle-reachability.csv")
     detour = by_rank(root / "boundary-stack-residual-angle-detour.csv")
@@ -438,6 +492,7 @@ def main() -> None:
                 slsqp,
                 independent_projection,
                 relabel_sensitivity,
+                projection_profile,
             )
         elif row["threshold_status"] == "endpoint-fit-only":
             positive, failures, next_step = endpoint_evidence(
