@@ -163,6 +163,9 @@ chapter.
 - `scripts/boundary_stack_rank19_row_angle_probe.py`: samples independent
   residual-row and residual-square angle offsets for rank 19, confirming no
   improvement over the common-angle near miss in the tested charts.
+- `scripts/boundary_stack_rank19_residual_source_probe.py`: scans nearby
+  formula residual sources for rank 19 and tests whether swapping the
+  recursive residual improves the left-endpoint LP obstruction.
 - `scripts/chain_squeeze_jump_candidates.py`: repeatedly runs the local width
   tightener on formula-backed jump candidates to test whether infinitesimal
   squeezes integrate across the neighbouring grid column.

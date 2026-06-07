@@ -607,6 +607,32 @@ overlap is exactly the same as the common-angle near miss in this sample.  Thus
 splitting the residual orientations, by itself, does not appear to be the
 missing degree of freedom for rank 19.
 
+The inherited residual source itself also seems hard to improve locally.  The
+rank 19 boundary stack uses all 14 centers of its recursive residual witness,
+so there is no subset choice inside that residual.  A nearby residual-source
+scan substitutes alternative formula witnesses from residual cells with
+slightly smaller width and larger height:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_rank19_residual_source_probe.py
+```
+
+This scans residual cells `4.90 <= a <= 5.00`, `1.50 <= b <= 1.74`, deduplicates
+formula sources, and tests common/row angle LP charts for each substitute.
+It finds 11 layered-end residual sources.  None gives a rank 19 endpoint fit,
+and the original `D=493,w=(18,13)` residual remains the best relaxed chart:
+
+```text
+best relaxed overlap  residual source
+0.00971370758852      D=493,w=(18,13)  original recursive residual
+0.00977726136694      D=74,w=(7,5)
+0.00992323007024      D=3049,w=(45,32)
+0.0101731788215       D=433,w=(17,12)
+```
+
+Thus the obvious local residual-source swap, like residual angle splitting,
+does not explain rank 19.
+
 A residual-angle waypoint refinement tests this analogy for ranks 4, 5, and
 16:
 
