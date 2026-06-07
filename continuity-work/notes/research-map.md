@@ -240,16 +240,14 @@ entire complementary side run has total lean below \(\sqrt2\).  For cycles of
 length at least three, this forces some complementary selected axis to be
 closer to vertical than a diagonal side axis; except in the triangular case
 where the singleton lies on the \(\ell\)-winning side, it can be chosen with
-horizontal component below \(1/2\).  If that near-vertical conclusion fails,
-the residual is named and triangular: two complementary edges with total
-horizontal lean below \(\sqrt2\), and a singleton axis with horizontal
-component above \(1/\sqrt2\).  That singleton edge is also long and has strict
-low tangential ratio, while one complementary edge has larger ratio.  This is
+horizontal component below \(1/2\).  The only apparent failure mode is a
+triangular \(\ell\)-winner residual, but the two closure identities now rule
+that residual out by a horizontal-work versus vertical-demand gap.  This is
 now packaged as
 `cor:clean-tilted-cycles-three-gate-branches`: any clean tilted cycle of
 length at least three has a support-constrained large gate, two distinct small
 side-transition-adjacent tangencies, or a singleton-small excursion with a
-subdiagonal, usually near-vertical, complementary axis.
+near-vertical complementary axis.
 
 ### 5. Dual Height-Slack Certificate
 

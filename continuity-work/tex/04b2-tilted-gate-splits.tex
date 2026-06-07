@@ -527,6 +527,95 @@ The residual has length \(3\), and its two complementary edges are exactly
 \(\{p-1,p+1\}=I_-\), so this \(q\) is one of them.
 \end{proof}
 
+\begin{corollary}[The triangular singleton residual is impossible]
+\label{cor:triangular-singleton-residual-impossible}
+The situation of
+Corollary~\ref{cor:singleton-small-no-near-vertical-triangular-residual}
+cannot occur.
+\end{corollary}
+
+\begin{proof}
+Put
+\[
+  a=X_{p-1},\qquad b=X_{p+1},
+  \qquad
+  Y_q=(m_q)_y=\sqrt{1-X_q^2},
+\]
+and write \(\tau_q=|t_q|\).  By the triangular residual,
+\[
+  a,b\geq\frac12,\qquad a+b<\sqrt2.
+\]
+In particular \(a,b<A\), where
+\[
+  A=\sqrt2-\frac12.
+\]
+
+We first record two elementary consequences of these bounds.  Since
+\(x\mapsto \sqrt{1-x^2}\) is decreasing on \([0,1]\), increasing \(b\) to
+\(\sqrt2-a\) can only decrease \(Y_{p+1}\).  A one-variable check on
+\([1/2,A]\) gives
+\[
+  \sqrt{1-x^2}+\sqrt{1-(\sqrt2-x)^2}
+  \geq
+  \frac{\sqrt3}{2}+\sqrt{\sqrt2-\frac54}
+  >1.
+\]
+Thus
+\[
+  Y_{p-1}+Y_{p+1}>1.
+\]
+Also the function \(x/\sqrt{1-x^2}\) is increasing on \((0,1)\), so
+\[
+  \frac{X_q}{Y_q}
+  \leq
+  \frac{A}{\sqrt{1-A^2}}
+  \qquad(q=p-1,p+1),
+\]
+and direct squaring gives
+\[
+  \frac{A(\sqrt2-1)}{\sqrt{1-A^2}}<1.
+\]
+
+Now use the two scalar closure identities from
+Corollary~\ref{cor:one-sign-tangency-opposite-weighted-side-biases}.  Since
+the residual has \(p\in I_+\) and \(\{p-1,p+1\}=I_-\), the horizontal
+identity gives
+\[
+  \tau_{p-1}Y_{p-1}+\tau_{p+1}Y_{p+1}
+  \leq
+  \sum_q\tau_qY_q
+  =
+  \ell_pX_p-\ell_{p-1}a-\ell_{p+1}b
+  \leq
+  \sqrt2-a-b.
+\]
+The vertical identity gives
+\[
+  \tau_{p-1}a+\tau_{p+1}b
+  \geq
+  \sum_q\ell_qY_q
+  \geq
+  Y_{p-1}+Y_{p+1}.
+\]
+Combining these estimates,
+\[
+  Y_{p-1}+Y_{p+1}
+  \leq
+  \tau_{p-1}a+\tau_{p+1}b
+  \leq
+  \frac{A}{\sqrt{1-A^2}}
+  \bigl(\tau_{p-1}Y_{p-1}+\tau_{p+1}Y_{p+1}\bigr)
+\]
+\[
+  \leq
+  \frac{A}{\sqrt{1-A^2}}(\sqrt2-a-b)
+  \leq
+  \frac{A(\sqrt2-1)}{\sqrt{1-A^2}}
+  <1,
+\]
+contradicting \(Y_{p-1}+Y_{p+1}>1\).
+\end{proof}
+
 \begin{corollary}[One-edge excursions are isolated side runs]
 \label{cor:one-edge-excursions-isolated-side-runs}
 In the third alternative of
@@ -588,27 +677,8 @@ The complete set of side-transition indices is \(\{p,p+1\}\), the edge
 \(p\) is an isolated one-edge excursion into the opposite horizontal side
 class, and some complementary edge \(q\ne p\) has
 \[
-  |(m_q)_x|<\frac1{\sqrt2}.
-\]
-Moreover, if the cycle length is at least \(4\), or if \(p\) lies on the
-\(|t|\)-winning side \(I_-\) from
-Corollary~\ref{cor:singleton-small-branch-pins-ratio-inversion}, then \(q\)
-may be chosen so that
-\[
   |(m_q)_x|<\frac12 .
 \]
-If no complementary edge satisfies this stronger bound, then the singleton
-case is the triangular residual of
-Corollary~\ref{cor:singleton-small-no-near-vertical-triangular-residual};
-in that residual, the singleton axis satisfies
-\[
-  |(m_p)_x|>\frac1{\sqrt2}.
-\]
-It also has \(\ell_p>1\) and
-\[
-  \frac{|t_p|}{\ell_p}<\frac1{\sqrt2},
-\]
-while one complementary edge has larger tangential ratio.
 \end{enumerate}
 \end{corollary}
 
@@ -634,8 +704,6 @@ stronger choice \(|(m_q)_x|<1/2\).
 If no complementary edge satisfies \(|(m_q)_x|<1/2\), then
 Corollary~\ref{cor:singleton-small-no-near-vertical-triangular-residual}
 identifies the remaining singleton case as the triangular residual.
-Corollary~\ref{cor:triangular-singleton-residual-superdiagonal-axis} gives
-the displayed superdiagonal bound on \(m_p\) in that residual.
-Corollary~\ref{cor:triangular-singleton-residual-long-low-ratio-edge} gives
-the projected-length and tangential-ratio conclusions.
+This is impossible by
+Corollary~\ref{cor:triangular-singleton-residual-impossible}.
 \end{proof}

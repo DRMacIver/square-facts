@@ -167,6 +167,9 @@ Tilted-cycle branch:
 - `cor:triangular-singleton-residual-long-low-ratio-edge` adds that the
   singleton edge is long, has strict tangential ratio below \(1/\sqrt2\), and
   is beaten in ratio by one complementary edge;
+- `cor:triangular-singleton-residual-impossible` uses the two scalar closure
+  identities to rule out that residual, so the singleton-small branch always
+  has a complementary selected axis with horizontal component below \(1/2\);
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
@@ -288,13 +291,12 @@ Horizontal-span branch:
    a shallow complementary side run in horizontal-lean terms.  In cycles of
    length at least three this produces a complementary subdiagonal axis.  The
    endpoint is now sharpened by
-   `cor:singleton-small-branch-near-vertical-axis`, which usually improves the
-   subdiagonal conclusion to a horizontal component below \(1/2\), and is
+   `cor:triangular-singleton-residual-impossible`, which removes the only
+   apparent exception to the \(<1/2\) near-vertical conclusion, and is
    packaged by `cor:clean-tilted-cycles-three-gate-branches`:
    a clean tilted cycle has a support-constrained large gate, two distinct
    small side-transition-adjacent tangency edges, or a singleton-small
-   excursion with such a subdiagonal, usually near-vertical, complementary
-   axis.
+   excursion with such a near-vertical complementary axis.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

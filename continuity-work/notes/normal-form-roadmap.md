@@ -378,12 +378,15 @@ What is known:
   singleton edge has projected length \(\ell_p>1\), strict tangential ratio
   \( |t_p|/\ell_p<1/\sqrt2\), and is beaten in ratio by one complementary
   edge;
+- `cor:triangular-singleton-residual-impossible` eliminates the named
+  triangular residual by comparing the horizontal closure's upper bound on
+  complementary tangential work with the vertical closure's lower demand;
 - `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
   cycle-level split: every clean tilted cycle of length at least three has
   either a support-constrained large side gate, two distinct small
   side-transition-adjacent tangency edges, or a singleton-small side
-  excursion whose complementary run contains a subdiagonal axis, usually with
-  the stronger \(<1/2\) near-vertical bound;
+  excursion whose complementary run contains a selected axis with horizontal
+  component \(<1/2\);
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -452,6 +455,7 @@ Primary labels:
 - `cor:singleton-small-no-near-vertical-triangular-residual`
 - `cor:triangular-singleton-residual-superdiagonal-axis`
 - `cor:triangular-singleton-residual-long-low-ratio-edge`
+- `cor:triangular-singleton-residual-impossible`
 - `cor:clean-tilted-cycles-three-gate-branches`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
@@ -588,20 +592,18 @@ than a diagonal side axis.  The sharpened consequence
 `cor:singleton-small-branch-near-vertical-axis` says that, except for the
 triangular case where the singleton lies on the \(\ell\)-winning side, the
 axis can be chosen with horizontal component \(<1/2\).  The named residual
-`cor:singleton-small-no-near-vertical-triangular-residual` says that failure
-of this stronger near-vertical conclusion is only a triangular
-\(\ell\)-winner case with two complementary edges and total complementary
-lean \(<\sqrt2\).  The sharpened residual
-`cor:triangular-singleton-residual-superdiagonal-axis` adds that the singleton
-axis is superdiagonal, \(X_p>1/\sqrt2\).  The further sharpening
-`cor:triangular-singleton-residual-long-low-ratio-edge` says this singleton
-edge is long, \(\ell_p>1\), has strict low ratio
-\(|t_p|/\ell_p<1/\sqrt2\), and is beaten in ratio by one complementary edge.
-The next geometric question is whether a singleton side excursion can pass
-through two torque-gated side transitions while the complementary run contains
-such a near-vertical axis, or while it is this triangular residual with one
-long, strongly horizontal, low-ratio singleton axis and two moderate
-complementary axes.
+`cor:singleton-small-no-near-vertical-triangular-residual` identifies the only
+way this could fail; the two sharpenings
+`cor:triangular-singleton-residual-superdiagonal-axis` and
+`cor:triangular-singleton-residual-long-low-ratio-edge` make that residual
+very rigid.  The closure comparison in
+`cor:triangular-singleton-residual-impossible` then rules it out: the
+horizontal closure leaves less than one unit of complementary tangential work,
+while vertical closure demands more than one.  Thus the singleton-small branch
+now always contains a complementary selected axis with horizontal component
+\(<1/2\).  The next geometric question is whether such a near-vertical
+complementary axis can pass through the two torque-gated side transitions of a
+singleton side excursion.
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely
