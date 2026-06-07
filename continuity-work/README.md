@@ -13,7 +13,9 @@ and annotated without making the main book chapter larger.
 - `tex/`: LaTeX modules split from the former giant book chapter.  These files
   are now the active LaTeX source for the continuity chapter.
 - `notes/`: Markdown working notes, roadmaps, and open questions.
-- `scripts/`: read-only exploratory scripts for the continuity project.
+- `scripts/`: exploratory scripts for the continuity project.  Most are
+  read-only diagnostics; atlas-updating scripts in this directory are opt-in
+  tools and must not be wired into routine atlas closure.
 
 ## LaTeX Modules
 
@@ -136,6 +138,11 @@ chapter.
   current plausible jump candidates and runs the width tightener against them.
 - `scripts/construct_boundary_stack_squeezes.py`: constructs the tilted
   boundary-stack squeezes resolving the six integer-width jump candidates.
+- `scripts/squeeze_atlas_lowers.py`: opt-in updater that reconstructs current
+  atlas lower-bound placements, optionally runs the width tightener on them,
+  and proposes smaller-grid lower rows with dirty-cell fixed-point tracking.
+  It writes to `build/continuity-work/squeezed-bounds.csv` by default; use
+  `--in-place` deliberately, then run `make atlas` for ordinary closure.
 - `scripts/cell_squeeze_common.py` and `scripts/cell_squeeze_formulas.py`:
   helper modules for the cell-squeeze checker.
 - `notes/literature-leads.md`: targeted literature pass and citation leads.

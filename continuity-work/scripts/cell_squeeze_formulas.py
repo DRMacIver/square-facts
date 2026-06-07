@@ -354,6 +354,7 @@ def subadditive_lower_record(
     split: int,
     atlas: AtlasData,
     seen: set[tuple[int, int]],
+    extra_records: dict[tuple[int, int], WitnessRecord] | None = None,
 ) -> WitnessRecord | None:
     if axis == "x":
         extended_index = (cell.a_index + split, cell.b_index)
@@ -362,7 +363,7 @@ def subadditive_lower_record(
     if extended_index not in atlas.cells:
         return None
     extended = atlas.cell(*extended_index)
-    witness = formula_record_for_cell(extended, atlas, seen)
+    witness = formula_record_for_cell(extended, atlas, seen, extra_records)
     if witness is None or not witness.lp_supported or witness.n < cell.lower:
         return None
 
@@ -413,6 +414,7 @@ def boundary_stack_record(
     clearance: int,
     atlas: AtlasData,
     seen: set[tuple[int, int]],
+    extra_records: dict[tuple[int, int], WitnessRecord] | None = None,
 ) -> WitnessRecord | None:
     if axis == "y":
         horizontal_count = cell.a_index // atlas.scale + 1
@@ -421,7 +423,7 @@ def boundary_stack_record(
         if residual_index[1] < 0:
             return None
         residual_cell = atlas.cell(*residual_index)
-        residual = formula_record_for_cell(residual_cell, atlas, seen)
+        residual = formula_record_for_cell(residual_cell, atlas, seen, extra_records)
         residual_oriented = (
             None if residual is None else oriented_centers_for_cell(residual, residual_cell)
         )
@@ -477,7 +479,7 @@ def boundary_stack_record(
         if residual_index[0] < 0:
             return None
         residual_cell = atlas.cell(*residual_index)
-        residual = formula_record_for_cell(residual_cell, atlas, seen)
+        residual = formula_record_for_cell(residual_cell, atlas, seen, extra_records)
         residual_oriented = (
             None if residual is None else oriented_centers_for_cell(residual, residual_cell)
         )
@@ -547,11 +549,23 @@ def boundary_stack_record(
 
 
 def formula_record_for_cell(
-    cell: AtlasCell, atlas: AtlasData, seen: set[tuple[int, int]] | None = None
+    cell: AtlasCell,
+    atlas: AtlasData,
+    seen: set[tuple[int, int]] | None = None,
+    extra_records: dict[tuple[int, int], WitnessRecord] | None = None,
 ) -> WitnessRecord | None:
     if seen is None:
         seen = set()
     key = (cell.a_index, cell.b_index)
+    if extra_records is not None:
+        record = extra_records.get(key)
+        if (
+            record is not None
+            and record.valid
+            and record.n >= cell.lower
+            and record.fits_either(cell.a_index, cell.b_index)
+        ):
+            return record
     if key in seen:
         return None
     seen = set(seen)
@@ -621,18 +635,20 @@ def formula_record_for_cell(
         axis = match.group(1)
         rows = int(match.group(2))
         clearance = int(match.group(3))
-        return boundary_stack_record(cell, axis, rows, clearance, atlas, seen)
+        return boundary_stack_record(
+            cell, axis, rows, clearance, atlas, seen, extra_records
+        )
 
     match = re.fullmatch(r"subadditive_([xy])_lower:\*-(\d+)", source)
     if match is not None:
         return subadditive_lower_record(
-            cell, match.group(1), int(match.group(2)), atlas, seen
+            cell, match.group(1), int(match.group(2)), atlas, seen, extra_records
         )
 
     match = re.fullmatch(r"symmetry:(\d+),(\d+)", source)
     if match is not None:
         swapped_cell = atlas.cell(int(match.group(1)), int(match.group(2)))
-        record = formula_record_for_cell(swapped_cell, atlas, seen)
+        record = formula_record_for_cell(swapped_cell, atlas, seen, extra_records)
         if record is None:
             return None
         centers = [
