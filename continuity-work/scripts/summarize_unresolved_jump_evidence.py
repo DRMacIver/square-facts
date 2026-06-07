@@ -183,6 +183,7 @@ def rank19_evidence(
     row_angle: dict[int, dict[str, str]],
     contact: list[dict[str, str]],
     slack: list[dict[str, str]],
+    refined_slack: list[dict[str, str]],
 ) -> tuple[str, str, str]:
     positive = row["note"]
     failures: list[str] = []
@@ -211,6 +212,17 @@ def rank19_evidence(
         )
         failures.append(
             f"fixed chart needs height slack {height or 'none'} or equal slack {equal or 'none'}"
+        )
+    if refined_slack:
+        by_mode = {row["mode"]: row for row in refined_slack}
+        height = by_mode.get("height-only", {})
+        equal = by_mode.get("equal", {})
+        width = by_mode.get("width-only", {})
+        failures.append(
+            "refined fixed-chart slack thresholds "
+            f"height-only={height.get('threshold') or height.get('status', 'n/a')}, "
+            f"equal={equal.get('threshold') or equal.get('status', 'n/a')}, "
+            f"width-only={width.get('threshold') or width.get('status', 'n/a')}"
         )
     next_step = (
         "try genuine residual-block deformation or different residual motif; "
@@ -382,6 +394,7 @@ def main() -> None:
     row_angle = single_row_as_rank(root / "boundary-stack-rank19-row-angle.csv", 19)
     contact = read_rows(root / "boundary-stack-rank19-contact-audit.csv")
     slack = read_rows(root / "boundary-stack-rank19-slack-sensitivity-local.csv")
+    refined_slack = read_rows(root / "boundary-stack-rank19-refined-slack-threshold.csv")
 
     output_rows: list[dict[str, str]] = []
     for row in resolution_rows:
@@ -416,7 +429,7 @@ def main() -> None:
             )
         elif rank == 19:
             positive, failures, next_step = rank19_evidence(
-                row, row_angle, contact, slack
+                row, row_angle, contact, slack, refined_slack
             )
         else:
             positive = row["note"]

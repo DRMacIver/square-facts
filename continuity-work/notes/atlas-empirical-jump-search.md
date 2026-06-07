@@ -856,6 +856,28 @@ off one contact.  Thus the current rank 19 chart is not just a barely too-small
 endpoint box; it remains a residual-crowding problem even after moderate box
 slack.
 
+Refining the same fixed-chart slack thresholds by bisection gives:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_rank19_refined_slack_threshold.py \
+  --high 0.08 --iterations 32 \
+  --summary-csv build/continuity-work/boundary-stack-rank19-refined-slack-threshold.csv
+```
+
+The refined thresholds are:
+
+```text
+mode         threshold
+height only  0.0467272212729
+equal        0.0312683082558
+width only   no fit up to 0.08
+```
+
+The local tradeoff curve is also broad: even after adding `0.05` width slack,
+the same chart still needs about `0.023539416939` height slack.  This sharpens
+the earlier conclusion that the rank 19 obstruction in the current chart is
+not a tiny endpoint-box miss.
+
 A residual-angle waypoint refinement tests this analogy for ranks 4, 5, and
 16:
 
