@@ -371,9 +371,13 @@ def main() -> None:
         "endpoint_width",
         "endpoint_height",
         "endpoint_margin",
+        "scaled_overlap_n2",
+        "previous_slope",
         "out_dir",
     ]
     rows: list[dict[str, object]] = []
+    previous_segment_count: int | None = None
+    previous_overlap: float | None = None
     for segment_count in parse_segments(args.segments):
         packings = [model.right_squares]
         previous = model.right_squares
@@ -389,6 +393,16 @@ def main() -> None:
         )
         endpoint_width, endpoint_height = span(endpoint)
         endpoint_margin, _ = min_pair_margin(endpoint)
+        overlap = max(0.0, -worst_margin)
+        scaled_overlap = overlap * segment_count * segment_count
+        previous_slope = ""
+        if (
+            previous_segment_count is not None
+            and previous_overlap is not None
+            and previous_overlap > 0.0
+            and overlap > 0.0
+        ):
+            previous_slope = f"{math.log(overlap / previous_overlap) / math.log(segment_count / previous_segment_count):.12g}"
         output_dir = ""
         if args.write_waypoints:
             output_path = args.out_dir / f"segments{segment_count:03d}"
@@ -431,15 +445,21 @@ def main() -> None:
                 "endpoint_width": f"{endpoint_width:.12g}",
                 "endpoint_height": f"{endpoint_height:.12g}",
                 "endpoint_margin": f"{endpoint_margin:.12g}",
+                "scaled_overlap_n2": f"{scaled_overlap:.12g}",
+                "previous_slope": previous_slope,
                 "out_dir": output_dir,
             }
         )
+        previous_segment_count = segment_count
+        previous_overlap = overlap
         print(
             " ".join(
                 [
                     f"segments={segment_count}",
                     f"status={rows[-1]['status']}",
                     f"worst_margin={worst_margin:.12g}",
+                    f"scaled_n2={scaled_overlap:.12g}",
+                    f"slope={previous_slope or '-'}",
                     f"worst_pair={worst_pair[0]}-{worst_pair[1]}",
                     f"max_span={max_width:.12g}x{max_height:.12g}",
                 ]

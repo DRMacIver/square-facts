@@ -495,17 +495,18 @@ from the previous waypoint:
 
 ```sh
 python3 continuity-work/scripts/boundary_stack_rank6_waypoint_path_probe.py \
-  --segments 8,16,32,64 --samples 51 --write-waypoints
+  --segments 8,16,32,64,128 --samples 51 --write-waypoints
 ```
 
 The sampled straight-line segment audit is:
 
 ```text
-segments  worst margin       worst pair  max span
-8         -1.98641138895e-4  20-26       5 x 4.95
-16        -5.32076197066e-5  20-26       5 x 4.95
-32        -1.51865151126e-5  20-26       5 x 4.95
-64        -4.75264108557e-6  20-26       5 x 4.95
+segments  worst margin       n^2 overlap       log-log slope  worst pair  max span
+8         -1.98641138895e-4  0.0127130328893   --             20-26       5 x 4.95
+16        -5.32076197066e-5  0.0136211506449   -1.9004596685  20-26       5 x 4.95
+32        -1.51865151126e-5  0.0155509914753   -1.8088420156  20-26       5 x 4.95
+64        -4.75264108557e-6  0.0194668178865   -1.6759894889  20-26       5 x 4.95
+128       -1.66786990019e-6  0.0273263804447   -1.5107226971  20-26       5 x 4.95
 ```
 
 The endpoint in this sequential branch reaches `4.99 x 4.95` with only
@@ -514,6 +515,13 @@ invalid, but the overlap shrinks quickly under refinement and is always the
 same boundary/residual contact.  This is useful evidence for a continuous
 nonlinear branch through the rank 6 endpoint, but it is not yet a sampled
 collision-free path or a proof.
+
+A direct midpoint-bump correction along the offending boundary normal was also
+tested informally.  It fixes the selected boundary/residual contact but
+immediately exposes neighboring residual contacts of comparable size, so the
+right next step is not a one-pair local patch; it is either a contact-following
+parametrization of the whole active chain or a stronger LP/chart continuity
+argument.
 
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening gives sampled path bridges.  These are
