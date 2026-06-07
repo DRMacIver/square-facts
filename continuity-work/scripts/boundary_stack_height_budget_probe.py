@@ -159,8 +159,16 @@ def parser() -> argparse.Namespace:
         type=Path,
         default=Path("build/continuity-work/boundary-stack-height-budget.csv"),
     )
+    argument_parser.add_argument(
+        "--curve-output",
+        type=Path,
+        default=Path("build/continuity-work/boundary-stack-height-budget-curve.csv"),
+    )
+    argument_parser.add_argument("--height-samples", type=int, default=9)
     argument_parser.add_argument("--iterations", type=int, default=80)
     args = argument_parser.parse_args()
+    if args.height_samples < 2:
+        argument_parser.error("--height-samples must be at least 2")
     if args.iterations < 1:
         argument_parser.error("--iterations must be positive")
     return args
@@ -170,6 +178,7 @@ def main() -> None:
     args = parser()
     atlas = read_atlas(args.atlas_path)
     rows: list[dict[str, object]] = []
+    curve_rows: list[dict[str, object]] = []
     for candidate in read_candidates(args.classification_csv):
         cell = atlas.cell(
             int(round(candidate.a_right * atlas.scale)),
@@ -179,6 +188,38 @@ def main() -> None:
         if record is None:
             continue
         required_theta = math.acos(candidate.a_left / candidate.a_right)
+        for sample in range(args.height_samples):
+            fraction = sample / (args.height_samples - 1)
+            height_cap = candidate.t_right + fraction * (
+                candidate.t_left - candidate.t_right
+            )
+            sample_theta = max_feasible_theta(
+                cell,
+                record,
+                candidate,
+                height_cap,
+                args.iterations,
+            )
+            sample_squares = tilted_with_height_cap(
+                cell, record, candidate, sample_theta, height_cap
+            )
+            sample_width, sample_height = span(sample_squares)
+            sample_margin, sample_pair = minimum_margin(sample_squares)
+            curve_rows.append(
+                {
+                    "rank": candidate.rank,
+                    "k": candidate.k,
+                    "height_cap": f"{height_cap:.12g}",
+                    "height_fraction": f"{fraction:.12g}",
+                    "max_theta": f"{sample_theta:.12g}",
+                    "theta_fraction": f"{sample_theta / required_theta:.12g}",
+                    "width": f"{sample_width:.12g}",
+                    "height": f"{sample_height:.12g}",
+                    "width_delta": f"{candidate.a_right - sample_width:.12g}",
+                    "min_margin": f"{sample_margin:.12g}",
+                    "margin_pair": f"{sample_pair[0]}-{sample_pair[1]}",
+                }
+            )
         theta = max_feasible_theta(
             cell,
             record,
@@ -233,7 +274,28 @@ def main() -> None:
         writer = csv.DictWriter(stream, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    print(f"rows={len(rows)} output={args.output}")
+    args.curve_output.parent.mkdir(parents=True, exist_ok=True)
+    with args.curve_output.open("w", newline="") as stream:
+        fieldnames = [
+            "rank",
+            "k",
+            "height_cap",
+            "height_fraction",
+            "max_theta",
+            "theta_fraction",
+            "width",
+            "height",
+            "width_delta",
+            "min_margin",
+            "margin_pair",
+        ]
+        writer = csv.DictWriter(stream, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(curve_rows)
+    print(
+        f"rows={len(rows)} output={args.output} "
+        f"curve_rows={len(curve_rows)} curve_output={args.curve_output}"
+    )
 
 
 if __name__ == "__main__":

@@ -396,8 +396,11 @@ python3 continuity-work/scripts/boundary_stack_height_budget_probe.py \
   --output build/continuity-work/boundary-stack-height-budget.csv
 ```
 
-Even with the extra left-side height, this fixed-residual tilted family does
-not approach a full grid crossing:
+The script also writes
+`build/continuity-work/boundary-stack-height-budget-curve.csv`, sampling the
+available height interval from the right height to the left height.  Even with
+the extra left-side height, this fixed-residual tilted family does not approach
+a full grid crossing:
 
 ```text
 rank  width decrease  needed decrease  max theta / required theta  limiting pair
@@ -415,6 +418,11 @@ cannot fit in width `3.99`.  For the other ranks, a boundary/residual contact
 blocks the tilt much earlier.  This still leaves open a more coupled
 deformation that simultaneously changes the residual packing; it rules out
 only this fixed-residual tilted-boundary family as a full-step bridge.
+
+The sampled curve shows the same plateau.  At the right height the width
+decrease is between \(8.6\cdot 10^{-7}\) and \(4.0\cdot 10^{-5}\).  By halfway
+through the available height budget it has grown, but remains far short of
+`0.01`; at the left height the decreases are exactly those in the table above.
 
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening gives sampled path bridges.  These are
