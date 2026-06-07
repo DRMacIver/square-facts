@@ -7,6 +7,12 @@ goal is not a general bibliography.  The useful question is whether outside
 work supplies language, theorems, or algorithms that can replace contact-graph
 case analysis with stress or rigidity structure.
 
+For the focused follow-up search on 2026-06-07, see
+`web-search-2026-06-07.md`.  Its main conclusion is that no direct continuity
+theorem turned up; the useful citations instead support the existing split
+between semialgebraic branch control and stress/jamming-style local
+obstruction.
+
 ## Summary
 
 No direct result on continuity of the center-rectangle thresholds was found.

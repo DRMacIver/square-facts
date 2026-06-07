@@ -114,3 +114,6 @@ chapter.
 - `notes/open-questions.md`: local open questions and abandoned leads.
 - `notes/splitting-plan.md`: next TeX module split.
 - `notes/literature-leads.md`: targeted literature pass and citation leads.
+- `notes/web-search-2026-06-07.md`: focused follow-up literature search on
+  algebraic branch control, semialgebraic optimization, and hard-particle
+  topology.
