@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+"""Summarize evidence for unresolved empirical jump cases.
+
+``jump-resolution-status.csv`` records the broad resolution bucket for every
+empirical lower-bound jump.  This script narrows the remaining worklist by
+joining in the later diagnostic CSVs: partial-open projection attempts,
+boundary-stack waypoint/detour probes, and rank 19 endpoint obstruction
+audits.
+
+It is a read-only report generator.  It writes under ``build/`` and does not
+update atlas data.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+from pathlib import Path
+
+
+def read_rows(path: Path) -> list[dict[str, str]]:
+    if not path.exists():
+        return []
+    with path.open(newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def by_rank(path: Path) -> dict[int, dict[str, str]]:
+    return {int(row["rank"]): row for row in read_rows(path) if row.get("rank")}
+
+
+def best_by_rank(
+    path: Path, key: str, *, maximize: bool = True
+) -> dict[int, dict[str, str]]:
+    result: dict[int, dict[str, str]] = {}
+    for row in read_rows(path):
+        if not row.get("rank") or row.get(key, "") == "":
+            continue
+        rank = int(row["rank"])
+        current = result.get(rank)
+        if current is None:
+            result[rank] = row
+            continue
+        value = float(row[key])
+        current_value = float(current[key])
+        if (maximize and value > current_value) or (
+            not maximize and value < current_value
+        ):
+            result[rank] = row
+    return result
+
+
+def partial_open_evidence(
+    rank: int,
+    envelopes: dict[int, dict[str, str]],
+    relabelled: dict[int, dict[str, str]],
+    slsqp: dict[int, dict[str, str]],
+) -> tuple[str, str, str]:
+    envelope = envelopes.get(rank, {})
+    relabel = relabelled.get(rank, {})
+    projection = slsqp.get(rank)
+    positive = (
+        "continuous threshold envelope: left construction held until "
+        f"crossing offset {envelope.get('crossing_offset', '?')}, then right branch"
+    )
+    failures = []
+    if relabel:
+        failures.append(
+            "direct relabelled chord overlap "
+            f"{relabel.get('min_margin')} at pair {relabel.get('worst_pair')}"
+        )
+    if projection is not None:
+        failures.append(
+            "SLSQP projection "
+            f"{projection.get('status')} after {projection.get('steps_completed')}/20 steps; "
+            f"path margin {projection.get('path_margin') or 'not available'}"
+        )
+    elif rank == 42:
+        failures.append("SLSQP projection not run: 23-square case too slow")
+    next_step = (
+        "find nonlinear path between left construction and right branch, or "
+        "prove selected witnesses are disconnected inside crossing rectangle"
+    )
+    return positive, "; ".join(failures), next_step
+
+
+def endpoint_evidence(
+    rank: int,
+    resolution: dict[str, str],
+    reachability: dict[int, dict[str, str]],
+    detour: dict[int, dict[str, str]],
+    edge_path: dict[int, dict[str, str]],
+    rank6_best: dict[int, dict[str, str]],
+    rank16_best: dict[int, dict[str, str]],
+    final_repair: dict[int, dict[str, str]],
+) -> tuple[str, str, str]:
+    positive = resolution["note"]
+    failures: list[str] = []
+    next_step = resolution["next_step"]
+
+    if rank in reachability:
+        row = reachability[rank]
+        failures.append(
+            f"residual-angle reachability: direct ranges {row['direct_feasible_ranges']}, "
+            f"greedy reaches {row['greedy_fraction']}"
+        )
+    if rank in detour:
+        row = detour[rank]
+        failures.append(
+            f"two-parameter detour components {row['components']}, "
+            f"same_component={row['same_component']}, "
+            f"direct path margin {row.get('direct_path_margin', '') or 'n/a'}"
+        )
+    if rank in edge_path:
+        row = edge_path[rank]
+        failures.append(
+            f"best detour edge path found={row['path_found']}, "
+            f"bottleneck {row.get('bottleneck_margin', '') or 'n/a'}"
+        )
+    if rank == 6 and rank in rank6_best:
+        row = rank6_best[rank]
+        failures.append(
+            f"waypoint overlap shrinks to {row['worst_margin']} at "
+            f"{row['segments']} segments; endpoint margin {row['endpoint_margin']}"
+        )
+    if rank == 16 and rank in rank16_best:
+        row = rank16_best[rank]
+        failures.append(
+            f"waypoint overlap shrinks to {row['worst_margin']} at "
+            f"{row['segments']} segments; endpoint margin {row['endpoint_margin']}"
+        )
+    if rank in final_repair:
+        row = final_repair[rank]
+        failures.append(
+            f"final-segment repair {row['status']}; full path margin {row['full_min_margin']}"
+        )
+    return positive, "; ".join(failures), next_step
+
+
+def rank19_evidence(
+    row: dict[str, str],
+    row_angle: dict[int, dict[str, str]],
+    contact: list[dict[str, str]],
+    slack: list[dict[str, str]],
+) -> tuple[str, str, str]:
+    positive = row["note"]
+    failures: list[str] = []
+    angle = row_angle.get(19)
+    if angle:
+        failures.append(
+            f"best angle-split relaxed overlap {angle['best_relaxed_overlap']} "
+            f"at pair {angle['pair']}"
+        )
+    if contact:
+        counts: dict[str, int] = {}
+        for contact_row in contact:
+            counts[contact_row["category"]] = counts.get(contact_row["category"], 0) + 1
+        worst = contact[0]
+        failures.append(
+            "contact audit worst "
+            f"{worst['pair']} ({worst['category']}); top counts "
+            + ",".join(f"{key}:{counts[key]}" for key in sorted(counts))
+        )
+    if slack:
+        height = first_fit(slack, lambda r: float(r["width_slack"]) == 0.0, "height_slack")
+        equal = first_fit(
+            slack,
+            lambda r: abs(float(r["width_slack"]) - float(r["height_slack"])) < 1.0e-12,
+            "height_slack",
+        )
+        failures.append(
+            f"fixed chart needs height slack {height or 'none'} or equal slack {equal or 'none'}"
+        )
+    next_step = (
+        "try genuine residual-block deformation or different residual motif; "
+        "current boundary/residual LP charts miss broadly"
+    )
+    return positive, "; ".join(failures), next_step
+
+
+def first_fit(
+    rows: list[dict[str, str]],
+    predicate,
+    order_key: str,
+) -> str:
+    fits = [
+        row
+        for row in rows
+        if row.get("status") == "endpoint-fit" and predicate(row)
+    ]
+    fits.sort(key=lambda row: float(row[order_key]))
+    if not fits:
+        return ""
+    row = fits[0]
+    return f"({row['width_slack']},{row['height_slack']})"
+
+
+def single_row_as_rank(path: Path, rank: int) -> dict[int, dict[str, str]]:
+    rows = read_rows(path)
+    return {rank: rows[0]} if rows else {}
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--resolution-csv",
+        type=Path,
+        default=Path("build/continuity-work/jump-resolution-status.csv"),
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("build/continuity-work/unresolved-jump-evidence.csv"),
+    )
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    root = args.resolution_csv.parent
+    resolution_rows = read_rows(args.resolution_csv)
+    envelopes = by_rank(root / "partial-open-bridge-envelopes.csv")
+    relabelled = by_rank(root / "partial-open-relabelled-paths.csv")
+    slsqp = by_rank(root / "partial-open-slsqp-projection-small-loose.csv")
+    reachability = by_rank(root / "boundary-stack-residual-angle-reachability.csv")
+    detour = by_rank(root / "boundary-stack-residual-angle-detour.csv")
+    edge_path = by_rank(root / "boundary-stack-residual-angle-edge-path.csv")
+    rank6_best = {6: max(
+        read_rows(root / "boundary-stack-rank6-waypoint-path-extended.csv")
+        or read_rows(root / "boundary-stack-rank6-waypoint-path.csv"),
+        key=lambda row: int(row["segments"]),
+    )}
+    rank16_best = best_by_rank(
+        root / "boundary-stack-residual-angle-waypoint-path-rank16-extended.csv",
+        "segments",
+    )
+    final_repair = {
+        **by_rank(root / "boundary-stack-final-segment-repair-rank6-smoke.csv"),
+        **by_rank(root / "boundary-stack-final-segment-repair-rank16-smoke.csv"),
+    }
+    row_angle = single_row_as_rank(root / "boundary-stack-rank19-row-angle.csv", 19)
+    contact = read_rows(root / "boundary-stack-rank19-contact-audit.csv")
+    slack = read_rows(root / "boundary-stack-rank19-slack-sensitivity-local.csv")
+
+    output_rows: list[dict[str, str]] = []
+    for row in resolution_rows:
+        if (
+            row["threshold_status"] == "resolved-by-configuration-family"
+            and row["configuration_path_status"] == "sampled-configuration-path"
+        ):
+            continue
+        rank = int(row["rank"])
+        if row["audit_status"] == "partial-open-bridge":
+            positive, failures, next_step = partial_open_evidence(
+                rank, envelopes, relabelled, slsqp
+            )
+        elif row["threshold_status"] == "endpoint-fit-only":
+            positive, failures, next_step = endpoint_evidence(
+                rank,
+                row,
+                reachability,
+                detour,
+                edge_path,
+                rank6_best,
+                rank16_best,
+                final_repair,
+            )
+        elif rank == 19:
+            positive, failures, next_step = rank19_evidence(
+                row, row_angle, contact, slack
+            )
+        else:
+            positive = row["note"]
+            failures = ""
+            next_step = row["next_step"]
+        output_rows.append(
+            {
+                "rank": row["rank"],
+                "k": row["k"],
+                "source": row["source"],
+                "bucket": f"{row['threshold_status']}/{row['configuration_path_status']}",
+                "positive_evidence": positive,
+                "failed_or_negative_evidence": failures,
+                "next_step": next_step,
+            }
+        )
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    fieldnames = [
+        "rank",
+        "k",
+        "source",
+        "bucket",
+        "positive_evidence",
+        "failed_or_negative_evidence",
+        "next_step",
+    ]
+    with args.output.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(output_rows)
+    print(f"rows={len(output_rows)} output={args.output}")
+
+
+if __name__ == "__main__":
+    main()

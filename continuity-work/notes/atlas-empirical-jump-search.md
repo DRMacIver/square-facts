@@ -289,6 +289,28 @@ boundary-stack cases (`4,5,6,16`) have left endpoint fits but no sampled path
 from the right witness.  Rank 19 remains the only case with no left endpoint
 fit in the tested charts.
 
+The current diagnostic evidence for those 9 gaps is consolidated by:
+
+```sh
+python3 continuity-work/scripts/summarize_unresolved_jump_evidence.py
+```
+
+This writes `build/continuity-work/unresolved-jump-evidence.csv`.  The current
+compressed worklist is:
+
+```text
+rank  bucket                                      current obstruction summary
+4     endpoint fit, no path                       residual-angle chart has a parameter gap; two-parameter detour is connected but edge paths overlap
+5     endpoint fit, no path                       residual-angle and two-parameter charts split into disconnected sampled components
+6     endpoint fit, no path                       waypoint overlap shrinks to 3.1e-7 but final-segment repair failed
+16    endpoint fit, no path                       waypoint overlap shrinks to 5.4e-7 but final-segment repair failed
+19    no endpoint fit                             relaxed LP has broad boundary/residual and residual/internal active set
+29    continuous envelope, no configuration path  rank 29 SLSQP projection reaches only 4/20 chord steps
+30    continuous envelope, no configuration path  projection fails at first chord step
+36    continuous envelope, no configuration path  projection fails at first chord step
+42    continuous envelope, no configuration path  relabelled chord fails; SLSQP projection not run at this size
+```
+
 The 31 full continuous bridges are:
 
 ```text

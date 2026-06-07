@@ -193,6 +193,9 @@ chapter.
 - `scripts/summarize_jump_resolution_status.py`: derived worklist that
   separates continuous threshold envelopes, sampled configuration paths, and
   unresolved deformation/obstruction tasks.
+- `scripts/summarize_unresolved_jump_evidence.py`: joins the later diagnostic
+  CSVs into a compact nine-row evidence table for the remaining unresolved
+  empirical jumps.
 - `scripts/height_relaxed_bridge_probe.py`: runs the width tightener with
   height caps interpolating from the right empirical threshold up to the left
   empirical threshold, testing whether a selected packing crosses the left
