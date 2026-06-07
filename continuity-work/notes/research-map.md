@@ -317,7 +317,10 @@ vertical stretch; otherwise the fixed-orientation affine squeeze test would
 remove it.  The non-rising contact is horizontally substantial:
 `lem:non-rising-tight-contacts-horizontal-work` gives horizontal center
 separation at least `1`, so `cor:no-jumps-below-unit-width` rules out jumps
-with width below `1`.
+with width below `1`.  Thus `cor:thresholds-continuous-below-unit-width`
+proves all thresholds continuous on `[0,1)`, and
+`cor:inactive-minimizers-have-unit-width` says any inactive-minimizer witness
+must have positive span at least `1`.
 
 ## Anti-Direction
 
