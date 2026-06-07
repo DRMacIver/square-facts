@@ -615,6 +615,31 @@ rather than a failure to find feasible configurations.  A refinement attempt
 with extra fractions `0.76`, `0.77`, `0.78`, `0.79` found valid points through
 `0.77` before stalling at `0.78`.
 
+Two local midpoint repair probes were then tried on that saved segment.  First,
+a constrained projection of the worst sampled chord point found an almost
+feasible midpoint, but did not improve the half-chord path: with the strict
+tolerance the inserted point has margin `-0.00000412966389551`, and with a
+looser acceptance threshold repeated insertions leave the same `7,10` overlap
+at about `-0.0473`.  Second, a penalty repair that optimizes the inserted
+midpoint against both half-chords gives much stronger but still invalid
+near-misses:
+
+```sh
+python3 -u continuity-work/scripts/repair_saved_witness_chord_penalty.py \
+  --input-dir build/continuity-work/partial-open-bidirectional-continuation-rank36-forward-to-0p9-witnesses/rank36-forward \
+  --rank 36 --samples 41 --moving-mode all --displacement-weight 1e-6 \
+  --maxiter 3000 \
+  --summary-csv build/continuity-work/saved-witness-chord-penalty-repair-rank36-all-weight1e-6.csv
+```
+
+The best all-square midpoint penalty run improves the half-path margin from
+`-0.0473568964404` to `-0.000367005716881`, but the midpoint path reaches span
+`4.98339853317 x 1.42202530828`, outside the current `4.9826215586 x 1.42`
+rectangle.  Worst-pair-only repair barely helps (`-0.0460117815522`), and the
+contact-neighborhood repair reaches only `-0.00290735767478`.  So the current
+evidence is that the bad `0.75`--`0.80` chord is close to repairable, but not
+by a single inserted midpoint inside the same box.
+
 One possible weakness in the relabelled-chord diagnostics is that they use a
 single minimum-cost matching between the left construction and the reflected
 right endpoint.  The relabelling sensitivity probe varies the coordinate and

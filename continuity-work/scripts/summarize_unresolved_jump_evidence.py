@@ -60,6 +60,7 @@ def partial_open_evidence(
     projection_profile: dict[int, dict[str, str]],
     bidirectional_continuation: dict[int, dict[str, str]],
     bidirectional_path_audit: dict[int, dict[str, str]],
+    saved_chord_repair: dict[int, dict[str, str]],
 ) -> tuple[str, str, str]:
     envelope = envelopes.get(rank, {})
     relabel = relabelled.get(rank, {})
@@ -117,6 +118,14 @@ def partial_open_evidence(
             f"{path_audit['status']} with margin {path_audit['worst_margin']} "
             f"on segment {path_audit['worst_segment']} at fraction "
             f"{path_audit['worst_fraction']}"
+        )
+    repair = saved_chord_repair.get(rank)
+    if repair is not None:
+        failures.append(
+            "saved-chord midpoint repair "
+            f"{repair['status']} with {repair['moving_mode']}; "
+            f"best half-path margin {repair['half_path_margin']} "
+            f"and span {repair['max_width']}x{repair['max_height']}"
         )
     relabel = relabel_sensitivity.get(rank)
     if relabel is not None:
@@ -470,6 +479,23 @@ def best_bidirectional_path_audits(root: Path) -> dict[int, dict[str, str]]:
     return result
 
 
+def best_saved_chord_repairs(root: Path) -> dict[int, dict[str, str]]:
+    rows: list[dict[str, str]] = []
+    for path in root.glob("saved-witness-chord-penalty-repair-rank*.csv"):
+        rows.extend(read_rows(path))
+    result: dict[int, dict[str, str]] = {}
+    for row in rows:
+        if not row.get("rank") or not row.get("half_path_margin"):
+            continue
+        rank = int(row["rank"])
+        current = result.get(rank)
+        if current is None or float(row["half_path_margin"]) > float(
+            current["half_path_margin"]
+        ):
+            result[rank] = row
+    return result
+
+
 def best_relabel_sensitivity(root: Path) -> dict[int, dict[str, str]]:
     rows: list[dict[str, str]] = []
     for path in root.glob("partial-open-relabeling-sensitivity-rank*.csv"):
@@ -532,6 +558,7 @@ def main() -> None:
     projection_profile = best_projection_profiles(root)
     bidirectional_continuation = best_bidirectional_continuations(root)
     bidirectional_path_audit = best_bidirectional_path_audits(root)
+    saved_chord_repair = best_saved_chord_repairs(root)
     relabel_sensitivity = best_relabel_sensitivity(root)
     reachability = by_rank(root / "boundary-stack-residual-angle-reachability.csv")
     detour = by_rank(root / "boundary-stack-residual-angle-detour.csv")
@@ -579,6 +606,7 @@ def main() -> None:
                 projection_profile,
                 bidirectional_continuation,
                 bidirectional_path_audit,
+                saved_chord_repair,
             )
         elif row["threshold_status"] == "endpoint-fit-only":
             positive, failures, next_step = endpoint_evidence(
