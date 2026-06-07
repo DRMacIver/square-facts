@@ -141,6 +141,8 @@ chapter.
 - `scripts/chain_squeeze_jump_candidates.py`: repeatedly runs the local width
   tightener on formula-backed jump candidates to test whether infinitesimal
   squeezes integrate across the neighbouring grid column.
+- `scripts/sheared_grid_family_samples.py`: samples the continuous swapped
+  sheared-grid family that bridges the rank 7 empirical threshold jump.
 - `scripts/squeeze_atlas_lowers.py`: opt-in updater that reconstructs current
   atlas lower-bound placements, optionally runs the width tightener on them,
   and proposes smaller-grid lower rows with dirty-cell fixed-point tracking.

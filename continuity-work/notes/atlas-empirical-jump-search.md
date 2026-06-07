@@ -142,6 +142,90 @@ the obvious contact graph.  The tilted-boundary construction below resolves
 them by changing the boundary rows, so the current scan has no remaining
 plausible discontinuity target.
 
+## Rank 7 Sheared-Grid Continuity Bridge
+
+The rank 7 candidate is the large non-axis jump
+
+```text
+k = 30,  a_left = 4.98,  a_right = 4.99,
+T_left = 4.47,  T_right = 4.33,
+source = sheared_grid:6x5.
+```
+
+This jump is not a new local wall.  It lies on a single continuous sheared-grid
+branch.  The relevant branch is the swapped `6x5` sheared grid: put
+`r = 5`, `c = 4`, and for `0 < a < r` set
+
+```text
+s = a / r,
+gamma = sqrt(1 - s^2),
+theta = asin(s),
+phi = pi/2 - theta.
+```
+
+Use common square angle `phi` and centers
+
+```text
+p_ij(a) = (i s, i gamma + j / s),
+0 <= i <= 5,  0 <= j <= 4.
+```
+
+The rectangle span is
+
+```text
+width(a)  = a,
+height(a) = sqrt(25 - a^2) + 20/a.
+```
+
+The non-overlap check is exact at the formula level.  In the square-coordinate
+frame with angle `phi`, moving from `(i,j)` to `(i+1,j)` changes one square
+coordinate by exactly `1`, while moving from `(i,j)` to `(i,j+1)` changes the
+other square coordinate by exactly `1`.  Integer combinations therefore have
+square-coordinate `L_infty` norm at least `1`, with equality only at intended
+contacts.
+
+Sampling this branch across the apparent atlas jump gives:
+
+```text
+a       height(a)       grid height
+4.980   4.46283041510   4.47
+4.981   4.45073358240   4.46
+4.982   4.43833408637   4.44
+4.983   4.42560634726   4.43
+4.984   4.41252096339   4.42
+4.985   4.39904386019   4.40
+4.986   4.38513517898   4.39
+4.987   4.37074780098   4.38
+4.988   4.35582534845   4.36
+4.989   4.34029941717   4.35
+4.990   4.32408564465   4.33
+```
+
+The companion reproduction command is:
+
+```sh
+python3 continuity-work/scripts/sheared_grid_family_samples.py \
+  --samples 11 \
+  --witness-dir build/continuity-work/rank7-sheared-grid-family-witnesses
+```
+
+This writes `build/continuity-work/rank7-sheared-grid-family.csv` and sampled
+witness JSON files.  The computed square-coordinate `L_infty` margins are zero
+up to floating-point roundoff, as expected for a touching grid.
+
+Conclusion: this candidate is explanation (3), a very sharp continuous
+transition.  The derivative
+
+```text
+height'(a) = -a / sqrt(25 - a^2) - 20/a^2
+```
+
+ranges from about `-11.95` at `a=4.98` to about `-16.59` at `a=4.99`, so a
+single `0.01` atlas step naturally produces an apparent vertical drop of about
+`0.14`.  The family does not improve the `0.01` atlas grid at the left endpoint
+because it already rounds to the known `4.47` threshold there, but it removes
+the discontinuity interpretation for the region between the two grid columns.
+
 ## Boundary-Stack Target Probe
 
 The first follow-up pass found and fixed a geometry issue in the virtual
