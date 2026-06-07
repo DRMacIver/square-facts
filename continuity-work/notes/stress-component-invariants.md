@@ -213,6 +213,9 @@ Tilted-cycle branch:
   at that gate, the exported high fixed support offset has nonpositive
   \(\varepsilon\)-sign, while double export gives zero or opposite fixed
   offsets;
+- `cor:exact-threshold-exported-high-gates-support-diagonal-tests` translates
+  the preceding sign constraints into chosen support-diagonal side tests at
+  the turning square;
 - `cor:exact-threshold-buried-singletons-export-patterns` packages the
   phantom-pruned exact-threshold buried branch: both high adjacent normals are
   exported, or the remaining gate-transported high normal forces singleton

@@ -275,7 +275,9 @@ threshold, the local endpoint is now packaged by
 normals are exported, or exactly one is exported and the singleton normal is
 exported with opposite fixed support sign at the other gate.  The exported
 high gate itself still carries the support-offset constraint of
-`cor:exact-threshold-exported-high-gates-support-constrained`.
+`cor:exact-threshold-exported-high-gates-support-constrained`, equivalently
+the support-diagonal side test of
+`cor:exact-threshold-exported-high-gates-support-diagonal-tests`.
 
 ### 5. Dual Height-Slack Certificate
 

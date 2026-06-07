@@ -696,6 +696,64 @@ Corollary~\ref{cor:isolated-normal-turning-torque-opposition} gives exactly
 the second alternative.
 \end{proof}
 
+\begin{corollary}[Exact-threshold exported high gates are support-diagonal tests]
+\label{cor:exact-threshold-exported-high-gates-support-diagonal-tests}
+In the situation of
+Corollary~\ref{cor:exact-threshold-exported-high-gates-support-constrained},
+keep the notation \(q,h,B_h\), and the common tangential sign
+\(\varepsilon\).
+\begin{enumerate}
+\item If the singleton normal \(m_p\) is transported with \(Q_{r_q}\), then
+the exported high normal lies on the nonpositive \(\varepsilon J\)-side of
+the chosen support diagonal of \(Q_{r_q}\):
+\[
+  \rho_{r_q}(m_h)\cdot(\varepsilon Jm_h)\leq0 .
+\]
+If the inequality is an equality, then \(m_h\) is parallel to the chosen
+support diagonal of \(Q_{r_q}\).  If the singleton support correction
+satisfies \(\varepsilon S_p<1/\sqrt2\), then the side test is strict:
+\[
+  \rho_{r_q}(m_h)\cdot(\varepsilon Jm_h)<0 .
+\]
+\item If the singleton normal \(m_p\) is not transported with \(Q_{r_q}\), then
+either both exported incident normals are support-diagonal directions of
+\(Q_{r_q}\) on their chosen support-sign branches, or their support-diagonal
+projections have opposite signs:
+\[
+  \bigl(\rho_{r_q}(m_h)\cdot Jm_h\bigr)
+  \bigl(\rho_{r_q}(m_p)\cdot Jm_p\bigr)<0 .
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The first assertion rewrites
+\[
+  \varepsilon B_h\leq0
+\]
+from
+Corollary~\ref{cor:exact-threshold-exported-high-gates-support-constrained}
+as
+\[
+  \rho_{r_q}(m_h)\cdot(\varepsilon Jm_h)\leq0.
+\]
+If equality holds, then \(B_h=0\), so
+Lemma~\ref{lem:support-offset-signs-diagonal-side-tests} says that \(m_h\) is
+parallel to the chosen support diagonal.  If \(\varepsilon S_p<1/\sqrt2\),
+the same corollary gives the strict sign \(\varepsilon B_h<0\), which is the
+displayed strict side test.
+
+In the second case, put
+\[
+  B_p=\rho_{r_q}(m_p)\cdot Jm_p .
+\]
+Corollary~\ref{cor:exact-threshold-exported-high-gates-support-constrained}
+gives either \(B_h=B_p=0\), or \(B_hB_p<0\).  In the zero case,
+Lemma~\ref{lem:support-offset-signs-diagonal-side-tests} says that both
+incident normals are support-diagonal directions.  In the opposite-sign case,
+the displayed product inequality is exactly \(B_hB_p<0\).
+\end{proof}
+
 \begin{corollary}[Exact-threshold buried singleton export patterns]
 \label{cor:exact-threshold-buried-singletons-export-patterns}
 In the situation of

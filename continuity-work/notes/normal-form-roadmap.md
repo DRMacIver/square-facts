@@ -437,6 +437,9 @@ What is known:
   then a transported singleton forces a nonpositive exported-high support
   sign, while a double-exported gate has zero or opposite fixed support
   offsets;
+- `cor:exact-threshold-exported-high-gates-support-diagonal-tests` rewrites
+  that rule as a support-diagonal side test at the turning square, parallel
+  to `cor:large-side-gates-support-diagonal-tests`;
 - `cor:exact-threshold-buried-singletons-export-patterns` packages the
   exact-threshold buried endpoint into three chart patterns: both high
   adjacent normals exported, left high exported with singleton export at the
@@ -731,6 +734,8 @@ The exported-high gate itself is not free: by
 `cor:exact-threshold-exported-high-gates-support-constrained`, it also carries
 either a weak opposite-sign support constraint on the high normal or a
 zero/opposition constraint between the two exported fixed support offsets.
+The support-diagonal translation is
+`cor:exact-threshold-exported-high-gates-support-diagonal-tests`.
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely

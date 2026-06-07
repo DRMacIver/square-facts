@@ -176,7 +176,13 @@ the side-transition vertices.
     either the transported singleton forces the exported high support offset
     to have nonpositive \(\varepsilon\)-sign, or both incident normals are
     exported and their fixed support offsets are zero or opposite.
-13. **Exact-threshold buried export patterns.**  The packaged split
+13. **Exact-threshold exported high support-diagonal test.**  The sign rule is
+    now translated by
+    `cor:exact-threshold-exported-high-gates-support-diagonal-tests`: the
+    exported high normal lies on the nonpositive \(\varepsilon J\)-side of
+    the turning square's chosen support diagonal, or in the double-export
+    case the two fixed-normal support projections are zero or opposite.
+14. **Exact-threshold buried export patterns.**  The packaged split
     `cor:exact-threshold-buried-singletons-export-patterns` says that the
     phantom-pruned exact-threshold buried case has two realized high adjacent
     edges and only three transport patterns: both highs exported, left high
@@ -226,3 +232,7 @@ At the gate where the high normal itself is exported,
 remaining local support-offset constraint: weak opposite sign if the
 singleton is transported there, or zero/opposition if both incident normals
 are exported there.
+The equivalent geometric form is
+`cor:exact-threshold-exported-high-gates-support-diagonal-tests`, which puts
+the exported high normal on a prescribed side of the turning square's support
+diagonal unless the support direction is exactly diagonal.
