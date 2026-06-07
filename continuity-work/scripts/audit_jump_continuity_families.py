@@ -9,6 +9,7 @@ small menu of conservative deformation tests:
 * source-specific analytic diagonal-chain branches;
 * rigid rotation of the selected formula witness;
 * already-known local tilted-boundary-stack squeezes;
+* height-relaxed width-tightener bridge probes;
 * chained-tightener evidence from ``chain_squeeze_jump_candidates.py``.
 
 The output is a status table.  It is intentionally an exploratory audit, not an
@@ -353,6 +354,28 @@ def load_chained_status(path: Path) -> dict[int, tuple[bool, float]]:
     return by_rank
 
 
+def load_height_relaxed_status(path: Path) -> dict[int, tuple[bool, float, float]]:
+    if not path.exists():
+        return {}
+    by_rank: dict[int, tuple[bool, float, float]] = {}
+    with path.open(newline="") as stream:
+        for raw in csv.DictReader(stream):
+            if raw["status"] != "tightened" or not raw["width"]:
+                continue
+            rank = int(raw["rank"])
+            crossed = raw["crossed_left_grid"] == "true"
+            width = float(raw["width"])
+            height = float(raw["height"])
+            previous = by_rank.get(rank)
+            if previous is None:
+                by_rank[rank] = (crossed, width, height)
+            elif crossed and (not previous[0] or width < previous[1]):
+                by_rank[rank] = (True, width, height)
+            elif not previous[0] and width < previous[1]:
+                by_rank[rank] = (False, width, height)
+    return by_rank
+
+
 def fallback_audit(jump: Jump, chained: dict[int, tuple[bool, float]]) -> Audit:
     if jump.classification == "squeezable-tilted-boundary":
         return Audit(
@@ -425,10 +448,33 @@ def with_chained_note(audit: Audit, chained: dict[int, tuple[bool, float]]) -> A
     )
 
 
+def height_relaxed_audit(
+    jump: Jump, height_relaxed: dict[int, tuple[bool, float, float]]
+) -> Audit | None:
+    status = height_relaxed.get(jump.rank)
+    if status is None:
+        return None
+    crossed, width, height = status
+    if not crossed:
+        return None
+    return Audit(
+        jump.rank,
+        jump.k,
+        jump.source,
+        "height-relaxed-numeric-bridge",
+        "height-relaxed-width-tightener",
+        None,
+        height,
+        None,
+        f"height-relaxed tightening crosses the left grid; best crossed width {width:.12g}, height {height:.12g}",
+    )
+
+
 def audit_jump(
     jump: Jump,
     atlas,
     chained: dict[int, tuple[bool, float]],
+    height_relaxed: dict[int, tuple[bool, float, float]],
     args: argparse.Namespace,
 ) -> Audit:
     for source_audit in (
@@ -475,6 +521,10 @@ def audit_jump(
         "partial-open-bridge",
     }:
         return subset_rotation
+
+    relaxed = height_relaxed_audit(jump, height_relaxed)
+    if relaxed is not None:
+        return relaxed
 
     analytic = sheared_grid_audit(jump, args.samples, args.endpoint_tolerance)
     if analytic is not None:
@@ -566,6 +616,11 @@ def parser() -> argparse.Namespace:
         default=Path("build/continuity-work/chained-jump-squeezes-top44.csv"),
     )
     argument_parser.add_argument(
+        "--height-relaxed-csv",
+        type=Path,
+        default=Path("build/continuity-work/height-relaxed-negative-cases.csv"),
+    )
+    argument_parser.add_argument(
         "--output",
         type=Path,
         default=Path("build/continuity-work/jump-continuity-audit.csv"),
@@ -585,8 +640,9 @@ def main() -> None:
     args = parser()
     atlas = read_atlas(args.atlas_path)
     chained = load_chained_status(args.chained_csv)
+    height_relaxed = load_height_relaxed_status(args.height_relaxed_csv)
     audits = [
-        audit_jump(jump, atlas, chained, args)
+        audit_jump(jump, atlas, chained, height_relaxed, args)
         for jump in read_jumps(args.classification_csv)
     ]
     write_audits(args.output, audits)

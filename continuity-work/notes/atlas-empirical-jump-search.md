@@ -242,6 +242,8 @@ The audit combines four kinds of evidence:
 - the analytic diagonal-chain branch;
 - numerical rigid-rotation minimization for selected formula witnesses and
   selected committed witness subsets;
+- height-relaxed width-tightener runs, where the height cap is interpolated
+  from the right empirical threshold up to the left empirical threshold;
 - the already-constructed tilted-boundary-stack local squeezes and chained
   width-tightener runs.
 
@@ -250,10 +252,11 @@ The current status over the 44 empirical lower-bound jumps is:
 ```text
 status                              count
 continuous-bridge                      20
+height-relaxed-numeric-bridge           9
 partial-open-bridge                     3
 local-left-family                       6
-no-bridge-in-rigid-rotation             7
-rigid-rotation-impossible               8
+no-bridge-in-rigid-rotation             5
+rigid-rotation-impossible               1
 ```
 
 The 20 full continuous bridges are:
@@ -316,47 +319,67 @@ rank  source
 19    n_boundary_stack_y:rows=3,clearance=21
 ```
 
-For 7 lattice-average and layered-end jumps, the selected formula witness can
-be rigidly rotated into the right endpoint, but this rigid-rotation family does
-not bridge the jump.  The chained width tightener also did not cross the left
-grid column.  This is negative evidence for the most direct deformation of the
-selected placement, not a proof that no continuous deformation exists:
-
-```text
-rank  source
-11    lattice_average:D=2,w=(1,1)
-23    layered_ends:m=6,e0=5,e1=6,rows=3,D=2218,w=(47,3)
-25    lattice_average:D=2,w=(1,1)
-26    layered_ends:m=6,e0=5,e1=6,rows=5,D=965,w=(31,2)
-37    layered_ends:m=5,e0=4,e1=5,rows=3,D=197,w=(14,1)
-39    layered_ends:m=5,e0=4,e1=5,rows=4,D=16210,w=(127,9)
-42    layered_ends:m=6,e0=5,e1=6,rows=4,D=3985,w=(63,4)
-```
-
-For 8 selected formula, committed witness-subset, or symmetry-derived jumps,
-the simplest deformation is even more strongly ruled out: no sampled rigid
-rotation of the selected packing fits the left end of the adjacent interval.
-For formula witnesses with chained-tightener data, the chained tightener also
-did not cross the left grid column.
+For 9 jumps, the direct rigid-rotation test was too restrictive, but
+height-relaxed width tightening does cross the left grid column.  These are
+numerical bridge witnesses rather than clean branch formulas: the optimizer is
+allowed to use the extra height available on the left side of the jump, and it
+finds valid same-count packings with width below the left grid column.
 
 ```text
 rank  source
 2     lattice_average:D=2,w=(1,1)
 3     layered_45_rows:1-3-5-7-6-4-2
 10    symmetry:445,351
+11    lattice_average:D=2,w=(1,1)
 18    lattice_average:D=2,w=(1,1)
 24    layered_45_rows:1-3-5-6-4-2
+25    lattice_average:D=2,w=(1,1)
 33    witness_subset:campaign-20260522-011138-t024-4p79x4p69-n26-width-s13.cert.json
 41    witness_subset:campaign-20260522-002319-t005-4p91x4p92-n28-height-cap5-s137.cert.json
+```
+
+The reproduction command used for these rows is:
+
+```sh
+python3 continuity-work/scripts/height_relaxed_bridge_probe.py \
+  --ranks 2,3,10,11,18,23,24,25,26,33,37,39,41,42,43 \
+  --steps 3 --seconds 1 \
+  --summary-csv build/continuity-work/height-relaxed-negative-cases.csv \
+  --out-dir build/continuity-work/height-relaxed-negative-cases
+```
+
+For 5 layered-end jumps, the selected formula witness can be rigidly rotated
+into the right endpoint, but this rigid-rotation family does not bridge the
+jump.  The chained width tightener and height-relaxed width tightener also did
+not cross the left grid column.  This is negative evidence for the most direct
+deformations of the selected placement, not a proof that no continuous
+deformation exists:
+
+```text
+rank  source
+23    layered_ends:m=6,e0=5,e1=6,rows=3,D=2218,w=(47,3)
+26    layered_ends:m=6,e0=5,e1=6,rows=5,D=965,w=(31,2)
+37    layered_ends:m=5,e0=4,e1=5,rows=3,D=197,w=(14,1)
+39    layered_ends:m=5,e0=4,e1=5,rows=4,D=16210,w=(127,9)
+42    layered_ends:m=6,e0=5,e1=6,rows=4,D=3985,w=(63,4)
+```
+
+For 1 layered-end jump, the simplest deformation is even more strongly ruled
+out: no sampled rigid rotation of the selected packing fits the left end of
+the adjacent interval.  The chained and height-relaxed tightener probes also
+did not cross the left grid column.
+
+```text
+rank  source
 43    layered_ends:m=5,e0=4,e1=5,rows=5,D=197,w=(14,1)
 ```
 
-This audit leaves 24 candidates without a full interval bridge: 3 partial
-analytic bridges, 6 local boundary-stack squeezes, 7 rigid-rotation
-non-bridges, and 8 rigid-rotation impossibility cases, with overlaps in the
-interpretation avoided by the table above.  The next target should be the
-`lattice_average:D=2,w=(1,1)` rows, because those probably have a missing
-low-dimensional branch formula analogous to the sheared-grid branch.
+This audit leaves 15 candidates without either a full interval bridge or a
+height-relaxed numerical bridge: 3 partial analytic bridges, 6 local
+boundary-stack squeezes, 5 layered-end rigid-rotation non-bridges, and 1
+layered-end rigid-rotation impossibility case.  The next target should be the
+layered-end family, because it is now the only source family with repeated
+negative bridge evidence.
 
 ## Boundary-Stack Target Probe
 

@@ -146,6 +146,10 @@ chapter.
 - `scripts/audit_jump_continuity_families.py`: source-aware status audit for
   all empirical lower-bound jumps, combining analytic branches, rigid
   rotations, local tilted-boundary squeezes, and chained-tightener evidence.
+- `scripts/height_relaxed_bridge_probe.py`: runs the width tightener with
+  height caps interpolating from the right empirical threshold up to the left
+  empirical threshold, testing whether a selected packing crosses the left
+  grid column when vertical slack is allowed.
 - `scripts/squeeze_atlas_lowers.py`: opt-in updater that reconstructs current
   atlas lower-bound placements, optionally runs the width tightener on them,
   and proposes smaller-grid lower rows with dirty-cell fixed-point tracking.
