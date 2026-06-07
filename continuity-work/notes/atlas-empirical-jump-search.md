@@ -404,6 +404,34 @@ The 48-step path audit reports worst sampled margin about `-7.78e-3`, so rank
 rule out a curved deformation path; it rules out the simplest labelled
 straight-line interpolation through the saved fine tightener outputs.
 
+The selected subsets in these mixed-angle cases are also forced by their parent
+witnesses.  The command
+
+```sh
+python3 continuity-work/scripts/enumerate_subset_fits.py \
+  --ranks 10,33,41 --max-combinations 6000000 \
+  --output build/continuity-work/subset-fit-enumeration-mixed.csv
+```
+
+enumerates same-size subsets of the parent witness that fit the corresponding
+right-hand rectangle.  It finds exactly one fitting subset in each case, and
+that subset is the one already selected:
+
+```text
+rank  parent count  subset size  fitting subsets  removed parent indices
+10    28            21           1                2 7 14 19 25 26 27
+33    26            10           1                0 1 2 5 10 11 15 16 17 18 19 20 21 22 23 24
+41    28            22           1                22 23 24 25 26 27
+```
+
+Thus, for rank 41, the remaining gap is not an artifact of having chosen a bad
+22-subset from the same 28-square witness.  A one-off local waypoint repair of
+the first overlapping segment was also tried, but the full-dimensional and
+small-neighborhood finite-difference optimizations were too slow to produce
+useful evidence.  The next useful rank-41 attempt should either use a purpose
+built constrained path tracker, or search for a different 22-square witness
+near the same rectangle.
+
 ## Same-Angle Row-Offset Bridges
 
 The layered-end row-offset observation applies to a wider class of formula

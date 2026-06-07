@@ -153,6 +153,9 @@ chapter.
 - `scripts/probe_height_relaxed_paths.py`: samples labelled linear
   interpolations through saved height-relaxed tightener outputs to test whether
   the numerical bridge witnesses are connected by a simple collision-free path.
+- `scripts/enumerate_subset_fits.py`: for witness-subset jump candidates,
+  enumerates same-size subsets of the parent witness that fit the right-hand
+  jump rectangle, useful for checking whether a selected subset is forced.
 - `scripts/squeeze_atlas_lowers.py`: opt-in updater that reconstructs current
   atlas lower-bound placements, optionally runs the width tightener on them,
   and proposes smaller-grid lower rows with dirty-cell fixed-point tracking.
