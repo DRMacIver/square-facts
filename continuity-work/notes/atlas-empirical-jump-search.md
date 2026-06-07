@@ -502,6 +502,51 @@ squares.  This is mild positive evidence that rank 29 has a nearby nonlinear
 route away from the endpoint, but still negative evidence for resolving the
 partial-open gaps by straightforward projection onto the relabelled chord.
 
+A second projection diagnostic removes the sequential-continuation component
+of that failure.  Instead of starting each step from the previous projected
+packing, it independently starts from the relabelled chord target at each
+sampled fraction and projects directly onto the box and non-overlap
+constraints:
+
+```sh
+python3 continuity-work/scripts/partial_open_independent_projection_probe.py \
+  --ranks 29 --steps 5 --max-fraction 0.5 --path-samples 31 --maxiter 300 \
+  --summary-csv build/continuity-work/partial-open-independent-projection-rank29-left-half.csv \
+  --write-witnesses \
+  --out-dir build/continuity-work/partial-open-independent-projection-rank29-left-half
+
+python3 continuity-work/scripts/partial_open_independent_projection_probe.py \
+  --ranks 30 --steps 2 --path-samples 11 --maxiter 80 \
+  --summary-csv build/continuity-work/partial-open-independent-projection-rank30-smoke.csv
+
+python3 continuity-work/scripts/partial_open_independent_projection_probe.py \
+  --ranks 36 --steps 2 --path-samples 11 --maxiter 1000 \
+  --summary-csv build/continuity-work/partial-open-independent-projection-rank36-midpoint-long.csv
+
+python3 continuity-work/scripts/partial_open_independent_projection_probe.py \
+  --ranks 42 --steps 2 --path-samples 7 --maxiter 30 \
+  --summary-csv build/continuity-work/partial-open-independent-projection-rank42-smoke.csv
+```
+
+The independent projections sharpen the picture:
+
+```text
+rank  valid samples             first failure  worst margin
+29    4/5 up to fraction 0.5    0.5            -0.00442277998843
+30    1/2 up to fraction 1      0.5            -0.962870982747
+36    1/2 up to fraction 1      0.5            -0.0000347006799959
+42    1/2 up to fraction 1      0.5            -0.177377158931
+```
+
+Thus rank 29 has a plausible nearby route through the first two-fifths of the
+relabelled chord but encounters a real midpoint obstruction in this projection
+model.  Rank 36 is a much closer midpoint near-miss than rank 30 or rank 42,
+but even a larger SLSQP budget leaves a negative margin.  Ranks 30 and 42 do
+not look close to the relabelled chord midpoint at all under this diagnostic.
+This does not rule out a nonlinear path through a different intermediate
+family, but it makes the direct relabelled-chord neighborhood a poor candidate
+for three of the four partial-open cases, and still incomplete for rank 29.
+
 The original 6 boundary-stack jumps have explicit local left families, all
 from the tilted-boundary construction.  These rule out interpreting the right
 endpoint as a locally isolated wall for that construction, but the simple

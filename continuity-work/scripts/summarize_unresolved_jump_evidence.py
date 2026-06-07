@@ -55,6 +55,7 @@ def partial_open_evidence(
     envelopes: dict[int, dict[str, str]],
     relabelled: dict[int, dict[str, str]],
     slsqp: dict[int, dict[str, str]],
+    independent_projection: dict[int, dict[str, str]],
 ) -> tuple[str, str, str]:
     envelope = envelopes.get(rank, {})
     relabel = relabelled.get(rank, {})
@@ -77,6 +78,16 @@ def partial_open_evidence(
         )
     elif rank == 42:
         failures.append("SLSQP projection not run: 23-square case too slow")
+    independent = independent_projection.get(rank)
+    if independent is not None:
+        failures.append(
+            "independent chord projection "
+            f"{independent['status']} with {independent['projected_steps']}/"
+            f"{independent['steps']} valid samples up to max fraction "
+            f"{independent['max_fraction']}; first failure "
+            f"{independent.get('first_failure_fraction') or 'none'}; "
+            f"worst margin {independent['worst_margin']}"
+        )
     next_step = (
         "find nonlinear path between left construction and right branch, or "
         "prove selected witnesses are disconnected inside crossing rectangle"
@@ -240,6 +251,37 @@ def best_midpoint_repairs(root: Path) -> dict[int, dict[str, str]]:
     return result
 
 
+def best_independent_projections(root: Path) -> dict[int, dict[str, str]]:
+    rows: list[dict[str, str]] = []
+    for path in root.glob("partial-open-independent-projection-rank*.csv"):
+        rows.extend(read_rows(path))
+    result: dict[int, dict[str, str]] = {}
+    for row in rows:
+        if not row.get("rank") or not row.get("projected_steps"):
+            continue
+        row.setdefault("steps", row.get("projected_steps", ""))
+        row.setdefault("max_fraction", "1")
+        row.setdefault("first_failure_fraction", "")
+        rank = int(row["rank"])
+        current = result.get(rank)
+        if current is None:
+            result[rank] = row
+            continue
+        key = (
+            int(row["projected_steps"]),
+            float(row["max_fraction"]),
+            float(row["worst_margin"]),
+        )
+        current_key = (
+            int(current["projected_steps"]),
+            float(current["max_fraction"]),
+            float(current["worst_margin"]),
+        )
+        if key > current_key:
+            result[rank] = row
+    return result
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -262,6 +304,7 @@ def main() -> None:
     envelopes = by_rank(root / "partial-open-bridge-envelopes.csv")
     relabelled = by_rank(root / "partial-open-relabelled-paths.csv")
     slsqp = by_rank(root / "partial-open-slsqp-projection-small-loose.csv")
+    independent_projection = best_independent_projections(root)
     reachability = by_rank(root / "boundary-stack-residual-angle-reachability.csv")
     detour = by_rank(root / "boundary-stack-residual-angle-detour.csv")
     edge_path = by_rank(root / "boundary-stack-residual-angle-edge-path.csv")
@@ -296,7 +339,7 @@ def main() -> None:
         rank = int(row["rank"])
         if row["audit_status"] == "partial-open-bridge":
             positive, failures, next_step = partial_open_evidence(
-                rank, envelopes, relabelled, slsqp
+                rank, envelopes, relabelled, slsqp, independent_projection
             )
         elif row["threshold_status"] == "endpoint-fit-only":
             positive, failures, next_step = endpoint_evidence(
