@@ -187,6 +187,9 @@ chapter.
 - `scripts/partial_open_relabelled_path_probe.py`: tests whether partial-open
   endpoint constructions and right-hand crossing branches are connected by
   minimum-cost relabelled straight-line interpolation.
+- `scripts/partial_open_tighten_waypoint_probe.py`: seeds the local tightener
+  from partial-open relabelled interpolation waypoints, testing whether
+  overlapping chord samples can be repaired inside the crossing rectangle.
 - `scripts/construct_rank41_waypoint_path.py`: inserts and validates the
   waypoint that repairs the sampled rank 41 height-relaxed path.
 - `scripts/enumerate_subset_fits.py`: for witness-subset jump candidates,

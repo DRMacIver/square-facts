@@ -442,6 +442,22 @@ rank  left -> right branch                         best transform       margin
 The result is negative evidence only for simple relabelled straight-line paths,
 not for nonlinear paths through intermediate packings.
 
+Using those overlapping chord samples as local-tightener seeds also fails:
+
+```sh
+python3 continuity-work/scripts/partial_open_tighten_waypoint_probe.py \
+  --steps 5 --seconds 1 \
+  --summary-csv build/continuity-work/partial-open-tighten-waypoints.csv \
+  --out-dir build/continuity-work/partial-open-tighten-waypoints
+```
+
+All 16 intermediate seeds are rejected before optimization because
+`tighten-packing` requires an already valid-enough input witness.  The sampled
+seed overlaps range from about `0.0216` to `0.276`, so this route does not
+provide a repair mechanism for the partial-open gaps.  A useful next attempt
+would need a solver that can start from overlapping sketches, or an explicit
+intermediate valid packing family.
+
 The original 6 boundary-stack jumps have explicit local left families, all
 from the tilted-boundary construction.  These rule out interpreting the right
 endpoint as a locally isolated wall for that construction, but the simple
