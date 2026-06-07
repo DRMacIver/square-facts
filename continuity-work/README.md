@@ -143,6 +143,9 @@ chapter.
   squeezes integrate across the neighbouring grid column.
 - `scripts/sheared_grid_family_samples.py`: samples the continuous swapped
   sheared-grid family that bridges the rank 7 empirical threshold jump.
+- `scripts/audit_jump_continuity_families.py`: source-aware status audit for
+  all empirical lower-bound jumps, combining analytic branches, rigid
+  rotations, local tilted-boundary squeezes, and chained-tightener evidence.
 - `scripts/squeeze_atlas_lowers.py`: opt-in updater that reconstructs current
   atlas lower-bound placements, optionally runs the width tightener on them,
   and proposes smaller-grid lower rows with dirty-cell fixed-point tracking.

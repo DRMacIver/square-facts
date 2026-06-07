@@ -226,6 +226,135 @@ single `0.01` atlas step naturally produces an apparent vertical drop of about
 because it already rounds to the known `4.47` threshold there, but it removes
 the discontinuity interpretation for the region between the two grid columns.
 
+## All-Candidate Continuity-Family Audit
+
+The current source-aware audit command is:
+
+```sh
+python3 continuity-work/scripts/audit_jump_continuity_families.py \
+  --output build/continuity-work/jump-continuity-audit.csv
+```
+
+The audit combines four kinds of evidence:
+
+- analytic sheared-grid branches of the form
+  `height(a) = sqrt(r^2 - a^2) + rc/a`;
+- the analytic diagonal-chain branch;
+- numerical rigid-rotation minimization for selected formula witnesses and
+  selected committed witness subsets;
+- the already-constructed tilted-boundary-stack local squeezes and chained
+  width-tightener runs.
+
+The current status over the 44 empirical lower-bound jumps is:
+
+```text
+status                              count
+continuous-bridge                      20
+partial-open-bridge                     3
+local-left-family                       6
+no-crossing-in-chained-tightener       12
+rigid-rotation-impossible               3
+```
+
+The 20 full continuous bridges are:
+
+```text
+rank  source / method
+7     sheared_grid:6x5                  analytic sheared grid
+8     sheared_grid:6x3                  analytic sheared grid
+9     sheared_grid:6x4                  analytic sheared grid
+12    sheared_grid:5x3                  analytic sheared grid
+13    sheared_grid:5x4                  analytic sheared grid
+14    sheared_grid:5x5                  analytic sheared grid
+15    sheared_grid:5x2                  analytic sheared grid
+17    sheared_grid:4x5                  analytic sheared grid
+20    lattice_exact:D=197,w=(1,14)      numerical rigid rotation
+21    sheared_grid:3x5                  analytic sheared grid
+22    sheared_grid:4x4                  analytic sheared grid
+27    sheared_grid:6x5                  analytic sheared grid
+28    lattice_exact:D=145,w=(1,12)      numerical rigid rotation
+31    sheared_grid:3x3                  analytic sheared grid
+32    sheared_grid:2x5                  analytic sheared grid
+34    sheared_grid:3x4                  analytic sheared grid
+35    sheared_grid:4x3                  analytic sheared grid
+38    sheared_grid:5x3                  analytic sheared grid
+40    sheared_grid:5x4                  analytic sheared grid
+44    sheared_grid:5x5                  analytic sheared grid
+```
+
+Here `continuous-bridge` means that the sampled family stays below the
+left-column empirical threshold throughout the whole adjacent-width interval
+and reaches the right-column empirical threshold at the right endpoint.
+
+The 3 partial open-interval bridges are:
+
+```text
+rank  source                       first sampled a below left threshold
+29    diagonal_chain               4.9825
+30    sheared_grid:4x2             2.9805
+36    sheared_grid:6x2             4.9830
+```
+
+In these cases the same analytic branch crosses below the left-column
+empirical threshold shortly after the left grid column, but it does not fit
+under that threshold at the left endpoint itself.  Thus the apparent atlas
+drop is explained on most of the open interval, but the left endpoint is still
+covered by some other known construction.
+
+The 6 boundary-stack jumps have explicit local left families, all from the
+tilted-boundary construction.  These rule out interpreting the right endpoint
+as a locally isolated wall for that construction, but the squeeze is too small
+to cross a `0.01` atlas step:
+
+```text
+rank  source
+1     n_boundary_stack_y:rows=3,clearance=21
+4     n_boundary_stack_y:rows=2,clearance=21
+5     n_boundary_stack_y:rows=2,clearance=21
+6     n_boundary_stack_y:rows=4,clearance=21
+16    n_boundary_stack_y:rows=3,clearance=21
+19    n_boundary_stack_y:rows=3,clearance=21
+```
+
+For 12 lattice-average, layered-row, and layered-end jumps, the chained width
+tightener did not cross the left grid column.  This is negative evidence for
+the most direct numerical deformation of the selected placement, not a proof
+that no continuous deformation exists:
+
+```text
+rank  source
+2     lattice_average:D=2,w=(1,1)
+3     layered_45_rows:1-3-5-7-6-4-2
+11    lattice_average:D=2,w=(1,1)
+18    lattice_average:D=2,w=(1,1)
+23    layered_ends:m=6,e0=5,e1=6,rows=3,D=2218,w=(47,3)
+24    layered_45_rows:1-3-5-6-4-2
+25    lattice_average:D=2,w=(1,1)
+26    layered_ends:m=6,e0=5,e1=6,rows=5,D=965,w=(31,2)
+37    layered_ends:m=5,e0=4,e1=5,rows=3,D=197,w=(14,1)
+39    layered_ends:m=5,e0=4,e1=5,rows=4,D=16210,w=(127,9)
+42    layered_ends:m=6,e0=5,e1=6,rows=4,D=3985,w=(63,4)
+43    layered_ends:m=5,e0=4,e1=5,rows=5,D=197,w=(14,1)
+```
+
+Finally, 3 committed witness-subset or symmetry-derived jumps have the
+simplest deformation ruled out: no sampled rigid rotation of the selected
+subset fits even the left end of the adjacent interval.
+
+```text
+rank  source
+10    symmetry:445,351
+33    witness_subset:campaign-20260522-011138-t024-4p79x4p69-n26-width-s13.cert.json
+41    witness_subset:campaign-20260522-002319-t005-4p91x4p92-n28-height-cap5-s137.cert.json
+```
+
+This audit leaves 24 candidates without a full interval bridge: 3 partial
+analytic bridges, 6 local boundary-stack squeezes, 12 no-crossing chained
+tightener cases, and 3 subset rigid-rotation failures, with overlaps in the
+interpretation avoided by the table above.  The next target should be the
+`lattice_average:D=2,w=(1,1)` rows, because those probably have a missing
+low-dimensional branch formula analogous to the sheared-grid branch.
+
 ## Boundary-Stack Target Probe
 
 The first follow-up pass found and fixed a geometry issue in the virtual

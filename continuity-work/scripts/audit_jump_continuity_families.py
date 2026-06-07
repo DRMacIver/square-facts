@@ -1,0 +1,563 @@
+#!/usr/bin/env python3
+"""Audit empirical lower-bound jumps for continuous known-packing families.
+
+The input is the batch classification CSV produced by
+``classify_atlas_jump_candidates.py``.  For each jump, this script tries a
+small menu of conservative deformation tests:
+
+* source-specific analytic sheared-grid branches;
+* source-specific analytic diagonal-chain branches;
+* rigid rotation of the selected formula witness;
+* already-known local tilted-boundary-stack squeezes;
+* chained-tightener evidence from ``chain_squeeze_jump_candidates.py``.
+
+The output is a status table.  It is intentionally an exploratory audit, not an
+atlas update, certificate import, or closure step.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import re
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from cell_squeeze_common import WitnessRecord, read_atlas
+from cell_squeeze_formulas import formula_record_for_cell
+
+
+@dataclass(frozen=True)
+class Jump:
+    rank: int
+    k: int
+    a_left: float
+    a_right: float
+    t_left: float
+    t_right: float
+    source: str
+    classification: str
+    selected: str
+    lp_status: str
+
+
+@dataclass(frozen=True)
+class Audit:
+    rank: int
+    k: int
+    source: str
+    status: str
+    method: str
+    max_height: float | None
+    right_height: float | None
+    crossing_a: float | None
+    note: str
+
+
+def read_jumps(path: Path) -> list[Jump]:
+    jumps: list[Jump] = []
+    with path.open(newline="") as stream:
+        for raw in csv.DictReader(stream):
+            jumps.append(
+                Jump(
+                    rank=int(raw["rank"]),
+                    k=int(raw["k"]),
+                    a_left=float(raw["a_left"]),
+                    a_right=float(raw["a_right"]),
+                    t_left=float(raw["t_left"]),
+                    t_right=float(raw["t_right"]),
+                    source=raw["source"],
+                    classification=raw["classification"],
+                    selected=raw["selected"],
+                    lp_status=raw["lp_status"],
+                )
+            )
+    return jumps
+
+
+def sampled_max(values: list[float]) -> float:
+    return max(values) if values else float("nan")
+
+
+def bridge_status(
+    jump: Jump,
+    heights: list[tuple[float, float]],
+    method: str,
+    *,
+    endpoint_tolerance: float,
+) -> Audit:
+    max_height = max(height for _, height in heights)
+    right_height = heights[-1][1]
+    if max_height <= jump.t_left + endpoint_tolerance and right_height <= jump.t_right + endpoint_tolerance:
+        return Audit(
+            jump.rank,
+            jump.k,
+            jump.source,
+            "continuous-bridge",
+            method,
+            max_height,
+            right_height,
+            None,
+            "sampled family stays under left threshold and reaches right threshold",
+        )
+
+    crossing_a = None
+    for a, height in heights:
+        if (
+            a < jump.a_right - 1.0e-10
+            and height <= jump.t_left + endpoint_tolerance
+        ):
+            crossing_a = a
+            break
+    if crossing_a is not None and right_height <= jump.t_right + endpoint_tolerance:
+        return Audit(
+            jump.rank,
+            jump.k,
+            jump.source,
+            "partial-open-bridge",
+            method,
+            max_height,
+            right_height,
+            crossing_a,
+            "family crosses below the left threshold inside the interval but not at the left endpoint",
+        )
+
+    return Audit(
+        jump.rank,
+        jump.k,
+        jump.source,
+        "not-bridged-by-tested-family",
+        method,
+        max_height,
+        right_height,
+        crossing_a,
+        "tested family does not stay below the left threshold on the sampled interval",
+    )
+
+
+def sheared_grid_audit(jump: Jump, samples: int, endpoint_tolerance: float) -> Audit | None:
+    match = re.fullmatch(r"sheared_grid:(\d+)x(\d+)", jump.source)
+    if match is None:
+        return None
+    rows = int(match.group(1))
+    columns = int(match.group(2))
+    row_span = rows - 1
+    column_span = columns - 1
+    if not 0.0 < jump.a_left < jump.a_right < row_span:
+        return None
+    heights = []
+    for index in range(samples):
+        fraction = index / (samples - 1)
+        a = jump.a_left + fraction * (jump.a_right - jump.a_left)
+        height = math.sqrt(max(0.0, row_span * row_span - a * a))
+        height += row_span * column_span / a
+        heights.append((a, height))
+    return bridge_status(
+        jump,
+        heights,
+        "analytic-swapped-sheared-grid",
+        endpoint_tolerance=endpoint_tolerance,
+    )
+
+
+def diagonal_chain_audit(jump: Jump, samples: int, endpoint_tolerance: float) -> Audit | None:
+    if jump.source != "diagonal_chain":
+        return None
+    length = jump.k - 1
+    if not 0.0 < jump.a_left < jump.a_right < length:
+        return None
+    heights = []
+    for index in range(samples):
+        fraction = index / (samples - 1)
+        a = jump.a_left + fraction * (jump.a_right - jump.a_left)
+        heights.append((a, math.sqrt(max(0.0, length * length - a * a))))
+    return bridge_status(
+        jump,
+        heights,
+        "analytic-diagonal-chain",
+        endpoint_tolerance=endpoint_tolerance,
+    )
+
+
+def rotate_span(points: list[tuple[float, float]], angle: float) -> tuple[float, float]:
+    cos_angle = math.cos(angle)
+    sin_angle = math.sin(angle)
+    xs = [x * cos_angle - y * sin_angle for x, y in points]
+    ys = [x * sin_angle + y * cos_angle for x, y in points]
+    return max(xs) - min(xs), max(ys) - min(ys)
+
+
+def rigid_rotation_min_height(
+    points: list[tuple[float, float]], width_cap: float, angle_samples: int
+) -> float | None:
+    best: tuple[float, float] | None = None
+    for index in range(angle_samples):
+        angle = math.pi * index / angle_samples
+        width, height = rotate_span(points, angle)
+        if width <= width_cap + 1.0e-10 and (best is None or height < best[0]):
+            best = (height, angle)
+    if best is None:
+        return None
+
+    height, angle = best
+    step = math.pi / angle_samples
+    low = angle - 2.0 * step
+    high = angle + 2.0 * step
+
+    def objective(theta: float) -> float:
+        width, candidate_height = rotate_span(points, theta)
+        penalty = max(0.0, width - width_cap) * 1.0e6
+        return candidate_height + penalty
+
+    golden = (math.sqrt(5.0) - 1.0) / 2.0
+    x1 = high - golden * (high - low)
+    x2 = low + golden * (high - low)
+    f1 = objective(x1)
+    f2 = objective(x2)
+    for _ in range(80):
+        if f1 > f2:
+            low = x1
+            x1 = x2
+            f1 = f2
+            x2 = low + golden * (high - low)
+            f2 = objective(x2)
+        else:
+            high = x2
+            x2 = x1
+            f2 = f1
+            x1 = high - golden * (high - low)
+            f1 = objective(x1)
+    angle = (low + high) / 2.0
+    width, height = rotate_span(points, angle)
+    if width <= width_cap + 1.0e-7:
+        return height
+    return best[0]
+
+
+def points_from_selected_subset(jump: Jump) -> list[tuple[float, float]] | None:
+    match = re.fullmatch(
+        r"([^#]+)#subset:x=\(([-+0-9.eE]+),([-+0-9.eE]+)\),"
+        r"y=\(([-+0-9.eE]+),([-+0-9.eE]+)\)",
+        jump.selected,
+    )
+    if match is None:
+        return None
+    path = Path(match.group(1))
+    if not path.exists():
+        return None
+    x_low, x_high, y_low, y_high = (float(match.group(i)) for i in range(2, 6))
+    raw = json.loads(path.read_text())
+    selected = [
+        square
+        for square in raw.get("squares", [])
+        if x_low - 1.0e-4 <= float(square["x"]) <= x_high + 1.0e-4
+        and y_low - 1.0e-4 <= float(square["y"]) <= y_high + 1.0e-4
+    ]
+    if len(selected) != jump.k:
+        return None
+    points = [(float(square["x"]), float(square["y"])) for square in selected]
+    xs = [x for x, _ in points]
+    ys = [y for _, y in points]
+    width = max(xs) - min(xs)
+    height = max(ys) - min(ys)
+    if width <= jump.a_right + 1.0e-6 and height <= jump.t_right + 1.0e-6:
+        return points
+    if height <= jump.a_right + 1.0e-6 and width <= jump.t_right + 1.0e-6:
+        return [(y, x) for x, y in points]
+    return None
+
+
+def rigid_rotation_points_audit(
+    jump: Jump,
+    points: list[tuple[float, float]] | None,
+    samples: int,
+    angle_samples: int,
+    endpoint_tolerance: float,
+    method: str,
+) -> Audit | None:
+    if points is None:
+        return None
+    heights: list[tuple[float, float]] = []
+    for index in range(samples):
+        fraction = index / (samples - 1)
+        a = jump.a_left + fraction * (jump.a_right - jump.a_left)
+        height = rigid_rotation_min_height(points, a, angle_samples)
+        if height is None:
+            return Audit(
+                jump.rank,
+                jump.k,
+                jump.source,
+                "rigid-rotation-impossible",
+                method,
+                None,
+                None,
+                None,
+                "no sampled rigid rotation fits the left end of the interval",
+            )
+        heights.append((a, height))
+    return bridge_status(
+        jump,
+        heights,
+        method,
+        endpoint_tolerance=endpoint_tolerance,
+    )
+
+
+def rigid_rotation_audit(
+    jump: Jump,
+    record: WitnessRecord | None,
+    samples: int,
+    angle_samples: int,
+    endpoint_tolerance: float,
+) -> Audit | None:
+    if record is None or not record.lp_supported:
+        return None
+    points = [
+        (
+            float(record.raw_squares[index]["x"]),
+            float(record.raw_squares[index]["y"]),
+        )
+        for index in record.square_indices
+    ]
+    return rigid_rotation_points_audit(
+        jump,
+        points,
+        samples,
+        angle_samples,
+        endpoint_tolerance,
+        "numeric-rigid-rotation",
+    )
+
+
+def load_chained_status(path: Path) -> dict[int, tuple[bool, float]]:
+    if not path.exists():
+        return {}
+    by_rank: dict[int, tuple[bool, float]] = {}
+    with path.open(newline="") as stream:
+        for raw in csv.DictReader(stream):
+            rank = int(raw["rank"])
+            crossed = raw["crossed_left_grid"] == "true"
+            width = float(raw["width"])
+            previous = by_rank.get(rank)
+            if previous is None:
+                by_rank[rank] = (crossed, width)
+            else:
+                by_rank[rank] = (previous[0] or crossed, min(previous[1], width))
+    return by_rank
+
+
+def fallback_audit(jump: Jump, chained: dict[int, tuple[bool, float]]) -> Audit:
+    if jump.classification == "squeezable-tilted-boundary":
+        return Audit(
+            jump.rank,
+            jump.k,
+            jump.source,
+            "local-left-family",
+            "tilted-boundary-stack",
+            None,
+            None,
+            None,
+            "explicit tilted boundary construction squeezes left locally but not across a 0.01 grid step",
+        )
+    if jump.rank in chained:
+        crossed, min_width = chained[jump.rank]
+        if crossed:
+            return Audit(
+                jump.rank,
+                jump.k,
+                jump.source,
+                "tightener-crossed-left-grid",
+                "chained-width-tightener",
+                None,
+                None,
+                None,
+                f"chained tightener crossed the left grid; min width {min_width:.12g}",
+            )
+        return Audit(
+            jump.rank,
+            jump.k,
+            jump.source,
+            "no-crossing-in-chained-tightener",
+            "chained-width-tightener",
+            None,
+            None,
+            None,
+            f"chained tightener did not cross the left grid; min width {min_width:.12g}",
+        )
+    return Audit(
+        jump.rank,
+        jump.k,
+        jump.source,
+        "unresolved",
+        "none",
+        None,
+        None,
+        None,
+        "no source-specific bridge or deformation obstruction has been recorded yet",
+    )
+
+
+def audit_jump(
+    jump: Jump,
+    atlas,
+    chained: dict[int, tuple[bool, float]],
+    args: argparse.Namespace,
+) -> Audit:
+    for source_audit in (
+        sheared_grid_audit(jump, args.samples, args.endpoint_tolerance),
+        diagonal_chain_audit(jump, args.samples, args.endpoint_tolerance),
+    ):
+        if source_audit is not None and source_audit.status in {
+            "continuous-bridge",
+            "partial-open-bridge",
+        }:
+            return source_audit
+
+    record = None
+    if jump.selected.startswith("formula:"):
+        cell = atlas.cell(
+            int(round(jump.a_right * atlas.scale)),
+            int(round(jump.t_right * atlas.scale)),
+        )
+        record = formula_record_for_cell(cell, atlas)
+
+    rotation = rigid_rotation_audit(
+        jump,
+        record,
+        args.samples,
+        args.angle_samples,
+        args.endpoint_tolerance,
+    )
+    if rotation is not None and rotation.status in {
+        "continuous-bridge",
+        "partial-open-bridge",
+    }:
+        return rotation
+
+    subset_rotation = rigid_rotation_points_audit(
+        jump,
+        points_from_selected_subset(jump),
+        args.samples,
+        args.angle_samples,
+        args.endpoint_tolerance,
+        "numeric-rigid-rotation-selected-subset",
+    )
+    if subset_rotation is not None and subset_rotation.status in {
+        "continuous-bridge",
+        "partial-open-bridge",
+    }:
+        return subset_rotation
+
+    analytic = sheared_grid_audit(jump, args.samples, args.endpoint_tolerance)
+    if analytic is not None:
+        return analytic
+    analytic = diagonal_chain_audit(jump, args.samples, args.endpoint_tolerance)
+    if analytic is not None:
+        return analytic
+    if rotation is not None and rotation.status == "rigid-rotation-impossible":
+        # A failed rigid-rotation test is useful for fixed-pattern sources, but
+        # local tilted boundary stacks have stronger positive evidence.
+        fallback = fallback_audit(jump, chained)
+        if fallback.status != "unresolved":
+            return fallback
+        return rotation
+    if subset_rotation is not None:
+        return subset_rotation
+    return fallback_audit(jump, chained)
+
+
+def write_audits(path: Path, audits: list[Audit]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as stream:
+        writer = csv.DictWriter(
+            stream,
+            fieldnames=[
+                "rank",
+                "k",
+                "source",
+                "status",
+                "method",
+                "max_height",
+                "right_height",
+                "crossing_a",
+                "note",
+            ],
+            lineterminator="\n",
+        )
+        writer.writeheader()
+        for audit in audits:
+            writer.writerow(
+                {
+                    "rank": audit.rank,
+                    "k": audit.k,
+                    "source": audit.source,
+                    "status": audit.status,
+                    "method": audit.method,
+                    "max_height": (
+                        "" if audit.max_height is None else f"{audit.max_height:.12g}"
+                    ),
+                    "right_height": (
+                        "" if audit.right_height is None else f"{audit.right_height:.12g}"
+                    ),
+                    "crossing_a": (
+                        "" if audit.crossing_a is None else f"{audit.crossing_a:.12g}"
+                    ),
+                    "note": audit.note,
+                }
+            )
+
+
+def parser() -> argparse.Namespace:
+    argument_parser = argparse.ArgumentParser(description=__doc__)
+    argument_parser.add_argument("--atlas-path", type=Path, default=Path("atlas/bounds.csv"))
+    argument_parser.add_argument(
+        "--classification-csv",
+        type=Path,
+        default=Path("build/continuity-work/atlas-jump-candidate-classification.csv"),
+    )
+    argument_parser.add_argument(
+        "--chained-csv",
+        type=Path,
+        default=Path("build/continuity-work/chained-jump-squeezes-top44.csv"),
+    )
+    argument_parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("build/continuity-work/jump-continuity-audit.csv"),
+    )
+    argument_parser.add_argument("--samples", type=int, default=21)
+    argument_parser.add_argument("--angle-samples", type=int, default=6000)
+    argument_parser.add_argument("--endpoint-tolerance", type=float, default=1.0e-9)
+    args = argument_parser.parse_args()
+    if args.samples < 2:
+        argument_parser.error("--samples must be at least 2")
+    if args.angle_samples < 100:
+        argument_parser.error("--angle-samples must be at least 100")
+    return args
+
+
+def main() -> None:
+    args = parser()
+    atlas = read_atlas(args.atlas_path)
+    chained = load_chained_status(args.chained_csv)
+    audits = [
+        audit_jump(jump, atlas, chained, args)
+        for jump in read_jumps(args.classification_csv)
+    ]
+    write_audits(args.output, audits)
+    counts: dict[str, int] = {}
+    for audit in audits:
+        counts[audit.status] = counts.get(audit.status, 0) + 1
+    summary = " ".join(f"{status}={count}" for status, count in sorted(counts.items()))
+    print(f"audited={len(audits)} {summary} output={args.output}")
+
+
+if __name__ == "__main__":
+    main()
