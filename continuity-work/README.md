@@ -138,6 +138,9 @@ chapter.
   current plausible jump candidates and runs the width tightener against them.
 - `scripts/construct_boundary_stack_squeezes.py`: constructs the tilted
   boundary-stack squeezes resolving the six integer-width jump candidates.
+- `scripts/boundary_stack_height_budget_probe.py`: tests how far the explicit
+  tilted-boundary family can be pushed when the residual is kept fixed but the
+  full left-side height budget is allowed.
 - `scripts/chain_squeeze_jump_candidates.py`: repeatedly runs the local width
   tightener on formula-backed jump candidates to test whether infinitesimal
   squeezes integrate across the neighbouring grid column.

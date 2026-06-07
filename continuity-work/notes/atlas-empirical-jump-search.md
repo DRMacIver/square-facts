@@ -387,6 +387,35 @@ across the neighbouring grid column.  It is not evidence against the separate
 tilted-boundary family, which already gives a strict but very small left
 squeeze.
 
+The next diagnostic asks how far that explicit tilted-boundary family can go
+if the residual component is still kept fixed, but is top-aligned in the taller
+left-hand rectangle rather than in the right-hand rectangle:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_height_budget_probe.py \
+  --output build/continuity-work/boundary-stack-height-budget.csv
+```
+
+Even with the extra left-side height, this fixed-residual tilted family does
+not approach a full grid crossing:
+
+```text
+rank  width decrease  needed decrease  max theta / required theta  limiting pair
+1     0.00193630937   0.01             0.988                      14-25
+4     0.00193630937   0.01             0.621                      9-20
+5     0.00308727510   0.01             0.556                      11-25
+6     0.00233712172   0.01             0.483                      23-30
+16    0.00255117535   0.01             0.505                      11-14
+19    0.00161149704   0.01             0.401                      17-31
+```
+
+Rank 1 almost reaches the boundary tilt angle needed for the grid crossing,
+but the fixed residual still has width about `3.998`, so the combined packing
+cannot fit in width `3.99`.  For the other ranks, a boundary/residual contact
+blocks the tilt much earlier.  This still leaves open a more coupled
+deformation that simultaneously changes the residual packing; it rules out
+only this fixed-residual tilted-boundary family as a full-step bridge.
+
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening gives sampled path bridges.  These are
 numerical path witnesses rather than clean branch formulas: the optimizer is
