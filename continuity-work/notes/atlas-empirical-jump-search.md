@@ -723,6 +723,54 @@ contact-neighborhood repair reaches only `-0.00290735767478`.  So the current
 evidence is that the bad `0.75`--`0.80` chord is close to repairable, but not
 by a single inserted midpoint inside the same box.
 
+Rank 30 is also improved by warm-start and chord-seeded continuation, although
+it still does not cross the midpoint.  A chord-only forward run reaches
+fraction `0.3` before a direct step to `0.4` fails:
+
+```sh
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 30 --directions forward --seeds chord \
+  --stop-after-first-valid \
+  --fractions 0.1,0.2,0.3 \
+  --path-samples 11 --maxiter 250 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-chord-to-0p3-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-chord-to-0p3-witnesses.csv
+```
+
+Restarting from the saved `0.3` witness then reaches `0.35` and `0.4`, and
+restarting from `0.4` reaches `0.45`:
+
+```sh
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 30 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank30-chord-to-0p3-witnesses/rank30-forward/rank30-step003.json \
+  --restart-fraction 0.3 \
+  --seeds chord,blend-50,previous --stop-after-first-valid \
+  --fractions 0.35,0.4 \
+  --path-samples 11 --maxiter 250 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p3-to-0p4-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p3-to-0p4-witnesses.csv
+
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 30 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p3-to-0p4-witnesses/rank30-forward/rank30-step002.json \
+  --restart-fraction 0.4 \
+  --seeds chord,blend-50,previous --stop-after-first-valid \
+  --fractions 0.45 \
+  --path-samples 11 --maxiter 300 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p4-to-0p45-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p4-to-0p45-witnesses.csv
+```
+
+The saved `0.4`--`0.45` segment audits at only
+`-0.000000135964610348`, at the restart endpoint, but the earlier saved
+`0`--`0.3` prefix still has a real interpolation overlap
+`-0.0453038424858`.  A restart from the `0.45` witness did not produce a
+persisted `0.5` packing: blend and previous seeds failed, and the chord seed
+stalled.  Thus rank 30's direct midpoint obstruction has moved to a more
+localized interval near `0.45`--`0.5`, with an additional earlier path
+interpolation problem to repair.
+
 One possible weakness in the relabelled-chord diagnostics is that they use a
 single minimum-cost matching between the left construction and the reflected
 right endpoint.  The relabelling sensitivity probe varies the coordinate and
