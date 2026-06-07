@@ -288,3 +288,91 @@ transition-adjacent complementary edges.  Therefore
 \]
 which proves the final displayed inequality and all remaining claims.
 \end{proof}
+
+\begin{corollary}[High-transport singleton gates constrain the small edge]
+\label{cor:high-transport-singleton-gates-constrain-small-edge}
+In the situation of
+Corollary~\ref{cor:nonadjacent-near-verticality-long-superdiagonal-singleton},
+let \(q\in\{p,p+1\}\) be one of the two side-transition indices, and put
+\[
+  r=r_q .
+\]
+Let \(h\) be the transition-adjacent complementary edge incident to \(r\):
+\[
+  h=p-1 \quad\text{if \(q=p\)},\qquad
+  h=p+1 \quad\text{if \(q=p+1\)}.
+\]
+Let the other incident edge be the singleton edge \(p\).  Suppose the
+selected normal \(m_h\) is transported with the turning square \(Q_r\).  Then
+the singleton edge is constrained as follows.
+\begin{enumerate}
+\item If \(m_p\) is also transported with \(Q_r\), and \(S_p\) denotes the
+neighbouring-square support correction in
+Corollary~\ref{cor:transported-torque-arms-tangential-offsets} for the
+singleton incident edge at \(r\), then
+\[
+  \varepsilon S_p>|t_p|.
+\]
+\item If \(m_p\) is not transported with \(Q_r\), then its fixed-normal
+support offset at the turning square has sign opposite to the common
+tangential sign:
+\[
+  \varepsilon\,\rho_r(m_p)\cdot Jm_p<0 .
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+At \(r=r_q\), the two incident selected axes lie on opposite horizontal sides
+because \(q\) is a side-transition index.  The clean-cycle hypotheses behind
+Corollary~\ref{cor:clean-tilted-cycles-torque-gated-ratio-inversion} rule out
+outside angular compensation at this vertex, so
+Corollary~\ref{cor:isolated-normal-turning-torque-opposition} applies.
+
+By Corollary~\ref{cor:nonadjacent-singleton-adjacent-tangential-work}, the
+high complementary edge satisfies
+\[
+  |t_h|>\frac1{\sqrt2}.
+\]
+Since \(m_h\) is transported with \(Q_r\), its incident torque arm \(\tau_h\)
+has the common tangential sign.  Indeed,
+Corollary~\ref{cor:transported-torque-arms-tangential-offsets} gives
+\[
+  \tau_h=t_h-S_h,\qquad |S_h|\leq\frac1{\sqrt2},
+\]
+and \(t_h=\varepsilon |t_h|\), so
+\[
+  \varepsilon\tau_h
+  =
+  |t_h|-\varepsilon S_h
+  \geq
+  |t_h|-|S_h|
+  >0 .
+\]
+The isolated torque-arm opposition therefore forces the singleton torque arm
+\(\tau_p\) to be nonzero with the opposite sign:
+\[
+  \varepsilon\tau_p<0 .
+\]
+
+If \(m_p\) is transported with \(Q_r\), then
+Corollary~\ref{cor:transported-torque-arms-tangential-offsets} writes
+\[
+  \tau_p=t_p-S_p.
+\]
+All tangential coefficients in the clean cycle have sign \(\varepsilon\), so
+\(t_p=\varepsilon |t_p|\).  The inequality
+\(\varepsilon\tau_p<0\) becomes
+\[
+  |t_p|-\varepsilon S_p<0,
+\]
+which is the first conclusion.
+
+If \(m_p\) is not transported with \(Q_r\), then by the definition of the
+fixed-normal torque arm in
+Corollary~\ref{cor:isolated-normal-turning-torque-opposition},
+\[
+  \tau_p=\rho_r(m_p)\cdot Jm_p.
+\]
+The same sign inequality \(\varepsilon\tau_p<0\) gives the second conclusion.
+\end{proof}

@@ -126,6 +126,14 @@ the side-transition vertices.
    \(1/\sqrt2\) total \(\ell\)-weighted horizontal work.  The next contact
    realization step should use these two realized high-work gates together
    with the shallow internal complementary run.
+6. **High-transport singleton gate.**  At either singleton side transition,
+   `cor:high-transport-singleton-gates-constrain-small-edge` says that if the
+   high adjacent complementary normal is transported by the turning square,
+   the small singleton edge must supply the opposite torque: either
+   \(\varepsilon S_p>|t_p|\) in the transported-small case, or an exported
+   support offset of opposite sign.  This is the first local constraint that
+   couples the high gate to the singleton edge rather than treating the high
+   edge alone.
 
 The most promising first TeX lemma is a local side-transition statement:
 

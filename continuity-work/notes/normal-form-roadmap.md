@@ -402,6 +402,12 @@ What is known:
   \(1/\sqrt2<|t_q|\leq\ell_q\), have \(X_q\geq1/2\), and carry more than
   \(1/\sqrt2\) total \(\ell\)-weighted horizontal work as well as
   \(|t|\)-weighted work;
+- `cor:high-transport-singleton-gates-constrain-small-edge` is the local
+  singleton-gate torque consequence: at either singleton side transition, if
+  the high complementary edge is transported by the turning square, then the
+  small singleton edge must either have a transported support correction
+  satisfying \(\varepsilon S_p>|t_p|\), or, if exported, a fixed-normal
+  support offset of sign opposite to the common tangential sign;
 - `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
   cycle-level split: every clean tilted cycle of length at least three has
   either a support-constrained large side gate, two distinct small
@@ -665,7 +671,11 @@ near-verticality is internal.  After phantom pruning this becomes
 `cor:phantom-pruned-buried-singletons-high-adjacent-work`: the same two
 transition-adjacent edges also spend more than \(1/\sqrt2\) of
 \(\ell\)-weighted horizontal work, with \(1/\sqrt2<|t_q|\leq\ell_q\) on each
-edge.
+edge.  The first local torque consequence is
+`cor:high-transport-singleton-gates-constrain-small-edge`: if one of those
+high adjacent normals is transported by the turning square, the singleton
+edge at that gate must carry either a dominating transported support
+correction or an exported support offset with the opposite sign.
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely

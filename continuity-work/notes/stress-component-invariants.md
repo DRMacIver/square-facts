@@ -187,6 +187,11 @@ Tilted-cycle branch:
   complementary edges have \(1/\sqrt2<|t_q|\leq\ell_q\), horizontal component
   at least \(1/2\), and more than \(1/\sqrt2\) total \(\ell\)-weighted
   horizontal work;
+- `cor:high-transport-singleton-gates-constrain-small-edge` records the
+  corresponding local torque gate: whenever such a high adjacent edge is
+  transported with the turning square, isolated angular balance forces the
+  small singleton edge to supply either a dominating transported support
+  correction or an exported opposite-sign support offset;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
