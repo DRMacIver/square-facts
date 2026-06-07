@@ -839,6 +839,25 @@ discontinuity of \(\mathcal T_k\) at \(a\) would have to be a left jump.
 This is impossible by Corollary~\ref{cor:no-jumps-below-unit-width}.
 \end{proof}
 
+\begin{corollary}[Thresholds are continuous up to unit width]
+\label{cor:thresholds-continuous-up-to-unit-width}
+For every \(k\geq1\), the function \(\mathcal T_k\) is continuous at every
+\[
+  a\in[0,1].
+\]
+\end{corollary}
+
+\begin{proof}
+Continuity on \([0,1)\) is
+Corollary~\ref{cor:thresholds-continuous-below-unit-width}.  It remains only
+to treat \(a=1\).  For \(k=1\), this is immediate from
+\(\mathcal T_1\equiv0\).  For \(k\geq2\), Proposition~\ref{prop:all-k-exact-strip-thresholds}
+gives an explicit formula for \(\mathcal T_k(a)\) on
+\([1/\sqrt2,1]\), and that formula is continuous at \(1\) from the left.
+Proposition~\ref{prop:threshold-right-continuity} gives right-continuity at
+\(1\).  Hence \(\mathcal T_k\) is continuous at \(1\).
+\end{proof}
+
 \begin{corollary}[Inactive minimizers have unit width]
 \label{cor:inactive-minimizers-have-unit-width}
 Let a \(k\)-packing have horizontal center span \(A>0\), vertical center span

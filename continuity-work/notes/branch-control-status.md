@@ -130,8 +130,9 @@ The useful remaining obligations are:
    (`lem:non-rising-tight-contacts-horizontal-work`), and therefore no jump
    width below `1` is possible (`cor:no-jumps-below-unit-width`).  In
    particular every threshold is continuous on `[0,1)`
-   (`cor:thresholds-continuous-below-unit-width`), and every positive-width
-   inactive minimizer has width at least `1`
+   (`cor:thresholds-continuous-below-unit-width`), and the exact strip formula
+   adds continuity at `1` (`cor:thresholds-continuous-up-to-unit-width`).
+   Every positive-width inactive minimizer has width at least `1`
    (`cor:inactive-minimizers-have-unit-width`).
 
 5. Use exact algebraic data and resultants only as filters.

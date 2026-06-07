@@ -319,6 +319,8 @@ remove it.  The non-rising contact is horizontally substantial:
 separation at least `1`, so `cor:no-jumps-below-unit-width` rules out jumps
 with width below `1`.  Thus `cor:thresholds-continuous-below-unit-width`
 proves all thresholds continuous on `[0,1)`, and
+`cor:thresholds-continuous-up-to-unit-width` adds the endpoint `1` using the
+exact strip formula there.  Also,
 `cor:inactive-minimizers-have-unit-width` says any inactive-minimizer witness
 must have positive span at least `1`.
 

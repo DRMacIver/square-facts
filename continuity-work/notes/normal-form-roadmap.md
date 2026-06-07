@@ -931,7 +931,9 @@ The geometric strengthening
 least one unit of horizontal center separation.  Consequently
 `cor:no-jumps-below-unit-width` rules out all jump widths below `1`, and
 `cor:thresholds-continuous-below-unit-width` gives a genuine continuity region
-for every threshold on `[0,1)`.  Equivalently,
+for every threshold on `[0,1)`.  Combining this with the exact strip formula
+at the endpoint gives `cor:thresholds-continuous-up-to-unit-width`: every
+threshold is continuous on `[0,1]`.  Equivalently,
 `cor:inactive-minimizers-have-unit-width` says every positive-width inactive
 width minimizer has span at least `1`, while
 `cor:minimal-bad-witnesses-unit-horizontal-contact-span` puts the sharper
