@@ -127,6 +127,9 @@ chapter.
 - `notes/atlas-empirical-jump-search.md`: atlas lower-bound scan for large
   empirical threshold drops that may indicate squeezable witness gaps, sharp
   gradients, or possible discontinuity candidates.
+- `scripts/check_cell_squeezable.py`: fast read-only check for whether a grid
+  cell's current best-known atlas count has committed witness evidence of a
+  left squeeze.
 - `notes/literature-leads.md`: targeted literature pass and citation leads.
 - `notes/web-search-2026-06-07.md`: focused follow-up literature search on
   algebraic branch control, semialgebraic optimization, and hard-particle
