@@ -173,6 +173,9 @@ Tilted-cycle branch:
 - `cor:singleton-near-verticality-adjacent-or-buried` splits that endpoint
   into the transition-adjacent near-vertical gate and the buried case where an
   internal complementary run has total horizontal lean below \(\sqrt2-1\);
+- `cor:singleton-near-verticality-side-class-refinement` records that the
+  buried case is only an \(I_+\) singleton phenomenon; an \(I_-\) singleton
+  instead gives total transition-adjacent complementary lean below \(1\);
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation

@@ -11,8 +11,9 @@ The relevant TeX package is now:
 - `cor:clean-side-transitions-small-or-support-constrained`;
 - `cor:clean-tilted-cycles-large-support-or-repeated-small-gates`;
 - `cor:clean-tilted-cycles-three-gate-branches`;
-- `cor:triangular-singleton-residual-impossible`.
+- `cor:triangular-singleton-residual-impossible`;
 - `cor:singleton-near-verticality-adjacent-or-buried`.
+- `cor:singleton-near-verticality-side-class-refinement`.
 
 In a clean one-sign tilted cycle of length at least three, at least one of the
 following occurs.
@@ -41,6 +42,15 @@ at least four, and the whole internal run has total horizontal lean
 \]
 This is much stronger than merely having one \(X_q<1/2\), but it is not a
 local side-transition statement.
+
+The side-class refinement says more precisely:
+
+- if the singleton edge is on the \(|t|\)-winning side \(I_-\), then the two
+  transition-adjacent complementary edges have total horizontal lean below
+  \(1\);
+- if the singleton edge is on the \(\ell\)-winning side \(I_+\), then either
+  a transition-adjacent complementary edge is near vertical, or the buried
+  internal run has total horizontal lean \(<\sqrt2-1\).
 
 ## What This Means
 
@@ -87,3 +97,13 @@ This only attacks the adjacent branch.  The buried branch needs a different
 lemma: a complementary subrun whose total horizontal lean is \(<\sqrt2-1\)
 should either admit a direct local squeeze or force a nearby side-transition
 gate after contracting nearly vertical internal contacts.
+
+There is a caveat.  The current double-transport lemma
+`cor:clean-transported-side-transitions-small-tangency` only obstructs a side
+transition when both adjacent tangencies are larger than \(1/\sqrt2\).  A
+singleton gate already has the small singleton edge \(p\), so near-verticality
+of the other incident edge does not by itself contradict double transport.
+The adjacent-gate target needs one extra input, for example a sharper support
+offset estimate on the near-vertical edge, a sign restriction from the side
+class, or a way of coupling the two side-transition vertices across the
+singleton edge.

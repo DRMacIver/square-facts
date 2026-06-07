@@ -252,7 +252,10 @@ near-vertical complementary axis.  The focused target note is
 `cor:singleton-near-verticality-adjacent-or-buried` is important: the
 near-vertical complementary axis is either adjacent to a side-transition gate,
 or lies in an internal complementary run whose total horizontal lean is
-\(<\sqrt2-1\).
+\(<\sqrt2-1\).  The side-class refinement
+`cor:singleton-near-verticality-side-class-refinement` shows that the buried
+case only occurs with the singleton edge on the \(\ell\)-winning side; an
+\(|t|\)-winning singleton has total adjacent complementary lean below \(1\).
 
 ### 5. Dual Height-Slack Certificate
 

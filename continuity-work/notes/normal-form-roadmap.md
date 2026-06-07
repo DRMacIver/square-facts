@@ -385,6 +385,10 @@ What is known:
   near-verticality: either a transition-adjacent complementary edge has
   \(X<1/2\), or the near-verticality is buried in an internal complementary
   run with total horizontal lean \(<\sqrt2-1\);
+- `cor:singleton-near-verticality-side-class-refinement` separates the same
+  endpoint by side class: an \(I_-\) singleton gives adjacent total lean
+  \(<1\), while an \(I_+\) singleton either has adjacent near-verticality or
+  the buried \(<\sqrt2-1\) internal run;
 - `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
   cycle-level split: every clean tilted cycle of length at least three has
   either a support-constrained large side gate, two distinct small
@@ -611,6 +615,11 @@ singleton side excursion.  The first post-residual split,
 `cor:singleton-near-verticality-adjacent-or-buried`, says that either the
 near-vertical axis is adjacent to one of those gates, or it lies in an
 internal complementary run whose total horizontal lean is \(<\sqrt2-1\).
+The side-class version
+`cor:singleton-near-verticality-side-class-refinement` shows that the buried
+case occurs only with the singleton edge on the \(\ell\)-winning side; the
+\(|t|\)-winning singleton case always has the two transition-adjacent
+complementary leans summing to less than one.
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely
