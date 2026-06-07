@@ -625,14 +625,19 @@ segments  worst margin       n^2 overlap       log-log slope  worst pair  max sp
 32        -1.86506730893e-5  0.0190982892434   -1.6486708773  12-15       3 x 4
 64        -6.66610155431e-6  0.0273043519664   -1.4843124959  12-15       3 x 4
 128       -2.66670228044e-6  0.0436912501627   -1.3217865297  12-15       3 x 4
+256       -1.16657007487e-6  0.0764523364269   --             12-15       3 x 4
+512       -5.41565436718e-7  0.141968129843    -1.1070653988  12-15       3.00000000662 x 4
 ```
 
 This is the same pattern as rank 6: a fixed endpoint and a persistent
-single-pair chord error that decreases under waypoint refinement.  It is still
-not a sampled collision-free path.  For ranks 4 and 5, the same sequential
-waypoint LP fails already at the first intermediate waypoint for all tested
-segment counts, so their endpoint fits require a different intermediate chart
-or additional degrees of freedom.
+single-pair chord error that decreases under waypoint refinement.  The
+extended `256` and `512` segment rows keep the absolute overlap shrinking, but
+the scaled overlap grows, so this is evidence for a nearby smooth branch rather
+than a clean quadratic convergence law.  It is still not a sampled
+collision-free path.  For ranks 4 and 5, the same sequential waypoint LP fails
+already at the first intermediate waypoint for all tested segment counts, so
+their endpoint fits require a different intermediate chart or additional
+degrees of freedom.
 
 The rank 6 endpoint obstruction is concentrated in the path rather than the
 endpoint.  A sequential waypoint probe chooses fixed-orientation LP waypoints
@@ -653,12 +658,17 @@ segments  worst margin       n^2 overlap       log-log slope  worst pair  max sp
 32        -1.51865151126e-5  0.0155509914753   -1.8088420156  20-26       5 x 4.95
 64        -4.75264108557e-6  0.0194668178865   -1.6759894889  20-26       5 x 4.95
 128       -1.66786990019e-6  0.0273263804447   -1.5107226971  20-26       5 x 4.95
+256       -6.62147483066e-7  0.0433944974502   --             21-28       5 x 4.95
+512       -3.07315249026e-7  0.0805608486407   -1.1074332353  23-30       5 x 4.95
 ```
 
 The endpoint in this sequential branch reaches `4.99 x 4.95` with only
 roundoff-scale endpoint overlap.  The finite straight-segment paths are still
 invalid, but the overlap shrinks quickly under refinement and is always the
-same boundary/residual contact.  This is useful evidence for a continuous
+same type of boundary/residual interface contact.  In the extended `256` and
+`512` segment runs the active pair moves along that interface (`21-28`, then
+`23-30`), so the obstruction is better viewed as an active contact chain than
+as a single isolated bad pair.  This is useful evidence for a continuous
 nonlinear branch through the rank 6 endpoint, but it is not yet a sampled
 collision-free path or a proof.
 
