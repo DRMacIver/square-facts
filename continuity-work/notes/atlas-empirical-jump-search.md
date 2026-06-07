@@ -348,6 +348,52 @@ This removes the apparent vertical jump at the level of known threshold
 envelopes.  It is not, however, a continuous path in configuration space
 between the two constructions.
 
+A direct height-relaxed continuation attempt from the right-hand selected
+packings did not turn these partial-open envelopes into labelled paths:
+
+```sh
+python3 continuity-work/scripts/height_relaxed_bridge_probe.py \
+  --ranks 29,30,36,42 --steps 10 --seconds 2 \
+  --summary-csv build/continuity-work/height-relaxed-partial-open.csv \
+  --out-dir build/continuity-work/height-relaxed-partial-open
+
+python3 continuity-work/scripts/probe_height_relaxed_paths.py \
+  --input-dir build/continuity-work/height-relaxed-partial-open \
+  --output build/continuity-work/height-relaxed-partial-open-path-audit.csv \
+  --samples 101
+```
+
+No run crossed the left grid.  The best widths at the left height cap were:
+
+```text
+rank  best width      left width  sampled path margin
+29    4.98406943553   4.98       -2.83e-4
+30    2.98325648730   2.98       -9.92e-4
+36    4.98673852442   4.98       -2.66e-4
+42    4.98929311285   4.98       -1.14e-1
+```
+
+A more expensive 20-step, 8-second-per-step rerun for the two sheared-grid
+partial cases improved the terminal widths, but still did not cross:
+
+```sh
+python3 continuity-work/scripts/height_relaxed_bridge_probe.py \
+  --ranks 30,36 --steps 20 --seconds 8 --seed 20260610 \
+  --summary-csv build/continuity-work/height-relaxed-partial-open-sheared-refined.csv \
+  --out-dir build/continuity-work/height-relaxed-partial-open-sheared-refined
+
+python3 continuity-work/scripts/probe_height_relaxed_paths.py \
+  --input-dir build/continuity-work/height-relaxed-partial-open-sheared-refined \
+  --output build/continuity-work/height-relaxed-partial-open-sheared-refined-path-audit.csv \
+  --samples 101
+```
+
+The refined outputs reached width `2.98138254479` for rank 30 and
+`4.98443758365` for rank 36, with sampled labelled-path margins
+`-1.64e-4` and `-7.02e-4` respectively.  Thus this particular continuation
+strategy failed even in the easiest partial-open cases.  It does not rule out
+a different path connecting the left-source construction to the right branch.
+
 The original 6 boundary-stack jumps have explicit local left families, all
 from the tilted-boundary construction.  These rule out interpreting the right
 endpoint as a locally isolated wall for that construction, but the simple
