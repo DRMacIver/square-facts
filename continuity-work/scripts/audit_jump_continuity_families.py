@@ -7,6 +7,7 @@ small menu of conservative deformation tests:
 
 * source-specific analytic sheared-grid branches;
 * source-specific analytic diagonal-chain branches;
+* source-specific layered-end row-offset branches;
 * rigid rotation of the selected formula witness;
 * already-known local tilted-boundary-stack squeezes;
 * height-relaxed width-tightener bridge probes;
@@ -24,6 +25,7 @@ import json
 import math
 import re
 import sys
+import warnings
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -33,6 +35,12 @@ if str(SCRIPT_DIR) not in sys.path:
 
 from cell_squeeze_common import WitnessRecord, read_atlas
 from cell_squeeze_formulas import formula_record_for_cell
+
+try:
+    from scipy.optimize import linprog, minimize_scalar
+except ImportError:  # pragma: no cover - optional exploratory dependency.
+    linprog = None
+    minimize_scalar = None
 
 
 @dataclass(frozen=True)
@@ -183,6 +191,188 @@ def diagonal_chain_audit(jump: Jump, samples: int, endpoint_tolerance: float) ->
         jump,
         heights,
         "analytic-diagonal-chain",
+        endpoint_tolerance=endpoint_tolerance,
+    )
+
+
+def layered_ends_lengths(jump: Jump) -> list[int] | None:
+    match = re.fullmatch(
+        r"layered_ends:m=(\d+),e0=(\d+),e1=(\d+),rows=(\d+),D=(\d+),"
+        r"w=\((\d+),(\d+)\)",
+        jump.source,
+    )
+    if match is None:
+        return None
+    interior_length = int(match.group(1))
+    first_length = int(match.group(2))
+    last_length = int(match.group(3))
+    rows = int(match.group(4))
+    if rows < 2:
+        return None
+    return [first_length] + [interior_length] * (rows - 2) + [last_length]
+
+
+def layered_end_lp_height(
+    lengths: list[int], width_cap: float, theta: float
+) -> float | None:
+    if linprog is None:
+        return None
+
+    rows = len(lengths)
+    alpha_offset = 0
+    xmin_index = rows
+    xmax_index = rows + 1
+    ymin_index = rows + 2
+    ymax_index = rows + 3
+    variable_count = rows + 4
+
+    cos_theta = math.cos(theta)
+    sin_theta = math.sin(theta)
+
+    objective = [0.0] * variable_count
+    objective[ymin_index] = -1.0
+    objective[ymax_index] = 1.0
+
+    constraints: list[list[float]] = []
+    bounds: list[float] = []
+
+    for row, length in enumerate(lengths):
+        for column in (0, length - 1):
+            x_constant = cos_theta * column - sin_theta * row
+            y_constant = sin_theta * column + cos_theta * row
+
+            # x <= xmax
+            constraint = [0.0] * variable_count
+            constraint[alpha_offset + row] = cos_theta
+            constraint[xmax_index] = -1.0
+            constraints.append(constraint)
+            bounds.append(-x_constant)
+
+            # xmin <= x
+            constraint = [0.0] * variable_count
+            constraint[alpha_offset + row] = -cos_theta
+            constraint[xmin_index] = 1.0
+            constraints.append(constraint)
+            bounds.append(x_constant)
+
+            # y <= ymax
+            constraint = [0.0] * variable_count
+            constraint[alpha_offset + row] = sin_theta
+            constraint[ymax_index] = -1.0
+            constraints.append(constraint)
+            bounds.append(-y_constant)
+
+            # ymin <= y
+            constraint = [0.0] * variable_count
+            constraint[alpha_offset + row] = -sin_theta
+            constraint[ymin_index] = 1.0
+            constraints.append(constraint)
+            bounds.append(y_constant)
+
+    constraint = [0.0] * variable_count
+    constraint[xmax_index] = 1.0
+    constraint[xmin_index] = -1.0
+    constraints.append(constraint)
+    bounds.append(width_cap)
+
+    variable_bounds = [(None, None)] * variable_count
+    variable_bounds[0] = (0.0, 0.0)
+
+    result = linprog(
+        objective,
+        A_ub=constraints,
+        b_ub=bounds,
+        bounds=variable_bounds,
+        method="highs",
+    )
+    if not result.success:
+        return None
+    return float(result.fun)
+
+
+def layered_end_min_height(
+    lengths: list[int], width_cap: float, angle_samples: int
+) -> float | None:
+    if linprog is None or minimize_scalar is None:
+        return None
+
+    lower = 1.0e-6
+    upper = math.pi / 2.0 - 1.0e-6
+    best: tuple[float, float] | None = None
+    for index in range(angle_samples):
+        theta = lower + index * (upper - lower) / (angle_samples - 1)
+        height = layered_end_lp_height(lengths, width_cap, theta)
+        if height is not None and math.isfinite(height):
+            if best is None or height < best[0]:
+                best = (height, theta)
+    if best is None:
+        return None
+
+    _, theta = best
+    step = (upper - lower) / (angle_samples - 1)
+    bracket_low = max(lower, theta - 2.0 * step)
+    bracket_high = min(upper, theta + 2.0 * step)
+
+    def objective(candidate_theta: float) -> float:
+        height = layered_end_lp_height(lengths, width_cap, candidate_theta)
+        if height is None:
+            return float("inf")
+        return height
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        refined = minimize_scalar(
+            objective,
+            bounds=(bracket_low, bracket_high),
+            method="bounded",
+            options={"xatol": 1.0e-12},
+        )
+    if refined.success and math.isfinite(float(refined.fun)):
+        return float(refined.fun)
+    return best[0]
+
+
+def layered_ends_audit(
+    jump: Jump, samples: int, angle_samples: int, endpoint_tolerance: float
+) -> Audit | None:
+    lengths = layered_ends_lengths(jump)
+    if lengths is None:
+        return None
+    if linprog is None or minimize_scalar is None:
+        return Audit(
+            jump.rank,
+            jump.k,
+            jump.source,
+            "unresolved",
+            "lp-layered-end-offsets",
+            None,
+            None,
+            None,
+            "scipy is unavailable, so the layered-end row-offset LP was skipped",
+        )
+
+    heights = []
+    for index in range(samples):
+        fraction = index / (samples - 1)
+        a = jump.a_left + fraction * (jump.a_right - jump.a_left)
+        height = layered_end_min_height(lengths, a, angle_samples)
+        if height is None:
+            return Audit(
+                jump.rank,
+                jump.k,
+                jump.source,
+                "not-bridged-by-tested-family",
+                "lp-layered-end-offsets",
+                None,
+                None,
+                None,
+                "no sampled row-offset layered-end placement fits the sampled width",
+            )
+        heights.append((a, height))
+    return bridge_status(
+        jump,
+        heights,
+        "lp-layered-end-offsets",
         endpoint_tolerance=endpoint_tolerance,
     )
 
@@ -480,6 +670,12 @@ def audit_jump(
     for source_audit in (
         sheared_grid_audit(jump, args.samples, args.endpoint_tolerance),
         diagonal_chain_audit(jump, args.samples, args.endpoint_tolerance),
+        layered_ends_audit(
+            jump,
+            args.samples,
+            args.lp_angle_samples,
+            args.endpoint_tolerance,
+        ),
     ):
         if source_audit is not None and source_audit.status in {
             "continuous-bridge",
@@ -530,6 +726,14 @@ def audit_jump(
     if analytic is not None:
         return analytic
     analytic = diagonal_chain_audit(jump, args.samples, args.endpoint_tolerance)
+    if analytic is not None:
+        return analytic
+    analytic = layered_ends_audit(
+        jump,
+        args.samples,
+        args.lp_angle_samples,
+        args.endpoint_tolerance,
+    )
     if analytic is not None:
         return analytic
     if jump.classification == "squeezable-tilted-boundary":
@@ -627,12 +831,15 @@ def parser() -> argparse.Namespace:
     )
     argument_parser.add_argument("--samples", type=int, default=21)
     argument_parser.add_argument("--angle-samples", type=int, default=6000)
+    argument_parser.add_argument("--lp-angle-samples", type=int, default=161)
     argument_parser.add_argument("--endpoint-tolerance", type=float, default=1.0e-9)
     args = argument_parser.parse_args()
     if args.samples < 2:
         argument_parser.error("--samples must be at least 2")
     if args.angle_samples < 100:
         argument_parser.error("--angle-samples must be at least 100")
+    if args.lp_angle_samples < 10:
+        argument_parser.error("--lp-angle-samples must be at least 10")
     return args
 
 
