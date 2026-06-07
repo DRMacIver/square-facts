@@ -13,6 +13,12 @@ theorem turned up; the useful citations instead support the existing split
 between semialgebraic branch control and stress/jamming-style local
 obstruction.
 
+For the second focused pass on exact square-packing methods, piercing,
+unavoidable sets, and validated computation, see
+`web-search-2026-06-07-exact-packing.md`.  Its main conclusion is the same:
+these sources are useful guardrails and citation leads, but they do not replace
+the local squeeze/stress proof.
+
 ## Summary
 
 No direct result on continuity of the center-rectangle thresholds was found.

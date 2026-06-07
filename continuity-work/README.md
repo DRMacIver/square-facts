@@ -122,3 +122,6 @@ chapter.
 - `notes/web-search-2026-06-07.md`: focused follow-up literature search on
   algebraic branch control, semialgebraic optimization, and hard-particle
   topology.
+- `notes/web-search-2026-06-07-exact-packing.md`: second focused literature
+  search on exact square-packing methods, piercing/unavoidable-set leads, and
+  rigorous interval certification.
