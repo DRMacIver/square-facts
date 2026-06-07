@@ -921,6 +921,12 @@ nearby exact \((k-1)\)-packing collars: if the missing square can be inserted
 or traded along a continuous lower-threshold family, the first jump is ruled
 out.
 
+There is also a local affine-squeeze diagnostic:
+`cor:minimal-bad-witnesses-have-non-rising-contact` says that the algebraic
+minimal-bad witness must contain a contact for which every tight separating
+axis is non-rising under vertical stretch.  Thus any candidate survivor cannot
+have all contacts opened by the fixed-orientation affine squeeze criterion.
+
 ## Current Best Attack Order
 
 1. **Import rigidity language.**

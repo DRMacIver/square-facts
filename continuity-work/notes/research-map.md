@@ -310,6 +310,11 @@ shelf heights `B<Y`, a uniform exact `(k-1)` collar immediately left of the
 wall throughout the whole interval `[B,Y]`, and a regularized chart carrying
 either a tilted selected-axis cycle or an all-horizontal spanning stress
 component.  This is the current best normal form for a minimal bad threshold.
+The affine-squeeze diagnostic
+`cor:minimal-bad-witnesses-have-non-rising-contact` adds that such a witness
+must contain a contact whose every tight separating axis is non-rising under
+vertical stretch; otherwise the fixed-orientation affine squeeze test would
+remove it.
 
 ## Anti-Direction
 

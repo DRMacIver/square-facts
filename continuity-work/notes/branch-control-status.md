@@ -122,12 +122,17 @@ The useful remaining obligations are:
    They can rule out proposed counterexample shapes when lower capacities are
    known, but they do not by themselves eliminate inactive minimizers.
 
-4. Use exact algebraic data and resultants only as filters.
+4. Use the affine-squeeze diagnostics as filters.
+   A minimal bad witness must have a non-rising contact
+   (`cor:minimal-bad-witnesses-have-non-rising-contact`), so any candidate
+   whose contacts all rise under vertical stretch is not a survivor.
+
+5. Use exact algebraic data and resultants only as filters.
    Discriminants or resultants may locate branch walls, but a branch wall is
    allowed by semialgebraic geometry.  The wall still needs a squeeze,
    impossible stress certificate, or explicit counterexample.
 
-5. Reserve interval computation for tiny survivor families.
+6. Reserve interval computation for tiny survivor families.
    The literature on rigorous interval packing suggests this can certify a
    small motif, but it is not a good substitute for the current reductions.
 

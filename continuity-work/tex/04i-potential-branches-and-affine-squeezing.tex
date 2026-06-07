@@ -743,6 +743,41 @@ left-squeezable.  This contradicts the same left-limit exclusion used in
 Proposition~\ref{prop:jump-wall-obstruction}.
 \end{proof}
 
+\begin{corollary}[Minimal bad witnesses have a non-rising contact]
+\label{cor:minimal-bad-witnesses-have-non-rising-contact}
+Let \(P\) be the algebraic inactive-minimizer packing supplied by
+Corollary~\ref{cor:minimal-bad-thresholds-saturated-stress-birth-witnesses}
+for a least discontinuous threshold \(\mathcal T_k\).  Write its centers as
+\[
+  P_i=(x_i,y_i).
+\]
+Then there is a contacting pair \(i,j\) such that every tight separating side
+axis \(n\), oriented so that
+\[
+  (P_j-P_i)\cdot n\geq0,
+\]
+satisfies
+\[
+  (y_j-y_i)n_y\leq0 .
+\]
+In particular, the witness cannot satisfy the positive-vertical-contact
+criterion of Corollary~\ref{cor:positive-vertical-contact-squeezing}.
+\end{corollary}
+
+\begin{proof}
+Use the notation of
+Corollary~\ref{cor:minimal-bad-thresholds-saturated-stress-birth-witnesses}:
+\[
+  A>0,\qquad b<B<Y<c .
+\]
+The packing \(P\) has centers in \(R_{A,Y}\), because its vertical center span
+is at most \(B<Y\), and it has horizontal center span exactly \(A\).  Since
+\(Y\in(b,c)\), Corollary~\ref{cor:jump-wall-non-rising-contact} applies to
+this packing at the shelf height \(Y\).  It gives the asserted contacting
+pair.  If the positive-vertical-contact criterion held for \(P\), the same
+corollary would be contradicted.
+\end{proof}
+
 \begin{remark}[Why a global affine squeeze is not enough]
 \label{rem:affine-squeeze-obstruction}
 One tempting strategy is to apply a near-identity affine map that contracts the
@@ -758,4 +793,3 @@ The tilted-grid examples above avoid this obstruction by changing the square
 orientations and the contact geometry together; they are not obtained by
 inscribing unit squares in a globally squeezed image of the old packing.
 \end{remark}
-
