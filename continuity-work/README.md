@@ -128,3 +128,6 @@ chapter.
 - `notes/web-search-2026-06-07-exact-packing.md`: second focused literature
   search on exact square-packing methods, piercing/unavoidable-set leads, and
   rigorous interval certification.
+- `notes/web-search-2026-06-07-contact-polynomial-rectangles.md`: focused
+  literature search on fixed contact types, polynomial-root branch data, and
+  rectangle width parameters.

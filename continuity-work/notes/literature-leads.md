@@ -19,6 +19,13 @@ unavoidable sets, and validated computation, see
 these sources are useful guardrails and citation leads, but they do not replace
 the local squeeze/stress proof.
 
+For the third focused pass on the user's fixed-contact-graph polynomial-root
+question for rectangles, see
+`web-search-2026-06-07-contact-polynomial-rectangles.md`.  Its conclusion is
+that a full active chart gives a semialgebraic, piecewise algebraic branch
+picture, but a bare contact graph is too coarse and the resulting algebraic
+bookkeeping does not prove continuity.
+
 ## Summary
 
 No direct result on continuity of the center-rectangle thresholds was found.
