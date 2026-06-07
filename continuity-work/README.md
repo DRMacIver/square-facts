@@ -158,6 +158,9 @@ chapter.
 - `scripts/enumerate_subset_fits.py`: for witness-subset jump candidates,
   enumerates same-size subsets of the parent witness that fit the right-hand
   jump rectangle, useful for checking whether a selected subset is forced.
+- `scripts/partial_open_bridge_envelopes.py`: refines partial-open bridges by
+  computing the crossing point where the right-hand family drops below the
+  left threshold, giving a continuous two-family threshold envelope.
 - `scripts/squeeze_atlas_lowers.py`: opt-in updater that reconstructs current
   atlas lower-bound placements, optionally runs the width tightener on them,
   and proposes smaller-grid lower rows with dirty-cell fixed-point tracking.

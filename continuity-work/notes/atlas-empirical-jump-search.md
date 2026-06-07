@@ -320,6 +320,31 @@ under that threshold at the left endpoint itself.  Thus the apparent atlas
 drop is explained on most of the open interval, but the left endpoint is still
 covered by some other known construction.
 
+The crossing locations are refined by:
+
+```sh
+python3 continuity-work/scripts/partial_open_bridge_envelopes.py \
+  --output build/continuity-work/partial-open-bridge-envelopes.csv
+```
+
+This reports:
+
+```text
+rank  left source                  left gap       crossing a     crossing offset
+29    alternating_45_chain         0.0267661581   4.982328773    0.00232877277
+30    tiled_corner_center:2x1      0.00254373871  2.980283087    0.000283087392
+36    lattice_average:D=2,w=(1,1)  0.0307822223   4.982621559    0.00262155860
+42    tiled_corner_center:4x2      0.00946018060  4.980981852    0.000981851963
+```
+
+Here `left gap` is the amount by which the right-hand family exceeds the left
+empirical threshold at the left grid endpoint.  A continuous upper envelope for
+the empirical threshold is obtained by keeping the left-source construction at
+height `T_left` until the listed crossing, then following the right-hand family.
+This removes the apparent vertical jump at the level of known threshold
+envelopes.  It is not, however, a continuous path in configuration space
+between the two constructions.
+
 The 6 boundary-stack jumps have explicit local left families, all from the
 tilted-boundary construction.  These rule out interpreting the right endpoint
 as a locally isolated wall for that construction, but the squeeze is too small
