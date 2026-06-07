@@ -430,6 +430,10 @@ What is known:
   square-boundary contact, then its tangential coefficient satisfies
   `|t_q| <= ell_q`.  Thus any edge with `|t_q| > ell_q` is a phantom tight
   separator rather than contact geometry;
+- `lem:phantom-tight-separators-can-be-made-inactive` makes the previous
+  diagnostic actionable: when `|t_q| > ell_q`, the quarter-turned side axis is
+  a strict separator for the same pair, so a replacement side-axis chart can
+  make that pair inactive and remove it from that chart's active clearances;
 - every tilted stressed bridge is impossible, so tilted stressed edges live in
   cyclic cores;
 - every nontrivial stress-support component carries positive exposed load on
@@ -571,8 +575,11 @@ The relaxed scalar witness in `tilted-cycle-relaxed-models.md` also shows that
 large gates are not forced by the scalar identities: all side transitions can
 have one small adjacent tangency.  It also fails the new
 projection-realization filter on one edge, where `|t_q|/ell_q > 1`; so the
-next contact-realization split is between true-contact tilted cycles and
-cycles using at least one phantom tight separator.  Thus the next split is
+next contact-realization split is between projection-realized tilted cycles
+and charts using at least one phantom tight separator.  The pruning lemma says
+phantom separators can be made inactive by changing the selected side-axis
+alternative; the remaining proof obligation is to preserve the branchwise
+stress obstruction while making these replacements.  Thus the next split is
 genuine and is now recorded by
 `cor:clean-tilted-cycles-large-support-or-repeated-small-gates`: either a
 clean tilted cycle has a support-constrained large side gate, or it has at

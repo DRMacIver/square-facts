@@ -87,10 +87,13 @@ survivors are no longer arbitrary:
   complementary run whose total horizontal lean is \(<\sqrt2-1\).
 - projection-realized survivor edges must satisfy \(|t_q|\leq\ell_q\).  An
   edge with \(|t_q|>\ell_q\) is not a true square-boundary contact, but a
-  phantom tight side-axis separator.  This gives a new local split: either the
-  tilted cycle is projection-realized and inherits the ratio bound on every
-  edge, or at least one stressed active equality is geometrically redundant
-  and should be attacked by a chart-pruning or replacement-separator argument.
+  phantom tight side-axis separator.  The new pruning lemma
+  `lem:phantom-tight-separators-can-be-made-inactive` says such a pair admits
+  a quarter-turned strict separator, so this active equality can be made
+  inactive in a replacement chart.  The next normal-form target is therefore
+  not just to split true contacts from phantom separators, but to show that
+  the obstruction can be carried by a chart with no phantom stressed tilted
+  edges.
 
 So the next contradiction should not be another global closure identity.  It
 should use contact realization, transport choices, or angular compensation at
@@ -116,10 +119,11 @@ the side-transition vertices.
    gates, identify the outside stressed/contact terms as a horizontal-span
    feed or as another already-normalized stress component.
 5. **Phantom tight separators.**  If a selected tilted-cycle edge has
-   \(|t_q|>\ell_q\), show that the corresponding active side-axis equality can
-   be removed from the positive stress support or replaced by the tangential
-   separator that actually keeps the squares apart.  This would let the proof
-   restrict the tilted-cycle branch to projection-realized edges.
+   \(|t_q|>\ell_q\), the corresponding active side-axis equality can already
+   be replaced by the strict quarter-turned separator.  The remaining task is
+   to propagate this chart replacement through the support-sign-regular
+   branchwise obstruction, so that the final tilted-cycle branch may assume
+   \(|t_q|\leq\ell_q\) on every positively stressed tilted edge.
 
 The most promising first TeX lemma is a local side-transition statement:
 

@@ -644,6 +644,73 @@ side-axis equality for the edge \(r_q\to r_{q+1}\), with
 \]
 \end{proof}
 
+\begin{lemma}[Phantom tight separators can be made inactive]
+\label{lem:phantom-tight-separators-can-be-made-inactive}
+Let \(Q_i,Q_j\) be two interior-disjoint unit squares with centers
+\(P_i,P_j\).  Suppose \(n\) is a side axis of one of the two squares, oriented
+so that
+\[
+  (P_j-P_i)\cdot n=h_i(n)+h_j(n).
+\]
+Write
+\[
+  \ell=(P_j-P_i)\cdot n,\qquad t=(P_j-P_i)\cdot Jn .
+\]
+If
+\[
+  |t|>\ell,
+\]
+then one of the two quarter-turned side axes \(Jn\) or \(-Jn\) gives a strict
+separating margin for the same pair.  More precisely, with
+\[
+  n'=\operatorname{sgn}(t)\,Jn,
+\]
+we have
+\[
+  (P_j-P_i)\cdot n' -h_i(n')-h_j(n')
+  =
+  |t|-\ell
+  >0 .
+\]
+Consequently, any smooth active chart that used the tight margin in direction
+\(n\) for this pair can be replaced, for this pair, by a compatible side-axis
+choice whose margin is strict at the original packing.  In that replacement
+chart, the pair contributes no active separation clearance or stress
+multiplier at the original packing.
+\end{lemma}
+
+\begin{proof}
+Since \(n\) is a side axis of one endpoint square, \(Jn\) and \(-Jn\) are also
+eligible side-axis directions for the same pair in the side-axis disjunction.
+The support radius of a square is invariant under a quarter-turn of the test
+direction:
+\[
+  h_r(Jn)=h_r(n),\qquad h_r(-Jn)=h_r(Jn).
+\]
+Thus, for \(n'=\operatorname{sgn}(t)Jn\),
+\[
+\begin{aligned}
+  (P_j-P_i)\cdot n' -h_i(n')-h_j(n')
+  &=
+  |(P_j-P_i)\cdot Jn|-h_i(Jn)-h_j(Jn)\\
+  &=
+  |t|-h_i(n)-h_j(n)\\
+  &=
+  |t|-\ell
+  >0 .
+\end{aligned}
+\]
+
+The final statement is just the chart convention of
+Lemma~\ref{lem:side-axis-charts-finite-local-cover}.  Replacing the chosen
+separating side-axis alternative for this pair by \(n'\), and choosing a
+support-sign branch compatible with the original packing, gives another
+smooth active chart through the same packing.  Since the new margin is strict,
+complementary slackness forces its multiplier to be zero in any Fritz
+John/KKT certificate for that replacement chart, and it is not one of the
+active chart clearances.
+\end{proof}
+
 \begin{corollary}[Directed tilted cycles have normal-turning vertices]
 \label{cor:directed-tilted-cycles-normal-turning}
 In the situation of
