@@ -178,3 +178,21 @@ axis-aligned boundary rows, and that short width-tightener runs from those
 witnesses did not escape to a different squeezed configuration.  The next
 useful step is either a targeted search initialized away from the boundary
 stack, or a structural upper-bound argument for the left-neighbour rectangles.
+
+An initial away-from-stack search tried the immediate left-neighbour
+rectangles:
+
+```text
+k   search rectangle   result after 20s / 256 trials
+26  3.99 x 4.72        no valid packing; best overlap 0.062528376769
+21  3.99 x 3.72        no valid packing; best overlap 0.045282782892
+26  4.99 x 3.84        no valid packing; best overlap 0.070382190689
+31  4.99 x 4.80        no valid packing; best overlap 0.072591284688
+17  2.99 x 3.88        no valid packing; best overlap 0.037556904594
+32  4.99 x 4.84        no valid packing; best overlap 0.090819285448
+```
+
+These runs used `target/release/packing-search --require-valid` and wrote
+derived candidates under `build/continuity-work/search-left-neighbor-rank*.json`.
+They did not find a squeeze, but the near misses are not certificates.  At this
+stage all six candidates remain open.
