@@ -157,6 +157,9 @@ chapter.
 - `scripts/boundary_stack_rank6_waypoint_path_probe.py`: builds sequential
   fixed-orientation LP waypoints for the rank 6 endpoint fit and audits the
   shrinking straight-segment overlap along the resulting path.
+- `scripts/boundary_stack_rank19_row_angle_probe.py`: samples independent
+  residual-row angle offsets for rank 19, confirming no improvement over the
+  common-angle near miss in the tested charts.
 - `scripts/chain_squeeze_jump_candidates.py`: repeatedly runs the local width
   tightener on formula-backed jump candidates to test whether infinitesimal
   squeezes integrate across the neighbouring grid column.
