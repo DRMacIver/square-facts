@@ -14,6 +14,9 @@ This initial version is deliberately cheap:
   strictly smaller width;
 * it reports same-``n`` descendants whose source string says they were
   tightened from the selected witness;
+* it synthesizes several formula-family atlas sources, including
+  ``axis_grid``, ``sheared_grid``, ``lattice_average``, ``lattice_exact``,
+  ``diagonal_chain``, and recursive ``n_boundary_stack`` rows;
 * it optionally runs the existing first-order/LP squeeze diagnostic on the
   selected witness, interpreted inside the requested cell.
 
@@ -24,105 +27,22 @@ tighten, certify, update atlas CSVs, or participate in atlas closure.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import math
 import sys
-from dataclasses import dataclass
 from pathlib import Path
 
-
-@dataclass(frozen=True)
-class AtlasCell:
-    a_index: int
-    b_index: int
-    a: float
-    b: float
-    lower: int
-    upper: int
-    lower_source: str
-    upper_source: str
-
-
-@dataclass(frozen=True)
-class CertificateInfo:
-    path: Path
-    valid: bool
-    witness_path: Path
-    a_index: int
-    b_index: int
-    n: int
-
-
-@dataclass(frozen=True)
-class WitnessRecord:
-    label: str
-    path: Path
-    n: int
-    declared_a: float
-    declared_b: float
-    span_width: float
-    span_height: float
-    width_index: int
-    height_index: int
-    source: str
-    valid: bool
-    square_indices: tuple[int, ...]
-    raw_squares: tuple[dict[str, object], ...]
-    certificate: CertificateInfo | None = None
-
-    def fits_direct(self, a_index: int, b_index: int) -> bool:
-        return self.width_index <= a_index and self.height_index <= b_index
-
-    def fits_swapped(self, a_index: int, b_index: int) -> bool:
-        return self.height_index <= a_index and self.width_index <= b_index
-
-    def fits_either(self, a_index: int, b_index: int) -> bool:
-        return self.fits_direct(a_index, b_index) or self.fits_swapped(
-            a_index, b_index
-        )
-
-
-@dataclass(frozen=True)
-class SelectedWitness:
-    witness: WitnessRecord
-    orientation: str
-    reason: str
-
-
-def ceil_index(value: float, scale: int) -> int:
-    return math.ceil(value * scale - 1.0e-9)
-
-
-def coordinate_to_index(value: float, scale: int) -> int:
-    return int(round(value * scale))
-
-
-def read_atlas_cell(path: Path, a_index: int, b_index: int) -> AtlasCell:
-    with path.open(newline="") as stream:
-        for raw in csv.DictReader(stream):
-            if int(raw["a_index"]) == a_index and int(raw["b_index"]) == b_index:
-                return AtlasCell(
-                    a_index=a_index,
-                    b_index=b_index,
-                    a=float(raw["a"]),
-                    b=float(raw["b"]),
-                    lower=int(raw["lower"]),
-                    upper=int(raw["upper"]),
-                    lower_source=raw["lower_source"],
-                    upper_source=raw["upper_source"],
-                )
-    raise SystemExit(f"atlas cell ({a_index},{b_index}) not found in {path}")
-
-
-def infer_scale(path: Path) -> int:
-    with path.open(newline="") as stream:
-        for raw in csv.DictReader(stream):
-            a_index = int(raw["a_index"])
-            a = float(raw["a"])
-            if a_index > 0 and a > 0:
-                return int(round(a_index / a))
-    return 100
+from cell_squeeze_common import (
+    AtlasCell,
+    CertificateInfo,
+    SelectedWitness,
+    WitnessRecord,
+    ceil_index,
+    center_span,
+    coordinate_to_index,
+    read_atlas,
+)
+from cell_squeeze_formulas import formula_record_for_cell
 
 
 def load_certificates(certificate_dir: Path) -> dict[Path, CertificateInfo]:
@@ -183,6 +103,7 @@ def load_witnesses(
                 valid=bool(raw.get("valid", False)),
                 square_indices=tuple(range(len(squares))),
                 raw_squares=tuple(squares),
+                lp_supported=True,
                 certificate=certificates_by_witness.get(path),
             )
         )
@@ -259,6 +180,7 @@ def subset_records_for_cell(
                             valid=True,
                             square_indices=chosen,
                             raw_squares=witness.raw_squares,
+                            lp_supported=True,
                             certificate=witness.certificate,
                         )
                         if record.fits_either(cell.a_index, cell.b_index):
@@ -398,6 +320,9 @@ def lp_diagnostic(
     cell: AtlasCell,
     args: argparse.Namespace,
 ) -> tuple[str, int, int, str]:
+    if not selected.witness.lp_supported:
+        return ("skipped-span-only-formula", 0, 0, "")
+
     scripts_dir = Path("scripts").resolve()
     if str(scripts_dir) not in sys.path:
         sys.path.insert(0, str(scripts_dir))
@@ -476,7 +401,8 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    scale = infer_scale(args.atlas_path)
+    atlas = read_atlas(args.atlas_path)
+    scale = atlas.scale
     if args.indices:
         a_index = int(args.a)
         b_index = int(args.b)
@@ -484,11 +410,13 @@ def main() -> None:
         a_index = coordinate_to_index(float(args.a), scale)
         b_index = coordinate_to_index(float(args.b), scale)
 
-    cell = read_atlas_cell(args.atlas_path, a_index, b_index)
+    cell = atlas.cell(a_index, b_index)
     certificates = load_certificates(args.certificate_dir)
     full_witnesses = load_witnesses(args.witness_dir, certificates, scale)
     subset_witnesses = subset_records_for_cell(full_witnesses, cell, scale)
-    witnesses = full_witnesses + subset_witnesses
+    formula_witness = formula_record_for_cell(cell, atlas)
+    formula_witnesses = [] if formula_witness is None else [formula_witness]
+    witnesses = full_witnesses + subset_witnesses + formula_witnesses
 
     print(
         f"cell=({cell.a:.2f},{cell.b:.2f}) indices=({cell.a_index},{cell.b_index}) "
@@ -498,7 +426,9 @@ def main() -> None:
     print(f"upper_source={cell.upper_source}")
     print(
         f"witnesses_loaded={len(full_witnesses)} "
-        f"virtual_subsets={len(subset_witnesses)} certified={len(certificates)}"
+        f"virtual_subsets={len(subset_witnesses)} "
+        f"formula_witnesses={len(formula_witnesses)} "
+        f"certified={len(certificates)}"
     )
 
     selected = select_witness(witnesses, cell)
