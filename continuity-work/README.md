@@ -157,6 +157,10 @@ chapter.
 - `scripts/boundary_stack_residual_angle_reachability_probe.py`: scans the
   existing residual-angle waypoint chart to locate direct-feasibility gaps and
   greedy continuation barriers for ranks 4, 5, and 16.
+- `scripts/boundary_stack_residual_angle_detour_probe.py`: samples a
+  two-parameter residual-angle chart for ranks 4 and 5, testing whether the
+  right witness and residual-angle endpoint lie in the same sampled feasible
+  component and auditing the induced grid path.
 - `scripts/boundary_stack_rank6_waypoint_path_probe.py`: builds sequential
   fixed-orientation LP waypoints for the rank 6 endpoint fit and audits the
   shrinking straight-segment overlap along the resulting path.

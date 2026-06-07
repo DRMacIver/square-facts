@@ -747,6 +747,40 @@ feasible on the full interval and greedily reaches the endpoint.  The remaining
 rank 4 and rank 5 problem is therefore a chart-bridging problem, not an
 endpoint-existence problem.
 
+A two-parameter residual-angle detour scan tests the most direct chart
+enlargement:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_residual_angle_detour_probe.py
+```
+
+Here the boundary tilt fraction and the common residual-angle change are
+sampled independently.  On the default `51 x 61` grid, rank 4 has a single
+sampled feasible component containing both the right witness and the left
+endpoint.  This is positive evidence that the linear residual-angle schedule
+was too restrictive.  However, the sampled component is not yet a continuous
+configuration path: independently solved nodes along the grid path have
+straight-segment margin `-0.118496976992` at pair `13-16`, and sequential LP
+continuation along the same grid path fails at fraction `0.14`.  So rank 4
+now has a sampled feasible corridor in the enlarged chart, but still no
+sampled collision-free family.
+
+For rank 5, the same default scan finds two sampled feasible components, with
+the start component reaching fraction `0.86` and angle deltas only down to
+about `-0.06`, while the endpoint component lives in the negative-angle band
+from about `-0.45` to `-0.26`.  A wider scan,
+
+```sh
+python3 continuity-work/scripts/boundary_stack_residual_angle_detour_probe.py \
+  --ranks 5 --angle-min -0.8 --angle-max 0.5 --angle-samples 131 \
+  --summary-csv build/continuity-work/boundary-stack-residual-angle-detour-rank5-wide.csv \
+  --grid-csv build/continuity-work/boundary-stack-residual-angle-detour-rank5-wide-grid.csv
+```
+
+still leaves the right witness and endpoint in different sampled components
+and finds three components overall.  This is negative evidence for resolving
+rank 5 by only adding a free common residual angle to the boundary-tilt chart.
+
 The rank 6 endpoint obstruction is concentrated in the path rather than the
 endpoint.  A sequential waypoint probe chooses fixed-orientation LP waypoints
 at evenly spaced boundary-tilt parameters, minimizing residual-center motion
