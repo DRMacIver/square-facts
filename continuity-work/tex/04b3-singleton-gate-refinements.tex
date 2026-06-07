@@ -376,3 +376,61 @@ Corollary~\ref{cor:isolated-normal-turning-torque-opposition},
 \]
 The same sign inequality \(\varepsilon\tau_p<0\) gives the second conclusion.
 \end{proof}
+
+\begin{corollary}[Double high transport pins both singleton-end supports]
+\label{cor:double-high-transport-singleton-pins-both-supports}
+In the situation of
+Corollary~\ref{cor:nonadjacent-near-verticality-long-superdiagonal-singleton},
+suppose the two high transition-adjacent complementary normals are both
+transported with their side-transition squares:
+\[
+  m_{p-1}\text{ is transported with }Q_{r_p},
+  \qquad
+  m_{p+1}\text{ is transported with }Q_{r_{p+1}} .
+\]
+Let \(r_o\in\{r_p,r_{p+1}\}\) be the endpoint whose square transports the
+singleton normal \(m_p\) in the chosen side-axis chart, and let \(r_e\) be the
+other endpoint.  If \(S_p^{(o)}\) denotes the neighbouring-square support
+correction for the singleton edge at \(r_o\), then
+\[
+  \varepsilon S_p^{(o)}>|t_p|.
+\]
+At the other endpoint the fixed-normal support offset has the opposite sign:
+\[
+  \varepsilon\,\rho_{r_e}(m_p)\cdot Jm_p<0 .
+\]
+In particular the singleton tangency is strictly small:
+\[
+  |t_p|<\frac1{\sqrt2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply
+Corollary~\ref{cor:high-transport-singleton-gates-constrain-small-edge} at
+the side-transition endpoint \(r_o\).  At this endpoint the high adjacent
+complementary normal is transported by hypothesis, and the singleton normal
+\(m_p\) is transported with \(Q_{r_o}\) by the definition of \(r_o\).  The
+first alternative of that corollary gives
+\[
+  \varepsilon S_p^{(o)}>|t_p|.
+\]
+
+Apply the same corollary at the other side-transition endpoint \(r_e\).  The
+corresponding high adjacent complementary normal is again transported by
+hypothesis, while the singleton normal is not transported with \(Q_{r_e}\) in
+the chosen chart convention.  Therefore the second alternative gives
+\[
+  \varepsilon\,\rho_{r_e}(m_p)\cdot Jm_p<0 .
+\]
+
+Finally,
+Corollary~\ref{cor:transported-torque-arms-tangential-offsets} gives
+\[
+  |S_p^{(o)}|\leq\frac1{\sqrt2}.
+\]
+Since \(\varepsilon S_p^{(o)}>|t_p|\geq0\), we get
+\[
+  |t_p|<\varepsilon S_p^{(o)}\leq |S_p^{(o)}|\leq\frac1{\sqrt2}.
+\]
+\end{proof}

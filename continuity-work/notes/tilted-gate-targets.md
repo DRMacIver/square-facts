@@ -134,6 +134,16 @@ the side-transition vertices.
    support offset of opposite sign.  This is the first local constraint that
    couples the high gate to the singleton edge rather than treating the high
    edge alone.
+7. **Double high transport pins the singleton supports.**  If both high
+   transition-adjacent complementary normals are transported with their
+   side-transition squares, then
+   `cor:double-high-transport-singleton-pins-both-supports` applies the
+   preceding gate condition at both ends of the singleton edge.  The endpoint
+   that owns the singleton normal has a dominating transported support
+   correction, the other endpoint has an exported support offset of opposite
+   sign, and the singleton tangency is strictly below \(1/\sqrt2\).  Thus
+   double high transport is a two-ended support-sign pattern, not two
+   independent large gates.
 
 The most promising first TeX lemma is a local side-transition statement:
 
@@ -156,3 +166,7 @@ The adjacent-gate target needs one extra input, for example a sharper support
 offset estimate on the near-vertical edge, a sign restriction from the side
 class, or a way of coupling the two side-transition vertices across the
 singleton edge.
+The double-high corollary gives the first such coupling in the buried branch:
+if both high adjacent edges are transported by the gate squares, the singleton
+edge must simultaneously satisfy a strict transported support inequality at
+one endpoint and an opposite fixed support sign at the other.

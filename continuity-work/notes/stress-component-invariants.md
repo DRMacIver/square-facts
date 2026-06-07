@@ -192,6 +192,10 @@ Tilted-cycle branch:
   transported with the turning square, isolated angular balance forces the
   small singleton edge to supply either a dominating transported support
   correction or an exported opposite-sign support offset;
+- `cor:double-high-transport-singleton-pins-both-supports` records the
+  two-gate consequence: double high transport pins one transported singleton
+  support correction and one exported singleton support sign, and forces the
+  singleton tangency below the small-gate threshold strictly;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation

@@ -408,6 +408,12 @@ What is known:
   small singleton edge must either have a transported support correction
   satisfying \(\varepsilon S_p>|t_p|\), or, if exported, a fixed-normal
   support offset of sign opposite to the common tangential sign;
+- `cor:double-high-transport-singleton-pins-both-supports` couples the two
+  buried singleton gates: if both high adjacent complementary normals are
+  transported with their side-transition squares, then the singleton edge has
+  a dominating transported support correction at its owner endpoint, an
+  opposite-sign fixed support offset at the other endpoint, and
+  \(|t_p|<1/\sqrt2\);
 - `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
   cycle-level split: every clean tilted cycle of length at least three has
   either a support-constrained large side gate, two distinct small
@@ -676,6 +682,10 @@ edge.  The first local torque consequence is
 high adjacent normals is transported by the turning square, the singleton
 edge at that gate must carry either a dominating transported support
 correction or an exported support offset with the opposite sign.
+If both high adjacent normals are transported at their respective gates,
+`cor:double-high-transport-singleton-pins-both-supports` makes this a
+two-ended singleton constraint and upgrades the small singleton tangency to a
+strict inequality.
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely
