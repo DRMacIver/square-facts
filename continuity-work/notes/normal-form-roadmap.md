@@ -608,10 +608,11 @@ The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely
 a support-constrained large gate, two distinct small transition-adjacent
-tangencies, or a singleton-small side excursion with a subdiagonal
-complementary axis, usually sharpened to the \(<1/2\) near-vertical bound.
-Both subbranches must use contact realization, placement, or component
-coupling rather than more scalar closure.
+tangencies, or a singleton-small side excursion with a complementary selected
+axis satisfying \(|(m_q)_x|<1/2\).
+The focused target map is `tilted-gate-targets.md`.  The remaining subbranches
+must use contact realization, placement, or component coupling rather than more
+scalar closure.
 
 ## Horizontal Selected-Axis Spans
 

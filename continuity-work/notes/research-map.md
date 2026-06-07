@@ -247,7 +247,8 @@ now packaged as
 `cor:clean-tilted-cycles-three-gate-branches`: any clean tilted cycle of
 length at least three has a support-constrained large gate, two distinct small
 side-transition-adjacent tangencies, or a singleton-small excursion with a
-near-vertical complementary axis.
+near-vertical complementary axis.  The focused target note is
+`tilted-gate-targets.md`.
 
 ### 5. Dual Height-Slack Certificate
 
