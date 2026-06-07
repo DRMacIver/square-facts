@@ -589,6 +589,32 @@ handoff.  The last stretch from fraction `0.9` to the right endpoint remains
 unresolved in the persisted diagnostics: a full run reached `0.95` before a
 later seed stalled, but it was interrupted before writing a CSV.
 
+The same forward run was repeated with saved witnesses:
+
+```sh
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 36 --directions forward \
+  --seeds previous,blend-50,extrapolated \
+  --fractions 0.35,0.4,0.45,0.48,0.5,0.52,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9 \
+  --path-samples 21 --maxiter 400 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank36-forward-to-0p9-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank36-forward-to-0p9-witnesses.csv
+
+python3 continuity-work/scripts/probe_height_relaxed_paths.py \
+  --input-dir build/continuity-work/partial-open-bidirectional-continuation-rank36-forward-to-0p9-witnesses/rank36-forward \
+  --ranks 36 --samples 41 \
+  --output build/continuity-work/partial-open-bidirectional-continuation-rank36-forward-to-0p9-path-audit.csv
+```
+
+This writes 15 configurations, including the left endpoint and 14 projected
+waypoints through fraction `0.9`.  The straight-line interpolation audit still
+fails: the worst sampled overlap is `-0.0473568964404` on segment `11`, at
+interpolation fraction `0.525`, with worst pair `7,10`.  Since segment `11`
+is the `0.75`--`0.80` step, this is now a localized interpolation problem
+rather than a failure to find feasible configurations.  A refinement attempt
+with extra fractions `0.76`, `0.77`, `0.78`, `0.79` found valid points through
+`0.77` before stalling at `0.78`.
+
 One possible weakness in the relabelled-chord diagnostics is that they use a
 single minimum-cost matching between the left construction and the reflected
 right endpoint.  The relabelling sensitivity probe varies the coordinate and

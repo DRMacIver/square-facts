@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import math
 import sys
 from pathlib import Path
@@ -119,8 +120,42 @@ def valid_projection(
     )
 
 
+def write_witness(
+    path: Path,
+    *,
+    rank: int,
+    k: int,
+    direction: str,
+    fraction: float,
+    squares: list[dict[str, float]],
+    source: str,
+) -> None:
+    width, height = span(squares)
+    path.write_text(
+        json.dumps(
+            {
+                "a": width,
+                "b": height,
+                "n": len(squares),
+                "valid": True,
+                "rank": rank,
+                "k": k,
+                "direction": direction,
+                "fraction": fraction,
+                "source": source,
+                "squares": squares,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n"
+    )
+
+
 def run_direction(
     *,
+    rank: int,
+    k: int,
     direction: str,
     fractions: list[float],
     left: list[dict[str, float]],
@@ -130,22 +165,38 @@ def run_direction(
     contact_tolerance: float,
     accept_tolerance: float,
     maxiter: int,
-    seed_filter: set[str],
+    seed_order: list[str],
     verbose_attempts: bool,
     stop_after_first_valid: bool,
+    witness_dir: Path | None,
+    source: str,
 ) -> list[dict[str, object]]:
     rows: list[dict[str, object]] = []
     ordered = sorted(fractions) if direction == "forward" else sorted(fractions, reverse=True)
     previous = left if direction == "forward" else target
     before_previous: list[dict[str, float]] | None = None
     previous_fraction = 0.0 if direction == "forward" else 1.0
+    step_index = 0
+    if witness_dir is not None:
+        witness_dir.mkdir(parents=True, exist_ok=True)
+        write_witness(
+            witness_dir / f"rank{rank:02d}-step{step_index:03d}.json",
+            rank=rank,
+            k=k,
+            direction=direction,
+            fraction=previous_fraction,
+            squares=previous,
+            source=source,
+        )
 
     for fraction in ordered:
         chord_target = interpolate_squares(left, target, fraction)
         attempts = []
-        for seed_name, seed in seed_candidates(chord_target, previous, before_previous):
-            if seed_name not in seed_filter:
+        seeds_by_name = dict(seed_candidates(chord_target, previous, before_previous))
+        for seed_name in seed_order:
+            if seed_name not in seeds_by_name:
                 continue
+            seed = seeds_by_name[seed_name]
             if verbose_attempts:
                 print(
                     " ".join(
@@ -220,6 +271,17 @@ def run_direction(
             before_previous = previous
             previous = best["projected"]  # type: ignore[assignment]
             previous_fraction = fraction
+            if witness_dir is not None:
+                step_index += 1
+                write_witness(
+                    witness_dir / f"rank{rank:02d}-step{step_index:03d}.json",
+                    rank=rank,
+                    k=k,
+                    direction=direction,
+                    fraction=fraction,
+                    squares=previous,
+                    source=source,
+                )
         print(
             " ".join(
                 [
@@ -276,6 +338,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--verbose-attempts", action="store_true")
     parser.add_argument("--stop-after-first-valid", action="store_true")
+    parser.add_argument("--write-witnesses", action="store_true")
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=Path("build/continuity-work/partial-open-bidirectional-continuation"),
+    )
     parser.add_argument("--maxiter", type=int, default=800)
     parser.add_argument("--contact-tolerance", type=float, default=-1.0e-7)
     parser.add_argument("--accept-tolerance", type=float, default=2.0e-6)
@@ -293,9 +361,9 @@ def parse_args() -> argparse.Namespace:
     if not directions or not directions <= {"forward", "reverse"}:
         parser.error("--directions must be a comma-separated subset of forward,reverse")
     args.directions = sorted(directions)
-    seed_names = {part.strip() for part in args.seeds.split(",") if part.strip()}
+    seed_names = [part.strip() for part in args.seeds.split(",") if part.strip()]
     valid_seeds = {"chord", "previous", "blend-25", "blend-50", "blend-75", "extrapolated"}
-    if not seed_names or not seed_names <= valid_seeds:
+    if not seed_names or not set(seed_names) <= valid_seeds:
         parser.error(
             "--seeds must be a comma-separated subset of "
             + ",".join(sorted(valid_seeds))
@@ -344,6 +412,8 @@ def main() -> None:
         )
         for direction in args.directions:
             for row in run_direction(
+                rank=jump.rank,
+                k=jump.k,
                 direction=direction,
                 fractions=args.fractions,
                 left=left,
@@ -353,9 +423,15 @@ def main() -> None:
                 contact_tolerance=args.contact_tolerance,
                 accept_tolerance=args.accept_tolerance,
                 maxiter=args.maxiter,
-                seed_filter=args.seeds,
+                seed_order=args.seeds,
                 verbose_attempts=args.verbose_attempts,
                 stop_after_first_valid=args.stop_after_first_valid,
+                witness_dir=(
+                    args.out_dir / f"rank{jump.rank:02d}-{direction}"
+                    if args.write_witnesses
+                    else None
+                ),
+                source=jump.source,
             ):
                 row.update(
                     {
