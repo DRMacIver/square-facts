@@ -895,6 +895,10 @@ every height in the open jump shelf has a left neighbourhood in which the
 capacity is exactly `k-1`.  The equivalent wall formulation is
 `cor:first-jump-one-center-capacity-birth`: at each shelf height, the capacity
 jumps from exactly `k-1` just left of the wall to at least `k` at the wall.
+The strengthened version `cor:first-jump-uniform-shelf-collars` makes this
+uniform over any compact height subinterval inside the shelf: there is one
+left collar in which every rectangle with height between `B` and `Y` has
+capacity exactly `k-1`.
 Since the first four thresholds are continuous,
 `cor:minimal-discontinuities-higher-count-capacity-births` packages any global
 counterexample as a least-cardinality one with `k >= 5` and the same
@@ -905,10 +909,11 @@ horizontal span and exposed vertical ranges crossing in both directions.
 The stress side is now packaged in
 `cor:minimal-bad-thresholds-saturated-stress-birth-witnesses`: a minimal
 counterexample has an algebraic inactive-minimizer witness at algebraic shelf
-heights `B<Y`, exact `(k-1)` capacity collars immediately to the left at both
-heights, and, after support-sign regularization of any compatible side-axis
-choice, one of the two surviving stress topologies: a tilted selected-axis
-cycle or an all-horizontal selected-axis spanning component.
+heights `B<Y`, a uniform exact `(k-1)` capacity collar immediately to the left
+for every height in `[B,Y]`, and, after support-sign regularization of any
+compatible side-axis choice, one of the two surviving stress topologies: a
+tilted selected-axis cycle or an all-horizontal selected-axis spanning
+component.
 
 This converts the first-jump branch into a saturated-lower-count problem.  A
 possible next target is to compare a \(k\)-packing on the shelf wall with the

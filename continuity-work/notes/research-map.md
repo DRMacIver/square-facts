@@ -292,7 +292,10 @@ height in the open shelf has a left collar of rectangles with capacity exactly
 left it is a saturated \((k-1)\)-packing regime.  Equivalently,
 `cor:first-jump-one-center-capacity-birth` says each shelf height sees the
 capacity jump from exactly `k-1` just left of the wall to at least `k` at the
-wall.  Since `\mathcal T_1,\ldots,\mathcal T_4` are continuous,
+wall.  The uniform form `cor:first-jump-uniform-shelf-collars` strengthens
+this over compact shelf intervals: the same left collar works for every
+height between two algebraic shelf heights `B<Y`.  Since
+`\mathcal T_1,\ldots,\mathcal T_4` are continuous,
 `cor:minimal-discontinuities-higher-count-capacity-births` says any global
 counterexample can be chosen with `k >= 5` and with this one-center birth
 normal form.  The wall packing itself is also braced:
@@ -303,10 +306,10 @@ left.
 This now combines with the support-sign regular stress dichotomy:
 `cor:minimal-bad-thresholds-saturated-stress-birth-witnesses` packages any
 global counterexample as an algebraic inactive minimizer with two algebraic
-shelf heights `B<Y`, exact `(k-1)` collars immediately left of the wall at
-both heights, and a regularized chart carrying either a tilted selected-axis
-cycle or an all-horizontal spanning stress component.  This is the current
-best normal form for a minimal bad threshold.
+shelf heights `B<Y`, a uniform exact `(k-1)` collar immediately left of the
+wall throughout the whole interval `[B,Y]`, and a regularized chart carrying
+either a tilted selected-axis cycle or an all-horizontal spanning stress
+component.  This is the current best normal form for a minimal bad threshold.
 
 ## Anti-Direction
 

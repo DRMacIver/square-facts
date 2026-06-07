@@ -83,6 +83,8 @@ continuous, then the `04a` reductions sharpen the wall:
 
 - every open shelf height has exact lower-count collars
   (`cor:first-jump-exact-lower-count-collars`);
+- every compact height interval inside the open shelf has a uniform exact
+  lower-count collar (`cor:first-jump-uniform-shelf-collars`);
 - the wall is a one-center capacity birth
   (`cor:first-jump-one-center-capacity-birth`);
 - every shelf-height wall packing is braced against left squeezing
