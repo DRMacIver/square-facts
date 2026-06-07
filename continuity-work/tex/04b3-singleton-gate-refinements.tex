@@ -610,3 +610,91 @@ the second alternative of
 Corollary~\ref{cor:high-transport-singleton-gates-constrain-small-edge}
 gives the displayed fixed-normal sign.
 \end{proof}
+
+\begin{corollary}[Exact-threshold buried singleton export patterns]
+\label{cor:exact-threshold-buried-singletons-export-patterns}
+In the situation of
+Corollary~\ref{cor:nonadjacent-near-verticality-long-superdiagonal-singleton},
+suppose the selected cycle edges are phantom-pruned and the singleton edge
+lies exactly at the small-gate threshold:
+\[
+  |t_p|=\frac1{\sqrt2}.
+\]
+Then both transition-adjacent complementary edges are realized high edges:
+\[
+  \frac1{\sqrt2}<|t_q|\leq\ell_q,
+  \qquad
+  X_q\geq\frac12
+  \qquad(q=p-1,p+1).
+\]
+Moreover exactly one of the following transport patterns occurs in the chosen
+side-axis chart.
+\begin{enumerate}
+\item Both high adjacent normals are exported from their side-transition
+squares:
+\[
+  m_{p-1}\text{ is not transported with }Q_{r_p},
+  \qquad
+  m_{p+1}\text{ is not transported with }Q_{r_{p+1}}.
+\]
+\item The left high adjacent normal is exported and the right high adjacent
+normal is transported with its side-transition square:
+\[
+  m_{p-1}\text{ is not transported with }Q_{r_p},
+  \qquad
+  m_{p+1}\text{ is transported with }Q_{r_{p+1}}.
+\]
+In this case the singleton normal is exported at the right endpoint, and its
+fixed-normal support offset has sign opposite to the common tangential sign:
+\[
+  m_p\text{ is not transported with }Q_{r_{p+1}},
+  \qquad
+  \varepsilon\,\rho_{r_{p+1}}(m_p)\cdot Jm_p<0 .
+\]
+\item The right high adjacent normal is exported and the left high adjacent
+normal is transported with its side-transition square:
+\[
+  m_{p+1}\text{ is not transported with }Q_{r_{p+1}},
+  \qquad
+  m_{p-1}\text{ is transported with }Q_{r_p}.
+\]
+In this case the singleton normal is exported at the left endpoint, and its
+fixed-normal support offset has sign opposite to the common tangential sign:
+\[
+  m_p\text{ is not transported with }Q_{r_p},
+  \qquad
+  \varepsilon\,\rho_{r_p}(m_p)\cdot Jm_p<0 .
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The realized high inequalities for \(q=p-1,p+1\) are exactly
+Corollary~\ref{cor:phantom-pruned-buried-singletons-high-adjacent-work}.
+Corollary~\ref{cor:threshold-buried-singletons-realized-exported-high-normal}
+shows that at least one of these two high adjacent normals is exported from
+its side-transition square.
+
+If both are exported, we are in the first alternative.  Suppose only
+\(m_{p-1}\) is exported from \(Q_{r_p}\).  Then the side-axis chart convention
+forces \(m_{p+1}\) to be transported with its side-transition square
+\(Q_{r_{p+1}}\).  Applying
+Corollary~\ref{cor:exact-threshold-high-transport-exports-singleton} at the
+side-transition index \(p+1\) gives
+\[
+  m_p\text{ is not transported with }Q_{r_{p+1}},
+  \qquad
+  \varepsilon\,\rho_{r_{p+1}}(m_p)\cdot Jm_p<0,
+\]
+which is the second alternative.
+
+The remaining case is symmetric: if only \(m_{p+1}\) is exported from
+\(Q_{r_{p+1}}\), then \(m_{p-1}\) is transported with \(Q_{r_p}\), and
+Corollary~\ref{cor:exact-threshold-high-transport-exports-singleton} at the
+side-transition index \(p\) gives
+\[
+  m_p\text{ is not transported with }Q_{r_p},
+  \qquad
+  \varepsilon\,\rho_{r_p}(m_p)\cdot Jm_p<0.
+\]
+\end{proof}

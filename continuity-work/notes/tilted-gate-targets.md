@@ -169,6 +169,12 @@ the side-transition vertices.
     exported at that endpoint and its fixed support offset has sign opposite
     to \(\varepsilon\).  Thus exact-threshold gates do not allow both
     incident normals to be gate-transported.
+12. **Exact-threshold buried export patterns.**  The packaged split
+    `cor:exact-threshold-buried-singletons-export-patterns` says that the
+    phantom-pruned exact-threshold buried case has two realized high adjacent
+    edges and only three transport patterns: both highs exported, left high
+    exported plus singleton exported at the right gate, or right high exported
+    plus singleton exported at the left gate.
 
 The most promising first TeX lemma is a local side-transition statement:
 
@@ -205,3 +211,6 @@ branch.
 At the remaining gate where a high adjacent normal is gate-transported, the
 singleton normal is forced into the exported support-sign pattern by
 `cor:exact-threshold-high-transport-exports-singleton`.
+Equivalently, the exact-threshold buried branch is now reduced to a double
+high-export pattern or a one-high-export pattern with an opposite-sign
+singleton export at the other side-transition gate.
