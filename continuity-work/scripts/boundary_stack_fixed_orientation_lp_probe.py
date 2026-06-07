@@ -15,7 +15,9 @@ square orientations fixed:
 The script samples separating-axis charts from the natural full-left-tilted
 seed and from random residual jitters.  A feasible chart gives a genuine
 fixed-orientation endpoint witness.  Failure only rules out the sampled charts,
-not the full disjunctive fixed-orientation feasibility problem.
+not the full disjunctive fixed-orientation feasibility problem.  For infeasible
+charts the script also solves a relaxed LP minimizing the uniform allowed
+pair-overlap, giving a comparable obstruction scale for sampled charts.
 
 This is exploratory continuity work.  It does not update atlas CSVs, import
 bounds, certify witnesses, or participate in atlas closure.
@@ -312,6 +314,139 @@ def solve_chart(
     return shifted_to_origin(squares), "ok"
 
 
+def solve_relaxed_chart(
+    seed: EndpointSeed,
+    chart_squares: tuple[dict[str, float], ...],
+    coordinate_bound: float,
+) -> tuple[float, list[dict[str, float]], str] | tuple[None, None, str]:
+    square_count = len(seed.squares)
+    residual_count = square_count - seed.boundary_count
+    xmin = 2 * residual_count
+    xmax = xmin + 1
+    ymin = xmin + 2
+    ymax = xmin + 3
+    relaxation = xmin + 4
+    variable_count = 2 * residual_count + 5
+    constraints: list[list[float]] = []
+    bounds: list[float] = []
+
+    def add(row: list[float], bound: float) -> None:
+        constraints.append(row)
+        bounds.append(bound)
+
+    for index, square in enumerate(seed.squares):
+        if index < seed.boundary_count:
+            row = [0.0] * variable_count
+            row[xmax] = -1.0
+            add(row, -square["x"])
+
+            row = [0.0] * variable_count
+            row[xmin] = 1.0
+            add(row, square["x"])
+
+            row = [0.0] * variable_count
+            row[ymax] = -1.0
+            add(row, -square["y"])
+
+            row = [0.0] * variable_count
+            row[ymin] = 1.0
+            add(row, square["y"])
+        else:
+            residual_index = index - seed.boundary_count
+            x_var = 2 * residual_index
+            y_var = x_var + 1
+            for kind in range(4):
+                row = [0.0] * variable_count
+                if kind == 0:
+                    row[x_var] = 1.0
+                    row[xmax] = -1.0
+                elif kind == 1:
+                    row[x_var] = -1.0
+                    row[xmin] = 1.0
+                elif kind == 2:
+                    row[y_var] = 1.0
+                    row[ymax] = -1.0
+                else:
+                    row[y_var] = -1.0
+                    row[ymin] = 1.0
+                add(row, 0.0)
+
+    row = [0.0] * variable_count
+    row[xmax] = 1.0
+    row[xmin] = -1.0
+    add(row, seed.endpoints.a_left)
+
+    row = [0.0] * variable_count
+    row[ymax] = 1.0
+    row[ymin] = -1.0
+    add(row, seed.endpoints.t_left)
+
+    def variable_coefficients(
+        index: int, direction: tuple[float, float], scale: float
+    ) -> tuple[list[float], float]:
+        row = [0.0] * variable_count
+        if index < seed.boundary_count:
+            square = seed.squares[index]
+            return row, scale * (
+                square["x"] * direction[0] + square["y"] * direction[1]
+            )
+        residual_index = index - seed.boundary_count
+        row[2 * residual_index] = scale * direction[0]
+        row[2 * residual_index + 1] = scale * direction[1]
+        return row, 0.0
+
+    for first_index in range(square_count):
+        for second_index in range(first_index + 1, square_count):
+            direction = signed_axis_from_seed(
+                chart_squares[first_index], chart_squares[second_index]
+            )
+            first_radius = support_radius(seed.squares[first_index], direction)
+            second_radius = support_radius(seed.squares[second_index], direction)
+            first_row, first_constant = variable_coefficients(
+                first_index, direction, -1.0
+            )
+            second_row, second_constant = variable_coefficients(
+                second_index, direction, 1.0
+            )
+            row = [
+                -(first_coefficient + second_coefficient)
+                for first_coefficient, second_coefficient in zip(first_row, second_row)
+            ]
+            row[relaxation] = -1.0
+            add(row, first_constant + second_constant - first_radius - second_radius)
+
+    objective = [0.0] * variable_count
+    objective[relaxation] = 1.0
+    objective[ymax] += 1.0e-6
+    objective[ymin] -= 1.0e-6
+    result = linprog(
+        objective,
+        A_ub=np.array(constraints),
+        b_ub=np.array(bounds),
+        bounds=[(-coordinate_bound, coordinate_bound)] * (variable_count - 1)
+        + [(0.0, None)],
+        method="highs",
+    )
+    if not result.success:
+        return None, None, result.message
+
+    z = result.x
+    squares: list[dict[str, float]] = []
+    for index, square in enumerate(seed.squares):
+        if index < seed.boundary_count:
+            squares.append(dict(square))
+        else:
+            residual_index = index - seed.boundary_count
+            squares.append(
+                {
+                    "x": float(z[2 * residual_index]),
+                    "y": float(z[2 * residual_index + 1]),
+                    "theta": square["theta"],
+                }
+            )
+    return float(z[relaxation]), shifted_to_origin(squares), "ok"
+
+
 def witness_json(seed: EndpointSeed, squares: list[dict[str, float]]) -> dict[str, object]:
     width, height = span(squares)
     margin, pair = minimum_margin(squares)
@@ -424,6 +559,11 @@ def main() -> None:
         "linear_path_max_height",
         "linear_path_min_margin",
         "linear_path_margin_pair",
+        "best_relaxed_overlap",
+        "best_relaxed_width",
+        "best_relaxed_height",
+        "best_relaxed_margin",
+        "best_relaxed_pair",
         "witness",
         "source",
         "message",
@@ -437,6 +577,8 @@ def main() -> None:
             best_dimensions = ("", "")
             best_pair = ""
             best_path_metrics = ("", "", "", "")
+            best_relaxed_overlap = math.inf
+            best_relaxed_metrics = ("", "", "", "")
             witness_path = ""
             status = "infeasible-sampled-charts"
             message = ""
@@ -451,6 +593,22 @@ def main() -> None:
                 )
                 if squares is None:
                     message = solve_message
+                    relaxed_overlap, relaxed_squares, relaxed_message = solve_relaxed_chart(
+                        seed, chart, args.coordinate_bound
+                    )
+                    if relaxed_squares is not None and relaxed_overlap is not None:
+                        relaxed_width, relaxed_height = span(relaxed_squares)
+                        relaxed_margin, relaxed_pair = minimum_margin(relaxed_squares)
+                        if relaxed_overlap < best_relaxed_overlap:
+                            best_relaxed_overlap = relaxed_overlap
+                            best_relaxed_metrics = (
+                                f"{relaxed_width:.12g}",
+                                f"{relaxed_height:.12g}",
+                                f"{relaxed_margin:.12g}",
+                                f"{relaxed_pair[0]}-{relaxed_pair[1]}",
+                            )
+                    else:
+                        message = relaxed_message
                     continue
                 width, height = span(squares)
                 margin, pair = minimum_margin(squares)
@@ -504,6 +662,15 @@ def main() -> None:
                     "linear_path_max_height": best_path_metrics[1],
                     "linear_path_min_margin": best_path_metrics[2],
                     "linear_path_margin_pair": best_path_metrics[3],
+                    "best_relaxed_overlap": (
+                        ""
+                        if best_relaxed_overlap == math.inf
+                        else f"{best_relaxed_overlap:.12g}"
+                    ),
+                    "best_relaxed_width": best_relaxed_metrics[0],
+                    "best_relaxed_height": best_relaxed_metrics[1],
+                    "best_relaxed_margin": best_relaxed_metrics[2],
+                    "best_relaxed_pair": best_relaxed_metrics[3],
                     "witness": witness_path,
                     "source": candidate.source,
                     "message": message if status != "lp-endpoint-fit" else "",
@@ -516,6 +683,7 @@ def main() -> None:
                         f"status={status}",
                         f"charts={chart_index + 1}",
                         f"best_margin={best_margin:.12g}",
+                        f"relaxed_overlap={best_relaxed_overlap:.12g}",
                         f"witness={witness_path or '-'}",
                     ]
                 ),

@@ -488,6 +488,25 @@ negative evidence than the row-offset failure, because the residual centers
 are independent, but it still does not rule out unsampled separating-axis
 charts or residual orientation changes.
 
+The same probe now also solves a relaxed LP for infeasible charts, minimizing a
+uniform allowed pair-overlap while keeping the left width and height caps.  The
+best sampled obstruction scales are:
+
+```text
+rank  charts  best relaxed overlap  active pair
+4     250     0.0169096052562       13-15
+5     250     0.0162346865515       19-20
+16    250     0.00161588711503      9-13
+19    250     0.0216847827271       29-31
+```
+
+A wider `5000`-chart run for rank 16 did not improve the `0.00161588711503`
+relaxation.  Thus rank 16 is the closest remaining fixed-orientation
+near-miss, while ranks 4, 5, and 19 have sampled fixed-orientation obstruction
+scales about an order of magnitude larger.  These are not impossibility
+certificates, but they make the residual-orientation changes look like the
+next necessary degree of freedom for the four still-local cases.
+
 The rank 6 endpoint obstruction is concentrated in the path rather than the
 endpoint.  A sequential waypoint probe chooses fixed-orientation LP waypoints
 at evenly spaced boundary-tilt parameters, minimizing residual-center motion
