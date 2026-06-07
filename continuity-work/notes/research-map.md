@@ -242,7 +242,8 @@ closer to vertical than a diagonal side axis; except in the triangular case
 where the singleton lies on the \(\ell\)-winning side, it can be chosen with
 horizontal component below \(1/2\).  If that near-vertical conclusion fails,
 the residual is named and triangular: two complementary edges with total
-horizontal lean below \(\sqrt2\).  This is now packaged as
+horizontal lean below \(\sqrt2\), and a singleton axis with horizontal
+component above \(1/\sqrt2\).  This is now packaged as
 `cor:clean-tilted-cycles-three-gate-branches`: any clean tilted cycle of
 length at least three has a support-constrained large gate, two distinct small
 side-transition-adjacent tangencies, or a singleton-small excursion with a

@@ -160,6 +160,10 @@ Tilted-cycle branch:
   horizontal component at least \(1/2\), then the cycle has exactly three
   edges and the two complementary axes have total horizontal lean below
   \(\sqrt2\);
+- `cor:triangular-singleton-residual-superdiagonal-axis` adds that the
+  singleton axis in this residual is superdiagonal, so the exceptional
+  triangle has one strongly horizontal singleton axis and two moderate
+  complementary axes;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation

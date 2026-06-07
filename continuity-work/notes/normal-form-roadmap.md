@@ -370,6 +370,10 @@ What is known:
   exception: if no complementary edge has horizontal component \(<1/2\), then
   the cycle is triangular, the singleton edge is on the \(\ell\)-winning side,
   and the two complementary axes still have total horizontal lean \(<\sqrt2\);
+- `cor:triangular-singleton-residual-superdiagonal-axis` sharpens the named
+  exception: the singleton axis is superdiagonal, \(X_p>1/\sqrt2\), so the
+  residual has one strongly horizontal singleton axis and two moderate
+  complementary axes;
 - `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
   cycle-level split: every clean tilted cycle of length at least three has
   either a support-constrained large side gate, two distinct small
@@ -442,6 +446,7 @@ Primary labels:
 - `cor:singleton-small-branch-subdiagonal-complementary-axis`
 - `cor:singleton-small-branch-near-vertical-axis`
 - `cor:singleton-small-no-near-vertical-triangular-residual`
+- `cor:triangular-singleton-residual-superdiagonal-axis`
 - `cor:clean-tilted-cycles-three-gate-branches`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
@@ -581,10 +586,13 @@ axis can be chosen with horizontal component \(<1/2\).  The named residual
 `cor:singleton-small-no-near-vertical-triangular-residual` says that failure
 of this stronger near-vertical conclusion is only a triangular
 \(\ell\)-winner case with two complementary edges and total complementary
-lean \(<\sqrt2\).  The next geometric question is whether a singleton side
-excursion can pass through two torque-gated side transitions while the
-complementary run contains such a near-vertical axis, or while it is this
-triangular residual.
+lean \(<\sqrt2\).  The sharpened residual
+`cor:triangular-singleton-residual-superdiagonal-axis` adds that the singleton
+axis is superdiagonal, \(X_p>1/\sqrt2\).  The next geometric question is
+whether a singleton side excursion can pass through two torque-gated side
+transitions while the complementary run contains such a near-vertical axis, or
+while it is this triangular residual with one strongly horizontal singleton
+axis and two moderate complementary axes.
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely
