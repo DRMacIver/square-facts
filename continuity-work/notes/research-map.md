@@ -268,6 +268,14 @@ the singleton edge itself to be long and superdiagonal, with
 `cor:nonadjacent-singleton-adjacent-tangential-work` says the two
 side-transition-adjacent complementary edges still carry more than
 \(1/\sqrt2\) of \(|t|\)-weighted horizontal work.
+After phantom pruning this becomes a realized high-work pair by
+`cor:phantom-pruned-buried-singletons-high-adjacent-work`.  At exact singleton
+threshold, the local endpoint is now packaged by
+`cor:exact-threshold-buried-singletons-export-patterns`: both high adjacent
+normals are exported, or exactly one is exported and the singleton normal is
+exported with opposite fixed support sign at the other gate.  The exported
+high gate itself still carries the support-offset constraint of
+`cor:exact-threshold-exported-high-gates-support-constrained`.
 
 ### 5. Dual Height-Slack Certificate
 

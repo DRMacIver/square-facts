@@ -208,6 +208,11 @@ Tilted-cycle branch:
 - `cor:exact-threshold-high-transport-exports-singleton` adds that an
   exact-threshold gate with gate-transported high normal must export the
   singleton normal and impose the opposite fixed support sign there;
+- `cor:exact-threshold-exported-high-gates-support-constrained` adds the
+  complementary exported-high gate constraint: if the singleton is transported
+  at that gate, the exported high fixed support offset has nonpositive
+  \(\varepsilon\)-sign, while double export gives zero or opposite fixed
+  offsets;
 - `cor:exact-threshold-buried-singletons-export-patterns` packages the
   phantom-pruned exact-threshold buried branch: both high adjacent normals are
   exported, or the remaining gate-transported high normal forces singleton

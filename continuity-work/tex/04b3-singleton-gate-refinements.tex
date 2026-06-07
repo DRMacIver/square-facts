@@ -611,6 +611,91 @@ Corollary~\ref{cor:high-transport-singleton-gates-constrain-small-edge}
 gives the displayed fixed-normal sign.
 \end{proof}
 
+\begin{corollary}[Exact-threshold exported high gates are support-constrained]
+\label{cor:exact-threshold-exported-high-gates-support-constrained}
+In the situation of
+Corollary~\ref{cor:nonadjacent-near-verticality-long-superdiagonal-singleton},
+suppose the singleton edge lies exactly at the small-gate threshold:
+\[
+  |t_p|=\frac1{\sqrt2}.
+\]
+Let \(q\in\{p,p+1\}\) be one of the two side-transition indices, and let
+\[
+  h=p-1 \quad\text{if \(q=p\)},\qquad
+  h=p+1 \quad\text{if \(q=p+1\)}
+\]
+be the high transition-adjacent complementary edge incident to \(r_q\).
+Suppose the high normal \(m_h\) is not transported with the side-transition
+square \(Q_{r_q}\), and put
+\[
+  B_h=\rho_{r_q}(m_h)\cdot Jm_h .
+\]
+Then the following support constraints hold.
+\begin{enumerate}
+\item If the singleton normal \(m_p\) is transported with \(Q_{r_q}\), and
+\(S_p\) denotes the neighbouring-square support correction in the transported
+torque arm of the singleton edge at \(r_q\), then
+\[
+  \varepsilon B_h\leq0 .
+\]
+More precisely, if \(\varepsilon S_p<1/\sqrt2\), then
+\[
+  \varepsilon B_h<0,
+\]
+while equality in the weak inequality forces
+\[
+  B_h=0,
+  \qquad
+  \varepsilon S_p=\frac1{\sqrt2}.
+\]
+\item If the singleton normal \(m_p\) is not transported with \(Q_{r_q}\), and
+\[
+  B_p=\rho_{r_q}(m_p)\cdot Jm_p ,
+\]
+then either \(B_h=B_p=0\), or
+\[
+  B_hB_p<0 .
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+At the side-transition endpoint \(r_q\), the clean-cycle hypotheses rule out
+outside angular compensation, exactly as in the proof of
+Corollary~\ref{cor:high-transport-singleton-gates-constrain-small-edge}.
+Thus Corollary~\ref{cor:isolated-normal-turning-torque-opposition} applies to
+the high incident edge \(h\) and the singleton edge \(p\).
+
+Since \(m_h\) is not transported with \(Q_{r_q}\), its incident torque arm is
+\[
+  \tau_h=B_h.
+\]
+Suppose first that \(m_p\) is transported with \(Q_{r_q}\).  Then
+Corollary~\ref{cor:transported-torque-arms-tangential-offsets} writes the
+singleton torque arm as
+\[
+  \tau_p=t_p-S_p.
+\]
+All tangential coefficients have common sign \(\varepsilon\), so
+\[
+  \varepsilon\tau_p
+  =
+  \frac1{\sqrt2}-\varepsilon S_p .
+\]
+The support-offset bound gives \(|S_p|\leq1/\sqrt2\), and hence
+\(\varepsilon\tau_p\geq0\).  If this quantity is positive, torque-arm
+opposition forces \(\tau_h\) to have the opposite sign, so
+\(\varepsilon B_h<0\).  If it is zero, the same opposition corollary forces
+\(\tau_h=0\), hence \(B_h=0\), and the displayed formula gives
+\(\varepsilon S_p=1/\sqrt2\).
+
+If \(m_p\) is not transported with \(Q_{r_q}\), then its incident torque arm
+is \(B_p\), while the high torque arm is \(B_h\).  The zero-or-opposite-sign
+conclusion of
+Corollary~\ref{cor:isolated-normal-turning-torque-opposition} gives exactly
+the second alternative.
+\end{proof}
+
 \begin{corollary}[Exact-threshold buried singleton export patterns]
 \label{cor:exact-threshold-buried-singletons-export-patterns}
 In the situation of

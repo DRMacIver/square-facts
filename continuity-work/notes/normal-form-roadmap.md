@@ -432,6 +432,11 @@ What is known:
   still transported with the side-transition square, the singleton normal is
   exported at that endpoint and has fixed support offset of sign opposite to
   \(\varepsilon\);
+- `cor:exact-threshold-exported-high-gates-support-constrained` records the
+  other exact-threshold gate rule: if the high adjacent normal is exported,
+  then a transported singleton forces a nonpositive exported-high support
+  sign, while a double-exported gate has zero or opposite fixed support
+  offsets;
 - `cor:exact-threshold-buried-singletons-export-patterns` packages the
   exact-threshold buried endpoint into three chart patterns: both high
   adjacent normals exported, left high exported with singleton export at the
@@ -722,6 +727,10 @@ Thus `cor:exact-threshold-buried-singletons-export-patterns` reduces the
 exact-threshold buried branch to either a double high-export pattern or a
 single high export paired with an opposite-sign singleton export at the
 remaining gate.
+The exported-high gate itself is not free: by
+`cor:exact-threshold-exported-high-gates-support-constrained`, it also carries
+either a weak opposite-sign support constraint on the high normal or a
+zero/opposition constraint between the two exported fixed support offsets.
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely
