@@ -170,6 +170,9 @@ chapter.
 - `scripts/boundary_stack_final_segment_repair_probe.py`: tries a local
   endpoint-residual-center optimization to repair the final waypoint chord for
   the rank 6 and rank 16 boundary-stack endpoint paths.
+- `scripts/audit_smooth_waypoint_paths.py`: compares straight-line waypoint
+  interpolation with a Catmull--Rom style smooth interpolation through saved
+  rank 6 and rank 16 endpoint-waypoint paths.
 - `scripts/boundary_stack_rank19_row_angle_probe.py`: samples independent
   residual-row and residual-square angle offsets for rank 19, confirming no
   improvement over the common-angle near miss in the tested charts.

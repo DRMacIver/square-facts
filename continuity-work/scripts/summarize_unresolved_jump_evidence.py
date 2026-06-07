@@ -93,6 +93,7 @@ def endpoint_evidence(
     rank6_best: dict[int, dict[str, str]],
     rank16_best: dict[int, dict[str, str]],
     final_repair: dict[int, dict[str, str]],
+    smooth_audit: dict[int, dict[str, str]],
 ) -> tuple[str, str, str]:
     positive = resolution["note"]
     failures: list[str] = []
@@ -133,6 +134,11 @@ def endpoint_evidence(
         row = final_repair[rank]
         failures.append(
             f"final-segment repair {row['status']}; full path margin {row['full_min_margin']}"
+        )
+    if rank in smooth_audit:
+        row = smooth_audit[rank]
+        failures.append(
+            f"smooth waypoint interpolation worsens margin to {row['smooth_margin']}"
         )
     return positive, "; ".join(failures), next_step
 
@@ -238,6 +244,7 @@ def main() -> None:
         **by_rank(root / "boundary-stack-final-segment-repair-rank6-smoke.csv"),
         **by_rank(root / "boundary-stack-final-segment-repair-rank16-smoke.csv"),
     }
+    smooth_audit = by_rank(root / "smooth-waypoint-path-audit.csv")
     row_angle = single_row_as_rank(root / "boundary-stack-rank19-row-angle.csv", 19)
     contact = read_rows(root / "boundary-stack-rank19-contact-audit.csv")
     slack = read_rows(root / "boundary-stack-rank19-slack-sensitivity-local.csv")
@@ -264,6 +271,7 @@ def main() -> None:
                 rank6_best,
                 rank16_best,
                 final_repair,
+                smooth_audit,
             )
         elif rank == 19:
             positive, failures, next_step = rank19_evidence(

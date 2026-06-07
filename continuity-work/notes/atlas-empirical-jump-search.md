@@ -950,6 +950,29 @@ loses feasibility slightly and the active path pair remains on the
 boundary/residual interface.  This is negative evidence for repairing these
 endpoint-only paths by changing only the final residual-center positions.
 
+A naive smooth interpolation through the saved LP waypoints also fails:
+
+```sh
+python3 continuity-work/scripts/audit_smooth_waypoint_paths.py
+```
+
+This compares the usual straight-line interpolation with a Catmull--Rom style
+cubic interpolation through neighbouring saved waypoints.  On the saved
+`128`-segment paths, smoothing makes the overlaps much worse and slightly
+overshoots the box:
+
+```text
+rank  linear margin       smooth margin       smooth max span
+6     -1.66786990019e-6   -1.20699918194e-4  5.00074052 x 4.95022912796
+16    -2.66670228044e-6   -1.40011581325e-4  3.00074052 x 4.00004616653
+```
+
+Thus the rank 6 and rank 16 endpoint paths are not fixed by simply replacing
+linear chords with a generic smooth interpolant through the LP optima.  Any
+successful path likely needs contact-aware continuation or a different
+selection of intermediate residual centers, not just post-processing the
+existing waypoint sequence.
+
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening gives sampled path bridges.  These are
 numerical path witnesses rather than clean branch formulas: the optimizer is
