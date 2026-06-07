@@ -356,7 +356,7 @@ def lp_diagnostic(
     ]
     if selected.orientation == "swapped":
         squares = [
-            Square(square.y, square.x, square.theta + math.pi / 2.0)
+            Square(square.y, square.x, math.pi / 2.0 - square.theta)
             for square in squares
         ]
 

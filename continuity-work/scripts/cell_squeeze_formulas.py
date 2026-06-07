@@ -106,7 +106,7 @@ def sheared_grid_record(
     if centers is None:
         centers = sheared_grid_centers(cell.b, cell.a, rows, columns)
         if centers is not None:
-            centers = [(y, x, theta + math.pi / 2.0) for x, y, theta in centers]
+            centers = [(y, x, math.pi / 2.0 - theta) for x, y, theta in centers]
     if centers is None:
         return None
     return make_virtual_record(
@@ -292,7 +292,7 @@ def alternating_45_chain_record(cell: AtlasCell, scale: int) -> WitnessRecord | 
         swapped_centers = centers_for(cell.b, cell.a)
         if len(swapped_centers) >= cell.lower:
             centers = [
-                (y, x, theta + math.pi / 2.0) for x, y, theta in swapped_centers
+                (y, x, math.pi / 2.0 - theta) for x, y, theta in swapped_centers
             ]
     if len(centers) < cell.lower:
         return None
@@ -341,7 +341,7 @@ def oriented_centers_for_cell(
         return centers, witness.span_width, witness.span_height
     if witness.fits_swapped(cell.a_index, cell.b_index):
         return (
-            [(y, x, theta + math.pi / 2.0) for x, y, theta in centers],
+            [(y, x, math.pi / 2.0 - theta) for x, y, theta in centers],
             witness.span_height,
             witness.span_width,
         )
@@ -639,7 +639,7 @@ def formula_record_for_cell(
             (
                 float(record.raw_squares[index]["y"]),
                 float(record.raw_squares[index]["x"]),
-                float(record.raw_squares[index]["theta"]) + math.pi / 2.0,
+                math.pi / 2.0 - float(record.raw_squares[index]["theta"]),
             )
             for index in record.square_indices
         ]

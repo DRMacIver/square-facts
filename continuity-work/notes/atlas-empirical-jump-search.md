@@ -138,3 +138,43 @@ The evidence is that they are now concrete LP-supported placements, the current
 fast squeeze checker finds no width squeeze, and their full axis-aligned
 boundary rows lock the integer width in the obvious contact graph.  These are
 therefore the first serious empirical discontinuity targets from this scan.
+
+## Boundary-Stack Target Probe
+
+The first follow-up pass found and fixed a geometry issue in the virtual
+formula tooling: swapping rectangle axes is the reflection
+\((x,y)\mapsto(y,x)\), so square angles must transform as
+\(\theta\mapsto\pi/2-\theta\).  Using \(\theta+\pi/2\) made swapped residual
+layered-end witnesses slightly overlapping.  After correcting this, the six
+boundary-stack candidates still classify as plausible targets, and their
+materialized witnesses are accepted by the Rust tightener.
+
+The probe command is:
+
+```sh
+python3 continuity-work/scripts/probe_plausible_unsqueezable_candidates.py \
+  --seconds 20 --seed 20260609
+```
+
+The same result was obtained with seeds `20260608`, `20260609`, and
+`20260610`: every candidate returned `not-squeezed`, with output width equal
+to the starting integer width.
+
+Additional diagnostics on the six corrected witnesses:
+
+```text
+k   a     T     potential-cycle status   vertical stretch      affine
+26  4.00  4.72  horizontal-lock-span     non-rising-contact    too-many-affine-axis-choices
+21  4.00  3.72  horizontal-lock-span     non-rising-contact    too-many-affine-axis-choices
+26  5.00  3.84  horizontal-lock-span     non-rising-contact    too-many-affine-axis-choices
+31  5.00  4.80  horizontal-lock-span     non-rising-contact    too-many-affine-axis-choices
+17  3.00  3.88  horizontal-lock-span     non-rising-contact    too-many-affine-axis-choices
+32  5.00  4.84  horizontal-lock-span     non-rising-contact    too-many-affine-axis-choices
+```
+
+This is still not a proof that no squeezed placement exists.  It says only
+that the specific boundary-stack witnesses are locally locked by their
+axis-aligned boundary rows, and that short width-tightener runs from those
+witnesses did not escape to a different squeezed configuration.  The next
+useful step is either a targeted search initialized away from the boundary
+stack, or a structural upper-bound argument for the left-neighbour rectangles.
