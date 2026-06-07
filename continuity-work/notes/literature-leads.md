@@ -39,6 +39,12 @@ results do not provide the missing left squeeze.  Their openness or
 lower-continuity hypotheses are exactly the local squeezing assertion still
 to be proved geometrically.
 
+For the later broader reconnaissance pass, see
+`web-search-2026-06-07-related-literature-recon.md`.  Its most useful new
+lead is Ellsworth's analytic-minimization account of polynomial-root
+reconstruction for fixed square-packing charts.  The pass otherwise reinforces
+the min-type/stress strategy and gives no direct continuity theorem.
+
 ## Summary
 
 No direct result on continuity of the center-rectangle thresholds was found.
