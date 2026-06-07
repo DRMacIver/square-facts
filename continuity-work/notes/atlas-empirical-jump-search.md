@@ -488,6 +488,33 @@ negative evidence than the row-offset failure, because the residual centers
 are independent, but it still does not rule out unsampled separating-axis
 charts or residual orientation changes.
 
+The rank 6 endpoint obstruction is concentrated in the path rather than the
+endpoint.  A sequential waypoint probe chooses fixed-orientation LP waypoints
+at evenly spaced boundary-tilt parameters, minimizing residual-center motion
+from the previous waypoint:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_rank6_waypoint_path_probe.py \
+  --segments 8,16,32,64 --samples 51 --write-waypoints
+```
+
+The sampled straight-line segment audit is:
+
+```text
+segments  worst margin       worst pair  max span
+8         -1.98641138895e-4  20-26       5 x 4.95
+16        -5.32076197066e-5  20-26       5 x 4.95
+32        -1.51865151126e-5  20-26       5 x 4.95
+64        -4.75264108557e-6  20-26       5 x 4.95
+```
+
+The endpoint in this sequential branch reaches `4.99 x 4.95` with only
+roundoff-scale endpoint overlap.  The finite straight-segment paths are still
+invalid, but the overlap shrinks quickly under refinement and is always the
+same boundary/residual contact.  This is useful evidence for a continuous
+nonlinear branch through the rank 6 endpoint, but it is not yet a sampled
+collision-free path or a proof.
+
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening gives sampled path bridges.  These are
 numerical path witnesses rather than clean branch formulas: the optimizer is
