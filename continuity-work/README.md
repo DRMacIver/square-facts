@@ -174,6 +174,9 @@ chapter.
 - `scripts/audit_jump_continuity_families.py`: source-aware status audit for
   all empirical lower-bound jumps, combining analytic branches, rigid
   rotations, local tilted-boundary squeezes, and chained-tightener evidence.
+- `scripts/summarize_jump_resolution_status.py`: derived worklist that
+  separates continuous threshold envelopes, sampled configuration paths, and
+  unresolved deformation/obstruction tasks.
 - `scripts/height_relaxed_bridge_probe.py`: runs the width tightener with
   height caps interpolating from the right empirical threshold up to the left
   empirical threshold, testing whether a selected packing crosses the left

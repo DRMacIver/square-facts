@@ -266,6 +266,29 @@ partial-open-bridge                     4
 local-left-family                       1
 ```
 
+For planning the continuity work, the more useful derived audit is:
+
+```sh
+python3 continuity-work/scripts/summarize_jump_resolution_status.py
+```
+
+It separates threshold-envelope evidence from configuration-path evidence:
+
+```text
+threshold / configuration-path status                         count
+resolved-by-configuration-family / sampled-configuration-path     35
+continuous-envelope / not-found                                   4
+endpoint-fit-only / endpoint-found-path-not-found                 4
+local-only / no-left-endpoint-fit-found                           1
+```
+
+Thus the current frontier is 9 configuration-path gaps.  Four of those
+(`29,30,36,42`) already have continuous empirical-threshold envelopes, but no
+path connecting the endpoint construction to the right-hand branch.  Four
+boundary-stack cases (`4,5,6,16`) have left endpoint fits but no sampled path
+from the right witness.  Rank 19 remains the only case with no left endpoint
+fit in the tested charts.
+
 The 31 full continuous bridges are:
 
 ```text
