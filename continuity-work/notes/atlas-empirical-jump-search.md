@@ -256,3 +256,51 @@ discontinuity witnesses: each admits an explicit placement with the same
 height and strictly smaller width.  The batch classifier now records these as
 `squeezable-tilted-boundary`, while keeping `squeezable-fast` for cells
 resolved by strict slack, committed left fits, or the first-order LP diagnostic.
+
+## Optimized Tilted-Boundary Endpoints
+
+The next experiment was to push the one-parameter tilted-boundary family as far
+as it numerically goes.  Running
+
+```sh
+python3 continuity-work/scripts/construct_boundary_stack_squeezes.py \
+  --optimize --write-witnesses \
+  --out-dir build/continuity-work/boundary-stack-optimized-squeezes
+```
+
+expands and bisects the tilt angle until the first pairwise separating margin
+falls to the `1e-9` tolerance.  This gives the following limiting rectangles:
+
+```text
+k   original cell   optimized width      width decrease       theta
+26  4.00 x 4.72     3.99998942999069     0.00001057000931     0.00229891430478
+21  4.00 x 3.72     3.99998942398782     0.00001057601218     0.00229956700668
+26  5.00 x 3.84     4.99995957896069     0.00004042103931     0.00402099956601
+31  5.00 x 4.80     4.99999914465568     0.00000085534432     0.000584925411424
+17  3.00 x 3.88     2.99999748638951     0.00000251361049     0.00129450398368
+32  5.00 x 4.84     4.99995961070298     0.00004038929702     0.00401942042568
+```
+
+These endpoints do not yet look like good nonsqueezable-rectangle candidates.
+With `contact_tolerance=1e-6`, the rotating LP all-active sufficient test
+still reports `rotating-all-active-squeezable` for all six optimized witnesses.
+With the all-active shortcut disabled, the rotating and potential-cycle tests
+hit their axis-choice caps.  The fixed-orientation diagnostics are mixed:
+
+```text
+k   optimized rectangle       vertical / affine status
+26  3.99998942999069 x 4.72   non-rising-contact / too-many-affine-axis-choices
+21  3.99998942398782 x 3.72   non-rising-contact / too-many-affine-axis-choices
+26  4.99995957896069 x 3.84   non-rising-contact / too-many-affine-axis-choices
+31  4.99999914465568 x 4.80   vertical-stretch-squeezable / affine-vertical-stretch-squeezable
+17  2.99999748638951 x 3.88   vertical-stretch-squeezable / affine-vertical-stretch-squeezable
+32  4.99995961070298 x 4.84   non-rising-contact / too-many-affine-axis-choices
+```
+
+Two of the six are therefore still positively classified as squeezable by a
+simple fixed-orientation diagnostic.  For the remaining four, two 20-second
+`tighten-packing --objective width` runs from the optimized witnesses did not
+decrease the width further, but this is only negative numerical evidence.  The
+current conclusion is that optimizing the tilted-boundary family gives sharper
+non-grid test rectangles, but it does not yet produce a rectangle for which
+we have evidence strong enough to say that no same-count squeeze exists.

@@ -136,6 +136,21 @@ def shifted_to_origin(squares: list[dict[str, float]]) -> list[dict[str, float]]
     ]
 
 
+def cell_fits(
+    squares: list[dict[str, float]],
+    cell,
+    margin_tolerance: float,
+) -> tuple[bool, float, float, float, tuple[int, int]]:
+    width, height = span(squares)
+    margin, pair = minimum_margin(squares)
+    ok = (
+        width < cell.a
+        and height <= cell.b + margin_tolerance
+        and margin >= -margin_tolerance
+    )
+    return ok, width, height, margin, pair
+
+
 def tilted_squeeze(
     cell,
     record,
@@ -178,6 +193,36 @@ def tilted_squeeze(
     return shifted_to_origin(boundary + shifted_residual)
 
 
+def optimized_theta(
+    cell,
+    record,
+    candidate: Candidate,
+    initial_theta: float,
+    margin_tolerance: float,
+    iterations: int,
+) -> float:
+    low = 0.0
+    high = initial_theta
+    while True:
+        ok, _, _, _, _ = cell_fits(
+            tilted_squeeze(cell, record, candidate, high), cell, margin_tolerance
+        )
+        if not ok:
+            break
+        low = high
+        high *= 2.0
+    for _ in range(iterations):
+        middle = (low + high) / 2.0
+        ok, _, _, _, _ = cell_fits(
+            tilted_squeeze(cell, record, candidate, middle), cell, margin_tolerance
+        )
+        if ok:
+            low = middle
+        else:
+            high = middle
+    return low
+
+
 def witness_json(cell, candidate: Candidate, squares: list[dict[str, float]]) -> dict[str, object]:
     width, height = span(squares)
     return {
@@ -205,6 +250,8 @@ def parse_args() -> argparse.Namespace:
         default=Path("build/continuity-work/atlas-jump-candidate-classification.csv"),
     )
     parser.add_argument("--theta", type=float, default=1.0e-4)
+    parser.add_argument("--optimize", action="store_true")
+    parser.add_argument("--bisection-iterations", type=int, default=80)
     parser.add_argument("--margin-tolerance", type=float, default=1.0e-9)
     parser.add_argument(
         "--out-dir",
@@ -233,9 +280,20 @@ def main() -> None:
             print(f"rank={candidate.rank} status=no-formula")
             failures += 1
             continue
-        squares = tilted_squeeze(cell, record, candidate, args.theta)
-        width, height = span(squares)
-        margin, pair = minimum_margin(squares)
+        theta = (
+            optimized_theta(
+                cell,
+                record,
+                candidate,
+                args.theta,
+                args.margin_tolerance,
+                args.bisection_iterations,
+            )
+            if args.optimize
+            else args.theta
+        )
+        squares = tilted_squeeze(cell, record, candidate, theta)
+        _, width, height, margin, pair = cell_fits(squares, cell, args.margin_tolerance)
         status = "squeezed"
         if width >= cell.a:
             status = "not-narrower"
@@ -250,6 +308,7 @@ def main() -> None:
             f"k={candidate.k}",
             f"cell=({cell.a:.2f},{cell.b:.2f})",
             f"status={status}",
+            f"theta={theta:.15g}",
             f"width={width:.15g}",
             f"height={height:.15g}",
             f"width_delta={cell.a - width:.12g}",
@@ -257,7 +316,8 @@ def main() -> None:
             f"margin_pair={pair[0]}-{pair[1]}",
         ]
         if args.write_witnesses:
-            output = args.out_dir / f"{candidate.stem}-theta-{args.theta:g}.json"
+            label = f"theta-{theta:.12g}".replace(".", "p")
+            output = args.out_dir / f"{candidate.stem}-{label}.json"
             output.write_text(
                 json.dumps(witness_json(cell, candidate, squares), indent=2, sort_keys=True)
                 + "\n"
