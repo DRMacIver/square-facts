@@ -179,6 +179,9 @@ Tilted-cycle branch:
 - `cor:nonadjacent-near-verticality-long-superdiagonal-singleton` strengthens
   the buried branch by forcing a long superdiagonal singleton edge with
   \(\ell_pX_p>1+\sum_JX_q\), \(X_p>1/\sqrt2\), and \(\ell_p>1\);
+- `cor:nonadjacent-singleton-adjacent-tangential-work` adds that the two
+  transition-adjacent complementary edges still carry more than
+  \(1/\sqrt2\) total \(|t|\)-weighted horizontal work;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation

@@ -393,6 +393,9 @@ What is known:
   buried/nonadjacent branch: the singleton edge is long and superdiagonal,
   with \(\ell_pX_p>1+\sum_JX_q\), \(X_p>1/\sqrt2\), and
   \(\ell_p>1\);
+- `cor:nonadjacent-singleton-adjacent-tangential-work` adds that the two
+  transition-adjacent complementary edges carry more than \(1/\sqrt2\) total
+  \(|t|\)-weighted horizontal work;
 - `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
   cycle-level split: every clean tilted cycle of length at least three has
   either a support-constrained large side gate, two distinct small
@@ -629,6 +632,10 @@ The nonadjacent version
 that the buried case must pair the shallow internal run with a long
 superdiagonal singleton edge satisfying
 \(\ell_pX_p>1+\sum_JX_q\).
+The same buried branch also has the adjacent-work bound
+`cor:nonadjacent-singleton-adjacent-tangential-work`, so the two gates spend
+more than \(1/\sqrt2\) of \(|t|\)-weighted horizontal work even though the
+near-verticality is internal.
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely

@@ -259,7 +259,10 @@ case only occurs with the singleton edge on the \(\ell\)-winning side; an
 In the buried/nonadjacent case,
 `cor:nonadjacent-near-verticality-long-superdiagonal-singleton` also forces
 the singleton edge itself to be long and superdiagonal, with
-\(\ell_pX_p>1+\sum_JX_q\).
+\(\ell_pX_p>1+\sum_JX_q\).  The adjacent-work bound
+`cor:nonadjacent-singleton-adjacent-tangential-work` says the two
+side-transition-adjacent complementary edges still carry more than
+\(1/\sqrt2\) of \(|t|\)-weighted horizontal work.
 
 ### 5. Dual Height-Slack Certificate
 

@@ -14,7 +14,12 @@ The relevant TeX package is now:
 - `cor:triangular-singleton-residual-impossible`;
 - `cor:singleton-near-verticality-adjacent-or-buried`;
 - `cor:singleton-near-verticality-side-class-refinement`;
-- `cor:nonadjacent-near-verticality-long-superdiagonal-singleton`.
+- `cor:nonadjacent-near-verticality-long-superdiagonal-singleton`;
+- `cor:nonadjacent-singleton-adjacent-tangential-work`.
+
+The post-residual singleton refinements now live in
+`tex/04b3-singleton-gate-refinements.tex`, keeping `04b2` focused on the
+cycle-level gate split.
 
 In a clean one-sign tilted cycle of length at least three, at least one of the
 following occurs.
@@ -59,9 +64,15 @@ In the nonadjacent/buried case, the singleton edge itself becomes rigid:
   X_p>1/\sqrt2,\qquad
   \ell_p>1,\qquad |t_p|/\ell_p<1/\sqrt2 .
 \]
+The two complementary edges adjacent to the side-transition vertices also
+carry definite \(|t|\)-weighted horizontal work:
+\[
+  |t_{p-1}|X_{p-1}+|t_{p+1}|X_{p+1}>1/\sqrt2 .
+\]
 Thus the buried branch is not just "some near-vertical edge away from the
 gates"; it pairs a long superdiagonal singleton edge with a very shallow
-internal complementary run.
+internal complementary run, while the two gates still spend a fixed amount of
+large adjacent tangential work.
 
 ## What This Means
 
@@ -88,9 +99,9 @@ the side-transition vertices.
 2. **Buried near-vertical run.**  Use the pair of bounds
    \(\sum_{q\in J}X_q<\sqrt2-1\) and
    \(\ell_pX_p>1+\sum_{q\in J}X_q\) to prove that the long superdiagonal
-   singleton edge and the shallow internal run either admit a pathwise squeeze
-   or must pass near-verticality back to a side-transition-adjacent edge
-   through contact realization constraints.
+   singleton edge, shallow internal run, and fixed adjacent tangential work
+   either admit a pathwise squeeze or must pass near-verticality back to a
+   side-transition-adjacent edge through contact realization constraints.
 3. **Two-small-edge placement.**  Prove that two distinct small
    transition-adjacent tangencies either force a singleton-style near-vertical
    local picture after passing to a subarc, or require two separated

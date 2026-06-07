@@ -34,6 +34,9 @@ and annotated without making the main book chapter larger.
   directed tilted-cycle branch of the span-stress obstruction.
 - `tex/04b2-tilted-gate-splits.tex`: large-gate and small-gate splits for
   clean directed tilted cycles.
+- `tex/04b3-singleton-gate-refinements.tex`: post-residual singleton-gate
+  refinements, including adjacent/buried near-verticality and buried-branch
+  work bounds.
 - `tex/04c-pure-singular-stresses.tex`: pure internal singular stresses,
   branch skeletons, low-rank cores, and forest chart reductions.
 - `tex/04c1-support-sign-clearance.tex`: support-sign regularity as a way to
