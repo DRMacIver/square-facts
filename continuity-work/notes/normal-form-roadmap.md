@@ -357,6 +357,11 @@ What is known:
   first contact-realization hook from this: for a cycle of length at least
   three, some complementary selected axis is closer to vertical than a
   diagonal side axis;
+- `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
+  cycle-level split: every clean tilted cycle of length at least three has
+  either a support-constrained large side gate, two distinct small
+  side-transition-adjacent tangency edges, or a singleton-small side
+  excursion whose complementary run contains a subdiagonal axis;
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -419,6 +424,7 @@ Primary labels:
 - `cor:singleton-small-branch-small-complementary-run`
 - `cor:singleton-small-branch-shallow-complementary-lean`
 - `cor:singleton-small-branch-subdiagonal-complementary-axis`
+- `cor:clean-tilted-cycles-three-gate-branches`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
 - `lem:tangential-support-offset-bound`
@@ -548,6 +554,12 @@ length at least three, some complementary selected axis is closer to vertical
 than a diagonal side axis.  The next geometric question is whether a singleton
 side excursion can pass through two torque-gated side transitions while the
 complementary run contains such a subdiagonal axis.
+The packaged branch statement is
+`cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
+length at least three must now fall into one of three explicit targets, namely
+a support-constrained large gate, two distinct small transition-adjacent
+tangencies, or a singleton-small side excursion with a subdiagonal
+complementary axis.
 Both subbranches must use contact realization, placement, or component
 coupling rather than more scalar closure.
 

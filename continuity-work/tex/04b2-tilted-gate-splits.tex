@@ -407,3 +407,50 @@ Since the clean-cycle hypotheses exclude vertical selected axes, each
 so \(s_{p-1}=-s_p\) and \(s_{p+1}=-s_p\).  Hence
 \(s_{p-1}=s_{p+1}=-s_p\), as claimed.
 \end{proof}
+
+\begin{corollary}[Clean tilted cycles have three gate branches]
+\label{cor:clean-tilted-cycles-three-gate-branches}
+In the situation of
+Corollary~\ref{cor:clean-tilted-cycles-torque-gated-ratio-inversion}, suppose
+the directed cycle has length at least \(3\).  Then at least one of the
+following alternatives holds.
+\begin{enumerate}
+\item There is a side-transition index whose two adjacent tangential
+coefficients are both larger than \(1/\sqrt2\), and this large side
+transition satisfies one of the two support-offset alternatives in
+Corollary~\ref{cor:clean-side-transitions-small-or-support-constrained}.
+\item There are two distinct cycle-edge indices \(p_1\ne p_2\), each adjacent
+to a side-transition vertex, such that
+\[
+  |t_{p_1}|\leq\frac1{\sqrt2},
+  \qquad
+  |t_{p_2}|\leq\frac1{\sqrt2}.
+\]
+\item There is a unique side-transition-adjacent edge \(p\) with
+\[
+  |t_p|\leq \frac1{\sqrt2}.
+\]
+The complete set of side-transition indices is \(\{p,p+1\}\), the edge
+\(p\) is an isolated one-edge excursion into the opposite horizontal side
+class, and some complementary edge \(q\ne p\) has
+\[
+  |(m_q)_x|<\frac1{\sqrt2}.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Apply
+Corollary~\ref{cor:repeated-small-gates-two-edges-or-one-edge-excursion}.  If
+its first or second alternative holds, we are in the corresponding alternative
+above.  Suppose neither holds.  Then
+Corollary~\ref{cor:singleton-small-branch-two-side-transitions} gives a
+unique small side-transition-adjacent edge \(p\), and says that the only
+side-transition indices are \(p\) and \(p+1\).  The isolated one-edge
+excursion description follows from
+Corollary~\ref{cor:one-edge-excursions-isolated-side-runs}.  Finally, since
+the cycle has length at least \(3\),
+Corollary~\ref{cor:singleton-small-branch-subdiagonal-complementary-axis}
+gives a complementary edge \(q\ne p\) with
+\(|(m_q)_x|<1/\sqrt2\).
+\end{proof}

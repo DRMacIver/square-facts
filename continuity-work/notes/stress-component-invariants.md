@@ -266,7 +266,11 @@ Horizontal-span branch:
    side-bias inequalities now give the quantitative form of the same split,
    force one uniformly small complementary-run projection, and finally force
    a shallow complementary side run in horizontal-lean terms.  In cycles of
-   length at least three this produces a complementary subdiagonal axis.
+   length at least three this produces a complementary subdiagonal axis.  The
+   endpoint is now packaged by `cor:clean-tilted-cycles-three-gate-branches`:
+   a clean tilted cycle has a support-constrained large gate, two distinct
+   small side-transition-adjacent tangency edges, or a singleton-small
+   excursion with such a subdiagonal complementary axis.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.

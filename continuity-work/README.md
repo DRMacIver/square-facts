@@ -32,6 +32,8 @@ and annotated without making the main book chapter larger.
   multiplier balances.
 - `tex/04b1-tilted-cycle-refinements.tex`: focused refinements for the
   directed tilted-cycle branch of the span-stress obstruction.
+- `tex/04b2-tilted-gate-splits.tex`: large-gate and small-gate splits for
+  clean directed tilted cycles.
 - `tex/04c-pure-singular-stresses.tex`: pure internal singular stresses,
   branch skeletons, low-rank cores, and forest chart reductions.
 - `tex/04c1-support-sign-clearance.tex`: support-sign regularity as a way to
