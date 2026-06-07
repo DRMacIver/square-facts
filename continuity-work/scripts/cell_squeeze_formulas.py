@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import math
 import re
 
@@ -66,26 +67,54 @@ def sheared_grid_dimensions(
     return None
 
 
-def sheared_grid_record(
-    cell: AtlasCell, rows: int, columns: int, scale: int
-) -> WitnessRecord | None:
-    dimensions = sheared_grid_dimensions(cell.a, cell.b, rows, columns)
-    swapped = False
-    if dimensions is None:
-        dimensions = sheared_grid_dimensions(cell.b, cell.a, rows, columns)
-        swapped = True
+def sheared_grid_centers(
+    width: float,
+    height: float,
+    rows: int,
+    columns: int,
+) -> list[tuple[float, float, float]] | None:
+    dimensions = sheared_grid_dimensions(width, height, rows, columns)
     if dimensions is None:
         return None
     span_width, span_height = dimensions
-    if swapped:
-        span_width, span_height = span_height, span_width
-    return make_dimension_record(
+    row_span = rows - 1
+    column_span = columns - 1
+    if span_width == float(row_span) and span_height == float(column_span):
+        return [
+            (float(row), float(column), 0.0)
+            for row in range(rows)
+            for column in range(columns)
+        ]
+
+    s = span_height / row_span
+    if not 0.0 < s <= 1.0:
+        return None
+    gamma = math.sqrt(max(0.0, 1.0 - s * s))
+    theta = math.atan2(s, gamma)
+    return [
+        (row * gamma + column / s, row * s, theta)
+        for row in range(rows)
+        for column in range(columns)
+    ]
+
+
+def sheared_grid_record(
+    cell: AtlasCell, rows: int, columns: int, scale: int
+) -> WitnessRecord | None:
+    centers = sheared_grid_centers(cell.a, cell.b, rows, columns)
+    lp_supported = True
+    if centers is None:
+        centers = sheared_grid_centers(cell.b, cell.a, rows, columns)
+        if centers is not None:
+            centers = [(y, x, theta + math.pi / 2.0) for x, y, theta in centers]
+    if centers is None:
+        return None
+    return make_virtual_record(
         f"formula:sheared_grid:{rows}x{columns}",
         f"sheared_grid:{rows}x{columns}",
-        rows * columns,
-        span_width,
-        span_height,
+        centers,
         scale,
+        lp_supported=lp_supported,
     )
 
 
@@ -137,6 +166,27 @@ LAYERED_45_ROW_BOUNDS: dict[str, tuple[int, int, int]] = {
 }
 
 
+def layered_45_centers(pattern: str) -> list[tuple[float, float, float]] | None:
+    try:
+        lengths = tuple(int(part) for part in pattern.split("-"))
+    except ValueError:
+        return None
+    if not lengths or any(length <= 0 for length in lengths):
+        return None
+    max_length = max(lengths)
+    root_two = math.sqrt(2.0)
+    theta = math.pi / 4.0
+    centers: list[tuple[float, float, float]] = []
+    for row, length in enumerate(lengths):
+        alpha = (max_length - length) / 2.0
+        for column in range(length):
+            square_axis_x = alpha + column
+            x = (square_axis_x - row) / root_two
+            y = (square_axis_x + row) / root_two
+            centers.append((x, y, theta))
+    return centers
+
+
 def layered_45_record(cell: AtlasCell, pattern: str, scale: int) -> WitnessRecord | None:
     data = LAYERED_45_ROW_BOUNDS.get(pattern)
     if data is None:
@@ -152,6 +202,20 @@ def layered_45_record(cell: AtlasCell, pattern: str, scale: int) -> WitnessRecor
         span_width, span_height = span_height, span_width
     else:
         return None
+    centers = layered_45_centers(pattern)
+    if centers is None or len(centers) != count:
+        return None
+    record = make_virtual_record(
+        f"formula:layered_45_rows:{pattern}",
+        f"layered_45_rows:{pattern}",
+        centers,
+        scale,
+        count=cell.lower,
+    )
+    if record is None:
+        return None
+    if record.fits_either(cell.a_index, cell.b_index):
+        return record
     return make_dimension_record(
         f"formula:layered_45_rows:{pattern}",
         f"layered_45_rows:{pattern}",
@@ -212,6 +276,136 @@ def layered_ends_record(
     return None
 
 
+def alternating_45_chain_record(cell: AtlasCell, scale: int) -> WitnessRecord | None:
+    def centers_for(width: float, height: float) -> list[tuple[float, float, float]]:
+        tau = max(1.0 / math.sqrt(2.0), math.sqrt(2.0) - width)
+        if tau <= 0.0:
+            return []
+        count = int(math.floor(height / tau + 1.0e-9)) + 1
+        return [
+            (0.0 if index % 2 == 0 else width, index * tau, math.pi / 4.0)
+            for index in range(count)
+        ]
+
+    centers = centers_for(cell.a, cell.b)
+    if len(centers) < cell.lower:
+        swapped_centers = centers_for(cell.b, cell.a)
+        if len(swapped_centers) >= cell.lower:
+            centers = [
+                (y, x, theta + math.pi / 2.0) for x, y, theta in swapped_centers
+            ]
+    if len(centers) < cell.lower:
+        return None
+    record = make_virtual_record(
+        "formula:alternating_45_chain",
+        "alternating_45_chain",
+        centers,
+        scale,
+        count=cell.lower,
+    )
+    if record is not None and record.fits_either(cell.a_index, cell.b_index):
+        return record
+    return None
+
+
+def record_from_subset(
+    label: str,
+    source: str,
+    witness: WitnessRecord,
+    indices: tuple[int, ...],
+    scale: int,
+) -> WitnessRecord | None:
+    centers = [
+        (
+            float(witness.raw_squares[index]["x"]),
+            float(witness.raw_squares[index]["y"]),
+            float(witness.raw_squares[index]["theta"]),
+        )
+        for index in indices
+    ]
+    return make_virtual_record(label, source, centers, scale)
+
+
+def oriented_centers_for_cell(
+    witness: WitnessRecord, cell: AtlasCell
+) -> tuple[list[tuple[float, float, float]], float, float] | None:
+    centers = [
+        (
+            float(witness.raw_squares[index]["x"]),
+            float(witness.raw_squares[index]["y"]),
+            float(witness.raw_squares[index]["theta"]),
+        )
+        for index in witness.square_indices
+    ]
+    if witness.fits_direct(cell.a_index, cell.b_index):
+        return centers, witness.span_width, witness.span_height
+    if witness.fits_swapped(cell.a_index, cell.b_index):
+        return (
+            [(y, x, theta + math.pi / 2.0) for x, y, theta in centers],
+            witness.span_height,
+            witness.span_width,
+        )
+    return None
+
+
+def subadditive_lower_record(
+    cell: AtlasCell,
+    axis: str,
+    split: int,
+    atlas: AtlasData,
+    seen: set[tuple[int, int]],
+) -> WitnessRecord | None:
+    if axis == "x":
+        extended_index = (cell.a_index + split, cell.b_index)
+    else:
+        extended_index = (cell.a_index, cell.b_index + split)
+    if extended_index not in atlas.cells:
+        return None
+    extended = atlas.cell(*extended_index)
+    witness = formula_record_for_cell(extended, atlas, seen)
+    if witness is None or not witness.lp_supported or witness.n < cell.lower:
+        return None
+
+    if witness.n <= 22:
+        for indices in itertools.combinations(witness.square_indices, cell.lower):
+            record = record_from_subset(
+                (
+                    "formula:"
+                    f"subadditive_{axis}_lower:*-{split}"
+                    f"#subset:{extended.a_index},{extended.b_index}"
+                ),
+                f"subadditive_{axis}_lower:*-{split}",
+                witness,
+                indices,
+                atlas.scale,
+            )
+            if record is not None and record.fits_either(cell.a_index, cell.b_index):
+                return record
+
+    coordinate = "x" if axis == "x" else "y"
+    threshold = split / atlas.scale
+    kept = tuple(
+        index
+        for index in witness.square_indices
+        if float(witness.raw_squares[index][coordinate]) >= threshold - 1.0e-9
+    )
+    if len(kept) >= cell.lower:
+        record = record_from_subset(
+            (
+                "formula:"
+                f"subadditive_{axis}_lower:*-{split}"
+                f"#right:{extended.a_index},{extended.b_index}"
+            ),
+            f"subadditive_{axis}_lower:*-{split}",
+            witness,
+            kept[: cell.lower],
+            atlas.scale,
+        )
+        if record is not None and record.fits_either(cell.a_index, cell.b_index):
+            return record
+    return None
+
+
 def boundary_stack_record(
     cell: AtlasCell,
     axis: str,
@@ -228,11 +422,16 @@ def boundary_stack_record(
             return None
         residual_cell = atlas.cell(*residual_index)
         residual = formula_record_for_cell(residual_cell, atlas, seen)
+        residual_oriented = (
+            None if residual is None else oriented_centers_for_cell(residual, residual_cell)
+        )
         boundary_count = rows * horizontal_count
         residual_count = max(0, cell.lower - boundary_count)
-        residual_width = residual.span_width if residual is not None else residual_cell.a
+        residual_width = (
+            residual_oriented[1] if residual_oriented is not None else residual_cell.a
+        )
         residual_height = (
-            residual.span_height if residual is not None else residual_cell.b
+            residual_oriented[2] if residual_oriented is not None else residual_cell.b
         )
         span_width = max(float(horizontal_count - 1), residual_width)
         span_height = (
@@ -240,6 +439,37 @@ def boundary_stack_record(
             if residual_count == 0
             else rows + clearance / atlas.scale + residual_height
         )
+        centers = [
+            (float(column), float(row), 0.0)
+            for row in range(rows)
+            for column in range(horizontal_count)
+        ]
+        if residual_count > 0:
+            if (
+                residual is None
+                or not residual.lp_supported
+                or residual_oriented is None
+                or len(residual_oriented[0]) < residual_count
+            ):
+                return make_dimension_record(
+                    f"formula:n_boundary_stack_{axis}:rows={rows},clearance={clearance}",
+                    f"n_boundary_stack_{axis}:rows={rows},clearance={clearance}",
+                    cell.lower,
+                    span_width,
+                    span_height,
+                    atlas.scale,
+                )
+            residual_centers = residual_oriented[0]
+            centers.extend(
+                (
+                    x,
+                    rows
+                    + clearance / atlas.scale
+                    + y,
+                    theta,
+                )
+                for x, y, theta in residual_centers[:residual_count]
+            )
     else:
         vertical_count = cell.b_index // atlas.scale + 1
         margin = rows * atlas.scale + clearance
@@ -248,11 +478,16 @@ def boundary_stack_record(
             return None
         residual_cell = atlas.cell(*residual_index)
         residual = formula_record_for_cell(residual_cell, atlas, seen)
+        residual_oriented = (
+            None if residual is None else oriented_centers_for_cell(residual, residual_cell)
+        )
         boundary_count = rows * vertical_count
         residual_count = max(0, cell.lower - boundary_count)
-        residual_width = residual.span_width if residual is not None else residual_cell.a
+        residual_width = (
+            residual_oriented[1] if residual_oriented is not None else residual_cell.a
+        )
         residual_height = (
-            residual.span_height if residual is not None else residual_cell.b
+            residual_oriented[2] if residual_oriented is not None else residual_cell.b
         )
         span_width = (
             float(rows - 1)
@@ -260,6 +495,47 @@ def boundary_stack_record(
             else rows + clearance / atlas.scale + residual_width
         )
         span_height = max(float(vertical_count - 1), residual_height)
+        centers = [
+            (float(row), float(column), 0.0)
+            for row in range(rows)
+            for column in range(vertical_count)
+        ]
+        if residual_count > 0:
+            if (
+                residual is None
+                or not residual.lp_supported
+                or residual_oriented is None
+                or len(residual_oriented[0]) < residual_count
+            ):
+                return make_dimension_record(
+                    f"formula:n_boundary_stack_{axis}:rows={rows},clearance={clearance}",
+                    f"n_boundary_stack_{axis}:rows={rows},clearance={clearance}",
+                    cell.lower,
+                    span_width,
+                    span_height,
+                    atlas.scale,
+                )
+            residual_centers = residual_oriented[0]
+            centers.extend(
+                (
+                    rows
+                    + clearance / atlas.scale
+                    + x,
+                    y,
+                    theta,
+                )
+                for x, y, theta in residual_centers[:residual_count]
+            )
+
+    record = make_virtual_record(
+        f"formula:n_boundary_stack_{axis}:rows={rows},clearance={clearance}",
+        f"n_boundary_stack_{axis}:rows={rows},clearance={clearance}",
+        centers,
+        atlas.scale,
+        count=cell.lower,
+    )
+    if record is not None and record.fits_either(cell.a_index, cell.b_index):
+        return record
     return make_dimension_record(
         f"formula:n_boundary_stack_{axis}:rows={rows},clearance={clearance}",
         f"n_boundary_stack_{axis}:rows={rows},clearance={clearance}",
@@ -286,6 +562,8 @@ def formula_record_for_cell(
         return axis_grid_record(cell, atlas.scale)
     if source == "diagonal_chain":
         return diagonal_chain_record(cell, atlas.scale)
+    if source == "alternating_45_chain":
+        return alternating_45_chain_record(cell, atlas.scale)
 
     match = re.fullmatch(r"sheared_grid:(\d+)x(\d+)", source)
     if match is not None:
@@ -320,12 +598,36 @@ def formula_record_for_cell(
             atlas.scale,
         )
 
+    match = re.fullmatch(
+        r"layered_end:m=(\d+),e=(\d+),rows=(\d+),D=(\d+),w=\((\d+),(\d+)\)",
+        source,
+    )
+    if match is not None:
+        end_length = int(match.group(2))
+        return layered_ends_record(
+            cell,
+            int(match.group(1)),
+            end_length,
+            end_length,
+            int(match.group(3)),
+            int(match.group(4)),
+            int(match.group(5)),
+            int(match.group(6)),
+            atlas.scale,
+        )
+
     match = re.fullmatch(r"n_boundary_stack_([xy]):rows=(\d+),clearance=(\d+)", source)
     if match is not None:
         axis = match.group(1)
         rows = int(match.group(2))
         clearance = int(match.group(3))
         return boundary_stack_record(cell, axis, rows, clearance, atlas, seen)
+
+    match = re.fullmatch(r"subadditive_([xy])_lower:\*-(\d+)", source)
+    if match is not None:
+        return subadditive_lower_record(
+            cell, match.group(1), int(match.group(2)), atlas, seen
+        )
 
     match = re.fullmatch(r"symmetry:(\d+),(\d+)", source)
     if match is not None:

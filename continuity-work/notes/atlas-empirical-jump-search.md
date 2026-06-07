@@ -106,33 +106,35 @@ The current status is:
 
 ```text
 total candidates:                         44
-selected witness or formula:              44
-formula-backed selections:                41
-overall fast-positive squeeze evidence:   16
-span-only formula selections, not positive: 28
-separate committed left-fit witnesses:     0
-uninstantiated sources:                    0
-plausible unsqueezable targets:            0
+selected concrete witness or formula:      44
+squeezable-fast:                           38
+plausible unsqueezable targets:             6
+needs concrete placement:                   0
+needs witness search:                       0
 ```
 
-Equivalently, every current candidate is in one of two buckets:
+Equivalently, every current candidate is in one of two terminal buckets:
 
-- `squeezable-fast`: 16 candidates.  These are lattice, diagonal-chain,
-  layered-end, symmetry, or certified witness-subset cells where the selected
-  virtual packing either has strict width slack or passes the existing
-  first-order squeeze diagnostic.
-- `needs-concrete-placement`: 28 candidates.  These are span-only formula
-  records, mostly sheared grids, boundary stacks, and layered 45-degree rows.
-  For these, the current checker can instantiate the atlas construction
-  dimensions but does not yet produce a concrete LP-testable placement or a
-  strict left-fit witness.
+- `squeezable-fast`: 38 candidates.  These include the former span-only
+  sheared-grid and layered-45-row sources, plus lattice, diagonal-chain,
+  layered-end, symmetry, and certified witness-subset cells.  The selected
+  concrete packing either has strict width slack, a committed left fit, or
+  passes the existing first-order squeeze diagnostic.
+- `plausible-unsqueezable-target`: 6 candidates.  These are all concrete
+  recursive boundary-stack placements at exact integer widths:
 
-This shifts the next empirical target: the suspicious cells are no longer
-"missing witness data" in bulk.  They are the span-only formula rows where the
-atlas construction lands exactly on the grid boundary and a real perturbation,
-symbolic family derivative, or explicit squeezed variant has not yet been
-extracted.
+```text
+k   a     T     source                                      LP status
+26  4.00  4.72  n_boundary_stack_y:rows=3,clearance=21      too-many-axis-choices, 52 contacts
+21  4.00  3.72  n_boundary_stack_y:rows=2,clearance=21      too-many-axis-choices, 35 contacts
+26  5.00  3.84  n_boundary_stack_y:rows=2,clearance=21      too-many-axis-choices, 45 contacts
+31  5.00  4.80  n_boundary_stack_y:rows=4,clearance=21      too-many-axis-choices, 74 contacts
+17  3.00  3.88  n_boundary_stack_y:rows=3,clearance=21      too-many-axis-choices, 33 contacts
+32  5.00  4.84  n_boundary_stack_y:rows=3,clearance=21      too-many-axis-choices, 66 contacts
+```
 
-No candidate is currently classified as a plausible unsqueezable/discontinuity
-target.  That classification is reserved for a concrete LP-supported placement
-where the fast checker finds no squeeze evidence.
+The boundary-stack placements are not proved unsqueezable by this computation.
+The evidence is that they are now concrete LP-supported placements, the current
+fast squeeze checker finds no width squeeze, and their full axis-aligned
+boundary rows lock the integer width in the obvious contact graph.  These are
+therefore the first serious empirical discontinuity targets from this scan.

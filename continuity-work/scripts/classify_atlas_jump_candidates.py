@@ -12,7 +12,9 @@ classification per candidate:
   fits strictly to the left at the same height;
 * ``needs-concrete-placement``: the atlas source was instantiated only as a
   span-level formula, so a concrete placement or family derivative is still
-  needed before local squeezability has really been tested;
+  needed before local squeezability has really been tested.  This is a fallback
+  state for unsupported future sources, not an expected current large-jump
+  classification;
 * ``needs-witness-search``: no committed witness or supported formula was found;
 * ``plausible-unsqueezable-target``: a concrete LP-supported placement was
   found but this fast checker did not find squeeze evidence.
