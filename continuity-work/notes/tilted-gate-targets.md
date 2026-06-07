@@ -119,12 +119,13 @@ the side-transition vertices.
 4. **Compensation feed.**  If clean angular opposition fails at one of these
    gates, identify the outside stressed/contact terms as a horizontal-span
    feed or as another already-normalized stress component.
-5. **Phantom tight separators.**  If a selected tilted-cycle edge has
-   \(|t_q|>\ell_q\), the corresponding active side-axis equality can already
-   be replaced by the strict quarter-turned separator.  The remaining task is
-   to propagate this chart replacement through the support-sign-regular
-   branchwise obstruction, so that the final tilted-cycle branch may assume
-   \(|t_q|\leq\ell_q\) on every positively stressed tilted edge.
+5. **Pruned buried gate work.**  In the buried singleton branch,
+   `cor:phantom-pruned-buried-singletons-high-adjacent-work` now says that
+   both transition-adjacent complementary edges satisfy
+   \(1/\sqrt2<|t_q|\leq\ell_q\), have \(X_q\geq1/2\), and carry more than
+   \(1/\sqrt2\) total \(\ell\)-weighted horizontal work.  The next contact
+   realization step should use these two realized high-work gates together
+   with the shallow internal complementary run.
 
 The most promising first TeX lemma is a local side-transition statement:
 

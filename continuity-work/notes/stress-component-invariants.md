@@ -182,6 +182,11 @@ Tilted-cycle branch:
 - `cor:nonadjacent-singleton-adjacent-tangential-work` adds that the two
   transition-adjacent complementary edges still carry more than
   \(1/\sqrt2\) total \(|t|\)-weighted horizontal work;
+- `cor:phantom-pruned-buried-singletons-high-adjacent-work` turns that into a
+  contact-realized target in phantom-pruned obstruction charts: both adjacent
+  complementary edges have \(1/\sqrt2<|t_q|\leq\ell_q\), horizontal component
+  at least \(1/2\), and more than \(1/\sqrt2\) total \(\ell\)-weighted
+  horizontal work;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation

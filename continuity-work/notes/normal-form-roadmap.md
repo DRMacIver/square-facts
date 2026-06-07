@@ -396,6 +396,12 @@ What is known:
 - `cor:nonadjacent-singleton-adjacent-tangential-work` adds that the two
   transition-adjacent complementary edges carry more than \(1/\sqrt2\) total
   \(|t|\)-weighted horizontal work;
+- `cor:phantom-pruned-buried-singletons-high-adjacent-work` combines this
+  buried branch with the phantom-pruned normal form: the two
+  transition-adjacent complementary edges obey
+  \(1/\sqrt2<|t_q|\leq\ell_q\), have \(X_q\geq1/2\), and carry more than
+  \(1/\sqrt2\) total \(\ell\)-weighted horizontal work as well as
+  \(|t|\)-weighted work;
 - `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
   cycle-level split: every clean tilted cycle of length at least three has
   either a support-constrained large side gate, two distinct small
@@ -655,7 +661,11 @@ superdiagonal singleton edge satisfying
 The same buried branch also has the adjacent-work bound
 `cor:nonadjacent-singleton-adjacent-tangential-work`, so the two gates spend
 more than \(1/\sqrt2\) of \(|t|\)-weighted horizontal work even though the
-near-verticality is internal.
+near-verticality is internal.  After phantom pruning this becomes
+`cor:phantom-pruned-buried-singletons-high-adjacent-work`: the same two
+transition-adjacent edges also spend more than \(1/\sqrt2\) of
+\(\ell\)-weighted horizontal work, with \(1/\sqrt2<|t_q|\leq\ell_q\) on each
+edge.
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely

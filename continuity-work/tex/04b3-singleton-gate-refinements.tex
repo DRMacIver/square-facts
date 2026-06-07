@@ -230,3 +230,61 @@ so
   \frac1{\sqrt2}.
 \]
 \end{proof}
+
+\begin{corollary}[Phantom-pruned buried singletons have high adjacent
+realized work]
+\label{cor:phantom-pruned-buried-singletons-high-adjacent-work}
+In the situation of
+Corollary~\ref{cor:nonadjacent-near-verticality-long-superdiagonal-singleton},
+suppose in addition that the selected cycle edges are phantom-pruned in the
+sense that
+\[
+  |t_q|\leq\ell_q
+  \qquad\text{for every cycle edge \(q\).}
+\]
+Then the two transition-adjacent complementary edges satisfy, for
+\(q=p-1,p+1\),
+\[
+  \frac1{\sqrt2}< |t_q|\leq\ell_q,
+  \qquad
+  X_q\geq\frac12 .
+\]
+Consequently they carry both large tangential and large realized-normal
+horizontal work:
+\[
+  |t_{p-1}|X_{p-1}+|t_{p+1}|X_{p+1}>\frac1{\sqrt2},
+\]
+and
+\[
+  \ell_{p-1}X_{p-1}+\ell_{p+1}X_{p+1}>\frac1{\sqrt2}.
+\]
+\end{corollary}
+
+\begin{proof}
+The lower bounds
+\[
+  |t_{p-1}|>\frac1{\sqrt2},
+  \qquad
+  |t_{p+1}|>\frac1{\sqrt2}
+\]
+and the first weighted-work inequality are exactly
+Corollary~\ref{cor:nonadjacent-singleton-adjacent-tangential-work}.  The
+nonadjacent hypothesis in
+Corollary~\ref{cor:nonadjacent-near-verticality-long-superdiagonal-singleton}
+also includes
+\[
+  X_{p-1}\geq\frac12,
+  \qquad
+  X_{p+1}\geq\frac12 .
+\]
+The phantom-pruned hypothesis gives \(|t_q|\leq\ell_q\) on each of the two
+transition-adjacent complementary edges.  Therefore
+\[
+  \ell_{p-1}X_{p-1}+\ell_{p+1}X_{p+1}
+  \geq
+  |t_{p-1}|X_{p-1}+|t_{p+1}|X_{p+1}
+  >
+  \frac1{\sqrt2},
+\]
+which proves the final displayed inequality and all remaining claims.
+\end{proof}
