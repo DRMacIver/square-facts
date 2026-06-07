@@ -527,6 +527,70 @@ The residual has length \(3\), and its two complementary edges are exactly
 \(\{p-1,p+1\}=I_-\), so this \(q\) is one of them.
 \end{proof}
 
+\begin{lemma}[Complementary leans in the triangular window]
+\label{lem:triangular-complementary-lean-window}
+Let
+\[
+  A=\sqrt2-\frac12.
+\]
+If \(a,b\in[1/2,A]\) and \(a+b<\sqrt2\), then
+\[
+  \sqrt{1-a^2}+\sqrt{1-b^2}>1.
+\]
+Moreover,
+\[
+  \frac{A(\sqrt2-1)}{\sqrt{1-A^2}}<1.
+\]
+\end{lemma}
+
+\begin{proof}
+For \(x\in[1/2,A]\), put
+\[
+  F(x)=\sqrt{1-x^2}+\sqrt{1-(\sqrt2-x)^2}.
+\]
+The function \(x\mapsto\sqrt{1-x^2}\) is concave on \([0,1]\), so \(F\) is
+concave on \([1/2,A]\).  Hence its minimum on this interval occurs at an
+endpoint.  The endpoint values are equal:
+\[
+  F(1/2)=F(A)
+  =
+  \frac{\sqrt3}{2}+\sqrt{\sqrt2-\frac54}.
+\]
+This value is larger than \(1\).  Indeed,
+\[
+  \sqrt2-\frac54>\left(1-\frac{\sqrt3}{2}\right)^2
+\]
+is equivalent to \(\sqrt2+\sqrt3>3\).  Therefore
+\[
+  F(x)>1
+  \qquad\text{for every }x\in[1/2,A].
+\]
+Since \(b<\sqrt2-a\) and \(x\mapsto\sqrt{1-x^2}\) is decreasing on
+\([0,1]\),
+\[
+  \sqrt{1-a^2}+\sqrt{1-b^2}
+  >
+  F(a)
+  \geq
+  1.
+\]
+
+For the second inequality, square both sides.  Since both sides are positive,
+it is enough to prove
+\[
+  A^2(\sqrt2-1)^2<1-A^2.
+\]
+Using \(A^2=9/4-\sqrt2\), the difference between the left and right sides is
+\[
+  \left(\frac94-\sqrt2\right)(3-2\sqrt2)
+  -
+  \left(\sqrt2-\frac54\right)
+  =
+  12-\frac{17}{2}\sqrt2,
+\]
+which is negative because \(24<17\sqrt2\).
+\end{proof}
+
 \begin{corollary}[The triangular singleton residual is impossible]
 \label{cor:triangular-singleton-residual-impossible}
 The situation of
@@ -550,17 +614,7 @@ In particular \(a,b<A\), where
   A=\sqrt2-\frac12.
 \]
 
-We first record two elementary consequences of these bounds.  Since
-\(x\mapsto \sqrt{1-x^2}\) is decreasing on \([0,1]\), increasing \(b\) to
-\(\sqrt2-a\) can only decrease \(Y_{p+1}\).  A one-variable check on
-\([1/2,A]\) gives
-\[
-  \sqrt{1-x^2}+\sqrt{1-(\sqrt2-x)^2}
-  \geq
-  \frac{\sqrt3}{2}+\sqrt{\sqrt2-\frac54}
-  >1.
-\]
-Thus
+Lemma~\ref{lem:triangular-complementary-lean-window} gives
 \[
   Y_{p-1}+Y_{p+1}>1.
 \]
@@ -571,7 +625,7 @@ Also the function \(x/\sqrt{1-x^2}\) is increasing on \((0,1)\), so
   \frac{A}{\sqrt{1-A^2}}
   \qquad(q=p-1,p+1),
 \]
-and direct squaring gives
+and Lemma~\ref{lem:triangular-complementary-lean-window} gives
 \[
   \frac{A(\sqrt2-1)}{\sqrt{1-A^2}}<1.
 \]
