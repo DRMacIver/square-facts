@@ -729,6 +729,24 @@ already at the first intermediate waypoint for all tested segment counts, so
 their endpoint fits require a different intermediate chart or additional
 degrees of freedom.
 
+A reachability scan makes this failure more precise:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_residual_angle_reachability_probe.py
+```
+
+The direct right-seeded residual-angle chart is not monotone in the scalar
+parameter.  With 101 sampled parameter values, rank 4 is feasible on
+`0-0.20` and `0.26-1`, while rank 5 is feasible on `0-0.13` and `0.93-1`.
+Thus the endpoint fits for ranks 4 and 5 are real in this LP chart, but the
+same chart has sampled feasibility gaps between the right-hand branch and the
+endpoint region.  A greedy L1 continuation from the previous waypoint stalls
+at `0.2009765625` for rank 4 and `0.1333984375` for rank 5, with only
+roundoff-scale overlaps at the last accepted waypoint.  Rank 16 is sampled
+feasible on the full interval and greedily reaches the endpoint.  The remaining
+rank 4 and rank 5 problem is therefore a chart-bridging problem, not an
+endpoint-existence problem.
+
 The rank 6 endpoint obstruction is concentrated in the path rather than the
 endpoint.  A sequential waypoint probe chooses fixed-orientation LP waypoints
 at evenly spaced boundary-tilt parameters, minimizing residual-center motion
