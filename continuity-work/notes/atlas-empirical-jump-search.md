@@ -259,9 +259,10 @@ The current status over the 44 empirical lower-bound jumps is:
 status                              count
 continuous-bridge                      31
 coupled-residual-sampled-path-bridge    1
+fixed-orientation-endpoint-fit          1
 height-relaxed-sampled-path-bridge      3
 partial-open-bridge                     4
-local-left-family                       5
+local-left-family                       4
 ```
 
 The 31 full continuous bridges are:
@@ -459,6 +460,33 @@ genuine overlaps between about `0.03` and `0.14` and small but nonzero height
 excesses.  This narrows the remaining question: resolving the boundary-stack
 jumps now seems to require a less rigid residual deformation model for ranks
 4, 5, 6, 16, and 19.
+
+A further fixed-orientation LP chart probe lets each residual center move
+independently while preserving all square orientations.  For a sampled chart,
+choosing one separating axis for every pair turns the left-endpoint feasibility
+problem into a linear program:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_fixed_orientation_lp_probe.py \
+  --ranks 4,5,6,16,19 --charts 250 --write-witnesses
+```
+
+This finds one additional full left-endpoint fit:
+
+```text
+rank  status           width  height         endpoint margin  straight-line path margin
+6     lp-endpoint-fit  4.99   4.94809166843 -7.99e-15        -0.00135372484
+```
+
+The witness is written to
+`build/continuity-work/boundary-stack-fixed-orientation-lp/rank06-k31-a500-b480-fixed-orientation-lp.json`.
+The naive straight-line interpolation from the original right witness to this
+endpoint remains slightly invalid, with a worst sampled margin about
+`-0.00135`, so this is not yet a continuous bridge.  For ranks 4, 5, 16, and
+19, all 250 sampled fixed-orientation charts were infeasible.  This is stronger
+negative evidence than the row-offset failure, because the residual centers
+are independent, but it still does not rule out unsampled separating-axis
+charts or residual orientation changes.
 
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening gives sampled path bridges.  These are
@@ -723,9 +751,10 @@ the next sampled width, \(a=4.981\), and reaches the right endpoint threshold.
 After adding this row-offset test, the sampled height-relaxed paths, and the
 coupled residual boundary-stack path for rank 1, the audit has no remaining
 negative rigid-rotation rows and no plain height-relaxed-existence-only rows.
-The residual non-full-bridge cases are now 4 partial open-interval bridges, 5
-local boundary-stack squeezes, 3 sampled height-relaxed path bridges, and 1
-sampled coupled residual boundary-stack bridge.  This is evidence against the
+The residual non-full-bridge cases are now 4 partial open-interval bridges, 4
+local boundary-stack squeezes, 3 sampled height-relaxed path bridges, 1 sampled
+coupled residual boundary-stack bridge, and 1 fixed-orientation endpoint fit
+whose obvious straight-line path still collides.  This is evidence against the
 visible atlas jumps being true discontinuities, but it is not yet a uniform
 theorem that every jump is bridged by a single exact formula family on the
 closed adjacent grid interval.

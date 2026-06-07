@@ -144,6 +144,9 @@ chapter.
 - `scripts/boundary_stack_coupled_residual_probe.py`: exploratory nonlinear
   probe for the six boundary-stack jumps, allowing the recursive residual rows
   to slide, rotate together, and translate while the boundary stack tilts.
+- `scripts/boundary_stack_fixed_orientation_lp_probe.py`: samples
+  fixed-orientation separating-axis LP charts for boundary-stack endpoints,
+  allowing independent residual-center motion under the left width/height caps.
 - `scripts/chain_squeeze_jump_candidates.py`: repeatedly runs the local width
   tightener on formula-backed jump candidates to test whether infinitesimal
   squeezes integrate across the neighbouring grid column.

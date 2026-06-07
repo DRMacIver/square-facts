@@ -817,6 +817,25 @@ def load_coupled_boundary_stack_status(path: Path) -> dict[int, tuple[float, flo
     return by_rank
 
 
+def load_fixed_orientation_endpoint_status(
+    path: Path,
+) -> dict[int, tuple[float, float, float, float]]:
+    if not path.exists():
+        return {}
+    by_rank: dict[int, tuple[float, float, float, float]] = {}
+    with path.open(newline="") as stream:
+        for raw in csv.DictReader(stream):
+            if raw["status"] != "lp-endpoint-fit":
+                continue
+            by_rank[int(raw["rank"])] = (
+                float(raw["width"]),
+                float(raw["height"]),
+                float(raw["min_margin"]),
+                float(raw["linear_path_min_margin"]),
+            )
+    return by_rank
+
+
 def fallback_audit(jump: Jump, chained: dict[int, tuple[bool, float]]) -> Audit:
     if jump.classification == "squeezable-tilted-boundary":
         return Audit(
@@ -949,6 +968,26 @@ def coupled_boundary_stack_audit(
     )
 
 
+def fixed_orientation_endpoint_audit(
+    jump: Jump, fixed_orientation_endpoints: dict[int, tuple[float, float, float, float]]
+) -> Audit | None:
+    status = fixed_orientation_endpoints.get(jump.rank)
+    if status is None:
+        return None
+    width, height, min_margin, path_min_margin = status
+    return Audit(
+        jump.rank,
+        jump.k,
+        jump.source,
+        "fixed-orientation-endpoint-fit",
+        "boundary-stack-fixed-orientation-lp",
+        height,
+        None,
+        None,
+        f"fixed-orientation residual LP reaches width {width:.12g}, height {height:.12g}; endpoint margin {min_margin:.12g}; straight-line path margin {path_min_margin:.12g}",
+    )
+
+
 def audit_jump(
     jump: Jump,
     atlas,
@@ -956,6 +995,7 @@ def audit_jump(
     height_relaxed: dict[int, tuple[bool, float, float]],
     path_audits: dict[int, tuple[float, float, float]],
     coupled_boundary_paths: dict[int, tuple[float, float, float]],
+    fixed_orientation_endpoints: dict[int, tuple[float, float, float, float]],
     args: argparse.Namespace,
 ) -> Audit:
     for source_audit in (
@@ -1029,6 +1069,12 @@ def audit_jump(
     coupled_path = coupled_boundary_stack_audit(jump, coupled_boundary_paths)
     if coupled_path is not None:
         return coupled_path
+
+    fixed_orientation_endpoint = fixed_orientation_endpoint_audit(
+        jump, fixed_orientation_endpoints
+    )
+    if fixed_orientation_endpoint is not None:
+        return fixed_orientation_endpoint
 
     relaxed = height_relaxed_audit(jump, height_relaxed)
     if relaxed is not None:
@@ -1153,6 +1199,11 @@ def parser() -> argparse.Namespace:
         default=Path("build/continuity-work/boundary-stack-coupled-residual.csv"),
     )
     argument_parser.add_argument(
+        "--fixed-orientation-lp-csv",
+        type=Path,
+        default=Path("build/continuity-work/boundary-stack-fixed-orientation-lp.csv"),
+    )
+    argument_parser.add_argument(
         "--output",
         type=Path,
         default=Path("build/continuity-work/jump-continuity-audit.csv"),
@@ -1180,6 +1231,9 @@ def main() -> None:
     coupled_boundary_paths = load_coupled_boundary_stack_status(
         args.coupled_boundary_stack_csv
     )
+    fixed_orientation_endpoints = load_fixed_orientation_endpoint_status(
+        args.fixed_orientation_lp_csv
+    )
     audits = [
         audit_jump(
             jump,
@@ -1188,6 +1242,7 @@ def main() -> None:
             height_relaxed,
             path_audits,
             coupled_boundary_paths,
+            fixed_orientation_endpoints,
             args,
         )
         for jump in read_jumps(args.classification_csv)
