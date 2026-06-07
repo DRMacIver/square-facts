@@ -801,6 +801,22 @@ def load_path_audit_status(paths: list[Path]) -> dict[int, tuple[float, float, f
     return by_rank
 
 
+def load_coupled_boundary_stack_status(path: Path) -> dict[int, tuple[float, float, float]]:
+    if not path.exists():
+        return {}
+    by_rank: dict[int, tuple[float, float, float]] = {}
+    with path.open(newline="") as stream:
+        for raw in csv.DictReader(stream):
+            if raw["status"] != "path-bridge":
+                continue
+            by_rank[int(raw["rank"])] = (
+                float(raw["width"]),
+                float(raw["height"]),
+                float(raw["path_min_margin"]),
+            )
+    return by_rank
+
+
 def fallback_audit(jump: Jump, chained: dict[int, tuple[bool, float]]) -> Audit:
     if jump.classification == "squeezable-tilted-boundary":
         return Audit(
@@ -913,12 +929,33 @@ def path_audit(jump: Jump, path_audits: dict[int, tuple[float, float, float]]) -
     )
 
 
+def coupled_boundary_stack_audit(
+    jump: Jump, coupled_paths: dict[int, tuple[float, float, float]]
+) -> Audit | None:
+    status = coupled_paths.get(jump.rank)
+    if status is None:
+        return None
+    width, height, min_margin = status
+    return Audit(
+        jump.rank,
+        jump.k,
+        jump.source,
+        "coupled-residual-sampled-path-bridge",
+        "boundary-stack-coupled-residual-path",
+        height,
+        None,
+        None,
+        f"sampled coupled boundary/residual path reaches width {width:.12g}, height {height:.12g}; worst margin {min_margin:.12g}",
+    )
+
+
 def audit_jump(
     jump: Jump,
     atlas,
     chained: dict[int, tuple[bool, float]],
     height_relaxed: dict[int, tuple[bool, float, float]],
     path_audits: dict[int, tuple[float, float, float]],
+    coupled_boundary_paths: dict[int, tuple[float, float, float]],
     args: argparse.Namespace,
 ) -> Audit:
     for source_audit in (
@@ -988,6 +1025,10 @@ def audit_jump(
     sampled_path = path_audit(jump, path_audits)
     if sampled_path is not None:
         return sampled_path
+
+    coupled_path = coupled_boundary_stack_audit(jump, coupled_boundary_paths)
+    if coupled_path is not None:
+        return coupled_path
 
     relaxed = height_relaxed_audit(jump, height_relaxed)
     if relaxed is not None:
@@ -1107,6 +1148,11 @@ def parser() -> argparse.Namespace:
         ],
     )
     argument_parser.add_argument(
+        "--coupled-boundary-stack-csv",
+        type=Path,
+        default=Path("build/continuity-work/boundary-stack-coupled-residual.csv"),
+    )
+    argument_parser.add_argument(
         "--output",
         type=Path,
         default=Path("build/continuity-work/jump-continuity-audit.csv"),
@@ -1131,8 +1177,19 @@ def main() -> None:
     chained = load_chained_status(args.chained_csv)
     height_relaxed = load_height_relaxed_status(args.height_relaxed_csv)
     path_audits = load_path_audit_status(args.path_audit_csv)
+    coupled_boundary_paths = load_coupled_boundary_stack_status(
+        args.coupled_boundary_stack_csv
+    )
     audits = [
-        audit_jump(jump, atlas, chained, height_relaxed, path_audits, args)
+        audit_jump(
+            jump,
+            atlas,
+            chained,
+            height_relaxed,
+            path_audits,
+            coupled_boundary_paths,
+            args,
+        )
         for jump in read_jumps(args.classification_csv)
     ]
     write_audits(args.output, audits)

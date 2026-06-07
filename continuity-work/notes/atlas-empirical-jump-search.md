@@ -258,9 +258,10 @@ The current status over the 44 empirical lower-bound jumps is:
 ```text
 status                              count
 continuous-bridge                      31
+coupled-residual-sampled-path-bridge    1
 height-relaxed-sampled-path-bridge      3
 partial-open-bridge                     4
-local-left-family                       6
+local-left-family                       5
 ```
 
 The 31 full continuous bridges are:
@@ -345,10 +346,10 @@ This removes the apparent vertical jump at the level of known threshold
 envelopes.  It is not, however, a continuous path in configuration space
 between the two constructions.
 
-The 6 boundary-stack jumps have explicit local left families, all from the
-tilted-boundary construction.  These rule out interpreting the right endpoint
-as a locally isolated wall for that construction, but the squeeze is too small
-to cross a `0.01` atlas step:
+The original 6 boundary-stack jumps have explicit local left families, all
+from the tilted-boundary construction.  These rule out interpreting the right
+endpoint as a locally isolated wall for that construction, but the simple
+local squeeze is too small to cross a `0.01` atlas step:
 
 ```text
 rank  source
@@ -437,25 +438,27 @@ python3 continuity-work/scripts/boundary_stack_coupled_residual_probe.py \
 The endpoint results are:
 
 ```text
-rank  status        width           height          min margin       path width excess
-1     endpoint-fit  3.99            4.99999999999  -7.87e-12        0.00249921826
-4     not-fit       3.99036145709   3.89584437666  -0.0511497307    0.00249921826
-5     not-fit       4.99056417608   4.00890701953  -0.0892487061    0.00249937469
-6     not-fit       4.99009232102   4.95253054037  -0.0516014116    0.00249937469
-16    not-fit       2.99            4.00274255535  -0.0335681887    0.00249895746
-19    not-fit       4.99086179531   4.9631792      -0.136329991     0.00249937469
+rank  status       width           height          min margin       path height excess
+1     path-bridge  3.99            4.99999999999  -7.87e-12        0
+4     not-fit      3.99036145709   3.89584437666  -0.0511497307    0.00584437666
+5     not-fit      4.99056417608   4.00890701953  -0.0892487061    0.00890701953
+6     not-fit      4.99009232102   4.95253054037  -0.0516014116    0.00253054037
+16    not-fit      2.99            4.00274255535  -0.0335681887    0.00274255535
+19    not-fit      4.99086179531   4.9631792      -0.136329991     0.0131792
 ```
 
 Thus the coupled model upgrades rank 1 from "fixed residual nearly crosses" to
-a numerical left-endpoint fit at the full adjacent grid width, with only
-roundoff-scale overlap.  It still does not give a continuous bridge by the
-tested straight-line parameter path: that path bulges by about `0.0025` in
-width.  For the other five boundary-stack ranks, the same restricted coupled
-model fails even as an endpoint fit, with genuine overlaps between about
-`0.03` and `0.14`.  This narrows the remaining question: resolving the
-boundary-stack jumps now seems to require either a non-linear path through the
-rank 1 endpoint parameters, or a less rigid residual deformation model for all
-six ranks.
+a sampled numerical bridge: the left endpoint fits at the full adjacent grid
+width, with only roundoff-scale overlap, and the straight-line parameter path
+from the right witness to this left endpoint stays within the right width and
+left height on the sampled grid.  By continuity of the center span, this gives
+numerical evidence for a continuous one-family bridge across the whole
+neighbouring width interval for that rank.  For the other five boundary-stack
+ranks, the same restricted coupled model fails even as an endpoint fit, with
+genuine overlaps between about `0.03` and `0.14` and small but nonzero height
+excesses.  This narrows the remaining question: resolving the boundary-stack
+jumps now seems to require a less rigid residual deformation model for ranks
+4, 5, 6, 16, and 19.
 
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening gives sampled path bridges.  These are
@@ -717,14 +720,15 @@ height at \(a=4.98\) is about \(3.36946\), while the left empirical threshold
 is \(3.36\).  The same continuous family crosses below the left threshold by
 the next sampled width, \(a=4.981\), and reaches the right endpoint threshold.
 
-After adding this row-offset test and the sampled height-relaxed paths, the
-audit has no remaining negative rigid-rotation rows and no plain
-height-relaxed-existence-only rows.  The residual non-full-bridge cases are now
-4 partial open-interval bridges, 6 local boundary-stack squeezes, and 3 sampled
-height-relaxed path bridges.  This is evidence against the visible atlas jumps
-being true discontinuities, but it is not yet a uniform theorem that every jump
-is bridged by a single exact formula family on the closed adjacent grid
-interval.
+After adding this row-offset test, the sampled height-relaxed paths, and the
+coupled residual boundary-stack path for rank 1, the audit has no remaining
+negative rigid-rotation rows and no plain height-relaxed-existence-only rows.
+The residual non-full-bridge cases are now 4 partial open-interval bridges, 5
+local boundary-stack squeezes, 3 sampled height-relaxed path bridges, and 1
+sampled coupled residual boundary-stack bridge.  This is evidence against the
+visible atlas jumps being true discontinuities, but it is not yet a uniform
+theorem that every jump is bridged by a single exact formula family on the
+closed adjacent grid interval.
 
 ## Tilted-Boundary Resolution
 

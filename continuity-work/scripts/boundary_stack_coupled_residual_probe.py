@@ -13,9 +13,10 @@ to move coherently:
 
 For each boundary-stack jump, the script tries to fit the left endpoint
 rectangle.  It also samples the straight-line parameter path from the original
-right endpoint to the optimized left endpoint.  A path success is numerical
-evidence for a continuous bridge; an endpoint-only success is weaker evidence
-that the selected right witness is not the right object to deform rigidly.
+right endpoint to the optimized left endpoint.  A path success means that this
+sampled path stays inside the right width and the left height, and its endpoint
+reaches the left width; by continuity of the span this is numerical evidence
+for a continuous bridge over the whole adjacent width interval.
 
 This is exploratory continuity work.  It does not update atlas CSVs, import
 bounds, certify witnesses, or participate in atlas closure.
@@ -244,7 +245,6 @@ def path_metrics(
     max_height = -math.inf
     for index in range(samples):
         fraction = index / (samples - 1) if samples > 1 else 1.0
-        width_cap = endpoints.a_right + fraction * (endpoints.a_left - endpoints.a_right)
         squares = placement(
             cell=cell,
             candidate=candidate,
@@ -255,7 +255,7 @@ def path_metrics(
         width, height, margin, pair = placement_metrics(squares)
         max_width = max(max_width, width)
         max_height = max(max_height, height)
-        max_width_excess = max(max_width_excess, width - width_cap)
+        max_width_excess = max(max_width_excess, width - endpoints.a_right)
         max_height_excess = max(max_height_excess, height - endpoints.t_left)
         if margin < min_margin:
             min_margin = margin
@@ -551,7 +551,13 @@ def main() -> None:
                 and height <= endpoints.t_left + args.fit_tolerance
                 and margin >= args.margin_target - args.fit_tolerance
             )
-            status = "path-bridge" if path["ok"] else "endpoint-fit" if endpoint_ok else "not-fit"
+            status = (
+                "path-bridge"
+                if endpoint_ok and path["ok"]
+                else "endpoint-fit"
+                if endpoint_ok
+                else "not-fit"
+            )
             witness_path = ""
             if args.write_witnesses and endpoint_ok:
                 witness_path = str(
