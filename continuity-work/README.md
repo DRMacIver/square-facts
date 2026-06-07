@@ -138,6 +138,9 @@ chapter.
   current plausible jump candidates and runs the width tightener against them.
 - `scripts/construct_boundary_stack_squeezes.py`: constructs the tilted
   boundary-stack squeezes resolving the six integer-width jump candidates.
+- `scripts/chain_squeeze_jump_candidates.py`: repeatedly runs the local width
+  tightener on formula-backed jump candidates to test whether infinitesimal
+  squeezes integrate across the neighbouring grid column.
 - `scripts/squeeze_atlas_lowers.py`: opt-in updater that reconstructs current
   atlas lower-bound placements, optionally runs the width tightener on them,
   and proposes smaller-grid lower rows with dirty-cell fixed-point tracking.
