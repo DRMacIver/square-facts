@@ -935,7 +935,7 @@ for every threshold on `[0,1)`.  Combining this with the exact strip formula
 at the endpoint gives `cor:thresholds-continuous-up-to-unit-width`: every
 threshold is continuous on `[0,1]`.  Equivalently,
 `cor:inactive-minimizers-have-unit-width` says every positive-width inactive
-width minimizer has span at least `1`, while
+width minimizer has span strictly larger than `1`, while
 `cor:minimal-bad-witnesses-unit-horizontal-contact-span` puts the sharper
 unit-horizontal-contact requirement on the minimal algebraic witness.
 

@@ -132,7 +132,7 @@ The useful remaining obligations are:
    particular every threshold is continuous on `[0,1)`
    (`cor:thresholds-continuous-below-unit-width`), and the exact strip formula
    adds continuity at `1` (`cor:thresholds-continuous-up-to-unit-width`).
-   Every positive-width inactive minimizer has width at least `1`
+   Every positive-width inactive minimizer has width strictly larger than `1`
    (`cor:inactive-minimizers-have-unit-width`).
 
 5. Use exact algebraic data and resultants only as filters.
