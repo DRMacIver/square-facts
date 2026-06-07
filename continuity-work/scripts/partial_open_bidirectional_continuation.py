@@ -38,7 +38,7 @@ from partial_open_independent_projection_probe import (
 from partial_open_projection_profile import parse_fractions
 from partial_open_relabelled_path_probe import left_packing, read_jumps, right_packing
 from partial_open_tighten_waypoint_probe import best_relabelled_target
-from probe_height_relaxed_paths import interpolate_squares, min_pair_margin
+from probe_height_relaxed_paths import interpolate_squares, min_pair_margin, read_squares
 
 
 def interpolate_values(start: np.ndarray, end: np.ndarray, fraction: float) -> np.ndarray:
@@ -170,12 +170,16 @@ def run_direction(
     stop_after_first_valid: bool,
     witness_dir: Path | None,
     source: str,
+    restart: tuple[float, list[dict[str, float]]] | None = None,
 ) -> list[dict[str, object]]:
     rows: list[dict[str, object]] = []
     ordered = sorted(fractions) if direction == "forward" else sorted(fractions, reverse=True)
-    previous = left if direction == "forward" else target
+    if restart is not None:
+        previous_fraction, previous = restart
+    else:
+        previous = left if direction == "forward" else target
+        previous_fraction = 0.0 if direction == "forward" else 1.0
     before_previous: list[dict[str, float]] | None = None
-    previous_fraction = 0.0 if direction == "forward" else 1.0
     step_index = 0
     if witness_dir is not None:
         witness_dir.mkdir(parents=True, exist_ok=True)
@@ -340,6 +344,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--stop-after-first-valid", action="store_true")
     parser.add_argument("--write-witnesses", action="store_true")
     parser.add_argument(
+        "--restart-witness",
+        type=Path,
+        help="start continuation from this saved witness instead of the endpoint",
+    )
+    parser.add_argument(
+        "--restart-fraction",
+        type=float,
+        help="interpolation fraction represented by --restart-witness",
+    )
+    parser.add_argument(
         "--out-dir",
         type=Path,
         default=Path("build/continuity-work/partial-open-bidirectional-continuation"),
@@ -357,6 +371,10 @@ def parse_args() -> argparse.Namespace:
         parser.error("--path-samples must be at least 2")
     if args.maxiter < 1:
         parser.error("--maxiter must be positive")
+    if (args.restart_witness is None) != (args.restart_fraction is None):
+        parser.error("--restart-witness and --restart-fraction must be provided together")
+    if args.restart_fraction is not None and not 0.0 <= args.restart_fraction <= 1.0:
+        parser.error("--restart-fraction must lie in [0, 1]")
     directions = {part.strip() for part in args.directions.split(",") if part.strip()}
     if not directions or not directions <= {"forward", "reverse"}:
         parser.error("--directions must be a comma-separated subset of forward,reverse")
@@ -410,6 +428,9 @@ def main() -> None:
         transform, target, direct_metrics = best_relabelled_target(
             left, right, jump.crossing_a, jump.t_left, args.path_samples
         )
+        restart = None
+        if args.restart_witness is not None:
+            restart = (args.restart_fraction, read_squares(args.restart_witness))
         for direction in args.directions:
             for row in run_direction(
                 rank=jump.rank,
@@ -432,6 +453,7 @@ def main() -> None:
                     else None
                 ),
                 source=jump.source,
+                restart=restart,
             ):
                 row.update(
                     {

@@ -575,6 +575,41 @@ failure should be treated as a seed artifact rather than a structural
 obstruction.  A full forward run then stalled at fraction `0.6`, making the
 next localized rank 29 bottleneck the interval just beyond the midpoint.
 
+Restarting from the saved fraction `0.5` witness and using smaller steps pushes
+the feasible samples a little farther.  The run reaches `0.58` with
+`blend-50` seeds, and a chord-seeded restart from `0.58` reaches fraction
+`0.59`:
+
+```sh
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 29 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank29-forward-half-witnesses/rank29-forward/rank29-step005.json \
+  --restart-fraction 0.5 \
+  --seeds blend-50,chord,extrapolated,previous \
+  --stop-after-first-valid \
+  --fractions 0.52,0.54,0.56,0.58 \
+  --path-samples 21 --maxiter 400 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank29-restart-0p5-to-0p58-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank29-restart-0p5-to-0p58-witnesses.csv
+
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 29 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank29-restart-0p5-to-0p58-witnesses/rank29-forward/rank29-step004.json \
+  --restart-fraction 0.58 \
+  --seeds chord --stop-after-first-valid \
+  --fractions 0.59 \
+  --path-samples 21 --maxiter 300 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank29-restart-0p58-to-0p59-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank29-restart-0p58-to-0p59-witnesses.csv
+```
+
+The fraction `0.59` packing is accepted with margin `-0.00000146071524676`.
+However, the straight-line audit of the short `0.58`--`0.59` witness segment
+is bad: worst margin `-0.275246120347` at internal fraction `0.366666666667`.
+A subsequent restart from `0.59` misses fraction `0.60` with best margin
+`-0.0000084423753246`.  So rank 29 has moved from a midpoint obstruction to a
+sharp post-midpoint path/continuation obstruction around `0.59`--`0.60`.
+
 A per-fraction version of the independent projection probe was then run on the
 rank 36 near-miss:
 

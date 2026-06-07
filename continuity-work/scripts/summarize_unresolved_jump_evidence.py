@@ -60,6 +60,7 @@ def partial_open_evidence(
     projection_profile: dict[int, dict[str, str]],
     bidirectional_continuation: dict[int, dict[str, str]],
     bidirectional_path_audit: dict[int, dict[str, str]],
+    worst_bidirectional_path_audit: dict[int, dict[str, str]],
     saved_chord_repair: dict[int, dict[str, str]],
 ) -> tuple[str, str, str]:
     envelope = envelopes.get(rank, {})
@@ -114,10 +115,26 @@ def partial_open_evidence(
     path_audit = bidirectional_path_audit.get(rank)
     if path_audit is not None:
         failures.append(
-            "saved-witness interpolation audit "
+            "best saved-witness interpolation audit "
             f"{path_audit['status']} with margin {path_audit['worst_margin']} "
             f"on segment {path_audit['worst_segment']} at fraction "
             f"{path_audit['worst_fraction']}"
+        )
+    worst_path_audit = worst_bidirectional_path_audit.get(rank)
+    if (
+        worst_path_audit is not None
+        and (
+            path_audit is None
+            or worst_path_audit["worst_margin"] != path_audit["worst_margin"]
+            or worst_path_audit["worst_segment"] != path_audit["worst_segment"]
+        )
+    ):
+        failures.append(
+            "worst saved-witness interpolation audit "
+            f"{worst_path_audit['status']} with margin "
+            f"{worst_path_audit['worst_margin']} on segment "
+            f"{worst_path_audit['worst_segment']} at fraction "
+            f"{worst_path_audit['worst_fraction']}"
         )
     repair = saved_chord_repair.get(rank)
     if repair is not None:
@@ -463,6 +480,14 @@ def continuation_key(row: dict[str, str]) -> tuple[float, int, float]:
 
 
 def best_bidirectional_path_audits(root: Path) -> dict[int, dict[str, str]]:
+    return select_bidirectional_path_audits(root, best=True)
+
+
+def worst_bidirectional_path_audits(root: Path) -> dict[int, dict[str, str]]:
+    return select_bidirectional_path_audits(root, best=False)
+
+
+def select_bidirectional_path_audits(root: Path, *, best: bool) -> dict[int, dict[str, str]]:
     rows: list[dict[str, str]] = []
     for path in root.glob("partial-open-bidirectional-continuation-rank*-path-audit.csv"):
         rows.extend(read_rows(path))
@@ -472,9 +497,12 @@ def best_bidirectional_path_audits(root: Path) -> dict[int, dict[str, str]]:
             continue
         rank = int(row["rank"])
         current = result.get(rank)
-        if current is None or float(row["worst_margin"]) > float(
-            current["worst_margin"]
-        ):
+        if current is None:
+            result[rank] = row
+            continue
+        value = float(row["worst_margin"])
+        current_value = float(current["worst_margin"])
+        if (best and value > current_value) or (not best and value < current_value):
             result[rank] = row
     return result
 
@@ -558,6 +586,7 @@ def main() -> None:
     projection_profile = best_projection_profiles(root)
     bidirectional_continuation = best_bidirectional_continuations(root)
     bidirectional_path_audit = best_bidirectional_path_audits(root)
+    worst_bidirectional_path_audit = worst_bidirectional_path_audits(root)
     saved_chord_repair = best_saved_chord_repairs(root)
     relabel_sensitivity = best_relabel_sensitivity(root)
     reachability = by_rank(root / "boundary-stack-residual-angle-reachability.csv")
@@ -606,6 +635,7 @@ def main() -> None:
                 projection_profile,
                 bidirectional_continuation,
                 bidirectional_path_audit,
+                worst_bidirectional_path_audit,
                 saved_chord_repair,
             )
         elif row["threshold_status"] == "endpoint-fit-only":
