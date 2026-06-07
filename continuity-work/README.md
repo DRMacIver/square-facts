@@ -157,6 +157,9 @@ chapter.
 - `scripts/boundary_stack_rank6_waypoint_path_probe.py`: builds sequential
   fixed-orientation LP waypoints for the rank 6 endpoint fit and audits the
   shrinking straight-segment overlap along the resulting path.
+- `scripts/boundary_stack_final_segment_repair_probe.py`: tries a local
+  endpoint-residual-center optimization to repair the final waypoint chord for
+  the rank 6 and rank 16 boundary-stack endpoint paths.
 - `scripts/boundary_stack_rank19_row_angle_probe.py`: samples independent
   residual-row and residual-square angle offsets for rank 19, confirming no
   improvement over the common-angle near miss in the tested charts.

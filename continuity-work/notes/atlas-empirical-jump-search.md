@@ -679,6 +679,36 @@ right next step is not a one-pair local patch; it is either a contact-following
 parametrization of the whole active chain or a stronger LP/chart continuity
 argument.
 
+A more systematic final-segment repair probe makes the same point.  It fixes
+the endpoint boundary stack, lets only the residual endpoint centers move, and
+optimizes the sampled final chord into the endpoint:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_final_segment_repair_probe.py \
+  --ranks 16 --segments 64 --tries 1 --maxiter 40 \
+  --segment-samples 11 --audit-samples 21 \
+  --summary-csv build/continuity-work/boundary-stack-final-segment-repair-rank16-smoke.csv
+
+python3 continuity-work/scripts/boundary_stack_final_segment_repair_probe.py \
+  --ranks 6 --segments 64 --tries 1 --maxiter 40 \
+  --segment-samples 11 --audit-samples 21 \
+  --summary-csv build/continuity-work/boundary-stack-final-segment-repair-rank6-smoke.csv
+```
+
+Both smoke runs fail:
+
+```text
+rank  endpoint span          endpoint margin   final-segment margin   full-path margin
+16    2.99 x 4.00000000414  -6.74e-10         -2.15e-7              -2.74e-6
+6     4.99 x 4.95000088469  -1.38e-6          -3.28e-6              -3.28e-6
+```
+
+For rank 16, the optimizer moves the obstruction away from the original
+`12-15` pair but does not clear the full path.  For rank 6, the endpoint itself
+loses feasibility slightly and the active path pair remains on the
+boundary/residual interface.  This is negative evidence for repairing these
+endpoint-only paths by changing only the final residual-center positions.
+
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening gives sampled path bridges.  These are
 numerical path witnesses rather than clean branch formulas: the optimizer is
