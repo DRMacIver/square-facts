@@ -37,6 +37,8 @@ and annotated without making the main book chapter larger.
 - `tex/04b3-singleton-gate-refinements.tex`: post-residual singleton-gate
   refinements, including adjacent/buried near-verticality and buried-branch
   work bounds.
+- `tex/04b4-buried-singleton-endpoints.tex`: phantom-pruned and
+  exact-threshold endpoint packages for buried singleton gates.
 - `tex/04c-pure-singular-stresses.tex`: pure internal singular stresses,
   branch skeletons, low-rank cores, and forest chart reductions.
 - `tex/04c1-support-sign-clearance.tex`: support-sign regularity as a way to

@@ -18,8 +18,11 @@ The relevant TeX package is now:
 - `cor:nonadjacent-singleton-adjacent-tangential-work`.
 
 The post-residual singleton refinements now live in
-`tex/04b3-singleton-gate-refinements.tex`, keeping `04b2` focused on the
-cycle-level gate split.
+`tex/04b3-singleton-gate-refinements.tex` and
+`tex/04b4-buried-singleton-endpoints.tex`, keeping `04b2` focused on the
+cycle-level gate split.  The former contains the adjacent/buried
+near-verticality and high-work reductions; the latter contains the
+phantom-pruned transport split and exact-threshold endpoint packages.
 
 In a clean one-sign tilted cycle of length at least three, at least one of the
 following occurs.

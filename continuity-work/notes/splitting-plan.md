@@ -27,6 +27,19 @@ Small consequences and refinements for the directed tilted-cycle branch,
 beginning with the downward tangential-motion consequence of tangential
 closure.
 
+### `04b2`--`04b4` tilted gate refinements
+
+The clean tilted-cycle gate analysis is split by proof layer:
+
+- `04b2-tilted-gate-splits.tex`: large-gate and small-gate splits, including
+  the triangular singleton residual contradiction.
+- `04b3-singleton-gate-refinements.tex`: post-residual singleton refinements,
+  adjacent/buried near-verticality, buried high-work bounds, and the
+  non-threshold two-ended support pinning rule.
+- `04b4-buried-singleton-endpoints.tex`: phantom-pruned buried endpoint split,
+  exact-threshold exported-high rules, and the support-diagonal formulations
+  for those exact-threshold gates.
+
 ### `04c-pure-singular-stresses.tex`
 
 Pure internal singular stresses, cyclic support, degree-two transmission,
