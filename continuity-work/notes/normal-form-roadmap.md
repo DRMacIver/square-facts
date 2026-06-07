@@ -414,6 +414,10 @@ What is known:
   a dominating transported support correction at its owner endpoint, an
   opposite-sign fixed support offset at the other endpoint, and
   \(|t_p|<1/\sqrt2\);
+- `cor:threshold-singleton-gates-export-high-normal` is the endpoint
+  contraposition: if the singleton edge has \(|t_p|=1/\sqrt2\), then at least
+  one high adjacent complementary normal is exported away from its
+  side-transition square;
 - `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
   cycle-level split: every clean tilted cycle of length at least three has
   either a support-constrained large side gate, two distinct small
@@ -686,6 +690,8 @@ If both high adjacent normals are transported at their respective gates,
 `cor:double-high-transport-singleton-pins-both-supports` makes this a
 two-ended singleton constraint and upgrades the small singleton tangency to a
 strict inequality.
+Consequently the exact-threshold singleton case is forced into an exported
+high-normal branch by `cor:threshold-singleton-gates-export-high-normal`.
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely

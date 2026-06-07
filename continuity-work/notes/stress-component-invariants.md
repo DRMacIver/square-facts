@@ -196,6 +196,9 @@ Tilted-cycle branch:
   two-gate consequence: double high transport pins one transported singleton
   support correction and one exported singleton support sign, and forces the
   singleton tangency below the small-gate threshold strictly;
+- `cor:threshold-singleton-gates-export-high-normal` records the endpoint
+  branch: if the singleton tangency equals \(1/\sqrt2\), then one of the high
+  adjacent complementary normals must be exported from its gate square;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation

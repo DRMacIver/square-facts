@@ -144,6 +144,12 @@ the side-transition vertices.
    sign, and the singleton tangency is strictly below \(1/\sqrt2\).  Thus
    double high transport is a two-ended support-sign pattern, not two
    independent large gates.
+8. **Threshold singleton gates export a high normal.**  The contraposition is
+   now named as `cor:threshold-singleton-gates-export-high-normal`: if the
+   singleton tangency attains \(|t_p|=1/\sqrt2\), then at least one high
+   transition-adjacent complementary normal is exported away from its
+   side-transition square.  Thus the equality case cannot sit in the
+   double-high-transport support pattern.
 
 The most promising first TeX lemma is a local side-transition statement:
 
@@ -169,4 +175,6 @@ singleton edge.
 The double-high corollary gives the first such coupling in the buried branch:
 if both high adjacent edges are transported by the gate squares, the singleton
 edge must simultaneously satisfy a strict transported support inequality at
-one endpoint and an opposite fixed support sign at the other.
+one endpoint and an opposite fixed support sign at the other.  Its
+contrapositive isolates the endpoint small case: an exact-threshold singleton
+must export at least one high adjacent normal.

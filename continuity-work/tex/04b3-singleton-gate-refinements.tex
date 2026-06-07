@@ -434,3 +434,38 @@ Since \(\varepsilon S_p^{(o)}>|t_p|\geq0\), we get
   |t_p|<\varepsilon S_p^{(o)}\leq |S_p^{(o)}|\leq\frac1{\sqrt2}.
 \]
 \end{proof}
+
+\begin{corollary}[Threshold singleton gates export a high normal]
+\label{cor:threshold-singleton-gates-export-high-normal}
+In the situation of
+Corollary~\ref{cor:nonadjacent-near-verticality-long-superdiagonal-singleton},
+suppose the singleton edge lies exactly at the small-gate threshold:
+\[
+  |t_p|=\frac1{\sqrt2}.
+\]
+Then the two high transition-adjacent complementary normals cannot both be
+transported with their side-transition squares.  Equivalently, at least one of
+the following exported-high alternatives occurs in the chosen side-axis chart:
+\[
+  m_{p-1}\text{ is not transported with }Q_{r_p},
+  \qquad\text{or}\qquad
+  m_{p+1}\text{ is not transported with }Q_{r_{p+1}} .
+\]
+In the first case \(m_{p-1}\) is transported with \(Q_{r_{p-1}}\), and in the
+second case \(m_{p+1}\) is transported with \(Q_{r_{p+2}}\).
+\end{corollary}
+
+\begin{proof}
+If both high transition-adjacent complementary normals were transported with
+their side-transition squares, then
+Corollary~\ref{cor:double-high-transport-singleton-pins-both-supports} would
+give
+\[
+  |t_p|<\frac1{\sqrt2},
+\]
+contrary to the displayed equality.  Thus at least one of the two high
+normals is not transported with its side-transition square.  The final
+sentence follows from the side-axis chart convention: each selected
+separating axis is transported with one of the two endpoint squares of the
+corresponding edge.
+\end{proof}
