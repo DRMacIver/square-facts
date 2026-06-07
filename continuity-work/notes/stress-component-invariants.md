@@ -164,6 +164,9 @@ Tilted-cycle branch:
   singleton axis in this residual is superdiagonal, so the exceptional
   triangle has one strongly horizontal singleton axis and two moderate
   complementary axes;
+- `cor:triangular-singleton-residual-long-low-ratio-edge` adds that the
+  singleton edge is long, has strict tangential ratio below \(1/\sqrt2\), and
+  is beaten in ratio by one complementary edge;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation

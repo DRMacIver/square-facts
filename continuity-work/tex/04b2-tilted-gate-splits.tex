@@ -488,6 +488,45 @@ The remaining geometric statements are exactly the conclusions of
 Corollary~\ref{cor:singleton-small-no-near-vertical-triangular-residual}.
 \end{proof}
 
+\begin{corollary}[The triangular residual has a long low-ratio singleton edge]
+\label{cor:triangular-singleton-residual-long-low-ratio-edge}
+In the situation of
+Corollary~\ref{cor:singleton-small-no-near-vertical-triangular-residual}, the
+singleton edge satisfies
+\[
+  \ell_p>1,
+  \qquad
+  \frac{|t_p|}{\ell_p}<\frac1{\sqrt2}.
+\]
+Moreover, one of the two complementary edges has strictly larger tangential
+ratio:
+\[
+  \frac{|t_q|}{\ell_q}>\frac{|t_p|}{\ell_p}
+  \qquad\text{for some }q\in\{p-1,p+1\}.
+\]
+\end{corollary}
+
+\begin{proof}
+The proof of
+Corollary~\ref{cor:triangular-singleton-residual-superdiagonal-axis} gives
+\[
+  \ell_pX_p>1.
+\]
+Since \(X_p\leq1\), this implies \(\ell_p>1\).  The singleton edge is small,
+so \(|t_p|\leq1/\sqrt2\); hence
+\[
+  \frac{|t_p|}{\ell_p}<\frac1{\sqrt2}.
+\]
+Finally \(p\in I_+\) in the triangular residual, so
+Corollary~\ref{cor:singleton-small-branch-pins-ratio-inversion} gives an
+index \(q\in I_-\) with
+\[
+  \frac{|t_q|}{\ell_q}>\frac{|t_p|}{\ell_p}.
+\]
+The residual has length \(3\), and its two complementary edges are exactly
+\(\{p-1,p+1\}=I_-\), so this \(q\) is one of them.
+\end{proof}
+
 \begin{corollary}[One-edge excursions are isolated side runs]
 \label{cor:one-edge-excursions-isolated-side-runs}
 In the third alternative of
@@ -565,6 +604,11 @@ in that residual, the singleton axis satisfies
 \[
   |(m_p)_x|>\frac1{\sqrt2}.
 \]
+It also has \(\ell_p>1\) and
+\[
+  \frac{|t_p|}{\ell_p}<\frac1{\sqrt2},
+\]
+while one complementary edge has larger tangential ratio.
 \end{enumerate}
 \end{corollary}
 
@@ -592,4 +636,6 @@ Corollary~\ref{cor:singleton-small-no-near-vertical-triangular-residual}
 identifies the remaining singleton case as the triangular residual.
 Corollary~\ref{cor:triangular-singleton-residual-superdiagonal-axis} gives
 the displayed superdiagonal bound on \(m_p\) in that residual.
+Corollary~\ref{cor:triangular-singleton-residual-long-low-ratio-edge} gives
+the projected-length and tangential-ratio conclusions.
 \end{proof}
