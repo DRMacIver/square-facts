@@ -256,6 +256,10 @@ or lies in an internal complementary run whose total horizontal lean is
 `cor:singleton-near-verticality-side-class-refinement` shows that the buried
 case only occurs with the singleton edge on the \(\ell\)-winning side; an
 \(|t|\)-winning singleton has total adjacent complementary lean below \(1\).
+In the buried/nonadjacent case,
+`cor:nonadjacent-near-verticality-long-superdiagonal-singleton` also forces
+the singleton edge itself to be long and superdiagonal, with
+\(\ell_pX_p>1+\sum_JX_q\).
 
 ### 5. Dual Height-Slack Certificate
 

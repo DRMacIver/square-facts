@@ -790,6 +790,76 @@ first alternative holds, then the second alternative here holds.  If its
 second alternative holds, then the third alternative here holds.
 \end{proof}
 
+\begin{corollary}[Nonadjacent near-verticality has a long superdiagonal singleton]
+\label{cor:nonadjacent-near-verticality-long-superdiagonal-singleton}
+In the situation and notation of
+Corollary~\ref{cor:singleton-small-branch-side-bias-inequalities}, suppose the
+directed cycle has length \(n\geq3\), and suppose that neither
+transition-adjacent complementary edge is near vertical:
+\[
+  X_{p-1}\geq\frac12,\qquad X_{p+1}\geq\frac12 .
+\]
+Let
+\[
+  J=\{q:q\ne p,\ q\notin\{p-1,p+1\}\}.
+\]
+Then \(p\in I_+\), the cycle has length \(n\geq4\), the set \(J\) is
+nonempty, and
+\[
+  \sum_{q\in J}X_q<\sqrt2-1 .
+\]
+Moreover the singleton edge satisfies
+\[
+  \ell_pX_p>1+\sum_{q\in J}X_q,
+  \qquad
+  X_p>\frac1{\sqrt2},
+  \qquad
+  \ell_p>1,
+  \qquad
+  \frac{|t_p|}{\ell_p}<\frac1{\sqrt2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply
+Corollary~\ref{cor:singleton-near-verticality-side-class-refinement}.  Its
+first alternative would give
+\[
+  X_{p-1}+X_{p+1}<1,
+\]
+contrary to the two displayed lower bounds, and its second alternative is
+also ruled out by hypothesis.  Hence the third alternative holds: \(p\in
+I_+\), \(n\geq4\), the internal complementary run \(J\) is nonempty, and
+\[
+  \sum_{q\in J}X_q<\sqrt2-1 .
+\]
+
+Since \(p\in I_+\),
+Corollary~\ref{cor:singleton-small-branch-side-bias-inequalities} gives
+\[
+  \ell_pX_p>\sum_{q\ne p}\ell_qX_q .
+\]
+Using \(\ell_q\geq1\) on the complementary edges and the lower bounds on
+\(X_{p-1}\) and \(X_{p+1}\),
+\[
+  \ell_pX_p
+  >
+  X_{p-1}+X_{p+1}+\sum_{q\in J}X_q
+  \geq
+  1+\sum_{q\in J}X_q .
+\]
+Because \(\ell_p\leq\sqrt2\), this implies
+\[
+  X_p>\frac{1+\sum_{q\in J}X_q}{\ell_p}\geq\frac1{\sqrt2}.
+\]
+The inequality \(\ell_pX_p>1\), together with \(X_p\leq1\), gives
+\(\ell_p>1\).  Finally the singleton edge is small, so
+\(|t_p|\leq1/\sqrt2\), and division by \(\ell_p>1\) gives
+\[
+  \frac{|t_p|}{\ell_p}<\frac1{\sqrt2}.
+\]
+\end{proof}
+
 \begin{corollary}[One-edge excursions are isolated side runs]
 \label{cor:one-edge-excursions-isolated-side-runs}
 In the third alternative of

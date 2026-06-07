@@ -12,8 +12,9 @@ The relevant TeX package is now:
 - `cor:clean-tilted-cycles-large-support-or-repeated-small-gates`;
 - `cor:clean-tilted-cycles-three-gate-branches`;
 - `cor:triangular-singleton-residual-impossible`;
-- `cor:singleton-near-verticality-adjacent-or-buried`.
-- `cor:singleton-near-verticality-side-class-refinement`.
+- `cor:singleton-near-verticality-adjacent-or-buried`;
+- `cor:singleton-near-verticality-side-class-refinement`;
+- `cor:nonadjacent-near-verticality-long-superdiagonal-singleton`.
 
 In a clean one-sign tilted cycle of length at least three, at least one of the
 following occurs.
@@ -52,6 +53,16 @@ The side-class refinement says more precisely:
   a transition-adjacent complementary edge is near vertical, or the buried
   internal run has total horizontal lean \(<\sqrt2-1\).
 
+In the nonadjacent/buried case, the singleton edge itself becomes rigid:
+\[
+  \ell_pX_p>1+\sum_{q\in J}X_q,\qquad
+  X_p>1/\sqrt2,\qquad
+  \ell_p>1,\qquad |t_p|/\ell_p<1/\sqrt2 .
+\]
+Thus the buried branch is not just "some near-vertical edge away from the
+gates"; it pairs a long superdiagonal singleton edge with a very shallow
+internal complementary run.
+
 ## What This Means
 
 The branch is now genuinely geometric.  The relaxed scalar model still shows
@@ -74,10 +85,12 @@ the side-transition vertices.
    adjacent to a near-vertical complementary selected axis cannot be clean
    unless it exports transport in a way that triggers the large-gate support
    tests or outside angular compensation.
-2. **Buried near-vertical run.**  Use the bound
-   \(\sum_{q\in J}X_q<\sqrt2-1\) to prove that the internal complementary run
-   either has a pathwise squeeze or must pass its near-verticality back to a
-   side-transition-adjacent edge through contact realization constraints.
+2. **Buried near-vertical run.**  Use the pair of bounds
+   \(\sum_{q\in J}X_q<\sqrt2-1\) and
+   \(\ell_pX_p>1+\sum_{q\in J}X_q\) to prove that the long superdiagonal
+   singleton edge and the shallow internal run either admit a pathwise squeeze
+   or must pass near-verticality back to a side-transition-adjacent edge
+   through contact realization constraints.
 3. **Two-small-edge placement.**  Prove that two distinct small
    transition-adjacent tangencies either force a singleton-style near-vertical
    local picture after passing to a subarc, or require two separated

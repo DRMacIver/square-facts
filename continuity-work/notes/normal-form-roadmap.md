@@ -389,6 +389,10 @@ What is known:
   endpoint by side class: an \(I_-\) singleton gives adjacent total lean
   \(<1\), while an \(I_+\) singleton either has adjacent near-verticality or
   the buried \(<\sqrt2-1\) internal run;
+- `cor:nonadjacent-near-verticality-long-superdiagonal-singleton` sharpens the
+  buried/nonadjacent branch: the singleton edge is long and superdiagonal,
+  with \(\ell_pX_p>1+\sum_JX_q\), \(X_p>1/\sqrt2\), and
+  \(\ell_p>1\);
 - `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
   cycle-level split: every clean tilted cycle of length at least three has
   either a support-constrained large side gate, two distinct small
@@ -620,6 +624,11 @@ The side-class version
 case occurs only with the singleton edge on the \(\ell\)-winning side; the
 \(|t|\)-winning singleton case always has the two transition-adjacent
 complementary leans summing to less than one.
+The nonadjacent version
+`cor:nonadjacent-near-verticality-long-superdiagonal-singleton` further says
+that the buried case must pair the shallow internal run with a long
+superdiagonal singleton edge satisfying
+\(\ell_pX_p>1+\sum_JX_q\).
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely
