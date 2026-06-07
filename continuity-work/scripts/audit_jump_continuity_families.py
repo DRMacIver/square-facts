@@ -8,6 +8,7 @@ small menu of conservative deformation tests:
 * source-specific analytic sheared-grid branches;
 * source-specific analytic diagonal-chain branches;
 * source-specific layered-end row-offset branches;
+* generic same-angle row-offset branches for row-like formula witnesses;
 * rigid rotation of the selected formula witness;
 * already-known local tilted-boundary-stack squeezes;
 * height-relaxed width-tightener bridge probes;
@@ -377,6 +378,221 @@ def layered_ends_audit(
     )
 
 
+def row_offset_groups_from_record(
+    record: WitnessRecord, coordinate_tolerance: float = 1.0e-7
+) -> list[tuple[float, list[float]]] | None:
+    thetas = [
+        float(record.raw_squares[index]["theta"]) for index in record.square_indices
+    ]
+    if max(thetas) - min(thetas) > coordinate_tolerance:
+        return None
+
+    theta = sum(thetas) / len(thetas)
+    cos_theta = math.cos(theta)
+    sin_theta = math.sin(theta)
+    square_coordinates: list[tuple[float, float]] = []
+    for index in record.square_indices:
+        square = record.raw_squares[index]
+        x = float(square["x"])
+        y = float(square["y"])
+        square_coordinates.append(
+            (
+                x * cos_theta + y * sin_theta,
+                -x * sin_theta + y * cos_theta,
+            )
+        )
+
+    rows: list[float] = []
+    for _, v in square_coordinates:
+        if not any(abs(v - row) <= coordinate_tolerance for row in rows):
+            rows.append(v)
+    rows.sort()
+    if any(
+        rows[index + 1] - rows[index] < 1.0 - coordinate_tolerance
+        for index in range(len(rows) - 1)
+    ):
+        return None
+
+    groups: list[tuple[float, list[float]]] = []
+    for row in rows:
+        us = sorted(
+            u for u, v in square_coordinates if abs(v - row) <= coordinate_tolerance
+        )
+        if any(
+            us[index + 1] - us[index] < 1.0 - coordinate_tolerance
+            for index in range(len(us) - 1)
+        ):
+            return None
+        groups.append((row, us))
+    return groups
+
+
+def row_offset_lp_height(
+    groups: list[tuple[float, list[float]]], width_cap: float, theta: float
+) -> float | None:
+    if linprog is None:
+        return None
+
+    rows = len(groups)
+    xmin_index = rows
+    xmax_index = rows + 1
+    ymin_index = rows + 2
+    ymax_index = rows + 3
+    variable_count = rows + 4
+
+    cos_theta = math.cos(theta)
+    sin_theta = math.sin(theta)
+
+    objective = [0.0] * variable_count
+    objective[ymin_index] = -1.0
+    objective[ymax_index] = 1.0
+
+    constraints: list[list[float]] = []
+    bounds: list[float] = []
+
+    for row_index, (v, us) in enumerate(groups):
+        for u in us:
+            x_constant = cos_theta * u - sin_theta * v
+            y_constant = sin_theta * u + cos_theta * v
+
+            constraint = [0.0] * variable_count
+            constraint[row_index] = cos_theta
+            constraint[xmax_index] = -1.0
+            constraints.append(constraint)
+            bounds.append(-x_constant)
+
+            constraint = [0.0] * variable_count
+            constraint[row_index] = -cos_theta
+            constraint[xmin_index] = 1.0
+            constraints.append(constraint)
+            bounds.append(x_constant)
+
+            constraint = [0.0] * variable_count
+            constraint[row_index] = sin_theta
+            constraint[ymax_index] = -1.0
+            constraints.append(constraint)
+            bounds.append(-y_constant)
+
+            constraint = [0.0] * variable_count
+            constraint[row_index] = -sin_theta
+            constraint[ymin_index] = 1.0
+            constraints.append(constraint)
+            bounds.append(y_constant)
+
+    constraint = [0.0] * variable_count
+    constraint[xmax_index] = 1.0
+    constraint[xmin_index] = -1.0
+    constraints.append(constraint)
+    bounds.append(width_cap)
+
+    variable_bounds = [(None, None)] * variable_count
+    variable_bounds[0] = (0.0, 0.0)
+
+    result = linprog(
+        objective,
+        A_ub=constraints,
+        b_ub=bounds,
+        bounds=variable_bounds,
+        method="highs",
+    )
+    if not result.success:
+        return None
+    return float(result.fun)
+
+
+def row_offset_min_height(
+    groups: list[tuple[float, list[float]]], width_cap: float, angle_samples: int
+) -> float | None:
+    if linprog is None or minimize_scalar is None:
+        return None
+
+    lower = 1.0e-6
+    upper = math.pi / 2.0 - 1.0e-6
+    best: tuple[float, float] | None = None
+    for index in range(angle_samples):
+        theta = lower + index * (upper - lower) / (angle_samples - 1)
+        height = row_offset_lp_height(groups, width_cap, theta)
+        if height is not None and math.isfinite(height):
+            if best is None or height < best[0]:
+                best = (height, theta)
+    if best is None:
+        return None
+
+    _, theta = best
+    step = (upper - lower) / (angle_samples - 1)
+    bracket_low = max(lower, theta - 2.0 * step)
+    bracket_high = min(upper, theta + 2.0 * step)
+
+    def objective(candidate_theta: float) -> float:
+        height = row_offset_lp_height(groups, width_cap, candidate_theta)
+        if height is None:
+            return float("inf")
+        return height
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        refined = minimize_scalar(
+            objective,
+            bounds=(bracket_low, bracket_high),
+            method="bounded",
+            options={"xatol": 1.0e-12},
+        )
+    if refined.success and math.isfinite(float(refined.fun)):
+        return float(refined.fun)
+    return best[0]
+
+
+def row_offset_record_audit(
+    jump: Jump,
+    record: WitnessRecord | None,
+    samples: int,
+    angle_samples: int,
+    endpoint_tolerance: float,
+) -> Audit | None:
+    if record is None or not record.lp_supported:
+        return None
+    groups = row_offset_groups_from_record(record)
+    if groups is None:
+        return None
+    if linprog is None or minimize_scalar is None:
+        return Audit(
+            jump.rank,
+            jump.k,
+            jump.source,
+            "unresolved",
+            "lp-same-angle-row-offsets",
+            None,
+            None,
+            None,
+            "scipy is unavailable, so the same-angle row-offset LP was skipped",
+        )
+
+    heights = []
+    for index in range(samples):
+        fraction = index / (samples - 1)
+        a = jump.a_left + fraction * (jump.a_right - jump.a_left)
+        height = row_offset_min_height(groups, a, angle_samples)
+        if height is None:
+            return Audit(
+                jump.rank,
+                jump.k,
+                jump.source,
+                "not-bridged-by-tested-family",
+                "lp-same-angle-row-offsets",
+                None,
+                None,
+                None,
+                "no sampled same-angle row-offset placement fits the sampled width",
+            )
+        heights.append((a, height))
+    return bridge_status(
+        jump,
+        heights,
+        "lp-same-angle-row-offsets",
+        endpoint_tolerance=endpoint_tolerance,
+    )
+
+
 def rotate_span(points: list[tuple[float, float]], angle: float) -> tuple[float, float]:
     cos_angle = math.cos(angle)
     sin_angle = math.sin(angle)
@@ -691,6 +907,19 @@ def audit_jump(
         )
         record = formula_record_for_cell(cell, atlas)
 
+    row_offsets = row_offset_record_audit(
+        jump,
+        record,
+        args.samples,
+        args.lp_angle_samples,
+        args.endpoint_tolerance,
+    )
+    if row_offsets is not None and row_offsets.status in {
+        "continuous-bridge",
+        "partial-open-bridge",
+    }:
+        return row_offsets
+
     rotation = rigid_rotation_audit(
         jump,
         record,
@@ -736,6 +965,8 @@ def audit_jump(
     )
     if analytic is not None:
         return analytic
+    if row_offsets is not None:
+        return row_offsets
     if jump.classification == "squeezable-tilted-boundary":
         return fallback_audit(jump, chained)
     if rotation is not None and rotation.status == "not-bridged-by-tested-family":

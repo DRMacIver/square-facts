@@ -242,6 +242,8 @@ The audit combines several kinds of evidence:
 - the analytic diagonal-chain branch;
 - source-specific layered-end branches in which the row offsets are optimized
   by a small linear program at each sampled width;
+- generic same-angle row-offset branches for formula witnesses whose
+  square-coordinate rows are separated by at least one unit;
 - numerical rigid-rotation minimization for selected formula witnesses and
   selected committed witness subsets;
 - height-relaxed width-tightener runs, where the height cap is interpolated
@@ -253,31 +255,37 @@ The current status over the 44 empirical lower-bound jumps is:
 
 ```text
 status                              count
-continuous-bridge                      25
-height-relaxed-numeric-bridge           9
+continuous-bridge                      31
+height-relaxed-numeric-bridge           3
 partial-open-bridge                     4
 local-left-family                       6
 ```
 
-The 25 full continuous bridges are:
+The 31 full continuous bridges are:
 
 ```text
 rank  source / method
+2     lattice_average:D=2,w=(1,1)       LP row offsets
+3     layered_45_rows:1-3-5-7-6-4-2     LP row offsets
 7     sheared_grid:6x5                  analytic sheared grid
 8     sheared_grid:6x3                  analytic sheared grid
 9     sheared_grid:6x4                  analytic sheared grid
+11    lattice_average:D=2,w=(1,1)       LP row offsets
 12    sheared_grid:5x3                  analytic sheared grid
 13    sheared_grid:5x4                  analytic sheared grid
 14    sheared_grid:5x5                  analytic sheared grid
 15    sheared_grid:5x2                  analytic sheared grid
 17    sheared_grid:4x5                  analytic sheared grid
-20    lattice_exact:D=197,w=(1,14)      numerical rigid rotation
+18    lattice_average:D=2,w=(1,1)       LP row offsets
+20    lattice_exact:D=197,w=(1,14)      LP row offsets
 21    sheared_grid:3x5                  analytic sheared grid
 22    sheared_grid:4x4                  analytic sheared grid
 23    layered_ends:6,5,6 rows=3         LP row offsets
+24    layered_45_rows:1-3-5-6-4-2       LP row offsets
+25    lattice_average:D=2,w=(1,1)       LP row offsets
 26    layered_ends:6,5,6 rows=5         LP row offsets
 27    sheared_grid:6x5                  analytic sheared grid
-28    lattice_exact:D=145,w=(1,12)      numerical rigid rotation
+28    lattice_exact:D=145,w=(1,12)      LP row offsets
 31    sheared_grid:3x3                  analytic sheared grid
 32    sheared_grid:2x5                  analytic sheared grid
 34    sheared_grid:3x4                  analytic sheared grid
@@ -325,7 +333,7 @@ rank  source
 19    n_boundary_stack_y:rows=3,clearance=21
 ```
 
-For 9 jumps, the direct rigid-rotation test was too restrictive, but
+For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening does cross the left grid column.  These are
 numerical bridge witnesses rather than clean branch formulas: the optimizer is
 allowed to use the extra height available on the left side of the jump, and it
@@ -333,13 +341,7 @@ finds valid same-count packings with width below the left grid column.
 
 ```text
 rank  source
-2     lattice_average:D=2,w=(1,1)
-3     layered_45_rows:1-3-5-7-6-4-2
 10    symmetry:445,351
-11    lattice_average:D=2,w=(1,1)
-18    lattice_average:D=2,w=(1,1)
-24    layered_45_rows:1-3-5-6-4-2
-25    lattice_average:D=2,w=(1,1)
 33    witness_subset:campaign-20260522-011138-t024-4p79x4p69-n26-width-s13.cert.json
 41    witness_subset:campaign-20260522-002319-t005-4p91x4p92-n28-height-cap5-s137.cert.json
 ```
@@ -353,6 +355,94 @@ python3 continuity-work/scripts/height_relaxed_bridge_probe.py \
   --summary-csv build/continuity-work/height-relaxed-negative-cases.csv \
   --out-dir build/continuity-work/height-relaxed-negative-cases
 ```
+
+A finer path-oriented rerun for these three mixed-angle rows is:
+
+```sh
+python3 continuity-work/scripts/height_relaxed_bridge_probe.py \
+  --ranks 10,33,41 --steps 12 --seconds 1 \
+  --summary-csv build/continuity-work/height-relaxed-path-fine.csv \
+  --out-dir build/continuity-work/height-relaxed-path-fine
+```
+
+The companion path check samples labelled linear interpolation between
+consecutive saved tightener outputs:
+
+```sh
+python3 continuity-work/scripts/probe_height_relaxed_paths.py \
+  --input-dir build/continuity-work/height-relaxed-path-fine \
+  --ranks 10,33,41 \
+  --output build/continuity-work/height-relaxed-path-audit.csv
+```
+
+This gives sampled path evidence for two of the three rows:
+
+```text
+rank  path status           worst sampled margin   max span
+10    sampled-path-valid    1.91e-5                3.50040068725 x 4.57965283351
+33    sampled-path-valid    2.69e-6                2.40355267952 x 2.67961466800
+41    sampled-path-overlap -6.06e-3                3.80686295063 x 4.40989002325
+```
+
+For rank 41, a finer 48-step run still has a sampled overlap in a labelled
+linear segment:
+
+```sh
+python3 continuity-work/scripts/height_relaxed_bridge_probe.py \
+  --ranks 41 --steps 48 --seconds 0.25 \
+  --summary-csv build/continuity-work/height-relaxed-path-rank41-fine.csv \
+  --out-dir build/continuity-work/height-relaxed-path-rank41-fine
+
+python3 continuity-work/scripts/probe_height_relaxed_paths.py \
+  --input-dir build/continuity-work/height-relaxed-path-rank41-fine \
+  --ranks 41 --samples 101 \
+  --output build/continuity-work/height-relaxed-path-rank41-audit.csv
+```
+
+The 48-step path audit reports worst sampled margin about `-7.78e-3`, so rank
+41 remains only a height-relaxed existence bridge at present.  This does not
+rule out a curved deformation path; it rules out the simplest labelled
+straight-line interpolation through the saved fine tightener outputs.
+
+## Same-Angle Row-Offset Bridges
+
+The layered-end row-offset observation applies to a wider class of formula
+witnesses.  Suppose all selected squares have the same angle \(\theta\).  In
+the associated square-coordinate frame, group the centers into horizontal rows
+\[
+  (u,v)=(u_{ij},v_i),
+\]
+with adjacent \(v_i\) separated by at least \(1\), and with the \(u_{ij}\) in
+each row separated by at least \(1\).  Then each row may be translated by an
+independent offset \(\alpha_i\):
+\[
+  (u,v)=(u_{ij}+\alpha_i,v_i).
+\]
+Within a row, horizontal square-coordinate gaps remain at least \(1\).  Between
+different rows, the vertical square-coordinate gap is already at least \(1\).
+Thus this row sliding preserves interior disjointness for every choice of the
+offsets.
+
+For a fixed enclosing width and a fixed angle, optimizing the row offsets and
+the enclosing height is again a linear program.  The audit now detects this
+pattern directly from formula witnesses and samples/refines the common angle.
+This turns six former height-relaxed numerical bridges into structured full
+bridges:
+
+```text
+rank  source
+2     lattice_average:D=2,w=(1,1)
+3     layered_45_rows:1-3-5-7-6-4-2
+11    lattice_average:D=2,w=(1,1)
+18    lattice_average:D=2,w=(1,1)
+24    layered_45_rows:1-3-5-6-4-2
+25    lattice_average:D=2,w=(1,1)
+```
+
+It also subsumes the earlier rigid-rotation successes for the two
+`lattice_exact` rows.  It does not remove the endpoint misses for the
+diagonal-chain and thin sheared-grid partial bridges: their left endpoints
+remain above the left empirical threshold for this family.
 
 ## Boundary-Stack Target Probe
 
@@ -459,7 +549,7 @@ the next sampled width, \(a=4.981\), and reaches the right endpoint threshold.
 
 After adding this row-offset test, the audit has no remaining negative
 rigid-rotation rows.  The residual non-full-bridge cases are now 4 partial
-open-interval bridges, 6 local boundary-stack squeezes, and 9 numerical
+open-interval bridges, 6 local boundary-stack squeezes, and 3 numerical
 height-relaxed bridges.  This is evidence against the visible atlas jumps
 being true discontinuities, but it is not yet a uniform theorem that every jump
 is bridged by a single exact family on the closed adjacent grid interval.
