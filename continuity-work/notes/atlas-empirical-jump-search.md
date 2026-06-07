@@ -248,6 +248,8 @@ The audit combines several kinds of evidence:
   selected committed witness subsets;
 - height-relaxed width-tightener runs, where the height cap is interpolated
   from the right empirical threshold up to the left empirical threshold;
+- sampled labelled paths through height-relaxed tightener outputs, with a
+  single inserted waypoint for rank 41;
 - the already-constructed tilted-boundary-stack local squeezes and chained
   width-tightener runs.
 
@@ -256,7 +258,7 @@ The current status over the 44 empirical lower-bound jumps is:
 ```text
 status                              count
 continuous-bridge                      31
-height-relaxed-numeric-bridge           3
+height-relaxed-sampled-path-bridge      3
 partial-open-bridge                     4
 local-left-family                       6
 ```
@@ -334,10 +336,10 @@ rank  source
 ```
 
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
-height-relaxed width tightening does cross the left grid column.  These are
-numerical bridge witnesses rather than clean branch formulas: the optimizer is
-allowed to use the extra height available on the left side of the jump, and it
-finds valid same-count packings with width below the left grid column.
+height-relaxed width tightening gives sampled path bridges.  These are
+numerical path witnesses rather than clean branch formulas: the optimizer is
+allowed to use the extra height available on the left side of the jump, and the
+saved outputs are connected by sampled labelled interpolation paths.
 
 ```text
 rank  source
@@ -375,7 +377,7 @@ python3 continuity-work/scripts/probe_height_relaxed_paths.py \
   --output build/continuity-work/height-relaxed-path-audit.csv
 ```
 
-This gives sampled path evidence for two of the three rows:
+The 12-step output gives sampled path evidence for two of the three rows:
 
 ```text
 rank  path status           worst sampled margin   max span
@@ -400,9 +402,29 @@ python3 continuity-work/scripts/probe_height_relaxed_paths.py \
 ```
 
 The 48-step path audit reports worst sampled margin about `-7.78e-3`, so rank
-41 remains only a height-relaxed existence bridge at present.  This does not
-rule out a curved deformation path; it rules out the simplest labelled
-straight-line interpolation through the saved fine tightener outputs.
+41 is not resolved by direct labelled interpolation through the saved fine
+tightener outputs.
+
+The remaining rank-41 collision is local to segment 1 -> 2, pair `(12,15)`.
+The script
+
+```sh
+python3 continuity-work/scripts/construct_rank41_waypoint_path.py \
+  --out-dir build/continuity-work/height-relaxed-path-rank41-waypoint
+
+python3 continuity-work/scripts/probe_height_relaxed_paths.py \
+  --input-dir build/continuity-work/height-relaxed-path-rank41-waypoint \
+  --ranks 41 --samples 101 \
+  --output build/continuity-work/height-relaxed-path-rank41-waypoint-audit.csv
+```
+
+inserts one waypoint into that segment.  The waypoint has sampled
+`min_pair_margin = 1.8586e-4` and span
+`3.78777958063 x 4.32801882402`.  The resulting full rank-41 sampled path has
+49 segments and worst sampled margin about `2.70e-8`, with maximum span
+`3.80686295063 x 4.40974590178`.  The main audit therefore records rank 41 as
+`height-relaxed-sampled-path-bridge`, not merely as a height-relaxed existence
+bridge.
 
 The selected subsets in these mixed-angle cases are also forced by their parent
 witnesses.  The command
@@ -424,13 +446,11 @@ rank  parent count  subset size  fitting subsets  removed parent indices
 41    28            22           1                22 23 24 25 26 27
 ```
 
-Thus, for rank 41, the remaining gap is not an artifact of having chosen a bad
-22-subset from the same 28-square witness.  A one-off local waypoint repair of
-the first overlapping segment was also tried, but the full-dimensional and
-small-neighborhood finite-difference optimizations were too slow to produce
-useful evidence.  The next useful rank-41 attempt should either use a purpose
-built constrained path tracker, or search for a different 22-square witness
-near the same rectangle.
+Thus, for rank 41, the original straight-line path failure was not an artifact
+of having chosen a bad 22-subset from the same 28-square witness.  The inserted
+waypoint resolves the sampled path failure, but the evidence remains numerical:
+it is a sampled path through optimizer outputs, not a formula-level continuous
+family or certificate.
 
 ## Same-Angle Row-Offset Bridges
 
@@ -575,12 +595,14 @@ height at \(a=4.98\) is about \(3.36946\), while the left empirical threshold
 is \(3.36\).  The same continuous family crosses below the left threshold by
 the next sampled width, \(a=4.981\), and reaches the right endpoint threshold.
 
-After adding this row-offset test, the audit has no remaining negative
-rigid-rotation rows.  The residual non-full-bridge cases are now 4 partial
-open-interval bridges, 6 local boundary-stack squeezes, and 3 numerical
-height-relaxed bridges.  This is evidence against the visible atlas jumps
+After adding this row-offset test and the sampled height-relaxed paths, the
+audit has no remaining negative rigid-rotation rows and no plain
+height-relaxed-existence-only rows.  The residual non-full-bridge cases are now
+4 partial open-interval bridges, 6 local boundary-stack squeezes, and 3 sampled
+height-relaxed path bridges.  This is evidence against the visible atlas jumps
 being true discontinuities, but it is not yet a uniform theorem that every jump
-is bridged by a single exact family on the closed adjacent grid interval.
+is bridged by a single exact formula family on the closed adjacent grid
+interval.
 
 ## Tilted-Boundary Resolution
 

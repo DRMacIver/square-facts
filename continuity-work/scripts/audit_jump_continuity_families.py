@@ -782,6 +782,25 @@ def load_height_relaxed_status(path: Path) -> dict[int, tuple[bool, float, float
     return by_rank
 
 
+def load_path_audit_status(paths: list[Path]) -> dict[int, tuple[float, float, float]]:
+    by_rank: dict[int, tuple[float, float, float]] = {}
+    for path in paths:
+        if not path.exists():
+            continue
+        with path.open(newline="") as stream:
+            for raw in csv.DictReader(stream):
+                if raw["status"] != "sampled-path-valid":
+                    continue
+                rank = int(raw["rank"])
+                worst_margin = float(raw["worst_margin"])
+                max_width = float(raw["max_width"])
+                max_height = float(raw["max_height"])
+                previous = by_rank.get(rank)
+                if previous is None or worst_margin > previous[0]:
+                    by_rank[rank] = (worst_margin, max_width, max_height)
+    return by_rank
+
+
 def fallback_audit(jump: Jump, chained: dict[int, tuple[bool, float]]) -> Audit:
     if jump.classification == "squeezable-tilted-boundary":
         return Audit(
@@ -876,11 +895,30 @@ def height_relaxed_audit(
     )
 
 
+def path_audit(jump: Jump, path_audits: dict[int, tuple[float, float, float]]) -> Audit | None:
+    status = path_audits.get(jump.rank)
+    if status is None:
+        return None
+    worst_margin, max_width, max_height = status
+    return Audit(
+        jump.rank,
+        jump.k,
+        jump.source,
+        "height-relaxed-sampled-path-bridge",
+        "height-relaxed-sampled-path",
+        max_height,
+        max_height,
+        None,
+        f"sampled labelled path through height-relaxed outputs stays valid; worst margin {worst_margin:.12g}, max width {max_width:.12g}, max height {max_height:.12g}",
+    )
+
+
 def audit_jump(
     jump: Jump,
     atlas,
     chained: dict[int, tuple[bool, float]],
     height_relaxed: dict[int, tuple[bool, float, float]],
+    path_audits: dict[int, tuple[float, float, float]],
     args: argparse.Namespace,
 ) -> Audit:
     for source_audit in (
@@ -946,6 +984,10 @@ def audit_jump(
         "partial-open-bridge",
     }:
         return subset_rotation
+
+    sampled_path = path_audit(jump, path_audits)
+    if sampled_path is not None:
+        return sampled_path
 
     relaxed = height_relaxed_audit(jump, height_relaxed)
     if relaxed is not None:
@@ -1056,6 +1098,15 @@ def parser() -> argparse.Namespace:
         default=Path("build/continuity-work/height-relaxed-negative-cases.csv"),
     )
     argument_parser.add_argument(
+        "--path-audit-csv",
+        type=Path,
+        action="append",
+        default=[
+            Path("build/continuity-work/height-relaxed-path-audit.csv"),
+            Path("build/continuity-work/height-relaxed-path-rank41-waypoint-audit.csv"),
+        ],
+    )
+    argument_parser.add_argument(
         "--output",
         type=Path,
         default=Path("build/continuity-work/jump-continuity-audit.csv"),
@@ -1079,8 +1130,9 @@ def main() -> None:
     atlas = read_atlas(args.atlas_path)
     chained = load_chained_status(args.chained_csv)
     height_relaxed = load_height_relaxed_status(args.height_relaxed_csv)
+    path_audits = load_path_audit_status(args.path_audit_csv)
     audits = [
-        audit_jump(jump, atlas, chained, height_relaxed, args)
+        audit_jump(jump, atlas, chained, height_relaxed, path_audits, args)
         for jump in read_jumps(args.classification_csv)
     ]
     write_audits(args.output, audits)

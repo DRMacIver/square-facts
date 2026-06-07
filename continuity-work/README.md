@@ -153,6 +153,8 @@ chapter.
 - `scripts/probe_height_relaxed_paths.py`: samples labelled linear
   interpolations through saved height-relaxed tightener outputs to test whether
   the numerical bridge witnesses are connected by a simple collision-free path.
+- `scripts/construct_rank41_waypoint_path.py`: inserts and validates the
+  waypoint that repairs the sampled rank 41 height-relaxed path.
 - `scripts/enumerate_subset_fits.py`: for witness-subset jump candidates,
   enumerates same-size subsets of the parent witness that fit the right-hand
   jump rectangle, useful for checking whether a selected subset is forced.
