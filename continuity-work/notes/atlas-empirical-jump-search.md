@@ -424,6 +424,39 @@ decrease is between \(8.6\cdot 10^{-7}\) and \(4.0\cdot 10^{-5}\).  By halfway
 through the available height budget it has grown, but remains far short of
 `0.01`; at the left height the decreases are exactly those in the table above.
 
+The next coupled-residual probe allows the recursive residual rows to slide in
+their own square-axis direction, rotate together, and translate while the
+boundary stack is tilted all the way to the left grid width:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_coupled_residual_probe.py \
+  --ranks 1,4,5,6,16,19 --tries 8 --maxiter 500 \
+  --path-samples 0 --audit-path-samples 41 --write-witnesses
+```
+
+The endpoint results are:
+
+```text
+rank  status        width           height          min margin       path width excess
+1     endpoint-fit  3.99            4.99999999999  -7.87e-12        0.00249921826
+4     not-fit       3.99036145709   3.89584437666  -0.0511497307    0.00249921826
+5     not-fit       4.99056417608   4.00890701953  -0.0892487061    0.00249937469
+6     not-fit       4.99009232102   4.95253054037  -0.0516014116    0.00249937469
+16    not-fit       2.99            4.00274255535  -0.0335681887    0.00249895746
+19    not-fit       4.99086179531   4.9631792      -0.136329991     0.00249937469
+```
+
+Thus the coupled model upgrades rank 1 from "fixed residual nearly crosses" to
+a numerical left-endpoint fit at the full adjacent grid width, with only
+roundoff-scale overlap.  It still does not give a continuous bridge by the
+tested straight-line parameter path: that path bulges by about `0.0025` in
+width.  For the other five boundary-stack ranks, the same restricted coupled
+model fails even as an endpoint fit, with genuine overlaps between about
+`0.03` and `0.14`.  This narrows the remaining question: resolving the
+boundary-stack jumps now seems to require either a non-linear path through the
+rank 1 endpoint parameters, or a less rigid residual deformation model for all
+six ranks.
+
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening gives sampled path bridges.  These are
 numerical path witnesses rather than clean branch formulas: the optimizer is

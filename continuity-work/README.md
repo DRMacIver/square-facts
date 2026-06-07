@@ -141,6 +141,9 @@ chapter.
 - `scripts/boundary_stack_height_budget_probe.py`: tests how far the explicit
   tilted-boundary family can be pushed when the residual is kept fixed but the
   full left-side height budget is allowed.
+- `scripts/boundary_stack_coupled_residual_probe.py`: exploratory nonlinear
+  probe for the six boundary-stack jumps, allowing the recursive residual rows
+  to slide, rotate together, and translate while the boundary stack tilts.
 - `scripts/chain_squeeze_jump_candidates.py`: repeatedly runs the local width
   tightener on formula-backed jump candidates to test whether infinitesimal
   squeezes integrate across the neighbouring grid column.
