@@ -179,6 +179,9 @@ chapter.
 - `scripts/boundary_stack_rank19_contact_audit.py`: reconstructs the best
   relaxed rank 19 endpoint chart and ranks actual pairwise overlaps by
   boundary/residual category.
+- `scripts/boundary_stack_rank19_slack_sensitivity.py`: varies rank 19
+  endpoint width/height caps in the best relaxed chart to measure how much
+  box slack is needed before the same LP chart becomes feasible.
 - `scripts/chain_squeeze_jump_candidates.py`: repeatedly runs the local width
   tightener on formula-backed jump candidates to test whether infinitesimal
   squeezes integrate across the neighbouring grid column.

@@ -740,6 +740,23 @@ a broad active set, so a successful endpoint chart probably needs a genuine
 residual-block deformation, a different residual motif, or a more global
 coupled parameterization.
 
+A slack-sensitivity scan makes the same point quantitatively:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_rank19_slack_sensitivity.py \
+  --slack-values 0,0.03,0.031,0.032,0.033,0.034,0.035,0.044,0.045,0.046,0.047,0.048,0.049 \
+  --summary-csv build/continuity-work/boundary-stack-rank19-slack-sensitivity-local.csv
+```
+
+Keeping the same best angle-split chart fixed, height slack alone first gives
+an exact LP fit at about `0.047`, while equal width/height slack first fits at
+about `0.032`.  Width slack alone has no fit in this local grid.  These are
+much larger than the original relaxed overlap `0.00971370758852`, because the
+box expansion changes the active residual placement rather than simply paying
+off one contact.  Thus the current rank 19 chart is not just a barely too-small
+endpoint box; it remains a residual-crowding problem even after moderate box
+slack.
+
 A residual-angle waypoint refinement tests this analogy for ranks 4, 5, and
 16:
 
