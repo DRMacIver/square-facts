@@ -199,6 +199,9 @@ Tilted-cycle branch:
 - `cor:threshold-singleton-gates-export-high-normal` records the endpoint
   branch: if the singleton tangency equals \(1/\sqrt2\), then one of the high
   adjacent complementary normals must be exported from its gate square;
+- `cor:phantom-pruned-buried-singletons-transport-split` packages the
+  contact-realized endpoint: exported realized high normal versus
+  gate-transported pinned strict singleton support pattern;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation

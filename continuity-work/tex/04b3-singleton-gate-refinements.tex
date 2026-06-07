@@ -469,3 +469,63 @@ sentence follows from the side-axis chart convention: each selected
 separating axis is transported with one of the two endpoint squares of the
 corresponding edge.
 \end{proof}
+
+\begin{corollary}[Phantom-pruned buried singletons have a transport split]
+\label{cor:phantom-pruned-buried-singletons-transport-split}
+In the situation of
+Corollary~\ref{cor:nonadjacent-near-verticality-long-superdiagonal-singleton},
+suppose in addition that the selected cycle edges are phantom-pruned:
+\[
+  |t_q|\leq\ell_q
+  \qquad\text{for every cycle edge \(q\).}
+\]
+Then at least one of the following alternatives holds.
+\begin{enumerate}
+\item A realized high transition-adjacent complementary normal is exported
+from its side-transition square.  More precisely, for some
+\(q\in\{p-1,p+1\}\),
+\[
+  \frac1{\sqrt2}<|t_q|\leq\ell_q,
+  \qquad
+  X_q\geq\frac12,
+\]
+and either
+\[
+  q=p-1\quad\text{and }m_{p-1}\text{ is not transported with }Q_{r_p},
+\]
+or
+\[
+  q=p+1\quad\text{and }m_{p+1}\text{ is not transported with }Q_{r_{p+1}}.
+\]
+\item Both high transition-adjacent complementary normals are transported
+with their side-transition squares, and the singleton edge is pinned at both
+ends as in
+Corollary~\ref{cor:double-high-transport-singleton-pins-both-supports}.  In
+particular, if \(r_o\) is the endpoint whose square transports \(m_p\) and
+\(r_e\) is the other endpoint, then
+\[
+  \varepsilon S_p^{(o)}>|t_p|,
+  \qquad
+  \varepsilon\,\rho_{r_e}(m_p)\cdot Jm_p<0,
+  \qquad
+  |t_p|<\frac1{\sqrt2}.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If one of \(m_{p-1}\) or \(m_{p+1}\) is not transported with its
+side-transition square, then the corresponding edge gives the first
+alternative, because
+Corollary~\ref{cor:phantom-pruned-buried-singletons-high-adjacent-work} gives
+\[
+  \frac1{\sqrt2}<|t_q|\leq\ell_q,
+  \qquad
+  X_q\geq\frac12
+\]
+for both \(q=p-1\) and \(q=p+1\).
+
+Otherwise both high transition-adjacent complementary normals are transported
+with their side-transition squares.  The second alternative is exactly
+Corollary~\ref{cor:double-high-transport-singleton-pins-both-supports}.
+\end{proof}

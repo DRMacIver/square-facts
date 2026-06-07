@@ -418,6 +418,11 @@ What is known:
   contraposition: if the singleton edge has \(|t_p|=1/\sqrt2\), then at least
   one high adjacent complementary normal is exported away from its
   side-transition square;
+- `cor:phantom-pruned-buried-singletons-transport-split` packages the
+  phantom-pruned buried endpoint: either a realized high adjacent
+  complementary normal is exported from its side-transition square, or both
+  high adjacent normals are gate-transported and the singleton edge is pinned
+  by the two-ended strict support pattern;
 - `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
   cycle-level split: every clean tilted cycle of length at least three has
   either a support-constrained large side gate, two distinct small
@@ -692,6 +697,9 @@ two-ended singleton constraint and upgrades the small singleton tangency to a
 strict inequality.
 Consequently the exact-threshold singleton case is forced into an exported
 high-normal branch by `cor:threshold-singleton-gates-export-high-normal`.
+After phantom pruning, the current endpoint is the transport split
+`cor:phantom-pruned-buried-singletons-transport-split`: an exported realized
+high adjacent normal, or a pinned strict singleton support pattern.
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely

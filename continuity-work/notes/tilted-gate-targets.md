@@ -150,6 +150,13 @@ the side-transition vertices.
    transition-adjacent complementary normal is exported away from its
    side-transition square.  Thus the equality case cannot sit in the
    double-high-transport support pattern.
+9. **Phantom-pruned transport split.**  The current buried endpoint is
+   `cor:phantom-pruned-buried-singletons-transport-split`: after phantom
+   pruning, either a realized high transition-adjacent complementary normal
+   with \(1/\sqrt2<|t_q|\leq\ell_q\) and \(X_q\geq1/2\) is exported from its
+   side-transition square, or both high adjacent normals are gate-transported
+   and the singleton edge has the two-ended pinned support pattern with
+   \(|t_p|<1/\sqrt2\).
 
 The most promising first TeX lemma is a local side-transition statement:
 
@@ -178,3 +185,6 @@ edge must simultaneously satisfy a strict transported support inequality at
 one endpoint and an opposite fixed support sign at the other.  Its
 contrapositive isolates the endpoint small case: an exact-threshold singleton
 must export at least one high adjacent normal.
+The packaged transport split is now the best local target for the buried
+case: eliminate either the exported realized high normal, or the pinned
+strict singleton support pattern.
