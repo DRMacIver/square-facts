@@ -147,6 +147,9 @@ chapter.
 - `scripts/boundary_stack_fixed_orientation_lp_probe.py`: samples
   fixed-orientation separating-axis LP charts for boundary-stack endpoints,
   allowing independent residual-center motion under the left width/height caps.
+- `scripts/boundary_stack_residual_angle_lp_probe.py`: scans a common residual
+  angle and solves independent-center LP charts, producing endpoint fits for
+  three former boundary-stack local-only cases.
 - `scripts/boundary_stack_rank6_waypoint_path_probe.py`: builds sequential
   fixed-orientation LP waypoints for the rank 6 endpoint fit and audits the
   shrinking straight-segment overlap along the resulting path.

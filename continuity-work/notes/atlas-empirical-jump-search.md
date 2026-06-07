@@ -260,9 +260,10 @@ status                              count
 continuous-bridge                      31
 coupled-residual-sampled-path-bridge    1
 fixed-orientation-endpoint-fit          1
+residual-angle-endpoint-fit             3
 height-relaxed-sampled-path-bridge      3
 partial-open-bridge                     4
-local-left-family                       4
+local-left-family                       1
 ```
 
 The 31 full continuous bridges are:
@@ -506,6 +507,35 @@ near-miss, while ranks 4, 5, and 19 have sampled fixed-orientation obstruction
 scales about an order of magnitude larger.  These are not impossibility
 certificates, but they make the residual-orientation changes look like the
 next necessary degree of freedom for the four still-local cases.
+
+Allowing that single residual-orientation degree of freedom resolves three of
+the four endpoint problems.  The probe
+
+```sh
+python3 continuity-work/scripts/boundary_stack_residual_angle_lp_probe.py \
+  --write-witnesses
+```
+
+scans a common residual angle and solves the same independent-center LP.  It
+finds:
+
+```text
+rank  angle delta  endpoint span       endpoint margin      direct path margin
+4     -0.265       3.99 x 3.8896059718 -4.88e-15           -0.0811345096
+5     -0.370       4.99 x 3.9989619945 -5.33e-15           -0.1501835598
+16     0.165       2.99 x 3.9990038573 -2.22e-16           -0.0034480147
+19    near miss    4.99 x 4.95         -0.0097137076      --
+```
+
+The witnesses are written under
+`build/continuity-work/boundary-stack-residual-angle-lp/`.  These are still
+endpoint fits, not bridges: the naive labelled straight-line paths from the
+right witnesses collide, quite badly for ranks 4 and 5.  Rank 16 is now in the
+same qualitative position as rank 6 was before waypoint refinement: a valid
+left endpoint with a small direct-path obstruction.  Rank 19 is the only
+remaining boundary-stack jump with no full left-endpoint fit from any tested
+model; even with a common residual-angle scan its best relaxed overlap is
+about `0.00971`.
 
 The rank 6 endpoint obstruction is concentrated in the path rather than the
 endpoint.  A sequential waypoint probe chooses fixed-orientation LP waypoints
@@ -805,10 +835,11 @@ the next sampled width, \(a=4.981\), and reaches the right endpoint threshold.
 After adding this row-offset test, the sampled height-relaxed paths, and the
 coupled residual boundary-stack path for rank 1, the audit has no remaining
 negative rigid-rotation rows and no plain height-relaxed-existence-only rows.
-The residual non-full-bridge cases are now 4 partial open-interval bridges, 4
-local boundary-stack squeezes, 3 sampled height-relaxed path bridges, 1 sampled
-coupled residual boundary-stack bridge, and 1 fixed-orientation endpoint fit
-whose obvious straight-line path still collides.  This is evidence against the
+The residual non-full-bridge cases are now 4 partial open-interval bridges, 1
+local boundary-stack squeeze, 3 sampled height-relaxed path bridges, 1 sampled
+coupled residual boundary-stack bridge, 1 fixed-orientation endpoint fit whose
+obvious straight-line path still collides, and 3 residual-angle endpoint fits
+whose obvious straight-line paths still collide.  This is evidence against the
 visible atlas jumps being true discontinuities, but it is not yet a uniform
 theorem that every jump is bridged by a single exact formula family on the
 closed adjacent grid interval.
