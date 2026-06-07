@@ -1003,6 +1003,32 @@ rank  linear margin       smooth margin       smooth max span
 16    -1.16657007487e-6   -6.84644888544e-5  3.000739375 x 4.00005466022
 ```
 
+A local midpoint-insertion repair of the single worst `256`-step chord gives
+the same negative message in a more contact-aware way:
+
+```sh
+python3 continuity-work/scripts/repair_worst_waypoint_chord.py \
+  --dirs build/continuity-work/boundary-stack-residual-angle-waypoint-path-rerun/rank16-segments256 \
+  --samples 5 --maxiter 120 --moving-mode contact-neighborhood \
+  --summary-csv build/continuity-work/worst-waypoint-chord-repair-rank16-contact-neighborhood.csv
+
+python3 continuity-work/scripts/repair_worst_waypoint_chord.py \
+  --dirs build/continuity-work/boundary-stack-rank6-waypoint-path-rerun/segments256 \
+  --samples 5 --maxiter 120 --moving-mode contact-neighborhood \
+  --summary-csv build/continuity-work/worst-waypoint-chord-repair-rank6-contact-neighborhood.csv
+```
+
+The rank 16 worst chord is the final chord, with worst pair `12-15` at the
+midpoint.  Moving the contact neighborhood `{8,12,13,15}` improves the sampled
+margin only from `-1.16657007487e-6` to `-7.87841926475e-7`.  The rank 6 worst
+chord is also the final chord, with worst pair `21-28` at the midpoint.  Moving
+the contact neighborhood `{15,16,20,21,22,27,28,29}` improves the margin only
+from `-6.62147483066e-7` to `-6.10292535619e-7`.  Enlarging the near-contact
+tolerance to `0.01` selects the same active neighborhoods and gives the same
+outcomes.  Thus the remaining tiny overlaps are not fixed by inserting a
+single optimized midpoint, even when the local active contact neighborhood is
+allowed to move.
+
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening gives sampled path bridges.  These are
 numerical path witnesses rather than clean branch formulas: the optimizer is

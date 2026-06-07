@@ -26,6 +26,7 @@ from probe_height_relaxed_paths import (
     interpolate_angle,
     interpolate_squares,
     min_pair_margin,
+    pair_margin,
 )
 
 
@@ -114,20 +115,71 @@ def path_metrics(
     return margin, pair, max(first[4], second[4]), max(first[5], second[5])
 
 
+def contact_neighborhood(
+    start: list[dict[str, float]],
+    middle: list[dict[str, float]],
+    end: list[dict[str, float]],
+    active_pair: tuple[int, int],
+    tolerance: float,
+) -> list[int]:
+    moving = set(active_pair)
+    packings = [start, middle, end]
+    for active_index in active_pair:
+        for other_index in range(len(middle)):
+            if other_index == active_index:
+                continue
+            if any(
+                pair_margin(packing[active_index], packing[other_index]) <= tolerance
+                for packing in packings
+            ):
+                moving.add(other_index)
+    return sorted(moving)
+
+
+def flatten_indices(
+    squares: list[dict[str, float]], moving_indices: list[int]
+) -> np.ndarray:
+    return np.array(
+        [
+            value
+            for index in moving_indices
+            for value in (
+                squares[index]["x"],
+                squares[index]["y"],
+                squares[index]["theta"],
+            )
+        ],
+        dtype=float,
+    )
+
+
+def replace_indices(
+    base: list[dict[str, float]], moving_indices: list[int], values: np.ndarray
+) -> list[dict[str, float]]:
+    result = [dict(square) for square in base]
+    for offset, index in enumerate(moving_indices):
+        result[index] = {
+            "x": float(values[3 * offset]),
+            "y": float(values[3 * offset + 1]),
+            "theta": float(values[3 * offset + 2]),
+        }
+    return result
+
+
 def objective_factory(
     start: list[dict[str, float]],
     end: list[dict[str, float]],
     target: list[dict[str, float]],
+    moving_indices: list[int],
     width_cap: float,
     height_cap: float,
     samples: int,
     displacement_weight: float,
 ):
-    target_values = flatten(target)
-    count = len(target)
+    target_values = flatten_indices(target, moving_indices)
 
     def objective(values: np.ndarray) -> float:
-        middle = unflatten(values, count)
+        middle = replace_indices(target, moving_indices, values)
         mid_margin, _ = min_pair_margin(middle)
         path_margin, _, max_width, max_height = path_metrics(
             start, middle, end, samples
@@ -146,6 +198,7 @@ def objective_factory(
 def repair_segment(
     start: list[dict[str, float]],
     end: list[dict[str, float]],
+    moving_indices: list[int],
     width_cap: float,
     height_cap: float,
     samples: int,
@@ -158,16 +211,17 @@ def repair_segment(
             start,
             end,
             target,
+            moving_indices,
             width_cap,
             height_cap,
             samples,
             displacement_weight,
         ),
-        flatten(target),
+        flatten_indices(target, moving_indices),
         method="L-BFGS-B",
         options={"maxiter": maxiter, "ftol": 1.0e-15},
     )
-    middle = unflatten(result.x, len(target))
+    middle = replace_indices(target, moving_indices, result.x)
     return result, middle, path_metrics(start, middle, end, samples)
 
 
@@ -197,6 +251,18 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--maxiter", type=int, default=250)
     parser.add_argument("--displacement-weight", type=float, default=1.0e-2)
     parser.add_argument(
+        "--moving-mode",
+        choices=["all", "contact-neighborhood", "worst-pair"],
+        default="worst-pair",
+        help="which midpoint variables to optimize",
+    )
+    parser.add_argument(
+        "--contact-tolerance",
+        type=float,
+        default=1.0e-3,
+        help="near-contact threshold for --moving-mode contact-neighborhood",
+    )
+    parser.add_argument(
         "--summary-csv",
         type=Path,
         default=Path("build/continuity-work/worst-waypoint-chord-repair.csv"),
@@ -217,10 +283,37 @@ def main() -> None:
         rank = int(paths[0].name[4:6])
         packings = [read_squares(path) for path in paths]
         index, before = worst_segment(packings, args.samples)
+        if args.moving_mode == "all":
+            moving_indices = list(range(len(packings[index])))
+        elif args.moving_mode == "contact-neighborhood":
+            moving_indices = contact_neighborhood(
+                packings[index],
+                midpoint(packings[index], packings[index + 1]),
+                packings[index + 1],
+                before[3],
+                args.contact_tolerance,
+            )
+        else:
+            moving_indices = sorted(before[3])
+        print(
+            " ".join(
+                [
+                    f"rank={rank}",
+                    f"segments={len(packings) - 1}",
+                    f"worst_segment={index}",
+                    f"before={before[0]:.12g}",
+                    f"pair={before[3][0]}-{before[3][1]}",
+                    f"fraction={before[2]:.12g}",
+                    f"moving={','.join(str(i) for i in moving_indices)}",
+                ]
+            ),
+            flush=True,
+        )
         width_cap, height_cap = inferred_caps(rank)
         result, middle, after = repair_segment(
             packings[index],
             packings[index + 1],
+            moving_indices,
             width_cap,
             height_cap,
             args.samples,
@@ -235,6 +328,9 @@ def main() -> None:
                 "segments": len(packings) - 1,
                 "segment": index,
                 "samples": args.samples,
+                "moving_mode": args.moving_mode,
+                "moving_indices": ",".join(str(index) for index in moving_indices),
+                "contact_tolerance": f"{args.contact_tolerance:.12g}",
                 "before_margin": f"{before[0]:.12g}",
                 "before_pair": f"{before[3][0]}-{before[3][1]}",
                 "before_max_width": f"{before[4]:.12g}",
@@ -274,6 +370,9 @@ def main() -> None:
         "segments",
         "segment",
         "samples",
+        "moving_mode",
+        "moving_indices",
+        "contact_tolerance",
         "before_margin",
         "before_pair",
         "before_max_width",

@@ -94,6 +94,7 @@ def endpoint_evidence(
     rank16_best: dict[int, dict[str, str]],
     final_repair: dict[int, dict[str, str]],
     smooth_audit: dict[int, dict[str, str]],
+    midpoint_repair: dict[int, dict[str, str]],
 ) -> tuple[str, str, str]:
     positive = resolution["note"]
     failures: list[str] = []
@@ -139,6 +140,13 @@ def endpoint_evidence(
         row = smooth_audit[rank]
         failures.append(
             f"smooth waypoint interpolation worsens margin to {row['smooth_margin']}"
+        )
+    if rank in midpoint_repair:
+        row = midpoint_repair[rank]
+        failures.append(
+            "worst-chord midpoint repair "
+            f"{row['status']} with {row['moving_mode']} "
+            f"moving {row['moving_indices']}; margin {row['after_margin']}"
         )
     return positive, "; ".join(failures), next_step
 
@@ -206,6 +214,32 @@ def single_row_as_rank(path: Path, rank: int) -> dict[int, dict[str, str]]:
     return {rank: rows[0]} if rows else {}
 
 
+def best_midpoint_repairs(root: Path) -> dict[int, dict[str, str]]:
+    rows: list[dict[str, str]] = []
+    for path in root.glob("worst-waypoint-chord-repair-rank*.csv"):
+        rows.extend(read_rows(path))
+    result: dict[int, dict[str, str]] = {}
+    for row in rows:
+        if not row.get("rank") or not row.get("after_margin"):
+            continue
+        rank = int(row["rank"])
+        current = result.get(rank)
+        moving_count = len(row.get("moving_indices", "").split(","))
+        current_moving_count = (
+            len(current.get("moving_indices", "").split(",")) if current else 0
+        )
+        if (
+            current is None
+            or float(row["after_margin"]) > float(current["after_margin"])
+            or (
+                float(row["after_margin"]) == float(current["after_margin"])
+                and moving_count > current_moving_count
+            )
+        ):
+            result[rank] = row
+    return result
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -247,6 +281,7 @@ def main() -> None:
     smooth_audit = by_rank(root / "smooth-waypoint-path-audit-256.csv") or by_rank(
         root / "smooth-waypoint-path-audit.csv"
     )
+    midpoint_repair = best_midpoint_repairs(root)
     row_angle = single_row_as_rank(root / "boundary-stack-rank19-row-angle.csv", 19)
     contact = read_rows(root / "boundary-stack-rank19-contact-audit.csv")
     slack = read_rows(root / "boundary-stack-rank19-slack-sensitivity-local.csv")
@@ -274,6 +309,7 @@ def main() -> None:
                 rank16_best,
                 final_repair,
                 smooth_audit,
+                midpoint_repair,
             )
         elif rank == 19:
             positive, failures, next_step = rank19_evidence(
