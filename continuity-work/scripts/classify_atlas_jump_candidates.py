@@ -10,6 +10,9 @@ classification per candidate:
   passes the existing first-order squeeze diagnostic;
 * ``squeezable-committed-left-fit``: a same-count committed witness already
   fits strictly to the left at the same height;
+* ``squeezable-tilted-boundary``: a recursive integer-width boundary stack has
+  the explicit tilted-boundary squeeze from
+  ``construct_boundary_stack_squeezes.py``;
 * ``needs-concrete-placement``: the atlas source was instantiated only as a
   span-level formula, so a concrete placement or family derivative is still
   needed before local squeezability has really been tested.  This is a fallback
@@ -28,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -46,6 +50,10 @@ from check_cell_squeezable import (
     squeeze_status_is_positive,
     subset_records_for_cell,
 )
+from construct_boundary_stack_squeezes import Candidate as TiltCandidate
+from construct_boundary_stack_squeezes import minimum_margin
+from construct_boundary_stack_squeezes import span
+from construct_boundary_stack_squeezes import tilted_squeeze
 
 
 def source_label(source: str, width: int) -> str:
@@ -54,6 +62,39 @@ def source_label(source: str, width: int) -> str:
     if width <= 3:
         return source[:width]
     return source[: width - 3] + "..."
+
+
+def tilted_boundary_squeeze(
+    source: str,
+    cell,
+    cell_atlas,
+    *,
+    theta: float,
+    margin_tolerance: float,
+) -> tuple[bool, float, float]:
+    match = re.fullmatch(r"n_boundary_stack_y:rows=(\d+),clearance=(\d+)", source)
+    if match is None:
+        return False, 0.0, 0.0
+    record = formula_record_for_cell(cell, cell_atlas)
+    if record is None:
+        return False, 0.0, 0.0
+    candidate = TiltCandidate(
+        rank=0,
+        k=cell.lower,
+        a_index=cell.a_index,
+        b_index=cell.b_index,
+        rows=int(match.group(1)),
+        source=source,
+    )
+    squares = tilted_squeeze(cell, record, candidate, theta)
+    width, height = span(squares)
+    margin, _ = minimum_margin(squares)
+    ok = (
+        width < cell.a
+        and height <= cell.b + margin_tolerance
+        and margin >= -margin_tolerance
+    )
+    return ok, cell.a - width, margin
 
 
 def classify_candidate(
@@ -99,6 +140,15 @@ def classify_candidate(
         witnesses, cell, cell.lower, strict_left_of_cell=True
     )
     classification = classification_label(selected, descendants, left_fits, lp_positive)
+    tilted_ok, tilted_width_delta, tilted_min_margin = tilted_boundary_squeeze(
+        candidate.right.lower_source,
+        cell,
+        cell_atlas,
+        theta=args.tilted_boundary_theta,
+        margin_tolerance=args.tilted_boundary_margin_tolerance,
+    )
+    if classification == "plausible-unsqueezable-target" and tilted_ok:
+        classification = "squeezable-tilted-boundary"
     return {
         "k": candidate.k,
         "a_left": f"{candidate.left.a:.2f}",
@@ -117,6 +167,8 @@ def classify_candidate(
         "descendants": len(descendants),
         "virtual_subsets": len(subset_witnesses),
         "formula_witnesses": len(formula_witnesses),
+        "tilted_width_delta": f"{tilted_width_delta:.12g}" if tilted_ok else "",
+        "tilted_min_margin": f"{tilted_min_margin:.12g}" if tilted_ok else "",
     }
 
 
@@ -141,6 +193,8 @@ def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
         "descendants",
         "virtual_subsets",
         "formula_witnesses",
+        "tilted_width_delta",
+        "tilted_min_margin",
     ]
     with path.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fieldnames)
@@ -198,6 +252,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--slack-tolerance", type=float, default=2e-4)
     parser.add_argument("--max-axis-choices", type=int, default=10000)
     parser.add_argument("--no-all-active", action="store_true")
+    parser.add_argument("--tilted-boundary-theta", type=float, default=1.0e-4)
+    parser.add_argument(
+        "--tilted-boundary-margin-tolerance", type=float, default=1.0e-9
+    )
     args = parser.parse_args()
     args.exclude_right_source = tuple(args.exclude_right_source)
     return args

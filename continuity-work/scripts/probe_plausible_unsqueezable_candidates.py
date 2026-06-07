@@ -43,7 +43,10 @@ def read_candidates(path: Path, scale: int) -> list[ProbeCandidate]:
     candidates: list[ProbeCandidate] = []
     with path.open(newline="") as stream:
         for raw in csv.DictReader(stream):
-            if raw["classification"] != "plausible-unsqueezable-target":
+            if raw["classification"] not in {
+                "plausible-unsqueezable-target",
+                "squeezable-tilted-boundary",
+            }:
                 continue
             candidates.append(
                 ProbeCandidate(

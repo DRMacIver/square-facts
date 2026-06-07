@@ -108,7 +108,8 @@ The current status is:
 total candidates:                         44
 selected concrete witness or formula:      44
 squeezable-fast:                           38
-plausible unsqueezable targets:             6
+squeezable tilted-boundary:                 6
+plausible unsqueezable targets:             0
 needs concrete placement:                   0
 needs witness search:                       0
 ```
@@ -120,8 +121,10 @@ Equivalently, every current candidate is in one of two terminal buckets:
   layered-end, symmetry, and certified witness-subset cells.  The selected
   concrete packing either has strict width slack, a committed left fit, or
   passes the existing first-order squeeze diagnostic.
-- `plausible-unsqueezable-target`: 6 candidates.  These are all concrete
-  recursive boundary-stack placements at exact integer widths:
+- `squeezable-tilted-boundary`: 6 candidates.  These are all concrete
+  recursive boundary-stack placements at exact integer widths whose selected
+  boundary-stack witness is locally locked, but whose tilted-boundary variant
+  gives an explicit squeeze:
 
 ```text
 k   a     T     source                                      LP status
@@ -133,11 +136,11 @@ k   a     T     source                                      LP status
 32  5.00  4.84  n_boundary_stack_y:rows=3,clearance=21      too-many-axis-choices, 66 contacts
 ```
 
-The boundary-stack placements are not proved unsqueezable by this computation.
-The evidence is that they are now concrete LP-supported placements, the current
-fast squeeze checker finds no width squeeze, and their full axis-aligned
-boundary rows lock the integer width in the obvious contact graph.  These are
-therefore the first serious empirical discontinuity targets from this scan.
+The selected boundary-stack placements are not themselves squeezed by the fast
+LP diagnostic.  Their full axis-aligned boundary rows lock the integer width in
+the obvious contact graph.  The tilted-boundary construction below resolves
+them by changing the boundary rows, so the current scan has no remaining
+plausible discontinuity target.
 
 ## Boundary-Stack Target Probe
 
@@ -146,8 +149,8 @@ formula tooling: swapping rectangle axes is the reflection
 \((x,y)\mapsto(y,x)\), so square angles must transform as
 \(\theta\mapsto\pi/2-\theta\).  Using \(\theta+\pi/2\) made swapped residual
 layered-end witnesses slightly overlapping.  After correcting this, the six
-boundary-stack candidates still classify as plausible targets, and their
-materialized witnesses are accepted by the Rust tightener.
+materialized boundary-stack witnesses are accepted by the Rust tightener, but
+the selected boundary-stack witnesses themselves remain locally width-locked.
 
 The probe command is:
 
@@ -195,4 +198,61 @@ k   search rectangle   result after 20s / 256 trials
 These runs used `target/release/packing-search --require-valid` and wrote
 derived candidates under `build/continuity-work/search-left-neighbor-rank*.json`.
 They did not find a squeeze, but the near misses are not certificates.  At this
-stage all six candidates remain open.
+stage all six candidates remained open.
+
+## Tilted-Boundary Resolution
+
+The six boundary-stack candidates are in fact squeezable.  The successful
+construction is a one-parameter perturbation of the boundary rows rather than a
+new global search witness.
+
+For a candidate of integer width \(W\) with \(r\) stacked boundary rows, replace
+the bottom \(r(W+1)\) axis-aligned centers
+\[
+  (i,j),\qquad 0\leq i\leq W,\quad 0\leq j<r,
+\]
+by the tilted grid
+\[
+  p_{i,j}=i(\cos\theta,\sin\theta)+j(0,\sec\theta),
+  \qquad 0\leq i\leq W,\quad 0\leq j<r,
+\]
+using common square axes
+\[
+  u=(\cos\theta,\sin\theta),
+  \qquad
+  v=(-\sin\theta,\cos\theta).
+\]
+Same-row neighbors differ by \(u\), and same-column neighbors in adjacent rows
+have \(v\)-projection exactly \(1\), so the tilted boundary stack remains
+interior-disjoint.  Its width is \(W\cos\theta<W\) for every
+\(\theta>0\).  Keep the recursive residual packing unchanged and top-align it
+inside the original cell.  For sufficiently small \(\theta\), continuity
+preserves all boundary/residual separations.
+
+The script
+
+```sh
+python3 continuity-work/scripts/construct_boundary_stack_squeezes.py \
+  --write-witnesses
+```
+
+uses \(\theta=10^{-4}\), writes derived witnesses under
+`build/continuity-work/boundary-stack-squeezes/`, and checks all pairwise
+separating margins numerically.  The resulting widths are:
+
+```text
+k   original cell   squeezed width       width decrease
+26  4.00 x 4.72     3.99999998           0.00000002
+21  4.00 x 3.72     3.99999998           0.00000002
+26  5.00 x 3.84     4.999999975          0.000000025
+31  5.00 x 4.80     4.999999975          0.000000025
+17  3.00 x 3.88     2.999999985          0.000000015
+32  5.00 x 4.84     4.999999975          0.000000025
+```
+
+The minimum reported margins are at exact tangencies, up to floating-point
+roundoff around \(10^{-16}\).  Thus the six empirical jump candidates are not
+discontinuity witnesses: each admits an explicit placement with the same
+height and strictly smaller width.  The batch classifier now records these as
+`squeezable-tilted-boundary`, while keeping `squeezable-fast` for cells
+resolved by strict slack, committed left fits, or the first-order LP diagnostic.

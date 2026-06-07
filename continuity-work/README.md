@@ -134,6 +134,8 @@ chapter.
   threshold-jump candidates using the cell-squeeze checker.
 - `scripts/probe_plausible_unsqueezable_candidates.py`: materializes the
   current plausible jump candidates and runs the width tightener against them.
+- `scripts/construct_boundary_stack_squeezes.py`: constructs the tilted
+  boundary-stack squeezes resolving the six integer-width jump candidates.
 - `scripts/cell_squeeze_common.py` and `scripts/cell_squeeze_formulas.py`:
   helper modules for the cell-squeeze checker.
 - `notes/literature-leads.md`: targeted literature pass and citation leads.
