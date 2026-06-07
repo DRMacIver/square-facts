@@ -75,6 +75,21 @@ language, this witness lies entirely in the "small side-transition" branch of
 large-gate transport taxonomy is a conditional obstruction, not a scalar
 existence theorem for large gates.
 
+After the projection-realization filter
+`cor:projection-realized-tilted-edges-ratio`, this witness has an additional
+interpretation: edge `0` has
+
+```text
+t_0 / ell_0 = 1.191111696 > 1.
+```
+
+So it cannot be a directed cycle whose selected tight side-axis edges are all
+true square-boundary contacts.  At least one selected equality would have to
+be a phantom tight separator, meaning that the normal margin is tight while
+the square projections miss in the tangential direction.  Thus the relaxed
+witness does not just omit angular/support data; it also fails the most basic
+projection-overlap test for true contact on one edge.
+
 ## Implication For The Proof
 
 The remaining tilted-cycle argument has to use data absent from the relaxed
@@ -82,7 +97,9 @@ model.  The promising places are now sharply constrained:
 
 - **contact realization**: not every relaxed edge displacement can arise from
   a pair of interior-disjoint unit squares with the specified selected side
-  axis and support signs;
+  axis and support signs.  The first hard filter is now explicit: true
+  boundary contacts must satisfy \(|t_q|\leq\ell_q\), so any edge with
+  \(|t_q|>\ell_q\) is a phantom tight separator;
 - **transport choices**: if a selected normal is transported by the turning
   square, the incident torque arm contains the tangential center offset
   `\pm t_q` up to a bounded support correction; if it is transported by the

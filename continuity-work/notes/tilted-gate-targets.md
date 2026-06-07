@@ -85,6 +85,12 @@ survivors are no longer arbitrary:
 - singleton survivors either put a \(30^\circ\)-near-vertical axis directly
   at one of the two side-transition gates, or contain an internal
   complementary run whose total horizontal lean is \(<\sqrt2-1\).
+- projection-realized survivor edges must satisfy \(|t_q|\leq\ell_q\).  An
+  edge with \(|t_q|>\ell_q\) is not a true square-boundary contact, but a
+  phantom tight side-axis separator.  This gives a new local split: either the
+  tilted cycle is projection-realized and inherits the ratio bound on every
+  edge, or at least one stressed active equality is geometrically redundant
+  and should be attacked by a chart-pruning or replacement-separator argument.
 
 So the next contradiction should not be another global closure identity.  It
 should use contact realization, transport choices, or angular compensation at
@@ -109,6 +115,11 @@ the side-transition vertices.
 4. **Compensation feed.**  If clean angular opposition fails at one of these
    gates, identify the outside stressed/contact terms as a horizontal-span
    feed or as another already-normalized stress component.
+5. **Phantom tight separators.**  If a selected tilted-cycle edge has
+   \(|t_q|>\ell_q\), show that the corresponding active side-axis equality can
+   be removed from the positive stress support or replaced by the tangential
+   separator that actually keeps the squares apart.  This would let the proof
+   restrict the tilted-cycle branch to projection-realized edges.
 
 The most promising first TeX lemma is a local side-transition statement:
 

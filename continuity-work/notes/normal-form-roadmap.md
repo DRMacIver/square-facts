@@ -425,6 +425,11 @@ What is known:
   isolated case as cancellation of two explicit incident torque arms;
 - `cor:transported-torque-arms-tangential-offsets` separates a transported
   torque arm into a tangential center offset and a bounded support correction;
+- `cor:projection-realized-tilted-edges-ratio` adds the first explicit contact
+  realization filter: if a selected tight side-axis edge is a true
+  square-boundary contact, then its tangential coefficient satisfies
+  `|t_q| <= ell_q`.  Thus any edge with `|t_q| > ell_q` is a phantom tight
+  separator rather than contact geometry;
 - every tilted stressed bridge is impossible, so tilted stressed edges live in
   cyclic cores;
 - every nontrivial stress-support component carries positive exposed load on
@@ -564,8 +569,11 @@ large clean side gate is now in one of three local forms:
 
 The relaxed scalar witness in `tilted-cycle-relaxed-models.md` also shows that
 large gates are not forced by the scalar identities: all side transitions can
-have one small adjacent tangency.  Thus the next split is genuine and is now
-recorded by
+have one small adjacent tangency.  It also fails the new
+projection-realization filter on one edge, where `|t_q|/ell_q > 1`; so the
+next contact-realization split is between true-contact tilted cycles and
+cycles using at least one phantom tight separator.  Thus the next split is
+genuine and is now recorded by
 `cor:clean-tilted-cycles-large-support-or-repeated-small-gates`: either a
 clean tilted cycle has a support-constrained large side gate, or it has at
 least two small-adjacent side-transition indices.  The repeated-small branch

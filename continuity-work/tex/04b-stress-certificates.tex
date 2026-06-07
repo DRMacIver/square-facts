@@ -566,6 +566,84 @@ If every \(t_q\) were zero, the first scalar identity would contradict this
 strict negativity.
 \end{proof}
 
+\begin{lemma}[True side-axis contacts have bounded tangency]
+\label{lem:true-side-axis-contacts-bounded-tangency}
+Let \(Q_i,Q_j\) be two interior-disjoint unit squares with centers
+\(P_i,P_j\).  Suppose \(n\) is a unit direction such that
+\[
+  (P_j-P_i)\cdot n=h_i(n)+h_j(n),
+\]
+and write
+\[
+  \ell=(P_j-P_i)\cdot n,\qquad t=(P_j-P_i)\cdot Jn .
+\]
+If the two square boundaries meet, then
+\[
+  |t|\leq \ell .
+\]
+Equivalently, if \(|t|>\ell\), the displayed tight side-axis equality is a
+tangentially separated, or phantom, tight separator rather than a true
+boundary contact.
+\end{lemma}
+
+\begin{proof}
+Let \(z\) be a common boundary point of the two squares.  Since \(z\in Q_i\)
+and \(z\in Q_j\),
+\[
+  |(z-P_i)\cdot Jn|\leq h_i(Jn),
+  \qquad
+  |(z-P_j)\cdot Jn|\leq h_j(Jn).
+\]
+Therefore
+\[
+\begin{aligned}
+  |t|
+  &=
+  |(P_j-P_i)\cdot Jn|\\
+  &\leq
+  |(z-P_i)\cdot Jn|+|(z-P_j)\cdot Jn|\\
+  &\leq h_i(Jn)+h_j(Jn).
+\end{aligned}
+\]
+For a square, the support radius is invariant under quarter-turning the test
+direction:
+\[
+  h_r(Jn)=h_r(n).
+\]
+Thus
+\[
+  h_i(Jn)+h_j(Jn)=h_i(n)+h_j(n)=\ell,
+\]
+which proves the bound.  The final assertion is its contrapositive.
+\end{proof}
+
+\begin{corollary}[Projection-realized tilted edges have ratio at most one]
+\label{cor:projection-realized-tilted-edges-ratio}
+In the situation of
+Corollary~\ref{cor:directed-tilted-cycles-tangential-closure}, if the two
+squares \(Q_{r_q}\) and \(Q_{r_{q+1}}\) meet in their boundaries, then
+\[
+  |t_q|\leq\ell_q .
+\]
+Consequently, a directed tilted cycle whose selected tight edges are all true
+boundary contacts satisfies
+\[
+  \frac{|t_q|}{\ell_q}\leq1
+  \qquad\text{for every \(q\)}.
+\]
+Any edge with \(|t_q|>\ell_q\) is therefore a phantom tight separator.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:true-side-axis-contacts-bounded-tangency} to the tight
+side-axis equality for the edge \(r_q\to r_{q+1}\), with
+\[
+  n=m_q,\qquad
+  \ell=\ell_q,\qquad
+  t=t_q .
+\]
+\end{proof}
+
 \begin{corollary}[Directed tilted cycles have normal-turning vertices]
 \label{cor:directed-tilted-cycles-normal-turning}
 In the situation of
