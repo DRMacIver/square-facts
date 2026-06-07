@@ -567,6 +567,28 @@ obstruction near the midpoint of this particular relabelled chord.  It is
 positive evidence for a nearby nonlinear route, but not evidence of an actual
 continuous family across the jump.
 
+That rank 36 obstruction is sensitive to the continuation method.  A
+warm-start continuation probe, using the previous projected state and simple
+blended/extrapolated seeds rather than only the chord target, repairs the
+midband:
+
+```sh
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 36 --directions forward \
+  --seeds previous,blend-50,extrapolated \
+  --fractions 0.35,0.4,0.45,0.48,0.5,0.52,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9 \
+  --path-samples 21 --maxiter 400 \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank36-forward-to-0p9.csv
+```
+
+All sampled fractions in this run are accepted, with worst valid margin
+`-0.00000048190987556`, so the earlier failure at `0.48`--`0.60` should be
+treated as a solver/seed artifact.  This is strong evidence that the rank 36
+empirical jump is removable by a nonlinear family at least through most of the
+handoff.  The last stretch from fraction `0.9` to the right endpoint remains
+unresolved in the persisted diagnostics: a full run reached `0.95` before a
+later seed stalled, but it was interrupted before writing a CSV.
+
 One possible weakness in the relabelled-chord diagnostics is that they use a
 single minimum-cost matching between the left construction and the reflected
 right endpoint.  The relabelling sensitivity probe varies the coordinate and

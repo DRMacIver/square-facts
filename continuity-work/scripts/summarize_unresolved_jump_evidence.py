@@ -58,6 +58,7 @@ def partial_open_evidence(
     independent_projection: dict[int, dict[str, str]],
     relabel_sensitivity: dict[int, dict[str, str]],
     projection_profile: dict[int, dict[str, str]],
+    bidirectional_continuation: dict[int, dict[str, str]],
 ) -> tuple[str, str, str]:
     envelope = envelopes.get(rank, {})
     relabel = relabelled.get(rank, {})
@@ -98,6 +99,15 @@ def partial_open_evidence(
             f"first invalid {profile['first_invalid_fraction'] or 'none'}, "
             f"best invalid margin {profile['best_invalid_margin'] or 'n/a'}, "
             f"worst invalid margin {profile['worst_invalid_margin'] or 'n/a'}"
+        )
+    continuation = bidirectional_continuation.get(rank)
+    if continuation is not None:
+        failures.append(
+            "warm-start continuation "
+            f"{continuation['direction']} valid through fraction "
+            f"{continuation['last_valid_fraction']} across "
+            f"{continuation['valid_count']} samples; worst valid margin "
+            f"{continuation['worst_valid_margin']}"
         )
     relabel = relabel_sensitivity.get(rank)
     if relabel is not None:
@@ -388,6 +398,52 @@ def best_projection_profiles(root: Path) -> dict[int, dict[str, str]]:
     return result
 
 
+def best_bidirectional_continuations(root: Path) -> dict[int, dict[str, str]]:
+    candidates: dict[int, dict[str, str]] = {}
+    for path in root.glob("partial-open-bidirectional-continuation-rank*.csv"):
+        rows = read_rows(path)
+        by_direction: dict[tuple[int, str], list[dict[str, str]]] = {}
+        for row in rows:
+            if row.get("rank") and row.get("direction") and row.get("fraction"):
+                by_direction.setdefault((int(row["rank"]), row["direction"]), []).append(
+                    row
+                )
+        for (rank, direction), direction_rows in by_direction.items():
+            candidate = summarize_continuation_file(rank, direction, direction_rows, path)
+            if candidate is None:
+                continue
+            current = candidates.get(rank)
+            if current is None or continuation_key(candidate) > continuation_key(current):
+                candidates[rank] = candidate
+    return candidates
+
+
+def summarize_continuation_file(
+    rank: int, direction: str, rows: list[dict[str, str]], path: Path
+) -> dict[str, str] | None:
+    valid_rows = [row for row in rows if row.get("status") == "valid"]
+    if not valid_rows:
+        return None
+    last_valid = max(valid_rows, key=lambda row: float(row["fraction"]))
+    worst_valid = min(valid_rows, key=lambda row: float(row["margin"]))
+    return {
+        "rank": str(rank),
+        "direction": direction,
+        "valid_count": str(len(valid_rows)),
+        "last_valid_fraction": last_valid["fraction"],
+        "worst_valid_margin": worst_valid["margin"],
+        "path": str(path),
+    }
+
+
+def continuation_key(row: dict[str, str]) -> tuple[float, int, float]:
+    return (
+        float(row["last_valid_fraction"]),
+        int(row["valid_count"]),
+        float(row["worst_valid_margin"]),
+    )
+
+
 def best_relabel_sensitivity(root: Path) -> dict[int, dict[str, str]]:
     rows: list[dict[str, str]] = []
     for path in root.glob("partial-open-relabeling-sensitivity-rank*.csv"):
@@ -448,6 +504,7 @@ def main() -> None:
     slsqp = by_rank(root / "partial-open-slsqp-projection-small-loose.csv")
     independent_projection = best_independent_projections(root)
     projection_profile = best_projection_profiles(root)
+    bidirectional_continuation = best_bidirectional_continuations(root)
     relabel_sensitivity = best_relabel_sensitivity(root)
     reachability = by_rank(root / "boundary-stack-residual-angle-reachability.csv")
     detour = by_rank(root / "boundary-stack-residual-angle-detour.csv")
@@ -493,6 +550,7 @@ def main() -> None:
                 independent_projection,
                 relabel_sensitivity,
                 projection_profile,
+                bidirectional_continuation,
             )
         elif row["threshold_status"] == "endpoint-fit-only":
             positive, failures, next_step = endpoint_evidence(
