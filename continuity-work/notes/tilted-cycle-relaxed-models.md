@@ -102,7 +102,10 @@ model.  The promising places are now sharply constrained:
   axis and support signs.  The first hard filter is now explicit: true
   boundary contacts must satisfy \(|t_q|\leq\ell_q\), so any edge with
   \(|t_q|>\ell_q\) is a phantom tight separator that can be made inactive by
-  replacing it with the strict quarter-turned separator;
+  replacing it with the strict quarter-turned separator.  The obstruction can
+  now be carried by a support-sign regular phantom-pruned chart, so the
+  tilted-cycle branch may assume every positively stressed selected tilted
+  edge satisfies \(|t_q|\leq\ell_q\);
 - **transport choices**: if a selected normal is transported by the turning
   square, the incident torque arm contains the tangential center offset
   `\pm t_q` up to a bounded support correction; if it is transported by the

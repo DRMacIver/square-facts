@@ -1042,6 +1042,48 @@ Corollary~\ref{cor:support-sign-regular-inactive-chart-normal-form} to this
 support-sign regular chart.
 \end{proof}
 
+\begin{corollary}[Support-sign regular obstruction charts can be
+phantom-pruned]
+\label{cor:support-sign-regular-obstruction-charts-can-be-phantom-pruned}
+Suppose \(\mathcal T_k\) is discontinuous, and let the algebraic inactive
+minimizer be chosen as in
+Corollary~\ref{cor:algebraic-inactive-minimizer-witnesses}.  Start with any
+compatible choice of side-axis separation alternative for each pair of square
+labels at this packing, and replace the chosen alternatives as in
+Lemma~\ref{lem:side-axis-charts-can-be-phantom-pruned}.  Then there is a
+compatible choice of support-sign branches for the resulting side-axis
+alternatives such that the smooth active chart is support-sign regular,
+phantom-pruned, and satisfies one of the two stress alternatives in
+Corollary~\ref{cor:support-sign-regular-side-axis-trichotomy}.
+
+In particular, in the tilted-cycle alternative for such a chart, every
+positively stressed selected side-axis edge on the tilted cycle satisfies
+\[
+  |t_q|\leq \ell_q .
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:side-axis-charts-can-be-phantom-pruned} to the initial
+side-axis choices.  This gives compatible replacement choices whose active
+selected side-axis margins all satisfy the phantom-pruned inequality.  Now
+choose support-sign branches by
+Lemma~\ref{lem:support-sign-branches-can-be-regular}, again omitting locally
+identically zero sign dot products from the chart.  Support-sign
+regularization does not change the selected side-axis alternatives, and hence
+does not change which selected side-axis margins are strict or tight at the
+packing.  The resulting chart is therefore both support-sign regular and
+phantom-pruned.
+
+Applying
+Corollary~\ref{cor:support-sign-regular-inactive-chart-normal-form} to this
+chart gives one of the two stress alternatives.  Finally, a positively
+stressed selected side-axis edge is an active selected side-axis margin in the
+chart: strict margins have zero multiplier and are not active chart
+clearances.  Since the chart is phantom-pruned, every such stressed tilted
+edge satisfies the displayed bound.
+\end{proof}
+
 \begin{corollary}[Minimal bad thresholds have saturated stress-birth witnesses]
 \label{cor:minimal-bad-thresholds-saturated-stress-birth-witnesses}
 If some threshold function is discontinuous, let \(k\) be the least such

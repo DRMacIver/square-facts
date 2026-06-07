@@ -120,9 +120,9 @@ Source file:
 The current cleanest normal form is:
 
 > If `\mathcal T_k` is discontinuous, then there is an algebraic inactive
-> minimizer such that every compatible support-sign-regular side-axis chart in
-> a finite local cover carries at least one of two finite span-stress
-> certificates.
+> minimizer such that every compatible side-axis choice can first be
+> phantom-pruned and then support-sign-regularized; the resulting chart
+> carries at least one of two finite span-stress certificates.
 
 The local support-sign-regular endpoint no longer needs the discontinuity
 hypothesis.  First,
@@ -434,6 +434,13 @@ What is known:
   diagnostic actionable: when `|t_q| > ell_q`, the quarter-turned side axis is
   a strict separator for the same pair, so a replacement side-axis chart can
   make that pair inactive and remove it from that chart's active clearances;
+- `lem:side-axis-charts-can-be-phantom-pruned` applies this replacement over
+  finitely many selected pair alternatives, producing a compatible chart in
+  which every active selected side-axis margin satisfies `|t| <= ell`;
+- `cor:support-sign-regular-obstruction-charts-can-be-phantom-pruned`
+  propagates the pruning through support-sign regularization and the inactive
+  normal form, so every positively stressed selected tilted edge in the
+  resulting tilted-cycle obstruction satisfies `|t_q| <= ell_q`;
 - every tilted stressed bridge is impossible, so tilted stressed edges live in
   cyclic cores;
 - every nontrivial stress-support component carries positive exposed load on
@@ -575,12 +582,10 @@ The relaxed scalar witness in `tilted-cycle-relaxed-models.md` also shows that
 large gates are not forced by the scalar identities: all side transitions can
 have one small adjacent tangency.  It also fails the new
 projection-realization filter on one edge, where `|t_q|/ell_q > 1`; so the
-next contact-realization split is between projection-realized tilted cycles
-and charts using at least one phantom tight separator.  The pruning lemma says
-phantom separators can be made inactive by changing the selected side-axis
-alternative; the remaining proof obligation is to preserve the branchwise
-stress obstruction while making these replacements.  Thus the next split is
-genuine and is now recorded by
+support-sign-regular obstruction can be moved to a phantom-pruned chart before
+the stress normal form is applied.  Thus the tilted branch may now assume all
+positively stressed selected tilted edges satisfy `|t_q| <= ell_q`.  The next
+split is genuine and is now recorded by
 `cor:clean-tilted-cycles-large-support-or-repeated-small-gates`: either a
 clean tilted cycle has a support-constrained large side gate, or it has at
 least two small-adjacent side-transition indices.  The repeated-small branch

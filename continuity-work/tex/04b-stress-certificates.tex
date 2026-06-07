@@ -711,6 +711,55 @@ John/KKT certificate for that replacement chart, and it is not one of the
 active chart clearances.
 \end{proof}
 
+\begin{definition}[Phantom-pruned side-axis chart]
+\label{def:phantom-pruned-side-axis-chart}
+A side-axis smooth active chart through a packing is
+\emph{phantom-pruned} at that packing if every active selected side-axis
+separation margin in the chart has the following property.  Writing its
+selected unit normal as \(n\) and writing
+\[
+  \ell=(P_j-P_i)\cdot n,\qquad t=(P_j-P_i)\cdot Jn
+\]
+for the corresponding ordered pair of centers, one has
+\[
+  |t|\leq \ell .
+\]
+\end{definition}
+
+\begin{lemma}[Side-axis charts can be phantom-pruned]
+\label{lem:side-axis-charts-can-be-phantom-pruned}
+Fix a labelled packing and a compatible choice of side-axis separation
+alternative for each pair of square labels at that packing.  Then, after
+possibly replacing finitely many chosen side-axis alternatives by
+quarter-turned alternatives for the same pairs, there is a compatible
+side-axis smooth active chart through the same packing that is
+phantom-pruned at the packing.  Moreover, every replacement turns a tight
+phantom margin into a strict margin for the same pair, so no replaced pair
+contributes an active separation clearance at the packing.
+\end{lemma}
+
+\begin{proof}
+Inspect the finitely many chosen side-axis margins one pair at a time.  If the
+chosen margin is strict at the packing, leave it unchanged.  If it is tight,
+write its selected normal as \(n\), and define \(\ell,t\) as in
+Definition~\ref{def:phantom-pruned-side-axis-chart}.  When \(|t|\leq\ell\),
+leave the selected alternative unchanged.  When \(|t|>\ell\),
+Lemma~\ref{lem:phantom-tight-separators-can-be-made-inactive} replaces the
+chosen direction by the compatible quarter-turned direction
+\(\operatorname{sgn}(t)Jn\), whose margin at the original packing is
+\(|t|-\ell>0\).
+
+There are only finitely many pairs, so this process terminates.  At the end,
+every selected side-axis margin is either strict or tight with
+\(|t|\leq\ell\).  Choose any support-sign branches compatible with the final
+selected alternatives and with the packing.  By the chart construction in
+Lemma~\ref{lem:side-axis-charts-finite-local-cover}, these data give a
+compatible side-axis smooth active chart through the packing.  Its active
+selected side-axis margins are precisely the tight selected margins, and all
+of them satisfy \(|t|\leq\ell\).  The final statement is the strictness of each
+quarter-turned replacement.
+\end{proof}
+
 \begin{corollary}[Directed tilted cycles have normal-turning vertices]
 \label{cor:directed-tilted-cycles-normal-turning}
 In the situation of

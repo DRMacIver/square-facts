@@ -90,10 +90,11 @@ survivors are no longer arbitrary:
   phantom tight side-axis separator.  The new pruning lemma
   `lem:phantom-tight-separators-can-be-made-inactive` says such a pair admits
   a quarter-turned strict separator, so this active equality can be made
-  inactive in a replacement chart.  The next normal-form target is therefore
-  not just to split true contacts from phantom separators, but to show that
-  the obstruction can be carried by a chart with no phantom stressed tilted
-  edges.
+  inactive in a replacement chart.  This has now been propagated to the
+  branchwise obstruction normal form by
+  `cor:support-sign-regular-obstruction-charts-can-be-phantom-pruned`: the
+  tilted branch may be studied in a support-sign regular, phantom-pruned chart
+  with no phantom positively stressed tilted edges.
 
 So the next contradiction should not be another global closure identity.  It
 should use contact realization, transport choices, or angular compensation at
