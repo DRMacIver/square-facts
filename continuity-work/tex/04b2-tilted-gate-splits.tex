@@ -409,6 +409,49 @@ edge satisfies
 \]
 \end{proof}
 
+\begin{corollary}[Failure of near-verticality is triangular]
+\label{cor:singleton-small-no-near-vertical-triangular-residual}
+In the situation and notation of
+Corollary~\ref{cor:singleton-small-branch-shallow-complementary-lean}, suppose
+that the directed cycle has length \(n\geq3\), and suppose that every
+complementary edge satisfies
+\[
+  X_q\geq\frac12
+  \qquad(q\ne p).
+\]
+Then \(n=3\), the singleton edge lies on the \(\ell\)-winning side \(I_+\),
+and the two complementary edges \(p-1\) and \(p+1\) satisfy
+\[
+  \frac12\leq X_{p-1},X_{p+1},
+  \qquad
+  X_{p-1}+X_{p+1}<\sqrt2 .
+\]
+Moreover, at least one of these two complementary selected axes is still
+subdiagonal:
+\[
+  \min\{X_{p-1},X_{p+1}\}<\frac1{\sqrt2}.
+\]
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:singleton-small-branch-near-vertical-axis}, if
+\(p\in I_-\) or \(n\geq4\), then some complementary edge has \(X_q<1/2\),
+contrary to the hypothesis.  Hence \(p\in I_+\) and \(n=3\).
+
+The complementary set is then exactly \(\{p-1,p+1\}\), and the lower bounds
+on \(X_{p-1}\) and \(X_{p+1}\) are the hypothesis.  Since \(p\in I_+\), the
+proof of
+Corollary~\ref{cor:singleton-small-branch-shallow-complementary-lean} gives
+the whole complementary-run bound
+\[
+  X_{p-1}+X_{p+1}=\sum_{q\ne p}X_q<\sqrt2 .
+\]
+Finally,
+Corollary~\ref{cor:singleton-small-branch-subdiagonal-complementary-axis}
+applies because \(n=3\), so one complementary edge has
+\(X_q<1/\sqrt2\).
+\end{proof}
+
 \begin{corollary}[One-edge excursions are isolated side runs]
 \label{cor:one-edge-excursions-isolated-side-runs}
 In the third alternative of
@@ -479,6 +522,9 @@ may be chosen so that
 \[
   |(m_q)_x|<\frac12 .
 \]
+If no complementary edge satisfies this stronger bound, then the singleton
+case is the triangular residual of
+Corollary~\ref{cor:singleton-small-no-near-vertical-triangular-residual}.
 \end{enumerate}
 \end{corollary}
 
@@ -501,4 +547,7 @@ Corollary~\ref{cor:singleton-small-branch-pins-ratio-inversion}.
 If the cycle length is at least \(4\), or if \(p\in I_-\), then
 Corollary~\ref{cor:singleton-small-branch-near-vertical-axis} gives the
 stronger choice \(|(m_q)_x|<1/2\).
+If no complementary edge satisfies \(|(m_q)_x|<1/2\), then
+Corollary~\ref{cor:singleton-small-no-near-vertical-triangular-residual}
+identifies the remaining singleton case as the triangular residual.
 \end{proof}

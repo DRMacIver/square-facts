@@ -155,6 +155,11 @@ Tilted-cycle branch:
 - `cor:singleton-small-branch-near-vertical-axis` sharpens the singleton
   target except in the triangular \(\ell\)-winner case: the complementary
   selected axis can be chosen with horizontal component below \(1/2\);
+- `cor:singleton-small-no-near-vertical-triangular-residual` packages that
+  exception as a named residual: if all complementary selected axes have
+  horizontal component at least \(1/2\), then the cycle has exactly three
+  edges and the two complementary axes have total horizontal lean below
+  \(\sqrt2\);
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation

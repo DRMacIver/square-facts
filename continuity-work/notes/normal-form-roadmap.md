@@ -366,6 +366,10 @@ What is known:
 - `cor:singleton-small-branch-near-vertical-axis` sharpens this except in the
   triangular case with the singleton edge on the \(\ell\)-winning side: a
   complementary selected axis has horizontal component \(<1/2\);
+- `cor:singleton-small-no-near-vertical-triangular-residual` names the exact
+  exception: if no complementary edge has horizontal component \(<1/2\), then
+  the cycle is triangular, the singleton edge is on the \(\ell\)-winning side,
+  and the two complementary axes still have total horizontal lean \(<\sqrt2\);
 - `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
   cycle-level split: every clean tilted cycle of length at least three has
   either a support-constrained large side gate, two distinct small
@@ -437,6 +441,7 @@ Primary labels:
 - `cor:singleton-small-branch-shallow-complementary-lean`
 - `cor:singleton-small-branch-subdiagonal-complementary-axis`
 - `cor:singleton-small-branch-near-vertical-axis`
+- `cor:singleton-small-no-near-vertical-triangular-residual`
 - `cor:clean-tilted-cycles-three-gate-branches`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
@@ -572,10 +577,14 @@ length at least three, some complementary selected axis is closer to vertical
 than a diagonal side axis.  The sharpened consequence
 `cor:singleton-small-branch-near-vertical-axis` says that, except for the
 triangular case where the singleton lies on the \(\ell\)-winning side, the
-axis can be chosen with horizontal component \(<1/2\).  The next geometric
-question is whether a singleton side excursion can pass through two
-torque-gated side transitions while the complementary run contains such a
-near-vertical axis.
+axis can be chosen with horizontal component \(<1/2\).  The named residual
+`cor:singleton-small-no-near-vertical-triangular-residual` says that failure
+of this stronger near-vertical conclusion is only a triangular
+\(\ell\)-winner case with two complementary edges and total complementary
+lean \(<\sqrt2\).  The next geometric question is whether a singleton side
+excursion can pass through two torque-gated side transitions while the
+complementary run contains such a near-vertical axis, or while it is this
+triangular residual.
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely
