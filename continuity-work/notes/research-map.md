@@ -136,7 +136,10 @@ mixed-pair determinant gate
 the balanced three-contact case, and
 `prop:genuine-balanced-triples-determinant-sign` turns that final case into a
 cyclic determinant-sign test.  These filters are now packaged as
-`cor:finite-external-core-checklist`.
+`cor:finite-external-core-checklist`, with the contrapositive
+`cor:external-core-free-corridors-have-another-residual`: if all three finite
+normal-work patterns are absent, the residual is not clean external and must
+be endpoint, off-path-spanning, or same-component cross-path.
 
 ### 4. Tilted Cycles
 

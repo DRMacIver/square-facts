@@ -301,6 +301,11 @@ The packaged endpoint is `cor:finite-external-core-checklist`: in the clean
 external branch, one of exactly three finite normal-work patterns must occur:
 a one-contact bad-normal candidate, a determinant-gated opposite-normal pair,
 or a genuine balanced determinant triple.
+The contrapositive is `cor:external-core-free-corridors-have-another-residual`:
+if no off-corridor component has one of those three patterns, then an inactive
+branch-free corridor must leave the clean external branch through an endpoint
+blocker, an off-path spanning component, or a same-component cross-path
+blocker.
 
 A remaining positive-time statement may still be useful in less clean
 branches:

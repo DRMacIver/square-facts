@@ -351,3 +351,40 @@ either it contains a one-contact certificate, giving the first alternative,
 or it is a genuine mixed two-contact core, giving the second alternative by
 Proposition~\ref{prop:mixed-two-contact-cores-determinant-gate}.
 \end{proof}
+
+\begin{corollary}[External-core-free corridors have another residual]
+\label{cor:external-core-free-corridors-have-another-residual}
+Let a packing be a positive-width inactive width minimizer as in
+Proposition~\ref{prop:inactive-width-minimizers-not-left-squeezable}.  In the
+branch-free corridor residual of
+Corollary~\ref{cor:branch-free-corridor-residual-trichotomy}, fix a
+first-order corridor squeeze satisfying the selected-subpacking hypotheses of
+Proposition~\ref{prop:opened-external-blockers-promote-corridor-squeeze}, and
+fix compatible side-axis charts for the current external blocker contacts.
+Suppose no off-corridor contact component has any of the three normal-work
+patterns listed in
+Corollary~\ref{cor:finite-external-core-checklist}: no one-contact
+candidate, no side-appropriate mixed pair passing the determinant gate, and
+no balanced determinant triple.
+
+Then at least one of the other branch-free corridor residual alternatives
+must occur: an endpoint blocker, an off-path contact component spanning the
+two exposed sides, or a same-component cross-path blocker.  Equivalently, if
+those three alternatives are excluded, the selected corridor gives a local
+left squeeze and cannot occur in an inactive width minimizer.
+\end{corollary}
+
+\begin{proof}
+Suppose the endpoint-blocker, off-path-spanning, and same-component
+cross-path alternatives are all excluded.  Then
+Corollary~\ref{cor:clean-external-residuals-need-zero-time-dual-obstruction}
+puts us in the setting of
+Corollary~\ref{cor:finite-external-core-checklist}.  That checklist supplies
+one of the three normal-work patterns on a single off-corridor contact
+component, contradicting the hypothesis.  Hence at least one of the three
+excluded alternatives must occur.  The equivalent formulation is the
+contrapositive, with
+Proposition~\ref{prop:opened-external-blockers-promote-corridor-squeeze}
+handling the feasible zero-time blocker case inside
+Corollary~\ref{cor:clean-external-residuals-need-zero-time-dual-obstruction}.
+\end{proof}

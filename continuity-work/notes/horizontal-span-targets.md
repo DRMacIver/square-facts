@@ -216,6 +216,11 @@ The balanced three-contact branch is filtered by
 three cyclic determinants nonzero with one common sign; otherwise it contains
 a two-contact zero-sum subcertificate.
 These filters are packaged as `cor:finite-external-core-checklist`.
+The contrapositive package
+`cor:external-core-free-corridors-have-another-residual` is the practical
+elimination criterion: once endpoint blockers, off-path spanning components,
+and same-component cross-path blockers are excluded, the external branch can
+survive only through one of these three finite normal-work patterns.
 
 Target theorem shape:
 
