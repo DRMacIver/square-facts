@@ -719,6 +719,27 @@ best relaxed overlap  residual source
 Thus the obvious local residual-source swap, like residual angle splitting,
 does not explain rank 19.
 
+A contact audit of the best relaxed rank 19 chart localizes what the remaining
+overlap is doing:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_rank19_contact_audit.py
+```
+
+Using the best angle-split row from
+`build/continuity-work/boundary-stack-rank19-row-angle.csv`, the relaxed chart
+has uniform slack `0.00971370758852` in a `4.99 x 4.95` endpoint box.  The
+worst actual pairwise margins include both boundary/residual and
+residual/residual pairs: among the top 20 overlaps, 3 are boundary/residual and
+17 are residual/residual.  The first three boundary/residual pairs are
+`12-19`, `16-28`, and `17-31`, all against residual row `0`; the remaining
+listed overlaps are internal to the 14-square residual block.  Thus the rank
+19 near miss is not a single boundary interface contact that can plausibly be
+fixed by moving the stack alone.  The relaxed LP is using the same slack across
+a broad active set, so a successful endpoint chart probably needs a genuine
+residual-block deformation, a different residual motif, or a more global
+coupled parameterization.
+
 A residual-angle waypoint refinement tests this analogy for ranks 4, 5, and
 16:
 

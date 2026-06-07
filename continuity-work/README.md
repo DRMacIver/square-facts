@@ -176,6 +176,9 @@ chapter.
 - `scripts/boundary_stack_rank19_residual_source_probe.py`: scans nearby
   formula residual sources for rank 19 and tests whether swapping the
   recursive residual improves the left-endpoint LP obstruction.
+- `scripts/boundary_stack_rank19_contact_audit.py`: reconstructs the best
+  relaxed rank 19 endpoint chart and ranks actual pairwise overlaps by
+  boundary/residual category.
 - `scripts/chain_squeeze_jump_candidates.py`: repeatedly runs the local width
   tightener on formula-backed jump candidates to test whether infinitesimal
   squeezes integrate across the neighbouring grid column.
