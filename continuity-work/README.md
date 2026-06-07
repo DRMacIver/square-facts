@@ -161,6 +161,9 @@ chapter.
   two-parameter residual-angle chart for ranks 4 and 5, testing whether the
   right witness and residual-angle endpoint lie in the same sampled feasible
   component and auditing the induced grid path.
+- `scripts/boundary_stack_residual_angle_edge_path_probe.py`: audits
+  straight-line edges between feasible residual-angle detour nodes and searches
+  for the route with the best sampled bottleneck clearance.
 - `scripts/boundary_stack_rank6_waypoint_path_probe.py`: builds sequential
   fixed-orientation LP waypoints for the rank 6 endpoint fit and audits the
   shrinking straight-segment overlap along the resulting path.

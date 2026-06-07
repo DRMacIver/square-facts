@@ -781,6 +781,23 @@ still leaves the right witness and endpoint in different sampled components
 and finds three components overall.  This is negative evidence for resolving
 rank 5 by only adding a free common residual angle to the boundary-tilt chart.
 
+A bottleneck edge-path audit tests whether the rank 4 detour component merely
+needed a better route through the sampled feasible nodes:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_residual_angle_edge_path_probe.py
+```
+
+This solves each feasible detour node directly, audits straight-line
+interpolation across neighbouring feasible nodes, and chooses the path whose
+worst sampled edge margin is maximal.  With 21 samples per edge, rank 4 still
+has best bottleneck margin only `-0.113904557433`, at pair `13-16`, with maximum
+span `4 x 3.89`.  Rank 5 has no start-to-end path in this grid, as before.
+Thus the rank 4 detour component is connected as an LP feasibility set, but the
+current direct LP selection is not even close to a sampled collision-free path.
+The remaining rank 4 problem is a branch-selection or continuation problem
+inside the feasible component, not just a routing problem across sampled nodes.
+
 The rank 6 endpoint obstruction is concentrated in the path rather than the
 endpoint.  A sequential waypoint probe chooses fixed-orientation LP waypoints
 at evenly spaced boundary-tilt parameters, minimizing residual-center motion
