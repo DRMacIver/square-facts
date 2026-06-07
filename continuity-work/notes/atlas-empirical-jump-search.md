@@ -610,6 +610,26 @@ A subsequent restart from `0.59` misses fraction `0.60` with best margin
 `-0.0000084423753246`.  So rank 29 has moved from a midpoint obstruction to a
 sharp post-midpoint path/continuation obstruction around `0.59`--`0.60`.
 
+Local midpoint repair does not currently look promising for this rank 29
+post-midpoint segment.  The contact-neighborhood penalty repair improves the
+half-path margin only to `-0.242570089722`.  Moving all six squares is better,
+but still far from valid:
+
+```sh
+python3 -u continuity-work/scripts/repair_saved_witness_chord_penalty.py \
+  --input-dir build/continuity-work/partial-open-bidirectional-continuation-rank29-restart-0p58-to-0p59-witnesses/rank29-forward \
+  --rank 29 --samples 61 --moving-mode all --displacement-weight 1e-6 \
+  --maxiter 3000 \
+  --summary-csv build/continuity-work/saved-witness-chord-penalty-repair-rank29-all-weight1e-6.csv
+```
+
+This reaches half-path margin `-0.102827821799` and midpoint margin
+`-0.0690464756115`, while expanding to span
+`5.26277079497 x 0.551574267763`, outside the
+`4.98232877277 x 0.42` box.  Thus the current evidence is that the
+`0.58`--`0.59` obstruction needs a different branch or a multi-waypoint detour,
+not a single inserted midpoint.
+
 A per-fraction version of the independent projection probe was then run on the
 rank 36 near-miss:
 
