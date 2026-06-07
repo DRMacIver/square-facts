@@ -20,11 +20,12 @@ import csv
 import math
 import re
 import sys
+import warnings
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import linear_sum_assignment
+from scipy.optimize import linear_sum_assignment, linprog, minimize_scalar
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -36,6 +37,7 @@ from cell_squeeze_formulas import (
     oriented_centers_for_cell,
     sheared_grid_centers,
 )
+from audit_jump_continuity_families import layered_ends_lengths
 from construct_boundary_stack_squeezes import shifted_to_origin, span
 from probe_height_relaxed_paths import interpolate_angle, interpolate_squares, min_pair_margin
 
@@ -104,6 +106,130 @@ def left_packing(jump: Jump, atlas_path: Path) -> tuple[str, list[dict[str, floa
     return "", centers_to_squares(oriented[0], jump.k)
 
 
+def layered_end_lp_centers_at_theta(
+    lengths: list[int], width_cap: float, theta: float
+) -> tuple[float, list[tuple[float, float, float]]] | None:
+    rows = len(lengths)
+    xmin_index = rows
+    xmax_index = rows + 1
+    ymin_index = rows + 2
+    ymax_index = rows + 3
+    variable_count = rows + 4
+
+    cos_theta = math.cos(theta)
+    sin_theta = math.sin(theta)
+
+    objective = [0.0] * variable_count
+    objective[ymin_index] = -1.0
+    objective[ymax_index] = 1.0
+
+    constraints: list[list[float]] = []
+    bounds: list[float] = []
+
+    for row, length in enumerate(lengths):
+        for column in (0, length - 1):
+            x_constant = cos_theta * column - sin_theta * row
+            y_constant = sin_theta * column + cos_theta * row
+
+            constraint = [0.0] * variable_count
+            constraint[row] = cos_theta
+            constraint[xmax_index] = -1.0
+            constraints.append(constraint)
+            bounds.append(-x_constant)
+
+            constraint = [0.0] * variable_count
+            constraint[row] = -cos_theta
+            constraint[xmin_index] = 1.0
+            constraints.append(constraint)
+            bounds.append(x_constant)
+
+            constraint = [0.0] * variable_count
+            constraint[row] = sin_theta
+            constraint[ymax_index] = -1.0
+            constraints.append(constraint)
+            bounds.append(-y_constant)
+
+            constraint = [0.0] * variable_count
+            constraint[row] = -sin_theta
+            constraint[ymin_index] = 1.0
+            constraints.append(constraint)
+            bounds.append(y_constant)
+
+    constraint = [0.0] * variable_count
+    constraint[xmax_index] = 1.0
+    constraint[xmin_index] = -1.0
+    constraints.append(constraint)
+    bounds.append(width_cap)
+
+    variable_bounds = [(None, None)] * variable_count
+    variable_bounds[0] = (0.0, 0.0)
+    result = linprog(
+        objective,
+        A_ub=constraints,
+        b_ub=bounds,
+        bounds=variable_bounds,
+        method="highs",
+    )
+    if not result.success:
+        return None
+
+    centers: list[tuple[float, float, float]] = []
+    for row, length in enumerate(lengths):
+        alpha = float(result.x[row])
+        for column in range(length):
+            centers.append(
+                (
+                    cos_theta * (column + alpha) - sin_theta * row,
+                    sin_theta * (column + alpha) + cos_theta * row,
+                    theta,
+                )
+            )
+    return float(result.fun), centers
+
+
+def layered_end_lp_centers(
+    lengths: list[int], width_cap: float, angle_samples: int = 161
+) -> list[tuple[float, float, float]] | None:
+    lower = 1.0e-6
+    upper = math.pi / 2.0 - 1.0e-6
+    best: tuple[float, float] | None = None
+    for index in range(angle_samples):
+        theta = lower + index * (upper - lower) / (angle_samples - 1)
+        placement = layered_end_lp_centers_at_theta(lengths, width_cap, theta)
+        if placement is None:
+            continue
+        height, _ = placement
+        if best is None or height < best[0]:
+            best = (height, theta)
+    if best is None:
+        return None
+
+    _, theta = best
+    step = (upper - lower) / (angle_samples - 1)
+    bracket_low = max(lower, theta - 2.0 * step)
+    bracket_high = min(upper, theta + 2.0 * step)
+
+    def objective(candidate_theta: float) -> float:
+        placement = layered_end_lp_centers_at_theta(lengths, width_cap, candidate_theta)
+        if placement is None:
+            return float("inf")
+        return placement[0]
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        refined = minimize_scalar(
+            objective,
+            bounds=(bracket_low, bracket_high),
+            method="bounded",
+            options={"xatol": 1.0e-12},
+        )
+    final_theta = float(refined.x) if refined.success else theta
+    placement = layered_end_lp_centers_at_theta(lengths, width_cap, final_theta)
+    if placement is None:
+        return None
+    return placement[1]
+
+
 def right_packing(jump: Jump) -> tuple[str, list[dict[str, float]] | None]:
     if jump.source == "diagonal_chain":
         length = jump.k - 1
@@ -125,6 +251,14 @@ def right_packing(jump: Jump) -> tuple[str, list[dict[str, float]] | None]:
                 centers = [(y, x, math.pi / 2.0 - theta) for x, y, theta in swapped]
         if centers is None:
             return f"right source {jump.source} could not be reconstructed", None
+        return "", centers_to_squares(centers, jump.k)
+
+    layered_jump = type("LayeredJump", (), {"source": jump.source})()
+    lengths = layered_ends_lengths(layered_jump)
+    if lengths is not None:
+        centers = layered_end_lp_centers(lengths, jump.crossing_a)
+        if centers is None:
+            return f"right source {jump.source} LP failed", None
         return "", centers_to_squares(centers, jump.k)
 
     return f"right source {jump.source} is not implemented", None

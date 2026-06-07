@@ -427,20 +427,20 @@ python3 continuity-work/scripts/partial_open_relabelled_path_probe.py
 This constructs the left endpoint packing and the right-hand analytic branch
 at the crossing point, tries four reflections of the right packing, relabels
 by minimum-cost matching, and samples straight-line interpolation inside
-`R_{crossing_a,T_left}`.  The two cases whose left constructions are currently
-reconstructible both fail by substantial overlaps:
+`R_{crossing_a,T_left}`.  The probe reconstructs the tiled-corner-center left
+sources and the layered-end right branch, so all four partial-open cases are
+now covered.  All four fail by substantial overlaps:
 
 ```text
 rank  left -> right branch                         best transform       margin
 29    alternating_45_chain -> diagonal_chain       reflect-x            -0.262124390294
+30    tiled_corner_center:2x1 -> sheared_grid      reflect-x            -0.344293771788
 36    lattice_average:D=2,w=(1,1) -> sheared_grid  reflect-y            -0.340018805387
+42    tiled_corner_center:4x2 -> layered_ends      reflect-x            -0.336705746568
 ```
 
-Ranks 30 and 42 are skipped by this probe because their left endpoint sources
-are `tiled_corner_center:2x1` and `tiled_corner_center:4x2`, for which the
-continuity-work scripts do not yet have a witness constructor.  The result is
-negative evidence only for simple relabelled straight-line paths, not for
-nonlinear paths through intermediate packings.
+The result is negative evidence only for simple relabelled straight-line paths,
+not for nonlinear paths through intermediate packings.
 
 The original 6 boundary-stack jumps have explicit local left families, all
 from the tilted-boundary construction.  These rule out interpreting the right

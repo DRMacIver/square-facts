@@ -118,6 +118,56 @@ def sheared_grid_record(
     )
 
 
+def tiled_corner_center_centers(
+    width: float,
+    height: float,
+    x_cells: int,
+    y_cells: int,
+) -> list[tuple[float, float, float]] | None:
+    if x_cells <= 0 or y_cells <= 0:
+        return None
+    tile_width = width / x_cells
+    tile_height = height / y_cells
+    if tile_width <= 0.0 or tile_height <= 0.0:
+        return None
+    reciprocal_norm = math.hypot(1.0 / tile_width, 1.0 / tile_height)
+    if reciprocal_norm > 1.0 + 1.0e-9:
+        return None
+    theta = math.atan2(1.0 / tile_height, 1.0 / tile_width)
+    centers: list[tuple[float, float, float]] = []
+    for y_index in range(y_cells + 1):
+        for x_index in range(x_cells + 1):
+            centers.append((x_index * tile_width, y_index * tile_height, theta))
+    for y_index in range(y_cells):
+        for x_index in range(x_cells):
+            centers.append(
+                (
+                    (x_index + 0.5) * tile_width,
+                    (y_index + 0.5) * tile_height,
+                    theta,
+                )
+            )
+    return centers
+
+
+def tiled_corner_center_record(
+    cell: AtlasCell, x_cells: int, y_cells: int, scale: int
+) -> WitnessRecord | None:
+    centers = tiled_corner_center_centers(cell.a, cell.b, x_cells, y_cells)
+    if centers is None:
+        centers = tiled_corner_center_centers(cell.b, cell.a, x_cells, y_cells)
+        if centers is not None:
+            centers = [(y, x, math.pi / 2.0 - theta) for x, y, theta in centers]
+    if centers is None:
+        return None
+    return make_virtual_record(
+        f"formula:tiled_corner_center:{x_cells}x{y_cells}",
+        f"tiled_corner_center:{x_cells}x{y_cells}",
+        centers,
+        scale,
+    )
+
+
 def floor_scaled_sqrt_index(index: int, d: int, scale: int) -> int:
     return math.isqrt(index * index * d) // scale
 
@@ -583,6 +633,11 @@ def formula_record_for_cell(
     if match is not None:
         rows, columns = (int(match.group(1)), int(match.group(2)))
         return sheared_grid_record(cell, rows, columns, atlas.scale)
+
+    match = re.fullmatch(r"tiled_corner_center:(\d+)x(\d+)", source)
+    if match is not None:
+        x_cells, y_cells = (int(match.group(1)), int(match.group(2)))
+        return tiled_corner_center_record(cell, x_cells, y_cells, atlas.scale)
 
     match = re.fullmatch(r"lattice_(average|exact):D=(\d+),w=\((\d+),(\d+)\)", source)
     if match is not None:
