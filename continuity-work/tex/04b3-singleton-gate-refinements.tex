@@ -529,3 +529,41 @@ Otherwise both high transition-adjacent complementary normals are transported
 with their side-transition squares.  The second alternative is exactly
 Corollary~\ref{cor:double-high-transport-singleton-pins-both-supports}.
 \end{proof}
+
+\begin{corollary}[Threshold buried singletons have a realized exported high normal]
+\label{cor:threshold-buried-singletons-realized-exported-high-normal}
+In the situation of
+Corollary~\ref{cor:nonadjacent-near-verticality-long-superdiagonal-singleton},
+suppose the selected cycle edges are phantom-pruned and the singleton edge
+lies exactly at the small-gate threshold:
+\[
+  |t_p|=\frac1{\sqrt2}.
+\]
+Then some transition-adjacent complementary edge \(q\in\{p-1,p+1\}\) is a
+realized high exported normal:
+\[
+  \frac1{\sqrt2}<|t_q|\leq\ell_q,
+  \qquad
+  X_q\geq\frac12,
+\]
+and the selected normal \(m_q\) is not transported with the side-transition
+square incident to the singleton edge.  Explicitly, either
+\[
+  q=p-1\quad\text{and }m_{p-1}\text{ is not transported with }Q_{r_p},
+\]
+or
+\[
+  q=p+1\quad\text{and }m_{p+1}\text{ is not transported with }Q_{r_{p+1}}.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply
+Corollary~\ref{cor:phantom-pruned-buried-singletons-transport-split}.  Its
+second alternative would imply
+\[
+  |t_p|<\frac1{\sqrt2},
+\]
+contrary to the displayed equality.  Hence the first alternative holds, which
+is exactly the asserted realized exported high normal.
+\end{proof}

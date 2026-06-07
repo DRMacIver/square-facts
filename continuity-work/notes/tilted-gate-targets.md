@@ -157,6 +157,11 @@ the side-transition vertices.
    side-transition square, or both high adjacent normals are gate-transported
    and the singleton edge has the two-ended pinned support pattern with
    \(|t_p|<1/\sqrt2\).
+10. **Exact-threshold buried singleton.**  If the singleton edge has
+    \(|t_p|=1/\sqrt2\), the pinned strict branch is impossible.  Thus
+    `cor:threshold-buried-singletons-realized-exported-high-normal` leaves a
+    realized high exported normal as the only local transport survivor in the
+    phantom-pruned buried branch.
 
 The most promising first TeX lemma is a local side-transition statement:
 
@@ -188,3 +193,5 @@ must export at least one high adjacent normal.
 The packaged transport split is now the best local target for the buried
 case: eliminate either the exported realized high normal, or the pinned
 strict singleton support pattern.
+The exact-threshold subcase needs only the exported realized-high-normal
+branch.

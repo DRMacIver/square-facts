@@ -202,6 +202,9 @@ Tilted-cycle branch:
 - `cor:phantom-pruned-buried-singletons-transport-split` packages the
   contact-realized endpoint: exported realized high normal versus
   gate-transported pinned strict singleton support pattern;
+- `cor:threshold-buried-singletons-realized-exported-high-normal` says that
+  at the exact small threshold the pinned strict branch disappears, leaving a
+  realized high exported normal;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
