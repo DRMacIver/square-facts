@@ -26,6 +26,12 @@ that a full active chart gives a semialgebraic, piecewise algebraic branch
 picture, but a bare contact graph is too coarse and the resulting algebraic
 bookkeeping does not prove continuity.
 
+For a later continuity-focused follow-up, see
+`web-search-2026-06-07-continuity-followup.md`.  Its conclusion is that no
+direct theorem surfaced; the strongest outside support is min-type Morse theory
+for hard particles, which validates the stress-certificate viewpoint but does
+not replace the geometric elimination of the remaining stress normal forms.
+
 ## Summary
 
 No direct result on continuity of the center-rectangle thresholds was found.
