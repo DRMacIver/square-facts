@@ -1154,6 +1154,30 @@ outcomes.  Thus the remaining tiny overlaps are not fixed by inserting a
 single optimized midpoint, even when the local active contact neighborhood is
 allowed to move.
 
+A stronger midpoint diagnostic projects the worst chord midpoint directly onto
+the box and pairwise non-overlap constraints using SLSQP:
+
+```sh
+python3 continuity-work/scripts/project_worst_waypoint_chord.py \
+  --dirs build/continuity-work/boundary-stack-residual-angle-waypoint-path-rerun/rank16-segments256 \
+  --samples 5 --maxiter 500 \
+  --summary-csv build/continuity-work/worst-waypoint-chord-projection-rank16.csv
+
+python3 continuity-work/scripts/project_worst_waypoint_chord.py \
+  --dirs build/continuity-work/boundary-stack-rank6-waypoint-path-rerun/segments256 \
+  --samples 5 --maxiter 300 \
+  --summary-csv build/continuity-work/worst-waypoint-chord-projection-rank6.csv
+```
+
+This again improves but does not repair the paths.  For rank 16, the midpoint
+margin improves from `-1.16657007487e-6` to `-2.02757229895e-8`, but the two
+half-chords still have worst sampled margin `-3.00150034382e-7`.  For rank 6,
+the midpoint margin improves from `-6.62147483066e-7` to `-6.29904837735e-8`,
+but the two half-chords still have worst sampled margin `-1.69615131274e-7`.
+Thus even a constrained feasible-neighbour projection of the worst midpoint
+does not by itself produce a sampled path.  The evidence continues to point at
+a contact-following branch rather than a single inserted waypoint.
+
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening gives sampled path bridges.  These are
 numerical path witnesses rather than clean branch formulas: the optimizer is

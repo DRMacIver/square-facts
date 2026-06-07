@@ -115,6 +115,7 @@ def endpoint_evidence(
     final_repair: dict[int, dict[str, str]],
     smooth_audit: dict[int, dict[str, str]],
     midpoint_repair: dict[int, dict[str, str]],
+    chord_projection: dict[int, dict[str, str]],
 ) -> tuple[str, str, str]:
     positive = resolution["note"]
     failures: list[str] = []
@@ -174,6 +175,13 @@ def endpoint_evidence(
             "worst-chord midpoint repair "
             f"{row['status']} with {row['moving_mode']} "
             f"moving {row['moving_indices']}; margin {row['after_margin']}"
+        )
+    if rank in chord_projection:
+        row = chord_projection[rank]
+        failures.append(
+            "worst-chord constrained midpoint projection "
+            f"{row['status']}; midpoint margin {row['projected_margin']}; "
+            f"half-path margin {row['half_path_margin']}"
         )
     return positive, "; ".join(failures), next_step
 
@@ -274,6 +282,23 @@ def best_midpoint_repairs(root: Path) -> dict[int, dict[str, str]]:
                 float(row["after_margin"]) == float(current["after_margin"])
                 and moving_count > current_moving_count
             )
+        ):
+            result[rank] = row
+    return result
+
+
+def best_chord_projections(root: Path) -> dict[int, dict[str, str]]:
+    rows: list[dict[str, str]] = []
+    for path in root.glob("worst-waypoint-chord-projection-rank*.csv"):
+        rows.extend(read_rows(path))
+    result: dict[int, dict[str, str]] = {}
+    for row in rows:
+        if not row.get("rank") or not row.get("half_path_margin"):
+            continue
+        rank = int(row["rank"])
+        current = result.get(rank)
+        if current is None or float(row["half_path_margin"]) > float(
+            current["half_path_margin"]
         ):
             result[rank] = row
     return result
@@ -391,6 +416,7 @@ def main() -> None:
         root / "smooth-waypoint-path-audit.csv"
     )
     midpoint_repair = best_midpoint_repairs(root)
+    chord_projection = best_chord_projections(root)
     row_angle = single_row_as_rank(root / "boundary-stack-rank19-row-angle.csv", 19)
     contact = read_rows(root / "boundary-stack-rank19-contact-audit.csv")
     slack = read_rows(root / "boundary-stack-rank19-slack-sensitivity-local.csv")
@@ -426,6 +452,7 @@ def main() -> None:
                 final_repair,
                 smooth_audit,
                 midpoint_repair,
+                chord_projection,
             )
         elif rank == 19:
             positive, failures, next_step = rank19_evidence(
