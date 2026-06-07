@@ -102,6 +102,9 @@ chapter.
 - `notes/primal-dual-unjamming-target.md`: compact target theorem for turning
   local no-squeeze certificates into tilted-cycle or horizontal-flow normal
   forms.
+- `notes/branch-control-status.md`: proof-facing status of the
+  semialgebraic/algebraic branch-control reductions and the remaining
+  geometric obligations.
 - `notes/pure-singular-targets.md`: status note for the pure internal
   singular-stress branch, now closed after support-sign regularization.
 - `notes/tilted-cycle-relaxed-models.md`: relaxed scalar examples showing

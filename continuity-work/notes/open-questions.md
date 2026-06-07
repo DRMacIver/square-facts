@@ -42,7 +42,9 @@ height of a packing with that type always algebraic over the width?
 
 Current answer in the chapter: yes in the relevant semialgebraic branch sense.
 The more useful open direction is whether discriminants or resultants can
-detect inactive-minimizer walls without enumerating all branches.
+detect inactive-minimizer walls without enumerating all branches.  See
+`branch-control-status.md` for the current separation between algebraic branch
+control and the remaining geometric squeeze/stress proof.
 
 ## Minimal Bad Stress Motifs
 
