@@ -95,7 +95,14 @@ failed squeeze attempt would be informative for the inactive-minimizer search.
 The first pass of `check_cell_squeezable.py` only understood committed witness
 files and certified witness subsets.  After adding virtual synthesis for the
 main formula families, the global non-axis candidate list with `min-drop=0.10`
-has the following status:
+is now classified by:
+
+```sh
+python3 continuity-work/scripts/classify_atlas_jump_candidates.py \
+  --csv-output build/continuity-work/atlas-jump-candidate-classification.csv
+```
+
+The current status is:
 
 ```text
 total candidates:                         44
@@ -105,18 +112,27 @@ overall fast-positive squeeze evidence:   16
 span-only formula selections, not positive: 28
 separate committed left-fit witnesses:     0
 uninstantiated sources:                    0
+plausible unsqueezable targets:            0
 ```
 
-The 16 fast positives are lattice, diagonal-chain, layered-end, symmetry, or
-certified witness-subset cells where the selected virtual packing either has
-strict width slack or passes the existing first-order squeeze diagnostic.  The
-remaining 28 are span-only formula records, mostly sheared grids, boundary
-stacks, and layered 45-degree rows.  For these, the current fast checker can
-instantiate the atlas construction dimensions but does not yet produce a
-concrete LP-testable placement or a strict left-fit witness.
+Equivalently, every current candidate is in one of two buckets:
+
+- `squeezable-fast`: 16 candidates.  These are lattice, diagonal-chain,
+  layered-end, symmetry, or certified witness-subset cells where the selected
+  virtual packing either has strict width slack or passes the existing
+  first-order squeeze diagnostic.
+- `needs-concrete-placement`: 28 candidates.  These are span-only formula
+  records, mostly sheared grids, boundary stacks, and layered 45-degree rows.
+  For these, the current checker can instantiate the atlas construction
+  dimensions but does not yet produce a concrete LP-testable placement or a
+  strict left-fit witness.
 
 This shifts the next empirical target: the suspicious cells are no longer
 "missing witness data" in bulk.  They are the span-only formula rows where the
 atlas construction lands exactly on the grid boundary and a real perturbation,
 symbolic family derivative, or explicit squeezed variant has not yet been
 extracted.
+
+No candidate is currently classified as a plausible unsqueezable/discontinuity
+target.  That classification is reserved for a concrete LP-supported placement
+where the fast checker finds no squeeze evidence.

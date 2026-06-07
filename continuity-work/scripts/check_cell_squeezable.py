@@ -67,12 +67,6 @@ def load_certificates(certificate_dir: Path) -> dict[Path, CertificateInfo]:
     return by_witness
 
 
-def center_span(squares: list[dict[str, object]]) -> tuple[float, float]:
-    xs = [float(square["x"]) for square in squares]
-    ys = [float(square["y"]) for square in squares]
-    return max(xs) - min(xs), max(ys) - min(ys)
-
-
 def load_witnesses(
     witness_dir: Path,
     certificates_by_witness: dict[Path, CertificateInfo],
@@ -315,6 +309,23 @@ def squeeze_status_is_positive(status: str) -> bool:
     return status == "slack-width" or "squeezable" in status
 
 
+def classification_label(
+    selected: SelectedWitness | None,
+    descendants: list[WitnessRecord],
+    left_fits: list[tuple[WitnessRecord, str]],
+    lp_positive: bool | None,
+) -> str:
+    if left_fits or descendants:
+        return "squeezable-committed-left-fit"
+    if lp_positive:
+        return "squeezable-fast"
+    if selected is None:
+        return "needs-witness-search"
+    if not selected.witness.lp_supported:
+        return "needs-concrete-placement"
+    return "plausible-unsqueezable-target"
+
+
 def lp_diagnostic(
     selected: SelectedWitness,
     cell: AtlasCell,
@@ -489,6 +500,7 @@ def main() -> None:
 
     committed_witness_positive = bool(left_fits) or bool(descendants)
     has_fast_positive = committed_witness_positive or bool(lp_positive)
+    classification = classification_label(selected, descendants, left_fits, lp_positive)
     print()
     if lp_positive is None:
         print("selected_lp_positive=skipped")
@@ -499,6 +511,7 @@ def main() -> None:
         f"{str(committed_witness_positive).lower()}"
     )
     print(f"overall_fast_positive={str(has_fast_positive).lower()}")
+    print(f"classification={classification}")
 
 
 if __name__ == "__main__":

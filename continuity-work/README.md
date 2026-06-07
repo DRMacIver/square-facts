@@ -130,6 +130,8 @@ chapter.
 - `scripts/check_cell_squeezable.py`: fast read-only check for whether a grid
   cell's current best-known atlas count has committed witness evidence of a
   left squeeze.
+- `scripts/classify_atlas_jump_candidates.py`: batch classifier for empirical
+  threshold-jump candidates using the cell-squeeze checker.
 - `scripts/cell_squeeze_common.py` and `scripts/cell_squeeze_formulas.py`:
   helper modules for the cell-squeeze checker.
 - `notes/literature-leads.md`: targeted literature pass and citation leads.
