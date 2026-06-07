@@ -244,7 +244,9 @@ def main() -> None:
         **by_rank(root / "boundary-stack-final-segment-repair-rank6-smoke.csv"),
         **by_rank(root / "boundary-stack-final-segment-repair-rank16-smoke.csv"),
     }
-    smooth_audit = by_rank(root / "smooth-waypoint-path-audit.csv")
+    smooth_audit = by_rank(root / "smooth-waypoint-path-audit-256.csv") or by_rank(
+        root / "smooth-waypoint-path-audit.csv"
+    )
     row_angle = single_row_as_rank(root / "boundary-stack-rank19-row-angle.csv", 19)
     contact = read_rows(root / "boundary-stack-rank19-contact-audit.csv")
     slack = read_rows(root / "boundary-stack-rank19-slack-sensitivity-local.csv")

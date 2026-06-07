@@ -973,6 +973,36 @@ successful path likely needs contact-aware continuation or a different
 selection of intermediate residual centers, not just post-processing the
 existing waypoint sequence.
 
+The same conclusion holds after regenerating denser saved waypoint paths:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_rank6_waypoint_path_probe.py \
+  --segments 256 --samples 21 --write-waypoints \
+  --summary-csv build/continuity-work/boundary-stack-rank6-waypoint-path-rerun-256.csv \
+  --out-dir build/continuity-work/boundary-stack-rank6-waypoint-path-rerun
+
+python3 continuity-work/scripts/boundary_stack_residual_angle_waypoint_path_probe.py \
+  --ranks 16 --segments 256 --samples 21 --write-waypoints \
+  --summary-csv build/continuity-work/boundary-stack-residual-angle-waypoint-path-rerun-rank16-256.csv \
+  --out-dir build/continuity-work/boundary-stack-residual-angle-waypoint-path-rerun
+
+python3 continuity-work/scripts/audit_smooth_waypoint_paths.py \
+  --samples 21 \
+  --dirs build/continuity-work/boundary-stack-rank6-waypoint-path-rerun/segments256 \
+         build/continuity-work/boundary-stack-residual-angle-waypoint-path-rerun/rank16-segments256 \
+  --summary-csv build/continuity-work/smooth-waypoint-path-audit-256.csv
+```
+
+At `256` segments the linear margins improve to `-6.62147483066e-7` for rank
+6 and `-1.16657007487e-6` for rank 16, but smooth interpolation still gives
+much worse margins:
+
+```text
+rank  linear margin       smooth margin       smooth max span
+6     -6.62147483066e-7   -1.00120029908e-4  5.000739375 x 4.9501095554
+16    -1.16657007487e-6   -6.84644888544e-5  3.000739375 x 4.00005466022
+```
+
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening gives sampled path bridges.  These are
 numerical path witnesses rather than clean branch formulas: the optimizer is
