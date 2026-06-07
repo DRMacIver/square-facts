@@ -537,24 +537,29 @@ remaining boundary-stack jump with no full left-endpoint fit from any tested
 model; even with a common residual-angle scan its best relaxed overlap is
 about `0.00971`.
 
-Allowing independent orientation offsets for the three residual rows does not
-improve rank 19 in the tested charts:
+Allowing independent orientation offsets for the three residual rows, and then
+for the individual residual squares, does not improve rank 19 in the tested
+charts:
 
 ```sh
 python3 continuity-work/scripts/boundary_stack_rank19_row_angle_probe.py
 ```
 
-The seeded sample tests the common-angle values, a small row-angle grid, and
-500 random row-angle triples in `[-0.6,0.6]^3`.  The best row is still the
-common-angle near miss:
+The seeded sample tests the common-angle values, a small row-angle grid, 500
+random row-angle triples in `[-0.6,0.6]^3`, coordinate perturbations of the
+common angle on each residual square, and 1250 random individual-square angle
+splits around the common-angle near miss.  The best row is still at the same
+relaxed-overlap scale:
 
 ```text
-status                         best relaxed overlap  active pair  offsets
-no-row-angle-endpoint-fit      0.00971370758852      26-28        -0.325,-0.325,-0.325
+status                       best relaxed overlap  active pair  mode        offsets
+no-angle-split-endpoint-fit  0.00971370758852      29-31        individual  -0.375,-0.325,-0.325,-0.325,-0.325,-0.325,-0.325,-0.325,-0.325,-0.325,-0.325,-0.325,-0.325,-0.325
 ```
 
-Thus splitting the residual into three independently oriented rows, by itself,
-does not appear to be the missing degree of freedom for rank 19.
+The active pair changes under the individual perturbation, but the relaxed
+overlap is exactly the same as the common-angle near miss in this sample.  Thus
+splitting the residual orientations, by itself, does not appear to be the
+missing degree of freedom for rank 19.
 
 A residual-angle waypoint refinement tests this analogy for ranks 4, 5, and
 16:

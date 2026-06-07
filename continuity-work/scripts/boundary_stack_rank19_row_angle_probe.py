@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Probe row-wise residual angles for the rank 19 boundary-stack jump.
+"""Probe residual angle splits for the rank 19 boundary-stack jump.
 
 Rank 19 is the only boundary-stack jump that still has no full left-endpoint
 fit from the tested models.  The common residual-angle LP improves it but
 still needs about ``0.0097`` uniform overlap relaxation.  This script allows
-the three residual rows to take independent orientation offsets and samples
-the resulting endpoint LP charts.
+the three residual rows, and optionally the individual residual squares, to
+take independent orientation offsets and samples the resulting endpoint LP
+charts.
 
 This is exploratory negative evidence.  It writes a summary CSV under
 ``build/`` and does not update atlas data.
@@ -128,13 +129,20 @@ def build_model(atlas_path: Path, classification_csv: Path) -> Rank19Model:
 def solve_offsets(
     model: Rank19Model, offsets: tuple[float, ...], relaxed: bool
 ) -> tuple[float, float, float, float, tuple[int, int]] | None:
+    if len(offsets) == len(model.residual_template):
+        residual_offsets = offsets
+    else:
+        residual_offsets = tuple(
+            offsets[model.row_for_residual[index]]
+            for index in range(len(model.residual_template))
+        )
     seed = shifted_to_origin(
         list(model.boundary)
         + [
             {
                 "x": square["x"],
                 "y": square["y"],
-                "theta": model.theta0 + offsets[model.row_for_residual[index]],
+                "theta": model.theta0 + residual_offsets[index],
             }
             for index, square in enumerate(model.residual_template)
         ]
@@ -288,6 +296,7 @@ def parse_args() -> argparse.Namespace:
         default=Path("build/continuity-work/atlas-jump-candidate-classification.csv"),
     )
     parser.add_argument("--samples", type=int, default=500)
+    parser.add_argument("--individual-samples", type=int, default=1250)
     parser.add_argument("--seed", type=int, default=20260607)
     parser.add_argument("--angle-radius", type=float, default=0.6)
     parser.add_argument(
@@ -303,30 +312,64 @@ def main() -> None:
     rng = random.Random(args.seed)
     model = build_model(args.atlas_path, args.classification_csv)
     row_count = max(model.row_for_residual) + 1
-    candidates: list[tuple[float, ...]] = []
+    candidates: list[tuple[str, tuple[float, ...]]] = []
     for common in (-0.4, -0.325, -0.2, 0.0, 0.2, 0.4):
-        candidates.append(tuple([common] * row_count))
+        candidates.append(("row", tuple([common] * row_count)))
     for first in (-0.4, -0.2, 0.0, 0.2):
         for second in (-0.4, -0.2, 0.0, 0.2):
             for third in (-0.4, -0.2, 0.0, 0.2):
-                candidates.append((first, second, third))
+                candidates.append(("row", (first, second, third)))
     for _ in range(args.samples):
         candidates.append(
-            tuple(rng.uniform(-args.angle_radius, args.angle_radius) for _ in range(row_count))
+            (
+                "row",
+                tuple(
+                    rng.uniform(-args.angle_radius, args.angle_radius)
+                    for _ in range(row_count)
+                ),
+            )
         )
+    base = tuple([-0.325] * len(model.residual_template))
+    candidates.append(("individual", base))
+    for amplitude in (0.05, 0.1, 0.2, 0.4):
+        for index in range(len(model.residual_template)):
+            offsets = list(base)
+            offsets[index] += amplitude
+            candidates.append(("individual", tuple(offsets)))
+            offsets = list(base)
+            offsets[index] -= amplitude
+            candidates.append(("individual", tuple(offsets)))
+    for sigma in (0.03, 0.06, 0.12, 0.24, 0.4):
+        for _ in range(args.individual_samples // 5):
+            candidates.append(
+                (
+                    "individual",
+                    tuple(
+                        max(
+                            -args.angle_radius,
+                            min(args.angle_radius, -0.325 + rng.gauss(0.0, sigma)),
+                        )
+                        for _ in range(len(model.residual_template))
+                    ),
+                )
+            )
 
-    exact_fit: tuple[float, float, float, float, tuple[int, int], tuple[float, ...]] | None = None
-    best_relaxed: tuple[float, float, float, float, tuple[int, int], tuple[float, ...]] | None = None
-    for offsets in candidates:
+    exact_fit: tuple[
+        float, float, float, float, tuple[int, int], str, tuple[float, ...]
+    ] | None = None
+    best_relaxed: tuple[
+        float, float, float, float, tuple[int, int], str, tuple[float, ...]
+    ] | None = None
+    for mode, offsets in candidates:
         exact = solve_offsets(model, offsets, relaxed=False)
         if exact is not None:
-            exact_fit = (*exact, offsets)
+            exact_fit = (*exact, mode, offsets)
             break
         relaxed = solve_offsets(model, offsets, relaxed=True)
         if relaxed is not None and (
             best_relaxed is None or relaxed[0] < best_relaxed[0]
         ):
-            best_relaxed = (*relaxed, offsets)
+            best_relaxed = (*relaxed, mode, offsets)
 
     args.summary_csv.parent.mkdir(parents=True, exist_ok=True)
     with args.summary_csv.open("w", newline="") as stream:
@@ -338,35 +381,38 @@ def main() -> None:
             "height",
             "margin",
             "pair",
+            "mode",
             "offsets",
         ]
         writer = csv.DictWriter(stream, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         if exact_fit is not None:
-            _, width, height, margin, pair, offsets = exact_fit
+            _, width, height, margin, pair, mode, offsets = exact_fit
             writer.writerow(
                 {
-                    "status": "row-angle-endpoint-fit",
+                    "status": "angle-split-endpoint-fit",
                     "samples": len(candidates),
                     "best_relaxed_overlap": "",
                     "width": f"{width:.12g}",
                     "height": f"{height:.12g}",
                     "margin": f"{margin:.12g}",
                     "pair": f"{pair[0]}-{pair[1]}",
+                    "mode": mode,
                     "offsets": ",".join(f"{offset:.12g}" for offset in offsets),
                 }
             )
         elif best_relaxed is not None:
-            overlap, width, height, margin, pair, offsets = best_relaxed
+            overlap, width, height, margin, pair, mode, offsets = best_relaxed
             writer.writerow(
                 {
-                    "status": "no-row-angle-endpoint-fit",
+                    "status": "no-angle-split-endpoint-fit",
                     "samples": len(candidates),
                     "best_relaxed_overlap": f"{overlap:.12g}",
                     "width": f"{width:.12g}",
                     "height": f"{height:.12g}",
                     "margin": f"{margin:.12g}",
                     "pair": f"{pair[0]}-{pair[1]}",
+                    "mode": mode,
                     "offsets": ",".join(f"{offset:.12g}" for offset in offsets),
                 }
             )
@@ -380,6 +426,7 @@ def main() -> None:
                     "height": "",
                     "margin": "",
                     "pair": "",
+                    "mode": "",
                     "offsets": "",
                 }
             )
@@ -392,6 +439,7 @@ def main() -> None:
                 f"relaxed={row['best_relaxed_overlap']}",
                 f"margin={row['margin']}",
                 f"pair={row['pair']}",
+                f"mode={row['mode']}",
                 f"offsets={row['offsets']}",
             ]
         )
