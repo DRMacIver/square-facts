@@ -56,6 +56,7 @@ def partial_open_evidence(
     relabelled: dict[int, dict[str, str]],
     slsqp: dict[int, dict[str, str]],
     independent_projection: dict[int, dict[str, str]],
+    relabel_sensitivity: dict[int, dict[str, str]],
 ) -> tuple[str, str, str]:
     envelope = envelopes.get(rank, {})
     relabel = relabelled.get(rank, {})
@@ -87,6 +88,13 @@ def partial_open_evidence(
             f"{independent['max_fraction']}; first failure "
             f"{independent.get('first_failure_fraction') or 'none'}; "
             f"worst margin {independent['worst_margin']}"
+        )
+    relabel = relabel_sensitivity.get(rank)
+    if relabel is not None:
+        failures.append(
+            "alternate relabelling sweep best midpoint seed margin "
+            f"{relabel['mid_seed_margin']} across {relabel['candidate_count']} "
+            f"assignments; transform {relabel['transform']} weights {relabel['weights']}"
         )
     next_step = (
         "find nonlinear path between left construction and right branch, or "
@@ -282,6 +290,27 @@ def best_independent_projections(root: Path) -> dict[int, dict[str, str]]:
     return result
 
 
+def best_relabel_sensitivity(root: Path) -> dict[int, dict[str, str]]:
+    rows: list[dict[str, str]] = []
+    for path in root.glob("partial-open-relabeling-sensitivity-rank*.csv"):
+        rows.extend(read_rows(path))
+    result: dict[int, dict[str, str]] = {}
+    counts: dict[int, int] = {}
+    for row in rows:
+        if not row.get("rank") or not row.get("mid_seed_margin"):
+            continue
+        rank = int(row["rank"])
+        counts[rank] = counts.get(rank, 0) + 1
+        current = result.get(rank)
+        if current is None or float(row["mid_seed_margin"]) > float(
+            current["mid_seed_margin"]
+        ):
+            result[rank] = row
+    for rank, row in result.items():
+        row["candidate_count"] = str(counts[rank])
+    return result
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -305,6 +334,7 @@ def main() -> None:
     relabelled = by_rank(root / "partial-open-relabelled-paths.csv")
     slsqp = by_rank(root / "partial-open-slsqp-projection-small-loose.csv")
     independent_projection = best_independent_projections(root)
+    relabel_sensitivity = best_relabel_sensitivity(root)
     reachability = by_rank(root / "boundary-stack-residual-angle-reachability.csv")
     detour = by_rank(root / "boundary-stack-residual-angle-detour.csv")
     edge_path = by_rank(root / "boundary-stack-residual-angle-edge-path.csv")
@@ -339,7 +369,12 @@ def main() -> None:
         rank = int(row["rank"])
         if row["audit_status"] == "partial-open-bridge":
             positive, failures, next_step = partial_open_evidence(
-                rank, envelopes, relabelled, slsqp, independent_projection
+                rank,
+                envelopes,
+                relabelled,
+                slsqp,
+                independent_projection,
+                relabel_sensitivity,
             )
         elif row["threshold_status"] == "endpoint-fit-only":
             positive, failures, next_step = endpoint_evidence(

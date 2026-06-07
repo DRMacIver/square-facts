@@ -547,6 +547,38 @@ This does not rule out a nonlinear path through a different intermediate
 family, but it makes the direct relabelled-chord neighborhood a poor candidate
 for three of the four partial-open cases, and still incomplete for rank 29.
 
+One possible weakness in the relabelled-chord diagnostics is that they use a
+single minimum-cost matching between the left construction and the reflected
+right endpoint.  The relabelling sensitivity probe varies the coordinate and
+angle weights in that matching, deduplicates the resulting assignments, and
+audits the midpoint seed margin:
+
+```sh
+python3 continuity-work/scripts/partial_open_relabeling_sensitivity_probe.py \
+  --ranks 30,36 --samples 31 --project-top 0 \
+  --summary-csv build/continuity-work/partial-open-relabeling-sensitivity-rank30-rank36-direct.csv
+
+python3 continuity-work/scripts/partial_open_relabeling_sensitivity_probe.py \
+  --ranks 29,42 --samples 31 --project-top 0 \
+  --summary-csv build/continuity-work/partial-open-relabeling-sensitivity-rank29-rank42-direct.csv
+```
+
+The best midpoint seeds across these alternate assignments are:
+
+```text
+rank  assignments  best midpoint margin  transform             weights
+29    4            -0.151790955          identity-x/reflect-y  1,1,0.05
+30    8            -0.344293771788       reflect-x/identity-y  1,1,0.05
+36    8            -0.336005870296       identity-x/reflect-y  1,1,0.05
+42    12           -0.333906040365       reflect-x/identity-y  0.25,1,0.05
+```
+
+Thus the relabelled-chord midpoint obstruction is robust under this small
+assignment-weight sweep.  Rank 29 improves at the midpoint compared with its
+full direct-path worst margin, but it is still far from valid before any
+projection.  For ranks 30, 36, and 42, alternate relabellings do not materially
+improve the midpoint seed.
+
 The original 6 boundary-stack jumps have explicit local left families, all
 from the tilted-boundary construction.  These rule out interpreting the right
 endpoint as a locally isolated wall for that construction, but the simple
