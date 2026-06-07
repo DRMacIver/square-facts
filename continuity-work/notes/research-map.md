@@ -13,6 +13,11 @@ minimizer is a clearance-critical point of the finite active-chart clearance
 minimum.  A clearance-improving direction is already a genuine center-span
 squeeze, while failure of such a direction lets Gordan duality recover the
 same multiplier balance as the Fritz John/KKT stress certificate.  In
+the tame set-valued language, this is the exact place where a black-box
+continuity theorem would need an openness or lower-continuity hypothesis; the
+literature search in `web-search-2026-06-07-tame-selection.md` found generic
+continuity and selection results, but no theorem that supplies this hypothesis
+at a branch wall.  In
 support-sign regular side-axis charts,
 `lem:support-sign-regularity-strictifies-clearance-directions` lets future
 primal squeeze arguments focus on the real span and separation clearances:

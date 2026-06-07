@@ -50,8 +50,15 @@ not rule out jumps.  The missing implication is local and geometric:
 
 The semialgebraic theorem only says that the possible wall occurs on one of
 finitely many analytic branches.  A finite lower envelope of tame branches can
-still have a one-sided jump.  In the current text, a discontinuity has already
-been converted into the following equivalent forms:
+still have a one-sided jump.  The follow-up search in
+`web-search-2026-06-07-tame-selection.md` reinforces this: generic continuity,
+Hardt triviality, definable choice, and semialgebraic metric-regularity
+theorems all require the relevant openness or lower-continuity condition at
+the wall.  For us that condition is not background; it is exactly the local
+squeeze statement.
+
+In the current text, a discontinuity has already been converted into the
+following equivalent forms:
 
 - a positive flat interval for `\mathcal T_k`;
 - a positive-width inactive width minimizer;

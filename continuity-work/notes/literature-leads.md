@@ -32,6 +32,13 @@ direct theorem surfaced; the strongest outside support is min-type Morse theory
 for hard particles, which validates the stress-certificate viewpoint but does
 not replace the geometric elimination of the remaining stress normal forms.
 
+For the focused tame set-valued continuity and selection pass, see
+`web-search-2026-06-07-tame-selection.md`.  Its conclusion is that generic
+continuity, Hardt-style triviality, metric regularity, and definable-choice
+results do not provide the missing left squeeze.  Their openness or
+lower-continuity hypotheses are exactly the local squeezing assertion still
+to be proved geometrically.
+
 ## Summary
 
 No direct result on continuity of the center-rectangle thresholds was found.
@@ -46,10 +53,13 @@ The best leads are adjacent:
 4. semialgebraic optimization supplies standard compactness, stratification,
    and multiplier language, but probably not a geometric contradiction by
    itself;
-5. continuity results for parallel or infinite rectangle packing are close
+5. tame set-valued continuity and selection theorems give generic continuity
+   and definable branch control, but their hypotheses do not move a wall
+   packing into smaller width;
+6. continuity results for parallel or infinite rectangle packing are close
    enough to cite as boundary markers, but their hypotheses do not cover
    rotated unit-square center thresholds;
-6. interval/validated-computation packing papers are useful only if we later
+7. interval/validated-computation packing papers are useful only if we later
    want exact certificates for small survivor motifs.
 
 The most promising follow-up is to recast the current horizontal/tilted stress

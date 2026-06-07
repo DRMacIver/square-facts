@@ -131,3 +131,6 @@ chapter.
 - `notes/web-search-2026-06-07-contact-polynomial-rectangles.md`: focused
   literature search on fixed contact types, polynomial-root branch data, and
   rectangle width parameters.
+- `notes/web-search-2026-06-07-tame-selection.md`: focused literature search
+  on semialgebraic set-valued continuity, metric regularity, Hardt
+  triviality, and definable selection as possible black-box squeeze tools.
