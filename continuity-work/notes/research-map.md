@@ -238,11 +238,13 @@ horizontal projection.  In horizontal-lean terms, either the two
 transition-adjacent complementary edges have total lean below \(1\), or the
 entire complementary side run has total lean below \(\sqrt2\).  For cycles of
 length at least three, this forces some complementary selected axis to be
-closer to vertical than a diagonal side axis.  This is now packaged as
+closer to vertical than a diagonal side axis; except in the triangular case
+where the singleton lies on the \(\ell\)-winning side, it can be chosen with
+horizontal component below \(1/2\).  This is now packaged as
 `cor:clean-tilted-cycles-three-gate-branches`: any clean tilted cycle of
 length at least three has a support-constrained large gate, two distinct small
 side-transition-adjacent tangencies, or a singleton-small excursion with a
-subdiagonal complementary axis.
+subdiagonal, usually near-vertical, complementary axis.
 
 ### 5. Dual Height-Slack Certificate
 

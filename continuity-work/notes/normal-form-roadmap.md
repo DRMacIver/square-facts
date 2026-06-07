@@ -363,11 +363,15 @@ What is known:
   first contact-realization hook from this: for a cycle of length at least
   three, some complementary selected axis is closer to vertical than a
   diagonal side axis;
+- `cor:singleton-small-branch-near-vertical-axis` sharpens this except in the
+  triangular case with the singleton edge on the \(\ell\)-winning side: a
+  complementary selected axis has horizontal component \(<1/2\);
 - `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
   cycle-level split: every clean tilted cycle of length at least three has
   either a support-constrained large side gate, two distinct small
   side-transition-adjacent tangency edges, or a singleton-small side
-  excursion whose complementary run contains a subdiagonal axis;
+  excursion whose complementary run contains a subdiagonal axis, usually with
+  the stronger \(<1/2\) near-vertical bound;
 - relaxed one-sign scalar tilted cycles satisfying the closure, downward
   tangency, side-split, and ratio-inversion identities do exist; see
   `tilted-cycle-relaxed-models.md`.  Thus the final contradiction cannot be
@@ -432,6 +436,7 @@ Primary labels:
 - `cor:singleton-small-branch-small-complementary-run`
 - `cor:singleton-small-branch-shallow-complementary-lean`
 - `cor:singleton-small-branch-subdiagonal-complementary-axis`
+- `cor:singleton-small-branch-near-vertical-axis`
 - `cor:clean-tilted-cycles-three-gate-branches`
 - `cor:directed-tilted-cycles-normal-turning`
 - `lem:side-axis-margin-angular-derivative`
@@ -564,15 +569,19 @@ vertical in aggregate.
 The immediate local consequence is
 `cor:singleton-small-branch-subdiagonal-complementary-axis`: for a cycle of
 length at least three, some complementary selected axis is closer to vertical
-than a diagonal side axis.  The next geometric question is whether a singleton
-side excursion can pass through two torque-gated side transitions while the
-complementary run contains such a subdiagonal axis.
+than a diagonal side axis.  The sharpened consequence
+`cor:singleton-small-branch-near-vertical-axis` says that, except for the
+triangular case where the singleton lies on the \(\ell\)-winning side, the
+axis can be chosen with horizontal component \(<1/2\).  The next geometric
+question is whether a singleton side excursion can pass through two
+torque-gated side transitions while the complementary run contains such a
+near-vertical axis.
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely
 a support-constrained large gate, two distinct small transition-adjacent
 tangencies, or a singleton-small side excursion with a subdiagonal
-complementary axis.
+complementary axis, usually sharpened to the \(<1/2\) near-vertical bound.
 Both subbranches must use contact realization, placement, or component
 coupling rather than more scalar closure.
 

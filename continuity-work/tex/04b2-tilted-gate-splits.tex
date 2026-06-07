@@ -373,6 +373,42 @@ contrary to the second alternative.  Hence some complementary edge has
 \(X_q<1/\sqrt2\).
 \end{proof}
 
+\begin{corollary}[Singleton-small branches usually force a near-vertical axis]
+\label{cor:singleton-small-branch-near-vertical-axis}
+In the situation and notation of
+Corollary~\ref{cor:singleton-small-branch-shallow-complementary-lean}, suppose
+that the directed cycle has length \(n\geq3\).  If either \(p\in I_-\) or
+\(n\geq4\), then there is a complementary edge \(q\ne p\) such that
+\[
+  X_q<\frac12 .
+\]
+Thus, outside the triangular case in which the singleton edge lies on the
+\(\ell\)-winning side, one complementary selected axis lies within
+\(30^\circ\) of vertical.
+\end{corollary}
+
+\begin{proof}
+If \(p\in I_-\), the proof of
+Corollary~\ref{cor:singleton-small-branch-shallow-complementary-lean} gives
+\[
+  \sum_{q\in E}X_q<1,
+\]
+where \(E=\{p-1,p+1\}\setminus\{p\}\).  Since \(n\geq3\), the two indices
+\(p-1\) and \(p+1\) are distinct and neither is \(p\).  Hence \(E\) contains
+two complementary indices, so at least one of them has \(X_q<1/2\).
+
+It remains to treat the case \(p\in I_+\) and \(n\geq4\).  The same
+corollary gives
+\[
+  \sum_{q\ne p}X_q<\sqrt2 .
+\]
+There are \(n-1\geq3\) complementary indices.  Therefore some complementary
+edge satisfies
+\[
+  X_q<\frac{\sqrt2}{n-1}\leq\frac{\sqrt2}{3}<\frac12 .
+\]
+\end{proof}
+
 \begin{corollary}[One-edge excursions are isolated side runs]
 \label{cor:one-edge-excursions-isolated-side-runs}
 In the third alternative of
@@ -436,6 +472,13 @@ class, and some complementary edge \(q\ne p\) has
 \[
   |(m_q)_x|<\frac1{\sqrt2}.
 \]
+Moreover, if the cycle length is at least \(4\), or if \(p\) lies on the
+\(|t|\)-winning side \(I_-\) from
+Corollary~\ref{cor:singleton-small-branch-pins-ratio-inversion}, then \(q\)
+may be chosen so that
+\[
+  |(m_q)_x|<\frac12 .
+\]
 \end{enumerate}
 \end{corollary}
 
@@ -453,4 +496,9 @@ the cycle has length at least \(3\),
 Corollary~\ref{cor:singleton-small-branch-subdiagonal-complementary-axis}
 gives a complementary edge \(q\ne p\) with
 \(|(m_q)_x|<1/\sqrt2\).
+Let \(I_-\) be the side class from
+Corollary~\ref{cor:singleton-small-branch-pins-ratio-inversion}.
+If the cycle length is at least \(4\), or if \(p\in I_-\), then
+Corollary~\ref{cor:singleton-small-branch-near-vertical-axis} gives the
+stronger choice \(|(m_q)_x|<1/2\).
 \end{proof}

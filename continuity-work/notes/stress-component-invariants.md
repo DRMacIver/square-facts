@@ -152,6 +152,9 @@ Tilted-cycle branch:
   resulting local target for cycles of length at least three: some
   complementary selected axis is closer to vertical than a diagonal side
   axis;
+- `cor:singleton-small-branch-near-vertical-axis` sharpens the singleton
+  target except in the triangular \(\ell\)-winner case: the complementary
+  selected axis can be chosen with horizontal component below \(1/2\);
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
@@ -272,10 +275,14 @@ Horizontal-span branch:
    force one uniformly small complementary-run projection, and finally force
    a shallow complementary side run in horizontal-lean terms.  In cycles of
    length at least three this produces a complementary subdiagonal axis.  The
-   endpoint is now packaged by `cor:clean-tilted-cycles-three-gate-branches`:
+   endpoint is now sharpened by
+   `cor:singleton-small-branch-near-vertical-axis`, which usually improves the
+   subdiagonal conclusion to a horizontal component below \(1/2\), and is
+   packaged by `cor:clean-tilted-cycles-three-gate-branches`:
    a clean tilted cycle has a support-constrained large gate, two distinct
    small side-transition-adjacent tangency edges, or a singleton-small
-   excursion with such a subdiagonal complementary axis.
+   excursion with such a subdiagonal, usually near-vertical, complementary
+   axis.
 2. Use the monotone-flow reduction to replace cyclic all-horizontal cores by
    weighted source-to-sink path decompositions, then identify which path
    interactions can block the existing signed-path squeezing arguments.
