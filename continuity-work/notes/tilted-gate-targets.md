@@ -162,6 +162,13 @@ the side-transition vertices.
     `cor:threshold-buried-singletons-realized-exported-high-normal` leaves a
     realized high exported normal as the only local transport survivor in the
     phantom-pruned buried branch.
+11. **Exact-threshold high transport exports the singleton.**  The local gate
+    rule `cor:exact-threshold-high-transport-exports-singleton` says that if
+    an exact-threshold singleton gate has its high adjacent normal transported
+    by the side-transition square, then the singleton normal itself must be
+    exported at that endpoint and its fixed support offset has sign opposite
+    to \(\varepsilon\).  Thus exact-threshold gates do not allow both
+    incident normals to be gate-transported.
 
 The most promising first TeX lemma is a local side-transition statement:
 
@@ -195,3 +202,6 @@ case: eliminate either the exported realized high normal, or the pinned
 strict singleton support pattern.
 The exact-threshold subcase needs only the exported realized-high-normal
 branch.
+At the remaining gate where a high adjacent normal is gate-transported, the
+singleton normal is forced into the exported support-sign pattern by
+`cor:exact-threshold-high-transport-exports-singleton`.

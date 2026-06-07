@@ -427,6 +427,11 @@ What is known:
   pinned branch at the exact small threshold: if
   \(|t_p|=1/\sqrt2\), then a transition-adjacent complementary edge is
   realized, high, and exported from its side-transition square;
+- `cor:exact-threshold-high-transport-exports-singleton` records the
+  complementary exact-threshold gate rule: whenever a high adjacent normal is
+  still transported with the side-transition square, the singleton normal is
+  exported at that endpoint and has fixed support offset of sign opposite to
+  \(\varepsilon\);
 - `cor:clean-tilted-cycles-three-gate-branches` packages the resulting
   cycle-level split: every clean tilted cycle of length at least three has
   either a support-constrained large side gate, two distinct small
@@ -706,6 +711,9 @@ After phantom pruning, the current endpoint is the transport split
 high adjacent normal, or a pinned strict singleton support pattern.
 At exact singleton threshold, only the first alternative remains by
 `cor:threshold-buried-singletons-realized-exported-high-normal`.
+If the other high adjacent normal remains gate-transported, then
+`cor:exact-threshold-high-transport-exports-singleton` forces the singleton
+normal to be exported with the opposite fixed support sign at that endpoint.
 The packaged branch statement is
 `cor:clean-tilted-cycles-three-gate-branches`: every clean tilted cycle of
 length at least three must now fall into one of three explicit targets, namely

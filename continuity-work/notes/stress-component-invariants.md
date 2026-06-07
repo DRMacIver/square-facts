@@ -205,6 +205,9 @@ Tilted-cycle branch:
 - `cor:threshold-buried-singletons-realized-exported-high-normal` says that
   at the exact small threshold the pinned strict branch disappears, leaving a
   realized high exported normal;
+- `cor:exact-threshold-high-transport-exports-singleton` adds that an
+  exact-threshold gate with gate-transported high normal must export the
+  singleton normal and impose the opposite fixed support sign there;
 - relaxed one-sign scalar tilted cycles satisfying these closure and
   ratio-inversion identities exist, so the obstruction must be ruled out
   using contact-realization, transport-choice, support-offset, or compensation
