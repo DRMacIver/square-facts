@@ -743,6 +743,86 @@ left-squeezable.  This contradicts the same left-limit exclusion used in
 Proposition~\ref{prop:jump-wall-obstruction}.
 \end{proof}
 
+\begin{lemma}[Non-rising tight contacts carry horizontal work]
+\label{lem:non-rising-tight-contacts-horizontal-work}
+Let two unit squares have centers
+\[
+  P_i=(x_i,y_i),\qquad P_j=(x_j,y_j),
+\]
+and let \(n\) be a unit side-axis direction of one of the two squares.  Suppose
+that \(n\) is a tight separating axis for the two squares, oriented so that
+\[
+  (P_j-P_i)\cdot n\geq0,
+\]
+and suppose also that it is non-rising:
+\[
+  (y_j-y_i)n_y\leq0 .
+\]
+Then
+\[
+  (x_j-x_i)n_x\geq1.
+\]
+In particular \(n_x\ne0\), \(x_j\ne x_i\), and
+\[
+  |x_j-x_i|\geq1.
+\]
+\end{lemma}
+
+\begin{proof}
+For a unit square with side axes \(u,v\), the support radius in a unit
+direction \(n\) is
+\[
+  h(n)=\frac12\bigl(|u\cdot n|+|v\cdot n|\bigr).
+\]
+Since
+\[
+  |u\cdot n|^2+|v\cdot n|^2=1,
+\]
+we have \(|u\cdot n|+|v\cdot n|\geq1\), and therefore \(h(n)\geq1/2\).
+
+Tight separation gives
+\[
+  (P_j-P_i)\cdot n=h_i(n)+h_j(n)\geq1.
+\]
+Writing this dot product in coordinates and using the non-rising hypothesis,
+\[
+  (x_j-x_i)n_x
+  =
+  (P_j-P_i)\cdot n-(y_j-y_i)n_y
+  \geq
+  (P_j-P_i)\cdot n
+  \geq1.
+\]
+The final assertions follow because \(|n_x|\leq1\).
+\end{proof}
+
+\begin{corollary}[No jumps below unit width]
+\label{cor:no-jumps-below-unit-width}
+If \(\mathcal T_k\) has a left jump at \(a>0\), then
+\[
+  a\geq1 .
+\]
+\end{corollary}
+
+\begin{proof}
+Put
+\[
+  b=\mathcal T_k(a),
+  \qquad
+  c=\lim_{x\uparrow a}\mathcal T_k(x).
+\]
+Choose \(y\in[b,c)\), and choose a \(k\)-packing in \(R_{a,y}\).  By
+Corollary~\ref{cor:jump-wall-non-rising-contact}, this packing has a
+contacting pair \(i,j\) whose tight separating axes are all non-rising.  Pick
+one such tight axis \(n\).  Lemma~\ref{lem:non-rising-tight-contacts-horizontal-work}
+gives
+\[
+  |x_j-x_i|\geq1.
+\]
+But Proposition~\ref{prop:jump-wall-obstruction} says every \(k\)-packing in
+\(R_{a,y}\) has horizontal center span exactly \(a\).  Hence \(a\geq1\).
+\end{proof}
+
 \begin{corollary}[Minimal bad witnesses have a non-rising contact]
 \label{cor:minimal-bad-witnesses-have-non-rising-contact}
 Let \(P\) be the algebraic inactive-minimizer packing supplied by
@@ -776,6 +856,28 @@ is at most \(B<Y\), and it has horizontal center span exactly \(A\).  Since
 this packing at the shelf height \(Y\).  It gives the asserted contacting
 pair.  If the positive-vertical-contact criterion held for \(P\), the same
 corollary would be contradicted.
+\end{proof}
+
+\begin{corollary}[Minimal bad witnesses have unit horizontal contact span]
+\label{cor:minimal-bad-witnesses-unit-horizontal-contact-span}
+In the setting of
+Corollary~\ref{cor:minimal-bad-witnesses-have-non-rising-contact}, the
+horizontal span \(A\) of the algebraic inactive-minimizer witness satisfies
+\[
+  A\geq1 .
+\]
+More precisely, the witness contains a contacting pair of centers with
+horizontal separation at least \(1\).
+\end{corollary}
+
+\begin{proof}
+Take the non-rising contacting pair supplied by
+Corollary~\ref{cor:minimal-bad-witnesses-have-non-rising-contact}, and choose
+a tight separating side axis \(n\) for that pair.  The corollary says this
+axis is non-rising, so
+Lemma~\ref{lem:non-rising-tight-contacts-horizontal-work} gives horizontal
+separation at least \(1\).  The horizontal separation of any two centers is
+bounded above by the horizontal span \(A\).
 \end{proof}
 
 \begin{remark}[Why a global affine squeeze is not enough]

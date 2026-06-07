@@ -125,7 +125,10 @@ The useful remaining obligations are:
 4. Use the affine-squeeze diagnostics as filters.
    A minimal bad witness must have a non-rising contact
    (`cor:minimal-bad-witnesses-have-non-rising-contact`), so any candidate
-   whose contacts all rise under vertical stretch is not a survivor.
+   whose contacts all rise under vertical stretch is not a survivor.  Such a
+   contact has at least one unit of horizontal separation
+   (`lem:non-rising-tight-contacts-horizontal-work`), and therefore no jump
+   width below `1` is possible (`cor:no-jumps-below-unit-width`).
 
 5. Use exact algebraic data and resultants only as filters.
    Discriminants or resultants may locate branch walls, but a branch wall is

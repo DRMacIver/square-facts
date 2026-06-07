@@ -926,6 +926,12 @@ There is also a local affine-squeeze diagnostic:
 minimal-bad witness must contain a contact for which every tight separating
 axis is non-rising under vertical stretch.  Thus any candidate survivor cannot
 have all contacts opened by the fixed-orientation affine squeeze criterion.
+The geometric strengthening
+`lem:non-rising-tight-contacts-horizontal-work` turns such a contact into at
+least one unit of horizontal center separation.  Consequently
+`cor:no-jumps-below-unit-width` rules out all jump widths below `1`, and
+`cor:minimal-bad-witnesses-unit-horizontal-contact-span` puts the same
+unit-horizontal-contact requirement on the minimal algebraic witness.
 
 ## Current Best Attack Order
 

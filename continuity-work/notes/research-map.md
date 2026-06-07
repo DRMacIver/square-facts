@@ -314,7 +314,10 @@ The affine-squeeze diagnostic
 `cor:minimal-bad-witnesses-have-non-rising-contact` adds that such a witness
 must contain a contact whose every tight separating axis is non-rising under
 vertical stretch; otherwise the fixed-orientation affine squeeze test would
-remove it.
+remove it.  The non-rising contact is horizontally substantial:
+`lem:non-rising-tight-contacts-horizontal-work` gives horizontal center
+separation at least `1`, so `cor:no-jumps-below-unit-width` rules out jumps
+with width below `1`.
 
 ## Anti-Direction
 
