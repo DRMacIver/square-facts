@@ -13,6 +13,7 @@ and annotated without making the main book chapter larger.
 - `tex/`: LaTeX modules split from the former giant book chapter.  These files
   are now the active LaTeX source for the continuity chapter.
 - `notes/`: Markdown working notes, roadmaps, and open questions.
+- `scripts/`: read-only exploratory scripts for the continuity project.
 
 ## LaTeX Modules
 
@@ -123,6 +124,9 @@ chapter.
   external blockers and off-path spanning components in the horizontal branch.
 - `notes/open-questions.md`: local open questions and abandoned leads.
 - `notes/splitting-plan.md`: next TeX module split.
+- `notes/atlas-empirical-jump-search.md`: atlas lower-bound scan for large
+  empirical threshold drops that may indicate squeezable witness gaps, sharp
+  gradients, or possible discontinuity candidates.
 - `notes/literature-leads.md`: targeted literature pass and citation leads.
 - `notes/web-search-2026-06-07.md`: focused follow-up literature search on
   algebraic branch control, semialgebraic optimization, and hard-particle
