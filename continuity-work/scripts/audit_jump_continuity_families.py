@@ -404,6 +404,27 @@ def fallback_audit(jump: Jump, chained: dict[int, tuple[bool, float]]) -> Audit:
     )
 
 
+def with_chained_note(audit: Audit, chained: dict[int, tuple[bool, float]]) -> Audit:
+    if audit.rank not in chained:
+        return audit
+    crossed, min_width = chained[audit.rank]
+    suffix = (
+        f"; chained tightener {'crossed' if crossed else 'did not cross'} "
+        f"the left grid, min width {min_width:.12g}"
+    )
+    return Audit(
+        audit.rank,
+        audit.k,
+        audit.source,
+        audit.status,
+        audit.method,
+        audit.max_height,
+        audit.right_height,
+        audit.crossing_a,
+        audit.note + suffix,
+    )
+
+
 def audit_jump(
     jump: Jump,
     atlas,
@@ -461,13 +482,30 @@ def audit_jump(
     analytic = diagonal_chain_audit(jump, args.samples, args.endpoint_tolerance)
     if analytic is not None:
         return analytic
+    if jump.classification == "squeezable-tilted-boundary":
+        return fallback_audit(jump, chained)
+    if rotation is not None and rotation.status == "not-bridged-by-tested-family":
+        return with_chained_note(
+            Audit(
+                rotation.rank,
+                rotation.k,
+                rotation.source,
+                "no-bridge-in-rigid-rotation",
+                rotation.method,
+                rotation.max_height,
+                rotation.right_height,
+                rotation.crossing_a,
+                "selected formula witness does not bridge under rigid rotation",
+            ),
+            chained,
+        )
     if rotation is not None and rotation.status == "rigid-rotation-impossible":
         # A failed rigid-rotation test is useful for fixed-pattern sources, but
         # local tilted boundary stacks have stronger positive evidence.
         fallback = fallback_audit(jump, chained)
-        if fallback.status != "unresolved":
+        if fallback.status == "local-left-family":
             return fallback
-        return rotation
+        return with_chained_note(rotation, chained)
     if subset_rotation is not None:
         return subset_rotation
     return fallback_audit(jump, chained)
