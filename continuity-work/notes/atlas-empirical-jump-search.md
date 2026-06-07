@@ -335,6 +335,33 @@ rank  source
 19    n_boundary_stack_y:rows=3,clearance=21
 ```
 
+A height-relaxed tightener rerun from the selected boundary-stack witnesses
+also does not cross the left grid column:
+
+```sh
+python3 continuity-work/scripts/height_relaxed_bridge_probe.py \
+  --ranks 1,4,5,6,16,19 --steps 8 --seconds 2 \
+  --summary-csv build/continuity-work/height-relaxed-boundary-stacks.csv \
+  --out-dir build/continuity-work/height-relaxed-boundary-stacks
+```
+
+All 48 rows remain at the original integer width.  The best widths by rank are:
+
+```text
+rank  best width  best height      crossed left grid
+1     4.00        4.71515338941   no
+4     4.00        3.71515338941   no
+5     5.00        3.83135845680   no
+6     5.00        4.80000000000   no
+16    3.00        3.88000000000   no
+19    5.00        4.83135845680   no
+```
+
+This is negative evidence for deforming the selected boundary-stack witnesses
+across the neighbouring grid column.  It is not evidence against the separate
+tilted-boundary family, which already gives a strict but very small left
+squeeze.
+
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening gives sampled path bridges.  These are
 numerical path witnesses rather than clean branch formulas: the optimizer is
