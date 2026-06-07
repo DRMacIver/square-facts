@@ -458,6 +458,28 @@ provide a repair mechanism for the partial-open gaps.  A useful next attempt
 would need a solver that can start from overlapping sketches, or an explicit
 intermediate valid packing family.
 
+A bounded SLSQP projection probe tests the first version of such a solver on
+the smaller partial-open cases:
+
+```sh
+python3 continuity-work/scripts/partial_open_slsqp_projection_probe.py \
+  --ranks 29,30,36 --accept-tolerance 1e-5 --contact-tolerance=-1e-6 \
+  --maxiter 1000 \
+  --summary-csv build/continuity-work/partial-open-slsqp-projection-small-loose.csv
+```
+
+At each chord fraction it minimizes distance to the relabelled chord target
+subject to center bounds and sampled pairwise non-overlap constraints.  This
+gets a little farther for rank 29, but does not produce a bridge: rank 29
+reaches 4 of 20 steps before non-convergence at fraction `0.25`, with path
+margin `-1.35078624205e-5`.  Rank 30 fails to converge on the first `0.05`
+step with final margin about `-1.02414867875e-6`, and rank 36 has an invalid
+first step with margin about `-5.00829816328e-5`.  Rank 42 was not included in
+this bounded pass because the same SLSQP formulation is too slow at 23
+squares.  This is mild positive evidence that rank 29 has a nearby nonlinear
+route away from the endpoint, but still negative evidence for resolving the
+partial-open gaps by straightforward projection onto the relabelled chord.
+
 The original 6 boundary-stack jumps have explicit local left families, all
 from the tilted-boundary construction.  These rule out interpreting the right
 endpoint as a locally isolated wall for that construction, but the simple

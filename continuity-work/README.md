@@ -200,6 +200,9 @@ chapter.
 - `scripts/partial_open_tighten_waypoint_probe.py`: seeds the local tightener
   from partial-open relabelled interpolation waypoints, testing whether
   overlapping chord samples can be repaired inside the crossing rectangle.
+- `scripts/partial_open_slsqp_projection_probe.py`: bounded nonlinear
+  projection attempt for partial-open relabelled chord waypoints, using SLSQP
+  constraints for center bounds and pairwise non-overlap.
 - `scripts/construct_rank41_waypoint_path.py`: inserts and validates the
   waypoint that repairs the sampled rank 41 height-relaxed path.
 - `scripts/enumerate_subset_fits.py`: for witness-subset jump candidates,
