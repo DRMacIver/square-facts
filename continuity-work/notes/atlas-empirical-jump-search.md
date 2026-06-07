@@ -957,6 +957,32 @@ current direct LP selection is not even close to a sampled collision-free path.
 The remaining rank 4 problem is a branch-selection or continuation problem
 inside the feasible component, not just a routing problem across sampled nodes.
 
+A branch-aware sequential detour search tests this directly by treating the
+LP solution branch as part of the state.  From a reached grid node, it attempts
+neighbouring residual-angle detour nodes using the current packing as the next
+LP seed:
+
+```sh
+python3 continuity-work/scripts/boundary_stack_residual_angle_sequential_detour_search.py \
+  --ranks 4 --fraction-samples 51 --angle-samples 61 --path-samples 31 \
+  --max-expansions 1500 --write-path \
+  --summary-csv build/continuity-work/boundary-stack-residual-angle-sequential-detour-rank4.csv \
+  --out-dir build/continuity-work/boundary-stack-residual-angle-sequential-detour-rank4
+
+python3 continuity-work/scripts/boundary_stack_residual_angle_sequential_detour_search.py \
+  --ranks 5 --fraction-samples 51 --angle-samples 61 --path-samples 31 \
+  --max-expansions 1500 \
+  --summary-csv build/continuity-work/boundary-stack-residual-angle-sequential-detour-rank5.csv
+```
+
+This does not find a branch path.  Rank 4 exhausts `828` reached branch states
+without reaching the endpoint, and rank 5 exhausts `691`.  A wider but coarser
+rank 4 grid with angle range `[-0.6,0.25]` also exhausts, reaching `348` nodes.
+Thus the rank 4 detour failure is not just that independently chosen LP optima
+lie on different branches; this branch-aware neighbour search still cannot
+continue the right witness to the left endpoint in the tested two-parameter
+chart.
+
 The rank 6 endpoint obstruction is concentrated in the path rather than the
 endpoint.  A sequential waypoint probe chooses fixed-orientation LP waypoints
 at evenly spaced boundary-tilt parameters, minimizing residual-center motion

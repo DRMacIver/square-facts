@@ -109,6 +109,7 @@ def endpoint_evidence(
     reachability: dict[int, dict[str, str]],
     detour: dict[int, dict[str, str]],
     edge_path: dict[int, dict[str, str]],
+    sequential_detour: dict[int, dict[str, str]],
     rank6_best: dict[int, dict[str, str]],
     rank16_best: dict[int, dict[str, str]],
     final_repair: dict[int, dict[str, str]],
@@ -137,6 +138,13 @@ def endpoint_evidence(
         failures.append(
             f"best detour edge path found={row['path_found']}, "
             f"bottleneck {row.get('bottleneck_margin', '') or 'n/a'}"
+        )
+    if rank in sequential_detour:
+        row = sequential_detour[rank]
+        failures.append(
+            "sequential detour branch search "
+            f"{row['status']} after {row['expanded']} expansions, "
+            f"reached {row['reached_nodes']} nodes"
         )
     if rank == 6 and rank in rank6_best:
         row = rank6_best[rank]
@@ -311,6 +319,21 @@ def best_relabel_sensitivity(root: Path) -> dict[int, dict[str, str]]:
     return result
 
 
+def best_sequential_detours(root: Path) -> dict[int, dict[str, str]]:
+    rows: list[dict[str, str]] = []
+    for path in root.glob("boundary-stack-residual-angle-sequential-detour-rank*.csv"):
+        rows.extend(read_rows(path))
+    result: dict[int, dict[str, str]] = {}
+    for row in rows:
+        if not row.get("rank") or not row.get("reached_nodes"):
+            continue
+        rank = int(row["rank"])
+        current = result.get(rank)
+        if current is None or int(row["reached_nodes"]) > int(current["reached_nodes"]):
+            result[rank] = row
+    return result
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -338,6 +361,7 @@ def main() -> None:
     reachability = by_rank(root / "boundary-stack-residual-angle-reachability.csv")
     detour = by_rank(root / "boundary-stack-residual-angle-detour.csv")
     edge_path = by_rank(root / "boundary-stack-residual-angle-edge-path.csv")
+    sequential_detour = best_sequential_detours(root)
     rank6_best = {6: max(
         read_rows(root / "boundary-stack-rank6-waypoint-path-extended.csv")
         or read_rows(root / "boundary-stack-rank6-waypoint-path.csv"),
@@ -383,6 +407,7 @@ def main() -> None:
                 reachability,
                 detour,
                 edge_path,
+                sequential_detour,
                 rank6_best,
                 rank16_best,
                 final_repair,
