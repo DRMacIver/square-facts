@@ -630,6 +630,44 @@ This reaches half-path margin `-0.102827821799` and midpoint margin
 `0.58`--`0.59` obstruction needs a different branch or a multi-waypoint detour,
 not a single inserted midpoint.
 
+That obstruction was later removed by micro-step warm-start continuation.  The
+cleaned branch first repairs the interval from `0.5` to `0.52` using steps as
+small as `0.0002`, then continues in short batches through `0.6`.  The most
+delicate old segment, `0.58`--`0.59`, is replaced by separate paths
+`0.58`--`0.588`, `0.588`--`0.589`, and `0.589`--`0.59`; the last uses
+`0.0001` steps:
+
+```sh
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 29 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank29-previous-0p588-to-0p59-witnesses/rank29-forward/rank29-step002.json \
+  --restart-fraction 0.589 \
+  --seeds previous,blend-25,blend-50,chord,blend-75,extrapolated \
+  --stop-after-first-valid --verbose-attempts \
+  --fractions 0.5891,0.5892,0.5893,0.5894,0.5895,0.5896,0.5897,0.5898,0.5899,0.59 \
+  --path-samples 21 --maxiter 120 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank29-previous-0p589-to-0p59-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank29-previous-0p589-to-0p59-witnesses.csv
+
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 29 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank29-previous-0p589-to-0p59-witnesses/rank29-forward/rank29-step010.json \
+  --restart-fraction 0.59 \
+  --seeds previous,blend-25,blend-50,chord,blend-75,extrapolated \
+  --stop-after-first-valid --verbose-attempts \
+  --fractions 0.591,0.592,0.594,0.596,0.598,0.6 \
+  --path-samples 21 --maxiter 120 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank29-previous-0p59-to-0p6-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank29-previous-0p59-to-0p6-witnesses.csv
+```
+
+The helper `summarize_partial_open_sampled_paths.py` now records this as the
+chain `rank29-corrected-0-to-0p6`.  Across 18 audited subpaths and 92 sampled
+segments, the maximum span is `4.98232877277 x 0.42` and the worst margin is
+`-0.00000181854732673`, within the `2e-6` sampled-path tolerance.  This moves
+rank 29 out of the unresolved list; it is now numerical evidence for a
+continuous configuration family, not evidence of a discontinuity.
+
 A per-fraction version of the independent projection probe was then run on the
 rank 36 near-miss:
 

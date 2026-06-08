@@ -47,7 +47,93 @@ RANK30_CORRECTED_CHAIN = [
 ]
 
 
+RANK29_CORRECTED_CHAIN = [
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-forward-half-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p5-to-0p51-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p51-to-0p512-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p512-to-0p514-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p514-to-0p518-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p518-to-0p519-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p519-to-0p52-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p52-to-0p525-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p525-to-0p53-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p53-to-0p55-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p55-to-0p552-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p552-to-0p554-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p554-to-0p56-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p56-to-0p58-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p58-to-0p588-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p588-to-0p589-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p589-to-0p59-path-audit.csv"
+    ),
+    Path(
+        "build/continuity-work/"
+        "partial-open-bidirectional-continuation-rank29-previous-0p59-to-0p6-path-audit.csv"
+    ),
+]
+
+
 PARTIAL_OPEN_CHAINS = [
+    {
+        "rank": 29,
+        "name": "rank29-corrected-0-to-0p6",
+        "audit_paths": RANK29_CORRECTED_CHAIN,
+        "note": (
+            "micro-step warm-start branch gives a sampled path from fraction 0 "
+            "to 0.6; remaining negative margins are endpoint-scale numerical "
+            "contact tolerances"
+        ),
+    },
     {
         "rank": 30,
         "name": "rank30-corrected-0-to-0p5",
