@@ -122,6 +122,15 @@ struct Args {
     #[arg(long, default_value_t = 5.0)]
     progress_interval_seconds: f64,
 
+    /// Frontier work order. `ease` (default) does the cheapest packings first
+    /// so the search makes steady progress; `jump` does the largest apparent
+    /// boundary jumps first (the candidate discontinuities) -- but since a large
+    /// jump is a tight, hard-to-pack near-threshold configuration, jump order
+    /// certifies very little early on. Chains are seeded at the apparent jumps
+    /// in either mode, so discontinuities are investigated regardless of order.
+    #[arg(long, default_value = "ease")]
+    order: String,
+
     /// Search for contained packings instead of centers-in-rectangle.
     #[arg(long)]
     contained: bool,
@@ -229,6 +238,11 @@ fn run() -> Result<()> {
 
     // Build seed widths per count, restricted to the swept range.
     let eps = GRID_STEP / 2.0;
+    // Apparent-jump table drives both the seed placement (seed a chain at each
+    // apparent discontinuity) and the work ordering (biggest jump first).
+    let jumps = atlas.jump_table(&counts);
+    const JUMP_SEED_THRESHOLD: i32 = 2; // grid cells (0.02) of boundary movement
+
     let mut seed_widths: HashMap<usize, Vec<f64>> = HashMap::new();
     for &k in &counts {
         let widths: Vec<f64> = atlas
@@ -241,7 +255,15 @@ fn run() -> Result<()> {
             eprintln!("count k={k}: no feasible widths in range; skipping");
             continue;
         }
+        // Always seed the extremes; seed each apparent jump so a chain starts
+        // right at the discontinuity; optionally add a coarse stride.
         let mut seeds = vec![widths[0], *widths.last().unwrap()];
+        seeds.extend(
+            jumps
+                .peak_widths(k, JUMP_SEED_THRESHOLD)
+                .into_iter()
+                .filter(|&a| a >= a_min - eps && a <= a_max + eps),
+        );
         if args.seed_stride > 0 {
             for (j, &a) in widths.iter().enumerate() {
                 if j % args.seed_stride == 0 {
@@ -290,6 +312,7 @@ fn run() -> Result<()> {
     };
     let tracer = Tracer {
         atlas: &atlas,
+        jumps: &jumps,
         sink: &logger,
         cfg: trace_cfg,
     };
@@ -302,6 +325,11 @@ fn run() -> Result<()> {
         // A worker may overrun its claim by at most one feasibility probe;
         // reclaim only well after that so active claims are never stolen.
         lease_grace: Duration::from_secs_f64(args.per_claim_seconds + 60.0),
+        jump_first: match args.order.as_str() {
+            "ease" => false,
+            "jump" => true,
+            other => bail!("--order must be 'ease' or 'jump', got {other:?}"),
+        },
     };
     // No --seconds means run until idle; use a far-future deadline so the
     // wall-clock check never fires and termination is driven by idleness.
@@ -310,7 +338,7 @@ fn run() -> Result<()> {
             .seconds
             .map(Duration::from_secs_f64)
             .unwrap_or_else(|| Duration::from_secs(10 * 365 * 24 * 3600));
-    let shared = Shared::new(seed_widths, deadline, sched_cfg, &atlas);
+    let shared = Shared::new(seed_widths, deadline, sched_cfg, &jumps);
     let started = Instant::now();
     let jobs = args.jobs.max(1);
     let status_interval = Duration::from_secs_f64(args.status_interval_seconds);

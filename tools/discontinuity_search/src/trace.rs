@@ -7,9 +7,9 @@
 //! bridged within `0.01` in *either* coordinate, even as the step shrinks to a
 //! floor, we emit a candidate-discontinuity bracket.
 
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
-use crate::atlas::Atlas;
+use crate::atlas::{Atlas, JumpTable};
 use crate::cert::{self, CertResult};
 use crate::geometry::{clamp_contained, score, Square};
 use crate::search::{anneal, best_lattice_candidate, Arrangement, SearchParams};
@@ -140,6 +140,7 @@ fn derive_seed(base: u64, k: usize, a: f64, b: f64, nonce: u64) -> u64 {
 /// The tracer holds shared, read-only context.
 pub struct Tracer<'a> {
     pub atlas: &'a Atlas,
+    pub jumps: &'a JumpTable,
     pub sink: &'a (dyn PackingSink + 'a),
     pub cfg: TraceConfig,
 }
@@ -269,6 +270,10 @@ impl<'a> Tracer<'a> {
         cold: bool,
     ) -> Option<(BoundaryPoint, bool)> {
         let (find_budget, probe_budget) = self.budgets(k, cold);
+        // Bound the whole first-feasible search to `find_budget` so a hard seed
+        // fails fast and the scheduler can back off, rather than burning the
+        // entire claim retrying.
+        let find_deadline = deadline.min(Instant::now() + Duration::from_secs_f64(find_budget));
         let mut lo = 0.0_f64;
         let mut hi = seed.b.max(0.0);
         if let Some(br) = self.atlas.bracket_for_width(k as i32, a) {
@@ -276,7 +281,7 @@ impl<'a> Tracer<'a> {
             hi = hi.max(br.hi);
         }
         let (mut best_b, mut best_sq, mut best_cert) =
-            self.ensure_feasible_height(k, a, hi, &seed.squares, nonce, deadline, find_budget)?;
+            self.ensure_feasible_height(k, a, hi, &seed.squares, nonce, find_deadline, find_budget)?;
         hi = best_b;
         if lo > hi {
             lo = 0.0;
@@ -318,6 +323,7 @@ impl<'a> Tracer<'a> {
         cold: bool,
     ) -> Option<(BoundaryPoint, bool)> {
         let (find_budget, probe_budget) = self.budgets(k, cold);
+        let find_deadline = deadline.min(Instant::now() + Duration::from_secs_f64(find_budget));
         let max_a = self.cfg.a_max;
         let mut lo = self.cfg.a_min.max(0.0);
         let mut hi = seed.a.max(lo);
@@ -326,15 +332,15 @@ impl<'a> Tracer<'a> {
             hi = hi.max(br.hi);
         }
         hi = hi.min(max_a);
-        // Raise hi (wider rectangle) until feasible.
+        // Raise hi (wider rectangle) until feasible, bounded by find_deadline.
         let mut feasible = None;
         let mut probe_hi = hi;
         for _ in 0..32 {
-            if Instant::now() >= deadline {
+            if Instant::now() >= find_deadline {
                 return None;
             }
             if let Some((sq, cert)) =
-                self.feas(k, probe_hi, b, Some(&seed.squares), nonce, deadline, find_budget)
+                self.feas(k, probe_hi, b, Some(&seed.squares), nonce, find_deadline, find_budget)
             {
                 feasible = Some((probe_hi, sq, cert));
                 break;
@@ -557,25 +563,28 @@ impl<'a> Tracer<'a> {
         }
     }
 
-    /// Find an initial boundary point at width `a` to seed a chain.  Uses the
-    /// atlas bracket and a trivial single-square seed; this is only the first
-    /// point, after which continuation takes over.
+    /// Find an initial boundary point at width `a` to seed a chain.  `warm` is
+    /// an optional known-good `k`-square packing (from a nearby already-traced
+    /// chain of the same count, or bootstrapped from count `k-1`); when present
+    /// the search polishes it rather than cold-starting from the lattice
+    /// construction.  Only the very first packing discovered for a count is ever
+    /// genuinely cold.
     pub fn initial_boundary(
         &self,
         k: usize,
         a: f64,
         deadline: Instant,
+        warm: Option<&[Square]>,
     ) -> Option<(BoundaryPoint, bool)> {
         let br = self.atlas.bracket_for_width(k as i32, a)?;
-        // Seed with a degenerate point at the atlas feasible height; the search
-        // builds its own lattice/random seed when no continuation is given.
+        let cold = warm.is_none();
         let seed = BoundaryPoint {
             a,
             b: br.hi,
-            squares: Vec::new(),
+            squares: warm.map(|w| w.to_vec()).unwrap_or_default(),
             cert: empty_cert(a, br.hi),
         };
-        self.boundary_b_at_a(k, a, &seed, 0, deadline, true)
+        self.boundary_b_at_a(k, a, &seed, 0, deadline, cold)
     }
 }
 

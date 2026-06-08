@@ -5,6 +5,7 @@
 //! search: which widths have `T_k(a) <= 5`, and a starting bisection bracket for
 //! the boundary height at each width.  The tool never writes the atlas back.
 
+use std::collections::HashMap;
 use std::fs;
 use std::path::Path;
 
@@ -22,6 +23,58 @@ pub struct Atlas {
     /// Number of `a` columns (and `b` rows; the grid is square).
     a_count: usize,
     b_count: usize,
+}
+
+/// Per-count apparent-jump magnitudes of the lower-bound boundary curve,
+/// indexed by width column. Used to prioritise tracing the steepest
+/// (most discontinuity-like) parts of each threshold first.
+pub struct JumpTable {
+    per_k: HashMap<usize, Vec<i32>>,
+}
+
+impl JumpTable {
+    /// Apparent boundary jump (in grid cells) for count `k` at width `a`.
+    pub fn jump(&self, k: usize, a: f64) -> i32 {
+        match self.per_k.get(&k) {
+            Some(column) => {
+                let i = coord_to_index(a, column.len());
+                column.get(i).copied().unwrap_or(0)
+            }
+            None => 0,
+        }
+    }
+
+    /// Widths that are local maxima of the apparent jump for count `k`, at least
+    /// `threshold` grid cells tall -- i.e. the apparent discontinuities to seed
+    /// chains at.  Always returns at least the single largest jump if any
+    /// positive jump exists.  Nearby peaks (within ~0.03) are de-duplicated.
+    pub fn peak_widths(&self, k: usize, threshold: i32) -> Vec<f64> {
+        let column = match self.per_k.get(&k) {
+            Some(c) => c,
+            None => return Vec::new(),
+        };
+        let n = column.len();
+        let mut peaks: Vec<f64> = Vec::new();
+        let mut argmax = (0usize, i32::MIN);
+        for i in 0..n {
+            let v = column[i];
+            if v > argmax.1 {
+                argmax = (i, v);
+            }
+            let left = if i > 0 { column[i - 1] } else { i32::MIN };
+            let right = if i + 1 < n { column[i + 1] } else { i32::MIN };
+            if v > 0 && v >= threshold && v >= left && v >= right {
+                let a = i as f64 * GRID_STEP;
+                if peaks.last().map_or(true, |&p| a - p > 0.03) {
+                    peaks.push(a);
+                }
+            }
+        }
+        if peaks.is_empty() && argmax.1 > 0 {
+            peaks.push(argmax.0 as f64 * GRID_STEP);
+        }
+        peaks
+    }
 }
 
 /// A bisection bracket `(b_lo, b_hi)` for the boundary height at a width:
@@ -111,14 +164,6 @@ impl Atlas {
         index_to_coord(self.b_count - 1)
     }
 
-    /// The atlas gap `upper - lower` at the grid cell nearest `(a, b)`.  Large
-    /// values mark loose cells where an improving packing is easy to find.
-    pub fn gap_at(&self, a: f64, b: f64) -> i32 {
-        let i = coord_to_index(a, self.a_count);
-        let j = coord_to_index(b, self.b_count);
-        self.upper[i][j].saturating_sub(self.lower[i][j]).max(0)
-    }
-
     /// Largest lower bound recorded anywhere in the grid.
     pub fn max_lower(&self) -> i32 {
         self.lower
@@ -168,6 +213,42 @@ impl Atlas {
             }
         }
         Some(Bracket { lo, hi })
+    }
+
+    /// Build per-count tables of the *apparent jump* in the lower-bound
+    /// boundary curve: for each width column, how far (in grid cells) the
+    /// boundary height `min{ j : lower >= k }` moves to its neighbouring column.
+    /// Large values mark the near-vertical steps in `T_k` that look like
+    /// discontinuities -- the cells this search most wants to investigate first.
+    pub fn jump_table(&self, counts: &[usize]) -> JumpTable {
+        let mut per_k: HashMap<usize, Vec<i32>> = HashMap::new();
+        for &k in counts {
+            let ki = k as i32;
+            // Boundary height index per column (i64::MAX where k is infeasible
+            // at height <= 5).
+            let mut boundary: Vec<i64> = vec![i64::MAX; self.a_count];
+            for (i, row) in self.lower.iter().enumerate() {
+                if let Some(j) = row.iter().position(|&v| v >= ki) {
+                    boundary[i] = j as i64;
+                }
+            }
+            let mut jumps = vec![0i32; self.a_count];
+            for i in 0..self.a_count {
+                if boundary[i] == i64::MAX {
+                    continue;
+                }
+                let mut m = 0i64;
+                if i > 0 && boundary[i - 1] != i64::MAX {
+                    m = m.max((boundary[i] - boundary[i - 1]).abs());
+                }
+                if i + 1 < self.a_count && boundary[i + 1] != i64::MAX {
+                    m = m.max((boundary[i] - boundary[i + 1]).abs());
+                }
+                jumps[i] = m as i32;
+            }
+            per_k.insert(k, jumps);
+        }
+        JumpTable { per_k }
     }
 
     /// Bisection bracket for the boundary *width* of count `k` at the grid

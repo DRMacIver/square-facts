@@ -73,10 +73,22 @@ first-feasible search budget at a fresh seed; both scale up with `k`),
 Tracing is split into a **cold** phase (find the first certified `k`-packing at
 a seed width, the expensive part, governed by `--cold-seconds`) and **warm**
 continuation (each subsequent boundary point is seeded from its neighbour and is
-cheap). Budgets scale with `k` because denser packings need more annealing.
+cheap). Cold starts are minimised: a fresh chain warm-starts from a known
+same-count packing when one exists, otherwise bootstraps from the count below by
+adding a square, so only the very first packing found for a count is genuinely
+cold. Budgets scale with `k` because denser packings need more annealing.
 Reaching high-`k` regions and *improving* loose atlas bounds there is limited by
 how well the annealer can pack — it will match/extend known constructions near
 its frontier but will not, on its own, beat hard record packings.
+
+**Seeding and order.** Chains are seeded at the *apparent jumps* of each
+threshold (the near-vertical steps in `T_k`, i.e. the candidate discontinuities)
+as well as the range extremes and an optional `--seed-stride`. `--order ease`
+(default) works the cheapest packings first so the search makes steady progress;
+`--order jump` works the largest apparent jumps first. Note a large jump is a
+tight near-threshold packing and so is *hard* to certify — `--order jump`
+therefore certifies very little early on. Because chains are seeded at the jumps
+in either mode, the discontinuities are investigated regardless of order.
 
 ## Output (`--log-dir`)
 

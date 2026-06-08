@@ -5,9 +5,10 @@
 //! claim a pending frontier, work it for a bounded time, then commit (advance,
 //! finish, or block) or requeue.  Chains seeded from different widths merge when
 //! their accepted points fall within the max-norm box.  Workers pick the
-//! easiest pending frontier first (smallest count k, then least-failed, then
-//! loosest atlas cell); shutdown is by idleness or an optional wall-clock
-//! deadline.  No extra dependencies are used.
+//! pending frontier with the largest apparent boundary jump first (the
+//! steepest, most discontinuity-like parts), backing off frontiers that keep
+//! failing; shutdown is by idleness or an optional wall-clock deadline.  No
+//! extra dependencies are used.
 
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -18,18 +19,10 @@ use rand::{Rng, SeedableRng};
 use rand_xoshiro::Xoshiro256PlusPlus;
 use serde_json::json;
 
-use crate::atlas::Atlas;
+use crate::atlas::JumpTable;
+use crate::geometry::Square;
 use crate::log::Logger;
 use crate::trace::{BoundaryPoint, Direction, StepResult, Tracer};
-
-/// Atlas-gap priority for a seed frontier at width `a` and count `k`: the gap
-/// at the cell where the boundary is expected (the first feasible height).
-fn seed_priority(atlas: &Atlas, k: usize, a: f64) -> i32 {
-    atlas
-        .bracket_for_width(k as i32, a)
-        .map(|br| atlas.gap_at(a, br.hi))
-        .unwrap_or(0)
-}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum FrontierState {
@@ -60,10 +53,9 @@ struct Frontier {
     state: FrontierState,
     lease_deadline: Instant,
     job: Job,
-    /// Atlas gap (`upper - lower`) at this frontier's cell, used as a secondary
-    /// tie-break (loosest cell first) within a count k. Note the gap grows with
-    /// k, so it must not be the primary key or workers fixate on the hardest
-    /// high-k cells.
+    /// Apparent jump (in grid cells) of the lower-bound boundary curve at this
+    /// frontier's width and count: the magnitude of the near-vertical step in
+    /// `T_k` it is tracing. Larger = more discontinuity-like, traced first.
     priority: i32,
 }
 
@@ -76,15 +68,46 @@ pub struct SchedConfig {
     pub max_norm: f64,
     pub max_attempts: u32,
     pub lease_grace: Duration,
+    /// When true, order fresh frontiers by largest apparent jump first;
+    /// otherwise by smallest count k (easiest) first.
+    pub jump_first: bool,
 }
 
 struct State {
     frontiers: Vec<Frontier>,
     pending: Vec<usize>,
     accepted: HashMap<usize, Vec<(f64, f64, u64)>>,
+    /// Most recent accepted packing per count, used to warm-start fresh chain
+    /// seeds (and, via `k-1`, to bootstrap a count from the one below) so the
+    /// only genuinely cold search is the first packing ever found for a count.
+    best: HashMap<usize, (f64, Vec<Square>)>,
     uf: Vec<u64>,
     leased: usize,
     next_frontier_epoch: u64,
+}
+
+impl State {
+    /// A warm `k`-square seed packing for a fresh chain at count `k`: prefer a
+    /// known same-count packing; otherwise bootstrap from count `k-1` by adding
+    /// one square (the annealer resolves the overlap).
+    fn warm_seed(&self, k: usize) -> Option<Vec<Square>> {
+        if let Some((_, squares)) = self.best.get(&k) {
+            return Some(squares.clone());
+        }
+        if k >= 2 {
+            if let Some((_, squares)) = self.best.get(&(k - 1)) {
+                let mut v = squares.clone();
+                let extra = v.first().copied().unwrap_or(Square {
+                    x: 0.0,
+                    y: 0.0,
+                    theta: 0.0,
+                });
+                v.push(extra);
+                return Some(v);
+            }
+        }
+        None
+    }
 }
 
 impl State {
@@ -162,14 +185,14 @@ impl Shared {
         seed_widths: HashMap<usize, Vec<f64>>,
         deadline: Instant,
         cfg: SchedConfig,
-        atlas: &Atlas,
+        jumps: &JumpTable,
     ) -> Shared {
         let mut frontiers = Vec::new();
         let mut pending = Vec::new();
         for (k, widths) in seed_widths {
             for a in widths {
                 let idx = frontiers.len();
-                let priority = seed_priority(atlas, k, a);
+                let priority = jumps.jump(k, a);
                 frontiers.push(Frontier {
                     k,
                     chain: u64::MAX, // assigned when the seed produces a point
@@ -188,6 +211,7 @@ impl Shared {
                 frontiers,
                 pending,
                 accepted: HashMap::new(),
+                best: HashMap::new(),
                 uf: Vec::new(),
                 leased: 0,
                 next_frontier_epoch: 0,
@@ -304,6 +328,9 @@ struct Claim {
     attempts: u32,
     job: Job,
     claim_deadline: Instant,
+    /// Warm seed packing for a Seed job (None for Step jobs, which warm-start
+    /// from their own endpoint).
+    warm: Option<Vec<Square>>,
 }
 
 /// One worker thread.  Loops claiming, working, and committing until the
@@ -331,17 +358,20 @@ pub fn worker_loop(worker: usize, tracer: &Tracer, logger: &Logger, shared: &Sha
                 let (guard, _) = shared.cv.wait_timeout(st, wait).unwrap();
                 st = guard;
             }
-            // Easiest-first selection.  The atlas gap (upper - lower) grows with
-            // the count k -- the loosest cells are the *hardest* high-k packings
-            // -- so ordering by gap alone makes every worker fixate on cells the
-            // cold search can never pack.  Instead pick the smallest k (cheapest
-            // to pack, so a fresh chain actually gets going), then the
-            // least-failed frontier (so a stuck one yields), then the largest
-            // gap (loosest cell, most improvement potential), with a random
-            // tie-break so workers spread out.
+            // `attempts` is always the primary key so a frontier that keeps
+            // failing yields to fresher ones (no worker grinds one cell). Then
+            // either smallest k first (ease: steady progress) or largest jump
+            // first (investigate the steepest, most discontinuity-like cells,
+            // which are also the hardest to pack). The remaining field breaks
+            // ties.
+            let jump_first = cfg.jump_first;
             let key = |fidx: usize| {
                 let f = &st.frontiers[fidx];
-                (f.k, f.attempts, -f.priority)
+                if jump_first {
+                    (f.attempts, -f.priority, f.k as i32)
+                } else {
+                    (f.attempts, f.k as i32, -f.priority)
+                }
             };
             let best_key = st.pending.iter().map(|&fidx| key(fidx)).min().unwrap();
             let best_positions: Vec<usize> = st
@@ -363,6 +393,11 @@ pub fn worker_loop(worker: usize, tracer: &Tracer, logger: &Logger, shared: &Sha
                 f.lease_deadline = claim_deadline;
                 f.epoch = epoch;
             }
+            let k = st.frontiers[idx].k;
+            let warm = match &st.frontiers[idx].job {
+                Job::Seed { .. } => st.warm_seed(k),
+                Job::Step { .. } => None,
+            };
             let f = &st.frontiers[idx];
             Claim {
                 idx,
@@ -372,12 +407,14 @@ pub fn worker_loop(worker: usize, tracer: &Tracer, logger: &Logger, shared: &Sha
                 attempts: f.attempts,
                 job: f.job.clone(),
                 claim_deadline,
+                warm,
             }
         };
 
         match claim.job.clone() {
             Job::Seed { a } => {
-                let result = tracer.initial_boundary(claim.k, a, claim.claim_deadline);
+                let result =
+                    tracer.initial_boundary(claim.k, a, claim.claim_deadline, claim.warm.as_deref());
                 commit_seed(tracer, logger, shared, &claim, result);
             }
             Job::Step {
@@ -420,6 +457,7 @@ fn commit_seed(
                 .entry(claim.k)
                 .or_default()
                 .push((bp.a, bp.b, chain));
+            st.best.insert(claim.k, (bp.a, bp.squares.clone()));
             let a_min = _tracer.cfg.a_min;
             let a_max = _tracer.cfg.a_max;
             const EDGE_EPS: f64 = 1.0e-6;
@@ -429,7 +467,7 @@ fn commit_seed(
                 if at_edge {
                     continue;
                 }
-                let priority = _tracer.atlas.gap_at(bp.a, bp.b);
+                let priority = _tracer.jumps.jump(claim.k, bp.a);
                 let fidx = st.frontiers.len();
                 st.frontiers.push(Frontier {
                     k: claim.k,
@@ -510,11 +548,12 @@ fn commit_step(
                 .entry(claim.k)
                 .or_default()
                 .push((point.a, point.b, claim.chain));
+            st.best.insert(claim.k, (point.a, point.squares.clone()));
             if met {
                 st.frontiers[claim.idx].state = FrontierState::Done;
             } else {
                 let next_step = (max_norm_to_prev * 1.5).clamp(cfg.step_floor, cfg.max_norm);
-                let priority = tracer.atlas.gap_at(point.a, point.b);
+                let priority = tracer.jumps.jump(claim.k, point.a);
                 st.frontiers[claim.idx].attempts = 0;
                 st.frontiers[claim.idx].job = Job::Step {
                     endpoint: point,
