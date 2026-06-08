@@ -33,6 +33,7 @@ pub struct Logger {
     inner: Mutex<Inner>,
     total_certs: AtomicU64,
     next_id: AtomicU64,
+    disc_count: AtomicU64,
 }
 
 fn num(text: &str) -> Value {
@@ -60,11 +61,16 @@ impl Logger {
             }),
             total_certs: AtomicU64::new(0),
             next_id: AtomicU64::new(0),
+            disc_count: AtomicU64::new(0),
         })
     }
 
     pub fn total_certs(&self) -> u64 {
         self.total_certs.load(Ordering::Relaxed)
+    }
+
+    pub fn discontinuities(&self) -> u64 {
+        self.disc_count.load(Ordering::Relaxed)
     }
 
     fn k_dir(&self, k: usize) -> PathBuf {
@@ -230,6 +236,15 @@ impl Logger {
         let w = inner.discontinuities.get_mut(&k).unwrap();
         writeln!(w, "{line}")?;
         w.flush()?;
+        drop(inner);
+
+        self.disc_count.fetch_add(1, Ordering::Relaxed);
+        let a_lo = gap.below.a.min(gap.across.a);
+        let a_hi = gap.below.a.max(gap.across.a);
+        println!(
+            "  >>> k={k} {} a in [{a_lo:.4}, {a_hi:.4}] gap_a={:.4} gap_b={:.4} (witnesses {below_rel}, {across_rel})",
+            gap.verdict, gap.gap_a, gap.gap_b
+        );
         Ok(())
     }
 

@@ -108,9 +108,13 @@ struct Args {
     #[arg(long, default_value_t = 1)]
     search_seed: u64,
 
-    /// Status flush cadence.
+    /// Status-file flush cadence.
     #[arg(long, default_value_t = 30.0)]
     status_interval_seconds: f64,
+
+    /// Stdout progress-heartbeat cadence (0 disables heartbeats).
+    #[arg(long, default_value_t = 5.0)]
+    progress_interval_seconds: f64,
 
     /// Search for contained packings instead of centers-in-rectangle.
     #[arg(long)]
@@ -303,11 +307,27 @@ fn run() -> Result<()> {
             .collect();
 
         let mut last_status = Instant::now();
-        // Write an initial status immediately.
+        let mut last_progress = Instant::now();
+        let progress_interval = Duration::from_secs_f64(args.progress_interval_seconds);
+        let heartbeats = args.progress_interval_seconds > 0.0;
+        // Write an initial status immediately and announce we are underway.
         let _ = logger.write_status(&shared.status_snapshot(started, jobs, logger.total_certs()));
+        if heartbeats {
+            println!(
+                "{}",
+                shared.progress_line(started, logger.total_certs(), logger.discontinuities())
+            );
+        }
         loop {
-            thread::sleep(Duration::from_millis(500));
+            thread::sleep(Duration::from_millis(250));
             let now = Instant::now();
+            if heartbeats && now.duration_since(last_progress) >= progress_interval {
+                println!(
+                    "{}",
+                    shared.progress_line(started, logger.total_certs(), logger.discontinuities())
+                );
+                last_progress = now;
+            }
             if now.duration_since(last_status) >= status_interval {
                 let _ = logger
                     .write_status(&shared.status_snapshot(started, jobs, logger.total_certs()));

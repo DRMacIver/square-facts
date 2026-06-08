@@ -235,6 +235,43 @@ impl Shared {
     }
 }
 
+impl Shared {
+    /// A compact one-line progress summary for stdout heartbeats.
+    pub fn progress_line(&self, started: Instant, total_certs: u64, disc: u64) -> String {
+        let st = self.state.lock().unwrap();
+        let accepted: usize = st.accepted.values().map(|v| v.len()).sum();
+        let mut blocked = 0usize;
+        let mut done = 0usize;
+        let mut f_pending = 0usize;
+        let mut f_leased = 0usize;
+        let mut active_k = std::collections::HashSet::new();
+        let mut all_k = std::collections::HashSet::new();
+        for f in &st.frontiers {
+            all_k.insert(f.k);
+            match f.state {
+                FrontierState::Blocked => blocked += 1,
+                FrontierState::Done => done += 1,
+                FrontierState::Pending => {
+                    f_pending += 1;
+                    active_k.insert(f.k);
+                }
+                FrontierState::Leased => {
+                    f_leased += 1;
+                    active_k.insert(f.k);
+                }
+            }
+        }
+        format!(
+            "[t={:.0}s] certs={total_certs} accepted={accepted} \
+             frontiers(pending={f_pending} leased={f_leased} done={done} blocked={blocked}) \
+             k_active={}/{} candidates={disc}",
+            started.elapsed().as_secs_f64(),
+            active_k.len(),
+            all_k.len(),
+        )
+    }
+}
+
 struct Claim {
     idx: usize,
     epoch: u64,
