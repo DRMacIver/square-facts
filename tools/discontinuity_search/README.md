@@ -81,6 +81,15 @@ Reaching high-`k` regions and *improving* loose atlas bounds there is limited by
 how well the annealer can pack — it will match/extend known constructions near
 its frontier but will not, on its own, beat hard record packings.
 
+**Where it searches.** By default the tool only traces counts/widths the atlas
+leaves **unresolved** (`lower < k <= upper`) — these are the only cells where
+tracing `T_k` can find a new lower bound or a discontinuity. Counts the atlas
+already pins down exactly (e.g. `k <= 4`, whose thresholds are proven) are
+skipped entirely, and a chain stops as soon as it marches into a cell the atlas
+already resolves. (Without this, the search drowns in the trivial low-`k`
+boundaries and never reaches the interesting region.) Pass `--k` to override the
+count selection.
+
 **Known packings / resume.** At startup the tool ingests already-known
 packings to warm-start chains: the committed witness directory
 (`witnesses/candidates`, or `s_witnesses/candidates` when `--contained`) and

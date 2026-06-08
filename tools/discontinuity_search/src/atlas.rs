@@ -174,6 +174,40 @@ impl Atlas {
             .unwrap_or(0)
     }
 
+    /// Largest finite upper bound recorded anywhere in the grid.
+    pub fn max_upper(&self) -> i32 {
+        self.upper
+            .iter()
+            .flat_map(|row| row.iter())
+            .copied()
+            .filter(|&u| u != i32::MAX)
+            .max()
+            .unwrap_or(0)
+    }
+
+    /// Atlas lower bound at the grid cell nearest `(a, b)`.
+    pub fn lower_at(&self, a: f64, b: f64) -> i32 {
+        let i = coord_to_index(a, self.a_count);
+        let j = coord_to_index(b, self.b_count);
+        self.lower[i][j]
+    }
+
+    /// Width indices that have at least one cell where count `k` is unresolved
+    /// (`lower < k <= upper`) -- the only widths where tracing `T_k` can find a
+    /// new lower bound or a discontinuity.
+    pub fn unresolved_widths(&self, k: i32) -> Vec<usize> {
+        (0..self.a_count)
+            .filter(|&i| (0..self.b_count).any(|j| self.lower[i][j] < k && self.upper[i][j] >= k))
+            .collect()
+    }
+
+    /// Counts that are unresolved somewhere in the grid (so worth tracing).
+    pub fn unresolved_counts(&self) -> Vec<i32> {
+        (1..=self.max_upper())
+            .filter(|&k| !self.unresolved_widths(k).is_empty())
+            .collect()
+    }
+
     /// Smallest `b` index at width `a_index` with `lower >= k`, if any (so `k`
     /// squares are recorded feasible there at height `<= 5`).
     fn first_feasible_b_index(&self, k: i32, a_index: usize) -> Option<usize> {
@@ -181,7 +215,9 @@ impl Atlas {
     }
 
     /// The set of width indices where `T_k(a) <= 5`, i.e. some `b <= 5` records
-    /// `lower >= k`.
+    /// `lower >= k`.  (Retained for tests / reference; the search now seeds from
+    /// [`Atlas::unresolved_widths`].)
+    #[allow(dead_code)]
     pub fn feasible_widths(&self, k: i32) -> Vec<usize> {
         (0..self.a_count)
             .filter(|&a_index| self.first_feasible_b_index(k, a_index).is_some())
@@ -189,6 +225,7 @@ impl Atlas {
     }
 
     /// All counts `k` (from 1 up) that have at least one feasible width.
+    #[allow(dead_code)]
     pub fn feasible_counts(&self) -> Vec<i32> {
         let max_k = self.max_lower();
         (1..=max_k)

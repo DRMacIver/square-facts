@@ -235,7 +235,10 @@ fn run() -> Result<()> {
 
     let counts = match &args.k {
         Some(spec) => parse_counts(spec)?,
-        None => atlas.feasible_counts().into_iter().map(|k| k as usize).collect(),
+        // Default: only counts that are unresolved (lower < k <= upper)
+        // somewhere -- tracing a count the atlas already pins down exactly
+        // (e.g. k <= 4) can never find a new bound or a discontinuity.
+        None => atlas.unresolved_counts().into_iter().map(|k| k as usize).collect(),
     };
 
     // Build seed widths per count, restricted to the swept range.
@@ -247,14 +250,16 @@ fn run() -> Result<()> {
 
     let mut seed_widths: HashMap<usize, Vec<f64>> = HashMap::new();
     for &k in &counts {
+        // Only seed where count k is actually unresolved; resolved widths can
+        // only re-confirm what the atlas already knows.
         let widths: Vec<f64> = atlas
-            .feasible_widths(k as i32)
+            .unresolved_widths(k as i32)
             .into_iter()
             .map(|i| i as f64 * GRID_STEP)
             .filter(|&a| a >= a_min - eps && a <= a_max + eps)
             .collect();
         if widths.is_empty() {
-            eprintln!("count k={k}: no feasible widths in range; skipping");
+            eprintln!("count k={k}: no unresolved widths in range; skipping");
             continue;
         }
         // Always seed the extremes; seed each apparent jump so a chain starts

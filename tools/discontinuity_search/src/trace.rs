@@ -430,6 +430,11 @@ impl<'a> Tracer<'a> {
                     }
                     let db = (pt.b - prev.b).abs();
                     if db <= max_norm {
+                        // Stop if the chain has marched into territory the atlas
+                        // already resolves for k (only re-confirmation possible).
+                        if self.atlas.lower_at(pt.a, pt.b) >= k as i32 {
+                            return StepResult::Exhausted;
+                        }
                         return StepResult::Advanced {
                             max_norm_to_prev: step.max(db),
                             point: pt,
@@ -479,6 +484,9 @@ impl<'a> Tracer<'a> {
                     }
                     let da = (pt.a - prev.a).abs();
                     if da <= max_norm {
+                        if self.atlas.lower_at(pt.a, pt.b) >= k as i32 {
+                            return StepResult::Exhausted;
+                        }
                         return StepResult::Advanced {
                             max_norm_to_prev: bstep.max(da),
                             point: pt,
