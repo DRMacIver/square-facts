@@ -826,6 +826,94 @@ endpoint, but the earlier saved
 obstruction in this labelled continuation model; the remaining issue is path
 interpolation, especially in the earlier `0`--`0.3` prefix.
 
+The bad prefix was later traced to an overly coarse branch jump.  Re-running
+the warm-start continuation on smaller fractions and then staying on the
+corrected branch gives a full sampled path from the left endpoint to the
+midpoint:
+
+```sh
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 30 --directions forward \
+  --seeds previous,blend-25,blend-50,chord,blend-75,extrapolated \
+  --stop-after-first-valid \
+  --fractions 0.01,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.1 \
+  --path-samples 21 --maxiter 500 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-fine-0-to-0p1-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-fine-0-to-0p1-witnesses.csv
+
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 30 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank30-fine-0-to-0p1-witnesses/rank30-forward/rank30-step010.json \
+  --restart-fraction 0.1 \
+  --seeds previous,chord,blend-25,blend-50 --stop-after-first-valid \
+  --fractions 0.11 \
+  --path-samples 21 --maxiter 120 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-fine-0p1-to-0p11-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-fine-0p1-to-0p11-witnesses.csv
+
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 30 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank30-fine-0p1-to-0p11-witnesses/rank30-forward/rank30-step001.json \
+  --restart-fraction 0.11 \
+  --seeds previous,blend-25,blend-50,chord,blend-75,extrapolated \
+  --stop-after-first-valid \
+  --fractions 0.12,0.13,0.14,0.15,0.16,0.17 \
+  --path-samples 21 --maxiter 250 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-corrected-0p11-to-0p17-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-corrected-0p11-to-0p17-witnesses.csv
+
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 30 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank30-corrected-0p11-to-0p17-witnesses/rank30-forward/rank30-step006.json \
+  --restart-fraction 0.17 \
+  --seeds previous,blend-25,blend-50,chord,blend-75,extrapolated \
+  --stop-after-first-valid \
+  --fractions 0.171,0.172,0.173,0.174,0.175,0.176,0.177,0.178,0.179,0.18 \
+  --path-samples 21 --maxiter 250 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-corrected-0p17-to-0p18-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-corrected-0p17-to-0p18-witnesses.csv
+
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 30 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank30-corrected-0p17-to-0p18-witnesses/rank30-forward/rank30-step010.json \
+  --restart-fraction 0.18 \
+  --seeds previous,blend-25,blend-50,chord,blend-75,extrapolated \
+  --stop-after-first-valid \
+  --fractions 0.19,0.2,0.21,0.22,0.23,0.24,0.25,0.26,0.27,0.28,0.29,0.3 \
+  --path-samples 21 --maxiter 250 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-corrected-0p18-to-0p3-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-corrected-0p18-to-0p3-witnesses.csv
+
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 30 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank30-corrected-0p18-to-0p3-witnesses/rank30-forward/rank30-step012.json \
+  --restart-fraction 0.3 \
+  --seeds previous,blend-25,blend-50,chord,blend-75,extrapolated \
+  --stop-after-first-valid \
+  --fractions 0.325,0.35,0.375,0.4 \
+  --path-samples 21 --maxiter 250 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-corrected-0p3-to-0p4-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-corrected-0p3-to-0p4-witnesses.csv
+
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 30 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank30-corrected-0p3-to-0p4-witnesses/rank30-forward/rank30-step004.json \
+  --restart-fraction 0.4 \
+  --seeds previous,blend-25,blend-50,chord,blend-75,extrapolated \
+  --stop-after-first-valid \
+  --fractions 0.425,0.45,0.46,0.47,0.48,0.49,0.495,0.499,0.4995,0.4999,0.5 \
+  --path-samples 21 --maxiter 250 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-corrected-0p4-to-0p5-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-corrected-0p4-to-0p5-witnesses.csv
+```
+
+Auditing these seven saved subpaths with `101` samples per segment gives `54`
+segments, maximum span `2.98028308739 x 1.35`, and worst margin
+`-0.000000750769759583`, attained at an endpoint.  The helper
+`summarize_partial_open_sampled_paths.py` records this as a sampled
+configuration path with tolerance `2e-6`, moving rank 30 out of the unresolved
+list.
+
 One possible weakness in the relabelled-chord diagnostics is that they use a
 single minimum-cost matching between the left construction and the reflected
 right endpoint.  The relabelling sensitivity probe varies the coordinate and

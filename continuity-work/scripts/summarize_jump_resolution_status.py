@@ -46,9 +46,21 @@ def partial_open_notes(
     rank: int,
     partial_envelopes: dict[int, dict[str, str]],
     partial_probe: dict[int, dict[str, str]],
+    partial_paths: dict[int, dict[str, str]],
 ) -> tuple[str, str, str]:
     envelope = partial_envelopes.get(rank)
     probe = partial_probe.get(rank)
+    sampled_path = partial_paths.get(rank)
+    if sampled_path is not None and sampled_path.get("status") == "sampled-configuration-path":
+        return (
+            "resolved-by-configuration-family",
+            "sampled-configuration-path",
+            (
+                f"{sampled_path['note']}; worst sampled path margin "
+                f"{sampled_path['worst_margin']} over {sampled_path['segments']} "
+                f"segments"
+            ),
+        )
     threshold = "continuous-envelope"
     path = "not-found"
     if envelope is None:
@@ -70,6 +82,7 @@ def classify(
     raw: dict[str, str],
     partial_envelopes: dict[int, dict[str, str]],
     partial_probe_best: dict[int, dict[str, str]],
+    partial_paths: dict[int, dict[str, str]],
 ) -> dict[str, str]:
     rank = int(raw["rank"])
     status = raw["status"]
@@ -86,10 +99,14 @@ def classify(
         next_step = "upgrade numerical path evidence to proof if this case matters"
     elif status == "partial-open-bridge":
         threshold_status, path_status, partial_note = partial_open_notes(
-            rank, partial_envelopes, partial_probe_best
+            rank, partial_envelopes, partial_probe_best, partial_paths
         )
-        obstruction_status = "not-ruled-out"
-        next_step = "find a configuration path between left construction and right branch, or prove none for selected witnesses"
+        if path_status == "sampled-configuration-path":
+            obstruction_status = "not-needed"
+            next_step = "upgrade numerical path evidence to proof if this case matters"
+        else:
+            obstruction_status = "not-ruled-out"
+            next_step = "find a configuration path between left construction and right branch, or prove none for selected witnesses"
         note = partial_note
     elif status in ENDPOINT_ONLY_STATUSES:
         threshold_status = "endpoint-fit-only"
@@ -157,6 +174,11 @@ def parse_args() -> argparse.Namespace:
         default=Path("build/continuity-work/height-relaxed-partial-open.csv"),
     )
     parser.add_argument(
+        "--partial-path-csv",
+        type=Path,
+        default=Path("build/continuity-work/partial-open-sampled-configuration-paths.csv"),
+    )
+    parser.add_argument(
         "--output",
         type=Path,
         default=Path("build/continuity-work/jump-resolution-status.csv"),
@@ -168,8 +190,9 @@ def main() -> None:
     args = parse_args()
     partial_envelopes = read_csv_by_rank(args.partial_envelope_csv)
     partial_probe_best = best_partial_probe(args.partial_probe_csv)
+    partial_paths = read_csv_by_rank(args.partial_path_csv)
     rows = [
-        classify(raw, partial_envelopes, partial_probe_best)
+        classify(raw, partial_envelopes, partial_probe_best, partial_paths)
         for raw in read_all(args.audit_csv)
     ]
     args.output.parent.mkdir(parents=True, exist_ok=True)
