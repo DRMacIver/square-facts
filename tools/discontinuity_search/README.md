@@ -78,3 +78,25 @@ Witness records are a superset of the `packing_search` witness schema, using the
 exact decimal coordinates that were certified, so they re-certify bit-for-bit via
 `--recertify`. (The repository's `certify-packing` requires on-grid coordinates
 and so will reject these off-grid witnesses by design; use `--recertify`.)
+
+## Importing improved lower bounds into the atlas
+
+`scripts/import_discontinuity_lowers.py` scans a log directory, finds certified
+packings whose rounded-up grid cell beats the current atlas lower bound,
+re-validates each with interval arithmetic (`--recertify`), and writes them into
+the committed `witnesses/candidates/` + `witnesses/certificates/` directories
+(or `s_witnesses/` for contained packings) in the exact format the standard
+atlas importer consumes. It then runs `make atlas-sources` so the bounds enter
+through pure source-import + closure; it never edits `bounds.csv` directly.
+
+```bash
+# Report what would be imported (no writes):
+python scripts/import_discontinuity_lowers.py build/discontinuity-search --dry-run
+
+# Write certificate files and update the atlas:
+make atlas-discontinuity-lowers DISCONTINUITY_LOG=build/discontinuity-search
+```
+
+A packing of `k` squares in `[0,a]x[0,b]` proves the bound at the smallest grid
+cell `(A,B)` with `A>=a`, `B>=b` (rounding up is the conservative direction for
+a lower bound).
