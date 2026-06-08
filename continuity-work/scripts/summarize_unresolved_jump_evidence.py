@@ -110,7 +110,7 @@ def partial_open_evidence(
             "warm-start continuation "
             f"{continuation['direction']} valid through fraction "
             f"{continuation['last_valid_fraction']} across "
-            f"{continuation['valid_count']} samples; worst valid margin "
+            f"{continuation['valid_count']} valid rows; worst valid margin "
             f"{continuation['worst_valid_margin']}"
         )
     for invalid in invalid_bidirectional_continuation.get(rank, []):
@@ -443,11 +443,15 @@ def best_projection_profiles(root: Path) -> dict[int, dict[str, str]]:
 
 def best_bidirectional_continuations(root: Path) -> dict[int, dict[str, str]]:
     candidates: dict[int, dict[str, str]] = {}
+    all_rows_by_direction: dict[tuple[int, str], list[tuple[Path, dict[str, str]]]] = {}
     for path in root.glob("partial-open-bidirectional-continuation-rank*.csv"):
         rows = read_rows(path)
         by_direction: dict[tuple[int, str], list[dict[str, str]]] = {}
         for row in rows:
             if row.get("rank") and row.get("direction") and row.get("fraction"):
+                all_rows_by_direction.setdefault(
+                    (int(row["rank"]), row["direction"]), []
+                ).append((path, row))
                 by_direction.setdefault((int(row["rank"]), row["direction"]), []).append(
                     row
                 )
@@ -458,6 +462,13 @@ def best_bidirectional_continuations(root: Path) -> dict[int, dict[str, str]]:
             current = candidates.get(rank)
             if current is None or continuation_key(candidate) > continuation_key(current):
                 candidates[rank] = candidate
+    for (rank, direction), path_rows in all_rows_by_direction.items():
+        aggregate = summarize_continuation_rows(rank, direction, path_rows)
+        if aggregate is None:
+            continue
+        current = candidates.get(rank)
+        if current is None or continuation_key(aggregate) > continuation_key(current):
+            candidates[rank] = aggregate
     return candidates
 
 
@@ -503,18 +514,29 @@ def invalid_continuation_key(row: dict[str, str]) -> tuple[float, float]:
 def summarize_continuation_file(
     rank: int, direction: str, rows: list[dict[str, str]], path: Path
 ) -> dict[str, str] | None:
-    valid_rows = [row for row in rows if row.get("status") == "valid"]
+    return summarize_continuation_rows(
+        rank,
+        direction,
+        [(path, row) for row in rows],
+    )
+
+
+def summarize_continuation_rows(
+    rank: int, direction: str, path_rows: list[tuple[Path, dict[str, str]]]
+) -> dict[str, str] | None:
+    valid_rows = [row for _, row in path_rows if row.get("status") == "valid"]
     if not valid_rows:
         return None
     last_valid = max(valid_rows, key=lambda row: float(row["fraction"]))
     worst_valid = min(valid_rows, key=lambda row: float(row["margin"]))
+    paths = sorted({str(path) for path, row in path_rows if row.get("status") == "valid"})
     return {
         "rank": str(rank),
         "direction": direction,
         "valid_count": str(len(valid_rows)),
         "last_valid_fraction": last_valid["fraction"],
         "worst_valid_margin": worst_valid["margin"],
-        "path": str(path),
+        "path": ";".join(paths),
     }
 
 

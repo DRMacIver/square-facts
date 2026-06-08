@@ -545,6 +545,37 @@ This does not rule out a nonlinear path through a different intermediate
 family, but it makes the direct relabelled-chord neighborhood a poor candidate
 for three of the four partial-open cases, and still incomplete for rank 29.
 
+A later rank 42 left-end smoke test shows that the midpoint obstruction is not
+an immediate local obstruction at the tiled-corner-center endpoint.  Starting
+from the left endpoint and projecting toward the relabelled layered-end target,
+small forward steps reach fractions `0.01`, `0.02`, and `0.03` inside the
+`4.98098185196 x 3.36` crossing rectangle:
+
+```sh
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 42 --directions forward \
+  --seeds previous,blend-25,blend-50,chord \
+  --fractions 0.01 --path-samples 7 --maxiter 60 \
+  --verbose-attempts --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank42-left-smoke-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank42-left-smoke-witnesses.csv
+```
+
+The projected endpoints have margins between `-5.23728274304e-7` and
+`-4.48259303454e-7`, hence are valid at the `2e-6` empirical tolerance.  The
+first labelled path segment `0 -> 0.01` also audits within tolerance, with
+worst sampled margin `-5.23728274304e-7`.
+
+The next two short labelled chords are close but not accepted at this
+tolerance: `0.01 -> 0.02` audits at `-4.23579968961e-6`, and `0.02 -> 0.03`
+audits at `-4.83220015957e-6`.  A low-iteration continuation smoke test from
+`0.03` to `0.04` fails more substantially, with margin `-0.000552162331846`
+at pair `6-20`.  So rank 42 now has a short local branch away from the left
+endpoint, but still no sampled configuration path through the handoff; the
+next useful rank 42 experiment is probably a midpoint/waypoint repair of the
+`0.01`--`0.03` local branch or a different structured intermediate family, not
+another direct midpoint projection.
+
 The same warm-start continuation probe used later for rank 36 also improves
 rank 29.  With early stopping after the first valid seed, the forward
 continuation reaches the old midpoint obstruction:
