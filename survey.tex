@@ -1,0 +1,440 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Nmax}{N_{\max}}
+\newcommand{\Smax}{S_{\max}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\newcommand{\rect}[2]{R_{#1,#2}}
+
+\title{A Survey of \emph{Square Facts}:\\
+Packing Unit Squares with Centers in a Rectangle}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This is a guided tour of the \emph{Square Facts} project, a large body of
+mathematics, formal proof, and computation built around a single deceptively
+simple question: how many interior-disjoint unit squares can one place if only
+their \emph{centers} are required to lie in a given rectangle?  The project
+develops a clean global upper bound, a zoo of lattice constructions, exact
+formulas for the first few thresholds, a geometric area lemma that has been
+machine-checked in Lean, a substantial (and largely open) study of when these
+thresholds vary continuously, and a disciplined computational atlas of bounds.
+This survey collects the framework and the results that are most worth
+knowing, with an eye to the ones that are genuinely pleasing rather than merely
+true.  Proof details are deliberately suppressed; pointers into the main
+development are given throughout.
+\end{abstract}
+
+\section{The question}
+
+A \emph{unit square} here is a closed Euclidean square of side $1$ in an
+arbitrary orientation; different squares in the same family may be rotated
+independently.  A family is \emph{interior-disjoint} if no two interiors meet
+(boundary contact is allowed).  For $a,b\ge 0$ write
+\[
+  \rect{a}{b}=[0,a]\times[0,b]
+\]
+for the closed axis-parallel \emph{center rectangle}.  The central object of
+the project is the extremal function
+\[
+  \Nmax(a,b)=\max\bigl\{\,|\mathcal F| : \mathcal F \text{ is a finite
+  interior-disjoint family of unit squares whose centers lie in }
+  \rect{a}{b}\,\bigr\}.
+\]
+The twist that gives the problem its flavor is that \emph{the squares
+themselves need not lie in the rectangle}: only their centers are constrained.
+A square centered near a corner of $\rect{a}{b}$ may spill far outside it.
+
+A companion function records the more classical containment version:
+$\Smax(a,b)$ is the largest interior-disjoint family of unit squares lying
+\emph{wholly} inside $\rect{a}{b}$.  The two are linked by elementary margin
+inequalities,
+\[
+  \Smax(a,b)\le \Nmax(a-1,b-1),
+  \qquad
+  \Nmax(a,b)\le \Smax(a+\sqrt2,\,b+\sqrt2),
+\]
+since a contained square forces its center $1/2$ from each edge, while a center
+$1/\sqrt2$ from each edge leaves room for any rotation.  Both functions are
+symmetric and monotone; $\Smax$ is superadditive, $\Smax(a,b+c)\ge
+\Smax(a,b)+\Smax(a,c)$.  The contained function is also exactly the classical
+\emph{squares-in-a-square} packing number in disguise: with
+$s(n)=\inf\{t:\Smax(t,t)\ge n\}$ one recovers the much-studied side length of
+the smallest square holding $n$ unit squares.
+
+The single most useful elementary fact is almost embarrassingly simple.
+
+\begin{lemma}[Center-distance lemma]\label{lem:cd}
+If two unit squares have disjoint interiors, then their centers are at distance
+at least $1$.
+\end{lemma}
+
+\noindent Each square contains the open disk of radius $1/2$ about its center;
+if the centers were closer than $1$ those disks would overlap.  This one disk
+trick reappears everywhere: it gives the one-square region exactly
+($\Nmax(w,h)=1\iff\sqrt{w^2+h^2}<1$), it powers every strip lower bound, and a
+rotated form of it ("every unit square sits inside its circumdisk of radius
+$\sqrt2/2$") drives the boundary-row constructions.
+
+\section{A clean global upper bound}
+
+The first real theorem is a global cap that is sharp on the integer lattice.
+
+\begin{theorem}[Rectangle center bound]\label{thm:centerbound}
+For all $a,b\ge 0$,
+\[
+  \Nmax(a,b)\le (a+1)(b+1),
+\]
+with equality when $a,b$ are nonnegative integers.
+\end{theorem}
+
+What makes this pleasing is the mechanism.  One cannot simply replace each
+tilted square by an axis-parallel one with the same center; rotations genuinely
+matter.  Instead one assigns to each square $Q$ and the rectangle $R$ a
+\emph{weighted score}
+\[
+  \sigma_R(Q)=\area(Q\cap R)
+   +\tfrac12\,\length(Q\cap\partial R)
+   +\tfrac14\,\#\{\text{corners of }R\text{ in }\operatorname{int}Q\}.
+\]
+Area inside $R$ counts in full, a trace along an edge counts half, a covered
+corner counts a quarter.  The local heart of the argument is that \emph{a unit
+square whose center lies in $R$ always keeps at least one unit of this weighted
+mass}, $\sigma_R(Q)\ge 1$, proved by checking each of the four center-based
+quadrants contributes $\ge 1/4$.  Summing over an interior-disjoint family, the
+area terms total at most $\area(R)=ab$, the edge traces at most
+$\length(\partial R)=2a+2b$ (their relative interiors are disjoint along each
+side), and the corner terms at most $4$ (a corner lies in at most one
+interior).  Hence
+\[
+  N\le ab+\tfrac12(2a+2b)+\tfrac14\cdot 4=(a+1)(b+1).
+\]
+The bookkeeping core of this argument and the one-square score inequality have
+been formalized in Lean.  The score bound is more than decorative: it later
+becomes the arithmetic engine behind the continuity results of
+Section~\ref{sec:cont}, where the "excess" $(a+1)(b+1)-\lceil a\rceil\lceil
+b\rceil$ controls whether a threshold can possibly jump.
+
+\section{Lower bounds: a lattice construction kit}\label{sec:lower}
+
+Upper bounds need matching constructions.  The project assembles a flexible
+toolkit, almost all of it descending from one idea: take a sublattice of $\Z^2$
+in which the two generating directions are orthonormal, scale, and read off
+disjointness from integer projections.
+
+\paragraph{Tilted grids.}
+For $0<c\le1$ put $s=\sqrt{1-c^2}$ and use the orthonormal axes $u=(c,s)$,
+$v=(-s,c)$.  Placing centers at $P_{m,n}=mu+n(0,1/c)$ for $0\le m<q$, $0\le n<r$
+gives
+\[
+  \Nmax\!\Bigl((q-1)c,\ \tfrac{r-1}{c}+(q-1)s\Bigr)\ge qr,
+\]
+because any two distinct centers differ by an integer multiple of $u$ or have
+$v$-projection an integer, hence are separated by a full unit on a common
+square axis.  The slick corollary is that \emph{every} finite subset of an
+integer grid has a nearby tilted copy that is slightly narrower and only
+slightly taller --- the observation that later shows integer grids never create
+threshold discontinuities.
+
+\paragraph{The checkerboard beats the grid.}
+Specializing to the sublattice generated by $w=(p,q)$ (index $D=p^2+q^2$) and a
+pigeonhole over cosets yields
+\[
+  \Nmax(a,b)\ge \ceil*{\frac{(\floor{a\sqrt D}+1)(\floor{b\sqrt D}+1)}{D}}.
+\]
+The $45^\circ$ case $w=(1,1)$, $D=2$, already does something the naive
+axis-parallel grid cannot: at $a=b=\tfrac32$ it packs \textbf{five} centers
+where the axis grid manages only four.  Tilting genuinely buys squares.
+
+\paragraph{Diagonal chains, $45^\circ$ chains, sheared rows, zigzags.}
+The kit also contains the diagonal chain (two opposite-corner centers realize
+$\Nmax\ge 2$ as soon as the diagonal reaches length $1$), alternating
+$45^\circ$ chains, rectangular sheared grids, layered square-axis rows of
+varying length, and alternating-axis Pythagorean zigzags using directions
+$(p,q)/\sqrt{p^2+q^2}$.  A pleasant outlier is the \emph{corner-centre} family:
+if $1/a^2+1/b^2\le 1$ then the four corners plus the center give
+$\Nmax(a,b)\ge5$, and tiled versions give $(m+1)(n+1)+mn$ centers whenever
+$m^2/a^2+n^2/b^2\le1$ --- conditions with a clean "reciprocal ellipse" feel.
+
+\section{Exact small values and threshold formulas}
+
+For a fixed count one can ask for the precise shape of the feasible region.
+The project nails down the first few thresholds completely.  Writing
+$\mathcal T_k(a)=\min\{b:\Nmax(a,b)\ge k\}$ for the one-variable threshold:
+\[
+  \mathcal T_1(a)=0,\qquad
+  \mathcal T_2(a)=\begin{cases}\sqrt{1-a^2},&0\le a\le1,\\0,&a\ge1.\end{cases}
+\]
+The three-center threshold is a genuinely piecewise creature.  With the
+algebraic constant
+\[
+  \xi=\frac{4\sqrt2-2\sqrt3}{5}\approx 0.4165
+  \qquad(\text{the root of }\sqrt{4-w^2}=2\sqrt2-2w),
+\]
+and $\eta=2\sqrt2-2\xi$,
+\[
+  \mathcal T_3(a)=
+  \begin{cases}
+    \sqrt{4-a^2}, & 0\le a\le\xi,\\
+    2\sqrt2-2a, & \xi\le a\le 1/\sqrt2,\\
+    1/a, & 1/\sqrt2\le a\le\sqrt2,\\
+    \sqrt2-a/2, & \sqrt2\le a\le\eta,\\
+    \sqrt{4-a^2}, & \eta\le a\le 2,\\
+    0, & a\ge 2.
+  \end{cases}
+\]
+Each piece is a different geometric regime --- diagonal chain, $45^\circ$
+chain, two-column sheared lattice --- glued continuously at algebraic
+junctions.  The four-center threshold $\mathcal T_4$ is likewise continuous,
+strictly decreasing from $3$ to $1$ on $[0,1]$ and then inverted, with a
+transition branch governed by an explicit rational function of a half-angle
+parameter whose monotonicity is proved by writing the offending numerator as a
+sum of squares,
+\[
+  4t^4-4t^3+4t^2-2t+1=4t^2\bigl(t-\tfrac12\bigr)^2+3\bigl(t-\tfrac13\bigr)^2+\tfrac23.
+\]
+
+Two families of exact results hold for \emph{every} $k$, on two ranges of the
+short side.  The first is strikingly clean.
+
+\begin{theorem}[Exact very narrow strips]
+For $0\le w\le \tau:=\tfrac{\sqrt2-1}{2}$ and all $h\ge0$,
+\[
+  \Nmax(w,h)=\floor{\sqrt{w^2+h^2}}+1 .
+\]
+\end{theorem}
+
+\noindent In a sufficiently thin strip the answer depends only on the diagonal
+length: the squares can do no better than line up along the diagonal.  The
+second exact family covers wide strips $1/\sqrt2\le w<1$, where the answer is
+governed by an arithmetic of two staggered columns:
+\[
+  \Nmax(w,h)=n \quad\text{for}\quad \sigma_n\le h<\sigma_{n+1},
+  \qquad
+  \sigma_{2r+1}=\frac{r}{w},\quad
+  \sigma_{2r+2}=\frac{r}{w}+\sqrt{1-w^2}.
+\]
+These two ranges sandwich a stubborn transition window $\tau<w<1/\sqrt2$ that is
+exactly where the hardest open questions live.  The matching exact
+characterizations of the regions $\Nmax=2$, $\Nmax=3$, and $\Nmax=4$ are proved
+in full; the $\Nmax=2$ region, for instance, is
+\[
+  \Nmax(w,h)=2
+  \iff
+  w<1,\ \sqrt{w^2+h^2}\ge1,\text{ and one of}
+  \begin{cases}
+   w\le\xi,\ \sqrt{w^2+h^2}<2,\\
+   \xi<w\le 1/\sqrt2,\ h+2w<2\sqrt2,\\
+   1/\sqrt2<w<1,\ h<1/w.
+  \end{cases}
+\]
+
+\section{The center-area lemma}
+
+The geometric input behind the three-center obstructions --- the upper-bound
+half of the $\Nmax=2$ and $\Nmax=3$ theorems --- is a self-contained statement
+about three squares, and it is the part of the project that has been carried
+all the way through a formal proof assistant.
+
+\begin{lemma}[Center-area lemma; formalized in Lean]\label{lem:ca}
+Let $S_A,S_B,S_C$ be three pairwise interior-disjoint unit squares with centers
+$A,B,C$.  If $\triangle ABC$ is non-obtuse, then its area satisfies
+\[
+  [ABC]\ge\tfrac12 .
+\]
+\end{lemma}
+
+The hypothesis is exactly strong enough and no stronger: drop "non-obtuse" and
+the conclusion fails.  The proof is a long case analysis that first relaxes to
+a \emph{center-only} problem --- each disjoint square's center must avoid the
+rounded square $\mathcal E=[-\tfrac12,\tfrac12]^2+B(0,\tfrac12)$, and
+$|B-C|\ge1$ --- which localizes any counterexample to one corner region, and
+then uses the actual orientations of the moving squares (a midpoint
+obstruction: one of the two squares must hide the midpoint $(B+C)/2$ behind a
+side facing the other center) to finish.  The narrow surviving case lives on a
+small semialgebraic cell ($Y>4/5$, $X<3/5$, $X/2+Y\ge1$) where the final
+polynomial inequalities are discharged by certificate-checked Bernstein/sum-of-squares
+representations.  The public theorem,
+\verb|CenterAreaLemma.center_area_lemma|, is imported into the main
+development and bridged to the open-square API used elsewhere, so the
+three-center obstructions rest on a machine-verified foundation rather than on
+the case analysis alone.
+
+\section{Continuity of thresholds: the central open problem}\label{sec:cont}
+
+Fix $k$ and watch the threshold $\mathcal T_k(a)$ as the fixed side $a$ varies.
+Is it continuous?  This innocent question is the project's main open problem,
+and the partial answers are some of its most appealing results.
+
+\paragraph{Compactness rules out half the bad behavior.}
+The set $A_k=\{(a,b):\Nmax(a,b)\ge k\}$ is closed (a limit of $k$-packings is a
+$k$-packing, by the disk argument again, with orientations living in a compact
+space).  Hence $\mathcal T_k$ is nonincreasing, lower semicontinuous, and
+right-continuous.  A discontinuity, if any exists, must therefore be a downward
+jump from the left: a packing that appears at a critical width but cannot be
+approximated, at nearly the same height, just to its left.
+
+\paragraph{Any jump is an algebraic event.}
+Disjointness of two unit squares is a finite Boolean combination of polynomial
+inequalities in the centers and orientation cosines (a separating side axis
+exists).  So $A_k$ is \emph{semialgebraic}, and by Tarski--Seidenberg so is the
+graph of $\mathcal T_k$.  Cell decomposition then gives a remarkable amount for
+free:
+
+\begin{theorem}[Algebraicity of jumps]
+For each $k$, $\mathcal T_k$ has only finitely many discontinuities, its graph
+lies on finitely many rational algebraic arcs $P(a,b)=0$, and at any left jump
+the three numbers
+\[
+  a,\qquad \mathcal T_k(a),\qquad \lim_{x\uparrow a}\mathcal T_k(x)
+\]
+are all real algebraic.  Consequently every \emph{transcendental} width is a
+continuity point of every $\mathcal T_k$ simultaneously, and the set of widths
+at which any threshold can jump is a countable subset of the algebraic numbers
+--- in particular Lebesgue-null.
+\end{theorem}
+
+\noindent So $\mathcal T_k$ is continuous at almost every $a$, and any genuine
+discontinuity must occur at a special algebraic abscissa.
+
+\paragraph{The obvious suspects are innocent.}
+The first place one looks for a jump is an integer grid --- six centers fit in
+$2\times1$, and the axis grid cannot be squeezed horizontally.  But the tilted
+grids of Section~\ref{sec:lower} show this obstruction is illusory: every
+finite grid pattern has a nearby tilted copy of slightly smaller width and only
+slightly greater height.  This yields a clean structural exclusion.
+
+\begin{theorem}[Grids and axis-parallel optima are not jumps]
+If a threshold-realizing $k$-packing at $(a,\mathcal T_k(a))$ can be taken
+axis-parallel, or more generally if $k\le(\floor a+1)(\floor{\mathcal
+T_k(a)}+1)$, then $\mathcal T_k$ is continuous at $a$.  Hence any jump needs
+\emph{strictly} more centers than the floored integer grid can hold,
+\[
+  (a+1)(b+1)\ \ge\ (\floor a+1)(\floor b+1)+1,
+  \qquad b=\mathcal T_k(a),
+\]
+and a jump-realizing packing must contain at least one genuinely tilted square.
+\end{theorem}
+
+\paragraph{Reduction to a variational normal form.}
+The deepest --- and most sprawling --- part of the project recasts a
+hypothetical discontinuity as a constrained optimization.  Minimizing
+horizontal span among $k$-packings of bounded height, a counterexample becomes
+a \emph{positive-width inactive width-minimizer}: the height cap has slack, so
+by a Fritz-John/KKT analysis the contact forces form a stress that transmits
+one unit of horizontal load across every separating cut.  Pushing this through
+a finite local cover of side-axis charts yields a trichotomy --- every
+counterexample carries a pure internal singular stress, a tilted stressed
+cycle, or a horizontal selected-axis spanning stress --- and the central
+conjecture is simply that none of these can coexist with an inactive minimizer:
+
+\begin{conjecture}
+No positive-width inactive width-minimizer exists; equivalently, every
+$\mathcal T_k$ is continuous.
+\end{conjecture}
+
+A reader should be warned that the development supporting this reduction is
+enormous: dozens of interlocking files refine the stress certificates into cut
+flows, Kirchhoff balances, signed zigzag walks, theta- and figure-eight cores,
+and bounded backtracking paths, accompanied by diagnostic search scripts that
+have so far failed to find any candidate surviving all the necessary tests.
+This machinery is impressive in its reach but baroque in its bulk, and the
+headline conclusion remains conjectural.  What is genuinely settled and clean
+is the surrounding skeleton: the first four thresholds are continuous, jumps
+are confined to a measure-zero algebraic set, and the entire transition cannot
+occur in the very-narrow or wide exact-strip ranges.
+
+\section{The computational atlas}
+
+Running underneath the theory is a disciplined database.  The \emph{atlas}
+stores, on a $0.01$ grid over $0\le a,b\le5$, paired lower and upper bounds for
+both $\Nmax$ and $\Smax$.  A row is \emph{solved} when the bounds coincide.
+The design enforces a sharp separation of concerns that is itself worth
+noting:
+
+\begin{itemize}
+\item \textbf{Sources} inject new information --- certified search witnesses,
+direct theorem/formula bounds, imported literature thresholds, legacy SAT
+certificates --- in explicit, opt-in steps.
+\item \textbf{Closure} (\texttt{make atlas}) is \emph{pure consistency
+propagation only}: it may strengthen a row solely through symmetry,
+monotonicity, $\Nmax$ subadditivity, $\Smax$ superadditivity, and the
+$\Nmax/\Smax$ comparison rules. It may never discover, recompute, or import a
+bound.  This invariant is treated as a hard architectural boundary.
+\end{itemize}
+
+Lower bounds come from search: a Rust simulated-annealing packer proposes
+candidate placements, a tightening pass shrinks the enclosing rectangle, and an
+\emph{interval-arithmetic} certifier proves rigorously that the centers lie in
+the target rectangle and the corresponding square interiors are pairwise
+disjoint (and, in contained mode, that whole squares stay inside).  Upper
+bounds on $\Smax$ come from \emph{unavoidable point sets} --- finite sets every
+contained unit square must hit --- again interval-certified.  A single
+certified witness is leveraged efficiently: it lower-bounds not only its own
+rectangle but every axis-aligned and rotated sub-box through its coordinates.
+
+Through $\Smax$ the atlas connects to the classical squares-in-a-square
+literature --- Friedman's dynamic survey, Kearney--Shiu's $s(6)=s(7)=3$,
+Stromquist's $s(10)=3+1/\sqrt2$, Nagamochi's $s(m^2-2)=s(m^2-1)=s(m^2)=m$,
+and Gensane--Ryckelynck's numerical packings --- which enter as imported
+thresholds and propagate inward to $\Nmax$ via the margin inequalities.  The
+center-rectangle formulation is thus not a reinvention of that classical
+problem but an orthogonal companion to it, with traffic in both directions.
+
+\section{What the project is, and what is pleasing about it}
+
+\emph{Square Facts} is a hybrid artifact: ordinary theorem-and-proof
+mathematics, a formally verified geometric core, and a certificate-backed
+computational atlas, all aimed at one elementary-sounding extremal function.
+Its most satisfying features, to this surveyor's taste, are:
+
+\begin{enumerate}
+\item the \textbf{weighted scoring proof} of the $(a+1)(b+1)$ bound, which
+turns a rotation-sensitive packing question into a tidy area/perimeter/corner
+count;
+\item the \textbf{diagonal-length law} $\Nmax(w,h)=\floor{\sqrt{w^2+h^2}}+1$
+in thin strips, a rare case where a packing number collapses to a single clean
+formula;
+\item the \textbf{tilted-grid trick}, which simultaneously beats the
+axis-parallel grid and explains why the most obvious candidate jumps are not
+jumps;
+\item the \textbf{almost-everywhere continuity} dichotomy, where general
+semialgebraic geometry forces every possible discontinuity onto a countable
+algebraic set;
+\item the \textbf{machine-checked center-area lemma}, anchoring the
+obstruction theory to a verified geometric inequality;
+\item and the \textbf{atlas discipline}, whose strict closure/source boundary
+keeps a sprawling computation honest.
+\end{enumerate}
+
+The reverse of the coin, and the honest caveat for any reader diving in, is the
+continuity development of Section~\ref{sec:cont}: a vast and intricate
+reduction whose payoff is still a conjecture.  The clean perimeter of the
+subject --- the global bound, the exact small thresholds, the verified area
+lemma, the measure-zero confinement of jumps --- is in excellent shape; the
+deep interior, whether thresholds ever actually jump, remains open and is the
+natural target for future work.
+
+\end{document}

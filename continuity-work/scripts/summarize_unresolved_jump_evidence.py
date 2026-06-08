@@ -614,11 +614,13 @@ def best_repaired_path_audits(root: Path) -> dict[int, dict[str, str]]:
             row["path"] = str(path)
             rank = int(row["rank"])
             current = result.get(rank)
-            if current is None or float(row["worst_margin"]) > float(
-                current["worst_margin"]
-            ):
+            if current is None or repaired_path_key(row) > repaired_path_key(current):
                 result[rank] = row
     return result
+
+
+def repaired_path_key(row: dict[str, str]) -> tuple[float, int]:
+    return float(row["worst_margin"]), int(row.get("segments") or 0)
 
 
 def best_relabel_sensitivity(root: Path) -> dict[int, dict[str, str]]:

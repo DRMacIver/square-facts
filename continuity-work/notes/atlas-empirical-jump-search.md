@@ -568,12 +568,13 @@ worst sampled margin `-5.23728274304e-7`.
 
 The next two short labelled chords are close but not accepted at this
 tolerance: `0.01 -> 0.02` audits at `-4.23579968961e-6`, and `0.02 -> 0.03`
-audits at `-4.83220015957e-6`.  Finer continuation from `0.03` reaches `0.032`
-with endpoint margin `-5.31332093545e-7`, and the labelled chord
-`0.03 -> 0.032` audits within tolerance with margin `-6.8345806048e-7`.
-The next target, `0.034`, misses the endpoint tolerance at `-4.80816402659e-6`
-for pair `3-18`; the earlier coarse `0.03 -> 0.04` smoke test failed more
-substantially, with margin `-0.000552162331846` at pair `6-20`.
+audits at `-4.83220015957e-6`.  Finer continuation from `0.03` reaches
+`0.032`, `0.033`, and `0.0335`, with worst endpoint margin
+`-1.07716497139e-6`; the direct labelled chords in this refined tail audit
+within tolerance.  The next target, `0.03375`, misses the endpoint tolerance
+at `-4.89535066639e-6` for pair `5-19`; the earlier coarser targets `0.034`
+and `0.04` also miss, with margins `-4.80816402659e-6` and
+`-0.000552162331846`.
 
 The two small chord failures are repairable by inserting one projected
 midpoint in each segment:
@@ -594,14 +595,14 @@ python3 continuity-work/scripts/repair_saved_witness_path.py \
   --summary-csv build/continuity-work/repaired-saved-witness-path-rank42-left-0p02-to-0p03.csv
 ```
 
-The stitched repaired path from fraction `0` to `0.03` audits at
-`-1.42058357555e-6` over five segments, and the direct `0.03 -> 0.032` chord
-audits at `-6.8345806048e-7`; together these give sampled local-path evidence
-through fraction `0.032` at the current tolerance.  So rank 42 now has a short
-continuous local branch away from the left endpoint, but still no sampled
-configuration path through the handoff; the next useful rank 42 experiment is
-probably a new intermediate family or a stronger endpoint projection past the
-`0.032 -> 0.034` stall, not another direct midpoint projection.
+The stitched repaired path from fraction `0` to `0.0335` audits at
+`-1.42058357555e-6` over seven segments, giving sampled local-path evidence
+through fraction `0.0335` at the current tolerance.  So rank 42 now has a
+short continuous local branch away from the left endpoint, but still no
+sampled configuration path through the handoff; the next useful rank 42
+experiment is probably a new intermediate family or a stronger endpoint
+projection past the `0.0335 -> 0.03375` stall, not another direct midpoint
+projection.
 
 The same warm-start continuation probe used later for rank 36 also improves
 rank 29.  With early stopping after the first valid seed, the forward
