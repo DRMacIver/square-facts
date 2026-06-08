@@ -310,7 +310,7 @@ fn run() -> Result<()> {
             .seconds
             .map(Duration::from_secs_f64)
             .unwrap_or_else(|| Duration::from_secs(10 * 365 * 24 * 3600));
-    let shared = Shared::new(seed_widths, deadline, sched_cfg);
+    let shared = Shared::new(seed_widths, deadline, sched_cfg, &atlas);
     let started = Instant::now();
     let jobs = args.jobs.max(1);
     let status_interval = Duration::from_secs_f64(args.status_interval_seconds);

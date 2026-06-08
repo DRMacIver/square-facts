@@ -111,6 +111,14 @@ impl Atlas {
         index_to_coord(self.b_count - 1)
     }
 
+    /// The atlas gap `upper - lower` at the grid cell nearest `(a, b)`.  Large
+    /// values mark loose cells where an improving packing is easy to find.
+    pub fn gap_at(&self, a: f64, b: f64) -> i32 {
+        let i = coord_to_index(a, self.a_count);
+        let j = coord_to_index(b, self.b_count);
+        self.upper[i][j].saturating_sub(self.lower[i][j]).max(0)
+    }
+
     /// Largest lower bound recorded anywhere in the grid.
     pub fn max_lower(&self) -> i32 {
         self.lower

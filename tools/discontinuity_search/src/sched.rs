@@ -4,8 +4,9 @@
 //! seed widths needing an initial boundary point).  Worker threads randomly
 //! claim a pending frontier, work it for a bounded time, then commit (advance,
 //! finish, or block) or requeue.  Chains seeded from different widths merge when
-//! their accepted points fall within the max-norm box.  Shutdown is by global
-//! wall-clock deadline; no extra dependencies are used.
+//! their accepted points fall within the max-norm box.  Workers prefer the
+//! largest atlas-gap pending frontier (loosest cells first); shutdown is by
+//! idleness or an optional wall-clock deadline.  No extra dependencies are used.
 
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -16,8 +17,18 @@ use rand::{Rng, SeedableRng};
 use rand_xoshiro::Xoshiro256PlusPlus;
 use serde_json::json;
 
+use crate::atlas::Atlas;
 use crate::log::Logger;
 use crate::trace::{BoundaryPoint, Direction, StepResult, Tracer};
+
+/// Atlas-gap priority for a seed frontier at width `a` and count `k`: the gap
+/// at the cell where the boundary is expected (the first feasible height).
+fn seed_priority(atlas: &Atlas, k: usize, a: f64) -> i32 {
+    atlas
+        .bracket_for_width(k as i32, a)
+        .map(|br| atlas.gap_at(a, br.hi))
+        .unwrap_or(0)
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum FrontierState {
@@ -48,6 +59,10 @@ struct Frontier {
     state: FrontierState,
     lease_deadline: Instant,
     job: Job,
+    /// Atlas gap (`upper - lower`) at this frontier's cell. Workers prefer the
+    /// largest-gap pending frontier, i.e. the loosest cells where an improving
+    /// packing is easiest to find.
+    priority: i32,
 }
 
 /// Tunable scheduler knobs.
@@ -141,12 +156,18 @@ pub struct Shared {
 }
 
 impl Shared {
-    pub fn new(seed_widths: HashMap<usize, Vec<f64>>, deadline: Instant, cfg: SchedConfig) -> Shared {
+    pub fn new(
+        seed_widths: HashMap<usize, Vec<f64>>,
+        deadline: Instant,
+        cfg: SchedConfig,
+        atlas: &Atlas,
+    ) -> Shared {
         let mut frontiers = Vec::new();
         let mut pending = Vec::new();
         for (k, widths) in seed_widths {
             for a in widths {
                 let idx = frontiers.len();
+                let priority = seed_priority(atlas, k, a);
                 frontiers.push(Frontier {
                     k,
                     chain: u64::MAX, // assigned when the seed produces a point
@@ -155,6 +176,7 @@ impl Shared {
                     state: FrontierState::Pending,
                     lease_deadline: deadline,
                     job: Job::Seed { a },
+                    priority,
                 });
                 pending.push(idx);
             }
@@ -307,7 +329,23 @@ pub fn worker_loop(worker: usize, tracer: &Tracer, logger: &Logger, shared: &Sha
                 let (guard, _) = shared.cv.wait_timeout(st, wait).unwrap();
                 st = guard;
             }
-            let pos = rng.gen_range(0..st.pending.len());
+            // Prefer the largest atlas-gap pending frontier (loosest cell first,
+            // where an improving packing is easiest), breaking ties at random so
+            // many workers do not pile onto the same frontier.
+            let best_priority = st
+                .pending
+                .iter()
+                .map(|&fidx| st.frontiers[fidx].priority)
+                .max()
+                .unwrap();
+            let best_positions: Vec<usize> = st
+                .pending
+                .iter()
+                .enumerate()
+                .filter(|(_, &fidx)| st.frontiers[fidx].priority == best_priority)
+                .map(|(pos, _)| pos)
+                .collect();
+            let pos = best_positions[rng.gen_range(0..best_positions.len())];
             let idx = st.pending.swap_remove(pos);
             let claim_deadline = (Instant::now() + cfg.per_claim).min(shared.deadline);
             st.next_frontier_epoch += 1;
@@ -349,7 +387,7 @@ pub fn worker_loop(worker: usize, tracer: &Tracer, logger: &Logger, shared: &Sha
                     claim.attempts as u64,
                     claim.claim_deadline,
                 );
-                commit_step(logger, shared, &claim, &endpoint, dir, result);
+                commit_step(tracer, logger, shared, &claim, &endpoint, dir, result);
             }
         }
     }
@@ -385,6 +423,7 @@ fn commit_seed(
                 if at_edge {
                     continue;
                 }
+                let priority = _tracer.atlas.gap_at(bp.a, bp.b);
                 let fidx = st.frontiers.len();
                 st.frontiers.push(Frontier {
                     k: claim.k,
@@ -398,6 +437,7 @@ fn commit_seed(
                         dir,
                         step: cfg.step_init,
                     },
+                    priority,
                 });
                 st.pending.push(fidx);
             }
@@ -429,6 +469,7 @@ fn commit_seed(
 }
 
 fn commit_step(
+    tracer: &Tracer,
     logger: &Logger,
     shared: &Shared,
     claim: &Claim,
@@ -467,12 +508,14 @@ fn commit_step(
                 st.frontiers[claim.idx].state = FrontierState::Done;
             } else {
                 let next_step = (max_norm_to_prev * 1.5).clamp(cfg.step_floor, cfg.max_norm);
+                let priority = tracer.atlas.gap_at(point.a, point.b);
                 st.frontiers[claim.idx].attempts = 0;
                 st.frontiers[claim.idx].job = Job::Step {
                     endpoint: point,
                     dir,
                     step: next_step,
                 };
+                st.frontiers[claim.idx].priority = priority;
                 st.frontiers[claim.idx].state = FrontierState::Pending;
                 st.pending.push(claim.idx);
             }
