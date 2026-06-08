@@ -762,13 +762,48 @@ python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
   --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p4-to-0p45-witnesses.csv
 ```
 
-The saved `0.4`--`0.45` segment audits at only
-`-0.000000135964610348`, at the restart endpoint, but the earlier saved
+Finer restarts from the `0.45` witness reach essentially all the way to the
+midpoint:
+
+```sh
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 30 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p4-to-0p45-witnesses/rank30-forward/rank30-step001.json \
+  --restart-fraction 0.45 \
+  --seeds blend-50,previous,chord --stop-after-first-valid \
+  --fractions 0.46,0.47,0.48,0.49 \
+  --path-samples 11 --maxiter 250 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p45-to-0p49-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p45-to-0p49-witnesses.csv
+
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 30 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p45-to-0p49-witnesses/rank30-forward/rank30-step004.json \
+  --restart-fraction 0.49 \
+  --seeds blend-50,previous,chord --stop-after-first-valid \
+  --fractions 0.495 \
+  --path-samples 11 --maxiter 250 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p49-to-0p495-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p49-to-0p495-witnesses.csv
+
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 30 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p49-to-0p495-witnesses/rank30-forward/rank30-step001.json \
+  --restart-fraction 0.495 \
+  --seeds blend-50,previous,chord --stop-after-first-valid \
+  --fractions 0.4975,0.499 \
+  --path-samples 11 --maxiter 250 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p495-to-0p499-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p495-to-0p499-witnesses.csv
+```
+
+The last accepted sample is fraction `0.499`, with margin
+`-0.000000127566451624`.  A subsequent attempt at exactly `0.5` again stalls
+after the tested seeds.  The saved `0.495`--`0.499` segment audits at
+`-0.000000642783956617`, at the restart endpoint, but the earlier saved
 `0`--`0.3` prefix still has a real interpolation overlap
-`-0.0453038424858`.  A restart from the `0.45` witness did not produce a
-persisted `0.5` packing: blend and previous seeds failed, and the chord seed
-stalled.  Thus rank 30's direct midpoint obstruction has moved to a more
-localized interval near `0.45`--`0.5`, with an additional earlier path
+`-0.0453038424858`.  Thus rank 30's direct midpoint obstruction has been
+localized to the final `0.499`--`0.5` sliver, with an additional earlier path
 interpolation problem to repair.
 
 One possible weakness in the relabelled-chord diagnostics is that they use a
