@@ -89,10 +89,13 @@ whatever is already in the `--log-dir` — so re-pointing at the same log direct
 Each ingested packing is interval-**recertified on load** as a cheap sanity
 check; any that fail are dropped. A fresh chain seed warm-starts from the
 nearest known packing of the same count (or a `k-1` bootstrap) before falling
-back to the lattice construction. (The standard atlas construction families that
-are not stored as witness files — sheared grids, corner-centre, chains, boundary
-stacks — are a later phase; the rotated-lattice/axis family is already the
-annealer's seed.)
+back to a construction seed. The annealer's seed is the densest packing across
+**all standard construction families** — the rotated-lattice/axis grid plus
+explicit generators for rectangular sheared grids, the corner-centre family
+(tiled and half-tiled), the alternating 45° chain, the two-column odd chain, and
+a one-level boundary-row stack — so cells whose atlas lower bound comes from one
+of those families get a strong seed instead of relying on cold annealing to
+rediscover it.
 
 **Seeding and order.** Chains are seeded at the *apparent jumps* of each
 threshold (the near-vertical steps in `T_k`, i.e. the candidate discontinuities)
