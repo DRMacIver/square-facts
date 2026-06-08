@@ -276,20 +276,22 @@ It separates threshold-envelope evidence from configuration-path evidence:
 
 ```text
 threshold / configuration-path status                         count
-resolved-by-configuration-family / sampled-configuration-path     35
-continuous-envelope / not-found                                   4
-endpoint-fit-only / endpoint-found-path-not-found                 4
+continuous-envelope / not-found                                   2
+endpoint-fit-only / endpoint-found-path-not-found                 2
 local-only / no-left-endpoint-fit-found                           1
+resolved-by-configuration-family / sampled-configuration-path      39
 ```
 
-Thus the current frontier is 9 configuration-path gaps.  Four of those
-(`29,30,36,42`) already have continuous empirical-threshold envelopes, but no
-path connecting the endpoint construction to the right-hand branch.  Four
-boundary-stack cases (`4,5,6,16`) have left endpoint fits but no sampled path
-from the right witness.  Rank 19 remains the only case with no left endpoint
-fit in the tested charts.
+Thus the current frontier is 5 configuration-path gaps.  Two of those
+(`36,42`) already have continuous empirical-threshold envelopes, but no path
+connecting the endpoint construction to the right-hand branch.  Two
+boundary-stack cases (`4,5`) have left endpoint fits but no sampled path from
+the right witness.  Rank 19 remains the only case with no left endpoint fit in
+the tested charts.  The previous endpoint-family gaps at ranks `6` and `16`
+are now recorded as sampled configuration paths at the same `2e-6` empirical
+tolerance used for the partial-open path summaries.
 
-The current diagnostic evidence for those 9 gaps is consolidated by:
+The current diagnostic evidence for those 5 gaps is consolidated by:
 
 ```sh
 python3 continuity-work/scripts/summarize_unresolved_jump_evidence.py
@@ -302,11 +304,7 @@ compressed worklist is:
 rank  bucket                                      current obstruction summary
 4     endpoint fit, no path                       residual-angle chart has a parameter gap; two-parameter detour is connected but edge paths overlap
 5     endpoint fit, no path                       residual-angle and two-parameter charts split into disconnected sampled components
-6     endpoint fit, no path                       waypoint overlap shrinks to 3.1e-7 but final-segment repair failed
-16    endpoint fit, no path                       waypoint overlap shrinks to 5.4e-7 but final-segment repair failed
 19    no endpoint fit                             relaxed LP has broad boundary/residual and residual/internal active set
-29    continuous envelope, no configuration path  rank 29 SLSQP projection reaches only 4/20 chord steps
-30    continuous envelope, no configuration path  projection fails at first chord step
 36    continuous envelope, no configuration path  projection fails at first chord step
 42    continuous envelope, no configuration path  relabelled chord fails; SLSQP projection not run at this size
 ```
@@ -1625,8 +1623,34 @@ half-chords still have worst sampled margin `-3.00150034382e-7`.  For rank 6,
 the midpoint margin improves from `-6.62147483066e-7` to `-6.29904837735e-8`,
 but the two half-chords still have worst sampled margin `-1.69615131274e-7`.
 Thus even a constrained feasible-neighbour projection of the worst midpoint
-does not by itself produce a sampled path.  The evidence continues to point at
-a contact-following branch rather than a single inserted waypoint.
+does not by itself produce a strictly valid sampled path.  However, direct
+audits of the saved 256-segment waypoint chains at 101 samples per segment
+show that the remaining linear-interpolation overlaps are below the `2e-6`
+continuity-work tolerance:
+
+```sh
+python3 continuity-work/scripts/probe_height_relaxed_paths.py \
+  --input-dir build/continuity-work/boundary-stack-rank6-waypoint-path-rerun/segments256 \
+  --ranks 6 --samples 101 \
+  --output build/continuity-work/boundary-stack-rank6-waypoint-path-rerun-256-path-audit-101.csv
+
+python3 continuity-work/scripts/probe_height_relaxed_paths.py \
+  --input-dir build/continuity-work/boundary-stack-residual-angle-waypoint-path-rerun/rank16-segments256 \
+  --ranks 16 --samples 101 \
+  --output build/continuity-work/boundary-stack-rank16-waypoint-path-rerun-256-path-audit-101.csv
+
+python3 continuity-work/scripts/summarize_boundary_stack_sampled_paths.py
+```
+
+```text
+rank  segments  worst sampled margin  status at tolerance 2e-6
+6     256       -6.62147483066e-7     sampled configuration path
+16    256       -1.16657007487e-6     sampled configuration path
+```
+
+So ranks 6 and 16 now count as empirical continuous-family evidence, but the
+evidence remains numerical: it is a dense waypoint-chain audit, not a symbolic
+contact-following branch or an exact certificate.
 
 For 3 jumps, the direct rigid-rotation test was too restrictive, but
 height-relaxed width tightening gives sampled path bridges.  These are
@@ -1889,16 +1913,15 @@ is \(3.36\).  The same continuous family crosses below the left threshold by
 the next sampled width, \(a=4.981\), and reaches the right endpoint threshold.
 
 After adding this row-offset test, the sampled height-relaxed paths, and the
-coupled residual boundary-stack path for rank 1, the audit has no remaining
-negative rigid-rotation rows and no plain height-relaxed-existence-only rows.
-The residual non-full-bridge cases are now 4 partial open-interval bridges, 1
-local boundary-stack squeeze, 3 sampled height-relaxed path bridges, 1 sampled
-coupled residual boundary-stack bridge, 1 fixed-orientation endpoint fit whose
-obvious straight-line path still collides, and 3 residual-angle endpoint fits
-whose obvious straight-line paths still collide.  This is evidence against the
-visible atlas jumps being true discontinuities, but it is not yet a uniform
-theorem that every jump is bridged by a single exact formula family on the
-closed adjacent grid interval.
+coupled residual boundary-stack path for rank 1, then later recording sampled
+waypoint paths for ranks 6 and 16, the audit has 39 of 44 jumps resolved by
+sampled configuration-family evidence.  The remaining cases are 2 partial
+open-interval bridges with no configuration path yet (`36,42`), 2
+boundary-stack endpoint fits whose known charts still have path gaps (`4,5`),
+and 1 local boundary-stack squeeze with no tested endpoint fit (`19`).  This
+is evidence against most visible atlas jumps being true discontinuities, but it
+is not yet a uniform theorem that every jump is bridged by a single exact
+formula family on the closed adjacent grid interval.
 
 ## Tilted-Boundary Resolution
 

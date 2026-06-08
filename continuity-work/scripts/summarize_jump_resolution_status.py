@@ -78,11 +78,30 @@ def partial_open_notes(
     return threshold, path, note
 
 
+def boundary_stack_notes(
+    rank: int,
+    boundary_paths: dict[int, dict[str, str]],
+) -> tuple[str, str, str] | None:
+    sampled_path = boundary_paths.get(rank)
+    if sampled_path is None or sampled_path.get("status") != "sampled-configuration-path":
+        return None
+    return (
+        "resolved-by-configuration-family",
+        "sampled-configuration-path",
+        (
+            f"{sampled_path['note']}; worst sampled path margin "
+            f"{sampled_path['worst_margin']} over {sampled_path['segments']} "
+            f"segments"
+        ),
+    )
+
+
 def classify(
     raw: dict[str, str],
     partial_envelopes: dict[int, dict[str, str]],
     partial_probe_best: dict[int, dict[str, str]],
     partial_paths: dict[int, dict[str, str]],
+    boundary_paths: dict[int, dict[str, str]],
 ) -> dict[str, str]:
     rank = int(raw["rank"])
     status = raw["status"]
@@ -92,7 +111,12 @@ def classify(
     next_step = ""
     note = raw["note"]
 
-    if status in CONFIG_PATH_STATUSES:
+    boundary_note = boundary_stack_notes(rank, boundary_paths)
+    if boundary_note is not None:
+        threshold_status, path_status, note = boundary_note
+        obstruction_status = "not-needed"
+        next_step = "upgrade numerical path evidence to proof if this case matters"
+    elif status in CONFIG_PATH_STATUSES:
         threshold_status = "resolved-by-configuration-family"
         path_status = "sampled-configuration-path"
         obstruction_status = "not-needed"
@@ -179,6 +203,11 @@ def parse_args() -> argparse.Namespace:
         default=Path("build/continuity-work/partial-open-sampled-configuration-paths.csv"),
     )
     parser.add_argument(
+        "--boundary-path-csv",
+        type=Path,
+        default=Path("build/continuity-work/boundary-stack-sampled-configuration-paths.csv"),
+    )
+    parser.add_argument(
         "--output",
         type=Path,
         default=Path("build/continuity-work/jump-resolution-status.csv"),
@@ -191,8 +220,15 @@ def main() -> None:
     partial_envelopes = read_csv_by_rank(args.partial_envelope_csv)
     partial_probe_best = best_partial_probe(args.partial_probe_csv)
     partial_paths = read_csv_by_rank(args.partial_path_csv)
+    boundary_paths = read_csv_by_rank(args.boundary_path_csv)
     rows = [
-        classify(raw, partial_envelopes, partial_probe_best, partial_paths)
+        classify(
+            raw,
+            partial_envelopes,
+            partial_probe_best,
+            partial_paths,
+            boundary_paths,
+        )
         for raw in read_all(args.audit_csv)
     ]
     args.output.parent.mkdir(parents=True, exist_ok=True)
