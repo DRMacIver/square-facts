@@ -395,7 +395,30 @@ pub fn worker_loop(worker: usize, tracer: &Tracer, logger: &Logger, shared: &Sha
             }
             let k = st.frontiers[idx].k;
             let warm = match &st.frontiers[idx].job {
-                Job::Seed { .. } => st.warm_seed(k),
+                // Prefer a packing from this run (closest to the boundary we are
+                // tracing), then an ingested known packing (committed witness or
+                // prior log) near this width, then a k-1 bootstrap of either.
+                Job::Seed { a } => {
+                    let a = *a;
+                    st.warm_seed(k)
+                        .or_else(|| tracer.known.nearest(k, a).map(<[Square]>::to_vec))
+                        .or_else(|| {
+                            if k >= 2 {
+                                tracer.known.nearest(k - 1, a).map(|sq| {
+                                    let mut v = sq.to_vec();
+                                    let extra = v.first().copied().unwrap_or(Square {
+                                        x: 0.0,
+                                        y: 0.0,
+                                        theta: 0.0,
+                                    });
+                                    v.push(extra);
+                                    v
+                                })
+                            } else {
+                                None
+                            }
+                        })
+                }
                 Job::Step { .. } => None,
             };
             let f = &st.frontiers[idx];

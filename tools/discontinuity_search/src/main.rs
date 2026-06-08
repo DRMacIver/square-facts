@@ -8,6 +8,7 @@
 mod atlas;
 mod cert;
 mod geometry;
+mod known;
 mod log;
 mod sched;
 mod search;
@@ -294,6 +295,21 @@ fn run() -> Result<()> {
         budget_desc
     );
 
+    // Ingest already-known packings to warm-start the search: committed
+    // witnesses plus whatever is already in the log directory (so re-pointing at
+    // the same --log-dir resumes). Each is interval-recertified on load.
+    let mut known = known::KnownPackings::new(1.0 / GRID_STEP);
+    let witness_dir = if args.contained {
+        PathBuf::from("s_witnesses/candidates")
+    } else {
+        PathBuf::from("witnesses/candidates")
+    };
+    known.ingest(&[log_dir.clone(), witness_dir], args.contained);
+    println!(
+        "ingested {} known packings ({} dropped on re-certification)",
+        known.loaded, known.dropped
+    );
+
     let logger = Logger::new(log_dir.clone(), args.contained)?;
     let trace_cfg = TraceConfig {
         contained: args.contained,
@@ -313,6 +329,7 @@ fn run() -> Result<()> {
     let tracer = Tracer {
         atlas: &atlas,
         jumps: &jumps,
+        known: &known,
         sink: &logger,
         cfg: trace_cfg,
     };

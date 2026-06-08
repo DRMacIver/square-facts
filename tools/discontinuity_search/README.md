@@ -81,6 +81,19 @@ Reaching high-`k` regions and *improving* loose atlas bounds there is limited by
 how well the annealer can pack — it will match/extend known constructions near
 its frontier but will not, on its own, beat hard record packings.
 
+**Known packings / resume.** At startup the tool ingests already-known
+packings to warm-start chains: the committed witness directory
+(`witnesses/candidates`, or `s_witnesses/candidates` when `--contained`) and
+whatever is already in the `--log-dir` — so re-pointing at the same log directory
+**resumes** (the prior run's logged packings are reused, not rediscovered).
+Each ingested packing is interval-**recertified on load** as a cheap sanity
+check; any that fail are dropped. A fresh chain seed warm-starts from the
+nearest known packing of the same count (or a `k-1` bootstrap) before falling
+back to the lattice construction. (The standard atlas construction families that
+are not stored as witness files — sheared grids, corner-centre, chains, boundary
+stacks — are a later phase; the rotated-lattice/axis family is already the
+annealer's seed.)
+
 **Seeding and order.** Chains are seeded at the *apparent jumps* of each
 threshold (the near-vertical steps in `T_k`, i.e. the candidate discontinuities)
 as well as the range extremes and an optional `--seed-stride`. `--order ease`

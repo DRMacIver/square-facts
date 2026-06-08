@@ -10,6 +10,7 @@
 use std::time::{Duration, Instant};
 
 use crate::atlas::{Atlas, JumpTable};
+use crate::known::KnownPackings;
 use crate::cert::{self, CertResult};
 use crate::geometry::{clamp_contained, score, Square};
 use crate::search::{anneal, best_lattice_candidate, Arrangement, SearchParams};
@@ -141,6 +142,7 @@ fn derive_seed(base: u64, k: usize, a: f64, b: f64, nonce: u64) -> u64 {
 pub struct Tracer<'a> {
     pub atlas: &'a Atlas,
     pub jumps: &'a JumpTable,
+    pub known: &'a KnownPackings,
     pub sink: &'a (dyn PackingSink + 'a),
     pub cfg: TraceConfig,
 }
