@@ -805,16 +805,26 @@ python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
   --path-samples 11 --maxiter 250 --write-witnesses \
   --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p499-to-0p4999-witnesses \
   --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p499-to-0p4999-witnesses.csv
+
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 30 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p499-to-0p4999-witnesses/rank30-forward/rank30-step002.json \
+  --restart-fraction 0.4999 \
+  --seeds previous,chord,blend-50 --stop-after-first-valid \
+  --fractions 0.5 \
+  --path-samples 11 --maxiter 250 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p4999-to-0p5-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank30-restart-0p4999-to-0p5-witnesses.csv
 ```
 
-The last accepted sample is fraction `0.4999`, with margin
-`-0.000000168495311259`.  A subsequent attempt at exactly `0.5` again stalls
-after the tested seeds.  The saved `0.499`--`0.4999` segment audits at
-`-0.000000210112954702`, at the intermediate endpoint, but the earlier saved
+The exact midpoint sample at fraction `0.5` is accepted with margin
+`-0.000000392013981054` when the previous-state seed is tried first.  The saved
+`0.4999`--`0.5` segment audits at `-0.000000392013981054`, at the midpoint
+endpoint, but the earlier saved
 `0`--`0.3` prefix still has a real interpolation overlap
-`-0.0453038424858`.  Thus rank 30's direct midpoint obstruction has been
-localized to the final `0.4999`--`0.5` sliver, with an additional earlier path
-interpolation problem to repair.
+`-0.0453038424858`.  Thus rank 30 no longer has a midpoint-packing
+obstruction in this labelled continuation model; the remaining issue is path
+interpolation, especially in the earlier `0`--`0.3` prefix.
 
 One possible weakness in the relabelled-chord diagnostics is that they use a
 single minimum-cost matching between the left construction and the reflected
