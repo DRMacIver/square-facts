@@ -723,6 +723,51 @@ contact-neighborhood repair reaches only `-0.00290735767478`.  So the current
 evidence is that the bad `0.75`--`0.80` chord is close to repairable, but not
 by a single inserted midpoint inside the same box.
 
+A later attempt to reproduce the rank 30 branch-stitching strategy from the
+left endpoint found an additional early obstruction.  Coarse steps from
+fraction `0` to `0.05` and `0.05` to `0.1` find valid projected packings, but
+their straight-line audits have real overlaps (`-0.0000834813343825` and
+`-0.000661313906045`).  Several of these coarse overlaps can be repaired by
+subdivision: for example `0.01`--`0.02` subdivided into `0.002` steps audits at
+`-0.00000140731672704`, and `0.03`--`0.04` subdivided similarly audits at
+`-0.00000196068808933`, within the `2e-6` numerical tolerance used for sampled
+path reports.
+
+The method breaks down near fraction `0.11`.  A previous-state chain reaches
+`0.11`, but the next target-tracking projection snaps to a different branch
+even for a tiny parameter increment:
+
+```sh
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 36 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank36-previous-0p1-to-0p15-subdiv-witnesses/rank36-forward/rank36-step001.json \
+  --restart-fraction 0.11 \
+  --seeds previous,chord,blend-25,blend-50,blend-75,extrapolated \
+  --stop-after-first-valid --verbose-attempts \
+  --fractions 0.11001 \
+  --path-samples 21 --maxiter 220 --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank36-previous-0p11-to-0p11001-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank36-previous-0p11-to-0p11001-witnesses.csv
+
+python3 continuity-work/scripts/probe_height_relaxed_paths.py \
+  --input-dir build/continuity-work/partial-open-bidirectional-continuation-rank36-previous-0p11-to-0p11001-witnesses/rank36-forward \
+  --ranks 36 --samples 101 \
+  --output build/continuity-work/partial-open-bidirectional-continuation-rank36-previous-0p11-to-0p11001-path-audit.csv
+```
+
+The endpoint at `0.11001` is valid with margin `-0.000000138634852931`, but
+the straight chord from `0.11` to it has margin `-0.000273731053016`.  The
+largest labelled displacement over this `0.00001` fraction step is about
+`0.00503500290384` for square `7`, with several other squares moving about
+`0.0016`; this is far too large to be interpreted as a local continuation of
+the `0.11` witness.  Midpoint penalty repairs on this tiny segment were started
+with all-square and contact-neighborhood moving sets, but both stalled without
+writing a result.  The current rank 36 lesson is therefore different from rank
+30: target-tracking projection finds many valid packings, but near `0.11` it
+appears to jump between branches.  A proof or stronger numerical path likely
+needs a contact-following continuation model rather than more interpolation
+fractions for the same chord target.
+
 Rank 30 is also improved by warm-start and chord-seeded continuation, although
 it still does not cross the midpoint.  A chord-only forward run reaches
 fraction `0.3` before a direct step to `0.4` fails:
