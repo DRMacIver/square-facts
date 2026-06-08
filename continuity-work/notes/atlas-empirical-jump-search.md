@@ -804,6 +804,32 @@ appears to jump between branches.  A proof or stronger numerical path likely
 needs a contact-following continuation model rather than more interpolation
 fractions for the same chord target.
 
+A later focused smoke test probed the other visible rank 36 branch boundary,
+the refined path near the bad `0.75`--`0.80` chord.  Restarting from the saved
+`0.77` refined witness and targeting only `0.772` gives a near miss but not an
+accepted continuation step:
+
+```sh
+python3 -u continuity-work/scripts/partial_open_bidirectional_continuation.py \
+  --ranks 36 --directions forward \
+  --restart-witness build/continuity-work/partial-open-bidirectional-continuation-rank36-forward-to-0p9-refined-witnesses/rank36-forward/rank36-step013.json \
+  --restart-fraction 0.77 \
+  --seeds previous,blend-25,blend-50,chord \
+  --fractions 0.772 --path-samples 21 --maxiter 120 \
+  --verbose-attempts --write-witnesses \
+  --out-dir build/continuity-work/partial-open-bidirectional-continuation-rank36-refined-0p77-to-0p772-smoke-witnesses \
+  --summary-csv build/continuity-work/partial-open-bidirectional-continuation-rank36-refined-0p77-to-0p772-smoke-witnesses.csv
+```
+
+The best seed is `blend-25`, with margin `-3.98796658463e-6` at pair `8-10`
+inside the same `4.9826215586 x 1.42` box.  A higher-iteration single-target
+rerun was too slow to be useful interactively.  Together with the reverse
+endpoint smoke test (`1 -> 0.975`, margin `-8.9217996123e-5`), this strengthens
+the diagnosis that rank 36 is not missing a simple continuation parameter
+sample.  The promising forward branch through `0.9` and the endpoint branch are
+both present, but the current projection charts do not supply a sampled
+configuration path between them.
+
 Rank 30 is also improved by warm-start and chord-seeded continuation, although
 it still does not cross the midpoint.  A chord-only forward run reaches
 fraction `0.3` before a direct step to `0.4` fails:

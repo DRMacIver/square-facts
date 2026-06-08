@@ -59,6 +59,7 @@ def partial_open_evidence(
     relabel_sensitivity: dict[int, dict[str, str]],
     projection_profile: dict[int, dict[str, str]],
     bidirectional_continuation: dict[int, dict[str, str]],
+    invalid_bidirectional_continuation: dict[int, list[dict[str, str]]],
     bidirectional_path_audit: dict[int, dict[str, str]],
     worst_bidirectional_path_audit: dict[int, dict[str, str]],
     saved_chord_repair: dict[int, dict[str, str]],
@@ -111,6 +112,13 @@ def partial_open_evidence(
             f"{continuation['last_valid_fraction']} across "
             f"{continuation['valid_count']} samples; worst valid margin "
             f"{continuation['worst_valid_margin']}"
+        )
+    for invalid in invalid_bidirectional_continuation.get(rank, []):
+        failures.append(
+            "warm-start continuation stall "
+            f"{invalid['direction']} {invalid['previous_fraction']} -> "
+            f"{invalid['fraction']} with margin {invalid['margin']} "
+            f"at pair {invalid['worst_pair']}"
         )
     path_audit = bidirectional_path_audit.get(rank)
     if path_audit is not None:
@@ -453,6 +461,45 @@ def best_bidirectional_continuations(root: Path) -> dict[int, dict[str, str]]:
     return candidates
 
 
+def invalid_bidirectional_continuations(root: Path) -> dict[int, list[dict[str, str]]]:
+    by_rank_direction: dict[tuple[int, str], dict[str, str]] = {}
+    for path in root.glob("partial-open-bidirectional-continuation-rank*.csv"):
+        for row in read_rows(path):
+            if (
+                not row.get("rank")
+                or row.get("status") != "invalid"
+                or not row.get("direction")
+                or not row.get("fraction")
+                or not row.get("previous_fraction")
+            ):
+                continue
+            row = dict(row)
+            row["path"] = str(path)
+            key = (int(row["rank"]), row["direction"])
+            current = by_rank_direction.get(key)
+            if current is None or invalid_continuation_key(row) > invalid_continuation_key(
+                current
+            ):
+                by_rank_direction[key] = row
+
+    result: dict[int, list[dict[str, str]]] = {}
+    for (rank, _), row in by_rank_direction.items():
+        result.setdefault(rank, []).append(row)
+    for rows in result.values():
+        rows.sort(key=lambda row: row["direction"])
+    return result
+
+
+def invalid_continuation_key(row: dict[str, str]) -> tuple[float, float]:
+    previous = float(row["previous_fraction"])
+    fraction = float(row["fraction"])
+    if row["direction"] == "forward":
+        progress = previous
+    else:
+        progress = 1.0 - previous
+    return progress, -abs(fraction - previous)
+
+
 def summarize_continuation_file(
     rank: int, direction: str, rows: list[dict[str, str]], path: Path
 ) -> dict[str, str] | None:
@@ -585,6 +632,7 @@ def main() -> None:
     independent_projection = best_independent_projections(root)
     projection_profile = best_projection_profiles(root)
     bidirectional_continuation = best_bidirectional_continuations(root)
+    invalid_bidirectional_continuation = invalid_bidirectional_continuations(root)
     bidirectional_path_audit = best_bidirectional_path_audits(root)
     worst_bidirectional_path_audit = worst_bidirectional_path_audits(root)
     saved_chord_repair = best_saved_chord_repairs(root)
@@ -634,6 +682,7 @@ def main() -> None:
                 relabel_sensitivity,
                 projection_profile,
                 bidirectional_continuation,
+                invalid_bidirectional_continuation,
                 bidirectional_path_audit,
                 worst_bidirectional_path_audit,
                 saved_chord_repair,
