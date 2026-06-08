@@ -1,0 +1,22 @@
+[package]
+name = "discontinuity-search"
+version = "0.1.0"
+edition = "2021"
+
+# This crate is deliberately kept separate from `square-packing-tools`
+# (tools/packing_search).  It copies the useful f64 search and `inari`
+# interval-certification primitives rather than depending on that crate, so the
+# existing tools stay byte-for-byte untouched.  No new dependencies over what
+# packing_search already uses.
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+inari = "2"
+rand = "0.8"
+rand_xoshiro = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "float_roundtrip"] }
+
+[[bin]]
+name = "discontinuity-search"
+path = "src/main.rs"

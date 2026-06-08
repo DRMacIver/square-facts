@@ -1,0 +1,80 @@
+# discontinuity-search
+
+A parallel, anytime search for discontinuities in the square-packing threshold
+functions, separate from but inspired by `tools/packing_search`.
+
+## What it does
+
+Recall `N_max(a,b)` = the maximum number of interior-disjoint, arbitrarily
+rotated unit squares whose **centers** lie in `[0,a] × [0,b]`, and the threshold
+`T_k(a) = min{ b : N_max(a,b) >= k }`, which is monotone nonincreasing in `a`.
+For each count `k` and each width `a` where the atlas shows `T_k(a) <= 5`, this
+tool traces the boundary curve `b = T_k(a)` as an **ordered chain of
+interval-certified `k`-packings** whose consecutive points are within **max-norm
+`0.01`** (i.e. `|Δa| <= 0.01` *and* `|Δb| <= 0.01`).
+
+Where the chain can be continued in `0.01` steps everywhere, that is positive
+evidence of continuity (including across continuous-but-very-steep gradients).
+Where it cannot be bridged within `0.01` in *either* coordinate — even as the
+step shrinks to a floor, and after the per-item time budget — the tool emits a
+bracketed **candidate discontinuity**. This is always a candidate, never a
+proof: a failed anneal does not prove infeasibility.
+
+The atlas is **never modified**. Every certified packing is written to the log
+directory.
+
+## How it works
+
+- **Feasibility oracle**: f64 simulated annealing (copied from `packing_search`),
+  seeded by continuation from a neighbouring packing, then interval-certified
+  with `inari` (copied from `certify-packing`, with the on-grid requirement
+  dropped because boundary points are off-grid). Certified iff every pairwise
+  separating-axis margin has a strictly positive lower bound and the centers lie
+  in the rectangle.
+- **Two boundary primitives**: smallest certifiable height at a fixed width
+  (`boundary_b_at_a`) and smallest certifiable width at a fixed height
+  (`boundary_a_at_b`), each by bisection over an atlas-seeded bracket. The tracer
+  steps along `a` where the curve is shallow and along `b` where it is steep, so
+  near-vertical stretches are handled symmetrically. A confident candidate jump
+  requires *both* primitives to certify far-side points that exceed the box even
+  at the step floor.
+- **Scheduler**: worker threads (`--jobs`) randomly claim a *frontier* (an active
+  chain endpoint, with lease tokens to avoid duplication), work it for a bounded
+  `--per-claim-seconds`, then advance / finish / block / requeue. Chains seeded
+  from different widths merge when their accepted points fall within the box.
+  Shutdown is by global `--seconds` wall-clock budget.
+
+## Usage
+
+```bash
+# Trace every feasible count, full width range, 1 hour, 8 workers.
+discontinuity-search --log-dir build/discontinuity-search --jobs 8 --seconds 3600
+
+# A single count over a sub-range (fast).
+discontinuity-search --k 3 --a-min 0.7 --a-max 1.0 --log-dir /tmp/k3
+
+# Re-certify a logged witness with interval arithmetic (off-grid friendly).
+discontinuity-search --recertify build/discontinuity-search/k3/witnesses/<file>.json
+```
+
+Or via make: `make discontinuity-search DISCONTINUITY_ARGS="--k 5..=12 --jobs 8"`.
+
+Key flags: `--k` (`3`, `5,7,22`, or `3..=30`; default all feasible counts),
+`--max-norm` (the metric, default `0.01`), `--step-floor`, `--height-tol`,
+`--feas-seconds`, `--per-claim-seconds`, `--cert-slack-factor`, `--seed-stride`,
+`--a-min`/`--a-max`, `--contained`.
+
+## Output (`--log-dir`)
+
+```
+k<k>/packings.jsonl        every certified packing (probes included), one witness per line
+k<k>/witnesses/*.json      accepted boundary points (and gap brackets) as standalone witnesses
+k<k>/chain.jsonl           ordered boundary chain; each line has max_norm_to_prev (<= 0.01)
+k<k>/discontinuities.jsonl candidate discontinuities with bracketing witnesses + shrink traces
+status.json                periodic run status (per-k accepted/pending/blocked, a_covered, total_certs)
+```
+
+Witness records are a superset of the `packing_search` witness schema, using the
+exact decimal coordinates that were certified, so they re-certify bit-for-bit via
+`--recertify`. (The repository's `certify-packing` requires on-grid coordinates
+and so will reject these off-grid witnesses by design; use `--recertify`.)
