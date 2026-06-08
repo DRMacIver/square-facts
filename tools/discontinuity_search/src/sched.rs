@@ -404,9 +404,16 @@ fn commit_seed(
             st.frontiers[claim.idx].state = FrontierState::Done;
         }
         Some((_, false)) => {
-            // Bisection did not converge within the claim budget: requeue.
-            st.frontiers[claim.idx].state = FrontierState::Pending;
-            st.pending.push(claim.idx);
+            // Bisection did not converge within the claim budget: requeue, but
+            // count it so a seed that never converges eventually blocks (this
+            // guarantees the run reaches an idle/complete state).
+            st.frontiers[claim.idx].attempts += 1;
+            if st.frontiers[claim.idx].attempts > cfg.max_attempts {
+                st.frontiers[claim.idx].state = FrontierState::Blocked;
+            } else {
+                st.frontiers[claim.idx].state = FrontierState::Pending;
+                st.pending.push(claim.idx);
+            }
         }
         None => {
             st.frontiers[claim.idx].attempts += 1;
@@ -491,8 +498,16 @@ fn commit_step(
             st.frontiers[claim.idx].state = FrontierState::Done;
         }
         StepResult::Budget => {
-            st.frontiers[claim.idx].state = FrontierState::Pending;
-            st.pending.push(claim.idx);
+            // Ran out of per-claim time mid-step: requeue, counting it so a
+            // step that can never finish within a claim eventually blocks
+            // instead of spinning forever.
+            st.frontiers[claim.idx].attempts += 1;
+            if st.frontiers[claim.idx].attempts > cfg.max_attempts {
+                st.frontiers[claim.idx].state = FrontierState::Blocked;
+            } else {
+                st.frontiers[claim.idx].state = FrontierState::Pending;
+                st.pending.push(claim.idx);
+            }
         }
     }
     shared.cv.notify_all();

@@ -51,17 +51,23 @@ struct Args {
     #[arg(long, default_value_t = 4)]
     jobs: usize,
 
-    /// Global wall-clock budget; the tool stops gracefully after this.
-    #[arg(long, default_value_t = 3600.0)]
-    seconds: f64,
+    /// Optional global wall-clock cap (seconds). Omit to run until completion
+    /// (every frontier resolved or blocked).
+    #[arg(long)]
+    seconds: Option<f64>,
 
     /// Bounded time spent on one frontier claim before requeueing.
-    #[arg(long, default_value_t = 20.0)]
+    #[arg(long, default_value_t = 90.0)]
     per_claim_seconds: f64,
 
-    /// Annealing budget per feasibility probe.
+    /// Annealing budget per warm (seeded) feasibility probe; scaled up with k.
     #[arg(long, default_value_t = 1.5)]
     feas_seconds: f64,
+
+    /// Annealing budget for the cold first-feasible search at a fresh seed
+    /// width (scaled up with k). This is where most of the packing effort goes.
+    #[arg(long, default_value_t = 12.0)]
+    cold_seconds: f64,
 
     /// Bisection tolerance in the boundary coordinate.
     #[arg(long, default_value_t = 1.0e-3)]
@@ -101,7 +107,7 @@ struct Args {
     a_max: Option<f64>,
 
     /// Search passthrough.
-    #[arg(long, default_value_t = 48)]
+    #[arg(long, default_value_t = 80)]
     trials: usize,
     #[arg(long, default_value_t = 200)]
     d_max: i32,
@@ -252,14 +258,18 @@ fn run() -> Result<()> {
     }
 
     let total_seeds: usize = seed_widths.values().map(|v| v.len()).sum();
+    let budget_desc = match args.seconds {
+        Some(s) => format!("{s}s cap"),
+        None => "until completion".to_string(),
+    };
     println!(
-        "tracing {} counts, {} seed frontiers, widths in [{:.2}, {:.2}], jobs={}, budget={}s",
+        "tracing {} counts, {} seed frontiers, widths in [{:.2}, {:.2}], jobs={}, running {}",
         seed_widths.len(),
         total_seeds,
         a_min,
         a_max,
         args.jobs,
-        args.seconds
+        budget_desc
     );
 
     let logger = Logger::new(log_dir.clone(), args.contained)?;
@@ -274,6 +284,7 @@ fn run() -> Result<()> {
         d_max: args.d_max,
         search_seed_base: args.search_seed,
         margin_target: args.margin_target,
+        cold_seconds: args.cold_seconds,
         a_min,
         a_max,
     };
@@ -288,9 +299,17 @@ fn run() -> Result<()> {
         step_floor: args.step_floor,
         max_norm: args.max_norm,
         max_attempts: args.max_attempts,
-        lease_grace: Duration::from_secs_f64(args.feas_seconds * 2.0 + 1.0),
+        // A worker may overrun its claim by at most one feasibility probe;
+        // reclaim only well after that so active claims are never stolen.
+        lease_grace: Duration::from_secs_f64(args.per_claim_seconds + 60.0),
     };
-    let deadline = Instant::now() + Duration::from_secs_f64(args.seconds);
+    // No --seconds means run until idle; use a far-future deadline so the
+    // wall-clock check never fires and termination is driven by idleness.
+    let deadline = Instant::now()
+        + args
+            .seconds
+            .map(Duration::from_secs_f64)
+            .unwrap_or_else(|| Duration::from_secs(10 * 365 * 24 * 3600));
     let shared = Shared::new(seed_widths, deadline, sched_cfg);
     let started = Instant::now();
     let jobs = args.jobs.max(1);

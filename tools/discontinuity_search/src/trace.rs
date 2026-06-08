@@ -114,6 +114,9 @@ pub struct TraceConfig {
     pub search_seed_base: u64,
     /// Positive margin the search aims for, so found packings interval-certify.
     pub margin_target: f64,
+    /// Budget (seconds) for the cold first-feasible search at a fresh seed
+    /// width, before continuation seeding takes over. Scaled up with `k`.
+    pub cold_seconds: f64,
     /// Restrict the swept width to `[a_min, a_max]` (chains stop at these edges).
     pub a_min: f64,
     pub a_max: f64,
@@ -153,6 +156,7 @@ impl<'a> Tracer<'a> {
         seed: Option<&[Square]>,
         nonce: u64,
         deadline: Instant,
+        budget: f64,
     ) -> Option<(Vec<Square>, CertResult)> {
         if a < 0.0 || b < 0.0 {
             return None;
@@ -162,7 +166,7 @@ impl<'a> Tracer<'a> {
             return None;
         }
         let remaining = deadline.duration_since(now).as_secs_f64();
-        let seconds = remaining.min(self.cfg.feas_seconds);
+        let seconds = remaining.min(budget);
         if seconds <= 0.0 {
             return None;
         }
@@ -211,6 +215,21 @@ impl<'a> Tracer<'a> {
         }
     }
 
+    /// Cold (first-feasible search) and warm (seeded bisection probe) budgets in
+    /// seconds, scaled up with the count `k` since denser packings need more
+    /// annealing effort.
+    fn budgets(&self, k: usize, cold: bool) -> (f64, f64) {
+        let mult = (k as f64 / 6.0).max(1.0);
+        let find = if cold {
+            self.cfg.cold_seconds
+        } else {
+            // A step's first probe is seeded by the neighbour, so it is usually
+            // fast, but allow some slack for the rectangle having changed.
+            self.cfg.feas_seconds * 3.0
+        };
+        (find * mult, self.cfg.feas_seconds * mult)
+    }
+
     /// Raise `hi` until it certifies, capped by the atlas range and deadline.
     fn ensure_feasible_height(
         &self,
@@ -220,13 +239,14 @@ impl<'a> Tracer<'a> {
         seed: &[Square],
         nonce: u64,
         deadline: Instant,
+        find_budget: f64,
     ) -> Option<(f64, Vec<Square>, CertResult)> {
         let max_b = self.atlas.max_b();
         for _ in 0..32 {
             if Instant::now() >= deadline {
                 return None;
             }
-            if let Some((sq, cert)) = self.feas(k, a, hi, Some(seed), nonce, deadline) {
+            if let Some((sq, cert)) = self.feas(k, a, hi, Some(seed), nonce, deadline, find_budget) {
                 return Some((hi, sq, cert));
             }
             if hi >= max_b {
@@ -246,7 +266,9 @@ impl<'a> Tracer<'a> {
         seed: &BoundaryPoint,
         nonce: u64,
         deadline: Instant,
+        cold: bool,
     ) -> Option<(BoundaryPoint, bool)> {
+        let (find_budget, probe_budget) = self.budgets(k, cold);
         let mut lo = 0.0_f64;
         let mut hi = seed.b.max(0.0);
         if let Some(br) = self.atlas.bracket_for_width(k as i32, a) {
@@ -254,14 +276,14 @@ impl<'a> Tracer<'a> {
             hi = hi.max(br.hi);
         }
         let (mut best_b, mut best_sq, mut best_cert) =
-            self.ensure_feasible_height(k, a, hi, &seed.squares, nonce, deadline)?;
+            self.ensure_feasible_height(k, a, hi, &seed.squares, nonce, deadline, find_budget)?;
         hi = best_b;
         if lo > hi {
             lo = 0.0;
         }
         while hi - lo > self.cfg.height_tol && Instant::now() < deadline {
             let mid = 0.5 * (lo + hi);
-            match self.feas(k, a, mid, Some(&best_sq), nonce, deadline) {
+            match self.feas(k, a, mid, Some(&best_sq), nonce, deadline, probe_budget) {
                 Some((sq, cert)) => {
                     hi = mid;
                     best_b = mid;
@@ -293,7 +315,9 @@ impl<'a> Tracer<'a> {
         seed: &BoundaryPoint,
         nonce: u64,
         deadline: Instant,
+        cold: bool,
     ) -> Option<(BoundaryPoint, bool)> {
+        let (find_budget, probe_budget) = self.budgets(k, cold);
         let max_a = self.cfg.a_max;
         let mut lo = self.cfg.a_min.max(0.0);
         let mut hi = seed.a.max(lo);
@@ -309,7 +333,8 @@ impl<'a> Tracer<'a> {
             if Instant::now() >= deadline {
                 return None;
             }
-            if let Some((sq, cert)) = self.feas(k, probe_hi, b, Some(&seed.squares), nonce, deadline)
+            if let Some((sq, cert)) =
+                self.feas(k, probe_hi, b, Some(&seed.squares), nonce, deadline, find_budget)
             {
                 feasible = Some((probe_hi, sq, cert));
                 break;
@@ -326,7 +351,7 @@ impl<'a> Tracer<'a> {
         }
         while hi - lo > self.cfg.height_tol && Instant::now() < deadline {
             let mid = 0.5 * (lo + hi);
-            match self.feas(k, mid, b, Some(&best_sq), nonce, deadline) {
+            match self.feas(k, mid, b, Some(&best_sq), nonce, deadline, probe_budget) {
                 Some((sq, cert)) => {
                     hi = mid;
                     best_a = mid;
@@ -390,7 +415,7 @@ impl<'a> Tracer<'a> {
                 return StepResult::Budget;
             }
             let a_t = dir.a_target(prev.a, step);
-            match self.boundary_b_at_a(k, a_t, prev, nonce, claim_deadline) {
+            match self.boundary_b_at_a(k, a_t, prev, nonce, claim_deadline, false) {
                 Some((pt, converged)) => {
                     if !converged {
                         return StepResult::Budget;
@@ -439,7 +464,7 @@ impl<'a> Tracer<'a> {
             if b_t < 0.0 || b_t > max_b {
                 break;
             }
-            match self.boundary_a_at_b(k, b_t, prev, nonce, claim_deadline) {
+            match self.boundary_a_at_b(k, b_t, prev, nonce, claim_deadline, false) {
                 Some((pt, converged)) => {
                     if !converged {
                         return StepResult::Budget;
@@ -550,7 +575,7 @@ impl<'a> Tracer<'a> {
             squares: Vec::new(),
             cert: empty_cert(a, br.hi),
         };
-        self.boundary_b_at_a(k, a, &seed, 0, deadline)
+        self.boundary_b_at_a(k, a, &seed, 0, deadline, true)
     }
 }
 

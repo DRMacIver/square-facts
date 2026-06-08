@@ -47,11 +47,12 @@ directory.
 ## Usage
 
 ```bash
-# Trace every feasible count, full width range, 1 hour, 8 workers.
-discontinuity-search --log-dir build/discontinuity-search --jobs 8 --seconds 3600
+# Trace every feasible count over the full range, until completion, 8 workers.
+discontinuity-search --log-dir build/discontinuity-search --jobs 8
 
-# A single count over a sub-range (fast).
-discontinuity-search --k 3 --a-min 0.7 --a-max 1.0 --log-dir /tmp/k3
+# A band of counts over a sub-range, with interior seeds for parallelism.
+discontinuity-search --k 6..=9 --a-min 1.2 --a-max 2.2 --seed-stride 20 \
+    --jobs 6 --log-dir build/disc-band
 
 # Re-certify a logged witness with interval arithmetic (off-grid friendly).
 discontinuity-search --recertify build/discontinuity-search/k3/witnesses/<file>.json
@@ -59,10 +60,23 @@ discontinuity-search --recertify build/discontinuity-search/k3/witnesses/<file>.
 
 Or via make: `make discontinuity-search DISCONTINUITY_ARGS="--k 5..=12 --jobs 8"`.
 
+By default the tool **runs until completion** (every frontier resolved, blocked,
+or out of range); pass `--seconds N` for an optional wall-clock cap.
+
 Key flags: `--k` (`3`, `5,7,22`, or `3..=30`; default all feasible counts),
 `--max-norm` (the metric, default `0.01`), `--step-floor`, `--height-tol`,
-`--feas-seconds`, `--per-claim-seconds`, `--cert-slack-factor`, `--seed-stride`,
-`--a-min`/`--a-max`, `--contained`.
+`--feas-seconds` (warm seeded probe budget) and `--cold-seconds` (cold
+first-feasible search budget at a fresh seed; both scale up with `k`),
+`--per-claim-seconds`, `--cert-slack-factor`, `--seed-stride`, `--a-min`/`--a-max`,
+`--contained`.
+
+Tracing is split into a **cold** phase (find the first certified `k`-packing at
+a seed width, the expensive part, governed by `--cold-seconds`) and **warm**
+continuation (each subsequent boundary point is seeded from its neighbour and is
+cheap). Budgets scale with `k` because denser packings need more annealing.
+Reaching high-`k` regions and *improving* loose atlas bounds there is limited by
+how well the annealer can pack — it will match/extend known constructions near
+its frontier but will not, on its own, beat hard record packings.
 
 ## Output (`--log-dir`)
 
