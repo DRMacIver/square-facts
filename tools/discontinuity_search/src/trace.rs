@@ -13,7 +13,7 @@ use crate::atlas::{Atlas, JumpTable};
 use crate::known::KnownPackings;
 use crate::cert::{self, CertResult};
 use crate::geometry::{clamp_contained, score, Square};
-use crate::search::{anneal, best_lattice_candidate, Arrangement, SearchParams};
+use crate::search::{anneal, best_seed, Arrangement, SearchParams};
 
 /// A certified packing on (or just above) the threshold boundary at `(a, b)`.
 #[derive(Clone, Debug)]
@@ -197,7 +197,7 @@ impl<'a> Tracer<'a> {
                 source: "continuation".to_string(),
             })
         });
-        let lattice = best_lattice_candidate(&params);
+        let lattice = best_seed(&params);
         let arrangement = anneal(&params, &lattice, initial_witness);
         let sc = score(
             &arrangement.squares,

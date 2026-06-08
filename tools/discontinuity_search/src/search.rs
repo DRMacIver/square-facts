@@ -49,6 +49,30 @@ fn lattice_key(p: i32, q: i32, d: i32, x: i32, y: i32) -> (i32, i32) {
     ((p * x + q * y).rem_euclid(d), (-q * x + p * y).rem_euclid(d))
 }
 
+/// The densest seed packing across all construction families: the rotated
+/// lattice/axis grid plus the explicit construction generators.  Used to seed
+/// annealing, so it need not certify as-is.  (Construction families are only
+/// generated for the centers-in-rectangle problem; for contained packings the
+/// lattice seed is used, which already handles containment.)
+pub fn best_seed(params: &SearchParams) -> LatticeCandidate {
+    let lattice = best_lattice_candidate(params);
+    if params.contained {
+        return lattice;
+    }
+    let construction = crate::constructions::best_construction_seed(params.a, params.b);
+    if construction.len() > lattice.count {
+        LatticeCandidate {
+            count: construction.len(),
+            squares: construction,
+            d: 0,
+            p: 0,
+            q: 0,
+        }
+    } else {
+        lattice
+    }
+}
+
 /// The best exact rotated-lattice seed achievable within `d_max`.
 pub fn best_lattice_candidate(params: &SearchParams) -> LatticeCandidate {
     let mut best = LatticeCandidate {

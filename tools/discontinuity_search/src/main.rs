@@ -7,6 +7,7 @@
 
 mod atlas;
 mod cert;
+mod constructions;
 mod geometry;
 mod known;
 mod log;
