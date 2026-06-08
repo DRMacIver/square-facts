@@ -570,11 +570,34 @@ The next two short labelled chords are close but not accepted at this
 tolerance: `0.01 -> 0.02` audits at `-4.23579968961e-6`, and `0.02 -> 0.03`
 audits at `-4.83220015957e-6`.  A low-iteration continuation smoke test from
 `0.03` to `0.04` fails more substantially, with margin `-0.000552162331846`
-at pair `6-20`.  So rank 42 now has a short local branch away from the left
-endpoint, but still no sampled configuration path through the handoff; the
-next useful rank 42 experiment is probably a midpoint/waypoint repair of the
-`0.01`--`0.03` local branch or a different structured intermediate family, not
-another direct midpoint projection.
+at pair `6-20`.
+
+The two small chord failures are repairable by inserting one projected
+midpoint in each segment:
+
+```sh
+python3 continuity-work/scripts/repair_saved_witness_path.py \
+  --input-dir build/continuity-work/partial-open-bidirectional-continuation-rank42-left-0p01-to-0p02-witnesses/rank42-forward \
+  --rank 42 --samples 51 --insertions 3 --maxiter 300 \
+  --accept-tolerance 2e-6 \
+  --out-dir build/continuity-work/repaired-saved-witness-path-rank42-left-0p01-to-0p02 \
+  --summary-csv build/continuity-work/repaired-saved-witness-path-rank42-left-0p01-to-0p02.csv
+
+python3 continuity-work/scripts/repair_saved_witness_path.py \
+  --input-dir build/continuity-work/partial-open-bidirectional-continuation-rank42-left-0p02-to-0p03-witnesses/rank42-forward \
+  --rank 42 --samples 51 --insertions 3 --maxiter 300 \
+  --accept-tolerance 2e-6 \
+  --out-dir build/continuity-work/repaired-saved-witness-path-rank42-left-0p02-to-0p03 \
+  --summary-csv build/continuity-work/repaired-saved-witness-path-rank42-left-0p02-to-0p03.csv
+```
+
+The stitched repaired path from fraction `0` to `0.03` audits at
+`-1.42058357555e-6` over five segments, hence gives sampled local-path
+evidence at the current tolerance.  So rank 42 now has a short continuous
+local branch away from the left endpoint, but still no sampled configuration
+path through the handoff; the next useful rank 42 experiment is probably a new
+intermediate family or a way to continue past the `0.03 -> 0.04` projected
+stall, not another direct midpoint projection.
 
 The same warm-start continuation probe used later for rank 36 also improves
 rank 29.  With early stopping after the first valid seed, the forward

@@ -63,6 +63,7 @@ def partial_open_evidence(
     bidirectional_path_audit: dict[int, dict[str, str]],
     worst_bidirectional_path_audit: dict[int, dict[str, str]],
     saved_chord_repair: dict[int, dict[str, str]],
+    repaired_path_audit: dict[int, dict[str, str]],
 ) -> tuple[str, str, str]:
     envelope = envelopes.get(rank, {})
     relabel = relabelled.get(rank, {})
@@ -151,6 +152,16 @@ def partial_open_evidence(
             f"{repair['status']} with {repair['moving_mode']}; "
             f"best half-path margin {repair['half_path_margin']} "
             f"and span {repair['max_width']}x{repair['max_height']}"
+        )
+    repaired_path = repaired_path_audit.get(rank)
+    if repaired_path is not None:
+        margin = float(repaired_path["worst_margin"])
+        tolerance_note = " within 2e-6 tolerance" if margin >= -2.0e-6 else ""
+        failures.append(
+            "inserted-waypoint repaired path audit "
+            f"{repaired_path['status']}{tolerance_note} with margin "
+            f"{repaired_path['worst_margin']} over "
+            f"{repaired_path['segments']} segments; path {repaired_path['path']}"
         )
     relabel = relabel_sensitivity.get(rank)
     if relabel is not None:
@@ -593,6 +604,23 @@ def best_saved_chord_repairs(root: Path) -> dict[int, dict[str, str]]:
     return result
 
 
+def best_repaired_path_audits(root: Path) -> dict[int, dict[str, str]]:
+    result: dict[int, dict[str, str]] = {}
+    for path in root.glob("repaired-saved-witness-path-rank*-path-audit.csv"):
+        for row in read_rows(path):
+            if not row.get("rank") or not row.get("worst_margin"):
+                continue
+            row = dict(row)
+            row["path"] = str(path)
+            rank = int(row["rank"])
+            current = result.get(rank)
+            if current is None or float(row["worst_margin"]) > float(
+                current["worst_margin"]
+            ):
+                result[rank] = row
+    return result
+
+
 def best_relabel_sensitivity(root: Path) -> dict[int, dict[str, str]]:
     rows: list[dict[str, str]] = []
     for path in root.glob("partial-open-relabeling-sensitivity-rank*.csv"):
@@ -658,6 +686,7 @@ def main() -> None:
     bidirectional_path_audit = best_bidirectional_path_audits(root)
     worst_bidirectional_path_audit = worst_bidirectional_path_audits(root)
     saved_chord_repair = best_saved_chord_repairs(root)
+    repaired_path_audit = best_repaired_path_audits(root)
     relabel_sensitivity = best_relabel_sensitivity(root)
     reachability = by_rank(root / "boundary-stack-residual-angle-reachability.csv")
     detour = by_rank(root / "boundary-stack-residual-angle-detour.csv")
@@ -708,6 +737,7 @@ def main() -> None:
                 bidirectional_path_audit,
                 worst_bidirectional_path_audit,
                 saved_chord_repair,
+                repaired_path_audit,
             )
         elif row["threshold_status"] == "endpoint-fit-only":
             positive, failures, next_step = endpoint_evidence(
