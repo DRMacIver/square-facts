@@ -4,9 +4,10 @@
 //! seed widths needing an initial boundary point).  Worker threads randomly
 //! claim a pending frontier, work it for a bounded time, then commit (advance,
 //! finish, or block) or requeue.  Chains seeded from different widths merge when
-//! their accepted points fall within the max-norm box.  Workers prefer the
-//! largest atlas-gap pending frontier (loosest cells first); shutdown is by
-//! idleness or an optional wall-clock deadline.  No extra dependencies are used.
+//! their accepted points fall within the max-norm box.  Workers pick the
+//! easiest pending frontier first (smallest count k, then least-failed, then
+//! loosest atlas cell); shutdown is by idleness or an optional wall-clock
+//! deadline.  No extra dependencies are used.
 
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -59,9 +60,10 @@ struct Frontier {
     state: FrontierState,
     lease_deadline: Instant,
     job: Job,
-    /// Atlas gap (`upper - lower`) at this frontier's cell. Workers prefer the
-    /// largest-gap pending frontier, i.e. the loosest cells where an improving
-    /// packing is easiest to find.
+    /// Atlas gap (`upper - lower`) at this frontier's cell, used as a secondary
+    /// tie-break (loosest cell first) within a count k. Note the gap grows with
+    /// k, so it must not be the primary key or workers fixate on the hardest
+    /// high-k cells.
     priority: i32,
 }
 
@@ -329,20 +331,24 @@ pub fn worker_loop(worker: usize, tracer: &Tracer, logger: &Logger, shared: &Sha
                 let (guard, _) = shared.cv.wait_timeout(st, wait).unwrap();
                 st = guard;
             }
-            // Prefer the largest atlas-gap pending frontier (loosest cell first,
-            // where an improving packing is easiest), breaking ties at random so
-            // many workers do not pile onto the same frontier.
-            let best_priority = st
-                .pending
-                .iter()
-                .map(|&fidx| st.frontiers[fidx].priority)
-                .max()
-                .unwrap();
+            // Easiest-first selection.  The atlas gap (upper - lower) grows with
+            // the count k -- the loosest cells are the *hardest* high-k packings
+            // -- so ordering by gap alone makes every worker fixate on cells the
+            // cold search can never pack.  Instead pick the smallest k (cheapest
+            // to pack, so a fresh chain actually gets going), then the
+            // least-failed frontier (so a stuck one yields), then the largest
+            // gap (loosest cell, most improvement potential), with a random
+            // tie-break so workers spread out.
+            let key = |fidx: usize| {
+                let f = &st.frontiers[fidx];
+                (f.k, f.attempts, -f.priority)
+            };
+            let best_key = st.pending.iter().map(|&fidx| key(fidx)).min().unwrap();
             let best_positions: Vec<usize> = st
                 .pending
                 .iter()
                 .enumerate()
-                .filter(|(_, &fidx)| st.frontiers[fidx].priority == best_priority)
+                .filter(|(_, &fidx)| key(fidx) == best_key)
                 .map(|(pos, _)| pos)
                 .collect();
             let pos = best_positions[rng.gen_range(0..best_positions.len())];
