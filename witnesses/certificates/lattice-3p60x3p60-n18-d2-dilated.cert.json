@@ -1,0 +1,16 @@
+{
+  "witness": "witnesses/candidates/lattice-3p60x3p60-n18-d2-dilated.json",
+  "method": "interval_sat_inari",
+  "valid": true,
+  "contained": false,
+  "scale": 100,
+  "a": "3.6",
+  "b": "3.6",
+  "a_index": 360,
+  "b_index": 360,
+  "n": 18,
+  "source": "lattice_construction:D=2,w=(1,1),dilated",
+  "square_count": 18,
+  "pair_count": 153,
+  "min_margin_lower": 0.018233764908626382
+}
