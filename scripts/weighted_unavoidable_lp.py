@@ -154,7 +154,7 @@ def cut_matrix(
     along = dx * cos + dy * sin
     across = -dx * sin + dy * cos
     inside = (np.abs(along) <= 0.5 - inset) & (np.abs(across) <= 0.5 - inset)
-    return sparse.csr_matrix(inside)
+    return sparse.csr_matrix(inside.astype(np.float64))
 
 
 def main() -> None:
@@ -171,6 +171,12 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--extra-support", type=Path, default=None,
                         help="JSON with additional candidate points")
+    parser.add_argument("--extra-cuts", type=Path, default=None,
+                        help="JSON list of [cx, cy, theta] squares to add as cuts")
+    parser.add_argument("--load-cuts", type=Path, default=None,
+                        help="npz cut pool from a previous run")
+    parser.add_argument("--save-cuts", type=Path, default=None,
+                        help="write the final cut pool to this npz path")
     args = parser.parse_args()
 
     points = candidate_points(args.a, args.b, args.grid_step, args.grid_margin)
@@ -187,6 +193,17 @@ def main() -> None:
         points, weights, args.a, args.b, args.inset,
         requirement=math.inf, theta_count=24, center_step=0.12, cap=4000,
     )
+    if args.load_cuts is not None:
+        loaded = np.load(args.load_cuts)["cuts"]
+        cuts = np.concatenate([cuts, loaded], axis=0)
+        print(f"loaded {loaded.shape[0]} cuts from {args.load_cuts}", flush=True)
+    if args.extra_cuts is not None:
+        with args.extra_cuts.open() as file:
+            rows = json.load(file)
+        extra = np.array([[row[0], row[1], row[2], 0.0] for row in rows])
+        if extra.size:
+            cuts = np.concatenate([cuts, extra], axis=0)
+        print(f"added {extra.shape[0]} extra cuts", flush=True)
     print(f"seed cuts: {cuts.shape[0]}", flush=True)
 
     total = math.inf
@@ -229,6 +246,11 @@ def main() -> None:
             print("no violated cuts; converged")
             break
         cuts = np.concatenate([cuts, new_cuts], axis=0)
+
+    if args.save_cuts is not None:
+        args.save_cuts.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(args.save_cuts, cuts=cuts)
+        print(f"saved {cuts.shape[0]} cuts to {args.save_cuts}", flush=True)
 
     support_mask = weights > 1e-8
     payload = {
