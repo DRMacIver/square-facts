@@ -154,6 +154,40 @@ packed square interiors are disjoint, distinct packed squares require distinct
 points of \(\lambda P\).  Hence the packing has at most \(|P|\) squares.
 \end{proof}
 
+The same dilation argument applies to point sets that block squares only in
+aggregate, with rational weights replacing cardinality.  This is the dual of
+the fractional relaxation of the contained-square packing problem, so it can
+reach below the best unweighted unavoidable count.
+
+\begin{definition}[Weighted unavoidable point set]
+Let \(A,B>0\).  A finite set \(P\subseteq\rect{A}{B}\) with weights
+\(w\colon P\to\mathbb{Q}_{>0}\) is \emph{weighted unavoidable} in
+\(\rect{A}{B}\) if every unit square wholly contained in \(\rect{A}{B}\)
+contains points of total weight at least \(1\).
+\end{definition}
+
+\begin{lemma}[Weighted rectangular unavoidable-set bound]
+\label{lem:weighted-rectangular-unavoidable}
+If \(\rect{A}{B}\) has a weighted unavoidable set \((P,w)\), then for all
+\(0\leq a<A\) and \(0\leq b<B\),
+\[
+  \Smax(a,b)\leq \Bigl\lfloor \sum_{p\in P} w(p) \Bigr\rfloor .
+\]
+\end{lemma}
+
+\begin{proof}
+As in Lemma~\ref{lem:rectangular-unavoidable}, take \(a,b>0\), put
+\(\lambda=\max\{a/A,b/B\}<1\), and let \(Q_1,\dots,Q_m\) be an
+interior-disjoint packing of unit squares in \(\rect{a}{b}\).  Scaling
+\(Q_i\) by \(1/\lambda\) gives a square of side \(1/\lambda>1\) wholly
+contained in \(\rect{A}{B}\), whose closed central unit subsquare lies in its
+open interior and contains points of \(P\) with total weight at least \(1\).
+Scaling back, the interior of \(Q_i\) contains points of \(\lambda P\) with
+total weight at least \(1\).  The interiors are pairwise disjoint, so each
+point of \(\lambda P\) is counted toward at most one \(i\), and therefore
+\(m\leq\sum_{p\in P}w(p)\).  Since \(m\) is an integer, the floor follows.
+\end{proof}
+
 \begin{corollary}[Unavoidable-set threshold bound]\label{lem:unavoidable}
 If \([0,k]^2\) has an unavoidable set \(P\) with \(|P|=n-1\), then
 \[

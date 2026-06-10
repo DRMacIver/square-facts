@@ -27,3 +27,7 @@ path = "src/bin/corner-three-search.rs"
 [[bin]]
 name = "certify-four-strip"
 path = "src/bin/certify-four-strip.rs"
+
+[[bin]]
+name = "certify-weighted-unavoidable"
+path = "src/bin/certify-weighted-unavoidable.rs"

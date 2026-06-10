@@ -2537,8 +2537,18 @@ def read_s_unavoidable_uppers(
             certificate = json.load(file, parse_float=Decimal)
         if not certificate.get("valid"):
             continue
-        if certificate.get("certificate_kind") != "unavoidable_set_v1":
+        kind = certificate.get("certificate_kind")
+        if kind not in ("unavoidable_set_v1", "weighted_unavoidable_set_v1"):
             raise SystemExit(f"{path}: unexpected S unavoidable certificate kind")
+        if kind == "weighted_unavoidable_set_v1":
+            numerator = int(certificate["weight_numerator_total"])
+            denominator = int(certificate["denominator"])
+            if denominator <= 0 or numerator <= 0:
+                raise SystemExit(f"{path}: invalid weighted certificate weights")
+            if int(certificate["upper_bound"]) != numerator // denominator:
+                raise SystemExit(
+                    f"{path}: weighted certificate upper bound does not match weights"
+                )
         if int(certificate["scale"]) != config.scale:
             continue
 
