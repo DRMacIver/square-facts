@@ -62,6 +62,8 @@ def sweep_low_coverage(
     center_step: float,
     cap: int,
     local_minima_only: bool = False,
+    random_per_slice: int = 0,
+    rng: np.random.Generator | None = None,
 ) -> tuple[np.ndarray, float]:
     kept = []
     worst = math.inf
@@ -85,9 +87,11 @@ def sweep_low_coverage(
         worst = min(worst, float(cover.min()))
         mask = cover < requirement
         if local_minima_only and mask.any():
-            # Keep only samples that are weak local minima of coverage within
-            # the slice grid (padding with +inf at the boundary), so each
-            # violated valley contributes one representative cut.
+            # Keep samples that are weak local minima of coverage within the
+            # slice grid (padding with +inf at the boundary), so each violated
+            # valley contributes a representative cut, plus a few random
+            # violated samples per slice so flat plateaus of equal coverage
+            # still accumulate diverse constraints across rounds.
             grid = cover.reshape(nx, ny)
             padded = np.full((nx + 2, ny + 2), np.inf)
             padded[1:-1, 1:-1] = grid
@@ -97,7 +101,16 @@ def sweep_low_coverage(
                     if dx == 0 and dy == 0:
                         continue
                     is_min &= grid <= padded[1 + dx : nx + 1 + dx, 1 + dy : ny + 1 + dy]
-            mask &= is_min.ravel()
+            minima_mask = mask & is_min.ravel()
+            if random_per_slice > 0 and rng is not None:
+                violated = np.flatnonzero(mask)
+                chosen = rng.choice(
+                    violated,
+                    size=min(random_per_slice, violated.size),
+                    replace=False,
+                )
+                minima_mask[chosen] = True
+            mask = minima_mask
         if mask.any():
             kept.append(
                 np.column_stack(
@@ -194,6 +207,7 @@ def main() -> None:
                         help="write the final cut pool to this npz path")
     args = parser.parse_args()
 
+    rng = np.random.default_rng(0)
     points = candidate_points(args.a, args.b, args.grid_step, args.grid_margin)
     if args.extra_support is not None:
         with args.extra_support.open() as file:
@@ -243,6 +257,8 @@ def main() -> None:
             center_step=args.center_step,
             cap=3000,
             local_minima_only=True,
+            random_per_slice=4,
+            rng=rng,
         )
         if new_cuts.shape[0] > 0:
             refined = [
@@ -262,6 +278,11 @@ def main() -> None:
             print("no violated cuts; converged")
             break
         cuts = np.concatenate([cuts, new_cuts], axis=0)
+        # Deduplicate cuts that coincide at sweep resolution so repeated
+        # plateau samples do not bloat the LP without constraining it.
+        keys = np.round(cuts[:, :3] / 1.0e-6).astype(np.int64)
+        _, unique_index = np.unique(keys, axis=0, return_index=True)
+        cuts = cuts[np.sort(unique_index)]
 
     if args.save_cuts is not None:
         args.save_cuts.parent.mkdir(parents=True, exist_ok=True)
