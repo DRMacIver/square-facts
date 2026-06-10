@@ -61,6 +61,7 @@ def sweep_low_coverage(
     theta_count: int,
     center_step: float,
     cap: int,
+    local_minima_only: bool = False,
 ) -> tuple[np.ndarray, float]:
     kept = []
     worst = math.inf
@@ -83,6 +84,20 @@ def sweep_low_coverage(
         )
         worst = min(worst, float(cover.min()))
         mask = cover < requirement
+        if local_minima_only and mask.any():
+            # Keep only samples that are weak local minima of coverage within
+            # the slice grid (padding with +inf at the boundary), so each
+            # violated valley contributes one representative cut.
+            grid = cover.reshape(nx, ny)
+            padded = np.full((nx + 2, ny + 2), np.inf)
+            padded[1:-1, 1:-1] = grid
+            is_min = np.ones((nx, ny), dtype=bool)
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    if dx == 0 and dy == 0:
+                        continue
+                    is_min &= grid <= padded[1 + dx : nx + 1 + dx, 1 + dy : ny + 1 + dy]
+            mask &= is_min.ravel()
         if mask.any():
             kept.append(
                 np.column_stack(
@@ -227,6 +242,7 @@ def main() -> None:
             theta_count=args.theta_count,
             center_step=args.center_step,
             cap=3000,
+            local_minima_only=True,
         )
         if new_cuts.shape[0] > 0:
             refined = [
