@@ -17,3 +17,13 @@ recorded threshold.
 certificates for finite unavoidable point sets.  A valid unavoidable
 certificate with `k` points in an `a` by `b` rectangle is imported as
 `S_max(a',b') <= k` for grid rectangles with `a' < a` and `b' < b`.
+
+The same directories also hold *weighted* unavoidable sets, where each point
+carries a positive rational weight `weight_num / denominator` and every unit
+square contained in the rectangle must hold total weight at least `1`.  A
+valid `weighted_unavoidable_set_v1` certificate is imported as
+`S_max(a',b') <= floor(total weight)` for grid rectangles strictly below the
+certified rectangle.  Weighted inputs are produced by
+`scripts/weighted_unavoidable_lp.py` plus
+`scripts/rationalize_weighted_unavoidable.py` and checked by the
+`certify-weighted-unavoidable` interval tool.
