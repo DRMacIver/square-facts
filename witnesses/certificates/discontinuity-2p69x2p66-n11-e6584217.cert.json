@@ -1,0 +1,18 @@
+{
+  "witness": "witnesses/candidates/discontinuity-2p69x2p66-n11-e6584217.json",
+  "method": "interval_sat_inari_offgrid_recertified",
+  "valid": true,
+  "contained": false,
+  "scale": 100,
+  "a": "2.69",
+  "b": "2.66",
+  "a_index": 269,
+  "b_index": 266,
+  "n": 11,
+  "source": "discontinuity_import:discontinuity:probe",
+  "square_count": 11,
+  "pair_count": 55,
+  "min_margin_lower": 0.003073170871,
+  "witness_a": 2.6859375000000005,
+  "witness_b": 2.65978515625
+}
