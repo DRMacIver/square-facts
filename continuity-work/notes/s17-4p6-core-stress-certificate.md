@@ -65,46 +65,50 @@ the chart.
 ## One-Variable Check
 
 After substituting `t = tan(theta/2)`, the fitted objective is a
-quartic-over-quartic rational function on `0 <= t <= 1`.  The numerator and
-denominator currently recorded by the scratch checker are:
+quartic-over-quartic rational function on `0 <= t <= 1`.  The floating fit
+rationalizes cleanly with denominator cap `10^4`: up to the common positive
+factor `1/163`, the candidate exact objective is
 
 ```text
 N(t) =
-  -0.042944785277340726
-  -0.08588957055447122 t
-  +0.7730061349893445 t^2
-  -1.2024539877576532 t^3
-  +0.3865030674888577 t^4
+  -7
+  -14 t
+  +126 t^2
+  -196 t^3
+  +63 t^4
 
 D(t) =
-  0.6441717791601121
-  +1.0736196319310247 t
-  +0.4294478528002692 t^2
-  +0.214723926359566 t^3
-  +0.21472392641790772 t^4
+  105
+  +175 t
+  +70 t^2
+  +35 t^3
+  +35 t^4
 ```
 
-The root/critical-point check gives:
+The rationalization error against the floating fit is about `4e-11` for the
+objective polynomials and about `7.3e-11` over all coefficient polynomials.
+The floating root/critical-point check gives:
 
 - maximum of `N(t)/D(t)` on `[0,1]`: about `-0.01413593496709553`;
 - minimum denominator value: about `0.6441717791601121`;
 - numerator has no roots in `[0,1]`;
 - denominator has no roots in `[0,1]`.
 
-The Bernstein sign check is more certificate-shaped:
+The exact `Fraction` Bernstein sign check for the rationalized polynomials is
+more certificate-shaped:
 
 - coefficient nonnegativity and denominator positivity pass on the whole
-  interval, up to roundoff (`-2.9e-15`);
+  interval, with worst exact lower bound `0`;
 - objective negativity and denominator positivity pass after splitting
   `[0,1]` into two equal subintervals;
 - the worst signed Bernstein lower bound for objective negativity after the
-  split is about `0.01610429447902606`.
+  split is exactly `21/1304`, about `0.016104294478527608`.
 
 ## Certificate Gap
 
-The remaining local work is to replace the floating fitted rational functions
-with an interval or exact derivation from the 13 cancellation equations.  The
-desired certificate should include:
+The remaining local work is to derive the rationalized stress functions from
+the 13 cancellation equations rather than treating them as fitted functions.
+The desired certificate should include:
 
 - the 13 selected inequalities and sign-chart assumptions;
 - interval enclosures for the stress coefficients as rational functions of
