@@ -44,6 +44,24 @@ distance `0.0183`, and `95` were within RMS distance `0.01`.  The first more
 visibly different angle-pattern basin in this scan had deficit about `0.0188`,
 substantially worse than the dominant `0.014508` basin.
 
+A more targeted chart-membership diagnostic now checks these saved candidates
+against the 13-row stress chart:
+
+```bash
+python continuity-work/scripts/scan_s17_core_chart_membership.py \
+  --out build/search/s17-core-chart-membership-scan.json
+```
+
+The scan aligns each 17-square candidate to
+`build/search/nonsmooth-pair-ascent-s17-iter.json`, deletes the two appendage
+slots, normalizes the remaining core to the structured orientation model, and
+checks projection signs and selected-axis compatibility for the certificate
+support rows.  With deficit cutoff `0.02` and selected-axis tolerance `1e-4`,
+all `103/103` saved candidates pass this signed-chart compatibility test;
+the `81` candidates with anchor RMS below `0.001` and the `95` with RMS below
+`0.01` all pass as well.  This is evidence that the local certificate covers
+the observed basin, not a rigorous global reduction.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
