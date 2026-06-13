@@ -828,14 +828,17 @@ terms uniformly as the angle varies, so the better certificate target is
 angle-parametrized: for each fixed tilted angle in the structured sign chart,
 solve a nonnegative stress LP that cancels all center-position coefficients and
 normalizes the stress sum to `1`.  On sampled first-quadrant angles this LP is
-feasible throughout, and its remaining constant term stays negative; near the
-observed angle the worst sampled value is about `-0.01450820`, with equality
-residuals at numerical roundoff.  An interval version of this angle-wise stress
-family would rule out any valid packing in that structured near-miss motif.
-The remaining challenge is the global reduction: prove that any surviving
-17-square packing after the weighted necessary-point obstruction must enter
-this motif chart, or generate enough analogous positive-stress cuts to cover
-all low-coverage survivor charts.
+feasible throughout, and a single 13-contact support extracted at the observed
+angle continues to solve the cancellation equations across the sampled
+first-quadrant chart.  Its remaining constant term stays negative; bounded
+one-dimensional optimization gives a numerical maximum about `-0.01413594`,
+while near the observed angle the worst sampled value is about `-0.01449919`,
+with equality residuals at numerical roundoff.  An interval version of this
+fixed-support stress family would rule out any valid packing in that
+structured near-miss motif.  The remaining challenge is the global reduction:
+prove that any surviving 17-square packing after the weighted necessary-point
+obstruction must enter this motif chart, or generate enough analogous
+positive-stress cuts to cover all low-coverage survivor charts.
 
 ## Sharper Transfer Between `S_max` and `N_max`
 
