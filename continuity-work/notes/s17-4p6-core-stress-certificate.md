@@ -190,6 +190,28 @@ movable away from validity.  The current scan is only finite evidence; the
 missing rigorous step is a continuum covering argument for the low-coverage
 regions.
 
+As a direct check on the best secondary low-coverage survivor, running
+
+```bash
+PYTHONPATH=build/search python build/search/repair_low_cover_s17.py \
+  --candidate build/unavoidable/weighted-lp-4p6001-fullgrid-probe13-ipm-inset0-cover1-solve.json \
+  --start build/search/disjunctive-active-lp-s17-scipy3-escape2-best.witness.json \
+  --out build/search/repair-low-cover-s17-secondary.json \
+  --sigma 0.012 --slack 0 --maxiter 7000 --trials 4
+```
+
+keeps the weighted coverage below budget but only improves the geometric
+margin from `-0.015964858444188268` to `-0.015964601`; the best true coverage
+sum remains `16.089464886`.  A fresh scan with `--max-deficit 0.016` still has
+the dominant near-miss as the best low-weight-sum survivor, and still has
+`-0.015964858444188268` as the best low-weight-sum chart-failure margin.  The
+contact-stress diagnostic on the repaired secondary output gives
+`stress_linf = 0.0258260673213` at active tolerance `0.0002`, and
+`stress_linf = 0.01516431741` at active tolerance `0.02`.  Thus this branch is
+not presently stress-certificate-shaped; the better next attack is to prove a
+uniform escape/movability statement for this secondary low-coverage chart, or
+to split it until smaller charts become certificate-shaped.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
