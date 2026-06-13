@@ -1,0 +1,79 @@
+{
+  "schema": "square-facts.s17-core-stress-candidate.v1",
+  "description": "Rationalized fixed-support stress candidate for the dominant S_max(4.6,4.6) 17-square near-miss 15-core motif.",
+  "variable": "t = tan(theta/2)",
+  "interval": [0, 1],
+  "source_note": "continuity-work/notes/s17-4p6-core-stress-certificate.md",
+  "support": [
+    {
+      "label": {"kind": "pair", "i": 0, "j": 1, "axis": "L.v"},
+      "numerator": ["1625/9596", "-556/2399", "1425/4798", "-1382/2399", "3277/9596"],
+      "denominator": ["4875/4798", "1453/4798", "5215/2399", "-2251/4798", "3277/4798"]
+    },
+    {
+      "label": {"kind": "pair", "i": 1, "j": 7, "axis": "L.v"},
+      "numerator": ["1625/9596", "-556/2399", "1425/4798", "-1382/2399", "3277/9596"],
+      "denominator": ["4875/4798", "1453/4798", "5215/2399", "-2251/4798", "3277/4798"]
+    },
+    {
+      "label": {"kind": "pair", "i": 3, "j": 4, "axis": "R.u"},
+      "numerator": ["0", "0", "21/32"],
+      "denominator": ["63/64", "105/64", "21/32", "21/64", "21/64"]
+    },
+    {
+      "label": {"kind": "pair", "i": 4, "j": 12, "axis": "R.u"},
+      "numerator": ["0", "14/43", "0", "14/43"],
+      "denominator": ["42/43", "70/43", "28/43", "14/43", "14/43"]
+    },
+    {
+      "label": {"kind": "pair", "i": 7, "j": 8, "axis": "R.v"},
+      "numerator": ["89/584", "9/292", "-9/292", "9/292", "-107/584"],
+      "denominator": ["267/292", "499/292", "107/146", "89/292", "107/292"]
+    },
+    {
+      "label": {"kind": "pair", "i": 8, "j": 13, "axis": "R.v"},
+      "numerator": ["89/584", "9/292", "-9/292", "9/292", "-107/584"],
+      "denominator": ["267/292", "499/292", "107/146", "89/292", "107/292"]
+    },
+    {
+      "label": {"kind": "pair", "i": 12, "j": 14, "axis": "L.u"},
+      "numerator": ["0", "14/43", "0", "14/43"],
+      "denominator": ["42/43", "70/43", "28/43", "14/43", "14/43"]
+    },
+    {
+      "label": {"kind": "pair", "i": 13, "j": 14, "axis": "L.u"},
+      "numerator": ["0", "14/43", "0", "14/43"],
+      "denominator": ["42/43", "70/43", "28/43", "14/43", "14/43"]
+    },
+    {
+      "label": {"kind": "boundary", "i": 0, "side": "top"},
+      "numerator": ["1625/9596", "-556/2399", "1425/4798", "-1382/2399", "3277/9596"],
+      "denominator": ["4875/4798", "1453/4798", "5215/2399", "-2251/4798", "3277/4798"]
+    },
+    {
+      "label": {"kind": "boundary", "i": 3, "side": "top"},
+      "numerator": ["0", "0", "21/32"],
+      "denominator": ["63/64", "105/64", "21/32", "21/64", "21/64"]
+    },
+    {
+      "label": {"kind": "boundary", "i": 4, "side": "right"},
+      "numerator": ["0", "89/292", "9/146", "-107/292"],
+      "denominator": ["267/292", "499/292", "107/146", "89/292", "107/292"]
+    },
+    {
+      "label": {"kind": "boundary", "i": 7, "side": "left"},
+      "numerator": ["0", "89/292", "9/146", "-107/292"],
+      "denominator": ["267/292", "499/292", "107/146", "89/292", "107/292"]
+    },
+    {
+      "label": {"kind": "boundary", "i": 13, "side": "bottom"},
+      "numerator": ["21/128", "0", "21/64", "0", "21/128"],
+      "denominator": ["63/64", "105/64", "21/32", "21/64", "21/64"]
+    }
+  ],
+  "objective": {
+    "numerator": ["-7", "-14", "126", "-196", "63"],
+    "denominator": ["105", "175", "70", "35", "35"],
+    "negative_check_parts": 2
+  }
+}

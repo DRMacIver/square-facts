@@ -1,16 +1,23 @@
 # S17 4.6 Core Stress Certificate Target
 
 This note records the current proof target for excluding the dominant
-`S_max(4.6,4.6) >= 17` near-miss basin.  It is based on scratch artifacts under
-`build/search/`, especially:
+`S_max(4.6,4.6) >= 17` near-miss basin.  The current committed exact sign
+certificate candidate is:
+
+- `continuity-work/certificates/s17-4p6-core-stress.json`;
+- `continuity-work/scripts/verify_s17_core_stress_certificate.py`.
+
+It is based on scratch artifacts under `build/search/`, especially:
 
 - `core15-fixed-support-stress-first-quadrant-with-opt.json`;
 - `core15-fixed-support-rational-check.json`;
-- `s17-nearmiss-signatures-deficit0p02-tol1e-5-anchor-full.json`.
+- `s17-nearmiss-signatures-deficit0p02-tol1e-5-anchor-full.json`;
+- `core15-rationalized-cancellation-check-den1e4.json`.
 
-The artifacts are numerical/search evidence, not committed certificates.  The
-point of this note is to identify the small certificate that should be made
-rigorous next.
+The committed verifier checks the exact rational coefficient nonnegativity,
+denominator positivity, and objective negativity.  The scratch cancellation
+check additionally verifies that these rationalized coefficient functions sum
+to `1`, cancel all center-coordinate terms, and produce the listed objective.
 
 ## Dominant Near-Miss
 
@@ -127,14 +134,16 @@ the stress-function fits and denominator cap `10` for the row expressions:
 
 ## Certificate Gap
 
-The remaining local work is to package the rationalized stress functions as a
-standalone interval/exact certificate rather than as fitted scratch output.
-The desired certificate should include:
+The remaining local work is to extend the committed certificate so it also
+derives the stress identities from encoded geometric row expressions rather
+than relying on the scratch cancellation check.  The desired certificate should
+include:
 
 - the 13 selected inequalities and sign-chart assumptions;
 - exact rational functions for the 13 stress coefficients;
 - a proof that the coefficient functions are nonnegative on `0 <= t <= 1`;
 - a proof that the weighted constant term is strictly negative on `0 <= t <= 1`;
+- a proof that the stress coefficients sum to `1` and cancel all center terms;
 - a check that the selected pair axes and boundary formulas are valid
   throughout the motif chart.
 
