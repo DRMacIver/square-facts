@@ -84,6 +84,26 @@ them is about `0.15937`, and the best minimum margin among them is only
 components.  This makes it a reasonable next chart-generation target, but not
 part of the locked 15-core basin currently certified.
 
+A first-order disjunctive-active LP escape from this best failing candidate,
+
+```bash
+python build/search/disjunctive_active_lp_s17.py \
+  --start build/search/scipy-s17-4p6-3.json \
+  --mode all --active-tol 0.03 --axis-tol 1e-4 \
+  --out build/search/disjunctive-active-lp-s17-scipy3-all.json
+```
+
+has positive linearized improvement `t = 0.266283086004459`.  The best finite
+step after polishing improves the candidate from minimum margin
+`-0.02156475249342904` to `-0.01597638294945658`, but still does not beat the
+dominant locked-core near-miss at `-0.014508...`.  A second escape from
+`build/search/disjunctive-active-lp-s17-scipy3-all-best.witness.json` gives
+another positive linearized direction `t = 0.2479757743109323`, but only
+polishes to `-0.015964858444188268`.  These escaped witnesses remain outside
+the current signed chart by a single selected-axis mismatch in certificate row
+`6` (`12,14` on `L.u`).  They are therefore the current best secondary
+chart-generation frontier, not evidence for a valid 17-packing.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
