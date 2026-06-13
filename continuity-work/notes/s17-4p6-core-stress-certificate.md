@@ -125,6 +125,25 @@ residual of the locked-core chart.  Combined with the positive disjunctive
 escape directions, this suggests the secondary frontier is still movable and
 less urgent than a covering argument for the dominant chart.
 
+Full local polishing also does not move this frontier back into the dominant
+basin.  Running
+
+```bash
+PYTHONPATH=build/search python build/search/polish_far_s17_candidates.py \
+  --methods full --maxiter 1800 \
+  --out-dir build/search/far-polish-s17-scipy3 \
+  build/search/disjunctive-active-lp-s17-scipy3-escape2-best.witness.json \
+  build/search/scipy-s17-4p6-3.json
+```
+
+changes the escaped witness only from `-0.01596485844418838` to
+`-0.015964797020742827`, with anchor RMS essentially unchanged
+(`0.1549272554` to `0.1549272590`).  The original `scipy-s17-4p6-3.json`
+similarly changes only from `-0.02156475249342904` to
+`-0.021564599999323697`.  A chart-membership scan of the two polished outputs
+still has `0/2` passing the current signed chart.  This supports treating the
+secondary frontier as a separate but lower-quality basin.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
