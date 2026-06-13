@@ -6,42 +6,42 @@
   "source_note": "continuity-work/notes/s17-4p6-core-stress-certificate.md",
   "support": [
     {
-      "label": {"kind": "pair", "i": 0, "j": 1, "axis": "L.v"},
+      "label": {"kind": "pair", "i": 0, "j": 1, "axis": "L.v", "projection_sign": "-1"},
       "numerator": ["1625/9596", "-556/2399", "1425/4798", "-1382/2399", "3277/9596"],
       "denominator": ["4875/4798", "1453/4798", "5215/2399", "-2251/4798", "3277/4798"]
     },
     {
-      "label": {"kind": "pair", "i": 1, "j": 7, "axis": "L.v"},
+      "label": {"kind": "pair", "i": 1, "j": 7, "axis": "L.v", "projection_sign": "-1"},
       "numerator": ["1625/9596", "-556/2399", "1425/4798", "-1382/2399", "3277/9596"],
       "denominator": ["4875/4798", "1453/4798", "5215/2399", "-2251/4798", "3277/4798"]
     },
     {
-      "label": {"kind": "pair", "i": 3, "j": 4, "axis": "R.u"},
+      "label": {"kind": "pair", "i": 3, "j": 4, "axis": "R.u", "projection_sign": "-1"},
       "numerator": ["0", "0", "21/32"],
       "denominator": ["63/64", "105/64", "21/32", "21/64", "21/64"]
     },
     {
-      "label": {"kind": "pair", "i": 4, "j": 12, "axis": "R.u"},
+      "label": {"kind": "pair", "i": 4, "j": 12, "axis": "R.u", "projection_sign": "-1"},
       "numerator": ["0", "14/43", "0", "14/43"],
       "denominator": ["42/43", "70/43", "28/43", "14/43", "14/43"]
     },
     {
-      "label": {"kind": "pair", "i": 7, "j": 8, "axis": "R.v"},
+      "label": {"kind": "pair", "i": 7, "j": 8, "axis": "R.v", "projection_sign": "-1"},
       "numerator": ["89/584", "9/292", "-9/292", "9/292", "-107/584"],
       "denominator": ["267/292", "499/292", "107/146", "89/292", "107/292"]
     },
     {
-      "label": {"kind": "pair", "i": 8, "j": 13, "axis": "R.v"},
+      "label": {"kind": "pair", "i": 8, "j": 13, "axis": "R.v", "projection_sign": "-1"},
       "numerator": ["89/584", "9/292", "-9/292", "9/292", "-107/584"],
       "denominator": ["267/292", "499/292", "107/146", "89/292", "107/292"]
     },
     {
-      "label": {"kind": "pair", "i": 12, "j": 14, "axis": "L.u"},
+      "label": {"kind": "pair", "i": 12, "j": 14, "axis": "L.u", "projection_sign": "-1"},
       "numerator": ["0", "14/43", "0", "14/43"],
       "denominator": ["42/43", "70/43", "28/43", "14/43", "14/43"]
     },
     {
-      "label": {"kind": "pair", "i": 13, "j": 14, "axis": "L.u"},
+      "label": {"kind": "pair", "i": 13, "j": 14, "axis": "L.u", "projection_sign": "1"},
       "numerator": ["0", "14/43", "0", "14/43"],
       "denominator": ["42/43", "70/43", "28/43", "14/43", "14/43"]
     },

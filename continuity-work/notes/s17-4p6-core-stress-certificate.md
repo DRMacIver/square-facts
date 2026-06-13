@@ -15,12 +15,13 @@ It is based on scratch artifacts under `build/search/`, especially:
 - `core15-rationalized-cancellation-check-den1e4.json`.
 
 The committed verifier checks exact rational coefficient nonnegativity,
-denominator positivity, objective negativity, stress sum-to-one, cancellation
-of all center-coordinate terms, and equality between the weighted constant
-term and the listed rational objective.  The row expressions are encoded in
-the certificate as sparse affine functions of `1`, `cos(theta)`, and
-`sin(theta)`.  The scratch cancellation check remains useful provenance for
-how these row expressions were extracted.
+denominator positivity, objective negativity, structural derivation of the row
+expressions from the selected axes and projection-sign assumptions, stress
+sum-to-one, cancellation of all center-coordinate terms, and equality between
+the weighted constant term and the listed rational objective.  The row
+expressions are encoded in the certificate as sparse affine functions of `1`,
+`cos(theta)`, and `sin(theta)`.  The scratch cancellation check remains useful
+provenance for how these row expressions were extracted.
 
 ## Dominant Near-Miss
 
@@ -128,8 +129,9 @@ more certificate-shaped:
   split is exactly `21/1304`, about `0.016104294478527608`.
 
 The committed verifier now repeats the exact algebraic consistency checks
-against the 13 selected inequalities, using the sparse row expressions encoded
-in the certificate:
+against the 13 selected inequalities.  It first derives the sparse row
+expressions from the support labels, the structured orientation model, and the
+encoded projection-sign assumptions, then checks:
 
 - the 13 stress coefficients sum to `1`;
 - all `30` center-coordinate coefficients cancel exactly;
@@ -137,18 +139,19 @@ in the certificate:
 
 ## Certificate Gap
 
-The remaining local work is to justify that the selected pair axes, boundary
-formulas, and projection signs are valid throughout the intended structured
-motif chart.  The committed certificate already includes:
+The remaining local work is to justify that the selected pair projection signs
+and active-axis choices are valid throughout the intended structured motif
+chart.  The committed certificate already includes:
 
 - the 13 selected inequalities and sign-chart assumptions;
 - exact rational functions for the 13 stress coefficients;
 - a proof that the coefficient functions are nonnegative on `0 <= t <= 1`;
 - a proof that the weighted constant term is strictly negative on `0 <= t <= 1`;
+- a derivation of the boundary and pair row formulas from the support labels;
 - a proof that the stress coefficients sum to `1` and cancel all center terms.
 
 The remaining local certificate should add a check that the selected pair axes
-and boundary formulas are valid throughout the motif chart.
+and projection signs are valid throughout the motif chart.
 
 The remaining global work is separate: prove that any valid 17-square packing
 surviving the weighted necessary-point obstruction must enter this structured
