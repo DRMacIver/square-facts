@@ -104,15 +104,22 @@ more certificate-shaped:
 - the worst signed Bernstein lower bound for objective negativity after the
   split is exactly `21/1304`, about `0.016104294478527608`.
 
+The rationalized stress functions also pass the exact algebraic consistency
+checks against the 13 selected inequalities, using denominator cap `10^4` for
+the stress-function fits and denominator cap `10` for the row expressions:
+
+- the 13 stress coefficients sum to `1`;
+- all `30` center-coordinate coefficients cancel exactly;
+- the resulting weighted constant term is exactly the rational objective above.
+
 ## Certificate Gap
 
-The remaining local work is to derive the rationalized stress functions from
-the 13 cancellation equations rather than treating them as fitted functions.
+The remaining local work is to package the rationalized stress functions as a
+standalone interval/exact certificate rather than as fitted scratch output.
 The desired certificate should include:
 
 - the 13 selected inequalities and sign-chart assumptions;
-- interval enclosures for the stress coefficients as rational functions of
-  `t`;
+- exact rational functions for the 13 stress coefficients;
 - a proof that the coefficient functions are nonnegative on `0 <= t <= 1`;
 - a proof that the weighted constant term is strictly negative on `0 <= t <= 1`;
 - a check that the selected pair axes and boundary formulas are valid
