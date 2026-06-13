@@ -55,6 +55,19 @@ axis from the left (`L`) or right (`R`) square frame.
 | boundary | `7` | `left` | `0.061582549611184756` |
 | boundary | `13` | `bottom` | `0.12539500232716824` |
 
+With `t = tan(theta/2)`, the rationalized coefficient functions use only a few
+repeated numerator/denominator pairs.  The following table lists them as
+low-to-high coefficient polynomials in `t`.
+
+| support rows | numerator | denominator |
+| --- | --- | --- |
+| `0,1`, `1,7`, `boundary 0 top` | `(1625/9596) - (556/2399)t + (1425/4798)t^2 - (1382/2399)t^3 + (3277/9596)t^4` | `(4875/4798) + (1453/4798)t + (5215/2399)t^2 - (2251/4798)t^3 + (3277/4798)t^4` |
+| `3,4`, `boundary 3 top` | `(21/32)t^2` | `63/64 + (105/64)t + (21/32)t^2 + (21/64)t^3 + (21/64)t^4` |
+| `4,12`, `12,14`, `13,14` | `(14/43)t + (14/43)t^3` | `42/43 + (70/43)t + (28/43)t^2 + (14/43)t^3 + (14/43)t^4` |
+| `7,8`, `8,13` | `89/584 + (9/292)t - (9/292)t^2 + (9/292)t^3 - (107/584)t^4` | `267/292 + (499/292)t + (107/146)t^2 + (89/292)t^3 + (107/292)t^4` |
+| `boundary 4 right`, `boundary 7 left` | `(89/292)t + (9/146)t^2 - (107/292)t^3` | `267/292 + (499/292)t + (107/146)t^2 + (89/292)t^3 + (107/292)t^4` |
+| `boundary 13 bottom` | `21/128 + (21/64)t^2 + (21/128)t^4` | `63/64 + (105/64)t + (21/32)t^2 + (21/64)t^3 + (21/64)t^4` |
+
 For each fixed tilted angle in the first-quadrant structured sign chart, this
 support solves the center-cancellation equations with nonnegative
 coefficients, normalized to sum to `1`.  Therefore, if all 13 selected margins
