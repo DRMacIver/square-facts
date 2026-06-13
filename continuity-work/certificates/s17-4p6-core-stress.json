@@ -75,5 +75,107 @@
     "numerator": ["-7", "-14", "126", "-196", "63"],
     "denominator": ["105", "175", "70", "35", "35"],
     "negative_check_parts": 2
+  },
+  "identity": {
+    "coordinate_count": 15,
+    "trig_denominator": ["1", "0", "1"],
+    "row_expressions": [
+      {
+        "const": ["-1", "0", "0"],
+        "terms": [
+          {"field": "y", "index": 0, "coeff": ["1", "0", "0"]},
+          {"field": "y", "index": 1, "coeff": ["-1", "0", "0"]}
+        ]
+      },
+      {
+        "const": ["-1", "0", "0"],
+        "terms": [
+          {"field": "y", "index": 1, "coeff": ["1", "0", "0"]},
+          {"field": "y", "index": 7, "coeff": ["-1", "0", "0"]}
+        ]
+      },
+      {
+        "const": ["-1", "0", "0"],
+        "terms": [
+          {"field": "y", "index": 3, "coeff": ["1", "0", "0"]},
+          {"field": "y", "index": 4, "coeff": ["-1", "0", "0"]}
+        ]
+      },
+      {
+        "const": ["-1/2", "-1/2", "-1/2"],
+        "terms": [
+          {"field": "x", "index": 4, "coeff": ["0", "1", "0"]},
+          {"field": "x", "index": 12, "coeff": ["0", "-1", "0"]},
+          {"field": "y", "index": 4, "coeff": ["0", "0", "1"]},
+          {"field": "y", "index": 12, "coeff": ["0", "0", "-1"]}
+        ]
+      },
+      {
+        "const": ["-1/2", "-1/2", "-1/2"],
+        "terms": [
+          {"field": "x", "index": 7, "coeff": ["0", "0", "-1"]},
+          {"field": "x", "index": 8, "coeff": ["0", "0", "1"]},
+          {"field": "y", "index": 7, "coeff": ["0", "1", "0"]},
+          {"field": "y", "index": 8, "coeff": ["0", "-1", "0"]}
+        ]
+      },
+      {
+        "const": ["-1", "0", "0"],
+        "terms": [
+          {"field": "x", "index": 8, "coeff": ["0", "0", "-1"]},
+          {"field": "x", "index": 13, "coeff": ["0", "0", "1"]},
+          {"field": "y", "index": 8, "coeff": ["0", "1", "0"]},
+          {"field": "y", "index": 13, "coeff": ["0", "-1", "0"]}
+        ]
+      },
+      {
+        "const": ["-1", "0", "0"],
+        "terms": [
+          {"field": "x", "index": 12, "coeff": ["0", "1", "0"]},
+          {"field": "x", "index": 14, "coeff": ["0", "-1", "0"]},
+          {"field": "y", "index": 12, "coeff": ["0", "0", "1"]},
+          {"field": "y", "index": 14, "coeff": ["0", "0", "-1"]}
+        ]
+      },
+      {
+        "const": ["-1", "0", "0"],
+        "terms": [
+          {"field": "x", "index": 13, "coeff": ["0", "-1", "0"]},
+          {"field": "x", "index": 14, "coeff": ["0", "1", "0"]},
+          {"field": "y", "index": 13, "coeff": ["0", "0", "-1"]},
+          {"field": "y", "index": 14, "coeff": ["0", "0", "1"]}
+        ]
+      },
+      {
+        "const": ["41/10", "0", "0"],
+        "terms": [
+          {"field": "y", "index": 0, "coeff": ["-1", "0", "0"]}
+        ]
+      },
+      {
+        "const": ["41/10", "0", "0"],
+        "terms": [
+          {"field": "y", "index": 3, "coeff": ["-1", "0", "0"]}
+        ]
+      },
+      {
+        "const": ["41/10", "0", "0"],
+        "terms": [
+          {"field": "x", "index": 4, "coeff": ["-1", "0", "0"]}
+        ]
+      },
+      {
+        "const": ["-1/2", "0", "0"],
+        "terms": [
+          {"field": "x", "index": 7, "coeff": ["1", "0", "0"]}
+        ]
+      },
+      {
+        "const": ["0", "-1/2", "-1/2"],
+        "terms": [
+          {"field": "y", "index": 13, "coeff": ["1", "0", "0"]}
+        ]
+      }
+    ]
   }
 }

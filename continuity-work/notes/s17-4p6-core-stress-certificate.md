@@ -14,10 +14,13 @@ It is based on scratch artifacts under `build/search/`, especially:
 - `s17-nearmiss-signatures-deficit0p02-tol1e-5-anchor-full.json`;
 - `core15-rationalized-cancellation-check-den1e4.json`.
 
-The committed verifier checks the exact rational coefficient nonnegativity,
-denominator positivity, and objective negativity.  The scratch cancellation
-check additionally verifies that these rationalized coefficient functions sum
-to `1`, cancel all center-coordinate terms, and produce the listed objective.
+The committed verifier checks exact rational coefficient nonnegativity,
+denominator positivity, objective negativity, stress sum-to-one, cancellation
+of all center-coordinate terms, and equality between the weighted constant
+term and the listed rational objective.  The row expressions are encoded in
+the certificate as sparse affine functions of `1`, `cos(theta)`, and
+`sin(theta)`.  The scratch cancellation check remains useful provenance for
+how these row expressions were extracted.
 
 ## Dominant Near-Miss
 
@@ -124,9 +127,9 @@ more certificate-shaped:
 - the worst signed Bernstein lower bound for objective negativity after the
   split is exactly `21/1304`, about `0.016104294478527608`.
 
-The rationalized stress functions also pass the exact algebraic consistency
-checks against the 13 selected inequalities, using denominator cap `10^4` for
-the stress-function fits and denominator cap `10` for the row expressions:
+The committed verifier now repeats the exact algebraic consistency checks
+against the 13 selected inequalities, using the sparse row expressions encoded
+in the certificate:
 
 - the 13 stress coefficients sum to `1`;
 - all `30` center-coordinate coefficients cancel exactly;
@@ -134,18 +137,18 @@ the stress-function fits and denominator cap `10` for the row expressions:
 
 ## Certificate Gap
 
-The remaining local work is to extend the committed certificate so it also
-derives the stress identities from encoded geometric row expressions rather
-than relying on the scratch cancellation check.  The desired certificate should
-include:
+The remaining local work is to justify that the selected pair axes, boundary
+formulas, and projection signs are valid throughout the intended structured
+motif chart.  The committed certificate already includes:
 
 - the 13 selected inequalities and sign-chart assumptions;
 - exact rational functions for the 13 stress coefficients;
 - a proof that the coefficient functions are nonnegative on `0 <= t <= 1`;
 - a proof that the weighted constant term is strictly negative on `0 <= t <= 1`;
-- a proof that the stress coefficients sum to `1` and cancel all center terms;
-- a check that the selected pair axes and boundary formulas are valid
-  throughout the motif chart.
+- a proof that the stress coefficients sum to `1` and cancel all center terms.
+
+The remaining local certificate should add a check that the selected pair axes
+and boundary formulas are valid throughout the motif chart.
 
 The remaining global work is separate: prove that any valid 17-square packing
 surviving the weighted necessary-point obstruction must enter this structured

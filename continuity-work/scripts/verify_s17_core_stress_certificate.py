@@ -21,6 +21,32 @@ def trim(poly: list[Fraction]) -> list[Fraction]:
     return out
 
 
+def add_poly(a: list[Fraction], b: list[Fraction]) -> list[Fraction]:
+    n = max(len(a), len(b))
+    out = [Fraction(0) for _ in range(n)]
+    for index, value in enumerate(a):
+        out[index] += value
+    for index, value in enumerate(b):
+        out[index] += value
+    return trim(out)
+
+
+def sub_poly(a: list[Fraction], b: list[Fraction]) -> list[Fraction]:
+    return add_poly(a, [-value for value in b])
+
+
+def mul_poly(a: list[Fraction], b: list[Fraction]) -> list[Fraction]:
+    out = [Fraction(0) for _ in range(len(a) + len(b) - 1)]
+    for i, av in enumerate(a):
+        for j, bv in enumerate(b):
+            out[i + j] += av * bv
+    return trim(out)
+
+
+def is_zero(poly: list[Fraction]) -> bool:
+    return all(value == 0 for value in poly)
+
+
 def compose_affine(poly: list[Fraction], start: Fraction, end: Fraction) -> list[Fraction]:
     h = end - start
     out = [Fraction(0) for _ in range(len(poly))]
@@ -61,6 +87,100 @@ def sign_check(poly: list[Fraction], sign: int, parts: int) -> tuple[bool, Fract
     return ok, worst if worst is not None else Fraction(0)
 
 
+def sum_rational_terms(
+    nums: list[list[Fraction]], dens: list[list[Fraction]]
+) -> tuple[list[Fraction], list[Fraction]]:
+    common = [Fraction(1)]
+    for den in dens:
+        common = mul_poly(common, den)
+    total = [Fraction(0)]
+    for skip_index, (num, _den) in enumerate(zip(nums, dens)):
+        factor = [Fraction(1)]
+        for index, other_den in enumerate(dens):
+            if index != skip_index:
+                factor = mul_poly(factor, other_den)
+        total = add_poly(total, mul_poly(num, factor))
+    return trim(total), trim(common)
+
+
+def trig_linear_num(values: list[str]) -> list[Fraction]:
+    a0, ac, asin = (Fraction(value) for value in values)
+    # a0 + ac cos(theta) + asin sin(theta), with t = tan(theta/2):
+    # cos = (1 - t^2)/(1 + t^2), sin = 2t/(1 + t^2).
+    return trim([a0 + ac, 2 * asin, a0 - ac])
+
+
+def stress_sum(
+    support: list[dict], term_nums: list[list[Fraction]], trig_den: list[Fraction]
+) -> tuple[list[Fraction], list[Fraction]]:
+    nums = []
+    dens = []
+    for row, term_num in zip(support, term_nums):
+        nums.append(mul_poly(parse_poly(row["numerator"]), term_num))
+        dens.append(mul_poly(parse_poly(row["denominator"]), trig_den))
+    return sum_rational_terms(nums, dens)
+
+
+def verify_identities(payload: dict) -> dict:
+    identity = payload["identity"]
+    support = payload["support"]
+    expressions = identity["row_expressions"]
+    trig_den = parse_poly(identity["trig_denominator"])
+    if len(expressions) != len(support):
+        return {
+            "ok": False,
+            "error": "identity row count does not match support size",
+        }
+
+    sum_num, sum_den = sum_rational_terms(
+        [parse_poly(row["numerator"]) for row in support],
+        [parse_poly(row["denominator"]) for row in support],
+    )
+    sum_residual = sub_poly(sum_num, sum_den)
+
+    coordinate_count = int(identity["coordinate_count"])
+    residuals = []
+    for field in ("x", "y"):
+        for index in range(coordinate_count):
+            term_nums = [[Fraction(0)] for _ in support]
+            for row_index, expression in enumerate(expressions):
+                for term in expression["terms"]:
+                    if term["field"] == field and int(term["index"]) == index:
+                        term_nums[row_index] = add_poly(
+                            term_nums[row_index], trig_linear_num(term["coeff"])
+                        )
+            num, _den = stress_sum(support, term_nums, trig_den)
+            residuals.append(
+                {
+                    "field": field,
+                    "index": index,
+                    "ok": is_zero(num),
+                    "degree": len(num) - 1,
+                }
+            )
+
+    const_nums = [trig_linear_num(row["const"]) for row in expressions]
+    objective_num, objective_den = stress_sum(support, const_nums, trig_den)
+    expected_num = parse_poly(payload["objective"]["numerator"])
+    expected_den = parse_poly(payload["objective"]["denominator"])
+    objective_residual = sub_poly(
+        mul_poly(objective_num, expected_den), mul_poly(expected_num, objective_den)
+    )
+
+    return {
+        "ok": (
+            is_zero(sum_residual)
+            and all(row["ok"] for row in residuals)
+            and is_zero(objective_residual)
+        ),
+        "sum_to_one_ok": is_zero(sum_residual),
+        "cancellation_ok": all(row["ok"] for row in residuals),
+        "cancellation_failure_count": sum(not row["ok"] for row in residuals),
+        "objective_identity_ok": is_zero(objective_residual),
+        "coordinate_residuals": residuals,
+    }
+
+
 def verify(path: Path) -> dict:
     payload = json.loads(path.read_text())
     support_rows = []
@@ -90,6 +210,10 @@ def verify(path: Path) -> dict:
         and obj_num_ok
         and obj_den_ok
     )
+    identity = None
+    if "identity" in payload:
+        identity = verify_identities(payload)
+        ok = ok and bool(identity["ok"])
     return {
         "certificate": str(path),
         "ok": ok,
@@ -102,6 +226,7 @@ def verify(path: Path) -> dict:
             "denominator_positive_ok": obj_den_ok,
             "denominator_worst": str(obj_den_worst),
         },
+        "identity": identity,
     }
 
 
