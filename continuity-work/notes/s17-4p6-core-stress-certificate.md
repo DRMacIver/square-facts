@@ -160,23 +160,29 @@ encoded projection-sign assumptions, then checks:
 - all `30` center-coordinate coefficients cancel exactly;
 - the resulting weighted constant term is exactly the rational objective above.
 
+Thus the committed certificate proves the following local no-go statement:
+there is no structured 15-core configuration with `0 <= t = tan(theta/2) <= 1`
+in which all 13 selected signed pair/boundary margins are nonnegative.  If
+those margins were all nonnegative, their stress-weighted sum would be
+nonnegative, but the exact objective check proves that same sum is strictly
+negative.
+
 ## Certificate Gap
 
-The remaining local work is to justify that the selected pair projection signs
-and active-axis choices are valid throughout the intended structured motif
-chart.  The committed certificate already includes:
+The remaining local-to-global work is to justify that every relevant survivor
+of the weighted necessary-point obstruction enters this selected signed-margin
+chart, or to generate additional signed-margin charts and stress certificates
+for the survivors that do not.  The committed certificate already includes:
 
 - the 13 selected inequalities and sign-chart assumptions;
 - exact rational functions for the 13 stress coefficients;
 - a proof that the coefficient functions are nonnegative on `0 <= t <= 1`;
 - a proof that the weighted constant term is strictly negative on `0 <= t <= 1`;
 - a derivation of the boundary and pair row formulas from the support labels;
-- a proof that the stress coefficients sum to `1` and cancel all center terms.
+- a proof that the stress coefficients sum to `1` and cancel all center terms;
+- the resulting no-go theorem for the selected signed-margin chart.
 
-The remaining local certificate should add a check that the selected pair axes
-and projection signs are valid throughout the motif chart.
-
-The remaining global work is separate: prove that any valid 17-square packing
-surviving the weighted necessary-point obstruction must enter this structured
-15-core motif chart, or produce analogous stress cuts for every other survivor
-chart.
+The hard remaining step is not this chart's algebra; it is the covering
+argument: prove that any valid 17-square packing surviving the weighted
+necessary-point obstruction must satisfy one of the certified signed-margin
+charts, or produce analogous stress cuts for every other survivor chart.

@@ -393,6 +393,19 @@ def verify(path: Path) -> dict:
     if "identity" in payload:
         identity = verify_identities(payload)
         ok = ok and bool(identity["ok"])
+    conclusion = {
+        "proved": ok,
+        "hypotheses": [
+            "the 15-core uses the structured orientation model encoded by the verifier",
+            "the common tilted angle satisfies 0 <= t = tan(theta/2) <= 1",
+            "the 13 selected signed pair and boundary margins encoded in the certificate are all nonnegative",
+        ],
+        "claim": (
+            "no such structured signed-margin chart can contain a valid packing, "
+            "because the nonnegative stress-weighted sum of those margins equals "
+            "a strictly negative rational objective"
+        ),
+    }
     return {
         "certificate": str(path),
         "ok": ok,
@@ -406,6 +419,7 @@ def verify(path: Path) -> dict:
             "denominator_worst": str(obj_den_worst),
         },
         "identity": identity,
+        "conclusion": conclusion,
     }
 
 
