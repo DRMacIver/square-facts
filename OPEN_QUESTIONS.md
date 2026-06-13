@@ -822,15 +822,20 @@ instead it produces a 17-square configuration invalid by about `0.01450826`.
 Deleting two appendage squares leaves a locked 15-square core with the same
 deficit.  A promising upper-bound route is to combine weighted necessary-point
 LPs with a local stress certificate for this core: in the observed structured
-model, the active contact equations have a positive dual vector whose weighted
-sum of selected pair and boundary margins is independent of center positions
-and is maximized at the observed common tilted angle, still at about
-`-0.07162854`.  Since all dual coefficients are positive, a rigorous interval
-version of this inequality would rule out any valid packing in that structured
-near-miss motif.  The remaining challenge is the global reduction: prove that
-any surviving 17-square packing after the weighted necessary-point obstruction
-must enter this motif chart, or generate enough analogous positive-stress cuts
-to cover all low-coverage survivor charts.
+model, the active contact equations have a positive first-order dual vector at
+the observed common tilted angle.  That fixed vector does not cancel center
+terms uniformly as the angle varies, so the better certificate target is
+angle-parametrized: for each fixed tilted angle in the structured sign chart,
+solve a nonnegative stress LP that cancels all center-position coefficients and
+normalizes the stress sum to `1`.  On sampled first-quadrant angles this LP is
+feasible throughout, and its remaining constant term stays negative; near the
+observed angle the worst sampled value is about `-0.01450820`, with equality
+residuals at numerical roundoff.  An interval version of this angle-wise stress
+family would rule out any valid packing in that structured near-miss motif.
+The remaining challenge is the global reduction: prove that any surviving
+17-square packing after the weighted necessary-point obstruction must enter
+this motif chart, or generate enough analogous positive-stress cuts to cover
+all low-coverage survivor charts.
 
 ## Sharper Transfer Between `S_max` and `N_max`
 
