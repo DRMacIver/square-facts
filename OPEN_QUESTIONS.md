@@ -833,12 +833,17 @@ angle continues to solve the cancellation equations across the sampled
 first-quadrant chart.  Its remaining constant term stays negative; bounded
 one-dimensional optimization gives a numerical maximum about `-0.01413594`,
 while near the observed angle the worst sampled value is about `-0.01449919`,
-with equality residuals at numerical roundoff.  An interval version of this
-fixed-support stress family would rule out any valid packing in that
-structured near-miss motif.  The remaining challenge is the global reduction:
-prove that any surviving 17-square packing after the weighted necessary-point
-obstruction must enter this motif chart, or generate enough analogous
-positive-stress cuts to cover all low-coverage survivor charts.
+with equality residuals at numerical roundoff.  After the substitution
+`t = tan(theta/2)`, the fitted stress coefficients and objective are
+quartic-over-quartic rational functions on `0 <= t <= 1`; coefficient
+nonnegativity and denominator positivity pass a whole-interval Bernstein sign
+check, and objective negativity passes after splitting the interval in two.  A
+rigorous version of this fixed-support stress family would rule out any valid
+packing in that structured near-miss motif.  The remaining challenge is the
+global reduction: prove that any surviving 17-square packing after the
+weighted necessary-point obstruction must enter this motif chart, or generate
+enough analogous positive-stress cuts to cover all low-coverage survivor
+charts.
 
 ## Sharper Transfer Between `S_max` and `N_max`
 
