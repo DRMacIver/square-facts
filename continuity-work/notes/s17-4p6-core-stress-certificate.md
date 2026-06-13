@@ -104,6 +104,27 @@ the current signed chart by a single selected-axis mismatch in certificate row
 `6` (`12,14` on `L.u`).  They are therefore the current best secondary
 chart-generation frontier, not evidence for a valid 17-packing.
 
+Numerical stress diagnostics do not currently make this secondary frontier
+look like a near-certificate target.  Running
+
+```bash
+python build/search/contact_stress_s17.py \
+  --start build/search/disjunctive-active-lp-s17-scipy3-escape2-best.witness.json \
+  --mode all --active-tol 0.0002 --axis-tol 1e-4 \
+  --out build/search/contact-stress-s17-scipy3-escape2-all-tol2e-4.json
+
+python build/search/contact_stress_s17.py \
+  --start build/search/disjunctive-active-lp-s17-scipy3-escape2-best.witness.json \
+  --mode all --active-tol 0.02 --axis-tol 1e-4 \
+  --out build/search/contact-stress-s17-scipy3-escape2-all-tol0p02.json
+```
+
+gives normalized stress residuals `stress_linf = 0.0258260688701` and
+`0.0149432944138`, respectively.  These are not close to the exact zero
+residual of the locked-core chart.  Combined with the positive disjunctive
+escape directions, this suggests the secondary frontier is still movable and
+less urgent than a covering argument for the dominant chart.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
