@@ -149,6 +149,47 @@ similarly changes only from `-0.02156475249342904` to
 still has `0/2` passing the current signed chart.  This supports treating the
 secondary frontier as a separate but lower-quality basin.
 
+## Weighted Survivor Scan
+
+The weighted necessary-point LP is not currently strong enough to certify
+`S_max(4.6,4.6) <= 16` or `<= 17` by itself, but it is useful as a survivor
+generator.  The candidate
+`build/unavoidable/weighted-lp-4p6001-fullgrid-probe13-ipm-inset0-cover1-solve.json`
+has total weight `16.991880594603238`.  Therefore any valid 17-square packing
+would need weighted coverage sum at most this value, i.e. a total deficit from
+`17` of at least `0.008119405396762147`.
+
+The diagnostic
+
+```bash
+python continuity-work/scripts/scan_s17_weighted_survivors.py \
+  --out build/search/s17-weighted-survivor-scan.json
+```
+
+checks saved 17-square near-misses against this weighted point measure and
+then compares low-weight-sum survivors with the signed stress chart.  With
+deficit cutoff `0.06`, the current scratch set gives `141` candidates, of
+which `124` have coverage sum below the total weight.  At geometric margin
+floor `-0.015`, all `88/88` low-weight-sum survivors are in the certified
+signed chart.  At floor `-0.016`, there are `104` low-weight-sum survivors:
+`97` pass the signed chart and `7` fail it.  The best low-weight-sum survivor
+is still the dominant near-miss
+`build/search/nonsmooth-pair-ascent-s17-iter.json`, with minimum margin
+`-0.014508245563070288`, coverage gap `-0.17850042768700902`, and chart
+membership true.  The best low-weight-sum chart failure is the secondary
+frontier
+`build/search/disjunctive-active-lp-s17-scipy3-escape2-best.witness.json`,
+with minimum margin `-0.015964858444188268`, coverage gap
+`-0.9024157083626356`, and anchor RMS about `0.15493`.
+
+This suggests a concrete proof route: use the weighted point measure to force
+any 17-packing into a low-coverage survivor alternative, then certify the
+dominant low-coverage alternative by the existing stress chart and either
+generate stress charts for the secondary alternatives or prove they are
+movable away from validity.  The current scan is only finite evidence; the
+missing rigorous step is a continuum covering argument for the low-coverage
+regions.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
