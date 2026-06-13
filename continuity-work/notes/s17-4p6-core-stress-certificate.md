@@ -49,7 +49,8 @@ against the 13-row stress chart:
 
 ```bash
 python continuity-work/scripts/scan_s17_core_chart_membership.py \
-  --out build/search/s17-core-chart-membership-scan.json
+  --max-anchor-rms 0.01 \
+  --out build/search/s17-core-chart-membership-scan-rms0p01.json
 ```
 
 The scan aligns each 17-square candidate to
@@ -57,15 +58,14 @@ The scan aligns each 17-square candidate to
 slots, normalizes the remaining core to the structured orientation model, and
 checks projection signs and selected-axis compatibility for the certificate
 support rows.  With deficit cutoff `0.02` and selected-axis tolerance `1e-4`,
-all `103/103` saved candidates pass this signed-chart compatibility test;
-the `81` candidates with anchor RMS below `0.001` and the `95` with RMS below
-`0.01` all pass as well.  The worst signed projection over all selected pair
-rows is still `0.981207102865628`, and the maximum selected-axis gap in the
-structured normalized chart is `0`.  The worst signed projection occurs in
-certificate row `2` (`3,4` on `R.u`) for
-`build/search/s-4p60x4p60-n17-seed2026061106.json`, which is already a farther
-basin with minimum margin about `-0.01882`.  This is evidence that the local
-certificate covers the observed basin, not a rigorous global reduction.
+all `95/95` candidates with anchor RMS at most `0.01` pass this signed-chart
+compatibility test; tightening to anchor RMS at most `0.001` gives `81/81`.
+The worst signed projection over all selected pair rows in the RMS `0.01`
+scan is still `0.9846615500733408`, and the maximum selected-axis gap in the
+structured normalized chart is `0`.  The worst signed projection occurs for
+`build/search/active-raw-s17-all-0.001.json`, with minimum margin about
+`-0.01547`.  This is evidence that the local certificate covers the observed
+dominant basin, not a rigorous global reduction.
 
 The same diagnostic with a wider deficit cutoff,
 
@@ -75,14 +75,19 @@ python continuity-work/scripts/scan_s17_core_chart_membership.py \
   --out build/search/s17-core-chart-membership-scan-deficit0p06.json
 ```
 
-finds `129` saved candidates, of which `120` pass the same signed-chart test.
-The `9` failures are all farther from the anchor: the smallest anchor RMS among
-them is about `0.15937`, and the best minimum margin among them is only
-`-0.02156475249342904`.  The best failing candidate is
-`build/search/scipy-s17-4p6-3.json`; at active tolerance `1e-5` it has only
-`5` active pairs and no active boundary constraints, with many singleton
-components.  This makes it a reasonable next chart-generation target, but not
-part of the locked 15-core basin currently certified.
+currently finds `141` candidates, of which `120` pass and `21` fail.  This
+count includes generated secondary-frontier artifacts in the scratch directory,
+so it is a frontier-discovery diagnostic rather than the stable dominant-basin
+membership check above.  The failures are all farther from the anchor: the
+smallest anchor RMS among them is about `0.15492`, and the best minimum margin
+among them is only `-0.015964858444188268`.  The best current failing
+candidate is
+`build/search/disjunctive-active-lp-s17-scipy3-escape2-best.witness.json`;
+the original best failing seed was `build/search/scipy-s17-4p6-3.json`, which
+at active tolerance `1e-5` has only `5` active pairs and no active boundary
+constraints, with many singleton components.  This makes the secondary
+frontier a reasonable next chart-generation target, but not part of the locked
+15-core basin currently certified.
 
 A first-order disjunctive-active LP escape from this best failing candidate,
 

@@ -187,6 +187,12 @@ def main() -> None:
         default=Path("continuity-work/certificates/s17-4p6-core-stress.json"),
     )
     parser.add_argument("--max-deficit", type=float, default=0.02)
+    parser.add_argument(
+        "--max-anchor-rms",
+        type=float,
+        default=None,
+        help="skip candidates whose alignment RMS distance from the anchor exceeds this value",
+    )
     parser.add_argument("--axis-tolerance", type=float, default=1.0e-4)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -206,6 +212,8 @@ def main() -> None:
         if min_margin < -args.max_deficit:
             continue
         assignment, anchor_distance = align_to_anchor(squares, anchor)
+        if args.max_anchor_rms is not None and anchor_distance["rms"] > args.max_anchor_rms:
+            continue
         if any(index not in assignment for index in CORE_ORDER):
             continue
         raw_core = np.array([squares[assignment[index]] for index in CORE_ORDER], dtype=float)
@@ -238,14 +246,26 @@ def main() -> None:
 
     rows_with_projection = [row for row in rows if row["min_signed_projection"] is not None]
     rows_with_axis_gap = [row for row in rows if row["max_axis_gap"] is not None]
+    passing = sorted(
+        (row for row in rows if row["chart_ok"]),
+        key=lambda row: row["min_margin"],
+        reverse=True,
+    )
+    failing = sorted(
+        (row for row in rows if not row["chart_ok"]),
+        key=lambda row: row["min_margin"],
+        reverse=True,
+    )
     payload = {
         "root": str(args.root),
         "anchor": str(args.anchor),
         "certificate": str(args.certificate),
         "max_deficit": args.max_deficit,
+        "max_anchor_rms": args.max_anchor_rms,
         "axis_tolerance": args.axis_tolerance,
         "candidate_count": len(rows),
         "chart_ok_count": sum(row["chart_ok"] for row in rows),
+        "chart_failure_count": sum(not row["chart_ok"] for row in rows),
         "anchor_rms_lt_0p001_count": sum(row["anchor_distance"]["rms"] < 0.001 for row in rows),
         "anchor_rms_lt_0p001_chart_ok_count": sum(
             row["anchor_distance"]["rms"] < 0.001 and row["chart_ok"] for row in rows
@@ -274,13 +294,21 @@ def main() -> None:
             key=lambda row: row["max_axis_gap"],
             default=None,
         ),
-        "failures": [row for row in rows if not row["chart_ok"]][:20],
+        "best_passing_margin": passing[0]["min_margin"] if passing else None,
+        "best_passing": passing[:10],
+        "best_failing_margin": failing[0]["min_margin"] if failing else None,
+        "best_failing": failing[:10],
+        "min_failure_anchor_rms": min(
+            (row["anchor_distance"]["rms"] for row in failing), default=None
+        ),
+        "failures": failing[:20],
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, indent=2) + "\n")
     print(
         f"wrote {args.out} candidates={payload['candidate_count']} "
         f"chart_ok={payload['chart_ok_count']} "
+        f"chart_fail={payload['chart_failure_count']} "
         f"min_signed_projection={payload['min_signed_projection']:.6g} "
         f"max_axis_gap={payload['max_axis_gap']:.6g}",
         flush=True,
