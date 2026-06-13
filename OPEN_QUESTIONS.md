@@ -816,6 +816,22 @@ A useful short-term target is to keep improving the `s-area-floor-targets`
 workflow until it suggests conjectural region descriptions, not just isolated
 open cells.
 
+The cell `S_max(4.6,4.6) >= 17` has a particularly informative near-miss.  The
+best current search state does not find a valid 17-square contained packing;
+instead it produces a 17-square configuration invalid by about `0.01450826`.
+Deleting two appendage squares leaves a locked 15-square core with the same
+deficit.  A promising upper-bound route is to combine weighted necessary-point
+LPs with a local stress certificate for this core: in the observed structured
+model, the active contact equations have a positive dual vector whose weighted
+sum of selected pair and boundary margins is independent of center positions
+and is maximized at the observed common tilted angle, still at about
+`-0.07162854`.  Since all dual coefficients are positive, a rigorous interval
+version of this inequality would rule out any valid packing in that structured
+near-miss motif.  The remaining challenge is the global reduction: prove that
+any surviving 17-square packing after the weighted necessary-point obstruction
+must enter this motif chart, or generate enough analogous positive-stress cuts
+to cover all low-coverage survivor charts.
+
 ## Sharper Transfer Between `S_max` and `N_max`
 
 Find stronger ways to move information between contained packings and
