@@ -854,6 +854,12 @@ basin and groups the strongest near-misses into the same connected core
 component.  This is not a global reduction, but it suggests that the current
 search evidence has one dominant survivor chart rather than many unrelated
 near-sharp motifs.
+Adding an optimal assignment distance to the best near-miss strengthens this
+picture: among `103` saved candidates within deficit `0.02`, all were within
+RMS distance `0.0183` of the anchor after permuting square labels, and the top
+`95` by margin were within RMS distance `0.01`.  The first more visibly
+different search basins in this saved-output scan are substantially worse,
+around deficit `0.0188`.
 
 ## Sharper Transfer Between `S_max` and `N_max`
 
