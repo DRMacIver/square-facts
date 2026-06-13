@@ -845,6 +845,16 @@ weighted necessary-point obstruction must enter this motif chart, or generate
 enough analogous positive-stress cuts to cover all low-coverage survivor
 charts.
 
+A scratch scan of saved 17-square search outputs supports focusing on this
+motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the
+scan found `88` candidate files and `44` coarse contact clusters; the top `30`
+individual candidates all had the same 15-square core component plus two
+appendage squares.  Looser clustering at tolerance `2e-4` gives the same top
+basin and groups the strongest near-misses into the same connected core
+component.  This is not a global reduction, but it suggests that the current
+search evidence has one dominant survivor chart rather than many unrelated
+near-sharp motifs.
+
 ## Sharper Transfer Between `S_max` and `N_max`
 
 Find stronger ways to move information between contained packings and
