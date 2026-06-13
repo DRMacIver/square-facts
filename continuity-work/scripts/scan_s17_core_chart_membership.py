@@ -130,8 +130,11 @@ def structured_core(core: np.ndarray) -> np.ndarray:
     return out
 
 
-def row_failures(core: np.ndarray, labels: list[dict], axis_tolerance: float) -> list[dict]:
+def row_metrics(
+    core: np.ndarray, labels: list[dict], axis_tolerance: float
+) -> tuple[list[dict], list[dict]]:
     failures = []
+    metrics = []
     for row_index, label in enumerate(labels):
         if label["kind"] != "pair":
             continue
@@ -143,8 +146,19 @@ def row_failures(core: np.ndarray, labels: list[dict], axis_tolerance: float) ->
         row = rows[axis]
         best_margin = max(value["margin"] for value in rows.values())
         axis_gap = best_margin - row["margin"]
+        signed_projection = row["projection"] * expected_sign
         sign_ok = row["projection"] * expected_sign > 0.0
         axis_ok = axis_gap <= axis_tolerance
+        metric = {
+            "row": row_index,
+            "label": label,
+            "signed_projection": signed_projection,
+            "axis_gap": axis_gap,
+            "axis_slack": axis_tolerance - axis_gap,
+            "selected_margin": row["margin"],
+            "best_margin": best_margin,
+        }
+        metrics.append(metric)
         if not sign_ok or not axis_ok:
             failures.append(
                 {
@@ -152,13 +166,13 @@ def row_failures(core: np.ndarray, labels: list[dict], axis_tolerance: float) ->
                     "label": label,
                     "sign_ok": sign_ok,
                     "axis_ok": axis_ok,
-                    "projection": row["projection"],
+                    "signed_projection": signed_projection,
                     "axis_gap": axis_gap,
                     "selected_margin": row["margin"],
                     "best_margin": best_margin,
                 }
             )
-    return failures
+    return failures, metrics
 
 
 def main() -> None:
@@ -196,7 +210,11 @@ def main() -> None:
             continue
         raw_core = np.array([squares[assignment[index]] for index in CORE_ORDER], dtype=float)
         core = structured_core(raw_core)
-        failures = row_failures(core, labels, args.axis_tolerance)
+        failures, metrics = row_metrics(core, labels, args.axis_tolerance)
+        min_projection_metric = min(
+            metrics, key=lambda row: row["signed_projection"], default=None
+        )
+        max_axis_gap_metric = max(metrics, key=lambda row: row["axis_gap"], default=None)
         rows.append(
             {
                 "path": str(path),
@@ -205,9 +223,21 @@ def main() -> None:
                 "chart_ok": not failures,
                 "failure_count": len(failures),
                 "failures": failures[:8],
+                "min_signed_projection": min(
+                    (row["signed_projection"] for row in metrics), default=None
+                ),
+                "max_axis_gap": max((row["axis_gap"] for row in metrics), default=None),
+                "min_axis_slack": min((row["axis_slack"] for row in metrics), default=None),
+                "min_selected_margin": min(
+                    (row["selected_margin"] for row in metrics), default=None
+                ),
+                "min_signed_projection_metric": min_projection_metric,
+                "max_axis_gap_metric": max_axis_gap_metric,
             }
         )
 
+    rows_with_projection = [row for row in rows if row["min_signed_projection"] is not None]
+    rows_with_axis_gap = [row for row in rows if row["max_axis_gap"] is not None]
     payload = {
         "root": str(args.root),
         "anchor": str(args.anchor),
@@ -224,13 +254,35 @@ def main() -> None:
         "anchor_rms_lt_0p01_chart_ok_count": sum(
             row["anchor_distance"]["rms"] < 0.01 and row["chart_ok"] for row in rows
         ),
+        "min_signed_projection": min(
+            (row["min_signed_projection"] for row in rows_with_projection), default=None
+        ),
+        "max_axis_gap": max((row["max_axis_gap"] for row in rows_with_axis_gap), default=None),
+        "min_axis_slack": min(
+            (row["min_axis_slack"] for row in rows_with_axis_gap), default=None
+        ),
+        "min_selected_margin": min(
+            (row["min_selected_margin"] for row in rows_with_projection), default=None
+        ),
+        "worst_signed_projection_row": min(
+            rows_with_projection,
+            key=lambda row: row["min_signed_projection"],
+            default=None,
+        ),
+        "worst_axis_gap_row": max(
+            rows_with_axis_gap,
+            key=lambda row: row["max_axis_gap"],
+            default=None,
+        ),
         "failures": [row for row in rows if not row["chart_ok"]][:20],
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, indent=2) + "\n")
     print(
         f"wrote {args.out} candidates={payload['candidate_count']} "
-        f"chart_ok={payload['chart_ok_count']}",
+        f"chart_ok={payload['chart_ok_count']} "
+        f"min_signed_projection={payload['min_signed_projection']:.6g} "
+        f"max_axis_gap={payload['max_axis_gap']:.6g}",
         flush=True,
     )
 

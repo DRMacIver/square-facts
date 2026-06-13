@@ -59,8 +59,13 @@ checks projection signs and selected-axis compatibility for the certificate
 support rows.  With deficit cutoff `0.02` and selected-axis tolerance `1e-4`,
 all `103/103` saved candidates pass this signed-chart compatibility test;
 the `81` candidates with anchor RMS below `0.001` and the `95` with RMS below
-`0.01` all pass as well.  This is evidence that the local certificate covers
-the observed basin, not a rigorous global reduction.
+`0.01` all pass as well.  The worst signed projection over all selected pair
+rows is still `0.981207102865628`, and the maximum selected-axis gap in the
+structured normalized chart is `0`.  The worst signed projection occurs in
+certificate row `2` (`3,4` on `R.u`) for
+`build/search/s-4p60x4p60-n17-seed2026061106.json`, which is already a farther
+basin with minimum margin about `-0.01882`.  This is evidence that the local
+certificate covers the observed basin, not a rigorous global reduction.
 
 ## Fixed-Support Stress
 
