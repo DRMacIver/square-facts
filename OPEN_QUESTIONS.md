@@ -860,6 +860,8 @@ RMS distance `0.0183` of the anchor after permuting square labels, and the top
 `95` by margin were within RMS distance `0.01`.  The first more visibly
 different search basins in this saved-output scan are substantially worse,
 around deficit `0.0188`.
+See `continuity-work/notes/s17-4p6-core-stress-certificate.md` for the current
+fixed-support stress certificate target and the exact local/global gaps.
 
 ## Sharper Transfer Between `S_max` and `N_max`
 
