@@ -67,6 +67,23 @@ certificate row `2` (`3,4` on `R.u`) for
 basin with minimum margin about `-0.01882`.  This is evidence that the local
 certificate covers the observed basin, not a rigorous global reduction.
 
+The same diagnostic with a wider deficit cutoff,
+
+```bash
+python continuity-work/scripts/scan_s17_core_chart_membership.py \
+  --max-deficit 0.06 \
+  --out build/search/s17-core-chart-membership-scan-deficit0p06.json
+```
+
+finds `129` saved candidates, of which `120` pass the same signed-chart test.
+The `9` failures are all farther from the anchor: the smallest anchor RMS among
+them is about `0.15937`, and the best minimum margin among them is only
+`-0.02156475249342904`.  The best failing candidate is
+`build/search/scipy-s17-4p6-3.json`; at active tolerance `1e-5` it has only
+`5` active pairs and no active boundary constraints, with many singleton
+components.  This makes it a reasonable next chart-generation target, but not
+part of the locked 15-core basin currently certified.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
