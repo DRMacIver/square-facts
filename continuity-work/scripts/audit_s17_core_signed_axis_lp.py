@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import math
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -31,6 +32,7 @@ from lp_s17_adaptive_cell_cover import axes
 
 
 AXIS_LABELS = ("L.u", "L.v", "R.u", "R.v")
+INTERVAL_EPS = 1.0e-15
 
 
 def parse_cores(text: str) -> list[list[int]]:
@@ -699,6 +701,207 @@ def sampled_reweighted_angle_box_certificate(
     }
 
 
+def expanded_interval(lower: float, upper: float) -> tuple[float, float]:
+    return (lower - INTERVAL_EPS, upper + INTERVAL_EPS)
+
+
+def contains_multiple(
+    lower: float,
+    upper: float,
+    offset: float,
+    period: float,
+) -> bool:
+    first = math.ceil((lower - offset) / period)
+    last = math.floor((upper - offset) / period)
+    return first <= last
+
+
+def sin_range(interval: tuple[float, float]) -> tuple[float, float]:
+    lower, upper = interval
+    values = [math.sin(lower), math.sin(upper)]
+    if contains_multiple(lower, upper, math.pi / 2.0, 2.0 * math.pi):
+        values.append(1.0)
+    if contains_multiple(lower, upper, 3.0 * math.pi / 2.0, 2.0 * math.pi):
+        values.append(-1.0)
+    return expanded_interval(min(values), max(values))
+
+
+def cos_range(interval: tuple[float, float]) -> tuple[float, float]:
+    lower, upper = interval
+    values = [math.cos(lower), math.cos(upper)]
+    if contains_multiple(lower, upper, 0.0, 2.0 * math.pi):
+        values.append(1.0)
+    if contains_multiple(lower, upper, math.pi, 2.0 * math.pi):
+        values.append(-1.0)
+    return expanded_interval(min(values), max(values))
+
+
+def lower_abs_sin(interval: tuple[float, float]) -> float:
+    lower, upper = interval
+    if contains_multiple(lower, upper, 0.0, math.pi):
+        return 0.0
+    return max(0.0, min(abs(math.sin(lower)), abs(math.sin(upper))) - INTERVAL_EPS)
+
+
+def lower_abs_cos(interval: tuple[float, float]) -> float:
+    lower, upper = interval
+    if contains_multiple(lower, upper, math.pi / 2.0, math.pi):
+        return 0.0
+    return max(0.0, min(abs(math.cos(lower)), abs(math.cos(upper))) - INTERVAL_EPS)
+
+
+def add_interval(
+    left: tuple[float, float],
+    right: tuple[float, float],
+) -> tuple[float, float]:
+    return expanded_interval(left[0] + right[0], left[1] + right[1])
+
+
+def scale_interval(interval: tuple[float, float], scalar: float) -> tuple[float, float]:
+    values = [scalar * interval[0], scalar * interval[1]]
+    return expanded_interval(min(values), max(values))
+
+
+def axis_component_intervals(
+    label: str,
+    left_interval: tuple[float, float],
+    right_interval: tuple[float, float],
+) -> tuple[tuple[float, float], tuple[float, float]]:
+    theta_interval = left_interval if label.startswith("L.") else right_interval
+    s = sin_range(theta_interval)
+    c = cos_range(theta_interval)
+    if label.endswith(".u"):
+        return c, s
+    return scale_interval(s, -1.0), c
+
+
+def support_lower_bound(
+    left_interval: tuple[float, float],
+    right_interval: tuple[float, float],
+) -> float:
+    delta_interval = (right_interval[0] - left_interval[1], right_interval[1] - left_interval[0])
+    return 0.5 * (
+        1.0 + lower_abs_sin(delta_interval) + lower_abs_cos(delta_interval)
+    )
+
+
+def interval_certificate_upper_bound(
+    cells: list[dict[str, Any]],
+    indices: list[int],
+    certificate: dict[str, Any],
+    theta_box: list[tuple[float, float]],
+) -> float:
+    index_position = {index: position for position, index in enumerate(indices)}
+    coefficients = [(0.0, 0.0)] * (2 * len(indices))
+    constant_upper = 0.0
+    for contact in certificate.get("contacts", []):
+        left_pos = index_position[int(contact["left"])]
+        right_pos = index_position[int(contact["right"])]
+        left_cell = cells[int(contact["left"])]
+        right_cell = cells[int(contact["right"])]
+        x_axis, y_axis = axis_component_intervals(
+            str(contact["label"]),
+            theta_box[left_pos],
+            theta_box[right_pos],
+        )
+        support_lower = support_lower_bound(theta_box[left_pos], theta_box[right_pos])
+        sign = int(contact["sign"])
+        weight = float(contact["weight"])
+        delta_x = float(right_cell["x"]) - float(left_cell["x"])
+        delta_y = float(right_cell["y"]) - float(left_cell["y"])
+        nominal_projection = add_interval(
+            scale_interval(x_axis, sign * delta_x),
+            scale_interval(y_axis, sign * delta_y),
+        )
+        constant_upper += weight * (nominal_projection[1] - support_lower)
+        weighted_x = scale_interval(x_axis, weight * sign)
+        weighted_y = scale_interval(y_axis, weight * sign)
+        coefficients[2 * right_pos] = add_interval(
+            coefficients[2 * right_pos], weighted_x
+        )
+        coefficients[2 * right_pos + 1] = add_interval(
+            coefficients[2 * right_pos + 1], weighted_y
+        )
+        coefficients[2 * left_pos] = add_interval(
+            coefficients[2 * left_pos], scale_interval(weighted_x, -1.0)
+        )
+        coefficients[2 * left_pos + 1] = add_interval(
+            coefficients[2 * left_pos + 1], scale_interval(weighted_y, -1.0)
+        )
+
+    upper_bound = constant_upper
+    for position, index in enumerate(indices):
+        radius = float(cells[index]["xy_radius"])
+        for coefficient in coefficients[2 * position : 2 * position + 2]:
+            upper_bound += max(abs(coefficient[0]), abs(coefficient[1])) * radius
+            upper_bound += INTERVAL_EPS
+    return float(upper_bound + INTERVAL_EPS)
+
+
+def split_theta_box(
+    box: list[tuple[float, float]],
+) -> tuple[list[tuple[float, float]], list[tuple[float, float]]]:
+    index = max(range(len(box)), key=lambda position: box[position][1] - box[position][0])
+    lower, upper = box[index]
+    midpoint = (lower + upper) / 2.0
+    left = list(box)
+    right = list(box)
+    left[index] = (lower, midpoint)
+    right[index] = (midpoint, upper)
+    return left, right
+
+
+def interval_subdivision_certificate_check(
+    cells: list[dict[str, Any]],
+    indices: list[int],
+    certificate: dict[str, Any],
+    max_depth: int,
+) -> dict[str, Any]:
+    if not certificate.get("success"):
+        return {
+            "success": False,
+            "reason": "certificate unavailable",
+        }
+    initial_box = theta_bounds(cells, indices)
+    stack = [(initial_box, 0)]
+    certified = 0
+    unresolved = []
+    max_processed_upper = -float("inf")
+    max_processed_box = None
+    terminal_upper_bounds = []
+    while stack:
+        box, depth = stack.pop()
+        upper = interval_certificate_upper_bound(cells, indices, certificate, box)
+        if upper > max_processed_upper:
+            max_processed_upper = upper
+            max_processed_box = box
+        if upper < 0.0:
+            certified += 1
+            terminal_upper_bounds.append(upper)
+            continue
+        if depth >= max_depth:
+            terminal_upper_bounds.append(upper)
+            unresolved.append({"depth": depth, "upper_bound": upper, "theta_box": box})
+            continue
+        left, right = split_theta_box(box)
+        stack.append((right, depth + 1))
+        stack.append((left, depth + 1))
+    unresolved.sort(key=lambda row: row["upper_bound"], reverse=True)
+    return {
+        "success": True,
+        "max_depth": max_depth,
+        "certified_box_count": certified,
+        "unresolved_box_count": len(unresolved),
+        "certified": len(unresolved) == 0,
+        "max_terminal_upper_bound": (
+            float(max(terminal_upper_bounds)) if terminal_upper_bounds else None
+        ),
+        "max_processed_upper_bound": float(max_processed_upper),
+        "max_processed_box": max_processed_box,
+        "worst_unresolved": unresolved[:10],
+    }
+
+
 def audit_core(
     cells: list[dict[str, Any]],
     indices: list[int],
@@ -708,6 +911,7 @@ def audit_core(
     angle_opt_starts: int,
     reweight_angle_samples: int,
     reweight_angle_opt_starts: int,
+    interval_depth: int,
 ) -> dict[str, Any]:
     feasibility = check_skeleton(cells, indices, starts=starts, seed=seed)
     contacts = active_contacts(
@@ -736,6 +940,23 @@ def audit_core(
             seed=seed + 130363,
             verify_starts=reweight_angle_opt_starts,
         )
+    interval_check = None
+    if interval_depth >= 0:
+        interval_certificate = (
+            {
+                "success": True,
+                "contacts": reweighted_angle_box_certificate["contacts"],
+            }
+            if reweighted_angle_box_certificate
+            and reweighted_angle_box_certificate.get("success")
+            else lp.get("weighted_contact_certificate", {})
+        )
+        interval_check = interval_subdivision_certificate_check(
+            cells,
+            indices,
+            interval_certificate,
+            max_depth=interval_depth,
+        )
     return {
         "indices": indices,
         "local_min_margin": feasibility["min_margin"],
@@ -746,6 +967,7 @@ def audit_core(
         "angle_corner_audit": corner_audit,
         "angle_box_certificate_optimization": angle_box_certificate,
         "reweighted_angle_box_certificate": reweighted_angle_box_certificate,
+        "interval_subdivision_certificate": interval_check,
     }
 
 
@@ -774,7 +996,7 @@ def result_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
     base_angle_box_bounds = [
         float(row["angle_box_certificate_optimization"]["best_upper_bound"])
         for row in rows
-        if row.get("angle_box_certificate_optimization", {}).get("success")
+        if (row.get("angle_box_certificate_optimization") or {}).get("success")
     ]
     reweighted_angle_box_bounds = [
         float(
@@ -783,10 +1005,20 @@ def result_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
             ]
         )
         for row in rows
-        if row.get("reweighted_angle_box_certificate", {}).get("success")
+        if (row.get("reweighted_angle_box_certificate") or {}).get("success")
         and row["reweighted_angle_box_certificate"]
         .get("continuous_optimization", {})
         .get("success")
+    ]
+    interval_checks = [
+        row["interval_subdivision_certificate"]
+        for row in rows
+        if (row.get("interval_subdivision_certificate") or {}).get("success")
+    ]
+    interval_worst_bounds = [
+        float(row["max_terminal_upper_bound"])
+        for row in interval_checks
+        if row.get("max_terminal_upper_bound") is not None
     ]
     shape_counts = Counter(
         (
@@ -827,6 +1059,15 @@ def result_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "reweighted_angle_box_certificate_upper_bound_range": (
             [min(reweighted_angle_box_bounds), max(reweighted_angle_box_bounds)]
             if reweighted_angle_box_bounds
+            else None
+        ),
+        "interval_subdivision_certificate_count": len(interval_checks),
+        "interval_subdivision_certified_count": sum(
+            row.get("certified", False) for row in interval_checks
+        ),
+        "interval_subdivision_worst_upper_bound_range": (
+            [min(interval_worst_bounds), max(interval_worst_bounds)]
+            if interval_worst_bounds
             else None
         ),
         "shape_counts": [
@@ -893,6 +1134,16 @@ def main() -> None:
         default=64,
         help="random multistarts for checking the reweighted certificate",
     )
+    parser.add_argument(
+        "--interval-depth",
+        type=int,
+        default=-1,
+        help=(
+            "maximum binary subdivision depth for a conservative interval "
+            "check of the chosen weighted-contact certificate; negative "
+            "disables it"
+        ),
+    )
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
@@ -924,6 +1175,7 @@ def main() -> None:
             angle_opt_starts=args.angle_opt_starts,
             reweight_angle_samples=args.reweight_angle_samples,
             reweight_angle_opt_starts=args.reweight_angle_opt_starts,
+            interval_depth=args.interval_depth,
         )
         for index, core in enumerate(cores)
     ]
@@ -952,6 +1204,7 @@ def main() -> None:
         "angle_opt_starts": args.angle_opt_starts,
         "reweight_angle_samples": args.reweight_angle_samples,
         "reweight_angle_opt_starts": args.reweight_angle_opt_starts,
+        "interval_depth": args.interval_depth,
         "row_count": len(rows),
         "fixed_axis_center_infeasible_count": len(infeasible),
         "angle_corner_center_infeasible_count": len(corner_infeasible),

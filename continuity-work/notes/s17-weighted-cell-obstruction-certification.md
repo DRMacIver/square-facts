@@ -582,6 +582,35 @@ optimization diagnostic rather than an interval proof, but it identifies the
 right finite certificate data: active signed contacts plus locally reweighted
 nonnegative coefficients, not necessarily the raw center-LP dual vector.
 
+The reweighted certificates also pass a conservative interval-subdivision
+diagnostic.  For a fixed set of contact weights, the verifier bounds the
+weighted signed-margin expression over an angle subbox by using nominal center
+deltas and the small center-offset radii, lower-bounding the trigonometric
+support term and upper-bounding the center coefficients.  Running
+
+```bash
+python continuity-work/scripts/audit_s17_core_signed_axis_lp.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --cores-from-cuts \
+  --max-core-size 4 \
+  --starts 10 \
+  --margin-threshold 0.02 \
+  --reweight-angle-samples 8 \
+  --reweight-angle-opt-starts 8 \
+  --interval-depth 34 \
+  --out build/search/s17-all-small-local-cores-interval-depth34.json
+```
+
+certifies all `99/99` small local cores by subdivision of their angle boxes.
+The terminal interval upper-bound range is
+`[-0.8780257087686214, -7.492809702689006e-09]`.  The tightest certified case
+is the quadruple `[0,102,401,443]`, which needs `8375` certified terminal
+boxes; the weakest triple `[16,118,295]` certifies with terminal upper bound
+`-6.675853400262779e-08` over `5510` terminal boxes.  This is still a
+floating-point interval diagnostic rather than a machine-checkable certificate,
+but it removes the main numerical gap between the signed-axis LP obstruction
+and a finite interval certificate format for all small local-core cuts.
+
 ## Fragile Certification Targets
 
 The smallest sampled capacity slack is `1`.  The first certification targets
