@@ -213,6 +213,26 @@ support-role/coverage-band rank family as the missing branchless certificate;
 the next pure-LP attempt needs a different aggregate inequality, not just a
 larger neighborhood or a coarser coverage band around the current support.
 
+Graph-only stable-set strengthening also appears exhausted at this level.  The
+odd-cycle separator
+
+```bash
+python continuity-work/scripts/separate_s17_lp_odd_cycle_cuts.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --outside-floor 1.267 \
+  --max-iterations 24 \
+  --max-cuts-per-iteration 8 \
+  --out build/search/s17-role-corecuts8-lp-odd-cycle-from-base.json
+```
+
+finds `0` violated odd-cycle cuts at the base family/joint-cut LP optimum,
+where the gap is still `-0.2785044499705087`.  Running the same separator
+after the role-band rank cuts also finds `0` violations at gap
+`-0.25610674288384416`.  Thus the remaining branchless gap is not caused by
+missing elementary stable-set odd-cycle inequalities in the cell
+incompatibility graph; it needs joint geometric inequalities beyond graph
+cliques and odd cycles.
+
 ## Adaptive reweighting audit
 
 A different branchless idea is to re-optimize the weighted necessary-point
