@@ -436,6 +436,30 @@ check of this core still left `34625/1953125` products uncovered.  Thus these
 thin triple obligations are not artifacts of a few broad pair boxes; they need
 a genuinely joint local certificate or a different aggregate cut.
 
+A more targeted diagnostic identifies the likely joint certificate shape.  For
+each fragile core, take the local-polish solution, keep the near-active signed
+separating axes, and solve the resulting center-coordinate max-min LP over the
+original cell boxes:
+
+```bash
+python continuity-work/scripts/audit_s17_core_signed_axis_lp.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --cores '16,118,295;237,596,600;102,382,401;9,34,301' \
+  --starts 40 \
+  --margin-threshold 0.02 \
+  --out build/search/s17-fragile-core-signed-axis-lp.json
+```
+
+All four representative fragile cores have fixed-axis center-LP optima below
+zero.  The max-min signed-margin values are about `-0.0003574` for
+`[16,118,295]`, `-0.0006729` for `[237,596,600]`, `-0.0043705` for
+`[102,382,401]`, and `-0.0015779` for `[9,34,301]`.  Each case uses exactly
+two active signed contacts sharing a square, while the third pair is separated.
+This suggests a concrete proof target for the thinnest triples: robustify these
+two-contact signed-axis center LPs over the angle boxes, then extract small
+Farkas certificates, instead of trying to cover the cores by pair
+incompatibilities alone.
+
 ## Fragile Certification Targets
 
 The smallest sampled capacity slack is `1`.  The first certification targets
