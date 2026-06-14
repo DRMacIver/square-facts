@@ -670,6 +670,33 @@ cut is final position `214`, with roles `[8,9,10,11]` in the
 completion-capacity layer is not currently the numerically fragile part of the
 sampled obstruction; its remaining gap is proof format, not slack.
 
+A cut-family sensitivity audit separates numerical fragility from structural
+importance:
+
+```bash
+python continuity-work/scripts/report_s17_cut_family_sensitivity.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --outside-floor 1.267 \
+  --milp-time-limit 20 \
+  --out build/search/s17-cut-family-sensitivity-floor1p267.json
+```
+
+At outside floor `1.267`, the baseline MILP gap is
+`+0.009259295400958933`.  Dropping all capacity cuts loses the obstruction
+with gap `-0.31886037067461714`, and dropping only
+`finite_pool_role_capacity` cuts gives gap `-0.3182734139949801`; role
+capacity is therefore structurally essential even though its strengthened
+finite-pool slack is not thin.  Dropping all local-core cuts gives gap
+`-0.27560615121914367`.  Within local cores, the critical family is
+`sampled_role_local_infeasible_core`: dropping only those `11` cuts gives gap
+`-0.07774893585695608`, whereas dropping the `80`
+`local_infeasible_milp_core` cuts or the `8` `local_infeasible_core` cuts
+leaves the same positive gap as baseline.  The stored `core_indices` examples
+inside the sampled-role local cuts are duplicates of the `99` already
+interval-certified small cores, so their remaining proof burden is not local
+infeasibility; it is the uniform reduction from each role tuple to one of
+those small certified cores.
+
 The smallest local margins are also thin.  The closest sampled local-core
 failures are:
 

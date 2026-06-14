@@ -60,28 +60,33 @@ def cores_from_cuts(
         kind = str(cut.get("kind", ""))
         if kinds and kind not in kinds:
             continue
-        indices = tuple(sorted(int(index) for index in cut.get("indices", [])))
-        if not indices:
-            continue
-        if max_size is not None and len(indices) > max_size:
-            continue
-        if indices in seen:
-            continue
-        seen.add(indices)
-        cores.append(list(indices))
-        source_cuts.append(
-            {
-                "cut_position": position,
-                "kind": kind,
-                "indices": list(indices),
-                "rhs": cut.get("rhs"),
-                "label": cut.get("label"),
-                "source_iteration": cut.get("source_iteration"),
-                "min_margin": cut.get("min_margin"),
-                "support_mass": cut.get("support_mass"),
-                "violation": cut.get("violation"),
-            }
-        )
+        raw_cores = [cut.get("indices", [])]
+        raw_cores.extend(cut.get("core_indices", []))
+        for raw_core in raw_cores:
+            indices = tuple(sorted(int(index) for index in raw_core))
+            if not indices:
+                continue
+            if max_size is not None and len(indices) > max_size:
+                continue
+            if indices in seen:
+                continue
+            seen.add(indices)
+            cores.append(list(indices))
+            source_cuts.append(
+                {
+                    "cut_position": position,
+                    "kind": kind,
+                    "indices": list(indices),
+                    "rhs": cut.get("rhs"),
+                    "label": cut.get("label"),
+                    "source_iteration": cut.get("source_iteration"),
+                    "min_margin": cut.get("min_margin"),
+                    "min_margin_range": cut.get("min_margin_range"),
+                    "support_mass": cut.get("support_mass"),
+                    "violation": cut.get("violation"),
+                    "from_core_indices": list(indices) != list(cut.get("indices", [])),
+                }
+            )
     return cores, source_cuts
 
 
