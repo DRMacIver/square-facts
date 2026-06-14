@@ -927,15 +927,24 @@ roles.  Successive sampled role-core cuts over the repeated
 `[50/51/52] x [75/76/77/78] x [368/370]`,
 `[75/76/77/78] x [268] x [368/370]`,
 `[43/45] x [161] x [524]`, `[57] x [206/207] x [600]`,
-`[102/103/118] x [179/180/181/208] x [401]`, and
-`[75/76/77/78] x [368/370] x [601]` families lift the same integer objective
-through `16.85480`, `16.90027`, `16.93737`, and finally `16.95452`, leaving a
-gap of about `0.03736` below the weighted total `16.99188`.  The current
-remaining skeleton is still locally infeasible, with repeated cores involving
-`[75/76/77/78] x [368/370] x [569]` and `[23] x [118] x [296/297/298]`.
-This is strong evidence that aggregated role cuts are the right scale, but the
-cuts are sampled diagnostics; a proof would need interval-certified role
-covers and uniform local-core certificates.
+`[102/103/118] x [179/180/181/208] x [401]`,
+`[75/76/77/78] x [368/370] x [601]`,
+`[75/76/77/78] x [368/370] x [569]`,
+`[23] x [118] x [296/297/298]`,
+`[low-corner] x [32/33/34] x [301]`,
+`[237] x [592/593/594/595/597/599] x [600]`, and
+`[low-corner] x [33/35/36] x [499]` families lift the same integer objective
+through `16.85480`, `16.90027`, `16.93737`, `16.95452`, `16.96143`,
+`16.96918`, and `16.98083`.  Alternating back to role-capacity cuts on the
+resulting locally feasible but finite-pool-unextendable plateaux then gives a
+sampled crossing: `build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json`
+has `2247` family cuts and `281` sampled joint cuts, and its outside-floor
+`1.267` MILP objective is `17.001139890004193`, exceeding the weighted total
+`16.991880594603234` by about `0.00926`.  This is the first full sampled
+weighted-cell obstruction at the target floor.  It is still proof-mining
+evidence rather than a proof: the outside-floor cover, role expansions,
+completion-capacity bounds, and local-core cuts all need interval-certified
+uniform replacements.
 
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the
