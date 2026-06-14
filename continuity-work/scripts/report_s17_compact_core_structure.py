@@ -151,9 +151,87 @@ def summarize_role_capacity(
         "cut_count": len(cut_rows),
         "tight_count": sum(row["tight_at_final"] for row in cut_rows),
         "source_blocks": blocks,
+        "cuts": cut_rows,
         "role_frequency": dict(sorted(role_frequency.items())),
         "tight_role_frequency": dict(sorted(tight_role_frequency.items())),
         "tight_cuts": [row for row in cut_rows if row["tight_at_final"]],
+    }
+
+
+def summarize_coloring_audit(
+    cut_rows: list[dict[str, Any]],
+    coloring_audit: dict[str, Any],
+) -> dict[str, Any]:
+    by_position = {}
+    for row in coloring_audit.get("role_sets", []):
+        for position in row.get("source_cut_positions", []):
+            by_position[int(position)] = row
+
+    matched = []
+    missing = []
+    by_block: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for cut in cut_rows:
+        audit_row = by_position.get(int(cut["position"]))
+        if audit_row is None:
+            missing.append(cut["position"])
+            continue
+        lower_slack, upper_slack = audit_row.get("best_slack_range", [None, None])
+        row = {
+            "position": cut["position"],
+            "source_block": cut["source_block"],
+            "roles": cut["roles"],
+            "original_bound_range": audit_row.get("original_bound_range"),
+            "best_bound_range": audit_row.get("best_bound_range"),
+            "best_slack_range": audit_row.get("best_slack_range"),
+            "min_best_slack": lower_slack,
+            "max_best_slack": upper_slack,
+            "occurrence_count": audit_row.get("occurrence_count"),
+        }
+        matched.append(row)
+        by_block[cut["source_block"]].append(row)
+
+    block_rows = []
+    for block, rows in sorted(by_block.items()):
+        lower_slacks = [row["min_best_slack"] for row in rows if row["min_best_slack"] is not None]
+        block_rows.append(
+            {
+                "source_block": block,
+                "cut_count": len(rows),
+                "min_best_slack_range": [
+                    min(lower_slacks) if lower_slacks else None,
+                    max(lower_slacks) if lower_slacks else None,
+                ],
+                "min_best_slack_counts": dict(sorted(Counter(lower_slacks).items())),
+                "weakest_cuts": sorted(
+                    rows,
+                    key=lambda row: (
+                        row["min_best_slack"]
+                        if row["min_best_slack"] is not None
+                        else 999,
+                        row["position"],
+                    ),
+                )[:8],
+            }
+        )
+
+    lower_slacks = [row["min_best_slack"] for row in matched if row["min_best_slack"] is not None]
+    return {
+        "audit": coloring_audit.get("milp_skeletons"),
+        "matched_cut_count": len(matched),
+        "missing_positions": missing,
+        "min_best_slack_range": [
+            min(lower_slacks) if lower_slacks else None,
+            max(lower_slacks) if lower_slacks else None,
+        ],
+        "min_best_slack_counts": dict(sorted(Counter(lower_slacks).items())),
+        "source_blocks": block_rows,
+        "weakest_cuts": sorted(
+            matched,
+            key=lambda row: (
+                row["min_best_slack"] if row["min_best_slack"] is not None else 999,
+                row["position"],
+            ),
+        )[:12],
     }
 
 
@@ -195,6 +273,10 @@ def summarize_role_local(
 
 
 def markdown(report: dict[str, Any]) -> str:
+    coloring_blocks = {
+        row["source_block"]: row
+        for row in report["role_capacity"].get("coloring_audit", {}).get("source_blocks", [])
+    }
     lines = [
         "# S17 compact role-capacity core structure",
         "",
@@ -204,17 +286,41 @@ def markdown(report: dict[str, Any]) -> str:
         "",
         "## Role-Capacity Blocks",
         "",
-        "| source block | cuts | tight | role counts | support | consecutive/gapped |",
-        "| --- | ---: | ---: | --- | --- | --- |",
+        "| source block | cuts | tight | role counts | support | consecutive/gapped | strengthened slack |",
+        "| --- | ---: | ---: | --- | --- | --- | --- |",
     ]
     for block in report["role_capacity"]["source_blocks"]:
         role_counts = ", ".join(f"{k}:{v}" for k, v in block["role_count_counts"].items())
         support = ", ".join(f"{k}:{v}" for k, v in block["support_counts"].items())
+        coloring = coloring_blocks.get(block["source_block"])
+        slack = (
+            "n/a"
+            if coloring is None
+            else ", ".join(
+                f"{k}:{v}" for k, v in coloring["min_best_slack_counts"].items()
+            )
+        )
         lines.append(
             f"| `{block['source_block']}` | {block['cut_count']} | "
             f"{block['tight_count']} | {role_counts} | {support} | "
-            f"{block['consecutive_count']}/{block['gapped_count']} |"
+            f"{block['consecutive_count']}/{block['gapped_count']} | {slack} |"
         )
+    if report["role_capacity"].get("coloring_audit"):
+        lines.extend(
+            [
+                "",
+                "## Weakest Strengthened Capacity Cuts",
+                "",
+                "| source block | position | roles | slack range | best bound | occurrences |",
+                "| --- | ---: | --- | --- | --- | ---: |",
+            ]
+        )
+        for row in report["role_capacity"]["coloring_audit"]["weakest_cuts"]:
+            lines.append(
+                f"| `{row['source_block']}` | {row['position']} | `{row['roles']}` | "
+                f"`{row['best_slack_range']}` | `{row['best_bound_range']}` | "
+                f"{row['occurrence_count']} |"
+            )
     lines.extend(
         [
             "",
@@ -253,6 +359,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("artifact", type=Path)
     parser.add_argument("compact_report", type=Path)
+    parser.add_argument("--role-capacity-coloring-audit", type=Path, default=None)
     parser.add_argument("--json-out", type=Path, required=True)
     parser.add_argument("--md-out", type=Path, default=None)
     args = parser.parse_args()
@@ -273,6 +380,11 @@ def main() -> None:
         cells,
         selected,
     )
+    if args.role_capacity_coloring_audit is not None:
+        role_capacity["coloring_audit"] = summarize_coloring_audit(
+            role_capacity["cuts"],
+            json.loads(args.role_capacity_coloring_audit.read_text()),
+        )
     role_local = summarize_role_local(
         by_kind["sampled_role_local_infeasible_core"],
         cells,
@@ -290,6 +402,11 @@ def main() -> None:
     report = {
         "artifact": str(args.artifact),
         "compact_report": str(args.compact_report),
+        "role_capacity_coloring_audit": (
+            None
+            if args.role_capacity_coloring_audit is None
+            else str(args.role_capacity_coloring_audit)
+        ),
         "final_cut_count": len(rows),
         "final_milp_gap": compact["final"]["milp"].get("gap_to_total_weight"),
         "final_lp_gap": compact["final"]["lp"].get("gap_to_total_weight"),

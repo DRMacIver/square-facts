@@ -336,6 +336,7 @@ The compact core's internal structure can be summarized with:
 python continuity-work/scripts/report_s17_compact_core_structure.py \
   build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
   build/search/s17-compact-role-capacity-core.json \
+  --role-capacity-coloring-audit build/search/s17-all-role-capacity-coloring-audit.json \
   --json-out build/search/s17-compact-core-structure.json \
   --md-out build/search/s17-compact-core-structure.md
 ```
@@ -349,7 +350,16 @@ mostly gapped ladder from `role-corecuts7`, with role counts `4:8, 5:7, 6:5`,
 support `6`, and no cuts tight at the compact final support.  The active
 role-capacity spine is therefore almost entirely consecutive roles, especially
 the intervals `[5,6,7,8]`, `[6,7,8,9]`, `[7,8,9,10]` and their five-role
-extensions.  The `8` sampled role-local cuts are seven distinct role triples:
+extensions.  Intersecting the compact core with the source-aware coloring
+audit matches all `52` role-capacity cuts and gives strengthened slack range
+`4..9`, with distribution `{4:1, 5:5, 6:16, 7:18, 8:5, 9:7}`.  The weakest
+remaining capacity cut is the gapped `role-corecuts7` interval
+`[11,12,13,14]`, position `254`, with strengthened slack range `[4,5]`;
+the weakest consecutive cuts have slack at least `5`.  Thus role-capacity is
+structurally essential in the MILP but not the numerically fragile part of the
+sampled certificate.
+
+The `8` sampled role-local cuts are seven distinct role triples:
 `[0,1,2]`, `[0,3,8]`, `[1,5,9]`, `[2,4,5]` twice, `[1,5,8]`, `[0,2,4]`,
 and `[0,1,3]`; four of these cuts are tight at the compact final support.
 This suggests the next proof conversion should target interval certificates
