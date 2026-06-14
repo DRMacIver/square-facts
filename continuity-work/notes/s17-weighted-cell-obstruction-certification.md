@@ -249,6 +249,29 @@ therefore couple side/band profiles to an extension-capacity inequality, or
 replace sampled capacity cuts by local stress-chart membership cuts for the
 same mixed profiles.
 
+A reduced-cut scenario report narrows the sampled proof target further.  Run
+
+```bash
+python continuity-work/scripts/report_s17_reduced_cut_core.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --milp-report build/search/s17-weighted-cell-obstruction-report.json \
+  --milp-time-limit 20 \
+  --out build/search/s17-reduced-cut-core-report.json
+```
+
+The final MILP support has only `29` tight joint cuts, but keeping just those
+tight cuts gives MILP gap `-0.30779348685747365`; the obstruction is not
+concentrated in the active constraints of the final selected support.  Keeping
+tight capacity cuts plus all local cuts improves to gap
+`-0.16223826566596955`, while keeping all capacity cuts plus only tight local
+cuts gives gap `-0.27560615121914367`.  The sampled crossing is recovered
+exactly by keeping all capacity cuts and all local cuts: `245` cuts total,
+with MILP gap `0.009259295400674716`.  Adding back the `36`
+whole-skeleton unextendability cuts changes nothing material.  Therefore the
+current sampled proof target is the union of reusable local infeasibility
+families and reusable completion-capacity families; whole-skeleton no-good
+cuts are historical search scaffolding and can be ignored for certification.
+
 The first role-expanded variant is better but still not enough.  Running:
 
 ```bash
