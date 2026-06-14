@@ -300,6 +300,21 @@ the dominant signed stress chart or the movable secondary charts.  The sampled
 pool evidence suggests the compatible low-coverage graph has small cliques,
 but the current data do not yet prove this over the continuum.
 
+The scratch coarse-cell cover
+`build/search/coarse_cell_weighted_clique_s17.py` is a first attempt at that
+continuum step.  In center-coverage mode with `theta_count = 12`,
+`center_step = 0.4`, and no compatibility padding, the completed
+`build/search/coarse-cell-maxclique-probe13-center-t12-step0p4.json` run
+reached its `300000`-call cap with best sampled cell clique size `13`, not
+`17`.  A longer rerun with `2000000` calls again reached size `13` and did not
+find a larger clique before being stopped, but it was not a completed proof.
+The robust-coverage `theta_count = 8`, `center_step = 0.6` run is too coarse:
+its large compatibility padding and conservative coverage lower bounds admit a
+vacuous `17`-cell clique of total lower-bound weight `0`.  Thus the next useful
+implementation step is a sharper interval cell cover: keep conservative
+coverage and compatibility, but refine cells adaptively around the low-coverage
+hole placements so the robust lower bounds are not washed out.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
