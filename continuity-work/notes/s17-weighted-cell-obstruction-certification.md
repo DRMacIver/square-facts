@@ -1,0 +1,92 @@
+# S17 weighted-cell obstruction certification targets
+
+This note records the first sampled weighted-cell obstruction crossing for
+`S_max(4.6,4.6) >= 17` and the finite obligations that remain before it could
+be turned into a proof.
+
+## Reproduction
+
+The current sampled crossing artifact is:
+
+```bash
+build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json
+```
+
+Generate an audit report with:
+
+```bash
+python continuity-work/scripts/report_s17_weighted_cell_obstruction.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --json-out build/search/s17-weighted-cell-obstruction-report.json \
+  --md-out build/search/s17-weighted-cell-obstruction-report.md
+```
+
+The report gives:
+
+- cells: `611`;
+- incompatibility pairs: `49570`;
+- family cuts: `2247`;
+- sampled joint cuts: `281`;
+- MILP objective at outside floor `1.267`: `17.001139890004193`;
+- weighted total: `16.991880594603234`;
+- sampled gap: `0.009259295400958933`.
+
+The final MILP selected cells are
+`[8, 73, 118, 114, 382, 378, 401, 434, 527, 499, 537, 569]`.
+
+## Cut Inventory
+
+The sampled joint cuts break down as:
+
+| kind | count | size range | support range |
+| --- | ---: | ---: | ---: |
+| `finite_pool_capacity_core` | `61` | `4..6` | `1..6` |
+| `finite_pool_role_capacity` | `72` | `27..113` | `3..10` |
+| `finite_pool_unextendable_milp_skeleton` | `36` | `11..12` | `-` |
+| `local_infeasible_core` | `8` | `3..3` | `-` |
+| `local_infeasible_milp_core` | `80` | `3..4` | `-` |
+| `local_infeasible_pair_core` | `2` | `2..2` | `-` |
+| `local_infeasible_triple_core` | `11` | `3..3` | `-` |
+| `sampled_role_local_infeasible_core` | `11` | `7..73` | `2..14` |
+
+## Fragile Certification Targets
+
+The smallest sampled capacity slack is `1`.  The first certification targets
+are therefore the capacity cuts whose sampled extension upper bound is only
+one below the needed count:
+
+- `finite_pool_capacity_core` at positions `70` and `87`, each with support
+  `1`, needing `13` extensions and having sampled upper bound `12`.
+- `finite_pool_capacity_core` at positions `41` and `42`, each with support
+  `6`, needing `13` extensions and having sampled upper bound `12`.
+- `finite_pool_role_capacity` at positions `254`, `214`, and `222`, with
+  supports `6`, `10`, and `10`, each with sampled slack `1`.
+
+The smallest local margins are also thin.  The closest sampled local-core
+failures are:
+
+- `local_infeasible_milp_core` position `101`, indices `[16,118,295]`,
+  margin `-0.0004195123067711193`;
+- `local_infeasible_milp_core` position `246`, indices `[0,102,401,443]`,
+  margin `-0.0005706657197436238`;
+- `local_infeasible_milp_core` position `100`, indices `[16,118,296]`,
+  margin `-0.0005968356704076916`;
+- `local_infeasible_milp_core` position `232`, indices `[237,596,600]`,
+  margin `-0.0007277899508617569`;
+- `sampled_role_local_infeasible_core` position `279`, the role cut supported
+  by cores `[237,599,600]`, `[237,597,600]`, `[237,595,600]`,
+  `[237,594,600]`, `[237,592,600]`, and `[237,593,600]`; its closest sampled
+  margin is `-0.000825737395036219`.
+
+## Proof Gap
+
+This is a sampled obstruction, not a certificate.  A proof needs four uniform
+replacements:
+
+1.  A certified outside-floor cover: every placement outside the adaptive
+    cells has weighted coverage at least `1.267`.
+2.  Certified cell incompatibility/family cuts over the expanded cells.
+3.  Certified local-core infeasibility for the role-local cuts, especially the
+    thin-margin cores listed above.
+4.  Certified completion-capacity bounds for role-capacity cuts, especially
+    the slack-`1` capacity cuts listed above.

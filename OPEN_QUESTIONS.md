@@ -944,7 +944,10 @@ has `2247` family cuts and `281` sampled joint cuts, and its outside-floor
 weighted-cell obstruction at the target floor.  It is still proof-mining
 evidence rather than a proof: the outside-floor cover, role expansions,
 completion-capacity bounds, and local-core cuts all need interval-certified
-uniform replacements.
+uniform replacements.  See
+`continuity-work/notes/s17-weighted-cell-obstruction-certification.md` and
+`continuity-work/scripts/report_s17_weighted_cell_obstruction.py` for the
+current cut inventory and the most fragile sampled certification targets.
 
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the
