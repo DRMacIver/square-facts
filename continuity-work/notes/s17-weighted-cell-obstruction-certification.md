@@ -534,6 +534,52 @@ cannot merely add cells for uncovered holes; it must also mine or prove the
 role-completion/local-stress constraints that prevent many such holes from
 coexisting in a 17-packing.
 
+The first augmented joint-cut repair attempt is also negative for the subunit
+case:
+
+```bash
+python continuity-work/scripts/separate_s17_lp_local_core_cuts.py \
+  build/search/s17-adaptive-cell-refine5-plus-subunit-covergap.json \
+  --outside-floor 1.267 \
+  --min-core-size 3 \
+  --max-core-size 6 \
+  --max-candidates-per-size 160 \
+  --max-checks-per-iteration 160 \
+  --max-cuts-per-iteration 8 \
+  --max-iterations 8 \
+  --starts 12 \
+  --out build/search/s17-plus-subunit-local-core-cuts.json
+```
+
+This checks `160` of `198` mass-violating local-core candidates and finds
+`0` cuts; the LP gap remains `-0.3951855301417275`.  On the broader
+`40`-cluster augmentation, the same separator mines `30` local-core cuts, but
+still stalls at gap `-0.9271798547051553`.  Thus small local-core cuts do not
+repair the augmented cover-gap model.  The needed joint information is more
+global: completion capacity, role-level exclusions, or a stress/reduction
+argument tying these holes to the known near-miss chart.
+
+The integer side tells the same story.  Running the MILP skeleton cutter on
+the subunit augmentation,
+
+```bash
+python continuity-work/scripts/cut_s17_cell_milp_skeletons.py \
+  build/search/s17-adaptive-cell-refine5-plus-subunit-covergap.json \
+  --outside-floor 1.267 \
+  --max-iterations 8 \
+  --starts 8 \
+  --max-core-size 6 \
+  --time-limit 20 \
+  --cut-unextendable \
+  --out build/search/s17-plus-subunit-milp-skeleton-cuts.json
+```
+
+mines `8` local-infeasible MILP core cuts but still reaches the iteration
+limit with gap `-0.14520357255134186`.  Several mined cores involve the new
+cover-gap cells, such as `[118,401,623]`, `[401,618]`, `[104,401,623]`, and
+`[606,614]`.  This confirms that cover-gap refinement creates real new
+integer skeletons to certify, not just a fractional artifact.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
