@@ -416,6 +416,26 @@ also passes `128/128` subboxes, with worst interval axis-margin upper bound
 about `-0.88081715405232`.  These cuts therefore belong to the ordinary pair
 incompatibility proof burden, not the genuinely joint local-core burden.
 
+The same pair-cover idea does not explain the thinnest remaining local-core
+triples.  A bounded diagnostic,
+
+```bash
+python continuity-work/scripts/audit_s17_core_pair_cover_subboxes.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --cores '16,118,295;16,118,296;237,596,600;16,118,297;237,599,600;9,34,301;102,382,401' \
+  --subdivisions 1,2,3 \
+  --out build/search/s17-fragile-triple-pair-cover-subboxes.json
+```
+
+finds no fully pair-covered fragile triple through subdivision `3`.  At
+subdivision `3`, interval-incompatible pairs cover a large but incomplete
+fraction of each product: from `16686/19683` for `[9,34,301]` to
+`18144/19683` for `[102,382,401]`.  The first fragile core `[16,118,295]`
+still leaves `2268` uncovered subbox products, and an ad hoc subdivision-`5`
+check of this core still left `34625/1953125` products uncovered.  Thus these
+thin triple obligations are not artifacts of a few broad pair boxes; they need
+a genuinely joint local certificate or a different aggregate cut.
+
 ## Fragile Certification Targets
 
 The smallest sampled capacity slack is `1`.  The first certification targets
