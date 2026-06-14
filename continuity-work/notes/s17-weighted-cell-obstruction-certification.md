@@ -750,6 +750,30 @@ than a unique sampled stress.  It still matches the numerical LP evidence, but
 exact synthesis will need either a gauge choice for the free parameter or a
 piecewise/basis-selected sub-support before polynomial sign checks.
 
+The role-`13` target now has an exact synthesized certificate:
+
+```bash
+python continuity-work/scripts/synthesize_s17_reduced_stress_certificate.py \
+  build/search/s17-adjacent-stress-support-reduced-top40-t201.json \
+  --cluster 20 \
+  --rows sum,x3,x5,x11,x7,x6,y5,x9,x10,x14,y6,y9 \
+  --out continuity-work/certificates/s17-4p6-role13-adjacent-stress.json
+
+python continuity-work/scripts/verify_s17_core_stress_certificate.py \
+  continuity-work/certificates/s17-4p6-role13-adjacent-stress.json \
+  --out build/search/s17-role13-adjacent-stress-verify.json
+```
+
+The verifier returns `ok=True` on the `12`-row certificate.  The synthesized
+weights have numerator degrees `2..4` and denominator degrees `2..4`; all
+support coefficient sign checks pass, the stress weights sum to one, all `30`
+center-coordinate coefficients cancel, and the objective numerator is certified
+negative on `32` Bernstein subintervals.  This proves the selected adjacent
+role-`13` signed chart, conditional on the same structured-core orientation
+model used by the original core-stress verifier.  The remaining adjacent
+stress target from the current cover-gap audit is the role-`15` one-parameter
+support.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
