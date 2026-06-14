@@ -856,6 +856,16 @@ low-coverage cells had robust coverage at least about `1.267`; at outside floor
 necessary-point route: prove the outside floor, or add further low-coverage
 cell families until the required floor drops.
 
+The first pair-tightening experiment suggests the padding graph was a major
+source of slack.  Locally optimizing borderline cell pairs in the refine4
+adaptive set adds `597` incompatibilities and makes the family-cut LP clear
+the weighted total at outside floor `1.267`.  A broader refine5 set covers much
+more of the finite low-coverage pool but still leaves many sampled placements
+below `1.267`; after `8514` tightened pair cuts its LP crosses only near
+outside floor `1.337`.  Repeated selected 12-cell skeletons are locally
+infeasible, so the next target is small joint-realizability cuts rather than
+more whole-skeleton no-good cuts.
+
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the
 scan found `88` candidate files and `44` coarse contact clusters; the top `30`

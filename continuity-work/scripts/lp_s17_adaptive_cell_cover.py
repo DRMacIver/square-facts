@@ -85,6 +85,18 @@ def build_incompatibility(cells: list[dict[str, float]]) -> list[int]:
     return adj
 
 
+def payload_incompatibility(payload: dict[str, Any], cells: list[dict[str, float]]) -> list[int]:
+    if "incompatibility_pairs" not in payload:
+        return build_incompatibility(cells)
+    adj = [0] * len(cells)
+    for left, right in payload["incompatibility_pairs"]:
+        i = int(left)
+        j = int(right)
+        adj[i] |= 1 << j
+        adj[j] |= 1 << i
+    return adj
+
+
 def bit_indices(bits: int) -> list[int]:
     indices = []
     while bits:
@@ -222,7 +234,7 @@ def main() -> None:
     payload = json.loads(args.compatibility.read_text())
     cells = payload["cells"]
     total_weight = load_total_weight(args.weights)
-    incompat = build_incompatibility(cells)
+    incompat = payload_incompatibility(payload, cells)
     pair_rows, pair_rhs = rows_from_pair_cuts(incompat)
     family_cliques = maximal_cliques(incompat)
     family_rows, family_rhs = rows_from_family_cuts(family_cliques, len(cells))

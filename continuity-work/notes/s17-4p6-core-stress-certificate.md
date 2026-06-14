@@ -454,6 +454,61 @@ does not prove `S_max(4.6,4.6) <= 16`, but it turns the weighted
 necessary-point idea into a small LP certificate target rather than a blind
 17-square branch-and-bound search.
 
+The next diagnostic tightens the cell compatibility graph itself.  The padded
+pair rule used above is deliberately conservative: a pair of cells is kept
+compatible whenever the center overlap is smaller than a coarse Lipschitz pad.
+For the broader refine4 cell set, the script
+
+```bash
+python continuity-work/scripts/tighten_s17_cell_pair_compatibility.py \
+  build/search/s17-adaptive-cell-compatibility-refine4-nearloss0p08-floor1p267.json \
+  --starts 4 --check-center-margin-below 0.02 \
+  --out build/search/s17-adaptive-cell-compatibility-refine4-nearloss0p08-floor1p267-tightpairs.json
+```
+
+locally optimizes each borderline pair inside its two cell boxes.  It keeps the
+`3030` padded-incompatible pairs and finds `597` additional locally
+infeasible pairs among the padded-compatible borderline pairs.  Feeding this
+explicit incompatibility list to the LP gives `56` maximal incompatible-family
+cuts and, under the same outside-floor model, already clears the weighted
+total at `T = 1.267`: the lower bound is `17.494239268549837`, exceeding
+`16.991880594603234` by `0.5023586739466026`.  This is not a rigorous
+certificate because the pair tightening is local numerical evidence, but it
+shows that the earlier gap was largely caused by overly loose pair padding.
+
+A larger refine5 pass seeded from `500` uncovered finite-pool rows produces
+`620` anchors and `611` near-loss cells.  It covers `617/659` finite-pool
+placements with coverage at most `1.0`, but still only `630/1724` placements
+with coverage at most `1.267`; the first uncovered row has coverage
+`0.9283919579510735`.  Pair tightening on this larger set finds `8514`
+additional locally infeasible pairs and yields `2247` maximal
+incompatible-family cuts.  The tightened LP is again below the weighted total
+at `T = 1.267`, with lower bound `16.642098512326307`, and crosses only near
+`T = 1.337`:
+
+| outside floor `T` | tightened refine5 LP lower bound | gap above total weight |
+| --- | ---: | ---: |
+| `1.30` | `16.807098512326306` | `-0.1847820822769286` |
+| `1.336` | `16.987098512326305` | `-0.0047820822769288895` |
+| `1.337` | `16.992098512326304` | `0.0002179177230701157` |
+
+Running
+
+```bash
+python continuity-work/scripts/cut_s17_cell_skeleton_lp.py \
+  build/search/s17-adaptive-cell-pool-coverage-refine5-nearloss0p08-floor1p267-tightpairs.json \
+  --outside-floor 1.267 --max-iterations 8 --starts 4 \
+  --out build/search/s17-cell-skeleton-cut-lp-refine5-floor1p267-tightpairs.json
+```
+
+finds that all eight selected 12-cell skeletons remain locally infeasible, but
+whole-skeleton no-good cuts do not move the objective because there are many
+near-equivalent variants.  The next useful cut family is therefore smaller
+joint-realizability cuts: isolate two-, three-, or four-cell infeasible cores
+inside these repeated skeletons and add those as compatibility cuts, ideally
+with interval-certified pair or small-core infeasibility replacing the current
+local optimizer.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
