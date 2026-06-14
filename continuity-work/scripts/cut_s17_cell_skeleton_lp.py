@@ -37,6 +37,7 @@ from lp_s17_adaptive_cell_cover import (
     maximal_cliques,
     payload_incompatibility,
     rows_from_family_cuts,
+    rows_from_joint_cuts,
     solve_floor_lp,
 )
 
@@ -147,6 +148,9 @@ def main() -> None:
     incompat = payload_incompatibility(payload, cells)
     family_cliques = maximal_cliques(incompat)
     rows, rhs = rows_from_family_cuts(family_cliques, len(cells))
+    joint_rows, joint_rhs = rows_from_joint_cuts(payload, len(cells))
+    rows.extend(joint_rows)
+    rhs.extend(joint_rhs)
 
     iterations = []
     status = "max_iterations"
@@ -195,9 +199,10 @@ def main() -> None:
         "total_weight": total_weight,
         "initial_family_cut_count": len(family_cliques),
         "initial_family_cut_sizes": sorted(clique.bit_count() for clique in family_cliques),
+        "initial_joint_cut_count": len(joint_rows),
         "status": status,
         "iterations": iterations,
-        "no_good_cut_count": max(0, len(rows) - len(family_cliques)),
+        "no_good_cut_count": max(0, len(rows) - len(family_cliques) - len(joint_rows)),
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2) + "\n")

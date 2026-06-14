@@ -509,6 +509,27 @@ inside these repeated skeletons and add those as compatibility cuts, ideally
 with interval-certified pair or small-core infeasibility replacing the current
 local optimizer.
 
+The first small-core mining pass is implemented by
+`continuity-work/scripts/mine_s17_cell_core_cuts.py`.  On the refine5 tightened
+graph, the component-first pass over the eight repeated skeletons finds eight
+locally infeasible 3-cell cores after only `23` subset checks.  Feeding these
+cuts back into the LP changes the selected support but not the lower-bound
+value: at outside floor `1.267` the bound remains `16.642098512326307`.  The
+new LP optimum becomes fractional, splitting mass across equivalent cells.
+A targeted follow-up over the fractional support finds two missed pair cores,
+`[39,40]` and `[377,378]`, and a triple-enumeration pass finds `11` additional
+3-cell cores.  Combining all `21` mined joint cuts gives only a small lift:
+at outside floor `1.267` the lower bound becomes `16.647925686514874`, still
+`0.34395490808836016` below the weighted total, and the crossing moves from
+about `1.337` to just below `1.336`.
+
+This is useful negative information.  Naive local no-good cuts, even when
+shrunk to pairs and triples, do not by themselves recover the refine4
+`1.267` target once the broader refine5 low-coverage cover is present.  The
+next cut family probably needs to aggregate equivalent local alternatives
+into cluster-level constraints, rather than adding many individual small-core
+cuts one at a time.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the

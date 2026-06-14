@@ -160,6 +160,19 @@ def rows_from_family_cuts(cliques: list[int], n: int) -> tuple[list[np.ndarray],
     return rows, rhs
 
 
+def rows_from_joint_cuts(payload: dict[str, Any], n: int) -> tuple[list[np.ndarray], list[float]]:
+    rows: list[np.ndarray] = []
+    rhs: list[float] = []
+    for cut in payload.get("joint_incompatibility_cuts", []):
+        indices = [int(index) for index in cut["indices"]]
+        row = np.zeros(n + 1)
+        for index in indices:
+            row[index] = 1.0
+        rows.append(row)
+        rhs.append(float(cut.get("rhs", len(indices) - 1)))
+    return rows, rhs
+
+
 def solve_floor_lp(
     cells: list[dict[str, float]],
     rows: list[np.ndarray],
@@ -238,13 +251,16 @@ def main() -> None:
     pair_rows, pair_rhs = rows_from_pair_cuts(incompat)
     family_cliques = maximal_cliques(incompat)
     family_rows, family_rhs = rows_from_family_cuts(family_cliques, len(cells))
+    joint_rows, joint_rhs = rows_from_joint_cuts(payload, len(cells))
+    family_joint_rows = family_rows + joint_rows
+    family_joint_rhs = family_rhs + joint_rhs
     floors = parse_float_list(args.outside_floors)
 
     pair_results = [
         solve_floor_lp(cells, pair_rows, pair_rhs, floor, args.target) for floor in floors
     ]
     family_results = [
-        solve_floor_lp(cells, family_rows, family_rhs, floor, args.target)
+        solve_floor_lp(cells, family_joint_rows, family_joint_rhs, floor, args.target)
         for floor in floors
     ]
     for section in (pair_results, family_results):
@@ -262,6 +278,7 @@ def main() -> None:
         "incompatibility_edge_count": sum(mask.bit_count() for mask in incompat) // 2,
         "family_cut_count": len(family_cliques),
         "family_cut_sizes": sorted(clique.bit_count() for clique in family_cliques),
+        "joint_cut_count": len(joint_rows),
         "pair_cut_results": pair_results,
         "family_cut_results": family_results,
     }

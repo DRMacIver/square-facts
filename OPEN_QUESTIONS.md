@@ -866,6 +866,14 @@ outside floor `1.337`.  Repeated selected 12-cell skeletons are locally
 infeasible, so the next target is small joint-realizability cuts rather than
 more whole-skeleton no-good cuts.
 
+The first small-core mining pass found eight locally infeasible 3-cell cores,
+then two pair cores and eleven more 3-cell cores from the resulting fractional
+LP support.  These cuts only lift the refine5 lower bound at outside floor
+`1.267` from `16.6421` to `16.6479`, still far below the total weight
+`16.9919`.  This suggests that individual no-good cuts are too local; the next
+proof-mining step should aggregate equivalent cell alternatives into
+cluster-level realizability cuts.
+
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the
 scan found `88` candidate files and `44` coarse contact clusters; the top `30`
