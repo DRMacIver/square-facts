@@ -315,6 +315,28 @@ implementation step is a sharper interval cell cover: keep conservative
 coverage and compatibility, but refine cells adaptively around the low-coverage
 hole placements so the robust lower bounds are not washed out.
 
+The adaptive-cell calibration script
+
+```bash
+python continuity-work/scripts/probe_s17_adaptive_low_coverage_cells.py \
+  --xy-radii 0,0.005,0.01,0.02,0.04,0.06,0.08,0.1 \
+  --theta-radii 0,0.005,0.01,0.02,0.04,0.06,0.08,0.1 \
+  --out build/search/s17-adaptive-low-coverage-cell-probe-wide.json
+```
+
+checks conservative robust coverage on cells centered at the worst weighted
+coverage samples and the medium compatible hole set.  In this probe all `21`
+sampled low-coverage placements keep positive robust coverage for at least one
+nonzero-radius cell, and `20/21` have a nonzero-radius cell with no loss at all
+from the center coverage.  The ten worst boundary-hole samples, each with
+center coverage `0.5558801509841148`, retain that full lower bound on tested
+cells as large as `xy_radius = 0.02`, `theta_radius = 0.04`, and still have a
+positive lower bound at much larger tested radii.  Thus the failed coarse
+robust cover is not failing because these holes are intrinsically too thin; it
+is failing because the global coarse cells are too large and too uniformly
+padded.  An adaptive cover can start by using such low-coverage hole centers
+as refinement anchors.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
