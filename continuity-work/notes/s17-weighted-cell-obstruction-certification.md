@@ -4,6 +4,30 @@ This note records the first sampled weighted-cell obstruction crossing for
 `S_max(4.6,4.6) >= 17` and the finite obligations that remain before it could
 be turned into a proof.
 
+## Constructive near-miss audit
+
+The current saved constructive search artifacts do not contain a valid
+17-square contained packing in side `4.6`.  A reproducible scan is:
+
+```bash
+python continuity-work/scripts/audit_s17_nearmiss_candidates.py \
+  --root build/search \
+  --out build/search/s17-nearmiss-candidate-audit.json
+```
+
+This finds `211` saved JSON artifacts with `17` square placements and
+`0` valid candidates at side `4.6`.  Among nonoverlapping candidates, the
+smallest required square side after translation is `4.67553009360455`, from
+the Kingbird square-17 family.  At the target side `4.6`, the best saved
+near-miss is `build/search/nonsmooth-pair-ascent-s17-iter.json`, with
+minimum pair margin `-0.014508245563070288`, containment margin
+`-0.014508242979097474`, and translated bounding side
+`4.629016485958189`.
+
+This does not prove nonexistence at `4.6`; it only records that the lower-bound
+search state has not found a competing valid motif.  It supports keeping the
+upper-bound effort focused on the structured `0.014508...` near-miss basin.
+
 ## Reproduction
 
 The current sampled crossing artifact is:

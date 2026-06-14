@@ -845,6 +845,16 @@ weighted necessary-point obstruction must enter this motif chart, or generate
 enough analogous positive-stress cuts to cover all low-coverage survivor
 charts.
 
+A lower-bound audit over saved `build/search` artifacts gives the current
+constructive baseline.  `continuity-work/scripts/audit_s17_nearmiss_candidates.py`
+finds `211` saved 17-square placement artifacts, none valid at side `4.6`.
+Among nonoverlapping candidates, the smallest translated square side is
+`4.67553009360455`, from the Kingbird square-17 family.  At side `4.6`, the
+best saved near-miss remains the nonsmooth-pair-ascent candidate with target
+violation `0.014508245563070288` and translated bounding side
+`4.629016485958189`.  Thus the constructive side currently gives no evidence
+for `S_max(4.6,4.6) >= 17` outside the same near-miss basin.
+
 A sharper weighted-cell formulation now exists for that global reduction.  On
 the current refine3 adaptive cells around sampled low-coverage placements, the
 pairwise LP relaxation is too weak, but adding the `19` maximal incompatible
