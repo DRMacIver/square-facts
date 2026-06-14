@@ -238,6 +238,38 @@ support-role/coverage-band rank family as the missing branchless certificate;
 the next pure-LP attempt needs a different aggregate inequality, not just a
 larger neighborhood or a coarser coverage band around the current support.
 
+A global role-partition variant gives the same negative signal without
+conditioning on the current support.  The separator
+`continuity-work/scripts/separate_s17_lp_role_partition_cuts.py` partitions
+all `611` adaptive cells into geometric roles at several radii, then tests
+whether the current LP puts more mass in any role, or in any union of a few
+occupied roles, than the integer rank of that union under the existing family
+and joint cuts.  Running
+
+```bash
+python continuity-work/scripts/separate_s17_lp_role_partition_cuts.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --outside-floor 1.267 \
+  --radii 0.04,0.08,0.12,0.16 \
+  --union-sizes 1,2,3 \
+  --max-roles-for-unions 12 \
+  --max-iterations 8 \
+  --max-cuts-per-iteration 6 \
+  --time-limit 10 \
+  --out build/search/s17-role-partition-union-rank-cuts8.json
+```
+
+finds no violated cuts at the base LP optimum.  The partition role counts are
+`87`, `64`, `62`, and `57` for radii `0.04`, `0.08`, `0.12`, and `0.16`.
+The script checks `963` occupied role/role-union candidates; the strongest
+ones are exactly tight rather than separating, e.g. three-role unions at
+radii `0.08`, `0.12`, and `0.16` have LP mass `3` and integer rank `3`, and
+two-role unions have mass `2` and rank `2`.  Single-role cuts are also only
+tight or slack.  Thus the branchless gap is not caused by overfilling a small
+geometric role quotient; any missing linear certificate has to couple roles
+with additional structure such as order, side assignment, extension capacity,
+or stress-chart membership.
+
 Graph-only stable-set strengthening also appears exhausted at this level.  The
 odd-cycle separator
 
