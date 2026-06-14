@@ -34,6 +34,22 @@ The report gives:
 The final MILP selected cells are
 `[8, 73, 118, 114, 382, 378, 401, 434, 527, 499, 537, 569]`.
 
+An exact finite-pool clique audit of the earliest high-support four-cell
+capacity cuts can be reproduced with:
+
+```bash
+python continuity-work/scripts/mine_s17_extension_capacity_cuts.py \
+  build/search/s17-adaptive-cell-refine5-tightpairs-extensioncuts.json \
+  --min-size 4 --max-size 4 --min-support 6 --max-cuts 8 --exact-clique \
+  --out build/search/s17-adaptive-cell-refine5-tightpairs-extensioncuts-exact-capacity-audit.json
+```
+
+This exact audit checks `8` of the `15` support-`6` four-cell candidates.  The
+sampled exact extension clique ranges are `6..8` where `13` extensions would be
+needed, so these early high-support cell-index capacity cuts have at least
+five units of finite-pool slack.  In particular, the greedy-coloring bound
+`11` for `[104,301,382,401]` drops to exact bound `8`.
+
 ## Cut Inventory
 
 The sampled joint cuts break down as:
@@ -61,6 +77,12 @@ one below the needed count:
   `6`, needing `13` extensions and having sampled upper bound `12`.
 - `finite_pool_role_capacity` at positions `254`, `214`, and `222`, with
   supports `6`, `10`, and `10`, each with sampled slack `1`.
+
+The exact audit above removes the earliest support-`6` four-cell
+`[104,...]` capacity cuts from the truly fragile list: their greedy bounds were
+conservative.  The remaining slack-`1` targets are concentrated in later
+support-`1` cell-index cuts and broad role-capacity cuts, especially the
+role-capacity positions listed above.
 
 The smallest local margins are also thin.  The closest sampled local-core
 failures are:
