@@ -975,7 +975,14 @@ finite base pool: a coarse sweep finds new placements with coverage as low as
 strongly negative, and the finite pattern margin turns positive only above
 total cap `17`.  Thus reweighting remains promising only as an iterative
 three-way cutting plane that alternates point-weight optimization,
-low-coverage placement separation, and cell-pattern separation.
+low-coverage placement separation, and cell-pattern separation.  A first
+implementation of that loop is already a useful negative result for the
+current point support: at cap `16.9995`, the base-cut run becomes infeasible
+after two separator rounds, and the payload-cut run becomes infeasible after
+one.  Even a cap `17.2` control fails after three rounds while the separated
+cell-LP gaps remain below `-1.78`.  The next reweighting attempt should add
+new point support near the separated low-coverage holes, not merely adjust
+weights on the existing weighted-unavoidable support.
 
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the

@@ -191,6 +191,52 @@ alternate reweighting, low-coverage placement separation, and cell-pattern
 separation, while constraining total below `17`.  A one-shot reweighting
 against the current LP patterns is informative but too unstable.
 
+The first iterative version of that three-way loop is:
+
+```bash
+python continuity-work/scripts/iterate_s17_reweighting_cuts.py \
+  --no-weight-payload-cuts \
+  --cell-relaxation build/search/s17-role-corecuts8-lp-role-expanded-rank-cuts24.json \
+  --total-cap 16.9995 \
+  --iterations 5 \
+  --theta-count 120 \
+  --center-step 0.03 \
+  --sweep-cap 1000 \
+  --add-placement-cuts 80 \
+  --out build/search/s17-iterative-reweight-basecuts-5.json
+```
+
+The base-cut run starts with the positive one-shot margin above, but the cell
+separator immediately finds a much worse pattern: objective
+`15.018162584459454`, gap `-1.9813374155405477`, using `8` cells and outside
+mass `9`.  After adding `80` low-coverage placement cuts and that pattern, the
+next reweighting has margin `-0.788541333396259`; after the second batch of
+placement cuts and another cell pattern, the reweighting LP is infeasible at
+cap `16.9995`.
+
+With the stored payload cuts included, the same loop fails even faster:
+
+```bash
+python continuity-work/scripts/iterate_s17_reweighting_cuts.py \
+  --cell-relaxation build/search/s17-role-corecuts8-lp-role-expanded-rank-cuts24.json \
+  --total-cap 16.9995 \
+  --iterations 4 \
+  --theta-count 120 \
+  --center-step 0.03 \
+  --sweep-cap 1000 \
+  --add-placement-cuts 80 \
+  --out build/search/s17-iterative-reweight-payloadcuts-4.json
+```
+
+The first iteration has margin `-0.8926459579666615`, sweep worst
+`0.556592206046703`, and cell-LP gap `-1.766513589492952`; after adding the
+first separator batch, the reweighting LP is infeasible.  A higher-cap control
+at `17.2` stays feasible for two separator rounds but still fails on the third,
+while the cell-LP gaps remain below `-1.78`.  Thus the current fixed point
+support and adaptive cell cover do not sustain the iterative reweighting
+program.  The next reweighting attempt would need to add new point support near
+the separated holes, not merely adjust weights on the existing support.
+
 ## Cut Inventory
 
 The sampled joint cuts break down as:
