@@ -602,6 +602,28 @@ also produce only one repeated role-core candidate.  The augmented-cover
 repair therefore needs a richer source of repeated structure than the first
 eight mined MILP cores provide.
 
+The cover-gap cells are nevertheless not a separate appendage family.  Mapping
+the representatives to the dominant near-miss anchor,
+
+```bash
+python continuity-work/scripts/report_s17_covergap_anchor_roles.py \
+  build/search/s17-outside-floor-cover-gap-refine5-smallradii.json \
+  --max-coverage 1.0 \
+  --max-clusters 40 \
+  --out build/search/s17-covergap-anchor-roles-subunit.json
+```
+
+classifies all `13` subunit representatives as nearest to core anchor roles,
+not appendage roles.  The first five subunit holes map to tilted core roles
+`9`, `15`, `11`, `10`, and `10`; the remaining coverage-`1.0` holes mostly
+map to the left vertical core roles `0` and `1`.  Extending to the first `40`
+uncovered clusters below floor `1.267` again gives `40/40` core-role
+classifications across `12` core roles.  Thus the cover-gap problem appears to
+be a thickened/fragmented version of the core-chart reduction problem, not an
+independent appendage-completion problem.  A useful next structural cut should
+therefore relate these nearby core-role cells to the signed stress chart, or
+show that the off-chart core-role perturbations are movable.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
