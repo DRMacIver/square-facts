@@ -258,6 +258,41 @@ weighted-survivor scan with `--max-deficit 0.016` updates the best
 low-weight-sum chart-failure margin to `-0.01596393676187957`; the dominant
 certified-chart survivor is still better by about `0.00145569`.
 
+A short chained continuation makes the secondary-branch trend reproducible:
+
+```bash
+python continuity-work/scripts/chain_s17_disjunctive_active_lp.py \
+  --start build/search/disjunctive-active-lp-s17-secondary-repair-onestep2-best.witness.json \
+  --steps 6 --mode all --active-tol 0.02 --axis-tol 1e-4 \
+  --time-limit 45 --polish-iter 350 \
+  --try-steps 1e-7 3e-7 1e-6 \
+  --out-prefix build/search/s17-secondary-chain-20260614 \
+  --summary-out build/search/s17-secondary-chain-20260614-summary.json
+```
+
+The six additional steps improve the branch from
+`-0.015963969974590264` to `-0.01585934675064582`, with first-order
+MILP scores still positive (`0.205..0.262`) and active sets of `22..23`
+pairs plus `14` boundary rows.  The largest finite jump occurs at chain step
+`4`, but the final witness is still far below the dominant chart survivor:
+the gap to `-0.014508245563070288` remains about `0.00135110`.  A weighted
+survivor scan after the chain,
+
+```bash
+PYTHONPATH=continuity-work/scripts \
+python continuity-work/scripts/scan_s17_weighted_survivors.py \
+  --root build/search --max-deficit 0.016 --top 12 \
+  --out build/search/s17-weighted-survivor-scan-after-secondary-chain.json
+```
+
+keeps the dominant chart survivor as the best low-sum candidate and updates
+the best low-sum chart-failure margin to `-0.01585934675064582`; the final
+chain witness has coverage gap `-0.3750758973086903` and anchor RMS about
+`0.1562`.  This secondary frontier is therefore not a near-term constructive
+route to side `4.6`.  It is more useful as a coverage/chart-generation
+obligation: either prove this movable chart cannot reach validity, or cover it
+by a separate local obstruction.
+
 ## Finite Low-Coverage Pools
 
 Several scratch finite-pool diagnostics test whether the weighted
