@@ -482,6 +482,30 @@ it means the compact sampled obstruction now has a coherent finite model:
 role-capacity ladders for broad completion constraints, and role-local cuts
 explained by triple-plus-completion capacity rather than local infeasibility.
 
+A consolidated finite-model cross-check is:
+
+```bash
+python continuity-work/scripts/report_s17_compact_finite_model.py \
+  --compact-core build/search/s17-compact-role-capacity-core.json \
+  --structure build/search/s17-compact-core-structure.json \
+  --role-local-completion build/search/s17-role-local-completion-capacity-compact6-exhaustive.json \
+  --role-local-completion build/search/s17-role-local-completion-capacity-pos195-exhaustive-fast.json \
+  --role-local-completion build/search/s17-role-local-completion-capacity-pos280-exhaustive-fast.json \
+  --json-out build/search/s17-compact-finite-model.json \
+  --md-out build/search/s17-compact-finite-model.md
+```
+
+This report checks seven finite-model conditions: the compact MILP gap is
+positive, the compact core has `60` cuts, every compact role-capacity cut is
+matched by the coloring audit, role-capacity slack is positive, every compact
+role-local uncovered triple is checked, every checked role-local triple is
+completion-blocked, and role-local slack is positive.  All `7/7` checks pass.
+The consolidated status is: `52/52` capacity cuts matched with slack range
+`[4,9]`; `9594/9594` compact role-local uncovered triples checked with
+minimum slack `3`; compact MILP gap `0.002341893820787533`.  This is the
+current finite obstruction model that any continuum/interval proof should try
+to replace.
+
 The first role-expanded variant is better but still not enough.  Running:
 
 ```bash
