@@ -697,6 +697,36 @@ interval-certified small cores, so their remaining proof burden is not local
 infeasibility; it is the uniform reduction from each role tuple to one of
 those small certified cores.
 
+An exact-triple coverage audit quantifies that remaining role-local gap:
+
+```bash
+python continuity-work/scripts/report_s17_role_local_core_coverage.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-secondpass-extensioncuts2.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts2-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts3-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts4-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts5-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-thirdpass-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-fourthpass-extensioncuts.json \
+  --certified-cores build/search/s17-all-local-core-examples-interval-depth34.json \
+  --out build/search/s17-role-local-core-coverage.json
+```
+
+Across the `11` sampled role-local cuts, there are `20671` triples with one
+cell from each role.  Existing pair incompatibilities or exact certified cores
+cover `9009`, leaving `11662` uncovered.  The largest gaps are final position
+`280` (`7599` uncovered of `11136` triples), position `236` (`2025` uncovered
+of `3072`), and position `195` (`1720` uncovered of `2200`).  A first exact
+certificate batch for `20` uncovered triples all certifies at interval depth
+`20`, with terminal upper-bound range
+`[-0.0037849014434692832, -0.00004552564664652144]`, but adding those
+certificates only reduces the uncovered count to `11642`.  Thus brute-force
+exact triple enumeration is the wrong proof object for this layer; what is
+needed is a role-box signed-contact certificate or another uniform argument
+covering whole role products at once.
+
 The smallest local margins are also thin.  The closest sampled local-core
 failures are:
 
