@@ -510,6 +510,30 @@ patching the subunit holes up to `1.267` costs too much point mass, while
 lowering the outside floor toward `1.0` would require a qualitatively stronger
 cell-side obstruction that removes many outside placements.
 
+Naively adding the uncovered representatives as explicit cells confirms that
+cover refinement must be coupled to new joint cuts:
+
+```bash
+python continuity-work/scripts/augment_s17_cells_from_cover_gap.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  build/search/s17-outside-floor-cover-gap-refine5-smallradii.json \
+  --max-coverage 1.0 \
+  --max-clusters 40 \
+  --out build/search/s17-adaptive-cell-refine5-plus-subunit-covergap.json
+```
+
+Adding the `13` subunit representative cells raises the cell count from `611`
+to `624` and adds `1722` pair incompatibilities involving the new cells, but
+weakens the final sampled obstruction: at floor `1.267` the integer gap moves
+from `+0.00926` to `-0.16093`, and the first sampled integer crossing shifts
+to about `1.3`.  Adding candidate cells for the first `40` uncovered clusters
+is worse: with `651` cells, both LP and MILP remain below the weighted total
+even at outside floor `1.5`, with gap about `-0.84189`, because the model uses
+the new cover-gap cells as low-cost placements.  Thus the next refinement
+cannot merely add cells for uncovered holes; it must also mine or prove the
+role-completion/local-stress constraints that prevent many such holes from
+coexisting in a 17-packing.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
