@@ -966,6 +966,16 @@ gap only to about `-0.2561` before the configured candidates have no further
 violation.  The next pure-LP attempt therefore needs genuinely new aggregate
 role or coverage-band inequalities, not just expanded versions of the current
 LP basis supports.
+An adaptive reweighting probe gives a complementary signal.  Keeping only the
+base weighted-unavoidable cut pool, one can re-optimize the point weights under
+total cap `16.9995` so that the `44` observed bad cell-LP patterns all have
+positive margin, with worst margin about `0.00027`.  But this overfits the
+finite base pool: a coarse sweep finds new placements with coverage as low as
+`0.2216`.  Including the stored extra/worst payload cuts makes the same cap
+strongly negative, and the finite pattern margin turns positive only above
+total cap `17`.  Thus reweighting remains promising only as an iterative
+three-way cutting plane that alternates point-weight optimization,
+low-coverage placement separation, and cell-pattern separation.
 
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the

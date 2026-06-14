@@ -155,6 +155,42 @@ rank `11`; the same rank `11` persists for radii `0.04`, `0.08`, `0.12`, and
 certificate target than one-off support cuts, but this particular candidate
 family also exhausts far short of the weighted total.
 
+## Adaptive reweighting audit
+
+A different branchless idea is to re-optimize the weighted necessary-point
+weights against the currently observed bad cell-LP patterns, instead of
+holding the original weights fixed.  The finite diagnostic is:
+
+```bash
+python continuity-work/scripts/reweight_s17_lp_patterns.py \
+  --no-weight-payload-cuts \
+  --total-cap 16.9995 \
+  --sweep \
+  --theta-count 180 \
+  --center-step 0.02 \
+  --out build/search/s17-lp-pattern-reweighted-cap16p9995-basecuts.json
+```
+
+Using only the base `weighted-lp-4p6001-cuts.npz` cut pool, this finds weights
+with total `16.9995`, sampled cut-pool minimum `1`, and positive margin
+`0.0002728205003075834` over the `44` observed cell-LP patterns.  The margin
+crosses zero between total caps `16.9994` and `16.9995`.  This says the fixed
+weights are not intrinsically optimal for the cell obstruction: reweighting can
+almost balance the sampled bad LP face while keeping total below `17`.
+
+However, this is not yet a viable certificate.  The same run's coarse sweep
+finds `3000` new low-coverage samples, with worst sampled coverage only
+`0.22156630067567717`; the reweighting has overfit the base cut pool.  If the
+stored payload `extra_cuts` and `worst_cuts` are included, the same cap gives
+margin `-0.892645957967`, and even cap `17` gives margin
+`-0.882821985209`.  The fuller finite cut set only turns positive between
+caps `17` and `17.2`, which is too high for an `S_max < 17` certificate.
+
+The useful next variant is therefore an iterative three-way cutting plane:
+alternate reweighting, low-coverage placement separation, and cell-pattern
+separation, while constraining total below `17`.  A one-shot reweighting
+against the current LP patterns is informative but too unstable.
+
 ## Cut Inventory
 
 The sampled joint cuts break down as:
