@@ -465,6 +465,30 @@ attempt should not simply add a few broad adaptive boxes.  It needs either a
 structural continuum cover for these subunit holes or a new point-support
 weighting that removes them as low-coverage placements.
 
+A finite point-support patch LP tests the latter possibility on the sampled
+representatives:
+
+```bash
+python continuity-work/scripts/lp_s17_uncovered_patch_points.py \
+  build/search/s17-outside-floor-cover-gap-refine5-smallradii.json \
+  --max-coverage 1.0 \
+  --max-clusters 40 \
+  --outside-floor 1.267 \
+  --out build/search/s17-uncovered-subunit-patch-lp.json
+```
+
+This keeps the existing unavoidable cut-pool constraints, adds candidate
+support points inside the uncovered representative squares, and minimizes the
+total reweighted point mass.  For the `13` subunit representatives, forcing
+coverage up to `1.267` already needs total weight `17.113840898501138`, above
+the obstruction threshold.  Forcing the same representatives only to coverage
+`1.0` is feasible at total weight `16.860563345017532`.  Extending the
+`1.267` target to the first `40` uncovered clusters raises the finite LP total
+to `17.70731304115565`.  Thus the sampled data argues against a cheap
+point-support patch of the current weights; reaching outside floor `1.267`
+would require a more global redesign of the weight system or a lower required
+outside floor from stronger cell-side cuts.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
