@@ -79,6 +79,34 @@ def local_record(position: int, cut: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
+def pair_key(left: int, right: int) -> tuple[int, int]:
+    return (left, right) if left < right else (right, left)
+
+
+def edge_redundancy(
+    position: int,
+    cut: dict[str, Any],
+    incompatibility_pairs: set[tuple[int, int]],
+) -> dict[str, Any] | None:
+    indices = [int(index) for index in cut.get("indices", [])]
+    rhs = cut.get("rhs")
+    if rhs is None or float(rhs) < len(indices) - 1:
+        return None
+    for left_pos, left in enumerate(indices):
+        for right in indices[left_pos + 1 :]:
+            edge = pair_key(left, right)
+            if edge in incompatibility_pairs:
+                return {
+                    "position": position,
+                    "kind": cut_kind(cut),
+                    "size": len(indices),
+                    "rhs": rhs,
+                    "indices": indices,
+                    "implying_edge": list(edge),
+                }
+    return None
+
+
 def final_milp(payload: dict[str, Any]) -> dict[str, Any]:
     section = payload.get("milp_skeleton_cutting", {})
     iterations = section.get("iterations", [])
@@ -101,11 +129,16 @@ def final_milp(payload: dict[str, Any]) -> dict[str, Any]:
 def summarize(path: Path, top: int) -> dict[str, Any]:
     payload = json.loads(path.read_text())
     cuts = payload.get("joint_incompatibility_cuts", [])
+    incompatibility_pairs = {
+        pair_key(int(left), int(right))
+        for left, right in payload.get("incompatibility_pairs", [])
+    }
     kind_counts = Counter(cut_kind(cut) for cut in cuts)
     size_by_kind: dict[str, list[int]] = defaultdict(list)
     support_by_kind: dict[str, list[int]] = defaultdict(list)
     capacity = []
     local = []
+    redundant_by_edge = []
     for position, cut in enumerate(cuts):
         kind = cut_kind(cut)
         size_by_kind[kind].append(len(cut.get("indices", [])))
@@ -117,6 +150,9 @@ def summarize(path: Path, top: int) -> dict[str, Any]:
         loc = local_record(position, cut)
         if loc is not None:
             local.append(loc)
+        redundant = edge_redundancy(position, cut, incompatibility_pairs)
+        if redundant is not None:
+            redundant_by_edge.append(redundant)
 
     capacity.sort(
         key=lambda row: (
@@ -156,6 +192,11 @@ def summarize(path: Path, top: int) -> dict[str, Any]:
         "joint_cut_count": len(cuts),
         "milp": final_milp(payload),
         "by_kind": by_kind,
+        "edge_redundant_joint_cut_count": len(redundant_by_edge),
+        "edge_redundant_by_kind": dict(
+            Counter(row["kind"] for row in redundant_by_edge)
+        ),
+        "edge_redundant_joint_cuts": redundant_by_edge[:top],
         "top_capacity_obligations": capacity[:top],
         "top_local_obligations": local[:top],
     }
@@ -178,6 +219,7 @@ def write_markdown(summary: dict[str, Any], path: Path) -> None:
         f"- Incompatibility pairs: `{summary['incompatibility_pair_count']}`",
         f"- Family cuts: `{summary['family_cut_count']}`",
         f"- Joint cuts: `{summary['joint_cut_count']}`",
+        f"- Edge-redundant joint cuts: `{summary['edge_redundant_joint_cut_count']}`",
         f"- MILP status: `{milp.get('status')}`",
         f"- Objective: `{milp.get('objective')}`",
         f"- Total weight: `{milp.get('total_weight')}`",
@@ -197,6 +239,14 @@ def write_markdown(summary: dict[str, Any], path: Path) -> None:
         )
         lines.append(
             f"| `{kind}` | {row['count']} | {row['min_size']}..{row['max_size']} | {support} |"
+        )
+    lines.extend(["", "## Edge-Redundant Joint Cuts", ""])
+    for row in summary["edge_redundant_joint_cuts"]:
+        lines.append(
+            "- "
+            f"`{row['kind']}` pos `{row['position']}`: "
+            f"edge `{row['implying_edge']}` implies indices "
+            f"{compact_indices(row['indices'])}"
         )
     lines.extend(["", "## Fragile Capacity Obligations", ""])
     for row in summary["top_capacity_obligations"]:

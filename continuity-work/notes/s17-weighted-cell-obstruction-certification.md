@@ -393,6 +393,26 @@ The sampled joint cuts break down as:
 | `local_infeasible_triple_core` | `11` | `3..3` | `-` |
 | `sampled_role_local_infeasible_core` | `11` | `7..73` | `2..14` |
 
+The report script also flags joint cuts that are already implied by explicit
+pair incompatibilities.  On the final artifact, `12` joint cuts are
+edge-redundant: the two `local_infeasible_pair_core` cuts `[39,40]` and
+`[377,378]`, plus ten `local_infeasible_triple_core` cuts containing the pair
+`[39,40]`.  The two underlying pairs pass a direct padded audit:
+
+```bash
+python continuity-work/scripts/audit_s17_pair_incompatibility_subboxes.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --pairs '39,40;377,378' \
+  --left-subdivisions 2 \
+  --right-subdivisions 2 \
+  --out build/search/s17-base-pair-core-subbox-audit-2x2.json
+```
+
+Both full-cell padded tests already pass; the subdivision audit gives
+`128/128` passing subboxes, with worst margin-plus-pad about
+`-0.8106593032662214`.  These cuts therefore belong to the ordinary pair
+incompatibility proof burden, not the genuinely joint local-core burden.
+
 ## Fragile Certification Targets
 
 The smallest sampled capacity slack is `1`.  The first certification targets
