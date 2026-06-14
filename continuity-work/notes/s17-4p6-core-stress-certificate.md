@@ -258,6 +258,48 @@ weighted-survivor scan with `--max-deficit 0.016` updates the best
 low-weight-sum chart-failure margin to `-0.01596393676187957`; the dominant
 certified-chart survivor is still better by about `0.00145569`.
 
+## Finite Low-Coverage Pools
+
+Several scratch finite-pool diagnostics test whether the weighted
+necessary-point measure plus pairwise compatibility already makes a sampled
+17-clique impossible.  These are not continuum certificates, but they help
+separate the weighted-covering problem from the local stress problem.
+
+The exact finite-pool checker
+`build/search/finite_weighted_clique_s17.py` on
+`build/search/combined-probeholes-cutpool1000-pool-s17.json` finds only a
+`12`-clique among the `2262` sampled placements:
+
+```text
+build/search/finite-weighted-clique-probe13-combined-full.json:
+  max_clique_size = 12
+  total_weight = 16.991880594603238
+  best_target_weight = None
+```
+
+The lower-cover subsets give the same maximum clique size:
+`finite-weighted-clique-probe13-combined-low2000.json` and
+`finite-weighted-clique-probe13-combined-low1500.json` both have
+`max_clique_size = 12`; the smaller
+`probe-hole-pool-s17-max10` pool has `max_clique_size = 11`.
+
+The threshold-profile diagnostic
+`build/search/weighted_bad_profile.py` gives a useful contrast.  On the
+cut-pool-only sample `build/search/cutpool2000-pool-s17.json`, the profile
+already forces a finite-pool coverage-sum lower bound `17.36`, above the
+weighted total.  On the combined probe-hole/cut-pool sample, the same profile
+is much weaker, with lower bound `15.725880150984114`, because the combined
+pool includes very low-coverage hole placements.  Even there, however, the
+maximum compatible sampled set with coverage at most `1.0` has size only `11`,
+and with coverage at most `1.1` has size only `12`.
+
+This points to a sharper remaining obligation than a blind 17-square search:
+replace the finite pools by a continuum cover of low-coverage placement
+regions, then prove that no 17 mutually compatible regions can avoid either
+the dominant signed stress chart or the movable secondary charts.  The sampled
+pool evidence suggests the compatible low-coverage graph has small cliques,
+but the current data do not yet prove this over the continuum.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
