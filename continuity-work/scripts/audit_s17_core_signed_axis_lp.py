@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -451,6 +452,64 @@ def audit_core(
     }
 
 
+def result_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    successful = [
+        row
+        for row in rows
+        if row["signed_center_lp"].get("success")
+        and row["angle_corner_audit"].get("success_count", 0)
+        == row["angle_corner_audit"].get("corner_count", -1)
+    ]
+    base_margins = [
+        float(row["signed_center_lp"]["max_min_signed_margin"])
+        for row in successful
+    ]
+    corner_max_margins = [
+        float(row["angle_corner_audit"]["max_max_min_signed_margin"])
+        for row in successful
+    ]
+    weighted_corner_bounds = [
+        float(row["angle_corner_audit"]["max_weighted_certificate_upper_bound"])
+        for row in successful
+        if row["angle_corner_audit"].get("max_weighted_certificate_upper_bound")
+        is not None
+    ]
+    shape_counts = Counter(
+        (
+            len(row["indices"]),
+            int(row["signed_center_lp"].get("active_inequality_count", -1)),
+            int(row["signed_center_lp"].get("active_bound_count", -1)),
+            int(row["active_contact_count"]),
+        )
+        for row in rows
+    )
+    return {
+        "base_margin_range": (
+            [min(base_margins), max(base_margins)] if base_margins else None
+        ),
+        "angle_corner_max_margin_range": (
+            [min(corner_max_margins), max(corner_max_margins)]
+            if corner_max_margins
+            else None
+        ),
+        "angle_corner_weighted_upper_bound_range": (
+            [min(weighted_corner_bounds), max(weighted_corner_bounds)]
+            if weighted_corner_bounds
+            else None
+        ),
+        "shape_counts": [
+            {
+                "core_size": key[0],
+                "active_inequality_count": key[1],
+                "active_bound_count": key[2],
+                "active_contact_count": key[3],
+                "count": count,
+            }
+            for key, count in sorted(shape_counts.items())
+        ],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compatibility", type=Path)
@@ -498,6 +557,7 @@ def main() -> None:
         "row_count": len(rows),
         "fixed_axis_center_infeasible_count": len(infeasible),
         "angle_corner_center_infeasible_count": len(corner_infeasible),
+        "summary": result_summary(rows),
         "rows": rows,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)

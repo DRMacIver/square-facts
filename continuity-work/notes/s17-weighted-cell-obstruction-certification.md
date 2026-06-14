@@ -497,6 +497,29 @@ This does not replace interval support bounds, but it strongly suggests that
 these four thin cores have stable two-contact signed-axis Farkas certificates
 throughout their angle boxes.
 
+The signed-axis audit generalizes to the small local-core obligations in the
+top-20 fragile list.  Running
+
+```bash
+python continuity-work/scripts/audit_s17_core_signed_axis_lp.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --cores '16,118,295;0,102,401,443;16,118,296;237,596,600;16,118,297;237,599,600;9,34,301;237,597,600;237,595,600;102,382,401;268,385,499;17,118,298;102,180,401;102,208,401;237,594,600;103,180,401;118,208,401' \
+  --starts 40 \
+  --margin-threshold 0.02 \
+  --out build/search/s17-top20-small-local-cores-signed-axis-lp.json
+```
+
+gives fixed-axis center infeasibility for `17/17` small cores, and all `17/17`
+remain center-infeasible at all sampled angle-box corners.  The base max-min
+margin range is `[-0.008293424001495337, -0.0003573669202170832]`, and the
+angle-corner worst-margin range is
+`[-0.00946837962087226, -0.0003573669202170832]`.  Sixteen of these are
+size-`3` cores with the same two-contact/five-bound certificate shape; the
+remaining size-`4` core `[0,102,401,443]` has a three-contact/six-bound
+certificate.  This turns the top small local-core proof burden into a finite
+family of signed-axis weighted-contact certificates rather than unrelated
+local optimizer artifacts.
+
 ## Fragile Certification Targets
 
 The smallest sampled capacity slack is `1`.  The first certification targets
