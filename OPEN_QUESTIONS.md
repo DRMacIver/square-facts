@@ -1040,6 +1040,24 @@ around deficit `0.0188`.
 See `continuity-work/notes/s17-4p6-core-stress-certificate.md` for the current
 fixed-support stress certificate target and the exact local/global gaps.
 
+A coarse orientation-aware center-region relaxation has also been tested as a
+possible global upper-bound shape.  The script
+`build/search/oriented_center_bnb.py` partitions center boxes and angle
+intervals, then asks for a clique in the conservative compatibility graph.
+At step `0.25` with `8` angle bins, the raw relaxation still has a survivor
+clique of size `27`.  Numerical pair refinement finds many false-positive
+edges inside survivor cliques, but not enough: a ten-round run of
+`build/search/refine_oriented_clique_loop.py` with threshold `0.02` removes
+`132` suspect edges, yet the exposed clique sizes stay in the range `24..27`
+and the final clique has size `25`.  The report generator
+`continuity-work/scripts/report_s17_oriented_center_relaxation.py` summarizes
+these artifacts in
+`build/search/s17-oriented-center-relaxation-report.{json,md}`.  This makes
+plain pair-pruned orientation boxes a bounded negative result; a viable
+orientation relaxation would need either much sharper interval pruning,
+adaptive subdivision around the survivor clique, or constraints involving
+three or more oriented boxes at once.
+
 ## Sharper Transfer Between `S_max` and `N_max`
 
 Find stronger ways to move information between contained packings and

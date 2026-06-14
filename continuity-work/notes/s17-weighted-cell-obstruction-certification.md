@@ -163,6 +163,31 @@ close the low-cost plateau.  The more promising pure-LP variant is therefore
 to certify broader threshold or role-quotient rank profiles, rather than to
 keep adding one support cut per fractional optimum.
 
+A denser global threshold-profile run rules out the simplest version of that
+idea.  Running
+
+```bash
+python continuity-work/scripts/separate_s17_lp_support_rank_cuts.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --outside-floor 1.267 \
+  --thresholds 0.7,0.75,0.8,0.825,0.85,0.875,0.9,0.925,0.95,0.975,1.0 \
+  --max-cuts-per-iteration 4 \
+  --max-iterations 16 \
+  --time-limit 20 \
+  --out build/search/s17-role-corecuts8-lp-global-threshold-rank-cuts16.json
+```
+
+adds only three global threshold-rank cuts: the previous
+`robust_lower <= 0.925` and `<= 0.95` cuts, plus the trivial whole-cell
+`robust_lower <= 1.0` rank cut.  The LP gap improves only to
+`-0.2697205714681772`, after which the separator again emits one-off support
+rank cuts with mass `12` and rank `11`.  At the final optimum the global
+threshold sets are all slack; for example, `robust_lower <= 0.9` carries LP
+mass `5.3125` against integer rank `7`, and `robust_lower <= 0.975` carries
+mass `8.125` against rank `9`.  Thus a branchless proof cannot be just a
+cumulative low-coverage rank profile; it needs geometry-sensitive aggregate
+constraints that distinguish which low-coverage roles are used together.
+
 The first role-expanded variant is better but still not enough.  Running:
 
 ```bash
