@@ -48,18 +48,35 @@ def compatibility_pad(left: dict[str, float], right: dict[str, float]) -> float:
     return center_pad + angle_pad
 
 
-def choose_probe(row: dict[str, Any], choice: str) -> dict[str, Any] | None:
+def choose_probe(row: dict[str, Any], choice: str, max_loss: float) -> dict[str, Any] | None:
     if choice == "no-loss":
         return row.get("largest_no_loss_nonzero_probe")
     if choice == "positive":
         return row.get("largest_positive_probe")
+    if choice == "near-loss":
+        candidates = [
+            probe
+            for probe in row.get("probes", [])
+            if (probe["xy_radius"] > 0.0 or probe["theta_radius"] > 0.0)
+            and probe["lost_weight"] <= max_loss
+        ]
+        return max(
+            candidates,
+            key=lambda probe: (
+                min(probe["xy_radius"], probe["theta_radius"]),
+                probe["xy_radius"] + probe["theta_radius"],
+            ),
+            default=None,
+        )
     raise ValueError(choice)
 
 
-def build_cells(rows: list[dict[str, Any]], choice: str) -> list[dict[str, float]]:
+def build_cells(
+    rows: list[dict[str, Any]], choice: str, max_loss: float
+) -> list[dict[str, float]]:
     cells = []
     for index, row in enumerate(rows):
-        probe = choose_probe(row, choice)
+        probe = choose_probe(row, choice, max_loss)
         if probe is None:
             continue
         cells.append(
@@ -152,7 +169,10 @@ def parse_float_list(text: str) -> list[float]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("probe", type=Path)
-    parser.add_argument("--choice", choices=["no-loss", "positive"], default="no-loss")
+    parser.add_argument(
+        "--choice", choices=["no-loss", "near-loss", "positive"], default="no-loss"
+    )
+    parser.add_argument("--max-loss", type=float, default=0.08)
     parser.add_argument(
         "--thresholds",
         default="0.56,0.7,0.8,0.9,1.0,1.1,1.25",
@@ -161,13 +181,14 @@ def main() -> None:
     args = parser.parse_args()
 
     payload = json.loads(args.probe.read_text())
-    cells = build_cells(payload["rows"], args.choice)
+    cells = build_cells(payload["rows"], args.choice, args.max_loss)
     adj = build_adj(cells)
     clique = max_clique(list(range(len(cells))), adj)
     thresholds = parse_float_list(args.thresholds)
     result = {
         "probe": str(args.probe),
         "choice": args.choice,
+        "max_loss": args.max_loss,
         "cell_count": len(cells),
         "max_clique_size": len(clique),
         "max_clique_weight": float(sum(cells[i]["robust_lower"] for i in clique)),

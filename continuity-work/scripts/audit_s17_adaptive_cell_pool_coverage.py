@@ -67,19 +67,34 @@ def coverage(points: np.ndarray, weights: np.ndarray, row: dict[str, Any]) -> fl
     return float(weights @ inside)
 
 
-def choose_probe(row: dict[str, Any], choice: str) -> dict[str, Any] | None:
+def choose_probe(row: dict[str, Any], choice: str, max_loss: float) -> dict[str, Any] | None:
     if choice == "no-loss":
         return row.get("largest_no_loss_nonzero_probe")
     if choice == "positive":
         return row.get("largest_positive_probe")
+    if choice == "near-loss":
+        candidates = [
+            probe
+            for probe in row.get("probes", [])
+            if (probe["xy_radius"] > 0.0 or probe["theta_radius"] > 0.0)
+            and probe["lost_weight"] <= max_loss
+        ]
+        return max(
+            candidates,
+            key=lambda probe: (
+                min(probe["xy_radius"], probe["theta_radius"]),
+                probe["xy_radius"] + probe["theta_radius"],
+            ),
+            default=None,
+        )
     raise ValueError(choice)
 
 
-def load_cells(path: Path, choice: str) -> list[dict[str, Any]]:
+def load_cells(path: Path, choice: str, max_loss: float) -> list[dict[str, Any]]:
     payload = json.loads(path.read_text())
     cells = []
     for index, row in enumerate(payload["rows"]):
-        probe = choose_probe(row, choice)
+        probe = choose_probe(row, choice, max_loss)
         if probe is None:
             continue
         cells.append(
@@ -163,14 +178,17 @@ def main() -> None:
     parser.add_argument("probe", type=Path)
     parser.add_argument("--pool", type=Path, default=DEFAULT_POOL)
     parser.add_argument("--weights", type=Path, default=DEFAULT_WEIGHTS)
-    parser.add_argument("--choice", choices=["no-loss", "positive"], default="no-loss")
+    parser.add_argument(
+        "--choice", choices=["no-loss", "near-loss", "positive"], default="no-loss"
+    )
+    parser.add_argument("--max-loss", type=float, default=0.08)
     parser.add_argument("--thresholds", default="0.56,0.8,0.9,1.0,1.1")
     parser.add_argument("--keep", type=int, default=20)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
     points, weights = load_weights(args.weights)
-    cells = load_cells(args.probe, args.choice)
+    cells = load_cells(args.probe, args.choice, args.max_loss)
     rows = load_pool(args.pool)
     for row in rows:
         row["coverage"] = coverage(points, weights, row)
@@ -181,6 +199,7 @@ def main() -> None:
         "pool": str(args.pool),
         "weights": str(args.weights),
         "choice": args.choice,
+        "max_loss": args.max_loss,
         "cell_count": len(cells),
         "pool_count": len(rows),
         "thresholds": [

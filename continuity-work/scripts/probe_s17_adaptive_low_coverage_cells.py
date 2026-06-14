@@ -54,28 +54,37 @@ def load_weights(path: Path) -> tuple[float, float, np.ndarray, np.ndarray]:
 def load_sample_rows(path: Path) -> list[dict[str, Any]]:
     payload = json.loads(path.read_text())
     rows: list[dict[str, Any]] = []
+
+    def append_row(row: dict[str, Any], source_kind: str) -> None:
+        rows.append(
+            {
+                "x": float(row["x"]),
+                "y": float(row["y"]),
+                "theta": float(row["theta"]),
+                "source": str(path),
+                "source_kind": source_kind,
+                "source_coverage": (
+                    None if row.get("coverage") is None else float(row["coverage"])
+                ),
+            }
+        )
+
     if isinstance(payload.get("worst_samples"), list):
         for row in payload["worst_samples"]:
-            rows.append(
-                {
-                    "x": float(row["x"]),
-                    "y": float(row["y"]),
-                    "theta": float(row["theta"]),
-                    "source": str(path),
-                    "source_kind": "worst_sample",
-                }
-            )
+            append_row(row, "worst_sample")
     if isinstance(payload.get("squares"), list):
         for row in payload["squares"]:
-            rows.append(
-                {
-                    "x": float(row["x"]),
-                    "y": float(row["y"]),
-                    "theta": float(row["theta"]),
-                    "source": str(path),
-                    "source_kind": "square",
-                }
-            )
+            append_row(row, "square")
+    if isinstance(payload.get("thresholds"), list):
+        for threshold in payload["thresholds"]:
+            if not isinstance(threshold.get("uncovered"), list):
+                continue
+            label = f"uncovered_le_{threshold.get('threshold')}"
+            for row in threshold["uncovered"]:
+                append_row(row, label)
+    if isinstance(payload.get("lowest_pool_rows"), list):
+        for row in payload["lowest_pool_rows"]:
+            append_row(row, "lowest_pool_row")
     return rows
 
 

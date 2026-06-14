@@ -379,6 +379,37 @@ concrete next refinement loop: add uncovered low-coverage pool placements as
 new adaptive-cell anchors, keep no-loss or near-no-loss cells where possible,
 and rerun the compatibility audit.
 
+One refinement round does most of this.  Feeding the uncovered rows from the
+no-loss audit back into
+`probe_s17_adaptive_low_coverage_cells.py` gives
+`build/search/s17-adaptive-low-coverage-cell-probe-refine2.json`, with `63`
+anchors, `59` no-loss cells, and `63` positive cells.  Strict no-loss cells
+now cover `31/32` placements with coverage at most `0.56` and `56/58` with
+coverage at most `0.8`; the remaining `0.5558801509841148` placement has no
+nonzero no-loss cell among the tested radii, but has a near-loss cell with
+robust lower bound `0.4843525786582582`, losing only `0.0715275723258566`.
+
+Using the new near-loss choice,
+
+```bash
+python continuity-work/scripts/audit_s17_adaptive_cell_pool_coverage.py \
+  build/search/s17-adaptive-low-coverage-cell-probe-refine2.json \
+  --choice near-loss --max-loss 0.08 \
+  --out build/search/s17-adaptive-cell-pool-coverage-refine2-nearloss0p08.json
+
+python continuity-work/scripts/analyze_s17_adaptive_cell_compatibility.py \
+  build/search/s17-adaptive-low-coverage-cell-probe-refine2.json \
+  --choice near-loss --max-loss 0.08 \
+  --out build/search/s17-adaptive-cell-compatibility-refine2-nearloss0p08.json
+```
+
+covers all `32/32` pool placements with coverage at most `0.56` and all
+`58/58` placements with coverage at most `0.8`.  The resulting `62` near-loss
+cells still have maximum compatible clique size only `11`; among cells with
+robust lower bound at most `1.0`, the compatible maximum is `9`.  This is not
+a continuum proof, but it is the first adaptive-cell round where the very-low
+coverage finite pool is completely covered without collapsing the weights.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
