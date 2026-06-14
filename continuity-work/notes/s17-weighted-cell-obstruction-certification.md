@@ -912,24 +912,46 @@ covered signed charts, plus the independent weighted-cell cover and joint-cut
 certifications.
 
 The same script now also computes a conservative Lipschitz-padded robust
-pair-chart diagnostic when candidate-cell radii are available.  The first
-version overestimated common tilted-angle variation by using the raw
-`theta_radius`; after replacing that by the actual median interval of the
-structured tilted angle, the robust report gives:
+pair-chart diagnostic when candidate-cell radii are available.  Run, for
+example:
+
+```bash
+python continuity-work/scripts/report_s17_covergap_stress_chart_cover.py \
+  build/search/s17-outside-floor-cover-gap-refine5-smallradii.json \
+  --max-coverage 1.267 \
+  --max-clusters 40 \
+  --out build/search/s17-covergap-stress-chart-cover-top40-robust.json
+
+python continuity-work/scripts/report_s17_covergap_stress_chart_cover.py \
+  build/search/s17-outside-floor-cover-gap-refine5-smallradii.json \
+  --row-source candidate-cell-subboxes \
+  --cell-subdivisions 2 \
+  --max-coverage 1.267 \
+  --max-clusters 40 \
+  --out build/search/s17-covergap-stress-chart-cover-top40-subboxes2-robust.json
+```
+
+The first robust version overestimated common tilted-angle variation by using
+the raw `theta_radius`; replacing that by the actual median interval of the
+structured tilted angle fixed the subunit boxes but still left two broad
+top-40 role-`4` boxes.  Those failures were artifacts of the selected-axis
+padding: the relevant row `3-4`/`3-5` axes are tied with an equivalent
+unoriented axis, and treating the tied competitor as independently variable
+padded the axis gap up to about `0.0566`.  The current robust audit compares
+axis margins directly and gives zero separation padding to identical or
+opposite axes.  With that sharpening, the robust report gives:
 
 - representatives below coverage `1.0`: `13/13` robust pair-chart-covered;
-- representatives in the top-40 floor run: `38/40` robust pair-chart-covered;
+- representatives in the top-40 floor run: `40/40` robust pair-chart-covered;
 - subunit candidate-cell corners: `104/104` robust pair-chart-covered;
-- top-40 candidate-cell corners: `304/320` robust pair-chart-covered.
+- top-40 candidate-cell corners: `320/320` robust pair-chart-covered;
+- top-40 candidate-cell subboxes at subdivision `2`: `320/320` robust
+  pair-chart-covered.
 
-The two top-40 representative failures, clusters `16` and `18`, are both
-broad role-`4` boxes with `xy_radius = theta_radius = 0.02`.  Their selected
-pair signs remain robustly positive, but the crude selected-axis gap bound is
-too weak on row `3-4`/`3-5` style axis rows: it pads the axis gap up to about
-`0.0566`, far above the diagnostic tolerance `1e-4`.  These two boxes are
-therefore the next uniform-chart target: either subdivide/refine them, or
-replace the selected-axis test there by a sharper argument that recognizes the
-axis-aligned equivalent-axis tie.
+This still is not a formal interval certificate, because it uses floating
+Lipschitz padding, but the finite robust diagnostics no longer identify any
+sampled cover-gap box that needs a new signed stress chart or local
+subdivision for chart-entry reasons.
 
 ## Proof Gap
 

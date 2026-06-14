@@ -115,6 +115,26 @@ def label_axis_square(label: dict[str, Any]) -> int:
     return int(label["i"]) if side == "L" else int(label["j"])
 
 
+def row_axis_vector(core: np.ndarray, label: dict[str, Any], axis: str) -> np.ndarray:
+    side, axis_name = axis.split(".")
+    square = int(label["i"]) if side == "L" else int(label["j"])
+    theta = float(core[square, 2])
+    c = math.cos(theta)
+    s = math.sin(theta)
+    if axis_name == "u":
+        return np.array([c, s], dtype=float)
+    if axis_name == "v":
+        return np.array([-s, c], dtype=float)
+    raise ValueError(axis)
+
+
+def same_unoriented_axis(left: np.ndarray, right: np.ndarray) -> bool:
+    return min(
+        float(np.linalg.norm(left - right)),
+        float(np.linalg.norm(left + right)),
+    ) <= 1.0e-12
+
+
 def local_angle_pad(square: int, moving_slot: int, theta_radius: float) -> float:
     if square < 8:
         return 0.0
@@ -170,12 +190,26 @@ def robust_pair_metric(
         axis: pair_row_margin_pad(core, label, axis, moving_slot, xy_radius, theta_radius)
         for axis in ("L.u", "L.v", "R.u", "R.v")
     }
-    axis_gap_pad = selected_margin_pad + max(all_margin_pads.values(), default=0.0)
+    rows = pair_axis_rows(core[i], core[j])
+    selected_vector = row_axis_vector(core, label, selected_axis)
+    selected_margin = rows[selected_axis]["margin"]
+    axis_gap_upper = 0.0
+    for axis, row in rows.items():
+        if same_unoriented_axis(selected_vector, row_axis_vector(core, label, axis)):
+            candidate_gap = 0.0
+        else:
+            candidate_gap = (
+                row["margin"]
+                - selected_margin
+                + all_margin_pads[axis]
+                + selected_margin_pad
+            )
+        axis_gap_upper = max(axis_gap_upper, candidate_gap)
     return {
         "signed_projection_lower": selected_metric["signed_projection"] - projection_pad,
         "projection_pad": projection_pad,
-        "axis_gap_upper": selected_metric["axis_gap"] + axis_gap_pad,
-        "axis_gap_pad": axis_gap_pad,
+        "axis_gap_upper": axis_gap_upper,
+        "axis_gap_pad": axis_gap_upper - selected_metric["axis_gap"],
         "selected_margin_lower": selected_metric["selected_margin"] - selected_margin_pad,
         "selected_margin_pad": selected_margin_pad,
     }
@@ -564,11 +598,51 @@ def candidate_cell_corner_rows(
     return out
 
 
+def candidate_cell_subbox_rows(
+    report: dict[str, Any],
+    max_clusters: int,
+    max_coverage: float,
+    subdivisions: int,
+) -> list[dict[str, Any]]:
+    if subdivisions < 1:
+        raise ValueError("subdivisions must be positive")
+    out = []
+    for row in cover_gap_rows(report, max_clusters, max_coverage):
+        if row["candidate_xy_radius"] is None or row["candidate_theta_radius"] is None:
+            continue
+        xy_radius = float(row["candidate_xy_radius"])
+        theta_radius = float(row["candidate_theta_radius"])
+        sub_xy_radius = xy_radius / subdivisions
+        sub_theta_radius = theta_radius / subdivisions
+        subbox_index = 0
+        for ix in range(subdivisions):
+            dx = -xy_radius + (2 * ix + 1) * sub_xy_radius
+            for iy in range(subdivisions):
+                dy = -xy_radius + (2 * iy + 1) * sub_xy_radius
+                for itheta in range(subdivisions):
+                    dt = -theta_radius + (2 * itheta + 1) * sub_theta_radius
+                    out.append(
+                        {
+                            **row,
+                            "cell_subdivision": subdivisions,
+                            "cell_subbox": subbox_index,
+                            "x": float(row["x"]) + dx,
+                            "y": float(row["y"]) + dy,
+                            "theta": (float(row["theta"]) + dt) % PI2,
+                            "candidate_xy_radius": sub_xy_radius,
+                            "candidate_theta_radius": sub_theta_radius,
+                        }
+                    )
+                    subbox_index += 1
+    return out
+
+
 def source_rows(
     report: dict[str, Any],
     row_source: str,
     max_clusters: int,
     max_coverage: float,
+    subdivisions: int,
 ) -> list[dict[str, Any]]:
     if row_source == "representatives":
         return representative_rows(report, max_clusters, max_coverage)
@@ -576,6 +650,10 @@ def source_rows(
         return cluster_member_rows(report, max_clusters, max_coverage)
     if row_source == "candidate-cell-corners":
         return candidate_cell_corner_rows(report, max_clusters, max_coverage)
+    if row_source == "candidate-cell-subboxes":
+        return candidate_cell_subbox_rows(
+            report, max_clusters, max_coverage, subdivisions
+        )
     raise ValueError(row_source)
 
 
@@ -645,13 +723,20 @@ def main() -> None:
     parser.add_argument("--max-coverage", type=float, default=1.267)
     parser.add_argument(
         "--row-source",
-        choices=["representatives", "cluster-members", "candidate-cell-corners"],
+        choices=[
+            "representatives",
+            "cluster-members",
+            "candidate-cell-corners",
+            "candidate-cell-subboxes",
+        ],
         default="representatives",
         help=(
             "test cluster representatives, recompute every sampled member of "
-            "the first clusters, or test corners of each proposed candidate cell"
+            "the first clusters, test corners of each proposed candidate cell, "
+            "or test a uniform subbox cover of each candidate cell"
         ),
     )
+    parser.add_argument("--cell-subdivisions", type=int, default=2)
     parser.add_argument("--axis-tolerance", type=float, default=1.0e-4)
     parser.add_argument("--margin-tolerance", type=float, default=1.0e-9)
     parser.add_argument("--interval-tolerance", type=float, default=1.0e-10)
@@ -677,6 +762,7 @@ def main() -> None:
             args.row_source,
             args.max_clusters,
             args.max_coverage,
+            args.cell_subdivisions,
         )
     ]
     tested = [row for row in rows if row["chart_tested"]]
@@ -700,6 +786,7 @@ def main() -> None:
         "max_clusters": args.max_clusters,
         "max_coverage": args.max_coverage,
         "row_source": args.row_source,
+        "cell_subdivisions": args.cell_subdivisions,
         "axis_tolerance": args.axis_tolerance,
         "margin_tolerance": args.margin_tolerance,
         "interval_tolerance": args.interval_tolerance,
