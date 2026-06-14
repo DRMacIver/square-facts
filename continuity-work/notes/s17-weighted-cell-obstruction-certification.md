@@ -858,13 +858,31 @@ python continuity-work/scripts/report_s17_covergap_stress_chart_cover.py \
   --max-coverage 1.267 \
   --max-clusters 40 \
   --out build/search/s17-covergap-stress-chart-cover-top40.json
+
+python continuity-work/scripts/report_s17_covergap_stress_chart_cover.py \
+  build/search/s17-outside-floor-cover-gap-refine5-smallradii.json \
+  --row-source cluster-members \
+  --max-coverage 1.0 \
+  --max-clusters 40 \
+  --out build/search/s17-covergap-stress-chart-cover-subunit-members.json
+
+python continuity-work/scripts/report_s17_covergap_stress_chart_cover.py \
+  build/search/s17-outside-floor-cover-gap-refine5-smallradii.json \
+  --row-source cluster-members \
+  --max-coverage 1.267 \
+  --max-clusters 40 \
+  --out build/search/s17-covergap-stress-chart-cover-top40-members.json
 ```
 
 The subunit run has `13` tested representatives and `13` pair-chart-covered
 representatives.  The top-40 floor run has `40` tested representatives and
-`40` pair-chart-covered representatives.  The high role-`15` interval
-certificate applies rather than the low one on these sampled rows, because
-the structured tilted parameter is `t ~= 0.470679 > 2/5`.  The reports record
+`40` pair-chart-covered representatives.  Recomputing the uncovered pool and
+testing every sampled member in the first reported clusters strengthens this:
+the subunit member run has `42` tested rows and `42` pair-chart-covered rows,
+while the top-40 member run has `517` tested rows and `517`
+pair-chart-covered rows.  The high role-`15` interval certificate applies
+rather than the low one on these sampled rows, because the structured tilted
+parameter is `t ~= 0.470679 > 2/5`.  The reports record
 `full_margin_covered_count = 0`, which is expected for isolated cover-gap
 placements: they are not complete valid packings, so their boundary and
 selected-pair margins are diagnostics rather than direct stress-certificate

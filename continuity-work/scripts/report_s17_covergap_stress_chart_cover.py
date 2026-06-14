@@ -31,7 +31,15 @@ from typing import Any
 
 import numpy as np
 
+from audit_s17_adaptive_cell_pool_coverage import (
+    contains,
+    coverage,
+    load_cells,
+    load_pool,
+    load_weights,
+)
 from report_s17_covergap_anchor_roles import cover_gap_rows, nearest_role
+from report_s17_outside_floor_cover_gap import cluster_rows
 from scan_s17_core_chart_membership import (
     CORE_ORDER,
     PI2,
@@ -279,6 +287,58 @@ def row_with_certificate_cover(
     return out
 
 
+def representative_rows(
+    report: dict[str, Any], max_clusters: int, max_coverage: float
+) -> list[dict[str, Any]]:
+    return cover_gap_rows(report, max_clusters, max_coverage)
+
+
+def cluster_member_rows(
+    report: dict[str, Any], max_clusters: int, max_coverage: float
+) -> list[dict[str, Any]]:
+    points, weights = load_weights(Path(report["weights"]))
+    cells = load_cells(
+        Path(report["probe"]),
+        str(report.get("choice", "near-loss")),
+        float(report.get("max_loss", 0.08)),
+    )
+    rows = load_pool(Path(report["pool"]))
+    for row in rows:
+        row["coverage"] = coverage(points, weights, row)
+    eligible = [
+        row
+        for row in rows
+        if float(row["coverage"]) <= float(report.get("outside_floor", max_coverage))
+    ]
+    uncovered = [row for row in eligible if not any(contains(cell, row) for cell in cells)]
+    uncovered.sort(key=lambda row: row["coverage"])
+    clusters = cluster_rows(uncovered, float(report.get("cluster_radius", 0.12)))
+    out = []
+    for cluster_index, cluster in enumerate(clusters[:max_clusters]):
+        cluster_rows_under_floor = [
+            row for row in cluster if float(row["coverage"]) <= max_coverage
+        ]
+        for member_index, row in enumerate(cluster_rows_under_floor):
+            out.append(
+                {
+                    "cluster": cluster_index,
+                    "cluster_member": member_index,
+                    "cluster_size": len(cluster),
+                    "coverage": float(row["coverage"]),
+                    "cluster_coverage_max": max(float(row["coverage"]) for row in cluster),
+                    "x": float(row["x"]),
+                    "y": float(row["y"]),
+                    "theta": float(row["theta"]) % PI2,
+                    "candidate_robust_lower": None,
+                    "candidate_xy_radius": None,
+                    "candidate_theta_radius": None,
+                    "candidate_sampled_covered": None,
+                    "source": row.get("source"),
+                }
+            )
+    return out
+
+
 def role_summary(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     by_role: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
@@ -328,6 +388,12 @@ def main() -> None:
     )
     parser.add_argument("--max-clusters", type=int, default=40)
     parser.add_argument("--max-coverage", type=float, default=1.267)
+    parser.add_argument(
+        "--row-source",
+        choices=["representatives", "cluster-members"],
+        default="representatives",
+        help="test cluster representatives, or recompute and test every sampled member of the first clusters",
+    )
     parser.add_argument("--axis-tolerance", type=float, default=1.0e-4)
     parser.add_argument("--margin-tolerance", type=float, default=1.0e-9)
     parser.add_argument("--interval-tolerance", type=float, default=1.0e-10)
@@ -339,6 +405,11 @@ def main() -> None:
         raise SystemExit(f"could not load anchor {args.anchor}")
     certificates = [load_certificate(path) for path in args.certificates]
     report = json.loads(args.cover_gap_report.read_text())
+    source_rows = (
+        representative_rows(report, args.max_clusters, args.max_coverage)
+        if args.row_source == "representatives"
+        else cluster_member_rows(report, args.max_clusters, args.max_coverage)
+    )
     rows = [
         row_with_certificate_cover(
             row,
@@ -348,7 +419,7 @@ def main() -> None:
             args.margin_tolerance,
             args.interval_tolerance,
         )
-        for row in cover_gap_rows(report, args.max_clusters, args.max_coverage)
+        for row in source_rows
     ]
     tested = [row for row in rows if row["chart_tested"]]
     pair_covered = [row for row in tested if row["pair_chart_cover_count"] > 0]
@@ -361,6 +432,7 @@ def main() -> None:
         "certificates": [certificate["path"] for certificate in certificates],
         "max_clusters": args.max_clusters,
         "max_coverage": args.max_coverage,
+        "row_source": args.row_source,
         "axis_tolerance": args.axis_tolerance,
         "margin_tolerance": args.margin_tolerance,
         "interval_tolerance": args.interval_tolerance,
