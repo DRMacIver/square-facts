@@ -917,6 +917,26 @@ with shared core `[73,377,382,499,581,600,601,608]`, so the path is still
 proof-mining rather than proof, but role-level cuts are now the most promising
 scale.
 
+The next useful abstraction is role-level local-core infeasibility, not just
+completion capacity.  A focused second role-capacity pass on the adjacent
+plateau emits `20` sampled role-capacity cuts and moves the outside-floor
+`1.267` integer objective to `16.71648`.  The new
+`continuity-work/scripts/mine_s17_role_core_cuts.py` then clusters repeated
+`local_infeasible_milp_core` triples by geometry and expands them to nearby
+roles.  Successive sampled role-core cuts over the repeated
+`[50/51/52] x [75/76/77/78] x [368/370]`,
+`[75/76/77/78] x [268] x [368/370]`,
+`[43/45] x [161] x [524]`, `[57] x [206/207] x [600]`,
+`[102/103/118] x [179/180/181/208] x [401]`, and
+`[75/76/77/78] x [368/370] x [601]` families lift the same integer objective
+through `16.85480`, `16.90027`, `16.93737`, and finally `16.95452`, leaving a
+gap of about `0.03736` below the weighted total `16.99188`.  The current
+remaining skeleton is still locally infeasible, with repeated cores involving
+`[75/76/77/78] x [368/370] x [569]` and `[23] x [118] x [296/297/298]`.
+This is strong evidence that aggregated role cuts are the right scale, but the
+cuts are sampled diagnostics; a proof would need interval-certified role
+covers and uniform local-core certificates.
+
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the
 scan found `88` candidate files and `44` coarse contact clusters; the top `30`
