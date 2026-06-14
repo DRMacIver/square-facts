@@ -948,6 +948,17 @@ opposite axes.  With that sharpening, the robust report gives:
 - top-40 candidate-cell subboxes at subdivision `2`: `320/320` robust
   pair-chart-covered.
 
+The report now records bottleneck slack for the best robust covering
+certificate on each row.  In the top-40 representative run, the worst best
+robust signed-projection lower bound is about `0.7251`, attained at cluster
+`18`, role `4`, using the original core-stress certificate.  In the top-40
+cell-corner run, the corresponding worst lower bound is about `0.7051`, again
+at cluster `18`, role `4`; for the subdivision-`2` subbox run it is about
+`0.7293`.  The best covering certificate has robust selected-axis gap upper
+bound `0` in these summaries, so the bottleneck for turning this into a formal
+box certificate is not numerical margin but replacing the float Lipschitz
+audit by rational/interval inequalities.
+
 This still is not a formal interval certificate, because it uses floating
 Lipschitz padding, but the finite robust diagnostics no longer identify any
 sampled cover-gap box that needs a new signed stress chart or local

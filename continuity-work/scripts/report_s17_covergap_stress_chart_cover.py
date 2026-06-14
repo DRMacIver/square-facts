@@ -484,6 +484,16 @@ def row_with_certificate_cover(
     robust_full_margin_certificates = [
         result["certificate_name"] for result in results if result["robust_full_margin_ok"]
     ]
+    robust_covers = [result for result in results if result["robust_pair_chart_ok"]]
+    best_robust = None
+    if robust_covers:
+        best_robust = max(
+            robust_covers,
+            key=lambda result: (
+                result["min_robust_signed_projection_lower"] or -math.inf,
+                -(result["max_robust_axis_gap_upper"] or math.inf),
+            ),
+        )
     best_pair = min(
         results,
         key=lambda result: (
@@ -504,6 +514,24 @@ def row_with_certificate_cover(
             "robust_full_margin_certificates": robust_full_margin_certificates,
             "best_pair_chart_certificate": best_pair["certificate_name"],
             "best_pair_chart_failure_count": best_pair["pair_failure_count"],
+            "best_robust_pair_chart_certificate": (
+                None if best_robust is None else best_robust["certificate_name"]
+            ),
+            "best_robust_min_signed_projection_lower": (
+                None
+                if best_robust is None
+                else best_robust["min_robust_signed_projection_lower"]
+            ),
+            "best_robust_max_axis_gap_upper": (
+                None
+                if best_robust is None
+                else best_robust["max_robust_axis_gap_upper"]
+            ),
+            "best_robust_axis_slack": (
+                None
+                if best_robust is None
+                else axis_tolerance - best_robust["max_robust_axis_gap_upper"]
+            ),
             "certificate_results": results,
         }
     )
@@ -700,9 +728,62 @@ def role_summary(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                         for certificate in row["robust_pair_chart_certificates"]
                     )
                 ),
+                "min_best_robust_signed_projection_lower": min(
+                    (
+                        row["best_robust_min_signed_projection_lower"]
+                        for row in robust_pair_covered
+                        if row["best_robust_min_signed_projection_lower"] is not None
+                    ),
+                    default=None,
+                ),
+                "min_best_robust_axis_slack": min(
+                    (
+                        row["best_robust_axis_slack"]
+                        for row in robust_pair_covered
+                        if row["best_robust_axis_slack"] is not None
+                    ),
+                    default=None,
+                ),
             }
         )
     return summary
+
+
+def robust_slack_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    covered = [row for row in rows if row["robust_pair_chart_cover_count"] > 0]
+    if not covered:
+        return {
+            "covered_count": 0,
+            "min_best_signed_projection_lower": None,
+            "min_best_axis_slack": None,
+            "max_best_axis_gap_upper": None,
+        }
+    worst_projection = min(
+        covered,
+        key=lambda row: row["best_robust_min_signed_projection_lower"],
+    )
+    worst_axis = min(
+        covered,
+        key=lambda row: row["best_robust_axis_slack"],
+    )
+    return {
+        "covered_count": len(covered),
+        "min_best_signed_projection_lower": worst_projection[
+            "best_robust_min_signed_projection_lower"
+        ],
+        "min_best_signed_projection_row": {
+            "cluster": worst_projection["cluster"],
+            "anchor_role": worst_projection["anchor_role"],
+            "certificate": worst_projection["best_robust_pair_chart_certificate"],
+        },
+        "min_best_axis_slack": worst_axis["best_robust_axis_slack"],
+        "max_best_axis_gap_upper": worst_axis["best_robust_max_axis_gap_upper"],
+        "min_best_axis_slack_row": {
+            "cluster": worst_axis["cluster"],
+            "anchor_role": worst_axis["anchor_role"],
+            "certificate": worst_axis["best_robust_pair_chart_certificate"],
+        },
+    }
 
 
 def main() -> None:
@@ -814,6 +895,7 @@ def main() -> None:
                 for certificate in row["robust_pair_chart_certificates"]
             )
         ),
+        "robust_slack_summary": robust_slack_summary(rows),
         "uncovered_rows": [
             {
                 "cluster": row["cluster"],
