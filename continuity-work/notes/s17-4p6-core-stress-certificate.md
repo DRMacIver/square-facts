@@ -243,6 +243,21 @@ sum `16.089464886240602`.  Thus the secondary low-coverage chart is drifting
 upward under escape steps but remains separated from the dominant
 `-0.014508245563070288` basin by about `0.00146` of margin.
 
+Two more single-step continuations from the same branch show the drift is
+real but very slow:
+
+| start | first-order `t` | best polished margin |
+| --- | ---: | ---: |
+| `disjunctive-active-lp-s17-secondary-repair-best.witness.json` | `0.23335476653077816` | `-0.015964045954765194` |
+| `disjunctive-active-lp-s17-secondary-repair-onestep-best.witness.json` | `0.22184620677098568` | `-0.015963969974590264` |
+| `disjunctive-active-lp-s17-secondary-repair-onestep2-best.witness.json` | `0.2093203964776438` | `-0.01596393676187957` |
+
+All three best witnesses have the same true weighted coverage sum
+`16.089464886240602`, so they remain low-weight-sum survivors.  A fresh
+weighted-survivor scan with `--max-deficit 0.016` updates the best
+low-weight-sum chart-failure margin to `-0.01596393676187957`; the dominant
+certified-chart survivor is still better by about `0.00145569`.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
