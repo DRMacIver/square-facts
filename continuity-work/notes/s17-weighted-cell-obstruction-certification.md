@@ -410,7 +410,10 @@ python continuity-work/scripts/audit_s17_pair_incompatibility_subboxes.py \
 
 Both full-cell padded tests already pass; the subdivision audit gives
 `128/128` passing subboxes, with worst margin-plus-pad about
-`-0.8106593032662214`.  These cuts therefore belong to the ordinary pair
+`-0.8106593032662214`.  The same run's conservative machine-interval audit,
+which directly upper-bounds all four separating-axis margins on each subbox,
+also passes `128/128` subboxes, with worst interval axis-margin upper bound
+about `-0.88081715405232`.  These cuts therefore belong to the ordinary pair
 incompatibility proof burden, not the genuinely joint local-core burden.
 
 ## Fragile Certification Targets
@@ -1085,10 +1088,12 @@ python continuity-work/scripts/audit_s17_pair_incompatibility_subboxes.py \
 The full-cell padded test misses these pairs by only `0.0059..0.0232`, but
 splitting the broad core-side cell into `2 x 2 x 2` subboxes proves all `40/40`
 subbox pairs padded-incompatible.  The worst subbox margin-plus-pad is about
-`-0.008435891699565018`, again for `[42,613]`.  This is still a floating
-Lipschitz audit rather than a rational interval certificate, but it makes the
-appendage repair a small direct pair-certificate target rather than an opaque
-joint local-core target.
+`-0.008435891699565018`, again for `[42,613]`.  The direct machine-interval
+axis audit also proves all `40/40` subbox pairs incompatible, with worst
+interval axis-margin upper bound about `-0.027530168763102103`.  This is still
+a floating interval diagnostic rather than a rational interval certificate, but
+it makes the appendage repair a small direct pair-certificate target rather
+than an opaque joint local-core target.
 
 ## Proof Gap
 
