@@ -774,6 +774,21 @@ model used by the original core-stress verifier.  The remaining adjacent
 stress target from the current cover-gap audit is the role-`15` one-parameter
 support.
 
+Trying to resolve the role-`15` free parameter by simply deleting one support
+row does not produce a useful exact certificate.  The synthesizer can now omit
+individual labels via `--drop-label-indices`; using the stable independent row
+set
+`sum,x2,x8,x10,y2,x4,x12,y3,y4,x5,x11,x3,y5`, all `14` one-row deletions were
+tested in scratch under `build/search/role15-drop-synthesis/`.  Drops `0..3`
+verify the algebraic identities but fail support/objective sign checks.  Drops
+`9..13` have nonnegative support coefficients but the objective numerator is
+not certified negative.  Drops `4..8` generate very large rational payloads
+(`2.7MB` to `14MB` for a single synthesized candidate) and are not promising
+small certificate targets; the large-coefficient verifier run timed out before
+finishing drop `4`.  Thus the role-`15` chart probably needs a genuine gauge
+choice inside the one-parameter stress family, or a different reduced support,
+rather than a naive 13-label deletion.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform

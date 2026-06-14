@@ -18,6 +18,9 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
+if hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits(0)
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT_DIR = REPO_ROOT / "continuity-work" / "scripts"
 sys.path.insert(0, str(SCRIPT_DIR))
@@ -187,17 +190,33 @@ def solve_square(matrix: list[list[RF]], rhs: list[RF]) -> list[RF]:
     return [rows[index][-1] for index in range(n)]
 
 
-def target_labels(report: dict[str, Any], cluster: int) -> list[dict[str, Any]]:
+def parse_index_list(text: str) -> list[int]:
+    return [int(part) for part in text.split(",") if part]
+
+
+def target_labels(
+    report: dict[str, Any], cluster: int, drop_label_indices: list[int]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     for target in report["targets"]:
         if int(target["cluster"]) != cluster:
             continue
         pruned = target.get("greedy_pruned")
         if pruned is not None:
-            return pruned["labels"]
+            labels = pruned["labels"]
+            break
         prefix = target.get("first_working_prefix")
         if prefix is not None:
-            return prefix["labels"]
-    raise ValueError(f"cluster {cluster} not found")
+            labels = prefix["labels"]
+            break
+    else:
+        raise ValueError(f"cluster {cluster} not found")
+    drop_set = set(drop_label_indices)
+    unknown = sorted(index for index in drop_set if index < 0 or index >= len(labels))
+    if unknown:
+        raise ValueError(f"drop label indices out of range: {unknown}")
+    kept = [label for index, label in enumerate(labels) if index not in drop_set]
+    dropped = [label for index, label in enumerate(labels) if index in drop_set]
+    return kept, dropped
 
 
 def fraction_list(poly: tuple[Fraction, ...] | list[Fraction]) -> list[str]:
@@ -283,6 +302,11 @@ def main() -> None:
     parser.add_argument("reduced_support_report", type=Path)
     parser.add_argument("--cluster", type=int, required=True)
     parser.add_argument(
+        "--drop-label-indices",
+        default="",
+        help="comma-separated label indices to omit from the reduced support",
+    )
+    parser.add_argument(
         "--rows",
         required=True,
         help="comma-separated independent row names, e.g. sum,x3,x5",
@@ -293,7 +317,8 @@ def main() -> None:
     args = parser.parse_args()
 
     report = json.loads(args.reduced_support_report.read_text())
-    labels = target_labels(report, args.cluster)
+    drop_label_indices = parse_index_list(args.drop_label_indices)
+    labels, dropped_labels = target_labels(report, args.cluster, drop_label_indices)
     row_names, rows, constants, expressions = expression_rows(labels)
     selected_names = [name for name in args.rows.split(",") if name]
     row_by_name = {name: row for name, row in zip(row_names, rows)}
@@ -320,6 +345,8 @@ def main() -> None:
     )
     payload["synthesis"] = {
         "cluster": args.cluster,
+        "drop_label_indices": drop_label_indices,
+        "dropped_labels": dropped_labels,
         "selected_rows": selected_names,
         "weight_degrees": [
             {"numerator": len(weight.num) - 1, "denominator": len(weight.den) - 1}
