@@ -859,6 +859,21 @@ side currently gives no evidence for `S_max(4.6,4.6) >= 17` outside the same
 near-miss basin, and the side-minimizing Kingbird motif appears to be a
 separate lower-bound family rather than a near route to side `4.6`.
 
+A short motif-recombination control run also fails to find a competitive
+constructive basin.  Running `build/search/motif_recombine_s17.py` with
+`8000` random overlays of existing `6..11` square motifs and polishing the top
+`8` seeds gives best target violation `0.029903642187949275`, from an
+`8+9` layer/contained-campaign overlay, still about twice the known
+nonsmooth-pair near-miss violation.  The standard audit output
+`build/search/s17-motif-recombine-20260614-nearmiss-audit.json` has
+`valid_at_side_count = 0` and `nonoverlapping_count = 0`; the best polished
+candidate by violation has translated required side `4.659795773766389` and
+anchor RMS distance `0.30693891186622924`, while the smallest translated side
+among the run is `4.607035250092322` but still has pair overlap
+`0.05442993723563139`.  This suggests that naive two-motif recombination is
+not a promising route to `4.6`; a lower-bound attack would need a genuinely
+coupled 17-square motif rather than juxtaposed smaller packings.
+
 A sharper weighted-cell formulation now exists for that global reduction.  On
 the current refine3 adaptive cells around sampled low-coverage placements, the
 pairwise LP relaxation is too weak, but adding the `19` maximal incompatible
