@@ -789,6 +789,28 @@ finishing drop `4`.  Thus the role-`15` chart probably needs a genuine gauge
 choice inside the one-parameter stress family, or a different reduced support,
 rather than a naive 13-label deletion.
 
+The numerical LP basis pattern is much more structured than the failed
+one-row deletion suggests:
+
+```bash
+python continuity-work/scripts/analyze_s17_reduced_stress_basis_patterns.py \
+  build/search/s17-adjacent-stress-support-reduced-top40-t201.json \
+  --cluster 1 \
+  --t-count 401 \
+  --out build/search/s17-role15-reduced-stress-basis-patterns-t401.json
+```
+
+On this dense grid the role-`15` support has `401/401` feasible negative
+samples but only four support patterns.  The endpoints use two degenerate
+7-label supports.  The interior is split between two 9-label bases: labels
+`[0,1,2,3,9,10,11,12,13]` on `0.0025 <= t <= 0.4125`, and labels
+`[0,1,2,3,4,5,6,7,8]` on `0.415 <= t <= 0.9975`.  The first interior basis
+uses the `3-5-11` and `10-11` chain rows, while the second uses the `3-4-12`
+and `10-12` chain rows; both share the initial `2-8-10` block and square-`2`
+boundary rows.  Thus the likely role-`15` exact route is not a global 13-row
+sub-support but a two-chart, two-basis certificate with a switch near
+`t ~= 0.414`.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
