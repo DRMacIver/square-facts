@@ -188,6 +188,37 @@ mass `8.125` against rank `9`.  Thus a branchless proof cannot be just a
 cumulative low-coverage rank profile; it needs geometry-sensitive aggregate
 constraints that distinguish which low-coverage roles are used together.
 
+A nearest-side/coverage-band variant gives a slightly stronger but still
+bounded result.  The separator
+`continuity-work/scripts/separate_s17_lp_side_band_cuts.py` groups cells by
+the boundary side nearest to the represented placement and by robust-coverage
+thresholds, then tests every side subset and threshold for rank violations.
+Running
+
+```bash
+python continuity-work/scripts/separate_s17_lp_side_band_cuts.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --outside-floor 1.267 \
+  --thresholds 0.7,0.8,0.85,0.9,0.925,0.95,0.975,1.0 \
+  --max-side-subset-size 4 \
+  --max-iterations 8 \
+  --max-cuts-per-iteration 6 \
+  --time-limit 12 \
+  --out build/search/s17-side-band-rank-cuts8.json
+```
+
+adds four cuts in two iterations.  Two are the same global threshold cuts
+`robust_lower <= 0.925` and `<= 0.95`; the third is the whole-cell rank cut
+`robust_lower <= 1.0`; the only genuinely side-sensitive cut is
+`nearest_side in {left,bottom,top}` with `robust_lower <= 1.0`, whose LP mass
+is `9.090909090909092` against integer rank `9`.  After these cuts the LP
+gap is `-0.2697205714681772`, and the remaining best side-band candidates are
+slack: e.g. right-side `robust_lower <= 0.925` has mass `1.9375` against rank
+`2`, and right+bottom at the same threshold has mass `3.9375` against rank
+`4`.  Thus nearest-boundary side assignment is also too weak as a standalone
+branchless aggregate, though it identifies an all-but-right side plateau that
+could be useful if coupled to extension capacity or stress-chart membership.
+
 The first role-expanded variant is better but still not enough.  Running:
 
 ```bash
