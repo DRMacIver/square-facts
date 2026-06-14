@@ -964,6 +964,45 @@ Lipschitz padding, but the finite robust diagnostics no longer identify any
 sampled cover-gap box that needs a new signed stress chart or local
 subdivision for chart-entry reasons.
 
+The original cover-gap report retained only the first `40` of the `158`
+sampled uncovered clusters below floor `1.267`.  Regenerating it with all
+clusters retained:
+
+```bash
+python continuity-work/scripts/report_s17_outside_floor_cover_gap.py \
+  build/search/s17-adaptive-low-coverage-cell-probe-refine5-floor1p267.json \
+  --outside-floor 1.267 \
+  --choice near-loss \
+  --max-loss 0.08 \
+  --cluster-radius 0.12 \
+  --xy-radii 0.00025,0.0005,0.001,0.002,0.005,0.01,0.02 \
+  --theta-radii 0.00025,0.0005,0.001,0.002,0.005,0.01,0.02 \
+  --keep-clusters 200 \
+  --out build/search/s17-outside-floor-cover-gap-refine5-smallradii-allclusters.json
+
+python continuity-work/scripts/report_s17_covergap_stress_chart_cover.py \
+  build/search/s17-outside-floor-cover-gap-refine5-smallradii-allclusters.json \
+  --max-coverage 1.267 \
+  --max-clusters 200 \
+  --out build/search/s17-covergap-stress-chart-cover-allclusters-robust.json
+```
+
+On this full sampled cover-gap set, `155/158` representative clusters map to
+core roles, and all `155/155` tested core-role clusters are robust
+pair-chart-covered.  The worst best robust signed-projection lower bound is
+about `0.6348`, at cluster `71`, role `4`, using the role-`13` adjacent
+certificate.  The remaining `3` representative clusters map to appendage
+roles rather than the 15-core chart:
+
+- cluster `76`: role `16`, coverage `1.0186`, robust lower `1.0057`;
+- cluster `98`: role `2`, coverage `1.0446`, robust lower `1.0122`;
+- cluster `147`: role `16`, coverage `1.1744`, robust lower `1.1744`.
+
+Thus the current stress-chart reduction covers the whole sampled core-role
+cover-gap set, not just the first forty clusters.  The residual sampled
+outside-floor issue has narrowed to three appendage-role clusters and to
+formalizing the core-role robust chart audit.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform

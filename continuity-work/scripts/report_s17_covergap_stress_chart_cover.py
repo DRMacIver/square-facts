@@ -847,6 +847,7 @@ def main() -> None:
         )
     ]
     tested = [row for row in rows if row["chart_tested"]]
+    untested = [row for row in rows if not row["chart_tested"]]
     pair_covered = [row for row in tested if row["pair_chart_cover_count"] > 0]
     margin_covered = [row for row in tested if row["full_margin_cover_count"] > 0]
     robust_pair_covered = [
@@ -873,6 +874,7 @@ def main() -> None:
         "interval_tolerance": args.interval_tolerance,
         "row_count": len(rows),
         "chart_tested_count": len(tested),
+        "chart_untested_count": len(untested),
         "pair_chart_covered_count": len(pair_covered),
         "pair_chart_uncovered_count": len(uncovered),
         "full_margin_covered_count": len(margin_covered),
@@ -915,6 +917,18 @@ def main() -> None:
                 "best_pair_chart_failure_count": row["best_pair_chart_failure_count"],
             }
             for row in robust_uncovered
+        ],
+        "untested_rows": [
+            {
+                "cluster": row["cluster"],
+                "coverage": row["coverage"],
+                "anchor_role": row["anchor_role"],
+                "role_kind": row["role_kind"],
+                "candidate_robust_lower": row.get("candidate_robust_lower"),
+                "candidate_xy_radius": row.get("candidate_xy_radius"),
+                "candidate_theta_radius": row.get("candidate_theta_radius"),
+            }
+            for row in untested
         ],
         "role_summary": role_summary(rows),
         "rows": rows,
