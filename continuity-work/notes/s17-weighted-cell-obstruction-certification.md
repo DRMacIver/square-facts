@@ -375,6 +375,40 @@ conversion should target a new uniform argument for those two role products
 plus the three role-capacity ladders, rather than the original generated
 joint-cut pool.
 
+A sampled completion-capacity probe gives a promising replacement for the
+failed role-local proof format.  Instead of asking whether each uncovered
+role triple is locally infeasible by itself, it fixes representative cells for
+one uncovered triple and asks whether the finite pool can still add the `14`
+extensions needed to reach `17` squares.  Run
+
+```bash
+python continuity-work/scripts/report_s17_role_local_completion_capacity.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-secondpass-extensioncuts2.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts2-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts3-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts4-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts5-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-thirdpass-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-fourthpass-extensioncuts.json \
+  --certified-cores build/search/s17-all-local-core-examples-interval-depth34.json \
+  --positions 154,168,169,185,194,195,279,280 \
+  --sample-limit 32 \
+  --out build/search/s17-role-local-completion-capacity-compact8-sample32.json
+```
+
+All `8/8` compact role-local cuts are sampled completion-blocked.  The
+finite-pool extension upper-bound ranges are `[7,7]`, `[11,11]`, `[9,9]`,
+`[8,9]`, `[9,9]`, `[10,11]`, `[10,10]`, and `[9,10]`, respectively, while
+each triple would need `14` extensions.  The two dominant residuals remain
+well below the threshold: position `195` has sampled bound range `[10,11]`
+over `64` samples, and position `280` has `[9,10]` over `64` samples
+(`build/search/s17-role-local-completion-capacity-195-280-sample64.json`).
+This is not a continuum proof, but it changes the likely proof object: the
+role-local layer may be certifiable as a role-triple completion-capacity
+statement rather than as standalone local infeasibility of every role triple.
+
 The first role-expanded variant is better but still not enough.  Running:
 
 ```bash
