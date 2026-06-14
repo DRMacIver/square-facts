@@ -859,6 +859,32 @@ side currently gives no evidence for `S_max(4.6,4.6) >= 17` outside the same
 near-miss basin, and the side-minimizing Kingbird motif appears to be a
 separate lower-bound family rather than a near route to side `4.6`.
 
+A contact-changing side-homotopy probe reinforces that separation.  The script
+`continuity-work/scripts/chain_s17_side_homotopy.py` starts from a valid
+larger-side 17-packing, repeatedly shrinks the containing side, rescales the
+centres, and polishes the true fixed-side max-min violation objective without
+preserving a contact chart.  From the exact Kingbird import at side
+`4.67553009360455`,
+
+```bash
+python continuity-work/scripts/chain_s17_side_homotopy.py \
+  --start build/search/kingbird-square-17.json \
+  --target 4.6 --initial-step 0.002 --min-step 0.0005 \
+  --maxiter 600 --jitter-count 2 --jitter-scale 0.006 \
+  --seed 2026061404 \
+  --out-prefix build/search/s17-side-homotopy-kingbird-import-20260614 \
+  --summary-out build/search/s17-side-homotopy-kingbird-import-20260614-summary.json
+```
+
+accepts no side-decreasing step.  The attempted sides
+`4.67353009360455`, `4.67453009360455`, and `4.67503009360455` polish to
+minimum margins `-0.0005151082899905735`, `-0.0002575541449956198`, and
+`-0.00012877707249797643`, respectively.  The same probe from the grid-side
+`4.68` tightened Kingbird artifact also accepts no shrink down to step
+`0.00125`.  This is not a proof of local optimality, but it is a bounded
+negative for a nearby contact-changing path from the Kingbird packing toward
+side `4.6`.
+
 A short motif-recombination control run also fails to find a competitive
 constructive basin.  Running `build/search/motif_recombine_s17.py` with
 `8000` random overlays of existing `6..11` square motifs and polishing the top
