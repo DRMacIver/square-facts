@@ -339,6 +339,57 @@ def cluster_member_rows(
     return out
 
 
+def candidate_cell_corner_rows(
+    report: dict[str, Any], max_clusters: int, max_coverage: float
+) -> list[dict[str, Any]]:
+    out = []
+    for row in cover_gap_rows(report, max_clusters, max_coverage):
+        cell = {
+            "x": row["x"],
+            "y": row["y"],
+            "theta": row["theta"],
+            "xy_radius": row["candidate_xy_radius"],
+            "theta_radius": row["candidate_theta_radius"],
+            "robust_lower": row["candidate_robust_lower"],
+        }
+        if cell["xy_radius"] is None or cell["theta_radius"] is None:
+            continue
+        corner_index = 0
+        for dx in (-1.0, 1.0):
+            for dy in (-1.0, 1.0):
+                for dt in (-1.0, 1.0):
+                    out.append(
+                        {
+                            **row,
+                            "cell_corner": corner_index,
+                            "x": float(cell["x"]) + dx * float(cell["xy_radius"]),
+                            "y": float(cell["y"]) + dy * float(cell["xy_radius"]),
+                            "theta": (
+                                float(cell["theta"])
+                                + dt * float(cell["theta_radius"])
+                            )
+                            % PI2,
+                        }
+                    )
+                    corner_index += 1
+    return out
+
+
+def source_rows(
+    report: dict[str, Any],
+    row_source: str,
+    max_clusters: int,
+    max_coverage: float,
+) -> list[dict[str, Any]]:
+    if row_source == "representatives":
+        return representative_rows(report, max_clusters, max_coverage)
+    if row_source == "cluster-members":
+        return cluster_member_rows(report, max_clusters, max_coverage)
+    if row_source == "candidate-cell-corners":
+        return candidate_cell_corner_rows(report, max_clusters, max_coverage)
+    raise ValueError(row_source)
+
+
 def role_summary(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     by_role: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
@@ -390,9 +441,12 @@ def main() -> None:
     parser.add_argument("--max-coverage", type=float, default=1.267)
     parser.add_argument(
         "--row-source",
-        choices=["representatives", "cluster-members"],
+        choices=["representatives", "cluster-members", "candidate-cell-corners"],
         default="representatives",
-        help="test cluster representatives, or recompute and test every sampled member of the first clusters",
+        help=(
+            "test cluster representatives, recompute every sampled member of "
+            "the first clusters, or test corners of each proposed candidate cell"
+        ),
     )
     parser.add_argument("--axis-tolerance", type=float, default=1.0e-4)
     parser.add_argument("--margin-tolerance", type=float, default=1.0e-9)
@@ -405,11 +459,6 @@ def main() -> None:
         raise SystemExit(f"could not load anchor {args.anchor}")
     certificates = [load_certificate(path) for path in args.certificates]
     report = json.loads(args.cover_gap_report.read_text())
-    source_rows = (
-        representative_rows(report, args.max_clusters, args.max_coverage)
-        if args.row_source == "representatives"
-        else cluster_member_rows(report, args.max_clusters, args.max_coverage)
-    )
     rows = [
         row_with_certificate_cover(
             row,
@@ -419,7 +468,12 @@ def main() -> None:
             args.margin_tolerance,
             args.interval_tolerance,
         )
-        for row in source_rows
+        for row in source_rows(
+            report,
+            args.row_source,
+            args.max_clusters,
+            args.max_coverage,
+        )
     ]
     tested = [row for row in rows if row["chart_tested"]]
     pair_covered = [row for row in tested if row["pair_chart_cover_count"] > 0]
