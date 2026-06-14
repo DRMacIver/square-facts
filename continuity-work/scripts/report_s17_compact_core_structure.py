@@ -272,6 +272,56 @@ def summarize_role_local(
     }
 
 
+def summarize_role_local_coverage(
+    cut_rows: list[dict[str, Any]],
+    coverage_audit: dict[str, Any],
+) -> dict[str, Any]:
+    by_position = {int(row["position"]): row for row in coverage_audit.get("rows", [])}
+    matched = []
+    missing = []
+    for cut in cut_rows:
+        row = by_position.get(int(cut["position"]))
+        if row is None:
+            missing.append(cut["position"])
+            continue
+        matched.append(
+            {
+                "position": cut["position"],
+                "roles": cut["roles"],
+                "source_block": cut["source_block"],
+                "role_sizes": row.get("role_sizes"),
+                "triple_count": row.get("triple_count", 0),
+                "certified_or_pair_covered_count": row.get(
+                    "certified_or_pair_covered_count", 0
+                ),
+                "uncovered_count": row.get("uncovered_count", 0),
+                "sampled_core_count": row.get("sampled_core_count", 0),
+                "certified_exact_core_count": row.get(
+                    "certified_exact_core_count", 0
+                ),
+                "pair_edge_covered_count": row.get("pair_edge_covered_count", 0),
+                "uncovered_examples": row.get("uncovered_examples", []),
+            }
+        )
+    total_triples = sum(row["triple_count"] for row in matched)
+    total_covered = sum(row["certified_or_pair_covered_count"] for row in matched)
+    total_uncovered = sum(row["uncovered_count"] for row in matched)
+    return {
+        "audit": coverage_audit.get("compatibility"),
+        "matched_cut_count": len(matched),
+        "missing_positions": missing,
+        "total_role_triples": total_triples,
+        "total_certified_or_pair_covered": total_covered,
+        "total_uncovered": total_uncovered,
+        "full_audit_total_role_triples": coverage_audit.get("total_role_triples"),
+        "full_audit_total_uncovered": coverage_audit.get("total_uncovered"),
+        "rows": sorted(
+            matched,
+            key=lambda row: (-row["uncovered_count"], row["position"]),
+        ),
+    }
+
+
 def markdown(report: dict[str, Any]) -> str:
     coloring_blocks = {
         row["source_block"]: row
@@ -341,16 +391,46 @@ def markdown(report: dict[str, Any]) -> str:
             "",
             "## Sampled Role-Local Cuts",
             "",
-            "| source block | roles | tight | support | size | margin range |",
-            "| --- | --- | ---: | ---: | ---: | --- |",
+            "| source block | roles | tight | support | size | margin range | uncovered |",
+            "| --- | --- | ---: | ---: | ---: | --- | ---: |",
         ]
     )
+    coverage_rows = {
+        int(row["position"]): row
+        for row in report["role_local"].get("coverage_audit", {}).get("rows", [])
+    }
     for row in report["role_local"]["cuts"]:
+        coverage = coverage_rows.get(int(row["position"]), {})
         lines.append(
             f"| `{row['source_block']}` | `{row['roles']}` | "
             f"{row['selected_lhs'] == row['rhs']} | {row['support']} | "
-            f"{row['indices_count']} | `{row['min_margin_range']}` |"
+            f"{row['indices_count']} | `{row['min_margin_range']}` | "
+            f"{coverage.get('uncovered_count', 'n/a')} |"
         )
+    if report["role_local"].get("coverage_audit"):
+        coverage = report["role_local"]["coverage_audit"]
+        lines.extend(
+            [
+                "",
+                "## Compact Role-Local Coverage Residual",
+                "",
+                f"Matched compact role-local cuts: `{coverage['matched_cut_count']}`.",
+                f"Compact role triples: `{coverage['total_role_triples']}`.",
+                f"Covered by pair edges or exact cores: "
+                f"`{coverage['total_certified_or_pair_covered']}`.",
+                f"Uncovered compact triples: `{coverage['total_uncovered']}`.",
+                "",
+                "| position | roles | role sizes | uncovered | covered | triples |",
+                "| ---: | --- | --- | ---: | ---: | ---: |",
+            ]
+        )
+        for row in coverage["rows"]:
+            lines.append(
+                f"| {row['position']} | `{row['roles']}` | "
+                f"`{row['role_sizes']}` | {row['uncovered_count']} | "
+                f"{row['certified_or_pair_covered_count']} | "
+                f"{row['triple_count']} |"
+            )
     lines.extend(["", "## Interpretation", "", report["interpretation"], ""])
     return "\n".join(lines)
 
@@ -360,6 +440,7 @@ def main() -> None:
     parser.add_argument("artifact", type=Path)
     parser.add_argument("compact_report", type=Path)
     parser.add_argument("--role-capacity-coloring-audit", type=Path, default=None)
+    parser.add_argument("--role-local-coverage-audit", type=Path, default=None)
     parser.add_argument("--json-out", type=Path, required=True)
     parser.add_argument("--md-out", type=Path, default=None)
     args = parser.parse_args()
@@ -390,6 +471,11 @@ def main() -> None:
         cells,
         selected,
     )
+    if args.role_local_coverage_audit is not None:
+        role_local["coverage_audit"] = summarize_role_local_coverage(
+            role_local["cuts"],
+            json.loads(args.role_local_coverage_audit.read_text()),
+        )
     interpretation = (
         "The compact sampled obstruction is no longer a miscellaneous local-core "
         "pool.  Its role-capacity side consists of three reusable ladders: a "
@@ -406,6 +492,11 @@ def main() -> None:
             None
             if args.role_capacity_coloring_audit is None
             else str(args.role_capacity_coloring_audit)
+        ),
+        "role_local_coverage_audit": (
+            None
+            if args.role_local_coverage_audit is None
+            else str(args.role_local_coverage_audit)
         ),
         "final_cut_count": len(rows),
         "final_milp_gap": compact["final"]["milp"].get("gap_to_total_weight"),

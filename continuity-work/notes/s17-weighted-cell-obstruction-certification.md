@@ -337,6 +337,7 @@ python continuity-work/scripts/report_s17_compact_core_structure.py \
   build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
   build/search/s17-compact-role-capacity-core.json \
   --role-capacity-coloring-audit build/search/s17-all-role-capacity-coloring-audit.json \
+  --role-local-coverage-audit build/search/s17-role-local-core-coverage.json \
   --json-out build/search/s17-compact-core-structure.json \
   --md-out build/search/s17-compact-core-structure.md
 ```
@@ -362,9 +363,17 @@ sampled certificate.
 The `8` sampled role-local cuts are seven distinct role triples:
 `[0,1,2]`, `[0,3,8]`, `[1,5,9]`, `[2,4,5]` twice, `[1,5,8]`, `[0,2,4]`,
 and `[0,1,3]`; four of these cuts are tight at the compact final support.
-This suggests the next proof conversion should target interval certificates
-for three role-capacity ladders plus a small role-local triple catalogue,
-rather than the original generated joint-cut pool.
+Intersecting with the exact-triple coverage audit matches all `8` compact
+role-local cuts.  They contain `15295` role triples, of which existing pair
+edges or exact small-core certificates cover `5701`, leaving `9594`
+uncovered.  The residual is sharply concentrated: position `280`, roles
+`[0,1,3]`, leaves `7599/11136` triples uncovered, and position `195`, roles
+`[0,2,4]`, leaves `1720/2200` uncovered.  Together those two cuts account for
+`9319` of the `9594` compact uncovered triples.  These are also among the
+role-box signed-axis failures already recorded below, so the next proof
+conversion should target a new uniform argument for those two role products
+plus the three role-capacity ladders, rather than the original generated
+joint-cut pool.
 
 The first role-expanded variant is better but still not enough.  Running:
 
