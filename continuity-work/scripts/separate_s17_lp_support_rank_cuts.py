@@ -10,6 +10,10 @@ script appends the valid linear cut ``sum_{i in support} x_i <= rank``.
 It can also test threshold sets ``{i : robust_lower_i <= t}``.  These ask a
 more global question: how many cells below a given weighted-coverage level can
 survive the current cuts?
+
+Finally, it can expand the current LP support into geometric roles before
+computing rank.  This tests whether a support-rank cut is just a one-off basis
+artifact or remains valid over nearby cell swaps.
 """
 
 from __future__ import annotations
@@ -30,6 +34,7 @@ from lp_s17_adaptive_cell_cover import (
     rows_from_family_cuts,
     rows_from_joint_cuts,
 )
+from mine_s17_role_capacity_cuts import cluster_cells, expand_clusters_to_all_cells
 
 
 def solve_lp(
@@ -164,6 +169,11 @@ def main() -> None:
         default="",
         help="comma-separated robust_lower thresholds for additional rank cuts",
     )
+    parser.add_argument(
+        "--support-expand-radii",
+        default="",
+        help="comma-separated geometric radii for role-expanded support rank cuts",
+    )
     parser.add_argument("--max-cuts-per-iteration", type=int, default=1)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -183,6 +193,7 @@ def main() -> None:
         for cut in payload.get("joint_incompatibility_cuts", [])
     }
     thresholds = parse_float_list(args.thresholds)
+    support_expand_radii = parse_float_list(args.support_expand_radii)
 
     iterations = []
     status = "max_iterations"
@@ -203,18 +214,34 @@ def main() -> None:
             break
 
         x = lp["x"]
+        support = [
+            int(index)
+            for index, value in enumerate(x[:n])
+            if value > args.support_tol
+        ]
         raw_candidates = [
             {
                 "kind": "lp_support_rank_cut",
                 "label": "support",
-                "indices": [
-                    int(index)
-                    for index, value in enumerate(x[:n])
-                    if value > args.support_tol
-                ],
+                "indices": support,
                 "threshold": None,
+                "radius": None,
+                "role_count": None,
             }
         ]
+        for radius in support_expand_radii:
+            clusters = cluster_cells(cells, support, radius)
+            expanded = expand_clusters_to_all_cells(cells, clusters, radius)
+            raw_candidates.append(
+                {
+                    "kind": "lp_role_expanded_support_rank_cut",
+                    "label": f"support_expanded_radius_{radius:g}",
+                    "indices": sorted({index for cluster in expanded for index in cluster}),
+                    "threshold": None,
+                    "radius": radius,
+                    "role_count": len(clusters),
+                }
+            )
         for threshold in thresholds:
             raw_candidates.append(
                 {
@@ -226,6 +253,8 @@ def main() -> None:
                         if float(cell["robust_lower"]) <= threshold
                     ],
                     "threshold": threshold,
+                    "radius": None,
+                    "role_count": None,
                 }
             )
 
@@ -242,6 +271,8 @@ def main() -> None:
                 "kind": candidate["kind"],
                 "label": candidate["label"],
                 "threshold": candidate["threshold"],
+                "radius": candidate["radius"],
+                "role_count": candidate["role_count"],
                 "indices": list(key),
                 "support_size": len(key),
                 "support_mass": support_mass,
@@ -275,6 +306,8 @@ def main() -> None:
                 "kind": report["kind"],
                 "label": report["label"],
                 "threshold": report["threshold"],
+                "radius": report["radius"],
+                "role_count": report["role_count"],
                 "source_iteration": iteration,
                 "support_mass": report["support_mass"],
                 "violation": report["violation"],

@@ -958,7 +958,14 @@ low-coverage threshold cuts at `robust_lower <= 0.925` and `<= 0.95`, but
 still leaves gap about `-0.2753`.  Thus the branchless weighted-LP route has
 not failed, but the next abstraction should be broader threshold or
 role-quotient rank profiles, not a long list of one-off fractional-support
-cuts.
+cuts.  Expanding LP supports to nearby geometric roles is a stronger version:
+the first support expands to `220` cells at radius `0.16` while keeping LP
+mass `12` and integer rank `11`, and a short separation pass adds `9`
+role-expanded support-rank cuts plus one threshold cut.  This improves the LP
+gap only to about `-0.2561` before the configured candidates have no further
+violation.  The next pure-LP attempt therefore needs genuinely new aggregate
+role or coverage-band inequalities, not just expanded versions of the current
+LP basis supports.
 
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the

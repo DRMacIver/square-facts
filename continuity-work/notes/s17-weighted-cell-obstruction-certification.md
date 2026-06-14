@@ -132,6 +132,29 @@ close the low-cost plateau.  The more promising pure-LP variant is therefore
 to certify broader threshold or role-quotient rank profiles, rather than to
 keep adding one support cut per fractional optimum.
 
+The first role-expanded variant is better but still not enough.  Running:
+
+```bash
+python continuity-work/scripts/separate_s17_lp_support_rank_cuts.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --outside-floor 1.267 \
+  --support-expand-radii 0.04,0.08,0.12,0.16 \
+  --thresholds 0.925,0.95 \
+  --max-cuts-per-iteration 3 \
+  --max-iterations 24 \
+  --out build/search/s17-role-corecuts8-lp-role-expanded-rank-cuts24.json
+```
+
+adds `9` role-expanded support-rank cuts and `1` threshold-rank cut before the
+configured candidate family has no further violation.  The first LP support
+expands to `220` cells at radius `0.16`, still with LP mass `12` and integer
+rank `11`; the same rank `11` persists for radii `0.04`, `0.08`, `0.12`, and
+`0.16`.  After these cuts the LP gap improves to
+`-0.2561067428838335`, and the final LP support has rank `12` with mass
+`11.992125984251969`.  Thus role-expanded rank cuts are a more robust linear
+certificate target than one-off support cuts, but this particular candidate
+family also exhausts far short of the weighted total.
+
 ## Cut Inventory
 
 The sampled joint cuts break down as:
