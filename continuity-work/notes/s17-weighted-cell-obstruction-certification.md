@@ -658,6 +658,27 @@ flips.  A plausible next stress-side move is to generate companion certificates
 for the few adjacent axis charts rather than treat the cover-gap cells as a
 new global family.
 
+A first sampled stress-LP check shows that the companion certificates cannot
+be obtained by merely changing the flipped row while keeping the same
+13-row support:
+
+```bash
+python continuity-work/scripts/probe_s17_adjacent_axis_stress_lp.py \
+  build/search/s17-covergap-chart-perturbations-top40.json \
+  --t-count 21 \
+  --out build/search/s17-adjacent-axis-stress-lp-top40-t21.json
+```
+
+The diagnostic replaces row `6` by the adjacent label
+`(12,14,L.v,-1)` for the role-`15` subunit failure, and row `3` by
+`(4,12,L.v,+1)` for the role-`13` top-40 failure.  The base chart has a
+negative sampled stress at all `21/21` tested `t` values, with objective range
+`[-0.06666666666666661, -0.014141414141414255]`.  Each one-row adjacent chart,
+and the combined adjacent chart, is feasible at only `1/21` samples: the
+degenerate endpoint `t=0`.  Thus the adjacent-axis route remains plausible,
+but it needs new stress support rows, not just a relabeling of the existing
+certificate support.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
