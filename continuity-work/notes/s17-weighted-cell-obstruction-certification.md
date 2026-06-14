@@ -471,6 +471,17 @@ the next certificate step finite and specific: replace the floating axes and
 supports by interval-safe bounds, then verify the small dual combination
 against the box faces.
 
+The report also turns those duals into explicit weighted-contact upper bounds.
+For each active contact family, it normalizes the negative HiGHS marginals to
+weights summing to `1`, forms the weighted signed-margin expression, and
+maximizes that linear expression over the coordinate box faces.  The resulting
+upper bounds match the center-LP optima to roundoff.  For the four
+representative cores the base weighted-contact upper bounds are
+`-0.0003573669202170393`, `-0.000672916301062837`,
+`-0.00437045820000348`, and `-0.0015779001907449963`, respectively.  This is
+the concrete finite certificate skeleton: two weighted contacts plus five box
+faces.
+
 The signed-axis labels are also stable under sampled angle-box corners.  The
 same audit recomputes the fixed labels' axes and supports at all `2^3` angle
 corners for each representative triple and resolves the center LP.  All

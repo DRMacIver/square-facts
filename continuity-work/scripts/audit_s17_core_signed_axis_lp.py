@@ -231,6 +231,11 @@ def solve_signed_center_lp(
         for row in bound_duals
         if row["lower_active"] or row["upper_active"]
     ]
+    weighted_certificate = weighted_contact_certificate(
+        active_inequalities,
+        bound_records,
+        variable_names,
+    )
     return {
         "success": True,
         "message": result.message,
@@ -243,6 +248,7 @@ def solve_signed_center_lp(
         "bound_duals": bound_duals,
         "active_inequality_count": len(active_inequalities),
         "active_bound_count": len(active_bounds),
+        "weighted_contact_certificate": weighted_certificate,
         "certificate_summary": {
             "active_inequalities": [
                 {
@@ -268,6 +274,68 @@ def solve_signed_center_lp(
                 for row in active_bounds
             ],
         },
+    }
+
+
+def weighted_contact_certificate(
+    active_inequalities: list[dict[str, Any]],
+    bound_records: list[dict[str, Any]],
+    variable_names: list[str],
+) -> dict[str, Any]:
+    weights = [-float(row["marginal"]) for row in active_inequalities]
+    weight_sum = sum(weights)
+    if not active_inequalities or weight_sum <= 0.0:
+        return {
+            "success": False,
+            "reason": "no positive active contact weights",
+        }
+    normalized = [weight / weight_sum for weight in weights]
+    variable_count = len(variable_names)
+    coefficients = np.zeros(variable_count - 1)
+    constant = 0.0
+    contacts = []
+    for weight, row in zip(normalized, active_inequalities):
+        row_vector = np.array(row["row"], dtype=float)
+        constant += weight * float(row["rhs"])
+        coefficients += -weight * row_vector[:-1]
+        contacts.append(
+            {
+                "left": row["left"],
+                "right": row["right"],
+                "label": row["label"],
+                "sign": row["sign"],
+                "weight": weight,
+                "raw_marginal": row["marginal"],
+            }
+        )
+    upper_bound = constant
+    variable_terms = []
+    for index, coefficient in enumerate(coefficients):
+        record = bound_records[index]
+        lower = float(record["lower"])
+        upper = float(record["upper"])
+        use_upper = coefficient >= 0.0
+        value = upper if use_upper else lower
+        contribution = coefficient * value
+        upper_bound += contribution
+        variable_terms.append(
+            {
+                "variable": variable_names[index],
+                "cell": record["cell"],
+                "coordinate": record["coordinate"],
+                "coefficient": float(coefficient),
+                "bound_side": "upper" if use_upper else "lower",
+                "bound_value": value,
+                "contribution": float(contribution),
+            }
+        )
+    return {
+        "success": True,
+        "weight_sum_before_normalization": weight_sum,
+        "constant": float(constant),
+        "upper_bound": float(upper_bound),
+        "contacts": contacts,
+        "variable_terms": variable_terms,
     }
 
 
@@ -317,6 +385,7 @@ def angle_corner_audit(
                 "active_inequality_count": lp.get("active_inequality_count"),
                 "active_bound_count": lp.get("active_bound_count"),
                 "certificate_summary": lp.get("certificate_summary"),
+                "weighted_contact_certificate": lp.get("weighted_contact_certificate"),
             }
         )
     successful = [row for row in rows if row["success"]]
@@ -332,6 +401,14 @@ def angle_corner_audit(
         and all(margin < 0.0 for margin in margins),
         "min_max_min_signed_margin": min(margins) if margins else None,
         "max_max_min_signed_margin": max(margins) if margins else None,
+        "max_weighted_certificate_upper_bound": max(
+            (
+                row["weighted_contact_certificate"]["upper_bound"]
+                for row in rows
+                if row.get("weighted_contact_certificate", {}).get("success")
+            ),
+            default=None,
+        ),
         "worst_corner": (
             max(
                 rows,
