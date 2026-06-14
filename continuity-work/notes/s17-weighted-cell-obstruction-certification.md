@@ -1003,14 +1003,61 @@ cover-gap set, not just the first forty clusters.  The residual sampled
 outside-floor issue has narrowed to three appendage-role clusters and to
 formalizing the core-role robust chart audit.
 
+The appendage residual is small enough to isolate in the cell model.  The
+cover-gap augmentation script can filter by nearest anchor role:
+
+```bash
+python continuity-work/scripts/augment_s17_cells_from_cover_gap.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  build/search/s17-outside-floor-cover-gap-refine5-smallradii-allclusters.json \
+  --max-clusters 200 \
+  --max-coverage 1.267 \
+  --role-kind appendage \
+  --out build/search/s17-adaptive-cell-refine5-plus-appendage-covergap.json
+```
+
+This adds exactly the three appendage-role cells above, raising the cell count
+from `611` to `614` and adding `408` pair incompatibilities involving the new
+cells.  Without new joint cuts, the target-floor integer gap drops from the
+base `+0.009259295400958933` to `-0.01851388969795309`; the selected MILP
+skeleton uses new cell `613`, corresponding to cluster `147` and appendage role
+`16`.  The first sampled MILP crossing then shifts to outside floor `1.3`,
+while the LP crossing remains at `1.337`.
+
+Running the existing MILP skeleton cutter on this appendage-only augmentation,
+
+```bash
+python continuity-work/scripts/cut_s17_cell_milp_skeletons.py \
+  build/search/s17-adaptive-cell-refine5-plus-appendage-covergap.json \
+  --outside-floor 1.267 \
+  --max-iterations 8 \
+  --starts 8 \
+  --max-core-size 6 \
+  --time-limit 20 \
+  --cut-unextendable \
+  --out build/search/s17-plus-appendage-milp-skeleton-cuts.json
+```
+
+recovers the original sampled target-floor crossing after `5` new local
+infeasible MILP core cuts.  All five are pair cuts between the cluster-`147`
+appendage cell `613` and one nearby low-right core alternative:
+`[39,613]`, `[38,613]`, `[40,613]`, `[42,613]`, and `[41,613]`, with sampled
+minimum margins from about `-0.0744` to `-0.0573`.  After those cuts the MILP
+gap at outside floor `1.267` is again `+0.00925929540095538`; the LP relaxation
+is unchanged at the old role-cut gap and still needs a different branchless
+aggregate inequality.  Thus the three appendage clusters are not a new broad
+completion phenomenon in the sampled model: they reduce to a small set of
+appendage-vs-core pair exclusions, with the main proof burden still on the
+core-role continuum cover and its robust signed-chart certificate.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
 replacements:
 
 1.  A certified outside-floor cover: every placement outside the adaptive
-    cells has weighted coverage at least `1.267`, including a structural
-    treatment of the subunit uncovered clusters above.
+    cells has weighted coverage at least `1.267`, including the robust
+    core-role chart boxes and the three appendage-role residual cells above.
 2.  Certified cell incompatibility/family cuts over the expanded cells.
 3.  Certified local-core infeasibility for the role-local cuts, especially the
     thin-margin cores listed above.
