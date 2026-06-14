@@ -608,6 +608,36 @@ size only `5` or `6`, while it would need `11` further placements to reach
 `17`.  This suggests a stronger next cut family: finite-pool completion cuts
 for small common cores or clusters, not just whole selected 12-skeletons.
 
+The bounded miner
+
+```bash
+python continuity-work/scripts/mine_s17_extension_capacity_cuts.py \
+  build/search/s17-adaptive-cell-refine5-tightpairs-extensioncuts.json \
+  --min-size 4 --max-size 6 --min-support 6 --max-cuts 24 \
+  --out build/search/s17-adaptive-cell-refine5-tightpairs-capacitycuts.json
+```
+
+enumerates the subsets common to all six unextendable skeletons and uses a
+greedy coloring of the finite-pool extension graph as a clique upper bound.
+It checks `22` common-core candidates and emits `21` sampled capacity cuts.
+For example, the stable four-cell anchor `[104, 301, 382, 401]` has extension
+clique upper bound `11`, below the `13` placements needed to complete from
+four selected cells; the full six-cell common core has upper bound at most
+`9`, below the `11` needed.
+
+Feeding these cuts back into the MILP moves the outside-floor `1.267`
+objective only slightly, from `16.661154532702962` to
+`16.66153934801493`.  The selected integer skeleton shifts to an adjacent
+anchor family, replacing the old `[104, 382]` cells by nearby `[102, 381]`
+variants.  A follow-up `--cut-unextendable` run on the capacity-cut payload
+adds three local infeasible cores involving `[102, 37x/38x, 401]`, then finds
+another locally feasible finite-pool-unextendable 12-skeleton at objective
+`16.665220039748732`.  Thus sampled completion-capacity cuts are moving the
+frontier in the right direction, but the low-cost family has a broad local
+cluster of equivalent anchors; a useful next implementation needs to discover
+and cut that cluster family systematically rather than only the first common
+core.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the

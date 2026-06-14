@@ -892,6 +892,15 @@ only `5` or `6`, far below the `11` needed to complete to `17`.  This points
 to small-core or cluster-level completion-capacity cuts as the next concrete
 target.
 
+A first high-support capacity miner checks common subsets of size `4` through
+`6` across those unextendable skeletons.  It emits `21` sampled completion
+cuts, including the four-cell anchor `[104,301,382,401]`, whose extension
+clique coloring upper bound is `11 < 13`.  These cuts only move the
+outside-floor `1.267` integer objective from `16.66115` to `16.66154`; the MILP
+then shifts to a nearby `[102,381]` anchor family.  The next implementation
+target is therefore systematic cluster-family discovery, not just one common
+core.
+
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the
 scan found `88` candidate files and `44` coarse contact clusters; the top `30`
