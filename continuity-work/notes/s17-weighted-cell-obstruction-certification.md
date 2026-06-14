@@ -50,6 +50,27 @@ needed, so these early high-support cell-index capacity cuts have at least
 five units of finite-pool slack.  In particular, the greedy-coloring bound
 `11` for `[104,301,382,401]` drops to exact bound `8`.
 
+The broad role-capacity slack-`1` cuts can be audited with stronger
+deterministic coloring orders by:
+
+```bash
+python continuity-work/scripts/audit_s17_role_capacity_coloring.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts6-extensioncuts.json \
+  --roles '8,9,10,11;7,8,9,10,11' --cluster-radius 0.16 \
+  --out build/search/s17-role-capacity-corecuts6-coloring-audit.json
+
+python continuity-work/scripts/audit_s17_role_capacity_coloring.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts7-extensioncuts.json \
+  --roles '11,12,13,14' --cluster-radius 0.16 \
+  --out build/search/s17-role-capacity-corecuts7-coloring-audit.json
+```
+
+For `role-corecuts6`, the role set `[8,9,10,11]` improves from bound range
+`10..12` to `9..10`, and `[7,8,9,10,11]` improves from `7..11` to `7..8`.
+For `role-corecuts7`, `[11,12,13,14]` improves from `10..12` to `8..9`.
+Thus the broad role-capacity cuts previously listed as slack-`1` have
+sampled finite-pool slack at least `3` under stronger coloring.
+
 ## Cut Inventory
 
 The sampled joint cuts break down as:
@@ -78,11 +99,10 @@ one below the needed count:
 - `finite_pool_role_capacity` at positions `254`, `214`, and `222`, with
   supports `6`, `10`, and `10`, each with sampled slack `1`.
 
-The exact audit above removes the earliest support-`6` four-cell
-`[104,...]` capacity cuts from the truly fragile list: their greedy bounds were
-conservative.  The remaining slack-`1` targets are concentrated in later
-support-`1` cell-index cuts and broad role-capacity cuts, especially the
-role-capacity positions listed above.
+The exact and stronger-coloring audits above remove the earliest support-`6`
+four-cell `[104,...]` capacity cuts and the broad role-capacity cuts from the
+truly fragile list: their greedy bounds were conservative.  The remaining
+slack-`1` targets are concentrated in later support-`1` cell-index cuts.
 
 The smallest local margins are also thin.  The closest sampled local-core
 failures are:
