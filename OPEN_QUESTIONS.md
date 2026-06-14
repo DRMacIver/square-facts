@@ -845,6 +845,17 @@ weighted necessary-point obstruction must enter this motif chart, or generate
 enough analogous positive-stress cuts to cover all low-coverage survivor
 charts.
 
+A sharper weighted-cell formulation now exists for that global reduction.  On
+the current refine3 adaptive cells around sampled low-coverage placements, the
+pairwise LP relaxation is too weak, but adding the `19` maximal incompatible
+family cuts makes the cell relaxation integral.  The resulting LP would beat
+the total weighted point mass if every placement outside the represented
+low-coverage cells had robust coverage at least about `1.267`; at outside floor
+`1.266` it still misses by about `0.0017`, and at `1.267` it clears by about
+`0.0053`.  This gives a concrete continuum-cover target for the weighted
+necessary-point route: prove the outside floor, or add further low-coverage
+cell families until the required floor drops.
+
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the
 scan found `88` candidate files and `44` coarse contact clusters; the top `30`

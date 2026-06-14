@@ -410,6 +410,50 @@ robust lower bound at most `1.0`, the compatible maximum is `9`.  This is not
 a continuum proof, but it is the first adaptive-cell round where the very-low
 coverage finite pool is completely covered without collapsing the weights.
 
+Adding the uncovered rows from that audit and raising `--keep` to `180` gives
+`build/search/s17-adaptive-low-coverage-cell-probe-refine3.json`, with `83`
+anchors.  The strict no-loss choice has `77` cells and still covers `31/32`
+pool placements with coverage at most `0.56`; the near-loss choice with
+`--max-loss 0.08` has `82` cells and covers all `32/32` placements with
+coverage at most `0.56`.  The corresponding compatibility report
+`build/search/s17-adaptive-cell-compatibility-refine3-nearloss0p08.json`
+still has maximum compatible clique size only `11`, with robust clique weight
+`9.951740535740239`; among cells with robust lower bound at most `1.0`, the
+compatible maximum is `9`.
+
+The LP relaxation diagnostic
+
+```bash
+python continuity-work/scripts/lp_s17_adaptive_cell_cover.py \
+  build/search/s17-adaptive-cell-compatibility-refine3-nearloss0p08.json \
+  --out build/search/s17-adaptive-cell-cover-lp-refine3-nearloss0p08.json
+```
+
+separates the pure-LP obstruction from the branch-and-bound clique evidence.
+With only pairwise incompatibility constraints the relaxation is useless: it
+puts half-mass on many mutually incompatible low cells and has objective
+`9.33086787150951`, far below the total point weight
+`16.991880594603234`.  Adding the `19` maximal incompatible-family cuts
+`sum x_i <= 1` makes the current adaptive-cell relaxation integral.  Under the
+model assumption that all placements outside these cells have robust coverage
+at least `T`, the family-cut LP lower bounds for 17 placements are:
+
+| outside floor `T` | LP lower bound | gap above total weight |
+| --- | ---: | ---: |
+| `1.20` | `16.52816358053559` | `-0.4637170140676439` |
+| `1.26` | `16.94816358053559` | `-0.04371701406764572` |
+| `1.266` | `16.99016358053559` | `-0.0017170140676441292` |
+| `1.267` | `16.997163580535588` | `0.005282985932353768` |
+| `1.30` | `17.22816358053559` | `0.23628298593235542` |
+
+Thus the current weighted-cell route has a precise next target: build a
+continuum adaptive cover proving that every placement not represented by these
+low-coverage cells has robust weighted coverage at least about `1.267`, or add
+new low-coverage cells/family cuts that lower the required outside floor.  This
+does not prove `S_max(4.6,4.6) <= 16`, but it turns the weighted
+necessary-point idea into a small LP certificate target rather than a blind
+17-square branch-and-bound search.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
