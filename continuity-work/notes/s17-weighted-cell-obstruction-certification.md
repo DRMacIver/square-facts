@@ -489,6 +489,27 @@ point-support patch of the current weights; reaching outside floor `1.267`
 would require a more global redesign of the weight system or a lower required
 outside floor from stronger cell-side cuts.
 
+The cell-side floor sensitivity quantifies the second alternative:
+
+```bash
+python continuity-work/scripts/report_s17_cell_floor_sensitivity.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --outside-floors 0.9,1.0,1.05,1.1,1.15,1.2,1.25,1.267,1.3,1.337,1.4 \
+  --milp-time-limit 20 \
+  --out build/search/s17-cell-floor-sensitivity-final.json
+```
+
+For the current cell costs and final sampled joint cuts, the integer cell model
+first beats the weighted total at sampled floor `1.267`, with gap about
+`0.00926` and outside mass `5`.  The LP relaxation does not beat the weighted
+total until roughly floor `1.33`; at floor `1.267` its gap is still
+`-0.27850` with outside mass `5`.  At floor `1.0`, both LP and MILP choose
+outside mass `10` and sit about `1.77152` below the weighted total.  Therefore
+the finite evidence rules out a small adjustment story in either direction:
+patching the subunit holes up to `1.267` costs too much point mass, while
+lowering the outside floor toward `1.0` would require a qualitatively stronger
+cell-side obstruction that removes many outside placements.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
