@@ -409,6 +409,33 @@ This is not a continuum proof, but it changes the likely proof object: the
 role-local layer may be certifiable as a role-triple completion-capacity
 statement rather than as standalone local infeasibility of every role triple.
 
+The six smaller compact role-local residuals are cheap enough to check
+exhaustively over their uncovered triples:
+
+```bash
+python continuity-work/scripts/report_s17_role_local_completion_capacity.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-secondpass-extensioncuts2.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts2-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts3-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts4-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts5-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-thirdpass-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-fourthpass-extensioncuts.json \
+  --certified-cores build/search/s17-all-local-core-examples-interval-depth34.json \
+  --positions 154,168,169,185,194,279 \
+  --sample-limit 0 \
+  --out build/search/s17-role-local-completion-capacity-compact6-exhaustive.json
+```
+
+This checks all `275` uncovered triples in those six cuts and again blocks
+all of them.  The extension-bound ranges are `[7,7]`, `[11,11]`, `[9,9]`,
+`[8,9]`, `[9,9]`, and `[10,10]`, with minimum slack `3`.  Thus, within the
+sampled finite-pool model, the only non-exhausted role-local completion
+capacity questions are the two dominant products: position `195` with `1720`
+uncovered triples and position `280` with `7599`.
+
 The first role-expanded variant is better but still not enough.  Running:
 
 ```bash
