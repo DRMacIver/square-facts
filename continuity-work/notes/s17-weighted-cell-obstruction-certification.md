@@ -71,6 +71,21 @@ For `role-corecuts7`, `[11,12,13,14]` improves from `10..12` to `8..9`.
 Thus the broad role-capacity cuts previously listed as slack-`1` have
 sampled finite-pool slack at least `3` under stronger coloring.
 
+The remaining named support-`1` cell-index capacity cuts can be audited with
+the same stronger coloring orders by:
+
+```bash
+python continuity-work/scripts/audit_s17_capacity_core_coloring.py \
+  build/search/s17-adaptive-cell-refine5-tightpairs-capacity-extensioncuts.json \
+  --indices '19,41,116,167;19,41,167,382;19,41,167,401;19,41,116,294' \
+  --out build/search/s17-capacity-core-support1-coloring-audit.json
+```
+
+The four audited cores improve from original bound range `11..12` to best
+bound range `8..9`, while each needs `13` extensions.  Their sampled
+finite-pool slack is therefore `4..5`, so the remaining named support-`1`
+cell-index cuts also appear non-fragile under stronger coloring.
+
 ## Cut Inventory
 
 The sampled joint cuts break down as:
@@ -100,9 +115,11 @@ one below the needed count:
   supports `6`, `10`, and `10`, each with sampled slack `1`.
 
 The exact and stronger-coloring audits above remove the earliest support-`6`
-four-cell `[104,...]` capacity cuts and the broad role-capacity cuts from the
-truly fragile list: their greedy bounds were conservative.  The remaining
-slack-`1` targets are concentrated in later support-`1` cell-index cuts.
+four-cell `[104,...]` capacity cuts, the broad role-capacity cuts, and the
+named support-`1` cell-index cuts from the truly fragile list: their greedy
+bounds were conservative.  The sampled completion-capacity side now looks less
+fragile than the thin local-core side, though it still needs uniform
+interval-certified replacements rather than finite-pool coloring evidence.
 
 The smallest local margins are also thin.  The closest sampled local-core
 failures are:
