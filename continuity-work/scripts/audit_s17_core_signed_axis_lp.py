@@ -10,7 +10,8 @@ If the optimum is negative, the fixed signed-axis chart is already infeasible
 at the center-coordinate level.  This is not a final certificate, because the
 axis directions and support constants still need interval treatment over the
 angle boxes, but it identifies a small Farkas-style certificate target for the
-joint local-core cut.
+joint local-core cut.  Cores can be supplied manually or loaded from mined
+``joint_incompatibility_cuts`` in an adaptive-cell artifact.
 """
 
 from __future__ import annotations
@@ -39,6 +40,47 @@ def parse_cores(text: str) -> list[list[int]]:
             continue
         cores.append([int(part) for part in chunk.split(",") if part.strip()])
     return cores
+
+
+def parse_kind_list(text: str) -> set[str]:
+    return {part.strip() for part in text.split(",") if part.strip()}
+
+
+def cores_from_cuts(
+    payload: dict[str, Any],
+    kinds: set[str],
+    max_size: int | None,
+) -> tuple[list[list[int]], list[dict[str, Any]]]:
+    cores = []
+    source_cuts = []
+    seen = set()
+    for position, cut in enumerate(payload.get("joint_incompatibility_cuts", [])):
+        kind = str(cut.get("kind", ""))
+        if kinds and kind not in kinds:
+            continue
+        indices = tuple(sorted(int(index) for index in cut.get("indices", [])))
+        if not indices:
+            continue
+        if max_size is not None and len(indices) > max_size:
+            continue
+        if indices in seen:
+            continue
+        seen.add(indices)
+        cores.append(list(indices))
+        source_cuts.append(
+            {
+                "cut_position": position,
+                "kind": kind,
+                "indices": list(indices),
+                "rhs": cut.get("rhs"),
+                "label": cut.get("label"),
+                "source_iteration": cut.get("source_iteration"),
+                "min_margin": cut.get("min_margin"),
+                "support_mass": cut.get("support_mass"),
+                "violation": cut.get("violation"),
+            }
+        )
+    return cores, source_cuts
 
 
 def axis_for(label: str, left_theta: float, right_theta: float) -> np.ndarray:
@@ -515,8 +557,24 @@ def main() -> None:
     parser.add_argument("compatibility", type=Path)
     parser.add_argument(
         "--cores",
-        required=True,
+        default="",
         help="semicolon-separated cell-index cores, e.g. '16,118,295;237,596,600'",
+    )
+    parser.add_argument(
+        "--cores-from-cuts",
+        action="store_true",
+        help="Load unique cores from compatibility joint_incompatibility_cuts.",
+    )
+    parser.add_argument(
+        "--cut-kinds",
+        default="local_infeasible_core,local_infeasible_milp_core,local_infeasible_triple_core,sampled_role_local_infeasible_core",
+        help="comma-separated cut kinds used with --cores-from-cuts; empty means all kinds",
+    )
+    parser.add_argument(
+        "--max-core-size",
+        type=int,
+        default=None,
+        help="maximum core size loaded from cuts; manual --cores are not filtered",
     )
     parser.add_argument("--starts", type=int, default=40)
     parser.add_argument("--seed", type=int, default=4242)
@@ -527,6 +585,21 @@ def main() -> None:
     payload = json.loads(args.compatibility.read_text())
     cells = payload["cells"]
     cores = parse_cores(args.cores)
+    source_cuts = []
+    if args.cores_from_cuts:
+        cut_cores, source_cuts = cores_from_cuts(
+            payload,
+            parse_kind_list(args.cut_kinds),
+            args.max_core_size,
+        )
+        existing = {tuple(core) for core in cores}
+        for core in cut_cores:
+            key = tuple(core)
+            if key not in existing:
+                existing.add(key)
+                cores.append(core)
+    if not cores:
+        raise SystemExit("no cores supplied; use --cores or --cores-from-cuts")
     rows = [
         audit_core(
             cells,
@@ -548,32 +621,29 @@ def main() -> None:
         for row in rows
         if row["angle_corner_audit"].get("all_corners_center_infeasible")
     ]
+    summary = result_summary(rows)
     result = {
         "compatibility": str(args.compatibility),
         "cores": cores,
+        "cores_from_cuts": args.cores_from_cuts,
+        "cut_kinds": sorted(parse_kind_list(args.cut_kinds)),
+        "max_core_size": args.max_core_size,
+        "source_cuts": source_cuts,
         "starts": args.starts,
         "seed": args.seed,
         "margin_threshold": args.margin_threshold,
         "row_count": len(rows),
         "fixed_axis_center_infeasible_count": len(infeasible),
         "angle_corner_center_infeasible_count": len(corner_infeasible),
-        "summary": result_summary(rows),
+        "summary": summary,
         "rows": rows,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2) + "\n")
-    worst = min(
-        (
-            row["signed_center_lp"]["max_min_signed_margin"]
-            for row in rows
-            if row["signed_center_lp"].get("success")
-        ),
-        default=None,
-    )
     print(
         f"wrote {args.out} fixed_axis_center_infeasible={len(infeasible)}/{len(rows)} "
         f"angle_corner_center_infeasible={len(corner_infeasible)}/{len(rows)} "
-        f"worst_max_min={worst}",
+        f"base_margin_range={summary['base_margin_range']}",
         flush=True,
     )
 

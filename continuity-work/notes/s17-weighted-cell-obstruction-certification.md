@@ -520,6 +520,35 @@ certificate.  This turns the top small local-core proof burden into a finite
 family of signed-axis weighted-contact certificates rather than unrelated
 local optimizer artifacts.
 
+The same audit now runs directly from the local-core cuts in the final
+adaptive-cell artifact:
+
+```bash
+python continuity-work/scripts/audit_s17_core_signed_axis_lp.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --cores-from-cuts \
+  --max-core-size 4 \
+  --starts 40 \
+  --margin-threshold 0.02 \
+  --out build/search/s17-all-small-local-cores-signed-axis-lp.json
+```
+
+This loads `99` unique local cores of size at most `4`: `8`
+`local_infeasible_core` triples, `79` `local_infeasible_milp_core` triples,
+one `local_infeasible_milp_core` quadruple, and `11`
+`local_infeasible_triple_core` triples.  All `99/99` have negative fixed-axis
+center LP optima, and all `99/99` remain center-infeasible at every angle-box
+corner.  The base max-min margin range is
+`[-0.8838023534734543, -0.0003573669202170832]`; the angle-corner worst-margin
+range is `[-0.8915943283174037, -0.0003573669202170832]`.  By certificate
+shape, `88` size-`3` cores use the two-contact/five-bound pattern, `9`
+size-`3` cores use a one-contact/six-bound pattern, `1` size-`3` core has
+three near contacts but a one-contact/six-bound active certificate, and the
+single size-`4` core uses the three-contact/six-bound pattern.  Thus every
+small local-core cut currently used by the final sampled obstruction has a
+compact signed-axis Farkas target; the remaining proof work is to intervalize
+these weighted-contact certificates over their angle and center boxes.
+
 ## Fragile Certification Targets
 
 The smallest sampled capacity slack is `1`.  The first certification targets
