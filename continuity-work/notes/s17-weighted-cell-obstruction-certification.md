@@ -705,6 +705,27 @@ non-nearest boundary inequalities in the stress support.  The next exact
 stress-mining target should therefore be a small stable subset extracted from
 these recurring sampled supports, not the original certificate support.
 
+The recurring sampled supports reduce to small stable targets:
+
+```bash
+python continuity-work/scripts/reduce_s17_adjacent_stress_support.py \
+  build/search/s17-adjacent-stress-support-bestaxis-top40-t51.json \
+  --test-t-count 201 \
+  --out build/search/s17-adjacent-stress-support-reduced-top40-t201.json
+```
+
+For the role-`15` failure, the first working recurring-support prefix has `14`
+labels and remains unchanged by greedy deletion.  It is negative at all
+`201/201` test samples, with objective range
+`[-0.20000000000000018, -0.004127025451499566]`.  For the role-`13` failure,
+the first working prefix has `12` labels, also unchanged by greedy deletion,
+and is negative at all `201/201` samples with objective range
+`[-0.06676464316035371, -0.014136219391958207]`.  These two small row sets are
+the most concrete adjacent-chart certificate targets currently available:
+they are small enough for exact rational interpolation, but distinct enough
+from the original 13-row certificate to explain why same-support relabeling
+failed.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
