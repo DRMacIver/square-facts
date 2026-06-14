@@ -337,6 +337,27 @@ is failing because the global coarse cells are too large and too uniformly
 padded.  An adaptive cover can start by using such low-coverage hole centers
 as refinement anchors.
 
+The companion compatibility diagnostic
+
+```bash
+python continuity-work/scripts/analyze_s17_adaptive_cell_compatibility.py \
+  build/search/s17-adaptive-low-coverage-cell-probe-wide.json \
+  --choice no-loss \
+  --out build/search/s17-adaptive-cell-compatibility-no-loss.json
+```
+
+chooses, for each sampled low-coverage placement, the largest tested nonzero
+cell that loses no weighted coverage, then builds the padded potential
+compatibility graph for those cells.  On the current `20` no-loss cells the
+maximum compatible clique has size `10`, with robust weight
+`9.81774032907366`.  The threshold profile is also small: cells with robust
+lower bound at most `1.0` have compatible maximum `7`, and those with robust
+lower bound at most `1.1` have compatible maximum `10`.  Using the largest
+positive cells instead keeps all `21` sampled placements but drives many lower
+bounds almost to zero; that graph has maximum clique size `11` and is useful
+mainly as a warning that refinement cells should preserve no-loss or
+near-no-loss coverage, not merely positive coverage.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
