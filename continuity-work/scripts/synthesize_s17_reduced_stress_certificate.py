@@ -223,16 +223,21 @@ def fraction_list(poly: tuple[Fraction, ...] | list[Fraction]) -> list[str]:
     return [str(value) for value in trim(list(poly))]
 
 
-def rf_to_support_row(label: dict[str, Any], value: RF, positive_parts: int) -> dict[str, Any]:
+def rf_to_support_row(
+    label: dict[str, Any],
+    value: RF,
+    positive_parts: int,
+    interval: tuple[Fraction, Fraction],
+) -> dict[str, Any]:
     num = list(value.num)
     den = list(value.den)
-    num_ok, _num_worst = sign_check(num, 1, positive_parts)
-    den_ok, _den_worst = sign_check(den, 1, positive_parts)
+    num_ok, _num_worst = sign_check(num, 1, positive_parts, *interval)
+    den_ok, _den_worst = sign_check(den, 1, positive_parts, *interval)
     if not den_ok:
         num = neg_poly(num)
         den = neg_poly(den)
-        num_ok, _num_worst = sign_check(num, 1, positive_parts)
-        den_ok, _den_worst = sign_check(den, 1, positive_parts)
+        num_ok, _num_worst = sign_check(num, 1, positive_parts, *interval)
+        den_ok, _den_worst = sign_check(den, 1, positive_parts, *interval)
     return {
         "label": label,
         "numerator": fraction_list(num),
@@ -249,9 +254,10 @@ def certificate_payload(
     source: str,
     positive_parts: int,
     negative_parts: int,
+    interval: tuple[Fraction, Fraction],
 ) -> dict[str, Any]:
     support = [
-        rf_to_support_row(label, weight, positive_parts)
+        rf_to_support_row(label, weight, positive_parts, interval)
         for label, weight in zip(labels, weights)
     ]
     const_nums = [trig_linear_num(expression["const"]) for expression in expressions]
@@ -264,7 +270,7 @@ def certificate_payload(
         "schema": "square-facts.s17-reduced-stress-candidate.v1",
         "description": "Synthesized rational stress candidate for a reduced adjacent S17 core chart.",
         "variable": "t = tan(theta/2)",
-        "interval": [0, 1],
+        "interval": [str(interval[0]), str(interval[1])],
         "source_note": "continuity-work/notes/s17-weighted-cell-obstruction-certification.md",
         "source": source,
         "support": support,
@@ -313,11 +319,20 @@ def main() -> None:
     )
     parser.add_argument("--positive-check-parts", type=int, default=32)
     parser.add_argument("--negative-check-parts", type=int, default=32)
+    parser.add_argument(
+        "--interval",
+        default="0,1",
+        help="closed t interval start,end for sign checks and certificate payload",
+    )
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
     report = json.loads(args.reduced_support_report.read_text())
     drop_label_indices = parse_index_list(args.drop_label_indices)
+    interval_parts = [Fraction(part) for part in args.interval.split(",") if part]
+    if len(interval_parts) != 2:
+        raise SystemExit("--interval must contain exactly start,end")
+    interval = (interval_parts[0], interval_parts[1])
     labels, dropped_labels = target_labels(report, args.cluster, drop_label_indices)
     row_names, rows, constants, expressions = expression_rows(labels)
     selected_names = [name for name in args.rows.split(",") if name]
@@ -342,6 +357,7 @@ def main() -> None:
         str(args.reduced_support_report),
         args.positive_check_parts,
         args.negative_check_parts,
+        interval,
     )
     payload["synthesis"] = {
         "cluster": args.cluster,

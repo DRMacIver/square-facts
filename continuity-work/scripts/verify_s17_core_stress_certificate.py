@@ -231,13 +231,19 @@ def bernstein_coefficients(poly: list[Fraction]) -> list[Fraction]:
     return coeffs
 
 
-def sign_check(poly: list[Fraction], sign: int, parts: int) -> tuple[bool, Fraction]:
+def sign_check(
+    poly: list[Fraction],
+    sign: int,
+    parts: int,
+    start: Fraction = Fraction(0),
+    end: Fraction = Fraction(1),
+) -> tuple[bool, Fraction]:
     worst: Fraction | None = None
     ok = True
     for index in range(parts):
-        start = Fraction(index, parts)
-        end = Fraction(index + 1, parts)
-        coeffs = bernstein_coefficients(compose_affine(poly, start, end))
+        local_start = start + (end - start) * Fraction(index, parts)
+        local_end = start + (end - start) * Fraction(index + 1, parts)
+        coeffs = bernstein_coefficients(compose_affine(poly, local_start, local_end))
         local = min(sign * coeff for coeff in coeffs)
         if worst is None or local < worst:
             worst = local
@@ -366,12 +372,14 @@ def verify_identities(payload: dict) -> dict:
 
 def verify(path: Path) -> dict:
     payload = json.loads(path.read_text())
+    interval = payload.get("interval", [0, 1])
+    start, end = (Fraction(str(value)) for value in interval)
     support_rows = []
     for index, row in enumerate(payload["support"]):
         numerator = parse_poly(row["numerator"])
         denominator = parse_poly(row["denominator"])
-        num_ok, num_worst = sign_check(numerator, 1, 1)
-        den_ok, den_worst = sign_check(denominator, 1, 1)
+        num_ok, num_worst = sign_check(numerator, 1, 1, start, end)
+        den_ok, den_worst = sign_check(denominator, 1, 1, start, end)
         support_rows.append(
             {
                 "index": index,
@@ -386,8 +394,8 @@ def verify(path: Path) -> dict:
     obj_num = parse_poly(objective["numerator"])
     obj_den = parse_poly(objective["denominator"])
     parts = int(objective["negative_check_parts"])
-    obj_num_ok, obj_num_worst = sign_check(obj_num, -1, parts)
-    obj_den_ok, obj_den_worst = sign_check(obj_den, 1, parts)
+    obj_num_ok, obj_num_worst = sign_check(obj_num, -1, parts, start, end)
+    obj_den_ok, obj_den_worst = sign_check(obj_den, 1, parts, start, end)
     ok = (
         all(row["numerator_ok"] and row["denominator_ok"] for row in support_rows)
         and obj_num_ok
@@ -412,6 +420,7 @@ def verify(path: Path) -> dict:
     }
     return {
         "certificate": str(path),
+        "interval": [str(start), str(end)],
         "ok": ok,
         "support_size": len(support_rows),
         "support_rows": support_rows,

@@ -811,6 +811,38 @@ boundary rows.  Thus the likely role-`15` exact route is not a global 13-row
 sub-support but a two-chart, two-basis certificate with a switch near
 `t ~= 0.414`.
 
+The two-basis role-`15` route now has exact interval certificates with a
+rational switch at `t = 2/5`:
+
+```bash
+python continuity-work/scripts/synthesize_s17_reduced_stress_certificate.py \
+  build/search/s17-adjacent-stress-support-reduced-top40-t201.json \
+  --cluster 1 \
+  --drop-label-indices 4,5,6,7,8 \
+  --rows sum,x2,x8,x10,y2,x3,x5,x11,y5 \
+  --interval 0,2/5 \
+  --out continuity-work/certificates/s17-4p6-role15-adjacent-low-stress.json
+
+python continuity-work/scripts/synthesize_s17_reduced_stress_certificate.py \
+  build/search/s17-adjacent-stress-support-reduced-top40-t201.json \
+  --cluster 1 \
+  --drop-label-indices 9,10,11,12,13 \
+  --rows sum,x2,x8,x10,y2,x4,x12,y3,y4 \
+  --interval 2/5,1 \
+  --out continuity-work/certificates/s17-4p6-role15-adjacent-high-stress.json
+```
+
+Both certificates verify with
+`continuity-work/scripts/verify_s17_core_stress_certificate.py`.  The low
+certificate has `9` support rows on interval `[0,2/5]`; the high certificate
+has `9` support rows on `[2/5,1]`.  In each case the verifier reports
+`ok=True`: support coefficient signs, sum-to-one, all `30` coordinate
+cancellations, objective identity, and objective negativity all pass on the
+stated interval.  Together with the original core-stress certificate and the
+role-`13` adjacent certificate, the currently observed cover-gap adjacent
+stress-chart targets are now exact; the remaining obstruction is the uniform
+reduction from weighted-cell survivors into these signed charts.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
