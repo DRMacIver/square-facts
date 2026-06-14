@@ -726,6 +726,30 @@ they are small enough for exact rational interpolation, but distinct enough
 from the original 13-row certificate to explain why same-support relabeling
 failed.
 
+An exact rational-sample audit separates the two reduced targets:
+
+```bash
+python continuity-work/scripts/audit_s17_reduced_stress_exact_samples.py \
+  build/search/s17-adjacent-stress-support-reduced-top40-t201.json \
+  --t-count 21 \
+  --out build/search/s17-adjacent-reduced-stress-exact-samples-t21.json
+```
+
+For the role-`13` reduced support, all `21/21` rational samples have a unique
+exact stress solution, full rank `12`, and negative objective; `19/21` samples
+are strictly positive, with only the endpoints losing strict positivity.  At
+the coarser `11`-sample grid the independent row pattern is stable throughout
+the interior, and the objective ranges from `-0.06666666666666667` at the
+endpoints to `-0.014141414141414142` near `t=1/2`.  This is a strong candidate
+for direct rational-function interpolation.
+
+For the role-`15` reduced support, all rational samples are consistent but have
+rank `13` on `14` labels.  The same `13` independent rows persist throughout
+the interior, so this target has a stable one-parameter stress family rather
+than a unique sampled stress.  It still matches the numerical LP evidence, but
+exact synthesis will need either a gauge choice for the free parameter or a
+piecewise/basis-selected sub-support before polynomial sign checks.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
