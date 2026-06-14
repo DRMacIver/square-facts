@@ -948,6 +948,17 @@ uniform replacements.  See
 `continuity-work/notes/s17-weighted-cell-obstruction-certification.md` and
 `continuity-work/scripts/report_s17_weighted_cell_obstruction.py` for the
 current cut inventory and the most fragile sampled certification targets.
+The same final cut set does not yet give a pure LP obstruction at outside
+floor `1.267`: its family/joint-cut LP objective is only
+`16.713376144632726`, about `0.2785` below the weighted total.  However, the
+first fractional LP support has mass `12` and integer rank only `11` under the
+existing family and joint cuts, giving a valid linear support-rank cut.  A
+mixed support/threshold rank-cut pass adds `40` support-rank cuts plus two
+low-coverage threshold cuts at `robust_lower <= 0.925` and `<= 0.95`, but
+still leaves gap about `-0.2753`.  Thus the branchless weighted-LP route has
+not failed, but the next abstraction should be broader threshold or
+role-quotient rank profiles, not a long list of one-off fractional-support
+cuts.
 
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the

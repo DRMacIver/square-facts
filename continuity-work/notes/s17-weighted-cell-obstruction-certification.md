@@ -86,6 +86,52 @@ bound range `8..9`, while each needs `13` extensions.  Their sampled
 finite-pool slack is therefore `4..5`, so the remaining named support-`1`
 cell-index cuts also appear non-fragile under stronger coloring.
 
+## Pure LP rank-cut audit
+
+The current sampled crossing is an integer-cell obstruction, not yet a pure LP
+obstruction.  Running the LP relaxation on the same final cut set gives:
+
+```bash
+python continuity-work/scripts/lp_s17_adaptive_cell_cover.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --outside-floors 1.267,1.3,1.33,1.337,1.35 \
+  --out build/search/s17-final-role-corecuts8-lp-profile.json
+```
+
+At outside floor `1.267`, the family/joint-cut LP objective is
+`16.713376144632726`, with gap `-0.2785044499705087` to the weighted total.
+The LP has outside mass `5`, cell mass `12`, and `22` fractional cells.
+Thus the present proof-mined crossing still uses integrality.
+
+There is nevertheless a branchless strengthening target.  The initial LP
+support has mass `12`, but its integer rank under the existing family and
+joint cuts is only `11`; equivalently, the valid linear cut
+`sum_{i in support} x_i <= 11` separates that LP optimum.  This can be mined
+with:
+
+```bash
+python continuity-work/scripts/separate_s17_lp_support_rank_cuts.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --outside-floor 1.267 \
+  --thresholds 0.925,0.95 \
+  --max-cuts-per-iteration 3 \
+  --max-iterations 40 \
+  --out build/search/s17-role-corecuts8-lp-mixed-rank-cuts40.json
+```
+
+The first iteration adds the support-rank cut above and two low-coverage
+threshold rank cuts:
+
+- cells with `robust_lower <= 0.925`: LP mass `7.25`, integer rank `7`;
+- cells with `robust_lower <= 0.95`: LP mass `8.25`, integer rank `8`.
+
+After `40` iterations the script has added `40` support-rank cuts and `2`
+threshold-rank cuts, but the LP gap is still `-0.2753307830695597`.  This
+shows that raw support-rank cuts separate many alternate optima but do not
+close the low-cost plateau.  The more promising pure-LP variant is therefore
+to certify broader threshold or role-quotient rank profiles, rather than to
+keep adding one support cut per fractional optimum.
+
 ## Cut Inventory
 
 The sampled joint cuts break down as:
