@@ -302,6 +302,34 @@ role-capacity completion inequalities plus a handful of sampled role-local
 exclusions, with most one-off local MILP cores now looking like redundant
 search debris.
 
+A greedy source-block reduction makes that target smaller still.  Run
+
+```bash
+python continuity-work/scripts/report_s17_compact_role_capacity_core.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --milp-time-limit 12 \
+  --out build/search/s17-compact-role-capacity-core.json
+```
+
+The initial coherent subset keeps only `finite_pool_role_capacity` and
+`sampled_role_local_infeasible_core`: `83` cuts total, with MILP gap
+`0.002553236669253778`.  Greedy source-block deletion first removes the
+`20` role-capacity cuts sourced from `role-corecuts6`, then removes three
+single sampled role-local cuts sourced from `role-corecuts`,
+`role-corecuts3`, and `role-capacity-thirdpass`.  The resulting `60`-cut
+sampled target has `52` role-capacity cuts and `8` sampled role-local cuts,
+with LP gap still `-0.2785044499705087` but integer gap
+`0.002341893820787533`.  In the final greedy round, every remaining
+source-block deletion makes the integer gap nonpositive; the most damaging
+remaining blocks are the `20` role-capacity cuts from `role-capacity`
+(`-0.2940747070357972`), the `20` role-capacity cuts from `role-corecuts7`
+(`-0.07208342270197932`), the mixed-source `12` tightpairs role-capacity
+block (`-0.04058214466785515`), and the sampled role-local pairs from
+`role-corecuts2`, `role-corecuts5`, and `role-capacity-fourthpass`.  This
+does not make the obstruction a proof, but it leaves a compact sampled
+certificate skeleton whose remaining obligations are all role-completion or
+role-local, not generic local-polish debris.
+
 The first role-expanded variant is better but still not enough.  Running:
 
 ```bash
