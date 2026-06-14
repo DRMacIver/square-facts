@@ -1,0 +1,405 @@
+#!/usr/bin/env python3
+"""Check S17 cover-gap representatives against exact stress chart certificates.
+
+This diagnostic takes the low-coverage placement representatives from the
+weighted-cell outside-floor cover-gap report, substitutes each representative
+for its nearest core role in the dominant near-miss anchor, normalizes to the
+same structured 15-core model used by the exact stress verifiers, and tests
+which signed stress charts the substituted core satisfies.
+
+The report is not itself a packing certificate.  It separates:
+
+* pair-chart coverage: the selected pair-axis rows in a certificate have the
+  expected projection sign and are selected up to ``--axis-tolerance``;
+* full-margin coverage: the same pair rows and boundary rows also have
+  nonnegative selected margins up to ``--margin-tolerance``.
+
+The first condition is the useful chart-reduction diagnostic for sampled
+cover-gap representatives.  The second is what a valid packing in the chart
+would need before an exact stress certificate can be applied directly.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from collections import Counter, defaultdict
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from report_s17_covergap_anchor_roles import cover_gap_rows, nearest_role
+from scan_s17_core_chart_membership import (
+    CORE_ORDER,
+    PI2,
+    SIDE,
+    load_squares,
+    pair_axis_rows,
+    structured_core,
+)
+
+
+DEFAULT_CERTIFICATES = [
+    Path("continuity-work/certificates/s17-4p6-core-stress.json"),
+    Path("continuity-work/certificates/s17-4p6-role13-adjacent-stress.json"),
+    Path("continuity-work/certificates/s17-4p6-role15-adjacent-low-stress.json"),
+    Path("continuity-work/certificates/s17-4p6-role15-adjacent-high-stress.json"),
+]
+
+
+def angle_distance(left: float, right: float) -> float:
+    diff = abs(float(left - right) % PI2)
+    return min(diff, PI2 - diff)
+
+
+def parse_interval(values: list[Any] | None) -> tuple[Fraction, Fraction]:
+    if values is None:
+        return Fraction(0), Fraction(1)
+    start, end = values
+    return Fraction(str(start)), Fraction(str(end))
+
+
+def interval_contains(interval: tuple[Fraction, Fraction], value: float, tol: float) -> bool:
+    start, end = (float(part) for part in interval)
+    return start - tol <= value <= end + tol
+
+
+def load_certificate(path: Path) -> dict[str, Any]:
+    payload = json.loads(path.read_text())
+    interval = parse_interval(payload.get("interval"))
+    return {
+        "path": str(path),
+        "name": path.stem,
+        "interval": [str(interval[0]), str(interval[1])],
+        "interval_fraction": interval,
+        "support": payload["support"],
+        "labels": [row["label"] for row in payload["support"]],
+    }
+
+
+def boundary_margin(square: np.ndarray, side: str) -> float:
+    x, y, theta = (float(value) for value in square)
+    radius = 0.5 * (abs(math.cos(theta)) + abs(math.sin(theta)))
+    if side == "left":
+        return x - radius
+    if side == "right":
+        return SIDE - radius - x
+    if side == "bottom":
+        return y - radius
+    if side == "top":
+        return SIDE - radius - y
+    raise ValueError(side)
+
+
+def certificate_metrics(
+    core: np.ndarray,
+    certificate: dict[str, Any],
+    t_value: float,
+    axis_tolerance: float,
+    margin_tolerance: float,
+    interval_tolerance: float,
+) -> dict[str, Any]:
+    pair_metrics = []
+    boundary_metrics = []
+    pair_failures = []
+    margin_failures = []
+    for row_index, label in enumerate(certificate["labels"]):
+        if label["kind"] == "pair":
+            i = int(label["i"])
+            j = int(label["j"])
+            axis = str(label["axis"])
+            expected_sign = float(label["projection_sign"])
+            rows = pair_axis_rows(core[i], core[j])
+            selected = rows[axis]
+            best_margin = max(value["margin"] for value in rows.values())
+            axis_gap = best_margin - selected["margin"]
+            signed_projection = selected["projection"] * expected_sign
+            sign_ok = signed_projection > 0.0
+            axis_ok = axis_gap <= axis_tolerance
+            margin_ok = selected["margin"] >= -margin_tolerance
+            metric = {
+                "row": row_index,
+                "label": label,
+                "signed_projection": signed_projection,
+                "axis_gap": axis_gap,
+                "axis_slack": axis_tolerance - axis_gap,
+                "selected_margin": selected["margin"],
+                "best_margin": best_margin,
+                "sign_ok": sign_ok,
+                "axis_ok": axis_ok,
+                "margin_ok": margin_ok,
+            }
+            pair_metrics.append(metric)
+            if not sign_ok or not axis_ok:
+                pair_failures.append(metric)
+            if not margin_ok:
+                margin_failures.append(metric)
+        elif label["kind"] == "boundary":
+            margin = boundary_margin(core[int(label["i"])], str(label["side"]))
+            margin_ok = margin >= -margin_tolerance
+            metric = {
+                "row": row_index,
+                "label": label,
+                "margin": margin,
+                "margin_ok": margin_ok,
+            }
+            boundary_metrics.append(metric)
+            if not margin_ok:
+                margin_failures.append(metric)
+        else:
+            raise ValueError(label["kind"])
+
+    interval_ok = interval_contains(
+        certificate["interval_fraction"], t_value, interval_tolerance
+    )
+    pair_chart_ok = interval_ok and not pair_failures
+    full_margin_ok = pair_chart_ok and not margin_failures
+    return {
+        "certificate": certificate["path"],
+        "certificate_name": certificate["name"],
+        "interval": certificate["interval"],
+        "support_size": len(certificate["labels"]),
+        "t": t_value,
+        "interval_ok": interval_ok,
+        "pair_chart_ok": pair_chart_ok,
+        "full_margin_ok": full_margin_ok,
+        "pair_failure_count": len(pair_failures),
+        "margin_failure_count": len(margin_failures),
+        "min_signed_projection": min(
+            (metric["signed_projection"] for metric in pair_metrics), default=None
+        ),
+        "max_axis_gap": max((metric["axis_gap"] for metric in pair_metrics), default=None),
+        "min_selected_pair_margin": min(
+            (metric["selected_margin"] for metric in pair_metrics), default=None
+        ),
+        "min_boundary_margin": min(
+            (metric["margin"] for metric in boundary_metrics), default=None
+        ),
+        "pair_failures": pair_failures[:8],
+        "margin_failures": margin_failures[:8],
+    }
+
+
+def substituted_core(row: dict[str, Any], anchor: np.ndarray) -> tuple[np.ndarray | None, dict[str, Any]]:
+    role_info = nearest_role(row, anchor)
+    role = int(role_info["anchor_role"])
+    out = {**row, **role_info}
+    if role not in CORE_ORDER:
+        out["chart_tested"] = False
+        return None, out
+
+    raw_core = np.array([anchor[index] for index in CORE_ORDER], dtype=float)
+    core_slot = CORE_ORDER.index(role)
+    anchor_square = anchor[role]
+    replacement = np.array(
+        [float(row["x"]), float(row["y"]), float(row["theta"]) % PI2],
+        dtype=float,
+    )
+    raw_core[core_slot] = replacement
+    anchor_core = structured_core(
+        np.array([anchor[index] for index in CORE_ORDER], dtype=float)
+    )
+    core = structured_core(raw_core)
+    tilted_theta = float(core[8, 2])
+    out.update(
+        {
+            "chart_tested": True,
+            "core_slot": core_slot,
+            "t": math.tan(0.5 * tilted_theta),
+            "tilted_theta": tilted_theta,
+            "raw_angle_delta": angle_distance(replacement[2], anchor_square[2]),
+            "structured_angle_delta": angle_distance(
+                core[core_slot, 2], anchor_core[core_slot, 2]
+            ),
+        }
+    )
+    return core, out
+
+
+def row_with_certificate_cover(
+    row: dict[str, Any],
+    anchor: np.ndarray,
+    certificates: list[dict[str, Any]],
+    axis_tolerance: float,
+    margin_tolerance: float,
+    interval_tolerance: float,
+) -> dict[str, Any]:
+    core, out = substituted_core(row, anchor)
+    if core is None:
+        out.update(
+            {
+                "pair_chart_cover_count": 0,
+                "full_margin_cover_count": 0,
+                "pair_chart_certificates": [],
+                "full_margin_certificates": [],
+                "certificate_results": [],
+            }
+        )
+        return out
+
+    results = [
+        certificate_metrics(
+            core,
+            certificate,
+            float(out["t"]),
+            axis_tolerance,
+            margin_tolerance,
+            interval_tolerance,
+        )
+        for certificate in certificates
+    ]
+    pair_chart_certificates = [
+        result["certificate_name"] for result in results if result["pair_chart_ok"]
+    ]
+    full_margin_certificates = [
+        result["certificate_name"] for result in results if result["full_margin_ok"]
+    ]
+    best_pair = min(
+        results,
+        key=lambda result: (
+            result["pair_failure_count"],
+            0 if result["interval_ok"] else 1,
+            -(result["min_signed_projection"] or -math.inf),
+        ),
+    )
+    out.update(
+        {
+            "pair_chart_cover_count": len(pair_chart_certificates),
+            "full_margin_cover_count": len(full_margin_certificates),
+            "pair_chart_certificates": pair_chart_certificates,
+            "full_margin_certificates": full_margin_certificates,
+            "best_pair_chart_certificate": best_pair["certificate_name"],
+            "best_pair_chart_failure_count": best_pair["pair_failure_count"],
+            "certificate_results": results,
+        }
+    )
+    return out
+
+
+def role_summary(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    by_role: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        by_role[int(row["anchor_role"])].append(row)
+    summary = []
+    for role, role_rows in sorted(by_role.items()):
+        tested = [row for row in role_rows if row["chart_tested"]]
+        pair_covered = [row for row in tested if row["pair_chart_cover_count"] > 0]
+        margin_covered = [row for row in tested if row["full_margin_cover_count"] > 0]
+        summary.append(
+            {
+                "anchor_role": role,
+                "role_kind": "core" if role in CORE_ORDER else "appendage",
+                "count": len(role_rows),
+                "tested_count": len(tested),
+                "pair_chart_covered_count": len(pair_covered),
+                "full_margin_covered_count": len(margin_covered),
+                "coverage_range": [
+                    min(row["coverage"] for row in role_rows),
+                    max(row["coverage"] for row in role_rows),
+                ],
+                "pair_chart_certificates": dict(
+                    Counter(
+                        certificate
+                        for row in pair_covered
+                        for certificate in row["pair_chart_certificates"]
+                    )
+                ),
+            }
+        )
+    return summary
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cover_gap_report", type=Path)
+    parser.add_argument(
+        "--anchor",
+        type=Path,
+        default=Path("build/search/nonsmooth-pair-ascent-s17-iter.json"),
+    )
+    parser.add_argument(
+        "--certificates",
+        type=Path,
+        nargs="*",
+        default=DEFAULT_CERTIFICATES,
+    )
+    parser.add_argument("--max-clusters", type=int, default=40)
+    parser.add_argument("--max-coverage", type=float, default=1.267)
+    parser.add_argument("--axis-tolerance", type=float, default=1.0e-4)
+    parser.add_argument("--margin-tolerance", type=float, default=1.0e-9)
+    parser.add_argument("--interval-tolerance", type=float, default=1.0e-10)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+
+    anchor = load_squares(args.anchor)
+    if anchor is None:
+        raise SystemExit(f"could not load anchor {args.anchor}")
+    certificates = [load_certificate(path) for path in args.certificates]
+    report = json.loads(args.cover_gap_report.read_text())
+    rows = [
+        row_with_certificate_cover(
+            row,
+            anchor,
+            certificates,
+            args.axis_tolerance,
+            args.margin_tolerance,
+            args.interval_tolerance,
+        )
+        for row in cover_gap_rows(report, args.max_clusters, args.max_coverage)
+    ]
+    tested = [row for row in rows if row["chart_tested"]]
+    pair_covered = [row for row in tested if row["pair_chart_cover_count"] > 0]
+    margin_covered = [row for row in tested if row["full_margin_cover_count"] > 0]
+    uncovered = [row for row in tested if row["pair_chart_cover_count"] == 0]
+    payload = {
+        "kind": "s17_covergap_stress_chart_cover_report",
+        "cover_gap_report": str(args.cover_gap_report),
+        "anchor": str(args.anchor),
+        "certificates": [certificate["path"] for certificate in certificates],
+        "max_clusters": args.max_clusters,
+        "max_coverage": args.max_coverage,
+        "axis_tolerance": args.axis_tolerance,
+        "margin_tolerance": args.margin_tolerance,
+        "interval_tolerance": args.interval_tolerance,
+        "row_count": len(rows),
+        "chart_tested_count": len(tested),
+        "pair_chart_covered_count": len(pair_covered),
+        "pair_chart_uncovered_count": len(uncovered),
+        "full_margin_covered_count": len(margin_covered),
+        "role_kind_counts": dict(Counter(row["role_kind"] for row in rows)),
+        "anchor_role_counts": dict(Counter(str(row["anchor_role"]) for row in rows)),
+        "pair_chart_certificate_counts": dict(
+            Counter(
+                certificate
+                for row in pair_covered
+                for certificate in row["pair_chart_certificates"]
+            )
+        ),
+        "uncovered_rows": [
+            {
+                "cluster": row["cluster"],
+                "coverage": row["coverage"],
+                "anchor_role": row["anchor_role"],
+                "best_pair_chart_certificate": row["best_pair_chart_certificate"],
+                "best_pair_chart_failure_count": row["best_pair_chart_failure_count"],
+            }
+            for row in uncovered
+        ],
+        "role_summary": role_summary(rows),
+        "rows": rows,
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(payload, indent=2) + "\n")
+    print(
+        f"wrote {args.out} rows={len(rows)} tested={len(tested)} "
+        f"pair_chart_covered={len(pair_covered)} "
+        f"full_margin_covered={len(margin_covered)}",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    main()

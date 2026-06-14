@@ -843,6 +843,37 @@ role-`13` adjacent certificate, the currently observed cover-gap adjacent
 stress-chart targets are now exact; the remaining obstruction is the uniform
 reduction from weighted-cell survivors into these signed charts.
 
+The sampled cover-gap representatives are covered by these exact signed
+charts when tested directly against all four certificates:
+
+```bash
+python continuity-work/scripts/report_s17_covergap_stress_chart_cover.py \
+  build/search/s17-outside-floor-cover-gap-refine5-smallradii.json \
+  --max-coverage 1.0 \
+  --max-clusters 40 \
+  --out build/search/s17-covergap-stress-chart-cover-subunit.json
+
+python continuity-work/scripts/report_s17_covergap_stress_chart_cover.py \
+  build/search/s17-outside-floor-cover-gap-refine5-smallradii.json \
+  --max-coverage 1.267 \
+  --max-clusters 40 \
+  --out build/search/s17-covergap-stress-chart-cover-top40.json
+```
+
+The subunit run has `13` tested representatives and `13` pair-chart-covered
+representatives.  The top-40 floor run has `40` tested representatives and
+`40` pair-chart-covered representatives.  The high role-`15` interval
+certificate applies rather than the low one on these sampled rows, because
+the structured tilted parameter is `t ~= 0.470679 > 2/5`.  The reports record
+`full_margin_covered_count = 0`, which is expected for isolated cover-gap
+placements: they are not complete valid packings, so their boundary and
+selected-pair margins are diagnostics rather than direct stress-certificate
+hypotheses.  The important sampled conclusion is that the known low-coverage
+holes no longer require additional adjacent stress charts; the remaining task
+is a uniform reduction from any valid 17-packing survivor into one of the
+covered signed charts, plus the independent weighted-cell cover and joint-cut
+certifications.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
