@@ -330,6 +330,32 @@ does not make the obstruction a proof, but it leaves a compact sampled
 certificate skeleton whose remaining obligations are all role-completion or
 role-local, not generic local-polish debris.
 
+The compact core's internal structure can be summarized with:
+
+```bash
+python continuity-work/scripts/report_s17_compact_core_structure.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  build/search/s17-compact-role-capacity-core.json \
+  --json-out build/search/s17-compact-core-structure.json \
+  --md-out build/search/s17-compact-core-structure.md
+```
+
+The `52` role-capacity cuts split into three source blocks.  The first is a
+`20`-cut consecutive role ladder from `role-capacity-extensioncuts`, with role
+counts `4:8, 5:8, 6:4`, support `3`, and `8` cuts tight at the compact final
+support.  The second is a `12`-cut consecutive tightpairs ladder, with role
+counts `4:7, 5:5`, support `9`, and `2` tight cuts.  The third is a `20`-cut
+mostly gapped ladder from `role-corecuts7`, with role counts `4:8, 5:7, 6:5`,
+support `6`, and no cuts tight at the compact final support.  The active
+role-capacity spine is therefore almost entirely consecutive roles, especially
+the intervals `[5,6,7,8]`, `[6,7,8,9]`, `[7,8,9,10]` and their five-role
+extensions.  The `8` sampled role-local cuts are seven distinct role triples:
+`[0,1,2]`, `[0,3,8]`, `[1,5,9]`, `[2,4,5]` twice, `[1,5,8]`, `[0,2,4]`,
+and `[0,1,3]`; four of these cuts are tight at the compact final support.
+This suggests the next proof conversion should target interval certificates
+for three role-capacity ladders plus a small role-local triple catalogue,
+rather than the original generated joint-cut pool.
+
 The first role-expanded variant is better but still not enough.  Running:
 
 ```bash
