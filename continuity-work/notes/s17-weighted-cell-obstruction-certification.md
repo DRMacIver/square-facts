@@ -436,6 +436,52 @@ sampled finite-pool model, the only non-exhausted role-local completion
 capacity questions are the two dominant products: position `195` with `1720`
 uncovered triples and position `280` with `7599`.
 
+The two dominant products are also finite-pool exhausted using the same
+diagnostic's bitset-accelerated mode:
+
+```bash
+python continuity-work/scripts/report_s17_role_local_completion_capacity.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-secondpass-extensioncuts2.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts2-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts3-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts4-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts5-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-thirdpass-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-fourthpass-extensioncuts.json \
+  --certified-cores build/search/s17-all-local-core-examples-interval-depth34.json \
+  --positions 195 \
+  --sample-limit 0 \
+  --fast-pool-bounds \
+  --out build/search/s17-role-local-completion-capacity-pos195-exhaustive-fast.json
+
+python continuity-work/scripts/report_s17_role_local_completion_capacity.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-secondpass-extensioncuts2.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts2-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts3-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts4-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts5-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-thirdpass-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-fourthpass-extensioncuts.json \
+  --certified-cores build/search/s17-all-local-core-examples-interval-depth34.json \
+  --positions 280 \
+  --sample-limit 0 \
+  --fast-pool-bounds \
+  --out build/search/s17-role-local-completion-capacity-pos280-exhaustive-fast.json
+```
+
+Position `195` has extension-bound range `[10,11]` over all `1720` uncovered
+triples, and position `280` has range `[9,10]` over all `7599`.  Combining
+these with the six smaller exhaustive checks, every one of the `9594` compact
+uncovered role-local triples is blocked in the sampled finite-pool completion
+model, with minimum slack `3`.  This is still not a continuum certificate, but
+it means the compact sampled obstruction now has a coherent finite model:
+role-capacity ladders for broad completion constraints, and role-local cuts
+explained by triple-plus-completion capacity rather than local infeasibility.
+
 The first role-expanded variant is better but still not enough.  Running:
 
 ```bash

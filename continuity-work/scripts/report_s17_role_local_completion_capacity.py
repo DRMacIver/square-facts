@@ -23,9 +23,11 @@ from typing import Any
 from audit_s17_milp_skeleton_extension import (
     DEFAULT_POOL,
     DEFAULT_WEIGHTS,
+    coverage,
     extension_rows,
     load_pool,
     load_weights,
+    pair_margin,
 )
 from audit_s17_role_capacity_coloring import bounds_for_rows
 from report_s17_role_local_core_coverage import (
@@ -119,6 +121,117 @@ def audit_triple(
     }
 
 
+def bit_indices(mask: int) -> list[int]:
+    indices = []
+    while mask:
+        bit = mask & -mask
+        indices.append(bit.bit_length() - 1)
+        mask ^= bit
+    return indices
+
+
+def pool_incompatibility_adjacency(pool: list[dict[str, float]], tol: float) -> list[int]:
+    adj = [0] * len(pool)
+    for left in range(len(pool) - 1):
+        for right in range(left + 1, len(pool)):
+            if pair_margin(pool[left], pool[right]) < -tol:
+                adj[left] |= 1 << right
+                adj[right] |= 1 << left
+    return adj
+
+
+def cell_pool_compatibility_masks(
+    cells: list[dict[str, Any]],
+    pool: list[dict[str, float]],
+    indices: set[int],
+    tol: float,
+) -> dict[int, int]:
+    masks = {}
+    for index in sorted(indices):
+        cell = {
+            "x": float(cells[index]["x"]),
+            "y": float(cells[index]["y"]),
+            "theta": float(cells[index]["theta"]),
+        }
+        mask = 0
+        for pool_index, row in enumerate(pool):
+            if pair_margin(cell, row) >= -tol:
+                mask |= 1 << pool_index
+        masks[index] = mask
+    return masks
+
+
+def clique_cover_bound_global(adj: list[int], order: list[int]) -> int:
+    classes: list[int] = []
+    for vertex in order:
+        bit = 1 << vertex
+        for index, color_class in enumerate(classes):
+            if adj[vertex] & color_class == color_class:
+                classes[index] |= bit
+                break
+        else:
+            classes.append(bit)
+    return len(classes)
+
+
+def bounds_for_pool_mask(
+    mask: int,
+    adj: list[int],
+    pool_coverage: list[float],
+) -> dict[str, int]:
+    vertices = bit_indices(mask)
+    if not vertices:
+        return {
+            "original": 0,
+            "incompat_degree_desc": 0,
+            "incompat_degree_asc": 0,
+            "coverage_asc_degree_desc": 0,
+            "coverage_desc_degree_desc": 0,
+        }
+    degree = {vertex: (adj[vertex] & mask).bit_count() for vertex in vertices}
+    orders = {
+        "original": sorted(vertices, key=lambda vertex: (pool_coverage[vertex], vertex)),
+        "incompat_degree_desc": sorted(vertices, key=lambda vertex: (-degree[vertex], vertex)),
+        "incompat_degree_asc": sorted(vertices, key=lambda vertex: (degree[vertex], vertex)),
+        "coverage_asc_degree_desc": sorted(
+            vertices, key=lambda vertex: (pool_coverage[vertex], -degree[vertex], vertex)
+        ),
+        "coverage_desc_degree_desc": sorted(
+            vertices, key=lambda vertex: (-pool_coverage[vertex], -degree[vertex], vertex)
+        ),
+    }
+    return {
+        name: clique_cover_bound_global(adj, order)
+        for name, order in orders.items()
+    }
+
+
+def audit_triple_fast(
+    cells: list[dict[str, Any]],
+    triple: tuple[int, ...],
+    compatibility_masks: dict[int, int],
+    pool_adj: list[int],
+    pool_coverage: list[float],
+) -> dict[str, Any]:
+    mask = (1 << len(pool_coverage)) - 1
+    for index in triple:
+        mask &= compatibility_masks[index]
+    bounds = bounds_for_pool_mask(mask, pool_adj, pool_coverage)
+    best_bound = min(bounds.values(), default=0)
+    compatible_count = mask.bit_count()
+    min_coverage = min((pool_coverage[index] for index in bit_indices(mask)), default=None)
+    return {
+        "triple": list(triple),
+        "robust_lower_sum": robust_sum(cells, triple),
+        "compatible_pool_count": compatible_count,
+        "bounds": bounds,
+        "best_extension_bound": best_bound,
+        "needed_extension_count": 17 - len(triple),
+        "best_slack": 17 - len(triple) - best_bound,
+        "min_compatible_coverage": min_coverage,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compatibility", type=Path)
@@ -141,6 +254,11 @@ def main() -> None:
     parser.add_argument("--pool", type=Path, default=DEFAULT_POOL)
     parser.add_argument("--weights", type=Path, default=DEFAULT_WEIGHTS)
     parser.add_argument("--tol", type=float, default=1.0e-9)
+    parser.add_argument(
+        "--fast-pool-bounds",
+        action="store_true",
+        help="precompute pool bitsets and reuse them for each sampled triple",
+    )
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
@@ -159,6 +277,9 @@ def main() -> None:
     selected_positions = parse_positions(args.positions)
 
     rows = []
+    all_sampled_indices: set[int] = set()
+    sampled_by_position: dict[int, list[tuple[int, ...]]] = {}
+    cut_info: dict[int, tuple[Path | None, list[tuple[int, ...]], list[int], dict[str, Any]]] = {}
     for position, cut in enumerate(payload.get("joint_incompatibility_cuts", [])):
         if cut.get("kind") != "sampled_role_local_infeasible_core":
             continue
@@ -175,10 +296,45 @@ def main() -> None:
             key=lambda triple: (robust_sum(cells, triple), triple),
         )
         sample = spaced_sample(robust_sorted, args.sample_limit)
-        audits = [
-            audit_triple(cells, triple, pool, points, weights, args.tol)
-            for triple in sample
-        ]
+        sampled_by_position[position] = sample
+        cut_info[position] = (definition_path, uncovered, role_sizes, cut)
+        for triple in sample:
+            all_sampled_indices.update(triple)
+
+    compatibility_masks = None
+    pool_adj = None
+    pool_coverages = None
+    if args.fast_pool_bounds:
+        pool_coverages = [coverage(points, weights, row) for row in pool]
+        pool_adj = pool_incompatibility_adjacency(pool, args.tol)
+        compatibility_masks = cell_pool_compatibility_masks(
+            cells,
+            pool,
+            all_sampled_indices,
+            args.tol,
+        )
+
+    for position, sample in sampled_by_position.items():
+        definition_path, uncovered, role_sizes, cut = cut_info[position]
+        if args.fast_pool_bounds:
+            assert compatibility_masks is not None
+            assert pool_adj is not None
+            assert pool_coverages is not None
+            audits = [
+                audit_triple_fast(
+                    cells,
+                    triple,
+                    compatibility_masks,
+                    pool_adj,
+                    pool_coverages,
+                )
+                for triple in sample
+            ]
+        else:
+            audits = [
+                audit_triple(cells, triple, pool, points, weights, args.tol)
+                for triple in sample
+            ]
         slacks = [row["best_slack"] for row in audits]
         bounds = [row["best_extension_bound"] for row in audits]
         compatible_counts = [row["compatible_pool_count"] for row in audits]
@@ -213,6 +369,7 @@ def main() -> None:
         "pool": str(args.pool),
         "weights": str(args.weights),
         "sample_limit": args.sample_limit,
+        "fast_pool_bounds": args.fast_pool_bounds,
         "tol": args.tol,
         "row_count": len(rows),
         "rows": rows,
