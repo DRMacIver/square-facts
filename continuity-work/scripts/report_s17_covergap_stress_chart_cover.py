@@ -17,6 +17,9 @@ The report is not itself a packing certificate.  It separates:
 The first condition is the useful chart-reduction diagnostic for sampled
 cover-gap representatives.  The second is what a valid packing in the chart
 would need before an exact stress certificate can be applied directly.
+When candidate-cell radii are available, the report also includes conservative
+Lipschitz-padded robust pair-chart checks.  Those are proof-mining diagnostics,
+not formal interval certificates.
 """
 
 from __future__ import annotations
@@ -75,6 +78,11 @@ def interval_contains(interval: tuple[Fraction, Fraction], value: float, tol: fl
     return start - tol <= value <= end + tol
 
 
+def median(values: list[float]) -> float:
+    ordered = sorted(values)
+    return float(ordered[len(ordered) // 2])
+
+
 def load_certificate(path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text())
     interval = parse_interval(payload.get("interval"))
@@ -102,6 +110,77 @@ def boundary_margin(square: np.ndarray, side: str) -> float:
     raise ValueError(side)
 
 
+def label_axis_square(label: dict[str, Any]) -> int:
+    side, _axis_name = str(label["axis"]).split(".")
+    return int(label["i"]) if side == "L" else int(label["j"])
+
+
+def local_angle_pad(square: int, moving_slot: int, theta_radius: float) -> float:
+    if square < 8:
+        return 0.0
+    if moving_slot < 8:
+        return 0.0
+    return theta_radius
+
+
+def pair_row_margin_pad(
+    core: np.ndarray,
+    label: dict[str, Any],
+    axis: str,
+    moving_slot: int,
+    xy_radius: float,
+    theta_radius: float,
+) -> float:
+    i = int(label["i"])
+    j = int(label["j"])
+    side, _axis_name = axis.split(".")
+    axis_square = i if side == "L" else j
+    position_pad = math.sqrt(2.0) * xy_radius if moving_slot in (i, j) else 0.0
+    delta_norm = float(np.linalg.norm(core[j, :2] - core[i, :2])) + position_pad
+    selected_axis_pad = local_angle_pad(axis_square, moving_slot, theta_radius)
+    projection_pad = position_pad + delta_norm * selected_axis_pad
+    component_axis_pad = max(
+        local_angle_pad(i, moving_slot, theta_radius),
+        local_angle_pad(j, moving_slot, theta_radius),
+    )
+    support_pad = 2.0 * (component_axis_pad + selected_axis_pad)
+    return projection_pad + support_pad
+
+
+def robust_pair_metric(
+    core: np.ndarray,
+    label: dict[str, Any],
+    selected_metric: dict[str, Any],
+    moving_slot: int,
+    xy_radius: float,
+    theta_radius: float,
+) -> dict[str, Any]:
+    i = int(label["i"])
+    j = int(label["j"])
+    selected_axis = str(label["axis"])
+    axis_square = label_axis_square(label)
+    position_pad = math.sqrt(2.0) * xy_radius if moving_slot in (i, j) else 0.0
+    delta_norm = float(np.linalg.norm(core[j, :2] - core[i, :2])) + position_pad
+    selected_axis_pad = local_angle_pad(axis_square, moving_slot, theta_radius)
+    projection_pad = position_pad + delta_norm * selected_axis_pad
+    selected_margin_pad = pair_row_margin_pad(
+        core, label, selected_axis, moving_slot, xy_radius, theta_radius
+    )
+    all_margin_pads = {
+        axis: pair_row_margin_pad(core, label, axis, moving_slot, xy_radius, theta_radius)
+        for axis in ("L.u", "L.v", "R.u", "R.v")
+    }
+    axis_gap_pad = selected_margin_pad + max(all_margin_pads.values(), default=0.0)
+    return {
+        "signed_projection_lower": selected_metric["signed_projection"] - projection_pad,
+        "projection_pad": projection_pad,
+        "axis_gap_upper": selected_metric["axis_gap"] + axis_gap_pad,
+        "axis_gap_pad": axis_gap_pad,
+        "selected_margin_lower": selected_metric["selected_margin"] - selected_margin_pad,
+        "selected_margin_pad": selected_margin_pad,
+    }
+
+
 def certificate_metrics(
     core: np.ndarray,
     certificate: dict[str, Any],
@@ -109,11 +188,21 @@ def certificate_metrics(
     axis_tolerance: float,
     margin_tolerance: float,
     interval_tolerance: float,
+    moving_slot: int | None = None,
+    xy_radius: float | None = None,
+    theta_radius: float | None = None,
 ) -> dict[str, Any]:
     pair_metrics = []
     boundary_metrics = []
     pair_failures = []
     margin_failures = []
+    robust_pair_failures = []
+    robust_margin_failures = []
+    robust_available = (
+        moving_slot is not None
+        and xy_radius is not None
+        and theta_radius is not None
+    )
     for row_index, label in enumerate(certificate["labels"]):
         if label["kind"] == "pair":
             i = int(label["i"])
@@ -140,6 +229,25 @@ def certificate_metrics(
                 "axis_ok": axis_ok,
                 "margin_ok": margin_ok,
             }
+            if robust_available:
+                robust = robust_pair_metric(
+                    core,
+                    label,
+                    metric,
+                    int(moving_slot),
+                    float(xy_radius),
+                    float(theta_radius),
+                )
+                robust["sign_ok"] = robust["signed_projection_lower"] > 0.0
+                robust["axis_ok"] = robust["axis_gap_upper"] <= axis_tolerance
+                robust["margin_ok"] = (
+                    robust["selected_margin_lower"] >= -margin_tolerance
+                )
+                metric["robust"] = robust
+                if not robust["sign_ok"] or not robust["axis_ok"]:
+                    robust_pair_failures.append(metric)
+                if not robust["margin_ok"]:
+                    robust_margin_failures.append(metric)
             pair_metrics.append(metric)
             if not sign_ok or not axis_ok:
                 pair_failures.append(metric)
@@ -165,6 +273,14 @@ def certificate_metrics(
     )
     pair_chart_ok = interval_ok and not pair_failures
     full_margin_ok = pair_chart_ok and not margin_failures
+    robust_pair_chart_ok = (
+        None if not robust_available else interval_ok and not robust_pair_failures
+    )
+    robust_full_margin_ok = (
+        None
+        if not robust_available
+        else bool(robust_pair_chart_ok) and not robust_margin_failures
+    )
     return {
         "certificate": certificate["path"],
         "certificate_name": certificate["name"],
@@ -174,12 +290,41 @@ def certificate_metrics(
         "interval_ok": interval_ok,
         "pair_chart_ok": pair_chart_ok,
         "full_margin_ok": full_margin_ok,
+        "robust_available": robust_available,
+        "robust_pair_chart_ok": robust_pair_chart_ok,
+        "robust_full_margin_ok": robust_full_margin_ok,
         "pair_failure_count": len(pair_failures),
         "margin_failure_count": len(margin_failures),
+        "robust_pair_failure_count": len(robust_pair_failures),
+        "robust_margin_failure_count": len(robust_margin_failures),
         "min_signed_projection": min(
             (metric["signed_projection"] for metric in pair_metrics), default=None
         ),
         "max_axis_gap": max((metric["axis_gap"] for metric in pair_metrics), default=None),
+        "min_robust_signed_projection_lower": min(
+            (
+                metric["robust"]["signed_projection_lower"]
+                for metric in pair_metrics
+                if "robust" in metric
+            ),
+            default=None,
+        ),
+        "max_robust_axis_gap_upper": max(
+            (
+                metric["robust"]["axis_gap_upper"]
+                for metric in pair_metrics
+                if "robust" in metric
+            ),
+            default=None,
+        ),
+        "min_robust_selected_pair_margin_lower": min(
+            (
+                metric["robust"]["selected_margin_lower"]
+                for metric in pair_metrics
+                if "robust" in metric
+            ),
+            default=None,
+        ),
         "min_selected_pair_margin": min(
             (metric["selected_margin"] for metric in pair_metrics), default=None
         ),
@@ -188,6 +333,8 @@ def certificate_metrics(
         ),
         "pair_failures": pair_failures[:8],
         "margin_failures": margin_failures[:8],
+        "robust_pair_failures": robust_pair_failures[:8],
+        "robust_margin_failures": robust_margin_failures[:8],
     }
 
 
@@ -212,12 +359,29 @@ def substituted_core(row: dict[str, Any], anchor: np.ndarray) -> tuple[np.ndarra
     )
     core = structured_core(raw_core)
     tilted_theta = float(core[8, 2])
+    tilted_theta_radius = None
+    if row.get("candidate_theta_radius") is not None:
+        theta_radius = float(row["candidate_theta_radius"])
+        tilted_angles = [float(raw_core[index, 2]) for index in range(8, 15)]
+        if core_slot >= 8:
+            varied_index = core_slot - 8
+            low_angles = list(tilted_angles)
+            high_angles = list(tilted_angles)
+            low_angles[varied_index] -= theta_radius
+            high_angles[varied_index] += theta_radius
+            tilted_theta_radius = max(
+                abs(median(low_angles) - tilted_theta),
+                abs(median(high_angles) - tilted_theta),
+            )
+        else:
+            tilted_theta_radius = 0.0
     out.update(
         {
             "chart_tested": True,
             "core_slot": core_slot,
             "t": math.tan(0.5 * tilted_theta),
             "tilted_theta": tilted_theta,
+            "tilted_theta_radius": tilted_theta_radius,
             "raw_angle_delta": angle_distance(replacement[2], anchor_square[2]),
             "structured_angle_delta": angle_distance(
                 core[core_slot, 2], anchor_core[core_slot, 2]
@@ -241,8 +405,12 @@ def row_with_certificate_cover(
             {
                 "pair_chart_cover_count": 0,
                 "full_margin_cover_count": 0,
+                "robust_pair_chart_cover_count": 0,
+                "robust_full_margin_cover_count": 0,
                 "pair_chart_certificates": [],
                 "full_margin_certificates": [],
+                "robust_pair_chart_certificates": [],
+                "robust_full_margin_certificates": [],
                 "certificate_results": [],
             }
         )
@@ -256,6 +424,17 @@ def row_with_certificate_cover(
             axis_tolerance,
             margin_tolerance,
             interval_tolerance,
+            moving_slot=int(out["core_slot"]),
+            xy_radius=(
+                None
+                if out.get("candidate_xy_radius") is None
+                else float(out["candidate_xy_radius"])
+            ),
+            theta_radius=(
+                None
+                if out.get("candidate_theta_radius") is None
+                else float(out["tilted_theta_radius"])
+            ),
         )
         for certificate in certificates
     ]
@@ -264,6 +443,12 @@ def row_with_certificate_cover(
     ]
     full_margin_certificates = [
         result["certificate_name"] for result in results if result["full_margin_ok"]
+    ]
+    robust_pair_chart_certificates = [
+        result["certificate_name"] for result in results if result["robust_pair_chart_ok"]
+    ]
+    robust_full_margin_certificates = [
+        result["certificate_name"] for result in results if result["robust_full_margin_ok"]
     ]
     best_pair = min(
         results,
@@ -277,8 +462,12 @@ def row_with_certificate_cover(
         {
             "pair_chart_cover_count": len(pair_chart_certificates),
             "full_margin_cover_count": len(full_margin_certificates),
+            "robust_pair_chart_cover_count": len(robust_pair_chart_certificates),
+            "robust_full_margin_cover_count": len(robust_full_margin_certificates),
             "pair_chart_certificates": pair_chart_certificates,
             "full_margin_certificates": full_margin_certificates,
+            "robust_pair_chart_certificates": robust_pair_chart_certificates,
+            "robust_full_margin_certificates": robust_full_margin_certificates,
             "best_pair_chart_certificate": best_pair["certificate_name"],
             "best_pair_chart_failure_count": best_pair["pair_failure_count"],
             "certificate_results": results,
@@ -399,6 +588,12 @@ def role_summary(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         tested = [row for row in role_rows if row["chart_tested"]]
         pair_covered = [row for row in tested if row["pair_chart_cover_count"] > 0]
         margin_covered = [row for row in tested if row["full_margin_cover_count"] > 0]
+        robust_pair_covered = [
+            row for row in tested if row["robust_pair_chart_cover_count"] > 0
+        ]
+        robust_margin_covered = [
+            row for row in tested if row["robust_full_margin_cover_count"] > 0
+        ]
         summary.append(
             {
                 "anchor_role": role,
@@ -407,6 +602,8 @@ def role_summary(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "tested_count": len(tested),
                 "pair_chart_covered_count": len(pair_covered),
                 "full_margin_covered_count": len(margin_covered),
+                "robust_pair_chart_covered_count": len(robust_pair_covered),
+                "robust_full_margin_covered_count": len(robust_margin_covered),
                 "coverage_range": [
                     min(row["coverage"] for row in role_rows),
                     max(row["coverage"] for row in role_rows),
@@ -416,6 +613,13 @@ def role_summary(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                         certificate
                         for row in pair_covered
                         for certificate in row["pair_chart_certificates"]
+                    )
+                ),
+                "robust_pair_chart_certificates": dict(
+                    Counter(
+                        certificate
+                        for row in robust_pair_covered
+                        for certificate in row["robust_pair_chart_certificates"]
                     )
                 ),
             }
@@ -478,7 +682,16 @@ def main() -> None:
     tested = [row for row in rows if row["chart_tested"]]
     pair_covered = [row for row in tested if row["pair_chart_cover_count"] > 0]
     margin_covered = [row for row in tested if row["full_margin_cover_count"] > 0]
+    robust_pair_covered = [
+        row for row in tested if row["robust_pair_chart_cover_count"] > 0
+    ]
+    robust_margin_covered = [
+        row for row in tested if row["robust_full_margin_cover_count"] > 0
+    ]
     uncovered = [row for row in tested if row["pair_chart_cover_count"] == 0]
+    robust_uncovered = [
+        row for row in tested if row["robust_pair_chart_cover_count"] == 0
+    ]
     payload = {
         "kind": "s17_covergap_stress_chart_cover_report",
         "cover_gap_report": str(args.cover_gap_report),
@@ -495,6 +708,9 @@ def main() -> None:
         "pair_chart_covered_count": len(pair_covered),
         "pair_chart_uncovered_count": len(uncovered),
         "full_margin_covered_count": len(margin_covered),
+        "robust_pair_chart_covered_count": len(robust_pair_covered),
+        "robust_pair_chart_uncovered_count": len(robust_uncovered),
+        "robust_full_margin_covered_count": len(robust_margin_covered),
         "role_kind_counts": dict(Counter(row["role_kind"] for row in rows)),
         "anchor_role_counts": dict(Counter(str(row["anchor_role"]) for row in rows)),
         "pair_chart_certificate_counts": dict(
@@ -502,6 +718,13 @@ def main() -> None:
                 certificate
                 for row in pair_covered
                 for certificate in row["pair_chart_certificates"]
+            )
+        ),
+        "robust_pair_chart_certificate_counts": dict(
+            Counter(
+                certificate
+                for row in robust_pair_covered
+                for certificate in row["robust_pair_chart_certificates"]
             )
         ),
         "uncovered_rows": [
@@ -514,6 +737,16 @@ def main() -> None:
             }
             for row in uncovered
         ],
+        "robust_uncovered_rows": [
+            {
+                "cluster": row["cluster"],
+                "coverage": row["coverage"],
+                "anchor_role": row["anchor_role"],
+                "best_pair_chart_certificate": row["best_pair_chart_certificate"],
+                "best_pair_chart_failure_count": row["best_pair_chart_failure_count"],
+            }
+            for row in robust_uncovered
+        ],
         "role_summary": role_summary(rows),
         "rows": rows,
     }
@@ -522,6 +755,7 @@ def main() -> None:
     print(
         f"wrote {args.out} rows={len(rows)} tested={len(tested)} "
         f"pair_chart_covered={len(pair_covered)} "
+        f"robust_pair_chart_covered={len(robust_pair_covered)} "
         f"full_margin_covered={len(margin_covered)}",
         flush=True,
     )

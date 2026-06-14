@@ -911,6 +911,26 @@ is a uniform reduction from any valid 17-packing survivor into one of the
 covered signed charts, plus the independent weighted-cell cover and joint-cut
 certifications.
 
+The same script now also computes a conservative Lipschitz-padded robust
+pair-chart diagnostic when candidate-cell radii are available.  The first
+version overestimated common tilted-angle variation by using the raw
+`theta_radius`; after replacing that by the actual median interval of the
+structured tilted angle, the robust report gives:
+
+- representatives below coverage `1.0`: `13/13` robust pair-chart-covered;
+- representatives in the top-40 floor run: `38/40` robust pair-chart-covered;
+- subunit candidate-cell corners: `104/104` robust pair-chart-covered;
+- top-40 candidate-cell corners: `304/320` robust pair-chart-covered.
+
+The two top-40 representative failures, clusters `16` and `18`, are both
+broad role-`4` boxes with `xy_radius = theta_radius = 0.02`.  Their selected
+pair signs remain robustly positive, but the crude selected-axis gap bound is
+too weak on row `3-4`/`3-5` style axis rows: it pads the axis gap up to about
+`0.0566`, far above the diagnostic tolerance `1e-4`.  These two boxes are
+therefore the next uniform-chart target: either subdivide/refine them, or
+replace the selected-axis test there by a sharper argument that recognizes the
+axis-aligned equivalent-axis tie.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
