@@ -849,11 +849,15 @@ A lower-bound audit over saved `build/search` artifacts gives the current
 constructive baseline.  `continuity-work/scripts/audit_s17_nearmiss_candidates.py`
 finds `211` saved 17-square placement artifacts, none valid at side `4.6`.
 Among nonoverlapping candidates, the smallest translated square side is
-`4.67553009360455`, from the Kingbird square-17 family.  At side `4.6`, the
-best saved near-miss remains the nonsmooth-pair-ascent candidate with target
-violation `0.014508245563070288` and translated bounding side
-`4.629016485958189`.  Thus the constructive side currently gives no evidence
-for `S_max(4.6,4.6) >= 17` outside the same near-miss basin.
+`4.67553009360455`, from the Kingbird square-17 family; these candidates are
+far from the `4.6` near-miss chart, with anchor RMS distance about `0.175`.
+At side `4.6`, the best saved near-miss remains the nonsmooth-pair-ascent
+candidate with target violation `0.014508245563070288` and translated bounding
+side `4.629016485958189`.  The `95` saved candidates within RMS `0.01` of
+that anchor all pass the current core-stress chart test.  Thus the constructive
+side currently gives no evidence for `S_max(4.6,4.6) >= 17` outside the same
+near-miss basin, and the side-minimizing Kingbird motif appears to be a
+separate lower-bound family rather than a near route to side `4.6`.
 
 A sharper weighted-cell formulation now exists for that global reduction.  On
 the current refine3 adaptive cells around sampled low-coverage placements, the

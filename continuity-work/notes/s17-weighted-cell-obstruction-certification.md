@@ -18,15 +18,22 @@ python continuity-work/scripts/audit_s17_nearmiss_candidates.py \
 This finds `211` saved JSON artifacts with `17` square placements and
 `0` valid candidates at side `4.6`.  Among nonoverlapping candidates, the
 smallest required square side after translation is `4.67553009360455`, from
-the Kingbird square-17 family.  At the target side `4.6`, the best saved
-near-miss is `build/search/nonsmooth-pair-ascent-s17-iter.json`, with
-minimum pair margin `-0.014508245563070288`, containment margin
-`-0.014508242979097474`, and translated bounding side
-`4.629016485958189`.
+the Kingbird square-17 family.  Those nonoverlapping side-minimizing candidates
+are far from the `4.6` near-miss chart: their anchor RMS distances are about
+`0.175`, and they fail the current core-stress chart test.
+
+At the target side `4.6`, the best saved near-miss is
+`build/search/nonsmooth-pair-ascent-s17-iter.json`, with minimum pair margin
+`-0.014508245563070288`, containment margin `-0.014508242979097474`, and
+translated bounding side `4.629016485958189`.  The `95` candidates within RMS
+`0.01` of this anchor all pass the current core-stress chart test, and the top
+target-side near-misses have RMS distance at most about `3.3e-6`.
 
 This does not prove nonexistence at `4.6`; it only records that the lower-bound
 search state has not found a competing valid motif.  It supports keeping the
-upper-bound effort focused on the structured `0.014508...` near-miss basin.
+upper-bound effort focused on the structured `0.014508...` near-miss basin,
+while treating the larger `4.6755` Kingbird motif as a separate lower-bound
+family rather than a likely route into side `4.6`.
 
 ## Reproduction
 

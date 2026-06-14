@@ -18,6 +18,14 @@ from typing import Any
 
 import numpy as np
 
+from scan_s17_core_chart_membership import (
+    CORE_ORDER,
+    align_to_anchor,
+    load_squares as load_anchor_squares,
+    row_metrics,
+    structured_core,
+)
+
 
 PI2 = 0.5 * math.pi
 
@@ -111,7 +119,14 @@ def min_pair_margin(squares: np.ndarray) -> float:
     )
 
 
-def candidate_rows(paths: list[Path], count: int, side: float) -> list[dict[str, Any]]:
+def candidate_rows(
+    paths: list[Path],
+    count: int,
+    side: float,
+    anchor: np.ndarray | None,
+    chart_labels: list[dict[str, Any]] | None,
+    axis_tolerance: float,
+) -> list[dict[str, Any]]:
     rows = []
     for path in paths:
         loaded = load_squares(path, count)
@@ -121,20 +136,39 @@ def candidate_rows(paths: list[Path], count: int, side: float) -> list[dict[str,
         pair = min_pair_margin(squares)
         containment = containment_margin(squares, side)
         needed = required_side(squares)
-        rows.append(
-            {
-                "path": str(path),
-                "source": metadata.get("source"),
-                "declared_valid": metadata.get("valid"),
-                "declared_a": metadata.get("a"),
-                "declared_b": metadata.get("b"),
-                "min_pair_margin": pair,
-                "min_containment_margin": containment,
-                "max_violation_at_side": max(0.0, -pair, -containment),
-                "required_square_side_after_translation": needed,
-                "valid_at_side": pair >= -1.0e-9 and containment >= -1.0e-9,
-            }
-        )
+        row = {
+            "path": str(path),
+            "source": metadata.get("source"),
+            "declared_valid": metadata.get("valid"),
+            "declared_a": metadata.get("a"),
+            "declared_b": metadata.get("b"),
+            "min_pair_margin": pair,
+            "min_containment_margin": containment,
+            "max_violation_at_side": max(0.0, -pair, -containment),
+            "required_square_side_after_translation": needed,
+            "valid_at_side": pair >= -1.0e-9 and containment >= -1.0e-9,
+        }
+        if anchor is not None:
+            assignment, anchor_distance = align_to_anchor(squares, anchor)
+            row["anchor_distance"] = anchor_distance
+            if chart_labels is not None and all(index in assignment for index in CORE_ORDER):
+                raw_core = np.array(
+                    [squares[assignment[index]] for index in CORE_ORDER],
+                    dtype=float,
+                )
+                core = structured_core(raw_core)
+                failures, metrics = row_metrics(core, chart_labels, axis_tolerance)
+                row["chart_ok"] = not failures
+                row["chart_failure_count"] = len(failures)
+                row["min_signed_projection"] = min(
+                    (metric["signed_projection"] for metric in metrics),
+                    default=None,
+                )
+                row["max_axis_gap"] = max(
+                    (metric["axis_gap"] for metric in metrics),
+                    default=None,
+                )
+        rows.append(row)
     return rows
 
 
@@ -145,8 +179,25 @@ def main() -> None:
     parser.add_argument("--side", type=float, default=4.6)
     parser.add_argument("--top", type=int, default=30)
     parser.add_argument("--pair-tol", type=float, default=1.0e-9)
+    parser.add_argument(
+        "--anchor",
+        type=Path,
+        default=Path("build/search/nonsmooth-pair-ascent-s17-iter.json"),
+    )
+    parser.add_argument(
+        "--certificate",
+        type=Path,
+        default=Path("continuity-work/certificates/s17-4p6-core-stress.json"),
+    )
+    parser.add_argument("--axis-tolerance", type=float, default=1.0e-4)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+
+    anchor = load_anchor_squares(args.anchor) if args.anchor.exists() else None
+    chart_labels = None
+    if args.certificate.exists():
+        certificate = json.loads(args.certificate.read_text())
+        chart_labels = [row["label"] for row in certificate["support"]]
 
     roots = args.root or [Path("build/search")]
     paths = []
@@ -155,7 +206,14 @@ def main() -> None:
             paths.append(root)
         elif root.exists():
             paths.extend(sorted(root.rglob("*.json")))
-    rows = candidate_rows(paths, args.count, args.side)
+    rows = candidate_rows(
+        paths,
+        args.count,
+        args.side,
+        anchor,
+        chart_labels,
+        args.axis_tolerance,
+    )
     by_required_side = sorted(
         rows,
         key=lambda row: (
@@ -189,9 +247,23 @@ def main() -> None:
         "roots": [str(root) for root in roots],
         "count": args.count,
         "side": args.side,
+        "anchor": None if anchor is None else str(args.anchor),
+        "certificate": None if chart_labels is None else str(args.certificate),
+        "axis_tolerance": args.axis_tolerance,
         "candidate_count": len(rows),
         "valid_at_side_count": len(valid),
         "nonoverlapping_count": len(nonoverlapping),
+        "anchor_rms_lt_0p01_count": sum(
+            row.get("anchor_distance", {}).get("rms", math.inf) < 0.01
+            for row in rows
+        ),
+        "anchor_rms_lt_0p01_chart_ok_count": sum(
+            row.get("anchor_distance", {}).get("rms", math.inf) < 0.01
+            and row.get("chart_ok") is True
+            for row in rows
+        ),
+        "chart_ok_count": sum(row.get("chart_ok") is True for row in rows),
+        "chart_failure_count": sum(row.get("chart_ok") is False for row in rows),
         "best_required_side": by_required_side[: args.top],
         "best_nonoverlapping_required_side": nonoverlapping_by_required_side[
             : args.top
