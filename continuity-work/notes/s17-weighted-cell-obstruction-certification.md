@@ -460,6 +460,17 @@ two-contact signed-axis center LPs over the angle boxes, then extract small
 Farkas certificates, instead of trying to cover the cores by pair
 incompatibilities alone.
 
+The same script now records the active HiGHS dual data.  In each of these four
+cores the center-LP optimum has exactly two active signed-contact inequalities
+and five active coordinate bounds.  For example, `[16,118,295]` uses contacts
+`(16,295,R.v,-)` and `(16,118,R.u,-)` with raw HiGHS marginals about
+`-0.6213` and `-0.3787`, and active bounds
+`y_16` upper, `x_118` lower, `y_118` lower, `x_295` upper, and `y_295` lower.
+The other three cores have the same two-contact/five-bound shape.  This makes
+the next certificate step finite and specific: replace the floating axes and
+supports by interval-safe bounds, then verify the small dual combination
+against the box faces.
+
 ## Fragile Certification Targets
 
 The smallest sampled capacity slack is `1`.  The first certification targets

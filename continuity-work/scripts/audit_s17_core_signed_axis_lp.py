@@ -114,10 +114,15 @@ def solve_signed_center_lp(
 ) -> dict[str, Any]:
     variable_count = 2 * len(indices) + 1
     t_index = variable_count - 1
+    variable_names = []
+    for index in indices:
+        variable_names.extend([f"x_{index}", f"y_{index}"])
+    variable_names.append("t")
     objective = np.zeros(variable_count)
     objective[t_index] = -1.0
     rows = []
     rhs = []
+    constraint_records = []
     for contact in contacts:
         row = np.zeros(variable_count)
         axis = np.array(contact["axis"], dtype=float)
@@ -132,23 +137,47 @@ def solve_signed_center_lp(
         row[2 * left_pos] += sign * axis[0]
         row[2 * left_pos + 1] += sign * axis[1]
         rows.append(row)
-        rhs.append(-float(contact["support"]))
+        bound = -float(contact["support"])
+        rhs.append(bound)
+        constraint_records.append(
+            {
+                "kind": "signed_contact",
+                "left": contact["left"],
+                "right": contact["right"],
+                "label": contact["label"],
+                "sign": sign,
+                "axis": contact["axis"],
+                "support": float(contact["support"]),
+                "row": row.tolist(),
+                "rhs": bound,
+            }
+        )
     bounds = []
+    bound_records = []
     for index in indices:
         cell = cells[index]
-        bounds.extend(
-            [
-                (
-                    float(cell["x"]) - float(cell["xy_radius"]),
-                    float(cell["x"]) + float(cell["xy_radius"]),
-                ),
-                (
-                    float(cell["y"]) - float(cell["xy_radius"]),
-                    float(cell["y"]) + float(cell["xy_radius"]),
-                ),
-            ]
-        )
+        for coordinate in ("x", "y"):
+            lo = float(cell[coordinate]) - float(cell["xy_radius"])
+            hi = float(cell[coordinate]) + float(cell["xy_radius"])
+            bounds.append((lo, hi))
+            bound_records.append(
+                {
+                    "kind": "box_bound",
+                    "cell": index,
+                    "coordinate": coordinate,
+                    "lower": lo,
+                    "upper": hi,
+                }
+            )
     bounds.append((None, None))
+    bound_records.append(
+        {
+            "kind": "free_objective_variable",
+            "coordinate": "t",
+            "lower": None,
+            "upper": None,
+        }
+    )
     result = linprog(
         objective,
         A_ub=np.array(rows) if rows else None,
@@ -163,12 +192,81 @@ def solve_signed_center_lp(
             "status": int(result.status),
         }
     centers = result.x[: 2 * len(indices)].reshape((len(indices), 2)).tolist()
+    inequality_duals = []
+    for index, record in enumerate(constraint_records):
+        residual = float(result.ineqlin.residual[index])
+        marginal = float(result.ineqlin.marginals[index])
+        copy = dict(record)
+        copy.update(
+            {
+                "residual": residual,
+                "marginal": marginal,
+                "active": abs(residual) <= 1.0e-8,
+            }
+        )
+        inequality_duals.append(copy)
+    bound_duals = []
+    for index, record in enumerate(bound_records):
+        lower_residual = float(result.lower.residual[index])
+        upper_residual = float(result.upper.residual[index])
+        lower_marginal = float(result.lower.marginals[index])
+        upper_marginal = float(result.upper.marginals[index])
+        bound_duals.append(
+            {
+                **record,
+                "variable": variable_names[index],
+                "value": float(result.x[index]),
+                "lower_residual": lower_residual,
+                "upper_residual": upper_residual,
+                "lower_marginal": lower_marginal,
+                "upper_marginal": upper_marginal,
+                "lower_active": abs(lower_residual) <= 1.0e-8,
+                "upper_active": abs(upper_residual) <= 1.0e-8,
+            }
+        )
+    active_inequalities = [row for row in inequality_duals if row["active"]]
+    active_bounds = [
+        row
+        for row in bound_duals
+        if row["lower_active"] or row["upper_active"]
+    ]
     return {
         "success": True,
         "message": result.message,
         "status": int(result.status),
+        "minimization_objective": float(result.fun),
         "max_min_signed_margin": float(result.x[t_index]),
         "centers": centers,
+        "variable_names": variable_names,
+        "inequality_duals": inequality_duals,
+        "bound_duals": bound_duals,
+        "active_inequality_count": len(active_inequalities),
+        "active_bound_count": len(active_bounds),
+        "certificate_summary": {
+            "active_inequalities": [
+                {
+                    "left": row["left"],
+                    "right": row["right"],
+                    "label": row["label"],
+                    "sign": row["sign"],
+                    "marginal": row["marginal"],
+                }
+                for row in active_inequalities
+            ],
+            "active_bounds": [
+                {
+                    "variable": row["variable"],
+                    "side": "lower" if row["lower_active"] else "upper",
+                    "value": row["value"],
+                    "marginal": (
+                        row["lower_marginal"]
+                        if row["lower_active"]
+                        else row["upper_marginal"]
+                    ),
+                }
+                for row in active_bounds
+            ],
+        },
     }
 
 
