@@ -580,6 +580,28 @@ cover-gap cells, such as `[118,401,623]`, `[401,618]`, `[104,401,623]`, and
 `[606,614]`.  This confirms that cover-gap refinement creates real new
 integer skeletons to certify, not just a fractional artifact.
 
+Role-level abstraction of these new cores is weak in the current sample:
+
+```bash
+python continuity-work/scripts/mine_s17_role_core_cuts.py \
+  build/search/s17-plus-subunit-milp-skeleton-cuts.json \
+  --cluster-radius 0.16 \
+  --min-core-size 2 \
+  --max-core-size 5 \
+  --min-support 2 \
+  --max-cuts 20 \
+  --out build/search/s17-plus-subunit-role-core-cuts.json
+```
+
+This finds only one repeated role-core cut, supported by cores
+`[118,401,623]` and `[104,401,623]`, expanding to `35` cell indices including
+cover-gap cells `618` and `623`.  Adding it improves the target-floor MILP gap
+only from `-0.16093357757684856` to `-0.141725022264044`, with the first
+sampled integer crossing still around floor `1.3`.  Radii `0.08` and `0.24`
+also produce only one repeated role-core candidate.  The augmented-cover
+repair therefore needs a richer source of repeated structure than the first
+eight mined MILP cores provide.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
