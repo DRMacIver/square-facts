@@ -679,6 +679,32 @@ degenerate endpoint `t=0`.  Thus the adjacent-axis route remains plausible,
 but it needs new stress support rows, not just a relabeling of the existing
 certificate support.
 
+Allowing new support rows gives a positive sampled target.  The broader
+diagnostic builds, for each adjacent cover-gap representative, the local row
+pool consisting of every best selected-axis row for every core pair, together
+with all boundary rows:
+
+```bash
+python continuity-work/scripts/mine_s17_adjacent_stress_support.py \
+  build/search/s17-covergap-chart-perturbations-top40.json \
+  --axis-gap 0.0 \
+  --t-count 51 \
+  --out build/search/s17-adjacent-stress-support-bestaxis-top40-t51.json
+```
+
+For both adjacent failures this `213`-label row pool has feasible negative
+sampled stresses at all `51/51` tested `t` values.  The role-`15` subunit
+failure has objective range
+`[-0.20000000000000023, -0.014786496147614098]` and a support union of `31`
+labels across the sampled LP optima.  The role-`13` top-40 failure has
+objective range `[-0.20000000000000023, -0.014141414141414295]` and a support
+union of `33` labels.  Replacing all boundary rows by nearest-boundary rows
+still works for the role-`15` failure but not for the role-`13` failure
+(`11/21` negative samples), so at least one adjacent chart appears to need
+non-nearest boundary inequalities in the stress support.  The next exact
+stress-mining target should therefore be a small stable subset extracted from
+these recurring sampled supports, not the original certificate support.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
