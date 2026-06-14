@@ -429,13 +429,50 @@ failures are:
   `[237,594,600]`, `[237,592,600]`, and `[237,593,600]`; its closest sampled
   margin is `-0.000825737395036219`.
 
+## Outside-Floor Cover Gap
+
+The outside-floor cover remains a separate obstruction from the cell LP.  A
+full sampled gap report can be generated with:
+
+```bash
+python continuity-work/scripts/report_s17_outside_floor_cover_gap.py \
+  build/search/s17-adaptive-low-coverage-cell-probe-refine5-floor1p267.json \
+  --outside-floor 1.267 \
+  --choice near-loss \
+  --max-loss 0.08 \
+  --cluster-radius 0.12 \
+  --xy-radii 0.00025,0.0005,0.001,0.002,0.005,0.01,0.02 \
+  --theta-radii 0.00025,0.0005,0.001,0.002,0.005,0.01,0.02 \
+  --keep-clusters 40 \
+  --out build/search/s17-outside-floor-cover-gap-refine5-smallradii.json
+```
+
+At outside floor `1.267`, the refine5 near-loss cell family covers only `630`
+of the `1724` sampled pool placements with weighted coverage at most `1.267`;
+`1094` remain uncovered, grouped into `158` greedy clusters at radius `0.12`.
+The lowest uncovered cluster has coverage `0.9283919579510735`, and the first
+five subunit clusters have representatives near
+`(1.204,1.483,0.841)`, `(3.235,1.330,0.795)`,
+`(2.320,2.061,0.723)`, `(1.462,2.515,1.522)`, and
+`(1.484,2.598,1.116)`.
+
+Restricting to placements with coverage at most `1.0` leaves `42` uncovered
+samples in `13` clusters.  With the smaller radius grid above, each of the
+first five subunit representatives admits a no-loss or near-loss robust cell,
+but only at radii around `0.00025..0.001`, and each such candidate covers only
+one sampled uncovered placement.  This suggests that the next outside-floor
+attempt should not simply add a few broad adaptive boxes.  It needs either a
+structural continuum cover for these subunit holes or a new point-support
+weighting that removes them as low-coverage placements.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
 replacements:
 
 1.  A certified outside-floor cover: every placement outside the adaptive
-    cells has weighted coverage at least `1.267`.
+    cells has weighted coverage at least `1.267`, including a structural
+    treatment of the subunit uncovered clusters above.
 2.  Certified cell incompatibility/family cuts over the expanded cells.
 3.  Certified local-core infeasibility for the role-local cuts, especially the
     thin-margin cores listed above.
