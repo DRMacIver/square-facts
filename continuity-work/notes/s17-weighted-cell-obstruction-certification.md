@@ -233,6 +233,34 @@ missing elementary stable-set odd-cycle inequalities in the cell
 incompatibility graph; it needs joint geometric inequalities beyond graph
 cliques and odd cycles.
 
+A direct high-mass local-core separator also gives a bounded negative result.
+It enumerates small subsets of the fractional LP support whose current LP mass
+would violate a cut `sum x_i <= k - 1`, then runs the same local geometric
+feasibility polish used by the skeleton core miner:
+
+```bash
+python continuity-work/scripts/separate_s17_lp_local_core_cuts.py \
+  build/search/s17-role-corecuts8-lp-role-band-mixed-rank-cuts24.json \
+  --outside-floor 1.267 \
+  --min-core-size 3 \
+  --max-core-size 6 \
+  --max-candidates-per-size 120 \
+  --max-checks-per-iteration 120 \
+  --max-cuts-per-iteration 4 \
+  --max-iterations 4 \
+  --starts 16 \
+  --out build/search/s17-role-corecuts8-lp-local-core6-after-role-band.json
+```
+
+After the role-band cuts this checks all `114` mass-violating candidate cores
+of sizes `3..6` and finds `0` locally infeasible cuts.  The most violated
+triple `[41,161,382]` has LP mass about `2.60236`, but the local polish finds
+positive margin about `0.02935`.  Running the same diagnostic on the base
+artifact also finds `0` cuts at gap `-0.2785044499705087`.  Thus the current
+fractional face is not removed by small high-mass local core cuts; any next
+geometric LP cut should probably use broader role-completion or continuum
+cover structure rather than another local infeasible subset separator.
+
 ## Adaptive reweighting audit
 
 A different branchless idea is to re-optimize the weighted necessary-point
