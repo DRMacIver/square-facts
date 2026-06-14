@@ -471,6 +471,21 @@ the next certificate step finite and specific: replace the floating axes and
 supports by interval-safe bounds, then verify the small dual combination
 against the box faces.
 
+The signed-axis labels are also stable under sampled angle-box corners.  The
+same audit recomputes the fixed labels' axes and supports at all `2^3` angle
+corners for each representative triple and resolves the center LP.  All
+`4/4` representative triples remain center-infeasible at all corners.  The
+worst corner ranges are:
+
+- `[16,118,295]`: `-0.0355756 .. -0.0003574`;
+- `[237,596,600]`: `-0.0076031 .. -0.0020616`;
+- `[102,382,401]`: `-0.0239705 .. -0.0043705`;
+- `[9,34,301]`: `-0.0274663 .. -0.0015779`.
+
+This does not replace interval support bounds, but it strongly suggests that
+these four thin cores have stable two-contact signed-axis Farkas certificates
+throughout their angle boxes.
+
 ## Fragile Certification Targets
 
 The smallest sampled capacity slack is `1`.  The first certification targets

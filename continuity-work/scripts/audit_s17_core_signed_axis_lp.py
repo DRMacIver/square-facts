@@ -16,6 +16,7 @@ joint local-core cut.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 from pathlib import Path
 from typing import Any
@@ -270,6 +271,83 @@ def solve_signed_center_lp(
     }
 
 
+def angle_corner_contacts(
+    cells: list[dict[str, Any]],
+    indices: list[int],
+    contacts: list[dict[str, Any]],
+    corner: tuple[int, ...],
+) -> list[dict[str, Any]]:
+    theta_values = []
+    for bit, index in zip(corner, indices):
+        cell = cells[index]
+        theta = float(cell["theta"])
+        radius = float(cell["theta_radius"])
+        theta_values.append(theta - radius if bit == 0 else theta + radius)
+    out = []
+    for contact in contacts:
+        left_pos = int(contact["left_pos"])
+        right_pos = int(contact["right_pos"])
+        label = str(contact["label"])
+        left_theta = theta_values[left_pos]
+        right_theta = theta_values[right_pos]
+        copy = dict(contact)
+        copy["axis"] = axis_for(label, left_theta, right_theta).tolist()
+        copy["support"] = support_for(label, left_theta, right_theta)
+        copy["angle_corner"] = list(corner)
+        copy["left_theta"] = left_theta
+        copy["right_theta"] = right_theta
+        out.append(copy)
+    return out
+
+
+def angle_corner_audit(
+    cells: list[dict[str, Any]],
+    indices: list[int],
+    contacts: list[dict[str, Any]],
+) -> dict[str, Any]:
+    rows = []
+    for corner in itertools.product([0, 1], repeat=len(indices)):
+        corner_contacts = angle_corner_contacts(cells, indices, contacts, corner)
+        lp = solve_signed_center_lp(cells, indices, corner_contacts)
+        rows.append(
+            {
+                "corner": list(corner),
+                "success": lp.get("success", False),
+                "max_min_signed_margin": lp.get("max_min_signed_margin"),
+                "active_inequality_count": lp.get("active_inequality_count"),
+                "active_bound_count": lp.get("active_bound_count"),
+                "certificate_summary": lp.get("certificate_summary"),
+            }
+        )
+    successful = [row for row in rows if row["success"]]
+    margins = [
+        float(row["max_min_signed_margin"])
+        for row in successful
+        if row["max_min_signed_margin"] is not None
+    ]
+    return {
+        "corner_count": len(rows),
+        "success_count": len(successful),
+        "all_corners_center_infeasible": len(margins) == len(rows)
+        and all(margin < 0.0 for margin in margins),
+        "min_max_min_signed_margin": min(margins) if margins else None,
+        "max_max_min_signed_margin": max(margins) if margins else None,
+        "worst_corner": (
+            max(
+                rows,
+                key=lambda row: (
+                    float("inf")
+                    if row["max_min_signed_margin"] is None
+                    else float(row["max_min_signed_margin"])
+                ),
+            )
+            if rows
+            else None
+        ),
+        "rows": rows,
+    }
+
+
 def audit_core(
     cells: list[dict[str, Any]],
     indices: list[int],
@@ -284,6 +362,7 @@ def audit_core(
         margin_threshold=margin_threshold,
     )
     lp = solve_signed_center_lp(cells, indices, contacts)
+    corner_audit = angle_corner_audit(cells, indices, contacts)
     return {
         "indices": indices,
         "local_min_margin": feasibility["min_margin"],
@@ -291,6 +370,7 @@ def audit_core(
         "active_contact_count": len(contacts),
         "active_contacts": contacts,
         "signed_center_lp": lp,
+        "angle_corner_audit": corner_audit,
     }
 
 
@@ -327,6 +407,11 @@ def main() -> None:
         if row["signed_center_lp"].get("success")
         and row["signed_center_lp"]["max_min_signed_margin"] < 0.0
     ]
+    corner_infeasible = [
+        row
+        for row in rows
+        if row["angle_corner_audit"].get("all_corners_center_infeasible")
+    ]
     result = {
         "compatibility": str(args.compatibility),
         "cores": cores,
@@ -335,6 +420,7 @@ def main() -> None:
         "margin_threshold": args.margin_threshold,
         "row_count": len(rows),
         "fixed_axis_center_infeasible_count": len(infeasible),
+        "angle_corner_center_infeasible_count": len(corner_infeasible),
         "rows": rows,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -349,6 +435,7 @@ def main() -> None:
     )
     print(
         f"wrote {args.out} fixed_axis_center_infeasible={len(infeasible)}/{len(rows)} "
+        f"angle_corner_center_infeasible={len(corner_infeasible)}/{len(rows)} "
         f"worst_max_min={worst}",
         flush=True,
     )
