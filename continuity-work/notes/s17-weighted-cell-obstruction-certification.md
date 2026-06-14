@@ -1050,6 +1050,26 @@ completion phenomenon in the sampled model: they reduce to a small set of
 appendage-vs-core pair exclusions, with the main proof burden still on the
 core-role continuum cover and its robust signed-chart certificate.
 
+Those five appendage-vs-core pair exclusions also pass a direct subbox-padded
+pair audit, not just the local optimizer used by the MILP cutter:
+
+```bash
+python continuity-work/scripts/audit_s17_pair_incompatibility_subboxes.py \
+  build/search/s17-plus-appendage-milp-skeleton-cuts.json \
+  --pairs '39,613;38,613;40,613;42,613;41,613' \
+  --left-subdivisions 2 \
+  --right-subdivisions 1 \
+  --out build/search/s17-appendage-pair-subbox-audit.json
+```
+
+The full-cell padded test misses these pairs by only `0.0059..0.0232`, but
+splitting the broad core-side cell into `2 x 2 x 2` subboxes proves all `40/40`
+subbox pairs padded-incompatible.  The worst subbox margin-plus-pad is about
+`-0.008435891699565018`, again for `[42,613]`.  This is still a floating
+Lipschitz audit rather than a rational interval certificate, but it makes the
+appendage repair a small direct pair-certificate target rather than an opaque
+joint local-core target.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
