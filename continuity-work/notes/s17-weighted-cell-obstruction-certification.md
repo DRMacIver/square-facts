@@ -272,6 +272,36 @@ current sampled proof target is the union of reusable local infeasibility
 families and reusable completion-capacity families; whole-skeleton no-good
 cuts are historical search scaffolding and can be ignored for certification.
 
+A source-level sensitivity report sharpens which parts of that `245`-cut
+target are load-bearing.  Run
+
+```bash
+python continuity-work/scripts/report_s17_cut_source_sensitivity.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --milp-time-limit 12 \
+  --out build/search/s17-cut-source-sensitivity.json
+```
+
+This solves `74` provenance-drop scenarios with no MILP failures.  The
+local/capacity baseline reproduces the reduced-cut gap
+`0.009259295400674716`.  Dropping all `finite_pool_role_capacity` cuts gives
+gap `-0.31827341399498366`; dropping the `20` role-capacity cuts sourced from
+`s17-adaptive-cell-refine5-role-capacity-extensioncuts.json` alone gives gap
+`-0.28113778871117034`.  The mixed-source tightpairs role-capacity block is
+also essential: dropping its `12` role-capacity cuts gives gap
+`-0.03446304195775696`, and dropping the `20` role-capacity cuts from
+`role-corecuts7` gives gap `-0.011045714455658384`.  Among local families,
+the broad `local_infeasible_milp_core`, `local_infeasible_core`, and
+`local_infeasible_pair_core` pools are redundant against this baseline, while
+the `11` `sampled_role_local_infeasible_core` cuts are load-bearing: dropping
+that family gives gap `-0.07774893589929732`, and dropping only the two cuts
+sourced from `role-corecuts5` gives gap `-0.037362682946934456`.  Dropping the
+`11` triple cores still leaves a positive gap `0.0025532366684508645`.  Thus
+the smallest proof-facing target is not "all local cuts"; it is the
+role-capacity completion inequalities plus a handful of sampled role-local
+exclusions, with most one-off local MILP cores now looking like redundant
+search debris.
+
 The first role-expanded variant is better but still not enough.  Running:
 
 ```bash
