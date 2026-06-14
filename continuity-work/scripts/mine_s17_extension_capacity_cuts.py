@@ -58,6 +58,11 @@ def candidate_occurrences(
     return occurrences
 
 
+def robust_lower_sum(payload: dict[str, Any], candidate: tuple[int, ...]) -> float:
+    cells = payload["cells"]
+    return float(sum(cells[index]["robust_lower"] for index in candidate))
+
+
 def placed_subset(iteration: dict[str, Any], candidate: tuple[int, ...]) -> list[dict[str, float]]:
     selected = [int(index) for index in iteration["selected_indices"]]
     solution = iteration["feasibility"]["solution"]
@@ -114,7 +119,14 @@ def main() -> None:
         for candidate, positions in occurrences.items()
         if len(positions) >= args.min_support
     ]
-    candidates.sort(key=lambda item: (-len(item[1]), len(item[0]), item[0]))
+    candidates.sort(
+        key=lambda item: (
+            -len(item[1]),
+            len(item[0]),
+            robust_lower_sum(payload, item[0]),
+            item[0],
+        )
+    )
 
     existing = {
         tuple(sorted(int(index) for index in cut["indices"]))
@@ -143,6 +155,7 @@ def main() -> None:
         record = {
             "indices": list(candidate),
             "support": len(positions),
+            "robust_lower_sum": robust_lower_sum(payload, candidate),
             "compatible_pool_count_range": [
                 min(compatible_counts, default=0),
                 max(compatible_counts, default=0),

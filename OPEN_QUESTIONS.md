@@ -901,6 +901,13 @@ then shifts to a nearby `[102,381]` anchor family.  The next implementation
 target is therefore systematic cluster-family discovery, not just one common
 core.
 
+A lower-support capacity pass over the shifted family emits another `40`
+sampled four-cell completion cuts, but the integer objective remains on the
+same `16.66522` plateau.  The next extension-cut run finds more neighboring
+unextendable skeletons and local infeasible cores.  This strengthens the case
+that the useful abstraction is geometric cluster roles, not individual
+cell-index cuts.
+
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the
 scan found `88` candidate files and `44` coarse contact clusters; the top `30`

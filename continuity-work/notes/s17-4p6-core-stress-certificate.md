@@ -638,6 +638,34 @@ cluster of equivalent anchors; a useful next implementation needs to discover
 and cut that cluster family systematically rather than only the first common
 core.
 
+After changing `mine_s17_extension_capacity_cuts.py` to prioritize candidates
+by support, size, and robust-lower sum, a lower-support pass on the shifted
+anchor family
+
+```bash
+python continuity-work/scripts/mine_s17_extension_capacity_cuts.py \
+  build/search/s17-adaptive-cell-refine5-tightpairs-capacity-extensioncuts.json \
+  --min-size 4 --max-size 4 --min-support 1 --max-cuts 40 \
+  --out build/search/s17-adaptive-cell-refine5-tightpairs-capacitycuts2.json
+```
+
+checks the first `40` low-weight four-cell candidates and emits `40` sampled
+capacity cuts.  These cuts move the selected skeleton again but not the
+objective plateau: at outside floor `1.267` the MILP still has objective
+`16.665220039748732`.  A follow-up `--cut-unextendable` run on this payload
+finds another locally feasible finite-pool-unextendable 12-skeleton, plus
+local infeasible cores such as `[73,559,569]`, `[73,556,569]`, and
+`[16,118,296]`; the plateau objective remains unchanged.  The two
+unextendable skeletons in that run share the `11` cell indices
+`[31,42,73,117,118,157,294,377,382,401,569]`.
+
+The current sampled-capacity picture is therefore a plateau rather than a
+single missing cut.  Common-core cuts are valid and move the selected family,
+but the low-coverage MILP has many adjacent representatives around the same
+objective.  The next useful implementation should probably cluster cells by
+geometric role first, then cut completion capacity at the cluster level, rather
+than mine individual cell-index cores one support threshold at a time.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
