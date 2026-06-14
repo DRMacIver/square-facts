@@ -908,6 +908,15 @@ unextendable skeletons and local infeasible cores.  This strengthens the case
 that the useful abstraction is geometric cluster roles, not individual
 cell-index cuts.
 
+The first role-level capacity miner supports that: clustering selected cells by
+geometry with radius `0.16`, expanding each role to nearby cells, and cutting
+sampled completion capacity over role groups lifts the outside-floor `1.267`
+integer objective to `16.67856`; at outside floor `1.33`, the sampled integer
+bound slightly exceeds the weighted total.  A new adjacent role plateau remains
+with shared core `[73,377,382,499,581,600,601,608]`, so the path is still
+proof-mining rather than proof, but role-level cuts are now the most promising
+scale.
+
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the
 scan found `88` candidate files and `44` coarse contact clusters; the top `30`

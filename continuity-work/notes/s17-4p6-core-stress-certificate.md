@@ -666,6 +666,40 @@ objective.  The next useful implementation should probably cluster cells by
 geometric role first, then cut completion capacity at the cluster level, rather
 than mine individual cell-index cores one support threshold at a time.
 
+The first role-level implementation,
+`continuity-work/scripts/mine_s17_role_capacity_cuts.py`, clusters selected
+cells by geometry and mines sampled completion-capacity cuts over whole role
+groups.  With `--cluster-radius 0.16`, the plateau cells collapse to `18`
+roles; expanding each role to all nearby cells is essential, because otherwise
+the MILP simply chooses previously unseen neighboring indices such as
+`12`, `113`, `165`, and `300`.  Running
+
+```bash
+python continuity-work/scripts/mine_s17_role_capacity_cuts.py \
+  build/search/s17-adaptive-cell-refine5-tightpairs-extensioncuts.json \
+  build/search/s17-adaptive-cell-refine5-tightpairs-capacity-extensioncuts.json \
+  build/search/s17-adaptive-cell-refine5-tightpairs-capacity2-extensioncuts.json \
+  --cluster-radius 0.16 --min-role-size 4 --max-role-size 6 \
+  --min-support 8 --max-cuts 12 \
+  --out build/search/s17-adaptive-cell-refine5-role-capacitycuts-expanded.json
+```
+
+emits `12` role-capacity cuts.  These cuts give the first noticeable lift in
+the sampled weighted-cell MILP: at outside floor `1.267`, the objective rises
+from the cell-cut plateau `16.665220039748732` to
+`16.678555470253734`; at `T = 1.33`, the integer lower bound is
+`16.993555470253717`, just above the weighted total.  A follow-up
+`--cut-unextendable` pass remains on the new `16.678555470253734` plateau and
+finds local infeasible cores `[24,32,499]`, `[14,32,499]`, and `[16,32,499]`
+plus three finite-pool-unextendable skeletons.  Those unextendable skeletons
+share the eight cell indices `[73,377,382,499,581,600,601,608]`.
+
+This is the strongest sampled evidence so far that role-level abstractions are
+the right scale for the weighted route.  It still does not prove
+`S_max(4.6,4.6) <= 16`: the role cuts are finite-pool, heuristic, and there is
+another adjacent plateau.  But it has changed the failure mode from a broad
+cell-index plateau to a smaller role-cluster frontier near the weighted total.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
