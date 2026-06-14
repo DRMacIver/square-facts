@@ -624,6 +624,40 @@ independent appendage-completion problem.  A useful next structural cut should
 therefore relate these nearby core-role cells to the signed stress chart, or
 show that the off-chart core-role perturbations are movable.
 
+The direct chart-perturbation diagnostic tests this relation by replacing the
+nearest anchor core square with each cover-gap representative and then checking
+the signed pair rows used by the exact stress certificate:
+
+```bash
+python continuity-work/scripts/report_s17_covergap_chart_perturbations.py \
+  build/search/s17-outside-floor-cover-gap-refine5-smallradii.json \
+  --max-coverage 1.0 \
+  --max-clusters 40 \
+  --out build/search/s17-covergap-chart-perturbations-subunit.json
+
+python continuity-work/scripts/report_s17_covergap_chart_perturbations.py \
+  build/search/s17-outside-floor-cover-gap-refine5-smallradii.json \
+  --max-coverage 1.267 \
+  --max-clusters 40 \
+  --out build/search/s17-covergap-chart-perturbations-top40.json
+```
+
+For the `13` subunit representatives, `12/13` substituted cores satisfy all
+tested pair-row chart assumptions.  The sole failure is the role-`15` subunit
+hole at cluster `1`, and it fails only the selected-axis condition for
+certificate pair row `6`; the expected projection sign remains positive, with
+minimum signed projection `0.7570718481909374` and axis gap
+`0.08342473288990304`.  For the first `40` representatives below floor
+`1.267`, `38/40` pass.  The second failure is a role-`13` coverage-`1.0`
+representative failing selected-axis row `3`; the worst top-40 signed
+projection is still positive at `0.45672994987845145`, while the worst axis
+gap is `0.38818993960710424`.  Thus the immediate obstruction is narrower
+than arbitrary off-chart behavior: the cover-gap representatives largely
+remain in the certificate's sign chamber, and the exceptions are axis-choice
+flips.  A plausible next stress-side move is to generate companion certificates
+for the few adjacent axis charts rather than treat the cover-gap cells as a
+new global family.
+
 ## Proof Gap
 
 This is a sampled obstruction, not a certificate.  A proof needs four uniform
