@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -127,6 +128,59 @@ def pattern_key(pattern: dict[str, Any]) -> tuple[float, ...]:
     )
 
 
+def parse_float_list(text: str) -> list[float]:
+    return [float(part) for part in text.split(",") if part]
+
+
+def support_points_from_cuts(
+    cuts: np.ndarray,
+    offsets: list[float],
+    a: float,
+    b: float,
+) -> np.ndarray:
+    rows = []
+    for cx, cy, theta, _coverage in cuts:
+        c = math.cos(float(theta))
+        s = math.sin(float(theta))
+        ux, uy = c, s
+        vx, vy = -s, c
+        for along in offsets:
+            for across in offsets:
+                x = float(cx) + along * ux + across * vx
+                y = float(cy) + along * uy + across * vy
+                if 0.0 <= x <= a and 0.0 <= y <= b:
+                    rows.append([x, y])
+    if not rows:
+        return np.empty((0, 2))
+    return np.array(rows, dtype=float)
+
+
+def append_unique_points(
+    points: np.ndarray,
+    new_points: np.ndarray,
+    weights: np.ndarray,
+    digits: int,
+) -> tuple[np.ndarray, np.ndarray, int]:
+    if not new_points.size:
+        return points, weights, 0
+    seen = {tuple(row) for row in np.round(points, digits)}
+    kept = []
+    for point in new_points:
+        key = tuple(np.round(point, digits))
+        if key in seen:
+            continue
+        seen.add(key)
+        kept.append(point)
+    if not kept:
+        return points, weights, 0
+    extra = np.array(kept, dtype=float)
+    return (
+        np.vstack([points, extra]),
+        np.r_[weights, np.zeros(extra.shape[0])],
+        int(extra.shape[0]),
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--weights", type=Path, default=DEFAULT_WEIGHTS)
@@ -142,6 +196,10 @@ def main() -> None:
     parser.add_argument("--center-step", type=float, default=0.03)
     parser.add_argument("--sweep-cap", type=int, default=1000)
     parser.add_argument("--add-placement-cuts", type=int, default=80)
+    parser.add_argument("--add-support-from-placement-cuts", action="store_true")
+    parser.add_argument("--support-offsets", default="-0.35,-0.2,0,0.2,0.35")
+    parser.add_argument("--max-support-cuts", type=int, default=20)
+    parser.add_argument("--point-dedup-digits", type=int, default=9)
     parser.add_argument("--placement-tol", type=float, default=1.0e-6)
     parser.add_argument("--cell-gap-tol", type=float, default=1.0e-7)
     parser.add_argument("--out", type=Path, required=True)
@@ -151,6 +209,7 @@ def main() -> None:
     cell_payload = json.loads(args.cell_relaxation.read_text())
     cells = cell_payload["cells"]
     cell_cover = robust_cell_matrix(points, cells)
+    support_offsets = parse_float_list(args.support_offsets)
     pattern_paths = args.patterns or DEFAULT_PATTERNS
     patterns = load_patterns(pattern_paths, len(cells))
     pattern_keys = {pattern_key(pattern) for pattern in patterns}
@@ -240,6 +299,7 @@ def main() -> None:
             "iteration": iteration,
             "gamma": gamma,
             "total_weight": total,
+            "point_count": int(points.shape[0]),
             "support_count": int(np.count_nonzero(weights > 1.0e-10)),
             "cut_count": int(cuts.shape[0]),
             "pattern_count": len(patterns),
@@ -267,6 +327,24 @@ def main() -> None:
             cut_keys = np.round(cuts[:, :3] / 1.0e-9).astype(np.int64)
             _, unique = np.unique(cut_keys, axis=0, return_index=True)
             cuts = cuts[np.sort(unique)]
+        added_support_points = 0
+        if args.add_support_from_placement_cuts and kept_new_cuts.shape[0]:
+            support_cuts = kept_new_cuts[: args.max_support_cuts]
+            new_points = support_points_from_cuts(
+                support_cuts,
+                support_offsets,
+                float(weight_payload["a"]),
+                float(weight_payload["b"]),
+            )
+            points, weights, added_support_points = append_unique_points(
+                points,
+                new_points,
+                weights,
+                args.point_dedup_digits,
+            )
+            if added_support_points:
+                cell_cover = robust_cell_matrix(points, cells)
+        record["added_support_point_count"] = added_support_points
         if not kept_new_cuts.shape[0] and new_pattern is None:
             status = "no_new_separators"
             break
@@ -282,10 +360,14 @@ def main() -> None:
         "total_cap": args.total_cap,
         "outside_floor": args.outside_floor,
         "target": args.target,
+        "add_support_from_placement_cuts": args.add_support_from_placement_cuts,
+        "support_offsets": support_offsets,
+        "max_support_cuts": args.max_support_cuts,
         "status": status,
         "records": records,
         "final_cut_count": int(cuts.shape[0]),
         "final_pattern_count": len(patterns),
+        "final_point_count": int(points.shape[0]),
         "final_weight_support_count": int(np.count_nonzero(support)),
         "final_points": [
             {"x": float(point[0]), "y": float(point[1]), "w": float(weight)}

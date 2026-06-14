@@ -237,6 +237,41 @@ support and adaptive cell cover do not sustain the iterative reweighting
 program.  The next reweighting attempt would need to add new point support near
 the separated holes, not merely adjust weights on the existing support.
 
+Adding support from separated holes helps, but not enough.  The support-growth
+variant adds a small rotated grid of candidate points inside each retained
+low-coverage placement:
+
+```bash
+python continuity-work/scripts/iterate_s17_reweighting_cuts.py \
+  --no-weight-payload-cuts \
+  --add-support-from-placement-cuts \
+  --cell-relaxation build/search/s17-role-corecuts8-lp-role-expanded-rank-cuts24.json \
+  --total-cap 16.9995 \
+  --iterations 4 \
+  --theta-count 120 \
+  --center-step 0.03 \
+  --sweep-cap 1000 \
+  --add-placement-cuts 80 \
+  --max-support-cuts 80 \
+  --out build/search/s17-iterative-reweight-basecuts-support80-4.json
+```
+
+This keeps the base-cut model feasible through `4` iterations, unlike the
+fixed-support run, and improves the final separated cell-LP gap to
+`-1.4072456595044152`.  But every iteration still finds `1000` low-coverage
+placement cuts, and the reweighting margin remains negative after the first
+round (`-0.529271`, `-0.557393`, `-0.601781`).  With payload cuts and cap
+`16.9995`, moderate support growth still fails after the first separator
+batch.  At cap `17.2`, payload-cut support growth stays feasible for `4`
+iterations, but the final margin is `-0.9714175580690125`, sweep worst is
+`0.6161181379078144`, and the final cell-LP gap is
+`-1.8612602850251125`.
+
+So support growth confirms the diagnosis but does not rescue this finite
+model.  The separated cell patterns are not merely artifacts of missing point
+support in a few holes; the current cell cover/cut family still admits much
+lower weighted LP patterns under the reoptimized weights.
+
 ## Cut Inventory
 
 The sampled joint cuts break down as:

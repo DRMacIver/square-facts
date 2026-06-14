@@ -982,7 +982,16 @@ after two separator rounds, and the payload-cut run becomes infeasible after
 one.  Even a cap `17.2` control fails after three rounds while the separated
 cell-LP gaps remain below `-1.78`.  The next reweighting attempt should add
 new point support near the separated low-coverage holes, not merely adjust
-weights on the existing weighted-unavoidable support.
+weights on the existing weighted-unavoidable support.  A support-growth variant
+that adds rotated grids of candidate points inside separated low-coverage
+placements confirms this diagnosis but does not solve it: the base-cut model
+stays feasible for four rounds and improves the final cell-LP gap to about
+`-1.407`, but every round still separates `1000` low-coverage placements and
+the reweighting margin remains negative after the first round.  With payload
+cuts, support growth still fails immediately at cap `16.9995`; at cap `17.2`
+it remains feasible for four rounds but has final margin about `-0.971` and
+cell-LP gap about `-1.861`.  The current adaptive cell relaxation is therefore
+still too weak under reoptimized weights.
 
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the
