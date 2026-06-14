@@ -212,6 +212,37 @@ not presently stress-certificate-shaped; the better next attack is to prove a
 uniform escape/movability statement for this secondary low-coverage chart, or
 to split it until smaller charts become certificate-shaped.
 
+The same secondary branch also remains positively escapable after the
+weighted-constrained repair.  Running
+
+```bash
+python build/search/disjunctive_active_lp_s17.py \
+  --start build/search/repair-low-cover-s17-secondary.json \
+  --mode all --active-tol 0.02 --axis-tol 1e-4 \
+  --time-limit 60 --polish-iter 500 \
+  --try-steps 1e-6 3e-6 1e-5 3e-5 \
+  --out build/search/disjunctive-active-lp-s17-secondary-repair.json
+```
+
+finds a disjunctive first-order improvement `t = 0.23632180842337852`.
+The best finite step improves the margin only to `-0.015964222509132486`,
+still with true weighted coverage sum `16.089464886240602`.  A reproducible
+one-step continuation from that best witness,
+
+```bash
+python build/search/disjunctive_active_lp_s17.py \
+  --start build/search/disjunctive-active-lp-s17-secondary-repair-best.witness.json \
+  --mode all --active-tol 0.02 --axis-tol 1e-4 \
+  --time-limit 60 --polish-iter 350 --try-steps 3e-7 \
+  --out build/search/disjunctive-active-lp-s17-secondary-repair-onestep.json
+```
+
+again has positive first-order improvement, `t = 0.23335476653077816`, and
+polishes to `-0.015964045954765194`, with the same true weighted coverage
+sum `16.089464886240602`.  Thus the secondary low-coverage chart is drifting
+upward under escape steps but remains separated from the dominant
+`-0.014508245563070288` basin by about `0.00146` of margin.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
