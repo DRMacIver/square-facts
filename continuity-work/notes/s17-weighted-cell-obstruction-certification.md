@@ -727,6 +727,62 @@ exact triple enumeration is the wrong proof object for this layer; what is
 needed is a role-box signed-contact certificate or another uniform argument
 covering whole role products at once.
 
+A first role-box signed-axis probe tests that uniform alternative directly:
+
+```bash
+python continuity-work/scripts/probe_s17_role_box_signed_axis.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-secondpass-extensioncuts2.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts2-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts3-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts4-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts5-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-thirdpass-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-fourthpass-extensioncuts.json \
+  --positions 280,236,195 \
+  --sample-limit 4 \
+  --starts 20 \
+  --margin-threshold 0.02 \
+  --reweight-angle-samples 8 \
+  --reweight-angle-opt-starts 8 \
+  --out build/search/s17-role-box-signed-axis-largest3.json
+```
+
+Here each sampled exact core keeps its signed-contact chart, but each sampled
+cell is replaced by a coarse box covering the whole corresponding role
+cluster.  For the three largest uncovered role-local cuts this certifies
+`0/3`; the best center-LP margins remain positive:
+
+- position `195`: `0.06699..0.06714`;
+- position `236`: `0.04081..0.04984`;
+- position `280`: `0.04311..0.17940`.
+
+Geometric subrole subdivision makes the obstruction visible but still does not
+close it.  With `4` subclusters per role, position `236` has `36/64`
+subrole products fixed-axis center-infeasible and `32/64` with negative
+reweighted angle-box certificates
+(`build/search/s17-role-box-signed-axis-pos236-sub4.json`).  The analogous
+center-only `4`-subcluster probes certify `30/64` products for position `195`
+and `28/64` for position `280`
+(`build/search/s17-role-box-signed-axis-pos195-280-sub4-center.json`).  Finer
+center-only subdivision of position `236` improves but does not converge to a
+complete pointwise local proof: `358/512` products at `8` subclusters per role
+and `1091/1536` products at `16` subclusters per role are center-infeasible.
+
+The residual is not merely an interval-width artifact.  Three worst positive
+representatives from the position-`236` `16`-subcluster run,
+`[13,35,296]`, `[28,33,294]`, and `[13,34,298]`, remain locally positive in
+the exact-cell signed-axis audit with `80` starts: fixed-axis margins
+`0.01005`, `0.01963`, and `0.01144`, and reweighted angle-box upper bounds
+`0.01170`, `0.01973`, and `0.01185`
+(`build/search/s17-role-box-pos236-positive-representatives-exact-shallow.json`).
+So the role-local layer cannot be reduced to "every role triple is locally
+infeasible" with this certificate family.  The remaining proof object has to
+use either a stronger completion/capacity argument for the positive residual
+products, or a different continuum chart whose variables include more of the
+17-square context than the three selected role cells.
+
 The smallest local margins are also thin.  The closest sampled local-core
 failures are:
 
