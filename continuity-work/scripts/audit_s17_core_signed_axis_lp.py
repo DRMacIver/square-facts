@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from scipy.optimize import linprog
+from scipy.optimize import linprog, minimize
 
 from cut_s17_cell_skeleton_lp import check_skeleton
 from lp_s17_adaptive_cell_cover import axes
@@ -468,12 +468,246 @@ def angle_corner_audit(
     }
 
 
+def center_bounds(cells: list[dict[str, Any]], indices: list[int]) -> list[tuple[float, float]]:
+    bounds = []
+    for index in indices:
+        cell = cells[index]
+        for coordinate in ("x", "y"):
+            radius = float(cell["xy_radius"])
+            center = float(cell[coordinate])
+            bounds.append((center - radius, center + radius))
+    return bounds
+
+
+def theta_bounds(cells: list[dict[str, Any]], indices: list[int]) -> list[tuple[float, float]]:
+    return [
+        (
+            float(cells[index]["theta"]) - float(cells[index]["theta_radius"]),
+            float(cells[index]["theta"]) + float(cells[index]["theta_radius"]),
+        )
+        for index in indices
+    ]
+
+
+def contact_linear_terms(
+    indices: list[int],
+    contact: dict[str, Any],
+    theta_values: np.ndarray,
+) -> tuple[np.ndarray, float]:
+    index_position = {index: position for position, index in enumerate(indices)}
+    left_pos = index_position[int(contact["left"])]
+    right_pos = index_position[int(contact["right"])]
+    left_theta = float(theta_values[left_pos])
+    right_theta = float(theta_values[right_pos])
+    axis = axis_for(str(contact["label"]), left_theta, right_theta)
+    support = support_for(str(contact["label"]), left_theta, right_theta)
+    sign = int(contact["sign"])
+    coefficients = np.zeros(2 * len(indices))
+    coefficients[2 * right_pos : 2 * right_pos + 2] += sign * axis
+    coefficients[2 * left_pos : 2 * left_pos + 2] -= sign * axis
+    return coefficients, -support
+
+
+def weighted_bound_at_theta(
+    cells: list[dict[str, Any]],
+    indices: list[int],
+    certificate: dict[str, Any],
+    theta_values: np.ndarray,
+) -> float:
+    coefficients = np.zeros(2 * len(indices))
+    constant = 0.0
+    for contact in certificate.get("contacts", []):
+        contact_coefficients, contact_constant = contact_linear_terms(
+            indices, contact, theta_values
+        )
+        weight = float(contact["weight"])
+        coefficients += weight * contact_coefficients
+        constant += weight * contact_constant
+    upper_bound = constant
+    for coefficient, (lower, upper) in zip(coefficients, center_bounds(cells, indices)):
+        upper_bound += coefficient * (upper if coefficient >= 0.0 else lower)
+    return float(upper_bound)
+
+
+def angle_samples(
+    bounds: list[tuple[float, float]],
+    random_count: int,
+    seed: int,
+) -> list[np.ndarray]:
+    rng = np.random.default_rng(seed)
+    samples = [np.array([(lower + upper) / 2.0 for lower, upper in bounds])]
+    for corner in itertools.product([0, 1], repeat=len(bounds)):
+        samples.append(
+            np.array([bounds[index][bit] for index, bit in enumerate(corner)])
+        )
+    for _ in range(random_count):
+        samples.append(
+            np.array([rng.uniform(lower, upper) for lower, upper in bounds])
+        )
+    return samples
+
+
+def optimize_weighted_certificate_angle_box(
+    cells: list[dict[str, Any]],
+    indices: list[int],
+    certificate: dict[str, Any],
+    starts: int,
+    seed: int,
+) -> dict[str, Any]:
+    if not certificate.get("success"):
+        return {
+            "success": False,
+            "reason": "weighted contact certificate unavailable",
+        }
+    bounds = theta_bounds(cells, indices)
+    start_points = angle_samples(bounds, starts, seed)
+
+    def objective(theta: np.ndarray) -> float:
+        return -weighted_bound_at_theta(cells, indices, certificate, theta)
+
+    best_value = -float("inf")
+    best_theta = None
+    successful_runs = 0
+    for start in start_points:
+        initial_value = weighted_bound_at_theta(cells, indices, certificate, start)
+        if initial_value > best_value:
+            best_value = initial_value
+            best_theta = start
+        result = minimize(
+            objective,
+            start,
+            method="L-BFGS-B",
+            bounds=bounds,
+            options={"maxiter": 200},
+        )
+        if result.success and result.x is not None:
+            successful_runs += 1
+            value = weighted_bound_at_theta(cells, indices, certificate, result.x)
+            if value > best_value:
+                best_value = value
+                best_theta = result.x
+    return {
+        "success": True,
+        "start_count": len(start_points),
+        "optimizer_success_count": successful_runs,
+        "best_upper_bound": float(best_value),
+        "best_theta": None if best_theta is None else [float(value) for value in best_theta],
+        "certificate_stays_negative": bool(best_value < 0.0),
+    }
+
+
+def sampled_reweighted_angle_box_certificate(
+    cells: list[dict[str, Any]],
+    indices: list[int],
+    contacts: list[dict[str, Any]],
+    random_samples: int,
+    seed: int,
+    verify_starts: int,
+) -> dict[str, Any]:
+    if not contacts:
+        return {
+            "success": False,
+            "reason": "no active contacts",
+        }
+    bounds = theta_bounds(cells, indices)
+    samples = angle_samples(bounds, random_samples, seed)
+    contact_count = len(contacts)
+    center_variable_count = 2 * len(indices)
+    z_start = contact_count
+    gamma_index = z_start + len(samples) * center_variable_count
+    variable_count = gamma_index + 1
+
+    objective = np.zeros(variable_count)
+    objective[gamma_index] = 1.0
+    rows = []
+    rhs = []
+    box_bounds = center_bounds(cells, indices)
+    for sample_index, theta in enumerate(samples):
+        contact_coefficients = []
+        contact_constants = []
+        for contact in contacts:
+            coefficients, constant = contact_linear_terms(indices, contact, theta)
+            contact_coefficients.append(coefficients)
+            contact_constants.append(constant)
+        contact_coefficients_array = np.array(contact_coefficients)
+        contact_constants_array = np.array(contact_constants)
+        sample_z_start = z_start + sample_index * center_variable_count
+        for variable_index, (lower, upper) in enumerate(box_bounds):
+            for bound_value in (lower, upper):
+                row = np.zeros(variable_count)
+                row[:contact_count] = (
+                    contact_coefficients_array[:, variable_index] * bound_value
+                )
+                row[sample_z_start + variable_index] -= 1.0
+                rows.append(row)
+                rhs.append(0.0)
+        row = np.zeros(variable_count)
+        row[:contact_count] = contact_constants_array
+        row[sample_z_start : sample_z_start + center_variable_count] = 1.0
+        row[gamma_index] = -1.0
+        rows.append(row)
+        rhs.append(0.0)
+
+    equality = np.zeros((1, variable_count))
+    equality[0, :contact_count] = 1.0
+    result = linprog(
+        objective,
+        A_ub=np.array(rows),
+        b_ub=np.array(rhs),
+        A_eq=equality,
+        b_eq=np.array([1.0]),
+        bounds=[(0.0, None)] * contact_count
+        + [(None, None)] * (variable_count - contact_count),
+        method="highs",
+    )
+    if not result.success or result.x is None:
+        return {
+            "success": False,
+            "status": int(result.status),
+            "message": result.message,
+        }
+    weighted_contacts = []
+    for contact, weight in zip(contacts, result.x[:contact_count]):
+        weighted_contacts.append(
+            {
+                "left": contact["left"],
+                "right": contact["right"],
+                "label": contact["label"],
+                "sign": contact["sign"],
+                "weight": float(weight),
+            }
+        )
+    certificate = {
+        "success": True,
+        "contacts": weighted_contacts,
+    }
+    continuous_check = optimize_weighted_certificate_angle_box(
+        cells,
+        indices,
+        certificate,
+        starts=verify_starts,
+        seed=seed + 99991,
+    )
+    return {
+        "success": True,
+        "sample_count": len(samples),
+        "random_sample_count": random_samples,
+        "sampled_upper_bound": float(result.fun),
+        "sampled_certificate_stays_negative": bool(float(result.fun) < 0.0),
+        "contacts": weighted_contacts,
+        "continuous_optimization": continuous_check,
+    }
+
+
 def audit_core(
     cells: list[dict[str, Any]],
     indices: list[int],
     starts: int,
     seed: int,
     margin_threshold: float,
+    angle_opt_starts: int,
+    reweight_angle_samples: int,
+    reweight_angle_opt_starts: int,
 ) -> dict[str, Any]:
     feasibility = check_skeleton(cells, indices, starts=starts, seed=seed)
     contacts = active_contacts(
@@ -483,6 +717,25 @@ def audit_core(
     )
     lp = solve_signed_center_lp(cells, indices, contacts)
     corner_audit = angle_corner_audit(cells, indices, contacts)
+    angle_box_certificate = None
+    if angle_opt_starts >= 0:
+        angle_box_certificate = optimize_weighted_certificate_angle_box(
+            cells,
+            indices,
+            lp.get("weighted_contact_certificate", {}),
+            starts=angle_opt_starts,
+            seed=seed + 104729,
+        )
+    reweighted_angle_box_certificate = None
+    if reweight_angle_samples >= 0:
+        reweighted_angle_box_certificate = sampled_reweighted_angle_box_certificate(
+            cells,
+            indices,
+            contacts,
+            random_samples=reweight_angle_samples,
+            seed=seed + 130363,
+            verify_starts=reweight_angle_opt_starts,
+        )
     return {
         "indices": indices,
         "local_min_margin": feasibility["min_margin"],
@@ -491,6 +744,8 @@ def audit_core(
         "active_contacts": contacts,
         "signed_center_lp": lp,
         "angle_corner_audit": corner_audit,
+        "angle_box_certificate_optimization": angle_box_certificate,
+        "reweighted_angle_box_certificate": reweighted_angle_box_certificate,
     }
 
 
@@ -516,6 +771,23 @@ def result_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
         if row["angle_corner_audit"].get("max_weighted_certificate_upper_bound")
         is not None
     ]
+    base_angle_box_bounds = [
+        float(row["angle_box_certificate_optimization"]["best_upper_bound"])
+        for row in rows
+        if row.get("angle_box_certificate_optimization", {}).get("success")
+    ]
+    reweighted_angle_box_bounds = [
+        float(
+            row["reweighted_angle_box_certificate"]["continuous_optimization"][
+                "best_upper_bound"
+            ]
+        )
+        for row in rows
+        if row.get("reweighted_angle_box_certificate", {}).get("success")
+        and row["reweighted_angle_box_certificate"]
+        .get("continuous_optimization", {})
+        .get("success")
+    ]
     shape_counts = Counter(
         (
             len(row["indices"]),
@@ -537,6 +809,24 @@ def result_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "angle_corner_weighted_upper_bound_range": (
             [min(weighted_corner_bounds), max(weighted_corner_bounds)]
             if weighted_corner_bounds
+            else None
+        ),
+        "base_angle_box_certificate_count": len(base_angle_box_bounds),
+        "base_angle_box_certificate_negative_count": sum(
+            bound < 0.0 for bound in base_angle_box_bounds
+        ),
+        "base_angle_box_certificate_upper_bound_range": (
+            [min(base_angle_box_bounds), max(base_angle_box_bounds)]
+            if base_angle_box_bounds
+            else None
+        ),
+        "reweighted_angle_box_certificate_count": len(reweighted_angle_box_bounds),
+        "reweighted_angle_box_certificate_negative_count": sum(
+            bound < 0.0 for bound in reweighted_angle_box_bounds
+        ),
+        "reweighted_angle_box_certificate_upper_bound_range": (
+            [min(reweighted_angle_box_bounds), max(reweighted_angle_box_bounds)]
+            if reweighted_angle_box_bounds
             else None
         ),
         "shape_counts": [
@@ -579,6 +869,30 @@ def main() -> None:
     parser.add_argument("--starts", type=int, default=40)
     parser.add_argument("--seed", type=int, default=4242)
     parser.add_argument("--margin-threshold", type=float, default=0.02)
+    parser.add_argument(
+        "--angle-opt-starts",
+        type=int,
+        default=-1,
+        help=(
+            "random multistarts for optimizing the fixed weighted-contact "
+            "certificate over the angle box; negative disables this diagnostic"
+        ),
+    )
+    parser.add_argument(
+        "--reweight-angle-samples",
+        type=int,
+        default=-1,
+        help=(
+            "random angle samples, in addition to center and corners, for a "
+            "sampled LP that reweights active contacts; negative disables it"
+        ),
+    )
+    parser.add_argument(
+        "--reweight-angle-opt-starts",
+        type=int,
+        default=64,
+        help="random multistarts for checking the reweighted certificate",
+    )
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
@@ -607,6 +921,9 @@ def main() -> None:
             starts=args.starts,
             seed=args.seed + 1009 * index,
             margin_threshold=args.margin_threshold,
+            angle_opt_starts=args.angle_opt_starts,
+            reweight_angle_samples=args.reweight_angle_samples,
+            reweight_angle_opt_starts=args.reweight_angle_opt_starts,
         )
         for index, core in enumerate(cores)
     ]
@@ -632,6 +949,9 @@ def main() -> None:
         "starts": args.starts,
         "seed": args.seed,
         "margin_threshold": args.margin_threshold,
+        "angle_opt_starts": args.angle_opt_starts,
+        "reweight_angle_samples": args.reweight_angle_samples,
+        "reweight_angle_opt_starts": args.reweight_angle_opt_starts,
         "row_count": len(rows),
         "fixed_axis_center_infeasible_count": len(infeasible),
         "angle_corner_center_infeasible_count": len(corner_infeasible),

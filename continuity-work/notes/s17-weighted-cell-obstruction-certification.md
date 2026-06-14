@@ -549,6 +549,39 @@ small local-core cut currently used by the final sampled obstruction has a
 compact signed-axis Farkas target; the remaining proof work is to intervalize
 these weighted-contact certificates over their angle and center boxes.
 
+The first angle-box optimization pass shows why the certificate weights should
+also be part of the proof object.  Reusing the fixed center-LP dual weights and
+optimizing the resulting weighted signed-margin bound over the whole angle box
+works for `97/99` small cores, but fails for the two weakest triples:
+`[16,118,295]` has optimized upper bound `+0.0002717720090812392`, and
+`[16,118,296]` has optimized upper bound `+0.0000859538598421139`.  A small
+sampled LP over the same active contacts fixes this by choosing contact
+weights against the center/corner angle samples and then optimizing the chosen
+weighted certificate over the continuous angle box:
+
+```bash
+python continuity-work/scripts/audit_s17_core_signed_axis_lp.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --cores-from-cuts \
+  --max-core-size 4 \
+  --starts 40 \
+  --margin-threshold 0.02 \
+  --angle-opt-starts 16 \
+  --reweight-angle-samples 16 \
+  --reweight-angle-opt-starts 48 \
+  --out build/search/s17-all-small-local-cores-reweighted-angle-box-cert.json
+```
+
+In that run the reweighted certificate is negative for `99/99` small cores.
+The optimized upper-bound range is
+`[-0.8838023559206629, -0.0002834389184771524]`; the weakest case remains
+`[16,118,295]`.  The two-contact weights for the weakest triple are about
+`0.623877` on `(16,295,R.v,-)` and `0.376123` on `(16,118,R.u,-)`, giving
+continuous optimized bound `-0.0002834389184771524`.  This is still an
+optimization diagnostic rather than an interval proof, but it identifies the
+right finite certificate data: active signed contacts plus locally reweighted
+nonnegative coefficients, not necessarily the raw center-LP dual vector.
+
 ## Fragile Certification Targets
 
 The smallest sampled capacity slack is `1`.  The first certification targets
