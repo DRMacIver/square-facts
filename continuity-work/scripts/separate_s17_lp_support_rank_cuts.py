@@ -13,7 +13,10 @@ survive the current cuts?
 
 Finally, it can expand the current LP support into geometric roles before
 computing rank.  This tests whether a support-rank cut is just a one-off basis
-artifact or remains valid over nearby cell swaps.
+artifact or remains valid over nearby cell swaps.  A slightly sharper variant
+intersects those expanded support roles with low-coverage bands; this asks
+whether the LP is exploiting a whole geometric low-cost plateau, rather than
+just a single basis support.
 """
 
 from __future__ import annotations
@@ -174,6 +177,22 @@ def main() -> None:
         default="",
         help="comma-separated geometric radii for role-expanded support rank cuts",
     )
+    parser.add_argument(
+        "--role-band-radii",
+        default="",
+        help=(
+            "comma-separated geometric radii for rank cuts on expanded LP "
+            "support roles intersected with robust_lower bands"
+        ),
+    )
+    parser.add_argument(
+        "--role-band-thresholds",
+        default="",
+        help=(
+            "comma-separated robust_lower thresholds for role-band rank cuts; "
+            "used only with --role-band-radii"
+        ),
+    )
     parser.add_argument("--max-cuts-per-iteration", type=int, default=1)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -194,6 +213,8 @@ def main() -> None:
     }
     thresholds = parse_float_list(args.thresholds)
     support_expand_radii = parse_float_list(args.support_expand_radii)
+    role_band_radii = parse_float_list(args.role_band_radii)
+    role_band_thresholds = parse_float_list(args.role_band_thresholds)
 
     iterations = []
     status = "max_iterations"
@@ -242,6 +263,25 @@ def main() -> None:
                     "role_count": len(clusters),
                 }
             )
+        for radius in role_band_radii:
+            clusters = cluster_cells(cells, support, radius)
+            expanded = expand_clusters_to_all_cells(cells, clusters, radius)
+            expanded_union = sorted({index for cluster in expanded for index in cluster})
+            for threshold in role_band_thresholds:
+                raw_candidates.append(
+                    {
+                        "kind": "lp_role_band_rank_cut",
+                        "label": f"support_roles_radius_{radius:g}_robust_lower_le_{threshold:g}",
+                        "indices": [
+                            index
+                            for index in expanded_union
+                            if float(cells[index]["robust_lower"]) <= threshold
+                        ],
+                        "threshold": threshold,
+                        "radius": radius,
+                        "role_count": len(clusters),
+                    }
+                )
         for threshold in thresholds:
             raw_candidates.append(
                 {
@@ -261,11 +301,13 @@ def main() -> None:
         candidate_reports = []
         violated = []
         failed_rank = False
+        seen_candidate_keys = set()
         for candidate in raw_candidates:
             key = tuple(candidate["indices"])
             support_mass = float(sum(float(x[index]) for index in key))
-            if not key or key in cut_by_key:
+            if not key or key in cut_by_key or key in seen_candidate_keys:
                 continue
+            seen_candidate_keys.add(key)
             rank = support_rank(list(key), rows, rhs, args.time_limit)
             report = {
                 "kind": candidate["kind"],

@@ -186,6 +186,33 @@ rank `11`; the same rank `11` persists for radii `0.04`, `0.08`, `0.12`, and
 certificate target than one-off support cuts, but this particular candidate
 family also exhausts far short of the weighted total.
 
+A role-band variant tests the aggregate plateau more directly by intersecting
+expanded LP-support roles with low-coverage bands:
+
+```bash
+python continuity-work/scripts/separate_s17_lp_support_rank_cuts.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --outside-floor 1.267 \
+  --thresholds 0.925,0.95 \
+  --support-expand-radii 0.04,0.08,0.12,0.16,0.24,0.32 \
+  --role-band-radii 0.04,0.08,0.12,0.16,0.24,0.32 \
+  --role-band-thresholds 0.925,0.95,1.0,1.1,1.2,1.267 \
+  --max-cuts-per-iteration 3 \
+  --max-iterations 24 \
+  --out build/search/s17-role-corecuts8-lp-role-band-mixed-rank-cuts24.json
+```
+
+This adds `12` unique cuts before the configured candidate family has no
+further violation, including role-band cuts for the `robust_lower <= 0.95`
+plateau.  The final LP gap is still `-0.25610674288384416`, essentially the
+same as the first role-expanded run.  At the final optimum the best role-band
+candidates have zero violation: the `robust_lower <= 0.95` role bands carry
+LP mass `8` and integer rank `8`, while the full support has mass about
+`11.99213` and rank `12`.  This rules out the simple
+support-role/coverage-band rank family as the missing branchless certificate;
+the next pure-LP attempt needs a different aggregate inequality, not just a
+larger neighborhood or a coarser coverage band around the current support.
+
 ## Adaptive reweighting audit
 
 A different branchless idea is to re-optimize the weighted necessary-point
