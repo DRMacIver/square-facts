@@ -530,6 +530,47 @@ next cut family probably needs to aggregate equivalent local alternatives
 into cluster-level constraints, rather than adding many individual small-core
 cuts one at a time.
 
+Solving the same relaxation as a binary MILP confirms that the remaining gap
+is not only fractional splitting.  With the combined `21` mined small-core
+cuts, the integer optimum at outside floor `1.267` is
+`16.648217614378332`, only slightly above the LP value and still
+`0.34366298022490227` below the weighted total.  The diagnostic
+
+```bash
+python continuity-work/scripts/cut_s17_cell_milp_skeletons.py \
+  build/search/s17-adaptive-cell-refine5-tightpairs-corecuts-combined.json \
+  --outside-floor 1.267 --max-iterations 8 --starts 4 --max-core-size 5 \
+  --time-limit 20 \
+  --out build/search/s17-adaptive-cell-refine5-tightpairs-milpcuts.json
+```
+
+adds two further locally infeasible 3-cell cuts, both variants of the
+`robust_lower_sum = 2.55747072007887` obstruction involving the mid-right
+cell `161`.  After these cuts the best integer skeleton at `T = 1.267` has
+objective `16.661154532702962`, still below the weighted total by
+`0.3307260619002719`, and the local feasibility polish finds a positive
+minimum separating margin.  Rechecking the same selected 12-cell skeleton with
+`8`, `20`, and `50` random restarts gives minimum margins
+`0.00026142838974019256`, `0.000316105241564113`, and
+`0.000561715568291099`, respectively.
+
+The corresponding integer floor profile after these MILP cuts is:
+
+| outside floor `T` | integer lower bound | gap above total weight |
+| --- | ---: | ---: |
+| `1.267` | `16.661154532702962` | `-0.3307260619002719` |
+| `1.30` | `16.82615453270296` | `-0.16572606190027273` |
+| `1.33` | `16.976154532702964` | `-0.015726061900270594` |
+| `1.336` | `17.00615453270296` | `0.01427393809972699` |
+
+Thus the current refine5 weighted-cell obstruction has reached a different
+frontier: there are locally feasible low-coverage 12-cell skeletons in the
+cell model.  To turn the weighted route into an upper-bound proof, the next
+cut must express extension capacity, e.g. show that these 12-cell low-coverage
+skeletons cannot be completed by the remaining five outside placements, or
+replace the broad refine5 cover by coarser cluster variables that retain the
+refine4 `T = 1.267` behavior without admitting the new feasible skeleton.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the

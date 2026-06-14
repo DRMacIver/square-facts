@@ -874,6 +874,15 @@ LP support.  These cuts only lift the refine5 lower bound at outside floor
 proof-mining step should aggregate equivalent cell alternatives into
 cluster-level realizability cuts.
 
+The binary version of the same refine5 cell relaxation gives a useful
+correction: after the mined small-core cuts, the integer optimum at outside
+floor `1.267` is still only `16.6482`, and a MILP skeleton-cut loop finds two
+more 3-cell cuts before reaching a locally feasible 12-cell skeleton with
+objective `16.6612`.  The integer floor profile then crosses near `1.336`.
+So the next obstruction is not merely fractional LP splitting; it must either
+bound the completion capacity of these feasible 12-cell low-coverage
+skeletons or replace the broad cell cover by aggregated cluster variables.
+
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the
 scan found `88` candidate files and `44` coarse contact clusters; the top `30`
