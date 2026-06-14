@@ -219,6 +219,36 @@ slack: e.g. right-side `robust_lower <= 0.925` has mass `1.9375` against rank
 branchless aggregate, though it identifies an all-but-right side plateau that
 could be useful if coupled to extension capacity or stress-chart membership.
 
+The capacity cuts that make the sampled MILP cross are genuinely active, not
+just redundant proof-mining debris.  The report
+`continuity-work/scripts/report_s17_capacity_side_profiles.py`, run as
+
+```bash
+python continuity-work/scripts/report_s17_capacity_side_profiles.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --milp-report build/search/s17-weighted-cell-obstruction-report.json \
+  --json-out build/search/s17-capacity-side-profile-report.json \
+  --md-out build/search/s17-capacity-side-profile-report.md
+```
+
+finds `17` tight completion-capacity cuts at the final sampled MILP support:
+`5/61` cell-index capacity cuts and `12/72` role-capacity cuts.  For
+comparison, only `6/80` local infeasible MILP cores, `1/2` pair cores,
+`1/11` triple cores, and `4/11` sampled role-local cores are tight; the
+`36` whole-skeleton unextendability cuts are not tight at the final support.
+The tight cell-index capacity cuts already mix sides, with aggregate side
+counts left `6`, right `5`, top `9`, and no bottom; the tight role-capacity
+cuts are broader and mix all sides, with aggregate side counts bottom `79`,
+left `68`, right `348`, top `196`.  Their coverage bands are also mixed:
+role-capacity tight supports include `130` cells at `robust_lower <= 0.8`,
+`191` in `(0.8,0.9]`, `45` in `(0.9,0.95]`, and `323` above `0.975`.
+This explains why standalone side-band rank cuts stall: the useful sampled
+obstruction is not "too many low cells on one side", but "these mixed side
+roles leave too little extension capacity".  The next branchless target should
+therefore couple side/band profiles to an extension-capacity inequality, or
+replace sampled capacity cuts by local stress-chart membership cuts for the
+same mixed profiles.
+
 The first role-expanded variant is better but still not enough.  Running:
 
 ```bash
