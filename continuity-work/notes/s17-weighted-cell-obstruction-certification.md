@@ -631,6 +631,45 @@ bounds were conservative.  The sampled completion-capacity side now looks less
 fragile than the thin local-core side, though it still needs uniform
 interval-certified replacements rather than finite-pool coloring evidence.
 
+A later source-aware audit removes the remaining slack-`1` interpretation from
+the whole final cut list.  The capacity audit can now load every
+`finite_pool_capacity_core` cut from the final artifact and follow each cut
+back to the skeleton artifact that supplied its representative occurrences:
+
+```bash
+python continuity-work/scripts/audit_s17_capacity_core_coloring.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --from-cuts \
+  --out build/search/s17-all-capacity-core-coloring-audit.json
+```
+
+This checks all `61` finite-pool capacity cores over `166` source occurrences.
+The strengthened best-slack distribution by minimum occurrence slack is
+`{3: 2, 4: 5, 5: 21, 6: 24, 7: 8, 8: 1}`.  The two weakest capacity cores are
+`[104,301,401,600]` and `[301,401,569,600]`, each with strengthened slack
+range `[3,4]`.
+
+The role-capacity audit also needs source-aware role definitions, because role
+numbers are local to the mining pass that created the cut.  Running
+
+```bash
+python continuity-work/scripts/audit_s17_role_capacity_coloring.py \
+  build/search/s17-adaptive-cell-refine5-role-corecuts8-extensioncuts.json \
+  --from-cuts \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-capacity-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts6-extensioncuts.json \
+  --definition-artifact build/search/s17-adaptive-cell-refine5-role-corecuts7-extensioncuts.json \
+  --out build/search/s17-all-role-capacity-coloring-audit.json
+```
+
+checks all `72` final role-capacity cuts over `488` source occurrences.  The
+strengthened best-slack distribution is
+`{3: 1, 4: 5, 5: 8, 6: 19, 7: 21, 8: 8, 9: 10}`.  The weakest role-capacity
+cut is final position `214`, with roles `[8,9,10,11]` in the
+`role-corecuts7` role system and strengthened slack range `[3,4]`.  Thus the
+completion-capacity layer is not currently the numerically fragile part of the
+sampled obstruction; its remaining gap is proof format, not slack.
+
 The smallest local margins are also thin.  The closest sampled local-core
 failures are:
 

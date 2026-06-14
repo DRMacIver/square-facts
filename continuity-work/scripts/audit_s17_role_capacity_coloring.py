@@ -45,6 +45,69 @@ def parse_role_sets(text: str) -> list[tuple[int, ...]]:
     return result
 
 
+def source_paths(source: Any) -> list[Path]:
+    if source is None:
+        return []
+    if isinstance(source, list):
+        return [Path(path) for path in source]
+    return [Path(str(source))]
+
+
+def role_sets_from_cuts(
+    payload: dict[str, Any],
+    definition_payloads: list[tuple[Path, dict[str, Any]]],
+) -> list[dict[str, Any]]:
+    targets = []
+    by_key: dict[tuple[tuple[int, ...], tuple[Path, ...]], dict[str, Any]] = {}
+    for position, cut in enumerate(payload.get("joint_incompatibility_cuts", [])):
+        if cut.get("kind") != "finite_pool_role_capacity":
+            continue
+        roles = tuple(int(role) for role in cut.get("roles", []))
+        if not roles:
+            continue
+        indices = [int(index) for index in cut.get("indices", [])]
+        definitions = []
+        for path, definition_payload in definition_payloads:
+            for mined_cut in definition_payload.get("role_capacity_cut_mining", {}).get(
+                "new_cuts", []
+            ):
+                if mined_cut.get("roles") == list(roles) and mined_cut.get("indices") == indices:
+                    definitions.append(path)
+                    break
+        sources = tuple(definitions or source_paths(cut.get("source")))
+        key = (roles, sources)
+        if key in by_key:
+            by_key[key]["source_cut_positions"].append(position)
+            continue
+        row = {
+            "roles": roles,
+            "source_artifacts": list(sources),
+            "source_cut_positions": [position],
+        }
+        by_key[key] = row
+        targets.append(row)
+    return targets
+
+
+def role_clusters_for_payload(
+    payload: dict[str, Any],
+    cluster_radius: float,
+    expand_roles: bool,
+) -> list[list[int]]:
+    mining = payload.get("role_capacity_cut_mining", {})
+    if mining.get("roles"):
+        return [
+            [int(index) for index in role["indices"]]
+            for role in sorted(mining["roles"], key=lambda row: int(row["role"]))
+        ]
+    cells = payload["cells"]
+    selected = collect_selected_indices([payload])
+    clusters = cluster_cells(cells, selected, cluster_radius)
+    if expand_roles:
+        clusters = expand_clusters_to_all_cells(cells, clusters, cluster_radius)
+    return clusters
+
+
 def incompatibility_adjacency(rows: list[dict[str, float]], tol: float) -> list[int]:
     n = len(rows)
     adj = [0] * n
@@ -133,7 +196,32 @@ def bounds_for_rows(rows: list[dict[str, float]], tol: float) -> dict[str, int]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("milp_skeletons", nargs="+", type=Path)
-    parser.add_argument("--roles", required=True, help="semicolon-separated role sets, e.g. 8,9,10,11;7,8,9,10,11")
+    parser.add_argument(
+        "--roles",
+        default="",
+        help="semicolon-separated role sets, e.g. 8,9,10,11;7,8,9,10,11",
+    )
+    parser.add_argument(
+        "--from-cuts",
+        action="store_true",
+        help="Audit all unique finite_pool_role_capacity role sets in the input artifact.",
+    )
+    parser.add_argument(
+        "--max-targets",
+        type=int,
+        default=None,
+        help="Optional cap on loaded targets after sorting by cut position.",
+    )
+    parser.add_argument(
+        "--definition-artifact",
+        action="append",
+        type=Path,
+        default=[],
+        help=(
+            "Artifact whose role_capacity_cut_mining.new_cuts define source-local "
+            "role IDs; may be repeated. The input artifact is always included."
+        ),
+    )
     parser.add_argument("--pool", type=Path, default=DEFAULT_POOL)
     parser.add_argument("--weights", type=Path, default=DEFAULT_WEIGHTS)
     parser.add_argument("--cluster-radius", type=float, default=0.16)
@@ -144,47 +232,105 @@ def main() -> None:
     args = parser.parse_args()
 
     payloads = [json.loads(path.read_text()) for path in args.milp_skeletons]
-    cells = payloads[0]["cells"]
-    selected = collect_selected_indices(payloads)
-    clusters = cluster_cells(cells, selected, args.cluster_radius)
-    if not args.no_expand_roles:
-        clusters = expand_clusters_to_all_cells(cells, clusters, args.cluster_radius)
-    role_by_index = {
-        index: role for role, cluster in enumerate(clusters) for index in cluster
-    }
-    iterations = unextendable_iterations(payloads)
+    payload_cache = dict(zip(args.milp_skeletons, payloads))
     pool = load_pool(args.pool)
     points, weights = load_weights(args.weights)
 
-    role_sets = parse_role_sets(args.roles)
+    role_targets = [
+        {
+            "roles": roles,
+            "source_artifacts": list(args.milp_skeletons),
+            "source_cut_positions": [],
+        }
+        for roles in parse_role_sets(args.roles)
+    ]
+    if args.from_cuts:
+        definition_payloads = [(path, payload_cache[path]) for path in args.milp_skeletons]
+        for path in args.definition_artifact:
+            if path not in payload_cache:
+                payload_cache[path] = json.loads(path.read_text())
+            definition_payloads.append((path, payload_cache[path]))
+        existing = {
+            (target["roles"], tuple(target["source_artifacts"]))
+            for target in role_targets
+        }
+        for target in role_sets_from_cuts(payloads[-1], definition_payloads):
+            key = (target["roles"], tuple(target["source_artifacts"]))
+            if key not in existing:
+                role_targets.append(target)
+                existing.add(key)
+    if args.max_targets is not None:
+        role_targets = role_targets[: args.max_targets]
+    if not role_targets:
+        raise SystemExit("no role sets supplied; use --roles or --from-cuts")
     reports = []
-    for roles in role_sets:
+    for target in role_targets:
+        roles = target["roles"]
         occurrence_rows = []
         needed = args.target - len(roles)
-        for position, iteration in enumerate(iterations):
-            iteration_roles = set(iteration_role_set(iteration, role_by_index))
-            if not set(roles).issubset(iteration_roles):
-                continue
-            placed = representative_positions(iteration, roles, role_by_index)
-            rows = extension_rows(placed, pool, points, weights, args.tol)
-            bounds = bounds_for_rows(rows, args.tol)
-            occurrence_rows.append(
-                {
-                    "position": position,
-                    "selected_indices": iteration.get("selected_indices"),
-                    "compatible_pool_count": len(rows),
-                    "bounds": bounds,
-                    "best_bound": min(bounds.values()),
-                    "needed_extension_count": needed,
-                    "best_slack": needed - min(bounds.values()),
-                }
+        sources = target["source_artifacts"] or list(args.milp_skeletons)
+        role_indices_by_source = []
+        for source in sources:
+            if source not in payload_cache:
+                payload_cache[source] = json.loads(source.read_text())
+            payload = payload_cache[source]
+            cells = payload["cells"]
+            clusters = role_clusters_for_payload(
+                payload,
+                args.cluster_radius,
+                expand_roles=not args.no_expand_roles,
             )
+            if max(roles, default=-1) >= len(clusters):
+                continue
+            role_by_index = {
+                index: role for role, cluster in enumerate(clusters) for index in cluster
+            }
+            role_indices_by_source.extend(
+                index for role in roles for index in clusters[role]
+            )
+            occurrence_sources = [
+                Path(path)
+                for path in payload.get("role_capacity_cut_mining", {}).get(
+                    "milp_skeletons", [str(source)]
+                )
+            ]
+            for occurrence_source in occurrence_sources:
+                if occurrence_source not in payload_cache:
+                    payload_cache[occurrence_source] = json.loads(
+                        occurrence_source.read_text()
+                    )
+                iterations = unextendable_iterations([payload_cache[occurrence_source]])
+                for position, iteration in enumerate(iterations):
+                    try:
+                        iteration_roles = set(iteration_role_set(iteration, role_by_index))
+                    except KeyError:
+                        continue
+                    if not set(roles).issubset(iteration_roles):
+                        continue
+                    placed = representative_positions(iteration, roles, role_by_index)
+                    rows = extension_rows(placed, pool, points, weights, args.tol)
+                    bounds = bounds_for_rows(rows, args.tol)
+                    occurrence_rows.append(
+                        {
+                            "role_source": str(source),
+                            "source": str(occurrence_source),
+                            "position": position,
+                            "selected_indices": iteration.get("selected_indices"),
+                            "compatible_pool_count": len(rows),
+                            "bounds": bounds,
+                            "best_bound": min(bounds.values()),
+                            "needed_extension_count": needed,
+                            "best_slack": needed - min(bounds.values()),
+                        }
+                    )
         best_bounds = [row["best_bound"] for row in occurrence_rows]
         original_bounds = [row["bounds"]["original"] for row in occurrence_rows]
-        role_indices = sorted({index for role in roles for index in clusters[role]})
+        role_indices = sorted(set(role_indices_by_source))
         reports.append(
             {
                 "roles": list(roles),
+                "source_cut_positions": target["source_cut_positions"],
+                "source_artifacts": [str(path) for path in sources],
                 "indices": role_indices,
                 "role_count": len(roles),
                 "occurrence_count": len(occurrence_rows),
@@ -210,6 +356,8 @@ def main() -> None:
         "pool": str(args.pool),
         "weights": str(args.weights),
         "cluster_radius": args.cluster_radius,
+        "from_cuts": args.from_cuts,
+        "max_targets": args.max_targets,
         "role_sets": reports,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
