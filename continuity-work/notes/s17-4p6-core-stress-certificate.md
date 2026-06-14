@@ -358,6 +358,27 @@ bounds almost to zero; that graph has maximum clique size `11` and is useful
 mainly as a warning that refinement cells should preserve no-loss or
 near-no-loss coverage, not merely positive coverage.
 
+Auditing these cells against the full combined finite pool shows that the
+current anchors are a good start but not yet a cover.  Running
+
+```bash
+python continuity-work/scripts/audit_s17_adaptive_cell_pool_coverage.py \
+  build/search/s17-adaptive-low-coverage-cell-probe-wide.json \
+  --choice no-loss \
+  --out build/search/s17-adaptive-cell-pool-coverage-no-loss.json
+```
+
+covers `21/32` pool placements with coverage at most `0.56`, `29/58` with
+coverage at most `0.8`, and only `39/659` with coverage at most `1.0`.
+Using the largest positive cells instead covers `28/32`, `36/58`, and
+`70/659` at the same thresholds, but those cells have much weaker robust
+weights.  The uncovered `0.5558801509841148` placements are still in the same
+boundary-hole family, e.g. near `(x,y,theta) =
+(3.1113199763530597, 3.860376877602039, 1.5402530648849957)`.  This gives a
+concrete next refinement loop: add uncovered low-coverage pool placements as
+new adaptive-cell anchors, keep no-loss or near-no-loss cells where possible,
+and rerun the compatibility audit.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the
