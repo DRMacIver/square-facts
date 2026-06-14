@@ -571,6 +571,43 @@ skeletons cannot be completed by the remaining five outside placements, or
 replace the broad refine5 cover by coarser cluster variables that retain the
 refine4 `T = 1.267` behavior without admitting the new feasible skeleton.
 
+The extension-capacity diagnostic
+
+```bash
+python continuity-work/scripts/audit_s17_milp_skeleton_extension.py \
+  build/search/s17-adaptive-cell-refine5-tightpairs-milpcuts.json \
+  --out build/search/s17-milp-skeleton-extension-refine5-tightpairs.json
+```
+
+checks each locally polished MILP skeleton against the combined finite pool.
+For all three recorded skeletons in
+`build/search/s17-adaptive-cell-refine5-tightpairs-milpcuts.json`, including
+the final locally feasible one, the number of sampled pool placements
+compatible with all selected squares is `0`, so the sampled extension clique
+size is also `0`.
+
+The MILP cutter now has a `--cut-unextendable` mode, which adds a no-good cut
+when a locally feasible integer skeleton cannot be extended far enough inside
+the finite pool:
+
+```bash
+python continuity-work/scripts/cut_s17_cell_milp_skeletons.py \
+  build/search/s17-adaptive-cell-refine5-tightpairs-corecuts-combined.json \
+  --outside-floor 1.267 --max-iterations 8 --starts 4 --max-core-size 5 \
+  --time-limit 20 --cut-unextendable \
+  --out build/search/s17-adaptive-cell-refine5-tightpairs-extensioncuts.json
+```
+
+This run adds the two earlier local infeasibility cuts plus six
+finite-pool-unextendable 12-skeleton cuts.  The best objective remains
+`16.661154532702962` at outside floor `1.267`: the MILP keeps finding
+near-equivalent unextendable skeletons.  Their unextendable skeleton cuts share
+the six cell indices `[104, 301, 382, 401, 569, 600]`; using the polished
+positions from the six runs, this common core has sampled extension clique
+size only `5` or `6`, while it would need `11` further placements to reach
+`17`.  This suggests a stronger next cut family: finite-pool completion cuts
+for small common cores or clusters, not just whole selected 12-skeletons.
+
 ## Fixed-Support Stress
 
 For the structured 15-core sign chart, the current stress certificate uses the

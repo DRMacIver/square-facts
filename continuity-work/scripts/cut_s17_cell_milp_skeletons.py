@@ -22,6 +22,14 @@ import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 
 from cut_s17_cell_skeleton_lp import check_skeleton
+from audit_s17_milp_skeleton_extension import (
+    DEFAULT_POOL,
+    extension_clique,
+    extension_rows,
+    load_pool,
+    load_weights,
+    placed_from_solution,
+)
 from lp_s17_adaptive_cell_cover import (
     DEFAULT_WEIGHTS,
     load_total_weight,
@@ -138,12 +146,17 @@ def main() -> None:
     parser.add_argument("--feasible-tol", type=float, default=1.0e-5)
     parser.add_argument("--max-core-size", type=int, default=5)
     parser.add_argument("--time-limit", type=float, default=20.0)
+    parser.add_argument("--cut-unextendable", action="store_true")
+    parser.add_argument("--pool", type=Path, default=DEFAULT_POOL)
+    parser.add_argument("--extension-tol", type=float, default=1.0e-9)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
     payload = json.loads(args.compatibility.read_text())
     cells = payload["cells"]
     total_weight = load_total_weight(args.weights)
+    pool = load_pool(args.pool) if args.cut_unextendable else []
+    points_weights = load_weights(args.weights) if args.cut_unextendable else None
     incompat = payload_incompatibility(payload, cells)
     family_cliques = maximal_cliques(incompat)
     rows, rhs = rows_from_family_cuts(family_cliques, len(cells))
@@ -187,6 +200,51 @@ def main() -> None:
         record["selected_indices"] = selected
         record["feasibility"] = feasibility
         if feasibility["min_margin"] >= -args.feasible_tol:
+            if args.cut_unextendable:
+                assert points_weights is not None
+                placed = placed_from_solution(feasibility["solution"])
+                extension_candidates = extension_rows(
+                    placed,
+                    pool,
+                    points_weights[0],
+                    points_weights[1],
+                    args.extension_tol,
+                )
+                extension = (
+                    extension_clique(extension_candidates, args.extension_tol)
+                    if extension_candidates
+                    else []
+                )
+                record["extension"] = {
+                    "pool": str(args.pool),
+                    "compatible_pool_count": len(extension_candidates),
+                    "max_extension_clique_size": len(extension),
+                    "needed_extension_count": int(args.target - round(milp_row["cell_mass"])),
+                }
+                if len(extension) + round(milp_row["cell_mass"]) >= args.target:
+                    status = "locally_feasible_extendable_integer_skeleton"
+                    iterations.append(record)
+                    break
+                indices = selected
+                key = tuple(sorted(indices))
+                cut = {
+                    "indices": list(key),
+                    "rhs": len(key) - 1,
+                    "kind": "finite_pool_unextendable_milp_skeleton",
+                    "source_iteration": iteration,
+                    "compatible_pool_count": len(extension_candidates),
+                    "max_extension_clique_size": len(extension),
+                    "needed_extension_count": int(args.target - round(milp_row["cell_mass"])),
+                    "robust_lower_sum": float(
+                        sum(cells[index]["robust_lower"] for index in key)
+                    ),
+                }
+                cut_by_key.setdefault(key, cut)
+                rows.append(cut_row(list(key), len(cells)))
+                rhs.append(float(len(key) - 1))
+                record["added_cut"] = cut
+                iterations.append(record)
+                continue
             status = "locally_feasible_integer_skeleton"
             iterations.append(record)
             break
@@ -226,6 +284,8 @@ def main() -> None:
         "compatibility": str(args.compatibility),
         "weights": str(args.weights),
         "outside_floor": args.outside_floor,
+        "cut_unextendable": args.cut_unextendable,
+        "pool": None if not args.cut_unextendable else str(args.pool),
         "target": args.target,
         "total_weight": total_weight,
         "initial_family_cut_count": len(family_cliques),

@@ -883,6 +883,15 @@ So the next obstruction is not merely fractional LP splitting; it must either
 bound the completion capacity of these feasible 12-cell low-coverage
 skeletons or replace the broad cell cover by aggregated cluster variables.
 
+The first finite-pool completion audit supports that direction: the locally
+feasible 12-cell skeletons found by the MILP have zero compatible extensions
+in the combined sampled pool.  Adding whole-skeleton unextendability cuts does
+not move the objective, because near-equivalent variants remain; however, the
+unextendable variants share a six-cell core whose sampled extension clique is
+only `5` or `6`, far below the `11` needed to complete to `17`.  This points
+to small-core or cluster-level completion-capacity cuts as the next concrete
+target.
+
 A scratch scan of saved 17-square search outputs supports focusing on this
 motif.  With deficit cutoff `0.015` and active-contact tolerance `1e-5`, the
 scan found `88` candidate files and `44` coarse contact clusters; the top `30`
