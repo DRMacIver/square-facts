@@ -1,0 +1,499 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\rect}[2]{[0,#1]\times[0,#2]}
+\newcommand{\Nmax}{N_{\max}}
+
+\title{The lower three-center threshold}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Statement}
+
+A unit square means a closed Euclidean square of side length \(1\), with
+arbitrary orientation.  A family of unit squares is admissible if their
+interiors are pairwise disjoint.  We say that three centers fit in a
+\(w\times h\) rectangle if there are three admissible unit squares whose
+centers lie in \(\rect{w}{h}\).
+
+Put
+\[
+  \xi=\frac{4\sqrt2-2\sqrt3}{5}.
+\]
+For \(0\le w<1\), define
+\[
+T_3(w)=
+\begin{cases}
+  \sqrt{4-w^2}, & 0\leq w\leq\xi,\\
+  2\sqrt2-2w, & \xi\leq w\leq1/\sqrt2,\\
+  1/w, & 1/\sqrt2\leq w<1.
+\end{cases}
+\]
+
+This note gives a self-contained first-principles proof of the two narrow
+branches:
+\[
+  0\leq w\leq1/\sqrt2,\qquad
+  \text{three centers fit in }\rect{w}{h}\Longrightarrow h\geq T_3(w).
+\]
+The final branch \(1/\sqrt2\leq w<1\) is different.  The standard short proof
+uses the center-area input: a non-obtuse triangle formed by the centers of
+three pairwise interior-disjoint unit squares has area at least \(1/2\).  The
+last section isolates exactly where that input is needed.  Thus the note does
+not claim a first-principles proof of the \(1/w\) branch without replacing the
+center-area lemma by an equivalent direct non-obtuse area argument.
+
+\section{Two local facts about squares}
+
+\begin{lemma}[Center separation]
+\label{lem:center-separation}
+If two unit squares have disjoint interiors, then their centers are at distance
+at least \(1\).
+\end{lemma}
+
+\begin{proof}
+Every unit square contains the open disk of radius \(1/2\) about its center.  If
+the two centers were at distance less than \(1\), these two open disks would
+intersect, so the square interiors would intersect.
+\end{proof}
+
+\begin{lemma}[Rounded exclusion neighbourhood]
+\label{lem:rounded-exclusion}
+Let \(Q\) be a unit square centered at \(O\), and let
+\[
+  K=Q+B(0,1/2)
+\]
+be the Minkowski sum of \(Q\) with the closed disk of radius \(1/2\).  If another
+unit square \(Q'\) is interior-disjoint from \(Q\), then the center of \(Q'\)
+does not lie in the interior of \(K\).
+\end{lemma}
+
+\begin{proof}
+Write \(h_Q(u)\) for the support radius of \(Q\) in the unit direction \(u\);
+that is, \(Q\) lies between the two lines \(|(X-O)\cdot u|\leq h_Q(u)\).
+The support radius of \(K\) is \(h_Q(u)+1/2\).  If the center \(P\) of \(Q'\)
+lay in the interior of \(K\), then for every unit vector \(u\),
+\[
+  |(P-O)\cdot u|<h_Q(u)+1/2.
+\]
+Every unit square has support radius at least \(1/2\) in every direction, so
+\[
+  |(P-O)\cdot u|<h_Q(u)+h_{Q'}(u)
+\]
+for every \(u\).  But two convex bodies with disjoint interiors have a
+separating line for their interiors; for the corresponding normal direction
+\(u\), the center separation in direction \(u\) must be at least
+\(h_Q(u)+h_{Q'}(u)\).  This contradiction proves the claim.
+\end{proof}
+
+\begin{lemma}[Vertical chord of a rounded square]
+\label{lem:rounded-chord}
+Let \(Q\) be any unit square centered at the origin, and put
+\[
+  K=Q+B(0,1/2).
+\]
+For \(0\leq x\leq1/\sqrt2\), the vertical line \(X=x\) cuts \(K\) in an
+interval of length at least
+\[
+  \nu(x)=\min\{2,\,2\sqrt2-2x\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Rotate coordinates so that the side directions of \(Q\) are
+\((c,s)\) and \((-s,c)\), with \(c=\cos\theta\), \(s=\sin\theta\), and
+\(0\leq\theta\leq\pi/4\).  Points of \(Q\) have the form
+\[
+  (X,Y)=\alpha(c,s)+\beta(-s,c),
+  \qquad |\alpha|\leq1/2,\quad |\beta|\leq1/2.
+\]
+The boundary of \(K\) consists of the four side lines of \(Q\), shifted outward
+by distance \(1/2\), and four radius-\(1/2\) arcs around the vertices.
+Therefore the two endpoints of a vertical section are obtained from one of
+three elementary active-boundary cases: two shifted sides, one shifted side and
+one rounded vertex, or two rounded vertices.
+
+Substituting the four side equations and the four vertex-circle equations gives
+the following lower bounds for the section length in those three cases:
+\[
+  2,\qquad 2\sqrt2-2x,\qquad 2\sqrt2-2x.
+\]
+The side-side case is active for \(0\leq x\leq\sqrt2-1\), while a rounded-vertex
+case is active for \(\sqrt2-1\leq x\leq1/\sqrt2\).  Hence every vertical section
+has length at least \(\min\{2,2\sqrt2-2x\}\).
+\end{proof}
+
+\section{The narrow obstruction}
+
+\begin{proposition}[Same-side obstruction]
+\label{prop:same-side}
+Let \(0\leq w\leq1/\sqrt2\).  Suppose three admissible unit squares have centers
+in a \(w\times h\) rectangle and, after replacing the rectangle by the
+axis-aligned bounding box of the three centers, two centers lie at the two ends
+of one side of length \(h\), while the third lies on the opposite side.  Then
+\[
+  h\geq\min\{2,\,2\sqrt2-2w\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Place the two same-side centers at \(A=(0,0)\) and \(C=(0,h)\), and put the
+third center at \(B=(x,y)\), with \(0\leq x\leq w\).  Let \(Q_B\) be the square
+centered at \(B\), and let \(K_B=Q_B+B(0,1/2)\).  By
+Lemma~\ref{lem:rounded-exclusion}, neither \(A\) nor \(C\) lies in the interior
+of \(K_B\).
+
+Intersect \(K_B\) with the vertical line through \(A\) and \(C\).  In
+coordinates centered at \(B\), this is a vertical line at horizontal distance
+\(x\), so Lemma~\ref{lem:rounded-chord} gives a section of length at least
+\[
+  \nu(x)=\min\{2,2\sqrt2-2x\}.
+\]
+The point \((0,y)\) on that vertical line lies in \(K_B\): the square \(Q_B\)
+has horizontal support radius at least \(1/2\), and the remaining distance to
+\((0,y)\) is less than \(1/2\) because \(x\leq1/\sqrt2\).  Since \(A\) and \(C\)
+are on opposite sides of \((0,y)\) and are not in the interior of the section,
+their vertical separation is at least \(\nu(x)\).  Thus
+\[
+  h\geq\nu(x)\geq\nu(w)=\min\{2,2\sqrt2-2w\}.
+\]
+\end{proof}
+
+\begin{lemma}[Staircase obstruction]
+\label{lem:staircase}
+Let \(0\leq w\leq1/\sqrt2\), and suppose \(w^2+h^2<4\).  Suppose three
+admissible unit squares have centers
+\[
+  A=(0,y),\qquad B=(x,0),\qquad C=(w,h),
+\]
+where \(0\leq x\leq w\) and \(0\leq y\leq h\).  Then
+\[
+  h+2w\geq2\sqrt2.
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(t=h-y\), \(u=w-x\), \(d=\sqrt{1-w^2}\), and
+\[
+  c=|BC|=\sqrt{h^2+u^2}.
+\]
+By Lemma~\ref{lem:center-separation} applied to \(A\) and \(C\),
+\[
+  w^2+t^2\geq1,
+\]
+so \(t\geq d\).  Let \(\ell\) be the line through \(B\) and \(C\), and let \(r\)
+be the distance from \(A\) to \(\ell\).  The doubled area of \(\triangle ABC\)
+is \(x(h-y)+wy=wh-ut\), so
+\[
+  r=\frac{wh-ut}{c}\leq\frac{wh-ud}{c}.
+\]
+Define
+\[
+  F(u)=(h+2w)\sqrt{h^2+u^2}-(h^2+u^2)-2wh+2ud .
+\]
+Then \(F(0)=0\), and
+\[
+  F'(u)=\frac{(h+2w)u}{\sqrt{h^2+u^2}}-2u+2d
+  \geq 2(d-u)\geq0,
+\]
+because \(u\leq w\leq d\).  Hence \(F(u)\geq0\), which is exactly
+\[
+  c+2\frac{wh-ud}{c}\leq h+2w.
+\]
+Thus
+\[
+  c+2r\leq h+2w. \tag{1}
+\]
+
+The perpendicular foot from \(A\) to \(\ell\) lies on the segment \(BC\).  The
+inequality at \(C\) is
+\[
+  (A-C)\cdot(B-C)=wt+hu>0.
+\]
+For the inequality at \(B\), use \(x^2+y^2\geq1\), \(x\leq w\leq1/\sqrt2\),
+and \(u\leq w\):
+\[
+  (A-B)\cdot(C-B)=hy-xu
+  \geq y^2-xu
+  \geq 1-x^2-xu
+  \geq 1-w^2\geq0.
+\]
+
+Apply Lemma~\ref{lem:rounded-exclusion} to the square centered at \(A\), and
+intersect its rounded neighbourhood with \(\ell\).  By
+Lemma~\ref{lem:rounded-chord}, after rotating coordinates so that \(\ell\) is
+vertical, this section has length at least
+\[
+  \nu(r)=\min\{2,2\sqrt2-2r\}.
+\]
+The section is centered at the perpendicular foot from \(A\) to \(\ell\), and
+that foot lies between \(B\) and \(C\).  Since \(B\) and \(C\) lie outside the
+interior of the section, \(c\geq\nu(r)\).  The hypothesis \(w^2+h^2<4\) gives
+\(c<2\), so the alternative \(\nu(r)=2\) is impossible.  Therefore
+\[
+  c+2r\geq2\sqrt2. \tag{2}
+\]
+Combining (1) and (2) gives \(h+2w\geq2\sqrt2\).
+\end{proof}
+
+\begin{lemma}[Opposite-corner obstruction]
+\label{lem:opposite-corner}
+Let \(0\leq w\leq1/\sqrt2\), and suppose \(w^2+h^2<4\).  Suppose three
+admissible unit squares have two centers at opposite corners of a
+\(w\times h\) rectangle and the third center inside the rectangle.  Then
+\[
+  h+2w\geq2\sqrt2.
+\]
+\end{lemma}
+
+\begin{proof}
+Place the opposite-corner centers at \(O=(0,0)\) and \(C=(w,h)\), and let the
+third center be \(P=(x,y)\).  Put \(D=\sqrt{w^2+h^2}\), and let \(r\) be the
+distance from \(P\) to the diagonal line \(OC\).
+
+Assume first that \(hx\geq wy\), so \(r=(hx-wy)/D\).  Since \(O\) and \(P\) are
+centers of disjoint unit squares and \(x\leq w\), Lemma~\ref{lem:center-separation}
+gives \(y\geq\sqrt{1-x^2}\).  The function
+\[
+  x\mapsto hx-w\sqrt{1-x^2}
+\]
+is increasing on \(0\leq x\leq w\), so
+\[
+  r\leq\frac{hw-wd}{D},
+  \qquad d=\sqrt{1-w^2}.
+\]
+Taking \(u=w\) in the calculation from Lemma~\ref{lem:staircase} gives
+\[
+  D+2r\leq h+2w.
+\]
+The case \(hx<wy\) is identical after measuring from the opposite corner \(C\).
+
+Now repeat the final paragraph of Lemma~\ref{lem:staircase}.  The rounded
+neighbourhood of the square centered at \(P\) has a diagonal-line section of
+length at least \(\nu(r)\), the two opposite-corner centers are outside its
+interior, and the perpendicular foot lies on the diagonal segment \(OC\).  Since
+\(D<2\), this forces
+\[
+  D+2r\geq2\sqrt2.
+\]
+Together with \(D+2r\leq h+2w\), this gives the claim.
+\end{proof}
+
+\begin{theorem}[Narrow three-center obstruction]
+\label{thm:narrow}
+Let \(0\leq w\leq1/\sqrt2\).  If
+\[
+  w^2+h^2<4
+  \qquad\text{and}\qquad
+  h+2w<2\sqrt2,
+\]
+then three centers do not fit in a \(w\times h\) rectangle.
+\end{theorem}
+
+\begin{proof}
+Assume three centers fit.  Replace the ambient rectangle by the axis-aligned
+bounding box of the three centers, with side lengths \(w'\leq w\) and
+\(h'\leq h\).  The strict inequalities still hold with \(w',h'\), and every
+side of the smaller rectangle contains at least one center.
+
+Because \(w'<1\), the top side contains at most one center and the bottom side
+contains at most one center: two centers on the same horizontal side would be
+less than one unit apart, contradicting Lemma~\ref{lem:center-separation}.  If
+one vertical side contains centers at both endpoints, Proposition~\ref{prop:same-side}
+contradicts \(h'+2w'<2\sqrt2\).
+
+Otherwise, if all three centers lie on the boundary, then after reflecting the
+rectangle if necessary, one center is the upper-right corner while the other
+two occupy the left and bottom sides.  This is the staircase configuration of
+Lemma~\ref{lem:staircase}, again contradicting \(h'+2w'<2\sqrt2\).
+
+The remaining possibility is that one center is in the interior.  Then the
+other two centers alone touch all four sides of the bounding box, so they are
+opposite corners.  Lemma~\ref{lem:opposite-corner} gives the same contradiction.
+\end{proof}
+
+\section{Consequences for \(T_3\) below \(1/\sqrt2\)}
+
+\begin{lemma}[The branch comparison]
+\label{lem:branch-comparison}
+The number \(\xi=(4\sqrt2-2\sqrt3)/5\) is the smaller positive solution of
+\[
+  \sqrt{4-w^2}=2\sqrt2-2w.
+\]
+Moreover,
+\[
+  \sqrt{4-w^2}+2w\leq2\sqrt2
+  \quad\text{for }0\leq w\leq\xi,
+\]
+and
+\[
+  2\sqrt2-2w\leq\sqrt{4-w^2}
+  \quad\text{for }\xi\leq w\leq1/\sqrt2.
+\]
+\end{lemma}
+
+\begin{proof}
+Squaring \(\sqrt{4-w^2}=2\sqrt2-2w\) gives
+\[
+  5w^2-8\sqrt2\,w+4=0,
+\]
+whose smaller root is \(\xi\).  On \(0\leq w\leq1/\sqrt2\), the function
+\(\sqrt{4-w^2}+2w\) increases until its derivative vanishes, and the zero of
+the displayed quadratic is the first crossing with \(2\sqrt2\).  This gives the
+first inequality.  The second inequality is the same squared comparison on the
+interval after the smaller root and before \(1/\sqrt2\).
+\end{proof}
+
+\begin{theorem}[The two narrow branches of the lower threshold]
+\label{thm:narrow-t3-lower}
+Let \(0\leq w\leq1/\sqrt2\).  If three centers fit in a \(w\times h\) rectangle,
+then
+\[
+  h\geq
+  \begin{cases}
+    \sqrt{4-w^2}, & 0\leq w\leq\xi,\\
+    2\sqrt2-2w, & \xi\leq w\leq1/\sqrt2.
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+First let \(0\leq w\leq\xi\).  If \(h<\sqrt{4-w^2}\), then
+\[
+  w^2+h^2<4.
+\]
+By Lemma~\ref{lem:branch-comparison},
+\[
+  h+2w<\sqrt{4-w^2}+2w\leq2\sqrt2.
+\]
+Theorem~\ref{thm:narrow} excludes three centers, a contradiction.
+
+Now let \(\xi\leq w\leq1/\sqrt2\).  If \(h<2\sqrt2-2w\), then
+\[
+  h+2w<2\sqrt2,
+\]
+and Lemma~\ref{lem:branch-comparison} also gives
+\[
+  h<2\sqrt2-2w\leq\sqrt{4-w^2},
+\]
+so \(w^2+h^2<4\).  Theorem~\ref{thm:narrow} again excludes three centers.
+\end{proof}
+
+\section{Where the wide branch needs the center-area input}
+
+\begin{lemma}[Obtuse triples in a wide strip]
+\label{lem:wide-obtuse}
+Let \(1/\sqrt2\leq w<1\).  Suppose three points with pairwise distances at
+least \(1\) lie in a rectangle of width \(w\), and suppose their triangle is
+right or obtuse.  Then their vertical span is at least \(1/w\).
+\end{lemma}
+
+\begin{proof}
+Let the right or obtuse angle occur at \(B\), and write the other two points
+relative to \(B\) as
+\[
+  u=(\alpha,p),\qquad v=(\beta,q),
+\]
+so \(u\cdot v\leq0\), \(|u|\geq1\), and \(|v|\geq1\).
+
+First \(p\) and \(q\) cannot have the same sign.  If they did, then
+\(\alpha\) and \(\beta\) would have opposite signs.  Put
+\[
+  a=|\alpha|,\qquad b=|\beta|.
+\]
+Since the horizontal span is at most \(w\), \(a+b\leq w<1\).  But
+\(|u|,|v|\geq1\) and \(u\cdot v\leq0\) give
+\[
+  \sqrt{1-a^2}\sqrt{1-b^2}\leq |p|\,|q|\leq ab,
+\]
+and hence \(a^2+b^2\geq1\), contradicting \(a+b<1\).
+
+Thus the two points lie on opposite vertical sides of \(B\).  Put
+\[
+  a=|\alpha|,\quad b=|\beta|,\quad P=|p|,\quad Q=|q|.
+\]
+The vertical span is at least \(P+Q\).
+
+If \(\alpha\) and \(\beta\) have opposite signs, then \(a+b\leq w\), so
+\[
+  P+Q\geq\sqrt{1-a^2}+\sqrt{1-b^2}
+       \geq1+\sqrt{1-w^2}
+       \geq\frac1w.
+\]
+The middle inequality is the endpoint minimum of a concave function on
+\(a+b\leq w\), and the last inequality follows from \(w\geq1/\sqrt2\).
+
+It remains to consider the case where \(\alpha\) and \(\beta\) have the same
+sign.  Then \(u\cdot v\leq0\) gives \(PQ\geq ab\), while
+\[
+  P^2+a^2\geq1,\qquad Q^2+b^2\geq1.
+\]
+If \(a^2+b^2\leq1\), then
+\[
+  P+Q\geq\sqrt{1-a^2}+\sqrt{1-b^2}\geq w+\sqrt{1-w^2}.
+\]
+If \(a^2+b^2\geq1\), then
+\[
+  (P+Q)^2\geq 2-a^2-b^2+2ab=2-(a-b)^2.
+\]
+Writing \(d=\sqrt{1-w^2}\), the smaller of \(a,b\) is at least \(d\), so
+\(|a-b|\leq w-d\).  Hence
+\[
+  P+Q\geq\sqrt{2-(w-d)^2}=w+d.
+\]
+Finally \(w+d\geq1/w\) for \(w\geq1/\sqrt2\), so every case gives vertical span
+at least \(1/w\).
+\end{proof}
+
+\begin{proposition}[The missing wide step]
+\label{prop:wide-missing}
+Let \(1/\sqrt2\leq w<1\).  To prove
+\[
+  \text{three centers fit in }\rect{w}{h}\Longrightarrow h\geq1/w
+\]
+by the usual area strategy, the remaining first-principles input is:
+
+\medskip
+\noindent
+If three admissible unit squares have centers \(A,B,C\) and
+\(\triangle ABC\) is non-obtuse, then
+\[
+  [ABC]\geq\frac12.
+\]
+\end{proposition}
+
+\begin{proof}
+Assume \(h<1/w\) and suppose three centers fit in \(\rect{w}{h}\).  By
+Lemma~\ref{lem:center-separation}, the three center distances are at least
+\(1\).  If the center triangle is right or obtuse, Lemma~\ref{lem:wide-obtuse}
+forces its vertical span to be at least \(1/w\), contrary to \(h<1/w\).  Thus
+the center triangle is non-obtuse.
+
+The displayed non-obtuse area input gives \([ABC]\geq1/2\).  On the other hand,
+every triangle inside a \(w\times h\) rectangle has area at most \(wh/2\), and
+\[
+  wh<1.
+\]
+Therefore \([ABC]<1/2\), a contradiction.
+\end{proof}
+
+\begin{remark}
+The non-obtuse area input in Proposition~\ref{prop:wide-missing} is precisely
+the center-area phenomenon.  One can avoid citing the center-area lemma by
+proving that statement here from scratch, but the resulting proof is not the
+short narrow-strip argument above; it is a replacement proof of the center-area
+lemma, at least in the only case needed for the wide \(1/w\) branch.
+\end{remark}
+
+\end{document}
