@@ -34,23 +34,29 @@ with `y = 0` in the degenerate case.  For an angle `theta`, put
 u(theta) = (cos theta, sin theta),        v(theta) = (-sin theta, cos theta).
 ```
 
-For two angles `theta_i, theta_j`, define
+It is slightly cleaner to regard a square orientation as a point of the circle
+`R / (pi/2) Z`, since the two perpendicular side-axis lines are unchanged by
+adding `pi/2`.  For two unoriented axis frames, define
 
 ```text
-rho(theta_i, theta_j)
-  = (1 + |cos(theta_i - theta_j)| + |sin(theta_i - theta_j)|) / 2.
+dist_4(phi, psi) = min_{k in Z} |phi - psi - k*pi/2| in [0, pi/4],
+W(t) = cos t + sin t.
+```
+
+If the side `P_i P_j` has direction angle `alpha_ij` and length `d_ij`, set
+
+```text
+delta_i = dist_4(theta_i, alpha_ij),
+delta_j = dist_4(theta_j, alpha_ij),
+eta_ij  = dist_4(theta_i, theta_j).
 ```
 
 For each pair put
 
 ```text
 M_ij(theta_1, theta_2, theta_3)
-  = max(
-      |(P_j - P_i) dot u(theta_i)|,
-      |(P_j - P_i) dot v(theta_i)|,
-      |(P_j - P_i) dot u(theta_j)|,
-      |(P_j - P_i) dot v(theta_j)|
-    ) - rho(theta_i, theta_j).
+  = d_ij * max(cos(delta_i), cos(delta_j))
+      - (1 + W(eta_ij)) / 2.
 ```
 
 Define
@@ -73,12 +79,7 @@ Equivalently, there are angles `theta_1, theta_2, theta_3` such that, for each
 pair `i < j`,
 
 ```text
-max(
-  |(P_j - P_i) dot u(theta_i)|,
-  |(P_j - P_i) dot v(theta_i)|,
-  |(P_j - P_i) dot u(theta_j)|,
-  |(P_j - P_i) dot v(theta_j)|
-) >= rho(theta_i, theta_j).
+d_ij * max(cos(delta_i), cos(delta_j)) >= (1 + W(eta_ij)) / 2.
 ```
 
 The angles may be restricted to `[0, pi/2)`, since rotating a square by `pi/2`
@@ -110,11 +111,12 @@ Along one of the axes of the `i`-th square, the `i`-th square has half-width
 ```
 
 along the same axis.  Their projected open intervals are therefore disjoint
-exactly when the center projection along that axis is at least `rho`.
-The same formula holds for the axes of the `j`-th square.  Applying this to
-all three pairs gives the test above.  Conversely, if the displayed inequality
-holds for each pair, the corresponding axes separate all three pairs of square
-interiors.
+exactly when the center projection along that axis is at least
+`(1 + W(eta_ij)) / 2`.  Taking the better of the nearest axis of the
+`i`-th square and the nearest axis of the `j`-th square gives the displayed
+maximum.  Applying this to all three pairs gives the test above.  Conversely,
+if the displayed inequality holds for each pair, the corresponding axes
+separate all three pairs of square interiors.
 
 ## Immediate consequences
 
@@ -124,8 +126,8 @@ Every realizable triple has
 min(a,b,c) >= 1.
 ```
 
-Indeed `rho >= 1`, while every projection of a side vector has absolute value
-at most the side length.
+Indeed `(1 + W(eta_ij)) / 2 >= 1`, while every projection of a side vector has
+absolute value at most the side length.
 
 The center-area lemma in the book gives another necessary condition: if the
 triangle with side lengths `a,b,c` is non-obtuse, then its area must be at
@@ -136,7 +138,7 @@ Exact unit contacts impose orientation compatibility.  If `|P_i - P_j| = 1`,
 then the displayed test can hold only with
 
 ```text
-rho(theta_i, theta_j) = 1
+W(eta_ij) = 1
 ```
 
 and the center-difference direction equal to one of the common square axes.
@@ -154,7 +156,8 @@ A useful sufficient subtest is obtained by requiring
 theta_1 = theta_2 = theta_3 = theta.
 ```
 
-Then `rho = 1`, and the exact test reduces to
+Then `eta_ij = 0` for every pair, so `(1 + W(eta_ij)) / 2 = 1`, and the exact
+test reduces to
 
 ```text
 max(|(P_j - P_i) dot u(theta)|, |(P_j - P_i) dot v(theta)|) >= 1
