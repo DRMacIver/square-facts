@@ -1,0 +1,324 @@
+\chapter{Three Center Distances}
+\label{ch:three-center-distances}
+
+This chapter records an exact characterization of the triples of numbers that
+can occur as the three pairwise distances between centers of three
+interior-disjoint unit squares.  The answer is not a single elementary
+inequality in the three side lengths.  It is, however, a finite
+distance-only threshold: after normalizing the triangle shape, the largest
+side length must be at least an explicit minimum over the eight possible
+separating-axis ownership patterns.
+
+Throughout this chapter, write
+\[
+  a=|P_2-P_3|,\qquad b=|P_1-P_3|,\qquad c=|P_1-P_2|.
+\]
+
+\section{The threshold statement}
+
+The ordinary triangle inequalities are necessary.  Assuming them, place
+\[
+  P_1=(0,0),\qquad P_2=(c,0),\qquad
+  P_3=(x,y),
+\]
+where
+\[
+  x=\frac{b^2+c^2-a^2}{2c},\qquad
+  y=\sqrt{b^2-x^2}.
+\]
+In the degenerate case \(y=0\).  For a square frame angle \(\theta\), put
+\[
+  u(\theta)=(\cos\theta,\sin\theta),\qquad
+  v(\theta)=(-\sin\theta,\cos\theta).
+\]
+Square frames are naturally points of \(\R/(\pi/2)\Z\), because rotating a
+square by \(\pi/2\) gives the same square.  Define
+\[
+  \distfour(\phi,\psi)=\min_{k\in\Z}|\phi-\psi-k\pi/2|\in[0,\pi/4],
+  \qquad
+  W(t)=\cos t+\sin t.
+\]
+If side \(P_iP_j\) has length \(d_{ij}\) and direction angle \(\alpha_{ij}\),
+set
+\[
+  \delta_i=\distfour(\theta_i,\alpha_{ij}),\qquad
+  \delta_j=\distfour(\theta_j,\alpha_{ij}),\qquad
+  \eta_{ij}=\distfour(\theta_i,\theta_j).
+\]
+For each pair define
+\[
+  M_{ij}(\theta_1,\theta_2,\theta_3)
+  =
+  d_{ij}\max\{\cos\delta_i,\cos\delta_j\}
+  -\frac{1+W(\eta_{ij})}{2}.
+\]
+Finally put
+\[
+  \Phi(a,b,c)
+  =
+  \max_{\theta_1,\theta_2,\theta_3\in\R/(\pi/2)\Z}
+  \min\{M_{12},M_{13},M_{23}\}.
+\]
+
+\begin{theorem}[Three-center distance characterization]
+\label{thm:three-center-distance-characterization}
+Three positive numbers \(a,b,c\) occur as the pairwise distances between the
+centers of three pairwise interior-disjoint unit squares if and only if
+\[
+  a\le b+c,\qquad b\le a+c,\qquad c\le a+b,
+\]
+and
+\[
+  \Phi(a,b,c)\ge0.
+\]
+\end{theorem}
+
+\begin{proof}
+The triangle inequalities are exactly the condition that there exist three
+points with the prescribed distances, so it remains to characterize when unit
+squares can be placed at those centers.
+
+For two squares with frame angles \(\theta_i,\theta_j\), the separating-axis
+theorem says that their interiors are disjoint exactly when one of the four
+side-normal axes
+\[
+  u(\theta_i),\quad v(\theta_i),\quad u(\theta_j),\quad v(\theta_j)
+\]
+separates them.  Along an axis of the \(i\)-th square, the \(i\)-th square has
+half-width \(1/2\).  The \(j\)-th square has half-width
+\[
+  \frac{|\cos(\theta_i-\theta_j)|+|\sin(\theta_i-\theta_j)|}{2}
+  =
+  \frac{W(\eta_{ij})}{2}
+\]
+along the same axis.  Thus separation by that axis is equivalent to the
+center projection being at least \((1+W(\eta_{ij}))/2\).  Taking the better of
+the nearest axis of the \(i\)-th frame and the nearest axis of the \(j\)-th
+frame gives precisely the inequality \(M_{ij}\ge0\).
+
+The three squares are pairwise interior-disjoint exactly when this inequality
+holds for all three pairs.  Taking the maximum over the three frame angles
+gives the displayed condition \(\Phi(a,b,c)\ge0\).
+\end{proof}
+
+\section{Shape-threshold form}
+
+The same characterization can be packaged as a normalized shape threshold.
+Let
+\[
+  m=\max\{a,b,c\},\qquad
+  s_{12}=\frac{c}{m},\quad s_{13}=\frac{b}{m},\quad s_{23}=\frac{a}{m}.
+\]
+Let \(T\) be the labelled triangle shape with those normalized side lengths
+and side directions \(\alpha_{ij}\).
+
+For each side \(ij\), choose an \emph{owner} \(o_{ij}\in\{i,j\}\).  This means
+that the separating axis for that pair is supplied by the square at the owner
+endpoint.  For an owner assignment \(O\), define
+\[
+  \Lambda_O(T)
+  =
+  \inf_{\theta_1,\theta_2,\theta_3\in\R/(\pi/2)\Z}
+  \max_{i\to j\text{ in }O}
+  \frac{1+W(\distfour(\theta_i,\theta_j))}
+       {2s_{ij}\cos(\distfour(\theta_i,\alpha_{ij}))}.
+\]
+Then put
+\[
+  \Lambda(T)=\min_O\Lambda_O(T),
+\]
+where \(O\) ranges over the eight owner assignments.
+
+\begin{corollary}[Normalized threshold form]
+\label{cor:three-center-shape-threshold}
+The side lengths \(a,b,c\) are realizable if and only if they satisfy the
+triangle inequalities and
+\[
+  m\ge\Lambda(T).
+\]
+\end{corollary}
+
+\begin{proof}
+For a directed side \(i\to j\), the separating-axis inequality after scaling
+the normalized triangle by \(m\) is
+\[
+  ms_{ij}\cos(\distfour(\theta_i,\alpha_{ij}))
+  \ge
+  \frac{1+W(\distfour(\theta_i,\theta_j))}{2}.
+\]
+Equivalently, \(m\) is at least the corresponding term in the definition of
+\(\Lambda_O(T)\).  Taking the maximum over the three directed sides, then the
+minimum over the eight owner assignments, gives exactly \(m\ge\Lambda(T)\).
+\end{proof}
+
+\section{Owner patterns}
+
+There are only two owner-pattern types.  A transitive pattern has a source, a
+middle vertex, and a sink; up to relabelling it is
+\[
+  1\to2,\qquad 1\to3,\qquad 3\to2.
+\]
+A cyclic pattern has every vertex owning one outgoing side; up to reversing
+the cycle it is
+\[
+  1\to2,\qquad 2\to3,\qquad 3\to1.
+\]
+
+For transitive patterns the sink frame can be eliminated.  Consider
+\[
+  p\to q,\qquad p\to r,\qquad r\to q.
+\]
+Fix a scale \(\lambda\) and frame angles \(\theta_p,\theta_r\).  Put
+\[
+  D_{pr}=\distfour(\theta_p,\theta_r),\quad
+  \delta_{pr}=\distfour(\theta_p,\alpha_{pr}),\quad
+  \delta_{pq}=\distfour(\theta_p,\alpha_{pq}),\quad
+  \delta_{rq}=\distfour(\theta_r,\alpha_{rq}).
+\]
+The owned side \(p\to r\) is feasible at scale \(\lambda\) exactly when
+\[
+  \frac{1+W(D_{pr})}{2s_{pr}\cos\delta_{pr}}\le \lambda.
+\]
+For \(R\in\R\), define
+\[
+  \tau(R)=
+  \begin{cases}
+    0, & R\le1,\\
+    \pi/4-\arccos(R/\sqrt2), & 1\le R\le\sqrt2,\\
+    \pi/4, & R\ge\sqrt2.
+  \end{cases}
+\]
+The two sides pointing into the sink constrain \(\theta_q\) to two intervals
+around \(\theta_p\) and \(\theta_r\).  These intervals intersect if and only if
+\[
+  D_{pr}\le
+  \tau(2\lambda s_{pq}\cos\delta_{pq}-1)
+  +
+  \tau(2\lambda s_{rq}\cos\delta_{rq}-1).
+\]
+Thus each transitive owner pattern reduces to a two-frame interval condition.
+
+There is also a useful partial reduction for cyclic patterns.  If a cyclic
+pattern is feasible and, on some directed side \(i\to j\),
+\[
+  \distfour(\theta_j,\alpha_{ij})\le
+  \distfour(\theta_i,\alpha_{ij}),
+\]
+then reversing that one side gives a transitive pattern with no larger cost.
+The numerator \(1+W(\distfour(\theta_i,\theta_j))\) is unchanged, and the
+denominator cannot decrease because \(\cos\) is decreasing on \([0,\pi/4]\).
+Therefore a genuinely cyclic-only minimizer would have to be strict on all
+three directed sides.
+
+\section{Closed-form branches}
+
+Every realizable triple satisfies
+\[
+  \min\{a,b,c\}\ge1,
+\]
+because the separating threshold is always at least \(1\), while every
+projection of a side vector has absolute value at most the side length.
+
+If the triangle inequalities hold with equality, say after sorting
+\[
+  d_3=d_1+d_2,
+\]
+then the centers are collinear.  Such a triple is realizable exactly when
+\[
+  d_1\ge1,\qquad d_2\ge1.
+\]
+Necessity is the center-distance lemma applied to adjacent collinear centers.
+For sufficiency, use a common square orientation with one side-axis parallel
+to the line of centers.
+
+If all three distances are at least \(\sqrt2\), then the triple is realizable.
+For any fixed square frame, the larger of the two absolute projections of a
+side vector onto the frame axes is at least the side length divided by
+\(\sqrt2\).  Thus every side has projection at least \(1\), and a common
+orientation works.
+
+Exact unit contacts impose extra compatibility.  If \(|P_i-P_j|=1\), the
+contact direction must be a side-axis direction for both endpoint squares.
+Consequently, if two of \(a,b,c\) are equal to \(1\), then the third side must
+be either \(\sqrt2\) or \(2\).
+
+With exactly one unit side, the test drops to one angle.  Suppose
+\[
+  |P_1-P_2|=1,\qquad |P_1-P_3|=x,\qquad |P_2-P_3|=y,
+\]
+and place
+\[
+  P_1=(0,0),\qquad P_2=(1,0),\qquad
+  P_3=(u,v),
+\]
+where
+\[
+  u=\frac{x^2+1-y^2}{2},\qquad v=\sqrt{x^2-u^2}\ge0.
+\]
+The first two square frames are forced to share the horizontal/vertical frame.
+If the third frame has angle \(\theta\in[0,\pi/4]\), define
+\[
+  H(\theta)=\frac{1+\cos\theta+\sin\theta}{2},
+\]
+and
+\[
+  \operatorname{proj}_{\theta}(X,Y)
+  =
+  \max\{|X\cos\theta+Y\sin\theta|,
+        |-X\sin\theta+Y\cos\theta|\}.
+\]
+The one-contact triple is realizable exactly when some \(\theta\in[0,\pi/4]\)
+satisfies
+\[
+  \max\{|u|,|v|,\operatorname{proj}_{\theta}(u,v)\}\ge H(\theta),
+\]
+and
+\[
+  \max\{|u-1|,|v|,\operatorname{proj}_{\theta}(u-1,v)\}\ge H(\theta).
+\]
+
+For the symmetric one-contact family with side lengths \(1,s,s\), this gives
+a closed-form threshold:
+\[
+  (1,s,s)\text{ is realizable}\quad\Longleftrightarrow\quad
+  s\ge\frac{\sqrt5}{2}.
+\]
+Indeed, the third center is \((1/2,v)\) with
+\[
+  v=\sqrt{s^2-\frac14}.
+\]
+Axis-parallel squares give sufficiency when \(v\ge1\), and the one-angle
+criterion above rules out \(v<1\).
+
+\section{Equilateral calibration}
+
+For an equilateral triangle of side length \(L\), the center-distance and
+center-area necessary conditions only give
+\[
+  L\ge \sqrt{\frac{2}{\sqrt3}}=1.074\ldots.
+\]
+This is not sufficient; the unit equilateral triangle is ruled out by the
+unit-contact compatibility above.
+
+A symmetric separating-axis branch gives feasible equilateral configurations
+when
+\[
+  L\ge
+  \frac{1+\cos t+\sin t}{2\sin(\pi/3+t)}
+  \qquad(0\le t\le\pi/6),
+\]
+with the remaining third-pair inequality slack at the optimum.  The minimum
+occurs at
+\[
+  t_0=\arccos\frac{\sqrt3-1}{2}-\frac{\pi}{3},
+\]
+and gives the explicit value
+\[
+  L_0=
+  \frac{\sqrt3+1+\sqrt{2\sqrt3}}{4}
+  =
+  1.14831\ldots.
+\]
+This construction lies well below the common-orientation threshold
+\(\sqrt2\), illustrating that independent square orientations matter even for
+three centers.
