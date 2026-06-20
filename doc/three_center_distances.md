@@ -370,13 +370,21 @@ t_0 = arccos((sqrt(3) - 1)/2) - pi/3 = 0.14886...
 and gives
 
 ```text
-L = 1.14831...
+L_0 = (sqrt(3) + 1 + sqrt(2 sqrt(3))) / 4 = 1.14831...
 ```
 
-with the third-pair inequality slack.  This supplies a concrete construction
-well below the common-orientation threshold `sqrt(2) = 1.414...`, and also
-shows that the true compatibility obstruction is not captured by the
-center-area lemma alone.
+To see the displayed value, write `u = pi/3 + t`.  The derivative vanishes
+when
+
+```text
+cos u = (sqrt(3) - 1) / 2.
+```
+
+At this point `sin u = sqrt(sqrt(3) / 2)`, and substituting into the preceding
+fraction gives the expression for `L_0`.  The third-pair inequality is slack
+at `t_0`.  This supplies a concrete construction well below the
+common-orientation threshold `sqrt(2) = 1.414...`, and also shows that the true
+compatibility obstruction is not captured by the center-area lemma alone.
 
 This calculation is only a calibration branch, not a proof that the displayed
 number is the global equilateral threshold.  A global proof would have to rule
