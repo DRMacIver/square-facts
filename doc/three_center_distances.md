@@ -378,6 +378,25 @@ The center-area lemma in the book gives another necessary condition: if the
 triangle with side lengths `a,b,c` is non-obtuse, then its area must be at
 least `1/2`.
 
+There is also a closed-form degenerate branch.  If the triangle inequalities
+hold with equality, say after sorting
+
+```text
+d_3 = d_1 + d_2,
+```
+
+then the three centers are collinear.  Such a triple is realizable exactly when
+
+```text
+d_1 >= 1        and        d_2 >= 1.
+```
+
+Necessity is the center-distance lemma applied to adjacent collinear centers.
+For sufficiency, put the three centers on one line in their sorted order and
+use a common square orientation with one side-axis parallel to that line.
+Adjacent open unit squares are disjoint because the adjacent center gaps are at
+least `1`, and the endpoint squares are then automatically disjoint.
+
 These two metric conditions are not a complete characterization by themselves.
 Exact unit contacts impose orientation compatibility.  If `|P_i - P_j| = 1`,
 then the displayed test can hold only with
@@ -418,6 +437,18 @@ numerical optimization of the separating-axis criterion finds feasible
 independent orientations for an equilateral triangle of side `1.2`, while a
 common orientation for an equilateral triangle would require side at least
 `sqrt(2)`.
+
+A useful closed-form corollary is the large-distance branch:
+
+```text
+min(a,b,c) >= sqrt(2)      implies realizability.
+```
+
+Indeed, for any side direction and any fixed square frame, the larger of the
+two absolute projections onto the frame axes is at least the side length divided
+by `sqrt(2)`.  If every side has length at least `sqrt(2)`, then every side has
+horizontal or vertical projection at least `1` in that same frame, so the
+common-orientation construction applies.
 
 ## Equilateral calibration
 
