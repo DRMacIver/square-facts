@@ -412,6 +412,47 @@ two of `a,b,c` are equal to `1`, then the third side must be either `sqrt(2)`
 or `2`.  The value `sqrt(2)` is the right-angle contact case, and `2` is the
 degenerate straight-chain contact case.
 
+With exactly one unit side the exact test drops to one angle.  Suppose, after
+relabelling, that
+
+```text
+|P_1 - P_2| = 1,        |P_1 - P_3| = x,        |P_2 - P_3| = y.
+```
+
+Put
+
+```text
+P_1 = (0,0),        P_2 = (1,0),
+P_3 = (u,v),        u = (x^2 + 1 - y^2) / 2,
+v = sqrt(x^2 - u^2) >= 0.
+```
+
+The unit contact forces the first two square frames to have the line `P_1P_2`
+as one of their common side-axis lines.  Thus, after rotating the whole
+configuration, the first two square frames are the standard horizontal and
+vertical frame.  If the third frame makes angle `theta` with the horizontal,
+write
+
+```text
+H(theta) = (1 + cos theta + sin theta) / 2,
+proj_theta(X,Y)
+  = max(|X cos theta + Y sin theta|,
+        |-X sin theta + Y cos theta|).
+```
+
+Then the one-contact triple is realizable exactly when there is
+`0 <= theta <= pi/4` such that
+
+```text
+max(|u|, |v|, proj_theta(u,v)) >= H(theta),
+max(|u - 1|, |v|, proj_theta(u - 1,v)) >= H(theta).
+```
+
+This is just the separating-axis test with the first two frames fixed by the
+unit contact.  It is often sharper than applying the general three-frame
+threshold, because all orientation freedom except the third frame has been
+removed.
+
 ## Common-orientation sufficient test, not a characterization
 
 A useful sufficient subtest is obtained by requiring
