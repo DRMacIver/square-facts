@@ -182,6 +182,64 @@ the variable `theta_2` only has to lie in the intersection of the two intervals
 imposed by `1 -> 2` and `3 -> 2`; the remaining work is a two-frame problem in
 `theta_1` and `theta_3`.
 
+## Shape-threshold characterization
+
+The preceding test is homogeneous in the center distances.  This gives a
+distance-only way to package the answer.
+
+Let `T` be the labelled triangle shape with vertices `P_1,P_2,P_3` and
+normalized side lengths
+
+```text
+s_12 = c / m,        s_13 = b / m,        s_23 = a / m,
+m = max(a,b,c).
+```
+
+Use the corresponding normalized side directions `alpha_ij`.  For an owner
+assignment `O`, define its scale cost by
+
+```text
+Lambda_O(T)
+  = inf over theta_1,theta_2,theta_3 in R/(pi/2)Z of
+      max over directed sides i -> j in O
+        (1 + W(dist_4(theta_i, theta_j)))
+        / (2 s_ij cos(dist_4(theta_i, alpha_ij))).
+```
+
+Terms with `cos(dist_4(theta_i, alpha_ij)) = 0` are interpreted as `+infty`,
+though this cannot occur for a minimizing frame because `dist_4 <= pi/4`.
+Finally put
+
+```text
+Lambda(T) = min_O Lambda_O(T),
+```
+
+where `O` runs over the eight owner assignments.
+
+Then the original side lengths `a,b,c` are realizable exactly when
+
+```text
+a,b,c satisfy the triangle inequalities,        and        m >= Lambda(T).
+```
+
+Indeed, after scaling the normalized triangle by `m`, the directed-side
+inequality for `i -> j` is
+
+```text
+m s_ij cos(dist_4(theta_i, alpha_ij))
+  >= (1 + W(dist_4(theta_i, theta_j))) / 2,
+```
+
+which is equivalent to saying that `m` is at least the corresponding term in
+the maximum above.  Taking the maximum over the three directed sides gives the
+scale needed for one owner assignment, and taking the minimum over owner
+assignments gives the least scale for the shape.
+
+This threshold form is not a new approximation: it is exactly equivalent to
+the separating-axis theorem.  Its advantage is that all dependence on the
+absolute size of the triangle has been isolated in the single inequality
+`m >= Lambda(T)`.
+
 ## Immediate consequences
 
 Every realizable triple has
