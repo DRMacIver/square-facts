@@ -612,13 +612,14 @@ This calculation is only a calibration branch, not a proof that the displayed
 number is the global equilateral threshold.  A global proof would have to rule
 out all other separating-axis ownership patterns in the exact test.
 
-## What remains open here
+## Closed-form simplifications
 
-The test above is exact, but it is still an optimization over three angles.
-The material currently in the repository gives strong necessary conditions,
-including the center-distance lemma, the center-area lemma in the non-obtuse
-case, and exact-contact compatibility.  These do not simplify to a known
-closed-form characterization in `a,b,c` alone.  In particular, the center-area
+The threshold characterization above is exact, but it is still a finite
+optimization over frame angles.  The material currently in the repository gives
+several closed-form branches and strong necessary conditions, including the
+center-distance lemma, the center-area lemma in the non-obtuse case, and
+exact-contact compatibility.  These do not simplify to a known single
+closed-form inequality in `a,b,c` alone.  In particular, the center-area
 condition is not sufficient by itself; the unit equilateral triangle already
 fails because exact unit contacts cannot meet at `60` degrees around the same
 square center.
