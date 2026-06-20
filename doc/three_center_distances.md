@@ -118,6 +118,70 @@ maximum.  Applying this to all three pairs gives the test above.  Conversely,
 if the displayed inequality holds for each pair, the corresponding axes
 separate all three pairs of square interiors.
 
+## Axis-ownership form
+
+The maximum in the exact test can be opened into a finite union.  For each
+side `ij`, choose an owner `o_ij` from `{i,j}`; this means that the separating
+axis for this pair is supplied by the square at the owner endpoint.  The eight
+owner assignments give an exact disjunction.
+
+For a directed side `i -> j`, write
+
+```text
+d = |P_j - P_i|,        alpha = direction angle of P_j - P_i,
+delta = dist_4(theta_i, alpha),        eta = dist_4(theta_i, theta_j).
+```
+
+The directed-side constraint is
+
+```text
+d cos(delta) >= (1 + W(eta)) / 2.             (1)
+```
+
+Equivalently, first `delta <= arccos(1/d)` is necessary.  Once that holds, put
+
+```text
+R = 2 d cos(delta) - 1.
+```
+
+Since `W(eta) = cos eta + sin eta` is increasing for
+`0 <= eta <= pi/4`, condition (1) is the interval constraint
+
+```text
+eta <= tau(R),
+```
+
+where
+
+```text
+tau(R) =
+  0                                      if R <= 1,
+  pi/4 - arccos(R / sqrt(2))             if 1 <= R <= sqrt(2),
+  pi/4                                  if R >= sqrt(2).
+```
+
+Thus a fixed owner assignment is feasible exactly when there are frame angles
+`theta_1,theta_2,theta_3` such that every directed side `i -> j` satisfies
+
+```text
+dist_4(theta_i, alpha_ij) <= arccos(1 / d_ij),
+dist_4(theta_i, theta_j)
+  <= tau(2 d_ij cos(dist_4(theta_i, alpha_ij)) - 1).
+```
+
+This form is often better for hand analysis: an outgoing side constrains the
+owner frame to lie near the side direction, and then constrains the non-owner
+frame to lie in an explicit interval around the owner frame.  For example, in
+the owner pattern
+
+```text
+1 -> 2,        1 -> 3,        3 -> 2,
+```
+
+the variable `theta_2` only has to lie in the intersection of the two intervals
+imposed by `1 -> 2` and `3 -> 2`; the remaining work is a two-frame problem in
+`theta_1` and `theta_3`.
+
 ## Immediate consequences
 
 Every realizable triple has
