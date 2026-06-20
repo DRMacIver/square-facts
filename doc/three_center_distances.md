@@ -171,6 +171,65 @@ independent orientations for an equilateral triangle of side `1.2`, while a
 common orientation for an equilateral triangle would require side at least
 `sqrt(2)`.
 
+## Equilateral calibration
+
+The equilateral family is a useful calibration case for proposed
+side-length-only criteria.  Let the centers be
+
+```text
+P_1 = (0,0),       P_2 = (L,0),       P_3 = (L/2, sqrt(3)L/2).
+```
+
+The center-distance and center-area necessary conditions only give
+
+```text
+L >= 1,        sqrt(3)L^2/4 >= 1/2,
+```
+
+so the center-area threshold is
+
+```text
+L >= sqrt(2/sqrt(3)) = 1.074...
+```
+
+This is not sufficient.  The exact-contact case `L = 1` is impossible by the
+unit-contact grid proposition in `continuity-work/tex`, and numerical
+optimization of `Phi` shows a genuine gap above the center-area threshold.
+
+A symmetric separating-axis branch gives feasible equilateral configurations
+once
+
+```text
+L >= (1 + cos t + sin t) / (2 sin(pi/3 + t))
+```
+
+for some `0 <= t <= pi/6`, with the remaining third-pair inequality
+
+```text
+L cos t >= (1 + cos(2t) + sin(2t)) / 2.
+```
+
+The first expression is minimized at
+
+```text
+t_0 = arccos((sqrt(3) - 1)/2) - pi/3 = 0.14886...
+```
+
+and gives
+
+```text
+L = 1.14831...
+```
+
+with the third-pair inequality slack.  This supplies a concrete construction
+well below the common-orientation threshold `sqrt(2) = 1.414...`, and also
+shows that the true compatibility obstruction is not captured by the
+center-area lemma alone.
+
+This calculation is only a calibration branch, not a proof that the displayed
+number is the global equilateral threshold.  A global proof would have to rule
+out all other separating-axis ownership patterns in the exact test.
+
 ## What remains open here
 
 The test above is exact, but it is still an optimization over three angles.
