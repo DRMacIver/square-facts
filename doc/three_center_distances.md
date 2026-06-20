@@ -1,13 +1,12 @@
 # Three center distances
 
-This note records an exact necessary-and-sufficient characterization for three
-prescribed center distances.  The answer is a normalized shape threshold
-`Lambda(T)`: after the ordinary triangle inequalities, the largest of
-`a,b,c` must be at least the threshold of the labelled triangle shape.  The
-threshold is given by an explicit finite minimization over the eight
-separating-axis owner patterns.  This is not a closed-form inequality in
-`a,b,c`, but it is a distance-only characterization with no quantification over
-square placements.
+This note records exact necessary-and-sufficient tests for three prescribed
+center distances.  The book chapter gives the sharper owner-interval
+formulation: each side chooses which endpoint square supplies the separating
+axis, giving six transitive two-frame arc-intersection tests and two cyclic
+three-frame interval tests.  The normalized threshold `Lambda(T)` and the
+max-min functional `Phi` below are compact equivalent packages of the same
+separating-axis conditions, not the preferred way to state the answer.
 
 Throughout, a unit square has side length `1` and boundary contact is allowed.
 Write the three desired distances as
@@ -566,9 +565,12 @@ so the center-area threshold is
 L >= sqrt(2/sqrt(3)) = 1.074...
 ```
 
-This is not sufficient.  The exact-contact case `L = 1` is impossible by the
-unit-contact grid proposition in `continuity-work/tex`, and numerical
-optimization of `Phi` shows a genuine gap above the center-area threshold.
+These inequalities do not by themselves provide compatible square
+orientations.  The exact-contact case `L = 1` is impossible by the unit-contact
+grid proposition in `continuity-work/tex`, but it is below the center-area
+threshold.  Numerical optimization of `Phi` suggests a genuine equilateral gap
+above the center-area threshold; that numerical observation is not used here as
+a theorem.
 
 A symmetric separating-axis branch gives feasible equilateral configurations
 once
@@ -610,16 +612,16 @@ compatibility obstruction is not captured by the center-area lemma alone.
 
 This calculation is only a calibration branch, not a proof that the displayed
 number is the global equilateral threshold.  A global proof would have to rule
-out all other separating-axis ownership patterns in the exact test.
+out all other separating-axis ownership patterns in the owner-interval test.
 
 ## Closed-form simplifications
 
 The threshold characterization above is exact, but it is still a finite
-optimization over frame angles.  The material currently in the repository gives
-several closed-form branches and strong necessary conditions, including the
-center-distance lemma, the center-area lemma in the non-obtuse case, and
-exact-contact compatibility.  These do not simplify to a known single
-closed-form inequality in `a,b,c` alone.  In particular, the center-area
-condition is not sufficient by itself; the unit equilateral triangle already
-fails because exact unit contacts cannot meet at `60` degrees around the same
-square center.
+optimization over frame angles.  The owner-interval formulation in the book is
+the cleaner exact test: it exposes the eight separating-axis ownership
+certificates and eliminates the sink frame in every transitive pattern.  The
+material currently in the repository gives several closed-form branches and
+strong necessary conditions, including the center-distance lemma, the
+center-area lemma in the non-obtuse case, and exact-contact compatibility.
+These do not simplify to a known single closed-form inequality in `a,b,c`
+alone.

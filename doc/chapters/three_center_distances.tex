@@ -3,18 +3,20 @@
 
 This chapter records an exact characterization of the triples of numbers that
 can occur as the three pairwise distances between centers of three
-interior-disjoint unit squares.  The answer is not a single elementary
-inequality in the three side lengths.  It is, however, a finite
-distance-only threshold: after normalizing the triangle shape, the largest
-side length must be at least an explicit minimum over the eight possible
-separating-axis ownership patterns.
+interior-disjoint unit squares.  The useful form is not the tautological
+statement that some square orientations work.  It is a finite
+separating-axis certificate: each side chooses which endpoint square supplies
+the separating axis, and the resulting conditions are explicit arc
+intersection tests on the frame circle \(\R/(\pi/2)\Z\).  The six transitive
+owner patterns reduce to two frame variables; the two cyclic patterns remain
+as three-frame cyclic interval tests.
 
 Throughout this chapter, write
 \[
   a=|P_2-P_3|,\qquad b=|P_1-P_3|,\qquad c=|P_1-P_2|.
 \]
 
-\section{The threshold statement}
+\section{The owner-interval statement}
 
 The ordinary triangle inequalities are necessary.  Assuming them, place
 \[
@@ -38,6 +40,155 @@ square by \(\pi/2\) gives the same square.  Define
   \qquad
   W(t)=\cos t+\sin t.
 \]
+For \(0\le r\le\pi/4\), let
+\[
+  B(\theta,r)=\{\psi\in\R/(\pi/2)\Z:\distfour(\psi,\theta)\le r\}
+\]
+be the closed frame arc of radius \(r\).  Also put
+\[
+  \tau(R)=
+  \begin{cases}
+    0, & R\le1,\\
+    \pi/4-\arccos(R/\sqrt2), & 1\le R\le\sqrt2,\\
+    \pi/4, & R\ge\sqrt2.
+  \end{cases}
+\]
+For a directed side \(i\to j\), let \(d_{ij}=|P_i-P_j|\), let
+\(\alpha_{ij}\) be the direction angle of the line \(P_iP_j\), regarded in
+\(\R/(\pi/2)\Z\), and, when \(d_{ij}\ge1\), define
+\[
+  A_{ij}=\arccos(1/d_{ij}),
+  \qquad
+  \rho_{ij}(\theta)
+  =
+  \tau\!\left(2d_{ij}\cos\distfour(\theta,\alpha_{ij})-1\right).
+\]
+If \(d_{ij}<1\), every test below involving the side \(ij\) is declared to
+fail.
+
+\begin{lemma}[One directed side]
+\label{lem:directed-side-interval}
+Let two unit squares have centers \(P_i,P_j\) and frame angles
+\(\theta_i,\theta_j\).  The pair is separated by an axis of the \(i\)-th square
+if and only if
+\[
+  \theta_i\in B(\alpha_{ij},A_{ij})
+  \qquad\text{and}\qquad
+  \theta_j\in B(\theta_i,\rho_{ij}(\theta_i)).
+\]
+\end{lemma}
+
+\begin{proof}
+Along an axis of the \(i\)-th square, the \(i\)-th square has half-width
+\(1/2\).  The \(j\)-th square has half-width
+\[
+  \frac{|\cos(\theta_i-\theta_j)|+|\sin(\theta_i-\theta_j)|}{2}
+  =
+  \frac{W(\distfour(\theta_i,\theta_j))}{2}
+\]
+along the same axis.  Separation by the best axis of the \(i\)-th square is
+therefore equivalent to
+\[
+  d_{ij}\cos\distfour(\theta_i,\alpha_{ij})
+  \ge
+  \frac{1+W(\distfour(\theta_i,\theta_j))}{2}.
+\]
+The left side must be at least \(1\), which gives
+\(\theta_i\in B(\alpha_{ij},A_{ij})\).  Since \(W(t)\) is increasing on
+\([0,\pi/4]\), solving the remaining inequality for
+\(\distfour(\theta_i,\theta_j)\) gives exactly the radius
+\(\rho_{ij}(\theta_i)\).
+\end{proof}
+
+For three distinct labels \(p,q,r\), define the following two tests.
+
+\medskip
+\noindent
+\textbf{Transitive test \(T(p,q,r)\).}
+This is the owner pattern
+\[
+  p\to q,\qquad p\to r,\qquad r\to q.
+\]
+The test \(T(p,q,r)\) holds when there are frame angles
+\(\theta_p,\theta_r\in\R/(\pi/2)\Z\) such that
+\[
+  \theta_p\in B(\alpha_{pq},A_{pq})\cap B(\alpha_{pr},A_{pr}),
+  \qquad
+  \theta_r\in B(\alpha_{rq},A_{rq})\cap B(\theta_p,\rho_{pr}(\theta_p)),
+\]
+and
+\[
+  \distfour(\theta_p,\theta_r)
+  \le
+  \rho_{pq}(\theta_p)+\rho_{rq}(\theta_r).
+\]
+
+\medskip
+\noindent
+\textbf{Cyclic test \(C(p,q,r)\).}
+This is the owner pattern
+\[
+  p\to q,\qquad q\to r,\qquad r\to p.
+\]
+The test \(C(p,q,r)\) holds when there are frame angles
+\(\theta_p,\theta_q,\theta_r\in\R/(\pi/2)\Z\) such that
+\[
+  \theta_p\in B(\alpha_{pq},A_{pq})\cap B(\theta_r,\rho_{rp}(\theta_r)),
+\]
+\[
+  \theta_q\in B(\alpha_{qr},A_{qr})\cap B(\theta_p,\rho_{pq}(\theta_p)),
+\]
+and
+\[
+  \theta_r\in B(\alpha_{rp},A_{rp})\cap B(\theta_q,\rho_{qr}(\theta_q)).
+\]
+
+\begin{theorem}[Three-center distance characterization]
+\label{thm:three-center-distance-characterization}
+Three positive numbers \(a,b,c\) occur as the pairwise distances between the
+centers of three pairwise interior-disjoint unit squares if and only if
+\[
+  a\le b+c,\qquad b\le a+c,\qquad c\le a+b,
+\]
+and at least one of the eight owner tests holds:
+one of the six transitive tests \(T(p,q,r)\), or one of the two cyclic tests
+\(C(1,2,3)\) and \(C(1,3,2)\), with cyclic rotations identified.
+\end{theorem}
+
+\begin{proof}
+The triangle inequalities are exactly the condition that there exist three
+points with the prescribed distances, so it remains to characterize when unit
+squares can be placed at those centers.
+
+For each pair of squares, the separating-axis theorem says that their
+interiors are disjoint exactly when one of the four side-normal axes supplied
+by the two endpoint squares separates them.  Choose, for each of the three
+center-pairs, an owner endpoint that supplies such an axis.  The resulting
+orientation of the complete graph on three vertices is either transitive or
+cyclic.
+
+For a directed side, Lemma~\ref{lem:directed-side-interval} is exactly the
+condition imposed by that owned separating axis.  In a cyclic owner pattern,
+applying the lemma to the three directed sides gives precisely \(C(p,q,r)\).
+
+In a transitive pattern \(p\to q,p\to r,r\to q\), the side \(p\to r\) gives
+the condition \(\theta_r\in B(\theta_p,\rho_{pr}(\theta_p))\), while the two
+sides pointing into the sink \(q\) require
+\[
+  \theta_q\in B(\theta_p,\rho_{pq}(\theta_p))
+  \cap B(\theta_r,\rho_{rq}(\theta_r)).
+\]
+Two arcs in \(\R/(\pi/2)\Z\), each of radius at most \(\pi/4\), intersect if
+and only if the distance between their centers is at most the sum of their
+radii.  This eliminates the sink frame and gives exactly \(T(p,q,r)\).
+\end{proof}
+
+\section{Compact max-min form}
+
+The preceding theorem is the form to use as a characterization.  The following
+single functional is only a compact abbreviation of the same separating-axis
+conditions.
+
 If side \(P_iP_j\) has length \(d_{ij}\) and direction angle \(\alpha_{ij}\),
 set
 \[
@@ -59,47 +210,8 @@ Finally put
   \max_{\theta_1,\theta_2,\theta_3\in\R/(\pi/2)\Z}
   \min\{M_{12},M_{13},M_{23}\}.
 \]
-
-\begin{theorem}[Three-center distance characterization]
-\label{thm:three-center-distance-characterization}
-Three positive numbers \(a,b,c\) occur as the pairwise distances between the
-centers of three pairwise interior-disjoint unit squares if and only if
-\[
-  a\le b+c,\qquad b\le a+c,\qquad c\le a+b,
-\]
-and
-\[
-  \Phi(a,b,c)\ge0.
-\]
-\end{theorem}
-
-\begin{proof}
-The triangle inequalities are exactly the condition that there exist three
-points with the prescribed distances, so it remains to characterize when unit
-squares can be placed at those centers.
-
-For two squares with frame angles \(\theta_i,\theta_j\), the separating-axis
-theorem says that their interiors are disjoint exactly when one of the four
-side-normal axes
-\[
-  u(\theta_i),\quad v(\theta_i),\quad u(\theta_j),\quad v(\theta_j)
-\]
-separates them.  Along an axis of the \(i\)-th square, the \(i\)-th square has
-half-width \(1/2\).  The \(j\)-th square has half-width
-\[
-  \frac{|\cos(\theta_i-\theta_j)|+|\sin(\theta_i-\theta_j)|}{2}
-  =
-  \frac{W(\eta_{ij})}{2}
-\]
-along the same axis.  Thus separation by that axis is equivalent to the
-center projection being at least \((1+W(\eta_{ij}))/2\).  Taking the better of
-the nearest axis of the \(i\)-th frame and the nearest axis of the \(j\)-th
-frame gives precisely the inequality \(M_{ij}\ge0\).
-
-The three squares are pairwise interior-disjoint exactly when this inequality
-holds for all three pairs.  Taking the maximum over the three frame angles
-gives the displayed condition \(\Phi(a,b,c)\ge0\).
-\end{proof}
+Then Theorem~\ref{thm:three-center-distance-characterization} is equivalently
+the statement that the triangle inequalities hold and \(\Phi(a,b,c)\ge0\).
 
 \section{Shape-threshold form}
 
@@ -178,15 +290,6 @@ Fix a scale \(\lambda\) and frame angles \(\theta_p,\theta_r\).  Put
 The owned side \(p\to r\) is feasible at scale \(\lambda\) exactly when
 \[
   \frac{1+W(D_{pr})}{2s_{pr}\cos\delta_{pr}}\le \lambda.
-\]
-For \(R\in\R\), define
-\[
-  \tau(R)=
-  \begin{cases}
-    0, & R\le1,\\
-    \pi/4-\arccos(R/\sqrt2), & 1\le R\le\sqrt2,\\
-    \pi/4, & R\ge\sqrt2.
-  \end{cases}
 \]
 The two sides pointing into the sink constrain \(\theta_q\) to two intervals
 around \(\theta_p\) and \(\theta_r\).  These intervals intersect if and only if
@@ -297,8 +400,8 @@ center-area necessary conditions only give
 \[
   L\ge \sqrt{\frac{2}{\sqrt3}}=1.074\ldots.
 \]
-This is not sufficient; the unit equilateral triangle is ruled out by the
-unit-contact compatibility above.
+They do not, by themselves, provide square orientations.  The owner-interval
+tests above are the sharper compatibility condition.
 
 A symmetric separating-axis branch gives feasible equilateral configurations
 when
