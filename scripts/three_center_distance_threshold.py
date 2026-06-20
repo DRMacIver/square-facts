@@ -79,8 +79,15 @@ def pattern_kind(owners: tuple[int, int, int]) -> str:
     return "cyclic" if outdegree == [1, 1, 1] else "transitive"
 
 
-def pattern_cost(edges: list[Edge], owners: tuple[int, int, int], *,
-                 seed: int | None = None) -> tuple[float, tuple[float, float, float]]:
+def pattern_cost(
+    edges: list[Edge],
+    owners: tuple[int, int, int],
+    *,
+    seed: int | None = None,
+    maxiter: int = 500,
+    popsize: int = 20,
+    polish: bool = True,
+) -> tuple[float, tuple[float, float, float]]:
     def objective(theta: tuple[float, float, float]) -> float:
         value = 0.0
         for edge, owner_bit in zip(edges, owners):
@@ -95,9 +102,9 @@ def pattern_cost(edges: list[Edge], owners: tuple[int, int, int], *,
         objective,
         [(0.0, FRAME_PERIOD)] * 3,
         tol=1e-10,
-        maxiter=500,
-        popsize=20,
-        polish=True,
+        maxiter=maxiter,
+        popsize=popsize,
+        polish=polish,
         seed=seed,
     )
     return float(result.fun), tuple(float(x) for x in result.x)
@@ -127,7 +134,16 @@ def cyclic_reversal_diagnostics(
     return rows
 
 
-def evaluate(a: float, b: float, c: float, seed: int | None = None) -> None:
+def evaluate(
+    a: float,
+    b: float,
+    c: float,
+    *,
+    seed: int | None = None,
+    maxiter: int = 500,
+    popsize: int = 20,
+    polish: bool = True,
+) -> None:
     if min(a, b, c) <= 0:
         raise ValueError("side lengths must be positive")
     if a > b + c or b > a + c or c > a + b:
@@ -136,7 +152,14 @@ def evaluate(a: float, b: float, c: float, seed: int | None = None) -> None:
     scale, edges = normalized_edges(a, b, c)
     rows = []
     for owners in itertools.product((0, 1), repeat=3):
-        cost, theta = pattern_cost(edges, owners, seed=seed)
+        cost, theta = pattern_cost(
+            edges,
+            owners,
+            seed=seed,
+            maxiter=maxiter,
+            popsize=popsize,
+            polish=polish,
+        )
         rows.append((cost, owners, pattern_kind(owners), theta))
     rows.sort(key=lambda row: row[0])
 
@@ -177,8 +200,19 @@ def main() -> None:
     parser.add_argument("b", type=float)
     parser.add_argument("c", type=float)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--maxiter", type=int, default=500)
+    parser.add_argument("--popsize", type=int, default=20)
+    parser.add_argument("--no-polish", action="store_true")
     args = parser.parse_args()
-    evaluate(args.a, args.b, args.c, seed=args.seed)
+    evaluate(
+        args.a,
+        args.b,
+        args.c,
+        seed=args.seed,
+        maxiter=args.maxiter,
+        popsize=args.popsize,
+        polish=not args.no_polish,
+    )
 
 
 if __name__ == "__main__":
