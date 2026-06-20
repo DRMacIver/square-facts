@@ -313,6 +313,17 @@ there exist two frame angles `theta_p,theta_r` satisfying (2) and (3).  This is
 equivalent to the original three-frame condition for the pattern, but removes
 the sink frame entirely.
 
+Numerical checks have not found a triangle shape for which a cyclic owner
+pattern gives a smaller threshold than the best transitive pattern.  This
+suggests the following possible next reduction:
+
+```text
+Lambda(T) = minimum over the six transitive owner patterns only.
+```
+
+This is not used as a theorem here.  Proving it would collapse the remaining
+exact characterization to six two-frame interval-intersection tests.
+
 ## Immediate consequences
 
 Every realizable triple has
