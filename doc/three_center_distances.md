@@ -1,9 +1,9 @@
-# Three center distances
+# Three center distances: separating-axis test
 
-This note records the exact three-center distance test for arbitrary
-orientations.  It is a direct separating-axis characterization, so it is an
-if-and-only-if criterion rather than only a list of necessary metric
-obstructions.
+This note records the exact separating-axis test for three prescribed center
+distances.  It is an effective finite-dimensional decision criterion, but it is
+not a closed-form inequality in the three side lengths alone.  The repository
+does not currently contain such a closed-form distance-only characterization.
 
 Throughout, a unit square has side length `1` and boundary contact is allowed.
 Write the three desired distances as
@@ -12,7 +12,7 @@ Write the three desired distances as
 a = |P_2 - P_3|,   b = |P_1 - P_3|,   c = |P_1 - P_2|.
 ```
 
-## The exact test
+## The exact separating-axis test
 
 The first requirement is the ordinary triangle condition:
 
@@ -41,9 +41,36 @@ rho(theta_i, theta_j)
   = (1 + |cos(theta_i - theta_j)| + |sin(theta_i - theta_j)|) / 2.
 ```
 
+For each pair put
+
+```text
+M_ij(theta_1, theta_2, theta_3)
+  = max(
+      |(P_j - P_i) dot u(theta_i)|,
+      |(P_j - P_i) dot v(theta_i)|,
+      |(P_j - P_i) dot u(theta_j)|,
+      |(P_j - P_i) dot v(theta_j)|
+    ) - rho(theta_i, theta_j).
+```
+
+Define
+
+```text
+Phi(a,b,c)
+  = max over theta_1,theta_2,theta_3 in [0,pi/2)
+      min(M_12, M_13, M_23).
+```
+
 Then `a,b,c` are the pairwise center distances of three pairwise
-interior-disjoint unit squares if and only if there are angles
-`theta_1, theta_2, theta_3` such that, for each pair `i < j`,
+interior-disjoint unit squares if and only if the triangle inequalities hold
+and
+
+```text
+Phi(a,b,c) >= 0.
+```
+
+Equivalently, there are angles `theta_1, theta_2, theta_3` such that, for each
+pair `i < j`,
 
 ```text
 max(
@@ -54,8 +81,10 @@ max(
 ) >= rho(theta_i, theta_j).
 ```
 
-The angles may be restricted to `[0, pi/2)`, since rotating a square by
-`pi/2` gives the same square.
+The angles may be restricted to `[0, pi/2)`, since rotating a square by `pi/2`
+gives the same square.  This formulation involves only the prescribed side
+lengths and three compact angular variables; no square vertices or placement
+variables remain.
 
 ## Why this is exact
 
@@ -117,7 +146,7 @@ two of `a,b,c` are equal to `1`, then the third side must be either `sqrt(2)`
 or `2`.  The value `sqrt(2)` is the right-angle contact case, and `2` is the
 degenerate straight-chain contact case.
 
-## Common-orientation sufficient test
+## Common-orientation sufficient test, not a characterization
 
 A useful sufficient subtest is obtained by requiring
 
@@ -136,5 +165,19 @@ every side vector has horizontal or vertical projection at least `1`; three
 axis-parallel unit squares in that rotated coordinate frame then work.
 
 This common-orientation test is often the simplest way to build examples, but
-the separating-axis criterion above is the full characterization for arbitrary
-independent orientations.
+it is not necessary.  Independent rotations can do better.  For example,
+numerical optimization of the separating-axis criterion finds feasible
+independent orientations for an equilateral triangle of side `1.2`, while a
+common orientation for an equilateral triangle would require side at least
+`sqrt(2)`.
+
+## What remains open here
+
+The test above is exact, but it is still an optimization over three angles.
+The material currently in the repository gives strong necessary conditions,
+including the center-distance lemma, the center-area lemma in the non-obtuse
+case, and exact-contact compatibility.  These do not simplify to a known
+closed-form characterization in `a,b,c` alone.  In particular, the center-area
+condition is not sufficient by itself; the unit equilateral triangle already
+fails because exact unit contacts cannot meet at `60` degrees around the same
+square center.
