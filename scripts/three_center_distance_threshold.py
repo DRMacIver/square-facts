@@ -103,6 +103,30 @@ def pattern_cost(edges: list[Edge], owners: tuple[int, int, int], *,
     return float(result.fun), tuple(float(x) for x in result.x)
 
 
+def cyclic_reversal_diagnostics(
+    edges: list[Edge],
+    owners: tuple[int, int, int],
+    theta: tuple[float, float, float],
+    *,
+    tolerance: float = 1e-8,
+) -> list[tuple[int, int, float, float, bool]]:
+    """Report whether reversing a cyclic edge is no worse at these frames."""
+    rows = []
+    for edge, owner_bit in zip(edges, owners):
+        owner = edge.i if owner_bit == 0 else edge.j
+        other = edge.j if owner_bit == 0 else edge.i
+        owner_delta = dist4(theta[owner], edge.angle)
+        other_delta = dist4(theta[other], edge.angle)
+        rows.append((
+            owner,
+            other,
+            owner_delta,
+            other_delta,
+            other_delta <= owner_delta + tolerance,
+        ))
+    return rows
+
+
 def evaluate(a: float, b: float, c: float, seed: int | None = None) -> None:
     if min(a, b, c) <= 0:
         raise ValueError("side lengths must be positive")
@@ -129,6 +153,22 @@ def evaluate(a: float, b: float, c: float, seed: int | None = None) -> None:
     print("all pattern costs:")
     for cost, pattern, pattern_kind_name, _theta in rows:
         print(f"  {cost:.12g}  {pattern}  {pattern_kind_name}")
+
+    cyclic_rows = [row for row in rows if row[2] == "cyclic"]
+    if cyclic_rows:
+        print()
+        print("cyclic reversal diagnostics:")
+        for cost, pattern, _kind, cyclic_theta in cyclic_rows:
+            flags = cyclic_reversal_diagnostics(edges, pattern, cyclic_theta)
+            status = "dominated-by-one-edge-reversal" if any(flag[-1] for flag in flags) else "strict-cycle"
+            print(f"  {cost:.12g}  {pattern}  {status}")
+            for owner, other, owner_delta, other_delta, reversible in flags:
+                marker = "<= owner" if reversible else "> owner"
+                print(
+                    f"    {owner + 1}->{other + 1}: "
+                    f"owner_delta={math.degrees(owner_delta):.8g}deg "
+                    f"other_delta={math.degrees(other_delta):.8g}deg  {marker}"
+                )
 
 
 def main() -> None:
