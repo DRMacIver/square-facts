@@ -267,6 +267,52 @@ explicit intervals in `R/(pi/2)Z`.  Thus each transitive cost can be checked by
 a two-frame minimization plus a one-dimensional interval-intersection test.
 The cyclic patterns keep all three frames coupled around the cycle.
 
+Here is the transitive reduction explicitly.  Consider
+
+```text
+p -> q,        p -> r,        r -> q,
+```
+
+so `p` is the source, `q` the sink, and `r` the middle vertex.  Fix a proposed
+scale `lambda` and frame angles `theta_p, theta_r`.  Put
+
+```text
+D_pr = dist_4(theta_p, theta_r),
+delta_pr = dist_4(theta_p, alpha_pr),
+delta_pq = dist_4(theta_p, alpha_pq),
+delta_rq = dist_4(theta_r, alpha_rq).
+```
+
+The owned side `p -> r` is feasible at scale `lambda` exactly when
+
+```text
+(1 + W(D_pr)) / (2 s_pr cos(delta_pr)) <= lambda.        (2)
+```
+
+The two remaining directed sides constrain the sink frame `theta_q` to lie in
+two intervals:
+
+```text
+dist_4(theta_q, theta_p)
+  <= tau(2 lambda s_pq cos(delta_pq) - 1),
+dist_4(theta_q, theta_r)
+  <= tau(2 lambda s_rq cos(delta_rq) - 1).
+```
+
+Because the frame space is the circle of circumference `pi/2` and both radii
+are at most `pi/4`, these two intervals intersect if and only if
+
+```text
+D_pr
+  <= tau(2 lambda s_pq cos(delta_pq) - 1)
+   + tau(2 lambda s_rq cos(delta_rq) - 1).              (3)
+```
+
+Thus this transitive owner pattern works at scale `lambda` if and only if
+there exist two frame angles `theta_p,theta_r` satisfying (2) and (3).  This is
+equivalent to the original three-frame condition for the pattern, but removes
+the sink frame entirely.
+
 ## Immediate consequences
 
 Every realizable triple has
