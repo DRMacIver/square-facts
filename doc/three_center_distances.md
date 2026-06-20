@@ -240,6 +240,16 @@ the separating-axis theorem.  Its advantage is that all dependence on the
 absolute size of the triangle has been isolated in the single inequality
 `m >= Lambda(T)`.
 
+The helper script
+
+```text
+scripts/three_center_distance_threshold.py a b c
+```
+
+numerically evaluates this eight-pattern threshold for concrete side lengths.
+It is only a research aid; the characterization above is the mathematical
+statement.
+
 There are only two owner-pattern types to analyze.
 
 * A transitive pattern has a source, a middle vertex, and a sink.  Up to
