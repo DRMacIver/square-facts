@@ -453,6 +453,44 @@ unit contact.  It is often sharper than applying the general three-frame
 threshold, because all orientation freedom except the third frame has been
 removed.
 
+For the symmetric one-contact family this becomes a closed-form threshold.  If
+the side lengths are
+
+```text
+1,        s,        s,
+```
+
+then the centers may be placed at
+
+```text
+(0,0),        (1,0),        (1/2, v),
+v = sqrt(s^2 - 1/4).
+```
+
+The triple is realizable exactly when
+
+```text
+v >= 1,        equivalently        s >= sqrt(5) / 2.
+```
+
+Sufficiency is given by three axis-parallel squares: the third center is at
+vertical distance at least `1` from the two touching bottom centers.  For
+necessity, apply the one-angle criterion above.  If `v < 1`, then the fixed
+horizontal/vertical frame does not separate the third square from either of
+the two contact squares.  The third frame has one axis tilted by
+`theta in [0,pi/4]`; checking the two possible third-frame projections against
+the two symmetric vectors `(1/2,v)` and `(-1/2,v)` gives the pair of lower
+bounds
+
+```text
+v >= (1 + sin theta) / (2 sin theta),
+v >= (1 + cos theta) / (2 cos theta)
+```
+
+in the only branch where those tilted projections can separate both pairs.
+The second bound is already at least `1`, and the remaining projection
+branches give still stronger bounds.  Hence `v < 1` is impossible.
+
 ## Common-orientation sufficient test, not a characterization
 
 A useful sufficient subtest is obtained by requiring
