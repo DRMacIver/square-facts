@@ -240,6 +240,33 @@ the separating-axis theorem.  Its advantage is that all dependence on the
 absolute size of the triangle has been isolated in the single inequality
 `m >= Lambda(T)`.
 
+There are only two owner-pattern types to analyze.
+
+* A transitive pattern has a source, a middle vertex, and a sink.  Up to
+  relabelling it is
+
+  ```text
+  1 -> 2,        1 -> 3,        3 -> 2.
+  ```
+
+  The source frame `theta_1` owns the two sides adjacent to `P_1`; the middle
+  frame `theta_3` owns the side to the sink; the sink frame `theta_2` only
+  appears through the two relative-frame terms.
+
+* A cyclic pattern has every vertex owning one outgoing side.  Up to reversing
+  the cycle it is
+
+  ```text
+  1 -> 2,        2 -> 3,        3 -> 1.
+  ```
+
+The full threshold is therefore the minimum of six labelled transitive costs
+and two labelled cyclic costs.  In a transitive pattern, fixing the source and
+middle frames turns the sink-frame condition into an intersection of two
+explicit intervals in `R/(pi/2)Z`.  Thus each transitive cost can be checked by
+a two-frame minimization plus a one-dimensional interval-intersection test.
+The cyclic patterns keep all three frames coupled around the cycle.
+
 ## Immediate consequences
 
 Every realizable triple has
