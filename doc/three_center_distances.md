@@ -1,9 +1,13 @@
-# Three center distances: separating-axis test
+# Three center distances
 
-This note records the exact separating-axis test for three prescribed center
-distances.  It is an effective finite-dimensional decision criterion, but it is
-not a closed-form inequality in the three side lengths alone.  The repository
-does not currently contain such a closed-form distance-only characterization.
+This note records an exact necessary-and-sufficient characterization for three
+prescribed center distances.  The answer is a normalized shape threshold
+`Lambda(T)`: after the ordinary triangle inequalities, the largest of
+`a,b,c` must be at least the threshold of the labelled triangle shape.  The
+threshold is given by an explicit finite minimization over the eight
+separating-axis owner patterns.  This is not a closed-form inequality in
+`a,b,c`, but it is a distance-only characterization with no quantification over
+square placements.
 
 Throughout, a unit square has side length `1` and boundary contact is allowed.
 Write the three desired distances as
@@ -12,7 +16,19 @@ Write the three desired distances as
 a = |P_2 - P_3|,   b = |P_1 - P_3|,   c = |P_1 - P_2|.
 ```
 
-## The exact separating-axis test
+In short:
+
+```text
+a,b,c are realizable
+  iff they satisfy the triangle inequalities and max(a,b,c) >= Lambda(T),
+```
+
+where `T` is the labelled triangle shape obtained by normalizing the side
+lengths by `max(a,b,c)`, and `Lambda(T)` is the eight-pattern threshold defined
+below.  The rest of the note derives this threshold from the separating-axis
+theorem and records useful closed-form branches.
+
+## The exact characterization
 
 The first requirement is the ordinary triangle condition:
 
