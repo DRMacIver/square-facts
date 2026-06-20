@@ -334,6 +334,35 @@ Lambda(T) = minimum over the six transitive owner patterns only.
 This is not used as a theorem here.  Proving it would collapse the remaining
 exact characterization to six two-frame interval-intersection tests.
 
+One elementary case of this reduction is immediate.  Suppose a cyclic pattern
+is feasible with frame angles `theta_1,theta_2,theta_3`, and consider one
+directed side `i -> j`.  If
+
+```text
+dist_4(theta_j, alpha_ij) <= dist_4(theta_i, alpha_ij),
+```
+
+then reversing this one side gives a transitive pattern with no larger cost,
+using the same three frame angles.  The numerator
+
+```text
+1 + W(dist_4(theta_i, theta_j))
+```
+
+is unchanged by reversal, while the denominator
+
+```text
+2 s_ij cos(dist_4(theta_owner, alpha_ij))
+```
+
+does not decrease because `cos` is decreasing on `[0,pi/4]`.  Therefore any
+cyclic pattern that is genuinely better than all transitive patterns would
+have to satisfy the strict three-edge condition that, around the directed
+cycle, each owner frame is closer to its outgoing side direction than the
+target frame is.  The sampled cyclic optima found so far fail this strict
+condition by a tie, which explains the observed transitive equality in those
+cases.
+
 ## Immediate consequences
 
 Every realizable triple has
