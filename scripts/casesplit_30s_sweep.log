@@ -1,0 +1,58 @@
+sweeping 512 conjunctive sub-problems, timeout 30s each...
+  16/512  unsat=0 sat=0 unknown=16
+  32/512  unsat=0 sat=0 unknown=32
+  48/512  unsat=0 sat=0 unknown=48
+  64/512  unsat=5 sat=0 unknown=59
+  80/512  unsat=20 sat=0 unknown=60
+  96/512  unsat=36 sat=0 unknown=60
+  112/512  unsat=52 sat=0 unknown=60
+  128/512  unsat=68 sat=0 unknown=60
+  144/512  unsat=84 sat=0 unknown=60
+  160/512  unsat=100 sat=0 unknown=60
+  176/512  unsat=116 sat=0 unknown=60
+  192/512  unsat=128 sat=0 unknown=64
+  208/512  unsat=128 sat=0 unknown=80
+  224/512  unsat=128 sat=0 unknown=96
+  240/512  unsat=128 sat=0 unknown=112
+  256/512  unsat=128 sat=0 unknown=128
+  272/512  unsat=136 sat=0 unknown=136
+  288/512  unsat=136 sat=0 unknown=152
+  304/512  unsat=136 sat=0 unknown=168
+  320/512  unsat=136 sat=0 unknown=184
+  336/512  unsat=136 sat=0 unknown=200
+  352/512  unsat=136 sat=0 unknown=216
+  368/512  unsat=136 sat=0 unknown=232
+  384/512  unsat=136 sat=0 unknown=248
+  400/512  unsat=136 sat=0 unknown=264
+  416/512  unsat=136 sat=0 unknown=280
+  432/512  unsat=136 sat=0 unknown=296
+  448/512  unsat=136 sat=0 unknown=312
+  464/512  unsat=136 sat=0 unknown=328
+  480/512  unsat=136 sat=0 unknown=344
+  496/512  unsat=136 sat=0 unknown=360
+  512/512  unsat=136 sat=0 unknown=376
+
+=== SUMMARY ===
+total cases:    512
+counts:         {'sat': 0, 'unsat': 136, 'unknown': 376}
+completed (<30s): 136/512 (26.6%)
+
+runtime distribution of COMPLETED cases (seconds):
+  min   0.007
+  p50   0.016
+  p90   0.031
+  p99   0.089
+  max   0.096
+
+  histogram (upper edge -> count):
+   ( 0.00, 0.01]    20 ####################
+   ( 0.01, 0.10]   116 ####################################################################################################################
+   ( 0.10, 0.50]     0 
+   ( 0.50, 1.00]     0 
+   ( 1.00, 2.00]     0 
+   ( 2.00, 5.00]     0 
+   ( 5.00,10.00]     0 
+   (10.00,20.00]     0 
+   (20.00,30.00]     0 
+
+timed out (unknown): 376
