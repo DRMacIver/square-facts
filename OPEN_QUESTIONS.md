@@ -54,6 +54,44 @@ ordering, chord, and scalar-inequality components.
 Resolve whether the one-variable threshold functions
 `T_k(a) = min {b : N_max(a,b) >= k}` are continuous for every `k`.
 
+Current theorem status:
+
+- `T_k` is nonincreasing, lower semicontinuous, and right-continuous.
+- For each fixed `k`, its graph is semialgebraic over the rationals, so it has
+  only finitely many possible discontinuities, all at algebraic widths.
+- A discontinuity is equivalent to a positive flat interval and to a
+  positive-width global minimizer of horizontal center span that leaves slack
+  in its vertical-span cap.
+- `T_k` is continuous for `k <= 4`.
+- Every `T_k` is continuous on `[0,1]`, with exact formulas on the two strip
+  subranges recorded in the book.
+- Axis-parallel threshold packings cannot produce jumps.  Nor can a point
+  satisfying the integer-grid capacity hypothesis
+  `k <= (floor(a)+1)(floor(T_k(a))+1)`.
+
+The general question is still open.  The former book-sized contact-stress
+development and the atlas jump campaigns did not prove the required global
+replacement theorem and did not produce a counterexample.  They are retained
+under `continuity-work/` as a research archive, not as current theorem
+exposition.  The durable target remains the exclusion of positive-width
+inactive minimizers.  Any future proof must be global enough to replace a
+locally jammed component while preserving other squares; continuity of a
+lower-count threshold does not by itself keep the replacement in the same
+configuration-space component.
+
+The affine-carrier route is now closed as a universal strategy: even the
+axis-parallel `2 x 2` grid cannot be squeezed by applying one affine map to
+the old squares and then inscribing a new unit square in each affine image.
+The contact-aware tilted-grid construction succeeds precisely because it is
+not a carrier construction.
+
+The material below this paragraph is a historical work log.  Its conditional
+normal forms and numerical runs should not be cited as a resolution of the
+question.
+
+<details>
+<summary>Archived continuity work log</summary>
+
 Chapter `threshold_continuity` proves the compactness/right-continuity
 principle, semialgebraic finiteness of the jump set for each fixed `k`, exact
 continuity for `k <= 4`, two all-`k` exact strip ranges, and several local
@@ -764,6 +802,8 @@ and 7 were `rotating-all-active-squeezable`.  The potential-cycle summary was
 `rotating-all-active-squeezable`.  The affine summary was 64 `slack-width`,
 9 `no-near-contacts`, 6 `affine-vertical-stretch-squeezable`, and 1
 `too-many-affine-axis-choices`.
+
+</details>
 
 ## Fractional Center-Packing Deficit
 

@@ -1,10 +1,10 @@
 # Continuity Work
 
-This directory is a separate workspace for the threshold-continuity project.
-The main book chapter `doc/chapters/threshold_continuity.tex` is now only a
-thin wrapper that inputs the split LaTeX files from this directory.  New
-continuity work should happen here first, where it can be edited, rearranged,
-and annotated without making the main book chapter larger.
+This directory is the research workspace for the threshold-continuity
+project.  The main book chapter `doc/chapters/threshold_continuity.tex` inputs
+only the proved, curated modules listed below.  The stress modules, numerical
+experiments, and open-direction logs remain available to the standalone
+research driver, but they are not book content.
 
 ## Layout
 
@@ -17,17 +17,24 @@ and annotated without making the main book chapter larger.
   read-only diagnostics; atlas-updating scripts in this directory are opt-in
   tools and must not be wired into routine atlas closure.
 
-## LaTeX Modules
+## Book Modules
 
 - `tex/01-threshold-basics.tex`: definition of `\mathcal T_k`, compactness,
   right continuity, semialgebraicity, and algebraic branch data.
 - `tex/02-first-thresholds.tex`: exact continuity for the first thresholds.
 - `tex/03-exact-strip-ranges.tex`: exact all-threshold strip ranges and block
   lower bounds.
-- `tex/04-local-squeezing.tex`: wrapper for the local variational and
-  squeezing material.
 - `tex/04a-squeezing-and-inactive-minimizers.tex`: left squeezing, jump
   walls, shelves, inactive width minimizers, and algebraic witnesses.
+- `tex/05-grid-patterns-not-jumps.tex`: integer-grid and axis-parallel
+  exclusions.
+- `tex/08-book-status.tex`: the all-`k` continuity theorem on `[0,1]`, the
+  affine-carrier obstruction, and the precise status of the general question.
+
+## Research-Archive Modules
+
+- `tex/04-local-squeezing.tex`: standalone wrapper for the local stress and
+  squeezing investigations below.
 - `tex/04b-stress-certificates.tex`: side-axis charts, Fritz John/KKT
   stresses, normalized span stresses, and exposed-load singular stresses.
 - `tex/04b0-min-type-clearance.tex`: local tautological-clearance viewpoint
@@ -66,11 +73,9 @@ and annotated without making the main book chapter larger.
 - `tex/04i-potential-branches-and-affine-squeezing.tex`: potential squeezing,
   analytic jump-wall branch structure, pure-lock branch stresses, and affine
   squeezing.
-- `tex/05-grid-patterns-not-jumps.tex`: integer-grid and axis-parallel
-  exclusions.
-- `tex/06-width-two-stress-test.tex`: the width-two left-family test.
-- `tex/07-open-problems-and-directions.tex`: summary of what remains open and
-  the promising-direction list.
+- `tex/06-width-two-stress-test.tex`: a resolved width-two false lead.
+- `tex/07-open-problems-and-directions.tex`: historical open-direction and
+  experiment log.  It is not a statement of current theorem status.
 
 ## Build
 
@@ -93,9 +98,10 @@ dependency appendix or imports selected background chapters.
 ## Editing Policy
 
 Use this directory as the active scratchpad for continuity work.  When a result
-stabilizes, promote it back into the main book in a smaller, curated form.
-Until then, prefer adding local Markdown notes here over expanding the main
-chapter.
+stabilizes, add it to one of the book modules or promote it in a new small,
+curated module and explicitly include that module from the book wrapper.
+Until then, prefer local Markdown notes over expanding the theorem chapter or
+adding another research module to the book wrapper.
 
 ## Working Notes
 
