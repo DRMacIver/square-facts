@@ -1,4 +1,5 @@
 import CenterAreaLemma.Traps
+import CenterAreaLemma.Reciprocal.Proof
 
 noncomputable section
 
@@ -82,7 +83,7 @@ theorem center_area_lemma
     (hdisj : PairwiseInteriorDisjoint S_A S_B S_C)
     (hnonobtuse : NonObtuseTriangle A B C) :
     triangleArea A B C ≥ (1 / 2 : ℝ) := by
-  exact center_area_lemma_from_axis_aligned_normalized
+  exact Reciprocal.center_area_lemma_reciprocal
     S_A S_B S_C A B C hA hB hC hdisj hnonobtuse
 
 /-- The center-area lemma in the valid `AB`-normalized coordinates. -/
