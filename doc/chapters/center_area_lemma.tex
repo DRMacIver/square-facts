@@ -59,42 +59,60 @@ follows.  A right triangle would have \(D\) equal to the product of two
 adjacent sides, hence at least \(1\).
 \end{proof}
 
-Suppose for contradiction that a configuration with \(D<1\) exists.  Fix
-such a value \(D_0<1\), and minimize \(D\) among all admissible configurations
-with \(D\leq D_0\).  This minimum exists.  Indeed, after a rigid
-normalization, Lemma~\ref{lem:ca-altitudes} bounds all three centers, while
-the three square frames range over a compact torus; all the defining
-conditions are closed.  Denote a minimizing configuration again by
-\(S_1,S_2,S_3\).  Its center triangle is acute.
+Suppose for contradiction that a configuration with \(D_0<1\) exists, and
+reverse two labels if necessary so that its signed doubled area is positive.
+For each pair choose one axis supplied by the separating-axis theorem.  Orient
+these axes from \(P_1\) to \(P_2\), from \(P_2\) to \(P_3\), and from \(P_3\)
+to \(P_1\), and call them \(n_1,n_2,n_3\).  If \(H_i\) is the sum of the two
+projected half-widths on the corresponding axis, the original centers satisfy
+the three affine inequalities
+\[
+  n_1\mathbin{\cdot}(P_2-P_1)\geq H_1,
+  \quad n_2\mathbin{\cdot}(P_3-P_2)\geq H_2,
+  \quad n_3\mathbin{\cdot}(P_1-P_3)\geq H_3.
+  \tag{2}\label{eq:ca-fixed-branches}
+\]
+Here \(H_i\geq1\), and each \(n_i\) is an axis of at least one endpoint
+square; fix one such endpoint as its \emph{owner}.
 
-\begin{lemma}[Complete contact]\label{lem:ca-complete-contact}
-Every two squares in the minimizing configuration touch.
+Freeze the frames, axes, and thresholds, translate \(P_1\) to the origin,
+and minimize signed doubled area over centers satisfying
+\eqref{eq:ca-fixed-branches}, non-obtuseness, and
+\(0\leq D\leq D_0\).  This set is compact.  Indeed, each fixed branch forces
+the corresponding center distance to be at least \(1\), and
+Lemma~\ref{lem:ca-altitudes} then bounds every side when \(D<1\); all the
+conditions are closed.  The same distance and non-obtuseness conditions rule
+out \(D=0\).  Thus the minimum is positive and, by
+Lemma~\ref{lem:ca-altitudes}, its triangle is acute.
+
+\begin{lemma}[Complete branch contact]\label{lem:ca-complete-contact}
+All three inequalities in \eqref{eq:ca-fixed-branches} are equalities at the
+minimum.
 \end{lemma}
 
 \begin{proof}
-Join two vertices in a contact graph when the corresponding closed squares
-meet.  Suppose a vertex, say \(P_2\), has degree at most one.  Degree zero is
-impossible, since a sufficiently small displacement of \(P_2\) in the
-negative area-gradient direction preserves both positive clearances and
-decreases \(D\).
+Join two vertices when their fixed branch is an equality.  Suppose a vertex,
+say \(P_2\), has degree at most one.  Degree zero is impossible: a sufficiently
+small displacement of \(P_2\) in the negative area-gradient direction
+preserves the two strict affine inequalities and decreases \(D\).
 
-Suppose instead that \(S_2\) touches only \(S_1\).  Choose an equality
-separating axis \(n\), directed from \(P_1\) towards \(P_2\).  Thus
+Suppose instead that only the \(P_1P_2\) branch is an equality at \(P_2\).
+Write its oriented axis as \(n\).  Thus
 \[
   n\mathbin{\cdot}(P_2-P_1)=H\geq1.
-  \tag{2}\label{eq:ca-single-contact}
+  \tag{3}\label{eq:ca-single-contact}
 \]
-With the square frames and the other centers fixed, every sufficiently small
-displacement \(v\) satisfying \(n\mathbin{\cdot}v\geq0\) preserves this
-separation; it also preserves the positive clearance from \(S_3\).  Local
-minimality therefore makes the area gradient at \(P_2\) a nonnegative
-multiple of \(n\).  That gradient is perpendicular to \(P_1P_3\) and has
-magnitude \(|P_1-P_3|\).  Taking its scalar product with \(P_2-P_1\) gives
+Every sufficiently small displacement \(v\) satisfying
+\(n\mathbin{\cdot}v\geq0\) preserves this equality branch and the other strict
+branch.  Local minimality therefore makes the area gradient at \(P_2\) a
+nonnegative multiple of \(n\).  That gradient is perpendicular to \(P_1P_3\)
+and has magnitude \(|P_1-P_3|\).  Taking its scalar product with \(P_2-P_1\)
+gives
 \[
   D=|P_1-P_3|H\geq1,
 \]
-contrary to the choice of the configuration.  Thus every vertex has degree
-at least two, and a graph on three vertices with this property is complete.
+contrary to \(D<1\).  Thus every vertex has degree at least two, and a graph
+on three vertices with this property is complete.
 \end{proof}
 
 \section{The reciprocal-force equations}
@@ -104,7 +122,7 @@ Relabel the centers in any convenient order and put
   d_1=P_2-P_1,
   \qquad d_2=P_3-P_2,
   \qquad d_3=P_1-P_3.
-  \tag{3}\label{eq:ca-cyclic-edges}
+  \tag{4}\label{eq:ca-cyclic-edges}
 \]
 Thus \(d_1+d_2+d_3=0\).  Let
 \(\sigma=\operatorname{sign}\det(d_1,d_2)\), and let \(J_\sigma\) be rotation
@@ -113,28 +131,17 @@ through \(\sigma\pi/2\).  Then
   D=\sigma\det(d_1,d_2).
 \]
 
-By Lemma~\ref{lem:ca-complete-contact}, for each pair we may choose an
-equality separating axis.  Orient it along the corresponding \(d_i\), call
-it \(n_i\), and write
+By Lemma~\ref{lem:ca-complete-contact}, the three fixed branches are now
+equalities:
 \[
   n_i\mathbin{\cdot}d_i=H_i,
   \qquad H_i=H(\eta_i)\geq1,
-  \tag{4}\label{eq:ca-contact-thresholds}
+  \tag{5}\label{eq:ca-contact-thresholds}
 \]
-where \(\eta_i\) is the distance between the two endpoint frames.  Each
-chosen axis belongs to at least one endpoint square; call that endpoint the
-\emph{owner} of the edge.
-
-Freeze the square frames and the three chosen axes.  The three affine
-inequalities
-\[
-  n_i\mathbin{\cdot}d_i\geq H_i
-  \tag{5}\label{eq:ca-contact-branches}
-\]
-still guarantee pairwise interior-disjointness.  Acuteness is an open
-condition, so the minimizing configuration is a local minimum of \(D\) on
-this intersection of three half-spaces.  The multiplier rule for these
-linear constraints gives numbers \(\lambda_i\geq0\).  Set
+where \(\eta_i\) is the distance between the two endpoint frames.  Acuteness
+is an open condition, so the minimizing configuration is a local minimum of
+\(D\) on the intersection of the three frozen half-spaces.  The multiplier
+rule for these linear constraints gives numbers \(\lambda_i\geq0\).  Set
 \[
   f_i=\lambda_i n_i.
 \]
@@ -148,7 +155,7 @@ The three center-stationarity equations are
   \tag{6}\label{eq:ca-reciprocal-forces}
 \]
 There is no regularity issue here: scaling all center differences strictly
-relaxes all three inequalities in \eqref{eq:ca-contact-branches}.  Equally,
+relaxes all three inequalities in \eqref{eq:ca-fixed-branches}.  Equally,
 \eqref{eq:ca-reciprocal-forces} follows directly from the separating
 hyperplane theorem applied to the linear cone of feasible velocities.
 
