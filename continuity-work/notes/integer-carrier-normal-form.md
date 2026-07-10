@@ -1,0 +1,232 @@
+# Integer carrier normal form and failed promotions
+
+This note records the durable output of the July 2026 carrier investigation.
+The carrier reduction itself is a theorem and has been promoted to the book.
+The local and capacity arguments after it are counterexamples to proof
+strategies, not counterexamples to continuity.
+
+## Durable reduction
+
+Suppose a discontinuity produces an inactive width minimizer with center
+spans `A > 0` and `B < Y`.  For an arbitrarily small lower-triangular map
+
+```text
+L = [[1, 0], [r, s]],       r != 0,       s > 1 + |r|,
+```
+
+every horizontal center coordinate is unchanged.  A centered unit square can
+be put in every transformed old square.  The inscription is strict unless the
+old square has a horizontal side axis; a horizontal old square instead carries
+the centered axis-parallel unit square, tight only against the two horizontal
+facets.  For diagonal frames the strictness is second order in the shear: with
+`p = 1/s` and `q = r/s`, the two equalized support sums are
+
+```text
+p / sqrt(p^2 + q^2) < 1.
+```
+
+Choosing the map close enough to the identity keeps the new vertical center
+span below `Y`.  Every surviving contact is between two axis-parallel output
+squares and has horizontal center difference exactly `1`.  A global width
+minimizer must have a contact component meeting both exposed vertical sides;
+otherwise its contact components can be translated inward.  A path across
+that component changes the x-coordinate by integer steps, so `A` is an
+integer.
+
+Thus every possible discontinuity of `T_k` is at a positive integer width
+(and, using the proved continuity on `[0,1]`, at an integer at least `2`).
+
+## Why a local component squeeze is false
+
+After a slightly stronger vertical separation, the following six
+axis-parallel squares have only vertical-side contacts and form a strict local
+minimum of horizontal center span:
+
+```text
+A = (0, 1111/800)       B = (1, 1111/800)
+C = (2,  909/800)       D = (2, 1717/800)
+E = (3, 1010/800)       F = (3, 2020/800).
+```
+
+The contacts are
+
+```text
+AB, BC, BD, CE, DE, DF,
+```
+
+with vertical offsets, oriented from left to right,
+
+```text
+0, -101/400, 303/400, 101/800, -707/800, 303/800.
+```
+
+For a contact `i -> j` of offset `q`, put `d = 1 - |q|`.  If `X_i` is the
+horizontal center velocity and `omega_i` the angular velocity, both endpoint
+branches of the contact give the necessary tangent inequalities
+
+```text
+L_ij^sigma = X_j - X_i
+  + (q + sigma*d) omega_i / 2
+  + (q - sigma*d) omega_j / 2 >= 0,       sigma in {-1,+1}.
+```
+
+Normalize `X_A = 0`.  The right-exposure inequalities are `-X_E >= 0` and
+`-X_F >= 0`.  A strictly positive exact Farkas combination is obtained from
+the following weights (the two entries on each contact are the `-` and `+`
+branches):
+
+```text
+AB: 1/2,             1/2
+BC: 35179/71760,     433/23920
+BD: 499/23280,       3649/7760
+CE: 35179/83880,     373/4194
+DE: 1/6,             9/40
+DF: 97/4970,         40/497
+E exposure: 9/10
+F exposure: 1/10.
+```
+
+The weighted sum is identically zero after the normalization.  Since every
+weight is positive, every branch form must vanish.  Subtracting the paired
+forms makes all angular velocities equal; the two exposed heights then force
+the common angular velocity to vanish, after which all horizontal velocities
+vanish.  Dividing a hypothetical sequence of narrower configurations by its
+largest displacement gives the same tangent system, so the infinitesimal
+certificate upgrades to genuine local width rigidity.
+
+This component is not globally optimal: it has six squares in width `3` and
+height less than `2`, while a tilted subset of the `3 x 2` center grid is
+globally narrower under the same relaxed height cap.  Its role is to disprove
+the claim that every pure-axis spanning component admits an arbitrarily small
+squeeze.
+
+## Why grid capacity does not promote the reduction
+
+A stronger proposed lemma said that a tangent-rigid spanning axis component
+would force the *whole* packing to obey integer-grid capacity.  The following
+exact family disproves it.
+
+Take `epsilon = 1/100`, `d = 1/50`, and, for columns `n = 0,1,2,3`, put
+
+```text
+l_n = 0  (n even),       l_n = d  (n odd),
+```
+
+with two axis-parallel square centers in column `n` at heights
+
+```text
+l_n,       l_n + 1 + epsilon.
+```
+
+Across every adjacent pair of columns the low-low and high-high squares
+contact, together with the one cross contact whose vertical offset has
+absolute value `1 + epsilon - d = 0.99`.  All endpoint contact inequalities
+and all four left/right exposure inequalities admit a strictly positive exact
+rational equilibrium.  In interface order, list the low-low, high-high, and
+cross edges, and on each edge list its `-` and `+` endpoint-form weights.  One
+normalized exact certificate is
+
+```text
+interface 0:
+  LL     2475/39592,      297/4949
+  HH     2575/119988,     5047/79992
+  cross  2575/119988,     2575/119988
+
+interface 1:
+  LL     5047/79992,      2575/119988
+  HH     2575/119988,     5047/79992
+  cross  4853/119988,     4853/119988
+
+interface 2:
+  LL     5047/79992,      2575/119988
+  HH     297/4949,        2475/39592
+  cross  2575/119988,     2575/119988
+
+left/right exposure pairs (low-low, low-high, high-low, high-high):
+  24253/239976, 2575/119988, 3169/119988, 24253/239976.
+```
+
+Here an exposure form is `X_left - X_right >= 0`.  The displayed positive
+weights sum to `1`, and their weighted row sum is identically zero.  As in the
+six-square calculation, paired endpoint
+forms force one common angular velocity, and the four exposure equalities
+force it and every relative horizontal velocity to be zero.  Hence this
+eight-square ladder is tangent-rigid.
+
+Now put five squares of common angle `pi/4` above the ladder, with centers
+
+```text
+(j/sqrt(2), H + (j mod 2)/sqrt(2)),       j = 0,...,4,
+H = 1 + epsilon + d + 1/2 + 1/sqrt(2) + eta,
+```
+
+where `eta > 0` is small.  Consecutive upper squares differ by alternating
+side-axis vectors.  They have positive vertical clearance `eta` from the
+axis ladder.  The total center spans are
+
+```text
+width  = 3,
+height = 3/2 + sqrt(2) + epsilon + d + eta < 3
+```
+
+whenever `eta < 3/2 - sqrt(2) - epsilon - d`.  There are `13` squares, but
+
+```text
+(3 + 1) (floor(height) + 1) = 12.
+```
+
+So even a tangent-rigid spanning carrier component does not impose grid
+capacity on the positively separated squares around it.  This packing is
+again not a jump witness.  Indeed, replace the rigid ladder by the tilted
+`4 x 2` grid with parameter `c < 1`.  Its center spans are
+
+```text
+3c,       G(c) = 1/c + 3 sqrt(1-c^2),
+```
+
+and `G(c) -> 1` as `c -> 1`.  Keep the five-square zigzag stacked above it at
+physical clearance `eta`.  For `c` sufficiently close to `1`, its total spans
+are
+
+```text
+max(3c, 2 sqrt(2)) < 3,
+G(c) + 1/2 + sqrt(2) + eta
+  < 1 + epsilon + d + 1/2 + sqrt(2) + eta.
+```
+
+Thus an explicit different construction family is both narrower and shorter.
+(The persisted tiled-corner construction at `R_(2.99,2.70)` gives another
+global replacement.)  The example only shows that the necessary replacement
+can be genuinely global and can change construction families.
+
+## Remaining target
+
+The carrier theorem reduces the continuity question to integer widths, but it
+does not solve the integer-width problem.  The missing statement is scalar and
+global:
+
+> For every integer `q >= 1` and every `k`, packings with horizontal center
+> span `q` and vertical center span `b` can be approached, with arbitrarily
+> small extra height, by `k`-packings of width strictly below `q`.
+
+Neither componentwise local squeezing, replacement inside the union of the
+old carriers, tangent rigidity, nor integer-grid capacity proves this.  Any
+future proof must relocate the separated squares together with the rigid
+backbone, or produce a universal construction envelope at integer widths.
+
+There is one useful minimal-counterexample sharpening.  Suppose `k` is the
+least cardinality with a discontinuous threshold, the jump is at the integer
+`q`, and its shelf is `[b,c)`.  For every `y` strictly between `b` and `c`,
+
+```text
+sup_{x<q} N_max(x,y) = k - 1,
+while
+N_max(q,y) >= k.
+```
+
+The upper bound is the lower-left exclusion defining the shelf.  For the lower
+bound, `T_(k-1)(q) <= b < y`, and minimality of `k` makes `T_(k-1)` continuous
+at `q`, so a width just below `q` already carries `k-1` squares below height
+`y`.  Thus a first counterexample would be a genuine one-square birth at an
+integer width.  This is sharper than an arbitrary atlas step, but it still
+does not identify how to insert or rehouse that last square.
