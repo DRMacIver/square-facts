@@ -2,1447 +2,386 @@
 \label{ch:center-area-lemma}
 
 This chapter proves the geometric input used by the first three-center
-obstructions.  The statement is about actual unit squares, not only about
-their centers: the three squares may be rotated independently, their interiors
-are pairwise disjoint, and the triangle of centers is assumed non-obtuse.
+obstructions.  The squares may be rotated independently.  The proof uses an
+area-minimizing configuration and the reciprocal triangle formed by its three
+contact forces; it does not require a localization of the centers.
 
 \begin{lemma}[Center-area lemma]\label{lem:center-area}
-Let \(S_A,S_B,S_C\) be three pairwise interior-disjoint unit squares with
-centers \(A,B,C\).  If \(\triangle ABC\) is non-obtuse, then
+Let \(S_1,S_2,S_3\) be three pairwise interior-disjoint unit squares with
+centers \(P_1,P_2,P_3\).  If \(\triangle P_1P_2P_3\) is non-obtuse, then
 \[
-  [ABC]\geq \frac12 .
+  [P_1P_2P_3]\geq \frac12 .
 \]
 \end{lemma}
 
-We write \([ABC]\) for triangle area.  The proof is by contradiction.  After a
-rigid motion, put \(A=0\) and take \(S_A\) to be the axis-aligned unit square
+Throughout the proof, write
 \[
-  [-1/2,1/2]^2.
+  D=2[P_1P_2P_3]
 \]
-Every unit square contains the open disk of radius \(1/2\) about its center.
-Therefore a unit square disjoint from \(S_A\) must have its center outside the
-rounded square
+for the doubled area.  A square frame is regarded as a point of
+\(\R/(\pi/2)\Z\); write \(d_4\) for its geodesic distance, which takes
+values in \([0,\pi/4]\).  Put
 \[
-  \mathcal E=[-1/2,1/2]^2+B(0,1/2).
+  H(t)=\frac{1+\cos t+\sin t}{2}.
+  \tag{1}\label{eq:ca-H}
 \]
-The same disk observation gives the center separation
-\[
-  |B-C|\geq1.
-\]
-Thus every genuine strict counterexample also satisfies the relaxed
-center-only hypotheses
-\[
-  B,C\notin \operatorname{int}\mathcal E,\qquad |B-C|\geq1,\qquad
-  \triangle 0BC\text{ non-obtuse},\qquad [0BC]<\frac12 .
-\]
-The relaxed problem is not strong enough to prove the theorem, but it localizes
-every strict counterexample to one corner of \(\mathcal E\).  The rest of the
-proof then uses the orientations of the actual moving squares.
+If an axis of one square separates it from a second square whose frame is at
+distance \(t\), the sum of their half-widths along that axis is \(H(t)\).
+In particular, every such separating threshold is at least \(1\).
 
-\section{The Relaxed Center Problem}
+\section{An area-minimizing contact configuration}
 
-Let
-\[
-  \alpha=\arctan\frac12,\qquad
-  \beta=\arctan 2=\frac\pi2-\alpha .
-\]
-The ray from the origin with angle in \([-\alpha,\alpha]\) first meets the
-east side of \(\mathcal E\).  Angles in \([\alpha,\beta]\) first meet the
-northeast corner arc, and angles in \([\beta,\pi-\beta]\) first meet the north
-side.  Rotating by multiples of \(\pi/2\) gives eight boundary features:
-\[
-  \mathrm{E},\mathrm{NE},\mathrm{N},\mathrm{NW},
-  \mathrm{W},\mathrm{SW},\mathrm{S},\mathrm{SE}.
-\]
-If a ray hits a shared endpoint, we assign it to whichever adjacent feature is
-more convenient.
+We first record two elementary consequences of non-obtuseness.
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=2.25, font=\small]
-  \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
-  \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
-  \draw[blue!65!black, thick]
-    (-.5,-1) -- (.5,-1)
-    arc[start angle=-90,end angle=0,radius=.5]
-    -- (1,.5)
-    arc[start angle=0,end angle=90,radius=.5]
-    -- (-.5,1)
-    arc[start angle=90,end angle=180,radius=.5]
-    -- (-1,-.5)
-    arc[start angle=180,end angle=270,radius=.5];
-  \node[blue!65!black] at (1.28,0) {\(\mathrm{E}\)};
-  \node[blue!65!black] at (1.18,1.18) {\(\mathrm{NE}\)};
-  \node[blue!65!black] at (0,1.28) {\(\mathrm{N}\)};
-  \node[blue!65!black] at (-1.18,1.18) {\(\mathrm{NW}\)};
-  \node[blue!65!black] at (-1.28,0) {\(\mathrm{W}\)};
-  \node[blue!65!black] at (-1.18,-1.18) {\(\mathrm{SW}\)};
-  \node[blue!65!black] at (0,-1.28) {\(\mathrm{S}\)};
-  \node[blue!65!black] at (1.18,-1.18) {\(\mathrm{SE}\)};
-  \fill (0,0) circle (.018) node[below right] {\(0\)};
-  \node[gray!70] at (0,-.72) {\(S_A\)};
-\end{tikzpicture}
-\caption{Compass labels for the eight boundary features of the rounded
-exclusion region \(\mathcal E\).  The single-letter labels
-\(\mathrm{E},\mathrm{N},\mathrm{W},\mathrm{S}\) are side features; the
-two-letter labels are corner arcs.}
-\label{fig:ca-boundary-labels}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=1.05, font=\small]
-  \def\roundedE{
-    \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
-    \draw[gray!60] (-.5,-.5) rectangle (.5,.5);
-    \draw[blue!65!black, thick]
-      (-.5,-1) -- (.5,-1)
-      arc[start angle=-90,end angle=0,radius=.5]
-      -- (1,.5)
-      arc[start angle=0,end angle=90,radius=.5]
-      -- (-.5,1)
-      arc[start angle=90,end angle=180,radius=.5]
-      -- (-1,-.5)
-      arc[start angle=180,end angle=270,radius=.5];
-    \fill (0,0) circle (.025);
-  }
-  \begin{scope}[shift={(-4.2,1.7)}]
-    \roundedE
-    \draw[->, red!70!black, thick] (0,0) -- (.25,1.45);
-    \draw[->, red!70!black, thick] (0,0) -- (-.35,1.35);
-    \draw[dashed, red!70!black] (-.8,1) -- (.8,1);
-    \node at (0,-1.35) {same side};
-    \node[red!70!black] at (.95,1.12) {\(\mathrm{N}\)};
-  \end{scope}
-  \begin{scope}[shift={(0,1.7)}]
-    \roundedE
-    \draw[->, red!70!black, thick] (0,0) -- (.95,1.2);
-    \draw[->, red!70!black, thick] (0,0) -- (1.25,.85);
-    \draw[dashed, red!70!black] (.5,.5) -- (1.12,1.12);
-    \node at (0,-1.35) {same corner};
-    \node[red!70!black] at (1.25,1.1) {\(\mathrm{NE}\)};
-  \end{scope}
-  \begin{scope}[shift={(4.2,1.7)}]
-    \roundedE
-    \draw[->, red!70!black, thick] (0,0) -- (.95,1.2);
-    \draw[->, red!70!black, thick] (0,0) -- (-.95,1.2);
-    \node at (0,-1.35) {two corners};
-    \node[red!70!black] at (.95,1.15) {\(\mathrm{NE}\)};
-    \node[red!70!black] at (-.95,1.15) {\(\mathrm{NW}\)};
-  \end{scope}
-  \begin{scope}[shift={(0,-1.85)}]
-    \roundedE
-    \fill[green!15] (0,0) -- (1.45,.25) arc[start angle=10,end angle=78,radius=1.47] -- cycle;
-    \draw[->, green!45!black, thick] (0,0) -- (1.45,.25);
-    \draw[->, green!45!black, thick] (0,0) -- (.35,1.45);
-    \node[green!45!black] at (1.25,.2) {\(\mathrm{E}\)};
-    \node[green!45!black] at (1.05,1.0) {\(\mathrm{NE}\)};
-    \node[green!45!black] at (.15,1.25) {\(\mathrm{N}\)};
-    \node at (0,-1.35) {remaining local block};
-  \end{scope}
-\end{tikzpicture}
-\caption{The relaxed feature classification.  Same-side, same-corner, and
-same-adjacent-corner cases already force area at least \(1/2\); only one
-side--corner--side block around a corner remains.}
-\label{fig:ca-relaxed-cases}
-\end{figure}
-
-\begin{lemma}[Projection form of non-obtuseness]\label{lem:ca-projection}
-Let \(A=0\).  If \(\triangle 0BC\) is non-obtuse, then the orthogonal
-projection of \(0\) to the line \(BC\) lies on the segment \(BC\).  Hence
-\[
-  [0BC]=\frac12 |B-C|\,d(0,BC),
-\]
-where \(d(0,BC)\) is the distance from \(0\) to the line through \(B,C\).
+\begin{lemma}\label{lem:ca-altitudes}
+The distance between any two centers is at least \(1\), and every altitude of
+the center triangle is at least \(1/\sqrt2\).  Consequently, if \(D<1\), then
+every side is less than \(\sqrt2\) and the triangle is acute.
 \end{lemma}
 
 \begin{proof}
-The two angle inequalities at \(B\) and \(C\) say exactly that the scalar
-projection parameter of \(0\) onto the line \(BC\) lies between the two
-endpoints.  The displayed area formula is then the usual base-times-height
-formula.
+Every unit square contains the open disk of radius \(1/2\) about its center,
+so interior-disjointness gives the first assertion.
+
+Let an altitude of length \(h\) divide the opposite side into lengths
+\(x,y\geq0\).  The adjacent sides have lengths at least \(1\), so
+\[
+  x^2+h^2\geq1,
+  \qquad
+  y^2+h^2\geq1.
+\]
+Non-obtuseness at the remaining vertex says \(h^2\geq xy\).  If
+\(h<1/\sqrt2\), the first two inequalities give \(x>h\) and \(y>h\), a
+contradiction.
+
+Since \(D=(\text{side})(\text{corresponding altitude})\), the side bound now
+follows.  A right triangle would have \(D\) equal to the product of two
+adjacent sides, hence at least \(1\).
 \end{proof}
 
-\begin{proposition}[Relaxed localization]\label{prop:ca-relaxed-local}
-Assume
-\[
-  B,C\notin\operatorname{int}\mathcal E,\qquad |B-C|\ge1,\qquad
-  \triangle 0BC \text{ non-obtuse},\qquad [0BC]<\frac12 .
-\]
-Then, after rotating and possibly interchanging \(B,C\), the two rays
-\(\R_{\ge0}B\) and \(\R_{\ge0}C\) lie in the side--corner--side block
-\[
-  \mathrm{E}\quad --\quad \mathrm{NE}\quad --\quad \mathrm{N}
-\]
-and \(\det(B,C)>0\).  They cannot be in the same straight side, the same
-curved corner, or the two curved corners adjacent to a common straight side.
-\end{proposition}
+Suppose for contradiction that a configuration with \(D<1\) exists.  Fix
+such a value \(D_0<1\), and minimize \(D\) among all admissible configurations
+with \(D\leq D_0\).  This minimum exists.  Indeed, after a rigid
+normalization, Lemma~\ref{lem:ca-altitudes} bounds all three centers, while
+the three square frames range over a compact torus; all the defining
+conditions are closed.  Denote a minimizing configuration again by
+\(S_1,S_2,S_3\).  Its center triangle is acute.
 
-\begin{proof}
-We rule out all nonlocal feature pairs.
-
-If both rays first hit the same straight side, say the north side, then \(B\)
-and \(C\) both lie in the half-plane \(y\ge1\).  The segment \(BC\) also lies
-in this half-plane.  By Lemma~\ref{lem:ca-projection}, the foot from \(0\) to
-the line \(BC\) lies on the segment \(BC\), so \(d(0,BC)\ge1\).  Since
-\(|B-C|\ge1\), this gives \([0BC]\ge1/2\), impossible.
-
-If both rays first hit the same curved corner, take it to be \(\mathrm{NE}\).
-Every point on either ray outside \(\mathcal E\) satisfies
-\[
-  x\ge\frac12,\qquad y\ge\frac12,\qquad x+y\ge\frac32.
-\]
-This convex region has distance at least \(3/(2\sqrt2)>1\) from the origin,
-because \(x^2+y^2\ge (x+y)^2/2\).  The foot from \(0\) to \(BC\) again lies
-on the segment \(BC\), giving \([0BC]\ge1/2\).
-
-If the two rays hit the two curved corners adjacent to a common side, take
-them to be \(\mathrm{NE}\) and \(\mathrm{NW}\).  Write
-\[
-  B=(x,y),\qquad C=(-u,v),
-\]
-with \(x,y,u,v\ge0\).  The corner constraints give
-\[
-  x,y,u,v\ge\frac12,\qquad x+y\ge\frac32,\qquad u+v\ge\frac32 .
-\]
-Then
-\[
-  2[0BC]=|\det(B,C)|=xv+uy\ge1.
-\]
-Indeed, for fixed \(x,y\), the minimum over \(u,v\) occurs on
-\(u+v=3/2\), and then at one endpoint; it is
-\[
-  \min\left\{x+\frac y2,\frac x2+y\right\}\ge1.
-\]
-
-Finally, if the two feature intervals are not contained in one
-side--corner--side block and are not the two curved corners adjacent to a
-common side, their angular separation is at least \(\pi/2\).  Strict
-separation greater than \(\pi/2\) contradicts non-obtuseness at \(A=0\).  In
-the equality case the rays are perpendicular, and each first reaches
-\(\mathcal E\) at distance at least \(1\); the area is then at least \(1/2\).
-
-Thus only one side--corner--side block remains.  Rotate it to
-\(\mathrm{E},\mathrm{NE},\mathrm{N}\).  The determinant cannot vanish in a
-strict bad case: coincident rays are same-feature cases, and opposite rays
-were ruled out above.  Interchanging \(B,C\) if necessary gives
-\(\det(B,C)>0\).
-\end{proof}
-
-\begin{remark}[Why the relaxed problem is insufficient]
-The remaining local relaxed region is genuinely bad.  Let
-\[
-  B=(1,a),\qquad C=(a,1),\qquad
-  a=1-\frac1{\sqrt2}.
-\]
-Then \(B\) lies on the east side direction, \(C\) lies on the north side
-direction, \(|B-C|=1\), and
-\[
-  [0BC]=\frac12(1-a^2)<\frac12.
-\]
-The triangle is non-obtuse.  Any proof of Lemma~\ref{lem:center-area} must
-therefore use the orientations and disjointness of the actual squares.
-\end{remark}
-
-\section{From Ray-Local to Coordinate-Local}
-
-The ray-local conclusion still has a small gap: a center whose ray hits the
-east side of \(\mathcal E\) may lie on the lower half of that side direction,
-away from the northeast corner.  The actual-square proof rules out this
-wrong-half side/corner case before entering the final local argument.
-
-The northeast coordinate-local block consists of points in the east side
-strip
-\[
-  x\ge1,\qquad 0\le y\le\frac12,
-\]
-the north side strip
-\[
-  0\le x\le\frac12,\qquad y\ge1,
-\]
-and the northeast corner region
-\[
-  x\ge\frac12,\qquad y\ge\frac12,\qquad
-  \left(x-\frac12\right)^2+\left(y-\frac12\right)^2\ge\frac14.
-\]
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=2.45, font=\small]
-  \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
-  \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
-  \draw[blue!65!black, thick]
-    (-.5,-1) -- (.5,-1)
-    arc[start angle=-90,end angle=0,radius=.5]
-    -- (1,.5)
-    arc[start angle=0,end angle=90,radius=.5]
-    -- (-.5,1)
-    arc[start angle=90,end angle=180,radius=.5]
-    -- (-1,-.5)
-    arc[start angle=180,end angle=270,radius=.5];
-  \fill[green!12] (1,0) rectangle (1.55,.5);
-  \fill[green!12] (0,1) rectangle (.5,1.55);
-  \draw[green!45!black, thick] (1,0) -- (1,.5);
-  \draw[green!45!black, thick] (0,1) -- (.5,1);
-  \draw[green!45!black, thick] (.5,.5) arc[start angle=0,end angle=90,radius=.5];
-  \fill[red!12] (1,-.5) rectangle (1.55,0);
-  \draw[red!70!black, thick] (1,-.5) -- (1,0);
-  \coordinate (B) at (1.22,-.22);
-  \coordinate (C) at (.88,.98);
-  \coordinate (M) at (1.05,.38);
-  \draw[->, red!70!black, thick] (0,0) -- (B);
-  \draw[->, green!45!black, thick] (0,0) -- (C);
-  \draw[dashed] (B) -- (C);
-  \fill (B) circle (.025) node[right] {\(B\)};
-  \fill (C) circle (.025) node[above] {\(C\)};
-  \fill (M) circle (.018) node[right] {\(M\)};
-  \node[green!45!black, align=center] at (.15,1.35) {coordinate-local\\ strip};
-  \node[red!70!black, align=center] at (1.72,-.22) {wrong half\\ of side};
-  \node[blue!65!black] at (-.35,-.75) {\(\mathcal E\)};
-\end{tikzpicture}
-\caption{The ray-local conclusion still allows a side-feature center on the
-wrong half of the side.  Lemma~\ref{lem:ca-wrong-half} is the actual-square
-step that excludes this before the coordinate-local proof begins.}
-\label{fig:ca-wrong-half-region}
-\end{figure}
-
-\begin{lemma}[Wrong-half side/corner sharpening]\label{lem:ca-wrong-half}
-There is no strict counterexample in the following wrong-half configuration:
-\[
-  B=(\beta,-m),\qquad C=(\gamma,\zeta),\qquad
-  \beta\ge1,\quad 0\le m\le\frac12,
-\]
-where \(C\) lies in the northeast corner region, \(S_A=[-1/2,1/2]^2\), the
-three unit squares are pairwise interior-disjoint, \(\triangle 0BC\) is
-non-obtuse, and \(\det(B,C)>0\).  More precisely, these hypotheses imply
-\[
-  \det(B,C)\ge1.
-\]
+\begin{lemma}[Complete contact]\label{lem:ca-complete-contact}
+Every two squares in the minimizing configuration touch.
 \end{lemma}
 
 \begin{proof}
+Join two vertices in a contact graph when the corresponding closed squares
+meet.  Suppose a vertex, say \(P_2\), has degree at most one.  Degree zero is
+impossible, since a sufficiently small displacement of \(P_2\) in the
+negative area-gradient direction preserves both positive clearances and
+decreases \(D\).
+
+Suppose instead that \(S_2\) touches only \(S_1\).  Choose an equality
+separating axis \(n\), directed from \(P_1\) towards \(P_2\).  Thus
+\[
+  n\mathbin{\cdot}(P_2-P_1)=H\geq1.
+  \tag{2}\label{eq:ca-single-contact}
+\]
+With the square frames and the other centers fixed, every sufficiently small
+displacement \(v\) satisfying \(n\mathbin{\cdot}v\geq0\) preserves this
+separation; it also preserves the positive clearance from \(S_3\).  Local
+minimality therefore makes the area gradient at \(P_2\) a nonnegative
+multiple of \(n\).  That gradient is perpendicular to \(P_1P_3\) and has
+magnitude \(|P_1-P_3|\).  Taking its scalar product with \(P_2-P_1\) gives
+\[
+  D=|P_1-P_3|H\geq1,
+\]
+contrary to the choice of the configuration.  Thus every vertex has degree
+at least two, and a graph on three vertices with this property is complete.
+\end{proof}
+
+\section{The reciprocal-force equations}
+
+Relabel the centers in any convenient order and put
+\[
+  d_1=P_2-P_1,
+  \qquad d_2=P_3-P_2,
+  \qquad d_3=P_1-P_3.
+  \tag{3}\label{eq:ca-cyclic-edges}
+\]
+Thus \(d_1+d_2+d_3=0\).  Let
+\(\sigma=\operatorname{sign}\det(d_1,d_2)\), and let \(J_\sigma\) be rotation
+through \(\sigma\pi/2\).  Then
+\[
+  D=\sigma\det(d_1,d_2).
+\]
+
+By Lemma~\ref{lem:ca-complete-contact}, for each pair we may choose an
+equality separating axis.  Orient it along the corresponding \(d_i\), call
+it \(n_i\), and write
+\[
+  n_i\mathbin{\cdot}d_i=H_i,
+  \qquad H_i=H(\eta_i)\geq1,
+  \tag{4}\label{eq:ca-contact-thresholds}
+\]
+where \(\eta_i\) is the distance between the two endpoint frames.  Each
+chosen axis belongs to at least one endpoint square; call that endpoint the
+\emph{owner} of the edge.
+
+Freeze the square frames and the three chosen axes.  The three affine
+inequalities
+\[
+  n_i\mathbin{\cdot}d_i\geq H_i
+  \tag{5}\label{eq:ca-contact-branches}
+\]
+still guarantee pairwise interior-disjointness.  Acuteness is an open
+condition, so the minimizing configuration is a local minimum of \(D\) on
+this intersection of three half-spaces.  The multiplier rule for these
+linear constraints gives numbers \(\lambda_i\geq0\).  Set
+\[
+  f_i=\lambda_i n_i.
+\]
+The three center-stationarity equations are
+\[
+  J_\sigma d_2=f_3-f_1,
+  \qquad
+  J_\sigma d_3=f_1-f_2,
+  \qquad
+  J_\sigma d_1=f_2-f_3.
+  \tag{6}\label{eq:ca-reciprocal-forces}
+\]
+There is no regularity issue here: scaling all center differences strictly
+relaxes all three inequalities in \eqref{eq:ca-contact-branches}.  Equally,
+\eqref{eq:ca-reciprocal-forces} follows directly from the separating
+hyperplane theorem applied to the linear cone of feasible velocities.
+
+Taking the scalar product of the stationarity equation with all three center
+positions and summing, or simply using Euler homogeneity, gives the key
+identity
+\[
+  2D=\lambda_1H_1+\lambda_2H_2+\lambda_3H_3.
+  \tag{7}\label{eq:ca-euler-contact}
+\]
+
+For later use, define the oriented sines
+\[
+  s_1=\sigma\det(n_1,n_2),
+  \qquad
+  s_2=\sigma\det(n_2,n_3),
+  \qquad
+  s_3=\sigma\det(n_3,n_1).
+  \tag{8}\label{eq:ca-oriented-sines}
+\]
+Taking scalar products in \eqref{eq:ca-reciprocal-forces} with the contact
+normals gives
+\[
+  \begin{aligned}
+    H_1&=\lambda_2s_1+\lambda_3s_3,\\
+    H_2&=\lambda_3s_2+\lambda_1s_1,\\
+    H_3&=\lambda_1s_3+\lambda_2s_2.
+  \end{aligned}
+  \tag{9}\label{eq:ca-sine-system}
+\]
+
+If one of the \(s_i\) is nonpositive, these equations already finish the
+proof.  For example, if \(s_3\leq0\), then
+\[
+  1\leq H_1\leq\lambda_2,
+  \qquad
+  1\leq H_2\leq\lambda_1+\lambda_3.
+\]
+Hence \(\lambda_1+\lambda_2+\lambda_3\geq2\), and
+\eqref{eq:ca-euler-contact} gives \(D\geq1\).  The other cases follow by
+cyclic relabelling.  It remains to consider
+\[
+  s_1,s_2,s_3>0.
+  \tag{10}\label{eq:ca-positive-winding}
+\]
+
+The three owners orient the complete graph on the centers.  This tournament
+is either cyclic or transitive.  We treat the two possibilities separately.
+
+\section{Cyclic owners}
+
+Label the vertices in owner-cycle order, and reflect the picture if necessary
+so this order agrees with \(\sigma\).  Then \(n_i\) belongs to the frame at
+the initial endpoint of \(d_i\).  Let
+\(\gamma_1,\gamma_2,\gamma_3\in(0,\pi)\) be the positive directed gaps from
+\(n_1\) to \(n_2\), from \(n_2\) to \(n_3\), and from \(n_3\) to \(n_1\).
+Condition \eqref{eq:ca-positive-winding} gives
+\[
+  \gamma_1+\gamma_2+\gamma_3=2\pi.
+\]
 Put
 \[
-  X=\beta-\gamma,\qquad Y=\zeta+m,\qquad
-  D=\det(B,C)=\beta Y-mX=\zeta X+\gamma Y .
+  u=\cot\frac{\gamma_1}{2},
+  \qquad v=\cot\frac{\gamma_2}{2},
+  \qquad w=\cot\frac{\gamma_3}{2}.
 \]
-Assume \(D<1\).  We derive a contradiction.
+Then \(u,v,w>0\) and
+\[
+  uv+vw+wu=1.
+  \tag{11}\label{eq:ca-cot-relation}
+\]
+The frame distance ignores multiples of \(\pi/2\).  A direct half-angle
+calculation therefore gives
+\[
+  H_1=F(u),\qquad H_2=F(v),\qquad H_3=F(w),
+  \qquad
+  F(q)=\frac{(1+q)\max\{1,q\}}{1+q^2}.
+  \tag{12}\label{eq:ca-cyclic-H}
+\]
+Inverting the three equations in \eqref{eq:ca-sine-system}, and using
+\eqref{eq:ca-cot-relation}, gives
+\[
+  2(\lambda_1+\lambda_2+\lambda_3)
+  =H_1(u+w)+H_2(u+v)+H_3(v+w).
+  \tag{13}\label{eq:ca-cyclic-sum}
+\]
+We show that the right side is at least \(4\).
 
-First \(X\ge0\).  If \(X<0\), write \(x=-X>0\).  The non-obtuse inequality at
-\(B\) gives \(x\le mY/\beta\), while the center separation gives
-\(x^2+Y^2\ge1\).  If \(Y\ge1\), then \(D=\beta Y+mx\ge1\).  If \(Y<1\), then
+At most one of \(u,v,w\) exceeds \(1\).  First suppose that all three are at
+most \(1\).  The identity
 \[
-  D=\beta Y+mx\ge
-  \beta\left(Y+\frac{x^2}{Y}\right)\ge\frac{\beta}{Y}>1.
+  (u+w)(u+v)=1+u^2
 \]
-Thus \(X\ge0\), and of course \(Y\ge0\).
+and its cyclic variants turn the right side of
+\eqref{eq:ca-cyclic-sum} into
+\[
+  \frac{1+u}{u+v}
+  +\frac{1+v}{v+w}
+  +\frac{1+w}{w+u}.
+  \tag{14}\label{eq:ca-cyclic-small}
+\]
+Set \(U=1-u\), \(V=1-v\), \(W=1-w\), and \(T=U+V+W\).  Subtracting \(3\)
+from \eqref{eq:ca-cyclic-small} gives
+\[
+  \frac{V}{2-U-V}
+  +\frac{W}{2-V-W}
+  +\frac{U}{2-W-U}.
+\]
+Equation \eqref{eq:ca-cot-relation} says
+\(UV+VW+WU=2(T-1)\).  The Engel form of Cauchy--Schwarz now yields
+\[
+  \frac{V}{2-U-V}
+  +\frac{W}{2-V-W}
+  +\frac{U}{2-W-U}
+  \geq
+  \frac{T^2}{4T-T^2-2}
+  \geq1;
+\]
+the last inequality is exactly \(2(T-1)^2\geq0\).
 
-The rounded-corner support estimate gives
+It remains to suppose, after cyclic relabelling, that \(u>1\).  Then
+\(v,w<1\), and the right side of \eqref{eq:ca-cyclic-sum} is
 \[
-  D\ge X+\frac Y2.                                  \tag{1}
+  \frac{u(1+u)}{u+v}
+  +\frac{1+v}{v+w}
+  +\frac{1+w}{w+u}.
+  \tag{15}\label{eq:ca-cyclic-large}
 \]
-Indeed, write \(C=(1/2+\xi,1/2+\nu)\).  If \(\zeta\ge1\), this is immediate.
-If \(\zeta<1\), the non-obtuse inequality at \(C\) gives
-\(\gamma X\le\zeta Y\); multiplying by \(\zeta-1<0\) reduces the claim to
+The first and third terms satisfy
 \[
-  \zeta(\zeta-1)+\gamma\left(\gamma-\frac12\right)\ge0,
+  \frac{u(1+u)}{u+v}
+  \geq u+\frac{1-v}{1+v},
+  \qquad
+  \frac{1+w}{w+u}\geq\frac1u.
 \]
-which is just
+Also \(u(v+w)+vw=1\) implies
 \[
-  \nu^2-\frac14+\xi^2+\frac\xi2\ge0.
+  v+w<\frac{1+v^2}{1+v}.
 \]
-Since \(D<1\), (1) gives \(X+Y/2<1\).  Combining this with
-\(X^2+Y^2\ge1\) yields the narrow strip
+Consequently,
 \[
-  Y>\frac45,\qquad X<\frac35,\qquad \frac X2+Y\ge1.  \tag{2}
+  \frac{1+v}{v+w}+\frac{1-v}{1+v}
+  \geq
+  \frac{(1+v)^2}{1+v^2}+\frac{1-v}{1+v}
+  \geq2.
 \]
+After clearing denominators, the last inequality has excess
+\(2v^2(1-v)\geq0\).  Together with \(u+1/u\geq2\), this proves that
+\eqref{eq:ca-cyclic-large} is at least \(4\).
 
-Let \(M=(B+C)/2\).  By the midpoint obstruction
-Lemma~\ref{lem:ca-midpoint}, one of \(S_B,S_C\) excludes \(M\) through a side
-facing the other center.
+Thus \(\lambda_1+\lambda_2+\lambda_3\geq2\) in every cyclic case.  Since
+each \(H_i\geq1\), equation \eqref{eq:ca-euler-contact} gives \(D\geq1\),
+the desired contradiction.
 
-If the corner square \(S_C\) excludes \(M\), choose side normals
-\[
-  (c,-a),\qquad (a,c),\qquad 0\le a\le c,\qquad a^2+c^2=1,
-\]
-with \((c,-a)\) pointing weakly toward \(B\).  Midpoint exclusion gives
-\[
-  cX+aY\ge1.
-\]
-The square \(S_C\) avoids \(S_A\) either by horizontal clearance
-\(\zeta\ge(1+a+c)/2\) or by northeast oblique clearance
-\[
-  a\left(\gamma-\frac12\right)+c\left(\zeta-\frac12\right)\ge\frac12.
-\]
-In the first case,
-\[
-  D\ge\frac{1+a+c}{2}X+\frac Y2\ge1;
-\]
-in the second, the two support inequalities give
-\[
-  D=\frac{X+Y}{2}
-     +\left(\zeta-\frac12\right)X
-     +\left(\gamma-\frac12\right)Y\ge1.
-\]
-The calculation is the same as Lemmas~\ref{lem:ca-corner-horizontal}
-and~\ref{lem:ca-corner-double} below, using only (2).  Hence the corner square
-cannot be the midpoint witness.
+\section{Transitive owners}
 
-The side square \(S_B\) must therefore exclude \(M\).  Choose side normals
+Label the vertices as source, middle, and sink, and reflect if necessary so
+the source owns the edges with normals \(n_1,n_3\), while the middle owns the
+edge with normal \(n_2\).  The two source normals are axes of the same square,
+so they are parallel or perpendicular.  Under
+\eqref{eq:ca-positive-winding}, they must be perpendicular and \(s_3=1\).
+For some \(t\in(0,\pi/2)\), write
 \[
-  u=(c,a),\qquad w=(-a,c),\qquad
-  0\le a\le c,\qquad a^2+c^2=1,
+  s_1=\cos t=c,
+  \qquad s_2=\sin t=s.
 \]
-with \(w\) facing \(C\).  Put
+If \(\theta_S,\theta_M,\theta_T\) are the source, middle, and sink frames,
+set
 \[
-  q=cX-aY,\qquad \sigma=aX+cY .
+  \begin{aligned}
+    A&=H(d_4(\theta_S,\theta_M)),
+    &B&=H(d_4(\theta_M,\theta_T)),\\
+    C&=H(d_4(\theta_T,\theta_S)).
+  \end{aligned}
 \]
-Midpoint exclusion gives \(\sigma\ge1\).  The \(u\)-coordinate cannot be a
-separating coordinate: \(q<1\) because \(q\le cX<1\), and if \(q\le-1\), then
+then
 \[
-  D\ge Y-\frac X2
-    \ge\frac1a+X\left(\frac ca-\frac12\right)\ge1.
+  A=\frac{1+c+s}{2},
 \]
-Thus \(|q|<1\).  A separating side of \(S_C\) facing \(B\) would put us back
-in the corner-square midpoint case.  Therefore the actual separating side
-between \(S_B\) and \(S_C\) is the \(w\)-side of \(S_B\).  If
-\((r,s),(-s,r)\) are side normals of \(S_C\), with \(r,s\ge0\) and
-\(r^2+s^2=1\), full support separation gives
+and \eqref{eq:ca-sine-system} becomes
 \[
-  \sigma\ge
-  \frac12+\frac12\left(|cs-ar|+as+cr\right).          \tag{3}
-\]
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=2.05, font=\small]
-  \coordinate (B) at (0,0);
-  \coordinate (C) at (1.35,1.05);
-  \coordinate (M) at (.675,.525);
-  \draw[rotate around={24:(B)}, fill=red!10, draw=red!70!black, thick]
-    (-.5,-.5) rectangle (.5,.5);
-  \begin{scope}[shift={(1.35,1.05)}, rotate=-18]
-    \draw[fill=green!10, draw=green!45!black, thick] (-.5,-.5) rectangle (.5,.5);
-  \end{scope}
-  \draw[dashed, thick] (B) -- (C);
-  \fill (B) circle (.025) node[below left] {\(B\)};
-  \fill (C) circle (.025) node[above right] {\(C\)};
-  \fill (M) circle (.02) node[above left] {\(M\)};
-  \draw[->, red!70!black, thick] (B) -- (-.38,.9) node[left] {\(w\)};
-  \draw[red!70!black, thick] (-.55,.52) -- (.95,1.20);
-  \node[red!70!black, align=center] at (-.6,-.75) {\(S_B\) excludes \(M\)\\
-    through its \(w\)-side};
-  \draw[->, green!45!black, thick] (C) -- (1.82,.74) node[right] {\((r,s)\)};
-  \node[green!45!black, align=center] at (1.95,1.55) {full width of \(S_C\)\\
-    in the \(w\)-direction};
-\end{tikzpicture}
-\caption{In the wrong-half side-square branch, midpoint exclusion by \(S_B\)
-and absence of a corner-square midpoint witness force full separation by the
-\(w\)-side of \(S_B\).  This is the source of the extra support term in (3).}
-\label{fig:ca-wrong-half-separation}
-\end{figure}
-
-It remains to check the two possible clearances of \(S_B\) from \(S_A\).
-The vertical clearance branch is
-\[
-  \beta\ge\frac{1+a+c}{2},
-\]
-and the oblique clearance branch is
-\[
-  \beta c-ma\ge\frac{1+a+c}{2}.
-\]
-The coordinate clearances of \(S_C\) are immediate.  If \(\gamma\ge1\), then
-\(D\ge X/2+Y\ge1\).  If \(\zeta\ge1\), then
-\[
-  D\ge X+(1-X)Y\ge1.
-\]
-So only the northeast oblique clearance of \(S_C\) remains:
-\[
-  r\left(\gamma-\frac12\right)+
-  s\left(\zeta-\frac12\right)\ge\frac12 .            \tag{4}
+  A=c\lambda_2+\lambda_3,
+  \qquad
+  B=c\lambda_1+s\lambda_3,
+  \qquad
+  C=\lambda_1+s\lambda_2.
+  \tag{16}\label{eq:ca-transitive-system}
 \]
 
-The remaining work is scalar.  In the vertical branch, write
+The excess
 \[
-  A=\frac{a+c}{2},\qquad L=\max\{0,A-X\},\qquad
-  N=\max\{0,Y-1\}.
+  G(t)=H(t)-1=\frac{\cos t+\sin t-1}{2}
 \]
-Using (4), the minimization of
+is increasing and concave on \([0,\pi/4]\), with \(G(0)=0\) and derivative
+zero at \(\pi/4\).  Extending it constantly beyond \(\pi/4\) gives an
+increasing concave, hence subadditive, function.  The triangle inequality on
+the frame circle therefore gives
 \[
-  D=\left(\frac12+\nu\right)X+
-    \left(\frac12+\xi\right)Y,\qquad
-  C=\left(\frac12+\xi,\frac12+\nu\right),
-\]
-is the two-variable linear programme
-\[
-  \xi\ge L,\qquad N\le\nu\le Y-\frac12,\qquad
-  r\xi+s\nu\ge\frac12.
-\]
-If \(rX\ge sY\), dualizing this programme gives
-\[
-  \frac{X+Y}{2}
-  +\frac{Y}{2r}
-  +\left(X-\frac{sY}{r}\right)N\ge1,
-\]
-which follows directly from \(X/2+Y\ge1\).  If \(rX\le sY\), the same dual
-calculation reduces the problem to
-\[
-  \frac{X+Y}{2}
-  +\frac{X}{2s}
-  +\left(Y-\frac{rX}{s}\right)\max\{0,A-X\}\ge1.     \tag{5}
-\]
-The full-separation inequality (3) gives the support lower bound
-\[
-  aX+cY\ge\frac12+s\frac{a+c}{2}+r\frac{c-a}{2}.     \tag{6}
-\]
-If \(X\ge A\), (5) follows from (6) and AM--GM.  If \(X\ge s\), it follows
-from \(Y\ge rX/s\) and \(r+s\ge1\).  In the complementary region
-\[
-  X<A,\qquad X<s,
-\]
-put \(t=X/s\).  The circle estimate
-\[
-  Y-\frac{rX}{s}\ge1-t
-\]
-proves (5) whenever
-\[
-  \left(A-\frac12\right)(1-t)\ge
-  X\left(\frac34-t\right).                           \tag{7}
-\]
-The endpoint \(A=1/2\) is the convex quadratic
-\[
-  s+r-1-tr(1+s-r)+2t^2sr\ge0,
-\]
-whose endpoint and vertex checks use only
-\[
-  1+s-r\le2s,\qquad rs\le2(s+r-1).
-\]
-At the other endpoint \(A=1/\sqrt2\), the remaining excess is a concave
-quadratic in \(X\); its lower endpoint reduces, after
-\(q=3/4-t\), to a cubic increasing and positive for \(q\ge1/9\).
-
-The only remaining vertical subinterval is the positive-width support interval
-where (7) fails.  Write \(\delta=A-1/2\), so
-\[
-  0\le\delta\le \frac{st(3/4-t)}{1-t}.
-\]
-Multiplying the support endpoint excess \(E\) by \(A+B\), where
-\[
-  B=\sqrt{\frac12-A^2},
-\]
-gives
-\[
-  (A+B)E=U+BV,
-\]
-with \(U\) quadratic and \(V\) linear in \(A\).  The lower bound \(U\ge0\)
-follows after substituting
-\[
-  t=\frac{3z}{4},\qquad
-  \delta=u\,\frac{st(3/4-t)}{1-t},\qquad
-  0\le s,z,u\le1:
-\]
-the cleared polynomial \((1-t)^2U\), expressed in the Bernstein basis of
-tridegree \((6,8,5)\) on the unit cube, has only nonnegative coefficients.
-On the branch \(V<0\), the remaining square comparison
-\[
-  U^2\ge\left(\frac12-A^2\right)V^2
-\]
-is certified similarly.  Parametrize
-\[
-  s=\frac{2p}{1+p^2},\qquad r=\frac{1-p^2}{1+p^2};
-\]
-after the same \(z,u\) substitution, the cleared form of
-\[
-  U^2-\left(\frac12-A^2\right)V^2+\frac18(1-s)V
-\]
-has nonnegative Bernstein coefficients in tridegree \((12,10,4)\).  Since
-\((1-s)V\le0\) when \(V<0\), the desired square comparison follows.  This
-closes the vertical branch.
-
-The oblique branch is reduced by the same dual method.  With
-\[
-  h=\frac{1+a+c}{2},\qquad
-  R=cr+as,\qquad S=cs-ar,\qquad H=\frac{1+r+s}{2},
-\]
-the case \(q\le0\) gives \(D\ge h\sigma\ge1\).  If \(q>0\), the two dual
-inequalities are
-\[
-  Y(H+rX-sY)-\frac{rX-sY}{2}\ge r
-  \quad\text{when }rX\ge sY,                         \tag{8}
-\]
-and
-\[
-  h(sY-rX)+q(H+rX-sY)\ge S
-  \quad\text{when }sY\ge rX.                         \tag{9}
-\]
-For (9), \(S>0\).  Let
-\[
-  \sigma_0=\frac{1+R+S}{2}.
-\]
-The left side of (9) is increasing in \(\sigma\), so it is enough to set
-\(\sigma=\sigma_0\).  The remaining expression is a quadratic in \(q\); it is
-nonnegative because
-\[
-  \left(H-hR-S\sigma_0\right)^2
-  \le4RS\left(h\sigma_0-1\right).                  \tag{10}
-\]
-Using tangent half-angle parameters
-\[
-  a=\frac{2p}{1+p^2},\quad c=\frac{1-p^2}{1+p^2},\qquad
-  r=\frac{1-t^2}{1+t^2},\quad s=\frac{2t}{1+t^2},
-\]
-the branch \(S\ge0\) is \(t\ge p\).  Writing
-\[
-  p=\frac u2,\qquad t=p+(1-p)v,\qquad 0\le u,v\le1,
-\]
-the cleared numerator of the difference between the right and left sides of
-(10) has nonnegative Bernstein coefficients in bidegree \((15,8)\).
-
-For (8), its left side minus \(r\) is
-\[
-  YH-r+(rX-sY)\left(Y-\frac12\right).
-\]
-Since \(Y>4/5\), it is enough to prove \(YH\ge r\).  The narrow inequality
-\(X+Y/2<1\), rewritten in \(q,\sigma\)-coordinates, gives
-\[
-  Y\ge\frac{\sigma_0-a}{c-a/2}.
-\]
-Thus it remains to check
-\[
-  H(\sigma_0-a)\ge r\left(c-\frac a2\right).
-\]
-With the same half-angle parameters, the \(S\ge0\) and \(S\le0\) branches
-have cleared numerators with nonnegative Bernstein coefficients in bidegree
-\((6,4)\).  Hence (8) and (9) hold, closing the oblique branch.
-
-All branches contradict \(D<1\).  Therefore \(D\ge1\) in the wrong-half
-configuration.
-\end{proof}
-
-\section{The Local Corner Theorem}
-
-After Proposition~\ref{prop:ca-relaxed-local} and
-Lemma~\ref{lem:ca-wrong-half}, every strict counterexample is, up to symmetry,
-in the coordinate-local northeast block with positive determinant.  We now
-show that this block is impossible.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=2.1, font=\small]
-  \coordinate (B) at (0,0);
-  \coordinate (C) at (2.1,.55);
-  \coordinate (M) at (1.05,.275);
-  \begin{scope}[shift={(0,0)}, rotate=16]
-    \draw[fill=red!10, draw=red!70!black, thick] (-.5,-.5) rectangle (.5,.5);
-  \end{scope}
-  \begin{scope}[shift={(2.1,.55)}, rotate=-12]
-    \draw[fill=green!10, draw=green!45!black, thick] (-.5,-.5) rectangle (.5,.5);
-  \end{scope}
-  \draw[dashed] (B) -- (C);
-  \draw[red!70!black, thick] (.52,-.33) -- (.82,.77);
-  \draw[->, red!70!black, thick] (B) -- (.7,.18) node[below] {\(n\)};
-  \fill (B) circle (.025) node[below left] {\(B\)};
-  \fill (C) circle (.025) node[above right] {\(C\)};
-  \fill (M) circle (.02) node[above] {\(M\)};
-  \node[align=center] at (1.0,-.85)
-    {a separating side of one square\\ pushes \(M\) outside that square};
-\end{tikzpicture}
-\caption{The midpoint obstruction.  A separating side-normal of one moving
-square gives a unit of center separation in that direction, so the midpoint is
-outside that same square through the side facing the other center.}
-\label{fig:ca-midpoint-obstruction}
-\end{figure}
-
-\begin{lemma}[Midpoint obstruction]\label{lem:ca-midpoint}
-Let \(S_B,S_C\) be interior-disjoint unit squares with centers \(B,C\), and
-let \(M=(B+C)/2\).  Then one of the two squares excludes \(M\) through a side
-facing the other center.
-\end{lemma}
-
-\begin{proof}
-By the separating-axis theorem, two disjoint squares have a separating line
-whose normal is a side-normal of one of the squares.  Suppose the normal
-\(n\) is a side-normal of \(S_B\), pointing toward \(C\).  The half-width of
-\(S_B\) in direction \(n\) is \(1/2\).  The half-width of any unit square in
-any direction is at least \(1/2\): if its side directions are \(e,f\), then
-the half-width in direction \(n\) is
-\[
-  \frac12(|n\cdot e|+|n\cdot f|)\ge\frac12,
-\]
-because \((n\cdot e)^2+(n\cdot f)^2=1\).  Therefore separation forces
-\((C-B)\cdot n\ge1\), so
-\[
-  (M-B)\cdot n\ge\frac12.
-\]
-Thus \(M\) is not interior to \(S_B\), and it is excluded through the side
-facing \(C\).  The case where the separating normal belongs to \(S_C\) is
-symmetric.
-\end{proof}
-
-\subsection{Two Adjacent Side Strips}
-
-First suppose the moving centers lie in the east and north side strips adjacent
-to the northeast corner \(O=(1/2,1/2)\).  Write
-\[
-  B=O+(p,-r),\qquad C=O+(-s,q),
-\]
-with \(p,q\ge1/2\) and \(0\le r,s\le1/2\).  Put
-\[
-  X=p+s,\qquad Y=q+r,\qquad D=\det(B,C).
-\]
-In a strict counterexample \(0<D<1\).  The identities
-\[
-  D=\left(\frac12-r\right)X+\left(\frac12+p\right)Y
-   =\left(\frac12+q\right)X+\left(\frac12-s\right)Y
-\]
-imply \(X<1\) and \(Y<1\).
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=2.15, font=\small]
-  \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
-  \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
-  \coordinate (O) at (.5,.5);
-  \coordinate (B) at (1.25,.18);
-  \coordinate (C) at (.18,1.28);
-  \coordinate (M) at (.715,.73);
-  \begin{scope}[shift={(1.25,.18)}, rotate=20]
-    \draw[fill=red!10, draw=red!70!black, thick] (-.5,-.5) rectangle (.5,.5);
-  \end{scope}
-  \begin{scope}[shift={(.18,1.28)}, rotate=-18]
-    \draw[fill=green!10, draw=green!45!black, thick] (-.5,-.5) rectangle (.5,.5);
-  \end{scope}
-  \draw[dashed] (B) -- (C);
-  \draw[dotted] (O) -- (B);
-  \draw[dotted] (O) -- (C);
-  \draw[->, blue!65!black] (B) -- (.18,.18) node[midway, below] {\(X\)};
-  \draw[->, blue!65!black] (.18,.18) -- (C) node[midway, left] {\(Y\)};
-  \fill (O) circle (.018) node[below left] {\(O\)};
-  \fill (B) circle (.025) node[right] {\(B\)};
-  \fill (C) circle (.025) node[above] {\(C\)};
-  \fill (M) circle (.02) node[above right] {\(M\)};
-  \draw[->, red!70!black, thick] (B) -- (.83,.95) node[left] {\(w\)};
-  \node[align=center] at (1.7,1.25) {the proof shows \(M\)\\
-    lies inside both squares};
-\end{tikzpicture}
-\caption{The adjacent side-strip case.  Strict area gives \(X<1\) and
-\(Y<1\); the clearance alternatives for each moving square then force the
-midpoint \(M\) into both interiors, contradicting the midpoint obstruction.}
-\label{fig:ca-adjacent-side-strips}
-\end{figure}
-
-We analyze \(S_B\); the statement for \(S_C\) is the reflection across
-\(x=y\).  Let the side normals of \(S_B\) be
-\[
-  u=(c,a),\qquad w=(-a,c),\qquad
-  0\le a\le c,\qquad a^2+c^2=1,
-\]
-where \(u\) points generally away from \(S_A\) and \(w\) generally toward
-\(C\).  Write
-\[
-  \beta=\frac12+p,\qquad \eta=\frac12-r,
-\]
-so \(B=(\beta,\eta)\).  The midpoint displacement is
-\[
-  M-B=\frac12(-X,Y).
-\]
-The \(w\)-coordinate of this displacement is \((aX+cY)/2\), while the
-perpendicular coordinate is strictly inside because \(X,Y<1\).  Thus \(M\)
-is interior to \(S_B\) exactly when
-\[
-  aX+cY<1.                                          \tag{11}
-\]
-The square \(S_B\) can avoid \(S_A\) only by vertical clearance
-\[
-  p\ge\frac{a+c}{2}
-\]
-or by oblique clearance
-\[
-  pc-ra\ge\frac12 .                                  \tag{12}
+  B+C\geq A+1.
+  \tag{17}\label{eq:ca-frame-excess}
 \]
 
-\begin{lemma}[Straight-side tilt bound]\label{lem:ca-straight-tilt}
-Assume
+It remains only a short one-variable calculation.  Put
+\(r=\tan(t/2)\in(0,1)\), and define
 \[
-  0\le\eta\le\frac12,\qquad 1\le\beta\le1+\frac\eta2,\qquad
-  0\le a\le c,\qquad a^2+c^2=1,
+  \alpha=\frac{r}{(1+r)(1+r^2)},
+  \qquad
+  \beta=\frac{1+r+r^2}{2(1+r)},
 \]
-and set \(p=\beta-1/2\), \(r=1/2-\eta\).  If (12) holds, then
 \[
-  a-\eta\le(\beta-c)(1-\eta).                       \tag{13}
+  K=
+  \frac{r(1-r)(3-2r+2r^2-r^3)}{2(1+r^2)^2}.
 \]
-\end{lemma}
+Substitution from \eqref{eq:ca-transitive-system} gives the identity
+\[
+  A\lambda_1+\lambda_2+\lambda_3-2
+  =\alpha(C-1)+\beta(B+C-A-1)+K.
+  \tag{18}\label{eq:ca-transitive-identity}
+\]
+All three terms on the right are nonnegative.  For \(K\), this follows from
+\(0<r<1\) and \(2r+r^3\leq3\).  Hence
+\[
+  A\lambda_1+\lambda_2+\lambda_3\geq2.
+\]
+Finally, \(B,C\geq1\) and \(\lambda_i\geq0\), so
+\[
+  2D
+  =A\lambda_1+B\lambda_2+C\lambda_3
+  \geq A\lambda_1+\lambda_2+\lambda_3
+  \geq2.
+\]
+Again \(D\geq1\), a contradiction.
 
-\begin{proof}
-The right side of (13) minus the left side is increasing in \(\beta\), since
-its derivative is \(1-\eta\ge1/2\).  It is therefore enough to use the
-smallest \(\beta\) allowed by each clearance alternative.
-
-For vertical clearance, \(\beta\ge(1+a+c)/2\).  Since
-\(\beta\le1+\eta/2\), we have \(a+c-1\le\eta\).  Put
-\(k=\eta-(a+c-1)\ge0\).  At \(\beta=(1+a+c)/2\),
-\[
-  (\beta-c)(1-\eta)-(a-\eta)
-  =\frac12\bigl(k+(c-a)\eta\bigr)\ge0.
-\]
-
-For oblique clearance,
-\[
-  \beta\ge
-  \frac12+\frac{\frac12+(\frac12-\eta)a}{c}.          \tag{14}
-\]
-Together with \(\beta\le1+\eta/2\), this gives
-\[
-  c(1+\eta)-a(1-2\eta)\ge1.                          \tag{15}
-\]
-Use the half-angle parameter
-\[
-  a=\frac{2t}{1+t^2},\qquad c=\frac{1-t^2}{1+t^2},
-  \qquad 0\le t\le\sqrt2-1.
-\]
-After clearing denominators, (15) is
-\[
-  \eta\ge L(t):=\frac{2t(1+t)}{1+4t-t^2}.
-\]
-Substituting the lower bound (14) for \(\beta\), the desired gap in (13)
-becomes \(R(t,\eta)/((1-t)(1+t)(1+t^2))\), where
-\[
-  R=2\eta^2t(1+t^2)-\eta(3t^3+3t^2+3t-1)
-     -t^4+3t^3+3t^2-t .
-\]
-It remains to prove \(R(t,\eta)\ge0\) for
-\(L(t)\le\eta\le1/2\).
-
-For fixed \(t\), \(R\) is a convex quadratic in \(\eta\).  At the lower
-endpoint,
-\[
-  R(t,L(t))=
-  \frac{t(1-t)^2(1+t)(1-8t^2+24t^3-t^4)}
-       {(1+4t-t^2)^2}\ge0,
-\]
-because, with \(u=2t\in[0,1]\),
-\[
-\begin{aligned}
-1-8t^2+24t^3-t^4
-={}&(1-u)^4+4u(1-u)^3+4u^2(1-u)^2\\
-&+3u^3(1-u)+\frac{31}{16}u^4 .
-\end{aligned}
-\]
-At the upper endpoint,
-\[
-  R(t,1/2)=\frac12(1-4t+3t^2+4t^3-2t^4)\ge0,
-\]
-because
-\[
-  1-4t+3t^2+4t^3-2t^4
-  =(1-u)^4+2u(1-u)^3+\frac34u^2(1-u)^2+\frac18u^4 .
-\]
-If the vertex lies inside the interval, then
-\[
-  11t^4+10t^3+6t^2-2t-1>0,
-\]
-which forces \(t>3/8\).  At the vertex, nonnegativity is equivalent to
-\[
-  -8t^5-t^4+4t^3-2t^2+4t-1\ge0.
-\]
-Put \(y=1/2-t\), so \(0\le y\le1/8\).  The left side becomes
-\[
-  \frac{11}{16}-2y-\frac{15}{2}y^2+18y^3-21y^4+8y^5
-  \ge \frac{11}{16}-\frac14-\frac{15}{128}-\frac{21}{4096}>0.
-\]
-Thus \(R\ge0\) throughout the interval, proving the oblique case.
-\end{proof}
-
-\begin{lemma}[Adjacent side-strip trap]\label{lem:ca-adjacent-trap}
-In a strict adjacent side-strip counterexample, every orientation of \(S_B\)
-avoiding \(S_A\) contains \(M=(B+C)/2\) in its interior.
-\end{lemma}
-
-\begin{proof}
-Suppose instead that \(S_B\) excludes \(M\) through the side facing \(C\).
-Then \(aX+cY\ge1\).  Since \(D<1\),
-\[
-  1>D=\eta X+\beta Y
-  \ge \eta\left(\beta-\frac12\right)+\beta(1-\eta)
-  =\beta-\frac\eta2,
-\]
-so \(\beta<1+\eta/2\), and Lemma~\ref{lem:ca-straight-tilt} applies.
-Subtract \(aX+cY\ge1\) from \(D=\eta X+\beta Y<1\):
-\[
-  (\eta-a)X+(\beta-c)Y<0.
-\]
-As \(\beta\ge1\ge c\), this gives
-\[
-  (a-\eta)X>(\beta-c)Y.
-\]
-The left side is positive.  Since \(X<1\) and \(Y\ge1-\eta\), we obtain
-\[
-  a-\eta>(\beta-c)(1-\eta),
-\]
-contradicting Lemma~\ref{lem:ca-straight-tilt}.
-\end{proof}
-
-Reflecting Lemma~\ref{lem:ca-adjacent-trap} across \(x=y\) gives the same
-conclusion for \(S_C\).  Thus \(M\) lies in both moving square interiors,
-contradicting Lemma~\ref{lem:ca-midpoint}.  The adjacent side-strip case is
-impossible.
-
-\subsection{One Side Strip and One Corner Region}
-
-It remains to handle the mixed side/corner case.  Write
-\[
-  B=(\beta,\eta),\qquad C=(\gamma,\zeta),\qquad
-  X=\beta-\gamma,\qquad Y=\zeta-\eta,\qquad
-  D=\det(B,C).
-\]
-Here \(B\) is in the east side strip and \(C\) is in the northeast corner
-region:
-\[
-  \beta\ge1,\qquad 0\le\eta\le\frac12,\qquad
-  \gamma,\zeta\ge\frac12.
-\]
-Write \(C=(1/2+\xi,1/2+\nu)\), so
-\[
-  \xi,\nu\ge0,\qquad \xi^2+\nu^2\ge\frac14.
-\]
-The non-obtuse inequalities at \(B\) and \(C\) are
-\[
-  \beta X\ge\eta Y,\qquad \zeta Y\ge\gamma X.        \tag{16}
-\]
-With \(D>0\), these imply \(X,Y\ge0\).  Also
-\[
-  D=\zeta X+\gamma Y=\eta X+\beta Y.
-\]
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=2.05, font=\small]
-  \begin{scope}
-    \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
-    \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
-    \draw[blue!65!black, thick] (.5,.5) arc[start angle=180,end angle=90,radius=.5];
-    \coordinate (B) at (1.28,.25);
-    \coordinate (C) at (.88,1.28);
-    \coordinate (M) at (1.08,.765);
-    \begin{scope}[shift={(1.28,.25)}, rotate=14]
-      \draw[fill=red!10, draw=red!70!black, thick] (-.5,-.5) rectangle (.5,.5);
-    \end{scope}
-    \begin{scope}[shift={(.88,1.28)}, rotate=-22]
-      \draw[fill=green!10, draw=green!45!black, thick] (-.5,-.5) rectangle (.5,.5);
-    \end{scope}
-    \draw[dashed] (B) -- (C);
-    \draw[->, blue!65!black] (B) -- (.88,.25) node[midway, below] {\(X\)};
-    \draw[->, blue!65!black] (.88,.25) -- (C) node[midway, left] {\(Y\)};
-    \fill (B) circle (.025) node[right] {\(B\)};
-    \fill (C) circle (.025) node[above] {\(C\)};
-    \fill (M) circle (.02) node[right] {\(M\)};
-    \node at (.2,-.75) {mixed side/corner};
-  \end{scope}
-  \begin{scope}[shift={(3.4,0)}]
-    \draw[->] (0,0) -- (1.25,0) node[right] {\(X\)};
-    \draw[->] (0,0) -- (0,1.35) node[above] {\(Y\)};
-    \draw[blue!65!black, thick] (1,0) arc[start angle=0,end angle=90,radius=1];
-    \draw[red!70!black, thick] (0,1) -- (1,.5);
-    \fill[red!12] (0,1) -- plot[domain=90:53.2,samples=20] ({cos(\x)},{sin(\x)})
-      -- (.6,.8) -- cycle;
-    \draw[dashed] (.6,0) -- (.6,1.05) node[above] {\(3/5\)};
-    \draw[dashed] (0,.8) -- (1.05,.8) node[right] {\(4/5\)};
-    \node[align=center] at (.65,-.35) {narrow strip for\\ \(C-B=(-X,Y)\)};
-  \end{scope}
-\end{tikzpicture}
-\caption{The mixed side/corner case.  The rounded-corner support inequality
-and the unit center separation confine the displacement to the narrow region
-\(X<3/5\), \(Y>4/5\), and \(X/2+Y\ge1\).}
-\label{fig:ca-mixed-narrow}
-\end{figure}
-
-\begin{lemma}[Mixed narrow strip]\label{lem:ca-mixed-narrow}
-In a strict mixed counterexample,
-\[
-  D\ge X+\frac Y2,\qquad Y>\frac45,\qquad X<\frac35,\qquad
-  \frac X2+Y\ge1,
-\]
-and \(\eta<1\), \(\gamma<1\).
-\end{lemma}
-
-\begin{proof}
-The support inequality \(D\ge X+Y/2\) is the same rounded-corner calculation
-used in Lemma~\ref{lem:ca-wrong-half}.  If \(\zeta\ge1\), it is immediate.
-If \(\zeta<1\), use \(\gamma X\le\zeta Y\) from (16) and multiply by
-\(\zeta-1<0\), reducing the claim to
-\[
-  \nu^2-\frac14+\xi^2+\frac\xi2\ge0.
-\]
-Thus \(D<1\) gives \(X+Y/2<1\).  Combining this with \(X^2+Y^2\ge1\) gives
-\[
-  Y>\frac45,\qquad X<\frac35.
-\]
-If \(X/2+Y<1\), then
-\[
-  1\le X^2+Y^2
-   < X^2+\left(1-\frac X2\right)^2
-   =1-X+\frac54X^2<1,
-\]
-because \(0\le X<3/5\), a contradiction.  Hence \(X/2+Y\ge1\).
-
-If \(\eta\ge1\), then
-\[
-  D=\eta X+\beta Y\ge X+Y\ge\sqrt{X^2+Y^2}\ge1.
-\]
-If \(\gamma\ge1\), then (16) gives
-\[
-  D=\zeta X+\gamma Y
-  \ge \gamma\frac{X^2+Y^2}{Y}\ge1
-\]
-when \(Y>0\), while \(Y=0\) is incompatible with (16) and
-\(X^2+Y^2\ge1\).
-\end{proof}
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=1.9, font=\small]
-  \begin{scope}[shift={(-1.7,0)}]
-    \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
-    \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
-    \coordinate (C) at (.95,1.02);
-    \coordinate (B) at (1.55,.22);
-    \coordinate (M) at (1.25,.62);
-    \begin{scope}[shift={(.95,1.02)}, rotate=-22]
-      \draw[fill=green!10, draw=green!45!black, thick] (-.5,-.5) rectangle (.5,.5);
-      \draw[green!45!black, thick] (-.5,.5) -- (.5,.5);
-    \end{scope}
-    \draw[dashed] (B) -- (C);
-    \fill (B) circle (.023) node[right] {\(B\)};
-    \fill (C) circle (.023) node[above] {\(C\)};
-    \fill (M) circle (.018) node[right] {\(M\)};
-    \draw[->, green!45!black, thick] (C) -- (1.55,.78) node[right] {\((c,-a)\)};
-    \draw[->, green!45!black, thick] (C) -- (1.22,1.62) node[above] {\((a,c)\)};
-    \node[align=center] at (.45,-.9) {oblique clearance plus\\ midpoint support};
-  \end{scope}
-  \begin{scope}[shift={(2.2,0)}]
-    \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
-    \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
-    \coordinate (C) at (.9,1.1);
-    \coordinate (B) at (1.55,.28);
-    \coordinate (M) at (1.225,.69);
-    \begin{scope}[shift={(.9,1.1)}, rotate=12]
-      \draw[fill=green!10, draw=green!45!black, thick] (-.5,-.5) rectangle (.5,.5);
-    \end{scope}
-    \draw[dashed] (B) -- (C);
-    \draw[green!45!black, thick] (.35,1.28) -- (1.45,1.28);
-    \draw[->, green!45!black, thick] (C) -- (.9,1.75) node[above] {horizontal};
-    \fill (B) circle (.023) node[right] {\(B\)};
-    \fill (C) circle (.023) node[below left] {\(C\)};
-    \fill (M) circle (.018) node[right] {\(M\)};
-    \node[align=center] at (.45,-.9) {horizontal clearance plus\\ midpoint support};
-  \end{scope}
-\end{tikzpicture}
-\caption{The two ways the corner square could both avoid \(S_A\) and try to
-exclude the midpoint.  Either oblique corner support or horizontal support,
-combined with the midpoint-support inequality, already forces \(D\ge1\).}
-\label{fig:ca-corner-supports}
-\end{figure}
-
-\begin{lemma}[Corner double support]\label{lem:ca-corner-double}
-Assume the mixed narrow-strip inequalities.  Let \(0\le a\le c\),
-\(a^2+c^2=1\).  If
-\[
-  a\xi+c\nu\ge\frac12,\qquad cX+aY\ge1,
-\]
-then \(D\ge1\).
-\end{lemma}
-
-\begin{proof}
-Since
-\[
-  D=\frac{X+Y}{2}+\nu X+\xi Y,
-\]
-and \(X<Y\), we have
-\[
-  \nu X+\xi Y\ge\frac Xc(a\xi+c\nu)\ge\frac X{2c}.
-\]
-It is enough to prove
-\[
-  \frac{X+Y}{2}+\frac X{2c}\ge1.                    \tag{17}
-\]
-The inequality \(cX+aY\ge1\) forces \(a>c/2\); otherwise
-\[
-  cX+aY<c\left(1-\frac Y2\right)+aY\le c\le1.
-\]
-From \(cX+aY\ge1\), substitute \(X\ge(1-aY)/c\) into the left side of (17).
-After subtracting \(1\), the result is
-\[
-  \frac{Y(c^2-ac-a)+1+c-2c^2}{2c^2}.
-\]
-The coefficient of \(Y\) is nonpositive, because
-\[
-  c^2-ac-a<c^2-\frac c2(c+1)=\frac{c(c-1)}2\le0.
-\]
-Since \(Y<1\), the expression is at least its value at \(Y=1\):
-\[
-  \frac{1+c-c^2-a-ac}{2c^2}
-  =\frac{(c-a)(1-a)}{2c^2}\ge0.
-\]
-\end{proof}
-
-\begin{lemma}[Corner horizontal support]\label{lem:ca-corner-horizontal}
-Let \(0\le a\le c\), \(a^2+c^2=1\), and \(h=(1+a+c)/2\).  If
-\[
-  \zeta\ge h,\qquad cX+aY\ge1,
-\]
-then \(D\ge1\).
-\end{lemma}
-
-\begin{proof}
-Since \(\gamma\ge1/2\),
-\[
-  D=\zeta X+\gamma Y\ge hX+\frac Y2.
-\]
-Using \(X\ge(1-aY)/c\), it is enough to prove
-\[
-  \frac{h(1-aY)}c+\frac Y2-1\ge0.
-\]
-This affine function of \(Y\) is minimized at an endpoint.  At \(Y=0\) it is
-\[
-  \frac hc-1=\frac{1+a-c}{2c}\ge0.
-\]
-At \(Y=1\) it is
-\[
-  \frac{h(1-a)}c-\frac12
-  =\frac{c-a}{2}\ge0.
-\]
-\end{proof}
-
-\begin{lemma}[The corner square cannot exclude the midpoint]
-\label{lem:ca-corner-no-midpoint}
-In a strict mixed counterexample, the corner square \(S_C\) cannot be the
-square that excludes \(M=(B+C)/2\) in Lemma~\ref{lem:ca-midpoint}.
-\end{lemma}
-
-\begin{proof}
-Choose side normals of \(S_C\)
-\[
-  (c,-a),\qquad (a,c),\qquad
-  0\le a\le c,\qquad a^2+c^2=1,
-\]
-with \((c,-a)\) pointing weakly toward \(B\).  The other side facing \(B\) has
-midpoint coordinate \((cY-aX)/2\le Y/2<1/2\), so it cannot exclude \(M\).
-Thus midpoint exclusion by \(S_C\) gives
-\[
-  cX+aY\ge1.
-\]
-To avoid \(S_A\), the corner square cannot use the vertical coordinate side,
-because that would require \(\gamma\ge(1+a+c)/2\ge1\), contrary to
-Lemma~\ref{lem:ca-mixed-narrow}.  The adjacent side normal \((c,-a)\) also
-cannot separate it from \(S_A\) in a strict mixed counterexample.  Therefore
-the relevant clearance is either horizontal,
-\[
-  \zeta\ge\frac{1+a+c}{2},
-\]
-or northeast oblique,
-\[
-  a\xi+c\nu\ge\frac12.
-\]
-The first case is Lemma~\ref{lem:ca-corner-horizontal}; the second is
-Lemma~\ref{lem:ca-corner-double}.  Both give \(D\ge1\), contradicting
-strictness.
-\end{proof}
-
-Hence, in the mixed case, the midpoint obstruction must be witnessed by the
-side square \(S_B\).
-
-There are two possible tilt signs for \(S_B\).  If the side-normal line
-closest to the horizontal axis has normals
-\[
-  (c,-a),\qquad (a,c),
-\]
-then \(S_B\) must clear \(S_A\) vertically; otherwise the oblique side would
-force
-\[
-  \eta>\frac{(1+a+c)(1-a)}{2c}\ge\frac12
-\]
-and then \(D>\frac X2+Y\ge1\).  Under vertical clearance, the inequalities
-\[
-  X+\frac Y2<1,\qquad \frac{1+a+c}{2}Y<1
-\]
-put \(C-B=(-X,Y)\) in a quadrilateral.  The rounded-square exclusion zone of
-\(S_B\) is convex, so checking its four vertices shows that \(C\) lies in the
-interior of that exclusion zone.  The only nontrivial vertex has coordinates
-\[
-  r=c\left(1-\frac1{2h}\right)+\frac ah,\qquad
-  s=\frac ch-a\left(1-\frac1{2h}\right),\qquad
-  h=\frac{1+a+c}{2}.
-\]
-Here
-\[
-  1-r=\frac{(1-a)(c-a)}{1+a+c}\ge0,
-\]
-and the circular-cap check reduces to
-\[
-  a(4c^2+3c+1)+4c^3+4c^2+c-9\ge0.
-\]
-This follows from \(a\ge3(1-c)\) and
-\[
-  (1-c)(8c^2+c-6)\ge0
-\]
-on the relevant interval.  Thus the opposite tilt sign would make \(S_B\)
-overlap every unit square centered at \(C\), impossible.
-
-We are left with the tilt
-\[
-  u=(c,a),\qquad w=(-a,c),\qquad 0\le a\le c,\qquad a^2+c^2=1,
-\]
-where \(w\) points toward \(C\).  Since \(S_B\) must exclude \(M\),
-\[
-  aX+cY\ge1.                                        \tag{18}
-\]
-Also \(Y>4/5\) and \(D=\eta X+\beta Y<1\) imply \(\beta<5/4\).  The only
-clearance alternatives for \(S_B\) against \(S_A\) are
-\[
-  \beta\ge h
-  \qquad\text{or}\qquad
-  \beta c+\eta a\ge h,\qquad h=\frac{1+a+c}{2}.      \tag{19}
-\]
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=1.95, font=\small]
-  \begin{scope}[shift={(-1.75,0)}]
-    \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
-    \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
-    \coordinate (B) at (1.18,.22);
-    \coordinate (C) at (.82,1.25);
-    \begin{scope}[shift={(1.18,.22)}, rotate=16]
-      \draw[fill=red!10, draw=red!70!black, thick] (-.5,-.5) rectangle (.5,.5);
-    \end{scope}
-    \draw[red!70!black, thick] (.68,-.45) -- (.68,.85);
-    \draw[->, red!70!black, thick] (B) -- (1.82,.22) node[right] {vertical};
-    \draw[dashed] (B) -- (C);
-    \fill (B) circle (.023) node[right] {\(B\)};
-    \fill (C) circle (.023) node[above] {\(C\)};
-    \node[align=center] at (.3,-.95) {vertical clearance\\ \(\beta\ge h\)};
-  \end{scope}
-  \begin{scope}[shift={(2.1,0)}]
-    \fill[gray!10] (-.5,-.5) rectangle (.5,.5);
-    \draw[gray!65] (-.5,-.5) rectangle (.5,.5);
-    \coordinate (B) at (1.18,.22);
-    \coordinate (C) at (.82,1.25);
-    \begin{scope}[shift={(1.18,.22)}, rotate=28]
-      \draw[fill=red!10, draw=red!70!black, thick] (-.5,-.5) rectangle (.5,.5);
-    \end{scope}
-    \draw[red!70!black, thick] (.50,-.03) -- (1.33,-.92);
-    \draw[->, red!70!black, thick] (B) -- (1.72,.52) node[right] {\(u=(c,a)\)};
-    \draw[dashed] (B) -- (C);
-    \fill (B) circle (.023) node[right] {\(B\)};
-    \fill (C) circle (.023) node[above] {\(C\)};
-    \node[align=center] at (.3,-.95) {oblique clearance\\ \(\beta c+\eta a\ge h\)};
-  \end{scope}
-\end{tikzpicture}
-\caption{After the corner square is ruled out as the midpoint witness, the
-side square must exclude \(M\).  The only remaining ways for that side square
-to avoid \(S_A\) are the vertical and oblique clearances in (19).}
-\label{fig:ca-side-clearances}
-\end{figure}
-
-\begin{lemma}[Mixed oblique-contact estimate]\label{lem:ca-mixed-oblique}
-Under the strict mixed hypotheses, (18), and the oblique alternative
-\(\beta c+\eta a\ge h\) in (19), one has \(D\ge1\).
-\end{lemma}
-
-\begin{proof}
-Set
-\[
-  \alpha=\beta c+\eta a,\qquad
-  \tau=-\beta a+\eta c,\qquad
-  q=cX-aY,\qquad \sigma=aX+cY .
-\]
-Then
-\[
-  D=\alpha\sigma+\tau q,\qquad \alpha\ge h,\qquad \sigma\ge1.
-\]
-If \(q\ge0\), then \(\eta=\alpha a+\tau c\ge0\), so
-\[
-  \tau\ge-\frac ac\alpha.
-\]
-Hence
-\[
-  D\ge\alpha\left(\sigma-\frac acq\right)
-  =\alpha\frac Yc\ge h\frac Yc\ge1.
-\]
-The last inequality follows from \(\sigma\ge1\) and \(X+Y/2<1\), which give
-\[
-  Y>\frac{1-a}{c-a/2},
-\]
-and from
-\[
-  h(1-a)-c\left(c-\frac a2\right)=\frac{c(1-c)}2\ge0.
-\]
-
-If \(q<0\), the side-cone condition \(\eta\le\beta/2\) gives
-\[
-  \tau\le \alpha\frac{c-2a}{2c+a}.
-\]
-Therefore
-\[
-  D\ge h\,\frac{(1+a^2)X+2Y}{2c+a}.
-\]
-In \((q,\sigma)\)-coordinates the feasible cone is
-\[
-  \sigma\ge1,\qquad -\frac ac\sigma\le q<0.
-\]
-The numerator is linear, so it is enough to check the two endpoints at
-\(\sigma=1\), namely \(q=-a/c\) and \(q=0\).  The required inequalities are
-\[
-  h\,\frac{2/c}{2c+a}\ge1,\qquad
-  h\,\frac{a(1+a^2)+2c}{2c+a}\ge1.
-\]
-Their excesses are nonnegative:
-\[
-  \frac{2h}{c}-(2c+a)=\frac{(1-c)(a+2c+1)}c\ge0,
-\]
-and, since \(h\ge1\),
-\[
-  a(1+a^2)+2c\ge a+2c.
-\]
-\end{proof}
-
-\begin{lemma}[Mixed vertical-contact estimate]\label{lem:ca-mixed-vertical}
-Under the strict mixed hypotheses, (18), and the vertical alternative
-\(\beta\ge h\) in (19), one has \(D\ge1\).
-\end{lemma}
-
-\begin{proof}
-If \(hY\ge1\), then \(D=\eta X+\beta Y\ge1\).  Assume \(hY<1\).  Put
-\[
-  z=h-X.
-\]
-Since \(\gamma=\beta-X\), we have \(\gamma\ge z\).  The inequalities
-\(X+Y/2<1\) and \(aX+cY\ge1\) imply \(z\ge1/2\): indeed,
-\[
-  1\le aX+cY<aX+2c(1-X),
-\]
-so
-\[
-  X<\frac{2c-1}{2c-a}\le\frac{a+c}{2}.
-\]
-
-We first show
-\[
-  X+(h-X)Y\ge1.                                     \tag{20}
-\]
-From \(X+Y/2<1\) and \(aX+cY\ge1\),
-\[
-  Y>\frac{1-a}{c-a/2}.
-\]
-The expression \(X+(h-X)Y=hY+X(1-Y)\) is increasing in \(X\), because
-\(Y<1\).  Thus use \(X\ge(1-cY)/a\).  It remains to prove
-\[
-  F(Y):=(1-cY)(1-Y)-a(1-hY)\ge0
-\]
-on
-\[
-  \frac{1-a}{c-a/2}<Y<\frac1h.
-\]
-This quadratic has positive leading coefficient and is increasing on the
-interval.  At the lower endpoint its value is
-\[
-  \frac{a(1-a)(-a^2+ac+2c^2-4c+2)}{(2c-a)^2}\ge0,
-\]
-because \(a\ge2(1-c)\) and then
-\[
-  -a^2+ac+2c^2-4c+2\ge(1-c)^2.
-\]
-Thus (20) holds.
-
-If \(\zeta\ge1\), then
-\[
-  D=\zeta X+\gamma Y\ge X+zY\ge1.
-\]
-So assume \(\gamma<1\) and \(\zeta<1\).  Then
-\[
-  C=\left(\frac12+\xi,\frac12+\nu\right),\qquad
-  0\le\xi,\nu\le\frac12,\qquad \xi^2+\nu^2\ge\frac14.
-\]
-Since \(\gamma\ge z\), set
-\[
-  \xi_0=z-\frac12=\frac{a+c}{2}-X,\qquad 0\le\xi_0\le\xi.
-\]
-For fixed \(X,Y\), the lower boundary contribution
-\[
-  X\sqrt{\frac14-\xi^2}+\xi Y
-\]
-is concave in \(\xi\), so the minimum occurs at an endpoint.  At
-\(\xi=1/2\), the area is at least \(X/2+Y\ge1\).  It remains to check
-\(\xi=\xi_0\).
-
-First \(\xi_0\le2/5\).  The bound follows from
-\[
-  X>\frac{1-c/h}{a}
-\]
-and
-\[
-  \frac25-\left(\frac{a+c}{2}-\frac{1-c/h}{a}\right)
-  =
-  \frac{a(9-c)-(1-c)(10c^2+11c-9)}
-       {10a(1+a+c)}\ge0,
-\]
-using \(a\ge2(1-c)\) and
-\[
-  2(9-c)\ge10c^2+11c-9.
-\]
-On \(0\le\xi\le2/5\), the quarter-circle lies above
-\[
-  \nu=\frac12-\frac\xi2,
-\]
-because
-\[
-  \frac14-\left(\frac12-\frac\xi2\right)^2-\xi^2
-  =\frac{\xi(2-5\xi)}4\ge0.
-\]
-At \(\xi=\xi_0=x\), this gives
-\[
-  D\ge X+\frac Y2+x\left(Y-\frac X2\right).
-\]
-Since \(Y-X/2>1/2\), it is enough to prove
-\[
-  X+\frac Y2+\frac x2\ge1.
-\]
-Substitute \(x=(a+c)/2-X\) and use \(X\ge(1-cY)/a\).  The resulting lower
-bound is decreasing in \(Y\), so the worst limiting value occurs at
-\(Y=1/h\).  There the excess is
-\[
-  \frac{(1-c)(3a+2c^2-c-1)}{4a(1+a+c)}\ge0,
-\]
-because
-\[
-  3a+2c^2-c-1=3a-(1-c)(2c+1)\ge0.
-\]
-Thus the vertical branch also forces \(D\ge1\).
-\end{proof}
-
-Lemmas~\ref{lem:ca-mixed-oblique} and~\ref{lem:ca-mixed-vertical} contradict
-strictness in all remaining mixed side/corner cases.  Therefore no strict
-coordinate-local counterexample exists.
-
-\section{Completion}
-
-Assume, for contradiction, that Lemma~\ref{lem:center-area} has a strict
-counterexample.  Normalize \(A=0\) and \(S_A=[-1/2,1/2]^2\).  The centers
-satisfy the relaxed hypotheses, so Proposition~\ref{prop:ca-relaxed-local}
-puts their rays in one side--corner--side block.  Rotate to the northeast
-block and order the centers so that \(\det(B,C)>0\).
-
-If a side-feature center lies on the wrong half of the adjacent side, then
-Lemma~\ref{lem:ca-wrong-half} gives \(\det(B,C)\ge1\), contradicting
-\([0BC]<1/2\).  Otherwise the centers are in the coordinate-local northeast
-block.  If both are in the two adjacent side strips, the adjacent side-strip
-trap puts \(M=(B+C)/2\) in both moving square interiors, contradicting the
-midpoint obstruction.  If one is in a side strip and the other in the corner
-region, the mixed side/corner analysis above forces \(D=\det(B,C)\ge1\),
-again contradicting strictness.
-
-Thus no strict counterexample exists in normalized coordinates.  Since the
-normalization was a rigid motion, it preserves triangle area,
-non-obtuseness, unit-square structure, and interior disjointness.  Therefore
-every configuration in Lemma~\ref{lem:center-area} satisfies
-\([ABC]\ge1/2\).
+The cyclic and transitive cases exhaust all owner assignments.  Therefore no
+configuration with \(D<1\) exists, and
+\([P_1P_2P_3]\geq1/2\), as claimed.
