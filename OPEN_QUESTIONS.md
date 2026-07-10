@@ -65,19 +65,37 @@ Current theorem status:
 - `T_k` is continuous for `k <= 4`.
 - Every `T_k` is continuous on `[0,1]`, with exact formulas on the two strip
   subranges recorded in the book.
+- Every possible discontinuity is at a positive integer width, hence at an
+  integer width at least `2`.  After a lower-triangular carrier deformation,
+  any inactive minimizer has a left-to-right contact component consisting of
+  axis-parallel squares on integer-spaced x-layers; all contacts involving
+  other orientations have opened.
 - Axis-parallel threshold packings cannot produce jumps.  Nor can a point
   satisfying the integer-grid capacity hypothesis
   `k <= (floor(a)+1)(floor(T_k(a))+1)`.
 
-The general question is still open.  The former book-sized contact-stress
-development and the atlas jump campaigns did not prove the required global
-replacement theorem and did not produce a counterexample.  They are retained
-under `continuity-work/` as a research archive, not as current theorem
-exposition.  The durable target remains the exclusion of positive-width
-inactive minimizers.  Any future proof must be global enough to replace a
-locally jammed component while preserving other squares; continuity of a
+The general question is still open, now only at integer widths.  The former
+book-sized contact-stress development and the atlas jump campaigns did not
+prove the required global replacement theorem and did not produce a
+counterexample.  They are retained under `continuity-work/` as a research
+archive, not as current theorem exposition.  The durable target remains the
+exclusion of positive-width inactive minimizers.  Any future proof must be
+global enough to replace a locally jammed axis component while preserving or
+relocating the positively separated squares around it; continuity of a
 lower-count threshold does not by itself keep the replacement in the same
 configuration-space component.
+
+Two tempting promotions of the integer carrier normal form are false.  A
+six-square pure-axis spanning component can be an exact strict local width
+minimum, so the backbone need not have an arbitrarily small squeeze.  Even a
+tangent-rigid spanning backbone does not force the whole packing to satisfy
+integer-grid capacity: an exact eight-square rigid ladder in width `3` can be
+combined with five positively separated diagonal squares in total height
+less than `3`, giving `13 > 4*3` centers.  A different global lattice
+construction repacks those `13` squares more tightly, so this is a warning
+against local promotion, not a discontinuity.  The coordinates and exact
+stress certificates are recorded in
+`continuity-work/notes/integer-carrier-normal-form.md`.
 
 The affine-carrier route is now closed as a universal strategy: even the
 axis-parallel `2 x 2` grid cannot be squeezed by applying one affine map to

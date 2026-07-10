@@ -29,6 +29,7 @@ research driver, but they are not book content.
 - `tex/05-grid-patterns-not-jumps.tex`: integer-grid and axis-parallel
   exclusions.
 - `tex/08-book-status.tex`: the all-`k` continuity theorem on `[0,1]`, the
+  integer-width carrier normal form for any remaining jump, the universal
   affine-carrier obstruction, and the precise status of the general question.
 
 ## Research-Archive Modules
@@ -131,6 +132,9 @@ adding another research module to the book wrapper.
 - `notes/external-blockers.md`: first-blocker/minimality strategy for
   external blockers and off-path spanning components in the horizontal branch.
 - `notes/open-questions.md`: local open questions and abandoned leads.
+- `notes/integer-carrier-normal-form.md`: proof-facing summary of the
+  integer-width carrier reduction, exact locally rigid axis backbones, and the
+  counterexamples to componentwise and grid-capacity promotion arguments.
 - `notes/splitting-plan.md`: next TeX module split.
 - `notes/atlas-empirical-jump-search.md`: atlas lower-bound scan for large
   empirical threshold drops that may indicate squeezable witness gaps, sharp

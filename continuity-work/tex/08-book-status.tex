@@ -110,6 +110,201 @@ Proposition~\ref{prop:all-k-exact-strip-thresholds} give left continuity at
 continuity there.
 \end{proof}
 
+\section{An integer normal form for any remaining jump}
+
+The preceding interval result still leaves an unbounded collection of widths
+to consider.  The next deformation reduces that collection to the positive
+integers.  Unlike a squeezing argument, it preserves every horizontal center
+coordinate.  Its purpose is to simplify the contact graph of an inactive
+minimizer without claiming that the simplified packing can already be made
+narrower.
+
+For a square frame at angle \(\theta\), let \(Q_\theta\) denote the centered
+unit square with that frame.
+
+\begin{lemma}[Lower-triangular square carriers]
+\label{lem:lower-triangular-square-carriers}
+Let \(\Theta\) be a finite set of square frames.  There are matrices,
+arbitrarily close to the identity, of the form
+\[
+  L=\begin{pmatrix}1&0\\ r&s\end{pmatrix},
+  \qquad
+  r\ne0,
+  \qquad
+  s>1+|r|,
+\]
+with the following properties.
+\begin{enumerate}
+\item If \(\theta\in\Theta\) has a horizontal side axis, then
+  \(LQ_\theta\) contains the centered axis-parallel unit square.
+\item If \(\theta\in\Theta\) has no horizontal side axis, then
+  \(LQ_\theta\) contains a centered unit square strictly in its interior.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write
+\[
+  p=\frac1s,
+  \qquad
+  q=\frac r s.
+\]
+If \(u,v\) are the side normals of \(Q_\theta\), a centered unit square
+\(Q_\phi\) lies in \(LQ_\theta\) exactly when
+\[
+  2h_{Q_\phi}(L^{-T}u)\leq1,
+  \qquad
+  2h_{Q_\phi}(L^{-T}v)\leq1.
+  \tag{1}\label{eq:lower-triangular-carrier-support}
+\]
+Strict inequalities give strict containment.
+
+First set \(r=0\), put \(s=1+t\), and take
+\(0<\theta<\pi/4\).  Write \(c=\cos\theta\) and
+\(d=\sin\theta\).  If \(\phi=\theta+\kappa t\), the first-order changes in
+the two left sides of
+\eqref{eq:lower-triangular-carrier-support} are
+\[
+  -d^2+|\kappa+cd|,
+  \qquad
+  -c^2+|\kappa-cd|.
+\]
+The open intervals
+\[
+  |\kappa+cd|<d^2,
+  \qquad
+  |\kappa-cd|<c^2
+\]
+overlap whenever \(0<d<c\).  Thus a sufficiently small vertical stretch
+strictly contains a suitably rotated unit square for every frame strictly
+between the horizontal and diagonal frames.  Since \(\Theta\) is finite,
+these strict inequalities persist after adding a sufficiently smaller shear
+\(r\).
+
+It remains to treat the diagonal frame.  For \(\theta=\pi/4\), the two dual
+normals in \eqref{eq:lower-triangular-carrier-support} are
+\[
+  \frac1{\sqrt2}(1-q,p),
+  \qquad
+  \frac1{\sqrt2}(-1-q,p).
+\]
+Choose \(0<|q|\ll1-p\), and rotate the proposed inner square through the
+additional angle \(\alpha\) determined by
+\[
+  \cos\alpha=\frac p{\sqrt{p^2+q^2}},
+  \qquad
+  \sin\alpha=\frac q{\sqrt{p^2+q^2}}.
+\]
+Put \(R=\sqrt{p^2+q^2}\).  The two axes of this inner square are
+\[
+  e=\frac1{\sqrt2R}(p-q,p+q),
+  \qquad
+  f=\frac1{\sqrt2R}(-p-q,p-q).
+\]
+The scalar products of the first dual normal with \(e,f\) are
+\[
+  \frac{R^2+p-q}{2R},
+  \qquad
+  \frac{R^2-p-q}{2R},
+\]
+and those of the second are
+\[
+  \frac{R^2-p+q}{2R},
+  \qquad
+  \frac{R^2+p+q}{2R}.
+\]
+Choose \(|q|\) so small that
+\[
+  R^2-p+|q|<0;
+\]
+this is possible because its left side is
+\(-p(1-p)+q^2+|q|\).  The first and last displayed scalar products are then
+positive and the middle two are negative.  Taking their absolute values
+shows that both support sums in
+\eqref{eq:lower-triangular-carrier-support} equal
+\[
+  \frac p{\sqrt{p^2+q^2}}<1.
+\]
+Hence the diagonal carrier is also strict.
+
+Finally, for the horizontal frame the two dual normals are
+\[
+  (1,0),
+  \qquad
+  (-q,p).
+\]
+The centered axis-parallel unit square has support sums
+\[
+  1,
+  \qquad
+  |q|+p<1,
+\]
+where the last inequality is equivalent to \(s>1+|r|\).  This proves the
+horizontal assertion.  Taking \(s\downarrow1\) and then a nonzero
+\(r=o(s-1)\) makes the resulting matrices arbitrarily close to the identity
+while preserving all the strict inequalities above.
+\end{proof}
+
+\begin{theorem}[Every jump width is an integer]
+\label{thm:threshold-jump-width-integer}
+If \(\mathcal T_k\) is discontinuous at \(a>0\), then
+\[
+  a\in\mathbb Z_{>0}.
+\]
+Consequently every possible discontinuity not already excluded by
+Theorem~\ref{thm:thresholds-continuous-up-to-unit-width} occurs at an integer
+width \(a\geq2\).
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:equivalent-discontinuity-forms}, a discontinuity gives a
+packing with horizontal center span \(A=a>0\) and vertical center span
+\(B<Y\), such that \(A\) is the least horizontal span of any \(k\)-packing
+whose vertical span is at most \(Y\).
+
+Apply Lemma~\ref{lem:lower-triangular-square-carriers} to the finitely many
+frames in this packing, choosing \(L\) close enough to the identity that the
+transformed center set still has vertical span less than \(Y\).  The first
+coordinate of every center is unchanged.  Transform each old square by
+\(L\), and place in that affine carrier the unit square supplied by the
+lemma.  The affine carriers have pairwise disjoint interiors, so the new unit
+squares do as well.  Their horizontal center span is still \(A\); hence the
+new packing is another global width minimizer under the same cap.
+
+Any new square coming from a nonhorizontal old frame lies strictly inside its
+carrier and therefore contacts no other new square.  Thus every contact in
+the new packing is between two axis-parallel squares coming from horizontal
+old frames.  Write their old center difference as \((\Delta x,\Delta y)\).
+If \(|\Delta x|<1\), disjointness of the two old axis-parallel squares forces
+\(|\Delta y|\geq1\), and then
+\[
+  |r\Delta x+s\Delta y|
+  \geq s|\Delta y|-|r||\Delta x|
+  >s-|r|>1.
+\]
+So the two new axis-parallel squares cannot have a vertical-side contact.
+It follows that every contact in the new packing satisfies
+\[
+  |\Delta x|=1.
+  \tag{2}\label{eq:surviving-carrier-contact-step}
+\]
+
+Some contact component must meet both horizontal exposed sides of the center
+box.  Indeed, otherwise translate every component meeting the left exposed
+side slightly to the right and every component meeting the right exposed
+side slightly to the left.  No component receives conflicting instructions,
+and distinct contact components have positive clearance, so a sufficiently
+small motion preserves the packing and strictly decreases its horizontal
+span.  This contradicts the minimality of \(A\).
+
+Choose a contact path in a spanning component from a center at \(x=0\) to a
+center at \(x=A\).  By \eqref{eq:surviving-carrier-contact-step}, every edge
+changes the horizontal coordinate by \(1\) or \(-1\).  Summing along the path
+gives \(A\in\mathbb Z\).  Since \(A>0\), it is a positive integer.  The final
+assertion follows from
+Theorem~\ref{thm:thresholds-continuous-up-to-unit-width}.
+\end{proof}
+
 \section{Why a universal affine-carrier proof fails}
 
 One tempting strategy is to apply one affine map to the entire old packing
@@ -173,9 +368,10 @@ For each fixed \(k\), a discontinuity is equivalent to each of the following:
   vertical-span cap that does not use the full cap.
 \end{enumerate}
 This is Corollary~\ref{cor:equivalent-discontinuity-forms}.  Such an event can
-occur only at one of finitely many widths for each fixed \(k\), by
-Proposition~\ref{prop:threshold-semialgebraic-finiteness}, and those widths are
-algebraic by Corollary~\ref{cor:threshold-jump-data-algebraic}.  It cannot occur
+occur only at a positive integer width, by
+Theorem~\ref{thm:threshold-jump-width-integer}, and at only finitely many
+widths for each fixed \(k\), by
+Proposition~\ref{prop:threshold-semialgebraic-finiteness}.  It cannot occur
 for \(k\leq4\), by Propositions~\ref{prop:first-two-global-thresholds},
 \ref{prop:global-three-threshold}, and~\ref{prop:global-four-threshold}; it
 cannot occur at width at most \(1\), by
@@ -184,8 +380,19 @@ explained by an axis-parallel threshold packing or an integer-grid capacity
 point, by Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} and
 Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps}.
 
-The long contact-stress and numerical investigations formerly included here
-do not eliminate the remaining inactive-minimizer case and do not construct a
-counterexample.  They remain available as research notes in
-\texttt{continuity-work}, but are not part of the theorem chapter.  Thus the
-answer for arbitrary \(k\) remains open.
+The carrier normal form does not turn the whole packing into an
+axis-parallel packing.  It produces a spanning component of axis-parallel
+squares while the squares coming from other frames become positively
+separated components.  The spanning component can itself be locally
+width-rigid, and replacing it by a distant tilted-grid packing can collide
+with those separated squares.  Thus
+Corollary~\ref{cor:axis-parallel-inactive-minimizers-impossible} does not close
+the argument component by component.
+
+The long contact-stress and numerical investigations formerly included here,
+together with the exact locally rigid examples retained in the research
+notes, do not eliminate this remaining global replacement case and do not
+construct a counterexample.  They remain available in
+\texttt{continuity-work}, but are not part of the theorem chapter.  The
+general question is therefore reduced to continuity from the left at positive
+integer widths, but is still open.
