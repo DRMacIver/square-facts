@@ -1,0 +1,191 @@
+\section{A general continuity interval}
+
+The exact strip formulas already prove continuity on two ranges of widths.
+There is also a useful all-\(k\) conclusion that does not require an exact
+formula: no threshold can jump before width \(1\).  The proof is a short
+fixed-orientation squeezing argument.
+
+For a square \(Q_i\) with side axes \(u_i,v_i\), write
+\[
+  h_i(n)=\frac12\bigl(|u_i\mathbin\cdot n|+|v_i\mathbin\cdot n|\bigr)
+\]
+for its support radius in the unit direction \(n\).
+
+\begin{proposition}[Contacts that rise under vertical stretch]
+\label{prop:book-positive-vertical-contact-squeezing}
+Let a finite packing have horizontal center span \(a>0\).  Suppose that, for
+every contacting pair \(i,j\), there is a tight separating side axis \(n\),
+oriented so that
+\[
+  (P_j-P_i)\mathbin\cdot n\geq0,
+\]
+for which
+\[
+  (y_j-y_i)n_y>0.
+\]
+Then the packing is left-squeezable.
+\end{proposition}
+
+\begin{proof}
+Translate the centers so that their horizontal coordinates lie in \([0,a]\).
+Let \(B\) be their original vertical span.
+For a parameter \(M>0\), give center \(P_i=(x_i,y_i)\) the velocity
+\[
+  V_i=(-x_i,My_i),
+\]
+keep all square orientations fixed, and put \(P_i(t)=P_i+tV_i\).  A tight
+separating margin on the axis \(n\) has derivative
+\[
+  (V_j-V_i)\mathbin\cdot n
+  =-(x_j-x_i)n_x+M(y_j-y_i)n_y.
+\]
+There are only finitely many contacts, so the hypothesis lets us choose one
+\(M\) for which every selected tight margin has positive derivative.  Every
+noncontacting pair has a separating side axis with positive margin, which
+remains positive for sufficiently small time.
+
+The left-exposed centers have horizontal velocity \(0\), while the
+right-exposed centers have horizontal velocity \(-a\).  Hence a sufficiently
+short motion has horizontal span \((1-t)a<a\).  Its vertical span is
+\((1+tM)B\), which converges to \(B\) as \(t\) tends to zero, so the height
+increase can be made arbitrarily small.
+\end{proof}
+
+\begin{lemma}[A non-rising contact uses one unit of width]
+\label{lem:book-non-rising-contact-width}
+Suppose \(n\) is a tight separating side axis for two unit squares, oriented
+from \(P_i=(x_i,y_i)\) towards \(P_j=(x_j,y_j)\), and
+\[
+  (y_j-y_i)n_y\leq0.
+\]
+Then
+\[
+  (x_j-x_i)n_x\geq1,
+  \qquad\text{and therefore}\qquad |x_j-x_i|\geq1.
+\]
+\end{lemma}
+
+\begin{proof}
+For perpendicular unit vectors \(u,v\),
+\[
+  |u\mathbin\cdot n|+|v\mathbin\cdot n|\geq1.
+\]
+Thus every unit square has support radius at least \(1/2\) in every
+direction.  Tight separation gives
+\[
+  (P_j-P_i)\mathbin\cdot n=h_i(n)+h_j(n)\geq1.
+\]
+Subtracting the nonpositive vertical contribution proves
+\[
+  (x_j-x_i)n_x
+  =(P_j-P_i)\mathbin\cdot n-(y_j-y_i)n_y\geq1.
+\]
+Since \(|n_x|\leq1\), the final inequality follows.
+\end{proof}
+
+\begin{theorem}[All thresholds are continuous up to unit width]
+\label{thm:thresholds-continuous-up-to-unit-width}
+For every \(k\geq1\), the function \(\mathcal T_k\) is continuous on
+\([0,1]\).
+\end{theorem}
+
+\begin{proof}
+Continuity at \(0\), relative to the half-line, and right continuity
+everywhere are Proposition~\ref{prop:threshold-right-continuity}.  Suppose a
+left jump occurred at some \(0<a<1\).  Write its lower and upper heights as
+\(b<c\), choose \(y\in[b,c)\), and choose a packing on the corresponding jump
+wall as in Proposition~\ref{prop:jump-wall-obstruction}.  It is not
+left-squeezable: taking \(0<\varepsilon<c-y\), the left-limit exclusion rules
+out every narrower replacement of height at most \(y+\varepsilon\).
+Proposition~\ref{prop:book-positive-vertical-contact-squeezing} therefore
+supplies a contacting pair for which every tight separating side axis is
+non-rising.  (A contacting pair has at least one such tight side-axis
+separator.)  Lemma~\ref{lem:book-non-rising-contact-width} says that the two
+centers have horizontal separation at least \(1\), contradicting their
+containment in a center rectangle of width \(a<1\).
+
+For \(k=1\), \(\mathcal T_1\equiv0\).  For \(k\geq2\), the explicit formulas in
+Proposition~\ref{prop:all-k-exact-strip-thresholds} give left continuity at
+\(a=1\), and Proposition~\ref{prop:threshold-right-continuity} gives right
+continuity there.
+\end{proof}
+
+\section{Why a universal affine-carrier proof fails}
+
+One tempting strategy is to apply one affine map to the entire old packing
+and put a new unit square inside the affine image of each old square.  This
+would make non-overlap automatic.  The strategy cannot even squeeze the
+smallest rectangular grid.
+
+\begin{proposition}[The \(2\times2\) grid obstructs affine carriers]
+\label{prop:two-by-two-affine-carrier-obstruction}
+Start with four axis-parallel unit squares centered at
+\[
+  (0,0),\quad(1,0),\quad(0,1),\quad(1,1).
+\]
+Apply an arbitrary invertible affine map to the four old squares.  If a unit
+square is then placed inside each affine image, its center being allowed to
+move within that image, the four new centers still have horizontal span at
+least \(1\).
+\end{proposition}
+
+\begin{proof}
+Let \((\alpha,\beta)\) be the first row of the linear part of the affine map.
+Every affine carrier has horizontal projection length
+\[
+  w=|\alpha|+|\beta|.
+\]
+A unit square has horizontal projection length at least \(1\), so \(w\geq1\).
+The center of an inscribed unit square can differ horizontally from the center
+of its carrier by at most \((w-1)/2\).
+
+The four carrier centers have horizontal span
+\[
+  \max_{i,j\in\{0,1\}}(\alpha i+\beta j)
+  -\min_{i,j\in\{0,1\}}(\alpha i+\beta j)
+  =|\alpha|+|\beta|=w.
+\]
+Moving the new centers in these two horizontally extreme carriers can reduce
+their separation by at most \(w-1\) in total.  The span of all four new centers
+is therefore at least
+\[
+  w-(w-1)=1.
+\]
+\end{proof}
+
+This does not contradict Proposition~\ref{prop:tilted-finite-grid-patterns}.
+That construction squeezes the same grid by using its contact pattern to
+choose new square orientations; the new squares are not required to lie in
+the affine images of the old ones.  The proposition explains why affine
+carriers are a useful sufficient device but cannot prove the global squeeze
+conjecture.
+
+\section{Status of the general question}
+
+The results in this chapter do not prove that every \(\mathcal T_k\) is
+continuous.  They give the following exact boundary around the open part.
+For each fixed \(k\), a discontinuity is equivalent to each of the following:
+\begin{enumerate}
+\item a left jump of \(\mathcal T_k\);
+\item a nondegenerate interval on which \(\mathcal T_k\) is constant and
+  positive;
+\item a positive-width global minimizer of horizontal center span under a
+  vertical-span cap that does not use the full cap.
+\end{enumerate}
+This is Corollary~\ref{cor:equivalent-discontinuity-forms}.  Such an event can
+occur only at one of finitely many widths for each fixed \(k\), by
+Proposition~\ref{prop:threshold-semialgebraic-finiteness}, and those widths are
+algebraic by Corollary~\ref{cor:threshold-jump-data-algebraic}.  It cannot occur
+for \(k\leq4\), by Propositions~\ref{prop:first-two-global-thresholds},
+\ref{prop:global-three-threshold}, and~\ref{prop:global-four-threshold}; it
+cannot occur at width at most \(1\), by
+Theorem~\ref{thm:thresholds-continuous-up-to-unit-width}; and it cannot be
+explained by an axis-parallel threshold packing or an integer-grid capacity
+point, by Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} and
+Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps}.
+
+The long contact-stress and numerical investigations formerly included here
+do not eliminate the remaining inactive-minimizer case and do not construct a
+counterexample.  They remain available as research notes in
+\texttt{continuity-work}, but are not part of the theorem chapter.  Thus the
+answer for arbitrary \(k\) remains open.
