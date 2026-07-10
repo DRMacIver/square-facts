@@ -3,6 +3,8 @@ TEX_MAIN := doc/square_packing_book.tex
 TEX_SOURCES := $(TEX_MAIN) $(wildcard doc/chapters/*.tex)
 TEX_JOB := $(basename $(notdir $(TEX_MAIN)))
 PDF := $(BUILD_DIR)/$(TEX_JOB).pdf
+CENTER_AREA_PAPER_TEX := doc/center_area_lemma_paper.tex
+CENTER_AREA_PAPER_PDF := $(BUILD_DIR)/center_area_lemma_paper.pdf
 LITERATURE_SOURCE_DIR := $(BUILD_DIR)/literature_sources
 ATLAS_DIR := $(BUILD_DIR)/atlas
 S_ATLAS_DIR := $(BUILD_DIR)/s_atlas
@@ -44,13 +46,15 @@ DISCONTINUITY_LOG ?= $(BUILD_DIR)/discontinuity-search
 DISCONTINUITY_IMPORT_ARGS ?=
 export PDFLATEX
 
-.PHONY: all pdf doc literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag corner-three-search discontinuity-search atlas-discontinuity-lowers rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable random-search-campaign witness lean check clean
+.PHONY: all pdf doc center-area-paper literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag corner-three-search discontinuity-search atlas-discontinuity-lowers rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
 pdf: $(PDF)
 
 doc: pdf
+
+center-area-paper: $(CENTER_AREA_PAPER_PDF)
 
 literature-sources:
 	scripts/fetch_literature_sources.sh $(LITERATURE_SOURCE_DIR)
@@ -269,6 +273,15 @@ $(PDF): $(TEX_SOURCES) scripts/build-pdf.sh $(FIGURE_STAMP)
 			-outdir=$(BUILD_DIR) $(TEX_MAIN); \
 	else \
 		scripts/build-pdf.sh $(TEX_MAIN) $(BUILD_DIR); \
+	fi
+
+$(CENTER_AREA_PAPER_PDF): $(CENTER_AREA_PAPER_TEX) scripts/build-pdf.sh
+	@mkdir -p $(BUILD_DIR)
+	@if command -v $(LATEXMK) >/dev/null 2>&1; then \
+		$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
+			-outdir=$(BUILD_DIR) $(CENTER_AREA_PAPER_TEX); \
+	else \
+		scripts/build-pdf.sh $(CENTER_AREA_PAPER_TEX) $(BUILD_DIR); \
 	fi
 
 lean:

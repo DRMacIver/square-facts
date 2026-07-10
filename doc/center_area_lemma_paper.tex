@@ -1,0 +1,1113 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,angles,quotes}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{branchblue}{HTML}{2F6F9F}
+\definecolor{forceorange}{HTML}{C45A27}
+\definecolor{framegreen}{HTML}{287A5B}
+\definecolor{ownerred}{HTML}{A23B3B}
+\definecolor{softgray}{HTML}{6B7280}
+\definecolor{papergray}{HTML}{F3F4F6}
+
+\tikzset{
+  center/.style={circle,fill=black,inner sep=1.7pt},
+  branch/.style={branchblue,very thick,-{Latex[length=2.2mm]}},
+  force/.style={forceorange,very thick,-{Latex[length=2.2mm]}},
+  owner/.style={ownerred,very thick,-{Latex[length=2.2mm]}},
+  guide/.style={softgray,dashed},
+  flowbox/.style={
+    draw=black!55,
+    fill=papergray,
+    rounded corners=2pt,
+    align=center,
+    inner xsep=7pt,
+    inner ysep=5pt,
+    text width=27mm
+  }
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{#1\mathbin{\cdot}#2}
+\newcommand{\Area}{\operatorname{area}}
+\newcommand{\distfour}{d_4}
+
+\title{\textbf{A Reciprocal-Force Proof of the Center-Area Lemma}\\
+\large Three pairwise disjoint unit squares}
+\author{Square Facts}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let three unit squares have pairwise disjoint interiors.  If their centers
+form a non-obtuse triangle, then that triangle has area at least \(1/2\).
+This note gives a stand-alone proof organized around one geometric idea.
+Choose and freeze one separating-axis inequality for each pair of squares,
+minimize the doubled center area subject to those three inequalities, and
+read the first-order optimality condition as a reciprocal force diagram.
+The three chosen axes are owned by their endpoint squares.  Their ownership
+forms either a directed cycle or a transitive tournament, and the two
+possibilities lead to short scalar estimates.  Diagrams and a proof roadmap
+are included throughout; the longest rational inequality is isolated in an
+appendix.
+\end{abstract}
+
+\section{The theorem and the idea}
+
+\begin{theorem}[Center-area lemma]\label{thm:center-area}
+Let \(S_1,S_2,S_3\) be unit squares with pairwise disjoint interiors, and let
+\(P_1,P_2,P_3\) be their centers.  If
+\(\triangle P_1P_2P_3\) is non-obtuse, then
+\[
+  \Area(P_1P_2P_3)\geq \frac12.
+\]
+\end{theorem}
+
+First observe that the centers are noncollinear.  Every unit square contains
+the open disk of radius \(1/2\) about its center, so pairwise
+interior-disjointness implies \(\norm{P_i-P_j}\geq1\) for \(i\ne j\).
+The centers are therefore distinct.  If three distinct centers were
+collinear, the middle one would have angle \(\pi\), contrary to
+non-obtuseness.
+
+Write \(D=2\Area(P_1P_2P_3)\) for doubled area.  For a noncollinear ordered
+triple, let
+\[
+  \sigma=\operatorname{sign}\det(P_2-P_1,P_3-P_1)\in\{-1,1\}.
+\]
+Then \(D=\sigma\det(P_2-P_1,P_3-P_1)>0\).  In the minimization below we
+retain the original sign \(\sigma\) and restrict this signed determinant to
+be nonnegative.
+
+The proof is easier to follow if one keeps its four layers separate.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=7mm and 6mm]
+  \node[flowbox] (sep) {freeze one\\separating branch\\for each pair};
+  \node[flowbox,right=of sep] (min) {minimize\\doubled area\\under those branches};
+  \node[flowbox,right=of min] (force) {first variation\\gives reciprocal\\contact forces};
+  \node[flowbox,right=of force] (owner) {owners are\\cyclic or\\transitive};
+  \draw[-{Latex[length=2.2mm]},thick] (sep) -- (min);
+  \draw[-{Latex[length=2.2mm]},thick] (min) -- (force);
+  \draw[-{Latex[length=2.2mm]},thick] (force) -- (owner);
+\end{tikzpicture}
+\caption{The logical spine of the proof.  Geometry produces a constrained
+minimum, optimization produces forces, and the owner tournament reduces the
+remaining work to two scalar lemmas.}
+\label{fig:roadmap}
+\end{figure}
+
+The distinction between a \emph{square contact} and an \emph{active frozen
+branch} is important.  We never have to vary square orientations or prove
+that the actual closed squares touch.  We select one valid separating
+inequality for each original pair and keep it fixed.  Equality in one of
+those selected inequalities is what will be called contact.
+
+\section{Square frames and separating branches}
+
+A frame \(F=(e,f)\) is an ordered orthonormal pair.  The unit square with
+frame \(F\) and center \(P\) is
+\[
+  Q(F,P)=
+  \left\{X:
+    \abs{\ip{X-P}{e}}\leq\frac12,\quad
+    \abs{\ip{X-P}{f}}\leq\frac12
+  \right\}.
+\]
+For a unit vector \(n\), its projected half-width is
+\[
+  w_F(n)=\frac{\abs{\ip{n}{e}}+\abs{\ip{n}{f}}}{2}.
+\]
+Thus the interiors of the projected intervals of \(Q(F,P)\) and \(Q(G,Q)\)
+on the \(n\)-axis are disjoint whenever
+\begin{equation}\label{eq:branch}
+  \ip{Q-P}{n}\geq H(F,G;n),
+  \qquad
+  H(F,G;n):=w_F(n)+w_G(n).
+\end{equation}
+We call \eqref{eq:branch} an oriented separating branch.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (P) at (-2.15,-0.35);
+  \coordinate (Q) at (2.05,0.45);
+  \begin{scope}[shift={(P)},rotate=8]
+    \draw[thick,fill=branchblue!7] (-0.62,-0.62) rectangle (0.62,0.62);
+  \end{scope}
+  \begin{scope}[shift={(Q)},rotate=31]
+    \draw[thick,fill=framegreen!8] (-0.62,-0.62) rectangle (0.62,0.62);
+  \end{scope}
+  \node[center,label=below:\(P\)] at (P) {};
+  \node[center,label=below:\(Q\)] at (Q) {};
+  \draw[branch] ($(P)+(0.1,0.5)$) -- ++(1.35,0.48)
+    node[pos=.58,above] {\(n\)};
+  \draw[guide] (-0.76,-1.55) -- (-1.67,1.05);
+  \draw[guide] (0.72,-0.95) -- (-0.19,1.65);
+  \draw[guide] (0.93,-0.45) -- (0.02,2.15);
+  \draw[guide] (2.65,-0.20) -- (1.74,2.40);
+  \draw[<->,branchblue] (-1.20,1.22) -- (-0.57,1.44)
+    node[midway,above] {\(\scriptstyle 2w_F(n)\)};
+  \draw[<->,framegreen] (1.16,1.52) -- (2.05,1.83)
+    node[midway,above] {\(\scriptstyle 2w_G(n)\)};
+  \draw[forceorange,thick,-{Latex[length=2mm]}] (P) -- (Q)
+    node[midway,below] {\(Q-P\)};
+\end{tikzpicture}
+\caption{A separating branch records only one-dimensional projection data.
+The support lines are perpendicular to \(n\).  Inequality
+\(\ip{Q-P}{n}\geq w_F(n)+w_G(n)\) keeps the interiors of the projected
+intervals, and hence the square interiors, disjoint.}
+\label{fig:separating-branch}
+\end{figure}
+
+\begin{lemma}[Owned separating branch]\label{lem:owned-branch}
+Two unit squares with disjoint interiors admit a branch
+\eqref{eq:branch} in which \(n\), up to sign, is an axis of one of the two
+square frames.
+\end{lemma}
+
+\begin{proof}
+Translate both squares to the origin and take their Minkowski difference.
+This is a centrally symmetric polygon generated by segments in the four
+frame-axis directions.  Its edges are parallel to those axes, so its facet
+normals are also square-frame axes: rotating an axis through \(90^\circ\)
+gives the other axis of the same frame.  Interior disjointness says that the
+center displacement is not in the interior of this difference polygon.
+The polygon is the intersection of its facet half-planes, so at least one
+facet inequality is met or violated in the outward direction.  Its normal
+\(n\) supplies precisely the support-function inequality
+\eqref{eq:branch}.
+\end{proof}
+
+We call the endpoint frame supplying \(n\) an \emph{owner} of the branch.
+If \(n\) is an axis of \(F\), then \(w_F(n)=1/2\).  If \(m\) is an axis of
+\(G\), its other axis is a quarter turn of \(m\), and hence
+\begin{equation}\label{eq:other-frame-width}
+  w_G(n)=\frac{\abs{\ip{n}{m}}+\abs{\det(n,m)}}2.
+\end{equation}
+If the frame distance from \(F\) to \(G\), modulo quarter turns, is
+\(t\in[0,\pi/4]\), this becomes
+\[
+  w_G(n)=\frac{\cos t+\sin t}{2}.
+\]
+Consequently every owned branch has threshold
+\begin{equation}\label{eq:H}
+  H(t)=\frac{1+\cos t+\sin t}{2}\geq1.
+\end{equation}
+
+\begin{remark}[Why ownership matters]\label{rem:ownership}
+The threshold depends only on the two frames, not on which endpoint supplies
+the axis.  Ownership is nevertheless crucial because two branches owned by
+the same square use two axes of one frame.  Those axes are either parallel
+or perpendicular.  This discrete fact is what closes the transitive case.
+\end{remark}
+
+\section{Freeze the branches and minimize}
+
+The compactness needed below is contained in a purely triangular estimate.
+
+\begin{lemma}[Subcritical non-obtuse triangles]\label{lem:altitude}
+Let three distinct points form a non-obtuse triangle whose three side
+lengths are at least \(1\).  Every altitude is at least \(1/\sqrt2\).  If
+its doubled area satisfies \(D<1\), then every side is less than
+\(\sqrt2\), and the triangle is acute.
+\end{lemma}
+
+\begin{proof}
+In a non-obtuse triangle the foot of an altitude lies on the opposite side,
+so let an altitude \(h\) split that side into lengths \(x,y\geq0\).
+The two adjacent side lengths are at least \(1\), hence
+\[
+  x^2+h^2\geq1,\qquad y^2+h^2\geq1.
+\]
+Non-obtuseness at the vertex from which the altitude is dropped gives
+\(h^2\geq xy\).
+If \(h<1/\sqrt2\), the first two inequalities force \(x>h\) and \(y>h\),
+contradicting \(xy\leq h^2\).
+
+Since \(D=(\text{side})(\text{corresponding altitude})\), every side is less
+than \(\sqrt2\) when \(D<1\).  A right center triangle would have doubled
+area equal to the product of its two legs, both at least \(1\), so it would
+have \(D\geq1\).  Therefore a subcritical non-obtuse triangle is acute.
+\end{proof}
+
+Assume for contradiction that the theorem fails, and let the original
+configuration have \(0<D_0<1\).  For the pairs
+\((S_1,S_2),(S_2,S_3),(S_3,S_1)\), choose oriented branches
+\[
+  (n_1,H_1),\qquad(n_2,H_2),\qquad(n_3,H_3)
+\]
+in the cyclic directions \(P_1\to P_2\), \(P_2\to P_3\), and
+\(P_3\to P_1\).  Freeze the frames, normals, and thresholds.  We now vary
+only the centers, subject to
+\begin{equation}\label{eq:three-branches}
+  \ip{P_2-P_1}{n_1}\geq H_1,\qquad
+  \ip{P_3-P_2}{n_2}\geq H_2,\qquad
+  \ip{P_1-P_3}{n_3}\geq H_3.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (P1) at (-2.15,-1.10);
+  \coordinate (P2) at (2.05,-0.80);
+  \coordinate (P3) at (0.15,1.85);
+  \draw[softgray,thick,-{Latex[length=1.8mm]}]
+    (P1)--(P2) node[midway,below] {\(d_1\)};
+  \draw[softgray,thick,-{Latex[length=1.8mm]}]
+    (P2)--(P3) node[midway,right] {\(d_2\)};
+  \draw[softgray,thick,-{Latex[length=1.8mm]}]
+    (P3)--(P1) node[midway,left] {\(d_3\)};
+  \node[center,label=below left:\(P_1\)] at (P1) {};
+  \node[center,label=below right:\(P_2\)] at (P2) {};
+  \node[center,label=above:\(P_3\)] at (P3) {};
+  \draw[branch] ($(P1)!.42!(P2)$) -- ++(.72,.54)
+    node[right] {\(n_1\)};
+  \draw[branch] ($(P2)!.43!(P3)$) -- ++(-.18,.88)
+    node[above] {\(n_2\)};
+  \draw[branch] ($(P3)!.45!(P1)$) -- ++(-.76,-.30)
+    node[left] {\(n_3\)};
+\end{tikzpicture}
+\caption{The three selected branches are frozen before minimization.  They
+are affine inequalities in the center positions.  Satisfying them remains
+a sufficient condition for pairwise separation, even after the centers
+move.  The normals need not be parallel or perpendicular to the center
+edges; only the scalar inequalities in \eqref{eq:three-branches} matter.}
+\label{fig:frozen-branches}
+\end{figure}
+
+Translate \(P_1\) to the origin.  Minimize signed doubled area among center
+pairs satisfying \eqref{eq:three-branches}, non-obtuseness, and
+\(0\leq D\leq D_0\).
+
+\begin{lemma}[Existence and interior geometry]\label{lem:minimum}
+This minimum exists.  It has \(0<D\leq D_0<1\), and its center triangle is
+acute.
+\end{lemma}
+
+\begin{proof}
+The original centers are feasible, so the set being minimized over is
+nonempty.  By Cauchy--Schwarz, each branch gives
+\(\norm{P_{i+1}-P_i}\geq \ip{P_{i+1}-P_i}{n_i}\geq H_i\geq1\),
+with indices read cyclically.  Lemma \ref{lem:altitude} therefore bounds
+all three sides by \(\sqrt2\).  After \(P_1=0\), the remaining two centers
+lie in a fixed compact ball.  The branch inequalities, the three
+non-obtuse inequalities, and \(0\leq D\leq D_0\) are closed conditions, so
+the feasible set is compact.
+
+The minimum cannot have \(D=0\).  Three distinct collinear points have a
+middle point at which the two incident vectors have negative scalar
+product, contrary to non-obtuseness.  The final claim follows from Lemma
+\ref{lem:altitude}.
+\end{proof}
+
+From now on, all centers, edges, and area gradients refer to this minimizing
+configuration.  The frames and branch data remain the frozen data selected
+from the original counterexample.
+
+\section{Why every frozen branch is active}
+
+At the minimum, call a branch \emph{active} when equality holds in
+\eqref{eq:three-branches}.  The following elementary duality observation is
+the engine of the contact argument.
+
+\begin{lemma}[Dual of one half-plane]\label{lem:one-halfplane}
+Let \(n\) be a unit vector.  If a vector \(g\) satisfies
+\[
+  \ip{g}{v}\geq0
+  \quad\text{whenever}\quad
+  \ip{n}{v}\geq0,
+\]
+then \(g=\mu n\) for some \(\mu\geq0\).
+\end{lemma}
+
+\begin{proof}
+If \(v\perp n\), then both \(v\) and \(-v\) satisfy
+\(\ip{n}{v}=0\).  Hence \(\ip{g}{v}=0\).  Thus \(g\) is parallel to \(n\).
+Taking \(v=n\) shows that its coefficient is nonnegative.
+\end{proof}
+
+\begin{lemma}[Complete branch contact]\label{lem:complete-contact}
+At the minimizing configuration, all three frozen branch inequalities are
+equalities.
+\end{lemma}
+
+\begin{proof}
+Make a graph on \(P_1,P_2,P_3\), joining two vertices when their branch is
+active.  If the graph is not complete, some vertex has active degree at most
+one.  Call it \(P\), and let \(g\) be the area gradient when only \(P\) moves.
+The vector \(g\) is a quarter turn of the opposite side, so
+\[
+  \norm{g}=\text{length of the opposite side}\geq1.
+\]
+Although we fixed \(P_1=0\) to obtain compactness, variations of \(P_1\)
+remain legitimate: after moving \(P_1\), translate all three centers back so
+that \(P_1=0\).  Relative positions, branches, and area are unchanged.
+
+If \(P\) has active degree zero, both incident branches have positive slack.
+A sufficiently small motion in direction \(-g\) preserves those branches
+and decreases area.  Acuteness and positivity of \(D\) are open conditions,
+so they also persist.  This contradicts minimality.
+
+Suppose \(P\) has exactly one active branch, joining it to \(Q\).  Orient its
+unit normal locally so that the branch reads
+\[
+  \ip{P-Q}{n}\geq H.
+\]
+Small motions \(v\) with \(\ip{n}{v}\geq0\) preserve feasibility of this
+branch; the inactive branch has enough slack to tolerate any small motion.
+First-order minimality and Lemma \ref{lem:one-halfplane} give
+\[
+  g=\mu n,\qquad \mu\geq0.
+\]
+Because \(\norm{g}\geq1\) and \(\norm{n}=1\), we have \(\mu\geq1\).  Let
+\(r=P-Q\), so \(\ip{n}{r}=H\).  Since doubled area is linear in \(P\)
+when the other two vertices are held fixed, its gradient satisfies
+\(\ip{g}{r}=D\).  Hence
+\[
+  D=\ip{g}{r}=\mu\ip{n}{r}=\mu H\geq1,
+\]
+because \(H\geq1\).  This contradicts \(D<1\).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.95]
+  % left panel
+  \begin{scope}[shift={(-3.25,0)}]
+    \coordinate (A) at (-1.25,-.9);
+    \coordinate (B) at (1.25,-.65);
+    \coordinate (C) at (.15,1.15);
+    \draw[thick] (A)--(B)--(C)--cycle;
+    \node[center,label=below:\(P_1\)] at (A) {};
+    \node[center,label=below:\(P_3\)] at (B) {};
+    \node[center,label=above right:\(P\)] at (C) {};
+    \draw[force] (C) -- ++(-.15,-1.05) node[right,pos=.7] {\(-g\)};
+    \node[align=center] at (0,-1.92) {\small active degree \(0\):\\
+      \small move down the area gradient};
+  \end{scope}
+  % right panel
+  \begin{scope}[shift={(3.25,0)}]
+    \coordinate (A) at (-1.25,-.9);
+    \coordinate (B) at (1.25,-.65);
+    \coordinate (C) at (.15,1.15);
+    \draw[thick] (A)--(B)--(C)--cycle;
+    \node[center,label=below:\(P_1\)] at (A) {};
+    \node[center,label=below:\(P_3\)] at (B) {};
+    \node[center,label=above left:\(P\)] at (C) {};
+    \draw[branch] (C) -- ++(-.18,1.03) node[above left] {\(n\)};
+    \draw[force] ($(C)+(.16,0)$) -- ++(-.18,.78)
+      node[right,pos=.72] {\(g=\mu n\)};
+    \draw[guide] ($(C)+(-1.25,-.22)$) -- ($(C)+(1.25,.22)$);
+    \node[softgray] at (1.18,.84) {\(\ip{n}{v}=0\)};
+    \node[align=center] at (0,-1.92) {\small active degree \(1\):\\
+      \small the gradient lies on the normal ray};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two ways incomplete contact can occur at a vertex.  With no
+active incident branch, the negative area gradient is feasible.  With one
+active branch, the feasible velocity half-plane forces \(g=\mu n\), and the
+contact equation yields \(D=\mu H\geq1\).}
+\label{fig:complete-contact}
+\end{figure}
+
+\begin{remark}[Where first-order feasibility is used]
+For a velocity that weakly relaxes every active branch, the ray
+\(P_i(t)=P_i+t v_i\), \(t>0\), satisfies those affine inequalities for every
+sufficiently small \(t\).  Inactive branches remain feasible by positive
+slack.  Since the minimizing triangle is acute and \(0<D<1\), positivity,
+the non-obtuse conditions, and the upper area bound also persist whenever
+the area derivative is negative.  Thus a feasible velocity with negative
+area derivative would produce a genuine smaller configuration.
+\end{remark}
+
+\section{First-order equilibrium and the reciprocal triangle}
+
+Relabel the centers cyclically and put
+\begin{equation}\label{eq:edges}
+  d_1=P_2-P_1,\qquad
+  d_2=P_3-P_2,\qquad
+  d_3=P_1-P_3.
+\end{equation}
+Then \(d_1+d_2+d_3=0\).  Let
+the orientation sign \(\sigma\) be the one fixed above, and let \(J_\sigma\)
+denote rotation through \(\sigma\pi/2\).  Thus
+\[
+  D=\sigma\det(d_1,d_2).
+\]
+By Lemma \ref{lem:complete-contact},
+\begin{equation}\label{eq:contacts}
+  \ip{d_i}{n_i}=H_i,\qquad H_i\geq1.
+\end{equation}
+
+We use a finite-dimensional multiplier lemma in the four-dimensional space
+of the two free centers.
+
+\begin{lemma}[Finite Farkas multiplier lemma]\label{lem:farkas}
+Let \(a_1,\ldots,a_m,g\) lie in a Euclidean space.  Suppose there is a vector
+\(w\) with \(\ip{a_i}{w}>0\) for every \(i\), and suppose
+\[
+  \ip{a_i}{v}\geq0\ \text{for every \(i\)}
+  \quad\Longrightarrow\quad
+  \ip{g}{v}\geq0.
+\]
+Then
+\[
+  g=\sum_{i=1}^m\lambda_i a_i
+  \qquad\text{for some }\lambda_i\geq0.
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(K\) be the cone of nonnegative combinations of the \(a_i\).  The
+strict vector \(w\) makes \(K\) closed: if
+\(\sum_i\lambda_{i,k}a_i\) converges, then dotting with \(w\) bounds
+\(\sum_i\lambda_{i,k}\), hence bounds every nonnegative coefficient.  A
+subsequence of the coefficient vectors converges and represents the limit.
+
+If \(g\notin K\), the separating-hyperplane theorem gives \(v\) with
+\(\ip{x}{v}\geq0\) for every \(x\in K\), but \(\ip{g}{v}<0\).  In
+particular \(\ip{a_i}{v}\geq0\) for every \(i\), contrary to the hypothesis.
+\end{proof}
+
+Here is the application without suppressed coordinates.  With \(P_1=0\),
+write \(x=(P_2,P_3)\in\R^4\) and define the affine branch functions
+\[
+  b_1(x)=\ip{P_2}{n_1},\qquad
+  b_2(x)=\ip{P_3-P_2}{n_2},\qquad
+  b_3(x)=\ip{-P_3}{n_3}.
+\]
+Let \(a_i=\nabla b_i\) and \(g=\nabla D\).  Since the minimum is acute and
+lies in \(0<D<1\), a velocity satisfying
+\[
+  \ip{a_i}{v}\geq0\quad(i=1,2,3)
+\]
+preserves all three active affine branches for small positive time.  If
+\(\ip{g}{v}<0\), all the other conditions also persist and area decreases.
+Local minimality therefore gives exactly the implication required in Lemma
+\ref{lem:farkas}.
+
+Explicitly,
+\[
+  a_1=(n_1,0),\qquad a_2=(-n_2,n_2),\qquad a_3=(0,-n_3).
+\]
+The strict vector \(w\) is uniform dilation, namely \(w=x\).  At contact,
+\(\ip{a_i}{w}=b_i(x)=H_i>0\).  Lemma \ref{lem:farkas} now yields
+\[
+  g=\lambda_1a_1+\lambda_2a_2+\lambda_3a_3,\qquad \lambda_i\geq0.
+\]
+Write
+\[
+  f_i=\lambda_i n_i,\qquad \lambda_i\geq0.
+\]
+Resolving the four-dimensional stationarity equation at the three centers
+gives
+\begin{equation}\label{eq:reciprocal}
+  J_\sigma d_1=f_2-f_3,\qquad
+  J_\sigma d_2=f_3-f_1,\qquad
+  J_\sigma d_3=f_1-f_2.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.91]
+  \coordinate (P1) at (0,0);
+  \coordinate (P2) at (2.1,-1.0);
+  \coordinate (P3) at (1.2,2.0);
+  \draw[thick,fill=branchblue!5] (P1)--(P2)--(P3)--cycle;
+  \draw[branch] (P1)--(P2) node[midway,below] {\(d_1\)};
+  \draw[branch] (P2)--(P3) node[midway,right] {\(d_2\)};
+  \draw[branch] (P3)--(P1) node[midway,left] {\(d_3\)};
+  \node[center,label=left:\(P_1\)] at (P1) {};
+  \node[center,label=right:\(P_2\)] at (P2) {};
+  \node[center,label=above:\(P_3\)] at (P3) {};
+  \node at (1.05,-1.48) {\small center plane};
+
+  \coordinate (O) at (5.45,.45);
+  \coordinate (F1) at (7.25,.85);
+  \coordinate (F2) at (5.25,2.05);
+  \coordinate (F3) at (4.25,-.05);
+  \draw[guide] (O)--(F1);
+  \draw[guide] (O)--(F2);
+  \draw[guide] (O)--(F3);
+  \draw[force] (F3)--(F2) node[midway,left] {\(J_\sigma d_1\)};
+  \draw[force] (F1)--(F3) node[midway,below right] {\(J_\sigma d_2\)};
+  \draw[force] (F2)--(F1) node[midway,above right] {\(J_\sigma d_3\)};
+  \node[center,fill=softgray] at (O) {};
+  \node[below] at (O) {\(O\)};
+  \node[center,fill=forceorange] at (F1) {};
+  \node[right] at (F1) {\(f_1=\lambda_1 n_1\)};
+  \node[center,fill=forceorange] at (F2) {};
+  \node[above left] at (F2) {\(f_2=\lambda_2 n_2\)};
+  \node[center,fill=forceorange] at (F3) {};
+  \node[below left] at (F3) {\(f_3=\lambda_3 n_3\)};
+  \node at (5.7,-1.18) {\small force plane};
+\end{tikzpicture}
+\caption{Equation \eqref{eq:reciprocal} says that the force points \(f_i\),
+which lie on the three normal rays, form a triangle whose sides are the
+center-triangle sides rotated through \(90^\circ\).  This reciprocal triangle
+is the central object of the proof.}
+\label{fig:reciprocal}
+\end{figure}
+
+The multiplier equation also gives the key area identity with almost no
+calculation.  Doubled area is homogeneous of degree \(2\) in the center
+differences, while each branch functional is homogeneous of degree \(1\).
+Euler's identity, the multiplier equation, and the contact equalities give
+\begin{equation}\label{eq:euler}
+  2D=\ip{g}{x}
+  =\sum_{i=1}^3\lambda_i\ip{a_i}{x}
+  =\lambda_1H_1+\lambda_2H_2+\lambda_3H_3.
+\end{equation}
+Thus the entire remaining task is to prove
+\[
+  \lambda_1H_1+\lambda_2H_2+\lambda_3H_3\geq2.
+\]
+
+\section{The sine system and the owner tournament}
+
+Define the three oriented sines
+\begin{equation}\label{eq:sines}
+  s_1=\sigma\det(n_1,n_2),\qquad
+  s_2=\sigma\det(n_2,n_3),\qquad
+  s_3=\sigma\det(n_3,n_1).
+\end{equation}
+Taking scalar products in \eqref{eq:reciprocal} yields
+\begin{equation}\label{eq:sine-system}
+  \begin{aligned}
+    H_1&=\lambda_2s_1+\lambda_3s_3,\\
+    H_2&=\lambda_3s_2+\lambda_1s_1,\\
+    H_3&=\lambda_1s_3+\lambda_2s_2.
+  \end{aligned}
+\end{equation}
+For example, \(J_\sigma d_1=f_2-f_3\) is equivalent to
+\(d_1=J_\sigma(f_3-f_2)\), because \(J_\sigma^2=-I\).  Dotting with \(n_1\)
+gives
+\[
+  H_1=\ip{d_1}{n_1}
+  =\lambda_2\sigma\det(n_1,n_2)
+   +\lambda_3\sigma\det(n_3,n_1),
+\]
+which is the first equation.
+
+There is an immediate case.  Since an oriented sine of two unit vectors is
+at most \(1\), if \(s_3\leq0\), then the first two equations imply
+\[
+  1\leq H_1\leq\lambda_2,\qquad
+  1\leq H_2\leq\lambda_1+\lambda_3.
+\]
+Therefore \(\lambda_1+\lambda_2+\lambda_3\geq2\).  As each \(H_i\geq1\),
+\eqref{eq:euler} gives \(D\geq1\), a contradiction.  The other nonpositive
+sines are identical after cyclic relabeling.
+
+It remains to assume
+\begin{equation}\label{eq:positive-sines}
+  s_1,s_2,s_3>0.
+\end{equation}
+The normals then occur in positive cyclic order.  Direct each edge of the
+center triangle away from the square that owns its branch.  A tournament on
+three vertices has only two forms: a directed cycle, or a transitive order
+with a source, middle, and sink.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}[shift={(-2.55,0)}]
+    \node[center,label=left:\(1\)] (a) at (-1.1,-.65) {};
+    \node[center,label=right:\(2\)] (b) at (1.1,-.65) {};
+    \node[center,label=above:\(3\)] (c) at (0,1.0) {};
+    \draw[owner] (a) to[bend left=10] (b);
+    \draw[owner] (b) to[bend left=10] (c);
+    \draw[owner] (c) to[bend left=10] (a);
+    \node at (0,-1.35) {\small cyclic owners};
+  \end{scope}
+  \begin{scope}[shift={(2.55,0)}]
+    \node[center,label=left:\(S\)] (s) at (-1.1,-.65) {};
+    \node[center,label=right:\(M\)] (m) at (1.1,-.65) {};
+    \node[center,label=above:\(T\)] (t) at (0,1.0) {};
+    \draw[owner] (s) -- (m);
+    \draw[owner] (s) -- (t);
+    \draw[owner] (m) -- (t);
+    \node at (0,-1.35) {\small transitive owners};
+  \end{scope}
+\end{tikzpicture}
+\caption{Up to relabeling, the ownership tournament is either cyclic or
+transitive.  The eight literal left/right assignments reduce to these two
+geometries by cyclic relabeling and reflection.}
+\label{fig:tournaments}
+\end{figure}
+Under a relabeling, \(\sigma\) is recomputed from the new vertex order.  Any
+branch whose ordered endpoints are reversed is reoriented as well: its
+normal changes from \(n\) to \(-n\), while its threshold and owner do not
+change.  Thus the contact and sine equations keep the displayed form under
+the relabelings used below.
+
+\section{Cyclic owners}
+
+Choose labels so that \(P_i\) owns the branch from \(P_i\) to \(P_{i+1}\),
+with indices read cyclically.  Let \(\gamma_i\in(0,\pi)\) be the positive
+directed angle from \(n_i\) to \(n_{i+1}\), measured in the orientation
+selected by \(\sigma\).  Positivity of the three sines gives the range
+\((0,\pi)\).  The three directed gaps return to the first normal, and their
+sum, being strictly between \(0\) and \(3\pi\), must be
+\begin{equation}\label{eq:gap-sum}
+  \gamma_1+\gamma_2+\gamma_3=2\pi.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}[shift={(-2.8,0)}]
+    \coordinate (A) at (-1.15,-.7);
+    \coordinate (B) at (1.15,-.7);
+    \coordinate (C) at (0,1.0);
+    \draw[owner] (A)--(B);
+    \draw[owner] (B)--(C);
+    \draw[owner] (C)--(A);
+    \node[center,label=below left:\(P_1\)] at (A) {};
+    \node[center,label=below right:\(P_2\)] at (B) {};
+    \node[center,label=above:\(P_3\)] at (C) {};
+  \end{scope}
+  \begin{scope}[shift={(2.8,0)}]
+    \draw[black!35] (0,0) circle (1.35);
+    \draw[branch] (0,0)--(8:1.25) node[right] {\(n_1\)};
+    \draw[branch] (0,0)--(136:1.25) node[above left] {\(n_2\)};
+    \draw[branch] (0,0)--(252:1.25) node[below left] {\(n_3\)};
+    \node[center] at (0,0) {};
+    \draw[forceorange,thick,-{Latex[length=1.8mm]}]
+      (8:.68) arc[start angle=8,end angle=136,radius=.68];
+    \draw[forceorange,thick,-{Latex[length=1.8mm]}]
+      (136:.68) arc[start angle=136,end angle=252,radius=.68];
+    \draw[forceorange,thick,-{Latex[length=1.8mm]}]
+      (252:.68) arc[start angle=252,end angle=368,radius=.68];
+    \node[forceorange] at (72:.91) {\(\gamma_1\)};
+    \node[forceorange] at (194:.91) {\(\gamma_2\)};
+    \node[forceorange] at (310:.91) {\(\gamma_3\)};
+  \end{scope}
+\end{tikzpicture}
+\caption{A tournament arrow points from the owner to the other endpoint;
+it does not show the direction of the normal.  Cyclic ownership supplies
+one normal from each square frame.  In
+the positive-sine case the normals wind once around the unit circle.  The
+three angular gaps are therefore positive, less than \(\pi\), and sum to
+\(2\pi\).}
+\label{fig:cyclic-normals}
+\end{figure}
+
+Set
+\begin{equation}\label{eq:half-angle-cots}
+  u=\cot\frac{\gamma_1}{2},\qquad
+  v=\cot\frac{\gamma_2}{2},\qquad
+  w=\cot\frac{\gamma_3}{2}.
+\end{equation}
+These numbers are positive.  The tangent addition formula applied to the
+half-gaps, whose sum is \(\pi\), gives
+\begin{equation}\label{eq:cot-relation}
+  uv+vw+wu=1.
+\end{equation}
+
+The branch threshold also has a simple expression in these coordinates.
+The normal \(n_i\) is an axis of the owner frame at \(P_i\), and \(n_{i+1}\)
+is an axis of the frame at \(P_{i+1}\).  Hence
+\[
+  H_i=\frac{1+\abs{\cos\gamma_i}+\sin\gamma_i}{2}.
+\]
+For \(q=\cot(\gamma/2)\),
+\[
+  \sin\gamma=\frac{2q}{1+q^2},\qquad
+  \cos\gamma=\frac{q^2-1}{1+q^2}.
+\]
+Thus, with
+\begin{equation}\label{eq:cyclic-factor}
+  F(q)=\frac{(1+q)\max\{1,q\}}{1+q^2},
+\end{equation}
+we have
+\begin{equation}\label{eq:cyclic-thresholds}
+  H_1=F(u),\qquad H_2=F(v),\qquad H_3=F(w).
+\end{equation}
+
+There is one more useful half-angle identity.  Substitute the sine system
+\eqref{eq:sine-system} into the right side below and collect the coefficient
+of each \(\lambda_i\).  The relation
+\((u+v)(u+w)=1+u^2\), and its cyclic versions, makes every coefficient equal
+to \(2\).  For example, the coefficient of \(\lambda_1\) is
+\[
+  s_1(u+v)+s_3(v+w)
+  =\frac{2u}{u+w}+\frac{2w}{u+w}=2.
+\]
+Therefore
+\begin{equation}\label{eq:cyclic-weighting}
+  2(\lambda_1+\lambda_2+\lambda_3)
+  =H_1(u+w)+H_2(u+v)+H_3(v+w).
+\end{equation}
+
+The only substantial scalar estimate in the cyclic case is the following.
+Its proof is postponed so that the geometry remains visible.
+
+\begin{lemma}[Cyclic scalar inequality]\label{lem:cyclic-scalar}
+If \(u,v,w>0\) and \(uv+vw+wu=1\), then
+\[
+  F(u)(u+w)+F(v)(u+v)+F(w)(v+w)\geq4.
+\]
+\end{lemma}
+
+\begin{proof}
+See Appendix \ref{app:cyclic-scalar}.  The proof has only two cases: all
+three variables are at most \(1\), or exactly one is greater than \(1\).
+\end{proof}
+
+Equations \eqref{eq:cyclic-thresholds} and
+\eqref{eq:cyclic-weighting}, followed by Lemma
+\ref{lem:cyclic-scalar}, give
+\(\lambda_1+\lambda_2+\lambda_3\geq2\).  Since every \(H_i\geq1\),
+\begin{equation}\label{eq:cyclic-conclusion}
+  \lambda_1H_1+\lambda_2H_2+\lambda_3H_3\geq2.
+\end{equation}
+
+\section{Transitive owners}
+
+Set \(P_1=S\), \(P_2=M\), and \(P_3=T\), where \(S\) is the source, \(M\)
+the middle, and \(T\) the sink.  Thus the source owns the branches with
+normals \(n_1,n_3\), while the middle owns the branch with normal \(n_2\).
+The two source normals are
+axes of one square, so they are parallel or perpendicular.  Their positive
+oriented sine \(s_3\) rules out the parallel case and selects the positive
+perpendicular orientation, so \(s_3=1\).  Since \(n_1,n_3\) are now an
+orthonormal pair and \(n_2\) is a unit vector,
+\[
+  s_1^2+s_2^2=1.
+\]
+Both coordinates are positive, so consequently
+\begin{equation}\label{eq:source-geometry}
+  s_3=1,\qquad s_1=c=\cos t,\qquad s_2=s=\sin t
+\end{equation}
+for a unique \(t\in(0,\pi/2)\).
+
+Geometrically, \(t\) is the acute angle between \(J_\sigma n_1\) and
+\(n_2\), as marked in Figure \ref{fig:transitive-geometry}.  It is not
+necessarily the frame distance between \(S\) and \(M\).  That frame distance
+is \(\min\{t,\pi/2-t\}\), but the symmetric expression
+\(\cos t+\sin t\) has the same value for both angles.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.92]
+  \begin{scope}[shift={(-3.2,1.35)}]
+    \coordinate (S) at (-1.25,-.55);
+    \coordinate (M) at (0,1.0);
+    \coordinate (T) at (1.25,-.55);
+    \draw[owner] (S)--(M);
+    \draw[owner] (S)--(T);
+    \draw[owner] (M)--(T);
+    \node[center,label=left:\(S\)] at (S) {};
+    \node[center,label=above:\(M\)] at (M) {};
+    \node[center,label=right:\(T\)] at (T) {};
+    \node at (0,-1.15) {\small source, middle, sink};
+  \end{scope}
+  \begin{scope}[shift={(2.55,1.25)}]
+    \draw[branch] (0,0)--(1.22,0) node[right] {\(n_1\)};
+    \draw[branch] (0,0)--(0,-1.22) node[below] {\(n_3\)};
+    \draw[branch] (0,0)--(125:1.22) node[above left] {\(n_2\)};
+    \draw[guide] (0,0)--(0,1.15) node[above] {\(J_\sigma n_1\)};
+    \draw[forceorange,thick,-{Latex[length=1.8mm]}]
+      (90:.58) arc[start angle=90,end angle=125,radius=.58];
+    \node[forceorange] at (108:.80) {\(t\)};
+    \node[center] at (0,0) {};
+  \end{scope}
+  \begin{scope}[shift={(-.15,-2.0)}]
+    \draw[black!35] (0,0) circle (1.05);
+    \node[center,fill=ownerred] at (210:1.05) {};
+    \node[below left] at (210:1.05) {\(\theta_S\)};
+    \node[center,fill=branchblue] at (90:1.05) {};
+    \node[above] at (90:1.05) {\(\theta_M\)};
+    \node[center,fill=framegreen] at (330:1.05) {};
+    \node[below right] at (330:1.05) {\(\theta_T\)};
+    \draw[ownerred,very thick]
+      (210:1.05) arc[start angle=210,end angle=90,radius=1.05];
+    \draw[branchblue,very thick]
+      (90:1.05) arc[start angle=90,end angle=-30,radius=1.05];
+    \draw[framegreen,very thick]
+      (330:1.05) arc[start angle=330,end angle=210,radius=1.05];
+    \node at (0,0) {\(\R/(\pi/2)\mathbb Z\)};
+  \end{scope}
+  \node[align=left,anchor=west] at (1.55,-2.0) {
+    \(G(x)=H(x)-1\) is increasing, concave,\\
+    and subadditive.  The frame-circle triangle\\
+    inequality gives \(A+1\leq B+C\).};
+\end{tikzpicture}
+\caption{In the transitive case, two normals come from the source frame and
+must be perpendicular.  The second panel shows the positive winding.  The
+lower panel records the only other geometric input: a triangle inequality
+for the three square-frame orientations modulo quarter turns.}
+\label{fig:transitive-geometry}
+\end{figure}
+
+Let \(\distfour\) be angular distance between square frames modulo quarter
+turns, so \(0\leq\distfour\leq\pi/4\), and put
+\begin{equation}\label{eq:ABC}
+  A=H(\distfour(S,M)),\qquad
+  B=H(\distfour(M,T)),\qquad
+  C=H(\distfour(T,S)).
+\end{equation}
+The threshold does not depend on which endpoint axis realizes the owned
+branch.  The source--middle formula and \eqref{eq:source-geometry} give
+\[
+  A=\frac{1+c+s}{2}.
+\]
+The sine system becomes
+\begin{equation}\label{eq:transitive-system}
+  A=c\lambda_2+\lambda_3,\qquad
+  B=c\lambda_1+s\lambda_3,\qquad
+  C=\lambda_1+s\lambda_2.
+\end{equation}
+
+\begin{lemma}[Frame-excess triangle inequality]\label{lem:frame-excess}
+The three thresholds satisfy
+\begin{equation}\label{eq:frame-excess}
+  A+1\leq B+C.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On \([0,\pi/4]\), set
+\[
+  G(x)=H(x)-1=\frac{\cos x+\sin x-1}{2}.
+\]
+It is increasing and concave, it vanishes at \(0\), and its derivative
+vanishes at \(\pi/4\).  Extend \(G\) constantly to \([\pi/4,\infty)\).  The
+extension is still increasing and concave.  Any such nonnegative function
+with \(G(0)=0\) is subadditive.  For \(x+y>0\), concavity applied to \(x\)
+and \(y\) as fractions of \(x+y\) gives
+\[
+  G(x)\geq\frac{x}{x+y}G(x+y),\qquad
+  G(y)\geq\frac{y}{x+y}G(x+y).
+\]
+The case \(x=y=0\) is immediate.
+The triangle inequality for \(\distfour\), followed by monotonicity and
+subadditivity, now gives
+\[
+  G(\distfour(S,M))
+  \leq G(\distfour(S,T)+\distfour(T,M))
+  \leq G(\distfour(S,T))+G(\distfour(T,M)).
+\]
+This is exactly \(A-1\leq(C-1)+(B-1)\).
+\end{proof}
+
+The last step is best read as a dual certificate.  We want to express the
+desired quantity as a nonnegative combination of the two available slacks,
+\(C-1\) and \(B+C-A-1\), plus a nonnegative remainder.  Put
+\begin{equation}\label{eq:half-angle-r}
+  r=\tan(t/2)\in(0,1),\qquad
+  c=\frac{1-r^2}{1+r^2},\qquad
+  s=\frac{2r}{1+r^2},
+\end{equation}
+and define
+\begin{equation}\label{eq:certificate-coefficients}
+  \alpha=\frac{r}{(1+r)(1+r^2)},\qquad
+  \beta=\frac{1+r+r^2}{2(1+r)},
+\end{equation}
+\begin{equation}\label{eq:certificate-remainder}
+  K=\frac{r(1-r)(3-2r+2r^2-r^3)}{2(1+r^2)^2}.
+\end{equation}
+
+\begin{lemma}[Transitive dual certificate]\label{lem:transitive-certificate}
+Under \eqref{eq:transitive-system},
+\begin{equation}\label{eq:transitive-certificate}
+  A\lambda_1+\lambda_2+\lambda_3-2
+  =\alpha(C-1)+\beta(B+C-A-1)+K.
+\end{equation}
+Consequently \(A\lambda_1+\lambda_2+\lambda_3\geq2\).
+\end{lemma}
+
+\begin{proof}
+To find the certificate, start with an unknown nonnegative linear
+combination of \(C-1\) and \(B+C-A-1\), use
+\eqref{eq:transitive-system}, and match the coefficients of the
+\(\lambda_i\).  The tangent half-angle substitution
+\eqref{eq:half-angle-r} gives the coefficients in
+\eqref{eq:certificate-coefficients}; the unmatched constant is precisely
+\(K\).  This proves the identity by direct expansion.
+
+The meaning of the expansion is more important than the expansion itself.
+We have \(\alpha,\beta\geq0\).  Also \(C-1\geq0\) because every owned
+threshold is at least \(1\), and \(B+C-A-1\geq0\) by Lemma
+\ref{lem:frame-excess}.  Finally \(K\geq0\): here \(r(1-r)>0\), while
+\(2r+r^3\leq3\) implies
+\(3-2r+2r^2-r^3\geq2r^2\geq0\).  Every term on the right of
+\eqref{eq:transitive-certificate} is therefore nonnegative.
+\end{proof}
+
+Since \(B,C\geq1\) and \(\lambda_2,\lambda_3\geq0\), the certificate gives
+\begin{equation}\label{eq:transitive-conclusion}
+  A\lambda_1+B\lambda_2+C\lambda_3
+  \geq A\lambda_1+\lambda_2+\lambda_3\geq2.
+\end{equation}
+
+\section{Assembly of the proof}
+
+The easy-sign case and the cyclic and transitive owner cases exhaust all
+possibilities.  In each case we proved
+\[
+  \lambda_1H_1+\lambda_2H_2+\lambda_3H_3\geq2.
+\]
+Euler's contact identity \eqref{eq:euler} now gives \(2D\geq2\), hence
+\(D\geq1\).  This contradicts the subcritical minimum \(D\leq D_0<1\).
+Therefore no counterexample exists, and the ordinary center-triangle area
+is at least \(1/2\).  This proves Theorem \ref{thm:center-area}.
+
+\appendix
+
+\section{The cyclic scalar inequality}\label{app:cyclic-scalar}
+
+We prove Lemma \ref{lem:cyclic-scalar}.  The relation
+\(uv+vw+wu=1\) implies the three identities
+\begin{equation}\label{eq:cyclic-product-identities}
+  (u+v)(u+w)=1+u^2
+\end{equation}
+and their cyclic variants.  Consequently
+\[
+  F(u)(u+w)=\frac{(1+u)\max\{1,u\}}{u+v},
+\]
+again with cyclic variants.
+
+At most one of \(u,v,w\) can exceed \(1\), since if two did, their product
+alone would exceed \(uv+vw+wu=1\).
+
+First suppose \(u,v,w\leq1\).  The expression to be bounded is
+\begin{equation}\label{eq:small-cyclic-sum}
+  R=\frac{1+u}{u+v}+
+    \frac{1+v}{v+w}+
+    \frac{1+w}{w+u}.
+\end{equation}
+Set
+\[
+  U=1-u,\qquad V=1-v,\qquad W=1-w,\qquad T=U+V+W.
+\]
+Subtracting \(3\) from \eqref{eq:small-cyclic-sum} gives
+\begin{equation}\label{eq:small-excess}
+  R-3=\frac{V}{u+v}+\frac{W}{v+w}+\frac{U}{w+u}.
+\end{equation}
+The cotangent relation is equivalent to
+\begin{equation}\label{eq:UVW-relation}
+  UV+VW+WU=2(T-1).
+\end{equation}
+Assume first that \(U,V,W>0\).  Weighted Cauchy--Schwarz gives
+\begin{align*}
+  R-3
+  &\geq
+  \frac{(U+V+W)^2}
+  {V(u+v)+W(v+w)+U(w+u)}\\
+  &=\frac{T^2}{4T-T^2-2}.
+\end{align*}
+The denominator is positive, because it is the sum of three positive terms,
+and
+\[
+  T^2-(4T-T^2-2)=2(T-1)^2\geq0.
+\]
+Thus \(R-3\geq1\), as required.  If one of \(U,V,W\) is zero, the same
+conclusion follows by omitting its zero term in weighted Cauchy--Schwarz.
+
+It remains, after cyclic relabeling, to suppose \(u>1\).  Then \(v,w<1\),
+and the expression is
+\begin{equation}\label{eq:large-cyclic-sum}
+  R=\frac{u(1+u)}{u+v}
+    +\frac{1+v}{v+w}
+    +\frac{1+w}{w+u}.
+\end{equation}
+The two estimates that drive this case have visibly nonnegative errors:
+\begin{align}
+  \frac{u(1+u)}{u+v}-u-\frac{1-v}{1+v}
+  &=\frac{v(1-v)(u-1)}{(u+v)(1+v)}\geq0,
+  \label{eq:large-first}\\
+  \frac{1+w}{w+u}-\frac1u
+  &=\frac{w(u-1)}{u(w+u)}\geq0.
+  \label{eq:large-third}
+\end{align}
+Moreover, \(u(v+w)+vw=1\) gives
+\[
+  1+v^2-(v+w)(1+v)=(u-1)(v+w)>0.
+\]
+It follows that
+\begin{align*}
+  \frac{1+v}{v+w}+\frac{1-v}{1+v}
+  &\geq\frac{(1+v)^2}{1+v^2}+\frac{1-v}{1+v}\\
+  &\geq2,
+\end{align*}
+because the excess in the last line is
+\[
+  \frac{2v^2(1-v)}{(1+v^2)(1+v)}\geq0.
+\]
+Combining this with \eqref{eq:large-first}, \eqref{eq:large-third}, and
+\(u+1/u\geq2\) yields \(R\geq4\).  The two cases prove the lemma.
+
+\section{Where the transitive certificate comes from}
+
+For readers who want to check rather than discover
+\eqref{eq:transitive-certificate}, substitute
+\[
+  B=c\lambda_1+s\lambda_3,\qquad
+  C=\lambda_1+s\lambda_2,\qquad
+  A=c\lambda_2+\lambda_3
+\]
+into its right side, then use
+\(c=(1-r^2)/(1+r^2)\), \(s=2r/(1+r^2)\).  Clearing the positive denominator
+\(2(1+r)(1+r^2)^2\) leaves an identity of polynomials in
+\(r,\lambda_1,\lambda_2,\lambda_3\).
+
+Conceptually, however, the calculation runs in the other direction.  The
+known nonnegative quantities are
+\[
+  C-1,\qquad B+C-A-1.
+\]
+One asks for coefficients \(\alpha,\beta\) that make
+\[
+  A\lambda_1+\lambda_2+\lambda_3-2
+  -\alpha(C-1)-\beta(B+C-A-1)
+\]
+independent of the multipliers, modulo the first equation of the sine
+system.  Solving those linear coefficient equations gives \(\alpha\) and
+\(\beta\); factoring the remaining one-variable expression gives \(K\).
+Thus the certificate is the dual of a small linear optimization problem,
+not an unmotivated rational identity.
+
+\section{Formal verification}
+
+The argument in this note has been formalized in Lean.  The source is split
+according to the proof structure: fixed separating branches and the compact
+minimum; complete contact and first variation; Farkas stationarity and the
+reciprocal force diagram; the cyclic scalar inequality; the transitive
+frame geometry and certificate; and final owner-case assembly.  The public
+theorem is \texttt{CenterAreaLemma.center\_area\_lemma}.  The formal proof
+uses no unproved mathematical axioms beyond the standard classical and
+quotient principles already present in Lean's mathematical library.
+
+The formalization is independent verification of the proof, rather than an
+ingredient in it: every mathematical step needed for Theorem
+\ref{thm:center-area} appears in the preceding sections.
+
+\end{document}
