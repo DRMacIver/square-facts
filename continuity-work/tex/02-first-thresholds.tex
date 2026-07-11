@@ -1,10 +1,11 @@
 \section{The first thresholds}
 
-The first four thresholds are continuous.
+The first three thresholds have explicit global formulas.
 Proposition~\ref{prop:threshold-semialgebraic-finiteness} explains why one
 should expect finite piecewise formulas for every fixed \(k\), but for
-\(k=1,2,3,4\) the pieces can be written down explicitly or by inverting a
-single continuous strip threshold.
+\(k=1,2,3\) the pieces can be written down explicitly by inverting a single
+continuous strip threshold.  A later arithmetic argument proves continuity
+for all \(k\leq8\) without requiring an exact formula for \(\mathcal T_4\).
 
 \begin{proposition}[The first two thresholds]
 \label{prop:first-two-global-thresholds}
@@ -71,9 +72,9 @@ F(w)=
 \]
 This function is continuous and strictly decreasing from \(2\) to \(1\).
 
-For \(0\leq w<1\), Theorem~\ref{thm:two-square-region} and the construction
-halves used in Theorem~\ref{thm:complete-three-square-region} say precisely
-that a \(w\times h\) strip contains three centers if and only if
+For \(0\leq w<1\),
+Theorem~\ref{thm:exact-three-center-strip-threshold} says precisely that a
+\(w\times h\) strip contains three centers if and only if
 \[
   h\geq F(w).
 \]
@@ -107,104 +108,5 @@ F^{-1}(a)=
 Combining this with \(\mathcal T_3(a)=F(a)\) on \(0\leq a\leq1\) gives the
 displayed formula.  The pieces agree at
 \(\xi,1/\sqrt2,\sqrt2,\eta\), and \(2\), so \(\mathcal T_3\) is continuous.
-\end{proof}
-
-\begin{proposition}[The four-center threshold]
-\label{prop:global-four-threshold}
-Let \(G\colon[0,1]\to[1,3]\) be the strip threshold \(T_4\) from
-Definition~\ref{def:three-square-thresholds}, extended by \(G(1)=1\).  Then
-\(G\) is continuous and strictly decreasing, and
-\[
-  \mathcal T_4(a)=
-  \begin{cases}
-    G(a), & 0\leq a\leq1,\\
-    G^{-1}(a), & 1\leq a\leq3,\\
-    0, & a\geq3.
-  \end{cases}
-\]
-In particular, \(\mathcal T_4\) is continuous.
-\end{proposition}
-
-\begin{proof}
-First record the needed scalar fact about \(G\).  The diagonal branch
-\(\sqrt{9-w^2}\) and the wide branch \(1/w+\sqrt{1-w^2}\) are continuous and
-strictly decreasing on their intervals.  In the transition interval,
-Proposition~\ref{prop:scalar-transition-branches} writes
-\[
-  Z_4(w)=\min\{\sqrt{9-w^2},H(t(w))\},
-\]
-where \(W(t(w))=w\), \(W\) is strictly increasing, and
-\[
-  H(t)=\frac{2t^3+3t-2}{\sqrt{1+t^2}(2t^2-1)}.
-\]
-A direct derivative calculation gives
-\[
-  H'(t)=
-  -\frac{3(4t^4-4t^3+4t^2-2t+1)}
-        {(1+t^2)^{3/2}(2t^2-1)^2}<0,
-\]
-because
-\[
-  4t^4-4t^3+4t^2-2t+1
-  =
-  4t^2(t-\tfrac12)^2+3(t-\tfrac13)^2+\tfrac23 .
-\]
-Thus \(H(t(w))\) is continuous and strictly decreasing in \(w\), and so is the
-minimum with the diagonal branch.
-
-The branch endpoints match.  At \(w=1/\sqrt2\), we have \(t(w)=1\), so
-\[
-  H(1)=\frac3{\sqrt2}
-  =
-  \sqrt2+\frac1{\sqrt2}
-  =
-  \frac1w+\sqrt{1-w^2}.
-\]
-At the lower endpoint \(\tau=(\sqrt2-1)/2\), the diagonal branch is still the
-smaller branch.  Indeed, with the notation of
-Proposition~\ref{prop:scalar-transition-branches}, the crossing occurs at
-\(w_*=W(t_*)\), where \(t_*\) is the unique zero in
-\([2^{-1/3},1]\) of
-\[
-  P(t)=7t^6-3t^4+3t^3-9t^2+3t+1.
-\]
-Since
-\[
-  P(5/6)=-\frac{5429}{46656}<0
-\]
-and \(P\) has only one zero in the interval, \(t_*>5/6\).  Also
-\[
-  W(5/6)=\frac{17}{7\sqrt{61}}>\frac14>\tau.
-\]
-As \(W\) is increasing, \(w_*>\tau\).  Hence \(Z_4(\tau)=\sqrt{9-\tau^2}\).
-Therefore \(G\) is continuous and strictly decreasing from \(G(0)=3\) to
-\(G(1)=1\).
-
-It remains to translate the strip threshold into the one-variable threshold.
-For \(0\leq w<1\), the complete three-square theorem implies that four centers
-fit in \(R_{w,h}\) if and only if \(h\geq G(w)\): below \(G(w)\) there are at
-most three centers, while the construction half in the proof of
-Theorem~\ref{thm:complete-three-square-region} gives four centers at and above
-\(G(w)\).
-
-If \(0\leq a\leq1\), then \(G(a)\geq1\geq a\).  Thus a packing at height
-\(G(a)\) has fixed side \(a\) as the short side.  Conversely, if \(b<G(a)\),
-then either \(b\geq a\) and the exact strip threshold with \(w=a\) excludes
-four centers, or \(b<a\), in which case \(a<G(b)\) because \(G\) is strictly
-decreasing and \(G(a)\geq a\).  The exact strip threshold with \(w=b\) again
-excludes four centers.  Hence \(\mathcal T_4(a)=G(a)\).
-
-If \(1\leq a\leq3\), put \(b=G^{-1}(a)\).  Then \(0\leq b\leq1\), and the
-strip construction gives four centers in \(R_{a,b}\).  If \(y<b\), then
-\[
-  G(y)>G(b)=a,
-\]
-so the exact strip threshold with short side \(y\) excludes four centers in
-\(R_{a,y}\).  Hence \(\mathcal T_4(a)=b=G^{-1}(a)\).  Finally, for
-\(a\geq3\), four centers at \(0,1,2,3\) on a horizontal line give
-\(\mathcal T_4(a)=0\).
-
-The three displayed pieces agree at \(a=1\) and \(a=3\), so
-\(\mathcal T_4\) is continuous.
 \end{proof}
 

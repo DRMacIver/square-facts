@@ -9,7 +9,7 @@ obstructions proved in the book:
 * exact strip ranges;
 * the diagonal position forced by the symmetric shelf;
 * the center-distance height lower bound in strips of width below one;
-* ordered small-block lower bounds from the exact thresholds for ``k <= 4``;
+* ordered small-block lower bounds from the exact thresholds for ``k <= 3``;
 * the middle-line chord strip lower bound;
 * the endpoint-line chord strip lower bound;
 * the need for some threshold height ``b < c`` not already removed by the
@@ -21,7 +21,8 @@ obstructions proved in the book:
   envelopes.
 * bounded alternating-axis zigzag construction envelopes, in either rectangle
   orientation.
-* exact global thresholds for ``k <= 4`` inside recursive filters;
+* exact global thresholds for ``k <= 3`` and proved construction bounds for
+  four centers inside recursive filters;
 * catalogued finite layered-row construction points.
 * optional generated bounded layered-row construction points.
 * optional read-only persisted atlas lower points.
@@ -480,15 +481,18 @@ def ordered_small_block_height_lower_bound(width: float, k: int) -> float:
     gaps = k - 1
     if gaps <= 0:
         return 0.0
+    # Only the two- and three-center thresholds are known exactly.  The
+    # candidate four-center transition curve is a valid construction upper
+    # bound, but using it here would give an unjustified block lower bound.
     block_values = [
-        exact_small_threshold(block_gaps + 1, width) or 0.0
-        for block_gaps in range(1, 4)
+        small_threshold_construction_bound(block_gaps + 1, width) or 0.0
+        for block_gaps in range(1, 3)
     ]
     best = [0.0] * (gaps + 1)
     for index in range(1, gaps + 1):
         best[index] = max(
             best[index - block_gaps] + block_values[block_gaps - 1]
-            for block_gaps in range(1, min(3, index) + 1)
+            for block_gaps in range(1, min(2, index) + 1)
         )
     return best[gaps]
 
@@ -832,7 +836,7 @@ def golden_minimum(
 
 
 @lru_cache(maxsize=None)
-def transition_four_threshold(width: float, samples: int = 96) -> float:
+def transition_four_construction_height(width: float, samples: int = 96) -> float:
     eps = 1e-10
     values = [math.inf]
     for index in range(1, samples):
@@ -857,18 +861,23 @@ def transition_four_threshold(width: float, samples: int = 96) -> float:
 
 
 @lru_cache(maxsize=None)
-def strip_four_threshold(width: float) -> float:
+def strip_four_construction_height(width: float) -> float:
     if width <= TAU:
         return math.sqrt(max(0.0, 9.0 - width * width))
     if width < WIDE_STRIP_START:
         return min(
             math.sqrt(max(0.0, 9.0 - width * width)),
-            transition_four_threshold(width),
+            transition_four_construction_height(width),
         )
     return 1.0 / width + math.sqrt(max(0.0, 1.0 - width * width))
 
 
-def exact_small_threshold(count: int, width: float) -> float | None:
+def small_threshold_construction_bound(count: int, width: float) -> float | None:
+    """Return exact thresholds through count three, then a proved construction.
+
+    For count four the middle transition curve is only known to be attained;
+    it is not an exact threshold and must not be used as an obstruction.
+    """
     if count <= 1:
         return 0.0
     if count == 2:
@@ -889,13 +898,13 @@ def exact_small_threshold(count: int, width: float) -> float | None:
         if width >= 3.0:
             return 0.0
         if width <= 1.0:
-            return strip_four_threshold(width)
+            return strip_four_construction_height(width)
 
         low = 0.0
         high = 1.0
         for _ in range(80):
             mid = (low + high) / 2.0
-            if strip_four_threshold(mid) > width:
+            if strip_four_construction_height(mid) > width:
                 low = mid
             else:
                 high = mid
@@ -975,9 +984,9 @@ def _construction_upper_bound_cached(
     construction_points: tuple[ConstructionPoint, ...],
     tolerance: float,
 ) -> float:
-    exact = exact_small_threshold(count, width)
-    if exact is not None:
-        return exact
+    small_bound = small_threshold_construction_bound(count, width)
+    if small_bound is not None:
+        return small_bound
     if width >= count - 1 - tolerance:
         return 0.0
 
@@ -1118,8 +1127,8 @@ def rejection_reason(
     a = point.a
     c = point.c
 
-    if k <= 4:
-        return "known-continuous-k<=4"
+    if k <= 8:
+        return "known-continuous-k<=8"
     if in_fixed_side_exact_range(a, tolerance):
         return "fixed-side-exact-strip-range"
     if possible_shelf_height_interval(c, tolerance) is None:
