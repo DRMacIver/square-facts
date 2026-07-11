@@ -481,9 +481,10 @@ def ordered_small_block_height_lower_bound(width: float, k: int) -> float:
     gaps = k - 1
     if gaps <= 0:
         return 0.0
-    # Only the two- and three-center thresholds are known exactly.  The
-    # candidate four-center transition curve is a valid construction upper
-    # bound, but using it here would give an unjustified block lower bound.
+    # The fourth-center threshold is also known exactly, but its numerical
+    # transition evaluator below samples valid constructions and is therefore
+    # one-sided in the wrong direction for an obstruction.  Keep this dynamic
+    # program on the exact two- and three-center evaluators.
     block_values = [
         small_threshold_construction_bound(block_gaps + 1, width) or 0.0
         for block_gaps in range(1, 3)
@@ -873,10 +874,12 @@ def strip_four_construction_height(width: float) -> float:
 
 
 def small_threshold_construction_bound(count: int, width: float) -> float | None:
-    """Return exact thresholds through count three, then a proved construction.
+    """Return exact thresholds through three and a proved four-center upper bound.
 
-    For count four the middle transition curve is only known to be attained;
-    it is not an exact threshold and must not be used as an obstruction.
+    The four-center construction is now known to attain the exact threshold.
+    Its numerical transition minimizer is nevertheless evaluated from actual
+    sampled configurations, so this function retains its one-sided
+    construction-bound contract.
     """
     if count <= 1:
         return 0.0
