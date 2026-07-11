@@ -251,6 +251,103 @@ to deficient columns and their total number is exactly
 sum_j d_j + s.
 ```
 
+There is also a sharp per-column factor-two bound.  If `e_j` outside
+centers are assigned to column `j`, then
+
+```text
+e_j <= 2 d_j.
+```
+
+Indeed, carrier heights in that column are pairwise `1`-separated, and the
+incircle argument makes every carrier/outside pair vertically
+`1`-separated.  If the assigned outside heights are
+`b_1 <= ... <= b_e`, exactness of `T_3(1) = 1` gives
+`b_(i+2) - b_i >= 1`: otherwise three of those squares would fit in center
+width at most `1` and center height below `1`.  The carrier heights together
+with `b_1,b_3,...` are therefore pairwise `1`-separated.  In height below
+`r + 1` this forces `ceil(e_j/2) <= d_j`, proving the bound.  Summing it
+against `sum_j e_j = sum_j d_j + s` yields the useful global deficit bound
+
+```text
+D := sum_j d_j >= s.
+```
+
+Alternating the outsiders also localizes that deficit away from the two
+boundary columns.  Partition the global height interval into half-open floor
+bands of height less than `1`.  In a band cell without a carrier center, let
+`P`, `S`, and `E` mean that both alternating colors, one color, or neither
+color occurs.  If `p,o,z` are their total counts, then
+
+```text
+D = p + o + z,
+D + s = 2p + o,
+o + 2z = D - s.
+```
+
+In one floor band, a split `P`-run starting at a boundary cannot terminate at
+a carrier cell.  If its two horizontal coordinates in column `j` are
+`a_j <= b_j`, exactness of `T_3(1)=1` gives
+`a_(j+1) > a_j + 1`; a carrier at the first nonsplit column gives the
+opposite terminal inequality.  Thus the run ends at an `S`- or `E`-cell.
+Charge it one token there.  A left and a right run cannot use the same
+`S`-cell, because their terminal triples put its center strictly on opposite
+sides of the column center; an `E`-cell has two tokens.  Boundary `S/E` cells
+charge themselves, and an all-`P` row would force a center past the opposite
+edge.  Summing this injection over the floor bands gives the stronger bound
+
+```text
+d_0 + d_q <= D - s,
+sum_(j=1)^(q-1) d_j >= s.
+```
+
+The end half-slabs give a further local estimate.  Two assigned outside
+centers there have horizontal gap at most `1/2`, so their incircles force
+vertical gap at least `u = sqrt(3)/2`.  With `n = r + 1 - d` carrier heights,
+all carrier/carrier and carrier/outside gaps are at least `1`.  Ordering the
+two types therefore gives total span at least `n + (e-1)u`.  Since the actual
+height is below `r + 1`,
+
+```text
+e_endpoint <= ceil(2 d_endpoint / sqrt(3)).
+```
+
+The equality case has an exact rank-layer normal form.  Write the global
+height as `H = r + t`, `0 < t < 1`, and color the sorted outside centers in
+each slab alternately red and blue.  Each of
+
+```text
+carrier + red,   carrier + blue
+```
+
+is columnwise vertically `1`-separated.  Across all columns their two unused
+capacities sum to `D - s`.  Hence, when `D = s`, both virtual layers are full
+in every column, `e_j = 2 d_j`, and every point of vertical rank `i` lies in
+the band `[i,i+t]`.  A carrier point has the same rank in both layers, so each
+missing carrier rank contains one red and one blue outside center.  The two
+centers in such a split cell have vertical difference at most `t`; their
+incircles therefore force horizontal separation at least
+
+```text
+sqrt(1 - t^2).
+```
+
+In the sharp case, the boundary-token bound makes both boundary carrier
+columns full.
+Every one of their `r + 1` carrier squares must contact the adjacent column,
+and one adjacent square can contact at most two of them.  Hence
+
+```text
+n_1, n_(q-1) >= ceil((r + 1)/2),
+d_1, d_(q-1) <= floor((r + 1)/2).
+```
+
+Together with `sum_(j=1)^(q-1) d_j = s`, this excludes sharp maximal excess
+for `(q,r)=(2,2)` and `(3,2)` as well as for every `r=1` case.
+Carrier contacts can join only equal or adjacent ranks: ranks two apart have
+vertical separation at least `2 - t > 1`.  This finite rank-array structure
+is a promising global handle, but the two virtual layers share all carrier
+squares, so they cannot simply be deformed independently.
+
 Hence some consecutive deficient run contains more outside centers than its
 missing carrier slots.  This is a genuine localization of the arithmetic
 excess, but not a charge of individual outside squares to slots.
@@ -327,6 +424,22 @@ squares, forces center height at least `2` by the short-gap separation bound.
 The full `2-2-2` profile leaves no slab for an outside center.  Therefore a
 jump at width `2` must have threshold height at least `2`; in particular the
 candidate `k = 7,8` band is continuous there.
+
+The interior-deficit bound has an all-width consequence in the second height
+band.  For `r = 1`, every visited carrier column has `d_j <= 1`.  Maximal
+excess `s = q` would require at least `q` deficit in the `q - 1` interior
+columns, which is impossible.  Consequently
+
+```text
+r = 1 and s = q  (equivalently k = 3q + 2)
+```
+
+cannot be a jump for any `q >= 2`.  The width-two classification above also
+excludes its remaining `s = 1` case.  Its bracketed four-square deformation
+extends separately to any doubled endpoint followed by a singleton tail:
+give the tail a common angular velocity, so its contact inequalities
+telescopically reduce to one upper bound compatible with the only possible
+leaf lower bound.
 
 There is also a sharp sign filter.  An axis component whose strict
 left-to-right side-contact offsets all have one sign can be tilted by
@@ -414,6 +527,67 @@ straightening and tilting the boundary rows gives the known left-hand
 construction.  What it refutes is the proposed local counting proof.  A
 successful argument must use the *global width minimality* of a shelf witness,
 not just its carrier contacts, column deficits, or offset signs.
+
+Even in the second height band, one connected carrier and a single bounded
+deficient run do not make that local data decisive.  Let `q = 12` and
+`epsilon = 1/1000`.  Put carrier centers at
+
+```text
+(j,0),                    j=1,...,11,
+(0,-2 epsilon), (0,1-epsilon),
+(12,-2 epsilon), (12,1-epsilon).
+```
+
+These `15` axis squares form one spanning component.  The boundary columns
+are full, all eleven interior columns are deficient, and the total deficit
+relative to two slots per column is `D = 11`.
+
+Now put
+
+```text
+u = (sqrt(7)/4, 3/4),   v = (4/3,0),
+```
+
+and take the twelve common-frame centers
+
+```text
+(1 + epsilon) (k u + ell v),
+k=0,1,   ell=0,...,5,
+```
+
+up to a common translation.  The vector `u` is a unit side-axis step, while
+the projection of `v` on the other side axis is `-1`; the dilation makes the
+whole block strict.  Its center width is
+
+```text
+(1 + epsilon) (20/3 + sqrt(7)/4) < 12.
+```
+
+Center it horizontally, and translate it vertically so that its physical
+bottom is `1/2 + epsilon`.  It then has strict clearance above every interior
+carrier square and ample horizontal clearance from the four boundary leaves.
+The total center height of all `27` squares is
+
+```text
+h = (13 + sqrt(7))/8 + (15/4) epsilon < 2.
+```
+
+Thus this exact configuration has shelf arithmetic
+
+```text
+27 = 2(12 + 1) + 1,   D = 11,   E = 12 = D + 1,
+```
+
+one connected carrier, and all excess squares in the unique run bounded by
+full columns.  It is nevertheless far from globally minimal: a tilted
+`3 x 9` grid at the same height has center width
+
+```text
+16/h + sqrt(4 - h^2) < 8.6 < 12.
+```
+
+So even this combined local package cannot prove continuity without a global
+replacement argument.
 
 Even putting the excess in a run bounded by two full columns does not restore
 missing-slot charging.  The following exact large example has one more square

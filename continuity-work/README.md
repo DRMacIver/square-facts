@@ -31,9 +31,10 @@ research driver, but they are not book content.
 - `tex/08-book-status.tex`: the all-`k` continuity theorem on `[0,1]`, the
   integer-width carrier normal form for any remaining jump, localization of
   the arithmetic excess to strictly narrower deficient carrier-column runs,
-  the exclusion of jump heights below `1` (and below `2` at width `2`), the
-  universal affine-carrier obstruction, and the precise status of the general
-  question.
+  the per-column factor-two and boundary-token deficit bounds, the exclusion
+  of jump heights below `1` (and below `2` at width `2`), the exclusion of
+  maximal excess throughout the second height band, the universal
+  affine-carrier obstruction, and the precise status of the general question.
 
 ## Research-Archive Modules
 
@@ -137,9 +138,9 @@ adding another research module to the book wrapper.
 - `notes/open-questions.md`: local open questions and abandoned leads.
 - `notes/integer-carrier-normal-form.md`: proof-facing summary of the
   integer-width carrier reduction, exact one-band shelf arithmetic, mixed-sign
-  backbone obstruction, deficient-column localization, exact locally rigid
-  examples, and the counterexamples to componentwise, slot-charging,
-  angular-minimization, and grid-capacity promotion arguments.
+  backbone obstruction, factor-two and interior-deficit localization, exact
+  locally rigid examples, and the counterexamples to componentwise,
+  slot-charging, angular-minimization, and grid-capacity promotion arguments.
 - `notes/splitting-plan.md`: next TeX module split.
 - `notes/atlas-empirical-jump-search.md`: atlas lower-bound scan for large
   empirical threshold drops that may indicate squeezable witness gaps, sharp

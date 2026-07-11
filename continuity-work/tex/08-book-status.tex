@@ -469,6 +469,166 @@ and \(k=(q+1)(r+1)+s\), the number outside \(A\) is exactly
 strict inequality for at least one run.
 \end{proof}
 
+\begin{corollary}[A factor-two bound in every deficient column]
+\label{cor:carrier-column-factor-two-deficit}
+Keep the carrier normal form and notation of
+Corollary~\ref{cor:full-carrier-columns-exclude-outside-centers}, using a
+half-open nearest-integer partition of the center rectangle.  If \(e_j\) is
+the number of outside centers assigned to column \(j\), then
+\[
+  e_j\leq 2d_j
+  \qquad(0\leq j\leq q).
+\]
+Consequently, if
+\[
+  D=\sum_{j=0}^{q}d_j
+\]
+is the total carrier deficit, then
+\[
+  D\geq s.
+\]
+\end{corollary}
+
+\begin{proof}
+Translate vertically so that all center heights lie in \([0,H]\), where
+\(H<r+1\).  Fix a column \(j\).  Let
+\[
+  a_1<\cdots<a_n,
+  \qquad n=r+1-d_j,
+\]
+be the heights of the carrier centers in that column, and let
+\[
+  b_1\leq\cdots\leq b_e,
+  \qquad e=e_j,
+\]
+be the heights of its assigned outside centers.
+
+The \(a_i\) are pairwise vertically separated by at least \(1\).  The same
+is true of every carrier--outside pair \(a_i,b_\ell\).  Indeed, the
+horizontal center distance is at most \(1/2\); if the vertical distance were
+less than \(1\), the open radius-\(1/2\) incircle of the outside square would
+meet the interior of the axis-parallel carrier square.  This also covers a
+center on a boundary of the half-open slab.
+
+Moreover,
+\[
+  b_{\ell+2}-b_\ell\geq1
+  \qquad(1\leq\ell\leq e-2).
+\]
+Otherwise three assigned outside centers would have horizontal span at most
+\(1\) and vertical span strictly below \(1\).  That would put three disjoint
+unit squares in such a rectangle, contrary to
+Proposition~\ref{prop:global-three-threshold}, which gives
+\(\mathcal T_3(1)=1\).
+
+It follows that the \(n+\lceil e/2\rceil\) heights
+\[
+  a_1,\ldots,a_n,b_1,b_3,b_5,\ldots
+\]
+are pairwise separated by at least \(1\).  Since they all lie in an interval
+of length \(H\),
+\[
+  H\geq n+\left\lceil\frac e2\right\rceil-1
+   =r-d_j+\left\lceil\frac{e_j}{2}\right\rceil.
+\]
+The strict inequality \(H<r+1\) therefore forces
+\(\lceil e_j/2\rceil\leq d_j\), proving \(e_j\leq2d_j\).
+
+Finally, Corollary~\ref{cor:full-carrier-columns-exclude-outside-centers}
+gives
+\[
+  \sum_je_j=D+s.
+\]
+Summing the factor-two bounds gives \(D+s\leq2D\), and hence \(D\geq s\).
+\end{proof}
+
+\begin{corollary}[The arithmetic excess forces interior carrier deficit]
+\label{cor:carrier-excess-forces-interior-deficit}
+In the carrier normal form, put \(D=\sum_{j=0}^{q}d_j\).  Then
+\[
+  d_0+d_q\leq D-s,
+  \qquad
+  \sum_{j=1}^{q-1}d_j\geq s.
+\]
+In particular, if \(D=s\), both boundary carrier columns are full.
+\end{corollary}
+
+\begin{proof}
+Normalize the global center interval to \([0,H]\), where \(H<r+1\).
+In each nearest-integer slab, list the assigned outside centers by height and
+color them alternately red and blue.  The proof of
+Corollary~\ref{cor:carrier-column-factor-two-deficit} shows that the carrier
+heights together with either color class are vertically \(1\)-separated.
+
+Partition \([0,H]\) into its \(r+1\) half-open floor bands, closing the last
+one at \(H\).  Each band has height strictly below \(1\), and each of the two
+virtual color classes occupies it at most once in any column.  A band cell
+containing a carrier center contains no outside center of either color.
+Classify every cell without a carrier center as
+\[
+  P,\quad S,\quad\hbox{or}\quad E,
+\]
+according as it contains both colors, one color, or neither.  If \(p,o,z\)
+are the total numbers of these three types, respectively, then
+\[
+  D=p+o+z,
+  \qquad
+  D+s=2p+o.
+\]
+Consequently
+\[
+  o+2z=D-s.
+  \tag{4}\label{eq:virtual-deficit-token-count}
+\]
+
+Fix one floor band.  All actual centers in this band have vertical span less
+than \(1\), so Proposition~\ref{prop:global-three-threshold} says that every
+three of them have horizontal span strictly greater than \(1\).  Give an
+\(S\)-cell one token and an \(E\)-cell two tokens.  We claim that every
+noncarrier endpoint cell in the row can be charged to a distinct token.
+
+An endpoint of type \(S\) or \(E\) uses one of its own tokens.  Suppose
+instead that the left endpoint has type \(P\), and follow its maximal
+consecutive run of \(P\)-cells to the right.  In cell \(j\), write the two
+horizontal coordinates as
+\[
+  a_j\leq b_j.
+\]
+For two consecutive cells in the run, the triple
+\(a_j,b_j,a_{j+1}\) gives
+\[
+  a_{j+1}>a_j+1.
+  \tag{5}\label{eq:split-run-horizontal-recurrence}
+\]
+The run cannot cross the whole row, since then \(a_0\geq0\) would imply
+\(a_q>q\).  If its first non-\(P\) cell is \(h\), it cannot contain a carrier
+center: the recurrence gives \(a_{h-1}\geq h-1\), whereas the triple
+\(a_{h-1},b_{h-1},h\) would give \(a_{h-1}<h-1\).  Thus the run ends at an
+\(S\)- or \(E\)-cell, to which we charge the left endpoint.
+
+If the terminator is an \(S\)-cell with coordinate \(x\), the same terminal
+triple gives \(x>h\).  A run arriving from the right would instead give
+\(x<h\), so the same \(S\)-token cannot receive both endpoint charges.  A
+boundary \(S\)-cell that charged itself cannot receive the opposite endpoint
+charge either, since that would force its coordinate outside \([0,q]\).
+An \(E\)-cell has two tokens and can receive the two possible charges.
+Reflecting the argument handles a \(P\)-cell at the right endpoint.  This
+proves, in the chosen row,
+\[
+  \#\{\hbox{noncarrier endpoint cells}\}
+  \leq \#S+2\#E.
+\]
+
+Summing over the floor bands and using
+\eqref{eq:virtual-deficit-token-count} gives
+\[
+  d_0+d_q\leq o+2z=D-s.
+\]
+Subtracting this from \(D=\sum_jd_j\) gives the asserted interior bound.  If
+\(D=s\), the boundary deficits are nonnegative and have sum at most zero, so
+both vanish.
+\end{proof}
+
 \begin{corollary}[A jump cannot end below height one]
 \label{cor:integer-wall-jump-height-at-least-one}
 If \(\mathcal T_k\) is discontinuous at \(q\), then
@@ -747,23 +907,23 @@ order.
 \end{lemma}
 
 \begin{proof}
-For a side contact directed from left to right, let \(q\in(-1,1)\) be its
-vertical center offset and put \(d=1-|q|\).  If the relative horizontal
+For a side contact directed from left to right, let \(z\in(-1,1)\) be its
+vertical center offset and put \(d=1-|z|\).  If the relative horizontal
 velocity is \(\Delta\) and the two angular velocities are
 \(\omega_i,\omega_j\), the two separating side-axis branches have first
 derivatives
 \[
   \Delta
-  +\frac{q+\sigma d}{2}\omega_i
-  +\frac{q-\sigma d}{2}\omega_j,
+  +\frac{z+\sigma d}{2}\omega_i
+  +\frac{z-\sigma d}{2}\omega_j,
   \qquad \sigma\in\{-1,1\}.
 \]
 Fixing the angular velocity \(w\) at one endpoint and optimizing over the
 other, both derivatives can be made strictly positive without restriction if
-\(|q|>1/2\).  If \(|q|\leq1/2\), they can be made strictly positive exactly
+\(|z|>1/2\).  If \(|z|\leq1/2\), they can be made strictly positive exactly
 when
 \[
-  \Delta+qw>0.
+  \Delta+zw>0.
 \]
 Indeed, in the first case the two coefficients of the free angular velocity
 have the same strict sign; in the second they have opposite signs and their
@@ -781,7 +941,7 @@ velocity \(w\).  The only possible restrictions are
 \]
 At most one of the first two restrictions occurs.  If \(\alpha\leq1/2\),
 choose \(w\) large and positive; the first and third bounds are compatible
-because \(\rho> -\alpha\).  If \(\beta\leq1/2\), choose \(w\) large and
+because \(\rho>-\alpha\).  If \(\beta\leq1/2\), choose \(w\) large and
 negative; compatibility follows from \(\rho<\beta\).  If both
 \(\alpha,\beta>1/2\), choose \(w,t\) to meet the third bound, if it occurs.
 The remaining angular velocities can then make all six branch derivatives
@@ -792,6 +952,34 @@ other noncontacts have positive clearance.  Hence these first-order choices
 integrate for sufficiently small positive time to an actual packing.  Its
 left exposed centers move inward at speed \(1\), its right exposed center is
 fixed, and its horizontal span therefore decreases.
+\end{proof}
+
+\begin{corollary}[No maximal excess in the second height band]
+\label{cor:no-maximal-excess-jump-in-second-height-band}
+Suppose \(q\geq2\) and \(\mathcal T_k\) is discontinuous at \(q\), with
+\[
+  1\leq\mathcal T_k(q)<2.
+\]
+In the integer-wall normal form
+\[
+  k=2(q+1)+s,
+  \qquad 1\leq s\leq q,
+\]
+one has \(s<q\).  Equivalently, the maximal-excess case
+\[
+  k=3q+2
+\]
+cannot be a jump in this height band.
+\end{corollary}
+
+\begin{proof}
+Here \(r=1\).  Every carrier column is visited by a spanning component, so
+each deficit is at most \(1\).  If \(s=q\), however,
+Corollary~\ref{cor:carrier-excess-forces-interior-deficit} gives
+\[
+  q=s\leq\sum_{j=1}^{q-1}d_j\leq q-1,
+\]
+a contradiction.
 \end{proof}
 
 \begin{corollary}[No width-two jump in the second height band]
@@ -950,7 +1138,7 @@ For a small angle \(\theta\), put
 and replace the centers \((x,y)\) in one spanning component by
 \[
   \left(x\cos\theta,\ x\sin\theta+y\sec\theta\right),
-  \tag{4}\label{eq:one-sign-backbone-tilt}
+  \tag{6}\label{eq:one-sign-backbone-tilt}
 \]
 using \(u,v\) as the common square axes.  Choose the sign of \(\theta\) to
 match the contact offsets in that component, and use the same sufficiently
@@ -1054,9 +1242,12 @@ Theorem~\ref{thm:thresholds-continuous-up-to-unit-width}; it cannot have
 threshold height below \(1\), by
 Corollary~\ref{cor:integer-wall-jump-height-at-least-one}; at width \(2\), its
 threshold height must in fact be at least \(2\), by
-Corollary~\ref{cor:no-width-two-jump-in-second-height-band}; and it cannot be
-explained by an axis-parallel threshold packing or an integer-grid capacity
-point, by Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} and
+Corollary~\ref{cor:no-width-two-jump-in-second-height-band}; throughout the
+second height band, the maximal arithmetic excess \(s=q\) is impossible, by
+Corollary~\ref{cor:no-maximal-excess-jump-in-second-height-band}; and it
+cannot be explained by an axis-parallel threshold packing or an integer-grid
+capacity point, by
+Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} and
 Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps}.
 
 At an integer jump width \(q\), the remaining scalar and geometric data are
@@ -1071,13 +1262,24 @@ as
 and confines the whole jump to the single band in
 \eqref{eq:integer-wall-shelf-band}.  In the carrier normal form, at least
 these \(s\) excess squares lie outside every spanning contact component, by
-Corollary~\ref{cor:integer-wall-carrier-excess}.  Full carrier columns exclude
-all outside centers from their unit Voronoi slabs, so some consecutive run of
-deficient columns contains more outside squares than missing carrier slots,
-by
-Corollary~\ref{cor:full-carrier-columns-exclude-outside-centers}.  When such a
-run is bounded by full columns, its carrier and outside centers in fact occupy
-a horizontal span strictly smaller than the number of deficient columns, by
+Corollary~\ref{cor:integer-wall-carrier-excess}.  If \(d_j\) is the missing
+carrier capacity in column \(j\) and \(e_j\) is its assigned outside count,
+then in fact
+\[
+  e_j\leq2d_j,
+  \qquad
+  \sum_{j=1}^{q-1}d_j\geq s,
+\]
+by Corollaries~\ref{cor:carrier-column-factor-two-deficit}
+and~\ref{cor:carrier-excess-forces-interior-deficit}.  In particular, the
+total deficit is at least \(s\), and equality forces both boundary columns to
+be full.  Full carrier columns exclude all outside centers from their unit
+Voronoi slabs, so some consecutive run of deficient columns contains more
+outside squares than missing carrier slots, by
+Corollary~\ref{cor:full-carrier-columns-exclude-outside-centers}.  When such
+a run is bounded by full columns, its carrier and outside centers in fact
+occupy a horizontal span strictly smaller than the number of deficient
+columns, by
 Corollary~\ref{cor:full-carrier-column-rounded-collars}.  Meanwhile
 Corollary~\ref{cor:carrier-backbone-mixed-zigzag} forces a genuinely
 sign-mixed zigzag in at least one spanning component.
