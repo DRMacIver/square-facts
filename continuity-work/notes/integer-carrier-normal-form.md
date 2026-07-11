@@ -1319,6 +1319,121 @@ remaining task is metric: combine the outside cells with the stressed carrier
 and compare their required slack with the explicit left-construction
 envelope `mu+(sqrt(2)-1)/2`.
 
+Carrier rigidity alone cannot remove this last profile.  The following exact
+`2-2-1` carrier lies below the relevant cap:
+
+```text
+left:    A = 9/5,       E = 29/10,
+middle:  B = 1,         D = 5/2,
+right:   C = 19/10.
+```
+
+Its side-contact offsets, directed left to right, are
+
+```text
+AB = -4/5,   AD = 7/10,   ED = -2/5,
+BC = 9/10,   DC = -3/5.
+```
+
+It is genuinely locally width-rigid.  Write `I_(e,sigma)` for the two
+tangent branches of contact `e`, normalize the two left exposed horizontal
+velocities to `1` and the right exposed velocity to `0`, and take the
+nonnegative combination
+
+```text
+  (4/11) I_(AB,+) + (6/11) I_(AD,-)
++ (1/66) I_(ED,-) + (5/66) I_(ED,+)
++ (4/11) I_(BC,+)
++ (19/44) I_(DC,-) + (9/44) I_(DC,+).
+```
+
+The two middle horizontal velocities and all five angular velocities cancel,
+while the exposed terms sum to `-1`.  Thus no infinitesimal inward-width
+motion exists.  The active side-axis chart has positive clearance from every
+inactive separating branch.  Semialgebraic curve selection applied to any
+hypothetical arbitrarily small nonlinear squeeze would give a leading Puiseux
+tangent satisfying the same inequalities, so the tangent certificate also
+proves local nonlinear rigidity.  Metric information from the outside cells
+is therefore indispensable.
+
+One numerically persistent chart in the array
+
+```text
+CCC / CCS / SPS
+```
+
+does have a short exact exclusion.  This is only a chart exclusion, not yet
+an exclusion of the whole array.  Suppose the four top outsiders use a common
+frame with angle `theta`, put
+
+```text
+c = cos(theta),   s = sin(theta),
+g = (1+c+s)/2,
+```
+
+and suppose their five active contacts are the ones seen in the limiting
+scout.  After translating the left singleton to `(0,0)`, the other three
+centers are forced to be
+
+```text
+B = (2+s-1/c, y),
+C = (2-1/c, y+c),
+D = (2, y+c),
+```
+
+where the contact equations simplify to
+
+```text
+s y = 2(1-c)-cs.
+```
+
+In the locally locked upper-leaf topology, let `e` be the upper left leaf and
+`d` the upper middle carrier.  If the two lower top squares make equal rounded
+vertical contacts with those roofs, then `y=d-e`.  The same-column gap and
+contact order give `e>d`, hence `y<0`.  For `c<=3/4` one has
+
+```text
+2(1-c) >= 1/2 >= c sqrt(1-c^2),
+```
+
+so the scalar identity forces `c>3/4`.  Since `d>1`, the total height in this
+chart is therefore strictly greater than
+
+```text
+1 + g + c > (21+sqrt(7))/8.
+```
+
+This is already above the left-construction cap.  If `mu` is the root in
+`(0,1)` of
+
+```text
+1/mu + sqrt(1-mu^2) = 2,
+```
+
+then `mu<1497/2000`: after the usual positive squaring, the residual at
+`1497/2000` is
+
+```text
+10229338081/16000000000000 > 0.
+```
+
+Moreover
+
+```text
+(21+sqrt(7))/8
+  > 2 + 1497/2000 + (sqrt(2)-1)/2;
+```
+
+twice squaring the equivalent inequality
+`753/250+sqrt(7)>4sqrt(2)` leaves the positive rational
+
+```text
+1263418919/3906250000.
+```
+
+This explains the stable numerical floor near `2.977` for that active chart
+without turning the numerical scout into evidence for the remaining charts.
+
 There is also a sharp sign filter.  An axis component whose strict
 left-to-right side-contact offsets all have one sign can be tilted by
 
