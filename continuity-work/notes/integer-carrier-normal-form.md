@@ -291,6 +291,43 @@ column, so all columns would be full; the full-column exclusion would then
 leave no outside center, contradicting the required `s >= 1`.  Thus every
 possible jump has threshold height at least `1`.
 
+At width `q = 2`, the next whole height band is also excluded.  The reusable
+geometric input is this: if an arbitrary square has positive clearance from
+an axis square, their horizontal center gap lies in `[1/2,1]`, and the second
+center is above the first, then the vertical gap is at least
+
+```text
+F(d) = 1/2 + sqrt(d (1 - d)).
+```
+
+This sharp sign-free bound follows by checking the coordinate axes and the
+two axes of the rotated square; in particular it is always at least `1/2`.
+
+A full middle carrier column then gives a sharp one-dimensional capacity
+argument.  On either side, let `A` be the axis carrier centers in the boundary
+column and `B` the outside centers in the outer half-slab.  The `A-A` gaps are
+at least `1`, the `A-B` gaps at least `1`, the `B` gaps from the full middle
+sequence at least `1/2`, and the `B-B` vertical gaps at least `sqrt(3)/2`.
+Floor-counting the complementary intervals shows
+
+```text
+|A| + |B| <= r + 1.
+```
+
+Applying this on both sides would give outside count at most total carrier
+deficit, contradicting the arithmetic excess.  Hence the middle column of a
+width-two jump carrier is never full.
+
+When `r = 1`, every column has capacity two.  The remaining carrier profiles
+can be classified completely.  Singleton endpoint profiles squeeze by rigid
+rotation; the only bracketed four-square tree has a strict leaf-opening
+deformation; the `2-2-1` and `1-2-2` profiles have a forbidden full middle
+column; and the `2-1-2` double star, together with the two required outside
+squares, forces center height at least `2` by the short-gap separation bound.
+The full `2-2-2` profile leaves no slab for an outside center.  Therefore a
+jump at width `2` must have threshold height at least `2`; in particular the
+candidate `k = 7,8` band is continuous there.
+
 There is also a sharp sign filter.  An axis component whose strict
 left-to-right side-contact offsets all have one sign can be tilted by
 

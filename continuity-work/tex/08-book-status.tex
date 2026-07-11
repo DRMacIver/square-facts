@@ -573,6 +573,359 @@ squares gives the asserted count.  The final statement is the case
 \(e-d\geq1\).
 \end{proof}
 
+\begin{lemma}[Separation from an axis square across a short horizontal gap]
+\label{lem:axis-square-short-horizontal-gap}
+Let an axis-parallel unit square and an arbitrary unit square have positive
+clearance.  Suppose that, after reflections, their center difference is
+\((d,e)\), where
+\[
+  \frac12\leq d\leq1,
+  \qquad e\geq0.
+\]
+Then, throughout the whole interval,
+\[
+  e\geq F(d):=\frac12+\sqrt{d(1-d)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Reduce the absolute value of the angle of the second square modulo \(\pi/2\)
+to \(0\leq\theta\leq\pi/4\).  Put
+\[
+  c=\cos\theta,
+  \qquad s=\sin\theta,
+  \qquad R=\frac{1+c+s}{2}.
+\]
+Put \(a=2d-1\in[0,1]\).  If the signed angle is \(+\theta\), the only
+separating-axis branch that can give vertical separation below \(1\) is
+\[
+  e\geq
+  \frac{R-dc}{s}
+  =\frac12+\frac{1-ac}{2s}.
+\]
+The Cauchy--Schwarz inequality gives
+\[
+  ac+s\sqrt{1-a^2}\leq1,
+\]
+so this branch is at least
+\[
+  \frac{1+\sqrt{1-a^2}}2=F(d).
+\]
+
+If the signed angle is \(-\theta\), the only branch that can do better than
+vertical separation \(1\) is instead
+\[
+  e\geq
+  \frac{R-ds}{c}
+  =\frac12+\frac{1-as}{2c}.
+\]
+The same calculation, with sine and cosine interchanged, again gives the
+minimum \(F(d)\).  All other separating-axis branches give \(e\geq1\) or are
+impossible for \(d\leq1\).  The case \(\theta=0\) follows directly; positive
+clearance excludes a horizontal side contact.
+\end{proof}
+
+\begin{lemma}[Side capacity next to a full middle column]
+\label{lem:width-two-side-capacity-at-full-middle-column}
+Consider the carrier normal form of a discontinuity at \(q=2\), of height
+\(H<r+1\), and suppose that its middle column \(x=1\) is full.  Fix one
+boundary column.  If that column contains \(n\) carrier centers and its outer
+half-slab contains \(p\) centers outside the spanning carrier union, then
+\[
+  n+p\leq r+1.
+\]
+Consequently the middle carrier column cannot be full.
+\end{lemma}
+
+\begin{proof}
+Reflect horizontally and take the boundary column to be \(x=0\).  Let \(M\)
+be the \(r+1\) carrier centers in column \(1\), let \(A\) be the \(n\)
+carrier centers in column \(0\), and let \(B\) be the \(p\) outside centers
+in \(0\leq x<1/2\).  If \(n+p\leq r+1\) there is nothing to prove.  Otherwise
+discard centers from \(B\), if necessary, so that \(n+p=r+2\).
+
+Project the three sets to their vertical coordinates.  Centers within \(M\)
+or within \(A\) are separated by at least \(1\).  A center of \(A\) and one
+of \(B\) are also vertically separated by at least \(1\), by the open-incircle
+argument in the proof of
+Corollary~\ref{cor:full-carrier-columns-exclude-outside-centers}.  A center of
+\(B\) and one of \(M\) are vertically separated by at least \(1/2\), by
+Lemma~\ref{lem:axis-square-short-horizontal-gap}.  Finally, two centers of
+\(B\) have horizontal difference less than \(1/2\), so their incircles give
+vertical separation greater than
+\[
+  u=\frac{\sqrt3}{2}.
+\]
+Translate vertically to the interval \([0,H]\), and list
+\[
+  B=\{b_1<\cdots<b_p\}.
+\]
+Put
+\[
+  e_0=b_1,
+  \qquad e_p=H-b_p,
+  \qquad g_i=b_{i+1}-b_i\quad(1\leq i<p).
+\]
+The maximum number of mutually \(1\)-separated points that can avoid the open
+radius-\(1/2\) intervals about the \(b_i\) is
+\[
+  K=\floor{e_0+\frac12}+\floor{e_p+\frac12}
+    +\sum_{i=1}^{p-1}\floor{g_i}.
+\]
+Thus \(K\geq r+1\), because it must accommodate \(M\).  The corresponding
+capacity outside the open radius-\(1\) intervals is
+\[
+  C=\floor{e_0}+\floor{e_p}
+    +\sum_{i=1}^{p-1}\max\{0,\floor{g_i}-1\},
+\]
+and \(C\geq n\), because it must accommodate \(A\).
+
+Let \(\delta\in\{0,1,2\}\) count the endpoints at which
+\(\floor{e+1/2}=\floor e+1\), and let
+\[
+  h=\#\{i:\floor{g_i}=0\}.
+\]
+Since there are \(p-1-h\) internal gaps with positive floor, the two capacity
+formulas give
+\[
+  C=K-(p-1-h)-\delta.
+\]
+Consequently
+\[
+  K\geq n+p-1+\delta-h=r+1+\delta-h,
+\]
+as well as \(K\geq r+1\).
+
+An endpoint gap contributing \(k\) to \(K\) has length at least \(k\), or
+at least \(k-1/2\) when it is one of the \(\delta\) exceptional endpoints.
+An internal gap has length at least its positive floor, while a zero-floor
+gap has length at least \(u\).  Therefore
+\[
+  H=e_0+e_p+\sum_i g_i
+  \geq K-\frac\delta2+hu.
+\]
+If \(h\geq\delta\), the bound \(K\geq r+1\) and \(u>1/2\) give
+\(H\geq r+1\).  If \(h<\delta\), use the stronger bound on \(K\) to get
+\[
+  H\geq r+1+\frac\delta2-h(1-u)>r+1.
+\]
+Both conclusions contradict \(H<r+1\).
+
+It remains to deduce the final assertion.  If the middle column were full,
+its slab would split every outside center between the two outer half-slabs.
+Write \(d_0,d_2\) for the deficits of the boundary columns and
+\(p_0,p_2\) for the corresponding outside counts.  Applying the result just
+proved on each side gives
+\[
+  p_0\leq d_0,
+  \qquad
+  p_2\leq d_2.
+\]
+But Corollary~\ref{cor:full-carrier-columns-exclude-outside-centers} gives
+\[
+  p_0+p_2=d_0+d_2+s
+\]
+with \(s\geq1\), a contradiction.
+\end{proof}
+
+\begin{lemma}[A four-square bracketed star opens]
+\label{lem:four-square-bracketed-star-opens}
+Suppose four axis-parallel unit squares have centers
+\[
+  (0,-\alpha),\quad (0,\beta),\quad (1,0),\quad (2,\rho),
+\]
+where
+\[
+  0<\alpha,\beta<1,
+  \qquad \alpha+\beta>1,
+  \qquad -\alpha<\rho<\beta.
+\]
+The three pairs in adjacent columns are in side contact.  This four-square
+packing admits an arbitrarily small deformation with horizontal center span
+strictly below \(2\).  The deformation opens every old side contact to first
+order.
+\end{lemma}
+
+\begin{proof}
+For a side contact directed from left to right, let \(q\in(-1,1)\) be its
+vertical center offset and put \(d=1-|q|\).  If the relative horizontal
+velocity is \(\Delta\) and the two angular velocities are
+\(\omega_i,\omega_j\), the two separating side-axis branches have first
+derivatives
+\[
+  \Delta
+  +\frac{q+\sigma d}{2}\omega_i
+  +\frac{q-\sigma d}{2}\omega_j,
+  \qquad \sigma\in\{-1,1\}.
+\]
+Fixing the angular velocity \(w\) at one endpoint and optimizing over the
+other, both derivatives can be made strictly positive without restriction if
+\(|q|>1/2\).  If \(|q|\leq1/2\), they can be made strictly positive exactly
+when
+\[
+  \Delta+qw>0.
+\]
+Indeed, in the first case the two coefficients of the free angular velocity
+have the same strict sign; in the second they have opposite signs and their
+maximin occurs when the two angular velocities agree.
+
+Give both left centers horizontal velocity \(1\), the right center velocity
+\(0\), and the middle center velocity \(t\); give the middle square angular
+velocity \(w\).  The only possible restrictions are
+\[
+  t>1-\alpha w\quad(\alpha\leq1/2),
+  \qquad
+  t>1+\beta w\quad(\beta\leq1/2),
+  \qquad
+  t<\rho w\quad(|\rho|\leq1/2).
+\]
+At most one of the first two restrictions occurs.  If \(\alpha\leq1/2\),
+choose \(w\) large and positive; the first and third bounds are compatible
+because \(\rho> -\alpha\).  If \(\beta\leq1/2\), choose \(w\) large and
+negative; compatibility follows from \(\rho<\beta\).  If both
+\(\alpha,\beta>1/2\), choose \(w,t\) to meet the third bound, if it occurs.
+The remaining angular velocities can then make all six branch derivatives
+strictly positive.
+
+The same-column gap \(\alpha+\beta\) is strictly greater than \(1\), and all
+other noncontacts have positive clearance.  Hence these first-order choices
+integrate for sufficiently small positive time to an actual packing.  Its
+left exposed centers move inward at speed \(1\), its right exposed center is
+fixed, and its horizontal span therefore decreases.
+\end{proof}
+
+\begin{corollary}[No width-two jump in the second height band]
+\label{cor:no-width-two-jump-in-second-height-band}
+If \(\mathcal T_k\) is discontinuous at \(2\), then
+\[
+  \mathcal T_k(2)\geq2.
+\]
+Equivalently, the two arithmetically possible cases
+\[
+  k=7\quad\hbox{or}\quad k=8,
+  \qquad 1\leq\mathcal T_k(2)<2,
+\]
+cannot be jumps.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:integer-wall-jump-height-at-least-one}, a jump cannot
+have lower endpoint below \(1\).  Suppose, then, that its lower endpoint lies
+in \([1,2)\).  In the notation of
+Corollary~\ref{cor:integer-wall-shelf-normal-form}, this says \(q=2\),
+\(r=1\), and
+\[
+  k=3(r+1)+s=6+s,
+  \qquad s\in\{1,2\}.
+\]
+Choose the strict carrier normal form of height \(H<2\), and let \(A\) be
+the union of its spanning components.  Each of the three carrier columns
+contains at most two centers.
+
+First suppose that \(A\) has two spanning components.  Capacity forces each
+component to have one center in every column.  A rigid rotation of such a
+component through a small angle \(\theta\) has width
+\[
+  2\cos\theta+(y_L-y_R)\sin\theta,
+\]
+where \(y_L,y_R\) are its two endpoint heights.  Choose the sign of \(\theta\)
+to make the linear term nonpositive; equality is handled by the negative
+quadratic term.  Rotate the two positively separated components independently
+and move every nonspanning component inward.  This squeezes the whole packing,
+contrary to global width minimality.  The same argument handles a single
+spanning component with profile \(1\!-!1\!-!1\), and also the
+\(1\!-!2\!-!1\) profile because its exposed endpoint sets are singletons.
+
+A four-square spanning component has one of the profiles
+\[
+  2\!-!1\!-!1,
+  \qquad 1\!-!2\!-!1,
+  \qquad 1\!-!1\!-!2.
+\]
+The middle profile was just handled.  In either remaining profile, rigid
+rotation squeezes unless the two heights at the doubled endpoint strictly
+bracket the singleton height at the other endpoint.  In that last case the
+component has exactly the form of
+Lemma~\ref{lem:four-square-bracketed-star-opens}.  Its strict contact-opening
+deformation survives all positive intercomponent clearances and again
+squeezes the whole packing.
+
+A five-square spanning component has profile
+\[
+  2\!-!2\!-!1,
+  \qquad 2\!-!1\!-!2,
+  \qquad 1\!-!2\!-!2.
+\]
+The first and last profiles have a full middle column, contrary to
+Lemma~\ref{lem:width-two-side-capacity-at-full-middle-column}.  It remains to
+exclude the double-star profile \(2\!-!1\!-!2\).
+
+Write its middle center as \((1,m)\), its left endpoint heights as
+\(a_L<b_L\), and its right endpoint heights as \(a_R<b_R\).  Connectivity
+and the strict same-column gaps give
+\[
+  a_L,a_R<m<b_L,b_R,
+  \qquad b_L-a_L>1,
+  \qquad b_R-a_R>1.
+\]
+The two boundary columns are full, so every center outside \(A\) lies in the
+middle slab \(1/2<x<3/2\).  The middle axis square forces each such center to
+have vertical distance at least \(1\) from \(m\).  Since \(H<2\), all outside
+centers lie on the same side of \(m\).  There are at least
+\(k-|A|\geq2\) of them; reflect vertically and choose two above the star,
+\[
+  P_i=(x_i,y_i),
+  \qquad x_1\leq x_2.
+\]
+
+Put \(a=\min\{a_L,a_R\}\), and set
+\[
+  d_i=\begin{cases}
+    x_i,&x_i\leq1,\\
+    2-x_i,&x_i\geq1.
+  \end{cases}
+\]
+Thus \(d_i\in[1/2,1]\).  Compare \(P_i\) with the upper leaf on the
+corresponding side.  Since that leaf lies more than one unit above \(a\),
+Lemma~\ref{lem:axis-square-short-horizontal-gap} gives
+\[
+  y_i>a+1+F(d_i).
+\]
+
+Write \(\Delta=x_2-x_1\).  The two incircles give vertical separation at
+least
+\[
+  \eta=\sqrt{1-\Delta^2}.
+\]
+Consequently the higher of \(P_1,P_2\) lies strictly above
+\[
+  a+1+\min\{F(d_1),F(d_2)\}+\eta.
+\]
+We claim that the last two terms sum to at least \(1\).  If
+\(\Delta\leq1/2\), this follows from
+\(F(d_i)\geq1/2\) and \(\eta\geq\sqrt3/2\).  If
+\(\Delta>1/2\), the two points lie on opposite sides of \(x=1\).  Put
+\[
+  A=\max_i(2d_i-1),
+  \qquad S=(2d_1-1)+(2d_2-1)=2(1-\Delta).
+\]
+Then
+\[
+  \eta=\sqrt{S-\frac{S^2}{4}}\geq\frac S2\geq\frac A2,
+\]
+whereas
+\[
+  1-\min_iF(d_i)
+  =\frac{1-\sqrt{1-A^2}}2\leq\frac A2.
+\]
+This proves the claim.  The higher outside center therefore lies strictly
+more than two units above \(a\), contradicting \(H<2\).
+
+Finally, a six-square carrier fills all three columns.  The full-column slabs
+then leave no outside center, whereas \(k\geq7\).  This exhausts every carrier
+profile and proves the corollary.
+\end{proof}
+
 \begin{corollary}[A carrier backbone must contain a mixed zigzag]
 \label{cor:carrier-backbone-mixed-zigzag}
 In the carrier normal form of a discontinuity, some spanning contact
@@ -699,7 +1052,9 @@ for \(k\leq4\), by Propositions~\ref{prop:first-two-global-thresholds},
 cannot occur at width at most \(1\), by
 Theorem~\ref{thm:thresholds-continuous-up-to-unit-width}; it cannot have
 threshold height below \(1\), by
-Corollary~\ref{cor:integer-wall-jump-height-at-least-one}; and it cannot be
+Corollary~\ref{cor:integer-wall-jump-height-at-least-one}; at width \(2\), its
+threshold height must in fact be at least \(2\), by
+Corollary~\ref{cor:no-width-two-jump-in-second-height-band}; and it cannot be
 explained by an axis-parallel threshold packing or an integer-grid capacity
 point, by Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} and
 Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps}.
