@@ -283,9 +283,18 @@ If \(|\Delta x|<1\), disjointness of the two old axis-parallel squares forces
   >s-|r|>1.
 \]
 So the two new axis-parallel squares cannot have a vertical-side contact.
-It follows that every contact in the new packing satisfies
+Choose the carrier parameters away from the finitely many equations
 \[
-  |\Delta x|=1.
+  |r\Delta x+s\Delta y|=1
+\]
+belonging to pairs with \(|\Delta x|=1\); the strict carrier inequalities
+are open, so this generic choice can still be made arbitrarily close to the
+identity.  Put \(\Delta y'=r\Delta x+s\Delta y\).  It follows that every
+contact in the new packing satisfies
+\[
+  |\Delta x|=1,
+  \qquad
+  |\Delta y'|<1.
   \tag{2}\label{eq:surviving-carrier-contact-step}
 \]
 
@@ -1392,7 +1401,7 @@ clearance from \(A\) makes its vertical distance from each leaf strictly
 greater than \(1\).  It cannot lie between the two leaves: that would make
 their gap greater than \(2\), although both contact \(M\).  Thus a deficient
 boundary cell of type \(P\) or \(S\) is in \(I_0\), below both leaves, or in
-\(I_2\), above both.  In the first case its two leaves occupy \(I_1,I_2\)),
+  \(I_2\), above both.  In the first case its two leaves occupy \(I_1,I_2\),
 and in the second they occupy \(I_0,I_1\).
 
 Second, a middle \(P\)-cell lies in an extreme row.  Its two centers have
@@ -1526,6 +1535,137 @@ If \(\mathcal T_{11}\) had a jump at \(2\), the shelf normal form would make
 its lower endpoint nonintegral, hence strictly below \(3\), and the case
 just excluded would apply.  Therefore \(\mathcal T_{11}\) is continuous at
 \(2\).
+\end{proof}
+
+\begin{lemma}[A split middle cell cannot have both endpoints on one side]
+\label{lem:one-sided-cpc-row-impossible}
+Let two axis-parallel carrier squares have centers \((0,l)\) and \((2,r)\).
+Let two further unit squares be such that all four squares have pairwise
+disjoint interiors and the two further squares are positively clear of the
+carrier squares.  Suppose their centers lie in the middle slab
+\(1/2\leq x\leq3/2\), and all four centers lie in one horizontal band of
+height strictly less than \(1\).  The two carrier centers cannot both lie
+weakly above the other two centers, and they cannot both lie weakly below
+them.
+\end{lemma}
+
+\begin{proof}
+Write the two middle-slab centers in increasing horizontal order as
+\[
+  P_1=(x_1,y_1),
+  \qquad P_2=(x_2,y_2).
+\]
+Exactness of \(\mathcal T_3(1)=1\), applied to the triples containing the
+left and right carrier centers, gives
+\[
+  x_1<1<x_2.
+\]
+Put
+\[
+  d_1=x_1,
+  \qquad d_2=2-x_2,
+  \qquad \eta=\sqrt{1-(x_2-x_1)^2}.
+\]
+Thus \(d_1,d_2\in[1/2,1]\), and the two incircles give
+\[
+  |y_2-y_1|\geq\eta.
+\]
+The scalar calculation in
+\eqref{eq:middle-pair-end-row-bound} gives
+\[
+  \min\{F(d_1),F(d_2)\}+\eta\geq1.
+\]
+
+Suppose both carrier centers lie above both middle centers.  Compare the
+higher middle center with the carrier on its corresponding side.  Positive
+clearance and Lemma~\ref{lem:axis-square-short-horizontal-gap} put vertical
+distance at least \(F(d_i)\) between them.  The lower middle center is a
+further distance at least \(\eta\) below.  The four-center vertical span is
+therefore at least \(1\), contrary to the band hypothesis.  Vertical
+reflection handles two carrier centers below the middle pair.
+\end{proof}
+
+\begin{corollary}[A ten-square width-two jump needs nonsharp deficit]
+\label{cor:ten-square-width-two-jump-needs-nonsharp-deficit}
+If \(\mathcal T_{10}\) is discontinuous at \(2\), then every strict carrier
+normal form for its jump shelf has total carrier deficit
+\[
+  D\geq2.
+\]
+Equivalently, the sharp case \(D=s=1\) is impossible.
+\end{corollary}
+
+\begin{proof}
+For \(k=10\) in the third height band, the shelf arithmetic has \(r=2\) and
+  \(s=1\).  Suppose \(D=s=1\).  The interior-deficit bound forces
+\[
+  (d_0,d_1,d_2)=(0,1,0).
+\]
+Both boundary columns are full, the middle carrier column contains two
+centers, and its slab contains exactly two outside centers.  Write the center
+  height as \(H=2+t\), where \(0\leq t<1\).  Color the two outside centers
+  differently.  The two middle carriers together with either outside center
+  are vertically \(1\)-separated, so each of these two virtual layers has
+  one center in each of the three floor rows.  A middle carrier has the same
+  rank in both layers, since different rank bands are disjoint.  Hence the
+  two colors occupy the same missing rank.  The three floor-row words are
+  therefore two \(CCC\) rows and one \(CPC\) row, exactly as in the equality
+  rank-layer argument of
+  Corollary~\ref{cor:no-sharp-width-two-maximal-excess}.  Let \(h\) be the
+  rank of the split row.
+
+Suppose first that \(h=0\).  Write \(c<d\) for the two middle carrier
+heights, in ranks \(1\) and \(2\).  Positive clearance in the middle slab
+puts both outside centers strictly below \(c-1\).  A boundary rank-zero
+carrier cannot contact \(d\), because their ranks differ by two and their
+vertical gap is at least \(2-t>1\).  Every boundary carrier belongs to a
+spanning component and carrier contacts change column by one, so each
+rank-zero boundary carrier must contact \(c\).  Both have height at least
+\(c-1\), and hence both lie above the outside pair.  This contradicts
+Lemma~\ref{lem:one-sided-cpc-row-impossible}.  The case \(h=2\) is the
+vertical reflection.
+
+It remains to take \(h=1\).  Let the two middle carrier heights be \(c\) in
+rank \(0\) and \(d\) in rank \(2\).  The two outside centers lie in the
+middle slab between them.  Positive clearance gives
+\[
+  y>c+1,
+  \qquad y<d-1
+\]
+for each, and therefore
+\[
+  d-c>2.
+\]
+
+If the carrier union is connected, its contact graph is bipartite between
+the two middle centers and the boundary leaves.  A simple path from \(c\) to
+\(d\) therefore has the form
+\[
+  c\;\text{--}\;\hbox{boundary leaf}\;\text{--}\;d.
+\]
+Both contacts have vertical offset at most \(1\), giving \(d-c\leq2\),
+contrary to the preceding inequality.
+
+Otherwise there are exactly two spanning carrier components, one containing
+each middle center.  The rank-zero boundary leaves belong to the component of
+\(c\), and the rank-two leaves to the component of \(d\).  If the two
+rank-one boundary leaves split between the components, each component has
+profile \(2\!-\!1\!-\!1\) or \(1\!-\!1\!-\!2\).  The rotation or
+bracketed-star deformation used in
+Corollary~\ref{cor:no-width-two-jump-in-second-height-band} squeezes both
+components independently.  After making the deformations sufficiently small,
+their mutual clearance and the outside pair's positive clearance permit small
+horizontal translations placing both component intervals inside one common
+interval of width strictly less than \(2\); move every remaining nonspanning
+component inward as well.  This contradicts global width minimality.
+
+If both rank-one leaves belong to the same component, the two profiles are a
+\(2\!-\!1\!-\!2\) double star and a \(1\!-\!1\!-\!1\) path.  If the star is
+centered at \(c\), the middle outside pair lies above it, but
+\eqref{eq:middle-pair-end-row-bound} forces such a pair into rank \(2\), not
+rank \(1\).  If the star is centered at \(d\), the reflected estimate
+\eqref{eq:middle-pair-reflected-end-row-bound} forces the pair into rank
+\(0\).  Both alternatives are impossible.  This exhausts the sharp case.
 \end{proof}
 
 \begin{corollary}[A carrier backbone must contain a mixed zigzag]
@@ -1664,9 +1804,11 @@ height band, by
 Corollary~\ref{cor:no-sharp-width-two-maximal-excess}; moreover
 \(\mathcal T_{11}\) is continuous at width \(2\), so the only remaining
 third-band candidate there is \(k=10\), by
-Corollary~\ref{cor:eleven-square-threshold-continuous-at-width-two}; and it
-cannot be explained by an axis-parallel threshold packing or an integer-grid
-capacity point, by
+Corollary~\ref{cor:eleven-square-threshold-continuous-at-width-two}; any such
+ten-square jump must have carrier deficit at least \(2\), by
+Corollary~\ref{cor:ten-square-width-two-jump-needs-nonsharp-deficit}; and a
+jump cannot be explained by an axis-parallel threshold packing or an
+integer-grid capacity point, by
 Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} and
 Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps}.
 

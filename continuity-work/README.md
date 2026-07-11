@@ -35,8 +35,9 @@ research driver, but they are not book content.
   of jump heights below `1` (and below `2` at width `2`), the exclusion of
   maximal excess throughout the second height band, the all-height exclusion
   of sharp maximal excess at width `2`, continuity of the eleven-square
-  threshold at width `2`, the universal affine-carrier obstruction, and the
-  precise status of the general question.
+  threshold at width `2`, exclusion of the sharp ten-square carrier there,
+  the universal affine-carrier obstruction, and the precise status of the
+  general question.
 
 ## Research-Archive Modules
 
