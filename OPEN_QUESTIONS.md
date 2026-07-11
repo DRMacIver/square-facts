@@ -62,7 +62,7 @@ Current theorem status:
 - A discontinuity is equivalent to a positive flat interval and to a
   positive-width global minimizer of horizontal center span that leaves slack
   in its vertical-span cap.
-- `T_k` is continuous for `k <= 8`.
+- `T_k` is continuous for `k <= 9`.
 - Every `T_k` is continuous on `[0,1]`, with exact formulas on the two strip
   subranges recorded in the book.
 - Every possible discontinuity is at a positive integer width, hence at an
@@ -73,6 +73,8 @@ Current theorem status:
 - Axis-parallel threshold packings cannot produce jumps.  Nor can a point
   satisfying the integer-grid capacity hypothesis
   `k <= (floor(a)+1)(floor(T_k(a))+1)`.
+- In the second height band, the two largest arithmetic-excess cases are
+  impossible.  Consequently `T_10` can jump only at width `2`.
 
 The general question is still open, now only at integer widths.  The former
 book-sized contact-stress development and the atlas jump campaigns did not
@@ -85,10 +87,9 @@ relocating the positively separated squares around it; continuity of a
 lower-count threshold does not by itself keep the replacement in the same
 configuration-space component.
 
-The cardinality-minimal unresolved possibility is `T_9` at width `3`, in the
-second height band.  The most mature finite attack is nevertheless `T_10` at
-width `2`: the current carrier audit reduces it to a small family of row and
-contact types.  If `mu` solves
+The cardinality-minimal unresolved threshold is `T_10`, and its only possible
+jump is at width `2` in the third height band.  The current carrier audit
+reduces this case to a small family of row and contact types.  If `mu` solves
 `1/mu + sqrt(1 - mu^2) = 2` in `(1/sqrt(2), 3/4)`, put
 `gamma = sqrt(1 - mu^2)` and
 `H_* = 3/2 + 3 mu/2 + gamma/2 = 2.9540412171...`.  The focused target is to
@@ -124,7 +125,7 @@ question.
 
 Chapter `threshold_continuity` proves the compactness/right-continuity
 principle, semialgebraic finiteness of the jump set for each fixed `k`,
-continuity for `k <= 8`, two all-`k` exact strip ranges, and several local
+continuity for `k <= 9`, two all-`k` exact strip ranges, and several local
 squeezing criteria.  The main clean route is now the global center-span squeeze
 conjecture: every finite packing with center spans `(a,b)` should be
 replaceable, for every `epsilon > 0`, by a packing of the same cardinality with

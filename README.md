@@ -14,7 +14,7 @@ See `TODO.md` for current follow-up tasks and verification commands.
   are included inside the \(\Nmax=2\) and \(\Nmax=3\) chapters; the latter
   proves the complete fourth-center strip threshold with reproducible exact
   Bernstein certificates.  The threshold chapter proves continuity through
-  \(k=8\) and reduces every remaining jump to a positive integer width.
+  \(k=9\) and reduces every remaining jump to a positive integer width.
 - `SquareFacts/Basic.lean` contains the checked Lean formalization of the
   finite score bookkeeping lemma used by the note, plus the integer grid
   cardinality for the sharpness construction.
