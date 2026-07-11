@@ -2040,3 +2040,82 @@ at `q`, so a width just below `q` already carries `k-1` squares below height
 `y`.  Thus a first counterexample would be a genuine one-square birth at an
 integer width.  This is sharper than an arbitrary atlas step, but it still
 does not identify how to insert or rehouse that last square.
+
+### The exact scale facet at a first birth
+
+For `n >= 2`, let `Lambda_n(A,B)` be the largest common side length of `n`
+congruent, independently oriented squares whose centers lie in `R_(A,B)`.
+Rescaling the whole plane gives
+
+```text
+Lambda_n(A,B) >= lambda
+    iff
+N_max(A/lambda, B/lambda) >= n.
+```
+
+The one-square-birth statement has the following stronger uniform form.
+Suppose again that `k` is the least discontinuous threshold, with integer jump
+width `q` and shelf `[b,c)`.  Fix a compact shelf interval
+
+```text
+[B,Y] subset (b,c).
+```
+
+Then there are `eta > 0` and `lambda_0 > 1` such that throughout the left
+collar
+
+```text
+q - eta < x <= q,       B <= t <= Y,
+```
+
+one has
+
+```text
+Lambda_k(x,t) = x/q,
+Lambda_(k-1)(x,t) >= lambda_0 > 1.
+```
+
+Indeed, a unit `k`-packing in `R_(q,b)` exists.  Homothetically scaling it by
+`x/q` gives squares of side `x/q` in `R_(x,bx/q)`, and
+`bx/q <= b < B <= t`.  Hence `Lambda_k(x,t) >= x/q`.
+
+For the reverse inequality, choose `eta` small enough that `x > qY/c`
+whenever `q-eta < x <= q`.  If squares of some common side
+`lambda > x/q` fitted in `R_(x,t)`, rescaling them to unit side would give a
+unit `k`-packing in a rectangle of dimensions
+
+```text
+x/lambda < q,
+t/lambda < tq/x <= Yq/x < c.
+```
+
+This contradicts the shelf's lower-left exclusion.  Thus
+`Lambda_k(x,t) <= x/q`, proving the exact formula.  A first counterexample
+would therefore force a genuine two-dimensional planar facet of the
+`k`-square scale function, not merely the pointwise equality
+`Lambda_k(q,t) = 1`.
+
+For the uniform lower-count gap, minimality of `k` makes `T_(k-1)` continuous,
+while `T_(k-1)(q) <= b < B`.  The function
+
+```text
+lambda * T_(k-1)(x/lambda)
+```
+
+is continuous near `(x,lambda)=(q,1)` and has value less than `B` there.
+Choose `lambda_0 > 1` close enough to `1`, and then decrease `eta`, so that
+
+```text
+lambda_0 * T_(k-1)(x/lambda_0) < B
+```
+
+for every `q-eta < x <= q`.  A threshold-realizing unit `(k-1)`-packing at
+width `x/lambda_0`, scaled by `lambda_0`, gives `(k-1)` squares of side
+`lambda_0` in `R_(x,B)`, hence also in every `R_(x,t)` with `t >= B`.
+
+This isolates the remaining difficulty sharply: one must rule out an exact
+linear `k`-scale facet even though deleting one square moves the *global*
+lower-count scale a fixed positive distance above it.  The strict gap alone
+does not put the deleted subpacking in the same configuration-space component
+as a larger `(k-1)`-packing, so it does not by itself supply a
+removal-and-reinsertion proof.
