@@ -1029,17 +1029,146 @@ incircle gaps would give a row height at least
 sqrt(1-a^2) + sqrt(1-b^2) >= 1.
 ```
 
-The sharp candidate in the remaining phase has
+The remaining `SPC` inequality has a shorter orientation-free proof than the
+sharp selected-axis calculation suggests.  Put
 
 ```text
-x^5 + 2x^4 + x^3 - 3x^2 + 4x - 1 = 0,
-t = (1-x+2x^2)/(1-x^2),
+C = 1913/2000.
 ```
 
-with the small root `x = 0.308959...` and `t = 0.975023...`.  Proving that
-this selected-axis family is the global flat-roof minimum, or merely proving
-`t>23/24`, is the remaining exact `SPC` inequality.  The latter weaker bound
-already beats the explicit left construction.
+We claim that every flat-roof `SPC` configuration has `t>C`.  Suppose instead
+that `t<C`, and put `c=2-x_P`.  Thus `1/2<=c<=1`.  Short-gap separation of
+the low-right square from the stacked carrier gives `F(c)<C`.  On the other
+hand
+
+```text
+F(7/10) > C,
+```
+
+because, after subtracting `1/2` and squaring, the positive difference is
+
+```text
+(7/10)(3/10) - (C-1/2)^2 = 6431/4000000.
+```
+
+The function `F` is decreasing on `[1/2,1]`, so `c>7/10` and hence
+`x_P<13/10`.  Put
+
+```text
+d = min(x_Q-x_S, x_P-x_Q).
+```
+
+Since `x_S>=0`,
+
+```text
+d <= (x_P-x_S)/2 < 13/20.                            (14)
+```
+
+Let the high middle square have frame angle `beta`, and write
+
+```text
+sigma = |cos(beta)|+|sin(beta)|,       rho = 1/(2 sigma).
+```
+
+Then `1<=sigma<=sqrt(2)` and
+
+```text
+sqrt(2)/4 <= rho <= 1/2.
+```
+
+The high square contains the axis-parallel square of half-side `rho`: every
+point `(x,y)` with `|x|,|y|<=rho` has absolute projection at most
+`rho sigma=1/2` on either side axis.  The nearer of the two low squares
+contains the open radius-`1/2` disk about its center.  Combining this with
+(14), the vertical gap `g` from that low center to the high center satisfies
+
+```text
+g > rho + sqrt(1/4-(13/20-rho)^2).                    (15)
+```
+
+Indeed, if the horizontal gap is at most `rho`, the stronger bound is
+`g>=rho+1/2`; otherwise (15) is the rounded-corner distance from the
+contained axis square, and its right side decreases with the horizontal gap.
+
+The three roof squares form one solid horizontal bar.  The high square must
+lie physically below it, so its roof gap is at least
+
+```text
+(1+sigma)/2.
+```
+
+Its lower neighbour has nonnegative height.  Adding this roof gap to (15)
+therefore gives
+
+```text
+t > Psi(rho)
+  := rho + sqrt(1/4-(13/20-rho)^2) + 1/(4rho) - 1/2.  (16)
+```
+
+It remains only a one-variable rational check that `Psi(rho)>C`.  Enlarge
+the interval slightly to
+
+```text
+7/20 <= rho <= 1/2;
+```
+
+the left inclusion follows from `sqrt(2)>7/5`.  Put
+
+```text
+B = 2913/2000 - rho - 1/(4rho).
+```
+
+This is positive on the interval: its derivative is nonnegative there and
+`B(7/20)=5491/14000`.  We may therefore square the desired radical
+inequality.  After multiplying by the positive factor `250000*16*rho^2`, it
+reduces to
+
+```text
+Q(rho) = -8000000 rho^4 + 16852000 rho^3
+         -11175569 rho^2 + 2913000 rho - 250000 > 0.   (17)
+```
+
+Using the Bernstein convention displayed above, the degree-four coefficients
+of (17) on `[7/20,2/5]` are
+
+```text
+1208919/400,  305991/160,  2565247/2400,
+13363/20,      20924/25,
+```
+
+and on `[2/5,1/2]` they are
+
+```text
+20924/25,      58729/50,   2274151/600,
+387879/40,     76431/4.
+```
+
+Every coefficient is positive, proving (17), then (16), and finally the
+claim `t>C`.
+
+This is already above the explicit left-construction envelope.  If `mu` is
+the root of
+
+```text
+1/mu + sqrt(1-mu^2) = 2
+```
+
+and `delta=(sqrt(2)-1)/2`, then
+
+```text
+mu < 749/1000,       delta < 83/400,
+```
+
+so `mu+delta<C`.  For the first inequality, the function on the left is
+decreasing and its value at `749/1000` is below `2`; after isolating the
+square root and squaring, the positive gap is
+
+```text
+1725122001/561001000000.
+```
+
+The second is the elementary bound `sqrt(2)<283/200`.  Thus the known
+narrower construction globally replaces every flat-roof `SPC` survivor.
 
 There is also a sharp sign filter.  An axis component whose strict
 left-to-right side-contact offsets all have one sign can be tilted by
