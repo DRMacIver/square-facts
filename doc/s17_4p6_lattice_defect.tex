@@ -1221,6 +1221,142 @@ one double owner and fourteen singleton owners.  Both patterns satisfy
 \eqref{eq:collar-capability}; a completion theorem must use their actual
 frames and positions.
 
+\subsection{A solved low-defect subcase: parallel owners}
+
+The simplest apparent completion of one defect is a \(4\times4\) array of
+axis-parallel owners.  It is already impossible, for a reason which exposes
+the frame transport still missing in the general case.
+
+\begin{proposition}[One exception with axis-parallel owners]
+\label{prop:one-exception-axis-owners}
+Let
+\[
+  P_{ij}=((i+1)D,(j+1)D),\qquad 0\leq i,j\leq3.
+\]
+Suppose sixteen pairwise interior-disjoint axis-parallel unit squares
+\(Q_{ij}\) are contained in the side-\(L\) container and
+\(P_{ij}\in\operatorname{int}Q_{ij}\).  No further unit square can be a
+grid-free exception in one of the nine internal grid cells.
+\end{proposition}
+
+\begin{proof}
+Write \(o_{ij}=(x_{ij},y_{ij})\) for the center of \(Q_{ij}\).  For fixed
+\(j\), the vertical projections of \(Q_{ij}\) and \(Q_{i+1,j}\) both contain
+\((j+1)D\) in their interiors.  They must therefore be separated
+horizontally.  Their order cannot reverse, because ownership gives
+\[
+  x_{ij}-x_{i+1,j}
+  <((i+1)D+\tfrac12)-((i+2)D-\tfrac12)
+  =1-D<1.
+\]
+Thus \(x_{i+1,j}-x_{ij}\geq1\).  The same argument in columns gives
+\(y_{i,j+1}-y_{ij}\geq1\).  Chaining from both walls yields
+\begin{equation}\label{eq:axis-owner-boxes}
+  \frac12+i\leq x_{ij}\leq\frac{11}{10}+i,\qquad
+  \frac12+j\leq y_{ij}\leq\frac{11}{10}+j.
+\end{equation}
+
+Suppose an exception \(S\) occupies the cell with southwest grid point
+\(P_{k\ell}\), \(0\leq k,\ell\leq2\).  Reflecting in a container midline if
+necessary, write
+\[
+  u=(c,s),\qquad v=(-s,c),\qquad
+  0<\alpha\leq\frac\pi4,\qquad p=c+s,
+\]
+where \(c=\cos\alpha,s=\sin\alpha\), and put
+\[
+  H=\frac{1+p}{2}.
+\]
+The exception normal form, enlarged to its closure, is
+\begin{equation}\label{eq:axis-owner-exception}
+  z=m+t_1u+t_2v,\qquad
+  |t_1|,|t_2|\leq\rho,\qquad
+  \rho=\frac{Dp-1}{2},
+\end{equation}
+with \(25/23\leq p\leq\sqrt2\).
+
+Let \(o_{\rm SW},o_{\rm SE},o_{\rm NW},o_{\rm NE}\) be the four corner-owner
+centers.  From \eqref{eq:axis-owner-boxes}, every coordinate difference
+between \(m\) and the appropriate corner owner has its expected sign and
+absolute value between \(3/25\) and \(22/25\).  For example, on the left of
+the cell,
+\[
+  (k+\tfrac32)D-(\tfrac12+k)=\frac{22-2k}{25},
+  \qquad
+  (k+\tfrac32)D-(\tfrac{11}{10}+k)=\frac{7-2k}{25},
+\]
+and the right and vertical sides are symmetric.
+
+For an axis-parallel square and \(S\), every separating axis is one of
+\(e_x,e_y,u,v\), and the sum of supports on each is \(H\).
+Neither global axis can separate a corner owner from \(S\).  Indeed, for
+either signed global axis \(a\),
+\[
+  a\mathbin{\cdot}(z-o)
+  \leq\frac{22}{25}+\rho p,
+\]
+whereas
+\begin{align*}
+  \frac{22}{25}+\rho p-H
+  &=\frac{19}{50}+\frac{23}{50}p^2-p\\
+  &\leq\frac{13}{10}-\sqrt2<0.
+\end{align*}
+The quadratic is increasing on the relevant interval; at its other endpoint
+it equals \(-94/575\).
+
+At each corner there is exactly one signed exception axis pointing from that
+corner toward the cell center:
+\[
+\begin{array}{c|cccc}
+  \text{corner}&{\rm SW}&{\rm SE}&{\rm NW}&{\rm NE}\\ \midrule
+  \text{cellward axis}&u&v&-v&-u.
+\end{array}
+\]
+Every other signed exception axis has at least one coordinate with the wrong
+sign.  Its projection is at most \(22c/25+\rho\), which is below \(H\),
+since
+\[
+  H-\left(\frac{22}{25}c+\rho\right)
+  =1+\frac p{25}-\frac{22c}{25}\geq\frac3{25}.
+\]
+Thus the four cellward axes are forced:
+\[
+\begin{aligned}
+  u\mathbin{\cdot}(z-o_{\rm SW})&\geq H,&
+  v\mathbin{\cdot}(z-o_{\rm SE})&\geq H,\\
+  (-v)\mathbin{\cdot}(z-o_{\rm NW})&\geq H,&
+  (-u)\mathbin{\cdot}(z-o_{\rm NE})&\geq H.
+\end{aligned}
+\]
+Adding cancels \(z\) and gives
+\begin{equation}\label{eq:axis-owner-four-corner}
+  u\mathbin{\cdot}(o_{\rm NE}-o_{\rm SW})
+  +v\mathbin{\cdot}(o_{\rm NW}-o_{\rm SE})
+  \geq4H.
+\end{equation}
+
+Each signed coordinate difference on the left of
+\eqref{eq:axis-owner-four-corner} is at most \(8/5\), again by
+\eqref{eq:axis-owner-boxes}.  Consequently its left side is at most
+\[
+  \frac85(c+s)+\frac85(c+s)=\frac{16}{5}p.
+\]
+It follows that
+\[
+  \frac{16}{5}p\geq4H=2+2p,
+  \qquad\text{so}\qquad
+  p\geq\frac53,
+\]
+contrary to \(p\leq\sqrt2\).  Reflection handles a negative exception
+angle.
+\end{proof}
+
+Proposition~\ref{prop:one-exception-axis-owners} explains why allowing
+independent virtual frames for each pair is too weak.  To accommodate the
+exception, its corner owners must tilt away from the axis frame; those same
+frames must then remain compatible with the row and column owners which
+transmit pressure to the walls.
+
 \section{What the saved near-misses suggest}\label{sec:observations}
 
 This section is diagnostic only.  The following counts use the unshifted grid
