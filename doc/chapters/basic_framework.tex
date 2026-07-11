@@ -121,6 +121,7 @@ then
 \[
   |y(P)-y(Q)|\geq\sqrt{1-w^2}.
 \]
+For every \(w\in[0,1]\), this lower bound is attained.
 \end{corollary}
 
 \begin{proof}
@@ -133,6 +134,19 @@ Since \(|x(P)-x(Q)|\leq w\), this implies
   (y(P)-y(Q))^2\geq1-w^2.
 \]
 Taking square roots gives the claim.
+
+For sharpness, put
+\[
+  v=(w,\sqrt{1-w^2})
+\]
+and let \(u\) be a unit vector perpendicular to \(v\).  The unit square
+\[
+  S=\{sv+tu:|s|,|t|\leq1/2\}
+\]
+and its translate \(S+v\) share the edge
+\(\{v/2+tu:|t|\leq1/2\}\), with their interiors on opposite sides of
+that edge.  Their center gaps are exactly \(w\) horizontally and
+\(\sqrt{1-w^2}\) vertically.
 \end{proof}
 
 \section{Comparing center and contained packings}

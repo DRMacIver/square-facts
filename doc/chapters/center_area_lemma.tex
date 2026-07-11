@@ -14,6 +14,62 @@ centers \(P_1,P_2,P_3\).  If \(\triangle P_1P_2P_3\) is non-obtuse, then
 \]
 \end{lemma}
 
+There is also a useful bound with no angle restriction.  It weakens as the
+triangle becomes nearly collinear, but remains informative in the obtuse
+regime where Lemma~\ref{lem:center-area} does not apply.
+
+\begin{proposition}[All-angle center-triangle bound]
+\label{prop:center-area-all-angle}
+For any angle \(\theta\) of the center triangle,
+\[
+  [P_1P_2P_3]\geq \frac12\sin\theta.
+\]
+In particular, the same inequality holds when \(\theta\) is the largest
+angle.
+\end{proposition}
+
+\begin{proof}
+Write \(a,b\) for the two side lengths adjacent to \(\theta\).  Both are at
+least \(1\) by Lemma~\ref{lem:center-distance}, so the two-side area formula
+gives
+\[
+  [P_1P_2P_3]
+  =\frac12ab\sin\theta
+  \geq\frac12\sin\theta.
+\]
+For a collinear triple the right side is zero, so the conclusion remains
+valid.
+\end{proof}
+
+No positive hull-area analogue survives for four centers, even if the squares
+are parallel and the centers are in strict convex position.
+
+\begin{proposition}[Four-center hull infimum]
+\label{prop:four-center-hull-infimum}
+Among four centers in strict convex position belonging to pairwise
+interior-disjoint unit squares, the infimum of the convex-hull area is zero.
+This remains true for axis-parallel unit squares that are mutually disjoint as
+closed sets.
+\end{proposition}
+
+\begin{proof}
+Fix \(L>1\) and \(\varepsilon>0\), and use axis-parallel squares centered at
+\[
+  p_0=(0,0),\qquad p_1=(L,\varepsilon),\qquad
+  p_2=(2L,-\varepsilon),\qquad p_3=(3L,0).
+\]
+Their horizontal projections are disjoint.  In the cyclic order
+\(p_0,p_2,p_3,p_1\), all four consecutive turn determinants equal
+\(3L\varepsilon>0\), so the centers are in strict convex position.  The
+shoelace formula gives
+\[
+  \operatorname{area}\operatorname{conv}\{p_0,p_1,p_2,p_3\}
+  =3L\varepsilon.
+\]
+Letting \(\varepsilon\) tend to zero proves the claim.  Area zero is not
+attained, since a strict convex quadrilateral has positive area.
+\end{proof}
+
 Throughout the proof, write
 \[
   D=2[P_1P_2P_3]
