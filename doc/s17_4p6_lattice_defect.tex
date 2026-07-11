@@ -71,12 +71,23 @@ incidence case \(E=6,U=0\).  These cuts reduce the high-defect end to a small
 finite list, while also showing precisely why the surviving one- and
 two-defect cases require genuinely geometric frame interaction.
 
-The second ingredient is an exact scalar form of the two-square
+An independent translated-lattice argument gives an exact void probability
+for every orientation.  With six lines in each direction, a weighted phase
+average produces a \(6\times6\) grid having either no exception and at least
+twelve surplus incidences, or one exception and at least seventeen surplus
+incidences; in the latter branch sixteen hit blocks cover at least
+thirty-three of the thirty-six vertices.  This is a complementary
+high-surplus reduction rather than a denser fixed unavoidable set.
+
+The frame ingredient is an exact scalar form of the two-square
 separating-axis theorem.  It shows how short center edges force frame
 coherence and assigns every close separation to an endpoint frame.  Optimizing
 away only the neighbouring frame gives a radial star inequality while
-retaining one common central frame.  These results create a substantially
-smaller completion problem, but they do \emph{not} yet prove
+retaining one common central frame.  A two-edge turn lemma converts this into
+a linear annular pressure bound, and a boundary-to-interior core argument
+rules out the full one-defect case whenever all sixteen owner frames lie
+within \(1/25\) radian of the container axes.  These results create a
+substantially smaller completion problem, but they do \emph{not} yet prove
 \(s(17)>4.6\).  The missing step is a global theorem showing that the
 localized grid defects force inconsistent frame labels, excessive boundary
 pressure, or an equivalent contradiction.  The final sections state that
@@ -90,8 +101,10 @@ to tempting stronger claims.
 \textbf{Status.}  Everything labelled theorem, lemma, proposition, or
 corollary below is proved.  The side-\(4.6\) exclusion itself remains open in
 this note.  In particular, the cases \(E=1\) and \(E=2\) survive all of the
-incidence and collar cuts proved here.  Numerical motifs are evidence for the
-proposed completion, not an exhaustive classification.
+incidence and collar cuts proved here when owner orientations are unrestricted.
+The near-axis \(E=1\) case is excluded, but this does not classify the
+remaining frames.  Numerical motifs are evidence for the proposed completion,
+not an exhaustive classification.
 \end{minipage}}
 
 \section{Why introduce defects?}\label{sec:motivation}
@@ -581,6 +594,223 @@ its cell into a six-segment barrier, and must be paid for by an uncovered
 grid point or a multiple-hit square, with one additional unpaid defect.
 \end{remark}
 
+\section{A translated five-line averaging reduction}
+\label{sec:five-line-average}
+
+The sixteen-point grid forces a miss but makes the low-defect cases almost
+surplus-free.  A complementary grid reverses that tradeoff.  Use five lines
+in each direction, still at spacing \(D\), and average their common
+translation over one lattice period.  The exact void probability of a
+rotated square then gives much more than a generic random-grid estimate.
+
+For \(0<\xi,\eta<D\), put
+\[
+  P_{\xi,\eta}
+  =
+  \{(\xi+iD,\eta+jD):0\leq i,j\leq4\}.
+\]
+These are twenty-five points in the side-\(5D\) container.  Define
+\(h_i,E,R,U\) as before, now with
+\[
+  U=25-\sum_i h_i.
+\]
+Incidence counting gives
+\begin{equation}\label{eq:five-line-balance}
+  \boxed{R+U=E+8.}
+\end{equation}
+
+Every grid-free square is again localized.  The five selected lines divide
+the container into gaps of length at most \(D\).  A grid-free vertical chord
+lies in one horizontal gap, so has length at most \(D\), while
+Lemma~\ref{lem:max-gap-chord} gives total vertical chord length at least
+\[
+  \lambda(D)=2\sqrt2-\frac{46}{25}>D.
+\]
+Thus at least two vertical lines are met.  Since
+\(\sqrt2<2D\), at most two are met; they are consecutive.  The same holds
+horizontally.  Consequently the exception normal form, the rainbow barrier,
+and the carrier-cell cut apply verbatim on the \(4\times4\) cell board of
+this larger grid.
+
+The gain comes from averaging.
+
+\begin{theorem}[Exact translated-lattice averages]
+\label{thm:five-line-average}
+Choose \((\xi,\eta)\) uniformly modulo \(D\).  For any fixed hypothetical
+packing,
+\begin{align}
+  \mathbb E U
+    &=25-\frac{17}{D^2}
+      =\frac{2600}{529},
+      \label{eq:expected-uncovered}\\
+  \mathbb E E
+    &=\sum_{i=1}^{17}
+      \frac{\bigl(Dp_i-1\bigr)_+^2}{D^2}
+      \label{eq:expected-exceptions}\\
+    &\leq
+      \frac{17(23\sqrt2-25)^2}{529}
+      =1.8206519009\ldots ,
+      \notag
+\end{align}
+where \(p_i=\cos\theta_i+\sin\theta_i\) for the reduced angle of square
+\(i\).  More generally, for every positive integer \(k\), some generic
+translation satisfies
+\begin{equation}\label{eq:weighted-five-line-selection}
+  kE+U\leq
+  \left\lfloor
+    \frac{2600}{529}
+    +k\,\frac{17(23\sqrt2-25)^2}{529}
+  \right\rfloor.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Lattice-point averaging on the torus gives
+\[
+  \mathbb E h_i=\frac{\Area(Q_i)}{D^2}=\frac1{D^2}.
+\]
+No grid point lies in two square interiors, so
+\(U=25-\sum_i h_i\), proving \eqref{eq:expected-uncovered}.
+
+For the second formula, fix one square and vary the lattice translation.
+If \(p_i<1/D\), its interior always contains a lattice point; at equality
+the grid-free phase set has measure zero.  If \(p_i>1/D\),
+Proposition~\ref{prop:exception-normal-form} identifies the grid-free
+translations, in square-frame coordinates, with
+\[
+  |t_1|,|t_2|<\rho_i,
+  \qquad
+  \rho_i=\frac{Dp_i-1}{2}.
+\]
+This rectangle has area \(4\rho_i^2\) in a translation torus of area
+\(D^2\).  Its normalized area is exactly the summand in
+\eqref{eq:expected-exceptions}.  The maximum occurs at \(p_i=\sqrt2\).
+
+Finally, \(kE+U\) is integer-valued.  Some translation has value no larger
+than its expectation, and replacing the actual expected exception count by
+the displayed universal upper bound gives
+\eqref{eq:weighted-five-line-selection}.  Boundary translations and
+tangencies form a null set, so the chosen shift may be made generic.
+\end{proof}
+
+Three useful specializations of \eqref{eq:weighted-five-line-selection} are
+\begin{equation}\label{eq:five-line-specializations}
+  2E+U\leq8,\qquad
+  3E+U\leq10,\qquad
+  5E+U\leq14,
+\end{equation}
+for possibly different translations.  For example, the last expectation is
+\(14.0181933\ldots<15\); all three strict comparisons can be checked
+without decimals from \(\sqrt2>140/99\).
+
+The last inequality in \eqref{eq:five-line-specializations} proves that some
+translated five-line grid has at most two exceptional squares.  The middle
+one is often more useful geometrically.  Together with
+\eqref{eq:five-line-balance}, it gives the exact alternatives
+\[
+\begin{array}{c|c|c}
+  E&\text{upper bound for }U&\text{lower bound for }R\\ \midrule
+  0&8&0\\
+  1&7&2\\
+  2&4&6\\
+  3&1&10.
+\end{array}
+\]
+Here the \(E=0\) bound \(U\leq8\) simply uses that all seventeen squares hit
+at least one of the twenty-five points.  Thus the only surplus-free outcome
+is a genuinely unavoidable five-line grid.  As soon as the selected grid has
+a defect, it also has multiple hitters; at two defects there are at least six
+surplus incidences.  This is the complementary regime to the original
+\(E=1,U=0\) endpoint.
+
+\subsection{The sharper six-line phase}
+
+The same calculation is stronger with six lines in each direction.  Put
+\[
+  d_6=\frac{L}{6}=\frac{23}{30}.
+\]
+For a phase \(0<\xi,\eta<d_6\), use the thirty-six points
+\[
+  P^{(6)}_{\xi,\eta}
+  =
+  \{(\xi+i d_6,\eta+j d_6):0\leq i,j\leq5\}.
+\]
+The maximum line gap is \(d_6\), and
+\[
+  \lambda(d_6)=1>d_6,\qquad \sqrt2<2d_6.
+\]
+Thus a grid-free square again meets exactly two consecutive lines in each
+direction and has the same normal form with \(D\) replaced by \(d_6\).
+Moreover, every hitter's grid points lie among the four corners of one of
+the twenty-five elementary cells.
+
+The incidence balance is now
+\begin{equation}\label{eq:six-line-balance}
+  \boxed{R+U=E+19.}
+\end{equation}
+The exact torus averages are
+\begin{align}
+  \mathbb E U
+    &=36-\frac{17}{d_6^2}
+      =\frac{3744}{529}
+      =7.0775047258\ldots,\\
+  \mathbb E E
+    &\leq17\left(\sqrt2-\frac1{d_6}\right)^2
+      =\frac{17(23\sqrt2-30)^2}{529}
+      =0.2051981601\ldots .
+\end{align}
+Consequently
+\[
+  \mathbb E(4E+U)<7.899<8.
+\]
+Since \(4E+U\) is integer-valued, some generic phase satisfies
+\begin{equation}\label{eq:six-line-selection}
+  \boxed{4E+U\leq7.}
+\end{equation}
+The strict comparison may again be checked exactly from
+\(\sqrt2>140/99\): after clearing the denominator \(529\), it reduces to
+\[
+  132656<93840\sqrt2.
+\]
+
+\begin{corollary}[Six-line near-tiling dichotomy]
+\label{cor:six-line-dichotomy}
+Every hypothetical packing has a generic translated \(6\times6\) grid of one
+of the following two types:
+\[
+\begin{array}{c|c|c|c}
+ E&U&R&\text{number of hitters}\\ \midrule
+ 0&U\leq7&R\geq12&17\\
+ 1&U\leq3&R\geq17&16.
+\end{array}
+\]
+In the second row the unique exception is localized in one of the
+twenty-five cells, that cell is rainbow, and the sixteen disjoint hitter
+blocks cover at least thirty-three of the thirty-six grid vertices.
+\end{corollary}
+
+\begin{proof}
+Equation~\eqref{eq:six-line-selection} gives \(E\leq1\).  Substitute its two
+possible values into \eqref{eq:six-line-balance}.  The localization, rainbow,
+and hit-block statements are the spacing-\(d_6\) versions of
+Lemma~\ref{lem:grid-free-localization},
+Corollary~\ref{cor:rainbow-cell}, and the diameter argument in
+Theorem~\ref{thm:lattice-defect}.
+\end{proof}
+
+This is not a disguised unavoidable-set proof.  In the \(E=0\) branch the
+grid is unavoidable only for the particular packing and chosen phase, and
+the useful conclusion is the twelve surplus incidences.  In the \(E=1\)
+branch the exception is far more tightly localized than at spacing \(D\):
+\[
+  \rho\leq\frac{d_6\sqrt2-1}{2}
+       =0.042115\ldots .
+\]
+The unresolved task is now a near-tiling theorem: sixteen convex hit blocks,
+each supported on one elementary cell and covering at least thirty-three
+vertices, must be shown incompatible with their sixteen unit-square frames
+and the remaining exception.
+
 \section{Exact frame interaction}\label{sec:frames}
 
 The defect theorem removes most of the continuous geometry from a miss, but
@@ -1005,6 +1235,142 @@ boundary-aware inequality
 \end{equation}
 Here we used that \(g\) is increasing on \([0,\pi/4]\).
 
+\subsection{A circulating-turn charge}
+
+The radial-star inequality becomes substantially stronger when two incident
+edges are required to use the same central frame.  Define
+\[
+  \omega(r)=\sup\{\delta\in[0,\pi/4]:g(\delta)\leq r\},
+  \qquad r\geq1,
+\]
+with \(\omega(r)=\pi/4\) once \(r\geq g(\pi/4)\).
+The function \(g\) is continuous and strictly increasing on
+\([0,\pi/4]\).
+
+\begin{lemma}[Two-edge turn inequality]\label{lem:two-edge-turn}
+Let a packed square have two neighbours whose center displacements have
+lengths \(r_1,r_2\) and unoriented line directions \(\alpha_1,\alpha_2\).
+Then
+\begin{equation}\label{eq:two-edge-turn}
+  \distfour(\alpha_1,\alpha_2)
+  \leq \omega(r_1)+\omega(r_2).
+\end{equation}
+Equivalently, if \(\tau=\distfour(\alpha_1,\alpha_2)\), then
+\[
+  r_2\geq g\bigl((\tau-\omega(r_1))_+\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+If \(\theta\) is the one actual frame of the common square, the two ordered
+radial-star inequalities give
+\[
+  \distfour(\alpha_i,\theta)\leq\omega(r_i),\qquad i=1,2.
+\]
+Now use the triangle inequality on the circle
+\(\mathbb R/(\pi/2)\mathbb Z\).
+\end{proof}
+
+There is a particularly clean grid-corner consequence.  After reflections,
+suppose that the vectors from two predecessors to their common owner are
+\[
+  (-x,h),\qquad (w,-y),\qquad x,y,h,w>0.
+\]
+Put
+\[
+  \delta_v=\arctan(x/h),\qquad
+  \delta_h=\arctan(y/w).
+\]
+
+\begin{corollary}[Circulating-corner charge]
+\label{cor:circulating-corner}
+If
+\begin{equation}\label{eq:flat-circulating-chart}
+  \delta_v,\delta_h\leq\arctan\frac12,
+  \qquad
+  \delta_v+\delta_h\leq\frac\pi4,
+\end{equation}
+then
+\begin{equation}\label{eq:one-full-axial-gap}
+  \boxed{\max\{h,w\}\geq1.}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The two center distances are
+\(r_v=h\sec\delta_v\) and \(r_h=w\sec\delta_h\), and packedness gives
+\(r_v,r_h\geq1\).  If \(h<1\), then the
+first branch of \eqref{eq:g-definition} gives
+\[
+  r_v<\sec\delta_v=g(\delta_v),
+  \qquad\text{hence}\qquad
+  \omega(r_v)<\delta_v.
+\]
+If also \(w<1\), the same argument gives
+\(\omega(r_h)<\delta_h\).  The two line classes are separated by
+\(\delta_v+\delta_h\) under \eqref{eq:flat-circulating-chart}, contradicting
+Lemma~\ref{lem:two-edge-turn}.
+\end{proof}
+
+This local disjunction has a useful global linear form.  Consider the twelve
+owner edges forming an annulus around a central exceptional cell.  At each of
+the four corner owners, suppose the two outward edges lie in the circulating
+chart \eqref{eq:flat-circulating-chart}.  Let \(H\) be the sum of their eight
+outward axial gaps, and let \(C\) be the sum of the four central coordinate
+gaps: the two horizontal owner gaps across the exceptional cell and the two
+vertical ones.
+
+Every center distance is at least \(1\).  An edge with shear ratio at most
+\(1/2\) therefore has axial gap at least \(2/\sqrt5\).  Together with
+\eqref{eq:one-full-axial-gap}, each corner contributes at least
+\(1+2/\sqrt5\), so
+\[
+  H\geq4\left(1+\frac2{\sqrt5}\right).
+\]
+On each of the two relevant rows and two relevant columns, the two outward
+gaps and the central gap sum to a center-coordinate span.  Every contained
+unit square has each center coordinate in \([1/2,L-1/2]\), irrespective of
+its angle.  Consequently
+\[
+  H+C\leq4(L-1)=\frac{72}{5}.
+\]
+We have proved the following conditional pressure bound.
+
+\begin{corollary}[Flat annular pressure]\label{cor:flat-annular-pressure}
+Under the four circulating-chart hypotheses just stated,
+\begin{equation}\label{eq:flat-annular-pressure}
+  \boxed{
+  C\leq\frac{52}{5}-\frac8{\sqrt5}
+   =6.8222912360\ldots .}
+\end{equation}
+\end{corollary}
+
+The bound already removes the symmetric center-push relaxation which was the
+most persistent one-defect near-miss in preliminary optimization.  In that
+model a parameter \(t>0\) makes each central gap
+\[
+  1+\frac{\sqrt2}{2}+\sqrt2\,t,
+\]
+and hence
+\[
+  C=4+2\sqrt2+4\sqrt2\,t
+    >6.82842712\ldots,
+\]
+contrary to \eqref{eq:flat-annular-pressure}.  The exclusion is not merely a
+numerical margin: at every corner the two model shears are
+\(a/d<\sqrt2-1<1/2\), both axial gaps equal
+\(d<1\), and Corollary~\ref{cor:circulating-corner} applies directly.
+
+The chart hypothesis is essential.  Exception separation alone cannot force
+the lower bound on \(C\): around a centered \(45^\circ\) exception, put four
+parallel \(45^\circ\) owner squares at diagonal center offsets
+\((\pm1/\sqrt2,\pm1/\sqrt2)\).  Each owner touches the exception, adjacent
+owners touch at a vertex, all five interiors are disjoint, and the four
+owners respectively contain the four corners of a \(D\)-cell.  Their
+central-gap sum is only \(4\sqrt2\).  A completion must therefore couple the
+outward-edge shears to the corner-owner frames; it cannot charge the
+exception in isolation.
+
 \begin{remark}[The radial relaxation is not a global proof]
 \label{rem:radial-counterexample}
 The set \(K\) merely says that every square avoids every alien incircle.
@@ -1357,6 +1723,194 @@ exception, its corner owners must tilt away from the axis frame; those same
 frames must then remain compatible with the row and column owners which
 transmit pressure to the walls.
 
+\begin{proposition}[Quantitative near-axis exclusion]
+\label{prop:one-exception-near-axis-owners}
+Proposition~\ref{prop:one-exception-axis-owners} remains true if the sixteen
+owners are allowed independent frame angles \(\theta_{ij}\) satisfying
+\[
+  |\theta_{ij}|\leq\frac1{25}
+  \qquad(0\leq i,j\leq3).
+\]
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+  b=\frac1{25},\qquad
+  Q=\frac{13}{25},\qquad
+  W=\frac{25}{26}.
+\]
+For \(|\theta|\leq b\),
+\[
+  \cos|\theta|+\sin|\theta|\leq1+b=\frac{26}{25}.
+\]
+Thus the coordinate support radius of an owner is at most \(Q\), and every
+owner contains a centered axis-parallel square of side at least \(W\).  Call
+this inner square its \emph{core}.  The sixteen cores have disjoint
+interiors, so any two owner centers differ by at least \(W\) in one
+coordinate.
+
+Combining the hit constraint with the walls puts either coordinate of an
+owner assigned to grid index \(i\) in
+\[
+\begin{array}{c|c}
+ i& I_i\\ \hline
+0&[1/2,36/25]\\
+1&[33/25,59/25]\\
+2&[56/25,82/25]\\
+3&[79/25,41/10].
+\end{array}
+\]
+The boundary intervals have width
+\[
+  |I_0|=|I_3|=\frac{47}{50}<W.
+\]
+Hence adjacent cores in the bottom and top rows cannot separate vertically;
+they separate horizontally.  Their order cannot reverse, since the largest
+reverse displacement allowed by ownership is
+\[
+  2Q-D=\frac3{25}<W.
+\]
+Thus all adjacent bottom- and top-row center gaps are at least \(W\) in the
+natural horizontal direction.  Transposition gives the analogous statement
+in the left and right columns.
+
+These boundary chains next put, for example,
+\[
+  \frac12+W\leq y_{0,1}\leq\frac{41}{10}-2W.
+\]
+The largest possible vertical difference from an owner with
+\(y_{1,1}\in I_1\) is
+\[
+  \max\left\{
+    \frac{59}{25}-\left(\frac12+W\right),
+    \left(\frac{41}{10}-2W\right)-\frac{33}{25}
+  \right\}
+  =\frac{292}{325}<W.
+\]
+Their cores must therefore separate horizontally, again in the natural
+order.  Reflections and transposition force the outer adjacencies in the two
+middle rows and columns.  Finally, the already forced vertical chains put
+both \(y_{1,1}\) and \(y_{2,1}\) in an interval of width
+\[
+  \frac{59}{25}-\left(\frac12+W\right)
+  =\frac{292}{325}<W,
+\]
+which forces the central horizontal adjacency.  Symmetry handles the other
+three central adjacencies.
+
+All grid adjacencies are now ordered, and chaining from the walls yields
+\begin{equation}\label{eq:near-axis-owner-boxes}
+  \frac12+iW\leq x_{ij}
+     \leq\frac{41}{10}-(3-i)W,\qquad
+  \frac12+jW\leq y_{ij}
+     \leq\frac{41}{10}-(3-j)W.
+\end{equation}
+
+Let an exception occupy the cell with southwest grid point \(P_{k\ell}\),
+and reflect if necessary so that its frame is
+\[
+  u=(c,s),\qquad v=(-s,c),\qquad
+  0<\alpha\leq\frac\pi4,\qquad p=c+s.
+\]
+As before,
+\begin{equation}\label{eq:near-axis-exception}
+  \frac{25}{23}<p\leq\sqrt2,\qquad
+  z=m+t_1u+t_2v,\qquad
+  |t_1|,|t_2|\leq\rho=\frac{Dp-1}{2}.
+\end{equation}
+Put
+\[
+  B=\frac{22}{25},\qquad
+  S=\frac{18}{5}-2W=\frac{109}{65},\qquad
+  A=1-\frac{b^2}{2}=\frac{1249}{1250}.
+\]
+The boxes \eqref{eq:near-axis-owner-boxes} imply that every coordinate
+difference from \(m\) to an appropriate corner owner has its expected sign
+and absolute value at most \(B\).  They also bound every coordinate of the
+two opposite owner diagonals by \(S\).
+
+If an owner has angle \(\theta\), its support radius on either exception
+axis, and the exception's support radius on either owner axis, is
+\[
+  r(\alpha,\theta)
+  =\frac{|\cos(\alpha-\theta)|+|\sin(\alpha-\theta)|}{2}.
+\]
+Using \(\cos\theta\geq1-\theta^2/2\), \(|\sin\theta|\leq|\theta|\), and
+\(c-s\leq1\), we obtain the uniform bound
+\begin{equation}\label{eq:near-axis-cross-support}
+  2r(\alpha,\theta)\geq p\left(1-\frac{\theta^2}{2}\right)-|\theta|
+     \geq Ap-b.
+\end{equation}
+
+No owner-frame axis can separate a corner owner from the exception.  Indeed,
+the largest possible center projection minus the required support sum is at
+most
+\begin{equation}\label{eq:near-axis-owner-axis-excess}
+  B(1+b)-\frac12-\frac12(2-Dp)(Ap-b).
+\end{equation}
+The function \(J(p)=(2-Dp)(Ap-b)\) is concave.  At the two endpoints of
+\([25/23,\sqrt2]\) it satisfies
+\[
+  J(25/23)=\frac{1203}{1150},
+\]
+and, using \(7/5<\sqrt2<10/7\),
+\[
+  J(\sqrt2)>
+  \frac{24}{35}\left(\frac{1249}{1250}\frac75-\frac1{25}\right)
+  =\frac{203832}{218750}.
+\]
+Both exceed
+\[
+  2\left(B(1+b)-\frac12\right)=\frac{519}{625},
+\]
+so \eqref{eq:near-axis-owner-axis-excess} is strictly negative.
+
+At each cell corner, only the signed exception axis pointing into the cell
+can separate.  For any of the other three signed exception axes, the
+cell-center contribution is at most \(Bc\), the displacement contribution
+at most \(\rho\), and \eqref{eq:near-axis-cross-support} gives a deficit of
+at least
+\[
+  \frac12+\frac{Ap-b}{2}-Bc-\rho
+  =
+  1-\frac b2+\frac{A-D}{2}p-Bc
+  \geq\frac1{10}.
+\]
+
+Let \(r_{\rm SW},r_{\rm SE},r_{\rm NW},r_{\rm NE}\) be the four owner support
+radii on the forced cellward exception axes.  Adding the four separation
+inequalities cancels the exception center and gives
+\begin{align}
+ &u\mathbin{\cdot}(o_{\rm NE}-o_{\rm SW})
+ +v\mathbin{\cdot}(o_{\rm NW}-o_{\rm SE}) \notag\\
+ &\qquad\geq
+ 2+r_{\rm SW}+r_{\rm SE}+r_{\rm NW}+r_{\rm NE}.
+\label{eq:near-axis-four-corner}
+\end{align}
+The left side is at most \(2Sp\), while
+\eqref{eq:near-axis-cross-support} bounds the right side below by
+\(2+2(Ap-b)\).  Therefore
+\[
+  p\geq\frac{1-b}{S-A}
+    =\frac{5200}{3671}.
+\]
+But
+\[
+  5200^2-2\cdot3671^2=87518>0,
+\]
+so \(p>\sqrt2\), contradicting
+\eqref{eq:near-axis-exception}.  Reflection covers a negative exception
+angle.
+\end{proof}
+
+The numerical size \(1/25=0.04\) radians is close to the limit of these
+coarse constants.  More importantly, the proof shows why a naive continuity
+argument is insufficient.  Two owners with arbitrarily small common tilt
+can reverse their local row separation by placing the two grid points near
+opposite faces.  The full boundary-to-interior core propagation is what
+restores the grid order.
+
 \section{What the saved near-misses suggest}\label{sec:observations}
 
 This section is diagnostic only.  The following counts use the unshifted grid
@@ -1427,6 +1981,13 @@ For clarity, the logical state can be written as one implication.
 \end{array}
 \]
 
+Independently, Corollary~\ref{cor:six-line-dichotomy} permits a translated
+\(6\times6\) grid with at most one exception and at least twelve surplus
+incidences.  In the exceptional branch there are at least seventeen surplus
+incidences and at most three uncovered vertices.  A completion may therefore
+choose between the original compulsory-defect/low-surplus chart and this
+near-tiling/high-surplus chart.
+
 \begin{question}[Defect-to-frame completion]
 \label{q:defect-to-frame}
 Can one prove that every seventeen-square configuration satisfying the cell
@@ -1454,7 +2015,10 @@ angles.  It has the following structure.
   \(E=6,U=0\).
   \item Once coarse center boxes are attached to an ownership skeleton,
   \eqref{eq:frame-coherence} bounds frame differences on short edges and
-  \eqref{eq:owner-angle} gives a finite separator-owner choice.
+  \eqref{eq:owner-angle} gives a finite separator-owner choice.  Two incident
+  edges also obey the common-frame turn inequality
+  \eqref{eq:two-edge-turn}; in the flat circulating chart this becomes the
+  linear pressure cut \eqref{eq:flat-annular-pressure}.
 \end{enumerate}
 
 This suggests branching on the small ownership and owner-labelled edge
@@ -1474,11 +2038,12 @@ Two cautions are essential.
   non-obtuse-triple center-area inequality, are too weak: a numerical
   relaxation fits seventeen such centers in a square of side about \(3.3094\).
   Frame interaction around stars or cycles is essential.
-  \item Moving or slightly nonuniformizing the four-line grid cannot by
-  itself force different defects.  A single robustly tilted square can avoid
-  every grid whose five gaps are small enough for the localization proof.
-  Any multi-grid argument must therefore retain the compensating ownership
-  pattern rather than average defect counts alone.
+  \item Moving or slightly nonuniformizing the original four-line grid cannot
+  by itself force different defects.  A single robustly tilted square can
+  avoid every such grid whose five gaps are small enough for localization.
+  The five- and six-line theorems escape this counterexample only by changing
+  the incidence balance and averaging both voids and uncovered points; they
+  do not by themselves exclude their surviving ownership patterns.
 \end{itemize}
 
 \section{Conclusion}
@@ -1492,22 +2057,31 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   orientation split \(p>25/23\) for misses and \(p<25/23\) for diagonal
   multi-hitters;
   \item the exact balance \(E=R+U+1\), exposing an unavoidable global defect;
+  \item exact translated-lattice averages, including the void probability of
+  each orientation; the six-line specialization yields at most one exception
+  and at least twelve surplus incidences;
   \item an exact two-frame scalar criterion, together with frame-coherence and
   separator-owner consequences for short center edges;
+  \item a two-edge common-frame turn inequality and its flat annular pressure
+  consequence, which rigorously removes the symmetric one-defect center-push
+  relaxation;
   \item a signed-frame transport theorem excluding three consecutive defects,
   and hence proving \(E\leq6\) and \(R+U\leq5\);
   \item a chord-sharp collar theorem which forces eight boundary-grid owners,
-  caps every one-sided collar band at four, and excludes \(E=6,U=0\).
+  caps every one-sided collar band at four, and excludes \(E=6,U=0\);
+  \item a complete exclusion of the one-defect case whenever all sixteen
+  owner frames lie within \(1/25\) radian of the container axes.
 \end{itemize}
 
 The most concrete next mathematical target is not a denser unavoidable set.
 It is a low-defect completion lemma.  In the hardest surviving endpoint,
 \(E=1,U=0\), sixteen singleton-owned grid points surround one rainbow cell;
 for \(E=2,U=0\), one double owner supplies the only surplus.  One must show
-that either pattern forces a short owner-labelled cycle or star whose frame
-inequalities are inconsistent.  The dominant saved near-miss exhibits
-exactly that mechanism, with a comfortable common-frame deficit.  What
-remains is to force it, or a finite list of alternatives, from the global
-geometry.
+that either pattern forces the near-axis core chart, a flat circulating
+annulus, or another short owner-labelled cycle or star whose frame
+inequalities are inconsistent.  The dominant saved near-miss is now excluded
+by the turn charge rather than merely diagnosed numerically.  What remains is
+to force one of these charts, or a finite list of alternatives, from the
+global geometry.
 
 \end{document}
