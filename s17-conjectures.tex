@@ -1,0 +1,497 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Smax}{S_{\max}}
+\newcommand{\Nmax}{N_{\max}}
+
+\title{Resolution of the targeted questions towards $s(17)>4.6$}
+\author{Square Facts\\\small audit of questions proposed by \texttt{square-solver}}
+\date{11 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The local questions have clean answers, but they do not prove
+$s(17)>4.6$.  The near-wall gap and the corner threshold are exactly
+solvable.  The proposed second-layer uniform gap and chord-distribution
+surplus are false.  Finally, the proposed boundary/interior assembly
+conflates a center-box capacity with a contained-packing capacity; even after
+that error is ignored, the independent local capacities do not contradict
+eight boundary squares.  Thus the global $s(17)$ question remains open.
+\end{abstract}
+
+\section{Verdict}
+
+The five questions in the original draft resolve as follows.
+\begin{enumerate}
+\item The near-wall gap has the exact formula in
+  Theorem~\ref{thm:wall-gap}.  At height $0.7$ the optimized gap is about
+  $0.98969$.
+\item The sharp corner cap is
+  $1+1/(2\sqrt2)=1.3535533905\ldots$; see
+  Theorem~\ref{thm:corner-cap}.
+\item There is no positive uniform second-layer gap: two vertically stacked
+  axis-parallel squares give gap zero.  Proposition~\ref{prop:second-layer}
+  gives an exact finite-candidate rule for the pointwise gap.
+\item No positive chord-distribution surplus exists.  A $45^\circ$ square
+  centered midway between the lines attains equality with equal chords; see
+  Proposition~\ref{prop:chord-negative}.
+\item The proposed assembly does not close, at side $4.6$ or at side $4.5$.
+  Its claimed nine-square interior cap is applied to the wrong geometric
+  object, and the surviving independent caps admit an actual eight-square
+  boundary configuration.
+\end{enumerate}
+
+\section{An exact support-function reduction}
+
+Put
+\[
+  q(t)=\frac{\cos t+\sin t}{2},\qquad 0\leq t\leq\frac\pi4.
+\]
+This is the half-support of a unit square in a direction whose angle from the
+nearest side normal is $t$.  For a center at height $y\geq1/2$, define the
+largest wall-feasible shallow frame angle by
+\[
+  \alpha(y)=
+  \begin{cases}
+  \arcsin(\sqrt2y)-\pi/4,&1/2\leq y\leq1/\sqrt2,\\
+  \pi/4,&y\geq1/\sqrt2.
+  \end{cases}
+\]
+Thus $q(\alpha(y))=y$ in the first case.  For
+$0\leq\phi\leq\pi/2$, let
+\[
+  r(\phi)=\min\{\phi,\pi/2-\phi\},\qquad
+  m_y(\phi)=q\bigl((r(\phi)-\alpha(y))_+\bigr),
+\]
+where $x_+=\max\{x,0\}$.  The quantity $m_y(\phi)$ is exactly the least
+support in direction $(\cos\phi,\sin\phi)$ among all unit squares whose
+center is at height $y$ and which lie in the half-plane $Y\geq0$.
+
+Let $d=y_2-y_1\geq0$.  Weak separation of convex sets gives the following
+general formula:
+\begin{equation}
+  \Gamma(y_1,y_2)=
+  \max\left\{0,
+  \inf_{0\leq\phi<\pi/2}
+  \frac{m_{y_1}(\phi)+m_{y_2}(\phi)-d\sin\phi}{\cos\phi}
+  \right\}.
+  \label{eq:general-wall-gap}
+\end{equation}
+Indeed, any two convex squares with disjoint interiors have a weak separating
+line.  Projecting their center displacement on its unit normal gives the
+displayed lower bound.  Conversely, choose for each square a wall-feasible
+frame attaining $m_{y_i}(\phi)$ and choose the horizontal displacement so
+that the projected center gap equals the sum of the supports.  The normal then
+separates the two squares.  Negative vertical components of the normal only
+increase the required horizontal displacement, and horizontal reflection
+allows its horizontal component to be nonnegative, so the displayed angular
+range loses nothing.
+
+Formula~\eqref{eq:general-wall-gap} is already a one-dimensional exact rule
+suitable for interval evaluation.  In the shallow wall band it simplifies
+completely.
+
+\section{The near-wall gap}
+
+\begin{theorem}[Exact shallow-wall gap]\label{thm:wall-gap}
+Suppose
+\[
+  \frac12\leq y_1\leq y_2\leq\frac1{\sqrt2},
+  \qquad d=y_2-y_1.
+\]
+Set
+\[
+  s=y_1-\sqrt{\frac12-y_1^2},\qquad
+  c=y_1+\sqrt{\frac12-y_1^2}.
+\]
+Then $s=\sin\alpha(y_1)$, $c=\cos\alpha(y_1)$, and
+\begin{equation}
+  \boxed{
+  \Gamma(y_1,y_2)=
+  \begin{cases}
+    \sqrt{1-d^2},&d\leq s,\\[2mm]
+    \dfrac{1-ds}{c},&d\geq s.
+  \end{cases}}
+  \label{eq:shallow-wall-gap}
+\end{equation}
+Both branches are attained by giving the two squares a common frame whose
+shallow angle is
+\[
+  \min\{\alpha(y_1),\arcsin d\}.
+\]
+The wall improves the free unit-incircle bound strictly if and only if
+$d>s$.
+\end{theorem}
+
+\begin{proof}
+Write $a_i=\alpha(y_i)$, so $a_1\leq a_2$.  On
+$0\leq\phi\leq a_1$, both least supports in
+\eqref{eq:general-wall-gap} equal $1/2$, and the objective is
+\[
+  \sec\phi-d\tan\phi.
+\]
+Its derivative is $(\sin\phi-d)/\cos^2\phi$, so its minimum on this
+interval occurs at $\phi=\arcsin d$ if that point is available and at
+$\phi=a_1$ otherwise.
+
+It remains to see that allowing a larger separator angle does not help.  On
+$a_1\leq\phi\leq a_2$, put
+$A_1=(\cos a_1-\sin a_1)/2$.  The objective becomes
+\[
+  A_1+(y_1-d)\tan\phi+\frac12\sec\phi,
+\]
+whose derivative is
+\[
+  \frac{y_1-d+\tfrac12\sin\phi}{\cos^2\phi}>0,
+\]
+because $y_1-d=2y_1-y_2\geq1-1/\sqrt2>0$.  On
+$a_2\leq\phi\leq\pi/4$, its derivative is
+$2y_1\sec^2\phi>0$.  Finally, for $\phi\geq\pi/4$ the two supports sum
+to at least $1$.  Here
+$d\leq1/\sqrt2-1/2<\tan(\pi/8)$, so
+$(1-d\sin\phi)/\cos\phi\geq1$; this cannot improve on the value $1$ at
+$\phi=0$.
+
+Substitution at $\phi=\arcsin d$ or at $\phi=a_1$ gives
+\eqref{eq:shallow-wall-gap}.  The common-frame tangent constructions prove
+attainment.  Finally,
+\[
+ \left(\frac{1-ds}{c}\right)^2-(1-d^2)
+ =\frac{(d-s)^2}{c^2},
+\]
+which proves the strictness statement.
+\end{proof}
+
+In particular,
+\[
+  \Gamma(y,y)=1,
+  \qquad
+  \Gamma(1/2,y)=1
+  \quad(1/2\leq y\leq1/\sqrt2).
+\]
+The original request for a strict improvement for every pair below
+$1/\sqrt2$ is therefore impossible.  For example,
+$(y_1,y_2)=(0.6,0.7)$ lies on the free branch.
+
+\begin{corollary}[Optimized wall-band gap]\label{cor:optimized-wall-gap}
+For $1/2\leq h\leq1/\sqrt2$, put
+\[
+  \gamma(h)=\min_{1/2\leq y_1,y_2\leq h}\Gamma(y_1,y_2).
+\]
+Let $s_h\in[0,1/4]$ be the unique solution of
+\[
+  h=2s_h+\frac{(1-s_h^2)^{3/2}-s_h^3}{2},
+  \qquad c_h=\sqrt{1-s_h^2}.
+\]
+Then
+\[
+  \boxed{\gamma(h)=c_h-\frac{s_h^2(c_h-s_h)}2.}
+\]
+At $h=0.7$,
+\[
+  s_h=0.10435686506798985\ldots,
+  \qquad
+  \gamma(0.7)=0.9896927112504717\ldots.
+\]
+The displayed $s_h$ is the root in $(0.104,0.105)$ of
+\[
+  50s^6-275s^4+70s^3+475s^2-280s+24=0.
+\]
+\end{corollary}
+
+\begin{proof}
+For fixed $y_1$, Theorem~\ref{thm:wall-gap} decreases as $y_2$ increases,
+so take $y_2=h$.  Parametrize
+$y_1=(c+s)/2$ with $s=\sin a$, $c=\cos a$.  Differentiating the constrained
+branch gives its unique minimum at
+\[
+  h=2s+\frac{c^3-s^3}{2}.
+\]
+The free branch increases beyond the joining point.  Substitution of the
+stationary equation gives
+$\gamma=c-s^2(c-s)/2$.  The right-hand function of $s$ in the stationary
+equation is strictly increasing over the relevant interval, which gives
+uniqueness.
+Eliminating $c$ using $c^2+s^2=1$ at $h=7/10$ gives the stated polynomial.
+\end{proof}
+
+There was also an arithmetic error in the original motivation.  In the band
+$1/2\leq y\leq0.7$ one has $|\Delta y|\leq0.2$, not $0.7$.  Even the free
+unit-incircle estimate gives
+\[
+  \Gamma\geq\sqrt{1-0.2^2}=\sqrt{0.96}=0.979795\ldots>0.92.
+\]
+Since five centers in a side-$4.6$ wall band have available horizontal span at
+most $4.6-1=3.6$, but four such gaps require more than $3.919$, that elementary
+bound already caps the band at four squares.  The exact wall correction is
+real, but unnecessary for this particular cap.
+
+\section{The exact corner capacity}
+
+\begin{theorem}[Sharp corner-center threshold]\label{thm:corner-cap}
+Let
+\[
+  C_*=1+\frac1{2\sqrt2}=1.3535533905\ldots.
+\]
+If $C<C_*$, at most one square in a contained packing can have center in the
+corner region $[0,C]^2$.  At $C=C_*$, two such centers are possible.  Thus
+$C_*$ is the sharp supremal cap, and the conclusion fails at the endpoint.
+\end{theorem}
+
+\begin{proof}
+For square $i$, let $\alpha_i\in[0,\pi/4]$ be the distance of its frame from
+the axis frame, and put
+\[
+  f(t)=\cos t+\sin t,
+  \qquad \sigma_i=f(\alpha_i),
+  \qquad r_i=\sigma_i/2.
+\]
+Containment against the two corner walls forces both center coordinates to be
+at least $r_i$.
+
+By the separating-axis theorem for rectangles, a separating axis belongs to
+one of the squares; call it square $A$.  Its $\ell^1$ norm is $\sigma_A$.
+If the frame distance is $\delta\in[0,\pi/4]$, the sum of the two supports on
+this axis is
+\[
+  H(\delta)=\frac{1+\cos\delta+\sin\delta}{2}.
+\]
+Every coordinate difference of two centers in $[0,C]^2$ has absolute value
+at most $C-\min(r_A,r_B)$.  Consequently
+\begin{equation}
+  C\geq\frac{\min(\sigma_A,\sigma_B)}2
+       +\frac{H(\delta)}{\sigma_A}.
+  \label{eq:corner-separator}
+\end{equation}
+
+If $\sigma_A\leq\sigma_B$, then $H\geq1$ and
+\[
+  C\geq\frac{\sigma_A}{2}+\frac1{\sigma_A}
+  \geq\sqrt2>C_*.
+\]
+Otherwise write $\alpha=\alpha_A>\beta=\alpha_B$.  Frame distance obeys
+$\delta\geq\alpha-\beta$, and $H$ is increasing, so
+\[
+ C\geq F(\alpha,\beta)
+ =\frac{f(\beta)}2+
+  \frac{1+f(\alpha-\beta)}{2f(\alpha)}.
+\]
+For fixed $\alpha$, the function $2F$ is strictly concave in $\beta$, since
+\[
+  \frac{\partial^2(2F)}{\partial\beta^2}
+  =-f(\beta)-\frac{f(\alpha-\beta)}{f(\alpha)}<0.
+\]
+Its minimum on $[0,\alpha]$ is therefore at an endpoint.  At those endpoints,
+\[
+  F(\alpha,0)=1+\frac1{2f(\alpha)}\geq C_*,
+  \qquad
+  F(\alpha,\alpha)=\frac{f(\alpha)}2+\frac1{f(\alpha)}\geq\sqrt2.
+\]
+This proves the lower bound.
+
+For sharpness, take an axis-parallel square centered at $(1/2,1/2)$ and a
+$45^\circ$ square centered at $(C_*,C_*)$.  Their center gap projected on the
+diagonal is exactly $(1+\sqrt2)/2$, the sum of their diagonal supports, so the
+squares touch without overlapping interiors.
+\end{proof}
+
+\section{The second layer}
+
+The second-layer question has both an exact pointwise rule and a decisive
+negative answer to its intended uniform interpretation.
+
+\begin{proposition}[Second-layer gap]\label{prop:second-layer}
+Let $1/2\leq y\leq0.7$, let $Y\geq1.2$, and put $d=Y-y$.  Set
+\[
+  a=\alpha(y),\qquad s=\sin a,\qquad c=\cos a,
+  \qquad u=\frac{c-s}{2}=\sqrt{\frac12-y^2}.
+\]
+If $d\geq1$, the exact horizontal gap is zero.  If $d<1$, it is
+\begin{equation}
+  \min_{\phi\in\mathcal C}
+  \frac{q((r(\phi)-a)_+)+\tfrac12-d\sin\phi}{\cos\phi},
+  \label{eq:second-layer-finite}
+\end{equation}
+where $\mathcal C$ contains the four breakpoints
+\[
+  0,\quad a,\quad\pi/4,\quad\pi/2-a
+\]
+that lie in $[0,\pi/2)$, together with the following stationary points when
+their stated conditions hold:
+\[
+\begin{array}{c|c}
+\text{candidate}&\text{condition}\\ \hline
+\arcsin d&0\leq d\leq s\ \text{or}\ c\leq d<1,\\
+\arcsin(2(d-y))&s\leq2(d-y)\leq1/\sqrt2,\\
+\arcsin(2(d-u))&1/\sqrt2\leq2(d-u)\leq c.
+\end{array}
+\]
+In all cases the universal incircle lower bound is
+\[
+  \sqrt{\max\{0,1-d^2\}},
+\]
+and it is attained when $d\leq s$, when $c\leq d\leq1$, and when
+$d\geq1$.
+\end{proposition}
+
+\begin{proof}
+The upper square has no active lower-wall restriction, so its least support in
+every direction is $1/2$.  Formula~\eqref{eq:general-wall-gap} therefore
+reduces to the objective in \eqref{eq:second-layer-finite}.  On the four
+intervals cut out by $a,\pi/4,\pi/2-a$, differentiation gives respectively
+the stationary equations
+\[
+  \sin\phi=d,\qquad
+  \sin\phi=2(d-y),\qquad
+  \sin\phi=2(d-u),\qquad
+  \sin\phi=d.
+\]
+The interval-membership conditions are exactly those in the table, so the
+minimum occurs among the listed finite candidates.  If $d\geq1$, two
+axis-parallel squares can be stacked on one vertical line.  The incircle bound
+and its equality cases are immediate from the common-frame construction.
+\end{proof}
+
+In particular, the centers
+\[
+  (1/2,1/2),\qquad(1/2,3/2)
+\]
+of two axis-parallel squares meet all of the stated layer conditions, the
+squares touch edge-to-edge, and their horizontal gap is zero.  Hence no
+positive lower bound uniform over the proposed layer ranges exists.
+
+\section{Chord distribution: a sharp negative answer}
+
+\begin{proposition}[No chord-distribution surplus]\label{prop:chord-negative}
+Let two vertical lines at distance $0<D<1$ straddle the center of a unit
+square.  In the regime where both lines cut through corner triangles, write
+$\ell_1,\ell_2$ for the chord lengths.  The estimate
+\[
+  \ell_1+\ell_2\geq2\sqrt2-2D
+\]
+is sharp, and
+\[
+  \max(\ell_1,\ell_2)\geq\sqrt2-D
+\]
+is also sharp.  In particular, there is no positive
+$\delta_0(D)$ of the kind proposed in the original question.
+\end{proposition}
+
+\begin{proof}
+For a square at angle $\theta\in(0,\pi/4]$, put
+\[
+ c=\cos\theta,\quad s=\sin\theta,\quad p=c+s,\quad m=cs,
+ \quad q_0=(c-s)/2.
+\]
+At horizontal offset $t\geq0$ its vertical chord length is
+\[
+  L_\theta(t)=
+  \begin{cases}
+    1/c,&0\leq t\leq q_0,\\
+    (p/2-t)/m,&q_0\leq t\leq p/2,\\
+    0,&t\geq p/2.
+  \end{cases}
+\]
+If the two offsets $t_1,t_2$ are both in the second branch and
+$t_1+t_2=D$, then exactly
+\[
+  \ell_1+\ell_2
+  =\frac{p-D}{m}
+  =\frac{2(p-D)}{p^2-1}.
+\]
+For $D<1$ this is strictly decreasing in $p$, because its derivative is
+\[
+ -\frac{2((p-D)^2+1-D^2)}{(p^2-1)^2}<0.
+\]
+It is minimized at $p=\sqrt2$, or $\theta=\pi/4$, with value
+$2(\sqrt2-D)$.
+
+Now take precisely that $45^\circ$ square and put its center midway between
+the lines.  Both offsets are $D/2$, and both chords have length
+$\sqrt2-D$.  This attains equality in both proposed inequalities.
+\end{proof}
+
+There is essentially no hidden distributional rigidity on the minimizing
+face.  For the $45^\circ$ equality family,
+\[
+  \ell_1+\ell_2=2(\sqrt2-D).
+\]
+If $D\geq1/\sqrt2$---including the spacing $D=4.6/5=0.92$ relevant to four
+equally spaced lines---sliding the center realizes every split
+\[
+  (\ell_1,\ell_2)=
+  \bigl(v,2(\sqrt2-D)-v\bigr),
+  \qquad0\leq v\leq2(\sqrt2-D).
+\]
+For smaller $D$ the segment is truncated only by the individual upper bound
+$\ell_i\leq\sqrt2$; its symmetric point still remains.  Thus an improvement
+must retain information not present in the two projected chord lengths, such
+as cross-line ordering or endpoint geometry.
+
+\section{Why the proposed assembly does not close}
+
+There are two independent obstructions to the proposed counting argument.
+
+First, if ``boundary'' means that a center is within $0.7$ of the container
+boundary, then the remaining centers lie in a $3.2\times3.2$ \emph{center
+box}.  Its relevant capacity is $\Nmax(3.2,3.2)$, not
+$\Smax(3.2,3.2)$.  The distinction is concrete: the sixteen axis-parallel
+squares centered at
+\[
+  (0.8+i,0.8+j),\qquad i,j\in\{0,1,2,3\},
+\]
+are contained in the side-$4.6$ square, are pairwise interior-disjoint, and
+have no center within $0.7$ of the boundary.  Thus the claimed interior cap
+$I\leq9$ is false for this decomposition.
+
+The nine-square contained-packing cap concerns squares wholly contained in
+the inner $3.2$ square.  If that is the intended definition of ``interior'',
+a non-interior square which meets the bottom strip can have center height as
+large as
+\[
+  0.7+w(\theta)\leq0.7+\frac1{\sqrt2}
+  =1.407106\ldots,
+\]
+not merely $0.7$.  The original draft therefore combines the interior count
+from one decomposition with the thin wall band from another.
+
+Second, even if one grants both ``at most four per wall band'' and ``at most
+one per $1.2$ corner'', eight boundary squares cause no contradiction.  There
+is an actual packing of eight axis-parallel squares with centers
+\[
+  x\in\{0.5,1.5,2.5,4.1\},
+  \qquad y\in\{0.5,4.1\}.
+\]
+The top and bottom bands contain four centers each, the left and right bands
+contain two each, and every $1.2$ corner contains exactly one.  Corner regions
+are subsets of adjacent wall bands, so their caps cannot simply be added as
+extra capacity reductions.
+
+Consequently the local results in this note do not prove
+$\Smax(4.6,4.6)\leq16$, nor the analogous claim at side $4.5$.  A viable
+global proof needs a genuinely conditional inequality coupling boundary
+occupancy to the completion capacity of the remaining interior configuration.
+For the chord route it must similarly retain cross-line compatibility rather
+than only the marginal chord totals.
+
+\section{Solver-facing conclusions}
+
+The exact formula~\eqref{eq:shallow-wall-gap}, the general one-dimensional
+rule~\eqref{eq:general-wall-gap}, the finite second-layer candidate set, and
+the sharp corner threshold are valid pruning ingredients.  They can be
+implemented with outward-rounded interval trigonometry, with branches at the
+explicit angles listed above.  However, they should not be wired into a proof
+search under the expectation that the original independent-capacity assembly
+will close.  The unresolved leading edge is a joint boundary/interior
+completion lemma (or an exhaustive certified configuration decomposition),
+not a sharper version of any of the four local questions audited here.
+
+\end{document}
