@@ -1,0 +1,976 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{gridblue}{HTML}{3973A5}
+\definecolor{defectred}{HTML}{A43F3F}
+\definecolor{starorange}{HTML}{C56A2D}
+\definecolor{proofgreen}{HTML}{34785A}
+\definecolor{softgray}{HTML}{68707A}
+\definecolor{paleblue}{HTML}{EAF2F8}
+\definecolor{palered}{HTML}{F8ECEC}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Completion question}
+
+\newcommand{\Area}{\operatorname{area}}
+\newcommand{\distfour}{d_4}
+\newcommand{\Smax}{S_{\max}}
+\newcommand{\Nmax}{N_{\max}}
+\newcommand{\eps}{\varepsilon}
+
+\title{\textbf{A Lattice-Defect and Frame-Interaction Reduction}\\
+\large Toward \(s(17)>4.6\)}
+\author{Square Facts}
+\date{11 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The target is to prove that seventeen interior-disjoint unit squares cannot
+be contained in a square of side \(4.6\).  Pure hitting measures and direct
+configuration-space search have so far stopped well short of this target.
+This note develops a different reduction in which failures of a hitting set
+are retained as geometric objects rather than discarded.
+
+Put a \(4\times4\) grid of points at the intersections of four vertical and
+four horizontal lines of spacing \(0.92\), after an arbitrarily small generic
+translation chosen for a hypothetical packing.  A square containing no grid
+point is forced into one of the nine internal cells.  It crosses all four
+cell edges, its orientation lies in an explicit non-axis-like sector, and no
+other packed square can contain two corners of that cell.  Two exceptional
+squares cannot occupy the same cell.  If \(E\) is the number of exceptional
+squares, \(R\) is the surplus number of grid points captured by multiple-hit
+squares, and \(U\) is the number of uncovered grid points, exact incidence
+counting gives
+\[
+  E=R+U+1.
+\]
+Thus every putative packing has a nonzero, spatially localized defect.
+
+The second ingredient is an exact scalar form of the two-square
+separating-axis theorem.  It shows how short center edges force frame
+coherence and assigns every close separation to an endpoint frame.  Optimizing
+away only the neighbouring frame gives a radial star inequality while
+retaining one common central frame.  These results create a substantially
+smaller completion problem, but they do \emph{not} yet prove
+\(s(17)>4.6\).  The missing step is a global theorem showing that the
+localized grid defects force inconsistent frame labels, excessive boundary
+pressure, or an equivalent contradiction.  The final sections state that
+step precisely and record both supporting computations and counterexamples
+to tempting stronger claims.
+\end{abstract}
+
+\medskip
+\noindent
+\fbox{\begin{minipage}{0.94\textwidth}
+\textbf{Status.}  Everything labelled theorem, lemma, proposition, or
+corollary below is proved.  The side-\(4.6\) exclusion itself remains open in
+this note.  Numerical motifs are evidence for the proposed completion, not an
+exhaustive classification.
+\end{minipage}}
+
+\section{Why introduce defects?}\label{sec:motivation}
+
+Let \(s(n)\) denote the least side length of a square which contains \(n\)
+unit squares with pairwise disjoint interiors.  The desired assertion is
+\[
+  s(17)>\frac{23}{5}.
+\]
+The current bound ledger gives the rigorous lower bound
+\[
+  s(17)\geq \frac{40\sqrt2+19}{17}
+       =4.4452083820\ldots,
+\]
+while the best committed construction has side
+\(4.6755300936\ldots\).  A branch-and-bound attack reported in parallel has
+stalled near \(4.416\), below the established analytic bound.
+
+There is also strong evidence against trying to finish the problem with one
+more unweighted unavoidable set.  A supplied interval computation certifies
+seventeen unit-weight points as unavoidable in side \(4.37\).  The points
+form four sheared, staggered columns, essentially the familiar \(4\times4\)
+lattice motif with a fifth point inserted into one column.  The same method
+has not approached side \(4.6\).  Earlier weighted and hybrid-measure
+experiments in this repository likewise leave low-coverage square positions
+which can only be excluded by using their interaction with the rest of the
+packing.
+
+The grid below is therefore deliberately \emph{not} claimed to be
+unavoidable.  It has only sixteen points.  Every hypothetical
+seventeen-square packing must miss it somewhere.  The point is that a miss is
+rigid enough to be treated as a defect, and disjointness couples that defect
+to the way the remaining grid points are owned.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.92]
+  \fill[paleblue] (1,1) rectangle (2,2);
+  \draw[very thick] (0,0) rectangle (5,5);
+  \foreach \x in {1,2,3,4} {
+    \draw[gridblue!70,thin] (\x,0) -- (\x,5);
+    \draw[gridblue!70,thin] (0,\x) -- (5,\x);
+  }
+  \foreach \x in {1,2,3,4}
+    \foreach \y in {1,2,3,4}
+      \fill[gridblue] (\x,\y) circle (1.7pt);
+  \draw[proofgreen,dashed,thick] (1.269,1.269) rectangle (1.731,1.731);
+  \begin{scope}[shift={(1.5,1.5)},rotate=45]
+    \draw[defectred,very thick,fill=palered,fill opacity=.55]
+      (-.5435,-.5435) rectangle (.5435,.5435);
+  \end{scope}
+  \node[defectred,align=left,anchor=west] at (5.75,2.05)
+    {grid-free square\\localized in one cell};
+  \draw[defectred,-{Latex[length=2mm]},thick] (5.6,1.98) -- (2.18,1.58);
+  \node[proofgreen,align=left,anchor=west] at (5.75,.95)
+    {exact frame-aligned\\center region};
+  \draw[proofgreen,-{Latex[length=2mm]},thick] (5.6,1.02) -- (1.74,1.25);
+  \node[softgray] at (2.5,-.35) {container side \(5D=4.6\), with \(D=0.92\)};
+\end{tikzpicture}
+\caption{The \(4\times4\) point grid and one of its nine internal cells.  The
+picture is normalized so that a cell has side \(1\); the red square has
+normalized side \(1/D\).  A grid-free square is not merely near the cell: it
+crosses every edge and its center lies in an explicit frame-aligned box.}
+\label{fig:grid-defect}
+\end{figure}
+
+There are three layers to the reduction.
+\begin{enumerate}
+  \item A robust chord estimate forces every grid-free square to cross two
+  consecutive lines in each direction.
+  \item A cell normal form turns its cell into a rainbow cell: no other square
+  may own two of its corners.
+  \item An exact two-frame inequality restores orientation interaction along
+  the short center edges forced by a dense completion.
+\end{enumerate}
+
+\section{A robust four-line chord estimate}\label{sec:chord}
+
+We first isolate the line calculation.  Let a unit square make angle
+\(\theta\in[0,\pi/4]\) with the coordinate axes and put
+\[
+  c=\cos\theta,\qquad s=\sin\theta,\qquad
+  p=c+s,\qquad m=cs.
+\]
+Its projection width in either coordinate direction is \(p\).  A vertical
+line at horizontal offset \(t\geq0\) from its center cuts a chord of length
+\begin{equation}\label{eq:chord-profile}
+  \ell(t)=
+  \begin{cases}
+    1/c, & 0\leq t\leq(c-s)/2,\\[1mm]
+    (p/2-t)/m, &(c-s)/2\leq t\leq p/2,\\[1mm]
+    0,&t\geq p/2.
+  \end{cases}
+\end{equation}
+
+\begin{lemma}[Maximum-gap chord bound]\label{lem:max-gap-chord}
+Let \(r\) parallel lines cut a containing rectangle into \(r+1\) gaps, each
+of width at most \(G<1\).  Every contained unit square contributes total
+chord length at least
+\[
+  \lambda(G)=\min\{1,\,2(\sqrt2-G)\}
+\]
+to those lines.
+\end{lemma}
+
+\begin{proof}
+Suppose first that the square's center lies between two consecutive selected
+lines, at offsets \(t_1,t_2\), so \(t_1+t_2\leq G\).  If either offset lies
+in the first branch of \eqref{eq:chord-profile}, the corresponding chord has
+length at least \(1\).  Otherwise the two tapering chords have sum at least
+\[
+  \frac{p-(t_1+t_2)}{m}\geq\frac{p-G}{m}.
+\]
+If the center lies in an outer gap, containment puts the center at distance
+at least \(p/2\) from the container wall.  Its distance \(t\) from the nearest
+selected line is consequently at most \(G-p/2\).  The same two-branch
+argument gives either a chord of length at least \(1\), or
+\[
+  \ell(t)\geq\frac{p-G}{m}.
+\]
+Finally \(m=(p^2-1)/2\), and
+\[
+  \frac{p-G}{m}=\frac{2(p-G)}{p^2-1}
+\]
+is decreasing for \(1\leq p\leq\sqrt2\) when \(G\leq1\).  Its minimum is
+\(2(\sqrt2-G)\).
+\end{proof}
+
+Set from now on
+\[
+  L=\frac{23}{5}=4.6,
+  \qquad
+  D=\frac{L}{5}=\frac{23}{25}=0.92.
+\]
+The unshifted four-line family has
+\[
+  \lambda(D)=2\sqrt2-\frac{46}{25}
+             =0.9884271247\ldots .
+\]
+Thus seventeen squares would contribute at least
+\(17\lambda(D)=16.803261\ldots\) total chord length to four vertical lines
+of total capacity \(4L=18.4\), and similarly in the horizontal direction.
+Some line in each family would carry at least
+\[
+  \frac{17\lambda(D)}4=4.200815\ldots
+\]
+of square chords.  This pressure alone gives only the known upper bound
+\(18\), but it will localize every defect.
+
+The localization must avoid accidental tangencies and grid points on square
+boundaries.  This costs essentially nothing.
+
+\begin{lemma}[Packing-dependent generic grid]\label{lem:generic-grid}
+For any finite packing and every \(\eps>0\), there are shifts
+\(\xi,\eta\in(-\eps,\eps)\) such that the four vertical lines
+\[
+  x=kD+\xi\quad(1\leq k\leq4)
+\]
+and the four analogous horizontal lines are transverse to every square, and
+none of their sixteen intersections lies on a square boundary.
+\end{lemma}
+
+\begin{proof}
+For a fixed square, tangency excludes finitely many values of \(\xi\) and
+\(\eta\).  Requiring a particular moving grid point to lie on a particular
+square edge cuts out a line segment in the \((\xi,\eta)\)-plane.  There are
+only finitely many squares, grid points, and edges.  Their forbidden sets
+cannot fill the open box \((-\eps,\eps)^2\).
+\end{proof}
+
+Choose \(\eps=1/100\).  Every one of the five gaps in either shifted line
+family is then at most
+\[
+  G=D+\eps=\frac{93}{100}=0.93.
+\]
+Lemma~\ref{lem:max-gap-chord} gives
+\begin{equation}\label{eq:key-gap}
+  \lambda(G)=2\sqrt2-1.86
+             =0.9684271247\ldots>0.93=G.
+\end{equation}
+More generally, the strict inequality needed below is
+\[
+  \eps<\frac{2\sqrt2-3D}{3}=0.0228090\ldots .
+\]
+The generic grid depends on the assumed packing.  It is not one universal
+sixteen-point hitting set.
+
+\section{The lattice-defect theorem}\label{sec:defect}
+
+Fix a generic shifted grid as in Lemma~\ref{lem:generic-grid}.  Let \(P\) be
+its set of sixteen intersection points.  For a packed square \(Q_i\), define
+\[
+  h_i=\#(P\cap\operatorname{int}Q_i).
+\]
+Call \(Q_i\) \emph{exceptional} or \emph{grid-free} when \(h_i=0\).  Put
+\[
+  E=\#\{i:h_i=0\},\qquad
+  R=\sum_i(h_i-1)_+,\qquad
+  U=16-\sum_i h_i.
+\]
+Here \(R\) is the incidence surplus carried by multiple-hit squares, and
+\(U\) is the number of grid points not contained in any square interior.
+Genericity and interior-disjointness imply \(U\geq0\).
+
+\begin{theorem}[Lattice-defect reduction at side \(4.6\)]
+\label{thm:lattice-defect}
+If seventeen interior-disjoint unit squares are contained in the side-\(4.6\)
+square, then a packing-dependent generic \(4\times4\) grid can be chosen for
+which all of the following hold.
+\begin{enumerate}
+  \item Every exceptional square is assigned to a unique one of the nine
+  internal \(D\times D\) cells.  It meets exactly the two vertical and two
+  horizontal lines bounding that cell.
+  \item If \(p=\cos\theta+\sin\theta\) for its reduced orientation
+  \(\theta\in[0,\pi/4]\), then
+  \[
+    p>\frac1D=\frac{25}{23}.
+  \]
+  In particular,
+  \[
+    \theta>\theta_0
+      =\frac{\pi}{4}
+       -\arccos\!\left(\frac{25}{23\sqrt2}\right)
+      =5.2278279\ldots^\circ.
+  \]
+  Its center is within
+  \[
+    D-\frac1{\sqrt2}=0.2128932\ldots
+  \]
+  of the cell center.
+  \item Two exceptional squares cannot be assigned to the same cell; hence
+  \(1\leq E\leq9\).
+  \item Every nonexceptional square contains at most four grid points, all
+  among the corners of one elementary cell.
+  \item Every exceptional cell is rainbow: no other packed square contains
+  two of its four corners.
+  \item Every diagonal double-hitter, triple-hitter, or four-hitter lies in
+  the complementary axis-like sector \(p<25/23\).
+  \item The exact defect balance is
+  \begin{equation}\label{eq:defect-balance}
+    \boxed{\ E=R+U+1\ }.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+The proof begins with the chord consequence.
+
+\begin{lemma}[Localization of a grid-free square]
+\label{lem:grid-free-localization}
+Every grid-free square meets exactly two consecutive selected lines in each
+coordinate direction.  If the two vertical lines are \(x=a,a+D\), its center
+coordinate \(x_0\) satisfies
+\[
+  a+D-\frac p2<x_0<a+\frac p2,
+\]
+and analogously in the other coordinate.
+\end{lemma}
+
+\begin{proof}
+Consider the vertical-line family.  A chord cut from a grid-free square
+contains no selected horizontal coordinate: otherwise its intersection with
+that horizontal line would be a point of \(P\) in the square interior.  The
+horizontal coordinates split the container into gaps of length at most
+\(G\), so each individual vertical chord has length at most \(G\).
+Nevertheless, Lemma~\ref{lem:max-gap-chord} and \eqref{eq:key-gap} say that
+the sum of all four vertical chords is greater than \(G\).  At least two of
+them are therefore nonempty.
+
+The square's horizontal projection width is at most \(\sqrt2<2D=1.84\), so
+it cannot meet three selected vertical lines.  It consequently meets exactly
+two, and they are consecutive.  Its projection interval contains both
+\(a\) and \(a+D\), which gives the displayed center bounds.  Repeat after
+interchanging the coordinates.
+\end{proof}
+
+The two line pairs determine an elementary cell \(C\), and the center lies
+strictly inside it because \(p/2<D\).  There is a much sharper description
+than this coordinate-aligned box.
+
+\begin{proposition}[Exact exception normal form]
+\label{prop:exception-normal-form}
+Write
+\[
+  C=m+[-D/2,D/2]^2,\qquad
+  u=(c,s),\quad v=(-s,c),\quad p=c+s,
+\]
+where \(u,v\) are the square's frame and \(0\leq s\leq c\).  If its center is
+\(z=m+e\), put
+\[
+  t_1=e\mathbin{\cdot}u,\qquad t_2=e\mathbin{\cdot}v,\qquad
+  \rho=\frac{Dp-1}{2}.
+\]
+Among squares associated to \(C\) by
+Lemma~\ref{lem:grid-free-localization}, the square is grid-free exactly when
+\begin{equation}\label{eq:exception-normal-form}
+  p>\frac1D,\qquad |t_1|<\rho,\qquad |t_2|<\rho.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Localization first gives
+\[
+  |e_x|,|e_y|<\frac{p-D}{2}.
+\]
+Consequently
+\[
+  |t_i|\leq\frac{p(p-D)}2<\frac12,
+\]
+because \(p(p-D)\leq2-D\sqrt2<1\).  Thus the cell center \(m\) is in the
+square interior.
+
+In the \((u,v)\)-frame about \(m\), put
+\[
+  A=\frac{Dp}{2},\qquad B=\frac{D(c-s)}2.
+\]
+The four cell corners have coordinates
+\[
+  (A,B),\quad(-B,A),\quad(-A,-B),\quad(B,-A).
+\]
+Relative to the square center, the northeast corner is outside only if
+\[
+  A-t_1>\frac12\quad\text{or}\quad B-t_2>\frac12;
+\]
+the northwest, southwest, and southeast alternatives are obtained by cycling
+\((t_1,t_2)\) and their signs.
+
+In fact every corner must escape by the coordinate of magnitude \(A\).
+For example, suppose the northeast \(A\)-inequality fails.  Its
+\(B\)-inequality gives \(t_2<B-1/2\).  Since
+\[
+  A+t_2<A+B-\frac12=Dc-\frac12<\frac12,
+\]
+the southeast \(A\)-inequality also fails and forces \(t_1<B-1/2\).  The
+southwest \(A\)-inequality then fails and forces \(B+t_2>1/2\).  But
+\[
+  B+t_2<2B-\frac12=D(c-s)-\frac12<\frac12,
+\]
+a contradiction.  Cyclic symmetry handles the other corners.
+
+All four corners are therefore outside exactly when
+\[
+  A\pm t_1>\frac12,\qquad A\pm t_2>\frac12.
+\]
+This is precisely \eqref{eq:exception-normal-form}.  Conversely, those four
+primary inequalities exclude the corners, and an associated square can meet
+no other grid points because \(\sqrt2<2D\).
+\end{proof}
+
+Since \(p\leq\sqrt2\),
+\[
+  \rho\leq\frac{D\sqrt2-1}{2}=0.1505382\ldots ,
+\]
+and Proposition~\ref{prop:exception-normal-form} gives
+\begin{equation}\label{eq:exception-center-radius}
+  |z-m|\leq\sqrt2\,\rho
+     \leq D-\frac1{\sqrt2}=0.2128932\ldots .
+\end{equation}
+Two exceptional centers assigned to the same cell would consequently be
+less than \(0.426\) apart.  This contradicts the disjoint open radius-\(1/2\)
+disks inscribed in their squares.
+
+The next fact turns localization into interaction.
+
+\begin{lemma}[Edge and diagonal crossing]\label{lem:cell-crossing}
+The interior of an exceptional square meets the relative interior of every
+edge and both diagonals of its assigned cell.
+\end{lemma}
+
+\begin{proof}
+Use the notation of Proposition~\ref{prop:exception-normal-form}, center the
+cell at the origin, and write \(d=D/2\).  On the left edge, a point
+\((-d,y)\) has square-frame coordinates
+\[
+  -dc+sy-t_1,\qquad ds+cy-t_2.
+\]
+As \(y\) increases, the first coordinate enters \((-1/2,1/2)\) before the
+second leaves it exactly when
+\[
+  ct_1-st_2<\frac{p-D}{2}.
+\]
+The left side is \(e_x\), so this is the strict localization inequality.
+Thus the square crosses the relative interior of the left edge.  Reflections
+give the other three edges.
+
+Join an interior point on the left edge to one on the right edge by a segment
+inside the convex square.  Along this segment, both linear functions
+\(y-x\) and \(x+y\) change sign.  The segment therefore meets both open
+diagonals of the centered cell.
+\end{proof}
+
+\begin{corollary}[Rainbow-cell barrier]\label{cor:rainbow-cell}
+If \(Q\) is exceptional with assigned cell \(C\), no other packed square can
+contain two vertices of \(C\) in its interior.
+\end{corollary}
+
+\begin{proof}
+The interior of a convex square containing two cell vertices contains the
+open segment between them.  That segment is an edge or a diagonal of \(C\),
+and Lemma~\ref{lem:cell-crossing} says that it meets
+\(\operatorname{int}Q\).
+\end{proof}
+
+There is a useful dual orientation cut.  A square containing a diagonal pair
+of a \(D\)-cell has a frame projection of that diagonal of length \(Dp\).
+It follows that
+\begin{equation}\label{eq:diagonal-hitter-sector}
+  Dp<1.
+\end{equation}
+Every triple or four-point subset of a cell contains a diagonal pair, proving
+the orientation statement in Theorem~\ref{thm:lattice-defect}.  A four-hitter
+also has the exact dual normal form
+\[
+  p<\frac1D,\qquad
+  |t_1|,|t_2|<\frac{1-Dp}{2}.
+\]
+Indeed, in the corner coordinates used in
+Proposition~\ref{prop:exception-normal-form}, all four corners are inside
+exactly when \(A+|t_1|<1/2\) and \(A+|t_2|<1/2\).
+Adjacent edge doubles are the only surplus type not forced into the
+axis-like sector.
+
+It remains to finish the bookkeeping.  A unit square has diameter \(\sqrt2\),
+whereas two grid points whose indices differ by two in either coordinate are
+at distance at least \(2D=1.84\).  Thus one square's hit set lies among the
+four corners of an elementary cell.  Finally,
+\[
+  \sum_i h_i=(17-E)+R=16-U,
+\]
+which is \eqref{eq:defect-balance}.  It also gives \(E\geq1\) and completes
+the proof of Theorem~\ref{thm:lattice-defect}.
+
+\begin{corollary}[Finite carrier-cell cut]\label{cor:carrier-cell-cut}
+For a hitter \(Q_i\), let \(\mathcal F_i\) be the set of elementary cells
+having at least two of its hit grid points as vertices.  No cell in
+\(\bigcup_i\mathcal F_i\) is exceptional.  Consequently,
+\[
+  E\leq 9-\left|\bigcup_i\mathcal F_i\right|.
+\]
+\end{corollary}
+
+Thus an adjacent double forbids the cell or cells incident to its owned edge,
+a diagonal double forbids its unique carrier cell, and triples and
+four-hitters forbid the cells across each of their owned edges as well.
+When \(U=0\), the first incidence cases are particularly small:
+\[
+\begin{array}{c|c|l}
+R&E&\text{hit pattern}\\ \midrule
+0&1&16\text{ single hitters}\\
+1&2&14\text{ singles and one double}\\
+2&3&\text{two doubles, or one triple, plus singles}.
+\end{array}
+\]
+
+\begin{remark}[Why a cell-local charge cannot finish the proof]
+\label{rem:local-counterexamples}
+The rainbow barrier does not force an uncovered corner or a nearby surplus.
+For an exact example, take the cell \(C=[D,2D]^2\), put a \(45^\circ\)
+exception at \((69/50,69/50)\), and put axis-parallel unit squares at
+\[
+  (1/2,1/2),\quad(9/4,1/2),\quad(1/2,9/4),\quad(9/4,9/4).
+\]
+The four outer squares are pairwise disjoint, each owns one corner of \(C\),
+and all are strictly disjoint from the exception.
+
+Even a \(2\times2\) block of adjacent exceptions is locally possible.  Use
+the common frame \(u=(4/5,3/5)\), \(v=(-3/5,4/5)\), so \(p=7/5\) and
+\(\rho=18/125\).  In four adjacent cells use frame offsets
+\[
+  t_{ij}=\left((2i-1)\frac7{50},(2j-1)\frac7{50}\right),
+  \qquad i,j\in\{0,1\}.
+\]
+All four satisfy the strict normal form.  Horizontal and vertical neighbours
+have separating frame-coordinate distance
+\[
+  \frac{92}{125}+\frac{35}{125}
+  =\frac{127}{125}>1.
+\]
+Thus neither exception adjacency nor a fully owned exception cell is a
+contradiction.  The missing charge must be global.
+\end{remark}
+
+\begin{remark}[What the theorem gains over a hitting set]
+A failed hitting-set argument says only that some square misses \(P\).
+Theorem~\ref{thm:lattice-defect} says that every miss occupies one of nine
+cells, has a complementary orientation to every diagonal multi-hitter, turns
+its cell into a six-segment barrier, and must be paid for by an uncovered
+grid point or a multiple-hit square, with one additional unpaid defect.
+\end{remark}
+
+\section{Exact frame interaction}\label{sec:frames}
+
+The defect theorem removes most of the continuous geometry from a miss, but
+a global completion still has to use orientations.  The right elementary
+starting point is a scalar form of the separating-axis theorem which retains
+both frames.
+
+A square frame angle is considered modulo \(\pi/2\).  For two directions,
+write
+\[
+  \distfour(\alpha,\beta)
+  =\min_{k\in\mathbb Z}|\alpha-\beta-k\pi/2|
+  \in[0,\pi/4].
+\]
+
+\begin{theorem}[Exact two-frame scalar criterion]\label{thm:two-frame}
+Let two unit squares have center distance \(r\), frame angles
+\(\theta_i,\theta_j\), and center-line direction \(\alpha\).  Put
+\[
+  \Delta=\distfour(\theta_i,\theta_j),\qquad
+  \delta_i=\distfour(\alpha,\theta_i),\qquad
+  \delta_j=\distfour(\alpha,\theta_j)
+\]
+and
+\[
+  a(\Delta)=\frac{1+\cos\Delta+\sin\Delta}{2}.
+\]
+Their interiors are disjoint exactly when
+\begin{equation}\label{eq:two-frame-scalar}
+  r\max\{\cos\delta_i,\cos\delta_j\}\geq a(\Delta).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For rectangles, a separating axis can be chosen among the two side normals of
+either square.  On either normal belonging to square \(i\), the projected
+half-widths sum to
+\[
+  \frac12+\frac{\cos\Delta+\sin\Delta}{2}=a(\Delta);
+\]
+the same value occurs on either normal of square \(j\).  The largest
+center-line projection on the axes owned by \(i\) is \(r\cos\delta_i\), and
+the largest on those owned by \(j\) is \(r\cos\delta_j\).  Thus one of the
+four axes separates exactly when \eqref{eq:two-frame-scalar} holds.
+\end{proof}
+
+\begin{corollary}[Short edges force frame coherence]\label{cor:frame-coherence}
+Every disjoint pair satisfies \(r\geq a(\Delta)\).  If
+\[
+  1\leq r\leq a(\pi/4)=\frac{1+\sqrt2}{2},
+\]
+then
+\begin{equation}\label{eq:frame-coherence}
+  \Delta\leq
+  \arcsin\!\left(\frac{2r-1}{\sqrt2}\right)-\frac{\pi}{4}.
+\end{equation}
+Moreover, at least one endpoint owns a separating axis whose deviation from
+the center line is at most
+\begin{equation}\label{eq:owner-angle}
+  \arccos\!\left(\frac{a(\Delta)}r\right).
+\end{equation}
+\end{corollary}
+
+Thus every sufficiently short edge may be labelled by an endpoint which
+supplies its separator.  A cycle or star of short edges carries both frame
+coherence inequalities and a finite owner pattern.  This is the natural
+interface between Theorem~\ref{thm:two-frame} and the rainbow-cell skeleton.
+
+\subsection{Optimizing one neighbour: the radial star bound}
+
+It is sometimes useful to eliminate the neighbour's angle while keeping one
+central frame.  The result has a simple geometric interpretation.  For the
+axis-parallel square
+\[
+  Q=[-1/2,1/2]^2
+\]
+and the Euclidean unit disk \(B_2\), put
+\[
+  K=Q+\frac12B_2.
+\]
+Every unit square contains the open radius-\(1/2\) disk about its center.
+Hence the center of any square disjoint from \(Q\) lies outside
+\(\operatorname{int}K\).  Conversely, at a boundary point of \(K\), orient
+the neighbour with a side normal equal to an outer normal of \(K\); that
+normal separates the two squares.  Therefore \(K\) is the exact exclusion
+region for the neighbour's center after its angle is optimized away.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.0]
+  \fill[paleblue] (-.5,-.5) rectangle (.5,.5);
+  \draw[gridblue,very thick] (-.5,-.5) rectangle (.5,.5);
+  \draw[proofgreen,very thick]
+    (-.5,-1) -- (.5,-1)
+    arc[start angle=-90,end angle=0,radius=.5]
+    -- (1,.5)
+    arc[start angle=0,end angle=90,radius=.5]
+    -- (-.5,1)
+    arc[start angle=90,end angle=180,radius=.5]
+    -- (-1,-.5)
+    arc[start angle=180,end angle=270,radius=.5] -- cycle;
+  \draw[softgray,dashed] (0,0) -- (1.35,0);
+  \draw[starorange,very thick,-{Latex[length=2mm]}]
+    (0,0) -- (1.05,.63) node[midway,above left] {\(g(\delta)\)};
+  \draw[starorange] (.38,0) arc[start angle=0,end angle=31,radius=.38];
+  \node[starorange] at (.47,.13) {\(\delta\)};
+  \node[gridblue] at (0,-.16) {\(Q\)};
+  \node[proofgreen] at (-1.35,.82) {\(K=Q+\tfrac12B_2\)};
+\end{tikzpicture}
+\caption{The rounded-square exclusion body.  Its flat side gives the first
+branch of \(g\); its radius-\(1/2\) corner arc gives the second.}
+\label{fig:rounded-square}
+\end{figure}
+
+\begin{theorem}[Exact radial star bound]\label{thm:radial-star}
+Fix the frame of a unit square \(Q\).  Let a second interior-disjoint unit
+square have center displacement of length \(r\), in a direction whose
+distance from the nearest axis of \(Q\) is
+\(\delta\in[0,\pi/4]\).  Then
+\begin{equation}\label{eq:g-definition}
+  r\geq g(\delta):=
+  \begin{cases}
+    \sec\delta,
+      &\tan\delta\leq\frac12,\\[2mm]
+    \displaystyle
+    \frac{\cos\delta+\sin\delta+\sqrt{\sin 2\delta}}2,
+      &\tan\delta>\frac12.
+  \end{cases}
+\end{equation}
+The bound is sharp after optimizing the second square's orientation.
+\end{theorem}
+
+\begin{proof}
+In the first octant, a ray of angle \(\delta\) leaves \(K\) through the flat
+side \(x=1\) while \(\tan\delta\leq1/2\), giving \(r=\sec\delta\).
+Afterwards it leaves through the circle
+\[
+  (x-1/2)^2+(y-1/2)^2=1/4.
+\]
+Substituting \((x,y)=r(\cos\delta,\sin\delta)\) and taking the outer root
+gives the second branch.  The preceding supporting-normal construction proves
+sharpness.
+\end{proof}
+
+Writing \(T=\tan\delta\), the second branch is equivalently
+\[
+  g(\delta)=
+  \frac{\sqrt{1+T^2}}
+       {1+\bigl(\sqrt{2T}-1\bigr)^2}.
+\]
+For example,
+\[
+\begin{array}{c|ccccc}
+\delta&0^\circ&27^\circ&33^\circ&36^\circ&45^\circ\\ \midrule
+g(\delta)&1&1.122225&1.169553&1.186012&1.207107.
+\end{array}
+\]
+
+If packed squares have centers \(z_i\) and the frame angle of square \(i\) is
+\(\theta_i\), then the \emph{same} angle \(\theta_i\) must satisfy
+\begin{equation}\label{eq:star-simultaneous}
+  |z_j-z_i|\geq
+  g\!\left(\distfour\bigl(\arg(z_j-z_i),\theta_i\bigr)\right)
+  \qquad(j\ne i).
+\end{equation}
+Equivalently, every packing has a nonempty allowed-frame set
+\begin{equation}\label{eq:allowed-frame-set}
+  \mathcal A_i=
+  \left\{\theta\bmod\frac\pi2:
+    g\!\left(\distfour(\arg(z_j-z_i),\theta)\right)
+       \leq |z_j-z_i|\ \text{for all }j\ne i
+  \right\}.
+\end{equation}
+This is strictly stronger than optimizing the central frame separately for
+each pair.
+
+Containment can be included in the same one-variable test.  If \(m_i\) is the
+least distance from \(z_i\) to a container wall and
+\(1/2\leq m_i\leq1/\sqrt2\), its frame angle from the container axes is at
+most
+\begin{equation}\label{eq:wall-frame-angle}
+  \eta(m_i)=\arcsin(\sqrt2\,m_i)-\frac{\pi}{4}.
+\end{equation}
+Thus a neighbour in container direction \(\gamma\) obeys the
+boundary-aware inequality
+\begin{equation}\label{eq:boundary-radial}
+  r\geq
+  g\!\left(
+    \bigl(\distfour(\gamma,0)-\eta(m_i)\bigr)_+
+  \right).
+\end{equation}
+Here we used that \(g\) is increasing on \([0,\pi/4]\).
+
+\begin{remark}[The radial relaxation is not a global proof]
+\label{rem:radial-counterexample}
+The set \(K\) merely says that every square avoids every alien incircle.
+It does not retain the neighbour's actual frame.  A targeted numerical search
+found seventeen centers and frames in side \(4.6\) satisfying containment and
+every ordered inequality \eqref{eq:star-simultaneous} with slack greater than
+\(0.005\), while eighteen pairs of the corresponding squares overlap.  Thus
+the radial-star relaxation, even with walls, cannot prove the target by
+itself.  The exact two-frame criterion and its owner labels must be restored
+on the decisive local edges.
+\end{remark}
+
+\section{Established global filters worth keeping}\label{sec:filters}
+
+The new reduction should be combined with, not substituted for, the strongest
+cheap global information already proved in the project.
+
+\subsection{Convex-hull pressure}
+
+Let \(H\) be the convex hull of the seventeen square centers, with area \(A\)
+and coordinate spans \(X,Y\).  The established convex-center inequality is
+\[
+  17\leq A+X+Y+1.
+\]
+Every center is at least \(1/2\) from each wall, so \(X,Y\leq3.6\), and hence
+\begin{equation}\label{eq:hull-area}
+  A\geq8.8.
+\end{equation}
+The established center-box inequality also gives
+\[
+  17\leq(X+1)(Y+1),
+\]
+so
+\begin{equation}\label{eq:center-spans}
+  X,Y\geq\frac{62}{23}=2.695652\ldots .
+\end{equation}
+
+There is a sharper boundary-coupled form.  Let
+\(q_L,q_R,q_B,q_T\) be the coordinate half-extents of squares which realize
+the corresponding extreme center supports.  Then
+\begin{equation}\label{eq:support-coupling}
+  (5.6-q_L-q_R)(5.6-q_B-q_T)\geq17.
+\end{equation}
+Unlike four independent wall-band caps, this records that rotated extreme
+squares shrink the available center span for the entire packing.
+
+\subsection{A rigorous collar census}
+
+Take center depth \(1.16\).  The inner center square has side
+\(4.6-2(1.16)=2.28\).  At most nine centers can lie there: otherwise ten unit
+squares would fit in a square of side
+\[
+  2.28+\sqrt2=3.694213\ldots
+   <3+\frac1{\sqrt2},
+\]
+contradicting the established ten-square threshold.  Therefore at least
+eight centers lie in the four-sided collar.
+
+Each individual side band has center dimensions \(0.66\times3.6\) and
+contains at most five centers.  Ordering six centers in its long direction
+and using center distance at least \(1\) would require span at least
+\[
+  5\sqrt{1-0.66^2}=3.756\ldots>3.6.
+\]
+The overlap of two adjacent side bands contains at most one center, by the
+sharp corner-center cap
+\(1+1/(2\sqrt2)=1.35355\ldots>1.16\).
+
+This census is not itself a contradiction; it says that a completion theorem
+must use how the eight or more collar squares interact with the defect cells,
+not merely add four independent side capacities.
+
+\section{What the saved near-misses suggest}\label{sec:observations}
+
+This section is diagnostic only.  The following counts use the unshifted grid
+\[
+  P=\{0.92,1.84,2.76,3.68\}^2
+\]
+on saved, invalid side-\(4.6\) near-misses.  Index the nine internal cells from
+the southwest by \((i,j)\in\{0,1,2\}^2\).
+
+The thirty best stored near-misses all have the same incidence skeleton:
+\[
+  E=2,\qquad R=1,\qquad U=0.
+\]
+Their exception cells are \((0,0)\) and \((1,2)\).  Fourteen squares are
+single hitters and one is a double hitter, containing the adjacent points
+\[
+  (1.84,1.84),\qquad(2.76,1.84).
+\]
+Thus the exact balance is \(2=1+0+1\).  A secondary motif has
+\[
+  E=3,\qquad R=2,\qquad U=0,
+\]
+with exception cells \((0,0),(1,2),(2,0)\) and two horizontal double
+hitters.  These patterns are strikingly small compared with the full
+configuration space, but no theorem here asserts that they are exhaustive.
+
+The bridge square in the dominant motif is also the strongest radial-star
+bottleneck.  Five active neighbours give the following diagnostic at its
+best common frame:
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+\toprule
+\text{center distance}&\delta&g(\delta)\\
+\midrule
+1.1000918&0.46054&1.1163073\\
+1.1035462&0.46674&1.1197544\\
+0.9942159&0.13261&1.0088576\\
+0.9925621&0.11947&1.0071789\\
+0.9854918&0.00004&1.0000000\\
+\bottomrule
+\end{array}
+\]
+The intersection of the five allowed frame sets is empty by a margin about
+\(0.0162\), comparable to the full geometric deficit
+\(0.014508\ldots\).  The valid side-\(4.675530\ldots\) construction passes
+the same necessary test at numerical zero.  Across the saved target-side
+artifacts examined during this work, every configuration with geometric
+deficit at most \(0.02\) fails at least one radial-star test.
+
+This evidence identifies a plausible division of labour.  The grid theorem
+should force a small defect skeleton; exact frame coherence and owner labels
+should exclude its locally dense bridge.  Neither component alone settles
+the problem.
+
+\section{The exact remaining step}\label{sec:completion}
+
+For clarity, the logical state can be written as one implication.
+\[
+\begin{array}{c}
+\text{hypothetical packing of \(17\) squares in side \(4.6\)}\\[1mm]
+\Downarrow\quad\text{Theorem~\ref{thm:lattice-defect}}\\[1mm]
+\text{localized rainbow defects with \(E=R+U+1\)}\\[1mm]
+\Downarrow\quad\text{missing completion theorem}\\[1mm]
+\text{inconsistent edge owners, failed hull/collar bound, or overlap.}
+\end{array}
+\]
+
+\begin{question}[Defect-to-frame completion]
+\label{q:defect-to-frame}
+Can one prove that every seventeen-square configuration satisfying the cell
+normal forms, rainbow barriers, carrier-cell cuts, and exact balance of
+Theorem~\ref{thm:lattice-defect}, together with
+\eqref{eq:hull-area}--\eqref{eq:support-coupling} and the collar census, has a
+short center edge whose two-frame inequality
+\eqref{eq:two-frame-scalar} fails, an impossible cycle of separator owners,
+or a direct overlap?
+\end{question}
+
+Question~\ref{q:defect-to-frame} is still global, but it is qualitatively
+smaller than the original search for seventeen positions and seventeen
+angles.  It has the following structure.
+\begin{enumerate}
+  \item There are at most nine exception locations, one per internal cell.
+  \item A hitter owns a subset of four cell corners, while every exception
+  cell is rainbow and every carrier-cell cut removes possible exception
+  locations.
+  \item Diagonal surplus squares and exceptions occupy complementary
+  orientation sectors \(p<25/23\) and \(p>25/23\).
+  \item The integer relation \(E=R+U+1\) forces at least one uncompensated
+  defect and makes the first \(U=0\) cases tiny.
+  \item Once coarse center boxes are attached to an ownership skeleton,
+  \eqref{eq:frame-coherence} bounds frame differences on short edges and
+  \eqref{eq:owner-angle} gives a finite separator-owner choice.
+\end{enumerate}
+
+This suggests branching on the small ownership and owner-labelled edge
+skeleton, not on all square coordinates and angles.  A rigorous cell treatment
+can use interval bounds on displacement directions and radii.  Many branches
+should then die because a short owner cycle has no common frame, without
+introducing all neighbouring orientation variables.  The exact local stress
+certificate already committed for the dominant structured core can serve as
+a second terminal rule when a branch enters that chart.
+
+Two cautions are essential.
+\begin{itemize}
+  \item The observed two- and three-exception motifs are not yet a finite
+  classification.  Promoting them directly would replace the missing theorem
+  by an assumption.
+  \item Pair distances, even when augmented by every currently applicable
+  non-obtuse-triple center-area inequality, are too weak: a numerical
+  relaxation fits seventeen such centers in a square of side about \(3.3094\).
+  Frame interaction around stars or cycles is essential.
+\end{itemize}
+
+\section{Conclusion}
+
+This note does not establish \(s(17)>4.6\), but it moves the target away from
+the two methods which have visibly plateaued.  The new rigorous content is:
+\begin{itemize}
+  \item a robust \(4\times4\) grid theorem which converts every miss into a
+  unique, edge- and diagonal-crossing rainbow cell;
+  \item an exact exception normal form, including the complementary
+  orientation split \(p>25/23\) for misses and \(p<25/23\) for diagonal
+  multi-hitters;
+  \item the exact balance \(E=R+U+1\), exposing an unavoidable global defect;
+  \item an exact two-frame scalar criterion, together with frame-coherence and
+  separator-owner consequences for short center edges.
+\end{itemize}
+
+The most concrete next mathematical target is not a denser unavoidable set.
+It is a defect-to-frame lemma: show that an uncompensated rainbow defect
+forces a short owner-labelled cycle or star whose frame inequalities are
+inconsistent.  The dominant saved near-miss exhibits exactly that mechanism,
+with a comfortable common-frame deficit.  What remains is to force it, or a
+finite list of alternatives, from the global geometry.
+
+\end{document}
