@@ -1171,6 +1171,154 @@ square root and squaring, the positive gap is
 The second is the elementary bound `sqrt(2)<283/200`.  Thus the known
 narrower construction globally replaces every flat-roof `SPC` survivor.
 
+### The nonsharp width-two frontier beyond two deficits
+
+There is one further height-independent deformation which is easy to miss.
+
+> **A double star always opens.**  Let one axis square in the middle column
+> contact two axis squares in each boundary column, and suppose the two
+> same-column gaps are strictly greater than `1`.  Then the resulting
+> `2-1-2` carrier admits an arbitrarily small deformation with center width
+> strictly below `2`.
+
+Here is a stress proof which also identifies the nonlinear zero mode.  If a
+strict first-order squeeze were blocked, Farkas duality would give
+nonnegative weights on the two tangent branches of every contact and on the
+four exposed-center inequalities.  On an edge put
+
+```text
+f = w_- + w_+,       g = w_+ - w_-,       |g| <= f.
+```
+
+The `f`-weights form a nonnegative left-to-right horizontal flow.  At a
+degree-one boundary leaf with positive flow, angular balance reads
+
+```text
+z f + d g = 0       or       z f - d g = 0,
+d = 1-|z|.
+```
+
+Consequently every loaded leaf has `|z|<=1/2`.  The two leaves in one
+boundary column lie on opposite sides of the middle height and their two
+offset magnitudes sum to more than `1`; hence at most one of them is loaded.
+Flow conservation now gives exactly one loaded leaf on each side, with the
+same positive flow.  Summing angular balance over the loaded two-edge path,
+or using the first-moment identity, gives
+
+```text
+y_left = y_right.
+```
+
+Rigidly rotate these three loaded squares about the middle center.  Their
+two exposed centers have exact horizontal separation `2 cos(theta)`.  Each
+unused leaf lies on the opposite side of the middle height and has contact
+offset strictly greater than `1/2`.  The attachment calculation (10) then
+allows an arbitrary prescribed relative horizontal velocity: choose the
+unused left leaf strictly inward, the unused right leaf strictly inward, and
+choose their angular velocities so that both old contact branches open.
+The motion integrates by positive clearance.  Thus the supposed Farkas zero
+mode is an actual second-order squeeze.  If there was no Farkas obstruction,
+the strict first-order squeeze integrates directly.  This proves the claim.
+
+This removes the last one-middle carrier in the `k=10` nonsharp audit.  To
+see the complete finite remainder, write
+
+```text
+(n_0,n_1,n_2) = (3-d_0,3-d_1,3-d_2).
+```
+
+Every spanning component visits every column, the middle column is not full,
+and one middle square can contact at most two same-column-separated boundary
+squares.  Up to horizontal reflection, the possibilities with `D>=3` are
+
+```text
+D=3:  3-2-1,  2-2-2;
+D=4:  2-2-1,  2-1-2;
+D=5:  1-2-1,  2-1-1;
+D=6:  1-1-1.
+```
+
+The `1-1-1`, `2-1-1`, and `1-2-1` profiles squeeze by the rotations and
+bracketed-star opening already used above; `2-1-2` squeezes by the new lemma.
+If a `2-2-2` carrier has two spanning components, they are two `1-1-1`
+components and squeeze independently.  Thus the exact connected carrier
+frontier is
+
+```text
+D=3:  3-2-1,  2-2-2;
+D=4:  2-2-1.
+```
+
+The floor arithmetic makes this smaller still.  Every row has at most four
+centers, so the three row populations are `4,3,3`; the population-four row
+has no carrier at `x=1`.  The deficient-cell equations have only
+
+```text
+D=3:  PSS or PPE;
+D=4:  PSSS or PPSE.
+```
+
+A boundary `P` cell is impossible when that boundary column has two carrier
+centers.  Indeed, if the pair lies wholly outside the two carrier heights,
+the fixed-axis endpoint triple gives span at least `2` from the nearer
+carrier, and the other carrier adds more than `1`.  If the pair lies between
+them, applying the same lemma from above and below gives
+
+```text
+upper carrier - min(P) >= 2,
+max(P) - lower carrier >= 2.
+```
+
+Since the pair span is below `1`, the carrier span would be greater than `3`.
+
+For `3-2-1`, the nominal `PPE` state also dies: if the middle hole is `E`,
+each boundary `P` lies in a population-four row containing a middle carrier;
+if the middle hole is `P`, the other `P` gives the same forbidden row.  Thus
+only `PSS` remains.  Up to vertical reflection, its six arrays are
+
+```text
+CCC / CCS / CPS,       CCC / CCS / CSP,
+CCC / CPS / CCS,       CCC / CSP / CCS,
+CCS / CCC / CPS,       CCS / CCC / CSP.
+```
+
+Their horizontal reflections cover `1-2-3`.  For a connected `2-2-2`
+carrier, boundary `P` exclusion forces the deficient column word `SPS`.
+The crossed-arrow rule eliminates every `CPC` row except a crossed topology
+consisting of two `1-1-1` spanning paths, and those paths squeeze
+independently.  The remaining four arrays, up to horizontal and vertical
+reflection, are
+
+```text
+CCC / CCC / SPS,       CCC / CCS / SPC,
+CCC / CPS / SCC,       CCS / CCC / SPC.
+```
+
+The `2-2-1` branch has one genuinely new stressed carrier topology: a central
+four-cycle together with one loaded leaf at the doubled boundary.  After the
+same row, boundary-`P`, contact-rank, and loaded-leaf filters, its fourteen
+horizontal/vertical orbits can be displayed compactly as
+
+```text
+PSSS:
+  CCC / CCS / {SPS,SSP},
+  CCS / CCC / {SPS,SSP},
+  CCS / SCC / {PSC,SPC},
+  {CPS,CSP} / CCC / SCS;
+
+PPSE:
+  CCC / CCS / EPP,
+  CCC / ECP / {CPS,CSP},
+  CCS / CCC / EPP,
+  {CPS,CSP} / CCC / ECP.
+```
+
+These are an upper frontier under the exact carrier-stress and cell rules,
+not assertions that all fourteen arrays are geometrically realizable.  The
+remaining task is metric: combine the outside cells with the stressed carrier
+and compare their required slack with the explicit left-construction
+envelope `mu+(sqrt(2)-1)/2`.
+
 There is also a sharp sign filter.  An axis component whose strict
 left-to-right side-contact offsets all have one sign can be tilted by
 
