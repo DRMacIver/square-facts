@@ -486,6 +486,86 @@ at least `m (r + 1) + 1` squares there.  This is stronger than Voronoi-slab
 assignment, but an arbitrary narrower replacement need not match the full
 columns at its endpoints, so it does not by itself give a global splice.
 
+The splice gap can be stated exactly.  Normalize a proposed replacement to
+have centers `(x_i,y_i)` with `0 <= x_i <= w`, and let `theta_i` be its frame
+angles.  Put
+
+```text
+gamma_i = (1 + |cos(theta_i)| + |sin(theta_i)|)/2,
+L = max_i (gamma_i - x_i),
+U = max_i (gamma_i + x_i).
+```
+
+If the enclosing full columns are at `x=0,m+1`, then
+
+```text
+L + U < m + 1                                             (splice guard)
+```
+
+is sufficient for a splice.  Indeed, choose a horizontal translate `a` with
+`L<a<m+1-U`.  The horizontal projection of every replacement square is then
+strictly separated from the horizontal projection of every axis square in
+either full column.  Uniformly in the replacement frames, this guard follows
+from
+
+```text
+w < m - sqrt(2).
+```
+
+More generally, if `Gamma=max_i gamma_i` and the collar width is
+`W=m-sqrt(1-t^2)`, centering the replacement is guaranteed to work only after
+the fixed width gain
+
+```text
+W-w > 2 Gamma - 1 - sqrt(1-t^2).
+```
+
+Ordinary continuity of the isolated threshold supplies an arbitrarily small
+positive gain below `W`, not this fixed gain.  The rounded collar is a
+necessary center-exclusion radius, not a sufficient body-clearance radius.
+
+There is an exact counterconfiguration with precisely the count of a smallest
+excess run.  Take
+
+```text
+m=2,       r=1,       t=24/25,
+H=49/25,   D(t)=16/25,   W=43/25.
+```
+
+Put `w=17/10<W`.  In the rectangle `[0,w] x [0,H]`, place four axis squares
+at the four corner centers and one square of angle `pi/4` at the center.  The
+center-to-corner projection on the appropriate diagonal-square axis is
+
+```text
+183/(100 sqrt(2)) > (1+sqrt(2))/2;
+```
+
+the inequality is equivalent to `83>50 sqrt(2)`, and hence to `6889>5000`
+after squaring.  Thus these five squares form a packing, and
+
+```text
+5 = m(r+1)+1.
+```
+
+Now put the two enclosing full carrier columns at `x=0,3`, with axis centers
+at heights `0,1`.  Centering the replacement gives side margins `13/20`,
+which are strictly larger than the rounded collar `16/25`; its centers really
+do fit in the collar interval.  Nevertheless no translate of the replacement
+splices.  Its two horizontal side margins always sum to
+
+```text
+3-w = 13/10 < 2,
+```
+
+so one margin is strictly less than `1`.  The replacement already uses the
+whole height `H`, hence has no vertical translation available.  On the close
+side its lower axis corner is at the same height as the full-column square at
+height zero, and the two axis squares overlap.  Thus even isolated continuity
+for the exact localized count cannot finish the argument.  What is missing is
+a boundary-ported continuity theorem producing a replacement with the splice
+guard, or a relative deformation which preserves and opens the old boundary
+trace.
+
 There is also an immediate scalar consequence.  A jump with threshold height
 below `1` would have `r = 0`.  Every spanning component visits every integer
 column, so all columns would be full; the full-column exclusion would then
