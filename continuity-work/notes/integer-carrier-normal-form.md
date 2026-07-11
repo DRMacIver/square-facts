@@ -1831,6 +1831,97 @@ full columns.  It is nevertheless far from globally minimal: a tilted
 So even this combined local package cannot prove continuity without a global
 replacement argument.
 
+Bounded carrier faces are a genuine branch, not merely a large-width
+pathology.  The following smaller exact example already has one more outside
+square in a bounded face than the carrier's total deficit.
+
+Take width `q = 19` and center height
+
+```text
+H = 1499/500 < 3.
+```
+
+Put axis carrier squares in the boundary columns `x = 0,19` at heights
+
+```text
+-6/5, 0, 6/5;
+```
+
+in the ramp columns `x = 1,18` at heights
+
+```text
+-999/1000, 999/1000;
+```
+
+and in every column `x = 2,...,17` at heights
+
+```text
+-1499/1000, 1499/1000.
+```
+
+Corresponding adjacent rows have side-contact offsets `201/1000`, `1/2`,
+or `0`.  At either boundary, the middle square contacts both ramp squares
+with offset magnitude `999/1000`.  Thus all `42` carrier squares belong to
+one spanning component.  Its upper and lower paths, closed at the two
+boundary-middle squares, enclose a bounded central face.
+
+Inside that face put `19` squares of common angle `pi/4`, with centers
+
+```text
+x_i = 2003/1000 + (833/1000) i,
+y_i = (-1)^i 291/1000,                  i = 0,...,18.
+```
+
+Consecutive diamonds are separated because
+
+```text
+(833/1000 + 582/1000) / sqrt(2)
+  = 1415 / (1000 sqrt(2)) > 1,
+```
+
+and centers two indices apart have horizontal side-axis projection
+`1666/(1000 sqrt(2)) > 1`.  The vertical clearance from either long carrier
+row is
+
+```text
+1499/1000 - 291/1000
+  = 1208/1000 > (1 + sqrt(2))/2.
+```
+
+At a ramp, the nearest same-sign carrier--diamond pair has horizontal and
+vertical offsets `1003/1000` and `708/1000`; its appropriate diamond-axis
+projection is
+
+```text
+1711 / (1000 sqrt(2)) > (1 + sqrt(2))/2.
+```
+
+The opposite-sign pair has vertical offset `1290/1000`, again greater than
+`(1 + sqrt(2))/2`.  All other carrier pairs are farther away.  Hence the
+diamonds have strict clearance from the carrier and genuinely lie in its
+bounded face.
+
+Relative to three slots in each of the `20` columns, the carrier deficit is
+
+```text
+D = 3 * 20 - 42 = 18,
+```
+
+while the bounded face contains `E = 19 = D + 1` outside squares.  The total
+count has the exact shelf arithmetic
+
+```text
+61 = 3 * 20 + 1.
+```
+
+This is still not a jump witness.  Five consecutive height levels of the
+common `pi/4` square lattice have center height `2 sqrt(2)`.  Taking row
+lengths `13,11,13,11,13` gives `61` squares with horizontal center span at
+most `12 sqrt(2) < 19`.  Thus the bounded-face packing is globally beaten by
+a different construction.  Its role is to show that a complement-topology
+dichotomy must retain a genuine trapped-face branch; neither shelf arithmetic
+nor a local deficit charge removes it.
+
 Even putting the excess in a run bounded by two full columns does not restore
 missing-slot charging.  The following exact large example has one more square
 inside such a run than the run's total deficit.
