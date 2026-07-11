@@ -887,6 +887,31 @@ A useful short-term target is to keep improving the `s-area-floor-targets`
 workflow until it suggests conjectural region descriptions, not just isolated
 open cells.
 
+The targeted wall/corner audit for s(17) > 4.6 is now resolved locally; the
+full derivations are in [s17-conjectures.tex](s17-conjectures.tex) and the
+main exact lemmas are in the computational-atlas chapter.  For centers at
+heights 1/2 <= y_1 <= y_2 <= 1/sqrt(2), the near-wall horizontal gap has an
+exact two-branch formula, and optimizing it over heights at most 0.7 gives
+0.9896927112504717...  The sharp corner-center threshold is
+1 + 1/(2 sqrt(2)) = 1.3535533905...: below it a corner contains at most one
+center, while at the endpoint an axis square and a 45-degree square attain
+equality.
+
+The other proposed local ingredients are negative.  A vertically stacked
+axis pair has zero horizontal gap across the proposed first/second-layer
+ranges.  A 45-degree square centered midway between two lines has equal chords
+of length sqrt(2)-D, so no positive chord-distribution surplus exists; at the
+relevant spacing D=0.92, sliding the center realizes every split of the sharp
+total in the closed feasible set (the endpoint splits use tangent,
+zero-length chords).  The proposed global count also conflated the capacity
+of a 3.2 center box with the contained-packing capacity of a 3.2 square:
+sixteen axis squares can have all centers farther than 0.7 from the boundary
+of the side-4.6 container.  Even after ignoring that error, an actual
+eight-square top/bottom boundary packing meets all four-per-band and
+one-per-corner caps.  This route therefore needs a joint
+boundary-versus-interior completion inequality, not sharper independent local
+capacities.
+
 The cell `S_max(4.6,4.6) >= 17` has a particularly informative near-miss.  The
 best current search state does not find a valid 17-square contained packing;
 instead it produces a 17-square configuration invalid by about `0.01450826`.

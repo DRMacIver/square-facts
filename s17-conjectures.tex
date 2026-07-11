@@ -184,7 +184,8 @@ $(y_1,y_2)=(0.6,0.7)$ lies on the free branch.
 \begin{corollary}[Optimized wall-band gap]\label{cor:optimized-wall-gap}
 For $1/2\leq h\leq1/\sqrt2$, put
 \[
-  \gamma(h)=\min_{1/2\leq y_1,y_2\leq h}\Gamma(y_1,y_2).
+  \gamma(h)=
+  \min_{1/2\leq y_1\leq y_2\leq h}\Gamma(y_1,y_2).
 \]
 Let $s_h\in[0,1/4]$ be the unique solution of
 \[
@@ -215,11 +216,21 @@ branch gives its unique minimum at
 \[
   h=2s+\frac{c^3-s^3}{2}.
 \]
-The free branch increases beyond the joining point.  Substitution of the
-stationary equation gives
-$\gamma=c-s^2(c-s)/2$.  The right-hand function of $s$ in the stationary
-equation is strictly increasing over the relevant interval, which gives
-uniqueness.
+To justify both uniqueness and branch membership, put
+\[
+  K(s)=2s+\frac{c^3-s^3}{2},
+  \qquad B(s)=\frac{c+3s}{2}.
+\]
+On the relevant interval,
+\[
+  K'(s)=2-\frac32s(c+s)>0,
+  \qquad K(s)-B(s)=\frac{cs(c-s)}2>0.
+\]
+The constrained-branch derivative is negative before $K(s)=h$ and positive
+after it; the second identity places this root strictly before the branch
+join $B(s)=h$.  The free branch increases beyond that join.  Substitution of
+the stationary equation gives
+$\gamma=c-s^2(c-s)/2$.
 Eliminating $c$ using $c^2+s^2=1$ at $h=7/10$ gives the stated polynomial.
 \end{proof}
 
@@ -407,6 +418,16 @@ $t_1+t_2=D$, then exactly
   =\frac{p-D}{m}
   =\frac{2(p-D)}{p^2-1}.
 \]
+Conversely, for this fixed orientation the through-corner chord pairs are
+exactly
+\[
+  0\leq\ell_i\leq\frac1c,\qquad
+  \ell_1+\ell_2=\frac{2(p-D)}{p^2-1},
+\]
+and such a pair exists if and only if $c-s\leq D$.  Indeed, recover its
+offsets from $t_i=p/2-m\ell_i$; then
+$t_i\in[(c-s)/2,p/2]$ and $t_1+t_2=D$.  The condition $c-s\leq D$ is
+exactly what makes the prescribed total no larger than $2/c$.
 For $D<1$ this is strictly decreasing in $p$, because its derivative is
 \[
  -\frac{2((p-D)^2+1-D^2)}{(p^2-1)^2}<0.
@@ -431,6 +452,9 @@ equally spaced lines---sliding the center realizes every split
   \bigl(v,2(\sqrt2-D)-v\bigr),
   \qquad0\leq v\leq2(\sqrt2-D).
 \]
+This statement uses the closed feasible set: at its endpoints one line is
+tangent and has a degenerate zero-length chord.  With strict cuts, all
+interior splits occur and the endpoints are their limits.
 For smaller $D$ the segment is truncated only by the individual upper bound
 $\ell_i\leq\sqrt2$; its symmetric point still remains.  Thus an improvement
 must retain information not present in the two projected chord lengths, such
@@ -472,8 +496,14 @@ is an actual packing of eight axis-parallel squares with centers
 \]
 The top and bottom bands contain four centers each, the left and right bands
 contain two each, and every $1.2$ corner contains exactly one.  Corner regions
-are subsets of adjacent wall bands, so their caps cannot simply be added as
-extra capacity reductions.
+overlap the adjacent wall bands, and in this example each corner center is
+already counted in two side bands.  The capacities therefore cannot simply be
+added without an explicit disjoint partition or an inclusion--exclusion
+argument.
+
+The same defects persist at side $4.5$: use centers
+$(0.75+i,0.75+j)$ for the sixteen-square center-box example, and replace
+$4.1$ by $4.0$ in the eight-square boundary example.
 
 Consequently the local results in this note do not prove
 $\Smax(4.6,4.6)\leq16$, nor the analogous claim at side $4.5$.  A viable
@@ -482,8 +512,7 @@ occupancy to the completion capacity of the remaining interior configuration.
 For the chord route it must similarly retain cross-line compatibility rather
 than only the marginal chord totals.
 
-\section{Solver-facing conclusions}
-
+\paragraph{Solver-facing conclusions.}
 The exact formula~\eqref{eq:shallow-wall-gap}, the general one-dimensional
 rule~\eqref{eq:general-wall-gap}, the finite second-layer candidate set, and
 the sharp corner threshold are valid pruning ingredients.  They can be
