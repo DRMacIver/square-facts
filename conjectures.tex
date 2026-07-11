@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
-\newtheorem{conjecture}{Conjecture}
+\newtheorem{lemma}{Lemma}
 \newtheorem{question}{Question}
 
 \title{Questions and resolutions on centers of interior-disjoint unit squares}
@@ -10,6 +10,14 @@
 
 \begin{document}
 \maketitle
+
+\begin{abstract}
+All four problems below have complete resolutions.  The quantitative
+angle bound and the convex-region Minkowski count are true.  The infimum of
+the convex-hull area for four centers in strict convex position is zero.  The
+incircle lower bound for the horizontal gap is exact for every prescribed
+vertical gap.
+\end{abstract}
 
 \section*{Setting}
 
@@ -125,12 +133,218 @@ strips at arbitrary orientation), it gives pruning for tilted
 sub-regions.
 \end{question}
 
+For a rectifiable curve $\Gamma$, write
+\[
+  P_1(\Gamma)=\int_\Gamma (\lvert dx\rvert+\lvert dy\rvert).
+\]
+If $C$ is convex, let $\kappa_C$ be its exterior-turning measure, normalized
+so that $\kappa_C(\partial C)=2\pi$.  For a convex polygon this measure has,
+at each vertex, an atom equal to the exterior angle.
+
+\begin{lemma}[cubical clipping]\label{lem:cubical-clipping}
+Let $S$ be an arbitrarily rotated unit square with center $o$, and let $C$ be
+a compact convex set containing $o$.  Then
+\[
+  \operatorname{area}(S\setminus C)
+  \leq
+  \frac12 P_1(\partial C\cap\operatorname{int}S)
+  +\frac{\kappa_C(\operatorname{int}S)}{2\pi}.
+  \tag{1}\label{eq:clipping}
+\]
+\end{lemma}
+
+\begin{proof}
+We first take $C$ and $S$ to be transverse polygons; approximation gives the
+general case.  Each component of $S\setminus C$ has a free convex boundary
+arc $\Gamma\subset\partial C$.  Unless $\partial C$ is a closed curve in
+$\operatorname{int}S$, the endpoints $p,q$ of $\Gamma$ lie on $\partial S$.
+In the closed case the right side of \eqref{eq:clipping} contains the full
+turning contribution $2\pi/(2\pi)=1$, so there is nothing to prove.
+
+Suppose first that the chord $pq$ weakly separates the center $o$ from the
+component; this includes the case $o\in pq$.  Convexity puts the component
+inside the straight cap of $S$ cut off by the line $pq$.  Such a cap has area
+at most half the Euclidean length of its chord.  Here is the explicit check.
+In coordinates aligned with $S$, take a unit normal making an angle
+$\theta\in[0,\pi/4]$ with a side normal, and put
+\[
+  c=\cos\theta,\qquad s=\sin\theta,\qquad
+  a=\frac{c-s}{2},\qquad h=\frac{c+s}{2}.
+\]
+If the cutting line is at signed distance $t\geq0$ from $o$, the cap area
+$A$ and chord length $\ell$ are
+\[
+  \begin{array}{c|c|c}
+    &A&\ell\\ \hline
+    0\leq t\leq a&\displaystyle\frac12-\frac{t}{c}
+      &\displaystyle\frac1c\\[6pt]
+    a\leq t\leq h&\displaystyle\frac{(h-t)^2}{2sc}
+      &\displaystyle\frac{h-t}{sc}.
+  \end{array}
+\]
+The second row is omitted when $s=0$.  Both rows give $A\leq\ell/2$.
+Consequently the component has area at most
+\[
+  \frac12\lvert p-q\rvert_2
+  \leq\frac12\lvert p-q\rvert_1
+  \leq\frac12P_1(\Gamma).
+  \tag{2}\label{eq:ordinary-cap}
+\]
+
+Charge every component of this kind by \eqref{eq:ordinary-cap} and regard it
+as filled.  To describe what remains, traverse $\partial S$ cyclically.  The
+arc $\Gamma$ together with its chord bounds a convex cap contained in $C$.
+A component not already charged is possible only when this chordal cap
+contains $o$ on the component side of the chord.  Two disjoint arcs in the
+cyclic order cannot both have chordal caps containing $o$ on that strict
+side, so there is at most one such wrapping component.  Call its free arc
+$\Gamma$.  Every ray from $o$ in the complementary interval between the
+endpoint rays reaches $\partial S$ without meeting the wrapping component;
+any other missing interval on such a ray belongs to one of the caps already
+charged.  Thus, after those caps are regarded as filled, the $C$-side
+contains the radial sector $W$ of $S$ between endpoint directions
+$\alpha,\beta$.  Let its angle be $\delta\in[0,\pi]$.
+
+If $r(\phi)$ is the radial function of $S$ and
+\(m(\phi)=\lvert\cos\phi\rvert+\lvert\sin\phi\rvert\), convexity and total
+variation give
+\[
+  P_1(\Gamma)
+  \geq r(\alpha)m(\alpha)+r(\beta)m(\beta),
+  \qquad
+  \kappa_C(\Gamma)\geq\pi-\delta.
+  \tag{3}\label{eq:wrap-geometry}
+\]
+For completeness, let $B$ be the convex cap bounded by $\Gamma$ and $pq$.
+The wrapping condition gives
+\(\operatorname{conv}\{p,o,q\}\subseteq B\).  Anisotropic perimeter is
+monotone under inclusion of convex sets---here this also follows directly
+from $P_1(\partial A)=2w_x(A)+2w_y(A)$.  Hence
+\[
+  P_1(\Gamma)+\lvert p-q\rvert_1
+  =P_1(\partial B)
+  \geq P_1(\partial\operatorname{conv}\{p,o,q\})
+  =\lvert p-o\rvert_1+\lvert o-q\rvert_1+\lvert p-q\rvert_1.
+\]
+Canceling the chord proves the first inequality.  At the endpoints,
+supporting tangents to the same convex arc leave $o$ on their inner side.
+Comparing those tangent directions with the rays $op,oq$ shows that the
+tangent direction turns through at least $\pi-\delta$, which proves the
+second inequality.
+
+It remains to verify the following wedge inequality:
+\[
+  \operatorname{area}(W)
+  +\frac12\bigl(r(\alpha)m(\alpha)+r(\beta)m(\beta)\bigr)
+  +\frac{\pi-\delta}{2\pi}
+  \geq1.
+  \tag{4}\label{eq:wedge}
+\]
+Write $\delta=j\pi/2+u$, where $j\in\{0,1,2\}$ and
+$0\leq u\leq\pi/2$ (with $u=0$ when $j=2$).  The function $r^2$ is
+$\pi/2$-periodic, every full period contributes sector area $1/4$, and the
+least contribution of an interval of length $u$ occurs when it is centered
+on a side normal.  Hence
+\[
+  \operatorname{area}(W)\geq\frac j4+\frac14\tan\frac u2.
+\]
+Also $r\geq1/2$, and a direct check over one quadrant gives
+\[
+  m(\alpha)+m(\beta)\geq1+\cos u+\sin u.
+\]
+After these substitutions, the left side of \eqref{eq:wedge} minus $1$ is
+at least
+\[
+  H(u)=\frac14\left(\tan\frac u2+\cos u+\sin u-1\right)
+       -\frac{u}{2\pi}.
+\]
+Now $H(0)=H(\pi/2)=0$, and
+\[
+  H''(u)=\frac18\sec^2\frac u2\tan\frac u2
+          -\frac14(\cos u+\sin u)\leq0.
+\]
+Indeed, on putting $z=\tan(u/2)\in[0,1]$ and clearing positive
+denominators, the last inequality is equivalent to
+\[
+  (1-z)(z^4+z^3+3z^2+5z+2)\geq0.
+\]
+Thus $H$ is concave with zero endpoint values, so $H\geq0$.  This proves
+\eqref{eq:wedge}.  Equations \eqref{eq:wrap-geometry} and
+\eqref{eq:wedge} charge the remaining component, completing the transverse
+polygonal proof.
+
+Here is a one-sided limiting argument that preserves the restriction to
+$\operatorname{int}S$.  For $\lambda>1$, radially dilate about the center,
+\[
+  C_\lambda=o+\lambda(C-o).
+\]
+As $\lambda\downarrow1$, the sets $S\setminus C_\lambda$ increase to
+$S\setminus C$ up to a null set.  Moreover
+\[
+  \begin{aligned}
+  P_1(\partial C_\lambda\cap\operatorname{int}S)
+    &=\lambda P_1\bigl(\partial C\cap
+       (o+\lambda^{-1}(\operatorname{int}S-o))\bigr),\\
+  \kappa_{C_\lambda}(\operatorname{int}S)
+    &=\kappa_C\bigl(o+\lambda^{-1}(\operatorname{int}S-o)\bigr).
+  \end{aligned}
+\]
+The sets inside the measures increase to $\operatorname{int}S$, so monotone
+convergence gives exactly the terms in \eqref{eq:clipping}.  Approximate each
+$C_\lambda$ from outside by a transverse convex polygon and then let
+$\lambda\downarrow1$.  This proves the general case without assigning any
+length or turning mass lying on $\partial S$.
+\end{proof}
+
+\begin{theorem}[convex center count]\label{thm:minkowski-count}
+Question~\ref{q:mink} has a positive answer.  If $N$ interior-disjoint unit
+squares have their centers in a compact convex set $K$, then
+\[
+  N\leq\operatorname{area}(K\oplus Q).
+\]
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:cubical-clipping} to every packed square $S_i$, with
+$C=K$, and add the resulting inequalities in the equivalent form
+\[
+  1\leq
+  \operatorname{area}(S_i\cap K)
+  +\frac12P_1(\partial K\cap\operatorname{int}S_i)
+  +\frac{\kappa_K(\operatorname{int}S_i)}{2\pi}.
+\]
+The square interiors are disjoint.  Therefore the area pieces are disjoint,
+the boundary traces are disjoint up to sets of length zero, and the open
+sets receive disjoint pieces of the turning measure.  It follows that
+\[
+  N\leq
+  \operatorname{area}(K)+\frac12P_1(\partial K)+1.
+\]
+For a convex set,
+\[
+  P_1(\partial K)=2w_x(K)+2w_y(K),
+\]
+where $w_x,w_y$ are its coordinate widths.  Adding a horizontal unit segment
+to $K$ increases its area by $w_y(K)$; adding a vertical unit segment next
+increases the area by $w_x(K)+1$.  Since $Q$ is the Minkowski sum of these
+two segments,
+\[
+  \operatorname{area}(K\oplus Q)
+  =\operatorname{area}(K)+w_x(K)+w_y(K)+1.
+\]
+This is exactly the preceding upper bound.  Lower-dimensional compact
+convex sets follow by applying the result to an arbitrarily small outer
+parallel body and taking a limit.
+\end{proof}
+
 \begin{question}[exact horizontal gap]\label{q:gap}
 Determine
 \[
-  g(d) \;=\; \inf\bigl\{\, \lvert x_1 - x_2 \rvert :\;
-  \text{interior-disjoint unit squares with } \lvert y_1 - y_2\rvert = d
-  \,\bigr\},
+  \begin{aligned}
+  g(d) \;=\; \inf\bigl\{\, &\lvert x_1 - x_2 \rvert :
+  \text{ interior-disjoint unit squares with}\\
+  &\lvert y_1-y_2\rvert=d\,\bigr\},
+  \end{aligned}
   \qquad d \in [0, 1],
 \]
 where $(x_i, y_i)$ are the centers. The incircle argument gives $g(d) \ge
@@ -179,8 +393,9 @@ Theorem~\ref{thm:obtuse} replaces a pruning rule of the form
 ``area provably $< \frac12\sin\gamma$ for all configurations in the box
 $\Rightarrow$ prune'', which applies to the (ubiquitous) boxes whose
 triangles cannot be certified non-obtuse. Proposition~\ref{prop:four} rules
-out a hull-area-only quadruple version. Proposition~\ref{prop:gap} shows that
-the workhorse contraction
+out a hull-area-only quadruple version. Theorem~\ref{thm:minkowski-count}
+does provide the proposed convex-region count, including tilted finite
+strips. Proposition~\ref{prop:gap} shows that the workhorse contraction
 $\lvert\Delta x\rvert \ge \sqrt{1 - \Delta y^2}$ is exact when arbitrary
 orientations are allowed; improving it requires retaining orientation or
 contact information rather than only the two coordinate gaps.
