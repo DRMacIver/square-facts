@@ -34,8 +34,9 @@ research driver, but they are not book content.
   the per-column factor-two and boundary-token deficit bounds, the exclusion
   of jump heights below `1` (and below `2` at width `2`), the exclusion of
   maximal excess throughout the second height band, the all-height exclusion
-  of sharp maximal excess at width `2`, the universal affine-carrier
-  obstruction, and the precise status of the general question.
+  of sharp maximal excess at width `2`, continuity of the eleven-square
+  threshold at width `2`, the universal affine-carrier obstruction, and the
+  precise status of the general question.
 
 ## Research-Archive Modules
 

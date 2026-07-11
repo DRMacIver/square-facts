@@ -1292,6 +1292,242 @@ then leave no outside center, whereas \(k\geq7\).  This exhausts every carrier
 profile and proves the corollary.
 \end{proof}
 
+\begin{corollary}[The eleven-square threshold is continuous at width two]
+\label{cor:eleven-square-threshold-continuous-at-width-two}
+The function \(\mathcal T_{11}\) is continuous at \(2\).  More generally, if
+\(\mathcal T_k\) is discontinuous at \(2\) and
+\[
+  2\leq\mathcal T_k(2)<3,
+\]
+then \(k=10\).
+\end{corollary}
+
+\begin{proof}
+The shelf normal form leaves only
+\[
+  k=3(2+1)+s=9+s,
+  \qquad s\in\{1,2\}.
+\]
+We exclude \(s=2\), or \(k=11\).  Choose its strict carrier normal form of
+height \(H<3\), and let \(A\) be the union of the spanning carrier
+components.  The interior-deficit bound gives \(d_1\geq2\).  The middle
+column is visited, so in fact
+\[
+  d_1=2,
+  \qquad n_1=1.
+\]
+Write its unique carrier center as \(M=(1,m)\).  Every spanning component
+visits the middle column, so \(A\) is one component.  Every boundary carrier
+therefore contacts \(M\) directly.  Its height differs from \(m\) by at most
+\(1\), while same-column carrier gaps are strictly greater than \(1\).  It
+follows that either boundary column has at most two carrier centers.
+
+The height-independent deformations in the proof of
+Corollary~\ref{cor:no-width-two-jump-in-second-height-band} squeeze the
+profiles
+\[
+  1\!-\!1\!-\!1,
+  \qquad 2\!-\!1\!-\!1,
+  \qquad 1\!-\!1\!-\!2:
+\]
+the first rotates, and each of the latter two either rotates or opens by
+Lemma~\ref{lem:four-square-bracketed-star-opens}.  Thus the only possible
+carrier profile is \(2\!-\!1\!-\!2\).  Write its leaf heights as
+\[
+  a_L<m<b_L,
+  \qquad a_R<m<b_R.
+\]
+The two same-column gaps are greater than \(1\).  In particular,
+\[
+  (d_0,d_1,d_2)=(1,2,1),
+  \qquad D=4,
+\]
+and the number of outside centers is \(D+s=6\).
+
+Normalize all heights to \([0,H]\), and partition them into the three
+half-open floor rows
+\[
+  I_0=[0,1),
+  \qquad I_1=[1,2),
+  \qquad I_2=[2,H],
+\]
+closing the last row at \(H\).  Alternately color the outside centers in
+each nearest-integer slab as in the proof of
+Corollary~\ref{cor:carrier-excess-forces-interior-deficit}.  A cell with a
+carrier center has type \(C\); a deficient cell has type \(P,S,E\) according
+as it contains two colors, one color, or neither.  If \(p,o,z\) count the
+three deficient types, then
+\[
+  p+o+z=4,
+  \qquad 2p+o=6.
+  \tag{10}\label{eq:eleven-square-cell-counts}
+\]
+In one row put
+\[
+  w=\#P-\#E.
+\]
+The actual number of centers in that row is \(3+w\).
+
+Every row contains at most four centers.  Indeed, if five horizontal
+coordinates satisfy \(x_0\leq\cdots\leq x_4\), exactness of
+\(\mathcal T_3(1)=1\) gives
+\[
+  x_2-x_0>1,
+  \qquad x_4-x_2>1,
+\]
+contrary to \(x_4-x_0\leq2\).  The same argument shows that four centers in
+one row have
+\[
+  x_1<1<x_2,
+\]
+so such a row contains no center at \(x=1\).  Therefore the row containing
+\(M\) has \(w\leq0\), while every other row has \(w\leq1\).  Since the sum
+of the three weights is \(p-z=2\), the \(M\)-row has weight \(0\), and each
+other row has weight \(1\).
+
+We record three geometric consequences that will drive the finite case
+split.  First, an outside center in a deficient boundary cell has horizontal
+distance at most \(1/2\) from both leaves in that boundary column.  Positive
+clearance from \(A\) makes its vertical distance from each leaf strictly
+greater than \(1\).  It cannot lie between the two leaves: that would make
+their gap greater than \(2\), although both contact \(M\).  Thus a deficient
+boundary cell of type \(P\) or \(S\) is in \(I_0\), below both leaves, or in
+\(I_2\), above both.  In the first case its two leaves occupy \(I_1,I_2\)),
+and in the second they occupy \(I_0,I_1\).
+
+Second, a middle \(P\)-cell lies in an extreme row.  Its two centers have
+horizontal distance at most \(1/2\) from \(M\), so both lie below
+\(m-1\) or both above \(m+1\).  Suppose they lie above, and write them as
+\(X_i=(x_i,y_i)\).  Put
+\[
+  a=\min\{a_L,a_R\},
+  \qquad
+  d_i=\begin{cases}
+    x_i,&x_i\leq1,\\
+    2-x_i,&x_i\geq1.
+  \end{cases}
+\]
+Comparison with the upper leaf on the corresponding side and
+Lemma~\ref{lem:axis-square-short-horizontal-gap} give
+\[
+  y_i>a+1+F(d_i).
+\]
+If \(\Delta=|x_1-x_2|\), the two incircles give vertical separation at
+least \(\eta=\sqrt{1-\Delta^2}\), and
+\[
+  \min_iF(d_i)+\eta\geq1.
+  \tag{11}\label{eq:middle-pair-end-row-bound}
+\]
+For \(\Delta\leq1/2\) this follows from \(F\geq1/2\).  For
+\(\Delta>1/2\), the centers lie on opposite sides of \(x=1\); the scalar
+calculation in the double-star case of
+Corollary~\ref{cor:no-width-two-jump-in-second-height-band} applies
+unchanged.  Hence the higher center satisfies
+\[
+  \max_i y_i>a+2>2,
+\]
+and the \(P\)-cell is in \(I_2\).  Reflection shows that a middle \(P\)-pair
+below \(M\) lies in \(I_0\) and satisfies
+\[
+  \min_i y_i<b-2<1,
+  \qquad b=\max\{b_L,b_R\}.
+  \tag{12}\label{eq:middle-pair-reflected-end-row-bound}
+\]
+
+Third, put
+\[
+  \tau=\mathcal T_3(3/2)=\sqrt2-\frac34.
+\]
+Any adjacent boundary--middle pair of cells of types \(P,S\) in the same
+row contains three centers of horizontal span at most \(3/2\), and hence of
+vertical span at least \(\tau\).  If such a triple is in the low row, all
+three centers lie below \(m-1\); if it is in the high row, they all lie
+above \(m+1\).  Thus the simultaneous existence of a low and a high such
+triple would give
+\[
+  m-1>\tau,
+  \qquad H-m-1>\tau,
+\]
+and therefore
+\[
+  H>2+2\tau=\frac12+2\sqrt2>3,
+  \tag{13}\label{eq:opposite-triples-height-contradiction}
+\]
+which is impossible.
+
+Equation~\eqref{eq:eleven-square-cell-counts} leaves exactly two cases.
+
+\smallskip
+\noindent\emph{Case A: \((p,o,z)=(2,2,0)\).}
+There are two \(P\)-cells, one in each weight-one row.
+
+If neither boundary deficient cell is \(P\), both are \(S\) and the two
+middle deficient cells are \(P\).  The middle \(P\)-cells lie in
+\(I_0,I_2\), with \(M\) in \(I_1\).  If the two boundary \(S\)-cells are on
+opposite sides, each extreme row contains an adjacent \(P,S\) triple, and
+\eqref{eq:opposite-triples-height-contradiction} applies.  If they are both
+low, all four boundary leaves lie in \(I_1,I_2\), so
+\(a\geq1\); the upper-pair estimate gives a center above \(a+2\geq3\).
+The both-high case is the reflection.
+
+Suppose exactly one boundary deficient cell is \(P\); the other is \(S\),
+and the two middle deficient cells have types \(P,S\).  The boundary
+\(P\)-cell cannot share a row with the middle \(P\)-cell, because that row
+would have weight \(2\).  Nor can it share the row of \(M\): its two centers
+and \(M\) would have horizontal span at most \(1\) and vertical span less
+than \(1\), contrary to \(\mathcal T_3(1)=1\).  It therefore shares its
+weight-one row with the middle \(S\)-cell.  If the two boundary deficient
+cells are on opposite sides, the middle-pair end-row fact puts the remaining
+middle \(P\)-cell on the other side of \(M\).  This row and the other
+weight-one row then give the two triples in
+\eqref{eq:opposite-triples-height-contradiction}.  If both
+are low, they lie in \(I_0\) and again \(a\geq1\).  If \(M\) were in
+\(I_2\), the remaining middle \(P\)-cell would be in \(I_1\) below \(M\),
+contrary to the second geometric consequence.  Thus \(M\in I_1\), the
+middle \(P\)-cell is high, and its higher center lies above \(a+2\geq3\).
+The both-high case reflects.
+
+Finally, if both boundary deficient cells are \(P\), the two middle
+deficient cells are \(S\).  The boundary \(P\)-cells can share neither a row
+with each other nor the row of \(M\).  They therefore occupy \(I_0,I_2\),
+while \(M\in I_1\); each extreme row contains an adjacent \(P,S\) triple.
+Equation~\eqref{eq:opposite-triples-height-contradiction} again applies.
+
+\smallskip
+\noindent\emph{Case B: \((p,o,z)=(3,0,1)\).}
+If a \(P\)-cell and the \(E\)-cell occupy the weight-zero row of \(M\), they
+must be the two boundary cells.  The boundary \(P\)-pair together with \(M\)
+then contradicts \(\mathcal T_3(1)=1\).  Hence the \(M\)-row is \(CCC\).
+
+The remaining cells split between the two weight-one rows as one \(P\)-cell
+and one row containing two \(P\)'s and the \(E\).  Up to horizontal
+reflection, the latter word is
+\[
+  PEP
+  \qquad\hbox{or}\qquad
+  PPE.
+\]
+It contains a boundary \(P\)-cell and is therefore an extreme row; reflect
+vertically and take it to be \(I_0\).  In either word both boundary cells are
+deficient in \(I_0\), so all four leaves lie in \(I_1,I_2\) and \(a\geq1\).
+The remaining singleton \(P\)-cell must be the middle cell of the other
+weight-one row.  If \(M\in I_2\), that middle \(P\)-cell lies in \(I_1\)
+below \(M\), contrary to the second geometric consequence.  If
+\(M\in I_1\), the middle \(P\)-cell is in \(I_2\), and its higher center lies
+above \(a+2\geq3\).  This exhausts Case B and proves that \(k=11\) cannot
+jump at width \(2\).
+
+It remains only to justify the first sentence of the statement.  The center
+bound and the \(3\)-by-\(4\) integer grid give
+\[
+  2<\mathcal T_{11}(2)\leq3.
+\]
+If \(\mathcal T_{11}\) had a jump at \(2\), the shelf normal form would make
+its lower endpoint nonintegral, hence strictly below \(3\), and the case
+just excluded would apply.  Therefore \(\mathcal T_{11}\) is continuous at
+\(2\).
+\end{proof}
+
 \begin{corollary}[A carrier backbone must contain a mixed zigzag]
 \label{cor:carrier-backbone-mixed-zigzag}
 In the carrier normal form of a discontinuity, some spanning contact
@@ -1316,7 +1552,7 @@ For a small angle \(\theta\), put
 and replace the centers \((x,y)\) in one spanning component by
 \[
   \left(x\cos\theta,\ x\sin\theta+y\sec\theta\right),
-  \tag{10}\label{eq:one-sign-backbone-tilt}
+  \tag{14}\label{eq:one-sign-backbone-tilt}
 \]
 using \(u,v\) as the common square axes.  Choose the sign of \(\theta\) to
 match the contact offsets in that component, and use the same sufficiently
@@ -1425,7 +1661,10 @@ second height band, the maximal arithmetic excess \(s=q\) is impossible, by
 Corollary~\ref{cor:no-maximal-excess-jump-in-second-height-band}; at width
 \(2\), maximal excess \(s=2\) requires total carrier deficit \(D>2\) in every
 height band, by
-Corollary~\ref{cor:no-sharp-width-two-maximal-excess}; and it
+Corollary~\ref{cor:no-sharp-width-two-maximal-excess}; moreover
+\(\mathcal T_{11}\) is continuous at width \(2\), so the only remaining
+third-band candidate there is \(k=10\), by
+Corollary~\ref{cor:eleven-square-threshold-continuous-at-width-two}; and it
 cannot be explained by an axis-parallel threshold packing or an integer-grid
 capacity point, by
 Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} and
