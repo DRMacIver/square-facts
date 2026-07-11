@@ -12,9 +12,9 @@ See `TODO.md` for current follow-up tasks and verification commands.
   small-value chapters for \(\Nmax=2,3,4\), the computational atlas, and a
   literature review.  The three-center obstructions and thin-strip arguments
   are included inside the \(\Nmax=2\) and \(\Nmax=3\) chapters; the latter
-  distinguishes proved exact bands from the unresolved four-center transition
-  candidate.  The threshold chapter proves continuity through \(k=8\) and
-  reduces every remaining jump to a positive integer width.
+  proves the complete fourth-center strip threshold with reproducible exact
+  Bernstein certificates.  The threshold chapter proves continuity through
+  \(k=8\) and reduces every remaining jump to a positive integer width.
 - `SquareFacts/Basic.lean` contains the checked Lean formalization of the
   finite score bookkeeping lemma used by the note, plus the integer grid
   cardinality for the sharpness construction.
@@ -95,6 +95,9 @@ make literature-sources  # downloads cached literature PDFs/pages under build/
 make lean   # checks the Lean proofs
 make rust   # builds the Rust search tools
 make python-env  # creates .venv from pyproject.toml/uv.lock with uv
+make verify-four-center-transition-core  # replays the smaller exact certificates
+make verify-four-center-transition-shard FOUR_CENTER_SHARD_INDEX=0  # one large shard
+make verify-four-center-transition  # replays all four-center certificate shards
 make all    # checks Lean and builds the PDF and Rust tools
 make check  # also scans Lean files for sorry/admit/axiom placeholders
 make configure-atlas-merge-driver  # configure Git's atlas CSV merge driver
@@ -115,6 +118,14 @@ make certify-packing  # interval-certifies the default saved candidate
 make random-search-campaign  # repeatedly samples high-gap atlas cells
 make witness  # search, tighten, certify, and merge the default candidate
 ```
+
+The four-center transition replay is an opt-in theorem check, independent of
+atlas closure.  The core target checks the scalar and analytic reductions, the
+small Bernstein families, the stationary dyadic cover, and the same-axis
+touching repair.  The shard target checks one quarter of each large residual
+manifest; the four shard indices can be run in parallel on separate workers.
+All coefficient signs are decided over the rationals, and the committed
+manifest pins the exact coefficient-stream hashes.
 
 The PDF build first regenerates the atlas heatmaps, exact small-value atlas
 maps, and witness-gallery inputs from `atlas/bounds.csv`, `atlas/s_bounds.csv`,

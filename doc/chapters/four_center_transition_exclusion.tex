@@ -1,0 +1,1041 @@
+\section{The four-center transition exclusion}
+\label{sec:four-center-transition-exclusion}
+
+This section supplies the obstruction missing from the construction in
+Proposition~\ref{prop:four-center-transition-constructions}.  The proof is
+partly computer assisted, but its finite reduction, the polynomials being
+checked, the subdivision of the cases, and every sign needed before squaring
+are recorded below.  The certificate programs use exact rational arithmetic;
+no decimal sign decision enters the proof.
+
+Put
+\[
+  \tau=\frac{\sqrt2-1}{2},\qquad
+  d(w)=\sqrt{1-w^2},\qquad
+  U(w)=\frac12\sqrt{5-4w^2}.
+\]
+
+\subsection{From four squares to finitely many axis inequalities}
+
+\begin{proposition}[Finite-axis reduction]
+\label{prop:four-center-transition-finite-axis}
+Fix \(0\leq w<1\).  For angles
+\(\theta_0,\ldots,\theta_3\in[0,\pi/2]\), put
+\[
+  u_i=(\cos\theta_i,\sin\theta_i),\qquad
+  v_i=(-\sin\theta_i,\cos\theta_i)
+\]
+and
+\[
+  \rho_i=
+  \frac{1+\cos(\theta_i-\theta_{i+1})
+       +|\sin(\theta_i-\theta_{i+1})|}{2}.
+\]
+Choose, independently for \(i=0,1,2\), a branch
+\[
+  \beta_i\in\{u_i,v_i,u_{i+1},v_{i+1}\}
+\]
+and a side vertex
+\(\varepsilon=(\varepsilon_0,\ldots,\varepsilon_3)\in\{0,1\}^4\).
+With \(\Delta_i=\varepsilon_{i+1}-\varepsilon_i\), define
+\[
+  G_i=
+  \frac{\rho_i-w\Delta_i(\beta_i)_x}{(\beta_i)_y},
+  \tag{\(*\)}\label{eq:four-center-transition-gap}
+\]
+using the value \(+\infty\) when the denominator is zero.  If
+\[
+  G_0+G_1+G_2\geq H
+  \tag{\(**\)}\label{eq:four-center-transition-finite-target}
+\]
+for every such datum, then no four interior-disjoint unit squares have their
+centers in a \(w\)-by-\(h\) rectangle with \(h<H\).
+\end{proposition}
+
+\begin{proof}
+Suppose four centers \(P_i=(x_i,y_i)\) are ordered by height.  For an adjacent
+pair, the separating-axis theorem gives a separating side axis belonging to
+one of the two squares.  The sum of the two support radii in any of the four
+possible axes is \(\rho_i\).  Orienting the axis to have nonnegative vertical
+component gives
+\[
+  (P_{i+1}-P_i)\mathbin{\cdot}\beta_i\geq\rho_i.
+\]
+The opposite orientation cannot be the only one available: its vertical
+contribution is nonpositive, its horizontal contribution has absolute value
+at most \(w<1\), and \(\rho_i\geq1\).  Solving for the vertical gap gives
+\eqref{eq:four-center-transition-gap}.
+
+For fixed angles and branches, the sum of the three gap bounds is affine in
+\((x_0,\ldots,x_3)\in[0,w]^4\).  Its minimum is therefore attained at
+\(x_i=w\varepsilon_i\).  Summing the three inequalities and applying
+\eqref{eq:four-center-transition-finite-target} gives
+\(y_3-y_0\geq H\).
+\end{proof}
+
+It is convenient to name a branch by its owner and axis: \(L\) or \(R\) for
+the left or right square in the gap, and \(A\) or \(P\) for \(u\) or \(v\).
+Thus, for example, \(LP\) is the left square's perpendicular axis.  There are
+\(4^3\) branch words and \(16\) side vertices.
+
+\begin{lemma}[Exact Bernstein rule]
+\label{lem:four-center-transition-bernstein-rule}
+Let \(p\in\mathbb Q[x_1,\ldots,x_n]\), of coordinatewise degree at most
+\(d=(d_1,\ldots,d_n)\), have tensor Bernstein expansion
+\[
+ p(x)=\sum_{0\leq k_j\leq d_j}b_k
+ \prod_{j=1}^n
+ \binom{d_j}{k_j}x_j^{k_j}(1-x_j)^{d_j-k_j}.
+\]
+If every \(b_k\geq0\), then \(p\geq0\) on the unit cube.  The same statement
+holds after an affine restriction to a rational box.  A box on which all
+coefficients are strictly positive or all are strictly negative contains no
+zero of \(p\).
+\end{lemma}
+
+\begin{proof}
+The Bernstein basis functions are nonnegative and sum to one.  Restriction to
+a rational box is an affine substitution over \(\mathbb Q\).  The strict-sign
+statement follows from the same convex-hull property.
+\end{proof}
+
+All Bernstein coefficients below are regenerated using exact
+\texttt{Fraction} arithmetic.  The shared conversion and subdivision kernel is
+\path{scripts/exact_bernstein.py}; the companion verifiers use it directly,
+and the main driver cross-checks its own specialized converters against it.
+The main certificate driver is \path{scripts/verify_four_center_transition.py};
+its pinned summaries and coefficient-stream hashes are in
+\path{transition-bernstein-manifest.json}, in the certificate directory
+\path{continuity-work/certificates/four-center-transition/}.  The manifest
+schema is \path{square-facts.four-center-transition-bernstein.v1}.
+
+\subsection{The principal alternating chain}
+
+For \(0\leq\alpha,\beta\leq\pi/2\), write
+\[
+ \rho(\alpha,\beta)=
+ \frac{1+\cos(\alpha-\beta)+|\sin(\alpha-\beta)|}{2},
+ \qquad
+ E_w(\alpha,\beta)=
+ \frac{\rho(\alpha,\beta)-w\cos\alpha}{\sin\alpha}.
+\]
+The principal \(0101\) word is \(u_0,v_1,u_3\).  With
+\(\beta=\theta_1\) and \(\gamma=\theta_2\), minimizing its two outer
+angles leaves
+\[
+ E_w^*(\beta)
+ +\frac{\rho(\beta,\gamma)-w\sin\beta}{\cos\beta}
+ +E_w^*(\gamma),
+ \qquad
+ E_w^*(t)=\min_\eta E_w(\eta,t).
+ \tag{1}\label{eq:four-center-principal-reduction}
+\]
+
+\begin{lemma}[The four endpoint candidates]
+\label{lem:four-center-transition-endpoint-candidates}
+For fixed \(\beta\), the minimum defining \(E_w^*(\beta)\) is attained at
+one of
+\[
+ \begin{array}{c|c}
+ \text{symbol}&\text{condition}\\
+ \hline
+ S&\alpha=\beta,\\
+ V&\alpha=\pi/2,\\
+ L&\alpha\leq\beta,\quad
+       \cos\alpha=2w-\cos\beta-\sin\beta,\\
+ U&\alpha\geq\beta,\quad
+       \cos\alpha=2w-\cos\beta+\sin\beta.
+ \end{array}
+ \tag{2}\label{eq:four-center-endpoint-list}
+\]
+Here a stationary candidate is retained only when its equation has a solution
+in the indicated interval.  An \(L\)-candidate requires \(w\geq1/2\); at
+\(w=1/2\) it is only the degenerate point
+\(\alpha=\beta=\pi/2\).  At the two stationary candidates,
+\[
+ E_w(L,\beta)=\frac{\sin\alpha+\sin\beta-\cos\beta}{2},
+ \qquad
+ E_w(U,\beta)=\frac{\sin\alpha+\sin\beta+\cos\beta}{2},
+ \tag{3}\label{eq:four-center-stationary-values}
+\]
+and both are at least \(U(w)\) for \(w\leq1/\sqrt2\).
+\end{lemma}
+
+\begin{proof}
+On \(\alpha\leq\beta\), direct expansion gives
+\[
+ E_w(\alpha,\beta)=
+ \frac1{2\sin\alpha}
+ +\left(\frac{\cos\beta+\sin\beta}{2}-w\right)\cot\alpha
+ +\frac{\sin\beta-\cos\beta}{2};
+\]
+its derivative can vanish only at the \(L\)-equation.  On
+\(\alpha\geq\beta\), the corresponding formula is
+\[
+ E_w(\alpha,\beta)=
+ \frac1{2\sin\alpha}
+ +\left(\frac{\cos\beta-\sin\beta}{2}-w\right)\cot\alpha
+ +\frac{\sin\beta+\cos\beta}{2},
+\]
+whose only interior critical point is \(U\).  The interval endpoints give
+\(S\) and \(V\).  Substitution of the stationary equations proves
+\eqref{eq:four-center-stationary-values}.
+
+For \(L\), monotonicity of cosine gives
+\(2w\geq2\cos\beta+\sin\beta\geq1\), proving the width claim.  For the
+quantitative bound, put \(x=\cos\alpha\) and use respectively
+\(m=\cos\beta+\sin\beta\) for \(L\), or
+\(m=\cos\beta-\sin\beta\) for \(U\).  Put
+\(r_0=\sqrt{2-m^2}\).  In both cases \(x+m=2w\), and the candidate's
+order condition gives
+\[
+ \frac{m-r_0}{2}\leq x\leq\frac{m+r_0}{2}.
+\]
+For \(U\), this is just \(-\sin\beta\leq x\leq\cos\beta\).  For \(L\),
+candidate existence and \(w\leq1/\sqrt2\) force
+\(\beta\geq\pi/4\); then \(x\geq\cos\beta\), while
+\(x=2w-m\leq\sqrt2-m\leq\sin\beta\), giving the stated interval.
+We claim
+\[
+ \sqrt{1-x^2}+\sqrt{2-m^2}\geq\sqrt{5-(x+m)^2}.
+\]
+After the first squaring this is
+\[
+ \sqrt{(1-x^2)(2-m^2)}\geq1-xm.
+\]
+If \(1-xm\leq0\), it is automatic.  Otherwise both sides are nonnegative and
+a second squaring is equivalent to
+\[
+ 1-m^2-2x^2+2xm
+ =2\left(x-\frac{m-r_0}{2}\right)
+   \left(\frac{m+r_0}{2}-x\right)\geq0.
+\]
+Thus no sign is lost in either squaring.  Using
+\eqref{eq:four-center-stationary-values} yields \(E_w\geq U(w)\).
+\end{proof}
+
+The difficult candidate is \(S,S\).  Its surface is
+\[
+ S_w(\beta,\gamma)=
+ \frac{1-w\cos\beta}{\sin\beta}
+ +\frac{\rho(\beta,\gamma)-w\sin\beta}{\cos\beta}
+ +\frac{1-w\cos\gamma}{\sin\gamma}.
+ \tag{4}\label{eq:four-center-same-surface}
+\]
+On the diagonal it is exactly the alternating scalar branch defining
+\(Z_4(w)\).
+
+\begin{lemma}[Three repaired analytic sign checks]
+\label{lem:four-center-transition-analytic-repairs}
+The following three sign assertions hold.
+
+\begin{enumerate}
+\item For \(1/2\leq w\leq1/\sqrt2\),
+\[
+ Z_4(w)\leq1+2d(w),
+ \qquad
+ Z_4(w)\leq U(w)+2d(w).
+ \tag{5}\label{eq:four-center-half-width-comparisons}
+\]
+
+\item Put \(C=\cos q\), \(S=\sin q\), \(p=(C-S)/2\), and
+\[
+ N_-(t,q)=C-tS-p(tC+S)^2.
+\]
+If \(0<t<\cot q\) and
+\(N_-(t,q)/\sqrt{1+t^2}>\tau\), then \(t<6/5\).
+
+\item In the \(\beta>\gamma\), \(q=\beta-\gamma\geq\pi/4\) critical
+calculation below, the eliminated polynomial \(F_+\) is strictly positive.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first assertion, evaluate the alternating scalar branch at the angle
+satisfying
+\[
+ (\cos\theta,\sin\theta)=\frac{(7,8)}{\sqrt{113}}.
+\]
+This gives
+\[
+ Z_4(w)\leq\frac{11\sqrt{113}-81w}{28}.
+\]
+The differences between the two right sides of
+\eqref{eq:four-center-half-width-comparisons} and this affine expression have
+positive derivative on the interval.  Indeed,
+\[
+ \frac{81}{28}-\frac{2w}{\sqrt{1-w^2}}\geq0
+\]
+and
+\[
+ \frac{81}{28}
+ -\frac{2w}{\sqrt{5-4w^2}}
+ -\frac{2w}{\sqrt{1-w^2}}>0,
+\]
+using \(2w/\sqrt{5-4w^2}\leq\sqrt{2/3}<23/28\) and the other
+subtracted term at most \(2\).  At \(w=1/2\), both differences are
+\[
+ \frac{137+56\sqrt3-22\sqrt{113}}{56}>0.
+\]
+This last strict inequality is exact: after two squarings it is
+\[
+ 3\mathbin{\cdot}15344^2=706315008>703045225=26515^2.
+\]
+
+For the second assertion, positivity of \(N_-\) first forces \(t<\sqrt2\).
+Indeed, if \(t\geq\sqrt2\), then \(t<\cot q\) implies \(C>S\), and
+\[
+ N_-\leq C-tS-(C-S)C^2
+      =S\bigl(C(C+S)-t\bigr)\leq0
+\]
+because \(C(C+S)\leq\sqrt2\).  Set
+\(D(t,q)=1-t^2/2-N_-(t,q)\).  This is a concave quadratic in \(t\), since
+its quadratic coefficient is \(-1/2+pC^2\leq0\).  Moreover
+\[
+ D(0,q)=1-C+pS^2\geq0.
+\]
+For \(p\geq0\) this is immediate; for \(p<0\), use
+\(D(0,q)\geq1-(C+S)/2\geq0\).  The other endpoint cannot be justified by
+assuming
+\(\sqrt2<\cot q\); instead put \(z=\tan(q/2)\) and
+\(\kappa=(9+4\sqrt2)/7\).  Exact simplification gives
+\[
+ N_-(\sqrt2,q)=
+ \frac{z(2-4\sqrt2)}{(1+z^2)^3}
+ \left(1+z^4-\kappa z(1-z^2)\right).
+\]
+Now \(\kappa<5/2\) and
+\(\max_{[0,1]}z(1-z^2)=2/(3\sqrt3)<2/5\), so the bracket is positive
+and \(N_-(\sqrt2,q)<0\).  Hence \(D\geq0\) on
+\([0,\sqrt2]\), giving
+\[
+ \frac{N_-(t,q)}{\sqrt{1+t^2}}
+ \leq\frac{1-t^2/2}{\sqrt{1+t^2}}.
+\]
+The right side decreases, and at \(t=6/5\) it is
+\(7/(5\sqrt{61})<\tau\).
+
+For the last assertion, write \(d=S-C\), \(m=S+C\), and
+\(u=tC-S>0\).  Thus \(0\leq d<1\), \(1<m\leq\sqrt2\), and
+\(m^2+d^2=2\).  After \(t=(u+S)/C\),
+\(C^3F_+=\sum_{j=0}^4a_ju^j\), where reduction by
+\(m^2+d^2=2\) gives
+\[
+\begin{aligned}
+ a_0&=\frac{(1-d^2)((1+3d)m-d(3+d))}{8(m+1)},\\
+ a_1&=\frac{(1-d)(3-m+d(2m-1-d))}{4},\\
+ a_2&=\frac{(1-d)(d^3+d^2m+d^2+dm+d+3m-2)}4,\\
+ a_3&=\frac{(1-d)(d^2+d+1)}2,\\
+ a_4&=\frac{d(m-d)}4.
+\end{aligned}
+\]
+Every coefficient is nonnegative and \(a_0>0\): for example, the inner
+factor in \(a_0\) is at least \(1-d^2\), while
+\(2m-1-d\geq1-d\), \(3m-2>0\), and \(m-d=2C>0\).
+Thus \(F_+>0\).
+\end{proof}
+
+The identities in this lemma, including the integer margin and all five
+wide-angle coefficient identities, are regenerated by the
+\texttt{analytic-repairs} family of the transition verifier.
+
+\begin{lemma}[Boundary of the same-candidate surface]
+\label{lem:four-center-transition-same-boundary}
+If \(\tau<w\leq1/\sqrt2\), then
+\[
+ S_w(\beta,\gamma)\geq Z_4(w)
+\]
+on the diagonal and on every boundary edge of
+\([0,\pi/2]^2\), with the endpoint limiting interpretation.
+\end{lemma}
+
+\begin{proof}
+On the diagonal, \eqref{eq:four-center-same-surface} is the alternating
+scalar branch in the definition of \(Z_4\).  If \(\beta=0\) or
+\(\gamma=0\), an outer term tends to infinity because \(w<1\).  If
+\(\beta=\pi/2\), the numerator of the middle term is at least \(1-w>0\)
+while its denominator tends to zero, so the value again tends to infinity.
+
+It remains to take \(\gamma=\pi/2\).  For \(w\leq1/2\), the surface is
+decreasing in \(w\), so set \(w=1/2\).  The elementary comparison
+\[
+ \frac{\rho(\beta,\gamma)}{\cos\beta}
+ +\frac{1+\sin\gamma+\cos\gamma}{2}
+ \geq
+ \frac1{\cos\beta}
+ +\frac{1+\sin\beta+\cos\beta}{2}
+\]
+at \(\gamma=\pi/2\) bounds the surface below by
+\[
+ \frac{1-\cos\beta/2}{\sin\beta}
+ +\frac{1-\sin\beta/2}{\cos\beta}
+ +\frac{1+\sin\beta+\cos\beta}{2}.
+\]
+Writing \(u=\sin\beta+\cos\beta\), its excess over \(3\), multiplied by
+\(4\sin\beta\cos\beta>0\), is
+\[
+ u^3-5u^2+3u+3\geq5\sqrt2-7>0;
+\]
+the cubic decreases on \(1\leq u\leq\sqrt2\).
+The preceding comparison itself follows after multiplication by
+\(2\cos\beta\): its excess is
+\((1-\cos\beta)(\sin\beta+\cos\beta-1)\geq0\).
+
+For \(w\geq1/2\), the two nonconstant terms are each at least \(d(w)\) by
+Cauchy's inequality and \(\rho\geq1\), while the final outer term equals
+\(1\).  Hence the boundary value is at least
+\(1+2d(w)\geq Z_4(w)\) by
+\eqref{eq:four-center-half-width-comparisons}.
+\end{proof}
+
+\begin{proposition}[No bad critical point on the same surface]
+\label{prop:four-center-transition-same-surface}
+If \(\tau<w\leq1/\sqrt2\), then
+\[
+  S_w(\beta,\gamma)\geq Z_4(w)
+\]
+for all \(0\leq\beta,\gamma\leq\pi/2\), with the endpoint limiting
+interpretation.
+\end{proposition}
+
+\begin{proof}
+At an off-diagonal interior critical point put
+\[
+ q=|\gamma-\beta|,\qquad
+ p=\frac{\cos q-\sin q}{2},\qquad
+ r=\frac{1+\cos q+\sin q}{2}.
+\]
+Differentiating \eqref{eq:four-center-same-surface} gives
+\[
+ 0=\frac{w-\cos\beta}{\sin^2\beta}
+ -\frac{\sigma p}{\cos\beta}
+ +\frac{r\sin\beta-w}{\cos^2\beta},
+ \qquad
+ 0=\frac{w-\cos\gamma}{\sin^2\gamma}
+ +\frac{\sigma p}{\cos\beta},
+ \tag{6}\label{eq:four-center-same-stationarity}
+\]
+where \(\sigma=\operatorname{sgn}(\gamma-\beta)\).
+
+First suppose \(\beta>\gamma\), and put
+\(t=\tan\beta\), \(q=\beta-\gamma\), \(C=\cos q\), \(S=\sin q\).
+Eliminating \(w\) from \eqref{eq:four-center-same-stationarity} gives
+\[
+ w=\frac{N_+}{\sqrt{1+t^2}},\qquad
+ N_+=C+tS+p(tC-S)^2,
+\]
+and the necessary equation
+\[
+ F_+=(1-t^2)N_+-1+pt^2+rt^3=0.
+ \tag{7}\label{eq:four-center-F-plus}
+\]
+For \(q\geq\pi/4\), Lemma~\ref{lem:four-center-transition-analytic-repairs}
+gives \(F_+>0\).
+
+For \(0<q<\pi/4\), put \(x=\tan(q/2)\), \(d=C-S\),
+\(u=tC-S\), and \(v=du\).  The condition \(w<1\) implies \(0<v<1\).
+After multiplication by the positive factor \(C^3d^4\),
+\eqref{eq:four-center-F-plus} is a quartic \(Q(v)\).  Its five degree-four
+Bernstein coefficients factor, in order, as
+\[
+\begin{gathered}
+ b_0=\frac{2x^3(x-1)^2(x+2)g^4}{(1+x^2)^7},
+ \qquad
+ b_1=\frac{x^2(x-1)g^3p_1}{(1+x^2)^7},\\
+ b_2=\frac{x(x-1)^2(x+1)g^2p_2}{3(1+x^2)^7},
+ \qquad
+ b_3=\frac{(x-1)^2(x+1)^2gp_3}{4(1+x^2)^7},\\
+ b_4=\frac{(x-1)^3(x+1)^3gp_4}{2(1+x^2)^7}.
+\end{gathered}
+\]
+Here \(g=x^2+2x-1<0\), and
+\[
+\begin{aligned}
+ p_1={}&2x^5+6x^4-3x^3-8x^2+3x+2,\\
+ p_2={}&6x^6+31x^5+20x^4-32x^3-8x^2+9x+2,\\
+ p_3={}&8x^8+55x^7+43x^6-95x^5-27x^4
+          +37x^3+x^2-5x-1,\\
+ p_4={}&3x^6+34x^5+15x^4-12x^3-3x^2+2x+1.
+\end{aligned}
+\]
+On the larger rational interval \(0\leq x\leq1/2\), the exact Bernstein
+checks give \(p_1,p_2,p_4\geq0\) and \(p_3\leq0\).  Hence every displayed
+coefficient is nonnegative, and an interior one is positive.  This is the
+four-record \texttt{narrow-asymmetric} family in the manifest, and it again
+contradicts \(F_+=0\).
+
+Now suppose \(\gamma>\beta\).  With \(t=\tan\beta\) and
+\(q=\gamma-\beta\), elimination gives
+\[
+ w=\frac{N_-}{\sqrt{1+t^2}},\qquad
+ N_-=C-tS-p(tC+S)^2,
+\]
+and
+\[
+ F_-=(1-t^2)N_--1-pt^2+rt^3=0.
+ \tag{8}\label{eq:four-center-F-minus}
+\]
+The width hypothesis and
+Lemma~\ref{lem:four-center-transition-analytic-repairs} give \(t<6/5\).
+Set \(x=\tan q\), \(D_0=1+x^2\), and
+\[
+\begin{aligned}
+ K={}&2D_0(1-tx)-(1-x)(t+x)^2,\\
+ M={}&(1-x)t^3+(1+5x-x^2+3x^3)t^2
+      -2(x+t)(x^2-x+2).
+\end{aligned}
+\]
+Direct substitution gives
+\[
+ N_-=\frac{K}{2D_0^{3/2}},\qquad
+ F_-(t,q)-F_-(0,q)
+ =\frac{t(M+D_0^{3/2}t^2)}{2D_0^{3/2}},
+ \tag{9}\label{eq:four-center-tangent-chain}
+\]
+and \(F_-(0,q)<0\).  The strict width bound says
+\[
+ K>(\sqrt2-1)D_0^{3/2}\sqrt{1+t^2}>0.
+ \tag{10}\label{eq:four-center-K-width}
+\]
+
+For completeness, \(M<0\) is elementary.  Writing \(M=-tK+R\), the
+quadratic \(R\) is convex in \(t\) on \(t\leq1\); its relevant endpoint
+values are
+\[
+ R(0)=-2x(x^2-x+2),\qquad
+ R(1)=-(1-x)(2x+1),
+\]
+and, when \(x\geq1\),
+\[
+ x^2R(1/x)=-5y-11y^2-12y^3-7y^4-2y^5,\qquad y=x-1.
+\]
+For \(t>1\), put \(u=t-1\), \(v=1-x\), and
+\(A=4-4v+4v^2-2v^3\).  The inequality \(K>0\) gives
+\(u<v^3/A\); substitution bounds \(A^2R\) above by \(vP(v)\), where
+\[
+\begin{aligned}
+ P(v)={}&-48+128v-176v^2+148v^3-60v^4\\
+        &\quad-12v^5+32v^6-20v^7+5v^8.
+\end{aligned}
+\]
+The degree-eight Bernstein coefficients of \(P\) are
+\[
+ -48,-32,-\frac{156}{7},-\frac{227}{14},-12,
+ -\frac{125}{14},-\frac{45}{7},-\frac92,-3.
+\]
+Thus \(R<0\), and hence \(M<0\), in every case.
+
+The remaining polynomial assertion is
+\[
+ H=4(1+t^2)M^2-25K^2t^4\geq0.
+ \tag{11}\label{eq:four-center-tangent-polynomial}
+\]
+The \texttt{tangent-polynomial} verifier proves it on four boxes.  For
+\(t\leq1,x\leq1\) the bidegree is \((6,8)\).  For
+\(t\leq1,x\geq1\), use \(y=1/x,u=tx\), multiply by \(y^6\), and obtain
+bidegree \((14,8)\).  For \(t>1\), write \(v=1-x\).  On
+\(v\leq7/10\), set \(u=t-1\), then use
+\(v=7r/10\), \(u=sv^3/A\), clear \(A^8\), and obtain
+bidegree \((30,8)\); on \(v\geq7/10\), use
+\(v=7/10+3r/10\), \(t=1+s/5\), giving bidegree \((6,8)\).
+All coefficients are nonnegative and their exact streams are pinned in the
+manifest.
+
+Since \(M<0\), taking the square root of
+\eqref{eq:four-center-tangent-polynomial} is legitimate and gives
+\[
+ \frac25\sqrt{1+t^2}(-M)\geq Kt^2.
+\]
+Together with \(\sqrt2-1>2/5\) and
+\eqref{eq:four-center-K-width}, this yields
+\[
+ D_0^{3/2}t^2
+ <\frac{Kt^2}{(\sqrt2-1)\sqrt{1+t^2}}
+ <-M.
+\]
+Equation~\eqref{eq:four-center-tangent-chain} now gives
+\(F_-<F_-(0,q)<0\), contradicting \eqref{eq:four-center-F-minus}.
+
+We have excluded every off-diagonal interior critical point.  By
+Lemma~\ref{lem:four-center-transition-same-boundary}, all diagonal and outer
+boundary values are already at least \(Z_4(w)\).  It remains to
+turn this into a global assertion without making a compactness shortcut.  If
+\(S_w(p)<Z_4(w)\), choose
+\[
+  S_w(p)<c<Z_4(w).
+\]
+The closure of the component of \(\{S_w<c\}\) containing \(p\) lies in
+\(\{S_w\leq c\}\).  The boundary lemma shows that it cannot meet the diagonal
+or any finite outer boundary, and it cannot approach an infinite boundary
+limit.  Its closure
+is therefore compact inside one smooth off-diagonal chamber.  The component
+has an interior minimum, which would be a critical point.  This contradiction
+proves the proposition.  Notice that the intermediate level \(c<Z_4(w)\),
+not the closure of the whole strict \(Z_4(w)\)-sublevel set, is what supplies
+the separation from an equality boundary.
+\end{proof}
+
+\subsection{The lower half of the transition}
+
+For \(\tau<w<1/2\),
+Lemma~\ref{lem:four-center-transition-endpoint-candidates} leaves only
+\(S,V,U\) at either end of \eqref{eq:four-center-principal-reduction}.  The
+following ledger records all nine surfaces.  The row is the left candidate.
+\[
+\begin{array}{c|ccc}
+ &S&V&U\\
+\hline
+S&\text{same-surface proposition}
+ &\text{direct endpoint comparison}&\text{one-variable bound}\\
+V&\text{two-chart Bernstein check}&\text{direct endpoint comparison}
+ &\text{endpoint plus }U(w)\\
+U&\text{stationary critical cover}&\text{endpoint plus }U(w)
+ &2U(w)+d(w).
+\end{array}
+\tag{12}\label{eq:four-center-nine-candidates}
+\]
+
+Here are the checks behind the ledger.  Since
+\(Z_4(w)\leq\sqrt{9-w^2}\leq3\), all comparisons with \(3\) suffice.
+Every nonstationary surface decreases with \(w\), so it is enough to put
+\(w=1/2\).  For \(V,V\), put \(t=\tan\beta\).  On
+\(\gamma\geq\beta\), the derivative in \(\gamma\) has the sign of
+\(\cos\gamma(2+t)+\sin\gamma(t-2)\); on \(\gamma\leq\beta\), it has the
+sign of \(\cos\gamma\,t-\sin\gamma(t+2)\).  In either interval an interior
+critical point is a maximum, so the minimum occurs at
+\(\gamma=0,\beta,\pi/2\).  The endpoint value is
+\[
+ \frac{1+\sin\beta+\cos\beta}{2}+1
+ +\frac{1+\cos\beta}{2\cos\beta}\geq3,
+\]
+because twice its excess is
+\(\sin\beta+\cos\beta+1/\cos\beta-2\geq0\).  The diagonal value is
+\[
+ 1+\sin\beta+\cos\beta
+ +\frac{1-\sin\beta/2}{\cos\beta}\geq3.
+\]
+After multiplication by \(\cos\beta\), its excess is
+\[
+ (1-\cos\beta)^2
+ +\sin\beta\left(\cos\beta-\frac12\right)\geq0.
+\]
+This is immediate for \(\cos\beta\geq1/2\); otherwise use
+\(\sin\beta\leq1\).
+For \(S,V\), one first checks
+\[
+ \frac{\rho(\beta,\gamma)}{\cos\beta}
+ +\frac{1+\sin\gamma+\cos\gamma}{2}
+ \geq
+ \frac1{\cos\beta}
+ +\frac{1+\sin\beta+\cos\beta}{2}.
+ \tag{13}\label{eq:four-center-right-endpoint-comparison}
+\]
+For \(\gamma\geq\beta\), putting \(e=\gamma-\beta\) reduces this to
+\[
+ \bigl(1+\cos\beta(\cos\beta-\sin\beta)\bigr)\sin e
+ \geq
+ \bigl(1+\cos\beta(\sin\beta+\cos\beta)\bigr)(1-\cos e).
+\]
+Use \(\tan(e/2)\leq(1-\sin\beta)/\cos\beta\); the remaining numerator is
+\((1-\cos\beta)(\sin\beta+\cos\beta-1)\).  For
+\(\gamma\leq\beta\), use
+\(\tan(e/2)\leq\sin\beta/(1+\cos\beta)\); the remaining numerator is
+\(\sin\beta(\sin\beta+\cos\beta-1)\).  This proves
+\eqref{eq:four-center-right-endpoint-comparison}.
+Writing \(u=\sin\beta+\cos\beta\), the remaining excess over \(3\),
+after multiplication by \(4\sin\beta\cos\beta>0\), is
+\[
+ u^3-5u^2+3u+3\geq5\sqrt2-7>0;
+\]
+the cubic is decreasing on \(1\leq u\leq\sqrt2\).
+
+For \(V,S\), the boundary and diagonal reductions are elementary, but the two
+off-diagonal charts are retained as an exact certificate.  With
+\(x=\tan(\beta/2)\), use
+\(\tan(\gamma/2)=x+(1-x)z\) when \(\beta<\gamma\), and \(xz\) when
+\(\gamma<\beta\).  At \(w=1/2\), clearing the signed positive denominator
+of the excess over \(3\) gives two polynomials of bidegree \((40,6)\) with
+nonnegative Bernstein coefficients.  These are exactly the two
+\texttt{lower-left-endpoint} records in the transition manifest.
+
+For \(V,U\) and \(U,V\), the stationary contribution is at least
+\(U(w)\geq1\).  The other two contributions are at least \(2\), since,
+with \(s=\sin\beta,c=\cos\beta\),
+\[
+ \frac{1+s+c}{2}+\frac{1-s/2}{c}-2
+ =\frac{(1-c)(2-c-s)}{2c}\geq0;
+\]
+in the second orientation use
+\eqref{eq:four-center-right-endpoint-comparison}.
+For \(S,U\), \(\rho\geq1\) and
+Lemma~\ref{lem:four-center-transition-endpoint-candidates} give the lower bound
+\[
+ 2\sqrt2-2w+U(w).
+\]
+If \(w\leq\sqrt2-1\), compare this with \(\sqrt{9-w^2}\); if
+\(w\geq\sqrt2-1\), compare with the alternating test value
+\(3\sqrt2-3w\).  The latter comparison reduces to
+\[
+ U(w)+w\geq\sqrt2,
+\]
+whose square is \(8w^2-8\sqrt2w+3\leq0\).
+For the first comparison,
+\(2\sqrt2-2w\geq2\), while
+\(2+U(w)\geq\sqrt{9-w^2}\) reduces after squaring to
+\(\sqrt{5-4w^2}\geq15/8\).
+
+Finally \(U,U\) is at least
+\[
+ 2U(w)+d(w)=\sqrt{5-4w^2}+\sqrt{1-w^2}.
+\]
+For \(w\leq17/40\), two squarings compare this with
+\(\sqrt{9-w^2}\) and reduce to \(w^2\leq11/60\).  For
+\(17/40\leq w\leq1/2\), comparison with \(3\sqrt2-3w\) follows by
+monotonicity of
+\[
+ F(w)=\sqrt{5-4w^2}+\sqrt{1-w^2}-3\sqrt2+3w,
+\]
+whose derivative
+\[
+ 3-\frac{4w}{\sqrt{5-4w^2}}-\frac{w}{\sqrt{1-w^2}}
+\]
+is positive on this interval.  At \(w=17/40\), the exact rational bounds
+\[
+ \sqrt{1711}>\frac{1034}{25},\qquad
+ \sqrt{1311}>\frac{181}{5},\qquad
+ \sqrt2<\frac{283}{200}
+\]
+give the strict endpoint sign.
+
+It remains to justify the \(U,S\) entry.  Let \(\alpha\) be the left
+upper-stationary angle and call the resulting surface
+\(R_w(\beta,\gamma)\).  Its constrained boundary is complete as follows.
+The stationary degeneracies \(\alpha=\beta\) and \(\alpha=\pi/2\) are the
+\(S,S\) and \(V,S\) entries.  The face \(\gamma=0\) has infinite limiting
+value, while \(\gamma=\pi/2\) is the \(U,V\) entry.  At the diagonal cusp
+\(\gamma=\beta\), the stationary contribution is at least \(U(w)\), and the
+other two terms have the same lower bound used for \(S,U\).  Thus every
+boundary value is at least \(Z_4(w)\).  If a counterexample existed, choose an
+intermediate level \(R_w(p)<c<Z_4(w)\).  The closure of its component in
+\(\{R_w<c\}\) is then compact inside one off-diagonal smooth chamber, so
+\(R_w\) has an interior critical point below \(Z_4(w)\).
+
+No such point exists with
+\(\beta>\gamma\): with \(t=\tan\beta\), the
+\(\gamma\)-stationarity equation and the nondegenerate \(U\)-condition would
+require simultaneously
+\[
+ N_+(t,q)<1-\frac t2,\qquad t>\tan q,\qquad 0<t<2,
+\]
+where \(N_+=C+tS+(C-S)(tC-S)^2/2\).  To see the contradiction explicitly,
+put \(F(t)=N_+(t,q)-1+t/2\).  If \(C\geq S\), then
+\[
+ F(t)>C-1+\frac SC\left(S+\frac12\right)
+     =\frac{1-C+S/2}{C}>0.
+\]
+If \(C<S\), then \(F\) is concave; its minimum on \([S/C,2]\) is at an
+endpoint, with the same positive lower-end value and
+\[
+ F(2)=C+2S+\frac{C-S}{2}(2C-S)^2
+ \geq\frac32(C+S)>0.
+\]
+
+For \(\beta<\gamma\), retain \(t,q,C,S,p,r,N=N_-\) from the proof of
+Proposition~\ref{prop:four-center-transition-same-surface}, and put
+\[
+\begin{gathered}
+ D=\sqrt{1+t^2},\quad X=2N-1+t,\quad Y=\sqrt{D^2-X^2},\\
+ B=1-t+2D^2(-p+rt-N),\\
+ K=C-tS,\quad L=tC+S,\\
+ A=1+t+2rD^2-2Nt+2L+2pKL.
+\end{gathered}
+\]
+Then \(2DR_w=A+Y\).  At a critical point,
+\[
+ BY=X(1+t),\qquad B>0,
+\]
+so
+\[
+ 2DB(R_w-3)=AB+X(1+t)-6BD,
+ \tag{14}\label{eq:four-center-stationary-target}
+\]
+while squared stationarity is
+\[
+ B^2(D^2-X^2)-X^2(1+t)^2=0.
+ \tag{15}\label{eq:four-center-stationary-equation}
+\]
+
+The stationary verifier regenerates from these displayed formulas four
+rational polynomials: \(Q\), the cleared right
+side of \eqref{eq:four-center-stationary-target}; \(G\), the cleared left side
+of \eqref{eq:four-center-stationary-equation}; \(B\); and \(W\), a positive
+multiple of \(1/2-w\).  It uses
+\[
+ u=\tan(q/2),\qquad h=\tan(\beta/2),\qquad z=2h,
+\]
+and the repaired \(t<6/5\) bound places the domain in the unit \((z,u)\)
+square.  The exact \(65\)-leaf dyadic partition is
+\path{stationary-critical-boxes.json} in
+\path{continuity-work/certificates/four-center-transition/}; it
+has leaves certified respectively by
+\[
+ B\leq0\ (1),\qquad W\leq0\ (12),\qquad G\neq0\ (27),
+ \qquad Q\geq0\ (25).
+\]
+It checks both coverage and disjointness of the partition, regenerates the
+four sparse polynomials, and verifies every leaf digest.  An actual critical
+point has \(B>0,W>0,G=0\), so it must lie in a \(Q\geq0\) leaf.  Equation
+\eqref{eq:four-center-stationary-target} then gives \(R_w\geq3\), completing
+the nine-candidate proof.
+
+The implementation is \path{scripts/verify_four_center_stationary.py}.
+
+The principal proof also covers every owner choice with the correct axis
+types.  On the first and third \(+1\) gaps, an outer branch owned by the
+middle square is at least
+\[
+ \frac{1-w\cos\beta}{\sin\beta}=E_w(\beta,\beta)\geq E_w^*(\beta)
+\]
+and similarly on the right, since \(\rho\geq1\).  The middle \(LP\) term is
+the one in \eqref{eq:four-center-principal-reduction}; \(RP\) is the same term
+after interchanging \(\beta\) and \(\gamma\).  Hence all eight words in
+\[
+ \{LA,RA\}\times\{LP,RP\}\times\{LA,RA\}
+ \tag{16}\label{eq:four-center-correct-axis-0101}
+\]
+are proved for \(0101\).  Axis interchange gives the eight
+\(\{LP,RP\}\times\{LA,RA\}\times\{LP,RP\}\) words for \(1010\).
+
+We now certify all remaining lower-range data.  Constant side vertices have
+\(G_0+G_1+G_2\geq3\), so consider the \(14\) nonconstant vertices and the
+\(24\) strict angle orders.  There are
+\[
+ 4^3\mathbin{\cdot}14\mathbin{\cdot}24=21504
+\]
+raw data.  Their exhaustive split is
+\[
+\begin{array}{l|r|l}
+\text{family}&\text{raw cases}&\text{certificate treatment}\\
+\hline
+\text{mixed-axis residual}&15744&3936\ \text{orbit representatives}\\
+\text{alternating correct axis, already proved}&384&\text{analytic}\\
+\text{same axis, non-touching}&3840&960\ \text{orbit representatives}\\
+\text{same axis, touching}&1536&768\ \text{all-}A;\ \text{all-}P\ \text{reflected}.
+\end{array}
+\tag{17}\label{eq:four-center-lower-case-ledger}
+\]
+The four-element symmetry quotient is generated by horizontal reflection and
+chain reversal.  The counts are also asserted independently in
+\path{tests/test_verify_four_center_transition.py}.
+
+For the mixed-axis and non-touching same-axis rows, split into an angle-order
+chamber and put
+\[
+ x_i=\tan(\theta_i/2),\qquad \lambda=2w.
+\]
+If the order is \(\sigma\), use cube coordinates
+\[
+ x_{\sigma(0)}=r_0r_1r_2r_3,\quad
+ x_{\sigma(1)}=r_1r_2r_3,\quad
+ x_{\sigma(2)}=r_2r_3,\quad
+ x_{\sigma(3)}=r_3.
+ \tag{18}\label{eq:four-center-simplex-cube}
+\]
+Every denominator in the open chamber is positive, and each \(G_i>0\).  If
+the rational sum is \(\mathrm{num}/\mathrm{den}\), comparison with the
+diagonal scalar value \(\sqrt{9-w^2}\) is therefore equivalent to
+\[
+ 4\,\mathrm{num}^2-(36-\lambda^2)\,\mathrm{den}^2\geq0.
+ \tag{19}\label{eq:four-center-squared-residual}
+\]
+The families \texttt{mixed-residual} and
+\texttt{same-axis-nontouching} regenerate this polynomial directly from the
+branch word, vertex, and order.  Every tensor Bernstein coefficient is
+nonnegative.  The manifest divides each representative list into four
+canonical shards: \(4\mathbin{\cdot}984=3936\) mixed representatives and
+\(4\mathbin{\cdot}240=960\) non-touching same-axis representatives.  It pins
+every case count, coefficient count, minimum, zero count, and exact
+coefficient hash.
+
+The equivalence with \eqref{eq:four-center-squared-residual} was derived in
+the open chamber.  Its boundary interpretation is harmless but must be made
+explicit.  If a selected vertical component tends to zero, its numerator is
+at least \(\rho_i-w\geq1-w>0\), so \(G_i\) tends to \(+\infty\).  Every
+remaining endpoint or angle-tie datum has finite positive denominators and is
+a limit of strict data in the closure of one of the \(24\) chambers.
+Continuity passes the certified inequality to that limit.  Thus the chamber
+certificates cover all angle ties and endpoints as well as strict orders.
+
+The touching same-axis row needs an unsquared repair.  For an all-\(A\) gap,
+let \(s\) be the chosen source angle, \(t\) the larger endpoint angle, and
+\(e=t-\min\{\theta_i,\theta_{i+1}\}\).  For
+\(\Delta\in\{-1,0,1\}\) and \(w\leq1/2\),
+\[
+ \frac{\rho-w\Delta\cos s}{\sin s}
+ \geq\frac{1-w\Delta\cos t}{\sin t}.
+\]
+In the strict interior, when \(s\neq t\), multiply the difference of the two
+fractions by the positive factor \(\sin s\sin t\).  At the worst case
+\(w\Delta=1/2\), the result is the manifestly nonnegative expression
+\[
+ \frac{\sin e}{2}
+ \left(\sin t\bigl(1+\tan(e/2)\bigr)+2\cos t-1\right).
+ \tag{20}\label{eq:four-center-one-gap-common-angle}
+\]
+Termwise comparison handles most source and angle-order patterns.  For the
+remaining patterns, where those three one-gap comparisons cannot be applied
+simultaneously,
+\path{scripts/verify_four_center_same_axis.py} chooses \(\phi\) to be the
+largest actual branch-source angle and verifies directly
+\[
+ \sum_{i=0}^2G_i-
+ \frac{3-w\cos\phi}{\sin\phi}\geq0.
+ \tag{21}\label{eq:four-center-unsquared-same-axis}
+\]
+There are eight owner words, the four vertices \(0{*}{*}1\), and \(24\)
+orders, hence \(8\mathbin{\cdot}4\mathbin{\cdot}24=768\) exact numerator
+certificates.  The verifier checks positive denominators, exact Bernstein
+coefficients, the full aggregate, and its digest.  Horizontal reflection
+supplies the \(768\) all-\(P\) duals.  This unsquared form is essential: on
+the equal-angle face, the squared residual
+\eqref{eq:four-center-squared-residual} is a nonconstant square with a curved
+interior zero set, so no finite axis-aligned subdivision can make all its
+minimal-degree Bernstein coefficients nonnegative.  Since the right side of
+\eqref{eq:four-center-unsquared-same-axis} is at least
+\(\sqrt{9-w^2}\), every touching case is proved.
+
+For an additional audit of the equal-angle faces, the
+\texttt{common-angle} family checks the \(16\) residual triples
+\((k,\alpha,\beta)\) in
+\[
+ \frac{k-w\alpha\cos\theta}{\sin\theta}
+ +\frac{3-k+w\beta\sin\theta}{\cos\theta};
+\]
+each is a bidegree \((40,6)\) exact Bernstein certificate.  The two omitted
+triples are precisely the analytically proved alternating correct-axis
+families.
+
+Thus every lower-range finite-axis datum satisfies
+\[
+ G_0+G_1+G_2\geq\sqrt{9-w^2}\geq Z_4(w),
+\]
+except the correct-axis family, where the sharper principal proof gives the
+same final conclusion directly.
+
+\subsection{The upper half of the transition}
+
+Suppose now \(1/2\leq w\leq1/\sqrt2\).  Cauchy's inequality gives
+\[
+ \frac{1-w\cos t}{\sin t}\geq d(w),
+ \qquad
+ \frac{1-w\sin t}{\cos t}\geq d(w).
+ \tag{22}\label{eq:four-center-cauchy-gap}
+\]
+Every ordinary endpoint contribution and the middle contribution are at least
+\(d(w)\); a \(V\)-candidate contributes at least \(1\), and a stationary
+candidate contributes at least \(U(w)\).  By
+\eqref{eq:four-center-half-width-comparisons}, every principal candidate
+surface involving \(V,L\), or \(U\) is at least \(Z_4(w)\).  Only \(S,S\)
+remains, and Proposition~\ref{prop:four-center-transition-same-surface}
+handles it.  The owner comparison following
+\eqref{eq:four-center-correct-axis-0101} therefore proves every wide
+correct-axis word.
+
+It remains to reduce arbitrary side vertices and axes to those words.  From
+\eqref{eq:four-center-transition-gap}, for every finite branch,
+\[
+ G_i\geq
+ \begin{cases}
+  \rho_i,&\Delta_i=0,\\
+  \sqrt{\rho_i^2-w^2},&|\Delta_i|=1.
+ \end{cases}
+ \tag{23}\label{eq:four-center-one-gap-bound}
+\]
+For the second line, square the desired inequality; its difference is
+\((\rho_i(\beta_i)_x\mp w)^2\).  If the side vertex changes in \(m\)
+gaps, summing \eqref{eq:four-center-one-gap-bound} gives
+\[
+ G_0+G_1+G_2\geq3-m+md(w).
+\]
+For \(m\leq2\), this is at least \(1+2d(w)\geq Z_4(w)\).
+
+The only vertices with \(m=3\) are \(0101\) and \(1010\).  In \(0101\), the
+correct axis types are \(A,P,A\).  A wrong axis on a \(+1\) gap contributes
+\[
+ \frac{\rho_i+w\sin\theta}{\cos\theta}\geq1,
+\]
+and a wrong axis on the \(-1\) gap contributes
+\[
+ \frac{\rho_i+w\cos\theta}{\sin\theta}\geq1.
+\]
+The other two gaps contribute at least \(d(w)\), so a wrong-axis word is at
+least \(1+2d(w)\geq Z_4(w)\).  Axis interchange gives the \(1010\) claim.
+Thus every wide finite-axis datum satisfies the target inequality.
+
+\subsection{Certificate replay and the transition theorem}
+
+The repository targets create the pinned environment and replay all
+certificates.  The residual calculation is internally divided into four
+canonical shards because its exact coefficient streams are large.
+\begin{verbatim}
+make python-env
+make verify-four-center-transition
+\end{verbatim}
+For a distributed replay, the corresponding targets are
+\texttt{verify-four-center-transition-core} and
+\texttt{verify-four-center-transition-shard}, with
+\texttt{FOUR\_CENTER\_SHARD\_INDEX} between \(0\) and \(3\).  All of them
+run through \path{.venv/bin/python}.
+The transition verifier also contains an exact Sturm check for the unique
+crossover of the two scalar branches, isolated in
+\[
+ \left[\frac{8563}{10000},\frac{8564}{10000}\right].
+\]
+This is not needed for the finite-axis
+inequality, but makes the displayed scalar description of \(Z_4\)
+reproducible as well.
+
+\begin{theorem}[Four-center transition exclusion]
+\label{thm:four-center-transition-exclusion}
+If
+\[
+ \frac{\sqrt2-1}{2}<w<\frac1{\sqrt2}
+ \qquad\text{and}\qquad h<Z_4(w),
+\]
+then no four interior-disjoint unit squares have all their centers in a
+\(w\)-by-\(h\) rectangle.  Equivalently,
+\[
+  \Nmax(w,h)\leq3.
+\]
+\end{theorem}
+
+\begin{proof}
+For \(\tau<w<1/2\), the nine-candidate principal argument proves all
+alternating correct-axis words, and the exhaustive exact split
+\eqref{eq:four-center-lower-case-ledger} proves every residual word.  For
+\(1/2\leq w<1/\sqrt2\), the endpoint, side-change, wrong-axis, and
+same-surface arguments prove every word.  In both ranges,
+\(G_0+G_1+G_2\geq Z_4(w)\) for every datum in
+Proposition~\ref{prop:four-center-transition-finite-axis}.  That proposition
+gives the result.
+\end{proof}
+
+\begin{corollary}[Exact fourth-center transition threshold]
+\label{cor:exact-four-center-strip-threshold}
+For
+\[
+ \frac{\sqrt2-1}{2}<w<\frac1{\sqrt2}
+\]
+and \(h\geq w\),
+\[
+  \Nmax(w,h)\geq4
+  \quad\Longleftrightarrow\quad
+  h\geq T_4(w)=Z_4(w).
+\]
+\end{corollary}
+
+\begin{proof}
+The construction direction is
+Corollary~\ref{cor:four-center-threshold-attained}.  The exclusion
+direction is Theorem~\ref{thm:four-center-transition-exclusion}.
+\end{proof}

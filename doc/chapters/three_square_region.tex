@@ -1,11 +1,11 @@
 \chapter{The \texorpdfstring{\(\Nmax=3\)}{Nmax=3} Region}
 \label{ch:three-square-region}
 
-The first appearance of three centers is completely understood.  The next
-boundary---where a fourth center first appears---is proved only in the very
-narrow and wide strip regimes.  This chapter keeps those two statuses
-separate: exact theorems come first, followed by the candidate transition
-curve and its matching constructions.
+The first appearance of three centers is completely understood.  This chapter
+also determines the next boundary, where a fourth center first appears.  The
+very narrow and wide strip regimes have elementary proofs; the interval
+between them uses a finite-axis reduction and reproducible exact rational
+certificates.
 
 \begin{definition}[Three-center strip threshold]
 \label{def:three-square-thresholds}
@@ -142,11 +142,12 @@ These are continuous exact regions.  The atlas view at the end of the chapter
 may contain additional resolved grid cells, but sampled cells are not promoted
 here to all-real theorems.
 
-\section{The candidate four-center transition}
+\section{The four-center transition}
 
 The preceding theorem does not give the whole \(\Nmax=3\) region.  The missing
 part is the transition where the short side lies between the very narrow and
-wide exact-strip ranges.  The constructions suggest a simple candidate curve.
+wide exact-strip ranges.  The construction and obstruction meet on the
+following curve.
 
 For \(0\leq w\leq1/\sqrt2\), define
 \[
@@ -160,7 +161,7 @@ Z_4(w)=
 \]
 For \(0\leq w<1\), put
 \[
-\widehat T_4(w)=
+T_4(w)=
 \begin{cases}
   \sqrt{9-w^2}, & 0\leq w\leq(\sqrt2-1)/2,\\
   Z_4(w), & (\sqrt2-1)/2<w<1/\sqrt2,\\
@@ -271,11 +272,11 @@ are also interior-disjoint.  Taking the better of the two heights proves the
 claim.
 \end{proof}
 
-\begin{corollary}[The candidate curve is attained]
-\label{cor:candidate-four-center-threshold-attained}
+\begin{corollary}[The fourth-center threshold construction]
+\label{cor:four-center-threshold-attained}
 For every \(0\leq w<1\),
 \[
-  h\geq\widehat T_4(w)
+  h\geq T_4(w)
   \quad\Longrightarrow\quad
   \Nmax(w,h)\geq4.
 \]
@@ -289,27 +290,23 @@ Proposition~\ref{prop:four-center-transition-constructions}.  For
 Corollary~\ref{prop:four-square-sheared-grid}.
 \end{proof}
 
-\begin{conjecture}[Complete three-square region]
-\label{conj:complete-three-square-region}
-For arbitrary \(a,b\geq0\), with
+\begin{proposition}[Elementary parts of the fourth-center boundary]
+\label{prop:elementary-four-center-boundary}
+For arbitrary \(a,b\geq0\), put
 \[
-  w=\min(a,b),\qquad h=\max(a,b),
+  w=\min(a,b),\qquad h=\max(a,b).
 \]
-one has
-\[
-  \Nmax(a,b)=3
-  \quad\Longleftrightarrow\quad
-  w<1\ \text{ and }\ T_3(w)\leq h<\widehat T_4(w).
-\]
-\end{conjecture}
-
-\begin{proposition}[Proved parts of the candidate boundary]
-\label{prop:proved-three-square-candidate-ranges}
-Conjecture~\ref{conj:complete-three-square-region} holds when
+If
 \[
   0\leq w\leq\frac{\sqrt2-1}{2}
   \qquad\text{or}\qquad
-  \frac1{\sqrt2}\leq w<1.
+  \frac1{\sqrt2}\leq w<1
+\]
+then
+\[
+  \Nmax(a,b)=3
+  \quad\Longleftrightarrow\quad
+  T_3(w)\leq h<T_4(w).
 \]
 \end{proposition}
 
@@ -324,23 +321,48 @@ In the second range,
 Corollary~\ref{cor:exact-wide-sheared-strip-bands} gives consecutive thresholds
 \[
   T_3(w)=\frac1w,\qquad
-  \widehat T_4(w)=\frac1w+\sqrt{1-w^2}.
+  T_4(w)=\frac1w+\sqrt{1-w^2}.
 \]
 \end{proof}
 
-\begin{remark}[Status of the transition exclusion]
-The remaining interval
+\input{doc/chapters/four_center_transition_exclusion}
+
+\begin{theorem}[Complete three-square region]
+\label{thm:complete-three-square-region}
+For \(0\leq w<1\) and \(h\geq w\),
 \[
-  \frac{\sqrt2-1}{2}<w<\frac1{\sqrt2}
+  \Nmax(w,h)\geq4
+  \quad\Longleftrightarrow\quad
+  h\geq T_4(w).
 \]
-requires a matching upper obstruction: every four-center packing would have to
-be shown to have height at least \(Z_4(w)\).  A previous draft reduced this to
-many polynomial sign checks and asserted their Bernstein coefficients were
-nonnegative, but it retained neither the coefficient arrays nor an exact
-verifier.  Those assertions are therefore not used as a proof here.  Restoring
-the complete theorem requires a committed case manifest, exact cleared
-polynomials, and a reproducible rational certificate check.
-\end{remark}
+Consequently, for arbitrary \(a,b\geq0\), with
+\[
+  w=\min(a,b),\qquad h=\max(a,b),
+\]
+one has
+\[
+  \Nmax(a,b)=3
+  \quad\Longleftrightarrow\quad
+  w<1\ \text{ and }\ T_3(w)\leq h<T_4(w).
+\]
+\end{theorem}
+
+\begin{proof}
+The construction direction in the first equivalence is
+Corollary~\ref{cor:four-center-threshold-attained}.  In the
+transition interval, the reverse direction is
+Corollary~\ref{cor:exact-four-center-strip-threshold}.  In the two elementary
+ranges it follows from
+Proposition~\ref{prop:elementary-four-center-boundary} when
+\(h\geq T_3(w)\), while Theorem~\ref{thm:exact-three-center-strip-threshold}
+excludes even three centers when \(h<T_3(w)\).
+
+When \(w<1\), the same exact three-center threshold says that at least three
+centers fit precisely when \(h\geq T_3(w)\).  Combining this with the first
+equivalence gives the displayed \(\Nmax=3\) band in that range.  If
+\(w\geq1\), then also \(h\geq1\), and the four corner centers already give
+four axis-parallel squares, so no further case is possible.
+\end{proof}
 
 \section{Atlas view}
 
