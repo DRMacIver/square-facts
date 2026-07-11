@@ -879,8 +879,138 @@ stacked carrier: (2,t),
 bottom outsiders: SPC or PSC in [0,2] x [0,t].
 ```
 
-The `PSC` word is excluded by the fixed-roof triple inequality recorded
-below.  For `SPC`, the row triples force the middle pair to straddle `x=1`.
+The fixed-roof inequality needed for `PSC` is stronger than this particular
+application.
+
+> **Fixed-axis endpoint triple.**  Let an axis-parallel unit square have
+> center `A=(0,Y)`.  Let two further interior-disjoint unit squares have
+> centers `P=(x_0,y_0)` and `Q=(x_1,y_1)`, where
+> `0 <= x_0,x_1 <= 1/2` and `y_0 <= y_1 <= Y`, and suppose both are disjoint
+> from the square at `A`.  Then `Y-y_0 >= 2`.  Equality can occur only when
+> all three frames are axis-parallel and the two consecutive vertical center
+> gaps are both `1`.
+
+Here is a finite exact separating-axis proof.  Reduce the frame angles of
+`P,Q` modulo `pi/2` to `alpha,beta in [0,pi/2]`, and put
+
+```text
+P_0(theta) = ( cos(theta), sin(theta)),
+P_1(theta) = (-sin(theta), cos(theta)).
+```
+
+Orient every selected separating axis to have positive vertical component.
+This loses no branch.  For either vertically ordered pair, a negative signed
+projection would have absolute value at most the horizontal center gap
+`1/2`, while every relevant support sum is at least `1`.
+For the pair `P,Q`, the selected axis `n_1` is one of
+
+```text
+P_0(alpha), P_1(alpha), P_0(beta), P_1(beta).
+```
+
+For `Q,A`, the selected axis `n_2` is one of
+
+```text
+P_0(beta), P_1(beta), V=(0,1).
+```
+
+The other axis of the roof square is horizontal and cannot separate: its
+horizontal projection is at most `1/2`, while the support sum is at least
+`1`.  Write
+
+```text
+v_i = (n_i)_y,        c_i = (n_i)_x / (n_i)_y,
+R = (1 + |cos(alpha-beta)| + |sin(alpha-beta)|)/2,
+S = (1 + cos(beta) + sin(beta))/2.
+```
+
+The two selected-axis inequalities give
+
+```text
+y_1-y_0 >= R/v_1 - (x_1-x_0)c_1,
+Y-y_1   >= S/v_2 + x_1 c_2.
+```
+
+Minimizing the sum over the square `0 <= x_0,x_1 <= 1/2` is exact, not a
+relaxation.  It gives
+
+```text
+Y-y_0 >= Phi(n_1,n_2),
+
+Phi = R/v_1 + S/v_2
+      + min(0,c_1)/2 + min(0,c_2-c_1)/2.                 (13)
+```
+
+For completeness, the following table records an exact rational Bernstein
+certificate for all twelve choices in (13).  Put
+
+```text
+a = tan(alpha/2),       b = tan(beta/2).
+```
+
+On the chamber `alpha >= beta`, substitute `b=a z` and call `x=a`; on the
+other chamber substitute `a=b z` and call `x=b`.  In either case
+`0 <= x,z <= 1`.  Reduce `Phi-2=N/D`, changing both signs if necessary so
+that `D>0` in the open square.  An entry
+
+```text
+(m,n)/(p,q)
+```
+
+means that the two chamber numerators have bidegrees `(m,n)` and `(p,q)`;
+every Bernstein coefficient on the unit square is nonnegative and the
+smallest is `0`.  The starred rows use the one indicated dyadic split in the
+`x` coordinate.
+
+| `n_1` | `n_2` | degrees / exact minimum Bernstein coefficient |
+|---|---|---|
+| `P_0(alpha)` | `P_0(beta)` | `(4,3)/(4,2)`, minimum `0/0` |
+| `P_0(alpha)` | `P_1(beta)` | `* (6,4)/(6,2)`; on `x in [0,1/2],[1/2,1]`, minima `1/16,0` in both chambers |
+| `P_0(alpha)` | `V` | `(4,2)/(4,2)`, minimum `0/0` |
+| `P_1(alpha)` | `P_0(beta)` | `(5,3)/(5,2)`, minimum `0/0` |
+| `P_1(alpha)` | `P_1(beta)` | `(5,3)/(6,2)`, minimum `0/0` |
+| `P_1(alpha)` | `V` | `(4,2)/(4,2)`, minimum `0/0` |
+| `P_0(beta)` | `P_0(beta)` | `(4,2)/(4,2)`, minimum `0/0` |
+| `P_0(beta)` | `P_1(beta)` | `* (6,4)/(6,2)`; first chamber minima `1/16,0`, second chamber minima `1/16,25/64` |
+| `P_0(beta)` | `V` | `(6,4)/(6,2)`, minimum `0/0` |
+| `P_1(beta)` | `P_0(beta)` | `(5,3)/(5,2)`, minimum `0/0` |
+| `P_1(beta)` | `P_1(beta)` | `(4,2)/(4,2)`, minimum `0/0` |
+| `P_1(beta)` | `V` | `(6,4)/(6,2)`, minimum `0/0` |
+
+The Bernstein convention in the table is the following explicit one.  If
+
+```text
+N(x,z) = sum n_ij x^i z^j
+```
+
+has bidegree `(m,n)`, its coefficient with indices `(k,l)` is
+
+```text
+B_kl = sum_{i<=k,j<=l} n_ij
+       binom(k,i)/binom(m,i) binom(l,j)/binom(n,j).
+```
+
+Thus the table is a finite rational sign check for `N>=0`, and proves
+`Phi>=2`.  The zero faces in the same table require
+`alpha,beta in {0,pi/2}`; these are all the axis-parallel square frame modulo
+`pi/2`.  Returning to the two original separating inequalities then gives
+consecutive vertical gaps at least `1`, proving the equality statement.
+Axes with zero vertical component follow by taking endpoint limits; as noted
+above, the horizontal roof axis itself is never an admissible branch.
+
+Apply the lemma to the axis roof square at `(0,1+t)` and the two members of a
+boundary `P` cell.  Their centers lie in `[0,1/2] x [0,t]`, so
+
+```text
+1+t-min(y_0,y_1) >= 2.
+```
+
+Since the minimum height is nonnegative, this forces `t>=1`.  Consequently a
+flat-roof `PSC` row is impossible for `t<1`; the middle singleton and the
+right stacked carrier are not needed for this exclusion.
+
+The `PSC` word is therefore excluded.  For `SPC`, the row triples force the
+middle pair to straddle `x=1`.
 The stacked carrier lies above both.  If the right member were also the
 higher member, its short-gap separation `F(d_R)` from `(2,t)` and the
 middle-pair incircle gap `eta` would give
