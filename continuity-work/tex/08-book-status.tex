@@ -1145,6 +1145,34 @@ left exposed centers move inward at speed \(1\), its right exposed center is
 fixed, and its horizontal span therefore decreases.
 \end{proof}
 
+\begin{lemma}[Long side-contact leaves open inward]
+\label{lem:long-side-contact-leaf-opens}
+Let two axis-parallel unit squares be in side contact, with center difference
+\((1,z)\), where \(1/2<|z|<1\).  Fix the horizontal center velocity and
+angular velocity of one square, and prescribe any finite horizontal center
+velocity for the other, taking both vertical center velocities to be zero.
+The angular velocity of the other square can then be chosen so that both
+tight separating-axis margins increase strictly to first order.
+\end{lemma}
+
+\begin{proof}
+Put \(d=1-|z|\).  If the horizontal velocities are \(X_i,X_j\) and the
+angular velocities are \(\omega_i,\omega_j\), the two active margin
+derivatives are
+\[
+  X_j-X_i
+  +\frac{z+\sigma d}{2}\omega_i
+  +\frac{z-\sigma d}{2}\omega_j,
+  \qquad \sigma\in\{-1,1\}.
+\]
+The two coefficients of either free angular velocity are, up to order,
+\((z-d)/2\) and \((z+d)/2\).  If \(z>1/2\), these are
+\((2z-1)/2\) and \(1/2\), both positive.  If \(z<-1/2\), they are
+\(-1/2\) and \((2z+1)/2\), both negative.  Choosing the free angular
+velocity with sufficiently large magnitude and the corresponding sign makes
+both derivatives positive.
+\end{proof}
+
 \begin{corollary}[No maximal excess in the second height band]
 \label{cor:no-maximal-excess-jump-in-second-height-band}
 Suppose \(q\geq2\) and \(\mathcal T_k\) is discontinuous at \(q\), with
@@ -1173,6 +1201,71 @@ Corollary~\ref{cor:carrier-excess-forces-interior-deficit} gives
 a contradiction.
 \end{proof}
 
+\begin{corollary}[The top two excesses are impossible in the second height band]
+\label{cor:no-top-two-excess-jump-in-second-height-band}
+Suppose \(q\geq2\) and \(\mathcal T_k\) is discontinuous at \(q\), with
+\[
+  1\leq\mathcal T_k(q)<2.
+\]
+In the integer-wall normal form
+\[
+  k=2(q+1)+s,
+  \qquad 1\leq s\leq q,
+\]
+one has
+\[
+  s\leq q-2.
+\]
+Equivalently, neither \(s=q\) nor \(s=q-1\) can occur.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:no-maximal-excess-jump-in-second-height-band} excludes
+\(s=q\).  Suppose instead that \(s=q-1\), and put
+\[
+  b=\mathcal T_k(q),
+  \qquad
+  c=\lim_{x\uparrow q}\mathcal T_k(x).
+\]
+Choose \(b<B<Y<c\), start with the corresponding inactive minimizer of
+height at most \(B\), and take its carrier deformation close enough to the
+identity that its actual center height \(H\) remains below \(Y\).  Let \(A\)
+be the union of its spanning contact components.
+
+Every carrier column is visited and has capacity two, so
+\(d_j\in\{0,1\}\).  The interior-deficit bound gives
+\[
+  q-1=s\leq\sum_{j=1}^{q-1}d_j\leq q-1.
+\]
+Thus every interior column contains exactly one carrier square, while each
+endpoint column contains one or two.  The unique carrier in column \(1\)
+belongs to every spanning component, so \(A\) is a single component.
+
+Suppose an endpoint column is doubled.  Both of its carrier squares must
+contact the unique carrier in the adjacent interior column.  Their two
+vertical contact offsets lie in \((-1,1)\).  The two same-column squares have
+vertical separation strictly greater than \(1\), because the strict carrier
+normal form has no same-column contacts.  Hence they strictly bracket the
+adjacent singleton, and one of the two contact offsets has absolute value
+greater than \(1/2\).  Hold the rest of \(A\) fixed and move that long-offset
+leaf strictly inward.  Lemma~\ref{lem:long-side-contact-leaf-opens} chooses
+its angular velocity so that its only old contact opens strictly.  Indeed, any
+further contact would lie in the same spanning component, while there are no
+same-column contacts and the adjacent column has only its singleton carrier.
+All other separations have positive clearance, so the one or two endpoint
+motions integrate simultaneously for a common sufficiently small time.
+
+Now translate every other contact component meeting only the left wall
+slightly right, and every one meeting only the right wall slightly left.  No
+such component meets both walls, and distinct contact components have positive
+clearance.  These operations preserve the packing and its center height, and
+leave exactly one exposed carrier center on each wall.  The two exposed
+vertical ranges are singletons and hence weakly ordered.  Proposition~
+\ref{prop:rotation-squeezing} therefore rotates the whole packing to width
+strictly below \(q\), with an arbitrarily small height increase.  Taking that
+increase below \(Y-H\) contradicts inactive width minimality.
+\end{proof}
+
 \begin{corollary}[No width-two jump in the second height band]
 \label{cor:no-width-two-jump-in-second-height-band}
 If \(\mathcal T_k\) is discontinuous at \(2\), then
@@ -1190,119 +1283,9 @@ cannot be jumps.
 \begin{proof}
 By Corollary~\ref{cor:integer-wall-jump-height-at-least-one}, a jump cannot
 have lower endpoint below \(1\).  Suppose, then, that its lower endpoint lies
-in \([1,2)\).  In the notation of
-Corollary~\ref{cor:integer-wall-shelf-normal-form}, this says \(q=2\),
-\(r=1\), and
-\[
-  k=3(r+1)+s=6+s,
-  \qquad s\in\{1,2\}.
-\]
-Choose the strict carrier normal form of height \(H<2\), and let \(A\) be
-the union of its spanning components.  Each of the three carrier columns
-contains at most two centers.
-
-First suppose that \(A\) has two spanning components.  Capacity forces each
-component to have one center in every column.  A rigid rotation of such a
-component through a small angle \(\theta\) has width
-\[
-  2\cos\theta+(y_L-y_R)\sin\theta,
-\]
-where \(y_L,y_R\) are its two endpoint heights.  Choose the sign of \(\theta\)
-to make the linear term nonpositive; equality is handled by the negative
-quadratic term.  Rotate the two positively separated components independently
-and move every nonspanning component inward.  This squeezes the whole packing,
-contrary to global width minimality.  The same argument handles a single
-spanning component with profile \(1\!-!1\!-!1\), and also the
-\(1\!-!2\!-!1\) profile because its exposed endpoint sets are singletons.
-
-A four-square spanning component has one of the profiles
-\[
-  2\!-!1\!-!1,
-  \qquad 1\!-!2\!-!1,
-  \qquad 1\!-!1\!-!2.
-\]
-The middle profile was just handled.  In either remaining profile, rigid
-rotation squeezes unless the two heights at the doubled endpoint strictly
-bracket the singleton height at the other endpoint.  In that last case the
-component has exactly the form of
-Lemma~\ref{lem:four-square-bracketed-star-opens}.  Its strict contact-opening
-deformation survives all positive intercomponent clearances and again
-squeezes the whole packing.
-
-A five-square spanning component has profile
-\[
-  2\!-!2\!-!1,
-  \qquad 2\!-!1\!-!2,
-  \qquad 1\!-!2\!-!2.
-\]
-The first and last profiles have a full middle column, contrary to
-Lemma~\ref{lem:width-two-side-capacity-at-full-middle-column}.  It remains to
-exclude the double-star profile \(2\!-!1\!-!2\).
-
-Write its middle center as \((1,m)\), its left endpoint heights as
-\(a_L<b_L\), and its right endpoint heights as \(a_R<b_R\).  Connectivity
-and the strict same-column gaps give
-\[
-  a_L,a_R<m<b_L,b_R,
-  \qquad b_L-a_L>1,
-  \qquad b_R-a_R>1.
-\]
-The two boundary columns are full, so every center outside \(A\) lies in the
-middle slab \(1/2<x<3/2\).  The middle axis square forces each such center to
-have vertical distance at least \(1\) from \(m\).  Since \(H<2\), all outside
-centers lie on the same side of \(m\).  There are at least
-\(k-|A|\geq2\) of them; reflect vertically and choose two above the star,
-\[
-  P_i=(x_i,y_i),
-  \qquad x_1\leq x_2.
-\]
-
-Put \(a=\min\{a_L,a_R\}\), and set
-\[
-  d_i=\begin{cases}
-    x_i,&x_i\leq1,\\
-    2-x_i,&x_i\geq1.
-  \end{cases}
-\]
-Thus \(d_i\in[1/2,1]\).  Compare \(P_i\) with the upper leaf on the
-corresponding side.  Since that leaf lies more than one unit above \(a\),
-Lemma~\ref{lem:axis-square-short-horizontal-gap} gives
-\[
-  y_i>a+1+F(d_i).
-\]
-
-Write \(\Delta=x_2-x_1\).  The two incircles give vertical separation at
-least
-\[
-  \eta=\sqrt{1-\Delta^2}.
-\]
-Consequently the higher of \(P_1,P_2\) lies strictly above
-\[
-  a+1+\min\{F(d_1),F(d_2)\}+\eta.
-\]
-We claim that the last two terms sum to at least \(1\).  If
-\(\Delta\leq1/2\), this follows from
-\(F(d_i)\geq1/2\) and \(\eta\geq\sqrt3/2\).  If
-\(\Delta>1/2\), the two points lie on opposite sides of \(x=1\).  Put
-\[
-  A=\max_i(2d_i-1),
-  \qquad S=(2d_1-1)+(2d_2-1)=2(1-\Delta).
-\]
-Then
-\[
-  \eta=\sqrt{S-\frac{S^2}{4}}\geq\frac S2\geq\frac A2,
-\]
-whereas
-\[
-  1-\min_iF(d_i)
-  =\frac{1-\sqrt{1-A^2}}2\leq\frac A2.
-\]
-This proves the claim.  The higher outside center therefore lies strictly
-more than two units above \(a\), contradicting \(H<2\).
-
-Finally, a six-square carrier fills all three columns.  The full-column slabs
-then leave no outside center, whereas \(k\geq7\).  This exhausts every carrier
-profile and proves the corollary.
+in \([1,2)\).  Corollary~
+\ref{cor:no-top-two-excess-jump-in-second-height-band}, applied with \(q=2\),
+would give \(1\leq s\leq0\), a contradiction.
 \end{proof}
 
 \begin{theorem}[The first eight thresholds are continuous]
@@ -1328,6 +1311,290 @@ Hence \(q=2\).  If \(r\geq2\), the same formula gives \(k\geq10\); therefore
 \(r=1\), so \(k\in\{7,8\}\) and
 \(1\leq\mathcal T_k(2)<2\).  This is excluded by
 Corollary~\ref{cor:no-width-two-jump-in-second-height-band}.
+\end{proof}
+
+\begin{lemma}[A nine-square construction below width three]
+\label{lem:nine-square-width-three-left-construction}
+There is a nine-square packing with center spans
+\[
+  A_0=\frac{595}{13\sqrt{233}}<3,
+  \qquad
+  B_0=\frac{26}{\sqrt{233}}.
+\]
+Consequently
+\[
+  \lim_{x\uparrow3}\mathcal T_9(x)\leq B_0
+  <1+\frac1{\sqrt2}.
+  \tag{10}\label{eq:nine-square-width-three-left-cap}
+\]
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+  u=\frac{(13,8)}{\sqrt{233}},
+  \qquad
+  v=\frac{(-8,13)}{\sqrt{233}},
+\]
+and give all nine squares the common side axes \(u,v\).  For
+\[
+  I_0=\{2\},\qquad
+  I_1=I_2=\{0,1,2\},\qquad
+  I_3=\{0,1\},
+\]
+take the centers
+\[
+ P_{i,m}=
+ \left(
+   \frac{13(m-2)}{\sqrt{233}},
+   \frac{i\sqrt{233}}{13}+\frac{8(m-2)}{\sqrt{233}}
+ \right),
+ \qquad 0\leq i\leq3,\quad m\in I_i.
+ \tag{11}\label{eq:nine-square-layered-centers}
+\]
+In the orthonormal \((u,v)\)-coordinates this point is
+\[
+  \left(m-2+\frac{8i}{13},\ i\right).
+\]
+Two points in one row have integral \(u\)-separation, while points in
+different rows have nonzero integral \(v\)-separation.  Thus every pair of
+squares is separated by at least one common side axis.
+
+The horizontal coordinates in \eqref{eq:nine-square-layered-centers} range
+from \(-26/\sqrt{233}\) to \(0\).  The vertical coordinates range from
+\(0\) to \(595/(13\sqrt{233})\).  Interchanging the two ambient coordinates
+therefore gives the asserted center spans.  Moreover
+\[
+  595^2=354025<354393=39^2\mathbin{\cdot}233,
+\]
+so \(A_0<3\).  This one packing fits at every width in \([A_0,3)\), proving
+the left-limit bound.
+
+Finally, after squaring the positive quantities, the last inequality in
+\eqref{eq:nine-square-width-three-left-cap} reduces first to
+\[
+  \frac{653}{466}<\sqrt2
+\]
+and then to
+\[
+  426409<434312.
+\]
+This completes the exact construction check.
+\end{proof}
+
+\begin{theorem}[The first nine thresholds are continuous]
+\label{thm:first-nine-thresholds-continuous}
+For every \(1\leq k\leq9\), the function \(\mathcal T_k\) is continuous on
+\([0,\infty)\).
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:first-eight-thresholds-continuous} handles \(k\leq8\).
+Suppose, for a contradiction, that \(\mathcal T_9\) has a left jump at the
+integer width \(q\geq2\).  Its threshold height is at least \(1\), so in the
+integer-wall notation \(r\geq1\), and
+\[
+  9=(q+1)(r+1)+s,
+  \qquad 1\leq s\leq q.
+\]
+For \(q=2\), the right side is at most \(8\) when \(r=1\) and at least
+\(10\) when \(r\geq2\).  For \(q\geq4\) it is at least \(11\).  Hence the
+only possibility is
+\[
+  q=3,\qquad r=1,\qquad s=1.
+  \tag{12}\label{eq:nine-square-only-jump-data}
+\]
+
+Write
+\[
+  b=\mathcal T_9(3),
+  \qquad
+  c=\lim_{x\uparrow3}\mathcal T_9(x).
+\]
+Choose
+\[
+  b<B<Y<c.
+\]
+Start with the corresponding inactive minimizer of height at most \(B\), and
+apply the integer-wall carrier deformation close enough to the identity that
+its new actual center height \(H\) is still below \(Y\).  Translate its center
+rectangle to \([0,3]\times[0,H]\).  Lemma~\ref{lem:nine-square-width-three-left-construction}
+gives
+\[
+  H<c\leq B_0<1+\frac1{\sqrt2}.
+\]
+The rectangle center bound gives \(9\leq4(H+1)\), so \(H\geq5/4>1\).  Put
+\[
+  H=1+t,
+  \qquad
+  U=\sqrt{1-t^2}.
+\]
+Then
+\[
+  0<t<\frac1{\sqrt2},
+  \qquad
+  U>\frac1{\sqrt2}>\frac23.
+  \tag{13}\label{eq:nine-square-rank-gap}
+\]
+
+Let \(A\) be the union of the spanning carrier contact components.  In
+column \(j\in\{0,1,2,3\}\), let \(n_j\) be its number of carrier squares and
+put
+\[
+  d_j=2-n_j,
+  \qquad
+  D=\sum_{j=0}^3d_j.
+\]
+Every spanning component visits every column, while a column contains at most
+two carrier centers.  Hence
+\[
+  d_j\in\{0,1\},
+  \qquad 1\leq D\leq4.
+  \tag{14}\label{eq:nine-square-binary-deficits}
+\]
+Assign the centers outside \(A\) to the nearest-integer slabs as before, and
+write \(e_j\) for their counts.  The full-column exclusion, the
+factor-two bound, and \eqref{eq:nine-square-only-jump-data} give
+\[
+  d_j=0\Longrightarrow e_j=0,
+  \qquad
+  e_j\leq2d_j,
+  \qquad
+  \sum_je_j=D+1.
+  \tag{15}\label{eq:nine-square-outside-counts}
+\]
+Every square outside \(A\) belongs to a different contact component from each
+square in \(A\), and therefore has positive clearance from every carrier
+square in \(A\).  This permits use of the strict short-gap estimates below.
+
+We first record the local consequence of \(e_j=2\).  The column then has one
+axis-parallel carrier square.  Each assigned outside center is horizontally
+within \(1/2\) of its center, so the incircle argument forces their vertical
+separations from that carrier center to be at least \(1\).  Since \(H<2\),
+both outside centers lie on the same side of the carrier.  They therefore lie
+in one of the two rank bands
+\[
+  [0,t],\qquad[1,1+t],
+\]
+have vertical span at most \(t\), and consequently have horizontal separation
+at least \(U\).
+
+More generally, whenever a one-carrier column has an assigned outside center,
+the carrier and outside center occupy opposite rank bands.  A full column has
+two carrier centers, one in each rank band: their vertical separation is at
+least \(1\) inside an interval of height \(1+t\).
+
+Such a pair cannot occupy a boundary slab, whose horizontal width is only
+\(1/2<U\).  Nor can it occupy an interior column adjacent to a full carrier
+column.  Indeed, the rounded collar of that full column has radius
+\[
+  \rho(t)=\frac{1+U}{2}.
+\]
+Between this collar and the far edge of the deficient column's slab, the two
+outside centers would have horizontal span at most
+\[
+  \frac32-\rho(t)=1-\frac U2<U,
+\]
+contrary to the preceding lower bound.  We shall use this
+\emph{pair--full-neighbour exclusion} repeatedly.
+
+If \(D=1\), the unique deficient column is interior by the interior-deficit
+bound, and \eqref{eq:nine-square-outside-counts} puts both outside centers
+there.  Its neighbours are full, a contradiction.  If \(D=2\), the two
+positive outside counts are \(1,2\).  The pair cannot be at a boundary, so it
+is in an interior deficient column.  With only one other deficient column,
+at least one neighbour is full, again a contradiction.
+
+Suppose \(D=3\).  There is one full column and four outside centers.  Their
+positive counts are either \(2,1,1\) or \(2,2\), with a zero count in the
+latter case.  In the \(2,2\) case both pairs would have to occupy the two
+interior columns, and the unique full boundary column is adjacent to one of
+them.  In the \(2,1,1\) case, the pair is interior.  Unless, up to horizontal
+reflection,
+\[
+  (d_0,d_1,d_2,d_3)=(1,1,1,0),
+  \qquad
+  (e_0,e_1,e_2,e_3)=(1,2,1,0),
+  \tag{16}\label{eq:nine-square-three-deficit-survivor}
+\]
+it too has a full neighbour.  Thus only the displayed case remains.
+
+Let the pair in column \(1\) occupy rank band \(R\), and order its horizontal
+coordinates as \(x_L<x_R\).  By \eqref{eq:nine-square-rank-gap},
+\[
+ x_L,\ 2-x_R
+ \in\left[\frac12,\frac32-U\right]
+ \subset\left[\frac12,\frac45\right].
+ \tag{17}\label{eq:nine-square-pair-extreme-gaps}
+\]
+If the carrier in column \(0\), respectively column \(2\), occupied the same
+rank band, its vertical gap from the corresponding extreme would be at most
+\(t\).  Lemma~\ref{lem:axis-square-short-horizontal-gap} would instead give
+the lower bound
+\[
+  F(d)=\frac12+\sqrt{d(1-d)}
+  \geq F\!\left(\frac45\right)=\frac9{10}>t.
+\]
+Thus both carriers occupy the opposite rank.  Their two singleton outside
+centers consequently occupy \(R\), as does one carrier center in the full
+column \(3\).
+
+Order these five rank-\(R\) centers from left to right: the singleton from
+column \(0\), the column-\(1\) pair, the singleton from column \(2\), and the
+carrier at \(x=3\).  Each of the first three consecutive horizontal gaps is
+at least \(U\).  Let \(g\) be the last gap.  Its slab location gives
+\(g\geq1/2\).  If \(g\leq22/25\), the short-gap lemma gives
+\[
+  \text{vertical gap}
+  \geq F\!\left(\frac{22}{25}\right)
+  =\frac12+\frac{\sqrt{66}}{25}
+  >\frac45>t,
+\]
+another contradiction.  Hence \(g>22/25\), and the five centers have
+horizontal span strictly greater than
+\[
+  \frac3{\sqrt2}+\frac{22}{25}>3.
+\]
+The last inequality follows, after squaring positive quantities, from
+\(5625>5618\).  This contradicts their containment in width \(3\), and
+excludes \(D=3\).
+
+Finally suppose \(D=4\).  Then \(A\) has exactly one carrier center in each
+column.  Every spanning component visits column \(0\), so \(A\) is a single
+spanning contact component, with a unique carrier center on each of the left
+and right walls.  Every other contact component meets at most one wall.
+Translate all components meeting only the left wall a common sufficiently small distance
+right, and all components meeting only the right wall the same small distance
+left.  Distinct contact components have positive clearance, so these
+translations preserve the packing; its height is unchanged.  The two carrier
+endpoints are now its unique horizontally exposed centers.  Their singleton
+vertical ranges are weakly ordered in one direction, so
+Proposition~\ref{prop:rotation-squeezing} rotates the whole packing to width
+strictly below \(3\), with an arbitrarily small height increase.  Taking that
+increase below \(Y-H\) contradicts the global width minimality under the cap
+\(Y\).
+
+All four values in \eqref{eq:nine-square-binary-deficits} are impossible.
+Thus \(\mathcal T_9\) has no discontinuity, completing the proof.
+\end{proof}
+
+\begin{corollary}[The ten-square threshold can jump only at width two]
+\label{cor:ten-square-only-possible-jump-width-two}
+The function \(\mathcal T_{10}\) is continuous at every width other than
+\(2\).  If it is discontinuous at \(2\), its integer-wall data are
+\[
+  q=2,\qquad r=2,\qquad s=1.
+\]
+\end{corollary}
+
+\begin{proof}
+Any jump width is an integer \(q\geq2\), and its threshold height is at least
+\(1\), so \(r\geq1\).  At \(q=2\), the shelf equation
+\(10=3(r+1)+s\), with \(s\in\{1,2\}\), has only the displayed solution.
+At \(q=3\), the only solution is \(r=1,s=2=q-1\), which is excluded by
+Corollary~\ref{cor:no-top-two-excess-jump-in-second-height-band}.  For
+\(q\geq4\), the shelf count is at least \(2(q+1)+1\geq11\).  These cases
+exhaust all possible jump widths.
 \end{proof}
 
 \begin{corollary}[The eleven-square threshold is continuous at width two]
@@ -1398,7 +1665,7 @@ three deficient types, then
 \[
   p+o+z=4,
   \qquad 2p+o=6.
-  \tag{10}\label{eq:eleven-square-cell-counts}
+  \tag{18}\label{eq:eleven-square-cell-counts}
 \]
 In one row put
 \[
@@ -1454,7 +1721,7 @@ If \(\Delta=|x_1-x_2|\), the two incircles give vertical separation at
 least \(\eta=\sqrt{1-\Delta^2}\), and
 \[
   \min_iF(d_i)+\eta\geq1.
-  \tag{11}\label{eq:middle-pair-end-row-bound}
+  \tag{19}\label{eq:middle-pair-end-row-bound}
 \]
 For \(\Delta\leq1/2\) this follows from \(F\geq1/2\).  For
 \(\Delta>1/2\), the centers lie on opposite sides of \(x=1\); the scalar
@@ -1469,7 +1736,7 @@ below \(M\) lies in \(I_0\) and satisfies
 \[
   \min_i y_i<b-2<1,
   \qquad b=\max\{b_L,b_R\}.
-  \tag{12}\label{eq:middle-pair-reflected-end-row-bound}
+  \tag{20}\label{eq:middle-pair-reflected-end-row-bound}
 \]
 
 Third, put
@@ -1489,7 +1756,7 @@ triple would give
 and therefore
 \[
   H>2+2\tau=\frac12+2\sqrt2>3,
-  \tag{13}\label{eq:opposite-triples-height-contradiction}
+  \tag{21}\label{eq:opposite-triples-height-contradiction}
 \]
 which is impossible.
 
@@ -1723,7 +1990,7 @@ For a small angle \(\theta\), put
 and replace the centers \((x,y)\) in one spanning component by
 \[
   \left(x\cos\theta,\ x\sin\theta+y\sec\theta\right),
-  \tag{14}\label{eq:one-sign-backbone-tilt}
+  \tag{22}\label{eq:one-sign-backbone-tilt}
 \]
 using \(u,v\) as the common square axes.  Choose the sign of \(\theta\) to
 match the contact offsets in that component, and use the same sufficiently
@@ -1820,11 +2087,14 @@ exclusions can be summarized as follows.
 \begin{itemize}
 \item For each fixed \(k\), only finitely many widths can be discontinuities,
   and every one is a positive integer.  No jump occurs at width at most \(1\).
-\item The first eight thresholds are continuous.  Thus a cardinality-minimal
-  counterexample would have \(k\geq9\).
+\item The first nine thresholds are continuous.  Thus a cardinality-minimal
+  counterexample would have \(k\geq10\).
 \item A jump has threshold height at least \(1\).  At width \(2\), its height
   is at least \(2\); in the third height band the only unresolved count is
   \(k=10\), because \(\mathcal T_{11}\) is continuous there.
+\item In the second height band, neither of the top two arithmetic excesses
+  can jump.  In particular, \(\mathcal T_{10}\) can be discontinuous only at
+  width \(2\), in the third height band.
 \item Axis-parallel threshold packings and integer-grid capacity points cannot
   produce jumps.  In the width-two ten-square case, every strict carrier
   normal form has total carrier deficit at least \(2\).
@@ -1833,9 +2103,11 @@ These statements are respectively
 Proposition~\ref{prop:threshold-semialgebraic-finiteness},
 Theorems~\ref{thm:threshold-jump-width-integer},
 \ref{thm:thresholds-continuous-up-to-unit-width}, and
-\ref{thm:first-eight-thresholds-continuous}, together with
+\ref{thm:first-nine-thresholds-continuous}, together with
 Corollaries~\ref{cor:integer-wall-jump-height-at-least-one},
+\ref{cor:no-top-two-excess-jump-in-second-height-band},
 \ref{cor:no-width-two-jump-in-second-height-band},
+\ref{cor:ten-square-only-possible-jump-width-two},
 \ref{cor:eleven-square-threshold-continuous-at-width-two},
 \ref{cor:axis-parallel-threshold-packings-not-jumps}, and
 \ref{cor:ten-square-width-two-jump-needs-nonsharp-deficit}.
@@ -1889,10 +2161,9 @@ sign-mixed spanning carrier backbone, but is still open.
 
 \subsection{The next finite target}
 
-The cardinality-minimal unresolved possibility is \(k=9\), necessarily at
-width \(q=3\) in the second height band.  It is strategically first, but the
-current carrier analysis is substantially more developed for the next case:
-\(k=10\) at width \(q=2\).  That case is therefore the most tractable present
+The cardinality-minimal unresolved threshold is \(\mathcal T_{10}\).
+Its only possible discontinuity is at width \(q=2\), in the third height
+band.  This finite carrier problem is therefore the most tractable present
 attack.
 
 Let \(\mu\in(1/\sqrt2,3/4)\) be the solution of
