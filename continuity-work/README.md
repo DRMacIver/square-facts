@@ -146,6 +146,9 @@ adding another research module to the book wrapper.
   backbone obstruction, factor-two and interior-deficit localization, exact
   locally rigid examples, and the counterexamples to componentwise,
   slot-charging, angular-minimization, and grid-capacity promotion arguments.
+- `scripts/verify_width_two_roof_common_frame.py`: exact rational and
+  Bernstein verifier for the sharp common-frame flat-roof lemma at the current
+  width-two seven-square frontier.
 - `notes/splitting-plan.md`: next TeX module split.
 - `notes/atlas-empirical-jump-search.md`: atlas lower-bound scan for large
   empirical threshold drops that may indicate squeezable witness gaps, sharp

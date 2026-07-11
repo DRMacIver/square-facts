@@ -2175,6 +2175,238 @@ put \(\gamma=\sqrt{1-\mu^2}\), and define
   H_*=\frac32+\frac{3\mu}{2}+\frac\gamma2
       =2.9540412171\ldots .
 \]
+It will be useful to separate off the height of the seven-square top block:
+\[
+  h_*:=H_*-1
+      =\frac12+\frac{3\mu}{2}+\frac\gamma2
+      =1.9540412171\ldots .
+  \tag{23}\label{eq:seven-square-width-two-candidate-height}
+\]
+
+\begin{lemma}[The seven-square candidate at width two]
+\label{lem:seven-square-width-two-candidate}
+There is a seven-square packing with center spans \(2\) and \(h_*\).  In
+particular,
+\[
+  \mathcal T_7(2)\leq h_*.
+\]
+\end{lemma}
+
+\begin{proof}
+Place three axis-parallel squares at center coordinates
+\[
+  (0,0),\qquad(1,0),\qquad(2,0).
+\]
+Give four further squares the common side axes
+\[
+  u=(\gamma,\mu),\qquad v=(-\mu,\gamma),
+\]
+and use the centers
+\[
+  (0,g),\qquad (1/\mu,g),\qquad
+  (\gamma,g+\mu),\qquad(2,g+\mu),
+  \qquad
+  g=\frac{1+\mu+\gamma}{2}.
+  \tag{24}\label{eq:seven-square-width-two-candidate-centers}
+\]
+The four upper squares form the exact two-by-two sheared grid: consecutive
+contacts use the common axes \(u,-v,u\), and
+\(2-1/\mu=\gamma\).  Their lowest supporting line is \(y=1/2\), the top
+supporting line of the three lower squares.  Thus the two blocks have
+disjoint interiors.  Their horizontal center span is \(2\), and their
+vertical center span is
+\[
+  g+\mu=\frac12+\frac{3\mu}{2}+\frac\gamma2=h_*.
+\]
+\end{proof}
+
+The equality motif in this construction is not merely a convenient common-
+frame example.  It is optimal for the corresponding flat-roof problem as
+long as the four squares above the roof share a frame.  The proof below also
+records the small exact Bernstein check used in the only awkward derivative
+comparison.
+
+\begin{proposition}[Common-frame flat-roof bound]
+\label{prop:common-frame-four-square-flat-roof-bound}
+Put three axis-parallel unit squares at centers \((0,0),(1,0),(2,0)\).
+Let four further pairwise interior-disjoint unit squares have center
+coordinates \((x_i,y_i)\), where
+\[
+  0\leq x_i\leq2,
+  \qquad y_i\geq0,
+\]
+and suppose that they are interior-disjoint from the three roof squares and
+share one square frame.  Then
+\[
+  \max_i y_i\geq h_*.
+\]
+Equality, up to the symmetries of the roof, is the sheared grid in
+\eqref{eq:seven-square-width-two-candidate-centers}.
+\end{proposition}
+
+\begin{proof}
+If the common frame is axis-parallel, four of its squares in center width
+\(2\) have center height at least \(1\); together with the roof clearance
+this gives top center height at least \(2>h_*\).  Otherwise reflect in the
+vertical symmetry axis of the roof, if necessary, and exchange the two
+unoriented square axes to write them as
+\[
+  u=(c,s),\qquad v=(-s,c),
+  \qquad 0<c\leq s\leq1,
+  \qquad c^2+s^2=1.
+\]
+The union of the roof squares is the rectangle
+\([-1/2,5/2]\times[-1/2,1/2]\).  The top face of its Minkowski sum with the
+negative of one upper square has height
+\[
+  g=\frac{1+c+s}{2}
+\]
+and covers every center abscissa in \([0,2]\).  Hence \(y_i\geq g\) for
+every upper center.
+
+Let \(h=\max_i y_i-\min_i y_i\).  The exact four-square threshold gives
+\[
+  h\geq\mathcal T_4(2)=\mu.
+  \tag{25}\label{eq:flat-roof-four-square-span}
+\]
+For completeness, a height below \(1/\sqrt2\) is excluded by monotonicity
+from the four-square threshold at \(1/\sqrt2\), whose required long side is
+\(3/\sqrt2>2\).  Above that point, the four-square case of
+Corollary~\ref{cor:exact-wide-sheared-strip-bands}, with the two sides
+interchanged, gives the decreasing long-side threshold
+\(1/h+\sqrt{1-h^2}\).  Its value is \(2\) exactly at \(h=\mu\), proving
+the last identity.
+If \(s\leq\mu\), then \(c+s\geq\gamma+\mu\), because
+\(s+\sqrt{1-s^2}\) decreases on \([1/\sqrt2,1]\).  Therefore
+\[
+  \max_i y_i\geq g+h
+  \geq\frac{1+\gamma+\mu}{2}+\mu=h_*.
+\]
+
+It remains to take \(s\geq\mu\).  We may suppose that
+\(\max_i y_i<h_*\); otherwise there is nothing to prove.  Since
+\(g\geq1\) and \(h_*<2\), this implies \(h<1\).  Order the four centers by
+increasing abscissa.  For two such centers with vertical difference \(z\),
+the negative orientations of the two common separating axes cannot separate
+them, because \(|z|<1\).  The separating-axis theorem consequently forces
+their horizontal gap to be at least
+\[
+  D(z)=\min\left\{
+    \frac{1-sz}{c},\frac{1+cz}{s}
+  \right\}.
+  \tag{26}\label{eq:common-frame-horizontal-gap-function}
+\]
+
+If \(h<1/(c+s)\), both affine functions in
+\eqref{eq:common-frame-horizontal-gap-function} are greater than
+\(1/(c+s)\) throughout \([-h,h]\).  The three consecutive horizontal
+gaps would then sum to more than
+\[
+  \frac3{c+s}\geq\frac3{\sqrt2}>2,
+\]
+which is impossible.  Thus \(h\geq1/(c+s)\).  Put
+\[
+  A=D(h)=\frac{1-sh}{c},
+  \qquad
+  B=D(-h)=\frac{1-ch}{s}.
+\]
+Then \(A\leq B\leq D(0)=1/s\).  Translate the four vertical coordinates
+into \([0,h]\).  The function \(D\) is concave, so the minimum of
+\[
+  D(y_1-y_0)+D(y_2-y_1)+D(y_3-y_2)
+\]
+over this cube occurs at a binary vertex.  Since
+\(A\leq B\leq D(0)\), its cheapest binary word is \(0101\), with value
+\(2A+B\).  The center width is at most \(2\), and hence
+\[
+  2A+B\leq2.
+\]
+Solving this inequality for \(h\) gives
+\[
+  h\geq L(s):=
+  \frac{2s+c-2sc}{1+s^2}.
+  \tag{27}\label{eq:common-frame-roof-L}
+\]
+
+It remains to show that
+\[
+  J(s):=\frac{c+s}{2}+L(s)
+\]
+is increasing for \(\mu\leq s\leq1\).  Differentiating with
+\(c=\sqrt{1-s^2}\) gives
+\[
+  J'(s)=\frac{cA_0(s)-C_0(s)}{2c(1+s^2)^2},
+\]
+where
+\[
+  A_0=s^4-2s^2+5,
+  \qquad
+  C_0=s^5-12s^2+7s+4.
+\]
+The polynomial \(p(s)=s^4+3s^2-4s+1\) is increasing on
+\([1/\sqrt2,1]\), vanishes at \(\mu\), and
+\[
+  p(187/250)=-\frac{1731539}{3906250000}<0.
+\]
+Thus \(\mu>187/250\).  On \([\mu,3/4]\), the function \(C_0\) is
+decreasing, and
+\[
+  c>\frac{661}{1000},
+  \qquad A_0\geq\frac{1073}{256},
+  \qquad C_0\leq C_0(187/250),
+\]
+and the difference between the displayed rational lower bound for \(cA_0\)
+and the upper bound for \(C_0\) is
+\[
+  \frac{900629761877}{62500000000000}>0.
+\]
+
+For \(3/4\leq s<1\), the factorization
+\[
+  C_0=(s-1)(s^4+s^3+s^2-11s-4)
+\]
+shows that \(C_0>0\), while
+\[
+  c^2A_0^2-C_0^2=(1-s)Q(s),
+\]
+where
+\[
+\begin{split}
+Q(s)={}&2s^9+2s^8-3s^7-27s^6+5s^5+13s^4\\
+      &{}+123s^3-45s^2-47s+9.
+\end{split}
+\]
+The degree-nine Bernstein coefficients of \(Q\) on \([3/4,1]\) are
+\[
+ \frac{101247}{131072},\frac{460699}{147456},
+ \frac{3407339}{589824},\frac{187675}{21504},
+ \frac{32173}{2688},\frac{31229}{2016},
+ \frac{3701}{192},\frac{839}{36},\frac{248}{9},32.
+\]
+They are all positive, so
+Lemma~\ref{lem:four-center-transition-bernstein-rule} gives \(Q>0\) on
+this interval.  The coefficient list and the preceding rational identities
+are regenerated exactly by
+\path{continuity-work/scripts/verify_width_two_roof_common_frame.py}.
+Hence \(cA_0>C_0\), so \(J'(s)>0\); the endpoint \(s=1\) follows by
+continuity.
+
+Finally, \(L(\mu)=\mu\), using \(1/\mu+\gamma=2\).  Therefore
+\[
+  \max_i y_i\geq g+h
+  \geq\frac12+J(s)
+  \geq\frac12+J(\mu)=h_*.
+\]
+Equality forces \(s=\mu,c=\gamma\), the alternating binary height word,
+and equality in all three gap bounds.  These conditions give, after a
+horizontal translation,
+\[
+  x=(0,\gamma,1/\mu,2),
+  \qquad y=(g,g+\mu,g,g+\mu),
+\]
+as claimed.
+\end{proof}
+
 The focused target is the following carrier-frontier statement.
 
 \begin{conjecture}[Width-two carrier-frontier height]
@@ -2191,15 +2423,46 @@ have left limit at most \(H_*\), while its inactive-minimizer formulation would
 supply a strict carrier packing of actual height below that limit, contradicting
 the conjecture.
 
-A separate exact case audit in the research archive, not used by the theorems
-above, has removed the carrier deficit-one and deficit-two cases.  After
-symmetry and the existing row,
-contact, and stress filters, the remaining deficit-three-or-more frontier has
-twenty-four row-array orbits: six with carrier profile \(3\!-!2\!-!1\), four
-with profile \(2\!-!2\!-!2\), and fourteen with profile
-\(2\!-!2\!-!1\).  One locally width-rigid
-\(2\!-!2\!-!2\) family approaches \(H_*\) from above, so the proposed bound
-is sharp at the level of the carrier analysis and cannot be proved by a purely
-local unjamming argument.  The natural next step is to prove the equality
-family analytically and use exact interval or Bernstein certificates only on
-the remaining strict-gap charts.
+A separate hand case audit in the research archive, not used by the theorems
+above, has removed the carrier deficit-one and deficit-two cases.  After the
+row, contact, and stress filters, its deficit-three-or-more list originally
+contained twenty-four row arrays.  Two of those were spurious: a top row of
+type \(ECP\) contains a carrier at \(x=1\) and two outside centers in
+\(3/2\leq x\leq2\), all in a band of height less than \(1\).  This contradicts
+\(\mathcal T_3(1)=1\).  The corrected archive frontier has six arrays with
+carrier profile \(3\!-\!2\!-\!1\), four with profile \(2\!-\!2\!-\!2\), and
+twelve with profile \(2\!-\!2\!-\!1\).
+
+That corrected list has a useful common reduction.  In twenty arrays the
+bottom floor row contains three centers, so the seven centers in the upper
+two rows have center height at most \(H-1\).  In the two remaining arrays,
+of types \(CPS/CCC/SCS\) and \(CSP/CCC/SCS\), every middle carrier has a
+same-column square in the top row.  The same-slab separation estimate puts
+all three middle carriers below height \(H-1\), so the four bottom centers
+and three middle carriers again give a seven-square subpacking of height at
+most \(H-1\).  Consequently the single missing inequality
+\[
+  \mathcal T_7(2)\geq h_*
+  \tag{28}\label{eq:seven-square-width-two-missing-lower}
+\]
+would close every array in that audit.  Promoting its finite row, contact,
+and stress reduction from archival casework to a checked theorem would then
+prove Conjecture~\ref{conj:width-two-carrier-frontier-height}.  Together
+with Lemma~\ref{lem:seven-square-width-two-candidate}, the missing inequality
+is the exact candidate identity \(\mathcal T_7(2)=h_*\).
+
+One locally width-rigid \(2\!-\!2\!-\!2\) family approaches \(H_*\) from
+above, so a purely local unjamming argument cannot prove the required bound.
+Proposition~\ref{prop:common-frame-four-square-flat-roof-bound} proves the
+sharp equality family analytically and shows that any counterchart in the
+corresponding roof problem must use genuinely different square frames.  The
+most tractable present leading edge is therefore the exact seven-square lower
+bound \eqref{eq:seven-square-width-two-missing-lower}; a smaller diagnostic
+subproblem is the mixed-frame extension of the flat-roof proposition.
+
+There is one important certificate-design warning.  Ordering the four roof
+centers horizontally and summing only the three consecutive separating-axis
+gap bounds is not sufficient: alternating-height common-frame configurations
+give a slightly smaller spurious relaxation.  Any exact interval or
+Bernstein proof must retain the nonconsecutive pair constraints, equivalently
+the full longest-path system of horizontal difference inequalities.

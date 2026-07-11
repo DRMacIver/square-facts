@@ -1545,8 +1545,9 @@ change both construction families.
 
 The `2-2-1` branch has one genuinely new stressed carrier topology: a central
 four-cycle together with one loaded leaf at the doubled boundary.  After the
-same row, boundary-`P`, contact-rank, and loaded-leaf filters, its fourteen
-horizontal/vertical orbits can be displayed compactly as
+same row, boundary-`P`, contact-rank, and loaded-leaf filters, its corrected
+twelve horizontal/vertical orbits can be displayed compactly as follows; the
+correction to the earlier fourteen-array list is justified immediately below.
 
 ```text
 PSSS:
@@ -1558,15 +1559,142 @@ PSSS:
 PPSE:
   CCC / CCS / EPP,
   CCC / ECP / {CPS,CSP},
-  CCS / CCC / EPP,
-  {CPS,CSP} / CCC / ECP.
+  CCS / CCC / EPP.
 ```
 
-These are an upper frontier under the exact carrier-stress and cell rules,
-not assertions that all fourteen arrays are geometrically realizable.  The
-remaining task is metric: combine the outside cells with the stressed carrier
-and compare their required slack with the explicit left-construction
-envelope `mu+(sqrt(2)-1)/2`.
+The two formerly listed arrays
+
+```text
+{CPS,CSP} / CCC / ECP
+```
+
+are impossible before any stress calculation.  Their top `ECP` row contains
+the carrier at `x=1` and both centers of the boundary `P` cell in
+`3/2 <= x <= 2`.  All three centers lie in the top floor band, whose height
+is `H-2<1`, and have horizontal span at most `1`.  This contradicts the exact
+identity `T_3(1)=1`.  The corrected `2-2-1` upper frontier therefore has
+twelve rather than fourteen arrays.  These are still only survivors of the
+carrier-stress and cell rules, not assertions that all twelve are
+geometrically realizable.
+
+There is a sharper common reduction of the whole corrected frontier.  Put
+
+```text
+h_* = 1/2 + 3mu/2 + gamma/2 = H_*-1.
+```
+
+The exact upper bound `T_7(2) <= h_*` comes from the axis row at
+`(0,0),(1,0),(2,0)` together with the common-frame sheared grid
+
+```text
+(0,g), (1/mu,g), (gamma,g+mu), (2,g+mu),
+g=(1+mu+gamma)/2.
+```
+
+All six `3-2-1` arrays, all four `2-2-2` arrays, and ten of the twelve
+`2-2-1` arrays have three centers in the bottom floor row.  The seven centers
+in the upper two rows consequently form a width-two packing of height at most
+`H-1`.  In the remaining two arrays
+
+```text
+{CPS,CSP} / CCC / SCS,
+```
+
+each middle carrier has a same-column square in the top row.  The same-slab
+carrier/outside separation, and the strict same-column carrier separation in
+the middle column, put every middle carrier at height at most `H-1`.  The four
+bottom centers together with the three middle carriers again give a
+seven-square subpacking of height at most `H-1`.
+
+Thus the single exact lower bound
+
+```text
+T_7(2) >= h_*
+```
+
+would imply `H>=H_*` in every remaining row array.  This is now the cleanest
+metric target behind the archive audit.  It is stronger and more reusable
+than certifying the twenty-two arrays separately.  The common-frame
+flat-roof equality motif is analytically sharp, but that restricted roof
+lemma is not by itself the general `T_7(2)` lower bound; mixed frames and
+non-roof seven-square configurations remain to be excluded.
+
+#### The mixed-frame roof certificate target
+
+There is nevertheless a small exact certificate problem inside the new
+`T_7(2)` target.  Keep the three axis roof squares at `(0,0),(1,0),(2,0)`,
+and put four upper centers in `0<=x<=2`.  Represent the frame of square `i`
+by an angle `theta_i in [0,pi/2]`, and write
+
+```text
+g_i = (1+cos(theta_i)+sin(theta_i))/2.
+```
+
+In a counterexample to the roof bound, `g_i<=y_i<h_*`, so every vertical
+difference has absolute value below `1`.  If centers `i<j` are ordered by
+`x`, put `z=y_j-y_i` and
+
+```text
+rho_ij = (1 + cos(theta_i-theta_j)
+            + |sin(theta_i-theta_j)|)/2.
+```
+
+The separating axis can then only point in the positive `x` direction.  Its
+four possible horizontal-gap lower bounds are
+
+```text
+(rho_ij-z sin(theta_i))/cos(theta_i),
+(rho_ij+z cos(theta_i))/sin(theta_i),
+(rho_ij-z sin(theta_j))/cos(theta_j),
+(rho_ij+z cos(theta_j))/sin(theta_j).
+```
+
+Call the selected bound `G_ij`.  Once one branch is fixed for each of the six
+pairs, the least possible total horizontal span is the longest-path value
+
+```text
+max(
+  G_03,
+  G_01+G_13,
+  G_02+G_23,
+  G_01+G_12+G_23
+).
+```
+
+This full expression is essential.  The tempting relaxation using only the
+last, consecutive path is false: alternating common-frame heights give a
+minimum about `1.99989799`, while one of the two diagonal paths is already
+greater than `2`.  This explains why an adjacent-only Bernstein enumeration
+cannot prove the roof lemma.
+
+For fixed branches and a fixed angle-order chamber, the four path expressions
+are affine in the four heights.  A compact exact certificate can therefore
+store nonnegative path weights `lambda_p` summing to one and verify at all
+sixteen vertices of the height box that
+
+```text
+sum_p lambda_p P_p >= 2.
+```
+
+Affine interpolation then proves the inequality throughout the height box,
+and the weighted average is bounded above by the longest path.  Half-angle
+coordinates make every cleared vertex inequality polynomial on the standard
+angle-order cube.  The algebraic cap is also mild:
+
+```text
+4 h_*^4 - 16 h_*^3 + 60 h_*^2 - 108 h_* + 43 = 0,
+1.9540412 < h_* < 1.9540413.
+```
+
+Each cleared path polynomial is linear in `h_*`, so rational Bernstein
+conversion may be applied separately to its two coefficient polynomials and
+the final algebraic sign decided by root isolation.  Preliminary exact
+sampling leaves only the alternating `APA/0101` branch pattern and its
+reflected `PAP/1010` pattern near equality.  At the common-frame equality the
+LP weights become simple expressions in `mu^2` and `gamma^2`.  This is the
+smallest current certificate-development target, but completing it would
+prove only the mixed-frame roof lemma; the general seven-square lower bound
+still needs an extremal reduction to that roof setting or a broader argument.
 
 Carrier rigidity alone cannot remove this last profile.  The following exact
 `2-2-1` carrier lies below the relevant cap:
