@@ -545,6 +545,170 @@ give the tail a common angular velocity, so its contact inequalities
 telescopically reduce to one upper bound compatible with the only possible
 leaf lower bound.
 
+The third width-two height band now has one complete exclusion and one sharp
+exclusion.  Write `H < 3` and partition the vertical interval into the three
+floor rows.  For `s = 2`, so `k = 11`, the interior-deficit bound and the fact
+that every carrier column is visited force `d_1 = 2`.  The middle column has a
+single carrier center `M = (1,m)`.  Every spanning component contains `M`, so
+the whole carrier is one component and every boundary carrier is a leaf of
+`M`.  There are at most two leaves on either side.  The singleton profiles
+`1-1-1`, `2-1-1`, and `1-1-2` squeeze by rotation or the bracketed-star
+opening.  Thus a jump would have the double-star profile
+
+```text
+2-1-2,   (d_0,d_1,d_2) = (1,2,1),   D = 4,   E = 6.
+```
+
+Write the leaf heights as `a_L < m < b_L` and `a_R < m < b_R`; strict
+same-column gaps give `b_j-a_j > 1`.  If a floor row has `p_i` split cells
+and `z_i` empty cells, its actual population is `3 + p_i-z_i`.  Five centers
+cannot lie in a width-two row of height below `1`: for five ordered
+coordinates, the first, third, and fifth would have total horizontal span
+strictly greater than `2`.  Hence `p_i-z_i <= 1`.  A four-center row has its
+second center left of `1` and its third right of `1`, so it contains no
+carrier at `x = 1`.  Since
+
+```text
+sum_i (p_i-z_i) = p-z = s = 2,
+```
+
+the row containing `M` has weight zero and the other two rows have weight
+one.
+
+Three elementary geometric observations finish the finite cell audit.
+
+1. A deficient boundary `P`- or `S`-cell lies wholly below both leaves in
+   that column or wholly above both.  A center between the leaves would have
+   vertical distance strictly greater than `1` from each, by its positive
+   clearance in the boundary half-slab, whereas the two leaves both contact
+   `M` and have total span at most `2`.  A low deficient cell is therefore in
+   row zero and forces the leaves into rows one and two; a high cell is the
+   reflection.
+
+2. A middle `P`-cell is in row zero when it lies below `M`, and in row two
+   when it lies above.  Its two centers are on the same side of `M`, because
+   both have vertical distance strictly greater than `1` from it.  The
+   double-star estimate used in the `r = 1` proof gives
+
+   ```text
+   max(P) > a + 2
+   ```
+
+   for a pair above the star, where `a = min(a_L,a_R)`; reflection gives the
+   lower version.
+
+3. Put `tau = T_3(3/2) = sqrt(2)-3/4`.  A boundary singleton together with a
+   middle `P` pair, or a boundary `P` pair together with a middle singleton,
+   has horizontal span at most `3/2` and therefore vertical span at least
+   `tau`.  Such a triple below and another above `M` would give
+
+   ```text
+   H >= 2 + 2 tau > 3.
+   ```
+
+There are four deficient cells.  The equations
+
+```text
+p + o + z = 4,   p-z = 2
+```
+
+leave exactly two cases.
+
+* In case `A = (p,o,z) = (2,2,0)`, classify the two boundary deficient
+  cells.  If they are `S,S`, the two middle cells are `P,P`.  The middle
+  pairs occupy the bottom and top rows.  Boundary singletons on opposite
+  sides give the two `tau` triples; on the same low side they force
+  `a >= 1`, and the upper middle pair has `max(P) > a+2 >= 3`; reflect for
+  the high side.  If the boundary types are `P,S`, the middle types are
+  `S,P`.  The middle `S` shares the boundary-`P` excess row, because a
+  four-center row cannot contain `M`.  Opposite sides again give the two
+  `tau` triples.  On the same low side both boundary deficits occupy row
+  zero: if `M` is in row two, the middle `P` is incorrectly in row one below
+  it; if `M` is in row one, the middle `P` is above and the double-star bound
+  reaches height at least `3`.  The `P,P` boundary case leaves `S,S` in the
+  middle.  The two boundary pairs cannot share a row, so one is low and one
+  high, forcing `M` into row one; each pair and its same-row middle singleton
+  is one of the two `tau` triples.
+
+* In case `B = (p,o,z) = (3,0,1)`, a neutral row containing `P+E` would also
+  contain `M`; the boundary `P` pair and `M` would then put three centers in
+  width and height both below `1`, impossible.  Hence the neutral row is
+  `CCC`.  One excess row contains `2P+E`, the other the remaining `P`.
+  Up to reflection the first word is `PEP` or `PPE`, and its boundary `P`
+  makes it the bottom row.  The remaining `P` is the middle cell of the other
+  excess row.  If `M` were in the top row, that pair would lie in row one
+  below it, contrary to observation 2.  Thus `M` is in row one and the pair
+  is in the top row.  In both `PEP` and `PPE`, the boundary deficits in the
+  bottom row force both lower leaves into row one, so `a >= 1`; the upper
+  middle pair again reaches height at least `3`.
+
+This exhausts all cell states.  Therefore `k = 11` cannot produce a jump at
+width `2` with threshold height below `3`, regardless of `D`.
+
+For `s = 1`, so `k = 10`, the sharp branch `D = 1` is also impossible.
+Here
+
+```text
+(d_0,d_1,d_2) = (0,1,0),   e_1 = 2,
+```
+
+and the equality array consists of two `CCC` ranks and one `CPC` rank `h`.
+The following one-sided `CPC` cap will be reused.  Let the endpoint carrier
+heights be `l,r`, and let the middle pair have ordered horizontal coordinates
+`x_1 <= x_2`.  If both endpoints lie above both members of the pair, compare
+the higher member with its nearer endpoint.  Its short horizontal distance
+`d in [1/2,1]` gives a gap at least `F(d)`, while the pair's incircles give
+gap
+
+```text
+eta = sqrt(1-(x_2-x_1)^2).
+```
+
+The scalar inequality already proved above,
+
+```text
+min(F(d_L),F(d_R)) + eta >= 1,
+```
+
+forces total row height at least `1`.  Reflection excludes both endpoints
+below the pair.
+
+If `h = 0`, let `c,d` be the middle carriers in ranks one and two.  Both
+outside centers lie below `c-1`.  A boundary rank-zero carrier cannot contact
+`d`, so it must contact `c` and has height at least `c-1`.  Both endpoints
+are therefore above the pair, contradicting the one-sided cap.  The case
+`h = 2` reflects this argument.
+
+If `h = 1`, let the middle carriers be `c` in rank zero and `d` in rank two.
+Positive clearance in the middle slab puts every outside height strictly
+between `c+1` and `d-1`, so `d-c > 2`.  If the carrier is connected, its
+contact graph is bipartite with middle part `{c,d}`; a simple path between
+them is `c-leaf-d`, forcing `d-c <= 2`.  If there are two components, each
+contains one middle carrier and spans.  Giving one rank-one boundary leaf to
+each produces two independently squeezable `2-1-1`/`1-1-2` bracketed stars.
+Giving both leaves to one component produces a `2-1-2` double star and a
+`1-1-1` path.  If the star is centered at `c`, the middle pair is above it
+and the double-star estimate forces it out of rank one; if centered at `d`,
+reflection does the same.  Thus the sharp `k = 10` branch is excluded.
+
+The active tool for the remaining nonsharp `k = 10` arrays is a crossed-arrow
+version of the cap.  In a row with a middle `P` pair `p <= q` and an endpoint
+carrier of height `c`, let a middle carrier of height `m` contact that
+endpoint.  Positive clearance and contact give
+
+```text
+|m-p| > 1,   |m-q| > 1,   |m-c| <= 1,
+```
+
+while `p,q,c` share a floor band of height below `1`.  Hence `m` and `c` lie
+strictly on the same side of the entire pair; in particular `c` cannot lie
+between `p` and `q`.  In a `CPC` row the two endpoint carriers must lie on
+opposite sides, since the one-sided cap excludes a common side, and every
+middle contact neighbor inherits the corresponding below/above sign.  This
+cross-barrier constraint goes beyond the token arithmetic, but `S`- and
+`E`-rows can still interrupt its telescoping; the nonsharp `k = 10` branches
+remain open.
+
 There is also a sharp sign filter.  An axis component whose strict
 left-to-right side-contact offsets all have one sign can be tilted by
 
