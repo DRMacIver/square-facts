@@ -709,6 +709,208 @@ cross-barrier constraint goes beyond the token arithmetic, but `S`- and
 `E`-rows can still interrupt its telescoping; the nonsharp `k = 10` branches
 remain open.
 
+### The two-deficit width-two branch
+
+The smallest nonsharp `k = 10` branch has total deficit `D = 2`.  Up to
+horizontal and vertical reflection, the token and crossed-arrow reductions
+leave
+
+```text
+(n_0,n_1,n_2) = (2,2,3),   (e_0,e_1,e_2) = (1,2,0),
+```
+
+with one connected carrier and bottom floor word `SPC` or `PSC`; the other
+two floor words are `CCC`.  Write the carrier heights as
+
+```text
+L1 < L2,       M1 < M2,       R0 < R1 < R2
+```
+
+in columns `0,1,2`.  The bottom-right carrier `R0` must contact `M1`.
+
+There is a useful exact distinction between a genuine carrier lock and the
+four-cycle which only looks locked to first order.  Suppose the carrier
+stress is supported on the central cycle
+
+```text
+A -- B -- C -- D -- A,
+```
+
+where
+
+```text
+A = (0,h),   B = (1,h-u),   C = (2,h),   D = (1,h+v),
+0 < u,v < 1,   u+v > 1.
+```
+
+The equality of the two exposed heights is forced by torque balance.  If the
+lower and upper paths carry horizontal fluxes `p,q > 0`, summing all four
+angular-balance equations cancels the internal torques and leaves
+
+```text
+(p+q) (y(C)-y(A)) = 0.
+```
+
+The cycle itself has an exact second-order squeeze: rotate it rigidly through
+angle `theta` about `(1,h)`.  Its centers become
+
+```text
+A(theta) = (1-cos(theta), h-sin(theta)),
+B(theta) = (1+u sin(theta), h-u cos(theta)),
+C(theta) = (1+cos(theta), h+sin(theta)),
+D(theta) = (1-v sin(theta), h+v cos(theta)).
+```
+
+For small nonzero `theta`, `B(theta),D(theta)` remain between the other two
+centers and the cycle width is `2 cos(theta) < 2`.  The issue is exactly
+whether the boundary attachments can follow this rotation.
+
+Here is the precise infinitesimal test.  For a side contact `i -> j` of
+vertical offset `z = y_j-y_i`, put `d=1-|z|`.  If `X` and `omega` denote
+horizontal and angular velocities, its two active branches are
+
+```text
+X_j-X_i + (z+sigma*d) omega_i/2
+          + (z-sigma*d) omega_j/2 >= 0,   sigma = -1,+1.       (10)
+```
+
+Consider first a lower right boundary attachment `E`, joined to `B`, and put
+`z=y(E)-y(B)<0`.  For the positive cycle rotation one has
+`X_B=u, omega_B=1`.  After choosing `omega_E`, both inequalities in (10)
+hold precisely when
+
+```text
+X_E >= u - z(1+omega_E)/2
+           + d |omega_E-1|/2.                              (11)
+```
+
+If `z < -1/2`, the right side tends to `-infinity` as
+`omega_E -> -infinity`; hence one may choose `X_E < 0` and make both branch
+inequalities strict.  If `z >= -1/2`, the right side of (11) is minimized at
+`omega_E=1` and equals `u-z>0`, so an inward right-boundary velocity is
+impossible.  Thus this attachment blocks the positive rotation exactly on
+the half-offset side
+
+```text
+-1/2 <= z < 0.
+```
+
+The reflected calculation handles an upper left attachment.  For an upper
+right attachment `E` joined to `D`, put `z=y(E)-y(D)>0` and use the negative
+cycle rotation, parametrized positively, so `X_D=v, omega_D=-1`.  The two
+branches reduce to
+
+```text
+X_E >= v + z(1-omega_E)/2
+           + d |1+omega_E|/2.                              (12)
+```
+
+This has a strict solution with `X_E<0` when `z>1/2`, and none when
+`0<z<=1/2`.  Consequently a degree-one boundary blocker always has
+`|z|<=1/2`.
+
+The same conclusion holds for a blocker with several incident contacts when
+all their offsets have one sign, as they do at the extreme leaves here.  If
+the two branch weights on an edge are `w_- , w_+`, put
+
+```text
+lambda = w_- + w_+,       mu = w_+ - w_-,       |mu| <= lambda.
+```
+
+On a loaded edge set `t_e=mu_e/lambda_e`.
+
+Angular balance at a right leaf is
+
+```text
+sum_e lambda_e (z_e - t_e d_e) = 0,
+|t_e| <= 1,
+```
+
+and the left-leaf formula has `z_e+t_e d_e` instead.  If every incident
+offset had absolute value greater than `1/2` and the same sign, then every
+summand would have that strict sign, which is impossible.  Hence every such
+loaded extreme leaf has an incident loaded edge with `|z_e|<=1/2`; if both
+branch weights on that edge are positive, the inequality is strict.  This is
+the dual, stress form of (11)--(12).
+
+These infinitesimal motions integrate whenever no attachment blocks them.
+Choose finite angular velocities making every formerly active branch in
+(10) strict and every noncycle exposed center move strictly inward.  The
+cycle contacts are preserved by its rigid rotation.  Taylor expansion then
+keeps the opened contacts disjoint for all sufficiently small `theta`; all
+other carrier pairs have positive clearance.  Squares outside the carrier
+union also have positive clearance from it and may be left fixed.  The
+original inactive minimizer has vertical slack, so the small vertical motion
+stays under the same cap.  The only first-order stationary exposed centers
+are `A,C`, and their exact separation is `2 cos(theta)<2`.  Thus a failure of
+both signs of the cycle rotation supplies genuine loaded-leaf half-offset
+inequalities; the bare equal-height cycle by itself is not a nonlinear lock.
+
+For the `2-2-3` profile, an equal-height cycle can use only equal floor ranks.
+The upper possibility `L2=R2=h` is already impossible without the outside
+squares: same-column gaps give `h>R0+2`, while the cycle contact gives
+`h<M1+1` and the mandatory `R0--M1` contact gives `M1<R0+1`, hence
+`h<R0+2`.
+
+In the lower possibility put
+
+```text
+l = L1 = R1,       m = M1,       r = R0.
+```
+
+For `SPC`, the middle `P` pair lies below `m-1`; for `PSC`, the middle
+singleton does.  The contact and same-column inequalities give
+
+```text
+m-1 < r < l-1.
+```
+
+Raise `M1` to `l` and `R0` to `l-1`.  The first move takes an axis square
+farther above every bottom-row outside square.  In `SPC`, the second takes
+`R0` farther above the `P` pair while the `S` square is horizontally at least
+`3/2` away.  In `PSC`, it takes `R0` farther above the middle singleton while
+the boundary `P` pair is horizontally at least `3/2` away.  Thus every
+lower-cycle survivor reduces to the following closed flat-roof problem, with
+`t=l-1<1`:
+
+```text
+axis roof: (0,1+t), (1,1+t), (2,1+t),
+stacked carrier: (2,t),
+bottom outsiders: SPC or PSC in [0,2] x [0,t].
+```
+
+The `PSC` word is excluded by the fixed-roof triple inequality recorded
+below.  For `SPC`, the row triples force the middle pair to straddle `x=1`.
+The stacked carrier lies above both.  If the right member were also the
+higher member, its short-gap separation `F(d_R)` from `(2,t)` and the
+middle-pair incircle gap `eta` would give
+
+```text
+t >= F(d_R) + eta >= 1.
+```
+
+Hence only the zigzag phase remains: the left middle member is high and the
+right member low.  The left singleton is also below the high middle member.
+Indeed, if it were weakly above, put
+`a=x_Q-x_S` and `b=x_P-x_Q`.  The row triple gives `a+b>1`, whereas the two
+incircle gaps would give a row height at least
+
+```text
+sqrt(1-a^2) + sqrt(1-b^2) >= 1.
+```
+
+The sharp candidate in the remaining phase has
+
+```text
+x^5 + 2x^4 + x^3 - 3x^2 + 4x - 1 = 0,
+t = (1-x+2x^2)/(1-x^2),
+```
+
+with the small root `x = 0.308959...` and `t = 0.975023...`.  Proving that
+this selected-axis family is the global flat-roof minimum, or merely proving
+`t>23/24`, is the remaining exact `SPC` inequality.  The latter weaker bound
+already beats the explicit left construction.
+
 There is also a sharp sign filter.  An axis component whose strict
 left-to-right side-contact offsets all have one sign can be tilted by
 
