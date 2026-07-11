@@ -342,11 +342,115 @@ d_1, d_(q-1) <= floor((r + 1)/2).
 ```
 
 Together with `sum_(j=1)^(q-1) d_j = s`, this excludes sharp maximal excess
-for `(q,r)=(2,2)` and `(3,2)` as well as for every `r=1` case.
-Carrier contacts can join only equal or adjacent ranks: ranks two apart have
-vertical separation at least `2 - t > 1`.  This finite rank-array structure
-is a promising global handle, but the two virtual layers share all carrier
-squares, so they cannot simply be deformed independently.
+for `(q,r)=(3,2)` as well as for every `r=1` case.  At width `q = 2`, the
+sharp maximal-excess case `s = 2` is in fact impossible for every `r`.
+
+Indeed, `D = s = 2` forces
+
+```text
+d_0 = d_2 = 0,   d_1 = 2,   e_1 = 4.
+```
+
+Thus the two endpoint columns are full, the middle carrier column has
+`r - 1` centers, and all four outside centers lie in its unit slab.  Color
+those four centers alternately red and blue by height.  Both virtual middle
+columns have `r + 1` vertically `1`-separated points, as do the two endpoint
+columns.  If `H = r + t`, `0 <= t < 1`, every rank-`i` point therefore lies
+in `[i,i+t]`.  A middle carrier has the same rank in both virtual columns,
+since two distinct rank bands are disjoint.  The middle rank word consequently
+has exactly two `P` ranks, each containing one red and one blue outside
+center, and `r - 1` `C` ranks containing carrier centers.
+
+Fix a `P` rank.  Its two outside centers and the two endpoint carrier centers
+have vertical span at most `t < 1`.  Exactness of `T_3(1) = 1` makes the two
+outside centers straddle `x = 1`.  Write their distances from the nearer
+endpoints as `d_L,d_R in [1/2,1]`, and put
+
+```text
+h = 2 - d_L - d_R,
+eta = sqrt(1 - h^2),
+F(d) = 1/2 + sqrt(d (1 - d)).
+```
+
+Their incircles give vertical separation at least `eta`.  If both endpoint
+carriers contact the same neighbouring middle `C`, the two outside centers
+lie on the other side of both endpoint carriers.  The short-gap bound then
+gives
+
+```text
+t >= min(F(d_L), F(d_R)) + eta >= 1.
+```
+
+For the last inequality, put `p = 1-d_L`, `q = 1-d_R`, and
+`m = min(p,q)`, so `h = p+q`.  If `h <= 1/2`, then `eta >= 1/2`.  If
+`h >= 1/2`, then `m >= h-1/2`,
+`sqrt(m(1-m)) >= h-1/2`, and `eta >= 1-h`.  Either way the displayed lower
+bound is at least `1`, contradicting `t < 1`.
+
+Carrier contacts join only equal or adjacent ranks: ranks two apart have
+vertical separation at least `2-t > 1`, and the strict carrier normal form
+has no same-column contacts.  Hence a `P` rank at an endpoint of the rank word
+has a unique possible neighbouring `C`, and two consecutive `P` ranks give
+one of them a unique neighbour.  Both situations have just been excluded.
+The only remaining pattern has two isolated holes `C-P-C`.
+
+At one isolated hole, let `c^-` and `c^+` be the offsets in `[0,t]` of its
+lower and upper middle carrier centers.  Middle-slab separation forces both
+outside offsets into `[c^-,c^+]`; in particular
+
+```text
+Delta = c^+ - c^- >= eta.
+```
+
+The endpoint carriers cannot both use the lower `C` or both use the upper
+`C`, by the same-side argument.  They must cross: one uses the lower `C` and
+the other the upper one.  If `Pphase` is their signed offset difference, the
+two short-gap inequalities give, after choosing the sign of `Pphase`,
+
+```text
+Delta + |Pphase| >= F(d_L) + F(d_R).
+```
+
+The second scalar estimate is
+
+```text
+F(d_L) + F(d_R) + eta >= 2.
+```
+
+Equivalently, for `p,q in [0,1/2]` and `h=p+q`,
+
+```text
+sqrt(p(1-p)) + sqrt(q(1-q)) + sqrt(1-h^2) >= 1.
+```
+
+For fixed `h`, the first two terms form a concave function of `p`, so their
+minimum is at an endpoint.  For `h <= 1/2` the result reduces, after
+squaring, to `sqrt(h(1-h)) >= h/2`.  For `h >= 1/2` it reduces to
+
+```text
+1/2 + sqrt((h-1/2)(3/2-h)) + sqrt(1-h^2) >= 1.
+```
+
+This is immediate up to `h = sqrt(3)/2`; above that, squaring reduces it to
+`sqrt(1-h^2) >= 2(1-h)`, or `(5h-3)(h-1) <= 0`.
+
+Adding the crossed and incircle inequalities now gives
+
+```text
+2 Delta + |Pphase| >= 2,
+Delta >= 1 - t/2,
+```
+
+because `|Pphase| <= t`.  The two isolated holes give disjoint nonnegative
+jumps in the middle-column offset sequence.  Consecutive `C` offsets between
+them are nondecreasing, so their two `Delta` values sum to at most `t`.  On
+the other hand they sum to at least `2-t`.  Hence `t >= 1`, the final
+contradiction.  Thus no sharp `q = 2`, `s = 2` carrier exists, in any height
+band.
+
+The finite rank-array structure remains a promising global handle outside
+this case, but the two virtual layers share all carrier squares, so they
+cannot simply be deformed independently.
 
 Hence some consecutive deficient run contains more outside centers than its
 missing carrier slots.  This is a genuine localization of the arithmetic
