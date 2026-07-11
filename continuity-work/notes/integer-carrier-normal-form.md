@@ -1037,7 +1037,7 @@ C = 1913/2000.
 ```
 
 We claim that every flat-roof `SPC` configuration has `t>C`.  Suppose instead
-that `t<C`, and put `c=2-x_P`.  Thus `1/2<=c<=1`.  Short-gap separation of
+that `t<=C`, and put `c=2-x_P`.  Thus `1/2<=c<=1`.  Short-gap separation of
 the low-right square from the stacked carrier gives `F(c)<C`.  On the other
 hand
 
@@ -1083,15 +1083,16 @@ contains the open radius-`1/2` disk about its center.  Combining this with
 (14), the vertical gap `g` from that low center to the high center satisfies
 
 ```text
-g > rho + sqrt(1/4-(13/20-rho)^2).                    (15)
+g >= rho + sqrt(1/4-(13/20-rho)^2).                   (15)
 ```
 
 Indeed, if the horizontal gap is at most `rho`, the stronger bound is
 `g>=rho+1/2`; otherwise (15) is the rounded-corner distance from the
 contained axis square, and its right side decreases with the horizontal gap.
 
-The three roof squares form one solid horizontal bar.  The high square must
-lie physically below it, so its roof gap is at least
+The three roof squares form one solid horizontal bar.  The high square has
+positive clearance from the carrier bar and must lie physically below it, so
+its roof gap is strictly greater than
 
 ```text
 (1+sigma)/2.
