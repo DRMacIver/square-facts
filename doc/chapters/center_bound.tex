@@ -200,3 +200,322 @@ There are \((a+1)(b+1)\) such centers.  Adjacent squares may share boundary
 segments, but their interiors are disjoint.  This proves equality for integer
 side lengths.
 \end{proof}
+
+\section{The convex-region extension}
+
+The rectangle score extends to arbitrary convex center regions, but the
+extension remains tied to the coordinate axes.  Fix the horizontal and
+vertical axes, and let
+\[
+  Q_0=[-1/2,1/2]^2
+\]
+be the axis-parallel unit square centered at the origin.  For a rectifiable
+curve \(\Gamma\), write
+\[
+  P_1(\Gamma)=\int_\Gamma (|dx|+|dy|).
+\]
+Thus \(P_1\) is length in the \(\ell^1\) metric determined by the fixed axes.
+If \(C\) is a planar convex body, let \(\kappa_C\) denote its exterior-turning
+measure, normalized by
+\[
+  \kappa_C(\partial C)=2\pi.
+\]
+For a convex polygon, this is the measure that puts at each vertex an atom
+equal to its exterior angle.
+
+The resulting extension of Theorem~\ref{thm:center-bound} applies to every
+compact convex center region.
+
+\begin{theorem}[Convex center bound]\label{thm:convex-center-bound}
+Let \(K\) be a compact convex set.  If \(N\) pairwise interior-disjoint unit
+squares have their centers in \(K\), then
+\[
+  N\leq \area(K\mathbin\oplus Q_0),
+\]
+where \(\oplus\) denotes Minkowski sum.
+\end{theorem}
+
+For an axis-parallel \(a\) by \(b\) rectangle, the right side is
+\((a+1)(b+1)\), so this really does contain the first center bound.  The local
+score also specializes to the one already used.  Along an axis-parallel
+rectangle boundary, \(P_1\) is ordinary length, while each of the four corner
+atoms has normalized turning mass
+\[
+  \frac{\pi/2}{2\pi}=\frac14.
+\]
+The next lemma is therefore the convex analogue of
+Lemma~\ref{lem:one-square-score}.
+
+\begin{lemma}[Cubical clipping]\label{lem:cubical-clipping}
+Let \(S\) be an arbitrarily rotated unit square with center \(o\), and let
+\(C\) be a compact convex set containing \(o\).  Then
+\[
+  \area(S\setminus C)
+  \leq
+  \frac12 P_1(\partial C\cap\operatorname{int}S)
+  +\frac{\kappa_C(\operatorname{int}S)}{2\pi}.
+  \tag{\(*\)}\label{eq:cubical-clipping}
+\]
+Equivalently,
+\[
+  \area(S\cap C)
+  +\frac12 P_1(\partial C\cap\operatorname{int}S)
+  +\frac{\kappa_C(\operatorname{int}S)}{2\pi}
+  \geq1.
+\]
+\end{lemma}
+
+\begin{proof}
+We first suppose that \(C\) and \(S\) are transverse polygons.  Each
+component of \(S\setminus C\) has a free convex boundary arc
+\(\Gamma\subset\partial C\).  Unless \(\partial C\) is a closed curve in
+\(\operatorname{int}S\), the endpoints \(p,q\) of \(\Gamma\) lie on
+\(\partial S\).  In the closed case the right side of
+\eqref{eq:cubical-clipping} contains the full turning contribution
+\(2\pi/(2\pi)=1\), so there is nothing to prove.
+
+First consider a component for which the chord \(pq\) weakly separates the
+center \(o\) from the component.  This convention includes the important
+boundary case \(o\in pq\).  Convexity puts the component inside the straight
+cap of \(S\) cut off by the line \(pq\).  Such a cap has area at most half the
+Euclidean length of its chord.  Here is the explicit calculation.  In
+coordinates aligned with \(S\), take a unit normal making an angle
+\(\theta\in[0,\pi/4]\) with a side normal, and put
+\[
+  c=\cos\theta,\qquad s=\sin\theta,\qquad
+  a=\frac{c-s}{2},\qquad h=\frac{c+s}{2}.
+\]
+If the cutting line is at signed distance \(t\geq0\) from \(o\), the cap area
+\(A\) and chord length \(\ell\) are
+\[
+  \begin{array}{c|c|c}
+    &A&\ell\\ \hline
+    0\leq t\leq a&\displaystyle\frac12-\frac{t}{c}
+      &\displaystyle\frac1c\\[6pt]
+    a\leq t\leq h&\displaystyle\frac{(h-t)^2}{2sc}
+      &\displaystyle\frac{h-t}{sc}.
+  \end{array}
+\]
+The second row is omitted when \(s=0\).  Both rows give \(A\leq\ell/2\).
+Consequently this component has area at most
+\[
+  \frac12|p-q|_2
+  \leq\frac12|p-q|_1
+  \leq\frac12P_1(\Gamma).
+  \tag{1}\label{eq:cubical-ordinary-cap}
+\]
+
+Charge every component of this kind by \eqref{eq:cubical-ordinary-cap} and
+regard it as filled.  To understand what can remain, traverse \(\partial S\)
+cyclically.  The arc \(\Gamma\), together with its chord, bounds a convex cap
+contained in \(C\).  A component not already charged is possible only when
+this chordal cap contains \(o\) strictly on the component side of the chord.
+The word ``strictly'' matters: when \(o\in pq\), the component was already
+charged by the straight-cap argument.  Two disjoint arcs in the cyclic order
+cannot both have chordal caps containing \(o\) on that strict side.  Hence
+there is at most one remaining, or \emph{wrapping}, component.
+Figure~\ref{fig:cubical-cap-types} contrasts the two cases.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05, every node/.style={font=\scriptsize}]
+  \begin{scope}
+    \fill[red!10]
+      (0,2.4) -- (3,2.4) -- (3,1.7)
+      .. controls (2.2,2.12) and (0.8,2.12) .. (0,1.7) -- cycle;
+    \draw[black!65, thick] (0,0) rectangle (3,2.4);
+    \draw[black!45, dashed] (0,1.7) -- (3,1.7);
+    \draw[blue!65!black, very thick]
+      (0,1.7) .. controls (0.8,2.12) and (2.2,2.12) .. (3,1.7);
+    \fill[black] (1.5,0.75) circle (1.5pt)
+      node[anchor=west] {\(o\)};
+    \fill[blue!65!black] (0,1.7) circle (1.2pt)
+      node[anchor=east] {\(p\)};
+    \fill[blue!65!black] (3,1.7) circle (1.2pt)
+      node[anchor=west] {\(q\)};
+    \node[blue!65!black] at (1.5,2.05) {\(\Gamma\)};
+    \node[red!65!black] at (1.5,2.29) {missing cap};
+    \node at (1.5,-0.28) {(a) chord-separated};
+  \end{scope}
+
+  \begin{scope}[xshift=4.15cm]
+    \fill[green!8]
+      (0,0) -- (0,2.4) -- (0.7,2.4) -- (1.5,1.2) -- (0.7,0) -- cycle;
+    \fill[red!10]
+      (3,0) -- (3,2.4) -- (0.7,2.4)
+      .. controls (2.55,2.1) and (2.55,0.3) .. (0.7,0) -- cycle;
+    \draw[black!65, thick] (0,0) rectangle (3,2.4);
+    \draw[black!45, dashed] (0.7,0) -- (0.7,2.4);
+    \draw[green!50!black] (1.5,1.2) -- (0.7,0);
+    \draw[green!50!black] (1.5,1.2) -- (0.7,2.4);
+    \draw[blue!65!black, very thick]
+      (0.7,0) .. controls (2.55,0.3) and (2.55,2.1) .. (0.7,2.4);
+    \fill[black] (1.5,1.2) circle (1.5pt)
+      node[anchor=east] {\(o\)};
+    \fill[blue!65!black] (0.7,0) circle (1.2pt)
+      node[anchor=south east] {\(p\)};
+    \fill[blue!65!black] (0.7,2.4) circle (1.2pt)
+      node[anchor=north east] {\(q\)};
+    \node[blue!65!black] at (2.18,1.2) {\(\Gamma\)};
+    \node[green!45!black] at (0.42,1.2) {\(W\)};
+    \node[red!65!black] at (2.72,0.85) {missing};
+    \node at (1.5,-0.32) {(b) strict wrapping};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two cap types in the cubical-clipping proof.  In (a), the
+chord \(pq\) weakly separates the center from the missing component, which
+is contained in the corresponding straight cap.  In (b), the center lies
+strictly on the same side of the chord as the missing component; after the
+ordinary caps are filled, the complementary radial sector \(W\) remains on
+the convex side.  Only this unique wrapping component needs the turning
+term.}
+\label{fig:cubical-cap-types}
+\end{figure}
+
+Call its free arc \(\Gamma\).  Every ray from \(o\) in the complementary
+interval between the endpoint rays reaches \(\partial S\) without meeting the
+wrapping component; any other missing interval on such a ray belongs to one
+of the caps already charged.  After those caps are regarded as filled, the
+\(C\)-side therefore contains the radial sector \(W\) of \(S\) between the
+endpoint directions \(\alpha,\beta\).  Let the angle of this sector be
+\(\delta\in[0,\pi]\), and let \(r(\phi)\) be the radial function of \(S\).
+With
+\[
+  m(\phi)=|\cos\phi|+|\sin\phi|,
+\]
+convexity and total variation give
+\[
+  P_1(\Gamma)
+  \geq r(\alpha)m(\alpha)+r(\beta)m(\beta),
+  \qquad
+  \kappa_C(\Gamma)\geq\pi-\delta.
+  \tag{2}\label{eq:cubical-wrap-geometry}
+\]
+
+We include the details of both estimates.  Let \(B\) be the convex cap
+bounded by \(\Gamma\) and \(pq\).  The strict wrapping condition gives
+\[
+  \operatorname{conv}\{p,o,q\}\subseteq B.
+\]
+Anisotropic perimeter is monotone under inclusion of convex sets; in the
+present case this also follows directly from
+\[
+  P_1(\partial A)=2w_x(A)+2w_y(A).
+\]
+It follows that
+\[
+\begin{aligned}
+  P_1(\Gamma)+|p-q|_1
+  &=P_1(\partial B)\\
+  &\geq P_1\bigl(\partial\operatorname{conv}\{p,o,q\}\bigr)\\
+  &=|p-o|_1+|o-q|_1+|p-q|_1.
+\end{aligned}
+\]
+Canceling the chord proves the first inequality in
+\eqref{eq:cubical-wrap-geometry}.  At the endpoints, supporting tangents to
+the same convex arc leave \(o\) on their inner side.  Comparing those tangent
+directions with the rays \(op,oq\) shows that the tangent direction turns
+through at least \(\pi-\delta\), proving the second inequality.
+
+It remains to prove the wedge estimate
+\[
+  \area(W)
+  +\frac12\bigl(r(\alpha)m(\alpha)+r(\beta)m(\beta)\bigr)
+  +\frac{\pi-\delta}{2\pi}
+  \geq1.
+  \tag{3}\label{eq:cubical-wedge}
+\]
+Write \(\delta=j\pi/2+u\), where \(j\in\{0,1,2\}\) and
+\(0\leq u\leq\pi/2\), with \(u=0\) when \(j=2\).  The function \(r^2\) is
+\(\pi/2\)-periodic, every full period contributes sector area \(1/4\), and
+the least contribution of an interval of length \(u\) occurs when it is
+centered on a side normal.  Therefore
+\[
+  \area(W)\geq\frac j4+\frac14\tan\frac u2.
+\]
+Also \(r\geq1/2\), and a direct check over one quadrant gives
+\[
+  m(\alpha)+m(\beta)\geq1+\cos u+\sin u.
+\]
+After these substitutions, the left side of \eqref{eq:cubical-wedge} minus
+\(1\) is at least
+\[
+  H(u)=\frac14\left(\tan\frac u2+\cos u+\sin u-1\right)
+       -\frac{u}{2\pi}.
+\]
+Now \(H(0)=H(\pi/2)=0\), and
+\[
+  H''(u)=\frac18\sec^2\frac u2\tan\frac u2
+          -\frac14(\cos u+\sin u)\leq0.
+\]
+Indeed, on putting \(z=\tan(u/2)\in[0,1]\) and clearing positive
+denominators, the last inequality is equivalent to
+\[
+  (1-z)(z^4+z^3+3z^2+5z+2)\geq0.
+\]
+Thus \(H\) is concave with zero endpoint values, so \(H\geq0\).  This proves
+\eqref{eq:cubical-wedge}.  Equations
+\eqref{eq:cubical-wrap-geometry} and \eqref{eq:cubical-wedge} charge the
+wrapping component and complete the transverse polygonal proof.
+
+We finish with a one-sided limiting argument that preserves the restriction
+to \(\operatorname{int}S\).  For \(\lambda>1\), radially dilate about the
+center:
+\[
+  C_\lambda=o+\lambda(C-o).
+\]
+As \(\lambda\downarrow1\), the sets \(S\setminus C_\lambda\) increase to
+\(S\setminus C\) up to a null set.  Moreover,
+\[
+\begin{aligned}
+  P_1(\partial C_\lambda\cap\operatorname{int}S)
+    &=\lambda P_1\bigl(\partial C\cap
+       (o+\lambda^{-1}(\operatorname{int}S-o))\bigr),\\
+  \kappa_{C_\lambda}(\operatorname{int}S)
+    &=\kappa_C\bigl(o+\lambda^{-1}(\operatorname{int}S-o)\bigr).
+\end{aligned}
+\]
+The sets inside the measures increase to \(\operatorname{int}S\), so
+monotone convergence gives exactly the terms in
+\eqref{eq:cubical-clipping}.  Approximate each \(C_\lambda\) from outside by
+a transverse convex polygon and then let \(\lambda\downarrow1\).  This proves
+the general case without assigning any length or turning mass lying on
+\(\partial S\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:convex-center-bound}]
+First suppose that \(K\) has nonempty interior.  Apply
+Lemma~\ref{lem:cubical-clipping} to every packed square \(S_i\), with
+\(C=K\), and add the resulting inequalities:
+\[
+  1\leq
+  \area(S_i\cap K)
+  +\frac12P_1(\partial K\cap\operatorname{int}S_i)
+  +\frac{\kappa_K(\operatorname{int}S_i)}{2\pi}.
+\]
+The square interiors are disjoint.  Hence the area pieces are disjoint up to
+sets of area zero, the boundary traces are disjoint up to sets of length zero,
+and the open square interiors receive disjoint pieces of the turning measure.
+It follows that
+\[
+  N\leq\area(K)+\frac12P_1(\partial K)+1.
+  \tag{4}\label{eq:convex-center-score-sum}
+\]
+
+For a convex body,
+\[
+  P_1(\partial K)=2w_x(K)+2w_y(K),
+\]
+because the total variations of the two coordinates around \(\partial K\)
+are \(2w_x(K)\) and \(2w_y(K)\).  Adding a horizontal unit segment to \(K\)
+increases its area by \(w_y(K)\).  Adding a vertical unit segment next
+increases the area by \(w_x(K)+1\).  Since \(Q_0\) is the Minkowski sum of
+these two segments,
+\[
+  \area(K\mathbin\oplus Q_0)
+  =\area(K)+w_x(K)+w_y(K)+1.
+\]
+This is exactly the right side of
+\eqref{eq:convex-center-score-sum}.  If \(K\) is lower-dimensional, apply the
+result to an arbitrarily small outer parallel body of \(K\) and take a limit.
+\end{proof}
