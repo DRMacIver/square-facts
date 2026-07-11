@@ -63,6 +63,14 @@ counting gives
 \]
 Thus every putative packing has a nonzero, spatially localized defect.
 
+A signed-frame transport argument gives a further global restriction which
+does not come from hitting-set density: three horizontally or vertically
+consecutive cells cannot all be exceptional.  Hence \(E\leq6\) and
+\(R+U\leq5\).  A boundary-collar argument then rules out the extremal
+incidence case \(E=6,U=0\).  These cuts reduce the high-defect end to a small
+finite list, while also showing precisely why the surviving one- and
+two-defect cases require genuinely geometric frame interaction.
+
 The second ingredient is an exact scalar form of the two-square
 separating-axis theorem.  It shows how short center edges force frame
 coherence and assigns every close separation to an endpoint frame.  Optimizing
@@ -81,8 +89,9 @@ to tempting stronger claims.
 \fbox{\begin{minipage}{0.94\textwidth}
 \textbf{Status.}  Everything labelled theorem, lemma, proposition, or
 corollary below is proved.  The side-\(4.6\) exclusion itself remains open in
-this note.  Numerical motifs are evidence for the proposed completion, not an
-exhaustive classification.
+this note.  In particular, the cases \(E=1\) and \(E=2\) survive all of the
+incidence and collar cuts proved here.  Numerical motifs are evidence for the
+proposed completion, not an exhaustive classification.
 \end{minipage}}
 
 \section{Why introduce defects?}\label{sec:motivation}
@@ -253,15 +262,15 @@ only finitely many squares, grid points, and edges.  Their forbidden sets
 cannot fill the open box \((-\eps,\eps)^2\).
 \end{proof}
 
-Choose \(\eps=1/100\).  Every one of the five gaps in either shifted line
+Choose \(\eps=1/1000\).  Every one of the five gaps in either shifted line
 family is then at most
 \[
-  G=D+\eps=\frac{93}{100}=0.93.
+  G=D+\eps=\frac{921}{1000}=0.921.
 \]
 Lemma~\ref{lem:max-gap-chord} gives
 \begin{equation}\label{eq:key-gap}
-  \lambda(G)=2\sqrt2-1.86
-             =0.9684271247\ldots>0.93=G.
+  \lambda(G)=2\sqrt2-1.842
+             =0.9864271247\ldots>0.921=G.
 \end{equation}
 More generally, the strict inequality needed below is
 \[
@@ -640,6 +649,237 @@ supplies its separator.  A cycle or star of short edges carries both frame
 coherence inequalities and a finite owner pattern.  This is the natural
 interface between Theorem~\ref{thm:two-frame} and the rainbow-cell skeleton.
 
+\subsection{A transport obstruction for three consecutive defects}
+
+The first global payoff from retaining both frames is a prohibition on long
+defect chains.  The signed angle is important here.  Represent every
+exception frame by
+\[
+  u_\alpha=(\cos\alpha,\sin\alpha),\qquad
+  v_\alpha=(-\sin\alpha,\cos\alpha),
+\]
+where
+\[
+  \alpha\in[-\pi/4,-\theta_0]\cup[\theta_0,\pi/4].
+\]
+With respect to its cell center \(m\), Proposition~\ref{prop:exception-normal-form}
+then reads
+\begin{equation}\label{eq:signed-exception-box}
+  z=m+t_1u_\alpha+t_2v_\alpha,\qquad
+  |t_1|,|t_2|<\rho(\alpha),
+  \quad
+  \rho(\alpha)=\frac{D(\cos|\alpha|+\sin|\alpha|)-1}{2}.
+\end{equation}
+
+\begin{theorem}[No three consecutive exception cells]
+\label{thm:no-three-exception-chain}
+Three horizontally consecutive internal cells cannot all be exceptional.
+The same holds for three vertically consecutive cells.
+\end{theorem}
+
+\begin{proof}
+We first analyze two horizontally adjacent exception cells.  Let their
+signed angles be \(\alpha,\beta\), let
+\[
+  \Delta=\distfour(\alpha,\beta),\qquad
+  f=\cos\Delta+\sin\Delta,\qquad
+  A=\frac{1+f}{2},
+\]
+and put
+\[
+  \rho_{\max}=\frac{D\sqrt2-1}{2}.
+\]
+The absolute projection of their center displacement on either
+\(v\)-axis is at most
+\[
+  \frac D{\sqrt2}+(1+f)\rho_{\max}.
+\]
+This is strictly smaller than the separating threshold \(A\), because
+\[
+  D\sqrt2(2+f)<2(1+f).
+\]
+Indeed, the right side divided by \(2+f\) is increasing for
+\(1\leq f\leq\sqrt2\), and at \(f=1\) the assertion is
+\(D\sqrt2<4/3\).  Thus an adjacent pair can only be separated on one of its
+two near-horizontal \(u\)-axes.
+
+We next show that the two signed slopes must agree.  Suppose otherwise and
+write their magnitudes as \(x,y\in[\theta_0,\pi/4]\).  The relative-frame
+quantity is
+\[
+  f=\cos(x+y)+\sin(x+y);
+\]
+this formula remains valid when \(x+y>\pi/4\), because it is invariant under
+\(t\mapsto\pi/2-t\).  Even after optimizing both center offsets, the
+projection on the first \(u\)-axis is at most
+\[
+  D\cos x+\rho(x)+f\rho(y).
+\]
+It is therefore below \(A\) if
+\begin{equation}\label{eq:opposite-sign-F}
+  F(x,y):=
+  2+2\bigl(\cos(x+y)+\sin(x+y)\bigr)
+  -D\bigl(4\cos x+\sin x+\sin(x+2y)\bigr)>0.
+\end{equation}
+Here we used
+\[
+  \bigl(\cos(x+y)+\sin(x+y)\bigr)(\cos y+\sin y)
+  =\cos x+\sin(x+2y).
+\]
+
+For completeness, the positivity in \eqref{eq:opposite-sign-F} has a short
+calculus proof.  Half its \(y\)-derivative is
+\[
+  g(x,y)=\cos(x+y)-\sin(x+y)-D\cos(x+2y).
+\]
+Since
+\[
+  g_x=-(\sin(x+y)+\cos(x+y))+D\sin(x+2y)<0,
+\]
+it is enough to consider \(x=\theta_0\).  Every interior stationary point of
+\(g(\theta_0,\cdot)\) is a strict minimum; the stationary equation first
+gives \(y\leq\pi/8\), and then
+\[
+  g_{yy}>-1+2D>0.
+\]
+The maximum is consequently at an endpoint.  Using
+\(D(\cos\theta_0+\sin\theta_0)=1\), those endpoint values are
+\[
+  g(\theta_0,\theta_0)=-D\sin\theta_0<0,\qquad
+  g(\theta_0,\pi/4)=(D-\sqrt2)\sin\theta_0<0.
+\]
+Thus \(F\) decreases in \(y\), and Cauchy's inequality gives
+\[
+  F(x,y)\geq F(x,\pi/4)
+  \geq
+  2-\sqrt{(5D-2\sqrt2)^2+D^2}>0.
+\]
+For \(D=23/25\), the last strict inequality is equivalent to
+\[
+  8127<5750\sqrt2;
+\]
+squaring gives \(66\,048\,129<66\,125\,000\).  The other \(u\)-axis is
+handled symmetrically.  Opposite signed slopes are therefore impossible.
+
+It remains to quantify the same-sign case.  Reflecting if necessary, take
+\(\alpha,\beta\in[\theta_0,\pi/4]\), put
+\[
+  d=|\alpha-\beta|,\qquad c=\cos d,\quad s=\sin d,\quad
+  h=1-c+s,
+\]
+so \(f=c+s\).  If the left \(u\)-axis separates, the exact projection
+inequality and \eqref{eq:signed-exception-box} imply
+\[
+  t_{R1}-t_{L1}
+  \geq A-D\cos\alpha-\rho(\beta)h.
+\]
+If the right \(u\)-axis separates, they imply
+\[
+  t_{R1}-t_{L1}
+  \geq A-D\cos\beta-\rho(\alpha)h.
+\]
+Both right sides are strictly larger than
+\(\max\{\rho(\alpha),\rho(\beta)\}\).  We record the common estimate behind
+the four comparisons.  Put
+\[
+  M(d)=
+  \sqrt{(2+c+s)^2+(2-c+3s)^2}.
+\]
+After multiplying by \(2\), every comparison follows from
+\begin{equation}\label{eq:exception-chain-master}
+  D M(d)<3+2s.
+\end{equation}
+For example, the two trigonometric expressions which occur are
+\[
+  2\cos\alpha+\cos\alpha+\sin\alpha
+       +h(\cos\beta+\sin\beta)
+\]
+and
+\[
+  2\cos\alpha+(1+h)(\cos\beta+\sin\beta).
+\]
+When \(\alpha\leq\beta\), their coefficient norms are respectively
+\[
+  \sqrt{(1+2c)^2+(1+4s)^2}\leq M(d),
+  \qquad M(d).
+\]
+The squared difference in the first comparison is
+\[
+  4\bigl(1-c+2s-s^2-cs\bigr)\geq0.
+\]
+When \(\alpha\geq\beta\), the corresponding norms are
+\[
+  \sqrt{(3+h(c-s))^2+(1+h(c+s))^2}\leq M(d)
+\]
+and
+\[
+  \sqrt{(2+c+s)^2+(2-c-s)^2}\leq M(d).
+\]
+The first squared difference is
+\[
+  4\bigl(1-c+s(4+s-3c)\bigr)\geq0,
+\]
+and the second comparison is immediate.
+
+To prove \eqref{eq:exception-chain-master}, note that
+\[
+  0\leq d\leq
+  \phi:=\arccos\!\left(\frac1{D\sqrt2}\right)
+\]
+and set
+\[
+\begin{aligned}
+  q(d)
+  &=(3+2s)^2-D^2M(d)^2\\
+  &=9-10D^2+(12-16D^2)s
+    +(4-8D^2)s^2+4D^2sc.
+\end{aligned}
+\]
+It is strictly concave on this interval.  Indeed,
+\[
+  q''=(16D^2-12)s+(8-16D^2)(c^2-s^2)-16D^2sc<0;
+\]
+using \(s\leq16/25\) and \(c^2-s^2\geq96/529\), the first two terms already
+have negative sum.  At the endpoints,
+\[
+  q(0)=\frac{335}{625}>0
+\]
+and
+\[
+  q(\phi)=
+  -\frac{197763}{330625}
+  +\frac{2\sqrt{433}}{25}
+  -\frac{482\sqrt{866}}{14375}>0.079.
+\]
+The latter bound follows, for instance, from
+\(\sqrt{433}>20.8\) and \(\sqrt{866}<29.43\).
+Concavity now proves \eqref{eq:exception-chain-master}.
+
+For three consecutive cells, both adjacent pairs have the same sign.  The
+two transport inequalities add to
+\[
+  t_{21}-t_{01}>
+  \max\{\rho_0,\rho_1\}+\max\{\rho_1,\rho_2\}
+  \geq\rho_0+\rho_2.
+\]
+This contradicts \(|t_{01}|<\rho_0\) and
+\(|t_{21}|<\rho_2\).  A quarter turn proves the vertical assertion.
+\end{proof}
+
+\begin{corollary}[Global defect cap]\label{cor:global-defect-cap}
+Every row and every column of the \(3\times3\) exception-cell array contains
+at most two exceptions.  Consequently,
+\[
+  \boxed{E\leq6,\qquad R+U\leq5.}
+\]
+\end{corollary}
+
+\begin{proof}
+The row and column assertion is
+Theorem~\ref{thm:no-three-exception-chain}.  Summing the three row bounds
+gives \(E\leq6\), and \eqref{eq:defect-balance} gives \(R+U=E-1\leq5\).
+\end{proof}
+
 \subsection{Optimizing one neighbour: the radial star bound}
 
 It is sometimes useful to eliminate the neighbour's angle while keeping one
@@ -813,29 +1053,173 @@ squares shrink the available center span for the entire packing.
 
 \subsection{A rigorous collar census}
 
-Take center depth \(1.16\).  The inner center square has side
-\(4.6-2(1.16)=2.28\).  At most nine centers can lie there: otherwise ten unit
-squares would fit in a square of side
+Call the minimum distance from a square center to a container wall its
+\emph{depth}, and put
+\[
+  d=\frac{29}{25}=1.16.
+\]
+
+\begin{proposition}[Collar ownership]\label{prop:collar-ownership}
+For the generic grid fixed above:
+\begin{enumerate}
+  \item at least eight packed squares have depth at most \(d\);
+  \item every such square contains a point of the outer ring
+  \(\partial P\) of the \(4\times4\) grid;
+  \item each one-sided depth-\(d\) band contains at most four packed
+  squares;
+  \item every exceptional square, diagonal double-hitter, triple-hitter, and
+  four-hitter has depth greater than \(d\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The inner center square has side
+\[
+  4.6-2d=2.28.
+\]
+At most nine centers lie there: ten such squares would all be contained in a
+square of side
 \[
   2.28+\sqrt2=3.694213\ldots
-   <3+\frac1{\sqrt2},
+   <3+\frac1{\sqrt2}=s(10),
 \]
-contradicting the established ten-square threshold.  Therefore at least
-eight centers lie in the four-sided collar.
+contradicting the established ten-square threshold.  This proves the first
+assertion.
 
-Each individual side band has center dimensions \(0.66\times3.6\) and
-contains at most five centers.  Ordering six centers in its long direction
-and using center distance at least \(1\) would require span at least
+Consider a square in the bottom side band; the other sides are symmetric.
+Write \(p=\cos\theta+\sin\theta\) and \(m=\sin\theta\cos\theta\).  The outer
+selected horizontal line has height in
+\([D-\eps,D+\eps]\).  If the center lies below that line, containment and
+\eqref{eq:chord-profile} give a chord of length at least
+\(\lambda(G)\).  If it lies above, its offset from the line is at most
 \[
-  5\sqrt{1-0.66^2}=3.756\ldots>3.6.
+  d-(D-\eps)=\frac6{25}+\eps.
 \]
-The overlap of two adjacent side bands contains at most one center, by the
-sharp corner-center cap
-\(1+1/(2\sqrt2)=1.35355\ldots>1.16\).
+A direct use of the two branches in \eqref{eq:chord-profile}, followed by
+monotonicity in \(p\), gives the uniform chord bound
+\begin{equation}\label{eq:collar-chord}
+  \kappa=\sqrt2-\frac{12}{25}-2\eps
+         =0.93221356\ldots>G.
+\end{equation}
+The selected vertical coordinates split the line into gaps of length at most
+\(G\), so this chord contains an outer-ring grid point.  Genericity makes
+the containment strict.  Five such mutually interior-disjoint chords would
+have total length at least
+\[
+  5\kappa>4.661>4.6,
+\]
+which also proves the one-sided capacity four.
 
-This census is not itself a contradiction; it says that a completion theorem
-must use how the eight or more collar squares interact with the defect cells,
-not merely add four independent side capacities.
+For an exceptional square in the first internal cell column,
+\eqref{eq:exception-center-radius} and its frame-coordinate proof give
+coordinate displacement from the cell center at most
+\(D-1/\sqrt2\).  Its distance from the left wall is therefore greater than
+\[
+  \frac{3D}{2}-\eps-\left(D-\frac1{\sqrt2}\right)
+  =\frac D2+\frac1{\sqrt2}-\eps
+  =1.166106\ldots>d.
+\]
+The other columns and walls are no closer.
+
+Finally, a diagonal double-hitter, triple-hitter, or four-hitter contains a
+diagonal pair from one elementary cell and hence has \(p<1/D\).  In either
+coordinate it spans two consecutive selected values.  If this is the outer
+pair, its center is farther than
+\[
+  2D-\eps-\frac1{2D}
+  =1.295521\ldots>d
+\]
+from the adjacent wall; middle pairs and the opposite walls give larger
+distances.  This holds in both coordinates and proves the last assertion.
+\end{proof}
+
+There is a useful exact bookkeeping form.  For every multiple-hit block
+\(B\), let
+\[
+  b(B)=|B\cap\partial P|,
+\]
+let \(U_\partial\) be the number of uncovered outer-ring points, and let
+\(a_\partial\) be the number of boundary-touching adjacent-double blocks.
+The number of boundary singleton owners is
+\[
+  12-U_\partial-\sum_B b(B).
+\]
+Proposition~\ref{prop:collar-ownership} says that only those singleton owners
+and the \(a_\partial\) adjacent doubles can possibly account for the eight
+collar squares.  Hence
+\begin{equation}\label{eq:collar-capability}
+  \boxed{\quad
+  U_\partial+\sum_B b(B)-a_\partial\leq4.
+  \quad}
+\end{equation}
+Equivalently, an adjacent double is charged only for its second boundary
+point, while every boundary point consumed by a diagonal double, triple, or
+quadruple is charged in full.
+
+\begin{lemma}[A full defect block uncovers its center]
+\label{lem:full-defect-block}
+If all four cells incident to an interior grid point \(v\) are exceptional,
+then \(v\) is uncovered.
+\end{lemma}
+
+\begin{proof}
+Suppose a square owning \(v\) has center \(z\).  Its inscribed disk gives
+\(|z-v|\leq1/\sqrt2\).  Choose the one of the four nominal cell centers
+\(m=v+(\pm D/2,\pm D/2)\) lying in the coordinate quadrant of \(z-v\).
+The elementary Voronoi estimate in that quadrant is
+\[
+  |z-m|\leq\frac D{\sqrt2}.
+\]
+The actual center \(w\) of the exception in that cell is within
+\(D-1/\sqrt2\) of \(m\), by
+\eqref{eq:exception-center-radius}.  Consequently,
+\[
+  |z-w|
+  \leq\frac D{\sqrt2}+D-\frac1{\sqrt2}
+  <1,
+\]
+contradicting the disjoint open radius-\(1/2\) disks about the two square
+centers.
+\end{proof}
+
+\begin{corollary}[The six-defect zero-uncovered case is impossible]
+\label{cor:no-six-zero-uncovered}
+A hypothetical packing cannot have \(E=6\) and \(U=0\).
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:global-defect-cap}, every row and column of the
+exception board then contains exactly two cells.  Thus the three
+nonexception cells form a permutation pattern.  The defect balance gives
+\(R=5\).
+
+Any multiple-hit block forbids every cell containing two of its vertices.
+In a corner nonexception cell the largest possible surplus is \(2\), attained
+only by the triple using the cell's outer corner and its two outer edges.  In
+a noncorner boundary cell or the central cell the largest possible surplus
+is \(1\): a triple would use an inner edge and hence forbid a neighbouring
+exception cell.  Two complementary diagonals cannot be supplied by distinct
+squares, because their open joining segments cross.
+
+The three carrier cells can therefore provide surplus \(5\) only if two are
+corner cells.  The permutation condition makes them opposite corners and
+forces the third carrier to be the central cell.  The multiple-hit pattern is
+then uniquely of type \(DTT\): an outer-corner triple in each corner carrier
+and one diagonal double in the center carrier.
+
+The two triples consume six boundary points, none from a collar-capable
+owner; the central diagonal consumes no boundary point.  The remaining six
+boundary points have singleton owners.  Thus at most six owners can account
+for the collar, contradicting the required eight, or directly violating
+\eqref{eq:collar-capability}.
+\end{proof}
+
+The collar theorem and the chain theorem are sharp enough to remove the
+high-defect endpoint, but not the low-defect cases.  If \(E=1,U=0\), all
+sixteen grid points simply have singleton owners.  If \(E=2,U=0\), there is
+one double owner and fourteen singleton owners.  Both patterns satisfy
+\eqref{eq:collar-capability}; a completion theorem must use their actual
+frames and positions.
 
 \section{What the saved near-misses suggest}\label{sec:observations}
 
@@ -899,6 +1283,9 @@ For clarity, the logical state can be written as one implication.
 \text{hypothetical packing of \(17\) squares in side \(4.6\)}\\[1mm]
 \Downarrow\quad\text{Theorem~\ref{thm:lattice-defect}}\\[1mm]
 \text{localized rainbow defects with \(E=R+U+1\)}\\[1mm]
+\Downarrow\quad\text{Theorem~\ref{thm:no-three-exception-chain}
+ and Proposition~\ref{prop:collar-ownership}}\\[1mm]
+\text{\(E\leq6,\ R+U\leq5\), and not \(E=6,U=0\)}\\[1mm]
 \Downarrow\quad\text{missing completion theorem}\\[1mm]
 \text{inconsistent edge owners, failed hull/collar bound, or overlap.}
 \end{array}
@@ -909,8 +1296,8 @@ For clarity, the logical state can be written as one implication.
 Can one prove that every seventeen-square configuration satisfying the cell
 normal forms, rainbow barriers, carrier-cell cuts, and exact balance of
 Theorem~\ref{thm:lattice-defect}, together with
-\eqref{eq:hull-area}--\eqref{eq:support-coupling} and the collar census, has a
-short center edge whose two-frame inequality
+\eqref{eq:hull-area}--\eqref{eq:support-coupling}, the global defect cap, and
+the collar-capability inequality, has a short center edge whose two-frame inequality
 \eqref{eq:two-frame-scalar} fails, an impossible cycle of separator owners,
 or a direct overlap?
 \end{question}
@@ -919,14 +1306,16 @@ Question~\ref{q:defect-to-frame} is still global, but it is qualitatively
 smaller than the original search for seventeen positions and seventeen
 angles.  It has the following structure.
 \begin{enumerate}
-  \item There are at most nine exception locations, one per internal cell.
+  \item There are at most six exception locations, one per internal cell,
+  with no full row or column of the \(3\times3\) cell board.
   \item A hitter owns a subset of four cell corners, while every exception
   cell is rainbow and every carrier-cell cut removes possible exception
   locations.
   \item Diagonal surplus squares and exceptions occupy complementary
   orientation sectors \(p<25/23\) and \(p>25/23\).
   \item The integer relation \(E=R+U+1\) forces at least one uncompensated
-  defect and makes the first \(U=0\) cases tiny.
+  defect, gives \(R+U\leq5\), and the collar theorem removes
+  \(E=6,U=0\).
   \item Once coarse center boxes are attached to an ownership skeleton,
   \eqref{eq:frame-coherence} bounds frame differences on short edges and
   \eqref{eq:owner-angle} gives a finite separator-owner choice.
@@ -949,6 +1338,11 @@ Two cautions are essential.
   non-obtuse-triple center-area inequality, are too weak: a numerical
   relaxation fits seventeen such centers in a square of side about \(3.3094\).
   Frame interaction around stars or cycles is essential.
+  \item Moving or slightly nonuniformizing the four-line grid cannot by
+  itself force different defects.  A single robustly tilted square can avoid
+  every grid whose five gaps are small enough for the localization proof.
+  Any multi-grid argument must therefore retain the compensating ownership
+  pattern rather than average defect counts alone.
 \end{itemize}
 
 \section{Conclusion}
@@ -963,14 +1357,21 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   multi-hitters;
   \item the exact balance \(E=R+U+1\), exposing an unavoidable global defect;
   \item an exact two-frame scalar criterion, together with frame-coherence and
-  separator-owner consequences for short center edges.
+  separator-owner consequences for short center edges;
+  \item a signed-frame transport theorem excluding three consecutive defects,
+  and hence proving \(E\leq6\) and \(R+U\leq5\);
+  \item a chord-sharp collar theorem which forces eight boundary-grid owners,
+  caps every one-sided collar band at four, and excludes \(E=6,U=0\).
 \end{itemize}
 
 The most concrete next mathematical target is not a denser unavoidable set.
-It is a defect-to-frame lemma: show that an uncompensated rainbow defect
-forces a short owner-labelled cycle or star whose frame inequalities are
-inconsistent.  The dominant saved near-miss exhibits exactly that mechanism,
-with a comfortable common-frame deficit.  What remains is to force it, or a
-finite list of alternatives, from the global geometry.
+It is a low-defect completion lemma.  In the hardest surviving endpoint,
+\(E=1,U=0\), sixteen singleton-owned grid points surround one rainbow cell;
+for \(E=2,U=0\), one double owner supplies the only surplus.  One must show
+that either pattern forces a short owner-labelled cycle or star whose frame
+inequalities are inconsistent.  The dominant saved near-miss exhibits
+exactly that mechanism, with a comfortable common-frame deficit.  What
+remains is to force it, or a finite list of alternatives, from the global
+geometry.
 
 \end{document}
