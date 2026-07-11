@@ -1294,6 +1294,147 @@ CCC / CCC / SPS,       CCC / CCS / SPC,
 CCC / CPS / SCC,       CCS / CCC / SPC.
 ```
 
+The first array is genuinely realizable below the current construction cap,
+even with a strictly rigid carrier.  This is a sharp warning against trying
+to finish `D=3` by another local squeeze or by a scalar row bound alone.
+
+Let
+
+```text
+mu in (1/sqrt(2),3/4),       gamma = sqrt(1-mu^2),
+1/mu + gamma = 2.
+```
+
+Choose `0<epsilon<d<1/2`.  Put two axis squares in each carrier column, at
+the following low and high center heights:
+
+```text
+column 0:  0,              1+epsilon,
+column 1:  d,              1+epsilon+d,
+column 2:  0,              1+epsilon.
+```
+
+The six contacts, ordered as left low--low, left high--high, left cross,
+right low--low, right high--high, right cross, have offsets
+
+```text
+d, d, -(1+epsilon-d), -d, -d, 1+epsilon-d.             (18)
+```
+
+Thus the two interfaces are the opposite three-edge interlacings `D` and
+`U`, and the contact graph is one six-cycle.  It has a particularly simple
+strict Farkas stress.  For branch weights `w_- , w_+`, put
+
+```text
+f = w_-+w_+,       g = w_+-w_-,       q = 1+epsilon-d.
+```
+
+In the edge order (18), take
+
+```text
+f = (1,q,d, 1,q,d),
+g = (-d/(1-d),0,0, -d/(1-d),0,0).                       (19)
+```
+
+Every branch weight `(f-g)/2,(f+g)/2` is positive because `d<1/2`.
+The lower leaf balance is
+
+```text
+d - d/(1-d) (1-d) = 0,
+```
+
+and each upper boundary balance is `qd-dq=0`.  At the middle low square the
+two low-edge torques and the two cross-edge torques cancel separately; at the
+middle high square the two `qd` terms cancel.  Horizontal flow is also
+balanced.  Its boundary marginals are
+
+```text
+(1,q+d) = (1,1+epsilon)
+```
+
+on both sides.  Equivalently, assign the four exposure forms
+`X_(left,i)-X_(right,j)` the strictly positive weight matrix
+
+```text
+1/2       1/2
+1/2       1/2+epsilon.
+```
+
+Its row and column marginals are exactly the carrier boundary flows, so the
+contact and exposure forms sum identically to zero.
+
+In any non-widening tangent, positivity makes all twelve contact branches
+and all four exposure forms vanish.  Subtracting the two branches at each
+contact makes all six angular velocities equal.  The averaged contact
+equations then make `X+y omega` constant on the connected carrier.  The two
+left exposed velocities agree while their heights differ by `1+epsilon`, so
+`omega=0` and every horizontal velocity agrees.  The leading-tangent
+argument used for the earlier exact rigid examples upgrades this certificate
+to local nonlinear width rigidity.
+
+Now give four further squares the common side axes
+
+```text
+u=(gamma,mu),       v=(-mu,gamma).
+```
+
+For a physical vertical clearance `eta>0`, put
+
+```text
+Y = 3/2 + epsilon+d+eta + (mu+gamma)/2
+```
+
+and use the four centers
+
+```text
+(0,Y),       (1/mu,Y),       (gamma,Y+mu),       (2,Y+mu).   (20)
+```
+
+These are the `2 x 2` rectangular sheared grid: their square-axis coordinates
+are `k u + m(1/mu,0)`, for `k,m in {0,1}`.  They are pairwise
+interior-disjoint.  The highest carrier body reaches
+`3/2+epsilon+d`, while the lowest body in (20) starts at
+`Y-(mu+gamma)/2`, so the groups have physical clearance `eta`.
+
+Since `mu+gamma>1` and, from `mu<3/4` and `gamma<1/sqrt(2)<3/4`,
+`3mu+gamma<3`, the bottom of (20) is above `2` and `H_*<3`.  For small
+parameters the carrier levels therefore lie in floor rows zero and one and
+the four centers (20) lie in row two.  Also `gamma` and `1/mu` both lie in
+the middle Voronoi slab `[1/2,3/2]`; the other two horizontal coordinates are
+`0,2`.  The resulting ten-square array is exactly
+
+```text
+CCC / CCC / SPS.
+```
+
+Its center height is
+
+```text
+H = H_* + epsilon+d+eta,
+H_* = 3/2 + 3mu/2 + gamma/2
+    = 2.9540412171... .                                  (21)
+```
+
+Put `delta=(sqrt(2)-1)/2`.  Since `mu^2+gamma^2=1` and `mu!=gamma`,
+
+```text
+(2+mu+delta)-H_* = (sqrt(2)-mu-gamma)/2 > 0.             (22)
+```
+
+Thus `epsilon,d,eta` can be positive, with `epsilon<d`, while this locally
+rigid packing still has `H<2+mu+delta`.
+
+It is nevertheless not a jump witness.  Replace the carrier by a tilted
+`3 x 2` center grid of width below `2`; as the tilt vanishes, its center
+height tends to `1` and its upper physical support tends to `3/2`.  At widths
+tending to `2` from below, the exact four-square threshold and sheared-grid
+construction tend continuously to center height `mu` and lower support
+`(mu+gamma)/2`.  Stacking these two narrower constructions gives ten-square
+packings whose heights tend to `H_*`.  For fixed positive
+`epsilon,d,eta`, a sufficiently small tilt is therefore both narrower than
+`2` and shorter than the displayed local survivor.  The replacement must
+change both construction families.
+
 The `2-2-1` branch has one genuinely new stressed carrier topology: a central
 four-cycle together with one loaded leaf at the doubled boundary.  After the
 same row, boundary-`P`, contact-rank, and loaded-leaf filters, its fourteen
