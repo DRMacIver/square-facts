@@ -1,0 +1,1039 @@
+{
+  "schema": "square-facts.four-center-stationary-critical.v1",
+  "description": "Exact dyadic Bernstein cover for the upper-stationary four-center residual at an interior critical point.",
+  "variables": [
+    "z",
+    "u"
+  ],
+  "coordinates": {
+    "z": "2 tan(beta/2)",
+    "u": "tan((gamma-beta)/2)",
+    "domain": "0 <= z <= 1, 0 <= u <= 1"
+  },
+  "implication": "B > 0 and W > 0 and G = 0 imply Q >= 0",
+  "polynomials": {
+    "Q": {
+      "degrees": [
+        14,
+        12
+      ],
+      "term_count": 195,
+      "sha256": "66909f1cc4392fdcc603e423ddfcb61e5f9204e31b54dac8bbf70f8389d6c52f"
+    },
+    "G": {
+      "degrees": [
+        24,
+        24
+      ],
+      "term_count": 623,
+      "sha256": "7c3dd84891a4bc51bd23d3219b47e14365f1486e06425a039b3482efde52fbf0"
+    },
+    "B": {
+      "degrees": [
+        8,
+        6
+      ],
+      "term_count": 59,
+      "sha256": "8ee27fe66aa1eeaec42350cafa47862a770651bf4e5cd5064517c1e3b9993e81"
+    },
+    "W": {
+      "degrees": [
+        4,
+        6
+      ],
+      "term_count": 25,
+      "sha256": "485f9e6fb4913308e17d1dfe3b7c548243588edad703cabf42ea29e1b1c8dae5"
+    }
+  },
+  "partition": {
+    "leaf_count": 65,
+    "maximum_depth": [
+      7,
+      7
+    ],
+    "reason_counts": {
+      "B:nonpositive": 1,
+      "G:nonzero": 27,
+      "Q:nonnegative": 25,
+      "W:nonpositive": 12
+    },
+    "replay_sha256": "6b23a9f3ca8c3956aa7c528f8efa758995b13433f30e49eadf12c62eaf769b08"
+  },
+  "leaves": [
+    {
+      "box": [
+        {
+          "index": 0,
+          "depth": 2
+        },
+        {
+          "index": 0,
+          "depth": 2
+        }
+      ],
+      "polynomial": "B",
+      "relation": "nonpositive",
+      "bernstein_sha256": "176d1eedc8cd2962622254697785ddd40655bc7396475bba6be659ca8293817e"
+    },
+    {
+      "box": [
+        {
+          "index": 0,
+          "depth": 3
+        },
+        {
+          "index": 1,
+          "depth": 2
+        }
+      ],
+      "polynomial": "W",
+      "relation": "nonpositive",
+      "bernstein_sha256": "2906457dc9314891d5383cea6fe1d31426e9d51ac854f869c43f8d824568ee9f"
+    },
+    {
+      "box": [
+        {
+          "index": 1,
+          "depth": 3
+        },
+        {
+          "index": 2,
+          "depth": 3
+        }
+      ],
+      "polynomial": "W",
+      "relation": "nonpositive",
+      "bernstein_sha256": "93967cafd38edb50613dde177da1b84e43d055670c1dc88cf0c00ad4e7f973ec"
+    },
+    {
+      "box": [
+        {
+          "index": 2,
+          "depth": 4
+        },
+        {
+          "index": 3,
+          "depth": 3
+        }
+      ],
+      "polynomial": "W",
+      "relation": "nonpositive",
+      "bernstein_sha256": "e376dc64a3fc856a7ad2cea939101ce28303969f9250495ebcd8872f4112e372"
+    },
+    {
+      "box": [
+        {
+          "index": 3,
+          "depth": 4
+        },
+        {
+          "index": 6,
+          "depth": 4
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "fbc1ba8bf14780e1c3b71b14871fb323a16d01a9b9acb99f60e653bd0ceb7809"
+    },
+    {
+      "box": [
+        {
+          "index": 6,
+          "depth": 5
+        },
+        {
+          "index": 14,
+          "depth": 5
+        }
+      ],
+      "polynomial": "W",
+      "relation": "nonpositive",
+      "bernstein_sha256": "d4eccdd784521f574f5e42e23fe47f4d076253b22f0f8476b7a098ccbd75e5a8"
+    },
+    {
+      "box": [
+        {
+          "index": 12,
+          "depth": 6
+        },
+        {
+          "index": 15,
+          "depth": 5
+        }
+      ],
+      "polynomial": "W",
+      "relation": "nonpositive",
+      "bernstein_sha256": "491f62b0492e2c79eb11da9166467ee0cfdd62a53ce877c026f4965c17fc4ccc"
+    },
+    {
+      "box": [
+        {
+          "index": 13,
+          "depth": 6
+        },
+        {
+          "index": 30,
+          "depth": 6
+        }
+      ],
+      "polynomial": "W",
+      "relation": "nonpositive",
+      "bernstein_sha256": "2765494170b5da3abf418176162a684eb09602e7efd902c3e98da0fcc4d6b753"
+    },
+    {
+      "box": [
+        {
+          "index": 13,
+          "depth": 6
+        },
+        {
+          "index": 31,
+          "depth": 6
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "5f6abeb6d7effc4fcf4e8edba519363807e02d81263a98ff17d85cf437b1545b"
+    },
+    {
+      "box": [
+        {
+          "index": 14,
+          "depth": 6
+        },
+        {
+          "index": 28,
+          "depth": 6
+        }
+      ],
+      "polynomial": "W",
+      "relation": "nonpositive",
+      "bernstein_sha256": "6b518b74378648911aacad8b009d351ba2ea4beb7bd173d77155673e4b21790b"
+    },
+    {
+      "box": [
+        {
+          "index": 28,
+          "depth": 7
+        },
+        {
+          "index": 29,
+          "depth": 6
+        }
+      ],
+      "polynomial": "W",
+      "relation": "nonpositive",
+      "bernstein_sha256": "e4544623bd04ea7dc75bb5a5e948ed826e641736866c6f475268c7628d6ee92a"
+    },
+    {
+      "box": [
+        {
+          "index": 29,
+          "depth": 7
+        },
+        {
+          "index": 58,
+          "depth": 7
+        }
+      ],
+      "polynomial": "W",
+      "relation": "nonpositive",
+      "bernstein_sha256": "d240d5a7628dac71cedae7a29aea78b9140509082c1bc36fb18e5273abb2b6a8"
+    },
+    {
+      "box": [
+        {
+          "index": 29,
+          "depth": 7
+        },
+        {
+          "index": 59,
+          "depth": 7
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "dac51cf33f3127966f0a8a66311e7dcbe10103e29a95feb0690c55a10de8ab86"
+    },
+    {
+      "box": [
+        {
+          "index": 30,
+          "depth": 7
+        },
+        {
+          "index": 28,
+          "depth": 6
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "a697fc61855ac59685f21ec3de2030da32a3d2f79e0d8239bad092553840f89a"
+    },
+    {
+      "box": [
+        {
+          "index": 31,
+          "depth": 7
+        },
+        {
+          "index": 56,
+          "depth": 7
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "bbe2b514a7d6499c45706b9a1e388002cc84de55b928c26b4cf6868ceea0a292"
+    },
+    {
+      "box": [
+        {
+          "index": 31,
+          "depth": 7
+        },
+        {
+          "index": 57,
+          "depth": 7
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "7cae43ac52ca1bdcd94865e2e25df70138b0679c6f168f446b20f29654c377c4"
+    },
+    {
+      "box": [
+        {
+          "index": 15,
+          "depth": 6
+        },
+        {
+          "index": 29,
+          "depth": 6
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "f6778f85667bbebdc0934df69a6266b7dc249e209290c461a8b3047356e9a5a2"
+    },
+    {
+      "box": [
+        {
+          "index": 7,
+          "depth": 5
+        },
+        {
+          "index": 15,
+          "depth": 5
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "833ac012cb808809921ffaa5d684d9d3fd158b1195e39d439e7f137596c26122"
+    },
+    {
+      "box": [
+        {
+          "index": 1,
+          "depth": 2
+        },
+        {
+          "index": 0,
+          "depth": 2
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "f3ca826fe939a6a0875f7da83561f5a34e92b4d31bcd2ffbd6097976b7ab7045"
+    },
+    {
+      "box": [
+        {
+          "index": 2,
+          "depth": 3
+        },
+        {
+          "index": 2,
+          "depth": 3
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "15575bb3de32073ff4d74566fcb1a934df3d8eeedb2ab715f16720529b75d5c4"
+    },
+    {
+      "box": [
+        {
+          "index": 8,
+          "depth": 5
+        },
+        {
+          "index": 12,
+          "depth": 5
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "b5f48cd9f1b6cc189090bd868c3a9d4df7135b55aee9b5f3ac391740f61ff8c8"
+    },
+    {
+      "box": [
+        {
+          "index": 16,
+          "depth": 6
+        },
+        {
+          "index": 13,
+          "depth": 5
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "821931b61af4db0e708215d37ad36fb58059efdaacd278203f5abdfed4552059"
+    },
+    {
+      "box": [
+        {
+          "index": 17,
+          "depth": 6
+        },
+        {
+          "index": 26,
+          "depth": 6
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "847d65d500e61584f7b512313414c515fc28708dd32f89e74f41c254bdc34db4"
+    },
+    {
+      "box": [
+        {
+          "index": 34,
+          "depth": 7
+        },
+        {
+          "index": 27,
+          "depth": 6
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "dd7ce1a61ab652420438f9e919caa98cec832c71bfc53c8a910ea2a32fffb529"
+    },
+    {
+      "box": [
+        {
+          "index": 35,
+          "depth": 7
+        },
+        {
+          "index": 27,
+          "depth": 6
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "914983e91993b1324b2d36320d5208506a27ae1cadd5cb97b11e75d6c8332f29"
+    },
+    {
+      "box": [
+        {
+          "index": 9,
+          "depth": 5
+        },
+        {
+          "index": 12,
+          "depth": 5
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "2e24178cec5c26acef17d3a6e949b5de5a197101f183557ec6adc77fb9629e11"
+    },
+    {
+      "box": [
+        {
+          "index": 18,
+          "depth": 6
+        },
+        {
+          "index": 26,
+          "depth": 6
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "874ee23263a1cf26b4d3e1b76d584cb716411f3c747b99551230a2e9d724e027"
+    },
+    {
+      "box": [
+        {
+          "index": 18,
+          "depth": 6
+        },
+        {
+          "index": 27,
+          "depth": 6
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "28470c866005e222b169167e7aa2c1faf261afaa1d862bf8437b4b774f1493a8"
+    },
+    {
+      "box": [
+        {
+          "index": 19,
+          "depth": 6
+        },
+        {
+          "index": 13,
+          "depth": 5
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "4a4d28465c9d07f739e4d214d09d34accedb40091168a3c2bd109dff96a5d986"
+    },
+    {
+      "box": [
+        {
+          "index": 4,
+          "depth": 4
+        },
+        {
+          "index": 7,
+          "depth": 4
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "39439364654e7513e615048e7f3f7f6362c49df709c7d41fdadf6deac0d53bb8"
+    },
+    {
+      "box": [
+        {
+          "index": 20,
+          "depth": 6
+        },
+        {
+          "index": 12,
+          "depth": 5
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "e500b2b917f4d87f0736b38872ab124b492ee8d4aeeb07213f7007300b638769"
+    },
+    {
+      "box": [
+        {
+          "index": 21,
+          "depth": 6
+        },
+        {
+          "index": 24,
+          "depth": 6
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "78fab61c5f21bbda4cb49570da97d85a9f18898d2d9bdc0f1ff640b871a87073"
+    },
+    {
+      "box": [
+        {
+          "index": 21,
+          "depth": 6
+        },
+        {
+          "index": 25,
+          "depth": 6
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "316635f0f644d2754299b9be55c19da4170cd85daa276748020fe176bff594a6"
+    },
+    {
+      "box": [
+        {
+          "index": 10,
+          "depth": 5
+        },
+        {
+          "index": 13,
+          "depth": 5
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "5ad626ef2507d5e50b3979c0bac2675a5580a8bd83a7981b3f31790a03cd049e"
+    },
+    {
+      "box": [
+        {
+          "index": 11,
+          "depth": 5
+        },
+        {
+          "index": 6,
+          "depth": 4
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "eb674a3e7c0cb8c5efcb44feb92c4bd42f5265637b61a28a822c135552f3791a"
+    },
+    {
+      "box": [
+        {
+          "index": 5,
+          "depth": 4
+        },
+        {
+          "index": 7,
+          "depth": 4
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "44da97ed372f5e0c18a04d3d5e6523a23779c4704a3dde31e7acd1f0c63bb1af"
+    },
+    {
+      "box": [
+        {
+          "index": 6,
+          "depth": 4
+        },
+        {
+          "index": 4,
+          "depth": 4
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "0d484c122a0e0b00ed98819ced666ad00a0db3954765a0ce3c35c5cf1daf68ba"
+    },
+    {
+      "box": [
+        {
+          "index": 12,
+          "depth": 5
+        },
+        {
+          "index": 10,
+          "depth": 5
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "c12464f47dbce990b0f72b00000f4c70b36b2bc117053c46efcf83750fade5d4"
+    },
+    {
+      "box": [
+        {
+          "index": 24,
+          "depth": 6
+        },
+        {
+          "index": 11,
+          "depth": 5
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "b05ae22d03f665c857217997e88cf0ccf1080fe2f823c9016f25c14a785e3a5c"
+    },
+    {
+      "box": [
+        {
+          "index": 25,
+          "depth": 6
+        },
+        {
+          "index": 22,
+          "depth": 6
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "28bfb02637ce207e2e62022c91df517e2b9735a125528b09b5daa11ea801b4b9"
+    },
+    {
+      "box": [
+        {
+          "index": 25,
+          "depth": 6
+        },
+        {
+          "index": 23,
+          "depth": 6
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "47a913662a7665d04da064ec2944ee78ff1151d804cd3cd6726ab996cb334821"
+    },
+    {
+      "box": [
+        {
+          "index": 13,
+          "depth": 5
+        },
+        {
+          "index": 10,
+          "depth": 5
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "80fc0bf75126487eea3fbcda4556172b16a8018293393ae166ba3b6c27f2fc91"
+    },
+    {
+      "box": [
+        {
+          "index": 13,
+          "depth": 5
+        },
+        {
+          "index": 11,
+          "depth": 5
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "ddbe8f89816c5a2ded3ee09bc5c511d5fb1ce6c715527cee7dd005daa079182e"
+    },
+    {
+      "box": [
+        {
+          "index": 7,
+          "depth": 4
+        },
+        {
+          "index": 4,
+          "depth": 4
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "79cce70efc1ae07599652b67e30759350575ee4a22a4089e7624162778ea6576"
+    },
+    {
+      "box": [
+        {
+          "index": 14,
+          "depth": 5
+        },
+        {
+          "index": 10,
+          "depth": 5
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "43fddd43c3d6248f06ac647701a954c01601860fd1b6f813bf8fb7beca3953a4"
+    },
+    {
+      "box": [
+        {
+          "index": 14,
+          "depth": 5
+        },
+        {
+          "index": 11,
+          "depth": 5
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "97e200302211d8ab788fc304427e4e21d926aae1f5366b1aebd91bf81bad9345"
+    },
+    {
+      "box": [
+        {
+          "index": 15,
+          "depth": 5
+        },
+        {
+          "index": 5,
+          "depth": 4
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "8d44ad7e66134237786d4fd335b4a1106b807eea38410347ac0e7022cd555b74"
+    },
+    {
+      "box": [
+        {
+          "index": 3,
+          "depth": 3
+        },
+        {
+          "index": 3,
+          "depth": 3
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "b4275419db076da37d297861f12fdba0bc3167d6021876272163a66709dd1814"
+    },
+    {
+      "box": [
+        {
+          "index": 0,
+          "depth": 3
+        },
+        {
+          "index": 4,
+          "depth": 3
+        }
+      ],
+      "polynomial": "W",
+      "relation": "nonpositive",
+      "bernstein_sha256": "52baeb65a3c22f2de7ec3b6cb10ef4b98fa00a8893339b069f0bb40d92ca87a6"
+    },
+    {
+      "box": [
+        {
+          "index": 0,
+          "depth": 4
+        },
+        {
+          "index": 5,
+          "depth": 3
+        }
+      ],
+      "polynomial": "W",
+      "relation": "nonpositive",
+      "bernstein_sha256": "571b78e9df58e48670f5593a4b771c4b0b71b3e044380d870a45f79dbb398f09"
+    },
+    {
+      "box": [
+        {
+          "index": 1,
+          "depth": 4
+        },
+        {
+          "index": 5,
+          "depth": 3
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "c557db4fe43c3fc6e0f2d4b926ce3517993bb493c798c0937e542e4aa0a56984"
+    },
+    {
+      "box": [
+        {
+          "index": 2,
+          "depth": 4
+        },
+        {
+          "index": 8,
+          "depth": 4
+        }
+      ],
+      "polynomial": "W",
+      "relation": "nonpositive",
+      "bernstein_sha256": "0b88ec1b4df14e16552092ad3eed91edcdb463dba6a3971d78e0bb9eca7149ca"
+    },
+    {
+      "box": [
+        {
+          "index": 2,
+          "depth": 4
+        },
+        {
+          "index": 9,
+          "depth": 4
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "e1e1a8f4f4471ce44a4890d8c6ebffe9a9333fd417d154a664d7828254d7dcbe"
+    },
+    {
+      "box": [
+        {
+          "index": 3,
+          "depth": 4
+        },
+        {
+          "index": 4,
+          "depth": 3
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "70e1b1685240b8fb9682063153f7d7eecc676623e904cbd9b4889f7ea2b197c4"
+    },
+    {
+      "box": [
+        {
+          "index": 1,
+          "depth": 3
+        },
+        {
+          "index": 5,
+          "depth": 3
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "1ba910f86ddbc1a86379da29b3f55c689f3187546822c6c4200a2f35bcf4347a"
+    },
+    {
+      "box": [
+        {
+          "index": 0,
+          "depth": 2
+        },
+        {
+          "index": 3,
+          "depth": 2
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "35ec29e23001ebc7f58dbe09d7b9b677a9135686f1e8582599cf0941701fe057"
+    },
+    {
+      "box": [
+        {
+          "index": 1,
+          "depth": 2
+        },
+        {
+          "index": 1,
+          "depth": 1
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "770d1b009896292d8b9ff662b1e982c92bdb98540560b9306ccd366157dca3b8"
+    },
+    {
+      "box": [
+        {
+          "index": 2,
+          "depth": 2
+        },
+        {
+          "index": 0,
+          "depth": 2
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "9f73bfb3766c29c4443061690d94a7b42d9594a1fc905f6b0e6c733ccc681e02"
+    },
+    {
+      "box": [
+        {
+          "index": 8,
+          "depth": 4
+        },
+        {
+          "index": 4,
+          "depth": 4
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "5778fcadf2c2b6598e250adb6048844e6e13ba09d884ced498fc79bc95832491"
+    },
+    {
+      "box": [
+        {
+          "index": 8,
+          "depth": 4
+        },
+        {
+          "index": 5,
+          "depth": 4
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "137ac8903649353eb12fc4c034618d96e82868683a0186137feb0028200103c6"
+    },
+    {
+      "box": [
+        {
+          "index": 9,
+          "depth": 4
+        },
+        {
+          "index": 2,
+          "depth": 3
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "2982e1fb2935fcb44de79792b20f5c233b750127797774830dcc437bc5cb1d91"
+    },
+    {
+      "box": [
+        {
+          "index": 4,
+          "depth": 3
+        },
+        {
+          "index": 3,
+          "depth": 3
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "2ba06250350608bb75b6cb5e9b9049ecaf402145b928cc6fbf38d94072a88529"
+    },
+    {
+      "box": [
+        {
+          "index": 5,
+          "depth": 3
+        },
+        {
+          "index": 1,
+          "depth": 2
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "e230f75b45f0f95e26577f8ad3066a89d24705bb444cbf43e17325039c22b135"
+    },
+    {
+      "box": [
+        {
+          "index": 3,
+          "depth": 2
+        },
+        {
+          "index": 0,
+          "depth": 1
+        }
+      ],
+      "polynomial": "Q",
+      "relation": "nonnegative",
+      "bernstein_sha256": "0d1732ecc71ad6710831264c3f0c65bf1a33e6204c7f99eebfa33c931b704c1d"
+    },
+    {
+      "box": [
+        {
+          "index": 1,
+          "depth": 1
+        },
+        {
+          "index": 1,
+          "depth": 1
+        }
+      ],
+      "polynomial": "G",
+      "relation": "nonzero",
+      "bernstein_sha256": "f5642372046b8e958d5d0271048dafa6a41014d2afdd081dbd10e0d9db879526"
+    }
+  ]
+}
