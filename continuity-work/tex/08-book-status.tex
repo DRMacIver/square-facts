@@ -888,6 +888,184 @@ But Corollary~\ref{cor:full-carrier-columns-exclude-outside-centers} gives
 with \(s\geq1\), a contradiction.
 \end{proof}
 
+\begin{corollary}[No sharp width-two maximal excess]
+\label{cor:no-sharp-width-two-maximal-excess}
+In the carrier normal form of a discontinuity at \(q=2\) with arithmetic
+excess \(s=2\), the total carrier deficit satisfies
+\[
+  D>2.
+\]
+Equivalently, the sharp case \(D=s=2\) is impossible in every height band.
+\end{corollary}
+
+\begin{proof}
+Suppose instead that \(D=s=2\).  The interior-deficit bound in
+Corollary~\ref{cor:carrier-excess-forces-interior-deficit} then gives
+\[
+  d_0=d_2=0,
+  \qquad d_1=2.
+\]
+Thus both boundary columns are full, the middle column contains \(r-1\)
+carrier centers, and all four outside centers are assigned to its slab.
+The full boundary columns force the center height to be at least \(r\), so
+write it as
+\[
+  H=r+t,
+  \qquad 0\leq t<1.
+\]
+
+Sort the four outside centers by height and color them alternately red and
+blue.  As in the proof of
+Corollary~\ref{cor:carrier-column-factor-two-deficit}, the middle carrier
+centers together with either color class are vertically \(1\)-separated.
+Each virtual color layer has \(r+1\) centers.  The two full boundary columns
+do as well.  Consequently the center of rank \(i\) in any of these four
+layers has height
+\[
+  i+u,
+  \qquad 0\leq u\leq t.
+  \tag{6}\label{eq:sharp-width-two-rank-band}
+\]
+A middle carrier center has the same rank in the two virtual layers, since
+the intervals in \eqref{eq:sharp-width-two-rank-band} for distinct ranks are
+disjoint.  The middle rank word therefore has exactly two letters \(P\),
+each denoting a red--blue outside pair, and letter \(C\) at every other
+rank.  The two boundary rank words consist entirely of \(C\)'s.  The offsets
+\(u\) in each virtual layer are nondecreasing with rank.
+
+Consider a \(P\)-rank.  Write its two outside coordinates in increasing
+horizontal order as
+\[
+  (x_L,i+U_L),
+  \qquad (x_R,i+U_R).
+\]
+Together with the boundary rank-\(i\) carrier centers, these four centers
+have vertical span at most \(t<1\).  Applying
+Proposition~\ref{prop:global-three-threshold} to the triples based at
+\(x=0\) and \(x=2\) gives
+\[
+  x_L<1<x_R.
+\]
+Put
+\[
+  d_L=x_L,
+  \qquad d_R=2-x_R,
+  \qquad h=x_R-x_L=2-d_L-d_R.
+\]
+Then \(d_L,d_R\in[1/2,1]\), and the two incircles give
+\[
+  |U_L-U_R|\geq \eta:=\sqrt{1-h^2}.
+  \tag{7}\label{eq:sharp-width-two-pair-gap}
+\]
+
+We need two elementary scalar bounds.  With
+\[
+  F(d)=\frac12+\sqrt{d(1-d)},
+\]
+one has
+\[
+  \min\{F(d_L),F(d_R)\}+\eta\geq1,
+  \qquad
+  F(d_L)+F(d_R)+\eta\geq2.
+  \tag{8}\label{eq:sharp-width-two-scalar-bounds}
+\]
+Indeed, put \(p=1-d_L\), \(q=1-d_R\), and \(g(u)=\sqrt{u(1-u)}\).
+Then \(p,q\in[0,1/2]\) and \(h=p+q\).  The first bound follows from
+\[
+  \min\{p,q\}\geq\max\{0,h-1/2\},
+  \qquad g(u)\geq u,
+  \qquad \eta\geq1-h.
+\]
+Here \(g\) is increasing on \([0,1/2]\), so the minimum of the two
+\(F\)-terms is \(1/2+g(\min\{p,q\})\).
+For the second, concavity of \(g\) says that, at fixed \(h\), the minimum
+of \(g(p)+g(q)\) occurs at an endpoint of the allowed interval.  It is
+therefore at least \(h\) when \(h\leq1/2\), and at least
+\(1/2+(h-1/2)=h\) when \(h\geq1/2\).  Hence
+\[
+  g(p)+g(q)+\eta\geq h+(1-h)=1,
+\]
+which is the second bound.
+
+We next exclude a common contact side at a \(P\)-rank.  Suppose, for
+example, that both boundary rank-\(i\) carriers contact the lower adjacent
+middle carrier, whose height is \(i-1+c^-\).  If their offsets are
+\(B_L,B_R\), the contact inequalities give
+\[
+  B_L,B_R\leq c^-.
+\]
+Incircle separation from the middle carrier gives
+\(U_L,U_R\geq c^-\).  Every outside square has positive clearance from the
+carrier union---otherwise it would itself lie in a spanning contact
+component---so Lemma~\ref{lem:axis-square-short-horizontal-gap} gives
+\[
+  U_L-B_L\geq F(d_L),
+  \qquad U_R-B_R\geq F(d_R).
+\]
+Together with \eqref{eq:sharp-width-two-pair-gap}, this implies
+\[
+  t\geq\min\{F(d_L),F(d_R)\}+\eta\geq1,
+\]
+a contradiction.  Reflection gives the same contradiction if both boundary
+carriers contact the upper adjacent middle carrier.
+
+Carrier contacts change the horizontal coordinate by \(1\), and ranks that
+differ by at least two have vertical gap at least \(2-t>1\).  Hence a
+\(P\)-rank at an endpoint of the rank word leaves at most one possible
+middle neighbor for both boundary carriers, which is the common-side case
+just excluded.  If the two \(P\)-ranks are consecutive, an extreme one of
+the pair has the same property.  The only remaining rank word therefore has
+two isolated holes
+\[
+  C\!-\!P\!-\!C.
+\]
+
+At one such hole let the adjacent middle offsets be \(c^-\leq c^+\), and
+put \(\Delta=c^+-c^-\).  Incircle separation in the middle slab gives
+\[
+  c^-\leq U_L,U_R\leq c^+,
+\]
+so \(\Delta\geq\eta\).  Each boundary carrier belongs to a spanning
+component, so its contact set is nonempty; the only possible middle contacts
+are \(c^-\) and \(c^+\).  The two contact sets cannot have an element in
+common, by the
+common-side exclusion, so one boundary carrier contacts only the lower
+neighbor and the other only the upper neighbor.  Put
+\(\Phi=B_R-B_L\).  In the left-lower/right-upper orientation the short-gap
+lemma gives
+\[
+  (U_L-B_L)+(B_R-U_R)\geq F(d_L)+F(d_R),
+\]
+and hence
+\[
+  \Delta+\Phi\geq F(d_L)+F(d_R).
+\]
+The reverse crossing gives the same inequality with \(-\Phi\).  Combining
+the appropriate inequality with \(\Delta\geq\eta\) and
+\eqref{eq:sharp-width-two-scalar-bounds} yields
+\[
+  2\Delta+\sigma\Phi\geq2
+  \quad\hbox{for some }\sigma\in\{-1,1\}.
+\]
+Since \(|\Phi|\leq t\), every isolated hole therefore has
+\[
+  \Delta\geq1-\frac t2.
+  \tag{9}\label{eq:sharp-width-two-offset-jump}
+\]
+
+The offset intervals belonging to the two isolated holes are ordered and
+interior-disjoint; they may share one \(C\)-endpoint.  Monotonicity of the
+virtual-layer offsets and \(0\leq u\leq t\) thus give
+\[
+  \Delta_1+\Delta_2\leq t.
+\]
+But \eqref{eq:sharp-width-two-offset-jump} gives
+\[
+  t\geq2-t,
+\]
+contrary to \(t<1\).  This excludes \(D=s=2\).
+\end{proof}
+
 \begin{lemma}[A four-square bracketed star opens]
 \label{lem:four-square-bracketed-star-opens}
 Suppose four axis-parallel unit squares have centers
@@ -1138,7 +1316,7 @@ For a small angle \(\theta\), put
 and replace the centers \((x,y)\) in one spanning component by
 \[
   \left(x\cos\theta,\ x\sin\theta+y\sec\theta\right),
-  \tag{6}\label{eq:one-sign-backbone-tilt}
+  \tag{10}\label{eq:one-sign-backbone-tilt}
 \]
 using \(u,v\) as the common square axes.  Choose the sign of \(\theta\) to
 match the contact offsets in that component, and use the same sufficiently
@@ -1244,7 +1422,10 @@ Corollary~\ref{cor:integer-wall-jump-height-at-least-one}; at width \(2\), its
 threshold height must in fact be at least \(2\), by
 Corollary~\ref{cor:no-width-two-jump-in-second-height-band}; throughout the
 second height band, the maximal arithmetic excess \(s=q\) is impossible, by
-Corollary~\ref{cor:no-maximal-excess-jump-in-second-height-band}; and it
+Corollary~\ref{cor:no-maximal-excess-jump-in-second-height-band}; at width
+\(2\), maximal excess \(s=2\) requires total carrier deficit \(D>2\) in every
+height band, by
+Corollary~\ref{cor:no-sharp-width-two-maximal-excess}; and it
 cannot be explained by an axis-parallel threshold packing or an integer-grid
 capacity point, by
 Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} and
