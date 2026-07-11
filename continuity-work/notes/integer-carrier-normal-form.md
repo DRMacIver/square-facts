@@ -255,6 +255,42 @@ Hence some consecutive deficient run contains more outside centers than its
 missing carrier slots.  This is a genuine localization of the arithmetic
 excess, but not a charge of individual outside squares to slots.
 
+The full-column exclusion has a strict metric form.  If the actual carrier
+height is `H = r + t`, with `0 < t < 1`, then every height is within
+`(1 + t)/2` of a center in a full column.  The radius-`1/2` rounded extension
+of an axis square therefore excludes every outside center at horizontal
+distance less than
+
+```text
+D(t) = (1 + sqrt(1 - t^2))/2.
+```
+
+Consequently, if `m` consecutive deficient columns lie between two full
+columns, the outside centers assigned to that run have width at most
+
+```text
+m - sqrt(1 - t^2) < m.
+```
+
+Including the carrier squares in those `m` columns does not enlarge that
+width.  If the run has `e` outside squares and `d` missing carrier slots, it
+therefore gives an actual packing of
+
+```text
+m (r + 1) + (e - d)
+```
+
+squares in a strictly subintegral width.  In particular, an excess run has
+at least `m (r + 1) + 1` squares there.  This is stronger than Voronoi-slab
+assignment, but an arbitrary narrower replacement need not match the full
+columns at its endpoints, so it does not by itself give a global splice.
+
+There is also an immediate scalar consequence.  A jump with threshold height
+below `1` would have `r = 0`.  Every spanning component visits every integer
+column, so all columns would be full; the full-column exclusion would then
+leave no outside center, contradicting the required `s >= 1`.  Thus every
+possible jump has threshold height at least `1`.
+
 There is also a sharp sign filter.  An axis component whose strict
 left-to-right side-contact offsets all have one sign can be tilted by
 
@@ -341,6 +377,68 @@ straightening and tilting the boundary rows gives the known left-hand
 construction.  What it refutes is the proposed local counting proof.  A
 successful argument must use the *global width minimality* of a shelf witness,
 not just its carrier contacts, column deficits, or offset signs.
+
+Even putting the excess in a run bounded by two full columns does not restore
+missing-slot charging.  The following exact large example has one more square
+inside such a run than the run's total deficit.
+
+Take width `q = 53` and center height `H = 291/100`, so `r = 2`.  Put axis
+squares in the two boundary columns `x = 0,53` at heights
+
+```text
+-6/5, 0, 6/5;
+```
+
+in columns `x = 1,52` at heights `-19/20,19/20`; and in every column
+`x = 2,...,51` at heights `-291/200,291/200`.  Adjacent columns have
+side contacts linking these `110` squares into a spanning component.  The
+boundary columns are full, while the `52` interior columns have total deficit
+`52` relative to three slots each.
+
+Now add `53` squares of common angle `pi/4`, indexed by `i = 0,...,52`, with
+centers
+
+```text
+x_i = 53/2 + (i - 26) 927/1000,
+y_i = (-1)^i 49/200.
+```
+
+For consecutive diamonds the larger side-axis projection is
+
+```text
+(927/1000 + 49/100) / sqrt(2)
+  = 1417 / (1000 sqrt(2)) > 1;
+```
+
+nonconsecutive pairs are farther apart.  Their vertical center clearance from
+the two long carrier rows is
+
+```text
+291/200 - 49/200 = 121/100 > (1 + sqrt(2))/2,
+```
+
+and their horizontal clearance from columns `1` and `52` is at least
+`1398/1000 > (1 + sqrt(2))/2`.  Thus all carrier/diamond separations are
+strict.  The carrier has `110` squares and the bounded run has `53` outside
+squares, for
+
+```text
+163 = 54 * 3 + 1
+```
+
+squares in total.  The outside count `53` exceeds the run deficit `52`.
+The diamonds genuinely fit in the bounded central physical corridor: their
+horizontal body span is less than `50`, and their vertical body span is less
+than `191/100`.
+
+This is again not globally minimal.  Five consecutive height levels of the
+common `pi/4` square lattice have height `2 sqrt(2) < 291/100`; taking, for
+example, `33,33,33,32,32` consecutive lattice points on those levels gives
+`163` squares with horizontal span at most `32 sqrt(2) < 53`.  The example
+therefore refutes a generalized face-score or bounded-run charge, not
+continuity.  The strict rounded collar remains useful localization, but its
+subpacking still has to be compared with a completely different global
+construction.
 
 ### Why angular minimization does not finish the proof
 

@@ -469,6 +469,110 @@ and \(k=(q+1)(r+1)+s\), the number outside \(A\) is exactly
 strict inequality for at least one run.
 \end{proof}
 
+\begin{corollary}[A jump cannot end below height one]
+\label{cor:integer-wall-jump-height-at-least-one}
+If \(\mathcal T_k\) is discontinuous at \(q\), then
+\[
+  \mathcal T_k(q)\geq1.
+\]
+\end{corollary}
+
+\begin{proof}
+Use the notation of
+Corollary~\ref{cor:integer-wall-carrier-excess}.  If
+\(b=\mathcal T_k(q)<1\), then \(r=0\).  Every spanning contact component
+contains a square in each of the columns \(0,\ldots,q\), whereas
+Corollary~\ref{cor:integer-wall-carrier-excess} allows at most
+\(r+1=1\) square from their union in any one column.  Thus every column is
+full and the union \(A\) of the spanning components has exactly \(q+1\)
+squares.
+
+Corollary~\ref{cor:full-carrier-columns-exclude-outside-centers} now says
+that no square lies outside \(A\), since the full-column Voronoi slabs cover
+the center rectangle.  This contradicts
+\[
+  k=(q+1)(r+1)+s=q+1+s
+  \qquad(1\leq s\leq q).
+\]
+\end{proof}
+
+\begin{corollary}[Full columns give strict rounded collars]
+\label{cor:full-carrier-column-rounded-collars}
+Keep the carrier normal form of
+Corollary~\ref{cor:integer-wall-carrier-excess}, translate its center
+rectangle to \([0,q]\times[0,H]\), and write
+\[
+  H=r+t,\qquad 0<t<1.
+\]
+Put
+\[
+  D(t)=\frac{1+\sqrt{1-t^2}}2.
+\]
+If column \(j\) is full, every center outside \(A\) has
+\[
+  |x-j|\geq D(t).
+\]
+
+In particular, suppose that two full columns enclose a maximal run of
+\(m\geq1\) deficient columns.  All outside centers assigned to that run
+have horizontal span at most
+\[
+  m-\sqrt{1-t^2}<m.
+\]
+If the run has total deficit \(d\) and receives \(e\) outside centers, then
+the carrier squares in its deficient columns together with those outside
+squares form a packing of
+\[
+  m(r+1)+(e-d)
+\]
+squares with that strictly subintegral width and height at most \(r+t\).
+Thus an excess run, one with \(e>d\), contains at least
+\(m(r+1)+1\) squares in this narrower substrip.
+\end{corollary}
+
+\begin{proof}
+The center bound and
+\(k=(q+1)(r+1)+s\) give
+\[
+  H\geq\frac{k}{q+1}-1=r+\frac{s}{q+1}>r,
+\]
+while the carrier construction has \(H<Y<c\leq r+1\).  Thus the asserted
+parameter \(t\) really lies in \((0,1)\).
+
+List the heights in a full column as
+\[
+  0\leq y_0<y_1<\cdots<y_r\leq H.
+\]
+The endpoint gaps and the excesses of the internal gaps over \(1\) have
+nonnegative sum at most \(t\).  Hence every \(y\in[0,H]\) lies within
+\[
+  R=\frac{1+t}{2}
+\]
+of some \(y_i\).
+
+An arbitrary unit square contains the open disk of radius \(1/2\) about its
+center.  The radius-\(1/2\) rounded extension of the axis-parallel square
+centered at \((j,y_i)\) has, at vertical offset \(R\), horizontal radius
+\[
+  \frac12+\sqrt{\frac14-\left(R-\frac12\right)^2}
+  =\frac{1+\sqrt{1-t^2}}2=D(t).
+\]
+The rounded radius is no smaller at any lesser vertical offset.  Therefore a
+center with \(|x-j|<D(t)\) would put its open incircle through the interior
+of one of the full-column squares, a contradiction.  This proves the collar.
+
+The two enclosing full columns are \(m+1\) units apart.  Their two collars
+leave horizontal span at most
+\[
+  (m+1)-2D(t)=m-\sqrt{1-t^2}
+\]
+for the assigned outside centers.  The carrier centers in the \(m\)
+intermediate columns have span at most \(m-1\), which is smaller still.
+There are \(m(r+1)-d\) such carrier squares, so adjoining the \(e\) outside
+squares gives the asserted count.  The final statement is the case
+\(e-d\geq1\).
+\end{proof}
+
 \begin{corollary}[A carrier backbone must contain a mixed zigzag]
 \label{cor:carrier-backbone-mixed-zigzag}
 In the carrier normal form of a discontinuity, some spanning contact
@@ -593,7 +697,9 @@ Proposition~\ref{prop:threshold-semialgebraic-finiteness}.  It cannot occur
 for \(k\leq4\), by Propositions~\ref{prop:first-two-global-thresholds},
 \ref{prop:global-three-threshold}, and~\ref{prop:global-four-threshold}; it
 cannot occur at width at most \(1\), by
-Theorem~\ref{thm:thresholds-continuous-up-to-unit-width}; and it cannot be
+Theorem~\ref{thm:thresholds-continuous-up-to-unit-width}; it cannot have
+threshold height below \(1\), by
+Corollary~\ref{cor:integer-wall-jump-height-at-least-one}; and it cannot be
 explained by an axis-parallel threshold packing or an integer-grid capacity
 point, by Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} and
 Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps}.
@@ -614,7 +720,10 @@ Corollary~\ref{cor:integer-wall-carrier-excess}.  Full carrier columns exclude
 all outside centers from their unit Voronoi slabs, so some consecutive run of
 deficient columns contains more outside squares than missing carrier slots,
 by
-Corollary~\ref{cor:full-carrier-columns-exclude-outside-centers}.  Meanwhile
+Corollary~\ref{cor:full-carrier-columns-exclude-outside-centers}.  When such a
+run is bounded by full columns, its carrier and outside centers in fact occupy
+a horizontal span strictly smaller than the number of deficient columns, by
+Corollary~\ref{cor:full-carrier-column-rounded-collars}.  Meanwhile
 Corollary~\ref{cor:carrier-backbone-mixed-zigzag} forces a genuinely
 sign-mixed zigzag in at least one spanning component.
 

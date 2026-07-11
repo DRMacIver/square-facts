@@ -30,8 +30,9 @@ research driver, but they are not book content.
   exclusions.
 - `tex/08-book-status.tex`: the all-`k` continuity theorem on `[0,1]`, the
   integer-width carrier normal form for any remaining jump, localization of
-  the arithmetic excess to deficient carrier-column runs, the universal
-  affine-carrier obstruction, and the precise status of the general question.
+  the arithmetic excess to strictly narrower deficient carrier-column runs,
+  the exclusion of jump heights below `1`, the universal affine-carrier
+  obstruction, and the precise status of the general question.
 
 ## Research-Archive Modules
 
