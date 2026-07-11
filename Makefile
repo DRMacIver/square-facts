@@ -1,6 +1,13 @@
 BUILD_DIR := build
 TEX_MAIN := doc/square_packing_book.tex
-TEX_SOURCES := $(TEX_MAIN) $(wildcard doc/chapters/*.tex)
+CONTINUITY_BOOK_SOURCES := \
+	continuity-work/tex/01-threshold-basics.tex \
+	continuity-work/tex/02-first-thresholds.tex \
+	continuity-work/tex/03-exact-strip-ranges.tex \
+	continuity-work/tex/04a-squeezing-and-inactive-minimizers.tex \
+	continuity-work/tex/05-grid-patterns-not-jumps.tex \
+	continuity-work/tex/08-book-status.tex
+TEX_SOURCES := $(TEX_MAIN) $(wildcard doc/chapters/*.tex) $(CONTINUITY_BOOK_SOURCES)
 TEX_JOB := $(basename $(notdir $(TEX_MAIN)))
 PDF := $(BUILD_DIR)/$(TEX_JOB).pdf
 CENTER_AREA_PAPER_TEX := doc/center_area_lemma_paper.tex

@@ -118,9 +118,9 @@ three-center seed, alternating `45`-degree chain, alternating-axis zigzag
 certificate, layered square-axis row certificate, the seven-square layered-row
 corollary, small `45`-degree layered-square table, rectangular sheared grid,
 four- and six-square sheared-grid corollaries, and full two-column odd-chain
-construction are also checked.  The five-square corner-centre construction is
+construction are also checked.  The five-square corner-center construction is
 checked as a finite common-orientation certificate, as are the tiled
-corner-centre construction and the side-interchanged sheared-grid construction
+corner-center construction and the side-interchanged sheared-grid construction
 used for the even wide-strip lower thresholds.
 
 ## Checked Ingredients
@@ -1428,8 +1428,8 @@ used for the even wide-strip lower thresholds.
    coordinate formulas, width-side interval bound, endpoint-controlled
    rectangle containment, and the endpoint-controlled unsheared construction
    theorem,
-   five-square corner-centre construction, and tiled
-   corner-centre construction are now checked.  The rational-offset
+   five-square corner-center construction, and tiled
+   corner-center construction are now checked.  The rational-offset
    unconditional/general height/full bounding-box span calculation remains a
    natural next construction target.
 
@@ -1738,7 +1738,7 @@ grid as the first concrete target.
     - The default `make atlas-enrich` pass with `D_MAX=500` and
       `EXACT_D_MAX=500` is currently a fixed point after the small layered-row
       updates: it reports zero N/S lower or upper updates.
-    - After adding the tiled corner-centre lower construction, rerunning the
+    - After adding the tiled corner-center lower construction, rerunning the
       opt-in `make atlas-n-boundary-stack` pass found `2855` more explicit
       `N_max` lower updates.  This did not close any additional cells, but it
       shifted the gap distribution from

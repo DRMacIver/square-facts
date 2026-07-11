@@ -11,7 +11,10 @@ See `TODO.md` for current follow-up tasks and verification commands.
   center-bound theorem, construction families, the center-area lemma, exact
   small-value chapters for \(\Nmax=2,3,4\), the computational atlas, and a
   literature review.  The three-center obstructions and thin-strip arguments
-  are included inside the \(\Nmax=2\) and \(\Nmax=3\) chapters.
+  are included inside the \(\Nmax=2\) and \(\Nmax=3\) chapters; the latter
+  distinguishes proved exact bands from the unresolved four-center transition
+  candidate.  The threshold chapter proves continuity through \(k=8\) and
+  reduces every remaining jump to a positive integer width.
 - `SquareFacts/Basic.lean` contains the checked Lean formalization of the
   finite score bookkeeping lemma used by the note, plus the integer grid
   cardinality for the sharpness construction.
@@ -74,7 +77,7 @@ See `TODO.md` for current follow-up tasks and verification commands.
   diagonal chain, side-midpoint three-center seed, alternating 45-degree chain,
   alternating-axis zigzag certificate, layered square-axis row certificate,
   rectangular sheared grid, four- and six-square sheared-grid corollaries,
-  full two-column odd-chain family, and the five-square corner-centre
+  full two-column odd-chain family, and the five-square corner-center
   construction.
 - `SquareFacts/Sharpness.lean` contains the checked integer-grid sharpness
   construction: the centers lie in the rectangle, the open interiors of the
@@ -813,8 +816,8 @@ reuse.
    sheared grid, its side-interchanged wide-strip specialization, four- and
    six-square sheared-grid corollaries, general two-column odd-chain
    construction, the two-corner construction for the `n = 2` exact wide-strip
-   lower threshold, five-square corner-centre construction, and tiled
-   corner-centre construction.  The paired-gap summation and threshold-form
+   lower threshold, five-square corner-center construction, and tiled
+   corner-center construction.  The paired-gap summation and threshold-form
    parity simplifications, including the contradiction form from a total span
    bound, used in the exact wide sheared-strip band upper bound, the
    adjacent-gap and consecutive-triple geometric estimates feeding that

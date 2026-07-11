@@ -610,7 +610,7 @@ Let
   u=(\gamma,s),\qquad v=(-s,\gamma),\qquad H=(1/s,0).
 \]
 The vectors \(u\) and \(v\) are orthonormal.  Use them as the common side
-directions of all \(rq\) unit squares, and place the centres at
+directions of all \(rq\) unit squares, and place the centers at
 \[
   ku+mH,\qquad 0\leq k<r,\quad 0\leq m<q.
 \]
@@ -620,9 +620,9 @@ horizontal span is
 \[
   (r-1)\gamma+\frac{q-1}{s}.
 \]
-Thus the centres lie in the claimed rectangle.
+Thus the centers lie in the claimed rectangle.
 
-It remains to check disjointness.  The difference between two distinct centres
+It remains to check disjointness.  The difference between two distinct centers
 has the form
 \[
   Ku+MH,
@@ -641,7 +641,7 @@ onto \(v\) has absolute value
 \[
   |(Ku+MH)\cdot v|=|M|\,|H\cdot v|=|M|\geq1.
 \]
-In either case the two centres are separated by at least one unit on one of
+In either case the two centers are separated by at least one unit on one of
 the common side axes.  Their open unit-square interiors are therefore disjoint.
 
 For the equivalent form, take \(s=h/(r-1)\).  Then
@@ -689,6 +689,8 @@ vector \(u=(\gamma,s)\), while each new column moves by the horizontal vector
 \label{fig:rectangular-sheared-grid}
 \end{figure}
 
+\subsection{Layered rows and zigzags}
+
 \begin{proposition}[Layered square-axis rows]
 \label{prop:layered-square-axis-rows}
 Let \(r\geq1\), let \(q_0,\ldots,q_{r-1}\) be positive integers, and let
@@ -710,11 +712,11 @@ Then
 \end{proposition}
 
 \begin{proof}
-Translate the set of centres so that its bounding box is
+Translate the set of centers so that its bounding box is
 \(\rect{W}{H}\).  Use \(u\) and \(v\) as the common side directions for all
 unit squares.
 
-Consider two distinct centres \(p_{j,k}\) and \(p_{j',k'}\).  If \(j=j'\),
+Consider two distinct centers \(p_{j,k}\) and \(p_{j',k'}\).  If \(j=j'\),
 then \(k\ne k'\), and
 \[
   (p_{j,k}-p_{j,k'})\cdot u=k-k'
@@ -723,10 +725,10 @@ has absolute value at least \(1\).  If \(j\ne j'\), then
 \[
   (p_{j,k}-p_{j',k'})\cdot v=j-j'
 \]
-has absolute value at least \(1\).  In either case the two centres are
+has absolute value at least \(1\).  In either case the two centers are
 separated by at least one unit along one of the common side axes of the
 squares.  Therefore the corresponding open unit-square interiors are disjoint.
-All centres lie in \(\rect{W}{H}\), so the construction gives the claimed
+All centers lie in \(\rect{W}{H}\), so the construction gives the claimed
 lower bound.
 \end{proof}
 
@@ -875,10 +877,10 @@ Explicitly, take
   \qquad
   (q_0,q_1,q_2)=(2,3,2).
 \]
-The seven centres are \((\alpha_j+k)u+jv\), where \(0\leq j<3\) and
+The seven centers are \((\alpha_j+k)u+jv\), where \(0\leq j<3\) and
 \(0\leq k<q_j\).  Their \(x\)-coordinates range from \(-3/\sqrt5\) to
 \(1/\sqrt5\), and their \(y\)-coordinates range from \(-1/(2\sqrt5)\) to
-\(9/(2\sqrt5)\).  Thus the centre bounding box has side lengths
+\(9/(2\sqrt5)\).  Thus the center bounding box has side lengths
 \(4/\sqrt5\) and \(\sqrt5\), and
 Proposition~\ref{prop:layered-square-axis-rows} supplies the disjoint unit
 squares.
@@ -906,7 +908,7 @@ Use Proposition~\ref{prop:layered-square-axis-rows} with
   v=\frac{(-1,1)}{\sqrt2}.
 \]
 For each listed row profile \(q_0,\ldots,q_{r-1}\), center the row in its
-\(u\)-coordinate by taking \(\alpha_j=-(q_j-1)/2\).  The centres are then
+\(u\)-coordinate by taking \(\alpha_j=-(q_j-1)/2\).  The centers are then
 \((\alpha_j+k)u+jv\), with \(0\leq k<q_j\).  Directly evaluating the finite
 list of projected coordinates gives the displayed square side length in each
 case; Proposition~\ref{prop:layered-square-axis-rows} gives the disjoint unit
@@ -1046,6 +1048,8 @@ rows by exact fractions before rotating back to the ordinary \(x,y\) axes.}
 \label{fig:rational-offset-layered-profiles}
 \end{figure}
 
+\subsection{Small sheared-grid consequences}
+
 \begin{corollary}[Four-square sheared grid]
 \label{prop:four-square-sheared-grid}
 Let \(0<h\leq1\).  If
@@ -1102,6 +1106,23 @@ Corollary~\ref{prop:four-square-sheared-grid}, with the two sides
 interchanged.
 \end{proof}
 
+\begin{corollary}[Six-square sheared grid]
+\label{prop:six-square-sheared-grid}
+Let \(0<h\leq2\).  If
+\[
+  a\geq \frac2h+\sqrt{4-h^2},
+\]
+then
+\[
+  \Nmax(a,h)\geq6.
+\]
+The same conclusion holds with the two sides interchanged.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:rectangular-sheared-grid} with \(r=3\) and \(q=2\).
+\end{proof}
+
 \section{A two-column odd chain}
 
 The rectangular sheared grid gives many even-cardinality thin-strip
@@ -1126,29 +1147,29 @@ Put
   s=\sqrt{1-w^2},\qquad u=(w,s),\qquad v=(-s,w).
 \]
 Then \(u\) and \(v\) are orthonormal.  Use \(u\) and \(v\) as the common side
-directions of all squares.  Place centres in two columns:
+directions of all squares.  Place centers in two columns:
 \[
   L_k=\left(0,\frac{k}{w}\right)\quad(0\leq k\leq r),
   \qquad
   R_k=\left(w,s+\frac{k}{w}\right)\quad(0\leq k<r).
 \]
-There are \(r+1\) centres in the left column and \(r\) in the right column,
+There are \(r+1\) centers in the left column and \(r\) in the right column,
 for a total of \(2r+1\).  Their horizontal span is \(w\).  Their vertical
 coordinates lie between \(0\) and \(r/w\): the left column reaches \(r/w\), and
 the right column reaches
 \[
   s+\frac{r-1}{w}\leq \frac r w,
 \]
-because \(sw\leq1\).  Thus all centres lie in \(\rect{w}{h}\).
+because \(sw\leq1\).  Thus all centers lie in \(\rect{w}{h}\).
 
-It remains to check disjointness.  Two centres in the same column differ by
+It remains to check disjointness.  Two centers in the same column differ by
 \[
   \left(0,\frac{m}{w}\right)
 \]
 for some nonzero integer \(m\).  The projection of this difference onto \(v\)
 has absolute value \(|m|\), so it is at least \(1\).
 
-Now consider one centre from each column.  Its difference is
+Now consider one center from each column.  Its difference is
 \[
   R_\ell-L_k=\left(w,s+\frac{m}{w}\right),
   \qquad m=\ell-k\in\Z.
@@ -1166,7 +1187,7 @@ If \(m<0\), then
   (R_\ell-L_k)\cdot v=m,
 \]
 so the projection onto \(v\) has absolute value at least \(1\).  Thus every
-pair of centres is separated by at least one unit on one of the common side
+pair of centers is separated by at least one unit on one of the common side
 axes, and the corresponding open unit-square interiors are disjoint.
 \end{proof}
 
@@ -1266,13 +1287,13 @@ columns, and \(s=w\), then interchange the two sides; this gives \(2r+2\)
 centers at height \(r/w+d=\tau_{2r+2}\).
 \end{proof}
 
-\section{A five-square corner-centre construction}
+\section{A five-square corner-center construction}
 
 The lattice constructions above are useful but not exhaustive.  The following
 small explicit construction is especially useful for asymmetric rectangles near
 the \(a,b\leq2\) part of the atlas.
 
-\begin{proposition}[Corner-centre five-square construction]
+\begin{proposition}[Corner-center five-square construction]
 \label{prop:five-square-corner-center}
 Let \(a,b>0\).  If
 \[
@@ -1295,18 +1316,18 @@ Let
   u=(c,s),\qquad v=(-s,c).
 \]
 Place five unit squares with common side directions \(u\) and \(v\), and with
-centres
+centers
 \[
   (0,0),\quad (a,0),\quad (0,b),\quad (a,b),\quad (a/2,b/2).
 \]
 It remains to check that the interiors are disjoint.
 
 For two unit squares with these same side directions, it is enough to find one
-of the axes \(u,v\) on which the projected centre separation is at least \(1\):
+of the axes \(u,v\) on which the projected center separation is at least \(1\):
 the two projected intervals then have disjoint interiors.
 
-Up to sign, every difference between two corner centres or between the middle
-centre and a corner is one of
+Up to sign, every difference between two corner centers or between the middle
+center and a corner is one of
 \[
   (a,0),\quad (0,b),\quad (a,b),\quad (a,-b),
   \quad (a/2,b/2),\quad (a/2,-b/2).
@@ -1326,11 +1347,11 @@ and
 \]
 The last two inequalities also handle the half-diagonal differences after
 division by \(2\).  Hence every pair of squares is separated on one of the
-common axes, so the five squares have disjoint interiors and their centres lie
+common axes, so the five squares have disjoint interiors and their centers lie
 in \(\rect{a}{b}\).
 \end{proof}
 
-\begin{proposition}[Tiled corner-centre construction]
+\begin{proposition}[Tiled corner-center construction]
 \label{prop:tiled-corner-center}
 Let \(m,n\geq1\) be integers, and let \(a,b>0\).  If
 \[
@@ -1397,7 +1418,7 @@ Thus every pair of centers is separated by at least one unit on one of the
 common side axes.  The corresponding open unit-square interiors are disjoint.
 \end{proof}
 
-\begin{proposition}[Half-tiled corner-centre construction]
+\begin{proposition}[Half-tiled corner-center construction]
 \label{prop:half-tiled-corner-center}
 Let \(I,J\geq1\) be integers, and put
 \[
@@ -1498,32 +1519,15 @@ axes \(u,v\).
   \foreach \x/\y in {0.825/0.64,2.475/0.64,0.825/1.92,2.475/1.92} {
     \fill[orange!85!black] (\x,\y) circle (1.8pt);
   }
-  \node[align=center] at ({\W/2},-0.55) {\(2\times2\) tiled corner-centre pattern};
+  \node[align=center] at ({\W/2},-0.55) {\(2\times2\) tiled corner-center pattern};
 \end{tikzpicture}
 \end{minipage}
-\caption{The corner-centre construction and its tiled version.  In each
+\caption{The corner-center construction and its tiled version.  In each
 cell, the center square is separated from each corner square by a half-diagonal
 projection; the same projection estimates also separate centers in adjacent
 cells.}
 \label{fig:corner-center-tiled-constructions}
 \end{figure}
-
-\begin{corollary}[Six-square sheared grid]
-\label{prop:six-square-sheared-grid}
-Let \(0<h\leq2\).  If
-\[
-  a\geq \frac2h+\sqrt{4-h^2},
-\]
-then
-\[
-  \Nmax(a,h)\geq6.
-\]
-The same conclusion holds with the two sides interchanged.
-\end{corollary}
-
-\begin{proof}
-Apply Proposition~\ref{prop:rectangular-sheared-grid} with \(r=3\) and \(q=2\).
-\end{proof}
 
 \section{A sharper sampled-lattice variant}
 
