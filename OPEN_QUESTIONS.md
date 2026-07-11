@@ -62,7 +62,7 @@ Current theorem status:
 - A discontinuity is equivalent to a positive flat interval and to a
   positive-width global minimizer of horizontal center span that leaves slack
   in its vertical-span cap.
-- `T_k` is continuous for `k <= 4`.
+- `T_k` is continuous for `k <= 8`.
 - Every `T_k` is continuous on `[0,1]`, with exact formulas on the two strip
   subranges recorded in the book.
 - Every possible discontinuity is at a positive integer width, hence at an
@@ -84,6 +84,18 @@ global enough to replace a locally jammed axis component while preserving or
 relocating the positively separated squares around it; continuity of a
 lower-count threshold does not by itself keep the replacement in the same
 configuration-space component.
+
+The cardinality-minimal unresolved possibility is `T_9` at width `3`, in the
+second height band.  The most mature finite attack is nevertheless `T_10` at
+width `2`: the current carrier audit reduces it to a small family of row and
+contact types.  If `mu` solves
+`1/mu + sqrt(1 - mu^2) = 2` in `(1/sqrt(2), 3/4)`, put
+`gamma = sqrt(1 - mu^2)` and
+`H_* = 3/2 + 3 mu/2 + gamma/2 = 2.9540412171...`.  The focused target is to
+prove that every strict ten-square carrier-normal-form inactive minimizer of
+width `2` and height below `3` has height at least `H_*`.  Narrower
+ten-square constructions approach this height, so the carrier-frontier bound
+would prove continuity of `T_10` at width `2`.
 
 Two tempting promotions of the integer carrier normal form are false.  A
 six-square pure-axis spanning component can be an exact strict local width
@@ -111,8 +123,8 @@ question.
 <summary>Archived continuity work log</summary>
 
 Chapter `threshold_continuity` proves the compactness/right-continuity
-principle, semialgebraic finiteness of the jump set for each fixed `k`, exact
-continuity for `k <= 4`, two all-`k` exact strip ranges, and several local
+principle, semialgebraic finiteness of the jump set for each fixed `k`,
+continuity for `k <= 8`, two all-`k` exact strip ranges, and several local
 squeezing criteria.  The main clean route is now the global center-span squeeze
 conjecture: every finite packing with center spans `(a,b)` should be
 replaceable, for every `epsilon > 0`, by a packing of the same cardinality with
@@ -471,9 +483,9 @@ excess, pointwise exact sampled-coset, rotated-lattice lower-left, exact
 sampled-coset lower-left, diagonal-chain, alternating-chain, odd two-column,
 tiled corner-center, half-tiled corner-center, rectangular sheared-grid, and
 bounded alternating-axis zigzag obstructions in both rectangle orientations,
-together with the diagonal shelf position, exact small thresholds for `k <= 4`
-inside the recursive filters,
-the ordered small-block lower bound from the exact thresholds for `k <= 4`,
+together with the diagonal shelf position, exact small thresholds for `k <= 3`
+and the proved four-center construction curve inside the recursive filters,
+the ordered small-block lower bound from the exact thresholds for `k <= 3`,
 the middle-line chord strip lower bound, and the endpoint-line chord strip
 lower bound at the threshold point and along the symmetric shelf, the
 recursive stacked-boundary obstruction, and the catalogued finite layered-row
@@ -920,7 +932,7 @@ separate lower-bound family rather than a near route to side `4.6`.
 A contact-changing side-homotopy probe reinforces that separation.  The script
 `continuity-work/scripts/chain_s17_side_homotopy.py` starts from a valid
 larger-side 17-packing, repeatedly shrinks the containing side, rescales the
-centres, and polishes the true fixed-side max-min violation objective without
+centers, and polishes the true fixed-side max-min violation objective without
 preserving a contact chart.  From the exact Kingbird import at side
 `4.67553009360455`,
 

@@ -314,6 +314,8 @@ assertion follows from
 Theorem~\ref{thm:thresholds-continuous-up-to-unit-width}.
 \end{proof}
 
+\subsection{Carrier columns and arithmetic excess}
+
 \begin{corollary}[Integer-wall shelf normal form]
 \label{cor:integer-wall-shelf-normal-form}
 Suppose that \(\mathcal T_k\) has a left jump at the positive integer \(q\),
@@ -637,6 +639,8 @@ Subtracting this from \(D=\sum_jd_j\) gives the asserted interior bound.  If
 \(D=s\), the boundary deficits are nonnegative and have sum at most zero, so
 both vanish.
 \end{proof}
+
+\subsection{Height bands and width-two exclusions}
 
 \begin{corollary}[A jump cannot end below height one]
 \label{cor:integer-wall-jump-height-at-least-one}
@@ -1301,6 +1305,31 @@ then leave no outside center, whereas \(k\geq7\).  This exhausts every carrier
 profile and proves the corollary.
 \end{proof}
 
+\begin{theorem}[The first eight thresholds are continuous]
+\label{thm:first-eight-thresholds-continuous}
+For every \(1\leq k\leq8\), the function \(\mathcal T_k\) is continuous on
+\([0,\infty)\).
+\end{theorem}
+
+\begin{proof}
+Suppose that some \(\mathcal T_k\) with \(k\leq8\) had a discontinuity.  Its
+width is an integer \(q\geq2\) by
+Theorem~\ref{thm:threshold-jump-width-integer}, and its threshold height is at
+least \(1\) by
+Corollary~\ref{cor:integer-wall-jump-height-at-least-one}.  Thus the shelf
+parameter \(r=\floor{\mathcal T_k(q)}\) is at least \(1\).  The integer-wall
+normal form gives
+\[
+  k=(q+1)(r+1)+s,
+  \qquad 1\leq s\leq q.
+\]
+If \(q\geq3\), the right side is at least \(4\cdot2+1=9\), a contradiction.
+Hence \(q=2\).  If \(r\geq2\), the same formula gives \(k\geq10\); therefore
+\(r=1\), so \(k\in\{7,8\}\) and
+\(1\leq\mathcal T_k(2)<2\).  This is excluded by
+Corollary~\ref{cor:no-width-two-jump-in-second-height-band}.
+\end{proof}
+
 \begin{corollary}[The eleven-square threshold is continuous at width two]
 \label{cor:eleven-square-threshold-continuous-at-width-two}
 The function \(\mathcal T_{11}\) is continuous at \(2\).  More generally, if
@@ -1668,6 +1697,8 @@ rank \(1\).  If the star is centered at \(d\), the reflected estimate
 \(0\).  Both alternatives are impossible.  This exhausts the sharp case.
 \end{proof}
 
+\subsection{The surviving carrier geometry}
+
 \begin{corollary}[A carrier backbone must contain a mixed zigzag]
 \label{cor:carrier-backbone-mixed-zigzag}
 In the carrier normal form of a discontinuity, some spanning contact
@@ -1784,33 +1815,30 @@ For each fixed \(k\), a discontinuity is equivalent to each of the following:
 \item a positive-width global minimizer of horizontal center span under a
   vertical-span cap that does not use the full cap.
 \end{enumerate}
-This is Corollary~\ref{cor:equivalent-discontinuity-forms}.  Such an event can
-occur only at a positive integer width, by
-Theorem~\ref{thm:threshold-jump-width-integer}, and at only finitely many
-widths for each fixed \(k\), by
-Proposition~\ref{prop:threshold-semialgebraic-finiteness}.  It cannot occur
-for \(k\leq4\), by Propositions~\ref{prop:first-two-global-thresholds},
-\ref{prop:global-three-threshold}, and~\ref{prop:global-four-threshold}; it
-cannot occur at width at most \(1\), by
-Theorem~\ref{thm:thresholds-continuous-up-to-unit-width}; it cannot have
-threshold height below \(1\), by
-Corollary~\ref{cor:integer-wall-jump-height-at-least-one}; at width \(2\), its
-threshold height must in fact be at least \(2\), by
-Corollary~\ref{cor:no-width-two-jump-in-second-height-band}; throughout the
-second height band, the maximal arithmetic excess \(s=q\) is impossible, by
-Corollary~\ref{cor:no-maximal-excess-jump-in-second-height-band}; at width
-\(2\), maximal excess \(s=2\) requires total carrier deficit \(D>2\) in every
-height band, by
-Corollary~\ref{cor:no-sharp-width-two-maximal-excess}; moreover
-\(\mathcal T_{11}\) is continuous at width \(2\), so the only remaining
-third-band candidate there is \(k=10\), by
-Corollary~\ref{cor:eleven-square-threshold-continuous-at-width-two}; any such
-ten-square jump must have carrier deficit at least \(2\), by
-Corollary~\ref{cor:ten-square-width-two-jump-needs-nonsharp-deficit}; and a
-jump cannot be explained by an axis-parallel threshold packing or an
-integer-grid capacity point, by
-Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} and
-Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps}.
+This is Corollary~\ref{cor:equivalent-discontinuity-forms}.  The theorem-level
+exclusions can be summarized as follows.
+\begin{itemize}
+\item For each fixed \(k\), only finitely many widths can be discontinuities,
+  and every one is a positive integer.  No jump occurs at width at most \(1\).
+\item The first eight thresholds are continuous.  Thus a cardinality-minimal
+  counterexample would have \(k\geq9\).
+\item A jump has threshold height at least \(1\).  At width \(2\), its height
+  is at least \(2\); in the third height band the only unresolved count is
+  \(k=10\), because \(\mathcal T_{11}\) is continuous there.
+\item Axis-parallel threshold packings and integer-grid capacity points cannot
+  produce jumps.  In the width-two ten-square case, every strict carrier
+  normal form has total carrier deficit at least \(2\).
+\end{itemize}
+These statements are respectively
+Proposition~\ref{prop:threshold-semialgebraic-finiteness},
+Theorems~\ref{thm:threshold-jump-width-integer},
+\ref{thm:thresholds-continuous-up-to-unit-width}, and
+\ref{thm:first-eight-thresholds-continuous}, together with
+Corollaries~\ref{cor:integer-wall-jump-height-at-least-one},
+\ref{cor:no-width-two-jump-in-second-height-band},
+\ref{cor:eleven-square-threshold-continuous-at-width-two},
+\ref{cor:axis-parallel-threshold-packings-not-jumps}, and
+\ref{cor:ten-square-width-two-jump-needs-nonsharp-deficit}.
 
 At an integer jump width \(q\), the remaining scalar and geometric data are
 more rigid than this summary alone suggests.  If
@@ -1855,11 +1883,52 @@ with those separated squares.  Thus
 Corollary~\ref{cor:axis-parallel-inactive-minimizers-impossible} does not close
 the argument component by component.
 
-The long contact-stress and numerical investigations formerly included here,
-together with the exact locally rigid examples retained in the research
-notes, do not eliminate this remaining global replacement case and do not
-construct a counterexample.  They remain available in
-\texttt{continuity-work}, but are not part of the theorem chapter.  The
-general question is therefore reduced to continuity from the left at positive
-integer widths, specifically to rehousing the excess squares around a
+The general question is therefore reduced to continuity from the left at
+positive integer widths, specifically to rehousing the excess squares around a
 sign-mixed spanning carrier backbone, but is still open.
+
+\subsection{The next finite target}
+
+The cardinality-minimal unresolved possibility is \(k=9\), necessarily at
+width \(q=3\) in the second height band.  It is strategically first, but the
+current carrier analysis is substantially more developed for the next case:
+\(k=10\) at width \(q=2\).  That case is therefore the most tractable present
+attack.
+
+Let \(\mu\in(1/\sqrt2,3/4)\) be the solution of
+\[
+  \frac1\mu+\sqrt{1-\mu^2}=2,
+\]
+put \(\gamma=\sqrt{1-\mu^2}\), and define
+\[
+  H_*=\frac32+\frac{3\mu}{2}+\frac\gamma2
+      =2.9540412171\ldots .
+\]
+The focused target is the following carrier-frontier statement.
+
+\begin{conjecture}[Width-two carrier-frontier height]
+\label{conj:width-two-carrier-frontier-height}
+Every strict carrier-normal-form inactive width minimizer for ten squares at
+width \(2\), with center height below \(3\), has center height at least \(H_*\).
+\end{conjecture}
+
+This statement would prove that \(\mathcal T_{10}\) is continuous at width
+\(2\).  Indeed, stacking a slightly tilted \(3\)-by-\(2\) grid with the exact
+four-square wide-strip construction gives ten-square packings of widths below
+\(2\) and heights tending to \(H_*\).  Hence a hypothetical left jump would
+have left limit at most \(H_*\), while its inactive-minimizer formulation would
+supply a strict carrier packing of actual height below that limit, contradicting
+the conjecture.
+
+A separate exact case audit in the research archive, not used by the theorems
+above, has removed the carrier deficit-one and deficit-two cases.  After
+symmetry and the existing row,
+contact, and stress filters, the remaining deficit-three-or-more frontier has
+twenty-four row-array orbits: six with carrier profile \(3\!-!2\!-!1\), four
+with profile \(2\!-!2\!-!2\), and fourteen with profile
+\(2\!-!2\!-!1\).  One locally width-rigid
+\(2\!-!2\!-!2\) family approaches \(H_*\) from above, so the proposed bound
+is sharp at the level of the carrier analysis and cannot be proved by a purely
+local unjamming argument.  The natural next step is to prove the equality
+family analytically and use exact interval or Bernstein certificates only on
+the remaining strict-gap charts.
