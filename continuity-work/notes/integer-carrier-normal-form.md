@@ -566,6 +566,34 @@ a boundary-ported continuity theorem producing a replacement with the splice
 guard, or a relative deformation which preserves and opens the old boundary
 trace.
 
+Horizontal periodic amplification cannot amortize this boundary guard in the
+third width-two band.  If `Nk` unit squares have center spans `A<Nq` and
+`B<c`, their disjoint physical interiors lie in a rectangle of dimensions
+
+```text
+(A+sqrt(2)) x (B+sqrt(2)),
+```
+
+because every unit square has horizontal and vertical half-width at most
+`sqrt(2)/2`.  Area therefore gives
+
+```text
+Nk <= (Nq+sqrt(2))(c+sqrt(2)).
+```
+
+If such amplifications existed for arbitrarily large `N`, division by `N`
+would force `k<=q(c+sqrt(2))`.  But for `q=2`, `k=10`, and `c<3`,
+
+```text
+q(c+sqrt(2)) < 2(3+sqrt(2)) < 9 < 10.
+```
+
+Thus no same-height packing of `10N` squares in center width below `2N`
+exists for all large `N`.  Finite center-span packings use the fixed physical
+protrusion beyond their two side walls; that advantage is lost when the side
+cost is amortized.  Periodic amplification is therefore not a substitute for
+the missing boundary-compatible splice.
+
 There is also an immediate scalar consequence.  A jump with threshold height
 below `1` would have `r = 0`.  Every spanning component visits every integer
 column, so all columns would be full; the full-column exclusion would then
