@@ -1,0 +1,352 @@
+{
+  "schema": "square-facts.four-center-transition-bernstein.v1",
+  "description": "Pinned exact summaries for the regenerated four-center transition Bernstein certificates.",
+  "arithmetic": "All coefficients are regenerated over QQ; sha256 values cover the exact rational coefficient streams.",
+  "companion_certificates": {
+    "stationary-critical": {
+      "verifier": "scripts/verify_four_center_stationary.py",
+      "manifest": "continuity-work/certificates/four-center-transition/stationary-critical-boxes.json",
+      "leaf_count": 65,
+      "coefficient_count": 22233,
+      "replay_sha256": "6b23a9f3ca8c3956aa7c528f8efa758995b13433f30e49eadf12c62eaf769b08"
+    },
+    "same-axis-touching": {
+      "verifier": "scripts/verify_four_center_same_axis.py",
+      "case_count": 768,
+      "reflected_dual_case_count": 768,
+      "coefficient_count": 1388000,
+      "zero_count": 19388,
+      "minimum": "0",
+      "maximum": "32",
+      "sha256": "d972f05436c169c38fbfbb19f0b22802f9d1d934e57a3948001ea5ad5762240f"
+    }
+  },
+  "small_families": {
+    "tangent-polynomial": [
+      {
+        "name": "tangent/t<=1/x<=1",
+        "variables": ["x", "t"],
+        "degrees": [6, 8],
+        "coefficient_count": 63,
+        "zero_count": 6,
+        "minimum": "0",
+        "sha256": "a4f435ed3b09fc639f6af8ff637993dd92618f411f57427bd4dd3b70cdba1827"
+      },
+      {
+        "name": "tangent/t<=1/x>=1",
+        "variables": ["y", "u"],
+        "degrees": [14, 8],
+        "coefficient_count": 135,
+        "zero_count": 3,
+        "minimum": "0",
+        "sha256": "527e5f7162d75c310969f15dad1cb786aaa32ca5593420f365624c056d366e83"
+      },
+      {
+        "name": "tangent/t>1/v<=7/10",
+        "variables": ["r", "s"],
+        "degrees": [30, 8],
+        "coefficient_count": 279,
+        "zero_count": 18,
+        "minimum": "0",
+        "sha256": "7b0c1ef3bd2f65e9ccd419414e5a67f129c24897654d9a8b414c56f6123b1209"
+      },
+      {
+        "name": "tangent/t>1/v>=7/10",
+        "variables": ["r", "s"],
+        "degrees": [6, 8],
+        "coefficient_count": 63,
+        "zero_count": 0,
+        "minimum": "374178051/244140625",
+        "sha256": "b426ba7538793747091f0353263f2d5343df58933eb133fd508d46760e07ae44"
+      }
+    ],
+    "lower-left-endpoint": [
+      {
+        "name": "lower-left-endpoint/beta<gamma",
+        "variables": ["x", "z"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 2,
+        "minimum": "0",
+        "sha256": "e8e1de94bd48adb17729ba7934a75de273cd723947890bf40d549908d7dc74bc"
+      },
+      {
+        "name": "lower-left-endpoint/gamma<beta",
+        "variables": ["x", "z"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 1,
+        "minimum": "0",
+        "sha256": "3f566d9e8711ba09b10bc25a3642e7bbe28f05148b4402ce49195111b24f6e71"
+      }
+    ],
+    "narrow-asymmetric": [
+      {
+        "name": "narrow-asymmetric/P1",
+        "variables": ["r"],
+        "degrees": [5],
+        "coefficient_count": 6,
+        "zero_count": 0,
+        "minimum": "25/16",
+        "sha256": "f009badadb6ba011e7448d1e9fea452380cb0bc21443188e11c230de930cdbee"
+      },
+      {
+        "name": "narrow-asymmetric/P2",
+        "variables": ["r"],
+        "degrees": [6],
+        "coefficient_count": 7,
+        "zero_count": 0,
+        "minimum": "2",
+        "sha256": "41ac39ca13388b34763390c20e2e197ef040f3c372f17259fcd7946afff8c572"
+      },
+      {
+        "name": "narrow-asymmetric/-P3",
+        "variables": ["r"],
+        "degrees": [8],
+        "coefficient_count": 9,
+        "zero_count": 0,
+        "minimum": "1",
+        "sha256": "1c0e22b7fda301d81a32ab95dbad930324cdd6f064000e39b73cdf6566a6567d"
+      },
+      {
+        "name": "narrow-asymmetric/P4",
+        "variables": ["r"],
+        "degrees": [6],
+        "coefficient_count": 7,
+        "zero_count": 0,
+        "minimum": "1",
+        "sha256": "0ddd990e137168f823cd4dc3514ae62d6944738032a2ceb2a2443965b4819301"
+      }
+    ],
+    "common-angle": [
+      {
+        "name": "common-angle/k=1/alpha=-1/beta=0",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "4",
+        "sha256": "255ab76930092e780778a5e5c07e23d0e0df21c2219109ecf0c865fc3af95da6"
+      },
+      {
+        "name": "common-angle/k=1/alpha=-1/beta=1",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "4",
+        "sha256": "b841a924c64a174fb58f22f204e94544b1bb1ef7433dae00df324f24defa798a"
+      },
+      {
+        "name": "common-angle/k=1/alpha=-1/beta=2",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "4",
+        "sha256": "fd591442c0ae3b947905dfeed8e331c2f66df6cfc003509cb2d91b7a25bbc441"
+      },
+      {
+        "name": "common-angle/k=1/alpha=0/beta=-1",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "1",
+        "sha256": "c4a6caa112040e40b2b403d88c84d2f10b5cf342cdeae2774d6af17ab84895c9"
+      },
+      {
+        "name": "common-angle/k=1/alpha=0/beta=0",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "1",
+        "sha256": "cdc20511e0eaefafa9a9517537f4fce5f64aa1174afd43e9a7975016adb86b1e"
+      },
+      {
+        "name": "common-angle/k=1/alpha=0/beta=1",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "1",
+        "sha256": "05a741d9f808daacb0c44804fa2f654d96140f4f7fac62409d1fb12b5f19041e"
+      },
+      {
+        "name": "common-angle/k=1/alpha=1/beta=-1",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "17811/24605",
+        "sha256": "0b6efe61b58fd6042f1945bd2fd08c4e43d0c078ffbfb99b114c6d17fa895fa5"
+      },
+      {
+        "name": "common-angle/k=1/alpha=1/beta=0",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "1",
+        "sha256": "3560b468ba9e5151090a59014d346f12aee056d65431d1b702d082c5857f853d"
+      },
+      {
+        "name": "common-angle/k=2/alpha=-2/beta=1",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "4",
+        "sha256": "87f564c845a48f83a15d8558d390157bb6e3e17b8cab6f121be8a4fca53d17ca"
+      },
+      {
+        "name": "common-angle/k=2/alpha=-1/beta=0",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "16",
+        "sha256": "8d1839a6d12f1813315ad09a94772f6f346b9d41053b91701214b0093e57f61a"
+      },
+      {
+        "name": "common-angle/k=2/alpha=-1/beta=1",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "16",
+        "sha256": "a59dd03e4d176c0ba66e7857cce42592ec82444a61c51503c0a6385d056c41e6"
+      },
+      {
+        "name": "common-angle/k=2/alpha=0/beta=-1",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "133021/82251",
+        "sha256": "a6af86ed72edf5dfcad6a2826c98d40dcf8216c260ed4c93c339ee337d20229a"
+      },
+      {
+        "name": "common-angle/k=2/alpha=0/beta=0",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "4",
+        "sha256": "7e5fdaf59c4cc49a1c8397558e6ba132bb4ea93e7abd7a540ad7e41eb94086b5"
+      },
+      {
+        "name": "common-angle/k=2/alpha=0/beta=1",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "4",
+        "sha256": "0e45dda4dad4079a6f27ce02922dbde79b25f6ec4184c4f15c73e92307f6eea9"
+      },
+      {
+        "name": "common-angle/k=2/alpha=1/beta=-1",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "37192/26455",
+        "sha256": "567da4a31d0da78d2e30d15746b2f601df7ff871ca9dd77543c432cc550186b9"
+      },
+      {
+        "name": "common-angle/k=2/alpha=1/beta=0",
+        "variables": ["x", "lambda"],
+        "degrees": [40, 6],
+        "coefficient_count": 287,
+        "zero_count": 0,
+        "minimum": "1355987/155363",
+        "sha256": "df4ec4df396c26bd19c1491c6ff9ec5b6017172b5cd5fa59425683236347a4a7"
+      }
+    ]
+  },
+  "residual_families": {
+    "mixed-residual": {
+      "raw_case_count": 15744,
+      "symmetry_representative_count": 3936,
+      "shard_count": 4,
+      "aggregate_coefficient_count": 477761808,
+      "aggregate_zero_count": 52983888,
+      "shards": [
+        {
+          "shard_index": 0,
+          "case_count": 984,
+          "coefficient_count": 117892644,
+          "zero_count": 14676110,
+          "minimum": "0",
+          "sha256": "fecc91213fe342cb77d8d372bde8acb2f923d8a56382765d8ed696bcec090ac2"
+        },
+        {
+          "shard_index": 1,
+          "case_count": 984,
+          "coefficient_count": 121324704,
+          "zero_count": 11685404,
+          "minimum": "0",
+          "sha256": "2efdf3f40ca53e6132baf48a15208cba6f2ccd4e415722e515c0753fee38e9da"
+        },
+        {
+          "shard_index": 2,
+          "case_count": 984,
+          "coefficient_count": 117569448,
+          "zero_count": 14791312,
+          "minimum": "0",
+          "sha256": "8e90a24f92cf472245fb39d7e88be436538b6b45261374ce7f4f609419d7b973"
+        },
+        {
+          "shard_index": 3,
+          "case_count": 984,
+          "coefficient_count": 120975012,
+          "zero_count": 11831062,
+          "minimum": "0",
+          "sha256": "2989272176f5f9c514a0a7b3107fecf4968ef0a80bf66175132b632d0608d4ea"
+        }
+      ]
+    },
+    "same-axis-nontouching": {
+      "raw_case_count_including_reflected_duals": 3840,
+      "symmetry_representative_count": 960,
+      "shard_count": 4,
+      "aggregate_coefficient_count": 83658960,
+      "aggregate_zero_count": 32525376,
+      "shards": [
+        {
+          "shard_index": 0,
+          "case_count": 240,
+          "coefficient_count": 20613600,
+          "zero_count": 8154504,
+          "minimum": "0",
+          "sha256": "b68c0ee2493d0a126a82bc695c87b2053322c71b29461e280512caac9a889d04"
+        },
+        {
+          "shard_index": 1,
+          "case_count": 240,
+          "coefficient_count": 21420000,
+          "zero_count": 7887864,
+          "minimum": "0",
+          "sha256": "3eba6fb7310dd2d07686d7e5136c792a8fd2e62306d7b890b196d4a347a148d1"
+        },
+        {
+          "shard_index": 2,
+          "case_count": 240,
+          "coefficient_count": 20414520,
+          "zero_count": 8379864,
+          "minimum": "0",
+          "sha256": "4914a806b17eea53fb85d4eceb5ab415e1e012610f1bd287e106a21b2defebf8"
+        },
+        {
+          "shard_index": 3,
+          "case_count": 240,
+          "coefficient_count": 21210840,
+          "zero_count": 8103144,
+          "minimum": "0",
+          "sha256": "6b4c0db9ae12f684a60bd9a74b1bb2064802753787667ec0a95c95a0b7a99c77"
+        }
+      ]
+    }
+  }
+}

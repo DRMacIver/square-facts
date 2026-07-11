@@ -51,9 +51,11 @@ CORNER_THREE_ARGS ?= --a 0.22 --b 1.98 --max-nodes 250000 --max-depth 65
 DISCONTINUITY_ARGS ?= --log-dir $(BUILD_DIR)/discontinuity-search --seconds 600
 DISCONTINUITY_LOG ?= $(BUILD_DIR)/discontinuity-search
 DISCONTINUITY_IMPORT_ARGS ?=
+FOUR_CENTER_SHARD_COUNT ?= 4
+FOUR_CENTER_SHARD_INDEX ?= 0
 export PDFLATEX
 
-.PHONY: all pdf doc center-area-paper literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag corner-three-search discontinuity-search atlas-discontinuity-lowers rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable random-search-campaign witness lean check clean
+.PHONY: all pdf doc center-area-paper literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag verify-four-center-transition-core verify-four-center-transition-shard verify-four-center-transition corner-three-search discontinuity-search atlas-discontinuity-lowers rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -68,6 +70,40 @@ literature-sources:
 
 python-env:
 	UV_CACHE_DIR=$(UV_CACHE_DIR) $(UV) sync
+
+verify-four-center-transition-core:
+	@if [ ! -x "$(PYTHON)" ]; then \
+		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
+		exit 1; \
+	fi
+	$(PYTHON) scripts/verify_four_center_transition.py --family scalar-crossover
+	$(PYTHON) scripts/verify_four_center_transition.py --family analytic-repairs
+	$(PYTHON) scripts/verify_four_center_transition.py --family tangent-polynomial
+	$(PYTHON) scripts/verify_four_center_transition.py --family narrow-asymmetric
+	$(PYTHON) scripts/verify_four_center_transition.py --family lower-left-endpoint
+	$(PYTHON) scripts/verify_four_center_transition.py --family common-angle
+	$(PYTHON) scripts/verify_four_center_stationary.py
+	$(PYTHON) scripts/verify_four_center_same_axis.py
+
+verify-four-center-transition-shard:
+	@if [ ! -x "$(PYTHON)" ]; then \
+		echo "Python environment missing. Run 'make python-env' to create it with uv."; \
+		exit 1; \
+	fi
+	$(PYTHON) scripts/verify_four_center_transition.py \
+		--family mixed-residual \
+		--shard-count $(FOUR_CENTER_SHARD_COUNT) \
+		--shard-index $(FOUR_CENTER_SHARD_INDEX)
+	$(PYTHON) scripts/verify_four_center_transition.py \
+		--family same-axis-nontouching \
+		--shard-count $(FOUR_CENTER_SHARD_COUNT) \
+		--shard-index $(FOUR_CENTER_SHARD_INDEX)
+
+verify-four-center-transition: verify-four-center-transition-core
+	@for shard in 0 1 2 3; do \
+		$(MAKE) verify-four-center-transition-shard \
+			FOUR_CENTER_SHARD_COUNT=4 FOUR_CENTER_SHARD_INDEX=$$shard || exit 1; \
+	done
 
 configure-atlas-merge-driver:
 	git config merge.atlas-csv.name "Square Facts atlas CSV merge"
