@@ -1,0 +1,188 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{question}{Question}
+
+\title{Questions and resolutions on centers of interior-disjoint unit squares}
+\author{square-solver}
+
+\begin{document}
+\maketitle
+
+\section*{Setting}
+
+All squares are closed unit squares (side $1$) in the plane, arbitrarily
+rotated, with pairwise disjoint interiors (touching is allowed). For a
+square $S$ write $c(S)$ for its center. Throughout, ``centers'' means the
+centers of some family of interior-disjoint unit squares. Basic facts we
+use freely: any two centers are at distance $\ge 1$ (each square contains
+an open incircle of radius $1/2$); a unit square rotated by $\theta$ has
+axis-aligned bounding box of half-width $w(\theta) =
+(\lvert\cos\theta\rvert + \lvert\sin\theta\rvert)/2 \in [1/2, \sqrt2/2]$.
+
+These statements are being used as pruning rules inside a rigorous
+branch-and-bound prover for square-packing impossibility results, so
+\emph{quantitative} forms with explicit constants are what we need; even
+non-sharp explicit bounds are useful, provided they are proved.
+
+The following two results are known (proofs exist; stated here for
+context):
+
+\begin{theorem}[center count]\label{thm:count}
+If $k$ interior-disjoint unit squares have all their centers inside an
+$a \times b$ rectangle, then $k \le (a+1)(b+1)$. The bound is achieved
+when $a, b$ are integers.
+\end{theorem}
+
+\begin{theorem}[non-obtuse triangles]\label{thm:triangle}
+If the triangle formed by three centers is non-obtuse, then its area is
+at least $1/2$.
+\end{theorem}
+
+\section*{Questions and resolutions}
+
+The prover can only apply Theorem~\ref{thm:triangle} when a triangle is
+\emph{provably} non-obtuse over a whole box of configurations, which is
+rare; a version degrading gracefully with the largest angle would fire
+far more often.
+
+\begin{theorem}[quantitative angle bound]\label{thm:obtuse}
+Let $T$ be the triangle formed by three centers and let $\gamma$ be its
+largest angle. Then
+\[
+  \operatorname{area}(T) \;\ge\; \tfrac12 \sin\gamma .
+\]
+More strongly, the same bound holds with $\gamma$ replaced by the angle at
+any specified vertex.
+\end{theorem}
+
+\begin{proof}
+Relabel the centers as $A,B,C$, with the specified angle at $B$.  The open
+radius-$1/2$ incircles show that $\lvert AB\rvert,\lvert BC\rvert\geq1$.
+Consequently
+\[
+  \operatorname{area}(ABC)
+  =\tfrac12\lvert AB\rvert\lvert BC\rvert\sin\angle ABC
+  \geq\tfrac12\sin\angle ABC.
+\]
+If the centers are collinear, the largest angle is $\pi$ and the asserted
+inequality is $0\geq0$.
+\end{proof}
+
+Remarks: for $\gamma \le \pi/2$ this is weaker than
+Theorem~\ref{thm:triangle} (so the conjecture is only interesting for
+obtuse $\gamma$, and may be stated just for $\gamma \ge \pi/2$). It is
+consistent with the extremes: at $\gamma = \pi/2$ it reproduces the value
+$1/2$, attained by axis-aligned squares centered at $(0,0)$, $(1,0)$,
+$(0,1)$; as $\gamma \to \pi$ it degenerates correctly (three squares in a
+row give arbitrarily small area with $\gamma \to \pi$). Heuristic
+supporting computation in the original question was therefore doing more
+work than necessary: the standard two-side area formula already gives the
+bound, with no tall-and-thin exception.
+
+\begin{question}[four centers]\label{q:four}
+Is the area of the convex hull of any four centers in convex position at
+least $1$? (The unit grid achieves exactly $1$; we found no configuration
+below $1$, including pinwheels, but have no proof. Any explicit positive
+lower bound would already be useful.)
+\end{question}
+
+\begin{proposition}[the four-center infimum is zero]\label{prop:four}
+Question~\ref{q:four} has a negative answer.  Even if the four unit squares
+are axis-parallel and mutually disjoint as closed sets, their centers can be
+in strict convex position with convex-hull area arbitrarily close to zero.
+\end{proposition}
+
+\begin{proof}
+Fix $L>1$ and $\varepsilon>0$, and take four axis-parallel unit squares with
+centers
+\[
+  p_0=(0,0),\qquad p_1=(L,\varepsilon),\qquad
+  p_2=(2L,-\varepsilon),\qquad p_3=(3L,0).
+\]
+Their closed horizontal projections are disjoint, so the squares are
+disjoint.  In cyclic order $p_0,p_2,p_3,p_1$, each consecutive turn has
+determinant $3L\varepsilon>0$.  Thus the centers are in strict convex
+position.  The shoelace formula gives
+\[
+  \operatorname{area}\operatorname{conv}\{p_0,p_1,p_2,p_3\}
+  =3L\varepsilon.
+\]
+This is below $1$ whenever $\varepsilon<1/(3L)$, and tends to zero with
+$\varepsilon$.  The value zero itself is not attained in strict convex
+position.
+\end{proof}
+
+\begin{question}[Minkowski form of Theorem~\ref{thm:count}]\label{q:mink}
+For a convex region $K$, is the number of centers inside $K$ at most
+$\operatorname{area}(K \oplus Q)$, where $Q$ is the axis-aligned unit
+square centered at the origin and $\oplus$ is Minkowski sum? For $K$ an
+$a\times b$ axis-aligned rectangle this is exactly
+Theorem~\ref{thm:count}. If true for general convex $K$ (or even just for
+strips at arbitrary orientation), it gives pruning for tilted
+sub-regions.
+\end{question}
+
+\begin{question}[exact horizontal gap]\label{q:gap}
+Determine
+\[
+  g(d) \;=\; \inf\bigl\{\, \lvert x_1 - x_2 \rvert :\;
+  \text{interior-disjoint unit squares with } \lvert y_1 - y_2\rvert = d
+  \,\bigr\},
+  \qquad d \in [0, 1],
+\]
+where $(x_i, y_i)$ are the centers. The incircle argument gives $g(d) \ge
+\sqrt{1 - d^2}$, with equality at $d \in \{0, 1\}$ (at $d=0$:
+axis-aligned squares side by side; at $d = 1$: stacked). For intermediate
+$d$ the true value appears strictly larger: e.g.\ at $d = 0.9$, two
+axis-aligned squares need $\lvert x_1 - x_2\rvert \ge 1$, two
+$45^\circ$-rotated squares need $\lvert x_1-x_2\rvert + \lvert y_1 -
+y_2\rvert \ge \sqrt2$, i.e.\ $\ge \sqrt2 - 0.9 \approx 0.514$, while
+$\sqrt{1-d^2} \approx 0.436$. A closed form (a minimization over the two
+rotation angles of the support-function separation) or any explicit
+piecewise bound strictly improving $\sqrt{1-d^2}$ would directly
+strengthen the prover's interval contraction.
+\end{question}
+
+\begin{proposition}[exact horizontal gap]\label{prop:gap}
+For every $d\in[0,1]$,
+\[
+  g(d)=\sqrt{1-d^2}.
+\]
+Thus the incircle contraction is already sharp at every vertical gap, not
+only at the two endpoints.
+\end{proposition}
+
+\begin{proof}
+The incircle argument gives the lower bound.  For the reverse inequality,
+put
+\[
+  v=(\sqrt{1-d^2},d),
+\]
+so that $\lVert v\rVert=1$, and let $u$ be a unit vector perpendicular to
+$v$.  Take one square to be
+\[
+  S=\{sv+tu:\lvert s\rvert,\lvert t\rvert\leq1/2\}
+\]
+and the other to be $S+v$.  They share the edge
+\(\{v/2+tu:\lvert t\rvert\leq1/2\}\), while their interiors lie in the
+opposite open half-planes determined by that edge.  Their center displacement
+is exactly $v$, proving the matching upper bound.
+\end{proof}
+
+\section*{How these get used}
+
+Theorem~\ref{thm:obtuse} replaces a pruning rule of the form
+``provably non-obtuse and area provably $< 1/2$ $\Rightarrow$ prune'' by
+``area provably $< \frac12\sin\gamma$ for all configurations in the box
+$\Rightarrow$ prune'', which applies to the (ubiquitous) boxes whose
+triangles cannot be certified non-obtuse. Proposition~\ref{prop:four} rules
+out a hull-area-only quadruple version. Proposition~\ref{prop:gap} shows that
+the workhorse contraction
+$\lvert\Delta x\rvert \ge \sqrt{1 - \Delta y^2}$ is exact when arbitrary
+orientations are allowed; improving it requires retaining orientation or
+contact information rather than only the two coordinate gaps.
+
+\end{document}
