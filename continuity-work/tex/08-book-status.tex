@@ -305,6 +305,159 @@ assertion follows from
 Theorem~\ref{thm:thresholds-continuous-up-to-unit-width}.
 \end{proof}
 
+\begin{corollary}[Integer-wall shelf normal form]
+\label{cor:integer-wall-shelf-normal-form}
+Suppose that \(\mathcal T_k\) has a left jump at the positive integer \(q\),
+and put
+\[
+  b=\mathcal T_k(q),
+  \qquad
+  c=\lim_{x\uparrow q}\mathcal T_k(x),
+  \qquad
+  r=\floor b.
+\]
+Then there is a unique integer \(s\) such that
+\[
+  k=(q+1)(r+1)+s,
+  \qquad
+  1\leq s\leq q,
+\]
+and
+\[
+  r+\frac{s}{q+1}\leq b<c\leq r+1.
+  \tag{3}\label{eq:integer-wall-shelf-band}
+\]
+In particular, the jump shelf is contained in one unit-height band and its
+lower endpoint is not an integer.
+\end{corollary}
+
+\begin{proof}
+If
+\[
+  k\leq(q+1)(r+1),
+\]
+then Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps} rules
+out a jump at \(q\).  Hence \(k>(q+1)(r+1)\).  On the other hand, the center
+bound at the threshold packing gives
+\[
+  k\leq(q+1)(b+1)<(q+1)(r+2).
+\]
+Thus
+\[
+  k=(q+1)(r+1)+s
+\]
+for a unique \(s\in\{1,\ldots,q\}\), and the non-strict center-bound
+inequality also gives
+\[
+  b\geq r+\frac{s}{q+1}.
+\]
+
+It remains to bound the left limit.  Choose a \(k\)-point subset of
+\[
+  \{0,\ldots,q\}\times\{0,\ldots,r+1\}
+\]
+whose horizontal span is \(q\).  This is possible because the grid has
+\((q+1)(r+2)>k\) points and \(k>(q+1)(r+1)\).  Applying
+Proposition~\ref{prop:tilted-finite-grid-patterns} with a tilt parameter
+\(\lambda<1\) gives widths \(q\lambda<q\) and heights at most
+\[
+  \frac{r+1}{\lambda}+q\sqrt{1-\lambda^2}.
+\]
+This height tends to \(r+1\) as \(\lambda\uparrow1\), so the definition of
+the left limit gives \(c\leq r+1\).  Together with \(b<c\), this proves
+\eqref{eq:integer-wall-shelf-band}.  Since
+\(b\geq r+s/(q+1)>r\) and \(b<r+1\), the lower endpoint is nonintegral.
+\end{proof}
+
+\begin{corollary}[Excess squares lie off the carrier backbone]
+\label{cor:integer-wall-carrier-excess}
+Under the hypotheses and notation of
+Corollary~\ref{cor:integer-wall-shelf-normal-form}, choose
+\[
+  b<B<Y<c.
+\]
+There is an inactive width-minimizing packing under the height cap \(Y\), in
+the carrier normal form used in
+Theorem~\ref{thm:threshold-jump-width-integer}, such that the union of all
+contact components spanning from \(x=0\) to \(x=q\) contains at most
+\[
+  (q+1)(r+1)=k-s
+\]
+squares.  Consequently at least \(s\) squares lie outside every spanning
+contact component.
+\end{corollary}
+
+\begin{proof}
+Use the shelf packing of height at most \(B\), and choose the carrier close
+enough to the identity that the output height is still less than \(Y\).
+The proof of Theorem~\ref{thm:threshold-jump-width-integer} shows that every
+contact edge changes the horizontal coordinate by \(1\) or \(-1\), and that
+every square in a contact component is axis-parallel.  Hence every center in
+a spanning component has horizontal coordinate in
+\(\{0,1,\ldots,q\}\).
+
+In one fixed column, distinct axis-parallel squares have vertical center
+separation at least \(1\).  Since the total center height is less than
+\(Y<c\leq r+1\), at most \(r+1\) centers from the union of the spanning
+components can occupy that column.  Summing over the \(q+1\) columns gives
+the claimed bound.  The identity
+\(k=(q+1)(r+1)+s\) supplies the final assertion.
+\end{proof}
+
+\begin{corollary}[A carrier backbone must contain a mixed zigzag]
+\label{cor:carrier-backbone-mixed-zigzag}
+In the carrier normal form of a discontinuity, some spanning contact
+component has both a positive and a negative vertical offset among its
+left-to-right contacts satisfying
+\[
+  \Delta x=1,
+  \qquad
+  |\Delta y|<1.
+\]
+\end{corollary}
+
+\begin{proof}
+Suppose instead that, in every spanning component, all nonzero offsets of
+this kind have one sign.  Different components may use different signs.
+For a small angle \(\theta\), put
+\[
+  u=(\cos\theta,\sin\theta),
+  \qquad
+  v=(-\sin\theta,\cos\theta),
+\]
+and replace the centers \((x,y)\) in one spanning component by
+\[
+  \left(x\cos\theta,\ x\sin\theta+y\sec\theta\right),
+  \tag{4}\label{eq:one-sign-backbone-tilt}
+\]
+using \(u,v\) as the common square axes.  Choose the sign of \(\theta\) to
+match the contact offsets in that component, and use the same sufficiently
+small value of \(|\theta|\) for all spanning components.
+
+In the new square coordinates, a center difference becomes
+\[
+  \left(\Delta x+\Delta y\tan\theta,\ \Delta y\right).
+\]
+Thus a pair formerly separated by \(|\Delta y|\geq1\) remains separated on
+the \(v\)-axis.  If \(|\Delta y|<1\), its integral horizontal difference has
+absolute value at least \(1\).  Differences of absolute value at least \(2\)
+remain separated for small \(\theta\), while a difference of \(1\) remains
+separated by the sign hypothesis.  Hence each transformed component is still
+a packing, and its horizontal span is \(q\cos\theta<q\).
+
+Distinct contact components have positive clearance, so all cross-component
+separations persist for sufficiently small \(|\theta|\).  Before making this
+deformation, translate every nonspanning component that meets a horizontal
+exposed side a sufficiently small distance inward.  No nonspanning component
+meets both sides, and positive intercomponent clearance permits these
+translations.  Taking \(|\theta|\) smaller still places all such components
+strictly between the new exposed sides.  The height change in
+\eqref{eq:one-sign-backbone-tilt} tends to zero, so the unused height cap
+absorbs it.  The result has width strictly below \(q\), contradicting global
+width minimality.  Therefore at least one spanning component has offsets of
+both signs.
+\end{proof}
+
 \section{Why a universal affine-carrier proof fails}
 
 One tempting strategy is to apply one affine map to the entire old packing
@@ -380,6 +533,22 @@ explained by an axis-parallel threshold packing or an integer-grid capacity
 point, by Corollary~\ref{cor:axis-parallel-threshold-packings-not-jumps} and
 Proposition~\ref{prop:grid-capacity-threshold-points-not-jumps}.
 
+At an integer jump width \(q\), the remaining scalar and geometric data are
+more rigid than this summary alone suggests.  If
+\(r=\floor{\mathcal T_k(q)}\), then
+Corollary~\ref{cor:integer-wall-shelf-normal-form} writes the count uniquely
+as
+\[
+  k=(q+1)(r+1)+s,
+  \qquad 1\leq s\leq q,
+\]
+and confines the whole jump to the single band in
+\eqref{eq:integer-wall-shelf-band}.  In the carrier normal form, at least
+these \(s\) excess squares lie outside every spanning contact component, by
+Corollary~\ref{cor:integer-wall-carrier-excess}, while
+Corollary~\ref{cor:carrier-backbone-mixed-zigzag} forces a genuinely
+sign-mixed zigzag in at least one spanning component.
+
 The carrier normal form does not turn the whole packing into an
 axis-parallel packing.  It produces a spanning component of axis-parallel
 squares while the squares coming from other frames become positively
@@ -395,4 +564,5 @@ notes, do not eliminate this remaining global replacement case and do not
 construct a counterexample.  They remain available in
 \texttt{continuity-work}, but are not part of the theorem chapter.  The
 general question is therefore reduced to continuity from the left at positive
-integer widths, but is still open.
+integer widths, specifically to rehousing the excess squares around a
+sign-mixed spanning carrier backbone, but is still open.

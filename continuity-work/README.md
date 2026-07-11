@@ -133,8 +133,10 @@ adding another research module to the book wrapper.
   external blockers and off-path spanning components in the horizontal branch.
 - `notes/open-questions.md`: local open questions and abandoned leads.
 - `notes/integer-carrier-normal-form.md`: proof-facing summary of the
-  integer-width carrier reduction, exact locally rigid axis backbones, and the
-  counterexamples to componentwise and grid-capacity promotion arguments.
+  integer-width carrier reduction, exact one-band shelf arithmetic, mixed-sign
+  backbone obstruction, exact locally rigid examples, and the counterexamples
+  to componentwise, angular-minimization, and grid-capacity promotion
+  arguments.
 - `notes/splitting-plan.md`: next TeX module split.
 - `notes/atlas-empirical-jump-search.md`: atlas lower-bound scan for large
   empirical threshold drops that may indicate squeezable witness gaps, sharp

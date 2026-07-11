@@ -201,6 +201,78 @@ can be genuinely global and can change construction families.
 
 ## Remaining target
 
+### Exact shelf arithmetic
+
+Suppose a jump occurs at the integer width `q`, and write
+
+```text
+b = T_k(q),   c = T_k(q-),   r = floor(b).
+```
+
+Then there is a unique `s` with
+
+```text
+k = (q + 1)(r + 1) + s,   1 <= s <= q,
+r + s/(q + 1) <= b < c <= r + 1.
+```
+
+The lower count inequality is the grid-capacity no-jump criterion.  The
+upper count and the lower bound on `b` are the center bound.  For the upper
+bound on `c`, tilt a `k`-point subset of the
+`(q + 1) x (r + 2)` integer grid and let the tilt tend to zero.
+
+This has two useful carrier consequences.  Under a shelf cap below `c`, the
+union of the spanning axis contact components contains at most `r + 1`
+squares in each of its `q + 1` integer columns, hence at most `k - s`
+squares in total.  At least the `s` arithmetic-excess squares therefore lie
+outside every spanning contact component.
+
+There is also a sharp sign filter.  An axis component whose strict
+left-to-right side-contact offsets all have one sign can be tilted by
+
+```text
+(x, y) -> (x cos(theta), x sin(theta) + y sec(theta)).
+```
+
+In the new square coordinates a difference is
+
+```text
+(Delta x + Delta y tan(theta), Delta y).
+```
+
+Choosing the sign of `theta` to match the offsets preserves all contacts and
+reduces the component width to `q cos(theta)`.  Different positive-clearance
+components may use different tilt signs.  Thus a counterexample must contain
+a spanning component with both positive and negative strict offsets: the
+mixed zigzag seen in the exact six-square local obstruction is essential,
+not an artifact of that example.
+
+### Why angular minimization does not finish the proof
+
+The lower-triangular carrier can be chosen so that every nonhorizontal inner
+frame moves strictly closer to horizontal.  This suggests minimizing the sum
+of frame distances from the horizontal frame among width-`q` minimizers.
+The compactness step fails at exactly the place where it is needed: an angle
+minimizer under a height cap may use the full cap, even though a different
+width minimizer has slack.  The carrier then leaves the comparison set.
+Restricting to a lower cap merely moves the same saturation problem to the
+new boundary.
+
+This is a geometric obstruction, not just bad bookkeeping.  Take two
+diagonal squares with centers
+
+```text
+(0, 0),   (1/sqrt(2), 1/sqrt(2)).
+```
+
+Any replacement whose horizontal and vertical center spans are both at most
+`1/sqrt(2)` has center distance at most `1`.  Disjoint unit squares require
+distance at least `1`, so equality holds.  The unit-distance contact theorem
+then forces the center direction to remain a side axis of both squares.
+Neither diagonal frame can move closer to horizontal without increasing at
+least one of the two spans.  Thus no post-carrier contraction can universally
+repair the saturated-cap gap.
+
 The carrier theorem reduces the continuity question to integer widths, but it
 does not solve the integer-width problem.  The missing statement is scalar and
 global:
@@ -210,9 +282,10 @@ global:
 > small extra height, by `k`-packings of width strictly below `q`.
 
 Neither componentwise local squeezing, replacement inside the union of the
-old carriers, tangent rigidity, nor integer-grid capacity proves this.  Any
-future proof must relocate the separated squares together with the rigid
-backbone, or produce a universal construction envelope at integer widths.
+old carriers, tangent rigidity, angular minimization, nor integer-grid
+capacity proves this.  Any future proof must relocate the arithmetic-excess
+squares together with a sign-mixed rigid backbone, or produce a universal
+construction envelope at integer widths.
 
 There is one useful minimal-counterexample sharpening.  Suppose `k` is the
 least cardinality with a discontinuous threshold, the jump is at the integer
