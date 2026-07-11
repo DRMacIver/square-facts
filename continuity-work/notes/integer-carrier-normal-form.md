@@ -227,6 +227,34 @@ squares in each of its `q + 1` integer columns, hence at most `k - s`
 squares in total.  At least the `s` arithmetic-excess squares therefore lie
 outside every spanning contact component.
 
+A full carrier column is stronger than a mere count.  If it contains
+`r + 1` axis squares at heights `y_0 < ... < y_r` inside a center interval of
+height less than `r + 1`, then
+
+```text
+y_0 < 1,   H - y_r < 1,   y_(i+1) - y_i < 2.
+```
+
+Every other unit square contains its radius-`1/2` incircle.  Throughout the
+unit Voronoi slab of the full column, every possible center is at distance
+less than `1/2` from one of the column's axis squares.  No outside square can
+therefore have its center in that slab.  If
+
+```text
+d_j = (r + 1) - n_j
+```
+
+is the missing-slot count of carrier column `j`, all outside centers belong
+to deficient columns and their total number is exactly
+
+```text
+sum_j d_j + s.
+```
+
+Hence some consecutive deficient run contains more outside centers than its
+missing carrier slots.  This is a genuine localization of the arithmetic
+excess, but not a charge of individual outside squares to slots.
+
 There is also a sharp sign filter.  An axis component whose strict
 left-to-right side-contact offsets all have one sign can be tilted by
 
@@ -246,6 +274,73 @@ components may use different tilt signs.  Thus a counterexample must contain
 a spanning component with both positive and negative strict offsets: the
 mixed zigzag seen in the exact six-square local obstruction is essential,
 not an artifact of that example.
+
+### Why deficient-slot charging still fails
+
+Neither the deficient-run localization nor the mixed-sign filter implies
+that the outside squares can be injected into the missing carrier slots.  An
+exact width-two family already defeats that strengthening.
+
+Put
+
+```text
+gamma = sqrt(7)/4,   w = 3/4,
+u = (gamma, w),      H = (4/3, 0).
+```
+
+For a small `zeta > 0`, four common-frame squares with centers
+
+```text
+(1 + zeta) (k u + m H),   k,m in {0,1},
+```
+
+form a strict packing.  Indeed `u` is a unit side-axis step, while the
+projection of `H` on the other side axis is `-1`; the dilation makes all of
+these former contacts strict.  Its center width is
+
+```text
+(1 + zeta) (4/3 + sqrt(7)/4) < 2
+```
+
+for small `zeta`, its center height is `3(1 + zeta)/4`, and its vertical
+half-support is `(3 + sqrt(7))/8`.
+
+For any `r >= 1`, put `r` axis rows across the three columns `0,1,2`.  Make
+the bottom row the mixed zigzag
+
+```text
+(0,0), (1,h), (2,0)
+```
+
+with `h > 0` small, and put the remaining flat rows at heights
+
+```text
+h + j(1 + eta),   j=1,...,r-1.
+```
+
+Shift the strict four-pack above the highest row with a positive physical
+clearance `epsilon`.  The resulting center height is
+
+```text
+b = r + (5 + sqrt(7))/8
+      + h + (r - 1) eta + 3 zeta/4 + epsilon.
+```
+
+Because `(5 + sqrt(7))/8 < 1`, all four small parameters can be chosen
+positive with `r < b < r + 1`.  The carrier union has `3r` squares and three
+missing slots relative to `3(r + 1)`, but it has four strict outside squares.
+Its bottom spanning component has both a positive and a negative contact
+offset.  Thus even
+
+```text
+outside count > total deficit  +  a mixed spanning zigzag
+```
+
+is compatible with the exact carrier normal form.  The family is not a jump:
+straightening and tilting the boundary rows gives the known left-hand
+construction.  What it refutes is the proposed local counting proof.  A
+successful argument must use the *global width minimality* of a shelf witness,
+not just its carrier contacts, column deficits, or offset signs.
 
 ### Why angular minimization does not finish the proof
 

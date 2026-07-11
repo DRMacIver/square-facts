@@ -404,6 +404,71 @@ the claimed bound.  The identity
 \(k=(q+1)(r+1)+s\) supplies the final assertion.
 \end{proof}
 
+\begin{corollary}[Full carrier columns exclude outside centers]
+\label{cor:full-carrier-columns-exclude-outside-centers}
+Keep the carrier normal form and notation of
+Corollary~\ref{cor:integer-wall-carrier-excess}.  Let \(A\) be the union of
+the spanning contact components, let \(n_j\) be the number of its squares in
+the column \(x=j\), and put
+\[
+  d_j=(r+1)-n_j
+  \qquad(0\leq j\leq q).
+\]
+If \(n_j=r+1\), no square outside \(A\) has its center in the Voronoi slab
+\[
+  \left\{(x,y): |x-j|\leq\frac12\right\}.
+\]
+At the two boundary columns the slab is, of course, intersected with the
+center rectangle.
+
+Consequently all squares outside \(A\) can be assigned to deficient columns,
+those with \(d_j>0\).  If \(e_j\) is the number assigned to column \(j\), then
+\[
+  \sum_j e_j=\sum_j d_j+s.
+\]
+In particular, some maximal consecutive run \(J\) of deficient columns has
+\[
+  \sum_{j\in J}e_j>\sum_{j\in J}d_j.
+\]
+\end{corollary}
+
+\begin{proof}
+Translate vertically so that all centers have heights in \([0,H]\), where
+\(H<Y<c\leq r+1\).  Fix a full column, and list its center heights as
+\[
+  0\leq y_0<y_1<\cdots<y_r\leq H.
+\]
+The squares in this column are axis-parallel, so
+\(y_{i+1}-y_i\geq1\).  It follows that
+\[
+  y_0\leq H-r<1,
+  \qquad
+  H-y_r<1,
+  \qquad
+  y_{i+1}-y_i<2.
+\]
+Thus every \(y\in[0,H]\) is at distance strictly less than \(1\) from some
+\(y_i\).
+
+Every unit square contains the open disk of radius \(1/2\) about its center.
+If another square had center \((x,y)\) with \(|x-j|\leq1/2\), then for the
+index \(i\) just chosen the distance from \((x,y)\) to the axis-parallel unit
+square centered at \((j,y_i)\) would be strictly less than \(1/2\).  The open
+incircle of the other square would therefore meet the interior of that axis
+square, contradicting interior-disjointness.  This proves the slab
+exclusion.
+
+Partition the center rectangle into half-open nearest-integer slabs.  The
+first part says that every square outside \(A\) is assigned to a deficient
+column.  Since
+\[
+  |A|=\sum_jn_j=(q+1)(r+1)-\sum_jd_j
+\]
+and \(k=(q+1)(r+1)+s\), the number outside \(A\) is exactly
+\(\sum_jd_j+s\).  Summing over the maximal deficient runs gives the final
+strict inequality for at least one run.
+\end{proof}
+
 \begin{corollary}[A carrier backbone must contain a mixed zigzag]
 \label{cor:carrier-backbone-mixed-zigzag}
 In the carrier normal form of a discontinuity, some spanning contact
@@ -545,7 +610,11 @@ as
 and confines the whole jump to the single band in
 \eqref{eq:integer-wall-shelf-band}.  In the carrier normal form, at least
 these \(s\) excess squares lie outside every spanning contact component, by
-Corollary~\ref{cor:integer-wall-carrier-excess}, while
+Corollary~\ref{cor:integer-wall-carrier-excess}.  Full carrier columns exclude
+all outside centers from their unit Voronoi slabs, so some consecutive run of
+deficient columns contains more outside squares than missing carrier slots,
+by
+Corollary~\ref{cor:full-carrier-columns-exclude-outside-centers}.  Meanwhile
 Corollary~\ref{cor:carrier-backbone-mixed-zigzag} forces a genuinely
 sign-mixed zigzag in at least one spanning component.
 
