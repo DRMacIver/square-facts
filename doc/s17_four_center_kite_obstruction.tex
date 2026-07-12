@@ -39,8 +39,13 @@ three-center constraints.  A sharp center-area analysis identifies its
 competing local branch: an area-one double triangle is a common-frame
 fundamental parallelogram.  Purely center-based Delaunay forcing is false,
 even robustly, by an exact seventeen-point parity-lattice construction.
-The remaining global target must couple the local kite-or-lattice
-alternative to the orientation-dependent wall supports of the squares.
+On the positive side, a triangulation made entirely of acute area-half
+equality faces propagates automatically to an arbitrary-offset columnar
+grid.  An exact chord count caps every such complex at sixteen squares for
+container side below \(8/\sqrt3\), and gives an explicit stability radius
+at side \(4.6\).  The remaining global target must force this exact or
+near-exact branch, or charge the right, obtuse, long-edge, and area-heavy
+faces, while retaining the orientation-dependent wall supports.
 \end{abstract}
 
 \section{The two-frame input}
@@ -870,6 +875,142 @@ and similarly in \(y\).  In a propagated common frame this becomes
 These inequalities distinguish a contained packing from
 Proposition~\ref{prop:kite-delaunay-countermodel}.
 
+\subsection{Exact propagation, including axial faults}
+
+The equality branch propagates farther than a single parallelogram.  The
+only local freedom which survives is a shear change across the unique
+axis-parallel unit edge of an equality face.
+
+\begin{lemma}[Normal form and fault gluing]
+\label{lem:kite-equality-face-faults}
+Let an acute center triangle of three pairwise interior-disjoint unit
+squares have area \(1/2\).  In their common frame, and up to frame
+symmetries and relabeling, its centers have one of the two forms
+\begin{align}
+ \mathrm V(t)&:\quad (0,0),(0,1),(1,t),
+ &0<t<1,\label{eq:kite-V-face}\\
+ \mathrm H(t)&:\quad (0,0),(1,0),(t,1),
+ &0<t<1.\label{eq:kite-H-face}
+\end{align}
+The displayed axis-parallel unit edge is unique.  Call it the axial edge
+and call the face type \(\mathrm V\) or \(\mathrm H\), respectively.
+
+Suppose two such faces in a straight-line triangle complex share an edge
+and lie on opposite sides of it.  They have the same type.  For type
+\(\mathrm V\), after normalizing one face as in
+\eqref{eq:kite-V-face}, the possibilities are as follows.
+\begin{enumerate}
+\item Across the nonaxial edge from \((0,0)\) to \((1,t)\), the other
+  vertex is forced to be \((1,t-1)\); across the other nonaxial edge it
+  is \((1,t+1)\).  The two faces form a fundamental parallelogram.
+\item Across the axial edge from \((0,0)\) to \((0,1)\), the other two
+  vertices may be
+  \[
+    (1,t)\quad\hbox{and}\quad(-1,r),
+    \qquad 0<t,r<1,
+  \]
+  with \(t\) and \(r\) independent.  This is the axial fault.
+\end{enumerate}
+The horizontal cases are obtained by swapping the frame coordinates.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:kite-center-area-equality} gives a common frame and says that
+every pair is in contact.  Thus every pairwise \(\ell_\infty\)-distance in
+frame coordinates is one.  The coordinate ranges of the three centers are
+therefore at most one.  A triangle in a rectangle of side lengths \(X,Y\)
+has area at most \(XY/2\); equality of the center area to \(1/2\) forces
+both ranges to be one and equality in this rectangle bound.
+
+For an explicit equality audit, normalize the bounding rectangle to the
+unit square and order the first coordinates as
+\[
+ (0,y_1),\qquad (a,y_2),\qquad (1,y_3),
+ \qquad 0\leq a,y_1,y_2,y_3\leq1.
+\]
+The signed doubled area is
+\[
+ (1-a)y_1-y_2+a y_3.
+\]
+Its absolute value is at most one.  At equality, either two vertices form
+a full vertical side and the third lies on the opposite side, or two form
+a full horizontal side and the third lies on the opposite side.  This is
+\eqref{eq:kite-V-face} or \eqref{eq:kite-H-face}.  The endpoint values
+\(t=0,1\) give a right angle, while all three vertex dot products are
+positive for \(0<t<1\).  Thus acuteness makes the axial edge unique.
+
+The edge vectors of a type-\(\mathrm V\) face are
+\[
+ (0,\mathord\pm1)
+ \quad\hbox{or}\quad
+ (\mathord\pm1,\delta),\qquad 0<|\delta|<1,
+\]
+whereas those of a type-\(\mathrm H\) face have the coordinates swapped.
+The two lists are disjoint, so faces sharing an edge have the same type.
+Applying the appropriate normal form on the opposite side of each of the
+three edges of \eqref{eq:kite-V-face} gives exactly the vertices displayed
+in the two cases.
+\end{proof}
+
+There is no positive local charge attached to an axial fault.  Indeed, for
+every \(t,r\in(0,1)\), common-frame squares at
+\[
+ (0,0),\quad(0,1),\quad(1,t),\quad(-1,r)
+\]
+are pairwise interior-disjoint.  Their frame-coordinate spans are exactly
+two and one, independently of \(t-r\).  Thus a useful propagation theorem
+must retain these faults rather than try to penalize them one at a time.
+
+\begin{theorem}[Automatic columnar propagation]
+\label{thm:kite-automatic-columnar-propagation}
+Let a finite family of pairwise interior-disjoint unit squares have center
+set \(P\), and let \(\mathcal T\) be a straight-line triangulation of
+\(\operatorname{conv}P\) with vertex set \(P\).  If every face of
+\(\mathcal T\) is acute and has area \(1/2\), then all squares have one
+common frame.  After possibly swapping its axes, there are a number
+\(x_0\) and, independently for every \(m\in\mathbb Z\), a number \(y_m\)
+such that
+\begin{equation}
+ P\subseteq
+ \bigcup_{m\in\mathbb Z}
+ \{(x_0+m,y_m+n):n\in\mathbb Z\}.
+ \label{eq:kite-automatic-columnar-grid}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:kite-center-area-equality} to every face.  Adjacent
+faces share the frames of two actual squares, and the dual graph of a
+triangulation is connected.  Hence one common frame propagates to every
+face and every square.  Lemma~\ref{lem:kite-equality-face-faults} and the
+same dual connectivity show that all faces have one type.  Swap the frame
+axes if necessary, so that every face has type \(\mathrm V\).
+
+Every triangulation edge now has first-coordinate displacement in
+\(\{0,1,-1\}\).  The connected one-skeleton therefore gives
+\[
+ x(P)\subseteq x_0+\mathbb Z.
+\]
+Fix an occupied line \(\ell_m=\{x=x_0+m\}\), and put
+\[
+ I_m=\operatorname{conv}(P)\cap\ell_m.
+\]
+This is a segment, possibly a point.  Every nonvertex point of \(I_m\)
+belongs to a closed triangular face.  A type-\(\mathrm V\) face spans two
+consecutive integer first-coordinate levels; its intersection with either
+level is its vertical unit edge or its single opposite vertex.  A
+nonvertex point must therefore lie on a vertical unit triangulation edge.
+
+Distinct collinear edges in a straight-line triangulation have disjoint
+relative interiors and meet only at vertices.  Since \(I_m\) is connected,
+these vertical unit edges tile it end to end.  All vertices on \(\ell_m\)
+therefore have second coordinates in one residue class \(y_m+\mathbb Z\).
+If \(I_m\) is a point, take its second coordinate for \(y_m\).  This proves
+\eqref{eq:kite-automatic-columnar-grid}.  Notice that an axial fault may
+change \(y_m-y_{m-1}\), but it cannot create two phases on the same line:
+that would leave a gap or overlap in the convex-hull slice.
+\end{proof}
+
 \begin{theorem}[Columnar contact-grid wall cap]
 \label{thm:kite-contact-lattice-wall-cap}
 Let \(L<8/\sqrt3\), and let a family of unit squares with common frame and
@@ -1028,6 +1169,25 @@ and \eqref{eq:kite-columnar-layer-count} gives \(N\leq15\).
 This completes every angular case.
 \end{proof}
 
+\begin{corollary}[The exact equality complex stops at sixteen]
+\label{cor:kite-exact-equality-complex-cap}
+Under the hypotheses of
+Theorem~\ref{thm:kite-automatic-columnar-propagation}, suppose in addition
+that the squares are contained in a side-\(L\) square with
+\(L<8/\sqrt3\).  Then \(|P|\leq16\).  In particular, seventeen such
+squares cannot be contained in the side-\(23/5\) square.
+\end{corollary}
+
+\begin{proof}
+Automatic propagation gives exactly the hypothesis of
+Theorem~\ref{thm:kite-contact-lattice-wall-cap}.  For the stated side,
+\[
+ \left(\frac{23}{5}\right)^2<\left(\frac8{\sqrt3}\right)^2
+ \quad\Longleftrightarrow\quad
+ 3\cdot23^2=1587<1600=40^2.
+\]
+\end{proof}
+
 The strict threshold gives a quantitative neighborhood of this terminal
 configuration.  The following formulation makes explicit both the common
 frame and the distinctness required of the nearby ideal points.
@@ -1071,8 +1231,9 @@ squares, gives the result.
 \end{proof}
 
 The independent offsets in \eqref{eq:kite-columnar-contact-grid} are
-intentional.  In particular the theorem includes every fixed sheared
-contact lattice
+intentional: they absorb every axial fault in
+Lemma~\ref{lem:kite-equality-face-faults}.  In particular the theorem also
+includes every fixed sheared contact lattice
 \[
  t+\mathbb Z(u-\zeta v)+\mathbb Zv,
  \qquad \zeta\in\mathbb R,
@@ -1092,16 +1253,16 @@ triangles:
 \item sufficiently many edges escape by being long, obtuse, or
   area-heavy, and their excess is charged to hull area or coordinate span.
 \end{enumerate}
-The equality theorem proves the exact local statement needed in the second
-branch, and Theorem~\ref{thm:kite-contact-lattice-wall-cap} proves that its
-unit-spaced columnar contact grid cannot contain all seventeen centers.
-This cap is conditional: the local equality theorem by itself does not show
-that separately occurring cells share one global frame and consistent
-column indexing.  Proving that propagation, or paying for every interface
-where it fails, remains open.  Corollary~\ref{cor:kite-columnar-stability-radius}
-handles perturbations after such a global matching has been produced; a
-completion still needs a quantitative local-to-global theorem which produces
-the matching, and the charge in the third branch.
+Theorem~\ref{thm:kite-automatic-columnar-propagation} and
+Corollary~\ref{cor:kite-exact-equality-complex-cap} now close the exact
+version of the second branch, including every axial fault.  This remains a
+terminal equality result, not the desired packing theorem: a triangulation
+need not have every face acute of area exactly \(1/2\).
+Corollary~\ref{cor:kite-columnar-stability-radius} handles perturbations
+after a global matching has been produced.  A completion still needs a
+quantitative local-to-global theorem producing that matching from many
+near-equality faces, together with a charge for right, obtuse, long-edge,
+and area-heavy faces.
 
 There are still many adjacent-triangle opportunities.  If \(q\) is the
 number of convex-hull vertices of seventeen centers in a side-\(3.6\)
