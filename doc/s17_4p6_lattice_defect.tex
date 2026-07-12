@@ -142,7 +142,11 @@ one mixed-dimer transition, and a three-dimer zigzag.  Its exact phase bounds
 \(q\geq163/600\) and \(q\leq157/600\) exclude either central pressure pair.
 This leaves eight exact-four patterns, all with four owners reaching
 \(\arcsin(1/10)\).  A signed bottom-pair analysis and a phase-capped corner
-dual then exclude one outer pair of pressure choices, leaving seven patterns.
+dual exclude one outer pair of pressure choices.  Finally, a two-support
+erosion inequality gives the incompatible vertical phase bounds
+\(q_y\geq303/600>297/600\geq q_y\) for an entire second pressure pair.
+Only three exact-four patterns remain: all have \(Y=\{7,16\}\), with
+\(X\in\{\{1,3\},\{1,4\},\{4,10\}\}\).
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -211,7 +215,9 @@ three central tilts above \(1/15\).  Exact mixed-dimer corridor inequalities
 now eliminate both central pressure pairs, reducing the fifteen patterns to
 eight and forcing all four surviving moderate-tilt owners to reach
 \(\arcsin(1/10)\).  A further signed-chirality and corner dual excludes one
-of those eight, leaving seven.  The missing
+of those eight, and an exact bottom-chain/top-wall phase clash excludes all
+four patterns with \(Y=\{8,9\}\).  Thus only three exact-four patterns
+remain.  The missing
 ingredient is a theorem coupling either owner board to the owners' common
 frames, walls, or separating axes.  Even the sharp
 three-center perimeter inequality does not close the point relaxation, so
@@ -4999,6 +5005,336 @@ corner lemma.  The seven-pattern list and its angle assertion now follow
 from Corollary~\ref{cor:domino-corridor-eliminates-central-pairs}.
 \end{proof}
 
+\begin{lemma}[Two-support erosion for a low horizontal dimer]
+\label{lem:domino-low-horizontal-two-support}
+Put
+\[
+ d=\frac{23}{30},\qquad
+ \rho=\frac{23}{600},\qquad
+ h=\frac12-\rho,\qquad
+ \tau=\frac1{\sqrt{399}}.
+\]
+For a signed slope \(x\in[-\tau,\tau]\), define
+\[
+ c_x=\frac1{\sqrt{1+x^2}},\qquad
+ p_x=c_x(1+|x|),\qquad
+ X_x=hp_x-\frac d2,
+\]
+and, for \(|v|\leq\tau\),
+\[
+ S_x(v)=\frac{c_x}{2}\{1-xv+|v+x|\}.
+\]
+Thus \(S_x(v)\) is the support radius in direction
+\(ve_x+e_y\) of the unit square with signed slope \(x\), and \(X_x\)
+is the horizontal center-error radius of a depth-\(\rho\) horizontal
+dimer.  For all \(|v|,|w|\leq\tau\),
+\begin{equation}\label{eq:domino-low-horizontal-two-support}
+ S_x(v)+S_x(w)-|w-v|X_x
+ \geq1+\frac d2|w-v|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ V=v+x,\qquad W=w+x,\qquad r=|x|,\qquad
+ \Delta=|w-v|=|W-V|.
+\]
+Since \(1-xv>0\) and \(1-xw>0\), there is no remote support switch, and
+\[
+ S_x(v)+S_x(w)
+ =\sqrt{1+r^2}
+ +\frac{c_x}{2}\{|V|-xV+|W|-xW\}.
+\]
+The expression in braces is at least
+\[
+ (1-r)(|V|+|W|)\geq(1-r)\Delta.
+\]
+Since \(X_x+d/2=hp_x=h c_x(1+r)\), subtracting the right side of
+\eqref{eq:domino-low-horizontal-two-support} leaves a residual at least
+\begin{equation}\label{eq:domino-low-horizontal-two-support-residual}
+ \sqrt{1+r^2}-1
+ +c_x\Delta\{\rho-(1-\rho)r\}.
+\end{equation}
+This is nonnegative if
+\[
+ r\leq\frac{\rho}{1-\rho}=\frac{23}{577}.
+\]
+
+Suppose instead \(23/577\leq r\leq\tau\).  Now
+\(\Delta\leq2\tau\), and the coefficient in braces in
+\eqref{eq:domino-low-horizontal-two-support-residual} is nonpositive.
+Also
+\[
+ \sqrt{1+r^2}-1
+ =\frac{r^2}{\sqrt{1+r^2}+1}
+ >\frac{49}{100}r^2;
+\]
+indeed
+\[
+ \sqrt{1+\tau^2}=\frac{20}{\sqrt{399}}<\frac{51}{50},
+ \qquad \frac{101}{50}<\frac{100}{49}.
+\]
+It is therefore enough to prove positivity of
+\[
+ G(r)=\frac{49}{100}r^2
+ -2\tau\{(1-\rho)r-\rho\}.
+\]
+This function is decreasing on \([23/577,\tau]\), because
+\[
+ G'(r)\leq\tau\left(\frac{98}{100}-2(1-\rho)\right)<0.
+\]
+At the right endpoint,
+\[
+ G(\tau)
+ =-\frac{43}{11970}+\frac{23}{300\sqrt{399}}
+ >-\frac{43}{11970}+\frac{23}{6000}
+ =\frac{577}{2394000}>0.
+\]
+This proves \eqref{eq:domino-low-horizontal-two-support}.
+\end{proof}
+
+\begin{lemma}[A low upper horizontal dimer caps the phase]
+\label{lem:domino-top-parallel-dimer-cap}
+Retain \(d,\rho,h\) from
+Lemma~\ref{lem:domino-low-horizontal-two-support}, and put \(L=6d\).
+Let \(P\cdot e_y=s+4d\).  Suppose two interior-disjoint unit squares
+\(H,C\subset[0,L]^2\) own, at depth at least \(\rho\),
+\[
+ H:\ \{P,P+de_x\},\qquad
+ C:\ \{P-de_x+de_y,P+de_y\}.
+\]
+If \(C\) has reduced tilt at most
+\(\eta_0=\arcsin(1/20)\), then
+\begin{equation}\label{eq:domino-top-parallel-phase-cap}
+ s\leq2d-1-\rho=\frac{297}{600}.
+\end{equation}
+There is no tilt restriction on \(H\).
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+ M_H=P+\frac d2e_x,\qquad
+ M_C=P-\frac d2e_x+de_y,
+\]
+and write \(z_i=M_i+e_i\).  Let \(n\) be a separating frame axis
+directed from \(H\) to \(C\).  Endpoint-depth cancellation at
+\(P\in H\) and \(P+de_y\in C\) gives
+\[
+ d(n\cdot e_y)\geq2\rho.
+\]
+Thus \(n_y>0\); normalize it as
+\[
+ n=n_y(te_x+e_y).
+\]
+Denote the square support functions by \(r_i\), and the support functions
+of their depth-eroded dimer center-error boxes by \(E_i\).
+
+For the arbitrary horizontal-dimer owner \(H\),
+\begin{equation}\label{eq:top-parallel-arbitrary-erosion}
+ r_H(te_x+e_y)-E_H(te_x+e_y)
+ \geq\rho\sqrt{1+t^2}+\frac d2|t|.
+\end{equation}
+Indeed, in any square frame \(u,v\), the exact difference of the two
+supports is
+\[
+ \rho\{|w\cdot u|+|w\cdot v|\}
+ +\frac d2\{|u\cdot e_x||w\cdot u|
+             +|v\cdot e_x||w\cdot v|\},
+ \qquad w=te_x+e_y.
+\]
+The first brace is at least \(\lVert w\rVert_2\), and the second is at
+least \(|w\cdot e_x|=|t|\).
+
+Write
+\[
+ p=\cos\beta+\sin\beta
+\]
+for the unsigned reduced tilt \(\beta\) of \(C\).  The rotation operator
+norm and the horizontal-dimer inset give
+\[
+ r_C(te_x+e_y)\geq\frac{1+|t|}{2p},\qquad
+ |e_C\cdot e_x|\leq X:=hp-\frac d2.
+\]
+Since \(M_C-M_H=-de_x+de_y\), separation followed by
+\eqref{eq:top-parallel-arbitrary-erosion} yields
+\[
+ e_C\cdot e_y\geq
+ \rho\sqrt{1+t^2}+\frac d2|t|
+ +\frac{1+|t|}{2p}+d(t-1)-|t|X.
+\]
+The top wall gives
+\[
+ s+5d+e_C\cdot e_y+\frac p2\leq6d.
+\]
+After substitution, \eqref{eq:domino-top-parallel-phase-cap} follows
+once
+\begin{equation}\label{eq:top-parallel-scalar}
+ C_p+|t|\left(\frac1{2p}+d-hp\right)+dt
+ +\rho\{\sqrt{1+t^2}-1\}\geq0,
+ \qquad C_p=\frac{(p-1)^2}{2p}.
+\end{equation}
+For \(t\geq0\), the total linear coefficient is
+\[
+ \frac1{2p}+2d-hp>0.
+\]
+For \(t=-v\leq0\), the left side of
+\eqref{eq:top-parallel-scalar} is exactly
+\[
+ C_p+v\left(\frac1{2p}-hp\right)
+ +\rho\{\sqrt{1+v^2}-1\},
+\]
+the sign-safe scalar already proved in
+Lemma~\ref{lem:domino-left-wall-mixed-dimer}.  This proves the phase cap.
+\end{proof}
+
+\begin{lemma}[A low bottom mixed chain]
+\label{lem:domino-bottom-low-mixed-chain}
+Retain \(d,\rho,\eta_0\) from
+Lemma~\ref{lem:domino-top-parallel-dimer-cap}, and put
+\[
+ P_{ij}=q+d(i,j).
+\]
+Suppose three pairwise interior-disjoint unit squares
+\(A,B,C\subset[0,6d]^2\) own, at depth at least \(\rho\),
+\[
+ A:\ \{P_{00},P_{10}\},\qquad
+ B:\ \{P_{11},P_{21}\},\qquad
+ C:\ \{P_{12},P_{13}\},
+\]
+and all three reduced tilts are at most \(\eta_0\).  Then
+\begin{equation}\label{eq:domino-bottom-low-mixed-phase-floor}
+ q_y\geq\frac{101}{200}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose signed reduced angles
+\(\alpha,\beta,\gamma\in[-\eta_0,\eta_0]\), and put
+\[
+ a=\tan\alpha,\qquad b=\tan\beta,\qquad c=\tan\gamma.
+\]
+Let \(E_x^H,E_x^V\) denote the center-error supports for a
+depth-\(\rho\) horizontal or vertical dimer owned by the square of signed
+slope \(x\), and retain \(S_x,p_x\) from
+Lemma~\ref{lem:domino-low-horizontal-two-support}.
+
+For either adjacent pair, endpoint-depth cancellation at the two
+same-\(x\) displayed points shows that an upward-directed unit separator
+has vertical component at least \(1/10\).  A low near-horizontal frame
+axis has vertical component at most \(1/20\), so it cannot supply either
+separator.  After normalizing the vertical component to one, the two
+separator slopes therefore satisfy
+\[
+ t\in\{-a,-b\},\qquad u\in\{-b,-c\}.
+\]
+The three dimer midpoints relative to \(q\) are
+\[
+ M_A=\left(\frac d2,0\right),\qquad
+ M_B=\left(\frac{3d}{2},d\right),\qquad
+ M_C=\left(d,\frac{5d}{2}\right).
+\]
+The bottom wall, the two separation inequalities, and minimization of
+the three independent center errors give the exact two-separator dual
+\begin{align}
+ q_y\geq B(t,u):={}&\frac{p_a}{2}
+ +S_a(t)+S_b(t)+S_b(u)+S_c(u)
+ -\frac{5d}{2}-dt+\frac d2u\notag\\
+ &-E^H_a(te_x)-E^H_b((u-t)e_x)
+ -E^V_c(ue_x+e_y).
+ \label{eq:bottom-low-mixed-master}
+\end{align}
+For clarity, this is obtained by adding the two normalized separation
+inequalities.  Their midpoint contributions sum to
+\[
+ \frac{5d}{2}+dt-\frac d2u,
+\]
+and the remaining error coefficients are
+\(te_x\), \((u-t)e_x\), and \(-ue_x-e_y\), respectively.
+
+For a horizontal dimer,
+\[
+ E_x^H(ve_x)=|v|X_x.
+\]
+For the vertical dimer of \(C\), arbitrary-frame erosion gives
+\begin{equation}\label{eq:bottom-vertical-erosion}
+ S_c(u)-E^V_c(ue_x+e_y)
+ \geq\frac d2+\rho\sqrt{1+u^2}.
+\end{equation}
+The proof is the coordinate-swapped version of
+\eqref{eq:top-parallel-arbitrary-erosion}: the dimer term majorizes
+\((d/2)|(ue_x+e_y)\cdot e_y|=d/2\).
+
+Apply Lemma~\ref{lem:domino-low-horizontal-two-support} first to
+the square of slope \(a\), with slopes \(0,t\), noting that
+\(S_a(0)=p_a/2\), and then to the square of slope \(b\), with slopes
+\(t,u\).  Together with \eqref{eq:bottom-vertical-erosion},
+\eqref{eq:bottom-low-mixed-master} gives
+\begin{align*}
+ q_y\geq{}&2-2d+\rho
+ +\frac d2\{|t|+|u-t|-2t+u\}
+ +\rho\{\sqrt{1+u^2}-1\}.
+\end{align*}
+The braced linear term is
+\[
+ (|t|-t)+(|u-t|+u-t)\geq0.
+\]
+Consequently
+\[
+ q_y\geq2-2d+\rho=\frac{101}{200},
+\]
+as claimed.
+\end{proof}
+
+\begin{corollary}[The upper pressure pair is impossible]
+\label{cor:domino-upper-pressure-pair-impossible}
+Under the hypotheses of
+Corollary~\ref{cor:domino-corridor-eliminates-central-pairs}, one cannot
+have
+\[
+ Y=\{8,9\}.
+\]
+Together with
+Corollary~\ref{cor:domino-corner-excludes-first-outer-pattern}, this
+leaves only three exact-four patterns:
+\[
+ Y=\{7,16\},\qquad
+ X\in\bigl\{\{1,3\},\{1,4\},\{4,10\}\bigr\}.
+\]
+Every one of the four high owners in these patterns has reduced tilt at
+least \(\arcsin(1/10)\).
+\end{corollary}
+
+\begin{proof}
+If \(Y=\{8,9\}\), then \(Q_7,Q_6,Q_{15},Q_5\) are all low.  Apply
+Lemma~\ref{lem:domino-bottom-low-mixed-chain} to
+\[
+ A=Q_7(P_{00},P_{10}),\qquad
+ B=Q_6(P_{11},P_{21}),\qquad
+ C=Q_{15}(P_{12},P_{13}).
+\]
+It gives
+\[
+ q_y\geq\frac{101}{200}=\frac{303}{600}.
+\]
+Apply Lemma~\ref{lem:domino-top-parallel-dimer-cap} with
+\[
+ P=P_{14},\qquad
+ H=Q_8(P_{14},P_{24}),\qquad
+ C=Q_5(P_{05},P_{15}).
+\]
+Here \(P_{14}\cdot e_y=q_y+4d\), so the lemma gives
+\[
+ q_y\leq\frac{297}{600},
+\]
+a contradiction.  The three-pattern list follows by combining this
+exclusion with
+Corollary~\ref{cor:domino-corner-excludes-first-outer-pattern}; its angle
+assertion comes from
+Corollary~\ref{cor:domino-corridor-eliminates-central-pairs}.
+\end{proof}
+
 \begin{remark}[Why the robust statement must retain the signed chart]
 \label{rem:five-owner-no-unconditional-epsilon}
 There is no \(\epsilon>0\) for which merely assuming
@@ -7611,7 +7947,12 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   selected, leaving eight exact-four patterns whose four owners all reach
   \(\arcsin(1/10)\); signed bottom-pair chirality and a phase-capped corner
   dual then exclude the combination
-  \((X,Y)=(\{0,12\},\{7,16\})\), leaving seven patterns;
+  \((X,Y)=(\{0,12\},\{7,16\})\); an exact two-support erosion inequality
+  next forces
+  \(q_y\geq303/600>297/600\geq q_y\) whenever \(Y=\{8,9\}\), leaving only
+  the three patterns
+  \(Y=\{7,16\}\),
+  \(X\in\{\{1,3\},\{1,4\},\{4,10\}\}\);
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -7651,7 +7992,10 @@ hypergraph first leaves fifteen explicit patterns.  The central ring is
 locally realizable, but the new wall-to-corridor phase clash eliminates
 either central pressure pair, leaving eight patterns; all four tilted owners
 in those patterns reach \(\arcsin(1/10)\).  The signed-corner argument then
-eliminates \((X,Y)=(\{0,12\},\{7,16\})\), so seven exact-four patterns remain.
+eliminates \((X,Y)=(\{0,12\},\{7,16\})\), while a separate bottom-chain and
+top-wall phase clash eliminates \(Y=\{8,9\}\) outright.  Hence only three
+exact-four patterns remain, all with \(Y=\{7,16\}\) and
+\(X\in\{\{1,3\},\{1,4\},\{4,10\}\}\).
 The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
