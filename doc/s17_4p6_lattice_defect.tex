@@ -7294,6 +7294,341 @@ the low set \(\{5,7,13,14,15\}\) and high set \(\{6,8,9\}\), proving every
 claim.
 \end{proof}
 
+The countermodel leaves room for a horizontal-triple owner to couple to
+the common \(V_1\) backbone.  One signed coupling has a short exact dual.
+Its useful feature is that the third angle disappears from the final
+bound, so the conclusion does not require an angle subdivision.
+
+\begin{proposition}[A positive ordered \(V_1\) chart forces
+\(q_x>3/10\)]
+\label{prop:domino-v1-positive-ordered-phase-floor}
+Put
+\[
+ d=\frac{23}{30},\qquad
+ \rho=\frac{23}{600},\qquad
+ h=\frac12-\rho,\qquad
+ \eta_0=\arcsin\frac1{20},
+\]
+and \(P_{ij}=q+d(i,j)\).  For a signed reduced angle \(t\), write
+\[
+ u_t=(\cos t,\sin t),
+ \qquad
+ v_t=(-\sin t,\cos t).
+\]
+Consider the three displayed owners
+\[
+ A=Q_{12}(P_{03},P_{04}),\qquad
+ B=Q_{15}(P_{12},P_{13}),\qquad
+ R=Q_8(P_{14},P_{24})
+\]
+with respective signed frames
+\((u_a,v_a),(u_b,v_b),(u_g,v_g)\).  Suppose that
+\begin{equation}\label{eq:domino-v1-positive-ordered-angle-chart}
+ \eta_0\leq a\leq g\leq\frac\pi4,
+ \qquad |b|\leq\eta_0.
+\end{equation}
+Assume the three squares lie in \([0,6d]^2\), their displayed incidences
+have owner-boundary depth at least \(\rho\), and the following signed
+alternatives hold:
+\begin{enumerate}
+\item a separating axis directed from \(A\) to \(B\) is \(-v_a\);
+\item a separating axis directed from \(A\) to \(R\) is \(u_a\); and
+\item \(B\) misses \(P_{22}\) through its \(+u_b\) face, in the weak form
+\[
+ (P_{22}-z_B)\mathbin{\cdot}u_b\geq\frac12.
+\]
+\end{enumerate}
+Then
+\[
+ q_x>\frac3{10}.
+\]
+No choice of separating axis between \(B\) and \(R\) is required.
+\end{proposition}
+
+\begin{proof}
+Use the abbreviations
+\[
+ s=\sin a,\quad c=\cos a,\quad
+ y=\sin b,\quad C=\cos b,\quad
+ S=\sin(a-b),\quad D=\cos(a-b),
+\]
+and put
+\[
+ p=\sin(g-a),\qquad r=\cos(g-a).
+\]
+All these quantities except possibly \(y\) are nonnegative, and \(D>0\).
+
+We first extract a necessary two-owner feasibility inequality.  The
+\(-v_a\)-face depth at \(P_{03}\), followed by the \(A\)-to-\(B\)
+separator, gives
+\begin{equation}\label{eq:domino-v1-positive-va-upper}
+ (z_B-q)\mathbin{\cdot}v_a
+ \leq-\rho+3dc-\frac{S+D}{2}.
+\end{equation}
+Set
+\[
+ X=(z_B-q)\mathbin{\cdot}u_b,
+ \qquad
+ Y=(z_B-q)\mathbin{\cdot}v_b.
+\]
+The specified miss and the \(+v_b\)-face depth at \(P_{13}\) say
+\[
+ X\leq2d(C+y)-\frac12,
+ \qquad
+ Y\geq-h+d(-y+3C).
+\]
+Since \(v_a=-Su_b+Dv_b\), these inequalities lower-bound the left side of
+\eqref{eq:domino-v1-positive-va-upper}.  Subtracting that lower bound
+from the right side, and simplifying, gives the necessary condition
+\begin{equation}\label{eq:domino-v1-positive-G}
+ G(a,b):=d\{s+S(C-y)\}-S-\rho(1+D)\geq0.
+\end{equation}
+
+The phase lower bound is a seven-row Farkas sum.  Write every row as
+\(L\leq R\); the rows and their nonnegative multipliers are
+\begin{equation}\label{eq:domino-v1-positive-seven-row-dual}
+\begin{array}{c|c}
+L\leq R&\text{multiplier}\\ \hline
+-z_A\cdot e_x\leq-(c+s)/2&1\\
+(z_A-z_B)\cdot(-v_a)\leq-[1+(S+D)]/2&s\\
+(z_A-z_R)\cdot u_a\leq-[1+(p+r)]/2&c\\
+(z_B-q)\cdot u_b\leq2d(C+y)-1/2&sS\\
+(q-z_B)\cdot v_b\leq h-d(-y+3C)&sD\\
+(z_R-q)\cdot u_g\leq h+d(\cos g+4\sin g)&cr\\
+(q-z_R)\cdot v_g\leq h-d(-\sin g+4\cos g)&cp
+\end{array}
+\end{equation}
+The first row is the left wall of \(A\); the next two are the specified
+separators; and the last four are the stated miss and endpoint-depth
+inequalities.  The center coefficients vanish by
+\begin{align*}
+ -e_x+s(-v_a)+cu_a&=0,\\
+ sv_a+sS u_b-sD v_b&=0,\\
+ -cu_a+cru_g-cpv_g&=0.
+\end{align*}
+The remaining coefficient of \(q\) is
+\[
+ -sS u_b+sD v_b-cru_g+cpv_g=-e_x.
+\]
+Consequently the weighted sum is \(q_x\geq F_0(a,b,g)\), where
+\begin{align}
+ F_0={}&\frac{c+s}{2}
+ +s\left\{\frac12+\frac{S+D}{2}\right\}
+ +c\left\{\frac12+\frac{p+r}{2}\right\}\notag\\
+ &-sS\left\{2d(C+y)-\frac12\right\}
+ -sD\{h-d(-y+3C)\}\notag\\
+ &-cr\{h+d(\cos g+4\sin g)\}
+ -cp\{h-d(-\sin g+4\cos g)\}.
+ \label{eq:domino-v1-positive-F0}
+\end{align}
+
+Here is the key collapse.  Rotation through \(g-a\) gives the exact
+identity
+\begin{equation}\label{eq:domino-v1-positive-g-collapse}
+ r(\cos g+4\sin g)+p(\sin g-4\cos g)=c+4s.
+\end{equation}
+Since \(1/2-h=\rho\), equation
+\eqref{eq:domino-v1-positive-F0} therefore becomes
+\begin{equation}\label{eq:domino-v1-positive-F0-Q}
+ F_0(a,b,g)=Q(a,b)+\rho c\{p+r-1\},
+\end{equation}
+where
+\begin{align}
+ Q(a,b)={}&c+s-dc^2-4dcs+\rho(c+sD)\notag\\
+ &+sS\{1-2d(C+y)\}+dsD(3C-y).
+ \label{eq:domino-v1-positive-Q}
+\end{align}
+On the angle chart
+\eqref{eq:domino-v1-positive-ordered-angle-chart}, \(p,r\geq0\) and
+\((p+r)^2=1+2pr\geq1\).  Thus
+\begin{equation}\label{eq:domino-v1-positive-phase-min}
+ q_x\geq F_0(a,b,g)\geq Q(a,b),
+\end{equation}
+with the smallest dual bound at \(g=a\).  In particular the
+\(B\)-to-\(R\) separator, which would carry the second endpoint of an
+affine multiplier family, is unnecessary.
+
+It remains to prove a compact two-angle inequality.  Put
+\[
+ a_0=\arcsin\frac18,
+ \qquad
+ A_0=\arctan\frac38.
+\]
+First, \eqref{eq:domino-v1-positive-G} forces \(a>a_0\).  Indeed, suppose
+\(a\leq a_0\).  On
+\(\eta_0\leq a\leq a_0\), \(|b|\leq\eta_0\), one has
+\[
+ 0\leq S<\frac7{40},\qquad D>\frac{49}{50},\qquad
+ \frac9{10}<C-y\leq\frac{21}{20},\qquad C+y\leq\frac{21}{20}.
+\]
+For example,
+\[
+ S\leq\sin(a_0+\eta_0)
+ =\frac{\sqrt{399}+\sqrt{63}}{160}<\frac7{40},
+\]
+and the displayed bound on \(D\) follows by squaring.  Differentiating
+\eqref{eq:domino-v1-positive-G} gives
+\begin{align*}
+ G_a&=dc+D\{d(C-y)-1\}+\rho S
+ >\frac{23}{30}\frac78-\frac{31}{100}>0,\\
+ G_b&=D\{1-d(C-y)\}-S\{d(C+y)+\rho\}\\
+ &>\frac{49}{50}\frac{39}{200}
+   -\frac7{40}\frac{253}{300}
+ =\frac{2611}{60000}>0.
+\end{align*}
+Hence \(G(a,b)\leq G(a_0,\eta_0)\).  Direct exact evaluation gives
+\begin{equation}\label{eq:domino-v1-positive-G-endpoint}
+ G(a_0,\eta_0)
+ =\frac{14674+623\sqrt{63}-623\sqrt{399}-46\sqrt{25137}}
+ {96000}<0.
+\end{equation}
+For the sign, use
+\[
+ \sqrt{63}<\frac{7938}{1000},
+ \qquad \sqrt{399}>\frac{1997}{100},
+ \qquad \sqrt{25137}>\frac{317}{2};
+\]
+these replace the numerator in
+\eqref{eq:domino-v1-positive-G-endpoint} by the strict upper bound
+\(-14117/125\).  This contradicts \(G\geq0\), proving \(a>a_0\).
+
+The exact left-wall dimer bound
+\eqref{eq:bottom-high-wall-function}, with the coordinates interchanged,
+is
+\begin{equation}\label{eq:domino-v1-positive-W}
+ q_x\geq W(a):=\rho(c+s)+dsc.
+\end{equation}
+The function \(W\) is increasing on \([0,\pi/4]\), and
+\begin{equation}\label{eq:domino-v1-positive-W-endpoint}
+ W(A_0)=\frac{253}{600\sqrt{73}}+\frac{92}{365}
+ >\frac3{10}+\frac{409}{376680};
+\end{equation}
+the last inequality uses \(\sqrt{73}<43/5\).  We may therefore assume
+\begin{equation}\label{eq:domino-v1-positive-compact-a-range}
+ a_0<a<A_0.
+\end{equation}
+
+We next show that \(Q\) is increasing in \(a\) throughout this rectangle.
+With \(T=2a-b\), differentiation of
+\eqref{eq:domino-v1-positive-Q} gives
+\begin{align}
+ Q_a={}&c-s+2dsc-4d(c^2-s^2)-\rho s\notag\\
+ &+\{\rho+d(3C-y)\}\cos T
+  +\{1-2d(C+y)\}\sin T,
+ \label{eq:domino-v1-positive-Qa}\\
+ Q_{ab}={}&\{d(C-y)-1\}\cos T
+ +\{\rho+d(C+y)\}\sin T.
+ \label{eq:domino-v1-positive-Qab}
+\end{align}
+On \eqref{eq:domino-v1-positive-compact-a-range}, exact evaluation at
+\(T=2A_0+\eta_0\) gives the required uniform bounds.  Indeed
+\[
+ 0<T<2A_0+\eta_0<\frac34+\frac{51}{1000}<1<\frac\pi2,
+\]
+where \(\arctan x<x\), and hence
+\[
+ \sin T<\frac{48\sqrt{399}+55}{1460}<\frac{139}{200},
+ \qquad
+ \cos T>\frac{55\sqrt{399}-48}{1460}>\frac7{10}.
+\]
+Also
+\[
+ -\frac{31}{100}\leq d(C-y)-1\leq-\frac{39}{200},
+ \qquad
+ 0<\rho+d(C+y)\leq\frac{253}{300}.
+\]
+It follows from \eqref{eq:domino-v1-positive-Qab} that
+\begin{equation}\label{eq:domino-v1-positive-Qab-bound}
+ -\frac{31}{100}<Q_{ab}
+ < -\frac{39}{200}\frac7{10}
+   +\frac{253}{300}\frac{139}{200}
+ =\frac{26977}{60000}<\frac9{20}.
+\end{equation}
+Moreover
+\begin{equation}\label{eq:domino-v1-positive-eta-upper}
+ \eta_0<\frac1{\sqrt{399}}<\frac{51}{1000}.
+\end{equation}
+The first comparison follows by integrating the derivative of arcsine on
+\([0,1/20]\).
+
+Put \(f(a)=Q_a(a,0)\).  Equation
+\eqref{eq:domino-v1-positive-Qa} simplifies to
+\begin{equation}\label{eq:domino-v1-positive-f}
+ f(a)=c-\frac{623}{600}s+\frac7{15}sc
+      -\frac{437}{600}\cos(2a).
+\end{equation}
+Its derivatives are
+\begin{align*}
+ f'(a)&=-s-\frac{623}{600}c+\frac7{15}\cos(2a)
+       +\frac{437}{300}\sin(2a),\\
+ f''(a)&=-c+\frac{623}{600}s-\frac{14}{15}\sin(2a)
+       +\frac{437}{150}\cos(2a).
+\end{align*}
+Since \(\sin(2a)<2/3\) and \(\cos(2a)>3/4\) on the compact range,
+\[
+ f''(a)>-1-\frac{28}{45}+\frac{437}{200}>0.
+\]
+Thus \(f'\) is increasing.  At the right endpoint,
+\begin{align*}
+ f'(A_0)
+ &=-\frac{848}{75\sqrt{73}}+\frac{7169}{5475}
+ <-\frac{848}{645}+\frac{7169}{5475}<0,\\
+ f(A_0)
+ &=\frac{977}{200\sqrt{73}}+\frac{56}{365}-\frac{4807}{8760}
+ >\frac{32527}{188340}>\frac{17}{100}.
+\end{align*}
+Hence \(f\) is decreasing and remains above \(17/100\).  Combining this
+with \eqref{eq:domino-v1-positive-Qab-bound} and
+\eqref{eq:domino-v1-positive-eta-upper} yields the uniform derivative
+bound
+\begin{equation}\label{eq:domino-v1-positive-Qa-lower}
+ Q_a(a,b)>\frac{17}{100}-\frac9{20}\frac{51}{1000}
+ =\frac{2941}{20000}>0.
+\end{equation}
+
+Finally, at \(a=a_0\), direct differentiation in \(b\) gives
+\begin{equation}\label{eq:domino-v1-positive-Qb}
+ Q_b=s\bigl[\{\rho+d(C+y)\}S+\{d(C-y)-1\}D\bigr].
+\end{equation}
+The same \(S,D,C,y\) bounds used above make the bracket strictly smaller
+than
+\[
+ \frac{253}{300}\frac7{40}
+ -\frac{39}{200}\frac{49}{50}
+ =-\frac{2611}{60000}.
+\]
+Thus \(Q(a_0,b)\) decreases with \(b\).  Since \(a>a_0\), equation
+\eqref{eq:domino-v1-positive-Qa-lower} now gives
+\begin{equation}\label{eq:domino-v1-positive-Q-endpoint}
+ \begin{split}
+ Q(a,b)&>Q(a_0,b)\geq Q(a_0,\eta_0)\\
+ &=\frac{-501954+89857\sqrt{63}+623\sqrt{399}
+              +46\sqrt{25137}}{768000}>\frac3{10}.
+ \end{split}
+\end{equation}
+For the final sign, subtracting \(3/10\) changes the numerator constant to
+\(-732354\).  The exact lower bounds
+\[
+ \sqrt{63}>\frac{7937}{1000},
+ \qquad \sqrt{399}>\frac{1997}{100},
+ \qquad \sqrt{25137}>\frac{317}{2}
+\]
+give the positive lower bound \(573319/1000\) for that numerator.
+Equations \eqref{eq:domino-v1-positive-phase-min},
+\eqref{eq:domino-v1-positive-W-endpoint}, and
+\eqref{eq:domino-v1-positive-Q-endpoint} prove \(q_x>3/10\).
+
+The standard-library checker
+\begin{center}
+\path{scripts/check_s17_v1_positive_phase_dual.py}
+\end{center}
+expands all vector and trigonometric identities in the quotient ring
+\(s^2+c^2=y^2+C^2=p^2+r^2=1\), differentiates \(G\) and \(Q\)
+symbolically, evaluates the two algebraic endpoints in
+\(\mathbb Q(\sqrt{63},\sqrt{399})\), and verifies every displayed rational
+comparison by exact integer arithmetic.
+\end{proof}
+
 \begin{remark}[Why the robust statement must retain the signed chart]
 \label{rem:five-owner-no-unconditional-epsilon}
 There is no \(\epsilon>0\) for which merely assuming
