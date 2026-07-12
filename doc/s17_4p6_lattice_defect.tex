@@ -216,8 +216,12 @@ seventh physical owner or a longer global chain.  A new center-envelope
 charge does reach such an owner locally: throughout an explicit
 \(1/20\)-neighborhood of that model, the inscribed disks of \(Q_2,Q_{10}\)
 cover every low-tilt center position for \(Q_1\), forcing \(Q_1\) beyond
-\(\arcsin(1/20)\).  What remains is a chart-entry theorem forcing this
-neighborhood, or an equally strong alternative in the other charts.
+\(\arcsin(1/20)\).  A complementary sixteen-branch Farkas certificate
+removes all center localization when the three surrounding frames are held
+at their exact chart values: even an axis-parallel \(Q_1\) is then
+impossible using only four deep dimers, walls, and two pair separations.
+What remains is a chart-entry theorem forcing one of these robust center or
+frame neighborhoods, or an equally strong alternative in the other charts.
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -8021,7 +8025,98 @@ Thus \(Q_1\) would overlap the interior of \(Q_2\) or \(Q_{10}\), a
 contradiction.
 \end{proof}
 
-\begin{remark}[The missing chart-entry step]
+\begin{proposition}[A center-free fixed-frame obstruction for \(Q_1\)]
+\label{prop:domino-q1-fixed-frame-farkas-obstruction}
+Put
+\[
+ a=\frac{7\sqrt3-4\sqrt2}{18},
+ \qquad
+ c=\frac{7+4\sqrt6}{18}.
+\]
+Consider the four frames
+\begin{align*}
+ (u_1,v_1)&=(e_x,e_y),\\
+ (u_2,v_2)&=
+ \left(\left(\frac{\sqrt3}{2},\frac12\right),
+       \left(-\frac12,\frac{\sqrt3}{2}\right)\right),\\
+ (u_{10},v_{10})&=
+ \left(\left(\frac{\sqrt{99}}{10},\frac1{10}\right),
+       \left(-\frac1{10},\frac{\sqrt{99}}{10}\right)\right),\\
+ (u_{12},v_{12})&=((c,-a),(a,c)).
+\end{align*}
+There is no ordinary phase \(q\in[0,d]^2\) and no four unit squares in the
+side-\(L\) container with these frames such that
+\begin{enumerate}
+\item \(Q_1,Q_2,Q_{10},Q_{12}\) own, respectively, the displayed dimers
+\[
+ (P_{42},P_{43}),\quad(P_{31},P_{32}),\quad
+ (P_{53},P_{54}),\quad(P_{03},P_{04})
+\]
+at depth at least \(\rho\); and
+\item \(Q_1\) is interior-disjoint from both \(Q_2\) and \(Q_{10}\).
+\end{enumerate}
+No nonowner grid-point miss, active-core face equality, or separation among
+the other owner pairs is needed.
+\end{proposition}
+
+\begin{proof}
+The displayed formulas are exact orthonormal frames.  The only non-obvious
+identity is
+\[
+ a^2+c^2
+ =\frac{179-56\sqrt6+145+56\sqrt6}{324}=1.
+\]
+Write the ten phase and center coordinates as
+\[
+ x=(q_x,q_y,z_{1,x},z_{1,y},z_{2,x},z_{2,y},
+ z_{10,x},z_{10,y},z_{12,x},z_{12,y}).
+\]
+They lie in the box
+\[
+ \mathcal B=[0,d]^2\times[0,L]^8.
+\]
+All wall and depth conditions are affine inequalities in \(x\), with
+coefficients in \(\mathbb Q(\sqrt2,\sqrt3,\sqrt{11})\).
+
+For either of the pairs \((Q_1,Q_2)\), \((Q_1,Q_{10})\), the
+separating-axis theorem leaves the four frame axes supplied by the two
+owners.  The owned dimer midpoints are strict interior points, so their
+projection order fixes the sign of each candidate axis.  Thus the two pair
+separations give exactly \(4\cdot4=16\) affine branches.
+
+The checker
+\begin{center}
+\path{scripts/check_s17_q1_fixed_frame_axis.py}
+\end{center}
+stores a nonnegative rational Farkas vector for every branch.  If
+\(m_r(x)\geq0\) are the selected wall, depth, and separator margins, it
+forms
+\[
+ M(x)=\sum_r\lambda_rm_r(x)=K+\sum_k C_kx_k,
+ \qquad \lambda_r>0.
+\]
+Every radical coefficient is enclosed outwardly.  Because every coordinate
+of \(x\) has lower bound zero, the script bounds the whole box conservatively by
+\[
+ \sup_{x\in\mathcal B}M(x)
+ \leq K^++\sum_k U_k\max\{0,C_k^+\},
+\]
+where \(U_k\) is the corresponding coordinate upper bound.  This explicitly
+absorbs the tiny coefficient residuals caused by rationalizing the Farkas
+weights; no numerical cancellation is assumed.
+
+All sixteen upper bounds are strictly negative.  After division by total
+Farkas weight, the weakest is the branch in which \(Q_2\) supplies \(u_2\)
+for the \(Q_1\)--\(Q_2\) separator and \(Q_{10}\) supplies \(u_{10}\) for
+the \(Q_1\)--\(Q_{10}\) separator:
+\[
+ -0.01342118319244\ldots .
+\]
+A feasible branch would instead make its nonnegative weighted margin sum at
+least zero.  This contradiction exhausts the separating-axis alternative.
+\end{proof}
+
+\begin{remark}[The two missing chart-entry steps]
 \label{rem:domino-q1-disk-charge-chart-entry}
 Proposition~\ref{prop:domino-q1-robust-disk-envelope-charge} is a robust
 implication, not yet a localization theorem.  Balanced stress for
@@ -8029,9 +8124,21 @@ implication, not yet a localization theorem.  Balanced stress for
 \(z_2,z_{10}\) into
 \eqref{eq:domino-q1-disk-charge-neighborhood}; the local core models in
 Theorem~\ref{thm:domino-every-triple-local-balanced-core} include distant
-near-axis charts.  A completion can use the new charge by proving entry into
-this neighborhood from the full nonowner misses and separator chain, or by
-showing that every alternative chart has an equally strong outward charge.
+near-axis charts.  A completion can use the disk charge by proving entry
+into this center neighborhood from the full nonowner misses and separator
+chain, or by showing that every alternative chart has an equally strong
+outward charge.
+
+Proposition~\ref{prop:domino-q1-fixed-frame-farkas-obstruction} is
+complementary: it lets all four centers and the phase vary freely, but fixes
+three nonaxis frames and makes \(Q_1\) exactly axis-parallel.  Those frame
+hypotheses also do not follow from balanced stress alone.  In fact
+\(\{2,5,12\}\) has one of the rational near-axis core templates in
+Theorem~\ref{thm:domino-every-triple-local-balanced-core}, and the
+corresponding four-owner system admits low-\(Q_1\) charts.  Thus the next
+finite target is an orientation chart-entry theorem: force the three frames
+above, with a quantitative neighborhood, or attach an alternative
+separator/wall charge to every other signed-angle chart.
 \end{remark}
 
 \begin{lemma}[Every label pair has a local antipodal-core model]
@@ -9879,6 +9986,78 @@ all pair distances and every instance of
 in a square of side \(3.35\).  The inequality must therefore be coupled to
 owner cells or to common frames; it cannot replace that missing step.
 
+\begin{remark}[Even seventeen high insets survive the center relaxation]
+\label{rem:all-high-center-relaxation}
+The obstruction remains after adding the high-owner wall inset to all the
+orientation-blind center constraints retained here.  Put
+\(\eta_0=\arcsin(1/20)\) and
+\[
+ a=\frac76,\qquad b=\frac78,\qquad x_0=y_0=\frac{11}{20}.
+\]
+For \(j=0,\ldots,4\), take the four points
+\[
+ \left(x_0+ka,y_0+jb\right),\qquad 0\leq k\leq3,
+\]
+when \(j\) is even, and the three points
+\[
+ \left(x_0+\frac a2+ka,y_0+jb\right),\qquad 0\leq k\leq2,
+\]
+when \(j\) is odd.  These are eighteen points in the square
+\([11/20,81/20]^2\), whose side is \(7/2\).
+
+Their minimum pair distance is
+\[
+ m=\sqrt{\left(\frac a2\right)^2+b^2}
+   =\frac{7\sqrt{13}}{24}>1.
+\]
+Indeed, distances below \(a\) occur only between nearest points on
+adjacent rows.  Those edges form a bipartite graph, so every three points
+have one mutual distance at least \(a\) and the other two at least \(m\).
+Every center triangle therefore has perimeter at least
+\[
+ a+2m=\frac76+\frac{7\sqrt{13}}{12}>1+\sqrt5.
+\]
+For the strict comparison, \(12\sqrt5-2>0\) and
+\[
+ (7\sqrt{13})^2=637>
+ 724-48\sqrt5=(12\sqrt5-2)^2,
+\]
+where the middle expression is less than \(628\).
+Moreover, all the points lie in the lattice generated by
+\((7/6,0)\) and \((7/12,7/8)\).  Every noncollinear center triangle
+therefore has area an integer multiple of
+\[
+ \frac12\det\begin{pmatrix}7/6&7/12\\0&7/8\end{pmatrix}
+ =\frac{49}{96}>\frac12.
+\]
+In particular, every non-obtuse triple also satisfies the center-area
+inequality.
+
+The coordinate half-extent at the high threshold is
+\[
+ q(\eta_0)=\frac{\sqrt{399}+1}{40}
+ <\frac{21}{40}<\frac{11}{20}.
+\]
+Thus a sufficiently small common angle above \(\eta_0\) makes every point
+the center of an individually contained unit square, while preserving a
+strict wall margin.  The convex hull of all eighteen points is the
+side-\(7/2\) square, so the hull-area and center-box inequalities hold.
+The boundary support coupling also holds strictly, since
+\[
+ \left(\frac{28}{5}-\frac{\sqrt{399}+1}{20}\right)^2
+ >\left(\frac{91}{20}\right)^2>17.
+\]
+Delete any noncorner point to leave seventeen centers with all the same
+properties.
+
+This is not a square packing: it deliberately discards the actual frames on
+pair separators.  It proves, however, that no argument using only high-owner
+wall insets, incircle distances, the non-obtuse center-area inequality, all
+sharp three-center perimeter inequalities, and the existing hull or support
+filters can exclude even the all-high branch.  The missing information must
+be frame-labelled.
+\end{remark}
+
 \subsection{A transport obstruction for three consecutive defects}
 
 The first global payoff from retaining both frames is a prohibition on long
@@ -11054,8 +11233,12 @@ Two cautions are essential.
   non-obtuse-triple center-area inequality, are too weak: a numerical
   relaxation fits seventeen such centers in a square of side about \(3.3094\).
   Adding every sharp three-center perimeter inequality still leaves a
-  numerical survivor in side \(3.35\).  Frame interaction around stars or
-  cycles is essential.
+  numerical survivor in side \(3.35\).  More decisively,
+  Remark~\ref{rem:all-high-center-relaxation} gives an exact staggered
+  seventeen-center survivor after imposing the wall inset for
+  \emph{every} owner to be above \(\arcsin(1/20)\), together with the hull
+  and boundary-support filters.  Frame interaction around stars or cycles
+  is essential.
   \item Moving or slightly nonuniformizing the original four-line grid cannot
   by itself force different defects.  A single robustly tilted square can
   avoid every such grid whose five gaps are small enough for localization.
@@ -11192,7 +11375,10 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   augmented local subsystem cannot be the contradiction; nevertheless, in
   an explicit \(1/20\)-neighborhood of this chart a center-envelope disk
   charge forces \(Q_1\) to become a seventh moderate owner, isolating a
-  concrete chart-entry target;
+  concrete chart-entry target; independently, at the exact four-frame chart
+  a sixteen-branch Farkas certificate excludes even axis-parallel \(Q_1\)
+  with all centers and the phase free, using only walls, four deep dimers,
+  and two separator pairs;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -11318,7 +11504,12 @@ enter an explicit combined \(1/20\)-neighborhood of that chart, the full
 low-\(Q_1\) dimer-center envelope lies inside two inscribed-disk exclusion
 lenses, forcing \(Q_1\) high.  The unresolved step is now precise: derive
 that localization from the full array, or discharge its complementary
-charts by another global chain.
+charts by another global chain.  The center-free fixed-frame obstruction in
+Proposition~\ref{prop:domino-q1-fixed-frame-farkas-obstruction} gives a
+second entry target: it excludes the axis \(Q_1\) branch without fixing any
+center, but the distant near-axis balanced-core models show that its three
+surrounding frame directions must themselves be forced by additional global
+data.
 The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
