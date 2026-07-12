@@ -1088,6 +1088,169 @@ deliberately leaves a geometric problem: mostly adjacent-double owners in
 neighbouring rows and columns must be made compatible as actual disjoint
 unit squares.
 
+Two exact constraints begin that compatibility analysis.  The first gives
+an orientation-free sign rule for opposite dominoes; the second uses only
+the inscribed disks but already kills six equal edge slots stacked across
+the board.
+
+\begin{lemma}[No inward-facing opposite-edge owners]
+\label{lem:six-line-domino-sign}
+Put \(d=23/30\), and let
+\[
+  P_\pm=(\pm d/2,0),\qquad Q_\pm=(\pm d/2,d).
+\]
+There are no interior-disjoint unit squares \(A,B\), with centers \(a,b\),
+such that
+\[
+  P_\pm\in\operatorname{int}A,\qquad
+  Q_\pm\in\operatorname{int}B,\qquad
+  a_y\geq0,\qquad b_y\leq d.
+\]
+Thus, if two different squares own the opposite horizontal edges of a
+six-line cell, their centers cannot both lie on the cell side of the edges.
+The analogous assertion holds for the two vertical edges.
+\end{lemma}
+
+\begin{proof}
+For a unit square \(C\), let \(r_C(w)\) be its centered support radius in
+the unit direction \(w\).  The separating-axis theorem gives a frame normal
+\(n\) of \(A\) or \(B\), directed from \(A\) to \(B\), such that
+\begin{equation}\label{eq:domino-sign-separation}
+  (b-a)\cdot n\geq r_A(n)+r_B(n)\geq1.
+\end{equation}
+One of the two radii is \(1/2\), and every directional support radius of a
+unit square is at least \(1/2\).  Since the four displayed incidences are
+strict, every lower-edge endpoint has smaller \(n\)-projection than every
+upper-edge endpoint.  After reflecting in the vertical axis, write
+\[
+  n=(-x,y),\qquad y>x\geq0,\qquad x^2+y^2=1.
+\]
+
+Suppose first that \(A\) supplies this axis, and put \(m=(y,x)\).  Write
+\(\alpha=a\cdot n\), \(\beta=a\cdot m\).  Containment of \(P_\pm\) gives
+\[
+  |\alpha|<\frac{1-dx}{2},\qquad
+  |\beta|<\frac{1-dy}{2}.
+\]
+As \(a_y=y\alpha+x\beta\geq0\),
+\begin{equation}\label{eq:domino-sign-alpha}
+  \alpha\geq-\frac{x}{2y}(1-dy).
+\end{equation}
+Every unit square has horizontal support radius at most \(\sqrt2/2\).
+Containment of \(Q_\pm\) therefore gives
+\begin{equation}\label{eq:domino-sign-horizontal-offset}
+  |b_x|<q:=\frac{\sqrt2-d}{2}.
+\end{equation}
+Set \(t=x/y\in[0,1)\).  From \(b_y\leq d\),
+\eqref{eq:domino-sign-alpha}, and
+\eqref{eq:domino-sign-horizontal-offset},
+\begin{equation}\label{eq:domino-sign-F}
+  (b-a)\cdot n
+  \leq
+  \frac t2+
+  \frac{d-(d-1/\sqrt2)t}{\sqrt{1+t^2}}
+  =:F(t).
+\end{equation}
+
+We claim that \(F(t)<1\) throughout \(0\leq t<1\).  At \(t=0\) this is
+\(F(0)=d<1\).  Otherwise both sides are positive when the inequality is
+rearranged before squaring, and
+\begin{align}
+ &(1-t/2)^2(1+t^2)-\{d-(d-1/\sqrt2)t\}^2 \notag\\
+ &\quad=(1-t)\left\{
+   1-d^2+d(d-\sqrt2)t+\frac34t^2-\frac14t^3
+ \right\}.
+ \label{eq:domino-sign-factorization}
+\end{align}
+Here
+\[
+  d(d-\sqrt2)>-\frac12,
+\]
+because this is equivalent to \(979>690\sqrt2\), whose square is
+\(958441>952200\).  The expression in braces in
+\eqref{eq:domino-sign-factorization} is therefore greater than
+\[
+  1-d^2-\frac t2+\frac{t^2}{2}
+  \geq1-d^2-\frac18=\frac{517}{1800}>0.
+\]
+Thus \eqref{eq:domino-sign-F} contradicts
+\eqref{eq:domino-sign-separation}.
+
+If \(B\) supplies the separating axis, reflect the configuration in
+\(y=d/2\) and exchange \(A,B\).  The reflected lower owner supplies the axis
+and satisfies the same center-side hypotheses.  Interchanging the coordinate
+axes proves the vertical assertion.
+\end{proof}
+
+\begin{lemma}[Five-owner capacity of a fixed edge slot]
+\label{lem:six-line-edge-slot-capacity}
+Fix one horizontal edge slot of the six-line grid: its endpoints in every
+row have the same two \(x\)-coordinates, separated by \(d=23/30\).  At most
+five distinct packed squares can own an edge in this slot.  The same holds
+for a fixed vertical edge slot.
+\end{lemma}
+
+\begin{proof}
+Let \(\mu\) be the common horizontal midpoint and let \(z\) be the center of
+an owner.  Its horizontal support radius is at most \(\sqrt2/2\), so strict
+containment of the two endpoints gives
+\[
+  |z_x-\mu|<\frac{\sqrt2-d}{2}.
+\]
+Thus any two such centers have horizontal separation less than
+\(w=\sqrt2-d\).  Every center of a unit square contained in the side-\(23/5\)
+container lies between heights \(1/2\) and \(23/5-1/2\), a total span of
+\(18/5\).  Distinct packed squares have center distance at least \(1\), by
+their inscribed radius-\(1/2\) disks.  On sorting \(k\) distinct owners by
+height, each consecutive vertical gap is therefore greater than
+\[
+  g=\sqrt{1-w^2}.
+\]
+Moreover,
+\[
+  g^2=\frac{23\sqrt2}{15}-\frac{1429}{900}
+  >\frac{503}{900}>
+  \left(\frac{18}{25}\right)^2,
+\]
+where the first strict inequality uses \(\sqrt2>7/5\).  Six owners would
+require vertical span greater than \(5g>18/5\), a contradiction.  The
+vertical statement follows by symmetry.
+\end{proof}
+
+The simple all-horizontal abstract cover above violates the slot-capacity
+lemma.  The two lemmas still do not close the void-free phase at the
+incidence level.  The following more varied owner-label array, with the top
+row first, partitions all thirty-six vertices:
+\[
+\begin{array}{rrrrrr}
+ 5&5&9&9&16&16\\
+ 4&6&6&12&12&15\\
+ 4&3&0&12&11&15\\
+ 2&3&8&8&11&14\\
+ 2&1&8&10&10&14\\
+ 1&1&7&7&13&13
+\end{array}
+\]
+Label \(0\) is a singleton; labels \(1,8,12\) are triples; every other label
+is an adjacent domino.  With the lower-left vertex indexed \((0,0)\), the
+triples are
+\[
+ \{(0,0),(1,0),(1,1)\},\quad
+ \{(2,1),(2,2),(3,2)\},\quad
+ \{(3,3),(3,4),(4,4)\}.
+\]
+Thus
+\[
+  (n_1,n_2,n_3,n_4)=(1,13,3,0),\qquad U=0,\qquad G=3.
+\]
+No elementary cell has both opposite horizontal edges owned, or both
+opposite vertical edges owned.  The fixed-slot counts of distinct owners
+are \((2,1,3,2,2)\) horizontally and \((1,3,2,3,0)\) vertically, so all
+satisfy Lemma~\ref{lem:six-line-edge-slot-capacity}.  This is only an
+abstract incidence countermodel, not a geometric packing, but it proves that
+the two lemmas and the void-free moment bounds need at least one further
+geometric interaction.
+
 The second weighted phase has additional topology.  A square which can miss
 the six-line lattice determines a small rectangle in the phase torus; a
 minimizing one-defect phase either lies close to a large simultaneous loss of
@@ -3074,6 +3237,8 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   clearance split at every shallow singleton;
   \item a five-point sandwich obstruction: the two axial arms on both sides
   of a singleton cannot each coalesce into one owner;
+  \item an exact sign obstruction for owners of opposite cell edges and a
+  five-owner capacity for each fixed horizontal or vertical domino slot;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -3094,13 +3259,14 @@ The most concrete next mathematical target is not a denser unavoidable set.
 It is a completion theorem for the void-free, low-concentration phase.
 The estimate \(3U+G\leq25\) leaves at most eight uncovered vertices and,
 when \(U=8\), at most one triple-weight unit.  Most squares are therefore
-singletons or adjacent doubles on the \(6\times6\) board.  Abstract covers
-show that incidence counting cannot finish: one quad and sixteen horizontal
-dominoes already satisfy every displayed moment bound.  One must prove that
-neighbouring domino owners cannot be realized as actual disjoint unit squares
-inside the common frame, using separator ownership, boundary signs, or a
-short cycle of the exact two-frame inequalities.  This is now a different
-and substantially narrower obstruction than either a fixed unavoidable-set
-search or the stalled continuous branch-and-bound problem.
+singletons or adjacent doubles on the \(6\times6\) board.  The fixed-slot
+capacity removes the simplest cover by one quad and sixteen horizontal
+dominoes, but the displayed \(D^{13}T^3S\) array survives every current
+incidence, sign, and slot-capacity cut.  One must prove that such neighbouring
+owners cannot be realized as actual disjoint unit squares inside the common
+frame, using a short cycle of exact two-frame inequalities or an equally
+global geometric constraint.  This is now a different and substantially
+narrower obstruction than either a fixed unavoidable-set search or the
+stalled continuous branch-and-bound problem.
 
 \end{document}
