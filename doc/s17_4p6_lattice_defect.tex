@@ -137,7 +137,11 @@ fifteen explicit \(5\times3\) label patterns.  Its central four-dimer ring
 has a robust local \(45^\circ\) model, proving that the remaining
 contradiction must use the distal owners or walls.  Doing so forces, in that
 central pattern, three ring tilts above \(1/15\) while retaining the two
-\(\arcsin(1/10)\) tilts.
+\(\arcsin(1/10)\) tilts.  A sharper corridor dual then couples the wall,
+one mixed-dimer transition, and a three-dimer zigzag.  Its exact phase bounds
+\(q\geq163/600\) and \(q\leq157/600\) exclude either central pressure pair.
+Thus only eight exact-four patterns remain, and all four owners in each of
+them reach \(\arcsin(1/10)\).
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -202,7 +206,10 @@ opposite central pairs \(\{Q_6,Q_{11}\}\) and \(\{Q_{15},Q_2\}\).
 The exact-four moderate-tilt branch has only fifteen pressure patterns; a
 strict local model for the central pattern shows why its outer chains cannot
 be discarded, while a radial--tangent face analysis of those chains forces
-three central tilts above \(1/15\).  The missing
+three central tilts above \(1/15\).  Exact mixed-dimer corridor inequalities
+now eliminate both central pressure pairs, reducing the fifteen patterns to
+eight and forcing all four surviving moderate-tilt owners to reach
+\(\arcsin(1/10)\).  The missing
 ingredient is a theorem coupling either owner board to the owners' common
 frames, walls, or separating axes.  Even the sharp
 three-center perimeter inequality does not close the point relaxation, so
@@ -3290,6 +3297,463 @@ Equation~\eqref{eq:left-wall-scalar} now proves
 \eqref{eq:domino-left-wall-phase-bound}.
 \end{proof}
 
+\begin{lemma}[A three-dimer bound from the right wall]
+\label{lem:domino-right-wall-three-dimer}
+Retain
+\[
+ d=\frac{23}{30},\qquad
+ \rho=\frac d{20}=\frac{23}{600},\qquad
+ \eta_0=\arcsin\frac1{20}.
+\]
+Let \(A,B,C\) be pairwise interior-disjoint unit squares contained in
+\([0,6d]^2\).  Suppose that, for some point \(P\),
+\[
+\begin{array}{c|c}
+ \text{owner}&\text{owned vertical dimer}\\ \hline
+ A&\{P,P+de_y\}\\
+ B&\{P+de_x-de_y,P+de_x\}\\
+ C&\{P+2de_x,P+2de_x+de_y\},
+\end{array}
+\]
+and that all six incidences have owner-boundary depth at least \(\rho\).
+If the reduced tilts of \(B,C\) are at most \(\eta_0\), then
+\begin{equation}\label{eq:domino-right-wall-point-bound}
+ P\mathbin{\cdot}e_x\leq6d-2-\rho.
+\end{equation}
+There is no tilt restriction on \(A\).
+\end{lemma}
+
+\begin{proof}
+Put \(h=1/2-\rho\).  For a square \(Q_i\), choose a signed reduced frame
+\[
+ u_i=c_i e_x+s_i e_y,\qquad
+ v_i=-s_i e_x+c_i e_y,
+\]
+where \(c_i>0\).  Let \(M_i\) be the midpoint of its displayed vertical
+dimer and write \(z_i=M_i+e_i\).  Depth at both endpoints gives
+\[
+ |e_i\cdot u_i|\leq h-\frac d2|s_i|,
+ \qquad
+ |e_i\cdot v_i|\leq h-\frac d2c_i.
+\]
+Thus the support function of the possible center error is
+\begin{equation}\label{eq:right-wall-error-support}
+ R_i(w)=
+ \left(h-\frac d2|s_i|\right)|w\cdot u_i|
+ +\left(h-\frac d2c_i\right)|w\cdot v_i|.
+\end{equation}
+Write \(r_i\) for the support radius of the unit square itself.
+
+Choose separating frame axes \(n,m\), directed respectively from
+\(A\) to \(B\) and from \(B\) to \(C\).  Applying the endpoint-depth
+inequalities at the two same-height adjacent owned points gives
+\[
+ dn_x\geq2\rho,\qquad dm_x\geq2\rho.
+\]
+In particular \(n_x,m_x>0\).  Put
+\[
+ t=\frac{n_y}{n_x},\qquad u=\frac{m_y}{m_x}.
+\]
+Since \(n,m\) are unit vectors and \(2\rho/d=1/10\),
+\begin{equation}\label{eq:right-wall-slope-range}
+ |t|,|u|\leq\sqrt{99}.
+\end{equation}
+The near-vertical frame axis of either low square has horizontal component
+at most \(\sin\eta_0=1/20<1/10\), so it cannot supply either separator.
+Consequently the \(B\)--\(C\) separator is longitudinal:
+\begin{equation}\label{eq:right-wall-u-suppliers}
+ u\in\{\tan\beta,\tan\gamma\},
+\end{equation}
+where \(\beta,\gamma\in[-\eta_0,\eta_0]\) are signed tilts of \(B,C\).
+The first separator may instead be supplied by \(A\); no restriction on
+\(t\) beyond \eqref{eq:right-wall-slope-range} will be used.
+
+The three dimer midpoints satisfy
+\[
+ M_B-M_A=d(e_x-e_y),\qquad
+ M_C-M_B=d(e_x+e_y).
+\]
+Divide the two separation inequalities by \(n_x,m_x\), add them, and
+minimize the three independent center errors using
+\eqref{eq:right-wall-error-support}.  This gives
+\begin{align}
+ e_C\cdot e_x\geq\ell:={}&
+ \frac{r_A(n)+r_B(n)}{n_x}
+ +\frac{r_B(m)+r_C(m)}{m_x}
+ -2d+d(t-u)\notag\\
+ &-R_A(e_x+te_y)-|u-t|R_B(e_y)-|u|R_C(e_y).
+ \label{eq:right-wall-dual-lower}
+\end{align}
+This is simply a two-separator linear dual; no pairwise constraint has been
+dropped.
+
+For \(w=e_x+te_y\), subtracting
+\eqref{eq:right-wall-error-support} from the square support gives
+\begin{align}
+ r_A(w)-R_A(w)
+={}&\rho\bigl(|w\cdot u_A|+|w\cdot v_A|\bigr)\notag\\
+ &+\frac d2\bigl(
+ |s_A||w\cdot u_A|+c_A|w\cdot v_A|
+ \bigr)\notag\\
+ \geq{}&\rho\sqrt{1+t^2}+\frac d2|t|.
+ \label{eq:right-wall-arbitrary-owner-erosion}
+\end{align}
+The first estimate is \(\ell^1\geq\ell^2\); the second is the triangle
+inequality applied to \(w\cdot e_y=t\).
+
+We now isolate the only scalar estimate needed below.  Put
+\[
+ \tau=\tan\eta_0=\frac1{\sqrt{399}}.
+\]
+For a signed low-frame slope \(a\in[-\tau,\tau]\), define
+\begin{align}
+ c_a&=\frac1{\sqrt{1+a^2}},&
+ p_a&=c_a(1+|a|),&
+ Y_a&=hp_a-\frac d2,\label{eq:right-wall-low-frame-data}\\
+ S_a(v)&=\frac{c_a}{2}\{1+av+|v-a|\}.
+ \label{eq:right-wall-low-frame-support}
+\end{align}
+The last formula is the support radius
+\(r_a(e_x+ve_y)\).  Indeed,
+\eqref{eq:right-wall-slope-range} implies
+\[
+ 1+av\geq1-\sqrt{\frac{99}{399}}>0,
+\]
+so the remote absolute-value switch never occurs.
+
+For \(x=\tan\beta\), \(y=\tan\gamma\), and
+\(u\in\{x,y\}\), set
+\begin{align}
+ B_x(t,u)&=S_x(t)+S_x(u)-|u-t|Y_x,\notag\\
+ B_y(u)&=S_y(u)+\frac{p_y}{2}-|u|Y_y,\notag\\
+ F(t;x,y,u)&=
+ B_x(t,u)+B_y(u)+\frac d2|t|+d(t-u)-2
+ +\rho\bigl(\sqrt{1+t^2}-1\bigr).
+ \label{eq:right-wall-master-scalar}
+\end{align}
+We claim
+\begin{equation}\label{eq:right-wall-master-nonnegative}
+ F(t;x,y,u)\geq0
+\end{equation}
+throughout
+\[
+ |x|,|y|\leq\tau,\qquad |t|\leq\sqrt{99},
+ \qquad u\in\{x,y\}.
+\]
+
+We first record two low-frame inequalities.  Define
+\[
+ K_a(v)=S_a(v)+\frac{p_a}{2}-|v|Y_a.
+\]
+Then, for \(|a|,|v|\leq\tau\),
+\begin{equation}\label{eq:right-wall-K-bound}
+ K_a(v)\geq1+\frac d2|v|.
+\end{equation}
+Indeed, the rotation-frame operator norm gives
+\[
+ S_a(v)\geq\frac{1+|v|}{2p_a}.
+\]
+Therefore
+\[
+ K_a(v)-1-\frac d2|v|
+ \geq
+ \frac{(p_a-1)^2}{2p_a}
+ +|v|\left(\frac1{2p_a}-hp_a\right).
+\]
+If the last coefficient is nonnegative, this proves the claim.  Otherwise
+\[
+ p_a>\sqrt{\frac{300}{277}}>\frac{26}{25},
+ \qquad p_a<\frac{21}{20}.
+\]
+The constant term is then greater than \(2/2625\), the coefficient is
+greater than its value at \(21/20\), namely \(-719/84000\), and
+\(|v|\leq\tau<1/19\).  Hence the exact residual is greater than
+\[
+ \frac2{2625}-\frac{719}{84000\cdot19}
+ =\frac{71}{228000}>0.
+\]
+
+The shifted version is
+\begin{equation}\label{eq:right-wall-shifted-K-bound}
+ S_a(a)+S_a(v)-|v-a|Y_a
+ \geq1+\frac d2|v-a|.
+\end{equation}
+To prove it, put \(q=|a|\) and
+\(\sigma=\operatorname{sgn}(v-a)\).  Directly from
+\eqref{eq:right-wall-low-frame-support},
+\begin{align*}
+ &S_a(a)+S_a(v)-|v-a|Y_a
+ -1-\frac d2|v-a|\\
+ &\qquad=
+ \sqrt{1+q^2}-1
+ +|v-a|\left\{\frac{c_a}{2}(1+\sigma a)-hp_a\right\}.
+\end{align*}
+If \(\sigma a\geq0\), the term in braces is \(\rho p_a\).
+If \(\sigma a<0\), it is
+\[
+ -c_a\{(1-\rho)q-\rho\}.
+\]
+There is again nothing to prove unless
+\(q>\rho/(1-\rho)=23/577\).  In that case
+\(|v-a|\leq q+\tau\), and it suffices to show
+\[
+ G(q):=\frac{499}{1000}q^2
+ -(q+\tau)\{(1-\rho)q-\rho\}>0.
+\]
+Here
+\[
+ \sqrt{1+q^2}-1>\frac{499}{1000}q^2
+\]
+because \(q\leq\tau\) and
+\(501^2\cdot399-9980^2=548999>0\).
+Moreover \(G\) is decreasing on \([23/577,\tau]\), since
+\[
+ G'(q)=-\frac{347}{375}q+\rho-(1-\rho)\tau<0.
+\]
+Finally
+\[
+ G(\tau)
+ =-\frac{4273}{1197000}+\frac{23}{300\sqrt{399}}
+ >-\frac{4273}{1197000}+\frac{23}{6000}
+ =\frac{631}{2394000}>0.
+\]
+This proves \eqref{eq:right-wall-shifted-K-bound}.
+
+We next minimize \eqref{eq:right-wall-master-scalar} in \(t\).
+Away from the three breakpoints \(0,x,u\), its affine part has derivative
+\[
+ \frac{c_x}{2}\{x+\operatorname{sgn}(t-x)\}
+ -\operatorname{sgn}(t-u)Y_x
+ +\frac d2\operatorname{sgn}t+d.
+\]
+Put
+\[
+ m_x=\frac{c_x}{2}(1-x),\qquad
+ n_x=\frac{c_x}{2}(1+x).
+\]
+The eight possible affine derivatives are
+\[
+\begin{array}{c|c|c|c}
+ t<x&t<u&t<0&\text{affine derivative}\\ \hline
+ \text{yes}&\text{yes}&\text{yes}&-m_x+Y_x+d/2\\
+ \text{yes}&\text{yes}&\text{no}&-m_x+Y_x+3d/2\\
+ \text{yes}&\text{no}&\text{yes}&-m_x-Y_x+d/2\\
+ \text{yes}&\text{no}&\text{no}&-m_x-Y_x+3d/2\\
+ \text{no}&\text{yes}&\text{yes}&n_x+Y_x+d/2\\
+ \text{no}&\text{yes}&\text{no}&n_x+Y_x+3d/2\\
+ \text{no}&\text{no}&\text{yes}&n_x-Y_x+d/2\\
+ \text{no}&\text{no}&\text{no}&n_x-Y_x+3d/2.
+\end{array}
+\]
+Uniformly on the low sector,
+\[
+ \frac{47}{100}<m_x,n_x<\frac{21}{40},
+ \qquad
+ \frac{47}{600}\leq Y_x<\frac{1217}{12000}.
+\]
+Thus the third row is less than \(-33/200<-\rho\), while every
+nonfirst positive row is greater than
+\[
+ -\frac{21}{40}-\frac{1217}{12000}+\frac{23}{20}
+ =\frac{6283}{12000}>\rho.
+\]
+After adding the derivative
+\(\rho t/\sqrt{1+t^2}\), all those cells are monotone toward a breakpoint.
+The first row is the leftmost cell
+\[
+ t<\min\{0,x,u\}.
+\]
+Its affine derivative is
+\[
+ A_x:=-m_x+Y_x+\frac d2
+ =
+ \begin{cases}
+  -\rho p_x,&x\leq0,\\[1mm]
+  \displaystyle
+  \frac{-\rho+(1-\rho)x}{\sqrt{1+x^2}},&x\geq0.
+ \end{cases}
+\]
+For \(x\leq23/577\) this cell is decreasing toward its right endpoint.
+The only possible non-breakpoint minimum therefore has
+\begin{equation}\label{eq:right-wall-hard-domain}
+ \frac{23}{577}<x\leq\tau,\qquad
+ t<\min\{0,x,u\}.
+\end{equation}
+Consequently it remains to check \(t=0,t=x,t=u\) and the hard domain.
+
+At \(t=0\), \eqref{eq:right-wall-K-bound} gives
+\[
+ F(0;x,y,u)
+ =K_x(u)+K_y(u)-du-2
+ \geq d|u|-du\geq0.
+\]
+At \(t=u\), the Euclidean inradius bound
+\(2S_x(u)\geq\sqrt{1+u^2}\), together with
+\eqref{eq:right-wall-K-bound}, gives
+\[
+ F(u;x,y,u)\geq
+ (1+\rho)\bigl(\sqrt{1+u^2}-1\bigr)+d|u|\geq0.
+\]
+At \(t=x\), use both low-frame inequalities:
+\begin{align*}
+ F(x;x,y,u)
+ &\geq
+ \frac d2\{|u-x|+|u|+|x|\}
+ +d(x-u)+\rho\bigl(\sqrt{1+x^2}-1\bigr).
+\end{align*}
+If \(u-x\leq0\), every term after the braces is nonnegative.  If
+\(u-x\geq0\), the triangle inequality gives
+\(|u|+|x|\geq u-x\), so the braced term cancels \(d(x-u)\).
+Thus every breakpoint is safe.
+
+It remains to treat \eqref{eq:right-wall-hard-domain}.  Define
+\begin{equation}\label{eq:right-wall-hard-constants}
+ f(x)=\frac{1+\rho x+\rho x^2}{\sqrt{1+x^2}},
+ \qquad
+ \mathcal C(x)=2f(x)-2.
+\end{equation}
+We claim that, for either choice \(u=x\) or \(u=y\), the part of
+\eqref{eq:right-wall-master-scalar} independent of \(t\) is at least
+\(\mathcal C(x)\).
+
+For \(u=x\), this is the statement
+\[
+ K_y(x)\geq K_x(x).
+\]
+After subtracting \(dx/2\), the left side is respectively
+\[
+\begin{cases}
+ \displaystyle
+ \frac{1+\rho x-y\{1-(1-\rho)x\}}{\sqrt{1+y^2}},
+ &y\leq0,\\[3mm]
+ \displaystyle
+ \frac{1+\rho x(1+y)}{\sqrt{1+y^2}},
+ &0\leq y\leq x,\\[3mm]
+ \displaystyle
+ \frac{1-(1-\rho)x+(1+\rho x)y}{\sqrt{1+y^2}},
+ &y\geq x.
+\end{cases}
+\]
+Elementary differentiation shows that the minimum occurs at \(y=0\) or
+\(y=x\).  The latter is no larger, because
+\[
+ 1+\rho x\geq
+ \frac{1+\rho x+\rho x^2}{\sqrt{1+x^2}}=f(x).
+\]
+
+For \(u=y\), let \(\mathcal D_x(y)\) denote the \(t\)-independent part.
+If \(y<0\), \eqref{eq:right-wall-K-bound} gives
+\[
+ \mathcal D_x(y)>p_x-1.
+\]
+On the hard interval,
+\[
+ p_x-1>\rho>\mathcal C(x).
+\]
+For the first inequality use
+\[
+ p_x-1>x-\frac{x^2}{2}-\frac{x^3}{2}\geq
+ \rho+\frac{80899441}{115260019800};
+\]
+the second follows from
+\(\mathcal C(x)\leq2\rho x(1+x)<\rho\).
+
+Suppose now that \(y\geq0\).  Direct support algebra gives
+\[
+ \mathcal D_x(y)+2=
+\begin{cases}
+ \displaystyle
+ p_x-\left\{\frac{c_x(1-x)}2+hp_x\right\}y+f(y),
+ &0\leq y\leq x,\\[3mm]
+ \displaystyle
+ c_x\{1+\rho(1+x)y\}+f(y),
+ &x\leq y\leq\tau.
+\end{cases}
+\]
+Also
+\[
+ f'(y)=
+ \frac{\rho+(2\rho-1)y+\rho y^3}{(1+y^2)^{3/2}}.
+\]
+The first displayed branch is strictly decreasing: the constant
+coefficient preceding \(y\) is greater than \(47/100+h\), whereas
+\(f'(y)<2\rho\).  The second is strictly increasing.  If \(f'(y)<0\),
+its derivative is still greater than
+\[
+ 2\rho-(1-2\rho)\tau>0;
+\]
+if \(f'(y)\geq0\), this is immediate.  Hence both branches are minimized
+at \(y=x\), where their common value is \(2f(x)\).  This proves the claim.
+
+The hard scalar is consequently bounded below by
+\begin{equation}\label{eq:right-wall-hard-scalar}
+ \mathcal C(x)+A_x t
+ +\rho\bigl(\sqrt{1+t^2}-1\bigr).
+\end{equation}
+Here \(0<A_x<\rho\).  Its unrestricted minimum in \(t\) is
+\[
+ \mathcal C(x)-\rho+\sqrt{\rho^2-A_x^2}.
+\]
+We finish with an exact positive margin.  First,
+\begin{equation}\label{eq:right-wall-C-lower}
+ \mathcal C(x)>\frac3{2000}
+ \qquad\left(\frac{23}{577}\leq x\leq\frac1{\sqrt{399}}\right).
+\end{equation}
+Indeed, \(\sqrt{1+x^2}<1+x^2/2\), and it is enough to check positivity
+of the concave quadratic
+\[
+ g(x)=\rho x+
+ \left(\rho-\frac{4003}{8000}\right)x^2-\frac3{4000}.
+\]
+Its endpoint values are positive:
+\[
+ g\left(\frac{23}{577}\right)
+ =\frac{116839}{2663432000}>0,
+\]
+while at \(x=1/\sqrt{399}\) positivity follows from
+\[
+ \rho^2-399\left(\frac{18271}{9576000}\right)^2
+ =\frac{3884159}{229824000000}>0.
+\]
+Next \(A_x\) is increasing, and
+\[
+ A_x\leq
+ \frac{577-23\sqrt{399}}{12000}<\frac1{100}.
+\]
+The last comparison is exact because
+\(23^2\cdot399-457^2=2222>0\).  Finally
+\[
+ \frac{19}{100}\rho^2-\frac1{10000}
+ =\frac{6451}{36000000}>0,
+\]
+so \(\sqrt{\rho^2-A_x^2}>9\rho/10\).  Therefore the minimum of
+\eqref{eq:right-wall-hard-scalar} is greater than
+\[
+ \frac3{2000}
+ -\frac{1/10000}{\rho+9\rho/10}
+ =\frac3{2000}-\frac3{2185}>0.
+\]
+This proves \eqref{eq:right-wall-master-nonnegative}.
+
+Return now to the geometric dual.  Equations
+\eqref{eq:right-wall-dual-lower} and
+\eqref{eq:right-wall-arbitrary-owner-erosion}, followed by
+\eqref{eq:right-wall-master-nonnegative}, give
+\[
+ \ell+\frac{p_y}{2}\geq\frac{101}{200}
+ =2-2d+\rho.
+\]
+The right wall and the support radius \(p_y/2\) of \(C\) give
+\[
+ P\cdot e_x+2d+e_C\cdot e_x+\frac{p_y}{2}\leq6d.
+\]
+Using \(e_C\cdot e_x\geq\ell\) proves
+\[
+ P\cdot e_x\leq4d-\frac{101}{200}=6d-2-\rho,
+\]
+which is \eqref{eq:domino-right-wall-point-bound}.
+\end{proof}
+
 There is an exact incidence count identifying where such lines can occur.  In a
 void-free six-line phase suppose, as above, that every hit set lies among one
 cell's corners and exact doubles are adjacent.  Let \(\mathcal B\) be the
@@ -3880,6 +4344,89 @@ local: it must create a new shallow displayed vertex or recruit four
 distinct owners outside the angle
 \(\arcsin(1/20)=2.8660\ldots^\circ\), including two at or beyond
 \(\arcsin(1/10)=5.7391\ldots^\circ\).
+
+\begin{corollary}[Corridor elimination of the two central pressure pairs]
+\label{cor:domino-corridor-eliminates-central-pairs}
+Work in the non-shallow branch of
+Theorem~\ref{thm:domino-array-four-tilts-or-shallow}, and suppose exactly
+four owners have reduced tilt greater than
+\(\eta_0=\arcsin(1/20)\).  In the notation of
+Proposition~\ref{prop:domino-array-exact-four-pressure-patterns}, neither
+central pair can occur:
+\[
+ X\neq\{2,15\},\qquad Y\neq\{6,11\}.
+\]
+Consequently exactly eight four-label patterns remain,
+\[
+\begin{aligned}
+ X&\in\bigl\{\{0,12\},\{1,3\},\{1,4\},\{4,10\}\bigr\},\\
+ Y&\in\bigl\{\{7,16\},\{8,9\}\bigr\},
+\end{aligned}
+\]
+and every one of their four owners has reduced tilt at least
+\(\arcsin(1/10)\).
+\end{corollary}
+
+\begin{proof}
+Write \(P_{ij}=q+d(i,j)\).  Suppose first that \(X=\{2,15\}\).
+Then \(Q_0,Q_3,Q_4\) all have tilt at most \(\eta_0\).  Along row \(1\),
+Lemma~\ref{lem:domino-left-wall-mixed-dimer}, applied to
+\[
+ Q_0(P_{01},P_{02}),\qquad Q_6(P_{11},P_{21}),
+\]
+gives
+\[
+ q_x\geq\frac{163}{600}.
+\]
+On the same row, apply
+Lemma~\ref{lem:domino-right-wall-three-dimer} with
+\[
+\begin{aligned}
+ A&=Q_2(P_{31},P_{32}),\\
+ B&=Q_3(P_{40},P_{41}),\\
+ C&=Q_4(P_{51},P_{52}),\qquad P=P_{31}.
+\end{aligned}
+\]
+It gives
+\[
+ q_x+3d=P_{31}\cdot e_x\leq6d-2-\rho,
+\]
+or
+\[
+ q_x\leq3d-2-\rho=\frac{157}{600}.
+\]
+The gap is exactly \(1/100\), a contradiction.  This excludes all three
+patterns having \(X=\{2,15\}\), independently of \(Y\).
+
+Now suppose \(Y=\{6,11\}\).  Rotate coordinates by taking
+\[
+ e_x'=e_y,\qquad e_y'=-e_x.
+\]
+At the bottom of column \(3\), use
+Lemma~\ref{lem:domino-left-wall-mixed-dimer} with
+\[
+ P=P_{30},\qquad
+ Q_{16}(P_{30},P_{20}),\qquad Q_2(P_{31},P_{32}).
+\]
+Since \(Q_{16}\) is low, this gives \(q_y\geq163/600\).
+At the top use Lemma~\ref{lem:domino-right-wall-three-dimer} with
+\[
+\begin{aligned}
+ P&=P_{33},\\
+ A&=Q_{11}(P_{33},P_{23}),\\
+ B&=Q_9(P_{34},P_{44}),\\
+ C&=Q_{14}(P_{35},P_{25}).
+\end{aligned}
+\]
+Here \(Q_9,Q_{14}\) are low, and the rotated right wall is the top wall.
+The conclusion is \(q_y\leq157/600\), again impossible.  Thus
+\(Y\neq\{6,11\}\).
+
+The displayed lists now follow from
+Proposition~\ref{prop:domino-array-exact-four-pressure-patterns}.  Its final
+assertion says that all four owners in precisely these eight patterns reach
+\(\arcsin(1/10)\).
+\end{proof}
 
 \begin{remark}[Why the robust statement must retain the signed chart]
 \label{rem:five-owner-no-unconditional-epsilon}
@@ -6487,7 +7034,11 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   complete 28-block pressure hypergraph leaves exactly fifteen
   four-moderate-tilt patterns, and the central ring has an exact robust local
   \(45^\circ\) realization; coupling that ring to its distal low owners
-  nevertheless forces three of its tilts above \(1/15\);
+  nevertheless forces three of its tilts above \(1/15\); a two-separator
+  corridor dual sharpens this to the incompatible phase bounds
+  \(q\geq163/600>157/600\geq q\) whenever either central pressure pair is
+  selected, leaving eight exact-four patterns whose four owners all reach
+  \(\arcsin(1/10)\);
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -6522,10 +7073,11 @@ owner extends beyond its cell and how its frame separates it from the other
 sixteen owners.  In the displayed array this has now been reduced further to
 propagating a \(23/600\)-shallow vertex or controlling at least four owners
 tilted by more than \(\arcsin(1/20)\), including two at or above
-\(\arcsin(1/10)\).  If there are exactly four moderate tilts, only fifteen
-explicit pressure patterns remain; the central pattern requires distal
-outer-chain coupling because its four-square ring is locally realizable,
-and that coupling now forces three ring tilts above \(1/15\).
+\(\arcsin(1/10)\).  If there are exactly four moderate tilts, the pressure
+hypergraph first leaves fifteen explicit patterns.  The central ring is
+locally realizable, but the new wall-to-corridor phase clash eliminates
+either central pressure pair, leaving eight patterns; all four tilted owners
+in those patterns reach \(\arcsin(1/10)\).
 The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
