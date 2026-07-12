@@ -1527,6 +1527,363 @@ The integer-valued \(U\) is therefore at most six at some generic phase, while
 the covering-radius argument keeps \(E=0\) in every phase.
 \end{proof}
 
+The oblique lattice also has unusually small triple-overlap regions.  Its
+second factorial moment can be bounded exactly without an orientation grid.
+
+\begin{theorem}[Oblique high-occupancy phases]
+\label{thm:oblique-high-occupancy}
+Retain the lattice of Theorem~\ref{thm:oblique-thirty-five-lattice}, and
+write \(n_j\) for the number of packed squares owning exactly \(j\) points
+of a generic phase.  Put \(G=n_3+3n_4\).  There are generic phases, not
+necessarily the same, for which
+\begin{align}
+ G&\leq2,\label{eq:oblique-G-two}\\
+ U+G&\leq9,\label{eq:oblique-U-G-nine}\\
+ n_1+4n_4&\leq8.\label{eq:oblique-single-quad}
+\end{align}
+In particular, the phase in \eqref{eq:oblique-G-two} has no four-hitter and
+at most two three-hitters.  More generally, for nonnegative integers \(r,s\),
+some generic phase satisfies
+\begin{equation}\label{eq:oblique-master-potential}
+ rU+sG\leq
+ \left\lfloor\frac{3640r}{529}+\frac{11849s}{4232}\right\rfloor.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+ A=\det\Lambda=\frac{529}{875},\qquad
+ a=u+v=\frac1{175}(92,115),\qquad
+ b=u+2v=\frac1{175}(23,230).
+\]
+For an orthonormal square frame \((e,f)\), define
+\[
+ \psi(w)=(1-|w\mathbin\cdot e|)_+(1-|w\mathbin\cdot f|)_+.
+\]
+Up to sign, the only nonzero vectors of \(\Lambda\) shorter than \(\sqrt2\)
+are
+\begin{equation}\label{eq:oblique-short-vectors}
+ v=\frac1{175}(-69,115),\qquad
+ u=\frac1{175}(161,0),\qquad a,\qquad b.
+\end{equation}
+Indeed, a general vector has numerator \((161m-69n,115n)\).  Norm less than
+\(\sqrt2\) first gives \(|n|\leq2\), and direct substitution of those five
+values of \(n\) gives precisely \eqref{eq:oblique-short-vectors} and their
+negatives.
+
+Torus pair counting therefore gives, for the occupancy \(h\) of one square,
+\begin{equation}\label{eq:oblique-pair-moment}
+ \mathbb E\binom h2=\frac1A
+ \{\psi(v)+\psi(u)+\psi(a)+\psi(b)\}.
+\end{equation}
+The no-defect theorem gives \(1\leq h\leq4\), while
+\[
+ \binom h2-h+1=0,0,1,3
+ \quad\text{for}\quad h=1,2,3,4.
+\]
+Consequently, if \(g=\Pr(h=3)+3\Pr(h=4)\), then
+\begin{equation}\label{eq:oblique-g-formula}
+ g=\frac{S+A-1}{A},
+ \qquad S=\psi(v)+\psi(u)+\psi(a)+\psi(b).
+\end{equation}
+
+We now bound \(S\).  By square-frame symmetry take
+\(e=(c,s)\), \(f=(-s,c)\), where \(0\leq\theta\leq\pi/2\),
+\(c=\cos\theta\), and \(s=\sin\theta\).  Put
+\(S_0=\psi(v)+\psi(u)+\psi(a)\).  The three vectors have length less than
+one.  Their only projection-sign changes occur at
+\[
+ \theta_0=\arctan(3/5),\qquad \theta_1=\arctan(5/4).
+\]
+On the three successive intervals, direct expansion gives
+\begin{align}
+S_0={}&3-\frac{552c+138s}{175}+\frac{529}{875}\cos2\theta
+                         +\frac{1587}{4375}\sin2\theta,\nonumber\\
+S_0={}&3-\frac{414c+368s}{175}+\frac{529}{6125}\cos2\theta
+                         +\frac{19573}{30625}\sin2\theta,
+\label{eq:oblique-S0-pieces}\\
+S_0={}&3-\frac{184c+552s}{175}-\frac{529}{875}\cos2\theta
+                         +\frac{2116}{4375}\sin2\theta.\nonumber
+\end{align}
+Each expression is strictly convex on its interval.  For an exact short
+check, write its second derivative as
+\[
+ A_jc+B_js-4(C_j\cos2\theta+D_j\sin2\theta),
+\]
+using the coefficients displayed in \eqref{eq:oblique-S0-pieces}, including
+the sign of \(C_j\).  The positive linear term is concave, so its minimum is
+at an interval endpoint.  The three squared gaps between that endpoint
+minimum and \(4\sqrt{C_j^2+D_j^2}\) are respectively
+\[
+ \frac{80034526}{46484375},\qquad
+ \frac{48155598962}{15944140625},\qquad
+ \frac{16022352}{112109375},
+\]
+all positive.  Thus the second derivatives are positive.
+
+The maximum of \(S_0\) is consequently among the four interval endpoints,
+where its values are
+\[
+ \frac{394}{875},\quad
+ \frac{3154}{875}-\frac{3174}{175\sqrt{34}},\quad
+ \frac{3154}{875}-\frac{3496}{175\sqrt{41}},\quad
+ \frac{394}{875}.
+\]
+They are all less than \(99/200\).  The two nontrivial comparisons reduce,
+after rearrangement and squaring, to
+\[
+126960^2-34\cdot21767^2=9563774>0,
+\qquad
+139840^2-41\cdot21767^2=129331751>0.
+\]
+Thus
+\begin{equation}\label{eq:oblique-S0-envelope}
+ S_0<\frac{99}{200}.
+\end{equation}
+
+For the remaining vector let
+\(x=|b\mathbin\cdot e|\), \(y=|b\mathbin\cdot f|\).  If either coordinate
+is at least one then \(\psi(b)=0\).  Otherwise, on the arc
+\(x^2+y^2=|b|^2>1\) inside the unit square, the maximum of
+\((1-x)(1-y)\) occurs at \(x=y=|b|/\sqrt2\).  Since
+\[
+ \frac{|b|^2}{2}=\frac{53429}{61250}>\frac{196}{225},
+\]
+we have
+\begin{equation}\label{eq:oblique-b-envelope}
+ \psi(b)<\frac1{225}.
+\end{equation}
+
+We need one refinement on the support of \(\psi(b)\).  That support is an
+interval inside \((\theta_0,\theta_1)\), with endpoints \(\alpha,\beta\)
+determined respectively by
+\[
+ 230c-23s=175,\qquad 23c+230s=175.
+\]
+Substitution in the middle line of \eqref{eq:oblique-S0-pieces} gives
+\begin{align*}
+S_0(\alpha)&=\frac{1747054}{1275125}
+ -\frac{20904}{1785175}\sqrt{5701},\\
+S_0(\beta)&=\frac{1585946}{1275125}
+ -\frac{18076}{1785175}\sqrt{5701}.
+\end{align*}
+Both are less than \(487/1000\).  After moving the positive radical term and
+squaring, the exact positive gaps are
+\[
+ \frac{7364851}{3998792000},
+ \qquad
+ \frac{5913883111}{499849000000}.
+\]
+Convexity of the middle expression proves
+\begin{equation}\label{eq:oblique-S0-active-envelope}
+ S_0<\frac{487}{1000}
+ \quad\text{on the support of }\psi(b).
+\end{equation}
+Off that support \(S=S_0<99/200\); on it,
+\[
+ S<\frac{487}{1000}+\frac1{225}<\frac{99}{200},
+\]
+the final gap being \(4/1125\).  Hence \eqref{eq:oblique-g-formula} gives
+the uniform bound
+\begin{equation}\label{eq:oblique-g-envelope}
+ g<\frac{697}{4232}.
+\end{equation}
+Summing over the seventeen packed squares yields
+\[
+ \mathbb EG<\frac{11849}{4232}<3,
+\]
+which proves \eqref{eq:oblique-G-two}.  Since
+\(\mathbb EU=3640/529\), linearity of expectation proves
+\eqref{eq:oblique-master-potential}, and \(r=s=1\) gives
+\eqref{eq:oblique-U-G-nine}.
+
+It remains to prove the stronger singleton--quad cut.  The short-vector graph
+in \eqref{eq:oblique-short-vectors} has, up to translation, a unique
+four-clique, namely \(\{0,v,a,b\}\).  Moreover, whenever a square contains
+the endpoints of \(b=v+a\), the projections of \(v,a\) have the same sign in
+both square coordinates and lie coordinatewise between the projections of
+\(0,b\).  Thus the square contains all four points.  A quad consequently has
+a unique \(b\)-diagonal, and
+\begin{equation}\label{eq:oblique-quad-probability}
+ q:=\Pr(h=4)=\frac{\psi(b)}A.
+\end{equation}
+Off the support of \(q\), \eqref{eq:oblique-S0-envelope} applies.  On its
+support, \eqref{eq:oblique-S0-active-envelope} and
+\eqref{eq:oblique-b-envelope} give
+\[
+ g+3q
+ =\frac{S_0+4\psi(b)+A-1}{A}
+ <\frac{6889}{38088}.
+\]
+Therefore
+\[
+ \mathbb E(U+G+3n_4)
+ <\frac{3640}{529}+17\frac{6889}{38088}
+ =\frac{379193}{38088}<10.
+\]
+Some generic phase has \(U+G+3n_4\leq9\).  Incidence counting gives
+\[
+ U=1+n_1-n_3-2n_4,
+ \qquad G=n_3+3n_4,
+\]
+so this is exactly \(n_1+4n_4\leq8\), proving
+\eqref{eq:oblique-single-quad}.
+\end{proof}
+
+\begin{theorem}[Two low oblique owner boards]
+\label{thm:two-low-oblique-boards}
+There are two generic translates of the oblique thirty-five-point lattice
+such that every packed square owns at most two points in at least one of the
+two translates.  At least nine packed squares own at most two points in both
+translates.  Every two-point block occurring in these low incidences is an
+edge of type \(u\), \(v\), or \(u+v\).
+\end{theorem}
+
+\begin{proof}
+For packed square \(i\), let \(k_i=\Pr(h_i\geq3)\).  Pointwise,
+\(\mathbf1_{\{h\geq3\}}\leq
+ \mathbf1_{\{h=3\}}+3\mathbf1_{\{h=4\}}\), so
+\eqref{eq:oblique-g-envelope} gives
+\[
+ k_i<M:=\frac{697}{4232}.
+\]
+Choose two phases independently and uniformly.  Let \(H,H'\) be their
+numbers of high squares, and let \(I\) count physical squares which are high
+in both.  Independence gives
+\[
+ \mathbb EI=\sum_i k_i^2,
+ \qquad
+ \mathbb E(H+H')=2\sum_i k_i.
+\]
+Consequently
+\[
+ \mathbb E(7I+H+H')
+ <17(7M^2+2M)
+ =\frac{158101207}{17909824}<9.
+\]
+Some generic pair of phases has the integer potential at most eight.  Since
+\(H+H'\geq2I\), any \(I\geq1\) would make the potential at least nine.
+Thus \(I=0\) and \(H+H'\leq8\).  Every square is low in at least one board,
+and at least \(17-8=9\) squares are low in both.
+
+The only possible two-point displacement types are those in
+\eqref{eq:oblique-short-vectors}.  A pair of type \(b\) forces the quad from
+the preceding proof, so it cannot occur in a low incidence.  This leaves
+\(u,v,u+v\).
+\end{proof}
+
+The oblique incidence conclusions are again not a proof by themselves.  At
+the exact phase \(t=(1/10,1/10)\), the seven horizontal row-index intervals
+are
+\[
+ [0,4],\ [1,5],\ [1,5],\ [2,6],\ [2,6],\ [3,7],\ [3,7].
+\]
+Pair the first four points in every row into two \(u\)-edges.  Pair the
+rightmost points in row pairs \((1,2),(3,4),(5,6)\) by \(v\)-edges, leaving
+the row-zero rightmost point uncovered.  This is an exact abstract board with
+\[
+ (n_1,n_2,n_3,n_4,U,G)=(0,17,0,0,1,0).
+\]
+It need not be geometrically realizable by disjoint owner squares, but it
+shows that moments and allowed block types alone still require a frame
+compatibility theorem.
+
+The lattice reductions also benefit from one global fact about the orientation
+distribution.  It uses only common axis-parallel cores and the true wall
+support of their parent squares.
+
+\begin{lemma}[A global five-core chain]
+\label{lem:five-core-chain}
+For packed square \(i\), let \(\alpha_i\in[0,\pi/4]\) be its reduced
+orientation and put
+\[
+ p_i=\cos\alpha_i+\sin\alpha_i,
+ \qquad w_i=p_i^{-1}.
+\]
+There are five indices, ordered either left-to-right or bottom-to-top, such
+that in that order
+\begin{equation}\label{eq:five-core-chain}
+ w_2+w_3+w_4+
+ \frac{p_1+w_1+p_5+w_5}{2}\leq\frac{23}{5}.
+\end{equation}
+Consequently one of the three interior squares in this chain satisfies
+\begin{equation}\label{eq:global-tilt-pressure}
+ p_i\geq\frac{15}{13},
+ \qquad
+ \alpha_i\geq\frac12\arcsin\!\left(\frac{56}{169}\right)
+ =9.6757\ldots^\circ.
+\end{equation}
+Another, distinct interior square satisfies
+\begin{equation}\label{eq:global-second-tilt-pressure}
+ p_j\geq\frac{20}{26-5\sqrt2}=1.05658\ldots,
+ \qquad \alpha_j\geq3.3413\ldots^\circ.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each packed square contains the centered axis-parallel square \(C_i\) of
+side \(w_i\): its support on either axis of the parent square is
+\(p_iw_i/2=1/2\).  The cores \(C_i\) have disjoint interiors.  Let \(I_i,J_i\)
+be their open coordinate projections, and order two cores horizontally when
+\(I_i\) lies wholly to the left of \(I_j\), allowing touching endpoints.
+
+If there is no five-element horizontal chain, Mirsky's theorem partitions
+the seventeen cores into at most four horizontal antichains.  Within one such
+antichain the intervals \(I_i\) intersect pairwise, hence have a common point
+by the one-dimensional Helly property.  Since the core interiors are
+disjoint, their intervals \(J_i\) are pairwise disjoint and therefore form a
+vertical chain.  If there were no five-element vertical chain either, each of
+the four antichains would have size at most four, accounting for at most
+sixteen cores.  Thus a five-chain exists in one coordinate.
+
+Suppose it is horizontal and label it left-to-right.  If \(x_i\) is the
+center coordinate, then
+\[
+ x_{j+1}-x_j\geq\frac{w_j+w_{j+1}}2,
+ \qquad 1\leq j<5.
+\]
+Containment of the actual rotated endpoint squares gives
+\(x_1\geq p_1/2\) and \(x_5\leq23/5-p_5/2\).  Summing proves
+\eqref{eq:five-core-chain}.  Since \(p_jw_j=1\), the AM--GM inequality gives
+\(p_j+w_j\geq2\).  Hence
+\[
+ w_2+w_3+w_4\leq\frac{23}{5}-2=\frac{13}{5},
+\]
+so one middle core has \(w_i\leq13/15\), or \(p_i\geq15/13\).  Finally
+\(p_i^2=1+\sin(2\alpha_i)\), which gives
+\eqref{eq:global-tilt-pressure}.
+
+For the second assertion, put \(d_j=1-w_j\) for the three middle squares.
+Their deficits have sum at least \(2/5\), while each is at most
+\(1-1/\sqrt2\).  The second-largest deficit is consequently at least
+\[
+ \frac{\,2/5-(1-1/\sqrt2)\,}{2}
+ =\frac{\sqrt2}{4}-\frac3{10}.
+\]
+Thus a distinct middle square has
+\(w_j\leq13/10-\sqrt2/4\), which is
+\eqref{eq:global-second-tilt-pressure}.  The vertical case is identical.
+\end{proof}
+
+\begin{corollary}[No six-core chain]
+\label{cor:no-six-core-chain}
+The centered axis-parallel cores of the packed squares contain no horizontal
+or vertical chain of length six.
+\end{corollary}
+
+\begin{proof}
+For a six-chain, the same endpoint-support calculation used in
+Lemma~\ref{lem:five-core-chain} would give
+\[
+ w_2+w_3+w_4+w_5+
+ \frac{p_1+w_1+p_6+w_6}{2}\leq\frac{23}{5}.
+\]
+The four middle widths are at least \(1/\sqrt2\), and each endpoint term
+satisfies \(p_i+w_i\geq2\).  The left side is therefore at least
+\(2+2\sqrt2>23/5\), a contradiction.
+\end{proof}
+
 These one-phase conclusions are stronger than the first-moment dichotomy,
 but they do not finish the geometry by themselves.  For example, the abstract
 \(6\times6\) board can be covered by one corner quad and sixteen horizontal
