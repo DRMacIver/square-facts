@@ -89,6 +89,16 @@ all seventeen squares hit and for which
 Other phases have \(n_3+3n_4\leq4\), or at most one four-hitter.  Thus the
 exception can be removed without claiming any fixed set is unavoidable; the
 remaining hard configurations are dominated by adjacent-double owners.
+The exact full occupancy distribution gives a phase with
+\(2n_3+3n_4\leq5\), hence at most two triple-or-quad hitters and at most one
+quad.  Four half-period translates can moreover be chosen simultaneously:
+all seventeen squares hit every parity class of the resulting
+\(12\times12\) fine grid, while at most eight of the sixty-eight
+square--class incidences are triples or quads.
+Independently, an exact oblique \(5\times7\) torus lattice has covering
+radius below \(1/2\).  It hits every unit square in every orientation and
+every phase, and some phase leaves at most six of its thirty-five points
+unowned.
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -122,9 +132,12 @@ corollary below is proved.  The side-\(4.6\) exclusion itself remains open in
 this note.  In particular, the cases \(E=1\) and \(E=2\) survive all of the
 incidence and collar cuts proved here when owner orientations are unrestricted.
 The near-axis \(E=1\) case is excluded, but this does not classify the
-remaining frames.  The void-free second-moment phases reduce the problem to
-mostly adjacent-double ownership blocks, but abstract covers of that type do
-exist; compatibility of their actual square frames remains unproved.
+remaining frames.  The void-free higher-moment phases reduce the problem to
+mostly adjacent-double ownership blocks, and the four-parity overlay links
+such blocks through their fine-grid midpoints.  Abstract covers of the
+one-phase type still exist; compatibility of their actual square frames
+remains unproved.  The oblique no-defect lattice gives a second global owner
+board with at most six holes, but its completion geometry is likewise open.
 Numerical motifs are evidence for the proposed completion, not an exhaustive
 classification.
 \end{minipage}}
@@ -1075,8 +1088,338 @@ For the first, average \(2E+Q_4\), whose expectation is at most
 expectation is the same upper envelope as that of \(9E+U\), and is strictly
 less than \(9\).
 
-These conclusions are stronger than the first-moment dichotomy, but they do
-not finish the geometry by themselves.  For example, the abstract
+The full occupancy distribution gives a stronger reduction than the
+fourth-moment shadow alone.  Retain
+\[
+  x=1-dp,\qquad y=1-dq,
+\]
+and put
+\[
+  H=n_3+n_4,\qquad T=n_3+2n_4.
+\]
+Thus \(H\) counts the squares which hit at least three vertices, while \(T\)
+charges a four-hitter twice.  From
+\eqref{eq:six-line-sigma} and \eqref{eq:six-line-quad-average}, the
+one-square probabilities in the axis-like sector \(x>0\) are
+\begin{align}
+  \Pr(h=4)&=\frac{x^2}{d^2},
+  &\Pr(h=3)&=\frac{2x(y-x)}{d^2},
+  \label{eq:six-line-high-probabilities}\\
+  \Pr(h\geq3)&=\frac{x(2y-x)}{d^2},
+  &\mathbb E\!\left[
+       \mathbf1_{\{h=3\}}+2\mathbf1_{\{h=4\}}
+     \right]&=\frac{2xy}{d^2}.
+  \label{eq:six-line-H-T-probabilities}
+\end{align}
+All four quantities vanish in the complementary sector \(x\leq0\).
+
+\begin{theorem}[Low-concentration void-free phases]
+\label{thm:six-line-low-concentration}
+Every hypothetical packing has generic phases, not asserted to be the same,
+for which
+\begin{align}
+  E&=0,& H&\leq2,\label{eq:six-line-H-two}\\
+  E&=0,& T&\leq3,\label{eq:six-line-T-three}\\
+  E&=0,& H+T=2n_3+3n_4&\leq5,
+  \label{eq:six-line-high-joint-five}\\
+  E&=0,& U+H&\leq9.\label{eq:six-line-UH-nine}
+\end{align}
+In particular, the phase in \eqref{eq:six-line-high-joint-five} has at most
+two triple-or-four hitters, at most one of them is a four-hitter, and a
+four-hitter permits at most one triple-hitter.  There is also a phase with
+\begin{equation}\label{eq:six-line-nine-dominoes}
+  E=0,\qquad n_1\leq8,
+\end{equation}
+so at least nine hitter blocks contain an adjacent lattice edge.
+\end{theorem}
+
+\begin{proof}
+Put \(a=1-d=7/30\).  In the sector \(x>0\), write
+\[
+  y=a+r(a-x),\qquad r=\frac{p+1}{q+1}<\frac32;
+\]
+the last inequality was proved in the second-moment theorem.  Hence
+\[
+  x(2y-x)\leq5ax-4x^2\leq\frac{25a^2}{16},
+\]
+and equality cannot hold in both inequalities: the quadratic maximum occurs
+at \(x=5a/8<a\), where \(r<3/2\) is strict.  Hence the one-square
+contribution to \(\mathbb EH\) is less than
+\begin{equation}\label{eq:six-line-H-easy-max}
+  \frac{25a^2}{16d^2}=\frac{1225}{8464}.
+\end{equation}
+For \(T\), differentiation gives
+\[
+  \frac{d}{d\theta}(xy)
+   =d(p-q)\{1-d(p+q)\}\leq0.
+\]
+Thus \(xy\leq a^2\), and the one-square \(T\)-charge is at most
+\begin{equation}\label{eq:six-line-T-max}
+  \frac{2a^2}{d^2}=\frac{98}{529}.
+\end{equation}
+The void charge is supported on the other orientation sector and is at most
+\(A/529<7/529\).  Consequently
+\begin{align*}
+  \mathbb E(3E+H)&<\frac{20825}{8464}<3,\\
+  \mathbb E(4E+T)&\leq\frac{1666}{529}<4,\\
+  \mathbb E(6E+H+T)&<\frac{47481}{8464}<6.
+\end{align*}
+The three integer potentials therefore attain values at most \(2,3,5\),
+respectively.  Each selected value forces \(E=0\), proving
+\eqref{eq:six-line-H-two}--\eqref{eq:six-line-high-joint-five}.
+
+For the remaining statements use the exact incidence identity
+\begin{equation}\label{eq:six-line-U-T-singletons}
+  U+T=2+2E+n_1.
+\end{equation}
+The complementary supports and \eqref{eq:six-line-T-max} give
+\[
+  \mathbb E(7E+U+T)
+  \leq\frac{3744+1666}{529}
+  =\frac{5410}{529}<11.
+\]
+The selected integer value is at most ten.  If \(E=1\), then
+\eqref{eq:six-line-U-T-singletons} makes it at least
+\(7+4=11\), a contradiction.  Thus \(E=0\), and the same identity gives
+\(n_1\leq8\).
+
+Finally,
+\[
+  \mathbb E(8E+U+H)
+  <\frac{3744}{529}+\frac{20825}{8464}
+  =\frac{80729}{8464}<10.
+\]
+If its selected phase had \(E=1\), its sixteen hitters would satisfy
+\[
+  36-U\leq2(16-H)+4H,
+  \qquad\text{hence}\qquad U+2H\geq4.
+\]
+But the selected value at most nine would give \(U+H\leq1\), which implies
+\(U+2H\leq2\).  Therefore \(E=0\), proving
+\eqref{eq:six-line-UH-nine}.
+\end{proof}
+
+There is a global strengthening which cannot be seen from one phase at a
+time.  Four half-period translates can be chosen simultaneously.  The proof
+needs a slightly sharper version of \eqref{eq:six-line-H-easy-max}; the
+rational split below avoids any numerical optimization.
+
+\begin{lemma}[Four-phase rational high-hit envelope]
+\label{lem:six-line-H-sharp}
+For one packed square in a uniformly translated six-line lattice, let
+\[
+  e=\Pr(h=0),\qquad k=\Pr(h\geq3).
+\]
+Then
+\begin{equation}\label{eq:six-line-nine-e-plus-k}
+  9e+k<\frac9{68}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The two charges have disjoint supports.  In the void sector,
+\[
+  e\leq\frac{A}{529}<\frac7{529}<\frac1{68};
+\]
+for example \(A<7\) follows from \(\sqrt2>140/99\).  It remains to prove
+\(k<9/68\) when \(x>0\).  In that sector
+\[
+  0<x\leq a=\frac7{30},\qquad
+  k=\frac{x(2y-x)}{d^2},\qquad
+  y=a+r(a-x),\quad r=\frac{p+1}{q+1}<\frac32.
+\]
+Put
+\[
+  M=\frac{9d^2}{68}=\frac{529}{6800},
+  \qquad g(x)=5ax-4x^2.
+\]
+The bound \(r<3/2\) gives \(x(2y-x)\leq g(x)\).  Since \(g\) increases up to
+\(x=7/48\) and decreases afterwards,
+\begin{align*}
+ M-g(103/1000)&=\frac{809}{12750000}>0,\\
+ M-g(189/1000)&=\frac{757}{4250000}>0.
+\end{align*}
+This proves the claim outside
+\([103/1000,189/1000]\).
+
+Inside that interval, \(r\) decreases with \(x\), and
+\[
+ r\leq r(103/1000)<\frac{121}{100}.
+\]
+For the strict rational comparison, at \(x=103/1000\) one has
+\(p_0=2691/2300\) and \(q_0=\sqrt{2-p_0^2}\), while
+\[
+ q_0^2-\left(\frac{100p_0-21}{121}\right)^2
+ =\frac{239351}{146410000}>0.
+\]
+It follows that
+\[
+ x(2y-x)
+ <\frac{442}{100}ax-\frac{342}{100}x^2
+ \leq\frac{48841}{34200}a^2<M,
+\]
+where the final exact gap is
+\[
+ M-\frac{48841}{34200}a^2
+ =\frac{21997}{523260000}>0.
+\]
+Division by \(d^2\) proves \(k<9/68\), and hence
+\eqref{eq:six-line-nine-e-plus-k}.
+\end{proof}
+
+\begin{theorem}[Four simultaneous void-free parity grids]
+\label{thm:six-line-four-parity}
+Let
+\[
+ \Delta=\{(0,0),(d/2,0),(0,d/2),(d/2,d/2)\}.
+\]
+There is a generic base phase \(z\) such that every packed square hits every
+one of the four six-line grids \(z+\delta+d\mathbb Z^2\),
+\(\delta\in\Delta\), and
+\begin{equation}\label{eq:six-line-four-parity-H}
+  \sum_{\delta\in\Delta}(n_{3,\delta}+n_{4,\delta})\leq8.
+\end{equation}
+Equivalently, the union is a \(12\times12\) grid of spacing \(23/60\), split
+into its four coordinate-parity classes, and every square owns a point of
+each class.  Among the sixty-eight square--class incidences, at least sixty
+are singletons or adjacent coarse-grid dominoes.  At least nine physical
+squares are low in all four classes, and at least two of the four coarse
+grids have at most two triple-or-four hitters.
+\end{theorem}
+
+\begin{proof}
+For a uniformly translated base phase define the integer potential
+\[
+  \Phi(z)=9\sum_{\delta\in\Delta}E_\delta(z)
+       +\sum_{\delta\in\Delta}H_\delta(z).
+\]
+Each shifted phase is uniform, so Lemma~\ref{lem:six-line-H-sharp} gives
+\[
+  \mathbb E\Phi
+  =4\sum_{i=1}^{17}(9e_i+k_i)
+  <4\cdot17\cdot\frac9{68}=9.
+\]
+Some generic phase has \(\Phi\leq8\).  A single exception would already
+contribute nine, so all four grids are void-free and
+\eqref{eq:six-line-four-parity-H} follows.
+
+There are sixty-eight square--class incidences in total and at most eight
+are high, proving the sixty-incidence assertion.  At most eight physical
+squares can have any high incidence, so at least nine are low in all four
+classes.  Finally, if fewer than two coarse grids had high count at most two,
+three grids would each contribute at least three, contrary to the total
+bound eight.  Every exact two-hitter is an adjacent pair by
+Lemma~\ref{lem:no-diagonal-double}.
+\end{proof}
+
+The four classes are geometrically coupled, not merely four copies of an
+incidence count.  If a square owns a coarse-grid domino, convexity forces it
+also to own the intervening fine-grid midpoint, which belongs to a different
+parity class.  Thus each of the at least sixty low incidences comes with
+cross-class information whenever it is a domino.  This does not yet yield a
+counting contradiction: local patterns with parity counts \((2,2,2,2)\) and
+\((1,2,2,4)\) are realizable.  It does, however, replace four independent
+owner boards by one linked fine-grid object.
+
+The square lattice is not the only useful phase family.  A sheared
+\(5\times7\) lattice has a qualitatively different feature: its Euclidean
+covering radius is already smaller than the inradius of a unit square.  It
+therefore has no exceptional orientation or exceptional phase at all.
+
+\begin{theorem}[A no-defect thirty-five-point torus lattice]
+\label{thm:oblique-thirty-five-lattice}
+Put \(L=23/5\) and let
+\[
+ u=\left(\frac{23}{25},0\right),\qquad
+ v=\left(-\frac{69}{175},\frac{23}{35}\right),\qquad
+ \Lambda=\mathbb Zu+\mathbb Zv.
+\]
+Every translate of \(\Lambda\) has exactly thirty-five points in a generic
+half-open \(L\times L\) container, and every contained unit square owns at
+least one and at most four of them.  Consequently every hypothetical packing
+has a translated phase with
+\begin{equation}\label{eq:oblique-thirty-five-reduction}
+  E=0,\qquad U\leq6,
+\end{equation}
+where now \(U\) counts unowned points among the thirty-five oblique-lattice
+points.
+\end{theorem}
+
+\begin{proof}
+The identities
+\[
+  5u=(L,0),\qquad 3u+7v=(0,L)
+\]
+show that the container periods belong to \(\Lambda\).  Moreover
+\[
+  \det(u,v)=\frac{529}{875}=\frac{L^2}{35},
+\]
+so the corresponding torus has thirty-five lattice points.
+
+To bound the covering radius, take the lattice triangle with edge vectors
+\(v\), \(u+v\), and \(u\).  Their squared lengths are respectively
+\[
+ \frac{17986}{30625},\qquad
+ \frac{21689}{30625},\qquad
+ \frac{529}{625}.
+\]
+The triangle is acute.  Its circumradius \(R\) satisfies
+\begin{equation}\label{eq:oblique-covering-radius}
+  R^2
+  =\frac{|u|^2|v|^2|u+v|^2}{4\det(u,v)^2}
+  =\frac{368713}{1531250}
+  =\frac14-\frac{28199}{3062500}<\frac14.
+\end{equation}
+The fundamental parallelogram spanned by \(v,u+v\) is the union of two
+congruent copies of this acute triangle.  Every point of an acute triangle is within its circumradius
+of one of the vertices, so \eqref{eq:oblique-covering-radius} proves that
+the covering radius of \(\Lambda\) is less than \(1/2\).  The radius-
+\(1/2\) disk centered at the center of a unit square lies inside that square.
+Thus every unit square contains a lattice point in its interior, for every
+orientation and every phase.
+
+It remains to prove the upper occupancy bound.  The lattice rows are
+horizontal, spaced by \(23/35\), and points within one row are spaced by
+\(23/25\).  Since the projection width of a unit square in either coordinate
+direction is at most \(\sqrt2\), it meets at most three rows and owns at most
+two points in a row.  If it owned five points, one outer row would contain a
+pair and the opposite outer row would contain a point.  After central
+inversion if necessary, normalize the lower pair to horizontal coordinates
+\(0,23/25\).  A point two rows away has
+horizontal coordinate congruent to \(23/175\) modulo \(23/25\).  Since the
+vertical gap is \(46/35\), diameter at most \(\sqrt2\) would require its
+horizontal coordinate \(t\) to satisfy
+\[
+  \frac{23}{25}-\Delta\leq t\leq\Delta,
+  \qquad
+  \Delta=\sqrt{2-\left(\frac{46}{35}\right)^2}
+        =\frac{\sqrt{334}}{35}.
+\]
+But
+\[
+  \frac{23}{175}<\frac{23}{25}-\Delta<\Delta<\frac{184}{175},
+\]
+and \(23/175,184/175\) are consecutive numbers in the required congruence
+class.  This is impossible.  Hence every occupancy lies in
+\(\{1,2,3,4\}\).
+
+Finally, uniform translation in a fundamental parallelogram gives, for each
+unit square,
+\[
+  \mathbb Eh_i=\frac1{\det(u,v)}=\frac{875}{529}.
+\]
+Interior disjointness makes ownership unique at a generic phase, and hence
+\[
+  \mathbb EU
+   =35-17\frac{875}{529}
+   =\frac{3640}{529}<7.
+\]
+The integer-valued \(U\) is therefore at most six at some generic phase, while
+the covering-radius argument keeps \(E=0\) in every phase.
+\end{proof}
+
+These one-phase conclusions are stronger than the first-moment dichotomy,
+but they do not finish the geometry by themselves.  For example, the abstract
 \(6\times6\) board can be covered by one corner quad and sixteen horizontal
 adjacent dominoes.  It has
 \[
@@ -1218,38 +1561,30 @@ vertical statement follows by symmetry.
 \end{proof}
 
 The simple all-horizontal abstract cover above violates the slot-capacity
-lemma.  The two lemmas still do not close the void-free phase at the
-incidence level.  The following more varied owner-label array, with the top
-row first, partitions all thirty-six vertices:
+lemma.  Even the stronger low-concentration phase and both compatibility
+lemmas still do not close at the incidence level.  The following owner-label
+array has the top row first; a dot denotes an uncovered vertex:
 \[
 \begin{array}{rrrrrr}
- 5&5&9&9&16&16\\
- 4&6&6&12&12&15\\
- 4&3&0&12&11&15\\
- 2&3&8&8&11&14\\
- 2&1&8&10&10&14\\
- 1&1&7&7&13&13
+ 5&5&14&14&13&13\\
+ 12&8&8&9&9&10\\
+ 12&15&11&11&1&10\\
+ 0&15&\cdot&2&1&4\\
+ 0&6&6&2&3&4\\
+ 7&7&16&16&3&\cdot
 \end{array}
 \]
-Label \(0\) is a singleton; labels \(1,8,12\) are triples; every other label
-is an adjacent domino.  With the lower-left vertex indexed \((0,0)\), the
-triples are
+Every label is an adjacent domino, so
 \[
- \{(0,0),(1,0),(1,1)\},\quad
- \{(2,1),(2,2),(3,2)\},\quad
- \{(3,3),(3,4),(4,4)\}.
-\]
-Thus
-\[
-  (n_1,n_2,n_3,n_4)=(1,13,3,0),\qquad U=0,\qquad G=3.
+  (n_1,n_2,n_3,n_4)=(0,17,0,0),\qquad U=2,\qquad H=T=0.
 \]
 No elementary cell has both opposite horizontal edges owned, or both
 opposite vertical edges owned.  The fixed-slot counts of distinct owners
-are \((2,1,3,2,2)\) horizontally and \((1,3,2,3,0)\) vertically, so all
+are \((2,2,3,1,1)\) horizontally and \((1,3,2,2,0)\) vertically, so all
 satisfy Lemma~\ref{lem:six-line-edge-slot-capacity}.  This is only an
 abstract incidence countermodel, not a geometric packing, but it proves that
-the two lemmas and the void-free moment bounds need at least one further
-geometric interaction.
+the two lemmas and even \(H\leq2\) need at least one further geometric
+interaction.
 
 The second weighted phase has additional topology.  A square which can miss
 the six-line lattice determines a small rectangle in the phase torus; a
@@ -3230,6 +3565,16 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   charges occupy complementary orientation sectors; optimized phase
   potentials give \(E=0,G\leq4\), \(E=0,U+G\leq11\), and
   \(E=0,3U+G\leq25\), where \(G=n_3+3n_4\);
+  \item the full occupancy distribution sharpens this to a void-free phase
+  with \(2n_3+3n_4\leq5\), so there are at most two triple-or-quad hitters
+  and at most one quad;
+  \item a four-parity simultaneous-phase theorem: on a linked
+  \(12\times12\) fine grid every square hits all four coarse parity classes,
+  at most eight of the sixty-eight square--class incidences are high, and
+  every coarse domino forces ownership of its intervening fine midpoint;
+  \item a no-defect oblique \(5\times7\) torus lattice with covering radius
+  below \(1/2\); every phase hits every square, occupancies are at most four,
+  and a phase exists with at most six of its thirty-five points unowned;
   \item a fourth-moment corollary giving a void-free phase with at most one
   four-hitter, and another with \(U+n_4\leq8\);
   \item a six-line exception-corner alphabet: corner clearances, shallow
@@ -3257,16 +3602,18 @@ the two methods which have visibly plateaued.  The new rigorous content is:
 
 The most concrete next mathematical target is not a denser unavoidable set.
 It is a completion theorem for the void-free, low-concentration phase.
-The estimate \(3U+G\leq25\) leaves at most eight uncovered vertices and,
-when \(U=8\), at most one triple-weight unit.  Most squares are therefore
-singletons or adjacent doubles on the \(6\times6\) board.  The fixed-slot
-capacity removes the simplest cover by one quad and sixteen horizontal
-dominoes, but the displayed \(D^{13}T^3S\) array survives every current
-incidence, sign, and slot-capacity cut.  One must prove that such neighbouring
-owners cannot be realized as actual disjoint unit squares inside the common
-frame, using a short cycle of exact two-frame inequalities or an equally
-global geometric constraint.  This is now a different and substantially
-narrower obstruction than either a fixed unavoidable-set search or the
+The strongest one-phase estimate \(2n_3+3n_4\leq5\) leaves at most two high
+hitters, and the four-parity theorem supplies nine squares which are low in
+all four linked classes.  Most ownership blocks are therefore singletons or
+adjacent doubles.  The fixed-slot capacity removes the simplest cover by one
+quad and sixteen horizontal dominoes, but the displayed seventeen-domino,
+two-hole array survives every current incidence, sign, slot-capacity, and
+one-phase moment cut.  One must prove that such neighbouring owners cannot be
+realized as actual disjoint unit squares inside the common frame, or exploit
+the fine-midpoint links across the four parity grids.  The oblique theorem
+offers a complementary target: a thirty-five-vertex, at-most-six-hole owner
+board with no defect branch at all.  These are now different and substantially
+narrower obstructions than either a fixed unavoidable-set search or the
 stalled continuous branch-and-bound problem.
 
 \end{document}
