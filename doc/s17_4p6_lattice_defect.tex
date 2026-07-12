@@ -140,8 +140,9 @@ central pattern, three ring tilts above \(1/15\) while retaining the two
 \(\arcsin(1/10)\) tilts.  A sharper corridor dual then couples the wall,
 one mixed-dimer transition, and a three-dimer zigzag.  Its exact phase bounds
 \(q\geq163/600\) and \(q\leq157/600\) exclude either central pressure pair.
-Thus only eight exact-four patterns remain, and all four owners in each of
-them reach \(\arcsin(1/10)\).
+This leaves eight exact-four patterns, all with four owners reaching
+\(\arcsin(1/10)\).  A signed bottom-pair analysis and a phase-capped corner
+dual then exclude one outer pair of pressure choices, leaving seven patterns.
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -209,7 +210,8 @@ be discarded, while a radial--tangent face analysis of those chains forces
 three central tilts above \(1/15\).  Exact mixed-dimer corridor inequalities
 now eliminate both central pressure pairs, reducing the fifteen patterns to
 eight and forcing all four surviving moderate-tilt owners to reach
-\(\arcsin(1/10)\).  The missing
+\(\arcsin(1/10)\).  A further signed-chirality and corner dual excludes one
+of those eight, leaving seven.  The missing
 ingredient is a theorem coupling either owner board to the owners' common
 frames, walls, or separating axes.  Even the sharp
 three-center perimeter inequality does not close the point relaxation, so
@@ -4437,6 +4439,566 @@ assertion says that all four owners in precisely these eight patterns reach
 \(\arcsin(1/10)\).
 \end{proof}
 
+\begin{proposition}[Chirality of the bottom pressure pair]
+\label{prop:domino-bottom-pressure-pair-chirality}
+Under the hypotheses of
+Corollary~\ref{cor:domino-corridor-eliminates-central-pairs}, suppose
+\[
+ Y=\{7,16\}.
+\]
+Choose the signed reduced frames of the two horizontal-dimer owners
+\(Q_7,Q_{16}\) relative to the positive \(x\)-axis.  Then both signed
+angles are positive and satisfy
+\begin{equation}\label{eq:domino-bottom-pressure-angle-window}
+ \arcsin\frac1{10}\leq\theta_7,\theta_{16}
+ <\arctan\frac{31}{100}=17.2234\ldots^\circ.
+\end{equation}
+The exact common upper endpoint obtained below is
+\(16.9517\ldots^\circ\), the root of
+\[
+ \rho(\cos\alpha+\sin\alpha)
+ +d\sin\alpha\cos\alpha=\frac{157}{600}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+ p_0=\frac{\sqrt{399}+1}{20},\qquad
+ A_0=\frac{\sqrt{399}-1}{20},\qquad
+ h=\frac{277}{600}.
+\]
+We first prove a sign rule for either complete column whose bottom owner is
+high and whose other four owners are low.  Let the high owner \(H\) have
+signed tilt \(\theta\), and write
+\[
+ \alpha=|\theta|,\qquad c=\cos\alpha,\quad s=\sin\alpha,\quad p=c+s.
+\]
+Let \(z_0,\ldots,z_4\) be the five successive owner centers, bottom to top,
+and put \(g=(z_1-z_0)\cdot e_y\).  The last three low--low transitions
+have vertical center gaps greater than \(A_0\), by the longitudinal-gap
+calculation in
+Theorem~\ref{thm:domino-array-four-tilts-or-shallow}.  The two walls
+therefore give
+\begin{equation}\label{eq:bottom-high-first-gap}
+ g<U(p):=6d-\frac{p+1}{2}-3A_0<\frac{18}{25}.
+\end{equation}
+The last comparison uses \(p>109/100\) and \(A_0>189/200\).
+Also put
+\[
+ T(p)=h(p+p_0)<\frac43.
+\]
+
+Choose a separating frame axis \(n=(n_x,n_y)\), directed from \(H\) to
+the next owner.  Endpoint-depth cancellation gives
+\[
+ n_y\geq\frac{2\rho}{d}=\frac1{10}.
+\]
+We claim \(n_x>0\).  In column \(1\), the first two owners carry horizontal
+dimers whose midpoint \(x\)-coordinates differ by \(d\).  Their eroded
+center boxes give
+\[
+ (z_1-z_0)\cdot e_x>2d-2h\sqrt2>0.
+\]
+Thus \(n_x\leq0\) would give
+\[
+ n\cdot(z_1-z_0)\leq g<1,
+\]
+below the sum of the two square supports.
+
+In column \(3\), the first dimer is horizontal and the second is vertical.
+If the second owner's low tilt is \(\beta\), put
+\[
+ V=h(p+p_\beta)-d-d|\sin\beta\cos\beta|.
+\]
+The two eroded dimer boxes give, for
+\(\Delta=z_1-z_0\),
+\[
+ \Delta_x\geq-V,\qquad 0<V<T-d<\frac25;
+\]
+here \(p_\beta\leq p_0\).  For the two endpoint estimates, use
+\[
+ T<h\left(\frac{10}{7}+\frac{21}{20}\right)
+ =\frac{96119}{84000}<\frac76,
+\]
+and
+\[
+ V>h\frac{209}{100}-d-\rho>0.
+\]
+If \(n_x\leq0\), then
+\[
+ n\cdot\Delta\leq |n_x|V+n_yU
+ \leq\sqrt{V^2+U^2}<1,
+\]
+again impossible.  Here and below \(U=U(p)\).
+
+Nor can the low square supply \(n\).  Its near-horizontal axis has
+\(n_y\leq1/20\), contrary to endpoint-depth cancellation.  Its
+near-vertical axis has \(|n_x|\leq1/20\); since
+\(|\Delta_x|\leq T\), it would give
+\[
+ n\cdot\Delta<\frac{T}{20}+U
+ <\frac1{15}+\frac{18}{25}
+ =\frac{59}{75}<1.
+\]
+Consequently \(H\) supplies \(n\), and \(n_x,n_y>0\).  If \(\theta>0\),
+then \(n=(c,s)\); if \(\theta<0\), then \(n=(s,c)\).  Separation and the
+transverse and longitudinal center bounds imply, respectively,
+\begin{equation}\label{eq:bottom-high-two-sign-tests}
+ \theta>0\Longrightarrow cT+sU>1,\qquad
+ \theta<0\Longrightarrow sT+cU>1.
+\end{equation}
+
+We next bound the unsigned angle using the common phase.  Since
+\(Q_{11},Q_9,Q_{14}\) are low, the rotated right-chain application in the
+proof of
+Corollary~\ref{cor:domino-corridor-eliminates-central-pairs} gives
+\[
+ q_y\leq\frac{157}{600}.
+\]
+On the other hand, any horizontal dimer on the bottom row whose endpoints
+have depth at least \(\rho\) satisfies the exact wall bound
+\begin{equation}\label{eq:bottom-high-wall-function}
+ q_y\geq W(\alpha):=\rho(c+s)+dsc.
+\end{equation}
+Indeed, relative to its dimer midpoint the maximum vertical center error is
+\(h(c+s)-dsc\), while the center itself has height at least
+\((c+s)/2\).  The function \(W\) is increasing on
+\([0,\pi/4]\).
+
+Put \(x=\tan\alpha\).  At \(x=31/100\),
+\[
+ p>\left(1+x\right)\left(1-\frac{x^2}{2}\right)
+ =\frac{2494109}{2000000},
+ \qquad
+ sc=\frac{x}{1+x^2}>x(1-x^2)
+ =\frac{280209}{1000000}.
+\]
+Consequently
+\[
+ W(\alpha)>
+ \frac{315156787}{1200000000}
+ =\frac{157}{600}+\frac{1156787}{1200000000}.
+\]
+Thus both high owners have \(\tan\alpha<31/100\).
+
+It remains to exclude negative chirality.  If \(\theta<0\), divide the
+second inequality in
+\eqref{eq:bottom-high-two-sign-tests} by \(c\).  With
+\[
+ y=\sqrt{1+x^2},\qquad p=\frac{1+x}{y},
+\]
+it asserts \(H(x)>0\), where
+\begin{align}
+ H(x)&=xh(p+p_0)+6d-\frac{p+1}{2}-3A_0-y\notag\\
+ &=hp_0x+K+(hx-\tfrac12)p-y,
+ \qquad K=6d-\frac12-3A_0.
+ \label{eq:bottom-high-negative-H}
+\end{align}
+On \(0<x\leq31/100\), this function is increasing.  Indeed,
+\[
+ p'=\frac{1-x}{y^3},
+\]
+and
+\[
+ H'=h(p_0+p)+(hx-\tfrac12)p'-\frac{x}{y}
+ >2h-\frac12-\frac{31}{100}
+ =\frac{17}{150}>0.
+\]
+At the right endpoint use
+\[
+ p_0<\frac{21}{20},\qquad A_0>\frac{379}{400},
+ \qquad p>\frac{2494109}{2000000},\qquad y>1.
+\]
+Since \(h(31/100)-1/2=-21413/60000<0\), these give
+\[
+ H\left(\frac{31}{100}\right)
+ <-\frac{4473656017}{120000000000}<0.
+\]
+This contradicts \(H(x)>0\).  Hence both signed angles are positive.
+Their lower bounds in
+\eqref{eq:domino-bottom-pressure-angle-window} come from
+Corollary~\ref{cor:domino-corridor-eliminates-central-pairs}; the upper
+bound was just proved.  Solving
+\(W(\alpha)=157/600\) gives the sharper numerical endpoint stated above.
+\end{proof}
+
+\begin{lemma}[The phase-capped mixed owner has positive chirality]
+\label{lem:domino-phase-capped-mixed-owner-sign}
+Put
+\[
+ d=\frac{23}{30},\qquad
+ \rho=\frac{23}{600},\qquad
+ h=\frac12-\rho=\frac{277}{600}.
+\]
+Let \(A,B\) be
+interior-disjoint unit squares contained in \([0,6d]^2\), and suppose
+\[
+ A:\ \{P,P+de_y\},\qquad
+ B:\ \{P+de_x,P+2de_x\},
+\]
+with every incidence at depth at least \(\rho\).  Write
+\(q=P\cdot e_x\), and assume
+\[
+ q\leq\frac{157}{600},\qquad
+ \operatorname{tilt}(B)\leq\eta_0=\arcsin\frac1{20}.
+\]
+Then \(A\) has positive signed tilt \(\alpha\), and
+\[
+ \alpha>\arcsin\frac1{10}.
+\]
+Moreover the separator from \(A\) to \(B\) is the transverse axis
+\[
+ n=(\sin\alpha,-\cos\alpha),
+\]
+and
+\begin{equation}\label{eq:phase-capped-mixed-lambda}
+ q\geq\lambda(\alpha):=
+ \sin\alpha+\rho(\cos\alpha+\sin\alpha)-d\sin^2\alpha.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ M_A=P+\frac d2e_y,\qquad
+ M_B=P+\frac{3d}{2}e_x,\qquad
+ z_A=M_A+e_A,\quad z_B=M_B+e_B.
+\]
+For every separating frame axis \(n\), directed from \(A\) to \(B\),
+endpoint-depth cancellation gives \(n_x\geq1/10\), and the calculation
+in Lemma~\ref{lem:domino-left-wall-mixed-dimer} gives
+\begin{equation}\label{eq:phase-capped-mixed-separator}
+ e_A\cdot n
+ \leq dn_x-\frac d2n_y-r_A(n)-\rho.
+\end{equation}
+The near-vertical axis of low \(B\) has horizontal component at most
+\(1/20\), so \(B\) can supply only its near-horizontal (longitudinal)
+axis.  Put
+\[
+ \tau=\tan\eta_0=\frac1{\sqrt{399}}.
+\]
+
+Suppose first that \(B\) supplies the separator, and write
+\(t=n_y/n_x\), so \(|t|\leq\tau\).  If
+\[
+ p=\cos\alpha+\sin\alpha,\qquad
+ C=\frac{(p-1)^2}{2p},
+\]
+the support calculation from the left-wall lemma gives
+\begin{align}
+ q-(1-d+\rho)\geq{}&
+ C+\frac{|t|}{2p}+\frac d2t
+ -|t|\left(hp-\frac d2\right)\notag\\
+ &+\rho\bigl(\sqrt{1+t^2}-1\bigr).
+ \label{eq:phase-capped-B-supplier}
+\end{align}
+For \(t\geq0\), its linear coefficient is
+\[
+ \frac1{2p}+d-hp
+ \geq\frac{460-127\sqrt2}{600}>0.
+\]
+For \(t=-u\), discard the last positive term and put
+\[
+ A_p=\frac1{2p}-hp.
+\]
+If \(A_p\geq0\), there is nothing to prove.  Otherwise \(u\leq\tau\)
+and
+\[
+ C+A_pu\geq C+A_p\tau.
+\]
+The latter is nonnegative because
+\[
+ 2p(C+A_p\tau)
+ =(1-2h\tau)p^2-2p+1+\tau,
+\]
+whose unrestricted minimum is
+\[
+ 1+\tau-\frac1{1-2h\tau}
+ =\frac{\tau(1-2h-2h\tau)}{1-2h\tau}\geq0;
+\]
+here \(\tau<\rho/h=23/277\).  Thus every \(B\)-supplied chart gives
+\[
+ q\geq1-d+\rho=\frac{163}{600},
+\]
+contrary to the phase cap.
+
+It remains to consider axes supplied by \(A\).  Write
+\[
+ c=\cos\alpha,\qquad s=\sin\alpha,\qquad p=c+s.
+\]
+If \(A\) has positive signed tilt and supplies its longitudinal axis
+\(n=(c,s)\), then
+\eqref{eq:phase-capped-mixed-separator}, the other frame-coordinate bound
+\(|e_A\cdot v|\leq h-dc/2\), and the left wall give
+\[
+ q\geq c+\rho p-dc(c-s).
+\]
+Its excess over \(1-d+\rho\) is
+\[
+ -(1-c)+\rho(p-1)+dsp\geq0,
+\]
+because \(1-c=s^2/(1+c)\) and
+\(s/(1+c)\leq1/2<dp\).
+
+For negative signed tilt, its longitudinal axis \(n=(c,-s)\) similarly
+gives
+\[
+ q\geq c+\rho p-dc^2.
+\]
+The excess is
+\[
+ (1-c)\{d(1+c)-1\}+\rho(p-1)\geq0.
+\]
+Thus neither longitudinal chart is compatible with \(q\leq157/600\).
+
+For negative signed tilt, the directed transverse axis is \(n=(s,c)\).
+Writing \(y=e_A\cdot v\),
+\eqref{eq:phase-capped-mixed-separator} gives
+\[
+ y\leq ds-\frac d2c-\frac12-\rho,
+\]
+while vertical-dimer depth gives
+\[
+ y\geq-h+\frac d2c.
+\]
+Feasibility would require \(d(s-c)\geq2\rho\), which is impossible.
+
+The only remaining chart has positive signed tilt and
+\[
+ n=-v=(s,-c).
+\]
+Combining \eqref{eq:phase-capped-mixed-separator} with
+\[
+ e_A\cdot u\leq h-\frac d2s
+\]
+and the left wall gives exactly
+\[
+ q\geq s+\rho(c+s)-ds^2=\lambda(\alpha).
+\]
+Finally endpoint-depth cancellation is strict in this chart.  Indeed
+\(n\) cannot be a frame axis of low \(B\): its horizontal component
+\(s\) lies in \([1/10,1/\sqrt2]\), whereas the two low-frame horizontal
+components are at most \(1/20\) or greater than \(0.99\).
+Thus \(ds>2\rho=d/10\), so
+\(\alpha>\arcsin(1/10)\).
+\end{proof}
+
+\begin{lemma}[A phase-capped bottom-left corner]
+\label{lem:domino-phase-capped-bottom-left-corner}
+Put
+\[
+ d=\frac{23}{30},\qquad
+ \rho=\frac{23}{600},\qquad
+ h=\frac12-\rho,\qquad
+ Q=\frac{157}{600}.
+\]
+Let \(P=(q_x,q_y)\), where \(q_y\leq Q\).  Suppose two
+interior-disjoint unit squares \(H,V\), contained in \([0,6d]^2\), own
+respectively
+\[
+ H:\ \{P,P+de_x\},\qquad
+ V:\ \{P+de_y,P+2de_y\},
+\]
+with all four incidences at depth at least \(\rho\).  If their signed
+reduced tilts \(\beta,\alpha\) both lie in \([0,\pi/4]\), no such pair
+exists.
+\end{lemma}
+
+\begin{proof}
+For \(0\leq t\leq\pi/4\), write
+\[
+ u_t=(c_t,s_t),\qquad v_t=(-s_t,c_t),
+ \qquad c_t=\cos t,\quad s_t=\sin t.
+\]
+The two dimer midpoints are
+\[
+ M_H=P+\frac d2e_x,\qquad
+ M_V=P+\frac{3d}{2}e_y.
+\]
+Let \(n\) be a separating frame axis directed from \(H\) to \(V\).
+Ordering \(P\in H\) before \(P+de_y\in V\) gives \(n_y>0\), while
+ordering \(P+de_x\in H\) before \(P+de_y\in V\) gives
+\(n_y>n_x\).  Thus neither signed shallow axis can supply \(n\), and
+\[
+ n\in\{v_\alpha,v_\beta\}.
+\]
+We show that neither possibility reaches the required support sum.
+
+For the horizontal dimer of \(H\), put
+\[
+ X_\beta=h-\frac d2c_\beta.
+\]
+Bottom containment gives
+\[
+ z_H\cdot e_y\geq\frac{c_\beta+s_\beta}{2}.
+\]
+Suppose first that \(n=v_\alpha\), put
+\(\delta=\alpha-\beta\), and choose
+\[
+ \lambda=\frac{\cos\delta}{c_\beta}\geq0.
+\]
+The identity
+\[
+ v_\alpha-\lambda e_y
+ =-\frac{s_\alpha}{c_\beta}u_\beta
+\]
+and the bottom wall give
+\[
+ z_H\cdot v_\alpha
+ \geq M_H\cdot v_\alpha-\lambda q_y
+ -\frac{s_\alpha}{c_\beta}X_\beta
+ +\lambda\frac{c_\beta+s_\beta}{2}.
+\]
+The vertical-dimer inset gives
+\[
+ z_V\cdot v_\alpha
+ \leq M_V\cdot v_\alpha+h-\frac d2c_\alpha.
+\]
+Using \(q_y\leq Q\), after subtraction and simplification,
+\begin{equation}\label{eq:corner-va-upper}
+ (z_V-z_H)\cdot v_\alpha
+ \leq h+A_\beta\cos\delta
+ +(h-ds_\beta)\sin\delta,
+\end{equation}
+where
+\[
+ A_\beta=dc_\beta-\rho\tan\beta-\frac12+Q\sec\beta,
+ \qquad C_\beta=\frac12-A_\beta.
+\]
+The required support sum in this direction is
+\[
+ S=\frac{1+\cos\delta+|\sin\delta|}{2}.
+\]
+If \(\delta\geq0\), subtracting the right side of
+\eqref{eq:corner-va-upper} from \(S\) gives
+\[
+ \rho+C_\beta\cos\delta+(\rho+ds_\beta)\sin\delta.
+\]
+If \(\delta\leq0\), put \(e=-\delta\); the difference is
+\[
+ \rho+C_\beta\cos e+(1-\rho-ds_\beta)\sin e.
+\]
+Both are positive once \(\rho+C_\beta>0\).  Indeed the sine coefficients
+are positive; if \(C_\beta<0\), use
+\(C_\beta\cos e\geq C_\beta\), while \(C_\beta\geq0\) is immediate.
+
+It remains to consider \(n=v_\beta\).  Taking
+\(\lambda=\sec\beta\) gives
+\[
+ v_\beta-\lambda e_y=-\tan\beta\,u_\beta.
+\]
+The same bottom-wall dual now yields
+\begin{equation}\label{eq:corner-vb-upper}
+ (z_V-z_H)\cdot v_\beta
+ \leq\frac{3d}{2}c_\beta+R_V(v_\beta)
+ -\rho\tan\beta-\frac12+Q\sec\beta,
+\end{equation}
+where \(R_V\) is the support function of the vertical-dimer center-error
+box of \(V\).
+
+If \(\delta=\alpha-\beta\geq0\), then
+\[
+ R_V(v_\beta)=h(\sin\delta+\cos\delta)-\frac d2c_\beta.
+\]
+Directly subtracting \eqref{eq:corner-vb-upper} from \(S\) gives
+\[
+ 1-dc_\beta-Q\sec\beta+\rho\tan\beta
+ +\rho(\sin\delta+\cos\delta)
+ \geq\rho+C_\beta.
+\]
+If \(\delta\leq0\), put \(e=-\delta\).  The corresponding difference is
+\[
+ 1-\frac{3d}{2}c_\beta+\frac d2\cos(\beta-2e)
+ +\rho(\sin e+\cos e)+\rho\tan\beta-Q\sec\beta.
+\]
+Subtracting its value at \(e=0\) leaves
+\[
+ \frac d2\{\cos(\beta-2e)-\cos\beta\}
+ +\rho\{\sin e+\cos e-1\}\geq0,
+\]
+because \(0\leq e\leq\beta\), and the value at \(e=0\) is again
+\(\rho+C_\beta\).
+
+Finally,
+\[
+ c_\beta(\rho+C_\beta)
+ =(1+\rho)c_\beta-dc_\beta^2+\rho s_\beta-Q=:F(\beta).
+\]
+Its derivative is
+\[
+ F'(\beta)
+ =s_\beta(2dc_\beta-1-\rho)+\rho c_\beta>0
+\]
+on \([0,\pi/4]\), since \(d\sqrt2>1+\rho\).
+Hence
+\[
+ F(\beta)\geq F(0)=1+\rho-d-Q=\frac1{100}>0.
+\]
+Thus every possible separating frame axis has center projection strictly
+smaller than its support sum, a contradiction.
+\end{proof}
+
+\begin{corollary}[The bottom-left corner excludes the first outer pattern]
+\label{cor:domino-corner-excludes-first-outer-pattern}
+Under the hypotheses of
+Corollary~\ref{cor:domino-corridor-eliminates-central-pairs}, the pair of
+pressure choices
+\[
+ X=\{0,12\},\qquad Y=\{7,16\}
+\]
+is impossible.  Consequently the exact-four branch has only the following
+seven possible patterns:
+\[
+ \bigl(\{0,12\},\{8,9\}\bigr)
+ \quad\hbox{or}\quad
+ X\in\bigl\{\{1,3\},\{1,4\},\{4,10\}\bigr\},
+ \quad
+ Y\in\bigl\{\{7,16\},\{8,9\}\bigr\}.
+\]
+All four high owners in every surviving pattern still have reduced tilt at
+least \(\arcsin(1/10)\).
+\end{corollary}
+
+\begin{proof}
+Write \(P_{ij}=q+d(i,j)\), and suppose for contradiction that
+\(X=\{0,12\}\) and \(Y=\{7,16\}\).  Then \(Q_3,Q_4\) are low.  Applying
+Lemma~\ref{lem:domino-right-wall-three-dimer} on the same row as in the
+first half of the proof of
+Corollary~\ref{cor:domino-corridor-eliminates-central-pairs}, gives
+\begin{equation}\label{eq:domino-first-outer-qx-cap}
+ q_x\leq\frac{157}{600}.
+\end{equation}
+The owner \(Q_6\) is low as well.  Apply
+Lemma~\ref{lem:domino-phase-capped-mixed-owner-sign} with
+\[
+ P=P_{01},\qquad
+ A=Q_0(P_{01},P_{02}),\qquad
+ B=Q_6(P_{11},P_{21}).
+\]
+The phase in that lemma is \(P_{01}\cdot e_x=q_x\), so
+\eqref{eq:domino-first-outer-qx-cap} shows that the signed tilt of \(Q_0\)
+is positive.
+
+Proposition~\ref{prop:domino-bottom-pressure-pair-chirality} shows that the
+signed tilt of \(Q_7\) is positive.  Moreover \(Q_{11},Q_9,Q_{14}\) are
+low, so the rotated right-corridor chain used in that proposition gives
+\begin{equation}\label{eq:domino-first-outer-qy-cap}
+ q_y\leq\frac{157}{600}.
+\end{equation}
+Now use Lemma~\ref{lem:domino-phase-capped-bottom-left-corner} with
+\[
+ P=P_{00},\qquad
+ H=Q_7(P_{00},P_{10}),\qquad
+ V=Q_0(P_{01},P_{02}).
+\]
+All four displayed incidences have depth at least \(\rho\), and
+\eqref{eq:domino-first-outer-qy-cap} is precisely the required bottom-phase
+cap.  The positive signed tilts of \(Q_7\) and \(Q_0\) contradict the
+corner lemma.  The seven-pattern list and its angle assertion now follow
+from Corollary~\ref{cor:domino-corridor-eliminates-central-pairs}.
+\end{proof}
+
 \begin{remark}[Why the robust statement must retain the signed chart]
 \label{rem:five-owner-no-unconditional-epsilon}
 There is no \(\epsilon>0\) for which merely assuming
@@ -7047,7 +7609,9 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   corridor dual sharpens this to the incompatible phase bounds
   \(q\geq163/600>157/600\geq q\) whenever either central pressure pair is
   selected, leaving eight exact-four patterns whose four owners all reach
-  \(\arcsin(1/10)\);
+  \(\arcsin(1/10)\); signed bottom-pair chirality and a phase-capped corner
+  dual then exclude the combination
+  \((X,Y)=(\{0,12\},\{7,16\})\), leaving seven patterns;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -7086,7 +7650,8 @@ tilted by more than \(\arcsin(1/20)\), including two at or above
 hypergraph first leaves fifteen explicit patterns.  The central ring is
 locally realizable, but the new wall-to-corridor phase clash eliminates
 either central pressure pair, leaving eight patterns; all four tilted owners
-in those patterns reach \(\arcsin(1/10)\).
+in those patterns reach \(\arcsin(1/10)\).  The signed-corner argument then
+eliminates \((X,Y)=(\{0,12\},\{7,16\})\), so seven exact-four patterns remain.
 The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
