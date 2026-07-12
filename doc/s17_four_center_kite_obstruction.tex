@@ -45,7 +45,7 @@ grid.  An exact chord count caps every such complex at sixteen squares for
 container side below \(8/\sqrt3\), and gives an explicit stability radius
 at side \(4.6\).  Independently, a phase-line slice theorem requiring no
 contact hypothesis excludes every common-frame packing in two exact angular
-sectors and computes exactly where that slice method stops.  The remaining
+sectors.  The remaining
 global target must force the exact or near-exact branch, or charge the right,
 obtuse, long-edge, and area-heavy faces, while retaining the
 orientation-dependent wall supports.
@@ -1469,79 +1469,13 @@ length less than four contains at most three.  Consequently
 The theorem now gives both claims.
 \end{proof}
 
-The phase minimum itself has a short exact audit.  This is useful both for
-locating the surviving common-frame windows and for avoiding an illusory
-``one layer per superlevel'' argument: unit intervals can borrow capacity
-from a shorter inner superlevel without lying inside it.
-
-\begin{proposition}[Exact reach of the phase-line bound]
-\label{prop:kite-common-frame-phase-reach}
-In addition to \(\alpha,\beta,\theta_0\), define
-\begin{align}
- P(\delta)&=\frac{23+\sqrt{2029}}{50},
- &\delta&=29.215886\ldots^\circ,
- \label{eq:kite-phase-delta}\\
- \epsilon&=\arccos\frac{23}{30}
-          =39.944505\ldots^\circ.
- \label{eq:kite-phase-epsilon}
-\end{align}
-For \(L=23/5\), the phase functional in
-\eqref{eq:kite-phase-line-bound} has the exact minimum
-\begin{equation}
-\begin{array}{c@{\qquad}c@{\qquad}c}
-\toprule
-\text{angle range}&m&\min_\tau\Phi_\theta(\tau)\\
-\midrule
-0\leq\theta<\alpha&4&16\\
-\alpha\leq\theta\leq\beta&4&17\\
-\beta<\theta<\theta_0&4&16\\
-\theta_0\leq\theta\leq\delta&5&18\\
-\delta<\theta<\epsilon&5&17\\
-\epsilon\leq\theta\leq\pi/4&6&18\\
-\bottomrule
-\end{array}
-\label{eq:kite-phase-exact-table}
-\end{equation}
-Thus the transition angles themselves take the larger of the two adjacent
-open-sector values.
-\end{proposition}
-
-\begin{proof}
-If \(A=q+r\), where \(q=\lfloor A\rfloor\) and \(0\leq r<1\), then on the
-phase circle
-\begin{equation}
- \#\left((\tau+\mathbb Z)\cap[-A/2,A/2]\right)
- =q+{\bf1}_{E_{q,r}}(\tau).
- \label{eq:kite-phase-arc-count}
-\end{equation}
-Here \(E_{q,r}\) is the closed arc of length \(r\), centered at zero when
-\(q\) is even and at \(1/2\) when \(q\) is odd.  When \(r=0\), it is the
-singleton at that center; this records the two included endpoints of the
-centered interval.  Formula~\eqref{eq:kite-phase-arc-count} follows by
-listing the consecutive lattice points in the interval.
-
-For a fixed angle, the arcs with either center are nested.  Sort their
-lengths in the two parity classes and add the two resulting coverage
-multiplicities.  Substitution of
-\eqref{eq:kite-phase-Ak-P} gives successively the minima
-\[
- 16,\quad17,\quad16,\quad18,\quad17,\quad18.
-\]
-The changes occur precisely at
-\begin{align*}
- A_1=5&\iff 5P^2-23P+20=0,\\
- A_3=4&\iff 15P^2-23P+5=0,\\
- L/c=5&\iff c=23/25,\\
- A_5=2&\iff 25P^2-23P-15=0,\\
- L/c=6&\iff c=23/30.
-\end{align*}
-These are exactly \(\alpha,\beta,\theta_0,\delta,\epsilon\) in that order.
-At an equality, the relevant arc is closed, giving the larger adjacent
-value.  This proves \eqref{eq:kite-phase-exact-table}.  The rational
-endpoint isolation and one exact rational audit point in every open sector
-are mirrored in
-\path{scripts/check_s17_common_frame_phase_slices.py}.
-\end{proof}
+The rational endpoint isolation used above is mirrored in
+\path{scripts/check_s17_common_frame_phase_slices.py}.  A tempting stronger
+step is invalid: one cannot assign every unit interval to a single chord
+superlevel containing it.  An interval may borrow capacity from a shorter
+inner superlevel without itself lying inside that superlevel.  Thus
+\eqref{eq:kite-phase-line-bound}, rather than a sum of independent layer
+floors, is the safe phase-slice statement.
 
 This is an unconditional exclusion, but not yet an all-angle common-frame
 theorem.  In particular, the phase-line estimate by itself leaves the
