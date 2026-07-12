@@ -99,8 +99,12 @@ shows that every square owns all four vertices of a fine-grid cell; the
 seventeen resulting cells are pairwise vertex-disjoint.
 Independently, an exact oblique \(5\times7\) torus lattice has covering
 radius below \(1/2\).  It hits every unit square in every orientation and
-every phase, and some phase leaves at most six of its thirty-five points
-unowned.
+every phase.  Exact higher moments give a phase with no quad and at most two
+triples, and two translates can be chosen so that every packed square is a
+singleton or double on at least one translate, with at least nine squares
+low on both.  A separate global core-chain argument forces one square to
+have reduced tilt at least \(9.6757\ldots^\circ\), and a second to have tilt
+at least \(3.3413\ldots^\circ\).
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -136,10 +140,13 @@ incidence and collar cuts proved here when owner orientations are unrestricted.
 The near-axis \(E=1\) case is excluded, but this does not classify the
 remaining frames.  The void-free higher-moment phases reduce the problem to
 mostly adjacent-double ownership blocks, and the four-parity overlay links
-such blocks through their fine-grid midpoints.  Abstract covers of the
-one-phase type still exist; compatibility of their actual square frames
-remains unproved.  The oblique no-defect lattice gives a second global owner
-board with at most six holes, but its completion geometry is likewise open.
+all seventeen physical squares through pairwise disjoint owned fine cells.
+An abstract arrangement of seventeen such cells still exists, so compatibility
+of their actual unit-square owners remains unproved.  Two oblique no-defect
+owner boards can simultaneously make every owner low on at least one board,
+but an exact abstract dimer cover survives those incidence restrictions too.
+The missing ingredient is a theorem coupling either owner board to the
+owners' common frames, walls, or separating axes.
 Numerical motifs are evidence for the proposed completion, not an exhaustive
 classification.
 \end{minipage}}
@@ -4037,10 +4044,18 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   \item a four-parity simultaneous-phase theorem: on a linked
   \(12\times12\) fine grid every square hits all four coarse parity classes,
   at most eight of the sixty-eight square--class incidences are high, and
-  every coarse domino forces ownership of its intervening fine midpoint;
+  every square owns a complete fine-grid cell; these seventeen cells are
+  pairwise vertex-disjoint;
   \item a no-defect oblique \(5\times7\) torus lattice with covering radius
   below \(1/2\); every phase hits every square, occupancies are at most four,
   and a phase exists with at most six of its thirty-five points unowned;
+  \item exact oblique higher moments: one phase has no quad and at most two
+  triples, while two phases can be chosen so every square is low in at least
+  one and at least nine squares are low in both;
+  \item a global core-chain theorem forcing two distinct tilted squares, one
+  with reduced tilt at least \(9.6757\ldots^\circ\) and another with tilt at
+  least \(3.3413\ldots^\circ\), together with exclusion of every six-core
+  horizontal or vertical chain;
   \item a fourth-moment corollary giving a void-free phase with at most one
   four-hitter, and another with \(U+n_4\leq8\);
   \item a six-line exception-corner alphabet: corner clearances, shallow
@@ -4069,17 +4084,18 @@ the two methods which have visibly plateaued.  The new rigorous content is:
 The most concrete next mathematical target is not a denser unavoidable set.
 It is a completion theorem for the void-free, low-concentration phase.
 The strongest one-phase estimate \(2n_3+3n_4\leq5\) leaves at most two high
-hitters, and the four-parity theorem supplies nine squares which are low in
-all four linked classes.  Most ownership blocks are therefore singletons or
-adjacent doubles.  The fixed-slot capacity removes the simplest cover by one
-quad and sixteen horizontal dominoes, but the displayed seventeen-domino,
-two-hole array survives every current incidence, sign, slot-capacity, and
-one-phase moment cut.  One must prove that such neighbouring owners cannot be
-realized as actual disjoint unit squares inside the common frame, or exploit
-the fine-midpoint links across the four parity grids.  The oblique theorem
-offers a complementary target: a thirty-five-vertex, at-most-six-hole owner
-board with no defect branch at all.  These are now different and substantially
-narrower obstructions than either a fixed unavoidable-set search or the
-stalled continuous branch-and-bound problem.
+hitters, while the four-parity theorem forces all seventeen squares to own
+pairwise vertex-disjoint cells of one fine grid.  Most ownership blocks are
+therefore singletons or adjacent doubles around a rigid cell anchor.  Pure
+incidence cannot finish: an explicit seventeen-cell arrangement and the
+displayed seventeen-domino two-hole array survive every current incidence,
+sign, slot-capacity, and one-phase moment cut.  One must use how each unit
+owner extends beyond its cell and how its frame separates it from the other
+sixteen owners.  The two low oblique boards offer a complementary target:
+every square is a singleton or dimer on at least one board, yet a separate
+abstract dimer cover shows that their common physical owner geometry is
+essential.  These are now different and substantially narrower obstructions
+than either a fixed unavoidable-set search or the stalled continuous
+branch-and-bound problem.
 
 \end{document}
