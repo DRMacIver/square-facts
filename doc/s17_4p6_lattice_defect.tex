@@ -150,7 +150,11 @@ chain low.  A telescoping three-separator dual caps its phase at \(17/600\),
 whereas a bottom depth-\(23/600\) dimer forces at least \(23/600\).
 Thus the exact-four branch is impossible: every realization of the
 displayed array has either a point shallower than \(23/600\), or at least
-five owners tilted beyond \(\arcsin(1/20)\).
+five owners tilted beyond \(\arcsin(1/20)\).  Allowing either end owner of
+the telescoping chains to have arbitrary tilt gives further exact phase
+clauses.  If there are exactly five tilted owners, the pressure blocker and
+its reflected clauses leave only six label sets, all containing
+\(\{Q_4,Q_{10}\}\).
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -224,9 +228,12 @@ four patterns with \(Y=\{8,9\}\).  The last three patterns share a four-low
 upper chain whose phase cap \(17/600\) contradicts the bottom-dimer floor
 \(23/600\), eliminating the exact-four branch altogether.  The displayed
 array must therefore contain either a \(23/600\)-shallow point or at least
-five owners outside the small sector.  The missing ingredient is a theorem
-excluding those two alternatives by coupling either owner board to the
-owners' common frames, walls, or separating axes.  Even the sharp
+five owners outside the small sector.  Arbitrary-end versions of the same
+chain dual reduce the exact-five branch to six explicit label sets, all
+containing \(Q_4,Q_{10}\), with several labels forced to reach
+\(\arcsin(1/10)\).  The missing ingredient is a theorem excluding those
+finite five-owner charts and the shallow alternative by coupling either
+owner board to the owners' common frames, walls, or separating axes.  Even the sharp
 three-center perimeter inequality does not close the point relaxation, so
 this coupling cannot be replaced by center distances alone.
 Numerical motifs are evidence for the proposed completion, not an exhaustive
@@ -5464,6 +5471,319 @@ Together with \eqref{eq:domino-four-low-upper-column-eroded}, this yields
 as required.
 \end{proof}
 
+\begin{lemma}[An arbitrary first owner cannot release the upper phase]
+\label{lem:domino-arbitrary-first-upper-column-cap}
+Put
+\[
+ d=\frac{23}{30},\qquad
+ \rho=\frac{23}{600},\qquad
+ h=\frac12-\rho,\qquad
+ \eta_0=\arcsin\frac1{20},\qquad
+ \tau=\tan\eta_0=\frac1{\sqrt{399}},
+\]
+and \(P_{ij}=q+d(i,j)\).  Let pairwise interior-disjoint unit squares
+\(A,B,C,D\subset[0,6d]^2\) own, at depth at least \(\rho\),
+\[
+\begin{array}{c|c}
+ A&\{P_{31},P_{32}\}\quad\text{vertical}\\
+ B&\{P_{23},P_{33}\}\quad\text{horizontal}\\
+ C&\{P_{34},P_{44}\}\quad\text{horizontal}\\
+ D&\{P_{25},P_{35}\}\quad\text{horizontal}.
+\end{array}
+\]
+Assume only that \(B,C,D\) have reduced tilt at most \(\eta_0\);
+there is no tilt restriction on \(A\).  Then
+\begin{equation}\label{eq:domino-arbitrary-first-upper-column-cap}
+ q_y<\frac{247}{7500}<\rho.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Give \(B,C,D\) signed tangent slopes
+\[
+ b,c,e\in[-\tau,\tau].
+\]
+Endpoint-depth cancellation gives vertical component at least \(1/10\)
+to each upward-directed unit separator.  Normalize their vertical
+components to one.  The first slope \(t\) may come from the arbitrary
+square \(A\), but it still satisfies
+\[
+ |t|\leq\sqrt{99}.
+\]
+The last two separators are supplied by low near-vertical axes, so
+\[
+ u\in\{-b,-c\},\qquad v\in\{-c,-e\},
+ \qquad |u|,|v|\leq\tau.
+\]
+
+For \(|x|\leq\tau\) and \(|s|\leq\sqrt{99}\), put
+\[
+ c_x=\frac1{\sqrt{1+x^2}},\qquad
+ p_x=c_x(1+|x|),\qquad
+ X_x=hp_x-\frac d2,
+\]
+and
+\[
+ S_x(s)=\frac{c_x}{2}\{1-xs+|s+x|\}.
+\]
+This is the support radius of the square of signed slope \(x\) in
+direction \(se_x+e_y\): throughout this domain,
+\[
+ 1-xs\geq1-\sqrt{\frac{99}{399}}>0.
+\]
+Let \(E_A^V\) be the center-error support of the depth-\(\rho\) vertical
+dimer owned by \(A\), and let \(S_A(t)\) be the actual support radius of
+\(A\) in direction \(te_x+e_y\).
+
+The same three-separator dual as in
+Lemma~\ref{lem:domino-four-low-upper-column-cap}, now retaining the first
+separator slope, gives
+\begin{align}
+ q_y\leq{}&\frac{9d}{2}-\frac d2t+du-dv\notag\\
+ &-\{S_A(t)-E_A^V(te_x+e_y)\}\notag\\
+ &-\{S_b(t)+S_b(u)-|u-t|X_b\}\notag\\
+ &-\{S_c(u)+S_c(v)-|v-u|X_c\}\notag\\
+ &-\{S_e(v)+p_e/2-|v|X_e\}.
+ \label{eq:domino-arbitrary-first-upper-master}
+\end{align}
+Arbitrary-frame erosion gives
+\[
+ S_A(t)-E_A^V(te_x+e_y)
+ \geq\frac d2+\rho\sqrt{1+t^2}.
+\]
+Lemma~\ref{lem:domino-low-horizontal-two-support}, applied to \(C\) at
+\((u,v)\) and to \(D\) at \((v,0)\), gives lower bounds
+\[
+ 1+\frac d2|v-u|,\qquad 1+\frac d2|v|.
+\]
+
+Define
+\begin{align*}
+ B_b(t,u)&=S_b(t)+S_b(u)-|u-t|X_b,\\
+ Z&=(|v-u|+v-u)+(|v|+v)\geq0,\\
+ R_b(t,u)&=B_b(t,u)+\frac d2(t-u)-1
+ +\rho\{\sqrt{1+t^2}-1\}.
+\end{align*}
+The preceding bounds rearrange
+\eqref{eq:domino-arbitrary-first-upper-master} to
+\begin{equation}\label{eq:domino-arbitrary-first-upper-reduced}
+ q_y\leq4d-3-\rho-R_b(t,u)-\frac d2Z.
+\end{equation}
+
+We claim
+\begin{equation}\label{eq:domino-arbitrary-first-upper-R-lower}
+ R_b(t,u)>-\frac3{25}\rho=-\frac{23}{5000}.
+\end{equation}
+If \(|t|\leq\tau\), the two-support lemma gives
+\[
+ B_b(t,u)\geq1+\frac d2|u-t|,
+\]
+and hence \(R_b(t,u)\geq0\).
+
+Suppose \(t\geq\tau\).  All relevant absolute-value signs are fixed, and
+\begin{align*}
+ \frac{\partial R_b}{\partial t}
+ &=\frac{c_b(1-b)}2-X_b+\frac d2
+ +\rho\frac{t}{\sqrt{1+t^2}}\\
+ &=\frac{c_b(1-b)}2-hp_b+d
+ +\rho\frac{t}{\sqrt{1+t^2}}>0,
+\end{align*}
+because \(hp_b<h(21/20)<d\).  Therefore
+\[
+ R_b(t,u)\geq R_b(\tau,u)\geq0.
+\]
+
+It remains to take \(t\leq-\tau\).  On this ray
+\[
+ \frac{\partial R_b}{\partial t}
+ =A_b+\rho\frac{t}{\sqrt{1+t^2}},
+ \qquad
+ A_b=hp_b-\frac{c_b(1+b)}2.
+\]
+If \(A_b\leq0\), this derivative is negative, so the minimum on the ray
+is at \(t=-\tau\) and is nonnegative.  Also
+\[
+ A_b=-\rho p_b<0\qquad\text{when }b\geq0.
+\]
+In the only remaining case, write \(b=-r<0\) and assume \(A_b>0\).
+Then
+\[
+ A_b=c_b\{(1-\rho)r-\rho\}
+ \leq(1-\rho)\tau-\rho<\frac1{100}.
+\]
+The last comparison is equivalent to
+\[
+ 577<29\sqrt{399},
+ \qquad 577^2=332929<335559=29^2\cdot399.
+\]
+Consequently
+\[
+ \sqrt{\rho^2-A_b^2}>\frac9{10}\rho;
+\]
+indeed \(1/10000<19\rho^2/100\), equivalently \(3600<10051\).
+
+The absolute-value signs remain fixed throughout this ray, and hence
+\[
+\begin{aligned}
+ R_b(t,u)-R_b(-\tau,u)
+ ={}&A_b(t+\tau)\\
+ &+\rho\{\sqrt{1+t^2}-\sqrt{1+\tau^2}\}.
+\end{aligned}
+\]
+Using
+\[
+ \min_s\{A_bs+\rho\sqrt{1+s^2}\}
+ =\sqrt{\rho^2-A_b^2},\qquad
+ R_b(-\tau,u)\geq0,\qquad A_b\tau\geq0,
+\]
+and \(\sqrt{1+\tau^2}<51/50\), we obtain
+\[
+ R_b(t,u)>
+ \rho\left(\frac9{10}-\frac{51}{50}\right)
+ =-\frac3{25}\rho.
+\]
+This proves \eqref{eq:domino-arbitrary-first-upper-R-lower}.
+
+Finally \eqref{eq:domino-arbitrary-first-upper-reduced} and \(Z\geq0\)
+give
+\[
+ q_y<
+ \frac{17}{600}+\frac{23}{5000}
+ =\frac{247}{7500}<\frac{23}{600}=\rho.
+\]
+\end{proof}
+
+\begin{lemma}[An arbitrary last owner cannot release the lower phase]
+\label{lem:domino-arbitrary-last-bottom-chain-floor}
+Retain \(d,\rho,h,\eta_0,\tau\) from
+Lemma~\ref{lem:domino-arbitrary-first-upper-column-cap}, and put
+\(P_{ij}=q+d(i,j)\).  Let pairwise interior-disjoint unit squares
+\(A,B,C\subset[0,6d]^2\) own, at depth at least \(\rho\),
+\[
+ A:\{P_{00},P_{10}\},\qquad
+ B:\{P_{11},P_{21}\},\qquad
+ C:\{P_{12},P_{13}\}.
+\]
+Assume only that the two horizontal-dimer owners \(A,B\) have reduced
+tilt at most \(\eta_0\); the vertical-dimer owner \(C\) is arbitrary.
+Then
+\begin{equation}\label{eq:domino-arbitrary-last-bottom-chain-floor}
+ q_y>\frac{1251}{2500}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Give \(A,B\) signed tangent slopes \(a,b\in[-\tau,\tau]\).
+The normalized upward separator from \(A\) to \(B\) has slope
+\[
+ t\in\{-a,-b\},\qquad |t|\leq\tau.
+\]
+The separator from \(B\) to the arbitrary square \(C\) has a normalized
+slope \(u\) satisfying only
+\[
+ |u|\leq\sqrt{99}.
+\]
+Retain \(p_a,X_a,X_b\) from
+Lemma~\ref{lem:domino-low-horizontal-two-support}, and use the extended
+support formula \(S_x(s)\) from
+Lemma~\ref{lem:domino-arbitrary-first-upper-column-cap}.  Write \(S_C(u)\) for
+the actual support radius of \(C\) in direction \(ue_x+e_y\), and
+\(E_C^V\) for its depth-eroded vertical-dimer center-error support.
+
+The bottom wall and the two normalized separation inequalities give the
+same exact dual as
+\eqref{eq:bottom-low-mixed-master}; its derivation used no low-angle
+hypothesis on \(C\):
+\begin{align}
+ q_y\geq{}&\frac{p_a}{2}+S_a(t)+S_b(t)+S_b(u)+S_C(u)
+ -\frac{5d}{2}-dt+\frac d2u\notag\\
+ &-|t|X_a-|u-t|X_b-E_C^V(ue_x+e_y).
+ \label{eq:domino-arbitrary-last-bottom-master}
+\end{align}
+Two-support erosion for \(A\) at \((0,t)\), and arbitrary-frame
+vertical-dimer erosion for \(C\), give
+\[
+ \frac{p_a}{2}+S_a(t)-|t|X_a
+ \geq1+\frac d2|t|,
+\]
+and
+\[
+ S_C(u)-E_C^V(ue_x+e_y)
+ \geq\frac d2+\rho\sqrt{1+u^2}.
+\]
+Consequently
+\begin{equation}\label{eq:domino-arbitrary-last-bottom-reduced}
+ q_y\geq2-2d+\rho+R_b(u,t),
+\end{equation}
+where
+\[
+\begin{aligned}
+ R_b(u,t)={}&S_b(t)+S_b(u)-|u-t|X_b-1\\
+ &+\frac d2(|t|-2t+u)
+ +\rho\{\sqrt{1+u^2}-1\}.
+\end{aligned}
+\]
+
+We again prove the uniform estimate
+\begin{equation}\label{eq:domino-arbitrary-last-R-lower}
+ R_b(u,t)>-\frac3{25}\rho=-\frac{23}{5000}.
+\end{equation}
+If \(|u|\leq\tau\), the two-support lemma gives
+\[
+\begin{aligned}
+ R_b(u,t)\geq{}&
+ \frac d2\{|u-t|+|t|-2t+u\}\\
+ &+\rho\{\sqrt{1+u^2}-1\}\\
+ ={}&\frac d2\{(|t|-t)+(|u-t|+u-t)\}\\
+ &+\rho\{\sqrt{1+u^2}-1\}\geq0.
+\end{aligned}
+\]
+For \(u\geq\tau\), the absolute-value signs are fixed and
+\[
+ \frac{\partial R_b}{\partial u}
+ =\frac{c_b(1-b)}2-X_b+\frac d2
+ +\rho\frac{u}{\sqrt{1+u^2}}>0.
+\]
+Thus \(R_b(u,t)\geq R_b(\tau,t)\geq0\).
+
+For \(u\leq-\tau\),
+\[
+ \frac{\partial R_b}{\partial u}
+ =A_b+\rho\frac{u}{\sqrt{1+u^2}},
+ \qquad
+ A_b=hp_b-\frac{c_b(1+b)}2.
+\]
+This is exactly the last ray audited in
+Lemma~\ref{lem:domino-arbitrary-first-upper-column-cap}.  If \(A_b\leq0\),
+the minimum is at \(-\tau\).  If \(A_b>0\), then \(b<0\),
+\[
+ 0<A_b<\frac1{100},\qquad
+ \sqrt{\rho^2-A_b^2}>\frac9{10}\rho,
+\]
+and
+\[
+\begin{aligned}
+ R_b(u,t)-R_b(-\tau,t)
+ ={}&A_b(u+\tau)\\
+ &+\rho\{\sqrt{1+u^2}-\sqrt{1+\tau^2}\}.
+\end{aligned}
+\]
+The same unrestricted one-variable minimum and
+\(\sqrt{1+\tau^2}<51/50\) give
+\[
+ R_b(u,t)>-\frac3{25}\rho.
+\]
+This proves \eqref{eq:domino-arbitrary-last-R-lower}.
+
+Finally
+\[
+ q_y>
+ \frac{101}{200}-\frac{23}{5000}
+ =\frac{1251}{2500},
+\]
+which is \eqref{eq:domino-arbitrary-last-bottom-chain-floor}.
+\end{proof}
+
 \begin{corollary}[The exact-four pressure branch is impossible]
 \label{cor:domino-exact-four-pressure-impossible}
 In the non-shallow branch of
@@ -5526,6 +5846,197 @@ In the non-shallow branch,
 Theorem~\ref{thm:domino-array-four-tilts-or-shallow} supplies at least four
 high owners, while
 Corollary~\ref{cor:domino-exact-four-pressure-impossible} excludes equality.
+\end{proof}
+
+\begin{proposition}[Sharp high-owner clauses in the non-shallow branch]
+\label{prop:domino-nonshallow-sharp-high-clauses}
+Work in the non-shallow branch of
+Theorem~\ref{thm:domino-array-four-tilts-or-shallow}, and let
+\[
+ H=\{i:\operatorname{tilt}(Q_i)>\eta_0\},
+ \qquad \eta_0=\arcsin\frac1{20}.
+\]
+Then \(H\) meets each of the following sets.
+
+First, there are eight three-label corridor clauses:
+\begin{equation}\label{eq:domino-eight-sharp-corridor-clauses}
+\begin{aligned}
+ &\{i,j,4\},
+ &&i\in\{0,12\},\quad j\in\{1,3\},\\
+ &\{i,j,14\},
+ &&i\in\{7,16\},\quad j\in\{8,9\}.
+\end{aligned}
+\end{equation}
+Second, allowing the first owner of either end chain to be arbitrary gives
+\begin{equation}\label{eq:domino-two-sharp-end-chain-clauses}
+ \{2,3,4\},\qquad \{11,9,14\}.
+\end{equation}
+Finally, five mixed-chain clauses are
+\begin{equation}\label{eq:domino-five-sharp-mixed-chain-clauses}
+\begin{gathered}
+ \{5,6,7\},\qquad
+ \{5,7,8\},\qquad
+ \{6,7,13\},\\
+ \{10,12,15\},\qquad
+ \{1,10,12\}.
+\end{gathered}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For the horizontal corridor clauses, there are two reflected occurrences
+of Lemma~\ref{lem:domino-left-wall-mixed-dimer}.  If \(Q_0\) is low, use
+\[
+ Q_0(P_{01},P_{02}),\qquad Q_6(P_{11},P_{21});
+\]
+if \(Q_{12}\) is low, reflect the transverse coordinate and use
+\[
+ Q_{12}(P_{04},P_{03}),\qquad Q_8(P_{14},P_{24}).
+\]
+In either case the second owner is unrestricted, and the conclusion is
+\[
+ q_x\geq\frac{163}{600}.
+\]
+There are likewise two reflected occurrences of
+Lemma~\ref{lem:domino-right-wall-three-dimer}.  At \(P_{31}\), the two
+owners required to be low are \(Q_3(P_{40},P_{41})\) and
+\(Q_4(P_{51},P_{52})\); at \(P_{32}\), after transverse reflection, they
+are \(Q_1(P_{43},P_{42})\) and \(Q_4(P_{52},P_{51})\).
+The first owner is \(Q_2\) and is unrestricted.  Both occurrences give
+\[
+ q_x\leq\frac{157}{600}.
+\]
+Cross-pairing either lower occurrence with either upper occurrence proves
+the four horizontal triples in
+\eqref{eq:domino-eight-sharp-corridor-clauses}.
+
+Rotate the same argument so that \(e_x'=e_y\).  The two lower owners are
+\[
+ Q_{16}(P_{30},P_{20}),\qquad Q_7(P_{00},P_{10}),
+\]
+with unrestricted partners \(Q_2\) and \(Q_0\), respectively.  The two
+upper low pairs are
+\[
+ (Q_9,Q_{14})\quad\hbox{at }P_{33},
+ \qquad
+ (Q_8,Q_{14})\quad\hbox{at }P_{23};
+\]
+their first owner \(Q_{11}\) is unrestricted.  These give, respectively,
+\[
+ q_y\geq\frac{163}{600},\qquad
+ q_y\leq\frac{157}{600}.
+\]
+The four vertical triples follow.
+
+If \(Q_{11},Q_9,Q_{14}\) were all low,
+Lemma~\ref{lem:domino-arbitrary-first-upper-column-cap}, with \(Q_2\)
+unrestricted, would give \(q_y<\rho\), while the bottom horizontal dimer
+of \(Q_{16}\) gives \(q_y\geq\rho\).  Coordinate swapping applies the
+same argument to
+\[
+ Q_6(P_{11},P_{21}),\quad
+ Q_2(P_{31},P_{32}),\quad
+ Q_3(P_{40},P_{41}),\quad
+ Q_4(P_{51},P_{52}),
+\]
+with \(Q_6\) unrestricted, while the left vertical dimer of \(Q_0\)
+supplies \(q_x\geq\rho\).
+This proves \eqref{eq:domino-two-sharp-end-chain-clauses}.
+
+Every clause in
+\eqref{eq:domino-five-sharp-mixed-chain-clauses} is the same clash
+\[
+ \hbox{phase}>\frac{1251}{2500}>
+ \frac{297}{600}\geq\hbox{phase}
+\]
+between
+Lemmas~\ref{lem:domino-arbitrary-last-bottom-chain-floor} and
+\ref{lem:domino-top-parallel-dimer-cap}, after a container isometry; the
+gap is \(27/5000\).  For completeness, the owner substitutions are
+\[
+\begin{array}{c|c|c|c|c}
+ \text{required-low set}
+ &\text{low }(A,B)
+ &\text{arbitrary }C
+ &\text{outer low owner}
+ &\text{unrestricted upper owner}\\ \hline
+ \{5,6,7\}&(7,6)&15&5&8\\
+ \{5,7,8\}&(5,8)&15&7&6\\
+ \{6,7,13\}&(7,6)&15&13&9\\
+ \{10,12,15\}&(12,15)&11&10&1\\
+ \{1,10,12\}&(10,1)&11&12&15.
+\end{array}
+\]
+The second row reflects the vertical coordinate, the third reflects the
+transverse coordinate in the upper cap, and the last two are the
+coordinate-swapped versions, with a further longitudinal reflection in
+the last row.  Thus no required-low set in the table can occur, proving
+all five clauses.
+\end{proof}
+
+\begin{proposition}[Six possible exact-five high sets]
+\label{prop:domino-exact-five-high-sets}
+Under the hypotheses of
+Proposition~\ref{prop:domino-nonshallow-sharp-high-clauses}, suppose
+\(|H|=5\).  Then \(H\) is one of the six sets encoded in the table
+below.  In a pair row,
+\[
+ H=X\cup Y\cup\{z\};
+\]
+in the last row, \(H=X\cup V\).  The final column lists labels forced to
+have reduced tilt at least \(t_0=\arcsin(1/10)\), because each is the
+unique member of \(H\) on one of the four complete lines.
+\[
+\begin{array}{c|c|c|c}
+ X&Y\text{ or }V&z&\text{forced }t_0\text{ labels}\\ \hline
+ \{4,10\}&\{7,16\}&9&\{4,7,10\}\\
+ \{4,10\}&\{7,16\}&11&\{4,7\}\\
+ \{4,10\}&\{7,16\}&14&\{4,7,10\}\\
+ \{4,10\}&\{8,9\}&6&\{9,10\}\\
+ \{4,10\}&\{8,9\}&7&\{4,9,10\}\\
+ \{4,10\}&\{5,13,14\}&-&\{4,5,10,14\}.
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+The derivation of the twenty-eight pressure-block inequalities in
+Proposition~\ref{prop:domino-array-exact-four-pressure-patterns} did not
+use the exact-four hypothesis; that hypothesis entered only in the
+subsequent classification.  Hence the horizontal pressure blocks force
+\(H\) to contain one of the five pairs in
+\eqref{eq:domino-horizontal-pressure-pairs}.  The inclusion-minimal
+transversals of the vertical pressure blocks are
+\[
+\begin{gathered}
+ \{6,11\},\qquad\{7,16\},\qquad\{8,9\},\\
+ \{5,9,14\},\qquad\{5,13,14\},\qquad\{8,13,14\}.
+\end{gathered}
+\]
+Here is a short blocker check for the second line.  A pair-free vertical
+transversal must contain \(14\); otherwise the blocks
+\(\{14,a,b,c\}\) force it to contain one of the three coordinate pairs.
+Once \(14\) is chosen, the blocks of the other two types require one label
+from \(\{5,8\}\) and one from \(\{13,9\}\).  Of the four resulting triples,
+\(\{8,9,14\}\) contains the already listed pair \(\{8,9\}\), leaving
+exactly the three minimal triples displayed above.
+
+The horizontal and vertical label grounds are disjoint.  Thus a five-set
+is obtained either from a horizontal pair, a vertical pair, and one extra
+label, or from a horizontal pair and a vertical triple.  Intersecting
+these possibilities with the clauses
+\eqref{eq:domino-eight-sharp-corridor-clauses}--%
+\eqref{eq:domino-five-sharp-mixed-chain-clauses} leaves exactly the six
+rows of the table.  This is a small, hand-checkable finite blocker
+calculation: for each of the five horizontal pairs and six vertical
+minimal transversals, the clauses either force the fifth label or reject
+the union.
+
+For the last column of the table, intersect each \(H\) with the four
+complete line sets in
+Corollary~\ref{cor:domino-array-two-strong-tilts}.  Whenever that
+intersection is a singleton, its label must reach \(t_0\).  The displayed
+entries are exactly those singleton intersections.
 \end{proof}
 
 \begin{remark}[Why the robust statement must retain the signed chart]
@@ -8149,6 +8660,10 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   upper column chain low, and a three-separator telescope gives
   \(q_y\leq17/600<23/600\leq q_y\), eliminating the exact-four branch and
   strengthening the array alternative to five tilts or a shallow point;
+  retaining an arbitrary first or last chain owner gives uniform losses of
+  less than \(23/5000\), producing fifteen sharp high-owner clauses and
+  reducing the exact-five pressure blocker to six explicit sets, all of
+  which contain \(\{Q_4,Q_{10}\}\);
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -8195,6 +8710,11 @@ three patterns, a common four-owner upper chain is low; its phase cap
 is impossible, and the displayed array now forces either a
 \(23/600\)-shallow point or at least five owners beyond
 \(\arcsin(1/20)\).
+If exactly five owners leave that sector, arbitrary-end chain estimates
+and their reflected copies leave only six high-label sets; every one
+contains \(Q_4,Q_{10}\), and the complete-line constraints force the
+additional strong labels recorded in
+Proposition~\ref{prop:domino-exact-five-high-sets}.
 The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
