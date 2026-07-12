@@ -130,7 +130,8 @@ have depth at most \(0.030659\) when the tilt cap is \(1/25\).
 Four disjoint wall-pressure blocks in the same abstract array give a robust
 global charge: every geometric realization has either four owners tilted
 by more than \(\arcsin(1/20)\), or a displayed owned point of depth below
-\(23/600\).
+\(23/600\).  In the non-shallow branch, two distinct owners must in fact
+reach \(\arcsin(1/10)=5.7391\ldots^\circ\).
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -189,7 +190,9 @@ a very shallow owned point.  The exact-axis hypothesis itself is not robust
 without another owner.  Four disjoint pressure blocks now show that any
 realization of the full displayed array has either four tilts above
 \(\arcsin(1/20)\) or an owned point of depth below \(23/600\); neither
-branch is yet excluded.  The missing
+branch is yet excluded.  Without a shallow point, two owners moreover reach
+\(\arcsin(1/10)\), and the only possible two-owner strong-tilt sets are the
+opposite central pairs \(\{Q_6,Q_{11}\}\) and \(\{Q_{15},Q_2\}\).  The missing
 ingredient is a theorem coupling either owner board to the owners' common
 frames, walls, or separating axes.  Even the sharp
 three-center perimeter inequality does not close the point relaxation, so
@@ -3050,6 +3053,78 @@ Every center coordinate lies in \([1/2,L-1/2]\), while the definitions in
 This contradicts the available center span \(L-1\).
 \end{proof}
 
+\begin{lemma}[Depth-inset crowded line]
+\label{lem:six-line-depth-inset-crowded-line}
+Put
+\[
+ d=\frac{23}{30},\qquad
+ \rho=\frac{d}{20}=\frac{23}{600},\qquad
+ t_0=\arcsin\frac1{10}.
+\]
+Let \(A_0,\ldots,A_4\) be five distinct interior-disjoint unit squares in
+\([0,6d]^2\).  Suppose that for each \(i<4\) there are points
+\(P_i\in\operatorname{int}A_i\) and
+\(R_i\in\operatorname{int}A_{i+1}\) on one vertical coordinate line with
+\[
+ R_i-P_i=de_y,
+\]
+and that every one of these eight owned incidences has owner-boundary depth
+at least \(\rho\).  Then some \(A_i\) has reduced tilt at least \(t_0\).
+The same statement holds after interchanging the coordinates.
+\end{lemma}
+
+\begin{proof}
+Suppose instead that all five tilts are less than \(t_0\).  Put
+\[
+ h=\frac12-\rho=\frac{277}{600},\qquad
+ p_0=\cos t_0+\sin t_0=\frac{\sqrt{99}+1}{10},\qquad
+ B=2hp_0=\frac{277}{300}p_0.
+\]
+If a square contains a point \(P\) at depth at least \(\rho\), both frame
+coordinates of \(P-z\) have magnitude at most \(h\).  Hence its center lies
+within transverse distance \(hp_0\) of the coordinate line.  Consecutive
+owner centers therefore have transverse difference at most \(B\).
+
+Choose a separating frame axis \(n\), directed from \(A_i\) to
+\(A_{i+1}\).  Depth at the two endpoints gives
+\begin{equation}\label{eq:depth-inset-separator-component}
+ d(n\mathbin{\cdot}e_y)
+ \geq
+ \rho\bigl(|n\mathbin{\cdot}u_i|+|n\mathbin{\cdot}v_i|\bigr)
+ +\rho\bigl(|n\mathbin{\cdot}u_{i+1}|
+            +|n\mathbin{\cdot}v_{i+1}|\bigr)
+ \geq2\rho=\frac d{10}.
+\end{equation}
+Indeed, expand \(d(n\cdot e_y)=n\cdot(R_i-P_i)\), insert the two centers,
+and combine separation with the two inward face slacks.  A transverse
+frame axis of either owner has
+\(n\cdot e_y<\sin t_0=1/10\), contrary to
+\eqref{eq:depth-inset-separator-component}.  Thus
+\[
+ n=(\sin\phi,\cos\phi),\qquad |\phi|<t_0.
+\]
+The two directional support radii sum to at least one.  If
+\(\Delta_i=z_{i+1}-z_i\), separation and the transverse bound give
+\[
+ (\Delta_i)_y
+ \geq\sec|\phi|-B\tan|\phi|
+ >\sec t_0-B\tan t_0>\frac9{10}.
+\]
+The middle function is decreasing because its derivative has the sign of
+\(\sin\phi-B<0\).  The last comparison is exact: after inserting
+\(\sin t_0=1/10\) and \(\cos t_0=\sqrt{99}/10\), it is equivalent to
+\[
+ 29723>2977\sqrt{99},
+\]
+whose square is
+\[
+ 883456729>877390371.
+\]
+The four successive vertical center gaps consequently sum to more than
+\(4(9/10)=18/5\), whereas every center lies between \(1/2\) and
+\(6d-1/2\), an available span of exactly \(18/5\).  This is impossible.
+\end{proof}
+
 There is an exact incidence count identifying where such lines can occur.  In a
 void-free six-line phase suppose, as above, that every hit set lies among one
 cell's corners and exact doubles are adjacent.  Let \(\mathcal B\) be the
@@ -3192,13 +3267,48 @@ The last inequality is exact because
 four blocks are disjoint, \(|H|\geq4\).
 \end{proof}
 
+\begin{corollary}[Two stronger tilts in the displayed array]
+\label{cor:domino-array-two-strong-tilts}
+Under the hypotheses of
+Theorem~\ref{thm:domino-array-four-tilts-or-shallow}, either
+\eqref{eq:domino-array-global-shallow-depth} holds, or at least two distinct
+owners have reduced tilt at least
+\[
+ t_0=\arcsin\frac1{10}=5.7391\ldots^\circ.
+\]
+If exactly two owners reach this threshold, they are one of the two pairs
+\[
+ \{Q_6,Q_{11}\},\qquad \{Q_{15},Q_2\}.
+\]
+\end{corollary}
+
+\begin{proof}
+In the non-shallow branch,
+Lemma~\ref{lem:six-line-depth-inset-crowded-line} applies to the following
+four complete lines, written as their successive owner blocks:
+\[
+\begin{aligned}
+ C_1&=\{Q_7,Q_6,Q_{15},Q_8,Q_5\},&
+ R_1&=\{Q_0,Q_6,Q_2,Q_3,Q_4\},\\
+ C_3&=\{Q_{16},Q_2,Q_{11},Q_9,Q_{14}\},&
+ R_3&=\{Q_{12},Q_{15},Q_{11},Q_1,Q_{10}\}.
+\end{aligned}
+\]
+Thus the owners reaching \(t_0\) form a transversal of these four sets.
+No owner belongs to more than two sets, so at least two are required.  The
+only two-element transversals are the two displayed pairs: \(Q_6,Q_{11}\)
+cover \(C_1,R_1\) and \(C_3,R_3\), while \(Q_{15},Q_2\) cover
+\(C_1,R_3\) and \(C_3,R_1\).
+\end{proof}
+
 This theorem is deliberately a charge, not an exclusion of the array.  Its
 tilt branch is compatible with the global core-chain lower bounds, while its
 depth branch still needs a conservation or propagation theorem.  What it
 adds is that the near-axis escape from the five-owner chart cannot remain
 local: it must create a new shallow displayed vertex or recruit four
 distinct owners outside the angle
-\(\arcsin(1/20)=2.8660\ldots^\circ\).
+\(\arcsin(1/20)=2.8660\ldots^\circ\), including two at or beyond
+\(\arcsin(1/10)=5.7391\ldots^\circ\).
 
 \begin{remark}[Why the robust statement must retain the signed chart]
 \label{rem:five-owner-no-unconditional-epsilon}
@@ -5800,7 +5910,9 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   a \(5.4763\ldots^\circ\) tilt or a depth-sum charge, six blocks raise the
   tilt threshold to \(14.3949\ldots^\circ\), and four disjoint blocks in the
   displayed domino array force either four tilts above
-  \(\arcsin(1/20)\) or an owned point of depth below \(23/600\);
+  \(\arcsin(1/20)\) or an owned point of depth below \(23/600\); in the
+  non-shallow branch, two owners reach \(\arcsin(1/10)\), with the two
+  opposite central pairs as the only possible size-two transversals;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -5834,8 +5946,8 @@ sign, slot-capacity, and one-phase moment cut.  One must use how each unit
 owner extends beyond its cell and how its frame separates it from the other
 sixteen owners.  In the displayed array this has now been reduced further to
 propagating a \(23/600\)-shallow vertex or controlling at least four owners
-tilted by more than \(\arcsin(1/20)\).  The two low oblique boards offer a
-complementary target:
+tilted by more than \(\arcsin(1/20)\), including two at or above
+\(\arcsin(1/10)\).  The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
 essential.  These are now different and substantially narrower obstructions
