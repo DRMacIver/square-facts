@@ -870,6 +870,213 @@ and similarly in \(y\).  In a propagated common frame this becomes
 These inequalities distinguish a contained packing from
 Proposition~\ref{prop:kite-delaunay-countermodel}.
 
+\begin{theorem}[Columnar contact-grid wall cap]
+\label{thm:kite-contact-lattice-wall-cap}
+Let \(L<8/\sqrt3\), and let a family of unit squares with common frame
+\(u,v\) be contained in a side-\(L\) square.  Use \(u,v\) as coordinate
+axes.  Suppose there is a number \(x_0\) and, independently for each
+\(m\in\mathbb Z\), a number \(y_m\), such that every center belongs to
+\begin{equation}
+ \bigcup_{m\in\mathbb Z}
+ \{(x_0+m,y_m+n):n\in\mathbb Z\}.
+ \label{eq:kite-columnar-contact-grid}
+\end{equation}
+Then the family has at most sixteen squares.
+\end{theorem}
+
+\begin{proof}
+By frame symmetries write
+\[
+ u=(c,s),\qquad v=(-s,c),
+ \qquad c=\cos\theta,\quad s=\sin\theta,
+ \qquad 0\leq\theta\leq\frac\pi4.
+\]
+Put
+\[
+ P=c+s,\qquad W=L-P.
+\]
+The empty family is harmless, so assume there is a center; containment then
+gives \(W\geq0\).
+The horizontal and vertical projection width of a square is \(P\).
+Consequently all centers lie in an axis-parallel square of side \(W\).
+In frame coordinates this allowed center region is a translate of a
+side-\(W\) square rotated through \(-\theta\); call it \(K\).
+
+For \(s=0\), the region \(K\) is an axis-parallel square of side
+\(W=L-1<4\).
+It meets at most four unit-spaced columns, and each column contains at most
+four of the unit-spaced points in \eqref{eq:kite-columnar-contact-grid}.
+Assume henceforth that \(s>0\).
+
+For \(x\) in the horizontal projection of \(K\), let \(\ell(x)\) be the
+length of its vertical chord at frame coordinate \(x\).  Intersecting the
+two strip intervals which define the rotated square gives
+\begin{equation}
+ M:=\max_x\ell(x)=\frac Wc,
+ \qquad
+ V_k:=\operatorname{length}\{x\in\operatorname{proj}_xK:\ell(x)\geq k\}
+ =W(c+s)-2k sc
+ \label{eq:kite-chord-superlevels}
+\end{equation}
+for \(0\leq k\leq M\).  Geometrically, the chord profile is an isosceles
+trapezoid: its support has length \(W(c+s)\), and each unit removed from a
+vertical chord trims \(sc\) from both ends of the horizontal superlevel
+interval.
+
+On the column \(x=x_0+m\), the possible second coordinates form a translate
+of \(\mathbb Z\).  An interval of length \(\ell(x_0+m)\) contains at most
+\(\lfloor\ell(x_0+m)\rfloor+1\) of them.  Summing by integer superlevels,
+and using the fact that an interval of length \(V_k\) meets at most
+\(\lfloor V_k\rfloor+1\) unit-spaced columns, gives
+\begin{equation}
+ N\leq
+ \sum_{k=0}^{\lfloor M\rfloor}
+ \bigl(\lfloor V_k\rfloor+1\bigr).
+ \label{eq:kite-columnar-layer-count}
+\end{equation}
+Notice that the offsets \(y_m\) have disappeared completely.
+
+We now bound the short sum.  First \(M<5\).  Indeed, the concave function
+\(6c+s\) has its minimum on \([0,\pi/4]\) at an endpoint, and
+\[
+ 6c+s\geq\frac7{\sqrt2}>\frac8{\sqrt3}>L.
+\]
+Thus \(W<5c\).  Also, with \(P=c+s\) and
+\(2sc=P^2-1\),
+\begin{align}
+ V_0&=P(L-P)
+ <P\left(\frac8{\sqrt3}-P\right)
+ \leq 8\sqrt{\frac23}-2<\frac{91}{20}<5,
+ \label{eq:kite-V0-five}\\
+ V_1&=LP-2P^2+1
+ \leq1+\frac{L^2}{8}<\frac{11}{3}<4.
+ \label{eq:kite-V1-four}
+\end{align}
+Here the first quadratic on the right is increasing for
+\(1\leq P\leq\sqrt2\); its final strict inequality follows, after
+squaring, from \(51200<51483\).  The quadratic in
+\eqref{eq:kite-V1-four} is bounded by its unrestricted maximum at
+\(P=L/4\).
+
+Suppose first that \(M<4\), so at most the four terms
+\(k=0,1,2,3\) occur in \eqref{eq:kite-columnar-layer-count}.
+If \(V_0<4\), each contributes at most four and \(N\leq16\).
+If \(V_0\geq4\), then \(P>2/\sqrt3\), because for
+\(P\leq2/\sqrt3\),
+\[
+ P(L-P)<P\left(\frac8{\sqrt3}-P\right)
+ \leq\frac2{\sqrt3}\frac6{\sqrt3}=4.
+\]
+Consequently
+\[
+ V_3=LP-4P^2+3
+ <\frac8{\sqrt3}P-4P^2+3<3,
+\]
+where the last quadratic is decreasing for \(P>2/\sqrt3\) and equals
+three at \(P=2/\sqrt3\).
+Together with \eqref{eq:kite-V0-five} and
+\eqref{eq:kite-V1-four}, the four summands are at most
+\[
+ 5,\quad4,\quad4,\quad3,
+\]
+again totaling sixteen.
+
+It remains that \(4\leq M<5\).  The inequality \(M\geq4\) gives
+\[
+ 5c+s\leq L.
+\]
+This forces
+\begin{equation}
+ sc>\frac7{15}.
+ \label{eq:kite-sc-seven-fifteenths}
+\end{equation}
+For an exact check, let \(\theta_0\in(0,\pi/4)\) satisfy
+\(\sin\theta_0\cos\theta_0=7/15\).  Then
+\[
+ 5\cos\theta_0+\sin\theta_0
+ =\frac{3\sqrt{29}+2}{\sqrt{15}}
+ >\frac{907}{194}>\frac8{\sqrt3};
+\]
+the first strict bound follows from
+\(\sqrt{29}>269/50\) and \(\sqrt{15}<97/25\), and the second follows by
+the exact comparison \(3\cdot907^2>1552^2\).
+The function \(5\cos\theta+\sin\theta\) has only an interior maximum on
+\([0,\theta_0]\), and its other endpoint value is \(5\).  Hence
+\(5c+s\leq L\) implies \(\theta>\theta_0\), proving
+\eqref{eq:kite-sc-seven-fifteenths}.
+
+Finally,
+\[
+ V_0<\frac{91}{20},
+ \qquad
+ 2sc>\frac{14}{15}.
+\]
+For \(k=0,1,2,3,4\), these bounds give
+\[
+\begin{array}{c@{\qquad}ccccc}
+\toprule
+k&0&1&2&3&4\\
+\midrule
+\text{upper bound for }V_k&
+91/20&217/60&161/60&7/4&49/60\\
+\lfloor V_k\rfloor+1&5&4&3&2&1\\
+\bottomrule
+\end{array}
+\]
+and \eqref{eq:kite-columnar-layer-count} gives \(N\leq15\).
+This completes every angular case.
+\end{proof}
+
+The strict threshold gives a quantitative neighborhood of this terminal
+configuration.  The following formulation makes explicit both the common
+frame and the distinctness required of the nearby ideal points.
+
+\begin{corollary}[Stability radius for the columnar cap]
+\label{cor:kite-columnar-stability-radius}
+Let common-frame unit squares be contained in the side-\(23/5\) square,
+and measure coordinates in their frame.  Suppose their centers \(z_i\)
+can be matched injectively to points \(p_i\) in one set of the form
+\eqref{eq:kite-columnar-contact-grid}, with
+\[
+ \lVert p_i-z_i\rVert_\infty\leq\varepsilon
+ \quad\hbox{for every }i.
+\]
+If
+\begin{equation}
+ \varepsilon<
+ \varepsilon_0:=
+ \frac{8/\sqrt3-23/5}{2\sqrt2}
+ =0.00664756\ldots,
+ \label{eq:kite-columnar-stability-radius}
+\end{equation}
+then there are at most sixteen squares.
+\end{corollary}
+
+\begin{proof}
+In laboratory coordinates, changing each of the two frame coordinates by
+at most \(\varepsilon\) changes either laboratory coordinate by at most
+\(\varepsilon P\), where \(P=c+s\leq\sqrt2\).  Thus the unit square with
+center \(p_i\) and the common frame is contained in a concentric outer
+square of side
+\[
+ L'=\frac{23}{5}+2\varepsilon P
+ \leq\frac{23}{5}+2\sqrt2\,\varepsilon
+ <\frac8{\sqrt3}.
+\]
+The points \(p_i\) are distinct by the injective matching, so
+Theorem~\ref{thm:kite-contact-lattice-wall-cap}, applied to these ideal
+squares, gives the result.
+\end{proof}
+
+The independent offsets in \eqref{eq:kite-columnar-contact-grid} are
+intentional.  In particular the theorem includes every fixed sheared
+contact lattice
+\[
+ t+\mathbb Z(u-\zeta v)+\mathbb Zv,
+ \qquad \zeta\in\mathbb R,
+\]
+not merely the orthogonal lattice \(\mathbb Zu+\mathbb Zv\).
+
 The appropriate global theorem is therefore not center-only Delaunay
 forcing.  It is a quantitative three-way charge over adjacent center
 triangles:
@@ -884,8 +1091,15 @@ triangles:
   area-heavy, and their excess is charged to hull area or coordinate span.
 \end{enumerate}
 The equality theorem proves the exact local statement needed in the second
-branch.  What remains open is its quantitative stability and propagation,
-together with the charge in the third branch.
+branch, and Theorem~\ref{thm:kite-contact-lattice-wall-cap} proves that its
+unit-spaced columnar contact grid cannot contain all seventeen centers.
+This cap is conditional: the local equality theorem by itself does not show
+that separately occurring cells share one global frame and consistent
+column indexing.  Proving that propagation, or paying for every interface
+where it fails, remains open.  Corollary~\ref{cor:kite-columnar-stability-radius}
+handles perturbations after such a global matching has been produced; a
+completion still needs a quantitative local-to-global theorem which produces
+the matching, and the charge in the third branch.
 
 There are still many adjacent-triangle opportunities.  If \(q\) is the
 number of convex-hull vertices of seventeen centers in a side-\(3.6\)
