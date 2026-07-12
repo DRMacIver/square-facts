@@ -145,8 +145,12 @@ This leaves eight exact-four patterns, all with four owners reaching
 dual exclude one outer pair of pressure choices.  Finally, a two-support
 erosion inequality gives the incompatible vertical phase bounds
 \(q_y\geq303/600>297/600\geq q_y\) for an entire second pressure pair.
-Only three exact-four patterns remain: all have \(Y=\{7,16\}\), with
-\(X\in\{\{1,3\},\{1,4\},\{4,10\}\}\).
+The last three exact-four patterns all leave one four-owner upper column
+chain low.  A telescoping three-separator dual caps its phase at \(17/600\),
+whereas a bottom depth-\(23/600\) dimer forces at least \(23/600\).
+Thus the exact-four branch is impossible: every realization of the
+displayed array has either a point shallower than \(23/600\), or at least
+five owners tilted beyond \(\arcsin(1/20)\).
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -216,10 +220,13 @@ now eliminate both central pressure pairs, reducing the fifteen patterns to
 eight and forcing all four surviving moderate-tilt owners to reach
 \(\arcsin(1/10)\).  A further signed-chirality and corner dual excludes one
 of those eight, and an exact bottom-chain/top-wall phase clash excludes all
-four patterns with \(Y=\{8,9\}\).  Thus only three exact-four patterns
-remain.  The missing
-ingredient is a theorem coupling either owner board to the owners' common
-frames, walls, or separating axes.  Even the sharp
+four patterns with \(Y=\{8,9\}\).  The last three patterns share a four-low
+upper chain whose phase cap \(17/600\) contradicts the bottom-dimer floor
+\(23/600\), eliminating the exact-four branch altogether.  The displayed
+array must therefore contain either a \(23/600\)-shallow point or at least
+five owners outside the small sector.  The missing ingredient is a theorem
+excluding those two alternatives by coupling either owner board to the
+owners' common frames, walls, or separating axes.  Even the sharp
 three-center perimeter inequality does not close the point relaxation, so
 this coupling cannot be replaced by center distances alone.
 Numerical motifs are evidence for the proposed completion, not an exhaustive
@@ -5335,6 +5342,192 @@ assertion comes from
 Corollary~\ref{cor:domino-corridor-eliminates-central-pairs}.
 \end{proof}
 
+\begin{lemma}[Four low owners cap the upper column phase]
+\label{lem:domino-four-low-upper-column-cap}
+Retain \(d,\rho,\eta_0\) from
+Lemma~\ref{lem:domino-bottom-low-mixed-chain}, and put
+\[
+ P_{ij}=q+d(i,j).
+\]
+Suppose four pairwise interior-disjoint unit squares
+\(A,B,C,D\subset[0,6d]^2\) own, at depth at least \(\rho\),
+\[
+\begin{array}{c|c}
+ \text{owner}&\text{owned dimer}\\ \hline
+ A&\{P_{31},P_{32}\}\quad\text{vertical}\\
+ B&\{P_{23},P_{33}\}\quad\text{horizontal}\\
+ C&\{P_{34},P_{44}\}\quad\text{horizontal}\\
+ D&\{P_{25},P_{35}\}\quad\text{horizontal},
+\end{array}
+\]
+and suppose all four reduced tilts are at most \(\eta_0\).  Then
+\begin{equation}\label{eq:domino-four-low-upper-column-cap}
+ q_y\leq\frac{17}{600}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose signed reduced angles for \(A,B,C,D\), and let their tangent
+slopes be \(a,b,c,e\), respectively.  Each consecutive pair owns two
+same-\(x\), consecutive displayed points:
+\[
+ P_{32},P_{33};\qquad P_{33},P_{34};\qquad P_{34},P_{35}.
+\]
+Endpoint-depth cancellation therefore gives vertical component at least
+\(1/10\) to each upward-directed unit separator.  No low near-horizontal
+axis can supply one.  After normalizing the vertical components to one,
+the three separator slopes satisfy
+\[
+ t\in\{-a,-b\},\qquad
+ u\in\{-b,-c\},\qquad
+ v\in\{-c,-e\}.
+\]
+In particular \(|t|,|u|,|v|\leq\tau=1/\sqrt{399}\).
+
+Let \(E_x^H,E_x^V\) again denote the center-error supports for a
+depth-\(\rho\) horizontal or vertical dimer of signed slope \(x\), and
+retain \(S_x,p_x,X_x\) from
+Lemma~\ref{lem:domino-low-horizontal-two-support}.  The four dimer
+midpoints relative to \(q\) are
+\[
+\begin{aligned}
+ M_A&=\left(3d,\frac{3d}{2}\right),&
+ M_B&=\left(\frac{5d}{2},3d\right),\\
+ M_C&=\left(\frac{7d}{2},4d\right),&
+ M_D&=\left(\frac{5d}{2},5d\right).
+\end{aligned}
+\]
+Add the three normalized separation inequalities and minimize the four
+independent center errors.  The midpoint differences are
+\[
+ M_B-M_A=\left(-\frac d2,\frac{3d}{2}\right),\quad
+ M_C-M_B=(d,d),\quad
+ M_D-M_C=(-d,d),
+\]
+so the exact three-separator dual is
+\begin{align}
+ e_D\cdot e_y\geq{}&
+ S_a(t)+S_b(t)+S_b(u)+S_c(u)+S_c(v)+S_e(v)
+ -\frac{7d}{2}+\frac d2t-du+dv\notag\\
+ &-E_a^V(te_x+e_y)-E_b^H((u-t)e_x)
+  -E_c^H((v-u)e_x)-E_e^H(ve_x).
+ \label{eq:domino-four-low-upper-column-master}
+\end{align}
+Indeed, after the three left sides are added, their error coefficients are
+\[
+ -te_x-e_y,\qquad (t-u)e_x,\qquad
+ (u-v)e_x,\qquad ve_x+e_y;
+\]
+isolating \(e_D\cdot e_y\) gives precisely
+\eqref{eq:domino-four-low-upper-column-master}.
+
+For the vertical dimer of \(A\), arbitrary-frame erosion gives
+\[
+ S_a(t)-E_a^V(te_x+e_y)
+ \geq\frac d2+\rho\sqrt{1+t^2}.
+\]
+For each horizontal dimer,
+\[
+ E_x^H(\lambda e_x)=|\lambda|X_x.
+\]
+Apply Lemma~\ref{lem:domino-low-horizontal-two-support} to \(B\) with
+slopes \(t,u\), to \(C\) with slopes \(u,v\), and to \(D\) with slopes
+\(v,0\).  Since \(S_e(0)=p_e/2\), where \(p_e\) is the vertical support
+width of \(D\), equation
+\eqref{eq:domino-four-low-upper-column-master} gives
+\begin{align}
+ e_D\cdot e_y+\frac{p_e}{2}
+ \geq{}&3-3d+\rho\sqrt{1+t^2}\notag\\
+ &+\frac d2\{
+ |u-t|+|v-u|+|v|+t-2u+2v\}.
+ \label{eq:domino-four-low-upper-column-eroded}
+\end{align}
+The expression in braces is
+\[
+ (|u-t|+t-u)+(|v-u|+v-u)+(|v|+v)\geq0.
+\]
+Finally the top wall gives
+\[
+ q_y+5d+e_D\cdot e_y+\frac{p_e}{2}\leq6d.
+\]
+Together with \eqref{eq:domino-four-low-upper-column-eroded}, this yields
+\[
+\begin{aligned}
+ q_y
+ &\leq4d-3-\rho
+ -\rho\{\sqrt{1+t^2}-1\}\\
+ &\quad-\frac d2\{
+ (|u-t|+t-u)+(|v-u|+v-u)+(|v|+v)\}\\
+ &\leq4d-3-\rho=\frac{17}{600},
+\end{aligned}
+\]
+as required.
+\end{proof}
+
+\begin{corollary}[The exact-four pressure branch is impossible]
+\label{cor:domino-exact-four-pressure-impossible}
+In the non-shallow branch of
+Theorem~\ref{thm:domino-array-four-tilts-or-shallow}, the displayed
+seventeen-domino array cannot have exactly four owners of reduced tilt
+greater than \(\eta_0=\arcsin(1/20)\).
+\end{corollary}
+
+\begin{proof}
+Suppose exactly four owners are high.  By
+Corollary~\ref{cor:domino-upper-pressure-pair-impossible}, their labels
+form one of the three remaining patterns
+\[
+ Y=\{7,16\},\qquad
+ X\in\bigl\{\{1,3\},\{1,4\},\{4,10\}\bigr\}.
+\]
+Thus \(Q_2,Q_{11},Q_9,Q_{14}\) are all low.  Apply
+Lemma~\ref{lem:domino-four-low-upper-column-cap} with
+\[
+\begin{aligned}
+ A&=Q_2(P_{31},P_{32}),&
+ B&=Q_{11}(P_{23},P_{33}),\\
+ C&=Q_9(P_{34},P_{44}),&
+ D&=Q_{14}(P_{25},P_{35}).
+\end{aligned}
+\]
+It gives
+\[
+ q_y\leq\frac{17}{600}.
+\]
+
+On the other hand, \(Q_{16}\) owns the bottom horizontal dimer
+\(\{P_{20},P_{30}\}\), with both incidences at depth at least \(\rho\).
+The bottom-wall estimate
+\eqref{eq:bottom-high-wall-function}, which does not require a high tilt,
+gives
+\[
+ q_y\geq
+ \rho(\cos\alpha+\sin\alpha)
+ +d\sin\alpha\cos\alpha
+ \geq\rho=\frac{23}{600}
+\]
+for its unsigned reduced tilt \(\alpha\).  This contradicts the upper
+phase cap and eliminates the exact-four branch.
+\end{proof}
+
+\begin{corollary}[Five tilts or a shallow displayed vertex]
+\label{cor:domino-array-five-tilts-or-shallow}
+Under the hypotheses of
+Theorem~\ref{thm:domino-array-four-tilts-or-shallow}, either some displayed
+owned point has depth below \(23/600\), or at least five distinct owners
+have reduced tilt greater than
+\[
+ \eta_0=\arcsin\frac1{20}.
+\]
+\end{corollary}
+
+\begin{proof}
+In the non-shallow branch,
+Theorem~\ref{thm:domino-array-four-tilts-or-shallow} supplies at least four
+high owners, while
+Corollary~\ref{cor:domino-exact-four-pressure-impossible} excludes equality.
+\end{proof}
+
 \begin{remark}[Why the robust statement must retain the signed chart]
 \label{rem:five-owner-no-unconditional-epsilon}
 There is no \(\epsilon>0\) for which merely assuming
@@ -7952,7 +8145,10 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   \(q_y\geq303/600>297/600\geq q_y\) whenever \(Y=\{8,9\}\), leaving only
   the three patterns
   \(Y=\{7,16\}\),
-  \(X\in\{\{1,3\},\{1,4\},\{4,10\}\}\);
+  \(X\in\{\{1,3\},\{1,4\},\{4,10\}\}\); all three make the same four-owner
+  upper column chain low, and a three-separator telescope gives
+  \(q_y\leq17/600<23/600\leq q_y\), eliminating the exact-four branch and
+  strengthening the array alternative to five tilts or a shallow point;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -7993,9 +8189,12 @@ locally realizable, but the new wall-to-corridor phase clash eliminates
 either central pressure pair, leaving eight patterns; all four tilted owners
 in those patterns reach \(\arcsin(1/10)\).  The signed-corner argument then
 eliminates \((X,Y)=(\{0,12\},\{7,16\})\), while a separate bottom-chain and
-top-wall phase clash eliminates \(Y=\{8,9\}\) outright.  Hence only three
-exact-four patterns remain, all with \(Y=\{7,16\}\) and
-\(X\in\{\{1,3\},\{1,4\},\{4,10\}\}\).
+top-wall phase clash eliminates \(Y=\{8,9\}\) outright.  In each of the last
+three patterns, a common four-owner upper chain is low; its phase cap
+\(17/600\) contradicts the bottom-dimer floor \(23/600\).  Thus exact-four
+is impossible, and the displayed array now forces either a
+\(23/600\)-shallow point or at least five owners beyond
+\(\arcsin(1/20)\).
 The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
