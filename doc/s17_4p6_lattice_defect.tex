@@ -154,7 +154,10 @@ five owners tilted beyond \(\arcsin(1/20)\).  Allowing either end owner of
 the telescoping chains to have arbitrary tilt gives further exact phase
 clauses.  If there are exactly five tilted owners, the pressure blocker and
 its reflected clauses leave only six label sets, all containing
-\(\{Q_4,Q_{10}\}\).
+\(\{Q_4,Q_{10}\}\).  In all six, these are the two right-wall vertical
+dimer owners, the intervening owner \(Q_1\) is low, and the common phase
+confines both high tilts to
+\(\bigl(\arcsin(1/20),\arctan(8/25)\bigr)\).
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -231,7 +234,10 @@ array must therefore contain either a \(23/600\)-shallow point or at least
 five owners outside the small sector.  Arbitrary-end versions of the same
 chain dual reduce the exact-five branch to six explicit label sets, all
 containing \(Q_4,Q_{10}\), with several labels forced to reach
-\(\arcsin(1/10)\).  The missing ingredient is a theorem excluding those
+\(\arcsin(1/10)\).  A reflected arbitrary-last chain also places the
+rightmost grid line within \(1997/7500\) of the wall, so both common high
+owners have tilt below \(\arctan(8/25)\), while the intervening \(Q_1\)
+is low.  The missing ingredient is a theorem excluding those
 finite five-owner charts and the shallow alternative by coupling either
 owner board to the owners' common frames, walls, or separating axes.  Even the sharp
 three-center perimeter inequality does not close the point relaxation, so
@@ -6039,6 +6045,82 @@ intersection is a singleton, its label must reach \(t_0\).  The displayed
 entries are exactly those singleton intersections.
 \end{proof}
 
+\begin{corollary}[The common right-wall fork in every exact-five chart]
+\label{cor:domino-exact-five-right-wall-fork}
+Under the hypotheses of
+Proposition~\ref{prop:domino-exact-five-high-sets}, let
+\(\alpha_i\in[0,\pi/4]\) denote the reduced tilt of \(Q_i\).  Then
+\[
+ q_x>\frac{1251}{2500},
+ \qquad
+ \eta_0<\alpha_4,\alpha_{10}<\arctan\frac8{25},
+ \qquad \eta_0=\arcsin\frac1{20}.
+\]
+Moreover \(Q_1\) is low.  Thus every remaining exact-five chart contains
+the same three-owner fork
+\[
+ Q_4(P_{51},P_{52}),\qquad
+ Q_1(P_{42},P_{43}),\qquad
+ Q_{10}(P_{53},P_{54}),
+\]
+where the two right-wall vertical-dimer owners are high in the displayed
+angle window and the intervening vertical-dimer owner is low.
+\end{corollary}
+
+\begin{proof}
+Inspection of the six rows in
+Proposition~\ref{prop:domino-exact-five-high-sets} shows that every one
+contains labels \(4,10\) and omits
+\[
+ 0,1,2,3,12,15.
+\]
+In particular \(Q_{12}\) and \(Q_{15}\) are low.  Apply
+Lemma~\ref{lem:domino-arbitrary-last-bottom-chain-floor} after the container
+isometry with
+\[
+ e_x'=-e_y,\qquad e_y'=e_x,
+\]
+using
+\[
+\begin{array}{c|c}
+ A&Q_{12}(P_{04},P_{03})\\
+ B&Q_{15}(P_{13},P_{12})\\
+ C&Q_{11}(P_{23},P_{33}).
+\end{array}
+\]
+The transformed vertical phase is the original \(q_x\), so the lemma gives
+\[
+ q_x>\frac{1251}{2500}.
+\]
+
+The rightmost displayed grid line therefore has wall clearance
+\begin{equation}\label{eq:domino-exact-five-right-clearance}
+ \delta_R=6d-(q_x+5d)=d-q_x
+ <\frac{1997}{7500}.
+\end{equation}
+Both \(Q_4\) and \(Q_{10}\) own a vertical dimer on this line, with both
+endpoints at owner-boundary depth at least \(\rho\).  The reflected form of
+the exact wall bound \eqref{eq:bottom-high-wall-function} therefore gives
+\[
+ \delta_R\geq W(\alpha_i)
+ :=\rho(\cos\alpha_i+\sin\alpha_i)
+   +d\sin\alpha_i\cos\alpha_i,
+ \qquad i\in\{4,10\}.
+\]
+The function \(W\) is increasing on \([0,\pi/4]\).  At
+\(\tan\alpha=8/25\), its value is
+\[
+ W(\alpha)
+ =\frac{759}{600\sqrt{689}}+\frac{460}{2067}
+ >\frac{253}{5400}+\frac{460}{2067}
+ =\frac{1997}{7500}+\frac{291131}{93015000};
+\]
+the strict inequality uses \(\sqrt{689}<27\).  This and
+\eqref{eq:domino-exact-five-right-clearance} imply
+\(\alpha_4,\alpha_{10}<\arctan(8/25)\).  Their strict lower bounds follow
+from \(4,10\in H\), and \(1\notin H\) says precisely that \(Q_1\) is low.
+\end{proof}
+
 \begin{remark}[Why the robust statement must retain the signed chart]
 \label{rem:five-owner-no-unconditional-epsilon}
 There is no \(\epsilon>0\) for which merely assuming
@@ -8663,7 +8745,9 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   retaining an arbitrary first or last chain owner gives uniform losses of
   less than \(23/5000\), producing fifteen sharp high-owner clauses and
   reducing the exact-five pressure blocker to six explicit sets, all of
-  which contain \(\{Q_4,Q_{10}\}\);
+  which contain \(\{Q_4,Q_{10}\}\); a reflected arbitrary-last chain
+  then exposes a common right-wall fork in which these two owners have
+  tilt below \(\arctan(8/25)\) and the intervening \(Q_1\) is low;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -8715,6 +8799,10 @@ and their reflected copies leave only six high-label sets; every one
 contains \(Q_4,Q_{10}\), and the complete-line constraints force the
 additional strong labels recorded in
 Proposition~\ref{prop:domino-exact-five-high-sets}.
+They also share the right-wall fork of
+Corollary~\ref{cor:domino-exact-five-right-wall-fork}: both common high
+owners have reduced tilt below \(\arctan(8/25)\), while \(Q_1\) between
+them is low.
 The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
