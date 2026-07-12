@@ -1317,6 +1317,224 @@ about \(W\) lying in its owner cannot reach farther than the nearest point of
 \(Q\), and similarly at \(S\).
 \end{proof}
 
+The two arms emitted by a singleton cannot both merge on each side.  The
+following obstruction is local, but unlike the one-frame clearance bounds it
+uses the supplying axes from all three squares.  Its strictness is essential:
+with closed incidences only, three axis-parallel squares can meet at a common
+corner and realize equality.
+
+\begin{lemma}[Five-point diagonal sandwich]
+\label{lem:six-line-five-point-sandwich}
+Put \(d=d_6=23/30\), and let
+\[
+  W=(-d,0),\qquad S=(0,-d),\qquad P=(0,0),\qquad
+  E=(d,0),\qquad N=(0,d).
+\]
+There do not exist unit squares \(A,B,C\) such that
+\[
+  W,S\in\operatorname{int}A,\qquad
+  P\in\operatorname{int}B,\qquad
+  E,N\in\operatorname{int}C,
+\]
+and both pairs \(A,B\) and \(B,C\) have disjoint interiors.  No disjointness
+assumption between \(A\) and \(C\) is needed.
+\end{lemma}
+
+\begin{proof}
+For a convex body \(Q\) write
+\[
+  \ell_Q(w)=\min_{x\in Q}w\mathbin{\cdot}x,
+  \qquad
+  h_Q(w)=\max_{x\in Q}w\mathbin{\cdot}x.
+\]
+When \(0\in\operatorname{int}Q\), put
+\(r_Q^-(w)=-\ell_Q(w)\) and \(r_Q^+(w)=h_Q(w)\).  We first record the
+support inequality
+\begin{equation}\label{eq:sandwich-support}
+  r_Q^-(u)+r_Q^+(v)\geq u\mathbin{\cdot}v
+\end{equation}
+for unit vectors \(u,v\).  Indeed, in a frame \(e_1,e_2\) of \(Q\), write
+\(u_i=u\cdot e_i\), \(v_i=v\cdot e_i\), and write the centre of \(Q\) as
+\(z_1e_1+z_2e_2\), where \(|z_i|<1/2\).  The left side of
+\eqref{eq:sandwich-support} is
+\[
+  \sum_{i=1}^2
+  \left\{\frac{|u_i|+|v_i|}{2}+z_i(v_i-u_i)\right\}
+  \geq
+  \sum_{i=1}^2
+  \frac{|u_i|+|v_i|-|v_i-u_i|}{2}.
+\]
+Coordinatewise, the last summand is the smaller absolute value when \(u_i\)
+and \(v_i\) have the same sign, and is zero otherwise; it is therefore at
+least \(u_iv_i\).  This proves \eqref{eq:sandwich-support}.
+
+Choose a separating axis \(u\), directed from \(A\) to \(B\), and a
+separating axis \(v\), directed from \(B\) to \(C\).  The strict incidences
+give
+\[
+  -du_x, -du_y<h_A(u)\leq\ell_B(u)<0,
+  \qquad
+  0<h_B(v)\leq\ell_C(v)<dv_x,dv_y.
+\]
+Thus \(u,v\) lie in the open first quadrant and, with
+\(\mu(t)=\min(\cos t,\sin t)\),
+\begin{equation}\label{eq:sandwich-reaches}
+  r_B^-(u)<d\mu(u),
+  \qquad
+  r_B^+(v)<d\mu(v).
+\end{equation}
+Each separating axis is a frame normal of one of the two squares it
+separates.  We distinguish the four choices of supplying square.
+
+If a first-quadrant frame normal of \(A\), or of \(C\), has angle \(a\), the
+perpendicular projection of \(W-S\), or of \(E-N\), is
+\(d(\cos a+\sin a)<1\).  Consequently
+\begin{equation}\label{eq:sandwich-end-angles}
+  a\in[0,\alpha)\cup(\pi/2-\alpha,\pi/2],
+  \qquad
+  \cos\alpha+\sin\alpha=\frac{30}{23},
+\end{equation}
+where
+\[
+  \sin\alpha=\frac{30-\sqrt{158}}{46},
+  \qquad
+  \cos\alpha=\frac{30+\sqrt{158}}{46}.
+\]
+Suppose first that \(A\) supplies \(u=q_a\) and \(C\) supplies \(v=q_c\).
+Equations \eqref{eq:sandwich-support} and
+\eqref{eq:sandwich-reaches} would require
+\begin{equation}\label{eq:sandwich-required}
+  \cos(a-c)<d\{\mu(a)+\mu(c)\}.
+\end{equation}
+If \(a,c\) lie in the same end interval in
+\eqref{eq:sandwich-end-angles}, then
+\[
+  \cos(a-c)\geq\cos\alpha>2d\sin\alpha
+  \geq d\{\mu(a)+\mu(c)\}.
+\]
+If they lie at opposite ends, write \(a=x\) and \(c=\pi/2-y\), after
+possibly interchanging them.  Since \(0\leq x,y<\alpha\) and
+\(\cos x,\cos y\geq\cos\alpha>d\),
+\[
+  \cos(a-c)=\sin(x+y)
+   >d(\sin x+\sin y)
+   =d\{\mu(a)+\mu(c)\}.
+\]
+Both alternatives contradict \eqref{eq:sandwich-required}.
+
+Next suppose that \(A\) supplies \(u=q_a\) and \(B\) supplies \(v=q_b\);
+the \(B,C\) mixed case is its reflection.  Reflecting in the diagonal if
+necessary, take \(0<a<\alpha\).  We again have to reverse
+\eqref{eq:sandwich-required}, with \(c\) replaced by \(b\).  For
+\(b\leq\pi/4\), put
+\[
+  f(a,b)=\cos(b-a)-d(\sin a+\sin b).
+\]
+On \(0\leq a\leq\alpha\), \(0\leq b\leq\pi/4\), both partial derivatives
+are negative: for the only non-immediate signs, use
+  \(d\cos\alpha>1/\sqrt2\) and
+  \(\sin\alpha<d\cos\alpha\).  Hence
+\[
+  f(a,b)\geq f(\alpha,\pi/4)
+   =\frac{371}{690\sqrt2}
+     -\frac{30-\sqrt{158}}{60}>0;
+\]
+the last sign already follows from \(\sqrt2<3/2\) and
+\(\sqrt{158}>12\).
+For \(b\geq\pi/4\), instead put
+\[
+  f(a,b)=\cos(b-a)-d(\sin a+\cos b).
+\]
+As a function of \(b\),
+\[
+  \frac{\partial^2 f}{\partial b^2}
+   =(d-\cos a)\cos b-\sin a\sin b<0.
+\]
+Its minimum is therefore at an endpoint.  The endpoint \(b=\pi/4\) was
+just treated, while \(f(a,\pi/2)=(1-d)\sin a>0\).  This again contradicts
+\eqref{eq:sandwich-required}.
+
+It remains for \(B\) to supply both axes.  A square has a unique signed frame
+normal in the open first quadrant, so \(u=v=q_b\).  From
+\eqref{eq:sandwich-reaches},
+\[
+  1=r_B^-(q_b)+r_B^+(q_b)<2d\mu(b).
+\]
+Thus
+\begin{equation}\label{eq:sandwich-middle-angle}
+  \beta<b<\frac\pi2-\beta,
+  \qquad
+  \sin\beta=\frac{15}{23},
+  \qquad
+  \cos\beta=\frac{4\sqrt{19}}{23}.
+\end{equation}
+For two points \(X,Y\) in a unit square \(Q\), with midpoint \(M\) and frame
+\(e_1,e_2\), the two frame-coordinate intervals give
+\begin{equation}\label{eq:sandwich-overhang}
+  h_Q(n)\geq n\mathbin{\cdot}M+
+    \frac12\sum_{i=1}^2
+      |n\mathbin{\cdot}e_i|\,|(X-Y)\mathbin{\cdot}e_i|.
+\end{equation}
+Apply this to \(W,S\in A\).  If \(q_a\) is the first-quadrant frame normal
+of \(A\), the forced support beyond
+\(\max(q_b\cdot W,q_b\cdot S)=-d\mu(b)\) is
+\begin{align*}
+ e_a(b)=\frac d2\bigl(&\cos(b-a)|\cos a-\sin a|\\
+   &+|\sin(b-a)|(\cos a+\sin a)-|\cos b-\sin b|\bigr).
+\end{align*}
+Because of \eqref{eq:sandwich-end-angles} and
+\eqref{eq:sandwich-middle-angle},
+\[
+  |b-a|\geq\beta-\alpha,
+  \qquad \cos a+\sin a\geq1,
+  \qquad |\cos b-\sin b|\leq\cos\beta-\sin\beta.
+\]
+Dropping the first nonnegative term therefore gives
+\begin{equation}\label{eq:sandwich-delta}
+  e_a(b)\geq\delta
+  :=\frac d2\{\sin(\beta-\alpha)-(\cos\beta-\sin\beta)\}.
+\end{equation}
+The lower-support version of \eqref{eq:sandwich-overhang}, applied to
+\(E,N\in C\), gives the same bound \(e_c(b)\geq\delta\), and hence
+\[
+  h_A(q_b)\geq-d\mu(b)+\delta,
+  \qquad
+  \ell_C(q_b)\leq d\mu(b)-\delta.
+\]
+Here the exact value is
+\[
+  \delta=
+  \frac{1140+15\sqrt{158}+4\sqrt{3002}-304\sqrt{19}}{2760}
+  =0.0806535645\ldots .
+\]
+Direct squaring of positive quantities gives
+\(\delta>3/40\).  Since \(\sqrt2<3/2\), it follows exactly that
+\[
+  2\delta>\frac3{20}>d\sqrt2-1;
+\]
+numerically the two outer quantities are
+\(0.1613071290\ldots\) and \(0.0842303978\ldots\), respectively.
+The two separations would now imply
+\[
+  1=h_B(q_b)-\ell_B(q_b)
+  \leq\ell_C(q_b)-h_A(q_b)
+  \leq d\sqrt2-2\delta<1,
+\]
+the final contradiction.
+\end{proof}
+
+The interior qualification cannot be dropped.  With closed incidences,
+\[
+  A=[-1,0]^2,\qquad
+  B=[0,1]\times[-1,0],\qquad
+  C=[0,1]^2
+\]
+is a degenerate realization.  A generic translated lattice has no selected
+vertex on a packed-square boundary, so Lemma~\ref{lem:six-line-five-point-sandwich}
+does apply to ownership blocks: a singleton at \(P\) cannot have its two
+southwest axial neighbours coalesce in one owner while its two northeast
+axial neighbours coalesce in another.
+
 Thus the six-line exceptional branch has a finite geometric alphabet.
 Axis-like corner blocks must continue outward; diagonal-like corner blocks
 are only singletons or adjacent doubles; and all four owned corners together
