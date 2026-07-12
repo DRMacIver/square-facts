@@ -14,6 +14,8 @@ CENTER_AREA_PAPER_TEX := doc/center_area_lemma_paper.tex
 CENTER_AREA_PAPER_PDF := $(BUILD_DIR)/center_area_lemma_paper.pdf
 S17_DEFECT_NOTE_TEX := doc/s17_4p6_lattice_defect.tex
 S17_DEFECT_NOTE_PDF := $(BUILD_DIR)/s17_4p6_lattice_defect.pdf
+S17_KITE_NOTE_TEX := doc/s17_four_center_kite_obstruction.tex
+S17_KITE_NOTE_PDF := $(BUILD_DIR)/s17_four_center_kite_obstruction.pdf
 LITERATURE_SOURCE_DIR := $(BUILD_DIR)/literature_sources
 ATLAS_DIR := $(BUILD_DIR)/atlas
 S_ATLAS_DIR := $(BUILD_DIR)/s_atlas
@@ -57,7 +59,7 @@ FOUR_CENTER_SHARD_COUNT ?= 4
 FOUR_CENTER_SHARD_INDEX ?= 0
 export PDFLATEX
 
-.PHONY: all pdf doc center-area-paper s17-defect-note literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag verify-four-center-transition-core verify-four-center-transition-shard verify-four-center-transition verify-width-two-roof-common-frame corner-three-search discontinuity-search atlas-discontinuity-lowers rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable random-search-campaign witness lean check clean
+.PHONY: all pdf doc center-area-paper s17-defect-note s17-kite-note literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag verify-four-center-transition-core verify-four-center-transition-shard verify-four-center-transition verify-width-two-roof-common-frame corner-three-search discontinuity-search atlas-discontinuity-lowers rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -68,6 +70,8 @@ doc: pdf
 center-area-paper: $(CENTER_AREA_PAPER_PDF)
 
 s17-defect-note: $(S17_DEFECT_NOTE_PDF)
+
+s17-kite-note: $(S17_KITE_NOTE_PDF)
 
 literature-sources:
 	scripts/fetch_literature_sources.sh $(LITERATURE_SOURCE_DIR)
@@ -345,6 +349,15 @@ $(S17_DEFECT_NOTE_PDF): $(S17_DEFECT_NOTE_TEX) scripts/build-pdf.sh
 			-outdir=$(BUILD_DIR) $(S17_DEFECT_NOTE_TEX); \
 	else \
 		scripts/build-pdf.sh $(S17_DEFECT_NOTE_TEX) $(BUILD_DIR); \
+	fi
+
+$(S17_KITE_NOTE_PDF): $(S17_KITE_NOTE_TEX) scripts/build-pdf.sh
+	@mkdir -p $(BUILD_DIR)
+	@if command -v $(LATEXMK) >/dev/null 2>&1; then \
+		$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
+			-outdir=$(BUILD_DIR) $(S17_KITE_NOTE_TEX); \
+	else \
+		scripts/build-pdf.sh $(S17_KITE_NOTE_TEX) $(BUILD_DIR); \
 	fi
 
 lean:
