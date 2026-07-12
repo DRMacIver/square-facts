@@ -216,12 +216,17 @@ seventh physical owner or a longer global chain.  A new center-envelope
 charge does reach such an owner locally: throughout an explicit
 \(1/20\)-neighborhood of that model, the inscribed disks of \(Q_2,Q_{10}\)
 cover every low-tilt center position for \(Q_1\), forcing \(Q_1\) beyond
-\(\arcsin(1/20)\).  A complementary sixteen-branch Farkas certificate
+\(\arcsin(1/20)\).  A complementary 320-branch interval--Farkas certificate
 removes all center localization when the three surrounding frames are held
-at their exact chart values: even an axis-parallel \(Q_1\) is then
-impossible using only four deep dimers, walls, and two pair separations.
+at their exact chart values: every frame of \(Q_1\) in the full low sector
+is then impossible using only four deep dimers, walls, and two pair
+separations.
 What remains is a chart-entry theorem forcing one of these robust center or
 frame neighborhoods, or an equally strong alternative in the other charts.
+Even all nonowner misses of the four displayed owners do not force this
+entry: a strict rational alternative chart has three axis frames and places
+the fourth at \(\arctan(52/165)\).  At least one further physical owner or a
+longer separator chain is indispensable.
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -8025,7 +8030,7 @@ Thus \(Q_1\) would overlap the interior of \(Q_2\) or \(Q_{10}\), a
 contradiction.
 \end{proof}
 
-\begin{proposition}[A center-free fixed-frame obstruction for \(Q_1\)]
+\begin{proposition}[A center-free fixed-frame low-sector obstruction for \(Q_1\)]
 \label{prop:domino-q1-fixed-frame-farkas-obstruction}
 Put
 \[
@@ -8033,9 +8038,14 @@ Put
  \qquad
  c=\frac{7+4\sqrt6}{18}.
 \]
-Consider the four frames
+For any
+\[
+ -\frac1{20}\leq\xi\leq\frac1{20},
+ \qquad \chi=\sqrt{1-\xi^2},
+\]
+consider the four frames
 \begin{align*}
- (u_1,v_1)&=(e_x,e_y),\\
+ (u_1,v_1)&=((\chi,\xi),(-\xi,\chi)),\\
  (u_2,v_2)&=
  \left(\left(\frac{\sqrt3}{2},\frac12\right),
        \left(-\frac12,\frac{\sqrt3}{2}\right)\right),\\
@@ -8075,8 +8085,8 @@ They lie in the box
 \[
  \mathcal B=[0,d]^2\times[0,L]^8.
 \]
-All wall and depth conditions are affine inequalities in \(x\), with
-coefficients in \(\mathbb Q(\sqrt2,\sqrt3,\sqrt{11})\).
+For fixed \(\xi\), all wall and depth conditions are affine inequalities in
+\(x\).  Their coefficients are radical functions of \(\xi\).
 
 For either of the pairs \((Q_1,Q_2)\), \((Q_1,Q_{10})\), the
 separating-axis theorem leaves the four frame axes supplied by the two
@@ -8086,31 +8096,38 @@ separations give exactly \(4\cdot4=16\) affine branches.
 
 The checker
 \begin{center}
-\path{scripts/check_s17_q1_fixed_frame_axis.py}
+\path{scripts/check_s17_q1_low_sector.py}
 \end{center}
-stores a nonnegative rational Farkas vector for every branch.  If
+divides \([-1/20,1/20]\) into twenty closed intervals of width \(1/200\).
+On each interval it encloses \(\chi=\sqrt{1-\xi^2}\) outwardly by exact
+rational integer-square-root arithmetic.  It stores a nonnegative integer
+Farkas vector for every one of the resulting \(20\cdot16=320\) branches.
+If
 \(m_r(x)\geq0\) are the selected wall, depth, and separator margins, it
 forms
 \[
  M(x)=\sum_r\lambda_rm_r(x)=K+\sum_k C_kx_k,
  \qquad \lambda_r>0.
 \]
-Every radical coefficient is enclosed outwardly.  Because every coordinate
-of \(x\) has lower bound zero, the script bounds the whole box conservatively by
+Every coefficient is enclosed outwardly over the entire parameter interval.
+Because every coordinate of \(x\) has lower bound zero, the script bounds
+the whole box conservatively by
 \[
  \sup_{x\in\mathcal B}M(x)
  \leq K^++\sum_k U_k\max\{0,C_k^+\},
 \]
-where \(U_k\) is the corresponding coordinate upper bound.  This explicitly
+where the superscript \({}^+\) denotes the upper endpoint of the outward
+interval enclosure, and \(U_k\) is the corresponding coordinate upper
+bound.  This explicitly
 absorbs the tiny coefficient residuals caused by rationalizing the Farkas
 weights; no numerical cancellation is assumed.
 
-All sixteen upper bounds are strictly negative.  After division by total
-Farkas weight, the weakest is the branch in which \(Q_2\) supplies \(u_2\)
-for the \(Q_1\)--\(Q_2\) separator and \(Q_{10}\) supplies \(u_{10}\) for
-the \(Q_1\)--\(Q_{10}\) separator:
+All 320 upper bounds are strictly negative.  After division by total Farkas
+weight, the weakest occurs on \(\xi\in[-1/20,-9/200]\), in the branch in
+which \(Q_1\) supplies \(v_1\) for the \(Q_1\)--\(Q_2\) separator and
+\(Q_{10}\) supplies \(u_{10}\) for the \(Q_1\)--\(Q_{10}\) separator:
 \[
- -0.01342118319244\ldots .
+ -0.002027096931044\ldots <-\frac1{500}.
 \]
 A feasible branch would instead make its nonnegative weighted margin sum at
 least zero.  This contradiction exhausts the separating-axis alternative.
@@ -8131,8 +8148,9 @@ outward charge.
 
 Proposition~\ref{prop:domino-q1-fixed-frame-farkas-obstruction} is
 complementary: it lets all four centers and the phase vary freely, but fixes
-three nonaxis frames and makes \(Q_1\) exactly axis-parallel.  Those frame
-hypotheses also do not follow from balanced stress alone.  In fact
+three nonaxis frames while allowing \(Q_1\) to range over its entire low
+sector.  Those three frame hypotheses still do not follow from balanced
+stress alone.  In fact
 \(\{2,5,12\}\) has one of the rational near-axis core templates in
 Theorem~\ref{thm:domino-every-triple-local-balanced-core}, and the
 corresponding four-owner system admits low-\(Q_1\) charts.  Thus the next
@@ -8140,6 +8158,56 @@ finite target is an orientation chart-entry theorem: force the three frames
 above, with a quantitative neighborhood, or attach an alternative
 separator/wall charge to every other signed-angle chart.
 \end{remark}
+
+\begin{proposition}[The four-owner all-miss subsystem has a distant chart]
+\label{prop:domino-four-owner-all-miss-countermodel}
+There is an ordinary phase and four pairwise interior-disjoint contained
+unit squares \(Q_1,Q_2,Q_{10},Q_{12}\) such that each owns its dimer from
+Proposition~\ref{prop:domino-q1-fixed-frame-farkas-obstruction} to depth
+strictly greater than \(\rho\), and each strictly misses all other thirty-four
+points of the displayed \(6\times6\) grid.  One may take
+\[
+ q=\left(\frac{2373}{10000},\frac{23}{60}\right),
+\]
+make \(Q_1,Q_{10},Q_{12}\) axis-parallel, and give \(Q_2\) the frame
+\[
+ u_2=\left(\frac{165}{173},\frac{52}{173}\right),
+ \qquad
+ v_2=\left(-\frac{52}{173},\frac{165}{173}\right).
+\]
+Thus even the full collection of four-owner misses and all six mutual
+separations does not force the three surrounding frames in
+Proposition~\ref{prop:domino-q1-fixed-frame-farkas-obstruction}.
+\end{proposition}
+
+\begin{proof}
+Use the following terminating decimals as exact rational centers:
+\[
+\begin{array}{c@{\qquad}r@{\qquad}r}
+ \text{owner}&z_x&z_y\\ \hline
+ Q_1    &3.096011&2.375674\\
+ Q_2    &2.182583&1.515218\\
+ Q_{10} &4.098670&3.142086\\
+ Q_{12} &0.501330&3.142076
+\end{array}
+\]
+The exact checker
+\begin{center}
+\path{scripts/check_s17_four_owner_all_miss_countermodel.py}
+\end{center}
+first audits \(165^2+52^2=173^2\).  It then verifies, using only rational
+arithmetic, all sixteen wall inequalities, all sixteen owned endpoint-strip
+conditions, the \(4\cdot34\) strict grid misses, and all six separating-axis
+alternatives.  The minimum wall margin is \(133/100000\); the respective
+minimum reserves for depth beyond \(\rho\), grid misses, and pair separation
+are
+\[
+ \frac{3989}{1500000},\qquad
+ \frac{791}{300000},\qquad
+ \frac{114833}{43250000}.
+\]
+They are all positive, proving every asserted strict inequality.
+\end{proof}
 
 \begin{lemma}[Every label pair has a local antipodal-core model]
 \label{lem:domino-every-pair-local-antipodal-core}
@@ -11375,10 +11443,11 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   augmented local subsystem cannot be the contradiction; nevertheless, in
   an explicit \(1/20\)-neighborhood of this chart a center-envelope disk
   charge forces \(Q_1\) to become a seventh moderate owner, isolating a
-  concrete chart-entry target; independently, at the exact four-frame chart
-  a sixteen-branch Farkas certificate excludes even axis-parallel \(Q_1\)
-  with all centers and the phase free, using only walls, four deep dimers,
-  and two separator pairs;
+  concrete chart-entry target; independently, when the three surrounding
+  frames have their exact chart values, a 320-branch interval--Farkas
+  certificate excludes the entire low sector of \(Q_1\), with all centers
+  and the phase free, using only walls, four deep dimers, and two separator
+  pairs;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -11506,7 +11575,7 @@ lenses, forcing \(Q_1\) high.  The unresolved step is now precise: derive
 that localization from the full array, or discharge its complementary
 charts by another global chain.  The center-free fixed-frame obstruction in
 Proposition~\ref{prop:domino-q1-fixed-frame-farkas-obstruction} gives a
-second entry target: it excludes the axis \(Q_1\) branch without fixing any
+second entry target: it excludes every low \(Q_1\) frame without fixing any
 center, but the distant near-axis balanced-core models show that its three
 surrounding frame directions must themselves be forced by additional global
 data.
