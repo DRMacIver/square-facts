@@ -11,6 +11,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{question}[theorem]{Forcing question}
@@ -34,9 +35,12 @@ base cannot both be realized by unit-square frames when their four wings are
 short and spread to opposite sides of the base.  The proof eliminates every
 orientation and every separating-axis owner at once.  In particular, it
 excludes an exact staggered-lattice diamond that survives all of the known
-three-center constraints.  It leaves the concrete open target of forcing
-one such double triangle in a Delaunay triangulation of seventeen centers
-in a \(3.6\)-square.
+three-center constraints.  A sharp center-area analysis identifies its
+competing local branch: an area-one double triangle is a common-frame
+fundamental parallelogram.  Purely center-based Delaunay forcing is false,
+even robustly, by an exact seventeen-point parity-lattice construction.
+The remaining global target must couple the local kite-or-lattice
+alternative to the orientation-dependent wall supports of the squares.
 \end{abstract}
 
 \section{The two-frame input}
@@ -515,13 +519,207 @@ The inequality \(36/35<2\sqrt{13}/7\) is equivalent to
 Theorem~\ref{thm:sharp-diamond-scale}.
 \end{proof}
 
-\section{The global Delaunay target}
+\section{The competing common-frame area branch}
 
-The theorem suggests a center-only forcing statement that retains enough
-frame information to be useful.  Triangulate the center hull by a Delaunay
-triangulation.  Every interior edge \(AC\) is the common base of two
-triangles \(ABC\) and \(ACD\).  Theorem~\ref{thm:shared-base-kite} turns
-the following entirely metric certificate into an overlap certificate:
+The kite obstruction is not the only sharp local geometry.  The established
+center-area lemma says that the center triangle of three pairwise disjoint
+unit squares has area at least \(1/2\) whenever it is non-obtuse.  Applied
+on the two sides of a shared base, it gives only
+\begin{equation}
+ [ABC]+[ACD]\geq1.
+ \label{eq:kite-double-area-one}
+\end{equation}
+This bound is sharp.  Its equality case is nevertheless rigid enough to
+identify the alternative to the kite branch.
+
+\begin{lemma}[Equality in the center-area lemma]
+\label{lem:kite-center-area-equality}
+Let three pairwise interior-disjoint unit squares have centers forming a
+non-obtuse triangle of area \(1/2\).  Then all three squares have the same
+frame.  If the center triangle is acute, every center pair is in contact in
+that common frame: the larger of the absolute projections of its center
+displacement on the two frame axes is exactly one.
+\end{lemma}
+
+\begin{proof}
+This follows by retaining the equality information in the standard
+contact-force proof of the center-area lemma.  Here are the details needed
+below.  A right center triangle of area \(1/2\) has two legs of length one,
+because all center distances are at least one.  Lemma
+\ref{lem:kite-two-frame} shows that a disjoint pair at center distance one
+has equal frames and a center line along a frame axis.  The two unit legs
+therefore give a common frame and pairwise contact.
+
+Suppose instead that the triangle is acute.  Choose one separating frame
+axis for each pair and freeze the three resulting affine branch
+inequalities.  The equality configuration is a local area minimum, by the
+center-area lemma.  Join two centers when their chosen branch is active.
+A vertex of degree zero can be moved a little in the negative area-gradient
+direction.  If a vertex has degree one, the usual single-contact variation
+gives
+\[
+ 1=D=|e|H,
+\]
+where \(D\) is doubled center area, \(e\) is the opposite center edge, and
+\(H\) is the active separating threshold.  Both factors on the right are
+at least one.  Equality makes \(H=|e|=1\), and the active edge together with
+the unit opposite edge again connects all three frames.
+
+It remains that all three chosen branches are active.  In the notation of
+the reciprocal-force proof, its nonnegative multipliers satisfy
+\[
+ 2D=\sum_{i=1}^3\lambda_iH_i=2,
+ \qquad H_i\geq1.
+\]
+In the nonpositive-winding and cyclic-owner cases, that proof gives
+\(\sum_i\lambda_i\geq2\).  Equality above therefore forces \(H_i=1\)
+whenever \(\lambda_i>0\).  At least two multipliers are positive, since a
+single nonzero reciprocal force would make one center edge zero.  The
+corresponding two edges connect all three frames.  The positive-winding
+transitive case cannot attain equality: the final dual identity there has
+the strictly positive term
+\[
+ \frac{r(1-r)(3-2r+2r^2-r^3)}
+      {2(1+r^2)^2},
+ \qquad 0<r<1.
+\]
+Thus the three frames are common in every case.
+
+Finally, suppose some pair had common-frame maximum projection strictly
+larger than one, and choose that strict axis as its frozen branch.  The
+active graph would not be complete, so the degree-one case above would
+apply.  Its equality geometry consists of a unit opposite edge
+perpendicular to a unit active projection; acuteness places the third
+projection between their endpoints.  All three common-frame maximum
+projections are then exactly one, a contradiction.  Hence every pair is in
+contact.
+\end{proof}
+
+\begin{theorem}[Sharp shared-base area branch]
+\label{thm:kite-shared-base-area-equality}
+Let \(B,D\) lie on opposite sides of the line \(AC\), and suppose four
+pairwise interior-disjoint unit squares have these centers.  Assume
+\[
+ 1<|AC|=p<\sqrt2,
+\]
+both center triangles \(ABC,ACD\) are non-obtuse, and all four wing lengths
+are less than \(\sqrt2\).  Then
+\[
+ [ABC]+[ACD]\geq1.
+\]
+Equality holds only in the following common-frame fundamental
+parallelogram.  Up to a rigid motion and frame symmetries, put
+\[
+ s=\sqrt{p^2-1}\in(0,1);
+\]
+in coordinates along the common frame axes the centers are
+\begin{equation}
+ A=(0,0),\qquad C=(1,-s),\qquad
+ B=(1,1-s),\qquad D=(0,-1).
+ \label{eq:kite-area-one-cell}
+\end{equation}
+Conversely, these four centers with the common frame do realize equality.
+\end{theorem}
+
+\begin{proof}
+The inequality is the center-area lemma applied to the two triangles.
+At equality both triangle areas are \(1/2\), so
+Lemma~\ref{lem:kite-center-area-equality} gives one common frame for all
+four squares.  Neither equality triangle can be right: at a base endpoint
+its doubled area would exceed \(p\), while if the base were its hypotenuse,
+its two legs of length at least one would force \(p\geq\sqrt2\).
+Thus every one of the five constituent pairs is in common-frame contact.
+
+Use frame symmetries to write
+\[
+ A=(0,0),\qquad C=(1,-s),
+ \qquad s=\sqrt{p^2-1}\in(0,1).
+\]
+Choose the sign so that \(\det(C,B)=1\).  Writing \(B=(x,y)\), the area
+identity gives
+\[
+ y+s x=1,\qquad\text{so}\qquad B=(x,1-sx).
+\]
+Contact of \(AB\) says
+\[
+ x\in\{-1,1,0,2/s\},
+\]
+according as \(|x|=1\) or \(|1-sx|=1\).  Contact of \(CB\) similarly says
+\[
+ x\in\{0,2,1,1+2/s\}.
+\]
+Their intersection is \(\{0,1\}\).  The choice \(x=0\) makes
+\[
+ |CB|=\sqrt{1+(1+s)^2}>\sqrt2,
+\]
+contrary to the wing hypothesis.  Hence \(B=(1,1-s)\).
+
+The same calculation with \(\det(C,D)=-1\) gives two candidates
+\[
+ D=(0,-1)
+ \quad\hbox{or}\quad
+ D=(1,-1-s).
+\]
+The second has \(|AD|=\sqrt{1+(1+s)^2}>\sqrt2\), so only the first remains.
+This is \eqref{eq:kite-area-one-cell}, and in particular
+\[
+ B+D=A+C.
+\]
+Conversely, every pair in \eqref{eq:kite-area-one-cell} has common-frame
+maximum projection at least one, while the two signed center determinants
+are \(1\) and \(-1\).  The four common-frame unit squares are pairwise
+interior-disjoint and the two triangle areas are \(1/2\).  In either
+triangle the three vertex dot products are
+\[
+ s,\qquad 1-s,\qquad 1-s+s^2,
+\]
+so both triangles are acute; the two nonunit wings have length
+\(\sqrt{1+(1-s)^2}<\sqrt2\).
+\end{proof}
+
+\begin{corollary}[When the compact cell exists]
+\label{cor:kite-compact-area-cell}
+In the short-wing range
+\[
+ |AB|,|BC|,|AD|,|CD|
+ \leq R:=\frac{1+\sqrt2}{2},
+\]
+the equality cell \eqref{eq:kite-area-one-cell} exists precisely when
+\[
+ \sqrt{1+\left(1-\sqrt{p^2-1}\right)^2}\leq R.
+\]
+Equivalently,
+\[
+ \sqrt{p^2-1}\geq
+ 1-\frac12\sqrt{2\sqrt2-1}.
+\]
+\end{corollary}
+
+\begin{proof}
+Two wings in \eqref{eq:kite-area-one-cell} have length one and the other two
+have length
+\(\sqrt{1+(1-s)^2}\).  Substitute \(s=\sqrt{p^2-1}\) and square positive
+quantities.
+\end{proof}
+
+\begin{remark}[No positive local area gap]
+\label{rem:kite-no-area-gap}
+Theorem~\ref{thm:kite-shared-base-area-equality} is an equality
+classification, not a discontinuous dichotomy.  Whenever its long wings
+lie strictly below the chosen upper bound, moving \(B\) a small distance
+outward in the second frame coordinate preserves all pair separations and
+produces non-parallelogram examples with total area arbitrarily close to
+one.  A global charging proof must therefore use a quantitative stability
+version: a double triangle of area \(1+\delta\) should either trigger the
+kite certificate or transmit an \(O(\delta)\) common-frame lattice defect
+to its neighbors.
+\end{remark}
+
+\section{Why center-only Delaunay forcing fails}
+
+For any interior edge \(AC\) of a center triangulation, with adjacent
+triangles \(ABC\) and \(ACD\), Theorem~\ref{thm:shared-base-kite} turns the
+following entirely metric conditions into an overlap certificate:
 \begin{enumerate}
 \item \(1\leq |AC|<\sqrt2\);
 \item the four wing lengths lie in
@@ -534,58 +732,176 @@ the following entirely metric certificate into an overlap certificate:
 \end{enumerate}
 No orientations occur in this list.
 
-Some elementary global counts show why an interior-edge argument is
-plausible.  Seventeen square centers lie in an axis-parallel square of side
-\(3.6\), and their mutual distances are at least one.  If \(q\) is the
-number of vertices of their convex hull, hull-perimeter monotonicity gives
+It is tempting to try to force such an edge from center conditions alone.
+The following exact construction shows that this is impossible, even after
+removing every Delaunay degeneracy.
+
+\begin{proposition}[A robust parity-lattice countermodel]
+\label{prop:kite-delaunay-countermodel}
+There are seventeen points strictly inside a side-\(18/5\) square which
+satisfy
+\[
+ |z_i-z_j|>1
+ \quad\hbox{and}\quad
+ |z_i-z_j|+|z_j-z_k|+|z_k-z_i|>1+\sqrt5
+\]
+for all pairs and triples.  They support seventeen pairwise
+interior-disjoint parallel unit squares.  Consequently no four of the
+points can satisfy Theorem~\ref{thm:shared-base-kite}, regardless of the
+choice of shared base or triangulation.  These assertions persist on an
+open product neighborhood of the centers, so the points may also be chosen
+in general position with a unique Delaunay triangulation.
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+ \sigma=\frac{101}{100},
+ \qquad
+ c=\frac12\left(\frac{18}{5}-\frac{5\sigma}{\sqrt2}\right),
+\]
+and use the index set
+\[
+ \mathcal I=
+ \{(i,j)\in\{0,\ldots,5\}^2:i+j\equiv0\pmod2\}
+ \setminus\{(0,0)\}.
+\]
+It has seventeen elements.  For \((i,j)\in\mathcal I\), set
+\[
+ z_{ij}=(c,c)+\frac{\sigma}{\sqrt2}(i,j).
+\]
+Since \(\sqrt2>140/99\),
+\[
+ \frac{5\sigma}{\sqrt2}
+ <\frac{9999}{2800}<\frac{18}{5},
+ \qquad
+ c>\frac{81}{5600}.
+\]
+Thus all centers have a strict center-box margin.
+
+Give every square the common frame
+\[
+ u=\frac1{\sqrt2}(1,1),
+ \qquad
+ v=\frac1{\sqrt2}(-1,1).
+\]
+Center differences have frame coordinates
+\[
+ \sigma\left(\frac{\Delta i+\Delta j}{2},
+             \frac{-\Delta i+\Delta j}{2}\right)\in\sigma\mathbb Z^2.
+\]
+For two distinct parity points, at least one integer coordinate is nonzero.
+The corresponding common-frame separating projection is therefore at least
+\(\sigma\), giving both center distance at least \(\sigma\) and square
+separator reserve
+\[
+ \sigma-1=\frac1{100}.
+\]
+
+The shortest triangle of three distinct points of \(\mathbb Z^2\) has side
+pattern \(1,1,\sqrt2\).  Hence every center-triangle perimeter is at least
+\[
+ \sigma(2+\sqrt2)>1+\sqrt5+\frac{23}{125}.
+\]
+The last deliberately coarse strict bound follows from
+\(\sqrt2>7/5\) and \(\sqrt5<9/4\).
+
+Finally, perturb every center independently by Euclidean norm at most
+\(1/1000\).  The center-box margin remains greater than \(377/28000\);
+each common-frame separator retains reserve \(1/125\); and each triple
+perimeter retains reserve greater than \(89/500\).  The complement of the
+finitely many collinearity and cocircularity loci is dense in this open
+product neighborhood, so a general-position perturbation exists.  Every
+perturbed set still supports the displayed common-frame square packing.
+Theorem~\ref{thm:shared-base-kite} therefore certifies no four-subset.
+All rational comparisons and the finite index audit are checked by
+\begin{center}
+\path{scripts/check_s17_delaunay_kite_countermodel.py}.
+\end{center}
+\end{proof}
+
+This construction is the \(D=2,w=(1,1)\) parity-coset lattice behind the
+atlas bound
+\[
+ N_{\max}(3.55,3.55)\geq18.
+\]
+Before deleting a point, the unscaled \(6\times6\) parity class gives
+eighteen centers in side \(5/\sqrt2<3.55\).  The factor \(\sigma\) makes all
+separations strict while keeping seventeen centers in the side-\(3.6\)
+center box.
+
+The construction also identifies exactly what center-only reasoning omits.
+A \(45^\circ\) unit square has horizontal and vertical half-support
+\(1/\sqrt2\).  Containment in a side-\(23/5\) square therefore permits its
+centers a coordinate span of at most
+\[
+ \frac{23}{5}-\sqrt2.
+\]
+The parity construction instead has span
+\[
+ \frac{5\sigma}{\sqrt2}=\frac{101\sqrt2}{40},
+\]
+larger by
+\[
+ \frac{141\sqrt2-184}{40}=0.3851\ldots>0.
+\]
+Thus it fails square containment by a large exact support--span gap, even
+though it sits strictly inside the universal side-\(3.6\) center box.
+
+\section{The refined wall-coupled target}
+
+For a square with reduced frame angle \(\theta\in[0,\pi/4]\), put
+\[
+ q(\theta)=\frac{\cos\theta+\sin\theta}{2}.
+\]
+If squares \(Q_-\) and \(Q_+\) attain the least and greatest center
+\(x\)-coordinates in any selected subfamily, containment gives the exact
+coupling
+\begin{equation}
+ \max z_x-\min z_x+q(\theta_-)+q(\theta_+)\leq\frac{23}{5},
+ \label{eq:kite-wall-span-coupling}
+\end{equation}
+and similarly in \(y\).  In a propagated common frame this becomes
+\[
+ \operatorname{span}_x z+\cos\theta+\sin\theta\leq\frac{23}{5},
+ \qquad
+ \operatorname{span}_y z+\cos\theta+\sin\theta\leq\frac{23}{5}.
+\]
+These inequalities distinguish a contained packing from
+Proposition~\ref{prop:kite-delaunay-countermodel}.
+
+The appropriate global theorem is therefore not center-only Delaunay
+forcing.  It is a quantitative three-way charge over adjacent center
+triangles:
+\begin{enumerate}
+\item a compact double triangle has the angular spread required by
+  Theorem~\ref{thm:shared-base-kite}, and is impossible;
+\item a low-area escape is close to the common-frame cell in
+  Theorem~\ref{thm:kite-shared-base-area-equality}, and this frame and
+  lattice defect propagate until
+  \eqref{eq:kite-wall-span-coupling} fails; or
+\item sufficiently many edges escape by being long, obtuse, or
+  area-heavy, and their excess is charged to hull area or coordinate span.
+\end{enumerate}
+The equality theorem proves the exact local statement needed in the second
+branch.  What remains open is its quantitative stability and propagation,
+together with the charge in the third branch.
+
+There are still many adjacent-triangle opportunities.  If \(q\) is the
+number of convex-hull vertices of seventeen centers in a side-\(3.6\)
+square, mutual distance at least one and hull-perimeter monotonicity give
 \[
  q\leq \operatorname{perimeter}(\operatorname{conv}P)\leq14.4,
  \qquad\text{hence}\qquad q\leq14.
 \]
-In general position a triangulation therefore has
+In general position any triangulation therefore has at least
 \[
  3\cdot17-2q-3\geq20
 \]
-interior edges, each carrying a pair of adjacent triangles.  Moreover every
-triangle of actual square centers has perimeter at least \(1+\sqrt5\).
-The missing theorem is the open metric assertion that among these at least
-twenty double triangles, one has the short-wing and angular-spread
-certificate above.  Cocircular sets require choosing diagonals inside their
-Delaunay faces; collinear degeneracies require either a limiting argument or
-a separate boundary case.  Neither issue is resolved here.
-
-\begin{question}[Delaunay kite forcing]
-\label{q:delaunay-kite-forcing}
-Must every set of seventeen points in a side-\(3.6\) square which satisfies
-all pair distances \(\geq1\) and all triangle perimeters
-\(\geq1+\sqrt5\) contain, in some triangulation of its Delaunay faces, an
-interior edge certified by Theorem~\ref{thm:shared-base-kite}?
-\end{question}
-
-This question is open.  An affirmative answer, together with the indicated
-degeneracy treatment, would prove \(s(17)>4.6\): the center conditions are
-necessary for packed unit squares, while the certified double triangle
-cannot carry four compatible square frames.
-
-The first computational diagnostics are encouraging but are not a proof.
-For example, deleting a boundary-row noncorner from the side-\(3.6\)
-\(4,3,4,3,4\) staggered row pattern leaves six exact copies of
-Corollary~\ref{cor:box-filling-diamond}; every one-point deletion leaves at
-least three.  A floating-point Delaunay diagnostic on a stored side-\(4.6\)
-geometric near-miss found a positive double-triangle score about \(0.0293\),
-and a fresh numerical point relaxation satisfying all pair and
-triple-perimeter constraints in side \(3.35\) had two positive kite scores.
-Neither calculation is certified.  These observations suggest splitting a
-proof into two charges:
-\begin{itemize}
-\item compact double triangles are tested directly by
-  Theorem~\ref{thm:shared-base-kite};
-\item an edge which escapes the test must be long or must have two wings in
-  a narrow frame-circle sector, and should be charged to hull span or to a
-  propagating skinny-triangle chain.
-\end{itemize}
-This is a much smaller global problem than branching simultaneously on
-seventeen centers and seventeen frames.
+interior edges, each carrying a pair of adjacent triangles.  The parity
+countermodel proves that none of these edges need enter the first branch.
+The task is to sum the wall-coupled alternatives over them, not to inspect
+each double triangle in isolation.
 
 \section{Two exact warnings for weaker global methods}
 
