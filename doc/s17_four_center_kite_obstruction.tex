@@ -49,8 +49,11 @@ sectors.  A complementary square-norm Oler inequality excludes every reduced
 angle above \(30.554\ldots^\circ\).  Equality across all minimizing phase
 cells, followed by a finite slot-incidence charge, removes the intervening
 low-angle window.  A two-phase Ferrers collision closes the remaining
-interval, so seventeen common-frame squares are impossible at side \(4.6\)
-at every angle.  A
+interval, so seventeen common-frame squares are impossible at every angle.
+The same exact certificates retain positive reserve at side \(4.6018\).
+Inscribed common-frame cores then force every hypothetical arbitrary-frame
+packing at side \(4.6\) to contain two squares whose frame directions differ
+by more than \(0.0448\ldots^\circ\).  A
 straight right-face corridor has a length-independent terminal
 defect: its outward corner is either area-heavy or obtuse.  A clean diagonal
 hull interruption of length \(k\) has an exact convexification charge at
@@ -2654,6 +2657,166 @@ After reducing the angle to \([0,\pi/4]\), Corollary
 \((\gamma,\pi/4]\).
 \end{proof}
 
+The certificates have enough reserve to make the common-frame statement
+quantitative in the container side.  The deliberately modest rational
+increment below is useful because it converts exact common-frame exclusion
+into an explicit necessary spread among arbitrary frames.
+
+\begin{proposition}[A certified common-frame side reserve]
+\label{prop:kite-common-frame-side-reserve}
+At most sixteen pairwise interior-disjoint common-frame unit squares fit in
+a square of side
+\[
+ L_*:=\frac{23009}{5000}=4.6018.
+\]
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:kite-common-frame-phase-lines} applies for general \(L\).
+Put \(P=c+s\) and
+\[
+ A_k=L_*P-k(P^2-1).
+\]
+In the four-level sector, let \(P_\alpha,P_\beta\) be the relevant roots of
+\begin{equation}
+ P^2-L_*P+4=0,
+ \qquad
+ 3P^2-L_*P+1=0,
+ \label{eq:kite-margin-alpha-beta}
+\end{equation}
+respectively.  Exact rational isolation gives
+\[
+\begin{split}
+ 1.1632969013755&<P_\alpha<1.1632969013756,\\
+ 1.2718473797509&<P_\beta <1.2718473797510.
+\end{split}
+\]
+Below \(P_\alpha\), phase \(1/2\) gives at most four lines in each of the
+four superlevels.  Above \(P_\beta\), and below the five-level transition
+\(\theta_0^*=\arccos(L_*/5)\), phase zero gives capacities at most
+\(5,5,3,3\).  At the transition, \(c=L_*/5\) and exact squaring gives
+\(P<4/3\), while \(A_1(4/3)<6\); these are the endpoint comparisons used
+in the second count.  Thus both open outer sectors stop at sixteen as in
+Corollary~\ref{cor:kite-common-frame-phase-sectors}.
+
+On the closed interval \([P_\alpha,P_\beta]\), the two- and four-cell slot
+tables and the three integer Farkas charges in
+Theorem~\ref{thm:kite-common-frame-phase-slot-middle} are unchanged.
+Apply them on the three ranges cut at \(P=1.209\) and \(P=1.243\).
+Substituting \(L_*\) in the defining halfplanes of the allowed-center square
+leaves positive outward-certified separation margins
+\[
+ 0.0004109457\ldots,\qquad
+ 0.0000105302\ldots,\qquad
+ 0.0000163675\ldots
+\]
+for the three charges.  The algebraic endpoint slots are retained as closed
+point slots, so the two roots in \eqref{eq:kite-margin-alpha-beta} are
+included.
+
+It remains to cover the five-level sector.  From
+\(\theta_0^*\leq\theta\leq\arcsin(13/25)\) one has the rational enclosure
+\[
+ \frac{13}{10}<P<\frac{11}{8}.
+\]
+At its left end this follows by squaring with \(c=L_*/5\).  At its right end
+it is the exact inequality
+\[
+ P=\frac{13+2\sqrt{114}}{25}<\frac{11}{8},
+ \qquad 256\cdot114<171^2.
+\]
+On this box all the strict signs
+\eqref{eq:kite-ferrers-basic-signs}--%
+\eqref{eq:kite-ferrers-tail-signs} remain valid with \(L_*\) in place of
+\(23/5\).  The smallest rational reserve among them is
+\[
+ 10-(A_1+A_2)\geq\frac{677}{40000}.
+\]
+Moreover, \(c\) decreases from \(L_*/5\) to
+\(2\sqrt{114}/25>4/5>L_*/6\), so there are exactly five chord levels
+throughout this sector.
+The capacity vectors in \eqref{eq:kite-ferrers-capacity-vectors} are
+therefore unchanged, and the two-phase Ferrers collision excludes the whole
+closed sector.
+
+Finally, the square-norm Oler bound becomes
+\[
+ N\leq L_*^2-2L_*s+2s^2.
+\]
+It decreases for \(0\leq s\leq1/\sqrt2\), and at \(s=13/25\) its right side
+is
+\[
+ 17-\frac{1712719}{25000000}<17.
+\]
+Hence it gives \(N\leq16\) from that point through \(\pi/4\).  These sectors
+cover every reduced common-frame angle.
+
+The exact arithmetic audit is
+\path{scripts/check_s17_common_frame_margin.py}.  It regenerates the slot
+tables after replacing \(L\), reruns all three interval--Farkas certificates,
+and verifies the endpoint, Ferrers, and Oler inequalities used above.
+\end{proof}
+
+\begin{corollary}[An explicit orientation-spread requirement]
+\label{cor:kite-explicit-frame-spread}
+Suppose seventeen pairwise interior-disjoint unit squares fit in the
+side-\(23/5\) square, and let \(\theta_i\) be their frame directions modulo
+\(\pi/2\).  Put
+\begin{equation}
+ \eta_*=
+ \arcsin\!\left(\frac{23009}{23000\sqrt2}\right)-\frac\pi4
+ =0.000391380947339814\ldots .
+ \label{eq:kite-explicit-frame-radius}
+\end{equation}
+Then
+\begin{equation}
+ \min_\phi\max_i\distfour(\theta_i,\phi)>\eta_*.
+ \label{eq:kite-frame-covering-radius}
+\end{equation}
+In particular, some pair satisfies
+\begin{equation}
+ \distfour(\theta_i,\theta_j)>2\eta_*
+ =0.000782761894679629\ldots\ \text{ radians}
+ =0.0448489529\ldots^\circ.
+ \label{eq:kite-explicit-pair-spread}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Suppose every frame is within \(\eta_*\) of one frame \(\phi\).  A unit
+square whose frame deviation from \(\phi\) is at most \(\eta_*\) contains a
+concentric \(\phi\)-parallel square of side
+\[
+ \lambda=\frac1{\cos\eta_*+\sin\eta_*}.
+\]
+Indeed, projection of this core onto either normal of the original square
+has width at most
+\(\lambda(\cos\eta_*+\sin\eta_*)=1\).
+The seventeen cores remain interior-disjoint.  Applying one global homothety
+of ratio \(1/\lambda\) to the entire configuration and its container produces
+seventeen common-frame unit squares in a container of
+side
+\[
+ \frac{23}{5}(\cos\eta_*+\sin\eta_*)
+ =\frac{23}{5}\frac{23009}{23000}
+ =\frac{23009}{5000},
+\]
+contradicting Proposition~\ref{prop:kite-common-frame-side-reserve}.  This
+proves \eqref{eq:kite-frame-covering-radius}, including its strictness.
+
+For the pairwise statement, use the elementary short-arc fact for a circle
+of circumference \(C\): a finite set of circular diameter \(D<C/3\) lies in
+a closed arc of length \(D\).  To check it, lift one point to zero and all
+others to \([-D,D]\).  If the lifted span exceeded \(D\), circular distance
+at most \(D\) would force the span to be at least \(C-D\); but it is at most
+\(2D\), contradicting \(3D<C\).  Here the frame circle has circumference
+\(\pi/2\), and \(2\eta_*<\pi/6\) because
+\(23009/23000<\sqrt{3/2}=\cos(\pi/12)+\sin(\pi/12)\).  If
+every pair had distance at most
+\(2\eta_*\), the midpoint of the resulting short arc would cover all frames
+within \(\eta_*\), contrary to \eqref{eq:kite-frame-covering-radius}.
+\end{proof}
+
 The appropriate global theorem is therefore not center-only Delaunay
 forcing.  It is a quantitative three-way charge over adjacent center
 triangles:
@@ -2678,7 +2841,11 @@ after a global matching has been produced.  Corollaries
 \ref{cor:kite-common-frame-oler-sector}, together with
 Theorems~\ref{thm:kite-common-frame-phase-slot-middle} and
 \ref{thm:kite-common-frame-ferrers}, remove every common-frame angle without
-a contact assumption.
+a contact assumption.  Proposition~\ref{prop:kite-common-frame-side-reserve}
+adds an explicit side reserve, and
+Corollary~\ref{cor:kite-explicit-frame-spread} converts it into a necessary
+positive spread among the frames of any hypothetical packing.  The spread is
+small and is not itself a contradiction.
 A completion still needs a quantitative local-to-global theorem producing
 the columnar matching from many near-equality faces, or an aggregate charge
 for genuinely varying frames.  Proposition
