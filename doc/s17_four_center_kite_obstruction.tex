@@ -3679,6 +3679,100 @@ extremal edge count in \eqref{eq:kite-connected-P5-edges}; a row with
 remaining rows.  This completes the finite reduction.
 \end{proof}
 
+\begin{lemma}[Four-square rigidity at the Euclidean threshold]
+\label{lem:kite-four-square-rigidity}
+Among any four packed unit squares, either two centers have distance strictly
+greater than \(\sqrt2\), or the four squares form an exact common-frame
+\(2\)-by-\(2\) block.
+\end{lemma}
+
+\begin{proof}
+Every unit square contains the open disk of radius \(1/2\) about its center.
+The four centers are therefore pairwise at distance at least one.  Suppose
+that their diameter is at most \(\sqrt2\).
+
+Their convex hull cannot be a triangle with the fourth center strictly
+inside.  Indeed, the three consecutive angles made there by the rays to the
+hull vertices sum to \(2\pi\), so one is at least \(2\pi/3\).  If the two
+corresponding radial lengths are \(a,b\geq1\), the cosine law gives the
+opposite hull chord squared at least
+
+\[
+ a^2+b^2+ab\geq3,
+\]
+
+contrary to the diameter assumption.  If the fourth center lies on a hull
+edge, its distances at least one from the two endpoints make that edge at
+least two.  The cases of a segment or a point as hull are still more
+immediate.  Thus the hull is a quadrilateral; label its vertices cyclically
+\(A,B,C,D\).
+
+Every hull side has length at least one.  If, for example,
+\(\angle ABC\geq\pi/2\), then
+
+\[
+ |AC|^2
+ =|AB|^2+|BC|^2
+   -2|AB|\,|BC|\cos\angle ABC
+ \geq2.
+\]
+
+Because \(|AC|\leq\sqrt2\), equality holds throughout: the angle is right
+and both adjacent sides have length one.  At least one hull angle is at
+least right, since the four angles sum to \(2\pi\); no angle can be larger
+than right by the same calculation.  Hence all four angles are right.
+Applying the displayed equality at each vertex shows that every hull side
+has length one.  The four centers are consequently the vertices of a unit
+square.
+
+It remains to recover the frames.  Every adjacent center pair has distance
+one.  Lemma~\ref{lem:kite-two-frame} gives
+
+\[
+ 1\geq h(\Delta)\geq1,
+\]
+
+so its two frames agree modulo a quarter turn.  Going around the four sides
+shows that all four frames agree.  Equality in
+\eqref{eq:kite-two-frame} also gives
+\(\max\{\cos\delta_1,\cos\delta_2\}=1\), so each unit center-line is an
+axis of this common frame.  The four physical squares therefore form the
+claimed exact common-frame \(2\)-by-\(2\) block.
+\end{proof}
+
+\begin{corollary}[The active \(K_4\) branch]
+\label{cor:kite-active-K4-branch}
+At the signed-chart vertex of
+Proposition~\ref{prop:kite-signed-chart-vertex-reduction}, suppose the active
+separator graph contains a \(K_4\).  Then its four squares form an exact
+common-frame \(2\)-by-\(2\) block, or one of its active selected separator
+edges has center length strictly greater than \(\sqrt2\).
+
+More generally, retain the notation \(a_j,R,d_C\) from the proof of that
+proposition.  If
+
+\begin{equation}
+ a_4>16-R,
+ \label{eq:kite-P5-forced-K4}
+\end{equation}
+
+then every \(P_5\)-free signed-chart vertex has the same alternative.
+Equivalently, using \(R=17+a_1+a_2-2a_4\), condition
+\eqref{eq:kite-P5-forced-K4} is \(a_4<a_1+a_2+1\).
+\end{corollary}
+
+\begin{proof}
+On a \(K_4\), the pair supplied by
+Lemma~\ref{lem:kite-four-square-rigidity} is itself an active selected edge,
+which proves the first assertion.  For the second, a four-vertex component
+which is not a \(K_4\) has
+\(d_C=6-e_C\geq1\).  If no four-vertex component were complete, their total
+deficiency would therefore be at least \(a_4\), contradicting
+\eqref{eq:kite-P5-edge-deficiency} and
+\eqref{eq:kite-P5-forced-K4}.  Hence some such component is a \(K_4\), and
+the first assertion applies.
+\end{proof}
+
 \begin{proposition}[Five-core endpoint cap and forced ascent]
 \label{prop:kite-five-core-endpoint-ascent}
 For a packed square \(i\), write
