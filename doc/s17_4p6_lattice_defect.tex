@@ -32,6 +32,7 @@
 \newcommand{\Smax}{S_{\max}}
 \newcommand{\Nmax}{N_{\max}}
 \newcommand{\eps}{\varepsilon}
+\newcommand{\depth}{\operatorname{depth}}
 
 \title{\textbf{A Lattice-Defect and Frame-Interaction Reduction}\\
 \large Toward \(s(17)>4.6\)}
@@ -117,8 +118,11 @@ have reduced tilt at least \(9.6757\ldots^\circ\), and a second to have tilt
 at least \(3.3413\ldots^\circ\).
 Inside the surviving seventeen-domino incidence array, an exact Farkas
 identity excludes a five-owner wall-to-wall zigzag chart for every pair of
-remaining frame angles.  The unresolved issue is to force that signed chart,
-or finitely many equivalent charts, from the owner array itself.
+remaining frame angles.  The ownership data forces this chart whenever its
+three wall-chain owners are axis-parallel and the other two tilts have the
+specified nonnegative reduced signs.  The signed chart remains impossible under explicit small
+tilts; a switch to a near-vertical face instead forces an owned vertex to
+have depth at most \(0.030659\) when the tilt cap is \(1/25\).
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -168,10 +172,13 @@ owner boards can simultaneously make every owner low on at least one board,
 and five owners can be made low on those two boards and all four parity
 boards at once, but an exact abstract dimer cover survives the oblique
 incidence restrictions too.
-One five-owner signed zigzag chart in that cover is now excluded by an exact
-linear certificate, but the hypotheses selecting that chart are not yet
-forced.  The missing ingredient is a theorem coupling either owner board to
-the owners' common frames, walls, or separating axes.  Even the sharp
+One five-owner zigzag in that cover is excluded whenever three specified
+owners have the container frame; within the corresponding signed chart the
+exclusion is quantitatively robust, while a vertical branch switch creates
+a very shallow owned point.  The exact-axis hypothesis itself is not robust
+without another owner, so the full array is not yet excluded.  The missing
+ingredient is a theorem coupling either owner board to the owners' common
+frames, walls, or separating axes.  Even the sharp
 three-center perimeter inequality does not close the point relaxation, so
 this coupling cannot be replaced by center distances alone.
 Numerical motifs are evidence for the proposed completion, not an exhaustive
@@ -2361,6 +2368,7 @@ Put \(d=23/30\), \(L=6d=23/5\), and
 \[
   P_{ij}=q+d(i,j).
 \]
+Assume \(q\in[0,d]^2\).
 Let \(Q_0,Q_{15},Q_4,Q_3,Q_1\) be unit squares with centers
 \(z_0,z_{15},z_4,z_3,z_1\), contained in \([0,L]^2\).  Suppose that
 \(Q_0,Q_{15},Q_4\) are axis-parallel.  Write
@@ -2456,6 +2464,488 @@ that chart, not a proof that every realization of the abstract array enters
 the chart.  Its significance is that the first exact obstruction to this
 incidence survivor is linear after the separator choices: no continuous
 optimization remains.
+
+Those signed choices are not all independent.  Two elementary support
+observations force the entire chart when the three owners carrying the
+wall-to-wall chain have the container frame.
+
+\begin{lemma}[Interior points order every separating axis]
+\label{lem:owner-axis-order}
+Let \(A,B\) be unit squares with disjoint interiors, and let \(n\) be a
+separating frame axis directed from \(A\) to \(B\):
+\[
+ (z_B-z_A)\mathbin{\cdot}n\geq r_A(n)+r_B(n).
+\]
+If \(P\in\operatorname{int}A\) and \(Q\in\operatorname{int}B\), then
+\[
+ P\mathbin{\cdot}n<Q\mathbin{\cdot}n.
+\]
+\end{lemma}
+
+\begin{proof}
+Interior containment gives
+\[
+ P\mathbin{\cdot}n
+ <z_A\mathbin{\cdot}n+r_A(n)
+ \leq z_B\mathbin{\cdot}n-r_B(n)
+ <Q\mathbin{\cdot}n.
+\]
+\end{proof}
+
+\begin{lemma}[Right support of a vertical-domino owner]
+\label{lem:vertical-domino-right-support}
+Put \(d=23/30\).  Let a unit square \(Q\), with center \(z\) and reduced
+tilt \(\theta\in[0,\pi/4]\), contain \(P\) and \(P+de_y\) in its
+interior and not contain \(P-de_x\).  Assume none of these points lies on
+\(\partial Q\).  If
+\[
+ h_\theta=\frac{\cos\theta+\sin\theta}{2},
+\]
+then
+\begin{equation}\label{eq:vertical-domino-right-support}
+ z\mathbin{\cdot}e_x+h_\theta>P\mathbin{\cdot}e_x+1-d.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(c=\cos\theta\), \(s=\sin\theta\),
+\(u=(c,s)\), \(v=(-s,c)\), and
+\[
+ X=(z-P)\mathbin{\cdot}u,
+ \qquad
+ Y=(z-P)\mathbin{\cdot}v.
+\]
+Containment of \(P,P+de_y\) gives
+\[
+ dc-\frac12<Y<\frac12.
+\]
+For \(R=P-de_x\),
+\[
+ (R-z)\mathbin{\cdot}v=ds-Y,
+\]
+and the displayed interval implies \(|ds-Y|<1/2\).  Also
+\((R-z)\mathbin{\cdot}u=-dc-X<1/2\).  Thus the miss of \(R\) is
+necessarily through the negative \(u\)-face, so
+\begin{equation}\label{eq:vertical-domino-forced-miss-face}
+ X>\frac12-dc.
+\end{equation}
+Consequently
+\[
+ z\mathbin{\cdot}e_x+h_\theta
+ =P\mathbin{\cdot}e_x+cX-sY+\frac{c+s}{2}
+ >P\mathbin{\cdot}e_x+c(1-dc).
+\]
+The concave function \(c-dc^2\) on
+\(1/\sqrt2\leq c\leq1\) is minimized at an endpoint.  Its value at
+\(c=1\) is \(1-d\), while
+\[
+ \frac1{\sqrt2}-\frac d2>1-d;
+\]
+equivalently, \(60>37\sqrt2\).  This proves
+\eqref{eq:vertical-domino-right-support}.
+\end{proof}
+
+\begin{theorem}[The axis triple forces the five-owner zigzag]
+\label{thm:axis-triple-zigzag}
+Put \(d=23/30\), \(L=6d=23/5\), \(q\in[0,d]^2\), and
+\(P_{ij}=q+d(i,j)\).  Let five unit squares
+\(Q_0,Q_{15},Q_3,Q_1,Q_4\) be contained in \([0,L]^2\), with pairwise
+disjoint interiors.  Suppose
+\begin{align*}
+ P_{01},P_{02}&\in\operatorname{int}Q_0,&
+ P_{12},P_{13}&\in\operatorname{int}Q_{15},\\
+ P_{40},P_{41}&\in\operatorname{int}Q_3,&
+ P_{42},P_{43}&\in\operatorname{int}Q_1,\\
+ P_{51},P_{52}&\in\operatorname{int}Q_4,
+\end{align*}
+while
+\[
+ P_{22}\notin Q_{15},
+ \qquad
+ P_{30}\notin Q_3,
+ \qquad
+ P_{32}\notin Q_1.
+\]
+Assume no displayed lattice point lies on any square boundary.  If
+\(Q_0,Q_{15},Q_4\) are axis-parallel and the reduced tilts \(a,b\) of
+\(Q_3,Q_1\) lie in \([0,\pi/4]\), then the configuration is impossible.
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+ u_a=(\cos a,\sin a),
+ \qquad
+ u_b=(\cos b,\sin b),
+ \qquad
+ v_b=(-\sin b,\cos b).
+\]
+First, a separating axis from \(Q_0\) to \(Q_{15}\) must be \(e_x\).
+Indeed, the only frame directions are coordinate directions, while
+Lemma~\ref{lem:owner-axis-order}, applied to \(P_{02}\) and \(P_{12}\),
+requires positive \(x\)-component and rules out \(\pm e_y\).  Therefore
+\[
+ (z_{15}-z_0)\mathbin{\cdot}e_x\geq1.
+\]
+The left wall gives \(z_0\mathbin{\cdot}e_x\geq1/2\).  Since the
+axis-parallel square \(Q_{15}\) contains \(P_{12}\) and misses the
+same-height point \(P_{22}\) to its right,
+\((P_{22}-z_{15})\mathbin{\cdot}e_x>1/2\).  Consequently
+\begin{equation}\label{eq:axis-triple-phase-lower}
+ q_x>2-2d=\frac7{15}.
+\end{equation}
+
+Consider \(Q_3,Q_4\), directing a separating axis from \(Q_3\) to
+\(Q_4\).  Comparing \(P_{41}\) with \(P_{51}\) requires positive
+\(x\)-component.  Of the frame axes this leaves \(e_x,u_a,-v_a\).  But
+\[
+ (P_{52}-P_{40})\mathbin{\cdot}(-v_a)
+ =d(\sin a-2\cos a)<0,
+\]
+so only \(e_x\) and \(u_a\) remain.  The \(e_x\) branch is impossible:
+Lemma~\ref{lem:vertical-domino-right-support}, applied to \(Q_3\) at
+\(P_{40}\) with missed point \(P_{30}\), gives right support greater
+than \(q_x+4d+1-d\).  Horizontal separation from \(Q_4\) and the right
+wall give right support at most \(L-1\).  Hence
+\[
+ q_x<3d-2=\frac3{10},
+\]
+contrary to \eqref{eq:axis-triple-phase-lower}.  Thus
+\begin{equation}\label{eq:axis-triple-first-forced-separator}
+ (z_4-z_3)\mathbin{\cdot}u_a
+ \geq\frac{1+\cos a+\sin a}{2}.
+\end{equation}
+
+Now direct a separating axis from \(Q_4\) to \(Q_1\).  Comparing
+\(P_{52}\) with \(P_{42}\) requires negative \(x\)-component.  Endpoint
+ordering leaves only \(-e_x\), \(v_b\), and \(-u_b\); the last is possible
+only if
+\begin{equation}\label{eq:axis-triple-minus-u-condition}
+ (P_{43}-P_{51})\mathbin{\cdot}(-u_b)
+ =d(\cos b-2\sin b)>0.
+\end{equation}
+The \(-e_x\) branch is excluded exactly as above, now applying
+Lemma~\ref{lem:vertical-domino-right-support} to \(Q_1\) at \(P_{42}\)
+with missed point \(P_{32}\).
+
+It remains to exclude \(-u_b\).  Put \(c=\cos b\), \(s=\sin b\), and
+\(r=(1+c+s)/2\).  This branch says
+\[
+ (z_4-z_1)\mathbin{\cdot}u_b\geq r.
+\]
+The right wall and \(P_{51}\in\operatorname{int}Q_4\) give
+\[
+ z_4\mathbin{\cdot}u_b
+ <c\left(L-\frac12\right)
+  +s\left(q_y+d+\frac12\right).
+\]
+On the other hand, \(P_{43}\in\operatorname{int}Q_1\), while the forced
+negative-\(u_b\) miss of \(P_{32}\) from
+\eqref{eq:vertical-domino-forced-miss-face} gives
+\[
+ z_1\mathbin{\cdot}u_b>
+ \max\left\{
+ P_{43}\mathbin{\cdot}u_b-\frac12,
+ P_{32}\mathbin{\cdot}u_b+\frac12
+ \right\}.
+\]
+If \(d(c+s)\geq1\), the first term is the larger.  Substitution yields
+\[
+ q_x<2d-1-2d\tan b.
+\]
+Together with \eqref{eq:axis-triple-phase-lower}, this forces
+\(\tan b<1/23\).  But then
+\[
+ c(1+\tan b)<\frac{24}{23}<\frac{30}{23}=\frac1d,
+\]
+contrary to \(d(c+s)\geq1\).  If \(d(c+s)<1\), the second term is the
+larger and substitution gives
+\[
+ q_x<3d-1-d\tan b-\sec b
+ \leq3d-2=\frac3{10},
+\]
+again contradicting \eqref{eq:axis-triple-phase-lower}.  Hence the
+separator is \(v_b\):
+\begin{equation}\label{eq:axis-triple-second-forced-separator}
+ (z_1-z_4)\mathbin{\cdot}v_b
+ \geq\frac{1+\cos b+\sin b}{2}.
+\end{equation}
+
+All hypotheses of Lemma~\ref{lem:six-line-five-owner-zigzag} are now
+forced.  The \(P_{30}\) miss is through the negative \(u_a\)-face by
+\eqref{eq:vertical-domino-forced-miss-face}, while the \(P_{41}\) and
+\(P_{42}\) inequalities are hit inequalities.  That lemma supplies the
+contradiction.
+\end{proof}
+
+There is a useful robust version, but it must retain the signed horizontal
+chart rather than merely bound the three tilts.
+
+\begin{corollary}[Robustness inside the horizontal zigzag chart]
+\label{cor:five-owner-zigzag-robust}
+Retain the notation and owner incidences of
+Theorem~\ref{thm:axis-triple-zigzag}, but do not assume that
+\(Q_0,Q_{15},Q_4\) are axis-parallel.  Suppose their reduced tilts have
+absolute value at most
+\[
+ \epsilon_0=\frac1{20000}.
+\]
+Assume, more precisely, the following signed chart.
+\begin{enumerate}
+  \item A separating frame axis \(n_{0,15}\), directed from \(Q_0\) to
+  \(Q_{15}\), makes angle at most \(\epsilon_0\) with \(e_x\).
+  \item The miss of \(P_{22}\) from \(Q_{15}\) is through its positive
+  frame face with outward normal \(n_{15}\) making angle at most
+  \(\epsilon_0\) with \(e_x\).
+  \item A separating axis from \(Q_3\) to \(Q_4\) is \(u_a\), and a
+  separating axis from \(Q_4\) to \(Q_1\) is \(v_b\), with
+  \(0\leq a,b\leq\pi/4\).
+  \item The miss of \(P_{30}\) from \(Q_3\) is through the negative
+  \(u_a\)-face.
+\end{enumerate}
+Then the five squares cannot exist.
+\end{corollary}
+
+\begin{proof}
+For a unit square \(Q\), write \(r_Q(n)\) for its centered support radius
+in unit direction \(n\).  Define the ideal margins
+\(m_1,\ldots,m_5,m_6^-,m_6^+,m_7,m_8\) exactly as in
+Lemma~\ref{lem:six-line-five-owner-zigzag}.  Thus \(m_2,m_4\) use
+\(e_x\), while \(m_5,m_7\) use the support sums obtained when \(Q_4\) is
+axis-parallel.  These ideal margins still satisfy the exact identities
+\eqref{eq:zigzag-minus} and \eqref{eq:zigzag-plus}.
+
+Containment gives \(m_1,m_3\geq0\).  Every square center has vertical
+coordinate in \([1/2,L-1/2]\).  Writing
+\(n_{0,15}=(\cos\phi,\sin\phi)\), with
+\(|\phi|\leq\epsilon_0\), the actual separator has support sum at least
+one, and hence
+\[
+ m_2\geq-(L-1)\tan\epsilon_0.
+\]
+Similarly, since \(P_{22}\) and \(z_{15}\) both lie in the container,
+\[
+ m_4\geq-L\tan\epsilon_0.
+\]
+The function
+\[
+ p(t)=|\cos t|+|\sin t|
+\]
+is \(\sqrt2\)-Lipschitz.  The tilt of \(Q_4\) therefore gives
+\[
+ m_5\geq-\frac{\epsilon_0}{\sqrt2},
+ \qquad
+ m_7\geq-\frac{\epsilon_0}{\sqrt2}.
+\]
+The selected miss and the two owned-point inequalities give
+\(m_6^-,m_6^+,m_8\geq0\).  Since all Farkas coefficients are at most one,
+the left side of either exact identity is at least
+\begin{equation}\label{eq:robust-zigzag-error}
+ -E(\epsilon_0),
+ \qquad
+ E(\epsilon)=(2L-1)\tan\epsilon+\sqrt2\,\epsilon
+ =\frac{41}{5}\tan\epsilon+\sqrt2\,\epsilon.
+\end{equation}
+
+There is a uniform negative gap on the right sides.  Put \(t=\tan a\) and
+split at \(t_*=49/120\).  If \(t\leq t_*\), monotonicity of the middle
+expression gives
+\[
+ \frac{30K_-}{\cos b}
+ \leq\frac{25+18t}{\sqrt{1+t^2}}-30
+ \leq\frac{3882}{\sqrt{16801}}-30
+ <-\frac1{24}.
+\]
+The last inequality is exact: after squaring, its positive difference is
+\[
+ 719^2\,16801-(24\cdot3882)^2=5185537.
+\]
+If \(t\geq t_*\), then
+\[
+ \frac{30K_+}{\cos b}
+ \leq\cos a\,(2-5t)
+ \leq-\frac{\cos a}{24}.
+\]
+As \(\cos a,\cos b\geq1/\sqrt2\), one of the two right sides is at most
+\(-1/1440\).
+
+Finally, \(\tan\epsilon<4\epsilon/3\) on this range and
+\(\sqrt2<3/2\), so
+\[
+ E(\epsilon_0)<\frac{373}{30}\epsilon_0
+ =\frac{373}{600000}<\frac1{1440}.
+\]
+The relevant exact identity therefore has left side greater than
+\(-1/1440\) and right side at most \(-1/1440\), a contradiction.
+\end{proof}
+
+The alternative to this horizontal chart is not unstructured: switching to
+a near-vertical face makes one or two owned lattice points quantitatively
+shallow.
+
+\begin{lemma}[A switched near-vertical face creates shallow owners]
+\label{lem:near-vertical-shallow-switch}
+For a unit square \(Q\) with center \(z\), write
+\[
+ \depth_Q(P)=\operatorname{dist}(P,\partial Q)
+ \qquad(P\in\operatorname{int}Q).
+\]
+For a unit direction \(n\), let \(r_Q(n)\) be the centered support radius
+and put
+\[
+ \delta_Q^+(P;n)=z\mathbin{\cdot}n+r_Q(n)-P\mathbin{\cdot}n,
+ \qquad
+ \delta_Q^-(P;n)=P\mathbin{\cdot}n-
+ (z\mathbin{\cdot}n-r_Q(n)).
+\]
+Then \(\depth_Q(P)\leq\delta_Q^\pm(P;n)\).
+
+Let \(A,B\) be unit squares with disjoint interiors, let
+\(P\in\operatorname{int}A\), \(R\in\operatorname{int}B\), and suppose
+\(R-P=de_x\), where \(0\leq\epsilon\leq\pi/4\).  If \(n\) is a
+separating frame axis directed from \(A\) to \(B\) and lies within angle
+\(\epsilon\) of one of the two vertical directions, then
+\begin{equation}\label{eq:near-vertical-two-depths}
+ \depth_A(P)+\depth_B(R)
+ \leq\delta_A^+(P;n)+\delta_B^-(R;n)
+ \leq d\sin\epsilon.
+\end{equation}
+In particular, one of the two owner-boundary depths is at most
+\(d\sin\epsilon/2\).
+
+There is also a one-square version.  Let \(P\in\operatorname{int}Q\) and
+let \(R=P+de_x\notin Q\).  Suppose the miss is witnessed through the
+positive \(n\)-face by an outward frame normal \(n\):
+\[
+ (R-z)\mathbin{\cdot}n>\frac12,
+\]
+and suppose \(n\) lies within angle \(\epsilon\) of a vertical direction.
+Then
+\begin{equation}\label{eq:near-vertical-one-depth}
+ \depth_Q(P)\leq\delta_Q^+(P;n)<d\sin\epsilon.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The ray from \(P\) in direction \(\pm n\) reaches the corresponding
+supporting line after distance \(\delta_Q^\pm(P;n)\), crossing
+\(\partial Q\) no later.  This proves the first assertion.
+
+For the two-square statement, separation gives
+\[
+ z_A\mathbin{\cdot}n+r_A(n)
+ \leq z_B\mathbin{\cdot}n-r_B(n).
+\]
+Consequently
+\[
+ \delta_A^+(P;n)+\delta_B^-(R;n)
+ \leq(R-P)\mathbin{\cdot}n=dn_x.
+\]
+Lemma~\ref{lem:owner-axis-order} gives \(n_x>0\), while the angular
+hypothesis gives \(n_x\leq\sin\epsilon\).  This proves
+\eqref{eq:near-vertical-two-depths}.  In the one-square case, the witnessing
+inequality gives
+\[
+ \delta_Q^+(P;n)< (R-P)\mathbin{\cdot}n
+ =dn_x\leq d\sin\epsilon,
+\]
+which is \eqref{eq:near-vertical-one-depth}.
+\end{proof}
+
+\begin{corollary}[Horizontal chart or shallow switch]
+\label{cor:axis-pair-chart-or-shallow}
+Let \(0\leq\epsilon\leq\pi/4\).  Assume \(Q_0,Q_{15}\) have reduced
+tilts of absolute value at most \(\epsilon\), with
+\(P_{02}\in\operatorname{int}Q_0\) and
+\(P_{12}\in\operatorname{int}Q_{15}\).  Every separating frame axis
+directed from \(Q_0\) to \(Q_{15}\) is either within \(\epsilon\) of
+\(e_x\), or
+\[
+ \depth_{Q_0}(P_{02})+\depth_{Q_{15}}(P_{12})
+ \leq d\sin\epsilon.
+\]
+Likewise, if \(Q_{15}\) contains \(P_{12}\) and misses
+\(P_{22}=P_{12}+de_x\), then either the miss is through its positive
+near-horizontal face, or
+\[
+ \depth_{Q_{15}}(P_{12})<d\sin\epsilon.
+\]
+Thus every failure of the first two signed hypotheses in
+Corollary~\ref{cor:five-owner-zigzag-robust} produces a shallow owned
+vertex.  For \(d=23/30\) and \(\epsilon=1/25\), the two bounds are
+\[
+ d\sin\epsilon=0.0306584895\ldots,
+ \qquad
+ \frac d2\sin\epsilon=0.0153292447\ldots .
+\]
+\end{corollary}
+
+\begin{proof}
+Every frame axis of a square whose reduced tilt has magnitude at most
+\(\epsilon\) lies within \(\epsilon\) of a horizontal or vertical
+coordinate direction.  Endpoint ordering forces the directed axis to have
+positive \(x\)-component.  The horizontal case is therefore the positive
+near-horizontal chart, and
+Lemma~\ref{lem:near-vertical-shallow-switch} handles the vertical case.
+The miss statement is its one-square version.
+\end{proof}
+
+\begin{remark}[Why the robust statement must retain the signed chart]
+\label{rem:five-owner-no-unconditional-epsilon}
+There is no \(\epsilon>0\) for which merely assuming
+\(|\theta_0|,|\theta_{15}|,|\theta_4|\leq\epsilon\) extends
+Theorem~\ref{thm:axis-triple-zigzag}.  Here is an explicit limiting
+configuration.  Put \(q=(3/8,7/20)\) and
+\begin{align*}
+ z_0&=(1/2,q_y+2d-1/2),&\theta_0&=0,\\
+ z_{15}&=(7/5,q_y+2d+1/2),&\theta_{15}&=0,\\
+ z_4&=(409/100,3/2),&\theta_4&=0,\\
+ z_3&=(157/50,18/25),&\theta_3&=\pi/4,\\
+ z_1&=(33/10,121/50),&\theta_1&=\pi/4.
+\end{align*}
+Every weak, closed form of the required wall, incidence, miss, and pair
+inequalities holds.  The only equalities are the left wall of \(Q_0\), the incidences
+\(P_{02}\in Q_0\) and \(P_{12}\in Q_{15}\), and the
+\(Q_0\)--\(Q_{15}\) contact.  Direct substitution shows that every other
+margin is positive; the smallest remaining one is the
+\(Q_1\)--\(Q_4\) separation margin
+\[
+ \frac{71\sqrt2}{200}-\frac12>0,
+ \qquad
+ 2\cdot71^2>100^2.
+\]
+
+For \(\delta>0\), set
+\(\theta_0=\theta_{15}=-\delta\), keep the other three squares fixed, and
+replace
+\begin{align*}
+ z_0&\longmapsto
+ \left(\frac12+\frac35\delta,
+ q_y+2d-\frac12+\frac13\delta\right),\\
+ z_{15}&\longmapsto
+ \left(\frac75,
+ q_y+2d+\frac12-\frac13\delta\right).
+\end{align*}
+For a square of angle \(-\delta\), let
+\(v_\delta=(\sin\delta,\cos\delta)\) be its near-vertical frame normal.
+The derivatives at \(\delta=0\) of the four formerly zero margins are,
+respectively,
+\[
+ \frac35-\frac12=\frac1{10},
+ \qquad
+ \frac18+\frac13=\frac{11}{24},
+ \qquad
+ \frac13-\frac{31}{120}=\frac3{40},
+ \qquad
+ \frac9{10}-\frac23=\frac7{30}.
+\]
+The last margin is
+\((z_{15}-z_0)\mathbin{\cdot}v_\delta-1\): the two squares switch
+immediately to a near-vertical separating axis.  Hence all four margins
+become positive for small \(\delta>0\), while every previously strict
+inequality remains strict by continuity.  This gives generic realizations
+with arbitrarily small nonzero tilts and proves the claim.
+\end{remark}
 
 The second weighted phase has additional topology.  A square which can miss
 the six-line lattice determines a small rectangle in the phase torus; a
@@ -4912,8 +5402,9 @@ skeleton, not on all square coordinates and angles.  A rigorous cell treatment
 can use interval bounds on displacement directions and radii.  Many branches
 should then die because a short owner cycle has no common frame, without
 introducing all neighbouring orientation variables.  The exact local stress
-certificate in Lemma~\ref{lem:six-line-five-owner-zigzag} can serve as a
-second terminal rule when a branch enters that chart.
+certificate in Lemma~\ref{lem:six-line-five-owner-zigzag}, its forcing
+Theorem~\ref{thm:axis-triple-zigzag}, and the shallow-switch alternative
+give complementary terminal rules for that branch.
 
 Two cautions are essential.
 \begin{itemize}
@@ -4987,8 +5478,11 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   \item an exact sign obstruction for owners of opposite cell edges and a
   five-owner capacity for each fixed horizontal or vertical domino slot;
   \item an exact Farkas certificate excluding a five-owner wall-to-wall
-  zigzag chart inside the surviving seventeen-domino incidence array, while
-  leaving open whether the needed signed separator chart is forced;
+  zigzag chart inside the surviving seventeen-domino incidence array; the
+  owner data forces the chart when three wall-chain owners are axis-parallel,
+  a signed near-axis version has an explicit \(1/20000\) error budget, and
+  every near-vertical branch switch creates an owned point of depth at most
+  \(d\sin\epsilon\);
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
