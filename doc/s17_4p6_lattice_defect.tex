@@ -108,8 +108,12 @@ have a robust abstract survivor, so this amplification again isolates
 simultaneous owner compatibility rather than closing it locally.
 The full order-four and order-five phase subgroups strengthen the same
 averaging to at least three and five simultaneous complete-cell boards,
-respectively; an axis-parallel owner shows why even this larger orbit must
-still be used globally.
+respectively.  More sharply, if at most six owners leave the
+\(\arcsin(1/20)\) sector, then any three fine-grid offsets prescribed in
+advance are simultaneously good after one common translation.  Orthogonal
+half-shifts reduce each owner's three cell anchors to 400 raw integer codes.
+An axis-parallel owner shows why this stronger linkage must still be used
+globally.
 Independently, an exact oblique \(5\times7\) torus lattice has covering
 radius below \(1/2\).  It hits every unit square in every orientation and
 every phase.  Exact higher moments give a phase with no quad and at most two
@@ -173,7 +177,11 @@ all twelve horizontal triples with vertical triple $\{6,8,9\}$, and nine
 with $\{7,8,9\}$.  Every survivor has at least three owners reaching
 $\arcsin(1/10)$.  A further extended-slope separator estimate makes $Q_7$
 strong throughout the latter nine charts, so all nine have at least four
-strong owners.
+strong owners.  In the complementary \(V_1\) family, however, the common
+eight-owner vertical backbone has an exact strict rational model with
+\(Q_{15}\) low, all nonowner grid misses enforced, and uniform reserve
+greater than \(9/100000\).  Those charts can only be eliminated through an
+\(X\)-dependent side owner or a still more global coupling.
 For the shallow branch, maximizing the common depth over the two-dimensional
 phase cell gives a different finite reduction.  Either all thirty-four
 assigned incidences can be made \(23/600\)-deep, or two or three owner
@@ -1725,6 +1733,156 @@ avoiding all tangencies.  Finally,
  25\cdot15825>4\cdot89401,
 \]
 which proves the two displayed counts.
+\end{proof}
+
+\begin{theorem}[Three prescribed fine-cell grids in a six-high chart]
+\label{thm:three-prescribed-fine-cell-grids}
+Let
+\[
+ \eta_0=\arcsin\frac1{20},
+ \qquad
+ H=\{i:\operatorname{tilt}(Q_i)>\eta_0\},
+\]
+and suppose \(|H|\leq6\).  For any three shifts
+\(f_0,f_1,f_2\) in the fine phase torus, there is a positive-measure set of
+base phases \(z\) for which all three phases
+\[
+ z+f_0,\qquad z+f_1,\qquad z+f_2
+\]
+are good for all seventeen squares.  More precisely, the normalized measure
+of this set is greater than
+\begin{equation}\label{eq:three-prescribed-fine-cell-measure}
+ \frac{11497}{89401}>0.
+\end{equation}
+The base phase may therefore be chosen generic.
+\end{theorem}
+
+\begin{proof}
+If \(i\notin H\), then
+\[
+ p_i\leq\cos\eta_0+\sin\eta_0
+ =\frac{\sqrt{399}+1}{20}<\frac{30}{23}.
+\]
+Indeed \(\sqrt{399}<20\) makes the middle term less than
+\(21/20<30/23\).
+The exact bad-phase formula in the proof of
+Proposition~\ref{prop:fine-cell-good-phase-measure} therefore gives
+\(\beta(p_i)=0\): every fine-grid phase is good for every low square.
+
+For each of the at most six remaining squares, the normalized bad-phase
+measure is at most
+\[
+ \beta_{\max}
+ =4\left(\sqrt2-\frac{30}{23}\right)^2
+ =\frac{4(23\sqrt2-30)^2}{529}.
+\]
+A base phase fails the assertion only if, for one of the three shifts and
+one of these six squares, the translated phase lies in that square's bad
+set.  The union bound makes the normalized measure of all such failures at
+most
+\begin{equation}\label{eq:three-prescribed-fine-cell-bad-union}
+ 18\beta_{\max}
+ =\frac{72(23\sqrt2-30)^2}{529}.
+\end{equation}
+As in Proposition~\ref{prop:fine-cell-good-phase-measure},
+\(\sqrt2>239/169\) gives
+\[
+ (23\sqrt2-30)^2
+ =1958-1380\sqrt2
+ <\frac{1082}{169}.
+\]
+Consequently the quantity in
+\eqref{eq:three-prescribed-fine-cell-bad-union} is less than
+\[
+ \frac{72\cdot1082}{529\cdot169}
+ =\frac{77904}{89401}.
+\]
+The complementary set has normalized measure greater than
+\eqref{eq:three-prescribed-fine-cell-measure}.  Removing the null set of
+tangencies leaves a generic base phase.
+\end{proof}
+
+\begin{corollary}[A finite three-cell half-shift anchor]
+\label{cor:three-fine-cell-half-shift-anchor}
+Under the hypotheses of
+Theorem~\ref{thm:three-prescribed-fine-cell-grids}, one may prescribe
+\[
+ f_0=(0,0),
+ \qquad
+ f_x=\left(\frac a2,0\right),
+ \qquad
+ f_y=\left(0,\frac a2\right).
+\]
+For every owner \(Q_i\), let \(x_i^0,x_i^x,x_i^y\) be centers of complete
+owned \(a\)-cells in the corresponding three grids.  Within each of the
+three boards, the seventeen selected cells are pairwise vertex-disjoint.
+More strongly, cells selected for two distinct owners have disjoint
+interiors even when they come from different boards.
+Writing
+\[
+ \ell_i=1-ap_i,
+\]
+the three cell centers obey the exact center-free anchor conditions
+\begin{equation}\label{eq:three-fine-cell-frame-spans}
+\begin{aligned}
+ \max_{\mu,\nu\in\{0,x,y\}}
+   |(x_i^\mu-x_i^\nu)\mathbin{\cdot}u_i|&<\ell_i,\\
+ \max_{\mu,\nu\in\{0,x,y\}}
+   |(x_i^\mu-x_i^\nu)\mathbin{\cdot}v_i|&<\ell_i.
+\end{aligned}
+\end{equation}
+Moreover there are integers
+\[
+ k_x\in\{-2,-1,0,1\},
+ \quad m_x\in\{-2,-1,0,1,2\},
+\]
+and
+\[
+ k_y\in\{-2,-1,0,1,2\},
+ \quad m_y\in\{-2,-1,0,1\},
+\]
+such that
+\begin{equation}\label{eq:three-fine-cell-finite-codes}
+\begin{aligned}
+ x_i^x-x_i^0&=a\left(k_x+\frac12,m_x\right),\\
+ x_i^y-x_i^0&=a\left(k_y,m_y+\frac12\right).
+\end{aligned}
+\end{equation}
+Thus each owner has only \(20^2=400\) raw half-shift difference codes before
+the two frame-span inequalities are imposed.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:three-prescribed-fine-cell-grids} supplies the three grids.
+The cell-center erosion of \(Q_i\) is a square in the \(u_i,v_i\) frame of
+side \(\ell_i\).  Three points lie in a common translate of this erosion
+exactly when their two frame-coordinate spans are less than \(\ell_i\),
+which gives \eqref{eq:three-fine-cell-frame-spans}; the corresponding center
+intervals are
+\[
+ \max_\mu(x_i^\mu\mathbin{\cdot}u_i)-\frac{\ell_i}{2}
+ <z_i\mathbin{\cdot}u_i
+ <\min_\mu(x_i^\mu\mathbin{\cdot}u_i)+\frac{\ell_i}{2},
+\]
+and likewise for \(v_i\).
+
+The phase differences give the two lattice-coset forms in
+\eqref{eq:three-fine-cell-finite-codes}.  Since \(p_i\geq1\),
+\[
+ |x_i^\mu-x_i^\nu|
+ <\sqrt2\,\ell_i
+ \leq\frac{37\sqrt2}{60},
+ \qquad
+ \frac{37\sqrt2}{23}<\frac{53}{23}<\frac52.
+\]
+After division by \(a=23/60\), a half-integral coordinate difference
+therefore has absolute value less than \(5/2\), leaving the four listed
+half-integers, while an integral coordinate difference leaves the five
+listed integers.  Vertex-disjointness on each board follows from generic
+ownership uniqueness.  Finally, every selected cell lies in the interior of
+its owner: its four vertices do, and the square interior is convex.  Cells
+belonging to distinct, interior-disjoint owners therefore have disjoint
+interiors across the three boards as well.
 \end{proof}
 
 This amplification is a global compatibility device, not a local
@@ -7046,6 +7204,78 @@ strong owner from each of the latter two sets.  Together with $Q_7$, these
 are four disjoint label groups.
 \end{proof}
 
+\begin{proposition}[The common \(V_1\) backbone has a strict countermodel]
+\label{prop:domino-v1-common-backbone-countermodel}
+There is an exact rational realization of the eight owners
+\[
+ Q_7,Q_6,Q_{15},Q_8,Q_5,Q_{14},Q_9,Q_{13}
+\]
+in the side-\(23/5\) container with phase
+\[
+ q=(0.29549190,0.30193940),
+\]
+such that:
+\begin{enumerate}
+\item every owner contains both endpoints of its displayed dimer at depth
+strictly greater than \(\rho\);
+\item every owner strictly excludes all other points of the \(6\times6\)
+displayed grid, including the two holes;
+\item the eight squares have strictly disjoint interiors and are strictly
+contained in the container; and
+\item precisely \(Q_6,Q_8,Q_9\) have reduced tilt greater than
+\(\eta_0=\arcsin(1/20)\).  In particular, \(Q_{15}\) is low.
+\end{enumerate}
+All four kinds of strict inequality have margin greater than \(9/100000\).
+Consequently the common vertical chain and upper zigzag in the nine
+\(V_1\), \(Q_{15}\)-low exact-six charts cannot by themselves force
+\(Q_{15}\) high.  Any elimination of those charts must use at least one
+owner depending on the horizontal triple \(X\), or other global packing
+data.
+\end{proposition}
+
+\begin{proof}
+Use the half-angle parametrization
+\[
+ u(t)=\left(\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2}\right),
+ \qquad v(t)=R_{\pi/2}u(t).
+\]
+The centers and half-angle parameters are the following terminating
+decimals, hence exact rational numbers.
+\[
+\begin{array}{c@{\qquad}r@{\qquad}r@{\qquad}r}
+ \text{owner}&z_x&z_y&t\\ \hline
+ Q_7   &0.59859768&0.50537904& \phantom{-}0.0049993368\\
+ Q_6   &1.67831747&1.28345660&-0.2289862857\\
+ Q_{15}&0.79642144&2.14109167&-0.0013532652\\
+ Q_8   &1.49832138&3.16752237& \phantom{-}0.3793060504\\
+ Q_5   &0.63123668&4.08670927& \phantom{-}0.0024682650\\
+ Q_{14}&2.28338927&4.09988905&-0.0000109465\\
+ Q_9   &3.03757244&3.15225559& \phantom{-}0.3969301425\\
+ Q_{13}&3.82372606&4.08977291& \phantom{-}0.0000091006
+\end{array}
+\]
+The exact checker
+\begin{center}
+\path{scripts/check_s17_v1_vertical_countermodel.py}
+\end{center}
+uses only rational arithmetic.  It verifies all \(8\cdot4\) wall
+inequalities, all assigned endpoint strips, all \(8\cdot34\) nonowner point
+exclusions, and one strict separating-axis alternative for each of the
+\(\binom82=28\) owner pairs.  Its four minimum margins are respectively
+\[
+\begin{array}{c@{\quad}c}
+ \text{container wall}&0.0001000036198272\ldots\\
+ \text{assigned depth beyond \(\rho\)}&0.0001000015611726\ldots\\
+ \text{nonowner point exclusion}&0.0000999985388930\ldots\\
+ \text{pair separation}&0.0001000798219215\ldots .
+\end{array}
+\]
+The script compares the exact fractions, not these rounded displays, with
+\(9/100000\).  Finally the rational sines from the half-angle formula give
+the low set \(\{5,7,13,14,15\}\) and high set \(\{6,8,9\}\), proving every
+claim.
+\end{proof}
+
 \begin{remark}[Why the robust statement must retain the signed chart]
 \label{rem:five-owner-no-unconditional-epsilon}
 There is no \(\epsilon>0\) for which merely assuming
@@ -10557,9 +10787,11 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   \item a fine-phase amplification: common complete-cell phases occupy more
   than one sixth of the phase torus, so two grids at one of three explicit
   offsets are simultaneously good for all squares, while order-four and
-  order-five phase orbits give at least three and five linked boards; exact
-  anchor elimination gives wall and pair cuts and caps every fine row or
-  column at five owners;
+  order-five phase orbits give at least three and five linked boards; when
+  at most six owners leave the \(\arcsin(1/20)\) sector, any three prescribed
+  offsets are simultaneously good, and orthogonal half-shifts leave only 400
+  raw three-cell difference codes per owner; exact anchor elimination gives
+  wall and pair cuts and caps every fine row or column at five owners;
   \item a no-defect oblique \(5\times7\) torus lattice with covering radius
   below \(1/2\); every phase hits every square, occupancies are at most four,
   and a phase exists with at most six of its thirty-five points unowned;
@@ -10628,7 +10860,10 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   two reflected pressed-arm sign clauses reduce these to twenty-one, each
   with at least three $\arcsin(1/10)$-tilted owners; an extended-slope
   bottom-separator estimate makes $Q_7$ strong in all nine products of the
-  second family, forcing at least four strong owners there;
+  second family, forcing at least four strong owners there; the common
+  eight-owner backbone of the \(V_1,Q_{15}\)-low family nevertheless has an
+  exact strict rational countermodel, even with all nonowner grid misses, so
+  its remaining contradiction must use an \(X\)-dependent side owner;
   \item a phase-centred reduction of the shallow branch: the assigned-depth
   regions are seventeen explicit frame rectangles, planar Helly leaves an
   obstruction on two or three owners, and the active faces satisfy an exact
@@ -10719,6 +10954,21 @@ the stronger alternative in
 Lemma~\ref{lem:domino-exact-six-v2-q7-rigidity}: $Q_7$ supplies the first
 bottom separator and is itself strong.  Hence all nine have at least four
 strong owners.
+For the nine \(V_1\) products in which \(Q_{15}\) is low,
+Proposition~\ref{prop:domino-v1-common-backbone-countermodel} rules out the
+corresponding common-owner shortcut: all eight owners in the vertical
+backbone and upper zigzag have a strict exact realization, including every
+nonowner grid miss.  Their elimination must therefore recruit a side owner
+whose label depends on \(X\).
+The exact-six hypothesis also strengthens the independent phase reduction:
+Theorem~\ref{thm:three-prescribed-fine-cell-grids} makes any three prescribed
+fine-grid offsets simultaneously good for all seventeen owners.  Taking the
+two orthogonal half-shifts gives the finite three-cell anchor system
+\eqref{eq:three-fine-cell-frame-spans}--%
+\eqref{eq:three-fine-cell-finite-codes}, including cross-board disjointness
+between every two physical owners.  This supplies a second, global route to
+the twenty-one charts which does not depend on choosing another favourable
+phase orbit.
 On the shallow side, maximizing the common assigned depth now leaves a
 balanced two- or three-owner Helly core rather than an arbitrary shallow
 point.  The exact center-stress identity
