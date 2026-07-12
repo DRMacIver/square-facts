@@ -158,6 +158,12 @@ its reflected clauses leave only six label sets, all containing
 dimer owners, the intervening owner \(Q_1\) is low, and the common phase
 confines both high tilts to
 \(\bigl(\arcsin(1/20),\arctan(8/25)\bigr)\).
+For the shallow branch, maximizing the common depth over the two-dimensional
+phase cell gives a different finite reduction.  Either all thirty-four
+assigned incidences can be made \(23/600\)-deep, or two or three owner
+rectangles already have empty intersection.  At a maximizing shallow phase,
+two or three active owner faces balance exactly; a scale-adaptive pressure
+charge then forces additional tilted owners outside this local Helly core.
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -237,8 +243,12 @@ containing \(Q_4,Q_{10}\), with several labels forced to reach
 \(\arcsin(1/10)\).  A reflected arbitrary-last chain also places the
 rightmost grid line within \(1997/7500\) of the wall, so both common high
 owners have tilt below \(\arctan(8/25)\), while the intervening \(Q_1\)
-is low.  The missing ingredient is a theorem excluding those
-finite five-owner charts and the shallow alternative by coupling either
+is low.  The shallow alternative can be rephased into a two- or three-owner
+Helly core with an exact balanced-face identity.  Four disjoint pressure
+blocks scale with its optimized depth, so a two-owner core recruits at least
+two additional tilted owners and a three-owner core at least one.  The
+missing ingredient is a theorem excluding those finite five-owner charts
+and balanced shallow cores by coupling either
 owner board to the owners' common frames, walls, or separating axes.  Even the sharp
 three-center perimeter inequality does not close the point relaxation, so
 this coupling cannot be replaced by center distances alone.
@@ -6178,6 +6188,334 @@ inequality remains strict by continuity.  This gives generic realizations
 with arbitrarily small nonzero tilts and proves the claim.
 \end{remark}
 
+The shallow alternative in
+Theorem~\ref{thm:domino-array-four-tilts-or-shallow} can itself be
+compressed.  The useful variable is not an individual shallow point but the
+common translation of all thirty-four assigned dimer incidences.  Convexity
+then leaves a balanced obstruction on at most three owner faces.
+
+\begin{theorem}[A phase-centred Helly core for the displayed dimers]
+\label{thm:domino-phase-centred-helly-core}
+Fix a packing and a phase \(q_0\) for which the thirty-four displayed
+points have their displayed owners.  Write the two fixed index offsets of
+owner \(Q_i\) as
+\[
+ a_i,b_i\in d\mathbb Z^2,
+ \qquad D_i=b_i-a_i,
+ \qquad |D_i|=d,
+\]
+so that at phase \(q\) its assigned points are \(q+a_i,q+b_i\).
+Choose an orthonormal frame \((u_i,v_i)\) and center \(z_i\) for \(Q_i\).
+For \(r\geq0\), let \(K_i(r)\) be the set of translations for which both
+assigned points have all four \(Q_i\)-face slacks at least \(r\), and put
+\[
+ K(r)=\bigcap_{i=0}^{16}K_i(r).
+\]
+Whenever its two displayed side lengths are nonnegative, \(K_i(r)\) is the
+closed frame-aligned rectangle centered at
+\[
+ c_i=z_i-\frac{a_i+b_i}{2}
+\]
+with side lengths
+\begin{equation}\label{eq:domino-phase-owner-rectangle-sides}
+ 1-2r-|D_i\mathbin{\cdot}u_i|,
+ \qquad
+ 1-2r-|D_i\mathbin{\cdot}v_i|;
+\end{equation}
+if a length is negative, \(K_i(r)=\varnothing\).  In particular every
+\(K_i(\rho)\) is a nonempty rectangle, because both lengths are at least
+\[
+ 1-2\rho-d=\frac{47}{300}>0,
+ \qquad \rho=\frac{23}{600}.
+\]
+
+For \(X\in\{a_i,b_i\}\) and
+\(n\in\{\pm u_i,\pm v_i\}\), define the signed face slack
+\[
+ \sigma_{i,X,n}(q)=\frac12-n\mathbin{\cdot}(q+X-z_i),
+ \qquad
+ \mu(q)=\min_{i,X,n}\sigma_{i,X,n}(q),
+\]
+and let
+\[
+ r_* =\max_{q\in\mathbb R^2}\mu(q).
+\]
+Then \(r_*>0\), the maximum is attained, and every maximizer lies in the
+ordinary phase cell \((0,d)^2\).  If \(r_*<\rho\), then
+\(K(\rho)=\varnothing\), and already two or three owner labels
+\(I\subset\{0,\ldots,16\}\) satisfy
+\begin{equation}\label{eq:domino-phase-helly-empty-core}
+ \bigcap_{i\in I}K_i(\rho)=\varnothing.
+\end{equation}
+
+More sharply, at every maximizing phase \(q_*\) there are
+\(k\in\{2,3\}\) active incidence-face triples
+\((i_\ell,X_\ell,n_\ell)\) and positive weights \(\lambda_\ell\) such that
+\begin{equation}\label{eq:domino-phase-balanced-active-faces}
+ \sum_{\ell=1}^k\lambda_\ell=1,
+ \qquad
+ \sum_{\ell=1}^k\lambda_\ell n_\ell=0,
+ \qquad
+ n_\ell\mathbin{\cdot}(q_*+X_\ell-z_{i_\ell})
+   =\frac12-r_*.
+\end{equation}
+They can be chosen minimally: for \(k=2\) the normals are antipodal, and
+for \(k=3\) they positively span the plane.  Their owner set
+\(C=\{i_1,\ldots,i_k\}\) by itself has best common assigned depth exactly
+\(r_*\).  If \(r_*\leq\rho\), then \(|C|\geq2\).  The balanced stress also
+gives the exact identity
+\begin{equation}\label{eq:domino-phase-balanced-stress-value}
+ r_*=\frac12+
+ \sum_{\ell=1}^k\lambda_\ell
+ n_\ell\mathbin{\cdot}(z_{i_\ell}-X_\ell).
+\end{equation}
+For a two-face core with normals \(n,-n\), this specializes, after ordering
+the two faces, to
+\begin{equation}\label{eq:domino-phase-two-face-center-stress}
+ (z_j-z_i)\mathbin{\cdot}n
+ =(X_j-X_i)\mathbin{\cdot}n+1-2r_*.
+\end{equation}
+
+At any \(q\in K(r)\) with \(r>0\), the assigned indices do not cross a
+phase seam and no assigned owner is lost.  The only possible new interior
+incidences are
+\[
+ P_{22}\in Q_i,
+ \quad i\in\{6,2,11,15\},
+ \qquad\hbox{or}\qquad
+ P_{50}\in Q_3.
+\]
+Each turns that owner's assigned dimer into an \(L\)-triple.  Thus one new
+incidence gives sixteen dimers and one \(L\)-triple; two give fifteen dimers,
+with \(Q_3\) and one central owner carrying the two \(L\)-triples.  A
+hole-boundary tangency has the same finite owner list.  Such an interior
+triple has \(\cos\alpha_i+\sin\alpha_i<30/23\), while a boundary triple has
+the weak inequality.
+\end{theorem}
+
+\begin{proof}
+Work in the frame of \(Q_i\) and use the assigned dimer midpoint.
+Requiring both endpoints to lie in the inset square
+\([-\tfrac12+r,\tfrac12-r]^2\) gives
+\[
+ \left|\left(q+\frac{a_i+b_i}{2}-z_i\right)\mathbin{\cdot}u_i\right|
+ \leq\frac{1-2r-|D_i\mathbin{\cdot}u_i|}{2},
+\]
+and the analogous inequality for \(v_i\).  This proves
+\eqref{eq:domino-phase-owner-rectangle-sides} and its lower bound at
+\(r=\rho\).
+
+The original phase \(q_0\) gives \(\mu(q_0)>0\).  The set
+\(K(0)=\{q:\mu(q)\geq0\}\) is compact.  Moreover, if
+\(q\in K(r)\) with \(r>0\), then the assigned points
+\[
+ P_{00}=q\in\operatorname{int}Q_7,
+ \quad P_{51}=q+d(5,1)\in\operatorname{int}Q_4,
+ \quad P_{05}=q+d(0,5)\in\operatorname{int}Q_5
+\]
+and containment of the squares in \([0,6d]^2\) force
+\(0<q_x,q_y<d\).  The weak version puts \(K(0)\) in \([0,d]^2\).
+Consequently \(r_*>0\) is attained in the ordinary phase cell, without a
+torus seam or a relabelling of the fixed indices.
+
+Write every face constraint at depth \(r\) as
+\[
+ n_\ell\mathbin{\cdot}q+r\leq B_\ell,
+ \qquad |n_\ell|=1.
+\]
+At an optimum, the origin lies in the convex hull of the active normals;
+otherwise a common strict descent direction for them, followed by a small
+increase of \(r\), improves the optimum.  Planar Carath\'eodory leaves two
+or three active normals, and minimality gives either an antipodal pair or a
+positively spanning triple.  Choose the positive convex weights
+\(\lambda_\ell\).  Weighting the active inequalities cancels \(q\) and
+bounds every feasible common depth by
+\(\sum\lambda_\ell B_\ell=r_*\), while \(q_*\) attains it.  Hence the
+selected owner set alone has optimum \(r_*\).  Expanding the same weighted
+equality gives \eqref{eq:domino-phase-balanced-stress-value}, and adding the
+two antipodal active equations gives
+\eqref{eq:domino-phase-two-face-center-stress}.
+
+A balanced core carried by one owner contains an antipodal pair of that
+owner's frame normals.  The sum of the corresponding two endpoint face
+slacks is at least
+\[
+ 1-|D_i\mathbin{\cdot}n|\geq1-d.
+\]
+If both are active, this gives
+\(r_*\geq(1-d)/2=7/60>\rho\).  Thus a core at or below \(\rho\) uses at
+least two owners.  If \(r_*<\rho\), the seventeen nonempty compact convex
+rectangles \(K_i(\rho)\) have empty total intersection.  Planar Helly then
+gives \eqref{eq:domino-phase-helly-empty-core} with two or three labels.
+
+Finally, preserving all thirty-four assigned interiors prevents any of
+those points from entering a second packed square.  In fact an assigned
+interior point cannot even lie on another owner's boundary: every small
+ball about it inside the first square would then meet the second square's
+interior, contradicting interior-disjointness.  The same observation makes
+an interior hole strictly exterior to every nonowner.  A square has diameter
+\(\sqrt2<2d\); inspection of its assigned dimer therefore leaves exactly
+the five possible hole owners displayed in the statement.  Every resulting
+triple contains a cell diagonal.  Projecting that diagonal into the owner's
+frame gives
+\(d(\cos\alpha_i+\sin\alpha_i)<1\) for an interior triple, and the weak
+version at boundary contact.  This proves the final assertions.
+\end{proof}
+
+\begin{remark}[The threshold equality remains a finite branch]
+\label{rem:domino-phase-helly-threshold-equality}
+If \(r_*>\rho\), a small generic perturbation preserves depth greater than
+\(\rho\) and produces either the exact array or one of the richer arrays in
+Theorem~\ref{thm:domino-phase-centred-helly-core}.  If \(r_*=\rho\), one
+cannot silently make that perturbation: \(K(\rho)\) has empty planar
+interior.  Indeed, an interior point of \(K(\rho)\) would make all finitely
+many defining face inequalities strict and hence give \(\mu>\rho\).
+Thus some assigned depth remains exactly \(\rho\).  If a hole also lies on an
+owner boundary at a maximizing phase, that tangency remains an explicit
+finite equality alternative.
+\end{remark}
+
+The balanced core is local, but it cannot remain isolated from the walls.
+The pressure argument scales continuously with its optimized depth.
+
+\begin{proposition}[Adaptive depth-to-tilt charges]
+\label{prop:domino-adaptive-depth-tilt-charges}
+Let \(0<r\leq\rho\), and let a phase preserve all thirty-four assigned
+dimer incidences at depth at least \(r\).  Put
+\[
+ \eta(r)=\arcsin\frac rd,
+ \qquad
+ t(r)=\arcsin\frac{2r}{d}.
+\]
+The owner set
+\[
+ H_2(r)=\{i:\operatorname{tilt}(Q_i)\geq t(r)\}
+\]
+meets each of the four complete lines
+\begin{equation}\label{eq:domino-adaptive-four-complete-lines}
+\begin{aligned}
+ C_1&=\{7,6,15,8,5\},&
+ R_1&=\{0,6,2,3,4\},\\
+ C_3&=\{16,2,11,9,14\},&
+ R_3&=\{12,15,11,1,10\}.
+\end{aligned}
+\end{equation}
+Consequently \(|H_2(r)|\geq2\); if equality holds, it is one of
+\[
+ \{6,11\},\qquad\{15,2\}.
+\]
+
+At a generic exact-array phase, the set
+\[
+ H_1(r)=\{i:\operatorname{tilt}(Q_i)>\eta(r)\}
+\]
+meets every one of the four pairwise-disjoint pressure blocks
+\begin{equation}\label{eq:domino-adaptive-four-pressure-blocks}
+\begin{aligned}
+ E_1&=\{16,6,9,13\},&E_2&=\{7,8,11,14\},\\
+ E_3&=\{0,15,1,10\},&E_4&=\{12,2,3,4\}.
+\end{aligned}
+\end{equation}
+At a generic richer phase the same conclusion holds except that \(E_1\)
+may be deleted when \(P_{22}\in\operatorname{int}Q_6\), \(E_2\) when
+\(P_{22}\in\operatorname{int}Q_{11}\), and \(E_3\) when
+\(P_{22}\in\operatorname{int}Q_{15}\).  No block is deleted when the new
+owner is \(Q_2\), and gaining \(P_{50}\) affects none of them.  Thus at
+least three pressure blocks always survive in a generic richer phase.
+\end{proposition}
+
+\begin{proof}
+Suppose first that every owner on one complete vertical line has tilt less
+than \(t=t(r)\).  Set
+\[
+ s=\sin t=\frac{2r}{d},
+ \qquad c=\sqrt{1-s^2},
+ \qquad h=\frac12-r,
+ \qquad B=2h(c+s)=(1-ds)(c+s).
+\]
+For a separating frame axis \(n\) between successive owners, the two
+endpoint depth inequalities give
+\[
+ d(n\mathbin{\cdot}e_y)\geq2r=ds.
+\]
+A transverse supplying axis has \(n\cdot e_y<s\), so every separator is
+longitudinal.  Each center lies within transverse distance \(h(c+s)\) of
+the lattice line.  The successive longitudinal center gaps are therefore
+greater than
+\[
+ g(s)=\frac{1-s(1-ds)(c+s)}{c}.
+\]
+Here the derivative of the separator expression
+\((1-Bx)/\sqrt{1-x^2}\) is
+\((x-B)/(1-x^2)^{3/2}\).  Since \(B>s\), it decreases on
+\(0\leq x\leq s\), so its minimum occurs at \(x=s\).
+For \(0<s\leq1/10\), one has \(g(s)>9/10\).  Indeed
+\(c+s\leq1+s\) and \(c\leq1-s^2/2\) reduce the desired comparison to
+\[
+ \frac1{10}-s+\frac{13}{60}s^2+ds^3>0.
+\]
+Four gaps then exceed \(18/5=6d-1\), the entire available center span.
+Rotation proves the claim for all four lines.  Their two-element
+transversals are exactly the two displayed central pairs.
+
+For the pressure blocks put \(\eta=\eta(r)\).  If every owner in one block
+has tilt at most \(\eta\), a transverse transition has endpoint-depth sum
+at most
+\(d\sin\eta=r<2r\), and a transverse one-step miss puts its owned endpoint
+at depth strictly less than \(d\sin\eta=r\).  Hence every separator and
+miss used in the proof of
+Theorem~\ref{thm:domino-array-four-tilts-or-shallow} is longitudinal.  That
+proof runs with
+\[
+ A=\cos\eta-\sin\eta.
+\]
+Since \(\eta\leq\eta_0\), its phase-bound gap is at least
+\[
+ 1+3(\cos\eta_0-\sin\eta_0)-5d
+ =\frac{9\sqrt{399}-179}{60}>0.
+\]
+Thus each valid block meets \(H_1(r)\).  After a hole is gained, only the
+three uses of the former \(P_{22}\) miss can fail, in precisely the owner
+cases listed in the statement.  The other assigned interiors keep every
+other miss strict, and a hole has a unique interior owner.  This proves the
+richer-phase assertion.
+\end{proof}
+
+\begin{corollary}[A shallow Helly core recruits additional owners]
+\label{cor:domino-shallow-core-recruits-distal-owners}
+Let \(q_*\) be a generic exact maximizing phase from
+Theorem~\ref{thm:domino-phase-centred-helly-core}, with
+\(r_*=r\leq\rho\), and let \(C\) be its two- or three-owner balanced core.
+Then
+\begin{equation}\label{eq:domino-shallow-core-outside-charge}
+ |H_1(r)\setminus C|\geq4-|C|.
+\end{equation}
+Thus a two-owner core recruits at least two additional owners tilted beyond
+\(\arcsin(r_*/d)\), and a three-owner core recruits at least one.  If
+\(|C|=2\) and \(C\) is neither \(\{6,11\}\) nor \(\{15,2\}\), then also
+\(H_2(r)\setminus C\neq\varnothing\).  In the exact phase, the locally
+possible core \(\{6,11\}\) forces outside high owners in \(E_3,E_4\),
+while \(\{15,2\}\) forces them in \(E_1,E_2\).
+
+For a generic richer maximizing phase, replace four in
+\eqref{eq:domino-shallow-core-outside-charge} by the number, at least three,
+of surviving pressure blocks.  Hole-boundary tangencies remain the finite
+equality branch of
+Remark~\ref{rem:domino-phase-helly-threshold-equality}.
+\end{corollary}
+
+\begin{proof}
+The four sets in \eqref{eq:domino-adaptive-four-pressure-blocks} are
+pairwise disjoint.  At most \(|C|\) of them contain a core owner, so every
+other block contributes a distinct member of \(H_1(r)\setminus C\).  This
+proves \eqref{eq:domino-shallow-core-outside-charge}.  If a two-owner
+noncentral core contained all of \(H_2(r)\), then
+\(|H_2(r)|=2\), contradicting the equality classification in
+Proposition~\ref{prop:domino-adaptive-depth-tilt-charges}.  The remaining
+statements follow by inspecting which disjoint pressure blocks meet the two
+central pairs.
+\end{proof}
+
 The second weighted phase has additional topology.  A square which can miss
 the six-line lattice determines a small rectangle in the phase torus; a
 minimizing one-defect phase either lies close to a large simultaneous loss of
@@ -8748,6 +9086,12 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   which contain \(\{Q_4,Q_{10}\}\); a reflected arbitrary-last chain
   then exposes a common right-wall fork in which these two owners have
   tilt below \(\arctan(8/25)\) and the intervening \(Q_1\) is low;
+  \item a phase-centred reduction of the shallow branch: the assigned-depth
+  regions are seventeen explicit frame rectangles, planar Helly leaves an
+  obstruction on two or three owners, and the active faces satisfy an exact
+  balanced-stress identity; adaptive complete-line and wall-pressure charges
+  force additional tilted owners through distal wall-pressure blocks, with only five
+  explicitly listed richer-array or tangency alternatives;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -8779,7 +9123,7 @@ incidence cannot finish: an explicit seventeen-cell arrangement and the
 displayed seventeen-domino two-hole array survive every current incidence,
 sign, slot-capacity, and one-phase moment cut.  One must use how each unit
 owner extends beyond its cell and how its frame separates it from the other
-sixteen owners.  In the displayed array this has now been reduced further to
+sixteen owners.  In the displayed array the pressure analysis begins by
 propagating a \(23/600\)-shallow vertex or controlling at least four owners
 tilted by more than \(\arcsin(1/20)\), including two at or above
 \(\arcsin(1/10)\).  If there are exactly four moderate tilts, the pressure
@@ -8803,6 +9147,12 @@ They also share the right-wall fork of
 Corollary~\ref{cor:domino-exact-five-right-wall-fork}: both common high
 owners have reduced tilt below \(\arctan(8/25)\), while \(Q_1\) between
 them is low.
+On the shallow side, maximizing the common assigned depth now leaves a
+balanced two- or three-owner Helly core rather than an arbitrary shallow
+point.  The exact center-stress identity
+\eqref{eq:domino-phase-two-face-center-stress} and the outside-owner charge
+\eqref{eq:domino-shallow-core-outside-charge} are the concrete interfaces
+for coupling that core to the walls.
 The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
