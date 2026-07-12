@@ -158,6 +158,12 @@ its reflected clauses leave only six label sets, all containing
 dimer owners, the intervening owner \(Q_1\) is low, and the common phase
 confines both high tilts to
 \(\bigl(\arcsin(1/20),\arctan(8/25)\bigr)\).
+An exact longitudinal-arm estimate caps the same phase at \(297/600\).
+Consequently the low owners \(Q_3,Q_1\), approaching \(Q_4\) from opposite
+diagonals, would both have to use the same transverse axis of \(Q_4\), with
+incompatible signs.  This eliminates all six exact-five charts.  Thus every
+realization has either a \(23/600\)-shallow displayed point or at least six
+owners beyond \(\arcsin(1/20)\).
 For the shallow branch, maximizing the common depth over the two-dimensional
 phase cell gives a different finite reduction.  Either all thirty-four
 assigned incidences can be made \(23/600\)-deep, or two or three owner
@@ -243,12 +249,16 @@ containing \(Q_4,Q_{10}\), with several labels forced to reach
 \(\arcsin(1/10)\).  A reflected arbitrary-last chain also places the
 rightmost grid line within \(1997/7500\) of the wall, so both common high
 owners have tilt below \(\arctan(8/25)\), while the intervening \(Q_1\)
-is low.  The shallow alternative can be rephased into a two- or three-owner
+is low.  A longitudinal pressed-wall arm would instead force
+\(q_x\leq297/600\); the only remaining transverse axis cannot separate
+\(Q_4\) simultaneously from its opposed low neighbours \(Q_3,Q_1\).
+Hence exact five is impossible, and the array alternative is now six tilts
+or a shallow point.  The shallow alternative can be rephased into a two- or three-owner
 Helly core with an exact balanced-face identity.  Four disjoint pressure
 blocks scale with its optimized depth, so a two-owner core recruits at least
 two additional tilted owners and a three-owner core at least one.  The
-missing ingredient is a theorem excluding those finite five-owner charts
-and balanced shallow cores by coupling either
+missing ingredient is a theorem excluding the six-or-more high-owner branch
+and the balanced shallow cores by coupling either
 owner board to the owners' common frames, walls, or separating axes.  Even the sharp
 three-center perimeter inequality does not close the point relaxation, so
 this coupling cannot be replaced by center distances alone.
@@ -6131,6 +6141,261 @@ the strict inequality uses \(\sqrt{689}<27\).  This and
 from \(4,10\in H\), and \(1\notin H\) says precisely that \(Q_1\) is low.
 \end{proof}
 
+\begin{lemma}[A longitudinal dimer arm cannot enter the pressed right wall]
+\label{lem:domino-pressed-right-wall-longitudinal-arm}
+Put
+\[
+ d=\frac{23}{30},\qquad
+ \rho=\frac{23}{600},\qquad
+ h=\frac12-\rho,\qquad
+ \eta_0=\arcsin\frac1{20},\qquad
+ \tau=\tan\eta_0=\frac1{\sqrt{399}}.
+\]
+Let \(B,C\subset[0,6d]^2\) be interior-disjoint unit squares, each owning
+a vertical dimer whose two endpoints have owner-boundary depth at least
+\(\rho\).  Suppose their dimer midpoints satisfy
+\[
+ M_C-M_B=d(e_x+\sigma e_y),
+ \qquad \sigma\in\{-1,1\},
+\]
+and have respective \(x\)-coordinates \(q_x+5d\) and \(q_x+4d\).
+Assume
+\[
+ \operatorname{tilt}(B)\leq\eta_0,
+ \qquad
+ \operatorname{tilt}(C)<\arctan\frac8{25}.
+\]
+If a separating frame axis directed from \(B\) to \(C\) is the
+longitudinal axis of either owner, then
+\begin{equation}\label{eq:domino-pressed-wall-arm-cap}
+ q_x\leq2d-1-\rho=\frac{297}{600}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First suppose \(B\) supplies the longitudinal axis.  Normalize its
+positive \(x\)-component and write
+\[
+ w=e_x+t e_y,
+ \qquad |t|\leq\tau.
+\]
+For \(C\), let
+\(p=\cos\alpha_C+\sin\alpha_C\) be its coordinate support width and let
+\[
+ Y_C=hp-\frac d2
+\]
+be the \(e_y\)-radius of its vertical-dimer center-error rectangle.  If
+\(r_C\) denotes the homogeneous support radius of \(C\), put
+\[
+ K_C(t)=r_C(w)+\frac p2-|t|Y_C.
+\]
+We claim
+\begin{equation}\label{eq:domino-pressed-wall-arbitrary-end-support}
+ K_C(t)\geq1+\frac d2|t|.
+\end{equation}
+Indeed, the \(\ell^1\)-operator norm of a rotation and its inverse gives
+\[
+ r_C(e_x+t e_y)\geq\frac{1+|t|}{2p}.
+\]
+After subtracting the right side of
+\eqref{eq:domino-pressed-wall-arbitrary-end-support}, the resulting lower
+bound is
+\[
+ \frac{(p-1)^2}{2p}
+ +|t|\left\{\frac1{2p}-hp\right\}.
+\]
+Only a negative coefficient of \(|t|\) matters.  Replacing \(|t|\) by
+\(\tau\) and multiplying by \(2p\) leaves
+\[
+ G(p)=(1-2h\tau)p^2-2p+1+\tau.
+\]
+Its unrestricted minimum is
+\[
+ 1+\tau-\frac1{1-2h\tau}>0,
+\]
+because \(2h(1+\tau)<1\).  The latter comparison is exact:
+\[
+ 277<23\sqrt{399},
+ \qquad 277^2=76729<211071=23^2\cdot399.
+\]
+This proves \eqref{eq:domino-pressed-wall-arbitrary-end-support}.
+
+Write \(z_i=M_i+e_i\).  Let \(E_B^V(w)\) be the support of the
+depth-\(\rho\) vertical-dimer center-error rectangle of \(B\).  Separation
+along \(w\), followed by the right wall of \(C\), gives
+\begin{equation}\label{eq:domino-pressed-wall-low-supplier-master}
+ q_x\leq2d+d\sigma t
+ -\{r_B(w)-E_B^V(w)\}-K_C(t).
+\end{equation}
+To see the cancellation directly, use
+\((M_C-M_B)\cdot w=d(1+\sigma t)\), bound
+\(-e_B\cdot w\leq E_B^V(w)\), bound
+\(t(e_C\cdot e_y)\leq|t|Y_C\), and use
+\((z_C)_x+p/2\leq6d\).
+Arbitrary-frame vertical-dimer erosion gives
+\[
+ r_B(w)-E_B^V(w)
+ \geq\rho\sqrt{1+t^2}+\frac d2|t|.
+\]
+Together with
+\eqref{eq:domino-pressed-wall-arbitrary-end-support} and
+\(\sigma t-|t|\leq0\), equation
+\eqref{eq:domino-pressed-wall-low-supplier-master} proves
+\eqref{eq:domino-pressed-wall-arm-cap}.
+
+It remains to suppose that \(C\) supplies its longitudinal axis.  Reflect
+the transverse coordinate if necessary so that horizontally adjacent owned
+endpoints satisfy
+\[
+ P\in\operatorname{int}B,
+ \qquad R=P+de_x\in\operatorname{int}C,
+\]
+and the other endpoint of \(C\)'s dimer is \(R-de_y\).  Write
+\[
+ n=(c,\epsilon s),
+ \qquad v=(-\epsilon s,c),
+ \qquad c=\cos\alpha_C,\quad s=\sin\alpha_C,\quad
+ \epsilon\in\{-1,1\}.
+\]
+Depth of \(P\) in \(B\), combined with separation on the \(C\)-frame
+axis \(n\), gives
+\[
+ z_C\mathbin{\cdot}n
+ \geq P\mathbin{\cdot}n+\frac12+\rho.
+\]
+Here the actual last term is
+\(\rho(|n\cdot u_B|+|n\cdot v_B|)\geq\rho\).
+Consequently, for
+\[
+ X=(R-z_C)\mathbin{\cdot}n,
+ \qquad Y=(R-z_C)\mathbin{\cdot}v,
+\]
+one has
+\[
+ X\leq dc-\frac12-\rho,
+ \qquad dc-h\leq Y\leq h.
+\]
+The second interval is exactly the depth-\(\rho\) condition at
+\(R,R-de_y\).  The right wall of \(C\) now gives
+\[
+ q_x\leq d-\frac{c+s}{2}+cX-\epsilon sY.
+\]
+For \(\epsilon=-1\), maximize at \(Y=h\); for \(\epsilon=1\), maximize at
+\(Y=dc-h\), which is smaller by \(dsc\).  Thus in both cases
+\begin{equation}\label{eq:domino-pressed-wall-high-supplier-F}
+ q_x\leq F(\alpha_C)
+ :=d-\frac{c+s}{2}+c\left(dc-\frac12-\rho\right)+sh.
+\end{equation}
+Now
+\[
+ F(0)=2d-1-\rho,
+ \qquad
+ F'(\alpha)=(1+\rho)\sin\alpha-\rho\cos\alpha
+             -2d\sin\alpha\cos\alpha<0
+\]
+throughout the required angle range.  Indeed
+\[
+ \cos\alpha>\frac{25}{\sqrt{689}}>\frac{25}{27},
+ \qquad
+ 2d\cos\alpha>\frac{115}{81}>\frac{623}{600}=1+\rho.
+\]
+Therefore \eqref{eq:domino-pressed-wall-high-supplier-F} also proves
+\eqref{eq:domino-pressed-wall-arm-cap}.
+\end{proof}
+
+\begin{lemma}[Opposed low neighbours cannot flank the pressed owner]
+\label{lem:domino-pressed-owner-opposed-low-neighbours}
+Assume all displayed incidences have depth at least \(\rho\), and suppose
+\[
+ q_x>\frac{1251}{2500},
+ \qquad
+ \alpha_4<\arctan\frac8{25}.
+\]
+If both
+\[
+ Q_3(P_{40},P_{41}),
+ \qquad Q_1(P_{42},P_{43})
+\]
+are low, then these two squares and
+\(Q_4(P_{51},P_{52})\) cannot have pairwise disjoint interiors.
+\end{lemma}
+
+\begin{proof}
+Consider a separating frame axis \(n\), directed from either left owner to
+\(Q_4\).  For \(Q_3,Q_4\), use the same-height owned endpoints
+\(P_{41},P_{51}\); for \(Q_1,Q_4\), use \(P_{42},P_{52}\).  Endpoint-depth
+cancellation gives in either case
+\[
+ d n_x\geq2\rho=\frac d{10},
+ \qquad n_x\geq\frac1{10}.
+\]
+The positive-\(x\) transverse axis of a low left owner has component at
+most \(\sin\eta_0=1/20\), so it cannot supply \(n\).  If either owner
+supplies a longitudinal axis,
+Lemma~\ref{lem:domino-pressed-right-wall-longitudinal-arm} gives
+\[
+ q_x\leq\frac{297}{600},
+\]
+contrary to
+\[
+ \frac{1251}{2500}-\frac{297}{600}=\frac{27}{5000}>0.
+\]
+Hence both pairs must be separated by the unique positive-\(x\) transverse
+axis of \(Q_4\).  Write it as
+\[
+ n=(s,\epsilon c),
+ \qquad s=\sin\alpha_4,\quad c=\cos\alpha_4,\quad
+ \epsilon\in\{-1,1\}.
+\]
+Interior-point ordering, first from \(P_{40}\in Q_3\) to
+\(P_{52}\in Q_4\), and then from \(P_{43}\in Q_1\) to
+\(P_{51}\in Q_4\), requires
+\[
+ d(s+2\epsilon c)>0,
+ \qquad
+ d(s-2\epsilon c)>0.
+\]
+For either sign of \(\epsilon\), one of these says \(s-2c>0\).  This is
+impossible because \(\tan\alpha_4<8/25<2\).
+\end{proof}
+
+\begin{theorem}[The exact-five high-owner branch is impossible]
+\label{thm:domino-exact-five-high-impossible}
+Under the non-shallow hypotheses of
+Theorem~\ref{thm:domino-array-four-tilts-or-shallow}, the set
+\[
+ H=\{i:\operatorname{tilt}(Q_i)>\eta_0\}
+\]
+cannot have cardinality five.
+\end{theorem}
+
+\begin{proof}
+Every one of the six rows in
+Proposition~\ref{prop:domino-exact-five-high-sets} contains label \(4\) and
+omits labels \(1,3\).  Thus \(Q_1,Q_3\) are low.  The common-wall
+Corollary~\ref{cor:domino-exact-five-right-wall-fork} gives
+\[
+ q_x>\frac{1251}{2500},
+ \qquad \alpha_4<\arctan\frac8{25}.
+\]
+Lemma~\ref{lem:domino-pressed-owner-opposed-low-neighbours} supplies the
+contradiction.
+\end{proof}
+
+\begin{corollary}[Six tilts or a shallow displayed vertex]
+\label{cor:domino-array-six-tilts-or-shallow}
+Every realization of the displayed seventeen-domino array has either an
+owned displayed point of owner-boundary depth below \(23/600\), or at least
+six distinct owners have reduced tilt greater than
+\(\eta_0=\arcsin(1/20)\).
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:domino-exact-four-pressure-impossible} gives at least
+five such owners in the non-shallow branch, and
+Theorem~\ref{thm:domino-exact-five-high-impossible} excludes equality.
+\end{proof}
+
 \begin{remark}[Why the robust statement must retain the signed chart]
 \label{rem:five-owner-no-unconditional-epsilon}
 There is no \(\epsilon>0\) for which merely assuming
@@ -9085,13 +9350,17 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   reducing the exact-five pressure blocker to six explicit sets, all of
   which contain \(\{Q_4,Q_{10}\}\); a reflected arbitrary-last chain
   then exposes a common right-wall fork in which these two owners have
-  tilt below \(\arctan(8/25)\) and the intervening \(Q_1\) is low;
+  tilt below \(\arctan(8/25)\) and the intervening \(Q_1\) is low; a
+  longitudinal arm cap \(q_x\leq297/600\) then forces the opposed low
+  neighbours \(Q_3,Q_1\) to share an impossible transverse separator of
+  \(Q_4\), eliminating exact five and strengthening the alternative to six
+  tilts or a shallow point;
   \item a phase-centred reduction of the shallow branch: the assigned-depth
   regions are seventeen explicit frame rectangles, planar Helly leaves an
   obstruction on two or three owners, and the active faces satisfy an exact
   balanced-stress identity; adaptive complete-line and wall-pressure charges
-  force additional tilted owners through distal wall-pressure blocks, with only five
-  explicitly listed richer-array or tangency alternatives;
+  force additional tilted owners through distal wall-pressure blocks, with
+  only five explicitly listed richer-array or tangency alternatives;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -9147,6 +9416,12 @@ They also share the right-wall fork of
 Corollary~\ref{cor:domino-exact-five-right-wall-fork}: both common high
 owners have reduced tilt below \(\arctan(8/25)\), while \(Q_1\) between
 them is low.
+The pressed-wall arm estimate now closes those charts: any longitudinal
+separator forces \(q_x\leq297/600\), while the remaining transverse axis
+of \(Q_4\) cannot separate it from both opposed low neighbours \(Q_3,Q_1\).
+Thus exact five is impossible, and the displayed array forces either a
+\(23/600\)-shallow point or at least six owners beyond
+\(\arcsin(1/20)\).
 On the shallow side, maximizing the common assigned depth now leaves a
 balanced two- or three-owner Helly core rather than an arbitrary shallow
 point.  The exact center-stress identity
