@@ -171,7 +171,9 @@ and five vertical triples.  Two further reflected pressed-wall arms force
 opposite chiralities on the same owner.  They leave only twenty-one products:
 all twelve horizontal triples with vertical triple $\{6,8,9\}$, and nine
 with $\{7,8,9\}$.  Every survivor has at least three owners reaching
-$\arcsin(1/10)$, and six have at least four.
+$\arcsin(1/10)$.  A further extended-slope separator estimate makes $Q_7$
+strong throughout the latter nine charts, so all nine have at least four
+strong owners.
 For the shallow branch, maximizing the common depth over the two-dimensional
 phase cell gives a different finite reduction.  Either all thirty-four
 assigned incidences can be made \(23/600\)-deep, or two or three owner
@@ -272,8 +274,8 @@ is low.  A longitudinal pressed-wall arm would instead force
 Hence exact five is impossible, and the array alternative is now six tilts
 or a shallow point.  The two opposed-neighbour clauses reduce exact six to
 sixty initial product sets.  Reflected pressed-arm clauses cut these to
-twenty-one, none containing a central strong-tilt pair, so at least three
-owners reach $\arcsin(1/10)$; six of the survivors require four such owners.
+twenty-one.  All nine with vertical triple $\{7,8,9\}$ have at least four
+strong owners, including $Q_7$; the other twelve have at least three.
 The shallow alternative can be rephased into a two- or three-owner
 Helly core with an exact balanced-face identity.  Four disjoint pressure
 blocks scale with its optimized depth, so a two-owner core recruits at least
@@ -6729,7 +6731,7 @@ Thus exactly $12+9=21$ label sets remain.  None contains either
 central pair \(\{2,15\}\) or \(\{6,11\}\), so at least three owners in
 every one of these charts have reduced tilt at least
 \(t_0=\arcsin(1/10)\).
-For the six products with $V=V_2$ and
+For the six products in the second family with
 \[
  X\in\{\{1,3,10\},\{1,3,12\},\{1,4,10\},\{1,4,12\},
         \{3,4,10\},\{4,10,12\}\},
@@ -6798,6 +6800,242 @@ In the final six products, \(H\) contains none of the four labels
 lines in \eqref{eq:domino-adaptive-four-complete-lines}.  Every remaining
 label lies on at most one complete line, so four distinct \(t_0\)-owners are
 required there.
+\end{proof}
+
+The nine products with vertical triple $V_2=\{7,8,9\}$ have an additional
+geometric rigidity.  The upper wall first caps the phase.  The low owner
+$Q_6$ then cannot supply the first bottom separator without recreating the
+incompatible lower phase bound.  If the high owner $Q_7$ switches to its
+near-vertical axis, the old two-support estimate must be extended beyond
+the low-angle interval; the following proof records that extension exactly.
+
+\begin{lemma}[The surviving $V_2$ row forces a strong $Q_7$ chart]
+\label{lem:domino-exact-six-v2-q7-rigidity}
+Suppose an exact-six survivor has vertical factor
+\[
+ V_2=\{7,8,9\}.
+\]
+Let $\theta_7$ be the signed reduced tilt of $Q_7$ and put
+$\alpha_7=|\theta_7|$.  Some separating frame axis directed from
+$Q_7(P_{00},P_{10})$ to $Q_6(P_{11},P_{21})$ is supplied by $Q_7$.
+For such a separator, one of the following holds according to its axis type.
+\begin{enumerate}
+\item If the separator is the near-horizontal axis, then
+\[
+ \theta_7>0,
+ \qquad
+ \alpha_7\geq t_0=\arcsin\frac1{10}.
+\]
+\item If it is the near-vertical axis, then
+\[
+ \tan\alpha_7>\frac5{32}.
+\]
+In this second case, $\theta_7>0$ additionally requires
+$\tan\alpha_7<1/2$.
+\end{enumerate}
+In particular $Q_7$ always has reduced tilt at least $t_0$.
+\end{lemma}
+
+\begin{proof}
+Put $h=1/2-\rho$.  The labels $5,6$ are low in every $V_2$ survivor.  Apply
+Lemma~\ref{lem:domino-top-parallel-dimer-cap} with
+\[
+ P=P_{14},
+ \qquad H=Q_8(P_{14},P_{24}),
+ \qquad C=Q_5(P_{05},P_{15})
+\]
+to obtain
+\begin{equation}\label{eq:domino-v2-upper-phase-cap}
+ q_y\leq\frac{297}{600}.
+\end{equation}
+For the bottom chain use the notation
+\[
+ A=Q_7(P_{00},P_{10}),
+ \qquad B=Q_6(P_{11},P_{21}),
+ \qquad C=Q_{15}(P_{12},P_{13}).
+\]
+Suppose $B$ supplies the first upward separator.  Endpoint depth forces it
+to be the near-vertical axis of the low square $B$, so after normalizing it
+as $te_x+e_y$ one has
+\[
+ |t|\leq\tau=\frac1{\sqrt{399}}.
+\]
+For the arbitrary horizontal-dimer owner $A$, let $p_A$ be its coordinate
+support width, let $S_A(t)$ be its homogeneous support radius in direction
+$te_x+e_y$, and put $X_A=hp_A-d/2$.  The coordinate-swapped arbitrary-frame
+estimate from the proof of
+Lemma~\ref{lem:domino-pressed-right-wall-longitudinal-arm} gives
+\begin{equation}\label{eq:domino-v2-arbitrary-first-support}
+ \frac{p_A}{2}+S_A(t)-|t|X_A
+ \geq1+\frac d2|t|.
+\end{equation}
+This subestimate uses no tilt restriction on $A$.  Indeed its proof uses
+only $1\leq p_A\leq\sqrt2$ and $|t|\leq\tau$:
+\[
+ \frac{p_A}{2}+S_A(t)-|t|X_A-1-\frac d2|t|
+ \geq
+ \frac{(p_A-1)^2}{2p_A}
+ +|t|\left\{\frac1{2p_A}-hp_A\right\}\geq0,
+\]
+where the final quadratic is exactly the audit in the proof of
+\eqref{eq:domino-pressed-wall-arbitrary-end-support}.
+The low-$B$ two-support step and the arbitrary-$C$ erosion in the proof of
+Lemma~\ref{lem:domino-arbitrary-last-bottom-chain-floor} are unchanged.
+That proof therefore gives
+\[
+ q_y>\frac{1251}{2500}>\frac{297}{600},
+\]
+contradicting \eqref{eq:domino-v2-upper-phase-cap}.  Hence $A=Q_7$ supplies
+the first separator.
+
+The depth incidences at $P_{10},P_{11}$ give $n_y\geq1/10$ for the selected
+axis directed from $Q_7$ to $Q_6$.  If this is the near-horizontal axis,
+negative signed tilt would select $n=(-c,s)$.  Interior-point ordering from
+$P_{00}$ to $P_{21}$ would require
+\[
+ 0<d(2e_x+e_y)\mathbin{\cdot}(-c,s)=d(s-2c),
+\]
+which is impossible.  Thus $\theta_7>0$, and $n_y=s\geq1/10$ gives
+$\alpha_7\geq t_0$.
+
+It remains to treat a near-vertical separator supplied by $Q_7$.  Put
+\[
+ x=\tan\alpha_7=|t|.
+\]
+Here $t$ is now the normalized slope of this selected $Q_7$ axis.
+A direct frame-support calculation sharpens
+\eqref{eq:domino-v2-arbitrary-first-support} to the identity
+\begin{equation}\label{eq:domino-v2-near-vertical-support-loss}
+ \frac{p_A}{2}+S_A(t)-|t|X_A
+ =1+\frac d2|t|+D(x),
+ \qquad
+ D(x)=\frac{2+\frac{23}{300}(x+x^2)}
+              {2\sqrt{1+x^2}}-1.
+\end{equation}
+Give the low square $B$ signed tangent slope $b\in[-\tau,\tau]$, and set
+\begin{gather}
+ c_b=(1+b^2)^{-1/2},
+ \qquad p_b=c_b(1+|b|),
+ \qquad X_b=hp_b-\frac d2,\notag\\
+ S_b(v)=\frac{c_b}{2}\{1-bv+|v+b|\}.
+ \label{eq:domino-v2-low-B-support}
+\end{gather}
+If $u$ is the normalized $B$-to-$C$ separator slope, endpoint depth gives
+$|u|\leq\sqrt{99}$.  On the range $|t|\leq5/32$ considered below,
+$|bv|<1$ for $v\in\{t,u\}$, so the omitted absolute value on $1-bv$ in
+\eqref{eq:domino-v2-low-B-support} is harmless.  Define,
+as in the arbitrary-last proof,
+\begin{align}
+ R_b(u,t)={}&S_b(t)+S_b(u)-|u-t|X_b-1\notag\\
+ &+\frac d2(|t|-2t+u)
+   +\rho\{\sqrt{1+u^2}-1\}.
+ \label{eq:domino-v2-R-function}
+\end{align}
+The same wall--separator dual now reads
+\begin{equation}\label{eq:domino-v2-extended-bottom-dual}
+ q_y\geq2-2d+\rho+D(x)+R_b(u,t).
+\end{equation}
+
+We need the extension
+\begin{equation}\label{eq:domino-v2-extended-R-bound}
+ R_b(u,t)>-\frac{23}{5000}
+ \qquad\left(|t|\leq\frac5{32}\right).
+\end{equation}
+For $|t|\leq\tau$ this is
+\eqref{eq:domino-arbitrary-last-R-lower}.  Suppose $t\geq\tau$.
+Away from the harmless absolute-value kinks,
+\[
+ \frac{\partial R_b}{\partial t}
+ \geq\frac{c_b(1-b)}2-X_b-\frac d2.
+\]
+For $b<0$ the right side is $\rho c_b(1-b)>0$.  For $b\geq0$ it is
+\[
+ c_b B_0,
+ \qquad B_0=\rho-(1-\rho)b.
+\]
+If $b<0$, monotonicity and the old bound at $t=\tau$ already prove
+\eqref{eq:domino-v2-extended-R-bound}.  If $b\geq0$, the earlier proof
+gives the sharper base value
+$R_b(u,\tau)\geq0$ for every $u$: on the $u\leq-\tau$ ray its coefficient
+is $A_b=-\rho c_b(1+b)<0$, so the minimum occurs at $-\tau$, where the
+two-support bound is nonnegative.  When $B_0\geq0$, the function is
+nondecreasing and there is again nothing to prove.  When $B_0<0$, use
+$c_bB_0\geq B_0$, $t-\tau\leq5/32$, and $b\leq\tau$ to obtain
+\[
+ R_b(u,t)>
+ \frac5{32}B_0
+ \geq\frac5{32}\{\rho-(1-\rho)\tau\}
+ >-\frac7{3648}>-\frac{23}{5000};
+\]
+the middle comparison uses $\sqrt{399}>19$.  If $t\leq-\tau$, then
+\[
+ \frac{\partial R_b}{\partial t}
+ \leq-\frac{c_b(1+b)}2+X_b-\frac{3d}{2}<0,
+\]
+so moving left from $-\tau$ only increases $R_b$.  Continuity handles the
+kinks and proves \eqref{eq:domino-v2-extended-R-bound}.
+
+Assume now that $x\leq5/32$.  Put $k=23/300$.  The derivative of $D$ has
+the sign of
+\[
+ g(x)=k+(2k-2)x+kx^3,
+\]
+and $g'<0$ on this interval.  Hence $D$ first increases and then decreases,
+so its minimum is at an endpoint.  One has $D(0)=0$, while
+\begin{equation}\label{eq:domino-v2-D-endpoint}
+ D\left(\frac5{32}\right)
+ =\frac{123731}{3840\sqrt{1049}}-1
+ >-\frac{27}{5000}.
+\end{equation}
+Indeed $\sqrt{1049}<3239/100$ because
+$3239^2=10491121>10490000$, and
+\[
+ \frac{12373100}{12437760}>\frac{4973}{5000},
+\]
+with cross-product margin $12519520$.  Equations
+\eqref{eq:domino-v2-extended-bottom-dual},
+\eqref{eq:domino-v2-extended-R-bound}, and
+\eqref{eq:domino-v2-D-endpoint} give
+\[
+ q_y>
+ \frac{1251}{2500}-\frac{27}{5000}
+ =\frac{297}{600},
+\]
+again contradicting \eqref{eq:domino-v2-upper-phase-cap}.  Therefore
+$x>5/32$.
+
+Finally, for positive signed tilt the upward near-vertical axis is
+$(-s,c)$.  Ordering $P_{00}$ before $P_{21}$ requires $c-2s>0$, hence
+$x<1/2$.  For negative signed tilt the axis $(s,c)$ is order-compatible.
+The two alternatives are proved.  Since
+\[
+ \frac5{32}>\frac1{\sqrt{99}}=\tan t_0,
+\]
+both alternatives make $Q_7$ strong.
+\end{proof}
+
+\begin{corollary}[Every surviving $V_2$ chart has four strong owners]
+\label{cor:domino-exact-six-v2-four-strong}
+In each of the nine exact-six products with vertical factor $V_2$, at least four owners
+have reduced tilt at least $t_0=\arcsin(1/10)$.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:domino-exact-six-v2-q7-rigidity} makes $Q_7$ strong.  Since
+$t_0>\eta_0$, every strong owner belongs to the exact high set
+$H=X\mathbin{\dot\cup}V_2$.  Every
+$X\in\mathcal X_3\setminus\mathcal X_L$ omits label $2$, and direct
+intersection with the four complete lines gives
+\[
+ H\cap C_3=\{9\},
+ \qquad
+ H\cap R_1=X\cap\{3,4\},
+ \qquad
+ H\cap R_3=X\cap\{1,10,12,15\}.
+\]
+Thus $C_3$ forces $Q_9$ to be strong, while $R_1$ and $R_3$ force one
+strong owner from each of the latter two sets.  Together with $Q_7$, these
+are four disjoint label groups.
 \end{proof}
 
 \begin{remark}[Why the robust statement must retain the signed chart]
@@ -10132,8 +10370,9 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   tilts or a shallow point; the rotated top-wall occurrence adds a second
   opposed-neighbour clause and initially leaves sixty exact-six products;
   two reflected pressed-arm sign clauses reduce these to twenty-one, each
-  with at least three $\arcsin(1/10)$-tilted owners and six with at least
-  four;
+  with at least three $\arcsin(1/10)$-tilted owners; an extended-slope
+  bottom-separator estimate makes $Q_7$ strong in all nine products of the
+  second family, forcing at least four strong owners there;
   \item a phase-centred reduction of the shallow branch: the assigned-depth
   regions are seventeen explicit frame rectangles, planar Helly leaves an
   obstruction on two or three owners, and the active faces satisfy an exact
@@ -10213,7 +10452,12 @@ initial products behind
 Proposition~\ref{prop:domino-exact-six-high-sets}.  Two reflected pressed-arm
 clauses then leave only the twenty-one products in
 \eqref{eq:domino-exact-six-twenty-one-survivors}; every one has at least
-three owners at $\arcsin(1/10)$, and six have at least four.
+three owners at $\arcsin(1/10)$.  The nine products with vertical factor
+$V_2$ satisfy
+the stronger alternative in
+Lemma~\ref{lem:domino-exact-six-v2-q7-rigidity}: $Q_7$ supplies the first
+bottom separator and is itself strong.  Hence all nine have at least four
+strong owners.
 On the shallow side, maximizing the common assigned depth now leaves a
 balanced two- or three-owner Helly core rather than an arbitrary shallow
 point.  The exact center-stress identity
