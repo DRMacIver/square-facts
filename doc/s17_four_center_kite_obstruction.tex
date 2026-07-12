@@ -48,7 +48,9 @@ contact hypothesis excludes every common-frame packing in two exact angular
 sectors.  A complementary square-norm Oler inequality excludes every reduced
 angle above \(30.554\ldots^\circ\).  Equality across all minimizing phase
 cells, followed by a finite slot-incidence charge, removes the intervening
-low-angle window and leaves only one explicit common-frame window.  A
+low-angle window.  A two-phase Ferrers collision closes the remaining
+interval, so seventeen common-frame squares are impossible at side \(4.6\)
+at every angle.  A
 straight right-face corridor has a length-independent terminal
 defect: its outward corner is either area-heavy or obtuse.  A clean diagonal
 hull interruption of length \(k\) has an exact convexification charge at
@@ -2438,20 +2440,219 @@ The only root in \([0,1]\) is
 \(\theta>\gamma\), and the integral number \(N\) is at most sixteen.
 \end{proof}
 
-Combining Corollaries~\ref{cor:kite-common-frame-phase-sectors} and
-\ref{cor:kite-common-frame-oler-sector} with
-Theorem~\ref{thm:kite-common-frame-phase-slot-middle}, the only reduced
-angles not yet excluded for a seventeen-square common-frame packing at side
-\(23/5\) are
+\subsection{A two-phase Ferrers collision closes the last window}
+
+The preceding results leave the closed interval
+\([\theta_0,\gamma]\).  On this interval each phase-line bound has total
+capacity eighteen rather than seventeen.  The location of the single
+vacancy is nevertheless rigid, and comparing two phases in both coordinates
+forces two different squares into the same line pair.
+
+\begin{theorem}[Two-phase Ferrers exclusion]
+\label{thm:kite-common-frame-ferrers}
+Seventeen pairwise interior-disjoint common-frame unit squares cannot be
+contained in the side-\(23/5\) square when their reduced angle satisfies
+\[
+ \theta_0\leq\theta\leq\gamma,
+\]
+where \(\theta_0\) and \(\gamma\) are defined in
+\eqref{eq:kite-phase-theta-zero} and
+\eqref{eq:kite-common-frame-gamma}.
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+ P=c+s,\qquad D=P^2-1=2sc,
+ \qquad A_k=\frac{23}{5}P-kD.
+\]
+Throughout the closed angular interval one has the strict rational box
 \begin{equation}
- [\theta_0,\gamma]
- =
- [23.073918\ldots^\circ,30.554166\ldots^\circ].
- \label{eq:kite-common-frame-remaining-windows}
+ \frac{13}{10}<P<\frac75.
+ \label{eq:kite-ferrers-P-box}
 \end{equation}
+Indeed,
+\[
+ P(\theta_0)=\frac{23+4\sqrt6}{25}>\frac{13}{10},
+\]
+where the strict comparison is \(8\sqrt6>19\).  At \(\gamma\), write
+\(s=(23-\sqrt{321})/10\).  Exact squaring gives
+\[
+ \frac12<s<\frac{13}{25},
+ \qquad c<\frac{\sqrt3}{2}<\frac78,
+\]
+and hence
+\(P^2=1+2sc<1+91/100<49/25\).
+Since \(P\) increases and \(c\) decreases on \([0,\pi/4]\), these endpoint
+comparisons prove \eqref{eq:kite-ferrers-P-box}.  They also give
+\(23/30<c\leq23/25\): the lower bound follows from
+\(c^2>1-(13/25)^2=456/625>(23/30)^2\), and the upper endpoint is
+\(c(\theta_0)=23/25\).  Thus
+\begin{equation}
+ 5\leq\frac{23/5}{c}<6,
+ \label{eq:kite-ferrers-five-levels}
+\end{equation}
+so exactly the five levels \(A_1,\ldots,A_5\) occur in the phase-line
+formula.
+
+Elementary polynomial comparisons on the box
+\eqref{eq:kite-ferrers-P-box} give
+\begin{align}
+ &D>\frac23,\qquad 5<A_1<6,\qquad 4<A_2<5,
+ \label{eq:kite-ferrers-basic-signs}\\
+ &A_1+A_2<10,\qquad
+ A_2+A_3=A_1+A_4>8,
+ \label{eq:kite-ferrers-sum-signs}\\
+ &A_2+A_5>6,\qquad A_1+A_5>6,\qquad
+ A_1-2>A_4,\qquad A_2-2>A_5.
+ \label{eq:kite-ferrers-tail-signs}
+\end{align}
+For an exact audit, the only comparison in
+\eqref{eq:kite-ferrers-sum-signs} whose margin vanishes at the boundary of
+the larger rational box is
+\[
+ 10-(A_1+A_2)
+ =3\left(P-\frac75\right)\left(P-\frac53\right)>0.
+\]
+The decreasing quantities \(A_2+A_3\) and \(A_2+A_5\), evaluated at
+\(P=7/5\), exceed eight and six by \(2/25\) and \(4/25\), respectively.
+The last two comparisons in \eqref{eq:kite-ferrers-tail-signs} both reduce
+to \(3D>2\); the remaining signs follow from the endpoint values and the
+linear derivatives of the displayed quadratics.
+
+Define two open phase cells
+\[
+ \ell=\frac{A_2}{2}-2,\qquad
+ u=3-\frac{A_1}{2},\qquad
+ T_A=(\ell,u),\qquad T_B=(1-u,1-\ell).
+\]
+The first line of \eqref{eq:kite-ferrers-basic-signs} and
+\(A_1+A_2<10\) say precisely that
+\begin{equation}
+ 0<\ell<u<\frac12.
+ \label{eq:kite-ferrers-phase-order}
+\end{equation}
+For a phase \(a\in T_A\), let
+\(C_j(a)=\lfloor H_\theta(a+j)\rfloor\).  The signs above give
+\begin{equation}
+\begin{array}{c@{\quad}ccccc}
+ j&-2&-1&0&1&2\\
+ \midrule
+ C_j(a)&3&5&5&4&1
+\end{array}
+\qquad
+\begin{array}{c@{\quad}ccccc}
+ j&-3&-2&-1&0&1\\
+ \midrule
+ C_j(b)&1&4&5&5&3
+\end{array}
+ \quad(b\in T_B),
+ \label{eq:kite-ferrers-capacity-vectors}
+\end{equation}
+with all omitted capacities zero.  To see the first vector directly, the
+five relevant doubled line moduli obey
+\[
+\begin{gathered}
+ A_4<4-2a<A_3,\qquad 2-2a<A_5,\qquad 2a<A_5,\\
+ A_5<2+2a<A_4,\qquad A_2<4+2a<A_1,\qquad
+ 6-2a>A_1.
+\end{gathered}
+\]
+The second vector is its reflection, since
+\(C_j(b)=C_{-j-1}(1-b)\).  Both vectors sum to eighteen.
+
+Choose \(a\in T_A\) and \(b\in T_B\) avoiding every square-edge phase in
+both frame coordinates.  This is possible because only finitely many phases
+are forbidden.  Equation~\eqref{eq:kite-ferrers-phase-order} gives
+\(0<b-a<1\).  For \(p,q\in\{a,b\}\), form a bipartite graph \(G_{pq}\):
+its row vertices are the first-coordinate lines at phase \(p\), its column
+vertices are the second-coordinate lines at phase \(q\), and each square
+is the edge joining its two assigned lines.  Each graph is simple.  Indeed,
+if two squares had the same line pair, the intersection of those two generic
+lines would lie in the interior of both squares.
+
+Every side of every \(G_{pq}\) has total capacity eighteen but total load
+seventeen, so its loads are obtained by lowering exactly one capacity by
+one.  The vacancy must occur on one of the two capacity-five lines.  If it
+did not, both such lines would have degree five and every vertex on the
+opposite side would have degree at least two, contradicting its
+capacity-one line.  Thus the degree multiset on every side is
+\begin{equation}
+ (5,4,4,3,1).
+ \label{eq:kite-ferrers-degree-sequence}
+\end{equation}
+This is the small Ferrers rigidity used below.  A degree-five vertex meets
+all five opposite vertices.  It therefore saturates the opposite
+degree-one vertex; consequently any degree-four vertex meets exactly the
+other four vertices.
+
+In \(G_{aa}\), let \(r_x,r_y\in\{-1,0\}\) be the labels of the unique
+load-five lines in the first and second coordinates.  In either possible
+vacancy choice, \(r_x+1\) and \(r_y+1\) label load-four lines.  Ferrers
+rigidity therefore forces two distinct square-edges
+\begin{equation}
+ S=(r_x,r_y+1),\qquad T=(r_x+1,r_y)
+ \quad\hbox{in }G_{aa}.
+ \label{eq:kite-ferrers-forced-pair}
+\end{equation}
+
+It remains to compare their labels at the two phases.  As a phase increases
+from \(a\) to \(b\), with \(0<b-a<1\), an assigned line index either stays
+fixed or decreases by one.  For a held load-four fiber, Ferrers rigidity
+says that its four opposite labels are
+\[
+ U_4=(-2,-1,0,1)
+\]
+at both phases.  The induced bijection \(U_4\to U_4\), in which every label
+stays or drops by one, must be the identity.  For a held load-five fiber,
+the corresponding label sets are
+\[
+ U_5=(-2,-1,0,1,2),\qquad
+ V_5=(-3,-2,-1,0,1).
+\]
+Their sums differ by five, so the only allowed bijection sends every label
+to the label one lower.
+
+Apply these two transports separately to the mixed graphs.  Comparing
+\(G_{aa}\) with \(G_{ba}\) changes only first-coordinate phase.  The
+second-coordinate fibers of \(S\) and \(T\) have loads four and five, so
+their first labels respectively stay at \(r_x\) and drop from \(r_x+1\)
+to \(r_x\).  Comparing \(G_{aa}\) with \(G_{ab}\) changes only
+second-coordinate phase.  The first-coordinate fibers of \(S\) and \(T\)
+have loads five and four, so their second labels respectively drop from
+\(r_y+1\) to \(r_y\) and stay at \(r_y\).  Since the assigned index in one
+coordinate depends only on that coordinate's phase, these two conclusions
+combine in \(G_{bb}\): both distinct squares have line pair
+\((r_x,r_y)\).  This contradicts simplicity of \(G_{bb}\).
+\end{proof}
+
+The self-contained exact checker
+\path{scripts/check_s17_common_frame_ferrers.py} verifies the rational
+parameter box, every polynomial sign used in the capacity audit, the
+vacancy degree sequence, Ferrers incidence pattern, the two admissible
+transport bijections, and all four choices of \((r_x,r_y)\).  It uses exact
+rational arithmetic; floating point appears only in its final status line.
 The endpoint audit in
-\path{scripts/check_s17_common_frame_phase_slices.py} also verifies the
-quadratic isolation of \(\gamma\).
+\path{scripts/check_s17_common_frame_phase_slices.py} independently verifies
+the quadratic isolation of \(\gamma\).
+
+\begin{corollary}[All common-frame angles stop at sixteen]
+\label{cor:kite-common-frame-all-angles}
+At most sixteen pairwise interior-disjoint common-frame unit squares fit in
+a square of side \(23/5\), at every orientation.
+\end{corollary}
+
+\begin{proof}
+After reducing the angle to \([0,\pi/4]\), Corollary
+\ref{cor:kite-common-frame-phase-sectors} covers
+\([0,\alpha)\cup(\beta,\theta_0)\), Theorem
+\ref{thm:kite-common-frame-phase-slot-middle} covers
+\([\alpha,\beta]\), Theorem
+\ref{thm:kite-common-frame-ferrers} covers
+\([\theta_0,\gamma]\), and Corollary
+\ref{cor:kite-common-frame-oler-sector} covers
+\((\gamma,\pi/4]\).
+\end{proof}
 
 The appropriate global theorem is therefore not center-only Delaunay
 forcing.  It is a quantitative three-way charge over adjacent center
@@ -2475,12 +2676,12 @@ Corollary~\ref{cor:kite-columnar-stability-radius} handles perturbations
 after a global matching has been produced.  Corollaries
 \ref{cor:kite-common-frame-phase-sectors} and
 \ref{cor:kite-common-frame-oler-sector}, together with
-Theorem~\ref{thm:kite-common-frame-phase-slot-middle}, also remove every
-common-frame angle outside the single window in
-\eqref{eq:kite-common-frame-remaining-windows}, without a contact assumption.
+Theorems~\ref{thm:kite-common-frame-phase-slot-middle} and
+\ref{thm:kite-common-frame-ferrers}, remove every common-frame angle without
+a contact assumption.
 A completion still needs a quantitative local-to-global theorem producing
-the columnar matching from many near-equality faces, or a sharper treatment
-inside that common-frame window.  Proposition
+the columnar matching from many near-equality faces, or an aggregate charge
+for genuinely varying frames.  Proposition
 \ref{prop:kite-outward-right-corridor-charge} supplies an exact charge when a
 straight right corridor reaches its outward hull corner.  Proposition
 \ref{prop:kite-exact-convexification-charge} and
