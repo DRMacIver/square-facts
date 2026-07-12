@@ -58,9 +58,13 @@ the complete Farkas dual of every fixed frame-and-axis chart after the centers
 have been eliminated.  One useful stress excludes a four-edge path whose
 five frames and signed axes transmit one direction, provided an endpoint has
 the opposing coordinate companion.  Its exact reserve exceeds \(1/5\), and
-it survives perturbations of \(1/200\) radian.  Thus a five-core chain can
-escape only through a long adjacent edge, a signed quarter-turn branch
-switch, or failure of the endpoint companion.  Independently, low-area
+it survives perturbations of \(1/200\) radian.  A second exact stress excludes
+one lower-wedge companion or upper-wedge companions at both path endpoints;
+the one-upper-companion escape is confined to an explicit middle-angle,
+near-vertical branch.  Thus, once a four-edge transmitted chart is extracted
+from a five-core chain, it can escape only through a long adjacent edge, a
+quantified signed branch switch, or failure of the endpoint companions.
+Independently, low-area
 Delaunay faces admit an acyclic long-edge ascent: every step raises the
 squared longest-edge length by more than one and the total area deficit
 telescopes to the terminal edge.  An exact flattened counterexample shows
@@ -2990,14 +2994,14 @@ A square of reduced signed tilt
 
 \begin{lemma}[Two universal support inequalities]
 \label{lem:kite-two-universal-supports}
-Let \(0\leq\beta\leq\pi/4\), put
+Let \(0\leq\beta\leq\pi/2\), put
 \(c=\cos\beta\), \(s=\sin\beta\), and \(q=c+s\).  For every square tilt
 \(\alpha\),
 \begin{equation}
  r_\alpha(\beta)+\frac q2p_\alpha\geq q.
  \label{eq:kite-first-universal-support}
 \end{equation}
-If \(0\leq\gamma\leq\pi/4\), with
+If \(0\leq\gamma\leq\pi/2\), with
 \(x=\cos\gamma\), \(y=\sin\gamma\), and \(t=x+y\), then
 \begin{equation}
  \frac12+r_\alpha(\gamma)
@@ -3007,6 +3011,11 @@ If \(0\leq\gamma\leq\pi/4\), with
 \end{lemma}
 
 \begin{proof}
+Reflection in the container diagonal replaces a direction angle \(\delta\)
+by \(\pi/2-\delta\), preserves its coordinate sum, and merely reflects the
+square frame.  It is therefore enough, for either inequality, to treat its
+direction angle in \([0,\pi/4]\).
+
 For \eqref{eq:kite-first-universal-support}, multiply by two and subtract
 \(2q\).  There are three chambers.  If \(\alpha=-a\leq0\), the result is
 \[
@@ -3173,6 +3182,247 @@ The quotient decreases on \([0,\pi/4]\): its derivative has numerator
 \eqref{eq:kite-transmitted-path-side}.
 \end{proof}
 
+\begin{theorem}[The complementary outward wedge]
+\label{thm:kite-transmitted-path-upper-companion}
+Retain the path hypotheses of
+Theorem~\ref{thm:kite-transmitted-path-companion}, but suppose that the
+outward companion axis is
+\[
+ m=(\cos\gamma,\sin\gamma)=(x,y),
+ \qquad \beta\leq\gamma\leq\frac\pi2.
+\]
+If \(y>0\), put \(\lambda=s/y\).  Then the six squares require
+\begin{equation}
+ L\geq2+\frac{3+\lambda}{c+s}
+ \geq2+\frac{3+s}{c+s}.
+ \label{eq:kite-upper-companion-side}
+\end{equation}
+This holds whether the companion axis belongs to \(E\) or to \(F\).
+\end{theorem}
+
+\begin{proof}
+Now
+\[
+ n-\lambda m=(c-sx/y,0)
+\]
+is coordinatewise nonnegative.  The same path-plus-companion wall sum as in
+\eqref{eq:kite-transmitted-path-wall-sum} therefore again has total force
+\(\ell^1\)-mass \(2q\), where \(q=c+s\).
+
+If \(m\) belongs to \(F\), the two universal support inequalities used in
+the preceding theorem apply without change and give
+\(Lq\geq3+2q+\lambda\).
+
+Suppose \(m\) belongs to \(E\).  Then the endpoint brace and the companion
+brace are bounded below respectively by
+\[
+ c(x+y)+sy,
+ \qquad
+ \lambda\{1-(1-x)(1-y)\}.
+\]
+Thus it is enough to prove
+\begin{equation}
+ c(x+y)+sy-q-\frac{s}{y}(1-x)(1-y)\geq0.
+ \label{eq:kite-upper-owner-brace}
+\end{equation}
+There is a direct factorization.  If
+\[
+ B=\frac{(1-y)(1+y-x)}{y},
+\]
+then
+\[
+ x+y-1=\frac{y}{x}B;
+\]
+the identity follows from
+\(x(x+y-1)=(1-y)(1+y-x)\) and \(x^2+y^2=1\).  The left side of
+\eqref{eq:kite-upper-owner-brace} is consequently
+\[
+ Bc\{\tan\gamma-\tan\beta\}\geq0.
+\]
+This calculation is for \(x>0\); the endpoint \(\gamma=\pi/2\) follows by
+continuity.  When \(y=0\), both angles vanish and the preceding lower-wedge
+theorem applies directly.  This proves \(Lq\geq3+2q+\lambda\).
+Finally \(y\leq1\), so \(\lambda=s/y\geq s\).
+\end{proof}
+
+\begin{corollary}[The sole first-quadrant escape sector]
+\label{cor:kite-first-quadrant-companion-sector}
+An outward first-quadrant companion to the transmitted path is impossible in
+side \(23/5\), except possibly when all of the following hold:
+\[
+ \arctan\!\left(\frac{104-30\sqrt2}{161}\right)
+ \leq\beta\leq
+ \arctan\!\left(\frac{104+30\sqrt2}{161}\right),
+ \qquad \gamma\geq\beta,
+\]
+and
+\begin{equation}
+ \frac{s}{\sin\gamma}
+ \leq\frac{13}{5}(c+s)-3.
+ \label{eq:kite-upper-companion-escape}
+\end{equation}
+The two endpoint angles are
+\(20.929\ldots^\circ\) and \(42.286\ldots^\circ\).
+Thus throughout the surviving middle sector the companion must switch to a
+quantitatively steeper axis; a companion below the transmitted direction is
+always excluded.
+\end{corollary}
+
+\begin{proof}
+The lower wedge is excluded by
+Theorem~\ref{thm:kite-transmitted-path-companion}.  In the upper wedge,
+\eqref{eq:kite-upper-companion-side} is strictly above \(23/5\) whenever
+\[
+ \lambda>\frac{13}{5}(c+s)-3.
+\]
+The weaker estimate \(\lambda\geq s\) leaves an escape only if
+\[
+ 13c+8s\geq15.
+\]
+Writing \(t=\tan\beta\), equality becomes
+\[
+ 161t^2-208t+56=0,
+\]
+whose roots are \((104\pm30\sqrt2)/161\).  This gives the stated sector and
+the sharper necessary condition
+\eqref{eq:kite-upper-companion-escape} inside it.
+\end{proof}
+
+\begin{corollary}[Two upper companions close every path angle]
+\label{cor:kite-two-upper-companions}
+Suppose the transmitted path has an outward upper-wedge companion at each
+endpoint.  At \(E\), let its first-quadrant axis have angle
+\(\gamma_E\in[\beta,\pi/2]\).  At \(A\), after reversing its sign to point
+backward from the path, let the corresponding first-quadrant angle be
+\(\gamma_A\in[\beta,\pi/2]\).  Then
+\begin{equation}
+ L\geq2+\frac{3+2s}{c+s}>\frac{23}{5}.
+ \label{eq:kite-two-upper-companions}
+\end{equation}
+Thus this chart is impossible for every transmitted angle
+\(\beta\in[0,\pi/4]\).
+\end{corollary}
+
+\begin{proof}
+Give the two companion inequalities weights
+\[
+ \lambda_A=\frac{s}{\sin\gamma_A},
+ \qquad
+ \lambda_E=\frac{s}{\sin\gamma_E}.
+\]
+At each endpoint, the companion cancels the \(y\)-component of the path
+force.  The two companion squares receive the opposite forces, so the total
+force \(\ell^1\)-mass remains \(2q\).  The owner-independent endpoint
+calculation in the preceding theorem applies separately at both ends and
+adds \(\lambda_A+\lambda_E\) to the threshold.  Hence
+\[
+ Lq\geq3+2q+\lambda_A+\lambda_E
+ \geq3+2q+2s.
+\]
+If the same square supplies both companions, the triangle inequality for its
+combined wall force gives the same, or a stronger, bound.
+
+The strict final comparison in \eqref{eq:kite-two-upper-companions} is
+equivalent to
+\[
+ 15>13c+3s.
+\]
+It holds uniformly because
+\(13c+3s\leq\sqrt{13^2+3^2}=\sqrt{178}<15\).
+\end{proof}
+
+\begin{proposition}[Five-core endpoint cap and forced ascent]
+\label{prop:kite-five-core-endpoint-ascent}
+For a packed square \(i\), write
+\[
+ p_i=\cos\alpha_i+\sin\alpha_i,
+ \qquad w_i=p_i^{-1},
+\]
+so that it contains a centered container-parallel core of side \(w_i\).
+Suppose \(A,B,C,D,E\) are a left-to-right chain of five such cores.  For
+every other square \(F\),
+\begin{equation}
+ x_F-x_E\leq R,\qquad x_A-x_F\leq R,
+ \qquad
+ R=\frac{31}{10}-\frac{7\sqrt2}{4}<\frac{16}{25}.
+ \label{eq:kite-five-core-end-cap}
+\end{equation}
+
+Now suppose the parent squares \(A,\ldots,E\) also form a transmitted path
+in a direction \(n=(\cos\beta,\sin\beta)\), \(0\leq\beta\leq\pi/4\).
+If \(E,F\) have an outward upper-wedge separator
+\[
+ m=(\cos\gamma,\sin\gamma)=(x,y),
+ \qquad \beta\leq\gamma\leq\frac\pi2,
+\]
+then either Theorem~\ref{thm:kite-transmitted-path-upper-companion} already
+contradicts side \(23/5\), or
+\begin{equation}
+ y_F-y_E>\frac45.
+ \label{eq:kite-five-core-forced-ascent}
+\end{equation}
+The reflected statement at \(A\) gives a downward step greater than \(4/5\).
+\end{proposition}
+
+\begin{proof}
+The core chain and the left wall give
+\[
+ x_E\geq\frac{p_A}{2}
+ +\frac{w_A+w_E}{2}+w_B+w_C+w_D,
+\]
+whereas \(x_F\leq23/5-p_F/2\).  Use
+\[
+ p_F\geq1,\qquad p_A+w_A\geq2,\qquad
+ w_E\geq\frac1{\sqrt2},\qquad
+ w_B+w_C+w_D\geq\frac3{\sqrt2}
+\]
+to obtain the first cap in \eqref{eq:kite-five-core-end-cap}.  The other is
+its reflection.  The displayed rational upper bound for \(R\) is immediate
+from \(7\sqrt2/4>123/50\).
+
+For the second assertion, a noncontradictory upper companion must satisfy
+\[
+ \frac{s}{y}\leq T,\qquad
+ T=\frac{13}{5}(c+s)-3
+\]
+by Corollary~\ref{cor:kite-first-quadrant-companion-sector}.  In particular
+\[
+ y\geq\frac{s}{T}>\frac9{10}.
+\]
+Indeed, the strict last inequality is equivalent to
+\[
+ 135>117c+67s,
+\]
+and
+\[
+ 117c+67s\leq\sqrt{117^2+67^2}
+ =\sqrt{18178}<135.
+\]
+
+The separator threshold is at least the sum of the two inradii, hence
+\[
+ x(x_F-x_E)+y(y_F-y_E)\geq1.
+\]
+Using \eqref{eq:kite-five-core-end-cap} gives
+\[
+ y_F-y_E\geq\frac{1-Rx}{y}.
+\]
+For \(y\geq9/10\), the function
+\[
+ R\sqrt{1-y^2}+\frac45y
+\]
+is decreasing: its derivative is negative already at \(9/10\), using
+\(R>3/5\).  At that endpoint it is strictly below one, since
+\[
+ R\frac{\sqrt{19}}{10}+\frac{18}{25}
+ <\frac{8\sqrt{19}}{125}+\frac{18}{25}<1;
+\]
+the last comparison is \(8\sqrt{19}<35\).  Therefore
+\(Rx+(4/5)y<1\), proving
+\eqref{eq:kite-five-core-forced-ascent}.  Reflection proves the assertion at
+\(A\).
+\end{proof}
+
 \begin{lemma}[Two axis cones force a four-edge path]
 \label{lem:kite-two-cone-path}
 Color every edge of the complete graph on seventeen vertices either \(U\) or
@@ -3222,6 +3472,68 @@ but the only common-frame directions separating its terminal square from
 Reversing the path does not repair the opposite endpoint.  Any companion
 forcing theorem must therefore use the other eleven squares or a global
 occupancy charge, not merely the six-square path geometry.
+
+There is a much stronger exact warning: even imposing \(126\) of all \(136\)
+parent-pair separation constraints does not force the companion.  Put
+\[
+ w=\frac1{\sqrt2},\quad
+ \delta=w-\frac12,\quad
+ r_*=\sqrt{1-\delta^2}=\frac12\sqrt{1+2\sqrt2},
+\]
+\[
+ T=\frac{23}{10}-2w,\qquad
+ X=\frac12+r_*,\qquad Y=\frac{23}{5}-w.
+\]
+Take five \(45^\circ\) path squares
+\[
+ P_k:(T+kw,T+kw),\qquad0\leq k\leq4.
+\]
+Their consecutive pairs touch exactly along
+\(u=(1,1)/\sqrt2\).  Above the path take
+\[
+\begin{array}{c|c|c}
+ &\text{center}&\text{tilt}\\
+\hline
+ U_0&(1/2,31/10)&0\\
+ U_1&(1/2,41/10)&0\\
+ U_2&(X,Y)&\pi/4\\
+ U_3&(X,Y-1)&\pi/4\\
+ U_4&(w,31/10-r_*)&\pi/4\\
+ U_5&(X+1,Y)&\pi/4
+\end{array}
+\]
+and take \(D_0,\ldots,D_5\) to be their reflections in \(x=y\).
+
+Every parent square is individually contained in the side-\(23/5\)
+container.  All seventeen centered container-parallel cores have disjoint
+interiors, and their longest horizontal and vertical chains both have length
+exactly five.  Every outsider is an actual parent square disjoint from every
+path square; every upper square is also disjoint from every lower square.
+All center distances are at least one.  Of the \(136\) parent pairs, \(120\)
+are strictly separated, six touch, and only the following ten overlap:
+\[
+\begin{gathered}
+ U_0U_3,\ U_0U_4,\ U_1U_2,\ U_2U_3,\ U_2U_5,\\
+ D_0D_3,\ D_0D_4,\ D_1D_2,\ D_2D_3,\ D_2D_5.
+\end{gathered}
+\]
+The smallest strict path clearance is
+\[
+ \frac{31}{10}-\frac3{\sqrt2}-r_*
+ =0.0003613129\ldots>0;
+\]
+after one squaring, its positivity reduces to
+\(693^2-2\cdot490^2=49>0\).
+Finally, neither endpoint has an actual separating axis in either outward
+dominant-coordinate wedge.
+
+The exact symbolic audit is
+\path{scripts/check_s17_transmitted_local_countermodel.py}.  Thus maximal
+five-core data, the no-six conclusion, all wall and incircle constraints,
+the exact transmitted path, all path--outsider separations, all cross-side
+separations, and \(126/136\) full separating-axis constraints still do not
+suffice.  A completion must aggregate at least one of the ten same-side
+conflict edges; no endpoint-local companion theorem can finish the argument.
 
 The exact theorem only asks for one transmitted signed direction and an
 outward companion axis in the wedge between that direction and its dominant
