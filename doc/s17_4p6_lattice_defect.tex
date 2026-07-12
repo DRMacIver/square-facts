@@ -78,6 +78,17 @@ twelve surplus incidences, or one exception and at least seventeen surplus
 incidences; in the latter branch sixteen hit blocks cover at least
 thirty-three of the thirty-six vertices.  This is a complementary
 high-surplus reduction rather than a denser fixed unavoidable set.
+An exact second-factorial-moment identity sharpens this substantially.
+Triple and quadruple hit concentration lives in the axis-like orientation
+sector, exactly complementary to the sector which permits a void.  Optimized
+integer potentials therefore produce a translated \(6\times6\) grid which
+all seventeen squares hit and for which
+\[
+  3U+n_3+3n_4\leq25.
+\]
+Other phases have \(n_3+3n_4\leq4\), or at most one four-hitter.  Thus the
+exception can be removed without claiming any fixed set is unavoidable; the
+remaining hard configurations are dominated by adjacent-double owners.
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -111,8 +122,11 @@ corollary below is proved.  The side-\(4.6\) exclusion itself remains open in
 this note.  In particular, the cases \(E=1\) and \(E=2\) survive all of the
 incidence and collar cuts proved here when owner orientations are unrestricted.
 The near-axis \(E=1\) case is excluded, but this does not classify the
-remaining frames.  Numerical motifs are evidence for the proposed completion,
-not an exhaustive classification.
+remaining frames.  The void-free second-moment phases reduce the problem to
+mostly adjacent-double ownership blocks, but abstract covers of that type do
+exist; compatibility of their actual square frames remains unproved.
+Numerical motifs are evidence for the proposed completion, not an exhaustive
+classification.
 \end{minipage}}
 
 \section{Why introduce defects?}\label{sec:motivation}
@@ -849,6 +863,230 @@ Lemma~\ref{lem:grid-free-localization},
 Corollary~\ref{cor:rainbow-cell}, and the diameter argument in
 Theorem~\ref{thm:lattice-defect}.
 \end{proof}
+
+The first-moment dichotomy still permits an exceptional square.  A second
+factorial moment removes that branch altogether.  The key cancellation is
+that a square's void phases and its triple-hit phases occupy complementary
+orientation sectors.  This is a packing-dependent replacement for a fixed
+unavoidable set: the phase is chosen after seeing the packing, and the
+quantity being averaged records concentration as well as coverage.
+
+\begin{theorem}[Six-line second factorial moment]
+\label{thm:six-line-second-moment}
+For a generic six-line phase, put
+\[
+  n_j=\#\{i:h_i=j\},
+  \qquad E=n_0,
+  \qquad G=n_3+3n_4.
+\]
+If the reduced orientation of square \(i\) is
+\(\theta_i\in[0,\pi/4]\), write
+\[
+  c_i=\cos\theta_i,\qquad s_i=\sin\theta_i,\qquad
+  p_i=c_i+s_i,\qquad q_i=c_i-s_i.
+\]
+With \(d=d_6=23/30\), uniform translation of the grid satisfies
+\begin{align}
+  \mathbb E\binom{h_i}{2}
+  &=
+  \frac{2}{d^2}
+  \left\{
+    (1-dc_i)(1-ds_i)
+    +(1-dp_i)_+(1-dq_i)
+  \right\},
+  \label{eq:six-line-factorial-two}\\
+  \Pr(h_i=0)
+  &=\frac{(dp_i-1)_+^2}{d^2},
+  \label{eq:six-line-void-probability}\\
+  \mathbb E G
+  &=\sum_{i=1}^{17}\sigma(\theta_i),
+  \label{eq:six-line-G-average}\\
+  \sigma(\theta)
+  &=
+  \frac{(1-dp)_+}{d^2}
+  \left\{(1-dp)+2(1-dq)\right\}.
+  \label{eq:six-line-sigma}
+\end{align}
+In particular, \(\sigma\) is supported on the axis-like sector
+\(p<1/d=30/23\), whereas the void probability is supported on the
+complementary sector \(p>30/23\).  Moreover,
+\begin{equation}\label{eq:six-line-sigma-max}
+  0\leq\sigma(\theta)\leq\sigma(0)=\frac{147}{529}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For a translated infinite lattice, pair counting gives
+\[
+  \mathbb E\binom{h_i}{2}
+  =
+  \frac1{2d^2}
+  \sum_{k\in\mathbb Z^2\setminus\{0\}}
+  \Area\bigl(Q_i\cap(Q_i-dk)\bigr).
+\]
+Because the packed square is contained in the side-\(6d\) container, its
+points of the infinite lattice are precisely points on the six selected
+lines in each direction.  Since \(2d>\sqrt2\), only
+\[
+  (\pm1,0),\quad(0,\pm1),\quad(\pm1,\pm1)
+\]
+can contribute.  If \(u,v\) is the square's frame, its overlap with a
+translate by \(w\) has area
+\[
+  (1-|w\cdot u|)_+(1-|w\cdot v|)_+.
+\]
+The four axial vectors therefore give two copies, after the factor \(1/2\),
+of
+\[
+  a=(1-dc)(1-ds),
+\]
+and the four diagonal vectors give two copies of
+\[
+  b=(1-dp)_+(1-dq).
+\]
+This proves \eqref{eq:six-line-factorial-two}.  The exception normal form
+gives a phase rectangle of area \((dp-1)^2\) when \(dp>1\), and no
+positive-area void set otherwise, proving
+\eqref{eq:six-line-void-probability}.
+
+For \(h\in\{0,1,2,3,4\}\),
+\[
+  \mathbf1_{\{h=3\}}+3\mathbf1_{\{h=4\}}
+   =\binom h2-(h-1)_+,
+  \qquad
+  (h-1)_+=h-1+\mathbf1_{\{h=0\}}.
+\]
+Also \(\mathbb Eh=d^{-2}\).  Thus the contribution of one square to
+\(\mathbb EG\) is
+\[
+  \frac{2(a+b)-1+d^2-(dp-1)_+^2}{d^2}.
+\]
+Put \(x=1-dp\) and \(y=1-dq\).  The elementary identity
+\[
+  2a=1-d^2+x^2
+\]
+shows that the last display is zero for \(x\leq0\), and is
+\(d^{-2}(x^2+2xy)\) for \(x>0\).  This is
+\eqref{eq:six-line-sigma}.
+
+It remains to maximize the latter expression.  Put
+\(a_0=1-d=7/30\).  In the axis-like sector \(1\leq p\leq1/d\),
+\(0\leq x\leq a_0\), and \(p^2+q^2=2\) gives
+\[
+  y=a_0+\frac{p+1}{q+1}(a_0-x).
+\]
+The ratio increases with \(p\), and at \(p=30/23\),
+\[
+  \frac{p+1}{q+1}
+   =\frac{53}{23+\sqrt{158}}<\frac32;
+\]
+the last inequality is \(37<3\sqrt{158}\).  Hence
+\[
+  x^2+2xy
+  \leq x^2+2x\left(\frac52a_0-\frac32x\right)
+  =5a_0x-2x^2
+  \leq3a_0^2.
+\]
+Equality holds at \(x=a_0\), or \(\theta=0\).  Division by \(d^2\) gives
+\(3(7/23)^2=147/529\).
+\end{proof}
+
+The complementary supports make useful mixed potentials unusually cheap.
+Put
+\[
+  A=(23\sqrt2-30)^2=1958-1380\sqrt2.
+\]
+For nonnegative integers \(a,b\) and a positive integer \(K\),
+\begin{equation}\label{eq:six-line-master-potential}
+  \mathbb E(KE+aU+bG)
+  \leq
+  \frac{3744a+17\max\{KA,147b\}}{529}.
+\end{equation}
+Indeed, \(\mathbb EU=3744/529\), while for each individual orientation the
+void charge and the \(\sigma\)-charge are mutually exclusive and have
+respective maxima \(A/529\) and \(147/529\).
+
+\begin{corollary}[Optimized void-free phases]
+\label{cor:six-line-second-moment-phases}
+Every hypothetical packing has generic phases, not asserted to be the same
+phase, satisfying
+\[
+  \boxed{E=0,\quad G\leq4,}
+\]
+\[
+  \boxed{E=0,\quad U+G\leq11,}
+\]
+and
+\begin{equation}\label{eq:six-line-strong-void-free-phase}
+  \boxed{E=0,\quad 3U+G\leq25.}
+\end{equation}
+In particular, the last phase has \(U\leq8\), and \(U=8\) forces
+\(G\leq1\).
+\end{corollary}
+
+\begin{proof}
+The exact comparisons \(5A<147\), \(8A<147\), and \(22A<147\) follow, for
+example, from \(\sqrt2>140/99\).  Therefore
+\begin{align*}
+  \mathbb E(5E+G)
+    &\leq\frac{2499}{529}<5,\\
+  \mathbb E(8E+U+G)
+    &\leq\frac{6243}{529}<12,\\
+  \mathbb E(22E+3U+G)
+    &\leq\frac{13731}{529}<26.
+\end{align*}
+Each potential is integer-valued, so generic phases attain values at most
+\(4,11,25\), respectively.  The first value immediately forces \(E=0\).
+
+For the other two, their selected phases have \(E\leq1\).  If \(E=1\),
+there are sixteen hitters and \(R=20-U\).  In terms of the block counts,
+\[
+  G=R-16+n_1+n_4=4-U+n_1+n_4.
+\]
+It follows that
+\[
+  8E+U+G=12+n_1+n_4\geq12
+\]
+and
+\[
+  22E+3U+G=26+2U+n_1+n_4\geq26,
+\]
+contrary to the selected bounds.  Thus those phases too have \(E=0\), and
+the remaining assertions follow.
+\end{proof}
+
+There is also a clean fourth-moment shadow.  If \(Q_4=n_4\) is the number
+of four-hitters, then
+\begin{equation}\label{eq:six-line-quad-average}
+  \mathbb E Q_4
+   =\sum_{i=1}^{17}\frac{(1-dp_i)_+^2}{d^2}.
+\end{equation}
+Indeed, four hits are the corners of a unique elementary cell, and the
+dual normal form is a phase rectangle with side \(1-dp_i\).  Its summand is
+at most \(49/529\) and is again supported opposite the void sector.
+Consequently, for possibly different phases,
+\begin{equation}\label{eq:six-line-quad-phases}
+  E=0,\quad Q_4\leq1,
+  \qquad\text{and}\qquad
+  E=0,\quad U+Q_4\leq8.
+\end{equation}
+For the first, average \(2E+Q_4\), whose expectation is at most
+\(833/529<2\).  For the second, average \(9E+U+Q_4\); since \(9A>49\), its
+expectation is the same upper envelope as that of \(9E+U\), and is strictly
+less than \(9\).
+
+These conclusions are stronger than the first-moment dichotomy, but they do
+not finish the geometry by themselves.  For example, the abstract
+\(6\times6\) board can be covered by one corner quad and sixteen horizontal
+adjacent dominoes.  It has
+\[
+  E=U=0,\qquad n_2=16,\qquad n_4=1,\qquad G=3,
+\]
+and satisfies all three conclusions in
+Corollary~\ref{cor:six-line-second-moment-phases}.  Thus the new reduction
+deliberately leaves a geometric problem: mostly adjacent-double owners in
+neighbouring rows and columns must be made compatible as actual disjoint
+unit squares.
 
 The second weighted phase has additional topology.  A square which can miss
 the six-line lattice determines a small rectangle in the phase torus; a
@@ -2825,9 +3063,17 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   \item exact translated-lattice averages, including the void probability of
   each orientation; the six-line specialization yields at most one exception
   and at least twelve surplus incidences;
+  \item an exact second-factorial-moment identity whose void and concentration
+  charges occupy complementary orientation sectors; optimized phase
+  potentials give \(E=0,G\leq4\), \(E=0,U+G\leq11\), and
+  \(E=0,3U+G\leq25\), where \(G=n_3+3n_4\);
+  \item a fourth-moment corollary giving a void-free phase with at most one
+  four-hitter, and another with \(U+n_4\leq8\);
   \item a six-line exception-corner alphabet: corner clearances, shallow
   lattice crosses, exclusion of exact diagonal doubles, and a conserved
   clearance split at every shallow singleton;
+  \item a five-point sandwich obstruction: the two axial arms on both sides
+  of a singleton cannot each coalesce into one owner;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -2845,14 +3091,16 @@ the two methods which have visibly plateaued.  The new rigorous content is:
 \end{itemize}
 
 The most concrete next mathematical target is not a denser unavoidable set.
-It is a low-defect completion lemma.  In the hardest surviving endpoint,
-\(E=1,U=0\), sixteen singleton-owned grid points surround one rainbow cell;
-for \(E=2,U=0\), one double owner supplies the only surplus.  One must show
-that either pattern forces the near-axis core chart, a flat circulating
-annulus, or another short owner-labelled cycle or star whose frame
-inequalities are inconsistent.  The dominant saved near-miss is now excluded
-by the turn charge rather than merely diagnosed numerically.  What remains is
-to force one of these charts, or a finite list of alternatives, from the
-global geometry.
+It is a completion theorem for the void-free, low-concentration phase.
+The estimate \(3U+G\leq25\) leaves at most eight uncovered vertices and,
+when \(U=8\), at most one triple-weight unit.  Most squares are therefore
+singletons or adjacent doubles on the \(6\times6\) board.  Abstract covers
+show that incidence counting cannot finish: one quad and sixteen horizontal
+dominoes already satisfy every displayed moment bound.  One must prove that
+neighbouring domino owners cannot be realized as actual disjoint unit squares
+inside the common frame, using separator ownership, boundary signs, or a
+short cycle of the exact two-frame inequalities.  This is now a different
+and substantially narrower obstruction than either a fixed unavoidable-set
+search or the stalled continuous branch-and-bound problem.
 
 \end{document}
