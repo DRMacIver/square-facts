@@ -48,7 +48,10 @@ contact hypothesis excludes every common-frame packing in two exact angular
 sectors.  A complementary square-norm Oler inequality excludes every reduced
 angle above \(30.554\ldots^\circ\), leaving only two explicit common-frame
 windows.  A straight right-face corridor has a length-independent terminal
-defect: its outward corner is either area-heavy or obtuse.  The remaining
+defect: its outward corner is either area-heavy or obtuse.  A clean diagonal
+hull interruption of length \(k\) has an exact convexification charge at
+least \(k/2\); at side \(4.6\), its coordinate span forces \(k\leq3\).
+The remaining
 global target must force the exact or near-exact branch, or charge the right,
 obtuse, long-edge, and area-heavy faces, while retaining the
 orientation-dependent wall supports.
@@ -1223,6 +1226,161 @@ Controlling those hull-interrupted corridors is still necessary before
 Theorem~\ref{thm:kite-automatic-columnar-propagation}; no global cap for that
 case is asserted here.
 
+There is nevertheless an exact global charge for any such interruption
+which reaches the hull through right-face hypotenuses.  The charge measures
+the area created when the union of the packed squares is convexified.
+
+\begin{proposition}[Exact convexification charge]
+\label{prop:kite-exact-convexification-charge}
+Let \(N\) pairwise interior-disjoint common-frame unit squares have center
+set \(P\), and suppose a straight-line triangulation \(\mathcal T\) of
+\(H=\operatorname{conv}P\), with vertex set \(P\), has every face
+non-obtuse and of area \(1/2\).  Let \(q\) be the number of boundary
+vertices of \(\mathcal T\), including vertices which are collinear on a
+side of \(H\), and let \(X,Y\) be the two frame-coordinate spans of \(H\).
+For the centered frame square
+\[
+ \mathcal Q=[-1/2,1/2]^2,
+\]
+one has
+\begin{equation}
+ \operatorname{area}(H+\mathcal Q)-N
+ =X+Y-\frac q2
+ =\frac12\sum_{e\subset\partial\mathcal T}
+   \min\{|e_x|,|e_y|\}.
+ \label{eq:kite-exact-convexification-charge}
+\end{equation}
+Here the sum is over the boundary edges between consecutive boundary
+vertices.  In particular, a straight hull chain of \(k\) right-face
+hypotenuses contributes exactly \(k/2\) to the sum on the right, and hence
+forces convexification waste at least \(k/2\).
+\end{proposition}
+
+\begin{proof}
+The equality-face classification gives
+\(\lVert e\rVert_\infty=1\) for every triangulation edge \(e\), including
+the hypotenuse of a right face.  Euler's formula gives
+\[
+ \#\{\text{faces of }\mathcal T\}=2N-q-2,
+\]
+so the area hypothesis gives
+\begin{equation}
+ \operatorname{area}(H)=N-1-\frac q2.
+ \label{eq:kite-equality-complex-hull-area}
+\end{equation}
+Adding a horizontal unit segment to a convex set increases its area by its
+vertical width, and then adding a vertical unit segment increases the area
+by the new horizontal width.  Consequently
+\[
+ \operatorname{area}(H+\mathcal Q)
+ =\operatorname{area}(H)+X+Y+1.
+\]
+Together with \eqref{eq:kite-equality-complex-hull-area}, this proves the
+first equality in \eqref{eq:kite-exact-convexification-charge}.
+
+For a convex polygon, the total variations of its two coordinates around
+the boundary are \(2X\) and \(2Y\).  Moreover,
+\[
+ q=\sum_{e\subset\partial\mathcal T}\lVert e\rVert_\infty
+  =\sum_{e\subset\partial\mathcal T}\max\{|e_x|,|e_y|\}.
+\]
+Subtracting half of this identity from
+\[
+ X+Y=\frac12\sum_{e\subset\partial\mathcal T}
+       (|e_x|+|e_y|)
+\]
+proves the second equality.  A right-face hypotenuse has frame vector
+\((\mathord\pm1,\mathord\pm1)\), so each of the \(k\) displayed edges
+contributes \(1/2\).
+\end{proof}
+
+The left side of \eqref{eq:kite-exact-convexification-charge} has a direct
+packing interpretation.  Since all squares are translates of
+\(\mathcal Q\),
+\[
+ H+\mathcal Q
+ =\operatorname{conv}\!\left(\bigcup_{p\in P}(p+\mathcal Q)\right).
+\]
+The union has area \(N\), so the difference is precisely the empty area
+introduced by taking its convex hull.
+
+\begin{corollary}[Clean diagonal bridges have length at most three]
+\label{cor:kite-clean-diagonal-bridge}
+In the setting of
+Proposition~\ref{prop:kite-exact-convexification-charge}, call the following
+a clean diagonal \(\mathrm V/\mathrm H\) bridge of length \(k\).  After
+frame symmetries and translation, its hull chain is
+\[
+ U_j=(j,k-j),\qquad 0\leq j\leq k,
+\]
+and every \(U_jU_{j+1}\) is the hypotenuse of a right face on the inward
+side.  Put
+\[
+ V_0=(0,k-1),\qquad W_0=(k-1,0).
+\]
+At the two ends, the component has the vertical leg \(U_0V_0\) and the
+horizontal leg \(W_0U_k\), with an acute type-\(\mathrm V\) face and an
+acute type-\(\mathrm H\) face, respectively, on the sides opposite the
+right component.
+
+Such a bridge forces
+\begin{equation}
+ X\geq k+1,\qquad Y\geq k+1,
+ \qquad
+ \operatorname{area}(H+\mathcal Q)-N\geq\frac k2.
+ \label{eq:kite-clean-diagonal-bridge-charge}
+\end{equation}
+If the squares are contained in the side-\(23/5\) square, then \(k\leq3\).
+For \(N=17\), at most
+\[
+ \frac{104}{25}-\frac k2
+\]
+of the container area lies outside the convex hull of the union of the
+squares.
+\end{corollary}
+
+\begin{proof}
+The endpoint normal forms force the two acute apices to be
+\[
+ A=(-1,k-1+t),\qquad B=(k-1+r,-1),
+ \qquad 0<t,r<1.
+\]
+The points \(A,U_k\) give \(X\geq k+1\), and \(B,U_0\) give
+\(Y\geq k+1\).  The hull chain and
+Proposition~\ref{prop:kite-exact-convexification-charge} give the last
+inequality in \eqref{eq:kite-clean-diagonal-bridge-charge}.
+
+For containment, reduce the common-frame angle to
+\(0\leq\theta\leq\pi/4\), and put
+\[
+ c=\cos\theta,\qquad s=\sin\theta,\qquad P_0=c+s.
+\]
+The allowed center region is a side-\((23/5-P_0)\) square in laboratory
+coordinates.  In frame coordinates its span in either direction is
+\[
+ P_0\left(\frac{23}{5}-P_0\right)
+ \leq \sqrt2\left(\frac{23}{5}-\sqrt2\right)
+ =\frac{23\sqrt2}{5}-2<5.
+\]
+The quadratic is increasing for \(1\leq P_0\leq\sqrt2\); the final strict
+inequality follows from \(23\sqrt2<35\).  Thus \(k+1<5\), so the integer
+\(k\) is at most three.
+
+Finally, the container has unused area
+\[
+ \left(\frac{23}{5}\right)^2-17=\frac{104}{25}.
+\]
+At least \(k/2\) of it lies inside the convex hull of the union, by
+\eqref{eq:kite-clean-diagonal-bridge-charge}; subtracting proves the last
+claim.
+\end{proof}
+
+This corollary is a reduction, not a classification.  It turns the clean
+diagonal hull escape into the three finite lengths \(k=1,2,3\), each with
+an explicit area charge.  A general right component can still have several
+staircase interfaces or meet the hull without the two clean endpoint caps,
+and those cases remain open.
+
 \begin{theorem}[Columnar contact-grid wall cap]
 \label{thm:kite-contact-lattice-wall-cap}
 Let \(L<8/\sqrt3\), and let a family of unit squares with common frame and
@@ -1772,9 +1930,12 @@ A completion still needs a quantitative local-to-global theorem producing
 the columnar matching from many near-equality faces, or a sharper treatment
 inside those two common-frame windows.  Proposition
 \ref{prop:kite-outward-right-corridor-charge} supplies an exact charge when a
-straight right corridor reaches its outward hull corner; hull-interrupted
-and staircase corridors, together with general obtuse, long-edge, and
-area-heavy faces, still need an aggregate charge.
+straight right corridor reaches its outward hull corner.  Proposition
+\ref{prop:kite-exact-convexification-charge} and
+Corollary~\ref{cor:kite-clean-diagonal-bridge} charge a clean
+hull-interrupted diagonal bridge and reduce it to lengths one, two, or three.
+More general staircase corridors, together with general obtuse, long-edge,
+and area-heavy faces, still need an aggregate charge.
 
 There are still many adjacent-triangle opportunities.  If \(q\) is the
 number of convex-hull vertices of seventeen centers in a side-\(3.6\)
