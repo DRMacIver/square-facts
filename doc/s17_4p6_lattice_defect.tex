@@ -3384,8 +3384,9 @@ minimize the three independent center errors using
  &-R_A(e_x+te_y)-|u-t|R_B(e_y)-|u|R_C(e_y).
  \label{eq:right-wall-dual-lower}
 \end{align}
-This is simply a two-separator linear dual; no pairwise constraint has been
-dropped.
+This is simply a two-separator linear dual: both adjacent separator
+inequalities are used without relaxation, and the unused \(A\)--\(C\)
+disjointness constraint is unnecessary.
 
 For \(w=e_x+te_y\), subtracting
 \eqref{eq:right-wall-error-support} from the square support gives
@@ -3634,11 +3635,17 @@ After subtracting \(dx/2\), the left side is respectively
  &y\geq x.
 \end{cases}
 \]
-Elementary differentiation shows that the minimum occurs at \(y=0\) or
-\(y=x\).  The latter is no larger, because
+Elementary differentiation shows that the first and third branches are
+monotone toward \(0\) and \(x\), respectively, while the middle branch has
+only one interior critical point and it is a maximum.  Thus the minimum
+occurs at \(y=0\) or \(y=x\).  The latter is no larger, because
 \[
  1+\rho x\geq
  \frac{1+\rho x+\rho x^2}{\sqrt{1+x^2}}=f(x).
+\]
+After squaring positive quantities, this comparison reduces to
+\[
+ x^2\{(1-2\rho)+2\rho(1-\rho)x\}\geq0.
 \]
 
 For \(u=y\), let \(\mathcal D_x(y)\) denote the \(t\)-independent part.
@@ -3655,6 +3662,8 @@ For the first inequality use
  p_x-1>x-\frac{x^2}{2}-\frac{x^3}{2}\geq
  \rho+\frac{80899441}{115260019800};
 \]
+the cubic lower bound is increasing on
+\([23/577,1/\sqrt{399}]\);
 the second follows from
 \(\mathcal C(x)\leq2\rho x(1+x)<\rho\).
 
