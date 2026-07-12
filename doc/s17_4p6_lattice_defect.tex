@@ -182,10 +182,13 @@ eight-owner vertical backbone has an exact strict rational model with
 \(Q_{15}\) low, all nonowner grid misses enforced, and uniform reserve
 greater than \(9/100000\).  Those charts can only be eliminated through an
 \(X\)-dependent side owner or a still more global coupling.
-For the first positive ordered \(Q_{12},Q_{15},Q_8\) coupling, a seven-row
-exact dual now removes the third angle and forces the sharp phase floor
-\(q_x>3/10\).  This supplies one such side-owner cut without an angle
-subdivision, although the other signed couplings remain open.
+For the \(Q_{12},Q_{15},Q_8\) coupling, the exact signed supplier
+enumeration has seventy local charts.  Reflected endpoint faces and six
+compact dual families eliminate all seventy under the additional phase
+premise \(q_x\leq3/10\); the largest four-row family handles twenty-nine
+charts at once.  This closes the local supplier enumeration without an
+angle subdivision, but does not yet force the phase premise in every
+global \(V_1\) product.
 For the shallow branch, maximizing the common depth over the two-dimensional
 phase cell gives a different finite reduction.  Either all thirty-four
 assigned incidences can be made \(23/600\)-deep, or two or three owner
@@ -7633,6 +7636,372 @@ symbolically, evaluates the two algebraic endpoints in
 comparison by exact integer arithmetic.
 \end{proof}
 
+\begin{theorem}[All seventy signed \(V_1\) local charts cross the
+\(3/10\) phase]\label{thm:domino-v1-all-signed-local-phase-exclusion}
+Put \(d,\rho,h,\eta_0\) and \(P_{ij}\) as in
+Proposition~\ref{prop:domino-v1-positive-ordered-phase-floor}.  Let
+\[
+ A=Q_{12}(P_{03},P_{04}),\qquad
+ B=Q_{15}(P_{12},P_{13}),\qquad
+ R=Q_8(P_{14},P_{24})
+\]
+be pairwise interior-disjoint unit squares in \([0,6d]^2\), with signed
+reduced frames
+\[
+ (u_a,v_a),\qquad (u_b,v_b),\qquad (u_g,v_g).
+\]
+Assume that every displayed endpoint has owner-boundary depth at least
+\(\rho\), that
+\[
+ \eta_0\leq |a|\leq\frac\pi4,\qquad
+ |b|\leq\eta_0,\qquad
+ \eta_0\leq |g|\leq\frac\pi4,
+\]
+and that \(B\) misses \(P_{22}\) through its \(+u_b\) face:
+\[
+ (P_{22}-z_B)\mathbin{\cdot}u_b\geq\frac12.
+\]
+For each pair, select a separating frame axis in the displayed direction.
+Suppose the endpoint-order reductions leave the following choices:
+\begin{equation}\label{eq:domino-v1-all-signed-supplier-lists}
+\begin{array}{c|c}
+\text{directed pair}&\text{possible selected axes}\\ \hline
+A\longrightarrow B&
+ \{u_a,u_b\}\cup
+ \begin{cases}\{-v_a\},&a>0,\\ \varnothing,&a<0,\end{cases}\\[3pt]
+A\longrightarrow R&
+ \{u_a,u_g\}\cup
+ \begin{cases}\{v_a\},&a<0,\\ \varnothing,&a>0,\end{cases}
+ \cup
+ \begin{cases}\{v_g\},&g<0,\\ \varnothing,&g>0,\end{cases}\\[3pt]
+B\longrightarrow R&
+ \{v_b,v_g\}\cup
+ \begin{cases}\{u_g\},&g>0,\\ \varnothing,&g<0.\end{cases}
+\end{array}
+\end{equation}
+Then every one of the seventy signed supplier charts in
+\eqref{eq:domino-v1-all-signed-supplier-lists} forces
+\[
+ q_x>\frac3{10}.
+\]
+Equivalently, none is realizable under the additional phase premise
+\(q_x\leq3/10\).
+\end{theorem}
+
+\begin{proof}
+Suppose throughout that \(q_x\leq3/10\).  Put
+\[
+ x=\sin|a|,\qquad c=\cos|a|,\qquad
+ y=\sin b,\qquad C=\cos b.
+\]
+The left-wall dimer bound \eqref{eq:domino-v1-positive-W}, together with
+\eqref{eq:domino-v1-positive-W-endpoint}, gives
+\[
+ |a|<A_0=\arctan\frac38.
+\]
+Consequently
+\begin{equation}\label{eq:domino-v1-all-signed-coarse-angle-box}
+ c>\frac9{10},\qquad x<\frac38.
+\end{equation}
+For either sign of \(a\), put
+\[
+ D=\cos(a-b),\qquad T=|\sin(a-b)|.
+\]
+The angle \(|a-b|\) lies in
+\([0,A_0+\eta_0]\), and an exact endpoint comparison gives
+\begin{equation}\label{eq:domino-v1-all-signed-D-floor}
+ D\geq\cos(A_0+\eta_0)
+ =\frac{8\sqrt{399}-3}{20\sqrt{73}}>\frac9{10}.
+\end{equation}
+For the last inequality one may use
+\(\sqrt{399}>1997/100\) and \(\sqrt{73}<43/5\).  Define
+\begin{equation}\label{eq:domino-v1-all-signed-RM}
+ \mathcal R=\frac12+\frac{D+T}{2},
+ \qquad
+ M=2d(C+y)-\frac12.
+\end{equation}
+Since \(D,T\geq0\) and \(D^2+T^2=1\), one has
+\(\mathcal R\geq1\).  Also
+\begin{equation}\label{eq:domino-v1-all-signed-M-bounds}
+ M\leq\frac{111}{100},
+ \qquad
+ y\leq0\Longrightarrow M\leq\frac{31}{30}.
+\end{equation}
+
+Before constructing the duals, count the alternatives.  In the four sign
+quadrants for \((a,g)\), the numbers of choices for the three directed
+pairs are
+\[
+\begin{array}{c|c|c|c|c}
+(\operatorname{sgn}a,\operatorname{sgn}g)
+ &A\to B&A\to R&B\to R&\text{product}\\ \hline
+(+,+)&3&2&3&18\\
+(+,-)&3&3&2&18\\
+(-,+)&2&3&3&18\\
+(-,-)&2&4&2&16.
+\end{array}
+\]
+Thus there are \(70\) charts.  The separator between \(B\) and \(R\)
+will not be used in any dual below.
+
+\smallskip
+\noindent\emph{The \(u_b\)-supplier family.}
+This is the largest family, with \(29\) charts.  The normalized vector
+identity
+\begin{equation}\label{eq:domino-v1-all-signed-ub-vector}
+ -e_x+\frac cD u_b-\frac yD v_a=0
+\end{equation}
+holds for either sign of \(a\).  Use weight \(1\) on the left wall of
+\(A\), weight \(c/D\) on both the \(A\)-to-\(B\) separator and the
+\(+u_b\) miss of \(P_{22}\), and weight \(|y|/D\) on the \(A\)-endpoint
+face with center coefficient \(-yv_a/|y|\).  The centers cancel by
+\eqref{eq:domino-v1-all-signed-ub-vector}, and the phase coefficient is
+\(-e_x\).  The resulting lower bound is
+\begin{equation}\label{eq:domino-v1-all-signed-Fub}
+ F_b=\frac{c+x}{2}+\frac cD(\mathcal R-M)
+ +
+ \begin{cases}
+  \dfrac yD(4dc-h),&y\geq0,\\[5pt]
+  \dfrac yD(h+3dc),&y\leq0.
+ \end{cases}
+\end{equation}
+Here \(q_x\geq F_b\).  If \(y\geq0\), the final term is nonnegative, and
+\eqref{eq:domino-v1-all-signed-D-floor}--%
+\eqref{eq:domino-v1-all-signed-M-bounds} give
+\[
+ F_b>\frac12-\frac{10}{9}\frac{11}{100}
+ =\frac{17}{45}>\frac3{10}.
+\]
+If \(y\leq0\), use \(h+3dc\leq h+3d=1657/600\) to obtain
+\begin{equation}\label{eq:domino-v1-all-signed-Fub-hard-floor}
+ F_b>\frac12-\frac1{27}
+ -\frac1{20}\frac{10}{9}\frac{1657}{600}
+ =\frac{3343}{10800}>\frac3{10}.
+\end{equation}
+
+\smallskip
+\noindent\emph{The \(u_a\)-supplier family with \(a>0\).}
+Put \(S=\sin(a-b)\), so \(S\geq0\) and
+\(D=\cos(a-b)\).  Use the respective weights
+\[
+ 1,\quad c,\quad x,\quad cD,\quad cS
+\]
+on the left wall, the \(A\)-to-\(B\) separator, the \(+v_a\)-face depth
+at \(P_{04}\), the \(+u_b\) miss, and the \(-v_b\)-face depth at
+\(P_{12}\).  The two center identities are
+\[
+ -e_x+cu_a-xv_a=0,
+ \qquad
+ -cu_a+cD u_b+cS v_b=0,
+\]
+and the phase coefficient is again \(-e_x\).  Exact simplification of the
+weighted right side gives
+\begin{equation}\label{eq:domino-v1-all-signed-Fua-positive}
+ F_a^+
+ =c(1+D)+\rho(x+cS)+dc\{2(x-c)-yS\}.
+\end{equation}
+Because \(y\leq1/20\) and \(d/20=\rho\),
+\[
+\begin{aligned}
+ F_a^+
+ &\geq c\{1+D-2d(c-x)\}+\rho x\\
+ &>\frac9{10}\left(\frac{19}{10}-2d\right)
+ =\frac{33}{100}>\frac3{10}.
+\end{aligned}
+\]
+
+\smallskip
+\noindent\emph{The \(u_a\)-supplier family with \(a<0\).}
+Now put \(T=\sin(|a|+b)\), \(D=\cos(|a|+b)\).  Reflecting the two endpoint
+faces changes the center identities to
+\[
+ -e_x+cu_a+xv_a=0,
+ \qquad
+ -cu_a+cD u_b-cT v_b=0.
+\]
+The same five weights \(1,c,x,cD,cT\) give
+\begin{equation}\label{eq:domino-v1-all-signed-Fua-negative}
+ F_a^-=c(1+D)+\rho(x+cT)-dc\,\mathcal B,
+\end{equation}
+where
+\[
+ \mathcal B=c(2-y^2-Cy)+x(y^2-Cy).
+\]
+On \(|y|\leq1/20\) and \(x<3/8\),
+\[
+ \mathcal B\leq\frac{41}{20}c+\frac{63}{3200}.
+\]
+After discarding the nonnegative \(\rho\)-term and using \(D>9/10\),
+\[
+ F_a^->
+ f(c):=\frac{19}{10}c
+ -dc\left(\frac{41}{20}c+\frac{63}{3200}\right).
+\]
+This quadratic is concave, so its minimum on \(9/10\leq c\leq1\) is at
+an endpoint.  Exactly,
+\[
+ f\left(\frac9{10}\right)=\frac{135477}{320000}>\frac3{10},
+ \qquad
+ f(1)=\frac{30071}{96000}>\frac3{10}.
+\]
+The two longitudinal suppliers have now removed \(29+29=58\) charts.
+
+\smallskip
+\noindent\emph{The transverse \(A\)-supplier.}
+The remaining \(12\) charts have \(a>0\) and \(A\)-to-\(B\) separator
+\(-v_a\).  Retain \(S=\sin(a-b)\), \(D=\cos(a-b)\), and define
+\[
+ H_B=h-d(-y+3C),\qquad
+ \mathcal A=\frac12+\frac{S+D}{2}-SM-DH_B.
+\]
+The four-row feasibility calculation in
+\eqref{eq:domino-v1-positive-G} still applies, and exact simplification
+gives
+\begin{equation}\label{eq:domino-v1-all-signed-Achain}
+ \mathcal A=h+3dc-G.
+\end{equation}
+The part of the preceding proof beginning with
+\eqref{eq:domino-v1-positive-G} shows that
+\begin{equation}\label{eq:domino-v1-all-signed-GQ-core}
+ G\geq0\Longrightarrow
+ x>\frac18,\qquad Q(a,b)>\frac3{10}.
+\end{equation}
+It remains only to show that each possible \(A\)-to-\(R\) supplier
+produces a phase dual at least \(Q\).
+
+First suppose that \(u_a\) supplies the separator.  Put
+\[
+ p=\sin(g-a),\qquad r=\cos(g-a)\geq0.
+\]
+Use the same seven rows as in
+\eqref{eq:domino-v1-positive-seven-row-dual}, but choose the \(R\)
+\(v_g\)-face according to the sign of \(p\), with multiplier \(c|p|\).
+The vector cancellation remains exact, and
+\eqref{eq:domino-v1-positive-F0-Q} becomes
+\begin{equation}\label{eq:domino-v1-all-signed-uA-reflection}
+ F_{A,R}-Q=\rho c\{r+|p|-1\}\geq0.
+\end{equation}
+Thus the order \(a\leq g\) and even the positive sign of \(g\) are
+unnecessary.  This removes five charts.
+
+Next suppose \(u_g\) supplies the separator and \(g\geq0\).  Keep the
+signed \(p=\sin(g-a)\), put \(r=\cos(g-a)\), \(z=\sin g\), and define
+\[
+ K=h+d(x-c)-G.
+\]
+Use weights
+\[
+ 1,\quad \frac zr,\quad\frac cr,\quad
+ \frac{zS}{r},\quad\frac{zD}{r},\quad\frac cr
+\]
+on the left wall, the \(A\)-to-\(B\) and \(A\)-to-\(R\) separators, the
+\(B\) miss and \(B\) depth rows, and the \(R\) \(-u_g\)-depth row.
+The weighted phase bound \(F_{u,+}\) satisfies
+\begin{equation}\label{eq:domino-v1-all-signed-uR-positive}
+ F_{u,+}-Q
+ =\frac c r\left\{\rho(1-r)+pK+\frac{|p|}{2}\right\}.
+\end{equation}
+Now
+\[
+ G\leq dx-\rho<\frac{299}{1200}.
+\]
+Together with \(x>1/8\), this gives
+\[
+ -\frac{11}{24}<K<\frac12.
+\]
+For \(p\geq0\), the last two terms in braces in
+\eqref{eq:domino-v1-all-signed-uR-positive} are
+\(p(K+1/2)\); for \(p\leq0\), they are
+\(|p|(1/2-K)\).  Hence \(F_{u,+}\geq Q\), removing three more charts.
+
+It remains to take \(g<0\).  Write
+\[
+ \gamma=-g,\qquad
+ u=\sin\gamma,\quad k=\cos\gamma,\quad
+ r=\cos(a+\gamma),\quad w=\sin(a+\gamma).
+\]
+If \(u_g\) supplies the \(A\)-to-\(R\) separator, the four rows consisting
+of the left wall, the \(P_{03}\) \(-v_a\)-depth row, the separator, and
+the \(P_{14}\) \(-u_g\)-depth row have weights
+\[
+ 1,\qquad \frac ur,\qquad\frac cr,\qquad\frac cr.
+\]
+Their phase bound \(F_{u,-}\) obeys the exact identity
+\begin{equation}\label{eq:domino-v1-all-signed-uR-negative}
+ F_{u,-}-\{c+x+\rho-d\}
+ =\frac{\rho c(1-k)+u\{\rho(1+x)+d(c-x)\}}r\geq0.
+\end{equation}
+The expression \(c+x+\rho-d\) increases with \(|a|\), and at
+\(|a|=\eta_0\) its excess above \(3/10\) is
+\[
+ \frac{30\sqrt{399}-587}{600}>0.
+\]
+This removes two charts.
+
+Finally suppose \(v_g\) supplies that separator.  Use respective weights
+\[
+ 1,\quad\frac kw,\quad\frac cw,\quad
+ \frac{kS}{w},\quad\frac{kD}{w},\quad\frac cw
+\]
+on the left wall, the two separators, the \(B\) miss and depth rows, and
+the \(R\) \(-v_g\)-depth row.  Exact cancellation gives
+\begin{equation}\label{eq:domino-v1-all-signed-vR-negative}
+ wF_{v,-}
+ =k\{1-\rho+xc-dc-G\}+uc(c-d)+c\rho.
+\end{equation}
+Since
+\[
+ G\leq dx-\rho(1+D),
+\]
+the right side is at least
+\[
+ k\mathcal B_0+uc(c-d)+c\rho,
+ \qquad
+ \mathcal B_0=1+xc-d(c+x)+\rho D.
+\]
+On the compact angle box,
+\[
+ \frac{\partial\mathcal B_0}{\partial a}
+ =\cos(2a)-d(c-x)-\rho\sin(a-b)
+ >\frac{19}{3000}>0.
+\]
+At \(a=\eta_0\), one has
+\[
+ \mathcal B_0>
+ 1+\frac{19}{400}-d\frac{21}{20}
+ +\rho\frac{199}{200}
+ =\frac{33677}{120000}>\frac7{25}.
+\]
+Also \(u\leq k\), \(x<3/8\), and
+\(c(c-d-3/10)>-1/6\).  Subtracting \(3w/10\) from
+\eqref{eq:domino-v1-all-signed-vR-negative} therefore gives
+\[
+ w\left(F_{v,-}-\frac3{10}\right)
+ >k\left(\frac7{25}-\frac9{80}-\frac16\right)
+ =\frac{k}{1200}>0.
+\]
+These are the final two charts.  The unused \(B\)-to-\(R\) supplier may
+be chosen arbitrarily in every case, so the six families just treated
+cover all \(29+29+5+3+2+2=70\) signed charts.
+
+The exact standard-library audit
+\begin{center}
+\path{scripts/check_s17_v1_all_signed_phase_duals.py}
+\end{center}
+checks every vector cancellation and weighted-right-side identity in a
+rational quotient ring, every radical and rational endpoint comparison,
+and the disjoint seventy-chart count.
+\end{proof}
+
+\begin{remark}[The phase premise is a genuine remaining interface]
+\label{rem:domino-v1-all-signed-phase-interface}
+Theorem~\ref{thm:domino-v1-all-signed-local-phase-exclusion} closes the
+local signed supplier enumeration only after \(q_x\leq3/10\) is known.
+It does not by itself establish that phase cap in every surviving
+exact-six \(V_1\) product.  A global completion must force this premise,
+derive a complementary phase contradiction, or recruit further owners.
+\end{remark}
+
 \begin{remark}[Why the robust statement must retain the signed chart]
 \label{rem:five-owner-no-unconditional-epsilon}
 There is no \(\epsilon>0\) for which merely assuming
@@ -11760,9 +12129,11 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   eight-owner backbone of the \(V_1,Q_{15}\)-low family nevertheless has an
   exact strict rational countermodel, even with all nonowner grid misses, so
   its remaining contradiction must use an \(X\)-dependent side owner; for the
-  first positive ordered \(Q_{12},Q_{15},Q_8\) coupling, a seven-row dual
-  cancels the third angle and forces \(q_x>3/10\) by an exact two-angle
-  radical certificate;
+  \(Q_{12},Q_{15},Q_8\) coupling, signed endpoint-face reflections and six
+  exact dual families eliminate all seventy local supplier charts under
+  the explicit premise \(q_x\leq3/10\), with a single four-row dual
+  covering the largest twenty-nine-chart family; this closes the local
+  signed enumeration but leaves the phase premise as a global interface;
   \item a phase-centred reduction of the shallow branch: the assigned-depth
   regions are seventeen explicit frame rectangles, planar Helly leaves an
   obstruction on two or three owners, and the active faces satisfy an exact
@@ -11869,11 +12240,15 @@ corresponding common-owner shortcut: all eight owners in the vertical
 backbone and upper zigzag have a strict exact realization, including every
 nonowner grid miss.  Their elimination must therefore recruit a side owner
 whose label depends on \(X\).
-Proposition~\ref{prop:domino-v1-positive-ordered-phase-floor} carries out the
-first such recruitment in the positive ordered \(Q_{12},Q_{15},Q_8\) chart:
-its seven-row dual forces \(q_x>3/10\), uniformly in the third high angle.
-The remaining task in this family is to force this signed chart from the
-appropriate horizontal factor, or to discharge the complementary signs.
+Proposition~\ref{prop:domino-v1-positive-ordered-phase-floor} supplies the
+first such recruitment in the positive ordered \(Q_{12},Q_{15},Q_8\)
+chart.  Theorem~\ref{thm:domino-v1-all-signed-local-phase-exclusion}
+excludes every one of the seventy signed supplier charts whenever
+\(q_x\leq3/10\): reflected endpoint faces and six compact exact dual
+families force the contrary inequality \(q_x>3/10\).  This local closure is
+conditional on that phase premise; the remaining global task in the \(V_1\)
+family is to force it, obtain a complementary phase contradiction, or
+recruit further owners.
 The exact-six hypothesis also strengthens the independent phase reduction:
 Theorem~\ref{thm:three-prescribed-fine-cell-grids} makes any three prescribed
 fine-grid offsets simultaneously good for all seventeen owners.  Taking the
