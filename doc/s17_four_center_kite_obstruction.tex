@@ -1181,12 +1181,39 @@ The first and third are positive, giving
 \eqref{eq:kite-outward-corridor-obtuse-charge} and the asserted dichotomy.
 \end{proof}
 
+\begin{corollary}[No non-obtuse equality refinement of the outward gap]
+\label{cor:kite-outward-gap-no-equality-refinement}
+In the notation of
+Proposition~\ref{prop:kite-outward-right-corridor-charge},
+\[
+ \frac12<[OL_1C_1]<1.
+\]
+Suppose the triangular region \(OL_1C_1\) is refined by a straight-line
+triangulation whose vertices are centers of pairwise interior-disjoint unit
+squares.  Then the refinement cannot have every face non-obtuse and of area
+\(1/2\).  More precisely, either some refined face is obtuse, or the
+triangulation has the single face \(OL_1C_1\), whose positive area excess is
+\(t(1-r)/2\).
+\end{corollary}
+
+\begin{proof}
+The exact formula in the proposition and
+\(0<t(1-r)<1\) give the strict double inequality.  If every refined face is
+non-obtuse, the center-area lemma gives area at least \(1/2\) for each face.
+Two or more faces would therefore have total area at least one, larger than
+the area of the region they triangulate.  Hence there is only one face, and
+\eqref{eq:kite-outward-corridor-area-charge} gives its excess.
+\end{proof}
+
 Proposition~\ref{prop:kite-right-face-switch-collision} excludes the inward
 one-cell turn.  Proposition~\ref{prop:kite-outward-right-corridor-charge}
 shows that an arbitrarily long straight right strip also fails to hide an
 outward turn once both nonaxial acute fault chains reach their common hull
-corner: the corner is either area-heavy or obtuse.  This is the first exact local
-charge for the right-face escape.  It is not yet a global classification.
+corner: the corner is either area-heavy or obtuse.  Corollary~
+\ref{cor:kite-outward-gap-no-equality-refinement} shows that inserting
+additional centers into the completed gap cannot evade this dichotomy.
+This is the first exact local charge for the right-face escape.  It is not yet
+a global classification.
 A right component may meet the convex hull before its vertical and horizontal
 interfaces turn, and a general component may have a staircase boundary.
 Controlling those hull-interrupted corridors is still necessary before
