@@ -1,0 +1,678 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Forcing question}
+
+\newcommand{\distfour}{d_4}
+
+\title{\textbf{A Four-Center Kite Obstruction}\\
+\large A frame-labelled global direction for \(s(17)>4.6\)}
+\author{Square Facts}
+\date{12 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Pair distances and all sharp three-center perimeter inequalities still admit
+seventeen abstract centers in a square much smaller than the side-\(3.6\)
+center box associated with a side-\(4.6\) container.  This note gives a first
+genuinely four-center inequality.  Two triangles sharing a moderately short
+base cannot both be realized by unit-square frames when their four wings are
+short and spread to opposite sides of the base.  The proof eliminates every
+orientation and every separating-axis owner at once.  In particular, it
+excludes an exact staggered-lattice diamond that survives all of the known
+three-center constraints.  It leaves the concrete open target of forcing
+one such double triangle in a Delaunay triangulation of seventeen centers
+in a \(3.6\)-square.
+\end{abstract}
+
+\section{The two-frame input}
+
+Frame directions are considered modulo a quarter turn.  For directions
+\(\theta,\phi\), put
+\[
+ \distfour(\theta,\phi)
+ =\min_{k\in\mathbb Z}|\theta-\phi-k\pi/2|
+ \in[0,\pi/4],
+ \qquad
+ h(t)=\frac{1+\cos t+\sin t}{2}.
+\]
+
+\begin{lemma}[Two-frame scalar criterion]
+\label{lem:kite-two-frame}
+Let two unit squares have center distance \(r\), frame angles
+\(\theta_1,\theta_2\), and center-line direction \(\psi\).  Write
+\[
+ \Delta=\distfour(\theta_1,\theta_2),
+ \qquad
+ \delta_i=\distfour(\psi,\theta_i).
+\]
+Their interiors are disjoint if and only if
+\begin{equation}
+ r\max\{\cos\delta_1,\cos\delta_2\}\geq h(\Delta).
+ \label{eq:kite-two-frame}
+\end{equation}
+In particular, every disjoint pair satisfies \(r\geq h(\Delta)\).
+If \(1\leq r\leq(1+\sqrt2)/2\), then
+\begin{equation}
+ \Delta\leq
+ \epsilon(r):=\arcsin\!\left(\frac{2r-1}{\sqrt2}\right)-\frac\pi4.
+ \label{eq:kite-coherence}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The separating-axis theorem leaves the two frame axes of either square.
+On any one of these axes the two projected half-widths sum to
+\(h(\Delta)\).  The largest center-line projection on the first frame is
+\(r\cos\delta_1\), and similarly for the second.  This proves
+\eqref{eq:kite-two-frame}.  Since the left side is at most \(r\), it also
+gives \(r\geq h(\Delta)\).  On \([0,\pi/4]\), the function
+\(\cos t+\sin t=\sqrt2\sin(t+\pi/4)\) is increasing.  Inverting
+\(h(\Delta)\leq r\) proves \eqref{eq:kite-coherence}.
+\end{proof}
+
+The threshold \(h(\Delta)\), rather than the weaker incircle threshold
+\(1\), is what makes the four-center argument effective.
+
+\section{A general shared-base obstruction}
+
+Let \(A,C\) be the endpoints of a base, and let \(B,D\) be two further
+centers, normally on opposite sides of its line.  The next theorem is stated
+in a metric form suitable for a pair of adjacent Delaunay triangles.  It
+does not assume symmetry.
+
+For an endpoint \(E\in\{A,C\}\), let \(\ell_E\) denote the direction of
+the base pointing from \(E\) to the other endpoint.  Say that the two wings
+from \(E\) have \((\gamma,\kappa)\)-spread if, for every frame direction
+\(\theta\) satisfying
+\[
+ \distfour(\theta,\ell_E)\leq\gamma,
+\]
+at least one \(F\in\{B,D\}\) satisfies
+\begin{equation}
+ \distfour(\theta,EF)\geq\kappa.
+ \label{eq:kite-wing-spread}
+\end{equation}
+
+\begin{theorem}[Shared-base kite obstruction]
+\label{thm:shared-base-kite}
+Suppose
+\[
+ 1\leq |A-C|=a<\sqrt2,
+ \qquad
+ 1\leq |E-F|\leq r\leq\frac{1+\sqrt2}{2}
+\]
+for all \(E\in\{A,C\}\) and \(F\in\{B,D\}\).  Put
+\[
+ \gamma=\arccos\frac1a,
+ \qquad
+ \epsilon=\epsilon(r).
+\]
+Assume that the wings at both \(A\) and \(C\) have
+\((\gamma,\kappa)\)-spread for some
+\[
+ 0\leq\epsilon<\kappa\leq\frac\pi4.
+\]
+If
+\begin{equation}
+ h(t)>r\cos(\kappa-t)
+ \qquad(0\leq t\leq\epsilon),
+ \label{eq:kite-profile-condition}
+\end{equation}
+then no four unit squares centered at \(A,B,C,D\) have pairwise disjoint
+interiors.  The conclusion already follows from the base and the four wing
+pairs; no condition on \(B-D\) is used.
+\end{theorem}
+
+\begin{proof}
+Suppose first that the two base squares are disjoint.  Apply
+Lemma~\ref{lem:kite-two-frame} to \(A,C\).  Since
+\(h(\Delta_{AC})\geq1\), one of the two endpoint frames, say the frame at
+\(E\), has distance at most
+\[
+ \arccos(1/a)=\gamma
+\]
+from the base line.  By the wing-spread hypothesis, choose
+\(F\in\{B,D\}\) such that the \(E\)-frame is at distance at least
+\(\kappa\) from the line \(EF\).
+
+If the two squares on this wing were disjoint, their frame distance
+\(t\) would satisfy \(0\leq t\leq\epsilon\) by
+\eqref{eq:kite-coherence}.  The frame-circle triangle inequality puts the
+\(F\)-frame at distance at least \(\kappa-t\) from \(EF\).  Hence the
+largest projection of the center displacement on any of the four candidate
+separator axes is at most
+\[
+ |E-F|\cos(\kappa-t)\leq r\cos(\kappa-t)<h(t).
+\]
+This contradicts the exact scalar criterion
+\eqref{eq:kite-two-frame}.  Thus either the base pair or the selected wing
+pair overlaps in its interior.
+\end{proof}
+
+There is a convenient derivative test for the one-variable hypothesis.
+
+\begin{lemma}[A simple sufficient test]
+\label{lem:kite-derivative-test}
+Let \(0\leq\epsilon<\kappa\leq\pi/4\).  Condition
+\eqref{eq:kite-profile-condition} follows from
+\begin{equation}
+ r\cos\kappa<1,
+ \qquad
+ r\sin\kappa<\frac12,
+ \qquad
+ r\cos\kappa>\frac1{\sqrt2}.
+ \label{eq:kite-three-scalars}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set
+\[
+ F(t)=h(t)-r\cos(\kappa-t).
+\]
+Then
+\[
+ F(0)=1-r\cos\kappa>0,
+ \qquad
+ F'(0)=\frac12-r\sin\kappa>0,
+\]
+and, throughout \([0,\epsilon]\),
+\[
+ F''(t)
+ =r\cos(\kappa-t)-\frac{\cos t+\sin t}{2}
+ \geq r\cos\kappa-\frac1{\sqrt2}>0.
+\]
+Thus \(F'\) and then \(F\) are strictly positive.
+\end{proof}
+
+\section{Symmetric kites and an exact diamond}
+
+Consider the symmetric centers
+\begin{equation}
+ A=(0,0),\qquad C=(a,0),\qquad
+ B=(a/2,b),\qquad D=(a/2,-b),
+ \label{eq:symmetric-kite-centers}
+\end{equation}
+where
+\[
+ r=\sqrt{a^2/4+b^2},
+ \qquad
+ \alpha=\arctan\frac{2b}{a}\in(\pi/4,\pi/2),
+ \qquad
+ \beta=\frac\pi2-\alpha.
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.0]
+  \coordinate (A) at (0,0);
+  \coordinate (C) at (2.4,0);
+  \coordinate (B) at (1.2,1.8);
+  \coordinate (D) at (1.2,-1.8);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick,dashed] (A)--(C);
+  \fill (A) circle (1.2pt) node[left] {$A$};
+  \fill (B) circle (1.2pt) node[above] {$B$};
+  \fill (C) circle (1.2pt) node[right] {$C$};
+  \fill (D) circle (1.2pt) node[below] {$D$};
+  \node[above left] at ($(A)!0.52!(B)$) {$r$};
+  \node[below left] at ($(A)!0.52!(D)$) {$r$};
+  \node[below] at ($(A)!0.5!(C)$) {$a$};
+  \draw (0.38,0) arc[start angle=0,end angle=56.31,radius=0.38];
+  \node at (0.48,0.19) {$\alpha$};
+\end{tikzpicture}
+\caption{The shared base is dashed.  Once one endpoint frame is forced near
+the base, one of its two symmetric wings is far from that frame.  Short-edge
+frame coherence prevents the other endpoint of that wing from rotating far
+enough to provide a separator.}
+\label{fig:symmetric-kite}
+\end{figure}
+
+\begin{corollary}[Symmetric-kite criterion]
+\label{cor:symmetric-kite}
+Assume \(1\leq a<\sqrt2\) and
+\(1\leq r\leq(1+\sqrt2)/2\).  Put
+\[
+ \gamma=\arccos\frac1a,
+ \qquad
+ \kappa=\min\{\beta,\alpha-\gamma\}.
+\]
+If \(\epsilon(r)<\kappa\) and either
+\eqref{eq:kite-profile-condition} or the three inequalities
+\eqref{eq:kite-three-scalars} hold, the four centers in
+\eqref{eq:symmetric-kite-centers} cannot support four pairwise
+interior-disjoint unit squares.
+\end{corollary}
+
+\begin{proof}
+Choose a representative \(\theta\in[-\gamma,\gamma]\) for a frame within
+\(\gamma\) of the horizontal base.  The two wing-line classes are
+\(\beta\) and \(-\beta\) on the circle of circumference \(\pi/2\).  If
+\(\theta\geq0\), the distance to \(-\beta\) is
+\[
+ \min\{\theta+\beta,\pi/2-\theta-\beta\}
+ \geq\min\{\beta,\alpha-\gamma\}=\kappa.
+\]
+For \(\theta\leq0\), use the other wing.  Thus both endpoints have
+\((\gamma,\kappa)\)-spread, and
+Theorem~\ref{thm:shared-base-kite} applies.
+\end{proof}
+
+\begin{corollary}[Dense-rhombus relation]
+\label{cor:dense-rhombus-relation}
+Let a symmetric kite be a rhombus with perpendicular diagonal lengths
+\[
+ p=|AC|,
+ \qquad
+ q=|BD|,
+ \qquad
+ r=\frac12\sqrt{p^2+q^2}.
+\]
+Assume
+\[
+ 1\leq p<\sqrt2,
+ \qquad
+ 1\leq r\leq\frac{1+\sqrt2}{2},
+ \qquad
+ q>p,
+\]
+and put
+\[
+ \alpha=\arctan(q/p),
+ \qquad
+ \beta=\frac\pi2-\alpha,
+ \qquad
+ \gamma=\arccos(1/p),
+ \qquad
+ \kappa=\alpha-\gamma.
+\]
+Suppose the angle chart and short-wing conditions
+\begin{equation}
+ 0<\kappa\leq\beta,
+ \qquad
+ \epsilon(r)<\kappa,
+ \qquad
+ r\sin\kappa<\frac12,
+ \qquad
+ r\cos\kappa>\frac1{\sqrt2}
+ \label{eq:dense-rhombus-chart}
+\end{equation}
+hold.  If four pairwise interior-disjoint unit squares have these centers,
+then necessarily
+\begin{equation}
+ \boxed{\frac1{p^2}+\frac1{q^2}\leq1.}
+ \label{eq:dense-rhombus-relation}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The chart hypothesis makes \(\kappa=\alpha-\gamma\) the symmetric
+wing-spread constant.  Resolving the wing vector \((p/2,q/2)\) on the
+extremal base frame at angle \(\gamma\) gives
+\begin{equation}
+ r\cos\kappa
+ =\frac12+\frac{q}{2p}\sqrt{p^2-1}
+ =\frac12+\frac{b}{a}\sqrt{a^2-1},
+ \label{eq:dense-rhombus-projection}
+\end{equation}
+where \(a=p\) and \(b=q/2\) are the notation of
+\eqref{eq:symmetric-kite-centers}.  If this quantity were less than one,
+the other hypotheses in \eqref{eq:dense-rhombus-chart} and
+Lemma~\ref{lem:kite-derivative-test} would trigger
+Corollary~\ref{cor:symmetric-kite}.  Feasibility therefore forces
+\[
+ q\sqrt{p^2-1}\geq p.
+\]
+Squaring positive quantities and dividing by \(p^2q^2\) gives
+\eqref{eq:dense-rhombus-relation}.
+\end{proof}
+
+\begin{corollary}[The exact staggered-lattice diamond]
+\label{cor:exact-staggered-diamond}
+There are no four pairwise interior-disjoint unit squares with centers
+\[
+ (0,0),\qquad
+ \left(\frac7{12},\frac78\right),\qquad
+ \left(\frac76,0\right),\qquad
+ \left(\frac7{12},-\frac78\right).
+\]
+The four wing lengths are \(7\sqrt{13}/24\), the shared base has length
+\(7/6\), and the unused diagonal has length \(7/4\).
+\end{corollary}
+
+\begin{proof}
+Put \(R=\sqrt{13}\).  Here
+\[
+ r=\frac{7R}{24},
+ \quad
+ \alpha=\arctan\frac32,
+ \quad
+ \beta=\arctan\frac23,
+ \quad
+ \gamma=\arccos\frac67.
+\]
+Since
+\[
+ \cos(\alpha-\beta)=\sin(2\alpha)=\frac{12}{13}>\frac67=\cos\gamma,
+\]
+we have \(\alpha-\gamma<\beta\), and hence
+\(\kappa=\alpha-\gamma\).  Direct angle subtraction gives
+\begin{align}
+ r\cos\kappa&=\frac{4+R}{8},
+ &r\sin\kappa&=\frac{9-R}{12}.
+ \label{eq:exact-kite-scalars}
+\end{align}
+The inequalities \(3<R<4\) show respectively that
+\[
+ r\cos\kappa<1,
+ \qquad
+ r\sin\kappa<\frac12,
+ \qquad
+ r\cos\kappa>\frac78>\frac1{\sqrt2}.
+\]
+
+It remains only to check \(\epsilon(r)<\kappa\).  Since \(h\) is
+increasing and \(h(\epsilon(r))=r\), this is equivalent to
+\(h(\kappa)>r\).  From the same angle subtraction,
+\[
+ h(\kappa)=\frac{15+4R}{7R}>\frac{7R}{24}=r,
+\]
+where the strict comparison reduces to \(96R>277\), and follows already
+from \(R>3\).  Lemmas~\ref{lem:kite-derivative-test} and
+Corollary~\ref{cor:symmetric-kite} finish the proof.  The initial scalar
+reserve is exact:
+\[
+ 1-r\cos\kappa=\frac{4-\sqrt{13}}8=0.049306\ldots .
+\]
+\end{proof}
+
+Every constituent center triangle passes the sharp three-square perimeter
+test, since
+\[
+ \frac76+\frac{7\sqrt{13}}{12}>1+\sqrt5.
+\]
+Thus Corollary~\ref{cor:exact-staggered-diamond} is genuinely new
+four-center information, not a repackaging of a triple inequality.
+
+The entire homothetic family has a sharp threshold.
+
+\begin{theorem}[Sharp homothetic threshold]
+\label{thm:sharp-diamond-scale}
+Multiply all four centers in
+Corollary~\ref{cor:exact-staggered-diamond} by a common factor \(\lambda>0\).
+Four pairwise interior-disjoint unit squares can be centered there if and
+only if
+\begin{equation}
+ \lambda\geq\lambda_*:=\frac{2\sqrt{13}}7
+ =1.0301575072\ldots .
+ \label{eq:sharp-diamond-scale}
+\end{equation}
+At equality, all four frames may be chosen parallel at angle
+\(\beta=\arctan(2/3)\).
+\end{theorem}
+
+\begin{proof}
+Feasibility is monotone under increasing all center displacements, so it is
+enough to prove nonexistence for \(1\leq\lambda<\lambda_*\).  Put
+\[
+ a_\lambda=\frac{7\lambda}{6},
+ \qquad
+ r_\lambda=\frac{7\sqrt{13}\lambda}{24},
+ \qquad
+ \gamma_\lambda=\arccos\frac1{a_\lambda},
+ \qquad
+ \kappa_\lambda=\alpha-\gamma_\lambda.
+\]
+At \(\lambda=\lambda_*\), one has
+\(\gamma_{\lambda_*}=\beta\).  On the whole interval under consideration,
+therefore,
+\[
+ \alpha-\beta\leq\kappa_\lambda<\beta.
+\]
+In particular \(\kappa_\lambda\) is the wing-spread constant in
+Corollary~\ref{cor:symmetric-kite}.  Since
+\[
+ h(\kappa_\lambda)
+ \geq h(\alpha-\beta)=\frac{15}{13}
+ >\frac{13}{12}\geq r_\lambda,
+\]
+we also have \(\epsilon(r_\lambda)<\kappa_\lambda\).
+
+The two scalars in the derivative test simplify to
+\begin{align}
+ r_\lambda\cos\kappa_\lambda
+ &=\frac12+\frac18\sqrt{49\lambda^2-36},
+ \label{eq:scaled-diamond-cosine}\\
+ r_\lambda\sin\kappa_\lambda
+ &=\frac34-\frac1{12}\sqrt{49\lambda^2-36}.
+ \label{eq:scaled-diamond-sine}
+\end{align}
+The first is strictly less than one exactly when
+\(\lambda<2\sqrt{13}/7\).  For \(\lambda\geq1\), the second is less than
+one half, while the first is greater than
+\(7/8>1/\sqrt2\).  Lemma~\ref{lem:kite-derivative-test} now proves
+nonexistence below \(\lambda_*\).
+
+For sharpness, orient all four frames by
+\[
+ u=\frac1{\sqrt{13}}(3,2),
+ \qquad
+ v=\frac1{\sqrt{13}}(-2,3).
+\]
+All relative frame distances are zero, so every separating threshold is
+one.  Before scaling, the minimum over all six center pairs of the largest
+projection on \(u,v\) is
+\[
+ q=\frac7{2\sqrt{13}}.
+\]
+It is attained on the base \(AC\) and on the two far wings \(AB,CD\); the
+six pairwise maxima, in the order
+\[
+ AC,AB,AD,BC,CD,BD,
+\]
+are
+\[
+ q,q,\frac{91}{24\sqrt{13}},
+ \frac{91}{24\sqrt{13}},q,
+ \frac{21}{4\sqrt{13}}.
+\]
+Thus the other three pairs have larger projections.  Since
+\(\lambda_*q=1\), the four parallel squares are pairwise
+interior-disjoint at equality.  The same frames work for every larger
+scale.
+\end{proof}
+
+\begin{corollary}[The side-\(3.6\) staggered diamond]
+\label{cor:box-filling-diamond}
+The same impossibility conclusion holds for
+\[
+ A=(0,0),\quad C=(6/5,0),\quad
+ B=(3/5,9/10),\quad D=(3/5,-9/10).
+\]
+Its wing length is \(3\sqrt{13}/10\).  This is the image of the original
+diamond under the scale factor \(36/35<\lambda_*\), the factor that expands
+a side-\(7/2\) staggered array to side \(18/5=3.6\).
+\end{corollary}
+
+\begin{proof}
+The inequality \(36/35<2\sqrt{13}/7\) is equivalent to
+\(18<5\sqrt{13}\), whose square is \(324<325\).  Apply
+Theorem~\ref{thm:sharp-diamond-scale}.
+\end{proof}
+
+\section{The global Delaunay target}
+
+The theorem suggests a center-only forcing statement that retains enough
+frame information to be useful.  Triangulate the center hull by a Delaunay
+triangulation.  Every interior edge \(AC\) is the common base of two
+triangles \(ABC\) and \(ACD\).  Theorem~\ref{thm:shared-base-kite} turns
+the following entirely metric certificate into an overlap certificate:
+\begin{enumerate}
+\item \(1\leq |AC|<\sqrt2\);
+\item the four wing lengths lie in
+  \([1,(1+\sqrt2)/2]\) and have a common upper bound \(r\);
+\item the two wing directions at either endpoint have
+  \((\arccos(1/|AC|),\kappa)\)-spread; and
+\item the one-variable inequality
+  \(h(t)>r\cos(\kappa-t)\) holds on
+  \([0,\epsilon(r)]\).
+\end{enumerate}
+No orientations occur in this list.
+
+Some elementary global counts show why an interior-edge argument is
+plausible.  Seventeen square centers lie in an axis-parallel square of side
+\(3.6\), and their mutual distances are at least one.  If \(q\) is the
+number of vertices of their convex hull, hull-perimeter monotonicity gives
+\[
+ q\leq \operatorname{perimeter}(\operatorname{conv}P)\leq14.4,
+ \qquad\text{hence}\qquad q\leq14.
+\]
+In general position a triangulation therefore has
+\[
+ 3\cdot17-2q-3\geq20
+\]
+interior edges, each carrying a pair of adjacent triangles.  Moreover every
+triangle of actual square centers has perimeter at least \(1+\sqrt5\).
+The missing theorem is the open metric assertion that among these at least
+twenty double triangles, one has the short-wing and angular-spread
+certificate above.  Cocircular sets require choosing diagonals inside their
+Delaunay faces; collinear degeneracies require either a limiting argument or
+a separate boundary case.  Neither issue is resolved here.
+
+\begin{question}[Delaunay kite forcing]
+\label{q:delaunay-kite-forcing}
+Must every set of seventeen points in a side-\(3.6\) square which satisfies
+all pair distances \(\geq1\) and all triangle perimeters
+\(\geq1+\sqrt5\) contain, in some triangulation of its Delaunay faces, an
+interior edge certified by Theorem~\ref{thm:shared-base-kite}?
+\end{question}
+
+This question is open.  An affirmative answer, together with the indicated
+degeneracy treatment, would prove \(s(17)>4.6\): the center conditions are
+necessary for packed unit squares, while the certified double triangle
+cannot carry four compatible square frames.
+
+The first computational diagnostics are encouraging but are not a proof.
+For example, deleting a boundary-row noncorner from the side-\(3.6\)
+\(4,3,4,3,4\) staggered row pattern leaves six exact copies of
+Corollary~\ref{cor:box-filling-diamond}; every one-point deletion leaves at
+least three.  A floating-point Delaunay diagnostic on a stored side-\(4.6\)
+geometric near-miss found a positive double-triangle score about \(0.0293\),
+and a fresh numerical point relaxation satisfying all pair and
+triple-perimeter constraints in side \(3.35\) had two positive kite scores.
+Neither calculation is certified.  These observations suggest splitting a
+proof into two charges:
+\begin{itemize}
+\item compact double triangles are tested directly by
+  Theorem~\ref{thm:shared-base-kite};
+\item an edge which escapes the test must be long or must have two wings in
+  a narrow frame-circle sector, and should be charged to hull span or to a
+  propagating skinny-triangle chain.
+\end{itemize}
+This is a much smaller global problem than branching simultaneously on
+seventeen centers and seventeen frames.
+
+\section{Two exact warnings for weaker global methods}
+
+The kite theorem really needs a shared physical frame.  Two natural
+orientation-aware relaxations still admit seven high labels.
+
+First, separate horizontal and vertical slice capacities do not suffice.
+In one coordinate, take ten axis-square profiles centered at
+\[
+ \frac12,\frac{14}{25},\frac{29}{50},\frac{69}{100},
+ \frac{42}{25},\frac{73}{25},\frac{391}{100},
+ \frac{201}{50},\frac{101}{25},\frac{41}{10},
+\]
+and seven \(45^\circ\)-square profiles centered at
+\[
+ \frac{147}{100},\frac{169}{100},\frac{39}{20},
+ \frac{23}{10},\frac{53}{20},\frac{291}{100},\frac{313}{100}.
+\]
+For an axis profile and a \(45^\circ\) profile, respectively, write
+\[
+ a_y(t)={\bf1}_{|t-y|\leq1/2},
+ \qquad
+ d_y(t)=\max\{0,\sqrt2-2|t-y|\}.
+\]
+Exact breakpoint enumeration gives
+\[
+ \sup_t\left(\sum a_y(t)+\sum d_y(t)\right)
+ =\frac{42}{25}+2\sqrt2
+ =4.508427\ldots<4.6.
+\]
+For completeness, symmetry reduces the enumeration to
+\(0\leq t\leq23/10\).  If
+\(M=42/25+2\sqrt2\), grouping the elementary breakpoint cells gives the
+following exact maximum on each indicated closed interval:
+\[
+\begin{array}{c@{\qquad}c}
+\toprule
+\text{interval}&\text{maximum}\\
+\midrule
+{[0,19/100]}&4\\
+{[19/100,1]}&M\\
+{[1,53/50]}&M\\
+{[53/50,27/25]}&23/25+2\sqrt2\\
+{[27/25,59/50]}&2/5+2\sqrt2\\
+{[59/50,119/100]}&11/25+2\sqrt2\\
+{[119/100,109/50]}&-129/50+5\sqrt2\\
+{[109/50,23/10]}&-81/50+4\sqrt2\\
+\bottomrule
+\end{array}
+\]
+Each entry is at most \(M\), proving the displayed supremum without a
+floating-point sampling step.
+Use the same list in the other coordinate.  Thus both independent slice
+capacities hold with more than \(0.09\) slack.
+
+Second, replace each low square by its guaranteed centered axis-parallel
+core, and each high square by its incircle.  At the threshold
+\(\eta_0=\arcsin(1/20)\), the low core has side
+\[
+ r_0=\frac1{\cos\eta_0+\sin\eta_0}
+ =\frac{20}{\sqrt{399}+1}<\frac{477}{500}.
+\]
+The final strict inequality is exact: after cross-multiplication it is
+equivalent to \(9523/477<\sqrt{399}\), and
+\(9523^2=90687529<90784071=399\cdot477^2\).
+Ten such cores and seven radius-\(1/2\) disks have an exact rational packing
+in the side-\(23/5\) container.  With coordinates scaled by \(1/1000\), the
+ten core centers are
+\[
+\begin{gathered}
+ (477,3414),(2110,1713),(2673,707),(4123,1483),(3117,1727),\\
+ (2495,4123),(4112,477),(1483,477),(1489,3070),(477,477),
+\end{gathered}
+\]
+and the seven disk centers are
+\[
+ (3408,3306),(500,2385),(1081,1506),(2518,2743),
+ (4100,4100),(4100,2513),(1466,4100).
+\]
+Using the conservative core half-side \(477/1000\), the minimum low--low
+\(\ell^\infty\) separation is \(503/500\), the minimum disk--disk squared
+distance is \(1107713/10^6>1\), and the minimum disk-to-core squared
+clearance is \(4761/15625>1/4\).  Thus mixed area or capacity arguments
+which retain only these inscribed shapes cannot close the seven-high branch.
+
+Both countermodels discard the frame shared by two incident separator
+edges.  Theorem~\ref{thm:shared-base-kite} retains exactly that missing
+information.
+
+\end{document}
