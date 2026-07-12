@@ -127,9 +127,9 @@ three wall-chain owners are axis-parallel and the other two tilts have the
 specified nonnegative reduced signs.  The signed chart remains impossible under explicit small
 tilts; a switch to a near-vertical face instead forces an owned vertex to
 have depth at most \(0.030659\) when the tilt cap is \(1/25\).
-Four complete five-owner lines in the same abstract array give a robust
-global charge: every geometric realization has either three owners tilted
-by more than \(1/20\) radian, or a displayed owned point of depth below
+Four disjoint wall-pressure blocks in the same abstract array give a robust
+global charge: every geometric realization has either four owners tilted
+by more than \(\arcsin(1/20)\), or a displayed owned point of depth below
 \(23/600\).
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
@@ -186,10 +186,10 @@ One five-owner zigzag in that cover is excluded whenever three specified
 owners have the container frame; within the corresponding signed chart the
 exclusion is quantitatively robust, while a vertical branch switch creates
 a very shallow owned point.  The exact-axis hypothesis itself is not robust
-without another owner.  Four complete owner chains now show that any
-realization of the full displayed array has either three tilts above
-\(1/20\) or an owned point of depth below \(23/600\); neither branch is yet
-excluded.  The missing
+without another owner.  Four disjoint pressure blocks now show that any
+realization of the full displayed array has either four tilts above
+\(\arcsin(1/20)\) or an owned point of depth below \(23/600\); neither
+branch is yet excluded.  The missing
 ingredient is a theorem coupling either owner board to the owners' common
 frames, walls, or separating axes.  Even the sharp
 three-center perimeter inequality does not close the point relaxation, so
@@ -3076,18 +3076,20 @@ Lemma~\ref{lem:six-line-crowded-line-charge}.  A complete five- or six-block
 line does supply it.  The count is therefore a locator rather than, by
 itself, a depth charge; the four lines used next are all complete.
 
-For the displayed all-dimer survivor, four crowded lines couple through two
-possible size-two transversals.  A second wall-to-wall pressure estimate
-eliminates both transversals unless another owned point is shallow.
+For the displayed all-dimer survivor, wall-to-wall pressure can be split
+among four disjoint owner blocks.  Thus the alternative is not merely one
+more tilted owner: unless a displayed point is shallow, four distinct owners
+must leave a small near-axis sector.
 
-\begin{theorem}[Three tilts or a shallow displayed vertex]
-\label{thm:domino-array-three-tilts-or-shallow}
+\begin{theorem}[Four tilts or a shallow displayed vertex]
+\label{thm:domino-array-four-tilts-or-shallow}
 Suppose the displayed seventeen-domino array is realized by packed unit
 squares, with its indicated misses generic.  Put
 \[
- \eta=\frac1{20}.
+ \eta_0=\arcsin\frac1{20}.
 \]
-Then either at least three owners have reduced tilt greater than \(\eta\), or
+Then either at least four owners have reduced tilt greater than \(\eta_0\),
+or
 some displayed lattice point \(P\in\operatorname{int}Q\) satisfies
 \begin{equation}\label{eq:domino-array-global-shallow-depth}
  \depth_Q(P)<\frac{23}{600}=0.038333\ldots .
@@ -3096,126 +3098,107 @@ some displayed lattice point \(P\in\operatorname{int}Q\) satisfies
 
 \begin{proof}
 Assume that \eqref{eq:domino-array-global-shallow-depth} never occurs, and
-let \(H\) be the set of owners whose reduced tilt is greater than \(\eta\).
-The array contains the following four six-point lines, written as their five
-successive owner blocks:
-\begin{align*}
- C_1&=(Q_7,Q_6,Q_{15},Q_8,Q_5),&
- R_1&=(Q_0,Q_6,Q_2,Q_3,Q_4),\\
- C_3&=(Q_{16},Q_2,Q_{11},Q_9,Q_{14}),&
- R_3&=(Q_{12},Q_{15},Q_{11},Q_1,Q_{10}).
-\end{align*}
-The proof of Lemma~\ref{lem:six-line-crowded-line-charge} applies at any
-angle \(\epsilon\) for which
-\(4(\cos\epsilon-\sin\epsilon)>L-1\).  This holds at
-\(\epsilon=\eta\), since
+let \(H\) be the set of owners whose reduced tilt is greater than
+\(\eta_0\).  Write
 \[
- \cos\eta-\sin\eta
- >1-\frac{\eta^2}{2}-\eta>\frac9{10}.
+ c=\cos\eta_0=\frac{\sqrt{399}}{20},\qquad
+ s=\sin\eta_0=\frac1{20},\qquad
+ p=c+s,\qquad A=c-s=\frac{\sqrt{399}-1}{20}.
 \]
-Moreover \(d\sin\eta<d\eta=23/600\).  Hence each of the four owner sets
-above must meet \(H\): otherwise its crowded-line proof produces a
-transition whose depth sum is below \(23/600\), and therefore an endpoint
-satisfying \eqref{eq:domino-array-global-shallow-depth}.
+We first record two consequences for owners outside \(H\).  If two such
+owners contain successive points on one coordinate lattice line, their
+centers are separated in the longitudinal direction by more than \(A\).
+Indeed, endpoint ordering directs a separating frame axis forward.  A
+transverse axis would give an endpoint-depth sum at most
+\(d\sin\eta_0=23/600\) by the coordinate-swapped form of
+Lemma~\ref{lem:near-vertical-shallow-switch}, whereas both endpoint depths
+are at least \(23/600\).  The separator is therefore longitudinal, and the
+calculation in Lemma~\ref{lem:six-line-crowded-line-charge} gives the strict
+gap \(>A\).
 
-Each owner occurs in at most two of the four sets.  Their only size-two
-transversals are
-\begin{equation}\label{eq:domino-four-chain-transversals}
- \{Q_6,Q_{11}\},\qquad \{Q_{15},Q_2\}.
+Likewise, suppose a low owner contains \(P\) and misses
+\(P+de\), where \(e\) is the positive direction of the same coordinate
+line.  A transverse witnessing face would put \(P\) at depth less than
+\(d\sin\eta_0=23/600\).  The witnessing face is therefore longitudinal,
+and a one-step support calculation gives
+\begin{equation}\label{eq:domino-pressure-general-miss-overhang}
+ (P+de-z_Q)\mathbin{\cdot}e>\frac A2.
 \end{equation}
-It remains to exclude these two possibilities.
+Indeed, if its normal makes angle \(\psi\) with \(e\), the transverse
+coordinate of \(P+de-z_Q\) has magnitude less than \(p/2\), so its
+longitudinal coordinate is greater than
+\[
+ \frac12\sec|\psi|-\frac p2\tan|\psi|
+ \geq \frac12\sec\eta_0-\frac p2\tan\eta_0
+ =\frac A2.
+\]
+The reflected and coordinate-swapped versions hold as well.
 
-First suppose \(H\subseteq\{Q_6,Q_{11}\}\).  Then
-\(Q_0,Q_{15},Q_3,Q_4\) all have tilt at most \(\eta\).  Write
-\[
- c=\cos\eta,\qquad s=\sin\eta,\qquad p=c+s,
- \qquad A=c-s.
-\]
-Consider a separator directed from \(Q_0\) to \(Q_{15}\), using the
-same-height owned points \(P_{02},P_{12}\).  Endpoint ordering gives the
-separator positive horizontal component.  A near-vertical separator would
-give a depth sum at most \(d\sin\eta\) by
-Lemma~\ref{lem:near-vertical-shallow-switch}; it is therefore
-near-horizontal.  The two center heights differ by less than \(p\), while
-the separator support sum is at least one.  Consequently
-\begin{equation}\label{eq:domino-pressure-left-gap}
- (z_{15}-z_0)\mathbin{\cdot}e_x>A.
+Now consider the four pairwise-disjoint owner blocks
+\begin{equation}\label{eq:domino-four-disjoint-pressure-blocks}
+\begin{aligned}
+ E_1&=\{Q_{16},Q_6,Q_9,Q_{13}\},&
+ E_2&=\{Q_7,Q_8,Q_{11},Q_{14}\},\\
+ E_3&=\{Q_0,Q_{15},Q_1,Q_{10}\},&
+ E_4&=\{Q_{12},Q_2,Q_3,Q_4\}.
+\end{aligned}
 \end{equation}
-Indeed, for a separator making angle \(\phi\) with \(e_x\),
+We claim that each block meets \(H\).  If all of \(E_1\) were low, the
+bottom wall, the transition \(Q_{16}\to Q_6\) in column \(2\), and the
+miss of \(P_{22}\) by \(Q_6\) would give
 \[
- (z_{15}-z_0)\mathbin{\cdot}e_x
- >\sec|\phi|-p\tan|\phi|\geq\sec\eta-p\tan\eta=A.
+ q_y>\frac12+\frac{3A}{2}-2d.
+\]
+At the top, the transition \(Q_9\to Q_{13}\) in column \(4\), the miss of
+\(P_{43}\) by \(Q_9\), and the top wall give
+\[
+ q_y<3d-\frac12-\frac{3A}{2}.
 \]
 
-The miss of \(P_{22}=P_{12}+de_x\) from \(Q_{15}\) likewise cannot use a
-near-vertical face.  Its positive near-horizontal face, together with the
-owned point \(P_{12}\), gives
-\begin{equation}\label{eq:domino-pressure-miss-overhang}
- (P_{22}-z_{15})\mathbin{\cdot}e_x>\frac A2.
-\end{equation}
-Indeed, if that face normal makes angle \(\psi\) with \(e_x\), then
+If all of \(E_2\) were low, use at the bottom the miss of \(P_{01}\) by
+the wall owner \(Q_7\).  At the top use the two transitions
+\(Q_{11}\to Q_8\to Q_{14}\) in column \(2\), the miss of \(P_{22}\) by
+\(Q_{11}\), and the top wall.  These give
 \[
- \frac12<(P_{22}-z_{15})\mathbin{\cdot}n
- <\{(P_{22}-z_{15})\mathbin{\cdot}e_x\}\cos\psi
- {}+\frac p2|\sin\psi|,
+ q_y>\frac12+\frac A2-d,
+ \qquad
+ q_y<4d-\frac12-\frac{5A}{2}.
 \]
-so the coordinate overhang is greater than
-\(\tfrac12\sec|\psi|-\tfrac p2\tan|\psi|\geq A/2\).
-The left wall, \eqref{eq:domino-pressure-left-gap}, and
-\eqref{eq:domino-pressure-miss-overhang} now imply
-\begin{equation}\label{eq:domino-pressure-phase-lower}
- q_x>\frac12+\frac{3A}{2}-2d.
-\end{equation}
+The coordinate-swapped chains for \(E_3\) and \(E_4\) give, respectively,
+\[
+\begin{array}{c|c|c}
+ &\text{lower phase bound}&\text{upper phase bound}\\ \hline
+ E_3&q_x>\dfrac12+\dfrac{3A}{2}-2d&
+       q_x<3d-\dfrac12-\dfrac{3A}{2}\\[2mm]
+ E_4&q_x>\dfrac12+\dfrac A2-d&
+       q_x<4d-\dfrac12-\dfrac{5A}{2}.
+\end{array}
+\]
+Concretely, the first pair uses
+\(Q_0\to Q_{15}\), the miss of \(P_{22}\) by \(Q_{15}\), and, from the
+other wall, \(Q_1\to Q_{10}\) with the miss of \(P_{33}\) by \(Q_1\).
+The second uses the miss of \(P_{13}\) by the left-wall owner \(Q_{12}\),
+and the chain \(Q_2\to Q_3\to Q_4\) with the miss of \(P_{21}\) by
+\(Q_2\).
 
-At the other side, \(Q_3\) owns \(P_{40}\) and misses
-\(P_{30}=P_{40}-de_x\).  A near-vertical witnessing face would put
-\(P_{40}\) at depth below \(d\sin\eta<23/600\), so it too is excluded.
-The same longitudinal one-step miss argument, now directed to the left,
-gives
+In every case the asserted lower endpoint exceeds the upper endpoint by
 \[
- (z_3-P_{30})\mathbin{\cdot}e_x>\frac A2.
+ 1+3A-5d=3A-\frac{17}{6}
+ =\frac{9\sqrt{399}-179}{60}>0.
 \]
-The same-height pair \(P_{41},P_{51}\), now owned by \(Q_3,Q_4\), again
-forces a near-horizontal center gap greater than \(A\).  Using the right
-wall for \(Q_4\) gives
-\begin{equation}\label{eq:domino-pressure-phase-upper}
- q_x<3d-\frac12-\frac{3A}{2}.
-\end{equation}
-But the lower endpoint in
-\eqref{eq:domino-pressure-phase-lower} exceeds the upper endpoint in
-\eqref{eq:domino-pressure-phase-upper}, because their difference is
-\[
- 3(c-s)-\frac{17}{6}>0.
-\]
-For an exact comparison, \(\cos\eta>1-\eta^2/2\) and
-\(\sin\eta<\eta\) give
-\[
- 3(c-s)>3\left(1-\frac{\eta^2}{2}-\eta\right)
- =\frac{2277}{800}>\frac{17}{6}.
-\]
-This excludes the first transversal.
-
-If \(H\subseteq\{Q_{15},Q_2\}\), interchange the coordinates and use the
-same argument on
-\[
- Q_7(P_{10}),\ Q_6(P_{11}),\ P_{12}\notin Q_6
-\]
-at the bottom, and on
-\[
- P_{33}\notin Q_9,\quad
- P_{34}\in Q_9,\quad P_{35}\in Q_{14}
-\]
-at the top.  The bottom and top walls replace the left and right walls, and
-the identical contradiction results.  Thus no set \(H\) of size at most two
-can meet all four crowded lines, proving the theorem.
+The last inequality is exact because
+\(81\cdot399=32319>32041=179^2\).  Thus every block in
+\eqref{eq:domino-four-disjoint-pressure-blocks} meets \(H\).  Since the
+four blocks are disjoint, \(|H|\geq4\).
 \end{proof}
 
 This theorem is deliberately a charge, not an exclusion of the array.  Its
 tilt branch is compatible with the global core-chain lower bounds, while its
 depth branch still needs a conservation or propagation theorem.  What it
 adds is that the near-axis escape from the five-owner chart cannot remain
-local: it must create a new shallow displayed vertex or recruit a third
-genuinely tilted owner elsewhere in the board.
+local: it must create a new shallow displayed vertex or recruit four
+distinct owners outside the angle
+\(\arcsin(1/20)=2.8660\ldots^\circ\).
 
 \begin{remark}[Why the robust statement must retain the signed chart]
 \label{rem:five-owner-no-unconditional-epsilon}
@@ -5812,11 +5795,12 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   a signed near-axis version has an explicit \(1/20000\) error budget, and
   every near-vertical branch switch creates an owned point of depth at most
   \(d\sin\epsilon\);
-  \item crowded-line propagation: five consecutive owner blocks force either
+  \item crowded-line and wall-pressure propagation: five consecutive owner
+  blocks force either
   a \(5.4763\ldots^\circ\) tilt or a depth-sum charge, six blocks raise the
-  tilt threshold to \(14.3949\ldots^\circ\), and four complete lines in the
-  displayed domino array force either three tilts above \(1/20\) or an owned
-  point of depth below \(23/600\);
+  tilt threshold to \(14.3949\ldots^\circ\), and four disjoint blocks in the
+  displayed domino array force either four tilts above
+  \(\arcsin(1/20)\) or an owned point of depth below \(23/600\);
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -5849,8 +5833,9 @@ displayed seventeen-domino two-hole array survive every current incidence,
 sign, slot-capacity, and one-phase moment cut.  One must use how each unit
 owner extends beyond its cell and how its frame separates it from the other
 sixteen owners.  In the displayed array this has now been reduced further to
-propagating a \(23/600\)-shallow vertex or controlling at least three
-\(1/20\)-tilted owners.  The two low oblique boards offer a complementary target:
+propagating a \(23/600\)-shallow vertex or controlling at least four owners
+tilted by more than \(\arcsin(1/20)\).  The two low oblique boards offer a
+complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
 essential.  These are now different and substantially narrower obstructions
