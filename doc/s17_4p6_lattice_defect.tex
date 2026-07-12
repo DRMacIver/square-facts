@@ -131,7 +131,11 @@ Four disjoint wall-pressure blocks in the same abstract array give a robust
 global charge: every geometric realization has either four owners tilted
 by more than \(\arcsin(1/20)\), or a displayed owned point of depth below
 \(23/600\).  In the non-shallow branch, two distinct owners must in fact
-reach \(\arcsin(1/10)=5.7391\ldots^\circ\).
+reach \(\arcsin(1/10)=5.7391\ldots^\circ\).  If exactly four owners leave
+the smaller sector, the full wall-pressure hypergraph reduces them to
+fifteen explicit \(5\times3\) label patterns.  Its central four-dimer ring
+has a robust local \(45^\circ\) model, proving that the remaining
+contradiction must use the distal owners or walls.
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -192,7 +196,10 @@ realization of the full displayed array has either four tilts above
 \(\arcsin(1/20)\) or an owned point of depth below \(23/600\); neither
 branch is yet excluded.  Without a shallow point, two owners moreover reach
 \(\arcsin(1/10)\), and the only possible two-owner strong-tilt sets are the
-opposite central pairs \(\{Q_6,Q_{11}\}\) and \(\{Q_{15},Q_2\}\).  The missing
+opposite central pairs \(\{Q_6,Q_{11}\}\) and \(\{Q_{15},Q_2\}\).
+The exact-four moderate-tilt branch has only fifteen pressure patterns; a
+strict local model for the central pattern shows why its outer chains cannot
+be discarded.  The missing
 ingredient is a theorem coupling either owner board to the owners' common
 frames, walls, or separating axes.  Even the sharp
 three-center perimeter inequality does not close the point relaxation, so
@@ -3301,6 +3308,166 @@ cover \(C_1,R_1\) and \(C_3,R_3\), while \(Q_{15},Q_2\) cover
 \(C_1,R_3\) and \(C_3,R_1\).
 \end{proof}
 
+\begin{proposition}[The exact four-tilt pressure patterns]
+\label{prop:domino-array-exact-four-pressure-patterns}
+Work in the non-shallow branch of
+Theorem~\ref{thm:domino-array-four-tilts-or-shallow}, and suppose exactly
+four owners have reduced tilt greater than
+\(\eta_0=\arcsin(1/20)\).  Their label set is
+\[
+ X\cup Y,
+\]
+where
+\begin{align}
+ X&\in
+ \bigl\{
+ \{0,12\},\{1,3\},\{1,4\},\{2,15\},\{4,10\}
+ \bigr\},\label{eq:domino-horizontal-pressure-pairs}\\
+ Y&\in
+ \bigl\{
+ \{6,11\},\{7,16\},\{8,9\}
+ \bigr\}.\label{eq:domino-vertical-pressure-pairs}
+\end{align}
+Thus precisely fifteen four-label patterns survive all longitudinal
+wall-pressure blocks.
+
+Moreover, in the eight patterns with
+\[
+ X\neq\{2,15\},\qquad Y\neq\{6,11\},
+\]
+all four owners have reduced tilt at least
+\(\arcsin(1/10)\).  In each of the other seven patterns, any
+two-element set reaching that stronger threshold is one of the central
+pairs \(\{2,15\}\) and \(\{6,11\}\).
+\end{proposition}
+
+\begin{proof}
+Retain
+\[
+ d=\frac{23}{30},\qquad A=\frac{\sqrt{399}-1}{20}.
+\]
+We first generate all the pressure blocks without listing twenty-eight
+nearly identical inequalities.  For horizontal pressure, use the following
+left-to-right lower chains and right-to-left upper chains:
+\begin{align*}
+ \mathcal L_x^0&=\bigl\{(Q_0),(Q_{12})\bigr\},&
+ \mathcal U_x^2&=\bigl\{
+ (Q_2,Q_1,Q_4),(Q_2,Q_1,Q_{10}),(Q_2,Q_3,Q_4)
+ \bigr\},\\
+ \mathcal L_x^1&=\bigl\{(Q_0,Q_{15}),(Q_{12},Q_{15})\bigr\},&
+ \mathcal U_x^1&=\bigl\{
+ (Q_1,Q_4),(Q_1,Q_{10}),(Q_3,Q_4)
+ \bigr\}.
+\end{align*}
+The superscript is the number of center transitions accompanying the
+one-step miss.  Every union of a chain in
+\(\mathcal L_x^0\) with one in \(\mathcal U_x^2\), and every union from
+\(\mathcal L_x^1\) with one in \(\mathcal U_x^1\), is a four-owner
+pressure block.  If all four owners were low, the corresponding phase bounds
+would be, respectively,
+\[
+ q_x>\frac12+\frac A2-d,\qquad
+ q_x<4d-\frac12-\frac{5A}{2},
+\]
+or
+\[
+ q_x>\frac12+\frac{3A}{2}-2d,\qquad
+ q_x<3d-\frac12-\frac{3A}{2}.
+\]
+In both cases the lower endpoint exceeds the upper by
+\(3A-17/6>0\), exactly as in
+Theorem~\ref{thm:domino-array-four-tilts-or-shallow}.  Thus the high-tilt
+set meets all twelve generated horizontal blocks.
+
+The vertical pressure blocks are generated in the same way from
+\begin{align*}
+ \mathcal L_y^0&=\bigl\{(Q_7),(Q_{16})\bigr\},&
+ \mathcal U_y^2&=\bigl\{
+ (Q_{11},Q_8,Q_5),(Q_{11},Q_8,Q_{14}),\\[-1mm]
+ &&&\hspace{34mm}
+ (Q_{11},Q_9,Q_{13}),(Q_{11},Q_9,Q_{14})
+ \bigr\},\\
+ \mathcal L_y^1&=\bigl\{(Q_7,Q_6),(Q_{16},Q_6)\bigr\},&
+ \mathcal U_y^1&=\bigl\{
+ (Q_8,Q_5),(Q_8,Q_{14}),(Q_9,Q_{13}),(Q_9,Q_{14})
+ \bigr\}.
+\end{align*}
+These give sixteen further four-owner blocks, all of which must be met.
+
+It remains only a finite blocker calculation.  The twelve horizontal
+blocks are exactly the minimal sets meeting all five pairs in
+\eqref{eq:domino-horizontal-pressure-pairs}.  Indeed, a minimal such set
+which contains label \(1\) chooses one label from each of
+\[
+ \{0,12\},\qquad\{2,15\},\qquad\{4,10\},
+\]
+giving eight blocks.  Without label \(1\), labels \(3,4\) are forced, and
+one chooses from the first two pairs, giving the other four.  Consequently
+the elementary blocker involution for finite antichains says that the
+minimal sets meeting all twelve blocks are the original five pairs.  Hence
+an arbitrary set meets all twelve if and only if it contains one of the
+pairs in \eqref{eq:domino-horizontal-pressure-pairs}.
+
+The sixteen vertical blocks have the compact form
+\[
+\begin{gathered}
+ \{5,8,a,b\},\qquad \{13,9,a,b\},
+ \quad a\in\{6,11\},\quad b\in\{7,16\},\\
+ \{14,a,b,c\},
+ \quad a\in\{6,11\},\quad b\in\{7,16\},\quad c\in\{8,9\}.
+\end{gathered}
+\]
+Each pair in \eqref{eq:domino-vertical-pressure-pairs} visibly meets all
+sixteen.  Conversely, a two-set other than those three, and not containing
+\(14\), misses a block \(\{14,a,b,c\}\) by choosing \(a,b,c\) outside it.
+A pair \(\{14,x\}\) would need \(x\in\{5,8\}\) to meet every block of the
+first type and \(x\in\{13,9\}\) to meet every block of the second type,
+which is impossible.  Hence
+\eqref{eq:domino-vertical-pressure-pairs} is the complete list of
+two-element vertical transversals.
+
+The horizontal and vertical label grounds are disjoint and together contain
+all seventeen labels.  Each pressure family needs two labels.  A
+four-element transversal must therefore be exactly \(X\cup Y\), proving
+the fifteen-pattern classification.
+
+Finally restrict the four complete line sets in
+Corollary~\ref{cor:domino-array-two-strong-tilts} to \(X\cup Y\).
+Unless \(X=\{2,15\}\) or \(Y=\{6,11\}\), each of the four labels is the
+unique available hitter of one complete line, so all four reach
+\(\arcsin(1/10)\).  There are \(4\cdot2=8\) such patterns.  In the remaining
+seven, the exact two-element statement is already the last assertion of
+that corollary.
+\end{proof}
+
+\begin{remark}[The central ring is locally realizable]
+\label{rem:domino-central-ring-local-model}
+The most symmetric surviving pattern
+\[
+ \{Q_2,Q_6,Q_{11},Q_{15}\}
+\]
+cannot be excluded using only those four dimers and the central hole.
+Translate \(P_{22}\) to the origin, give all four squares the common
+\(45^\circ\) frame, and put their centers at
+\[
+ m_6=(-d/2,-d),\quad m_2=(d,-d/2),\quad
+ m_{11}=(d/2,d),\quad m_{15}=(-d,d/2).
+\]
+These are the midpoints of the four circulating dimers.  Every owned
+endpoint has depth
+\[
+ \frac12-\frac{d}{2\sqrt2}>\frac{23}{600}.
+\]
+For adjacent centers, a common frame-axis separation is
+\(d\sqrt2>1\); for opposite centers it is
+\(3d/\sqrt2>1\).  Thus the four square interiors are pairwise disjoint.
+The origin lies outside each square because its frame projection from the
+corresponding midpoint is \(3d/(2\sqrt2)>1/2\).  All inequalities are
+strict, so this is a robust local model.  Any exclusion of the central
+pattern must therefore couple the ring to the outer owners or the container
+walls.
+\end{remark}
+
 This theorem is deliberately a charge, not an exclusion of the array.  Its
 tilt branch is compatible with the global core-chain lower bounds, while its
 depth branch still needs a conservation or propagation theorem.  What it
@@ -5912,7 +6079,10 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   displayed domino array force either four tilts above
   \(\arcsin(1/20)\) or an owned point of depth below \(23/600\); in the
   non-shallow branch, two owners reach \(\arcsin(1/10)\), with the two
-  opposite central pairs as the only possible size-two transversals;
+  opposite central pairs as the only possible size-two transversals; the
+  complete 28-block pressure hypergraph leaves exactly fifteen
+  four-moderate-tilt patterns, and the central ring has an exact robust local
+  \(45^\circ\) realization;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -5947,7 +6117,10 @@ owner extends beyond its cell and how its frame separates it from the other
 sixteen owners.  In the displayed array this has now been reduced further to
 propagating a \(23/600\)-shallow vertex or controlling at least four owners
 tilted by more than \(\arcsin(1/20)\), including two at or above
-\(\arcsin(1/10)\).  The two low oblique boards offer a complementary target:
+\(\arcsin(1/10)\).  If there are exactly four moderate tilts, only fifteen
+explicit pressure patterns remain; the central pattern requires distal
+outer-chain coupling because its four-square ring is locally realizable.
+The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
 essential.  These are now different and substantially narrower obstructions
