@@ -46,8 +46,10 @@ container side below \(8/\sqrt3\), and gives an explicit stability radius
 at side \(4.6\).  Independently, a phase-line slice theorem requiring no
 contact hypothesis excludes every common-frame packing in two exact angular
 sectors.  A complementary square-norm Oler inequality excludes every reduced
-angle above \(30.554\ldots^\circ\), leaving only two explicit common-frame
-windows.  A straight right-face corridor has a length-independent terminal
+angle above \(30.554\ldots^\circ\).  Equality across all minimizing phase
+cells, followed by a finite slot-incidence charge, removes the intervening
+low-angle window and leaves only one explicit common-frame window.  A
+straight right-face corridor has a length-independent terminal
 defect: its outward corner is either area-heavy or obtuse.  A clean diagonal
 hull interruption of length \(k\) has an exact convexification charge at
 least \(k/2\); at side \(4.6\), its coordinate span forces \(k\leq3\).
@@ -2079,13 +2081,238 @@ inner superlevel without itself lying inside that superlevel.  Thus
 \eqref{eq:kite-phase-line-bound}, rather than a sum of independent layer
 floors, is the safe phase-slice statement.
 
-This is an unconditional exclusion, but not yet an all-angle common-frame
-theorem.  In particular, the phase-line estimate by itself leaves the
-closed middle sector \([\alpha,\beta]\) and the sector
-\([\theta_0,\pi/4]\) unresolved.  Its value is that any eventual
-common-frame countermodel must live in those explicit angular windows;
-the contact-grid wall cap remains available when equality propagation
-supplies the additional column structure.
+By itself, the phase-line estimate still leaves the closed middle sector
+\([\alpha,\beta]\) and the sector \([\theta_0,\pi/4]\) unresolved.  The
+middle sector is an equality case of the estimate, however, and equality for
+every minimizing phase is substantially more rigid than equality at one
+chosen phase.  We exploit that next.
+
+\subsection{Coupled phase slots close the middle sector}
+
+Keep the half-open convention from
+Theorem~\ref{thm:kite-common-frame-phase-lines}.  If the first-coordinate
+interval of a square is \([\ell,\ell+1)\), its assigned line at phase
+\(\tau\), away from \(\ell\bmod1\), has index
+\[
+ j(\tau)=\lceil \ell-\tau\rceil.
+\]
+Write \(n_j(\tau)\) for the number assigned to \(\tau+j\), and put
+\(C_j(\tau)=\lfloor H_\theta(\tau+j)\rfloor\).
+
+\begin{lemma}[Load jumps and edge-phase slots]
+\label{lem:kite-phase-slot-jumps}
+Suppose \(N=\sum_j C_j(\tau)=17\) throughout an open phase cell \(T\).
+Then no square edge has phase in \(T\), and
+\[
+ n_j(\tau)=C_j(\tau)\qquad(\tau\in T).
+\]
+Let \(T,T'\) be two selected such cells.  Traverse phase in the positive
+direction from the right endpoint of \(T\) to the left endpoint of \(T'\),
+and call that closed intervening arc \(G\).  If \(q_j\) is the number of
+left edges in the lifted arc \(G+j\), then
+\begin{equation}
+ C'_j-C_j=q_j-q_{j-1}.
+ \label{eq:kite-phase-slot-jump-recurrence}
+\end{equation}
+The finitely supported sequence \((q_j)\) is uniquely determined by the two
+load vectors.  Across phase one, \(C'_j\) in
+\eqref{eq:kite-phase-slot-jump-recurrence} means \(C^{\rm first}_{j+1}\).
+\end{lemma}
+
+\begin{proof}
+For every phase, the proof of
+Theorem~\ref{thm:kite-common-frame-phase-lines} gives
+\(n_j(\tau)\leq C_j(\tau)\).  The two sides sum to seventeen on \(T\), so
+equality holds term by term.  If \(q_j\) edges crossed at one phase in the
+interior of \(T\), their squares would move from line \(j+1\) to line \(j\).
+The load jump would be \(q_j-q_{j-1}\).  The capacity vector is constant in
+the phase cell, hence all these differences vanish.  Finite support forces
+every \(q_j\) to vanish.  Aggregating the same jump calculation along the
+arc between two selected cells proves
+\eqref{eq:kite-phase-slot-jump-recurrence}; starting with
+\(q_j=0\) far to the left proves uniqueness.
+\end{proof}
+
+There is a useful two-coordinate consequence.  Apply the lemma independently
+to first- and second-coordinate phases.  Its intervening arcs lift to closed
+coordinate intervals, called \emph{slots}; the lemma fixes the number
+of centers in each slot.  For an \(x\)-slot \(I\), a \(y\)-slot \(J\), and
+chosen minimizing cells \(T_a,T_b\), let \(p_a(I),p_b(J)\) be the assigned
+line indices.  Put
+\[
+ z_{IJ}=\#\{\hbox{centers in }I\times J\}.
+\]
+Then
+\begin{align}
+ \sum_J z_{IJ}&=q_I,&
+ \sum_I z_{IJ}&=q_J,
+ \label{eq:kite-phase-slot-marginals}\\
+ Z^{ab}_{pq}:=
+ \sum_{\substack{I:p_a(I)=p\\J:p_b(J)=q}}z_{IJ}&\leq1.
+ \label{eq:kite-phase-slot-cell-cap}
+\end{align}
+Indeed, two squares counted by the same \(Z^{ab}_{pq}\) would both contain
+the nonempty open rectangle \((T_a+p)\times(T_b+q)\).  Also \(z_{IJ}=0\)
+whenever \(I\times J\) misses the rotated allowed-center square
+\(K_\theta\).
+
+We now give the finite data used below.  Put
+\[
+ P=c+s,\qquad A_k=\frac{23}{5}P-k(P^2-1),
+\]
+and, on the present \(P\)-range, define
+\[
+ a_1=A_1/2-2,\quad a_2=A_2/2-2,\quad
+ a_3=A_3/2-2,\quad a_4=A_4/2-1,\qquad b_i=1-a_i.
+\]
+The two minimizing cells
+\[
+ T_0=(a_2,b_1),\qquad T_1=(a_1,b_2)
+\]
+exist throughout the middle sector.  Their slot table is
+\begin{center}
+\begin{tabular}{c@{\quad}c@{\quad}c@{\quad}c}
+\toprule
+slot & indices \(j\) & multiplicity & \((p_0,p_1)\)\\
+\midrule
+\(G^0_j=[b_1+\tfrac12+j,a_1+\tfrac12+j]\)
+  & \(-3,\ldots,1\) & \(1\) & \((j+1,j)\)\\
+\(G^1_j=[b_2+\tfrac12+j,a_2+\tfrac32+j]\)
+  & \(-3,\ldots,0\) & \(3\) & \((j+1,j+1)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the multiplicities total \(5+4\cdot3=17\).
+
+The phase order changes only when \(A_3+A_4=8\), or
+\[
+ 35P^2-46P+5=0,\qquad
+ P_{\mathrm{tr}}=\frac{23+\sqrt{354}}{35}=1.194711\ldots.
+\]
+Above this value there are two additional minimizing cells, and in the order
+\[
+ T_0=(a_3,b_4),\quad T_1=(a_2,b_1),\quad
+ T_2=(a_1,b_2),\quad T_3=(a_4,b_3)
+\]
+the complete slot table is
+\begin{center}
+\begin{tabular}{c@{\quad}c@{\quad}c}
+\toprule
+slot & indices \(j\) & \((p_0,p_1,p_2,p_3)\)\\
+\midrule
+\(G^0_j=[b_4+\tfrac12+j,a_2+\tfrac12+j]\)
+ & \(-2,\ldots,1\) & \((j+1,j,j,j)\)\\
+\(G^1_j=[b_1+\tfrac12+j,a_1+\tfrac12+j]\)
+ & \(-3,\ldots,1\) & \((j+1,j+1,j,j)\)\\
+\(G^2_j=[b_2+\tfrac12+j,a_4+\tfrac12+j]\)
+ & \(-3,\ldots,0\) & \((j+1,j+1,j+1,j)\)\\
+\(G^3_j=[b_3+\tfrac12+j,a_3+\tfrac32+j]\)
+ & \(-3,\ldots,0\) & \((j+1,j+1,j+1,j+1)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every multiplicity in this table is one, again totaling seventeen.  These
+tables are the unique solutions of
+\eqref{eq:kite-phase-slot-jump-recurrence}.
+
+\begin{theorem}[Phase-slot exclusion of the middle sector]
+\label{thm:kite-common-frame-phase-slot-middle}
+Let seventeen common-frame unit squares be contained in the side-\(23/5\)
+square.  Their reduced angle cannot lie in
+\[
+ \alpha\leq\theta\leq\beta,
+\]
+where \(\alpha,\beta\) are defined in
+\eqref{eq:kite-phase-alpha}--\eqref{eq:kite-phase-beta}.  Consequently every
+common-frame packing at a reduced angle \(0\leq\theta<\theta_0\) contains at
+most sixteen squares.
+\end{theorem}
+
+\begin{proof}
+Assume \(N=17\).  The phase-line bound and the displayed minimizing cells
+give the slot equations \eqref{eq:kite-phase-slot-marginals} and cell caps
+\eqref{eq:kite-phase-slot-cell-cap}.  It remains to show that this finite
+system is infeasible after the slots missing \(K_\theta\) are removed.
+
+For auditability, here are the three integer Farkas charges.  A symbol
+\([ab:pq]\) means coefficient \(-1\) on the cell cap
+\(Z^{ab}_{pq}\leq1\), unless a coefficient \(-2\) is written.  In the first
+two rows every \(x\)-slot equation has coefficient \(1\).
+\begin{center}
+\begin{tabular}{c@{\quad}p{0.68\linewidth}}
+\toprule
+\(P\)-range & nonzero cell-cap charges\\
+\midrule
+\([P(\alpha),1.21]\) &
+\([00:\{1\}\!\times\!\{-2,-1,0\}]\),
+\([01:\{-2,-1,0\}^2]\),
+\([10:\{0,1\}\!\times\!\{1\}]\),
+\([11:\{-2,-1\}\!\times\!\{1\}]\).\\[2pt]
+\([1.21,1.243]\) &
+\([01:0,1]\), \([02:-1,1]\), \([03:-1,-2]\),
+\([10:1,0]\), \([13:-2,-2]\),
+\([20:\{(0,-1),(0,0),(0,1),(1,-1),(1,1)\}]\),
+\([22:\{(-1,-1),(-1,0)\}]\),
+\([23:\{(-2,-1),(-2,0)\}]\),
+\([30:0,-2]\), \([32:-1,-2]\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row charges all seventeen \(x\)-slot marginals against sixteen unit
+cell caps, so its right-hand side is \(17-16=1\).
+
+On \([1.243,P(\beta)]\), the nonzero marginal charges are
+\begin{align*}
+ x:\quad& G^0_{-2},G^0_1,G^2_{-3},G^2_0,G^3_{-3},G^3_0
+       &&\text{with weight }1,\\
+ &G^1_{-3},G^1_1&&\text{with weight }2,\\
+ y:\quad& G^1_{-3},G^1_1&&\text{with weight }1,\\
+ &G^1_{-1}&&\text{with weight }-1.
+\end{align*}
+Its cell-cap charges are
+\begin{align*}
+ &-2[02:-1,1]-2[23:1,0]
+ -[10:-2,-1]-[11:-2,-1]\\
+ &\hspace{2em}{}-[11:1,-1]-[12:-2,0]-[22:1,0]-[31:0,-2].
+\end{align*}
+The marginal total is eleven and the cell-cap total is \(-10\), again leaving
+right-hand side one.
+
+For each charge, the coefficient of every surviving variable \(z_{IJ}\) is
+nonpositive.  Multiplying the cell caps by their negative coefficients and
+adding the marginal equalities would therefore give
+\[
+ 1\leq \sum_{I,J} d_{IJ}z_{IJ}\leq0,
+ \qquad d_{IJ}\leq0,\quad z_{IJ}\geq0,
+\]
+a contradiction.  The only geometric work is verifying that a slot pair
+with positive formal coefficient misses \(K_\theta\).  The self-contained
+exact checker
+\path{scripts/check_s17_common_frame_phase_slots.py}
+performs this audit.  It uses rational interval arithmetic, with outward
+dyadic bounds for
+\[
+ c=\frac{P+\sqrt{2-P^2}}2,\qquad
+ s=\frac{P-\sqrt{2-P^2}}2,\qquad W=\frac{23}{5}-P.
+\]
+It regenerates both slot tables from the load vectors, checks every ray
+coefficient and its exact margin-one right side, and proves each forbidden
+slot rectangle lies beyond one of the four halfplanes defining
+\[
+ K_\theta=\{(x,y):|cx-sy|\leq W/2,\ |sx+cy|\leq W/2\}.
+\]
+The three ranges split into \(5+5+5\) rational interval leaves.  Their worst
+outward-certified separation margins are respectively
+\(3.71\cdot10^{-4}\), \(4.48\cdot10^{-4}\), and
+\(1.25\cdot10^{-3}\).  The checker also isolates the two algebraic
+endpoints and the phase-order transition.  At \(P(\alpha)\) the first
+two-cell gap is a point; at \(P(\beta)\) three four-cell gaps are points.
+Closed point slots are retained, so both endpoints are included.
+\end{proof}
+
+This coupling is still a phase-line argument, but no longer an unavoidable
+set count: it uses the consistency of one packing across several minimizing
+phases in both coordinates.
 
 \subsection{A complementary square-norm packing bound}
 
@@ -2212,12 +2439,13 @@ The only root in \([0,1]\) is
 \end{proof}
 
 Combining Corollaries~\ref{cor:kite-common-frame-phase-sectors} and
-\ref{cor:kite-common-frame-oler-sector}, the only reduced angles not yet
-excluded for a seventeen-square common-frame packing at side \(23/5\) are
+\ref{cor:kite-common-frame-oler-sector} with
+Theorem~\ref{thm:kite-common-frame-phase-slot-middle}, the only reduced
+angles not yet excluded for a seventeen-square common-frame packing at side
+\(23/5\) are
 \begin{equation}
- [\alpha,\beta]\ \cup\ [\theta_0,\gamma]
- = [10.409113\ldots^\circ,19.000443\ldots^\circ]
- \ \cup\
+ [\theta_0,\gamma]
+ =
  [23.073918\ldots^\circ,30.554166\ldots^\circ].
  \label{eq:kite-common-frame-remaining-windows}
 \end{equation}
@@ -2246,12 +2474,13 @@ need not have every face acute of area exactly \(1/2\).
 Corollary~\ref{cor:kite-columnar-stability-radius} handles perturbations
 after a global matching has been produced.  Corollaries
 \ref{cor:kite-common-frame-phase-sectors} and
-\ref{cor:kite-common-frame-oler-sector} also remove every common-frame angle
-outside the two windows in
+\ref{cor:kite-common-frame-oler-sector}, together with
+Theorem~\ref{thm:kite-common-frame-phase-slot-middle}, also remove every
+common-frame angle outside the single window in
 \eqref{eq:kite-common-frame-remaining-windows}, without a contact assumption.
 A completion still needs a quantitative local-to-global theorem producing
 the columnar matching from many near-equality faces, or a sharper treatment
-inside those two common-frame windows.  Proposition
+inside that common-frame window.  Proposition
 \ref{prop:kite-outward-right-corridor-charge} supplies an exact charge when a
 straight right corridor reaches its outward hull corner.  Proposition
 \ref{prop:kite-exact-convexification-charge} and
