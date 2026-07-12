@@ -192,7 +192,10 @@ alternative coupled to two wall Farkas inequalities and the sharp
 three-center perimeter bound.  The strong complete-line charge has only
 seventy-eight three-label transversals: thirty contain a central pair and
 the other forty-eight have an explicit cyclic description.  Every other
-three-owner core recruits a strong tilted owner outside itself.
+three-owner core recruits a strong tilted owner outside itself.  Combining
+the line and pressure charges also identifies forty core triples which
+recruit three distinct moderate owners; among the seventy-eight strong
+transversals, the unique such core is $\{2,5,12\}$.
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -7423,6 +7426,73 @@ statements follow by inspecting which disjoint pressure blocks meet the two
 central pairs.
 \end{proof}
 
+The complete-line and pressure charges can be combined rather than counted
+separately.  This is useful when the same outside owner can discharge
+several missing constraints.
+
+\begin{corollary}[A unified outside-owner blocker for a shallow core]
+\label{cor:domino-shallow-core-unified-blocker}
+At a generic exact maximizing phase of depth $0<r\leq\rho$, let $C$ be a
+balanced core.  For a finite family of label sets $\mathcal A$, write
+$\tau(\mathcal A)$ for its transversal number, with
+$\tau(\varnothing)=0$.  Define
+\begin{equation}\label{eq:domino-shallow-core-missing-family}
+\begin{aligned}
+ \mathcal F(C)={}&
+ \{L\in\{C_1,R_1,C_3,R_3\}:L\cap C=\varnothing\}\\
+ &\cup
+ \{E\in\{E_1,E_2,E_3,E_4\}:E\cap C=\varnothing\}.
+\end{aligned}
+\end{equation}
+Then
+\begin{equation}\label{eq:domino-shallow-core-unified-recruitment}
+ |H_1(r)\setminus C|\geq\tau(\mathcal F(C)).
+\end{equation}
+At a generic richer phase, the same statement holds after deleting from
+\eqref{eq:domino-shallow-core-missing-family} whichever pressure blocks are
+invalidated in
+Proposition~\ref{prop:domino-adaptive-depth-tilt-charges}.
+
+At a generic exact phase, in particular, each three-label set in the
+disjoint forty-element family
+\begin{equation}\label{eq:domino-forty-three-cores-recruit-three}
+ \bigcup_{j=1}^4\binom{E_j\cup\{5\}}3
+\end{equation}
+recruits at least three distinct owners outside itself into $H_1(r)$.  The
+only member of this family which already meets all four complete lines is
+\[
+ \{2,5,12\}.
+\]
+Thus even this core, which could contain the entire strong complete-line
+charge, forces three further moderately tilted owners.
+\end{corollary}
+
+\begin{proof}
+One has $H_2(r)\subset H_1(r)$.  If $C$ misses a complete line $L$, the
+$H_2(r)$ witness on $L$ is therefore a member of $H_1(r)\setminus C$.
+If $C$ misses a valid pressure block $E$, its $H_1(r)$ witness is likewise
+outside $C$.  Hence $H_1(r)\setminus C$ is a transversal of
+$\mathcal F(C)$, proving
+\eqref{eq:domino-shallow-core-unified-recruitment}.  The richer-phase
+version merely removes the invalidated requirements.
+
+If $C\in\binom{E_j\cup\{5\}}3$, it misses the other three pairwise-disjoint
+pressure blocks, so their witnesses are three distinct outside owners.
+Each five-element set $E_j\cup\{5\}$ contributes ten triples.  Since the
+four pressure blocks are disjoint and share only the adjoined label $5$,
+no triple belongs to two of these families; hence there are forty.
+
+For the final classification, $E_1\cup\{5\}$ has no label on $R_3$,
+$E_2\cup\{5\}$ has none on $R_1$, and $E_3\cup\{5\}$ has none on $C_3$.
+Within
+\[
+ E_4\cup\{5\}=\{2,3,4,5,12\},
+\]
+the only available labels on $C_1,C_3,R_3$ are respectively $5,2,12$.
+Thus the unique complete-line transversal in
+\eqref{eq:domino-forty-three-cores-recruit-three} is $\{2,5,12\}$.
+\end{proof}
+
 \begin{lemma}[Every label pair has a local antipodal-core model]
 \label{lem:domino-every-pair-local-antipodal-core}
 Let \(i\neq j\) be any two labels in the displayed seventeen-domino array,
@@ -10384,7 +10454,9 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   are indispensable rather than an artefact of the charge; a three-owner
   core has an exact phase- and center-free semialgebraic system, and the
   strong complete-line blocker leaves only 48 minimal triples plus 30
-  triples containing a central pair;
+  triples containing a central pair; a unified line--pressure blocker makes
+  forty core triples recruit three outside moderate owners, with
+  $\{2,5,12\}$ the unique such strong transversal;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -10472,7 +10544,11 @@ For a three-face core,
 Proposition~\ref{prop:domino-three-owner-phase-free-system} removes the phase
 and centers while preserving the full wall and separator constraints, and
 Corollary~\ref{cor:domino-three-core-strong-blocker} reduces the label sets
-which can contain all strong owners to seventy-eight explicit triples.
+which can contain all strong owners to seventy-eight explicit triples.  The
+unified blocker
+\eqref{eq:domino-shallow-core-unified-recruitment} further makes forty core
+triples recruit three outside moderate owners; the unique member among the
+seventy-eight strong transversals is $\{2,5,12\}$.
 The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
