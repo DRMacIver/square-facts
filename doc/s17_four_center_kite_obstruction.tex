@@ -1011,6 +1011,94 @@ change \(y_m-y_{m-1}\), but it cannot create two phases on the same line:
 that would leave a gap or overlap in the convex-hull slice.
 \end{proof}
 
+The acute hypothesis is doing real work.  A right equality face has both a
+vertical and a horizontal unit edge, so it can mediate a change of type.
+The smallest such switch is exact, but its first two forced continuations
+already collide.
+
+\begin{proposition}[Minimal right-face switch collision]
+\label{prop:kite-right-face-switch-collision}
+Fix one common frame and let \(0<t,r<1\).  In frame coordinates put
+\[
+ O=(0,0),\qquad U=(0,1),\qquad R=(1,0),
+ \qquad A=(-1,t),\qquad B=(r,-1).
+\]
+The five common-frame unit squares at these centers are pairwise
+interior-disjoint.  The three faces
+\[
+ AOU,\qquad OUR,\qquad ORB
+\]
+have area \(1/2\); the first is acute of type \(\mathrm V\), the middle
+face is right, and the last is acute of type \(\mathrm H\).  Thus this is
+the minimal three-face mechanism by which the type can switch.
+
+However, this three-face complex cannot occur inside a straight-line
+triangulation all of whose faces are non-obtuse, have area \(1/2\), and
+are center triangles of a pairwise interior-disjoint common-frame square
+packing.  Indeed, the faces on the other sides of \(AO\) and \(OB\) would
+be forced, and their two new centers would have
+\(\ell_\infty\)-distance less than one.
+\end{proposition}
+
+\begin{proof}
+Every displayed pair has common-frame \(\ell_\infty\)-distance at least
+one.  For the pairs not joined through one of the three displayed faces,
+\[
+ \lVert A-R\rVert_\infty=2,\qquad
+ \lVert U-B\rVert_\infty=2,\qquad
+ \lVert A-B\rVert_\infty=1+\max\{t,r\}>1.
+\]
+The three determinants have absolute value one.  After reflections,
+\(AOU\) is \(\mathrm V(t)\), \(ORB\) is \(\mathrm H(r)\), and \(OUR\)
+is the right triangle with vertices \((0,0),(0,1),(1,0)\).
+
+An acute \(\mathrm V\)-face and an acute \(\mathrm H\)-face cannot share
+an edge, by the disjoint edge-vector lists in
+Lemma~\ref{lem:kite-equality-face-faults}.  A shortest dual path which
+changes type must therefore contain a right face.  In a one-right-face
+path, the \(\mathrm V\)-face uses its vertical leg and the
+\(\mathrm H\)-face its horizontal leg; the two further vertices are
+distinct.  Hence three faces and five centers are necessary, and the
+displayed complex attains this minimum.
+
+The four points \(A,U,R,B\) form a strictly convex quadrilateral and \(O\)
+lies strictly inside it.  For example, along the boundary order
+\(A,U,R,B\), the oriented determinants with \(O\) are
+\[
+ -1,\qquad -1,\qquad -1,\qquad rt-1,
+\]
+all with the same strict sign.  Consequently \(AO\) and \(OB\) are
+interior edges in any triangulation containing the three displayed faces,
+and each must have a face on its other side.
+
+The nonaxial gluing classification in
+Lemma~\ref{lem:kite-equality-face-faults} forces the new center across
+\(AO\) to be
+\[
+ C=(-1,t-1),
+\]
+and, after swapping coordinates, forces the new center across \(OB\) to
+be
+\[
+ D=(r-1,-1).
+\]
+But
+\[
+ D-C=(r,-t),
+ \qquad
+ \lVert D-C\rVert_\infty=\max\{r,t\}<1.
+\]
+The squares at \(C,D\) would overlap, which proves the obstruction.
+\end{proof}
+
+Proposition~\ref{prop:kite-right-face-switch-collision} excludes a direct
+one-cell orthogonal change of fault direction.  It does not yet classify a
+longer corridor of right lattice faces between the two acute types.  Such a
+corridor is the remaining exact degeneracy if ``acute'' is weakened to
+``non-obtuse'' in
+Theorem~\ref{thm:kite-automatic-columnar-propagation}; no global cap for
+that case is asserted here.
+
 \begin{theorem}[Columnar contact-grid wall cap]
 \label{thm:kite-contact-lattice-wall-cap}
 Let \(L<8/\sqrt3\), and let a family of unit squares with common frame and
