@@ -115,6 +115,10 @@ physical squares to be low on all six linked boards.  A separate global
 core-chain argument forces one square to
 have reduced tilt at least \(9.6757\ldots^\circ\), and a second to have tilt
 at least \(3.3413\ldots^\circ\).
+Inside the surviving seventeen-domino incidence array, an exact Farkas
+identity excludes a five-owner wall-to-wall zigzag chart for every pair of
+remaining frame angles.  The unresolved issue is to force that signed chart,
+or finitely many equivalent charts, from the owner array itself.
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -159,8 +163,10 @@ owner boards can simultaneously make every owner low on at least one board,
 and five owners can be made low on those two boards and all four parity
 boards at once, but an exact abstract dimer cover survives the oblique
 incidence restrictions too.
-The missing ingredient is a theorem coupling either owner board to the
-owners' common frames, walls, or separating axes.
+One five-owner signed zigzag chart in that cover is now excluded by an exact
+linear certificate, but the hypotheses selecting that chart are not yet
+forced.  The missing ingredient is a theorem coupling either owner board to
+the owners' common frames, walls, or separating axes.
 Numerical motifs are evidence for the proposed completion, not an exhaustive
 classification.
 \end{minipage}}
@@ -2337,6 +2343,113 @@ abstract incidence countermodel, not a geometric packing, but it proves that
 the two lemmas and even \(H\leq2\) need at least one further geometric
 interaction.
 
+One such interaction can already be certified exactly inside this array.
+The following statement deliberately records its separator and miss-side
+choices as hypotheses; those choices have not yet been forced from the full
+array.
+
+\begin{lemma}[Five-owner zigzag chart obstruction]
+\label{lem:six-line-five-owner-zigzag}
+Put \(d=23/30\), \(L=6d=23/5\), and
+\[
+  P_{ij}=q+d(i,j).
+\]
+Let \(Q_0,Q_{15},Q_4,Q_3,Q_1\) be unit squares with centers
+\(z_0,z_{15},z_4,z_3,z_1\), contained in \([0,L]^2\).  Suppose that
+\(Q_0,Q_{15},Q_4\) are axis-parallel.  Write
+\[
+ u_a=(\cos a,\sin a),\qquad v_b=(-\sin b,\cos b),
+ \qquad 0\leq a,b\leq\frac\pi4,
+\]
+where \(u_a\) is a frame normal of \(Q_3\) and \(v_b\) is a frame normal
+of \(Q_1\), and put
+\[
+ r_t=\frac{1+\cos t+\sin t}{2}.
+\]
+There is no configuration satisfying all of
+\begin{align*}
+ z_0\mathbin{\cdot}e_x&\geq\tfrac12,&
+ (z_{15}-z_0)\mathbin{\cdot}e_x&\geq1,&
+ z_4\mathbin{\cdot}e_x&\leq L-\tfrac12,\\
+ (P_{22}-z_{15})\mathbin{\cdot}e_x&\geq\tfrac12,&
+ (z_4-z_3)\mathbin{\cdot}u_a&\geq r_a,&
+ (z_3-P_{30})\mathbin{\cdot}u_a&\geq\tfrac12,\\
+ (z_1-z_4)\mathbin{\cdot}v_b&\geq r_b,&
+ (P_{42}-z_1)\mathbin{\cdot}v_b&\geq-\tfrac12,&
+ (z_3-P_{41})\mathbin{\cdot}u_a&\geq-\tfrac12.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Denote the nine left-minus-right margins by
+\begin{align*}
+ m_1&=z_0\mathbin{\cdot}e_x-\tfrac12,&
+ m_2&=(z_{15}-z_0)\mathbin{\cdot}e_x-1,\\
+ m_3&=L-\tfrac12-z_4\mathbin{\cdot}e_x,&
+ m_4&=(P_{22}-z_{15})\mathbin{\cdot}e_x-\tfrac12,\\
+ m_5&=(z_4-z_3)\mathbin{\cdot}u_a-r_a,&
+ m_6^-&=(z_3-P_{30})\mathbin{\cdot}u_a-\tfrac12,\\
+ m_6^+&=(z_3-P_{41})\mathbin{\cdot}u_a+\tfrac12,&
+ m_7&=(z_1-z_4)\mathbin{\cdot}v_b-r_b,\\
+ m_8&=(P_{42}-z_1)\mathbin{\cdot}v_b+\tfrac12.
+\end{align*}
+All are nonnegative.  Set
+\[
+ A=\cos(b-a),\qquad B=\cos b,\qquad C=\sin a.
+\]
+The vector identity
+\begin{equation}\label{eq:zigzag-vector-identity}
+ Bu_a-Cv_b=Ae_x
+\end{equation}
+cancels every center and the phase \(q\).  Direct expansion, using
+\(L=6d\) and \(d=23/30\), gives the two exact Farkas identities
+\begin{align}
+ A\sum_{i=1}^4m_i+B(m_5+m_6^-)+C(m_7+m_8)
+ &=K_-(a,b),\label{eq:zigzag-minus}\\
+ A\sum_{i=1}^4m_i+B(m_5+m_6^+)+C(m_7+m_8)
+ &=K_+(a,b),\label{eq:zigzag-plus}
+\end{align}
+where
+\begin{align*}
+ 30K_-(a,b)
+ &=\cos b\{25\cos a+16\sin a-30\}+2\sin a\sin b,\\
+ 30K_+(a,b)
+ &=\cos b\{2\cos a-7\sin a\}+2\sin a\sin b.
+\end{align*}
+All three coefficients \(A,B,C\) are nonnegative.  If
+\(\tan a\leq2/5\), then \(\tan b\leq1\) gives
+\[
+ \frac{30K_-}{\cos b}
+ \leq25\cos a+18\sin a-30<0.
+\]
+Indeed, the middle expression is increasing on this interval, and at
+\(\tan a=2/5\) it is
+\(161/\sqrt{29}-30<0\), since
+\(161^2<900\cdot29\).  If \(\tan a>2/5\), then
+\[
+ \frac{30K_+}{\cos b}
+ =2\cos a+(2\tan b-7)\sin a
+ \leq2\cos a-5\sin a<0.
+\]
+Thus one of \eqref{eq:zigzag-minus} and \eqref{eq:zigzag-plus} has a
+nonnegative left side and a negative right side, a contradiction.
+\end{proof}
+
+In the displayed owner array, the labels in this lemma own respectively
+the vertical dominoes through
+\[
+ (P_{01},P_{02}),\quad(P_{12},P_{13}),\quad
+ (P_{51},P_{52}),\quad(P_{40},P_{41}),\quad(P_{42},P_{43}).
+\]
+The wall inequalities and the two hit-side inequalities in the lemma then
+have exactly the advertised geometric meanings.  The remaining assumptions
+select three frames and signed separating or miss sides.  Consequently
+Lemma~\ref{lem:six-line-five-owner-zigzag} is a rigorous terminal rule for
+that chart, not a proof that every realization of the abstract array enters
+the chart.  Its significance is that the first exact obstruction to this
+incidence survivor is linear after the separator choices: no continuous
+optimization remains.
+
 The second weighted phase has additional topology.  A square which can miss
 the six-line lattice determines a small rectangle in the phase torus; a
 minimizing one-defect phase either lies close to a large simultaneous loss of
@@ -4278,8 +4391,8 @@ skeleton, not on all square coordinates and angles.  A rigorous cell treatment
 can use interval bounds on displacement directions and radii.  Many branches
 should then die because a short owner cycle has no common frame, without
 introducing all neighbouring orientation variables.  The exact local stress
-certificate already committed for the dominant structured core can serve as
-a second terminal rule when a branch enters that chart.
+certificate in Lemma~\ref{lem:six-line-five-owner-zigzag} can serve as a
+second terminal rule when a branch enters that chart.
 
 Two cautions are essential.
 \begin{itemize}
@@ -4350,6 +4463,9 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   of a singleton cannot each coalesce into one owner;
   \item an exact sign obstruction for owners of opposite cell edges and a
   five-owner capacity for each fixed horizontal or vertical domino slot;
+  \item an exact Farkas certificate excluding a five-owner wall-to-wall
+  zigzag chart inside the surviving seventeen-domino incidence array, while
+  leaving open whether the needed signed separator chart is forced;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
