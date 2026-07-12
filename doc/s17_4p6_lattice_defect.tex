@@ -164,6 +164,11 @@ diagonals, would both have to use the same transverse axis of \(Q_4\), with
 incompatible signs.  This eliminates all six exact-five charts.  Thus every
 realization has either a \(23/600\)-shallow displayed point or at least six
 owners beyond \(\arcsin(1/20)\).
+The opposed-neighbour mechanism has a second, rotated occurrence at the top
+wall.  Adding both resulting four-label clauses to the pressure blocker
+reduces the exact-six branch to sixty products of twelve horizontal and five
+vertical triples; every product has at least three owners reaching
+\(\arcsin(1/10)\).
 For the shallow branch, maximizing the common depth over the two-dimensional
 phase cell gives a different finite reduction.  Either all thirty-four
 assigned incidences can be made \(23/600\)-deep, or two or three owner
@@ -253,7 +258,9 @@ is low.  A longitudinal pressed-wall arm would instead force
 \(q_x\leq297/600\); the only remaining transverse axis cannot separate
 \(Q_4\) simultaneously from its opposed low neighbours \(Q_3,Q_1\).
 Hence exact five is impossible, and the array alternative is now six tilts
-or a shallow point.  The shallow alternative can be rephased into a two- or three-owner
+or a shallow point.  The two opposed-neighbour clauses reduce exact six to
+sixty explicit product sets, none containing a central strong-tilt pair, so
+at least three owners reach \(\arcsin(1/10)\).  The shallow alternative can be rephased into a two- or three-owner
 Helly core with an exact balanced-face identity.  Four disjoint pressure
 blocks scale with its optimized depth, so a two-owner core recruits at least
 two additional tilted owners and a three-owner core at least one.  The
@@ -6158,7 +6165,7 @@ a vertical dimer whose two endpoints have owner-boundary depth at least
  M_C-M_B=d(e_x+\sigma e_y),
  \qquad \sigma\in\{-1,1\},
 \]
-and have respective \(x\)-coordinates \(q_x+5d\) and \(q_x+4d\).
+and have respective \(x\)-coordinates \(q_x+4d\) and \(q_x+5d\).
 Assume
 \[
  \operatorname{tilt}(B)\leq\eta_0,
@@ -6359,6 +6366,62 @@ For either sign of \(\epsilon\), one of these says \(s-2c>0\).  This is
 impossible because \(\tan\alpha_4<8/25<2\).
 \end{proof}
 
+\begin{corollary}[Two opposed-neighbour high-owner clauses]
+\label{cor:domino-two-opposed-neighbour-high-clauses}
+In the non-shallow branch, the high-owner set \(H\) meets both
+\begin{equation}\label{eq:domino-two-opposed-neighbour-high-clauses}
+ \{1,3,12,15\},
+ \qquad
+ \{6,7,8,9\}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Suppose first that \(Q_1,Q_3,Q_{12},Q_{15}\) are all low.  Apply
+Lemma~\ref{lem:domino-arbitrary-last-bottom-chain-floor} after the isometry
+\[
+ e_x'=-e_y,
+ \qquad e_y'=e_x,
+\]
+using \(A=Q_{12}(P_{04},P_{03})\),
+\(B=Q_{15}(P_{13},P_{12})\), and arbitrary
+\(C=Q_{11}(P_{23},P_{33})\).  As in the proof of
+Corollary~\ref{cor:domino-exact-five-right-wall-fork}, this gives
+\[
+ q_x>\frac{1251}{2500}.
+\]
+The right-wall calculation there uses only this phase inequality and the
+depth-\(\rho\) dimer \(Q_4(P_{51},P_{52})\); hence it gives
+\(\alpha_4<\arctan(8/25)\) without assuming that \(Q_4\) is high.
+Lemma~\ref{lem:domino-pressed-owner-opposed-low-neighbours} is then a
+contradiction.  This proves the first clause.
+
+For the second, suppose \(Q_6,Q_7,Q_8,Q_9\) are low.  Apply
+Lemma~\ref{lem:domino-arbitrary-last-bottom-chain-floor} directly with
+\[
+ A=Q_7(P_{00},P_{10}),
+ \qquad B=Q_6(P_{11},P_{21}),
+ \qquad C=Q_{15}(P_{12},P_{13})
+\]
+to obtain \(q_y>1251/2500\).  Thus the top displayed line has wall
+clearance
+\[
+ d-q_y<\frac{1997}{7500},
+\]
+and the coordinate-swapped wall calculation gives
+\(\alpha_{14}<\arctan(8/25)\) for
+\(Q_{14}(P_{25},P_{35})\).  After interchanging the coordinates and
+translating the local lattice indices one step along the wall, the opposed
+neighbours are exactly
+\[
+ Q_8(P_{14},P_{24}),
+ \qquad Q_9(P_{34},P_{44}).
+\]
+The coordinate-swapped form of
+Lemma~\ref{lem:domino-pressed-owner-opposed-low-neighbours} supplies the
+contradiction.
+\end{proof}
+
 \begin{theorem}[The exact-five high-owner branch is impossible]
 \label{thm:domino-exact-five-high-impossible}
 Under the non-shallow hypotheses of
@@ -6371,15 +6434,9 @@ cannot have cardinality five.
 
 \begin{proof}
 Every one of the six rows in
-Proposition~\ref{prop:domino-exact-five-high-sets} contains label \(4\) and
-omits labels \(1,3\).  Thus \(Q_1,Q_3\) are low.  The common-wall
-Corollary~\ref{cor:domino-exact-five-right-wall-fork} gives
-\[
- q_x>\frac{1251}{2500},
- \qquad \alpha_4<\arctan\frac8{25}.
-\]
-Lemma~\ref{lem:domino-pressed-owner-opposed-low-neighbours} supplies the
-contradiction.
+Proposition~\ref{prop:domino-exact-five-high-sets} omits all four labels
+\(1,3,12,15\), contradicting the first clause of
+Corollary~\ref{cor:domino-two-opposed-neighbour-high-clauses}.
 \end{proof}
 
 \begin{corollary}[Six tilts or a shallow displayed vertex]
@@ -6391,9 +6448,84 @@ six distinct owners have reduced tilt greater than
 \end{corollary}
 
 \begin{proof}
-Corollary~\ref{cor:domino-exact-four-pressure-impossible} gives at least
-five such owners in the non-shallow branch, and
+Corollary~\ref{cor:domino-array-five-tilts-or-shallow} gives at least five
+such owners in the non-shallow branch, and
 Theorem~\ref{thm:domino-exact-five-high-impossible} excludes equality.
+\end{proof}
+
+\begin{proposition}[Sixty possible exact-six high sets]
+\label{prop:domino-exact-six-high-sets}
+Under the non-shallow hypotheses, suppose \(|H|=6\).  Then uniquely
+\[
+ H=X\mathbin{\dot\cup}V,
+ \qquad X\in\mathcal X_3,\quad V\in\mathcal V_3,
+\]
+where
+\begin{equation}\label{eq:domino-exact-six-horizontal-triples}
+\begin{aligned}
+\mathcal X_3=\{&
+ \{0,2,12\},\{0,3,12\},\{0,4,12\},\\
+&\{1,3,10\},\{1,3,12\},\{1,3,15\},\\
+&\{1,4,10\},\{1,4,12\},\{1,4,15\},\\
+&\{3,4,10\},\{4,10,12\},\{4,10,15\}\},
+\end{aligned}
+\end{equation}
+and
+\begin{equation}\label{eq:domino-exact-six-vertical-triples}
+ \mathcal V_3=\{
+ \{6,8,9\},\{7,8,9\},\{7,9,16\},
+ \{7,11,16\},\{7,14,16\}\}.
+\end{equation}
+Thus exactly \(12\cdot5=60\) label sets remain.  None contains either
+central pair \(\{2,15\}\) or \(\{6,11\}\), so at least three owners in
+every one of these charts have reduced tilt at least
+\(t_0=\arcsin(1/10)\).
+For the twenty-four products with
+\[
+\begin{aligned}
+X\in\{&\{0,3,12\},\{0,4,12\},\{1,3,10\},\{1,3,12\},\\
+      &\{1,4,10\},\{1,4,12\},\{3,4,10\},\{4,10,12\}\},\\
+V\in\{&\{7,8,9\},\{7,9,16\},\{7,14,16\}\},
+\end{aligned}
+\]
+at least four owners reach \(t_0\).
+\end{proposition}
+
+\begin{proof}
+Partition the labels into the disjoint grounds
+\[
+ \mathcal X=\{0,1,2,3,4,10,12,15\},
+ \qquad
+ \mathcal V=\{5,6,7,8,9,11,13,14,16\}.
+\]
+Every one of the twenty-eight pressure blocks and the fifteen sharp clauses
+in Proposition~\ref{prop:domino-nonshallow-sharp-high-clauses} lies wholly
+in one ground, as do the two new clauses
+\eqref{eq:domino-two-opposed-neighbour-high-clauses}.  Hence the blocker
+factors into its two ground restrictions.
+
+A direct finite blocker check gives the twelve three-element transversals
+of the horizontal restriction as exactly
+\eqref{eq:domino-exact-six-horizontal-triples}; there is no transversal of
+size two.  The five three-element transversals of the vertical restriction
+are exactly \eqref{eq:domino-exact-six-vertical-triples}, again with no
+two-element transversal.  For completeness, this can be checked simply by
+intersecting the five horizontal pressure pairs and six vertical pressure
+transversals listed in the proof of
+Proposition~\ref{prop:domino-exact-five-high-sets} with the sharp and
+opposed-neighbour clauses.  Since each ground needs at least three labels,
+a six-element global transversal has exactly three in each ground and is
+one of the displayed products.
+
+Inspection shows that no displayed product contains either central pair.
+If only two owners reached \(t_0\),
+Corollary~\ref{cor:domino-array-two-strong-tilts} would force one of those
+pairs.  Therefore at least three owners reach \(t_0\).
+In the final twenty-four products, \(H\) contains none of the four labels
+\(2,15,6,11\), which are exactly the labels lying on two of the complete
+lines in \eqref{eq:domino-adaptive-four-complete-lines}.  Every remaining
+label lies on at most one complete line, so four distinct \(t_0\)-owners are
+required there.
 \end{proof}
 
 \begin{remark}[Why the robust statement must retain the signed chart]
@@ -9354,7 +9486,10 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   longitudinal arm cap \(q_x\leq297/600\) then forces the opposed low
   neighbours \(Q_3,Q_1\) to share an impossible transverse separator of
   \(Q_4\), eliminating exact five and strengthening the alternative to six
-  tilts or a shallow point;
+  tilts or a shallow point; the rotated top-wall occurrence adds a second
+  opposed-neighbour clause, and together they leave exactly sixty
+  exact-six product sets, each with at least three
+  \(\arcsin(1/10)\)-tilted owners;
   \item a phase-centred reduction of the shallow branch: the assigned-depth
   regions are seventeen explicit frame rectangles, planar Helly leaves an
   obstruction on two or three owners, and the active faces satisfy an exact
@@ -9422,6 +9557,10 @@ of \(Q_4\) cannot separate it from both opposed low neighbours \(Q_3,Q_1\).
 Thus exact five is impossible, and the displayed array forces either a
 \(23/600\)-shallow point or at least six owners beyond
 \(\arcsin(1/20)\).
+If exactly six owners leave that sector, the two opposed-neighbour clauses
+and the earlier sharp blocker factor the possibilities into the sixty
+products in Proposition~\ref{prop:domino-exact-six-high-sets}; every one
+has at least three owners at \(\arcsin(1/10)\).
 On the shallow side, maximizing the common assigned depth now leaves a
 balanced two- or three-owner Helly core rather than an arbitrary shallow
 point.  The exact center-stress identity
