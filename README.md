@@ -239,9 +239,9 @@ For conditional half-plane domains, `certify-unavoidable` also accepts
 `--y-minus-x-min d`.  The resulting
 `halfplane_unavoidable_set_v1` artifact is deliberately not an atlas source.
 Use `--coverage-half-width r` with `r < 0.5` when the application needs each
-hit to lie strictly inside the packed square.  The exact four-point
-certificate for the triangular cap above the centered five-square diagonal
-barrier is replayed by:
+hit to lie strictly inside the packed square.  The four-point certificate for
+the narrow triangular cap and the seven-point certificate for the largest cap
+beside a translated five-square diagonal barrier are replayed by:
 
 ```bash
 make verify-s17-diagonal-cap

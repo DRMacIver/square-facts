@@ -80,6 +80,12 @@ verify-s17-diagonal-cap:
 		--coverage-half-width 0.495 \
 		--max-nodes 10000000 \
 		--max-depth 80
+	$(CARGO) run --release --package square-packing-tools --bin certify-unavoidable -- \
+		s_witnesses/unavoidable_inputs/s17-diagonal-large-cap-seven-point.json \
+		--y-minus-x-min 0.3497 \
+		--coverage-half-width 0.49 \
+		--max-nodes 10000000 \
+		--max-depth 80
 
 literature-sources:
 	scripts/fetch_literature_sources.sh $(LITERATURE_SOURCE_DIR)

@@ -1,0 +1,35 @@
+{
+  "a": 4.6,
+  "b": 4.6,
+  "source": "seven-point strict-interior hitting set for the largest cap beside a translated exact 45-degree five-square barrier",
+  "points": [
+    {
+      "x": 1.510,
+      "y": 3.638
+    },
+    {
+      "x": 0.897,
+      "y": 2.250
+    },
+    {
+      "x": 2.934,
+      "y": 3.933
+    },
+    {
+      "x": 1.572,
+      "y": 2.872
+    },
+    {
+      "x": 0.737,
+      "y": 3.647
+    },
+    {
+      "x": 2.074,
+      "y": 3.620
+    },
+    {
+      "x": 0.856,
+      "y": 2.927
+    }
+  ]
+}

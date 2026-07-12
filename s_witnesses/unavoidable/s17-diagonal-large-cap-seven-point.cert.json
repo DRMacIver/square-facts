@@ -1,0 +1,20 @@
+{
+  "certificate_kind": "halfplane_unavoidable_set_v1",
+  "method": "interval_halfplane_unavoidable_inari",
+  "valid": true,
+  "input": "s_witnesses/unavoidable_inputs/s17-diagonal-large-cap-seven-point.json",
+  "scale": 100,
+  "a": "4.6",
+  "b": "4.6",
+  "strict_below_a_index": 459,
+  "strict_below_b_index": 459,
+  "upper_bound": 7,
+  "point_count": 7,
+  "source": "seven-point strict-interior hitting set for the largest cap beside a translated exact 45-degree five-square barrier",
+  "nodes": 6723,
+  "covered_boxes": 2651,
+  "infeasible_boxes": 711,
+  "max_depth_seen": 29,
+  "y_minus_x_min": "0.3497",
+  "coverage_half_width": "0.49"
+}
