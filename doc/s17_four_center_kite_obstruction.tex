@@ -67,7 +67,9 @@ quantified signed branch switch, or failure of the endpoint companions.
 In the exact straight \(45^\circ\) chart, even an arbitrarily translated path
 becomes a barrier: two interval-certified cap transversals prove that the
 entire packing then has at most sixteen squares (and at most thirteen when
-the path is centered).  Independently, low-area
+the path is centered).  The centered conclusion is robust: it still gives
+thirteen when the five centers bend or gap by \(0.003\) and their frames turn
+by \(0.001\) radian.  Independently, low-area
 Delaunay faces admit an acyclic long-edge ascent: every step raises the
 squared longest-edge length by more than one and the total area deficit
 telescopes to the terminal edge.  An exact flattened counterexample shows
@@ -3808,8 +3810,8 @@ outsider lies in one of the two triangular caps
  \label{eq:kite-lower-triangular-cap}
 \end{align}
 
-Four rational points strictly hit every unit square contained in the narrow
-cap \(y-x\geq1/\sqrt2\):
+Four rational points strictly hit every unit square contained in the larger
+cap \(y-x\geq139/200\):
 \[
 \begin{split}
  &(1.915,3.809),\qquad (1.175,3.235),\\
@@ -3818,15 +3820,10 @@ cap \(y-x\geq1/\sqrt2\):
 \]
 More precisely, conservative interval enumeration proves that every such
 square contains one of these points with both square-frame coordinates at
-most \(0.495<1/2\) in absolute value.  The enumeration uses the slightly
-larger cap with
-\[
- y-x\geq d_0=0.7071067811865475<\frac1{\sqrt2};
-\]
-the strict comparison is certified by
-\(1-2d_0^2=6.90160100604875\cdot10^{-17}>0\).
-It covers the full center--angle configuration space in \(9003\) interval
-boxes.  The input and certificate are
+most \(0.495<1/2\) in absolute value.  This is a genuine geometric reserve:
+\(139/200=0.695<1/\sqrt2\), rather than merely a rounding reserve at the
+exact diagonal.  It covers the full center--angle configuration space in
+\(10669\) interval boxes.  The input and certificate are
 \begin{center}
 \path{s_witnesses/unavoidable_inputs/s17-diagonal-cap-four-point.json},\\
 \path{s_witnesses/unavoidable/s17-diagonal-cap-four-point.cert.json}.
@@ -3868,6 +3865,197 @@ the four-point set and the lower by the seven-point set; if \(r\leq0\), the
 roles reverse.  Thus the two caps contain at most eleven squares in total,
 and the whole packing has at most \(5+4+7=16\) squares.  When \(r=0\), both
 caps use the four-point certificate, recovering the sharper centered bound
+\(5+4+4=13\).
+\end{proof}
+
+The \(0.495\) strict hitting margin and the enlarged cap leave enough room
+to keep the barrier after small gaps, bends, and frame turns.  The following
+elementary section estimate is the geometric input.  Here \(h_Q(n)\) denotes
+the support function of a centered square \(Q\).
+
+\begin{lemma}[Horizontal sections of a unit square]
+\label{lem:kite-unit-square-horizontal-sections}
+Let \(Q\) be a centered unit square, put \(r=h_Q(e_v)\), and write its
+horizontal section at height \(y\geq0\) as
+\[
+ Q\cap\{v=y\}=[L(y),R(y)]\times\{y\}.
+\]
+If \(0<h\leq1/2\) and \(0\leq y\leq r-h\), then
+\[
+ R(y)-L(y)\geq2h.
+\]
+Moreover, with
+\[
+ H_+=h_Q(e_u+e_v),\qquad H_-=h_Q(-e_u+e_v),
+\]
+one has
+\[
+ H_++R(y)+y\geq1,
+ \qquad
+ H_--L(y)+y\geq1.
+ \label{eq:kite-square-section-wall-links}
+\]
+\end{lemma}
+
+\begin{proof}
+By square symmetries, write its reduced frame angle as
+\(0\leq\phi\leq\pi/4\), and put \(c=\cos\phi\), \(s=\sin\phi\).
+Thus \(c\geq s\geq0\),
+\[
+ r=\frac{c+s}{2},\qquad d=\frac{c-s}{2}.
+\]
+For \(0\leq y\leq d\), the section length is \(1/c\), which is at least
+\(1\geq2h\).  For \(d\leq y\leq r\), its length is
+\[
+ \frac{r-y}{sc}\geq2(r-y)\geq2h.
+\]
+This proves the first assertion, with the case \(s=0\) understood by
+continuity.
+
+In the same reduced chart \(H_+=H_-=c\).  Substitution of the two linear
+formulas for \(L(y)\) and \(R(y)\) proves
+\eqref{eq:kite-square-section-wall-links}.  For completeness, on the
+central piece both left sides are at least
+\(c+1/(2c)>1\).  On the upper piece the first has the same lower bound,
+while the second decreases with \(y\) and at \(y=r\) is \(c+s\geq1\).
+Reflection in the \(v\)-axis interchanges the two inequalities.
+\end{proof}
+
+\begin{proposition}[A robust diagonal barrier]
+\label{prop:kite-robust-diagonal-barrier}
+Use the container-centered coordinates
+\[
+ u=\frac{x+y-23/5}{\sqrt2},\qquad v=\frac{y-x}{\sqrt2}.
+\]
+Suppose a packing contains five squares \(P_0,\ldots,P_4\) whose centers
+\((t_i,w_i)\) and frames satisfy
+\[
+ \left|t_i-(i-2)\right|\leq\frac3{1000},\qquad
+ |w_i|\leq\frac3{1000},\qquad
+ |\alpha_i|\leq\frac1{1000}.
+ \label{eq:kite-robust-barrier-neighborhood}
+\]
+Here \(\alpha_i\) is the frame angle from the \(u,v\) axes, modulo a
+quarter-turn.  The center bounds are absolute in the displayed
+container-centered chart; no row translation is optimized away.  Then the
+whole packing has at most thirteen squares.
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+ \eta=\frac1{1000},\qquad
+ \epsilon=\frac3{1000},\qquad
+ \beta=\frac{99}{200},\qquad
+ \rho=\frac{\cos\eta-\sin\eta}{2}.
+\]
+Every \(P_i\) contains the axis-parallel square of half-side \(\rho\)
+centered at \((t_i,w_i)\).  Indeed, on this inner square the absolute
+projection onto either frame axis is at most
+\[
+ \rho(\cos\eta+\sin\eta)
+ =\frac{\cos(2\eta)}2\leq\frac12.
+\]
+The elementary bounds \(\cos\eta>1-\eta^2/2\) and
+\(\sin\eta<\eta\) give
+\[
+ \rho>\frac{1997999}{4000000},\qquad
+ h:=\rho-\beta>\frac{17999}{4000000}>0.
+ \label{eq:kite-robust-barrier-rho-reserve}
+\]
+In particular,
+\[
+ t_{i+1}-t_i\leq1+2\epsilon=1.006
+ <4\rho-2\beta,
+ \label{eq:kite-robust-barrier-overlap}
+\]
+because the last quantity is greater than \(1.007999\).
+
+Fix the frame of an outsider \(Q\), center it at the origin, and put
+\(r=h_Q(e_v)\).  Its allowed center domain is the diamond
+\(|u|+|v|\leq a\), \(a=23/(5\sqrt2)\), eroded by \(Q\).  The centers which
+would make \(Q\) meet the inner square of \(P_i\) form the Minkowski body
+\[
+ K_i=(t_i,w_i)+[-\rho,\rho]^2+Q.
+\]
+We show directly that these five bodies cover every allowed center between
+the two cap levels.  This configuration-space argument is what permits the
+physical path squares to be slightly gapped and bent.
+
+Put \(w_-=\min_iw_i\), and consider a height
+\[
+ 0\leq v\leq w_-+\beta+r.
+\]
+Choose the common square-section height
+\[
+ y=\max\{0,v-w_--\rho\}.
+\]
+Then \(0\leq y\leq r-h\), and for every \(i\)
+\[
+ p_i:=v-w_i-y\in[-\rho,\rho].
+\]
+If \(y=0\), this follows from \(v\leq w_-+\rho\) and
+\(|w_i|\leq\epsilon<\rho\).  If \(y>0\), then
+\(p_i=w_-+\rho-w_i\), and the total \(w\)-spread is at most
+\(2\epsilon<2\rho\).
+
+Write \(Q\cap\{v=y\}=[L(y),R(y)]\times\{y\}\).  At height \(v\), the body
+\(K_i\) therefore contains the interval
+\[
+ I_i=[t_i-\rho+L(y),t_i+\rho+R(y)].
+\]
+Lemma~\ref{lem:kite-unit-square-horizontal-sections} and
+\eqref{eq:kite-robust-barrier-overlap} show that consecutive intervals
+overlap strictly:
+\[
+ |I_i|\geq2\rho+2h=4\rho-2\beta
+ >t_{i+1}-t_i.
+\]
+Thus their union is one interval.
+
+It remains to check that this interval reaches both walls of the allowed
+center domain.  Containment of \(Q+(u,v)\) in the diamond gives
+\[
+ -a+v+H_-\leq u\leq a-v-H_+.
+\]
+By \eqref{eq:kite-square-section-wall-links}, the right endpoint of
+\(I_4\) exceeds the latter wall bound by at least
+\[
+ t_4+\rho-a+(v-y)+1>0,
+\]
+and the former wall bound exceeds the left endpoint of \(I_0\) by at least
+\[
+ -t_0+\rho-a+(v-y)+1>0.
+\]
+Here \(v-y\geq0\), \(t_4,-t_0\geq1.997\), and
+\(a<163/50\); the last comparison follows from
+\(52900<53138=2\cdot163^2\).  All wall and interval overlaps have strict
+reserve.  Hence every allowed center at these heights lies in the interior
+of some \(K_i\), which would make the two square interiors overlap.
+
+We have proved that an outsider whose center has \(v\geq0\) must satisfy
+\[
+ \min_{z\in Q}v(z)>w_-+\beta\geq\beta-\epsilon.
+\]
+Reflection gives, for every outsider whose center has \(v\leq0\),
+\[
+ \max_{z\in Q}v(z)<w_+-\beta\leq-\beta+\epsilon,
+ \qquad w_+=\max_iw_i.
+\]
+Consequently every outsider is contained in one of the two caps
+\[
+ y-x\geq\sqrt2(\beta-\epsilon)
+ \quad\hbox{or}\quad
+ x-y\geq\sqrt2(\beta-\epsilon).
+\]
+Both are contained in the certified \(139/200\) caps, since
+\[
+ \sqrt2(\beta-\epsilon)=\frac{123\sqrt2}{250}
+ >\frac{139}{200};
+\]
+after squaring, the strict comparison is
+\(484128>483025\).  The four-point transversal therefore limits each cap
+to four outsiders.  Together with \(P_0,\ldots,P_4\), the total is at most
 \(5+4+4=13\).
 \end{proof}
 
