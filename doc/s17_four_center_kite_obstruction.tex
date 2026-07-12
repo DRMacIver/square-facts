@@ -64,9 +64,10 @@ the one-upper-companion escape is confined to an explicit middle-angle,
 near-vertical branch.  Thus, once a four-edge transmitted chart is extracted
 from a five-core chain, it can escape only through a long adjacent edge, a
 quantified signed branch switch, or failure of the endpoint companions.
-In the exact centered straight \(45^\circ\) chart, the path becomes a barrier:
-an interval-certified four-point cap transversal proves that the entire
-packing then has at most thirteen squares.  Independently, low-area
+In the exact straight \(45^\circ\) chart, even an arbitrarily translated path
+becomes a barrier: two interval-certified cap transversals prove that the
+entire packing then has at most sixteen squares (and at most thirteen when
+the path is centered).  Independently, low-area
 Delaunay faces admit an acyclic long-edge ascent: every step raises the
 squared longest-edge length by more than one and the total area deficit
 telescopes to the terminal edge.  An exact flattened counterexample shows
@@ -3540,11 +3541,12 @@ conflict edges; no endpoint-local companion theorem can finish the argument.
 There is nevertheless a strong global conclusion in the exact straight
 subchart.
 
-\begin{proposition}[An exact diagonal transmitted barrier]
+\begin{proposition}[A translated exact diagonal barrier]
 \label{prop:kite-exact-diagonal-barrier}
 Suppose a packing in the side-\(23/5\) square contains five common
-\(45^\circ\)-frame squares which touch edge-to-edge in a centered straight
-row.  Then the whole packing has at most thirteen squares.
+\(45^\circ\)-frame squares which touch edge-to-edge in a straight row.
+Then the whole packing has at most sixteen squares.  If the row is centered
+in the container, the packing has at most thirteen squares.
 \end{proposition}
 
 \begin{proof}
@@ -3558,24 +3560,40 @@ The container is the diamond
 \[
  |u|+|v|\leq a,\qquad a=\frac{23}{5\sqrt2},
 \]
-and the five path squares have union
+and write the union of the five path squares as
 \[
- R=[-5/2,5/2]\times[-1/2,1/2].
+ R=[t-5/2,t+5/2]\times[r-1/2,r+1/2].
 \]
+Containment of the four corners of this rectangle is exactly
+\begin{equation}
+ |t|+|r|\leq\delta:=a-3.
+ \label{eq:kite-translated-barrier-room}
+\end{equation}
 
 We first show that every other square lies wholly above or wholly below
-\(R\).  Let \(Q\) have center \((u_0,v_0)\), and suppose \(v_0\geq0\).
-Apply the separating-axis theorem to \(Q\) and the rectangle \(R\).
+\(R\).  Let \(Q\) have center \((u_0,v_0)\), put
+\[
+ U=u_0-t,\qquad V=v_0-r,
+\]
+and first suppose \(V\geq0\).  Apply the separating-axis theorem to \(Q\)
+and the rectangle \(R\).
 A horizontal separator would require
 \[
- |u_0|\geq\frac52+r_Q(e_u)\geq3.
+ |U|\geq\frac52+r_Q(e_u)\geq3.
 \]
-This is impossible: containment of \(Q\), together with its inradius, gives
+This is impossible.  Containment of \(Q\), together with its inradius, gives
 \[
  |u_0|+|v_0|\leq a-\frac1{\sqrt2}<3.
 \]
-A vertical separator necessarily puts \(Q\) above \(R\), which is the desired
-conclusion.
+Consequently, using \eqref{eq:kite-translated-barrier-room},
+\[
+ |U|\leq |u_0|+|t|
+ \leq a-\frac1{\sqrt2}+\delta
+ =2a-3-\frac1{\sqrt2}<3.
+\]
+The last strict inequality is equivalent, after squaring, to
+\(1681<1800\).  A vertical separator necessarily puts \(Q\) above \(R\),
+which is the desired conclusion.
 
 It remains to rule out a separator belonging to \(Q\).  Sign that frame axis
 from \(R\) toward \(Q\), write it as \(q=(\xi,\eta)\), and put
@@ -3584,45 +3602,58 @@ from \(R\) toward \(Q\), write it as \(q=(\xi,\eta)\), and put
 \]
 The separator inequality is
 \begin{equation}
- q\mathbin{\cdot}(u_0,v_0)
+ q\mathbin{\cdot}(U,V)
  \geq\frac52X+\frac12Y+\frac12.
  \label{eq:kite-cap-frame-separator}
 \end{equation}
 Exact containment in the diamond gives
+\(|u_0|+|v_0|\leq a-\max(X,Y)\).  Hence
 \begin{equation}
- |u_0|+v_0\leq a-\max(X,Y).
+ |U|+V\leq A-\max(X,Y),
+ \qquad A:=a+|t|-r\leq a+\delta=2a-3.
  \label{eq:kite-cap-frame-containment}
 \end{equation}
 If \(Q\) were not wholly above \(R\), then
 \[
- v_0<\frac{1+X+Y}{2}.
+ V<\frac{1+X+Y}{2}.
 \]
 When \(\eta\geq0\) and \(Y\geq X\), substituting these two upper bounds into
 the left side of \eqref{eq:kite-cap-frame-separator} leaves the strictly
 positive deficit
 \[
- X(3-a+X+Y),
+ X(3-A+X+Y),
 \]
 apart from \(X=0\), which is the already handled vertical separator.  When
 \(X>Y\), it leaves at least
 \[
- X\{X-(a-5/2)\}+\frac{Y+1}{2}>0;
+ X\{X-(A-5/2)\}+\frac{Y+1}{2}>0.
 \]
-indeed \(a-5/2<1\), so the first term is at least \(-1/4\).
 If \(\eta<0\), dropping its nonpositive contribution gives the same latter
-bound.  Thus no square-frame separator is possible.  We have proved
+lower bound, also when \(Y\geq X\).  Both deficits are positive uniformly in
+the translation.  Indeed,
 \[
- \min_{z\in Q}v(z)\geq\frac12.
+ 3-A+X+Y\geq7-2a>0,
 \]
-Reflection handles \(v_0\leq0\), and \(v_0=0\) cannot occur.  Hence every
-outsider lies in one of the two triangular caps; the upper one is
-\begin{equation}
- 0\leq x,y\leq\frac{23}{5},
- \qquad y-x\geq\frac1{\sqrt2}.
- \label{eq:kite-upper-triangular-cap}
-\end{equation}
+and, since \(A-5/2\leq2a-11/2<51/50\), the second displayed deficit is
+larger than
+\[
+ -\frac14\left(\frac{51}{50}\right)^2+\frac12>0.
+\]
+Thus no square-frame separator is possible.  We have proved
+\[
+ \min_{z\in Q}v(z)\geq r+\frac12.
+\]
+Reflection handles \(V\leq0\), and \(V=0\) cannot occur.  Hence every
+outsider lies in one of the two triangular caps
+\begin{align}
+ y-x&\geq d_+:=\sqrt2\left(r+\frac12\right),
+ \label{eq:kite-upper-triangular-cap}\\
+ x-y&\geq d_-:=\sqrt2\left(\frac12-r\right).
+ \label{eq:kite-lower-triangular-cap}
+\end{align}
 
-Four rational points strictly hit every unit square contained in this cap:
+Four rational points strictly hit every unit square contained in the narrow
+cap \(y-x\geq1/\sqrt2\):
 \[
 \begin{split}
  &(1.915,3.809),\qquad (1.175,3.235),\\
@@ -3644,11 +3675,43 @@ boxes.  The input and certificate are
 \path{s_witnesses/unavoidable_inputs/s17-diagonal-cap-four-point.json},\\
 \path{s_witnesses/unavoidable/s17-diagonal-cap-four-point.cert.json}.
 \end{center}
-It is replayed by \texttt{make verify-s17-diagonal-cap}.
+Call this the four-point cap certificate.
+
+We also need the largest cap allowed by translation.  From
+\eqref{eq:kite-translated-barrier-room}, the smaller of \(d_+\) and \(d_-\)
+is at least
+\[
+ d_*:=\sqrt2(1/2-\delta)=\frac7{\sqrt2}-\frac{23}{5}>0.3497.
+\]
+For the strict comparison, it is enough to note that
+\[
+ 49-2\left(\frac{49497}{10000}\right)^2
+ =\frac{46991}{50000000}>0.
+\]
+The following seven rational points strictly hit every unit square in the
+slightly larger cap \(y-x\geq0.3497\):
+\[
+\begin{gathered}
+ (1.510,3.638),\quad(0.897,2.250),\quad(2.934,3.933),\quad
+ (1.572,2.872),\\
+ (0.737,3.647),\quad(2.074,3.620),\quad(0.856,2.927).
+\end{gathered}
+\]
+Here interval enumeration uses strict half-width \(0.49\) and covers the
+center--angle space in \(6723\) boxes.  Its input and certificate are
+\begin{center}
+\path{s_witnesses/unavoidable_inputs/s17-diagonal-large-cap-seven-point.json},\\
+\path{s_witnesses/unavoidable/s17-diagonal-large-cap-seven-point.cert.json}.
+\end{center}
+Both cap certificates are replayed by
+\texttt{make verify-s17-diagonal-cap}.
 
 Because the hits lie in square interiors, one point cannot hit two squares
-of an interior-disjoint packing.  Each cap therefore contains at most four
-squares.  Together with the five-square barrier, this gives
+of an interior-disjoint packing.  If \(r\geq0\), then the upper cap is hit by
+the four-point set and the lower by the seven-point set; if \(r\leq0\), the
+roles reverse.  Thus the two caps contain at most eleven squares in total,
+and the whole packing has at most \(5+4+7=16\) squares.  When \(r=0\), both
+caps use the four-point certificate, recovering the sharper centered bound
 \(5+4+4=13\).
 \end{proof}
 
