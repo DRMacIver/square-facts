@@ -51,7 +51,10 @@ windows.  A straight right-face corridor has a length-independent terminal
 defect: its outward corner is either area-heavy or obtuse.  A clean diagonal
 hull interruption of length \(k\) has an exact convexification charge at
 least \(k/2\); at side \(4.6\), its coordinate span forces \(k\leq3\).
-The remaining
+Finally, a centered-intersection hull inequality excludes every terminal
+triangulation made entirely of non-obtuse area-half faces above the exact
+reduced angle \(27.881886\ldots^\circ\), including right-face
+interruptions.  The remaining
 global target must force the exact or near-exact branch, or charge the right,
 obtuse, long-edge, and area-heavy faces, while retaining the
 orientation-dependent wall supports.
@@ -1381,6 +1384,326 @@ an explicit area charge.  A general right component can still have several
 staircase interfaces or meet the hull without the two clean endpoint caps,
 and those cases remain open.
 
+\begin{lemma}[A centered-intersection hull bound]
+\label{lem:kite-centered-intersection-hull}
+Fix \(0\leq\theta<\pi/4\), put
+\[
+ c=\cos\theta,\qquad s=\sin\theta,
+\]
+and let \(K\) be a side-\(W\) square rotated through \(-\theta\) relative
+to the coordinate axes.  Let \(H\subseteq K\) be a two-dimensional convex
+polygon, and write
+\[
+ q=M_\infty(\partial H)
+   :=\sum_{e\subset\partial H}\lVert e\rVert_\infty.
+\]
+If
+\begin{equation}
+ q\geq2W(c+s),
+ \label{eq:kite-centered-intersection-regime}
+\end{equation}
+then
+\begin{align}
+ \operatorname{area}(H)
+ &\leq
+ \frac{q^2}{8}
+ -\frac{(qc-2W)^2}{4\cos(2\theta)}
+ \label{eq:kite-centered-intersection-q-form}\\
+ &=W^2-\frac{(4Wc-q)^2}{8\cos(2\theta)}.
+ \label{eq:kite-centered-intersection-deficit-form}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Make the linear change of coordinates
+\[
+ (x,y)\longmapsto(u,v)=(x+y,x-y).
+\]
+Its absolute Jacobian is two.  The identity
+\[
+ \lVert(x,y)\rVert_\infty
+ =\frac{|x+y|+|x-y|}{2},
+\]
+together with total variation around a convex boundary, gives
+\begin{equation}
+ q=\operatorname{width}_u(H)+\operatorname{width}_v(H).
+ \label{eq:kite-centered-intersection-width-sum}
+\end{equation}
+The image \(K'\) of \(K\) has vertices
+\[
+ (Wc,Ws),\quad(-Ws,Wc),\quad(-Wc,-Ws),\quad(Ws,-Wc),
+\]
+and hence has width \(2Wc\) in both the \(u\)- and \(v\)-directions.
+
+Put
+\[
+ X=\operatorname{width}_u(H),\qquad
+ Y=\operatorname{width}_v(H).
+\]
+The image of \(H\) lies in a translate of the axis-parallel
+\(X\)-by-\(Y\) rectangle \(R\).  For fixed \(X,Y\), the intersection
+area
+\[
+ z\longmapsto\operatorname{area}\bigl(K'\cap(R+z)\bigr)^{1/2}
+\]
+is concave on its support by the Brunn--Minkowski inequality: convex
+combinations of two intersections lie in the intersection at the
+corresponding convex combination of translations.  It is also even,
+because \(K'\) and the centered translate of \(R\) are centrally
+symmetric.  Thus the intersection area is largest when the two centers
+coincide.
+
+Use the centered rectangle and write its half-widths as
+\[
+ a=\frac X2,\qquad b=\frac Y2,\qquad
+ S=a+b=\frac q2,\qquad D=a-b.
+\]
+Since \(X,Y\leq2Wc\),
+\[
+ |D|\leq2Wc-S.
+\]
+The hypothesis \(S\geq W(c+s)\) therefore gives
+\begin{equation}
+ sS+c|D|
+ \leq sS+c(2Wc-S)
+ =2Wc^2-(c-s)S
+ \leq W.
+ \label{eq:kite-centered-intersection-cuts-fit}
+\end{equation}
+It also gives
+\[
+ x:=cS-W\geq0,
+\]
+because \(c(c+s)-1=s(c-s)\geq0\).
+
+Put
+\[
+ \alpha=c-s,\qquad\beta=c+s,\qquad
+ C=\alpha\beta=\cos(2\theta)>0.
+\]
+The four sides of \(K'\) have equations
+\[
+ \pm(\alpha u+\beta v)=W,
+ \qquad
+ \pm(-\beta u+\alpha v)=W.
+\]
+At the two kinds of rectangle corner, the excess beyond these lines is
+\[
+ E_-=x-sD,\qquad E_+=x+sD.
+\]
+When \(E_\pm>0\), the corresponding line cuts from that corner a right
+triangle of area \(E_\pm^2/(2C)\).  Inequality
+\eqref{eq:kite-centered-intersection-cuts-fit} says exactly that both
+intercepts lie on the two adjacent sides.  The inequalities
+\(a,b\leq Wc\) say that cuts from adjacent corners do not cross.
+Opposite corners have equal excess.  Consequently
+\begin{equation}
+ \operatorname{area}\bigl(K'\cap R\bigr)
+ \leq
+ S^2-D^2
+ -\frac{(x-sD)_+^2+(x+sD)_+^2}{C},
+ \label{eq:kite-centered-intersection-corner-cuts}
+\end{equation}
+where \(z_+=\max\{z,0\}\).
+
+If \(s|D|\leq x\), the right side of
+\eqref{eq:kite-centered-intersection-corner-cuts} is
+\[
+ S^2-\frac{2x^2}{C}-\frac{D^2}{C}.
+\]
+If \(s|D|>x\), only one positive part remains, and
+\[
+ CD^2+(x+s|D|)^2-2x^2>0.
+\]
+Thus in both cases the right side is at most
+\[
+ S^2-\frac{2x^2}{C},
+\]
+with its maximum at \(D=0\).  Substitute \(S=q/2\), divide by the
+Jacobian two, and obtain
+\eqref{eq:kite-centered-intersection-q-form}.  Expanding shows that
+\eqref{eq:kite-centered-intersection-deficit-form} is the same expression.
+\end{proof}
+
+\begin{corollary}[A high-angle cutoff for the terminal equality branch]
+\label{cor:kite-terminal-equality-angle-cutoff}
+Suppose seventeen pairwise interior-disjoint unit squares are contained in
+the side-\(23/5\) square, and their center set admits a straight-line
+triangulation every face of which is non-obtuse and has area \(1/2\).
+Then all squares have a common frame.  If \(\theta\in[0,\pi/4]\) is its
+reduced angle, then
+\[
+ \theta\leq\delta=27.881886\ldots^\circ,
+\]
+where
+\[
+ \delta=\arctan\tau
+\]
+and \(\tau\) is the unique root in \([1/2,1]\) of
+\begin{equation}
+ 25311849t^4-16156400t^3-13702702t^2
+ +17123600t-4814551=0.
+ \label{eq:kite-terminal-equality-tau-polynomial}
+\end{equation}
+It is isolated exactly by
+\[
+ \frac{529}{1000}<\tau<\frac{53}{100}.
+\]
+This conclusion concerns only the terminal area-half triangulation
+hypothesis; it is not an all-angle bound for arbitrary common-frame
+packings.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:kite-center-area-equality} gives a common frame on every
+face, and adjacency in the connected dual graph propagates that frame to
+all squares.  Every edge of every face is a contact in that frame.  This is
+explicit in the acute normal forms of
+Lemma~\ref{lem:kite-equality-face-faults}; in the right case, the two legs
+have length one and lie on the frame axes, so the hypotenuse has frame
+\(\ell^\infty\)-length one as well.
+
+Let \(q\) be the number of boundary vertices of the triangulation,
+including every triangulation vertex which is collinear with its neighbors
+on a side of the center hull \(H\).  Thus there are exactly \(q\) boundary
+edges between consecutive boundary vertices.  Euler's formula gives
+\[
+ \#\{\text{faces}\}=32-q,
+ \qquad
+ \operatorname{area}(H)=16-\frac q2.
+ \label{eq:kite-terminal-equality-area-q}
+\]
+Every boundary edge is a contact, so, with the same convention for
+collinear edges,
+\begin{equation}
+ M_\infty(\partial H)=q.
+ \label{eq:kite-terminal-equality-perimeter-q}
+\end{equation}
+
+All centers lie in the universal side-\(18/5\) center box.  Consecutive
+boundary centers have Euclidean distance at least one, while convex
+perimeter is monotone under inclusion.  Hence
+\[
+ q\leq\operatorname{perimeter}(H)\leq\frac{72}{5},
+ \qquad q\leq14.
+\]
+On the other hand, in the coordinates
+\((u,v)=(x+y,x-y)\), if \(X,Y\) are the two widths of \(H\), then
+\[
+ 2\operatorname{area}(H)\leq XY
+ \leq\frac{(X+Y)^2}{4}=\frac{q^2}{4}.
+\]
+Together with \eqref{eq:kite-terminal-equality-area-q}, this gives
+\[
+ q^2+4q-128\geq0,
+\]
+so the integer \(q\) lies in \(\{10,11,12,13,14\}\).
+
+Put
+\[
+ c=\cos\theta,\qquad s=\sin\theta,\qquad
+ p=c+s,\qquad W=\frac{23}{5}-p.
+\]
+In frame coordinates the allowed center region is a side-\(W\) square
+rotated through \(-\theta\).  Moreover,
+\[
+ 2Wp=2\left(\frac{23}{5}p-p^2\right)
+ \leq\frac{46\sqrt2}{5}-4<10;
+\]
+the quadratic is increasing for \(1\leq p\leq\sqrt2\), and the last
+inequality follows from \(23\sqrt2<35\).  Thus every possible \(q\)
+satisfies the regime
+\eqref{eq:kite-centered-intersection-regime}.
+
+Assume first that \(\theta<\pi/4\).  For \(q=10\),
+Lemma~\ref{lem:kite-centered-intersection-hull} and
+\eqref{eq:kite-terminal-equality-area-q} would require
+\begin{equation}
+ \left(12c+2s-\frac{46}{5}\right)^2
+ \leq6\cos(2\theta).
+ \label{eq:kite-terminal-equality-q10-condition}
+\end{equation}
+Put \(t=\tan\theta\).  Multiplication by \(1+t^2\) and rationalization
+against a positive factor show that the difference between the two sides
+of \eqref{eq:kite-terminal-equality-q10-condition} has the sign of
+\[
+ P_{10}(t)=
+ 4751556t^4-4478400t^3-3538488t^2+3201600t+509956.
+\]
+Indeed, before multiplication by the conjugate, the non-radical part is
+\[
+ \frac{5566+1200t+2366t^2}{25}>0,
+\]
+so that conjugate is strictly positive.
+Its degree-four Bernstein coefficients on \([0,1]\) are
+\[
+ 509956,\quad1310356,\quad1521008,\quad22312,\quad446224,
+\]
+all positive.  Hence \(q=10\) is impossible.
+
+For \(q=11\), the necessary condition is
+\begin{equation}
+ 2\left(13c+2s-\frac{46}{5}\right)^2
+ \leq37\cos(2\theta).
+ \label{eq:kite-terminal-equality-q11-condition}
+\end{equation}
+After the same positive-factor rationalization, its left side minus right
+side has the sign of the polynomial in
+\eqref{eq:kite-terminal-equality-tau-polynomial}; here the corresponding
+non-radical part is
+\[
+ \frac{11757+2600t+5357t^2}{25}>0.
+\]
+Its Bernstein
+coefficients on \([0,1/2]\) are
+\[
+ -4814551,\quad-2674101,\quad-\frac{13255163}{12},
+ \quad-\frac{2443705}{4},\quad-\frac{1855775}{16},
+\]
+so it is negative there.  On \([1/2,1]\) they are
+\[
+ -\frac{1855775}{16},\quad\frac{3031635}{8},
+ \quad\frac{2625493}{3},\quad2449747,\quad7761796.
+\]
+There is one sign variation, so the Bernstein variation theorem gives at
+most one root.  The endpoint signs give exactly one, and the exact
+evaluations
+\[
+ P_{11}\!\left(\frac{529}{1000}\right)
+ =-\frac{275632947705431}{10^{12}}<0,
+ \qquad
+ P_{11}\!\left(\frac{53}{100}\right)
+ =\frac{377828149369}{10^8}>0
+\]
+give the claimed isolation.  Thus \(q=11\) requires
+\(\theta\leq\delta\).
+
+It remains to exclude \(q\geq12\) above this threshold.  Width
+monotonicity gives
+\[
+ q=M_\infty(\partial H)\leq M_\infty(\partial K)=4Wc.
+\]
+The right side is strictly decreasing in \(\theta\), since
+\[
+ (Wc)'=-(c-s)c-Ws<0.
+\]
+Now \(\tau>1/2\), while at \(\tan\theta=1/2\),
+\[
+ 4Wc=\frac{184}{5\sqrt5}-\frac{24}{5}<12;
+\]
+the last inequality is certified by \(184^2<84^2\cdot5\).
+Therefore \(q\geq12\) is impossible when
+\(\theta\geq\delta\).
+
+Finally, at \(\theta=\pi/4\) the same perimeter bound gives
+\[
+ q\leq4Wc=\frac{46\sqrt2}{5}-4<10,
+\]
+contrary to \(q\geq10\).  This completes every case.  The exact
+polynomial and regime audit is reproduced by
+\path{scripts/check_s17_terminal_equality_hull.py}.
+\end{proof}
+
 \begin{theorem}[Columnar contact-grid wall cap]
 \label{thm:kite-contact-lattice-wall-cap}
 Let \(L<8/\sqrt3\), and let a family of unit squares with common frame and
@@ -1934,6 +2257,11 @@ straight right corridor reaches its outward hull corner.  Proposition
 \ref{prop:kite-exact-convexification-charge} and
 Corollary~\ref{cor:kite-clean-diagonal-bridge} charge a clean
 hull-interrupted diagonal bridge and reduce it to lengths one, two, or three.
+Lemma~\ref{lem:kite-centered-intersection-hull} supplies a global hull
+deficit, and
+Corollary~\ref{cor:kite-terminal-equality-angle-cutoff} uses it to exclude
+the entire non-obtuse area-half terminal branch above
+\(27.881886\ldots^\circ\), whether or not right faces occur.
 More general staircase corridors, together with general obtuse, long-edge,
 and area-heavy faces, still need an aggregate charge.
 
