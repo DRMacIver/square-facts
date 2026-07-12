@@ -81,7 +81,11 @@ high-surplus reduction rather than a denser fixed unavoidable set.
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
-alphabet.
+alphabet.  Minimizing the weighted phase adds a topological alternative:
+within one translation of length \(0.119120\), either a boundary row is
+lost, at least nine old ownership incidences cross their owner boundaries,
+or other defect rectangles surround the exception in a cycle of
+triple-defect phases whose cell jumps are diagonal or longer.
 
 The frame ingredient is an exact scalar form of the two-square
 separating-axis theorem.  It shows how short center edges force frame
@@ -844,6 +848,155 @@ and hit-block statements are the spacing-\(d_6\) versions of
 Lemma~\ref{lem:grid-free-localization},
 Corollary~\ref{cor:rainbow-cell}, and the diameter argument in
 Theorem~\ref{thm:lattice-defect}.
+\end{proof}
+
+The second weighted phase has additional topology.  A square which can miss
+the six-line lattice determines a small rectangle in the phase torus; a
+minimizing one-defect phase either lies close to a large simultaneous loss of
+owned vertices, or is surrounded by other defect rectangles.
+
+\begin{lemma}[A minimizing phase: seam loss, bulk loss, or a defect cycle]
+\label{lem:six-line-minimizing-phase}
+Put
+\[
+  \tau=d_6\sqrt2-1,
+  \qquad
+  \delta=\sqrt2\,\tau
+    =\frac{23}{15}-\sqrt2
+    =0.119119\ldots .
+\]
+For a packed square \(Q_i\), let
+\(\mathcal F_i\subset(\mathbb R/d_6\mathbb Z)^2\) be the closed set of
+six-line phases for which \(Q_i\) contains no selected lattice vertex in its
+interior.  If \(\mathcal F_i\neq\varnothing\), then it is an embedded
+frame-aligned rectangle with half-side
+\begin{equation}\label{eq:exception-phase-diameter}
+  \rho_i=\frac{d_6p_i-1}{2}\leq\frac\tau2,
+  \qquad
+  \operatorname{diam}(\mathcal F_i)\leq\delta<\frac{d_6}{2}.
+\end{equation}
+
+Let \(q_0\) be a generic global minimizer of
+\[
+  W(q)=8E(q)+U(q),
+\]
+and suppose that \(W(q_0)=8\), \(E(q_0)=1\), and \(U(q_0)=0\).  Write \(X\)
+for the unique exceptional square at \(q_0\).  At least one of the following
+occurs.
+\begin{enumerate}
+  \item \emph{Seam loss.}  The rectangle \(\mathcal F_X\) meets a phase
+  seam, where a selected row or column lies on a container side.  A common
+  translation of length at most \(\delta\) then takes six vertices owned at
+  \(q_0\) to the container boundary, so all six leave their owners no later
+  than that phase.
+  \item \emph{Bulk loss.}  The rectangle \(\mathcal F_X\) lies in a
+  seam-free phase chart and has an exposed boundary point
+  \[
+    b\in\partial\mathcal F_X
+       \setminus\bigcup_{j\neq X}\mathcal F_j.
+  \]
+  For every \(\varepsilon>0\), there is a generic phase \(q\) such that
+  \[
+    |q-q_0|\leq\delta+\varepsilon,
+    \qquad E(q)=0,
+    \qquad U(q)\geq8.
+  \]
+  Hence at least eight of the thirty-six vertices owned at \(q_0\) are
+  uncovered at \(q\).  More strongly, at least nine old ownership incidences
+  cross their owners' boundaries under one common translation vector of
+  length at most \(\delta+\varepsilon\).
+  \item \emph{Defect cycle.}  The boundary of the exceptional-phase
+  rectangle is covered by other exception rectangles:
+  \begin{equation}\label{eq:exception-phase-boundary-cover}
+    \partial\mathcal F_X
+      \subseteq\bigcup_{j\neq X}\mathcal F_j.
+  \end{equation}
+  There is a cyclic sequence of proper closed arcs
+  \(A_1,\ldots,A_m\), \(m\geq2\), with
+  \(A_r\subseteq\mathcal F_{j_r}\), adjacent labels distinct, and
+  \[
+    A_r\cap A_{r+1}\neq\varnothing
+    \qquad(r\bmod m).
+  \]
+  Every transition point is therefore a phase with at least the three
+  simultaneous exceptions \(X,j_r,j_{r+1}\).
+\end{enumerate}
+
+Moreover, if two exception rectangles overlap, the corresponding
+exceptional cells are neither equal nor edge-adjacent.  If
+\(\nu_{ij}\in\mathbb Z^2\) is their cell displacement, then
+\begin{equation}\label{eq:exception-phase-long-jump}
+  \nu_{ij}\notin
+  \{(0,0),(1,0),(-1,0),(0,1),(0,-1)\}.
+\end{equation}
+Thus every overlap edge in the defect cycle carries a diagonal or longer
+cell-displacement label.
+\end{lemma}
+
+\begin{proof}
+The exact exception normal form, now viewed as the lattice phase varies,
+gives \(\mathcal F_i\) as a rectangle of half-side \(\rho_i\) in the
+square's frame.  Its diameter bound is
+\[
+  2\sqrt2\,\rho_i\leq\sqrt2\tau=\delta<d_6/2,
+\]
+which also makes the rectangle embedded in the phase torus.
+
+The weighted average above gives \(\mathbb E W<9\), so a generic global
+minimum is at most \(8\).  If a minimizing phase has \(E=0\), it already has
+\(U\leq8\); the only exceptional endpoint at value \(8\) is the one in the
+statement.
+
+If \(\mathcal F_X\) meets a seam, the seam is within its diameter of \(q_0\).
+On it, one indexed row or column consists of six container-boundary points,
+none of which belongs to a packed-square interior.  At \(q_0\) all six are
+owned, proving the seam-loss alternative.
+
+Otherwise work in the seam-free chart containing \(\mathcal F_X\).  At an
+exposed boundary point \(b\), take a generic \(q\) just outside
+\(\mathcal F_X\) and all the other \(\mathcal F_j\).  Then \(E(q)=0\), while
+global minimality gives
+\[
+  U(q)=W(q)\geq W(q_0)=8.
+\]
+The thirty-six indexed vertices vary continuously in this chart.  They are
+all owned at \(q_0\), whereas at least eight are uncovered at \(q\), so each
+of those eight crosses its original owner's boundary.  At \(q_0\) the
+sixteen hitters own all thirty-six vertices and \(X\) owns none.  At \(q\),
+all seventeen squares are hitters and there are at most twenty-eight owned
+vertices.  Thus \(X\) gains at least one incidence while the old hitters
+have at most twenty-seven left: their net loss is at least nine.  Every old
+hitter retains an incidence, so these are losses from the original surplus.
+Letting \(q\) tend to \(b\) proves the distance claim.
+
+It remains to consider \eqref{eq:exception-phase-boundary-cover}.  Decompose
+each \(\mathcal F_j\cap\partial\mathcal F_X\) into connected closed arc
+components.  No one \(\mathcal F_j\) contains all of
+\(\partial\mathcal F_X\): the common lift supplied by
+\eqref{eq:exception-phase-diameter} is convex, so it would then contain
+\[
+  \operatorname{conv}(\partial\mathcal F_X)=\mathcal F_X,
+\]
+contradicting uniqueness of \(X\) at \(q_0\).  Read a minimal finite arc
+cover in cyclic order.  Consecutive arcs overlap, and every overlap point
+lies in \(\mathcal F_X\) and in both corresponding exception rectangles.
+This gives the stated defect cycle.
+
+Finally, at a common exceptional phase, if \(z_i,m_i\) are a square center
+and its cell center, then
+\[
+  |z_i-m_i|\leq\frac\tau{\sqrt2}.
+\]
+Equal or edge-adjacent cells would therefore give
+\[
+  |z_i-z_j|
+  \leq d_6+\sqrt2\tau
+  =3d_6-\sqrt2
+  =\frac{23}{10}-\sqrt2<1.
+\]
+The open radius-\(1/2\) disks inscribed in two interior-disjoint unit squares
+are disjoint, so their centers are at distance at least \(1\).  This proves
+\eqref{eq:exception-phase-long-jump}.
 \end{proof}
 
 \begin{proposition}[Inherited corner caps at six-line spacing]
@@ -2443,6 +2596,9 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   \item a six-line exception-corner alphabet: corner clearances, shallow
   lattice crosses, exclusion of exact diagonal doubles, and a conserved
   clearance split at every shallow singleton;
+  \item a minimizing-phase trichotomy: short seam loss, nine short-translation
+  ownership losses, or a phase-space defect cycle with only diagonal or
+  longer overlap jumps;
   \item an exact two-frame scalar criterion, together with frame-coherence and
   separator-owner consequences for short center edges;
   \item a two-edge common-frame turn inequality and its flat annular pressure
