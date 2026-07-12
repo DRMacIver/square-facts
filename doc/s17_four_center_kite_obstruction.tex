@@ -3492,6 +3492,193 @@ Proposition~\ref{prop:kite-variable-axis-two-companions} forces
 which proves the claim.
 \end{proof}
 
+\begin{proposition}[Signed-chart vertex and the \(P_5\)-free reduction]
+\label{prop:kite-signed-chart-vertex-reduction}
+Freeze the frames of a hypothetical seventeen-square packing in side
+\(23/5\), and for every pair choose one signed frame-axis separator which is
+valid at that packing.  There is another packing with the same frames and
+the same selected separators for which the following hold.  Make a graph
+\(G\) on the squares by joining a pair when its selected separator is tight,
+and record the tight wall inequalities.  Then
+
+\begin{enumerate}
+\item the active separator and wall normals span all \(34\) center
+coordinates;
+\item at most \(16\) wall inequalities are tight;
+\item if a component \(C\) of \(G\) has \(n_C\) vertices, \(e_C\) edges,
+and \(w_C\) tight wall rows, then
+\begin{equation}
+ e_C+w_C\geq2n_C;
+ \label{eq:kite-component-rank}
+\end{equation}
+\item if \(G\) has no path on five distinct vertices, its component sizes
+belong to the \(36\) partitions listed below.
+\end{enumerate}
+
+For the list, \(4^a+\lambda\) means \(a\) components of size four together
+with components whose sizes are the parts of \(\lambda\):
+
+\begin{itemize}
+\item \(4^4+1\);
+\item \(4^3+\lambda\), where
+\(\lambda\) is one of
+
+\[
+ 5,\quad 3+2,\quad 3+1^2,\quad 2^2+1,\quad 2+1^3;
+\]
+
+\item \(4^2+\lambda\), where
+
+\[
+\begin{split}
+ \lambda\in\{&9, 8+1, 7+2, 7+1^2, 6+3, 6+2+1,
+ 6+1^3,\\
+ &5+3+1, 5+2^2, 5+2+1^2, 3^3,
+ 3^2+2+1, 3^2+1^3, 3+2^3\};
+\end{split}
+\]
+
+\item \(4+\lambda\), where
+
+\[
+\begin{split}
+ \lambda\in\{&13, 12+1, 11+2, 10+3, 9+3+1, 8+5,
+ 8+3+2, 7+6,\\
+ &7+5+1, 7+3^2, 6^2+1, 6+5+2,
+ 6+3^2+1, 5^2+3, 5+3^2+2, 3^4+1\}.
+\end{split}
+\]
+\end{itemize}
+
+This is a finite reduction, not a contradiction: the displayed component
+patterns still have to be excluded geometrically or made to yield the path
+and companions used above.  Also, a tight selected separator need not be a
+physical contact, because the two squares may remain offset in the
+tangential direction.
+\end{proposition}
+
+\begin{proof}
+For the frozen frames, the exact wall boxes and the \(136\) selected
+separator half-spaces define a nonempty compact polytope in the \(34\)
+center coordinates.  Replace the original center vector by a vertex of this
+polytope.  The normals of the inequalities active at a vertex span
+\(\mathbb R^{34}\): otherwise a nonzero vector orthogonal to all of them
+could be added and subtracted with sufficiently small coefficient, producing
+two distinct feasible points whose midpoint is the vertex.  This proves the
+first assertion.
+
+We next bound the number of active wall rows.  Suppose five squares touched
+the left wall.  If \(\alpha_i\) is the reduced frame angle and
+\(p_i=\cos\alpha_i+\sin\alpha_i\), their center
+coordinates satisfy \(x_i=p_i/2\), and hence
+
+\[
+ |x_i-x_j|\leq a:=\frac{\sqrt2-1}{2}.
+\]
+
+The inscribed radius-\(1/2\) disks give
+\(|z_i-z_j|\geq1\).  After sorting the five centers by height, every
+consecutive vertical gap is therefore at least
+
+\[
+ \sqrt{1-a^2}>\frac9{10}.
+\]
+
+Indeed \(a^2=(3-2\sqrt2)/4<19/100\), using
+\(\sqrt2>28/25\).  All center heights lie between \(1/2\) and
+\(23/5-1/2\), an interval of length \(18/5\).  Four gaps strictly larger
+than \(9/10\) cannot fit.  Thus at most four squares touch one side, and the
+four sides give at most \(16\) active wall rows.
+
+Rows belonging to distinct components of \(G\) involve disjoint blocks of
+center coordinates.  Since all active rows together span
+\(\mathbb R^{34}\), the rows supported on a component \(C\) span its
+\(2n_C\) coordinates.  Counting those rows proves
+\eqref{eq:kite-component-rank}.
+
+It remains to derive and enumerate the \(P_5\)-free alternatives.  A
+connected graph on \(n\) vertices with no five-vertex path has at most
+
+\begin{equation}
+ f(n)=
+ \begin{cases}
+  0,1,3,6,&n=1,2,3,4,\text{ respectively},\\
+  n,&n\geq5
+ \end{cases}
+ \label{eq:kite-connected-P5-edges}
+\end{equation}
+
+edges.  Only the last assertion needs proof.  Take a longest path.  If it
+has at most three vertices, the bound is immediate.  Otherwise label four
+successive vertices of a longest path \(a,b,c,d\).  Every outside vertex is
+adjacent directly to exactly one of \(b,c\): adjacency to \(a\) or \(d\),
+adjacency to both \(b,c\), or distance two from the path would extend it to
+five vertices.  The outside vertices form an independent set, since an
+outside edge followed by \(b,c,d\), or its reflection, would again give a
+five-vertex path.  If all outside vertices attach at \(b\), the only possible
+extra chord of the four-vertex path is \(bd\); if they all attach at \(c\),
+the only one is \(ac\); and if both attachment types occur, no extra chord
+is possible.  Thus there are at most four edges on the path vertices and
+one for each of the other \(n-4\) vertices, proving \(e\leq n\).  Equality
+for \(n\geq5\) is the graph consisting of a triangle and \(n-3\) pendant
+vertices attached to one vertex of that triangle.
+
+Combining \eqref{eq:kite-component-rank} and
+\eqref{eq:kite-connected-P5-edges}, a component of size \(n\) requires at
+least
+
+\[
+ r(n)=2n-f(n)=2,3,3,2,n
+ \quad\hbox{for }n=1,2,3,4,n\geq5,
+\]
+
+respectively, active wall rows.  Let \(a_j\) count the components of size
+\(j\) for \(1\leq j\leq4\), and let \(N_+\) be the total number of vertices
+in larger components.  The baseline wall demand is
+
+\begin{align*}
+ R&=2a_1+3a_2+3a_3+2a_4+N_+\\
+  &=17+a_1+a_2-2a_4.
+\end{align*}
+
+Since \(R\leq16\),
+
+\begin{equation}
+ 2a_4\geq a_1+a_2+1.
+ \label{eq:kite-P5-four-component-pressure}
+\end{equation}
+
+In particular at least one component has size four.  A singleton component
+needs two independent wall normals.  Since a unit square cannot touch two
+opposite walls of the side-\(23/5\) container, it touches exactly one
+horizontal and one vertical wall.  Two singleton components using the same adjacent
+wall pair would have both coordinate differences at most \(a\), and hence
+center distance at most \(a\sqrt2<1\).  Therefore at most one singleton
+uses each of the four corner pairs, and \(a_1\leq4\).
+
+Partitioning \(17\) subject to
+\eqref{eq:kite-P5-four-component-pressure} and \(a_1\leq4\) gives exactly
+the \(36\) displayed partitions.  There is also a useful sharpness ledger.
+If
+
+\[
+ d_C=f(n_C)-e_C\geq0,
+\]
+
+then \eqref{eq:kite-component-rank} strengthens the component wall demand
+from \(r(n_C)\) to \(r(n_C)+d_C\).  Consequently
+
+\begin{equation}
+ \sum_C d_C\leq16-R.
+ \label{eq:kite-P5-edge-deficiency}
+\end{equation}
+
+Thus a row of the list with \(R=16\) forces every component to attain the
+extremal edge count in \eqref{eq:kite-connected-P5-edges}; a row with
+\(R=15\) permits only one missing edge in total, and similarly for the
+remaining rows.  This completes the finite reduction.
+\end{proof}
+
 \begin{proposition}[Five-core endpoint cap and forced ascent]
 \label{prop:kite-five-core-endpoint-ascent}
 For a packed square \(i\), write
