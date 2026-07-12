@@ -130,8 +130,13 @@ triple-defect phases whose cell jumps are diagonal or longer.
 
 The frame ingredient is an exact scalar form of the two-square
 separating-axis theorem.  It shows how short center edges force frame
-coherence and assigns every close separation to an endpoint frame.  Optimizing
-away only the neighbouring frame gives a radial star inequality while
+coherence and assigns every close separation to an endpoint frame.  A
+signed-owner tournament and a two-dimensional dual then give the sharp
+universal three-square inequality
+\[
+ |P_1P_2|+|P_2P_3|+|P_3P_1|\geq1+\sqrt5.
+\]
+Optimizing away only the neighbouring frame gives a radial star inequality while
 retaining one common central frame.  A two-edge turn lemma converts this into
 a linear annular pressure bound, and a boundary-to-interior core argument
 rules out the full one-defect case whenever all sixteen owner frames lie
@@ -166,7 +171,9 @@ incidence restrictions too.
 One five-owner signed zigzag chart in that cover is now excluded by an exact
 linear certificate, but the hypotheses selecting that chart are not yet
 forced.  The missing ingredient is a theorem coupling either owner board to
-the owners' common frames, walls, or separating axes.
+the owners' common frames, walls, or separating axes.  Even the sharp
+three-center perimeter inequality does not close the point relaxation, so
+this coupling cannot be replaced by center distances alone.
 Numerical motifs are evidence for the proposed completion, not an exhaustive
 classification.
 \end{minipage}}
@@ -3230,6 +3237,519 @@ supplies its separator.  A cycle or star of short edges carries both frame
 coherence inequalities and a finite owner pattern.  This is the natural
 interface between Theorem~\ref{thm:two-frame} and the rainbow-cell skeleton.
 
+\subsection{A sharp three-square center-perimeter theorem}
+
+The separator owners already imply a genuinely three-body constraint which
+is invisible to the inscribed-disk inequalities.  Put
+\[
+ \vartheta_*=\frac{\pi}{4},\qquad
+ h(t)=\frac{1+\cos t+\sin t}{2},\qquad
+ g(t)=h(t)-1\quad(0\leq t\leq\vartheta_*).
+\]
+
+\begin{lemma}[Triangle dual for three owned separators]
+\label{lem:three-square-perimeter-dual}
+Suppose \(d_1+d_2+d_3=0\), the \(n_i\) are unit vectors, and
+\[
+ n_i\mathbin{\cdot}d_i\geq H_i\qquad(i=1,2,3).
+\]
+If \(\lambda_i\geq0\) and \(\mu\in\mathbb R^2\) satisfy
+\[
+ |\lambda_i n_i-\mu|\leq1\qquad(i=1,2,3),
+\]
+then
+\[
+ |d_1|+|d_2|+|d_3|\geq\sum_{i=1}^3\lambda_iH_i.
+\]
+For fixed \(|\mu|\leq1\), the largest admissible coefficient on a unit
+normal \(n\) is
+\begin{equation}\label{eq:triangle-dual-coefficient}
+ \Lambda_\mu(n)=\mu\mathbin{\cdot}n+
+ \sqrt{1-|\mu|^2+(\mu\mathbin{\cdot}n)^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By closure,
+\[
+ \sum_i|d_i|
+ \geq\sum_i(\lambda_i n_i-\mu)\mathbin{\cdot}d_i
+ =\sum_i\lambda_i n_i\mathbin{\cdot}d_i
+ \geq\sum_i\lambda_iH_i.
+\]
+Formula~\eqref{eq:triangle-dual-coefficient} is the upper root of
+\(|\lambda n-\mu|^2\leq1\).
+\end{proof}
+
+\begin{theorem}[Three-square center perimeter]
+\label{thm:three-square-center-perimeter}
+If three unit squares have pairwise disjoint interiors and centers
+\(P_1,P_2,P_3\), then
+\begin{equation}\label{eq:three-square-center-perimeter}
+ |P_1-P_2|+|P_2-P_3|+|P_3-P_1|\geq1+\sqrt5.
+\end{equation}
+The constant is sharp: equality is attained by three parallel axis-aligned
+squares with centers
+\[
+ \left(-\frac12,0\right),\qquad
+ \left(\frac12,0\right),\qquad(0,1).
+\]
+\end{theorem}
+
+\begin{proof}
+For each center pair choose a separating axis.  Declare the endpoint square
+whose frame supplies that axis to be the \emph{owner}, and direct the pair
+from owner to nonowner.  If the owner and nonowner frames are at distance
+\(t\in[0,\vartheta_*]\), orient the chosen owner axis \(n\) toward the
+nonowner.  The separating-axis inequality is
+\begin{equation}\label{eq:three-square-owned-separator}
+ n\mathbin{\cdot}(P_{\rm nonowner}-P_{\rm owner})
+ \geq\frac12+\frac{\cos t+\sin t}{2}=h(t).
+\end{equation}
+In particular, every center pair has distance at least one.  The three owner
+arrows form either a transitive or a cyclic tournament.
+
+We repeatedly use
+\begin{equation}\label{eq:frame-excess-subadditive}
+ g(x)\leq g(y)+g(z)\qquad\hbox{whenever}\qquad
+ x\leq y+z,\qquad x,y,z\in[0,\vartheta_*].
+\end{equation}
+If \(y+z\leq\vartheta_*\), this is subadditivity of the increasing concave
+function \(g\), with \(g(0)=0\).  If \(y+z\geq\vartheta_*\), concavity
+gives
+\(g(t)\geq t g(\vartheta_*)/\vartheta_*\), and hence
+\(g(y)+g(z)\geq g(\vartheta_*)\geq g(x)\).
+
+\smallskip
+\noindent\emph{The transitive tournament.}
+Write its vertices as source \(S\), middle vertex \(M\), and sink \(T\),
+so that
+\[
+ S\longrightarrow M,
+ \qquad S\longrightarrow T,
+ \qquad M\longrightarrow T.
+\]
+Let \(p\) and \(q_0\) be the two source-frame normals in the first two
+arrows, signed away from \(S\).  They are equal, opposite, or perpendicular.
+
+If \(p=q_0\), normalize \(S=0\), \(p=e_1\), and write
+\(M=(a,u)\), \(T=(b,v)\), where \(a,b\geq1\).  With
+\(d=|M-T|\geq1\), replace \(T\) by \((b,-v)\) and apply the triangle
+inequality to its sum with \(M\).  This gives
+\begin{align*}
+ |M|+|T|
+ &\geq\sqrt{(a+b)^2+(u-v)^2}\\
+ &\geq\sqrt{4+(a-b)^2+(u-v)^2}
+ =\sqrt{4+d^2}.
+\end{align*}
+The perimeter is therefore at least
+\(d+\sqrt{4+d^2}\geq1+\sqrt5\).  If \(p=-q_0\), the two other centers
+lie in opposite half-planes at signed separation at least two, so the
+perimeter is at least \(1+1+2=4\).
+
+It remains that \(p\perp q_0\).  Use the orthonormal coordinates
+\(p=e_1,q_0=e_2\), and set
+\[
+ d_1=M-S,\qquad d_2=T-M,\qquad d_3=S-T.
+\]
+Then \(d_1+d_2+d_3=0\), and
+\eqref{eq:three-square-owned-separator} gives
+\begin{equation}\label{eq:transitive-three-separators}
+ e_1\mathbin{\cdot}d_1\geq A,\qquad
+ n_2\mathbin{\cdot}d_2\geq B,\qquad
+ (-e_2)\mathbin{\cdot}d_3\geq C,
+\end{equation}
+where \(n_2\) is a signed axis of the middle square.  If \(t\) is the
+source--middle frame distance, then
+\begin{equation}\label{eq:transitive-threshold-triangle}
+ A=h(t),\qquad B,C\geq1,\qquad B+C\geq A+1;
+\end{equation}
+the last inequality is \eqref{eq:frame-excess-subadditive} on the three
+frame distances.
+
+Put
+\[
+ m=\frac1{\sqrt5},\qquad
+ r=\frac2{\sqrt5},\qquad
+ u_0=1+\frac1{\sqrt5},
+\]
+and write \(c=\cos t,s=\sin t\).  Allowing both chiralities of the middle
+frame, its possible signed axes are
+\begin{equation}\label{eq:transitive-eight-axes}
+ \begin{gathered}
+ (c,s),\ (-s,c),\ (-c,-s),\ (s,-c),\\
+ (c,-s),\ (s,c),\ (-c,s),\ (-s,-c).
+ \end{gathered}
+\end{equation}
+This eight-axis list is important: no reflection normalization has silently
+discarded a chirality.
+
+For
+\[
+ n_2\in\{(c,s),(s,-c),(c,-s),(s,c)\},
+\]
+choose \(\mu=me_1\).  Lemma~\ref{lem:three-square-perimeter-dual}
+permits coefficients at least \(u_0,r,r\) on the three constraints in
+\eqref{eq:transitive-three-separators}.  Hence
+\[
+ \operatorname{per}\geq u_0A+r(B+C)
+ \geq(u_0+r)A+r\geq u_0+2r=1+\sqrt5.
+\]
+For
+\[
+ n_2\in\{(-c,-s),(-s,-c)\},
+\]
+choose \(\mu=-me_2\).  The coefficients are at least \(r,r,u_0\).
+Since \(u_0>r\), \eqref{eq:transitive-threshold-triangle} gives
+\[
+ \operatorname{per}\geq r(A+B)+u_0C
+ \geq2rA+u_0\geq2r+u_0=1+\sqrt5.
+\]
+
+There remain two signed axes.  First let \(n_2=(-s,c)\), choose
+\(\mu=me_1\), and put
+\[
+ \ell(t)=\frac{\sqrt{4+s^2}-s}{\sqrt5}.
+\]
+The coefficients are \(u_0,\ell(t),r\).  Because \(\ell(t)\leq r\),
+\eqref{eq:transitive-threshold-triangle} shows that the worst allocation is
+\(B=A,C=1\), and therefore
+\[
+ \operatorname{per}\geq(u_0+\ell(t))A+r.
+\]
+Put \(K=3+\sqrt5\).  Since \(\sqrt{4+s^2}\geq2\), it is enough to prove
+\begin{equation}\label{eq:transitive-first-hard-scalar}
+ A(K-s)\geq K.
+\end{equation}
+For \(F(t)=h(t)(K-\sin t)-K\),
+\[
+ F''(t)=-\frac{(c+s)(K-s)}2-(c-s)c+h(t)s<0.
+\]
+Indeed, the first term is less than \(-2\), the second is nonpositive,
+and \(h(t)s<1\).  Thus the minimum is at an endpoint.  Now \(F(0)=0\),
+while
+\[
+ F(\vartheta_*)
+ =\frac12\left\{K(\sqrt2-1)-1-\frac1{\sqrt2}\right\}>0.
+\]
+For the strict inequality, \(\sqrt2>7/5\) and \(K>5\) make the first
+term inside braces greater than \(2\), while
+\(1+1/\sqrt2<12/7<2\).  This proves
+\eqref{eq:transitive-first-hard-scalar}.
+
+Finally let \(n_2=(-c,s)\) and choose \(\mu=-me_2\).  The coefficients
+are \(r,\ell(t),u_0\), so
+\eqref{eq:transitive-threshold-triangle} gives
+\[
+ \operatorname{per}\geq(r+\ell(t))A+u_0.
+\]
+It remains to prove
+\begin{equation}\label{eq:transitive-second-hard-scalar}
+ h(t)\bigl(2+\sqrt{4+\sin^2t}-\sin t\bigr)\geq4.
+\end{equation}
+Set \(R=\sqrt{4+s^2}\), \(E=2+R-s\), and \(J=hE-4\).  Then
+\[
+ E'=c(s/R-1)\leq0,
+ \qquad
+ E''=s(1-s/R)+\frac{4c^2}{R^3},
+\]
+and
+\[
+ J''=h''E+2h'E'+hE''<0.
+\]
+Indeed, \(c+s\geq1\) and \(E>13/4\) give
+\(h''E<-13/8\); the middle term is nonpositive; and
+\(h<5/4\), \(E''<5/4\) give \(hE''<25/16\).  Thus \(J\) is concave.
+Its endpoint values are
+\[
+ J(0)=0,
+ \qquad
+ J(\vartheta_*)=\frac{3\sqrt2}{2}-2>0,
+\]
+which proves \eqref{eq:transitive-second-hard-scalar} and exhausts the
+transitive tournament.
+
+\smallskip
+\noindent\emph{The cyclic tournament.}
+Label it
+\[
+ 1\longrightarrow2,
+ \qquad2\longrightarrow3,
+ \qquad3\longrightarrow1.
+\]
+Let \(d_i\) be these three directed center edges, and let \(n_i\) be the
+chosen owner-frame normal, signed along \(d_i\).  Then
+\begin{equation}\label{eq:cyclic-three-separators}
+ d_1+d_2+d_3=0,
+ \qquad n_i\mathbin{\cdot}d_i\geq h(\eta_i),
+\end{equation}
+where \(\eta_i\) is the distance between the consecutive owner frames.
+
+If \(\sum_i g(\eta_i)\geq\sqrt5-2\), take \(\mu=0\) and
+\(\lambda_i=1\) in Lemma~\ref{lem:three-square-perimeter-dual}.  Suppose
+henceforth that
+\begin{equation}\label{eq:cyclic-small-frame-excess}
+ \sum_i g(\eta_i)<\sqrt5-2.
+\end{equation}
+Concavity gives the chord bound
+\[
+ g(t)\geq\frac{2(\sqrt2-1)}{\pi}t.
+\]
+Since \(\sqrt5-2<\sqrt2-1\),
+\eqref{eq:cyclic-small-frame-excess} implies
+\begin{equation}\label{eq:cyclic-total-frame-error}
+ \eta_1+\eta_2+\eta_3<\frac\pi2.
+\end{equation}
+
+Choose direction angles \(\phi_i\) for the \emph{signed} vectors \(n_i\).
+For each \(i\), write
+\begin{equation}\label{eq:cyclic-quarter-turn-code}
+ \phi_{i+1}-\phi_i\equiv k_i\frac\pi2+\epsilon_i\pmod{2\pi},
+ \qquad
+ k_i\in\{0,1,2,3\},
+ \quad
+ \epsilon_i\in[-\vartheta_*,\vartheta_*),
+\end{equation}
+so that \(|\epsilon_i|=\eta_i\).  Telescoping gives
+\[
+ \left(\sum_i k_i\right)\frac\pi2+
+ \sum_i\epsilon_i=2\pi w
+\]
+for an integer \(w\).  By
+\eqref{eq:cyclic-total-frame-error}, the error sum has absolute value less
+than \(\pi/2\); it must therefore vanish, and \(\sum_i k_i=4w\).  The only
+quarter-turn multisets are
+\begin{equation}\label{eq:cyclic-quarter-turn-patterns}
+ 000,\qquad013,\qquad022,\qquad112,\qquad233.
+\end{equation}
+Thus, for example, the apparent pattern \(011\) cannot occur.  Reflection
+sends \(1\) to \(3\), fixes \(0,2\), and changes every \(\epsilon_i\) to
+\(-\epsilon_i\); hence \(233\) is the reflected \(112\) case.  Endpoint
+choices in \eqref{eq:cyclic-quarter-turn-code} follow by continuity.
+
+The first three patterns have short certificates.  In pattern \(000\), the
+three signed normals lie in an arc of length less than \(\pi/2\).  Take a
+unit vector \(\mu\) along the midpoint of that arc.  Then
+\(\mu\mathbin{\cdot}n_i>1/\sqrt2\), and
+\(\lambda_i=2\mu\mathbin{\cdot}n_i\) is admissible.  Thus
+\[
+ \operatorname{per}>3\sqrt2>1+\sqrt5.
+\]
+
+For pattern \(013\), rotate the indices so that \(k_1=0\), and take
+\(\mu=mn_1\).  The coefficient on \(n_1\) is \(1+m\).  The normal
+\(n_2\) is at angle at most \(\vartheta_*\) from \(n_1\), so its
+coefficient is at least \(\sqrt{8/5}\).  The third normal is within
+\(\vartheta_*\) of one of the two perpendicular directions, so its
+coefficient is at least \(\sqrt{2/5}\).  As every threshold is at least
+one,
+\[
+ \operatorname{per}\geq
+ 1+\frac{1+3\sqrt2}{\sqrt5}>1+\sqrt5,
+\]
+the last inequality being \(3\sqrt2>4\).
+
+For pattern \(022\), rotate the indices so that
+\((k_1,k_2,k_3)=(0,2,2)\).  Put \(a=\epsilon_1\),
+\(c_0=\epsilon_3\), normalize \(n_1=(1,0)\), and take
+\(\mu=mn_1\).  The three coefficients are bounded below by
+\[
+ 1+m,
+ \qquad
+ m\cos a+\sqrt{1-m^2\sin^2a}\geq\sqrt{\frac85},
+ \qquad
+ -m\cos c_0+\sqrt{1-m^2\sin^2c_0}\geq1-m.
+\]
+Consequently
+\[
+ \operatorname{per}\geq2+\sqrt{\frac85}>1+\sqrt5.
+\]
+The final strict inequality is equivalent, after squaring, to
+\(\sqrt5>11/5\).
+
+It remains to treat \(112\); reflection then handles \(233\).  Rotate
+indices and coordinates so that
+\begin{equation}\label{eq:cyclic-112-normal-form}
+ \phi_1=0,
+ \qquad
+ \phi_2=\frac\pi2+a,
+ \qquad
+ \phi_3=\pi+a+b,
+ \qquad
+ c_0=-a-b,
+\end{equation}
+where \(|a|,|b|,|c_0|\leq\vartheta_*\).  Take \(\mu=mn_2\), and define
+\[
+ \mathcal L(x)=
+ \frac{\sqrt{4+\sin^2x}-\sin x}{\sqrt5}.
+\]
+The dual value is exactly
+\begin{equation}\label{eq:cyclic-112-dual-value}
+ \mathcal V(a,b)=
+ \mathcal L(a)h(|a|)+(1+m)h(|b|)
+ +\mathcal L(b)h(|c_0|).
+\end{equation}
+The coefficient--threshold pairing here follows from the owner indices:
+the three thresholds are the frame errors \(|a|,|b|,|c_0|\), while the
+coefficients on \(n_1,n_2,n_3\) are
+\(\mathcal L(a),1+m,\mathcal L(b)\).
+
+We prove \(\mathcal V(a,b)\geq1+\sqrt5\) by radial monotonicity.  The
+three numbers \(|a|,|b|,|c_0|\) form a degenerate triangle.  By
+\eqref{eq:frame-excess-subadditive} and
+\eqref{eq:cyclic-small-frame-excess}, for each one of these three angles
+\(t\),
+\begin{equation}\label{eq:cyclic-112-small-angle}
+ 2g(t)\leq g(|a|)+g(|b|)+g(|c_0|)<\sqrt5-2,
+ \qquad
+ h(t)<\frac{\sqrt5}{2}.
+\end{equation}
+Put \(p(t)=h'(t)=(\cos t-\sin t)/2\).  Then
+\[
+ p(t)^2=\frac{2-(\cos t+\sin t)^2}{4}
+ >\frac{\sqrt5-2}{2}>\frac19,
+\]
+so \(p(t)>1/3\), and consequently \(\sin t<1/3\).  It follows that
+\begin{equation}\label{eq:cyclic-112-L-bounds}
+ \mathcal L(x)>\frac34,
+ \qquad
+ \mathcal L'(x)<0,
+ \qquad
+ -\mathcal L'(x)\leq m\quad(x\geq0)
+\end{equation}
+throughout the required angle range.  For the first inequality, negative
+\(x\) give \(\mathcal L(x)\geq2/\sqrt5\).  For nonnegative \(x\),
+squaring shows that \(\mathcal L(x)\geq3/4\) follows from
+\(\sin x\leq19/(24\sqrt5)\), and
+\(1/3<19/(24\sqrt5)\).  The derivative bounds follow directly from
+\[
+ \mathcal L'(x)=\frac{\cos x}{\sqrt5}
+ \left(\frac{\sin x}{\sqrt{4+\sin^2x}}-1\right).
+\]
+
+Let
+\[
+ x=|a|,\qquad y=|b|,\qquad z=|a+b|,
+ \qquad
+ \Psi(\rho)=\mathcal V(\rho a,\rho b),
+ \quad0\leq\rho\leq1.
+\]
+Using \eqref{eq:cyclic-112-small-angle} and
+\eqref{eq:cyclic-112-L-bounds} at the scaled angles gives
+\begin{align}
+ \Psi'(\rho)={}&
+ a\mathcal L'(\rho a)h(\rho x)
+ +x\mathcal L(\rho a)p(\rho x)
+ +(1+m)y p(\rho y)\notag\\
+ &+b\mathcal L'(\rho b)h(\rho z)
+ +z\mathcal L(\rho b)p(\rho z)\notag\\
+ \geq{}&\frac{x+z}{4}+\frac{1+m}{3}y
+       -\frac{a_++b_+}{2}.
+ \label{eq:cyclic-112-radial-derivative}
+\end{align}
+Indeed, a signed \(\mathcal L'\)-term is nonnegative when its signed
+argument is nonpositive; for a positive argument its loss is at most
+\(m(\sqrt5/2)=1/2\) times that argument.  The other three terms give the
+positive contributions displayed.
+
+The final expression in
+\eqref{eq:cyclic-112-radial-derivative} is always nonnegative.  If
+\(a,b\geq0\), it equals
+\[
+ \left(\frac{1+m}{3}-\frac14\right)b.
+\]
+If \(a\geq0,b=-y\leq0\), then for \(a\geq y\) it equals the same
+positive constant times \(y\), while for \(a\leq y\) it is at least that
+quantity.  If \(a\leq0,b\geq0\), distinguish \(b\geq|a|\) and
+\(b\leq|a|\); in the latter case the expression is
+\[
+ \frac{|a|}{2}+
+ \left(\frac{1+m}{3}-\frac34\right)b
+ \geq\left(\frac{1+m}{3}-\frac14\right)b.
+\]
+The other subcase has the same lower bound.  If \(a,b\leq0\),
+nonnegativity is immediate.  Hence \(\Psi'\geq0\), and
+\[
+ \mathcal V(a,b)=\Psi(1)\geq\Psi(0)
+ =\frac2{\sqrt5}+1+\frac1{\sqrt5}+\frac2{\sqrt5}
+ =1+\sqrt5.
+\]
+This finishes the cyclic case and the theorem.
+\end{proof}
+
+The contact case also has a short geometric proof which identifies equality.
+
+\begin{corollary}[The unit-side case]
+\label{cor:three-square-unit-side-perimeter}
+If one center pair of three interior-disjoint unit squares has distance one,
+then the center-triangle perimeter is at least \(1+\sqrt5\).  Equality in
+this unit-side case forces, up to a rigid motion, the common-frame
+configuration displayed in
+Theorem~\ref{thm:three-square-center-perimeter}.
+\end{corollary}
+
+\begin{proof}
+Distance one in \eqref{eq:three-square-owned-separator} forces equality:
+the separating direction is parallel to the center displacement and the two
+endpoint frames agree.  Normalize the unit-side centers to
+\[
+ A=\left(-\frac12,0\right),
+ \qquad
+ B=\left(\frac12,0\right).
+\]
+The first two squares have the common axis frame, and their union is
+\(R=[-1,1]\times[-1/2,1/2]\).  Let the third square have center
+\(C=(x,y)\) and frame angle \(\theta\in[0,\pi/4]\); write
+\(c=\cos\theta,s=\sin\theta\).  Consider the ellipse
+\[
+ \mathcal E:\qquad\frac{4x^2}{5}+y^2\leq1.
+\]
+Its foci are \(A,B\), and its focal sum is \(\sqrt5\).
+
+Every separating-axis threshold between \(R\) and the third square is at
+least the support of \(\mathcal E\) in the same direction.  For the two
+rectangle axes, the thresholds are
+\[
+ 1+\frac{c+s}{2}>\frac{\sqrt5}{2},
+ \qquad
+ \frac{1+c+s}{2}\geq1,
+\]
+the corresponding ellipse supports.  For the two third-square axes, whose
+absolute coordinate pairs are \((c,s)\) and \((s,c)\), the thresholds and
+ellipse supports are respectively
+\[
+ \frac12+c+\frac s2,
+ \quad\frac12\sqrt{4+c^2},
+ \qquad\hbox{and}\qquad
+ \frac12+s+\frac c2,
+ \quad\frac12\sqrt{4+s^2}.
+\]
+The comparisons follow on squaring from
+\begin{align*}
+ (1+2c+s)^2-(4+c^2)
+ &=2\{s(1-s)+2c(1+s)\}\geq0,\\
+ (1+2s+c)^2-(4+s^2)
+ &=2\{c(1-c)+2s(1+c)\}\geq0.
+\end{align*}
+Thus a center in the interior of \(\mathcal E\) admits no separating axis,
+contrary to interior disjointness.  Hence \(C\notin\operatorname{int}
+\mathcal E\), and the focal property gives
+\[
+ |C-A|+|C-B|\geq\sqrt5.
+\]
+Adding \(|A-B|=1\) proves the claim.  Equality in the axis comparisons is
+possible only for the common frame and \(C=(0,\pm1)\).
+\end{proof}
+
+The tournament proof establishes sharpness but does not classify every
+global equality case: it has not been shown that global equality must contain
+a unit center side.  More importantly for the present target, the theorem is
+still only a center constraint.  A numerical point relaxation satisfying
+all pair distances and every instance of
+\eqref{eq:three-square-center-perimeter} continues to fit seventeen centers
+in a square of side \(3.35\).  The inequality must therefore be coupled to
+owner cells or to common frames; it cannot replace that missing step.
+
 \subsection{A transport obstruction for three consecutive defects}
 
 The first global payoff from retaining both frames is a prohibition on long
@@ -4358,8 +4878,9 @@ near-tiling/high-surplus chart.
 Can one prove that every seventeen-square configuration satisfying the cell
 normal forms, rainbow barriers, carrier-cell cuts, and exact balance of
 Theorem~\ref{thm:lattice-defect}, together with
-\eqref{eq:hull-area}--\eqref{eq:support-coupling}, the global defect cap, and
-the collar-capability inequality, has a short center edge whose two-frame inequality
+\eqref{eq:hull-area}--\eqref{eq:support-coupling},
+\eqref{eq:three-square-center-perimeter}, the global defect cap, and the
+collar-capability inequality, has a short center edge whose two-frame inequality
 \eqref{eq:two-frame-scalar} fails, an impossible cycle of separator owners,
 or a direct overlap?
 \end{question}
@@ -4402,7 +4923,9 @@ Two cautions are essential.
   \item Pair distances, even when augmented by every currently applicable
   non-obtuse-triple center-area inequality, are too weak: a numerical
   relaxation fits seventeen such centers in a square of side about \(3.3094\).
-  Frame interaction around stars or cycles is essential.
+  Adding every sharp three-center perimeter inequality still leaves a
+  numerical survivor in side \(3.35\).  Frame interaction around stars or
+  cycles is essential.
   \item Moving or slightly nonuniformizing the original four-line grid cannot
   by itself force different defects.  A single robustly tilted square can
   avoid every such grid whose five gaps are small enough for localization.
@@ -4471,6 +4994,10 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   longer overlap jumps;
   \item an exact two-frame scalar criterion, together with frame-coherence and
   separator-owner consequences for short center edges;
+  \item a sharp three-square center-perimeter theorem,
+  \(|P_1P_2|+|P_2P_3|+|P_3P_1|\geq1+\sqrt5\), proved by a complete
+  signed-owner tournament dual, together with an ellipse proof in the
+  unit-side equality case;
   \item a two-edge common-frame turn inequality and its flat annular pressure
   consequence, which rigorously removes the symmetric one-defect center-push
   relaxation;
