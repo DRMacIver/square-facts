@@ -45,7 +45,9 @@ grid.  An exact chord count caps every such complex at sixteen squares for
 container side below \(8/\sqrt3\), and gives an explicit stability radius
 at side \(4.6\).  Independently, a phase-line slice theorem requiring no
 contact hypothesis excludes every common-frame packing in two exact angular
-sectors.  A straight right-face corridor has a length-independent terminal
+sectors.  A complementary square-norm Oler inequality excludes every reduced
+angle above \(30.554\ldots^\circ\), leaving only two explicit common-frame
+windows.  A straight right-face corridor has a length-independent terminal
 defect: its outward corner is either area-heavy or obtuse.  The remaining
 global target must force the exact or near-exact branch, or charge the right,
 obtuse, long-edge, and area-heavy faces, while retaining the
@@ -1604,6 +1606,144 @@ common-frame countermodel must live in those explicit angular windows;
 the contact-grid wall cap remains available when equality propagation
 supplies the additional column structure.
 
+\subsection{A complementary square-norm packing bound}
+
+The large-angle end can be removed by a different classical input.  Let
+\[
+ Q=[-1/2,1/2]^2,
+ \qquad
+ \lVert z\rVert_Q=2\lVert z\rVert_\infty,
+\]
+and let \(M_Q\) denote polygonal length in this gauge.  The following is the
+square-norm specialization of the normed-plane Oler inequality.  The
+normalization is included because the distinction between the gauges of
+\(Q\) and \(2Q\) accounts for a factor of two.
+
+\begin{proposition}[Square-norm Oler inequality]
+\label{prop:kite-square-norm-oler}
+Let \(X\) be the centers of pairwise interior-disjoint translates of \(Q\),
+and let \(H=\operatorname{conv}X\).  Then
+\begin{equation}
+ |X|\leq \operatorname{area}(H)
+ +\frac14 M_Q(\partial H)+1.
+ \label{eq:kite-square-norm-oler}
+\end{equation}
+Here the boundary of a segment is counted twice, as usual for the perimeter
+of a degenerate convex body.
+\end{proposition}
+
+\begin{proof}
+Interior-disjointness is exactly
+\(\lVert x-y\rVert_\infty\geq1\) for distinct \(x,y\in X\).
+Oler's normed-plane inequality is Theorem~1 of \cite{Oler1961}.  The
+finite-complex formulation, Theorem~4 of Graham, Witsenhausen, and Zassenhaus
+\cite{GrahamWitsenhausenZassenhaus1972} says that a finite packing in a
+normed plane obeys
+\[
+ |X|\leq
+ \frac{\operatorname{area}(H)}{2\Delta_*}
+ +\frac12 M_\infty(\partial H)+1,
+\]
+where \(\Delta_*\) is the least Euclidean area of a unit equilateral
+triangle in the norm.  This follows directly from their finite simplicial
+complex statement by triangulating \(H\) with vertex set \(X\).
+
+For the \(\ell^\infty\) norm, \(\Delta_*=1/2\).  Indeed, color each edge of
+a unit equilateral triangle by a coordinate in which its endpoint
+difference has absolute value one.  Two of its three edges have the same
+color and meet at a vertex.  Their other endpoints lie on the same opposite
+coordinate line, and their remaining coordinate difference must be one.
+The resulting base and altitude are both one.  Equality is realized by
+\((0,0),(1,0),(0,1)\).  Finally,
+\(M_Q=2M_\infty\), so the displayed normed-plane inequality becomes
+\eqref{eq:kite-square-norm-oler}.
+\end{proof}
+
+For later use, square-norm perimeter is monotone under inclusion of convex
+plane sets.  In this particular norm no general perimeter theorem is
+needed: the identity
+\[
+ \lVert(x,y)\rVert_\infty
+ =\frac{|x+y|+|x-y|}{2}
+\]
+and total variation around a convex boundary give
+\begin{equation}
+ M_\infty(\partial C)
+ =\operatorname{width}_{x+y}(C)
+ +\operatorname{width}_{x-y}(C).
+ \label{eq:kite-linf-perimeter-widths}
+\end{equation}
+Both widths are monotone under inclusion.
+
+\begin{corollary}[Oler exclusion of large common-frame angles]
+\label{cor:kite-common-frame-oler-sector}
+Let common-frame unit squares of reduced angle
+\(0\leq\theta\leq\pi/4\) lie in a side-\(L\) square.  Put
+\[
+ c=\cos\theta,\qquad s=\sin\theta,
+ \qquad W=L-(c+s).
+\]
+Then their number satisfies
+\begin{equation}
+ N\leq W^2+2Wc+1.
+ \label{eq:kite-common-frame-oler-bound}
+\end{equation}
+For \(L=23/5\), define
+\begin{equation}
+ \gamma=\arcsin\!\left(\frac{23-\sqrt{321}}{10}\right)
+ =30.554166\ldots^\circ.
+ \label{eq:kite-common-frame-gamma}
+\end{equation}
+If \(\gamma<\theta\leq\pi/4\), then at most sixteen squares fit.
+\end{corollary}
+
+\begin{proof}
+In frame coordinates, every center lies in the square \(K_\theta\) of side
+\(W\) obtained by rotating the laboratory center box through \(-\theta\).
+Thus \(H\subseteq K_\theta\), so
+\(\operatorname{area}(H)\leq W^2\).  Each side vector of \(K_\theta\) has
+\(\ell^\infty\)-length \(Wc\).  Alternatively,
+\eqref{eq:kite-linf-perimeter-widths} gives the same value and proves the
+needed monotonicity.  Hence
+\[
+ M_Q(\partial H)
+ \leq M_Q(\partial K_\theta)
+ =2\cdot4Wc=8Wc.
+\]
+Proposition~\ref{prop:kite-square-norm-oler} proves
+\eqref{eq:kite-common-frame-oler-bound}.
+
+At \(L=23/5\), its right side simplifies without any cosine term:
+\begin{equation}
+ W^2+2Wc+1
+ =\frac{529}{25}-\frac{46}{5}s+2s^2.
+ \label{eq:kite-common-frame-oler-expanded}
+\end{equation}
+Equality with seventeen is
+\[
+ 25s^2-115s+52=0.
+\]
+The only root in \([0,1]\) is
+\(s=(23-\sqrt{321})/10\).  The expression in
+\eqref{eq:kite-common-frame-oler-expanded} is strictly decreasing throughout
+\(0\leq s\leq1/\sqrt2\).  It is therefore strictly below seventeen when
+\(\theta>\gamma\), and the integral number \(N\) is at most sixteen.
+\end{proof}
+
+Combining Corollaries~\ref{cor:kite-common-frame-phase-sectors} and
+\ref{cor:kite-common-frame-oler-sector}, the only reduced angles not yet
+excluded for a seventeen-square common-frame packing at side \(23/5\) are
+\begin{equation}
+ [\alpha,\beta]\ \cup\ [\theta_0,\gamma]
+ = [10.409113\ldots^\circ,19.000443\ldots^\circ]
+ \ \cup\
+ [23.073918\ldots^\circ,30.554166\ldots^\circ].
+ \label{eq:kite-common-frame-remaining-windows}
+\end{equation}
+The endpoint audit in
+\path{scripts/check_s17_common_frame_phase_slices.py} also verifies the
+quadratic isolation of \(\gamma\).
+
 The appropriate global theorem is therefore not center-only Delaunay
 forcing.  It is a quantitative three-way charge over adjacent center
 triangles:
@@ -1623,12 +1763,18 @@ version of the second branch, including every axial fault.  This remains a
 terminal equality result, not the desired packing theorem: a triangulation
 need not have every face acute of area exactly \(1/2\).
 Corollary~\ref{cor:kite-columnar-stability-radius} handles perturbations
-after a global matching has been produced.  A completion still needs a
-quantitative local-to-global theorem producing that matching from many
-near-equality faces.  Proposition~\ref{prop:kite-outward-right-corridor-charge}
-supplies an exact charge when a straight right corridor reaches its outward
-hull corner; hull-interrupted and staircase corridors, together with general
-obtuse, long-edge, and area-heavy faces, still need an aggregate charge.
+after a global matching has been produced.  Corollaries
+\ref{cor:kite-common-frame-phase-sectors} and
+\ref{cor:kite-common-frame-oler-sector} also remove every common-frame angle
+outside the two windows in
+\eqref{eq:kite-common-frame-remaining-windows}, without a contact assumption.
+A completion still needs a quantitative local-to-global theorem producing
+the columnar matching from many near-equality faces, or a sharper treatment
+inside those two common-frame windows.  Proposition
+\ref{prop:kite-outward-right-corridor-charge} supplies an exact charge when a
+straight right corridor reaches its outward hull corner; hull-interrupted
+and staircase corridors, together with general obtuse, long-edge, and
+area-heavy faces, still need an aggregate charge.
 
 There are still many adjacent-triangle opportunities.  If \(q\) is the
 number of convex-hull vertices of seventeen centers in a side-\(3.6\)
@@ -1733,5 +1879,23 @@ which retain only these inscribed shapes cannot close the seven-high branch.
 Both countermodels discard the frame shared by two incident separator
 edges.  Theorem~\ref{thm:shared-base-kite} retains exactly that missing
 information.
+
+\begin{thebibliography}{9}
+
+\bibitem{Oler1961}
+N.~Oler,
+\emph{An inequality in the geometry of numbers},
+Acta Mathematica \textbf{105} (1961), 19--48,
+Theorem~1, p.~20.
+\href{https://doi.org/10.1007/BF02559533}{doi:10.1007/BF02559533}.
+
+\bibitem{GrahamWitsenhausenZassenhaus1972}
+R.~L. Graham, H.~S. Witsenhausen, and H.~J. Zassenhaus,
+\emph{On tightest packings in the Minkowski plane},
+Pacific Journal of Mathematics \textbf{41} (1972), 699--715,
+Theorem~4, p.~710.
+\href{https://doi.org/10.2140/pjm.1972.41.699}{doi:10.2140/pjm.1972.41.699}.
+
+\end{thebibliography}
 
 \end{document}
