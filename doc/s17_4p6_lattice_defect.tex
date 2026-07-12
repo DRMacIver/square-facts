@@ -37,7 +37,7 @@
 \title{\textbf{A Lattice-Defect and Frame-Interaction Reduction}\\
 \large Toward \(s(17)>4.6\)}
 \author{Square Facts}
-\date{11 July 2026}
+\date{12 July 2026}
 
 \begin{document}
 \maketitle
@@ -175,6 +175,12 @@ assigned incidences can be made \(23/600\)-deep, or two or three owner
 rectangles already have empty intersection.  At a maximizing shallow phase,
 two or three active owner faces balance exactly; a scale-adaptive pressure
 charge then forces additional tilted owners outside this local Helly core.
+Every one of the (136) possible two-label cores nevertheless has an
+explicit local realization, valid at every depth up to (23/600), with
+strictly disjoint axis-parallel owners and exactly balanced antipodal faces.
+Thus no two-face core can be eliminated from its two dimers, their walls,
+and their mutual separation alone; a completion must recruit an outside
+owner, as the adaptive charge predicts.
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -263,7 +269,10 @@ sixty explicit product sets, none containing a central strong-tilt pair, so
 at least three owners reach \(\arcsin(1/10)\).  The shallow alternative can be rephased into a two- or three-owner
 Helly core with an exact balanced-face identity.  Four disjoint pressure
 blocks scale with its optimized depth, so a two-owner core recruits at least
-two additional tilted owners and a three-owner core at least one.  The
+two additional tilted owners and a three-owner core at least one.  All 136
+two-label choices have strict local antipodal-core models, so a two-face
+contradiction cannot use only the two core owners, their dimers, and the
+walls.  The
 missing ingredient is a theorem excluding the six-or-more high-owner branch
 and the balanced shallow cores by coupling either
 owner board to the owners' common frames, walls, or separating axes.  Even the sharp
@@ -6913,6 +6922,128 @@ statements follow by inspecting which disjoint pressure blocks meet the two
 central pairs.
 \end{proof}
 
+\begin{lemma}[Every label pair has a local antipodal-core model]
+\label{lem:domino-every-pair-local-antipodal-core}
+Let \(i\neq j\) be any two labels in the displayed seventeen-domino array,
+and let \(0<r\leq\rho\).  There are two axis-parallel unit squares with
+strictly disjoint interiors in \([0,6d]^2\), and a phase
+\[
+ q_0=\left(\frac d2,\frac d2\right),
+\]
+such that each square owns its label's displayed dimer at depth at least
+\(r\).  Two assigned endpoint faces, one from each square, have antipodal
+normals and slack exactly \(r\).  With the two squares fixed, the best
+common depth of their four assigned points over all common translations of
+the phase is exactly \(r\).
+
+Consequently no pair of owner labels can be excluded from a two-face Helly
+core using only those two squares, their displayed dimers, pairwise
+interior-disjointness, and the container walls.
+\end{lemma}
+
+\begin{proof}
+Work first with the two corresponding unit grid edges \(E,F\) in index
+coordinates.  They have no common vertex.  Their closed projections are
+therefore disjoint in at least one coordinate.  Indeed, two parallel unit
+grid edges whose projections overlap in both coordinates either coincide
+on one grid line or share an endpoint; two perpendicular edges with both
+projections overlapping meet at a grid vertex.  Choose such a coordinate
+\(m\), orient it so that
+\[
+ \max E_m<\min F_m,
+\]
+and let \(n\) be the other container coordinate.  At phase \(q_0\), the
+physical gap between these two closed \(m\)-projections is at least \(d\).
+From now on use the same letters \(E,F\) for the corresponding physical
+endpoint sets at this phase.
+Put
+\[
+ h=\frac12-r.
+\]
+
+We first try to make \(n\) the antipodal active normal.  Choose an endpoint
+\(A\) of \(E\) on its positive \(n\)-side and an endpoint \(B\) of \(F\)
+on its negative \(n\)-side; if an edge is perpendicular to \(n\), either
+endpoint has the same \(n\)-coordinate.  Set
+\begin{equation}\label{eq:domino-local-pair-active-n-centers}
+ z_E\mathbin{\cdot}n=A\mathbin{\cdot}n-h,
+ \qquad
+ z_F\mathbin{\cdot}n=B\mathbin{\cdot}n+h.
+\end{equation}
+Both selected face slacks are exactly \(r\).  If a dimer is parallel to
+\(n\), its other endpoint lies inward by \(d\); if it is perpendicular,
+the other endpoint has the same \(n\)-coordinate.  Hence both (n)-depths
+are at least \(r\), because
+\begin{equation}\label{eq:domino-local-pair-dimer-room}
+ 1-d=\frac7{30}>2\rho\geq2r.
+\end{equation}
+
+There are two choices for the orientation of \(n\), measured from the two
+opposite container walls.  At the symmetric phase \(q_0\), at least one
+choice makes both center coordinates in
+\eqref{eq:domino-local-pair-active-n-centers} lie between the square-center
+walls, except when both grid edges are parallel to \(m\) and lie on the
+same boundary grid line \(n=0\) or \(n=5\).  To verify this directly, for
+one orientation the lower active center can fail only when its perpendicular
+edge lies on index line (0), and the upper active center only on line
+\(5\); reversing \(n\) swaps (0) and (5).  Thus both orientations fail
+exactly in the stated same-boundary case.
+
+Outside that exception, retain a working orientation of \(n\) and choose
+the remaining center coordinates as far apart as their depth-(r) dimer
+intervals and the walls permit:
+\begin{equation}\label{eq:domino-local-pair-separated-m-centers}
+\begin{aligned}
+ z_E\mathbin{\cdot}m
+ &=\max\left\{\frac12,\ \max E_m-h\right\},\\
+ z_F\mathbin{\cdot}m
+ &=\min\left\{6d-\frac12,\ \min F_m+h\right\}.
+\end{aligned}
+\end{equation}
+These choices retain depth at least \(r\) at both endpoints.  Without wall
+truncation this follows from \eqref{eq:domino-local-pair-dimer-room}; a
+truncation can occur only for an edge perpendicular to \(m\) on boundary
+index line \(0\) or \(5\), where its \(m\)-depth at the wall center is
+\(d/2>r\).  They separate
+the two centers by more than one in the \(m\)-coordinate.  If neither wall
+truncates \eqref{eq:domino-local-pair-separated-m-centers}, the separation
+is at least
+\[
+ d+2h=d+1-2r>1.
+\]
+If exactly one wall truncates it, the separation is at least
+\[
+ \frac{3d}{2}-r
+ \geq\frac{23}{20}-\frac{23}{600}
+ =\frac{667}{600}>1.
+\]
+If both walls truncate, it is (6d-1=18/5).  The two axis-parallel unit
+squares therefore have strictly disjoint interiors.
+
+It remains to treat the exceptional same-boundary case.  Both dimers are
+parallel to \(m\), so instead take the active normal to be \(m\), directed
+from \(E\) to \(F\).  Use the high endpoint of \(E\) and the low endpoint
+of \(F\) in the analogue of
+\eqref{eq:domino-local-pair-active-n-centers}.  The resulting center
+separation in \(m\) is at least
+\[
+ d+1-2r>1.
+\]
+Put both other center coordinates at \(1/2\) on boundary line (0), or at
+\(6d-1/2\) on boundary line (5).  The boundary-row points then have depth
+\(d/2>\rho\) in that coordinate.  Thus these two squares also lie in the
+container, contain both dimers at depth at least \(r\), and are strictly
+separated.
+
+In either construction, let \(\nu,-\nu\) be the two selected active face
+normals.  Under a common phase translation, the two corresponding signed
+face slacks have constant sum, because their phase coefficients cancel.
+At \(q_0\) both equal \(r\), so their sum is always \(2r\).  At every phase
+the minimum assigned depth is therefore at most their average \(r\), while
+the constructed phase attains depth at least \(r\) at all four endpoints.
+The best common depth is exactly \(r\), as claimed.
+\end{proof}
+
 The second weighted phase has additional topology.  A square which can miss
 the six-line lattice determines a small rectangle in the phase torus; a
 minimizing one-defect phase either lies close to a large simultaneous loss of
@@ -9495,7 +9626,10 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   obstruction on two or three owners, and the active faces satisfy an exact
   balanced-stress identity; adaptive complete-line and wall-pressure charges
   force additional tilted owners through distal wall-pressure blocks, with
-  only five explicitly listed richer-array or tangency alternatives;
+  only five explicitly listed richer-array or tangency alternatives; every
+  one of the 136 two-label choices has a strict local model with an exact
+  antipodal two-face obstruction, proving that the recruited outside owners
+  are indispensable rather than an artefact of the charge;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -9566,7 +9700,11 @@ balanced two- or three-owner Helly core rather than an arbitrary shallow
 point.  The exact center-stress identity
 \eqref{eq:domino-phase-two-face-center-stress} and the outside-owner charge
 \eqref{eq:domino-shallow-core-outside-charge} are the concrete interfaces
-for coupling that core to the walls.
+for coupling that core to the walls.  No two-label shortcut is available:
+Lemma~\ref{lem:domino-every-pair-local-antipodal-core} realizes every label
+pair by two strictly separated axis-parallel owners with exact antipodal
+stress.  Any exclusion of a two-face core must therefore use at least one of
+the outside owners recruited by the charge, or other global packing data.
 The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
