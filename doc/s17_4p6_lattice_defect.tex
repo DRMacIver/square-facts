@@ -97,12 +97,22 @@ all seventeen squares hit every parity class of the resulting
 square--class incidences are triples or quads.  A localization argument then
 shows that every square owns all four vertices of a fine-grid cell; the
 seventeen resulting cells are pairwise vertex-disjoint.
+In fact the common good-phase set has normalized measure greater than
+\(1/6\).  A six-shift overlap argument therefore gives two complete-cell
+grids, at one of three explicit relative displacements, which are
+simultaneously good for all seventeen squares.  Exact erosion of an owned
+cell gives center-eliminated pair inequalities and shows that at most five
+owned cells lie in any fine row or column.  Same-index paired cells still
+have a robust abstract survivor, so this amplification again isolates
+simultaneous owner compatibility rather than closing it locally.
 Independently, an exact oblique \(5\times7\) torus lattice has covering
 radius below \(1/2\).  It hits every unit square in every orientation and
 every phase.  Exact higher moments give a phase with no quad and at most two
 triples, and two translates can be chosen so that every packed square is a
 singleton or double on at least one translate, with at least nine squares
-low on both.  A separate global core-chain argument forces one square to
+low on both.  Coupling those translates to the four-parity phase forces five
+physical squares to be low on all six linked boards.  A separate global
+core-chain argument forces one square to
 have reduced tilt at least \(9.6757\ldots^\circ\), and a second to have tilt
 at least \(3.3413\ldots^\circ\).
 At six-line spacing, a corner of the possible exception inherits total
@@ -141,10 +151,14 @@ The near-axis \(E=1\) case is excluded, but this does not classify the
 remaining frames.  The void-free higher-moment phases reduce the problem to
 mostly adjacent-double ownership blocks, and the four-parity overlay links
 all seventeen physical squares through pairwise disjoint owned fine cells.
-An abstract arrangement of seventeen such cells still exists, so compatibility
-of their actual unit-square owners remains unproved.  Two oblique no-defect
+The stronger two-phase argument links two such cell boards and gives exact
+anchor and row-capacity inequalities.  An abstract arrangement of seventeen
+paired cells still exists, so compatibility of their actual unit-square
+owners remains unproved.  Two oblique no-defect
 owner boards can simultaneously make every owner low on at least one board,
-but an exact abstract dimer cover survives those incidence restrictions too.
+and five owners can be made low on those two boards and all four parity
+boards at once, but an exact abstract dimer cover survives the oblique
+incidence restrictions too.
 The missing ingredient is a theorem coupling either owner board to the
 owners' common frames, walls, or separating axes.
 Numerical motifs are evidence for the proposed completion, not an exhaustive
@@ -1437,6 +1451,227 @@ with total high count zero.  Thus the force of
 \eqref{eq:seventeen-owned-fine-cells} must come from how a unit owner extends
 beyond its small cell, or from walls and frame compatibility.
 
+There is considerably more phase freedom behind
+\eqref{eq:seventeen-owned-fine-cells} than the four-parity construction
+reveals.  Put
+\[
+ a=\frac{23}{60}.
+\]
+For a phase \(z\in\mathbb R^2/a\mathbb Z^2\), call \(z\) \emph{good} when
+every packed square contains a complete elementary cell of the grid
+\(z+a\mathbb Z^2\).
+
+\begin{proposition}[Positive measure of common fine-cell phases]
+\label{prop:fine-cell-good-phase-measure}
+For every hypothetical packing, the normalized measure of its good phase set
+\(\mathcal G\) satisfies
+\begin{equation}\label{eq:fine-cell-good-phase-measure}
+ \frac{|\mathcal G|}{a^2}
+ \geq
+ 1-\frac{68(23\sqrt2-30)^2}{529}
+ >\frac16.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix one square, with reduced frame \(u,v\) and
+\(p=\cos\theta+\sin\theta\).  The centers of the complete \(a\)-cells
+contained in the square are the points of a translated \(a\mathbb Z^2\)
+which lie in the erosion of the square by an axis-parallel \(a\)-cell.
+After scaling by \(a^{-1}\), this is the same erosion used in
+Lemma~\ref{lem:four-parities-force-cell}: it is a square in the \(u,v\)
+frame of side
+\[
+ \frac1a-p=\frac{60}{23}-p.
+\]
+The exceptional normal form \eqref{eq:fine-cell-exception-form} therefore
+shows that the exact normalized measure of the bad phases for this square is
+\[
+ \beta(p)=4\left(p-\frac{30}{23}\right)_+^2
+ =\left(2p-\frac{60}{23}\right)_+^2.
+\]
+It is largest at \(p=\sqrt2\), where
+\[
+ \beta(p)\leq\frac{4(23\sqrt2-30)^2}{529}.
+\]
+The union bound over the seventeen squares proves the first inequality in
+\eqref{eq:fine-cell-good-phase-measure}.
+
+For an exact strict comparison, \(239/169<\sqrt2\) gives
+\[
+ (23\sqrt2-30)^2=1958-1380\sqrt2<\frac{1082}{169}.
+\]
+Consequently
+\[
+ \frac{|\mathcal G|}{a^2}
+ >\frac{15825}{89401}
+ =\frac16+\frac{5549}{536406}.
+\]
+Tangency phases form a null set, so the same estimates hold with generic
+strict ownership.
+\end{proof}
+
+The positive margin over \(1/6\) can be converted into two linked owner
+boards.  It is useful to choose the six shifts as a cyclic subgroup, so only
+three relative displacements can occur.
+
+\begin{theorem}[Two simultaneous complete-cell grids]
+\label{thm:two-simultaneous-fine-cell-grids}
+Every hypothetical packing has two generic fine-grid phases, both good for
+all seventeen squares, whose relative displacement, up to sign and grid
+symmetry, is one of
+\begin{equation}\label{eq:two-fine-cell-displacements}
+ \delta_1=\left(\frac a6,\frac a3\right),\qquad
+ \delta_2=\left(\frac a3,-\frac a3\right),\qquad
+ \delta_3=\left(\frac a2,0\right).
+\end{equation}
+Thus every square owns a complete cell in each of two common grids, and the
+seventeen owned cells in either grid are pairwise vertex-disjoint.
+\end{theorem}
+
+\begin{proof}
+In the phase torus put \(g=(a/6,a/3)\).  The six sets
+\[
+ \mathcal G,\quad \mathcal G-g,\quad\ldots,\quad\mathcal G-5g
+\]
+have total normalized measure greater than one by
+Proposition~\ref{prop:fine-cell-good-phase-measure}.  Their multiplicity is
+therefore at least two on a set of positive measure.  Choose a generic point
+of that set.  The two corresponding grids differ by \(rg\), for some
+\(1\leq r\leq5\).  Reducing modulo \(a\mathbb Z^2\), and replacing \(r\) by
+\(6-r\) when necessary, gives exactly the three vectors in
+\eqref{eq:two-fine-cell-displacements}.  Vertex-disjointness within either
+grid follows, as before, from uniqueness of generic point ownership.
+\end{proof}
+
+Here is the exact local information contained in two owned cells.  If their
+centers are \(x,y\), put \(w=y-x\).  For an owner with center \(c\), frame
+\(e,f\), and \(p=|e_x|+|e_y|\), let
+\[
+ \ell=1-ap.
+\]
+Both cells lie in the owner if and only if
+\begin{equation}\label{eq:paired-fine-cell-anchor}
+ |w\cdot e|<\ell,\qquad |w\cdot f|<\ell,
+\end{equation}
+and
+\[
+ \left|\left(c-\frac{x+y}{2}\right)\cdot e\right|
+ <\frac{\ell-|w\cdot e|}{2},\qquad
+ \left|\left(c-\frac{x+y}{2}\right)\cdot f\right|
+ <\frac{\ell-|w\cdot f|}{2}.
+\]
+Indeed, the two cell centers must both lie in the square erosion of side
+\(\ell\), and intersecting their two frame-coordinate intervals gives these
+conditions.
+
+This is a genuine global localization, but it has no local tilt charge.  For
+an arbitrary relative phase choose the representative
+\[
+ |\delta_x|,|\delta_y|\leq\frac a2.
+\]
+The convex hull of two same-index cells is an axis-parallel rectangle of side
+lengths at most
+\[
+ a+|\delta_x|,\quad a+|\delta_y|\leq\frac{3a}{2}
+ =\frac{23}{40}<1.
+\]
+Thus an axis-parallel unit square can robustly contain the pair for every
+possible displacement in \eqref{eq:two-fine-cell-displacements}.  Moreover,
+choose any seventeen cells from
+\[
+ \{(2i,2j):0\leq i,j\leq5\}
+\]
+and pair each with its same-index cell in the second phase.  The paired hulls
+have a coordinate gap at least \(a/2\), so they are mutually
+interior-disjoint and are each locally contained in a unit square.  What is
+not supplied by this abstract model is disjointness of those seventeen
+\emph{enclosing} unit squares.  The two-phase theorem therefore moves the
+remaining problem into simultaneous owner compatibility; it does not solve
+it by cell incidence alone.
+
+There is also a useful one-grid center elimination.  If square \(i\) owns a
+fine cell with center \(h_i\), write its frame as \(u_i,v_i\), put
+\(p_i=|u_{i,x}|+|u_{i,y}|\), and let \(z_i\) be its center.
+
+\begin{lemma}[Fine-cell anchor inequalities]
+\label{lem:fine-cell-anchor-inequalities}
+For every owner \(i\),
+\begin{equation}\label{eq:fine-cell-owner-anchor-box}
+ z_i=h_i+t_i u_i+s_i v_i,\qquad
+ |t_i|,|s_i|\leq\frac{1-ap_i}{2}.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:fine-cell-coordinate-drift}
+ |z_{i,x}-h_{i,x}|,|z_{i,y}-h_{i,y}|\leq\frac{15}{46},
+\end{equation}
+and every coordinate wall depth of \(h_i\) is at least
+\begin{equation}\label{eq:fine-cell-anchor-wall-depth}
+ \frac{ap_i^2}{2}\geq\frac a2.
+\end{equation}
+
+For two owners \(i,j\), put
+\[
+ q_{ij}=|u_i\cdot u_j|+|u_i\cdot v_j|.
+\]
+Some \(n\in\{u_i,v_i,u_j,v_j\}\) satisfies the following exact
+center-eliminated separation disjunction.  If \(n\) is an \(i\)-axis, then
+\begin{equation}\label{eq:fine-cell-anchor-pair-i}
+ |n\cdot(h_j-h_i)|
+ \geq\frac a2\bigl(p_i+p_jq_{ij}\bigr),
+\end{equation}
+while for a \(j\)-axis the right side is
+\begin{equation}\label{eq:fine-cell-anchor-pair-j}
+ \frac a2\bigl(p_j+p_iq_{ij}\bigr).
+\end{equation}
+Finally, at most five owned cells have their centers on any one fine-grid
+row, and likewise on any one fine-grid column.
+\end{lemma}
+
+\begin{proof}
+The support radius of an axis-parallel \(a\)-cell in either owner-frame
+direction is \(ap_i/2\).  Eroding the owner square by the cell gives
+\eqref{eq:fine-cell-owner-anchor-box}.  Hence each coordinate drift is at
+most
+\[
+ g(p_i)=\frac{p_i(1-ap_i)}2.
+\]
+On \(1\leq p_i\leq\sqrt2\), this quadratic is maximized at
+\(p_i=1/(2a)=30/23\), with value \(15/46\), proving
+\eqref{eq:fine-cell-coordinate-drift}.  Containment of the owner gives, for
+example,
+\[
+ h_{i,x}\geq\frac{p_i}{2}-g(p_i)=\frac{ap_i^2}{2},
+\]
+and the other three walls are identical.
+
+For a pair of disjoint owners, the separating-axis theorem supplies an axis
+of one endpoint.  Suppose it is an \(i\)-axis \(n\).  Separation of the two
+unit squares gives
+\[
+ |n\cdot(z_j-z_i)|\geq\frac{1+q_{ij}}2.
+\]
+The two anchor errors in this direction are at most
+\((1-ap_i)/2\) and \(q_{ij}(1-ap_j)/2\).  Subtracting them proves
+\eqref{eq:fine-cell-anchor-pair-i}; exchanging \(i,j\) proves
+\eqref{eq:fine-cell-anchor-pair-j}.
+
+Now put six owned cells in one row and order their anchors horizontally.
+Vertex-disjointness makes every consecutive anchor gap at least
+\(2a=23/30\), whereas \eqref{eq:fine-cell-coordinate-drift} makes the
+difference of two horizontal center errors at most \(15/23<2a\).  The owner
+centers occur in the same order.  Their vertical spread is at most \(15/23\),
+so the unit center-distance bound makes every consecutive horizontal gap at
+least
+\[
+ \sqrt{1-\left(\frac{15}{23}\right)^2}
+ =\frac{4\sqrt{19}}{23}.
+\]
+Five such gaps have total length \(20\sqrt{19}/23>18/5\), greater than the
+available center span in a side-\(23/5\) container.  This contradiction
+proves the row cap; transpose the coordinates for the column cap.
+\end{proof}
+
 The square lattice is not the only useful phase family.  A sheared
 \(5\times7\) lattice has a qualitatively different feature: its Euclidean
 covering radius is already smaller than the inradius of a unit square.  It
@@ -1778,6 +2013,49 @@ The only possible two-point displacement types are those in
 \eqref{eq:oblique-short-vectors}.  A pair of type \(b\) forces the quad from
 the preceding proof, so it cannot occur in a low incidence.  This leaves
 \(u,v,u+v\).
+\end{proof}
+
+\begin{theorem}[Five owners low on all six linked boards]
+\label{thm:five-owners-low-six-boards}
+One can choose a four-parity fine-grid phase and two oblique phases such that
+five physical squares are low in all six constituent owner boards: each of
+the five owns at most two points in every one of the four coarse parity
+classes and in both oblique translates.  Simultaneously, every physical
+square is low in at least one of the two oblique boards.
+\end{theorem}
+
+\begin{proof}
+First choose the phase from
+Theorem~\ref{thm:six-line-four-parity}, and fix a set \(\mathcal L\) of
+exactly nine physical squares which are low in all four parity classes.
+Choose two oblique phases independently and uniformly.  For square \(i\), let
+\(X_i,X_i'\) be the indicators that it is high in the first and second
+oblique phase.  By \eqref{eq:oblique-g-envelope},
+\[
+ \mathbb E X_i=\mathbb E X_i'<M:=\frac{697}{4232}.
+\]
+Put
+\[
+ B=\sum_{i\in\mathcal L}(X_i+X_i'),\qquad
+ I_{\mathcal L}=\sum_{i\in\mathcal L}X_iX_i',\qquad
+ I_{\mathcal C}=\sum_{i\notin\mathcal L}X_iX_i'.
+\]
+Independence and the cardinalities \(9,8\) give
+\begin{align*}
+ \mathbb E\{3I_{\mathcal L}+5I_{\mathcal C}+B\}
+ &<67M^2+18M\\
+ &=\frac{85643875}{17909824}<5.
+\end{align*}
+Hence some generic phase pair makes this integer potential at most four.
+If \(I_{\mathcal C}>0\), one term already contributes five.  If
+\(I_{\mathcal L}>0\), its doubly high square contributes three to
+\(I_{\mathcal L}\) and two to \(B\), again giving at least five.  Therefore
+\[
+ I_{\mathcal L}=I_{\mathcal C}=0,\qquad B\leq4.
+\]
+No square is high in both oblique boards.  Among the nine members of
+\(\mathcal L\), at most four are high on either board, so at least five are
+low on both as well as on all four parity boards.
 \end{proof}
 
 The oblique incidence conclusions are again not a proof by themselves.  At
@@ -4046,12 +4324,19 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   at most eight of the sixty-eight square--class incidences are high, and
   every square owns a complete fine-grid cell; these seventeen cells are
   pairwise vertex-disjoint;
+  \item a fine-phase amplification: common complete-cell phases occupy more
+  than one sixth of the phase torus, so two grids at one of three explicit
+  offsets are simultaneously good for all squares; exact anchor elimination
+  gives wall and pair cuts and caps every fine row or column at five owners;
   \item a no-defect oblique \(5\times7\) torus lattice with covering radius
   below \(1/2\); every phase hits every square, occupancies are at most four,
   and a phase exists with at most six of its thirty-five points unowned;
   \item exact oblique higher moments: one phase has no quad and at most two
   triples, while two phases can be chosen so every square is low in at least
   one and at least nine squares are low in both;
+  \item a joint six-board selection: after fixing the four parity boards,
+  the oblique phases can be chosen so five physical squares are low in all
+  six boards, while every square remains low in at least one oblique board;
   \item a global core-chain theorem forcing two distinct tilted squares, one
   with reduced tilt at least \(9.6757\ldots^\circ\) and another with tilt at
   least \(3.3413\ldots^\circ\), together with exclusion of every six-core
@@ -4085,7 +4370,8 @@ The most concrete next mathematical target is not a denser unavoidable set.
 It is a completion theorem for the void-free, low-concentration phase.
 The strongest one-phase estimate \(2n_3+3n_4\leq5\) leaves at most two high
 hitters, while the four-parity theorem forces all seventeen squares to own
-pairwise vertex-disjoint cells of one fine grid.  Most ownership blocks are
+pairwise vertex-disjoint cells of one fine grid.  The two-phase theorem
+simultaneously supplies a second such cell for every owner.  Most ownership blocks are
 therefore singletons or adjacent doubles around a rigid cell anchor.  Pure
 incidence cannot finish: an explicit seventeen-cell arrangement and the
 displayed seventeen-domino two-hole array survive every current incidence,
