@@ -3135,6 +3135,161 @@ The four successive vertical center gaps consequently sum to more than
 \(6d-1/2\), an available span of exactly \(18/5\).  This is impossible.
 \end{proof}
 
+\begin{lemma}[A mixed-dimer bound from the left wall]
+\label{lem:domino-left-wall-mixed-dimer}
+Put
+\[
+ d=\frac{23}{30},\qquad
+ \rho=\frac d{20}=\frac{23}{600},\qquad
+ \eta_0=\arcsin\frac1{20}.
+\]
+Let \(A,B\) be interior-disjoint unit squares contained in
+\([0,6d]^2\).  Suppose that, for some \(P=(q,y)\),
+\[
+ P,P+de_y\in\operatorname{int}A,
+ \qquad
+ P+de_x,P+2de_x\in\operatorname{int}B,
+\]
+and all four incidences have owner-boundary depth at least \(\rho\).
+If the reduced tilt of \(A\) is at most \(\eta_0\), then
+\begin{equation}\label{eq:domino-left-wall-phase-bound}
+ q\geq1-d+\rho=\frac{163}{600}.
+\end{equation}
+No tilt restriction on \(B\) is required.
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ h=\frac12-\rho=\frac{277}{600}.
+\]
+Write the tilt of \(A\) as \(\alpha\in[0,\eta_0]\), and set
+\[
+ p=\cos\alpha+\sin\alpha,
+ \qquad
+ R_0=hp-\frac d2.
+\]
+Let
+\[
+ M_A=P+\frac d2e_y,
+ \qquad
+ M_B=P+\frac{3d}{2}e_x,
+ \qquad
+ z_A=M_A+e_A,\qquad z_B=M_B+e_B.
+\]
+The depth-inset box of the vertical dimer in \(A\) gives
+\begin{equation}\label{eq:left-wall-transverse-error}
+ |e_A\mathbin{\cdot}e_y|\leq R_0.
+\end{equation}
+Since \(A\) lies to the right of the wall,
+\begin{equation}\label{eq:left-wall-support-start}
+ q+e_A\mathbin{\cdot}e_x=(z_A)_x\geq r_A(e_x)=\frac p2.
+\end{equation}
+
+Choose a unit separating frame axis \(n\), directed from \(A\) to \(B\).
+Apply the endpoint-depth inequalities at \(P\in A\) and
+\(P+de_x\in B\), and insert the center-separation inequality.  The support
+radii cancel and give
+\[
+ d(n\mathbin{\cdot}e_x)\geq2\rho,
+\]
+so \(n_x>0\).  Depth at the left endpoint of the horizontal dimer in
+\(B\) also gives
+\[
+ e_B\mathbin{\cdot}n
+ \leq r_B(n)-\rho-\frac d2n_x.
+\]
+As
+\[
+ M_B-M_A=\frac{3d}{2}e_x-\frac d2e_y,
+\]
+combining this with separation of the two centers yields
+\begin{equation}\label{eq:left-wall-separator-error}
+ e_A\mathbin{\cdot}n
+ \leq dn_x-\frac d2n_y-r_A(n)-\rho.
+\end{equation}
+
+Set \(t=n_y/n_x\).  Divide
+\eqref{eq:left-wall-separator-error} by \(n_x\), and use
+\eqref{eq:left-wall-transverse-error}, to obtain
+\begin{equation}\label{eq:left-wall-horizontal-error}
+ e_A\mathbin{\cdot}e_x
+ \leq d-\frac d2t-r_A(e_x+te_y)
+       -\rho\sqrt{1+t^2}+|t|R_0.
+\end{equation}
+The \(\ell^1\)-operator norm of the rotation from the frame of \(A\) to
+the container frame is \(p\).  Consequently
+\begin{equation}\label{eq:left-wall-core-support}
+ r_A(e_x+te_y)\geq\frac{1+|t|}{2p}.
+\end{equation}
+Combining
+\eqref{eq:left-wall-support-start}--\eqref{eq:left-wall-core-support} gives
+\begin{align}
+ q-(1-d+\rho)
+ &\geq C+\frac{|t|}{2p}+\frac d2t-|t|R_0
+       +\rho\bigl(\sqrt{1+t^2}-1\bigr),
+       \label{eq:left-wall-scalar}\\
+ C&=\frac p2+\frac1{2p}-1=\frac{(p-1)^2}{2p}.
+\end{align}
+
+It remains to check that the right side is nonnegative.  For \(t\geq0\),
+its linear coefficient is
+\[
+ \frac1{2p}+d-hp>0,
+\]
+so this is immediate.  Put \(t=-u\), where \(u\geq0\), and write
+\[
+ f(u)=C+Au+\rho\bigl(\sqrt{1+u^2}-1\bigr),
+ \qquad
+ A=\frac1{2p}-hp.
+\]
+If \(A\geq0\), again there is nothing to prove.  Otherwise
+\[
+ p^2>\frac{300}{277},
+ \qquad
+ \frac{26}{25}<p<\frac{21}{20}.
+\]
+For \(0\leq u\leq1\),
+\[
+ \sqrt{1+u^2}-1>\frac{41}{100}u^2.
+\]
+The minimum of the resulting quadratic is nonnegative provided
+\begin{equation}\label{eq:left-wall-quadratic-audit}
+ (2hp^2-1)^2
+ \leq8\rho\frac{41}{100}p(p-1)^2.
+\end{equation}
+To verify this, put
+\[
+ \Phi(p)=\frac{2hp^2-1}{p-1}.
+\]
+Its derivative has the sign of
+\[
+ 2hp^2-4hp+1,
+\]
+which is increasing on the interval in question and has value
+\(1221/15625>0\) at \(p=26/25\).  Hence
+\[
+ \Phi(p)<\Phi\left(\frac{21}{20}\right)=\frac{719}{2000}.
+\]
+The right side of the squared form of
+\eqref{eq:left-wall-quadratic-audit} is increasing in \(p\), and the exact
+endpoint margin is
+\[
+ 8\rho\frac{41}{100}\frac{26}{25}
+ -\left(\frac{719}{2000}\right)^2
+ =\frac{18269}{12000000}>0.
+\]
+Thus \(f\geq0\) on \([0,1]\).  For \(u\geq1\),
+\[
+ f'(u)\geq A+\frac{\rho}{\sqrt2}
+ >-\frac{719}{84000}+\frac7{10}\rho
+ =\frac{307}{16800}>0.
+\]
+Since \(f(1)\geq0\), this proves \(f(u)\geq0\) for every \(u\geq0\).
+Equation~\eqref{eq:left-wall-scalar} now proves
+\eqref{eq:domino-left-wall-phase-bound}.
+\end{proof}
+
 There is an exact incidence count identifying where such lines can occur.  In a
 void-free six-line phase suppose, as above, that every hit set lies among one
 cell's corners and exact doubles are adjacent.  Let \(\mathcal B\) be the
