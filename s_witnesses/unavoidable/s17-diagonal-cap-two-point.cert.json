@@ -1,0 +1,20 @@
+{
+  "certificate_kind": "halfplane_unavoidable_set_v1",
+  "method": "interval_halfplane_unavoidable_inari",
+  "valid": true,
+  "input": "s_witnesses/unavoidable_inputs/s17-diagonal-cap-two-point.json",
+  "scale": 100,
+  "a": "4.6",
+  "b": "4.6",
+  "strict_below_a_index": 459,
+  "strict_below_b_index": 459,
+  "upper_bound": 2,
+  "point_count": 2,
+  "source": "two-point strict-interior hitting set for the largest side cap beyond a translated 3-by-3 common-45 block",
+  "nodes": 1431,
+  "covered_boxes": 165,
+  "infeasible_boxes": 551,
+  "max_depth_seen": 26,
+  "y_minus_x_min": "1.75",
+  "coverage_half_width": "0.49"
+}

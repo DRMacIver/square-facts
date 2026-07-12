@@ -1,0 +1,20 @@
+{
+  "certificate_kind": "halfplane_unavoidable_set_v1",
+  "method": "interval_halfplane_unavoidable_inari",
+  "valid": true,
+  "input": "s_witnesses/unavoidable_inputs/s17-diagonal-cap-three-point.json",
+  "scale": 100,
+  "a": "4.6",
+  "b": "4.6",
+  "strict_below_a_index": 459,
+  "strict_below_b_index": 459,
+  "upper_bound": 3,
+  "point_count": 3,
+  "source": "three-point strict-interior hitting set for a side cap beyond a centered 4-by-2 common-45 block",
+  "nodes": 1815,
+  "covered_boxes": 470,
+  "infeasible_boxes": 438,
+  "max_depth_seen": 26,
+  "y_minus_x_min": "1.4142",
+  "coverage_half_width": "0.49"
+}

@@ -1,0 +1,19 @@
+{
+  "a": 4.6,
+  "b": 4.6,
+  "source": "three-point strict-interior hitting set for a side cap beyond a centered 4-by-2 common-45 block",
+  "points": [
+    {
+      "x": 0.980,
+      "y": 3.615
+    },
+    {
+      "x": 1.445,
+      "y": 3.908
+    },
+    {
+      "x": 0.552,
+      "y": 3.011
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "certificate_kind": "halfplane_unavoidable_set_v1",
+  "method": "interval_halfplane_unavoidable_inari",
+  "valid": true,
+  "input": "s_witnesses/unavoidable_inputs/s17-diagonal-cap-one-point.json",
+  "scale": 100,
+  "a": "4.6",
+  "b": "4.6",
+  "strict_below_a_index": 459,
+  "strict_below_b_index": 459,
+  "upper_bound": 1,
+  "point_count": 1,
+  "source": "one-point strict-interior hitting set for a narrow side cap beyond an exact 3-by-3 common-45 block",
+  "nodes": 2039,
+  "covered_boxes": 219,
+  "infeasible_boxes": 801,
+  "max_depth_seen": 33,
+  "y_minus_x_min": "1.9",
+  "coverage_half_width": "0.49"
+}
