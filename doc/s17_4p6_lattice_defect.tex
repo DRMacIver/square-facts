@@ -106,6 +106,10 @@ cell gives center-eliminated pair inequalities and shows that at most five
 owned cells lie in any fine row or column.  Same-index paired cells still
 have a robust abstract survivor, so this amplification again isolates
 simultaneous owner compatibility rather than closing it locally.
+The full order-four and order-five phase subgroups strengthen the same
+averaging to at least three and five simultaneous complete-cell boards,
+respectively; an axis-parallel owner shows why even this larger orbit must
+still be used globally.
 Independently, an exact oblique \(5\times7\) torus lattice has covering
 radius below \(1/2\).  It hits every unit square in every orientation and
 every phase.  Exact higher moments give a phase with no quad and at most two
@@ -123,6 +127,10 @@ three wall-chain owners are axis-parallel and the other two tilts have the
 specified nonnegative reduced signs.  The signed chart remains impossible under explicit small
 tilts; a switch to a near-vertical face instead forces an owned vertex to
 have depth at most \(0.030659\) when the tilt cap is \(1/25\).
+Four complete five-owner lines in the same abstract array give a robust
+global charge: every geometric realization has either three owners tilted
+by more than \(1/20\) radian, or a displayed owned point of depth below
+\(23/600\).
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -167,7 +175,9 @@ all seventeen physical squares through pairwise disjoint owned fine cells.
 The stronger two-phase argument links two such cell boards and gives exact
 anchor and row-capacity inequalities.  An abstract arrangement of seventeen
 paired cells still exists, so compatibility of their actual unit-square
-owners remains unproved.  Two oblique no-defect
+owners remains unproved.  Finite order-four and order-five phase orbits give
+at least three and five simultaneous cell boards, but still require a global
+multi-owner argument.  Two oblique no-defect
 owner boards can simultaneously make every owner low on at least one board,
 and five owners can be made low on those two boards and all four parity
 boards at once, but an exact abstract dimer cover survives the oblique
@@ -176,7 +186,10 @@ One five-owner zigzag in that cover is excluded whenever three specified
 owners have the container frame; within the corresponding signed chart the
 exclusion is quantitatively robust, while a vertical branch switch creates
 a very shallow owned point.  The exact-axis hypothesis itself is not robust
-without another owner, so the full array is not yet excluded.  The missing
+without another owner.  Four complete owner chains now show that any
+realization of the full displayed array has either three tilts above
+\(1/20\) or an owned point of depth below \(23/600\); neither branch is yet
+excluded.  The missing
 ingredient is a theorem coupling either owner board to the owners' common
 frames, walls, or separating axes.  Even the sharp
 three-center perimeter inequality does not close the point relaxation, so
@@ -1564,6 +1577,59 @@ of that set.  The two corresponding grids differ by \(rg\), for some
 grid follows, as before, from uniqueness of generic point ownership.
 \end{proof}
 
+The same averaging has a larger, and sometimes more useful, finite-orbit
+form.  It does not require the shifts to form a cyclic group.
+
+\begin{corollary}[Finite-orbit phase amplification]
+\label{cor:finite-orbit-fine-phase-amplification}
+Let \(F\) be any set of \(N\) shifts in the fine phase torus.  There is a
+generic base phase \(z\) for which at least
+\begin{equation}\label{eq:finite-orbit-phase-count}
+ r_N=\left\lfloor\frac{15825N}{89401}\right\rfloor+1
+\end{equation}
+of the phases \(z+f\), \(f\in F\), are simultaneously good for all
+seventeen packed squares.  In particular, the full order-four and
+order-five subgroups give, respectively,
+\begin{equation}\label{eq:finite-orbit-concrete-counts}
+ \begin{aligned}
+ F_4&=\{a(i,j)/4:0\leq i,j<4\},& |F_4|&=16,&r_{16}&\geq3,\\
+ F_5&=\{a(i,j)/5:0\leq i,j<5\},& |F_5|&=25,&r_{25}&\geq5.
+ \end{aligned}
+\end{equation}
+Thus the same physical packing admits three, or respectively five, linked
+complete-cell owner boards at shifts from one finite subgroup.
+\end{corollary}
+
+\begin{proof}
+On the phase torus define
+\[
+ M_F(z)=\sum_{f\in F}{\bf1}_{\mathcal G}(z+f).
+\]
+Translation invariance and
+Proposition~\ref{prop:fine-cell-good-phase-measure} give
+\[
+ \frac1{a^2}\int M_F(z)\,dz
+ =N\frac{|\mathcal G|}{a^2}
+ >\frac{15825N}{89401}.
+\]
+Since \(M_F\) is integer-valued, the set on which it is at least \(r_N\)
+has positive measure.  A base phase can therefore be chosen there while
+avoiding all tangencies.  Finally,
+\[
+ 16\cdot15825>2\cdot89401,
+ \qquad
+ 25\cdot15825>4\cdot89401,
+\]
+which proves the two displayed counts.
+\end{proof}
+
+This amplification is a global compatibility device, not a local
+orientation obstruction.  An axis-parallel unit square has a complete
+fine cell at every phase, so no finite collection of these boards can be
+inconsistent for one owner by itself.  Its force must come from requiring
+all seventeen multi-cell owners to remain mutually disjoint in the same
+container.
+
 Here is the exact local information contained in two owned cells.  If their
 centers are \(x,y\), put \(w=y-x\).  For an owner with center \(c\), frame
 \(e,f\), and \(p=|e_x|+|e_y|\), let
@@ -2465,9 +2531,10 @@ the chart.  Its significance is that the first exact obstruction to this
 incidence survivor is linear after the separator choices: no continuous
 optimization remains.
 
-Those signed choices are not all independent.  Two elementary support
-observations force the entire chart when the three owners carrying the
-wall-to-wall chain have the container frame.
+Those signed choices are not all independent.  Within the indicated
+chirality, two elementary support observations force the remaining
+separator and miss choices when the three owners carrying the wall-to-wall
+chain have the container frame.
 
 \begin{lemma}[Interior points order every separating axis]
 \label{lem:owner-axis-order}
@@ -2495,9 +2562,14 @@ Interior containment gives
 \begin{lemma}[Right support of a vertical-domino owner]
 \label{lem:vertical-domino-right-support}
 Put \(d=23/30\).  Let a unit square \(Q\), with center \(z\) and reduced
-tilt \(\theta\in[0,\pi/4]\), contain \(P\) and \(P+de_y\) in its
-interior and not contain \(P-de_x\).  Assume none of these points lies on
-\(\partial Q\).  If
+tilt \(\theta\in[0,\pi/4]\), have the signed frame
+\[
+ u=(\cos\theta,\sin\theta),\qquad
+ v=(-\sin\theta,\cos\theta).
+\]
+Suppose it contains \(P\) and \(P+de_y\) in its interior and does not
+contain \(P-de_x\).  Assume none of these points lies on \(\partial Q\).
+If
 \[
  h_\theta=\frac{\cos\theta+\sin\theta}{2},
 \]
@@ -2545,7 +2617,7 @@ equivalently, \(60>37\sqrt2\).  This proves
 \eqref{eq:vertical-domino-right-support}.
 \end{proof}
 
-\begin{theorem}[The axis triple forces the five-owner zigzag]
+\begin{theorem}[The signed axis triple forces the five-owner zigzag]
 \label{thm:axis-triple-zigzag}
 Put \(d=23/30\), \(L=6d=23/5\), \(q\in[0,d]^2\), and
 \(P_{ij}=q+d(i,j)\).  Let five unit squares
@@ -2567,8 +2639,14 @@ while
  P_{32}\notin Q_1.
 \]
 Assume no displayed lattice point lies on any square boundary.  If
-\(Q_0,Q_{15},Q_4\) are axis-parallel and the reduced tilts \(a,b\) of
-\(Q_3,Q_1\) lie in \([0,\pi/4]\), then the configuration is impossible.
+\(Q_0,Q_{15},Q_4\) are axis-parallel, while \(Q_3,Q_1\) have the signed
+frames
+\[
+ (u_a,v_a)=((\cos a,\sin a),(-\sin a,\cos a)),
+ \qquad
+ (u_b,v_b)=((\cos b,\sin b),(-\sin b,\cos b))
+\]
+for \(a,b\in[0,\pi/4]\), then the configuration is impossible.
 \end{theorem}
 
 \begin{proof}
@@ -2889,6 +2967,255 @@ near-horizontal chart, and
 Lemma~\ref{lem:near-vertical-shallow-switch} handles the vertical case.
 The miss statement is its one-square version.
 \end{proof}
+
+The shallow alternative propagates along a crowded lattice line.  The useful
+point is that the owner centers all remain close to the same coordinate
+line; using the full container width here would lose most of the angular
+range.
+
+\begin{lemma}[Crowded-line tilt or depth charge]
+\label{lem:six-line-crowded-line-charge}
+Put \(d=23/30\) and \(L=6d=23/5\).  Let
+\(A_0,\ldots,A_{k-1}\) be distinct interior-disjoint unit squares in
+\([0,L]^2\), where \(k\in\{5,6\}\).  Suppose that for each \(i<k-1\)
+there are interior-owned points \(P_i\in\operatorname{int}A_i\) and
+\(R_i\in\operatorname{int}A_{i+1}\) on one vertical lattice line with
+
+\[
+ R_i-P_i=de_y.
+\]
+
+Define
+\begin{equation}\label{eq:crowded-line-angle-def}
+ \epsilon_5=\frac12\arcsin\frac{19}{100},
+ \qquad
+ \epsilon_6=\frac12\arcsin\frac{301}{625}.
+\end{equation}
+Then either some \(A_i\) has reduced tilt greater than \(\epsilon_k\), or
+for some transition
+\begin{equation}\label{eq:crowded-line-depth-charge}
+ \depth_{A_i}(P_i)+\depth_{A_{i+1}}(R_i)
+ \leq d\sin\epsilon_k.
+\end{equation}
+The same statement holds after interchanging the coordinates.  Numerically,
+\begin{align*}
+ \epsilon_5&=5.476392\ldots^\circ,&
+ d\sin\epsilon_5&=0.0731673\ldots,\\
+ \epsilon_6&=14.394976\ldots^\circ,&
+ d\sin\epsilon_6&=0.1905971\ldots .
+\end{align*}
+In the depth branch one endpoint has depth at most half the displayed sum.
+\end{lemma}
+
+\begin{proof}
+Write \(\epsilon=\epsilon_k\), \(c=\cos\epsilon\),
+\(s=\sin\epsilon\), and \(p=c+s\).  Suppose that every owner tilt is at
+most \(\epsilon\) and that no transition satisfies
+\eqref{eq:crowded-line-depth-charge}.  Choose a separating frame axis
+\(n_i\) directed from \(A_i\) to \(A_{i+1}\).  Interior endpoint ordering
+gives \((n_i)_y>0\).  If \(n_i\) were within \(\epsilon\) of a horizontal
+direction, the coordinate-swapped form of
+Lemma~\ref{lem:near-vertical-shallow-switch} would give exactly
+\eqref{eq:crowded-line-depth-charge}.  Hence every \(n_i\) lies within
+\(\epsilon\) of \(e_y\).
+
+Let \(z_i\) be the owner centers and let \(x_*\) be the common lattice-line
+coordinate.  Since \(A_i\) contains a point on this line,
+\[
+ |(z_i)_x-x_*|<\frac{\cos\alpha_i+\sin\alpha_i}{2}
+ \leq\frac p2,
+\]
+and therefore \(|(z_{i+1}-z_i)_x|<p\).  Write a selected separator as
+\(n_i=(\sin\phi_i,\cos\phi_i)\), with
+\(|\phi_i|\leq\epsilon\).  Every directional support radius of a unit
+square is at least \(1/2\), so separation gives
+\begin{align*}
+ (z_{i+1}-z_i)_y
+ &>\sec|\phi_i|-p\tan|\phi_i|\\
+ &\geq\sec\epsilon-p\tan\epsilon
+ =c-s.
+\end{align*}
+The middle function is decreasing on this interval.  Summing the \(k-1\)
+strict inequalities gives
+\[
+ (z_{k-1}-z_0)_y>(k-1)(c-s).
+\]
+Every center coordinate lies in \([1/2,L-1/2]\), while the definitions in
+\eqref{eq:crowded-line-angle-def} are exactly
+\[
+ 4(\cos\epsilon_5-\sin\epsilon_5)=L-1,
+ \qquad
+ 5(\cos\epsilon_6-\sin\epsilon_6)=L-1.
+\]
+This contradicts the available center span \(L-1\).
+\end{proof}
+
+There is an exact incidence count identifying where such lines can occur.  In a
+void-free six-line phase suppose, as above, that every hit set lies among one
+cell's corners and exact doubles are adjacent.  Let \(\mathcal B\) be the
+sum, over the six rows and six columns, of the numbers of distinct owner
+blocks on that line, and put \(I=36-U\) for the total number of owned
+vertices.  A singleton, adjacent double, triple, and quad contribute
+respectively \(2,3,4,4\) blocks.  Consequently
+\begin{equation}\label{eq:six-line-total-block-count}
+ \boxed{\mathcal B
+ =2n_1+3n_2+4n_3+4n_4
+ =I+17-n_4
+ =53-U-n_4.}
+\end{equation}
+If \(x_j\) denotes the number of lines having exactly \(j\) owner blocks,
+then
+\begin{equation}\label{eq:six-line-crowded-line-count}
+ x_5+2x_6\geq\mathcal B-48=5-U-n_4.
+\end{equation}
+Thus, for example, the all-dimer branch \(U=2,n_4=0\) has
+\(x_5+2x_6\geq3\), and hence at least two high-block-count coordinate
+lines.  A qualification matters: an uncovered vertex can split the occupied
+blocks, so a high block count alone need not supply the consecutive chain in
+Lemma~\ref{lem:six-line-crowded-line-charge}.  A complete five- or six-block
+line does supply it.  The count is therefore a locator rather than, by
+itself, a depth charge; the four lines used next are all complete.
+
+For the displayed all-dimer survivor, four crowded lines couple through two
+possible size-two transversals.  A second wall-to-wall pressure estimate
+eliminates both transversals unless another owned point is shallow.
+
+\begin{theorem}[Three tilts or a shallow displayed vertex]
+\label{thm:domino-array-three-tilts-or-shallow}
+Suppose the displayed seventeen-domino array is realized by packed unit
+squares, with its indicated misses generic.  Put
+\[
+ \eta=\frac1{20}.
+\]
+Then either at least three owners have reduced tilt greater than \(\eta\), or
+some displayed lattice point \(P\in\operatorname{int}Q\) satisfies
+\begin{equation}\label{eq:domino-array-global-shallow-depth}
+ \depth_Q(P)<\frac{23}{600}=0.038333\ldots .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Assume that \eqref{eq:domino-array-global-shallow-depth} never occurs, and
+let \(H\) be the set of owners whose reduced tilt is greater than \(\eta\).
+The array contains the following four six-point lines, written as their five
+successive owner blocks:
+\begin{align*}
+ C_1&=(Q_7,Q_6,Q_{15},Q_8,Q_5),&
+ R_1&=(Q_0,Q_6,Q_2,Q_3,Q_4),\\
+ C_3&=(Q_{16},Q_2,Q_{11},Q_9,Q_{14}),&
+ R_3&=(Q_{12},Q_{15},Q_{11},Q_1,Q_{10}).
+\end{align*}
+The proof of Lemma~\ref{lem:six-line-crowded-line-charge} applies at any
+angle \(\epsilon\) for which
+\(4(\cos\epsilon-\sin\epsilon)>L-1\).  This holds at
+\(\epsilon=\eta\), since
+\[
+ \cos\eta-\sin\eta
+ >1-\frac{\eta^2}{2}-\eta>\frac9{10}.
+\]
+Moreover \(d\sin\eta<d\eta=23/600\).  Hence each of the four owner sets
+above must meet \(H\): otherwise its crowded-line proof produces a
+transition whose depth sum is below \(23/600\), and therefore an endpoint
+satisfying \eqref{eq:domino-array-global-shallow-depth}.
+
+Each owner occurs in at most two of the four sets.  Their only size-two
+transversals are
+\begin{equation}\label{eq:domino-four-chain-transversals}
+ \{Q_6,Q_{11}\},\qquad \{Q_{15},Q_2\}.
+\end{equation}
+It remains to exclude these two possibilities.
+
+First suppose \(H\subseteq\{Q_6,Q_{11}\}\).  Then
+\(Q_0,Q_{15},Q_3,Q_4\) all have tilt at most \(\eta\).  Write
+\[
+ c=\cos\eta,\qquad s=\sin\eta,\qquad p=c+s,
+ \qquad A=c-s.
+\]
+Consider a separator directed from \(Q_0\) to \(Q_{15}\), using the
+same-height owned points \(P_{02},P_{12}\).  Endpoint ordering gives the
+separator positive horizontal component.  A near-vertical separator would
+give a depth sum at most \(d\sin\eta\) by
+Lemma~\ref{lem:near-vertical-shallow-switch}; it is therefore
+near-horizontal.  The two center heights differ by less than \(p\), while
+the separator support sum is at least one.  Consequently
+\begin{equation}\label{eq:domino-pressure-left-gap}
+ (z_{15}-z_0)\mathbin{\cdot}e_x>A.
+\end{equation}
+Indeed, for a separator making angle \(\phi\) with \(e_x\),
+\[
+ (z_{15}-z_0)\mathbin{\cdot}e_x
+ >\sec|\phi|-p\tan|\phi|\geq\sec\eta-p\tan\eta=A.
+\]
+
+The miss of \(P_{22}=P_{12}+de_x\) from \(Q_{15}\) likewise cannot use a
+near-vertical face.  Its positive near-horizontal face, together with the
+owned point \(P_{12}\), gives
+\begin{equation}\label{eq:domino-pressure-miss-overhang}
+ (P_{22}-z_{15})\mathbin{\cdot}e_x>\frac A2.
+\end{equation}
+Indeed, if that face normal makes angle \(\psi\) with \(e_x\), then
+\[
+ \frac12<(P_{22}-z_{15})\mathbin{\cdot}n
+ <\{(P_{22}-z_{15})\mathbin{\cdot}e_x\}\cos\psi
+ {}+\frac p2|\sin\psi|,
+\]
+so the coordinate overhang is greater than
+\(\tfrac12\sec|\psi|-\tfrac p2\tan|\psi|\geq A/2\).
+The left wall, \eqref{eq:domino-pressure-left-gap}, and
+\eqref{eq:domino-pressure-miss-overhang} now imply
+\begin{equation}\label{eq:domino-pressure-phase-lower}
+ q_x>\frac12+\frac{3A}{2}-2d.
+\end{equation}
+
+At the other side, \(Q_3\) owns \(P_{40}\) and misses
+\(P_{30}=P_{40}-de_x\).  A near-vertical witnessing face would put
+\(P_{40}\) at depth below \(d\sin\eta<23/600\), so it too is excluded.
+The same longitudinal one-step miss argument, now directed to the left,
+gives
+\[
+ (z_3-P_{30})\mathbin{\cdot}e_x>\frac A2.
+\]
+The same-height pair \(P_{41},P_{51}\), now owned by \(Q_3,Q_4\), again
+forces a near-horizontal center gap greater than \(A\).  Using the right
+wall for \(Q_4\) gives
+\begin{equation}\label{eq:domino-pressure-phase-upper}
+ q_x<3d-\frac12-\frac{3A}{2}.
+\end{equation}
+But the lower endpoint in
+\eqref{eq:domino-pressure-phase-lower} exceeds the upper endpoint in
+\eqref{eq:domino-pressure-phase-upper}, because their difference is
+\[
+ 3(c-s)-\frac{17}{6}>0.
+\]
+For an exact comparison, \(\cos\eta>1-\eta^2/2\) and
+\(\sin\eta<\eta\) give
+\[
+ 3(c-s)>3\left(1-\frac{\eta^2}{2}-\eta\right)
+ =\frac{2277}{800}>\frac{17}{6}.
+\]
+This excludes the first transversal.
+
+If \(H\subseteq\{Q_{15},Q_2\}\), interchange the coordinates and use the
+same argument on
+\[
+ Q_7(P_{10}),\ Q_6(P_{11}),\ P_{12}\notin Q_6
+\]
+at the bottom, and on
+\[
+ P_{33}\notin Q_9,\quad
+ P_{34}\in Q_9,\quad P_{35}\in Q_{14}
+\]
+at the top.  The bottom and top walls replace the left and right walls, and
+the identical contradiction results.  Thus no set \(H\) of size at most two
+can meet all four crowded lines, proving the theorem.
+\end{proof}
+
+This theorem is deliberately a charge, not an exclusion of the array.  Its
+tilt branch is compatible with the global core-chain lower bounds, while its
+depth branch still needs a conservation or propagation theorem.  What it
+adds is that the near-axis escape from the five-owner chart cannot remain
+local: it must create a new shallow displayed vertex or recruit a third
+genuinely tilted owner elsewhere in the board.
 
 \begin{remark}[Why the robust statement must retain the signed chart]
 \label{rem:five-owner-no-unconditional-epsilon}
@@ -5453,8 +5780,10 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   pairwise vertex-disjoint;
   \item a fine-phase amplification: common complete-cell phases occupy more
   than one sixth of the phase torus, so two grids at one of three explicit
-  offsets are simultaneously good for all squares; exact anchor elimination
-  gives wall and pair cuts and caps every fine row or column at five owners;
+  offsets are simultaneously good for all squares, while order-four and
+  order-five phase orbits give at least three and five linked boards; exact
+  anchor elimination gives wall and pair cuts and caps every fine row or
+  column at five owners;
   \item a no-defect oblique \(5\times7\) torus lattice with covering radius
   below \(1/2\); every phase hits every square, occupancies are at most four,
   and a phase exists with at most six of its thirty-five points unowned;
@@ -5483,6 +5812,11 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   a signed near-axis version has an explicit \(1/20000\) error budget, and
   every near-vertical branch switch creates an owned point of depth at most
   \(d\sin\epsilon\);
+  \item crowded-line propagation: five consecutive owner blocks force either
+  a \(5.4763\ldots^\circ\) tilt or a depth-sum charge, six blocks raise the
+  tilt threshold to \(14.3949\ldots^\circ\), and four complete lines in the
+  displayed domino array force either three tilts above \(1/20\) or an owned
+  point of depth below \(23/600\);
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -5514,7 +5848,9 @@ incidence cannot finish: an explicit seventeen-cell arrangement and the
 displayed seventeen-domino two-hole array survive every current incidence,
 sign, slot-capacity, and one-phase moment cut.  One must use how each unit
 owner extends beyond its cell and how its frame separates it from the other
-sixteen owners.  The two low oblique boards offer a complementary target:
+sixteen owners.  In the displayed array this has now been reduced further to
+propagating a \(23/600\)-shallow vertex or controlling at least three
+\(1/20\)-tilted owners.  The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
 essential.  These are now different and substantially narrower obstructions
