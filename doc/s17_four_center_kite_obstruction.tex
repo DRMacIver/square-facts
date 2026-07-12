@@ -45,7 +45,8 @@ grid.  An exact chord count caps every such complex at sixteen squares for
 container side below \(8/\sqrt3\), and gives an explicit stability radius
 at side \(4.6\).  Independently, a phase-line slice theorem requiring no
 contact hypothesis excludes every common-frame packing in two exact angular
-sectors.  The remaining
+sectors.  A straight right-face corridor has a length-independent terminal
+defect: its outward corner is either area-heavy or obtuse.  The remaining
 global target must force the exact or near-exact branch, or charge the right,
 obtuse, long-edge, and area-heavy faces, while retaining the
 orientation-dependent wall supports.
@@ -1094,13 +1095,104 @@ But
 The squares at \(C,D\) would overlap, which proves the obstruction.
 \end{proof}
 
-Proposition~\ref{prop:kite-right-face-switch-collision} excludes a direct
-one-cell orthogonal change of fault direction.  It does not yet classify a
-longer corridor of right lattice faces between the two acute types.  Such a
-corridor is the remaining exact degeneracy if ``acute'' is weakened to
-``non-obtuse'' in
-Theorem~\ref{thm:kite-automatic-columnar-propagation}; no global cap for
-that case is asserted here.
+The other local turn is outward rather than inward.  Extending the intervening
+right strip does not dilute its defect: after the two acute fault chains have
+propagated to the same corner, one face carries the entire mismatch.
+
+\begin{proposition}[Outward right-corridor charge]
+\label{prop:kite-outward-right-corridor-charge}
+Fix one common frame, an integer \(k\geq2\), and \(0<t,r<1\).  In frame
+coordinates put
+\begin{align*}
+ O&=(0,0),\\
+ L_j&=(j,-t),& H_j&=(j,1-t),&1\leq j\leq k,\\
+ C_j&=(j-1+r,-1-t),&&&1\leq j\leq k.
+\end{align*}
+These centers support pairwise interior-disjoint common-frame unit squares.
+Moreover, the following is a non-obtuse contact complex in which every
+displayed face has area \(1/2\):
+\begin{enumerate}
+\item the acute type-\(\mathrm V\) cap \(OL_1H_1\);
+\item either right-triangle subdivision of every lattice cell
+  \(L_jL_{j+1}H_{j+1}H_j\); and
+\item for \(1\leq j<k\), the two acute type-\(\mathrm H\) faces
+  \[
+    L_jL_{j+1}C_{j+1},\qquad L_jC_jC_{j+1}.
+  \]
+\end{enumerate}
+In any straight-line triangulation of this displayed point set which contains
+the prescribed complex, the outward corner is completed by the forced face
+\(OL_1C_1\).  Its exact area excess is
+\begin{equation}
+ [OL_1C_1]-\frac12=\frac{t(1-r)}2>0.
+ \label{eq:kite-outward-corridor-area-charge}
+\end{equation}
+The other two angles of this face are acute, while the dot product at \(L_1\)
+is
+\begin{equation}
+ (O-L_1)\mathbin{\cdot}(C_1-L_1)=1-r-t.
+ \label{eq:kite-outward-corridor-obtuse-charge}
+\end{equation}
+Consequently, if \(t+r\leq1\), the forced face is non-obtuse but has the
+positive area charge in
+\eqref{eq:kite-outward-corridor-area-charge}; if \(t+r>1\), it is obtuse at
+\(L_1\), with obtuse defect \(t+r-1\).  Both quantities are independent of
+the corridor length \(k-1\).
+\end{proposition}
+
+\begin{proof}
+Within each of the three displayed rows, distinct centers have first-coordinate
+separation at least one.  Between the \(L\)- and \(C\)-rows the
+second-coordinate separation is one, and between the \(H\)- and \(C\)-rows it
+is two.  The point \(O\) is separated from every \(L_j,H_j\) by at least one
+in the first coordinate and from every \(C_j\) by \(1+t\) in the second.
+Thus every pair has common-frame \(\ell_\infty\)-distance at least one.
+
+The cap is \(\mathrm V(t)\), up to the harmless reflection which puts its
+axial edge on the right.  The middle cells are unit lattice squares.  In the
+lower strip, the two rows are one unit apart and have relative phase \(r\),
+so its displayed triangles are the two forms \(\mathrm H(r)\) and
+\(\mathrm H(1-r)\).  This proves the assertions about all prescribed faces.
+
+Write \(A=L_1=(1,-t)\) and \(C=C_1=(r,-1-t)\).  The edge \(OA\) belongs to
+the vertical cap and \(AC\) to the first horizontal-fault cell.  The line
+through \(O,C\) supports the whole displayed point set.  Indeed,
+\begin{align*}
+ \det(C,L_j)&=j(1+t)-rt>0,\\
+ \det(C,H_j)&=j(1+t)+r(1-t)>0,\\
+ \det(C,C_j)&=(j-1)(1+t)\geq0,
+\end{align*}
+with equality in the last line only for \(j=1\).  Hence \(OC\) is a hull
+edge.  All remaining displayed points have first coordinate greater than one,
+except \(H_1\), which lies above \(A\); thus the triangle \(OAC\) is empty.
+Its three-edge circuit must therefore be a face in any triangulation
+completing the prescribed complex.
+
+Finally,
+\[
+ 2[OAC]=\lvert\det(A,C)\rvert=1+t(1-r),
+\]
+which proves \eqref{eq:kite-outward-corridor-area-charge}.  The three vertex
+dot products, at \(O,A,C\) respectively, are
+\[
+ r+t(1+t),\qquad 1-r-t,\qquad 1+t-r+r^2.
+\]
+The first and third are positive, giving
+\eqref{eq:kite-outward-corridor-obtuse-charge} and the asserted dichotomy.
+\end{proof}
+
+Proposition~\ref{prop:kite-right-face-switch-collision} excludes the inward
+one-cell turn.  Proposition~\ref{prop:kite-outward-right-corridor-charge}
+shows that an arbitrarily long straight right strip also fails to hide an
+outward turn once both nonaxial acute fault chains reach their common hull
+corner: the corner is either area-heavy or obtuse.  This is the first exact local
+charge for the right-face escape.  It is not yet a global classification.
+A right component may meet the convex hull before its vertical and horizontal
+interfaces turn, and a general component may have a staircase boundary.
+Controlling those hull-interrupted corridors is still necessary before
+``acute'' can be weakened to ``non-obtuse'' in
+Theorem~\ref{thm:kite-automatic-columnar-propagation}; no global cap for that
+case is asserted here.
 
 \begin{theorem}[Columnar contact-grid wall cap]
 \label{thm:kite-contact-lattice-wall-cap}
@@ -1506,8 +1598,10 @@ need not have every face acute of area exactly \(1/2\).
 Corollary~\ref{cor:kite-columnar-stability-radius} handles perturbations
 after a global matching has been produced.  A completion still needs a
 quantitative local-to-global theorem producing that matching from many
-near-equality faces, together with a charge for right, obtuse, long-edge,
-and area-heavy faces.
+near-equality faces.  Proposition~\ref{prop:kite-outward-right-corridor-charge}
+supplies an exact charge when a straight right corridor reaches its outward
+hull corner; hull-interrupted and staircase corridors, together with general
+obtuse, long-edge, and area-heavy faces, still need an aggregate charge.
 
 There are still many adjacent-triangle opportunities.  If \(q\) is the
 number of convex-hull vertices of seventeen centers in a side-\(3.6\)
