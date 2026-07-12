@@ -29,6 +29,16 @@ struct Args {
 
     #[arg(long, default_value_t = 64)]
     max_depth: usize,
+
+    /// Optionally restrict square placements to y - x >= d after accounting
+    /// for the square's support in that half-plane normal.
+    #[arg(long)]
+    y_minus_x_min: Option<String>,
+
+    /// Certify that a point lies this far from the square center in both
+    /// square-frame coordinates.  Values below 0.5 give strict interior hits.
+    #[arg(long, default_value = "0.5")]
+    coverage_half_width: String,
 }
 
 #[derive(Clone, Debug)]
@@ -96,6 +106,9 @@ struct Certificate {
     covered_boxes: usize,
     infeasible_boxes: usize,
     max_depth_seen: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    y_minus_x_min: Option<String>,
+    coverage_half_width: String,
 }
 
 #[derive(Debug, Serialize)]
@@ -132,6 +145,9 @@ struct FailureArtifact {
     covered_boxes: usize,
     infeasible_boxes: usize,
     max_depth_seen: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    y_minus_x_min: Option<String>,
+    coverage_half_width: String,
     search_box: FailureBox,
     midpoint_square: MidpointSquare,
 }
@@ -216,7 +232,8 @@ fn close(left: f64, right: f64) -> bool {
 }
 
 fn friedman_corner_certificate(args: &Args, input: &Input) -> Result<Option<Certificate>> {
-    if input.points.len() != 1 {
+    if input.points.len() != 1 || args.y_minus_x_min.is_some() || args.coverage_half_width != "0.5"
+    {
         return Ok(None);
     }
     let a = input.a.as_f64()?;
@@ -243,6 +260,8 @@ fn friedman_corner_certificate(args: &Args, input: &Input) -> Result<Option<Cert
         covered_boxes: 0,
         infeasible_boxes: 0,
         max_depth_seen: 0,
+        y_minus_x_min: None,
+        coverage_half_width: args.coverage_half_width.clone(),
     }))
 }
 
@@ -264,19 +283,39 @@ fn square_box_intervals(search_box: SearchBox) -> Result<(Interval, Interval, In
     ))
 }
 
-fn no_contained_square_possible(search_box: SearchBox, a: Interval, b: Interval) -> Result<bool> {
+fn no_contained_square_possible(
+    search_box: SearchBox,
+    a: Interval,
+    b: Interval,
+    y_minus_x_min: Option<Interval>,
+) -> Result<bool> {
     let (x, y, theta) = square_box_intervals(search_box)?;
     let half = interval_from_decimal("0.5")?;
     let radius = half * (theta.sin() + theta.cos());
     let a_minus_radius = a - radius;
     let b_minus_radius = b - radius;
 
-    Ok(radius.inf() > a.sup() * 0.5
+    if radius.inf() > a.sup() * 0.5
         || radius.inf() > b.sup() * 0.5
         || x.sup() < radius.inf()
         || x.inf() > a_minus_radius.sup()
         || y.sup() < radius.inf()
-        || y.inf() > b_minus_radius.sup())
+        || y.inf() > b_minus_radius.sup()
+    {
+        return Ok(true);
+    }
+
+    if let Some(diagonal_min) = y_minus_x_min {
+        let c = theta.cos();
+        let s = theta.sin();
+        let diagonal_support = half * ((s - c).abs() + s + c);
+        let required_center_difference = diagonal_min + diagonal_support;
+        if y.sup() - x.inf() < required_center_difference.inf() {
+            return Ok(true);
+        }
+    }
+
+    Ok(false)
 }
 
 fn point_covers_box(
@@ -284,6 +323,7 @@ fn point_covers_box(
     point: &PointText,
     a: Interval,
     b: Interval,
+    coverage_half_width: Interval,
 ) -> Result<bool> {
     let (raw_x, raw_y, theta) = square_box_intervals(search_box)?;
     let half = interval_from_decimal("0.5")?;
@@ -299,10 +339,20 @@ fn point_covers_box(
     let axes = axes(theta);
     let along = dot(delta, axes[0]);
     let across = dot(delta, axes[1]);
-    Ok(along.inf() >= -0.5 && along.sup() <= 0.5 && across.inf() >= -0.5 && across.sup() <= 0.5)
+    let width = coverage_half_width.inf();
+    Ok(along.inf() >= -width
+        && along.sup() <= width
+        && across.inf() >= -width
+        && across.sup() <= width)
 }
 
-fn point_in_square_f64(point: &PointText, x: f64, y: f64, theta: f64) -> Result<bool> {
+fn point_in_square_f64(
+    point: &PointText,
+    x: f64,
+    y: f64,
+    theta: f64,
+    half_width: f64,
+) -> Result<bool> {
     let px = point.x.as_f64()?;
     let py = point.y.as_f64()?;
     let c = theta.cos();
@@ -311,10 +361,10 @@ fn point_in_square_f64(point: &PointText, x: f64, y: f64, theta: f64) -> Result<
     let dy = py - y;
     let along = dx * c + dy * s;
     let across = -dx * s + dy * c;
-    Ok(along.abs() <= 0.5 + 1.0e-12 && across.abs() <= 0.5 + 1.0e-12)
+    Ok(along.abs() <= half_width + 1.0e-12 && across.abs() <= half_width + 1.0e-12)
 }
 
-fn midpoint_square(search_box: SearchBox, input: &Input) -> Result<MidpointSquare> {
+fn midpoint_square(search_box: SearchBox, input: &Input, args: &Args) -> Result<MidpointSquare> {
     let a = input.a.as_f64()?;
     let b = input.b.as_f64()?;
     let theta = 0.5 * (search_box.theta_low + search_box.theta_high);
@@ -331,9 +381,13 @@ fn midpoint_square(search_box: SearchBox, input: &Input) -> Result<MidpointSquar
         y = y.clamp(y_min, y_max);
     }
     let mut covered_by_any_point = false;
+    let coverage_half_width = args
+        .coverage_half_width
+        .parse::<f64>()
+        .context("invalid --coverage-half-width")?;
     if feasible {
         for point in &input.points {
-            if point_in_square_f64(point, x, y, theta)? {
+            if point_in_square_f64(point, x, y, theta, coverage_half_width)? {
                 covered_by_any_point = true;
                 break;
             }
@@ -374,6 +428,8 @@ fn write_failure_artifact(
         covered_boxes,
         infeasible_boxes,
         max_depth_seen,
+        y_minus_x_min: args.y_minus_x_min.clone(),
+        coverage_half_width: args.coverage_half_width.clone(),
         search_box: FailureBox {
             x_low: search_box.x_low,
             x_high: search_box.x_high,
@@ -383,7 +439,7 @@ fn write_failure_artifact(
             theta_high: search_box.theta_high,
             depth: search_box.depth,
         },
-        midpoint_square: midpoint_square(search_box, input)?,
+        midpoint_square: midpoint_square(search_box, input, args)?,
     };
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)
@@ -398,12 +454,14 @@ fn classify(
     a: Interval,
     b: Interval,
     points: &[PointText],
+    y_minus_x_min: Option<Interval>,
+    coverage_half_width: Interval,
 ) -> Result<BoxStatus> {
-    if no_contained_square_possible(search_box, a, b)? {
+    if no_contained_square_possible(search_box, a, b, y_minus_x_min)? {
         return Ok(BoxStatus::Infeasible);
     }
     for point in points {
-        if point_covers_box(search_box, point, a, b)? {
+        if point_covers_box(search_box, point, a, b, coverage_half_width)? {
             return Ok(BoxStatus::Covered);
         }
     }
@@ -467,6 +525,16 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
 
     let a_interval = input.a.interval()?;
     let b_interval = input.b.interval()?;
+    let y_minus_x_min_interval = args
+        .y_minus_x_min
+        .as_ref()
+        .map(|text| interval_from_decimal(text))
+        .transpose()?;
+    let coverage_half_width_interval = interval_from_decimal(&args.coverage_half_width)
+        .context("invalid --coverage-half-width")?;
+    if coverage_half_width_interval.inf() <= 0.0 || coverage_half_width_interval.sup() > 0.5 {
+        bail!("--coverage-half-width must lie in (0, 0.5]");
+    }
     let a = input.a.as_f64()?;
     let b = input.b.as_f64()?;
     if a <= 0.0 || b <= 0.0 {
@@ -506,7 +574,14 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
             );
         }
         max_depth_seen = max_depth_seen.max(search_box.depth);
-        match classify(search_box, a_interval, b_interval, &input.points)? {
+        match classify(
+            search_box,
+            a_interval,
+            b_interval,
+            &input.points,
+            y_minus_x_min_interval,
+            coverage_half_width_interval,
+        )? {
             BoxStatus::Covered => covered_boxes += 1,
             BoxStatus::Infeasible => infeasible_boxes += 1,
             BoxStatus::Unknown => {
@@ -531,8 +606,16 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
     }
 
     Ok(Certificate {
-        certificate_kind: "unavoidable_set_v1".to_string(),
-        method: "interval_unavoidable_inari".to_string(),
+        certificate_kind: if args.y_minus_x_min.is_some() {
+            "halfplane_unavoidable_set_v1".to_string()
+        } else {
+            "unavoidable_set_v1".to_string()
+        },
+        method: if args.y_minus_x_min.is_some() {
+            "interval_halfplane_unavoidable_inari".to_string()
+        } else {
+            "interval_unavoidable_inari".to_string()
+        },
         valid: true,
         input: args.input.display().to_string(),
         scale: args.scale,
@@ -547,6 +630,8 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
         covered_boxes,
         infeasible_boxes,
         max_depth_seen,
+        y_minus_x_min: args.y_minus_x_min.clone(),
+        coverage_half_width: args.coverage_half_width.clone(),
     })
 }
 
@@ -571,4 +656,37 @@ fn main() -> Result<()> {
         write_certificate(path, &certificate)?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn singleton_box(x: f64, y: f64, theta: f64) -> SearchBox {
+        SearchBox {
+            x_low: x,
+            x_high: x,
+            y_low: y,
+            y_high: y,
+            theta_low: theta,
+            theta_high: theta,
+            depth: 0,
+        }
+    }
+
+    #[test]
+    fn halfplane_prunes_square_crossing_diagonal_boundary() {
+        let a = interval_from_decimal("4.6").unwrap();
+        let d = interval_from_decimal("0.7071067811865475").unwrap();
+        assert!(no_contained_square_possible(singleton_box(1.0, 1.0, 0.0), a, a, Some(d)).unwrap());
+    }
+
+    #[test]
+    fn halfplane_keeps_square_strictly_inside_cap() {
+        let a = interval_from_decimal("4.6").unwrap();
+        let d = interval_from_decimal("0.7071067811865475").unwrap();
+        assert!(
+            !no_contained_square_possible(singleton_box(0.5, 2.3, 0.0), a, a, Some(d)).unwrap()
+        );
+    }
 }

@@ -1,0 +1,20 @@
+{
+  "certificate_kind": "halfplane_unavoidable_set_v1",
+  "method": "interval_halfplane_unavoidable_inari",
+  "valid": true,
+  "input": "s_witnesses/unavoidable_inputs/s17-diagonal-cap-four-point.json",
+  "scale": 100,
+  "a": "4.6",
+  "b": "4.6",
+  "strict_below_a_index": 459,
+  "strict_below_b_index": 459,
+  "upper_bound": 4,
+  "point_count": 4,
+  "source": "four-point strict-interior hitting set for the upper cap above an exact 45-degree five-square transmitted path",
+  "nodes": 9003,
+  "covered_boxes": 3030,
+  "infeasible_boxes": 1472,
+  "max_depth_seen": 28,
+  "y_minus_x_min": "0.7071067811865475",
+  "coverage_half_width": "0.495"
+}

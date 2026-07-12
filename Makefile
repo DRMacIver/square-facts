@@ -59,7 +59,7 @@ FOUR_CENTER_SHARD_COUNT ?= 4
 FOUR_CENTER_SHARD_INDEX ?= 0
 export PDFLATEX
 
-.PHONY: all pdf doc center-area-paper s17-defect-note s17-kite-note literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag verify-four-center-transition-core verify-four-center-transition-shard verify-four-center-transition verify-width-two-roof-common-frame corner-three-search discontinuity-search atlas-discontinuity-lowers rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable random-search-campaign witness lean check clean
+.PHONY: all pdf doc center-area-paper s17-defect-note s17-kite-note verify-s17-diagonal-cap literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag verify-four-center-transition-core verify-four-center-transition-shard verify-four-center-transition verify-width-two-roof-common-frame corner-three-search discontinuity-search atlas-discontinuity-lowers rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -72,6 +72,14 @@ center-area-paper: $(CENTER_AREA_PAPER_PDF)
 s17-defect-note: $(S17_DEFECT_NOTE_PDF)
 
 s17-kite-note: $(S17_KITE_NOTE_PDF)
+
+verify-s17-diagonal-cap:
+	$(CARGO) run --release --package square-packing-tools --bin certify-unavoidable -- \
+		s_witnesses/unavoidable_inputs/s17-diagonal-cap-four-point.json \
+		--y-minus-x-min 0.7071067811865475 \
+		--coverage-half-width 0.495 \
+		--max-nodes 10000000 \
+		--max-depth 80
 
 literature-sources:
 	scripts/fetch_literature_sources.sh $(LITERATURE_SOURCE_DIR)

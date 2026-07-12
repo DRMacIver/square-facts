@@ -235,6 +235,18 @@ certificates live under `s_witnesses/unavoidable/` and are imported by
 the first unresolved interval box when the check exhausts its node or depth
 budget; this is useful for CEGAR-style proof mining, but it is not a
 counterexample certificate.
+For conditional half-plane domains, `certify-unavoidable` also accepts
+`--y-minus-x-min d`.  The resulting
+`halfplane_unavoidable_set_v1` artifact is deliberately not an atlas source.
+Use `--coverage-half-width r` with `r < 0.5` when the application needs each
+hit to lie strictly inside the packed square.  The exact four-point
+certificate for the triangular cap above the centered five-square diagonal
+barrier is replayed by:
+
+```bash
+make verify-s17-diagonal-cap
+```
+
 The `greedy-unavoidable` target runs a randomized workbench for finding
 candidate unavoidable point sets.  Its outputs go under
 `build/greedy_unavoidable/`; treat them as proof-mining candidates until they

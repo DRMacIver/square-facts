@@ -1,0 +1,23 @@
+{
+  "a": 4.6,
+  "b": 4.6,
+  "source": "four-point strict-interior hitting set for the upper cap above an exact 45-degree five-square transmitted path",
+  "points": [
+    {
+      "x": 1.915,
+      "y": 3.809
+    },
+    {
+      "x": 1.175,
+      "y": 3.235
+    },
+    {
+      "x": 0.771,
+      "y": 2.674
+    },
+    {
+      "x": 0.954,
+      "y": 3.638
+    }
+  ]
+}
