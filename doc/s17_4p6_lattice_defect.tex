@@ -78,6 +78,10 @@ twelve surplus incidences, or one exception and at least seventeen surplus
 incidences; in the latter branch sixteen hit blocks cover at least
 thirty-three of the thirty-six vertices.  This is a complementary
 high-surplus reduction rather than a denser fixed unavoidable set.
+At six-line spacing, a corner of the possible exception inherits total
+owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
+conservation lemmas turn its owner labels into a finite outward-propagation
+alphabet.
 
 The frame ingredient is an exact scalar form of the two-square
 separating-axis theorem.  It shows how short center edges force frame
@@ -523,8 +527,39 @@ also has the exact dual normal form
 Indeed, in the corner coordinates used in
 Proposition~\ref{prop:exception-normal-form}, all four corners are inside
 exactly when \(A+|t_1|<1/2\) and \(A+|t_2|<1/2\).
-Adjacent edge doubles are the only surplus type not forced into the
-axis-like sector.
+
+\begin{lemma}[No exact diagonal double]\label{lem:no-diagonal-double}
+For any square lattice spacing \(d\), a unit square which contains two
+opposite corners of a \(d\)-cell also contains at least one of the other two
+corners, provided no corner lies on its boundary.  Consequently every exact
+two-point hitter in the grids used here owns an adjacent pair.
+\end{lemma}
+
+\begin{proof}
+By cell and frame symmetries, take the four vertices to be
+\[
+  O=0,\qquad X=de_x,\qquad Y=de_y,\qquad Z=d(e_x+e_y),
+\]
+and take the square frame as
+\[
+  u=(c,s),\qquad v=(-s,c),\qquad c\geq s\geq0.
+\]
+Suppose \(O,Z\) are interior.  Their \(u\)-coordinate difference is
+\(d(c+s)<1\).  The \(u\)-coordinates of \(X,Y\) lie between those of
+\(O,Z\), so neither point can escape through a \(u\)-face.
+
+Relative to \(O\), their \(v\)-coordinates are \(-ds\) and \(dc\).  If both
+escaped through the \(v\)-faces, \(X\) would have to lie beyond the negative
+face and \(Y\) beyond the positive face.  Their \(v\)-coordinate difference
+would then be greater than \(1\).  But that difference is again
+\[
+  d(c+s)<1,
+\]
+a contradiction.
+\end{proof}
+
+Thus adjacent edge doubles are the only exact two-point surplus type, and
+they are the only surplus type not forced into the axis-like sector.
 
 It remains to finish the bookkeeping.  A unit square has diameter \(\sqrt2\),
 whereas two grid points whose indices differ by two in either coordinate are
@@ -546,8 +581,8 @@ having at least two of its hit grid points as vertices.  No cell in
 \end{corollary}
 
 Thus an adjacent double forbids the cell or cells incident to its owned edge,
-a diagonal double forbids its unique carrier cell, and triples and
-four-hitters forbid the cells across each of their owned edges as well.
+while triples and four-hitters forbid the cells across each of their owned
+edges as well.
 When \(U=0\), the first incidence cases are particularly small:
 \[
 \begin{array}{c|c|l}
@@ -772,6 +807,19 @@ The strict comparison may again be checked exactly from
 \[
   132656<93840\sqrt2.
 \]
+The same averages also give
+\[
+  \mathbb E(8E+U)=8.7190900\ldots<9,
+\]
+so a possibly different generic phase satisfies
+\begin{equation}\label{eq:six-line-full-exception-selection}
+  8E+U\leq8.
+\end{equation}
+If this latter phase has an exception, then necessarily
+\[
+  E=1,\qquad U=0,\qquad R=20;
+\]
+all thirty-six lattice vertices are owned.
 
 \begin{corollary}[Six-line near-tiling dichotomy]
 \label{cor:six-line-dichotomy}
@@ -797,6 +845,338 @@ Lemma~\ref{lem:grid-free-localization},
 Corollary~\ref{cor:rainbow-cell}, and the diameter argument in
 Theorem~\ref{thm:lattice-defect}.
 \end{proof}
+
+\begin{proposition}[Inherited corner caps at six-line spacing]
+\label{prop:six-line-corner-cap}
+Let \(X\) be an exceptional square for the six-line grid, assigned to a cell
+with center \(m\), and let \(P\) be the southwest corner of that cell.  After
+a cell symmetry write
+\[
+  u=(c,s),\qquad v=(-s,c),\qquad
+  \alpha_6\leq\alpha\leq\frac\pi4,
+\]
+where
+\[
+  \alpha_6
+   =\frac\pi4-\arccos\frac{30}{23\sqrt2}.
+\]
+Put
+\[
+  \mathcal R=\frac{23\sqrt2}{30}-1,\qquad
+  Y_0=\frac{\sqrt{158}}{60},\qquad
+  \Gamma=
+  \arctan\frac{2(23\sqrt2-30)}{30-\sqrt{158}}.
+\]
+Numerically,
+\[
+  \alpha_6=22.2666\ldots^\circ,\quad
+  \mathcal R=0.0842303\ldots,\quad
+  \Gamma=16.1694\ldots^\circ.
+\]
+
+Let \(Q\), with center \(o\), own \(P\) and be disjoint from \(X\).  Every
+separating axis \(n\), signed from \(Q\) toward \(X\), lies within
+\(\Gamma\) of the exception axis \(u\).  More precisely, if
+\[
+  n=\cos\delta\,u+\sin\delta\,v,
+\]
+then
+\begin{equation}\label{eq:six-line-inherited-cap}
+  |\delta|\leq\Gamma,\qquad
+  h_Q(n)-n\mathbin{\cdot}(P-o)\leq\mathcal R,
+\end{equation}
+where \(h_Q\) is the support radius of \(Q\).
+
+Suppose additionally that \(Q\) contains neither outward axial neighbour
+\[
+  P-d_6e_x,\qquad P-d_6e_y.
+\]
+If the owner has the same signed-angle chart as the normalized exception,
+write
+\[
+  a=(C,S),\qquad b=(-S,C),\qquad
+  0\leq\theta\leq\frac\pi4,\qquad
+  P-o=r_1a+r_2b.
+\]
+Then
+\begin{equation}\label{eq:six-line-no-outward-strip}
+  \frac12-d_6S\leq r_2\leq d_6C-\frac12.
+\end{equation}
+This strip is nonempty only if \(\theta\geq\alpha_6\), and its width is at
+most \(\mathcal R\).  If the separating axis belongs to the owner, it may be
+labelled \(a\) and
+\[
+  r_1\geq\frac12-\mathcal R,
+\]
+so the owned point lies in the intersection of two frame-face strips of
+width at most \(\mathcal R\).  If the separator is \(u\), the second strip is
+instead the exception-direction cap
+\[
+  h_Q(u)-u\mathbin{\cdot}(P-o)\leq\mathcal R.
+\]
+For the opposite signed-angle chart, write
+\[
+  a=(C,-S),\qquad b=(S,C),\qquad
+  \phi=-\theta\in[0,\pi/4].
+\]
+The reflected conclusion has the same width and orientation bounds, with the
+narrow interval \eqref{eq:six-line-no-outward-strip} imposed on \(r_1\)
+rather than \(r_2\).
+\end{proposition}
+
+\begin{proof}
+The exception normal form gives
+\[
+  z=m+t_1u+t_2v,\qquad
+  |t_1|,|t_2|\leq\rho
+    =\frac{d_6(c+s)-1}{2}.
+\]
+In exception coordinates,
+\begin{equation}\label{eq:six-line-corner-coordinates}
+  z-P=\left(\frac12+\xi\right)u+Yv,
+  \qquad
+  0\leq\xi\leq d_6(c+s)-1\leq\mathcal R,
+  \qquad
+  |Y|\leq Y_0.
+\end{equation}
+For the last estimate, the positive extreme is
+\[
+  \frac{d_6(c-s)}2+\rho=d_6c-\frac12
+  \leq d_6\cos\alpha_6-\frac12
+  =\frac{\sqrt{158}}{60},
+\]
+and the negative extreme is smaller in absolute value.
+
+The separating-axis inequality, together with \(P\in\operatorname{int}Q\),
+gives
+\begin{align}
+  0
+  &<h_Q(n)-n\mathbin{\cdot}(P-o) \notag\\
+  &\leq n\mathbin{\cdot}(z-P)-h_X(n)
+   =:\eta(\delta).
+  \label{eq:six-line-eta}
+\end{align}
+Necessarily \(\cos\delta>0\).  Otherwise
+\[
+  n\mathbin{\cdot}(z-P)\leq |Y|\leq Y_0<\frac12
+  \leq h_X(n),
+\]
+contradicting the visibility inequality implicit in
+\eqref{eq:six-line-eta}.  From
+\eqref{eq:six-line-corner-coordinates},
+\[
+  \eta(\delta)
+   =\xi\cos\delta+Y\sin\delta-\frac{|\sin\delta|}{2}
+   \leq\xi\leq\mathcal R.
+\]
+Since \(\eta(\delta)>0\),
+\[
+  |\tan\delta|
+  \leq\frac{\mathcal R}{1/2-Y_0}
+  =\frac{2(23\sqrt2-30)}{30-\sqrt{158}},
+\]
+which proves \eqref{eq:six-line-inherited-cap}.  In particular the
+perpendicular exception axis \(v\) is impossible; the separator is \(u\) or
+an owner axis.
+
+It remains to use the two missed outward vertices.  First take the
+same-sign owner chart.  Directly in the \((a,b)\)-frame, avoiding both is
+equivalent to the union of the following three charts:
+\begin{align*}
+ {\rm(I)}\quad&r_1\leq d_6S-\frac12,\\
+ {\rm(II)}\quad&r_1\leq d_6C-\frac12,\qquad
+                   r_2\leq d_6C-\frac12,\\
+ {\rm(III)}\quad&\frac12-d_6S\leq r_2\leq d_6C-\frac12.
+\end{align*}
+If \(n\) is an owner axis, label it \(a\).
+Equation~\eqref{eq:six-line-inherited-cap} gives
+\[
+  r_1\geq\frac12-\mathcal R>d_6-\frac12,
+\]
+which excludes (I) and (II).
+
+If \(n=u\), substitute the bounds from (I) or (II) in the left side of
+\eqref{eq:six-line-inherited-cap}.  In chart (I) it is at least
+\[
+  (1-d_6S)\cos(\alpha-\theta)
+  \geq\frac1{\sqrt2}-\frac{23}{60}>\mathcal R;
+\]
+in chart (II) it is at least \(1-d_6=7/30\) when
+\(\alpha-\theta\geq0\), and at least
+\[
+  \frac{1-d_6}{\sqrt2}=\frac7{30\sqrt2}>\mathcal R
+\]
+when \(\alpha-\theta<0\).  These contradictions again leave only (III),
+which is \eqref{eq:six-line-no-outward-strip}.  Its width is
+\[
+  d_6(C+S)-1\leq d_6\sqrt2-1=\mathcal R;
+\]
+nonemptiness is exactly \(C+S\geq1/d_6\), or
+\(\theta\geq\alpha_6\).  The final two cap statements have already been
+proved in the two separator cases.  Repeating the calculation with
+\(a=(C,-S)\), \(b=(S,C)\) interchanges the two frame coordinates and proves
+the stated opposite-sign chart.
+\end{proof}
+
+\begin{lemma}[Shallow lattice cross]\label{lem:shallow-lattice-cross}
+Let a unit square \(Q\) contain \(P\), and suppose
+\[
+  \operatorname{dist}(P,\partial Q)\leq\mathcal R.
+\]
+If the reduced orientation of \(Q\) satisfies
+\[
+  p_Q=\cos\beta+\sin\beta\leq\frac1{d_6}=\frac{30}{23},
+\]
+then \(Q\) contains at least one of
+\[
+  P\pm d_6e_x,\qquad P\pm d_6e_y
+\]
+in its interior, provided the four points are not on \(\partial Q\).
+\end{lemma}
+
+\begin{proof}
+Choose and sign a frame axis so that the corresponding coordinate \(a\) of
+\(P\) satisfies
+\[
+  a\geq\frac12-\mathcal R.
+\]
+The four-neighbour cross is invariant under coordinate reflections and
+quarter turns, so take the frame as
+\[
+  u_Q=(c,s),\qquad v_Q=(-s,c),\qquad c\geq s\geq0,
+\]
+and let \(b\) be the other coordinate of \(P\).  Consider the two neighbours
+\(P-d_6e_x\) and \(P-d_6e_y\).  Their first frame coordinates are
+\[
+  a-d_6c,\qquad a-d_6s,
+\]
+both strictly in \((-1/2,1/2)\); the only nontrivial endpoint checks are
+\[
+  \frac12-\mathcal R-d_6>-\frac12,\qquad
+  \frac12-\mathcal R-\frac{d_6}{\sqrt2}>-\frac12.
+\]
+Their second coordinates are \(b+d_6s\) and \(b-d_6c\).  If neither point
+were interior, the first would have to be at least \(1/2\) and the second at
+most \(-1/2\).  Their difference would be at least \(1\), whereas
+\[
+  d_6(c+s)=d_6p_Q\leq1.
+\]
+Equality would put the two points on square boundaries, excluded by
+genericity.
+\end{proof}
+
+For an exceptional cell corner \(P\), its distance from the exception has an
+especially simple expression.  In the notation of
+Proposition~\ref{prop:six-line-corner-cap}, the four corner clearances are
+\[
+  \epsilon_{\rm NE}=\rho-t_1,\quad
+  \epsilon_{\rm SW}=\rho+t_1,\quad
+  \epsilon_{\rm NW}=\rho-t_2,\quad
+  \epsilon_{\rm SE}=\rho+t_2.
+\]
+They are Euclidean distances because the other frame coordinate has magnitude
+less than \(d_6/2+\mathcal R/2<1/2\).  Hence
+\begin{equation}\label{eq:six-line-clearance-sum}
+  0<\epsilon_\kappa<2\rho\leq\mathcal R,\qquad
+  \sum_\kappa\epsilon_\kappa=4\rho\leq2\mathcal R.
+\end{equation}
+If \(Q_\kappa\) owns the corresponding corner, disjointness gives
+\[
+  \operatorname{dist}(P_\kappa,\partial Q_\kappa)\leq\epsilon_\kappa;
+\]
+otherwise a shortest segment from \(P_\kappa\) to the exception would begin
+inside \(Q_\kappa\) and enter the exception interior.
+
+\begin{corollary}[Six-line corner-block dichotomy]
+\label{cor:six-line-corner-block}
+Let \(Q\) own a corner \(P\) of a generic exceptional six-line cell.  The two
+axial neighbours directed into the exceptional cell are forbidden by the
+rainbow property.  Call the other two axial neighbours \(W_1,W_2\).
+\begin{enumerate}
+  \item If \(p_Q\leq30/23\), then \(Q\) owns at least one of \(W_1,W_2\).
+  \item If \(p_Q\geq30/23\), then \(Q\) cannot own both \(W_1,W_2\), and it
+  owns none of the four diagonally adjacent lattice vertices.
+  \item Consequently a singleton corner owner has \(p_Q>30/23\), while a
+  corner owner with at least three grid hits has \(p_Q<30/23\).  At equality
+  \(p_Q=30/23\), it is exactly an adjacent double containing one outward
+  axial neighbour.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Equation~\eqref{eq:six-line-clearance-sum} and
+Lemma~\ref{lem:shallow-lattice-cross} force an axial neighbour; rainbow makes
+it an outward one.
+
+The difference \(W_1-W_2\), and every diagonal lattice displacement from
+\(P\), has a frame-coordinate magnitude
+\[
+  d_6(\cos\beta+\sin\beta)=d_6p_Q.
+\]
+Two interior points of one unit square differ by strictly less than \(1\) in
+each frame coordinate.  Thus \(p_Q\geq1/d_6\) excludes both outward axial
+neighbours together and excludes every diagonally adjacent point.  Since all
+hits lie among one cell's corners, the label consequences follow.
+\end{proof}
+
+\begin{corollary}[Clearance conservation at a singleton]
+\label{cor:six-line-clearance-propagation}
+Work in the fully covered exceptional branch of
+\eqref{eq:six-line-full-exception-selection}.  Let \(Q\) be a singleton
+owner of a lattice vertex \(P\) whose owner-boundary depth is
+\(\epsilon\leq\mathcal R\).  Choose and sign a shallow frame axis, and apply
+coordinate reflections so that
+\[
+  u_Q=(c,s),\qquad v_Q=(-s,c),\qquad c\geq s\geq0,
+\]
+while the frame coordinates of \(P\) are \((a,b)\) with
+\(a\geq1/2-\epsilon\).  Then the two axial neighbours
+\[
+  W=P-d_6e_x,\qquad S=P-d_6e_y
+\]
+are missed with positive clearances
+\[
+  \gamma_W=b+d_6s-\frac12,\qquad
+  \gamma_S=d_6c-\frac12-b,
+\]
+and
+\begin{equation}\label{eq:clearance-conservation}
+  \boxed{\gamma_W+\gamma_S=d_6p_Q-1\leq\mathcal R.}
+\end{equation}
+If \(Q_W,Q_S\) own \(W,S\), respectively, then
+\[
+  \operatorname{dist}(W,\partial Q_W)\leq\gamma_W,\qquad
+  \operatorname{dist}(S,\partial Q_S)\leq\gamma_S.
+\]
+In particular one of the two inherited depths is at most
+\(\mathcal R/2=0.042116\ldots\).
+\end{corollary}
+
+\begin{proof}
+The first frame coordinates of \(W,S\) are \(a-d_6c,a-d_6s\), which lie in
+\((-1/2,1/2)\) by the endpoint calculation in
+Lemma~\ref{lem:shallow-lattice-cross}.  Since \(Q\) is a singleton, the two
+points must escape through opposite \(v_Q\)-faces.  Their signed excesses are
+exactly \(\gamma_W,\gamma_S>0\), and adding them proves
+\eqref{eq:clearance-conservation}.  The upper bound uses
+\(p_Q\leq\sqrt2\).  Finally, disjointness transfers the clearance: a ball
+about \(W\) lying in its owner cannot reach farther than the nearest point of
+\(Q\), and similarly at \(S\).
+\end{proof}
+
+Thus the six-line exceptional branch has a finite geometric alphabet.
+Axis-like corner blocks must continue outward; diagonal-like corner blocks
+are only singletons or adjacent doubles; and all four owned corners together
+have owner-boundary depth at most \(2\mathcal R=0.168460\ldots\).
+Proposition~\ref{prop:six-line-corner-cap} further confines every singleton
+escape to two strips of width at most \(0.084231\).  What remains is to
+propagate these outward labels or narrow tilted strips.  In the exceptional
+branch of \eqref{eq:six-line-full-exception-selection}, the surrounding
+lattice is fully covered, and
+Corollary~\ref{cor:six-line-clearance-propagation} shows that singleton
+states split a conserved clearance of at most \(\mathcal R\) between their
+two successors.  A surplus block can absorb such arms locally, so the
+remaining charge must compare total absorptions with boundary span.
 
 This is not a disguised unavoidable-set proof.  In the \(E=0\) branch the
 grid is unavoidable only for the particular packing and chosen phase, and
@@ -2060,6 +2440,9 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   \item exact translated-lattice averages, including the void probability of
   each orientation; the six-line specialization yields at most one exception
   and at least twelve surplus incidences;
+  \item a six-line exception-corner alphabet: corner clearances, shallow
+  lattice crosses, exclusion of exact diagonal doubles, and a conserved
+  clearance split at every shallow singleton;
   \item an exact two-frame scalar criterion, together with frame-coherence and
   separator-owner consequences for short center edges;
   \item a two-edge common-frame turn inequality and its flat annular pressure
