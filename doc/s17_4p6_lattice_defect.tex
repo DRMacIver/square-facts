@@ -7993,14 +7993,116 @@ rational quotient ring, every radical and rational endpoint comparison,
 and the disjoint seventy-chart count.
 \end{proof}
 
-\begin{remark}[The phase premise is a genuine remaining interface]
-\label{rem:domino-v1-all-signed-phase-interface}
-Theorem~\ref{thm:domino-v1-all-signed-local-phase-exclusion} closes the
-local signed supplier enumeration only after \(q_x\leq3/10\) is known.
-It does not by itself establish that phase cap in every surviving
-exact-six \(V_1\) product.  A global completion must force this premise,
-derive a complementary phase contradiction, or recruit further owners.
-\end{remark}
+\begin{proposition}[Three horizontal shifts stop at incidence persistence]
+\label{prop:three-horizontal-shifts-incidence-persistence}
+Put \(a=d/2=23/60\), and suppose that at most six physical owners have
+reduced tilt greater than \(\eta_0=\arcsin(1/20)\).  There are three generic
+coarse-grid owner boards, all hit by all seventeen physical owners, whose
+horizontal phases form
+\begin{equation}\label{eq:three-horizontal-coarse-phases}
+ \left\{q_x,q_x+\frac d3,q_x+\frac{2d}{3}\right\}
+ \pmod d.
+\end{equation}
+One representative therefore satisfies
+\begin{equation}\label{eq:three-horizontal-small-phase}
+ q_x<\frac d3=\frac{23}{90}<\frac3{10}.
+\end{equation}
+This conclusion alone does not put the displayed seventeen-domino template,
+or any \(V_1\) chart, on the small-phase board.
+
+More precisely, the complete-cell data on the three fine grids has the
+following exact abstract countermodel.  Choose
+\(0<z_x<a/3\), \(0<z_y<a\), and, after reordering the grids, write
+\[
+ \Gamma_r=z+\left(\frac{ra}{3},0\right)+a\mathbb Z^2,
+ \qquad r=0,1,2.
+\]
+Choose any seventeen of the eighteen slots
+\begin{equation}\label{eq:three-horizontal-cell-slots}
+ \mathcal S=\{(2i,2j):0\leq i\leq5,\ 0\leq j\leq2\},
+\end{equation}
+assign one physical owner to each chosen slot, and on \(\Gamma_r\) assign
+that owner the elementary cell with the indicated lower-left index.  Cells
+belonging to distinct owners have disjoint interiors even when they lie on
+different grids, and the three cells belonging to one owner lie in a
+rectangle of side lengths \(5a/3\) and \(a\).  Its projection width in every
+direction is at most \(a\sqrt{34}/3<1\), so each triple fits in a unit square
+with any prescribed frame.  This cell data impose no condition on which
+fixed six physical owners are high, and produce no canonical domino labels.
+
+There is nevertheless a sharp conditional persistence obstruction.  Suppose
+all three coarse boards in \eqref{eq:three-horizontal-coarse-phases} carry
+the displayed domino template in the same embedding.  Let \(E_i\) be the two
+integer-grid endpoints of displayed label \(i\).  Then
+\begin{equation}\label{eq:three-horizontal-distinct-label-diameter}
+ \min_{i\ne j}
+ \operatorname {diam}^2\left(E_i\cup
+        \left(E_j+\left(\frac13,0\right)\right)\right)
+ =\frac{34}{9}.
+\end{equation}
+After rescaling, the corresponding physical squared diameter is
+\[
+ d^2\frac{34}{9}=\frac{8993}{4050}>2.
+\]
+Hence one physical unit square cannot change displayed labels between two
+consecutive boards.  All labels persist.  Each of the nine horizontal-dimer
+owners would then contain points spanning
+\[
+ d+\frac{2d}{3}=\frac{5d}{3}=\frac{23}{18}
+\]
+horizontally.  A low owner has horizontal width at most
+\[
+ \cos\eta_0+\sin\eta_0
+ =\frac{\sqrt{399}+1}{20}<\frac{21}{20}<\frac{23}{18}.
+\]
+Thus all nine horizontal-dimer owners would be high, contradicting the
+six-high hypothesis.  In particular, converting
+\eqref{eq:three-horizontal-small-phase} into the phase premise of
+Theorem~\ref{thm:domino-v1-all-signed-local-phase-exclusion} requires a new
+incidence-persistence theorem; the three-grid averaging alone cannot do it.
+\end{proposition}
+
+\begin{proof}
+Apply Theorem~\ref{thm:three-prescribed-fine-cell-grids} to the three fine
+phase shifts
+\[
+ (0,0),\qquad\left(\frac d3,0\right),\qquad
+ \left(\frac{2d}{3},0\right).
+\]
+They form the order-three set \(\{0,a/3,2a/3\}\) modulo the fine period
+\(a\).  In each fine grid choose the parity class whose coarse phase is the
+corresponding member of \(\{0,d/3,2d/3\}\).  Every complete fine cell has
+one vertex in that class, so all seventeen owners hit all three coarse
+boards.  After cyclically ordering their representatives in \([0,d)\), the
+three horizontal phases occupy the three intervals of length \(d/3\).
+Genericity avoids their endpoints and proves
+\eqref{eq:three-horizontal-small-phase}.
+
+For the abstract cell system, two slots in different coarse rows have a
+vertical gap at least \(a\).  In one row, two distinct slots begin at least
+\(2a\) apart; changing grids can reduce this by at most \(2a/3\), so after
+subtracting the cell width their horizontal gap is still at least \(a/3\).
+The rightmost cell edge has coordinate
+\(z_x+2a/3+11a<12a=6d\); the restrictions on \(z_y\) similarly keep every
+cell inside the container.
+The three cells at one slot have bounding dimensions \(a+2a/3=5a/3\) and
+\(a\).  Cauchy--Schwarz bounds every directional projection by their
+diagonal \(a\sqrt{34}/3\), and this is less than one because
+\(34a^2=8993/1800<9\).  This verifies every asserted per-owner and
+cell-level compatibility.  It deliberately makes no claim that seventeen
+containing unit squares can be chosen pairwise disjoint.
+
+Finally, \eqref{eq:three-horizontal-distinct-label-diameter} is the finite
+check over the seventeen displayed dimers.  Since a unit square has squared
+diameter two, it forces the label on consecutive boards to agree.  The
+horizontal-span comparison then proves the conditional contradiction.  The
+exact standard-library audit
+\begin{center}
+\path{scripts/check_s17_three_shift_persistence.py}
+\end{center}
+checks the dimer enumeration, the phase and slot identities, and every
+rational comparison used above.
+\end{proof}
 
 \begin{remark}[Why the robust statement must retain the signed chart]
 \label{rem:five-owner-no-unconditional-epsilon}
@@ -12182,7 +12284,11 @@ the two methods which have visibly plateaued.  The new rigorous content is:
 \end{itemize}
 
 The most concrete next mathematical target is not a denser unavoidable set.
-It is a completion theorem for the void-free, low-concentration phase.
+It is an incidence-persistence theorem for linked void-free,
+low-concentration phases.  Proposition~\ref{prop:three-horizontal-shifts-incidence-persistence}
+puts one of three prescribed horizontal boards below the \(3/10\) phase
+threshold, but the missing step is to carry enough of the displayed domino
+template onto that board.
 The strongest one-phase estimate \(2n_3+3n_4\leq5\) leaves at most two high
 hitters, while the four-parity theorem forces all seventeen squares to own
 pairwise vertex-disjoint cells of one fine grid.  The two-phase theorem
