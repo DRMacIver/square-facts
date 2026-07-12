@@ -208,7 +208,11 @@ the other forty-eight have an explicit cyclic description.  Every other
 three-owner core recruits a strong tilted owner outside itself.  Combining
 the line and pressure charges also identifies forty core triples which
 recruit three distinct moderate owners; among the seventy-eight strong
-transversals, the unique such core is \(\{2,5,12\}\).
+transversals, the unique such core is \(\{2,5,12\}\).  That hardest core and
+its three minimally recruited pressure owners themselves have an exact
+six-square model at depth \(23/600\), satisfying all walls, pair
+separations, assigned misses, and both holes.  A contradiction must reach a
+seventh physical owner or a longer global chain.
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -7728,6 +7732,146 @@ Thus the unique complete-line transversal in
 \eqref{eq:domino-forty-three-cores-recruit-three} is $\{2,5,12\}$.
 \end{proof}
 
+\begin{proposition}[The hardest shallow core and its three recruits are
+locally feasible]
+\label{prop:domino-six-owner-shallow-countermodel}
+At \(r=\rho\), the balanced core
+\[
+ C=\{2,5,12\}
+\]
+has a six-owner local realization together with the three outside owners
+\[
+ Q_{13}\in E_1,\qquad Q_7\in E_2,\qquad Q_{10}\in E_3
+\]
+which are minimally recruited by
+Corollary~\ref{cor:domino-shallow-core-unified-blocker}.  In this realization:
+\begin{enumerate}
+\item the three core active faces minimally positively balance, and the best
+common phase depth of all six displayed dimers is exactly \(\rho\);
+\item all six owners have reduced tilt at least
+\(t_0=\arcsin(1/10)\), so they satisfy every adaptive complete-line and
+pressure-block charge;
+\item the six contained unit squares have pairwise strictly disjoint
+interiors and own their displayed dimers at depth at least \(\rho\); and
+\item each of the six squares strictly excludes every other point of the
+displayed \(6\times6\) grid, including the holes \(P_{22}\) and \(P_{50}\).
+\end{enumerate}
+Apart from the three intended wall contacts and the three intended active
+core faces, the least certified strict margin is greater than \(1/3000\).
+
+Consequently no exclusion of the core \(\{2,5,12\}\) can use only its three
+owners, the three minimally recruited pressure-block owners, their assigned
+dimers and nonowner grid misses, the container walls, pairwise
+interior-disjointness, and the balanced phase stress.  It must involve at
+least one of the other eleven physical owners or a longer global coupling.
+\end{proposition}
+
+\begin{proof}
+Use the symmetric phase \(q_0=(d/2,d/2)\), put \(h=1/2-\rho\), and let
+\[
+ \theta=210^\circ,\qquad
+ c=\frac79,\qquad s=\frac{4\sqrt2}{9}.
+\]
+For the core define
+\[
+\begin{gathered}
+ n_2=R_\theta(1,0),\qquad
+ n_5=R_\theta(-c,s),\qquad
+ n_{12}=R_\theta(-c,-s),\\
+ t_i=R_{\pi/2}n_i\qquad(i\in\{2,5,12\}).
+\end{gathered}
+\]
+Choose active endpoints and tangent coordinates
+\[
+ (A_2,A_5,A_{12})=(P_{31},P_{15},P_{04}),
+ \qquad
+ (\beta_2,\beta_5,\beta_{12})
+ =\left(\frac{21}{100},\frac{27}{100},\frac{23}{50}\right),
+\]
+and set
+\begin{equation}\label{eq:domino-six-owner-core-centres}
+ z_i=A_i-hn_i-\beta_i t_i
+ \qquad(i=2,5,12).
+\end{equation}
+The core normals have the exact positive balance
+\[
+ \frac7{16}n_2+\frac9{32}n_5+\frac9{32}n_{12}=0.
+\]
+Indeed, before the common rotation,
+\[
+ \frac{14}{9}(1,0)+(-7/9,4\sqrt2/9)
+ +(-7/9,-4\sqrt2/9)=0.
+\]
+No two normals are antipodal, so the balance is minimal.
+
+For the recruits use the common frame
+\[
+ u=\left(\frac{\sqrt{99}}{10},\frac1{10}\right),
+ \qquad
+ v=\left(-\frac1{10},\frac{\sqrt{99}}{10}\right),
+\]
+and centers
+\begin{equation}\label{eq:domino-six-owner-recruit-centres}
+\begin{aligned}
+ z_7&=\left(d,\frac{\sqrt{99}+1}{20}\right),\\
+ z_{13}&=\left(5d,L-\frac{\sqrt{99}+1}{20}\right),\\
+ z_{10}&=\left(L-\frac{\sqrt{99}+1}{20},4d\right).
+\end{aligned}
+\end{equation}
+Thus \(Q_7,Q_{13},Q_{10}\) meet respectively the bottom, top, and right
+container walls, and each has tilt exactly \(t_0\).  The core reduced tilt
+sines are
+\[
+ \frac12,\qquad
+ \frac{4\sqrt6-7}{18},\qquad
+ \frac{7\sqrt3-4\sqrt2}{18},
+\]
+all greater than \(1/10\).  The resulting six-label set meets the four
+complete lines in the groups
+\[
+ (C_1,R_1,C_3,R_3):
+ \quad(\{5,7\},\{2\},\{2\},\{10,12\}),
+\]
+and the four pressure blocks in
+\[
+ (E_1,E_2,E_3,E_4):
+ \quad(\{13\},\{7\},\{10\},\{2,12\}).
+\]
+
+The accompanying outward-interval checker is
+\begin{center}
+\path{scripts/check_s17_six_owner_shallow_model.py}.
+\end{center}
+It checks every equality exactly in
+\(\mathbb Q(\sqrt2,\sqrt3,\sqrt{11})\), and uses rational
+width-\(10^{-18}\) enclosures of
+\(\sqrt2,\sqrt3,\sqrt6,\sqrt{99}\) for the strict inequalities.  It verifies
+the intended active-face equalities, every other endpoint strip, all
+container walls, all
+\(6\cdot34\) nonowner grid-point exclusions, and one fixed strict
+separating-axis alternative for each of the fifteen owner pairs.  In
+particular, the \(34\) excluded points per owner consist of the other
+\(32\) assigned points and the two holes.  Its minimum margins are
+\[
+\begin{array}{c@{\quad}c}
+ \text{strict noncontact wall}&0.0004722847110392\ldots\\
+ \text{nonactive endpoint depth}&0.0016666666666667\ldots\\
+ \text{nonowner grid point}&0.0309362752154016\ldots\\
+ \text{pair separation}&0.0028153265194886\ldots .
+\end{array}
+\]
+The checker certifies that the minimum of all strict lower bounds exceeds
+\(1/3000\).
+
+At \(q_0\), the three core active slacks equal \(\rho\), while all twelve
+owned endpoints have depth at least \(\rho\).  Under a common phase
+translation by \(w\), the weighted average of those three slacks remains
+\(\rho\), because their positive normal balance cancels \(w\).  Their
+minimum, and hence the common depth of all six dimers, is at most \(\rho\)
+at every phase.  The displayed phase attains \(\rho\), proving the exact
+optimum and completing the construction.
+\end{proof}
+
 \begin{lemma}[Every label pair has a local antipodal-core model]
 \label{lem:domino-every-pair-local-antipodal-core}
 Let \(i\neq j\) be any two labels in the displayed seventeen-domino array,
@@ -10880,7 +11024,10 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   the strong complete-line blocker leaves only 48 minimal triples plus 30
   triples containing a central pair; a unified line--pressure blocker makes
   forty core triples recruit three outside moderate owners, with
-  \(\{2,5,12\}\) the unique such strong transversal;
+  \(\{2,5,12\}\) the unique such strong transversal; an exact six-owner
+  model realizes this core together with its three minimal recruits at full
+  depth, including all nonowner grid misses and both holes, so even that
+  augmented local subsystem cannot be the contradiction;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -10994,6 +11141,13 @@ of the 680 label triples by three strictly separated owners whose active
 faces minimally balance and whose optimized common depth is exactly \(r\).
 Thus a shallow-branch contradiction must use an outside owner supplied by
 the adaptive charge, a nonowner miss, or another genuinely global coupling.
+The unique core combining the strongest line and three-recruit pressure
+requirements is not an exception:
+Proposition~\ref{prop:domino-six-owner-shallow-countermodel} realizes
+\(\{2,5,12\}\) together with \(Q_{13},Q_7,Q_{10}\) at depth \(\rho\), while
+strictly missing every other grid point.  Hence this branch must reach at
+least one of the remaining eleven owners or exploit a longer separator
+chain.
 The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
