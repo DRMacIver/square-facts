@@ -53,7 +53,19 @@ interval, so seventeen common-frame squares are impossible at every angle.
 The same exact certificates retain positive reserve at side \(4.6018\).
 Inscribed common-frame cores then force every hypothetical arbitrary-frame
 packing at side \(4.6\) to contain two squares whose frame directions differ
-by more than \(0.0448\ldots^\circ\).  A
+by more than \(0.0448\ldots^\circ\).  A global separator-stress inequality is
+the complete Farkas dual of every fixed frame-and-axis chart after the centers
+have been eliminated.  One useful stress excludes a four-edge path whose
+five frames and signed axes transmit one direction, provided an endpoint has
+the opposing coordinate companion.  Its exact reserve exceeds \(1/5\), and
+it survives perturbations of \(1/200\) radian.  Thus a five-core chain can
+escape only through a long adjacent edge, a signed quarter-turn branch
+switch, or failure of the endpoint companion.  Independently, low-area
+Delaunay faces admit an acyclic long-edge ascent: every step raises the
+squared longest-edge length by more than one and the total area deficit
+telescopes to the terminal edge.  An exact flattened counterexample shows
+why the geometric ascent and separator stress cannot simply be added; an
+incidence theorem must put the stress on the ascending corridor.  A
 straight right-face corridor has a length-independent terminal
 defect: its outward corner is either area-heavy or obtuse.  A clean diagonal
 hull interruption of length \(k\) has an exact convexification charge at
@@ -2877,6 +2889,557 @@ interior edges, each carrying a pair of adjacent triangles.  The parity
 countermodel proves that none of these edges need enter the first branch.
 The task is to sum the wall-coupled alternatives over them, not to inspect
 each double triangle in isolation.
+
+\section{Global separator stress and long-edge ascent}
+\label{sec:kite-global-stress-ascent}
+
+The common-frame reserve is useful only if orientation change is coupled to
+the physical separators.  The next inequality performs that coupling while
+eliminating every center coordinate.  Center the container at the origin and
+put
+\[
+ g(t)=\frac{\cos t+\sin t-1}{2},
+ \qquad h(t)=1+g(t).
+\]
+For a reduced frame angle \(\theta_i\in[0,\pi/4]\), the exact wall box for
+the center \(z_i\) is
+\begin{equation}
+ |(z_i)_x|, |(z_i)_y|
+ \leq \frac95-g(\theta_i).
+ \label{eq:kite-exact-wall-box}
+\end{equation}
+
+\begin{theorem}[Separator stress and fixed-chart completeness]
+\label{thm:kite-separator-stress}
+Choose a directed graph on some packed squares.  For every selected edge
+\(e=i\to j\), choose a signed frame axis \(n_e\), directed from \(i\) to
+\(j\), which supplies the separating inequality.  Give the edge a weight
+\(\lambda_e\geq0\), and write
+\[
+ \Delta_e=\distfour(\theta_i,\theta_j),
+ \qquad
+ \Lambda=\sum_e\lambda_e,
+\]
+\[
+ b_i=
+ \sum_{e:\,\operatorname{head}(e)=i}\lambda_en_e
+ -\sum_{e:\,\operatorname{tail}(e)=i}\lambda_en_e,
+ \qquad
+ B=\sum_i\|b_i\|_1.
+\]
+Then every packing in the side-\(23/5\) square satisfies
+\begin{equation}
+ \boxed{
+ \Lambda+\sum_e\lambda_eg(\Delta_e)
+ +\sum_i g(\theta_i)\|b_i\|_1
+ \leq \frac95B.}
+ \label{eq:kite-separator-stress}
+\end{equation}
+
+Conversely, freeze all frames and all selected signed axes.  Centers in the
+exact wall boxes \eqref{eq:kite-exact-wall-box} satisfying the selected
+separator inequalities exist if and only if
+\begin{equation}
+ \sum_e\lambda_eh(\Delta_e)
+ \leq
+ \sum_i\left(\frac95-g(\theta_i)\right)\|b_i\|_1
+ \label{eq:kite-fixed-chart-farkas}
+\end{equation}
+for every nonnegative edge-weight vector \(\lambda\).
+\end{theorem}
+
+\begin{proof}
+The separating-axis theorem gives
+\[
+ n_e\mathbin{\cdot}(z_j-z_i)\geq h(\Delta_e).
+\]
+Multiply by \(\lambda_e\) and sum.  The center terms collect to
+\(\sum_i b_i\cdot z_i\), which is at most the right side of
+\eqref{eq:kite-fixed-chart-farkas} by
+\eqref{eq:kite-exact-wall-box}.  Expanding \(h=1+g\) gives
+\eqref{eq:kite-separator-stress}.
+
+For the converse, the centers range over a product of compact boxes and the
+selected separators are affine half-spaces.  If their intersection is empty,
+the finite-dimensional Farkas lemma supplies nonnegative multipliers with
+\[
+ \sum_e\lambda_eh(\Delta_e)
+ >\sup_z\sum_e\lambda_en_e\cdot(z_j-z_i).
+\]
+The supremum separates over the center boxes and is exactly the right side of
+\eqref{eq:kite-fixed-chart-farkas}.  Thus failure of one of the displayed
+inequalities is also necessary for infeasibility.
+\end{proof}
+
+This theorem makes clear what a local stress certificate proves.  It is
+complete inside one signed-axis chart, but the disjunction selecting an axis
+for every physical pair remains geometric.
+
+One small chart admits a surprisingly orientation-free exact treatment.  For
+a signed angle \(\alpha\), put
+\[
+ f(\alpha)=|\cos\alpha|+|\sin\alpha|.
+\]
+A square of reduced signed tilt
+\(\alpha\in[-\pi/4,\pi/4]\) has container support factor
+\(p_\alpha=f(\alpha)\), and its support radius in the direction of angle
+\(\beta\) is
+\[
+ r_\alpha(\beta)=\frac12f(\beta-\alpha).
+\]
+
+\begin{lemma}[Two universal support inequalities]
+\label{lem:kite-two-universal-supports}
+Let \(0\leq\beta\leq\pi/4\), put
+\(c=\cos\beta\), \(s=\sin\beta\), and \(q=c+s\).  For every square tilt
+\(\alpha\),
+\begin{equation}
+ r_\alpha(\beta)+\frac q2p_\alpha\geq q.
+ \label{eq:kite-first-universal-support}
+\end{equation}
+If \(0\leq\gamma\leq\pi/4\), with
+\(x=\cos\gamma\), \(y=\sin\gamma\), and \(t=x+y\), then
+\begin{equation}
+ \frac12+r_\alpha(\gamma)
+ +\frac t2(t-p_\alpha)\geq1.
+ \label{eq:kite-second-universal-support}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \eqref{eq:kite-first-universal-support}, multiply by two and subtract
+\(2q\).  There are three chambers.  If \(\alpha=-a\leq0\), the result is
+\[
+ 2\{q(\cos a-1)+c\sin a\}\geq0,
+\]
+because
+\(\tan(a/2)\leq\sqrt2-1<1/2\leq c/q\).  If
+\(0\leq\alpha\leq\beta\), it is
+\[
+ 2\{q(\cos\alpha-1)+s\sin\alpha\}\geq0,
+\]
+because
+\(\tan(\alpha/2)\leq\tan(\beta/2)=s/(1+c)\leq s/q\).
+Finally, if \(\beta\leq\alpha\leq\pi/4\), half of the full left side before
+subtracting \(2q\), including the \(q\) being compared, is
+\[
+ c\cos\alpha+q\sin\alpha.
+\]
+This positive concave function is minimized at an endpoint.  Its endpoint
+values are at least \(q\), since
+\[
+ c^2+qs=1+cs\geq c+s,
+ \qquad
+ \frac{2c+s}{\sqrt2}\geq c+s.
+\]
+For the second inequality, use
+\((2-\sqrt2)c\geq(\sqrt2-1)s\), which follows from \(c\geq s\).
+
+For \eqref{eq:kite-second-universal-support}, multiplication by two reduces
+the claim to
+\[
+ f(\gamma-\alpha)+t^2-tf(\alpha)\geq1.
+\]
+In the same three chambers its left side is respectively
+\[
+ 1+2y(x-\sin a),\qquad
+ 1+2x(y-\sin\alpha),\qquad
+ 1+2y(x-\cos\alpha),
+\]
+and each expression is at least one.
+\end{proof}
+
+\begin{corollary}[A bare transmitted path must be tilted]
+\label{cor:kite-bare-transmitted-path-tilt}
+Let \(A,B,C,D,E\) be a four-edge path whose separators all use one signed
+axis \(n=(c,s)\), where \(0\leq s\leq c\) and \(q=c+s\).  Without any
+companion hypothesis, the five squares require
+\begin{equation}
+ L\geq2+\frac3q.
+ \label{eq:kite-bare-transmitted-path-side}
+\end{equation}
+Consequently, at side \(23/5\),
+\[
+ q\geq\frac{15}{13},
+ \qquad
+ \arg n\geq
+ \frac12\arcsin\!\left(\frac{56}{169}\right)
+ =9.6757\ldots^\circ.
+\]
+\end{corollary}
+
+\begin{proof}
+The four separator inequalities give
+\[
+ n\cdot(z_E-z_A)\geq3+r_A(n)+r_E(n).
+\]
+The two wall boxes give the upper bound
+\[
+ n\cdot(z_E-z_A)
+ \leq Lq-\frac q2(p_A+p_E).
+\]
+Apply \eqref{eq:kite-first-universal-support} at both endpoints to obtain
+\eqref{eq:kite-bare-transmitted-path-side}.  At \(L=23/5\), this forces
+\(q\geq15/13\); the angle formula follows from
+\(q^2=1+\sin(2\arg n)\).
+\end{proof}
+
+This is exactly the tilt threshold forced independently by the global
+five-core-chain lemma.  The numerical coincidence is structural: a bare
+four-edge transmitted stress and the five-core width deficit spend the same
+wall reserve.  The outward companion is needed only on the tilted side of
+that common threshold.
+
+\begin{theorem}[Transmitted path with an outward companion]
+\label{thm:kite-transmitted-path-companion}
+Let \(A,B,C,D,E\) be a simple path of packed unit squares.  Suppose all four
+consecutive pairs are separated by the same signed unit axis
+\[
+ n=(\cos\beta,\sin\beta)=(c,s),
+ \qquad 0\leq\beta\leq\frac\pi4.
+\]
+Let \(F\) be another packed square.  Suppose \(E,F\) are separated outward
+from \(E\) by a frame axis
+\[
+ m=(\cos\gamma,\sin\gamma),
+ \qquad 0\leq\gamma\leq\beta,
+\]
+owned by either endpoint; explicitly,
+\[
+ m\cdot(z_F-z_E)\geq r_E(m)+r_F(m).
+\]
+Then the six squares require container side
+\begin{equation}
+ L\geq\frac52+\frac3{\sqrt2}
+ =4.6213203435\ldots .
+ \label{eq:kite-transmitted-path-side}
+\end{equation}
+In particular, this chart is impossible at side \(23/5\).
+\end{theorem}
+
+\begin{proof}
+Write \(x=\cos\gamma\), \(y=\sin\gamma\), \(t=x+y\), and put
+\(\lambda=c/x\).  Since \(\gamma\leq\beta\),
+\[
+ \lambda m\leq n\quad\hbox{coordinatewise},
+ \qquad \lambda\geq c.
+\]
+Summing the four path inequalities, and using the universal inradius
+\(1/2\) at the three internal vertices, gives
+\[
+ n\cdot(z_E-z_A)\geq3+r_A(n)+r_E(n).
+\]
+Add \(\lambda\) times the \(E,F\) separator.  The coefficient vectors of
+\(A,E,F\) are
+\(-n,n-\lambda m,\lambda m\), with \(\ell^1\)-norms
+\(q,q-\lambda t,\lambda t\).  The exact wall boxes therefore give
+\begin{align}
+ Lq\geq{}&3+\left\{r_A(n)+\frac q2p_A\right\}
+ +\left\{r_E(n)+\frac q2p_E\right\}\notag\\
+ &+\lambda\left\{r_F(m)+r_E(m)
+       +\frac t2(p_F-p_E)\right\}.
+ \label{eq:kite-transmitted-path-wall-sum}
+\end{align}
+
+If \(m\) is an axis of \(F\), then \(p_F=t\) and \(r_F(m)=1/2\).
+Lemma~\ref{lem:kite-two-universal-supports} makes the first two braces at
+least \(q\), and the last brace at least one.  Hence
+\(Lq\geq3+2q+\lambda\).
+
+Suppose instead that \(m\) is an axis of \(E\).  Then
+\(p_E=t\), \(r_E(m)=1/2\), and direct expansion gives
+\[
+ r_E(n)+\frac q2p_E=qx+sy.
+\]
+The first support inequality, applied to \(F\) at angle \(\gamma\), bounds
+the companion brace from below by \(1-(1-x)(1-y)\).  It remains to check
+\[
+ qx+sy-q-\frac cx(1-x)(1-y)\geq0.
+\]
+For fixed \(\gamma\), the left side is zero at \(\beta=\gamma\), while its
+derivative in \(\beta\) is
+\[
+ (c-s)(x-1)+cy+\frac sx(1-x)(1-y)\geq0;
+\]
+here \(y\geq1-x\), so \(cy\geq c(1-x)\geq(c-s)(1-x)\).
+Thus \(Lq\geq3+2q+\lambda\) in this owner branch as well.
+
+Since \(\lambda\geq c\),
+\[
+ L\geq2+\frac{3+c}{c+s}.
+\]
+The quotient decreases on \([0,\pi/4]\): its derivative has numerator
+\(-\{1+3(c-s)\}\).  Evaluation at \(\pi/4\) proves
+\eqref{eq:kite-transmitted-path-side}.
+\end{proof}
+
+\begin{lemma}[Two axis cones force a four-edge path]
+\label{lem:kite-two-cone-path}
+Color every edge of the complete graph on seventeen vertices either \(U\) or
+\(V\).  Suppose each \(U\)-edge is directed so that a fixed \(U\)-coordinate
+strictly increases, and each \(V\)-edge is directed so that a fixed
+\(V\)-coordinate strictly increases.  Then one color contains a directed
+path of four edges.
+\end{lemma}
+
+\begin{proof}
+For a vertex \(i\), let \(a_i\) be the largest number of edges in a directed
+\(U\)-path ending at \(i\), and define \(b_i\) similarly for \(V\).  If
+neither color has a four-edge path, every pair \((a_i,b_i)\) lies in
+\(\{0,1,2,3\}^2\).  Two vertices cannot have the same pair: their mutual
+edge has one color, and its direction strictly raises the corresponding path
+rank.  This would inject seventeen vertices into sixteen rank pairs, a
+contradiction.
+\end{proof}
+
+Thus once all selected separator axes lie in two sufficiently narrow cones
+around one frame, a four-edge transmitted cone is automatic.  For example,
+if the cone radius is \(1/200\), the selected separator projection is at
+least one while every center displacement has length below
+\((23/5)\sqrt2\); replacing its axis by the cone's reference axis preserves
+the projection sign.  The still nonautomatic datum is the outward endpoint
+companion in Theorem~\ref{thm:kite-transmitted-path-companion}.
+
+That companion cannot be forced from the path locally.  In the common
+\(45^\circ\) frame put
+\[
+ u=\frac{(1,1)}{\sqrt2},
+ \qquad v=\frac{(-1,1)}{\sqrt2},
+\]
+and take five path centers
+\[
+ z_k=\left(\frac{1+k}{\sqrt2},\frac{1+k}{\sqrt2}\right),
+ \qquad 0\leq k\leq4,
+\]
+together with
+\[
+ z_F=\left(\frac5{\sqrt2},\frac1{\sqrt2}\right).
+\]
+The six common-frame unit squares are pairwise interior-disjoint and fit in a
+square of side \(3\sqrt2<23/5\).  The path has four exact \(+u\) separators,
+but the only common-frame directions separating its terminal square from
+\(F\) are \(-u\) and \(-v\), neither in the wedge from \(e_x\) to \(u\).
+Reversing the path does not repair the opposite endpoint.  Any companion
+forcing theorem must therefore use the other eleven squares or a global
+occupancy charge, not merely the six-square path geometry.
+
+The exact theorem only asks for one transmitted signed direction and an
+outward companion axis in the wedge between that direction and its dominant
+coordinate.  It does not ask the six square frames to agree.  A stronger
+reserve is available in the near-common subchart and gives a convenient
+quantitative entry condition.
+
+\begin{proposition}[Robust near-common transmitted path]
+\label{prop:kite-robust-transmitted-path}
+Suppose the five path frames and all four signed path separator axes lie
+within \(\zeta=1/200\) of one reference frame and one reference signed axis.
+Suppose also that an endpoint has the coordinate companion from the exact
+common-frame chart, with its square frame and signed axis within \(\zeta\) of
+the container frame.  Then this chart is impossible in side \(23/5\).
+\end{proposition}
+
+\begin{proof}
+For the exact reference frame write \(p=c+s\), where \(c\geq s\geq0\).
+Give the four path edges weight one and the companion edge weight \(c\).
+The exact threshold sum minus its wall-box supremum is
+\[
+ \Phi=4+c+p^2-\frac{23}{5}p.
+\]
+Its derivative is
+\(-s+(c-s)(2p-23/5)<0\), so
+\[
+ \Phi\geq6-\frac{41}{5\sqrt2}>\frac15.
+\]
+The last comparison is the Pell identity
+\(29^2\cdot2=1682>1681=41^2\).
+
+Under the stated perturbations, square projection widths and unit vectors are
+\(\sqrt2\)-Lipschitz in their angles.  The companion threshold loses less
+than \(2\zeta\).  Variation of the three nonzero reference wall radii costs
+less than another \(2\zeta\).  At the path endpoints, three internal turns,
+the companion endpoint, and the companion square, the total change of the
+force-vector \(\ell^1\)-norms is at most
+\[
+ (1+6+2+1)\sqrt2\,\zeta=10\sqrt2\,\zeta.
+\]
+Every center box has radius at most \(9/5\), so the total loss is less than
+\[
+ \{4+18\sqrt2\}\zeta<31\zeta
+ =\frac{31}{200}<\frac15.
+\]
+The stress remains strictly infeasible.
+\end{proof}
+
+\begin{corollary}[Short-chain escape trichotomy]
+\label{cor:kite-short-chain-escape}
+If all four consecutive center distances on a five-square path are at most
+\[
+ \rho=1+\frac1{1602},
+\]
+then all five frames lie within \(1/200\) of the first.  Such a path can avoid
+Proposition~\ref{prop:kite-robust-transmitted-path} only through a signed
+quarter-turn separator-branch switch or failure of the required endpoint
+companion; otherwise some consecutive distance exceeds \(\rho\).
+\end{corollary}
+
+\begin{proof}
+At \(u=1/800\),
+\(\sin u>u-u^3/6\) and \(\cos u>1-u^2/2\) give
+\[
+ g(u)>\frac{3837599}{6144000000}
+ =\frac1{1602}+\frac{638933}{1640448000000}.
+\]
+Thus \(h(1/800)>\rho\).  The two-frame scalar criterion puts each adjacent
+frame gap below \(1/800\), and four applications of the triangle inequality
+give radius below \(1/200\).  Staying on one signed branch and possessing the
+endpoint companion would now enter the preceding proposition.
+\end{proof}
+
+\begin{remark}[Owner labels and order do not force the path]
+\label{rem:kite-owner-order-countermodel}
+Even all pairwise interior-point ordering implications are insufficient to
+force the transmitted chart.  Take seventeen pairwise vertex-disjoint edges
+from the horizontal perfect matching of the \(6\times6\) lattice, scaled by
+any \(d>0\), and label them \(S_0,\ldots,S_{16}\).  Give label \(i\) the
+formal frame tilt
+\[
+ \theta_i=\frac{i+3}{250}.
+\]
+For every pair \(i<j\), declare \(i\) to own its selected axis.  Two matching
+edges have a coordinate gap at least \(d\) in one direction and total spread
+at most \(5d\) in the other.  Choosing the near-horizontal or near-vertical
+axis of owner \(i\), with the appropriate sign, strictly orders every point
+of \(S_i\) before every point of \(S_j\), because
+\[
+ d\{\cos\theta_i-5\sin\theta_i\}>0.
+\]
+Indeed, \(\theta_i\leq19/250<\arctan(1/5)\).
+Thus this abstract model satisfies every owner-axis ordering conclusion.
+
+Nevertheless distinct owner frames are separated by at least \(1/250\),
+which is greater than \(2/600\).  Axes in one \(1/600\)-cone must therefore
+come from one owner and one axis family.  A vertex of a simple path owns at
+most its two incident path edges, so no four-edge transmitted cone occurs.
+Moreover every formal frame is farther than \(1/200\) from the container
+frame.  Quantitative support, center, and wall inequalities are therefore
+indispensable; incidence and sign order alone cannot prove the chart-entry
+theorem.
+\end{remark}
+
+The long-edge alternative has a separate Delaunay ledger.  It does not yet
+control separator ownership, but it makes flattened staircases acyclic and
+telescoping.
+
+\begin{proposition}[Delaunay low-face charge]
+\label{prop:kite-delaunay-low-face-charge}
+Let \(\mathcal D\) be a weak Delaunay triangulation of the centers, let \(F\)
+be its number of bounded triangular faces, and let \(H\) be the convex hull.
+Then
+\begin{equation}
+ \boxed{
+ \frac F2\leq \operatorname{area}(H)
+ +\frac14\sum_{e\in\mathcal D}(|e|^2-2)_+.}
+ \label{eq:kite-delaunay-low-face-charge}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If a face has area \(A<1/2\), the center-area lemma makes it obtuse.  If
+\(c\) is its longest side and \(a,b\geq1\) are the adjacent sides, the cosine
+law gives
+\[
+ c^2=a^2+b^2+2\sqrt{a^2b^2-4A^2}
+ \geq2+2\sqrt{1-4A^2}.
+\]
+Since \(1-2A\leq\sqrt{1-4A^2}\),
+\[
+ \frac12-A\leq\frac{c^2-2}{4}.
+\]
+An interior Delaunay edge cannot be the longest edge of low faces on both
+sides: the two opposite obtuse angles would have sum greater than \(\pi\),
+contrary to the weak Delaunay inequality.  Thus low faces inject into their
+longest edges.  Finally,
+\[
+ \frac F2-\operatorname{area}(H)
+ \leq\sum_{A<1/2}\left(\frac12-A\right),
+\]
+and summing the edge charges proves the result.
+\end{proof}
+
+\begin{proposition}[Long-edge ascent]
+\label{prop:kite-long-edge-ascent}
+Direct every Delaunay face of area below \(1/2\) across its longest edge.  If
+the directed edge enters another low face, the squared longest-edge length
+increases by more than one.  Hence the directed low-face graph is acyclic and
+every path ends at the hull or at a face of area at least \(1/2\).
+
+More precisely, if a low face has longest side \(c\), nonlongest side \(d\),
+and area \(A\), then
+\begin{equation}
+ \frac12-A\leq\frac{c^2-d^2-1}{4}.
+ \label{eq:kite-long-edge-local-telescope}
+\end{equation}
+Along a path \(T_1\to\cdots\to T_m\), if \(d_0\) is either nonlongest
+side of \(T_1\), then
+\begin{equation}
+ \sum_{i=1}^m\left(\frac12-A_i\right)
+ \leq\frac{c(T_m)^2-d_0^2-m}{4}
+ \leq\frac{c(T_m)^2-m-1}{4}.
+ \label{eq:kite-long-edge-chain-telescope}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If \(b\) is the other nonlongest side, the same cosine-law calculation gives
+\[
+ c^2=d^2+b^2+2\sqrt{d^2b^2-4A^2}
+ \geq d^2+1+2\sqrt{1-4A^2}.
+\]
+This proves \eqref{eq:kite-long-edge-local-telescope}.  Across a Delaunay
+edge, two low incident faces cannot both regard that edge as longest.  It is
+therefore a nonlongest side of the next low face, whose next longest side has
+squared length strictly greater by more than one.  The strict increase rules
+out cycles, and summing
+\eqref{eq:kite-long-edge-local-telescope} telescopes to
+\eqref{eq:kite-long-edge-chain-telescope}.
+\end{proof}
+
+The stress and ascent ledgers do not yet share a coercive term.  The following
+exact family explains the failure and prevents a false conclusion from their
+formal sum.
+
+\begin{remark}[Flattened cancellation countermodel]
+\label{rem:kite-flattened-stress-cancellation}
+For an integer \(n\geq7\), put
+\[
+ \epsilon=\frac{\sqrt{n^2+4}-n}{2},
+ \qquad
+ \delta=\frac{n-\sqrt{n^2-12}}2,
+\]
+and take axis-parallel unit squares centered at
+\[
+ A=(0,0),\quad C=(1,\epsilon),\quad
+ B=(2,0),\quad D=(3,-\delta).
+\]
+Their interiors are disjoint, and all four centers lie on
+\[
+ x^2+y^2-2x+ny=0.
+\]
+Thus \(AB\) is a weak Delaunay diagonal.  Its two face areas tend to zero,
+and the Delaunay long-edge charge tends to \(9\), while the convexification
+waste of the four axis-parallel squares is only
+\(2(\epsilon+\delta)\to0\).
+
+On the other hand, put unit stress only on the three actual horizontal
+contacts \(AC,CB,BD\).  Then \(\Lambda=3\), \(B=2\), and every frame and
+relative-frame term in \eqref{eq:kite-separator-stress} vanishes.  The stress
+inequality says only \(3\leq18/5\).  The large Delaunay charge lives on edges
+carrying no selected stress.  A completion therefore needs an incidence
+theorem which transports positive separator stress along the long-edge
+ascent, or charges a branch switch or terminal companion failure.  Merely
+adding \eqref{eq:kite-separator-stress} and
+\eqref{eq:kite-delaunay-low-face-charge} cannot close the packing problem.
+\end{remark}
 
 \section{Two exact warnings for weaker global methods}
 
