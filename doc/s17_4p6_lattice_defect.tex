@@ -135,7 +135,9 @@ reach \(\arcsin(1/10)=5.7391\ldots^\circ\).  If exactly four owners leave
 the smaller sector, the full wall-pressure hypergraph reduces them to
 fifteen explicit \(5\times3\) label patterns.  Its central four-dimer ring
 has a robust local \(45^\circ\) model, proving that the remaining
-contradiction must use the distal owners or walls.
+contradiction must use the distal owners or walls.  Doing so forces, in that
+central pattern, three ring tilts above \(1/15\) while retaining the two
+\(\arcsin(1/10)\) tilts.
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -199,7 +201,8 @@ branch is yet excluded.  Without a shallow point, two owners moreover reach
 opposite central pairs \(\{Q_6,Q_{11}\}\) and \(\{Q_{15},Q_2\}\).
 The exact-four moderate-tilt branch has only fifteen pressure patterns; a
 strict local model for the central pattern shows why its outer chains cannot
-be discarded.  The missing
+be discarded, while a radial--tangent face analysis of those chains forces
+three central tilts above \(1/15\).  The missing
 ingredient is a theorem coupling either owner board to the owners' common
 frames, walls, or separating axes.  Even the sharp
 three-center perimeter inequality does not close the point relaxation, so
@@ -3468,6 +3471,252 @@ pattern must therefore couple the ring to the outer owners or the container
 walls.
 \end{remark}
 
+\begin{proposition}[Distal chains constrain the central ring]
+\label{prop:domino-central-ring-distal-tilts}
+Assume the non-shallow branch of
+Theorem~\ref{thm:domino-array-four-tilts-or-shallow}, and suppose that the
+exact four-label set whose tilts exceed
+\(\eta_0=\arcsin(1/20)\) is
+\[
+ \mathcal R_c=\{Q_2,Q_6,Q_{11},Q_{15}\}.
+\]
+Then at least three owners in \(\mathcal R_c\) have reduced tilt greater
+than \(1/15\), and at least two have reduced tilt at least
+\(\arcsin(1/10)\).
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+ d=\frac{23}{30},\qquad \rho=\frac d{20},\qquad
+ h=\frac12-\rho=\frac{277}{600},\qquad
+ a=\frac1{15},\qquad p(x)=\cos x+\sin x.
+\]
+Every owner outside \(\mathcal R_c\) has tilt at most \(\eta_0\).  We shall
+use the four constants
+\begin{align}
+ G_a&=\sec a-h\{p(a)+p(\eta_0)\}\tan a,&
+ G_0&=\sec\eta_0-2hp(\eta_0)\tan\eta_0,\label{eq:ring-G-constants}\\
+ M(x)&=d\sin^2x+\frac12\cos x-h\sin x,&
+ M_a&=M(a),\qquad M_0=M(\eta_0).\label{eq:ring-M-constants}
+\end{align}
+
+First consider two owners of successive points on one coordinate line, both
+points having depth at least \(\rho\).  If their tilts are bounded by
+\(b_1,b_2\leq a\), the depth-cancellation calculation
+\eqref{eq:depth-inset-separator-component} gives
+\[
+ d(n\mathbin{\cdot}e)\geq2\rho=\frac d{10}
+\]
+for every separating frame axis \(n\) directed along the line.  Since
+\(\sin a<1/10\), a transverse axis is impossible.  The two centers have
+transverse difference at most \(h\{p(b_1)+p(b_2)\}\), so the longitudinal
+center gap is at least
+\[
+ \sec\phi-h\{p(b_1)+p(b_2)\}\tan\phi.
+\]
+Here \(\phi\geq0\) is the magnitude of the separator's angle from the
+longitudinal direction.
+For the relevant fixed transverse bound this expression decreases with
+\(\phi\), because its derivative has the sign of
+\(\sin\phi-h\{p(b_1)+p(b_2)\}<0\).  Consequently a transition between an
+outer owner and a central owner of tilt at most \(a\) has longitudinal gap
+at least \(G_a\); a transition between two outer owners has gap at least
+\(G_0\).
+
+We next classify how a central owner of tilt at most \(a\) can miss the
+central hole.  It suffices to do this for \(Q_6\).  Put
+\[
+ P=P_{21},\qquad B=P_{11}=P-de_x,\qquad
+ O=P_{22}=P+de_y,
+\]
+and let \(z\) be the center of \(Q_6\).  For
+\(\alpha\leq a\), write \(c=\cos\alpha,s=\sin\alpha\).  There are two
+signed frames
+\[
+ (+):\quad u=ce_x+se_y,\quad v=-se_x+ce_y,
+\qquad
+ (-):\quad u=ce_x-se_y,\quad v=se_x+ce_y.
+\]
+If \(x=(P-z)\cdot u\) and \(y=(P-z)\cdot v\), depth at both dimer endpoints
+gives
+\[
+\begin{array}{c|c|c|c}
+ &x&y&\text{frame coordinates of }O-z\\ \hline
+ (+)&[dc-h,h]&[-h,h-ds]&(x+ds,y+dc)\\
+ (-)&[dc-h,h]&[ds-h,h]&(x-ds,y+dc).
+\end{array}
+\]
+In the positive chart the hole can escape only through \(+u\), the
+\emph{tangent} face, or through \(+v\), the \emph{radial} face.  In the
+negative chart the displayed intervals exclude both \(u\)-faces and the
+negative \(v\)-face, leaving only the positive radial face.
+
+If a radial face witnesses the miss, its vertical coordinate overhang from
+the center is greater than
+\[
+ M(\alpha)
+\]
+in the negative chart, and greater than
+\(M(\alpha)+d\sin\alpha\cos\alpha\) in the positive chart.  For example, in
+the negative chart the radial inequality gives
+\[
+ (O-z)\cdot e_y
+ =d-sx+cy
+ >d-sh+c\left(\frac12-dc\right)
+ =M(\alpha).
+\]
+Moreover \(M\) decreases on \([0,a]\), since
+\[
+ M'(x)<2da-h(1-a^2/2)<0.
+\]
+Thus every radial central miss has coordinate overhang greater than
+\(M_a\).
+
+If no radial face witnesses the hole, the chart is positive and the tangent
+inequality gives
+\begin{equation}\label{eq:ring-tangent-shift}
+ (P-z)\cdot e_x
+ >K(\alpha):=\frac12c-hs-ds(c-s)>\frac{417}{1000}>\frac25.
+\end{equation}
+Indeed,
+\[
+ K(\alpha)>
+ \frac12(1-a^2/2)-ha-da=\frac{417}{1000}.
+\]
+Rotating this face classification gives the corresponding radial or
+circulating-tangent alternatives for the other three central owners.
+
+An outer owner of tilt at most \(\eta_0\) cannot use a tangent face for any
+one-step miss appearing below.  Such a face would put the owned endpoint at
+face slack strictly less than
+\[
+ d\sin\eta_0=\rho,
+\]
+contrary to the non-shallow assumption; genericity supplies the strict
+inequality even at the endpoint angle.  Its one-step miss is therefore
+radial and has overhang greater than \(M_0\).
+
+No central owner of tilt at most \(a\) can use a radial face at the hole.
+For \(Q_6\), the bottom wall, the transition
+\(Q_{16}(P_{20})\to Q_6(P_{21})\), and the radial miss of \(O\) give
+\[
+ q_y>\frac12+G_a+M_a-2d.
+\]
+The downward miss of \(P_{43}\) by \(Q_9\), the transition
+\(Q_9(P_{44})\to Q_{13}(P_{45})\), and the top wall give
+\[
+ q_y<3d-\frac12-G_0-M_0.
+\]
+The other three radial cases use the same two types of bound:
+\[
+\begin{array}{c|c|c}
+ \text{central owner}&\text{lower phase chain}&\text{upper phase chain}\\ \hline
+ Q_{15}&\text{left wall--}Q_0\to Q_{15}\to O&
+          P_{33}\notin Q_1,\ Q_1\to Q_{10}\text{--right wall}\\
+ Q_2&\text{left wall--}Q_{12},\ P_{13}\notin Q_{12}&
+          O\to Q_2\to Q_3\to Q_4\text{--right wall}\\
+ Q_{11}&\text{bottom wall--}Q_7,\ P_{11}\notin Q_7&
+          O\to Q_{11}\to Q_8\to Q_{14}\text{--top wall}.
+\end{array}
+\]
+For \(Q_{15}\) the bounds are the \(x\)-coordinate copies of the \(Q_6\)
+bounds.  For \(Q_2\) they are
+\[
+ q_x>\frac12+M_0-d,\qquad
+ q_x<4d-\frac12-M_a-G_a-G_0.
+\]
+For \(Q_{11}\) the same formulas hold with \(q_y\) in place of \(q_x\).
+Every pair conflicts because
+\begin{equation}\label{eq:ring-radial-pressure-conflict}
+ G_a+M_a+G_0+M_0>\frac{17}{6}=5d-1.
+\end{equation}
+
+Nor can opposite central owners both have tilt at most \(a\).  Radial escape
+has just been excluded, so both would be in their circulating tangent
+charts.  For the opposite pair \(Q_6,Q_{11}\),
+\eqref{eq:ring-tangent-shift}, the left wall, and \(Q_0\to Q_6\) give
+\[
+ q_x>\frac12+G_a+\frac25-2d.
+\]
+The tangent shift of \(Q_{11}\), followed by
+\(Q_{11}\to Q_1\to Q_{10}\) and the right wall, gives
+\[
+ q_x<4d-\frac12-G_a-G_0-\frac25.
+\]
+These bounds conflict because
+\begin{equation}\label{eq:ring-opposite-tangent-conflict}
+ 1+2G_a+G_0+\frac45>\frac{23}{5}=6d.
+\end{equation}
+The coordinate-rotated calculation, using
+\(Q_{16}\to Q_2\) at the bottom and
+\(Q_{15}\to Q_8\to Q_5\) at the top, excludes the opposite pair
+\(Q_2,Q_{15}\).
+
+For completeness, here are exact audits of
+\eqref{eq:ring-radial-pressure-conflict} and
+\eqref{eq:ring-opposite-tangent-conflict}.  Put
+\[
+ c^+(x)=1-\frac{x^2}{2}+\frac{x^4}{24}.
+\]
+Using \(\sin a<a\), \(p(a)<1+a=16/15\),
+\(p(\eta_0)<21/20\), and \(\cos a<c^+(a)\) gives
+\[
+ G_a>
+ \frac{1-h(127/60)(1/15)}{c^+(1/15)}
+ >\frac{187}{200};
+\]
+the final comparison has rational remainder
+\(469163/243000000>0\).  If \(r=\sqrt{399}\), then
+\[
+ G_0=\frac{119723-277r}{6000r}>\frac{119}{125},
+\]
+because \(119723^2-5989^2\cdot399=22216450>0\).  The inequalities
+\(\sin^2a>a^2-a^4/3\), \(\cos a>1-a^2/2\), and \(\sin a<a\) give
+\[
+ M_a>
+ d\left(a^2-\frac{a^4}{3}\right)
+ +\frac12\left(1-\frac{a^2}{2}\right)-ha
+ =\frac{8593333}{18225000}>\frac{47}{100}.
+\]
+Finally
+\[
+ M_0=\frac{300r-254}{12000}>\frac{239}{500},
+\]
+because \(30^2\cdot399-599^2=299>0\).  Therefore the left side of
+\eqref{eq:ring-radial-pressure-conflict} is greater than
+\[
+ \frac{187}{200}+\frac{47}{100}
+ +\frac{119}{125}+\frac{239}{500}
+ =\frac{567}{200}
+ =\frac{17}{6}+\frac1{600}.
+\]
+Similarly the left side of
+\eqref{eq:ring-opposite-tangent-conflict} is greater than
+\[
+ 1+2\frac{187}{200}+\frac{119}{125}+\frac45
+ =\frac{2311}{500}
+ =\frac{23}{5}+\frac{11}{500}.
+\]
+
+It remains to count the possible small central owners.  By
+Lemma~\ref{lem:six-line-depth-inset-crowded-line}, each of the four complete
+lines contains an owner of tilt at least
+\(\arcsin(1/10)>1/10\).  All noncentral owners have tilt at most
+\(\eta_0\), so the central owners of tilt greater than \(1/10\) form a
+vertex cover of the cycle
+\[
+ Q_6-Q_2-Q_{11}-Q_{15}-Q_6.
+\]
+Its complement has no adjacent pair.  The central owners of tilt at most
+\(a\) lie in that complement; by the opposite-tangent argument they also
+contain no opposite pair.  Any two vertices of a four-cycle are adjacent or
+opposite, so at most one central owner has tilt at most \(1/15\).  This
+proves the first assertion.  The same vertex cover has at least two
+vertices, and the depth-inset lemma gives the stronger threshold
+\(\arcsin(1/10)\), proving the second.
+\end{proof}
+
 This theorem is deliberately a charge, not an exclusion of the array.  Its
 tilt branch is compatible with the global core-chain lower bounds, while its
 depth branch still needs a conservation or propagation theorem.  What it
@@ -6082,7 +6331,8 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   opposite central pairs as the only possible size-two transversals; the
   complete 28-block pressure hypergraph leaves exactly fifteen
   four-moderate-tilt patterns, and the central ring has an exact robust local
-  \(45^\circ\) realization;
+  \(45^\circ\) realization; coupling that ring to its distal low owners
+  nevertheless forces three of its tilts above \(1/15\);
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -6119,7 +6369,8 @@ propagating a \(23/600\)-shallow vertex or controlling at least four owners
 tilted by more than \(\arcsin(1/20)\), including two at or above
 \(\arcsin(1/10)\).  If there are exactly four moderate tilts, only fifteen
 explicit pressure patterns remain; the central pattern requires distal
-outer-chain coupling because its four-square ring is locally realizable.
+outer-chain coupling because its four-square ring is locally realizable,
+and that coupling now forces three ring tilts above \(1/15\).
 The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
