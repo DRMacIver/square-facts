@@ -186,16 +186,21 @@ strictly disjoint axis-parallel owners and exactly balanced antipodal faces.
 Thus no two-face core can be eliminated from its two dimers, their walls,
 and their mutual separation alone; a completion must recruit an outside
 owner, as the adaptive charge predicts.
-For a three-owner core, by contrast, the common phase and all three centers
-can be removed exactly.  What remains is a finite separating-axis
-alternative coupled to two wall Farkas inequalities and the sharp
-three-center perimeter bound.  The strong complete-line charge has only
+For a three-owner core, the common phase and all three centers can be removed
+exactly.  What remains is a finite separating-axis alternative coupled to
+two wall Farkas inequalities and the sharp three-center perimeter bound.
+An exact certificate enumeration shows that every one of the 680 label
+triples nevertheless has a strict local balanced model: 653 follow from
+rational axis templates and a symmetric normal perturbation, while the
+remaining 27 have algebraic interval certificates with reserve greater than
+\(1/500\).  Thus three-face cores too must be coupled to recruited outside
+owners or other global incidences.  The strong complete-line charge has only
 seventy-eight three-label transversals: thirty contain a central pair and
 the other forty-eight have an explicit cyclic description.  Every other
 three-owner core recruits a strong tilted owner outside itself.  Combining
 the line and pressure charges also identifies forty core triples which
 recruit three distinct moderate owners; among the seventy-eight strong
-transversals, the unique such core is $\{2,5,12\}$.
+transversals, the unique such core is \(\{2,5,12\}\).
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -285,11 +290,11 @@ blocks scale with its optimized depth, so a two-owner core recruits at least
 two additional tilted owners and a three-owner core at least one.  All 136
 two-label choices have strict local antipodal-core models, so a two-face
 contradiction cannot use only the two core owners, their dimers, and the
-walls.  For a three-owner core, an exact phase-free system retains its
-endpoint depths, walls, pairwise separators, wall stress, and sharp center
-perimeter.  Only seventy-eight core-label triples can contain all of the
-strong complete-line charge; the other triples recruit a strong outside
-owner.  The
+walls.  All 680 three-owner label cores likewise have strict local minimally
+balanced models, so the exact phase-free wall and separator system cannot
+exclude one in isolation.  Only seventy-eight core-label triples contain the
+full strong
+complete-line charge; the other triples recruit a strong outside owner.  The
 missing ingredient is a theorem excluding the six-or-more high-owner branch
 and the balanced shallow cores by coupling either
 owner board to the owners' common frames, walls, or separating axes.  Even the sharp
@@ -7790,6 +7795,187 @@ $h\sum\lambda_\ell n_\ell$.  This proves
 \eqref{eq:domino-three-core-balanced-centroid}.
 \end{proof}
 
+\begin{theorem}[Every three-label core has a local balanced model]
+\label{thm:domino-every-triple-local-balanced-core}
+Let \(C\in\binom{\{0,\ldots,16\}}3\) be any three labels in the displayed
+seventeen-domino array, and let \(0<r\leq\rho\).  At the symmetric phase
+\[
+ q_0=\left(\frac d2,\frac d2\right)
+\]
+there are three unit squares, contained in \([0,6d]^2\) and with pairwise
+strictly disjoint interiors, such that each square contains both endpoints
+of its label's displayed dimer at depth at least \(r\).  One can select one
+endpoint face from each owner, with outward normals
+\(n_1,n_2,n_3\), so that the three selected slacks equal \(r\) and
+\begin{equation}\label{eq:domino-local-triple-positive-balance}
+ \lambda_1n_1+\lambda_2n_2+\lambda_3n_3=0
+ \qquad(\lambda_1,\lambda_2,\lambda_3>0),
+\end{equation}
+with no proper subset of the three normals positively balanced.
+
+With the three owner squares fixed, the best common depth of their six
+displayed endpoints over all common translations of the phase is exactly
+\(r\).  Consequently no three-label choice can be excluded as a balanced
+three-face Helly core using only those three owners, their displayed dimers,
+the container walls, and pairwise interior-disjointness.
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+ h=\frac12-r,
+ \qquad
+ h_0=\frac{277}{600}\leq h<h_1=\frac12,
+ \qquad
+ \delta=\eta=\frac1{100}.
+\]
+We first describe a rational certificate which works for most label triples.
+Choose a container coordinate \(m\in\{e_x,e_y\}\), a distinguished label
+\(a\in C\), and a sign \(\sigma\in\{-1,1\}\).  Give the distinguished
+owner the raw active normal \(\sigma m\), and the other two the raw normal
+\(-\sigma m\).  For each label choose an endpoint \(A_i\) extreme in its
+signed \(m\)-direction and impose
+\begin{equation}\label{eq:domino-local-triple-axis-centre}
+ z_i(h)\mathbin{\cdot}m
+ =A_i\mathbin{\cdot}m-\sigma_i h,
+ \qquad
+ \sigma_a=\sigma,
+ \quad \sigma_i=-\sigma\ (i\neq a).
+\end{equation}
+The other center coordinate is chosen once, independently of \(h\), in the
+intersection of the two endpoint-depth intervals and the square-center wall
+interval.  We require an inset reserve \(\eta\) in this intersection.
+For each pair of owners we then require either a fixed signed \(m\)-separation
+or a fixed signed transverse separation of at least \(1+\delta\), at both
+\(h=h_0\) and \(h=h_1\).  The former is affine in \(h\), while the latter is
+constant, so the same separation holds throughout \([h_0,h_1]\).
+
+This is a finite rational difference-constraint problem.  Exhausting the two
+coordinates, three distinguished labels, two signs, and the at most three
+unsigned transverse pair choices gives a certificate for 653 of the
+\(\binom{17}{3}=680\) triples.  Every comparison is between rational numbers.
+The twenty-seven exceptions are
+\begin{equation}\label{eq:domino-local-triple-axis-exceptions}
+\begin{gathered}
+\{0,6,7\},\ \{0,6,16\},\ \{0,7,15\},\ \{0,11,15\},\
+\{1,2,4\},\ \{1,2,10\},\ \{1,4,11\},\\
+\{1,9,13\},\ \{1,9,14\},\ \{1,10,11\},\ \{1,10,13\},\
+\{2,3,4\},\ \{3,4,16\},\\
+\{5,8,11\},\ \{5,8,12\},\ \{5,8,15\},\ \{5,12,15\},\
+\{6,7,15\},\ \{6,15,16\},\\
+\{8,11,14\},\ \{8,12,14\},\ \{8,14,15\},\
+\{9,10,13\},\ \{9,10,14\},\\
+\{9,11,13\},\ \{9,11,14\},\ \{11,12,15\}.
+\end{gathered}
+\end{equation}
+
+The raw axis normals are not yet a minimal three-face balance.  Let
+\(u=\sigma m\) and, for a sufficiently small \(\phi>0\), replace them by
+\begin{equation}\label{eq:domino-local-triple-axis-perturbation}
+ n_a=u,
+ \qquad
+ n_b=R_\phi(-u),
+ \qquad
+ n_c=R_{-\phi}(-u).
+\end{equation}
+They obey
+\[
+ 2\cos\phi\,n_a+n_b+n_c=0,
+\]
+and, because \(\phi>0\), no two of them are antipodal.  Thus this is a
+minimal positive balance.  To see that the squares survive the perturbation,
+let \(t_i=R_{\pi/2}n_i\), choose \(A_i\) to maximize
+\(n_i\cdot A_i\) on its dimer, and let \(\beta_i\) be the raw tangent
+coordinate determined by \eqref{eq:domino-local-triple-axis-centre} and the
+chosen transverse center.  It is independent of \(h\).  Set
+\begin{equation}\label{eq:domino-local-triple-perturbed-centre}
+ z_i^\phi(h)=A_i-hn_i-\beta_i t_i.
+\end{equation}
+For either perturbed owner, a raw transverse dimer has
+\(D_i\cdot n_i=-d|\sin\phi|\) after its maximizing endpoint is chosen; for
+the unperturbed distinguished owner this scalar remains zero.  A raw
+longitudinal dimer has scalar \(-d\) or \(-d\cos\phi\).  Hence
+\(-2h\leq D_i\cdot n_i\leq0\) for small \(\phi\), because
+\(2h_0-d=47/300>0\).  The tangent endpoint inequalities have reserve
+\(\eta\).  The centers in
+\eqref{eq:domino-local-triple-perturbed-centre} converge to their raw centers
+uniformly on the compact interval \([h_0,h_1]\).  The wall constraints and
+the selected pair separators had reserves \(\eta\) and \(\delta\); the raw
+coordinate separator remains a valid separating hyperplane because both
+center projections and square support radii vary continuously.  Thus all
+constraints remain strict for one sufficiently small \(\phi\).  This proves
+the claim for the 653 axis-certified triples.
+
+For each triple in \eqref{eq:domino-local-triple-axis-exceptions}, use
+normals of the form
+\begin{equation}\label{eq:domino-local-triple-exception-normals}
+ n_0=R_\theta(1,0),
+ \qquad
+ n_1=R_\theta(-c,s),
+ \qquad
+ n_2=R_\theta(-c,-s),
+ \qquad c^2+s^2=1,\quad c,s>0.
+\end{equation}
+Here \(\theta\) is a multiple of \(15^\circ\), and the seven pairs used are
+\[
+\begin{gathered}
+ \left(\frac{\sqrt{399}}{20},\frac1{20}\right),
+ (\cos15^\circ,\sin15^\circ),
+ \left(\frac{\sqrt3}{2},\frac12\right),
+ \left(\frac1{\sqrt2},\frac1{\sqrt2}\right),\\
+ \left(\frac3{20},\frac{\sqrt{391}}{20}\right),
+ \left(\frac1{10},\frac{\sqrt{99}}{10}\right),
+ \left(\frac1{20},\frac{\sqrt{399}}{20}\right).
+\end{gathered}
+\]
+The exact row data---the ordering of the three labels, \(\theta\), the
+choice of \((c,s)\), and three rational tangent coordinates with denominator
+\(10^6\)---are recorded in the accompanying checker:
+\begin{center}
+\path{scripts/check_s17_three_core_models.py}.
+\end{center}
+For an active endpoint \(A_i\), tangent \(t_i=R_{\pi/2}n_i\), and the listed
+tangent coordinate \(\beta_i\), the center is again
+\[
+ z_i(h)=A_i-hn_i-\beta_i t_i.
+\]
+The normals have the exact minimal balance
+\begin{equation}\label{eq:domino-local-triple-exception-balance}
+ 2c\,n_0+n_1+n_2=0.
+\end{equation}
+
+For completeness, the checker uses rational outward intervals of width
+\(10^{-18}\) for every square root.  At both \(h_0\) and \(h_1\) it verifies
+the two endpoint strips, all four container walls, and, for each owner pair,
+one fixed signed separating axis chosen among the two frames.  The same
+signed axis is required at both endpoints.  Every resulting exact expression
+is affine in \(h\), so these endpoint checks prove the inequalities on the
+whole interval.  The least certified auxiliary tangent-endpoint, wall, or
+separation reserve over all twenty-seven rows is greater than \(1/500\).
+The script
+also regenerates the 653 rational certificates and checks that
+\eqref{eq:domino-local-triple-axis-exceptions} is exactly their complement.
+Its successful output is
+\begin{verbatim}
+axis certificates: 653
+axis exceptions: 27
+exceptional rows certified: 27
+exceptional global margin > 1/500: True
+all triples certified: 680
+\end{verbatim}
+Thus all three squares are contained, own their dimers at depth at least
+\(r\), and have strictly disjoint interiors.
+
+It remains to prove the optimal-depth assertion.  At \(q_0\), the three
+selected active slacks are all \(r\).  Under a common phase translation by
+\(v\), their slacks become \(r-n_i\cdot v\).  Weighting them by the positive
+coefficients in either the perturbed axis balance or
+\eqref{eq:domino-local-triple-exception-balance} makes their weighted average
+identically \(r\).  Their minimum is therefore at most \(r\) at every phase,
+whereas the construction attains depth at least \(r\) at \(q_0\).  The best
+common depth is exactly \(r\), completing the proof.
+\end{proof}
+
 \begin{corollary}[The strong three-label blocker has forty-eight minimal
 triples]
 \label{cor:domino-three-core-strong-blocker}
@@ -10452,11 +10638,14 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   one of the 136 two-label choices has a strict local model with an exact
   antipodal two-face obstruction, proving that the recruited outside owners
   are indispensable rather than an artefact of the charge; a three-owner
-  core has an exact phase- and center-free semialgebraic system, and the
-  strong complete-line blocker leaves only 48 minimal triples plus 30
+  core has an exact phase- and center-free semialgebraic system; all 680
+  three-label choices have strict local minimally balanced models, obtained
+  from 653 rational perturbed-axis templates and 27 algebraic interval
+  certificates, so no three-face contradiction is local to its core owners;
+  the strong complete-line blocker leaves only 48 minimal triples plus 30
   triples containing a central pair; a unified line--pressure blocker makes
   forty core triples recruit three outside moderate owners, with
-  $\{2,5,12\}$ the unique such strong transversal;
+  \(\{2,5,12\}\) the unique such strong transversal;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -10549,6 +10738,12 @@ unified blocker
 \eqref{eq:domino-shallow-core-unified-recruitment} further makes forty core
 triples recruit three outside moderate owners; the unique member among the
 seventy-eight strong transversals is $\{2,5,12\}$.
+There is no local shortcut even inside those seventy-eight:
+Theorem~\ref{thm:domino-every-triple-local-balanced-core} realizes every one
+of the 680 label triples by three strictly separated owners whose active
+faces minimally balance and whose optimized common depth is exactly \(r\).
+Thus a shallow-branch contradiction must use an outside owner supplied by
+the adaptive charge, a nonowner miss, or another genuinely global coupling.
 The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
