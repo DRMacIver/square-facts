@@ -212,7 +212,12 @@ transversals, the unique such core is \(\{2,5,12\}\).  That hardest core and
 its three minimally recruited pressure owners themselves have an exact
 six-square model at depth \(23/600\), satisfying all walls, pair
 separations, assigned misses, and both holes.  A contradiction must reach a
-seventh physical owner or a longer global chain.
+seventh physical owner or a longer global chain.  A new center-envelope
+charge does reach such an owner locally: throughout an explicit
+\(1/20\)-neighborhood of that model, the inscribed disks of \(Q_2,Q_{10}\)
+cover every low-tilt center position for \(Q_1\), forcing \(Q_1\) beyond
+\(\arcsin(1/20)\).  What remains is a chart-entry theorem forcing this
+neighborhood, or an equally strong alternative in the other charts.
 At six-line spacing, a corner of the possible exception inherits total
 owner-boundary depth at most \(0.168461\); exact shallow-cross and clearance
 conservation lemmas turn its owner labels into a finite outward-propagation
@@ -7872,6 +7877,163 @@ at every phase.  The displayed phase attains \(\rho\), proving the exact
 optimum and completing the construction.
 \end{proof}
 
+The preceding exact chart also exposes a different kind of charge.  It uses
+only the radius-\(1/2\) disks inscribed in the owners, but first retains the
+thin, orientation-correlated center region forced by a deep dimer.  Replacing
+that region by its bounding box loses the argument.
+
+\begin{lemma}[A low vertical dimer has a sloping center envelope]
+\label{lem:domino-low-dimer-center-envelope}
+Let a unit-square owner contain the endpoints
+\[
+ M-\frac d2e_y,\qquad M+\frac d2e_y
+\]
+at depth at least \(\rho\), and suppose its reduced tilt is at most
+\(\eta_0=\arcsin(1/20)\).  Write its center as
+\(z=M+(X,Y)\).  Then
+\begin{equation}\label{eq:domino-low-dimer-center-envelope}
+ |X|\leq h,
+ \qquad
+ |Y|\leq\frac{|X|}{\sqrt{399}}+b_0,
+ \qquad
+ b_0=\frac{277}{30\sqrt{399}}-\frac{23}{60}.
+\end{equation}
+The coordinate-swapped statement holds for a horizontal dimer.
+\end{lemma}
+
+\begin{proof}
+Choose a signed reduced frame
+\[
+ u=(c,s),\qquad v=(-s,c),\qquad
+ c=\sqrt{1-s^2},\qquad |s|\leq\frac1{20}.
+\]
+The two endpoint strips give
+\[
+ |cX+sY|\leq h-\frac d2|s|,
+ \qquad
+ |-sX+cY|\leq h-\frac d2c.
+\]
+The second inequality implies
+\[
+ \left|Y-\frac scX\right|\leq\frac hc-\frac d2.
+\]
+Here \(|s|/c\leq1/\sqrt{399}\) and
+\(1/c\leq20/\sqrt{399}\), proving the second bound in
+\eqref{eq:domino-low-dimer-center-envelope}.
+
+For the transverse coordinate, put \(|s|=\sin\alpha\).  Resolving \(X\)
+through the two frame coordinates gives
+\[
+ |X|\leq h(\cos\alpha+\sin\alpha)
+          -d\cos\alpha\sin\alpha.
+\]
+The derivative of the right side is
+\[
+ (\cos\alpha-\sin\alpha)
+ \{h-d(\cos\alpha+\sin\alpha)\}\leq0
+ \qquad(0\leq\alpha\leq\pi/4),
+\]
+and its value at zero is \(h\).  This proves the first bound.
+\end{proof}
+
+\begin{proposition}[A robust seventh-owner disk charge]
+\label{prop:domino-q1-robust-disk-envelope-charge}
+Let \(q_0=(d/2,d/2)\), and let
+\begin{align*}
+ z_2^*&=\left(
+  \frac{3094+277\sqrt3}{1200},
+  \frac{1657+126\sqrt3}{1200}\right),\\
+ z_{10}^*&=\left(
+  \frac{91-\sqrt{99}}{20},\frac{46}{15}\right)
+\end{align*}
+be the two centers in
+Proposition~\ref{prop:domino-six-owner-shallow-countermodel}.  Consider a
+possibly perturbed phase \(q\) and centers \(z_2,z_{10}\) satisfying
+\begin{equation}\label{eq:domino-q1-disk-charge-neighborhood}
+ \|q-q_0\|_2+
+ \max\{\|z_2-z_2^*\|_2,\|z_{10}-z_{10}^*\|_2\}
+ \leq\frac1{20}.
+\end{equation}
+If a further packed square \(Q_1\) owns \(P_{42},P_{43}\) at depth at
+least \(\rho\), then
+\[
+ \operatorname{tilt}(Q_1)>\eta_0=\arcsin\frac1{20}.
+\]
+In particular, an extension of the exact six-owner model by its displayed
+\(Q_1\) has at least seven owners beyond the moderate-tilt threshold.
+\end{proposition}
+
+\begin{proof}
+The midpoint of \(P_{42},P_{43}\) at \(q_0\) is
+\[
+ M=\left(\frac{69}{20},\frac{23}{10}\right).
+\]
+If \(Q_1\) were low, translate its center back by \(q-q_0\).  By
+Lemma~\ref{lem:domino-low-dimer-center-envelope}, the translated center
+would lie in
+\begin{equation}\label{eq:domino-q1-envelope-region}
+ \mathcal E=\left\{M+(X,Y):
+ |X|\leq h,\quad
+ |Y|\leq\frac{|X|}{\sqrt{399}}+b_0\right\}.
+\end{equation}
+This region is the union of two trapezoids.  Split them by the rational
+line
+\[
+ 5x+7y=\frac{1689}{50}.
+\]
+The exact outward-interval checker
+\begin{center}
+\path{scripts/check_s17_q1_disk_envelope.py}
+\end{center}
+clips both trapezoids by this line and checks their vertices.  Convexity of
+squared distance then gives
+\begin{align}
+ (x,y)\in\mathcal E,\quad
+ 5x+7y\leq\frac{1689}{50}
+ &\quad\Longrightarrow\quad
+ \|(x,y)-z_2^*\|_2^2<\frac{887}{1000},
+ \label{eq:q1-envelope-z2-disk}\\
+ (x,y)\in\mathcal E,\quad
+ 5x+7y\geq\frac{1689}{50}
+ &\quad\Longrightarrow\quad
+ \|(x,y)-z_{10}^*\|_2^2<\frac{887}{1000}.
+ \label{eq:q1-envelope-z10-disk}
+\end{align}
+The certified upper bounds are respectively
+\(0.886602104527\ldots\) and \(0.886308874377\ldots\).  All clipping
+signs are strict, and the line-intersection vertices are constructed from
+the exact line equation.  Since
+\[
+ \frac{887}{1000}<\frac{361}{400}
+ =\left(\frac{19}{20}\right)^2,
+\]
+one of the two exact centers is within \(19/20\) of the translated
+\(Q_1\)-center.
+
+Under \eqref{eq:domino-q1-disk-charge-neighborhood}, the corresponding
+actual center distance is strictly less than
+\[
+ \frac{19}{20}+\|q-q_0\|_2+
+ \max_j\|z_j-z_j^*\|_2\leq1.
+\]
+Every unit square contains the open disk of radius \(1/2\) about its center.
+Thus \(Q_1\) would overlap the interior of \(Q_2\) or \(Q_{10}\), a
+contradiction.
+\end{proof}
+
+\begin{remark}[The missing chart-entry step]
+\label{rem:domino-q1-disk-charge-chart-entry}
+Proposition~\ref{prop:domino-q1-robust-disk-envelope-charge} is a robust
+implication, not yet a localization theorem.  Balanced stress for
+\(\{2,5,12\}\) and the abstract pressure recruitment alone do not force
+\(z_2,z_{10}\) into
+\eqref{eq:domino-q1-disk-charge-neighborhood}; the local core models in
+Theorem~\ref{thm:domino-every-triple-local-balanced-core} include distant
+near-axis charts.  A completion can use the new charge by proving entry into
+this neighborhood from the full nonowner misses and separator chain, or by
+showing that every alternative chart has an equally strong outward charge.
+\end{remark}
+
 \begin{lemma}[Every label pair has a local antipodal-core model]
 \label{lem:domino-every-pair-local-antipodal-core}
 Let \(i\neq j\) be any two labels in the displayed seventeen-domino array,
@@ -11027,7 +11189,10 @@ the two methods which have visibly plateaued.  The new rigorous content is:
   \(\{2,5,12\}\) the unique such strong transversal; an exact six-owner
   model realizes this core together with its three minimal recruits at full
   depth, including all nonowner grid misses and both holes, so even that
-  augmented local subsystem cannot be the contradiction;
+  augmented local subsystem cannot be the contradiction; nevertheless, in
+  an explicit \(1/20\)-neighborhood of this chart a center-envelope disk
+  charge forces \(Q_1\) to become a seventh moderate owner, isolating a
+  concrete chart-entry target;
   \item a minimizing-phase trichotomy: short seam loss, nine short-translation
   ownership losses, or a phase-space defect cycle with only diagonal or
   longer overlap jumps;
@@ -11147,7 +11312,13 @@ Proposition~\ref{prop:domino-six-owner-shallow-countermodel} realizes
 \(\{2,5,12\}\) together with \(Q_{13},Q_7,Q_{10}\) at depth \(\rho\), while
 strictly missing every other grid point.  Hence this branch must reach at
 least one of the remaining eleven owners or exploit a longer separator
-chain.
+chain.  Proposition~\ref{prop:domino-q1-robust-disk-envelope-charge}
+exhibits one such continuation: if the phase and the two relevant centers
+enter an explicit combined \(1/20\)-neighborhood of that chart, the full
+low-\(Q_1\) dimer-center envelope lies inside two inscribed-disk exclusion
+lenses, forcing \(Q_1\) high.  The unresolved step is now precise: derive
+that localization from the full array, or discharge its complementary
+charts by another global chain.
 The two low oblique boards offer a complementary target:
 every square is a singleton or dimer on at least one board, yet a separate
 abstract dimer cover shows that their common physical owner geometry is
