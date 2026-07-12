@@ -94,7 +94,9 @@ The exact full occupancy distribution gives a phase with
 quad.  Four half-period translates can moreover be chosen simultaneously:
 all seventeen squares hit every parity class of the resulting
 \(12\times12\) fine grid, while at most eight of the sixty-eight
-square--class incidences are triples or quads.
+square--class incidences are triples or quads.  A localization argument then
+shows that every square owns all four vertices of a fine-grid cell; the
+seventeen resulting cells are pairwise vertex-disjoint.
 Independently, an exact oblique \(5\times7\) torus lattice has covering
 radius below \(1/2\).  It hits every unit square in every orientation and
 every phase, and some phase leaves at most six of its thirty-five points
@@ -1312,14 +1314,121 @@ bound eight.  Every exact two-hitter is an adjacent pair by
 Lemma~\ref{lem:no-diagonal-double}.
 \end{proof}
 
-The four classes are geometrically coupled, not merely four copies of an
-incidence count.  If a square owns a coarse-grid domino, convexity forces it
-also to own the intervening fine-grid midpoint, which belongs to a different
-parity class.  Thus each of the at least sixty low incidences comes with
-cross-class information whenever it is a domino.  This does not yet yield a
-counting contradiction: local patterns with parity counts \((2,2,2,2)\) and
-\((1,2,2,4)\) are realizable.  It does, however, replace four independent
-owner boards by one linked fine-grid object.
+The four classes are much more tightly coupled than four independent owner
+boards.  In fact, merely hitting all four of them forces a complete fine-grid
+cell; the upper bound on high incidences is not needed for this conclusion.
+
+\begin{lemma}[Four parity classes force a fine cell]
+\label{lem:four-parities-force-cell}
+Let \(Q\) be a generic open square of side \(60/23\) in the unit lattice
+\(\mathbb Z^2\).  If \(Q\) contains a point of every class of
+\(\mathbb Z^2/2\mathbb Z^2\), then it contains all four vertices of an
+elementary lattice cell.
+\end{lemma}
+
+\begin{proof}
+Put \(r=30/23\), and write the reduced frame of \(Q\) as
+\[
+ u=(c,s),\qquad v=(-s,c),\qquad p=c+s,\qquad 0\leq s\leq c.
+\]
+Let \(C=[-1/2,1/2]^2\).  The erosion
+\[
+ K=Q\mathbin\ominus C=\{z:z+C\subset Q\}
+\]
+is a concentric square in the \((u,v)\)-frame, of side
+\[
+ \ell=2r-p=\frac{60}{23}-p.
+\]
+The centers of elementary lattice cells form
+\(H=(\mathbb Z+1/2)^2\), and \(Q\) contains a complete cell exactly when
+\(K\) contains a point of \(H\).
+
+Suppose that it does not.  Normalize \(K\) to unit side.  The lattice spacing
+is \(D=1/\ell\).  Since the Euclidean covering radius of \(D\mathbb Z^2\)
+is \(D/\sqrt2\), grid-freeness forces \(D>1/\sqrt2\); otherwise the centered
+radius-\(1/2\) disk in the normalized square already contains a lattice
+point.  On the other hand
+\[
+ \ell\geq\frac{60}{23}-\sqrt2>\frac{3\sqrt2}{4},
+ \qquad\text{so}\qquad D<\frac{2\sqrt2}{3}.
+\]
+The max-gap chord bound is therefore
+\(\lambda(D)=\min\{1,2\sqrt2-2D\}>D\): here \(D<1\), and the second
+candidate exceeds \(D\) because \(D<2\sqrt2/3\).  A grid-free square cannot
+have a lattice-line chord longer than \(D\), so it crosses at least two lattice lines in each
+coordinate direction.  The inequality \(\sqrt2<2D\) says that it crosses at
+most two.  Thus it is associated to a unique elementary \(H\)-cell, and the
+same four-corner proof as Proposition~\ref{prop:exception-normal-form}
+applies.  Its required inequalities hold here: \(p<2D\), while
+\(Dc<1\) and \(D(c-s)<1\) follow from
+\[
+ c<\ell
+ \quad\Longleftrightarrow\quad
+ 2c+s<2r,
+\]
+and \(2c+s\leq\sqrt5<60/23=2r\).  After scaling back, the normal form gives
+an integer point \(z_0\) and
+\begin{equation}\label{eq:fine-cell-exception-form}
+ z=z_0+t_1u+t_2v,\qquad
+ p>\ell,\qquad
+ |t_1|,|t_2|<\frac{p-\ell}{2}=p-r,
+\end{equation}
+where \(z\) is the center of \(Q\).  The shifted lattice \(H\) has precisely
+the integer points as its cell centers.
+
+Put \(\rho=p-r\).  The five-point cross
+\[
+ z_0,\qquad z_0\pm e_x,\qquad z_0\pm e_y
+\]
+lies in \(Q\).  Indeed, both square-frame coordinates of an axial neighbour,
+relative to \(z\), have absolute value at most \(c+\rho\), and
+\[
+ c+\rho=c+p-r<r,
+\]
+because \(2c+s\leq\sqrt5<60/23=2r\).  The center point is easier since
+\(\rho<r\).
+
+Every lattice point \(q\in Q\) also satisfies
+\[
+ |q-z_0|
+ <r\sqrt2+\sqrt2\rho
+ \leq r\sqrt2+\sqrt2(\sqrt2-r)=2.
+\]
+The points congruent to \(z_0+(1,1)\) modulo \(2\mathbb Z^2\) which lie
+within distance two of \(z_0\) are only the four nearest diagonal neighbours
+\(z_0\pm e_x\pm e_y\); the next distance is \(\sqrt{10}\).  Any one of
+those diagonal points, together with \(z_0\) and the appropriate two axial
+neighbours already in \(Q\), completes an elementary cell.  Our assumption
+therefore excludes every point of the fourth parity class, a contradiction.
+\end{proof}
+
+Rescaling Lemma~\ref{lem:four-parities-force-cell} and applying
+Theorem~\ref{thm:six-line-four-parity} gives a particularly concrete owner
+board:
+\begin{equation}\label{eq:seventeen-owned-fine-cells}
+ \boxed{\begin{gathered}
+ \text{all seventeen squares own the four vertices of a distinct}\\
+ \text{elementary cell of the spacing-\(23/60\) grid.}
+ \end{gathered}}
+\end{equation}
+The chosen cells are pairwise vertex-disjoint, because generic ownership of a
+fine-grid point is unique.  A coarse-grid domino also forces ownership of its
+intervening fine midpoint by convexity.  Thus the four-parity theorem replaces
+four abstract boards by one common \(12\times12\) grid carrying seventeen
+disjoint owned cells plus the low-incidence information
+\eqref{eq:six-line-four-parity-H}.
+
+Pure cell incidence still does not close the problem.  On the \(12\times12\)
+fine vertex board, take the eighteen cells whose lower-left indices are
+\[
+ (2i,2j),\qquad 0\leq i\leq5,\quad 0\leq j\leq2,
+\]
+and delete any one.  The remaining seventeen cells are pairwise
+vertex-disjoint, and each contains exactly one vertex of every parity class.
+Labelling them by the seventeen owners gives four void-free coarse boards
+with total high count zero.  Thus the force of
+\eqref{eq:seventeen-owned-fine-cells} must come from how a unit owner extends
+beyond its small cell, or from walls and frame compatibility.
 
 The square lattice is not the only useful phase family.  A sheared
 \(5\times7\) lattice has a qualitatively different feature: its Euclidean
