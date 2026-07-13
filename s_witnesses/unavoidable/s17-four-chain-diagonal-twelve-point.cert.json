@@ -1,0 +1,22 @@
+{
+  "certificate_kind": "conditional_unavoidable_set_v1",
+  "method": "interval_perturbed_obstacle_unavoidable_inari",
+  "valid": true,
+  "input": "s_witnesses/unavoidable_inputs/s17-four-chain-diagonal-twelve-point.json",
+  "scale": 100,
+  "a": "4.6",
+  "b": "4.6",
+  "strict_below_a_index": 459,
+  "strict_below_b_index": 459,
+  "upper_bound": 12,
+  "point_count": 12,
+  "obstacle_count": 4,
+  "obstacle_center_linf_radius": "0.015",
+  "obstacle_angle_radius": "0.015",
+  "source": "twelve-point conditional transversal outside a four-square common-45 opposite-wall contact chain",
+  "nodes": 67483,
+  "covered_boxes": 21257,
+  "infeasible_boxes": 12485,
+  "max_depth_seen": 47,
+  "coverage_half_width": "0.49"
+}

@@ -3653,6 +3653,69 @@ Using \(\sqrt2<99/70\) and \(\sqrt{178}>13\), its left side is greater than
 The vertical case is identical.
 \end{proof}
 
+\begin{proposition}[A robust four-square opposite-wall terminal patch]
+\label{prop:kite-four-chain-diagonal-terminal}
+Put \(L=23/5\) and
+\[
+ d=\frac{L-\sqrt2}{3},\qquad
+ e=\frac{4\sqrt2-L}{3}.
+\]
+Consider four nominal \(45^\circ\) squares with centers
+\[
+ C_i=\left(\frac1{\sqrt2}+id,\,
+            L-2\sqrt2+ie\right),
+ \qquad 0\leq i\leq3.
+\]
+Suppose a packing in the side-\(L\) square contains four indexed squares
+whose center coordinates are each within \(0.015\) of the corresponding
+coordinates of \(C_i\), and whose reduced frame angles are each within
+\(0.015\) radians of \(\pi/4\).  Then the whole packing contains at most
+sixteen squares.
+\end{proposition}
+
+\begin{proof}
+The nominal squares form a genuine chordless left--right contact chain.
+Indeed, the first and last touch the left and right walls.  In their common
+diagonal frame, each consecutive center difference has first coordinate
+\[
+ \frac{d+e}{\sqrt2}=1
+\]
+and transverse coordinate \((e-d)/\sqrt2\in(-1,1)\), so consecutive
+squares meet.  Nonconsecutive squares have first-coordinate separation at
+least two.
+
+Take the twelve points
+\[
+\begin{gathered}
+ (0.45,3.65),\ (0.95,0.45),\ (0.95,3.05),\ (1.35,3.65),\\
+ (1.45,0.75),\ (2.25,3.65),\ (2.35,0.95),\ (3.05,0.95),\\
+ (3.18388348,3.88718434),\ (3.65,1.25),\
+ (3.65,4.15),\ (3.75,0.85).
+\end{gathered}
+\]
+An outward-rounded interval enumeration proves that every contained unit
+square either contains one of these points with both square-frame
+coordinates at most \(0.49\) in absolute value, or overlaps one indexed
+obstacle in its interior for every choice of that obstacle's center and
+frame in the displayed uncertainty intervals.  Hence every further square
+in the packing contains one of the twelve points strictly in its interior.
+Interior-disjoint squares require distinct points, giving at most twelve
+further squares.
+
+The certificate uses \(67483\) interval boxes.  The committed input and
+non-atlas conditional certificate have stem
+\texttt{s17-four-chain-diagonal-}\allowbreak\texttt{twelve-point} in the
+usual unavoidable input and certificate directories.  They are replayed by
+\texttt{make verify-s17-four-chain-diagonal}.
+\end{proof}
+
+This proposition supplies an open orientation-sensitive patch of the
+four-square branch in
+Corollary~\ref{cor:kite-minimum-side-long-or-P5}.  It does not yet prove
+that an arbitrary shortest four-square opposite-wall contact path lies in
+this patch; covering or analytically reducing the remaining chain
+configuration space is still the global bridge.
+
 At a wall-free square incident with exactly two positive contact
 multipliers, equilibrium says that two positive multiples of unit separator
 normals sum to zero.  The normals are therefore opposite as force vectors
