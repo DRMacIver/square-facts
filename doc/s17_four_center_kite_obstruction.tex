@@ -5454,14 +5454,16 @@ from the right wall is
  \label{eq:kite-corner-leaf-contact-depth}
 \end{equation}
 
-Suppose that \(x\) also touches the right wall.  Choose its unique
+  Suppose that \(x\) also touches the right wall.  Choose its unique
 northeast-pointing frame axis
 \(w=(\cos\psi,\sin\psi)\), with \(0<\psi<\pi/2\).  The selected contact
-row evaluates the support of \(x\) in direction \(u=-n\).  Smoothness gives
-\(\psi\ne\phi\), so that support point is a unique vertex.  If
+row evaluates the support of \(x\) in direction \(u=-n\).  If
 \(\psi<\phi\), it is the topmost vertex of \(x\), whose inward depth from
 the right wall is \(\sin\psi<\sin\phi\).  If \(\psi>\phi\), it is the
-rightmost vertex, of depth zero.  Either conclusion is incompatible with
+rightmost vertex, of depth zero.  If \(\psi=\phi\), the support set is the
+whole face joining those two limiting vertices, and every one of its points
+has inward depth at most \(\sin\phi\).  Thus an aligned-frame contact cusp
+does not create an escape.  Every case is incompatible with
 \eqref{eq:kite-corner-leaf-contact-depth}, because the two support points
 must be the same contact point \(V\).  Thus \(x\) cannot touch the right
 wall.  Interchanging the two coordinates gives the identical contradiction
@@ -8955,6 +8957,65 @@ active rows, so equality holds in all three counts.  Component rank gives
 entry is sharp and the displayed pattern is forced.
 \end{proof}
 
+\begin{lemma}[One axial corner defeats a four-edge opposite-corner path]
+\label{lem:kite-one-axial-corner-four-edge-path}
+Let \(C_0,X,H,Y,C_4\) be a physical contact path in the side-\(23/5\)
+container.  Suppose \(C_0,C_4\) touch diagonally opposite container
+corners, \(X\) shares one of the two incident walls with \(C_0\), and \(Y\)
+shares one of the two incident walls with \(C_4\).  If either corner square
+is axis-parallel, this configuration is impossible.
+\end{lemma}
+
+\begin{proof}
+After a container symmetry put the corners at top-left and bottom-right and
+use the unnormalised diagonal covector \(d=(1,-1)\), directed along the
+path.  Consider first one endpoint pair, say \(C_0,X,H\).  Write the
+absolute reduced frame angle of \(X\) as \(\theta\), and put
+\[
+ c=\cos\theta,\qquad s=\sin\theta,
+ \qquad r_X=\frac{c+s}{2}.
+\]
+Because \(C_0\) and \(X\) meet while touching the same wall, their
+tangential projection intervals meet.  If \(r_0\) is the wall support
+radius of \(C_0\), their tangential center gap is therefore at most
+\(r_0+r_X\).  The change of wall-normal depth from the corner square to
+the square farther along the wall is \(r_X-r_0\).  Consequently
+\begin{equation}
+ d\mathbin\cdot(z_X-z_{C_0})\leq2r_X=c+s.
+ \label{eq:kite-axial-corner-end-edge}
+\end{equation}
+
+Physical meeting of \(X,H\) puts their center difference in the Minkowski
+sum of their centered squares.  The support radius of \(X\) in direction
+\(d\) is \(c\), independently of its frame chirality, while the support
+radius of any unit square in this unnormalised diagonal direction is at
+most one.  Hence
+\[
+ d\mathbin\cdot(z_H-z_X)\leq c+1.
+\]
+The two-edge diagonal advance at this endpoint is at most
+\[
+ 1+2c+s\leq1+\sqrt5.
+\]
+The reflected endpoint pair \(H,Y,C_4\) has the same bound, so the entire
+four-edge path advances by at most \(2+2\sqrt5\).
+
+If the full container-coordinate projection widths of the two corner
+squares are \(p_0,p_4\), their center-to-center diagonal displacement is
+\[
+ d\mathbin\cdot(z_{C_4}-z_{C_0})=2L-p_0-p_4.
+\]
+One axial corner has width one and every unit square has width at most
+\(\sqrt2\).  Thus at \(L=23/5\) the same displacement is at least
+\[
+ \frac{41}{5}-\sqrt2>2+2\sqrt5.
+\]
+The strict comparison follows already from
+\(\sqrt2<3/2\) and \(\sqrt5<9/4\), which make the right side after
+transposition less than \(8<41/5\).  This contradicts the two endpoint
+bounds.
+\end{proof}
+
 \begin{proposition}[The unconditional nine-square replay prefix]
 \label{prop:kite-nine-square-unconditional-prefix}
 In the order \(3,5,9\) branch, impose the forced side-count patterns on a
@@ -9009,8 +9070,13 @@ are exactly those displayed in the proposition.
 \label{rem:kite-nine-square-nonsmooth-residue}
 Every one of the 256 endpoint survivors has two double-corner graph leaves.
 In 112 labellings, forming four orbits, both are of type A: the parent
-touches an incident wall, and the present corner-leaf torque argument can
-dispose of this configuration only by excluding its wall-support cusp.  In
+touches an incident wall.  The strengthened proof of
+Lemma~\ref{lem:kite-stressed-corner-leaf-no-wall-dimer} shows that an
+aligned contact face is not an escape there; only an axis-parallel
+wall-support cusp of the corner leaf remains.  But the two corner leaves
+and their arm parents form the four-edge opposite-corner path in
+Lemma~\ref{lem:kite-one-axial-corner-four-edge-path}, so that axial escape
+is itself geometrically impossible.  In
 the other 144 labellings, forming five orbits, one leaf is type A and the
 other has a wall-free parent, type B.  Among the type-B cases, 24 have a
 degree-two parent and retain the aligned-transmission cusp; the remaining
@@ -9019,9 +9085,14 @@ escape.  The replay asserts the coarser exact split
 \[
  112\text{ of type }AA,\qquad 144\text{ of type }AB.
 \]
-Thus the smooth owner audit still returns zero escapes, but its two decisive
-steps are precisely cusp exclusions.  The unconditional wall-sandwich and
-endpoint-rank lemmas do not close the order \(3,5,9\) branch.
+Thus a nonsmooth stress cannot put its positive double-corner carrier on a
+type-A leaf.  This does not yet delete the \(AA\) wall labellings: unlike the
+smooth owner-cycle argument, a cusp stress may try to reroute its opposite
+wall loads through axis-parallel single-wall leaves, never selecting either
+double-corner leaf.  In the \(AB\) orbits it may instead select the type-B
+aligned-transmission or branch-fan mechanism.  These two explicit stress
+routings, rather than the wall labelling itself, are the remaining
+nonsmooth obstruction.
 \end{remark}
 
 \begin{corollary}[The smooth order \(3,5,9\) is impossible]
