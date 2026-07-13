@@ -5532,6 +5532,109 @@ But the two lines have total available length \(2H=46/5\), a
 contradiction.
 \end{proof}
 
+\begin{proposition}[A diagonal corner escape pays a portal chord]
+\label{prop:kite-block-corner-portal}
+Let the axis-parallel side-two square
+\[
+ B=[0,2]\times[0,2]
+\]
+be the union of an exact \(2\)-by-\(2\) block in the side-\(23/5\)
+container.  Let \(Q\) be a further packed unit square which is not separated
+from \(B\) on either block axis: its horizontal and vertical projections
+both overlap those of \(B\).  Put
+\[
+ t=\sqrt2-\frac12,\qquad
+ \lambda=1-\frac1{\sqrt2}.
+\]
+Then \(Q\) is an own-axis diagonal escape around the corner \((2,2)\).
+More precisely, one of the two portal lines
+\[
+ x=2+t,\qquad y=2+t
+\]
+cuts \(Q\) in a chord of length at least \(\lambda\).
+\end{proposition}
+
+\begin{proof}
+Write the center of \(Q\) as \(z=(2+X,2+Y)\), and put
+\[
+ c=\cos\theta,\qquad s=\sin\theta,\qquad
+ p=c+s,\qquad m=sc.
+\]
+The block axes do not separate the two squares, so the separating-axis
+theorem must use an axis of \(Q\).  Its sign points away from the bottom-left
+block.  A mixed-sign axis cannot be the separator.  For example, separation
+to the right on \(n=(c,-s)\), together with horizontal projection overlap,
+would require
+\[
+ cX-sY\geq\frac12+2s.
+\]
+But containment above the bottom wall and horizontal overlap give
+\[
+ X<\frac p2,\qquad Y\geq\frac p2-2,
+\]
+so the left side is strictly smaller than
+\[
+ \frac{(c-s)p}{2}+2s
+ =\frac{\cos(2\theta)}2+2s
+ \leq\frac12+2s.
+\]
+The other mixed sign is symmetric.  Hence, after possibly interchanging
+the two coordinate axes, the separator has positive components \(n=(c,s)\).
+
+The support of \(B\) in direction \(n\) is attained at \((2,2)\), while the
+opposite support radius of \(Q\) is \(1/2\).  Separation therefore gives
+\begin{equation}
+ cX+sY\geq\frac12.
+ \label{eq:kite-corner-escape-support}
+\end{equation}
+Projection overlap gives \(X,Y<p/2\).
+
+Let the upper edge-depths of the two portal chords be
+\[
+ z_x=X+\frac p2-t,\qquad
+ z_y=Y+\frac p2-t.
+\]
+Since \(p\leq\sqrt2<2t\), whenever one of these quantities is positive it
+is the nearer edge-depth of the corresponding chord.  From
+\eqref{eq:kite-corner-escape-support},
+\[
+ cz_x+sz_y
+ \geq\frac12+p\left(\frac p2-t\right)
+ =:K.
+\]
+Thus
+\begin{equation}
+ \max\{z_x,z_y\}\geq\frac Kp.
+ \label{eq:kite-corner-portal-depth}
+\end{equation}
+In particular at least one portal line meets \(Q\).
+
+For a positive edge-depth \(z\), the chord profile is
+\[
+ F_\theta(z)=\min\left\{\frac z m,\frac1c\right\}.
+\]
+It remains to check \(K/(pm)\geq\lambda\); the flat alternative
+\(1/c\geq1\) is larger.  Using \(p^2=1+2m\), a direct factorization gives
+\[
+ 2\{K-\lambda pm\}
+ =(\sqrt2-p)
+ \left\{
+   \lambda p^2+(\sqrt2-2)p+\frac{\sqrt2}{2}
+ \right\}\geq0.
+\]
+The quadratic in braces is increasing for \(p\geq1\) and has value
+\(\sqrt2-1>0\) at \(p=1\).  Combining this with
+\eqref{eq:kite-corner-portal-depth} proves the chord bound.
+\end{proof}
+
+The proposition is the missing local charge in the corner-block chart.
+Squares separated on a block axis enter the \(13/5\)-by-\(23/5\) arm bound
+or its top-side counterpart.  A square which escapes both rectangular arms
+cannot disappear into the corner relaxation: it consumes at least
+\(1-1/\sqrt2\) of one contracted portal line.  Turning this local charge
+into a loss of one full arm slot, and then treating translated or tilted
+side-two blocks, remains the next step.
+
 \begin{corollary}[The physical \(K_4\) branch]
 \label{cor:kite-active-K4-branch}
 At the physical-contact vertex of
