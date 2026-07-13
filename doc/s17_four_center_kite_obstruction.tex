@@ -86,7 +86,11 @@ this step cannot be replaced by an orientation-free inner-container bound.
 In the exact straight \(45^\circ\) chart, even an arbitrarily translated path
 becomes a barrier: two interval-certified cap transversals prove that the
 entire packing then has at most sixteen squares (and at most thirteen when
-the path is centered).  The centered conclusion is robust: it still gives
+the path is centered).  More generally, a full-rank wall-only common-frame
+transmitted five-path is forced to have angle exactly \(45^\circ\).  Its
+wall contacts then leave only three finite boundary arcs, and strict
+eleven-point conditional transversals cap every one at sixteen.  The
+centered conclusion is robust: it still gives
 thirteen when the five centers bend or gap by \(0.003\) and their frames turn
 by \(0.001\) radian.  Independently, low-area
 Delaunay faces admit an acyclic long-edge ascent: every step raises the
@@ -4864,6 +4868,103 @@ vertex.  Even exact common-frame transmission and full local rank do not turn
 a contact path into a straight barrier.  The wall-only escape is nevertheless
 finite in the diagonal frame.
 
+\begin{proposition}[Wall-only angle rigidity for a common-frame five-path]
+\label{prop:kite-common-frame-wall-path-angle}
+Let five common-frame unit squares form a contact path in the square of side
+\(L=23/5\).  Suppose the four consecutive contact rows use the same signed
+frame axis, and suppose those four rows together with the container-wall
+rows incident to the five squares span all ten center coordinates.  Then the
+reduced common-frame angle is \(\pi/4\).
+\end{proposition}
+
+\begin{proof}
+By a symmetry of the container and, if necessary, exchanging the two frame
+axes, write the signed path axis and its transverse axis as
+\[
+ u=(c,s),\qquad v=(-s,c),\qquad
+ c=\cos\theta,\quad s=\sin\theta,\qquad
+ 0\leq\theta\leq\frac\pi4.
+\]
+Write the path centers as \(z_0,\ldots,z_4\), in path order, and put
+\(U_i=u\mathbin{\cdot}z_i\), \(V_i=v\mathbin{\cdot}z_i\).  Tightness of
+the four transmitted rows and physical contact give
+\begin{equation}
+ U_{i+1}-U_i=1,\qquad
+ \delta_i:=V_{i+1}-V_i\in[-1,1].
+ \label{eq:kite-wall-path-contact-step}
+\end{equation}
+
+Put \(p=c+s\) and center the container at the origin.  Every square center
+lies in the eroded center box
+\[
+ |x_i|,|y_i|\leq d:=\frac{L-p}{2}.
+\]
+Every path square touches a container wall.  Indeed, the path rows contain
+no \(V_i\)-coefficient.  If square \(i\) had no incident wall row, varying
+only \(V_i\) would annihilate every displayed row, contrary to full rank.
+Moreover the four path rows have rank four, so at least six wall rows are
+needed.  Some path square consequently has two wall contacts and lies at a
+vertex of the eroded box.
+
+Suppose for contradiction that \(\theta<\pi/4\).  In container coordinates,
+\eqref{eq:kite-wall-path-contact-step} gives
+\begin{equation}
+ x_{i+1}-x_i=c-s\delta_i\geq c-s>0,\qquad
+ |y_{i+1}-y_i|=|s+c\delta_i|\leq p.
+ \label{eq:kite-wall-path-monotone-x}
+\end{equation}
+Thus only \(z_0\) can touch the left wall and only \(z_4\) can touch the
+right wall.  The three internal centers must touch a horizontal wall.  They
+all touch the same one, because opposite horizontal walls are separated by
+\[
+ 2d=L-p>p;
+\]
+the last inequality follows from \(L>2\sqrt2\geq2p\).  The vertex square
+forced above is therefore an endpoint.  Reversing the path and applying
+central reflection if necessary, take it to be \(z_0\).  Then \(z_0\) is
+on the left wall and on the same horizontal wall as \(z_1,z_2,z_3\).
+
+The \(U\)-length of that horizontal side is
+\[
+ S=(L-p)c.
+\]
+The final center cannot touch the opposite horizontal wall, by the same
+separation estimate, and it cannot touch the left wall, by
+\eqref{eq:kite-wall-path-monotone-x}.
+If \(z_4\) remains on the same side, then \(4\leq S\).  If the common side
+is the top side, monotonicity of \(U=cx+sy\) gives the same inequality even
+when \(z_4\) lies on the right wall.  The only remaining case starts at the
+bottom-left vertex, follows the bottom side, and ends on the right side.
+Let \(a\) be the final center's \(U\)-advance beyond the bottom-right
+corner.  Since \(z_3\) is still on the bottom side,
+\(0\leq a\leq1\) and \(4=S+a\).  The last unit \(U\)-step spends
+\(1-a\) on the bottom side and \(a\) on the right side, so its transverse
+displacement is
+\[
+ a\cot\theta-(1-a)\tan\theta.
+\]
+For \(0<\theta<\pi/4\), the contact bound in
+\eqref{eq:kite-wall-path-contact-step} therefore implies
+\[
+ a\cot\theta-(1-a)\tan\theta\leq1,\qquad
+ a\leq s(c+s)=sp.
+\]
+Here \(\cot\theta+\tan\theta=1/(sc)\) and
+\(1+\tan\theta=p/c\).
+The case \(\theta=0\) has \(a=0\) directly.  In every case we obtain
+\begin{equation}
+ 4\leq S+sp=Lc-\cos(2\theta).
+ \label{eq:kite-wall-path-run-bound}
+\end{equation}
+But the function on the right equals \(L-1=18/5\) at zero, and for
+\(0<\theta<\pi/4\) its derivative is
+\[
+ s(4c-L)<0.
+\]
+It is therefore strictly below four throughout the interval, contradicting
+\eqref{eq:kite-wall-path-run-bound}.  Hence \(\theta=\pi/4\).
+\end{proof}
+
 \begin{proposition}[The finite wall terminal for a diagonal path]
 \label{prop:kite-diagonal-path-wall-terminal}
 Put
@@ -5058,6 +5159,23 @@ is
 and its non-atlas conditional certificate is
 \path{s_witnesses/unavoidable/s17-diagonal-wall-elbow-eleven-point.cert.json}.
 It is replayed by \texttt{make verify-s17-diagonal-wall-elbow}.
+\end{proof}
+
+\begin{corollary}[Every wall-only common-frame five-path is terminal]
+\label{cor:kite-common-frame-wall-path-terminal}
+Under the hypotheses of
+Proposition~\ref{prop:kite-common-frame-wall-path-angle}, the whole packing
+contains at most sixteen squares.
+\end{corollary}
+
+\begin{proof}
+The angle-rigidity proposition reduces the path to the common
+\(45^\circ\) frame.  Proposition~\ref{prop:kite-diagonal-path-wall-terminal}
+then leaves exactly three boundary arcs.  The two outer arcs are excluded
+at seventeen squares by
+Proposition~\ref{prop:kite-diagonal-wall-arc-terminal}; the middle arc is
+the elbow excluded by
+Proposition~\ref{prop:kite-diagonal-wall-elbow-terminal}.
 \end{proof}
 
 There is nevertheless a strong global conclusion in the exact straight
