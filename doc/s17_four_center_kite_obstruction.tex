@@ -5464,6 +5464,108 @@ overlap.  Thus their tangential displacement is at least \(X\), proving
 \eqref{eq:kite-angular-same-wall-gap} and the equality statement.
 \end{proof}
 
+\begin{lemma}[The one-sided wall pair is monotone]
+\label{lem:kite-one-sided-wall-pair-monotone}
+Let two packed unit squares touch the bottom wall, with centers
+\[
+ A=(a,r_\alpha),\qquad B=(b,r_\beta),\qquad a<b,
+\]
+and let a square with center \(H=(x,Y)\) meet both of them physically.
+Suppose \(x\leq a\), and put
+\[
+ d=b-a,\qquad u=a-x,\qquad v=Y-r_\alpha,
+ \qquad \Delta=r_\beta-r_\alpha.
+\]
+If \(Y>3/2\), then necessarily
+\begin{equation}
+ \Delta>0,
+ \qquad
+ ud<v\Delta.
+ \label{eq:kite-one-sided-monotone-escape}
+\end{equation}
+Thus, on either side of a common parent deeper than \(3/2\), the wall
+support radius increases strictly as one moves away from the parent, and
+the nearer wall center obeys
+\[
+ 0\leq u<\frac{v\Delta}{d}.
+\]
+The reflected assertion holds for two wall centers to the left of \(H\).
+\end{lemma}
+
+\begin{proof}
+Since \(Y>3/2\geq r_\alpha\), we have \(v>0\).  The two vectors based at
+\(A\) are
+\[
+ H-A=(-u,v),\qquad B-A=(d,\Delta),
+\]
+and their scalar product is
+\begin{equation}
+ (H-A)\mathbin{\boldsymbol\cdot}(B-A)=-ud+v\Delta.
+ \label{eq:kite-one-sided-pair-dot}
+\end{equation}
+If either \(\Delta\leq0\) or \(ud\geq v\Delta\), this product is
+nonpositive, so the angle \(HAB\) is at least a right angle.  Consequently
+\[
+ |H-B|^2\geq |H-A|^2+|A-B|^2.
+\]
+The disjoint open incircles give \(|H-A|\geq1\), while the angular
+same-wall gap gives
+\[
+ |A-B|\geq d\geq
+ \sec\!\left(\frac{|\alpha|+|\beta|}{2}\right)\geq1.
+\]
+On the other hand, physical meeting gives \(|H-B|\leq\sqrt2\).  Every
+inequality must therefore be equality.  In particular \(|A-B|=d=1\), so
+the angular gap forces \(\alpha=\beta=0\); then
+\eqref{eq:kite-one-sided-pair-dot} forces \(u=0\), and
+\(|H-A|=1\) forces \(v=1\).  Hence \(Y=3/2\), contrary to the hypothesis.
+This proves \eqref{eq:kite-one-sided-monotone-escape}; reflection proves
+the other side.
+\end{proof}
+
+The strict inequalities in
+Lemma~\ref{lem:kite-one-sided-wall-pair-monotone} are essential.  The
+apparent numerical escape is tangent to the axis-parallel equality chart,
+but the following exact calculation shows the second-order reserve which
+a center-distance relaxation loses.
+
+\begin{lemma}[The reflected tangent chart does not escape]
+\label{lem:kite-reflected-wall-tangent-chart}
+Let \(0<t\leq\pi/4\).  Let \(A\) be axis-parallel with center
+\((0,1/2)\), let \(H\) have frame \(-t\), center \((0,Y)\), and meet
+\(A\) physically, and let \(B\) touch the same wall to the right of \(A\)
+with frame \(+t\).  Then \(H\) and \(B\) do not meet physically.
+\end{lemma}
+
+\begin{proof}
+For the vertical center line of \(A,H\), the two-frame scalar criterion
+gives
+\[
+ Y-\frac12=h(t),
+ \qquad\text{so}\qquad
+ Y=1+r_t.
+\]
+Write the center of \(B\) as \((d,r_t)\).  Same-wall separation gives
+\(d\geq1\), and hence the displacement from \(B\) to \(H\) is
+\((-d,1)\).  Its absolute projection on the near-horizontal axis
+\((\cos t,-\sin t)\) of \(H\) is
+\[
+ d\cos t+\sin t\geq\cos t+\sin t.
+\]
+The common support threshold for the frames \(-t,+t\) is
+\[
+ h\bigl(\distfour(-t,t)\bigr)
+ =\frac{1+\cos2t+\sin2t}{2}
+ =\cos t(\cos t+\sin t).
+\]
+The first projection exceeds this threshold by exactly
+\[
+ (\cos t+\sin t)(1-\cos t)>0.
+\]
+Thus the two squares are strictly separated on an owner axis and cannot
+meet physically.
+\end{proof}
+
 \begin{corollary}[The corner-triple obstruction]
 \label{cor:kite-corner-triple-obstruction}
 Let \(T\) be a unit square touching the left and bottom walls.  Let \(W\)
