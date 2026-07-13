@@ -88,7 +88,7 @@ verify-s17-diagonal-cap:
 		--max-depth 80
 	$(CARGO) run --release --package square-packing-tools --bin certify-unavoidable -- \
 		s_witnesses/unavoidable_inputs/s17-diagonal-cap-three-point.json \
-		--y-minus-x-min 1.4142 \
+		--y-minus-x-min 1.25 \
 		--coverage-half-width 0.49 \
 		--max-nodes 10000000 \
 		--max-depth 80
