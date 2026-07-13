@@ -6333,6 +6333,89 @@ at least nine unit-square interiors, whereas the proposition has integral
 capacity eight at distance three.  This contradiction proves \(w_9\geq8\).
 \end{proof}
 
+\begin{lemma}[A contacted corner square has depth at most \(1+\sqrt5\)]
+\label{lem:kite-contacted-corner-depth}
+Let \(T\) be a packed unit square touching two adjacent container walls,
+and let \(Z\) be a packed unit square which meets \(T\) physically.  If
+\(A,B\) are the perpendicular distances from the center of \(Z\) to those
+two walls, then
+\begin{equation}
+ A+B\leq1+\sqrt5.
+ \label{eq:kite-contacted-corner-depth}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Reflect the picture so that the two walls are the coordinate axes.  A
+square which touches both has equal horizontal and vertical support radii.
+After a quarter-turn symmetry, write the reduced frame angle of \(T\) as
+\(\theta\in[0,\pi/4]\), and put
+\[
+ c=\cos\theta,\qquad s=\sin\theta,
+ \qquad t=\frac{c+s}{2}.
+\]
+Thus the center of \(T\) is \((t,t)\).
+
+Let \(K_\alpha\) denote the centered unit square of frame \(\alpha\), and
+let \(\phi\) be the frame of \(Z\).  Physical meeting says
+\[
+ z_Z-z_T\in K_\theta+K_\phi.
+\]
+For the unnormalised diagonal covector \(d=(1,1)\), direct evaluation of
+the square support function gives
+\[
+ h_{K_\theta}(d)=c,
+ \qquad
+ h_{K_\phi}(d)\leq1.
+\]
+Consequently
+\[
+ A+B=z_Z\mathbin{\boldsymbol\cdot}d
+ \leq 2t+c+1
+ =1+2c+s
+ \leq1+\sqrt5.
+\]
+The last inequality is Cauchy--Schwarz; equality in its trigonometric part
+occurs when \(\tan\theta=1/2\).
+\end{proof}
+
+\begin{lemma}[A corner square defeats an opposite \(3+1\) fan]
+\label{lem:kite-corner-against-three-one-fan}
+Suppose packed squares \(X,Y\) meet physically.  At one container corner,
+\(X\) meets a square touching both incident walls.  At the opposite corner,
+\(Y\) meets three distinct wall squares on one incident wall and at least
+one wall square on the other.  Then this configuration is impossible in
+the side-\(23/5\) container.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:kite-contacted-corner-depth} bounds the first corner depth
+of \(X\) by \(1+\sqrt5\).  Put \(\rho=1/\sqrt2\).  On the three-neighbour
+wall, exact same-wall separation puts the two extreme tangential center
+coordinates at least two apart.  One is therefore tangentially at least
+one from the center of \(Y\); physical contact puts their normal center
+gap at most one.  The corresponding perpendicular wall distance of \(Y\)
+is at most \(\rho+1\).  Its single neighbour on the adjacent wall gives
+the other distance at most \(\rho+\sqrt2\).  Thus the opposite corner
+depth of \(Y\) is at most
+\[
+ 1+2\sqrt2.
+\]
+
+Project the displacement from \(X\) to \(Y\) on the unnormalised diagonal
+joining the two corners.  Its projection is at least
+\[
+ 2\cdot\frac{23}{5}-(1+\sqrt5)-(1+2\sqrt2)>2.
+\]
+For an exact check, the desired comparison is
+\(\sqrt5+2\sqrt2<26/5\).  After one square it becomes
+\(4\sqrt{10}<351/25\), and after multiplication by \(25\) and another
+square it is the integer inequality \(100000<123201\).  On the other hand
+physical meeting gives
+diagonal projection at most
+\(\sqrt2\,|z_X-z_Y|\leq2\), a contradiction.
+\end{proof}
+
 \begin{lemma}[An adjacent-wall fan bounds its parent]
 \label{lem:kite-adjacent-wall-fan}
 Let a packed unit square with center \(Z\) touch two distinct packed
