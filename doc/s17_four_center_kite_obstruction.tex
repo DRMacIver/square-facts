@@ -3401,8 +3401,9 @@ turn of the four selected path axes by
 At side \(23/5\), this chart is impossible whenever
 
 \begin{equation}
- V< V_0:=\frac{2(15-\sqrt{178})}{23}
-       =0.1442031248\ldots .
+ V< V_0:=
+ \frac{2\sqrt2(15-\sqrt{178})}{23\sqrt2-10}
+ =0.2082168366\ldots .
  \label{eq:kite-variable-axis-turn-threshold}
 \end{equation}
 No common-frame hypothesis is imposed on any of the seven squares.
@@ -3429,16 +3430,51 @@ It therefore remains valid when the other three path axes vary.  At endpoint
  \end{cases}
 \]
 
-The two path supports at each internal vertex have sum at least one.  The
-three internal vertices consequently contribute at least \(3\).  Their
-uncancelled wall-force vectors are
+There is a useful reserve at each internal vertex.  Let \(n,m\) be its two
+first-quadrant path axes, let \(\delta\) be their angle, and let
+\(p_i=\cos\theta_i+\sin\theta_i\) be the square's container projection
+width.  Its two support radii satisfy
+\[
+ r_i(n)+r_i(m)\geq h(\delta).
+\]
+Indeed, on the frame circle the two axis distances have sum at least
+\(\delta\); the support radius
+\((\cos t+\sin t)/2\) is increasing, and the sum at fixed total distance is
+concave, so its minimum occurs when one distance is zero.
+
+Put \(D=\lVert n-m\rVert_1\).  For axes in the first-quadrant sector,
+\[
+ D\leq\sqrt2\sin\delta.
+\]
+This follows by fixing \(\delta\): the left side increases as the two axes
+move toward the diagonal and reaches \(\sqrt2\sin\delta\) when the upper
+axis is diagonal.  Moreover
+\[
+ \cos\delta+(\sqrt2-1)\sin\delta\geq1
+\]
+on \(0\leq\delta\leq\pi/4\), by concavity and equality at both endpoints.
+Consequently
+\[
+ h(\delta)-1\geq\frac{\sqrt2-1}{2}D.
+\]
+Since \(p_i\geq1\), the exact internal support and wall-box contribution
+therefore obeys
+\begin{equation}
+ r_i(n)+r_i(m)+\frac{p_i}{2}D
+ \geq1+\frac{D}{\sqrt2}.
+ \label{eq:kite-variable-axis-internal-box}
+\end{equation}
+
+The three uncancelled internal wall-force vectors are
 \(n_k-n_{k+1}\).  The endpoint and companion forces have total
 \(\ell^1\)-mass \(q_1\) on the left and \(q_4\) on the right.  If one square
 supplies both companions, the triangle inequality can only decrease the
-mass of its combined force.  Thus the exact wall-box sum gives
+mass of its combined force.  Applying
+\eqref{eq:kite-variable-axis-internal-box} at the three internal vertices,
+the exact wall-box sum gives
 
 \begin{equation}
- 3+q_1+q_4+\lambda_0+\lambda_4
+ 3+\frac{V}{\sqrt2}+q_1+q_4+\lambda_0+\lambda_4
  \leq \frac L2\{q_1+q_4+V\}.
  \label{eq:kite-variable-axis-wall-sum}
 \end{equation}
@@ -3457,7 +3493,7 @@ The last inequality is Cauchy--Schwarz.  Substituting \(L=23/5\) into
 \eqref{eq:kite-variable-axis-wall-sum} therefore forces
 
 \[
- \frac{23}{10}V
+ \left(\frac{23}{10}-\frac1{\sqrt2}\right)V
  \geq3-\frac{\sqrt{178}}5,
 \]
 
@@ -3475,9 +3511,10 @@ consecutive pair satisfies
 \begin{equation}
  |z_{A_k}-z_{A_{k-1}}|
  \geq h(\delta_0)
- =1.0084246400\ldots,
+ =1.0121175354\ldots
+ >\frac{23\sqrt2+19}{51},
  \qquad
- \delta_0=\frac{15-\sqrt{178}}{69\sqrt2}.
+ \delta_0=\frac{15-\sqrt{178}}{3(23\sqrt2-10)}.
  \label{eq:kite-variable-axis-long-edge}
 \end{equation}
 
@@ -3608,7 +3645,7 @@ center length is at least
 \begin{equation}
  d_*:=\frac{23\sqrt2+19}{51}
      =1.0103316065\ldots
-     >h(\delta_0)=1.0084246400\ldots,
+     <h(\delta_0)=1.0121175354\ldots,
  \label{eq:kite-minimum-side-long-contact}
 \end{equation}
 where \(\delta_0\) is the threshold in
@@ -3636,20 +3673,29 @@ physical five-path.  If \(k=3\), one of its three edges has length at least
  \frac{L_0-\sqrt2}{3}=\frac{23\sqrt2+19}{51}=d_*.
 \]
 
-For completeness, the strict comparison in
-\eqref{eq:kite-minimum-side-long-contact} needs no decimal approximation.
-Since \(\sin u\leq u\) and \(\cos u\leq1\) for \(u\geq0\),
+For completeness, the reversed strict comparison in
+\eqref{eq:kite-minimum-side-long-contact} also needs no decimal
+approximation.  The rational estimates
 \[
- h(\delta_0)\leq1+\frac{\delta_0}{2}.
+ \frac{49}{2000}<\delta_0<\frac1{40}
 \]
-The desired \(d_*>1+\delta_0/2\), after clearing positive denominators, is
-equivalent to
+follow respectively from
 \[
- 5583-4416\sqrt2+51\sqrt{178}>0.
+ \sqrt{178}<\frac{6671}{500},\quad \sqrt2<\frac{99}{70},
+ \qquad
+ \sqrt{178}>\frac{667}{50},\quad \sqrt2>\frac75.
 \]
-Using \(\sqrt2<99/70\) and \(\sqrt{178}>13\), its left side is greater than
+Taylor's alternating bounds on this interval give
 \[
- 5583-\frac{4416\cdot99}{70}+663=\frac{18}{35}>0.
+ h(\delta_0)-1
+ \geq\frac{\delta_0}{2}-\frac{\delta_0^2}{4}
+      -\frac{\delta_0^3}{12}
+ >\frac{49}{4000}-\frac1{6400}-\frac1{768000}
+ =\frac{9287}{768000}.
+\]
+On the other hand, \(\sqrt2<99/70\) gives
+\[
+ d_*-1<\frac{37}{3570}<\frac{9287}{768000}.
 \]
 The vertical case is identical.
 \end{proof}
