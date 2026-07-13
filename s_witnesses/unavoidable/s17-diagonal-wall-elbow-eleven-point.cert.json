@@ -1,0 +1,22 @@
+{
+  "certificate_kind": "conditional_unavoidable_set_v1",
+  "method": "interval_perturbed_obstacle_unavoidable_inari",
+  "valid": true,
+  "input": "s_witnesses/unavoidable_inputs/s17-diagonal-wall-elbow-eleven-point.json",
+  "scale": 100,
+  "a": "4.6",
+  "b": "4.6",
+  "strict_below_a_index": 459,
+  "strict_below_b_index": 459,
+  "upper_bound": 11,
+  "point_count": 11,
+  "obstacle_count": 5,
+  "obstacle_center_linf_radius": "0.000000000001",
+  "obstacle_angle_radius": "0.000000000001",
+  "source": "eleven-point conditional transversal outside the exact five-square diagonal wall elbow",
+  "nodes": 65683,
+  "covered_boxes": 31034,
+  "infeasible_boxes": 1808,
+  "max_depth_seen": 34,
+  "coverage_half_width": "0.49"
+}

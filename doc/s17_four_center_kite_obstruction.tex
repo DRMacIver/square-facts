@@ -4858,9 +4858,46 @@ The path equations
 the middle square, then make every remaining coordinate zero.  There is no
 sixth square to provide an endpoint companion, and the centers bend by a
 full right angle rather than entering the straight diagonal barrier.  This
-five-square example is not asserted to extend to a seventeen-square
-packing; it shows that rank and wall anchoring alone cannot supply the
-missing global step.
+five-square example is not excluded by the rank argument alone; it shows
+that rank and wall anchoring alone cannot supply the missing global step.
+The exact geometric subchart can, however, be closed computationally.
+
+\begin{proposition}[The exact diagonal wall elbow is terminal]
+\label{prop:kite-diagonal-wall-elbow-terminal}
+If a packing in the square of side \(23/5\) contains the five displayed
+\(45^\circ\) squares, then it contains at most sixteen squares in all.
+\end{proposition}
+
+\begin{proof}
+Take the following eleven points:
+\[
+\begin{gathered}
+ (2,2.8),\ (2.29,2.09),\ (2.29,3.73),\ (2.8,2.9),
+ \ (2.9,1.94),\ (3.2,2.8),\\
+ (3.26,3.74),\ (3.7,2),\ (3.7,2.8),\ (3.69,3.69),
+ \ (1.63,1.63).
+\end{gathered}
+\]
+An outward-rounded interval enumeration of an arbitrary contained square's
+center coordinates and reduced frame angle proves the following conditional
+transversal statement.  Every contained unit square either overlaps one of
+the five elbow squares in its interior or contains one of these eleven
+points with both square-frame coordinates at most \(0.49\) in absolute
+value.  Thus every further square contains one of the points strictly in
+its interior.  Two interior-disjoint squares cannot receive the same point,
+so there are at most eleven further squares.
+
+The enumeration is slightly stronger than the exact statement: the five
+obstacle centers may vary independently by \(10^{-12}\) in each coordinate
+and their angles independently by \(10^{-12}\) radians.  The decimal
+obstacle data lie within \(10^{-12}\) of the displayed radical centers and
+angle \(\pi/4\).  The certificate uses \(65683\) interval boxes.  Its input
+is
+\path{s_witnesses/unavoidable_inputs/s17-diagonal-wall-elbow-eleven-point.json}
+and its non-atlas conditional certificate is
+\path{s_witnesses/unavoidable/s17-diagonal-wall-elbow-eleven-point.cert.json}.
+It is replayed by \texttt{make verify-s17-diagonal-wall-elbow}.
+\end{proof}
 
 There is nevertheless a strong global conclusion in the exact straight
 subchart.
