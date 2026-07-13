@@ -4684,6 +4684,225 @@ would be a \(P_6\); the \(v_2,v_3\) case is its reflection.  This proves the
 last assertion.
 \end{proof}
 
+\begin{proposition}[The global \(P_6\)-free component ledger]
+\label{prop:kite-global-P6-component-ledger}
+For a connected physical contact component on \(n\) vertices with no
+\(P_6\), put
+\begin{equation}
+ F(n)=
+ \begin{cases}
+ 0,1,3,6,8,8,&n=1,2,3,4,5,6,\\
+ \max\{n+2,\lfloor3(n-1)/2\rfloor\},&n\geq7.
+ \end{cases}
+ \label{eq:kite-P6-connected-edge-cap}
+\end{equation}
+Then its number of contact edges is at most \(F(n)\).  If its graph
+diameter is at least three, the sharper cap is
+\begin{equation}
+ F_{\rm sp}(n)=
+ \begin{cases}
+ 3,6,7,&n=4,5,6,\\
+ n+2,&7\leq n\leq14,\\
+ n+1,&n\geq15.
+ \end{cases}
+ \label{eq:kite-P6-spanning-edge-cap}
+\end{equation}
+No component of order at most three has diameter three.
+
+Now suppose the whole physical contact graph on seventeen squares is
+\(P_6\)-free and has at most fifteen wall rows.  If its component sizes are
+the parts of \(\lambda\), put
+\[
+ R(\lambda)=\sum_{n\in\lambda}\{2n-F(n)\}.
+\]
+The exact integer ledger below leaves only the following twenty-seven rows.
+The last column is the minimum additional edge deficiency \(M\) forced by
+the diameter, left--bottom capacity, degree-seven, and anchored-\(K_4\)
+conditions used in the proof.
+\[
+\begin{array}{c|c|c@{\qquad}c|c|c}
+\lambda&R&M&\lambda&R&M\\
+\hline
+14+3&12&3&13+4&10&3\\
+12+5&10&2&11+6&11&2\\
+10+7&12&1&9+8&12&1\\[2pt]
+12+4+1&12&3&11+5+1&11&2\\
+11+4+2&12&2&11+3+3&13&2\\
+10+6+1&13&1&10+5+2&12&1\\
+10+4+3&12&1&9+7+1&13&1\\
+9+6+2&13&2&9+5+3&11&1\\
+9+4+4&10&2&8+8+1&14&0\\
+8+7+2&14&0&8+6+3&13&1\\
+8+5+4&10&0&7+7+3&13&0\\
+7+6+4&11&0&7+5+5&9&0\\
+6+6+5&10&1&&&\\[2pt]
+7+5+4+1&11&3&6+5+5+1&10&1
+\end{array}
+\]
+In particular there is no connected row and only two four-component rows.
+If instead all sixteen wall rows are tight, there are exactly four contacts
+on every side and the arbitrary-frame boundary-ring chord and slot budget
+of Proposition~\ref{prop:kite-axis-ring-chord-budget} applies directly.
+The enumeration is replayed by
+\texttt{python3 scripts/s17\_p6\_component\_ledger.py}.
+\end{proposition}
+
+\begin{proof}
+We first sharpen the block count.  Retain the block deficit
+\(\mu(B)=2(|B|-1)-e(B)\) from
+\eqref{eq:kite-P6-block-deficit}.  A bridge and a triangle have respective
+pairs
+\[
+ (|B|-1,\mu(B))=(1,1),(2,1).
+\]
+Apart from a \(K_4\), a \(K_4-e\), and a five-vertex block with seven or
+eight edges, every block satisfies
+\begin{equation}
+ \mu(B)\geq\frac{|B|-1}{2}.
+ \label{eq:kite-P6-ordinary-block-ratio}
+\end{equation}
+
+The rooted trace facts in the preceding proof dispose of the exceptions.
+A five-vertex eight-edge block admits no attachment.  A \(K_4\) with any
+attachment other than pendant bridges produces a \(P_6\); its pendant
+bridges must all end at the same clique vertex.  It consequently has
+\(e=n+2\).  A \(K_4-e\) admits only pendant attachments and gives at most
+\(n+1\) edges.  A five-vertex seven-edge block with an attachment must be
+the spined three-page book, rooted at a spine vertex, and again only
+pendant bridges may follow; it gives \(e=n+2\).  In every remaining case,
+summing \eqref{eq:kite-P6-ordinary-block-ratio} and using
+\(\sum_B(|B|-1)=n-1\) gives
+\[
+ e=2n-2-\sum_B\mu(B)
+ \leq\left\lfloor\frac{3(n-1)}2\right\rfloor.
+\]
+Together with the already proved caps through order six, this proves
+\eqref{eq:kite-P6-connected-edge-cap}.  For \(n\geq9\), equality in its
+second term is a bouquet of triangles at one cut vertex, with one additional
+pendant bridge at that vertex when \(n\) is even.  Its hub has degree
+\(n-1\), so the
+physical degree-seven conclusion of
+Proposition~\ref{prop:kite-P6-block-brace-ledger} makes every component of
+order at least nine miss this cap by at least one edge.
+
+For the spanning cap, write
+\[
+ \gamma=e-n+1
+   =\sum_B\{e(B)-|B|+1\}
+\]
+for the cycle rank.  We claim that a diameter-at-least-three component has
+\(\gamma\leq3\).  A five-vertex eight-edge block has cycle rank four but,
+as above, cannot have an attachment and has diameter at most two.  A block
+of cycle rank at least two contains, from every prescribed cut vertex, a
+path on at least four vertices.  It therefore cannot coexist with another
+cyclic block, whose rooted path has at least three vertices, without making
+a \(P_6\).  If all cyclic blocks have rank one, they are cycles.  A cycle of
+length four or five gives the same contradiction with any second cyclic
+block.  Thus four independent cycles would have to be four triangle blocks
+sharing one common cut vertex; any other block-tree arrangement again
+concatenates rooted triangle paths to a \(P_6\).  The common vertex would
+have degree at least eight, which is impossible.  This proves the claim and
+hence \(e\leq n+2\).
+
+There is one useful equality refinement.  If \(\gamma=3\), either the
+cyclic core is a \(K_4\), a five-vertex seven-edge block, or three triangles
+sharing a cut vertex.  The first case, with its permitted leaves and the
+degree-seven cap, has at most eight vertices.  In the second case only the
+spined book can have attachments; its two spine degrees are already four,
+so it has at most six leaves and eleven vertices.  In the last case the
+three triangles use six edges at the common cut vertex.  All remaining
+blocks are bridges.  None can leave a noncentral triangle vertex, since a
+leaf there concatenates with a rooted path through a second triangle to
+give a \(P_6\).  The rooted tree at the common vertex has height at most
+two, and only one bridge may leave that vertex.  Its other endpoint has at
+most six leaves, giving at most
+\[
+ 1+6+1+6=14
+\]
+vertices.  Therefore order at least fifteen forces \(\gamma\leq2\), or
+\(e\leq n+1\).  For \(n=4\), diameter three forces a \(P_4\), with three
+edges.  A breadth-first layering between vertices at distance three shows
+that a five-vertex graph of diameter at least three has at most six edges.
+Finally the two order-six equality graphs in
+Proposition~\ref{prop:kite-P6-block-brace-ledger} have diameter two, so a
+spanning order-six component has at most seven edges.  This proves
+\eqref{eq:kite-P6-spanning-edge-cap}.
+
+We now translate the caps into the finite ledger.  For a component \(C\)
+of order \(n_C\), define
+\[
+ d_C=F(n_C)-e_C\geq0,
+ \qquad r(n_C)=2n_C-F(n_C).
+\]
+The component rank inequality gives
+\begin{equation}
+ R+\sum_Cd_C\leq W.
+ \label{eq:kite-global-P6-deficiency-ledger}
+\end{equation}
+At least one component has graph diameter at least three.  Otherwise, from
+a left-wall square in each component, every constituent is at graph
+distance at most two and its right support coordinate is at most
+\[
+ \frac{\sqrt2}{2}+2\sqrt2+\frac{\sqrt2}{2}=3\sqrt2.
+\]
+The bottom-wall anchor gives the same upper support bound vertically.  The
+whole packing would lie in a side-\(3\sqrt2\) square, contrary to the
+established bound
+\[
+ s(17)\geq L_0=\frac{40\sqrt2+19}{17}>3\sqrt2;
+\]
+the last comparison is \(19>11\sqrt2\).  Declaring such a component
+\emph{long}, equations \eqref{eq:kite-P6-connected-edge-cap} and
+\eqref{eq:kite-P6-spanning-edge-cap} charge it at least
+\(F(n)-F_{\rm sp}(n)\) units of deficiency.
+
+There are two further capacity charges.  A short component cannot touch the
+right or top wall: an opposite-wall center gap is
+\(23/5-\sqrt2>2\sqrt2\).  If there are \(c\) components, their compulsory
+left and bottom contacts consume \(2c\) of the at most eight rows on those
+two sides.  Thus all short-component wall demand beyond two has total
+capacity at most
+\begin{equation}
+ 8-2c.
+ \label{eq:kite-P6-short-left-bottom-capacity}
+\end{equation}
+As observed above, a short component of order at least nine already pays
+one edge of deficiency because the nominal equality graph has degree
+\(n-1\).
+
+Finally a zero-deficiency short order-four component is an exact physical
+\(K_4\), hence a common-frame side-two block anchored on the left and bottom
+walls.  Two such blocks collide by their open radius-one incircles, so at
+most one may occur; every further short order-four component pays at least
+one deficiency and one additional left--bottom row.
+If a singleton component occurs, it is itself a bottom-left corner square;
+its radius-one-half incircle collides with that of an anchored exact block,
+so none may occur.  If \(c=4\), there are exactly four left and four bottom
+contacts and the corner-coincidence argument in
+Proposition~\ref{prop:kite-sixteen-wall-signature} again supplies the
+bottom-left corner square.  Thus no short exact \(K_4\) occurs in that case
+either.  Notice the particularly strong consequence: with four components,
+every component has exactly one left and one bottom row.  Orders two and
+three are therefore impossible.  A short deficient order-four component
+would need an additional left--bottom row, so order four must instead be
+long and pay three deficiencies.
+
+It remains only integer arithmetic.  Partition seventeen into at most four
+parts; the singleton collision argument in the proof of
+Proposition~\ref{prop:kite-signed-chart-vertex-reduction} allows at most one
+part of size one.  Choose a nonempty set of long parts, impose
+\eqref{eq:kite-P6-short-left-bottom-capacity} and the exact \(K_4\) rule,
+and retain precisely the rows satisfying
+\[
+ R+M\leq15.
+\]
+There are at most sixteen long--short declarations per partition.  The
+replay script performs these transparent loops and asserts the displayed
+twenty-seven-row output.  This proves the enumeration.  When \(W=16\), the
+per-side cap forces the distribution \(4,4,4,4\), which is exactly the
+hypothesis of the cited boundary-ring proposition.
+\end{proof}
+
 These statements are still only a bridge.  A transverse endpoint row need
 not point into either outward companion wedge of the transmitted-path
 stress.  Components with cut vertices are not covered by the book
