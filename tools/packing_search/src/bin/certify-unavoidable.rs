@@ -66,6 +66,7 @@ struct PointText {
 struct ObstacleText {
     x: NumberText,
     y: NumberText,
+    theta: NumberText,
 }
 
 #[derive(Debug)]
@@ -265,6 +266,7 @@ fn read_input(path: &Path) -> Result<Input> {
         obstacles.push(ObstacleText {
             x: number_text(required(obstacle, "x", &path)?, &format!("{path}.x"))?,
             y: number_text(required(obstacle, "y", &path)?, &format!("{path}.y"))?,
+            theta: optional_number_text(obstacle, "theta", &path)?,
         });
     }
 
@@ -439,7 +441,8 @@ fn obstacle_overlaps_every_square_in_box(
         x - (obstacle.x.interval()? + center_error),
         y - (obstacle.y.interval()? + center_error),
     );
-    let obstacle_theta = interval_from_f64(-angle_radius.sup(), angle_radius.sup())?;
+    let obstacle_theta =
+        obstacle.theta.interval()? + interval_from_f64(-angle_radius.sup(), angle_radius.sup())?;
     let relative_theta = theta - obstacle_theta;
     let threshold = half
         * (interval_from_decimal("1")? + relative_theta.cos().abs() + relative_theta.sin().abs());
@@ -658,6 +661,10 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
         .context("invalid --coverage-half-width")?;
     let obstacle_center_linf_radius_interval = input.obstacle_center_linf_radius.interval()?;
     let obstacle_angle_radius_interval = input.obstacle_angle_radius.interval()?;
+    let mut has_rotated_obstacle = false;
+    for obstacle in &input.obstacles {
+        has_rotated_obstacle |= obstacle.theta.as_f64()? != 0.0;
+    }
     if coverage_half_width_interval.inf() <= 0.0 || coverage_half_width_interval.sup() > 0.5 {
         bail!("--coverage-half-width must lie in (0, 0.5]");
     }
@@ -753,6 +760,8 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
                 || obstacle_angle_radius_interval.sup() > 0.0)
         {
             "interval_perturbed_obstacle_unavoidable_inari".to_string()
+        } else if has_rotated_obstacle {
+            "interval_rotated_obstacle_unavoidable_inari".to_string()
         } else if !input.obstacles.is_empty() {
             "interval_axis_obstacle_unavoidable_inari".to_string()
         } else if args.y_minus_x_min.is_some() {
@@ -837,11 +846,16 @@ mod tests {
         );
     }
 
-    fn obstacle(x: &str, y: &str) -> ObstacleText {
+    fn obstacle_at(x: &str, y: &str, theta: &str) -> ObstacleText {
         ObstacleText {
             x: NumberText(x.to_string()),
             y: NumberText(y.to_string()),
+            theta: NumberText(theta.to_string()),
         }
+    }
+
+    fn obstacle(x: &str, y: &str) -> ObstacleText {
+        obstacle_at(x, y, "0")
     }
 
     #[test]
@@ -866,6 +880,36 @@ mod tests {
         assert!(!obstacle_overlaps_every_square_in_box(
             singleton_box(1.5, 0.5, 0.0),
             &obstacle("0.5", "0.5"),
+            side,
+            side,
+            zero,
+            zero,
+        )
+        .unwrap());
+    }
+
+    #[test]
+    fn rotated_obstacle_prunes_coincident_rotated_square() {
+        let side = interval_from_decimal("4.6").unwrap();
+        let zero = interval_from_decimal("0").unwrap();
+        assert!(obstacle_overlaps_every_square_in_box(
+            singleton_box(2.0, 2.0, 0.7853981633974483),
+            &obstacle_at("2", "2", "0.7853981633974483"),
+            side,
+            side,
+            zero,
+            zero,
+        )
+        .unwrap());
+    }
+
+    #[test]
+    fn rotated_obstacle_keeps_edge_touch() {
+        let side = interval_from_decimal("4.6").unwrap();
+        let zero = interval_from_decimal("0").unwrap();
+        assert!(!obstacle_overlaps_every_square_in_box(
+            singleton_box(1.7071067811865475, 1.7071067811865475, 0.7853981633974483,),
+            &obstacle_at("1", "1", "0.7853981633974483"),
             side,
             side,
             zero,
