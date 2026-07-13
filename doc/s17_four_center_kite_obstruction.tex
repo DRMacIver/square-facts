@@ -3952,8 +3952,8 @@ Index twelve unit squares by the nominal centers
  \{17/10,29/10\}\times\{1/2,41/10\}.
 \]
 Suppose that each indexed square has both center coordinates within
-$10^{-5}$ of its nominal center and has reduced frame angle within
-$10^{-5}$ radians of the axis-parallel frame.  If these twelve squares
+$10^{-3}$ of its nominal center and has reduced frame angle within
+$10^{-3}$ radians of the axis-parallel frame.  If these twelve squares
 belong to a packing in the square of side $23/5$, then the whole packing
 contains at most sixteen squares.
 \end{proposition}
@@ -3961,9 +3961,11 @@ contains at most sixteen squares.
 \begin{proof}
 Put
 \[
- u=\frac{977}{500}=1.954,
- \qquad v=\frac{1323}{500}=2.646,
- \qquad P=\{u,v\}^2.
+ c=\frac{23}{10},\qquad a=\frac{73}{200},\qquad b=\frac{13}{40},
+\]
+and take the asymmetric four-point orbit
+\[
+ P=\{(c+a,c+b),(c-b,c+a),(c-a,c-b),(c+b,c-a)\}.
 \]
 An outward-rounded interval enumeration of center $x$, center $y$, and
 reduced frame angle proves the following conditional transversal statement:
@@ -3981,7 +3983,7 @@ The committed input file is
 \path{s_witnesses/unavoidable_inputs/}; the certificate with the same stem
 and suffix \path{.cert.json} is under \path{s_witnesses/unavoidable/}.  It
 has the non-atlas kind \texttt{conditional\_unavoidable\_set\_v1}.  It uses
-$25519$ interval boxes and is replayed by
+$19625$ interval boxes and is replayed by
 \texttt{make verify-s17-axis-boundary}.
 \end{proof}
 
