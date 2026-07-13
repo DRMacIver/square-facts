@@ -3785,6 +3785,34 @@ a contradiction.  Therefore a connected physical contact graph on all
 seventeen squares contains a five-vertex path.
 \end{proof}
 
+\begin{corollary}[Two rooted contact trees]
+\label{cor:kite-two-rooted-contact-trees}
+For any component \(C\) of the physical contact graph, adjoin one ground
+vertex \(*\), replace every wall contact of a square in \(C\) by an edge
+from that square to \(*\), and retain every physical contact edge inside
+\(C\).  The resulting multigraph contains two edge-disjoint spanning trees.
+Equivalently, every partition of \(C\cup\{*\}\) into \(k\) nonempty parts
+has at least \(2(k-1)\) contact or wall edges crossing between parts.
+\end{corollary}
+
+\begin{proof}
+Let \(\Pi\) be such a partition.  Give all square centers in each part not
+containing \(*\) a common infinitesimal translation, and fix the translation
+of the ground part to be zero.  These partwise translations form a vector
+space of dimension \(2(k-1)\).  Every active row whose augmented edge stays
+inside one part annihilates this space.  Each crossing row contributes only
+one scalar linear equation.  The active rows supported on \(C\) span all
+\(2|C|\) center coordinates by
+Proposition~\ref{prop:kite-signed-chart-vertex-reduction}, so their common
+kernel contains no nonzero partwise translation.  There must therefore be
+at least \(2(k-1)\) crossing rows.
+
+The Nash--Williams--Tutte spanning-tree theorem says precisely that this
+partition inequality is equivalent to the existence of two edge-disjoint
+spanning trees in a multigraph.  Applying it to the augmented contact graph
+proves the claim.
+\end{proof}
+
 \begin{proposition}[The sixteen-wall signature]
 \label{prop:kite-sixteen-wall-signature}
 In the physical-contact vertex packing of
