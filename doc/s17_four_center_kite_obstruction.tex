@@ -5966,6 +5966,115 @@ their interiors, so the four points injectively own all core-contained
 squares.
 \end{proof}
 
+\begin{lemma}[Opposite Friedman tangencies and generic phase breaking]
+\label{lem:kite-opposite-friedman-phase-break}
+Put \(L=23/5\), \(\rho=1/\sqrt2\), and
+\[
+ a=\frac{L-2-\rho}{2}.
+\]
+The two off-diagonal points of the centered Friedman phase are
+\[
+ P_-=(a+1+\rho,a+1),
+ \qquad
+ P_+=(a+1,a+1+\rho).
+\]
+They have diagonal coordinates
+\begin{equation}
+ (U,V)(P_-)=(L/\sqrt2,-1/2),
+ \qquad
+ (U,V)(P_+)=(L/\sqrt2,1/2).
+ \label{eq:kite-off-diagonal-friedman-UV}
+\end{equation}
+
+Let \(Q\) be a unit square of reduced angle \(\pi/4\) and center
+\((h,h)\), where
+\begin{equation}
+ |2h-L|<\rho.
+ \label{eq:kite-central-diagonal-relative-edge}
+\end{equation}
+Then \(P_-,P_+\) lie in the relative interiors of two opposite edges of
+\(Q\).  Under the perturbed phase \((a+\xi,a+\eta)\), the corresponding
+points are \(P_\pm+(\xi,\eta)\).  For every sufficiently small perturbation
+with \(\xi\neq\eta\), exactly one of them lies in \(\operatorname{int}Q\)
+and the other lies outside \(Q\).
+
+Consequently, in any finite packing containing \(Q\), an arbitrarily small
+generic Friedman phase can be chosen for which the two perturbed
+off-diagonal points cannot both have strict owners different from \(Q\).
+Conversely, if a unit square has \(P_-,P_+\) in the relative interiors of
+two opposite edges, then its reduced angle is \(\pi/4\), its center is
+\((h,h)\), and \eqref{eq:kite-central-diagonal-relative-edge} holds.
+The word ``opposite'' is essential: adjacent-edge tangencies alone do not
+force this conclusion.
+\end{lemma}
+
+\begin{proof}
+Use the orthonormal diagonal coordinates
+\[
+ U=\frac{x+y}{\sqrt2},\qquad V=\frac{y-x}{\sqrt2}.
+\]
+Since \(2a+2+\rho=L\), direct substitution gives
+\eqref{eq:kite-off-diagonal-friedman-UV}.  In these coordinates the square
+\(Q\) is
+\[
+ |U-\sqrt2h|\leq\frac12,
+ \qquad |V|\leq\frac12.
+\]
+Condition \eqref{eq:kite-central-diagonal-relative-edge} is precisely the
+strict \(U\)-inequality for both points, so their \(V\)-coordinates put
+them in the relative interiors of the two opposite edges.
+
+The phase perturbation changes their common \(U\)-coordinate by
+\((\xi+\eta)/\sqrt2\) and both \(V\)-coordinates by
+\[
+ \tau=\frac{\eta-\xi}{\sqrt2}.
+\]
+For a sufficiently small perturbation the strict \(U\)-margin persists.
+If \(\tau>0\), then \(P_-+(\xi,\eta)\) moves into \(|V|<1/2\) and
+\(P_++(\xi,\eta)\) moves outside; if \(\tau<0\), their roles reverse.
+This proves the local phase-breaking assertion.
+
+The centered phase lies in the interior of the phase rectangle \(I^2\) in
+Lemma~\ref{lem:kite-generic-friedman-portal-phase}, since both distances to
+its endpoints equal \((\rho-7/10)/2>0\).  The finitely many bad boundary
+segments from that lemma cannot cover any neighbourhood of \((a,a)\).
+Choose a phase there with \(\xi\neq\eta\) and outside all bad segments.
+The point lying inside \(Q\) cannot lie strictly inside another packed
+square, while genericity rules out a boundary owner.  Thus the two indexed
+points cannot both be strictly owned away from \(Q\).
+
+For the converse, note that
+\[
+ |P_+-P_-|=1.
+\]
+The perpendicular distance between two opposite edges of a unit square is
+also one.  If the points lie on those edges, the projection of
+\(P_+-P_-\) onto their unit normal has absolute value one.  Equality in
+Cauchy--Schwarz makes that difference vector the edge normal.  By
+\eqref{eq:kite-off-diagonal-friedman-UV}, this is the \(V\)-direction, so
+the square has the diagonal frame.  The two points have the same relative
+coordinate along the edges; their midpoint is \((L/2,L/2)\).  The square
+center differs from that midpoint only in the \(U\)-direction, hence is
+\((h,h)\), and relative-interior containment gives
+\eqref{eq:kite-central-diagonal-relative-edge}.
+
+For comparison, adjacent edges permit a continuum.  In any square frame
+\((e_1,e_2)\) for which
+\[
+ P_+-P_-=-\cos\alpha\,e_1+\sin\alpha\,e_2,
+ \qquad 0<\alpha<\frac\pi2,
+\]
+the relative coordinates
+\[
+ (1/2,1/2-\sin\alpha),
+ \qquad(1/2-\cos\alpha,1/2)
+\]
+put \(P_-\) and \(P_+\) in the relative interiors of adjacent edges.
+Varying \(\alpha\) varies the frame and, generically, moves the center off
+the container diagonal.  Thus two unspecified tangencies do not force the
+opposite-edge equality chart.
+\end{proof}
+
 \begin{remark}[The residual portal compatibility problem]
 \label{rem:kite-residual-portal-compatibility}
 Corollary~\ref{cor:kite-rational-portal-crosscut} and
@@ -5979,19 +6088,16 @@ transition charts.  Aggregate chord budgets and pairwise portal--owner
 incompatibilities are both too weak; a replayable interval compatibility
 certificate for five simultaneous outsiders is still required.
 
-The numerically hardest equality chart has a useful exact terminal.  The
-two off-diagonal Friedman points have diagonal coordinates
-\[
- (U,V)=\left(\frac{23}{5\sqrt2},-\frac12\right),
- \qquad
- (U,V)=\left(\frac{23}{5\sqrt2},\frac12\right).
-\]
-Hence a diagonal square with center \((h,h)\) and
-\(|2h-23/5|<1/\sqrt2\) has these points in the relative interiors of two
-opposite edges.  No square interior-disjoint from it can contain either
-point strictly.  Computation indicates that the limiting four-owner chart
-forces precisely this configuration; forcing that diagonal equality is
-the remaining symbolic step in that chart.
+The numerically hardest equality chart has the exact conditional terminal
+in Lemma~\ref{lem:kite-opposite-friedman-phase-break}.  In particular, two
+relative-interior tangencies on opposite edges force the central square to
+have diagonal frame and diagonal center, and a generic transverse phase
+shift prevents two strict owners away from that square.  Computation
+indicates that the limiting four-owner chart forces precisely these two
+opposite-edge tangencies.  The lemma does not prove that chart entry:
+adjacent-edge tangencies admit the explicit continuum in its proof, and
+forcing the opposite-edge alternative remains the symbolic compatibility
+step.
 \end{remark}
 
 \begin{remark}[The sharper axis specialization]
