@@ -6124,6 +6124,115 @@ Its incircle would overlap the block incircle.  This proves all three
 claims.
 \end{proof}
 
+\begin{lemma}[An anchored block admits at most two wall followers]
+\label{lem:kite-anchored-block-two-followers}
+In the setting of
+Lemma~\ref{lem:kite-anchored-block-wall-followers}, at most two further
+packed squares can follow the block on either the left or the bottom wall.
+More precisely, if the tangential center coordinate and wall support
+radius of the first follower are \(X\) and \(r\), then
+\begin{equation}
+ X+r>3.
+ \label{eq:kite-anchored-first-follower-support}
+\end{equation}
+Consequently a second follower has tangential far support strictly beyond
+coordinate \(4\).
+\end{lemma}
+
+\begin{proof}
+The case in which the common block frame is container-parallel is
+immediate: the block is the closed square \([0,2]^2\), and strict
+disjointness from the block component puts the near support of every later wall
+square strictly beyond coordinate \(2\).  We may therefore suppose that
+the absolute reduced block angle lies in \((0,\pi/4]\).  After exchanging
+the two walls if necessary, write its axes and the usual abbreviations as
+\[
+ u=(c,s),\qquad v=(-s,c),\qquad
+ p=c+s,\qquad q=\frac{c-s}{2},
+\]
+where \(c=\cos\alpha\), \(s=\sin\alpha\), and
+\(0<\alpha\leq\pi/4\).  The side-two block has center \((p,p)\).
+
+Its left-wall constituent has center
+\[
+ A_L=(p/2,p+q).
+\]
+If the first left-wall follower has center \((r,Y)\), strict exact
+same-wall separation gives
+\[
+ Y-(p+q)>1+|r-p/2|.
+\]
+Since \(r+|r-p/2|\geq p/2\),
+\begin{equation}
+ Y+r>1+p+q+p/2=1+2c+s\geq3.
+ \label{eq:kite-anchored-left-first-support}
+\end{equation}
+The last inequality follows by concavity of \(2\cos\alpha+\sin\alpha\):
+its two endpoint values on \([0,\pi/4]\) are \(2\) and
+\(3/\sqrt2\).
+
+The bottom-wall constituent and the adjacent block square immediately to
+its right have centers
+\[
+ A_B=(p-q,p/2),\qquad
+ D=A_B+u=(3p/2,p-q).
+\]
+Write the first bottom-wall follower as \(S=(X,r)\).  Strict same-wall
+separation from \(A_B\) gives
+\[
+ X>p-q+1>p-q+c=3p/2,
+\]
+so \(S\) lies to the right of \(D\).  The open radius-one-half incircles
+of \(S\) and \(D\) are disjoint.  As
+\(|p-q-r|<1\), their center distance therefore gives
+\begin{equation}
+ X+r\geq
+ \frac{3p}{2}+r+\sqrt{1-(p-q-r)^2}.
+ \label{eq:kite-anchored-bottom-incircle-support}
+\end{equation}
+The right side is increasing in
+\(r\in[1/2,1/\sqrt2]\).  Indeed, the derivative of its last two terms is
+\[
+ 1+\frac{p-q-r}{\sqrt{1-(p-q-r)^2}}>0;
+\]
+when the numerator is negative its absolute value is at most
+\(1/\sqrt2-1/2\).
+
+It remains to set \(r=1/2\).  Put
+\[
+ d=\frac{c+3s-1}{2},\qquad
+ t=\tan(\alpha/2)\in(0,\sqrt2-1].
+\]
+The desired strict comparison is
+\[
+ \sqrt{1-d^2}>\frac{5-3(c+s)}{2}.
+\]
+Both sides are positive.  After squaring and multiplying the difference
+by four, direct half-angle substitution gives
+\[
+ 4(1-d^2)-\{5-3(c+s)\}^2
+ =\frac{8t(3-12t+15t^2-8t^3)}{(1+t^2)^2}.
+\]
+The cubic in parentheses is strictly decreasing: its derivative is
+\(-6(2-5t+4t^2)<0\).  At the right endpoint it is
+\[
+ 116-82\sqrt2=2(58-41\sqrt2)>0,
+\]
+the last inequality following from \(58^2>2\cdot41^2\).  Thus
+\eqref{eq:kite-anchored-first-follower-support} holds on the bottom wall
+as well.  Reflection treats a negative reduced block angle.
+
+Finally, if three followers on one wall have tangential coordinates and
+wall radii \((X_i,r_i)\) in order, twice applying exact same-wall
+separation gives
+\[
+ X_3+r_3
+ \geq X_1+r_1+2>5.
+\]
+This contradicts containment in side \(23/5\).  The same calculation with
+two followers gives \(X_2+r_2>X_1+r_1+1>4\), proving the final assertion.
+\end{proof}
+
 \begin{lemma}[A parallel two-edge crosscut costs one page]
 \label{lem:kite-two-crosscut-page-charge}
 Let \(C_j\) be a nonouter component in the laminar order, and suppose it
@@ -6417,6 +6526,228 @@ The rational estimates \(\sqrt2<99/70\) and \(\sqrt7<8/3\) give
 \]
 the same contradiction.  Thus \(e_{13}\leq14\), and component rank gives
 \(w_{13}\geq26-14=12\).
+\end{proof}
+
+\begin{lemma}[The rank-two thirteen-square terminal]
+\label{lem:kite-thirteen-rank-two-terminal}
+In the \(P_6\)-free physical-contact-vertex branch, suppose the surviving
+inner-to-outer order is \(4,13\), with
+\[
+ (e_4,w_4)=(6,2),
+ \qquad
+ (e_{13},w_{13})=(14,12).
+\]
+Then the outer side counts, in left--bottom--right--top order, are
+\begin{equation}
+ (w_L,w_B,w_R,w_T)=(2,2,4,4).
+ \label{eq:kite-thirteen-rank-two-side-counts}
+\end{equation}
+The outer component has unique squares carrying the two wall labels at
+each of the \(LT\), \(BR\), and \(RT\) corners, but no outer \(LB\)
+corner square.  The \(LT\)- and \(BR\)-corner vertices have contact-graph
+distance four.
+
+Moreover, the outer contact graph is a bow tie---two triangles sharing a
+hub---with a rooted tree of height at most two attached at the hub.  If
+its \(k\) arms have respectively
+\(\ell_1\leq\cdots\leq\ell_k\) leaves, then the only terminal
+partitions not eliminated here are
+\begin{equation}
+ (2,4),\qquad (3,3),\qquad
+ (0,2,3),\qquad (1,1,3),\qquad (1,2,2).
+ \label{eq:kite-thirteen-rank-two-survivors}
+\end{equation}
+These five partitions are survivors, not conclusions that the
+corresponding square packings exist.
+\end{lemma}
+
+\begin{proof}
+The inner four-vertex component is a physical \(K_4\), hence an exact
+common-frame side-two block anchored at the left and bottom walls.
+Lemma~\ref{lem:kite-anchored-block-two-followers} permits at most two
+outer followers on either of those walls.  The four-per-wall cap and
+\(w_{13}=12\) now force
+\eqref{eq:kite-thirteen-rank-two-side-counts}.
+
+We sharpen this count at the three far corners.  Put \(L=23/5\).  There
+are exactly two outer followers on each low wall.  If \(X_i,r_i\) are
+their ordered tangential center coordinates and wall support radii, exact
+same-wall separation and
+\eqref{eq:kite-anchored-first-follower-support} give
+\[
+ X_2+r_2\geq X_1+r_1+1>4.
+\]
+Thus the far support of the second follower has gap less than \(3/5\)
+from the far end of its wall.
+
+There are four squares on each high wall.  If the endpoint support gaps
+on one such wall are \(g_0,g_1\), and the endpoint support radii are
+\(r_1,r_4\), summing exact same-wall separation along the four squares
+gives
+\begin{equation}
+ g_0+g_1
+ \leq L-3-r_1-r_4-|r_4-r_1|
+ \leq\frac35.
+ \label{eq:kite-thirteen-four-row-end-gaps}
+\end{equation}
+In particular every high-wall endpoint gap is at most \(3/5\).
+
+At the top-left corner compare the second left-wall follower with the
+leftmost top-wall square.  Let their corner support gaps be
+\(\delta,\epsilon\leq3/5\), their support radii be \(r,s\), and put
+\[
+ d=r-s,
+ \qquad
+ a=\frac{\sqrt2-1}{2}.
+\]
+Up to exchanging coordinates, their center displacement is
+\((\delta+d,\epsilon-d)\), with \(|d|\leq a<3/10\).  For fixed \(d\),
+both squared terms are maximized on
+\(0\leq\delta,\epsilon\leq3/5\) at
+\(\delta=\epsilon=3/5\).  Consequently
+\[
+ |z_1-z_2|^2
+ \leq2a^2+\frac{18}{25}
+ =\frac{111-50\sqrt2}{50}<1.
+\]
+Distinct squares would then have overlapping open radius-one-half
+incircles.  The two endpoint rows therefore belong to the same square,
+which is the \(LT\)-corner square.  Reflection gives a \(BR\)-corner
+square, and applying the same calculation to the right and top endpoint
+rows gives an \(RT\)-corner square.  Two distinct squares cannot touch the
+same adjacent wall pair: their centers would be at distance at most
+\(\sqrt2 a<1\).  Hence these corner squares are unique.
+Lemma~\ref{lem:kite-anchored-block-wall-followers} excludes an outer
+\(LB\)-corner square.
+
+For the unnormalised diagonal covector \(\nu=(1,-1)\), the separation
+between the \(LT\)- and \(BR\)-corner centers is at least
+\[
+ 2L-2\sqrt2>6.
+\]
+Each contact edge satisfies
+\(|(z_i-z_j)\mathbin{\boldsymbol\cdot}\nu|\leq2\), so
+their graph distance is at least four.  A shortest five-edge path would
+be a \(P_6\); the outer graph is \(P_6\)-free.  Their distance is
+therefore exactly four.
+
+We next classify the graph.  It is connected and has cycle rank
+\[
+ e_{13}-13+1=2.
+\]
+Delete its pendant trees to obtain the \(2\)-core.  The standard
+classification of a connected simple rank-two \(2\)-core gives either a
+theta graph or two cycles joined by a possibly trivial path.  In the theta
+case, the \(P_6\)-free path
+lengths leave only
+\[
+ (1,2,2),\qquad(1,2,3),\qquad(2,2,2),
+\]
+giving respectively the diamond \(K_4-e\), the house, and \(K_{2,3}\).
+In the two-cycle case, a nontrivial joining path or a cycle longer than a
+triangle supplies a \(P_6\); the only remaining core is two triangles
+sharing one vertex, the bow tie.
+
+The \(K_{2,3}\) core is not physical: its degree-two side consists of
+three independent common neighbours of the other two vertices, contrary
+to Corollary~\ref{cor:kite-four-common-neighbours}.  The house has a
+Hamilton path ending at every prescribed core vertex.  Any attachment
+would extend one of those paths to a \(P_6\), so it cannot reach order
+thirteen.
+
+The diamond also has a Hamilton path ending at every core vertex.
+Therefore all its attachments are pendant leaves: an attached path of
+length two would extend a rooted four-vertex core path to a \(P_6\).
+Call the two degree-three core vertices the hubs and the two degree-two
+vertices the tips.  A leaf at a tip and a leaf at any other core vertex
+give a \(P_6\) through the diamond.  Thus either all tip leaves are
+concentrated at one tip, giving at most \(4+5=9\) vertices by the
+degree-seven cap, or leaves occur only at the two hubs, giving at most
+\(4+4+4=12\).  The diamond cannot have order thirteen.
+
+It remains to analyze the bow tie.  Each of its four noncentral page
+vertices is the end of a Hamilton path through the five-vertex core, so
+no page admits an attachment.  Every attachment is at the common hub
+\(h\).  A three-edge branch from \(h\), followed by two vertices of one
+triangle, would be a \(P_6\).  Hence the attached tree has height at most
+two.  Write its \(k\) neighbours of \(h\) as arm parents, with
+\(\ell_i\) pendant leaves on the \(i\)-th parent.  The degree-seven cap
+gives
+\[
+ k\leq3,\qquad \ell_i\leq6,
+\]
+while the order is
+\[
+ 5+k+\sum_i\ell_i=13.
+\]
+Thus \(k=2\) or \(3\), and the nine numerical possibilities are
+\begin{align}
+ &(0,6),(1,5),(2,4),(3,3),\label{eq:kite-thirteen-two-arm-list}\\
+ &(0,0,5),(0,1,4),(0,2,3),(1,1,3),(1,2,2).
+ \label{eq:kite-thirteen-three-arm-list}
+\end{align}
+
+Only depth-two leaves in distinct arms have graph distance four.
+Consequently the \(LT\)- and \(BR\)-corner squares are such leaves in
+distinct arms.  This eliminates \((0,6)\) and \((0,0,5)\).
+
+We shall also use two distance prohibitions.  A left--right or bottom--top
+wall pair has graph distance at least three, because its normal center gap
+is at least \(L-\sqrt2>2\sqrt2\).  By
+Lemma~\ref{lem:kite-anchored-block-wall-followers}, every outer
+left--bottom pair also has graph distance at least three.
+
+For \((1,5)\), place the \(BR\)-corner leaf in the five-leaf arm; the
+reflected case is identical.  Each of its four sibling leaves is at graph
+distance two from \(BR\).  None can meet the left wall, which is opposite
+the right wall, or the top wall, which is opposite the bottom wall.
+Every pendant leaf must carry a wall row, since its sole contact row
+cannot span its two center columns.  The four siblings must therefore use
+bottom or right rows.  After the forced \(BR\)- and \(RT\)-corner rows,
+only one bottom and two right rows remain.  A second \(BR\)-corner square
+is impossible, so these are only three available rows for four leaves.
+This eliminates \((1,5)\).
+
+Finally consider \((0,1,4)\), choosing by reflection the \(LT\)-corner
+leaf in the one-leaf arm and the \(BR\)-corner leaf in the four-leaf arm.
+The other three leaves of the large arm again cannot use left or top
+rows, so they fill exactly the remaining one bottom and two right rows.
+The \(RT\)-corner carrier cannot lie in the large arm or be \(h\), because
+all those vertices are within graph distance two of the bottom label at
+\(BR\).  It cannot be the one-leaf arm parent, because that vertex is
+adjacent to the left label at \(LT\).  Hence it is either a page or the
+leafless arm parent \(q\).
+
+There must still be a second left-wall row.  If \(RT\) is a page, every
+other page, \(q\), and the one-leaf arm parent is within graph distance
+two of its right label.  If \(RT=q\), every page and the one-leaf arm
+parent is within graph distance two of its right label.  The hub, the
+large-arm parent, and all large-arm leaves were already excluded by the
+bottom and right labels in that arm.  Thus no vertex can carry the second
+left row, eliminating \((0,1,4)\).
+
+For clarity, the five cases in
+\eqref{eq:kite-thirteen-rank-two-survivors} really do survive this
+bookkeeping.  One representative wall labelling for each is shown below:
+\[
+\begin{array}{c|c|l}
+(\ell_i)&\text{four pages}&\text{arms: parent followed by leaves}\\
+\hline
+(2,4)&(-,T,T,RT)&-:L,LT\ ;\ -:B,R,R,BR\\
+(3,3)&(-,R,T,RT)&-:L,T,LT\ ;\ -:B,R,BR\\
+(0,2,3)&(-,T,T,RT)&R\ ;\ -:L,LT\ ;\ -:B,R,BR\\
+(1,1,3)&(-,R,-,RT)&T:L\ ;\ T:LT\ ;\ -:B,R,BR\\
+(1,2,2)&(-,R,R,RT)&T:L\ ;\ -:B,BR\ ;\ -:T,LT
+\end{array}
+\]
+Here a dash means wall-free, and an arm entry
+\(\sigma:\tau_1,\ldots,\tau_j\) lists the parent label followed by its
+leaf labels.  Each row has side counts \((2,2,4,4)\), respects the
+distance prohibitions used above, and gives every pendant leaf a wall
+row.  A direct partition check also shows that each augmented graph has
+the two edge-disjoint spanning trees required by
+Corollary~\ref{cor:kite-two-rooted-contact-trees}.  It is only a terminal
+combinatorial labelling, not a geometric realization.
 \end{proof}
 
 \begin{lemma}[An extremal outer wall trace costs one square]
