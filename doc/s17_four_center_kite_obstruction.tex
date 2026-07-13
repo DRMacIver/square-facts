@@ -110,7 +110,12 @@ rank-one escape, so the entire order \(5+12\) branch is impossible.
 The same wall cap reduces order \(3+5+9\) unconditionally to a unicyclic
 outer shell, and a second exact owner audit removes its smooth branch.  An
 unconditional prefix of that replay isolates the entire remaining
-nonsmooth obstruction in nine wall-labelled cusp/fan orbits.
+nonsmooth obstruction in three wall-labelled (AB) cusp/fan orbits.
+Independently, a global multiplier-work budget caps total positive contact
+mass by \(18/5\); charging endpoint-fan cancellation to unavoidable extension
+edges forces every wall-free geodesic four-core carrying at least \(1/2\) unit
+of normalized coordinate flow in a common quadrant to turn by more than
+\(0.225158\ldots\) in \(\ell^1\).
 Thus the first rank-deficient rigid-body stratum
 already has orientation-labelled structure rather than an arbitrary
 infinitesimal flex.  A cyclic turning budget forces that owner
@@ -3773,6 +3778,299 @@ without a switch.  Each adjacent-axis difference in \(V_P\) belongs to at
 most three middle-four sums.  This gives
 \eqref{eq:kite-positive-flow-window-sum}.
 \end{proof}
+
+\begin{lemma}[The global contact-multiplier budget]
+\label{lem:kite-global-contact-multiplier-budget}
+Normalize the minimum-side physical stress by
+\eqref{eq:kite-minimum-side-normalization}, and let \(\lambda_e\) be its
+positive contact multipliers.  If \(L\leq23/5\), then
+\begin{equation}
+ \mathcal M:=\sum_e\lambda_e\leq L-1\leq\frac{18}{5}.
+ \label{eq:kite-global-contact-multiplier-budget}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a tight contact \(e=ij\), write \(H_e\) for the sum of the support
+radii of squares \(i,j\) in its selected unit direction.  For a wall
+incidence \((i,W)\), write \(\mu_{iW}\) for the corresponding wall
+multiplier and \(\rho_i(W)\) for the geometric support radius of square
+\(i\) normal to \(W\).  Thus the symbols \(r_i\) in
+\eqref{eq:kite-minimum-side-equilibrium} remain exclusively right-wall
+multipliers.
+
+Multiply every square equilibrium equation by its centre and sum.  Contact
+terms combine in pairs, and tight wall rows give the work identity
+\begin{equation}
+ L=\sum_e\lambda_eH_e+
+   \sum_{i,W}\mu_{iW}\rho_i(W).
+ \label{eq:kite-global-stress-work-identity}
+\end{equation}
+Component balance and the normalization give
+\[
+ \sum_{i,W}\mu_{iW}
+ =2\sum_i(r_i+t_i)=2.
+\]
+Every unit square has \(H_e\geq1\) and \(\rho_i(W)\geq1/2\).  Hence
+\[
+ L\geq\mathcal M+1,
+\]
+which proves \eqref{eq:kite-global-contact-multiplier-budget}.
+\end{proof}
+
+For the following charge, the established lower bound
+\[
+ L\geq L_0:=\frac{40\sqrt2+19}{17}>3\sqrt2
+\]
+supplies the strict opposite-wall separation used below; the last comparison
+is \(19>11\sqrt2\).  Put
+\[
+ a=\frac{23}{10}-\frac1{\sqrt2},
+ \qquad
+ V_{\rm mass}
+ =\frac{105\sqrt3-146}{100a}
+ =0.225158437308485\ldots .
+\]
+
+\begin{proposition}[A major-flow four-core must turn]
+\label{prop:kite-major-flow-four-core-turns}
+Let \(P_0P_1P_2P_3P_4\) be a length-four geodesic in the full positive
+contact support of a normalized minimum-side stress at
+\(L_0\leq L\leq23/5\).  Suppose \(P_0\) and \(P_4\) carry no positive wall
+reactions.  Direct its four positive separator axes from \(P_{i-1}\) to
+\(P_i\), and, after one reflection in a container coordinate axis, write
+\[
+ n_i=(c_i,s_i),\qquad c_i>0,\quad s_i\geq0,
+ \qquad 1\leq i\leq4.
+\]
+Let \(\lambda_i\) be the actual positive multiplier on the \(i\)-th path
+edge, and suppose that for some \(\delta\geq1/2\),
+\begin{equation}
+ \lambda_i c_i\geq\delta\qquad(1\leq i\leq4).
+ \label{eq:kite-major-flow-four-core-capacity}
+\end{equation}
+Thus every edge of the core carries at least \(\delta\) units of scalar
+horizontal stress flow.  Then, with
+\[
+ V=\sum_{i=1}^3\lVert n_{i+1}-n_i\rVert_1,
+\]
+one has the strict lower bound
+\begin{equation}
+ \boxed{V>V_{\rm mass}.}
+ \label{eq:kite-major-flow-four-core-turn}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Assume for contradiction that \(V\leq V_{\rm mass}\).  The exact displayed
+value satisfies \(V_{\rm mass}<1/4\).  We first note that the internal
+support brace used in the variable-axis path inequality is valid even when
+two consecutive axes cross the container diagonal.  Put
+\(D_i=\lVert n_{i+1}-n_i\rVert_1\), and let \(\eta_i\) be their ordinary
+angular gap.  Since
+\[
+ 2\sin(\eta_i/2)\leq D_i\leq V<\frac14,
+\]
+we have \(x:=\eta_i/2<\arcsin(1/8)<1/6\), so \(\eta_i<\pi/4\) is also
+the short frame-circle gap.  If \(\rho_Q(n)\) denotes the support radius of
+square \(Q\) in direction \(n\), then at the internal vertex \(P_i\),
+\[
+ \rho_{P_i}(n_i)+\rho_{P_i}(n_{i+1})\geq h(\eta_i),
+ \qquad
+ D_i\leq2\sqrt2\sin x.
+\]
+Moreover
+\[
+ h(\eta_i)-1
+ =\sin x(\cos x-\sin x)
+ > (2-\sqrt2)\sin x
+ \geq\frac{\sqrt2-1}{2}D_i,
+\]
+where \(\cos x-\sin x>59/72>2-\sqrt2\) for \(x<1/6\).
+If \(p_i\geq1\) is the coordinate projection width of \(P_i\), this gives
+\begin{equation}
+ \rho_{P_i}(n_i)+\rho_{P_i}(n_{i+1})+\frac {p_i}{2}D_i
+ \geq1+\frac{D_i}{\sqrt2}.
+ \label{eq:kite-major-flow-internal-brace}
+\end{equation}
+
+Put \(c_*:=\max_i c_i\) and \(\tau:=\delta/c_*\).  From
+\eqref{eq:kite-major-flow-four-core-capacity},
+\begin{equation}
+ \lambda_i\geq\frac{\delta}{c_i}\geq\tau.
+ \label{eq:kite-major-flow-path-weight}
+\end{equation}
+At \(P_0\), orient every positive contact other than \(P_0P_1\) from its
+other endpoint towards \(P_0\).  If its unit axis and actual multiplier are
+\(m_e\) and \(\lambda_e\), centre equilibrium at the wall-reaction-free
+endpoint gives
+\[
+ \sum_{e\ni P_0,\ e\ne P_0P_1}\lambda_em_e
+ =\lambda_1n_1.
+\]
+Give these fan rows the scaled weights
+\(\mu_e=\tau\lambda_e/\lambda_1\).  Their weighted axes sum to
+\(\tau n_1\), and every scale factor is at most one.  At \(P_4\), orient
+the other positive contacts outward from \(P_4\), and scale them by
+\(\tau/\lambda_4\); their weighted axes sum to \(\tau n_4\).
+For the two fans together put
+\[
+ \Lambda=\sum_e\mu_e,\qquad
+ T=\sum_e\mu_e\lVert m_e\rVert_1,\qquad
+ Y=\sum_e\mu_e|(m_e)_y|.
+\]
+
+Give the four path separator inequalities weight \(\tau\), and give the fan
+rows the weights just defined.  The endpoint centre coefficients cancel.
+The container box contributes at most
+\(L(T+\tau V)/2\).  The three internal braces
+\eqref{eq:kite-major-flow-internal-brace} contribute at least
+\(3\tau+\tau V/\sqrt2\), the fan outsiders contribute \(T\), the two path
+endpoint supports contribute \(\tau\), and the two fan-resultant endpoint
+supports contribute \(\Lambda/2\).  Since \(L\leq23/5\), rearrangement
+gives the homogeneous variable-fan inequality
+\begin{equation}
+ \frac{13}{10}T+a\tau V
+ \geq4\tau+\frac\Lambda2.
+ \label{eq:kite-major-flow-variable-fan}
+\end{equation}
+Equivalently, if \(E=13T/10-\Lambda/2\), then
+\begin{equation}
+ E\geq\tau(4-aV).
+ \label{eq:kite-major-flow-fan-demand}
+\end{equation}
+
+There is a useful pointwise conversion from fan demand to multiplier mass.
+For a unit fan axis put \(x=|(m_e)_x|\) and \(y=|(m_e)_y|\).  Then
+\begin{equation}
+ \frac{13}{10}(x+y)-\frac12
+ <\frac{21}{20}\left(1+\frac y2\right).
+ \label{eq:kite-major-flow-pointwise-conversion}
+\end{equation}
+Indeed, after multiplication by forty this is
+\[
+ 52x+31y<62,
+\]
+whereas Cauchy--Schwarz gives
+\(52x+31y\leq\sqrt{52^2+31^2}=\sqrt{3665}<62\).
+Summing \eqref{eq:kite-major-flow-pointwise-conversion} and using
+\eqref{eq:kite-major-flow-fan-demand} yields
+\begin{equation}
+ \Lambda+\frac Y2
+ >\frac{20}{21}\tau(4-aV).
+ \label{eq:kite-major-flow-fan-mass}
+\end{equation}
+
+We next turn the absolute vertical fan mass into a charge on further contact
+edges.  Orient every positive contact of the full stress in the direction
+of its positive scalar \(y\)-flow and give it capacity
+\(\lambda_e|(m_e)_y|\); zero-vertical incidences may be ignored.  Add
+bottom and top wall half-edges as sources and sinks.  At \(P_0\), the
+scaled fan has signed vertical resultant \(\tau s_1\).  Split its positive
+and negative vertical incidences and pair
+\[
+ N_0=\frac{Y_0-\tau s_1}{2}
+\]
+units between opposite-sign fan incidences through \(P_0\); the residual
+\(\tau s_1\) is paired with the adjacent core incidence.  Such a pairing
+exists by a finite transport matrix.  Prescribe the analogous transitions
+at \(P_4\), of total weight
+\[
+ N_4=\frac{Y_4-\tau s_4}{2}.
+\]
+Pair all remaining scalar incidences arbitrarily.  Splitting vertices along
+these prescribed transitions and applying the standard flow decomposition
+produces bottom-to-top paths and directed cycles containing all prescribed
+strands.
+
+Every strand counted by \(N_0+N_4\) has already traversed two fan contacts.
+It cannot stop after precisely those two contacts: otherwise its two fan
+neighbour squares would carry bottom and top wall load and would be joined
+by a positive two-edge contact path.  But opposite-wall centres have
+coordinate gap at least
+\[
+ L-\sqrt2>2\sqrt2,
+\]
+whereas two physical contacts span at most \(2\sqrt2\).  A directed cycle
+also needs a further edge because the positive contact graph is simple.
+Thus every prescribed strand uses at least one further contact edge.
+
+Select the first such further edge on each strand.  The total selected
+strand weight on an edge \(e\) is at most its vertical capacity
+\(\lambda_e|(m_e)_y|\leq\lambda_e\), even if strands merge.  None of the
+selected edges is a fan edge, because the directed scalar flow cannot
+immediately backtrack.  None is a core edge: the first further edge is
+incident with a fan neighbour, and geodesicity in the full positive support
+excludes a fan neighbour which is a core vertex.  It also excludes a common
+neighbour of \(P_0,P_4\), so the two endpoint fan systems cannot create a
+shortcut or reuse the opposite fan.  Consequently contact multipliers
+outside the four core edges and the two fan sets have total mass at least
+\begin{equation}
+ N_0+N_4
+ =\frac Y2-\frac\tau2(s_1+s_4).
+ \label{eq:kite-major-flow-extension-mass}
+\end{equation}
+
+The actual four core multipliers have mass at least
+\(\delta\sum_i1/c_i\) by
+\eqref{eq:kite-major-flow-four-core-capacity}.  The actual fan multipliers
+have mass at least \(\Lambda\), because their scale factors are at most one.
+These sets and the extension set are disjoint.  Combining
+\eqref{eq:kite-major-flow-fan-mass} and
+\eqref{eq:kite-major-flow-extension-mass} therefore gives
+\begin{align}
+ \frac{\mathcal M}{\delta}
+ &>
+ \sum_{i=1}^4\frac1{c_i}
+ +\frac1{c_*}
+  \left\{
+   \frac{20}{21}(4-aV)-\frac{s_1+s_4}{2}
+  \right\}.
+ \label{eq:kite-major-flow-exact-mass-charge}
+\end{align}
+
+It remains only to remove the individual angles.  Since \(c_*\geq c_i\),
+for either endpoint \(i\in\{1,4\}\),
+\[
+ \frac1{c_i}-\frac{s_i}{2c_*}
+ \geq\frac{1-s_i/2}{c_i}
+ \geq\frac{\sqrt3}{2}.
+\]
+The last inequality follows on squaring from
+\[
+ (1-s/2)^2-\frac34(1-s^2)=(s-1/2)^2\geq0.
+\]
+The two internal terms \(1/c_2,1/c_3\) are at least one.  Also
+\(c_*\leq1\) and \(4-aV>0\).  Hence
+\begin{equation}
+ \frac{\mathcal M}{\delta}
+ >2+\sqrt3+\frac{20}{21}(4-aV).
+ \label{eq:kite-major-flow-angle-free-charge}
+\end{equation}
+
+Finally \(\mathcal M\leq18/5\) and \(\delta\geq1/2\), so the left side is
+at most \(36/5\).  Therefore
+\[
+ 2+\sqrt3+\frac{20}{21}(4-aV)<\frac{36}{5},
+\]
+or, equivalently,
+\[
+ aV>4-\frac{21}{20}\left(\frac{26}{5}-\sqrt3\right)
+ =\frac{105\sqrt3-146}{100}.
+\]
+This is exactly \(V>V_{\rm mass}\), contradicting the assumption and
+proving the proposition.
+\end{proof}
+
+\begin{remark}[What the global charge does and does not close]
+The proposition closes a low-turn, common-quadrant four-core which is a
+bottleneck for the larger of the horizontal and vertical normalized wall
+loads, since that load is at least \(1/2\).  It does not by itself prevent a
+small-flow detour.  The remaining escapes are a quadrant-sign switch,
+variation greater than \(V_{\rm mass}\), a positive wall reaction at a core
+endpoint, a nongeodesic chord, or genuine splitting which routes a positive
+amount of the major coordinate flow around the core.
+\end{remark}
 
 \begin{corollary}[A long contact or a physical five-path]
 \label{cor:kite-minimum-side-long-or-P5}
