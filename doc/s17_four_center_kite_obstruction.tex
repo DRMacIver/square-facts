@@ -108,7 +108,9 @@ order-ten and order-eleven branches, as well as every rank-two
 \(5+12\) row.  An exact unicyclic wall-order audit removes the remaining
 rank-one escape, so the entire order \(5+12\) branch is impossible.
 The same wall cap reduces order \(3+5+9\) unconditionally to a unicyclic
-outer shell, and a second exact owner audit removes its smooth branch.
+outer shell, and a second exact owner audit removes its smooth branch.  An
+unconditional prefix of that replay isolates the entire remaining
+nonsmooth obstruction in nine wall-labelled cusp/fan orbits.
 Thus the first rank-deficient rigid-body stratum
 already has orientation-labelled structure rather than an arbitrary
 infinitesimal flex.  A cyclic turning budget forces that owner
@@ -8953,6 +8955,75 @@ active rows, so equality holds in all three counts.  Component rank gives
 entry is sharp and the displayed pattern is forced.
 \end{proof}
 
+\begin{proposition}[The unconditional nine-square replay prefix]
+\label{prop:kite-nine-square-unconditional-prefix}
+In the order \(3,5,9\) branch, impose the forced side-count patterns on a
+connected \(P_6\)-free unicyclic outer graph of order nine and maximum
+degree at most seven.  Before any angular-smoothness assumption, the exact
+replay leaves five of the nineteen graph types and 1636 wall labellings.
+The rigid wall-sandwich lemma removes two graph types completely and leaves
+360 labellings on the three triangle-hub graphs with height-two arm
+partitions
+\[
+ (2,2),\qquad(1,3),\qquad(1,1,1).
+\]
+Modulo graph automorphisms and reflection in the container diagonal, these
+form respectively seven, four, and four wall-label orbits.
+
+The exact wall-endpoint rank obstruction removes every \((1,1,1)\) orbit
+and two of the seven \((2,2)\) orbits; it removes no \((1,3)\) orbit.
+Thus the exact nonsmooth residue consists of nine orbits and 256
+labellings: five \((2,2)\) orbits with 160 labellings and four \((1,3)\)
+orbits with 96 labellings.
+\end{proposition}
+
+\begin{proof}
+The graph and wall-colouring replay is
+\[
+ \texttt{python3 scripts/s17\_n9\_w10\_unicyclic\_ledger.py}.
+\]
+Canonical rooted-tree generation around cycles of length three through
+five, followed by the \(P_6\) and degree tests, gives nineteen graph types.
+The necessary graph-distance, eccentricity, leaf, corner, and side-count
+tests used in the order-twelve replay leave five graph types and 1636
+labellings.
+
+If one vertex has three neighbours on one wall, order those neighbours as
+\(A,E,C\).  Lemma~\ref{lem:kite-wall-sandwich-closes} supplies the contacts
+\(AE,EC\).  Together with the three contacts to their common parent, this
+is a four-vertex subgraph of cycle rank two, impossible in a unicyclic
+graph.  Applying this exact cut gives the stated three graphs and 360
+labellings.  The replay enumerates their degree-preserving graph
+automorphisms, applies the container-diagonal reflection, and asserts the
+fifteen orbit representatives and their multiplicities.
+
+For each representative it enumerates every wall order consistent with
+corner carriers and known same-wall contacts.  At each adjacent wall pair
+it then applies Lemma~\ref{lem:kite-wall-endpoint-rank-obstruction},
+including the forced contacts in the rank-\((2,2)\) equality case and the
+forbidden rank pair \(\{1,3\}\).  The surviving orbit and labelling counts
+are exactly those displayed in the proposition.
+\end{proof}
+
+\begin{remark}[The nine-square residue is genuinely nonsmooth]
+\label{rem:kite-nine-square-nonsmooth-residue}
+Every one of the 256 endpoint survivors has two double-corner graph leaves.
+In 112 labellings, forming four orbits, both are of type A: the parent
+touches an incident wall, and the present corner-leaf torque argument can
+dispose of this configuration only by excluding its wall-support cusp.  In
+the other 144 labellings, forming five orbits, one leaf is type A and the
+other has a wall-free parent, type B.  Among the type-B cases, 24 have a
+degree-two parent and retain the aligned-transmission cusp; the remaining
+120 have an additional pendant branch and retain the local branch-fan
+escape.  The replay asserts the coarser exact split
+\[
+ 112\text{ of type }AA,\qquad 144\text{ of type }AB.
+\]
+Thus the smooth owner audit still returns zero escapes, but its two decisive
+steps are precisely cusp exclusions.  The unconditional wall-sandwich and
+endpoint-rank lemmas do not close the order \(3,5,9\) branch.
+\end{remark}
+
 \begin{corollary}[The smooth order \(3,5,9\) is impossible]
 \label{cor:kite-no-smooth-order-three-five-nine}
 At a global minimum-side physical-contact vertex in the \(P_6\)-free,
@@ -8980,17 +9051,17 @@ walls therefore leave exactly the five outer side-count patterns
  (2,1,4,3),\quad(2,1,3,4).
 \]
 
-Canonical rooted-tree generation around cycles of length three through
-five, followed by the \(P_6\) and degree tests, gives nineteen unicyclic
-graph types.  The replay imposes only necessary conditions proved above:
+The unconditional replay prefix in
+Proposition~\ref{prop:kite-nine-square-unconditional-prefix} imposes only
+the following necessary conditions proved above:
 outer left--bottom graph distances are at least three by
 Proposition~\ref{prop:kite-polygonal-contact-shell-deficit}, and the same
 holds across opposite walls;
 an eccentricity-two vertex is wall-free because all four walls occur;
 every leaf has a wall row; corner carriers are unique, with no outer
 bottom-left carrier and with opposite far-corner carriers at graph distance
-at least four; and, on a smooth chart, one parent cannot have three
-same-wall neighbours.  It also records the arithmetic identity that
+at least four.  The unconditional wall-sandwich cut replaces the formerly
+smooth same-wall-triple cut.  The replay also records the arithmetic identity that
 double-wall vertices outnumber wall-free vertices by one.
 
 Exactly three graph types survive, with 360 wall labellings in total.  Each
