@@ -4952,6 +4952,43 @@ is the reflection.  Thus all nonzero \(V_i\) have one sign, and substitution
 gives exactly the three displayed rows.
 \end{proof}
 
+\begin{proposition}[The two outer diagonal wall arcs are terminal]
+\label{prop:kite-diagonal-wall-arc-terminal}
+In the setting of
+Proposition~\ref{prop:kite-diagonal-path-wall-terminal}, if
+\(t=-b\) or \(t=b-4\), then the whole packing contains at most sixteen
+squares.
+\end{proposition}
+
+\begin{proof}
+It is enough to treat \(t=-b\), since reflection across \(U=0\), followed
+by reversal of the path order, gives the \(t=b-4\) row.  In the original
+container coordinates take the eleven points
+\[
+\begin{gathered}
+ (2.025,1.425),\ (2.175,2.325),\ (2.34,0.93),\\
+ (2.755,2.795),\ (2.83033009,1.76586399),\ (3.075,2.025),\\
+ (3.225,0.975),\ (3.675,0.975),\ (3.655,1.855),\\
+ (3.71421356,2.70974747),\ (1.51,2.73).
+\end{gathered}
+\]
+An outward-rounded interval enumeration proves that every contained unit
+square either overlaps one of the five wall-arc squares in its interior or
+contains one of these points with both square-frame coordinates at most
+\(0.49\) in absolute value.  Every further packed square therefore contains
+a distinct point strictly in its interior, so at most eleven further
+squares can occur.
+
+As in Proposition~\ref{prop:kite-diagonal-wall-elbow-terminal}, the obstacle
+centers and angles are independently robust to radius \(10^{-12}\).  The
+certificate uses \(57557\) interval boxes.  The committed input and
+non-atlas conditional certificate have stem
+\texttt{s17-diagonal-wall-arc-}\allowbreak\texttt{eleven-point} in the usual
+unavoidable input and certificate directories.
+
+They are replayed by \texttt{make verify-s17-diagonal-wall-arc}.
+\end{proof}
+
 The middle row is a literal full-rank elbow.  In the original container
 coordinates take five \(45^\circ\) squares with centers
 \[
