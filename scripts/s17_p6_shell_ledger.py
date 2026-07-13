@@ -4,10 +4,14 @@
 This is finite integer bookkeeping, not a packing search.  It starts from
 the 27 rows certified by s17_p6_component_ledger.py and applies only:
 
-* the relative-isoperimetric lower bound on the graph distance of a shell;
+* the polygonal relative-isoperimetric lower bound on the graph distance of
+  a shell;
+* the same-wall lower bound obtained from cumulative left/bottom wall rows;
 * the corresponding P6-free edge caps;
 * the fact that every nonouter shell can use only the six left/bottom wall
-  rows left after the outer component's compulsory two rows.
+  rows left after the outer component's compulsory two rows;
+* the corner-triple obstruction in the forced order 1-4-12;
+* the anchored-block wall-follower obstruction in the forced order 4-4-9.
 """
 
 from itertools import permutations
@@ -22,13 +26,32 @@ def unique_permutations(parts: tuple[int, ...]):
 
 
 def forced_distance(enclosed: int) -> int | None:
-    """Conservative integer consequence of m <= 2(d+1)^2/pi.
+    """Integer consequence of the polygonal contact-shell inequality.
 
-    The successive capacities for d=0,1,2,3,4 lie below
-    1,3,6,11,16.  Thus the returned distance is necessary.  None
-    means that a P6-free component (diameter at most four) cannot enclose
-    that many unit-square interiors.
+    For a d-edge crosscut with k=d+1 path squares, the bound is
+
+        m <= k/2 * (cot(pi/(4k)) - 1).
+
+    Its integer capacities for d=0,1,2,3,4 are 0,1,4,8,13.  None means
+    that a P6-free component (diameter at most four) cannot enclose that
+    many unit-square interiors.
     """
+
+    if enclosed == 0:
+        return 0
+    if enclosed <= 1:
+        return 1
+    if enclosed <= 4:
+        return 2
+    if enclosed <= 8:
+        return 3
+    if enclosed <= 13:
+        return 4
+    return None
+
+
+def coarse_forced_distance(enclosed: int) -> int | None:
+    """Integer consequence of the preceding smooth isoperimetric bound."""
 
     if enclosed == 0:
         return 0
@@ -53,6 +76,9 @@ def forced_edge_cap(n: int, distance: int) -> int | None:
     if distance > min(4, n - 1):
         return None
     cap = edge_cap(n)
+    if distance >= 2:
+        # The selected wall squares are distinct and nonadjacent.
+        cap = min(cap, n * (n - 1) // 2 - 1)
     if distance >= 3:
         cap = min(cap, spanning_edge_cap(n))
     if distance >= 4:
@@ -60,9 +86,156 @@ def forced_edge_cap(n: int, distance: int) -> int | None:
     return cap
 
 
-def viable_orders(parts: tuple[int, ...]):
+def coarse_forced_edge_cap(n: int, distance: int) -> int | None:
+    """Edge caps used at the preceding smooth-isoperimetric stage."""
+
+    if distance > min(4, n - 1):
+        return None
+    cap = edge_cap(n)
+    if distance >= 3:
+        cap = min(cap, spanning_edge_cap(n))
+    if distance >= 4:
+        cap = min(cap, diameter_four_edge_cap(n))
+    return cap
+
+
+def wall_count_distance(prefix_walls: int, own_walls: int, outer: bool) -> int:
+    """Distance forced by cumulative nested left/bottom wall rows.
+
+    If the relevant components use ``s`` left/bottom rows in total, the
+    same-wall gap makes the selected endpoint centers farther than
+    ``(s - 2) / sqrt(2)``.  A contact path of ``d`` edges has center length
+    at most ``d * sqrt(2)``, so ``d >= floor(s / 2)``.  Every wall row of a
+    nonouter component is on the left or bottom; for the outer component we
+    count only its two compulsory rows there.
+    """
+
+    left_bottom_walls = prefix_walls + (2 if outer else own_walls)
+    return left_bottom_walls // 2
+
+
+def close_wall_distance_feedback(order: tuple[int, ...]):
+    """Find the least wall-demand/distance fixed point for one shell order."""
+
+    wall_demands = [max(2, 2 * n - edge_cap(n)) for n in order]
+
+    while True:
+        enclosed = 0
+        prefix_walls = 0
+        next_walls = []
+        distances = []
+
+        for index, n in enumerate(order):
+            area_distance = forced_distance(enclosed)
+            if area_distance is None:
+                return None
+
+            if index == 0:
+                cumulative_distance = 0
+            else:
+                cumulative_distance = wall_count_distance(
+                    prefix_walls,
+                    wall_demands[index],
+                    outer=index == len(order) - 1,
+                )
+            distance = max(area_distance, cumulative_distance)
+            cap = forced_edge_cap(n, distance)
+            if cap is None:
+                return None
+
+            demand = max(wall_demands[index], 2, 2 * n - cap)
+            next_walls.append(demand)
+            distances.append(distance)
+            if index < len(order) - 1:
+                prefix_walls += demand
+            enclosed += n
+
+        if next_walls == wall_demands:
+            return tuple(next_walls), tuple(distances)
+        wall_demands = next_walls
+
+
+def corner_triple_obstruction(
+    order: tuple[int, ...],
+    wall_demands: tuple[int, ...],
+    distances: tuple[int, ...],
+) -> bool:
+    """Recognize the exact 1-4-12 corner-triple contradiction.
+
+    The singleton is a bottom-left corner square.  Exact total wall demand
+    forces the middle four-vertex component to have three distinct
+    left/bottom wall squares, split 2+1 between the walls.  Every one of the
+    two cross-wall pairs must be a nonedge by the corner-triple lemma, so
+    the component has at most four edges.  Rank would then require at least
+    four wall rows, contradicting its forced demand three.
+    """
+
+    if order != (1, 4, 12):
+        return False
+    assert wall_demands == (2, 3, 10)
+    assert distances == (0, 2, 3)
+    assert sum(wall_demands) == 15
+    cross_wall_non_edges = 2
+    middle_edge_cap = 4 * 3 // 2 - cross_wall_non_edges
+    assert 2 * 4 - middle_edge_cap == 4 > wall_demands[1]
+    return True
+
+
+def anchored_block_obstruction(
+    order: tuple[int, ...],
+    wall_demands: tuple[int, ...],
+    distances: tuple[int, ...],
+) -> bool:
+    """Recognize the exact 4-4-9 anchored-block contradiction.
+
+    Feedback forces wall demands 2,3,7.  The inner four-component is
+    therefore a physical K4 and tiles an anchored side-two block.  Its open
+    unit incircle prevents every cross-wall contact in the next component.
+    Three distinct wall squares split 2+1, so that component misses at least
+    two of its six possible edges and cannot have the five edges required by
+    rank.
+    """
+
+    if order != (4, 4, 9):
+        return False
+    assert wall_demands == (2, 3, 7)
+    assert distances == (0, 2, 3)
+    cross_wall_non_edges = 2
+    middle_edge_cap = 4 * 3 // 2 - cross_wall_non_edges
+    assert 2 * 4 - middle_edge_cap == 4 > wall_demands[1]
+    return True
+
+
+def viable_orders(
+    parts: tuple[int, ...], *, apply_anchored_block: bool = True
+):
     # The preceding four-component argument first eliminates 7+5+4+1 by
     # its exact anchored K4 and then eliminates 6+5+5+1 isoperimetrically.
+    if len(parts) == 4:
+        return []
+    viable = []
+    for order in unique_permutations(parts):
+        closed = close_wall_distance_feedback(order)
+        if closed is None:
+            continue
+        wall_demands, distances = closed
+        if sum(wall_demands[:-1]) > 6:
+            continue
+        if sum(wall_demands) > 15:
+            continue
+        if corner_triple_obstruction(order, wall_demands, distances):
+            continue
+        if apply_anchored_block and anchored_block_obstruction(
+            order, wall_demands, distances
+        ):
+            continue
+        viable.append((order, tuple(wall_demands), tuple(distances)))
+    return viable
+
+
+def coarse_viable_orders(parts: tuple[int, ...]):
+    """Replay the nineteen-row stage before the polygonal sharpening."""
+
     if len(parts) == 4:
         return []
     viable = []
@@ -70,31 +243,44 @@ def viable_orders(parts: tuple[int, ...]):
         enclosed = 0
         wall_demands = []
         distances = []
-        valid = True
         for n in order:
-            distance = forced_distance(enclosed)
+            distance = coarse_forced_distance(enclosed)
             if distance is None:
-                valid = False
                 break
-            cap = forced_edge_cap(n, distance)
+            cap = coarse_forced_edge_cap(n, distance)
             if cap is None:
-                valid = False
                 break
             wall_demands.append(max(2, 2 * n - cap))
             distances.append(distance)
             enclosed += n
-
-        if not valid:
-            continue
-        if sum(wall_demands[:-1]) > 6:
-            continue
-        if sum(wall_demands) > 15:
-            continue
-        viable.append((order, tuple(wall_demands), tuple(distances)))
+        else:
+            if sum(wall_demands[:-1]) <= 6 and sum(wall_demands) <= 15:
+                viable.append((order, tuple(wall_demands), tuple(distances)))
     return viable
 
 
 ELIMINATED = {
+    (12, 4, 1),
+    (11, 4, 2),
+    (11, 3, 3),
+    (10, 6, 1),
+    (10, 4, 3),
+    (9, 7, 1),
+    (9, 6, 2),
+    (9, 4, 4),
+    (8, 8, 1),
+    (8, 7, 2),
+    (8, 6, 3),
+    (7, 7, 3),
+    (7, 6, 4),
+    (6, 6, 5),
+    (7, 5, 4, 1),
+    (6, 5, 5, 1),
+}
+
+WALL_DISTANCE_ELIMINATED = ELIMINATED - {(9, 4, 4)}
+
+SHELL_ELIMINATED = {
     (9, 7, 1),
     (9, 6, 2),
     (8, 8, 1),
@@ -108,8 +294,23 @@ ELIMINATED = {
 
 if __name__ == "__main__":
     rows = [parts for parts, _baseline, _extra in EXPECTED]
+    shell_eliminated = {
+        parts for parts in rows if not coarse_viable_orders(parts)
+    }
+    assert shell_eliminated == SHELL_ELIMINATED
+    assert len(rows) - len(shell_eliminated) == 19
+
+    wall_distance_eliminated = {
+        parts
+        for parts in rows
+        if not viable_orders(parts, apply_anchored_block=False)
+    }
+    assert wall_distance_eliminated == WALL_DISTANCE_ELIMINATED
+    assert len(rows) - len(wall_distance_eliminated) == 12
+
     eliminated = {parts for parts in rows if not viable_orders(parts)}
     assert eliminated == ELIMINATED
+    assert len(rows) - len(eliminated) == 11
 
     for parts in rows:
         orders = viable_orders(parts)

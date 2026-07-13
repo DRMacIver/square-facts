@@ -5249,6 +5249,184 @@ the nesting.  The corner-side region does not meet the top or right wall,
 which proves the final assertion.
 \end{proof}
 
+\begin{lemma}[Exact same-wall separation]
+\label{lem:kite-exact-same-wall-separation}
+For a reduced frame angle \(\theta\in[-\pi/4,\pi/4]\), put
+\[
+ r_\theta=\frac{\cos\theta+|\sin\theta|}{2}.
+\]
+Suppose two packed unit squares touch the left wall and have centers
+\[
+ (r_\alpha,y_1),\qquad (r_\beta,y_2),
+ \qquad y_1\leq y_2.
+\]
+Then
+\begin{equation}
+ y_2-y_1\geq1+|r_\beta-r_\alpha|.
+ \label{eq:kite-exact-same-wall-separation}
+\end{equation}
+The inequality is strict if the two closed squares do not meet.  The
+reflected statement holds on each of the other three container walls.
+\end{lemma}
+
+\begin{proof}
+Write \(K_\theta\) for the unit square of frame \(\theta\), centered at the
+origin.  For \(0\leq t\leq\pi/4\), abbreviate
+\[
+ c=\cos t,\quad s=\sin t,\quad
+ r=\frac{c+s}{2},\quad q=\frac{c-s}{2}.
+\]
+We first note the elementary containment
+\begin{equation}
+ [-q,q]\times\{1-r\}\subset K_{\varepsilon t}
+ \qquad(\varepsilon\in\{-1,1\}).
+ \label{eq:kite-same-wall-horizontal-chord}
+\end{equation}
+For \(\varepsilon=1\), test the two endpoints in the orthonormal square
+frame \((c,s),(-s,c)\).  At \((-q,1-r)\) the two frame coordinates are
+\(s-1/2\) and \(c-1/2\).  At \((q,1-r)\) they are
+\[
+ E=\frac{\cos2t+2s-2cs}{2},
+ \qquad
+ F=\frac{-\cos2t+2c-2cs}{2}.
+\]
+They all lie in \([-1/2,1/2]\).  Indeed
+\[
+ E-\frac12=s(1-s-c)\leq0,qquad
+ F-\frac12=c(1-s-c)\leq0,
+\]
+while \(E\geq0\) and
+\(F+1/2=s^2+c(1-s)\geq0\).  Convexity proves the segment
+containment; reflection in the vertical axis proves the other sign.
+
+Put \(d=r_\beta-r_\alpha\).  Suppose first that \(d\geq0\), so
+\(A=|\alpha|\leq B=|\beta|\).  The top vertex of \(K_\beta\) is
+\[
+ v_\beta=(\operatorname{sgn}(\beta)q_B,r_B).
+\]
+For \(p=(d,1+d)\), the point \(p-v_\beta\) has height \(1-r_A\) and
+horizontal coordinate
+\[
+ \sin B-r_A\quad(\beta\geq0),
+ \qquad
+ \cos B-r_A\quad(\beta\leq0).
+\]
+Both \(\sin B\) and \(\cos B\) lie in
+\([\sin A,\cos A]=[r_A-q_A,r_A+q_A]\).  Hence
+\(p-v_\beta\) belongs to the segment
+\eqref{eq:kite-same-wall-horizontal-chord} in \(K_\alpha\), and therefore
+\[
+ (d,1+|d|)=p\in K_\alpha+K_\beta.
+\]
+If \(d\leq0\), take instead the top vertex of \(K_\alpha\) and put
+\(p=(d,1-d)\).  Now \(A\geq B\), and the remaining horizontal coordinate
+is \(r_B-\cos A\) or \(r_B-\sin A\).  Since
+\(\sin A,\cos A\in[\sin B,\cos B]\), the same chord containment in
+\(K_\beta\) gives the identical conclusion.
+
+The Minkowski sum contains the open unit disk, the sum of the two open
+radius-one-half incircles.  Since
+\(|d|\leq(\sqrt2-1)/2<1\), the point \((d,0)\) is in its interior.
+Every point \((d,h)\) with \(0\leq h<1+|d|\) is a proper convex
+combination of \((d,0)\) and the displayed point \(p\), and is consequently
+in the interior of \(K_\alpha+K_\beta\).  Such a center displacement would
+make the two square interiors overlap.  Equality is also impossible when
+the closed squares are disjoint, because then the displacement cannot lie
+even in the closed Minkowski sum.  This proves both assertions.
+\end{proof}
+
+\begin{corollary}[The corner-triple obstruction]
+\label{cor:kite-corner-triple-obstruction}
+Let \(T\) be a unit square touching the left and bottom walls.  Let \(W\)
+be a distinct square touching the left wall above \(T\), and let \(S\) be
+a distinct square touching the bottom wall to the right of \(T\).  If
+\(W\) and \(S\) meet physically, then both meet \(T\).  Moreover the only
+possible configuration is the axis-parallel triple with centers
+\[
+ (1/2,1/2),\qquad(1/2,3/2),\qquad(3/2,1/2),
+\]
+whose three squares meet at \((1,1)\).
+\end{corollary}
+
+\begin{proof}
+Write the centers as
+\[
+ z_T=(t,t),\qquad z_W=(w,Y),\qquad z_S=(X,s),
+ \qquad t,w,s\in[1/2,1/\sqrt2].
+\]
+Put \(a=w-t\) and \(b=s-t\).  The same-wall lemma gives
+\[
+ X-w\geq1+|b|-a,qquad
+ Y-s\geq1+|a|-b.
+\]
+Both coordinate differences are positive, and the sum of their two
+right-hand excesses over one is
+\[
+ |a|+|b|-a-b\geq0.
+\]
+Consequently \(|z_W-z_S|\geq\sqrt2\), with strict inequality if either
+\(W\) misses \(T\) or \(S\) misses \(T\).  Physical meeting gives the
+reverse inequality: route between the centers through a meeting point and
+use the two circumradii \(1/\sqrt2\).  Thus every inequality is equality
+and both claimed contacts occur.
+
+Equality further gives \(a=b\geq0\) and
+\(z_S-z_W=(1,-1)\).  Equality in the circumradius triangle inequality
+makes the meeting point a pair of opposite circumvertices.  The direction
+\((1,-1)\) is therefore a square diagonal for both \(W\) and \(S\), so
+their reduced frames are axis-parallel and \(w=s=1/2\).  Now
+\(a=b\geq0\) and \(t\geq1/2\) force \(t=1/2\), giving the displayed
+configuration.
+\end{proof}
+
+\begin{proposition}[Wall rows force shell distance]
+\label{prop:kite-wall-rows-force-shell-distance}
+In the laminar order \(C_1,\ldots,C_c\) of
+Proposition~\ref{prop:kite-laminar-contact-components}, all left-wall
+traces of one component occur as a block, and the same holds on the bottom
+wall.  Fix \(j\geq2\), and let \(A\) be the topmost left-wall square and
+\(B\) the rightmost bottom-wall square of \(C_j\).  If \(p,q\) are the
+cumulative numbers of left- and bottom-wall rows belonging to
+\(C_1,\ldots,C_j\), then
+\begin{equation}
+ |z_A-z_B|>\frac{p+q-2}{\sqrt2},
+ \qquad
+ d_{C_j}(A,B)\geq\left\lfloor\frac{p+q}{2}\right\rfloor.
+ \label{eq:kite-wall-row-shell-distance}
+\end{equation}
+For \(j<c\), one has
+\(p+q=\sum_{i\leq j}w_i\).  For the outer component,
+\(p+q\geq2+\sum_{i<j}w_i\).
+\end{proposition}
+
+\begin{proof}
+Choose arbitrary left and bottom traces in each of two components and join
+them by arcs inside the respective component unions.  Nonalternation of
+the arc endpoints says that their orders on the two walls agree.  Since the
+choices were arbitrary, mixed or interleaved wall traces are impossible;
+each component occupies one block on each wall.
+
+Write \(z_A=(r,y)\), \(z_B=(x,s)\).  Telescope
+Lemma~\ref{lem:kite-exact-same-wall-separation} through the first \(p\)
+left contacts and the first \(q\) bottom contacts.  At every component
+transition the consecutive closed squares are disjoint, so at least one
+summand is strict.  The triangle inequality for the successive support
+radii gives
+\[
+ y>p-1+r,qquad x>q-1+s.
+\]
+Hence
+\[
+ (x-r)+(y-s)>p+q-2.
+\]
+Both summands are positive, and the quadratic-mean inequality proves the
+first part of \eqref{eq:kite-wall-row-shell-distance}.  A path of \(d\)
+physical contacts has center length at most \(d\sqrt2\).  Therefore
+\(2d>p+q-2\), which for integral \(d\) is precisely the displayed lower
+bound.  Only the outer component can spend wall rows on the top or right;
+this gives the two final row counts.
+\end{proof}
+
 \begin{proposition}[Relative-isoperimetric bound for a contact shell]
 \label{prop:kite-contact-shell-isoperimetric}
 Let a physical contact component contain a left-to-bottom crosscut which
@@ -5366,6 +5544,302 @@ orders of each displayed partition under precisely these integer
 conditions removes the six rows in the statement.  The cited replay script
 contains the transparent enumeration and asserts both the eliminated set
 and the nineteen-row survivor count.
+\end{proof}
+
+\begin{proposition}[Polygonal deficit for a contact shell]
+\label{prop:kite-polygonal-contact-shell-deficit}
+In the setting of
+Proposition~\ref{prop:kite-contact-shell-isoperimetric}, suppose the
+shortest left-to-bottom path has \(d\geq1\) contact edges, and put
+\(k=d+1\).  Then the sharper bound
+\begin{equation}
+ m\leq \frac{k}{2}
+ \left\{\cot\left(\frac{\pi}{4k}\right)-1\right\}
+ \label{eq:kite-polygonal-contact-shell-deficit}
+\end{equation}
+holds.  In particular the integral capacities are
+\[
+\begin{array}{c|rrrr}
+d&1&2&3&4\\
+\hline
+m&1&4&8&13.
+\end{array}
+\]
+Thus a \(P_6\)-free shell enclosing respectively
+\(2,5,9,14\) squares must have distance at least
+\(2,3,4,5\), the last of which is impossible.
+\end{proposition}
+
+\begin{proof}
+Choose the path shortest between the sets of all left-wall and bottom-wall
+squares in the component.  Let its squares be
+\(Q_1,\ldots,Q_k\).  Choose a left-wall point \(p_0\in Q_1\), a
+bottom-wall point \(p_k\in Q_k\), and physical meeting points
+\(p_i\in Q_i\cap Q_{i+1}\).  Convexity puts each preliminary chord
+\([p_{i-1},p_i]\) inside \(Q_i\).  A shortest graph path is induced, so
+nonconsecutive path squares are disjoint as closed sets.  Adjacent chords
+can only backtrack along a common boundary segment.  Delete such
+backtracks successively; this replaces the two incident pieces by shorter
+chords in the same two squares.  The result is a simple left-to-bottom
+polygonal crosscut with at most \(k\) square chords.  Pad it with collapsed
+chords if necessary, relabel the pieces \(\sigma_1,\ldots,\sigma_k\), and
+only now put
+\[
+ t_i=\operatorname{len}(\sigma_i)\leq\sqrt2.
+\]
+No internal path square touches the relevant wall, by shortestness between
+the two wall-square sets.
+
+For \(0\leq t\leq\sqrt2\), put
+\[
+ a(t)=
+ \begin{cases}
+ 0,&t\leq1,\\[1mm]
+ \frac12\sqrt{t^2-1},&t\geq1.
+ \end{cases}
+\]
+A chord of length \(t\) cuts at least area \(a(t)\) from either side of a
+unit square.  For \(t\leq1\) this is trivial.  If the endpoints lie on
+opposite sides, write them as \((0,a),(1,b)\).  Then
+\(u=|a-b|=\sqrt{t^2-1}\), while
+\(u\leq a+b\leq2-u\), so each side has area at least \(u/2\).  If they
+lie on adjacent sides, write them as \((a,0),(0,b)\).  The corner triangle
+has area \(ab/2\), and
+\[
+ a^2b^2-(t^2-1)=(1-a^2)(1-b^2)\geq0.
+\]
+The corner side \(\Omega\) of the crosscut therefore satisfies
+\begin{equation}
+ |\Omega|\geq m+\sum_{i=1}^k a(t_i).
+ \label{eq:kite-contact-shell-path-square-area}
+\end{equation}
+The path-square interiors are disjoint, so these shell portions may indeed
+be added to the \(m\) enclosed unit-square interiors.
+
+Reflect \(\Omega\) in the two supporting wall lines.  The reflected polygon
+has area \(4|\Omega|\), at most \(4k\) sides, and perimeter at most \(4S\),
+where \(S=\sum_i t_i\).  The polygonal isoperimetric inequality for an
+\(N\)-gon,
+\[
+ A\leq\frac{P^2}{4N\tan(\pi/N)},
+\]
+applied with \(N=4k\), gives
+\begin{equation}
+ |\Omega|\leq
+ \frac{S^2}{c_k},
+ \qquad
+ c_k=4k\tan\left(\frac{\pi}{4k}\right).
+ \label{eq:kite-contact-shell-polygonal-upper}
+\end{equation}
+Fewer sides or collinear edges only strengthen the bound.
+
+It remains to maximize
+\[
+ F(t_1,\ldots,t_k)=
+ \frac{(\sum_i t_i)^2}{c_k}-\sum_i a(t_i).
+\]
+On every box obtained by splitting each coordinate interval at one, this
+function is convex: the first term is convex, and on \([1,\sqrt2]\)
+\[
+ \frac{d^2}{dt^2}\left\{-\frac12\sqrt{t^2-1}\right\}
+ =\frac1{2(t^2-1)^{3/2}}>0.
+\]
+It is therefore enough to test \(t_i\in\{0,1,\sqrt2\}\).  Replacing zero
+by one increases \(F\).  If exactly \(r\) entries equal \(\sqrt2\), put
+\(\delta=\sqrt2-1\); then
+\[
+ F_r=\frac{(k+r\delta)^2}{c_k}-\frac r2.
+\]
+For \(k\geq2\), this is strictly increasing in \(r\).  Indeed its first
+term has increment numerator
+\[
+ 2(k+r\delta)\delta+\delta^2
+ \geq4(\sqrt2-1)+(\sqrt2-1)^2=2\sqrt2-1,
+\]
+whereas
+\[
+ \frac{c_k}{2}\leq4(\sqrt2-1)<2\sqrt2-1.
+\]
+Thus every maximum has \(t_i=\sqrt2\).  Combining
+\eqref{eq:kite-contact-shell-path-square-area} and
+\eqref{eq:kite-contact-shell-polygonal-upper} gives
+\[
+ m\leq\frac{2k^2}{c_k}-\frac{k}{2}
+ =\frac{k}{2}
+ \left\{\cot\left(\frac{\pi}{4k}\right)-1\right\},
+\]
+as required.  Direct comparison with the next integers gives the displayed
+capacity table.
+\end{proof}
+
+\begin{remark}[The tight eight-square shell is near-diagonal]
+\label{rem:kite-eight-square-shell-near-diagonal}
+For \(d=3\), the right side of
+\eqref{eq:kite-polygonal-contact-shell-deficit} is
+\[
+ 2\{\cot(\pi/16)-1\}=8.054678\ldots.
+\]
+Keeping one chord variable free and putting the other three at their
+maximal value shows that \(m=8\) forces every chord length to exceed
+\(1.3949\).  Thus every chord joins boundary points very near opposite
+square corners.  This is genuinely orientation-sensitive information, not
+an incircle or center-distance relaxation.  A quarter of a regular
+sixteen-gon with four unit-square diagonals shows that a path-only argument
+cannot remove the last \(0.0547\); another packed shell or block must be
+used.
+\end{remark}
+
+\begin{corollary}[Wall-distance pruning of the \(P_6\)-free ledger]
+\label{cor:kite-P6-wall-distance-ledger}
+After Corollary~\ref{cor:kite-P6-shell-ledger}, the same-wall distance,
+polygonal shell deficit, and corner-triple obstruction eliminate seven
+further component rows:
+\[
+\begin{gathered}
+ 12+4+1,\quad11+4+2,\quad11+3+3,\quad10+6+1,\\
+ 10+4+3,\quad7+6+4,\quad6+6+5.
+\end{gathered}
+\]
+The twelve surviving partitions, with every possible inner-to-outer order,
+minimum wall demand, and forced wall-to-wall distance, are
+\[
+\begin{array}{c|c|c|c}
+\lambda&\text{order}&(w_i)&(d_i)\\
+\hline
+14+3&3,14&3,9&0,2\\
+13+4&4,13&2,8&0,2\\
+12+5&5,12&2,10&0,3\\
+11+6&6,11&4,9&0,3\\
+10+7&7,10&5,8&0,3\\
+9+8&8,9\ \text{or}\ 9,8&6,7\ \text{or}\ 6,6&0,4\\[1mm]
+11+5+1&1,5,11&2,2,9&0,2,3\\
+10+5+2&2,5,10&3,2,8&0,2,3\\
+9+5+3&3,5,9&3,2,7&0,2,3\\
+9+4+4&4,4,9&2,3,7&0,2,3\\
+8+5+4&4,5,8&2,2,6&0,2,4\\
+7+5+5&5,5,7&2,4,6&0,3,4.
+\end{array}
+\]
+The calculation is replayed by
+\texttt{python3 scripts/s17\_p6\_shell\_ledger.py}.
+\end{corollary}
+
+\begin{proof}
+For each order, start with the connected edge cap
+\eqref{eq:kite-P6-connected-edge-cap}.  Convert it to wall demand by
+\(w_i\geq2n_i-e_i\), feed the cumulative wall count into
+Proposition~\ref{prop:kite-wall-rows-force-shell-distance}, and feed the
+new distance back into the spanning and diameter-four edge caps.  Iterate
+to a fixed point.  The inner components have only the six left--bottom rows
+remaining after the outer component's compulsory two, and the total demand
+is at most fifteen.  The displayed replay performs exactly these integer
+operations.
+
+For transparency, the nontrivial cascades are short.  In orders
+\(3,3,11\), \(1,6,10\), \(4,6,7\), and \(5,6,6\), the first two wall
+demands already total six.  Their middle wall endpoints therefore have
+distance at least three.  This is impossible on three vertices, while on
+six vertices the spanning cap seven raises the middle demand from four to
+five, exceeding the six-row inner capacity.  In order \(2,4,11\), the
+initial total five first forces distance two and a missing edge in the
+four-vertex component, raising its wall demand to three; total six then
+forces distance three, edge cap three, and wall demand five.  The two
+orders of \(10+4+3\) give the same feedback, with the order \(4,3,10\)
+becoming impossible already when its three-vertex middle component is
+forced to distance three.
+
+It remains to explain \(1,4,12\).  The fixed point has exact demands
+\((2,3,10)\), whose sum is already fifteen.  The singleton is the
+bottom-left corner square.  No square of the middle component can touch
+both walls, since its incircle would overlap the singleton's incircle.
+Thus its three rows lie on three distinct squares and split \(2+1\) between
+the two walls.  Corollary~\ref{cor:kite-corner-triple-obstruction} forbids
+each of the two cross-wall pairs from being a contact: either contact would
+join the middle component to the singleton.  Hence that four-vertex
+component has at most four edges, whereas component rank with three wall
+rows requires at least five.  This final contradiction proves the list.
+\end{proof}
+
+\begin{lemma}[An anchored two-by-two block separates its wall followers]
+\label{lem:kite-anchored-block-wall-followers}
+Let four packed unit squares tile an exact common-frame side-two square
+\(B\) which touches the left and bottom walls.  Let \(W\) be a further
+left-wall square whose wall trace follows that of \(B\), and let \(S\) be
+a further bottom-wall square whose trace follows that of \(B\).  Then
+\(W\) and \(S\) cannot meet physically.  No further packed unit square can
+touch both the left and bottom walls.
+\end{lemma}
+
+\begin{proof}
+If the reduced block angle is \(\alpha\), put
+\[
+ t=|\alpha|,\qquad c=\cos t,\qquad u=\sin t,
+ \qquad p=c+u\in[1,\sqrt2],\qquad q=\frac{c-u}{2}.
+\]
+The block has center \(O=(p,p)\) and contains the open disk of radius one
+about \(O\).  Every other unit square contains its open radius-one-half
+incircle, so its center has distance at least \(3/2\) from \(O\).
+
+Write \(z_W=(r,Y)\), \(z_S=(X,s)\), with
+\(r,s\in[1/2,1/\sqrt2]\).  On each relevant wall the outermost block
+constituent has tangential center coordinate at least \(p-q\), and its
+wall support radius is \(p/2\).  Exact same-wall separation therefore gives
+\[
+ Y\geq p-q+1+|r-p/2|>p,
+ \qquad
+ X\geq p-q+1+|s-p/2|>p,
+\]
+where \(q\leq1/2\).  Hence
+\[
+ Y-p\geq\sqrt{\frac94-(p-r)^2}
+ \geq\sqrt{\frac94-(\sqrt2-1/2)^2}=2^{1/4}.
+\]
+Since \(p-s\geq1-1/\sqrt2\), it follows that
+\[
+ Y-s>1.
+\]
+The reflected calculation gives \(X-r>1\).  Thus
+\(|z_W-z_S|>\sqrt2\), whereas physically meeting unit squares have center
+distance at most \(\sqrt2\).
+
+Finally, a square touching both walls would have center \((r,r)\), and
+\[
+ |(r,r)-O|\leq\sqrt2(\sqrt2-1/2)
+ =2-\frac1{\sqrt2}<\frac32.
+\]
+Its incircle would overlap the block incircle.  This proves both claims.
+\end{proof}
+
+\begin{corollary}[The nested \(4+4+9\) row is impossible]
+\label{cor:kite-no-P6-row-9-4-4}
+The row \(9+4+4\) in
+Corollary~\ref{cor:kite-P6-wall-distance-ledger} cannot occur.
+Consequently only eleven component partitions remain in the at-most-fifteen
+wall, \(P_6\)-free branch.
+\end{corollary}
+
+\begin{proof}
+The only order is \(4,4,9\).  Let \(w_1,w_2\) be the wall rows of its two
+inner components.  Initially both are at least two.
+Proposition~\ref{prop:kite-wall-rows-force-shell-distance} therefore makes
+the second component's selected wall squares nonadjacent, so it has at most
+five edges and hence \(w_2\geq3\).  Thus the sum is at least five.  If
+\(w_1\geq3\) or \(w_2\geq4\), the sum is at least six; the same proposition
+then forces distance three in the second four-vertex component.
+Such a connected graph has only the three edges of its geodesic, so
+\(w_2\geq5\), exceeding the six-row inner capacity.  Therefore
+\[
+ (w_1,w_2)=(2,3).
+\]
+
+Component rank makes the first component an exact physical \(K_4\), hence
+an anchored common-frame two-by-two block.  By
+Lemma~\ref{lem:kite-anchored-block-wall-followers}, no square of the second
+component touches both walls, and none of its left-wall squares contacts
+one of its bottom-wall squares.  Its three wall rows consequently lie on
+three distinct squares in a \(2+1\) split, producing at least two missing
+edges.  It has at most four contact edges.  Component rank, however,
+requires at least \(8-3=5\).  This contradiction eliminates the row.
 \end{proof}
 
 These statements are still only a bridge.  A transverse endpoint row need
