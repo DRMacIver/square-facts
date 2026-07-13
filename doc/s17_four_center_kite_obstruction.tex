@@ -3773,6 +3773,102 @@ neighborhood would also meet the obstacle interior.  Thus its interior lies
 in one complementary component.
 \end{proof}
 
+\begin{proposition}[Exact contact charts for the four-chain branch]
+\label{prop:kite-four-chain-contact-charts}
+Fix \(L\), and let \(Q_0,Q_1,Q_2,Q_3\) be a physical contact path as in
+Proposition~\ref{prop:kite-four-chain-monotone-crosscut}.  For a unit vector
+\(n\), let
+\[
+ h_i(n)=\max_{w\in Q_i-z_i}n\mathbin{\cdot}w,
+ \qquad m=R_{\pi/2}n,
+\]
+and let the transverse coordinate interval of its signed support face be
+\[
+ J_i^\sigma(n)=
+ \{m\mathbin{\cdot}w:w\in Q_i-z_i,\quad
+                 n\mathbin{\cdot}w=\sigma h_i(n)\},
+ \qquad \sigma\in\{-1,1\}.
+\]
+For each \(0\leq i\leq2\), one may choose a signed frame axis \(n_i\) of
+one of \(Q_i,Q_{i+1}\), directed from \(Q_i\) to \(Q_{i+1}\), and a scalar
+\(\tau_i\) such that, with \(m_i=R_{\pi/2}n_i\),
+\begin{equation}
+ z_{i+1}-z_i=\{h_i(n_i)+h_{i+1}(n_i)\}n_i+\tau_i m_i,
+ \qquad
+ \tau_i\in J_i^+(n_i)-J_{i+1}^-(n_i).
+ \label{eq:kite-four-chain-contact-parametrization}
+\end{equation}
+Here the difference of two intervals is their Minkowski difference
+\(\{a-b:a\in J_i^+(n_i),\,b\in J_{i+1}^-(n_i)\}\).
+Conversely, each relation in
+\eqref{eq:kite-four-chain-contact-parametrization} makes the corresponding
+two squares interior-disjoint and physically touching.
+
+Write \(p_i=\cos\theta_i+\sin\theta_i\) for the container-coordinate
+projection width.  The two endpoint wall contacts reduce the horizontal
+coordinates to the single closure equation
+\begin{equation}
+ \sum_{i=0}^2
+ \left[
+   \{h_i(n_i)+h_{i+1}(n_i)\}(n_i)_x
+   +\tau_i(m_i)_x
+ \right]
+ =L-\frac{p_0+p_3}{2}.
+ \label{eq:kite-four-chain-horizontal-closure}
+\end{equation}
+The vertical coordinates are recovered from \(y_0\) and the same three
+steps.  Consequently, after finitely many choices of frame chirality,
+owner axis, and signs, every four-chain at fixed \(L\) lies in a compact
+semianalytic chart of dimension at most seven: four reduced frame angles,
+three transverse parameters, and \(y_0\), subject to
+\eqref{eq:kite-four-chain-horizontal-closure}.  Containment and the three
+nonconsecutive separation conditions add only finite unions of explicit
+analytic inequalities.
+
+On a contact for which \(n_i\) is an axis of exactly one of the two frames,
+the interval for \(\tau_i\) has length exactly one.  It has length two only
+in the common-frame edge--edge degeneration.  Thus the extra width in the
+transverse parameter is confined to the same-frame strata rather than the
+generic chart.
+\end{proposition}
+
+\begin{proof}
+The separating-axis theorem applied to two touching polygonal squares gives
+a valid separating axis belonging to one of their frames.  Direct it from
+\(Q_i\) to \(Q_{i+1}\).  Since the closed squares meet, the separation row
+is tight, so the normal component of their center difference is
+\(h_i(n_i)+h_{i+1}(n_i)\).  Their two support faces lie on the same line.
+They meet precisely when their transverse intervals meet, which is
+equivalent to
+\[
+ m_i\mathbin{\cdot}(z_{i+1}-z_i)
+ \in J_i^+(n_i)-J_{i+1}^-(n_i).
+\]
+This proves both directions of
+\eqref{eq:kite-four-chain-contact-parametrization}.
+
+The left and right wall contacts say
+\(x_0=p_0/2\) and \(x_3=L-p_3/2\).  Summing the three displayed contact
+steps proves \eqref{eq:kite-four-chain-horizontal-closure}; summing their
+vertical components gives every \(y_i\) from \(y_0\).
+
+Choose a chirality for each reduced frame and choose the owner and sign of
+each \(n_i\).  On every stratum on which the signs of its scalar products
+with the other frame are fixed, the support radii and the endpoints of the
+\(J\)-intervals are analytic trigonometric expressions.  There are only
+finitely many such strata.  The horizontal closure is one nonconstant
+analytic equation in the eight displayed scalar parameters, giving
+dimension at most seven; the wall boxes make the resulting closed relaxed
+charts compact.  Pairwise separation is again a finite choice among signed
+frame-axis inequalities.
+
+Finally, the support face of the owner square is a unit segment in the
+\(m_i\)-coordinate.  If the other frame is not parallel to it, its opposite
+support face is a single vertex, so the difference interval has length one.
+If it is parallel, both support faces are unit intervals and their difference
+has length two.  This proves the final assertion.
+\end{proof}
+
 \begin{proposition}[A robust four-square opposite-wall terminal patch]
 \label{prop:kite-four-chain-diagonal-terminal}
 Put \(L=23/5\) and
