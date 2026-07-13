@@ -4222,57 +4222,163 @@ between two page vertices, using any third page, lies on a five-cycle.
 This proves the classification.
 \end{proof}
 
-\begin{corollary}[Large or degree-eight two-connected components give a six-path]
+\begin{lemma}[The common-neighbour half-lens]
+\label{lem:kite-common-neighbour-half-lens}
+Let
+\[
+ A=(-u,0),\qquad B=(u,0),\qquad \frac12\leq u\leq\sqrt2.
+\]
+The upper half of the annular lens
+\[
+ {\cal L}_u=\{P:y_P\geq0,\ 1\leq |P-A|,|P-B|\leq\sqrt2\}
+\]
+is contained in the closed disk of radius \(1/2\) centered at
+\[
+ C=\left(0,\frac32-u\right).
+\]
+In particular, it has diameter at most one.
+\end{lemma}
+
+\begin{proof}
+By symmetry write a point of the half-lens as \((x,y)\), where \(x\geq0\).
+Put
+\[
+ k=\frac32-u,\qquad
+ \ell(x)=\sqrt{\max\{0,1-(u-x)^2\}},\qquad
+ U(x)=\sqrt{2-(u+x)^2}.
+\]
+The four annular inequalities say precisely that
+\[
+ \ell(x)\leq y\leq U(x).
+\]
+The nonempty slices have
+\begin{equation}
+ 0\leq x\leq x_{\max}
+ :=\min\left\{\frac1{4u},\sqrt2-u\right\}.
+ \label{eq:kite-half-lens-slice-range}
+\end{equation}
+Indeed, the outer-circle bound always gives \(x\leq\sqrt2-u\).  While the
+inner-circle lower bound is active, comparison with the outer-circle upper
+bound gives \(4ux\leq1\).  When it is inactive, \(x\leq u-1\).  If
+\(1/(4u)\) is the smaller displayed endpoint, then
+\(u\leq(1+\sqrt2)/2\) and \(u-1\leq1/(4u)\); otherwise the outer-circle
+endpoint is already the smaller one.  This proves the displayed range.
+
+Write
+\[
+ x=\frac12\sin t,\qquad r=\frac12\cos t,\qquad 0\leq t\leq\frac\pi2.
+\]
+The claimed disk has vertical slice \([k-r,k+r]\).  It is therefore enough
+to prove
+\begin{equation}
+ U(x)\leq k+r,\qquad
+ \ell(x)\geq k-r\quad\hbox{whenever }k-r>0.
+ \label{eq:kite-half-lens-slice-target}
+\end{equation}
+These are respectively equivalent to saying that \((x,k+r)\) lies outside
+the radius-\(\sqrt2\) disk about \((-u,0)\), and that \((x,k-r)\) lies
+inside the unit disk about \((u,0)\).  The two signed comparisons are
+\begin{align}
+ (x+u)^2+(k+r)^2-2
+ &=2\left(\frac{u\sin t+k\cos t}{2}-uk+\frac14\right),\label{eq:kite-half-lens-upper}\\
+ 1-(x-u)^2-(k-r)^2
+ &=2\left(\frac{u\sin t+k\cos t}{2}+uk-\frac34\right).\label{eq:kite-half-lens-lower}
+\end{align}
+The common trigonometric term
+\[
+ f(t)=u\sin t+k\cos t
+\]
+is positive and concave.  Hence each right-hand side has its minimum at an
+endpoint of the relevant \(t\)-interval.  At \(t=0\), half of
+\eqref{eq:kite-half-lens-upper} is \((u-1)^2\).  Half of
+\eqref{eq:kite-half-lens-lower} is \(u(1-u)\); this comparison is needed at
+that endpoint only when \(k-r=1-u>0\), so it too is nonnegative.  When
+\(u>1\), the relevant lower-comparison interval instead begins where
+\(k-r=0\).  There
+\[
+ x=\sqrt{(u-1)(2-u)}\geq u-1,
+\]
+because \(u<3/2\); hence \(1-(u-x)^2\geq0\), which is exactly the required
+sign in \eqref{eq:kite-half-lens-lower}.  If the right endpoint in
+\eqref{eq:kite-half-lens-slice-range} is
+\(\sqrt2-u\), the outer vertical bound is zero and \(k-r\leq0\), so both
+claims are immediate.
+
+It remains only the endpoint \(x=1/(4u)\), where the two circle bounds
+coincide at
+\[
+ y_*=\sqrt{\frac32-u^2-\frac1{16u^2}}.
+\]
+Direct substitution gives
+\[
+ x^2+(y_*-k)^2-\frac14=\frac72-3u-2ky_*.
+\]
+This is nonpositive for \(u\geq7/6\).  For
+\(1/2\leq u\leq7/6\), squaring the nonnegative sides reduces it to
+\[
+ (2u-1)Q(u)\geq0,
+\]
+where
+\[
+ Q(u)=9+6u-4u^2-56u^3+80u^4-32u^5.
+\]
+For a short exact sign check, put \(u=1/2+2t/3\).  The degree-five
+Bernstein coefficients of \(Q\) on \(0\leq t\leq1\) are
+\[
+ 8,\quad \frac{20}{3},\quad \frac{224}{45},\quad
+ \frac{164}{45},\quad \frac{152}{45},\quad \frac{164}{243},
+\]
+all positive.  This proves the endpoint comparison and hence
+\eqref{eq:kite-half-lens-slice-target}.
+\end{proof}
+
+\begin{corollary}[At most four common square neighbours]
+\label{cor:kite-four-common-neighbours}
+Two interior-disjoint unit squares have at most four pairwise
+interior-disjoint unit squares which touch both of them physically.
+If four occur, two of the four common neighbours touch each other.
+\end{corollary}
+
+\begin{proof}
+Let the hub centers be \(A,B\), at distance \(d\).  Disjoint incircles give
+\(d\geq1\), while the existence of a common touching square gives
+\(d\leq2\sqrt2\).  If \(P\) is the center of such a common neighbour, its
+incircle and circumcircle give
+\[
+ 1\leq |P-A|,|P-B|\leq\sqrt2.
+\]
+Rotate coordinates so that
+\(A=(-d/2,0)\), \(B=(d/2,0)\), and split the common-neighbour centers
+between the two closed half-planes bounded by \(A B\), assigning centers on
+the line arbitrarily to one side.  By
+Lemma~\ref{lem:kite-common-neighbour-half-lens}, each part lies in a disk of
+diameter one.  Its centers are pairwise at distance at least one, again by
+their disjoint incircles.  Two distinct centers in one part must therefore
+be antipodal boundary points of its radius-\(1/2\) disk; no third point can
+be distance at least one from both.  Each half contains at most two centers,
+proving the bound four.
+
+If four common neighbours occur, both assigned halves contain two.  The
+two centers in either half are distance exactly one apart.  Their closed
+radius-\(1/2\) incircles meet at the midpoint, so the two parent squares
+touch physically.
+\end{proof}
+
+\begin{corollary}[Every nontrivial two-connected component gives a six-path]
 \label{cor:kite-large-two-connected-P6}
-A two-connected physical contact component with at least ten squares
-contains a physical \(P_6\).  The same conclusion holds for every
-two-connected physical contact component with a degree-eight vertex.
+A two-connected physical contact component with at least six squares
+contains a physical \(P_6\).
 \end{corollary}
 
 \begin{proof}
 By Lemma~\ref{lem:kite-two-connected-P6-book}, a \(P_6\)-free component on
-at least six vertices is a book.  The physical degree bound gives at most
-eight pages without the spine and at most seven with it.  The only
-ten-vertex possibility is therefore \(K_{2,8}\).  At either spine vertex,
-however, the eight neighbours have no contacts among themselves.  This
-contradicts the perimeter-saturation equality case for eight square
-neighbours~\cite{KlamkinLewisLiu1995}.  In that boundary accounting, the
-eight neighbours occupy
-pairwise disjoint relatively open subsets, each of length at least one, of
-the perimeter-eight concentric doubled square.  Equality makes their
-closures cover that connected boundary circle, so the closure-intersection
-graph is connected; an intersection gives a physical contact of the two
-neighbours.  This is the equality argument used again below.
-Thus every \(P_6\)-free two-connected component has at most nine vertices.
-
-If it has a degree-eight vertex, the same equality case again rules out the
-spine-free \(K_{2,8}\).  The degree count leaves only seven pages and the
-spine edge.  We now exclude that last candidate.
-
-Let \(A\) be one spine square, let \(B\) be the other, and let
-\(T_1,\ldots,T_7\) be the pages.  Apply the doubled-boundary equality case
-at \(A\), whose eight neighbours are \(B,T_1,\ldots,T_7\).  For such a
-neighbour \(T\), put
-\[
- P_T=\operatorname{int}(T)\cap\partial(2A).
-\]
-Besides having total length at least one, \(P_T\) has at most two connected
-components.  Indeed, convexity gives at most one interval on each side of
-the doubled square, while a unit square cannot meet two opposite sides of
-that square: those sides are distance two apart, greater than its diameter
-\(\sqrt2\).  Thus it meets at most two, necessarily adjacent, sides.
-
-Equality makes the closure-intersection graph of the eight sets \(P_T\)
-connected, as above.  No two page closures can meet, since a common point
-would belong to both closed page squares and hence give a forbidden
-page--page physical contact.  The closure-intersection graph is therefore
-a connected subgraph of the star with center \(P_B\), so \(P_B\) must meet
-the closure of every one of the seven page pieces.  But each of its at most
-two interval components has only two endpoints.  Disjoint relatively open
-pieces can meet its closure only at those endpoints, and no endpoint can
-belong to two page closures without again giving a page--page contact.
-Consequently \(P_B\) has closure degree at most four, not seven.  This
-contradiction proves the degree-eight assertion.
+at least six vertices is a book.  Its pages are pairwise interior-disjoint
+common neighbours of the two spine squares, so
+Corollary~\ref{cor:kite-four-common-neighbours} gives at most four pages.
+Four pages are also impossible: the equality conclusion in that corollary
+would give a physical contact between two pages, whereas a book has no
+page--page edge.  Thus there are at most three pages and at most five
+vertices, contrary to the hypothesis.
 \end{proof}
 
 These statements are still only a bridge.  A transverse endpoint row need
@@ -4281,10 +4387,8 @@ stress.  Components with cut vertices are not covered by the book
 classification, and diameter at most three gives no induced geodesic
 \(P_5\).  The common \(4\)-by-\(4\) grid illustrates the latter
 small-diameter phenomenon, although its contact graph itself has much
-longer paths.  The spine-free seven-page book is also not excluded by the
-degree-eight argument.  The remaining argument must use the geometry of
-the brace directions, the wall signature, or the exceptional block
-attachments.
+longer paths.  The remaining argument must use the geometry of the brace
+directions, the wall signature, or the exceptional block attachments.
 
 \begin{proposition}[The sixteen-wall signature]
 \label{prop:kite-sixteen-wall-signature}
