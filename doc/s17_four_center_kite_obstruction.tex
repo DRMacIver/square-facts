@@ -107,6 +107,8 @@ unconditional bow-tie wall cap then eliminates all exact rank-two
 order-ten and order-eleven branches, as well as every rank-two
 \(5+12\) row.  An exact unicyclic wall audit removes the remaining smooth
 rank-one escape, so the entire smooth order \(5+12\) branch is impossible.
+The same wall cap reduces order \(3+5+9\) unconditionally to a unicyclic
+outer shell, and a second exact owner audit removes its smooth branch.
 Thus the first rank-deficient rigid-body stratum
 already has orientation-labelled structure rather than an arbitrary
 infinitesimal flex.  A cyclic turning budget forces that owner
@@ -8752,6 +8754,136 @@ and duplicate carriers at one corner are impossible.  This last
 contradiction kills the sole residual topology and completes the proof.
 \end{proof}
 
+\begin{corollary}[The order \(3,5,9\) has a rank-one outer shell]
+\label{cor:kite-order-three-five-nine-rank-one}
+At a global minimum-side physical-contact vertex in the \(P_6\)-free,
+at-most-fifteen-wall branch, order \(3,5,9\), if it occurs at all, has
+exactly
+\[
+ (e_3,w_3)\mid(e_5,w_5)\mid(e_9,w_9)
+ =(3,3)\mid(8,2)\mid(9,10).
+\]
+In particular its outer contact graph has cycle rank one.  No angular
+smoothness is assumed.
+\end{corollary}
+
+\begin{proof}
+After Corollary~\ref{cor:kite-no-max-edge-outer-book}, the relevant edge
+caps are
+\[
+ e_3\leq3,\qquad e_5\leq8,\qquad e_9\leq10.
+\]
+We first exclude equality in the last cap.  The outer overbrace in
+Proposition~\ref{prop:kite-smooth-thirty-five-owner-cycle} would give
+\(w_9\geq9\).  The inner components require at least three and two wall
+rows, all on the left and bottom walls.  Thus the outer component has at
+most three rows on those two walls.  Since every component meets both of
+them, omitting either the right or the top wall would give
+\(w_9\leq3+4=7\).  Hence all four outer walls occur.
+
+The rank-two core audit in
+Lemma~\ref{lem:kite-thirteen-rank-two-terminal} leaves the bow tie and the
+diamond.  In the bow-tie case every attachment lies in a rooted tree of
+height at most two at the common hub, so
+Lemma~\ref{lem:kite-bow-tie-wall-cap} gives \(w_9\leq8\), a contradiction.
+
+For a diamond, every attachment is a pendant leaf.  A leaf at one of the
+two degree-two tips together with a leaf at any other attachment site would
+make a \(P_6\), so either all five leaves lie at one tip, or all lie at the two
+degree-three hubs.  In the latter case the degree-seven cap leaves the
+splits \(1+4\) and \(2+3\).  Every core vertex then has eccentricity at
+most two and is wall-free.  Within either sibling set at most one leaf can
+carry two wall labels: two distinct corner types contain an opposite-wall
+pair, while two carriers at the same corner are impossible.  The five
+leaves therefore carry at most
+\[
+ 5+2=7
+\]
+wall rows.  In the tip case, the two hubs and the loaded tip have
+eccentricity at most two.  Only the opposite tip and the five sibling
+leaves can meet walls; the leaves carry at most six rows and the opposite
+tip at most two.  Thus this case has at most eight wall rows.  Every
+rank-two core contradicts \(w_9\geq9\), and consequently \(e_9\leq9\).
+
+The total contact count is now at most
+\(3+8+9=20\).  There are at most fifteen wall rows and at least thirty-five
+active rows, so equality holds in all three counts.  Component rank gives
+\(w_3\geq3\) and \(w_5\geq2\), while the outer overbrace gives
+\(w_9\geq10\).  These lower bounds already total fifteen.  Hence every
+entry is sharp and the displayed pattern is forced.
+\end{proof}
+
+\begin{corollary}[The smooth order \(3,5,9\) is impossible]
+\label{cor:kite-no-smooth-order-three-five-nine}
+At a global minimum-side physical-contact vertex in the \(P_6\)-free,
+at-most-fifteen-wall branch, order \(3,5,9\) has no \(C^2\) selected active
+chart.
+
+The exact graph and wall-colouring replay is
+\[
+ \texttt{python3 scripts/s17\_n9\_w10\_unicyclic\_ledger.py}.
+\]
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:kite-order-three-five-nine-rank-one}, a contrary
+smooth chart has a connected unicyclic outer graph on nine vertices, with
+ten wall rows.  It is \(P_6\)-free and has maximum degree at most seven.
+The three and five-square inner components use five left--bottom rows.
+Thus the outer component has at most three rows on those two walls;
+omitting the right or the top wall would give at most seven outer rows.
+All four outer walls therefore occur.
+The four-per-wall cap and the fact that the outer component meets both low
+walls therefore leave exactly the five outer side-count patterns
+\[
+ (1,1,4,4),\quad(1,2,4,3),\quad(1,2,3,4),\quad
+ (2,1,4,3),\quad(2,1,3,4).
+\]
+
+Canonical rooted-tree generation around cycles of length three through
+five, followed by the \(P_6\) and degree tests, gives nineteen unicyclic
+graph types.  The replay imposes only necessary conditions proved above:
+outer left--bottom graph distances are at least three by
+Proposition~\ref{prop:kite-polygonal-contact-shell-deficit}, and the same
+holds across opposite walls;
+an eccentricity-two vertex is wall-free because all four walls occur;
+every leaf has a wall row; corner carriers are unique, with no outer
+bottom-left carrier and with opposite far-corner carriers at graph distance
+at least four; and, on a smooth chart, one parent cannot have three
+same-wall neighbours.  It also records the arithmetic identity that
+double-wall vertices outnumber wall-free vertices by one.
+
+Exactly three graph types survive, with 360 wall labellings in total.  Each
+is a triangle at a hub together with height-two arms; their leaf-count
+partitions are
+\[
+ (2,2),\qquad(1,3),\qquad(1,1,1).
+\]
+In every one, all nonleaves are pairwise at graph distance at most two.
+
+The outer component is singly overbraced.  Its unique normalized smooth
+stress has positive reactions on opposite walls and satisfies the owner
+conclusion of
+Corollary~\ref{cor:kite-singly-overbraced-outer-owner-cycle}.  Since the
+nonleaves are mutually within distance two, some positive wall carrier is
+a pendant leaf \(c\).  The smooth leaf conclusion in
+Corollary~\ref{cor:kite-thirty-five-single-wall-leaf} makes \(c\) a
+double-corner leaf with two positive wall reactions, owning
+\(c\mathbin\to x\), where \(x\) is its arm parent.
+
+If \(x\) has a wall row, contact distance excludes the two walls opposite
+the corner of \(c\), while
+Lemma~\ref{lem:kite-stressed-corner-leaf-no-wall-dimer} excludes its two
+incident walls.  If \(x\) is wall-free and \(c\) is its only positive
+pendant child, the positive rows \(cx,xh\) make it the forbidden degree-two
+transmitter of
+Corollary~\ref{cor:kite-thirty-five-single-wall-leaf}.  Otherwise a positive
+sibling is itself a double-corner leaf.  Distinct double-corner types
+contain an opposite-wall pair, while duplicate corner carriers are
+impossible; yet siblings have graph distance two.  This final contradiction
+is exactly the zero-owner-escape assertion in the replay.
+\end{proof}
+
 \begin{lemma}[The exact eleven-square outer shell pays a deficiency]
 \label{lem:kite-eleven-square-wall-charge}
 In each of the surviving inner-to-outer orders
@@ -9194,14 +9326,29 @@ supply that rank without a wall row.  The six leaves therefore contradict
 Lemma~\ref{lem:kite-six-wall-neighbours}.
 \end{proof}
 
-These statements are still only a bridge.  A transverse endpoint row need
-not point into either outward companion wedge of the transmitted-path
-stress.  Components with cut vertices are not covered by the book
-classification, and diameter at most three gives no induced geodesic
-\(P_5\).  The common \(4\)-by-\(4\) grid illustrates the latter
-small-diameter phenomenon, although its contact graph itself has much
-longer paths.  The remaining argument must use the geometry of the brace
-directions, the wall signature, or the exceptional block attachments.
+\begin{corollary}[A smooth low-wall minimum contains a six-path]
+\label{cor:kite-smooth-low-wall-minimum-has-P6}
+At a global minimum-side physical-contact vertex with at most fifteen wall
+rows, every \(C^2\) selected active chart has a physical contact path on six
+distinct squares.
+\end{corollary}
+
+\begin{proof}
+Otherwise the preceding ledger leaves exactly the seven inner-to-outer
+orders in its table.  Order \(4,13\) is excluded by
+Corollary~\ref{cor:kite-no-minimum-P6-row-4-13}.  The four orders with outer
+size ten or eleven are excluded by
+Corollary~\ref{cor:kite-no-four-rank-two-orders}.  The remaining orders
+\(5,12\) and \(3,5,9\) are excluded on a smooth chart by
+Corollaries~\ref{cor:kite-no-smooth-order-five-twelve}
+and~\ref{cor:kite-no-smooth-order-three-five-nine}, respectively.
+\end{proof}
+
+This conclusion is still only a bridge.  The physical six-path is
+unlabelled, and a transverse endpoint row need not point into either
+outward companion wedge of the transmitted-path stress.  The remaining
+argument must use the geometry of the brace directions, the wall signature,
+or the exceptional block attachments.
 
 \begin{proposition}[The sixteen-wall signature]
 \label{prop:kite-sixteen-wall-signature}
