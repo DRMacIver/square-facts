@@ -4774,6 +4774,149 @@ top-left and top-right corners and a bottom-wall square.  The same
 contradiction finishes the last row.
 \end{proof}
 
+\begin{proposition}[Axis-ring chord and slot budget]
+\label{prop:kite-axis-ring-chord-budget}
+Suppose that twelve axis-parallel unit squares in the side-\(23/5\)
+container meet the boundary in the sixteen-wall pattern: four meet each
+wall, the four corner squares are counted on both incident walls, and the
+other eight boundary squares meet one wall each.  Call every further square
+an \emph{outsider}.  There are four nonnegative penetration-chord charges
+\(\lambda_L(Q),\lambda_R(Q),\lambda_B(Q),\lambda_T(Q)\) for each outsider
+\(Q\), with
+\begin{equation}
+ \sum_Q\bigl(\lambda_L(Q)+\lambda_R(Q)
+                    +\lambda_B(Q)+\lambda_T(Q)\bigr)
+ \leq \frac{12}{5}.
+ \label{eq:kite-axis-ring-total-chord-budget}
+\end{equation}
+More precisely, each side separately has charge at most \(3/5\).
+
+Every positive left or right charge is the length of a vertical chord whose
+closure is contained in one of the three universal slots
+\begin{equation}
+ [1,8/5],\qquad [2,13/5],\qquad [3,18/5].
+ \label{eq:kite-axis-ring-three-slots}
+\end{equation}
+Every positive bottom or top charge is analogously a horizontal chord
+contained in one of the same three coordinate intervals.  Thus this
+three-slot condition is necessary for an outsider for \emph{every} choice
+of the eight tangential positions of the one-wall squares.
+
+If \(Q\) has reduced frame angle \(\theta\), put
+\[
+ c=\cos|\theta|,\qquad s=\sin|\theta|,\qquad
+ q=\frac{c+s}{2},\qquad r=\frac{c-s}{2}.
+\]
+For a side which \(Q\) genuinely penetrates, let \(d\) be the distance from
+its center to that side's inner line.  Its charge on that side is
+\begin{equation}
+ \lambda_\theta(d)=
+ \begin{cases}
+  1/c,&0\leq d\leq r,\\[2pt]
+  (q-d)/(sc),&r<d<q,\\[2pt]
+  0,&d\geq q.
+ \end{cases}
+ \label{eq:kite-axis-ring-chord-formula}
+\end{equation}
+At \(s=0\), only the first and third cases occur.  A square merely tangent
+to an inner line from the central side has charge zero.
+\end{proposition}
+
+\begin{proof}
+Order the four squares on the left wall by center height,
+\[
+ y_0=\frac12<y_1<y_2<y_3=\frac{41}{10}.
+\]
+They are axis-parallel and interior-disjoint, so
+\(y_j-y_{j-1}=1+e_j\) for some \(e_j\geq0\).  Since
+\(y_3-y_0=18/5\),
+\begin{equation}
+ e_1+e_2+e_3=\frac35.
+ \label{eq:kite-axis-ring-gap-simplex}
+\end{equation}
+
+Fix \(0<\varepsilon<1\).  On the vertical line
+\(x=1-\varepsilon\), the four left-wall squares occupy four
+interior-disjoint intervals of length one.  Their complement in the
+container has total length \(23/5-4=3/5\).  The cross-sections of all
+outsiders on this line are intervals with mutually disjoint interiors, and
+they are interior-disjoint from the four occupied intervals.  Their total
+length is therefore at most \(3/5\).
+
+Now let \(\varepsilon\downarrow0\).  If an outsider has interior points in
+the strip \(x<1\), its cross-section lengths converge to the length of its
+chord on \(x=1\).  If it lies in \(x\geq1\), including the case in which an
+edge is shared on \(x=1\), define its limiting charge to be zero.  There
+are only finitely many outsiders, so passage to the limit preserves the
+sum bound.  This inside-strip limit is essential: on the closed line
+\(x=1\), a central square could share a boundary square's right edge
+without overlapping its interior, and that shared edge must not be
+charged.  The same argument at \(x=18/5+\varepsilon\),
+\(y=1-\varepsilon\), and \(y=18/5+\varepsilon\) gives the other three
+side budgets and hence
+\eqref{eq:kite-axis-ring-total-chord-budget}.
+
+The three open gaps between the four occupied left-wall intervals are
+\[
+ (1,1+e_1),\qquad
+ (2+e_1,2+e_1+e_2),\qquad
+ (3+e_1+e_2,18/5).
+\]
+An outsider cross-section is connected.  If it has positive limiting
+length, it must therefore lie in one of these gaps.  Equation
+\eqref{eq:kite-axis-ring-gap-simplex} puts their closures respectively in
+the three intervals of \eqref{eq:kite-axis-ring-three-slots}.  Reflection
+and interchange of the coordinates give the same conclusion on the other
+three sides.
+
+It remains only to record the chord length.  In square-frame coordinates a
+vertical line at normal displacement \(d\) cuts the two opposite sides
+when \(d\leq r\), giving length \(1/c\).  Between \(r\) and the support
+radius \(q\), it cuts the two sides incident with an extreme vertex; the
+two elementary linear edge equations give length \((q-d)/(sc)\).  The line
+misses the square for \(d\geq q\).  This proves
+\eqref{eq:kite-axis-ring-chord-formula} and the proposition.
+\end{proof}
+
+\begin{remark}[A five-phase pattern suggested by the slot reduction]
+\label{rem:kite-axis-ring-five-phase-evidence}
+The preceding proposition is exact; the following finite reduction is
+currently computational evidence and is not used as a theorem.  Put
+\[
+ \rho=\frac1{\sqrt2},\qquad D=2+\rho,\qquad
+ \delta=\frac{23}{5}-D,\qquad a=\frac\delta2,\qquad h=\frac\delta6.
+\]
+Friedman's four-point certificate for a side-\(D\) square consists, relative
+to its lower-left corner, of the four points
+\[
+ (1,1),\quad(1+\rho,1),\quad(1,1+\rho),\quad
+ (1+\rho,1+\rho).
+\]
+Translate this pattern to the five lower-left corners
+\[
+ (a,a),\qquad(a-h,a),\qquad(a+h,a),\qquad
+ (a,a-h),\qquad(a,a+h).
+\]
+Large random enumerations over arbitrary contained unit squares satisfying
+only the universal three-slot condition found that every square meets at
+least three of these five patterns.  The observed double misses had only
+two forms: the central pattern together with one cardinal translate, or two
+orthogonal cardinal translates.  In the first case the square is a deep
+one-side penetrator; in the second it lies in the corresponding central-core
+corner sector.  The same computations found no square with positive
+penetration chords on two adjacent inner lines.
+
+This is well matched to the genuine obstruction.  Five packed outsiders
+produce at least five phase misses, while the sampled mask table forces at
+least three distinct miss owners.  The unresolved step is a finite
+pairwise conflict: exclude one deep cardinal owner, the remaining owners of
+the four central Friedman points, and the allowed core-corner escapes by
+combining their separating axes with
+\eqref{eq:kite-axis-ring-total-chord-budget}.  A replayable interval
+certificate for the max-two-misses classification is still required before
+any part of this paragraph can be promoted to a lemma.
+\end{remark}
+
 \begin{proposition}[Robust axis-boundary ring]
 \label{prop:kite-exact-axis-boundary-ring}
 Index twelve unit squares by the nominal centers
