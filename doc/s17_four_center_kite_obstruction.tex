@@ -3390,7 +3390,7 @@ Let \(A_0,A_1,A_2,A_3,A_4\) be a path of packed unit squares.  For
 
 \[
  n_k=(\cos\beta_k,\sin\beta_k)=(c_k,s_k),
- \qquad 0\leq\beta_k\leq\frac\pi4,
+ \qquad 0\leq\beta_k\leq\frac\pi2,
 \]
 
 directed from \(A_{k-1}\) to \(A_k\), and put \(q_k=c_k+s_k\).  Suppose
@@ -3412,6 +3412,12 @@ of
  m_4\mathbin{\cdot}(z_{F_4}-z_{A_4})
  \geq r_{A_4}(m_4)+r_{F_4}(m_4).
 \]
+
+Equivalently, before the displayed normalization, all four path axes and
+both companion axes are required only to lie in one signed coordinate
+quadrant.  A symmetry of the square container puts that quadrant in the
+first quadrant.  In particular, the four path axes need not lie on one
+side of the container diagonal.
 
 The two companions are allowed to be the same square.  Define the total
 turn of the four selected path axes by
@@ -3440,6 +3446,14 @@ weight \(c_k/\cos\gamma_j\); in the upper wedge, give it weight
 Theorems~\ref{thm:kite-transmitted-path-companion}
 and~\ref{thm:kite-transmitted-path-upper-companion} is local: it uses only
 the adjacent path axis, the companion, and their two wall corrections.
+The calculation itself is symmetric in the two container coordinates and
+remains valid for \(0\leq\beta_k\leq\pi/2\).  Indeed, swapping the two
+coordinates sends \((\beta_k,\gamma_j)\) to
+\((\pi/2-\beta_k,\pi/2-\gamma_j)\) and interchanges the lower- and
+upper-wedge calculations, including their multipliers.  Equivalently, in
+the first case
+\(n_k-(c_k/\cos\gamma_j)m_j\) is coordinatewise nonnegative, and in the
+second case \(n_k-(s_k/\sin\gamma_j)m_j\) is coordinatewise nonnegative.
 It therefore remains valid when the other three path axes vary.  At endpoint
 \(j\) it contributes at least
 
@@ -3453,10 +3467,19 @@ It therefore remains valid when the other three path axes vary.  At endpoint
  \end{cases}
 \]
 
-There is a useful reserve at each internal vertex.  Let \(n,m\) be its two
-first-quadrant path axes, let \(\delta\) be their angle, and let
+There is a useful reserve at each internal vertex.  We may assume
+\(V<V_0<1/4\), since this is the hypothesis to be contradicted.  Let
+\(n,m\) be its two first-quadrant path axes, put
+\(D=\lVert n-m\rVert_1\), let \(\delta\in[0,\pi/2]\) be their ordinary
+angle, and let
 \(p_i=\cos\theta_i+\sin\theta_i\) be the square's container projection
-width.  Its two support radii satisfy
+width.  Then
+\[
+ 2\sin(\delta/2)=\lVert n-m\rVert_2\leq D<\frac14.
+\]
+Thus \(\delta/2<\arcsin(1/8)<1/6\), and in particular
+\(\delta<\pi/4\).  On this short arc the two directions have frame-circle
+distance \(\delta\), so their two support radii satisfy
 \[
  r_i(n)+r_i(m)\geq h(\delta).
 \]
@@ -3465,17 +3488,19 @@ Indeed, on the frame circle the two axis distances have sum at least
 \((\cos t+\sin t)/2\) is increasing, and the sum at fixed total distance is
 concave, so its minimum occurs when one distance is zero.
 
-Put \(D=\lVert n-m\rVert_1\).  For axes in the first-quadrant sector,
+Put \(x=\delta/2\).  The norm comparison gives
 \[
- D\leq\sqrt2\sin\delta.
+ D\leq\sqrt2\lVert n-m\rVert_2=2\sqrt2\sin x.
 \]
-This follows by fixing \(\delta\): the left side increases as the two axes
-move toward the diagonal and reaches \(\sqrt2\sin\delta\) when the upper
-axis is diagonal.  Moreover
+Moreover
 \[
- \cos\delta+(\sqrt2-1)\sin\delta\geq1
+ h(\delta)-1=\sin x(\cos x-\sin x).
 \]
-on \(0\leq\delta\leq\pi/4\), by concavity and equality at both endpoints.
+For \(0\leq x<1/6\), the elementary estimates
+\(\cos x>1-x^2/2\) and \(\sin x<x\) give
+\[
+ \cos x-\sin x>\frac{59}{72}>2-\sqrt2.
+\]
 Consequently
 \[
  h(\delta)-1\geq\frac{\sqrt2-1}{2}D.
@@ -3657,6 +3682,94 @@ right or top load, and hence by component balance also has the opposite wall
 load.  Positive wall load means that wall constraint is tight.  Finally
 \(L_*\geq\sqrt{17}>\sqrt2\) by area, so one square cannot touch two opposite
 walls.  The spanning component is therefore nontrivial.
+\end{proof}
+
+\begin{corollary}[Positive-stress flow windows]
+\label{cor:kite-positive-stress-flow-windows}
+Let \(C\) be a component of the positive minimum-side stress in
+Proposition~\ref{prop:kite-minimum-side-physical-stress} with
+\(\ell_C=r_C>0\).  Re-sign and direct every positive-stress contact with
+nonzero horizontal component so that its selected unit axis \(n_e\) has
+\((n_e)_x>0\), and give the resulting directed edge capacity
+\[
+ f_e=\lambda_e(n_e)_x>0.
+\]
+These capacities decompose into directed simple paths from a square with
+positive left-wall load to a square with positive right-wall load, together
+with directed cycles.
+
+Let
+\[
+ v_0\longrightarrow v_1\longrightarrow\cdots\longrightarrow v_k
+\]
+be any one of the simple flow paths, and let \(n_i\) be the selected axis
+on \(v_i v_{i+1}\), directed forward.  For every six-edge window
+\(n_j,\ldots,n_{j+5}\), one of the following holds:
+\begin{enumerate}
+\item the window has a signed quadrant switch, in the precise sense that
+some \((n_i)_y>0\) and some \((n_{i'})_y<0\);
+\item the middle four axes have variation
+\begin{equation}
+ \sum_{i=j+1}^{j+3}\lVert n_{i+1}-n_i\rVert_1\geq V_0.
+ \label{eq:kite-positive-flow-window-turn}
+\end{equation}
+\end{enumerate}
+Here \(V_0\) is the constant in
+\eqref{eq:kite-variable-axis-turn-threshold}.  In particular, if \(B\) of
+the \(k-5\) six-edge windows have a signed quadrant switch, where
+\(k\geq6\), and
+\[
+ V_P=\sum_{i=0}^{k-2}\lVert n_{i+1}-n_i\rVert_1,
+\]
+then
+\begin{equation}
+ (k-5-B)V_0\leq3V_P.
+ \label{eq:kite-positive-flow-window-sum}
+\end{equation}
+No wall-freeness hypothesis is imposed on any vertex of the window.
+\end{corollary}
+
+\begin{proof}
+Take the horizontal coordinate of
+\eqref{eq:kite-minimum-side-equilibrium}.  After the stated re-signing it
+is exactly
+\begin{equation}
+ \sum_{e:\,v\to w}f_e-\sum_{e:\,u\to v}f_e=\ell_v-r_v.
+ \label{eq:kite-positive-horizontal-flow}
+\end{equation}
+Contacts with vertical selected axis contribute zero and may be omitted.
+The total supply is \(\ell_C=r_C\), and the only positive supplies and
+demands are respectively left- and right-wall loads.  The usual finite-flow
+decomposition, extracting a directed cycle whenever a walk repeats, gives
+the asserted simple wall-to-wall paths and cycles.
+
+Fix a six-edge window.  If it has no signed quadrant switch, all six axes
+have nonnegative \(y\)-component or all six have nonpositive
+\(y\)-component.  Reflecting the second case in a horizontal container
+midline puts all six axes in the closed first quadrant.  Set
+\[
+ A_i=v_{j+1+i}\quad(0\leq i\leq4),
+ \qquad F_0=v_j,\qquad F_4=v_{j+6}.
+\]
+The four middle flow edges are the selected path rows for
+\(A_0,\ldots,A_4\).  The preceding flow edge is directed
+\(F_0\to A_0\), and hence gives exactly the left companion inequality
+\[
+ n_j\mathbin{\cdot}(z_{A_0}-z_{F_0})
+ \geq r_{A_0}(n_j)+r_{F_0}(n_j).
+\]
+The following flow edge is directed \(A_4\to F_4\), and gives the right
+companion inequality with axis \(n_{j+5}\).  All six edges have positive
+stress, so they are genuine physical contacts.  The path is simple, so the
+two companion squares are distinct from the five middle path squares.
+The selected axis may be owned by either endpoint, exactly as allowed in
+Proposition~\ref{prop:kite-variable-axis-two-companions}.  That proposition
+therefore forces \eqref{eq:kite-positive-flow-window-turn}.
+
+Finally sum \eqref{eq:kite-positive-flow-window-turn} over the windows
+without a switch.  Each adjacent-axis difference in \(V_P\) belongs to at
+most three middle-four sums.  This gives
+\eqref{eq:kite-positive-flow-window-sum}.
 \end{proof}
 
 \begin{corollary}[A long contact or a physical five-path]
