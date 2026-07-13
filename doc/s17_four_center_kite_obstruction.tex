@@ -6442,13 +6442,69 @@ known contact with the universal square, now give the physical path
 on six distinct squares.  This is the required contradiction.
 \end{proof}
 
+\begin{corollary}[Four wall vertices need two internal vertices]
+\label{cor:kite-no-P6-row-7-5-5}
+The row \(7+5+5\) in
+Corollary~\ref{cor:kite-P6-wall-distance-ledger} cannot occur.
+\end{corollary}
+
+\begin{proof}
+Its only inner-to-outer order is \(5,5,7\); call the components
+\(C_1,C_2,C_3\).  Only \(C_3\) can touch the top or right wall, and it
+must use at least one row on each of the left and bottom walls.  Hence
+\begin{equation}
+ w_1+w_2\leq6.
+ \label{eq:kite-557-inner-wall-capacity}
+\end{equation}
+The shell \(C_2\) encloses the five squares of \(C_1\).  The distance-two
+capacity in
+Proposition~\ref{prop:kite-polygonal-contact-shell-deficit} is only four,
+so its shortest path between the sets of left-wall and bottom-wall squares
+has at least three edges.  The order-five spanning cap consequently gives
+\[
+ e_2\leq6,
+ \qquad w_2\geq10-e_2\geq4.
+\]
+Every component has at least two wall rows, so \(w_1\geq2\).
+Equation~\eqref{eq:kite-557-inner-wall-capacity} is therefore exact:
+\begin{equation}
+ w_1=2,\qquad w_2=4.
+ \label{eq:kite-557-exact-inner-walls}
+\end{equation}
+
+The first two components thus use exactly six left--bottom rows.  The
+outer component's compulsory row on each wall and the four-per-side cap
+force these to split three on the left and three on the bottom; globally,
+both walls have four contacts.  The corner-coincidence calculation in
+Proposition~\ref{prop:kite-sixteen-wall-signature} supplies the unique
+bottom-left corner square \(T\).  Laminarity puts \(T\) in \(C_1\), and
+\(w_1=2\) makes it carry both wall rows of that component.
+
+No square of \(C_2\) can touch both walls.  Indeed, its two center
+coordinates and those of \(T\) would all lie in
+\([1/2,1/\sqrt2]\), making the center distance less than one and forcing
+the two open radius-one-half incircles to overlap.  Thus the four wall rows
+of \(C_2\) belong to four distinct vertices.
+
+Finally take a shortest path in \(C_2\) from its set of left-wall vertices
+to its set of bottom-wall vertices.  As above, it has at least three edges
+and hence at least two internal vertices.  No internal vertex touches
+either wall: a left-wall label would shorten the terminal subpath to the
+bottom set, and a bottom-wall label would shorten the initial subpath from
+the left set.  Those two internal vertices must therefore be wall-free.
+But four of the five vertices of \(C_2\) already carry its four distinct
+wall rows, leaving only one wall-free vertex.  This contradiction excludes
+the row.
+\end{proof}
+
 \begin{corollary}[The \(14+3\) row is impossible]
 \label{cor:kite-no-P6-row-14-3}
 The row \(14+3\) in
 Corollary~\ref{cor:kite-P6-wall-distance-ledger} cannot occur.  After
 Corollaries~\ref{cor:kite-no-P6-row-9-4-4}
 and~\ref{cor:kite-no-P6-row-8-5-4}, together with
-Corollary~\ref{cor:kite-no-P6-row-9-8}, only eight component partitions
+Corollaries~\ref{cor:kite-no-P6-row-9-8}
+and~\ref{cor:kite-no-P6-row-7-5-5}, only seven component partitions
 remain in the at-most-fifteen-wall, \(P_6\)-free branch.  With the two
 preceding wall charges, their strengthened minimum data are
 \[
@@ -6461,8 +6517,7 @@ preceding wall charges, their strengthened minimum data are
 10+7&7,10&5,8&0,3\\
 11+5+1&1,5,11&2,2,9&0,2,3\\
 10+5+2&2,5,10&3,2,8&0,2,3\\
-9+5+3&3,5,9&3,2,8&0,2,3\\
-7+5+5&5,5,7&2,4,7&0,3,4
+9+5+3&3,5,9&3,2,8&0,2,3
 \end{array}
 \]
 The finite replay is

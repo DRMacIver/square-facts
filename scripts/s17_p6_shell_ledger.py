@@ -16,8 +16,9 @@ the 27 rows certified by s17_p6_component_ledger.py and applies only:
 * the two-crosscut page charge in the forced order 4-5-8;
 * the six-wall-neighbour obstruction in the exact 3-14 row;
 * the equality wall-colouring charge in the forced order 4-13;
-* the extremal-wall crosscut charge in the forced order 3-5-9.
-* the exact inner-corner elbow in the forced order 8-9.
+* the extremal-wall crosscut charge in the forced order 3-5-9;
+* the exact inner-corner elbow in the forced order 8-9;
+* the four-wall-vertex path obstruction in the forced order 5-5-7.
 """
 
 from itertools import permutations
@@ -283,6 +284,28 @@ def inner_corner_elbow_obstruction(
     return True
 
 
+def middle_wall_path_obstruction(
+    order: tuple[int, ...],
+    wall_demands: tuple[int, ...],
+    distances: tuple[int, ...],
+) -> bool:
+    """Recognize the four-wall-vertex contradiction in order 5-5-7.
+
+    The first two components saturate their six-row left/bottom capacity,
+    with demands two and four.  Four contacts on each wall force the unique
+    bottom-left corner square into the first component, so the middle
+    component's four rows lie on four distinct vertices.  Its shell encloses
+    five squares, however, so every cross-wall path needs two nonwall
+    internal vertices.  An order-five component has only one left.
+    """
+
+    if order != (5, 5, 7):
+        return False
+    assert wall_demands == (2, 4, 7)
+    assert distances == (0, 3, 4)
+    return True
+
+
 def extremal_outer_wall_charges(
     order: tuple[int, ...],
     wall_demands: tuple[int, ...],
@@ -324,6 +347,7 @@ def viable_orders(
     apply_two_crosscut_page: bool = True,
     apply_independent_neighbours: bool = True,
     apply_inner_corner_elbow: bool = True,
+    apply_middle_wall_path: bool = True,
 ):
     # The preceding four-component argument first eliminates 7+5+4+1 by
     # its exact anchored K4 and then eliminates 6+5+5+1 isoperimetrically.
@@ -362,6 +386,13 @@ def viable_orders(
         if (
             apply_inner_corner_elbow
             and inner_corner_elbow_obstruction(
+                order, wall_demands, distances
+            )
+        ):
+            continue
+        if (
+            apply_middle_wall_path
+            and middle_wall_path_obstruction(
                 order, wall_demands, distances
             )
         ):
@@ -413,12 +444,15 @@ ELIMINATED = {
     (8, 6, 3),
     (7, 7, 3),
     (7, 6, 4),
+    (7, 5, 5),
     (6, 6, 5),
     (7, 5, 4, 1),
     (6, 5, 5, 1),
 }
 
-INDEPENDENT_ELIMINATED = ELIMINATED - {(9, 8)}
+CORNER_ELBOW_ELIMINATED = ELIMINATED - {(7, 5, 5)}
+
+INDEPENDENT_ELIMINATED = CORNER_ELBOW_ELIMINATED - {(9, 8)}
 
 PAGE_ELIMINATED = INDEPENDENT_ELIMINATED - {(14, 3)}
 
@@ -446,7 +480,6 @@ EXPECTED_SURVIVORS = {
     (11, 5, 1): (((1, 5, 11), (2, 2, 9), (0, 2, 3)),),
     (10, 5, 2): (((2, 5, 10), (3, 2, 8), (0, 2, 3)),),
     (9, 5, 3): (((3, 5, 9), (3, 2, 8), (0, 2, 3)),),
-    (7, 5, 5): (((5, 5, 7), (2, 4, 7), (0, 3, 4)),),
 }
 
 
@@ -470,6 +503,7 @@ if __name__ == "__main__":
             apply_two_crosscut_page=False,
             apply_independent_neighbours=False,
             apply_inner_corner_elbow=False,
+            apply_middle_wall_path=False,
         )
     }
     assert wall_distance_eliminated == WALL_DISTANCE_ELIMINATED
@@ -483,6 +517,7 @@ if __name__ == "__main__":
             apply_two_crosscut_page=False,
             apply_independent_neighbours=False,
             apply_inner_corner_elbow=False,
+            apply_middle_wall_path=False,
         )
     }
     assert anchored_eliminated == ANCHORED_ELIMINATED
@@ -495,6 +530,7 @@ if __name__ == "__main__":
             parts,
             apply_independent_neighbours=False,
             apply_inner_corner_elbow=False,
+            apply_middle_wall_path=False,
         )
     }
     assert page_eliminated == PAGE_ELIMINATED
@@ -503,14 +539,26 @@ if __name__ == "__main__":
     independent_eliminated = {
         parts
         for parts in rows
-        if not viable_orders(parts, apply_inner_corner_elbow=False)
+        if not viable_orders(
+            parts,
+            apply_inner_corner_elbow=False,
+            apply_middle_wall_path=False,
+        )
     }
     assert independent_eliminated == INDEPENDENT_ELIMINATED
     assert len(rows) - len(independent_eliminated) == 9
 
+    corner_elbow_eliminated = {
+        parts
+        for parts in rows
+        if not viable_orders(parts, apply_middle_wall_path=False)
+    }
+    assert corner_elbow_eliminated == CORNER_ELBOW_ELIMINATED
+    assert len(rows) - len(corner_elbow_eliminated) == 8
+
     eliminated = {parts for parts in rows if not viable_orders(parts)}
     assert eliminated == ELIMINATED
-    assert len(rows) - len(eliminated) == 8
+    assert len(rows) - len(eliminated) == 7
 
     survivors = {
         parts: tuple(viable_orders(parts))
