@@ -5031,6 +5031,132 @@ wedges required by the transmitted-path stress.  Even after the rank entry
 is justified, that owner-and-sign problem remains.
 \end{remark}
 
+\begin{proposition}[Nested left--bottom component crosscuts]
+\label{prop:kite-nested-left-bottom-crosscuts}
+Suppose the physical-contact vertex has four contact components.  Order
+their unique left-wall squares from bottom to top.  Their unique bottom-wall
+squares occur in the same component order from left to right---equivalently,
+the orders are reversed when both container sides carry their induced
+counterclockwise boundary orientations.  If the components are denoted
+\(C_1,C_2,C_3,C_4\) in this order, then \(C_i\) lies strictly on the
+bottom-left side of a left-to-bottom crosscut contained in \(C_j\) whenever
+\(i<j\).  In particular, only \(C_4\) can touch the top or right wall.
+
+Let \(A\) and \(B\) be the left-wall and bottom-wall squares of \(C_4\).
+With
+\[
+ a=\frac{\sqrt2-1}{2},\qquad g=\sqrt{1-a^2},
+\]
+their centers satisfy
+\begin{equation}
+ |z_A-z_B|\geq\sqrt2(3g-a)>\frac{19}{5}.
+ \label{eq:kite-outer-crosscut-center-span}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Different contact components are disjoint compact sets: if two of their
+closed squares met, that physical meeting would itself be a contact edge.
+The union of the squares in one component is path connected.  Inside it,
+choose a simple arc from the relative interior of its left-wall trace to
+the relative interior of its bottom-wall trace, otherwise staying in the
+container interior.  Two such arcs belonging to different components are
+disjoint.  Their four boundary endpoints cannot alternate around the
+container boundary, by the Jordan curve theorem.  Thus their left endpoint
+order from bottom to top agrees with their bottom endpoint order from left
+to right.
+
+Join one such arc to the left- and bottom-wall segments running from its
+endpoints to the bottom-left container corner.  This is a Jordan curve.
+Every earlier arc has both endpoints on its bottom-left boundary segments,
+so it lies in the bottom-left component of the complement.  The whole
+earlier square component lies there as well: it is connected and disjoint
+from the crosscut.  Iterating proves the nesting and excludes top or right
+contacts from \(C_1,C_2,C_3\).
+
+It remains to quantify the outer crosscut.  Four components give exactly
+four wall squares on the left and four on the bottom.  For two squares on
+the same wall, their center coordinates normal to the wall differ by at
+most \(a\).  Their disjoint radius-one-half incircles therefore make the
+successive tangential center gaps at least \(g\).  The innermost left and
+bottom wall square is the common bottom-left corner square from the
+corner-coincidence argument.  Its two center coordinates are at least
+\(1/2\).  Consequently, writing \(z_A=(x_A,y_A)\) and
+\(z_B=(x_B,y_B)\),
+\[
+ y_A,x_B\geq\frac12+3g,
+ \qquad
+ x_A,y_B\leq\frac{\sqrt2}{2}.
+\]
+Both coordinate differences are at least \(3g-a\), proving the first
+inequality in \eqref{eq:kite-outer-crosscut-center-span}.  For a convenient
+exact strict comparison, the estimates used in the sixteen-wall proof give
+\[
+ g>\frac{97}{100},\qquad a<\frac{21}{100},
+ \qquad \sqrt2>\frac{140}{99}.
+\]
+Hence
+\[
+ \sqrt2(3g-a)>
+ \frac{140}{99}\frac{27}{10}
+ =\frac{42}{11}>\frac{19}{5}.
+\]
+\end{proof}
+
+\begin{corollary}[The sole four-component \(P_6\)-free row]
+\label{cor:kite-sole-four-component-P6-row}
+In the at-most-fifteen-wall branch of
+Proposition~\ref{prop:kite-global-P6-component-ledger}, the row
+\(7+5+4+1\) is impossible.  The only remaining four-component row is
+\[
+ 6+5+5+1,
+\]
+and its nesting order from the bottom-left corner outward is
+\[
+ 1,5,5,6.
+\]
+The singleton and the two five-vertex components have respectively
+\[
+ (e,w)=(0,2),(8,2),(8,2).
+\]
+The outer six-vertex component contains all top and right wall contacts,
+has at most seven contact edges and at least five wall rows, and its shortest
+path between its left- and bottom-wall squares has either four edges, giving
+an induced \(P_5\), or three edges, one of center length greater than
+\(19/15\).
+\end{corollary}
+
+\begin{proof}
+The global ledger leaves only \(7+5+4+1\) and \(6+5+5+1\) with four
+components.  The singleton is the unique bottom-left corner component, so
+it is \(C_1\).  By
+Proposition~\ref{prop:kite-nested-left-bottom-crosscuts}, each of
+\(C_1,C_2,C_3\) has exactly its one left and one bottom wall row and no
+others.  Thus \(w=2\), and component rank requires
+\[
+ e\geq2n-2.
+\]
+The edge cap \eqref{eq:kite-P6-connected-edge-cap} allows this only in
+orders one, four, and five.  Order four would be an exact physical \(K_4\),
+whose anchored radius-one incircle collides with that of the bottom-left
+singleton exactly as in the global-ledger proof.  Therefore \(C_2,C_3\)
+both have order five, and equality forces \((e,w)=(8,2)\) for each.  The
+remaining outer component has order six.  This eliminates the other row
+and proves the displayed nesting order.
+
+The metric bound
+\eqref{eq:kite-outer-crosscut-center-span} makes the outer component's graph
+diameter at least three.  Its spanning edge cap in
+\eqref{eq:kite-P6-spanning-edge-cap} is seven, so component rank gives
+\(w\geq12-7=5\).  Nesting puts all top and right rows there.  Finally a
+shortest path between its two outer wall squares has at least three edges,
+since every contact edge has center length at most \(\sqrt2\).  It has at
+most four edges because the graph is \(P_6\)-free.  A four-edge geodesic is
+an induced \(P_5\); if there are three edges, the triangle inequality and
+\eqref{eq:kite-outer-crosscut-center-span} make one of them longer than
+\((19/5)/3=19/15\).
+\end{proof}
+
 These statements are still only a bridge.  A transverse endpoint row need
 not point into either outward companion wedge of the transmitted-path
 stress.  Components with cut vertices are not covered by the book
