@@ -6184,13 +6184,180 @@ This contradicts the disjoint open radius-one-half incircles of two packed
 squares.
 \end{proof}
 
+\begin{lemma}[The thirteen-square equality pays one deficiency]
+\label{lem:kite-thirteen-square-wall-colouring-charge}
+In the surviving inner-to-outer order \(4,13\), the outer component has
+\[
+ e_{13}\leq14,
+ \qquad
+ w_{13}\geq12.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose instead that \(e_{13}=15\).  The equality refinement in the proof
+of Proposition~\ref{prop:kite-global-P6-component-ledger} determines its
+graph.  Three triangles share a hub \(h\), one bridge joins \(h\) to a
+vertex \(x\), and five pendant leaves attach to \(x\).  Call the six
+noncentral triangle vertices the \emph{pages}.  Component rank and the
+two wall rows required by the inner component give
+\begin{equation}
+ 11\leq w_{13}\leq13.
+ \label{eq:kite-thirteen-equality-wall-range}
+\end{equation}
+
+Every component meets the left and bottom walls.  The inner component
+uses at least one row on each, so the outer component has at most six
+left--bottom rows.  Equation
+\eqref{eq:kite-thirteen-equality-wall-range} consequently forces it to
+meet both the right and top walls as well.  Opposite-wall centers have
+coordinate gap at least \(23/5-\sqrt2>2\sqrt2\), so their graph distance
+is at least three.  The vertices \(h,x\) have eccentricity two and are
+therefore wall-free.  The only graph-distance-three pairs are a leaf and
+a page.  Hence every wall is pure of one of these two types, opposite
+walls have opposite types, and each type occupies two adjacent walls at
+one container corner.
+
+Every leaf has a wall row: its single incident contact row cannot span
+both of its center columns.  At most one leaf can carry both wall labels
+at the leaf corner, so the five leaves contribute at most six rows.  The
+six pages all meet \(h\), and
+Lemma~\ref{lem:kite-six-wall-neighbours} permits at most five of them to
+touch a wall.  Again at most one can carry both labels at the page corner,
+so the pages also contribute at most six rows.  Thus \(w_{13}=13\) is
+impossible.  If \(w_{13}=12\), the two types contribute \(6+6\) rows; if
+\(w_{13}=11\), they contribute \(6+5\).
+
+Put \(\rho=1/\sqrt2\).  We use two elementary consequences of exact
+same-wall separation.  If three wall neighbours of one square meet the
+same wall, the extreme tangential center coordinates differ by at least
+two.  One is tangentially at least one from the common neighbour, so that
+neighbour's normal distance from the wall is at most \(\rho+1\).  For two
+wall neighbours, the corresponding bound is
+\(\rho+\sqrt7/2\).  Also at most three neighbours of one square can meet
+one wall: four would have extreme tangential gap at least three, but their
+centers are at distance at most \(2\sqrt2<3\) through the common
+neighbour.
+
+A six-row type must therefore split \(3+3\) across its two walls, placing
+its common parent within \(\rho+1\) of both walls at that corner.  A
+five-row type splits \(3+2\), placing its parent within \(\rho+1\) of one
+wall and within \(\rho+\sqrt7/2\) of the other.  The parents \(h,x\) lie
+at opposite corners but meet physically.  In the \(6+6\) case their two
+coordinate gaps are at least
+\[
+ \frac{23}{5}-2(\rho+1)=\frac{13}{5}-\sqrt2>1,
+\]
+contrary to center distance at most \(\sqrt2\).  In the \(6+5\) case the
+two gaps are at least
+\[
+ a=\frac{13}{5}-\sqrt2,
+ \qquad
+ b=\frac{18}{5}-\sqrt2-\frac{\sqrt7}{2}.
+\]
+The rational estimates \(\sqrt2<99/70\) and \(\sqrt7<8/3\) give
+\[
+ a^2+b^2>
+ \left(\frac{83}{70}\right)^2+
+ \left(\frac{179}{210}\right)^2
+ =\frac{94042}{44100}>2,
+\]
+the same contradiction.  Thus \(e_{13}\leq14\), and component rank gives
+\(w_{13}\geq26-14=12\).
+\end{proof}
+
+\begin{lemma}[An extremal outer wall trace costs one square]
+\label{lem:kite-nine-square-extremal-wall-charge}
+In the surviving inner-to-outer order \(3,5,9\), the outer component has
+\[
+ w_9\geq8.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose \(w_9\leq7\).  The universal edge cap and component rank force
+\((e_9,w_9)=(11,7)\).  Equality again gives three triangles at a hub
+\(h\), a bridge \(hx\), and now one pendant leaf at \(x\).  The only
+graph-distance-three pairs are the leaf--page pairs.
+
+Let \(u\geq3+2=5\) be the actual wall-row total of the two inner
+components.  All of those rows lie on the left and bottom walls, so the
+outer component has at most \(8-u\leq3\) rows there.  Its shell encloses
+eight squares.  The polygonal shell capacity at graph distance two is
+only four, so every outer left-to-bottom wall pair has graph distance at
+least three.
+
+We first check that the outer component meets all four walls.  If
+\(u\geq6\), its seven rows and the left--bottom capacity force at least
+five right--top rows, so both walls occur.  If \(u=5\) and, say, the right
+wall were empty, the top wall would carry four rows.  Since the bottom
+wall is nonempty and is opposite the top, its type would force the four
+top-wall squares either all to be the single leaf or all to be pages.  The
+first is impossible, while the second gives four neighbours of \(h\) on
+one wall, also impossible by the same-wall argument in the preceding
+proof.  Reflection excludes an empty top wall.
+
+Thus all four walls occur.  The eccentricity-two vertices \(h,x\) are
+wall-free, and opposite-wall distance makes every wall pure leaf or page.
+The two leaf walls are adjacent, and the lone leaf carries both labels at
+their corner.  The five remaining rows belong to pages on the other two
+adjacent walls.  At most three neighbours of \(h\) meet one wall, so these
+rows split \(2+3\).
+
+The leaf corner cannot be bottom-left: then the selected left and bottom
+wall vertices would be the same leaf.  It cannot be top-right: then both
+selected vertices would be pages, whose graph distance is at most two.
+Hence the leaf is at the bottom-right or top-left corner.  Exactly one
+leaf row and at least two page rows then lie on the left and bottom walls.
+The capacity \(8-u\leq3\) forces
+\[
+ u=5,
+ \qquad
+ w_L(C_3)+w_B(C_3)=3,
+\]
+with two distinct pages on whichever of those walls has page type.
+
+Choose the topmost left-wall and rightmost bottom-wall squares.  Their
+unique shortest path is the three-edge leaf--\(x\)--\(h\)--page path.
+The other page on the same left or bottom wall is off this path, and its
+wall trace lies on the bottom-left segments of the resulting crosscut.
+After the standard arbitrarily small perturbation at contact points, its
+connected open square is disjoint from the crosscut and contains points
+arbitrarily close to one of those corner-side wall segments.  It therefore
+lies wholly on the corner side.  Straightening the four path pieces inside
+their convex squares preserves this separation in the limiting sense used
+in Proposition~\ref{prop:kite-polygonal-contact-shell-deficit}.  That
+argument may consequently charge this square in addition to the eight
+squares in the earlier shells.  It would give a four-chord shell enclosing
+at least nine unit-square interiors, whereas the proposition has integral
+capacity eight at distance three.  This contradiction proves \(w_9\geq8\).
+\end{proof}
+
 \begin{corollary}[The \(14+3\) row is impossible]
 \label{cor:kite-no-P6-row-14-3}
 The row \(14+3\) in
 Corollary~\ref{cor:kite-P6-wall-distance-ledger} cannot occur.  After
 Corollaries~\ref{cor:kite-no-P6-row-9-4-4}
 and~\ref{cor:kite-no-P6-row-8-5-4}, only nine component partitions
-remain in the at-most-fifteen-wall, \(P_6\)-free branch.
+remain in the at-most-fifteen-wall, \(P_6\)-free branch.  With the two
+preceding wall charges, their strengthened minimum data are
+\[
+\begin{array}{c|c|c|c}
+\lambda&\text{order}&(w_i)&(d_i)\\
+\hline
+13+4&4,13&2,12&0,2\\
+12+5&5,12&2,10&0,3\\
+11+6&6,11&4,9&0,3\\
+10+7&7,10&5,8&0,3\\
+9+8&8,9&6,8&0,4\\[1mm]
+11+5+1&1,5,11&2,2,9&0,2,3\\
+10+5+2&2,5,10&3,2,8&0,2,3\\
+9+5+3&3,5,9&3,2,8&0,2,3\\
+7+5+5&5,5,7&2,4,7&0,3,4
+\end{array}
+\]
+The finite replay is
+\texttt{python3 scripts/s17\_p6\_shell\_ledger.py}.
 \end{corollary}
 
 \begin{proof}

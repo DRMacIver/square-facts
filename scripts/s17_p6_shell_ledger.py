@@ -14,7 +14,9 @@ the 27 rows certified by s17_p6_component_ledger.py and applies only:
 * the corner-triple obstruction in the forced order 1-4-12;
 * the anchored-block wall-follower obstruction in the forced order 4-4-9;
 * the two-crosscut page charge in the forced order 4-5-8;
-* the six-wall-neighbour obstruction in the exact 3-14 row.
+* the six-wall-neighbour obstruction in the exact 3-14 row;
+* the equality wall-colouring charge in the forced order 4-13;
+* the extremal-wall crosscut charge in the forced order 3-5-9.
 """
 
 from itertools import permutations
@@ -259,6 +261,42 @@ def independent_wall_neighbour_obstruction(
     return True
 
 
+def extremal_outer_wall_charges(
+    order: tuple[int, ...],
+    wall_demands: tuple[int, ...],
+    distances: tuple[int, ...],
+) -> tuple[int, ...]:
+    """Apply the two orientation-sensitive charges on surviving outer shells.
+
+    In order 4-13, equality in the order-thirteen edge cap gives the
+    friendship graph with five leaves.  Opposite-wall type colouring,
+    the six-wall-neighbour obstruction, and exact same-wall separation
+    rule out all possible 11--13-row realizations, so the outer component
+    pays one edge deficiency and demands at least twelve wall rows.
+
+    In order 3-5-9, an exact seven-row outer component is the same
+    friendship graph with one leaf.  Its extremal left-to-bottom path has
+    one additional same-component wall square on its corner side.  Charging
+    that square raises the enclosed area from eight to nine, beyond the
+    four-chord polygonal-shell capacity, so the outer demand is at least
+    eight.
+
+    Both charges concern the outermost component, so they cannot feed back
+    into a later shell distance.
+    """
+
+    charged = list(wall_demands)
+    if order == (4, 13):
+        assert wall_demands == (2, 11)
+        assert distances == (0, 2)
+        charged[-1] = 12
+    if order == (3, 5, 9):
+        assert wall_demands == (3, 2, 7)
+        assert distances == (0, 2, 3)
+        charged[-1] = 8
+    return tuple(charged)
+
+
 def viable_orders(
     parts: tuple[int, ...], *, apply_anchored_block: bool = True,
     apply_two_crosscut_page: bool = True,
@@ -274,6 +312,9 @@ def viable_orders(
         if closed is None:
             continue
         wall_demands, distances = closed
+        wall_demands = extremal_outer_wall_charges(
+            order, wall_demands, distances
+        )
         if sum(wall_demands[:-1]) > 6:
             continue
         if sum(wall_demands) > 15:
@@ -365,14 +406,14 @@ SHELL_ELIMINATED = {
 
 
 EXPECTED_SURVIVORS = {
-    (13, 4): (((4, 13), (2, 11), (0, 2)),),
+    (13, 4): (((4, 13), (2, 12), (0, 2)),),
     (12, 5): (((5, 12), (2, 10), (0, 3)),),
     (11, 6): (((6, 11), (4, 9), (0, 3)),),
     (10, 7): (((7, 10), (5, 8), (0, 3)),),
     (9, 8): (((8, 9), (6, 8), (0, 4)),),
     (11, 5, 1): (((1, 5, 11), (2, 2, 9), (0, 2, 3)),),
     (10, 5, 2): (((2, 5, 10), (3, 2, 8), (0, 2, 3)),),
-    (9, 5, 3): (((3, 5, 9), (3, 2, 7), (0, 2, 3)),),
+    (9, 5, 3): (((3, 5, 9), (3, 2, 8), (0, 2, 3)),),
     (7, 5, 5): (((5, 5, 7), (2, 4, 7), (0, 3, 4)),),
 }
 
