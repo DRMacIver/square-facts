@@ -5916,6 +5916,23 @@ It contradicts one-sided minimality together with
 \((\ell^\pm)'(0)=0\).
 \end{proof}
 
+\begin{corollary}[A singly loaded positive leaf is coordinate]
+\label{cor:kite-nonsmooth-single-wall-leaf-coordinate}
+Under the hypotheses of
+Proposition~\ref{prop:kite-nonsmooth-physical-torque}, let \(c\) be a
+graph leaf whose positive wall reactions consist of exactly one row.
+Then \(c\) is axis-parallel, and its sole positive contact force is normal
+to that wall.
+\end{corollary}
+
+\begin{proof}
+Center equilibrium makes the sole contact positive and parallel to the
+wall normal.  If \(c\) owns that selected direction, it has a
+wall-parallel frame axis and is axial.  If it does not,
+Lemma~\ref{lem:kite-nonsmooth-owner-or-wall-cusp} forces its positive wall
+row to be a support cusp, which again makes \(c\) axial.
+\end{proof}
+
 \begin{corollary}[A loaded type-\(A\) corner leaf is axial]
 \label{cor:kite-type-a-positive-load-is-wall-cusp}
 Under the hypotheses of
@@ -9739,7 +9756,69 @@ count is \(32+32+24=88\), and all three representatives are of type
 \(AB\).
 \end{proof}
 
-\begin{remark}[The nine-square residue is genuinely nonsmooth]
+\begin{proposition}[The three residual shells carry horizontal load]
+\label{prop:kite-nine-square-residue-horizontal-load}
+In each of the three residual \(AB\) representatives of
+Proposition~\ref{prop:kite-nine-square-unconditional-prefix}, let
+\(\lambda\) be the unique normalized outer stress and put
+\[
+ H=\sum_i\ell_i=\sum_i r_i.
+\]
+Then \(H>0\).  Consequently the type-\(A\) leaf \(c_A\), which is the
+unique left-wall carrier, has positive left reaction.  It is
+axis-parallel, its top reaction is zero, and its contact with its parent
+transmits a pure horizontal force.
+\end{proposition}
+
+\begin{proof}
+Suppose \(H=0\).  Nonnegativity makes every left and right wall multiplier
+zero.  Use the notation \(h,a,b\) for the residual triangle, with \(a:R\)
+and \(b:RT\).  The page \(a\) now has no positive wall reaction and only
+the two graph neighbours \(h,b\), which meet each other physically.  If
+either \(ah\) or \(ab\) had positive multiplier, center equilibrium at
+\(a\) would make both positive with equal multipliers and opposite force
+directions.  Their two tight separator rows would put \(h,b\) on opposite
+sides of \(a\), with total projection gap at least
+\[
+ 1+1=2.
+\]
+But physically meeting unit squares have center distance at most
+\(\sqrt2\).  Hence both multipliers vanish.
+
+Deleting those two zero rows leaves a forest as the positive contact
+support.  Every positive contact edge is now a bridge.  Sum center
+equilibrium over either side of such a bridge.  All external wall forces
+are vertical, so the bridge force, and therefore its selected direction,
+is vertical.
+
+Every square incident with a positive row is axis-parallel.  Indeed,
+Lemma~\ref{lem:kite-nonsmooth-owner-or-wall-cusp} says that it either owns
+a positive vertical contact direction or carries a positive wall-support
+cusp.  The first alternative gives it a vertical frame axis, while in the
+second the only positive wall directions are bottom or top; either
+alternative makes the square axial.
+
+The normalization gives positive top and bottom load.  Component balance
+therefore supplies a positive-support component containing both a bottom
+and a top carrier.  Along their contact path every tight vertical contact
+between axial squares changes the center height by \(+1\) or \(-1\).
+The endpoint heights are \(1/2\) and \(L-1/2\), so telescoping gives
+\[
+ L-1\in\mathbb Z.
+\]
+This is impossible because the established range
+\[
+ \frac{40\sqrt2+19}{17}\leq L\leq\frac{23}{5}
+\]
+lies strictly inside \(4<L<5\).  Thus \(H>0\).
+
+The displayed residual representatives show that \(c_A\) is the unique
+left-wall square.  Its left multiplier is therefore positive, and
+Corollary~\ref{cor:kite-type-a-positive-load-is-wall-cusp} gives all the
+stated consequences.
+\end{proof}
+
+\begin{remark}[The nine-square residue is a cusp--fan problem]
 \label{rem:kite-nine-square-nonsmooth-residue}
 Every one of the 256 endpoint survivors has two double-corner graph leaves.
 Before the corner-triple cut, the replay gives the exact split
@@ -9757,17 +9836,19 @@ leaves.  Every surviving labelling is of type \(AB\), so the type-\(B\)
 parent is wall-free; even an axial type-\(A\) corner is therefore not
 excluded by Lemma~\ref{lem:kite-one-axial-corner-four-edge-path}.  The
 smooth branch is instead eliminated globally by the owner-cycle and leaf
-alternatives in the next corollary.  A merely fixed-frame nonsmooth stress
-has no such owner conclusion: it may load the type-\(A\) leaf, the
-type-\(B\) leaf, a single-wall leaf, or the nonleaf \(RT\) corner page.
+alternatives in the next corollary.  In the nonsmooth branch,
+Proposition~\ref{prop:kite-nine-square-residue-horizontal-load} now gives
+a first exact stress selection: the sole left-wall carrier \(c_A\) is
+loaded, axial, has zero top reaction, and transmits a pure horizontal
+force to its top-touching parent.
 
-Thus the exact unconditional conclusion is the three-orbit wall-labelling
-reduction, not a three-case stress classification.  If a later nonsmooth
-KKT argument recovers angular force--torque balance, the displayed
-representatives identify the local mechanisms it must examine: coordinate
-transmission at the wall-free type-B parent and, in the \((1,3)\) orbit, a
-three-force bottom--right branch fan.  These are candidate residual
-mechanisms rather than certified global realizations.
+This does not yet close the three orbits.  The horizontal force can split
+at that parent or at the hub, while the remaining positive support may use
+the wall-free type-\(B\) parent, a coordinate single-wall leaf, or the
+nonleaf \(RT\) corner page.  Thus the surviving local mechanisms are
+coordinate transmission through the type-\(A\) arm together with a
+genuinely oblique type-\(B\) or triangle fan.  These are tightly constrained
+nonsmooth stress mechanisms, not certified global realizations.
 \end{remark}
 
 \begin{corollary}[The smooth order \(3,5,9\) is impossible]
