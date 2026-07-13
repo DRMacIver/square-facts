@@ -4474,11 +4474,14 @@ all positive.  This proves the endpoint comparison and hence
 \eqref{eq:kite-half-lens-slice-target}.
 \end{proof}
 
-\begin{corollary}[At most four common square neighbours]
+\begin{corollary}[The common-neighbour two-clique cover]
 \label{cor:kite-four-common-neighbours}
 Two interior-disjoint unit squares have at most four pairwise
 interior-disjoint unit squares which touch both of them physically.
-If four occur, two of the four common neighbours touch each other.
+Their common neighbours can be partitioned into two sets of order at most
+two, each of which is a physical-contact clique.  In particular, among any
+three common neighbours two touch each other; if four occur, there are two
+disjoint such contacts.
 \end{corollary}
 
 \begin{proof}
@@ -4497,13 +4500,11 @@ Lemma~\ref{lem:kite-common-neighbour-half-lens}, each part lies in a disk of
 diameter one.  Its centers are pairwise at distance at least one, again by
 their disjoint incircles.  Two distinct centers in one part must therefore
 be antipodal boundary points of its radius-\(1/2\) disk; no third point can
-be distance at least one from both.  Each half contains at most two centers,
-proving the bound four.
-
-If four common neighbours occur, both assigned halves contain two.  The
-two centers in either half are distance exactly one apart.  Their closed
-radius-\(1/2\) incircles meet at the midpoint, so the two parent squares
-touch physically.
+be distance at least one from both.  Each half contains at most two centers.
+Whenever a half contains two, those centers are distance exactly one apart.
+Their closed radius-\(1/2\) incircles meet at the midpoint, so the
+corresponding two squares touch physically.  The two assigned halves give
+the claimed clique partition and all its consequences.
 \end{proof}
 
 \begin{corollary}[Every nontrivial two-connected component gives a six-path]
@@ -4514,13 +4515,10 @@ contains a physical \(P_6\).
 
 \begin{proof}
 By Lemma~\ref{lem:kite-two-connected-P6-book}, a \(P_6\)-free component on
-at least six vertices is a book.  Its pages are pairwise interior-disjoint
-common neighbours of the two spine squares, so
-Corollary~\ref{cor:kite-four-common-neighbours} gives at most four pages.
-Four pages are also impossible: the equality conclusion in that corollary
-would give a physical contact between two pages, whereas a book has no
-page--page edge.  Thus there are at most three pages and at most five
-vertices, contrary to the hypothesis.
+at least six vertices is a book.  Its pages are independent common
+neighbours of the two spine squares.  The clique-cover conclusion of
+Corollary~\ref{cor:kite-four-common-neighbours} permits at most two such
+pages, so the book has at most four vertices, contrary to the hypothesis.
 \end{proof}
 
 \begin{proposition}[The \(P_6\)-free block and brace ledger]
@@ -4538,13 +4536,8 @@ tight wall rows.
  \label{eq:kite-P6-component-edge-wall}
 \end{equation}
 Equality in either inequality forces \(n=6\), and the component graph is
-one of exactly two forms:
-\begin{enumerate}
-\item a \(K_4\) with two independent pendant leaves attached to the same
-clique vertex;
-\item the three-page book \(K_{2,3}\) with its spine edge, together with
-one pendant leaf attached to a spine vertex.
-\end{enumerate}
+a \(K_4\) with two independent pendant leaves attached to the same clique
+vertex.
 In particular, if \(n\geq7\), then \(e\leq2n-5\) and \(w\geq5\).
 \item If \(v_0v_1v_2v_3v_4\) is an induced path in \(C\), and \(t_i\) is
 the number of wall rows at \(v_i\), then
@@ -4615,9 +4608,12 @@ are
  1,3,2,4,0;\qquad 0,3,2,4,1;\qquad 0,2,4,1,3.
 \]
 Symmetry covers the remaining roots.  The triangle complement gives the
-stated book, and only its two spine vertices fail as endpoints; even at a
-spine root it has a four-vertex path ending there.  Similarly, \(K_4-e\)
-has a Hamilton path ending at every prescribed vertex.
+stated abstract book, and only its two spine vertices fail as endpoints;
+even at a spine root it has a four-vertex path ending there.  Such a book
+cannot be a physical contact block: its three independent pages are common
+neighbours of its spine, contrary to
+Corollary~\ref{cor:kite-four-common-neighbours}.  Similarly, \(K_4-e\) has
+a Hamilton path ending at every prescribed vertex.
 
 Suppose \(n\geq6\).  If the right side of
 \eqref{eq:kite-P6-block-deficit} were at most one, some zero-deficit block
@@ -4645,9 +4641,10 @@ rooted trace facts show that their end paths concatenate to a \(P_6\)
 unless one block is a bridge and the other is the spined three-page book
 rooted at a spine vertex.  Indeed, if the other block has at least three
 vertices, its rooted path and the book's four-vertex rooted path already
-concatenate to at least six vertices.  This is the second displayed graph.
-Both exceptions have six vertices.  Hence \(n\geq7\) makes the deficit at
-least three.
+concatenate to at least six vertices.  The remaining abstract exception is
+not physical by the preceding paragraph.  Thus the displayed \(K_4\)
+graph is the unique equality case, it has six vertices, and \(n\geq7\)
+makes the deficit at least three.
 
 The component rank inequality
 \eqref{eq:kite-component-rank} gives \(w\geq2n-e\).  It now gives all wall
@@ -4785,15 +4782,17 @@ Together with the sharp small-order caps already proved, this establishes
 There is one useful equality refinement.  If \(\gamma=3\), either the
 cyclic core is a \(K_4\), a five-vertex seven-edge block, or three triangles
 sharing a cut vertex.  The first case, with its permitted leaves and the
-degree-seven cap, has at most eight vertices.  In the second case only the
-spined book can have attachments; its two spine degrees are already four,
-so it has at most six leaves and eleven vertices.  In the last case the
-three triangles use six edges at the common cut vertex.  All remaining
-blocks are bridges.  None can leave a noncentral triangle vertex, since a
-leaf there concatenates with a rooted path through a second triangle to
-give a \(P_6\).  The rooted tree at the common vertex has height at most
-two, and the degree-seven bound permits only one bridge to leave that
-vertex.  Its other endpoint has at most six leaves, giving at most
+degree-seven cap, has at most eight vertices.  A five-vertex seven-edge
+block with an attachment would have to be the spined three-page book by
+the rooted trace classification above, and that physical block is
+impossible by Corollary~\ref{cor:kite-four-common-neighbours}.  In the last
+case the three triangles use six edges at the common cut vertex.  All
+remaining blocks are bridges.  None can leave a noncentral triangle
+vertex, since a leaf there concatenates with a rooted path through a second
+triangle to give a \(P_6\).  The rooted tree at the common vertex has
+height at most two, and the degree-seven bound permits only one bridge to
+leave that vertex.  Its other endpoint has at most six leaves, giving at
+most
 \[
  1+6+1+6=14
 \]
@@ -4804,8 +4803,8 @@ least fifteen forces \(\gamma\leq2\), or
 \(e\leq n+1\).  For \(n=4\), diameter three forces a \(P_4\), with three
 edges.  A breadth-first layering between vertices at distance three shows
 that a five-vertex graph of diameter at least three has at most six edges.
-Finally the two order-six equality graphs in
-Proposition~\ref{prop:kite-P6-block-brace-ledger} have diameter two, so a
+Finally the unique order-six equality graph in
+Proposition~\ref{prop:kite-P6-block-brace-ledger} has diameter two, so a
 spanning order-six component has at most seven edges.  This proves
 \eqref{eq:kite-P6-spanning-edge-cap}.
 
@@ -5452,6 +5451,103 @@ Finally \(18/\pi<6\) and \(32/\pi<11\), using only
 \(\pi>3\) and \(\pi>32/11\), respectively.
 \end{proof}
 
+\begin{lemma}[The physical four-edge-geodesic ledger]
+\label{lem:kite-P6-four-edge-geodesic-ledger}
+Let a connected physical contact graph be \(P_6\)-free and contain a
+four-edge geodesic.  If it has order \(n\geq5\) and \(q=n-5\), then its
+number of edges satisfies
+\begin{equation}
+ e\leq\Phi(n),\qquad
+ \Phi(5)=4,\qquad
+ \Phi(n)=4+\max\left\{n-4,
+                    \left\lfloor\frac{3(n-5)}2\right\rfloor\right\}
+ \quad(n\geq6).
+ \label{eq:kite-P6-physical-diameter-four-edge-cap}
+\end{equation}
+In particular the caps at orders seven, eight, nine, and ten are
+respectively
+\[
+ 7,\quad8,\quad10,\quad11.
+\]
+At order nine equality has one graph: two triangles sharing a common
+vertex, together with two pendant paths of length two which meet only at
+that common vertex.
+
+The complete order-seven through order-nine equality classification is
+replayed by
+\[
+ \texttt{python3 scripts/s17\_p6\_geodesic\_ledger.py}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a geodesic \(v_0v_1v_2v_3v_4\).  It is induced.  For a vertex \(x\)
+outside the geodesic, its trace
+\(N(x)\cap\{v_0,\ldots,v_4\}\) is one of
+\[
+ Z=\varnothing,\qquad A=\{v_1\},\qquad B=\{v_2\},
+ \qquad C=\{v_3\},\qquad D=\{v_1,v_3\}.
+\]
+Indeed, meeting \(v_0\) or \(v_4\) extends the geodesic to a \(P_6\),
+while meeting either consecutive pair \(v_1,v_2\) or \(v_2,v_3\) gives a
+\(P_6\) by inserting \(x\) into the geodesic.
+
+There are two more immediate trace rules.  An edge between two outside
+vertices can only join vertices of types \(B\) and \(Z\): if one endpoint
+met \(v_1\), append that outside edge to
+\(v_1v_2v_3v_4\), and use the reflected argument if it met \(v_3\).
+Also a \(D\)-vertex and a \(B\)-vertex cannot coexist, because
+\[
+ v_0,v_1,D,v_3,v_2,B
+\]
+would be a six-vertex path.  Finally the vertices \(v_2\) and all
+\(D\)-vertices are independent common neighbours of \(v_1,v_3\).
+Corollary~\ref{cor:kite-four-common-neighbours} therefore permits at most
+one \(D\)-vertex.
+
+Let \(d,a,b,c,z\) count the five trace types.  If \(d>0\), then \(b=0\)
+by the preceding rule, and connectivity forces \(z=0\), since a
+\(Z\)-vertex can have outside neighbours only of type \(B\) or \(Z\).
+There are no outside edges, so
+\[
+ e=4+2d+a+c=4+q+d\leq4+q+1.
+\]
+
+It remains to take \(d=0\).  Let \(H\) be the graph induced by all
+\(B\)- and \(Z\)-vertices.  Every component of \(H\) contains a
+\(B\)-vertex.  No path of length two in \(H\) can have a \(B\)-vertex as
+an endpoint: such a path, followed by
+\(Bv_2v_1v_0\), would be a \(P_6\).  Consequently every component of
+\(H\) is one of
+\[
+ \text{an isolated \(B\)},\qquad
+ \text{an edge \(BB\) or \(BZ\)},\qquad
+ \text{a star centered at one \(B\) with only \(Z\)-leaves}.
+\]
+Indeed, after choosing a \(B\)-vertex in a component of order at least
+three, the forbidden two-edge path makes it adjacent to every other
+vertex; it also forbids edges among the other vertices and forbids a second
+\(B\)-vertex among them.
+For a component on \(s\) vertices, its number of \(B\)-vertices plus its
+number of edges is therefore at most \(\lfloor3s/2\rfloor\).  Summing over
+the components, put \(m=|H|\).  Each of the other \(q-m\) vertices has
+type \(A\) or \(C\) and contributes one path edge, so
+\[
+ e\leq4+q-m+\left\lfloor\frac{3m}{2}\right\rfloor
+   \leq4+\left\lfloor\frac{3q}{2}\right\rfloor.
+\]
+The two cases prove \eqref{eq:kite-P6-physical-diameter-four-edge-cap}.
+
+The equality cases at the three small orders also follow without search.
+For \(q=2\), equality is one \(D\) together with one \(A\) or \(C\), or
+two joined \(B\)-vertices.  For \(q=3\), it is one \(D\) together with two
+vertices each of type \(A\) or \(C\), or one joined \(B\)-pair together
+with one vertex of type \(A,B\), or \(C\).  For \(q=4\), equality requires
+four \(B\)-vertices inducing a perfect matching.  In the last case the
+two matching edges make two triangles at \(v_2\), while
+\(v_2v_1v_0\) and \(v_2v_3v_4\) are the asserted pendant paths.
+\end{proof}
+
 \begin{corollary}[Nested-shell pruning of the \(P_6\)-free ledger]
 \label{cor:kite-P6-shell-ledger}
 In the at-most-fifteen-wall \(P_6\)-free branch, the following six
@@ -5493,24 +5589,11 @@ All follow, for example, from the elementary lower bound
 \(\pi>333/106\).
 
 For \(d\geq3\), use the spanning edge cap
-\eqref{eq:kite-P6-spanning-edge-cap}.  We also need the elementary
-diameter-four refinement
-\begin{equation}
- e\leq2n-6.
- \label{eq:kite-P6-diameter-four-edge-cap}
-\end{equation}
-For \(n\geq8\), it follows already from
-\(F_{\rm sp}(n)\leq n+2\leq2n-6\).  For \(5\leq n\leq7\), take a
-four-edge geodesic \(v_0\cdots v_4\).  It is induced.  Any remaining
-vertex misses \(v_0,v_4\), and it cannot meet either consecutive pair
-\(\{v_1,v_2\}\), \(\{v_2,v_3\}\), since that would create a \(P_6\).
-It therefore has at most two neighbours on the geodesic, with equality
-possible only at \(\{v_1,v_3\}\).  This gives \(e=4\) for \(n=5\) and
-\(e\leq6\) for \(n=6\).  For \(n=7\), two nonadjacent remaining vertices
-give at most four path incidences.  If they are adjacent, a vertex meeting
-both \(v_1,v_3\) forces the other to miss the whole geodesic, while
-otherwise their total path incidence is at most two.  In either case
-\(e\leq8\), proving \eqref{eq:kite-P6-diameter-four-edge-cap}.
+\eqref{eq:kite-P6-spanning-edge-cap}.  At distance four, combine it with
+the orientation-sensitive physical cap
+\eqref{eq:kite-P6-physical-diameter-four-edge-cap}.  Notice in particular
+that orders seven, eight, and nine now have caps \(7,8,10\), rather than
+the orientation-free values \(8,10,11\).
 
 The component rank inequality now turns every forced edge cap into the
 wall demand \(w_C\geq2n_C-e_C\).  Every nonouter component can touch only
@@ -5688,13 +5771,13 @@ minimum wall demand, and forced wall-to-wall distance, are
 12+5&5,12&2,10&0,3\\
 11+6&6,11&4,9&0,3\\
 10+7&7,10&5,8&0,3\\
-9+8&8,9&6,7&0,4\\[1mm]
+9+8&8,9&6,8&0,4\\[1mm]
 11+5+1&1,5,11&2,2,9&0,2,3\\
 10+5+2&2,5,10&3,2,8&0,2,3\\
 9+5+3&3,5,9&3,2,7&0,2,3\\
 9+4+4&4,4,9&2,3,7&0,2,3\\
-8+5+4&4,5,8&2,2,6&0,2,4\\
-7+5+5&5,5,7&2,4,6&0,3,4.
+8+5+4&4,5,8&2,2,8&0,2,4\\
+7+5+5&5,5,7&2,4,7&0,3,4.
 \end{array}
 \]
 The calculation is replayed by

@@ -8,6 +8,7 @@ the 27 rows certified by s17_p6_component_ledger.py and applies only:
   a shell;
 * the same-wall lower bound obtained from cumulative left/bottom wall rows;
 * the corresponding P6-free edge caps;
+* the half-lens common-neighbour obstruction in a four-edge geodesic;
 * the fact that every nonouter shell can use only the six left/bottom wall
   rows left after the outer component's compulsory two rows;
 * the corner-triple obstruction in the forced order 1-4-12;
@@ -68,9 +69,14 @@ def coarse_forced_distance(enclosed: int) -> int | None:
 
 
 def diameter_four_edge_cap(n: int) -> int:
-    """Edge cap for a connected P6-free graph of diameter at least four."""
+    """Physical edge cap for a P6-free graph with a four-edge geodesic."""
 
-    return min(spanning_edge_cap(n), 2 * n - 6)
+    if n == 5:
+        geodesic_cap = 4
+    else:
+        outside = n - 5
+        geodesic_cap = 4 + max(outside + 1, 3 * outside // 2)
+    return min(spanning_edge_cap(n), geodesic_cap)
 
 
 def forced_edge_cap(n: int, distance: int) -> int | None:
@@ -330,16 +336,19 @@ EXPECTED_SURVIVORS = {
     (12, 5): (((5, 12), (2, 10), (0, 3)),),
     (11, 6): (((6, 11), (4, 9), (0, 3)),),
     (10, 7): (((7, 10), (5, 8), (0, 3)),),
-    (9, 8): (((8, 9), (6, 7), (0, 4)),),
+    (9, 8): (((8, 9), (6, 8), (0, 4)),),
     (11, 5, 1): (((1, 5, 11), (2, 2, 9), (0, 2, 3)),),
     (10, 5, 2): (((2, 5, 10), (3, 2, 8), (0, 2, 3)),),
     (9, 5, 3): (((3, 5, 9), (3, 2, 7), (0, 2, 3)),),
-    (8, 5, 4): (((4, 5, 8), (2, 2, 6), (0, 2, 4)),),
-    (7, 5, 5): (((5, 5, 7), (2, 4, 6), (0, 3, 4)),),
+    (8, 5, 4): (((4, 5, 8), (2, 2, 8), (0, 2, 4)),),
+    (7, 5, 5): (((5, 5, 7), (2, 4, 7), (0, 3, 4)),),
 }
 
 
 if __name__ == "__main__":
+    assert tuple(diameter_four_edge_cap(n) for n in range(5, 11)) == (
+        4, 6, 7, 8, 10, 11
+    )
     rows = [parts for parts, _baseline, _extra in EXPECTED]
     shell_eliminated = {
         parts for parts in rows if not coarse_viable_orders(parts)
