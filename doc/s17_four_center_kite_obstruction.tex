@@ -5566,6 +5566,95 @@ Thus the two squares are strictly separated on an owner axis and cannot
 meet physically.
 \end{proof}
 
+\begin{lemma}[Three wall rows confine a common parent]
+\label{lem:kite-three-wall-rows-parent-depth}
+Let a packed unit square \(H\) meet three distinct packed unit squares
+which touch the same container wall.  Then the perpendicular distance
+\(Y\) from the center of \(H\) to that wall satisfies
+\begin{equation}
+ Y<\frac{33}{20}.
+ \label{eq:kite-three-wall-rows-parent-depth}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+List the three wall squares in tangential order and let their absolute
+reduced frame angles be \(a,b,c\).  Let \(A,C\) be the centers of the two
+extreme squares.  The angular same-wall gap gives a tangential separation
+\[
+ D\geq
+ \sec\left(\frac{a+b}{2}\right)
+ +\sec\left(\frac{b+c}{2}\right)
+ \geq \sec\frac a2+\sec\frac c2.
+\]
+The normal coordinates of \(A,C\) are \(r(a),r(c)\), where
+\[
+ r(q)=\frac{\cos q+\sin q}{2}.
+\]
+Put \(M=(A+C)/2\).  Since \(H\) meets both extreme squares, the
+parallelogram identity gives
+\[
+ |H-M|^2
+ =\frac{|H-A|^2+|H-C|^2}{2}-\frac{|A-C|^2}{4}
+ \leq2-\frac{D^2}{4}.
+\]
+Consequently
+\begin{equation}
+ Y\leq
+ \frac{r(a)+r(c)}2+\frac12\sqrt{8-D^2}.
+ \label{eq:kite-three-wall-midpoint-bound}
+\end{equation}
+
+Put \(m=(a+c)/2\).  The function \(r\) is concave on
+\([0,\pi/4]\), while \(\sec\) is convex on \([0,\pi/8]\).  Therefore
+\[
+ \frac{r(a)+r(c)}2\leq r(m),
+ \qquad
+ \sec\frac a2+\sec\frac c2\geq2\sec\frac m2.
+\]
+Equation~\eqref{eq:kite-three-wall-midpoint-bound} now gives
+\[
+ Y\leq r(m)+\sqrt{2-\sec^2\frac m2}.
+\]
+Set \(t=\tan(m/2)\).  Then
+\[
+ 0\leq t\leq\sqrt2-1<\frac5{12},
+\]
+and the last right side is
+\begin{equation}
+ F(t)=\frac{1+2t-t^2}{2(1+t^2)}+\sqrt{1-t^2}.
+ \label{eq:kite-three-wall-one-variable}
+\end{equation}
+
+We finish with a short exact certificate that \(F(t)<33/20\).  The
+quantity
+\[
+ \frac{33}{20}-\frac{1+2t-t^2}{2(1+t^2)}
+ =\frac{23-20t+43t^2}{20(1+t^2)}
+\]
+is positive.  After squaring, the desired inequality is equivalent to
+\[
+ P(t):=
+ 129-920t+1978t^2-1720t^3+2249t^4+400t^6>0.
+\]
+On \(0\leq t\leq2/7\), the degree-six Bernstein coefficients of \(P\)
+after the affine change \(x=7t/2\) are
+\[
+ 129,\quad\frac{1789}{21},\quad\frac{38327}{735},\quad
+ \frac{47779}{1715},\quad\frac{407887}{36015},\quad
+ \frac{6089}{2401},\quad\frac{317689}{117649}.
+\]
+They are all positive.  On writing \(t=2/7+x\), the ordinary power
+coefficients are
+\[
+ \frac{317689}{117649},\quad\frac{57984}{16807},\quad
+ \frac{3950242}{2401},\quad\frac{355648}{343},\quad
+ \frac{134201}{49},\quad\frac{4800}{7},\quad400,
+\]
+again all positive.  This covers \(2/7\leq t<5/12\), and proves
+\eqref{eq:kite-three-wall-rows-parent-depth}.
+\end{proof}
+
 \begin{corollary}[The corner-triple obstruction]
 \label{cor:kite-corner-triple-obstruction}
 Let \(T\) be a unit square touching the left and bottom walls.  Let \(W\)
