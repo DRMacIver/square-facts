@@ -17,6 +17,8 @@ the 27 rows certified by s17_p6_component_ledger.py and applies only:
 * the six-wall-neighbour obstruction in the exact 3-14 row;
 * the equality wall-colouring charge in the forced order 4-13;
 * the extremal-wall crosscut charge in the forced order 3-5-9;
+* the adjacent-wall fan and saturated-corner charges in the forced outer
+  order-eleven equality cases;
 * the corner-to-opposite-walls diagonal charge in the forced outer
   order-ten equality cases;
 * the exact inner-corner elbow in the forced order 8-9;
@@ -343,6 +345,14 @@ def extremal_outer_wall_charges(
     its diagonal projection beyond the physical-contact bound.  Thus the
     outer demand is at least eleven.
 
+    In orders 6-11 and 1-5-11, equality at nine outer wall rows gives six
+    pages in three triangles at a hub, one bridge, and three leaves.  A
+    5+4 page--leaf split is excluded by one adjacent-wall fan and the
+    opposite corner leaf.  In the 6+3 split, the inner wall distribution
+    either exceeds a side capacity or saturates both sides; the resulting
+    corner telescope again pushes the bridge beyond its contact bound.
+    Thus the outer demand is at least ten.
+
     All charges concern the outermost component, so they cannot feed back
     into a later shell distance.
     """
@@ -368,6 +378,14 @@ def extremal_outer_wall_charges(
         assert wall_demands == (2, 10)
         assert distances == (0, 3)
         charged[-1] = 11
+    if order == (6, 11):
+        assert wall_demands == (4, 9)
+        assert distances == (0, 3)
+        charged[-1] = 10
+    if order == (1, 5, 11):
+        assert wall_demands == (2, 2, 9)
+        assert distances == (0, 2, 3)
+        charged[-1] = 10
     return tuple(charged)
 
 
@@ -504,9 +522,9 @@ SHELL_ELIMINATED = {
 EXPECTED_SURVIVORS = {
     (13, 4): (((4, 13), (2, 12), (0, 2)),),
     (12, 5): (((5, 12), (2, 11), (0, 3)),),
-    (11, 6): (((6, 11), (4, 9), (0, 3)),),
+    (11, 6): (((6, 11), (4, 10), (0, 3)),),
     (10, 7): (((7, 10), (5, 9), (0, 3)),),
-    (11, 5, 1): (((1, 5, 11), (2, 2, 9), (0, 2, 3)),),
+    (11, 5, 1): (((1, 5, 11), (2, 2, 10), (0, 2, 3)),),
     (10, 5, 2): (((2, 5, 10), (3, 2, 9), (0, 2, 3)),),
     (9, 5, 3): (((3, 5, 9), (3, 2, 8), (0, 2, 3)),),
 }
