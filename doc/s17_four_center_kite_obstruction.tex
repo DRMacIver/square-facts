@@ -101,9 +101,12 @@ every square in its positive stress owns an outgoing positive contact, so
 that component contains a directed cycle of separator owners.  Moreover,
 single-wall leaves carry no such stress.  Thus the first rank-deficient
 rigid-body stratum already has orientation-labelled structure rather than an
-arbitrary infinitesimal flex.  The unconditional thirty-five-row count
+arbitrary infinitesimal flex.  A cyclic turning budget forces that owner
+cycle either to switch its signed frame-axis branch or to contain a contact
+of center length at least \(1.1699\ldots\).  The unconditional thirty-five-row count
 eliminates the entire \(4+13\) split branch at a global minimum, including
-its nonsmooth charts.  Independently, low-area
+its nonsmooth charts; a diagonal wall-depth budget eliminates every
+maximum-edge outer shell of orders nine through thirteen.  Independently, low-area
 Delaunay faces admit an acyclic long-edge ascent: every step raises the
 squared longest-edge length by more than one and the total area deficit
 telescopes to the terminal edge.  An exact flattened counterexample shows
@@ -5027,18 +5030,20 @@ Proposition~\ref{prop:kite-signed-chart-vertex-reduction}; call the result
 its physical-contact center vertex.  Choose one signed separating axis for
 each pair, strict on every noncontact.  Without any smoothness hypothesis,
 at least thirty-five selected pair and wall rows are active.
+More precisely, the outer physical contact component has at least one more
+active row than center coordinates, while every other component has at
+least as many active rows as center coordinates.
 
-Suppose now that exactly thirty-five rows are active and that their chosen
-chart is \(C^2\) near the packing.  Then the following stronger conclusions
-hold.
-
-The fixed-frame minimum-side stress is unique after normalization.
+If exactly thirty-five rows are active, the fixed-frame minimum-side stress
+is unique after normalization.
 Exactly one physical contact component has one more active row than center
 coordinates; every other component has exactly as many active rows as center
 coordinates, and the normalized stress is supported on that unique
 overbraced component.  In particular the overbraced component joins a pair
-of opposite container walls.
+of opposite container walls.  These conclusions require no angular
+smoothness.
 
+Suppose in addition that the chosen chart is \(C^2\) near the packing.
 Orient every positive-stress contact from the owner of its selected axis to
 the other square.  Every square incident with a positive-stress row owns an
 outgoing positive-stress contact.  Consequently every weak component of the
@@ -5064,11 +5069,20 @@ In particular \(\lambda\ne0\), so the \(m\)-by-\(34\) matrix \(A_z\) has a
 nonzero left kernel.  Its rank is \(34\), and hence \(m\geq35\).  This
 argument used no angular smoothness.
 
-Assume henceforth that \(m=35\) and that the active chart is \(C^2\).  Write
-the active constraints as \(g_a\leq0\), and let
+The componentwise form will also be useful.  Every component center block
+has full column rank.  The normalization gives positive right or top load,
+which by Proposition~\ref{prop:kite-laminar-contact-components} belongs to
+the outer component; component balance gives
+the opposite load there as well.  Hence the restriction of \(\lambda\) to
+the outer row block is a nonzero left-kernel vector.  That block has at
+least \(2|C_{\rm out}|+1\) rows, while full column rank gives at least
+\(2|C|\) rows in every inner block.  Summing supplies the same
+thirty-five-row bound and proves the more precise assertion.
+
+Assume henceforth that \(m=35\).  Write the active constraints as
+\(g_a\leq0\), and let
 \[
  A_z=(D_zg_a)_{a=1}^{35},\qquad
- A_\theta=(D_\theta g_a)_{a=1}^{35},\qquad
  A_L=(D_Lg_a)_{a=1}^{35}.
 \]
 Thus \(A_z\) is a \(35\)-by-\(34\) matrix of rank \(34\).  Its left
@@ -5093,6 +5107,10 @@ show that there is a unique component \(C_*\) with
 \(C_*\).  Component force balance and the nonzero right-or-top normalization
 then show that \(C_*\) carries positive loads on two opposite walls.
 
+Assume now that the active chart is \(C^2\), and put
+\[
+ A_\theta=(D_\theta g_a)_{a=1}^{35}.
+\]
 The full active gradients are linearly independent.  Indeed, if
 \(c^T(A_z,A_\theta,A_L)=0\), then \(c\) lies in the left kernel of
 \(A_z\), so \(c=s\lambda\); equation
@@ -5171,17 +5189,51 @@ eventually repeats a vertex, producing a directed owner cycle.
 
 \end{proof}
 
+\begin{corollary}[A singly overbraced outer component has owner cycles]
+\label{cor:kite-singly-overbraced-outer-owner-cycle}
+Retain the global minimum-side physical-contact vertex of
+Proposition~\ref{prop:kite-smooth-thirty-five-owner-cycle}, but allow more
+than thirty-five active rows globally.  Let the outer physical contact
+component \(C\) contain \(n\) squares and exactly \(2n+1\) active pair and
+wall rows.  If those outer rows lie on a \(C^2\) selected-axis chart, their
+normalized fixed-frame stress is unique, and every vertex in its positive
+support owns an outgoing positive contact.  Thus every weak component of
+the positive outer support contains a directed owner cycle.
+\end{corollary}
+
+\begin{proof}
+Freeze every square outside \(C\).  Cross-component noncontact separators
+are strict, and laminarity puts every active right or top wall row in
+\(C\).  Hence, near the packing, varying only the centers and angles in
+\(C\) together with \(L\) gives a valid local minimization problem whose
+active rows are precisely the \(2n+1\) outer rows.
+
+Their center block has rank \(2n\).  Its left kernel is one-dimensional,
+and the minimum-side normalization is nonzero on it.  The proof of
+Proposition~\ref{prop:kite-smooth-thirty-five-owner-cycle} now applies with
+\(2n\) in place of \(34\): the full outer gradients satisfy LICQ, every
+outer angular velocity lifts at \(\dot L=0\), and the second-order test at
+an ownerless positive vertex is strictly negative.  This gives the stated
+owner-cycle conclusion entirely within \(C\).
+\end{proof}
+
 \begin{corollary}[Single-wall leaves carry no smooth thirty-five-row stress]
 \label{cor:kite-thirty-five-single-wall-leaf}
-In the setting of
-Proposition~\ref{prop:kite-smooth-thirty-five-owner-cycle}, a graph-degree
+In the \(C^2\) setting of
+Proposition~\ref{prop:kite-smooth-thirty-five-owner-cycle}, or within the
+outer component of
+Corollary~\ref{cor:kite-singly-overbraced-outer-owner-cycle}, a graph-degree
 one square which has at most one active wall row is absent from the positive
 stress support.  Thus every degree-one vertex of the positive support is a
 corner square carrying two wall reactions.
 
 A wall-free degree-two vertex of the positive support transmits one signed
 axis: its two positive contact multipliers are equal and their directed
-separator normals are opposite as force vectors.
+separator normals are opposite as force vectors.  If its two positive
+neighbours meet each other physically, such a vertex is impossible.
+
+Nor can a positive graph leaf be adjacent to a wall-free vertex of
+positive-support degree two.
 \end{corollary}
 
 \begin{proof}
@@ -5199,6 +5251,159 @@ at a container corner.
 At a wall-free degree-two support vertex, center equilibrium is a positive
 linear dependence between two unit force vectors.  They are opposite and
 their coefficients are equal, which is the claimed transmission rule.
+Let the common signed force direction be \(n\).  If the two neighbours lie
+on opposite sides of this vertex, the two tight separator rows and the
+inradius bound give a total neighbour-to-neighbour projection at least
+\[
+ 1+1=2
+\]
+along \(n\).  Their center distance is therefore at least two.  Physically
+meeting unit squares have center distance at most \(\sqrt2\), so the two
+neighbours cannot meet.
+
+Finally let a positive graph leaf \(c\) be adjacent to a wall-free
+positive-support degree-two vertex \(x\), whose other positive neighbour is
+\(h\).  The owner-cycle proposition forces \(c\) to own the row
+\(c\mathbin\to x\).  Thus \(x\) does not own that row and must own its
+other outgoing row \(x\mathbin\to h\).  If their signed owner axes are
+\(n_c,n_x\), equilibrium at \(x\) gives \(n_c=n_x\) and equality of the
+two multipliers.  The common vector is a frame axis of both \(c\) and
+\(x\).  Therefore the \(c\)-owned contact row evaluates the support
+function of \(x\) exactly at an aligned-frame cusp, contrary to the smooth
+chart hypothesis.
+\end{proof}
+
+\begin{proposition}[The owner-cycle turning budget]
+\label{prop:kite-owner-cycle-turning-budget}
+Let \(Q_0,\ldots,Q_{k-1}\) be packed squares in a container of side \(L\),
+with indices read modulo \(k\).  Suppose \(Q_iQ_{i+1}\) is a physical
+contact whose active selected axis \(n_i\) is owned by \(Q_i\) and directed
+from \(Q_i\) to \(Q_{i+1}\).  Put
+\[
+ d_i=z_{i+1}-z_i,
+ \qquad
+ \Delta_i=\distfour(\theta_i,\theta_{i+1}),
+ \qquad
+ t_i=R_{\pi/2}n_i.
+\]
+Then each owner contact has the paired diagonal advances
+\begin{equation}
+ \sin\Delta_i
+ \leq d_i\mathbin\cdot(n_i\pm t_i)
+ \leq1+\cos\Delta_i,
+ \label{eq:kite-owner-contact-diagonal-advances}
+\end{equation}
+and the whole directed cycle obeys
+\begin{equation}
+ \sum_i h(\Delta_i)
+ \leq\frac{L-1}{2}
+       \sum_i\lVert n_{i-1}-n_i\rVert_1.
+ \label{eq:kite-owner-cycle-turning-budget}
+\end{equation}
+
+Call the signed axes around the cycle \emph{coherent} when
+\begin{equation}
+ \angle(n_{i-1},n_i)=\Delta_{i-1}
+ \quad\hbox{for every }i.
+ \label{eq:kite-owner-cycle-coherence}
+\end{equation}
+For \(L\leq23/5\), every coherent owner cycle contains a contact satisfying
+\begin{equation}
+ |z_{i+1}-z_i|\geq h(\delta_*)
+ =1.1699058493\ldots,
+ \label{eq:kite-owner-cycle-long-contact}
+\end{equation}
+where \(\delta_*=0.4595824219\ldots\) is the unique root in
+\((0,\pi/4)\) of
+\begin{equation}
+ h(\delta_*)=\frac{9\sqrt2}{5}\,\delta_*.
+ \label{eq:kite-owner-cycle-delta-star}
+\end{equation}
+Thus an owner cycle in a smooth thirty-five-row minimum, or in a smooth
+singly overbraced outer component, has either the long contact
+\eqref{eq:kite-owner-cycle-long-contact} or an explicit signed quarter-turn
+or sign branch switch at some cycle vertex.
+\end{proposition}
+
+\begin{proof}
+Fix one contact and abbreviate \(\Delta=\Delta_i\).  Relative to its owner
+axis put
+\[
+ r=\frac{\cos\Delta+\sin\Delta}{2},
+ \qquad
+ q=\frac{\cos\Delta-\sin\Delta}{2}.
+\]
+Tightness of the selected row gives
+\[
+ d_i=h(\Delta)n_i+\tau_i t_i.
+\]
+The owner's supporting face has tangential coordinate interval
+\([-1/2,1/2]\).  When \(\Delta>0\), the other square has a supporting
+vertex whose tangential coordinate has absolute value \(q\); physical
+meeting therefore gives \(|\tau_i|\leq1/2+q\).  At \(\Delta=0\), the two
+parallel supporting faces give \(|\tau_i|\leq1\), which is the same bound.
+Consequently
+\[
+ h(\Delta)-(1/2+q)=r-q=\sin\Delta,
+\]
+and
+\[
+ h(\Delta)+(1/2+q)=1+r+q=1+\cos\Delta.
+\]
+These are exactly the two signs in
+\eqref{eq:kite-owner-contact-diagonal-advances}.
+
+Center the container at the origin.  If \(\rho_i\) is the common horizontal
+and vertical coordinate support radius of \(Q_i\), then \(\rho_i\geq1/2\)
+and containment gives, for every vector \(a\),
+\begin{equation}
+ |a\mathbin\cdot z_i|
+ \leq\left(\frac L2-\rho_i\right)\lVert a\rVert_1
+ \leq\frac{L-1}{2}\lVert a\rVert_1.
+ \label{eq:kite-owner-cycle-center-box}
+\end{equation}
+Summation by parts around the directed cycle now yields
+\[
+ \sum_i h(\Delta_i)
+ =\sum_i n_i\mathbin\cdot(z_{i+1}-z_i)
+ =\sum_i(n_{i-1}-n_i)\mathbin\cdot z_i.
+\]
+Applying \eqref{eq:kite-owner-cycle-center-box} term by term proves
+\eqref{eq:kite-owner-cycle-turning-budget}.
+
+Under the coherence condition,
+\[
+ \lVert n_{i-1}-n_i\rVert_1
+ \leq\sqrt2\,\angle(n_{i-1},n_i)
+ =\sqrt2\,\Delta_{i-1}.
+\]
+For \(L\leq23/5\), equation
+\eqref{eq:kite-owner-cycle-turning-budget} therefore gives
+\begin{equation}
+ \sum_i h(\Delta_i)
+ \leq\frac{9\sqrt2}{5}\sum_i\Delta_i.
+ \label{eq:kite-coherent-owner-cycle-sum}
+\end{equation}
+The function
+\[
+ h(\delta)-\frac{9\sqrt2}{5}\delta
+\]
+is strictly decreasing on \([0,\pi/4]\), is positive at zero, and is
+negative at \(\pi/4\).  Hence \(\delta_*\) in
+\eqref{eq:kite-owner-cycle-delta-star} exists and is unique.  If every
+\(\Delta_i<\delta_*\), each term on the left of
+\eqref{eq:kite-coherent-owner-cycle-sum} is strictly larger than
+\((9\sqrt2/5)\Delta_i\), a contradiction.  Thus some
+\(\Delta_i\geq\delta_*\), and tightness of its selected axis gives
+\[
+ |z_{i+1}-z_i|\geq n_i\mathbin\cdot d_i
+ =h(\Delta_i)\geq h(\delta_*).
+\]
+This proves the long-contact alternative.  If
+\eqref{eq:kite-owner-cycle-coherence} fails, the incoming and outgoing
+signed axes do not use the nearest continuation between the two incident
+frames; since square axes differ by quarter-turns and signs, this is exactly
+the stated branch switch.
 \end{proof}
 
 \begin{remark}[The first shell equalities miss the minimum row count]
@@ -7122,6 +7327,192 @@ Together with \eqref{eq:kite-minimum-thirteen-row-charge}, this gives
 again contradicting the minimum row count.
 \end{proof}
 
+\begin{corollary}[Max-edge outer books fail the diagonal budget]
+\label{cor:kite-no-max-edge-outer-book}
+At a global minimum-side physical-contact vertex with
+\(L\in[L_0,23/5]\), none of the following \(P_6\)-free,
+at-most-fifteen-wall outer-component data can occur:
+\[
+\begin{array}{c|c}
+\text{inner-to-outer order}&e_n\\
+\hline
+4,13&15\\
+5,12&14\\
+6,11\ \text{or}\ 1,5,11&13\\
+7,10\ \text{or}\ 2,5,10&12\\
+3,5,9&11.
+\end{array}
+\]
+Thus an outer component of order \(n\in\{9,10,11,12,13\}\) in these rows cannot
+attain the maximum edge count \(e_n=n+2\).  This conclusion is independent
+of angular smoothness and of equality in the thirty-five-row minimum count.
+\end{corollary}
+
+\begin{proof}
+Write \(\ell=n-8\).  Equality in the connected \(P_6\)-free edge cap,
+as classified in the proof of
+Proposition~\ref{prop:kite-global-P6-component-ledger}, determines the
+outer graph.  Three triangles share a hub \(h\), one bridge joins \(h\) to
+a vertex \(x\), and \(\ell\) pendant leaves attach to \(x\).  Call the six
+nonhub triangle vertices the \emph{pages}.
+
+The fixed-frame minimum-side stress is nonzero on the outer component: its
+normalization gives positive right or top load, and by laminarity only the
+outer component can carry such a row.  The outer center block has full
+column rank \(2n\), so this nonzero left-kernel vector requires
+\begin{equation}
+ e_n+w_n\geq2n+1,
+ \qquad
+ w_n\geq n-1.
+ \label{eq:kite-max-edge-book-overbrace}
+\end{equation}
+
+Component rank and the connected edge caps make the inner left--bottom
+wall demands at least two in orders \(4,13\) and \(5,12\), at least four
+in the two order-eleven rows, and at least five in the order-ten and
+order-nine rows.  The outer component therefore has at most six, four, and
+three low-wall rows, respectively.  Equation
+\eqref{eq:kite-max-edge-book-overbrace} forces it to meet both the right and
+top walls.  It also meets the left and bottom walls, as every
+physical-contact component does.
+
+Both \(h\) and \(x\) are wall-free.  Indeed, each has graph eccentricity
+two.  If either touched one wall, its graph distance to a square on the
+opposite wall would be at most two, whereas the center-coordinate gap is
+at least
+\[
+ L-\sqrt2>2\sqrt2
+\]
+because \(L\geq L_0>3\sqrt2\).
+
+Pages are pairwise at graph distance at most two, as are leaves.  Opposite
+wall contacts have graph distance at least three.  Hence each wall is pure
+page or pure leaf type; the two page walls are adjacent and opposite the
+two adjacent leaf walls.  At most five of the six pages touch a wall by
+Lemma~\ref{lem:kite-six-wall-neighbours}, and at most one page can carry
+both labels at the page corner.  Thus pages contribute at most six wall
+rows.  The \(\ell\) leaves similarly contribute at most \(\ell+1\) rows.
+Their sum is
+\[
+ w_n\leq6+(\ell+1)=n-1.
+\]
+Equation \eqref{eq:kite-max-edge-book-overbrace} makes equality hold
+throughout.
+At most three neighbours of \(h\) can meet one wall, by the same-wall
+argument in the proof of Lemma~\ref{lem:kite-six-wall-neighbours}.
+Thus the page rows split three and three on their adjacent walls, and the
+leaf rows include a unique double-wall leaf \(c\) at the diagonally opposite
+corner.
+
+Reflect and interchange coordinates so that the page walls are the left
+and bottom sides.  Each triple of page squares meets the common parent
+\(h\).  Lemma~\ref{lem:kite-three-wall-rows-parent-depth} bounds both
+coordinates of \(h\) by \(3/2\), and hence
+\[
+ h_x+h_y\leq3.
+\]
+The square \(c\) touches both the right and top walls.  Its common
+coordinate support radius is at most \(1/\sqrt2\), so
+\[
+ c_x+c_y\geq2L-\sqrt2.
+\]
+Consequently the unnormalized diagonal advance from \(h\) to \(c\) is at
+least
+\begin{equation}
+ (c_x+c_y)-(h_x+h_y)
+ \geq2L-3-\sqrt2
+ \geq\frac{63\sqrt2-13}{17}>4.
+ \label{eq:kite-max-edge-book-diagonal-gap}
+\end{equation}
+On the other hand, \(h,x,c\) is a two-contact path.  Along the vector
+\((1,1)\), every unit square has support radius at most one.  A physical
+contact therefore has absolute diagonal center advance at most two, so the
+two path edges give total advance at most four.  This contradicts
+\eqref{eq:kite-max-edge-book-diagonal-gap} and proves the corollary.
+\end{proof}
+
+\begin{corollary}[Four surviving orders collapse to one row pattern]
+\label{cor:kite-four-orders-exact-thirty-five}
+At a global minimum-side physical-contact vertex in the \(P_6\)-free,
+at-most-fifteen-wall branch, the following four inner-to-outer orders, if
+they occur at all, have exactly the displayed component data:
+\[
+\begin{array}{c|c}
+\text{order}&(e_i,w_i)\\
+\hline
+6,11&(8,4)\mid(12,11)\\
+1,5,11&(0,2),(8,2)\mid(12,11)\\
+7,10&(9,5)\mid(11,10)\\
+2,5,10&(1,3),(8,2)\mid(11,10).
+\end{array}
+\]
+Here the vertical bar precedes the unique overbraced outer component.  In
+particular the whole packing has exactly twenty contact rows, fifteen wall
+rows, and thirty-five active rows.  No angular smoothness is assumed.
+\end{corollary}
+
+\begin{proof}
+After Corollary~\ref{cor:kite-no-max-edge-outer-book}, the connected edge
+caps give total contact count at most twenty in each of the four orders:
+\[
+ 8+12,\qquad 0+8+12,\qquad 9+11,\qquad 1+8+11.
+\]
+There are at most fifteen wall rows, whereas
+Proposition~\ref{prop:kite-smooth-thirty-five-owner-cycle} requires at
+least thirty-five active rows at a global minimum.  Equality is therefore
+forced in all three counts:
+\[
+ E=20,\qquad W=15,\qquad E+W=35.
+\]
+
+The exactly-thirty-five-row conclusion in that proposition gives one
+component with \(2n+1\) rows and every other component exactly \(2n\).
+The exceptional component spans opposite walls.  By laminarity only the
+outer component can do so.  Subtracting the now sharp edge counts from
+these component row totals gives precisely the four displayed patterns.
+\end{proof}
+
+\begin{corollary}[The smooth order-ten and order-eleven cores are bow ties]
+\label{cor:kite-smooth-outer-core-bow-tie}
+In the \(C^2\) exactly-thirty-five-row setting of
+Corollary~\ref{cor:kite-four-orders-exact-thirty-five}, the rank-two core of
+the outer component in orders \(6,11\), \(1,5,11\), \(7,10\), and
+\(2,5,10\) is a bow tie.  In particular it is not the diamond
+\(K_4-e\).
+\end{corollary}
+
+\begin{proof}
+The outer edge counts are respectively \(12=11+1\) and \(11=10+1\), so
+the connected outer graph has cycle rank two.  The rank-two core audit in
+the proof of Lemma~\ref{lem:kite-thirteen-rank-two-terminal} leaves the
+diamond and the bow tie: the house admits no attachment, and \(K_{2,3}\)
+is not a physical contact core.
+
+Suppose the core is a diamond.  Its attachments are pendant leaves.  A
+leaf at a degree-two tip together with a leaf anywhere else would make a
+\(P_6\); concentrating every leaf at one tip gives order at most nine by
+the degree-seven cap.  Since the present outer orders are ten and eleven,
+all leaves attach to the two degree-three hubs.  Every core vertex then has
+graph eccentricity at most two.
+
+The exact wall counts in
+Corollary~\ref{cor:kite-four-orders-exact-thirty-five} force the outer
+component to use all four walls.  Indeed its inner components consume at
+least four low-wall rows in order eleven and at least five in order ten,
+leaving at most four or three outer low-wall rows, while the outer wall
+counts are eleven or ten.  Since opposite-wall centers have gap greater
+than \(2\sqrt2\), every core vertex of eccentricity two is wall-free.
+
+Proposition~\ref{prop:kite-smooth-thirty-five-owner-cycle} supplies a
+directed cycle in the positive outer support.  Its underlying ordinary
+cycle lies in the diamond core, and every diamond cycle contains one of
+the degree-two tips.  On that positive cycle the tip is a wall-free
+positive-support degree-two vertex whose two neighbours are the adjacent
+diamond hubs; those hubs meet physically.  This is forbidden by
+Corollary~\ref{cor:kite-thirty-five-single-wall-leaf}.  Hence the diamond
+is impossible, leaving only the bow tie.
+\end{proof}
+
 \begin{lemma}[The rank-two thirteen-square terminal]
 \label{lem:kite-thirteen-rank-two-terminal}
 In the \(P_6\)-free physical-contact-vertex branch, suppose the surviving
@@ -7969,6 +8360,115 @@ Apply Lemma~\ref{lem:kite-mixed-corner-fan-closes} with
 It forces the distinct right and bottom leaves \(U,W\) to be the same
 axis-parallel corner square.  This last contradiction eliminates every
 rank-two chart in the displayed table.
+\end{proof}
+
+\begin{corollary}[The thirteen-wall rank-two twelve-shell fails]
+\label{cor:kite-no-twelve-shell-thirteen-walls}
+At a global minimum-side physical-contact vertex in the \(P_6\)-free,
+at-most-fifteen-wall branch, the outer component in order \(5,12\) cannot
+have
+\[
+ (e_{12},w_{12})=(13,13).
+\]
+The finite wall-colouring replay is
+\texttt{python3 scripts/s17\_n12\_w13\_wall\_ledger.py}.
+\end{corollary}
+
+\begin{proof}
+The inner component then has exactly two wall rows, one on the left and one
+on the bottom, and eight contact edges.  The outer graph has cycle rank two.
+The core audit in
+Lemma~\ref{lem:kite-twelve-square-second-deficiency} leaves the diamond and
+the bow tie.  An order-twelve diamond has four leaves at each hub and at
+most ten wall rows, so only the bow tie remains.
+
+Use the notation of that lemma: four pages form two triangles at the hub
+\(h\), and \(k\leq3\) height-two arms have leaf counts
+\(\ell_1\leq\cdots\leq\ell_k\).  The order equation is
+\[
+ k+\sum_i\ell_i=7,
+\]
+so the eight possibilities are
+\[
+ (6),\ (0,5),\ (1,4),\ (2,3),\
+ (0,0,4),\ (0,1,3),\ (0,2,2),\ (1,1,2).
+\]
+The inner wall rows leave outer side capacities \((3,3,4,4)\).  Positivity
+of every side count and total \(w_{12}=13\) leave exactly
+\begin{equation}
+ (2,3,4,4),\quad(3,2,4,4),\quad
+ (3,3,3,4),\quad(3,3,4,3)
+ \label{eq:kite-twelve-thirteen-wall-side-counts}
+\end{equation}
+in left--bottom--right--top order.
+
+We record the two exact metric cuts used by the replay.  First, if a contact
+edge joins two squares which are common parents of triples on opposite
+walls, Lemma~\ref{lem:kite-three-wall-rows-parent-depth} makes their normal
+center gap at least
+\[
+ L-3\geq L_0-3>\sqrt2,
+\]
+contrary to physical contact.
+
+Second, suppose a square \(u\) is the common parent of wall triples on both
+sides of one corner, \(uv\) is a contact, and \(v\) contacts a square \(c\)
+at the diagonally opposite corner.  The two triple-depth bounds put \(u\)
+at total corner depth at most three.  The corner square \(c\) has total
+opposite-corner depth at most \(\sqrt2\).  Since one contact has absolute
+unnormalized diagonal advance at most two, the other edge \(uv\) would have
+advance at least
+\begin{equation}
+ 2L-3-\sqrt2-2
+ \geq2L_0-5-\sqrt2>2.
+ \label{eq:kite-twelve-corner-parent-diagonal-cut}
+\end{equation}
+The strict last comparison is equivalent to
+\(63\sqrt2>81\).  This again contradicts physical contact.
+
+It remains only a finite wall labelling.  The replay assigns the side
+counts in \eqref{eq:kite-twelve-thirteen-wall-side-counts}, requires every
+graph leaf to have a wall row, enforces corner uniqueness and graph distance
+at least three across opposite walls, and uses graph distance at least four
+between opposite double-corner carriers.  It also excludes four same-wall
+neighbours of one parent.  After these necessary tests, only arm types
+\((2,3)\) and \((1,1,2)\) remain.  Every residual \((2,3)\) colouring has
+a contact joining parents of triples on opposite walls, so the first metric
+cut applies.  Every residual \((1,1,2)\) colouring has \(h\) triple-supported
+at one corner and some adjacent arm parent with a child at the opposite
+corner, so
+\eqref{eq:kite-twelve-corner-parent-diagonal-cut} applies.  The replay
+asserts that no colouring survives, completing the proof.
+\end{proof}
+
+\begin{corollary}[The order \(5,12\) has only four minimum row patterns]
+\label{cor:kite-order-five-twelve-row-patterns}
+At a global minimum-side physical-contact vertex in the \(P_6\)-free,
+at-most-fifteen-wall branch, order \(5,12\), if it occurs at all, has
+one of
+\[
+ (8,2)\mid(13,12),\qquad
+ (7,3)\mid(13,12),\qquad
+ (8,3)\mid(13,12),\qquad
+ (8,2)\mid(12,13).
+\]
+The vertical bar precedes the outer component; each pair is \((e_i,w_i)\).
+The third pattern has thirty-six active rows; the other three have
+thirty-five.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:kite-no-max-edge-outer-book} removes \(e_{12}=14\),
+and Corollary~\ref{cor:kite-no-twelve-shell-thirteen-walls} removes
+\((e_{12},w_{12})=(13,13)\).  The outer overbrace gives
+\[
+ e_{12}+w_{12}\geq25,
+\]
+while the inner component has at least ten rows and the global wall count is
+at most fifteen.  The connected edge caps now leave exactly the four
+displayed integer possibilities.  The outer component has exactly
+twenty-five rows in every case; the inner component has ten rows except in
+the third pattern, where it has eleven.
 \end{proof}
 
 \begin{lemma}[The exact eleven-square outer shell pays a deficiency]
