@@ -5179,6 +5179,41 @@ axis of this common frame.  The four physical squares therefore form the
 claimed exact common-frame \(2\)-by-\(2\) block.
 \end{proof}
 
+\begin{corollary}[Crossing contact edges force an exact block]
+\label{cor:kite-crossing-contact-edges}
+Let \(AB\) and \(CD\) be physical contact edges on four distinct packed
+unit squares.  If the relative interiors of the two straight center
+segments \(AB\) and \(CD\) meet, then the four squares form an exact
+common-frame \(2\)-by-\(2\) block.  Consequently the straight-line drawing
+of the physical contact graph is planar unless such a block is already
+present; every proper crossing is one of the two diagonals of a block.
+\end{corollary}
+
+\begin{proof}
+The two segments cannot overlap collinearly.  Four collinear centers at
+mutual distance at least one have total span at least three, whereas two
+intersecting contact segments have union length at most \(2\sqrt2<3\).
+Thus the intersection is a proper crossing.
+A proper crossing makes \(AB\) and \(CD\) the diagonals of the convex
+quadrilateral with cyclic center order \(A,C,B,D\).  Every side of this
+quadrilateral has length at least one, because the open radius-\(1/2\)
+incircles are disjoint.  Both diagonals have length at most \(\sqrt2\),
+because the corresponding closed unit squares touch.
+
+Consider any quadrilateral angle.  Its two adjacent sides have lengths
+\(a,b\geq1\), while its opposite diagonal has length \(d\leq\sqrt2\).
+The cosine rule gives
+\[
+ \cos\alpha=\frac{a^2+b^2-d^2}{2ab}\geq0.
+\]
+Thus all four angles are at most right.  Their sum is \(2\pi\), so all four
+are right and the center quadrilateral is a rectangle.  If its side lengths
+are \(a,b\geq1\), its diagonal bound gives
+\(a^2+b^2\leq2\).  Hence \(a=b=1\): the four centers form a unit square and
+their diameter is \(\sqrt2\).  Lemma~\ref{lem:kite-four-square-rigidity}
+now recovers the common frame and the exact \(2\)-by-\(2\) block.
+\end{proof}
+
 \begin{corollary}[The physical \(K_4\) branch]
 \label{cor:kite-active-K4-branch}
 At the physical-contact vertex of
