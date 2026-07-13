@@ -4568,6 +4568,237 @@ sharper total \(9+4=13\).  All cap certificates are replayed by
 \texttt{make verify-s17-diagonal-cap}.
 \end{proof}
 
+The exact blocks also have a quantitative open neighbourhood.  The useful
+way to see this is to erode the frame of an outsider, rather than trying to
+fill the small gaps between the perturbed block squares.
+
+\begin{lemma}[Robust four-side classification]
+\label{lem:kite-robust-four-side-diagonal-block}
+Put
+\[
+ a=\frac{23}{5\sqrt2},\qquad \delta=a-3,
+\]
+and let
+\[
+ R=[t-M,t+M]\times[r-N,r+N]\subset
+ D=\{(u,v):|u|+|v|\leq a\},
+ \qquad M+N=3,
+\]
+be tiled by axis-parallel unit squares.  For every tile \(C\), suppose that
+an interior-disjoint packing contains a unit square \(P_C\) whose center is
+within \(\epsilon\) of the center of \(C\) in each coordinate, and whose
+frame angle from the \(u,v\) axes, modulo a quarter-turn, is at most
+\(\eta<\pi/4\).  Define
+\[
+ \rho=\frac{\cos\eta-\sin\eta}{2},
+ \qquad
+ g=\frac12+\epsilon-\rho,
+\]
+and suppose
+\[
+ 0<2g<\Gamma<\frac1{\sqrt2}.
+\]
+Then every other packed square \(Q\) lies
+wholly beyond one of the four weakened sides
+\begin{equation}
+ \begin{alignedat}{2}
+  \min_Q u&\geq t+M-\Gamma,
+  &\qquad \max_Q u&\leq t-M+\Gamma,\\
+  \min_Q v&\geq r+N-\Gamma,
+  &\qquad \max_Q v&\leq r-N+\Gamma.
+ \end{alignedat}
+ \label{eq:kite-robust-four-block-caps}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every \(P_C\) contains the axis-parallel square \(S_C\) of half-side
+\(\rho\) about its center.  Indeed, projection of this inner square onto
+either frame axis of \(P_C\) is at most
+\[
+ \rho(\cos\eta+\sin\eta)=\frac{\cos(2\eta)}2\leq\frac12.
+\]
+If \(B=[-g,g]^2\), the center error and the definition of \(g\) give
+\begin{equation}
+ C\subset S_C+B,
+ \qquad
+ R\subset\bigcup_C(S_C+B).
+ \label{eq:kite-robust-block-minkowski-cover}
+\end{equation}
+
+Fix an outsider \(Q\).  For one of its frame axes let \(X,Y\geq0\) be the
+absolute values of its \(u,v\) components, and put
+\[
+ p=\frac{X+Y}{2},\qquad W=\max(X,Y).
+\]
+Both frame axes have \(\ell^1\)-norm \(X+Y\).  Let \(Q^-\) be the square
+concentric and parallel with \(Q\) whose frame half-side is
+\[
+ \frac12-g(X+Y).
+\]
+Equivalently, \(Q^-\) is obtained from \(Q\) by the homothety of ratio
+\[
+ \lambda=1-2g(X+Y)=1-4gp>0.
+\]
+Support in either frame direction shows that
+\begin{equation}
+ Q^-+B\subset Q.
+ \label{eq:kite-robust-block-erosion}
+\end{equation}
+Consequently the interiors of \(Q^-\) and \(R\) are disjoint.  Otherwise
+choose a point of their intersection off the finitely many tile boundaries.
+The strict interior form of
+\eqref{eq:kite-robust-block-minkowski-cover}, followed by
+\eqref{eq:kite-robust-block-erosion}, would put an interior point of some
+\(S_C\) in the interior of \(Q\), contrary to the packing condition.
+
+Apply the separating-axis theorem to \(Q^-\) and \(R\).  A \(u\)- or
+\(v\)-axis separator puts \(Q^-\) wholly beyond the corresponding exact
+side of \(R\).  Enlarging \(Q^-\) back to \(Q\) moves that side by
+\[
+ (1-\lambda)p=4gp^2\leq2g<\Gamma,
+\]
+and hence gives one of \eqref{eq:kite-robust-four-block-caps}.
+
+It remains to exclude a separator parallel to a frame axis of \(Q\).
+Write \((U,V)\) for the center of \(Q\) relative to \((t,r)\), and set
+\[
+ z=|U|-M,\qquad w=|V|-N.
+\]
+If no coordinate axis separates, then \(z<\lambda p\) and
+\(w<\lambda p\), while a frame-axis separator implies
+\[
+ Xz+Yw\geq\frac\lambda2.
+\]
+If \(X\geq Y>0\), then
+\[
+ Y(z+w)
+ =(Xz+Yw)-(X-Y)z
+ \geq\frac\lambda2-(X-Y)\lambda p
+ =\lambda Y^2,
+\]
+with the symmetric conclusion when \(Y\geq X>0\).  Thus \(z+w>0\).
+If one component vanishes, the proposed frame axis is itself a coordinate
+axis and was already covered by the preceding case.
+On the other hand, containment of the original square \(Q\) in \(D\), and
+containment of \(R\) in \(D\), give
+\[
+ z+w
+ \leq a-W+|t|+|r|-3
+ \leq2\delta-W<0.
+\]
+The last comparison is the one from
+Lemma~\ref{lem:kite-four-side-diagonal-block}.  This contradiction proves
+the classification.
+\end{proof}
+
+\begin{corollary}[Robust neighbourhoods of the diagonal blocks]
+\label{cor:kite-robust-rectangular-diagonal-blocks}
+Use the container-centered \(u,v\) coordinates above, and put
+\[
+ \epsilon=\frac3{1000},\qquad \eta=\frac1{1000}.
+\]
+Let \(|t|+|r|\leq\delta\).  Suppose a packing contains eight squares indexed
+by \(0\leq i\leq3\), \(0\leq j\leq1\), whose centers are within
+\(\epsilon\) in each coordinate of
+\[
+ \left(t+i-\frac32,r+j-\frac12\right),
+\]
+and whose frame angles from the \(u,v\) axes, modulo a quarter-turn, are at
+most \(\eta\).  Then the whole packing has at most sixteen squares.
+
+If instead it contains nine squares indexed by \(0\leq i,j\leq2\), with
+the same center and frame tolerances about
+\[
+ (t+i-1,r+j-1),
+\]
+then the whole packing has at most fifteen squares.
+\end{corollary}
+
+\begin{proof}
+As in Proposition~\ref{prop:kite-robust-diagonal-barrier},
+\[
+ \rho=\frac{\cos\eta-\sin\eta}{2}
+ >\frac{1997999}{4000000}.
+\]
+It follows that
+\[
+ 2g=1+2\epsilon-2\rho
+ <\frac{14001}{2000000}
+ <\Gamma:=\frac{71}{10000}.
+\]
+Lemma~\ref{lem:kite-robust-four-side-diagonal-block} therefore applies.
+
+For the \(4\)-by-\(2\) block, the weakened long-side levels are
+\(t+2-\Gamma\) and \(-t+2-\Gamma\).  They cannot both support an outsider.
+Indeed, for a square in one of these caps use \(p,W\) as in the proof of
+Lemma~\ref{lem:kite-robust-four-side-diagonal-block}.  Since
+\(p+W\geq\sqrt2\), the right cap being nonempty forces
+\[
+ t\leq a-2+\Gamma-(p+W)\leq-\kappa+\Gamma,
+ \qquad
+ \kappa=2+\sqrt2-a,
+\]
+whereas the left cap being nonempty forces \(t\geq\kappa-\Gamma\).
+Moreover,
+\[
+ \kappa=2-\frac{13}{5\sqrt2}>\frac3{20}>\Gamma;
+\]
+the first strict comparison reduces to \(52<37\sqrt2\), whose square is
+\(2704<2738\).  Thus at most one long-side cap is nonempty.  Its physical
+threshold is at least
+\[
+ \sqrt2(2-\delta-\Gamma)
+ =\sqrt2(5-\Gamma)-\frac{23}{5}>\frac{19}{10},
+\]
+so the one-point certificate limits it to one outsider.
+
+The weakened short-side thresholds are
+\[
+ \sqrt2(1+r-\Gamma),\qquad
+ \sqrt2(1-r-\Gamma).
+\]
+At least one is at least \(\sqrt2(1-\Gamma)>5/4\), while the other is at
+least
+\[
+ \sqrt2(1-\delta-\Gamma)
+ =\sqrt2(4-\Gamma)-\frac{23}{5}>\frac{139}{200}.
+\]
+The three-point and four-point cap certificates therefore limit these caps
+to three and four outsiders respectively.  Hence the total is at most
+\[
+ 8+1+3+4=16.
+\]
+
+For the \(3\)-by-\(3\) block, every weakened side cap has physical threshold
+at least
+\[
+ \sqrt2\left(\frac32-\delta-\Gamma\right)
+ =\sqrt2\left(\frac92-\Gamma\right)-\frac{23}{5}
+ >\frac74.
+\]
+Thus the two-point certificate gives capacity two for every cap.  In each
+opposite pair, one threshold is at least
+\[
+ \sqrt2\left(\frac32-\Gamma\right)>\frac{19}{10},
+\]
+so that member has capacity one.  Each opposite pair therefore contains at
+most three outsiders, and the total is at most \(9+3+3=15\).
+
+For completeness, all five strict threshold comparisons above follow by
+squaring positive quantities.  In their order of use, the resulting
+left-minus-right differences are
+\[
+ \frac{380405041}{50000000},\quad
+ \frac{20460041}{50000000},\quad
+ \frac{192473791}{50000000},\quad
+ \frac{2490041}{50000000},\quad
+ \frac{42375041}{50000000},
+\]
+respectively.  In particular, the smallest reserve is still strictly
+positive.
+\end{proof}
+
 The exact theorem only asks for one transmitted signed direction and an
 outward companion axis in the wedge between that direction and its dominant
 coordinate.  It does not ask the six square frames to agree.  A stronger
