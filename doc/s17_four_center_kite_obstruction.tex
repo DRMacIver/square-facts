@@ -86,9 +86,10 @@ this step cannot be replaced by an orientation-free inner-container bound.
 In the exact straight \(45^\circ\) chart, even an arbitrarily translated path
 becomes a barrier: two interval-certified cap transversals prove that the
 entire packing then has at most sixteen squares (and at most thirteen when
-the path is centered).  More generally, a full-rank wall-only common-frame
-transmitted five-path is forced to have angle exactly \(45^\circ\).  Its
-wall contacts then leave only three finite boundary arcs, and strict
+the path is centered).  More generally, a full-rank wall-only transmitted
+five-path whose four rows use one signed owner axis is forced into the common
+\(45^\circ\) frame, even when the unowning sink frames were initially free.
+Its wall contacts then leave only three finite boundary arcs, and strict
 eleven-point conditional transversals cap every one at sixteen.  The
 centered conclusion is robust: it still gives
 thirteen when the five centers bend or gap by \(0.003\) and their frames turn
@@ -3653,6 +3654,78 @@ Using \(\sqrt2<99/70\) and \(\sqrt{178}>13\), its left side is greater than
 The vertical case is identical.
 \end{proof}
 
+\begin{proposition}[Monotonicity and overlap budget for the four-chain branch]
+\label{prop:kite-four-chain-monotone-crosscut}
+Put
+\[
+ L_0=\frac{40\sqrt2+19}{17}.
+\]
+Let \(L\geq L_0\), and let \(Q_0,Q_1,Q_2,Q_3\) be a physical contact path
+of unit squares in the side-\(L\) container, with \(Q_0\) touching the left
+wall and \(Q_3\) touching the right wall.  Write \(z_i=(x_i,y_i)\), and let
+\[
+ p_i=\cos\theta_i+\sin\theta_i
+\]
+be the horizontal projection width of \(Q_i\), where \(\theta_i\) is its
+reduced frame angle.  Then every path edge advances strictly to the right:
+\begin{equation}
+ x_{i+1}-x_i\geq
+ g_*:=L_0-3\sqrt2
+ =\frac{19-11\sqrt2}{17}>0.
+ \label{eq:kite-four-chain-forward-gap}
+\end{equation}
+If
+\[
+ o_i:=\frac{p_i+p_{i+1}}2-(x_{i+1}-x_i)
+\]
+is the overlap length of the two consecutive horizontal projections, then
+\begin{equation}
+ o_i\geq0,\qquad
+ \sum_{i=0}^2o_i=\sum_{i=0}^3p_i-L
+ \leq4\sqrt2-L_0
+ =\frac{28\sqrt2-19}{17}.
+ \label{eq:kite-four-chain-overlap-budget}
+\end{equation}
+The union \(Q_0\cup\cdots\cup Q_3\) is consequently an ordered compact
+left--right crosscut of the container.  No curve in its complement joins
+the open bottom side to the open top side.
+\end{proposition}
+
+\begin{proof}
+The endpoint wall contacts give
+\[
+ x_3-x_0=L-\frac{p_0+p_3}{2}\geq L-\sqrt2.
+\]
+Two physically touching unit squares have center distance at most
+\(\sqrt2\), so every edge has horizontal displacement at most \(\sqrt2\).
+After deleting any one edge from the sum
+\[
+ x_3-x_0=\sum_{i=0}^2(x_{i+1}-x_i),
+\]
+the other two contribute at most \(2\sqrt2\).  This proves
+\eqref{eq:kite-four-chain-forward-gap}; its positivity follows from
+\(19^2>2\cdot11^2\).
+
+Consecutive closed squares meet, so their horizontal projection intervals
+meet and \(o_i\geq0\).  Direct summation, using the endpoint identity above,
+gives
+\[
+ \sum_{i=0}^2o_i
+ =\frac{p_0+2p_1+2p_2+p_3}{2}-(x_3-x_0)
+ =\sum_{i=0}^3p_i-L.
+\]
+Now \(p_i\leq\sqrt2\) and \(L\geq L_0\), proving
+\eqref{eq:kite-four-chain-overlap-budget}.
+
+Finally, the four-square union is compact and connected, and it meets both
+vertical sides.  The standard rectangle crossing lemma says that every
+bottom--top continuum meets every left--right continuum.  This proves the
+crosscut assertion.  A further packed square has interior disjoint from the
+crosscut: if an obstacle boundary point lay in that open interior, a small
+neighborhood would also meet the obstacle interior.  Thus its interior lies
+in one complementary component.
+\end{proof}
+
 \begin{proposition}[A robust four-square opposite-wall terminal patch]
 \label{prop:kite-four-chain-diagonal-terminal}
 Put \(L=23/5\) and
@@ -5054,6 +5127,165 @@ It is therefore strictly below four throughout the interval, contradicting
 \eqref{eq:kite-wall-path-run-bound}.  Hence \(\theta=\pi/4\).
 \end{proof}
 
+\begin{proposition}[Wall-only frame rigidity for a transmitted five-path]
+\label{prop:kite-arbitrary-frame-wall-path-rigidity}
+Let five unit squares, with arbitrary individual frames, form a physical
+contact path in the square of side \(L=23/5\).  Suppose the four consecutive
+tight separator rows all use the same signed direction \(u\), and on every
+edge at least one endpoint has \(u\) as a frame axis.  Suppose also that
+these four rows together with the container-wall rows incident to the five
+squares span all ten center coordinates.  Then \(u\) is diagonal and all
+five squares have the common diagonal frame.
+\end{proposition}
+
+\begin{proof}
+By container symmetry write
+\[
+ u=(c,s),\qquad v=(-s,c),\qquad
+ c=\cos\theta,\quad s=\sin\theta,qquad
+ 0\leq\theta\leq\frac\pi4.
+\]
+For the center \(z_i\), put \(U_i=u\mathbin{\cdot}z_i\) and
+\(V_i=v\mathbin{\cdot}z_i\), and let \(w_i\) be the half-width of square
+\(i\) in direction \(u\).  Tightness gives
+\begin{equation}
+ U_{i+1}-U_i=w_i+w_{i+1},qquad w_i\geq\frac12.
+ \label{eq:kite-arbitrary-wall-path-step}
+\end{equation}
+At physical contact, the two supporting faces meet.  Their transverse
+coordinates relative to their centers lie in \([-1/2,1/2]\), so
+\begin{equation}
+ |V_{i+1}-V_i|\leq1.
+ \label{eq:kite-arbitrary-wall-path-transverse}
+\end{equation}
+Every path square touches a wall, since otherwise moving only its
+\(V_i\)-coordinate would annihilate every row in the asserted spanning
+family.  The path rows have rank four, so at least six wall rows are
+needed; consequently one path square touches two walls and lies at a
+container corner.
+
+First suppose \(\theta<\pi/4\).  We need a small refinement of the immediate
+monotonicity
+\[
+ x_{i+1}-x_i
+ =c(w_i+w_{i+1})-s(V_{i+1}-V_i)\geq c-s>0.
+\]
+Represent any square frame by an angle \(\phi\in[0,\pi/2)\), and put
+\(p=\cos\phi+\sin\phi\).  Its center box has radius
+\(R=(L-p)/2\) in both container coordinates.  On an edge with one unaligned
+endpoint, let \(T\) be that endpoint, let \(q=c+s\) be the aligned
+endpoint's value of \(p\), and let \(r\) be the \(x\)-coordinate of the
+\(u\)-maximizing vertex of \(T\), measured from its center.  Meeting of the
+supporting faces shows that the horizontal center advance is at least
+\[
+ \frac{c-s}{2}+r.
+\]
+This is strictly greater than \(|p-q|/2\).  Indeed, if \(\phi<\theta\), then
+\(r=(\cos\phi-\sin\phi)/2\), and the two required comparisons reduce to
+\[
+ \frac p2+r-s=\cos\phi-s>0,qquad
+ c+r-\frac p2=c-\sin\phi>0.
+\]
+If \(\phi>\theta\), then \(r=p/2\), and they reduce to \(p-s>0\) and
+\(c>0\).  When both endpoints are aligned, the radii agree and the strict
+advance above suffices.  Thus on every edge
+\begin{equation}
+ x_{i+1}-x_i>|R_{i+1}-R_i|.
+ \label{eq:kite-arbitrary-wall-path-radius-jump}
+\end{equation}
+
+If a later center touched the left wall, containment of its predecessor
+would give
+\(x_{i+1}-x_i\leq R_i-R_{i+1}\), contrary to
+\eqref{eq:kite-arbitrary-wall-path-radius-jump}.  Similarly, an earlier
+center on the right wall would leave no room for its successor.  Hence only
+\(z_0\) can touch the left wall and only \(z_4\) can touch the right wall.
+The three internal centers touch horizontal walls, and consecutive ones
+touch the same horizontal wall: centers of squares touching opposite walls
+have vertical separation at least
+\[
+ L-\sqrt2>\sqrt2,
+\]
+whereas two touching unit squares have center distance at most \(\sqrt2\).
+The corner square is therefore an endpoint.  Reverse the path and apply a
+container symmetry so that \(z_0\) is on the left wall and on the same
+horizontal wall as \(z_1,z_2,z_3\).
+
+All center radii lie between
+\[
+ R_-:=\frac{L-\sqrt2}{2}
+ \quad\hbox{and}\quad
+ R_+:=\frac{L-1}{2}=\frac95.
+\]
+Put \(\eta=R_+-R_-=(\sqrt2-1)/2\).  Since \(z_3,z_4\) touch,
+\[
+ x_4-x_0\leq2R_+=\frac{18}{5},qquad
+ y_4-y_0\leq |y_3-y_0|+|y_4-y_3|leq\eta+\sqrt2.
+\]
+On the other hand, \eqref{eq:kite-arbitrary-wall-path-step} gives
+\(U_4-U_0\geq4\).  Cauchy--Schwarz now yields the contradiction
+\[
+ 4\leq U_4-U_0
+ \leq\frac{18}{5}c+\frac{3\sqrt2-1}{2}s
+ \leq
+ \sqrt{\left(\frac{18}{5}\right)^2+
+             \left(\frac{3\sqrt2-1}{2}\right)^2}<4.
+\]
+The last strict inequality is equivalent to \(150\sqrt2>171\).
+Therefore \(\theta=\pi/4\).
+
+It remains to show that every frame is diagonal.  Write
+\[
+ R=\frac{L-\sqrt2}{2}.
+\]
+An unaligned square whose frame differs from the diagonal by
+\(\alpha\in(0,\pi/4]\) has center-box radius \(R+\rho\), where
+\[
+ \rho=\frac{1-\cos\alpha}{\sqrt2}.
+\]
+On an incident owner-axis contact, exact supporting-face intersection gives
+both coordinate advances at least
+\[
+ e=\frac{\sin\alpha}{\sqrt2}>\rho.
+ \label{eq:kite-diagonal-sink-advance}
+\]
+For completeness, the contact's \(u\)-advance is
+\((1+\cos\alpha+\sin\alpha)/2\), while its transverse advance lies in an
+interval centered at \(\pm(\cos\alpha-\sin\alpha)/2\); converting back to
+container coordinates gives the displayed two lower bounds, one
+\(\sin\alpha/\sqrt2\) and the other
+\(\cos\alpha/\sqrt2\).
+
+Every unaligned square is a sink in the owner assignment, so both neighbours
+of an internal unaligned square are aligned.  Coordinate advances are
+nonnegative on every diagonal path edge and strictly positive on an edge
+incident to that sink.  If the sink touched a left or bottom wall, its
+predecessor would lie outside the aligned box \([-R,R]^2\); if it touched a
+right or top wall, its successor would.  This contradicts the compulsory
+wall contact, so an unaligned sink can only be an endpoint.
+
+Suppose, after reversing the path if necessary, that \(z_0\) is such a sink.
+It cannot touch the right or top wall, since either positive coordinate
+advance would put \(z_1\) outside its aligned box.  Thus it touches a left
+or bottom wall.  Its aligned neighbour cannot touch either of those two
+walls: in the coordinate of the wall touched by \(z_0\), the available
+extra clearance is only \(\rho<e\), while in the other coordinate running
+the advance backwards would put \(z_0\) outside its enlarged box.  Nor can
+the two touching centers lie on opposite walls, whose separation exceeds
+\(\sqrt2\).  Hence if \(z_0\) touches the bottom wall, \(z_1\) must touch
+the right wall; the case of a left-wall contact is the same after exchanging
+coordinates.
+
+Monotonicity now forces the aligned squares \(z_2,z_3\) to remain on the
+right wall.  Each aligned contact with zero horizontal advance has vertical
+advance \(\sqrt2\).  If \(z_4\) is aligned, it too remains on that wall and
+the three advances require vertical room \(3\sqrt2\), greater than
+\(2R=L-\sqrt2\).  If \(z_4\) is unaligned, its incident edge has horizontal
+advance at least \(e_4>\rho_4\), but its box extends only \(\rho_4\) beyond
+the right wall of the aligned box.  Both alternatives are impossible.
+Hence no endpoint sink is unaligned, and all five frames are diagonal.
+\end{proof}
+
 \begin{proposition}[The finite wall terminal for a diagonal path]
 \label{prop:kite-diagonal-path-wall-terminal}
 Put
@@ -5250,16 +5482,16 @@ and its non-atlas conditional certificate is
 It is replayed by \texttt{make verify-s17-diagonal-wall-elbow}.
 \end{proof}
 
-\begin{corollary}[Every wall-only common-frame five-path is terminal]
+\begin{corollary}[Every wall-only transmitted five-path is terminal]
 \label{cor:kite-common-frame-wall-path-terminal}
 Under the hypotheses of
-Proposition~\ref{prop:kite-common-frame-wall-path-angle}, the whole packing
-contains at most sixteen squares.
+Proposition~\ref{prop:kite-arbitrary-frame-wall-path-rigidity}, the whole
+packing contains at most sixteen squares.
 \end{corollary}
 
 \begin{proof}
-The angle-rigidity proposition reduces the path to the common
-\(45^\circ\) frame.  Proposition~\ref{prop:kite-diagonal-path-wall-terminal}
+The frame-rigidity proposition reduces the path to the common diagonal
+frame.  Proposition~\ref{prop:kite-diagonal-path-wall-terminal}
 then leaves exactly three boundary arcs.  The two outer arcs are excluded
 at seventeen squares by
 Proposition~\ref{prop:kite-diagonal-wall-arc-terminal}; the middle arc is
