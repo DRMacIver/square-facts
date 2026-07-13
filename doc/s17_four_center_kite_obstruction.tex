@@ -68,7 +68,13 @@ A nested extremum of the actual fixed-frame feasible union makes every active
 pair a physical contact, and confines every $P_5$-free contact graph to
 eighteen component partitions.  In its saturated sixteen-wall branch there
 are exactly four corner, eight one-wall, and five wall-free squares.  For the
-exact axis-parallel boundary ring, a new four-point conditional transversal
+extremal rows whose baseline wall demand is already sixteen, a forced
+four-clique becomes an exact two-by-two block; its compulsory left-and-bottom
+anchoring is incompatible with the bottom-left corner square.  Thus all seven
+such rows are eliminated before any ring approximation is needed; the same
+collision removes the two four-component $R=15$ rows when exactly fifteen
+walls are active.  For the exact axis-parallel boundary ring, a new
+four-point conditional transversal
 then caps the whole packing at sixteen; a sharp protruding square explains why
 this step cannot be replaced by an orientation-free inner-container bound.
 In the exact straight \(45^\circ\) chart, even an arbitrarily translated path
@@ -3839,6 +3845,102 @@ Proposition~\ref{prop:kite-signed-chart-vertex-reduction} give the displayed
 graphs.  The local rank inequality forces both vertices of a $K_2$ to
 touch a wall; its three wall rows therefore have distribution $2+1$.
 It similarly forces every degree-one pendant vertex to touch a wall.
+\end{proof}
+
+\begin{proposition}[The saturated extremal rows force a five-path]
+\label{prop:kite-saturated-extremal-P5}
+At the physical-contact vertex of
+Proposition~\ref{prop:kite-signed-chart-vertex-reduction}, suppose that all
+sixteen wall rows are tight.  If the contact graph is $P_5$-free, its
+baseline wall demand cannot be $R=16$.  Equivalently, every saturated row
+with $R=16$ forces a physical contact path on five distinct squares.
+\end{proposition}
+
+\begin{proof}
+The seven $R=16$ rows among the eighteen-part list are
+
+\[
+ \begin{gathered}
+  12+4+1,\quad 11+4+2,\quad 9+4+3+1,\quad 8+4+3+2,\\
+  7+5+4+1,\quad 6+6+4+1,\quad 6+5+4+2.
+ \end{gathered}
+\]
+
+In particular every one has a component $K$ of size four.  Since the
+baseline demand and the actual wall count are both sixteen, equality holds
+in every component edge and wall estimate.  Hence $G[K]=K_4$, and $K$
+has exactly two wall rows.  Every physical contact edge has center length at
+most $\sqrt2$, because two touching unit squares have intersecting closed
+circumdisks of radius $1/\sqrt2$.  Lemma~\ref{lem:kite-four-square-rigidity}
+therefore makes the four squares of $K$ an exact common-frame two-by-two
+block.  Their union is a square $B$ of side two.
+
+Every contact component touches the left and bottom walls.  Thus $B$
+touches both of those walls, and its two wall contacts are the only wall
+rows belonging to $K$.  On the other hand,
+Proposition~\ref{prop:kite-sixteen-wall-signature} supplies a unit square
+$C$ touching both the left and bottom walls.
+
+First $C$ cannot belong to $K$.  Let $\alpha\in[0,\pi/4]$ be the
+reduced angle of the block.  If $\alpha>0$, the leftmost and bottommost
+vertices of $B$ are distinct adjacent vertices, at distance two.  A unit
+constituent, whose diameter is $\sqrt2$, cannot contain both and therefore
+cannot touch both walls.  If $\alpha=0$, a contained two-by-two block with
+a corner constituent touching both walls has two constituents on each wall,
+and hence at least four wall rows, contrary to $w_K=2$.
+
+It remains to show that $C$ cannot lie outside $K$.  Put
+
+\[
+ p=\cos\alpha+\sin\alpha,
+ \qquad q=\cos\theta_C+\sin\theta_C.
+\]
+
+The centers of $B$ and $C$ are respectively $(p,p)$ and
+$(q/2,q/2)$.  Since $p\leq\sqrt2$ and $q\geq1$, their distance is at
+most
+
+\[
+ \sqrt2\left(\sqrt2-\frac12\right)
+ =2-\frac1{\sqrt2}<\frac32.
+\]
+
+But $B$ contains an open centered disk of radius one and $C$ contains
+one of radius $1/2$.  These disks overlap in an open set.  Removing the two
+internal subdivision segments of $B$ still leaves a point in that overlap,
+so the interior of $C$ meets the interior of one constituent of $B$, a
+contradiction.  Thus no $P_5$-free $R=16$ row exists.
+\end{proof}
+
+\begin{corollary}[The four-component $R=15$ rows]
+\label{cor:kite-four-component-R15}
+At the same physical-contact vertex, suppose that exactly fifteen wall rows
+are tight.  A $P_5$-free contact graph cannot have component sizes
+
+\[
+ 7+4+3+3\qquad\hbox{or}\qquad5+5+4+3.
+\]
+\end{corollary}
+
+\begin{proof}
+Both rows have baseline demand $R=15$ and four components.  Every component
+touches the left and bottom walls, while at most four squares touch either
+wall.  There are consequently exactly four contacts on each of those two
+walls, one from each component.
+
+The corner-coincidence calculation in the proof of
+Proposition~\ref{prop:kite-sixteen-wall-signature} uses only these four left
+and four bottom contacts.  It therefore supplies a unit square $C$ touching
+both walls.  Since the actual wall count equals the baseline demand, every
+component is extremal.  In particular the four-vertex component is a
+physical $K_4$ with exactly two wall rows, and hence, exactly as in
+Proposition~\ref{prop:kite-saturated-extremal-P5}, its union is a common-frame
+side-two square $B$ touching the left and bottom walls.
+
+The last two paragraphs of that proposition now apply without change.  The
+corner square $C$ cannot be a constituent of a side-two block having only
+two wall rows; if it lies outside the block, its radius-$1/2$ incircle
+overlaps the radius-one incircle of $B$.  Either case is a contradiction.
 \end{proof}
 
 \begin{proposition}[Robust axis-boundary ring]
