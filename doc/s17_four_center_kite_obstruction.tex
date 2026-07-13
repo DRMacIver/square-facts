@@ -21,7 +21,7 @@
 \title{\textbf{A Four-Center Kite Obstruction}\\
 \large A frame-labelled global direction for \(s(17)>4.6\)}
 \author{Square Facts}
-\date{12 July 2026}
+\date{13 July 2026}
 
 \begin{document}
 \maketitle
@@ -93,7 +93,17 @@ Its wall contacts then leave only three finite boundary arcs, and strict
 eleven-point conditional transversals cap every one at sixteen.  The
 centered conclusion is robust: it still gives
 thirteen when the five centers bend or gap by \(0.003\) and their frames turn
-by \(0.001\) radian.  Independently, low-area
+by \(0.001\) radian.  A full-variable second-order calculation supplies a
+new entry alternative at a true minimum.  The active contact and wall rows
+cannot stop at the frozen-frame rank \(34\).  In the first possible smooth
+case, with \(35\) rows, there is a unique overbraced wall-spanning component;
+every square in its positive stress owns an outgoing positive contact, so
+that component contains a directed cycle of separator owners.  Moreover,
+single-wall leaves carry no such stress.  Thus the first rank-deficient
+rigid-body stratum already has orientation-labelled structure rather than an
+arbitrary infinitesimal flex.  The unconditional thirty-five-row count
+eliminates the entire \(4+13\) split branch at a global minimum, including
+its nonsmooth charts.  Independently, low-area
 Delaunay faces admit an acyclic long-edge ascent: every step raises the
 squared longest-edge length by more than one and the total area deficit
 telescopes to the terminal edge.  An exact flattened counterexample shows
@@ -4998,13 +5008,218 @@ lie on several selected-axis charts at once.  These alternatives force a
 common-frame face direction, a wall-parallel face, or a multiple-axis corner
 contact, respectively.  None by itself forces a whole common-frame
 two-by-two block.  On the remaining smooth strata, failure of full rank
-gives only an infinitesimal flex; excluding its second-order obstruction
-requires an additional stress or curvature argument.
+first gives only an infinitesimal flex.  The next proposition extracts exact
+information from its second-order obstruction at the first possible
+active-row count.
 
 Finally, the companions produced by the graph argument are unlabelled
 physical contacts.  Their separator directions need not lie in the outward
 wedges required by the transmitted-path stress.  Even after the rank entry
 is justified, that owner-and-sign problem remains.
+\end{remark}
+
+\begin{proposition}[A smooth thirty-five-row minimum has owner cycles]
+\label{prop:kite-smooth-thirty-five-owner-cycle}
+Suppose \(s(17)\leq23/5\), and take a global minimum-side packing at side
+\(L_*=s(17)\).  With its frames and \(L_*\) fixed, apply the successive
+center minimizations in the proof of
+Proposition~\ref{prop:kite-signed-chart-vertex-reduction}; call the result
+its physical-contact center vertex.  Choose one signed separating axis for
+each pair, strict on every noncontact.  Without any smoothness hypothesis,
+at least thirty-five selected pair and wall rows are active.
+
+Suppose now that exactly thirty-five rows are active and that their chosen
+chart is \(C^2\) near the packing.  Then the following stronger conclusions
+hold.
+
+The fixed-frame minimum-side stress is unique after normalization.
+Exactly one physical contact component has one more active row than center
+coordinates; every other component has exactly as many active rows as center
+coordinates, and the normalized stress is supported on that unique
+overbraced component.  In particular the overbraced component joins a pair
+of opposite container walls.
+
+Orient every positive-stress contact from the owner of its selected axis to
+the other square.  Every square incident with a positive-stress row owns an
+outgoing positive-stress contact.  Consequently every weak component of the
+positive-stress support contains a directed owner cycle.
+
+\end{proposition}
+
+\begin{proof}
+Let \(m\) be the active-row count.  By the physical-contact-vertex
+construction, the active center-coordinate matrix has rank \(34\), and
+every active pair row is a physical contact.  Regard the chosen separating
+axes and wall inequalities as a linear program in the centers and the
+container side \(L\).  Every point feasible for this program is a genuine
+packing.  Since the present packing has globally minimum side, linear-
+programming duality supplies nonnegative active multipliers \(\lambda\)
+such that
+\[
+ \lambda^TA_z=0,
+ \qquad
+ \lambda^TA_L=-1.
+\]
+In particular \(\lambda\ne0\), so the \(m\)-by-\(34\) matrix \(A_z\) has a
+nonzero left kernel.  Its rank is \(34\), and hence \(m\geq35\).  This
+argument used no angular smoothness.
+
+Assume henceforth that \(m=35\) and that the active chart is \(C^2\).  Write
+the active constraints as \(g_a\leq0\), and let
+\[
+ A_z=(D_zg_a)_{a=1}^{35},\qquad
+ A_\theta=(D_\theta g_a)_{a=1}^{35},\qquad
+ A_L=(D_Lg_a)_{a=1}^{35}.
+\]
+Thus \(A_z\) is a \(35\)-by-\(34\) matrix of rank \(34\).  Its left
+kernel is one-dimensional.  Fixed-frame linear-programming duality supplies
+a nonnegative vector \(\lambda\) in that kernel, normalized by
+\begin{equation}
+ \lambda^TA_L=-1.
+ \label{eq:kite-thirty-five-normalization}
+\end{equation}
+It is the unique normalized fixed-frame stress.
+
+Rows from different physical contact components have disjoint center-column
+blocks.  Since the whole center matrix has rank \(34\), every component
+block has full column rank.  If \(m_C\) is its active-row count, then
+\(m_C\geq2|C|\).  The identities
+\[
+ \sum_Cm_C=35,\qquad \sum_C2|C|=34
+\]
+show that there is a unique component \(C_*\) with
+\(m_{C_*}=2|C_*|+1\), while every other component has
+\(m_C=2|C|\).  The left kernel, and hence \(\lambda\), is supported on
+\(C_*\).  Component force balance and the nonzero right-or-top normalization
+then show that \(C_*\) carries positive loads on two opposite walls.
+
+The full active gradients are linearly independent.  Indeed, if
+\(c^T(A_z,A_\theta,A_L)=0\), then \(c\) lies in the left kernel of
+\(A_z\), so \(c=s\lambda\); equation
+\eqref{eq:kite-thirty-five-normalization} then forces \(s=0\).
+The linear-independence constraint qualification therefore holds.
+First-order KKT stationarity in the full variable set supplies a multiplier
+vector.  Its center stationarity puts it in the one-dimensional left kernel
+of \(A_z\), and its \(L\)-stationarity gives
+\eqref{eq:kite-thirty-five-normalization}; it is therefore exactly
+\(\lambda\).  Angular stationarity consequently gives
+\begin{equation}
+ A_\theta^T\lambda=0.
+ \label{eq:kite-thirty-five-angular-stationarity}
+\end{equation}
+
+Fix an arbitrary angular velocity \(\omega\in\mathbb R^{17}\) and impose
+\(\dot L=0\).  The linearized active equations
+\[
+ A_z u=-A_\theta\omega
+\]
+are solvable: by the finite-dimensional Fredholm alternative their sole
+compatibility condition is
+\(\lambda^TA_\theta\omega=0\), which is exactly
+\eqref{eq:kite-thirty-five-angular-stationarity}.  Hence every angular
+velocity lifts to a tangent vector \((u,\omega,0)\) annihilating every
+active row.
+
+We now record the exact curvature of one selected-axis row.  Suppose the
+axis \(n=n_i(\theta_i)\) is owned by square \(i\), is directed from \(i\)
+to \(j\), put \(t=R_{\pi/2}n\), and write \(d=z_j-z_i\).  On the current
+smooth absolute-value chamber let \(k\) be the support radius of square
+\(j\) in direction \(n\).  Then \(k''=-k\), and the row is
+\[
+ g_{ij}=\frac12+k(\theta_j-\theta_i)-n\mathbin\cdot d\leq0.
+\]
+At contact, \(n\cdot d=1/2+k\), and direct differentiation gives
+\begin{equation}
+ D^2g_{ij}[(u,\omega)]
+ =-2\omega_i t\mathbin\cdot(u_j-u_i)
+  +\frac12\omega_i^2+2k\omega_i\omega_j-k\omega_j^2.
+ \label{eq:kite-selected-axis-row-hessian}
+\end{equation}
+In particular its pure angular Hessian, in owner--nonowner order, is
+\[
+ \begin{pmatrix}1/2&k\\ k&-k\end{pmatrix}.
+\]
+A smooth wall row has the form
+\(r_i(\theta_i)\pm x_i-\epsilon L\) or
+\(r_i(\theta_i)\pm y_i-\epsilon L\), with \(r_i''=-r_i\); its second
+differential is therefore
+\begin{equation}
+ D^2g_{iW}[(u,\omega)]=-r_i\omega_i^2.
+ \label{eq:kite-wall-row-hessian}
+\end{equation}
+
+Let square \(i\) be incident with a positive-stress row and suppose, for a
+contradiction, that it owns no outgoing positive-stress contact.  Take
+\(\omega_i=1\) and every other angular velocity zero, and lift this angular
+velocity as above.  In the Hessian of the KKT Lagrangian, every
+positive-stress contact incident with \(i\) then sees \(i\) only as its
+nonowner.  Equation~\eqref{eq:kite-selected-axis-row-hessian} contributes
+\(-\lambda_{ji}k_{ji}\); its center--angle term vanishes because the owner
+angular velocity is zero.  Every positive wall row at \(i\) contributes
+\(-\mu_{iW}r_i\).  All other positive rows contribute zero.  Thus
+\[
+ D^2\mathcal L[(u,\omega,0)]
+ =-\sum_{j\to i}\lambda_{ji}k_{ji}
+  -r_i\sum_{W\ni i}\mu_{iW}<0.
+\]
+The inequality is strict because \(i\) is incident with at least one
+positive row and all square support radii are positive.  This contradicts
+the second-order KKT necessary condition on a tangent vector annihilating
+all active rows.  Hence every positive-support vertex owns an outgoing
+positive contact.  Following outgoing arrows in any finite weak component
+eventually repeats a vertex, producing a directed owner cycle.
+
+\end{proof}
+
+\begin{corollary}[Single-wall leaves carry no smooth thirty-five-row stress]
+\label{cor:kite-thirty-five-single-wall-leaf}
+In the setting of
+Proposition~\ref{prop:kite-smooth-thirty-five-owner-cycle}, a graph-degree
+one square which has at most one active wall row is absent from the positive
+stress support.  Thus every degree-one vertex of the positive support is a
+corner square carrying two wall reactions.
+
+A wall-free degree-two vertex of the positive support transmits one signed
+axis: its two positive contact multipliers are equal and their directed
+separator normals are opposite as force vectors.
+\end{corollary}
+
+\begin{proof}
+Let \(i\) have one incident contact.  With no positive wall reaction its
+center equilibrium immediately makes the contact multiplier zero.  With
+one positive wall reaction, a positive contact multiplier could balance it
+only if the selected contact axis were parallel to the wall normal.  The
+owner-cycle proposition says that a positive-support leaf must own this
+contact axis.  Its frame would therefore have an axis parallel to the wall,
+which is precisely a cusp of that square's wall-support function, contrary
+to the \(C^2\) chart hypothesis.  Hence both multipliers vanish.  A
+positive-support leaf must consequently carry two wall rows, necessarily
+at a container corner.
+
+At a wall-free degree-two support vertex, center equilibrium is a positive
+linear dependence between two unit force vectors.  They are opposite and
+their coefficients are equal, which is the claimed transmission rule.
+\end{proof}
+
+\begin{remark}[The first shell equalities miss the minimum row count]
+\label{rem:kite-first-shell-equalities-singular}
+The exact \(34\)-row shell terminals encountered later cannot themselves
+occur at a global minimum.  For example, the \(4+13\) terminal has active
+row totals
+\[
+ (e_4+w_4)+(e_{13}+w_{13})=(6+2)+(14+12)=34,
+\]
+and the \(5+12\) terminal has
+\[
+ (8+2)+(13+11)=34.
+\]
+At a true global minimum an additional physical contact or wall row must
+appear; a support cusp does not evade the unconditional row count in
+Proposition~\ref{prop:kite-smooth-thirty-five-owner-cycle}.  If exactly one
+row appears and its active chart is smooth, it belongs to the unique overbraced
+wall-spanning component, whose positive support contains the directed owner
+cycle above.  In particular, a contact-tree component cannot be that
+overbraced component.
 \end{remark}
 
 \begin{proposition}[Nested left--bottom component crosscuts]
@@ -6838,6 +7053,73 @@ coordinate gap is consequently at least
 \]
 contrary to physical meeting.  Thus \(e_{13}\leq14\), and component rank
 gives \(w_{13}\geq26-14=12\).
+\end{proof}
+
+\begin{corollary}[The \(4+13\) row misses every minimum]
+\label{cor:kite-no-minimum-P6-row-4-13}
+Suppose that \(s(17)\leq23/5\), pass to a global minimum-side packing, and
+apply the physical-contact-vertex construction at its side
+\(L_*=s(17)\).  In the \(P_6\)-free branch with at most fifteen wall rows,
+the contact components cannot have orders \(4,13\).
+\end{corollary}
+
+\begin{proof}
+Recall the established lower bound
+\[
+ L_*\geq L_0=\frac{40\sqrt2+19}{17}.
+\]
+The proof of
+Lemma~\ref{lem:kite-thirteen-square-wall-colouring-charge} applies
+throughout \(L\in[L_0,23/5]\).  Its upper-side estimates only become
+stronger when \(L\) decreases.  Its two lower-side comparisons are
+\[
+ L-\sqrt2>2\sqrt2,
+ \qquad
+ L-3>\sqrt2.
+\]
+The first follows from \(L_0>3\sqrt2\); the second follows from
+\(23\sqrt2>32\), equivalently \(L_0>3+\sqrt2\).  Consequently
+\begin{equation}
+ e_{13}\leq14,
+ \qquad
+ w_{13}\geq12.
+ \label{eq:kite-minimum-thirteen-row-charge}
+\end{equation}
+
+If \(e_4\leq5\), then the total number \(m\) of active pair and wall rows
+satisfies immediately
+\[
+ m=e_4+e_{13}+W\leq5+14+15=34.
+\]
+This contradicts
+Proposition~\ref{prop:kite-smooth-thirty-five-owner-cycle}, whose
+thirty-five-row lower bound has no smoothness hypothesis.
+
+It remains that \(e_4=6\).  The four squares form a physical \(K_4\), and
+therefore tile an exact common-frame side-two square by
+Lemma~\ref{lem:kite-four-square-rigidity}.  This is the inner component, so
+it touches the left and bottom walls but not the other two.  Its wall-row
+count is either two or four.  Indeed, if no block edge is parallel to a
+container wall, the supporting line on each of the two walls meets a unique
+block vertex and hence a unique constituent square.  If one block edge is
+wall-parallel, perpendicularity makes both relevant block edges
+wall-parallel, and two constituents touch each wall.  Thus three rows are
+impossible.  The four-row alternative, together with
+\eqref{eq:kite-minimum-thirteen-row-charge}, would give \(W\geq16\).
+Hence \(w_4=2\).
+
+The block is now anchored at the left and bottom walls.
+Lemma~\ref{lem:kite-anchored-block-two-followers} permits at most two outer
+wall squares on either of those sides, while the universal wall cap permits
+at most four on either far side.  Therefore
+\[
+ w_{13}\leq2+2+4+4=12.
+\]
+Together with \eqref{eq:kite-minimum-thirteen-row-charge}, this gives
+\[
+ m\leq(6+2)+(14+12)=34,
+\]
+again contradicting the minimum row count.
 \end{proof}
 
 \begin{lemma}[The rank-two thirteen-square terminal]
